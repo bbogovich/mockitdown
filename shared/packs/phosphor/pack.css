@@ -9,9 +9,11 @@
 
 /* ---------- the tube: frame, glow, scanlines ---------- */
 .mkd-pack-phosphor .mkd-frame {
-  border: 10px solid #15171a;
-  border-radius: 18px;
-  box-shadow: 0 0 0 1px #2a2d31, 0 2px 4px rgb(0 0 0 / .3), 0 14px 36px rgb(0 0 0 / .35);
+  /* the bezel lies outside the device size (R-DEV-001.C4); its outer corner keeps an 18px radius */
+  border: 0;
+  outline: 10px solid #15171a;
+  border-radius: 8px;
+  box-shadow: 0 0 0 11px #2a2d31, 0 2px 4px 10px rgb(0 0 0 / .3), 0 14px 36px 10px rgb(0 0 0 / .35);
   text-transform: uppercase;
   text-shadow: var(--mkd-ph-glow);
   font-variant-numeric: tabular-nums;

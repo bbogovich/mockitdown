@@ -222,6 +222,8 @@ test("Esc at a root and Enter with nothing to return to change nothing; a click 
   await page.evaluate(() => { const e = document.querySelector("#editor"); e.select(e.session.tree(e.mockup).nodes[0].id); });
   await page.keyboard.press("Enter");                    // a selection made elsewhere forgets the trail
   expect(await selected(page)).toEqual(["VStack"]);
-  await page.locator(view(".mkd-frame")).click({ position: { x: 1, y: 1 } });
+  // the fit frame's border is an outline outside it (R-DEV-001.C4), so the click lands in the screen's
+  // padding, inside the frame's rounded corner
+  await page.locator(view(".mkd-screen")).click({ position: { x: 8, y: 8 } });
   expect(await selected(page)).toEqual([]);
 });

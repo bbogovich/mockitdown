@@ -12,9 +12,11 @@
 
 /* ---------- the tube seen through a camera ---------- */
 .mkd-pack-nls .mkd-frame {
-  border: 12px solid var(--mkd-crt-bezel);
-  border-radius: 20px;
-  box-shadow: 0 0 0 1px #3d3c38, 0 2px 4px rgb(0 0 0 / .3), 0 14px 36px rgb(0 0 0 / .32);
+  /* the bezel lies outside the device size (R-DEV-001.C4); its outer corner keeps a 20px radius */
+  border: 0;
+  outline: 12px solid var(--mkd-crt-bezel);
+  border-radius: 8px;
+  box-shadow: 0 0 0 13px #3d3c38, 0 2px 4px 12px rgb(0 0 0 / .3), 0 14px 36px 12px rgb(0 0 0 / .32);
   text-shadow: var(--mkd-crt-glow);
   letter-spacing: .03em;
   font-variant-numeric: tabular-nums;

@@ -7,7 +7,7 @@
 
 /* ---------- frame and window chrome ---------- */
 .mkd-pack-xerox-star .mkd-frame { border: 2px solid var(--mkd-ink); border-radius: 0; box-shadow: none; background: var(--mkd-paper); font-variant-ligatures: none; }
-.mkd-pack-xerox-star .mkd-frame[data-chrome="none"] { border: 1px solid var(--mkd-ink); }
+.mkd-pack-xerox-star .mkd-frame[data-chrome="none"] { border: 0; outline: 1px solid var(--mkd-ink); }
 .mkd-pack-xerox-star .mkd-frame[data-chrome="none"] .mkd-screen { background: var(--mkd-desktop); }
 .mkd-pack-xerox-star .mkd-chrome--window { height: 22px; padding: 0 4px 0 8px; gap: 6px; background: var(--mkd-ink); color: var(--mkd-paper); font-size: 13px; }
 .mkd-pack-xerox-star .mkd-chrome--window .mkd-chrome__title { justify-content: flex-start; font-weight: 700; }

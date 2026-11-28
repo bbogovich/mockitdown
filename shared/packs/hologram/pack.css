@@ -8,7 +8,8 @@
 
 /* ---------- ground ---------- */
 .mkd-pack-hologram .mkd-frame {
-  border: 1px solid var(--mkd-ho-line-dim);
+  border: 0;
+  outline: 1px solid var(--mkd-ho-line-dim);
   border-radius: 6px;
   box-shadow: 0 2px 4px rgb(0 0 0 / .2), 0 14px 36px rgb(0 20 40 / .3);
   text-shadow: var(--mkd-ho-text-glow);

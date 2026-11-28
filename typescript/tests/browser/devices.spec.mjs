@@ -186,3 +186,49 @@ test("R-DEV-006 TC-2: a presentation stays inside its frame (C2)", async ({ page
   });
   expect(hit).toBe(true);
 });
+
+// R-DEV-001 TC-2 (C4, bug #105): a frame drawn with chrome `none` gives its content exactly the device
+// size; a pack's bezel or border lies outside it. Expected values by hand, from each pack's `sizes`
+// (C2) and the base sizes (C1): amiga desktop 640 × 512 (the PAL screen, R-PACK-019.C2), nls desktop
+// 880 × 660, lisa desktop 720 × 364, mac-classic desktop 512 × 342, nextstep screen 1120 × 832, macos9
+// screen 800 × 600, aqua screen 1024 × 768, gtk phone 360 × 760, gsos screen 640 × 400 (R-PACK-021.C14),
+// base phone 393 × 852. Before the fix every one of them but gsos measured smaller (the border inside).
+const BY_HAND = {
+  "amiga desktop": [640, 512], "nls desktop": [880, 660], "lisa desktop": [720, 364],
+  "mac-classic desktop": [512, 342], "nextstep screen": [1120, 832], "macos9 screen": [800, 600],
+  "aqua screen": [1024, 768], "gtk phone": [360, 760], "gsos screen": [640, 400], "base phone": [393, 852],
+};
+const BASE_SIZES = {
+  phone: [393, 852], "phone-landscape": [852, 393], tablet: [1180, 820], "tablet-portrait": [820, 1180],
+  desktop: [1280, 800], wide: [1440, 900],
+};
+const PACKS_DIR = new URL("../../../shared/packs/", import.meta.url);
+const NONE_FRAMES = readdirSync(PACKS_DIR)
+  .filter((id) => !id.startsWith("_") && existsSync(new URL(`${id}/pack.json`, PACKS_DIR)))
+  .flatMap((id) => {
+    const pack = JSON.parse(readFileSync(new URL(`${id}/pack.json`, PACKS_DIR), "utf8"));
+    return Object.entries(pack.chrome ?? {}).filter(([, chrome]) => chrome === "none")
+      .map(([device]) => ({ id, device, size: pack.sizes?.[device] ?? BASE_SIZES[device] }));
+  });
+
+test("R-DEV-001 TC-2: a whole-screen frame keeps every point of its device size (C4)", async ({ page }) => {
+  // The table by hand agrees with the packs' own sizes.
+  for (const [key, size] of Object.entries(BY_HAND)) {
+    const [id, device] = key.split(" ");
+    expect(NONE_FRAMES.find((f) => f.id === id && f.device === device)?.size, key).toEqual(size);
+  }
+  const wrong = [];
+  for (const { id, device, size } of NONE_FRAMES) {
+    expect(size, `${id} ${device} has a size`).toBeTruthy();
+    const r = render('Text("x")', { pack: id, device });
+    expect(r.diagnostics, `${id} ${device}`).toEqual([]);
+    const css = stylesheet(id === "base" ? ["base"] : ["base", id]);
+    await page.setContent(`<!doctype html><html><head><style>${css}</style>`
+      + `<style>body{margin:0}.col{width:1600px}</style></head><body><div class="col">${r.html}</div></body></html>`);
+    const frame = page.locator(".mkd-frame").first();
+    expect(await frame.getAttribute("data-chrome"), `${id} ${device}`).toBe("none");
+    const got = await frame.evaluate((el) => [el.clientWidth, el.clientHeight]);
+    if (got[0] !== size[0] || got[1] !== size[1]) wrong.push(`${id} ${device}: ${got.join(" × ")}, not ${size.join(" × ")}`);
+  }
+  expect(wrong).toEqual([]);
+});

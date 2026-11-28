@@ -24,7 +24,9 @@
   -webkit-font-smoothing: none;
   line-height: 1.34;
 }
-.mkd-scope .mkd-frame[data-fit="true"] { border-radius: 0; box-shadow: 1px 1px 0 var(--mkd-ink); border-color: var(--mkd-ink); }
+/* the whole screen keeps every point of its device size: the border is drawn outside it (R-DEV-001.C4) */
+.mkd-scope .mkd-frame[data-chrome="none"] { border: 0; outline: 1px solid #000; box-shadow: 0 0 0 4px #1c1c1c, 0 10px 28px 1px rgb(0 0 0 / .25); }
+.mkd-scope .mkd-frame[data-fit="true"] { border-radius: 0; box-shadow: 1px 1px 0 var(--mkd-ink); border-color: var(--mkd-ink); outline-color: var(--mkd-ink); }
 .mkd-scope .mkd-frame[data-fit="true"] .mkd-screen { --mkd-fit-padding: 14px; }
 .mkd-scope .mkd-screen { background: var(--mkd-paper); }
 .mkd-scope .mkd-screen:has(> .mkd-zstack[data-el="Desktop"]),
@@ -402,7 +404,7 @@
     var(--mkd-paper);
 }
 /* device "dialog": the frame is a modal dialog box */
-.mkd-scope .mkd-frame[data-device="dialog"] { border-radius: 0; border-color: var(--mkd-ink); box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
+.mkd-scope .mkd-frame[data-device="dialog"] { border-radius: 0; border-color: var(--mkd-ink); outline-color: var(--mkd-ink); box-shadow: 0 8px 24px 1px rgb(0 0 0 / .18); }
 .mkd-scope .mkd-frame[data-device="dialog"] > .mkd-screen { padding: 13px 13px 12px; box-shadow: inset 0 0 0 1px var(--mkd-paper), inset 0 0 0 3px var(--mkd-ink); gap: 8px; }
 
 /* ---------- scroll bars, grow box ---------- */

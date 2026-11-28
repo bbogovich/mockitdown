@@ -18,6 +18,9 @@
   border-radius: 10px;
   box-shadow: 0 2px 4px rgb(0 0 0 / .06), 0 12px 32px rgb(0 0 0 / .10);
 }
+/* A whole-screen frame (chrome none) keeps every point of its device size: its border is drawn
+   outside it, as an outline, never inside (R-DEV-001.C4). Packs drawing a bezel do the same. */
+.mkd-frame:where([data-chrome="none"]) { border: 0; outline: 1px solid var(--mkd-border); }
 .mkd-frame:where([data-chrome="ios"]) { border-radius: 54px; border: 10px solid #1b1c1f; }
 .mkd-frame:where([data-chrome="android"]) { border-radius: 36px; border: 8px solid #1b1c1f; }
 .mkd-frame:where([data-chrome="ipados"]) { border-radius: 26px; border: 10px solid #1b1c1f; }

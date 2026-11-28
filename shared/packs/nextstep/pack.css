@@ -12,6 +12,7 @@
 
 /* ---------- frame, screen, typography ---------- */
 .mkd-pack-nextstep .mkd-frame { border: 1px solid var(--mkd-frame); border-radius: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .15); background: var(--mkd-bg); }
+.mkd-pack-nextstep .mkd-frame[data-chrome="none"] { border: 0; outline: 1px solid var(--mkd-frame); box-shadow: 0 0 0 2px rgb(0 0 0 / .15); }
 .mkd-pack-nextstep .mkd-frame .mkd-screen { background: var(--mkd-bg); }
 .mkd-pack-nextstep .mkd-text strong { font-weight: 700; }
 
