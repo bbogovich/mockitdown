@@ -156,7 +156,7 @@ R-PACK-008 | requirements | active | 0.16.0 r8 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
-R-PACK-012 | requirements | active | 0.12.0 r5 | PACK.1 | Pack reference gallery and site sections
+R-PACK-012 | requirements | active | 0.17.0 r6 | PACK.1 | Pack reference gallery and site sections
 R-PACK-013 | requirements | active | 0.12.11 r5 | PACK.1 | Element samples
 R-PACK-014 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI control styles
 R-PACK-015 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI presentations and navigation
@@ -197,7 +197,7 @@ R-REPO-003 | requirements | active | 0.12.12 r8 | REPO.1 | The Python variant af
 R-REPO-004 | requirements | active | 0.12.17 r9 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.13.5 r5 | WEB.4 | The outline: mockitdown-outline
-R-TOOL-003 | requirements | active | 0.13.20 r10 | WEB.4 | The composite designer and its test page
+R-TOOL-003 | requirements | active | 0.17.0 r11 | WEB.4 | The composite designer and its test page
 R-TOOL-004 | requirements | active | 0.13.10 r7 | WEB.4 | The gallery: mockitdown-gallery
 R-TOOL-005 | requirements | active | 0.13.10 r6 | WEB.4 | Drag and drop onto the outline and the view
 R-TOOL-006 | requirements | active | 0.13.10 r5 | WEB.4 | New elements: sample arguments and first-text editing
@@ -216,3 +216,4 @@ R-WEB-004 | requirements | active | 0.16.0 r17 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.12.12 r6 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.12.15 r3 | WEB.1 | TypeScript release builds on GitHub
+R-WEB-008 | requirements | active | 0.17.0 r0 | WEB.2 | Designer demo and help pages

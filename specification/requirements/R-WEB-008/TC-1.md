@@ -1,0 +1,21 @@
+---
+id: TC-1
+title: The demo page on the development server
+verifies: [C1, C2, C3, C4, C5, C8]
+---
+
+Browser test (`typescript/tests/browser/designer-demo.spec.mjs`, "TC-1") on `pages/designer-demo.html`,
+expected values written by hand:
+
+1. The designer's `rendered` resolves; the document has at least four mockups, two sections and two
+   packs, a `struct` used twice, a `ForEach` and a form; the active mockup has no error diagnostic; the
+   designer's box ends at the bottom of the viewport at 1280 × 720 and at 800 × 600 (C1, C2).
+2. No request leaves the served folders and no script comes from another origin (C8).
+3. Delete the selected element, wait 600 ms, reload: the element is still gone; the stored text equals
+   `writeDesign(designer.toJSON())` (C3).
+4. With `localStorage` throwing on access (an init script), the page opens the sample without an error
+   (C3).
+5. Save downloads `design.mkdesign`, whose text equals the stored document; Reset, confirming the
+   dialog, opens the sample and clears the key; Open with the saved file restores the edited document;
+   Open with a file of invalid JSON shows the reason in the `alert` and keeps the document (C4).
+6. The designer's `help-href` is `designer-help.html` (C5).

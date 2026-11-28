@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.17.0 | 2026-11-28 | `FEAT.2`, `FEAT.3` | SRC-24: Designer header tab with the designer demo and its help screen (F-22; F-14.C5, F-18.C13) |
 | 0.16.0 | 2026-11-28 | `FEAT.1` | SRC-23: operating-system packs show a full desktop and a desktop with running applications, faithful to the system (shared examples degraded); NLS shows only the 1968 system and the demonstration's screens; real logos with trademark notices (F-3.C16-C19, AC12-AC15) |
 | 0.15.0 | 2026-11-28 | `FEAT.1` | SRC-22: retro and handheld packs show a full desktop and application mimics (F-3.C16, AC12) |
 | 0.14.0 | 2026-11-28 | `FEAT.3` | SRC-21: copies named <name>-copy (F-19.C23, F-20.C11), sections added and deleted on the canvas (F-20.C12) |

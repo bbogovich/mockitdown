@@ -2,14 +2,14 @@
 id: R-TOOL-003
 title: The composite designer and its test page
 status: active
-version: 0.13.20
-rev: 10
+version: 0.17.0
+rev: 11
 page: WEB.4
 slot: reqs
 order: 3
-hash: 50d79f3c8fe6
-source: [SRC-12, SRC-13, SRC-16]
-realizes: [F-19, F-20]
+hash: 30bb840b80de
+source: [SRC-12, SRC-13, SRC-16, SRC-24]
+realizes: [F-19, F-20, F-22]
 requires: [R-TOOL-001, R-TOOL-002]
 constrained_by: [A-WEB-5]
 refs: [R-EDIT-005, R-EDIT-006, R-TOOL-004, R-TOOL-008, R-TOOL-009, R-TOOL-010, R-TOOL-011]
@@ -32,4 +32,5 @@ C14: The TypeScript project MUST include the test page `pages/designer.html`, wh
 C15: In Code mode the designer MUST show the active mockup's code and its diagnostics in a code view (R-TOOL-008) in place of the view, keeping the side panels, the code view joined to the session for editing (R-TOOL-009).
 C16: The gallery panel MUST hold a `mockitdown-gallery` (R-TOOL-004) that joins the designer's session and takes its `import-base`, and until the inspector exists the properties panel MUST hold a placeholder naming the first selected element.
 C17: The designer MUST expose the property `rendered`, a promise that resolves once its outline, its view and, in Preview mode, its previews are rendered, and MUST pass its `import-base` and `asset-base` attributes on to its view, outline and previews.
+C18: The designer MUST take the attribute `help-href` and the property `helpHref` reflecting it; when it is a non-empty string the toolbar MUST end with a link (`part="help"`, text Help) to that address, and when it is absent or empty the toolbar MUST show no Help link.
 V1: On `pages/designer.html`, deleting the selected button fires one `mockitdown-change` with its text edits, and `toJSON()` returns the sample document with only that button's lines removed.

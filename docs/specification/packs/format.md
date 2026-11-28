@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.16.0
+spec_version: 0.17.0
 status: draft
 updated: 2026-11-28
 page_id: PACK.1
@@ -406,10 +406,11 @@ own header tab, Gallery, next to the User guide (formerly Demo) on both sites (S
 **R-PACK-012.TC-1 — Header tabs of both sites**
 
 Python test (`test_site_nav.py`): the top-level `nav` entries of `python/examples/site/mkdocs.yml` are
-User guide, Gallery, Definition, Specification, Implementation and Reference in that order, Gallery being the
-absolute URL `https://bbogovich.github.io/mockitdown/gallery/`, with `navigation.tabs` and
+User guide, Designer, Gallery, Definition, Specification, Implementation and Reference in that order, Designer
+being the absolute URL `https://bbogovich.github.io/mockitdown/designer/` and Gallery
+`https://bbogovich.github.io/mockitdown/gallery/`, with `navigation.tabs` and
 `navigation.tabs.sticky` enabled. The published-site test of the Pages workflow (R-WEB-004.TC-9, step 5)
-checks the same six tabs, in order, in the built pages of both sites.
+checks the same seven tabs, in order, in the built pages of both sites.
 
 **Realizes.** F-14
 
@@ -421,7 +422,7 @@ checks the same six tabs, in order, in the built pages of both sites.
 | C4 | A pack's own elements that declare variants SHOULD be shown once per variant (at most eight) in one mockup. |
 | C5 | The generator MUST also maintain the Reference block of the example site's navigation, between the `>>> reference nav` and `<<< reference nav` markers of `mkdocs.yml`, grouping packs as Core, Wireframe (alternative looks of the core vocabulary, such as `sketch`), Desktop, Web, Mobile and Retro — a framework pack is Web when its default device uses browser chrome, Mobile when its default device is a phone or tablet, Desktop otherwise — the retro packs in chronological order; the Demo menu of the example site MUST use the same groups. |
 | C8 | Both sites MUST keep the header tabs visible at every window width and while scrolling (`navigation.tabs.sticky`, and a stylesheet overriding the theme's narrow-screen rule that moves the tabs into the drawer). |
-| C6 | Both published sites (documentation and example site) MUST enable header tabs and list the same six top-level sections in the order User guide, Gallery, Definition, Specification, Implementation, Reference; a section built elsewhere (by the other site, or the pack gallery at `/gallery/`, R-WEB-004.C27) is a link to its published URL. |
+| C6 | Both published sites (documentation and example site) MUST enable header tabs and list the same seven top-level sections in the order User guide, Designer, Gallery, Definition, Specification, Implementation, Reference; a section built elsewhere (by the other site, the designer demo at `/designer/`, R-WEB-008.C9, or the pack gallery at `/gallery/`, R-WEB-004.C27) is a link to its published URL. |
 | C7 | The site root MUST redirect to the User guide section, which stays published at `/demos/`. |
 | V1 | `python tools/gen_reference.py --check` fails, and with it the test suite, when a Reference page or the nav block differs from what the pack definitions generate. |
 
@@ -793,6 +794,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C6 seven top-level sections, Designer second, TC-1 |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.15.0 | 2026-11-28 | SRC-22: C10 and TC-2: a full-desktop example and two application mimics for gsos and each pack of C8 |
 | 0.12.13 | 2026-11-27 | as built (#61): C4 a hidden pack's reference file has group null; C5 the conformance corpus holds hidden packs' own-element cases; TC-1 names the egg-page test and gains step 4 |
@@ -821,6 +823,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.15.0 | 2026-11-28 | SRC-22: C10 and TC-2: a full-desktop example and two application mimics for gsos and each pack of C8 |
 | 0.12.13 | 2026-11-27 | as built (#61): C4 a hidden pack's reference file has group null; C5 the conformance corpus holds hidden packs' own-element cases; TC-1 names the egg-page test and gains step 4 |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |

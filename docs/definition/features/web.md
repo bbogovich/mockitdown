@@ -268,3 +268,28 @@ itself; removing one never moves or removes the mockups it enclosed.
 
 **Outcome:** the code differs from the original only by the inserted line; the rendered toggle names its node; every
 other call keeps its node identity.
+
+### F-22 — Designer demo and help on the published site
+
+**Requires:** F-14, F-19, F-20
+
+**Problem.** The design tools exist only as web components and a test page; nobody can try them
+without cloning the repository, and nothing explains how to use them.
+
+**Change.** The published site gains a Designer tab beside Gallery: the full designer running on a
+sample design document, the visitor's work kept in their own browser, and a help screen that walks
+through every part of the tools. The designer's Help button is part of the element, so an application
+that embeds the designer can point it at its own help.
+
+**F-22.UC-1 — Try the design tools on the published site**
+
+**Actor:** a UX designer or developer evaluating mockitdown.
+
+1. The visitor opens the published site and selects the Designer tab.
+2. The designer opens on the sample design document; the visitor drags an element from the gallery
+   onto a mockup and changes its text in the inspector.
+3. The visitor presses Help, reads how sections and shortcuts work, and returns to the designer.
+4. The visitor saves the document to disk with Save.
+
+**Outcome:** the visitor's edits are still there after the help screen and after a reload, and the
+saved file opens again with Open.

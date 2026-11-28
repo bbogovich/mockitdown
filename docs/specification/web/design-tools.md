@@ -1,6 +1,6 @@
 ---
 title: "Design-tool components"
-spec_version: 0.13.20
+spec_version: 0.17.0
 status: draft
 updated: 2026-11-28
 page_id: WEB.4
@@ -264,7 +264,14 @@ with the same attributes and code; the Dark toggle sets `appearance="dark"` on e
 shows the active mockup's code in `mockitdown-code` with the left column visible (and `code.spec.mjs` checks that
 it is editable and coloured, with a line number per line), and Design brings the view back.
 
-**Realizes.** F-19, F-20
+**R-TOOL-003.TC-3 — The Help link**
+
+Browser test (`typescript/tests/browser/designer.spec.mjs`, "TC-3") on `pages/designer.html`: the
+toolbar has no `help` part; setting `help-href="designer-help.html"` adds one link, the toolbar's last
+item, with the text Help and that `href`, and `helpHref` reads it back; setting `helpHref = ""` removes
+the link again.
+
+**Realizes.** F-19, F-20, F-22
 
 | | Statement |
 |---|---|
@@ -285,6 +292,7 @@ it is editable and coloured, with a line number per line), and Design brings the
 | C15 | In Code mode the designer MUST show the active mockup's code and its diagnostics in a code view (R-TOOL-008) in place of the view, keeping the side panels, the code view joined to the session for editing (R-TOOL-009). |
 | C16 | The gallery panel MUST hold a `mockitdown-gallery` (R-TOOL-004) that joins the designer's session and takes its `import-base`, and until the inspector exists the properties panel MUST hold a placeholder naming the first selected element. |
 | C17 | The designer MUST expose the property `rendered`, a promise that resolves once its outline, its view and, in Preview mode, its previews are rendered, and MUST pass its `import-base` and `asset-base` attributes on to its view, outline and previews. |
+| C18 | The designer MUST take the attribute `help-href` and the property `helpHref` reflecting it; when it is a non-empty string the toolbar MUST end with a link (`part="help"`, text Help) to that address, and when it is absent or empty the toolbar MUST show no Help link. |
 | V1 | On `pages/designer.html`, deleting the selected button fires one `mockitdown-change` with its text edits, and `toJSON()` returns the sample document with only that button's lines removed. |
 
 ---
@@ -848,6 +856,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C18 the help-href attribute and the toolbar's Help link, TC-3 |
 | 0.13.20 | 2026-11-28 | as built (#41): Preview mode shows the mockups on the canvas and its list reveals each frame (C9) |
 | 0.13.19 | 2026-11-28 | as built (#40): entries in the session's order with their parts (C1); mockitdown-reveal for an entry with no node (C5); the designer reveals in the dock or Code mode (C6); imported-file and unlocated diagnostics lead nowhere (C7); the rules in mockitdown/design, columns in code points (C8); the count button, the problems part and diagnosticsOpen (C9); TC-1 names its tests (IT-68); as built (#40): the status bar's diagnostic count is a button opening the diagnostics list (C12) |
 | 0.13.18 | 2026-11-28 | as built (#39): Code mode's code view is editable, joined to the session by two-way editing (C15); TC-2: code.spec.mjs checks it is editable; as built (#39): typed text is applied 300 ms after the last keystroke or when the focus leaves, coalesced as code (C1); broken code: the status bar names the first error, outline and editor show the last valid code read-only, edits, commands and drops refused (C3); only the pointer and navigation keys select by the caret, nothing outside every node, typing never selects (C4); typed text waiting is kept past other edits (C5); CodeSync in mockitdown/design holds the rules (C9); session parses, validCode, nodeAt, selectionSpan (C10); the dock toggle, docked and codeView (C11); TC-1, TC-2 name their tests (IT-67); as built (#39): Edit in code for an if, a ForEach, a struct's call or a code-only value, part edit-in-code, dispatching mockitdown-edit-in-code on which the designer switches to Code mode and reveals the span; the model's editInCode (C11); TC-3 names its tests (IT-67); as built (#39): applyEdits keeps the caret, selection and lines in view and sends no input event (C14); mark(range) marks a span without the focus (C15); mockitdown-caret on pointer release and navigation keys (C16); TC-1: Code mode is editable |
@@ -865,6 +874,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.13.20 | 2026-11-28 | as built (#41): Preview mode shows the mockups on the canvas and its list reveals each frame (C9) |
 | 0.13.19 | 2026-11-28 | as built (#40): entries in the session's order with their parts (C1); mockitdown-reveal for an entry with no node (C5); the designer reveals in the dock or Code mode (C6); imported-file and unlocated diagnostics lead nowhere (C7); the rules in mockitdown/design, columns in code points (C8); the count button, the problems part and diagnosticsOpen (C9); TC-1 names its tests (IT-68); as built (#40): the status bar's diagnostic count is a button opening the diagnostics list (C12) |
 | 0.13.18 | 2026-11-28 | as built (#39): Code mode's code view is editable, joined to the session by two-way editing (C15); TC-2: code.spec.mjs checks it is editable; as built (#39): typed text is applied 300 ms after the last keystroke or when the focus leaves, coalesced as code (C1); broken code: the status bar names the first error, outline and editor show the last valid code read-only, edits, commands and drops refused (C3); only the pointer and navigation keys select by the caret, nothing outside every node, typing never selects (C4); typed text waiting is kept past other edits (C5); CodeSync in mockitdown/design holds the rules (C9); session parses, validCode, nodeAt, selectionSpan (C10); the dock toggle, docked and codeView (C11); TC-1, TC-2 name their tests (IT-67); as built (#39): Edit in code for an if, a ForEach, a struct's call or a code-only value, part edit-in-code, dispatching mockitdown-edit-in-code on which the designer switches to Code mode and reveals the span; the model's editInCode (C11); TC-3 names its tests (IT-67); as built (#39): applyEdits keeps the caret, selection and lines in view and sends no input event (C14); mark(range) marks a span without the focus (C15); mockitdown-caret on pointer release and navigation keys (C16); TC-1: Code mode is editable |
 | 0.13.17 | 2026-11-28 | as built (#38): Code mode shows the active mockup's code and diagnostics in a read-only mockitdown-code (R-TOOL-008) until R-TOOL-009 (C15); as built (#38): highlight(source) in the core lexer colours implicit members and unreadable text and never throws (C10); the caret line's messages shown as text (C4); brackets in strings and comments ignored (C5); Tab alone inserts a unit (C6); exactly one input event per change, none for value (C7); readonly and appearance (C11); the browser's insertText keeps native undo (C12); the written text is the first value (C13); TC-1, TC-2 name their tests (IT-66) |

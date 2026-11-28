@@ -2,15 +2,15 @@
 id: F-14
 title: Example site as user guide and end-to-end test
 status: active
-version: 0.12.0
-rev: 5
+version: 0.17.0
+rev: 6
 page: FEAT.2
 slot: features
 order: 7
 family: rendering
-source: [SRC-2, SRC-6]
-hash: 7593030c7400
-refs: [F-18, F-3, UC-2]
+source: [SRC-2, SRC-6, SRC-24]
+hash: cbea1259dcd0
+refs: [F-18, F-22, F-3, UC-2]
 requires: [F-3, F-18]
 ---
 
@@ -19,7 +19,7 @@ C1: The repository contains an example documentation site, built with Zensical, 
 C2: Each pack page shows user interfaces of varied complexity, from single controls to complete screens, following common UI design patterns of that framework.
 C3: The site also demonstrates the language, custom components and imported libraries, images, appearance modes and the Elements table.
 C4: Every mockup on the example site renders without errors or warnings, and the site builds; automated tests verify both.
-C5: The published documentation has a tab bar in its header with six sections — User guide (the example site), Gallery (the pack gallery, F-18), Definition, Specification, Implementation and Reference — each with its own navigation menu.
+C5: The published documentation has a tab bar in its header with seven sections — User guide (the example site), Designer (the designer demo, F-22), Gallery (the pack gallery, F-18), Definition, Specification, Implementation and Reference — each with its own navigation menu.
 C6: The Reference section has one page per shipped pack showing every element the pack offers rendered in its style, with its role, arguments, defaults and variants, generated from the pack definitions.
 C7: The retro pages are listed in chronological order of the system they imitate.
 C8: The User guide starts with an Installation page covering the Python package and the TypeScript web components: how to install each, and how to build a documentation page with embedded mockups — chiefly a Zensical or MkDocs site with the Python extension, and a plain HTML page with the web components.
