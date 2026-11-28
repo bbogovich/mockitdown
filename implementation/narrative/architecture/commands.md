@@ -33,13 +33,14 @@ flowchart LR
 
 | File | What it holds |
 |---|---|
-| `typescript/src/design/session.ts` | `selectRange`, `toggleSelected`, `copy`, `cut` (`CutResult`), `duplicate`, `paste`, `moveUp`, `moveDown`; the private `moveBy`, `clicked`, `selectedNodes`, `accepts`, `applyOps` (a command's operations as one step, `OpOf`), and the helpers `usedIdentifiers`, `freshIdentifiers`, `pastedViews`, `notPlaced` |
+| `typescript/src/design/session.ts` | `selectRange`, `toggleSelected`, `copy`, `cut` (`CutResult`), `duplicate`, `paste`, `moveUp`, `moveDown`; the private `moveBy`, `clicked`, `applyOps` (a command's operations as one step, `OpOf`), and the helpers `usedIdentifiers`, `freshIdentifiers`, `pastedViews`, `notPlaced` |
 | `typescript/src/core/syntax/edit.ts` | `nodeCode(tree, node)` (a node's code at column 0, as a move carries it) and `identifiersOf(node)` (its `.id` strings), exported from `core/syntax` |
 | `typescript/src/design/index.ts` | exports `CutResult` |
 | `typescript/src/elements/outline.ts` | `#onClick` passes Shift (`range`) or Cmd/Ctrl (`toggle`) to `#choose` |
 | `typescript/src/elements/editor.ts` | `#onClick`: Shift- or Cmd/Ctrl-click on the innermost element under the pointer |
 | `typescript/src/elements/designer.ts` | `#onKey` (the command keys, Cmd/Ctrl+G and Shift+Cmd/Ctrl+G with `WRAP_DEFAULT`), `#toClipboard`, `#paste`, `#copied` |
-| `typescript/src/design/session.ts` (#37) | `wrap`, `unwrap`, `convert`, `extractComponent`, `commands` (`DesignCommand`), `run` (`CommandArgs`, `CommandName`), `WRAP_DEFAULT`; the private `runPlan`, `placedSelection`, `planWrap`, `planUnwrap`, `planConvert`, `checkExtractSelection`, `planExtract`; `applyOps` takes a `TextStep` (`{op: "text", edits}`, re-parsed) and a selection function; helpers `holderOf`, `article`, `collectDeclarations`, `freeNames` |
+| `typescript/src/design/session.ts` (#37) | `wrap`, `unwrap`, `convert`, `extractComponent`, `commands` (`DesignCommand`), `run` (`CommandArgs`, `CommandName`), `WRAP_DEFAULT`; the private `runPlan`, which applies a plan from `command-plans.ts`; `applyOps` takes a `TextStep` (`{op: "text", edits}`, re-parsed) and a selection function; helpers `holderOf`, `article`, `collectDeclarations`, `freeNames` |
+| `typescript/src/design/command-plans.ts` (#92) | the command planners, pure functions that read the session through `PlanContext` (`selection`, `isContainer`) and return a `CommandPlan` or an `EditRefusal`, changing nothing: `selectedNodes`, `placedSelection`, `rulesFor`, `packElement`, `planWrap`, `planUnwrap`, `planConvert`, `checkExtractSelection`, `planExtract`, `accepts`; not exported from `mockitdown/design`, and it does not import `session.ts` |
 | `typescript/src/core/roles.ts` (#37) | `labelUnderstood(pack, element, label)` and `ACTION_LABELS`: the value-independent part of R-EVAL-004.C7, which the evaluator's `understood` now calls and convert uses |
 
 ## How it works
@@ -162,3 +163,4 @@ and `python/tests/test_clipboard.py` (that text in a fence, F-19.AC10). IT-65:
 | 0.3.59 | 2026-11-28 | The mockup commands in `commands` and `run` (R-EDIT-009.C8, R-TOOL-013.C4; #43) |
 | 0.3.68 | 2026-11-28 | Copied identifiers named `x-copy`, then `x-copy-<n>`, through `copyName` (R-EDIT-008.C2, C11; #88) |
 | 0.3.69 | 2026-11-28 | New Section and Delete Section in `commands` and `run` (R-EDIT-009.C8, R-TOOL-014.C13; #90) |
+| 0.3.71 | 2026-11-28 | `session.ts` split, part 2 of 4: the command planners in `design/command-plans.ts`, called by `DesignSession`, which applies the plans as one step and keeps every editing rule (A-WEB-5.K2); behaviour unchanged (#92) |
