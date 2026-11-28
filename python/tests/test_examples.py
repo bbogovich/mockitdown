@@ -104,6 +104,17 @@ class ReferencePagesTests(unittest.TestCase):
         self.assertEqual(res.returncode, 0,
                          res.stdout + res.stderr + "\nrun: python tools/gen_reference.py")
 
+    def test_a_pack_page_ends_with_its_trademark_notice(self):  # R-PACK-008 TC-3 step 3 (C11)
+        mac = (SITE / "docs" / "reference" / "mac-classic.md").read_text(encoding="utf-8")
+        self.assertTrue(mac.endswith("\n## Trademarks\n\n"
+                                     "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.\n"), mac[-300:])
+        xp = (SITE / "docs" / "reference" / "winxp.md").read_text(encoding="utf-8")
+        self.assertTrue(xp.endswith("\n## Trademarks\n\nMicrosoft, Windows and the Windows logo are trademarks of"
+                                    " the Microsoft group of companies.\n"), xp[-300:])
+        for pid in ("base", "mui", "nls"):
+            with self.subTest(pack=pid):
+                self.assertNotIn("## Trademarks", (SITE / "docs" / "reference" / f"{pid}.md").read_text(encoding="utf-8"))
+
     def test_hidden_packs_have_egg_pages_only(self):  # R-PACK-010 TC-1 step 3 (C2, C3)
         mkdocs = (SITE / "mkdocs.yml").read_text(encoding="utf-8")
         nav = mkdocs[mkdocs.index("\nnav:"):]
@@ -126,6 +137,12 @@ class ZensicalBuildTests(unittest.TestCase):
         self.assertIn("<title>Language tour", tour)  # no CSS leaked into titles / heading ids
         self.assertEqual(tour.count("<style data-mockitdown"), 1)
         self.assertIn("calc(16 * var(--u))", tour)
+        # R-PACK-008 TC-3 step 3 (C11): the built pack page ends with its notice
+        mac = (SITE / "site" / "reference" / "mac-classic" / "index.html").read_text(encoding="utf-8")
+        body = mac[mac.index('id="trademarks"'):]
+        self.assertIn("Apple, the Apple logo and Macintosh are trademarks of Apple Inc.", body)
+        self.assertNotIn('class="mkd-', body)                         # after every element
+        self.assertNotIn('id="trademarks"', (SITE / "site" / "reference" / "base" / "index.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

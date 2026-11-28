@@ -349,3 +349,18 @@ test("TC-12: an entry's variant file is shown for its pack and its omit hides it
   expect(await page.evaluate(() => window.packGallery.source("chat"))).toBeNull();
   expect(errors).toEqual([]);
 });
+
+// R-WEB-004 TC-12 (C35), R-PACK-008 TC-3 step 2 (C11): the pack's facts carry its trademark notice when it
+// declares one, and nothing in its place when it does not. The notices are written here by hand.
+test("TC-12: the facts of a pack drawing real logos show its trademark notice; base shows none (C35)", async ({ page }) => {
+  const errors = await open(page, "#pack=mac-classic");
+  const notice = page.locator(".pack-head .trademarks");
+  await expect(notice).toHaveText("Apple, the Apple logo and Macintosh are trademarks of Apple Inc.");
+  await page.evaluate(() => window.packGallery.select("winxp"));
+  await expect(notice).toHaveText("Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.");
+  await page.evaluate(() => window.packGallery.select("base"));
+  await expect(page.locator("#pack-title")).toHaveText("Wireframe");
+  await expect(notice).toHaveCount(0);
+  await expect(page.locator(".pack-head")).not.toContainText("trademark");
+  expect(errors).toEqual([]);
+});

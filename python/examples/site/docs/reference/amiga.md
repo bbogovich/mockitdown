@@ -2108,3 +2108,7 @@ ZStack() { Text("Content"); Button("Action") }
 </div>
 
 </div>
+
+## Trademarks
+
+Amiga and the Amiga logo are trademarks of Amiga Corporation.

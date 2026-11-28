@@ -3,6 +3,7 @@
   "name": "Android · Jetpack Compose",
   "framework": "Jetpack Compose · Material 3 Expressive (baseline scheme)",
   "version": "Compose Material 3 1.4 · Android 16",
+  "trademarks": "Android and the Android logo are trademarks of Google LLC.",
   "modules": ["Android", "JetpackCompose", "Compose", "Material3"],
   "device": "phone",
   "chrome": {"phone": "android", "phone-landscape": "android", "tablet": "android", "tablet-portrait": "android", "desktop": "none", "wide": "none"},

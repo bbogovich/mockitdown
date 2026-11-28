@@ -10,6 +10,7 @@
  "device": "desktop",
  "chrome": "none",
  "group": "Core",
+ "trademarks": null,
  "elements": [
   {
    "name": "Accordion",

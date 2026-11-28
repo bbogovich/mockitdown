@@ -2642,3 +2642,7 @@ ZStack() { Text("Content"); Button("Action") }
 </div>
 
 </div>
+
+## Trademarks
+
+Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.

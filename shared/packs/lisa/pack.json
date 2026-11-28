@@ -3,6 +3,7 @@
   "name": "Lisa Office System",
   "framework": "Apple Lisa Office System (Lisa 7/7), 1983 – 1985, 1-bit",
   "version": "Office System 3.1",
+  "trademarks": "Apple, the Apple logo and Lisa are trademarks of Apple Inc.",
   "modules": [
     "Lisa",
     "LisaOffice"

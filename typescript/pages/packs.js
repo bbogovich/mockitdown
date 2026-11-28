@@ -221,7 +221,8 @@ async function showPack(id) {
         h("li", {}, "import ", ref.modules.map((m, i) => [i ? " " : "", h("code", {}, m)])),
         h("li", {}, "device ", h("b", {}, ref.device)),
         h("li", {}, "chrome ", h("b", {}, ref.chrome)),
-        ref.group ? h("li", {}, "group ", h("b", {}, ref.group)) : null)),
+        ref.group ? h("li", {}, "group ", h("b", {}, ref.group)) : null),
+      ref.trademarks ? h("p", { class: "trademarks" }, ref.trademarks) : null),
     h("div", { class: "tabs", role: "tablist", "aria-label": `${ref.name} content` },
       TABS.map(([tab, label]) => h("button", {
         type: "button", role: "tab", id: `tabbtn-${tab}`, "aria-controls": `tab-${tab}`, dataset: { tab },

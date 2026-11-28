@@ -3,6 +3,7 @@
   "name": "Mac OS X Aqua (2001)",
   "framework": "Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon)",
   "version": "Mac OS X 10.2",
+  "trademarks": "Apple, the Apple logo, Mac OS X and Aqua are trademarks of Apple Inc.",
   "modules": [
     "Aqua",
     "MacOSX",

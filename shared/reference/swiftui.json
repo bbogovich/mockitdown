@@ -9,6 +9,7 @@
  "device": "phone",
  "chrome": "ios",
  "group": "Mobile",
+ "trademarks": "Apple, the Apple logo, iPhone, iPad, Mac and SwiftUI are trademarks of Apple Inc.",
  "elements": [
   {
    "name": "ActionSheet",

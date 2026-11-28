@@ -12,6 +12,7 @@
  "device": "desktop",
  "chrome": "window",
  "group": "Retro",
+ "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
  "elements": [
   {
    "name": "AllProgramsButton",

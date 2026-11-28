@@ -2594,3 +2594,7 @@ ZStack() { Text("Content"); Button("Action") }
 </div>
 
 </div>
+
+## Trademarks
+
+Apple, the Apple logo, Apple IIGS and GS/OS are trademarks of Apple Inc.

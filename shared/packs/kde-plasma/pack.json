@@ -3,6 +3,7 @@
   "name": "KDE Plasma (Breeze)",
   "framework": "KDE Plasma 6 apps · Kirigami (KF6) and Qt Widgets · Breeze style, Breeze Light / Breeze Dark colours",
   "version": "Plasma 6.2 · KDE Frameworks 6",
+  "trademarks": "KDE and the K Desktop Environment logo are registered trademarks of KDE e.V.",
   "modules": ["KDE", "Plasma", "Breeze", "Kirigami", "KF6"],
   "device": "desktop",
   "chrome": {"desktop": "kde", "wide": "kde", "tablet": "kde", "phone": "none"},

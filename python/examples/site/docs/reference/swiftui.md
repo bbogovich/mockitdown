@@ -2596,3 +2596,7 @@ ZStack() { Text("Content"); Button("Action") }
 </div>
 
 </div>
+
+## Trademarks
+
+Apple, the Apple logo, iPhone, iPad, Mac and SwiftUI are trademarks of Apple Inc.

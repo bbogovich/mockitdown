@@ -3,6 +3,7 @@
   "name": "Windows XP (Luna)",
   "framework": "Windows XP · Luna Blue visual style (Win32 common controls v6, shell)",
   "version": "Windows XP (2001)",
+  "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
   "modules": [
     "WindowsXP",
     "WinXP",

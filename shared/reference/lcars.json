@@ -11,6 +11,7 @@
  "device": "desktop",
  "chrome": "none",
  "group": null,
+ "trademarks": null,
  "elements": [
   {
    "name": "Alert",

@@ -2344,3 +2344,7 @@ ZStack() { Text("Content"); Button("Action") }
 </div>
 
 </div>
+
+## Trademarks
+
+Apple, the Apple logo, Macintosh and Mac OS are trademarks of Apple Inc.

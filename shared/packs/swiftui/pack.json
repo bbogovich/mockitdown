@@ -3,6 +3,7 @@
   "name": "SwiftUI",
   "framework": "SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass)",
   "version": "iOS 26 SDK",
+  "trademarks": "Apple, the Apple logo, iPhone, iPad, Mac and SwiftUI are trademarks of Apple Inc.",
   "modules": ["SwiftUI"],
   "device": "phone",
   "chrome": {

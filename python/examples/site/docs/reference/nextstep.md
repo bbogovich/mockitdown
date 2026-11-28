@@ -2752,3 +2752,7 @@ ZStack() { Text("Content"); Button("Action") }
 </div>
 
 </div>
+
+## Trademarks
+
+NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.

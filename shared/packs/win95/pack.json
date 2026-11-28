@@ -3,6 +3,7 @@
   "name": "Windows 95",
   "framework": "Windows 95 · Win32 shell and common controls (Windows Standard colour scheme)",
   "version": "Windows 95 (1995)",
+  "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
   "modules": [
     "Windows95",
     "Win95",

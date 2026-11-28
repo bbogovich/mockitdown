@@ -2206,3 +2206,7 @@ ZStack() { Text("Content"); Button("Action") }
 </div>
 
 </div>
+
+## Trademarks
+
+Apple, the Apple logo and Lisa are trademarks of Apple Inc.

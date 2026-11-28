@@ -12,6 +12,7 @@
  "device": "desktop",
  "chrome": "window",
  "group": "Retro",
+ "trademarks": "Apple, the Apple logo, Mac OS X and Aqua are trademarks of Apple Inc.",
  "elements": [
   {
    "name": "Alert",

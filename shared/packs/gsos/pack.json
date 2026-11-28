@@ -3,6 +3,7 @@
   "name": "GS/OS (Apple IIgs)",
   "framework": "Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993)",
   "version": "System 6.0.1",
+  "trademarks": "Apple, the Apple logo, Apple IIGS and GS/OS are trademarks of Apple Inc.",
   "modules": [
     "GSOS",
     "AppleIIgs",

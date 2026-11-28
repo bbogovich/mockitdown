@@ -12,6 +12,7 @@
  "device": "desktop",
  "chrome": "window",
  "group": "Retro",
+ "trademarks": null,
  "elements": [
   {
    "name": "AppointmentList",

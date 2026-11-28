@@ -12,6 +12,7 @@
  "device": "desktop",
  "chrome": "gnome",
  "group": "Desktop",
+ "trademarks": "GNOME and the GNOME logo are trademarks of the GNOME Foundation.",
  "elements": [
   {
    "name": "AboutDialog",

@@ -319,5 +319,62 @@ class CoreVocabularyTests(unittest.TestCase):
         self.assertNotIn("mkd-chrome", re.sub(r'data-chrome="none"', "", out))
 
 
+#: R-PACK-008.TC-3: an element, icon or glyph name that says it draws a logo (``logout`` and Qt's
+#: ``SP_DialogOkButton`` are not one), and the Amiga key in a pack's stylesheet.
+LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
+LOGO_CSS = re.compile(r"Amiga[- ]key", re.I)
+#: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
+DRAWS_A_LOGO = {"amiga", "gsos", "mac-classic", "macos9", "swiftui", "vista", "win95", "winxp"}
+#: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
+#: operating-system packs whose logos the follow-up issues draw (#109–#128).
+NOTICES = {
+    "amiga": "Amiga and the Amiga logo are trademarks of Amiga Corporation.",
+    "mac-classic": "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.",
+    "winxp": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
+}
+WITH_NOTICE = DRAWS_A_LOGO | {"lisa", "nextstep", "win31", "aqua", "fluent", "android", "gtk", "kde-plasma"}
+
+
+class TrademarkTests(PackDirTest):
+    """R-PACK-008 TC-3 step 1 (C11), R-PACK-002 TC-1 (C1): the `trademarks` notice."""
+
+    def test_the_key_is_read_and_inherited(self):  # R-PACK-002 TC-1 (C1), R-PACK-008 TC-3 (C11)
+        self.pack("acme", {"trademarks": "Acme is a trademark of Acme Inc."})
+        self.pack("child", {"extends": "acme"})
+        self.pack("own", {"extends": "acme", "trademarks": "Own is a trademark of Own Ltd."})
+        reg = PackRegistry((self.dir,))
+        self.assertEqual(reg.get("acme").trademarks, "Acme is a trademark of Acme Inc.")
+        self.assertEqual(reg.get("child").trademarks, "Acme is a trademark of Acme Inc.")
+        self.assertEqual(reg.get("own").trademarks, "Own is a trademark of Own Ltd.")
+        self.assertEqual(reg.get("base").trademarks, "")
+
+    def test_every_pack_drawing_a_logo_declares_a_notice(self):  # TC-3 step 1 (C11)
+        reg = PackRegistry()
+        drawing = set()
+        for pid in reg.ids():
+            d = BUILTIN_DIR / pid
+            raw = json.loads((d / "pack.json").read_text(encoding="utf-8"))
+            names = [*raw.get("elements", {}), *raw.get("icons", {}), *raw.get("glyphs", {}),
+                     *(raw.get("period") or {}).get("icons", {})]
+            css = (d / "pack.css").read_text(encoding="utf-8") if (d / "pack.css").is_file() else ""
+            if any(LOGO_NAME.search(n) for n in names) or LOGO_CSS.search(css):
+                drawing.add(pid)
+        self.assertEqual(drawing, DRAWS_A_LOGO)
+        for pid in sorted(drawing | WITH_NOTICE):
+            with self.subTest(pack=pid):
+                raw = json.loads((BUILTIN_DIR / pid / "pack.json").read_text(encoding="utf-8"))
+                notice = raw.get("trademarks")
+                self.assertIsInstance(notice, str)
+                self.assertRegex(notice, r"\btrademarks? of \S")                       # names an owner
+                self.assertEqual(reg.get(pid).trademarks, notice)
+        for pid, notice in NOTICES.items():
+            self.assertEqual(reg.get(pid).trademarks, notice, pid)
+
+    def test_packs_without_a_logo_declare_none(self):  # TC-3 step 1 (C11)
+        reg = PackRegistry()
+        for pid in ("base", "mui", "bootstrap", "nls", "win1", "lcars"):
+            self.assertEqual(reg.get(pid).trademarks, "", pid)
+
+
 if __name__ == "__main__":
     unittest.main()

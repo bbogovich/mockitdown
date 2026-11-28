@@ -12,6 +12,7 @@
  "device": "desktop",
  "chrome": "none",
  "group": "Retro",
+ "trademarks": "Amiga and the Amiga logo are trademarks of Amiga Corporation.",
  "elements": [
   {
    "name": "BoolGadget",

@@ -10,6 +10,7 @@
  "device": "desktop",
  "chrome": "none",
  "group": "Retro",
+ "trademarks": "Apple, the Apple logo and Lisa are trademarks of Apple Inc.",
  "elements": [
   {
    "name": "Alert",

@@ -23,12 +23,15 @@ R-WEB-004): `shared/reference/<pack>.json` per pack, hidden packs included (R-PA
 `shared/reference/index.json` with the menu groups. Shape of `<pack>.json`::
 
     {"id", "name", "framework", "version", "modules": [...], "device", "chrome", "group",
-     "elements": [{"name", "role", "params": [...], "defaults": {...}, "variants": [...], "doc",
+     "trademarks": "<notice>" | null, "elements": [{"name", "role", "params": [...], "defaults": {...}, "variants": [...], "doc",
                    "own": bool, "sample": "<source>", "variants_sample": "<source>" | null}, ...]}
 
 Elements are in page order: the pack's own elements first, then the inherited core vocabulary, each
 sorted by name. `index.json` is `{"groups": [{"title", "packs": [id, ...]}, ...], "hidden": [id, ...]}`,
 the hidden packs sorted by id and in no group; a hidden pack's `group` is null.
+
+A pack that declares a `trademarks` notice (R-PACK-008.C11) has it at the foot of its page, under
+"Trademarks", and in its JSON; `trademarks` is null for a pack without one.
 """
 
 from __future__ import annotations
@@ -323,6 +326,8 @@ def page(pid: str, elements: list[dict] | None = None) -> str:
     if core:
         out += ["## Core vocabulary in this style", ""]
         out += _grid([element_block(n, p.elements[n], pid, False, data[n]) for n in core])
+    if p.trademarks:  # R-PACK-008.C11: the notice at the foot of the page
+        out = [*"\n".join(out).rstrip().split("\n"), "", "## Trademarks", "", p.trademarks]
     return "\n".join(out).rstrip() + "\n"
 
 
@@ -399,7 +404,7 @@ def pack_json(pid: str, group: str | None, elements: list[dict]) -> str:
     p = registry().get(pid)
     return _json({"id": p.id, "name": p.name, "framework": p.framework, "version": p.version,
                   "modules": list(p.modules), "device": p.device, "chrome": p.chrome_for(p.device),
-                  "group": group, "elements": elements})
+                  "group": group, "trademarks": p.trademarks or None, "elements": elements})
 
 
 def files() -> dict[Path, str]:

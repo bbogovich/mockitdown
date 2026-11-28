@@ -208,6 +208,16 @@ class ReferenceJsonTests(unittest.TestCase):
                                       "sample", "variants_sample"})
 
 
+    def test_the_trademark_notice_is_in_the_reference_data(self):  # R-PACK-008 TC-3 step 2 (C11), R-WEB-004 TC-12 (C35)
+        import json
+        ref = lambda pid: json.loads((SHARED / "reference" / f"{pid}.json").read_text(encoding="utf-8"))
+        self.assertEqual(ref("mac-classic")["trademarks"],
+                         "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.")
+        self.assertEqual(ref("winxp")["trademarks"],
+                         "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.")
+        self.assertIsNone(ref("base")["trademarks"])
+        self.assertIsNone(ref("lcars")["trademarks"])
+
     def test_hidden_packs_have_reference_data(self):  # R-PACK-010 TC-1 step 2 (C2)
         import json
         from mockitdown.packs import registry

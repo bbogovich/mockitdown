@@ -13,6 +13,7 @@
  "device": "desktop",
  "chrome": "windows",
  "group": "Desktop",
+ "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
  "elements": [
   {
    "name": "AnimatedVisualPlayer",

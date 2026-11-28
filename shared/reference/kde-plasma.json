@@ -13,6 +13,7 @@
  "device": "desktop",
  "chrome": "kde",
  "group": "Desktop",
+ "trademarks": "KDE and the K Desktop Environment logo are registered trademarks of KDE e.V.",
  "elements": [
   {
    "name": "AbstractCard",

@@ -3146,3 +3146,7 @@ ZStack() { Text("Content"); Button("Action") }
 </div>
 
 </div>
+
+## Trademarks
+
+KDE and the K Desktop Environment logo are registered trademarks of KDE e.V.

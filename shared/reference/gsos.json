@@ -11,6 +11,7 @@
  "device": "desktop",
  "chrome": "window",
  "group": "Retro",
+ "trademarks": "Apple, the Apple logo, Apple IIGS and GS/OS are trademarks of Apple Inc.",
  "elements": [
   {
    "name": "AboutBox",

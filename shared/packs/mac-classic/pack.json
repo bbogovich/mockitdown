@@ -3,6 +3,7 @@
   "name": "Macintosh (System 6)",
   "framework": "Classic Macintosh system software, System 1 – System 6 (1984 – 1991), 1-bit",
   "version": "System 6.0.8",
+  "trademarks": "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.",
   "modules": [
     "MacClassic",
     "System6",

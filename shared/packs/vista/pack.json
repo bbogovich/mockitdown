@@ -3,6 +3,7 @@
   "name": "Windows Vista / 7 (Aero)",
   "framework": "Windows Vista / Windows 7 · Aero Glass (common controls v6, Explorer, Task Dialog, UAC)",
   "version": "Windows Vista (2007) – Windows 7 (2009)",
+  "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
   "modules": [
     "WindowsVista",
     "Vista",

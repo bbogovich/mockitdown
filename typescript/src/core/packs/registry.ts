@@ -100,6 +100,8 @@ export class Pack {
   glyphs: PyDict<Value> = new PyDict();
   /** The period rules (R-PACK-031.C1), the pack's own or its parent's; null for a pack without them. */
   period: PyDict<Value> | null = null;
+  /** The trademark notice (R-PACK-008.C11), the pack's own or its parent's; "" for a pack without one. */
+  trademarks = "";
   /** This pack's own stylesheet text (not its ancestors'). */
   css = "";
   /** Hidden packs (easter eggs) work everywhere but are left out of listings. */
@@ -308,6 +310,8 @@ export class PackRegistry {
     pack.glyphs = merge(parent?.glyphs, "glyphs");
     const period = raw.get("period", null);
     pack.period = period instanceof PyDict ? period : (parent ? parent.period : null);
+    const trademarks = raw.get("trademarks", "");
+    pack.trademarks = trademarks ? String(trademarks) : (parent ? parent.trademarks : "");
     pack.css = data.css ?? "";
     pack.hidden = pyBool(raw.get("hidden", false));
     pack.own_elements = [...own.keys()];

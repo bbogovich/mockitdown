@@ -3084,3 +3084,7 @@ ZStack() { Text("Content"); Button("Action") }
 </div>
 
 </div>
+
+## Trademarks
+
+GNOME and the GNOME logo are trademarks of the GNOME Foundation.

@@ -3,6 +3,7 @@
   "name": "Fluent (WinUI 3)",
   "framework": "Fluent 2 · WinUI 3 (Windows 11 desktop apps)",
   "version": "Windows App SDK 1.8",
+  "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
   "modules": ["WinUI", "FluentUI", "Fluent", "WindowsAppSDK", "Microsoft.UI.Xaml"],
   "device": "desktop",
   "chrome": {"desktop": "windows", "wide": "windows", "tablet": "windows", "phone": "none"},

@@ -13,6 +13,7 @@
  "device": "desktop",
  "chrome": "windows",
  "group": "Desktop",
+ "trademarks": null,
  "elements": [
   {
    "name": "Action",

@@ -11,6 +11,7 @@
  "device": "desktop",
  "chrome": "none",
  "group": "Retro",
+ "trademarks": "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.",
  "elements": [
   {
    "name": "Alert",

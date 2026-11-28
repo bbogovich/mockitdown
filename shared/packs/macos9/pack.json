@@ -3,6 +3,7 @@
   "name": "Mac OS 9 (Platinum)",
   "framework": "Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001)",
   "version": "Mac OS 9.2",
+  "trademarks": "Apple, the Apple logo, Macintosh and Mac OS are trademarks of Apple Inc.",
   "modules": [
     "MacOS9",
     "Platinum",

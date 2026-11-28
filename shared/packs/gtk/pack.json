@@ -3,6 +3,7 @@
   "name": "GTK 4 · libadwaita",
   "framework": "GTK 4 with libadwaita and the Adwaita stylesheet (GNOME 48/49)",
   "version": "GTK 4.18 · libadwaita 1.7/1.8",
+  "trademarks": "GNOME and the GNOME logo are trademarks of the GNOME Foundation.",
   "modules": ["Gtk", "Adwaita", "Libadwaita", "GNOME"],
   "device": "desktop",
   "chrome": {"desktop": "gnome", "wide": "gnome", "tablet": "gnome", "phone": "none"},

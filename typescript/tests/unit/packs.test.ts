@@ -53,3 +53,18 @@ test("pack errors: missing role, self-extension, unknown parent", () => {
     core.registry.clearRegistered();
   }
 });
+
+// R-PACK-008 TC-3 (C11), R-PACK-002 (C1): the `trademarks` notice is read, inherited when a pack declares none,
+// and empty for a pack without one; the TypeScript half of python/tests/test_pack_registry.py.
+test("the trademarks notice is read from pack.json and inherited", () => {
+  core.registerPack(JSON.stringify({ id: "tm-a", trademarks: "Acme is a trademark of Acme Inc." }), "");
+  core.registerPack(JSON.stringify({ id: "tm-b", extends: "tm-a" }), "");
+  try {
+    assert.equal(core.registry.get("tm-a").trademarks, "Acme is a trademark of Acme Inc.");
+    assert.equal(core.registry.get("tm-b").trademarks, "Acme is a trademark of Acme Inc.");
+    assert.equal(core.registry.get("base").trademarks, "");
+    assert.equal(core.registry.get("mac-classic").trademarks, "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.");
+  } finally {
+    core.registry.clearRegistered();
+  }
+});

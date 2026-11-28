@@ -12,6 +12,7 @@
  "device": "phone",
  "chrome": "android",
  "group": "Mobile",
+ "trademarks": "Android and the Android logo are trademarks of Google LLC.",
  "elements": [
   {
    "name": "AlertDialog",

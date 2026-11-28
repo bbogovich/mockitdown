@@ -3216,3 +3216,7 @@ ZStack() { Text("Content"); Button("Action") }
 </div>
 
 </div>
+
+## Trademarks
+
+Android and the Android logo are trademarks of Google LLC.

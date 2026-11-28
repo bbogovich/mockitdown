@@ -3,6 +3,7 @@
   "name": "NeXTSTEP",
   "framework": "NeXTSTEP 3.x Application Kit / OPENSTEP 4 · Workspace Manager (1989–1997)",
   "version": "NeXTSTEP 3.3",
+  "trademarks": "NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.",
   "modules": [
     "NeXTSTEP",
     "AppKitNeXT",

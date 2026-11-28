@@ -3,6 +3,7 @@
   "name": "Windows 3.1",
   "framework": "Windows 3.1 / Windows for Workgroups 3.11 (Win16, Windows Default colour scheme)",
   "version": "3.11",
+  "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
   "modules": [
     "Windows31",
     "Win31",

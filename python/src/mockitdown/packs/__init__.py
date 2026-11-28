@@ -27,6 +27,8 @@ element names, maps them onto roles with default attributes, and restyles the ro
                         name → own glyph name), ``iconFallback`` (an own glyph name or "text") and
                         ``imagery`` ("dither-1bit", "dither-palette", "placeholder" or "photo")
     attrs               argument label → attribute name it stands for (e.g. "placeholderText": "placeholder")
+    trademarks          the trademark notice of a pack that draws real logos or icons, naming each mark and its
+                        owner (R-PACK-008.C11, ADR-16.D3); the parent's when the pack declares none
 
 Site-defined packs are loaded from extra directories (``pack_paths``) with the same layout.
 """
@@ -91,6 +93,8 @@ class Pack:
     glyphs: dict[str, str] = field(default_factory=dict)
     #: The period rules (R-PACK-031.C1), the pack's own or its parent's; None for a pack without them.
     period: dict | None = None
+    #: The trademark notice (R-PACK-008.C11), the pack's own or its parent's; "" for a pack without one.
+    trademarks: str = ""
     directory: Path | None = None
     #: Hidden packs (easter eggs) work everywhere but are left out of listings.
     hidden: bool = False
@@ -215,6 +219,7 @@ class PackRegistry:
             attrs={**(parent.attrs if parent else {}), **raw.get("attrs", {})},
             glyphs={**(parent.glyphs if parent else {}), **raw.get("glyphs", {})},
             period=raw["period"] if isinstance(raw.get("period"), dict) else (parent.period if parent else None),
+            trademarks=str(raw.get("trademarks") or (parent.trademarks if parent else "")),
             directory=d,
             hidden=bool(raw.get("hidden", False)),
             own_elements=tuple(own),

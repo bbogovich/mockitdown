@@ -16,6 +16,7 @@
  "device": "desktop",
  "chrome": "browser",
  "group": "Web",
+ "trademarks": null,
  "elements": [
   {
    "name": "ActionListItem",
