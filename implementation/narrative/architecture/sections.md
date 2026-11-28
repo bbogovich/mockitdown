@@ -1,6 +1,6 @@
 ---
 title: Sections and the saved view
-impl_version: 0.3.73
+impl_version: 0.3.74
 status: draft
 updated: 2026-11-28
 page_id: IMPL.SECTIONS
@@ -40,7 +40,8 @@ flowchart LR
 | `typescript/src/design/sections.ts` | the rules, no DOM: `SECTION_MARGIN` (40), `SECTION_MIN` (40), `SECTION_EDGES`, `EMPTY_SECTION_NAME`, `newSectionName`, `sectionAround`, `liesInside`, `framesInside`, `snapSectionMove`, `resizeSectionBox`, `sectionNameRefusal`, `documentView` |
 | `typescript/src/design/session.ts` | `sections`, `currentSection`, `setCurrentSection(index)`, `newSection(name)`, `deleteSection(index?)`, `moveSection(index, x, y)`, `resizeSection(index, box)`, `renameSection(index, name)`, `saveView(view?)`, delegating to `section-ops.ts`; `newSection` and `deleteSection` in `COMMANDS` and `run` |
 | `typescript/src/design/section-ops.ts` (#94) | `Sections` (`list`, `currentIndex`, `add`, `setCurrent`, `remove`, `move`, `resize`, `rename`; the current section held as the object, and whether the document opened with `sections`); the history's `SectionStep` (`SectionsSnapshot`: the list, each section's values, every frame's position) through the private `change` and `snapshot`, and `restore`; `saveView(doc, active, view?)` |
-| `typescript/src/elements/canvas.ts` | the sections layer (part `sections`) first in the world, one `section` per section with its `section-label` and eight `section-handle`s, the drag state `#sectionDrag` (a release without a move is a click that makes the section current), `data-current` outside Preview mode, the shared inline rename field and `editSectionName(index)`; the view from `documentView` |
+| `typescript/src/elements/canvas.ts` | `editSectionName(index)`, the shared inline rename field, the view from `documentView`, the sections drawn with the frames |
+| `typescript/src/elements/canvas-sections.ts` (#95) | `CanvasSections`: the sections layer (part `sections`) first in the world, one `section` per section with its `section-label` and eight `section-handle`s (`draw`), the drag state (a release without a move is a click that makes the section current), `data-current` outside Preview mode, through `SectionsHost` |
 | `typescript/src/elements/designer.ts` | `toJSON()` calls `session.saveView(canvas.view)`; `run(command, args)`, New Section without a name named in the canvas's field |
 
 ## Design
@@ -125,3 +126,4 @@ inline field and Delete Section). See [Testing](../testing.md).
 | 0.3.60 | 2026-11-28 | Page written: sections on the canvas, the section commands and their undo step, the view saved by `toJSON()`, IT-72 (#44) |
 | 0.3.69 | 2026-11-28 | New Section, Delete Section and the current section, `designer.run`, `canvas.editSectionName`, IT-72 TC-3 (R-TOOL-014 C11-C17, #90) |
 | 0.3.73 | 2026-11-28 | `session.ts` split, part 4 of 4: the section operations and the current section in `Sections` (`design/section-ops.ts`), and `saveView`; behaviour unchanged (#94) |
+| 0.3.74 | 2026-11-28 | The sections layer and its drag moved from `canvas.ts` to `canvas-sections.ts` (`CanvasSections`); behaviour unchanged (#95) |

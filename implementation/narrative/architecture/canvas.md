@@ -1,6 +1,6 @@
 ---
 title: The canvas
-impl_version: 0.3.60
+impl_version: 0.3.74
 status: draft
 updated: 2026-11-28
 page_id: IMPL.CANVAS
@@ -38,7 +38,11 @@ flowchart LR
 | File | What it holds |
 |---|---|
 | `typescript/src/design/canvas.ts` | the view arithmetic, no DOM: `ZOOM_MIN`, `ZOOM_MAX`, `ZOOM_STEPS`, `FIT_MARGIN`, `TRANSFORM_MAX`, `clampZoom`, `stepZoom`, `zoomAt`, `centreAt`, `fitView`, `unionBox`, `viewBox`, `zoomRendering`, `minimapMapping`, `toMinimap`, `fromMinimap` (`CanvasView`, `CanvasBox`, `MinimapMapping`) |
-| `typescript/src/elements/canvas.ts` | `CanvasElement` (`CANVAS_TAG`, `CANVAS_ATTRIBUTES`, `VIEW_EVENT`, `MINIMAP_WIDTH`, `MINIMAP_HEIGHT`): `session`, `zoom`, `view`, `frames`, `rendered`, `fit()`, `reveal(name)`, `fitSelection()` |
+| `typescript/src/elements/canvas.ts` | `CanvasElement` (`CANVAS_TAG`, `CANVAS_ATTRIBUTES`, `VIEW_EVENT`, and `MINIMAP_WIDTH`, `MINIMAP_HEIGHT` re-exported): `session`, `zoom`, `view`, `frames`, `rendered`, `fit()`, `reveal(name)`, `fitSelection()`; the frames, their measuring (`naturalWidth`), the view and the input |
+| `typescript/src/elements/canvas-css.ts` (#95) | `CANVAS_CSS`, the canvas's shadow-root style sheet, specific to the canvas |
+| `typescript/src/elements/canvas-minimap.ts` (#95) | `MINIMAP_WIDTH`, `MINIMAP_HEIGHT` and `CanvasMinimap`: the minimap's frames and viewport rectangle (`draw`, `queue` at the next animation frame) and its drag, reading the canvas and setting its view through `MinimapHost` |
+| `typescript/src/elements/canvas-sections.ts` (#95) | `CanvasSections`, the sections layer and its drag (see [Sections and the saved view](sections.md)), and `MOVE_THRESHOLD` |
+| `typescript/src/elements/canvas-rename.ts` (#95) | `CanvasRename`, the inline rename field on a frame's or a section's label (see [Mockup frames](frames.md)) |
 | `typescript/src/elements/designer.ts` | the canvas in the `view` slot holding the editor, the `canvas` property, the zoom control (part `zoom`), Preview mode through the canvas's `preview` attribute, the list revealing frames, the appearance toggle as the canvas's `appearance` |
 | `typescript/src/elements/editor.ts` | `#scale`: client pixels per CSS pixel of the editor, so its outlines, text field and drop marks stay on their elements in a scaled canvas (C13) |
 | `typescript/src/elements/define.ts`, `src/mockitdown.ts`, `src/design/index.ts` | the tag defined and exported; the arithmetic exported from `mockitdown/design` |
@@ -85,6 +89,11 @@ flowchart LR
   there; a press anywhere then drags, the mapping frozen until release, panning by the distance over the
   scale. It is redrawn with the view and, through a resize observer, when a frame or the viewport
   changes size.
+- **The modules** (#95): `canvas.ts` builds the shadow root with `CANVAS_CSS` and creates a
+  `CanvasSections` (its layer first in the world, its listeners on the world before the frame labels'),
+  a `CanvasMinimap` on the minimap element and a `CanvasRename`, each given a host object of closures
+  over the element (its session, view, boxes, frames, the rename field). None imports `canvas.ts`, and
+  none is exported from the package; every change still goes to the session (A-WEB-5.K2).
 - **The editor in a canvas** (C13): the editor measures `k` = its overlay's client width over its
   `offsetWidth` (1 outside a canvas) and divides every client-rectangle offset and size by it; its
   outline borders and size tags are divided by `--mkd-editor-scale` so they keep their screen size.
@@ -123,3 +132,4 @@ IT-55's Preview check reads the previews from the canvas's frames. See [Testing]
 | 0.3.58 | 2026-11-28 | Labels drag and rename their frames, the canvas measures frames for `session.measure`; see [Mockup frames](frames.md) (#42) |
 | 0.3.60 | 2026-11-28 | The view is written back by the designer's `toJSON()` through `session.saveView`, and sections are drawn behind the frames; see [Sections and the saved view](sections.md) (#44) |
 | 0.3.65 | 2026-11-28 | The session found and subscribed to through the shared `SessionLink` (`session-link.ts`): `leaving` releases `measure` and closes a rename, `joined` sets `measure`, restores the view and redraws (#89) |
+| 0.3.74 | 2026-11-28 | `elements/canvas.ts` split: the style sheet into `canvas-css.ts`, the minimap into `canvas-minimap.ts`, the sections into `canvas-sections.ts`, the rename field into `canvas-rename.ts`; canvas.ts 763 lines (was 1085), behaviour unchanged (#95) |

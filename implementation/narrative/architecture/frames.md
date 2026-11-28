@@ -1,6 +1,6 @@
 ---
 title: Mockup frames
-impl_version: 0.3.73
+impl_version: 0.3.74
 status: draft
 updated: 2026-11-28
 page_id: IMPL.FRAMES
@@ -37,7 +37,8 @@ flowchart LR
 | `typescript/src/design/frames.ts` | the rules, no DOM: `GRID` (8), `EDGE_SNAP` (6), `NEW_MOCKUP_GAP` (80), `NEW_MOCKUP_CODE`, `DEFAULT_NAME_WARNING`, `EMPTY_NAME`, `isDefaultName`, `newMockupName`, `nameTaken`, `renameRefusal`, `snapMove`, `newMockupPlace` |
 | `typescript/src/design/session.ts` | `renameMockup(from, to)`, `newMockup(code?, options?)`, the `measure` property and option (`FrameMeasure`), delegating to `mockup-ops.ts` |
 | `typescript/src/design/mockup-ops.ts` (#94) | `renameMockup`, `newMockup` (through `addMockup`), `frameBox` (the frame's size from `measure`, else its options), `setName`; history steps keyed by mockup object (`StepKind` with `rename`, `Snapshot.name`, `Snapshot.list`) |
-| `typescript/src/elements/canvas.ts` | the label's drag (`#onLabelDown`, `#onLabelMove`, `#onLabelUp`, `#movedTo`), the rename field (`#onLabelDoubleClick`, `#commitRename`, `#closeRename`; parts `rename-field`, `rename-error`), `session.measure` set to its frames' boxes |
+| `typescript/src/elements/canvas.ts` | the label's drag (`#onLabelDown`, `#onLabelMove`, `#onLabelUp`, `#movedTo`), the double-click opening the rename field (`#onLabelDoubleClick`), `session.measure` set to its frames' boxes |
+| `typescript/src/elements/canvas-rename.ts` (#95) | `CanvasRename`, the rename field (`open`, its commit, `close`; parts `rename-field`, `rename-error`), shared by frames and sections, through `RenameHost` |
 | `typescript/src/elements/outline.ts` | the Mockups list's `data-default-name` and part `name-warning` |
 | `typescript/src/design/code-sync.ts` | the shown mockup follows a `rename` |
 | `typescript/src/design/index.ts` | the rules exported from `mockitdown/design` |
@@ -111,3 +112,4 @@ TC-2 on `pages/designer.html`). See [Testing](../testing.md).
 | 0.3.58 | 2026-11-28 | Page written: moving frames by their labels with snapping, renaming in place, `renameMockup`, `newMockup`, `measure`, the Mockups list's warning, the history keyed by mockup object, IT-70 (#42) |
 | 0.3.59 | 2026-11-28 | `newMockup` through `addMockup`; the mockup commands moved to their own page (#43) |
 | 0.3.73 | 2026-11-28 | `session.ts` split, part 4 of 4: the mockup operations in `design/mockup-ops.ts`, called by `DesignSession`; behaviour unchanged (#94) |
+| 0.3.74 | 2026-11-28 | The rename field moved from `canvas.ts` to `canvas-rename.ts` (`CanvasRename`); behaviour unchanged (#95) |
