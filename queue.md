@@ -949,12 +949,12 @@ entries:
   - seq: 106
     issue: 86
     action: implement
-    state: in-progress
+    state: done
     run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started: 2026-11-28T16:50:15Z
-    finished:
+    finished: 2026-11-28T16:54:20Z
   - seq: 107
     issue: 87
     action: implement
