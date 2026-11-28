@@ -1,8 +1,8 @@
 ---
 title: "Decisions: integration and delivery"
-spec_version: 0.12.12
+spec_version: 0.16.0
 status: draft
-updated: 2026-11-27
+updated: 2026-11-28
 page_id: ADR.2
 ---
 
@@ -203,7 +203,7 @@ replaced by site assets or by design (ADR-3).
 
 ---
 
-#### ADR-16 — Retro and easter-egg packs are original homages
+#### ADR-16 — Retro packs imitate the real systems with their logos; easter-egg packs are original homages
 
 **Context.** SRC-5 asks for retro packs and sci-fi easter eggs.
 
@@ -218,14 +218,26 @@ Checked at 0.10.1: R-PACK-008 grew its retro and hidden pack lists (0.3.0 to 0.5
 
 **Re-checked at specification 0.12.10.** Re-read against R-PACK-008 (changed at 0.12.10: test cases backfilled and as-built clauses recorded by #54 to #60). No obligation this item rests on changed, and none of its clauses is altered (#81).
 
+
+**Revised at SRC-23.** The developer reversed the neutral-glyph rule: the library exists to design mockups of
+real-world applications, and design libraries for Figma and Sketch use the real logos and icons, so the
+packs do too (D1), with a trademark notice (D3). The artwork is drawn in the repository as SVG or CSS (D4),
+so builds stay offline and nothing is fetched at run time. Application content in the examples remains
+invented (C2). The science-fiction easter eggs keep D2: they are homages to genres, not real products.
+
 **Constrains.** R-PACK-008, R-PACK-010
 
 | | Statement |
 |---|---|
-| D1 | Retro packs (Macintosh System 1–6, Lisa, Mac OS 9, Apple IIgs GS/OS, Xerox Star, Windows 2.x, Windows 3.1.1, Windows XP, Windows Vista, Solaris CDE) imitate the look of historical systems with system fonts and CSS only, invented application content and neutral glyphs in place of trademarked logos. |
+| D1 | Retro packs (Macintosh System 1–6, Lisa, Mac OS 9, Apple IIgs GS/OS, Xerox Star, Windows 2.x, Windows 3.1.1, Windows XP, Windows Vista, Solaris CDE and the others of R-PACK-008) imitate the look of historical systems with system fonts and CSS, and draw the systems' real logos and icons (the Apple logo, the Windows logos, the Amiga key) rather than neutral glyphs, as design libraries for Figma and Sketch do (SRC-23#logos). |
 | D2 | Science-fiction packs (lcars, phosphor, hologram) are hidden easter eggs and original homages to screen-design genres: no franchise names, logos, ship or character names or copied screens. |
+| D3 | Every pack that draws a trademarked logo or icon declares a trademark notice naming the owners (R-PACK-008.C11), shown on its gallery page and its example-site page. |
+| D4 | Logos and icons are drawn in the repository as inline SVG or CSS in the pack's own files under `shared/packs/<pack>/`, never fetched from the network at run time and never copied as bitmaps. |
 | O1 | rejected: bundling period fonts or bitmaps — licensing and offline-build constraints (ADR-5). |
+| O2 | rejected (SRC-23): neutral glyphs in place of trademarked logos (the former D1) — mockups of real-world applications must look like the real system. |
+| O3 | rejected: loading logos from a vendor's site or a CDN at render time — breaks offline builds and the static-file rule (ADR-5). |
 | C1 | Fidelity is limited by the fonts installed on the reader's machine. |
+| C2 | Example content stays invented (names, files, messages); only the system's own artwork is real. |
 
 ---
 
@@ -376,10 +388,39 @@ templates whose users override values and fill content. SwiftUI already has the 
 | C1 | Existing sites change `import_paths: [d]` to `imports: {"": d}`; the build error says so. |
 | C2 | The language gains `import "…" as Name` and qualified component calls; the Python and TypeScript variants implement both identically (F-16). |
 
+---
+
+#### ADR-25 — System packs degrade shared examples by period rules, with per-pack variants
+
+**Context.** The developer asked that every example of an operating-system pack be faithful to the
+original system, and that shared examples such as calendars and chats be "degraded" to what the system
+could show (SRC-23#degrade). Most shared patterns use modern icons, colours, photographs and controls.
+
+**Decision.** Degrading is a property of the pack, not of each example: the pack declares its period once
+(palette, icons, imagery) and draws the core elements as its own controls, so every shared pattern is
+degraded the same way in that pack (D1). Content no rule can degrade gets a per-pack variant or is not
+offered for the pack (D2). The palette and the icons are checked by a browser test (D3).
+
+**Consequences.** One `period` block per system pack; variants only where needed; the 1968 NLS, which
+could show almost none of the shared patterns, omits them all (R-PACK-032).
+
+**Constrains.** R-PACK-031, R-PACK-032, R-WEB-004
+
+| | Statement |
+|---|---|
+| D1 | A shared example shown in an operating-system pack is degraded by the pack's own period rules, declared once per pack in its `pack.json` under `period` — the system's palette, the map from core icon names to the system's icons with a fallback, and how photographs are shown — and by the pack drawing every core element as the system's nearest control in its own stylesheet; the renderer applies them to every mockup in that pack, so the shared pattern files stay pack-neutral. |
+| D2 | Where period rules alone cannot make a shared example faithful (its content names things the system never had, such as a video call), the pattern's index entry names a per-pack variant file (`variants`) that the gallery shows for that pack instead, or omits the pack (`omit`), so the pattern is not offered there. |
+| D3 | Faithfulness is checked by machine where it can be: a browser test compares every colour an example paints in a palette-limited pack with the pack's period palette and every icon with the pack's icon map; whether the result looks like the system stays a side-by-side manual check. |
+| O1 | rejected: a hand-written copy of every shared pattern for every system pack (about 12 patterns × 30 packs) — the copies drift from the shared patterns and from each other. |
+| O2 | rejected: CSS filters alone (greyscale, posterize, dithering filters over the whole frame) — they blur text, cannot replace a modern control or icon, and do not map colours to a specific system palette. |
+| C1 | Adding a system pack means writing its `period` block; a shared pattern needs a variant only for content no rule can degrade. |
+| C2 | Modern operating-system packs (`swiftui`, `android`, `fluent`, `gtk`, `kde-plasma`) need no degrading: their period is the present. |
+
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4); New ADR-25: System packs degrade shared examples by period rules, with per-pack variants |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-WEB-001: unaffected (#81); re-checked against R-PACK-008: unaffected (#81); re-checked against R-ASSET-005: unaffected (#81); re-checked against R-IMP-001, R-IMP-003: unaffected (#81); constrains list dropped: R-REPO-001..003 carry constrained_by ADR-17, ending the mutual citation (#81); re-checked against R-WEB-002: unaffected (#81); re-checked against R-ASSET-001, R-ASSET-002: unaffected (#81); re-checked against R-CLI-005, R-MDX-004: unaffected (#81); re-checked against R-MDX-002: unaffected (#81); re-checked against R-API-004: unaffected (#81); re-checked against R-MDX-001: unaffected (#81) |
 | 0.12.4 | 2026-11-27 | re-check sentence names R-PACK-018 too, released with R-REPO-002 and R-PACK-018 (#54) |
@@ -392,6 +433,7 @@ templates whose users override values and fill content. SwiftUI already has the 
 | 0.6.7 | 2026-11-25 | reviewed against R-WEB-002@0.6.6 (#7): D1 reads the first script child and ignores other children, as R-WEB-002.C2 was built |
 | 0.4.0 | 2026-11-24 | Ant Design, Tailwind Catalyst, Carbon and Primer shipped in 0.4; no longer proposed next |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-WEB-001: unaffected (#81); re-checked against R-PACK-008: unaffected (#81); re-checked against R-ASSET-005: unaffected (#81); re-checked against R-IMP-001, R-IMP-003: unaffected (#81); constrains list dropped: R-REPO-001..003 carry constrained_by ADR-17, ending the mutual citation (#81); re-checked against R-WEB-002: unaffected (#81); re-checked against R-ASSET-001, R-ASSET-002: unaffected (#81); re-checked against R-CLI-005, R-MDX-004: unaffected (#81); re-checked against R-MDX-002: unaffected (#81); re-checked against R-API-004: unaffected (#81); re-checked against R-MDX-001: unaffected (#81) |
 | 0.12.4 | 2026-11-27 | re-check sentence names R-PACK-018 too, released with R-REPO-002 and R-PACK-018 (#54) |
 | 0.12.3 | 2026-11-27 | re-checked after R-REPO-002 0.12.2 (#54): no obligation changed |

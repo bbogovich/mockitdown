@@ -28,3 +28,9 @@ group because they are phones and PDAs, not desktops.
 Macintosh, for example) share many drawing rules. Those rules live in one shared stylesheet that each
 pack includes, rather than in copies that drift apart.
 
+
+**Faithful systems (SRC-23).** An operating-system pack is a design library for mockups of real
+applications on that system, so its examples show the system as people used it: the bare desktop and
+the desktop with applications running (C16), nothing the system could not have drawn (C17, and for
+the 1968 NLS, C18), and the real logos and icons with a trademark notice, as design libraries for
+Figma and Sketch do (C19). This reverses the earlier rule of neutral glyphs (ADR-16).

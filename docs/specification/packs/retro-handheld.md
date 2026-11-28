@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.15.3
+spec_version: 0.16.0
 status: draft
 updated: 2026-11-28
 page_id: PACK.5
@@ -740,10 +740,123 @@ clause).
 | C10 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `blackberry-screen` rendering the example of the previous clause (R-REPO-004.C2). |
 | V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, and its key colours and parts are present. |
 
+---
+
+### R-PACK-031 — Period-faithful examples in system packs
+
+**Requires:** R-PACK-008, R-WEB-004
+
+**Requirement.** An operating-system pack shows shared examples as its system would have: the pack
+declares its period once — palette, icons, how pictures look (C1) — and the renderer applies it to every
+mockup in the pack (C2, C3); the pack's stylesheet paints only period colours (C4) and draws controls the
+system lacked as its nearest control (C5). A shared pattern that cannot be made faithful this way gets a
+per-pack variant or is not offered for the pack (C6). The pack's own examples are faithful by
+construction (C7).
+
+**Rationale.** SRC-23 asks that calendars, chats and the other shared examples be "degraded" to the
+system, and that all examples be faithful to the original. ADR-25 chose pack-level period rules over a
+copy of every pattern per pack. The modern systems need no degrading.
+
+**Verification.** TC-1 checks palette and icons in a browser for every example a period pack shows;
+TC-2 the index keys; TC-M1 is the side-by-side look.
+
+**R-PACK-031.TC-1 — Period palette, icons and imagery**
+
+Automated, written by the issue that builds the mechanism and grown by each pack issue:
+
+1. `python/tests/test_period.py`: every pack of C1 declares `period` with a well-formed `palette`,
+   `icons` whose values are icons the pack defines, `iconFallback` and `imagery` (C1). A mockup
+   `Label("Find", systemImage: "magnifyingglass")` in a pack whose `period.icons` maps
+   `magnifyingglass` renders the pack's icon, and in a pack that does not map it renders the fallback;
+   `"text"` renders the word "Find" and no glyph (C2). `Image("photo")` renders per `imagery` for one
+   pack of each kind (C3). The same assertions in `typescript/tests/unit/period.test.ts`, with the same
+   expected values.
+2. `typescript/tests/browser/period.spec.mjs`: for every pack with a list palette, each example its
+   Examples tab shows and every element sample, rendered light and dark: every computed `color`,
+   `background-color`, `border-*-color` and SVG `fill`/`stroke` of a visible element, with alpha 1, is in
+   the palette (C4); no rendered icon is a glyph of the shared icon set (C2); no `img` shows an unprocessed
+   photograph unless `imagery` is `photo` (C3). It fails today for the shared patterns in `win1`.
+3. The same browser test: in every period pack, a `Picker(.segmented)`, a `Toggle`, a search field and a
+   toast render without the base pack's modern look (no pill track, no switch knob, no magnifier glyph,
+   no floating toast), each as the control the pack names in its `doc` (C5).
+
+**R-PACK-031.TC-2 — Pattern variants and omissions**
+
+`typescript/tests/unit/gallery-helpers.test.ts` and `typescript/tests/browser/gallery-examples.spec.mjs`:
+an index entry with `"variants": {"win1": "calendar-win1.mockitdown"}` shows that file for `win1` and the
+shared file for `win95`; an entry with `"omit": ["nls"]` is not listed for `nls` and is listed for
+`win1`; a variant file must exist (the index test fails on a missing one) (C6).
+
+**R-PACK-031.TC-M1 — Faithful at a glance**
+
+Manual, by each pack's issue: open the pack in the gallery, Examples tab, light and dark; compare its own
+examples and three shared examples (calendar, chat, dashboard) side by side with reference screenshots
+of the system (the pack requirement's TC-M1 names them). Nothing appears that the system could not have
+shown (C7).
+
+**Realizes.** F-3 · **Decisions.** ADR-25, ADR-16
+
+| | Statement |
+|---|---|
+| C1 | Every operating-system pack of R-PACK-008.C12 other than `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma` MUST declare in its `pack.json` a `period` object with `palette` (the list of colours the system could show in the mode the pack imitates, as `#rrggbb`, or an object of `light` and `dark` lists when the pack's dark appearance uses other colours, or `"truecolor"` for a system with thousands of colours or more), `icons` (core icon name → the name of one of the pack's own icons) with `iconFallback` (the pack icon, or `"text"`, used for a core icon the map does not name) and `imagery` (`"dither-1bit"`, `"dither-palette"`, `"placeholder"` or `"photo"`). |
+| C2 | In a pack with a `period`, the renderer MUST draw a core icon through the pack's `period.icons`, else as `iconFallback` (the icon's accessible name as text when it is `"text"`), never as the shared icon set's glyph. |
+| C3 | In a pack with a `period`, an image or avatar picture MUST be drawn as `imagery` says: dithered to black and white (`dither-1bit`), reduced to the period palette (`dither-palette`), replaced by an outlined frame holding the image's label (`placeholder`), or unchanged (`photo`). |
+| C4 | In a pack whose `period.palette` is a list, every colour the pack's stylesheet paints for text, backgrounds, borders and shape fills in a rendered mockup MUST be one of the palette's colours for that appearance, a fully transparent colour, or a dither pattern of palette colours. |
+| C5 | A pack with a `period` MUST draw each core element its system lacked (for example a segmented control, a switch, a search field with a magnifier, a toast) as the system's nearest control in its own stylesheet (radio buttons, a check box, a plain field, a message box), so no modern affordance shows in a mockup of that pack. |
+| C6 | An entry of `shared/patterns/index.json` MAY carry `variants` (pack id → pattern file) and `omit` (pack ids); the gallery and every tool that lists examples for a pack MUST show the variant file in place of the pattern for a pack the entry's `variants` names, and MUST NOT offer the pattern for a pack its `omit` names (ADR-25.D2). |
+| C7 | Each operating-system pack's own examples (R-PACK-008.C10) MUST show only what the system could show: the system's own windows, menus, icons, fonts and palette, the logos of ADR-16.D1, and invented application content of the period. |
+| V1 | A gallery example in `win1` that paints `#6b7280` (a shared pattern's grey) fails TC-1; a `mac-classic` calendar showing the shared magnifier glyph or a colour photograph fails TC-1. |
+
+---
+
+### R-PACK-032 — NLS faithful to the 1968 demonstration
+
+**Requires:** R-PACK-031
+
+**Requirement.** The NLS was a 1968 timesharing system whose screen was a monochrome television picture
+of text and line drawings. The pack draws only that (C1, C2), offers none of the shared examples (C3),
+and instead shows the screens of the 1968 demonstration the example site already documents (C4): its
+"desktop" is the bare display and its "running applications" the shared-screen video session (C5).
+
+**Rationale.** SRC-23: "the mockups should not render anything that would not have been possible under
+the original system (which is majority of examples)", and "examples covering the 1968 demo interfaces
+should be included (as in the main docs)".
+
+**Verification.** TC-1.
+
+**R-PACK-032.TC-1 — NLS shows only the 1968 system**
+
+1. `python/tests/test_retro_packs.py` (`NlsPackTests`): the `nls` period block has a palette of field,
+   character and intensified colours per appearance, no icon mapped to a glyph, and `imagery`
+   `placeholder` (C2); every shared entry of `shared/patterns/index.json` omits `nls` (C3); the ten
+   `nls-` entries of C4 and C5 exist, name only `nls` and render without a diagnostic (C4, C5); every
+   element sample of `shared/reference/nls.json` renders without an `img`, a coloured swatch or a
+   gradient (C1).
+2. `typescript/tests/browser/period.spec.mjs` (R-PACK-031.TC-1) for `nls`: every example and sample paints
+   only palette colours (C1, C2); `typescript/tests/browser/gallery-examples.spec.mjs`: the `nls`
+   Examples tab lists exactly the `nls-` examples (C3, C4).
+3. The example-site build: `python/examples/site/docs/retro/nls.md` shows each example of C4 (C6).
+
+Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of the 1968 demonstration
+(Doug Engelbart Institute, "The Mother of All Demos") (C1, C5).
+
+**Realizes.** F-3 · **Decisions.** ADR-25
+
+| | Statement |
+|---|---|
+| C1 | The `nls` pack MUST draw every element it offers, its own and the inherited core vocabulary, as something the 1968 oN-Line System display could show: light characters and line drawings on its dark television field in a single colour at its brightness levels, the bug, statement numbers, bracketed command words and the video inset; a core element the system had no form for (an image, a picture avatar, a chart's colours, a switch, a slider, a progress ring) MUST be drawn as text or line drawing in that style. |
+| C2 | The `nls` pack's `period` (R-PACK-031.C1) MUST give a palette of the field colour, the character colour and its intensified level for each appearance, map every core icon to a bracketed command word or to `"text"`, and set `imagery` to `placeholder`. |
+| C3 | Every shared pattern of `shared/patterns/index.json` MUST name `nls` in its `omit` (R-PACK-031.C6), so the gallery offers no shared example for `nls`. |
+| C4 | The gallery MUST show, for `nls`, the screens of the 1968 demonstration as the example site's NLS page draws them, each a pattern of `shared/patterns/` whose entry names only `nls`: `nls-shopping-list` (a structured file with the bug and a link), `nls-three-views` (one file under three view specifications), `nls-jump-link` (following a link into a second display area), `nls-mid-command` (the feedback line while a command is composed on the keyset), `nls-shared-screen` (two users and two bugs on one display), `nls-route-map` (a line-drawn route map), `nls-structure-diagram` (the file's structure as a diagram) and `nls-video-session` (the camera picture superimposed on the display). |
+| C5 | Besides the screens of C4, the pack's full desktop (R-PACK-008.C10) MUST be the pattern `nls-desktop` — the whole display with its feedback line, one display area and no command in progress — and its desktop with running applications MUST be `nls-running` — a collaborative session of split display areas with the partner's bug and the video inset; both name only `nls`. |
+| C6 | The `nls` pack's example-site page MUST show each example of C4 and no mockup drawing anything outside C1. |
+| V1 | The `calendar` pattern offered for `nls`, or an `nls` element sample showing a coloured swatch or a raster image, fails TC-1. |
+
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.16.0 | 2026-11-28 | New R-PACK-031: Period-faithful examples in system packs; New R-PACK-032: NLS faithful to the 1968 demonstration |
 | 0.15.3 | 2026-11-28 | as built (#103): C13 the mimic parts Ruler, TabStop, Palette and ToolButton; C14 the screen bezel drawn outside the 640 x 400 screen; TC-1 steps 6 and 7 name the tests |
 | 0.15.1 | 2026-11-28 | as built (#66): C2 the other devices and the window device; C3 names the palette and window-part tokens, Topaz and its aliases, the dark tokens repeat the palette; C4 ScreenTitleBar with the memory as a Text child, unpositioned disks down the right edge; C5 inactive title bars blue, scroll gadgets on workbench and drawer windows only, Shell and Clock variants; C6 MenuStrip and Menu, ghosted and check-mark items, the neutral Amiga-key glyph (ADR-16.D1); C7 the requester window and the Guru defaults; C8 adds Menu and the modifiers; C9 names the example amiga-workbench-screen; C10 says how amiga-screen is generated; TC-1 names AmigaPackTests and the browser test |
 | 0.15.0 | 2026-11-28 | SRC-22: C12: a second Finder window, and word processor, card stack and paint program mimics |
@@ -755,6 +868,7 @@ clause).
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.15.3 | 2026-11-28 | as built (#103): C13 the mimic parts Ruler, TabStop, Palette and ToolButton; C14 the screen bezel drawn outside the 640 x 400 screen; TC-1 steps 6 and 7 name the tests |
 | 0.15.1 | 2026-11-28 | as built (#66): C2 the other devices and the window device; C3 names the palette and window-part tokens, Topaz and its aliases, the dark tokens repeat the palette; C4 ScreenTitleBar with the memory as a Text child, unpositioned disks down the right edge; C5 inactive title bars blue, scroll gadgets on workbench and drawer windows only, Shell and Clock variants; C6 MenuStrip and Menu, ghosted and check-mark items, the neutral Amiga-key glyph (ADR-16.D1); C7 the requester window and the Guru defaults; C8 adds Menu and the modifiers; C9 names the example amiga-workbench-screen; C10 says how amiga-screen is generated; TC-1 names AmigaPackTests and the browser test |
 | 0.15.0 | 2026-11-28 | SRC-22: C12: a second Finder window, and word processor, card stack and paint program mimics |
 | 0.14.7 | 2026-11-28 | as built (#65): C3 names the gs- colour tokens and logo-1..6 (a neutral striped glyph for the logo, ADR-16.D1); C4 the glyph and ExtensionIcon; C6 unpositioned volumes stack, .iconColor takes camel-case colour names; C8 FontMenu, SizeMenu, StyleMenu; C9 adds SizeMenu; C10 names the example gsos-finder-desktop; C11 says how gsos-screen is generated; TC-1 names GsosPackTests and the browser test |

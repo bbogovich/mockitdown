@@ -53,3 +53,7 @@ the home page links to each — but stay out of the side panel. The device and c
 
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
+
+**Faithful examples (SRC-23).** A pattern can name a per-pack variant or omit packs (C34), so a system
+pack shows only examples its system could show (R-PACK-031); a pack that draws real logos shows its
+trademark notice in its facts (C35).

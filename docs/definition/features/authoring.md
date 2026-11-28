@@ -1,6 +1,6 @@
 ---
 title: "Features: authoring"
-def_version: 0.15.0
+def_version: 0.16.0
 status: approved
 updated: 2026-11-28
 page_id: FEAT.1
@@ -107,6 +107,13 @@ group because they are phones and PDAs, not desktops.
 **Shared rules written once (SRC-18#health).** Packs that imitate related systems (the Lisa and the
 Macintosh, for example) share many drawing rules. Those rules live in one shared stylesheet that each
 pack includes, rather than in copies that drift apart.
+
+
+**Faithful systems (SRC-23).** An operating-system pack is a design library for mockups of real
+applications on that system, so its examples show the system as people used it: the bare desktop and
+the desktop with applications running (C16), nothing the system could not have drawn (C17, and for
+the 1968 NLS, C18), and the real logos and icons with a trademark notice, as design libraries for
+Figma and Sketch do (C19). This reverses the earlier rule of neutral glyphs (ADR-16).
 
 **F-3.UC-1 — Show the same screen in the target framework**
 
@@ -284,6 +291,7 @@ elements the pack inherits.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.15.0 | 2026-11-28 | SRC-22: C16 and AC12, retro and handheld packs show a full desktop and application mimics |
 | 0.13.0 | 2026-11-27 | components may not embed themselves (#84, SRC-20): F-4.C11/AC9; R-EVAL-005.C10 cycle detection replaces the depth limit for recursion, C11 depth backstop, TC-3 |
 | 0.12.0 | 2026-11-27 | Definition audit (#80): C4 made measurable; C15 and AC9 moved to R-PACK-018
@@ -295,6 +303,7 @@ AC9 added for C9 |
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Ant Design has shipped; the roadmap page now names the next packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.15.0 | 2026-11-28 | SRC-22: C16 and AC12, retro and handheld packs show a full desktop and application mimics |
 | 0.13.0 | 2026-11-27 | components may not embed themselves (#84, SRC-20): F-4.C11/AC9; R-EVAL-005.C10 cycle detection replaces the depth limit for recursion, C11 depth backstop, TC-3 |
 | 0.12.0 | 2026-11-27 | Definition audit (#80): C4 made measurable; C15 and AC9 moved to R-PACK-018
 AC9 added for C9 |

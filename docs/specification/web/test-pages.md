@@ -119,6 +119,10 @@ the home page links to each — but stay out of the side panel. The device and c
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
 
+**Faithful examples (SRC-23).** A pattern can name a per-pack variant or omit packs (C34), so a system
+pack shows only examples its system could show (R-PACK-031); a pack that draws real logos shows its
+trademark notice in its facts (C35).
+
 **R-WEB-004.TC-1 — Every pack renders**
 
 Automated by `typescript/tests/browser/gallery-packs.spec.mjs`: for every pack, select it, render and wait for all mockups (`window.packGallery.renderAll()`), and fail on any error diagnostic, any empty shadow root or zero-sized visible mockup, any element of `shared/reference/<pack>.json` or pattern of `shared/patterns/index.json` missing.
@@ -160,6 +164,14 @@ New browser tests in `typescript/tests/browser/gallery-packs.spec.mjs` (C7, C32)
    `lcars`, `phosphor` or `hologram` and none marked selected; `packGallery.select("phosphor")` and
    `renderAll()` resolve with no error diagnostic and no mockup without rendered content, also for
    `hologram`; `#pack=nope` still selects the first pack (C32, C12).
+
+**R-WEB-004.TC-12 — Variants, omissions and trademark notices**
+
+`typescript/tests/unit/gallery-helpers.test.ts` (`patternsFor`) with a hand-written index: an entry with
+`"variants": {"win1": "x-win1.mockitdown"}` yields `x-win1.mockitdown` for `win1` and the shared file for
+`win95`; an entry with `"omit": ["nls"]` is absent for `nls` and present for `win1` (C34).
+`typescript/tests/browser/gallery-examples.spec.mjs`: the `nls` Examples tab lists no shared example
+(C34); the facts of `mac-classic` show its notice and those of `base` show none (C35).
 
 **R-WEB-004.TC-2 — Patterns in every pack**
 
@@ -269,6 +281,8 @@ TC-M: open `npm run serve` → Pack gallery, step through the groups, compare a 
 | C31 | The Pages workflow MUST serve the assembled site with a static file server before uploading it, open `/gallery/` in Chromium, and fail when the gallery does not reach `packGallery.state` `ready`, when `renderAll()` for `base` or `swiftui` reports an error diagnostic or a mockup without rendered content, or when a request fails. |
 | C32 | A `#pack=<id>` naming a pack listed under `hidden` in `shared/reference/index.json` (R-PACK-010.C2) MUST select that pack and show its facts and both tabs as for any pack, while the side panel lists no hidden pack and marks none of its entries as selected; `window.packGallery.select(id)` and `renderAll()` MUST accept a hidden pack. |
 | C33 | The Examples tab MUST show the examples whose index entry names the selected pack (C14) before the shared examples, each group in the order of `shared/patterns/index.json` (C20), so that a pack's own system examples come first. |
+| C34 | The Examples tab MUST show, for a pack an entry's `variants` names, that variant file in place of the entry's pattern, and MUST NOT list an entry whose `omit` names the selected pack (R-PACK-031.C6). |
+| C35 | The pack's facts MUST show the pack's `trademarks` notice (R-PACK-008.C11) when it declares one, and nothing in its place when it does not. |
 
 ---
 

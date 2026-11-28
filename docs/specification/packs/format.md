@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.15.0
+spec_version: 0.16.0
 status: draft
 updated: 2026-11-28
 page_id: PACK.1
@@ -230,6 +230,10 @@ the [Retro and handheld packs](retro-handheld.md) page. The Retro group is order
 system first appeared; the handhelds follow the current mobile frameworks in the Mobile group, which the
 generator assigns by their default device (`phone`).
 
+**Operating-system packs and real logos (SRC-23).** C12 names the packs that imitate a whole system;
+each shows its bare desktop and the desktop with applications running (C10), faithful to the system
+(R-PACK-031), and draws the system's real logos with a trademark notice (C11, ADR-16).
+
 **R-PACK-008.TC-1 — The shipped packs**
 
 Automated. Steps 1 and 6 were written by the test backfill for the pack area (#59); steps 1 and 6 grow with
@@ -251,20 +255,33 @@ each pack issue of C8 (its pack is then listed and placed).
 6. `python/tests/test_site_nav.py` `TestSiteNav.test_group_order`: the Reference nav and `shared/reference/index.json`
    list the Retro and Mobile groups in the order of C9, leaving out packs not yet built (C9).
 
-**R-PACK-008.TC-2 — Retro and handheld system examples**
+**R-PACK-008.TC-2 — Operating-system examples**
 
-Automated, grown by each pack issue of C8 and by the `gsos` examples issue:
+Automated, grown by each pack issue that builds a system's examples:
 
-1. `python/tests/test_retro_packs.py` (`SystemExamplesTests`): for `gsos` and every built pack of C8,
-   `shared/patterns/index.json` has at least three entries whose `packs` name the pack — one whose id ends
-   in `-desktop` and at least two application mimics — each file exists, imports no module other than the
-   pack's, and renders without an error diagnostic (C10).
-2. The gallery's every-pack test (R-WEB-004.TC-1) renders them for the pack (C10).
+1. `python/tests/test_retro_packs.py` (`SystemExamplesTests`): for every operating-system pack of C12
+   whose examples are built, `shared/patterns/index.json` has at least two entries whose `packs` name the
+   pack — one whose id ends in `-desktop`, one whose id ends in `-running` (the desktop with
+   applications running) — and at least two application mimics among the pack's entries; each file
+   exists, imports no module other than the pack's, and renders without an error diagnostic (C10). The
+   test's list of built packs is C12's list once every pack is built (C12).
+2. The pack's example-site page (`python/examples/site/docs/<group>/<pack>.md`) holds a mockup with the
+   `-desktop` example's body and one with the `-running` example's body (C10).
+3. The gallery's every-pack test (R-WEB-004.TC-1) renders them for the pack (C10).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10).
 
-**Realizes.** F-3 · **Decisions.** ADR-13
+**R-PACK-008.TC-3 — Trademark notices**
+
+1. `python/tests/test_pack_registry.py`: every pack whose `pack.css` or `pack.json` draws a logo
+   (an element or icon whose name says `logo`, `AppleMenu`, `StartButton`, `StartOrb` or the Amiga key)
+   declares a non-empty `trademarks` string naming an owner (C11).
+2. `typescript/tests/browser/gallery-*.spec.mjs` (R-WEB-004.TC-12): the gallery shows the notice in the
+   pack's facts for `mac-classic` and `winxp`, and no notice for `base` (C11).
+3. The example-site build: the page of each pack with a notice ends with it (C11).
+
+**Realizes.** F-3 · **Decisions.** ADR-13, ADR-16, ADR-25
 
 | | Statement |
 |---|---|
@@ -277,7 +294,9 @@ requirement's TC-M1 names (C10).
 | C6 | The pack's `framework` and `version` keys MUST name the imitated framework and the version whose design it follows. |
 | C8 | mockitdown MUST also ship the retro packs `gem` (R-PACK-022), `geos` (R-PACK-023), `amiga` (R-PACK-019), `riscos` (R-PACK-024) and `beos` (R-PACK-025) and the handheld packs `newton` (R-PACK-026), `palm` (R-PACK-027), `wince` (R-PACK-028) and `blackberry` (R-PACK-029), each as its own requirement says. |
 | C9 | The Retro group MUST list its packs in this order: `nls`, `xerox-star`, `lisa`, `mac-classic`, `gem`, `win1`, `geos`, `win2`, `amiga`, `gsos`, `nextstep`, `riscos`, `win31`, `win95`, `beos`, `macos9`, `cde`, `aqua`, `winxp`, `vista` (by the year each system first appeared); the Mobile group MUST list `swiftui`, `android`, `newton`, `palm`, `wince`, `blackberry`. |
-| C10 | The gallery MUST show, for `gsos` and for each pack of C8, at least one full-desktop example — the system's desktop (a handheld's home screen or launcher) with its file manager or launcher window, its menu bar, and its disk or volume icons and Trash where the system has them — and at least two examples mimicking applications that were well known on that system, each a pattern of `shared/patterns/` whose index entry names the pack (R-WEB-004.C14), with neutral glyphs in place of trademarked logos (ADR-16) and the application named descriptively in the entry's title. The pack's own requirement names its examples; `win1` keeps its single example (R-PACK-020.C9), which the developer accepted (SRC-22). |
+| C10 | The gallery MUST show, for every operating-system pack of C12, at least two examples of its own before the shared ones: a full desktop — the system's desktop (a handheld's home screen or launcher) with its file manager or launcher window, its menu bar or taskbar, and its disk or volume icons and Trash where the system has them — and the same desktop with applications running on it (on a single-tasking handheld, an application open over the system's own status area); at least two of the pack's own examples MUST mimic applications that were well known on that system, named descriptively in the entry's title; each is a pattern of `shared/patterns/` whose index entry names the pack (R-WEB-004.C14), and the pack's page on the example site MUST show the full desktop and the desktop with running applications. The pack's own requirement names its examples; for `nls` the examples are those of R-PACK-032. |
+| C11 | A pack that draws a trademarked logo or icon (ADR-16.D1) MUST declare a `trademarks` notice in its `pack.json` naming each mark and its owner (for example "Apple, the Apple logo and Macintosh are trademarks of Apple Inc."), drawn from SVG or CSS in the pack's own files (ADR-16.D4); the gallery shows it in the pack's facts (R-WEB-004.C35) and the example site at the foot of the pack's page. |
+| C12 | The operating-system packs MUST be every retro pack of C7 and C8 other than the hidden ones, every handheld pack of C8, and `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma`; their examples follow R-PACK-031. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -774,6 +793,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.15.0 | 2026-11-28 | SRC-22: C10 and TC-2: a full-desktop example and two application mimics for gsos and each pack of C8 |
 | 0.12.13 | 2026-11-27 | as built (#61): C4 a hidden pack's reference file has group null; C5 the conformance corpus holds hidden packs' own-element cases; TC-1 names the egg-page test and gains step 4 |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
@@ -801,6 +821,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.15.0 | 2026-11-28 | SRC-22: C10 and TC-2: a full-desktop example and two application mimics for gsos and each pack of C8 |
 | 0.12.13 | 2026-11-27 | as built (#61): C4 a hidden pack's reference file has group null; C5 the conformance corpus holds hidden packs' own-element cases; TC-1 names the egg-page test and gains step 4 |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-PACK-012: unaffected (#81) |

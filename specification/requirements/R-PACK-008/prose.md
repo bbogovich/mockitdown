@@ -11,3 +11,7 @@ Release 0.4 adds four web kits from the recommended-next list (Ant Design, Tailw
 the [Retro and handheld packs](retro-handheld.md) page. The Retro group is ordered by the year each
 system first appeared; the handhelds follow the current mobile frameworks in the Mobile group, which the
 generator assigns by their default device (`phone`).
+
+**Operating-system packs and real logos (SRC-23).** C12 names the packs that imitate a whole system;
+each shows its bare desktop and the desktop with applications running (C10), faithful to the system
+(R-PACK-031), and draws the system's real logos with a trademark notice (C11, ADR-16).

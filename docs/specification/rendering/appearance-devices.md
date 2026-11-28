@@ -1,8 +1,8 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.12.12
+spec_version: 0.16.0
 status: draft
-updated: 2026-11-27
+updated: 2026-11-28
 page_id: REND.2
 ---
 
@@ -114,6 +114,10 @@ each at most and within 2 px of half the column minus the stage's gap, labelled 
 The default sizes are current mainstream devices in points (CSS pixels): an iPhone-class phone, an
 iPad-class tablet, a laptop and a wide desktop window. Packs adjust them to their platform.
 
+
+**The whole screen (C4).** A retro pack's `screen` or `desktop` device is the system's resolution, so
+the frame's content keeps every point of it; the bezel is drawn outside, as `gsos` does (R-PACK-021.C14).
+
 **R-DEV-001.TC-1 — Device forms, pack sizes and fit**
 
 Python unit tests `python/tests/test_devices.py` `DeviceFormTests`: `DEVICES` holds exactly the six forms
@@ -122,6 +126,16 @@ of C1 with their sizes, and each renders without diagnostics as `--mkd-w`/`--mkd
 and its own `watch` form without a warning, while `base` keeps 393 × 852 and warns about `watch`; the
 shipped `android` phone is 412 × 915 (C2, V1). `device="fit"` renders `data-fit="true"` and no size (C3).
 
+**R-DEV-001.TC-2 — Whole-screen frames keep the device size**
+
+`typescript/tests/browser/devices.spec.mjs` (new): for every shipped pack (hidden packs included) and
+every device form its `chrome` map draws as `none`, render `Text("x")` on that device and assert the
+frame's `clientWidth` × `clientHeight` equal the pack's size for the device (C2), or the base size (C1)
+when the pack sizes it not. Expected values by hand for `amiga` desktop 640 × 512, `nls` desktop
+880 × 660, `lisa` desktop 720 × 364, `mac-classic` desktop 512 × 342, `nextstep` screen 1120 × 832,
+`macos9` screen 800 × 600, `aqua` screen 1024 × 768, `gtk` phone 360 × 760 and `gsos` screen 640 × 400.
+It fails before the fix for every pack but `gsos` (C4).
+
 **Realizes.** F-10
 
 | | Statement |
@@ -129,6 +143,7 @@ shipped `android` phone is 412 × 915 (C2, V1). `device="fit"` renders `data-fit
 | C1 | mockitdown MUST define these device forms with sizes in logical points (width × height): `phone` 393 × 852, `phone-landscape` 852 × 393, `tablet` 1180 × 820, `tablet-portrait` 820 × 1180, `desktop` 1280 × 800, `wide` 1440 × 900. |
 | C2 | A pack's `sizes` MUST override these sizes, and MAY define further device forms, for that pack. |
 | C3 | The device form `fit` MUST size the frame to its content instead of a fixed size. |
+| C4 | A frame drawn with chrome `none` MUST give its content exactly the device size of C1 and C2 (its client width and height equal the size); a bezel, border or shadow a pack draws around such a frame MUST lie outside that size (an outline or box-shadow), never inside it. |
 | V1 | `device="phone"` renders `--mkd-w:393;--mkd-h:852`; a pack with `"sizes": {"phone": [390, 844]}` renders `--mkd-w:390;--mkd-h:844`. |
 
 ---
@@ -516,6 +531,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-DEV-001: unaffected (#81) |
 | 0.12.10 | 2026-11-27 | as built: C6 fixed colours where the real thing keeps its colour, radii fixed in base; TC-1 verifies C1-C6 (#59) |
@@ -532,6 +548,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-DEV-001: unaffected (#81) |
 | 0.12.10 | 2026-11-27 | as built: C6 fixed colours where the real thing keeps its colour, radii fixed in base; TC-1 verifies C1-C6 (#59) |
 | 0.12.9 | 2026-11-27 | test cases backfilled: TC-1 verifies C1-C3 (#58); test cases backfilled: TC-1 rules, TC-2 a mockup in a documentation page, Chromium (#58); as built: C4 browser address also from @Screen(url:); C5 part classes of R-DEV-007 and R-DEV-010; TC-1 verifies C1-C5 (#58); as built: C2 warns only when width and height are not both given; TC-1 verifies C1-C3 (#58); as built: C3 a fit frame is not capped, its cell scrolls (R-DEV-008.C1); C4 a fit frame's cell is no size container; TC-1 rules, TC-2 Chromium measurements (#58) |

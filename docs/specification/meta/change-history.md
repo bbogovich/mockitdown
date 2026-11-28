@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.16.0 | 2026-11-28 | `ADR.2`, `PACK.1`, `PACK.5`, `REND.2`, `WEB.2` | SRC-23: degrading by pack period rules and pattern variants (ADR-25, R-PACK-031), NLS faithful to 1968 (R-PACK-032), operating-system packs' desktops and running applications, trademark notices (R-PACK-008.C10-C12), real logos (ADR-16 revised), variants, omissions and notices in the gallery (R-WEB-004.C34, C35), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.15.3 | 2026-11-28 | `PACK.5` | gsos system examples as built (#103): R-PACK-021 C13 the mimic parts, C14 the screen bezel outside the screen |
 | 0.15.2 | 2026-11-28 | `REND.1` | R-REND-013 corrected as built (#102): C7 says how a crowded row wraps; TC-3 names rows.spec.mjs |
 | 0.15.1 | 2026-11-28 | `PACK.5` | R-PACK-019 as built (#66): the Workbench 1.3 palette and window-part tokens, Topaz, the dark tokens repeating the palette, the window device, MenuStrip and Menu, the neutral Amiga-key glyph (ADR-16), the requester window and the Guru defaults, the gallery example amiga-workbench-screen named, amiga-screen generated from it |

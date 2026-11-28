@@ -2,16 +2,16 @@
 id: R-WEB-004
 title: Pack gallery test page
 status: active
-version: 0.15.0
-rev: 16
+version: 0.16.0
+rev: 17
 page: WEB.2
 slot: reqs
 order: 2
-hash: 8d1310437e74
-source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18, SRC-22]
+hash: 5d8a8355bcaa
+source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18, SRC-22, SRC-23]
 realizes: [F-18]
 requires: [R-WEB-002, R-WEB-003, R-REPO-003]
-refs: [R-DEV-008, R-PACK-010, R-PACK-012, R-WEB-002, R-WEB-003, R-WEB-006]
+refs: [R-DEV-008, R-PACK-008, R-PACK-010, R-PACK-012, R-PACK-031, R-WEB-002, R-WEB-003, R-WEB-006]
 ---
 
 C1: The pack gallery page `pages/packs.html` MUST have a master-detail layout: a side panel listing every shipped, non-hidden pack grouped and ordered as the example site's Reference menu (R-PACK-012.C5), and a main area showing the selected pack.
@@ -48,3 +48,5 @@ C30: Every request a published test page makes MUST be for a file under `/galler
 C31: The Pages workflow MUST serve the assembled site with a static file server before uploading it, open `/gallery/` in Chromium, and fail when the gallery does not reach `packGallery.state` `ready`, when `renderAll()` for `base` or `swiftui` reports an error diagnostic or a mockup without rendered content, or when a request fails.
 C32: A `#pack=<id>` naming a pack listed under `hidden` in `shared/reference/index.json` (R-PACK-010.C2) MUST select that pack and show its facts and both tabs as for any pack, while the side panel lists no hidden pack and marks none of its entries as selected; `window.packGallery.select(id)` and `renderAll()` MUST accept a hidden pack.
 C33: The Examples tab MUST show the examples whose index entry names the selected pack (C14) before the shared examples, each group in the order of `shared/patterns/index.json` (C20), so that a pack's own system examples come first.
+C34: The Examples tab MUST show, for a pack an entry's `variants` names, that variant file in place of the entry's pattern, and MUST NOT list an entry whose `omit` names the selected pack (R-PACK-031.C6).
+C35: The pack's facts MUST show the pack's `trademarks` notice (R-PACK-008.C11) when it declares one, and nothing in its place when it does not.
