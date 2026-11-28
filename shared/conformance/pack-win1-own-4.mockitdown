@@ -1,13 +1,19 @@
 // win1 own elements: PopupMenu, PopupWindow, PushButton, RText, RadioButton, RadioGroup, Ruler, ScrollBar, SizeBox, Static, StatusLine, TerminalScreen
 VStack(alignment: .leading, spacing: 12) {
-  PopupMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  PopupMenu("File", open: true) {
+  MenuItem("New")
+  MenuItem("Open...").selected()
+  MenuItem("Save")
+  MenuSeparator()
+  MenuItem("Print").disabled()
+}
   PopupWindow("Title") { Text("Content"); Button("Action") }
   PushButton("Label")
   RText("Content")
   RadioButton("Label")
   RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   Ruler()
-  ScrollBar(60)
+  ScrollBar(value: 0.3).frame(width: 200)
   SizeBox().frame(width: 160, height: 96)
   Static("Content")
   StatusLine() { Button("Save"); Button("Share") }

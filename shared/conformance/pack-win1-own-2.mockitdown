@@ -1,15 +1,35 @@
 // win1 own elements: DriveBar, DriveIcon, Edit, EditText, FileList, FileName, GroupBox, IconArea, IconicWindow, IndexCard, LText, ListBox
 VStack(alignment: .leading, spacing: 12) {
-  DriveBar() { Text("Content"); Button("Action") }
+  DriveBar() {
+  DriveIcon("A")
+  DriveIcon("B")
+  DriveIcon("C").selected()
+}
   DriveIcon("Label")
   Edit("Text")
   EditText("Text")
-  FileList() { Text("Content"); Button("Action") }
+  FileList() {
+  FileName("CALC.EXE")
+  FileName("CLOCK.EXE")
+  FileName("NOTEPAD.EXE").selected()
+  FileName("WIN.INI")
+}
   FileName("Content")
   GroupBox("Title") { Text("Content"); Button("Action") }
-  IconArea() { Text("Content"); Button("Action") }
+  IconArea() {
+  IconicWindow("Calc", icon: "number")
+  IconicWindow("Clock", icon: "clock").selected()
+  IconicWindow("Paint", icon: "palette")
+  Spacer()
+}
+.frame(width: 320)
   IconicWindow("Title")
-  IndexCard("Title") { Text("Content"); Button("Action") }
+  IndexCard("Benton Florists") {
+  Text("Ada Benton")
+  Text("14 Mill Lane")
+  Text("Tel. 555-0182")
+}
+.frame(width: 200, height: 100)
   LText("Content")
   ListBox() { Text("First item"); Text("Second item") }
 }

@@ -1,7 +1,7 @@
 {
  "id": "win1",
  "name": "Windows 1.0",
- "framework": "Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours / CGA monochrome",
+ "framework": "Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours, default colour scheme / CGA monochrome",
  "version": "Windows 1.03",
  "modules": [
   "Windows1",
@@ -23,7 +23,7 @@
    "variants": [],
    "doc": "Calendar day view: one ListBoxItem per time slot",
    "own": true,
-   "sample": "AppointmentList() { Text(\"First item\"); Text(\"Second item\") }",
+   "sample": "AppointmentList() {\n  ListBoxItem(\"8:00\")\n  ListBoxItem(\"9:00  Deliveries\")\n  ListBoxItem(\"10:00\").selected()\n  ListBoxItem(\"11:00 Menu proofs\")\n}\n.frame(width: 200)",
    "variants_sample": null
   },
   {
@@ -73,9 +73,9 @@
     "alignment": "topLeading"
    },
    "variants": [],
-   "doc": "Cardfile's cascade of index cards",
+   "doc": "Cardfile's cascade of index cards on the blue application workspace",
    "own": true,
-   "sample": "CardStack() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "CardStack() {\n  IndexCard(\"Riverside Bakery\") { Text(\"\") }.frame(width: 180, height: 90).offset(x: 12, y: 0)\n  IndexCard(\"Benton Florists\") { Text(\"14 Mill Lane\"); Text(\"Tel. 555-0182\") }.frame(width: 180, height: 90).offset(x: 0, y: 18)\n}\n.frame(width: 220, height: 130)",
    "variants_sample": null
   },
   {
@@ -117,7 +117,7 @@
    "variants": [],
    "doc": "Digital-style clock face text shown in a Clock window",
    "own": true,
-   "sample": "Clock(\"Content\")",
+   "sample": "Clock(\"10:42:17\")",
    "variants_sample": null
   },
   {
@@ -144,9 +144,9 @@
     "spacing": 0
    },
    "variants": [],
-   "doc": "The whole screen: a TiledArea of windows above the IconArea; dialogs and menus overlap it",
+   "doc": "The whole screen: a TiledArea of windows above the IconArea on the blue and cyan desktop; dialogs and menus overlap it",
    "own": true,
-   "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "Desktop() {\n  TiledArea() {\n    Window(\"Notepad\") { MenuBar { MenuBarItem(\"File\"); MenuBarItem(\"Edit\") }; Text(\"To do\").padding(4); Spacer() }\n  }\n  IconArea() { IconicWindow(\"Clock\", icon: \"clock\"); Spacer() }\n}\n.frame(width: 320, height: 200)",
    "variants_sample": null
   },
   {
@@ -172,7 +172,7 @@
    "variants": [],
    "doc": "ICON in a dialog: hand, exclamation, question, asterisk",
    "own": true,
-   "sample": "DialogIcon(\"star\")",
+   "sample": "DialogIcon(\"exclamation\")",
    "variants_sample": null
   },
   {
@@ -185,7 +185,7 @@
    "variants": [],
    "doc": "MS-DOS Executive: the row of drive icons",
    "own": true,
-   "sample": "DriveBar() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "DriveBar() {\n  DriveIcon(\"A\")\n  DriveIcon(\"B\")\n  DriveIcon(\"C\").selected()\n}",
    "variants_sample": null
   },
   {
@@ -238,7 +238,7 @@
    "variants": [],
    "doc": "MS-DOS Executive file names in columns",
    "own": true,
-   "sample": "FileList() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "FileList() {\n  FileName(\"CALC.EXE\")\n  FileName(\"CLOCK.EXE\")\n  FileName(\"NOTEPAD.EXE\").selected()\n  FileName(\"WIN.INI\")\n}",
    "variants_sample": null
   },
   {
@@ -278,9 +278,9 @@
     "spacing": 14
    },
    "variants": [],
-   "doc": "The strip along the bottom of the screen where iconic (inactive) applications park",
+   "doc": "The cyan strip along the bottom of the screen where iconic (inactive) applications park",
    "own": true,
-   "sample": "IconArea() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "IconArea() {\n  IconicWindow(\"Calc\", icon: \"number\")\n  IconicWindow(\"Clock\", icon: \"clock\").selected()\n  IconicWindow(\"Paint\", icon: \"palette\")\n  Spacer()\n}\n.frame(width: 320)",
    "variants_sample": null
   },
   {
@@ -308,7 +308,7 @@
    "variants": [],
    "doc": "Cardfile card: the index line on top, a red rule, then the card text",
    "own": true,
-   "sample": "IndexCard(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "IndexCard(\"Benton Florists\") {\n  Text(\"Ada Benton\")\n  Text(\"14 Mill Lane\")\n  Text(\"Tel. 555-0182\")\n}\n.frame(width: 200, height: 100)",
    "variants_sample": null
   },
   {
@@ -356,7 +356,7 @@
    "variants": [],
    "doc": "The menu bar under the caption; children are MenuBarItem or PopupMenu",
    "own": true,
-   "sample": "MenuBar() { Button(\"Save\"); Button(\"Share\") }",
+   "sample": "MenuBar() {\n  MenuBarItem(\"File\")\n  MenuBarItem(\"Edit\")\n  MenuBarItem(\"View\").selected()\n  MenuBarItem(\"Options\")\n}\n.frame(width: 280)",
    "variants_sample": null
   },
   {
@@ -410,7 +410,7 @@
    "variants": [],
    "doc": "MessageBox(\"Write\", message: \"…\", icon: \"exclamation\", buttons: [\"OK\", \"Cancel\"])",
    "own": true,
-   "sample": "MessageBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "MessageBox(\"Notepad\", message: \"TODO.TXT has changed. Save current changes?\", icon: \"exclamation\", buttons: [\"Yes\", \"No\", \"Cancel\"], primary: \"Yes\")",
    "variants_sample": null
   },
   {
@@ -421,7 +421,7 @@
    "variants": [],
    "doc": "Calendar month view (date:, selection:)",
    "own": true,
-   "sample": "MonthView()",
+   "sample": "MonthView(selection: \"1986-04-11\", events: [\"1986-04-03\", \"1986-04-24\"]).frame(width: 220)",
    "variants_sample": null
   },
   {
@@ -489,7 +489,7 @@
    "variants": [],
    "doc": "Paint pattern/colour palette from colors:",
    "own": true,
-   "sample": "PatternPalette()",
+   "sample": "PatternPalette(colors: [\"#000000\", \"#fcfcfc\", \"#5454fc\", \"#fc5454\", \"#54fc54\", \"#fcfc54\"], selection: 2)",
    "variants_sample": null
   },
   {
@@ -505,7 +505,7 @@
    "variants": [],
    "doc": "PopupMenu(\"File\", open: true) { MenuItem(\"New\") … }",
    "own": true,
-   "sample": "PopupMenu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "sample": "PopupMenu(\"File\", open: true) {\n  MenuItem(\"New\")\n  MenuItem(\"Open...\").selected()\n  MenuItem(\"Save\")\n  MenuSeparator()\n  MenuItem(\"Print\").disabled()\n}",
    "variants_sample": null
   },
   {
@@ -601,9 +601,9 @@
     "variant": "scrollbar"
    },
    "variants": [],
-   "doc": "Horizontal scroll bar: grey shaft, white thumb, arrow boxes",
+   "doc": "Horizontal scroll bar: red shaft, white thumb and arrow boxes outlined in black",
    "own": true,
-   "sample": "ScrollBar(60)",
+   "sample": "ScrollBar(value: 0.3).frame(width: 200)",
    "variants_sample": null
   },
   {
@@ -671,7 +671,7 @@
    "variants": [],
    "doc": "A column of tiled windows stacked top to bottom",
    "own": true,
-   "sample": "TileColumn() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "TileColumn() {\n  Window(\"Clock\") { Clock(\"10:42\") }\n  Window(\"Notepad\") { Text(\"To do\").padding(4) }.variant(.inactive)\n}\n.frame(width: 240, height: 180)",
    "variants_sample": null
   },
   {
@@ -685,7 +685,7 @@
    "variants": [],
    "doc": "The tiling region above the icon area: windows share it side by side, never overlapping",
    "own": true,
-   "sample": "TiledArea() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "TiledArea() {\n  Window(\"Clock\") { Clock(\"10:42\") }\n  Window(\"Notepad\") { Text(\"To do\").padding(4) }.variant(.inactive)\n}\n.frame(width: 360, height: 120)",
    "variants_sample": null
   },
   {
@@ -699,7 +699,7 @@
    "variants": [],
    "doc": "Paint tool palette",
    "own": true,
-   "sample": "ToolPalette() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "ToolPalette() {\n  PaletteTool(icon: \"pencil\").selected()\n  PaletteTool(icon: \"square\")\n  PaletteTool(icon: \"circle\")\n  PaletteTool(\"A\")\n}",
    "variants_sample": null
   },
   {
@@ -713,9 +713,9 @@
     "variant": "scrollbar"
    },
    "variants": [],
-   "doc": "Vertical scroll bar at a window's right edge",
+   "doc": "Vertical scroll bar at a window's right edge: red shaft, white thumb and arrow boxes",
    "own": true,
-   "sample": "VScrollBar(60)",
+   "sample": "VScrollBar(value: 0.3).frame(height: 120)",
    "variants_sample": null
   },
   {
@@ -729,10 +729,10 @@
     "active",
     "inactive"
    ],
-   "doc": "Tiled application window: a caption bar with the centred title only (no boxes), menu bar and client area; .variant(.inactive) for a white caption",
+   "doc": "Tiled application window: a caption bar with the centred title only (no boxes) on a black field, menu bar and client area; the active caption is dotted, .variant(.inactive) plain blue",
    "own": true,
-   "sample": "Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "sample": "Window(\"Notepad - TODO.TXT\") {\n  MenuBar { MenuBarItem(\"File\"); MenuBarItem(\"Edit\"); MenuBarItem(\"Search\") }\n  Text(\"Call the print shop\").padding(4)\n  Spacer()\n}\n.frame(width: 280, height: 120)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Notepad - TODO.TXT\") {\n      MenuBar { MenuBarItem(\"File\"); MenuBarItem(\"Edit\"); MenuBarItem(\"Search\") }\n      Text(\"Call the print shop\").padding(4)\n      Spacer()\n    }\n    .frame(width: 280, height: 120).variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Notepad - TODO.TXT\") {\n      MenuBar { MenuBarItem(\"File\"); MenuBarItem(\"Edit\"); MenuBarItem(\"Search\") }\n      Text(\"Call the print shop\").padding(4)\n      Spacer()\n    }\n    .frame(width: 280, height: 120).variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "Accordion",

@@ -27,7 +27,7 @@ that file's resolved path as their source, so the corpus has none (the generator
 ``{"severity", "code", "message", "line", "col", "source"}`` (``source`` is "" for the block itself).
 
 Areas (the name prefix): role-* (every base element, by render role), pack-* (every shipped pack,
-plus its own elements in chunks), appearance-*, device-*, chrome-*, option-*, import-*,
+plus its own elements in chunks), <pack>-screen (a pack's complete example, its gallery pattern), appearance-*, device-*, chrome-*, option-*, import-*,
 annotate-*, overlay-*, chart-*, shape-*, control-* (SwiftUI control styles), present-* (SwiftUI
 presentations and navigation), image-*, lang-*, eval-* (name resolution, R-EVAL-003), edit-* (edit-mode rendering, ``edit: true``, R-EDIT-004),
 diag-*.
@@ -191,6 +191,26 @@ def pack_cases() -> list[Case]:
                 f"  {e['sample']}\n" for e in part) + "}\n.padding()"
             out.append(Case(f"pack-{pid}-own-{i // CHUNK + 1}", f"{pid} own elements: {names}", body,
                             {"pack": pid, "device": "fit"}))
+    return out
+
+
+#: <pack>-screen cases: a pack's complete example of its system, the gallery pattern of that name
+#: (`shared/patterns/<pattern>.mockitdown`, rendered with its index entry's device and chrome).
+SCREEN_PATTERNS: dict[str, str] = {
+    "win1-screen": "win1-calendar-cardfile",  # R-PACK-020.C10
+}
+
+
+def screen_cases() -> list[Case]:
+    patterns = SHARED / "patterns"
+    index = {p["id"]: p for p in json.loads((patterns / "index.json").read_text(encoding="utf-8"))["patterns"]}
+    out = []
+    for name, pid in SCREEN_PATTERNS.items():
+        entry = index[pid]
+        options = {"pack": entry["packs"][0]}
+        options.update({k: entry[k] for k in ("device", "chrome") if k in entry})
+        body = (patterns / entry["file"]).read_text(encoding="utf-8")
+        out.append(Case(name, f"{entry['packs'][0]}: {entry['title']} (the gallery example {pid})", body, options))
     return out
 
 
@@ -867,7 +887,7 @@ def diag_cases() -> list[Case]:
 
 
 def build_cases() -> list[Case]:
-    cases = (role_cases() + pack_cases() + appearance_cases() + device_cases() + chrome_cases()
+    cases = (role_cases() + pack_cases() + screen_cases() + appearance_cases() + device_cases() + chrome_cases()
              + option_cases() + import_cases() + annotate_cases() + overlay_cases() + chart_cases()
              + shape_cases() + control_cases() + present_cases() + image_cases() + lang_cases() + eval_cases() + edit_cases() + diag_cases())
     names = [c.name for c in cases]

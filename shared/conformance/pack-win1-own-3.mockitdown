@@ -1,16 +1,22 @@
 // win1 own elements: ListBoxItem, MenuBar, MenuBarItem, MenuItem, MenuSeparator, MessageBox, MonthView, MultiLineEdit, PageView, PaletteTool, PathLine, PatternPalette
 VStack(alignment: .leading, spacing: 12) {
   ListBoxItem("Title")
-  MenuBar() { Button("Save"); Button("Share") }
+  MenuBar() {
+  MenuBarItem("File")
+  MenuBarItem("Edit")
+  MenuBarItem("View").selected()
+  MenuBarItem("Options")
+}
+.frame(width: 280)
   MenuBarItem("Label")
   MenuItem("Label")
   MenuSeparator()
-  MessageBox("Title") { Text("Content"); Button("Action") }
-  MonthView()
+  MessageBox("Notepad", message: "TODO.TXT has changed. Save current changes?", icon: "exclamation", buttons: ["Yes", "No", "Cancel"], primary: "Yes")
+  MonthView(selection: "1986-04-11", events: ["1986-04-03", "1986-04-24"]).frame(width: 220)
   MultiLineEdit("Text")
   PageView() { Text("Content"); Button("Action") }
   PaletteTool("Label")
   PathLine("Content")
-  PatternPalette()
+  PatternPalette(colors: ["#000000", "#fcfcfc", "#5454fc", "#fc5454", "#54fc54", "#fcfc54"], selection: 2)
 }
 .padding()

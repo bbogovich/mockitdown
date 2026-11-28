@@ -1,7 +1,7 @@
 {
   "id": "win1",
   "name": "Windows 1.0",
-  "framework": "Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours / CGA monochrome",
+  "framework": "Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours, default colour scheme / CGA monochrome",
   "version": "Windows 1.03",
   "modules": [
     "Windows1",
@@ -36,9 +36,9 @@
   },
   "tokens": {
     "light": {
-      "bg": "#ffffff",
-      "surface": "#ffffff",
-      "surface-2": "#ffffff",
+      "bg": "#fcfcfc",
+      "surface": "#fcfcfc",
+      "surface-2": "#fcfcfc",
       "surface-3": "#aaaaaa",
       "fg": "#000000",
       "fg-2": "#000000",
@@ -52,7 +52,7 @@
       "warning": "#aa5500",
       "success": "#00aa00",
       "info": "#0000aa",
-      "field-bg": "#ffffff",
+      "field-bg": "#fcfcfc",
       "field-border": "#000000",
       "scrim": "transparent",
       "shadow-1": "none",
@@ -72,7 +72,7 @@
       "control-h": "22px",
       "gap": "6px",
       "pad": "8px",
-      "chrome-bg": "#0000aa",
+      "chrome-bg": "#5454fc",
       "chrome-fg": "#ffffff",
       "fs-display": "24px",
       "fw-display": "700",
@@ -119,7 +119,7 @@
       "chart-4": "#aa00aa",
       "chart-5": "#00aaaa",
       "chart-6": "#aa5500",
-      "code-bg": "#ffffff",
+      "code-bg": "#fcfcfc",
       "code-fg": "#000000",
       "code-kw": "#000000",
       "code-str": "#000000",
@@ -132,27 +132,34 @@
       "term-prompt": "#ffffff",
       "grid-line": "#aaaaaa",
       "note": "#ffff55",
-      "desktop": "#aaaaaa",
-      "frame": "#ffffff",
+      "desktop": "#5454fc",
+      "frame": "#fcfcfc",
       "frame-line": "#000000",
-      "caption-bg": "#0000aa",
+      "caption-bg": "#5454fc",
       "caption-fg": "#ffffff",
-      "caption-inactive-bg": "#ffffff",
-      "caption-inactive-fg": "#000000",
-      "box-bg": "#ffffff",
+      "caption-inactive-bg": "#5454fc",
+      "caption-inactive-fg": "#ffffff",
+      "box-bg": "#fcfcfc",
       "box-fg": "#000000",
-      "menu-bg": "#ffffff",
+      "menu-bg": "#fcfc54",
       "menu-fg": "#000000",
       "hilite-bg": "#000000",
       "hilite-fg": "#ffffff",
-      "scroll-bg": "#aaaaaa",
-      "button-bg": "#ffffff",
+      "scroll-bg": "#fc5454",
+      "button-bg": "#fcfcfc",
       "disabled-fg": "#aaaaaa",
-      "icon-label-bg": "#ffffff",
-      "icon-area": "#aaaaaa",
+      "icon-label-bg": "#fcfcfc",
+      "icon-area": "#54fcfc",
       "icon-fg": "#0000aa",
-      "card-bg": "#ffffff",
-      "card-rule": "#aa0000"
+      "card-bg": "#fcfcfc",
+      "card-rule": "#aa0000",
+      "menu-popup-bg": "#fcfcfc",
+      "desktop-dither": "#54fcfc",
+      "icon-area-dither": "#54fc54",
+      "caption-title-bg": "#000000",
+      "caption-dot-dark": "#000000",
+      "caption-dot-light": "#ffffff",
+      "workspace": "#5454fc"
     },
     "dark": {
       "bg": "#000000",
@@ -227,7 +234,14 @@
       "term-bg": "#000000",
       "term-fg": "#ffffff",
       "term-prompt": "#ffffff",
-      "note": "#000000"
+      "note": "#000000",
+      "desktop-dither": "#000000",
+      "icon-area-dither": "#000000",
+      "caption-title-bg": "#ffffff",
+      "caption-dot-dark": "#ffffff",
+      "caption-dot-light": "#ffffff",
+      "workspace": "#000000",
+      "menu-popup-bg": "#000000"
     }
   },
   "fonts": {
@@ -267,7 +281,8 @@
         "alignment": "stretch",
         "spacing": 0
       },
-      "doc": "The whole screen: a TiledArea of windows above the IconArea; dialogs and menus overlap it"
+      "doc": "The whole screen: a TiledArea of windows above the IconArea on the blue and cyan desktop; dialogs and menus overlap it",
+      "sample": "Desktop() {\n  TiledArea() {\n    Window(\"Notepad\") { MenuBar { MenuBarItem(\"File\"); MenuBarItem(\"Edit\") }; Text(\"To do\").padding(4); Spacer() }\n  }\n  IconArea() { IconicWindow(\"Clock\", icon: \"clock\"); Spacer() }\n}\n.frame(width: 320, height: 200)"
     },
     "TiledArea": {
       "role": "hstack",
@@ -275,7 +290,8 @@
         "alignment": "stretch",
         "spacing": 0
       },
-      "doc": "The tiling region above the icon area: windows share it side by side, never overlapping"
+      "doc": "The tiling region above the icon area: windows share it side by side, never overlapping",
+      "sample": "TiledArea() {\n  Window(\"Clock\") { Clock(\"10:42\") }\n  Window(\"Notepad\") { Text(\"To do\").padding(4) }.variant(.inactive)\n}\n.frame(width: 360, height: 120)"
     },
     "TileColumn": {
       "role": "vstack",
@@ -283,7 +299,8 @@
         "alignment": "stretch",
         "spacing": 0
       },
-      "doc": "A column of tiled windows stacked top to bottom"
+      "doc": "A column of tiled windows stacked top to bottom",
+      "sample": "TileColumn() {\n  Window(\"Clock\") { Clock(\"10:42\") }\n  Window(\"Notepad\") { Text(\"To do\").padding(4) }.variant(.inactive)\n}\n.frame(width: 240, height: 180)"
     },
     "Window": {
       "role": "card",
@@ -294,7 +311,8 @@
         "active",
         "inactive"
       ],
-      "doc": "Tiled application window: a caption bar with the centred title only (no boxes), menu bar and client area; .variant(.inactive) for a white caption"
+      "doc": "Tiled application window: a caption bar with the centred title only (no boxes) on a black field, menu bar and client area; the active caption is dotted, .variant(.inactive) plain blue",
+      "sample": "Window(\"Notepad - TODO.TXT\") {\n  MenuBar { MenuBarItem(\"File\"); MenuBarItem(\"Edit\"); MenuBarItem(\"Search\") }\n  Text(\"Call the print shop\").padding(4)\n  Spacer()\n}\n.frame(width: 280, height: 120)"
     },
     "PopupWindow": {
       "role": "card",
@@ -321,7 +339,8 @@
       "defaults": {
         "variant": "alert"
       },
-      "doc": "MessageBox(\"Write\", message: \"…\", icon: \"exclamation\", buttons: [\"OK\", \"Cancel\"])"
+      "doc": "MessageBox(\"Write\", message: \"…\", icon: \"exclamation\", buttons: [\"OK\", \"Cancel\"])",
+      "sample": "MessageBox(\"Notepad\", message: \"TODO.TXT has changed. Save current changes?\", icon: \"exclamation\", buttons: [\"Yes\", \"No\", \"Cancel\"], primary: \"Yes\")"
     },
     "ClientArea": {
       "role": "vstack",
@@ -333,7 +352,8 @@
     },
     "MenuBar": {
       "role": "toolbar",
-      "doc": "The menu bar under the caption; children are MenuBarItem or PopupMenu"
+      "doc": "The menu bar under the caption; children are MenuBarItem or PopupMenu",
+      "sample": "MenuBar() {\n  MenuBarItem(\"File\")\n  MenuBarItem(\"Edit\")\n  MenuBarItem(\"View\").selected()\n  MenuBarItem(\"Options\")\n}\n.frame(width: 280)"
     },
     "MenuBarItem": {
       "role": "button",
@@ -354,7 +374,8 @@
         "variant": "menubar",
         "caret": false
       },
-      "doc": "PopupMenu(\"File\", open: true) { MenuItem(\"New\") … }"
+      "doc": "PopupMenu(\"File\", open: true) { MenuItem(\"New\") … }",
+      "sample": "PopupMenu(\"File\", open: true) {\n  MenuItem(\"New\")\n  MenuItem(\"Open...\").selected()\n  MenuItem(\"Save\")\n  MenuSeparator()\n  MenuItem(\"Print\").disabled()\n}"
     },
     "MenuItem": {
       "role": "menuitem",
@@ -500,7 +521,8 @@
       "params": [
         "name"
       ],
-      "doc": "ICON in a dialog: hand, exclamation, question, asterisk"
+      "doc": "ICON in a dialog: hand, exclamation, question, asterisk",
+      "sample": "DialogIcon(\"exclamation\")"
     },
     "ScrollBar": {
       "role": "slider",
@@ -510,7 +532,8 @@
       "defaults": {
         "variant": "scrollbar"
       },
-      "doc": "Horizontal scroll bar: grey shaft, white thumb, arrow boxes"
+      "doc": "Horizontal scroll bar: red shaft, white thumb and arrow boxes outlined in black",
+      "sample": "ScrollBar(value: 0.3).frame(width: 200)"
     },
     "VScrollBar": {
       "role": "slider",
@@ -521,7 +544,8 @@
         "variant": "scrollbar",
         "orientation": "vertical"
       },
-      "doc": "Vertical scroll bar at a window's right edge"
+      "doc": "Vertical scroll bar at a window's right edge: red shaft, white thumb and arrow boxes",
+      "sample": "VScrollBar(value: 0.3).frame(height: 120)"
     },
     "IconArea": {
       "role": "hstack",
@@ -529,7 +553,8 @@
         "alignment": "center",
         "spacing": 14
       },
-      "doc": "The strip along the bottom of the screen where iconic (inactive) applications park"
+      "doc": "The cyan strip along the bottom of the screen where iconic (inactive) applications park",
+      "sample": "IconArea() {\n  IconicWindow(\"Calc\", icon: \"number\")\n  IconicWindow(\"Clock\", icon: \"clock\").selected()\n  IconicWindow(\"Paint\", icon: \"palette\")\n  Spacer()\n}\n.frame(width: 320)"
     },
     "IconicWindow": {
       "role": "label",
@@ -543,7 +568,8 @@
       "defaults": {
         "spacing": 10
       },
-      "doc": "MS-DOS Executive: the row of drive icons"
+      "doc": "MS-DOS Executive: the row of drive icons",
+      "sample": "DriveBar() {\n  DriveIcon(\"A\")\n  DriveIcon(\"B\")\n  DriveIcon(\"C\").selected()\n}"
     },
     "DriveIcon": {
       "role": "chip",
@@ -565,7 +591,8 @@
         "columns": 4,
         "spacing": 0
       },
-      "doc": "MS-DOS Executive file names in columns"
+      "doc": "MS-DOS Executive file names in columns",
+      "sample": "FileList() {\n  FileName(\"CALC.EXE\")\n  FileName(\"CLOCK.EXE\")\n  FileName(\"NOTEPAD.EXE\").selected()\n  FileName(\"WIN.INI\")\n}"
     },
     "FileName": {
       "role": "text",
@@ -580,7 +607,8 @@
         "columns": 2,
         "spacing": 0
       },
-      "doc": "Paint tool palette"
+      "doc": "Paint tool palette",
+      "sample": "ToolPalette() {\n  PaletteTool(icon: \"pencil\").selected()\n  PaletteTool(icon: \"square\")\n  PaletteTool(icon: \"circle\")\n  PaletteTool(\"A\")\n}"
     },
     "PaletteTool": {
       "role": "button",
@@ -594,7 +622,8 @@
     },
     "PatternPalette": {
       "role": "swatches",
-      "doc": "Paint pattern/colour palette from colors:"
+      "doc": "Paint pattern/colour palette from colors:",
+      "sample": "PatternPalette(colors: [\"#000000\", \"#fcfcfc\", \"#5454fc\", \"#fc5454\", \"#54fc54\", \"#fcfc54\"], selection: 2)"
     },
     "Ruler": {
       "role": "slider",
@@ -634,25 +663,29 @@
       "defaults": {
         "variant": "indexcard"
       },
-      "doc": "Cardfile card: the index line on top, a red rule, then the card text"
+      "doc": "Cardfile card: the index line on top, a red rule, then the card text",
+      "sample": "IndexCard(\"Benton Florists\") {\n  Text(\"Ada Benton\")\n  Text(\"14 Mill Lane\")\n  Text(\"Tel. 555-0182\")\n}\n.frame(width: 200, height: 100)"
     },
     "CardStack": {
       "role": "zstack",
       "defaults": {
         "alignment": "topLeading"
       },
-      "doc": "Cardfile's cascade of index cards"
+      "doc": "Cardfile's cascade of index cards on the blue application workspace",
+      "sample": "CardStack() {\n  IndexCard(\"Riverside Bakery\") { Text(\"\") }.frame(width: 180, height: 90).offset(x: 12, y: 0)\n  IndexCard(\"Benton Florists\") { Text(\"14 Mill Lane\"); Text(\"Tel. 555-0182\") }.frame(width: 180, height: 90).offset(x: 0, y: 18)\n}\n.frame(width: 220, height: 130)"
     },
     "AppointmentList": {
       "role": "list",
       "defaults": {
         "variant": "appointments"
       },
-      "doc": "Calendar day view: one ListBoxItem per time slot"
+      "doc": "Calendar day view: one ListBoxItem per time slot",
+      "sample": "AppointmentList() {\n  ListBoxItem(\"8:00\")\n  ListBoxItem(\"9:00  Deliveries\")\n  ListBoxItem(\"10:00\").selected()\n  ListBoxItem(\"11:00 Menu proofs\")\n}\n.frame(width: 200)"
     },
     "MonthView": {
       "role": "calendar",
-      "doc": "Calendar month view (date:, selection:)"
+      "doc": "Calendar month view (date:, selection:)",
+      "sample": "MonthView(selection: \"1986-04-11\", events: [\"1986-04-03\", \"1986-04-24\"]).frame(width: 220)"
     },
     "Clock": {
       "role": "text",
@@ -662,7 +695,8 @@
       "defaults": {
         "variant": "clock"
       },
-      "doc": "Digital-style clock face text shown in a Clock window"
+      "doc": "Digital-style clock face text shown in a Clock window",
+      "sample": "Clock(\"10:42:17\")"
     },
     "TerminalScreen": {
       "role": "code",

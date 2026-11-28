@@ -1757,6 +1757,10 @@
       "area": "pack"
     },
     {
+      "name": "win1-screen",
+      "area": "win1"
+    },
+    {
       "name": "appearance-light",
       "area": "appearance"
     },

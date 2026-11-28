@@ -1,0 +1,56 @@
+// win1: Windows 1.0: Calendar and Cardfile tiled on the desktop (the gallery example win1-calendar-cardfile)
+// Windows 1.0 in its default EGA colours: Calendar (active, its caption dotted) tiled above Cardfile
+// (inactive, a plain blue caption) on the blue and cyan desktop, with the icon area along the bottom.
+import Windows1
+
+Desktop {
+  TiledArea {
+    TileColumn {
+      Window("Calendar - (untitled)") {
+        MenuBar {
+          MenuBarItem("File")
+          MenuBarItem("Edit")
+          MenuBarItem("View")
+          MenuBarItem("Show")
+          MenuBarItem("Alarm")
+          MenuBarItem("Options")
+        }
+        HStack(alignment: .stretch, spacing: 0) {
+          VStack(alignment: .stretch, spacing: 0) {
+            HStack(spacing: 8) {
+              LText("12:20 PM")
+              CText("Saturday, January 9, 1999").frame(maxWidth: .infinity)
+            }
+            .padding(.horizontal, 6)
+            MonthView(selection: "1999-01-09")
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+          VScrollBar(value: 0.3)
+        }
+        .frame(maxHeight: .infinity)
+      }
+      .frame(maxHeight: .infinity)
+      Window("Cardfile - (untitled)") {
+        MenuBar {
+          MenuBarItem("File")
+          MenuBarItem("Edit")
+          MenuBarItem("View")
+          MenuBarItem("Card")
+          MenuBarItem("Search")
+        }
+        CardStack {
+          IndexCard("") {
+            Text("")
+          }
+          .frame(width: 320, height: 118)
+        }
+        .frame(maxHeight: .infinity)
+      }
+      .variant(.inactive)
+    }
+  }
+  IconArea {
+    IconicWindow("", icon: "calendar")
+    Spacer()
+  }
+}

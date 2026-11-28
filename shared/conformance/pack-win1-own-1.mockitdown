@@ -1,16 +1,32 @@
 // win1 own elements: AppointmentList, AutoCheckBox, AutoRadioButton, CText, CardStack, CheckBox, ClientArea, Clock, DefPushButton, Desktop, DialogBox, DialogIcon
 VStack(alignment: .leading, spacing: 12) {
-  AppointmentList() { Text("First item"); Text("Second item") }
+  AppointmentList() {
+  ListBoxItem("8:00")
+  ListBoxItem("9:00  Deliveries")
+  ListBoxItem("10:00").selected()
+  ListBoxItem("11:00 Menu proofs")
+}
+.frame(width: 200)
   AutoCheckBox("Label")
   AutoRadioButton("Label")
   CText("Content")
-  CardStack() { Text("Content"); Button("Action") }
+  CardStack() {
+  IndexCard("Riverside Bakery") { Text("") }.frame(width: 180, height: 90).offset(x: 12, y: 0)
+  IndexCard("Benton Florists") { Text("14 Mill Lane"); Text("Tel. 555-0182") }.frame(width: 180, height: 90).offset(x: 0, y: 18)
+}
+.frame(width: 220, height: 130)
   CheckBox("Label")
   ClientArea() { Text("Content"); Button("Action") }
-  Clock("Content")
+  Clock("10:42:17")
   DefPushButton("Label")
-  Desktop() { Text("Content"); Button("Action") }
+  Desktop() {
+  TiledArea() {
+    Window("Notepad") { MenuBar { MenuBarItem("File"); MenuBarItem("Edit") }; Text("To do").padding(4); Spacer() }
+  }
+  IconArea() { IconicWindow("Clock", icon: "clock"); Spacer() }
+}
+.frame(width: 320, height: 200)
   DialogBox("Title") { Text("Content"); Button("Action") }
-  DialogIcon("star")
+  DialogIcon("exclamation")
 }
 .padding()

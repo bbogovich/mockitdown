@@ -8,14 +8,16 @@ About boxes) are drawn on top of the tiles.
 
 The captions carry the window title and nothing else: no system-menu box and no minimise/maximise
 arrows (those arrived in 2.0 — compare the [Windows 2.x](win2.md) pack). Sizing, zooming and iconising
-went through the menus and the mouse. The rest is the familiar vocabulary: a white menu bar with
+went through the menus and the mouse. The rest is the familiar vocabulary: a menu bar under each caption with
 drop-down menus (no underlined mnemonics yet), inverse-video selection, scroll bars with arrow boxes and
-white thumbs on a grey shaft, rounded push buttons, and dialog boxes with a thick double frame and no
+white thumbs, rounded push buttons, and dialog boxes with a thick double frame and no
 caption. Text uses the **fixed-pitch** system font of 1.0 (stack `Fixedsys`, `Terminal`, `"Lucida
 Console"`, Monaco, Menlo, monospace — no web fonts).
 
-The light appearance is the **EGA** colour set: blue active caption, white inactive caption, grey
-desktop and icon area. The dark appearance is a **CGA**-style monochrome screen: white lines on black,
+The light appearance is Windows 1.0's **default EGA colour scheme**: yellow menu bars with black
+items, blue captions with the title in white on a black field (the active window's caption dotted black
+and white, an inactive one plain blue), red scroll-bar shafts, a blue and cyan checkerboard desktop and a
+cyan and green icon area; open menus are white boxes. The dark appearance is a **CGA**-style monochrome screen: white lines on black,
 inverted captions and selections.
 
 Select it with `import Windows1` (also `Win1`, `Windows101`, `MSDOSExecutive1`) or `pack="win1"`.
@@ -33,7 +35,7 @@ content are invented.
 
 Three applications tiled across the screen: the MS-DOS Executive on the left (#1), a clock under it,
 and a notepad taking the right half. Captions hold only the title (#2) — the active window's is
-blue. Programs that are not on screen wait in the icon area (#3) along the bottom.
+dotted. Programs that are not on screen wait in the icon area (#3) along the bottom.
 
 ```mockitdown source="true" chrome="none" title="Windows 1.0 tiled desktop" appearance="both" height="350"
 import Windows1

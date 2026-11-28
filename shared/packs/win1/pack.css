@@ -1,6 +1,8 @@
 /* win1 — Microsoft Windows 1.0 (1985). Derived from the win2 rules, then made 1.0: tiled windows,
  * captions with the title only (no boxes), the fixed-pitch system font, menus without mnemonics, the icon area
- * strip along the bottom, thick-framed dialogs. EGA colours light; dark = a CGA-style monochrome inversion.
+ * strip along the bottom, thick-framed dialogs. Light = the default EGA colour scheme (R-PACK-020, SRC-18): yellow
+ * menu bars, blue captions (the active one dotted) with the title on a black field, red scroll bars, a blue and cyan
+ * checkerboard desktop and a cyan and green icon area; dark = a CGA-style monochrome inversion.
  */
 
 /* ---------- frame and window chrome ---------- */
@@ -10,11 +12,12 @@
 .mkd-pack-win1 .mkd-frame[data-chrome="window"] { padding: 0; background: var(--mkd-frame); border: 1px solid var(--mkd-frame-line); }
 .mkd-pack-win1 .mkd-frame[data-chrome="none"] .mkd-screen { background: var(--mkd-desktop); }
 .mkd-pack-win1 .mkd-chrome--window { height: 18px; padding: 0 4px; gap: 0; background: var(--mkd-caption-bg); color: var(--mkd-caption-fg); border-bottom: 1px solid var(--mkd-frame-line); font-size: 13px; }
-.mkd-pack-win1 .mkd-chrome--window .mkd-chrome__title { font-weight: 700; }
+.mkd-pack-win1 .mkd-chrome--window .mkd-chrome__title { padding: 0 4px; font-weight: 700; background: var(--mkd-caption-title-bg); }
 .mkd-pack-win1 .mkd-chrome--window i { display: none; }
 
 /* ---------- desktop: tiled windows above the icon area ---------- */
-.mkd-pack-win1 .mkd-vstack[data-el="Desktop"] { flex: 1 1 auto; align-self: stretch; min-height: 0; gap: 0; background: var(--mkd-desktop); }
+/* The desktop and the icon area are one-pixel checkerboards of two EGA colours (dark: both black). */
+.mkd-pack-win1 .mkd-vstack[data-el="Desktop"] { flex: 1 1 auto; align-self: stretch; min-height: 0; gap: 0; background: repeating-conic-gradient(var(--mkd-desktop) 0 25%, var(--mkd-desktop-dither) 0 50%) 0 0 / 2px 2px; }
 .mkd-pack-win1 .mkd-hstack[data-el="TiledArea"] { flex: 1 1 auto; min-height: 0; gap: 0; align-items: stretch; background: var(--mkd-frame-line); }
 .mkd-pack-win1 .mkd-hstack[data-el="TiledArea"] > *, .mkd-pack-win1 .mkd-vstack[data-el="TileColumn"] > * { flex: 1 1 0; min-width: 0; min-height: 0; }
 .mkd-pack-win1 .mkd-vstack[data-el="TileColumn"] { gap: 0; align-items: stretch; }
@@ -22,13 +25,15 @@
 .mkd-pack-win1 .mkd-card[data-el="Window"] { position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; margin: 0 -1px -1px 0; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bg); overflow: hidden; }
 .mkd-pack-win1 .mkd-card:is([data-el="Window"], [data-el="PopupWindow"]) > .mkd-card__header { position: relative; flex: none; height: 18px; padding: 0 4px; gap: 0; justify-content: center; border-bottom: 1px solid var(--mkd-frame-line); background: var(--mkd-caption-bg); color: var(--mkd-caption-fg); }
 .mkd-pack-win1 .mkd-card:is([data-el="Window"], [data-el="PopupWindow"]) > .mkd-card__header:last-child { padding-bottom: 0; }
-.mkd-pack-win1 .mkd-card:is([data-el="Window"], [data-el="PopupWindow"]) .mkd-card__titles { flex: 0 1 auto; align-items: center; min-width: 0; }
+.mkd-pack-win1 .mkd-card:is([data-el="Window"], [data-el="PopupWindow"]) .mkd-card__titles { flex: 0 1 auto; align-items: center; min-width: 0; padding: 0 4px; background: var(--mkd-caption-title-bg); }
 .mkd-pack-win1 .mkd-card:is([data-el="Window"], [data-el="PopupWindow"]) .mkd-card__title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+/* The active caption: alternate rows of black and white dots over the blue (a 2 × 2 px tile, one dot per row). */
+.mkd-pack-win1 :is(.mkd-card[data-el="Window"] > .mkd-card__header, .mkd-chrome--window) { background-image: conic-gradient(at 1px 1px, transparent 75%, var(--mkd-caption-dot-dark) 0), conic-gradient(at 1px 1px, transparent 75%, var(--mkd-caption-dot-light) 0); background-size: 2px 2px; background-position: 0 0, 1px 1px; }
 .mkd-pack-win1 .mkd-card[data-el="Window"]:where([data-variant="inactive"]) > .mkd-card__header { background: var(--mkd-caption-inactive-bg); color: var(--mkd-caption-inactive-fg); }
 .mkd-pack-win1 .mkd-card:is([data-el="Window"], [data-el="PopupWindow"]) > .mkd-card__body { flex: 1 1 auto; min-height: 0; padding: 0; gap: 0; background: var(--mkd-bg); overflow: hidden; }
 .mkd-pack-win1 .mkd-card:is([data-el="Window"], [data-el="PopupWindow"]) > .mkd-card__body:last-child { padding-bottom: 0; }
 .mkd-pack-win1 .mkd-card[data-el="PopupWindow"] { position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bg); box-shadow: 0 0 0 2px var(--mkd-bg), 0 0 0 3px var(--mkd-frame-line); overflow: hidden; }
-.mkd-pack-win1 .mkd-hstack[data-el="IconArea"] { flex: none; min-height: 52px; padding: 4px 12px 3px; align-items: center; background: var(--mkd-icon-area); border-top: 1px solid var(--mkd-frame-line); }
+.mkd-pack-win1 .mkd-hstack[data-el="IconArea"] { flex: none; min-height: 52px; padding: 4px 12px 3px; align-items: center; background: repeating-conic-gradient(var(--mkd-icon-area) 0 25%, var(--mkd-icon-area-dither) 0 50%) 0 0 / 2px 2px; border-top: 1px solid var(--mkd-frame-line); }
 .mkd-pack-win1 .mkd-label[data-el="IconicWindow"] { flex-direction: column; gap: 2px; font-size: 11px; color: var(--mkd-fg); }
 .mkd-pack-win1 .mkd-label[data-el="IconicWindow"] .mkd-label__icon { width: 32px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--mkd-frame-line); background: var(--mkd-box-bg); color: var(--mkd-icon-fg); }
 .mkd-pack-win1 .mkd-label[data-el="IconicWindow"] .mkd-label__icon .mkd-icon { width: 20px; height: 20px; }
@@ -36,10 +41,11 @@
 .mkd-pack-win1 .mkd-label[data-el="IconicWindow"][data-selected="true"] .mkd-label__title { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
 
 /* ---------- menus ---------- */
-.mkd-pack-win1 .mkd-toolbar[data-el="MenuBar"] { min-height: 20px; height: 20px; padding: 0 2px; gap: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); border-bottom: 1px solid var(--mkd-frame-line); }
+.mkd-pack-win1 .mkd-toolbar[data-el="MenuBar"] { flex: none; min-height: 20px; height: 20px; padding: 0 2px; gap: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); border-bottom: 1px solid var(--mkd-frame-line); }
 .mkd-pack-win1 .mkd-button[data-variant="menubar"] { height: 19px; padding: 0 7px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-menu-fg); font-weight: 400; }
 .mkd-pack-win1 .mkd-button[data-variant="menubar"]:is([data-selected="true"], [data-pressed="true"]), .mkd-pack-win1 .mkd-menu[data-open="true"] > .mkd-button[data-variant="menubar"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
-.mkd-pack-win1 .mkd-menu__popup { margin-top: 1px; padding: 0; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-menu-bg); box-shadow: none; min-width: 150px; }
+/* An open menu: a white box with a black border, under the yellow bar. */
+.mkd-pack-win1 .mkd-menu__popup { margin-top: 1px; padding: 0; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-menu-popup-bg); box-shadow: none; min-width: 150px; }
 .mkd-pack-win1 .mkd-menu[data-standalone="true"] .mkd-menu__popup { margin: 0; }
 .mkd-pack-win1 .mkd-menuitem { min-height: 18px; padding: 0 14px 0 2px; gap: 4px; border-radius: 0; color: var(--mkd-menu-fg); }
 .mkd-pack-win1 .mkd-menuitem:where([data-selected="true"], [data-state="hover"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
@@ -90,7 +96,7 @@
 .mkd-pack-win1 .mkd-field__helper { font-size: 12px; color: var(--mkd-fg); }
 .mkd-pack-win1 .mkd-field:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-disabled-fg); }
 .mkd-pack-win1 .mkd-field:where([data-kind="multiline"]) .mkd-field__control { padding: 2px 3px; }
-.mkd-pack-win1 .mkd-select__popup { margin-top: 0; padding: 0; border: 1px solid var(--mkd-frame-line); border-radius: 0; box-shadow: none; background: var(--mkd-menu-bg); }
+.mkd-pack-win1 .mkd-select__popup { margin-top: 0; padding: 0; border: 1px solid var(--mkd-frame-line); border-radius: 0; box-shadow: none; background: var(--mkd-menu-popup-bg); }
 .mkd-pack-win1 .mkd-select__option { padding: 0 4px; border-radius: 0; }
 .mkd-pack-win1 .mkd-select__option[aria-selected="true"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
 .mkd-pack-win1 .mkd-list { border: 1px solid var(--mkd-frame-line); background: var(--mkd-field-bg); }
@@ -184,7 +190,7 @@
 
 /* ---------- Windows 1.0 additions ---------- */
 .mkd-pack-win1 .mkd-color[data-variant="sizebox"] { flex: none; width: 16px; height: 16px; background: var(--mkd-scroll-bg); border-left: 1px solid var(--mkd-frame-line); }
-.mkd-pack-win1 .mkd-zstack[data-el="CardStack"] { flex: 1 1 auto; min-height: 0; }
+.mkd-pack-win1 .mkd-zstack[data-el="CardStack"] { flex: 1 1 auto; min-height: 0; background: var(--mkd-workspace); }
 .mkd-pack-win1 .mkd-card[data-variant="indexcard"] { display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-card-bg); box-shadow: none; overflow: hidden; }
 .mkd-pack-win1 .mkd-card[data-variant="indexcard"] > .mkd-card__header { padding: 1px 6px; min-height: 18px; border-bottom: 3px double var(--mkd-card-rule); }
 .mkd-pack-win1 .mkd-card[data-variant="indexcard"] .mkd-card__title { font-size: 13px; font-weight: 400; }
@@ -194,6 +200,7 @@
 .mkd-pack-win1 .mkd-text[data-variant="clock"] { font-size: 28px; font-weight: 700; letter-spacing: 2px; text-align: center; color: var(--mkd-icon-fg); }
 .mkd-pack-win1 .mkd-calendar { min-width: 0; gap: 4px; border: 0; border-radius: 0; background: var(--mkd-bg); padding: 4px; box-shadow: none; }
 .mkd-pack-win1 .mkd-calendar__nav { display: none; }
+.mkd-pack-win1 .mkd-calendar__header { justify-content: center; }
 .mkd-pack-win1 .mkd-calendar__title-chevron { display: none; }
 .mkd-pack-win1 .mkd-calendar__title { font-size: 13px; font-weight: 700; color: var(--mkd-fg); }
 .mkd-pack-win1 .mkd-calendar__weekday { color: var(--mkd-fg); font-weight: 700; }

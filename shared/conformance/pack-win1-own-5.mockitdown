@@ -1,9 +1,27 @@
 // win1 own elements: TileColumn, TiledArea, ToolPalette, VScrollBar, Window
 VStack(alignment: .leading, spacing: 12) {
-  TileColumn() { Text("Content"); Button("Action") }
-  TiledArea() { Text("Content"); Button("Action") }
-  ToolPalette() { Text("Content"); Button("Action") }
-  VScrollBar(60)
-  Window("Title") { Text("Content"); Button("Action") }
+  TileColumn() {
+  Window("Clock") { Clock("10:42") }
+  Window("Notepad") { Text("To do").padding(4) }.variant(.inactive)
+}
+.frame(width: 240, height: 180)
+  TiledArea() {
+  Window("Clock") { Clock("10:42") }
+  Window("Notepad") { Text("To do").padding(4) }.variant(.inactive)
+}
+.frame(width: 360, height: 120)
+  ToolPalette() {
+  PaletteTool(icon: "pencil").selected()
+  PaletteTool(icon: "square")
+  PaletteTool(icon: "circle")
+  PaletteTool("A")
+}
+  VScrollBar(value: 0.3).frame(height: 120)
+  Window("Notepad - TODO.TXT") {
+  MenuBar { MenuBarItem("File"); MenuBarItem("Edit"); MenuBarItem("Search") }
+  Text("Call the print shop").padding(4)
+  Spacer()
+}
+.frame(width: 280, height: 120)
 }
 .padding()
