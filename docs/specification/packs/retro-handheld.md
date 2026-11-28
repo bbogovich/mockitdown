@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.14.6
+spec_version: 0.14.7
 status: draft
 updated: 2026-11-28
 page_id: PACK.5
@@ -171,6 +171,17 @@ clause).
 Gallery's GS/OS page (read 2026-11-27, SRC-18#refs): boot screen, Launcher, desktop volumes and Trash,
 coloured icons and aliases, desk accessories, Control Panel, Teach and the shut-down screen (F-3.C12).
 
+**As built (#65).** The Color menu's colours are the Apple IIgs standard palette (`gs-red` `#dd0033`,
+`gs-dark-blue` `#000099`, `gs-light-green` `#11dd00` …, with `#888888` as the mid grey); `.iconColor(.red)`
+sets the label's `color` attribute and the stylesheet fills the icon and folder shapes with the matching
+token. As ADR-16 asks of every retro pack, the Apple menu and the boot screen draw a neutral six-stripe
+glyph in the logo's colours (`logo-1` green to `logo-6` blue), not the trademarked logo. Most of the new
+elements are roles with defaults: the desk accessories and Teach are windows whose content the author
+writes (their declared samples show a keypad, a keyboard, a search and a styled document);
+`ShutDownScreen` is a dialog drawn in place with its message and both buttons as defaults, and
+`AboutBox` one with the Finder's name and version. The gallery example `gsos-finder-desktop` is also the
+conformance case `gsos-screen`.
+
 **Verification.** TC-1 (automated), TC-M1 (side by side with the GUI Gallery's screenshots).
 
 Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its line fails the build, only an `@import` outside comments is refused at run time; #55: TC-2 and TC-3 as built, the four partials named): no obligation of this requirement changed.
@@ -185,14 +196,14 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack): `gsos`'s `pack.json` has the
+1. `python/tests/test_retro_packs.py` (one test class per pack, here `GsosPackTests`): `gsos`'s `pack.json` has the
    `framework`, `version` and import modules of C1, the default device, size and chrome of C2, the
    light and dark tokens of C3, and every element C9 names (C1, C2, C3, C9).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C10).
-3. `typescript/tests/browser/retro-packs.spec.mjs` renders the pack's gallery example and its element
-   samples and asserts, through computed styles and element geometry: the `Desktop` sample's volume icons are in its right-hand column; an `AliasIcon` label has `font-style: italic`; an icon with `.iconColor(.red)` is drawn red (C4, C5, C6, C7, C8).
+3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: gsos …") renders the pack's gallery example and its element
+   samples and asserts, through computed styles and element geometry: the `Desktop` sample's volume icons are in its right-hand column; an `AliasIcon` label has `font-style: italic`; an icon with `.iconColor(.red)` is drawn red (`rgb(221, 0, 51)`); the Apple menu glyph's stripes are the six `logo-` colours (C3, C4, C5, C6, C7, C8).
 4. The conformance case `gsos-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C11).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["gsos"]`
@@ -211,15 +222,15 @@ clause).
 |---|---|
 | C1 | The pack `gsos` (R-PACK-008.C7) MUST keep its identity, device, tokens and existing elements, and MUST add the screens and parts of GS/OS System 6.0.1 that SRC-18#refs lists. |
 | C2 | It MUST render the full-screen parts of C4 and C8 (boot and shut-down screens) and the desktop of C6 on its `screen` device form (640 × 400, the whole super hi-res screen, chrome `none`), and windows as before. |
-| C3 | It MUST add colour tokens for the 16 colours the Finder's Color menu offers (black, dark blue, brown, grey, green, blue, orange, light grey, red, purple, yellow, pink, light green, light blue, white and a mid grey), and the six-colour striped Apple logo of the Apple menu. |
-| C4 | A `BootScreen` MUST show the Apple IIgs boot display — the Apple logo, the "Welcome to the IIGS" text, a progress indication — with a row of the loaded extensions' icons along the lower left. |
+| C3 | It MUST add colour tokens `gs-black`, `gs-dark-blue`, `gs-brown`, `gs-grey`, `gs-green`, `gs-blue`, `gs-orange`, `gs-light-grey`, `gs-red`, `gs-purple`, `gs-yellow`, `gs-pink`, `gs-light-green`, `gs-light-blue`, `gs-white` and `gs-mid-grey` for the 16 colours the Finder's Color menu offers, the same in both appearances, and tokens `logo-1` to `logo-6` for the six stripes of the striped glyph that stands in for the Apple logo on the Apple menu and the boot screen (ADR-16.D1). |
+| C4 | A `BootScreen` MUST show the Apple IIgs boot display — the striped glyph of C3, the "Welcome to the IIGS" text, a progress indication — with a row of the loaded extensions' icons (`ExtensionIcon`) along the lower left. |
 | C5 | A `Launcher` MUST show the Launcher of application disks without the Finder: a window listing the applications of the disk, with its menu bar and Launch and Quit buttons. |
-| C6 | The `Desktop` MUST place volume icons in a column down its right edge — `Disk525` (one per 5.25-inch drive, shown whether or not a disk is in it), `Disk35`, `RamDisk` and `HardDisk` — with the `TrashIcon` at the bottom right; file icons MAY be placed on the desktop, and an `AliasIcon` MUST show its name in italics; any icon or folder MAY take a colour by `.iconColor(…)` naming a colour of C3. |
+| C6 | The `Desktop` MUST place the volume icons it holds without `.position(x:y:)` in a column down its right edge — `Disk525` (one per 5.25-inch drive, shown whether or not a disk is in it), `Disk35`, `RamDisk` and `HardDisk` — with the `TrashIcon` at the bottom right; file icons MAY be placed on the desktop with `.position(x:y:)`, and an `AliasIcon` MUST show its name in italics; any icon or folder MAY take a colour by `.iconColor(…)` naming a colour of C3 in camel case (`.red`, `.darkBlue`, `.lightGreen`, `.midGrey` …), which fills the icon. |
 | C7 | Desk accessories MUST include `Calculator` (keypad window), `KeyboardNDA` (an on-screen keyboard) and `FindFile` (search field, Find button, results list), each in an NDA window; `ControlPanel` MUST show a list of control panel items (General, Monitor, Sound, Mouse, Keyboard, Clock, Printer, Slots, RAM) and the selected item's settings. |
-| C8 | A `TeachWindow` MUST show the Teach text editor's document window with text in several fonts, sizes and styles, and the Font, Size and Style menus in the menu bar; a `ShutDownScreen` MUST show the shut-down message with Restart and Shut Down buttons, and `AboutBox` the About the Finder box with its version and memory figures. |
-| C9 | The pack MUST add at least `BootScreen`, `ExtensionIcon`, `Launcher`, `AboutBox`, `Disk525`, `Disk35`, `RamDisk`, `AliasIcon`, `Calculator`, `KeyboardNDA`, `FindFile`, `ControlPanelItem`, `TeachWindow`, `FontMenu`, `StyleMenu` and `ShutDownScreen`, and the modifier `.iconColor(_:)`. |
-| C10 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system (a pattern of `shared/patterns/` with `"packs": ["gsos"]`, R-WEB-004.C14). |
-| C11 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `gsos-screen` rendering the example of the previous clause (R-REPO-004.C2). |
+| C8 | A `TeachWindow` MUST show the Teach text editor's document window with text in several fonts, sizes and styles, and `FontMenu`, `SizeMenu` and `StyleMenu` MUST draw Teach's Font, Size and Style menus for the menu bar; a `ShutDownScreen` MUST show the shut-down message with Restart and Shut Down buttons, and `AboutBox` the About the Finder box with its version and memory figures. |
+| C9 | The pack MUST add at least `BootScreen`, `ExtensionIcon`, `Launcher`, `AboutBox`, `Disk525`, `Disk35`, `RamDisk`, `AliasIcon`, `Calculator`, `KeyboardNDA`, `FindFile`, `ControlPanelItem`, `TeachWindow`, `FontMenu`, `SizeMenu`, `StyleMenu` and `ShutDownScreen`, and the modifier `.iconColor(_:)`. |
+| C10 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system: the pattern `gsos-finder-desktop` of `shared/patterns/` with `"packs": ["gsos"]`, device `screen` and chrome `none` (R-WEB-004.C14), the Finder desktop with its volume column, coloured icons, an alias and the Control Panel. |
+| C11 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `gsos-screen` rendering the example of the previous clause with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file. |
 | V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, and its key colours and parts are present. |
 
 ---
@@ -698,6 +709,7 @@ clause).
 
 | Version | Date | Change |
 |---|---|---|
+| 0.14.7 | 2026-11-28 | as built (#65): C3 names the gs- colour tokens and logo-1..6 (a neutral striped glyph for the logo, ADR-16.D1); C4 the glyph and ExtensionIcon; C6 unpositioned volumes stack, .iconColor takes camel-case colour names; C8 FontMenu, SizeMenu, StyleMenu; C9 adds SizeMenu; C10 names the example gsos-finder-desktop; C11 says how gsos-screen is generated; TC-1 names GsosPackTests and the browser test |
 | 0.14.6 | 2026-11-28 | as built (#64): C5 covers the frame's window chrome caption too; C9 names the gallery example win1-calendar-cardfile (desktop, chrome none); C10 says win1-screen is generated by gen_conformance.py from that pattern; TC-1 names Win1PackTests and the browser test |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-PACK-008: unaffected (#81) |
@@ -705,6 +717,7 @@ clause).
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.14.6 | 2026-11-28 | as built (#64): C5 covers the frame's window chrome caption too; C9 names the gallery example win1-calendar-cardfile (desktop, chrome none); C10 says win1-screen is generated by gen_conformance.py from that pattern; TC-1 names Win1PackTests and the browser test |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-PACK-008: unaffected (#81) |
 | 0.12.6 | 2026-11-27 | re-checked after the #55 as-built records of R-PACK-018 |

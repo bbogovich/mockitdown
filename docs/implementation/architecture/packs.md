@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.78
+impl_version: 0.3.79
 status: draft
 updated: 2026-11-28
 page_id: IMPL.PACKS
@@ -143,6 +143,26 @@ cards show a tiled window, a menu bar, an open menu, the desktop with its icon a
 the rest. The gallery example is `shared/patterns/win1-calendar-cardfile.mockitdown` (device
 `desktop`, chrome `none`); the same source is the conformance case `win1-screen`. Tests: IT-75.
 
+## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
+
+The pack keeps its Finder vocabulary and adds the rest of System 6.0.1 as data over existing roles; no
+renderer code changed.
+
+| Part | Elements (role) | Rule |
+|---|---|---|
+| Colours | `.iconColor(_:)` → the `color` attribute | tokens `gs-black` … `gs-mid-grey` (the IIgs standard palette, `gs-red` `#dd0033`), light only, so dark inherits them; `.mkd-label[data-color="<name>"]` sets `--mkd-icon-fill` and `--mkd-folder` to the token |
+| Apple glyph | `AppleMenu`, `BootScreen`, `AboutBox` | `--mkd-logo-stripes`, a six-stop gradient of `logo-1` … `logo-6` declared on `.mkd-pack-gsos .mkd-frame`, painted on a rounded box (ADR-16: not the logo) |
+| Desktop | `Desktop` (canvas) | a flex column aligned to the end: unpositioned labels (`HardDisk`, `Disk35`, `Disk525`, `RamDisk`) stack down the right edge, `TrashIcon` takes `margin-top: auto`; positioned children stay absolute |
+| Volumes and aliases | `Disk525` (`kind: floppy525`), `Disk35` (`floppy`), `RamDisk` (`ramdisk`), `AliasIcon` (label) | icon shapes drawn by `::before` / `::after` like the existing kinds; the alias title is italic |
+| Boot screen | `BootScreen` (card, `variant: boot`), `ExtensionIcon` (icon) | the header holds the glyph (`::before`) and the title; the body is a grid of 36 px columns whose non-icon children span the row, `align-content: space-between`, so the extension icons sit at the lower left |
+| Shut down, About | `ShutDownScreen`, `AboutBox` (dialog, `inline: true`) | defaults give the message, the Restart and Shut Down buttons, the Finder's name and version; the screen behind a shut-down box takes the desktop colour (`.mkd-screen:has(…)`) |
+| Desk accessories | `Calculator`, `KeyboardNDA`, `FindFile` (card, `variant: nda`), `ControlPanelItem` (listitem), `Launcher`, `TeachWindow` (card, `variant: document`) | windows whose content the author writes; compact keypad buttons, framed `Kbd` keys; Teach maps `.fontDesign(.serif)` to Times |
+| Teach menus | `FontMenu`, `SizeMenu`, `StyleMenu` (menu) | menu titles with their label as default |
+
+Every new element and `Desktop`, `ControlPanel`, `Folder`, `MenuBar` and `AppleMenu` declare a
+`sample`. The gallery example is `shared/patterns/gsos-finder-desktop.mockitdown` (device `screen`, chrome
+`none`), also the conformance case `gsos-screen`. Tests: IT-75.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -170,3 +190,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.15 | 2026-11-25 | The macOS menu bar and the window under it (R-DEV-009) (#14) |
 | 0.3.23 | 2026-11-27 | Site packs with `@import` refused; built-in copies resolved from partials (R-PACK-018) (#54) |
 | 0.3.78 | 2026-11-28 | Windows 1.0 in its default colours (R-PACK-020) (#64) |
+| 0.3.79 | 2026-11-28 | GS/OS beyond the Finder window (R-PACK-021) (#65) |

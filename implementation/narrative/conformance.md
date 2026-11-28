@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.78
+impl_version: 0.3.79
 status: draft
 updated: 2026-11-28
 page_id: IMPL.CONF
@@ -44,8 +44,8 @@ repository path.
 |---|---|---|
 | `role-<role>-<element>` | 134 | every base element (all 89 roles), its Reference sample, device `fit` |
 | `pack-<id>` | 38 | a small settings screen in every shipped pack, hidden ones included |
-| `pack-<id>-own-<n>` | 260 | each listed pack's own elements, twelve per case, device `fit` |
-| `<pack>-screen` | 1 | a pack's complete example of its system, from the gallery pattern `SCREEN_PATTERNS` names, with its index entry's device and chrome (`screen_cases()`); `win1-screen` is `win1-calendar-cardfile` (R-PACK-020.C10) |
+| `pack-<id>-own-<n>` | 261 | each listed pack's own elements, twelve per case, device `fit` |
+| `<pack>-screen` | 2 | a pack's complete example of its system, from the gallery pattern `SCREEN_PATTERNS` names, with its index entry's device and chrome (`screen_cases()`); `win1-screen` is `win1-calendar-cardfile` (R-PACK-020.C10), `gsos-screen` is `gsos-finder-desktop` (R-PACK-021.C11) |
 | `appearance-` | 8 | light, dark, auto, both; from `@Screen`; option over `@Screen`; default |
 | `device-` | 12 | the six sizes, `fit`, from `@Screen`, default, pack default, width/height |
 | `chrome-` | 35 | every chrome kind, auto per pack, browser url, `@Screen`, window; SwiftUI split view at phone, tablet and desktop, `windowed` (option, `@Screen`, ignored on a Mac with its warning), the macOS title bar modes (stack, plain root with toolbar, sidebar-adaptable tabs, plain, base pack), a split column toolbar, Form automatic on a Mac; the menu bar (`chrome-menubar-*`: R-DEV-009 V1, `true` with the title as app name, `@Screen(app:, menubar:)`, `.commands` with every row kind in dark, the base pack's Edit menu, ignored on a phone, an unknown title and placement) |
@@ -112,3 +112,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.61 | 2026-11-28 | `eval-*` area: the dotted-name cases (698 cases) (#45) |
 | 0.3.62 | 2026-11-28 | `annotate-overlay-callouts` and `annotate-dialog-contents` (700 cases); `annotate-in-dialog` regenerated, its anchored mark now after the alert's layer (#46) |
 | 0.3.78 | 2026-11-28 | `<pack>-screen` cases from gallery patterns: `win1-screen` (701 cases) (#64) |
+| 0.3.79 | 2026-11-28 | `gsos-screen` and a fifth `pack-gsos-own` case (703 cases) (#65) |

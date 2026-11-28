@@ -37,7 +37,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-WEB-005 | Web test suites | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
 | R-WEB-007 | TypeScript release builds on GitHub | 0.12.12 | 0.12.15 | 2026-11-27 | #63 |
 
-## Not started (38)
+## Not started (37)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -65,7 +65,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-006 | Design tokens | — | 0.10.8 |  |  |
 | R-PACK-007 | Pack stylesheet rules | — | 0.10.8 |  |  |
 | R-PACK-019 | Amiga Workbench pack | — | 0.12.12 |  |  |
-| R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | — | 0.12.12 |  |  |
 | R-PACK-022 | Atari ST GEM pack | — | 0.12.12 |  |  |
 | R-PACK-023 | GEOS pack | — | 0.12.12 |  |  |
 | R-PACK-024 | RISC OS pack | — | 0.12.12 |  |  |
@@ -80,7 +79,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.10.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 
-## Implemented (84)
+## Implemented (85)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -144,6 +143,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
 | R-PACK-020 | Windows 1.0 in its default colours | 0.14.6 | 0.14.6 | 2026-11-28 | #64 |
+| R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.14.7 | 0.14.7 | 2026-11-28 | #65 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |

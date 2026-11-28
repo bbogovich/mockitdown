@@ -2,6 +2,17 @@
 Gallery's GS/OS page (read 2026-11-27, SRC-18#refs): boot screen, Launcher, desktop volumes and Trash,
 coloured icons and aliases, desk accessories, Control Panel, Teach and the shut-down screen (F-3.C12).
 
+**As built (#65).** The Color menu's colours are the Apple IIgs standard palette (`gs-red` `#dd0033`,
+`gs-dark-blue` `#000099`, `gs-light-green` `#11dd00` …, with `#888888` as the mid grey); `.iconColor(.red)`
+sets the label's `color` attribute and the stylesheet fills the icon and folder shapes with the matching
+token. As ADR-16 asks of every retro pack, the Apple menu and the boot screen draw a neutral six-stripe
+glyph in the logo's colours (`logo-1` green to `logo-6` blue), not the trademarked logo. Most of the new
+elements are roles with defaults: the desk accessories and Teach are windows whose content the author
+writes (their declared samples show a keypad, a keyboard, a search and a styled document);
+`ShutDownScreen` is a dialog drawn in place with its message and both buttons as defaults, and
+`AboutBox` one with the Finder's name and version. The gallery example `gsos-finder-desktop` is also the
+conformance case `gsos-screen`.
+
 **Verification.** TC-1 (automated), TC-M1 (side by side with the GUI Gallery's screenshots).
 
 Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its line fails the build, only an `@import` outside comments is refused at run time; #55: TC-2 and TC-3 as built, the four partials named): no obligation of this requirement changed.

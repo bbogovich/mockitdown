@@ -1,0 +1,17 @@
+---
+requirement: R-PACK-021
+title: Apple IIgs GS/OS beyond the Finder window
+status: implemented
+version: 0.14.7
+date: 2026-11-28
+issue: 65
+---
+
+# R-PACK-021 — Apple IIgs GS/OS beyond the Finder window
+
+<!-- written by `vio-docs ledger record`; never edit -->
+
+| Version | Date | Status | Issue | Change in the code | Pages |
+|---|---|---|---|---|---|
+| 0.14.7 | 2026-11-28 | implemented | #65 | as built at 0.14.7: the correction of #65 (C3 tokens and glyph, C4, C6 volume column and iconColor names, C8 and C9 SizeMenu, C10 the example named, C11 gsos-screen generated) describes the code | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
+| 0.12.12 | 2026-11-28 | implemented | #65 | gsos beyond the Finder window: gs- colour tokens and .iconColor, logo-1..6 striped glyph, Desktop volume column with Trash at bottom right, Disk525/Disk35/RamDisk/AliasIcon, BootScreen with ExtensionIcon, Launcher, AboutBox, Calculator, KeyboardNDA, FindFile, ControlPanelItem, TeachWindow with FontMenu/SizeMenu/StyleMenu, ShutDownScreen; declared samples; gallery example gsos-finder-desktop and conformance case gsos-screen | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
