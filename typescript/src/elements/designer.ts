@@ -54,20 +54,24 @@
  * editing rule of its own (A-WEB-5.K2).
  */
 
-import { registry } from "../core/index.js";
-import { mockupOptions, mockupPack, readDesign, newDesign, type DesignDocument, type DesignError } from "../design/document.js";
+import { readDesign, newDesign, type DesignDocument, type DesignError } from "../design/document.js";
 import { CodeSync } from "../design/code-sync.js";
-import { DESIGN_EVENTS, DesignSession, WRAP_DEFAULT, type CommandArgs, type DesignNotification } from "../design/session.js";
+import { DESIGN_EVENTS, DesignSession, type CommandArgs, type DesignNotification } from "../design/session.js";
 import { newSectionName } from "../design/sections.js";
 import { REVEAL_EVENT } from "../design/diagnostics.js";
-import { ZOOM_STEPS } from "../design/canvas.js";
 import { CANVAS_TAG, VIEW_EVENT, type CanvasElement } from "./canvas.js";
 import { CODE_TAG, type CodeElement } from "./code.js";
+import { designerHtml } from "./designer-css.js";
+import { DesignerKeys } from "./designer-keys.js";
+import { copyLayout, DEFAULT_LAYOUT, drawLayout, makeResizable, updateLayout, type DesignerLayout, type DesignerLayoutUpdate } from "./designer-layout.js";
+import { drawAppearance, drawHistory, drawPreviewList, drawStatus, drawZoom, markPreview } from "./designer-toolbar.js";
 import { DIAGNOSTICS_TAG } from "./diagnostics.js";
 import { EDITOR_TAG } from "./editor.js";
 import { GALLERY_TAG } from "./gallery.js";
 import { EDIT_IN_CODE_EVENT, INSPECTOR_TAG } from "./inspector.js";
 import { OUTLINE_TAG } from "./outline.js";
+
+export { DEFAULT_LAYOUT, PANEL_MAX, PANEL_MIN, type DesignerLayout, type DesignerLayoutUpdate } from "./designer-layout.js";
 
 export const DESIGNER_TAG = "mockitdown-designer";
 /** The attributes the designer observes: `mode` and the two base URLs it passes to its components. */
@@ -81,27 +85,6 @@ export const DESIGNER_SLOTS: readonly string[] = ["toolbar", "outline", "gallery
 export const PREVIEW_APPEARANCES = ["light", "dark", "both"] as const;
 export type PreviewAppearance = (typeof PREVIEW_APPEARANCES)[number];
 
-/** The sizes and collapsed states of the side panels (C3). */
-export interface DesignerLayout {
-  left: { size: number; collapsed: boolean };
-  right: { size: number; collapsed: boolean };
-}
-
-/** What a host may set as `layout`: any part of a {@link DesignerLayout}. */
-export interface DesignerLayoutUpdate {
-  left?: Partial<DesignerLayout["left"]>;
-  right?: Partial<DesignerLayout["right"]>;
-}
-
-/** The default layout (C2): a 240 px left column and a 260 px right panel. */
-export const DEFAULT_LAYOUT: DesignerLayout = { left: { size: 240, collapsed: false }, right: { size: 260, collapsed: false } };
-/** The sizes a side panel may be dragged to, in CSS pixels. */
-export const PANEL_MIN = 120;
-export const PANEL_MAX = 640;
-/** One arrow-key step on a panel edge, in CSS pixels. */
-const KEY_STEP = 16;
-const EDGE = 5;
-
 /** Why `open` refused a document: the problems `readDesign` found (R-EDIT-005.C2). */
 export class DesignOpenError extends Error {
   readonly errors: DesignError[];
@@ -112,120 +95,18 @@ export class DesignOpenError extends Error {
   }
 }
 
-/** The components whose focus makes Delete and Backspace delete the selection (C11). */
-const COMPONENT_TAGS = new Set([EDITOR_TAG, OUTLINE_TAG, CANVAS_TAG]);
 /** The package's components that join the designer's session (R-EDIT-006.C11). */
 const SESSION_TAGS = new Set([EDITOR_TAG, OUTLINE_TAG, GALLERY_TAG, INSPECTOR_TAG, DIAGNOSTICS_TAG, CANVAS_TAG]);
 
-const DESIGNER_CSS = `:host{display:block;position:relative;height:32rem;font:13px/1.4 system-ui,sans-serif;color:var(--mkd-designer-color,#1d1d22);background:var(--mkd-designer-background,#fff)}
-:host([hidden]){display:none}
-.mkd-designer{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-height:0}
-.mkd-designer__toolbar{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid var(--mkd-designer-border,#d0d0d7);background:var(--mkd-designer-bar-background,#f6f6f8);min-height:32px;box-sizing:border-box}
-.mkd-designer__toolbar button{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:5px;padding:2px 8px;cursor:pointer}
-.mkd-designer__toolbar button:hover{border-color:var(--mkd-designer-border,#d0d0d7)}
-.mkd-designer__toolbar button:disabled{opacity:.4;cursor:default;border-color:transparent}
-.mkd-designer__history{display:flex;gap:2px}
-.mkd-designer__toolbar button[aria-checked="true"],.mkd-designer__toolbar button[aria-pressed="true"]{background:var(--mkd-designer-pressed-background,#e2e4ea)}
-.mkd-designer__modes,.mkd-designer__appearance{display:flex;gap:2px}
-.mkd-designer__appearance[hidden]{display:none}
-.mkd-designer__spacer{flex:1 1 auto}
-.mkd-designer__name{font-weight:600}
-.mkd-designer__pack,.mkd-designer__device{font:11px/18px ui-monospace,monospace;padding:0 6px;border-radius:3px;background:var(--mkd-designer-chip-background,#eceef2)}
-.mkd-designer__main{display:grid;min-height:0;min-width:0}
-.mkd-designer__left,.mkd-designer__right{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;box-sizing:border-box}
-.mkd-designer__left[hidden],.mkd-designer__right[hidden],.mkd-designer__resizer[hidden]{display:none}
-.mkd-designer__outline{flex:3 1 0;min-height:0;display:flex;flex-direction:column}
-.mkd-designer__gallery{flex:2 1 0;min-height:0;border-top:1px solid var(--mkd-designer-border,#d0d0d7);display:flex;flex-direction:column;overflow:hidden}
-.mkd-designer__gallery>slot{display:contents}
-.mkd-designer__gallery ::slotted(*),.mkd-designer__gallery>slot>mockitdown-gallery{flex:1 1 auto;min-height:0}
-.mkd-designer__outline ::slotted(*),.mkd-designer__outline>slot>mockitdown-outline{flex:1 1 auto;min-height:0}
-.mkd-designer__outline>slot{display:contents}
-.mkd-designer__right{overflow:auto}
-.mkd-designer__resizer{background:var(--mkd-designer-border,#d0d0d7);background-clip:content-box;padding:0 2px;cursor:col-resize;touch-action:none;outline:none}
-.mkd-designer__resizer:hover,.mkd-designer__resizer:focus-visible,.mkd-designer__resizer--dragging{background-color:var(--mkd-selection-color,#ff8a00)}
-.mkd-designer__center{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--mkd-designer-canvas-background,#f0f1f4)}
-.mkd-designer__view{flex:1 1 auto;min-height:0;display:flex;overflow:clip}
-.mkd-designer__view>slot{display:contents}
-.mkd-designer__view[hidden],.mkd-designer__code[hidden],.mkd-designer__preview-list[hidden],.mkd-designer__zoom[hidden]{display:none}
-.mkd-designer__view mockitdown-canvas{flex:1 1 auto;min-width:0;min-height:0}
-.mkd-designer__view mockitdown-canvas>mockitdown-editor{display:block}
-.mkd-designer__zoom{font:inherit;color:inherit;background:var(--mkd-designer-background,#fff);border:1px solid var(--mkd-designer-border,#d0d0d7);border-radius:5px;padding:1px 4px}
-.mkd-designer__code{display:block;flex:1 1 auto;height:auto;min-height:0;--mkd-code-background:var(--mkd-designer-background,#fff)}
-.mkd-designer__code--docked{flex:0 0 40%;border-top:1px solid var(--mkd-designer-border,#d0d0d7)}
-.mkd-designer__status-message{color:var(--mkd-designer-error-color,#d12f2f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.mkd-designer__status-message:empty{display:none}
-.mkd-designer__preview-list{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;padding:8px;overflow:auto;border-right:1px solid var(--mkd-designer-border,#d0d0d7);background:var(--mkd-designer-background,#fff)}
-.mkd-designer__preview-list button{font:inherit;color:inherit;text-align:left;background:none;border:0;border-radius:5px;padding:3px 10px;cursor:pointer;white-space:nowrap}
-.mkd-designer__preview-list button[aria-current="true"]{font-weight:600;background:var(--mkd-outline-selected-background,rgba(255,138,0,.22))}
-.mkd-designer__status{display:flex;align-items:center;gap:12px;padding:2px 8px;border-top:1px solid var(--mkd-designer-border,#d0d0d7);background:var(--mkd-designer-bar-background,#f6f6f8);min-height:24px;box-sizing:border-box;font-size:12px}
-.mkd-designer__breadcrumb{display:flex;align-items:center;gap:2px;min-width:0;overflow:hidden}
-.mkd-designer__crumb{font:inherit;color:inherit;background:none;border:0;border-radius:4px;padding:0 4px;cursor:pointer}
-.mkd-designer__crumb:hover{background:var(--mkd-designer-pressed-background,#e2e4ea)}
-.mkd-designer__crumb[aria-current="true"]{font-weight:600}
-.mkd-designer__sep{opacity:.5}
-.mkd-designer__diagnostics{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:4px;padding:0 6px;cursor:pointer;white-space:nowrap}
-.mkd-designer__diagnostics:hover,.mkd-designer__diagnostics[aria-expanded="true"]{background:var(--mkd-designer-pressed-background,#e2e4ea)}
-.mkd-designer__problems{position:absolute;left:8px;bottom:28px;z-index:5;width:min(32rem,calc(100% - 16px));max-height:40%;overflow:auto;box-sizing:border-box;background:var(--mkd-designer-background,#fff);border:1px solid var(--mkd-designer-border,#d0d0d7);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.16)}
-.mkd-designer__problems[hidden]{display:none}`;
-
-const SHADOW_HTML = `<style>${DESIGNER_CSS}</style><div class="mkd-designer" part="designer">`
-  + `<div class="mkd-designer__toolbar" part="toolbar"><slot name="toolbar">`
-  + `<div class="mkd-designer__modes" role="radiogroup" aria-label="Mode">`
-  + DESIGNER_MODES.map((m) => `<button type="button" role="radio" part="mode" data-mode="${m}" aria-checked="false">${m[0]!.toUpperCase()}${m.slice(1)}</button>`).join("")
-  + `</div>`
-  + `<div class="mkd-designer__history" role="group" aria-label="History">`
-  + `<button type="button" class="mkd-designer__undo" part="undo" title="Undo (Cmd/Ctrl+Z)" disabled>Undo</button>`
-  + `<button type="button" class="mkd-designer__redo" part="redo" title="Redo (Shift+Cmd/Ctrl+Z)" disabled>Redo</button>`
-  + `</div>`
-  + `<button type="button" class="mkd-designer__toggle" part="toggle" data-panel="left" aria-pressed="true" title="Show or hide the outline and the gallery">Outline</button>`
-  + `<button type="button" class="mkd-designer__toggle" part="toggle" data-panel="right" aria-pressed="true" title="Show or hide the properties">Properties</button>`
-  + `<button type="button" class="mkd-designer__dock" part="dock" aria-pressed="false" title="Show or hide the code below the view">Dock code</button>`
-  + `<select class="mkd-designer__zoom" part="zoom" aria-label="Zoom" title="Zoom (Cmd/Ctrl+plus and minus; Cmd/Ctrl+0 fits, Cmd/Ctrl+1 is 100 %, Shift+2 fits the selection)">`
-  + `<option value="current" hidden></option>`
-  + ZOOM_STEPS.map((z) => `<option value="${z}">${zoomLabel(z)}</option>`).join("")
-  + `<option value="fit">Fit</option></select>`
-  + `<div class="mkd-designer__appearance" role="group" aria-label="Appearance" hidden>`
-  + PREVIEW_APPEARANCES.map((a) => `<button type="button" part="appearance" data-appearance="${a}" aria-pressed="false">${a[0]!.toUpperCase()}${a.slice(1)}</button>`).join("")
-  + `</div><span class="mkd-designer__spacer"></span>`
-  + `<span class="mkd-designer__name" part="name"></span>`
-  + `<span class="mkd-designer__pack" part="pack" title="Pack"></span><span class="mkd-designer__device" part="device" title="Device"></span>`
-  + `</slot></div>`
-  + `<div class="mkd-designer__main" part="main">`
-  + `<div class="mkd-designer__left" part="left">`
-  + `<div class="mkd-designer__outline"><slot name="outline"><mockitdown-outline part="outline"></mockitdown-outline></slot></div>`
-  + `<div class="mkd-designer__gallery" part="gallery"><slot name="gallery"><mockitdown-gallery></mockitdown-gallery></slot></div>`
-  + `</div>`
-  + `<div class="mkd-designer__resizer mkd-designer__resizer--left" part="resizer" role="separator" aria-orientation="vertical" aria-label="Resize the outline" tabindex="0" data-panel="left"></div>`
-  + `<div class="mkd-designer__center" part="center">`
-  + `<div class="mkd-designer__view" part="view"><nav class="mkd-designer__preview-list" part="mockups" aria-label="Mockups" hidden></nav>`
-  + `<slot name="view"><${CANVAS_TAG} part="canvas"><mockitdown-editor part="editor"></mockitdown-editor></${CANVAS_TAG}></slot></div>`
-  + `<${CODE_TAG} class="mkd-designer__code" part="code" hidden></${CODE_TAG}>`
-  + `</div>`
-  + `<div class="mkd-designer__resizer mkd-designer__resizer--right" part="resizer" role="separator" aria-orientation="vertical" aria-label="Resize the properties" tabindex="0" data-panel="right"></div>`
-  + `<div class="mkd-designer__right" part="right"><slot name="inspector"><mockitdown-inspector part="inspector"></mockitdown-inspector></slot></div>`
-  + `</div>`
-  + `<div class="mkd-designer__status" part="status"><slot name="status">`
-  + `<button type="button" class="mkd-designer__diagnostics" part="diagnostics" aria-expanded="false" aria-controls="mkd-designer-problems" title="Show the diagnostics (Esc closes them)"></button>`
-  + `<span class="mkd-designer__status-message" part="status-message" role="status"></span>`
-  + `<nav class="mkd-designer__breadcrumb" part="breadcrumb" aria-label="Path"></nav>`
-  + `</slot></div>`
-  + `<div class="mkd-designer__problems" id="mkd-designer-problems" part="problems" role="dialog" aria-label="Diagnostics" hidden><${DIAGNOSTICS_TAG}></${DIAGNOSTICS_TAG}></div>`
-  + `</div>`;
+const SHADOW_HTML = designerHtml(DESIGNER_MODES, PREVIEW_APPEARANCES);
 
 const Base: typeof HTMLElement = (typeof HTMLElement !== "undefined" ? HTMLElement : class {}) as typeof HTMLElement;
-
-/** A zoom factor as the zoom control shows it: `10%`, `150%`. */
-function zoomLabel(zoom: number): string {
-  return `${Math.round(zoom * 100)}%`;
-}
 
 /** A mode attribute's value as a mode: an unknown value (or none) is `design` (C8). */
 export function designerMode(value: string | null | undefined): DesignerMode {
   const v = (value ?? "").trim().toLowerCase();
   return (DESIGNER_MODES as readonly string[]).includes(v) ? (v as DesignerMode) : "design";
 }
-
-const clamp = (n: number): number => Math.min(PANEL_MAX, Math.max(PANEL_MIN, Math.round(n)));
 
 export class DesignerElement extends Base {
   static get observedAttributes(): string[] {
@@ -237,10 +118,10 @@ export class DesignerElement extends Base {
   #unsubscribe: (() => void) | null = null;
   /** The code view's join to the session (R-TOOL-009). */
   #sync: CodeSync | null = null;
-  #layout: DesignerLayout = structuredCloneLayout(DEFAULT_LAYOUT);
+  #layout: DesignerLayout = copyLayout(DEFAULT_LAYOUT);
   #appearance: PreviewAppearance | null = null;
-  /** The text the designer copied or cut last (R-EDIT-008.C3), pasted when the clipboard cannot be read. */
-  #copied = "";
+  /** The keys forwarded to the session, and the clipboard (R-EDIT-008). */
+  #keys: DesignerKeys;
   #el: {
     main: HTMLElement; left: HTMLElement; right: HTMLElement; leftEdge: HTMLElement; rightEdge: HTMLElement;
     view: HTMLElement; code: HTMLElement; previewList: HTMLElement; canvas: HTMLElement; zoom: HTMLSelectElement;
@@ -269,6 +150,17 @@ export class DesignerElement extends Base {
       inspector: q("mockitdown-inspector"), problems: q(".mkd-designer__problems"), problemsList: q(DIAGNOSTICS_TAG),
     };
     this.#session = new DesignSession(newDesign(DESIGNER_TAG));
+    this.#keys = new DesignerKeys({
+      session: () => this.#session,
+      previewing: () => this.mode === "preview",
+      diagnosticsOpen: () => this.diagnosticsOpen,
+      problems: () => this.#el.problems,
+      closeDiagnostics: (refocus) => {
+        this.diagnosticsOpen = false;
+        if (refocus) this.#el.diagnostics.focus();
+      },
+      history: (which) => this.#history(which),
+    });
     this.#subscribe();
     for (const b of this.#root.querySelectorAll<HTMLElement>(".mkd-designer__modes [role=radio]")) {
       b.addEventListener("click", () => {
@@ -308,9 +200,10 @@ export class DesignerElement extends Base {
     });
     this.#el.undo.addEventListener("click", () => this.#history("undo"));
     this.#el.redo.addEventListener("click", () => this.#history("redo"));
-    for (const edge of [this.#el.leftEdge, this.#el.rightEdge]) this.#makeResizable(edge);
+    const resize = { layout: () => this.#layout, update: (v: DesignerLayoutUpdate) => (this.layout = v), draw: () => this.#drawLayout() };
+    for (const edge of [this.#el.leftEdge, this.#el.rightEdge]) makeResizable(edge, resize);
     for (const slot of this.#root.querySelectorAll("slot")) slot.addEventListener("slotchange", () => this.#giveSlotted(slot));
-    this.addEventListener("keydown", (e) => this.#onKey(e));
+    this.addEventListener("keydown", (e) => this.#keys.onKey(e));
     this.#el.breadcrumb.addEventListener("click", (e) => {
       const crumb = (e.target as Element).closest?.(".mkd-designer__crumb") as HTMLElement | null;
       if (crumb?.dataset.node) this.#session.select([crumb.dataset.node]);
@@ -406,16 +299,11 @@ export class DesignerElement extends Base {
 
   /** The side panels' sizes and collapsed states (C3); setting it changes the parts it names. */
   get layout(): DesignerLayout {
-    return structuredCloneLayout(this.#layout);
+    return copyLayout(this.#layout);
   }
 
   set layout(value: DesignerLayoutUpdate) {
-    for (const side of ["left", "right"] as const) {
-      const v = value?.[side];
-      if (!v || typeof v !== "object") continue;
-      if (typeof v.size === "number" && Number.isFinite(v.size)) this.#layout[side].size = clamp(v.size);
-      if (typeof v.collapsed === "boolean") this.#layout[side].collapsed = v.collapsed;
-    }
+    updateLayout(this.#layout, value);
     this.#drawLayout();
   }
 
@@ -569,107 +457,7 @@ export class DesignerElement extends Base {
     }
   }
 
-  // --- keys ---------------------------------------------------------------------------------------
-
-  /**
-   * Delete or Backspace with the focus in the outline or the view deletes the selection (C11);
-   * Cmd/Ctrl+Z undoes, Shift+Cmd/Ctrl+Z and Ctrl+Y redo anywhere in the designer (R-EDIT-007.C10).
-   * With the focus in the outline or the view (R-EDIT-008.C9): Cmd/Ctrl+D duplicates, Cmd/Ctrl+X, C and
-   * V cut, copy and paste through the clipboard, Alt+Up and Alt+Down move the selection, and
-   * Cmd/Ctrl+G wraps it in a `VStack` and Shift+Cmd/Ctrl+G unwraps it (R-EDIT-009.C9). None of them
-   * in a text field, nor in Preview mode.
-   */
-  #onKey(e: KeyboardEvent): void {
-    // R-TOOL-010.C4: Esc closes the diagnostics list, wherever the focus is in the designer.
-    if (e.key === "Escape" && this.diagnosticsOpen) {
-      e.preventDefault();
-      const inList = e.composedPath().includes(this.#el.problems);
-      this.diagnosticsOpen = false;
-      if (inList) this.#el.diagnostics.focus();
-      return;
-    }
-    if (e.defaultPrevented) return;
-    if (this.mode === "preview") return;
-    const path = e.composedPath();
-    const first = path[0];
-    if (first instanceof HTMLElement && (first.isContentEditable || first.localName === "input" || first.localName === "textarea" || first.localName === "select")) return;
-    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    const command = e.ctrlKey || e.metaKey;
-    const inTools = (): boolean => path.some((t) => t instanceof Element && COMPONENT_TAGS.has(t.localName)
-      && (t as unknown as { session?: unknown }).session === this.#session);
-    const session = this.#session;
-    if (e.altKey) {
-      if (command || e.shiftKey || (key !== "ArrowUp" && key !== "ArrowDown") || !inTools() || !session.selection.length) return;
-      e.preventDefault();
-      if (key === "ArrowUp") session.moveUp();
-      else session.moveDown();
-      return;
-    }
-    if (command && key === "z") {
-      e.preventDefault();
-      this.#history(e.shiftKey ? "redo" : "undo");
-      return;
-    }
-    if (e.ctrlKey && !e.metaKey && !e.shiftKey && key === "y") {
-      e.preventDefault();
-      this.#history("redo");
-      return;
-    }
-    if (command && key === "g") {
-      if (!inTools() || !session.selection.length) return;
-      e.preventDefault();
-      if (e.shiftKey) session.unwrap();
-      else session.wrap(WRAP_DEFAULT);
-      return;
-    }
-    if (command && !e.shiftKey && ["d", "x", "c", "v"].includes(key)) {
-      if (!inTools()) return;
-      if (key === "v") {
-        e.preventDefault();
-        void this.#paste(session);
-        return;
-      }
-      if (!session.selection.length) return;
-      e.preventDefault();
-      if (key === "d") session.duplicate();
-      else if (key === "c") this.#toClipboard(session.copy());
-      else {
-        const r = session.cut();
-        if (!("error" in r)) this.#toClipboard(r.text);
-      }
-      return;
-    }
-    if (command || e.shiftKey) return;
-    if (e.key !== "Delete" && e.key !== "Backspace") return;
-    if (!inTools() || !session.selection.length) return;
-    e.preventDefault();
-    session.delete();
-  }
-
-  /**
-   * Write copied code to the system clipboard as `text/plain` (R-EDIT-008.C3). The designer keeps the
-   * text too, for a paste where the clipboard cannot be read.
-   */
-  #toClipboard(text: string): void {
-    this.#copied = text;
-    const clipboard = typeof navigator === "undefined" ? undefined : navigator.clipboard;
-    clipboard?.writeText(text).catch(() => undefined);
-  }
-
-  /**
-   * Paste the clipboard's text into the session (R-EDIT-008.C5): the system clipboard's, else, when it
-   * cannot be read or is empty, the text this designer copied last.
-   */
-  async #paste(session: DesignSession): Promise<void> {
-    let text = "";
-    try {
-      text = (await navigator.clipboard?.readText()) ?? "";
-    } catch {
-      text = "";
-    }
-    if (!text) text = this.#copied;
-    if (text && session === this.#session) session.paste(text);
-  }
+  // --- keys and layout ---------------------------------------------------------------------------
 
   /** Undo or redo one step of the session's history (R-EDIT-007.C3); nothing in Preview mode. */
   #history(which: "undo" | "redo"): void {
@@ -687,58 +475,8 @@ export class DesignerElement extends Base {
     (this.#root.querySelector(`[data-mode="${this.mode}"]`) as HTMLElement | null)?.focus();
   }
 
-  // --- layout -------------------------------------------------------------------------------------
-
-  #makeResizable(edge: HTMLElement): void {
-    const side = edge.dataset.panel as "left" | "right";
-    let start: { x: number; size: number } | null = null;
-    edge.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      edge.setPointerCapture?.(e.pointerId);
-      start = { x: e.clientX, size: this.#layout[side].size };
-      edge.classList.add("mkd-designer__resizer--dragging");
-    });
-    edge.addEventListener("pointermove", (e) => {
-      if (!start) return;
-      const dx = e.clientX - start.x;
-      this.#layout[side].size = clamp(side === "left" ? start.size + dx : start.size - dx);
-      this.#drawLayout();
-    });
-    const end = (e: PointerEvent): void => {
-      if (!start) return;
-      start = null;
-      edge.releasePointerCapture?.(e.pointerId);
-      edge.classList.remove("mkd-designer__resizer--dragging");
-    };
-    edge.addEventListener("pointerup", end);
-    edge.addEventListener("pointercancel", end);
-    edge.addEventListener("keydown", (e) => {
-      const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!dir) return;
-      e.preventDefault();
-      this.layout = { [side]: { size: this.#layout[side].size + (side === "left" ? dir : -dir) * KEY_STEP } };
-    });
-  }
-
   #drawLayout(): void {
-    const preview = this.mode === "preview";
-    const shown = (side: "left" | "right"): boolean => !preview && !this.#layout[side].collapsed;
-    const l = shown("left") ? `${this.#layout.left.size}px ${EDGE}px ` : "";
-    const r = shown("right") ? ` ${EDGE}px ${this.#layout.right.size}px` : "";
-    this.#el.main.style.gridTemplateColumns = `${l}minmax(0,1fr)${r}`;
-    this.#el.left.hidden = !shown("left");
-    this.#el.leftEdge.hidden = !shown("left");
-    this.#el.right.hidden = !shown("right");
-    this.#el.rightEdge.hidden = !shown("right");
-    for (const side of ["left", "right"] as const) {
-      const edge = side === "left" ? this.#el.leftEdge : this.#el.rightEdge;
-      edge.setAttribute("aria-valuenow", String(this.#layout[side].size));
-      edge.setAttribute("aria-valuemin", String(PANEL_MIN));
-      edge.setAttribute("aria-valuemax", String(PANEL_MAX));
-      const toggle = this.#root.querySelector(`.mkd-designer__toggle[data-panel="${side}"]`);
-      toggle?.setAttribute("aria-pressed", String(!this.#layout[side].collapsed));
-    }
+    drawLayout(this.#el, this.#root, this.#layout, this.mode === "preview");
   }
 
   // --- modes --------------------------------------------------------------------------------------
@@ -774,49 +512,22 @@ export class DesignerElement extends Base {
    * options; beside it, the list of the mockups by name, each revealing its frame when activated.
    */
   #drawPreviewList(): void {
-    const session = this.#session;
-    const list = this.#el.previewList;
-    list.replaceChildren();
-    for (const m of session.document.mockups) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.dataset.mockup = m.name;
-      b.textContent = m.name;
-      if (m.name === session.active) b.setAttribute("aria-current", "true");
-      list.append(b);
-    }
+    drawPreviewList(this.#el.previewList, this.#session);
   }
 
   /** The appearance toggle (C9) sets every preview's `appearance` through the canvas, in Preview mode only. */
   #drawAppearance(): void {
-    for (const b of this.#el.appearance.querySelectorAll<HTMLElement>("button")) {
-      b.setAttribute("aria-pressed", String(b.dataset.appearance === this.#appearance));
-    }
-    const value = this.mode === "preview" ? this.#appearance : null;
-    if (value) this.#el.canvas.setAttribute("appearance", value);
-    else this.#el.canvas.removeAttribute("appearance");
+    drawAppearance(this.#el.appearance, this.#el.canvas, this.#appearance, this.mode === "preview");
   }
 
   #showPreview(name: string): void {
-    for (const b of this.#el.previewList.querySelectorAll<HTMLElement>("button")) {
-      if (b.dataset.mockup === name) b.setAttribute("aria-current", "true");
-      else b.removeAttribute("aria-current");
-    }
+    markPreview(this.#el.previewList, name);
     if (this.#session.mockup(name)) this.canvas?.reveal(name);
   }
 
   /** The zoom control shows the canvas's zoom: its step, else the zoom itself in the hidden first option. */
   #drawZoom(): void {
-    const zoom = this.canvas?.zoom ?? 1;
-    const select = this.#el.zoom;
-    const step = ZOOM_STEPS.find((z) => Math.abs(z - zoom) < 1e-9);
-    const current = select.options[0]!;
-    if (step !== undefined) {
-      select.value = String(step);
-    } else {
-      current.textContent = zoomLabel(zoom);
-      select.value = "current";
-    }
+    drawZoom(this.#el.zoom, this.canvas?.zoom ?? 1);
   }
 
   #passBases(): void {
@@ -833,75 +544,16 @@ export class DesignerElement extends Base {
 
   // --- toolbar and status bar ---------------------------------------------------------------------
 
+  /** The toolbar's name, pack and device (C10) and the status bar (C12, R-TOOL-009.C3), then Undo and Redo. */
   #drawState(): void {
-    const session = this.#session;
-    const name = session.active;
-    // C10: the active mockup's pack and device.
-    this.#el.name.textContent = name ?? "";
-    const pack = name === null ? null : mockupPack(session.document, name);
-    const options = name === null ? null : mockupOptions(session.document, name);
-    let device = typeof options?.device === "string" ? options.device : null;
-    if (device === null && pack !== null) {
-      try {
-        device = registry.get(pack).device;
-      } catch {
-        device = null;
-      }
-    }
-    this.#el.pack.textContent = pack ?? "";
-    this.#el.device.textContent = device ?? "";
-    this.#el.pack.hidden = pack === null;
-    this.#el.device.hidden = device === null;
-    // C12: the diagnostic count and the breadcrumb of the selection.
-    const count = name === null ? 0 : session.diagnostics(name).length;
-    this.#el.diagnostics.textContent = `${count} diagnostic${count === 1 ? "" : "s"}`;
-    // R-TOOL-009.C3: while the code does not parse, its first error.
-    const error = name !== null && !session.parses(name) ? session.diagnostics(name).find((d) => d.severity === "error") : undefined;
-    const line = error?.location?.line;
-    this.#el.statusMessage.textContent = error ? `${line ? `Line ${line}: ` : ""}${error.message}` : "";
-    const crumbs: Node[] = [];
-    const tree = name === null ? null : session.tree(name);
-    const sel = session.selection;
-    const first = sel.length && tree ? tree.byId(sel[0]!) : null;
-    const path = [];
-    for (let n = first; n; n = n.parent) path.unshift(n);
-    path.forEach((n, i) => {
-      if (i) {
-        const sep = document.createElement("span");
-        sep.className = "mkd-designer__sep";
-        sep.setAttribute("aria-hidden", "true");
-        sep.textContent = "›";
-        crumbs.push(sep);
-      }
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "mkd-designer__crumb";
-      b.setAttribute("part", "crumb");
-      b.dataset.node = n.id;
-      b.textContent = n.name;
-      if (i === path.length - 1) b.setAttribute("aria-current", "true");
-      crumbs.push(b);
-    });
-    if (sel.length > 1) {
-      const more = document.createElement("span");
-      more.className = "mkd-designer__sep";
-      more.textContent = `+${sel.length - 1}`;
-      crumbs.push(more);
-    }
-    this.#el.breadcrumb.replaceChildren(...crumbs);
+    drawStatus(this.#el, this.#session);
     this.#drawHistory();
   }
 
   /** The toolbar's Undo and Redo follow `canUndo` and `canRedo` (R-EDIT-007.C10); disabled in Preview mode. */
   #drawHistory(): void {
-    const preview = this.mode === "preview";
-    this.#el.undo.disabled = preview || !this.#session.canUndo;
-    this.#el.redo.disabled = preview || !this.#session.canRedo;
+    drawHistory(this.#el.undo, this.#el.redo, this.#session, this.mode === "preview");
   }
-}
-
-function structuredCloneLayout(l: DesignerLayout): DesignerLayout {
-  return { left: { ...l.left }, right: { ...l.right } };
 }
 
 declare global {
