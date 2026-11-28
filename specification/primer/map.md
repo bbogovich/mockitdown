@@ -86,7 +86,7 @@ R-CLI-003 | requirements | active | 0.12.8 r1 | CLI.1 | render
 R-CLI-004 | requirements | active | 0.12.8 r1 | CLI.1 | check
 R-CLI-005 | requirements | active | 0.12.8 r1 | CLI.1 | css
 R-CLI-006 | requirements | active | 0.12.8 r1 | CLI.1 | packs and elements
-R-DEV-001 | requirements | active | 0.16.0 r2 | REND.2 | Device forms and sizes
+R-DEV-001 | requirements | active | 0.17.1 r3 | REND.2 | Device forms and sizes
 R-DEV-002 | requirements | active | 0.12.9 r2 | REND.2 | Device selection
 R-DEV-003 | requirements | active | 0.12.9 r1 | REND.2 | Frame unit scaling
 R-DEV-004 | requirements | active | 0.2.0 r0 | REND.2 | Length rewriting
