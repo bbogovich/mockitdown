@@ -52,7 +52,7 @@ test("pack selection by import, by @Screen and by option, with diagnostics", () 
   ]);
   const r = core.evaluate('Text("x")', { pack: "no-such" });
   assert.equal(r.screen!.pack.id, "base");
-  assert.match(r.diagnostics.items[0].message, /^unknown pack 'no-such'; known packs: android, /);
+  assert.match(r.diagnostics.items[0].message, /^unknown pack 'no-such'; known packs: amiga, android, /);
 });
 
 test("unknown elements, names and modifiers are reported and evaluation completes", () => {

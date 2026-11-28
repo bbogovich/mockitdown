@@ -113,7 +113,7 @@ class LayoutAndLookupTests(PackDirTest):
             reg.get("nope")
         self.assertEqual(cm.exception.diagnostic.message, f"unknown pack 'nope'; known packs: {', '.join(reg.ids())}")
         r = render('Text("x")', RenderOptions(pack="nope"))
-        self.assertTrue(any("unknown pack 'nope'; known packs: android" in str(d) for d in r.errors),
+        self.assertTrue(any("unknown pack 'nope'; known packs: amiga, android" in str(d) for d in r.errors),
                         [str(d) for d in r.errors])
 
     def test_each_pack_loaded_once(self):  # TC-1 (C5)

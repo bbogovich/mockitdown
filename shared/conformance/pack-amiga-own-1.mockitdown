@@ -1,0 +1,46 @@
+// amiga own elements: BoolGadget, CheckMarkItem, Clock, DiskIcon, DrawerIcon, GuruMeditation, Menu, MenuItem, MenuStrip, Preferences, ProjectIcon, PropGadget
+VStack(alignment: .leading, spacing: 12) {
+  BoolGadget("Label")
+  CheckMarkItem("Label", "⌘S")
+  Clock()
+.frame(width: 140, height: 130)
+  DiskIcon("Title")
+  DrawerIcon("Title")
+  GuruMeditation(message: "Guru Meditation #00000003.00C04A28")
+.frame(width: 560)
+  Menu("Workbench", open: true) {
+  MenuItem("Open", shortcut: "O")
+  MenuItem("Close", shortcut: "Q").highlighted()
+  MenuItem("Duplicate")
+  MenuItem("Rename")
+  MenuItem("Info", shortcut: "I")
+  MenuItem("Discard").disabled()
+}
+  MenuItem("Label", "⌘S")
+  MenuStrip() {
+  Menu("Workbench")
+  Menu("Disk", open: true) {
+    MenuItem("Empty Trash")
+    MenuItem("Initialize")
+  }
+  Menu("Special")
+}
+.frame(width: 360)
+.padding(.bottom, 48)
+  Preferences() {
+  HStack(alignment: .top, spacing: 12) {
+    VStack(alignment: .leading, spacing: 6) {
+      PropGadget("R", value: 0.0)
+      PropGadget("G", value: 0.33)
+      PropGadget("B", value: 0.67)
+    }
+    ColorSwatches(colors: ["#0055aa", "#ffffff", "#000000", "#ff8800"], selection: 0)
+  }
+  HStack { BoolGadget("Save"); BoolGadget("Use"); Spacer(); BoolGadget("Cancel") }
+}
+.frame(width: 360)
+  ProjectIcon("Title")
+  PropGadget(value: 0.3)
+.frame(width: 200)
+}
+.padding()

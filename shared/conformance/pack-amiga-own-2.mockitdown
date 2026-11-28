@@ -1,0 +1,45 @@
+// amiga own elements: RamDiskIcon, Requester, ScreenTitleBar, Separator, Shell, StringGadget, ToolIcon, TrashcanIcon, Window, WorkbenchScreen
+VStack(alignment: .leading, spacing: 12) {
+  RamDiskIcon()
+  Requester("Please insert volume Extras1.3 in any drive")
+.frame(width: 300)
+  ScreenTitleBar() { Text("427552 free memory") }
+.frame(width: 440)
+  Separator()
+  Shell() {
+  Text("1.SYS:> dir df0:")
+  Text("     c (dir)   devs (dir)   l (dir)")
+  Text("     libs (dir)   s (dir)   Startup-Sequence")
+  Text("1.SYS:> ")
+}
+.frame(width: 420, height: 120)
+  StringGadget(text: "df0:Utilities").focused()
+.frame(width: 220)
+  ToolIcon("Title")
+  TrashcanIcon()
+  Window("Utilities") {
+  HStack(alignment: .top, spacing: 8) {
+    ToolIcon("Clock")
+    ToolIcon("Notepad")
+    ProjectIcon("ReadMe")
+  }
+}
+.frame(width: 300, height: 120)
+  WorkbenchScreen() {
+  ScreenTitleBar() { Text("427552 free memory") }
+  DiskIcon("Workbench1.3")
+  DiskIcon("Extras1.3")
+  RamDiskIcon()
+  Window("Workbench1.3") {
+    HStack(alignment: .top, spacing: 8) {
+      DrawerIcon("System")
+      DrawerIcon("Utilities")
+      TrashcanIcon()
+    }
+  }
+  .frame(width: 280, height: 120)
+  .position(x: 160, y: 110)
+}
+.frame(width: 440, height: 240)
+}
+.padding()

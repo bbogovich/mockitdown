@@ -197,6 +197,7 @@ def pack_cases() -> list[Case]:
 #: <pack>-screen cases: a pack's complete example of its system, the gallery pattern of that name
 #: (`shared/patterns/<pattern>.mockitdown`, rendered with its index entry's device and chrome).
 SCREEN_PATTERNS: dict[str, str] = {
+    "amiga-screen": "amiga-workbench-screen",  # R-PACK-019.C10
     "win1-screen": "win1-calendar-cardfile",  # R-PACK-020.C10
     "gsos-screen": "gsos-finder-desktop",  # R-PACK-021.C11
 }

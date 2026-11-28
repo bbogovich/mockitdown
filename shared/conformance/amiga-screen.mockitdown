@@ -1,0 +1,34 @@
+// amiga: Amiga Workbench 1.3: the Workbench screen with its disks, a drawer window, the AmigaShell and the Clock (the gallery example amiga-workbench-screen)
+WorkbenchScreen() {
+  ScreenTitleBar() { Text("427552 free memory") }
+  DiskIcon("Workbench1.3")
+  DiskIcon("Extras1.3")
+  RamDiskIcon()
+  Window("Workbench1.3") {
+    DrawerIcon("System")
+    DrawerIcon("Utilities")
+    DrawerIcon("Prefs")
+    DrawerIcon("Expansion")
+    ToolIcon("Shell")
+    ToolIcon("Clock")
+    TrashcanIcon()
+  }
+  .variant(.drawer)
+  .inactive()
+  .frame(width: 420, height: 180)
+  .position(x: 230, y: 136)
+  Shell() {
+    Text("New Shell process 1")
+    Text("1.Workbench1.3:> cd df1:")
+    Text("1.Extras1.3:> list")
+    Text("BasicDemos              Dir ----rwed 17-Oct-88 12:01:08")
+    Text("Tools                   Dir ----rwed 17-Oct-88 12:01:11")
+    Text("ReadMe                  612 ----rwed 17-Oct-88 12:00:40")
+    Text("1.Extras1.3:> ")
+  }
+  .frame(width: 470, height: 170)
+  .position(x: 270, y: 330)
+  Clock()
+  .frame(width: 140, height: 120)
+  .position(x: 548, y: 432)
+}

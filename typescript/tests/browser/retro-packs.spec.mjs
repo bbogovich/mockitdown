@@ -1,4 +1,4 @@
-// The retro packs in a browser, one test per pack (R-PACK-020, R-PACK-021 …, TC-1 step 3): the pack's gallery example
+// The retro packs in a browser, one test per pack (R-PACK-019, R-PACK-020, R-PACK-021 …, TC-1 step 3): the pack's gallery example
 // and element samples are rendered through the gallery page (pages/packs.html) and checked through computed
 // styles and geometry. Expected colours are written by hand from the requirement's clauses.
 import { expect, test } from "@playwright/test";
@@ -174,5 +174,85 @@ test("TC-1: gsos shows the desktop volumes, aliases and coloured icons (R-PACK-0
   // a stop with two positions computes as two stops of one colour
   expect([...new Set(colours(s.logo))]).toEqual(["rgb(0, 187, 0)", "rgb(255, 255, 0)", "rgb(255, 136, 0)", "rgb(238, 0, 0)",
     "rgb(187, 0, 187)", "rgb(0, 0, 238)"]);
+  expect(errors).toEqual([]);
+});
+
+/** Computed styles of the parts of the amiga example and samples, read in the page. */
+function readAmiga() {
+  const pick = (e) => {
+    if (!e) return null;
+    const s = getComputedStyle(e);
+    return { bg: s.backgroundColor, fg: s.color, border: s.borderTopColor, borderStyle: s.borderTopStyle };
+  };
+  const example = document.querySelector('.pattern[data-pattern="amiga-workbench-screen"] mockitdown-mockup')?.shadowRoot;
+  const sample = (name) => document.querySelector(`.element[data-name="${name}"] mockitdown-mockup`)?.shadowRoot;
+  // the windows: the Workbench drawer (inactive), the AmigaShell and the Clock
+  const windows = [...(example?.querySelectorAll('.mkd-card:is([data-el="Window"], [data-el="Shell"], [data-el="Clock"])') ?? [])];
+  const active = windows.find((w) => w.dataset.state !== "inactive");
+  const inactive = windows.find((w) => w.dataset.state === "inactive");
+  const guru = sample("GuruMeditation")?.querySelector('.mkd-dialog[data-el="GuruMeditation"]');
+  return {
+    windows: windows.length,
+    screen: pick(example?.querySelector('.mkd-canvas[data-el="WorkbenchScreen"]')),
+    sampleScreen: pick(sample("WorkbenchScreen")?.querySelector('.mkd-canvas[data-el="WorkbenchScreen"]')),
+    titleBar: pick(example?.querySelector('.mkd-toolbar[data-el="ScreenTitleBar"]')),
+    titleText: pick(example?.querySelector('.mkd-toolbar[data-el="ScreenTitleBar"] .mkd-toolbar__title')),
+    activeFrame: pick(active),
+    activeTitle: pick(active?.querySelector(":scope > .mkd-card__header")),
+    activeBody: pick(active?.querySelector(":scope > .mkd-card__body")),
+    inactiveTitle: pick(inactive?.querySelector(":scope > .mkd-card__header")),
+    popup: pick(sample("Menu")?.querySelector(".mkd-menu__popup")),
+    item: pick(sample("Menu")?.querySelector('.mkd-menuitem:not([data-state="hover"])')),
+    hilite: pick(sample("Menu")?.querySelector('.mkd-menuitem[data-state="hover"]')),
+    well: pick(sample("PropGadget")?.querySelector(".mkd-slider__track")),
+    knob: pick(sample("PropGadget")?.querySelector(".mkd-slider__thumb")),
+    guru: pick(guru),
+    guruText: pick(guru?.querySelector(".mkd-dialog__title")),
+  };
+}
+
+test("TC-1: amiga shows the Workbench 1.3 screen in its four colours (R-PACK-019 C3–C7)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page, "#pack=amiga");
+  const summary = await renderPack(page, "amiga");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  expect(summary.patterns).toContain("amiga-workbench-screen");
+  const samples = await page.evaluate(readAmiga);
+  await page.evaluate(() => window.packGallery.tab("examples"));
+  const ex = await page.evaluate(readAmiga);
+  const AMIGA_BLUE = "rgb(0, 85, 170)";
+  const WB_WHITE = "rgb(255, 255, 255)";
+  const WB_BLACK = "rgb(0, 0, 0)";
+  const WB_ORANGE = "rgb(255, 136, 0)";
+
+  // C3, C4: the blue screen under a white screen title bar whose text is blue
+  expect(ex.screen.bg).toBe(AMIGA_BLUE);
+  expect(samples.sampleScreen.bg).toBe(AMIGA_BLUE);
+  expect(ex.titleBar.bg).toBe(WB_WHITE);
+  expect(ex.titleText.fg).toBe(AMIGA_BLUE);
+
+  // C5: white frames; the active title bar filled white, an inactive one left blue; blue window interiors
+  expect(ex.windows).toBeGreaterThanOrEqual(2);
+  expect(ex.activeFrame.border).toBe(WB_WHITE);
+  expect(ex.activeTitle.bg).toBe(WB_WHITE);
+  expect(ex.activeTitle.fg).toBe(WB_BLACK);
+  expect(ex.inactiveTitle.bg).toBe(AMIGA_BLUE);
+  expect(ex.activeBody.bg).toBe(AMIGA_BLUE);
+  // C5: the proportional gadget's knob in a blue well
+  expect(samples.well.bg).toBe(AMIGA_BLUE);
+  expect(samples.knob.bg).toBe(WB_WHITE);
+
+  // C6: menu items black on white, the highlighted one orange
+  expect(samples.popup.bg).toBe(WB_WHITE);
+  expect(samples.item.fg).toBe(WB_BLACK);
+  expect(samples.hilite.bg).toBe(WB_ORANGE);
+  expect(samples.hilite.fg).toBe(WB_BLACK);
+
+  // C7: the Guru Meditation alert: red on black inside a red border
+  expect(samples.guru.bg).toBe(WB_BLACK);
+  expect(samples.guru.border).toBe("rgb(255, 0, 0)");
+  expect(samples.guru.borderStyle).toBe("solid");
+  expect(samples.guruText.fg).toBe("rgb(255, 0, 0)");
   expect(errors).toEqual([]);
 });

@@ -1,4 +1,4 @@
-"""The retro packs, one test class per pack, as their requirements' TC-1 step 1 names (R-PACK-020 …).
+"""The retro packs, one test class per pack, as their requirements' TC-1 step 1 names (R-PACK-019 …).
 
 Expected values are written by hand from the requirement's clauses, never read back from the pack.
 """
@@ -22,8 +22,171 @@ def _patterns_for(pid: str) -> list[dict]:
     return [p for p in index["patterns"] if p.get("packs") == [pid]]
 
 
-class Win1PackTests(unittest.TestCase):
+class RetroPackChecks:
+    """The checks every retro pack's TC-1 shares: declared samples, the gallery example and its conformance
+    case. A test class mixes it in with ``unittest.TestCase`` and sets the class attributes below."""
+
+    PACK = ""
+    #: Elements that must declare a sample starting with a call of themselves.
+    SAMPLED: tuple[str, ...] = ()
+    #: Texts the gallery example must contain.
+    EXAMPLE_NEEDLES: tuple[str, ...] = ()
+
+    def test_samples_declared(self):
+        elements = _pack_json(self.PACK)["elements"]
+        for name in self.SAMPLED:
+            self.assertIn("sample", elements[name], name)
+            self.assertTrue(elements[name]["sample"].startswith(name + "("), name)
+
+    def test_samples_render_clean(self):
+        for name, el in _pack_json(self.PACK)["elements"].items():
+            if "sample" not in el:
+                continue
+            with self.subTest(element=name):
+                res = render(el["sample"], RenderOptions(pack=self.PACK, device="fit"))
+                self.assertEqual([str(d) for d in res.diagnostics], [])
+
+    def test_gallery_example(self):
+        examples = _patterns_for(self.PACK)
+        self.assertTrue(examples, f"no gallery example with packs: [{self.PACK}]")
+        example = examples[0]
+        src = (SHARED / "patterns" / example["file"]).read_text(encoding="utf-8")
+        for needle in self.EXAMPLE_NEEDLES:
+            self.assertIn(needle, src)
+        for appearance in ("light", "dark"):
+            res = render(src, RenderOptions(pack=self.PACK, device=example.get("device"), chrome=example.get("chrome"),
+                                            appearance=appearance))
+            self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
+
+    def test_conformance_case(self):
+        name = f"{self.PACK}-screen"
+        index = json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))
+        self.assertTrue(any(c["name"] == name for c in index["cases"]), f"no case {name}")
+        example = _patterns_for(self.PACK)[0]
+        options = json.loads((SHARED / "conformance" / f"{name}.json").read_text(encoding="utf-8"))
+        self.assertEqual(options, {"pack": self.PACK, **{k: example[k] for k in ("device", "chrome") if k in example}})
+        body = (SHARED / "patterns" / example["file"]).read_text(encoding="utf-8").strip()
+        self.assertIn(body, (SHARED / "conformance" / f"{name}.mockitdown").read_text(encoding="utf-8"))
+
+
+class AmigaPackTests(RetroPackChecks, unittest.TestCase):
+    """R-PACK-019 TC-1: the Commodore Amiga Workbench 1.3 in its four-colour screen."""
+
+    PACK = "amiga"
+    ELEMENTS = ("WorkbenchScreen", "ScreenTitleBar", "Window", "DiskIcon", "DrawerIcon", "ToolIcon", "ProjectIcon",
+                "TrashcanIcon", "RamDiskIcon", "Shell", "Requester", "GuruMeditation", "MenuStrip", "MenuItem",
+                "BoolGadget", "StringGadget", "PropGadget", "CheckMarkItem", "Preferences", "Clock")  # C8
+    SAMPLED = ("WorkbenchScreen", "ScreenTitleBar", "Window", "Shell", "Requester", "GuruMeditation", "MenuStrip",
+               "Menu", "Preferences", "Clock", "PropGadget", "StringGadget")  # C9
+    EXAMPLE_NEEDLES = ("WorkbenchScreen", "ScreenTitleBar", "Window(", "DiskIcon", "DrawerIcon", "ToolIcon",
+                       "TrashcanIcon", "RamDiskIcon", "Shell", ".variant(.drawer)", ".inactive()")  # C9
+    #: C3: the Workbench 1.3 palette.
+    PALETTE = {"#0055aa", "#ffffff", "#000000", "#ff8800"}
+    #: The window parts and the colour each takes, from C3 to C6.
+    PARTS = {
+        "wb-blue": "#0055aa", "wb-white": "#ffffff", "wb-black": "#000000", "wb-orange": "#ff8800",
+        "desktop": "#0055aa", "bg": "#0055aa", "surface": "#0055aa", "fg": "#ffffff", "ink": "#000000",
+        "paper": "#ffffff", "frame": "#ffffff", "border": "#ffffff", "divider": "#ffffff",
+        "screen-title-bg": "#ffffff", "screen-title-fg": "#0055aa",
+        "title-bg": "#ffffff", "title-fg": "#000000", "title-inactive-bg": "#0055aa", "title-inactive-fg": "#ffffff",
+        "menu-bg": "#ffffff", "menu-fg": "#000000", "hilite-bg": "#ff8800", "hilite-fg": "#000000",
+        "well": "#0055aa", "knob": "#ffffff", "gadget-bg": "#0055aa", "gadget-fg": "#ffffff",
+        "field-bg": "#0055aa", "field-border": "#ffffff", "cursor": "#ff8800",
+        "accent": "#ff8800", "on-accent": "#000000", "chrome-bg": "#ffffff", "chrome-fg": "#000000",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = _pack_json("amiga")
+        cls.light = cls.pack["tokens"]["light"]
+        cls.dark = cls.pack["tokens"]["dark"]
+
+    def test_identity_and_framework(self):  # C1
+        self.assertEqual(self.pack["id"], "amiga")
+        self.assertEqual(self.pack["name"], "Amiga Workbench")
+        self.assertIn("Workbench 1.3", self.pack["framework"])
+        self.assertIn("Kickstart 1.3", self.pack["framework"])
+        self.assertEqual(self.pack["version"], "Workbench 1.3")
+        self.assertEqual(self.pack["modules"], ["Amiga", "Workbench", "Intuition", "AmigaOS"])
+        self.assertTrue(PackRegistry().get("amiga"))
+
+    def test_device_sizes_and_chrome(self):  # C2: 640 x 256 PAL, each pixel 1 x 2 points
+        self.assertEqual(self.pack["device"], "desktop")
+        self.assertEqual(self.pack["sizes"]["desktop"], [640, 512])
+        self.assertEqual(self.pack["chrome"]["desktop"], "none")
+        self.assertEqual(self.pack["chrome"]["window"], "window")
+        self.assertIn("window", self.pack["sizes"])
+
+    def test_window_parts_in_the_palette(self):  # C3, C4, C5, C6
+        self.assertEqual({k: self.light.get(k, "").lower() for k in self.PARTS}, self.PARTS)
+        self.assertLessEqual(set(self.PARTS.values()), self.PALETTE)
+
+    def test_dark_repeats_the_palette(self):  # C3: the Workbench had no dark mode
+        self.assertEqual({k: self.dark.get(k, "").lower() for k in self.PARTS}, self.PARTS)
+
+    def test_topaz_font(self):  # C3
+        font = self.light["font"]
+        self.assertTrue(font.startswith("Topaz"), font)
+        self.assertTrue(font.endswith("monospace"), font)
+        self.assertEqual(self.light["font-mono"], font)
+        self.assertEqual(self.pack["fonts"].get("topaz"), "body")
+
+    def test_elements(self):  # C8
+        elements = self.pack["elements"]
+        for name in self.ELEMENTS:
+            self.assertIn(name, elements, name)
+        self.assertEqual(elements["Window"]["variants"], ["workbench", "drawer", "tool"])
+        self.assertEqual(elements["Window"]["defaults"]["variant"], "workbench")
+        roles = {"WorkbenchScreen": "canvas", "ScreenTitleBar": "toolbar", "MenuStrip": "toolbar", "MenuItem": "menuitem",
+                 "CheckMarkItem": "menuitem", "BoolGadget": "button", "StringGadget": "textfield",
+                 "PropGadget": "slider", "Requester": "dialog", "GuruMeditation": "dialog"}
+        self.assertEqual({k: elements[k]["role"] for k in roles}, roles)
+
+    def test_screen_title_bar(self):  # C4
+        res = render("ScreenTitleBar()", RenderOptions(pack="amiga", device="fit"))
+        self.assertEqual([str(d) for d in res.diagnostics], [])
+        self.assertIn(">Workbench release.<", res.html)
+
+    def test_requester_and_guru(self):  # C7
+        res = render('Requester("Please insert volume Extras in any drive")', RenderOptions(pack="amiga", device="fit"))
+        self.assertEqual([str(d) for d in res.diagnostics], [])
+        for needle in ('data-el="Requester"', ">Retry<", ">Cancel<"):
+            self.assertIn(needle, res.html)
+        res = render("GuruMeditation()", RenderOptions(pack="amiga", device="fit"))
+        self.assertEqual([str(d) for d in res.diagnostics], [])
+        self.assertIn("Software Failure.  Press left mouse button to continue.", res.html)
+        self.assertIn("Guru Meditation #", res.html)
+
+    def test_menu_shortcut_and_check_mark(self):  # C6
+        res = render('Menu("Workbench", open: true) { MenuItem("Open", shortcut: "O"); CheckMarkItem("Backdrop") }',
+                     RenderOptions(pack="amiga", device="fit"))
+        self.assertEqual([str(d) for d in res.diagnostics], [])
+        self.assertIn('<span class="mkd-menuitem__shortcut">O</span>', res.html)
+        self.assertIn('data-el="CheckMarkItem"', res.html)
+        self.assertIn("mkd-menuitem__check", res.html)
+
+    def test_stylesheet_parts(self):  # C4, C5, C6, C7
+        css = (SHARED / "packs" / "amiga" / "pack.css").read_text(encoding="utf-8")
+        for needle in ("var(--mkd-screen-title-bg)", "var(--mkd-title-bg)", "var(--mkd-title-inactive-bg)",
+                       "var(--mkd-hilite-bg)", "var(--mkd-well)", "var(--mkd-knob)", "var(--mkd-guru-red)",
+                       '[data-el="GuruMeditation"]', '[data-el="Requester"]', '[data-el="ScreenTitleBar"]',
+                       ".mkd-menuitem__shortcut::before", '[data-variant="drawer"]', '[data-variant="tool"]'):
+            self.assertIn(needle, css)
+
+    def test_retro_group_place(self):  # C1: after win2 (R-PACK-008.C9)
+        index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
+        retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")
+        self.assertEqual(retro[retro.index("win2") + 1], "amiga")
+
+
+class Win1PackTests(RetroPackChecks, unittest.TestCase):
     """R-PACK-020 TC-1: Windows 1.0 in its default EGA colours."""
+
+    PACK = "win1"
+    SAMPLED = ("Desktop", "TiledArea", "TileColumn", "Window", "MenuBar", "PopupMenu", "IconArea", "CardStack",  # C9
+               "IndexCard", "MonthView", "VScrollBar", "AppointmentList")
+    EXAMPLE_NEEDLES = ("Desktop", "TiledArea", "Window(", "MenuBar", "MonthView", "VScrollBar", "CardStack",  # C9
+                       "IndexCard", "IconArea", ".variant(.inactive)")
 
     @classmethod
     def setUpClass(cls):
@@ -75,41 +238,6 @@ class Win1PackTests(unittest.TestCase):
             self.assertIn(name, self.pack["elements"], name)
         self.assertEqual(len(self.pack["elements"]), 53)
 
-    def test_samples_declared(self):  # C9
-        for name in ("Desktop", "TiledArea", "TileColumn", "Window", "MenuBar", "PopupMenu", "IconArea",
-                     "CardStack", "IndexCard", "MonthView", "VScrollBar", "AppointmentList"):
-            self.assertIn("sample", self.pack["elements"][name], name)
-            self.assertTrue(self.pack["elements"][name]["sample"].startswith(name + "("), name)
-
-    def test_samples_render_clean(self):  # C9
-        for name, el in self.pack["elements"].items():
-            if "sample" not in el:
-                continue
-            with self.subTest(element=name):
-                res = render(el["sample"], RenderOptions(pack="win1", device="fit"))
-                self.assertEqual([str(d) for d in res.diagnostics], [])
-
-    def test_gallery_example(self):  # C9
-        examples = _patterns_for("win1")
-        self.assertTrue(examples)
-        src = (SHARED / "patterns" / examples[0]["file"]).read_text(encoding="utf-8")
-        for needle in ("Desktop", "TiledArea", "Window(", "MenuBar", "MonthView", "VScrollBar", "CardStack",
-                       "IndexCard", "IconArea", ".variant(.inactive)"):
-            self.assertIn(needle, src)
-        for appearance in ("light", "dark"):
-            res = render(src, RenderOptions(pack="win1", device=examples[0].get("device"),
-                                            chrome=examples[0].get("chrome"), appearance=appearance))
-            self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
-
-    def test_conformance_case(self):  # C10
-        index = json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))
-        self.assertTrue(any(c["name"] == "win1-screen" for c in index["cases"]), "no case win1-screen")
-        options = json.loads((SHARED / "conformance" / "win1-screen.json").read_text(encoding="utf-8"))
-        self.assertEqual(options.get("pack"), "win1")
-        example = _patterns_for("win1")[0]
-        body = (SHARED / "patterns" / example["file"]).read_text(encoding="utf-8").strip()
-        self.assertIn(body, (SHARED / "conformance" / "win1-screen.mockitdown").read_text(encoding="utf-8"))
-
     def test_stylesheet_parts(self):  # C4, C5, C6, C7
         css = (SHARED / "packs" / "win1" / "pack.css").read_text(encoding="utf-8")
         for needle in ("var(--mkd-desktop-dither)", "var(--mkd-icon-area-dither)", "var(--mkd-caption-dot-dark)",
@@ -119,8 +247,10 @@ class Win1PackTests(unittest.TestCase):
         self.assertTrue(PackRegistry().get("win1"))
 
 
-class GsosPackTests(unittest.TestCase):
+class GsosPackTests(RetroPackChecks, unittest.TestCase):
     """R-PACK-021 TC-1: Apple IIgs GS/OS beyond the Finder window."""
+
+    PACK = "gsos"
 
     NEW = ("BootScreen", "ExtensionIcon", "Launcher", "AboutBox", "Disk525", "Disk35", "RamDisk", "AliasIcon",
            "Calculator", "KeyboardNDA", "FindFile", "ControlPanelItem", "TeachWindow", "FontMenu", "SizeMenu",
@@ -128,6 +258,10 @@ class GsosPackTests(unittest.TestCase):
     KEPT = ("Desktop", "MenuBar", "AppleMenu", "MenuTitle", "MenuItem", "Window", "FinderWindow", "NDAWindow",
             "ModalDialog", "ControlPanel", "InfoBar", "FinderIcon", "Folder", "Disk", "HardDisk", "DocumentIcon",
             "ApplicationIcon", "TrashIcon", "FinderList", "ScrollArea", "ListControl", "ListItem")
+
+    SAMPLED = NEW + ("Desktop", "ControlPanel", "Folder", "MenuBar", "AppleMenu")  # C10
+    EXAMPLE_NEEDLES = ("Desktop", "MenuBar", "AppleMenu", "FinderWindow", "Disk525", "Disk35", "RamDisk",  # C10
+                       "HardDisk", "TrashIcon", "AliasIcon", ".iconColor(", "ControlPanel", "ControlPanelItem")
 
     @classmethod
     def setUpClass(cls):
@@ -184,48 +318,15 @@ class GsosPackTests(unittest.TestCase):
         res = render("AboutBox()", RenderOptions(pack="gsos", device="fit"))
         self.assertIn("Version 6.0.1", res.html)
 
-    def test_samples_declared(self):  # C10
-        for name in self.NEW + ("Desktop", "ControlPanel", "Folder", "MenuBar", "AppleMenu"):
-            self.assertIn("sample", self.pack["elements"][name], name)
-            self.assertTrue(self.pack["elements"][name]["sample"].startswith(name + "("), name)
-
-    def test_samples_render_clean(self):  # C10
-        for name, el in self.pack["elements"].items():
-            if "sample" not in el:
-                continue
-            with self.subTest(element=name):
-                res = render(el["sample"], RenderOptions(pack="gsos", device="fit"))
-                self.assertEqual([str(d) for d in res.diagnostics], [])
-
     def test_control_panel_items(self):  # C7
         sample = self.pack["elements"]["ControlPanel"]["sample"]
         for item in ("General", "Monitor", "Sound", "Mouse", "Keyboard", "Clock", "Printer", "Slots", "RAM"):
             self.assertIn(f'ControlPanelItem("{item}"', sample, item)
 
-    def test_gallery_example(self):  # C10
-        examples = _patterns_for("gsos")
-        self.assertTrue(examples)
-        example = examples[0]
+    def test_example_on_the_screen_device(self):  # C10, C11
+        example = _patterns_for("gsos")[0]
         self.assertEqual(example.get("device"), "screen")
         self.assertEqual(example.get("chrome"), "none")
-        src = (SHARED / "patterns" / example["file"]).read_text(encoding="utf-8")
-        for needle in ("Desktop", "MenuBar", "AppleMenu", "FinderWindow", "Disk525", "Disk35", "RamDisk", "HardDisk",
-                       "TrashIcon", "AliasIcon", ".iconColor(", "ControlPanel", "ControlPanelItem"):
-            self.assertIn(needle, src)
-        for appearance in ("light", "dark"):
-            res = render(src, RenderOptions(pack="gsos", device=example["device"], chrome=example["chrome"],
-                                            appearance=appearance))
-            self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
-
-    def test_conformance_case(self):  # C11
-        index = json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))
-        self.assertTrue(any(c["name"] == "gsos-screen" for c in index["cases"]), "no case gsos-screen")
-        options = json.loads((SHARED / "conformance" / "gsos-screen.json").read_text(encoding="utf-8"))
-        self.assertEqual(options.get("pack"), "gsos")
-        self.assertEqual(options.get("device"), "screen")
-        example = _patterns_for("gsos")[0]
-        body = (SHARED / "patterns" / example["file"]).read_text(encoding="utf-8").strip()
-        self.assertIn(body, (SHARED / "conformance" / "gsos-screen.mockitdown").read_text(encoding="utf-8"))
 
     def test_stylesheet_parts(self):  # C3, C4, C6, C8
         css = (SHARED / "packs" / "gsos" / "pack.css").read_text(encoding="utf-8")

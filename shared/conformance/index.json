@@ -537,6 +537,10 @@
       "area": "role"
     },
     {
+      "name": "pack-amiga",
+      "area": "pack"
+    },
+    {
       "name": "pack-android",
       "area": "pack"
     },
@@ -686,6 +690,14 @@
     },
     {
       "name": "pack-xerox-star",
+      "area": "pack"
+    },
+    {
+      "name": "pack-amiga-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-amiga-own-2",
       "area": "pack"
     },
     {
@@ -1759,6 +1771,10 @@
     {
       "name": "pack-xerox-star-own-3",
       "area": "pack"
+    },
+    {
+      "name": "amiga-screen",
+      "area": "amiga"
     },
     {
       "name": "win1-screen",

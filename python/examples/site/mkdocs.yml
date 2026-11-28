@@ -91,6 +91,7 @@ nav:
         - Macintosh, System 1–6 (1984): retro/mac-classic.md
         - Windows 1.0 (1985): retro/win1.md
         - Windows 2.x (1987): retro/win2.md
+        - Amiga Workbench 1.3 (1988): retro/amiga.md
         - Apple IIgs GS/OS (1988): retro/gsos.md
         - NeXTSTEP (1989): retro/nextstep.md
         - Windows 3.1 (1992): retro/win31.md
@@ -139,6 +140,7 @@ nav:
           - Macintosh (System 6): reference/mac-classic.md
           - Windows 1.0: reference/win1.md
           - Windows 2.x: reference/win2.md
+          - Amiga Workbench: reference/amiga.md
           - GS/OS (Apple IIgs): reference/gsos.md
           - NeXTSTEP: reference/nextstep.md
           - Windows 3.1: reference/win31.md
