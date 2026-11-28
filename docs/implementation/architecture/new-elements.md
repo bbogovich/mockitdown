@@ -1,6 +1,6 @@
 ---
 title: New elements
-impl_version: 0.3.47
+impl_version: 0.3.75
 status: draft
 updated: 2026-11-28
 page_id: IMPL.NEWEL
@@ -24,7 +24,8 @@ the components only call them.
 | `src/core/index.ts`, `src/core/syntax/index.ts` | `sampleCall`, `firstText`, `stringLiteral` exported |
 | `src/design/session.ts` | `DesignSession.firstText(node)`, `DesignSession.setText(node, text)` (C4) |
 | `src/elements/gallery.ts` | `insertCode(name, sample?)` is `sampleCall`; Add, `add(name)` and a card's drag source use the shown pack's sample (kept for hidden elements too) |
-| `src/elements/editor.ts` | the field: `#placeField`, `#openField`, `#positionField`, `#closeField` (C2, C3, C5) |
+| `src/elements/editor-field.ts` (#96) | the field, `EditorField` through `FieldHost`: `inserted`, `replacing` (a render's blur commits nothing), `place`, and the private open, position and close (C2, C3, C5) |
+| `src/elements/editor.ts` | calls `inserted` on an `insert` notification, wraps `showInShadow` in `replacing` and calls `place` after each render |
 | `tests/unit/sample.test.ts` | IT-59: R-TOOL-006 TC-2 |
 | `tests/browser/new-element.spec.mjs`, `tests/browser/fixtures/new-element-sample.mkdesign` | IT-59: R-TOOL-006 TC-1 (Playwright) |
 
@@ -95,3 +96,4 @@ flowchart TD
 | Version | Date | Change |
 |---|---|---|
 | 0.3.47 | 2026-11-28 | Page written: `sampleCall`, `firstText`, `session.setText`, the editor's inline field, IT-59 (#31) |
+| 0.3.75 | 2026-11-28 | The editor's text field moved from `editor.ts` to `editor-field.ts` (`EditorField`); behaviour unchanged (#96) |

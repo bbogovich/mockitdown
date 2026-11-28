@@ -1,6 +1,6 @@
 ---
 title: The canvas
-impl_version: 0.3.74
+impl_version: 0.3.75
 status: draft
 updated: 2026-11-28
 page_id: IMPL.CANVAS
@@ -44,7 +44,7 @@ flowchart LR
 | `typescript/src/elements/canvas-sections.ts` (#95) | `CanvasSections`, the sections layer and its drag (see [Sections and the saved view](sections.md)), and `MOVE_THRESHOLD` |
 | `typescript/src/elements/canvas-rename.ts` (#95) | `CanvasRename`, the inline rename field on a frame's or a section's label (see [Mockup frames](frames.md)) |
 | `typescript/src/elements/designer.ts` | the canvas in the `view` slot holding the editor, the `canvas` property, the zoom control (part `zoom`), Preview mode through the canvas's `preview` attribute, the list revealing frames, the appearance toggle as the canvas's `appearance` |
-| `typescript/src/elements/editor.ts` | `#scale`: client pixels per CSS pixel of the editor, so its outlines, text field and drop marks stay on their elements in a scaled canvas (C13) |
+| `typescript/src/elements/editor.ts`, `editor-geometry.ts` | `#scale` (`scaleOf`): client pixels per CSS pixel of the editor, so its outlines, text field and drop marks stay on their elements in a scaled canvas (C13) |
 | `typescript/src/elements/define.ts`, `src/mockitdown.ts`, `src/design/index.ts` | the tag defined and exported; the arithmetic exported from `mockitdown/design` |
 
 ## How it works
@@ -133,3 +133,4 @@ IT-55's Preview check reads the previews from the canvas's frames. See [Testing]
 | 0.3.60 | 2026-11-28 | The view is written back by the designer's `toJSON()` through `session.saveView`, and sections are drawn behind the frames; see [Sections and the saved view](sections.md) (#44) |
 | 0.3.65 | 2026-11-28 | The session found and subscribed to through the shared `SessionLink` (`session-link.ts`): `leaving` releases `measure` and closes a rename, `joined` sets `measure`, restores the view and redraws (#89) |
 | 0.3.74 | 2026-11-28 | `elements/canvas.ts` split: the style sheet into `canvas-css.ts`, the minimap into `canvas-minimap.ts`, the sections into `canvas-sections.ts`, the rename field into `canvas-rename.ts`; canvas.ts 763 lines (was 1085), behaviour unchanged (#95) |
+| 0.3.75 | 2026-11-28 | The editor's scale computed by `scaleOf` in `editor-geometry.ts` (#96) |

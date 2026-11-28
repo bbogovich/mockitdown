@@ -1,6 +1,6 @@
 ---
 title: The editor element
-impl_version: 0.3.55
+impl_version: 0.3.75
 status: draft
 updated: 2026-11-28
 page_id: IMPL.EDITOR
@@ -23,7 +23,11 @@ Drag and drop (R-TOOL-005, #30): the editor is a drop target that outlines the i
 
 | File (`typescript/`) | What |
 |---|---|
-| `src/elements/editor.ts` | `EditorElement`, `EDITOR_TAG`, `EDITOR_ATTRIBUTES`, `elementName(el)`, `sizeTag(name, w, h)` |
+| `src/elements/editor.ts` | `EditorElement`, `EDITOR_TAG`, `EDITOR_ATTRIBUTES`, `elementName(el)`, `sizeTag(name, w, h)`; the session, the rendering, pointer and keys, the outlines (`#drawOverlay`) and `#scale` |
+| `src/elements/editor-css.ts` (#96) | `EDITOR_CSS`, the editor's shadow-root style sheet, specific to the editor |
+| `src/elements/editor-geometry.ts` (#96) | the layout geometry, no editing rule: `Box`, `Axis`, `BAR`, `relativeBox`, `scaleOf`, `outerBox`, `layoutAxis`, `insertionBar`, `placeAt` |
+| `src/elements/editor-drop.ts` (#96) | `EditorDrop`, the drop target (see [Drag and drop](drag-drop.md)), through `DropHost` |
+| `src/elements/editor-field.ts` (#96) | `EditorField`, the inline text field of a new element (see [New elements](new-elements.md)), through `FieldHost` |
 | `src/elements/define.ts` | `ELEMENT_TAGS` (`mockitdown-mockup`, `mockitdown-editor`, since #26 `mockitdown-outline`) and `defineElements()`, moved out of `mockup.ts` so that the element modules do not import each other in a cycle |
 | `src/elements/mockup.ts` | the shared helpers `baseUrls(el)`, `renderWithImports(code, options, importBase, assetBase, stale)` and `showInShadow(root, packs, html, extraCss, wrap)`, used by both elements |
 | `pages/editor.html` | "Editor and outline elements": one editor over the sample (a `Button` in a `Card` in a `List` in a `VStack`, a `ForEach` of three rows) and a live readout of the selection and the hover |
@@ -113,6 +117,12 @@ flowchart TD
 - **Events** (R-EDIT-006.C7, C8, R-TOOL-001.C13): for an own session, each notification whose kind is
   in `DESIGN_EVENTS` is dispatched on the editor as a bubbling, composed `CustomEvent` with the
   notification's detail.
+- **The modules** (#96): `editor.ts` builds the shadow root with `EDITOR_CSS` and creates an
+  `EditorDrop` and an `EditorField`, each given a host object of closures over the element (its shadow
+  root, view, session, mockup, pack, rectangle, `#scale`, `#elementsOf`, redraw and focus). Neither
+  imports `editor.ts`, and none of the four modules is exported from the package; every change still
+  goes to the session (A-WEB-5.K2). The trail and the Alt-click cycle compare lists with the shared
+  `sameList` of `design/session-helpers.ts`.
 - **Focus** (C21): the editor sets `tabindex="0"` unless the page set one, and focuses itself on a
   click (`preventScroll`), so Esc and Enter reach its `keydown` listener.
 
@@ -151,3 +161,4 @@ See [New elements](new-elements.md).
 | 0.3.57 | 2026-11-28 | `#scale`: in a scaled or zoomed canvas the outlines, the text field and the drop marks divide client offsets by the editor's scale (R-TOOL-011.C13); see [The canvas](canvas.md) (#41) |
 | 0.3.64 | 2026-11-28 | Renders scheduled by the shared `RenderScheduler`; a render error through `renderFailure` (`scheduler.ts`, see [The mockup element](elements.md)) (#87) |
 | 0.3.65 | 2026-11-28 | The session found, subscribed to and its events dispatched by the shared `SessionLink` (`session-link.ts`); a new session resets the trail, the cycle and the hover in `joined` (#89) |
+| 0.3.75 | 2026-11-28 | `elements/editor.ts` split: the style sheet into `editor-css.ts`, the geometry into `editor-geometry.ts`, the drop target into `editor-drop.ts`, the text field into `editor-field.ts`; `sameList` from `session-helpers.ts`; editor.ts 589 lines (was 861), behaviour unchanged (#96) |
