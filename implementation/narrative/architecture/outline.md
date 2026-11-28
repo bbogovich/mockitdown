@@ -1,6 +1,6 @@
 ---
 title: The outline element
-impl_version: 0.3.59
+impl_version: 0.3.76
 status: draft
 updated: 2026-11-28
 page_id: IMPL.OUTLINE
@@ -23,7 +23,10 @@ Drag and drop (R-TOOL-005, #30): rows that are not derived drag their nodes, and
 
 | File (`typescript/`) | What |
 |---|---|
-| `src/elements/outline.ts` | `OutlineElement`, `OUTLINE_TAG`, `OUTLINE_ATTRIBUTES` (`import-base`), `OUTLINE_INDENT` (14), the `OutlineRow` type |
+| `src/elements/outline.ts` | `OutlineElement`, `OUTLINE_TAG`, `OUTLINE_ATTRIBUTES` (`import-base`), and, re-exported from `outline-rows.ts`, `OUTLINE_INDENT` (14) and the `OutlineRow` type; the session, `#build`, drawing, the tabs, pointer and keys |
+| `src/elements/outline-css.ts` (#97) | `OUTLINE_CSS`, the outline's shadow-root style sheet, specific to the outline, and `LINK_SVG`, a derived row's link icon |
+| `src/elements/outline-rows.ts` (#97) | `OutlineRow`, `OUTLINE_INDENT`, `RowState`; `rowsFrom(session, mockup, views, pack)` (with the private `childViews`, `mainLabel`, `viewId`), `allRows`, `visibleRows(roots, expanded)`, `rowElement(doc, row, index, state)`: pure functions that change nothing |
+| `src/elements/outline-drag.ts` (#97) | `OutlineDrag`, the drag from a row and the drop target, through `OutlineDragHost` (see [Drag and drop](drag-drop.md)) |
 | `src/elements/mockup.ts` | `evaluateWithImports(code, options, importBase, stale)`, beside `renderWithImports`; both run the same import loop (`withImports`) over the shared import cache |
 | `src/elements/define.ts` | `ELEMENT_TAGS` and `defineElements()` now include `mockitdown-outline` |
 | `pages/editor.html` | "Editor and outline elements": the outline beside the editor, `outline.session = editor.session`; the sample's button carries `.id("open")` |
@@ -55,8 +58,8 @@ flowchart TD
   J -->|"else: own, empty document"| S
   S -- "change (not move) · active" --> B["RenderScheduler.schedule → #build"]
   B --> EV["evaluateWithImports(code, {mockupOptions…, edit: true})"]
-  EV --> R["#rowsFrom: views with node or derived → rows<br/>node = nodeFor(derived ?? node)"]
-  R --> D["#draw: visible rows → div[role=treeitem]"]
+  EV --> R["rowsFrom: views with node or derived → rows<br/>node = nodeFor(derived ?? node)"]
+  R --> D["#draw: visibleRows → rowElement → div[role=treeitem]"]
   K["click · keys · pointerover"] --> SEL["session.select / hover"]
   S -- "select" --> X["expandTo(each selected node)"] --> D
   S -- "hover" --> D
@@ -67,7 +70,7 @@ flowchart TD
   `mockitdown-designer`'s `session`, else the host's, else `new DesignSession(newDesign("mockitdown-outline"))`
   (no mockups: the tree says "No mockup"). Only an own session's notifications are dispatched as DOM events.
 - **Rows** (C2-C4, C14): `#build` evaluates the active mockup with `mockupOptions` plus `edit: true` and
-  imports against `import-base`. `#rowsFrom` walks the views in `walk` order (content, slots, modifier
+  imports against `import-base`. `rowsFrom` (`outline-rows.ts`) walks the views in `walk` order (content, slots, modifier
   content, view-list attributes): a view with `node` or `derived` becomes a row, any other view is
   skipped and its children are visited at the same level. A row's node is
   `nodeFor(mockup, derived || node)`, so a `ForEach` item, an `if` branch, a struct's or an imported
@@ -121,3 +124,4 @@ flowchart TD
 | 0.3.59 | 2026-11-28 | A click, Enter or Space on a Mockups row activates its mockup (`data-mockup`, `tabindex`, R-TOOL-013.C1; #43) |
 | 0.3.64 | 2026-11-28 | Rebuilds scheduled by the shared `RenderScheduler` (`scheduler.ts`, see [The mockup element](elements.md)) (#87) |
 | 0.3.65 | 2026-11-28 | The session found and subscribed to through the shared `SessionLink` (`session-link.ts`) (#89) |
+| 0.3.76 | 2026-11-28 | `elements/outline.ts` split: the style sheet into `outline-css.ts`, the row building and the row element into `outline-rows.ts`, the drag and drop into `outline-drag.ts`; outline.ts 504 lines (was 781), behaviour unchanged (#97) |
