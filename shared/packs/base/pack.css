@@ -215,6 +215,15 @@
    laid out narrower than its min-content width; text wraps (or truncates with .lineLimit(1)) in its own box. */
 .mkd-frame :is(.mkd-hstack, .mkd-toolbar, .mkd-labeled) > :not(.mkd-text, .mkd-spacer, [data-fill~="x"]) { min-width: min-content; }
 .mkd-frame :is(.mkd-toggle__text, .mkd-labeled > .mkd-text, .mkd-checkbox, .mkd-radio) { overflow-wrap: break-word; }
+/* Row text keeps its words, crowded rows wrap (R-REND-013.C6, C7). An HStack or toolbar without a frame height
+   wraps (a fixed-height row keeps one line, which stretches its children to that height). Text in a row, and a
+   VStack with neither a Spacer nor a filler inside, starts at its min-content width (its longest word) and grows
+   to its natural width before a Spacer or filler takes any room: a row that fits at those widths lays out on one
+   line as before, and one that does not moves the children that do not fit to further lines. Text shrinks below
+   its longest word only alone on a line narrower than that word, where overflow-wrap breaks the word. A child
+   with a frame width or a filler keeps its own sizing, and pack rules override these (lowest specificity). */
+.mkd-frame :where(.mkd-hstack, .mkd-toolbar):where(:not([style*="height"])) { flex-wrap: wrap; }
+.mkd-frame :where(.mkd-hstack, .mkd-toolbar) > :where(.mkd-text, .mkd-vstack:not(:has(.mkd-spacer, [data-fill~="x"]))):where(:not([data-fill~="x"], [style*="width"])) { flex: 10000 1 min-content; max-width: max-content; }
 .mkd-frame .mkd-divider { flex: none; align-self: stretch; height: 1px; background: var(--mkd-divider); display: flex; align-items: center; justify-content: center; }
 .mkd-frame .mkd-hstack > .mkd-divider, .mkd-frame .mkd-toolbar > .mkd-divider, .mkd-frame .mkd-appbar__actions > .mkd-divider { width: 1px; height: auto; min-height: 20px; }
 .mkd-frame .mkd-divider__label { padding: 0 10px; background: var(--mkd-bg); color: var(--mkd-fg-3); font-size: 12px; }
