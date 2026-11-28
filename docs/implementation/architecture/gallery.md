@@ -1,6 +1,6 @@
 ---
 title: The pack gallery
-impl_version: 0.3.84
+impl_version: 0.3.85
 status: draft
 updated: 2026-11-28
 page_id: IMPL.GALLERY
@@ -62,7 +62,8 @@ per URL, so opening a pack later costs nothing.
 `select(id)` falls back to the first pack for an unknown or missing id (C12), writes
 `#pack=<id>&tab=<tab>` — `history.replaceState` when the page had no fragment, an unknown pack or the
 same pack, a new history entry otherwise, so Back returns to the previous pack — and builds the main
-area: the pack's facts (id, version, import modules, default device and chrome, group) above the tab
+area: the pack's facts (id, version, import modules, default device and chrome, group), and below them
+the pack's trademark notice as `p.trademarks` when its reference file has one (C35), above the tab
 list and two panels (C16): `#tab-elements` (the filter, the own elements, the core vocabulary) and
 `#tab-examples` (the example index, then the patterns).
 Selecting the pack already shown returns the same promise; a selection overtaken by a newer one
@@ -331,3 +332,4 @@ checks the gallery in Chromium. See [Build and publish](../build-publish.md#the-
 | 0.3.63 | 2026-11-28 | `chrome.css`: the tokens, dark tokens and top bar shared by `index.css` and `packs.css` (#86) |
 | 0.3.82 | 2026-11-28 | A pack's own examples first (`patternsShown`, R-WEB-004.C33); the four GS/OS examples (#103) |
 | 0.3.84 | 2026-11-28 | `pages/patterns.js`: an entry's `variants` and `omit` (R-WEB-004.C34, #106) |
+| 0.3.85 | 2026-11-28 | The pack's trademark notice below its facts (R-WEB-004.C35, #107) |

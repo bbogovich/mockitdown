@@ -15,3 +15,7 @@ generator assigns by their default device (`phone`).
 **Operating-system packs and real logos (SRC-23).** C12 names the packs that imitate a whole system;
 each shows its bare desktop and the desktop with applications running (C10), faithful to the system
 (R-PACK-031), and draws the system's real logos with a trademark notice (C11, ADR-16).
+The notice is a single sentence in `pack.json` (`trademarks`), written once and shown twice: in the
+gallery's pack facts and at the foot of the example site's pack page. The operating-system packs whose
+real logos are drawn now or by their own follow-up issues carry it already (C13); swiftui names the
+Apple logo among its icon names.

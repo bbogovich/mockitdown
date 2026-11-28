@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.84
+impl_version: 0.3.85
 status: draft
 updated: 2026-11-28
 page_id: IMPL.PACKS
@@ -183,6 +183,23 @@ a check box before its label (the knob hidden), a toast as a message box centred
 field's magnifier is left out by the renderer (the text fallback beside a label, C9), and the base
 stylesheet hides an empty icon slot in a period figure. Tests: IT-77.
 
+## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
+
+A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
+
+```json
+"trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies."
+```
+
+`Pack.trademarks` (Python and TypeScript registries) is the pack's own string, else its parent's, else
+`""` (R-PACK-002.C11). `python/tools/gen_reference.py` writes it to `shared/reference/<pack>.json`
+(`trademarks`, `null` without one, R-REPO-003.C6) and ends the pack's Reference page with
+`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Sixteen packs
+carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
+and `swiftui`; the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `android`,
+`gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
+(#109–#128). Tests: IT-78.
+
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
 The pack keeps its Finder vocabulary and adds the rest of System 6.0.1 as data over existing roles; no
@@ -269,3 +286,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.82 | 2026-11-28 | GS/OS system examples: `Ruler`, `TabStop`, `Palette`, `ToolButton`, the screen bezel outside the screen, serif anywhere in the frame (R-PACK-021.C12–C14) (#103) |
 | 0.3.83 | 2026-11-28 | `gsos`: the bezel outline on every chrome-`none` device (#105) |
 | 0.3.84 | 2026-11-28 | Period rules: `glyphs` and `period` in `pack.json`, `win1` the first period pack in the EGA palette with its own icons and controls; win1 tokens at the standard EGA levels (R-PACK-031, R-PACK-020, #106) |
+| 0.3.85 | 2026-11-28 | Trademark notices: `trademarks` in `pack.json`, sixteen packs (R-PACK-008.C11, C13, #107) |

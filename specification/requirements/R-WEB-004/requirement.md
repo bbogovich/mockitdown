@@ -2,12 +2,12 @@
 id: R-WEB-004
 title: Pack gallery test page
 status: active
-version: 0.17.2
-rev: 18
+version: 0.17.3
+rev: 19
 page: WEB.2
 slot: reqs
 order: 2
-hash: 67b2045a013c
+hash: cba2fb9754ce
 source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18, SRC-22, SRC-23]
 realizes: [F-18]
 requires: [R-WEB-002, R-WEB-003, R-REPO-003]

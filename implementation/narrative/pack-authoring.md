@@ -1,6 +1,6 @@
 ---
 title: Pack authoring guide
-impl_version: 0.3.84
+impl_version: 0.3.85
 status: draft
 updated: 2026-11-28
 page_id: IMPL.PACKAUTH
@@ -90,6 +90,14 @@ Then, in this order:
    its nearest ones; `typescript/tests/browser/period.spec.mjs` checks every example and sample of the
    pack against the palette. See [Packs](architecture/packs.md#period-rules-period-and-glyphs-in-packjson-r-pack-031-adr-25).
 
+6. **Trademarks**, for a pack that draws a real product's logo or icon (the Apple logo, the Windows
+   flag, the Amiga key; ADR-16): one sentence in `trademarks` naming each mark and its owner, for
+   example `"trademarks": "Apple, the Apple logo and Macintosh are trademarks of Apple Inc."`
+   (R-PACK-008.C11). Draw the marks as SVG or CSS in the pack's own files. The notice appears in the
+   gallery's pack facts and under a closing "Trademarks" heading of the pack's Reference page; a pack
+   extending yours inherits it unless it declares its own. `test_pack_registry.py` fails for a pack
+   whose element, icon or glyph names say `logo`, `AppleMenu`, `StartButton` or `StartOrb` without one.
+
 ## 3. Style the roles in `pack.css`
 
 - Scope every selector with `.mkd-pack-acme` (the contract test fails otherwise).
@@ -158,3 +166,4 @@ element catalogue into the specification's [Pack catalogue](../specification/pac
 | 0.3.49 | 2026-11-28 | Element `types` (#33) |
 | 0.3.83 | 2026-11-28 | A bezel around a chrome-`none` frame is an outline, never a border (R-DEV-001.C4, #105) |
 | 0.3.84 | 2026-11-28 | Step 5: period rules for an operating-system pack (R-PACK-031, #106) |
+| 0.3.85 | 2026-11-28 | Step 6: a trademark notice for a pack drawing real logos (R-PACK-008.C11, #107) |

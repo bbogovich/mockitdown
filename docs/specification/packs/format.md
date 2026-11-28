@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.17.0
+spec_version: 0.17.3
 status: draft
 updated: 2026-11-28
 page_id: PACK.1
@@ -58,12 +58,16 @@ chrome `none` (C4); light and dark tokens (C5); an element definition's role, pa
 a modifier with and without a fixed value sets its attribute (C7); a font alias (C8), a size (C9) and an icon (C10)
 map as given; `{"id": "acme", "extends": "mui"}` has the Material UI pack's elements, tokens, modifiers, chrome and
 sizes (V1).
+`TrademarkTests.test_the_key_is_read_and_inherited` (and `typescript/tests/unit/packs.test.ts`, "the trademarks
+notice is read …"): a pack's own `trademarks` is read, a child declaring none takes its parent's, a child declaring
+one keeps its own, and `base` has none (C1, C11).
 
 **Realizes.** F-3 · **Decisions.** ADR-4
 
 | | Statement |
 |---|---|
-| C1 | The pack registry MUST read these `pack.json` keys, all optional except as stated: `id` (default: the directory name), `name` (default: the id), `framework`, `version`, `extends`, `modules`, `device`, `chrome`, `tokens`, `elements`, `modifiers`, `fonts`, `sizes`, `icons`, `hidden` (R-PACK-010), `attrs` (R-PACK-011); other keys MUST be ignored. |
+| C1 | The pack registry MUST read these `pack.json` keys, all optional except as stated: `id` (default: the directory name), `name` (default: the id), `framework`, `version`, `extends`, `modules`, `device`, `chrome`, `tokens`, `elements`, `modifiers`, `fonts`, `sizes`, `icons`, `hidden` (R-PACK-010), `attrs` (R-PACK-011), `glyphs` and `period` (R-PACK-031), `trademarks` (R-PACK-008.C11); other keys MUST be ignored. |
+| C11 | A pack that declares no `trademarks` notice MUST take its parent's, and a root pack without one MUST have none. |
 | C2 | `modules` MUST be a list of module names that `import <Module>` accepts to select the pack. |
 | C3 | `device` MUST be the pack's default device form (default: the parent's, and `desktop` for a root pack). |
 | C4 | `chrome` MUST map device forms to chrome kinds (R-DEV-006); a form not listed MUST mean `none`. |
@@ -233,6 +237,10 @@ generator assigns by their default device (`phone`).
 **Operating-system packs and real logos (SRC-23).** C12 names the packs that imitate a whole system;
 each shows its bare desktop and the desktop with applications running (C10), faithful to the system
 (R-PACK-031), and draws the system's real logos with a trademark notice (C11, ADR-16).
+The notice is a single sentence in `pack.json` (`trademarks`), written once and shown twice: in the
+gallery's pack facts and at the foot of the example site's pack page. The operating-system packs whose
+real logos are drawn now or by their own follow-up issues carry it already (C13); swiftui names the
+Apple logo among its icon names.
 
 **R-PACK-008.TC-1 — The shipped packs**
 
@@ -274,12 +282,20 @@ requirement's TC-M1 names (C10).
 
 **R-PACK-008.TC-3 — Trademark notices**
 
-1. `python/tests/test_pack_registry.py`: every pack whose `pack.css` or `pack.json` draws a logo
-   (an element or icon whose name says `logo`, `AppleMenu`, `StartButton`, `StartOrb` or the Amiga key)
-   declares a non-empty `trademarks` string naming an owner (C11).
-2. `typescript/tests/browser/gallery-*.spec.mjs` (R-WEB-004.TC-12): the gallery shows the notice in the
-   pack's facts for `mac-classic` and `winxp`, and no notice for `base` (C11).
-3. The example-site build: the page of each pack with a notice ends with it (C11).
+1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
+   element, icon or glyph saying `logo` (not `logout`), `AppleMenu`, `StartButton` or `StartOrb`, or whose
+   `pack.css` draws the Amiga key, are exactly `amiga`, `gsos`, `mac-classic`, `macos9`, `swiftui`, `vista`,
+   `win95` and `winxp`; each of them and each pack of C13 declares a `trademarks` string saying
+   "trademark(s) of" an owner, with the `amiga`, `mac-classic` and `winxp` notices written by hand; `base`,
+   `mui`, `bootstrap`, `nls`, `win1` and `lcars` have none (C11, C13). A pack declaring none takes its
+   parent's (R-PACK-002.C1).
+2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and
+   `winxp.json` carry their notices in `trademarks`, `base.json` and `lcars.json` null; the gallery shows
+   them (R-WEB-004.TC-12) (C11).
+3. `python/tests/test_examples.py`: the Reference pages of `mac-classic` and `winxp` end with
+   `## Trademarks` and the notice, those of `base`, `mui` and `nls` have no such section; in the Zensical
+   build the `mac-classic` page shows the notice after every rendered element, and `base` has no
+   `trademarks` heading (C11).
 
 **Realizes.** F-3 · **Decisions.** ADR-13, ADR-16, ADR-25
 
@@ -295,7 +311,8 @@ requirement's TC-M1 names (C10).
 | C8 | mockitdown MUST also ship the retro packs `gem` (R-PACK-022), `geos` (R-PACK-023), `amiga` (R-PACK-019), `riscos` (R-PACK-024) and `beos` (R-PACK-025) and the handheld packs `newton` (R-PACK-026), `palm` (R-PACK-027), `wince` (R-PACK-028) and `blackberry` (R-PACK-029), each as its own requirement says. |
 | C9 | The Retro group MUST list its packs in this order: `nls`, `xerox-star`, `lisa`, `mac-classic`, `gem`, `win1`, `geos`, `win2`, `amiga`, `gsos`, `nextstep`, `riscos`, `win31`, `win95`, `beos`, `macos9`, `cde`, `aqua`, `winxp`, `vista` (by the year each system first appeared); the Mobile group MUST list `swiftui`, `android`, `newton`, `palm`, `wince`, `blackberry`. |
 | C10 | The gallery MUST show, for every operating-system pack of C12, at least two examples of its own before the shared ones: a full desktop — the system's desktop (a handheld's home screen or launcher) with its file manager or launcher window, its menu bar or taskbar, and its disk or volume icons and Trash where the system has them — and the same desktop with applications running on it (on a single-tasking handheld, an application open over the system's own status area); at least two of the pack's own examples MUST mimic applications that were well known on that system, named descriptively in the entry's title; each is a pattern of `shared/patterns/` whose index entry names the pack (R-WEB-004.C14), and the pack's page on the example site MUST show the full desktop and the desktop with running applications. The pack's own requirement names its examples; for `nls` the examples are those of R-PACK-032. |
-| C11 | A pack that draws a trademarked logo or icon (ADR-16.D1) MUST declare a `trademarks` notice in its `pack.json` naming each mark and its owner (for example "Apple, the Apple logo and Macintosh are trademarks of Apple Inc."), drawn from SVG or CSS in the pack's own files (ADR-16.D4); the gallery shows it in the pack's facts (R-WEB-004.C35) and the example site at the foot of the pack's page. |
+| C11 | A pack that draws a trademarked logo or icon (ADR-16.D1) MUST declare a `trademarks` notice in its `pack.json`, one string naming each mark and its owner (for example "Apple, the Apple logo and Macintosh are trademarks of Apple Inc."), the marks drawn from SVG or CSS in the pack's own files (ADR-16.D4); the gallery shows it in the pack's facts (R-WEB-004.C35) and the example site under a closing "Trademarks" heading, the last section of the pack's Reference page. |
+| C13 | The packs `lisa`, `mac-classic`, `gsos`, `amiga`, `nextstep`, `win31`, `win95`, `macos9`, `aqua`, `winxp`, `vista`, `fluent`, `swiftui`, `android`, `gtk` and `kde-plasma` MUST declare a `trademarks` notice (C11). |
 | C12 | The operating-system packs MUST be every retro pack of C7 and C8 other than the hidden ones, every handheld pack of C8, and `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma`; their examples follow R-PACK-031. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
@@ -794,6 +811,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.17.3 | 2026-11-28 | as built (#107): C11 the notice is one string, shown under a closing Trademarks heading of the Reference page; C13 the sixteen packs carrying a notice; TC-3 names the tests; as built (#107): C1 lists glyphs, period and trademarks; C11 a pack without a notice takes its parent's; TC-1 the trademarks tests |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C6 seven top-level sections, Designer second, TC-1 |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.15.0 | 2026-11-28 | SRC-22: C10 and TC-2: a full-desktop example and two application mimics for gsos and each pack of C8 |
@@ -823,6 +841,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C6 seven top-level sections, Designer second, TC-1 |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.15.0 | 2026-11-28 | SRC-22: C10 and TC-2: a full-desktop example and two application mimics for gsos and each pack of C8 |
 | 0.12.13 | 2026-11-27 | as built (#61): C4 a hidden pack's reference file has group null; C5 the conformance corpus holds hidden packs' own-element cases; TC-1 names the egg-page test and gains step 4 |

@@ -1,12 +1,20 @@
 ---
 id: TC-3
 title: Trademark notices
-verifies: [C11]
+verifies: [C11, C13]
 ---
 
-1. `python/tests/test_pack_registry.py`: every pack whose `pack.css` or `pack.json` draws a logo
-   (an element or icon whose name says `logo`, `AppleMenu`, `StartButton`, `StartOrb` or the Amiga key)
-   declares a non-empty `trademarks` string naming an owner (C11).
-2. `typescript/tests/browser/gallery-*.spec.mjs` (R-WEB-004.TC-12): the gallery shows the notice in the
-   pack's facts for `mac-classic` and `winxp`, and no notice for `base` (C11).
-3. The example-site build: the page of each pack with a notice ends with it (C11).
+1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
+   element, icon or glyph saying `logo` (not `logout`), `AppleMenu`, `StartButton` or `StartOrb`, or whose
+   `pack.css` draws the Amiga key, are exactly `amiga`, `gsos`, `mac-classic`, `macos9`, `swiftui`, `vista`,
+   `win95` and `winxp`; each of them and each pack of C13 declares a `trademarks` string saying
+   "trademark(s) of" an owner, with the `amiga`, `mac-classic` and `winxp` notices written by hand; `base`,
+   `mui`, `bootstrap`, `nls`, `win1` and `lcars` have none (C11, C13). A pack declaring none takes its
+   parent's (R-PACK-002.C1).
+2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and
+   `winxp.json` carry their notices in `trademarks`, `base.json` and `lcars.json` null; the gallery shows
+   them (R-WEB-004.TC-12) (C11).
+3. `python/tests/test_examples.py`: the Reference pages of `mac-classic` and `winxp` end with
+   `## Trademarks` and the notice, those of `base`, `mui` and `nls` have no such section; in the Zensical
+   build the `mac-classic` page shows the notice after every rendered element, and `base` has no
+   `trademarks` heading (C11).

@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (32)
+## Changes pending (29)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -20,7 +20,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-EVAL-003 | Name resolution for views | 0.12.0 | 0.13.24 | 2026-11-28 | #45 |
 | R-EVAL-005 | Instantiating struct components | 0.13.0 | 0.13.1 | 2026-11-28 | #84 |
 | R-LANG-007 | Calls, modifier chains and closures | 0.10.0 | 0.13.24 | 2026-11-28 | #45 |
-| R-PACK-008 | Shipped packs | 0.15.0 | 0.16.0 | 2026-11-28 | #103 |
 | R-PACK-012 | Pack reference gallery and site sections | 0.10.0 | 0.17.0 | 2026-11-26 | #19 |
 | R-PACK-013 | Element samples | 0.8.4 | 0.12.11 | 2026-11-25 | #10 |
 | R-PACK-014 | SwiftUI control styles | 0.8.13 | 0.12.12 | 2026-11-25 | #15 |
@@ -31,13 +30,11 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-031 | Period-faithful examples in system packs | 0.16.0 | 0.17.2 | 2026-11-28 | #106 |
 | R-REND-014 | Shape framing | 0.8.3 | 0.10.7 | 2026-11-25 | #9 |
 | R-REPO-001 | Repository layout | 0.6.0 | 0.12.11 | 2026-11-25 | #1 |
-| R-REPO-003 | The Python variant after the move | 0.6.1 | 0.12.12 | 2026-11-25 | #1 |
 | R-TOOL-003 | The composite designer and its test page | 0.13.19 | 0.17.0 | 2026-11-28 | #41 |
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-011 | The canvas: mockitdown-canvas | 0.12.12 | 0.13.20 | 2026-11-28 | #41 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
 | R-WEB-003 | Development server | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
-| R-WEB-004 | Pack gallery test page | 0.16.0 | 0.17.2 | 2026-11-28 | #106 |
 | R-WEB-005 | Web test suites | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
 | R-WEB-007 | TypeScript release builds on GitHub | 0.12.12 | 0.12.15 | 2026-11-27 | #63 |
 
@@ -84,7 +81,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 | R-WEB-008 | Designer demo and help pages | — | 0.17.0 |  |  |
 
-## Implemented (83)
+## Implemented (86)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -139,8 +136,9 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-005 | Build log and strict mode | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
-| R-PACK-002 | pack.json keys | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
+| R-PACK-002 | pack.json keys | 0.17.3 | 0.17.3 | 2026-11-28 | #107 |
 | R-PACK-003 | Pack inheritance | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
+| R-PACK-008 | Shipped packs | 0.17.3 | 0.17.3 | 2026-11-28 | #107 |
 | R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
@@ -157,6 +155,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-012 | Charts | 0.8.3 | 0.8.3 | 2026-11-25 | #9 |
 | R-REND-013 | Rows without overlap | 0.15.2 | 0.15.2 | 2026-11-28 | #102 |
 | R-REPO-002 | Shared assets are the single source | 0.13.7 | 0.13.7 | 2026-11-28 | #28 |
+| R-REPO-003 | The Python variant after the move | 0.17.3 | 0.17.3 | 2026-11-28 | #107 |
 | R-REPO-004 | Conformance corpus | 0.12.17 | 0.12.17 | 2026-11-28 | #23 |
 | R-TOOL-001 | The editable view: mockitdown-editor | 0.13.4 | 0.13.4 | 2026-11-28 | #25 |
 | R-TOOL-002 | The outline: mockitdown-outline | 0.13.5 | 0.13.5 | 2026-11-28 | #26 |
@@ -170,4 +169,5 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-013 | The active mockup and inactive previews | 0.14.0 | 0.14.0 | 2026-11-28 | #88 |
 | R-WEB-001 | TypeScript package and core | 0.13.8 | 0.13.8 | 2026-11-28 | #29 |
 | R-WEB-002 | The mockitdown-mockup element | 0.12.12 | 0.12.12 | 2026-11-28 | #23 |
+| R-WEB-004 | Pack gallery test page | 0.17.3 | 0.17.3 | 2026-11-28 | #107 |
 | R-WEB-006 | Gallery home page | 0.12.14 | 0.12.14 | 2026-11-27 | #62 |

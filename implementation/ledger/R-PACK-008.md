@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.15.0
+version: 0.17.3
 date: 2026-11-28
-issue: 103
+issue: 107
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,5 +13,7 @@ issue: 103
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.17.3 | 2026-11-28 | implemented | #107 | at the corrected version 0.17.3 (#107) | [Packs](../narrative/architecture/packs.md) |
+| 0.16.0 | 2026-11-28 | implemented | #107 | trademarks notice in pack.json for sixteen packs (C11, C13); Reference page ends with ## Trademarks; TrademarkTests (#107) | [Packs](../narrative/architecture/packs.md), [Pack authoring guide](../narrative/pack-authoring.md) |
 | 0.15.0 | 2026-11-28 | implemented | #103 | C10 for gsos (#103): a desktop and three application mimics in shared/patterns; SystemExamplesTests (TC-2) for gsos | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.12.10 | 2026-11-27 | implemented | #59 | TC-1 steps 1 and 6 written: test_packs.py ShippedPackTests.test_shipped_packs, test_site_nav.py test_group_order; no code change (#59). | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

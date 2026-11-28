@@ -146,13 +146,13 @@ R-MDX-004 | requirements | active | 0.12.10 r2 | MDX.1 | Per-page CSS delivery
 R-MDX-005 | requirements | active | 0.12.10 r1 | MDX.1 | Build log and strict mode
 R-MDX-006 | requirements | active | 0.12.10 r3 | MDX.1 | Compatibility with instant navigation
 R-PACK-001 | requirements | active | 0.12.10 r2 | PACK.1 | Pack directory layout and lookup
-R-PACK-002 | requirements | active | 0.12.10 r2 | PACK.1 | pack.json keys
+R-PACK-002 | requirements | active | 0.17.3 r3 | PACK.1 | pack.json keys
 R-PACK-003 | requirements | active | 0.12.10 r2 | PACK.1 | Pack inheritance
 R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.16.0 r8 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.17.3 r9 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -193,7 +193,7 @@ R-REND-013 | requirements | active | 0.15.2 r4 | REND.1 | Rows without overlap
 R-REND-014 | requirements | active | 0.10.7 r2 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.12.11 r3 | REPO.1 | Repository layout
 R-REPO-002 | requirements | active | 0.13.7 r9 | REPO.1 | Shared assets are the single source
-R-REPO-003 | requirements | active | 0.12.12 r8 | REPO.1 | The Python variant after the move
+R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant after the move
 R-REPO-004 | requirements | active | 0.12.17 r9 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.13.5 r5 | WEB.4 | The outline: mockitdown-outline
@@ -212,7 +212,7 @@ R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas
 R-WEB-001 | requirements | active | 0.13.8 r9 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.12.12 r9 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.12.12 r7 | WEB.2 | Development server
-R-WEB-004 | requirements | active | 0.17.2 r18 | WEB.2 | Pack gallery test page
+R-WEB-004 | requirements | active | 0.17.3 r19 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.12.12 r6 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.12.15 r3 | WEB.1 | TypeScript release builds on GitHub

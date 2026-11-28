@@ -2,9 +2,9 @@
 requirement: R-WEB-004
 title: Pack gallery test page
 status: implemented
-version: 0.16.0
+version: 0.17.3
 date: 2026-11-28
-issue: 106
+issue: 107
 ---
 
 # R-WEB-004 — Pack gallery test page
@@ -13,6 +13,8 @@ issue: 106
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.17.3 | 2026-11-28 | implemented | #107 | at the corrected version 0.17.3 (#107) | [The pack gallery](../narrative/architecture/gallery.md) |
+| 0.17.2 | 2026-11-28 | implemented | #107 | gallery facts show the pack's trademarks notice as p.trademarks (C35) (#107) | [The pack gallery](../narrative/architecture/gallery.md) |
 | 0.16.0 | 2026-11-28 | implemented | #106 | C34: the Examples tab shows an entry's variant file for the pack its variants names and leaves out an entry whose omit names the pack (pages/patterns.js, shared with the tests); TC-12's C34 part | [The pack gallery](../narrative/architecture/gallery.md) |
 | 0.15.0 | 2026-11-28 | implemented | #103 | C33 (#103): the Examples tab, its index and renderAll() list a pack's own examples before the shared ones, each group in index order (patternsShown in packs.js) | [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.12.12 | 2026-11-27 | implemented | #62 | C29: scripts/assemble-gallery.mjs redirects /gallery/index.html to pages/index.html, the home page; the gallery's brand link goes to index.html; IT-26 follows the home page's gallery link | [The pack gallery](../narrative/architecture/gallery.md), [Build and publish](../narrative/build-publish.md), [Testing](../narrative/testing.md) |
