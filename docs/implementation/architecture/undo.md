@@ -1,6 +1,6 @@
 ---
 title: Undo and redo history
-impl_version: 0.3.58
+impl_version: 0.3.72
 status: draft
 updated: 2026-11-28
 page_id: IMPL.UNDO
@@ -19,18 +19,21 @@ tab) since #35 ([The inspector element](inspector.md)); the code view's `code` c
 ```mermaid
 flowchart LR
   tools[design tools / host] -- "apply · insert · delete · move · drop · setText · setCode · setOptions · moveMockup<br/>(…, {coalesce})" --> s[DesignSession]
-  s -- "begin: snapshot + place" --> p[pending]
-  p -- "record: merge into the open step, or push (drop redo, cap 200)" --> h["steps[0 … cursor) undoable<br/>steps[cursor …) redoable"]
+  s -- "history.begin: snapshot + place" --> p[pending]
+  p -- "history.record: merge into the open step, or push (drop redo, cap 200)" --> h["History (history.ts)<br/>steps[0 … cursor) undoable<br/>steps[cursor …) redoable"]
   s -- "change" --> l[listeners]
   ui["designer: Cmd/Ctrl+Z · Shift+Cmd/Ctrl+Z · Ctrl+Y · Undo · Redo"] -- "undo() / redo()" --> s
-  h -- "restore snapshot + place" --> s
+  s -- "history.undo() / redo()" --> h
+  h -- "HistoryHost.restore / restoreSections: snapshot + place" --> s
 ```
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `typescript/src/design/session.ts` | `HistoryOptions`, `COALESCE_MS` (1000), `HISTORY_LIMIT` (200), the session options `now` and `historyLimit`, `canUndo`, `canRedo`, `undo()`, `redo()`, and the private `Snapshot`, `Place`, `Step`, `Pending`, `begin`, `record`, `settle`, `restore` |
+| `typescript/src/design/history.ts` (#93) | `History`: the steps, the cursor, the open step, the limit (`historyLimit`, at least `HISTORY_LIMIT`); `canUndo`, `canRedo`, `undo()`, `redo()`, `begin`, `record`, `recordSections` (a `SectionStep`, never coalesced), `settle`, the private `push`; `HistoryHost` (`now`, `place`, `snapshot`, `restore`, `restoreSections`), through which it reads and restores the session; `Restored`. It changes no document and notifies nobody; it imports `session-types.ts` and `session-helpers.ts`, never `session.ts`, and is not exported from `mockitdown/design` |
+| `typescript/src/design/session.ts` | `DesignSession`: the session options `now` and `historyLimit` (handed to its `History`), `canUndo`, `canRedo`, `undo()`, `redo()` delegating to it, and the private `snapshot`, `place`, `restore`, `restoreSections` it provides as the `HistoryHost`, with every notification of an undo or a redo |
+| `typescript/src/design/session-types.ts` | `HistoryOptions`, `COALESCE_MS` (1000), `HISTORY_LIMIT` (200) (re-exported by `session.ts`), and the internal `StepKind`, `Snapshot`, `Place`, `Step`, `MockupStep`, `SectionsSnapshot`, `SectionStep`, `Pending` |
 | `typescript/src/design/index.ts` | exports `COALESCE_MS`, `HISTORY_LIMIT`, `HistoryOptions` |
 | `typescript/src/elements/designer.ts` | the toolbar group `History` with the parts `undo` and `redo`, `#history`, `#drawHistory`, the keys in `#onKey` |
 
@@ -101,3 +104,4 @@ IT-62: `typescript/tests/unit/undo.test.ts` (R-EDIT-007 TC-1, TC-2 with a fake c
 | 0.3.51 | 2026-11-28 | C5 for the inspector: its key `<node>:<field>` (#35) |
 | 0.3.52 | 2026-11-28 | The selection commands are one step each through `applyOps` ([Commands on the selection](commands.md), #36) |
 | 0.3.58 | 2026-11-28 | Steps hold the mockup object and its name; `rename` steps notify `rename` on undo and redo, `mockups` steps restore the list of mockups (R-EDIT-007.C1, C7); see [Mockup frames](frames.md) (#42) |
+| 0.3.72 | 2026-11-28 | `session.ts` split, part 3 of 4: the steps, cursor, open step, coalescing and limit in `History` (`design/history.ts`), which restores through the session's `HistoryHost`; `DesignSession` keeps `undo`, `redo`, `canUndo`, `canRedo`, the restoring and the notifications; behaviour unchanged (#93) |
