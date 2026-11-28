@@ -26,6 +26,9 @@ export const DESIGNER_CSS = `:host{display:block;position:relative;height:32rem;
 .mkd-designer__appearance[hidden]{display:none}
 .mkd-designer__spacer{flex:1 1 auto}
 .mkd-designer__name{font-weight:600}
+.mkd-designer__help{color:inherit;text-decoration:none;border:1px solid var(--mkd-designer-border,#d0d0d7);border-radius:5px;padding:2px 8px}
+.mkd-designer__help:hover{background:var(--mkd-designer-pressed-background,#e2e4ea)}
+.mkd-designer__help:focus-visible{outline:2px solid var(--mkd-selection-color,#ff8a00);outline-offset:1px}
 .mkd-designer__pack,.mkd-designer__device{font:11px/18px ui-monospace,monospace;padding:0 6px;border-radius:3px;background:var(--mkd-designer-chip-background,#eceef2)}
 .mkd-designer__main{display:grid;min-height:0;min-width:0}
 .mkd-designer__left,.mkd-designer__right{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;box-sizing:border-box}

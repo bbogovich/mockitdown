@@ -2,9 +2,9 @@
  * The toolbar and the status bar of `<mockitdown-designer>` (R-TOOL-003, A-WEB-5): what they show of
  * the session, drawn as functions of the parts and the session. The toolbar's mockup name, pack and
  * device (C10), Undo and Redo (R-EDIT-007.C10), the zoom control (R-TOOL-011.C3), Preview mode's list
- * of mockups and its appearance toggle (C9); the status bar's diagnostic count, the first parse error
- * (R-TOOL-009.C3) and the breadcrumb of the selection (C12). They change nothing in the session
- * (A-WEB-5.K2). Imports nothing from designer.ts.
+ * of mockups, its appearance toggle (C9) and the Help link (C18); the status bar's diagnostic count,
+ * the first parse error (R-TOOL-009.C3) and the breadcrumb of the selection (C12). They change nothing
+ * in the session (A-WEB-5.K2). Imports nothing from designer.ts.
  */
 
 import { registry } from "../core/index.js";
@@ -141,4 +141,24 @@ export function drawAppearance(group: HTMLElement, canvas: HTMLElement, appearan
   const value = preview ? appearance : null;
   if (value) canvas.setAttribute("appearance", value);
   else canvas.removeAttribute("appearance");
+}
+
+/**
+ * The toolbar's Help link (R-TOOL-003.C18): with a non-empty `href`, a link (part `help`, text Help) to
+ * it as the last item of `toolbar`, made once and kept last; with an empty one, no link.
+ */
+export function drawHelp(toolbar: HTMLElement, href: string): void {
+  let link = toolbar.querySelector<HTMLAnchorElement>(":scope > .mkd-designer__help");
+  if (!href) {
+    link?.remove();
+    return;
+  }
+  if (!link) {
+    link = document.createElement("a");
+    link.className = "mkd-designer__help";
+    link.setAttribute("part", "help");
+    link.textContent = "Help";
+  }
+  link.setAttribute("href", href);
+  if (toolbar.lastElementChild !== link) toolbar.append(link);
 }

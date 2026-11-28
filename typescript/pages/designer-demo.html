@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designer demo</title>
+  <link rel="stylesheet" href="chrome.css">
+  <style>
+    html, body { height: 100%; }
+    body { font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+    .bar { position: static; }
+    .bar button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+      border-radius: 6px; padding: .3rem .8rem; cursor: pointer; }
+    .bar button:hover { background: var(--accent-bg); border-color: var(--accent); }
+    .bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .demo-alert { margin: 0; color: #b3261e; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .demo-alert:empty { display: none; }
+    .demo-hint { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    /* R-WEB-008.C1: the designer fills the window below the bar at every width. */
+    mockitdown-designer { display: block; height: calc(100dvh - var(--bar)); }
+    @media (max-width: 900px) { .demo-hint { display: none; } }
+  </style>
+  <script type="module" src="../dist/mockitdown.js"></script>
+</head>
+<body>
+  <!-- The designer demo (R-WEB-008.C1-C5, C8): the complete mockitdown-designer on the sample design
+       document designer-demo.mkdesign, below a top bar with Open, Save and Reset. The visitor's work is
+       kept in this browser only (localStorage, key mockitdown.designer-demo), every access guarded.
+       Its tests are tests/browser/designer-demo.spec.mjs. -->
+  <header class="bar">
+    <a class="brand" href="index.html">mockitdown</a>
+    <span class="brand-sub">Designer</span>
+    <span class="demo-hint">Your changes stay in this browser.</span>
+    <span class="spacer"></span>
+    <p class="demo-alert" id="alert" role="alert"></p>
+    <input type="file" id="open-file" accept=".mkdesign,.json" hidden>
+    <button type="button" id="open" title="Open a design document from disk">Open</button>
+    <button type="button" id="save" title="Download the design as design.mkdesign">Save</button>
+    <button type="button" id="reset" title="Discard your changes and reopen the sample">Reset</button>
+  </header>
+
+  <mockitdown-designer id="designer" help-href="designer-help.html"></mockitdown-designer>
+
+  <script type="module">
+    import { writeDesign } from "../dist/design.js";
+
+    const KEY = "mockitdown.designer-demo";
+    const SAVE_DELAY = 300; // R-WEB-008.C3: stored within 500 ms of each change
+    const designer = document.getElementById("designer");
+    const alertBox = document.getElementById("alert");
+    const fileField = document.getElementById("open-file");
+
+    // R-WEB-008.C3: every storage access guarded; without storage the demo works and keeps nothing.
+    function storage() {
+      try {
+        return window.localStorage ?? null;
+      } catch {
+        return null;
+      }
+    }
+    function readStored() {
+      try {
+        return storage()?.getItem(KEY) ?? null;
+      } catch {
+        return null;
+      }
+    }
+    function writeStored(text) {
+      try {
+        storage()?.setItem(KEY, text);
+      } catch {
+        /* full or refused: the edit stays in the page only */
+      }
+    }
+    function clearStored() {
+      try {
+        storage()?.removeItem(KEY);
+      } catch {
+        /* nothing to clear */
+      }
+    }
+
+    const current = () => writeDesign(designer.toJSON());
+    let timer = 0;
+    function store() {
+      clearTimeout(timer);
+      timer = 0;
+      writeStored(current());
+    }
+    designer.addEventListener("mockitdown-change", () => {
+      clearTimeout(timer);
+      timer = setTimeout(store, SAVE_DELAY);
+    });
+    addEventListener("pagehide", () => { if (timer) store(); });
+
+    const sample = await (await fetch("designer-demo.mkdesign")).text();
+    async function openSample() {
+      clearTimeout(timer);
+      timer = 0;
+      await designer.open(sample);
+    }
+
+    await customElements.whenDefined("mockitdown-designer");
+    const saved = readStored();
+    let opened = false;
+    if (saved !== null) {
+      try {
+        await designer.open(saved);
+        opened = true;
+      } catch {
+        /* a stored document that no longer opens gives way to the sample */
+      }
+    }
+    if (!opened) await openSample();
+
+    // R-WEB-008.C4: Open, Save and Reset.
+    document.getElementById("open").addEventListener("click", () => fileField.click());
+    fileField.addEventListener("change", async () => {
+      const file = fileField.files?.[0];
+      fileField.value = "";
+      if (!file) return;
+      try {
+        await designer.open(await file.text());
+        alertBox.textContent = "";
+        store();
+      } catch (e) {
+        alertBox.textContent = `${file.name} did not open: ${e?.message ?? e}`;
+        alertBox.title = alertBox.textContent;
+      }
+    });
+    document.getElementById("save").addEventListener("click", () => {
+      const url = URL.createObjectURL(new Blob([current()], { type: "application/json" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "design.mkdesign";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    document.getElementById("reset").addEventListener("click", async () => {
+      if (!confirm("Discard your changes and reopen the sample?")) return;
+      await openSample();
+      clearStored();
+      alertBox.textContent = "";
+    });
+
+    await designer.rendered;
+    window.designerDemo = "ready";
+  </script>
+</body>
+</html>

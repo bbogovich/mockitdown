@@ -50,8 +50,9 @@
  * redo (R-EDIT-007.C10) while the focus is in the designer but not in a text field, outside Preview
  * mode; the toolbar's Undo and Redo buttons are enabled by `session.canUndo` and `session.canRedo`.
  * The gallery panel holds `mockitdown-gallery`
- * (R-TOOL-004) and the properties panel `mockitdown-inspector` (R-TOOL-007). The designer holds no
- * editing rule of its own (A-WEB-5.K2).
+ * (R-TOOL-004) and the properties panel `mockitdown-inspector` (R-TOOL-007). A host naming its help
+ * page in `help-href` (`helpHref`) gets a Help link (part `help`) at the end of the toolbar (C18). The
+ * designer holds no editing rule of its own (A-WEB-5.K2).
  */
 
 import { readDesign, newDesign, type DesignDocument, type DesignError } from "../design/document.js";
@@ -64,7 +65,7 @@ import { CODE_TAG, type CodeElement } from "./code.js";
 import { designerHtml } from "./designer-css.js";
 import { DesignerKeys } from "./designer-keys.js";
 import { copyLayout, DEFAULT_LAYOUT, drawLayout, makeResizable, updateLayout, type DesignerLayout, type DesignerLayoutUpdate } from "./designer-layout.js";
-import { drawAppearance, drawHistory, drawPreviewList, drawStatus, drawZoom, markPreview } from "./designer-toolbar.js";
+import { drawAppearance, drawHelp, drawHistory, drawPreviewList, drawStatus, drawZoom, markPreview } from "./designer-toolbar.js";
 import { DIAGNOSTICS_TAG } from "./diagnostics.js";
 import { EDITOR_TAG } from "./editor.js";
 import { GALLERY_TAG } from "./gallery.js";
@@ -74,8 +75,8 @@ import { OUTLINE_TAG } from "./outline.js";
 export { DEFAULT_LAYOUT, PANEL_MAX, PANEL_MIN, type DesignerLayout, type DesignerLayoutUpdate } from "./designer-layout.js";
 
 export const DESIGNER_TAG = "mockitdown-designer";
-/** The attributes the designer observes: `mode` and the two base URLs it passes to its components. */
-export const DESIGNER_ATTRIBUTES: readonly string[] = ["mode", "docked", "import-base", "asset-base"];
+/** The attributes the designer observes: `mode`, `docked`, the two base URLs it passes to its components and `help-href` (C18). */
+export const DESIGNER_ATTRIBUTES: readonly string[] = ["mode", "docked", "import-base", "asset-base", "help-href"];
 /** The designer's modes (C8); any other value of `mode` means `design`. */
 export const DESIGNER_MODES = ["design", "preview", "code"] as const;
 export type DesignerMode = (typeof DESIGNER_MODES)[number];
@@ -216,6 +217,7 @@ export class DesignerElement extends Base {
     this.#drawMode();
     this.#drawState();
     this.#drawZoom();
+    this.#drawHelp();
   }
 
   // --- properties ---------------------------------------------------------------------------------
@@ -254,6 +256,18 @@ export class DesignerElement extends Base {
 
   set mode(value: string) {
     this.setAttribute("mode", designerMode(value));
+  }
+
+  /**
+   * The address of the host's help (C18): the `help-href` attribute, `""` without one. When it is not
+   * empty the toolbar ends with a Help link (part `help`) to it; setting `""` removes the link.
+   */
+  get helpHref(): string {
+    return this.getAttribute("help-href") ?? "";
+  }
+
+  set helpHref(value: string) {
+    this.setAttribute("help-href", value == null ? "" : String(value));
   }
 
   /** Whether Design mode shows the code view below the view (R-TOOL-009.C8): the `docked` attribute. */
@@ -351,6 +365,7 @@ export class DesignerElement extends Base {
   attributeChangedCallback(name: string, old: string | null, value: string | null): void {
     if (old === value) return;
     if (name === "mode" || name === "docked") this.#drawMode();
+    else if (name === "help-href") this.#drawHelp();
     else this.#passBases();
   }
 
@@ -543,6 +558,11 @@ export class DesignerElement extends Base {
   }
 
   // --- toolbar and status bar ---------------------------------------------------------------------
+
+  /** The toolbar's Help link (C18): its last item while `help-href` is not empty, else none. */
+  #drawHelp(): void {
+    drawHelp(this.#root.querySelector('slot[name="toolbar"]') as HTMLElement, this.helpHref);
+  }
 
   /** The toolbar's name, pack and device (C10) and the status bar (C12, R-TOOL-009.C3), then Undo and Redo. */
   #drawState(): void {

@@ -328,3 +328,31 @@ test("R-EDIT-006 TC-2: DOM events — once per action, from the designer; an out
   expect(await page.evaluate(() => document.querySelector("#outside").session === document.querySelector("#designer").session)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test("TC-3: the Help link — none without help-href; the toolbar's last item with it; helpHref reflects it (C18)", async ({ page }) => {
+  const errors = await open(page);
+  const help = page.locator(`${D} [part="help"]`);
+  // No help address: no Help link.
+  await expect(help).toHaveCount(0);
+  expect(await page.evaluate(() => document.querySelector("#designer").helpHref)).toBe("");
+
+  // help-href set: one link, text Help, that href, the last item of the toolbar; helpHref reads it back.
+  await page.evaluate(() => document.querySelector("#designer").setAttribute("help-href", "designer-help.html"));
+  await expect(help).toHaveCount(1);
+  const link = await page.evaluate(() => {
+    const d = document.querySelector("#designer");
+    const a = d.shadowRoot.querySelector('[part="help"]');
+    const items = [...d.shadowRoot.querySelector('slot[name="toolbar"]').children];
+    return { tag: a.localName, text: a.textContent, href: a.getAttribute("href"), last: items[items.length - 1] === a, prop: d.helpHref };
+  });
+  expect(link).toEqual({ tag: "a", text: "Help", href: "designer-help.html", last: true, prop: "designer-help.html" });
+
+  // The property sets the attribute; an empty one removes the link again.
+  await page.evaluate(() => { document.querySelector("#designer").helpHref = "other.html"; });
+  expect(await page.evaluate(() => document.querySelector("#designer").getAttribute("help-href"))).toBe("other.html");
+  await expect(help).toHaveAttribute("href", "other.html");
+  await page.evaluate(() => { document.querySelector("#designer").helpHref = ""; });
+  await expect(help).toHaveCount(0);
+  expect(await page.evaluate(() => document.querySelector("#designer").helpHref)).toBe("");
+  expect(errors).toEqual([]);
+});

@@ -1,0 +1,74 @@
+{
+  "format": "mockitdown-design",
+  "version": 1,
+  "name": "Trailhead",
+  "defaults": {
+    "pack": "base",
+    "caption": false
+  },
+  "sections": [
+    {
+      "name": "Phone app",
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 1120
+    },
+    {
+      "name": "Web console",
+      "x": 1040,
+      "y": 0,
+      "w": 1360,
+      "h": 1120
+    }
+  ],
+  "mockups": [
+    {
+      "name": "Sign in",
+      "x": 40,
+      "y": 160,
+      "options": {
+        "pack": "swiftui",
+        "device": "phone"
+      },
+      "code": "// A form: text fields, a toggle and a button.\nNavigationStack {\n  Form {\n    Section(\"Account\") {\n      TextField(\"Email\", text: \"ana.lima@example.com\")\n      SecureField(\"Password\")\n      Toggle(\"Keep me signed in\", isOn: true)\n    }\n    Section {\n      Button(\"Sign in\") {}\n        .buttonStyle(.borderedProminent)\n      Button(\"Create an account\") {}\n    }\n  }\n  .navigationTitle(\"Trailhead\")\n}\n"
+    },
+    {
+      "name": "Trails",
+      "x": 520,
+      "y": 160,
+      "options": {
+        "pack": "swiftui",
+        "device": "phone"
+      },
+      "code": "// A list built from data: one row per trail.\nlet trails = [(\"Ridge Loop\", \"8.4 km\", \"Moderate\"), (\"Lakeside Path\", \"3.1 km\", \"Easy\"),\n              (\"Summit Trail\", \"12.6 km\", \"Hard\"), (\"Forest Walk\", \"5.0 km\", \"Easy\")]\n\nNavigationStack {\n  List {\n    ForEach(trails) { name, distance, level in\n      Row(name, subtitle: distance, detail: level, systemImage: \"map\")\n    }\n  }\n  .navigationTitle(\"Trails\")\n}\n"
+    },
+    {
+      "name": "Dashboard",
+      "x": 1080,
+      "y": 160,
+      "options": {
+        "pack": "mui",
+        "width": 760,
+        "height": 640
+      },
+      "code": "// A reusable component: StatTile is declared once and used three times.\nstruct StatTile: View {\n  var title: String\n  var value: String\n  var body: some View {\n    Card {\n      VStack(alignment: .leading, spacing: 4) {\n        Text(title).font(.caption).foregroundStyle(.secondary)\n        Text(value).font(.title)\n      }\n    }\n    .frame(maxWidth: .infinity)\n  }\n}\n\nVStack(alignment: .leading, spacing: 16) {\n  HStack {\n    Text(\"Trail activity\").font(.title2)\n    Spacer()\n    Button(\"Export\") {}\n  }\n  HStack(spacing: 12) {\n    StatTile(title: \"Hikers this week\", value: \"1,284\")\n    StatTile(title: \"Trails open\", value: \"42\")\n    StatTile(title: \"Reports\", value: \"7\")\n  }\n  Card(\"Visits by day\") {\n    BarChart(values: [32, 41, 28, 45, 52, 77, 69])\n      .frame(height: 220)\n  }\n}\n.padding()\n"
+    },
+    {
+      "name": "Team settings",
+      "x": 1880,
+      "y": 160,
+      "options": {
+        "width": 480,
+        "height": 640
+      },
+      "code": "// Settings: sections of toggles and a picker.\nVStack(alignment: .leading, spacing: 16) {\n  Text(\"Team settings\").font(.title2)\n  Card(\"Notifications\") {\n    Toggle(\"Email me trail reports\", isOn: true)\n    Toggle(\"Weekly summary\", isOn: false)\n  }\n  Card(\"Region\") {\n    Picker(\"Units\", selection: \"Kilometres\") { Text(\"Kilometres\"); Text(\"Miles\") }\n    TextField(\"Home trail\", text: \"Ridge Loop\")\n  }\n  HStack {\n    Spacer()\n    Button(\"Cancel\") {}\n    Button(\"Save\") {}.buttonStyle(.borderedProminent)\n  }\n}\n.padding()\n"
+    }
+  ],
+  "view": {
+    "zoom": 0.35,
+    "x": -60,
+    "y": -80,
+    "active": "Dashboard"
+  }
+}
