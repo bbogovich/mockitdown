@@ -4,7 +4,7 @@ title: Shipped packs
 status: implemented
 version: 0.17.3
 date: 2026-11-28
-issue: 107
+issue: 108
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 107
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.17.3 | 2026-11-28 | implemented | #108 | nls: nls-desktop and nls-running and the eight demonstration screens as its examples (C10); SystemExamplesTests covers nls | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.3 | 2026-11-28 | implemented | #107 | at the corrected version 0.17.3 (#107) | [Packs](../narrative/architecture/packs.md) |
 | 0.16.0 | 2026-11-28 | implemented | #107 | trademarks notice in pack.json for sixteen packs (C11, C13); Reference page ends with ## Trademarks; TrademarkTests (#107) | [Packs](../narrative/architecture/packs.md), [Pack authoring guide](../narrative/pack-authoring.md) |
 | 0.15.0 | 2026-11-28 | implemented | #103 | C10 for gsos (#103): a desktop and three application mimics in shared/patterns; SystemExamplesTests (TC-2) for gsos | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

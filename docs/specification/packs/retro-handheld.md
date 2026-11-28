@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.17.2
+spec_version: 0.17.5
 status: draft
 updated: 2026-11-28
 page_id: PACK.5
@@ -846,6 +846,13 @@ of text and line drawings. The pack draws only that (C1, C2), offers none of the
 and instead shows the screens of the 1968 demonstration the example site already documents (C4): its
 "desktop" is the bare display and its "running applications" the shared-screen video session (C5).
 
+**As built.** The display had one character colour at a few brightness levels, so the pack's colours are
+the field, the character colour and its intensified level, and the character colour at a lower opacity
+for the dimmer levels (C7). Every icon falls back to its text, set in brackets like a command word
+(`[SETTINGS]`); a picture is a dashed frame holding its name; charts are outlines; a switch is a square
+box marked `x`. The example-site page holds the very text of the gallery patterns, so the page and the
+gallery cannot drift apart (C6).
+
 **Rationale.** SRC-23: "the mockups should not render anything that would not have been possible under
 the original system (which is majority of examples)", and "examples covering the 1968 demo interfaces
 should be included (as in the main docs)".
@@ -854,16 +861,29 @@ should be included (as in the main docs)".
 
 **R-PACK-032.TC-1 — NLS shows only the 1968 system**
 
-1. `python/tests/test_retro_packs.py` (`NlsPackTests`): the `nls` period block has a palette of field,
-   character and intensified colours per appearance, no icon mapped to a glyph, and `imagery`
-   `placeholder` (C2); every shared entry of `shared/patterns/index.json` omits `nls` (C3); the ten
-   `nls-` entries of C4 and C5 exist, name only `nls` and render without a diagnostic (C4, C5); every
-   element sample of `shared/reference/nls.json` renders without an `img`, a coloured swatch or a
-   gradient (C1).
-2. `typescript/tests/browser/period.spec.mjs` (R-PACK-031.TC-1) for `nls`: every example and sample paints
-   only palette colours (C1, C2); `typescript/tests/browser/gallery-examples.spec.mjs`: the `nls`
-   Examples tab lists exactly the `nls-` examples (C3, C4).
-3. The example-site build: `python/examples/site/docs/retro/nls.md` shows each example of C4 (C6).
+1. `python/tests/test_retro_packs.py` (`NlsPackTests`, expected values written by hand): `test_period` —
+   the `nls` period has the palette light `#1d201e`, `#d3d7cf`, `#eef1ea` and dark `#060706`, `#f1f4ee`,
+   `#ffffff`, no icon mapped (`icons` empty, no `glyphs`), `iconFallback` `"text"` and `imagery`
+   `placeholder` (C2); `test_tokens_are_one_colour_at_its_levels` — every colour token of the core
+   vocabulary is set by the pack, and every colour token is a palette colour, transparent, or the
+   character, intensified, field or black colour at less than full opacity, in both appearances (C1, C7);
+   `test_icons_are_bracketed_words` — an icon renders as `span.mkd-icon--text`, no SVG, and the stylesheet
+   brackets it (C1, C7); `test_shared_patterns_omit_nls` — every shared entry of
+   `shared/patterns/index.json` omits `nls` (C3); `test_examples` — the ten `nls-` entries of C4 and C5
+   exist in the order `nls-desktop`, `nls-running`, then C4's, name only `nls`, show their parts and
+   render without a diagnostic in both appearances (C4, C5); `test_samples_show_no_picture_swatch_or_gradient`
+   — every element sample of `shared/reference/nls.json` renders without an `img`, a gradient or an inline
+   colour, and every token an inline style names is a level of C7 (C1); `test_swatches_are_line_drawings`
+   — the stylesheet draws colours, swatches, pictures, chart bars, switches, sliders and progress bars
+   (C7); `test_example_site_page_shows_every_example` — `python/examples/site/docs/retro/nls.md` holds
+   each pattern file's text and imports no custom component (C6). `SystemExamplesTests` covers `nls`
+   (R-PACK-008.TC-2), and the `RetroPackChecks` mixin the samples and the `nls-screen` conformance case.
+2. `typescript/tests/browser/period.spec.mjs` (R-PACK-031.TC-1) for `nls`: every example and sample
+   paints only palette colours, light and dark, and draws the segmented control, toggle, search field and
+   toast as R-PACK-031.C5 says (C1, C2, C7); `typescript/tests/browser/gallery-examples.spec.mjs`
+   ("R-PACK-032 TC-1"): the `nls` Examples tab lists exactly the ten `nls-` examples, in index order, and
+   `source("calendar")` is `null` (C3, C4, C5).
+3. The example-site build (`ZensicalBuildTests`) renders the page of C6 without an error (C6).
 
 Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of the 1968 demonstration
 (Doug Engelbart Institute, "The Mother of All Demos") (C1, C5).
@@ -876,16 +896,17 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | C2 | The `nls` pack's `period` (R-PACK-031.C1) MUST give a palette of the field colour, the character colour and its intensified level for each appearance, map every core icon to a bracketed command word or to `"text"`, and set `imagery` to `placeholder`. |
 | C3 | Every shared pattern of `shared/patterns/index.json` MUST name `nls` in its `omit` (R-PACK-031.C6), so the gallery offers no shared example for `nls`. |
 | C4 | The gallery MUST show, for `nls`, the screens of the 1968 demonstration as the example site's NLS page draws them, each a pattern of `shared/patterns/` whose entry names only `nls`: `nls-shopping-list` (a structured file with the bug and a link), `nls-three-views` (one file under three view specifications), `nls-jump-link` (following a link into a second display area), `nls-mid-command` (the feedback line while a command is composed on the keyset), `nls-shared-screen` (two users and two bugs on one display), `nls-route-map` (a line-drawn route map), `nls-structure-diagram` (the file's structure as a diagram) and `nls-video-session` (the camera picture superimposed on the display). |
-| C5 | Besides the screens of C4, the pack's full desktop (R-PACK-008.C10) MUST be the pattern `nls-desktop` — the whole display with its feedback line, one display area and no command in progress — and its desktop with running applications MUST be `nls-running` — a collaborative session of split display areas with the partner's bug and the video inset; both name only `nls`. |
-| C6 | The `nls` pack's example-site page MUST show each example of C4 and no mockup drawing anything outside C1. |
+| C5 | Besides the screens of C4, the pack's full desktop (R-PACK-008.C10) MUST be the pattern `nls-desktop` — the whole display with its feedback line waiting (an empty echo, the view specification and the name register), one file filling its single display area with the bug at rest, and no command in progress — and its desktop with running applications MUST be `nls-running` — a collaborative session of three display areas side by side (the file with the bug and the partner's bug, a second view of the file under its own view specification, and the partner's television picture with `[TALK]` and `[QUIT]`) under the feedback line `SHARE SCREEN`; both name only `nls`, and the gallery lists them before the screens of C4. |
+| C6 | The `nls` pack's example-site page MUST show each example of C4 and C5, each mockup holding its pattern file's text unchanged, and no mockup drawing anything outside C1. |
+| C7 | The `nls` stylesheet MUST paint, in both appearances, only the colours of its period palette (C2), transparent, or the character colour, the field or black at less than full opacity (a lower brightness level), and MUST draw the core elements C1 names as: an icon as its text fallback (R-PACK-031.C9) in brackets, upper case (a rating's stars as asterisks, unbracketed, the unfilled ones dim); a picture as a dashed frame holding "picture:" and its name; an avatar as its initials in a square frame; a colour or a colour swatch as an outlined box; a chart's slices and areas as outlines over a fill at a low brightness level, its axes as lines; a switch as a square box marked "x" when on; a segmented control as words each after a square mark, the chosen one filled; a slider as a drawn line with an upright tick; a progress bar as an outlined box; a terminal without its window bar's coloured buttons; and a toast as a framed message centred on the screen. |
 | V1 | The `calendar` pattern offered for `nls`, or an `nls` element sample showing a coloured swatch or a raster image, fails TC-1. |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.17.5 | 2026-11-28 | as built (#108): C5 the two desktops' contents and order, C6 also C5's examples with the pattern text, C7 the colours and the forms of core elements, TC-1 the tests |
 | 0.17.2 | 2026-11-28 | as built (#106): the pack's own icons (glyphs, C8), the text fallback (C9), the figure's picture filters and the imagery token (C10), placeholders and avatar initials (C11); C1 icons keys, C4 the colours checked and dithered elements, C5 the nearest controls measured; TC-1 and TC-2 name the tests; as built (#106): C3 and C4 give SRC-18's colours at the standard EGA levels (#FFFF55, #5555FF, #FFFFFF, #FF5555, #55FFFF, #55FF55), the period palette of R-PACK-031; TC-1 step 3 the same values |
-| 0.16.0 | 2026-11-28 | New R-PACK-032: NLS faithful to the 1968 demonstration |
 | 0.15.3 | 2026-11-28 | as built (#103): C13 the mimic parts Ruler, TabStop, Palette and ToolButton; C14 the screen bezel drawn outside the 640 x 400 screen; TC-1 steps 6 and 7 name the tests |
 | 0.15.1 | 2026-11-28 | as built (#66): C2 the other devices and the window device; C3 names the palette and window-part tokens, Topaz and its aliases, the dark tokens repeat the palette; C4 ScreenTitleBar with the memory as a Text child, unpositioned disks down the right edge; C5 inactive title bars blue, scroll gadgets on workbench and drawer windows only, Shell and Clock variants; C6 MenuStrip and Menu, ghosted and check-mark items, the neutral Amiga-key glyph (ADR-16.D1); C7 the requester window and the Guru defaults; C8 adds Menu and the modifiers; C9 names the example amiga-workbench-screen; C10 says how amiga-screen is generated; TC-1 names AmigaPackTests and the browser test |
 | 0.15.0 | 2026-11-28 | SRC-22: C12: a second Finder window, and word processor, card stack and paint program mimics |
@@ -897,7 +918,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
-| 0.16.0 | 2026-11-28 | New R-PACK-032: NLS faithful to the 1968 demonstration |
+| 0.17.2 | 2026-11-28 | as built (#106): the pack's own icons (glyphs, C8), the text fallback (C9), the figure's picture filters and the imagery token (C10), placeholders and avatar initials (C11); C1 icons keys, C4 the colours checked and dithered elements, C5 the nearest controls measured; TC-1 and TC-2 name the tests; as built (#106): C3 and C4 give SRC-18's colours at the standard EGA levels (#FFFF55, #5555FF, #FFFFFF, #FF5555, #55FFFF, #55FF55), the period palette of R-PACK-031; TC-1 step 3 the same values |
 | 0.15.3 | 2026-11-28 | as built (#103): C13 the mimic parts Ruler, TabStop, Palette and ToolButton; C14 the screen bezel drawn outside the 640 x 400 screen; TC-1 steps 6 and 7 name the tests |
 | 0.15.1 | 2026-11-28 | as built (#66): C2 the other devices and the window device; C3 names the palette and window-part tokens, Topaz and its aliases, the dark tokens repeat the palette; C4 ScreenTitleBar with the memory as a Text child, unpositioned disks down the right edge; C5 inactive title bars blue, scroll gadgets on workbench and drawer windows only, Shell and Clock variants; C6 MenuStrip and Menu, ghosted and check-mark items, the neutral Amiga-key glyph (ADR-16.D1); C7 the requester window and the Guru defaults; C8 adds Menu and the modifiers; C9 names the example amiga-workbench-screen; C10 says how amiga-screen is generated; TC-1 names AmigaPackTests and the browser test |
 | 0.15.0 | 2026-11-28 | SRC-22: C12: a second Finder window, and word processor, card stack and paint program mimics |

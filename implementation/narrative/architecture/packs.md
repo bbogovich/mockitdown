@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.85
+impl_version: 0.3.87
 status: draft
 updated: 2026-11-28
 page_id: IMPL.PACKS
@@ -183,6 +183,41 @@ a check box before its label (the knob hidden), a toast as a message box centred
 field's magnifier is left out by the renderer (the text fallback beside a label, C9), and the base
 stylesheet hides an empty icon slot in a period figure. Tests: IT-77.
 
+## The 1968 oN-Line System — `shared/packs/nls/` (R-PACK-032)
+
+`nls` declares a period with no glyphs (R-PACK-032.C2):
+
+```json
+"period": {"palette": {"light": ["#1d201e", "#d3d7cf", "#eef1ea"], "dark": ["#060706", "#f1f4ee", "#ffffff"]},
+           "icons": {}, "iconFallback": "text", "imagery": "placeholder"}
+```
+
+— the field, the character colour and its intensified level per appearance. Every colour token is one of
+those or a lower brightness level: the character colour (or the field, or black for the glass) at less
+than full opacity (`crt-mid`, `crt-lo`, `crt-faint`, `fg-2`, `fg-3`, `border`, `divider`, the lower
+chart and code colours); `surface-2` is `transparent`, so the base heat map's `color-mix(… surface-2)`
+cells come out as the character colour at their share of opacity. The bezel is an outline in the field
+colour with translucent black rings beyond it.
+
+The section "only what the 1968 display could draw" of `pack.css` turns the core elements the system had
+no form for into text or lines (C7): the text fallback of every icon in brackets and upper case
+(`.mkd-icon--text::before/::after`; inside a button label and a rating unbracketed, a rating's stars as
+asterisks), a picture as a dashed frame with `picture:` and its label, an avatar as initials in a square,
+`.mkd-color` and swatches as outlined boxes (`!important` over the inline `background`), chart slices and
+areas as outlines over a fill at a low level, axes and map road groups with `fill: none`, Gantt bars
+framed, a `Toggle` as a square box marked `x`, a segmented control as words after square marks, a slider
+as a line with an upright tick, a progress bar as an outlined box, a terminal without its window bar's
+buttons, a video as an outlined frame, a toast centred and framed.
+
+Examples: ten patterns of `shared/patterns/` naming only `nls` — `nls-desktop` (also the conformance case
+`nls-screen`) and `nls-running` (three display areas: the file with both bugs, a second view, the
+partner's television picture), then the eight screens of the example site's NLS page
+(`nls-shopping-list` … `nls-video-session`, C4); `desktop` or `wide`, chrome `none`. The keyset and mouse
+drawing of `nls-mid-command` uses `Rectangle().class("nls-key")` inside `.class("nls-device")` boxes,
+so the page's former custom components (`mockups/nls/console.mockitdown`) are gone. Every shared pattern
+omits `nls` (C3), and `python/examples/site/docs/retro/nls.md` holds each pattern file's text unchanged
+(C6). Tests: IT-75, IT-77.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -287,3 +322,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.83 | 2026-11-28 | `gsos`: the bezel outline on every chrome-`none` device (#105) |
 | 0.3.84 | 2026-11-28 | Period rules: `glyphs` and `period` in `pack.json`, `win1` the first period pack in the EGA palette with its own icons and controls; win1 tokens at the standard EGA levels (R-PACK-031, R-PACK-020, #106) |
 | 0.3.85 | 2026-11-28 | Trademark notices: `trademarks` in `pack.json`, sixteen packs (R-PACK-008.C11, C13, #107) |
+| 0.3.87 | 2026-11-28 | The 1968 oN-Line System: `nls` period, levels of one colour, line-drawn core elements, its ten examples (R-PACK-032, #108) |
