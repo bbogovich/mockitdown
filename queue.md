@@ -949,8 +949,8 @@ entries:
   - seq: 106
     issue: 86
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -958,8 +958,8 @@ entries:
   - seq: 107
     issue: 87
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -967,8 +967,8 @@ entries:
   - seq: 108
     issue: 89
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -976,8 +976,8 @@ entries:
   - seq: 109
     issue: 91
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -985,8 +985,8 @@ entries:
   - seq: 110
     issue: 92
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -994,8 +994,8 @@ entries:
   - seq: 111
     issue: 93
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -1003,8 +1003,8 @@ entries:
   - seq: 112
     issue: 94
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -1012,8 +1012,8 @@ entries:
   - seq: 113
     issue: 95
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -1021,8 +1021,8 @@ entries:
   - seq: 114
     issue: 96
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -1030,8 +1030,8 @@ entries:
   - seq: 115
     issue: 97
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -1039,8 +1039,8 @@ entries:
   - seq: 116
     issue: 98
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -1048,8 +1048,8 @@ entries:
   - seq: 117
     issue: 99
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -1057,8 +1057,8 @@ entries:
   - seq: 118
     issue: 100
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -1066,8 +1066,8 @@ entries:
   - seq: 119
     issue: 101
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:45:02Z
     queued-by: agent:code-auditor
     started:
@@ -1075,8 +1075,8 @@ entries:
   - seq: 120
     issue: 85
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:48:19Z
     queued-by: agent:claude
     started:
@@ -1084,8 +1084,8 @@ entries:
   - seq: 121
     issue: 88
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:48:19Z
     queued-by: agent:claude
     started:
@@ -1093,8 +1093,8 @@ entries:
   - seq: 122
     issue: 90
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T16:48:19Z
     queued-by: agent:claude
     started:
