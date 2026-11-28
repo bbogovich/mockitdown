@@ -1,6 +1,6 @@
 ---
 title: The active mockup and the mockup commands
-impl_version: 0.3.68
+impl_version: 0.3.73
 status: draft
 updated: 2026-11-28
 page_id: IMPL.MOCKUPS
@@ -31,7 +31,8 @@ flowchart LR
 
 | File | What it holds |
 |---|---|
-| `typescript/src/design/session.ts` | `duplicateMockup(name?)`, `deleteMockup(name?)`, `newMockup` through the shared `addMockup` and `box`; the commands `newMockup`, `duplicateMockup`, `deleteMockup` in `COMMANDS`, `commands` and `run` (`CommandArgs.mockup`) |
+| `typescript/src/design/mockup-ops.ts` (#94) | `duplicateMockup`, `deleteMockup`, `newMockup` through the shared `addMockup` and `frameBox` |
+| `typescript/src/design/session.ts` | `duplicateMockup(name?)`, `deleteMockup(name?)`, delegating to `mockup-ops.ts`; the commands `newMockup`, `duplicateMockup`, `deleteMockup` in `COMMANDS`, `commands` and `run` (`CommandArgs.mockup`) |
 | `typescript/src/design/frames.ts` | `duplicateMockupName(names, name)` |
 | `typescript/src/elements/outline.ts` | the Mockups rows' `data-mockup` and `tabindex`, `#activateRow` (click, Enter, Space) |
 | `typescript/src/elements/canvas.ts` | `#onFrameClick` (from #41): a click on an inactive frame activates it |
@@ -100,3 +101,4 @@ designer on `pages/designer.html`). See [Testing](../testing.md).
 |---|---|---|
 | 0.3.59 | 2026-11-28 | Page written: activation from frames and the Mockups list, `duplicateMockup`, `deleteMockup`, the mockup commands in `session.commands`, IT-71 (#43) |
 | 0.3.68 | 2026-11-28 | Copies named `<name>-copy`, then `<name>-copy-<n>`, through `copyName` (R-TOOL-013.C5; #88) |
+| 0.3.73 | 2026-11-28 | `session.ts` split, part 4 of 4: `duplicateMockup`, `deleteMockup` and `addMockup` in `design/mockup-ops.ts`; behaviour unchanged (#94) |
