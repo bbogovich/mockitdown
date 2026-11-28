@@ -26,6 +26,7 @@
 
 import type { TextEdit } from "../core/syntax/tree.js";
 import type { DesignNotification, DesignSession } from "./session.js";
+import { singleDiff } from "./text-diff.js";
 
 /** How long after the last keystroke a code view's text is applied, in milliseconds (R-TOOL-009.C1). */
 export const CODE_SYNC_MS = 300;
@@ -237,21 +238,6 @@ export function applyTo(text: string, edits: readonly TextEdit[]): string | null
     pos = e.end;
   }
   return out + text.slice(pos);
-}
-
-/** The single edit between the common prefix and suffix of two texts (C1), null when they are equal. */
-function singleDiff(a: string, b: string): TextEdit | null {
-  if (a === b) return null;
-  let start = 0;
-  const max = Math.min(a.length, b.length);
-  while (start < max && a.charCodeAt(start) === b.charCodeAt(start)) start++;
-  let endA = a.length;
-  let endB = b.length;
-  while (endA > start && endB > start && a.charCodeAt(endA - 1) === b.charCodeAt(endB - 1)) {
-    endA--;
-    endB--;
-  }
-  return { start, end: endA, text: b.slice(start, endB) };
 }
 
 /** Edits of the base text moved onto the typed text, or null when one overlaps the typed edit. */
