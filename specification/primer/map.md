@@ -151,7 +151,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.12.10 r6 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.15.0 r7 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -164,7 +164,7 @@ R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and 
 R-PACK-018 | requirements | active | 0.12.12 r5 | PACK.4 | Stylesheet partials
 R-PACK-019 | requirements | active | 0.12.12 r5 | PACK.5 | Amiga Workbench pack
 R-PACK-020 | requirements | active | 0.14.6 r6 | PACK.5 | Windows 1.0 in its default colours
-R-PACK-021 | requirements | active | 0.14.7 r6 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
+R-PACK-021 | requirements | active | 0.15.0 r7 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
 R-PACK-022 | requirements | active | 0.12.12 r5 | PACK.5 | Atari ST GEM pack
 R-PACK-023 | requirements | active | 0.12.12 r5 | PACK.5 | GEOS pack
 R-PACK-024 | requirements | active | 0.12.12 r5 | PACK.5 | RISC OS pack
@@ -186,7 +186,7 @@ R-REND-009 | requirements | active | 0.10.7 r1 | REND.1 | Presentations and navi
 R-REND-010 | requirements | active | 0.2.0 r0 | REND.1 | Elements table and source disclosure
 R-REND-011 | requirements | active | 0.12.10 r1 | REND.2 | Non-standard component roles
 R-REND-012 | requirements | active | 0.8.3 r2 | REND.2 | Charts
-R-REND-013 | requirements | active | 0.10.7 r2 | REND.1 | Rows without overlap
+R-REND-013 | requirements | active | 0.15.0 r3 | REND.1 | Rows without overlap
 R-REND-014 | requirements | active | 0.10.7 r2 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.12.11 r3 | REPO.1 | Repository layout
 R-REPO-002 | requirements | active | 0.13.7 r9 | REPO.1 | Shared assets are the single source
@@ -209,7 +209,7 @@ R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas
 R-WEB-001 | requirements | active | 0.13.8 r9 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.12.12 r9 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.12.12 r7 | WEB.2 | Development server
-R-WEB-004 | requirements | active | 0.12.12 r15 | WEB.2 | Pack gallery test page
+R-WEB-004 | requirements | active | 0.15.0 r16 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.12.12 r6 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.12.15 r3 | WEB.1 | TypeScript release builds on GitHub

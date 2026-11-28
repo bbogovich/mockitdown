@@ -2,13 +2,13 @@
 id: R-WEB-004
 title: Pack gallery test page
 status: active
-version: 0.12.12
-rev: 15
+version: 0.15.0
+rev: 16
 page: WEB.2
 slot: reqs
 order: 2
-hash: a48e0f5cefa8
-source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18]
+hash: 8d1310437e74
+source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18, SRC-22]
 realizes: [F-18]
 requires: [R-WEB-002, R-WEB-003, R-REPO-003]
 refs: [R-DEV-008, R-PACK-010, R-PACK-012, R-WEB-002, R-WEB-003, R-WEB-006]
@@ -47,3 +47,4 @@ C29: `/gallery/index.html` MUST redirect to `pages/index.html`, the gallery home
 C30: Every request a published test page makes MUST be for a file under `/gallery/`.
 C31: The Pages workflow MUST serve the assembled site with a static file server before uploading it, open `/gallery/` in Chromium, and fail when the gallery does not reach `packGallery.state` `ready`, when `renderAll()` for `base` or `swiftui` reports an error diagnostic or a mockup without rendered content, or when a request fails.
 C32: A `#pack=<id>` naming a pack listed under `hidden` in `shared/reference/index.json` (R-PACK-010.C2) MUST select that pack and show its facts and both tabs as for any pack, while the side panel lists no hidden pack and marks none of its entries as selected; `window.packGallery.select(id)` and `renderAll()` MUST accept a hidden pack.
+C33: The Examples tab MUST show the examples whose index entry names the selected pack (C14) before the shared examples, each group in the order of `shared/patterns/index.json` (C20), so that a pack's own system examples come first.

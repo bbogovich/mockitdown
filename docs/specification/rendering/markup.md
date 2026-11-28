@@ -1,8 +1,8 @@
 ---
 title: "Rendering: markup"
-spec_version: 0.12.10
+spec_version: 0.15.0
 status: draft
-updated: 2026-11-27
+updated: 2026-11-28
 page_id: REND.1
 ---
 
@@ -348,6 +348,21 @@ Browser test over every pack's element samples and variants (gallery `renderAll`
 
 Render `MessageBubble` with a long text in every pack: the text's box is inside the bubble's box and the bubble is at most 75% of the container's width.
 
+**R-REND-013.TC-3 — Row text keeps its words, crowded rows wrap**
+
+Automated, new tests written by the fixing issue, expected values by hand:
+
+1. Browser test (`typescript/tests/browser/rows.spec.mjs` or the existing row-overlap spec): render the
+   shared `calendar` pattern at its index entry's device in `gsos`, `win1`, `win2`, `win95`, `macos9`,
+   `nextstep`, `win31`, `mac-classic`, `lisa` and `base`. The title text "November 24 – 28, 2026" is at
+   least as wide as its widest word ("November") and no line of it holds a single character; every child
+   of the toolbar row lies inside the frame's content box horizontally; in `base` (the row fits) all the
+   row's children share one line and the `Spacer` is wider than 0 (C6, C7).
+2. The same test with a 320-point phone frame and an `HStack` of `Button("Today")`, `Text("Quarterly
+   planning review")` and `Button("Done")`: the text's width is at least that of "Quarterly" and no child
+   leaves the frame (C6, C7).
+3. R-REND-013.TC-1 (no overlapping boxes among a row's children) still passes in every pack (C7).
+
 **Realizes.** F-8
 
 | | Statement |
@@ -358,6 +373,8 @@ Render `MessageBubble` with a long text in every pack: the text's box is inside 
 | C4 | A message bubble MUST wrap its text inside the bubble, the bubble no wider than 75% of its container and no wider than its text needs. |
 | V1 | In every shipped pack, the browser test finds no two intersecting boxes among a row's children for each element sample and variant (at the natural `fit` width and inside a 320-point phone frame), and `MessageBubble` with a 40-word text keeps every line inside the bubble. |
 | C5 | A pack MAY overlap adjacent children of a row on purpose with a negative leading margin (the joined segments of a control group, stacked avatars); such an overlap is not one that C1–C3 forbid. |
+| C6 | Text in a row MUST NOT be laid out narrower than its longest word: it wraps only between words, and breaks inside a word only when that word alone is wider than the row's frame. |
+| C7 | When a row's children cannot all fit at their minimum widths (C1, C6), the row MUST wrap the children that do not fit onto further lines, in order, inside its container, instead of shrinking text below its longest word or painting a child outside the frame; a row whose children fit MUST lay out on one line as before (a `Spacer` still takes the free room). |
 
 ---
 
@@ -426,6 +443,7 @@ shortened):
 
 | Version | Date | Change |
 |---|---|---|
+| 0.15.0 | 2026-11-28 | SRC-22: C6, C7 and TC-3: row text keeps its longest word, a crowded row wraps (gsos calendar title stacked one character per line) |
 | 0.12.10 | 2026-11-27 | as built: C1 names the roles with another root (icon, table, tab, tablerow, toolbaritem) and tablecolumn; TC-1 verifies C1-C5 against the role catalogue (#59); as built: C1 copies side, withHandle, direction, labelPlacement, rowsPerPage and not appearance; TC-1 verifies C1-C5 (#59); test cases backfilled (#59) |
 | 0.12.9 | 2026-11-27 | C1 names the chrome kinds of R-DEV-005, not R-DEV-004 (length rewriting); TC-1 verifies C1-C2 (#58) |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
@@ -433,6 +451,7 @@ shortened):
 | 0.8.3 | 2026-11-25 | as built (#9): a Circle's stroke and shadow follow the circle (C5); shapes in .background(_, in:) and .clipShape() follow C2 (C6) |
 | 0.8.1 | 2026-11-25 | as built (#8): a deliberate overlap by negative leading margin (joined group segments, stacked avatars) is not a forbidden overlap (C5) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.12.10 | 2026-11-27 | as built: C1 names the roles with another root (icon, table, tab, tablerow, toolbaritem) and tablecolumn; TC-1 verifies C1-C5 against the role catalogue (#59); as built: C1 copies side, withHandle, direction, labelPlacement, rowsPerPage and not appearance; TC-1 verifies C1-C5 (#59); test cases backfilled (#59) |
 | 0.12.9 | 2026-11-27 | C1 names the chrome kinds of R-DEV-005, not R-DEV-004 (length rewriting); TC-1 verifies C1-C2 (#58) |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |

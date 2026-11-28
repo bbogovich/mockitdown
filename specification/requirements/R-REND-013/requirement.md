@@ -2,15 +2,15 @@
 id: R-REND-013
 title: Rows without overlap
 status: active
-version: 0.10.7
-rev: 2
+version: 0.15.0
+rev: 3
 page: REND.1
 slot: reqs
 order: 999
-source: [SRC-9]
+source: [SRC-9, SRC-22]
 realizes: [F-8]
 constrained_by: [A-REND-1]
-hash: d9da48236a57
+hash: b3d8916b04a1
 ---
 
 C1: In an `HStack`, toolbar, control group or form row, a child that is not text MUST NOT be laid out narrower than its min-content width.
@@ -19,3 +19,5 @@ C3: A labelled control (toggle, picker, stepper, slider, date picker, gauge with
 C4: A message bubble MUST wrap its text inside the bubble, the bubble no wider than 75% of its container and no wider than its text needs.
 V1: In every shipped pack, the browser test finds no two intersecting boxes among a row's children for each element sample and variant (at the natural `fit` width and inside a 320-point phone frame), and `MessageBubble` with a 40-word text keeps every line inside the bubble.
 C5: A pack MAY overlap adjacent children of a row on purpose with a negative leading margin (the joined segments of a control group, stacked avatars); such an overlap is not one that C1–C3 forbid.
+C6: Text in a row MUST NOT be laid out narrower than its longest word: it wraps only between words, and breaks inside a word only when that word alone is wider than the row's frame.
+C7: When a row's children cannot all fit at their minimum widths (C1, C6), the row MUST wrap the children that do not fit onto further lines, in order, inside its container, instead of shrinking text below its longest word or painting a child outside the frame; a row whose children fit MUST lay out on one line as before (a `Spacer` still takes the free room).

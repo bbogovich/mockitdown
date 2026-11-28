@@ -2,14 +2,14 @@
 id: F-3
 title: Framework design packs
 status: active
-version: 0.12.0
-rev: 5
+version: 0.15.0
+rev: 6
 page: FEAT.1
 slot: features
 order: 3
 family: authoring
-source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18]
-hash: a349ea89c388
+source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22]
+hash: bda1bc32ea31
 requires: [F-2]
 refs: [R-PACK-009, R-PACK-018]
 ---
@@ -36,8 +36,10 @@ C11: The Windows 1.0 pack shows Windows 1.0's default colour scheme — yellow m
 C12: The Apple IIgs GS/OS pack covers the system beyond the Finder window: the boot screen, the Launcher, the desktop with its drive icons and Trash, coloured icons, the desk accessories, the Control Panel, the Teach text editor and the shut-down screen.
 C13: Further retro packs are shipped for systems with a distinct look of their own: Atari ST GEM, GEOS on the Commodore 64, Acorn RISC OS and BeOS.
 C14: Classic handheld packs are shipped in the Mobile group for Apple Newton, Palm OS, Windows CE (Pocket PC) and BlackBerry.
+C16: The gallery shows each retro and handheld pack's system as a whole, not only its controls: a full desktop (or, on a handheld, the home screen) with the system's own file manager or launcher, menu bar, disk or volume icons and Trash where the system has them, plus mimics of two or three applications that were well known on that system, drawn with neutral glyphs in place of trademarked logos. The Windows 1.0 example of C11 is accepted as built.
 AC5: Every pack the example site's Reference section and the gallery list belongs to one of C2, C8, C10, C13 or C14, and no shipped pack is missing from the lists except the easter eggs of C9.
 AC6: Naming an easter-egg pack in a fence (`pack="lcars"`) renders it, while `mockitdown packs` and the Reference section do not list it.
 AC7: A Windows 1.0 mockup of two tiled windows over the desktop and icon area shows the colours of SRC-18#image1.
 AC8: The Amiga, GEM, GEOS, RISC OS and BeOS packs appear in the Retro group in chronological order, and the Newton, Palm OS, Windows CE and BlackBerry packs in the Mobile group.
 AC10: A mockup in the Apple IIgs GS/OS pack renders each of the screens named in C12 — the boot screen, the Launcher, the desktop with drive icons and Trash, a desk accessory, the Control Panel, the Teach editor and the shut-down screen — without a diagnostic, with coloured icons.
+AC12: In the gallery's Examples tab, the `gsos` pack and each pack of C10, C13 and C14 show, before the shared examples, a full-desktop example and at least two application mimics, each rendering without a diagnostic.

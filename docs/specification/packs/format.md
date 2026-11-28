@@ -1,8 +1,8 @@
 ---
 title: "Pack format"
-spec_version: 0.12.13
+spec_version: 0.15.0
 status: draft
-updated: 2026-11-27
+updated: 2026-11-28
 page_id: PACK.1
 ---
 
@@ -251,6 +251,19 @@ each pack issue of C8 (its pack is then listed and placed).
 6. `python/tests/test_site_nav.py` `TestSiteNav.test_group_order`: the Reference nav and `shared/reference/index.json`
    list the Retro and Mobile groups in the order of C9, leaving out packs not yet built (C9).
 
+**R-PACK-008.TC-2 — Retro and handheld system examples**
+
+Automated, grown by each pack issue of C8 and by the `gsos` examples issue:
+
+1. `python/tests/test_retro_packs.py` (`SystemExamplesTests`): for `gsos` and every built pack of C8,
+   `shared/patterns/index.json` has at least three entries whose `packs` name the pack — one whose id ends
+   in `-desktop` and at least two application mimics — each file exists, imports no module other than the
+   pack's, and renders without an error diagnostic (C10).
+2. The gallery's every-pack test (R-WEB-004.TC-1) renders them for the pack (C10).
+
+Manual: the pack's issue compares the examples side by side with the reference screenshots its own
+requirement's TC-M1 names (C10).
+
 **Realizes.** F-3 · **Decisions.** ADR-13
 
 | | Statement |
@@ -264,6 +277,7 @@ each pack issue of C8 (its pack is then listed and placed).
 | C6 | The pack's `framework` and `version` keys MUST name the imitated framework and the version whose design it follows. |
 | C8 | mockitdown MUST also ship the retro packs `gem` (R-PACK-022), `geos` (R-PACK-023), `amiga` (R-PACK-019), `riscos` (R-PACK-024) and `beos` (R-PACK-025) and the handheld packs `newton` (R-PACK-026), `palm` (R-PACK-027), `wince` (R-PACK-028) and `blackberry` (R-PACK-029), each as its own requirement says. |
 | C9 | The Retro group MUST list its packs in this order: `nls`, `xerox-star`, `lisa`, `mac-classic`, `gem`, `win1`, `geos`, `win2`, `amiga`, `gsos`, `nextstep`, `riscos`, `win31`, `win95`, `beos`, `macos9`, `cde`, `aqua`, `winxp`, `vista` (by the year each system first appeared); the Mobile group MUST list `swiftui`, `android`, `newton`, `palm`, `wince`, `blackberry`. |
+| C10 | The gallery MUST show, for `gsos` and for each pack of C8, at least one full-desktop example — the system's desktop (a handheld's home screen or launcher) with its file manager or launcher window, its menu bar, and its disk or volume icons and Trash where the system has them — and at least two examples mimicking applications that were well known on that system, each a pattern of `shared/patterns/` whose index entry names the pack (R-WEB-004.C14), with neutral glyphs in place of trademarked logos (ADR-16) and the application named descriptively in the entry's title. The pack's own requirement names its examples; `win1` keeps its single example (R-PACK-020.C9), which the developer accepted (SRC-22). |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -760,6 +774,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.15.0 | 2026-11-28 | SRC-22: C10 and TC-2: a full-desktop example and two application mimics for gsos and each pack of C8 |
 | 0.12.13 | 2026-11-27 | as built (#61): C4 a hidden pack's reference file has group null; C5 the conformance corpus holds hidden packs' own-element cases; TC-1 names the egg-page test and gains step 4 |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-PACK-012: unaffected (#81) |
@@ -786,6 +801,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.12.13 | 2026-11-27 | as built (#61): C4 a hidden pack's reference file has group null; C5 the conformance corpus holds hidden packs' own-element cases; TC-1 names the egg-page test and gains step 4 |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-PACK-012: unaffected (#81) |
 | 0.12.10 | 2026-11-27 | test cases backfilled (#59); as built: V1 base lists 134 elements, the 90 core ones and the 44 other requirements add; TC-1 verifies C1-C3 (#59); as built: C1 reads hidden (R-PACK-010) and attrs (R-PACK-011); TC-1 verifies C1-C10 (#59); as built: C3 merges attrs too; TC-1 verifies C1-C7 (#59) |

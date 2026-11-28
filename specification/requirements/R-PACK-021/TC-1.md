@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The gsos pack, automated
-verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11]
+verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12]
 ---
 
 New tests, written by the issue that builds the pack:
@@ -18,3 +18,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C11).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["gsos"]`
    and renders in the Examples tab without a diagnostic (C10).
+6. `shared/patterns/index.json` lists `gsos-word-processor`, `gsos-card-stack` and `gsos-paint` with
+   `packs: ["gsos"]`, device `screen` and chrome `none`, each rendering without a diagnostic in the Examples
+   tab; the browser test finds two Finder windows in `gsos-finder-desktop`, the front one with a list
+   header of three columns; R-PACK-008.TC-2 passes for `gsos` (C12).

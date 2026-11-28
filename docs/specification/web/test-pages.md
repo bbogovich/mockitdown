@@ -179,7 +179,7 @@ Automated by `typescript/tests/browser/gallery-packs.spec.mjs`: opening `packs.h
 
 **R-WEB-004.TC-6 — Elements and Examples tabs**
 
-`gallery-examples.spec.mjs`: default tab Elements; `#pack=carbon&tab=examples` opens Examples with the first example in the viewport and no element card visible; switching pack keeps the tab; the index links scroll to each example; `packGallery.tab()` resolves.
+`gallery-examples.spec.mjs`: default tab Elements; `#pack=carbon&tab=examples` opens Examples with the first example in the viewport and no element card visible; switching pack keeps the tab; the index links scroll to each example; `packGallery.tab()` resolves. With `#pack=gsos&tab=examples` the examples whose entry names `gsos` come first, in index order, then the shared examples, and the in-tab index lists them in the same order; with `#pack=carbon` the order is the index's (C33).
 
 **R-WEB-004.TC-7 — Complex layout examples render everywhere**
 
@@ -268,6 +268,7 @@ TC-M: open `npm run serve` → Pack gallery, step through the groups, compare a 
 | C30 | Every request a published test page makes MUST be for a file under `/gallery/`. |
 | C31 | The Pages workflow MUST serve the assembled site with a static file server before uploading it, open `/gallery/` in Chromium, and fail when the gallery does not reach `packGallery.state` `ready`, when `renderAll()` for `base` or `swiftui` reports an error diagnostic or a mockup without rendered content, or when a request fails. |
 | C32 | A `#pack=<id>` naming a pack listed under `hidden` in `shared/reference/index.json` (R-PACK-010.C2) MUST select that pack and show its facts and both tabs as for any pack, while the side panel lists no hidden pack and marks none of its entries as selected; `window.packGallery.select(id)` and `renderAll()` MUST accept a hidden pack. |
+| C33 | The Examples tab MUST show the examples whose index entry names the selected pack (C14) before the shared examples, each group in the order of `shared/patterns/index.json` (C20), so that a pack's own system examples come first. |
 
 ---
 
