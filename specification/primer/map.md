@@ -216,4 +216,4 @@ R-WEB-004 | requirements | active | 0.17.3 r19 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.12.12 r6 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.12.15 r3 | WEB.1 | TypeScript release builds on GitHub
-R-WEB-008 | requirements | active | 0.17.0 r0 | WEB.2 | Designer demo and help pages
+R-WEB-008 | requirements | active | 0.17.4 r1 | WEB.2 | Designer demo and help pages

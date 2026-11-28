@@ -1,6 +1,6 @@
 ---
 title: The designer element
-impl_version: 0.3.77
+impl_version: 0.3.86
 status: draft
 updated: 2026-11-28
 page_id: IMPL.DESIGNER
@@ -19,11 +19,11 @@ dispatch, and components joining a designer's session) and adds the session's `d
 
 | File (`typescript/`) | What |
 |---|---|
-| `src/elements/designer.ts` | `DesignerElement`, `DESIGNER_TAG`, `DESIGNER_ATTRIBUTES` (`mode`, `docked`, `import-base`, `asset-base`), `DESIGNER_MODES`, `DESIGNER_SLOTS`, `PREVIEW_APPEARANCES`, `designerMode(value)`, `DesignOpenError`, and, re-exported from `designer-layout.ts`, `DEFAULT_LAYOUT`, `PANEL_MIN` (120), `PANEL_MAX` (640) and the `DesignerLayout` types; the session, `open`, `run`, the slots, the modes and the event dispatch |
+| `src/elements/designer.ts` | `DesignerElement`, `DESIGNER_TAG`, `DESIGNER_ATTRIBUTES` (`mode`, `docked`, `import-base`, `asset-base`, `help-href`), `DESIGNER_MODES`, `DESIGNER_SLOTS`, `PREVIEW_APPEARANCES`, `designerMode(value)`, `DesignOpenError`, and, re-exported from `designer-layout.ts`, `DEFAULT_LAYOUT`, `PANEL_MIN` (120), `PANEL_MAX` (640) and the `DesignerLayout` types; the session, `open`, `run`, the slots, the modes and the event dispatch |
 | `src/elements/designer-css.ts` (#98) | `DESIGNER_CSS`, the designer's shadow-root style sheet, specific to the designer, and `designerHtml(modes, appearances)`, its shadow-root markup |
 | `src/elements/designer-layout.ts` (#98) | `DesignerLayout`, `DesignerLayoutUpdate`, `DEFAULT_LAYOUT`, `PANEL_MIN`, `PANEL_MAX`, `clampPanel`, `copyLayout`, `updateLayout(layout, value)`, `makeResizable(edge, host)` through `ResizeHost` (`layout`, `update`, `draw`), `drawLayout(parts, root, layout, preview)` |
 | `src/elements/designer-keys.ts` (#98) | `DesignerKeys`: `onKey(e)` forwarding the keys to the session, the private `#toClipboard`, `#paste` and `#copied`, through `KeysHost` (`session`, `previewing`, `diagnosticsOpen`, `problems`, `closeDiagnostics`, `history`) |
-| `src/elements/designer-toolbar.ts` (#98) | the toolbar and the status bar drawn as functions of the parts and the session, changing nothing: `zoomLabel`, `drawStatus` (with the private `breadcrumb`), `drawHistory`, `drawZoom`, `drawPreviewList`, `markPreview`, `drawAppearance` |
+| `src/elements/designer-toolbar.ts` (#98) | the toolbar and the status bar drawn as functions of the parts and the session, changing nothing: `zoomLabel`, `drawStatus` (with the private `breadcrumb`), `drawHistory`, `drawZoom`, `drawPreviewList`, `markPreview`, `drawAppearance`, `drawHelp` (#129) |
 | `src/design/session.ts` | `DesignSession.delete()`; `apply` and `delete` share `applyOp(op, select?)` |
 | `src/core/syntax/edit.ts` | `bodySiblings(tree, node)`: the statements of the body a node stands in (used by `delete`) |
 | `src/elements/define.ts` | `ELEMENT_TAGS` and `defineElements()` now include `mockitdown-designer`, defined before the editor and the outline |
@@ -95,6 +95,12 @@ flowchart TD
   the session by a `CodeSync`, editable (R-TOOL-009, #39); with `docked` the same code view sits below the
   view in Design mode (part `dock` toggles it), and the inspector's `mockitdown-edit-in-code` switches
   to Code mode and reveals the span. See [Two-way editing](two-way-editing.md).
+- **Help link** (C18, #129): `helpHref` reads the `help-href` attribute (`""` without one) and its
+  setter writes it. `#drawHelp` (`drawHelp`, `designer-toolbar.ts`) runs from the constructor and on
+  each change of the attribute: with a non-empty address it appends an `a.mkd-designer__help`
+  (`part="help"`, text Help) as the last child of the toolbar slot's default content, made once and
+  given the new `href`; with an empty one it removes it. A slotted toolbar replaces it with the rest of
+  the toolbar. The demo page sets it to `designer-help.html` (see [The designer demo](designer-demo.md)).
 - **Toolbar and status** (C10, C12): `#drawState` (`drawStatus`, `designer-toolbar.ts`) after `active`, `select`, `change`, `diagnostics` and
   `rename`: the active mockup's name, `mockupPack`, its `device` option else `registry.get(pack).device`,
   `N diagnostics` from `session.diagnostics`, and one crumb button per view node from the top level to
@@ -128,3 +134,4 @@ flowchart TD
 | 0.3.60 | 2026-11-28 | `toJSON()` writes the canvas's zoom and position and the active mockup to the document's `view` through `session.saveView` when they differ from those it opened with (R-TOOL-014.C4-C6); see [Sections and the saved view](sections.md) (#44) |
 | 0.3.65 | 2026-11-28 | The components find its session through the shared `findDesignerSession` (`session-link.ts`) (#89) |
 | 0.3.77 | 2026-11-28 | `elements/designer.ts` split: the style sheet and the markup into `designer-css.ts`, the layout and the resizers into `designer-layout.ts`, the keys and the clipboard into `designer-keys.ts`, the toolbar and the status bar into `designer-toolbar.ts`; designer.ts 563 lines (was 911), behaviour unchanged (#98) |
+| 0.3.86 | 2026-11-28 | The Help link: `help-href`, `helpHref`, `drawHelp`, part `help` (R-TOOL-003.C18); see [The designer demo](designer-demo.md) (#129) |

@@ -2,9 +2,9 @@
 requirement: R-TOOL-003
 title: The composite designer and its test page
 status: implemented
-version: 0.13.19
+version: 0.17.0
 date: 2026-11-28
-issue: 41
+issue: 129
 ---
 
 # R-TOOL-003 — The composite designer and its test page
@@ -13,6 +13,7 @@ issue: 41
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.17.0 | 2026-11-28 | implemented | #129 | C18: help-href attribute and helpHref property; a Help link (a, part help) appended as the toolbar's last item while non-empty, removed when empty (drawHelp in designer-toolbar.ts); IT-55 TC-3 | [The designer element](../narrative/architecture/designer.md), [Testing](../narrative/testing.md) |
 | 0.13.19 | 2026-11-28 | implemented | #41 | Design and Preview modes on the canvas (canvas property); Preview sets the canvas's preview attribute, its list reveals frames, the appearance toggle sets the canvas's appearance; the zoom control (part zoom) | [The designer element](../narrative/architecture/designer.md), [The canvas](../narrative/architecture/canvas.md) |
 | 0.13.18 | 2026-11-28 | implemented | #40 | the status bar's diagnostic count is a button opening the diagnostics list (C12) | [The designer element](../narrative/architecture/designer.md), [The diagnostics list](../narrative/architecture/diagnostics-list.md) |
 | 0.13.18 | 2026-11-28 | implemented | #39 | Code mode's code view editable, joined by CodeSync (C15) | [The designer element](../narrative/architecture/designer.md) |

@@ -414,22 +414,29 @@ every part of the tools; its command table is checked against the session's own 
 cannot fall behind the commands. The Pages workflow assembles both pages at `/designer/` exactly as it
 assembles the gallery at `/gallery/`.
 
+The sample, "Trailhead", has two sections: "Phone app" holds a sign-in form ("Sign in") and a list of
+trails built with `ForEach` over a `let` of tuples ("Trails"), both in `swiftui` on a phone; "Web
+console" holds a dashboard whose `StatTile` struct is used three times ("Dashboard", `mui`) and a
+settings page in the default pack ("Team settings", `base`). It opens at 35 % so that both sections are
+in view. Saving waits 300 ms after the last change, so a burst of edits is written once.
+
 **R-WEB-008.TC-1 — The demo page on the development server**
 
-Browser test (`typescript/tests/browser/designer-demo.spec.mjs`, "TC-1") on `pages/designer-demo.html`,
-expected values written by hand:
+Browser tests (`typescript/tests/browser/designer-demo.spec.mjs`, "TC-1 steps 1, 2, 6", "TC-1 step 3",
+"TC-1 step 4" and "TC-1 step 5") on `pages/designer-demo.html`, expected values written by hand:
 
 1. The designer's `rendered` resolves; the document has at least four mockups, two sections and two
    packs, a `struct` used twice, a `ForEach` and a form; the active mockup has no error diagnostic; the
    designer's box ends at the bottom of the viewport at 1280 × 720 and at 800 × 600 (C1, C2).
 2. No request leaves the served folders and no script comes from another origin (C8).
 3. Delete the selected element, wait 600 ms, reload: the element is still gone; the stored text equals
-   `writeDesign(designer.toJSON())` (C3).
+   `writeDesign(designer.toJSON())`; a stored text that is not JSON opens the sample instead (C3).
 4. With `localStorage` throwing on access (an init script), the page opens the sample without an error
    (C3).
-5. Save downloads `design.mkdesign`, whose text equals the stored document; Reset, confirming the
-   dialog, opens the sample and clears the key; Open with the saved file restores the edited document;
-   Open with a file of invalid JSON shows the reason in the `alert` and keeps the document (C4).
+5. Save downloads `design.mkdesign`, whose text equals the stored document; Reset, dismissing the
+   dialog, changes nothing, and confirming it opens the sample and clears the key; Open with the saved
+   file restores the edited document and stores it; Open with a file of invalid JSON shows the file's
+   name and the reason in the `alert` and keeps the document, and a file that opens clears it (C3, C4).
 6. The designer's `help-href` is `designer-help.html` (C5).
 
 **R-WEB-008.TC-2 — The help page and its command table**
@@ -459,7 +466,7 @@ shows the visitor's edit made before (C6, C7, C8).
 |---|---|
 | C1 | The TypeScript project MUST include the designer demo page `pages/designer-demo.html`, which opens a `mockitdown-designer` on the sample design document `pages/designer-demo.mkdesign`, below a top bar using `pages/chrome.css`, the designer filling the rest of the window's height (`100dvh` less the bar) at every window width. |
 | C2 | The sample `pages/designer-demo.mkdesign` MUST hold at least four mockups in at least two sections, in at least two packs, among them a `struct` component used in two places, a `ForEach` over data and a form with text fields and a button, and MUST open with no error diagnostic; it is separate from the test sample `pages/designer-sample.mkdesign` (R-TOOL-003.C14), which stays unchanged. |
-| C3 | The demo MUST save `writeDesign(designer.toJSON())` to `localStorage` under the key `mockitdown.designer-demo` within 500 ms after each `mockitdown-change`, and on load MUST open the stored document when there is one and it opens without throwing, else the sample; every storage access MUST be guarded so that the demo works, without keeping edits, when storage is unavailable. |
+| C3 | The demo MUST save `writeDesign(designer.toJSON())` to `localStorage` under the key `mockitdown.designer-demo` within 500 ms after each `mockitdown-change`, at once after Open opens a file, and when the page is hidden with a save pending; on load it MUST open the stored document when there is one and it opens without throwing, else the sample; every storage access MUST be guarded so that the demo works, without keeping edits, when storage is unavailable. |
 | C4 | The top bar MUST hold the buttons Open, Save and Reset: Open MUST read a file chosen in a file field accepting `.mkdesign` and `.json` and open it, showing the reason in an element with `role="alert"` in the bar and keeping the current document when it does not open; Save MUST download the current document as `design.mkdesign`; Reset MUST, after the visitor confirms, remove the stored document and open the sample. |
 | C5 | The demo MUST set the designer's `help-href` (R-TOOL-003.C18) to `designer-help.html`. |
 | C6 | The TypeScript project MUST include the help page `pages/designer-help.html`, using `pages/chrome.css`, with a link back to the demo and one section, each with an `id`, for: the canvas (panning, zooming, the minimap); mockups and frames (new, duplicate, delete, rename, move); sections (new, delete, rename, move, resize, the current section); selecting (click, range and toggle selection, the outline, the breadcrumb); editing (the inspector's arguments, variant and state, modifiers, identity and the mockup's options; delete; wrap, unwrap, convert and extract); adding elements from the gallery (search, Add, dragging onto the canvas or the outline, the first-text field); the code view; commands and shortcuts; undo and redo; Preview; diagnostics; and saving work (the browser keeps edits, Save, Open, Reset). |

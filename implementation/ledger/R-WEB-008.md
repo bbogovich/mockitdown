@@ -1,0 +1,16 @@
+---
+requirement: R-WEB-008
+title: Designer demo and help pages
+status: partial
+version: 0.17.0
+date: 2026-11-28
+issue: 129
+---
+
+# R-WEB-008 — Designer demo and help pages
+
+<!-- written by `vio-docs ledger record`; never edit -->
+
+| Version | Date | Status | Issue | Change in the code | Pages |
+|---|---|---|---|---|---|
+| 0.17.0 | 2026-11-28 | partial | #129 | C1-C5, C8: pages/designer-demo.html, a full-window mockitdown-designer (height calc(100dvh - var(--bar))) below a chrome.css bar with Open (file field .mkdesign,.json, reason in role=alert), Save (design.mkdesign) and Reset (confirm, sample, key removed); the visitor's work in localStorage mockitdown.designer-demo 300 ms after each change, at once after Open and on pagehide, every access guarded; the sample pages/designer-demo.mkdesign (Trailhead: two sections, four mockups in swiftui, mui and base, StatTile used three times, a ForEach, a form); help-href designer-help.html; IT-79 designer-demo.spec.mjs. Help page (C6, C7) is #130, publishing (C9, C10) #131 | [The designer demo](../narrative/architecture/designer-demo.md), [Testing](../narrative/testing.md) |

@@ -139,6 +139,7 @@ nav:
           - The editor element: implementation/architecture/editor.md
           - The outline element: implementation/architecture/outline.md
           - The designer element: implementation/architecture/designer.md
+          - The designer demo: implementation/architecture/designer-demo.md
           - The gallery element: implementation/architecture/gallery-element.md
           - The inspector element: implementation/architecture/inspector.md
           - The code view element: implementation/architecture/code-view.md
