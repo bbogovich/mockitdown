@@ -34,7 +34,8 @@ flowchart LR
 
 | File | What it holds |
 |---|---|
-| `typescript/src/design/code-sync.ts` | `CodeSync` (`flush`, `dispose`, `mockup`, `pending`), `CODE_SYNC_MS` (300), `CODE_COALESCE` (`code`), `CARET_EVENT`, `READ_ONLY_NOTE`, the `CodeViewLike` and `CodeSpan` types, `applyTo(text, edits)` |
+| `typescript/src/design/code-sync.ts` | `CodeSync` (`flush`, `dispose`, `mockup`, `pending`), `CODE_SYNC_MS` (300), `CODE_COALESCE` (`code`), `CARET_EVENT`, `READ_ONLY_NOTE`, the `CodeViewLike` and `CodeSpan` types, `applyTo(text, edits)`; the typed edit from `singleDiff` |
+| `typescript/src/design/text-diff.ts` | `singleDiff(a, b)`, the one prefix/suffix edit, shared with the session's `diff` |
 | `typescript/src/design/session.ts` | `parses(name)`, `validCode(name)`, `nodeAt(name, offset)`, `selectionSpan()`; `checkDrop` refuses while the code does not parse |
 | `typescript/src/elements/code.ts` | `applyEdits(edits)`, `mark(range)` and `marked`, the `mockitdown-caret` event (`CODE_CARET_EVENT`), the `mark` layer and its `span` part |
 | `typescript/src/elements/designer.ts` | the editable code view (`codeView`), one `CodeSync` per session, `docked` and the Dock code toggle, Edit in code, the status bar's first error (part `status-message`) |
@@ -115,3 +116,4 @@ the active mockup, `editInCode`) and `typescript/tests/browser/sync.spec.mjs` (T
 | Version | Date | Change |
 |---|---|---|
 | 0.3.55 | 2026-11-28 | Page written: `CodeSync`, the session's `parses`, `validCode`, `nodeAt`, `selectionSpan`, the editable Code mode and the dock, Edit in code, IT-67 (#39) |
+| 0.3.70 | 2026-11-28 | `CodeSync`'s prefix/suffix diff moved to `design/text-diff.ts` (`singleDiff`), shared with the session (#91) |
