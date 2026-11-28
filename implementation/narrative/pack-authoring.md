@@ -1,6 +1,6 @@
 ---
 title: Pack authoring guide
-impl_version: 0.3.49
+impl_version: 0.3.83
 status: draft
 updated: 2026-11-28
 page_id: IMPL.PACKAUTH
@@ -78,6 +78,10 @@ Then, in this order:
     `{"type": "number", "min": 0, "max": 10}`); a label it types is no longer warned as not
     understood. `params` stays the list of positional names. A test fails on an unknown type.
 4. **Fonts, sizes, icons** when the framework's type names, device sizes or icon names differ.
+   A frame drawn with chrome `none` must keep every point of its device size (R-DEV-001.C4): draw a
+   bezel or border around it as an `outline` (with `border: 0`), and spread any `box-shadow` by the
+   outline's width, never as a `border`, which `box-sizing: border-box` would take from the screen.
+   `base` already draws a 1-point outline in `--mkd-border`.
 
 ## 3. Style the roles in `pack.css`
 
@@ -145,3 +149,4 @@ element catalogue into the specification's [Pack catalogue](../specification/pac
 | 0.3.24 | 2026-11-27 | The duplicate check and how to resolve it (R-PACK-018.C9) (#55) |
 | 0.3.44 | 2026-11-28 | Element `rules` narrowing the role rules (#28) |
 | 0.3.49 | 2026-11-28 | Element `types` (#33) |
+| 0.3.83 | 2026-11-28 | A bezel around a chrome-`none` frame is an outline, never a border (R-DEV-001.C4, #105) |

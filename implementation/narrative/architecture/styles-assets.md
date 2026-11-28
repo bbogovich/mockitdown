@@ -1,8 +1,8 @@
 ---
 title: Styles and assets
-impl_version: 0.3.27
+impl_version: 0.3.83
 status: draft
-updated: 2026-11-27
+updated: 2026-11-28
 page_id: IMPL.STYLE
 ---
 
@@ -27,6 +27,15 @@ lineage (root first, each pack once), `pack_css(pack)` then `token_css(pack)`, a
 `page.css` (unscaled) holds the figure and cell layout, the frame unit
 (`--u: min(1px, calc(100cqw / var(--mkd-w, 1280)))`), `fit` mode, host-typography isolation, the
 caption, the error box, the Elements table and the source disclosure.
+
+The frame is `box-sizing: border-box` at the device size, so a border would be taken from the
+screen. A frame with chrome `none` therefore has no border: `base` draws `outline: 1px solid
+var(--mkd-border)` (`.mkd-frame:where([data-chrome="none"])`), and every pack with a bezel draws it as
+an outline with its box-shadow spread by the same width — `amiga` and `gsos` 6 points, `nls` 12 and
+`phosphor` 10 (their corner radius lowered by the width, so the outer corner is unchanged), `macos9`,
+`nextstep`, `hologram` and `xerox-star` 1, the `lisa` dialog 3, and the `mac-1bit` partial (`lisa`,
+`mac-classic`) 1 with its 3-point dark ring as a 4-point shadow (R-DEV-001.C4, #105). The client
+width and height of every such frame equal its device size (IT-35).
 
 Isolation (R-DEV-006) has three parts. `.mkd-frame` sets every inherited text property no pack sets
 on it (letter and word spacing, text transform, indent, shadow, font style and weight, white space,
@@ -70,3 +79,4 @@ Adding an icon: draw a 24×24 stroke glyph (round caps/joins, `currentColor`), a
 | 0.1.0 | 2026-11-24 | Page written |
 | 0.3.2 | 2026-11-25 | Icon table and page.css in shared/ (#1) |
 | 0.3.27 | 2026-11-27 | Frame isolation: inherited text properties set on the frame, `kbd` and box shadow in the reset (R-DEV-006.C1); IT-35 (#58) |
+| 0.3.83 | 2026-11-28 | A chrome-`none` frame's border is an outline outside its device size, in `base` and every pack with a bezel (R-DEV-001.C4, #105) |

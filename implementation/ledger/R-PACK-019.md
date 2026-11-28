@@ -4,7 +4,7 @@ title: Amiga Workbench pack
 status: implemented
 version: 0.15.1
 date: 2026-11-28
-issue: 66
+issue: 105
 ---
 
 # R-PACK-019 — Amiga Workbench pack
@@ -13,4 +13,5 @@ issue: 66
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.15.1 | 2026-11-28 | implemented | #105 | C2: the 640 x 512 Workbench screen keeps all its points; the 6-point bezel is an outline outside the frame (#105) | [Styles and assets](../narrative/architecture/styles-assets.md), [Packs](../narrative/architecture/packs.md) |
 | 0.15.1 | 2026-11-28 | implemented | #66 | amiga pack (Workbench 1.3): four-colour palette tokens and window-part tokens, Topaz, dark repeating light; 640x512 desktop with chrome none and a window device; WorkbenchScreen with ScreenTitleBar or MenuStrip and Menu, Window (workbench, drawer, tool) with close, depth and sizing gadgets and prop gadgets, Shell, Clock, Preferences, disk/RAM/drawer/tool/project/trashcan icons, MenuItem and CheckMarkItem with the neutral Amiga-key glyph, BoolGadget, StringGadget, PropGadget, Requester and GuruMeditation; declared samples; gallery example amiga-workbench-screen and conformance case amiga-screen; placed after win2 in the Retro group | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |

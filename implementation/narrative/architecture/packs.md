@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.82
+impl_version: 0.3.83
 status: draft
 updated: 2026-11-28
 page_id: IMPL.PACKS
@@ -160,7 +160,7 @@ renderer code changed.
 | Teach menus | `FontMenu`, `SizeMenu`, `StyleMenu` (menu) | menu titles with their label as default |
 | Ruler | `Ruler` (canvas), `TabStop` (shape, variants `left`, `center`, `right`, `decimal`, `margin`) | three repeating gradients hang inch, half-inch and eighth marks (every 72, 36 and 9 points) from the ruler's top edge; the inch numbers and the stops are positioned children; a stop is a 9 × 7 box cut to a triangle (a diamond for `decimal`, pointing up for `margin`) by `clip-path` |
 | Palettes and tools | `Palette` (card, `variant: palette`), `ToolButton` (button) | a 14-point lined title bar with a small close box and title; tool cells fill their grid column (at least 28 × 24), share their rules (right and bottom borders) and invert when `.selected()` |
-| Screen | the `screen` device | the bezel is an `outline` outside the frame, so the screen keeps 640 × 400 points (it was a 6-point border inside them, leaving 628 × 388) |
+| Screen | every chrome-`none` device (`screen`, `phone`) | the bezel is an `outline` outside the frame, so the screen keeps 640 × 400 points (it was a 6-point border inside them, leaving 628 × 388; the `phone` frame since #105) |
 
 `.fontDesign(.serif)` and `.rounded` map to Times and Helvetica anywhere in the frame (they were Teach's
 only). Every new element and `Desktop`, `ControlPanel`, `Folder`, `MenuBar` and `AppleMenu` declare a
@@ -227,3 +227,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.79 | 2026-11-28 | GS/OS beyond the Finder window (R-PACK-021) (#65) |
 | 0.3.80 | 2026-11-28 | Amiga Workbench 1.3 (R-PACK-019) (#66) |
 | 0.3.82 | 2026-11-28 | GS/OS system examples: `Ruler`, `TabStop`, `Palette`, `ToolButton`, the screen bezel outside the screen, serif anywhere in the frame (R-PACK-021.C12–C14) (#103) |
+| 0.3.83 | 2026-11-28 | `gsos`: the bezel outline on every chrome-`none` device (#105) |

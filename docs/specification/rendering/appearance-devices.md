@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.16.0
+spec_version: 0.17.1
 status: draft
 updated: 2026-11-28
 page_id: REND.2
@@ -117,6 +117,10 @@ iPad-class tablet, a laptop and a wide desktop window. Packs adjust them to thei
 
 **The whole screen (C4).** A retro pack's `screen` or `desktop` device is the system's resolution, so
 the frame's content keeps every point of it; the bezel is drawn outside, as `gsos` does (R-PACK-021.C14).
+The `base` pack draws every chrome-`none` frame's border as a 1-point outline, and a pack with a bezel
+(`amiga`, `gsos`, `nls`, `macos9`, `nextstep`, the Mac partial of `lisa` and `mac-classic`, and the
+easter eggs) draws it as a wider outline with its box-shadow spread by the same width, so a phone
+frame of any pack also measures exactly its device size.
 
 **R-DEV-001.TC-1 — Device forms, pack sizes and fit**
 
@@ -128,13 +132,16 @@ shipped `android` phone is 412 × 915 (C2, V1). `device="fit"` renders `data-fit
 
 **R-DEV-001.TC-2 — Whole-screen frames keep the device size**
 
-`typescript/tests/browser/devices.spec.mjs` (new): for every shipped pack (hidden packs included) and
+`typescript/tests/browser/devices.spec.mjs`, test "R-DEV-001 TC-2": for every shipped pack (hidden packs included) and
 every device form its `chrome` map draws as `none`, render `Text("x")` on that device and assert the
 frame's `clientWidth` × `clientHeight` equal the pack's size for the device (C2), or the base size (C1)
 when the pack sizes it not. Expected values by hand for `amiga` desktop 640 × 512, `nls` desktop
 880 × 660, `lisa` desktop 720 × 364, `mac-classic` desktop 512 × 342, `nextstep` screen 1120 × 832,
-`macos9` screen 800 × 600, `aqua` screen 1024 × 768, `gtk` phone 360 × 760 and `gsos` screen 640 × 400.
-It fails before the fix for every pack but `gsos` (C4).
+`macos9` screen 800 × 600, `aqua` screen 1024 × 768, `gtk` phone 360 × 760, `gsos` screen 640 × 400 and `base` phone 393 × 852; the test also checks
+that this table agrees with the packs' `sizes`.
+Before the fix (#105) it failed for 70 frames (all but `gsos` `screen`): 2 points short
+each way where the base 1-point border applied, 12 for `amiga` and `gsos` `phone`, 20 for `phosphor`,
+24 for `nls`, 6 for the `lisa` dialog (C4).
 
 **Realizes.** F-10
 
@@ -531,6 +538,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.17.1 | 2026-11-28 | as built (#105): TC-2 is a test in devices.spec.mjs, adds base phone and the measured failures; prose says how packs draw the border outside |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-DEV-001: unaffected (#81) |
@@ -548,6 +556,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-DEV-001: unaffected (#81) |
 | 0.12.10 | 2026-11-27 | as built: C6 fixed colours where the real thing keeps its colour, radii fixed in base; TC-1 verifies C1-C6 (#59) |
