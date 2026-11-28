@@ -574,6 +574,21 @@
    "variants_sample": null
   },
   {
+   "name": "Palette",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "palette"
+   },
+   "variants": [],
+   "doc": "A tear-off tool palette (HyperCard's Tools and Navigation palettes): a narrow lined title bar with the close box and a small title over a grid of tool buttons",
+   "own": true,
+   "sample": "Palette(\"Tools\") {\n  Grid(columns: 3, spacing: 0) {\n    ToolButton(\"☞\").selected(); ToolButton(icon: \"app\"); ToolButton(icon: \"doc\")\n    ToolButton(\"⬚\"); ToolButton(\"◌\"); ToolButton(icon: \"pencil\")\n  }\n}",
+   "variants_sample": null
+  },
+  {
    "name": "PopupMenu",
    "role": "select",
    "params": [
@@ -640,6 +655,17 @@
    "doc": "The RAM disk (/RAM5)",
    "own": true,
    "sample": "RamDisk(\"RAM5\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Ruler",
+   "role": "canvas",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A word processor's ruler across the top of a document window: inch marks every 72 points with halves and eighths between; place the inch numbers (Text) and TabStop markers on it with .position(x:y:)",
+   "own": true,
+   "sample": "Ruler() {\n  Text(\"1\").position(x: 76, y: 17)\n  Text(\"2\").position(x: 148, y: 17)\n  Text(\"3\").position(x: 220, y: 17)\n  TabStop(variant: .margin).position(x: 9, y: 25)\n  TabStop().position(x: 108, y: 25)\n  TabStop(variant: .center).position(x: 180, y: 25)\n  TabStop(variant: .decimal).position(x: 252, y: 25)\n}\n.frame(width: 300)",
    "variants_sample": null
   },
   {
@@ -752,6 +778,26 @@
    "variants_sample": null
   },
   {
+   "name": "TabStop",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "tab",
+    "variant": "left"
+   },
+   "variants": [
+    "left",
+    "center",
+    "right",
+    "decimal",
+    "margin"
+   ],
+   "doc": "A tab stop marker on a Ruler (a small black triangle; .decimal a diamond, .margin the margin marker pointing up); place it with .position(x:y:)",
+   "own": true,
+   "sample": "TabStop()",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TabStop().variant(\"left\"); Text(\"left\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TabStop().variant(\"center\"); Text(\"center\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TabStop().variant(\"right\"); Text(\"right\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TabStop().variant(\"decimal\"); Text(\"decimal\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TabStop().variant(\"margin\"); Text(\"margin\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
    "name": "TeachWindow",
    "role": "card",
    "params": [
@@ -793,6 +839,19 @@
    "doc": "A LineEdit text field",
    "own": true,
    "sample": "TextField(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "ToolButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A square cell of a tool palette or tool column: an icon (icon:) or a one-character glyph; cells share their rules, .selected() inverts the chosen tool",
+   "own": true,
+   "sample": "ToolButton(icon: \"pencil\").selected()",
    "variants_sample": null
   },
   {

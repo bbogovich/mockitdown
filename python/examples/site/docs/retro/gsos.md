@@ -31,6 +31,14 @@ the `AboutBox` and the `ShutDownScreen`. `.iconColor(.red)` paints an icon or fo
 sixteen colours of the Finder's Color menu (`black`, `darkBlue`, `brown`, `grey`, `green`, `blue`,
 `orange`, `lightGrey`, `red`, `purple`, `yellow`, `pink`, `lightGreen`, `lightBlue`, `white`, `midGrey`).
 
+For the applications of the system the pack adds a word processor's `Ruler` (inch marks every 72
+points, with the inch numbers and `TabStop` markers — `.left`, `.center`, `.right`, `.decimal`,
+`.margin` — placed on it), the tear-off `Palette` of a card stack's Tools and Navigation palettes, and
+`ToolButton`, the square cell of a palette or a paint program's tool column (an icon or a one-character
+glyph; `.selected()` inverts it). The gallery shows them in its GS/OS examples: a word processor in the
+style of AppleWorks GS, a card stack in the style of HyperCard IIgs and a paint program in the style of
+Deluxe Paint II, all with neutral glyphs.
+
 The IIgs had no dark mode, but the Finder could put windows on a black desktop; `appearance: dark`
 inverts the screen — white ink on black, a near-black desktop — in that spirit.
 

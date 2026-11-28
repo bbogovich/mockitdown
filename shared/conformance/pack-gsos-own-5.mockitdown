@@ -1,5 +1,12 @@
-// gsos own elements: StickyNote, StyleMenu, TeachWindow, TextEdit, TextField, TrashIcon, Window
+// gsos own elements: SizeMenu, Slider, StickyNote, StyleMenu, TabStop, TeachWindow, TextEdit, TextField, ToolButton, TrashIcon, Window
 VStack(alignment: .leading, spacing: 12) {
+  SizeMenu(open: true) {
+  MenuItem("9 Point")
+  MenuItem("12 Point", checked: true)
+  MenuItem("18 Point")
+  MenuItem("24 Point")
+}
+  Slider("Label")
   StickyNote("Text")
   StyleMenu(open: true) {
   MenuItem("Plain Text", checked: true)
@@ -7,6 +14,7 @@ VStack(alignment: .leading, spacing: 12) {
   MenuItem("Italic").italic()
   MenuItem("Underline").underline()
 }
+  TabStop()
   TeachWindow("Recipes") {
   ScrollArea {
     VStack(alignment: .leading, spacing: 4) {
@@ -20,6 +28,7 @@ VStack(alignment: .leading, spacing: 12) {
 .frame(width: 300, height: 180)
   TextEdit("Text")
   TextField("Placeholder")
+  ToolButton(icon: "pencil").selected()
   TrashIcon()
   Window("Title") { Text("Content"); Button("Action") }
 }

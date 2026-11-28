@@ -1,4 +1,4 @@
-// The retro packs in a browser, one test per pack (R-PACK-019, R-PACK-020, R-PACK-021 …, TC-1 step 3): the pack's gallery example
+// The retro packs in a browser, one test per pack (R-PACK-019, R-PACK-020, R-PACK-021 …, TC-1 step 3; gsos's system examples, R-PACK-021 TC-1 step 6): the pack's gallery example
 // and element samples are rendered through the gallery page (pages/packs.html) and checked through computed
 // styles and geometry. Expected colours are written by hand from the requirement's clauses.
 import { expect, test } from "@playwright/test";
@@ -174,6 +174,109 @@ test("TC-1: gsos shows the desktop volumes, aliases and coloured icons (R-PACK-0
   // a stop with two positions computes as two stops of one colour
   expect([...new Set(colours(s.logo))]).toEqual(["rgb(0, 187, 0)", "rgb(255, 255, 0)", "rgb(255, 136, 0)", "rgb(238, 0, 0)",
     "rgb(187, 0, 187)", "rgb(0, 0, 238)"]);
+  expect(errors).toEqual([]);
+});
+
+/** The parts of the gsos system examples (R-PACK-021.C12), read on the Examples tab. */
+function readGsosExamples() {
+  const box = (e) => e && (({ left, right, top, bottom }) => ({ left, right, top, bottom }))(e.getBoundingClientRect());
+  const root = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`)?.shadowRoot;
+  const desktop = root("gsos-finder-desktop");
+  // elementFromPoint finds only what is in the viewport
+  desktop?.host.scrollIntoView({ block: "center" });
+  const windows = [...(desktop?.querySelectorAll('.mkd-card[data-el="FinderWindow"]') ?? [])];
+  const [back, front] = windows.map(box);
+  // the middle of the overlap: the topmost element there belongs to the front window
+  const hit = back && front && desktop.elementFromPoint((Math.max(back.left, front.left) + Math.min(back.right, front.right)) / 2,
+    (Math.max(back.top, front.top) + Math.min(back.bottom, front.bottom)) / 2);
+  const wp = root("gsos-word-processor");
+  const ruler = wp?.querySelector('.mkd-canvas[data-el="Ruler"]');
+  const stack = root("gsos-card-stack");
+  const paint = root("gsos-paint");
+  const swatches = [...(paint?.querySelectorAll('[data-el="ColorSwatches"] .mkd-swatches__swatch') ?? [])];
+  return {
+    windows: windows.length,
+    back, front,
+    frontOnTop: !!hit && hit.closest('.mkd-card[data-el="FinderWindow"]') === windows[1],
+    frontColumns: [...(windows[1]?.querySelectorAll(".mkd-table thead th") ?? [])].map((th) => th.textContent.trim()),
+    screen: box(desktop?.querySelector(".mkd-screen")),
+    ruler: box(ruler),
+    stops: [...(ruler?.querySelectorAll('[data-el="TabStop"]') ?? [])].map(box),
+    rulerText: box(wp?.querySelector('[data-el="Window"] .mkd-scroll')),
+    styles: [...(wp?.querySelectorAll('[data-el="Window"] .mkd-scroll .mkd-text') ?? [])].map((t) => {
+      const c = getComputedStyle(t);
+      return [c.fontWeight, c.fontStyle, c.textDecorationLine];
+    }),
+    stackScreen: box(stack?.querySelector(".mkd-screen")),
+    palettes: [...(stack?.querySelectorAll('.mkd-card[data-el="Palette"]') ?? [])].map((p) => ({ title: p.querySelector(".mkd-card__title")?.textContent, ...box(p) })),
+    roundRects: stack?.querySelectorAll('.mkd-button[data-el="Button"]').length ?? 0,
+    paletteTools: stack?.querySelectorAll('.mkd-card[data-el="Palette"] [data-el="ToolButton"]').length ?? 0,
+    iconButtons: stack?.querySelectorAll('[data-el="IconButton"]').length ?? 0,
+    fields: stack?.querySelectorAll(':is([data-el="TextEdit"], [data-el="LineEdit"])').length ?? 0,
+    paintScreen: box(paint?.querySelector(".mkd-screen")),
+    canvas: box(paint?.querySelector('.mkd-canvas[data-el="Canvas"]')),
+    tools: [...(paint?.querySelectorAll('[data-el="ToolButton"]') ?? [])].map(box),
+    swatches: swatches.map((w) => ({ bg: getComputedStyle(w).backgroundColor, ...box(w) })),
+  };
+}
+
+const inside = (inner, outer) => inner.left >= outer.left - 1 && inner.right <= outer.right + 1 && inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1;
+
+test("TC-1: gsos shows the Finder with a list window and three application mimics (R-PACK-021 C12–C14)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page, "#pack=gsos&tab=examples");
+  const summary = await renderPack(page, "gsos");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  // the pack's own examples first (R-WEB-004.C33)
+  expect(summary.patterns.slice(0, 4)).toEqual(["gsos-finder-desktop", "gsos-word-processor", "gsos-card-stack", "gsos-paint"]);
+  await page.evaluate(() => window.packGallery.tab("examples"));
+  const s = await page.evaluate(readGsosExamples);
+
+  // the Finder: a second window, in list view with three columns, over the first
+  expect(s.windows).toBe(2);
+  expect(s.frontColumns).toEqual(["Name", "Size", "Kind"]);
+  expect(s.front.left).toBeLessThan(s.back.right);
+  expect(s.front.top).toBeLessThan(s.back.bottom);
+  expect(s.front.top).toBeGreaterThan(s.back.top);
+  expect(s.frontOnTop).toBe(true);
+  expect(inside(s.front, s.screen)).toBe(true);
+  // C14: the bezel is outside the screen, which keeps all 640 x 400 points
+  for (const box of [s.screen, s.stackScreen, s.paintScreen]) {
+    expect(Math.round(box.right - box.left)).toBe(640);
+    expect(Math.round(box.bottom - box.top)).toBe(400);
+  }
+
+  // the word processor: a ruler with tab stops above a letter in several styles
+  expect(s.ruler).not.toBeNull();
+  expect(s.stops.length).toBeGreaterThanOrEqual(3);
+  for (const stop of s.stops) expect(inside(stop, s.ruler)).toBe(true);
+  expect(s.ruler.bottom).toBeLessThanOrEqual(s.rulerText.top + 1);
+  const styles = s.styles.flat();
+  expect(styles).toContain("700");
+  expect(styles).toContain("italic");
+  expect(styles).toContain("underline");
+
+  // the card stack: the Tools and Navigation palettes on the screen, fields, round-rect and icon buttons
+  expect(s.palettes.map((p) => p.title)).toEqual(["Tools", "Navigation"]);
+  for (const p of s.palettes) expect(inside(p, s.stackScreen)).toBe(true);
+  expect(s.fields).toBeGreaterThanOrEqual(3);
+  expect(s.roundRects).toBeGreaterThanOrEqual(2);
+  expect(s.iconButtons).toBeGreaterThanOrEqual(3);
+  expect(s.paletteTools).toBeGreaterThanOrEqual(18);
+
+  // the paint program: the tool column right of the canvas, the 16-colour palette bar along the bottom
+  expect(s.tools.length).toBeGreaterThanOrEqual(12);
+  for (const t of s.tools) expect(t.left).toBeGreaterThanOrEqual(s.canvas.right - 1);
+  expect(s.swatches.map((w) => w.bg)).toEqual([
+    "rgb(0, 0, 0)", "rgb(0, 0, 153)", "rgb(136, 85, 0)", "rgb(85, 85, 85)", "rgb(0, 119, 34)", "rgb(34, 34, 255)",
+    "rgb(255, 102, 0)", "rgb(170, 170, 170)", "rgb(221, 0, 51)", "rgb(221, 34, 221)", "rgb(255, 255, 0)",
+    "rgb(255, 153, 136)", "rgb(17, 221, 0)", "rgb(102, 170, 255)", "rgb(255, 255, 255)", "rgb(136, 136, 136)"]);
+  for (const w of s.swatches) {
+    expect(w.top).toBe(s.swatches[0].top);
+    expect(w.top).toBeGreaterThanOrEqual(s.canvas.bottom - 1);
+    expect(inside(w, s.paintScreen)).toBe(true);
+  }
   expect(errors).toEqual([]);
 });
 

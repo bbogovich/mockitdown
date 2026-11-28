@@ -68,10 +68,10 @@ test("TC-5: swiftui shows its iPhone, iPad and Mac example apps; other packs do 
   expect(errors).toEqual([]);
 });
 
-// R-WEB-004 TC-6 (C16, C17, C18, C20): the Elements and Examples tabs. Elements is the default; a deep link
+// R-WEB-004 TC-6 (C16, C17, C18, C20, C33): the Elements and Examples tabs. Elements is the default; a deep link
 // opens Examples at its first example with no element card visible; selecting a pack keeps the tab, reloading
 // restores it; the in-tab index scrolls to each example; packGallery.tab() resolves when the tab is shown.
-test("TC-6: Elements and Examples tabs, kept in the fragment, with an in-tab index (C16–C18, C20)", async ({ page }) => {
+test("TC-6: Elements and Examples tabs, kept in the fragment, with an in-tab index, a pack's own examples first (C16–C18, C20, C33)", async ({ page }) => {
   test.setTimeout(120_000);
   const errors = await open(page, "#pack=mui");
   const tabs = page.locator('#main [role="tab"]');
@@ -105,6 +105,21 @@ test("TC-6: Elements and Examples tabs, kept in the fragment, with an in-tab ind
     await expect(page.locator(`.pattern[data-pattern="${id}"] h3`)).toBeInViewport();
     await expect(page).toHaveURL(/#pack=carbon&tab=examples$/);
   }
+
+  // C33: a pack's own examples first, in index order, then the shared ones in index order; the in-tab index
+  // in the same order. Written out by hand for gsos.
+  await page.goto("/pages/packs.html#pack=gsos&tab=examples");
+  await page.reload();
+  await page.waitForFunction(() => window.packGallery?.state === "ready");
+  const gsos = ["gsos-finder-desktop", "gsos-word-processor", "gsos-card-stack", "gsos-paint",
+    "sign-in", "list-detail", "settings", "dashboard", "data-table", "wizard",
+    "mail-client", "admin-console", "kanban-board", "chat", "product-page", "calendar"];
+  expect(await page.$$eval(".pattern", (els) => els.map((e) => e.dataset.pattern))).toEqual(gsos);
+  expect(await page.$$eval("#example-index a[data-example]", (as) => as.map((a) => a.dataset.example))).toEqual(gsos);
+  await expect(page.locator(".pattern").first()).toBeInViewport();
+  await page.goto("/pages/packs.html#pack=carbon&tab=examples");
+  await page.reload();
+  await page.waitForFunction(() => window.packGallery?.state === "ready");
 
   // C17: selecting another pack keeps the tab; reloading restores it
   await page.locator('a[data-pack="fluent"]').click();

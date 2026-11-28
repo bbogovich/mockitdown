@@ -1,0 +1,67 @@
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("Go")
+    MenuTitle("Tools")
+    MenuTitle("Objects")
+    MenuTitle("Font")
+    MenuTitle("Style")
+  }
+  Canvas {
+    Text("Lighthouse Register").font(.system(size: 24)).fontDesign(.serif).bold().position(x: 150, y: 28)
+    Text("Card 3 of 12").position(x: 410, y: 30)
+    Text("Station").bold().position(x: 44, y: 72)
+    LineEdit(text: "North Jetty Light").frame(width: 300).position(x: 240, y: 72)
+    Text("Keeper").bold().position(x: 44, y: 108)
+    LineEdit(text: "J. Keeper, since 1971").frame(width: 300).position(x: 240, y: 108)
+    Text("Notes").bold().position(x: 40, y: 150)
+    TextEdit(text: "Fog signal tested on the 12th and the 26th; it ran to time. Lamp 3 needs a new 22-B gasket before the winter season. Gallery deck repainted grey.")
+      .frame(width: 300, height: 100)
+      .position(x: 240, y: 192)
+    Button("Find Station").position(x: 140, y: 286)
+    Button("Print Card").position(x: 260, y: 286)
+    Button("New Card").position(x: 370, y: 286)
+    IconButton("arrow.left").position(x: 30, y: 344)
+    IconButton("house").position(x: 210, y: 344)
+    IconButton("arrow.right").position(x: 390, y: 344)
+  }
+  .background(.paper)
+  .frame(width: 640, height: 378)
+  .position(x: 320, y: 211)
+  Palette("Tools") {
+    Grid(columns: 3, spacing: 0) {
+      ToolButton("☞").selected()
+      ToolButton(icon: "app")
+      ToolButton(icon: "doc")
+      ToolButton("⬚")
+      ToolButton("◌")
+      ToolButton(icon: "pencil")
+      ToolButton(icon: "circle.fill")
+      ToolButton("⌫")
+      ToolButton("╲")
+      ToolButton(icon: "sparkles")
+      ToolButton("□")
+      ToolButton("▢")
+      ToolButton("◒")
+      ToolButton("◯")
+      ToolButton("∿")
+      ToolButton("A")
+      ToolButton("⬡")
+      ToolButton("⬠")
+    }
+  }
+  .position(x: 560, y: 130)
+  Palette("Navigation") {
+    Grid(columns: 3, spacing: 0) {
+      ToolButton(icon: "arrow.left")
+      ToolButton(icon: "house")
+      ToolButton(icon: "arrow.right")
+      ToolButton(icon: "backward")
+      ToolButton(icon: "search")
+      ToolButton(icon: "forward")
+    }
+  }
+  .position(x: 560, y: 300)
+}

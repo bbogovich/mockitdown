@@ -10,6 +10,8 @@
 /* ---------- frame and type ---------- */
 .mkd-pack-gsos .mkd-frame { border-radius: 0; font-size: 13px; }
 .mkd-pack-gsos .mkd-frame[data-chrome="none"] { border: 6px solid #1a1a1a; box-shadow: 0 2px 10px rgb(0 0 0 / .25); }
+/* the whole screen (C2): the bezel is drawn outside it, so the screen keeps all 640 x 400 points */
+.mkd-pack-gsos .mkd-frame[data-chrome="none"][data-device="screen"] { border: 0; outline: 6px solid #1a1a1a; box-shadow: 0 2px 10px 6px rgb(0 0 0 / .25); }
 .mkd-pack-gsos .mkd-frame[data-chrome="window"] {
   border: solid var(--mkd-ink);
   border-width: 2px 1px;
@@ -588,6 +590,92 @@
 .mkd-pack-gsos .mkd-card[data-el="KeyboardNDA"] .mkd-kbd__key { min-width: 18px; height: 18px; padding: 0 3px; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); box-shadow: 1px 2px 0 var(--mkd-ink); color: var(--mkd-ink); font: 700 11px/14px var(--mkd-font); }
 .mkd-pack-gsos .mkd-listitem[data-el="ControlPanelItem"] { min-height: 22px; font-weight: 700; }
 
-/* Teach: several fonts in one document */
-.mkd-pack-gsos .mkd-card[data-el="TeachWindow"] [data-design="serif"] { font-family: Times, "Times New Roman", serif; }
-.mkd-pack-gsos .mkd-card[data-el="TeachWindow"] [data-design="rounded"] { font-family: Helvetica, Arial, sans-serif; }
+/* several fonts in one document (Teach, the word processor, a card) */
+.mkd-pack-gsos .mkd-frame [data-design="serif"] { font-family: Times, "Times New Roman", serif; }
+.mkd-pack-gsos .mkd-frame [data-design="rounded"] { font-family: Helvetica, Arial, sans-serif; }
+
+/* ---------- parts of the application mimics (R-PACK-021.C12) ---------- */
+/* the word processor's ruler: inch marks every 72 points, halves and eighths between, hanging from its top
+   edge; the inch numbers and the TabStop markers are placed on it */
+.mkd-pack-gsos .mkd-canvas[data-el="Ruler"] {
+  flex: none;
+  align-self: stretch;
+  height: 32px;
+  min-height: 0;
+  border-bottom: 2px solid var(--mkd-ink);
+  background:
+    repeating-linear-gradient(90deg, var(--mkd-ink) 0 1px, transparent 1px 72px) 0 0 / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, var(--mkd-ink) 0 1px, transparent 1px 36px) 0 0 / 100% 8px no-repeat,
+    repeating-linear-gradient(90deg, var(--mkd-ink) 0 1px, transparent 1px 9px) 0 0 / 100% 4px no-repeat,
+    linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 0 / 100% 2px no-repeat,
+    var(--mkd-paper);
+  color: var(--mkd-ink);
+}
+.mkd-pack-gsos .mkd-canvas[data-el="Ruler"] > .mkd-text { font: 400 10px/1 var(--mkd-font); }
+.mkd-pack-gsos .mkd-shape[data-el="TabStop"] {
+  flex: none;
+  align-self: auto;
+  width: 9px;
+  height: 7px;
+  min-width: 0;
+  min-height: 0;
+  background: var(--mkd-ink);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.mkd-pack-gsos .mkd-shape[data-el="TabStop"][data-variant="center"] { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.mkd-pack-gsos .mkd-shape[data-el="TabStop"][data-variant="right"] { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.mkd-pack-gsos .mkd-shape[data-el="TabStop"][data-variant="decimal"] { height: 9px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.mkd-pack-gsos .mkd-shape[data-el="TabStop"][data-variant="margin"] { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* a tear-off palette: a narrow lined title bar with the close box, the title small, the tools in a grid */
+.mkd-pack-gsos .mkd-card[data-variant="palette"] {
+  flex: none;
+  border: solid var(--mkd-ink);
+  border-width: 2px 1px;
+  padding: 0;
+  border-radius: 0;
+  color: var(--mkd-ink);
+  background: var(--mkd-paper);
+  box-shadow: 1px 2px 0 var(--mkd-ink);
+}
+.mkd-pack-gsos .mkd-card[data-variant="palette"] > .mkd-card__header {
+  position: relative;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--mkd-ink);
+  background:
+    repeating-linear-gradient(180deg, var(--mkd-ink) 0 2px, var(--mkd-paper) 2px 4px) center / calc(100% - 8px) 8px no-repeat,
+    var(--mkd-paper);
+}
+.mkd-pack-gsos .mkd-card[data-variant="palette"] > .mkd-card__header > .mkd-card__titles { flex: 1 1 auto; align-items: center; min-width: 0; padding: 0 22px; }
+.mkd-pack-gsos .mkd-card[data-variant="palette"] > .mkd-card__header .mkd-card__title { padding: 0 4px; font: 700 10px/14px var(--mkd-font); }
+.mkd-pack-gsos .mkd-card[data-variant="palette"] > .mkd-card__header::before {
+  top: 2px;
+  left: 5px;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: solid var(--mkd-ink);
+  border-width: 2px 1px;
+  background: var(--mkd-paper);
+  outline: 2px solid var(--mkd-paper);
+}
+.mkd-pack-gsos .mkd-card[data-variant="palette"] > .mkd-card__header::after { display: none; }
+.mkd-pack-gsos .mkd-card[data-variant="palette"] > .mkd-card__body { padding: 0; gap: 0; }
+/* tool buttons: square cells sharing their rules, an icon or a one-character glyph, the chosen one inverted */
+.mkd-pack-gsos .mkd-button[data-el="ToolButton"] {
+  width: 100%;
+  min-width: 28px;
+  height: 24px;
+  padding: 0;
+  border: solid var(--mkd-ink);
+  border-width: 0 1px 2px 0;
+  border-radius: 0;
+  font: 400 18px/1 var(--mkd-font);
+}
+.mkd-pack-gsos .mkd-button[data-el="ToolButton"][data-selected="true"] { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+.mkd-pack-gsos .mkd-button[data-el="ToolButton"] .mkd-icon { width: 16px; height: 16px; }
+/* icon buttons on a card (HyperCard's transparent buttons): the icon alone */
+.mkd-pack-gsos .mkd-canvas > .mkd-button[data-icon-only="true"] { min-width: 0; padding: 0 4px; border: 0; background: none; }
+.mkd-pack-gsos .mkd-canvas > .mkd-button[data-icon-only="true"] .mkd-icon { width: 26px; height: 26px; stroke-width: 2.5; }

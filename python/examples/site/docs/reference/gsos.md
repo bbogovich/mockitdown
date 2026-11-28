@@ -4,7 +4,7 @@
 
 **Imitates:** Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993) System 6.0.1 · **Pack id:** `gsos` · **Selected by:** `pack="gsos"`, `import GSOS`, `import AppleIIgs`, `import IIgs` · **Default device:** desktop (window chrome)
 
-55 own elements, plus 124 core elements in this pack's style.
+59 own elements, plus 124 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -647,6 +647,25 @@ NDAWindow("Title") { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `Palette`
+
+A tear-off tool palette (HyperCard's Tools and Navigation palettes): a narrow lined title bar with the close box and a small title over a grid of tool buttons
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>variant: &quot;palette&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+Palette("Tools") {
+  Grid(columns: 3, spacing: 0) {
+    ToolButton("☞").selected(); ToolButton(icon: "app"); ToolButton(icon: "doc")
+    ToolButton("⬚"); ToolButton("◌"); ToolButton(icon: "pencil")
+  }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `PopupMenu`
 
 A pop-up menu with its title at the left and a drop shadow
@@ -711,6 +730,29 @@ The RAM disk (/RAM5)
 
 ```mockitdown pack="gsos" device="fit" source="true"
 RamDisk("RAM5")
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `Ruler`
+
+A word processor's ruler across the top of a document window: inch marks every 72 points with halves and eighths between; place the inch numbers (Text) and TabStop markers on it with .position(x:y:)
+
+<p class="ref-props">role <code>canvas</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+Ruler() {
+  Text("1").position(x: 76, y: 17)
+  Text("2").position(x: 148, y: 17)
+  Text("3").position(x: 220, y: 17)
+  TabStop(variant: .margin).position(x: 9, y: 25)
+  TabStop().position(x: 108, y: 25)
+  TabStop(variant: .center).position(x: 180, y: 25)
+  TabStop(variant: .decimal).position(x: 252, y: 25)
+}
+.frame(width: 300)
 ```
 
 </div>
@@ -828,6 +870,26 @@ StyleMenu(open: true) {
 
 </div>
 
+<div class="ref-card ref-card--wide" markdown>
+
+### `TabStop`
+
+A tab stop marker on a Ruler (a small black triangle; .decimal a diamond, .margin the margin marker pointing up); place it with .position(x:y:)
+
+<p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;tab&quot;</code>, <code>variant: &quot;left&quot;</code> · variants <code>left</code>, <code>center</code>, <code>right</code>, <code>decimal</code>, <code>margin</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { TabStop().variant("left"); Text("left").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { TabStop().variant("center"); Text("center").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { TabStop().variant("right"); Text("right").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { TabStop().variant("decimal"); Text("decimal").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { TabStop().variant("margin"); Text("margin").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
 <div class="ref-card" markdown>
 
 ### `TeachWindow`
@@ -876,6 +938,20 @@ A LineEdit text field
 
 ```mockitdown pack="gsos" device="fit" source="true"
 TextField("Placeholder")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `ToolButton`
+
+A square cell of a tool palette or tool column: an icon (icon:) or a one-character glyph; cells share their rules, .selected() inverts the chosen tool
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+ToolButton(icon: "pencil").selected()
 ```
 
 </div>

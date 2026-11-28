@@ -4,6 +4,7 @@ Expected values are written by hand from the requirement's clauses, never read b
 """
 
 import json
+import re
 import unittest
 
 from tests.helpers import ROOT  # noqa: F401  (puts src on sys.path)
@@ -259,9 +260,26 @@ class GsosPackTests(RetroPackChecks, unittest.TestCase):
             "ModalDialog", "ControlPanel", "InfoBar", "FinderIcon", "Folder", "Disk", "HardDisk", "DocumentIcon",
             "ApplicationIcon", "TrashIcon", "FinderList", "ScrollArea", "ListControl", "ListItem")
 
-    SAMPLED = NEW + ("Desktop", "ControlPanel", "Folder", "MenuBar", "AppleMenu")  # C10
+    #: C12: the parts the application mimics need that neither the core vocabulary nor C9 draws.
+    MIMIC_PARTS = ("Ruler", "TabStop", "Palette", "ToolButton")
+
+    SAMPLED = NEW + MIMIC_PARTS + ("Desktop", "ControlPanel", "Folder", "MenuBar", "AppleMenu")  # C10, C12
     EXAMPLE_NEEDLES = ("Desktop", "MenuBar", "AppleMenu", "FinderWindow", "Disk525", "Disk35", "RamDisk",  # C10
-                       "HardDisk", "TrashIcon", "AliasIcon", ".iconColor(", "ControlPanel", "ControlPanelItem")
+                       "HardDisk", "TrashIcon", "AliasIcon", ".iconColor(", "ControlPanel", "ControlPanelItem",
+                       'FinderList(columns: ["Name", "Size", "Kind"]')  # C12
+
+    #: C12: the application mimics and what each must show.
+    MIMICS = {
+        "gsos-word-processor": ("MenuBar", "AppleMenu", 'MenuTitle("Format")', "Window(", "Ruler", "TabStop(",
+                                ".bold()", ".italic()", ".underline()"),
+        "gsos-card-stack": ("MenuBar", "AppleMenu", 'MenuTitle("Go")', "LineEdit(", "TextEdit(", "Button(", "IconButton(",
+                            'Palette("Tools")', 'Palette("Navigation")', "ToolButton("),
+        "gsos-paint": ("MenuBar", "Canvas", "ColorSwatches(", "ToolButton("),
+    }
+    #: C12: the paint program's palette bar, the sixteen colours of C3 in the Color menu's order.
+    PAINT_COLOURS = ("gs-black", "gs-dark-blue", "gs-brown", "gs-grey", "gs-green", "gs-blue", "gs-orange",
+                     "gs-light-grey", "gs-red", "gs-purple", "gs-yellow", "gs-pink", "gs-light-green",
+                     "gs-light-blue", "gs-white", "gs-mid-grey")
 
     @classmethod
     def setUpClass(cls):
@@ -302,7 +320,20 @@ class GsosPackTests(RetroPackChecks, unittest.TestCase):
     def test_elements(self):  # C1, C9
         for name in self.NEW + self.KEPT:
             self.assertIn(name, self.pack["elements"], name)
-        self.assertEqual(len(self.pack["elements"]), 38 + len(self.NEW))
+        self.assertEqual(len(self.pack["elements"]), 38 + len(self.NEW) + len(self.MIMIC_PARTS))
+
+    def test_mimic_parts(self):  # C12
+        elements = self.pack["elements"]
+        self.assertEqual(elements["Ruler"]["role"], "canvas")
+        self.assertEqual(elements["TabStop"]["variants"], ["left", "center", "right", "decimal", "margin"])
+        self.assertEqual(elements["TabStop"]["defaults"]["variant"], "left")
+        self.assertEqual(elements["Palette"]["role"], "card")
+        self.assertEqual(elements["Palette"]["defaults"]["variant"], "palette")
+        self.assertEqual(elements["ToolButton"]["role"], "button")
+        self.assertEqual(elements["ToolButton"]["params"], ["label"])
+        css = (SHARED / "packs" / "gsos" / "pack.css").read_text(encoding="utf-8")
+        for needle in ('[data-el="Ruler"]', '[data-el="TabStop"]', '[data-variant="palette"]', '[data-el="ToolButton"]'):
+            self.assertIn(needle, css)
 
     def test_icon_color_modifier(self):  # C6, C9
         self.assertEqual(self.pack["modifiers"]["iconColor"], {"attr": "color"})
@@ -325,16 +356,94 @@ class GsosPackTests(RetroPackChecks, unittest.TestCase):
 
     def test_example_on_the_screen_device(self):  # C10, C11
         example = _patterns_for("gsos")[0]
+        self.assertEqual(example["id"], "gsos-finder-desktop")
         self.assertEqual(example.get("device"), "screen")
         self.assertEqual(example.get("chrome"), "none")
+
+    def test_desktop_has_a_list_window_over_the_first(self):  # C12
+        src = (SHARED / "patterns" / "gsos-finder-desktop.mockitdown").read_text(encoding="utf-8")
+        res = render(src, RenderOptions(pack="gsos", device="screen", chrome="none"))
+        self.assertEqual([str(d) for d in res.diagnostics], [])
+        self.assertEqual(res.html.count('data-el="FinderWindow"'), 2)
+        # the list window comes after the icon window, so it is drawn over it
+        self.assertLess(res.html.index('data-el="ScrollArea"'), res.html.index('data-el="FinderList"'))
+        for column in ("Name", "Size", "Kind"):
+            self.assertRegex(res.html, rf'<th class="mkd-table__head">{column}(<|</th>)')
+
+    def test_application_mimics(self):  # C12, R-PACK-008.C10
+        index = {p["id"]: p for p in json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]}
+        for pid, needles in self.MIMICS.items():
+            with self.subTest(pattern=pid):
+                entry = index[pid]
+                self.assertEqual(entry["packs"], ["gsos"])
+                self.assertEqual(entry["device"], "screen")
+                self.assertEqual(entry["chrome"], "none")
+                self.assertEqual(entry["file"], pid + ".mockitdown")
+                src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+                for needle in needles:
+                    self.assertIn(needle, src)
+                for appearance in ("light", "dark"):
+                    res = render(src, RenderOptions(pack="gsos", device="screen", chrome="none", appearance=appearance))
+                    self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
+        self.assertIn("AppleWorks GS", index["gsos-word-processor"]["title"])
+        self.assertIn("HyperCard IIgs", index["gsos-card-stack"]["title"])
+        self.assertIn("Deluxe Paint II", index["gsos-paint"]["title"])
+
+    def test_paint_palette_bar(self):  # C12: the 16-colour palette bar
+        src = (SHARED / "patterns" / "gsos-paint.mockitdown").read_text(encoding="utf-8")
+        res = render(src, RenderOptions(pack="gsos", device="screen", chrome="none"))
+        swatches = res.html[res.html.index('data-el="ColorSwatches"'):]
+        got = re.findall(r"--mkd-swatch:var\(--mkd-(gs-[a-z-]+),", swatches)
+        self.assertEqual(tuple(got), self.PAINT_COLOURS)
 
     def test_stylesheet_parts(self):  # C3, C4, C6, C8
         css = (SHARED / "packs" / "gsos" / "pack.css").read_text(encoding="utf-8")
         for needle in ("var(--mkd-gs-red)", "var(--mkd-gs-dark-blue)", "var(--mkd-gs-mid-grey)", "var(--mkd-logo-1)",
                        "var(--mkd-logo-6)", '[data-el="AliasIcon"]', '[data-kind="floppy525"]', '[data-kind="ramdisk"]',
-                       '[data-el="BootScreen"]', '[data-el="ShutDownScreen"]', '[data-el="TeachWindow"]'):
+                       '[data-el="BootScreen"]', '[data-el="ShutDownScreen"]', '[data-design="serif"]'):
             self.assertIn(needle, css)
         self.assertTrue(PackRegistry().get("gsos"))
+
+
+class SystemExamplesTests(unittest.TestCase):
+    """R-PACK-008 TC-2 step 1 (C10): a full desktop and at least two application mimics per system pack.
+
+    Each pack issue of R-PACK-008.C8 adds its pack to PACKS."""
+
+    PACKS = ("gsos",)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
+
+    def _entries(self, pid):
+        return [p for p in self.index if pid in p.get("packs", [])]
+
+    def test_a_desktop_and_two_mimics(self):
+        for pid in self.PACKS:
+            with self.subTest(pack=pid):
+                ids = [p["id"] for p in self._entries(pid)]
+                self.assertGreaterEqual(len(ids), 3, ids)
+                desktops = [i for i in ids if i.endswith("-desktop")]
+                self.assertEqual(len(desktops), 1, ids)
+                self.assertGreaterEqual(len(ids) - len(desktops), 2, ids)
+
+    def test_files_import_only_the_pack(self):
+        for pid in self.PACKS:
+            modules = set(_pack_json(pid)["modules"])
+            for entry in self._entries(pid):
+                with self.subTest(pattern=entry["id"]):
+                    src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+                    imported = re.findall(r"^\s*import\s+([A-Za-z_][A-Za-z0-9_]*)\s*$", src, re.M)
+                    self.assertLessEqual(set(imported), modules)
+
+    def test_render_without_errors(self):
+        for pid in self.PACKS:
+            for entry in self._entries(pid):
+                with self.subTest(pattern=entry["id"]):
+                    src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+                    res = render(src, RenderOptions(pack=pid, device=entry.get("device"), chrome=entry.get("chrome")))
+                    self.assertEqual([str(d) for d in res.diagnostics if d.severity.value == "error"], [])
 
 
 if __name__ == "__main__":

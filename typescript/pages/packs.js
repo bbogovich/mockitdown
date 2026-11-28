@@ -1,8 +1,8 @@
 // The pack gallery (pages/packs.html, R-WEB-004): a side panel of the packs grouped as the example
 // site's Reference menu (shared/reference/index.json) and, for the selected pack, its facts above two
 // tabs: Elements (a card per element of shared/reference/<pack>.json, with the name filter; the
-// default) and Examples (the design patterns of shared/patterns/ in index order, with an index linking
-// to each). Exactly one tab's content is shown; the other panel is `hidden`.
+// default) and Examples (the design patterns of shared/patterns/, those naming the pack first, then the
+// shared ones, each group in index order, with an index linking to each). Exactly one tab's content is shown; the other panel is `hidden`.
 //
 // The fragment holds both choices, `#pack=<id>&tab=elements|examples` (C5, C17): selecting a pack keeps
 // the tab, reloading restores both, and an unknown tab selects Elements. A pack change is a history
@@ -200,7 +200,7 @@ async function showPack(id) {
   }, { rootMargin: "600px 0px" });
 
   const own = ref.elements.filter((e) => e.own).length;
-  const patterns = gallery.patterns.filter((p) => patternShown(p, id));
+  const patterns = patternsShown(id);
   const main = $("main");
   main.replaceChildren(
     h("header", { class: "pack-head" },
@@ -259,6 +259,12 @@ function elementCard(e, pack) {
 /** A core pattern (no `packs`) is shown for every pack; a pack-specific one only for its packs. */
 function patternShown(p, pack) {
   return !Array.isArray(p.packs) || p.packs.includes(pack);
+}
+
+/** The patterns shown for `pack`: those naming it first, then the core ones, each group in index order (C33). */
+function patternsShown(pack) {
+  const shown = gallery.patterns.filter((p) => patternShown(p, pack));
+  return [...shown.filter((p) => Array.isArray(p.packs)), ...shown.filter((p) => !Array.isArray(p.packs))];
 }
 
 function patternCard(p, pack) {

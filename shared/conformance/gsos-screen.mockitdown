@@ -1,4 +1,4 @@
-// gsos: GS/OS: the Finder desktop with its volumes, coloured icons and the Control Panel (the gallery example gsos-finder-desktop)
+// gsos: GS/OS: the Finder desktop with its volumes, coloured icons, a folder in list view and the Control Panel (the gallery example gsos-finder-desktop)
 Desktop() {
   MenuBar {
     AppleMenu()
@@ -15,17 +15,19 @@ Desktop() {
   FinderWindow("System.Disk") {
     InfoBar("6 items", "1,204K available")
     ScrollArea {
-      HStack(alignment: .top, spacing: 4) {
+      Grid(columns: 6, spacing: 4) {
         Folder("System").iconColor(.blue)
         Folder("Games").iconColor(.red)
         Folder("Letters").iconColor(.yellow).selected()
         ApplicationIcon("Teach").iconColor(.lightGreen)
+        ApplicationIcon("AppleWorks").iconColor(.orange)
         DocumentIcon("Read.Me")
       }
     }
   }
-  .frame(width: 420, height: 150)
-  .position(x: 250, y: 115)
+  .inactive()
+  .frame(width: 460, height: 140)
+  .position(x: 245, y: 102)
   ControlPanel() {
     HStack(alignment: .top, spacing: 10) {
       ListControl {
@@ -43,8 +45,22 @@ Desktop() {
       }
     }
   }
-  .frame(width: 330)
-  .position(x: 290, y: 290)
-  AliasIcon("Letters.Mom").position(x: 50, y: 360)
+  .inactive()
+  .frame(width: 300)
+  .position(x: 165, y: 290)
+  FinderWindow("Letters") {
+    InfoBar("4 items", "1,204K available")
+    ScrollArea {
+      FinderList(columns: ["Name", "Size", "Kind"], sortColumn: 0) {
+        TableRow { Label("Harbour.Office", systemImage: "doc"); Text("4K"); Text("AppleWorks GS") }
+        TableRow { Label("Lamp.Order", systemImage: "doc"); Text("2K"); Text("AppleWorks GS") }
+        TableRow { Label("Readings.Oct", systemImage: "doc"); Text("9K"); Text("Teach Document") }
+        TableRow { Label("Old.Letters", systemImage: "folder"); Text("—"); Text("Folder") }
+      }
+    }
+  }
+  .frame(width: 330, height: 176)
+  .position(x: 362, y: 216)
+  AliasIcon("Letters.Mom").position(x: 400, y: 352)
   TrashIcon()
 }

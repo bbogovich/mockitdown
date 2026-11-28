@@ -1,0 +1,71 @@
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    MenuTitle("Picture")
+    MenuTitle("Brush")
+    MenuTitle("Mode")
+    MenuTitle("Effect")
+    MenuTitle("Prefs")
+    Spacer()
+    Text("Harbour.Pic")
+  }
+  Canvas {
+    Rectangle().fill(.gsLightBlue).frame(width: 572, height: 200).position(x: 286, y: 100)
+    Rectangle().fill(.gsDarkBlue).frame(width: 572, height: 128).position(x: 286, y: 264)
+    Circle().fill(.gsYellow).frame(width: 56, height: 56).position(x: 470, y: 70)
+    Ellipse().fill(.gsWhite).frame(width: 90, height: 26).position(x: 300, y: 60)
+    Ellipse().fill(.gsWhite).frame(width: 60, height: 20).position(x: 350, y: 44)
+    Rectangle().fill(.gsBrown).frame(width: 220, height: 24).position(x: 150, y: 222)
+    Rectangle().fill(.gsWhite).frame(width: 34, height: 120).position(x: 120, y: 150)
+    Rectangle().fill(.gsRed).frame(width: 34, height: 20).position(x: 120, y: 120)
+    Rectangle().fill(.gsRed).frame(width: 34, height: 20).position(x: 120, y: 160)
+    Rectangle().fill(.gsBlack).frame(width: 46, height: 18).position(x: 120, y: 82)
+    Ellipse().fill(.gsYellow).frame(width: 30, height: 14).position(x: 120, y: 66)
+    Rectangle().fill(.gsWhite).frame(width: 4, height: 60).position(x: 410, y: 206)
+    Rectangle().fill(.gsWhite).frame(width: 36, height: 44).position(x: 432, y: 200)
+    Rectangle().fill(.gsOrange).frame(width: 90, height: 16).position(x: 420, y: 244)
+    Rectangle().fill(.gsGreen).frame(width: 572, height: 8).position(x: 286, y: 326)
+    Pointer(.crosshair).position(x: 500, y: 290)
+  }
+  .frame(width: 572, height: 328)
+  .position(x: 286, y: 186)
+  VStack(spacing: 0) {
+    Grid(columns: 2, spacing: 0) {
+      ToolButton("•")
+      ToolButton("●")
+      ToolButton(icon: "pencil").selected()
+      ToolButton("∿")
+      ToolButton("╲")
+      ToolButton("◒")
+      ToolButton(icon: "sparkles")
+      ToolButton("□")
+      ToolButton("■")
+      ToolButton("◯")
+      ToolButton("⬭")
+      ToolButton("⬠")
+      ToolButton("⬚")
+      ToolButton("A")
+      ToolButton(icon: "square.grid.3x3")
+      ToolButton("⇋")
+      ToolButton(icon: "search")
+      ToolButton(icon: "plus")
+      ToolButton(icon: "arrowshape.turn.up.left")
+      ToolButton(icon: "xmark")
+    }
+    Spacer()
+  }
+  .background(.paper)
+  .frame(width: 68, height: 328)
+  .position(x: 606, y: 186)
+  HStack(spacing: 8) {
+    ColorSwatches(colors: [.gsBlack, .gsDarkBlue, .gsBrown, .gsGrey, .gsGreen, .gsBlue, .gsOrange, .gsLightGrey,
+                           .gsRed, .gsPurple, .gsYellow, .gsPink, .gsLightGreen, .gsLightBlue, .gsWhite, .gsMidGrey],
+                  selection: .gsOrange)
+    Spacer()
+    Text("x 500  y 290").monospaced()
+  }
+  .padding(.horizontal, 8)
+  .background(.paper)
+  .frame(width: 640, height: 50)
+  .position(x: 320, y: 375)
+}

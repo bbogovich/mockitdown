@@ -1,0 +1,62 @@
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("Format")
+    MenuTitle("Font")
+    MenuTitle("Size")
+    MenuTitle("Style")
+    MenuTitle("Window")
+  }
+  Window("Lamp.Order") {
+    Ruler {
+      Text("1").position(x: 76, y: 17)
+      Text("2").position(x: 148, y: 17)
+      Text("3").position(x: 220, y: 17)
+      Text("4").position(x: 292, y: 17)
+      Text("5").position(x: 364, y: 17)
+      Text("6").position(x: 436, y: 17)
+      Text("7").position(x: 508, y: 17)
+      TabStop(variant: .margin).position(x: 18, y: 26)
+      TabStop().position(x: 90, y: 26)
+      TabStop(variant: .center).position(x: 288, y: 26)
+      TabStop(variant: .decimal).position(x: 432, y: 26)
+      TabStop(variant: .right).position(x: 540, y: 26)
+      TabStop(variant: .margin).position(x: 558, y: 26)
+    }
+    ScrollArea {
+      VStack(alignment: .leading, spacing: 8) {
+        HStack(spacing: 0) {
+          Text("North Jetty Light Station").font(.system(size: 20)).fontDesign(.serif).bold()
+          Spacer()
+          Text("October 28, 1988")
+        }
+        Text("Harbour Supply Co., Pier 4").italic()
+        Text("Order for the winter season").underline()
+        Text("Please send four (4) brass lamp gaskets, part 22-B, and one tin of gallery-deck enamel, grey. The fog signal was tested on the 12th and ran to time.")
+        HStack(spacing: 0) {
+          Text("Item").bold().frame(width: 228, alignment: .leading)
+          Text("Quantity").bold().frame(width: 84)
+          Text("Price").bold().frame(width: 122, alignment: .trailing)
+        }
+        HStack(spacing: 0) {
+          Text("Gaskets, 22-B").frame(width: 228, alignment: .leading)
+          Text("4 @ 2.50").frame(width: 84)
+          Text("$10.00").monospaced().frame(width: 122, alignment: .trailing)
+        }
+        HStack(spacing: 0) {
+          Text("Deck enamel, grey").frame(width: 228, alignment: .leading)
+          Text("1 @ 6.75").frame(width: 84)
+          Text("$6.75").monospaced().frame(width: 122, alignment: .trailing)
+        }
+        Text("With thanks,").fontDesign(.serif).italic()
+        Text("J. Keeper").bold()
+      }
+      .padding(.horizontal, 12)
+      .padding(.vertical, 8)
+    }
+  }
+  .frame(width: 600, height: 350)
+  .position(x: 312, y: 210)
+}

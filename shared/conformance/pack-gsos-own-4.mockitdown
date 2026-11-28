@@ -1,21 +1,30 @@
-// gsos own elements: ModalDialog, NDAWindow, PopupMenu, ProgressBar, RadioButton, RadioGroup, RamDisk, ScrollArea, Separator, ShutDownScreen, SizeMenu, Slider
+// gsos own elements: ModalDialog, NDAWindow, Palette, PopupMenu, ProgressBar, RadioButton, RadioGroup, RamDisk, Ruler, ScrollArea, Separator, ShutDownScreen
 VStack(alignment: .leading, spacing: 12) {
   ModalDialog("Title") { Text("Content"); Button("Action") }
   NDAWindow("Title") { Text("Content"); Button("Action") }
+  Palette("Tools") {
+  Grid(columns: 3, spacing: 0) {
+    ToolButton("☞").selected(); ToolButton(icon: "app"); ToolButton(icon: "doc")
+    ToolButton("⬚"); ToolButton("◌"); ToolButton(icon: "pencil")
+  }
+}
   PopupMenu("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   ProgressBar("Label")
   RadioButton("Label")
   RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   RamDisk("RAM5")
+  Ruler() {
+  Text("1").position(x: 76, y: 17)
+  Text("2").position(x: 148, y: 17)
+  Text("3").position(x: 220, y: 17)
+  TabStop(variant: .margin).position(x: 9, y: 25)
+  TabStop().position(x: 108, y: 25)
+  TabStop(variant: .center).position(x: 180, y: 25)
+  TabStop(variant: .decimal).position(x: 252, y: 25)
+}
+.frame(width: 300)
   ScrollArea() { Text("Content"); Button("Action") }
   Separator()
   ShutDownScreen()
-  SizeMenu(open: true) {
-  MenuItem("9 Point")
-  MenuItem("12 Point", checked: true)
-  MenuItem("18 Point")
-  MenuItem("24 Point")
-}
-  Slider("Label")
 }
 .padding()

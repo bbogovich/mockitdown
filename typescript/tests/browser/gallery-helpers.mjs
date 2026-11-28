@@ -8,8 +8,9 @@ export const PACKS = INDEX.groups.flatMap((g) => g.packs);
 export const REFERENCES = Object.fromEntries(PACKS.map((id) => [id,
   JSON.parse(readFileSync(new URL(`../../../shared/reference/${id}.json`, import.meta.url), "utf8"))]));
 export const PATTERNS = JSON.parse(readFileSync(new URL("../../../shared/patterns/index.json", import.meta.url), "utf8")).patterns;
-/** The patterns the gallery shows for `pack`: the core ones and those naming it in `packs` (C14). */
-export const patternsFor = (pack) => PATTERNS.filter((p) => !p.packs || p.packs.includes(pack));
+/** The patterns the gallery shows for `pack`: those naming it in `packs` (C14), then the core ones, each group
+ * in index order (C33). */
+export const patternsFor = (pack) => [...PATTERNS.filter((p) => p.packs?.includes(pack)), ...PATTERNS.filter((p) => !p.packs)];
 
 export async function open(page, hash = "") {
   const errors = [];
