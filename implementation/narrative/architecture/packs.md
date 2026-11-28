@@ -1,8 +1,8 @@
 ---
 title: Packs
-impl_version: 0.3.23
+impl_version: 0.3.78
 status: draft
-updated: 2026-11-27
+updated: 2026-11-28
 page_id: IMPL.PACKS
 ---
 
@@ -123,6 +123,26 @@ All in the base pack, so any pack drawn with `macos` chrome gets it. Tokens (bas
   24 px with a 18-pixel checkmark column, optional 22-pixel icon column, label, shortcut (20-pixel gap,
   `menu-fg-2`) and chevron; separators inset 10 px; `--sub` cascades to the right.
 
+## Windows 1.0 in its default colours — `shared/packs/win1/` (R-PACK-020)
+
+The light appearance follows the screenshot SRC-18#image1. Every colour is a token, so the dark
+appearance keeps the CGA-style monochrome inversion by giving the new tokens black or white.
+
+| Part | Rule | Tokens (light) |
+|---|---|---|
+| Desktop | `Desktop`'s background `repeating-conic-gradient(desktop 0 25%, desktop-dither 0 50%) 0 0 / 2px 2px`, a one-pixel checkerboard | `desktop` `#5454fc`, `desktop-dither` `#54fcfc` |
+| Icon area | the same checkerboard on `IconArea` | `icon-area` `#54fcfc`, `icon-area-dither` `#54fc54` |
+| Captions | `Window` headers and the frame's `window` chrome: `caption-bg` under two `conic-gradient(at 1px 1px, …)` layers tiled at 2 × 2 px (positions `0 0` and `1px 1px`), one black and one white dot per tile, so the rows alternate; `.variant(.inactive)` resets the image (plain blue); `.mkd-card__titles` and `.mkd-chrome__title` on `caption-title-bg` | `caption-bg`, `caption-inactive-bg` `#5454fc`; `caption-fg` white; `caption-title-bg` black; `caption-dot-dark` black, `caption-dot-light` white |
+| Menus | `MenuBar` yellow and `flex: none`, so a full client area never squeezes it; `.mkd-menu__popup` and `.mkd-select__popup` white with a black border; selected items inverted | `menu-bg` `#fcfc54`, `menu-popup-bg` `#fcfcfc`, `hilite-bg` black |
+| Scroll bars | the shaft on `scroll-bg`, thumb and arrow boxes on `box-bg` outlined in `frame-line` | `scroll-bg` `#fc5454`, `box-bg` `#fcfcfc` |
+| Cardfile | `CardStack` on the application workspace | `workspace` `#5454fc` |
+| Calendar | `MonthView`'s title centred, the selected day inverted | `hilite-bg`, `hilite-fg` |
+
+Twenty of the pack's own elements declare a `sample` (R-PACK-013), so their Reference and gallery
+cards show a tiled window, a menu bar, an open menu, the desktop with its icon area, a card stack and
+the rest. The gallery example is `shared/patterns/win1-calendar-cardfile.mockitdown` (device
+`desktop`, chrome `none`); the same source is the conformance case `win1-screen`. Tests: IT-75.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -149,3 +169,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.14 | 2026-11-25 | SwiftUI platform chrome (R-DEV-010) (#13) |
 | 0.3.15 | 2026-11-25 | The macOS menu bar and the window under it (R-DEV-009) (#14) |
 | 0.3.23 | 2026-11-27 | Site packs with `@import` refused; built-in copies resolved from partials (R-PACK-018) (#54) |
+| 0.3.78 | 2026-11-28 | Windows 1.0 in its default colours (R-PACK-020) (#64) |

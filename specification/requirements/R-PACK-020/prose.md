@@ -2,6 +2,16 @@
 captions, red scroll bars, a blue and cyan desktop and a cyan icon area (F-3.C11). The colours are read from
 the developer's screenshot, SRC-18#image1; the monochrome look stays as the dark appearance.
 
+**As built (#64).** The colours are tokens of the pack: besides the existing `menu-bg`, `caption-bg`,
+`scroll-bg` and the others, `caption-title-bg` (the black title field), `caption-dot-dark` and
+`caption-dot-light` (the active caption's dots, drawn as a 2 × 2 px tile of two conic gradients),
+`menu-popup-bg` (an open menu's white box), `workspace` (the blue behind Cardfile's `CardStack`), and the
+pairs `desktop` / `desktop-dither` and `icon-area` / `icon-area-dither` (each a one-pixel checkerboard, a
+`repeating-conic-gradient` tiled at 2 × 2 px). In the dark appearance the dither colours equal their
+partners, so the checkerboards and the dots vanish into the monochrome screen. The gallery example
+`win1-calendar-cardfile` is also the conformance case `win1-screen`; `gen_conformance.py` turns such a
+pattern into a `<pack>-screen` case through its `SCREEN_PATTERNS` table.
+
 **Verification.** TC-1 (automated, including the colours of C3 and C4 as computed styles), TC-M1
 (side by side with the screenshot).
 
