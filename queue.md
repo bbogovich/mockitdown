@@ -931,8 +931,8 @@ entries:
   - seq: 104
     issue: 63
     action: implement
-    state: planned
-    run:
+    state: waiting
+    run: vibe-20261127-181318
     queued: 2026-11-28T04:16:49Z
     queued-by: human:bbogovich
     started:
