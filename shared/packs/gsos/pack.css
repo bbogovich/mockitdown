@@ -105,11 +105,20 @@
 
 /* ---------- desktop, menu bar, menus ---------- */
 .mkd-pack-gsos .mkd-canvas[data-el="Desktop"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding-bottom: 6px;
   min-height: 0;
   background: repeating-conic-gradient(var(--mkd-desktop) 0 25%, var(--mkd-desktop-2) 0 50%) 0 0 / calc(1px * 2) calc(1px * 4);
   color: var(--mkd-ink);
 }
-.mkd-pack-gsos .mkd-canvas[data-el="Desktop"] > .mkd-toolbar[data-el="MenuBar"] { position: relative; z-index: 40; }
+.mkd-pack-gsos .mkd-canvas[data-el="Desktop"] > .mkd-toolbar[data-el="MenuBar"] { position: relative; z-index: 40; flex: none; margin-bottom: 4px; }
+/* unpositioned volume icons stack down the right edge, the Trash at the bottom right */
+.mkd-pack-gsos .mkd-canvas[data-el="Desktop"] > .mkd-label:not([data-positioned]) { flex: none; margin-right: 6px; }
+.mkd-pack-gsos .mkd-canvas[data-el="Desktop"] > .mkd-label[data-el="TrashIcon"]:not([data-positioned]) { margin-top: auto; }
+.mkd-pack-gsos .mkd-canvas[data-el="Desktop"] .mkd-label .mkd-label__title { white-space: nowrap; }
 .mkd-pack-gsos .mkd-toolbar[data-el="MenuBar"] {
   height: 22px;
   min-height: 0;
@@ -135,7 +144,7 @@
 .mkd-pack-gsos .mkd-toolbar[data-el="MenuBar"] .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-sel); color: var(--mkd-on-sel); }
 .mkd-pack-gsos .mkd-toolbar[data-el="MenuBar"] .mkd-button__caret { display: none; }
 .mkd-pack-gsos .mkd-toolbar[data-el="MenuBar"] .mkd-menu__popup { margin-top: 2px; }
-/* the colour Apple-menu glyph: a neutral striped shape, not the Apple logo */
+/* the colour Apple-menu glyph: a neutral striped shape in the six logo colours, not the Apple logo (ADR-16) */
 .mkd-pack-gsos .mkd-menu[data-el="AppleMenu"] .mkd-button__icon .mkd-icon { display: none; }
 .mkd-pack-gsos .mkd-menu[data-el="AppleMenu"] .mkd-button__icon::before {
   content: "";
@@ -143,7 +152,7 @@
   width: 12px;
   height: 16px;
   border-radius: 40% 40% 45% 45%;
-  background: linear-gradient(#00bb00 0 17%, #ffff00 17% 34%, #ff8800 34% 50%, #ee0000 50% 67%, #bb00bb 67% 84%, #0000ee 84%);
+  background: var(--mkd-logo-stripes);
 }
 .mkd-pack-gsos .mkd-menu__popup,
 .mkd-pack-gsos .mkd-select__popup {
@@ -312,7 +321,7 @@
   font-size: 12px;
 }
 .mkd-pack-gsos .mkd-labeled[data-el="InfoBar"] .mkd-labeled__value { color: var(--mkd-ink); }
-.mkd-pack-gsos .mkd-label:where([data-el="FinderIcon"], [data-el="Folder"], [data-el="Disk"], [data-el="HardDisk"], [data-el="DocumentIcon"], [data-el="ApplicationIcon"], [data-el="TrashIcon"]) {
+.mkd-pack-gsos .mkd-label:where([data-el="FinderIcon"], [data-el="Folder"], [data-el="Disk"], [data-el="HardDisk"], [data-el="DocumentIcon"], [data-el="ApplicationIcon"], [data-el="TrashIcon"], [data-el="Disk525"], [data-el="Disk35"], [data-el="RamDisk"], [data-el="AliasIcon"]) {
   flex-direction: column;
   gap: 2px;
   width: 84px;
@@ -320,9 +329,9 @@
   font: 12px/1.2 var(--mkd-font);
   color: var(--mkd-ink);
 }
-.mkd-pack-gsos .mkd-label:where([data-el="FinderIcon"], [data-el="Folder"], [data-el="Disk"], [data-el="HardDisk"], [data-el="DocumentIcon"], [data-el="ApplicationIcon"], [data-el="TrashIcon"]) .mkd-label__title { padding: 0 2px; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-gsos .mkd-label:where([data-el="FinderIcon"], [data-el="Folder"], [data-el="Disk"], [data-el="HardDisk"], [data-el="DocumentIcon"], [data-el="ApplicationIcon"], [data-el="TrashIcon"], [data-el="Disk525"], [data-el="Disk35"], [data-el="RamDisk"], [data-el="AliasIcon"]) .mkd-label__title { padding: 0 2px; background: var(--mkd-paper); color: var(--mkd-ink); }
 .mkd-pack-gsos .mkd-label:where([data-selected="true"]) .mkd-label__title { background: var(--mkd-sel); color: var(--mkd-on-sel); }
-.mkd-pack-gsos .mkd-label:where([data-el="FinderIcon"], [data-el="Folder"], [data-el="Disk"], [data-el="HardDisk"], [data-el="DocumentIcon"], [data-el="ApplicationIcon"], [data-el="TrashIcon"]) .mkd-label__icon { position: relative; width: 36px; height: 30px; justify-content: center; align-items: center; color: var(--mkd-ink); }
+.mkd-pack-gsos .mkd-label:where([data-el="FinderIcon"], [data-el="Folder"], [data-el="Disk"], [data-el="HardDisk"], [data-el="DocumentIcon"], [data-el="ApplicationIcon"], [data-el="TrashIcon"], [data-el="Disk525"], [data-el="Disk35"], [data-el="RamDisk"], [data-el="AliasIcon"]) .mkd-label__icon { position: relative; width: 36px; height: 30px; justify-content: center; align-items: center; color: var(--mkd-ink); }
 .mkd-pack-gsos .mkd-label[data-el="FinderIcon"] .mkd-label__icon .mkd-icon { width: 28px; height: 28px; stroke-width: 1.6; }
 .mkd-pack-gsos .mkd-label[data-kind] .mkd-label__icon .mkd-icon { display: none; }
 .mkd-pack-gsos .mkd-label[data-kind] .mkd-label__icon::before,
@@ -488,3 +497,97 @@
 .mkd-pack-gsos .mkd-toolbar > .mkd-select { flex: none; }
 .mkd-pack-gsos .mkd-card__body > .mkd-tabs { flex: 1 1 auto; }
 .mkd-pack-gsos .mkd-hstack > .mkd-select { flex: none; }
+
+/* ---------- GS/OS beyond the Finder window (R-PACK-021) ---------- */
+.mkd-pack-gsos .mkd-frame {
+  --mkd-logo-stripes: linear-gradient(var(--mkd-logo-1) 0 17%, var(--mkd-logo-2) 17% 34%, var(--mkd-logo-3) 34% 50%, var(--mkd-logo-4) 50% 67%, var(--mkd-logo-5) 67% 84%, var(--mkd-logo-6) 84%);
+}
+/* .iconColor(…): the sixteen colours of the Finder's Color menu fill an icon */
+.mkd-pack-gsos .mkd-label[data-color="black"] { --mkd-icon-fill: var(--mkd-gs-black); --mkd-folder: var(--mkd-gs-black); }
+.mkd-pack-gsos .mkd-label[data-color="darkBlue"] { --mkd-icon-fill: var(--mkd-gs-dark-blue); --mkd-folder: var(--mkd-gs-dark-blue); }
+.mkd-pack-gsos .mkd-label[data-color="brown"] { --mkd-icon-fill: var(--mkd-gs-brown); --mkd-folder: var(--mkd-gs-brown); }
+.mkd-pack-gsos .mkd-label[data-color="grey"] { --mkd-icon-fill: var(--mkd-gs-grey); --mkd-folder: var(--mkd-gs-grey); }
+.mkd-pack-gsos .mkd-label[data-color="green"] { --mkd-icon-fill: var(--mkd-gs-green); --mkd-folder: var(--mkd-gs-green); }
+.mkd-pack-gsos .mkd-label[data-color="blue"] { --mkd-icon-fill: var(--mkd-gs-blue); --mkd-folder: var(--mkd-gs-blue); }
+.mkd-pack-gsos .mkd-label[data-color="orange"] { --mkd-icon-fill: var(--mkd-gs-orange); --mkd-folder: var(--mkd-gs-orange); }
+.mkd-pack-gsos .mkd-label[data-color="lightGrey"] { --mkd-icon-fill: var(--mkd-gs-light-grey); --mkd-folder: var(--mkd-gs-light-grey); }
+.mkd-pack-gsos .mkd-label[data-color="red"] { --mkd-icon-fill: var(--mkd-gs-red); --mkd-folder: var(--mkd-gs-red); }
+.mkd-pack-gsos .mkd-label[data-color="purple"] { --mkd-icon-fill: var(--mkd-gs-purple); --mkd-folder: var(--mkd-gs-purple); }
+.mkd-pack-gsos .mkd-label[data-color="yellow"] { --mkd-icon-fill: var(--mkd-gs-yellow); --mkd-folder: var(--mkd-gs-yellow); }
+.mkd-pack-gsos .mkd-label[data-color="pink"] { --mkd-icon-fill: var(--mkd-gs-pink); --mkd-folder: var(--mkd-gs-pink); }
+.mkd-pack-gsos .mkd-label[data-color="lightGreen"] { --mkd-icon-fill: var(--mkd-gs-light-green); --mkd-folder: var(--mkd-gs-light-green); }
+.mkd-pack-gsos .mkd-label[data-color="lightBlue"] { --mkd-icon-fill: var(--mkd-gs-light-blue); --mkd-folder: var(--mkd-gs-light-blue); }
+.mkd-pack-gsos .mkd-label[data-color="white"] { --mkd-icon-fill: var(--mkd-gs-white); --mkd-folder: var(--mkd-gs-white); }
+.mkd-pack-gsos .mkd-label[data-color="midGrey"] { --mkd-icon-fill: var(--mkd-gs-mid-grey); --mkd-folder: var(--mkd-gs-mid-grey); }
+
+/* aliases: the original's icon, the name in italics */
+.mkd-pack-gsos .mkd-label[data-el="AliasIcon"] .mkd-label__title { font-style: italic; }
+/* 5.25-inch drive: a wide box with the door slot and the latch */
+.mkd-pack-gsos .mkd-label[data-kind="floppy525"] .mkd-label__icon::before { left: 1px; top: 8px; width: 34px; height: 18px; border: solid var(--mkd-ink); border-width: 2px 1px; background: var(--mkd-icon-fill); }
+.mkd-pack-gsos .mkd-label[data-kind="floppy525"] .mkd-label__icon::after { left: 6px; top: 14px; width: 24px; height: 4px; border: solid var(--mkd-ink); border-width: 2px 1px; background: linear-gradient(90deg, transparent 10px, var(--mkd-ink) 10px 12px, transparent 12px), var(--mkd-icon-fill); }
+/* RAM disk: a memory chip with its legs */
+.mkd-pack-gsos .mkd-label[data-kind="ramdisk"] .mkd-label__icon::before { left: 6px; top: 8px; width: 24px; height: 16px; border: solid var(--mkd-ink); border-width: 2px 1px; background: var(--mkd-icon-fill); }
+.mkd-pack-gsos .mkd-label[data-kind="ramdisk"] .mkd-label__icon::after { left: 8px; top: 4px; width: 20px; height: 24px; background: repeating-linear-gradient(90deg, var(--mkd-ink) 0 2px, transparent 2px 5px); -webkit-mask: linear-gradient(#000 0 4px, transparent 4px 20px, #000 20px); mask: linear-gradient(#000 0 4px, transparent 4px 20px, #000 20px); }
+
+/* boot screen: the striped glyph, "Welcome to the IIGS", a thermometer, the extensions along the lower left */
+.mkd-pack-gsos .mkd-card[data-el="BootScreen"] {
+  flex: 1 1 auto;
+  align-self: stretch;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--mkd-paper);
+  color: var(--mkd-ink);
+}
+.mkd-pack-gsos .mkd-card[data-el="BootScreen"] > .mkd-card__header { flex: none; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; height: auto; padding: 18% 0 0; border: 0; background: none; }
+.mkd-pack-gsos .mkd-card[data-el="BootScreen"] > .mkd-card__header::before { position: static; width: 40px; height: 48px; outline: 0; border-radius: 40% 40% 45% 45%; background: var(--mkd-logo-stripes); }
+.mkd-pack-gsos .mkd-card[data-el="BootScreen"] > .mkd-card__header::after { display: none; }
+.mkd-pack-gsos .mkd-card[data-el="BootScreen"] .mkd-card__title { padding: 0; background: none; font: 700 18px/1.2 var(--mkd-font); }
+.mkd-pack-gsos .mkd-card[data-el="BootScreen"] > .mkd-card__body {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(auto-fill, 36px);
+  align-content: space-between;
+  gap: 4px;
+  padding: 14px 10px 10px;
+  background: none;
+}
+.mkd-pack-gsos .mkd-card[data-el="BootScreen"] > .mkd-card__body > :not(.mkd-symbol) { grid-column: 1 / -1; justify-self: center; width: min(240px, 80%); }
+.mkd-pack-gsos .mkd-symbol[data-el="ExtensionIcon"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 28px;
+  border: solid var(--mkd-ink);
+  border-width: 2px 1px;
+  background: var(--mkd-paper);
+  color: var(--mkd-ink);
+}
+.mkd-pack-gsos .mkd-symbol[data-el="ExtensionIcon"] .mkd-icon { width: 18px; height: 18px; }
+
+/* shut-down screen: the message and its two buttons in a framed box on the empty screen */
+.mkd-pack-gsos .mkd-screen:has(> .mkd-dialog[data-el="ShutDownScreen"]) { align-items: center; justify-content: center; background: var(--mkd-desktop); }
+.mkd-pack-gsos .mkd-dialog[data-el="ShutDownScreen"] { width: min(360px, 100%); margin: auto; text-align: center; }
+.mkd-pack-gsos .mkd-dialog[data-el="ShutDownScreen"] .mkd-dialog__actions { justify-content: center; }
+.mkd-pack-gsos .mkd-dialog[data-el="ShutDownScreen"] .mkd-dialog__actions > :first-child:nth-last-child(2) { margin-right: 0; }
+
+/* About the Finder: the name and version centred over the memory figures */
+.mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] { width: min(340px, 100%); text-align: center; }
+.mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-dialog__header { justify-content: center; }
+.mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-dialog__header::before { content: ""; width: 14px; height: 17px; margin-right: 8px; border-radius: 40% 40% 45% 45%; background: var(--mkd-logo-stripes); }
+.mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-dialog__title { font-size: 18px; }
+.mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-dialog__body { gap: 2px; padding-top: 6px; border-top: 2px solid var(--mkd-ink); text-align: left; }
+.mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-labeled { justify-content: space-between; }
+
+/* desk accessories: Calculator, Keyboard, Find File, the Control Panel list */
+.mkd-pack-gsos .mkd-card[data-el="Calculator"] .mkd-button { min-width: 0; height: 20px; padding: 0 4px; border-radius: 0; }
+.mkd-pack-gsos .mkd-card[data-el="Calculator"] .mkd-field__control { justify-content: flex-end; font-family: var(--mkd-font-mono); }
+.mkd-pack-gsos .mkd-card[data-el="KeyboardNDA"] .mkd-kbd__key { min-width: 18px; height: 18px; padding: 0 3px; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); box-shadow: 1px 2px 0 var(--mkd-ink); color: var(--mkd-ink); font: 700 11px/14px var(--mkd-font); }
+.mkd-pack-gsos .mkd-listitem[data-el="ControlPanelItem"] { min-height: 22px; font-weight: 700; }
+
+/* Teach: several fonts in one document */
+.mkd-pack-gsos .mkd-card[data-el="TeachWindow"] [data-design="serif"] { font-family: Times, "Times New Roman", serif; }
+.mkd-pack-gsos .mkd-card[data-el="TeachWindow"] [data-design="rounded"] { font-family: Helvetica, Arial, sans-serif; }

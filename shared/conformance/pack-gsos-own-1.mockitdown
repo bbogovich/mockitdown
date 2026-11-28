@@ -1,16 +1,66 @@
-// gsos own elements: Alert, AppleMenu, ApplicationIcon, Button, CheckBox, ControlPanel, DefaultButton, Desktop, Dialog, Disk, DocumentIcon, FinderIcon
+// gsos own elements: AboutBox, Alert, AliasIcon, AppleMenu, ApplicationIcon, BootScreen, Button, Calculator, CheckBox, ControlPanel, ControlPanelItem, DefaultButton
 VStack(alignment: .leading, spacing: 12) {
+  AboutBox("Finder", message: "Version 6.0.1") {
+  LabeledContent("Total memory:", value: "4,096K")
+  LabeledContent("Used by System:", value: "1,152K")
+  LabeledContent("Largest free block:", value: "2,688K")
+  Text("Copyright 1986-1992 Apple Computer, Inc.").font(.footnote)
+}
   Alert("Title") { Text("Content"); Button("Action") }
-  AppleMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  AliasIcon("Letters", kind: "folder")
+  AppleMenu(open: true) {
+  MenuItem("About the Finder...")
+  Separator()
+  MenuItem("Calculator")
+  MenuItem("Control Panel")
+  MenuItem("Find File")
+  MenuItem("Keyboard")
+}
   ApplicationIcon("Title")
+  BootScreen() {
+  ProgressBar(value: 0.6)
+  ExtensionIcon("speaker")
+  ExtensionIcon("printer")
+  ExtensionIcon("keyboard")
+  ExtensionIcon("clock")
+}
+.frame(width: 360, height: 240)
   Button("Label")
+  Calculator() {
+  LineEdit(text: "1986")
+  Grid(columns: 4, spacing: 4) {
+    Button("C"); Button("="); Button("/"); Button("*")
+    Button("7"); Button("8"); Button("9"); Button("-")
+    Button("4"); Button("5"); Button("6"); Button("+")
+    Button("1"); Button("2"); Button("3"); Button(".")
+  }
+}
+.frame(width: 200)
   CheckBox("Label")
-  ControlPanel() { Text("Content"); Button("Action") }
+  ControlPanel() {
+  HStack(alignment: .top, spacing: 12) {
+    ListControl {
+      ControlPanelItem("General", icon: "gear").selected()
+      ControlPanelItem("Monitor", icon: "square")
+      ControlPanelItem("Sound", icon: "speaker")
+      ControlPanelItem("Mouse", icon: "app")
+      ControlPanelItem("Keyboard", icon: "keyboard")
+      ControlPanelItem("Clock", icon: "clock")
+      ControlPanelItem("Printer", icon: "printer")
+      ControlPanelItem("Slots", icon: "square.grid.2x2")
+      ControlPanelItem("RAM", icon: "cube")
+    }
+    .frame(width: 130)
+    VStack(alignment: .leading, spacing: 8) {
+      Text("General").bold()
+      RadioGroup("Display:", items: ["Color", "Monochrome"], selection: 0)
+      CheckBox("Shift key caps lock", isOn: true)
+      Slider("Cursor blink:", value: 0.5)
+    }
+  }
+}
+.frame(width: 380)
+  ControlPanelItem("Sound", icon: "speaker")
   DefaultButton("Label")
-  Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
-  Dialog("Title") { Text("Content"); Button("Action") }
-  Disk("Title")
-  DocumentIcon("Title")
-  FinderIcon("Title")
 }
 .padding()

@@ -1,16 +1,34 @@
-// gsos own elements: FinderList, FinderWindow, Folder, Frame, HardDisk, InfoBar, LineEdit, ListControl, ListItem, MenuBar, MenuItem, MenuTitle
+// gsos own elements: Desktop, Dialog, Disk, Disk35, Disk525, DocumentIcon, ExtensionIcon, FindFile, FinderIcon, FinderList, FinderWindow, Folder
 VStack(alignment: .leading, spacing: 12) {
+  Desktop() {
+  MenuBar { AppleMenu(); MenuTitle("File"); MenuTitle("Edit"); MenuTitle("View"); MenuTitle("Special") }
+  HardDisk("System.Disk")
+  Disk35("AppleWorks")
+  Disk525("Disk 5.25 #1")
+  Disk525("Disk 5.25 #2")
+  RamDisk("RAM5")
+  AliasIcon("Letters").position(x: 60, y: 70)
+  TrashIcon()
+}
+.frame(width: 360, height: 400)
+  Dialog("Title") { Text("Content"); Button("Action") }
+  Disk("Title")
+  Disk35("AppleWorks")
+  Disk525("Disk 5.25 #1")
+  DocumentIcon("Title")
+  ExtensionIcon("speaker")
+  FindFile() {
+  HStack { LineEdit(text: "Letter"); DefaultButton("Find") }
+  ListControl {
+    ListItem("Letter.Mom").selected()
+    ListItem("Letter.Bank")
+  }
+  .frame(height: 60)
+}
+.frame(width: 260)
+  FinderIcon("Title")
   FinderList(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
   FinderWindow("Title") { Text("Content"); Button("Action") }
-  Folder("Title")
-  Frame("Title") { Text("Content"); Button("Action") }
-  HardDisk("Title")
-  InfoBar("Label", "Value") { Text("Content"); Button("Action") }
-  LineEdit("Placeholder")
-  ListControl() { Text("First item"); Text("Second item") }
-  ListItem("Title")
-  MenuBar() { Button("Save"); Button("Share") }
-  MenuItem("Label")
-  MenuTitle("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  Folder("Games").iconColor(.red)
 }
 .padding()

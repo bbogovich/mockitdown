@@ -1,0 +1,50 @@
+// gsos: GS/OS: the Finder desktop with its volumes, coloured icons and the Control Panel (the gallery example gsos-finder-desktop)
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("View")
+    MenuTitle("Special")
+    MenuTitle("Color")
+  }
+  HardDisk("System.Disk")
+  Disk35("AppleWorks")
+  Disk525("Disk 5.25 #1")
+  RamDisk("RAM5")
+  FinderWindow("System.Disk") {
+    InfoBar("6 items", "1,204K available")
+    ScrollArea {
+      HStack(alignment: .top, spacing: 4) {
+        Folder("System").iconColor(.blue)
+        Folder("Games").iconColor(.red)
+        Folder("Letters").iconColor(.yellow).selected()
+        ApplicationIcon("Teach").iconColor(.lightGreen)
+        DocumentIcon("Read.Me")
+      }
+    }
+  }
+  .frame(width: 420, height: 150)
+  .position(x: 250, y: 115)
+  ControlPanel() {
+    HStack(alignment: .top, spacing: 10) {
+      ListControl {
+        ControlPanelItem("General", icon: "gear")
+        ControlPanelItem("Monitor", icon: "square")
+        ControlPanelItem("Sound", icon: "speaker").selected()
+        ControlPanelItem("Mouse", icon: "app")
+        ControlPanelItem("Clock", icon: "clock")
+      }
+      .frame(width: 120)
+      VStack(alignment: .leading, spacing: 8) {
+        Slider("Volume:", value: 0.6)
+        Slider("Pitch:", value: 0.4)
+        CheckBox("Alert beep", isOn: true)
+      }
+    }
+  }
+  .frame(width: 330)
+  .position(x: 290, y: 290)
+  AliasIcon("Letters.Mom").position(x: 50, y: 360)
+  TrashIcon()
+}

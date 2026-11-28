@@ -16,6 +16,7 @@
   {"id": "swiftui-iphone-detail", "title": "iPhone app: the pushed detail", "file": "swiftui-iphone-detail.mockitdown", "packs": ["swiftui"], "device": "phone"},
   {"id": "swiftui-ipad", "title": "iPad app: three-column split view", "file": "swiftui-ipad.mockitdown", "packs": ["swiftui"], "device": "tablet"},
   {"id": "swiftui-mac", "title": "Mac app: split view, toolbar and menu bar", "file": "swiftui-mac.mockitdown", "packs": ["swiftui"], "device": "desktop", "menubar": "Transaction", "app": "Ledger"},
-  {"id": "win1-calendar-cardfile", "title": "Windows 1.0: Calendar and Cardfile tiled on the desktop", "file": "win1-calendar-cardfile.mockitdown", "packs": ["win1"], "device": "desktop", "chrome": "none"}
+  {"id": "win1-calendar-cardfile", "title": "Windows 1.0: Calendar and Cardfile tiled on the desktop", "file": "win1-calendar-cardfile.mockitdown", "packs": ["win1"], "device": "desktop", "chrome": "none"},
+  {"id": "gsos-finder-desktop", "title": "GS/OS: the Finder desktop with its volumes, coloured icons and the Control Panel", "file": "gsos-finder-desktop.mockitdown", "packs": ["gsos"], "device": "screen", "chrome": "none"}
  ]
 }

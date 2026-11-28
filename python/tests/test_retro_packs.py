@@ -119,5 +119,122 @@ class Win1PackTests(unittest.TestCase):
         self.assertTrue(PackRegistry().get("win1"))
 
 
+class GsosPackTests(unittest.TestCase):
+    """R-PACK-021 TC-1: Apple IIgs GS/OS beyond the Finder window."""
+
+    NEW = ("BootScreen", "ExtensionIcon", "Launcher", "AboutBox", "Disk525", "Disk35", "RamDisk", "AliasIcon",
+           "Calculator", "KeyboardNDA", "FindFile", "ControlPanelItem", "TeachWindow", "FontMenu", "SizeMenu",
+           "StyleMenu", "ShutDownScreen")
+    KEPT = ("Desktop", "MenuBar", "AppleMenu", "MenuTitle", "MenuItem", "Window", "FinderWindow", "NDAWindow",
+            "ModalDialog", "ControlPanel", "InfoBar", "FinderIcon", "Folder", "Disk", "HardDisk", "DocumentIcon",
+            "ApplicationIcon", "TrashIcon", "FinderList", "ScrollArea", "ListControl", "ListItem")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = _pack_json("gsos")
+        cls.light = cls.pack["tokens"]["light"]
+        cls.dark = cls.pack["tokens"]["dark"]
+
+    def test_identity_and_framework(self):  # C1
+        self.assertEqual(self.pack["id"], "gsos")
+        self.assertEqual(self.pack["name"], "GS/OS (Apple IIgs)")
+        self.assertIn("GS/OS System 6", self.pack["framework"])
+        self.assertEqual(self.pack["version"], "System 6.0.1")
+        self.assertEqual(self.pack["modules"], ["GSOS", "AppleIIgs", "IIgs"])
+
+    def test_device_sizes_and_chrome(self):  # C2
+        self.assertEqual(self.pack["device"], "desktop")
+        self.assertEqual(self.pack["sizes"]["screen"], [640, 400])
+        self.assertEqual(self.pack["chrome"]["screen"], "none")
+        self.assertEqual(self.pack["chrome"]["desktop"], "window")
+
+    def test_colour_menu_tokens(self):  # C3: the Finder's Color menu, the IIgs standard palette
+        expected = {
+            "gs-black": "#000000", "gs-dark-blue": "#000099", "gs-brown": "#885500", "gs-grey": "#555555",
+            "gs-green": "#007722", "gs-blue": "#2222ff", "gs-orange": "#ff6600", "gs-light-grey": "#aaaaaa",
+            "gs-red": "#dd0033", "gs-purple": "#dd22dd", "gs-yellow": "#ffff00", "gs-pink": "#ff9988",
+            "gs-light-green": "#11dd00", "gs-light-blue": "#66aaff", "gs-white": "#ffffff", "gs-mid-grey": "#888888",
+        }
+        self.assertEqual({k: self.light.get(k, "").lower() for k in expected}, expected)
+        # the colours of the Color menu are the same in both appearances
+        for key in expected:
+            self.assertNotIn(key, self.dark, key)
+
+    def test_logo_stripe_tokens(self):  # C3: the six stripes, top to bottom
+        expected = {"logo-1": "#00bb00", "logo-2": "#ffff00", "logo-3": "#ff8800", "logo-4": "#ee0000",
+                    "logo-5": "#bb00bb", "logo-6": "#0000ee"}
+        self.assertEqual({k: self.light.get(k, "").lower() for k in expected}, expected)
+
+    def test_elements(self):  # C1, C9
+        for name in self.NEW + self.KEPT:
+            self.assertIn(name, self.pack["elements"], name)
+        self.assertEqual(len(self.pack["elements"]), 38 + len(self.NEW))
+
+    def test_icon_color_modifier(self):  # C6, C9
+        self.assertEqual(self.pack["modifiers"]["iconColor"], {"attr": "color"})
+        res = render('Folder("Games").iconColor(.red)', RenderOptions(pack="gsos", device="fit"))
+        self.assertEqual([str(d) for d in res.diagnostics], [])
+        self.assertIn('data-el="Folder" data-color="red"', res.html)
+
+    def test_shut_down_and_about_defaults(self):  # C8
+        res = render("ShutDownScreen()", RenderOptions(pack="gsos", device="screen"))
+        self.assertEqual([str(d) for d in res.diagnostics], [])
+        for needle in ('data-el="ShutDownScreen"', ">Restart<", ">Shut Down<", "turn off"):
+            self.assertIn(needle, res.html)
+        res = render("AboutBox()", RenderOptions(pack="gsos", device="fit"))
+        self.assertIn("Version 6.0.1", res.html)
+
+    def test_samples_declared(self):  # C10
+        for name in self.NEW + ("Desktop", "ControlPanel", "Folder", "MenuBar", "AppleMenu"):
+            self.assertIn("sample", self.pack["elements"][name], name)
+            self.assertTrue(self.pack["elements"][name]["sample"].startswith(name + "("), name)
+
+    def test_samples_render_clean(self):  # C10
+        for name, el in self.pack["elements"].items():
+            if "sample" not in el:
+                continue
+            with self.subTest(element=name):
+                res = render(el["sample"], RenderOptions(pack="gsos", device="fit"))
+                self.assertEqual([str(d) for d in res.diagnostics], [])
+
+    def test_control_panel_items(self):  # C7
+        sample = self.pack["elements"]["ControlPanel"]["sample"]
+        for item in ("General", "Monitor", "Sound", "Mouse", "Keyboard", "Clock", "Printer", "Slots", "RAM"):
+            self.assertIn(f'ControlPanelItem("{item}"', sample, item)
+
+    def test_gallery_example(self):  # C10
+        examples = _patterns_for("gsos")
+        self.assertTrue(examples)
+        example = examples[0]
+        self.assertEqual(example.get("device"), "screen")
+        self.assertEqual(example.get("chrome"), "none")
+        src = (SHARED / "patterns" / example["file"]).read_text(encoding="utf-8")
+        for needle in ("Desktop", "MenuBar", "AppleMenu", "FinderWindow", "Disk525", "Disk35", "RamDisk", "HardDisk",
+                       "TrashIcon", "AliasIcon", ".iconColor(", "ControlPanel", "ControlPanelItem"):
+            self.assertIn(needle, src)
+        for appearance in ("light", "dark"):
+            res = render(src, RenderOptions(pack="gsos", device=example["device"], chrome=example["chrome"],
+                                            appearance=appearance))
+            self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
+
+    def test_conformance_case(self):  # C11
+        index = json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))
+        self.assertTrue(any(c["name"] == "gsos-screen" for c in index["cases"]), "no case gsos-screen")
+        options = json.loads((SHARED / "conformance" / "gsos-screen.json").read_text(encoding="utf-8"))
+        self.assertEqual(options.get("pack"), "gsos")
+        self.assertEqual(options.get("device"), "screen")
+        example = _patterns_for("gsos")[0]
+        body = (SHARED / "patterns" / example["file"]).read_text(encoding="utf-8").strip()
+        self.assertIn(body, (SHARED / "conformance" / "gsos-screen.mockitdown").read_text(encoding="utf-8"))
+
+    def test_stylesheet_parts(self):  # C3, C4, C6, C8
+        css = (SHARED / "packs" / "gsos" / "pack.css").read_text(encoding="utf-8")
+        for needle in ("var(--mkd-gs-red)", "var(--mkd-gs-dark-blue)", "var(--mkd-gs-mid-grey)", "var(--mkd-logo-1)",
+                       "var(--mkd-logo-6)", '[data-el="AliasIcon"]', '[data-kind="floppy525"]', '[data-kind="ramdisk"]',
+                       '[data-el="BootScreen"]', '[data-el="ShutDownScreen"]', '[data-el="TeachWindow"]'):
+            self.assertIn(needle, css)
+        self.assertTrue(PackRegistry().get("gsos"))
+
+
 if __name__ == "__main__":
     unittest.main()

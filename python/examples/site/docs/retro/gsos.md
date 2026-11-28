@@ -20,6 +20,17 @@ are `MenuBar`, `AppleMenu`, `MenuTitle`, `MenuItem`, `Window` / `FinderWindow` /
 `TextEdit`, `ListControl`, `ScrollArea`, `ProgressBar`, `Frame`, `ModalDialog`, `Dialog`,
 `Alert` (`severity: .stop | .note | .caution`) and `ControlPanel`.
 
+Beyond the Finder window the pack draws the rest of System 6.0.1: the `BootScreen` (the striped glyph,
+"Welcome to the IIGS", a thermometer and the loaded extensions' `ExtensionIcon` along the lower left),
+the `Launcher` of application disks, the volume icons `Disk525` (one per 5.25-inch drive, disk or
+not), `Disk35`, `RamDisk` and `HardDisk`, which a `Desktop` stacks down its right edge when they are
+not positioned, with the `TrashIcon` at the bottom right, the `AliasIcon` with its name in italics,
+the desk accessories `Calculator`, `KeyboardNDA` and `FindFile`, the `ControlPanel` with its
+`ControlPanelItem` list, the Teach editor's `TeachWindow` with `FontMenu`, `SizeMenu` and `StyleMenu`,
+the `AboutBox` and the `ShutDownScreen`. `.iconColor(.red)` paints an icon or folder in one of the
+sixteen colours of the Finder's Color menu (`black`, `darkBlue`, `brown`, `grey`, `green`, `blue`,
+`orange`, `lightGrey`, `red`, `purple`, `yellow`, `pink`, `lightGreen`, `lightBlue`, `white`, `midGrey`).
+
 The IIgs had no dark mode, but the Finder could put windows on a black desktop; `appearance: dark`
 inverts the screen — white ink on black, a near-black desktop — in that spirit.
 
@@ -86,6 +97,56 @@ Desktop {
   Disk("Utilities").position(x: 590, y: 115)
   TrashIcon().position(x: 590, y: 360)
 }
+```
+
+## Starting up, Teach and shutting down
+
+The boot screen while the extensions load, Teach with its Font menu pulled down, and the shut-down
+screen.
+
+```mockitdown pack="gsos" device="screen" title="Boot screen"
+BootScreen {
+  ProgressBar(value: 0.45)
+  ExtensionIcon("speaker")
+  ExtensionIcon("printer")
+  ExtensionIcon("clock")
+}
+```
+
+```mockitdown pack="gsos" device="screen" title="Teach"
+Desktop {
+  MenuBar {
+    AppleMenu()
+    MenuTitle("File")
+    MenuTitle("Edit")
+    FontMenu(open: true) {
+      MenuItem("Courier")
+      MenuItem("Helvetica")
+      MenuItem("Shaston")
+      MenuItem("Times", checked: true)
+    }
+    SizeMenu()
+    StyleMenu()
+  }
+  TeachWindow("Lamp.Notes") {
+    ScrollArea {
+      VStack(alignment: .leading, spacing: 6) {
+        Text("North Jetty Light").font(.system(size: 22)).fontDesign(.serif).bold()
+        Text("Readings for October").italic()
+        Text("Fog signal tested on the 12th and the 26th.").underline()
+        Text("Lamp 3: 22-B gasket").monospaced()
+      }
+    }
+  }
+  .frame(width: 430, height: 250)
+  .position(x: 260, y: 200)
+  HardDisk("System.Disk")
+  TrashIcon()
+}
+```
+
+```mockitdown pack="gsos" device="screen" title="Shut down"
+ShutDownScreen()
 ```
 
 ## A document window

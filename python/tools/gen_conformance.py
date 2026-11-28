@@ -198,6 +198,7 @@ def pack_cases() -> list[Case]:
 #: (`shared/patterns/<pattern>.mockitdown`, rendered with its index entry's device and chrome).
 SCREEN_PATTERNS: dict[str, str] = {
     "win1-screen": "win1-calendar-cardfile",  # R-PACK-020.C10
+    "gsos-screen": "gsos-finder-desktop",  # R-PACK-021.C11
 }
 
 

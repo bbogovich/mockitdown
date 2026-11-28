@@ -1,0 +1,26 @@
+// gsos own elements: StickyNote, StyleMenu, TeachWindow, TextEdit, TextField, TrashIcon, Window
+VStack(alignment: .leading, spacing: 12) {
+  StickyNote("Text")
+  StyleMenu(open: true) {
+  MenuItem("Plain Text", checked: true)
+  MenuItem("Bold").bold()
+  MenuItem("Italic").italic()
+  MenuItem("Underline").underline()
+}
+  TeachWindow("Recipes") {
+  ScrollArea {
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Apple Pie").font(.system(size: 22)).fontDesign(.serif).bold()
+      Text("Six apples, peeled and sliced.").italic()
+      Text("Bake at 375 for 45 minutes.").underline()
+      Text("Serves 8").monospaced()
+    }
+  }
+}
+.frame(width: 300, height: 180)
+  TextEdit("Text")
+  TextField("Placeholder")
+  TrashIcon()
+  Window("Title") { Text("Content"); Button("Action") }
+}
+.padding()

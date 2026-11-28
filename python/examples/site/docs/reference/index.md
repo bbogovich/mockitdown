@@ -60,7 +60,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [Macintosh (System 6)](mac-classic.md) | Classic Macintosh system software, System 1 – System 6 (1984 – 1991), 1-bit System 6.0.8 | `MacClassic`, `System6`, `Macintosh` | 170 |
 | [Windows 1.0](win1.md) | Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours, default colour scheme / CGA monochrome Windows 1.03 | `Windows1`, `Win1`, `Windows101`, `MSDOSExecutive1` | 183 |
 | [Windows 2.x](win2.md) | Microsoft Windows 2.0 / 2.1 (1987–88), EGA/VGA 16 colours Windows 2.11 | `Windows2`, `Win2`, `MSDOSExecutive` | 173 |
-| [GS/OS (Apple IIgs)](gsos.md) | Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993) System 6.0.1 | `GSOS`, `AppleIIgs`, `IIgs` | 162 |
+| [GS/OS (Apple IIgs)](gsos.md) | Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993) System 6.0.1 | `GSOS`, `AppleIIgs`, `IIgs` | 179 |
 | [NeXTSTEP](nextstep.md) | NeXTSTEP 3.x Application Kit / OPENSTEP 4 · Workspace Manager (1989–1997) NeXTSTEP 3.3 | `NeXTSTEP`, `AppKitNeXT`, `OpenStep` | 202 |
 | [Windows 3.1](win31.md) | Windows 3.1 / Windows for Workgroups 3.11 (Win16, Windows Default colour scheme) 3.11 | `Windows31`, `Win31`, `Win16` | 212 |
 | [Windows 95](win95.md) | Windows 95 · Win32 shell and common controls (Windows Standard colour scheme) Windows 95 (1995) | `Windows95`, `Win95`, `Win32` | 196 |

@@ -1,4 +1,4 @@
-// The retro packs in a browser, one test per pack (R-PACK-020 …, TC-1 step 3): the pack's gallery example
+// The retro packs in a browser, one test per pack (R-PACK-020, R-PACK-021 …, TC-1 step 3): the pack's gallery example
 // and element samples are rendered through the gallery page (pages/packs.html) and checked through computed
 // styles and geometry. Expected colours are written by hand from the requirement's clauses.
 import { expect, test } from "@playwright/test";
@@ -106,5 +106,73 @@ test("TC-1: win1 shows the Windows 1.0 default colours (R-PACK-020 C4–C7)", as
   // C8: the index card is white; the card stack stands on the blue application workspace
   expect(s.sampleCard.bg).toBe(WHITE);
   expect(s.sampleStack.bg).toBe(BLUE);
+  expect(errors).toEqual([]);
+});
+
+/** Geometry and computed styles of the gsos example and samples, read in the page. */
+function readGsos() {
+  const box = (e) => e && (({ left, right, top, bottom }) => ({ left, right, top, bottom }))(e.getBoundingClientRect());
+  const example = document.querySelector('.pattern[data-pattern="gsos-finder-desktop"] mockitdown-mockup')?.shadowRoot;
+  const sample = (name) => document.querySelector(`.element[data-name="${name}"] mockitdown-mockup`)?.shadowRoot;
+  const desktopParts = (root) => {
+    const desktop = root?.querySelector('.mkd-canvas[data-el="Desktop"]');
+    const volumes = [...(desktop?.querySelectorAll(':scope > .mkd-label:is([data-el="Disk525"], [data-el="Disk35"], [data-el="RamDisk"], [data-el="HardDisk"])') ?? [])];
+    return { desktop: box(desktop), volumes: volumes.map((v) => ({ el: v.dataset.el, ...box(v) })),
+      trash: box(desktop?.querySelector(':scope > .mkd-label[data-el="TrashIcon"]')) };
+  };
+  const iconFill = (label) => label && getComputedStyle(label.querySelector(".mkd-label__icon"), "::before").backgroundColor;
+  const italic = (label) => label && getComputedStyle(label.querySelector(".mkd-label__title")).fontStyle;
+  return {
+    sample: desktopParts(sample("Desktop")),
+    example: desktopParts(example),
+    sampleAlias: italic(sample("AliasIcon")?.querySelector('.mkd-label[data-el="AliasIcon"]')),
+    exampleAlias: italic(example?.querySelector('.mkd-label[data-el="AliasIcon"]')),
+    redFolder: iconFill(sample("Folder")?.querySelector('.mkd-label[data-color="red"]')),
+    exampleColoured: [...(example?.querySelectorAll(".mkd-label[data-color]") ?? [])].map((l) => [l.dataset.color, iconFill(l)]),
+    logo: sample("AppleMenu") && getComputedStyle(sample("AppleMenu").querySelector(".mkd-menu[data-el=\"AppleMenu\"] .mkd-button__icon"), "::before").backgroundImage,
+  };
+}
+
+/** A column down the right edge: every icon's right edge near the desktop's, the icons one above another. */
+function expectRightColumn(parts) {
+  expect(parts.volumes.length).toBeGreaterThanOrEqual(3);
+  for (const v of parts.volumes) {
+    expect(parts.desktop.right - v.right).toBeLessThan(16);
+    expect(v.left).toBeGreaterThan((parts.desktop.left + parts.desktop.right) / 2);
+  }
+  for (let i = 1; i < parts.volumes.length; i++) expect(parts.volumes[i].top).toBeGreaterThanOrEqual(parts.volumes[i - 1].bottom);
+  // the Trash at the bottom right, below the volumes
+  expect(parts.desktop.right - parts.trash.right).toBeLessThan(16);
+  expect(parts.desktop.bottom - parts.trash.bottom).toBeLessThan(16);
+  expect(parts.trash.top).toBeGreaterThanOrEqual(parts.volumes.at(-1).bottom);
+}
+
+test("TC-1: gsos shows the desktop volumes, aliases and coloured icons (R-PACK-021 C3, C6)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page, "#pack=gsos");
+  const summary = await renderPack(page, "gsos");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  expect(summary.patterns).toContain("gsos-finder-desktop");
+  // the samples are measured on the Elements tab, the example on the Examples tab (a hidden tab has no geometry)
+  const samples = await page.evaluate(readGsos);
+  await page.evaluate(() => window.packGallery.tab("examples"));
+  const s = { ...samples, ...Object.fromEntries(Object.entries(await page.evaluate(readGsos)).filter(([k]) => k.startsWith("example"))) };
+
+  // C6: the volumes in a column down the right edge, the Trash at the bottom right
+  expectRightColumn(s.sample);
+  expectRightColumn(s.example);
+  expect(s.sample.volumes.map((v) => v.el)).toEqual(["HardDisk", "Disk35", "Disk525", "Disk525", "RamDisk"]);
+  // an alias shows its name in italics
+  expect(s.sampleAlias).toBe("italic");
+  expect(s.exampleAlias).toBe("italic");
+  // C3, C6: .iconColor(.red) fills the icon with the Color menu's red
+  expect(s.redFolder).toBe("rgb(221, 0, 51)");
+  expect(s.exampleColoured.length).toBeGreaterThan(0);
+  for (const [, fill] of s.exampleColoured) expect(fill).not.toBe("rgb(255, 255, 255)");
+  // C3: the Apple menu's six-colour stripes
+  // a stop with two positions computes as two stops of one colour
+  expect([...new Set(colours(s.logo))]).toEqual(["rgb(0, 187, 0)", "rgb(255, 255, 0)", "rgb(255, 136, 0)", "rgb(238, 0, 0)",
+    "rgb(187, 0, 187)", "rgb(0, 0, 238)"]);
   expect(errors).toEqual([]);
 });

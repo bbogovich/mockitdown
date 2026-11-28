@@ -1,6 +1,21 @@
-// gsos own elements: TrashIcon, Window
+// gsos own elements: ModalDialog, NDAWindow, PopupMenu, ProgressBar, RadioButton, RadioGroup, RamDisk, ScrollArea, Separator, ShutDownScreen, SizeMenu, Slider
 VStack(alignment: .leading, spacing: 12) {
-  TrashIcon()
-  Window("Title") { Text("Content"); Button("Action") }
+  ModalDialog("Title") { Text("Content"); Button("Action") }
+  NDAWindow("Title") { Text("Content"); Button("Action") }
+  PopupMenu("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
+  ProgressBar("Label")
+  RadioButton("Label")
+  RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
+  RamDisk("RAM5")
+  ScrollArea() { Text("Content"); Button("Action") }
+  Separator()
+  ShutDownScreen()
+  SizeMenu(open: true) {
+  MenuItem("9 Point")
+  MenuItem("12 Point", checked: true)
+  MenuItem("18 Point")
+  MenuItem("24 Point")
+}
+  Slider("Label")
 }
 .padding()

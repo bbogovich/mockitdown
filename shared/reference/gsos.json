@@ -13,6 +13,24 @@
  "group": "Retro",
  "elements": [
   {
+   "name": "AboutBox",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "inline": true,
+    "message": "Version 6.0.1",
+    "title": "Finder",
+    "variant": "about"
+   },
+   "variants": [],
+   "doc": "The About the Finder box drawn in place: name, version and the memory figures (LabeledContent children)",
+   "own": true,
+   "sample": "AboutBox(\"Finder\", message: \"Version 6.0.1\") {\n  LabeledContent(\"Total memory:\", value: \"4,096K\")\n  LabeledContent(\"Used by System:\", value: \"1,152K\")\n  LabeledContent(\"Largest free block:\", value: \"2,688K\")\n  Text(\"Copyright 1986-1992 Apple Computer, Inc.\").font(.footnote)\n}",
+   "variants_sample": null
+  },
+  {
    "name": "Alert",
    "role": "dialog",
    "params": [
@@ -30,6 +48,22 @@
    "variants_sample": null
   },
   {
+   "name": "AliasIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "doc",
+    "kind": "document"
+   },
+   "variants": [],
+   "doc": "An alias: the original's icon (kind: document, folder, application) with its name in italics",
+   "own": true,
+   "sample": "AliasIcon(\"Letters\", kind: \"folder\")",
+   "variants_sample": null
+  },
+  {
    "name": "AppleMenu",
    "role": "menu",
    "params": [],
@@ -38,9 +72,9 @@
     "icon": "circle"
    },
    "variants": [],
-   "doc": "The Apple menu at the left (a neutral colour glyph, not the logo); open: true shows the desk accessories",
+   "doc": "The Apple menu at the left: the six-colour striped glyph (a neutral shape standing in for the logo, ADR-16); open: true shows the desk accessories",
    "own": true,
-   "sample": "AppleMenu() { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "sample": "AppleMenu(open: true) {\n  MenuItem(\"About the Finder...\")\n  Separator()\n  MenuItem(\"Calculator\")\n  MenuItem(\"Control Panel\")\n  MenuItem(\"Find File\")\n  MenuItem(\"Keyboard\")\n}",
    "variants_sample": null
   },
   {
@@ -60,6 +94,22 @@
    "variants_sample": null
   },
   {
+   "name": "BootScreen",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "title": "Welcome to the IIGS",
+    "variant": "boot"
+   },
+   "variants": [],
+   "doc": "The boot screen on the screen device: the striped glyph above the welcome text, a ProgressBar, and the loaded extensions' ExtensionIcon along the lower left",
+   "own": true,
+   "sample": "BootScreen() {\n  ProgressBar(value: 0.6)\n  ExtensionIcon(\"speaker\")\n  ExtensionIcon(\"printer\")\n  ExtensionIcon(\"keyboard\")\n  ExtensionIcon(\"clock\")\n}\n.frame(width: 360, height: 240)",
+   "variants_sample": null
+  },
+  {
    "name": "Button",
    "role": "button",
    "params": [
@@ -74,6 +124,22 @@
    "own": true,
    "sample": "Button(\"Label\")",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Button(\"Label\").variant(\"push\"); Text(\"push\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Label\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Calculator",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "title": "Calculator",
+    "variant": "nda"
+   },
+   "variants": [],
+   "doc": "The Calculator desk accessory: a display LineEdit over a Grid of keypad Buttons",
+   "own": true,
+   "sample": "Calculator() {\n  LineEdit(text: \"1986\")\n  Grid(columns: 4, spacing: 4) {\n    Button(\"C\"); Button(\"=\"); Button(\"/\"); Button(\"*\")\n    Button(\"7\"); Button(\"8\"); Button(\"9\"); Button(\"-\")\n    Button(\"4\"); Button(\"5\"); Button(\"6\"); Button(\"+\")\n    Button(\"1\"); Button(\"2\"); Button(\"3\"); Button(\".\")\n  }\n}\n.frame(width: 200)",
+   "variants_sample": null
   },
   {
    "name": "CheckBox",
@@ -99,9 +165,22 @@
     "variant": "nda"
    },
    "variants": [],
-   "doc": "The Control Panel NDA window: a CDev list at the left, the selected CDev at the right",
+   "doc": "The Control Panel NDA window: a list of ControlPanelItem at the left, the selected item's settings at the right",
    "own": true,
-   "sample": "ControlPanel() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "ControlPanel() {\n  HStack(alignment: .top, spacing: 12) {\n    ListControl {\n      ControlPanelItem(\"General\", icon: \"gear\").selected()\n      ControlPanelItem(\"Monitor\", icon: \"square\")\n      ControlPanelItem(\"Sound\", icon: \"speaker\")\n      ControlPanelItem(\"Mouse\", icon: \"app\")\n      ControlPanelItem(\"Keyboard\", icon: \"keyboard\")\n      ControlPanelItem(\"Clock\", icon: \"clock\")\n      ControlPanelItem(\"Printer\", icon: \"printer\")\n      ControlPanelItem(\"Slots\", icon: \"square.grid.2x2\")\n      ControlPanelItem(\"RAM\", icon: \"cube\")\n    }\n    .frame(width: 130)\n    VStack(alignment: .leading, spacing: 8) {\n      Text(\"General\").bold()\n      RadioGroup(\"Display:\", items: [\"Color\", \"Monochrome\"], selection: 0)\n      CheckBox(\"Shift key caps lock\", isOn: true)\n      Slider(\"Cursor blink:\", value: 0.5)\n    }\n  }\n}\n.frame(width: 380)",
+   "variants_sample": null
+  },
+  {
+   "name": "ControlPanelItem",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An item of the Control Panel list (General, Monitor, Sound …); icon:, .selected()",
+   "own": true,
+   "sample": "ControlPanelItem(\"Sound\", icon: \"speaker\")",
    "variants_sample": null
   },
   {
@@ -125,9 +204,9 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "The Finder desktop (dithered pattern). Put a MenuBar first, then place windows and icons with .position(x:y:)",
+   "doc": "The Finder desktop (dithered pattern). Put a MenuBar first; volume icons (HardDisk, Disk35, Disk525, RamDisk) left unpositioned stack down the right edge, the TrashIcon at the bottom right; place windows and other icons with .position(x:y:)",
    "own": true,
-   "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "sample": "Desktop() {\n  MenuBar { AppleMenu(); MenuTitle(\"File\"); MenuTitle(\"Edit\"); MenuTitle(\"View\"); MenuTitle(\"Special\") }\n  HardDisk(\"System.Disk\")\n  Disk35(\"AppleWorks\")\n  Disk525(\"Disk 5.25 #1\")\n  Disk525(\"Disk 5.25 #2\")\n  RamDisk(\"RAM5\")\n  AliasIcon(\"Letters\").position(x: 60, y: 70)\n  TrashIcon()\n}\n.frame(width: 360, height: 400)",
    "variants_sample": null
   },
   {
@@ -162,6 +241,38 @@
    "variants_sample": null
   },
   {
+   "name": "Disk35",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "archivebox",
+    "kind": "floppy"
+   },
+   "variants": [],
+   "doc": "A 3.5-inch disk icon",
+   "own": true,
+   "sample": "Disk35(\"AppleWorks\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Disk525",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "archivebox",
+    "kind": "floppy525"
+   },
+   "variants": [],
+   "doc": "A 5.25-inch drive (one per drive, shown whether or not a disk is in it)",
+   "own": true,
+   "sample": "Disk525(\"Disk 5.25 #1\")",
+   "variants_sample": null
+  },
+  {
    "name": "DocumentIcon",
    "role": "label",
    "params": [
@@ -175,6 +286,37 @@
    "doc": "A document icon",
    "own": true,
    "sample": "DocumentIcon(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "ExtensionIcon",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "name": "app"
+   },
+   "variants": [],
+   "doc": "A loaded extension's icon in the BootScreen's row (an icon name)",
+   "own": true,
+   "sample": "ExtensionIcon(\"speaker\")",
+   "variants_sample": null
+  },
+  {
+   "name": "FindFile",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "title": "Find File",
+    "variant": "nda"
+   },
+   "variants": [],
+   "doc": "The Find File desk accessory: a search LineEdit, the Find button and the results ListControl",
+   "own": true,
+   "sample": "FindFile() {\n  HStack { LineEdit(text: \"Letter\"); DefaultButton(\"Find\") }\n  ListControl {\n    ListItem(\"Letter.Mom\").selected()\n    ListItem(\"Letter.Bank\")\n  }\n  .frame(height: 60)\n}\n.frame(width: 260)",
    "variants_sample": null
   },
   {
@@ -229,7 +371,23 @@
    "variants": [],
    "doc": "A folder icon",
    "own": true,
-   "sample": "Folder(\"Title\")",
+   "sample": "Folder(\"Games\").iconColor(.red)",
+   "variants_sample": null
+  },
+  {
+   "name": "FontMenu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "caret": false,
+    "label": "Font"
+   },
+   "variants": [],
+   "doc": "Teach's Font menu; FontMenu(open: true) { MenuItem(\"Shaston\") … }",
+   "own": true,
+   "sample": "FontMenu(open: true) {\n  MenuItem(\"Courier\")\n  MenuItem(\"Helvetica\")\n  MenuItem(\"Shaston\", checked: true)\n  MenuItem(\"Times\")\n}",
    "variants_sample": null
   },
   {
@@ -278,6 +436,38 @@
    "variants_sample": null
   },
   {
+   "name": "KeyboardNDA",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "title": "Keyboard",
+    "variant": "nda"
+   },
+   "variants": [],
+   "doc": "The on-screen keyboard desk accessory: rows of Kbd keys",
+   "own": true,
+   "sample": "KeyboardNDA() {\n  VStack(spacing: 2) {\n    HStack(spacing: 2) { Kbd(\"1\"); Kbd(\"2\"); Kbd(\"3\"); Kbd(\"4\"); Kbd(\"5\"); Kbd(\"6\"); Kbd(\"7\"); Kbd(\"8\") }\n    HStack(spacing: 2) { Kbd(\"Q\"); Kbd(\"W\"); Kbd(\"E\"); Kbd(\"R\"); Kbd(\"T\"); Kbd(\"Y\"); Kbd(\"U\"); Kbd(\"I\") }\n    HStack(spacing: 2) { Kbd(\"A\"); Kbd(\"S\"); Kbd(\"D\"); Kbd(\"F\"); Kbd(\"G\"); Kbd(\"H\"); Kbd(\"J\"); Kbd(\"K\") }\n    HStack(spacing: 2) { Kbd(\"Z\"); Kbd(\"X\"); Kbd(\"C\"); Kbd(\"V\"); Kbd(\"B\"); Kbd(\"N\"); Kbd(\"M\"); Kbd(\"return\") }\n  }\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "Launcher",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "title": "Launcher",
+    "variant": "document"
+   },
+   "variants": [],
+   "doc": "The Launcher of application disks without the Finder: a window listing the disk's applications (ListControl) with Launch and Quit buttons, under a MenuBar",
+   "own": true,
+   "sample": "Launcher(\"/AppleWorks.GS\") {\n  ListControl {\n    ListItem(\"AppleWorks GS\").selected()\n    ListItem(\"Paintworks Gold\")\n    ListItem(\"Teach\")\n  }\n  .frame(height: 90)\n  HStack { Button(\"Launch\"); Spacer(); Button(\"Disk\"); Button(\"Quit\") }.padding(8)\n}\n.frame(width: 300)",
+   "variants_sample": null
+  },
+  {
    "name": "LineEdit",
    "role": "textfield",
    "params": [
@@ -322,7 +512,7 @@
    "variants": [],
    "doc": "The menu bar: AppleMenu(), MenuTitle(\"File\") …, Spacer(), Text(…)",
    "own": true,
-   "sample": "MenuBar() { Button(\"Save\"); Button(\"Share\") }",
+   "sample": "MenuBar() {\n  AppleMenu()\n  MenuTitle(\"File\")\n  MenuTitle(\"Edit\")\n  MenuTitle(\"View\")\n  MenuTitle(\"Special\")\n  MenuTitle(\"Color\")\n}\n.frame(width: 360)",
    "variants_sample": null
   },
   {
@@ -436,6 +626,23 @@
    "variants_sample": null
   },
   {
+   "name": "RamDisk",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "cube",
+    "kind": "ramdisk",
+    "title": "RAM5"
+   },
+   "variants": [],
+   "doc": "The RAM disk (/RAM5)",
+   "own": true,
+   "sample": "RamDisk(\"RAM5\")",
+   "variants_sample": null
+  },
+  {
    "name": "ScrollArea",
    "role": "scroll",
    "params": [],
@@ -465,6 +672,44 @@
    "variants_sample": null
   },
   {
+   "name": "ShutDownScreen",
+   "role": "dialog",
+   "params": [
+    "message"
+   ],
+   "defaults": {
+    "buttons": [
+     "Restart",
+     "Shut Down"
+    ],
+    "inline": true,
+    "message": "You may now turn off your Apple IIGS safely, or restart it.",
+    "primary": "Restart",
+    "variant": "shutdown"
+   },
+   "variants": [],
+   "doc": "The shut-down screen on the screen device: the message with Restart and Shut Down buttons",
+   "own": true,
+   "sample": "ShutDownScreen()",
+   "variants_sample": null
+  },
+  {
+   "name": "SizeMenu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "caret": false,
+    "label": "Size"
+   },
+   "variants": [],
+   "doc": "Teach's Size menu",
+   "own": true,
+   "sample": "SizeMenu(open: true) {\n  MenuItem(\"9 Point\")\n  MenuItem(\"12 Point\", checked: true)\n  MenuItem(\"18 Point\")\n  MenuItem(\"24 Point\")\n}",
+   "variants_sample": null
+  },
+  {
    "name": "Slider",
    "role": "slider",
    "params": [
@@ -488,6 +733,38 @@
    "doc": "A Note Pad note",
    "own": true,
    "sample": "StickyNote(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "StyleMenu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "caret": false,
+    "label": "Style"
+   },
+   "variants": [],
+   "doc": "Teach's Style menu: each style drawn in itself",
+   "own": true,
+   "sample": "StyleMenu(open: true) {\n  MenuItem(\"Plain Text\", checked: true)\n  MenuItem(\"Bold\").bold()\n  MenuItem(\"Italic\").italic()\n  MenuItem(\"Underline\").underline()\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "TeachWindow",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "title": "Untitled",
+    "variant": "document"
+   },
+   "variants": [],
+   "doc": "The Teach text editor's document window; put FontMenu, SizeMenu and StyleMenu in the MenuBar and text in several fonts (.fontDesign(.serif), .monospaced()), sizes and styles",
+   "own": true,
+   "sample": "TeachWindow(\"Recipes\") {\n  ScrollArea {\n    VStack(alignment: .leading, spacing: 4) {\n      Text(\"Apple Pie\").font(.system(size: 22)).fontDesign(.serif).bold()\n      Text(\"Six apples, peeled and sliced.\").italic()\n      Text(\"Bake at 375 for 45 minutes.\").underline()\n      Text(\"Serves 8\").monospaced()\n    }\n  }\n}\n.frame(width: 300, height: 180)",
    "variants_sample": null
   },
   {

@@ -4,7 +4,7 @@
 
 **Imitates:** Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993) System 6.0.1 · **Pack id:** `gsos` · **Selected by:** `pack="gsos"`, `import GSOS`, `import AppleIIgs`, `import IIgs` · **Default device:** desktop (window chrome)
 
-38 own elements, plus 124 core elements in this pack's style.
+55 own elements, plus 124 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -12,6 +12,25 @@ defaults and variants.
 ## Pack elements
 
 <div class="ref-grid" markdown>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `AboutBox`
+
+The About the Finder box drawn in place: name, version and the memory figures (LabeledContent children)
+
+<p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>inline: True</code>, <code>message: &quot;Version 6.0.1&quot;</code>, <code>title: &quot;Finder&quot;</code>, <code>variant: &quot;about&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+AboutBox("Finder", message: "Version 6.0.1") {
+  LabeledContent("Total memory:", value: "4,096K")
+  LabeledContent("Used by System:", value: "1,152K")
+  LabeledContent("Largest free block:", value: "2,688K")
+  Text("Copyright 1986-1992 Apple Computer, Inc.").font(.footnote)
+}
+```
+
+</div>
 
 <div class="ref-card ref-card--wide" markdown>
 
@@ -29,14 +48,35 @@ Alert("Title") { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `AliasIcon`
+
+An alias: the original's icon (kind: document, folder, application) with its name in italics
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;doc&quot;</code>, <code>kind: &quot;document&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+AliasIcon("Letters", kind: "folder")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `AppleMenu`
 
-The Apple menu at the left (a neutral colour glyph, not the logo); open: true shows the desk accessories
+The Apple menu at the left: the six-colour striped glyph (a neutral shape standing in for the logo, ADR-16); open: true shows the desk accessories
 
 <p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>icon: &quot;circle&quot;</code></p>
 
 ```mockitdown pack="gsos" device="fit" source="true"
-AppleMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
+AppleMenu(open: true) {
+  MenuItem("About the Finder...")
+  Separator()
+  MenuItem("Calculator")
+  MenuItem("Control Panel")
+  MenuItem("Find File")
+  MenuItem("Keyboard")
+}
 ```
 
 </div>
@@ -51,6 +91,27 @@ An application (S16) icon
 
 ```mockitdown pack="gsos" device="fit" source="true"
 ApplicationIcon("Title")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `BootScreen`
+
+The boot screen on the screen device: the striped glyph above the welcome text, a ProgressBar, and the loaded extensions' ExtensionIcon along the lower left
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>title: &quot;Welcome to the IIGS&quot;</code>, <code>variant: &quot;boot&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+BootScreen() {
+  ProgressBar(value: 0.6)
+  ExtensionIcon("speaker")
+  ExtensionIcon("printer")
+  ExtensionIcon("keyboard")
+  ExtensionIcon("clock")
+}
+.frame(width: 360, height: 240)
 ```
 
 </div>
@@ -74,6 +135,29 @@ HStack(alignment: .top, spacing: 24) {
 
 <div class="ref-card" markdown>
 
+### `Calculator`
+
+The Calculator desk accessory: a display LineEdit over a Grid of keypad Buttons
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>title: &quot;Calculator&quot;</code>, <code>variant: &quot;nda&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+Calculator() {
+  LineEdit(text: "1986")
+  Grid(columns: 4, spacing: 4) {
+    Button("C"); Button("="); Button("/"); Button("*")
+    Button("7"); Button("8"); Button("9"); Button("-")
+    Button("4"); Button("5"); Button("6"); Button("+")
+    Button("1"); Button("2"); Button("3"); Button(".")
+  }
+}
+.frame(width: 200)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `CheckBox`
 
 A check box (checked shows an X)
@@ -90,12 +174,48 @@ CheckBox("Label")
 
 ### `ControlPanel`
 
-The Control Panel NDA window: a CDev list at the left, the selected CDev at the right
+The Control Panel NDA window: a list of ControlPanelItem at the left, the selected item's settings at the right
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>title: &quot;Control Panel&quot;</code>, <code>variant: &quot;nda&quot;</code></p>
 
 ```mockitdown pack="gsos" device="fit" source="true"
-ControlPanel() { Text("Content"); Button("Action") }
+ControlPanel() {
+  HStack(alignment: .top, spacing: 12) {
+    ListControl {
+      ControlPanelItem("General", icon: "gear").selected()
+      ControlPanelItem("Monitor", icon: "square")
+      ControlPanelItem("Sound", icon: "speaker")
+      ControlPanelItem("Mouse", icon: "app")
+      ControlPanelItem("Keyboard", icon: "keyboard")
+      ControlPanelItem("Clock", icon: "clock")
+      ControlPanelItem("Printer", icon: "printer")
+      ControlPanelItem("Slots", icon: "square.grid.2x2")
+      ControlPanelItem("RAM", icon: "cube")
+    }
+    .frame(width: 130)
+    VStack(alignment: .leading, spacing: 8) {
+      Text("General").bold()
+      RadioGroup("Display:", items: ["Color", "Monochrome"], selection: 0)
+      CheckBox("Shift key caps lock", isOn: true)
+      Slider("Cursor blink:", value: 0.5)
+    }
+  }
+}
+.frame(width: 380)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `ControlPanelItem`
+
+An item of the Control Panel list (General, Monitor, Sound …); icon:, .selected()
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+ControlPanelItem("Sound", icon: "speaker")
 ```
 
 </div>
@@ -118,12 +238,22 @@ DefaultButton("Label")
 
 ### `Desktop`
 
-The Finder desktop (dithered pattern). Put a MenuBar first, then place windows and icons with .position(x:y:)
+The Finder desktop (dithered pattern). Put a MenuBar first; volume icons (HardDisk, Disk35, Disk525, RamDisk) left unpositioned stack down the right edge, the TrashIcon at the bottom right; place windows and other icons with .position(x:y:)
 
 <p class="ref-props">role <code>canvas</code></p>
 
 ```mockitdown pack="gsos" device="fit" source="true"
-Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+Desktop() {
+  MenuBar { AppleMenu(); MenuTitle("File"); MenuTitle("Edit"); MenuTitle("View"); MenuTitle("Special") }
+  HardDisk("System.Disk")
+  Disk35("AppleWorks")
+  Disk525("Disk 5.25 #1")
+  Disk525("Disk 5.25 #2")
+  RamDisk("RAM5")
+  AliasIcon("Letters").position(x: 60, y: 70)
+  TrashIcon()
+}
+.frame(width: 360, height: 400)
 ```
 
 </div>
@@ -158,6 +288,34 @@ Disk("Title")
 
 <div class="ref-card" markdown>
 
+### `Disk35`
+
+A 3.5-inch disk icon
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;archivebox&quot;</code>, <code>kind: &quot;floppy&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+Disk35("AppleWorks")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Disk525`
+
+A 5.25-inch drive (one per drive, shown whether or not a disk is in it)
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;archivebox&quot;</code>, <code>kind: &quot;floppy525&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+Disk525("Disk 5.25 #1")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `DocumentIcon`
 
 A document icon
@@ -166,6 +324,42 @@ A document icon
 
 ```mockitdown pack="gsos" device="fit" source="true"
 DocumentIcon("Title")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `ExtensionIcon`
+
+A loaded extension's icon in the BootScreen's row (an icon name)
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;app&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+ExtensionIcon("speaker")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FindFile`
+
+The Find File desk accessory: a search LineEdit, the Find button and the results ListControl
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>title: &quot;Find File&quot;</code>, <code>variant: &quot;nda&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+FindFile() {
+  HStack { LineEdit(text: "Letter"); DefaultButton("Find") }
+  ListControl {
+    ListItem("Letter.Mom").selected()
+    ListItem("Letter.Bank")
+  }
+  .frame(height: 60)
+}
+.frame(width: 260)
 ```
 
 </div>
@@ -221,7 +415,26 @@ A folder icon
 <p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;folder&quot;</code>, <code>kind: &quot;folder&quot;</code></p>
 
 ```mockitdown pack="gsos" device="fit" source="true"
-Folder("Title")
+Folder("Games").iconColor(.red)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FontMenu`
+
+Teach's Font menu; FontMenu(open: true) { MenuItem("Shaston") … }
+
+<p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code>, <code>label: &quot;Font&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+FontMenu(open: true) {
+  MenuItem("Courier")
+  MenuItem("Helvetica")
+  MenuItem("Shaston", checked: true)
+  MenuItem("Times")
+}
 ```
 
 </div>
@@ -264,6 +477,50 @@ The Finder window info bar: InfoBar("9 items", "312K available")
 
 ```mockitdown pack="gsos" device="fit" source="true"
 InfoBar("Label", "Value") { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KeyboardNDA`
+
+The on-screen keyboard desk accessory: rows of Kbd keys
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>title: &quot;Keyboard&quot;</code>, <code>variant: &quot;nda&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+KeyboardNDA() {
+  VStack(spacing: 2) {
+    HStack(spacing: 2) { Kbd("1"); Kbd("2"); Kbd("3"); Kbd("4"); Kbd("5"); Kbd("6"); Kbd("7"); Kbd("8") }
+    HStack(spacing: 2) { Kbd("Q"); Kbd("W"); Kbd("E"); Kbd("R"); Kbd("T"); Kbd("Y"); Kbd("U"); Kbd("I") }
+    HStack(spacing: 2) { Kbd("A"); Kbd("S"); Kbd("D"); Kbd("F"); Kbd("G"); Kbd("H"); Kbd("J"); Kbd("K") }
+    HStack(spacing: 2) { Kbd("Z"); Kbd("X"); Kbd("C"); Kbd("V"); Kbd("B"); Kbd("N"); Kbd("M"); Kbd("return") }
+  }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Launcher`
+
+The Launcher of application disks without the Finder: a window listing the disk's applications (ListControl) with Launch and Quit buttons, under a MenuBar
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>title: &quot;Launcher&quot;</code>, <code>variant: &quot;document&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+Launcher("/AppleWorks.GS") {
+  ListControl {
+    ListItem("AppleWorks GS").selected()
+    ListItem("Paintworks Gold")
+    ListItem("Teach")
+  }
+  .frame(height: 90)
+  HStack { Button("Launch"); Spacer(); Button("Disk"); Button("Quit") }.padding(8)
+}
+.frame(width: 300)
 ```
 
 </div>
@@ -319,7 +576,15 @@ The menu bar: AppleMenu(), MenuTitle("File") …, Spacer(), Text(…)
 <p class="ref-props">role <code>toolbar</code></p>
 
 ```mockitdown pack="gsos" device="fit" source="true"
-MenuBar() { Button("Save"); Button("Share") }
+MenuBar() {
+  AppleMenu()
+  MenuTitle("File")
+  MenuTitle("Edit")
+  MenuTitle("View")
+  MenuTitle("Special")
+  MenuTitle("Color")
+}
+.frame(width: 360)
 ```
 
 </div>
@@ -436,6 +701,20 @@ RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `RamDisk`
+
+The RAM disk (/RAM5)
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;cube&quot;</code>, <code>kind: &quot;ramdisk&quot;</code>, <code>title: &quot;RAM5&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+RamDisk("RAM5")
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `ScrollArea`
@@ -469,6 +748,39 @@ Separator()
 
 </div>
 
+<div class="ref-card ref-card--wide" markdown>
+
+### `ShutDownScreen`
+
+The shut-down screen on the screen device: the message with Restart and Shut Down buttons
+
+<p class="ref-props">role <code>dialog</code> · arguments <code>message</code> · defaults <code>buttons: [&quot;Restart&quot;, &quot;Shut Down&quot;]</code>, <code>inline: True</code>, <code>message: &quot;You may now turn off your Apple IIGS safely, or restart it.&quot;</code>, <code>primary: &quot;Restart&quot;</code>, <code>variant: &quot;shutdown&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+ShutDownScreen()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `SizeMenu`
+
+Teach's Size menu
+
+<p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code>, <code>label: &quot;Size&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+SizeMenu(open: true) {
+  MenuItem("9 Point")
+  MenuItem("12 Point", checked: true)
+  MenuItem("18 Point")
+  MenuItem("24 Point")
+}
+```
+
+</div>
+
 <div class="ref-card" markdown>
 
 ### `Slider`
@@ -493,6 +805,49 @@ A Note Pad note
 
 ```mockitdown pack="gsos" device="fit" source="true"
 StickyNote("Text")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `StyleMenu`
+
+Teach's Style menu: each style drawn in itself
+
+<p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code>, <code>label: &quot;Style&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+StyleMenu(open: true) {
+  MenuItem("Plain Text", checked: true)
+  MenuItem("Bold").bold()
+  MenuItem("Italic").italic()
+  MenuItem("Underline").underline()
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `TeachWindow`
+
+The Teach text editor's document window; put FontMenu, SizeMenu and StyleMenu in the MenuBar and text in several fonts (.fontDesign(.serif), .monospaced()), sizes and styles
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>title: &quot;Untitled&quot;</code>, <code>variant: &quot;document&quot;</code></p>
+
+```mockitdown pack="gsos" device="fit" source="true"
+TeachWindow("Recipes") {
+  ScrollArea {
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Apple Pie").font(.system(size: 22)).fontDesign(.serif).bold()
+      Text("Six apples, peeled and sliced.").italic()
+      Text("Bake at 375 for 45 minutes.").underline()
+      Text("Serves 8").monospaced()
+    }
+  }
+}
+.frame(width: 300, height: 180)
 ```
 
 </div>

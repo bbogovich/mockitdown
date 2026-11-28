@@ -1,16 +1,45 @@
-// gsos own elements: ModalDialog, NDAWindow, PopupMenu, ProgressBar, RadioButton, RadioGroup, ScrollArea, Separator, Slider, StickyNote, TextEdit, TextField
+// gsos own elements: FontMenu, Frame, HardDisk, InfoBar, KeyboardNDA, Launcher, LineEdit, ListControl, ListItem, MenuBar, MenuItem, MenuTitle
 VStack(alignment: .leading, spacing: 12) {
-  ModalDialog("Title") { Text("Content"); Button("Action") }
-  NDAWindow("Title") { Text("Content"); Button("Action") }
-  PopupMenu("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  ProgressBar("Label")
-  RadioButton("Label")
-  RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  ScrollArea() { Text("Content"); Button("Action") }
-  Separator()
-  Slider("Label")
-  StickyNote("Text")
-  TextEdit("Text")
-  TextField("Placeholder")
+  FontMenu(open: true) {
+  MenuItem("Courier")
+  MenuItem("Helvetica")
+  MenuItem("Shaston", checked: true)
+  MenuItem("Times")
+}
+  Frame("Title") { Text("Content"); Button("Action") }
+  HardDisk("Title")
+  InfoBar("Label", "Value") { Text("Content"); Button("Action") }
+  KeyboardNDA() {
+  VStack(spacing: 2) {
+    HStack(spacing: 2) { Kbd("1"); Kbd("2"); Kbd("3"); Kbd("4"); Kbd("5"); Kbd("6"); Kbd("7"); Kbd("8") }
+    HStack(spacing: 2) { Kbd("Q"); Kbd("W"); Kbd("E"); Kbd("R"); Kbd("T"); Kbd("Y"); Kbd("U"); Kbd("I") }
+    HStack(spacing: 2) { Kbd("A"); Kbd("S"); Kbd("D"); Kbd("F"); Kbd("G"); Kbd("H"); Kbd("J"); Kbd("K") }
+    HStack(spacing: 2) { Kbd("Z"); Kbd("X"); Kbd("C"); Kbd("V"); Kbd("B"); Kbd("N"); Kbd("M"); Kbd("return") }
+  }
+}
+  Launcher("/AppleWorks.GS") {
+  ListControl {
+    ListItem("AppleWorks GS").selected()
+    ListItem("Paintworks Gold")
+    ListItem("Teach")
+  }
+  .frame(height: 90)
+  HStack { Button("Launch"); Spacer(); Button("Disk"); Button("Quit") }.padding(8)
+}
+.frame(width: 300)
+  LineEdit("Placeholder")
+  ListControl() { Text("First item"); Text("Second item") }
+  ListItem("Title")
+  MenuBar() {
+  AppleMenu()
+  MenuTitle("File")
+  MenuTitle("Edit")
+  MenuTitle("View")
+  MenuTitle("Special")
+  MenuTitle("Color")
+}
+.frame(width: 360)
+  MenuItem("Label")
+  MenuTitle("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
 }
 .padding()
