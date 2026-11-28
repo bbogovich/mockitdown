@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.79
+impl_version: 0.3.80
 status: draft
 updated: 2026-11-28
 page_id: IMPL.PACKS
@@ -163,6 +163,29 @@ Every new element and `Desktop`, `ControlPanel`, `Folder`, `MenuBar` and `AppleM
 `sample`. The gallery example is `shared/patterns/gsos-finder-desktop.mockitdown` (device `screen`, chrome
 `none`), also the conformance case `gsos-screen`. Tests: IT-75.
 
+## Amiga Workbench 1.3 — `shared/packs/amiga/` (R-PACK-019)
+
+A pack of its own, written over existing roles with no renderer change and no stylesheet partial (none of its
+rules repeats another pack's). Every colour of a window part is one of four tokens, `wb-blue` `#0055aa`,
+`wb-white`, `wb-black` and `wb-orange` `#ff8800`, through named part tokens (`title-bg`, `hilite-bg`, `well`,
+`knob` …); the dark set is a copy of the light set, so the base pack's dark values never show. The gadgets are
+custom properties declared on `.mkd-pack-amiga .mkd-frame` — `--amiga-close`, `--amiga-depth` (both depth
+gadgets in one 48-pixel box) and `--amiga-size` — each a stack of gradient layers ending in white, reused by
+the window chrome, the `Window` header's `::before` / `::after`, the requester header and the screen title bar.
+
+| Part | Elements (role) | Rule |
+|---|---|---|
+| Screen | `WorkbenchScreen` (canvas), `ScreenTitleBar`, `MenuStrip` (toolbar), `Menu` (menu) | a flex column aligned to the end: unpositioned icons line up down the right edge; the title bar's text blue, its depth gadgets drawn by `::after`; the strip is the top 20 px of its box (two background layers), so padding under it leaves room for an open menu |
+| Windows | `Window` (card, `workbench`, `drawer`, `tool`), `Shell` (`shell`), `Clock` (`clock`), `Preferences` (`tool`) | white frame (`border-width: 2px 1px`), the header filled `title-bg`, `[data-state="inactive"]` (`.inactive()`) `title-inactive-bg`; the sizing gadget is the body's `::after`; `workbench` and `drawer` draw the proportional gadgets as the card's `::before` (right) and `::after` (bottom); the Shell's last line ends in an orange block cursor; the Clock's face is a conic and radial gradient stack on the card's `::after` |
+| Menus | `MenuItem`, `CheckMarkItem` (menuitem, `checked: true`) | black on white, `[data-state="hover"]` (`.highlighted()`) orange; a disabled item covered by a 2 × 4 px dot pattern; the shortcut's `::before` draws the outlined "A" of the Amiga key (ADR-16.D1) |
+| Gadgets | `BoolGadget` (button), `StringGadget` (textfield), `PropGadget` (slider) | buttons, check boxes and radio boxes share one bevel rule (white top left, black bottom right); a focused string gadget ends in the orange cursor; the slider track's side borders are well-coloured and half a knob wide, so the knob stays inside at 0 and 1, and its white frame is drawn by shadows |
+| Icons | `DiskIcon`, `RamDiskIcon`, `DrawerIcon`, `ToolIcon`, `ProjectIcon`, `TrashcanIcon` (label, `kind:`) | shapes drawn by `::before` / `::after` in white, black and orange; a selected icon is complemented by `filter: invert(1) hue-rotate(180deg)` |
+| Requesters | `Requester`, `GuruMeditation` (dialog, `inline: true`) | the requester is a window titled "System Request" with its buttons at the two bottom corners (`justify-content: space-between`); the Guru alert is red (`guru-red`) on black with an 8 × 6 px red border, the screen behind it black (`.mkd-screen:has(…)`) |
+
+The pack declares samples for twelve of its elements. The gallery example is
+`shared/patterns/amiga-workbench-screen.mockitdown` (device `desktop`, chrome `none`), also the conformance case
+`amiga-screen`. Tests: IT-75.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -191,3 +214,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.23 | 2026-11-27 | Site packs with `@import` refused; built-in copies resolved from partials (R-PACK-018) (#54) |
 | 0.3.78 | 2026-11-28 | Windows 1.0 in its default colours (R-PACK-020) (#64) |
 | 0.3.79 | 2026-11-28 | GS/OS beyond the Finder window (R-PACK-021) (#65) |
+| 0.3.80 | 2026-11-28 | Amiga Workbench 1.3 (R-PACK-019) (#66) |

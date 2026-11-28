@@ -162,7 +162,7 @@ R-PACK-015 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI presentations
 R-PACK-016 | requirements | active | 0.14.0 r11 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
 R-PACK-018 | requirements | active | 0.12.12 r5 | PACK.4 | Stylesheet partials
-R-PACK-019 | requirements | active | 0.12.12 r5 | PACK.5 | Amiga Workbench pack
+R-PACK-019 | requirements | active | 0.15.1 r6 | PACK.5 | Amiga Workbench pack
 R-PACK-020 | requirements | active | 0.14.6 r6 | PACK.5 | Windows 1.0 in its default colours
 R-PACK-021 | requirements | active | 0.15.0 r7 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
 R-PACK-022 | requirements | active | 0.12.12 r5 | PACK.5 | Atari ST GEM pack
