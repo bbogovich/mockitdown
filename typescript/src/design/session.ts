@@ -13,43 +13,37 @@
  * {@link DesignSession.redo} revert and reapply one step with the selection from before and after it,
  * and changes made with one coalescing key in quick succession form one step.
  *
- * The commands on the selection (R-EDIT-008) are methods too: {@link DesignSession.duplicate},
- * {@link DesignSession.copy}, {@link DesignSession.cut}, {@link DesignSession.paste},
- * {@link DesignSession.moveUp} and {@link DesignSession.moveDown}, each one step of the history, and
- * {@link DesignSession.selectRange} and {@link DesignSession.toggleSelected} for Shift- and
- * Cmd/Ctrl-click.
- *
- * The types and constants are in `session-types.ts`, the pure helpers in `session-helpers.ts`, the
- * command planners (pure functions reading the session through `PlanContext`) in `command-plans.ts`,
- * the undo history (steps, cursor, coalescing, limit; restoring through `HistoryHost`) in `history.ts`;
- * this module re-exports the public names, applies the plans, restores the steps and holds every
- * editing rule.
+ * The session's parts, none of which imports this module: `session-types.ts` (types, constants),
+ * `session-helpers.ts` (pure helpers), `command-plans.ts` (the commands' planners, reading the session
+ * through `PlanContext`), `drop-checks.ts` (drag and drop), `history.ts` (the undo history, restoring
+ * through `HistoryHost`), `mockup-ops.ts` (each mockup's state and the mockup operations, through
+ * `MockupHost`) and `section-ops.ts` (the sections, through `SectionHost`). Only the session calls them,
+ * so it stays the single owner of every editing rule (A-WEB-5.K2); this module re-exports the public names.
  */
 
-import { check } from "../core/api.js";
-import { assetsLoaded } from "../core/assets.js";
-import { Diagnostic, MockitdownError } from "../core/diagnostics.js";
-import type { RenderOptions } from "../core/options.js";
-import { registry } from "../core/packs/registry.js";
-import { canContain, holdsChildren, rolesLoaded } from "../core/roles.js";
-import { bodySiblings, edit, nodeCode, statementChildren, stringLiteral, type EditIndex, type EditOp, type EditRefusal, type EditResult } from "../core/syntax/edit.js";
+import type { Diagnostic } from "../core/diagnostics.js";
+import { edit, nodeCode, stringLiteral, type EditIndex, type EditOp, type EditRefusal, type EditResult } from "../core/syntax/edit.js";
 import { firstText } from "../core/syntax/sample.js";
-import { parseTree, reparse, type SyntaxTree, type TextEdit, type ViewNode } from "../core/syntax/tree.js";
-import { accepts, checkExtractSelection, packElement, planConvert, planExtract, planUnwrap, planWrap, selectedNodes } from "./command-plans.js";
+import { reparse, type SyntaxTree, type TextEdit, type ViewNode } from "../core/syntax/tree.js";
+import {
+  planConvert, planDuplicate, planExtract, planMove, planPaste, planUnwrap, planWrap, selectedNodes, selectionCommands,
+} from "./command-plans.js";
+import { checkDropIn, childrenIn, containerIn, dropPositionIn } from "./drop-checks.js";
 import { History } from "./history.js";
 import { findMockup, mockupOptions, mockupPack, type DesignDocument, type DesignMockup, type DesignSection, type DesignView } from "./document.js";
-import { duplicateMockupName, NEW_MOCKUP_CODE, newMockupName, newMockupPlace, renameRefusal } from "./frames.js";
+import { NEW_MOCKUP_CODE } from "./frames.js";
 import type { CanvasBox, CanvasView } from "./canvas.js";
-import { documentView, framesInside, sectionAround, sectionNameRefusal } from "./sections.js";
+import * as mockupOps from "./mockup-ops.js";
+import { MockupStates, type MockupHost } from "./mockup-ops.js";
+import { saveView, Sections } from "./section-ops.js";
 import {
-  diff, freshIdentifiers, insertedNode, notPlaced, pastedViews, sameDiagnostics, sameList, sentence, siblingGroup, usedIdentifiers,
+  afterDelete, diff, insertedNode, rangeSelection, sameList, siblingGroup, toggledSelection,
 } from "./session-helpers.js";
 import {
-  COMMANDS, HISTORY_LIMIT, TRANSPARENT, WRAP_DEFAULT,
+  COMMANDS, HISTORY_LIMIT, WRAP_DEFAULT,
   type CommandArgs, type CommandName, type CommandPlan, type CutResult, type DesignCommand, type DesignListener, type DesignNotification,
   type DesignSessionOptions, type DragSource, type DropCheck, type DropPosition, type DropZone, type FrameMeasure, type HistoryOptions,
-  type MockupState, type MockupStep, type OpOf, type Pending, type Place, type Refused, type SectionsSnapshot,
-  type SelectAfter, type Snapshot,
+  type MockupState, type OpOf, type Place, type Refused, type SelectAfter,
 } from "./session-types.js";
 
 export {
@@ -58,7 +52,6 @@ export {
   type DesignNotificationKind, type DesignSessionOptions, type DragSource, type DropCheck, type DropPosition, type DropZone, type FrameMeasure,
   type HistoryOptions, type Refused,
 } from "./session-types.js";
-
 
 /** The shared state of the design tools (C1). */
 export class DesignSession {
@@ -70,18 +63,18 @@ export class DesignSession {
   measure: FrameMeasure | null;
   /** The design document: the live object, changed in place by the session. */
   readonly document: DesignDocument;
-  private readonly renderOptions: Partial<RenderOptions>;
-  private readonly states = new Map<DesignMockup, MockupState>();
+  /** Each mockup's last valid tree and diagnostics (C2; `mockup-ops.ts`). */
+  private readonly states: MockupStates;
   private readonly listeners = new Set<DesignListener>();
   private activeName: string | null;
   private selected: string[] = [];
   private hoveredId: string | null = null;
   /** The undo history (R-EDIT-007), which restores a step through this session. */
   private readonly history: History;
-  /** The current section (R-TOOL-014.C11), held as the object so that it follows its index. */
-  private current: DesignSection | null = null;
-  /** Whether the document was opened with `sections`, which deleting its last section then keeps (R-TOOL-014.C15). */
-  private readonly openedWithSections: boolean;
+  /** What the mockup operations (`mockup-ops.ts`) read and call of this session. */
+  private readonly host: MockupHost;
+  /** The sections and the current section (R-TOOL-014.C11; `section-ops.ts`). */
+  private readonly sectionOps: Sections;
 
   /**
    * A session over `document`. The active mockup is the one the document's `view.active` names, else
@@ -89,17 +82,37 @@ export class DesignSession {
    */
   constructor(document: DesignDocument, options: DesignSessionOptions = {}) {
     this.document = document;
-    this.renderOptions = { ...(options.renderOptions ?? {}) };
+    this.states = new MockupStates(document, options.renderOptions ?? {}, (n) => this.notify(n));
     this.measure = options.measure ?? null;
     const now = options.now ?? Date.now;
     this.history = new History({
       now: () => now(),
       place: () => this.place(),
-      snapshot: (mockup, list) => this.snapshot(mockup, list),
-      restore: (step, snap, place, edits) => this.restore(step, snap, place, edits),
-      restoreSections: (snap) => this.restoreSections(snap),
+      snapshot: (mockup, list) => mockupOps.snapshot(this.host, mockup, list),
+      restore: (step, snap, place, edits) => mockupOps.restore(this.host, step, snap, place, edits),
+      restoreSections: (snap) => this.sectionOps.restore(snap),
     }, options.historyLimit ?? HISTORY_LIMIT);
-    this.openedWithSections = document.sections !== undefined;
+    const box = (m: DesignMockup): CanvasBox => mockupOps.frameBox(m, this.measure);
+    const notify = (n: DesignNotification): void => this.notify(n);
+    const place = (): Place => this.place();
+    this.host = {
+      document, history: this.history, box, notify, place,
+      active: () => this.activeName,
+      setActiveName: (name) => void (this.activeName = name),
+      activate: (name) => void this.setActive(name),
+      selection: () => this.selected,
+      hovered: () => this.hoveredId,
+      selectNow: (mockup, nodes) => this.selectNow(mockup, nodes),
+      afterCodeChange: (name, state) => this.afterCodeChange(name, state),
+      unhover: (mockup) => this.unhover(mockup),
+      mockup: (name) => this.mockup(name),
+      tree: (name) => this.tree(name),
+      states: this.states,
+    };
+    this.sectionOps = new Sections({
+      document, history: this.history, box, notify, place,
+      activeMockup: () => (this.activeName === null ? null : this.mockup(this.activeName)),
+    });
     const viewActive = document.view?.active;
     this.activeName = typeof viewActive === "string" && findMockup(document, viewActive)
       ? viewActive
@@ -204,7 +217,7 @@ export class DesignSession {
    * anything: what the inspector compares before it applies a value (R-TOOL-007.C9).
    */
   diagnosticsOf(name: string, code: string): Diagnostic[] {
-    return this.mockup(name) ? this.check(name, code) : [];
+    return this.mockup(name) ? this.states.check(name, code) : [];
   }
 
   /**
@@ -233,14 +246,8 @@ export class DesignSession {
     if (name === this.activeName) return { mockup: name };
     this.activeName = name;
     this.notify({ kind: "active", detail: { mockup: name } });
-    if (this.selected.length) {
-      this.selected = [];
-      this.notify({ kind: "select", detail: { mockup: name, nodes: [] } });
-    }
-    if (this.hoveredId !== null) {
-      this.hoveredId = null;
-      this.notify({ kind: "hover", detail: { mockup: name, node: null } });
-    }
+    if (this.selected.length) this.selectNow(name, []);
+    this.unhover(name);
     return { mockup: name };
   }
 
@@ -264,10 +271,7 @@ export class DesignSession {
       if (siblingGroup(tree!, n) !== group) return { error: `${nodes[0].ordinal} and ${n.ordinal} are not siblings` };
     }
     const selection = nodes.map((n) => n.id);
-    if (!sameList(selection, this.selected)) {
-      this.selected = selection;
-      this.notify({ kind: "select", detail: { mockup: name, nodes: [...selection] } });
-    }
+    if (!sameList(selection, this.selected)) this.selectNow(name, selection);
     return { selection: [...selection] };
   }
 
@@ -295,26 +299,15 @@ export class DesignSession {
   }
 
   /**
-   * Delete the selected nodes as one change (R-EDIT-002.C6), the command behind Delete and Backspace in
-   * the composite designer (R-TOOL-003.C11), then select the statement after the last of them in their
-   * body that is not deleted, else the one before it, else their parent view node (none at the top
-   * level). It notifies one `change`, then one `select` with the new selection, and is refused, changing
-   * nothing, when nothing is selected or the remove operation is refused.
+   * Delete the selected nodes as one change (R-EDIT-002.C6; Delete and Backspace, R-TOOL-003.C11) and
+   * select the statement after them ({@link afterDelete}): one `change`, then one `select`. Refused,
+   * changing nothing, when nothing is selected or the remove operation is refused.
    */
   delete(): EditResult | EditRefusal {
     const name = this.activeName;
     if (name === null) return { error: "there is no active mockup", diagnostics: [] };
     if (!this.selected.length) return { error: "nothing is selected", diagnostics: [] };
-    const tree = this.tree(name);
-    const nodes = this.selected.map((id) => tree?.byId(id)).filter((n): n is ViewNode => !!n).sort((a, b) => a.first - b.first);
-    let next: ViewNode | null = null;
-    const last = nodes[nodes.length - 1];
-    const body = tree && last ? bodySiblings(tree, last) : null;
-    if (last && body) {
-      const kept = body.filter((n) => !nodes.includes(n));
-      next = kept.find((n) => n.first > last.first) ?? [...kept].reverse().find((n) => n.first < last.first) ?? last.parent;
-    }
-    return this.applyOp({ op: "remove", nodes: [...this.selected] }, next ? [next.id] : []);
+    return this.applyOp({ op: "remove", nodes: [...this.selected] }, afterDelete(this.tree(name), this.selected));
   }
 
   /**
@@ -365,36 +358,18 @@ export class DesignSession {
 
   // --- commands on the selection (R-EDIT-008) -----------------------------------------------------
 
-  /**
-   * Shift-click (C8): select the siblings from the selection's first node to `node`, both included, the
-   * first node staying first; with no selection, or when `node` is not its sibling, `node` alone.
-   */
+  /** Shift-click (C8): select the siblings from the selection's first node to `node` ({@link rangeSelection}). */
   selectRange(node: string): { selection: string[] } | Refused {
     const found = this.clicked(node);
     if ("error" in found) return found;
-    const { tree, target } = found;
-    const anchor = this.selected.length ? tree.byId(this.selected[0]!) : null;
-    const group = siblingGroup(tree, target);
-    if (!anchor || siblingGroup(tree, anchor) !== group) return this.select([target.id]);
-    const siblings = tree.nodes.filter((n) => siblingGroup(tree, n) === group).sort((a, b) => a.first - b.first);
-    const a = siblings.indexOf(anchor);
-    const b = siblings.indexOf(target);
-    const range = a <= b ? siblings.slice(a, b + 1) : siblings.slice(b, a + 1).reverse();
-    return this.select(range.map((n) => n.id));
+    return this.select(rangeSelection(found.tree, this.selected, found.target));
   }
 
-  /**
-   * Cmd/Ctrl-click (C8): add `node` to the selection, or remove it when it is selected; a node that is
-   * not a sibling of the selection replaces it.
-   */
+  /** Cmd/Ctrl-click (C8): add `node` to the selection or remove it from it ({@link toggledSelection}). */
   toggleSelected(node: string): { selection: string[] } | Refused {
     const found = this.clicked(node);
     if ("error" in found) return found;
-    const { tree, target } = found;
-    if (this.selected.includes(target.id)) return this.select(this.selected.filter((id) => id !== target.id));
-    const anchor = this.selected.length ? tree.byId(this.selected[0]!) : null;
-    if (!anchor || siblingGroup(tree, anchor) !== siblingGroup(tree, target)) return this.select([target.id]);
-    return this.select([...this.selected, target.id]);
+    return this.select(toggledSelection(found.tree, this.selected, found.target));
   }
 
   /**
@@ -420,148 +395,48 @@ export class DesignSession {
     return { ...r, text };
   }
 
-  /**
-   * Insert a copy of each selected node directly after it (C1), as one step, and select the copies.
-   * In a copy, each `.id("x")` becomes `.id("x-copy")`, or `.id("x-copy-<n>")` with the smallest `n`
-   * from 2 that is free (C2). Refused when nothing is selected or a selected node is not placed among its
-   * parent's children (an argument, a modifier's content, a struct body).
-   */
+  /** Insert a copy of each selected node directly after it (C1, C2: `.id("x")` becoming `x-copy`), as one step, and select the copies. */
   duplicate(): EditResult | EditRefusal {
-    const name = this.activeName;
-    const tree = name === null ? null : this.tree(name);
-    if (name === null || !tree) return { error: "there is no active mockup", diagnostics: [] };
-    const nodes = selectedNodes(this, tree);
-    if (!nodes.length) return { error: "nothing is selected", diagnostics: [] };
-    const used = usedIdentifiers(tree);
-    const ops: OpOf[] = [];
-    for (const n of nodes) {
-      if (statementChildren(tree, n.parent).indexOf(n) < 0) return { error: notPlaced(n), diagnostics: [] };
-      const code = freshIdentifiers(nodeCode(tree, n), used);
-      const id = n.id;
-      ops.push((t) => {
-        const at = t.byId(id)!;
-        return { op: "insert", parent: at.parent?.id ?? null, index: statementChildren(t, at.parent).indexOf(at) + 1, code };
-      });
-    }
-    // Copies are inserted from the last node backwards, so that each finds its original where it was.
-    return this.applyOps(name, ops.reverse(), "inserted");
+    return this.runPlan((tree) => planDuplicate(this, tree));
   }
 
   /**
-   * Insert the views `text` holds (C5), in order, as one step, and select them: as the last children of
-   * the selected node when exactly one is selected and it is a container whose role accepts every
-   * pasted element (R-PACK-016, with the active mockup's pack); else directly after the last selected
-   * node; else (nothing selected, or a node not placed among its parent's children) at the end of the
-   * mockup's top level. A pasted `.id("x")` the mockup already uses becomes `x-copy` (or `x-copy-<n>`)
-   * as in {@link duplicate}, and one it does not use is kept (C11). Text that does not parse, or holds anything but views (an import, a directive,
-   * a struct, a `let`), is refused with its diagnostics and records no step (C6).
+   * Insert the views `text` holds (C5, C11), in order, as one step, and select them: inside the one
+   * selected container that accepts them, else after the last selected node, else at the end of the top
+   * level. Text that does not parse or holds anything but views is refused, recording no step (C6).
    */
   paste(text: string): EditResult | EditRefusal {
-    const name = this.activeName;
-    const tree = name === null ? null : this.tree(name);
-    if (name === null || !tree) return { error: "there is no active mockup", diagnostics: [] };
-    const views = pastedViews(text);
-    if ("error" in views) return views;
-    const used = usedIdentifiers(tree);
-    const codes = views.codes.map((c) => freshIdentifiers(c, used));
-    const nodes = selectedNodes(this, tree);
-    const pack = mockupPack(this.document, name) ?? "base";
-    const only = nodes.length === 1 ? nodes[0]! : null;
-    let ops: OpOf[];
-    if (only && accepts(this, tree, only, views.elements, pack)) {
-      ops = codes.map((code) => () => ({ op: "insert", parent: only.id, index: "end", code }));
-    } else {
-      const last = nodes[nodes.length - 1];
-      const placed = last && statementChildren(tree, last.parent).indexOf(last) >= 0 ? last : null;
-      if (placed) {
-        // Each view after the one pasted before it, the first after the last selected node.
-        ops = codes.map((code) => (t, inserted) => {
-          const at = t.byId(inserted[inserted.length - 1] ?? placed.id)!;
-          return { op: "insert", parent: at.parent?.id ?? null, index: statementChildren(t, at.parent).indexOf(at) + 1, code };
-        });
-      } else ops = codes.map((code) => () => ({ op: "insert", parent: null, index: "end", code }));
-    }
-    return this.applyOps(name, ops, "inserted");
+    return this.runPlan((tree, pack) => planPaste(this, tree, pack, text));
   }
 
   /** Move the selected nodes one position up among their siblings (C7); at the first position nothing, and no step. */
   moveUp(): EditResult | EditRefusal {
-    return this.moveBy(-1);
+    return this.runPlan((tree) => planMove(this, tree, -1));
   }
 
   /** Move the selected nodes one position down among their siblings (C7); at the last position nothing, and no step. */
   moveDown(): EditResult | EditRefusal {
-    return this.moveBy(1);
-  }
-
-  /**
-   * Each selected node moves one position among its parent's statement children, as one step; nothing
-   * when the first (up) or last (down) of them is at the edge already.
-   */
-  private moveBy(step: -1 | 1): EditResult | EditRefusal {
-    const name = this.activeName;
-    const tree = name === null ? null : this.tree(name);
-    if (name === null || !tree) return { error: "there is no active mockup", diagnostics: [] };
-    const nodes = selectedNodes(this, tree);
-    if (!nodes.length) return { error: "nothing is selected", diagnostics: [] };
-    const parent = nodes[0]!.parent;
-    const children = statementChildren(tree, parent);
-    for (const n of nodes) if (children.indexOf(n) < 0) return { error: notPlaced(n), diagnostics: [] };
-    const edge = step < 0 ? children.indexOf(nodes[0]!) === 0 : children.indexOf(nodes[nodes.length - 1]!) === children.length - 1;
-    if (edge) return { edits: [], source: tree.source, tree };
-    const parentId = parent?.id ?? null;
-    const order = step < 0 ? nodes : [...nodes].reverse();
-    const ops: OpOf[] = order.map((n) => (t) => {
-      const at = t.byId(n.id)!;
-      const k = statementChildren(t, at.parent).indexOf(at);
-      // `index` counts the children before the move: one up is before the previous one, one down after the next.
-      return { op: "move", nodes: [n.id], parent: parentId, index: step < 0 ? k - 1 : k + 2 };
-    });
-    return this.applyOps(name, ops, [...this.selected]);
+    return this.runPlan((tree) => planMove(this, tree, 1));
   }
 
   // --- restructuring commands (R-EDIT-009) --------------------------------------------------------
 
-  /**
-   * Wrap the selected siblings in one new call `<name> { … }` (C1) at the place of the first of them,
-   * holding them in their order (they keep their ids), as one step, and select the new call. Refused,
-   * changing nothing, with the role rule's sentence when `name` cannot hold one of the nodes or the
-   * parent (past an `if` or a `ForEach`) cannot hold `name` in the active mockup's pack (C2), and when
-   * nothing is selected or a selected node is not placed among its parent's children.
-   */
+  /** Wrap the selected siblings in one new call `<name> { … }` (C1, C2; {@link planWrap}) as one step, and select it. */
   wrap(name: string): EditResult | EditRefusal {
     return this.runPlan((tree, pack) => planWrap(this, tree, pack, name));
   }
 
-  /**
-   * Replace the one selected node by its statement children (C3), its arguments, modifiers and other
-   * closures removed with it, as one step, and select the children (they keep their ids). Refused when
-   * the node has no children, when the parent cannot hold one of them, and when its content declares a
-   * closure parameter or a `let` its children could use (C11).
-   */
+  /** Replace the one selected node by its statement children (C3, C11; {@link planUnwrap}) as one step, and select them. */
   unwrap(): EditResult | EditRefusal {
     return this.runPlan((tree, pack) => planUnwrap(this, tree, pack));
   }
 
-  /**
-   * Replace the one selected node's element name by `name` (C4) through `setName` (R-EDIT-003.C12),
-   * when both are elements of the active mockup's pack with the same role, and remove the labelled
-   * arguments the new element does not understand (R-EVAL-004.C7; a closure, a view or a binding is
-   * kept) and the positional ones past the number of its `params` (C5). One step; the converted node,
-   * which `setName` gives a new id, is selected.
-   */
+  /** Replace the one selected node's element name by `name` (C4, C5; {@link planConvert}) as one step, and select it. */
   convert(name: string): EditResult | EditRefusal {
     return this.runPlan((tree, pack) => planConvert(this, tree, pack, name));
   }
 
-  /**
-   * Declare `struct <name>: View` whose `body` holds the selected nodes (C6), after the mockup's last
-   * struct declaration, else before its first view statement, and replace the nodes by the call
-   * `<name>()`, which is selected; one step. Refused when `name` is not an identifier beginning with an
-   * uppercase letter, is a struct of the mockup, an element of its pack or a name the mockup already
-   * calls (so that the struct can never embed itself, R-EVAL-005.C10), and when the selection uses a
-   * `let`, a closure parameter or a struct property declared outside it (C7).
-   */
+  /** Declare `struct <name>: View` holding the selected nodes and call it in their place (C6, C7; {@link planExtract}), as one step. */
   extractComponent(name: string): EditResult | EditRefusal {
     return this.runPlan((tree, pack) => planExtract(this, tree, pack, name));
   }
@@ -579,31 +454,14 @@ export class DesignSession {
     const state = name === null ? null : this.state(name);
     const tree = state && state.tree && state.tree.source === state.code ? state.tree : null;
     const pack = name === null ? "base" : mockupPack(this.document, name) ?? "base";
-    const nodes = tree ? selectedNodes(this, tree) : [];
-    const placed = !!tree && nodes.length > 0 && nodes.every((n) => statementChildren(tree, n.parent).includes(n));
-    const ok = (p: CommandPlan | ViewNode[] | EditRefusal | null): boolean => !!p && !("error" in p);
+    const onSelection = tree ? selectionCommands(this, tree, pack) : () => false;
     const enabled = (c: CommandName): boolean => {
       if (c === "undo") return this.canUndo;
       if (c === "redo") return this.canRedo;
       if (c === "newMockup") return true;
       if (c === "duplicateMockup" || c === "deleteMockup" || c === "newSection") return name !== null;
       if (c === "deleteSection") return this.currentSection !== null;
-      if (!tree) return false;
-      switch (c) {
-        case "paste": return true;
-        case "delete": case "cut": case "copy": return nodes.length > 0;
-        case "duplicate": return placed;
-        case "moveUp": case "moveDown": {
-          if (!placed) return false;
-          const children = statementChildren(tree, nodes[0]!.parent);
-          return c === "moveUp" ? children.indexOf(nodes[0]!) > 0 : children.indexOf(nodes[nodes.length - 1]!) < children.length - 1;
-        }
-        case "wrap": return ok(planWrap(this, tree, pack, WRAP_DEFAULT));
-        case "unwrap": return ok(planUnwrap(this, tree, pack));
-        case "convert": return nodes.length === 1 && nodes[0]!.kind !== "if" && packElement(pack, nodes[0]!.name) !== null;
-        case "extractComponent": return ok(checkExtractSelection(this, tree));
-      }
-      return false;
+      return onSelection(c);
     };
     return COMMANDS.map((c) => ({ ...c, enabled: enabled(c.name) }));
   }
@@ -641,12 +499,12 @@ export class DesignSession {
   }
 
   /** Plan a command on the active mockup's tree with its pack, and apply the plan as one step. */
-  private runPlan(plan: (tree: SyntaxTree, pack: string) => CommandPlan | EditRefusal): EditResult | EditRefusal {
+  private runPlan(plan: (tree: SyntaxTree, pack: string) => CommandPlan | EditRefusal | EditResult): EditResult | EditRefusal {
     const name = this.activeName;
     const tree = name === null ? null : this.tree(name);
     if (name === null || !tree) return { error: "there is no active mockup", diagnostics: [] };
     const p = plan(tree, mockupPack(this.document, name) ?? "base");
-    if ("error" in p) return p;
+    if ("error" in p || "edits" in p) return p;
     return this.applyOps(name, p.ops, p.select);
   }
 
@@ -660,7 +518,6 @@ export class DesignSession {
     return { tree, target };
   }
 
-
   /**
    * Apply a command's operations one after the other to the active mockup as one change and one step
    * (C10): one `change` whose single edit turns the code before into the code after, an `insert` per
@@ -668,11 +525,9 @@ export class DesignSession {
    * changes when any operation is refused.
    */
   private applyOps(name: string, ops: readonly OpOf[], select: SelectAfter): EditResult | EditRefusal {
-    const state = this.state(name)!;
-    if (!state.tree || state.tree.source !== state.code) {
-      return { error: `the code of mockup ${JSON.stringify(name)} does not parse`, diagnostics: state.diagnostics.filter((d) => d.severity === "error") };
-    }
-    const start = state.tree;
+    const state = this.editable(name);
+    if ("error" in state) return state;
+    const start = state.tree!;
     let tree = start;
     const inserted: string[] = [];
     for (const make of ops) {
@@ -694,107 +549,64 @@ export class DesignSession {
     }
     if (tree.source === start.source) return { edits: [], source: start.source, tree: start };
     const edits = diff(start.source, tree.source);
-    const pending = this.history.begin(this.mockup(name)!, "code", {});
+    const final = tree;
+    this.commit(name, state, final.source, final, edits, {}, () => {
+      const added = inserted.map((id) => final.byId(id)).filter((n): n is ViewNode => !!n).sort((a, b) => a.first - b.first);
+      for (const n of added) this.notify({ kind: "insert", detail: { mockup: name, node: n.id, element: n.name } });
+      return select === "inserted" ? added.map((n) => n.id) : typeof select === "function" ? select(final, inserted) : select;
+    });
+    return { edits, source: final.source, tree: final };
+  }
+
+  /** A mockup's state when its code parses, else the refusal of an edit to it. */
+  private editable(name: string): MockupState | EditRefusal {
+    const state = this.state(name)!;
+    if (state.tree && state.tree.source === state.code) return state;
+    return { error: `the code of mockup ${JSON.stringify(name)} does not parse`, diagnostics: state.diagnostics.filter((d) => d.severity === "error") };
+  }
+
+  /** Make a mockup's code `source` (tree `tree`) one step: `change`, what `after` notifies, then the selection `after` returns. */
+  private commit(name: string, state: MockupState, source: string, tree: SyntaxTree, edits: TextEdit[], history: HistoryOptions,
+    after: () => readonly string[] | undefined): void {
     const mockup = this.mockup(name)!;
-    mockup.code = tree.source;
-    state.code = tree.source;
+    const pending = this.history.begin(mockup, "code", history);
+    mockup.code = source;
+    state.code = source;
     state.tree = tree;
     const step = this.history.record(pending, edits);
-    this.notify({ kind: "change", detail: { kind: "code", mockup: name, edits, code: tree.source } });
-    const final = tree;
-    const added = inserted.map((id) => final.byId(id)).filter((n): n is ViewNode => !!n).sort((a, b) => a.first - b.first);
-    for (const n of added) this.notify({ kind: "insert", detail: { mockup: name, node: n.id, element: n.name } });
-    const next = select === "inserted" ? added.map((n) => n.id) : typeof select === "function" ? select(final, inserted) : select;
-    this.afterCodeChange(name, state, next);
+    this.notify({ kind: "change", detail: { kind: "code", mockup: name, edits, code: source } });
+    this.afterCodeChange(name, state, after());
     this.history.settle(step);
-    return { edits, source: tree.source, tree };
   }
 
-  // --- drag and drop (R-TOOL-005) -----------------------------------------------------------------
+  // --- drag and drop (R-TOOL-005): drop-checks.ts ------------------------------------------------
 
-  /**
-   * The statement children of a node of the active mockup (null: of its top level) that a drop
-   * position's `index` counts, as node ids; empty when there is no such node.
-   */
+  /** The statement children of a node of the active mockup (null: of its top level) that a drop position's `index` counts, as ids. */
   childrenOf(parent: string | null): string[] {
     const tree = this.activeName === null ? null : this.tree(this.activeName);
-    if (!tree) return [];
-    const node = parent === null ? null : tree.byId(parent);
-    if (parent !== null && !node) return [];
-    return statementChildren(tree, node ?? null).map((n) => n.id);
+    return tree ? childrenIn(tree, parent) : [];
   }
 
-  /**
-   * Whether a node of the active mockup is a container that a drop in the view goes into
-   * (R-TOOL-005.C3): an element call (not a `ForEach`) that already has statement children, or whose
-   * element holds children in `pack` (R-PACK-016).
-   */
+  /** Whether a node of the active mockup is a container that a drop in the view goes into (C3). */
   isContainer(node: string, pack: string): boolean {
     const tree = this.activeName === null ? null : this.tree(this.activeName);
-    const n = tree?.byId(node);
-    if (!tree || !n || n.kind !== "call" || TRANSPARENT.has(n.name)) return false;
-    if (statementChildren(tree, n).length) return true;
-    return rolesLoaded() && registry.ids().includes(pack) && holdsChildren(pack, n.name);
+    return !!tree && containerIn(tree, node, pack);
   }
 
-  /**
-   * The drop position relative to a node of the active mockup (R-TOOL-005.C2): before or after it among
-   * its parent's statement children, or as the last child inside it. Refused when the node stands
-   * where no statement goes beside it (an argument, a modifier's content, a struct body).
-   */
+  /** The drop position before, after or inside a node of the active mockup (C2), or a refusal. */
   dropPosition(node: string, zone: DropZone): DropPosition | Refused {
     const tree = this.activeName === null ? null : this.tree(this.activeName);
-    const n = tree?.byId(node);
-    if (!tree || !n) return { error: `${JSON.stringify(node)} is not a node of the active mockup` };
-    if (zone === "inside") return { parent: n.id, index: "end" };
-    const k = statementChildren(tree, n.parent).indexOf(n);
-    if (k < 0) return { error: `${n.name} is not placed among its parent's children, so nothing can be dropped beside it` };
-    return { parent: n.parent?.id ?? null, index: zone === "before" ? k : k + 1 };
+    if (!tree) return { error: `${JSON.stringify(node)} is not a node of the active mockup` };
+    return dropPositionIn(tree, node, zone);
   }
 
-  /**
-   * Whether a drag may drop at a position of the active mockup (R-TOOL-005.C4): the parent element must
-   * accept every dragged element by the role rules of `pack` (R-PACK-016.C6; a `ForEach` or an `if`
-   * defers to the element above it), moved nodes may not go inside themselves or their descendants,
-   * and the edit operation must accept the drop. Each refusal is a sentence for the user.
-   */
+  /** Whether a drag may drop at a position of the active mockup by the role rules of `pack` (C4); each refusal a sentence. */
   checkDrop(source: DragSource, position: DropPosition, pack: string): DropCheck {
     const name = this.activeName;
     const tree = name === null ? null : this.tree(name);
-    if (name === null || !tree) return { ok: false, reason: "There is no mockup to drop into" };
-    if (!this.parses(name)) return { ok: false, reason: "The code does not parse: fix it in the code view first" };
-    const parent = position.parent === null ? null : tree.byId(position.parent);
-    if (position.parent !== null && !parent) return { ok: false, reason: "The drop position is not in the mockup" };
-    let dragged: string[];
-    if (source.kind === "nodes") {
-      if (source.mockup !== name) return { ok: false, reason: `Elements of ${source.mockup} cannot be moved into ${name}` };
-      const nodes = source.nodes.map((id) => tree.byId(id));
-      if (!nodes.length || nodes.some((n) => !n)) return { ok: false, reason: "The dragged elements are no longer in the mockup" };
-      for (let p = parent; p; p = p.parent) {
-        const own = nodes.find((n) => n === p);
-        if (own) {
-          return { ok: false, reason: p === parent
-            ? `Cannot move ${own.name} into itself`
-            : `Cannot move ${own.name} into one of its own descendants` };
-        }
-      }
-      dragged = nodes.map((n) => n!.name);
-    } else dragged = [source.name];
-    if (rolesLoaded() && registry.ids().includes(pack)) {
-      let holder = parent;
-      while (holder && (holder.kind === "if" || TRANSPARENT.has(holder.name))) holder = holder.parent;
-      for (const child of dragged) {
-        const r = canContain(pack, holder ? holder.name : null, child);
-        if (!r.ok) return { ok: false, reason: r.reason };
-      }
-    }
-    const op: EditOp = source.kind === "element"
-      ? { op: "insert", parent: position.parent, index: position.index, code: source.code }
-      : { op: "move", nodes: [...source.nodes], parent: position.parent, index: position.index };
-    const r = edit(tree, op);
-    if ("error" in r) return { ok: false, reason: sentence(r.error) };
-    return { ok: true };
+    return checkDropIn(name, tree, !!tree && this.parses(name!), source, position, pack);
   }
+
 
   /**
    * Drop a drag at a position of the active mockup (R-TOOL-005.C5, C6), checked as {@link checkDrop}
@@ -816,398 +628,112 @@ export class DesignSession {
   private applyOp(op: EditOp, select?: readonly string[] | "inserted", history: HistoryOptions = {}): EditResult | EditRefusal {
     const name = this.activeName;
     if (name === null) return { error: "there is no active mockup", diagnostics: [] };
-    const state = this.state(name)!;
-    if (!state.tree || state.tree.source !== state.code) {
-      return { error: `the code of mockup ${JSON.stringify(name)} does not parse`, diagnostics: state.diagnostics.filter((d) => d.severity === "error") };
-    }
-    const before = state.tree;
+    const state = this.editable(name);
+    if ("error" in state) return state;
+    const before = state.tree!;
     const result = edit(before, op);
     if ("error" in result) return result;
     if (result.edits.length === 0) return result;
-    const pending = this.history.begin(this.mockup(name)!, "code", history);
-    const mockup = this.mockup(name)!;
-    mockup.code = result.source;
-    state.code = result.source;
-    state.tree = result.tree;
-    const step = this.history.record(pending, result.edits);
-    this.notify({ kind: "change", detail: { kind: "code", mockup: name, edits: result.edits, code: result.source } });
-    let next = select === "inserted" ? undefined : select;
-    if (op.op === "insert") {
-      const node = insertedNode(before, result.tree);
+    this.commit(name, state, result.source, result.tree, result.edits, history, () => {
+      const node = op.op === "insert" ? insertedNode(before, result.tree) : null;
       if (node) this.notify({ kind: "insert", detail: { mockup: name, node: node.id, element: node.name } });
-      if (select === "inserted" && node) next = [node.id];
-    }
-    this.afterCodeChange(name, state, next);
-    this.history.settle(step);
+      return select === "inserted" ? (node ? [node.id] : undefined) : select;
+    });
     return result;
   }
 
   /**
    * Replace a mockup's code with text (C2), as a code editor does: one `change` of kind `code` whose
-   * single edit replaces the part that differs. The tree is re-parsed from the last valid one, so nodes
-   * outside the changed text keep their ids; code that does not parse keeps the last valid tree and
-   * reports its diagnostics.
+   * single edit replaces the part that differs, the tree re-parsed from the last valid one.
    */
   setCode(name: string, code: string, history: HistoryOptions = {}): { edits: TextEdit[] } | Refused {
-    const mockup = this.mockup(name);
-    if (!mockup) return { error: `there is no mockup named ${JSON.stringify(name)}` };
-    if (typeof code !== "string") return { error: "code must be a string" };
-    const state = this.state(name)!;
-    const edits = diff(mockup.code, code);
-    if (edits.length === 0) return { edits };
-    const pending = this.history.begin(this.mockup(name)!, "code", history);
-    mockup.code = code;
-    this.reparseState(state, code);
-    const step = this.history.record(pending, edits);
-    this.notify({ kind: "change", detail: { kind: "code", mockup: name, edits, code } });
-    this.afterCodeChange(name, state);
-    this.history.settle(step);
-    return { edits };
+    return mockupOps.setCode(this.host, name, code, history);
   }
 
   /** Replace a mockup's render options (null removes them): a `change` of kind `options` with no edits. */
   setOptions(name: string, options: Record<string, unknown> | null, history: HistoryOptions = {}): { mockup: string } | Refused {
-    const mockup = this.mockup(name);
-    if (!mockup) return { error: `there is no mockup named ${JSON.stringify(name)}` };
-    if (options !== null && (typeof options !== "object" || Array.isArray(options))) return { error: "options must be an object or null" };
-    const state = this.state(name)!;
-    const pending = this.history.begin(this.mockup(name)!, "options", history);
-    if (options === null) delete mockup.options;
-    else mockup.options = { ...options };
-    const step = this.history.record(pending, []);
-    this.notify({ kind: "change", detail: { kind: "options", mockup: name, edits: [], code: mockup.code } });
-    this.updateDiagnostics(name, state);
-    this.history.settle(step);
-    return { mockup: name };
+    return mockupOps.setOptions(this.host, name, options, history);
   }
 
   /** Move a mockup's frame on the canvas: a `change` of kind `move` with no edits. */
   moveMockup(name: string, x: number, y: number, history: HistoryOptions = {}): { mockup: string } | Refused {
-    const mockup = this.mockup(name);
-    if (!mockup) return { error: `there is no mockup named ${JSON.stringify(name)}` };
-    if (!Number.isFinite(x) || !Number.isFinite(y)) return { error: "x and y must be finite numbers" };
-    if (mockup.x === x && mockup.y === y) return { mockup: name };
-    this.state(name);
-    const pending = this.history.begin(this.mockup(name)!, "move", history);
-    mockup.x = x;
-    mockup.y = y;
-    const step = this.history.record(pending, []);
-    this.notify({ kind: "change", detail: { kind: "move", mockup: name, edits: [], code: mockup.code } });
-    this.history.settle(step);
-    return { mockup: name };
+    return mockupOps.moveMockup(this.host, name, x, y, history);
   }
 
   /**
-   * Rename a mockup (R-TOOL-012.C4 to C7): refused, changing and notifying nothing, for an empty name or
-   * one another mockup holds (names are case-sensitive and kept as written); renaming to its own name
-   * changes nothing. Otherwise one `rename` `{from, to}` and one undo step; the active mockup and the
-   * document's `view.active` follow the name.
+   * Rename a mockup (R-TOOL-012.C4 to C7): refused for an empty name or one another mockup holds; one
+   * `rename` `{from, to}` and one undo step, the active mockup and `view.active` following the name.
    */
   renameMockup(from: string, to: string): { mockup: string } | Refused {
-    const mockup = this.mockup(from);
-    if (!mockup) return { error: `there is no mockup named ${JSON.stringify(from)}` };
-    const refused = renameRefusal(this.document.mockups.map((m) => m.name), from, to);
-    if (refused !== null) return { error: refused };
-    if (to === from) return { mockup: from };
-    const pending = this.history.begin(this.mockup(from)!, "rename", {});
-    this.setName(mockup, to);
-    const step = this.history.record(pending, []);
-    this.notify({ kind: "rename", detail: { from, to } });
-    this.history.settle(step);
-    return { mockup: to };
+    return mockupOps.renameMockup(this.host, from, to);
   }
 
   /**
-   * Add a mockup (R-TOOL-012.C8) with `code` (default {@link NEW_MOCKUP_CODE}) and `options`: named
-   * `Mockup <n>` (the smallest free `n` from 1), placed at the active mockup's `y`, 80 units right of
-   * the rightmost frame that overlaps the active one vertically (sizes from {@link measure}), and made
-   * the active mockup. One `change` of kind `mockups`, then `active` (and `select`, `hover` when they
-   * are cleared); one undo step.
+   * Add a mockup `Mockup <n>` with `code` (default {@link NEW_MOCKUP_CODE}) and `options` beside the
+   * active one (R-TOOL-012.C8, sizes from {@link measure}) and make it active; one undo step.
    */
   newMockup(code: string = NEW_MOCKUP_CODE, options?: Record<string, unknown>): { mockup: string } | Refused {
-    if (typeof code !== "string") return { error: "code must be a string" };
-    if (options !== undefined && (options === null || typeof options !== "object" || Array.isArray(options))) return { error: "options must be an object" };
-    const name = newMockupName(this.document.mockups.map((m) => m.name));
-    const current = this.activeName === null ? null : this.mockup(this.activeName);
-    const at = newMockupPlace(current ? this.box(current) : null, this.document.mockups.map((m) => this.box(m)));
-    return this.addMockup({ name, x: at.x, y: at.y, ...(options ? { options: { ...options } } : {}), code });
+    return mockupOps.newMockup(this.host, code, options);
   }
 
-  /**
-   * Copy a mockup, the active one by default (R-TOOL-013.C5): its code, options and every other key,
-   * named `<name>-copy` or `<name>-copy-<n>` ({@link duplicateMockupName}) and placed as a new mockup is
-   * placed, beside the mockup it copies (R-TOOL-012.C8); the copy becomes the active mockup. One
-   * `change` of kind `mockups`, then `active`; one undo step.
-   */
+  /** Copy a mockup, the active one by default, as `<name>-copy` beside it (R-TOOL-013.C5), and make the copy active; one undo step. */
   duplicateMockup(name?: string): { mockup: string } | Refused {
-    const target = name ?? this.activeName;
-    if (target === null) return { error: "there is no active mockup" };
-    const source = this.mockup(target);
-    if (!source) return { error: `there is no mockup named ${JSON.stringify(target)}` };
-    const copy = structuredClone(source);
-    copy.name = duplicateMockupName(this.document.mockups.map((m) => m.name), source.name);
-    const at = newMockupPlace(this.box(source), this.document.mockups.map((m) => this.box(m)));
-    copy.x = at.x;
-    copy.y = at.y;
-    return this.addMockup(copy);
+    return mockupOps.duplicateMockup(this.host, name);
   }
 
-  /**
-   * Remove a mockup, the active one by default (R-TOOL-013.C4). Deleting the active mockup makes the
-   * next one in document order active, else the one before it, else none (the selection and the hover
-   * then cleared without an `active`). One `change` of kind `mockups`, then `active`, `select` and
-   * `hover` as they changed; one undo step, whose undo puts the mockup back where it was, active again
-   * when it was.
-   */
+  /** Remove a mockup, the active one by default (R-TOOL-013.C4), the next one becoming active; one undo step. */
   deleteMockup(name?: string): { mockup: string } | Refused {
-    const target = name ?? this.activeName;
-    if (target === null) return { error: "there is no active mockup" };
-    const mockup = this.mockup(target);
-    if (!mockup) return { error: `there is no mockup named ${JSON.stringify(target)}` };
-    const pending = this.history.begin(this.mockup(target)!, "mockups", {}, true);
-    const list = this.document.mockups;
-    const k = list.indexOf(mockup);
-    list.splice(k, 1);
-    const step = this.history.record(pending, []);
-    // The active mockup moves on before the change is told, so that no listener reads a removed one.
-    const switched = this.activeName === target;
-    if (switched) this.activeName = (list[k] ?? list[k - 1])?.name ?? null;
-    this.notify({ kind: "change", detail: { kind: "mockups", mockup: target, edits: [], code: mockup.code } });
-    if (switched) {
-      const active = this.activeName ?? target;
-      if (this.activeName !== null) this.notify({ kind: "active", detail: { mockup: active } });
-      if (this.selected.length) {
-        this.selected = [];
-        this.notify({ kind: "select", detail: { mockup: active, nodes: [] } });
-      }
-      if (this.hoveredId !== null) {
-        this.hoveredId = null;
-        this.notify({ kind: "hover", detail: { mockup: active, node: null } });
-      }
-    }
-    this.history.settle(step);
-    return { mockup: target };
+    return mockupOps.deleteMockup(this.host, name);
   }
 
-  /** A mockup's frame for placing (R-TOOL-012.C8): its position and the size {@link measure} gives, else its options' `width` and `height`, else 0. */
-  private box(m: DesignMockup): { x: number; y: number; w: number; h: number } {
-    const size = this.measure?.(m.name) ?? null;
-    const own = (key: "width" | "height"): number => {
-      const v = m.options?.[key];
-      return typeof v === "number" && Number.isFinite(v) ? v : 0;
-    };
-    return { x: m.x, y: m.y, w: size?.w ?? own("width"), h: size?.h ?? own("height") };
-  }
-
-  /** Append a mockup to the document as one step of kind `mockups` and make it active. */
-  private addMockup(mockup: DesignMockup): { mockup: string } {
-    const place = this.place();
-    const list = [...this.document.mockups];
-    this.document.mockups.push(mockup);
-    const before: Snapshot = {
-      name: mockup.name, list, code: mockup.code, tree: this.stateOf(mockup).tree,
-      options: mockup.options && structuredClone(mockup.options), x: mockup.x, y: mockup.y,
-    };
-    const pending: Pending = { mockup, kind: "mockups", before, place, key: undefined };
-    const step = this.history.record(pending, []);
-    this.notify({ kind: "change", detail: { kind: "mockups", mockup: mockup.name, edits: [], code: mockup.code } });
-    this.setActive(mockup.name);
-    this.history.settle(step);
-    return { mockup: mockup.name };
-  }
-
-  // --- sections and the view (R-TOOL-014) --------------------------------------------------------
+  // --- sections and the view (R-TOOL-014): section-ops.ts ----------------------------------------
 
   /** The document's sections, in document order (none when it has no `sections`). */
   get sections(): readonly DesignSection[] {
-    return this.document.sections ?? [];
+    return this.sectionOps.list;
   }
 
-  /**
-   * Add a section named `name` enclosing the active mockup's frame with a margin of 40 canvas units
-   * (C2, {@link sectionAround}; the frame's size from {@link measure}), at the end of the document's
-   * `sections`, which it creates when the document has none. Refused, changing nothing, for an empty
-   * name or with no active mockup. One `change` of kind `sections`; one undo step.
-   */
+  /** Add a section named `name` around the active mockup's frame (C2) and make it current; one undo step. */
   newSection(name: string): { section: number } | Refused {
-    const refused = sectionNameRefusal(name);
-    if (refused !== null) return { error: refused };
-    const active = this.activeName === null ? null : this.mockup(this.activeName);
-    if (!active) return { error: "there is no active mockup" };
-    const section: DesignSection = { name, ...sectionAround(this.box(active)) };
-    return this.changeSections((list) => {
-      list.push(section);
-      return list.length - 1;
-    }, section);
+    return this.sectionOps.add(name);
   }
 
-  /**
-   * The current section's index (R-TOOL-014.C11), the one a click on its label chose or newSection
-   * added, which deleteSection removes by default; null when none is.
-   */
+  /** The current section's index (C11), which deleteSection removes by default; null when none is. */
   get currentSection(): number | null {
-    const k = this.current ? this.sections.indexOf(this.current) : -1;
-    return k < 0 ? null : k;
+    return this.sectionOps.currentIndex;
   }
 
-  /**
-   * Make section `index` the current section, or none with null (C11): notifies `section` when it
-   * changes; no step of the history. Refused for an index no section has.
-   */
+  /** Make section `index` (or none, with null) the current section (C11), notifying `section`; no undo step. */
   setCurrentSection(index: number | null): { section: number | null } | Refused {
-    if (index === null) {
-      this.makeCurrent(null);
-      return { section: null };
-    }
-    const section = this.sections[index];
-    if (!section) return { error: `there is no section ${index}` };
-    this.makeCurrent(section);
-    return { section: index };
+    return this.sectionOps.setCurrent(index);
   }
 
-  /**
-   * Delete section `index`, the current section by default (C12): the section leaves the document's
-   * `sections` (and the key with its last section when the document opened without one, C15), every
-   * frame stays where it is, and no section is current. One `change` of kind `sections`; one undo step.
-   * Refused, changing nothing, for an index no section has and, without one, with no current section.
-   */
+  /** Delete section `index`, the current one by default (C12, C15), its frames left where they are; one undo step. */
   deleteSection(index?: number): { section: number } | Refused {
-    const k = index ?? this.currentSection;
-    if (k === null) return { error: "no section is current" };
-    if (!this.sections[k]) return { error: `there is no section ${k}` };
-    return this.changeSections((list) => {
-      list.splice(k, 1);
-      return k;
-    }, null);
+    return this.sectionOps.remove(index);
   }
 
-  /** Make `section` (or none) the current section, notifying `section` when that changes. */
-  private makeCurrent(section: DesignSection | null): void {
-    const before = this.currentSection;
-    this.current = section;
-    const after = this.currentSection;
-    if (after !== before) this.notify({ kind: "section", detail: { section: after } });
-  }
-
-  /**
-   * Move section `index` to `(x, y)` (C3) with every frame lying wholly inside it before the move
-   * ({@link framesInside}, the frames' sizes from {@link measure}), each by the same distance. One
-   * `change` of kind `sections`; one undo step; a move to where it is changes nothing.
-   */
+  /** Move section `index` to `(x, y)` (C3) with the frames lying wholly inside it; one undo step. */
   moveSection(index: number, x: number, y: number): { section: number } | Refused {
-    const section = this.sections[index];
-    if (!section) return { error: `there is no section ${index}` };
-    if (!Number.isFinite(x) || !Number.isFinite(y)) return { error: "x and y must be finite numbers" };
-    if (section.x === x && section.y === y) return { section: index };
-    const dx = x - section.x;
-    const dy = y - section.y;
-    const inside = new Set(framesInside(section, this.document.mockups.map((m) => [m.name, this.box(m)] as const)));
-    return this.changeSections(() => {
-      section.x = x;
-      section.y = y;
-      for (const m of this.document.mockups) {
-        if (!inside.has(m.name)) continue;
-        m.x += dx;
-        m.y += dy;
-      }
-      return index;
-    });
+    return this.sectionOps.move(index, x, y);
   }
 
-  /** Give section `index` the box `box` (C3), its frames left where they are. One `change` of kind `sections`; one undo step. */
+  /** Give section `index` the box `box` (C3), its frames left where they are; one undo step. */
   resizeSection(index: number, box: CanvasBox): { section: number } | Refused {
-    const section = this.sections[index];
-    if (!section) return { error: `there is no section ${index}` };
-    const ok = box && Number.isFinite(box.x) && Number.isFinite(box.y) && Number.isFinite(box.w) && Number.isFinite(box.h) && box.w > 0 && box.h > 0;
-    if (!ok) return { error: "a section's box needs finite x and y and a positive w and h" };
-    if (section.x === box.x && section.y === box.y && section.w === box.w && section.h === box.h) return { section: index };
-    return this.changeSections(() => {
-      Object.assign(section, { x: box.x, y: box.y, w: box.w, h: box.h });
-      return index;
-    });
+    return this.sectionOps.resize(index, box);
   }
 
-  /**
-   * Rename section `index` (C3): refused for an empty name; section names need not be unique, and
-   * renaming to its own name changes nothing. One `change` of kind `sections`; one undo step.
-   */
+  /** Rename section `index` (C3); an empty name is refused. One undo step. */
   renameSection(index: number, name: string): { section: number } | Refused {
-    const section = this.sections[index];
-    if (!section) return { error: `there is no section ${index}` };
-    const refused = sectionNameRefusal(name);
-    if (refused !== null) return { error: refused };
-    if (section.name === name) return { section: index };
-    return this.changeSections(() => {
-      section.name = name;
-      return index;
-    });
+    return this.sectionOps.rename(index, name);
   }
 
   /**
-   * Write a canvas's view and the active mockup's name to the document's `view` (C4): `zoom`, `x`, `y`
-   * and `active` (removed when no mockup is active), its other keys kept, but only when the view or the
-   * active mockup differs from the one the document opens with ({@link documentView}, and `view.active`
-   * when a mockup holds it, else the first mockup), so that a document opened and written back without
-   * an edit is unchanged (C5). Not a step of the history and notifies nothing. Without `view` the
-   * document's own is kept and only the active mockup is compared. Returns the document's view.
+   * Write a canvas's view and the active mockup to the document's `view` (C4) when either differs from
+   * the one the document opens with (C5); no undo step, no notification. Returns the document's view.
    */
   saveView(view?: CanvasView): DesignView | undefined {
-    const doc = this.document;
-    const opened = documentView(doc.view);
-    const named = doc.view?.active;
-    const openedActive = typeof named === "string" && this.mockup(named) ? named : doc.mockups[0]?.name ?? null;
-    const v = view && Number.isFinite(view.zoom) && Number.isFinite(view.x) && Number.isFinite(view.y) ? view : opened;
-    if (v.zoom === opened.zoom && v.x === opened.x && v.y === opened.y && this.activeName === openedActive) return doc.view;
-    const target = (doc.view ??= {});
-    target.zoom = v.zoom;
-    target.x = v.x;
-    target.y = v.y;
-    if (this.activeName === null) delete target.active;
-    else target.active = this.activeName;
-    return target;
-  }
-
-  /**
-   * Change the sections as one step of the history: `change` the document's list of sections, notify,
-   * settle. With `current` (a section, or null for none) the current section becomes it before `change`
-   * is notified, which then also stands for the change of the current section.
-   */
-  private changeSections(change: (list: DesignSection[]) => number, current?: DesignSection | null): { section: number } {
-    const place = this.place();
-    const before = this.sectionsSnapshot();
-    const list = (this.document.sections ??= []);
-    const index = change(list);
-    if (list.length === 0 && !this.openedWithSections) delete this.document.sections;
-    if (current !== undefined) this.current = current;
-    const step = this.history.recordSections(before, this.sectionsSnapshot(), place);
-    this.notify({ kind: "change", detail: { kind: "sections", mockup: "", edits: [], code: "" } });
-    this.history.settle(step);
-    return { section: index };
-  }
-
-  private sectionsSnapshot(): SectionsSnapshot {
-    const list = this.document.sections;
-    return {
-      list: list === undefined ? undefined : [...list],
-      values: (list ?? []).map((s) => [s, { name: s.name, x: s.x, y: s.y, w: s.w, h: s.h }]),
-      frames: this.document.mockups.map((m) => [m, m.x, m.y]),
-    };
-  }
-
-  /** Put the sections and the frames back to a snapshot: one `change` of kind `sections`. */
-  private restoreSections(snap: SectionsSnapshot): { mockup: string; edits: TextEdit[] } {
-    if (snap.list === undefined) delete this.document.sections;
-    else if (this.document.sections) this.document.sections.splice(0, this.document.sections.length, ...snap.list);
-    else this.document.sections = [...snap.list];
-    for (const [s, v] of snap.values) Object.assign(s, v);
-    for (const [m, x, y] of snap.frames) {
-      m.x = x;
-      m.y = y;
-    }
-    // A current section the snapshot does not hold is current no more.
-    if (this.currentSection === null) this.current = null;
-    this.notify({ kind: "change", detail: { kind: "sections", mockup: "", edits: [], code: "" } });
-    return { mockup: "", edits: [] };
+    return saveView(this.document, this.activeName, view);
   }
 
   // --- history (R-EDIT-007) -----------------------------------------------------------------------
@@ -1228,97 +754,15 @@ export class DesignSession {
 
   // --- internals ----------------------------------------------------------------------------------
 
-  /** What a step keeps of a mockup (and, with `list`, of the document's list of mockups): the history's {@link HistoryHost.snapshot}. */
-  private snapshot(mockup: DesignMockup, list: boolean): Snapshot {
-    const state = this.stateOf(mockup);
-    return {
-      name: mockup.name, ...(list ? { list: [...this.document.mockups] } : {}),
-      code: mockup.code, tree: state.tree,
-      options: mockup.options === undefined ? undefined : structuredClone(mockup.options),
-      x: mockup.x, y: mockup.y,
-    };
-  }
-
   /** The active mockup and the selection as they are now: the history's {@link HistoryHost.place}. */
   private place(): Place {
     return { active: this.activeName === null ? null : this.mockup(this.activeName), nodes: [...this.selected] };
   }
 
-  /** Put a step's mockup back to a snapshot and the active mockup and selection back to a place. */
-  private restore(step: MockupStep, snap: Snapshot, place: Place, edits: TextEdit[]): { mockup: string; edits: TextEdit[] } | Refused {
-    const mockup = step.mockup;
-    if (snap.list) this.document.mockups.splice(0, this.document.mockups.length, ...snap.list);
-    const held = this.document.mockups.includes(mockup);
-    if (!held && !snap.list) return { error: `there is no mockup named ${JSON.stringify(mockup.name)}` };
-    const from = mockup.name;
-    if (snap.name !== from) this.setName(mockup, snap.name);
-    const name = mockup.name;
-    const state = this.stateOf(mockup);
-    const wanted = place.active !== null && this.document.mockups.includes(place.active) ? place.active.name : this.activeName;
-    const active = wanted !== null && this.mockup(wanted) ? wanted : this.document.mockups[0]?.name ?? null;
-    const switched = active !== this.activeName;
-    if (switched) {
-      this.activeName = active;
-      if (active !== null) this.notify({ kind: "active", detail: { mockup: active } });
-    }
-    mockup.code = snap.code;
-    state.code = snap.code;
-    state.tree = snap.tree;
-    if (snap.options === undefined) delete mockup.options;
-    else mockup.options = structuredClone(snap.options);
-    mockup.x = snap.x;
-    mockup.y = snap.y;
-    const shown = step.kind === "code" ? [...edits] : [];
-    if (step.kind === "rename") this.notify({ kind: "rename", detail: { from, to: name } });
-    else this.notify({ kind: "change", detail: { kind: step.kind, mockup: name, edits: shown, code: mockup.code } });
-    if (active !== null) {
-      const tree = this.tree(active);
-      const nodes = place.nodes.filter((id) => tree?.byId(id));
-      if (switched || !sameList(nodes, this.selected)) {
-        this.selected = nodes;
-        this.notify({ kind: "select", detail: { mockup: active, nodes: [...nodes] } });
-      }
-      if (this.hoveredId !== null && (switched || !tree?.byId(this.hoveredId))) {
-        this.hoveredId = null;
-        this.notify({ kind: "hover", detail: { mockup: active, node: null } });
-      }
-    }
-    if (held) this.updateDiagnostics(name, state);
-    return { mockup: name, edits: shown };
-  }
-
   /** The state of a mockup, parsed when first needed or when its code changed outside the session. */
   private state(name: string): MockupState | null {
     const mockup = this.mockup(name);
-    return mockup ? this.stateOf(mockup) : null;
-  }
-
-  private stateOf(mockup: DesignMockup): MockupState {
-    let state = this.states.get(mockup);
-    if (!state) {
-      state = { code: mockup.code, tree: null, diagnostics: [] };
-      state.tree = parseTree(mockup.code).tree;
-      state.diagnostics = this.check(mockup.name, mockup.code);
-      this.states.set(mockup, state);
-    } else if (state.code !== mockup.code) {
-      this.reparseState(state, mockup.code);
-      state.diagnostics = this.check(mockup.name, mockup.code);
-    }
-    return state;
-  }
-
-  /** Give a mockup another name: the active mockup and the document's `view.active` follow it. */
-  private setName(mockup: DesignMockup, name: string): void {
-    const old = mockup.name;
-    mockup.name = name;
-    if (this.activeName === old) this.activeName = name;
-    if (this.document.view && this.document.view.active === old) this.document.view.active = name;
-  }
-
-  private reparseState(state: MockupState, code: string): void {
-    const r = state.tree ? reparse(state.tree, diff(state.tree.source, code)) : parseTree(code);
-    state.code = code;
-    if (r.tree) state.tree = r.tree;
+    return mockup ? this.states.of(mockup) : null;
   }
 
   /** After a code change: drop the selected and hovered nodes that no longer exist, then the diagnostics. */
@@ -1326,37 +770,23 @@ export class DesignSession {
     if (name === this.activeName && state.tree) {
       const tree = state.tree;
       const kept = (select ?? this.selected).filter((id) => tree.byId(id));
-      if (!sameList(kept, this.selected)) {
-        this.selected = kept;
-        this.notify({ kind: "select", detail: { mockup: name, nodes: [...kept] } });
-      }
-      if (this.hoveredId !== null && !tree.byId(this.hoveredId)) {
-        this.hoveredId = null;
-        this.notify({ kind: "hover", detail: { mockup: name, node: null } });
-      }
+      if (!sameList(kept, this.selected)) this.selectNow(name, kept);
+      if (this.hoveredId !== null && !tree.byId(this.hoveredId)) this.unhover(name);
     }
-    this.updateDiagnostics(name, state);
+    this.states.updateDiagnostics(name, state);
   }
 
-  private updateDiagnostics(name: string, state: MockupState): void {
-    const next = this.check(name, state.code);
-    if (sameDiagnostics(next, state.diagnostics)) return;
-    state.diagnostics = next;
-    this.notify({ kind: "diagnostics", detail: { mockup: name, diagnostics: [...next] } });
+  /** Set the selection, notifying `select` for mockup `mockup`. */
+  private selectNow(mockup: string, nodes: string[]): void {
+    this.selected = nodes;
+    this.notify({ kind: "select", detail: { mockup, nodes: [...nodes] } });
   }
 
-  /**
-   * A mockup's diagnostics: those of `check` with its render options when packs are loaded, else the
-   * syntax diagnostics alone.
-   */
-  private check(name: string, code: string): Diagnostic[] {
-    if (!assetsLoaded() && registry.ids().length === 0) return parseTree(code).diagnostics;
-    try {
-      return check(code, { ...this.renderOptions, ...(this.options(name) ?? {}) } as Partial<RenderOptions>);
-    } catch (e) {
-      if (e instanceof MockitdownError) return [e.diagnostic];
-      throw e;
-    }
+  /** Clear the hover, notifying `hover` for mockup `mockup`, when a node is hovered. */
+  private unhover(mockup: string): void {
+    if (this.hoveredId === null) return;
+    this.hoveredId = null;
+    this.notify({ kind: "hover", detail: { mockup, node: null } });
   }
 
   private notify(n: DesignNotification): void {

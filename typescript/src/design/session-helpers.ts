@@ -7,7 +7,7 @@
 
 import type { Diagnostic } from "../core/diagnostics.js";
 import type * as A from "../core/syntax/ast.js";
-import { edit, identifiersOf, nodeCode, type EditRefusal } from "../core/syntax/edit.js";
+import { bodySiblings, edit, identifiersOf, nodeCode, type EditRefusal } from "../core/syntax/edit.js";
 import { parseTree, type SyntaxTree, type TextEdit, type ViewNode } from "../core/syntax/tree.js";
 import { copyName } from "./frames.js";
 import { TRANSPARENT, type Snapshot } from "./session-types.js";
@@ -175,4 +175,46 @@ export function sameList<T>(a: readonly T[], b: readonly T[]): boolean {
 
 export function sameDiagnostics(a: readonly Diagnostic[], b: readonly Diagnostic[]): boolean {
   return a.length === b.length && a.every((d, i) => JSON.stringify(d.toJSON()) === JSON.stringify(b[i].toJSON()));
+}
+
+/**
+ * The selection after a Shift-click on `target` (R-EDIT-008.C8): the siblings from the selection's first
+ * node to `target`, both included, the first node staying first; `target` alone with no selection, or
+ * when it is not their sibling.
+ */
+export function rangeSelection(tree: SyntaxTree, selected: readonly string[], target: ViewNode): string[] {
+  const anchor = selected.length ? tree.byId(selected[0]!) : null;
+  const group = siblingGroup(tree, target);
+  if (!anchor || siblingGroup(tree, anchor) !== group) return [target.id];
+  const siblings = tree.nodes.filter((n) => siblingGroup(tree, n) === group).sort((a, b) => a.first - b.first);
+  const a = siblings.indexOf(anchor);
+  const b = siblings.indexOf(target);
+  const range = a <= b ? siblings.slice(a, b + 1) : siblings.slice(b, a + 1).reverse();
+  return range.map((n) => n.id);
+}
+
+/**
+ * The selection after a Cmd/Ctrl-click on `target` (R-EDIT-008.C8): without it when it is selected,
+ * else with it added; `target` alone when it is not a sibling of the selection.
+ */
+export function toggledSelection(tree: SyntaxTree, selected: readonly string[], target: ViewNode): string[] {
+  if (selected.includes(target.id)) return selected.filter((id) => id !== target.id);
+  const anchor = selected.length ? tree.byId(selected[0]!) : null;
+  if (!anchor || siblingGroup(tree, anchor) !== siblingGroup(tree, target)) return [target.id];
+  return [...selected, target.id];
+}
+
+/**
+ * The selection after deleting the selected nodes (R-EDIT-002.C6): the statement after the last of them
+ * in their body that is not deleted, else the one before it, else their parent view node (none at the
+ * top level).
+ */
+export function afterDelete(tree: SyntaxTree | null, selected: readonly string[]): string[] {
+  const nodes = selected.map((id) => tree?.byId(id)).filter((n): n is ViewNode => !!n).sort((a, b) => a.first - b.first);
+  const last = nodes[nodes.length - 1];
+  const body = tree && last ? bodySiblings(tree, last) : null;
+  if (!last || !body) return [];
+  const kept = body.filter((n) => !nodes.includes(n));
+  const next = kept.find((n) => n.first > last.first) ?? [...kept].reverse().find((n) => n.first < last.first) ?? last.parent;
+  return next ? [next.id] : [];
 }
