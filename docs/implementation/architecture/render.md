@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.62
+impl_version: 0.3.81
 status: draft
 updated: 2026-11-28
 page_id: IMPL.REND
@@ -182,6 +182,17 @@ R-DEV-008 and R-REND-013 are almost entirely CSS; the renderer's part is the too
   .mkd-spacer, [data-fill~="x"])` keeps `min-width: min-content` (specificity 0,3,0, above a pack's
   `min-width: 0` on a control); `.mkd-text` and control labels are `overflow-wrap: break-word`.
   Rails (`.mkd-sidebar` `rail`/`compact`) and the lisa/mac-classic tool palettes clip their cells.
+- **Crowded rows (R-REND-013.C6, C7; #102).** `:where(.mkd-hstack, .mkd-toolbar):where(:not([style*="height"]))`
+  is `flex-wrap: wrap` (a row with a `.frame(height:)` keeps one line). Its `.mkd-text` children, and
+  `.mkd-vstack` children with no `.mkd-spacer` or `[data-fill~="x"]` inside, are
+  `flex: 10000 1 min-content; max-width: max-content` unless they are fillers or have an inline width:
+  the flex line breaks at their longest word, and the large grow factor gives them their natural width
+  before a `Spacer` (`flex: 1 1 0`) takes any room. The rule has specificity 0,1,0, so any pack rule on
+  the child wins. Other children keep `flex: 0 1 auto` and break the line at their natural width. Before
+  this, text was `min-width: 0` in a `nowrap` row and was the only child that could shrink: in a ~600 px
+  retro window the calendar toolbar title fell to one character per line. A known side effect: a
+  fixed-height bar whose child is taller than the bar (a `Button` in a `MenuBar` sample) now overflows
+  at the bottom instead of evenly, since a wrapping flex line takes its content's height.
 - **Message bubbles (C4).** `.mkd-message__bubble` wraps (`overflow-wrap: break-word`); at `fit`
   `.mkd-message` is at least 300 px wide, so its 75 % stack has room for a short text.
 
@@ -310,3 +321,4 @@ Both renderers, for every pack:
 | 0.3.30 | 2026-11-27 | `_bar_group` / `barGroup`: one orientation-aware helper draws the bars of horizontal and vertical bar charts, no change in output; a horizontal chart whose only series is the line series no longer raises in Python (#82) |
 | 0.3.31 | 2026-11-27 | Adding a role: the role catalogue fixture is generated from REF.2 by `tools/gen_role_catalogue.py`, no longer kept by hand (#83) |
 | 0.3.62 | 2026-11-28 | Overlay layers keep their marks: `_marks` and `present` (`marks`, `present` in TypeScript); the anchored marks of a presentation's contents follow its layer (#46) |
+| 0.3.81 | 2026-11-28 | Crowded rows: HStacks and toolbars wrap, row text and plain VStacks break the line at their longest word (#102) |

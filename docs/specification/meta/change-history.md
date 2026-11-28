@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.15.2 | 2026-11-28 | `REND.1` | R-REND-013 corrected as built (#102): C7 says how a crowded row wraps; TC-3 names rows.spec.mjs |
 | 0.15.1 | 2026-11-28 | `PACK.5` | R-PACK-019 as built (#66): the Workbench 1.3 palette and window-part tokens, Topaz, the dark tokens repeating the palette, the window device, MenuStrip and Menu, the neutral Amiga-key glyph (ADR-16), the requester window and the Guru defaults, the gallery example amiga-workbench-screen named, amiga-screen generated from it |
 | 0.15.0 | 2026-11-28 | `PACK.1`, `PACK.5`, `REND.1`, `WEB.2` | SRC-22: row text keeps its longest word and crowded rows wrap (R-REND-013.C6, C7); system examples for gsos and the C8 packs (R-PACK-008.C10, R-PACK-021.C12); a pack's own examples first (R-WEB-004.C33) |
 | 0.14.7 | 2026-11-28 | `PACK.5` | R-PACK-021 as built (#65): gs- colour tokens and the logo-1..6 striped glyph (ADR-16), the Desktop's unpositioned volume column, .iconColor in camel case, SizeMenu added, the gallery example gsos-finder-desktop named, gsos-screen generated from it |

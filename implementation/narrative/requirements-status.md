@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (31)
+## Changes pending (30)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -27,7 +27,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-016 | Role rules | 0.13.12 | 0.14.0 | 2026-11-28 | #33 |
 | R-PACK-018 | Stylesheet partials | 0.12.5 | 0.12.12 | 2026-11-27 | #55 |
 | R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.14.7 | 0.15.0 | 2026-11-28 | #65 |
-| R-REND-013 | Rows without overlap | 0.8.1 | 0.15.0 | 2026-11-25 | #8 |
 | R-REND-014 | Shape framing | 0.8.3 | 0.10.7 | 2026-11-25 | #9 |
 | R-REPO-001 | Repository layout | 0.6.0 | 0.12.11 | 2026-11-25 | #1 |
 | R-REPO-003 | The Python variant after the move | 0.6.1 | 0.12.12 | 2026-11-25 | #1 |
@@ -81,7 +80,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.10.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 
-## Implemented (83)
+## Implemented (84)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -153,6 +152,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-008 | Unknown elements and roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-011 | Non-standard component roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-012 | Charts | 0.8.3 | 0.8.3 | 2026-11-25 | #9 |
+| R-REND-013 | Rows without overlap | 0.15.2 | 0.15.2 | 2026-11-28 | #102 |
 | R-REPO-002 | Shared assets are the single source | 0.13.7 | 0.13.7 | 2026-11-28 | #28 |
 | R-REPO-004 | Conformance corpus | 0.12.17 | 0.12.17 | 2026-11-28 | #23 |
 | R-TOOL-001 | The editable view: mockitdown-editor | 0.13.4 | 0.13.4 | 2026-11-28 | #25 |

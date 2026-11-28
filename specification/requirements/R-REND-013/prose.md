@@ -8,4 +8,12 @@ conversation's width (300 points) so that its 75 % bubble holds a short text on 
 long one. Segments of a control group that share a border, and avatar stacks, overlap by a negative
 margin on purpose; the geometry test leaves those pairs out.
 
+**Crowded rows (as built, #102).** An `HStack` or toolbar without a frame height wraps. Text in it, and a
+`VStack` holding no `Spacer` or filler, starts at its longest word and grows to its natural width before a
+`Spacer` takes any room, so a toolbar title never collapses to one character per line, and a title beside a
+search field and buttons wraps between its words while the row stays on one line. Every other child (a
+button, a field, a pack's fixed-width icon) is measured at its natural width: when it does not fit on the
+line it moves to the next one rather than shrinking. A row with a frame height keeps one line, because a
+second line would have nowhere to go.
+
 **Re-checked at specification 0.10.6.** A-REND-1 and A-WEB-1 were revised as built by the behaviour-preserving renderer split (#48, #49), and the gallery test cases only renamed their files (#50); no obligation here changed.

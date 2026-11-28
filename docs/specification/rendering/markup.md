@@ -1,6 +1,6 @@
 ---
 title: "Rendering: markup"
-spec_version: 0.15.0
+spec_version: 0.15.2
 status: draft
 updated: 2026-11-28
 page_id: REND.1
@@ -338,6 +338,14 @@ conversation's width (300 points) so that its 75 % bubble holds a short text on 
 long one. Segments of a control group that share a border, and avatar stacks, overlap by a negative
 margin on purpose; the geometry test leaves those pairs out.
 
+**Crowded rows (as built, #102).** An `HStack` or toolbar without a frame height wraps. Text in it, and a
+`VStack` holding no `Spacer` or filler, starts at its longest word and grows to its natural width before a
+`Spacer` takes any room, so a toolbar title never collapses to one character per line, and a title beside a
+search field and buttons wraps between its words while the row stays on one line. Every other child (a
+button, a field, a pack's fixed-width icon) is measured at its natural width: when it does not fit on the
+line it moves to the next one rather than shrinking. A row with a frame height keeps one line, because a
+second line would have nowhere to go.
+
 **Re-checked at specification 0.10.6.** A-REND-1 and A-WEB-1 were revised as built by the behaviour-preserving renderer split (#48, #49), and the gallery test cases only renamed their files (#50); no obligation here changed.
 
 **R-REND-013.TC-1 — No overlapping siblings**
@@ -352,7 +360,7 @@ Render `MessageBubble` with a long text in every pack: the text's box is inside 
 
 Automated, new tests written by the fixing issue, expected values by hand:
 
-1. Browser test (`typescript/tests/browser/rows.spec.mjs` or the existing row-overlap spec): render the
+1. Browser test (`typescript/tests/browser/rows.spec.mjs`, Chromium): render the
    shared `calendar` pattern at its index entry's device in `gsos`, `win1`, `win2`, `win95`, `macos9`,
    `nextstep`, `win31`, `mac-classic`, `lisa` and `base`. The title text "November 24 – 28, 2026" is at
    least as wide as its widest word ("November") and no line of it holds a single character; every child
@@ -361,7 +369,8 @@ Automated, new tests written by the fixing issue, expected values by hand:
 2. The same test with a 320-point phone frame and an `HStack` of `Button("Today")`, `Text("Quarterly
    planning review")` and `Button("Done")`: the text's width is at least that of "Quarterly" and no child
    leaves the frame (C6, C7).
-3. R-REND-013.TC-1 (no overlapping boxes among a row's children) still passes in every pack (C7).
+3. R-REND-013.TC-1 (no overlapping boxes among a row's children, `gallery-packs.spec.mjs` TC-4) still
+   passes in every pack (C7).
 
 **Realizes.** F-8
 
@@ -374,7 +383,7 @@ Automated, new tests written by the fixing issue, expected values by hand:
 | V1 | In every shipped pack, the browser test finds no two intersecting boxes among a row's children for each element sample and variant (at the natural `fit` width and inside a 320-point phone frame), and `MessageBubble` with a 40-word text keeps every line inside the bubble. |
 | C5 | A pack MAY overlap adjacent children of a row on purpose with a negative leading margin (the joined segments of a control group, stacked avatars); such an overlap is not one that C1–C3 forbid. |
 | C6 | Text in a row MUST NOT be laid out narrower than its longest word: it wraps only between words, and breaks inside a word only when that word alone is wider than the row's frame. |
-| C7 | When a row's children cannot all fit at their minimum widths (C1, C6), the row MUST wrap the children that do not fit onto further lines, in order, inside its container, instead of shrinking text below its longest word or painting a child outside the frame; a row whose children fit MUST lay out on one line as before (a `Spacer` still takes the free room). |
+| C7 | When a row's children do not all fit on one line, the row MUST wrap the children that do not fit onto further lines, in order, inside its container, instead of shrinking text below its longest word or painting a child outside the frame; text and a `VStack` without a `Spacer` or filler count at their longest word, any other child at its natural width, and a row whose children fit so MUST lay out on one line as before (a `Spacer` takes free room only after the text has its natural width). A row with a frame height MAY keep one line. |
 
 ---
 
@@ -443,6 +452,7 @@ shortened):
 
 | Version | Date | Change |
 |---|---|---|
+| 0.15.2 | 2026-11-28 | as built (#102): C7 says how a row decides to wrap — text and a VStack without a Spacer or filler at their longest word, other children at their natural width, the Spacer after the text; a row with a frame height may keep one line; TC-3 names rows.spec.mjs |
 | 0.15.0 | 2026-11-28 | SRC-22: C6, C7 and TC-3: row text keeps its longest word, a crowded row wraps (gsos calendar title stacked one character per line) |
 | 0.12.10 | 2026-11-27 | as built: C1 names the roles with another root (icon, table, tab, tablerow, toolbaritem) and tablecolumn; TC-1 verifies C1-C5 against the role catalogue (#59); as built: C1 copies side, withHandle, direction, labelPlacement, rowsPerPage and not appearance; TC-1 verifies C1-C5 (#59); test cases backfilled (#59) |
 | 0.12.9 | 2026-11-27 | C1 names the chrome kinds of R-DEV-005, not R-DEV-004 (length rewriting); TC-1 verifies C1-C2 (#58) |
@@ -451,6 +461,7 @@ shortened):
 | 0.8.3 | 2026-11-25 | as built (#9): a Circle's stroke and shadow follow the circle (C5); shapes in .background(_, in:) and .clipShape() follow C2 (C6) |
 | 0.8.1 | 2026-11-25 | as built (#8): a deliberate overlap by negative leading margin (joined group segments, stacked avatars) is not a forbidden overlap (C5) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.15.0 | 2026-11-28 | SRC-22: C6, C7 and TC-3: row text keeps its longest word, a crowded row wraps (gsos calendar title stacked one character per line) |
 | 0.12.10 | 2026-11-27 | as built: C1 names the roles with another root (icon, table, tab, tablerow, toolbaritem) and tablecolumn; TC-1 verifies C1-C5 against the role catalogue (#59); as built: C1 copies side, withHandle, direction, labelPlacement, rowsPerPage and not appearance; TC-1 verifies C1-C5 (#59); test cases backfilled (#59) |
 | 0.12.9 | 2026-11-27 | C1 names the chrome kinds of R-DEV-005, not R-DEV-004 (length rewriting); TC-1 verifies C1-C2 (#58) |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
