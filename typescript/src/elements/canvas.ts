@@ -59,6 +59,10 @@
  * session is the nearest enclosing designer's, else the one its host sets, else an empty one of its own
  * (R-EDIT-006.C11).
  *
+ * Its parts live beside it: the style sheet in canvas-css.ts, the sections in canvas-sections.ts, the
+ * inline rename field in canvas-rename.ts and the minimap in canvas-minimap.ts, each reading the canvas
+ * through a host interface and never importing this module.
+ *
  * Parts: `viewport`, `world`, `sections`, `section`, `section-label`, `section-handle`, `frame`, `label`, `rename-field`, `rename-error`, `body`, `minimap`,
  * `minimap-frame`, `minimap-viewport`.
  * Custom properties: `--mkd-canvas-background`, `--mkd-canvas-label-color`, `--mkd-selection-color`,
@@ -68,14 +72,15 @@
  */
 
 import { FENCE_OPTIONS } from "../core/index.js";
-import {
-  clampZoom, fitView, fromMinimap, minimapMapping, stepZoom, toMinimap, unionBox, viewBox, zoomAt, zoomRendering,
-  type CanvasBox, type CanvasView, type MinimapMapping,
-} from "../design/canvas.js";
+import { clampZoom, fitView, stepZoom, unionBox, zoomAt, zoomRendering, type CanvasBox, type CanvasView } from "../design/canvas.js";
 import { mockupOptions, newDesign } from "../design/document.js";
 import { snapMove } from "../design/frames.js";
-import { documentView, framesInside, resizeSectionBox, SECTION_EDGES, snapSectionMove, type SectionEdge } from "../design/sections.js";
+import { documentView } from "../design/sections.js";
 import { DesignSession, type DesignNotification, type FrameMeasure } from "../design/session.js";
+import { CANVAS_CSS } from "./canvas-css.js";
+import { CanvasMinimap } from "./canvas-minimap.js";
+import { CanvasRename } from "./canvas-rename.js";
+import { CanvasSections, MOVE_THRESHOLD } from "./canvas-sections.js";
 import { MOCKUP_TAG } from "./mockup.js";
 import { SessionLink } from "./session-link.js";
 
@@ -85,54 +90,11 @@ export const CANVAS_ATTRIBUTES: readonly string[] = ["preview", "appearance", "i
 /** The event of every view change: `detail: {zoom, x, y}`. */
 export const VIEW_EVENT = "mockitdown-view";
 /** The minimap's size in CSS pixels (C7). */
-export const MINIMAP_WIDTH = 160;
-export const MINIMAP_HEIGHT = 110;
+export { MINIMAP_HEIGHT, MINIMAP_WIDTH } from "./canvas-minimap.js";
 /** Wheel zoom: the factor per pixel of wheel delta, and the largest delta one event counts. */
 const WHEEL_ZOOM = 0.005;
 const WHEEL_ZOOM_MAX = 60;
 const BASES = ["import-base", "asset-base"] as const;
-/** How far, in CSS pixels, a label must be dragged before its frame moves. */
-const MOVE_THRESHOLD = 3;
-
-const CANVAS_CSS = `:host{display:block;position:relative;overflow:clip;min-width:0;min-height:0;outline:none;background:var(--mkd-canvas-background,#f0f1f4)}
-:host([hidden]){display:none}
-:host(:focus-visible){box-shadow:inset 0 0 0 2px var(--mkd-selection-color,#ff8a00)}
-.mkd-canvas{position:absolute;inset:0;overflow:clip;touch-action:none}
-.mkd-canvas--grab{cursor:grab}
-.mkd-canvas--panning,.mkd-canvas--panning *{cursor:grabbing !important}
-.mkd-canvas__world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
-.mkd-canvas__frame{position:absolute;width:max-content}
-.mkd-canvas__frame[data-active]{outline:calc(2px / var(--mkd-canvas-zoom,1)) solid var(--mkd-selection-color,#ff8a00);outline-offset:calc(4px / var(--mkd-canvas-zoom,1))}
-.mkd-canvas__frame:not([data-active]) .mkd-canvas__body{cursor:pointer}
-.mkd-canvas__body>mockitdown-mockup{display:block}
-.mkd-canvas__label{position:absolute;left:0;bottom:100%;white-space:nowrap;font:500 calc(12px / var(--mkd-canvas-zoom,1))/1.3 system-ui,sans-serif;padding-bottom:calc(6px / var(--mkd-canvas-zoom,1));color:var(--mkd-canvas-label-color,#5b5d66);user-select:none;-webkit-user-select:none;touch-action:none}
-:host(:not([preview])) .mkd-canvas__label{cursor:grab}
-.mkd-canvas__frame--moving .mkd-canvas__label{cursor:grabbing}
-.mkd-canvas__rename{font:inherit;color:var(--mkd-canvas-label-color,#1f2024);padding:0 .2em;margin:0;border:1px solid var(--mkd-selection-color,#ff8a00);border-radius:3px;min-width:12em;box-sizing:border-box;user-select:text;-webkit-user-select:text}
-.mkd-canvas__rename-error{margin-left:.6em;color:var(--mkd-canvas-error-color,#d93025)}
-.mkd-canvas__rename-error[hidden]{display:none}
-.mkd-canvas__frame[data-active] .mkd-canvas__label{color:var(--mkd-selection-color,#ff8a00)}
-.mkd-canvas__sections{position:absolute;left:0;top:0;width:0;height:0}
-.mkd-canvas__section{position:absolute;box-sizing:border-box;pointer-events:none;border:calc(1px / var(--mkd-canvas-zoom,1)) solid var(--mkd-canvas-section-border,rgba(47,128,237,.45));border-radius:calc(8px / var(--mkd-canvas-zoom,1));background:var(--mkd-canvas-section-background,rgba(47,128,237,.06))}
-.mkd-canvas__section[data-current]{border-color:var(--mkd-canvas-section-current-border,rgba(47,128,237,.9));box-shadow:0 0 0 calc(1px / var(--mkd-canvas-zoom,1)) var(--mkd-canvas-section-current-border,rgba(47,128,237,.9))}
-.mkd-canvas__section-label{position:absolute;left:0;top:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box;pointer-events:auto;font:600 calc(13px / var(--mkd-canvas-zoom,1))/1.3 system-ui,sans-serif;padding:calc(6px / var(--mkd-canvas-zoom,1)) calc(10px / var(--mkd-canvas-zoom,1));color:var(--mkd-canvas-section-label-color,#2f5fa8);user-select:none;-webkit-user-select:none;touch-action:none}
-:host(:not([preview])) .mkd-canvas__section-label{cursor:grab}
-.mkd-canvas__section-handle{position:absolute;pointer-events:auto;touch-action:none;--t:calc(8px / var(--mkd-canvas-zoom,1))}
-:host([preview]) .mkd-canvas__section-handle{display:none}
-.mkd-canvas__section-handle[data-edge="n"],.mkd-canvas__section-handle[data-edge="s"]{left:var(--t);right:var(--t);height:var(--t);cursor:ns-resize}
-.mkd-canvas__section-handle[data-edge="e"],.mkd-canvas__section-handle[data-edge="w"]{top:var(--t);bottom:var(--t);width:var(--t);cursor:ew-resize}
-.mkd-canvas__section-handle[data-edge="n"],.mkd-canvas__section-handle[data-edge="ne"],.mkd-canvas__section-handle[data-edge="nw"]{top:calc(var(--t) / -2)}
-.mkd-canvas__section-handle[data-edge="s"],.mkd-canvas__section-handle[data-edge="se"],.mkd-canvas__section-handle[data-edge="sw"]{bottom:calc(var(--t) / -2)}
-.mkd-canvas__section-handle[data-edge="w"],.mkd-canvas__section-handle[data-edge="nw"],.mkd-canvas__section-handle[data-edge="sw"]{left:calc(var(--t) / -2)}
-.mkd-canvas__section-handle[data-edge="e"],.mkd-canvas__section-handle[data-edge="ne"],.mkd-canvas__section-handle[data-edge="se"]{right:calc(var(--t) / -2)}
-.mkd-canvas__section-handle[data-edge="ne"],.mkd-canvas__section-handle[data-edge="nw"],.mkd-canvas__section-handle[data-edge="se"],.mkd-canvas__section-handle[data-edge="sw"]{width:calc(var(--t) * 1.5);height:calc(var(--t) * 1.5)}
-.mkd-canvas__section-handle[data-edge="ne"],.mkd-canvas__section-handle[data-edge="sw"]{cursor:nesw-resize}
-.mkd-canvas__section-handle[data-edge="nw"],.mkd-canvas__section-handle[data-edge="se"]{cursor:nwse-resize}
-.mkd-canvas__minimap{position:absolute;right:8px;bottom:8px;width:${MINIMAP_WIDTH}px;height:${MINIMAP_HEIGHT}px;box-sizing:border-box;overflow:hidden;z-index:2;border:1px solid var(--mkd-designer-border,#d0d0d7);border-radius:6px;background:var(--mkd-canvas-minimap-background,rgba(255,255,255,.92));cursor:pointer;touch-action:none}
-.mkd-canvas__minimap[hidden]{display:none}
-.mkd-canvas__mini-frame{position:absolute;border-radius:1px;background:var(--mkd-canvas-minimap-frame,#c4c7d0)}
-.mkd-canvas__mini-frame[data-active]{background:var(--mkd-selection-color,#ff8a00)}
-.mkd-canvas__mini-viewport{position:absolute;box-sizing:border-box;border:1.5px solid var(--mkd-canvas-minimap-viewport,#2f80ed);background:rgba(47,128,237,.08);cursor:grab}`;
 
 const Base: typeof HTMLElement = (typeof HTMLElement !== "undefined" ? HTMLElement : class {}) as typeof HTMLElement;
 
@@ -154,33 +116,23 @@ export class CanvasElement extends Base {
   #root: ShadowRoot;
   #viewport: HTMLElement;
   #world: HTMLElement;
-  #minimap: HTMLElement;
-  #miniViewport: HTMLElement;
+  #minimap: CanvasMinimap;
   #slot: HTMLSlotElement;
   #frames = new Map<string, Frame>();
-  /** The layer behind the frames holding the sections (R-TOOL-014.C1), one element per section in document order. */
-  #sectionLayer: HTMLElement;
-  #sectionEls: HTMLElement[] = [];
-  /** The section being moved by its label or resized by an edge (R-TOOL-014.C3). */
-  #sectionDrag: {
-    id: number; index: number; edge: SectionEdge | null; sx: number; sy: number;
-    box: CanvasBox; inside: { name: string; x: number; y: number }[]; at: CanvasBox | null;
-  } | null = null;
-  #miniFrames = new Map<string, HTMLElement>();
+  #sections: CanvasSections;
   readonly #link = new SessionLink(this, {
     own: () => new DesignSession(newDesign(CANVAS_TAG)),
     notified: (n) => this.#notified(n),
     leaving: (previous) => {
       if (previous?.measure === this.#measure) previous.measure = null;
-      this.#closeRename();
+      this.#rename.close();
     },
     joined: (session) => {
       session.measure = this.#measure;
       this.#view = documentView(session.document.view);
       for (const f of this.#frames.values()) f.el.remove();
       this.#frames.clear();
-      for (const el of this.#sectionEls) el.remove();
-      this.#sectionEls = [];
+      this.#sections.clear();
       this.#draw();
     },
   });
@@ -188,17 +140,20 @@ export class CanvasElement extends Base {
   #space = false;
   #pan: { id: number; x: number; y: number; view: CanvasView; button: number } | null = null;
   #suppressClick = false;
-  #mini: { id: number; x: number; y: number; view: CanvasView; map: MinimapMapping } | null = null;
   #gesture: number | null = null;
   #resize: ResizeObserver | null = null;
-  #minimapQueued = false;
   /** The latest measuring of the frames' widths, which waits for their renderings. */
   #measured: Promise<void> = Promise.resolve();
   #measuring = 0;
   /** The frame being moved by its label (R-TOOL-012.C1, C2). */
   #move: { id: number; name: string; sx: number; sy: number; x: number; y: number; w: number; h: number; others: CanvasBox[]; at: { x: number; y: number } | null } | null = null;
-  /** The rename field open on a mockup's label (R-TOOL-012.C3, C5) or, with `section`, a section's (R-TOOL-014.C3). */
-  #rename: { name: string; label: HTMLElement; input: HTMLInputElement; error: HTMLElement; section?: number; keepEmpty?: boolean } | null = null;
+  /** The rename field open on a mockup's label (R-TOOL-012.C3, C5) or a section's (R-TOOL-014.C3). */
+  readonly #rename = new CanvasRename({
+    root: () => this.#root,
+    session: () => this.session,
+    current: () => this.#link.current,
+    focus: () => this.focus({ preventScroll: true }),
+  });
   /** What the canvas gives its session as `measure`: its frames' sizes. */
   readonly #measure: FrameMeasure = (name) => {
     const box = this.#boxes().get(name);
@@ -214,12 +169,29 @@ export class CanvasElement extends Base {
       + `</div>`;
     this.#viewport = this.#root.querySelector(".mkd-canvas")!;
     this.#world = this.#root.querySelector(".mkd-canvas__world")!;
-    this.#minimap = this.#root.querySelector(".mkd-canvas__minimap")!;
-    this.#sectionLayer = document.createElement("div");
-    this.#sectionLayer.className = "mkd-canvas__sections";
-    this.#sectionLayer.setAttribute("part", "sections");
-    this.#world.append(this.#sectionLayer);
-    this.#miniViewport = this.#root.querySelector(".mkd-canvas__mini-viewport")!;
+    this.#sections = new CanvasSections(this.#world, {
+      session: () => this.session,
+      current: () => this.#link.current,
+      preview: () => this.hasAttribute("preview"),
+      zoom: () => this.#view.zoom,
+      boxes: () => this.#boxes(),
+      frame: (name) => this.#frames.get(name)?.el,
+      busy: () => this.#pan !== null || this.#move !== null,
+      renaming: (path) => this.#rename.covers(path),
+      renameLabel: () => this.#rename.label,
+      rename: (label, name, index, keepEmpty) => this.#rename.open(label, name, "Section name", index, keepEmpty),
+      focus: () => this.focus({ preventScroll: true }),
+      suppressClick: () => this.#suppressNextClick(),
+      redraw: () => this.#draw(),
+    });
+    this.#minimap = new CanvasMinimap(this.#root.querySelector(".mkd-canvas__minimap")!, {
+      view: () => this.#view,
+      size: () => this.#size(),
+      boxes: () => this.#boxes(),
+      active: () => this.#link.current?.active ?? null,
+      panning: () => this.#pan !== null,
+      setView: (v) => this.#setView(v),
+    });
     this.#slot = document.createElement("slot");
     this.#viewport.addEventListener("wheel", (e) => this.#onWheel(e), { passive: false });
     this.#viewport.addEventListener("gesturestart", (e) => this.#onGesture(e, "start"));
@@ -247,25 +219,16 @@ export class CanvasElement extends Base {
       e.stopPropagation();
     }, { capture: true });
     this.#world.addEventListener("click", (e) => this.#onFrameClick(e));
-    this.#world.addEventListener("pointerdown", (e) => this.#onSectionDown(e));
-    this.#world.addEventListener("pointermove", (e) => this.#onSectionMove(e));
-    this.#world.addEventListener("pointerup", (e) => this.#onSectionUp(e, false));
-    this.#world.addEventListener("pointercancel", (e) => this.#onSectionUp(e, true));
-    this.#world.addEventListener("dblclick", (e) => this.#onSectionDoubleClick(e));
     this.#world.addEventListener("pointerdown", (e) => this.#onLabelDown(e));
     this.#world.addEventListener("pointermove", (e) => this.#onLabelMove(e));
     this.#world.addEventListener("pointerup", (e) => this.#onLabelUp(e, false));
     this.#world.addEventListener("pointercancel", (e) => this.#onLabelUp(e, true));
     this.#world.addEventListener("dblclick", (e) => this.#onLabelDoubleClick(e));
-    this.#minimap.addEventListener("pointerdown", (e) => this.#onMiniDown(e));
-    this.#minimap.addEventListener("pointermove", (e) => this.#onMiniMove(e));
-    this.#minimap.addEventListener("pointerup", (e) => this.#onMiniEnd(e));
-    this.#minimap.addEventListener("pointercancel", (e) => this.#onMiniEnd(e));
     if (typeof ResizeObserver === "function") {
       this.#resize = new ResizeObserver((entries) => {
         // Shown again (from display: none): the frames are measured now that they are laid out.
         if (entries.some((e) => e.target === this.#viewport && e.contentRect.width > 0)) this.#remeasure();
-        this.#queueMinimap();
+        this.#minimap.queue();
       });
     }
     this.#resize?.observe(this.#viewport);
@@ -363,7 +326,7 @@ export class CanvasElement extends Base {
         this.#remeasure();
         break;
       case "rename": {
-        if (this.#rename?.name === n.detail.from) this.#rename.name = n.detail.to;
+        this.#rename.renamed(n.detail.from, n.detail.to);
         const f = this.#frames.get(n.detail.from);
         if (f) {
           this.#frames.delete(n.detail.from);
@@ -376,7 +339,7 @@ export class CanvasElement extends Base {
         this.#draw();
         break;
       case "section":
-        this.#drawSections();
+        this.#sections.draw();
         break;
     }
     this.#link.forward(n);
@@ -411,7 +374,7 @@ export class CanvasElement extends Base {
         this.#resize?.observe(el);
       }
       f.el.dataset.mockup = m.name;
-      if (this.#rename?.label !== f.label && f.label.textContent !== m.name) f.label.textContent = m.name;
+      if (this.#rename.label !== f.label && f.label.textContent !== m.name) f.label.textContent = m.name;
       const editable = !preview && m.name === session.active;
       f.el.toggleAttribute("data-active", !preview && m.name === session.active);
       if (editable) {
@@ -431,55 +394,12 @@ export class CanvasElement extends Base {
       f.el.remove();
       this.#frames.delete(name);
     }
-    const current = Array.from(this.#world.children).filter((el) => el !== this.#sectionLayer);
+    const current = Array.from(this.#world.children).filter((el) => el !== this.#sections.layer);
     if (current.length !== order.length || current.some((el, k) => el !== order[k])) {
       for (const el of order) if (el.parentNode !== this.#world || this.#world.lastElementChild !== el) this.#world.append(el);
     }
-    this.#drawSections();
+    this.#sections.draw();
     this.#place();
-  }
-
-  /**
-   * The sections (R-TOOL-014.C1): one rectangle per section of the document (part `section`,
-   * `data-section` its index) in the layer behind the frames, its name as a label at its top left
-   * corner (part `section-label`) and a resize handle on each edge and corner (part `section-handle`,
-   * `data-edge`).
-   */
-  #drawSections(): void {
-    const session = this.#link.current;
-    const sections = session?.sections ?? [];
-    const current = this.hasAttribute("preview") ? null : session?.currentSection ?? null;
-    while (this.#sectionEls.length > sections.length) this.#sectionEls.pop()!.remove();
-    sections.forEach((s, k) => {
-      let el = this.#sectionEls[k];
-      if (!el) {
-        el = document.createElement("div");
-        el.className = "mkd-canvas__section";
-        el.setAttribute("part", "section");
-        const label = document.createElement("div");
-        label.className = "mkd-canvas__section-label";
-        label.setAttribute("part", "section-label");
-        el.append(label);
-        for (const edge of SECTION_EDGES) {
-          const h = document.createElement("div");
-          h.className = "mkd-canvas__section-handle";
-          h.setAttribute("part", "section-handle");
-          h.dataset.edge = edge;
-          el.append(h);
-        }
-        this.#sectionLayer.append(el);
-        this.#sectionEls[k] = el;
-      }
-      el.dataset.section = String(k);
-      el.toggleAttribute("data-current", k === current);
-      const label = el.firstElementChild as HTMLElement;
-      if (this.#rename?.label !== label && label.textContent !== s.name) label.textContent = s.name;
-      this.#placeSection(el, s);
-    });
-  }
-
-  #placeSection(el: HTMLElement, b: CanvasBox): void {
-    Object.assign(el.style, { left: `${b.x}px`, top: `${b.y}px`, width: `${b.w}px`, height: `${b.h}px` });
   }
 
   /** What each frame shows, by mockup name: its read-only mockup or the slotted editor, with its `rendered` promise. */
@@ -514,7 +434,7 @@ export class CanvasElement extends Base {
           if (f.el.style.width !== width) f.el.style.width = width;
         }
       }
-      this.#drawMinimap();
+      this.#minimap.draw();
     });
   }
 
@@ -589,7 +509,7 @@ export class CanvasElement extends Base {
   #labelOf(e: Event): { label: HTMLElement; name: string } | null {
     if (this.hasAttribute("preview")) return null;
     const path = e.composedPath();
-    if (this.#rename && path.includes(this.#rename.label)) return null;
+    if (this.#rename.covers(path)) return null;
     const label = path.find((t) => t instanceof HTMLElement && t.classList.contains("mkd-canvas__label")) as HTMLElement | undefined;
     const name = (label?.parentElement as HTMLElement | null)?.dataset.mockup;
     return label && name !== undefined ? { label, name } : null;
@@ -638,10 +558,7 @@ export class CanvasElement extends Base {
     this.#move = null;
     this.#frames.get(mv.name)?.el.classList.remove("mkd-canvas__frame--moving");
     if (!at) return;
-    this.#suppressClick = true;
-    setTimeout(() => {
-      this.#suppressClick = false;
-    }, 0);
+    this.#suppressNextClick();
     if (cancelled) return this.#place();
     if ("error" in this.session.moveMockup(mv.name, at.x, at.y)) this.#place();
   }
@@ -651,7 +568,7 @@ export class CanvasElement extends Base {
     const hit = this.#labelOf(e);
     if (!hit) return;
     e.preventDefault();
-    this.#openRename(hit.label, hit.name, "Mockup name");
+    this.#rename.open(hit.label, hit.name, "Mockup name");
   }
 
   /**
@@ -660,170 +577,10 @@ export class CanvasElement extends Base {
    * field keeps its name. Nothing in Preview mode or for an index no section has.
    */
   editSectionName(index: number): void {
-    const el = this.#sectionEls[index];
+    const label = this.#sections.label(index);
     const section = this.#link.current?.sections[index];
-    if (this.hasAttribute("preview") || !el || !section) return;
-    this.#openRename(el.firstElementChild as HTMLElement, section.name, "Section name", index, true);
-  }
-
-  /**
-   * Open the rename field on a mockup's label, or with `section` on that section's label; `keepEmpty`
-   * makes an empty name keep the name instead of being refused.
-   */
-  #openRename(label: HTMLElement, name: string, aria: string, section?: number, keepEmpty = false): void {
-    const hit = { label, name };
-    this.#closeRename();
-    const input = document.createElement("input");
-    input.type = "text";
-    input.className = "mkd-canvas__rename";
-    input.setAttribute("part", "rename-field");
-    input.setAttribute("aria-label", aria);
-    input.spellcheck = false;
-    input.value = hit.name;
-    input.size = Math.max(12, hit.name.length + 2);
-    const error = document.createElement("span");
-    error.className = "mkd-canvas__rename-error";
-    error.setAttribute("part", "rename-error");
-    error.setAttribute("role", "alert");
-    error.hidden = true;
-    hit.label.replaceChildren(input, error);
-    const rename = { name: hit.name, label: hit.label, input, error, ...(section !== undefined ? { section } : {}), keepEmpty };
-    this.#rename = rename;
-    input.addEventListener("keydown", (k) => {
-      if (k.key === "Enter") {
-        k.preventDefault();
-        k.stopPropagation();
-        this.#commitRename(false);
-      } else if (k.key === "Escape") {
-        k.preventDefault();
-        k.stopPropagation();
-        this.#closeRename();
-      }
-    });
-    input.addEventListener("input", () => {
-      error.hidden = true;
-      error.textContent = "";
-    });
-    input.addEventListener("blur", () => {
-      if (this.#rename === rename) this.#commitRename(true);
-    });
-    input.focus();
-    input.select();
-  }
-
-  /**
-   * Rename the mockup to the field's text (C4-C6). A refusal is shown beside the field, which stays
-   * open (C5), unless the field was left (`leaving`), which cancels.
-   */
-  #commitRename(leaving: boolean): void {
-    const r = this.#rename;
-    if (!r) return;
-    const result = r.input.value === r.name || (r.keepEmpty && r.input.value === "") ? { mockup: r.name }
-      : r.section !== undefined ? this.session.renameSection(r.section, r.input.value)
-      : this.session.renameMockup(r.name, r.input.value);
-    if ("error" in result) {
-      if (leaving) return this.#closeRename();
-      r.error.textContent = result.error;
-      r.error.hidden = false;
-      return;
-    }
-    const focused = this.#root.activeElement === r.input;
-    this.#closeRename();
-    if (focused) this.focus({ preventScroll: true });
-  }
-
-  #closeRename(): void {
-    const r = this.#rename;
-    if (!r) return;
-    this.#rename = null;
-    const name = r.section !== undefined
-      ? this.#link.current?.sections[r.section]?.name ?? r.name
-      : (r.label.parentElement as HTMLElement | null)?.dataset.mockup ?? r.name;
-    r.label.textContent = name;
-  }
-
-  // --- moving, resizing and renaming sections (R-TOOL-014.C3) -------------------------------------
-
-  /** The section label or handle an event is on, with the section's index, outside a rename field and Preview mode. */
-  #sectionPartOf(e: Event): { index: number; label: HTMLElement | null; edge: SectionEdge | null } | null {
-    if (this.hasAttribute("preview")) return null;
-    const path = e.composedPath();
-    if (this.#rename && path.includes(this.#rename.label)) return null;
-    const part = path.find((t) => t instanceof HTMLElement
-      && (t.classList.contains("mkd-canvas__section-label") || t.classList.contains("mkd-canvas__section-handle"))) as HTMLElement | undefined;
-    const index = Number((part?.parentElement as HTMLElement | null)?.dataset.section);
-    if (!part || !Number.isInteger(index) || !this.session.sections[index]) return null;
-    const label = part.classList.contains("mkd-canvas__section-label") ? part : null;
-    return { index, label, edge: label ? null : (part.dataset.edge as SectionEdge) };
-  }
-
-  /** A press on a section's label starts a move, on an edge a resize. */
-  #onSectionDown(e: PointerEvent): void {
-    if (e.button !== 0 || this.#pan || this.#move || this.#sectionDrag) return;
-    const hit = this.#sectionPartOf(e);
-    if (!hit) return;
-    e.preventDefault();
-    this.focus({ preventScroll: true });
-    const s = this.session.sections[hit.index]!;
-    const box = { x: s.x, y: s.y, w: s.w, h: s.h };
-    const inside = hit.edge ? [] : framesInside(box, this.#boxes()).map((name) => {
-      const m = this.session.mockup(name)!;
-      return { name, x: m.x, y: m.y };
-    });
-    (e.target as Element).setPointerCapture?.(e.pointerId);
-    this.#sectionDrag = { id: e.pointerId, index: hit.index, edge: hit.edge, sx: e.clientX, sy: e.clientY, box, inside, at: null };
-  }
-
-  /** Where the dragged section goes: moved (snapped to the grid) or resized, freely with Alt. */
-  #sectionAt(e: PointerEvent): CanvasBox {
-    const d = this.#sectionDrag!;
-    const z = this.#view.zoom;
-    const dx = (e.clientX - d.sx) / z;
-    const dy = (e.clientY - d.sy) / z;
-    if (d.edge) return resizeSectionBox(d.box, d.edge, dx, dy, e.altKey);
-    return { ...d.box, ...snapSectionMove(d.box, dx, dy, e.altKey) };
-  }
-
-  #onSectionMove(e: PointerEvent): void {
-    const d = this.#sectionDrag;
-    if (!d || d.id !== e.pointerId) return;
-    if (!d.at && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < MOVE_THRESHOLD) return;
-    d.at = this.#sectionAt(e);
-    const el = this.#sectionEls[d.index];
-    if (el) this.#placeSection(el, d.at);
-    for (const f of d.inside) {
-      const frame = this.#frames.get(f.name);
-      if (!frame) continue;
-      frame.el.style.left = `${f.x + d.at.x - d.box.x}px`;
-      frame.el.style.top = `${f.y + d.at.y - d.box.y}px`;
-    }
-  }
-
-  /** The drag ends: one `moveSection` or `resizeSection`, one undo step; a cancelled drag puts everything back. */
-  #onSectionUp(e: PointerEvent, cancelled: boolean): void {
-    const d = this.#sectionDrag;
-    if (!d || d.id !== e.pointerId) return;
-    const at = d.at ? this.#sectionAt(e) : null;
-    this.#sectionDrag = null;
-    if (!at) {
-      // A click on the label, not a drag: the section becomes current (R-TOOL-014.C11).
-      if (!cancelled && !d.edge) this.session.setCurrentSection(d.index);
-      return;
-    }
-    this.#suppressClick = true;
-    setTimeout(() => {
-      this.#suppressClick = false;
-    }, 0);
-    const result = cancelled ? null : d.edge ? this.session.resizeSection(d.index, at) : this.session.moveSection(d.index, at.x, at.y);
-    if (!result || "error" in result) this.#draw();
-  }
-
-  /** A double-click on a section's label opens its rename field. */
-  #onSectionDoubleClick(e: MouseEvent): void {
-    const hit = this.#sectionPartOf(e);
-    if (!hit?.label) return;
-    e.preventDefault();
-    this.#openRename(hit.label, this.session.sections[hit.index]!.name, "Section name", hit.index);
+    if (this.hasAttribute("preview") || !label || !section) return;
+    this.#rename.open(label, section.name, "Section name", index, true);
   }
 
   #onFrameClick(e: MouseEvent): void {
@@ -863,7 +620,7 @@ export class CanvasElement extends Base {
     this.#world.style.setProperty("--mkd-canvas-zoom", String(z));
     const layout = r.layout === 1 ? "" : String(r.layout);
     for (const f of this.#frames.values()) if (f.el.style.zoom !== layout) f.el.style.zoom = layout;
-    this.#drawMinimap();
+    this.#minimap.draw();
   }
 
   // --- input --------------------------------------------------------------------------------------
@@ -939,7 +696,7 @@ export class CanvasElement extends Base {
 
   /** A drag with the space bar held or with the middle button pans (C6); the editor never sees it. */
   #onPanStart(e: PointerEvent): void {
-    if (e.button === 0 && this.#mini === null && e.composedPath().includes(this.#minimap)) return;
+    if (e.button === 0 && !this.#minimap.dragging && e.composedPath().includes(this.#minimap.element)) return;
     if (!(e.button === 1 || (e.button === 0 && this.#space))) return;
     e.preventDefault();
     e.stopPropagation();
@@ -969,91 +726,12 @@ export class CanvasElement extends Base {
     }, 0);
   }
 
-  // --- the minimap --------------------------------------------------------------------------------
-
-  #queueMinimap(): void {
-    if (this.#minimapQueued) return;
-    this.#minimapQueued = true;
-    const run = (): void => {
-      this.#minimapQueued = false;
-      this.#drawMinimap();
-    };
-    if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
-    else setTimeout(run, 0);
-  }
-
-  #mapping(): MinimapMapping | null {
-    if (this.#mini) return this.#mini.map;
-    const boxes = [...this.#boxes().values()];
-    if (!boxes.length) return null;
-    const [w, h] = this.#size();
-    return minimapMapping(boxes, viewBox(this.#view, w, h), MINIMAP_WIDTH, MINIMAP_HEIGHT);
-  }
-
-  /** The minimap (C7): every frame and the viewport's rectangle. */
-  #drawMinimap(): void {
-    const map = this.#mapping();
-    this.#minimap.hidden = map === null;
-    if (!map) return;
-    const session = this.#link.current!;
-    const seen = new Set<string>();
-    for (const [name, b] of this.#boxes()) {
-      seen.add(name);
-      let el = this.#miniFrames.get(name);
-      if (!el) {
-        el = document.createElement("div");
-        el.className = "mkd-canvas__mini-frame";
-        el.setAttribute("part", "minimap-frame");
-        this.#miniFrames.set(name, el);
-      }
-      el.dataset.mockup = name;
-      el.toggleAttribute("data-active", name === session.active);
-      const p = toMinimap(map, b.x, b.y);
-      Object.assign(el.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${Math.max(1, b.w * map.scale)}px`, height: `${Math.max(1, b.h * map.scale)}px` });
-      if (el.parentNode !== this.#minimap) this.#minimap.insertBefore(el, this.#miniViewport);
-    }
-    for (const [name, el] of [...this.#miniFrames]) {
-      if (seen.has(name)) continue;
-      el.remove();
-      this.#miniFrames.delete(name);
-    }
-    const [w, h] = this.#size();
-    const vb = viewBox(this.#view, w, h);
-    const p = toMinimap(map, vb.x, vb.y);
-    Object.assign(this.#miniViewport.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${vb.w * map.scale}px`, height: `${vb.h * map.scale}px` });
-  }
-
-  /** A press in the minimap: on the viewport's rectangle it starts a drag; elsewhere it centres the viewport there first (C6, C7). */
-  #onMiniDown(e: PointerEvent): void {
-    if (e.button !== 0 || this.#pan) return;
-    const map = this.#mapping();
-    if (!map) return;
-    e.preventDefault();
-    e.stopPropagation();
-    const r = this.#minimap.getBoundingClientRect();
-    const mx = e.clientX - r.left - this.#minimap.clientLeft;
-    const my = e.clientY - r.top - this.#minimap.clientTop;
-    if (!e.composedPath().includes(this.#miniViewport)) {
-      const c = fromMinimap(map, mx, my);
-      const [w, h] = this.#size();
-      this.#setView({ zoom: this.#view.zoom, x: c.x - w / 2 / this.#view.zoom, y: c.y - h / 2 / this.#view.zoom });
-    }
-    this.#minimap.setPointerCapture?.(e.pointerId);
-    this.#mini = { id: e.pointerId, x: e.clientX, y: e.clientY, view: { ...this.#view }, map };
-  }
-
-  #onMiniMove(e: PointerEvent): void {
-    const m = this.#mini;
-    if (!m || m.id !== e.pointerId) return;
-    this.#setView({ zoom: m.view.zoom, x: m.view.x + (e.clientX - m.x) / m.map.scale, y: m.view.y + (e.clientY - m.y) / m.map.scale });
-  }
-
-  #onMiniEnd(e: PointerEvent): void {
-    const m = this.#mini;
-    if (!m || m.id !== e.pointerId) return;
-    this.#mini = null;
-    this.#minimap.releasePointerCapture?.(e.pointerId);
-    this.#drawMinimap();
+  /** Swallow the click that ends a drag, and only that one. */
+  #suppressNextClick(): void {
+    this.#suppressClick = true;
+    setTimeout(() => {
+      this.#suppressClick = false;
+    }, 0);
   }
 }
 
