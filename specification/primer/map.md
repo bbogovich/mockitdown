@@ -164,7 +164,7 @@ R-PACK-016 | requirements | active | 0.14.0 r11 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
 R-PACK-018 | requirements | active | 0.12.12 r5 | PACK.4 | Stylesheet partials
 R-PACK-019 | requirements | active | 0.15.1 r6 | PACK.5 | Amiga Workbench pack
-R-PACK-020 | requirements | active | 0.14.6 r6 | PACK.5 | Windows 1.0 in its default colours
+R-PACK-020 | requirements | active | 0.17.2 r7 | PACK.5 | Windows 1.0 in its default colours
 R-PACK-021 | requirements | active | 0.15.3 r8 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
 R-PACK-022 | requirements | active | 0.12.12 r5 | PACK.5 | Atari ST GEM pack
 R-PACK-023 | requirements | active | 0.12.12 r5 | PACK.5 | GEOS pack
@@ -175,7 +175,7 @@ R-PACK-027 | requirements | active | 0.12.12 r5 | PACK.5 | Palm OS pack
 R-PACK-028 | requirements | active | 0.12.12 r5 | PACK.5 | Windows CE (Pocket PC) pack
 R-PACK-029 | requirements | active | 0.12.12 r5 | PACK.5 | BlackBerry pack
 R-PACK-030 | requirements | active | 0.12.12 r1 | PACK.1 | User guide: installation and defined terms
-R-PACK-031 | requirements | active | 0.16.0 r0 | PACK.5 | Period-faithful examples in system packs
+R-PACK-031 | requirements | active | 0.17.2 r1 | PACK.5 | Period-faithful examples in system packs
 R-PACK-032 | requirements | active | 0.16.0 r0 | PACK.5 | NLS faithful to the 1968 demonstration
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
@@ -212,7 +212,7 @@ R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas
 R-WEB-001 | requirements | active | 0.13.8 r9 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.12.12 r9 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.12.12 r7 | WEB.2 | Development server
-R-WEB-004 | requirements | active | 0.16.0 r17 | WEB.2 | Pack gallery test page
+R-WEB-004 | requirements | active | 0.17.2 r18 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.12.12 r6 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.12.15 r3 | WEB.1 | TypeScript release builds on GitHub

@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.16.0
+spec_version: 0.17.2
 status: draft
 updated: 2026-11-28
 page_id: PACK.5
@@ -140,7 +140,7 @@ New tests, written by the issue that builds the pack:
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
 3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: win1 …") renders the pack's gallery example and its element
-   samples and asserts, through computed styles and element geometry: a `MenuBar` background is `rgb(252, 252, 84)`; a window caption background colour is `rgb(84, 84, 252)`; the `VScrollBar` track is `rgb(252, 84, 84)`; the `Desktop` background image alternates `rgb(84, 84, 252)` and `rgb(84, 252, 252)`; the `IconArea` background image alternates `rgb(84, 252, 252)` and `rgb(84, 252, 84)` (C4, C5, C6, C7).
+   samples and asserts, through computed styles and element geometry: a `MenuBar` background is `rgb(255, 255, 85)`; a window caption background colour is `rgb(85, 85, 255)`; the `VScrollBar` track is `rgb(255, 85, 85)`; the `Desktop` background image alternates `rgb(85, 85, 255)` and `rgb(85, 255, 255)`; the `IconArea` background image alternates `rgb(85, 255, 255)` and `rgb(85, 255, 85)` (C4, C5, C6, C7).
 4. The conformance case `win1-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["win1"]`
@@ -159,8 +159,8 @@ clause).
 |---|---|
 | C1 | The pack `win1` (R-PACK-008.C7) MUST keep its identity, modules, elements and tiled-window layout, and MUST change its light appearance to the Windows 1.0 default EGA colour scheme of SRC-18#image1; its `framework` key MUST say "EGA 16 colours, default colour scheme". |
 | C2 | Its default device, sizes and chrome MUST stay as they are (desktop 640 × 350, chrome `window`). |
-| C3 | Its light tokens MUST be: menu bar `#FCFC54` with black text; caption bar `#5454FC`; title text white on a black field; window frames and rules `#000000`; client areas `#FCFCFC`; scroll bar track `#FC5454`; scroll thumb and arrow boxes `#FCFCFC` outlined in black; selection inverted (white on black); application workspace `#5454FC`; its dark tokens MUST keep the existing CGA-style monochrome inversion. |
-| C4 | The desktop behind the tiled windows MUST be a one-pixel checkerboard of `#5454FC` and `#54FCFC`, and the icon area along the bottom a one-pixel checkerboard of `#54FCFC` and `#54FC54`. |
+| C3 | Its light tokens MUST be the image's colours at the standard EGA levels (R-PACK-031.C1): menu bar `#FFFF55` with black text; caption bar `#5555FF`; title text white on a black field; window frames and rules `#000000`; client areas `#FFFFFF`; scroll bar track `#FF5555`; scroll thumb and arrow boxes `#FFFFFF` outlined in black; selection inverted (white on black); application workspace `#5555FF`; its dark tokens MUST keep the existing CGA-style monochrome inversion. |
+| C4 | The desktop behind the tiled windows MUST be a one-pixel checkerboard of `#5555FF` and `#55FFFF`, and the icon area along the bottom a one-pixel checkerboard of `#55FFFF` and `#55FF55`. |
 | C5 | The active window's caption, and the caption of the frame's `window` chrome, MUST carry a fine dot texture of black and white over the blue (alternate rows of blue-black and blue-white dots, as in the image) with the title centred in white on a black field; an inactive window's caption MUST be plain blue with the title in the same field. |
 | C6 | Menu bars MUST span each window under its caption in yellow, items in black separated by spaces, an open menu as a white box with a black border whose highlighted item is inverted. |
 | C7 | The vertical scroll bar MUST show a red track, white arrow boxes at both ends and a white thumb, all outlined in black; a selected list or calendar cell MUST be inverted. |
@@ -753,6 +753,15 @@ system lacked as its nearest control (C5). A shared pattern that cannot be made 
 per-pack variant or is not offered for the pack (C6). The pack's own examples are faithful by
 construction (C7).
 
+**As built (#106).** A pack draws its own icons from `glyphs` (C8); `win1`'s are 16 × 16 pixel drawings
+(the message-box hand, exclamation, question and asterisk, Calendar, Clock, Calculator, Paint and its
+tools). A core icon its `period.icons` does not map becomes text (C9): beside a label it is left out — the
+label already names it — and alone it reads as a word or a character (`Settings`, `►`, `+`), from the
+`text` map of `shared/icons/icons.json`. Pictures keep their `<img>` and are dithered by an SVG filter the
+figure carries (C10), the same markup in both renderers; the filter's levels come from the palette, so
+`win1` reduces a photograph to the EGA levels and a 1-bit pack to its two colours. The gallery and the
+index tests read `variants` and `omit` through one pure module, `typescript/pages/patterns.js` (C6).
+
 **Rationale.** SRC-23 asks that calendars, chats and the other shared examples be "degraded" to the
 system, and that all examples be faithful to the original. ADR-25 chose pack-level period rules over a
 copy of every pattern per pack. The modern systems need no degrading.
@@ -762,30 +771,45 @@ TC-2 the index keys; TC-M1 is the side-by-side look.
 
 **R-PACK-031.TC-1 — Period palette, icons and imagery**
 
-Automated, written by the issue that builds the mechanism and grown by each pack issue:
+Automated, written by the issue that builds the mechanism (#106) and grown by each pack issue:
 
-1. `python/tests/test_period.py`: every pack of C1 declares `period` with a well-formed `palette`,
-   `icons` whose values are icons the pack defines, `iconFallback` and `imagery` (C1). A mockup
-   `Label("Find", systemImage: "magnifyingglass")` in a pack whose `period.icons` maps
-   `magnifyingglass` renders the pack's icon, and in a pack that does not map it renders the fallback;
-   `"text"` renders the word "Find" and no glyph (C2). `Image("photo")` renders per `imagery` for one
-   pack of each kind (C3). The same assertions in `typescript/tests/unit/period.test.ts`, with the same
-   expected values.
-2. `typescript/tests/browser/period.spec.mjs`: for every pack with a list palette, each example its
-   Examples tab shows and every element sample, rendered light and dark: every computed `color`,
-   `background-color`, `border-*-color` and SVG `fill`/`stroke` of a visible element, with alpha 1, is in
-   the palette (C4); no rendered icon is a glyph of the shared icon set (C2); no `img` shows an unprocessed
-   photograph unless `imagery` is `photo` (C3). It fails today for the shared patterns in `win1`.
-3. The same browser test: in every period pack, a `Picker(.segmented)`, a `Toggle`, a search field and a
-   toast render without the base pack's modern look (no pill track, no switch knob, no magnifier glyph,
-   no floating toast), each as the control the pack names in its `doc` (C5).
+1. `python/tests/test_period.py`: every operating-system pack of C1 that is shipped and whose own issue
+   has declared it (`PENDING` lists the rest) declares `period` with a well-formed `palette`, `icons`
+   whose values are among the pack's `glyphs`, `iconFallback` and `imagery`; every declared period is
+   well-formed; the modern packs declare none (C1). Three packs written in the test, one per kind of
+   rule, and `win1`: `Label("Find", systemImage: "magnifyingglass")` in a pack whose `period.icons` maps
+   `magnifyingglass` renders the pack's glyph (`data-icon="period-a:lens"`), in a pack that does not map
+   it renders the fallback glyph, and with `"text"` renders the word "Find" and no glyph;
+   `Image(systemName: "gear")` alone renders the text "Settings"; an icon-only Button renders its label
+   as text (C2, C8, C9). A picture renders as a `span.mkd-picture` and an avatar picture as its initials
+   (`placeholder`), through a 1-bit filter with levels `0 1` (`dither-1bit`), through `win1`'s filter with
+   levels `0 0.3333 0.6667 1` in both appearances (`dither-palette`), or unchanged (`photo`), and the
+   pack token `--mkd-imagery` names the filter (C3, C10, C11). The same assertions in
+   `typescript/tests/unit/period.test.ts`, with the same expected values; the conformance cases
+   `period-win1-icons`, `period-win1-imagery` and `period-win1-controls` hold the markup both renderers
+   produce.
+2. `typescript/tests/browser/period.spec.mjs`: for every pack declaring a period with a list palette, each
+   example its Examples tab shows and every element sample, rendered light and dark: every computed
+   `color` (of an element holding text), `background-color`, gradient stop, `border-*-color`,
+   `outline-color`, box-shadow colour and SVG `fill`/`stroke` of a visible element or its `::before` and
+   `::after`, with alpha 1, is in the palette unless the element is drawn through the picture filter
+   (C4); no rendered icon is a glyph of the shared icon set (C2); no `img` is unfiltered unless `imagery`
+   is `photo` (C3). It failed before #106 for the shared patterns in `win1`.
+3. The same browser test: in every period pack, a `Picker(.segmented)`, a `Toggle`, a `SearchField` and a
+   `Toast` render as C5 says: the options' track transparent with no radius and a square, bordered mark
+   before each option; the toggle's track square and bordered, its knob not shown; the search field's
+   icon not shown, with neither a glyph nor text; the toast with no shadow, a border on every side and
+   its centre within 2 points of the screen's (C5).
 
 **R-PACK-031.TC-2 — Pattern variants and omissions**
 
-`typescript/tests/unit/gallery-helpers.test.ts` and `typescript/tests/browser/gallery-examples.spec.mjs`:
-an index entry with `"variants": {"win1": "calendar-win1.mockitdown"}` shows that file for `win1` and the
-shared file for `win95`; an entry with `"omit": ["nls"]` is not listed for `nls` and is listed for
-`win1`; a variant file must exist (the index test fails on a missing one) (C6).
+`typescript/tests/unit/gallery-helpers.test.ts` (`patternsFor` of `typescript/pages/patterns.js`) with a
+hand-written index: an entry with `"variants": {"win1": "x-win1.mockitdown"}` shows that file for `win1`
+and the shared file for `win95`; an entry with `"omit": ["nls"]` is not listed for `nls` and is listed
+for `win1`. `typescript/tests/browser/gallery-examples.spec.mjs` (TC-12 of R-WEB-004) does the same in
+the gallery page, on an index served with such entries. The index tests (`python/tests/test_patterns.py`,
+`typescript/tests/unit/patterns.test.ts`) fail on a variant file that is missing or does not render in
+its pack without a diagnostic, and on an `omit` or `variants` naming a pack that is not shipped (C6).
 
 **R-PACK-031.TC-M1 — Faithful at a glance**
 
@@ -798,14 +822,18 @@ shown (C7).
 
 | | Statement |
 |---|---|
-| C1 | Every operating-system pack of R-PACK-008.C12 other than `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma` MUST declare in its `pack.json` a `period` object with `palette` (the list of colours the system could show in the mode the pack imitates, as `#rrggbb`, or an object of `light` and `dark` lists when the pack's dark appearance uses other colours, or `"truecolor"` for a system with thousands of colours or more), `icons` (core icon name → the name of one of the pack's own icons) with `iconFallback` (the pack icon, or `"text"`, used for a core icon the map does not name) and `imagery` (`"dither-1bit"`, `"dither-palette"`, `"placeholder"` or `"photo"`). |
-| C2 | In a pack with a `period`, the renderer MUST draw a core icon through the pack's `period.icons`, else as `iconFallback` (the icon's accessible name as text when it is `"text"`), never as the shared icon set's glyph. |
+| C1 | Every operating-system pack of R-PACK-008.C12 other than `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma` MUST declare in its `pack.json` a `period` object with `palette` (the list of colours the system could show in the mode the pack imitates, as `#rrggbb`, or an object of `light` and `dark` lists when the pack's dark appearance uses other colours, or `"truecolor"` for a system with thousands of colours or more), `icons` (core icon name, as written or as the shared glyph it resolves to → the name of one of the pack's own icons, its `glyphs` of C8) with `iconFallback` (the pack icon, or `"text"`, used for a core icon the map does not name) and `imagery` (`"dither-1bit"`, `"dither-palette"`, `"placeholder"` or `"photo"`). |
+| C2 | In a pack with a `period`, the renderer MUST draw a core icon through the pack's `period.icons`, else as `iconFallback` (the icon's accessible name as text when it is `"text"`, C9), never as the shared icon set's glyph. |
 | C3 | In a pack with a `period`, an image or avatar picture MUST be drawn as `imagery` says: dithered to black and white (`dither-1bit`), reduced to the period palette (`dither-palette`), replaced by an outlined frame holding the image's label (`placeholder`), or unchanged (`photo`). |
-| C4 | In a pack whose `period.palette` is a list, every colour the pack's stylesheet paints for text, backgrounds, borders and shape fills in a rendered mockup MUST be one of the palette's colours for that appearance, a fully transparent colour, or a dither pattern of palette colours. |
-| C5 | A pack with a `period` MUST draw each core element its system lacked (for example a segmented control, a switch, a search field with a magnifier, a toast) as the system's nearest control in its own stylesheet (radio buttons, a check box, a plain field, a message box), so no modern affordance shows in a mockup of that pack. |
+| C4 | In a pack whose `period.palette` is a list, every colour the pack's stylesheet paints for text, backgrounds, borders, outlines, shadows, gradient stops and shape fills and strokes in a rendered mockup MUST be one of the palette's colours for that appearance, a colour that is not fully opaque, or a dither pattern of palette colours (an element drawn through the pack's picture filter of C10). |
+| C5 | A pack with a `period` MUST draw each core element its system lacked (for example a segmented control, a switch, a search field with a magnifier, a toast) as the system's nearest control in its own stylesheet (radio buttons, a check box, a plain field, a message box), so no modern affordance shows in a mockup of that pack: a segmented control's options each with a radio mark and no track, a switch as a square box with no knob, a search field with no magnifier, a toast framed on every side, without a shadow and centred in the screen. |
 | C6 | An entry of `shared/patterns/index.json` MAY carry `variants` (pack id → pattern file) and `omit` (pack ids); the gallery and every tool that lists examples for a pack MUST show the variant file in place of the pattern for a pack the entry's `variants` names, and MUST NOT offer the pattern for a pack its `omit` names (ADR-25.D2). |
 | C7 | Each operating-system pack's own examples (R-PACK-008.C10) MUST show only what the system could show: the system's own windows, menus, icons, fonts and palette, the logos of ADR-16.D1, and invented application content of the period. |
 | V1 | A gallery example in `win1` that paints `#6b7280` (a shared pattern's grey) fails TC-1; a `mac-classic` calendar showing the shared magnifier glyph or a colour photograph fails TC-1. |
+| C8 | A pack's `pack.json` MAY declare `glyphs`, its own icons (name → SVG markup drawn in a 16 × 16 box), inherited by packs extending it; in any pack the renderer MUST draw an icon whose name is one of the pack's glyphs as that glyph, filled with the current colour, its `data-icon` reading `<pack>:<name>`. |
+| C9 | Where `iconFallback` is `"text"`, the renderer MUST leave out an icon that stands beside a visible label (the title of a Label or Button, a field's icons, a tab's or an option's label) and MUST draw any other icon as a `span.mkd-icon--text` holding its text: the label of an icon-only Button or Label, else the element's `accessibilityLabel`, else the text the shared icon table's `text` map gives the icon's glyph, else the glyph's name in words. |
+| C10 | The renderer MUST mark the figure of a pack with a `period` with `data-period="true"` and `data-imagery`, and for a dither MUST place in the figure an SVG filter for each appearance it renders (`mkd-imagery-<pack>-<appearance>`: an ordered 4 × 4 dither reducing each colour channel to the levels of that appearance's palette; for `dither-1bit`, the grey picture reduced to the palette's darkest and lightest colours), named by the pack token `--mkd-imagery`, through which the base stylesheet draws every picture of the frame. |
+| C11 | With `imagery: "placeholder"` the renderer MUST draw a picture as a `span.mkd-picture` holding a `span.mkd-picture__label` (the image's alt text, else its name) and an avatar's picture as the avatar's initials. |
 
 ---
 
@@ -856,7 +884,8 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
-| 0.16.0 | 2026-11-28 | New R-PACK-031: Period-faithful examples in system packs; New R-PACK-032: NLS faithful to the 1968 demonstration |
+| 0.17.2 | 2026-11-28 | as built (#106): the pack's own icons (glyphs, C8), the text fallback (C9), the figure's picture filters and the imagery token (C10), placeholders and avatar initials (C11); C1 icons keys, C4 the colours checked and dithered elements, C5 the nearest controls measured; TC-1 and TC-2 name the tests; as built (#106): C3 and C4 give SRC-18's colours at the standard EGA levels (#FFFF55, #5555FF, #FFFFFF, #FF5555, #55FFFF, #55FF55), the period palette of R-PACK-031; TC-1 step 3 the same values |
+| 0.16.0 | 2026-11-28 | New R-PACK-032: NLS faithful to the 1968 demonstration |
 | 0.15.3 | 2026-11-28 | as built (#103): C13 the mimic parts Ruler, TabStop, Palette and ToolButton; C14 the screen bezel drawn outside the 640 x 400 screen; TC-1 steps 6 and 7 name the tests |
 | 0.15.1 | 2026-11-28 | as built (#66): C2 the other devices and the window device; C3 names the palette and window-part tokens, Topaz and its aliases, the dark tokens repeat the palette; C4 ScreenTitleBar with the memory as a Text child, unpositioned disks down the right edge; C5 inactive title bars blue, scroll gadgets on workbench and drawer windows only, Shell and Clock variants; C6 MenuStrip and Menu, ghosted and check-mark items, the neutral Amiga-key glyph (ADR-16.D1); C7 the requester window and the Guru defaults; C8 adds Menu and the modifiers; C9 names the example amiga-workbench-screen; C10 says how amiga-screen is generated; TC-1 names AmigaPackTests and the browser test |
 | 0.15.0 | 2026-11-28 | SRC-22: C12: a second Finder window, and word processor, card stack and paint program mimics |
@@ -868,6 +897,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.16.0 | 2026-11-28 | New R-PACK-032: NLS faithful to the 1968 demonstration |
 | 0.15.3 | 2026-11-28 | as built (#103): C13 the mimic parts Ruler, TabStop, Palette and ToolButton; C14 the screen bezel drawn outside the 640 x 400 screen; TC-1 steps 6 and 7 name the tests |
 | 0.15.1 | 2026-11-28 | as built (#66): C2 the other devices and the window device; C3 names the palette and window-part tokens, Topaz and its aliases, the dark tokens repeat the palette; C4 ScreenTitleBar with the memory as a Text child, unpositioned disks down the right edge; C5 inactive title bars blue, scroll gadgets on workbench and drawer windows only, Shell and Clock variants; C6 MenuStrip and Menu, ghosted and check-mark items, the neutral Amiga-key glyph (ADR-16.D1); C7 the requester window and the Guru defaults; C8 adds Menu and the modifiers; C9 names the example amiga-workbench-screen; C10 says how amiga-screen is generated; TC-1 names AmigaPackTests and the browser test |
 | 0.15.0 | 2026-11-28 | SRC-22: C12: a second Finder window, and word processor, card stack and paint program mimics |

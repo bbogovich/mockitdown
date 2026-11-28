@@ -1,6 +1,6 @@
 ---
 title: Pack authoring guide
-impl_version: 0.3.83
+impl_version: 0.3.84
 status: draft
 updated: 2026-11-28
 page_id: IMPL.PACKAUTH
@@ -83,6 +83,13 @@ Then, in this order:
    outline's width, never as a `border`, which `box-sizing: border-box` would take from the screen.
    `base` already draws a 1-point outline in `--mkd-border`.
 
+5. **Period rules**, for a pack that imitates an operating system older than today's (R-PACK-031):
+   `glyphs` (the system's own icons, SVG markup in a 16 × 16 box) and a `period` with its `palette`,
+   the map from core icon names to those glyphs, an `iconFallback` (a glyph or `"text"`) and its
+   `imagery`. Then paint only palette colours in `pack.css` and draw the controls the system lacked as
+   its nearest ones; `typescript/tests/browser/period.spec.mjs` checks every example and sample of the
+   pack against the palette. See [Packs](architecture/packs.md#period-rules-period-and-glyphs-in-packjson-r-pack-031-adr-25).
+
 ## 3. Style the roles in `pack.css`
 
 - Scope every selector with `.mkd-pack-acme` (the contract test fails otherwise).
@@ -150,3 +157,4 @@ element catalogue into the specification's [Pack catalogue](../specification/pac
 | 0.3.44 | 2026-11-28 | Element `rules` narrowing the role rules (#28) |
 | 0.3.49 | 2026-11-28 | Element `types` (#33) |
 | 0.3.83 | 2026-11-28 | A bezel around a chrome-`none` frame is an outline, never a border (R-DEV-001.C4, #105) |
+| 0.3.84 | 2026-11-28 | Step 5: period rules for an operating-system pack (R-PACK-031, #106) |

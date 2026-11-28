@@ -2,9 +2,9 @@
 requirement: R-WEB-004
 title: Pack gallery test page
 status: implemented
-version: 0.15.0
+version: 0.16.0
 date: 2026-11-28
-issue: 103
+issue: 106
 ---
 
 # R-WEB-004 — Pack gallery test page
@@ -13,6 +13,7 @@ issue: 103
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.16.0 | 2026-11-28 | implemented | #106 | C34: the Examples tab shows an entry's variant file for the pack its variants names and leaves out an entry whose omit names the pack (pages/patterns.js, shared with the tests); TC-12's C34 part | [The pack gallery](../narrative/architecture/gallery.md) |
 | 0.15.0 | 2026-11-28 | implemented | #103 | C33 (#103): the Examples tab, its index and renderAll() list a pack's own examples before the shared ones, each group in index order (patternsShown in packs.js) | [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.12.12 | 2026-11-27 | implemented | #62 | C29: scripts/assemble-gallery.mjs redirects /gallery/index.html to pages/index.html, the home page; the gallery's brand link goes to index.html; IT-26 follows the home page's gallery link | [The pack gallery](../narrative/architecture/gallery.md), [Build and publish](../narrative/build-publish.md), [Testing](../narrative/testing.md) |
 | 0.12.12 | 2026-11-27 | implemented | #61 | C32 (TC-11 step 4): packs.js keeps index.json hidden as gallery.hidden; knownPack accepts a hidden pack, so #pack=, select() and renderAll() show it with its facts (group left out when null) and both tabs, while the side panel lists none and marks none aria-current; #pack=nope still selects the first pack; IT-44 | [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |

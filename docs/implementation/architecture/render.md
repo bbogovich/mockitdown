@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.81
+impl_version: 0.3.84
 status: draft
 updated: 2026-11-28
 page_id: IMPL.REND
@@ -283,6 +283,41 @@ Both renderers, for every pack:
 - `r_tab` (a `Tab` outside a `TabView`): a `tabs` root with `data-standalone="true"`, the placement of
   the pack's `TabView` default (`bottom` in base and SwiftUI), and one selected `.mkd-tabs__tab`.
 
+## Period rules — `render/period.py`, `Renderer.icon`, `Renderer.picture` (R-PACK-031)
+
+A pack with a `period` ([Packs](packs.md)) changes three things in the renderer; `render/period.ts` and
+the same methods of the TypeScript `Renderer` are the port, and the conformance cases `period-win1-icons`,
+`period-win1-imagery` and `period-win1-controls` pin the markup.
+
+**Icons** (C2, C8, C9). `Renderer.icon(name, cls, v, labelled=None, alt="")` draws, in this order: a pack
+glyph named `name` (any pack); without a period, the shared glyph as before (a pack glyph an `icons` alias
+names included); with one, the glyph `period.icons` maps `name`, its alias or its resolved shared glyph to,
+else the `iconFallback` glyph, else text. A glyph is `<svg data-icon="<pack>:<name>" viewBox="0 0 16 16"
+fill="currentColor" stroke="none" shape-rendering="crispEdges">`. Text is `<span class="mkd-icon
+mkd-icon--text" data-icon="text">`, holding `alt` (an icon-only Button's or Label's label), the view's
+`accessibilityLabel`, the `text` map of `shared/icons/icons.json` (`gear` → `Settings`, `chevron.right` →
+`►`, `plus` → `+` …) or the glyph's name in words; it is left out when the icon stands beside a visible
+label: `labelled` is passed true for field, tab and option icons and the search field's magnifier, and
+otherwise inferred from the view's `title`, `label` or `text` (`Renderer.labelled`). An unknown icon name
+still warns.
+
+**Pictures** (C3, C10, C11). `Renderer.imagery` is the pack's `imagery` (`photo` without a period, or for
+`dither-palette` without a palette list). `Renderer.picture(src, label, cls, alt, style)` builds every
+`<img>` the roles draw (thumbnails, card media, Kanban covers, message images, media posters, app-bar
+logos); with `placeholder` it returns `span.mkd-picture[data-imagery=placeholder]` holding
+`span.mkd-picture__label`, `r_image` does the same on its own root, and avatars fall back to their
+initials. The dithers keep the `<img>`: `render_screen` writes `data-period="true"` and `data-imagery` on
+the figure and, for a dither, an `svg.mkd-imagery` holding `filter#mkd-imagery-<pack>-<appearance>` for
+each appearance rendered (`auto` both); `token_css` adds the token `--mkd-imagery: url(#…)` per appearance,
+and the base stylesheet draws `.mkd-frame img` of such a figure with `filter: var(--mkd-imagery)`.
+
+A filter is an ordered dither: a 4 × 4 Bayer tile (`feImage` of a data-URI SVG, `feTile`) added to the
+picture with weight `1 / (n − 1)` and offset `−1 / (2(n − 1))` (`feComposite arithmetic`), then each
+channel reduced by a `discrete` transfer to the palette's levels (`n` the most levels of any channel;
+`dither-1bit` first greys the picture and uses the darkest and lightest palette colours), then cut to
+the picture's own alpha. `win1`'s levels are `0 0.3333 0.6667 1` on each channel. Numbers are written with
+at most four decimals, the same in both variants.
+
 ## Style builder — `render/style.py`
 
 `StyleBuilder.build(view)` runs one `_m_<modifier>` handler per recorded modifier and returns
@@ -322,3 +357,4 @@ Both renderers, for every pack:
 | 0.3.31 | 2026-11-27 | Adding a role: the role catalogue fixture is generated from REF.2 by `tools/gen_role_catalogue.py`, no longer kept by hand (#83) |
 | 0.3.62 | 2026-11-28 | Overlay layers keep their marks: `_marks` and `present` (`marks`, `present` in TypeScript); the anchored marks of a presentation's contents follow its layer (#46) |
 | 0.3.81 | 2026-11-28 | Crowded rows: HStacks and toolbars wrap, row text and plain VStacks break the line at their longest word (#102) |
+| 0.3.84 | 2026-11-28 | Period rules: `render/period.py`, `Renderer.icon` (own glyphs, the period map, the text fallback), `Renderer.picture` and the figure's picture filters (R-PACK-031, #106) |

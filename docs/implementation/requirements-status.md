@@ -4,12 +4,13 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (29)
+## Changes pending (32)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
 | R-ANN-001 | Numbered callouts | 0.10.0 | 0.13.25 | 2026-11-28 | #46 |
 | R-ANN-003 | Overlay placement and free positioning | 0.10.8 | 0.13.25 | 2026-11-28 | #46 |
+| R-DEV-001 | Device forms and sizes | 0.16.0 | 0.17.1 | 2026-11-28 | #105 |
 | R-DEV-008 | Fit frames: natural width and presentations | 0.8.1 | 0.12.11 | 2026-11-25 | #8 |
 | R-DEV-009 | The macOS menu bar | 0.8.11 | 0.12.12 | 2026-11-25 | #14 |
 | R-DEV-010 | Multi-platform chrome for SwiftUI | 0.8.9 | 0.12.11 | 2026-11-25 | #13 |
@@ -26,6 +27,8 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-015 | SwiftUI presentations and navigation | 0.8.9 | 0.12.12 | 2026-11-25 | #13 |
 | R-PACK-016 | Role rules | 0.13.12 | 0.14.0 | 2026-11-28 | #33 |
 | R-PACK-018 | Stylesheet partials | 0.12.5 | 0.12.12 | 2026-11-27 | #55 |
+| R-PACK-020 | Windows 1.0 in its default colours | 0.14.6 | 0.17.2 | 2026-11-28 | #106 |
+| R-PACK-031 | Period-faithful examples in system packs | 0.16.0 | 0.17.2 | 2026-11-28 | #106 |
 | R-REND-014 | Shape framing | 0.8.3 | 0.10.7 | 2026-11-25 | #9 |
 | R-REPO-001 | Repository layout | 0.6.0 | 0.12.11 | 2026-11-25 | #1 |
 | R-REPO-003 | The Python variant after the move | 0.6.1 | 0.12.12 | 2026-11-25 | #1 |
@@ -34,11 +37,11 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-011 | The canvas: mockitdown-canvas | 0.12.12 | 0.13.20 | 2026-11-28 | #41 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
 | R-WEB-003 | Development server | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
-| R-WEB-004 | Pack gallery test page | 0.15.0 | 0.16.0 | 2026-11-28 | #103 |
+| R-WEB-004 | Pack gallery test page | 0.16.0 | 0.17.2 | 2026-11-28 | #106 |
 | R-WEB-005 | Web test suites | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
 | R-WEB-007 | TypeScript release builds on GitHub | 0.12.12 | 0.12.15 | 2026-11-27 | #63 |
 
-## Not started (39)
+## Not started (38)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -74,7 +77,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-028 | Windows CE (Pocket PC) pack | — | 0.12.12 |  |  |
 | R-PACK-029 | BlackBerry pack | — | 0.12.12 |  |  |
 | R-PACK-030 | User guide: installation and defined terms | — | 0.12.12 |  |  |
-| R-PACK-031 | Period-faithful examples in system packs | — | 0.16.0 |  |  |
 | R-PACK-032 | NLS faithful to the 1968 demonstration | — | 0.16.0 |  |  |
 | R-REND-004 | Modifier rendering | — | 0.2.0 |  |  |
 | R-REND-005 | Text content and inline Markdown | — | 0.10.7 |  |  |
@@ -82,7 +84,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 | R-WEB-008 | Designer demo and help pages | — | 0.17.0 |  |  |
 
-## Implemented (85)
+## Implemented (83)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -105,7 +107,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-CLI-004 | check | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-CLI-005 | css | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-CLI-006 | packs and elements | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
-| R-DEV-001 | Device forms and sizes | 0.16.0 | 0.16.0 | 2026-11-28 | #105 |
 | R-DEV-002 | Device selection | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-003 | Frame unit scaling | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-005 | Device chrome | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
@@ -145,7 +146,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
 | R-PACK-019 | Amiga Workbench pack | 0.15.1 | 0.15.1 | 2026-11-28 | #105 |
-| R-PACK-020 | Windows 1.0 in its default colours | 0.14.6 | 0.14.6 | 2026-11-28 | #64 |
 | R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.15.3 | 0.15.3 | 2026-11-28 | #103 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |

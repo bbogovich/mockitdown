@@ -5,6 +5,15 @@ system lacked as its nearest control (C5). A shared pattern that cannot be made 
 per-pack variant or is not offered for the pack (C6). The pack's own examples are faithful by
 construction (C7).
 
+**As built (#106).** A pack draws its own icons from `glyphs` (C8); `win1`'s are 16 × 16 pixel drawings
+(the message-box hand, exclamation, question and asterisk, Calendar, Clock, Calculator, Paint and its
+tools). A core icon its `period.icons` does not map becomes text (C9): beside a label it is left out — the
+label already names it — and alone it reads as a word or a character (`Settings`, `►`, `+`), from the
+`text` map of `shared/icons/icons.json`. Pictures keep their `<img>` and are dithered by an SVG filter the
+figure carries (C10), the same markup in both renderers; the filter's levels come from the palette, so
+`win1` reduces a photograph to the EGA levels and a 1-bit pack to its two colours. The gallery and the
+index tests read `variants` and `omit` through one pure module, `typescript/pages/patterns.js` (C6).
+
 **Rationale.** SRC-23 asks that calendars, chats and the other shared examples be "degraded" to the
 system, and that all examples be faithful to the original. ADR-25 chose pack-level period rules over a
 copy of every pattern per pack. The modern systems need no degrading.

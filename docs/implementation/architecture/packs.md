@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.83
+impl_version: 0.3.84
 status: draft
 updated: 2026-11-28
 page_id: IMPL.PACKS
@@ -9,7 +9,8 @@ page_id: IMPL.PACKS
 # Packs
 
 Realizes **A-PACK-1** (registry) and **A-PACK-2** (built-in packs); requirements R-PACK-001 –
-R-PACK-009, R-PACK-014, R-PACK-015, R-PACK-018 (C8 here, the rest in the builds), R-DEV-009 and R-DEV-010.
+R-PACK-009, R-PACK-014, R-PACK-015, R-PACK-018 (C8 here, the rest in the builds), R-PACK-031 (the pack
+data and stylesheets; the renderer's part is in [Rendering](render.md)), R-DEV-009 and R-DEV-010.
 
 ## `PackRegistry` — `packs/__init__.py`
 
@@ -125,23 +126,62 @@ All in the base pack, so any pack drawn with `macos` chrome gets it. Tokens (bas
 
 ## Windows 1.0 in its default colours — `shared/packs/win1/` (R-PACK-020)
 
-The light appearance follows the screenshot SRC-18#image1. Every colour is a token, so the dark
-appearance keeps the CGA-style monochrome inversion by giving the new tokens black or white.
+The light appearance follows the screenshot SRC-18#image1, its colours at the standard EGA levels
+(`#ffff55` for the capture's `#fcfc54`, and so on: the period palette, R-PACK-031). Every colour is a token,
+so the dark appearance keeps the CGA-style monochrome inversion by giving the new tokens black or white.
 
 | Part | Rule | Tokens (light) |
 |---|---|---|
-| Desktop | `Desktop`'s background `repeating-conic-gradient(desktop 0 25%, desktop-dither 0 50%) 0 0 / 2px 2px`, a one-pixel checkerboard | `desktop` `#5454fc`, `desktop-dither` `#54fcfc` |
-| Icon area | the same checkerboard on `IconArea` | `icon-area` `#54fcfc`, `icon-area-dither` `#54fc54` |
-| Captions | `Window` headers and the frame's `window` chrome: `caption-bg` under two `conic-gradient(at 1px 1px, …)` layers tiled at 2 × 2 px (positions `0 0` and `1px 1px`), one black and one white dot per tile, so the rows alternate; `.variant(.inactive)` resets the image (plain blue); `.mkd-card__titles` and `.mkd-chrome__title` on `caption-title-bg` | `caption-bg`, `caption-inactive-bg` `#5454fc`; `caption-fg` white; `caption-title-bg` black; `caption-dot-dark` black, `caption-dot-light` white |
-| Menus | `MenuBar` yellow and `flex: none`, so a full client area never squeezes it; `.mkd-menu__popup` and `.mkd-select__popup` white with a black border; selected items inverted | `menu-bg` `#fcfc54`, `menu-popup-bg` `#fcfcfc`, `hilite-bg` black |
-| Scroll bars | the shaft on `scroll-bg`, thumb and arrow boxes on `box-bg` outlined in `frame-line` | `scroll-bg` `#fc5454`, `box-bg` `#fcfcfc` |
-| Cardfile | `CardStack` on the application workspace | `workspace` `#5454fc` |
+| Desktop | `Desktop`'s background `repeating-conic-gradient(desktop 0 25%, desktop-dither 0 50%) 0 0 / 2px 2px`, a one-pixel checkerboard | `desktop` `#5555ff`, `desktop-dither` `#55ffff` |
+| Icon area | the same checkerboard on `IconArea` | `icon-area` `#55ffff`, `icon-area-dither` `#55ff55` |
+| Captions | `Window` headers and the frame's `window` chrome: `caption-bg` under two `conic-gradient(at 1px 1px, …)` layers tiled at 2 × 2 px (positions `0 0` and `1px 1px`), one black and one white dot per tile, so the rows alternate; `.variant(.inactive)` resets the image (plain blue); `.mkd-card__titles` and `.mkd-chrome__title` on `caption-title-bg` | `caption-bg`, `caption-inactive-bg` `#5555ff`; `caption-fg` white; `caption-title-bg` black; `caption-dot-dark` black, `caption-dot-light` white |
+| Menus | `MenuBar` yellow and `flex: none`, so a full client area never squeezes it; `.mkd-menu__popup` and `.mkd-select__popup` white with a black border; selected items inverted | `menu-bg` `#ffff55`, `menu-popup-bg` `#ffffff`, `hilite-bg` black |
+| Scroll bars | the shaft on `scroll-bg`, thumb and arrow boxes on `box-bg` outlined in `frame-line` | `scroll-bg` `#ff5555`, `box-bg` `#ffffff` |
+| Cardfile | `CardStack` on the application workspace | `workspace` `#5555ff` |
 | Calendar | `MonthView`'s title centred, the selected day inverted | `hilite-bg`, `hilite-fg` |
 
 Twenty of the pack's own elements declare a `sample` (R-PACK-013), so their Reference and gallery
 cards show a tiled window, a menu bar, an open menu, the desktop with its icon area, a card stack and
 the rest. The gallery example is `shared/patterns/win1-calendar-cardfile.mockitdown` (device
 `desktop`, chrome `none`); the same source is the conformance case `win1-screen`. Tests: IT-75.
+
+## Period rules — `period` and `glyphs` in `pack.json` (R-PACK-031, ADR-25)
+
+An operating-system pack declares its period once, and the renderer applies it to every mockup in the
+pack, shared patterns included:
+
+```json
+"glyphs": {"calendar": "<path fill-rule=\"evenodd\" d=\"M1 2h14v13h-14z M2 5v9h12v-9z …\"/>", …},
+"period": {
+  "palette": ["#000000", "#0000aa", …, "#ffffff"],
+  "icons": {"calendar": "calendar", "exclamationmark.triangle": "exclamation", "palette": "paint", …},
+  "iconFallback": "text",
+  "imagery": "dither-palette"
+}
+```
+
+| Key | Read by | Meaning |
+|---|---|---|
+| `glyphs` | `Pack.glyphs` (merged over the parent's, like `icons`) | the pack's own icons: SVG markup in a 16 × 16 box, drawn filled with the current colour (C8) |
+| `period.palette` | the renderer's picture filter; `period.spec.mjs` | the colours the system could show: a list, `{"light": [...], "dark": [...]}`, or `"truecolor"` (C1, C4) |
+| `period.icons` | `Renderer.icon` | core icon name (as written, its alias or the shared glyph it resolves to) → one of `glyphs` (C2) |
+| `period.iconFallback` | `Renderer.icon` | a glyph name, or `"text"` (C9) |
+| `period.imagery` | `Renderer.picture`, the figure's filters, the `imagery` token | `dither-1bit`, `dither-palette`, `placeholder` or `photo` (C3, C10, C11) |
+
+`Pack.period` is the pack's own `period`, else its parent's. `win1` is the first pack with one: the
+sixteen EGA colours (dark uses four of them), eleven pixel glyphs (the message-box `hand`,
+`exclamation`, `question` and `asterisk`; `calendar`, `clock`, `calculator`, `paint`; Paint's `pencil`,
+`rectangle` and `oval`) that also replace its old `icons` aliases, the text fallback and a palette dither.
+
+The stylesheet does the rest (C4, C5). For `win1` the period section of `pack.css` gives avatars and
+Kanban tags a black-framed box with black initials instead of the base pastel hues; calendar events and
+Gantt bars solid EGA colours with black frames instead of `color-mix` tints; heat-map cells the picture
+filter (`filter: var(--mkd-imagery)`), so their shades are a dither of palette colours; sticky notes, map
+tokens, the callout token, framed message boxes and black rating stars; and the controls Windows 1.0
+lacked as its own: a segmented picker as radio buttons (a round `::before` mark, no track), a `Toggle` as
+a check box before its label (the knob hidden), a toast as a message box centred in the screen. A search
+field's magnifier is left out by the renderer (the text fallback beside a label, C9), and the base
+stylesheet hides an empty icon slot in a period figure. Tests: IT-77.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -228,3 +268,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.80 | 2026-11-28 | Amiga Workbench 1.3 (R-PACK-019) (#66) |
 | 0.3.82 | 2026-11-28 | GS/OS system examples: `Ruler`, `TabStop`, `Palette`, `ToolButton`, the screen bezel outside the screen, serif anywhere in the frame (R-PACK-021.C12–C14) (#103) |
 | 0.3.83 | 2026-11-28 | `gsos`: the bezel outline on every chrome-`none` device (#105) |
+| 0.3.84 | 2026-11-28 | Period rules: `glyphs` and `period` in `pack.json`, `win1` the first period pack in the EGA palette with its own icons and controls; win1 tokens at the standard EGA levels (R-PACK-031, R-PACK-020, #106) |

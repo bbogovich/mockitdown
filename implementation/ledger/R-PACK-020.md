@@ -4,7 +4,7 @@ title: Windows 1.0 in its default colours
 status: implemented
 version: 0.14.6
 date: 2026-11-28
-issue: 64
+issue: 106
 ---
 
 # R-PACK-020 — Windows 1.0 in its default colours
@@ -13,5 +13,6 @@ issue: 64
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.14.6 | 2026-11-28 | implemented | #106 | win1's colours at the standard EGA levels (#ffff55, #5555ff, #ffffff, #ff5555, #55ffff, #55ff55) | [Packs](../narrative/architecture/packs.md) |
 | 0.14.6 | 2026-11-28 | implemented | #64 | as built at 0.14.6: the correction of #64 (C5 frame window chrome, C9 the example named, C10 win1-screen generated) describes the code | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.12.12 | 2026-11-28 | implemented | #64 | win1 in the Windows 1.0 default EGA colours: yellow menu bars, blue captions (the active one dotted) with the title on a black field, red scroll shafts, white open menus, blue workspace behind CardStack, 2 x 2 px checkerboard desktop (blue/cyan) and icon area (cyan/green) as tokens, dark keeps the monochrome inversion; twenty declared samples; gallery example win1-calendar-cardfile and conformance case win1-screen (gen_conformance screen_cases); tests IT-75 | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |

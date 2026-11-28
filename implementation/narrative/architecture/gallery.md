@@ -1,6 +1,6 @@
 ---
 title: The pack gallery
-impl_version: 0.3.82
+impl_version: 0.3.84
 status: draft
 updated: 2026-11-28
 page_id: IMPL.GALLERY
@@ -185,9 +185,15 @@ right edge, as a real application at that resolution would be.
 ## Pack-specific examples
 
 An entry with `packs` (R-WEB-004.C14) is an example application for those packs only: it may
-`import` their module and use their own elements. `packs.js` keeps it out of every other pack
-(`patternShown`) and lists a pack's own examples before the shared ones, each group in index order
-(`patternsShown`, R-WEB-004.C33), in the tab, its index and `renderAll()` alike; it copies its `device`, `chrome`, `menubar`, `app` and `windowed` onto the
+`import` their module and use their own elements. `pages/patterns.js`, a pure module the page and the
+tests share, keeps it out of every other pack (`patternShown`) and lists a pack's own examples before
+the shared ones, each group in index order (`patternsFor`, R-WEB-004.C33), in the tab, its index,
+`renderAll()` and `source()` alike. Any entry may also carry `variants` (pack id → a pattern file shown
+for that pack in place of `file`, `patternFile`) and `omit` (pack ids it is not shown for) (C34,
+R-PACK-031.C6, ADR-25.D2): `loadPatterns` fetches each entry's file and its variants' into `sources`, and
+`patternsShown` gives each shown entry the `source` of the file chosen for the pack. No shipped entry
+uses them yet; the index tests require a variant file to exist and to render in its pack without a
+diagnostic, and every pack named to be shipped; it copies its `device`, `chrome`, `menubar`, `app` and `windowed` onto the
 `<mockitdown-mockup>` as attributes of the same name (`patternAttributes` in `snippet.js`); its card heading carries
 the device. The unit tests render each one in its packs with those options and require no
 diagnostic at all, warnings included, so a showcase never shows an unknown icon or modifier.
@@ -324,3 +330,4 @@ checks the gallery in Chromium. See [Build and publish](../build-publish.md#the-
 | 0.3.33 | 2026-11-27 | Home page `pages/index.html` (R-WEB-006): the sections, the easter-egg links from `hidden`, appearance; `/gallery/` redirects to it; brand link to the home page; IT-45 (#62) |
 | 0.3.63 | 2026-11-28 | `chrome.css`: the tokens, dark tokens and top bar shared by `index.css` and `packs.css` (#86) |
 | 0.3.82 | 2026-11-28 | A pack's own examples first (`patternsShown`, R-WEB-004.C33); the four GS/OS examples (#103) |
+| 0.3.84 | 2026-11-28 | `pages/patterns.js`: an entry's `variants` and `omit` (R-WEB-004.C34, #106) |

@@ -2,8 +2,8 @@
 id: R-PACK-020
 title: Windows 1.0 in its default colours
 status: active
-version: 0.14.6
-rev: 6
+version: 0.17.2
+rev: 7
 page: PACK.5
 slot: reqs
 order: 2
@@ -11,14 +11,14 @@ source: [SRC-18]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: c210c814f1ea
-refs: [R-PACK-008, R-PACK-013, R-PACK-018, R-REPO-004, R-WEB-004]
+hash: 5fff11f332c8
+refs: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 
 C1: The pack `win1` (R-PACK-008.C7) MUST keep its identity, modules, elements and tiled-window layout, and MUST change its light appearance to the Windows 1.0 default EGA colour scheme of SRC-18#image1; its `framework` key MUST say "EGA 16 colours, default colour scheme".
 C2: Its default device, sizes and chrome MUST stay as they are (desktop 640 × 350, chrome `window`).
-C3: Its light tokens MUST be: menu bar `#FCFC54` with black text; caption bar `#5454FC`; title text white on a black field; window frames and rules `#000000`; client areas `#FCFCFC`; scroll bar track `#FC5454`; scroll thumb and arrow boxes `#FCFCFC` outlined in black; selection inverted (white on black); application workspace `#5454FC`; its dark tokens MUST keep the existing CGA-style monochrome inversion.
-C4: The desktop behind the tiled windows MUST be a one-pixel checkerboard of `#5454FC` and `#54FCFC`, and the icon area along the bottom a one-pixel checkerboard of `#54FCFC` and `#54FC54`.
+C3: Its light tokens MUST be the image's colours at the standard EGA levels (R-PACK-031.C1): menu bar `#FFFF55` with black text; caption bar `#5555FF`; title text white on a black field; window frames and rules `#000000`; client areas `#FFFFFF`; scroll bar track `#FF5555`; scroll thumb and arrow boxes `#FFFFFF` outlined in black; selection inverted (white on black); application workspace `#5555FF`; its dark tokens MUST keep the existing CGA-style monochrome inversion.
+C4: The desktop behind the tiled windows MUST be a one-pixel checkerboard of `#5555FF` and `#55FFFF`, and the icon area along the bottom a one-pixel checkerboard of `#55FFFF` and `#55FF55`.
 C5: The active window's caption, and the caption of the frame's `window` chrome, MUST carry a fine dot texture of black and white over the blue (alternate rows of blue-black and blue-white dots, as in the image) with the title centred in white on a black field; an inactive window's caption MUST be plain blue with the title in the same field.
 C6: Menu bars MUST span each window under its caption in yellow, items in black separated by spaces, an open menu as a white box with a black border whose highlighted item is inverted.
 C7: The vertical scroll bar MUST show a red track, white arrow boxes at both ends and a white thumb, all outlined in black; a selected list or calendar cell MUST be inverted.

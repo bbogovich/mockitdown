@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.17.2 | 2026-11-28 | `PACK.5`, `WEB.2` | Period rules as built (#106): R-PACK-031 the pack's own glyphs, the text fallback, picture filters and placeholders (C8-C11), C1/C4/C5 and TC-1/TC-2 as built; R-PACK-020 win1's colours at the standard EGA levels; R-WEB-004 TC-12's C34 part |
 | 0.17.1 | 2026-11-28 | `REND.2` | R-DEV-001 corrected as built: TC-2 in devices.spec.mjs with base phone, prose on outlines (#105) |
 | 0.17.0 | 2026-11-28 | `PACK.1`, `WEB.2`, `WEB.4` | SRC-24: designer demo and help pages published at /designer/ (R-WEB-008), the designer's Help link (R-TOOL-003.C18), seven header tabs with Designer second (R-PACK-012.C6) |
 | 0.16.0 | 2026-11-28 | `ADR.2`, `PACK.1`, `PACK.5`, `REND.2`, `WEB.2` | SRC-23: degrading by pack period rules and pattern variants (ADR-25, R-PACK-031), NLS faithful to 1968 (R-PACK-032), operating-system packs' desktops and running applications, trademark notices (R-PACK-008.C10-C12), real logos (ADR-16 revised), variants, omissions and notices in the gallery (R-WEB-004.C34, C35), whole-screen frames keep the device size (R-DEV-001.C4) |
