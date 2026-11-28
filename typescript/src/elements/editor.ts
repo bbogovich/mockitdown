@@ -52,10 +52,14 @@
 import { assetsLoaded, coerceFenceOptions, Diagnostic, errorHtml, FENCE_OPTIONS, Location } from "../core/index.js";
 import { mockupOptions, newDesign } from "../design/document.js";
 import { DesignSession, type DesignNotification } from "../design/session.js";
-import type { DropPosition } from "../design/session.js";
+import { sameList } from "../design/session-helpers.js";
 import { READ_ONLY_NOTE } from "../design/code-sync.js";
 import { loadAssetsFromUrl } from "./assets.js";
-import { registerDropTarget, type Drag, type DropAnswer } from "./drag.js";
+import { registerDropTarget } from "./drag.js";
+import { EDITOR_CSS } from "./editor-css.js";
+import { EditorDrop } from "./editor-drop.js";
+import { EditorField } from "./editor-field.js";
+import { placeAt, relativeBox, scaleOf, type Box } from "./editor-geometry.js";
 import { baseUrls, renderWithImports, SCRIPT_TYPE, scriptCode, showInShadow } from "./mockup.js";
 import { RenderScheduler, renderFailure } from "./scheduler.js";
 import { SessionLink } from "./session-link.js";
@@ -68,44 +72,6 @@ const OWN_MOCKUP = "Mockup";
 /** Below this distance from the editor's top edge a tag or badge is drawn inside its outline. */
 const LABEL_ROOM = 18;
 
-const EDITOR_CSS = `:host{position:relative;outline:none}
-:host(:focus-visible){outline:2px solid var(--mkd-selection-color,#ff8a00);outline-offset:2px}
-.mkd-editor__view{cursor:default}
-.mkd-editor__view[data-readonly]{opacity:.55}
-.mkd-editor__readonly{margin:0 0 8px;font:12px/1.4 system-ui,sans-serif;color:var(--mkd-readonly-color,#9a5b00)}
-.mkd-editor__overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2147483647}
-.mkd-editor__box{position:absolute;box-sizing:border-box;border:calc(2px / var(--mkd-editor-scale,1)) solid var(--mkd-selection-color,#ff8a00);border-radius:2px}
-.mkd-editor__box--hover{border:calc(1px / var(--mkd-editor-scale,1)) solid var(--mkd-hover-color,#2f80ed)}
-.mkd-editor__tag,.mkd-editor__badge{position:absolute;font:500 calc(11px / var(--mkd-editor-scale,1))/calc(16px / var(--mkd-editor-scale,1)) system-ui,sans-serif;white-space:nowrap;padding:0 calc(5px / var(--mkd-editor-scale,1));border-radius:3px;color:#fff}
-.mkd-editor__tag{left:-1px;bottom:100%;margin-bottom:calc(2px / var(--mkd-editor-scale,1));background:var(--mkd-hover-color,#2f80ed)}
-.mkd-editor__tag--inside{bottom:auto;top:1px;margin:0}
-.mkd-editor__badge{right:-2px;top:-2px;transform:translateY(-100%);background:var(--mkd-selection-color,#ff8a00)}
-.mkd-editor__badge--inside{transform:none;top:0;right:0}
-.mkd-editor__drop{position:absolute;box-sizing:border-box;border:2px dashed var(--mkd-drop-color,#2f80ed);border-radius:3px}
-.mkd-editor__bar{position:absolute;background:var(--mkd-drop-color,#2f80ed);border-radius:2px}
-.mkd-editor__drop--refused,.mkd-editor__bar--refused{--mkd-drop-color:var(--mkd-drop-refused-color,#d93025)}
-.mkd-editor__field{position:absolute;z-index:2147483647;box-sizing:border-box;min-width:64px;margin:0;padding:0 4px;border:2px solid var(--mkd-selection-color,#ff8a00);border-radius:3px;background:var(--mkd-field-background,#fff);color:var(--mkd-field-color,#1d1d22);outline:none}`;
-
-/** The thickness of the insertion bar, in CSS pixels (R-TOOL-005.C3). */
-const BAR = 3;
-
-/** A rectangle relative to the editor's host. */
-interface Box {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-}
-
-/** The drop position the editor shows during a drag: its container, the bar and the session's answer. */
-interface DropMark {
-  position: DropPosition;
-  allowed: boolean;
-  container: Box;
-  bar: Box;
-  /** The axis the container's children are laid out along; the bar runs across it. */
-  axis: "vertical" | "horizontal";
-}
 
 /** The element name an outline's tag shows: the role root's `data-el`, else its tag name. */
 export function elementName(el: Element): string {
@@ -152,13 +118,28 @@ export class EditorElement extends Base {
   #cycle: { stack: string[]; index: number } | null = null;
   /** The pack of the last render, whose role rules a drop is checked by. */
   #pack = "";
-  #drop: DropMark | null = null;
-  /** The node an insertion added, whose first text opens after the next render (R-TOOL-006.C2). */
-  #pendingText: string | null = null;
-  /** The open inline text field (R-TOOL-006.C2, C3) and the node it edits. */
-  #field: { node: string; input: HTMLInputElement } | null = null;
-  /** Set while a render replaces the shadow root, so that the field's blur then commits nothing. */
-  #replacing = false;
+  /** The drop target during a drag (R-TOOL-005). */
+  readonly #drop = new EditorDrop({
+    root: () => this.#root,
+    view: () => this.#view,
+    mockup: () => this.mockup,
+    current: () => this.#link.current,
+    session: () => this.session,
+    pack: () => this.#pack,
+    rect: () => this.getBoundingClientRect(),
+    scale: (host) => this.#scale(host),
+    redraw: () => this.#drawOverlay(),
+  });
+  /** The first text of a new element (R-TOOL-006). */
+  readonly #field = new EditorField({
+    root: () => this.#root,
+    session: () => this.session,
+    mockup: () => this.mockup,
+    elementsOf: (id) => this.#elementsOf(id),
+    rect: () => this.getBoundingClientRect(),
+    scale: (host) => this.#scale(host),
+    focus: () => this.focus({ preventScroll: true }),
+  });
   readonly #scheduler = new RenderScheduler(this, (generation) => this.#renderOnce(generation));
 
   constructor() {
@@ -170,13 +151,11 @@ export class EditorElement extends Base {
     this.addEventListener("pointerleave", () => this.#onLeave());
     this.addEventListener("keydown", (e) => this.#onKey(e));
     registerDropTarget(this, {
-      over: (drag, x, y) => this.#dragOver(drag, x, y),
+      over: (drag, x, y) => this.#drop.over(drag, x, y),
       leave: () => {
-        if (this.#drop === null) return;
-        this.#drop = null;
-        this.#drawOverlay();
+        this.#drop.clear();
       },
-      drop: (drag) => this.#dragDrop(drag),
+      drop: (drag) => this.#drop.drop(drag),
     });
   }
 
@@ -309,8 +288,7 @@ export class EditorElement extends Base {
       case "insert":
         // R-TOOL-006.C2: the new element's first text opens once it is rendered; an open field commits first.
         if (n.detail.mockup === name && this.session.active === name) {
-          if (this.#field) this.#closeField(true, false, true);
-          this.#pendingText = n.detail.node;
+          this.#field.inserted(n.detail.node);
           this.#scheduler.schedule();
         }
         break;
@@ -361,117 +339,17 @@ export class EditorElement extends Base {
       ({ diagnostics, html } = renderFailure(e));
     }
     if (stale()) return;
-    this.#replacing = true;
-    try {
+    this.#field.replacing(() =>
       showInShadow(this.#root, packs, html, EDITOR_CSS, (h) =>
         (readOnly ? `<p class="mkd-editor__readonly" part="readonly" role="status">${READ_ONLY_NOTE}</p>` : "")
-        + `<div class="mkd-editor__view" part="view"${readOnly ? ' aria-readonly="true" data-readonly=""' : ""}>${h}</div><div class="mkd-editor__overlay" part="overlay" aria-hidden="true"></div>`);
-    } finally {
-      this.#replacing = false;
-    }
+        + `<div class="mkd-editor__view" part="view"${readOnly ? ' aria-readonly="true" data-readonly=""' : ""}>${h}</div><div class="mkd-editor__overlay" part="overlay" aria-hidden="true"></div>`));
     this.#view = this.#root.querySelector(".mkd-editor__view");
     this.#overlay = this.#root.querySelector(".mkd-editor__overlay");
     this.#diagnostics = diagnostics;
     this.#hoverEl = null;
     this.#scheduler.done();
     this.#drawOverlay();
-    this.#placeField();
-  }
-
-  // --- the first text of a new element (R-TOOL-006) -----------------------------------------------
-
-  /**
-   * After a render: open the field for a node an insertion just added (C2), or put back an open field
-   * that the render removed, over its node's element; a field whose node is gone closes.
-   */
-  #placeField(): void {
-    const session = this.session;
-    const name = this.mockup;
-    const pending = this.#pendingText;
-    this.#pendingText = null;
-    if (pending !== null && !this.#field && name !== null && session.active === name) {
-      const text = session.firstText(pending);
-      if (text !== null && this.#elementsOf(pending).length) this.#openField(pending, text);
-      return;
-    }
-    const field = this.#field;
-    if (!field) return;
-    if (name === null || session.active !== name || session.firstText(field.node) === null || !this.#elementsOf(field.node).length) {
-      this.#closeField(false, false);
-      return;
-    }
-    const { selectionStart, selectionEnd } = field.input;
-    this.#root.append(field.input);
-    this.#positionField();
-    field.input.focus({ preventScroll: true });
-    field.input.setSelectionRange(selectionStart, selectionEnd);
-  }
-
-  /** C2: an inline text field over the node's element, holding its text, focused with the text selected. */
-  #openField(node: string, text: string): void {
-    const input = document.createElement("input");
-    input.type = "text";
-    input.className = "mkd-editor__field";
-    input.setAttribute("part", "text-field");
-    input.setAttribute("aria-label", "Text");
-    input.spellcheck = false;
-    input.value = text;
-    input.dataset.node = node;
-    input.addEventListener("keydown", (e) => {
-      // The field's keys are its own: neither the editor's Esc and Enter nor the designer's Delete see them.
-      e.stopPropagation();
-      if (e.key === "Enter") {
-        e.preventDefault();
-        this.#closeField(true, true);
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        this.#closeField(false, true);
-      }
-    });
-    for (const type of ["click", "pointerdown", "pointermove", "dblclick"]) input.addEventListener(type, (e) => e.stopPropagation());
-    input.addEventListener("blur", () => {
-      if (this.#replacing || this.#field?.input !== input) return;
-      this.#closeField(true, false);
-    });
-    this.#field = { node, input };
-    this.#root.append(input);
-    this.#positionField();
-    input.focus({ preventScroll: true });
-    input.select();
-  }
-
-  #positionField(): void {
-    const field = this.#field;
-    const el = field ? this.#elementsOf(field.node)[0] : undefined;
-    if (!field || !el) return;
-    const host = this.getBoundingClientRect();
-    const k = this.#scale(host);
-    const r = el.getBoundingClientRect();
-    const st = field.input.style;
-    st.left = `${(r.left - host.left) / k}px`;
-    st.top = `${(r.top - host.top) / k}px`;
-    st.width = `${Math.max(r.width / k, 64)}px`;
-    st.height = `${Math.max(r.height / k, 20)}px`;
-    if (typeof getComputedStyle === "function") st.font = getComputedStyle(el).font;
-  }
-
-  /**
-   * Close the field (C3): with `commit`, its text becomes the node's first argument through the
-   * session's `setText` (`setArgument`, one change of its own); without, the text stays as it was.
-   * `refocus` gives the focus back to the editor (Enter and Esc); `later` commits after the session's
-   * current notification (an insertion that arrived while the field was open).
-   */
-  #closeField(commit: boolean, refocus: boolean, later = false): void {
-    const field = this.#field;
-    if (!field) return;
-    this.#field = null;
-    const text = field.input.value;
-    field.input.remove();
-    if (refocus) this.focus({ preventScroll: true });
-    if (!commit) return;
-    const session = this.session;
-    if (later) queueMicrotask(() => session.setText(field.node, text));
-    else session.setText(field.node, text);
+    this.#field.place();
   }
 
   // --- pointer and keys ---------------------------------------------------------------------------
@@ -620,108 +498,15 @@ export class EditorElement extends Base {
     if (session && name !== null && session.active === name) session.hover(id);
   }
 
-  // --- drag and drop (R-TOOL-005) -----------------------------------------------------------------
-
-  /** C3, C4: the innermost container under a point, the gap nearest it, and the session's answer. */
-  #dragOver(drag: Drag, x: number, y: number): DropAnswer | null {
-    const session = this.#link.current;
-    const view = this.#view;
-    const name = this.mockup;
-    if (!session || !view || drag.session !== session || name === null || session.active !== name) return this.#clearDrop();
-    const root = this.#root as ShadowRoot & { elementsFromPoint?: (x: number, y: number) => Element[] };
-    const hits = typeof root.elementsFromPoint === "function" ? root.elementsFromPoint(x, y) : [];
-    if (!hits.some((h) => h === view || view.contains(h))) return this.#clearDrop();
-    let containerEl: Element = view;
-    let parent: string | null = null;
-    for (const h of hits) {
-      if (h === view || !view.contains(h) || !h.hasAttribute("data-mkd-node")) continue;
-      const id = session.nodeFor(name, h.getAttribute("data-mkd-node")!);
-      if (id !== null && session.isContainer(id, this.#pack)) {
-        containerEl = h;
-        parent = id;
-        break;
-      }
-    }
-    const host = this.getBoundingClientRect();
-    const scale = this.#scale(host);
-    const rel = (r: DOMRect | Box): Box => ({ left: (r.left - host.left) / scale, top: (r.top - host.top) / scale, width: r.width / scale, height: r.height / scale });
-    const children = session.childrenOf(parent);
-    const rects: { index: number; box: Box }[] = [];
-    children.forEach((id, index) => {
-      const box = this.#boxWithin(containerEl, id);
-      if (box) rects.push({ index, box: rel(box) });
-    });
-    const axis = layoutAxis(containerEl, rects.map((r) => r.box));
-    const px = (x - host.left) / scale;
-    const py = (y - host.top) / scale;
-    const centre = (b: Box): number => (axis === "vertical" ? b.top + b.height / 2 : b.left + b.width / 2);
-    const k = rects.findIndex((r) => centre(r.box) > (axis === "vertical" ? py : px));
-    const index = k < 0 ? (rects.length ? rects[rects.length - 1]!.index + 1 : "end") : rects[k]!.index;
-    const container = rel(containerEl.getBoundingClientRect());
-    const prev = k < 0 ? rects[rects.length - 1]?.box : k > 0 ? rects[k - 1]!.box : undefined;
-    const next = k < 0 ? undefined : rects[k]!.box;
-    const position: DropPosition = { parent, index: index === "end" || index >= children.length ? "end" : index };
-    const check = session.checkDrop(drag.source, position, this.#pack);
-    this.#drop = { position, allowed: check.ok, container, bar: insertionBar(axis, container, prev, next), axis };
-    this.#drawOverlay();
-    return check.ok ? { allowed: true } : { allowed: false, reason: check.reason };
-  }
-
-  #clearDrop(): null {
-    if (this.#drop !== null) {
-      this.#drop = null;
-      this.#drawOverlay();
-    }
-    return null;
-  }
-
-  #dragDrop(drag: Drag): void {
-    const mark = this.#drop;
-    this.#drop = null;
-    this.#drawOverlay();
-    // C5, C6: one session operation — an insert, selected, or a move of the dragged nodes.
-    if (mark?.allowed) this.session.drop(drag.source, mark.position, this.#pack);
-  }
+  // --- outlines -----------------------------------------------------------------------------------
 
   /**
    * How many client pixels one of the editor's CSS pixels covers: 1, except inside a scaled or zoomed
    * ancestor such as `mockitdown-canvas` (R-TOOL-011.C8), where the overlay's boxes are divided by it.
    */
   #scale(host: DOMRect): number {
-    // The overlay (absolute, inset 0) is a block box even when the host is inline.
-    const probe = this.#overlay;
-    const w = probe ? probe.offsetWidth : this.offsetWidth;
-    const shown = probe ? probe.getBoundingClientRect().width : host.width;
-    const k = w > 0 && shown > 0 ? shown / w : 1;
-    return Number.isFinite(k) && k > 0 ? k : 1;
+    return scaleOf(this.#overlay, this.offsetWidth, host);
   }
-
-  /** The box around a child node's outermost elements inside a container element, or null when it has none there. */
-  #boxWithin(container: Element, id: string): Box | null {
-    const name = this.mockup;
-    const node = name === null ? null : this.session.tree(name)?.byId(id);
-    if (!node) return null;
-    const sel = `[data-mkd-node="${node.ordinal}"],[data-mkd-derived="${node.ordinal}"]`;
-    const found = Array.from(container.querySelectorAll(sel));
-    const outer = found.filter((el) => !found.some((o) => o !== el && o.contains(el)));
-    let box: Box | null = null;
-    for (const el of outer) {
-      const r = el.getBoundingClientRect();
-      if (!r.width && !r.height) continue;
-      if (!box) box = { left: r.left, top: r.top, width: r.width, height: r.height };
-      else {
-        const right = Math.max(box.left + box.width, r.right);
-        const bottom = Math.max(box.top + box.height, r.bottom);
-        box.left = Math.min(box.left, r.left);
-        box.top = Math.min(box.top, r.top);
-        box.width = right - box.left;
-        box.height = bottom - box.top;
-      }
-    }
-    return box;
-  }
-
-  // --- outlines -----------------------------------------------------------------------------------
 
   /**
    * The elements of a view node (C8, C9): those carrying its ordinal as `data-mkd-node`, else the
@@ -759,20 +544,16 @@ export class EditorElement extends Base {
     // Inside a zoomed canvas (R-TOOL-011) client pixels are k of the editor's own CSS pixels.
     const k = this.#scale(host);
     overlay.style.setProperty("--mkd-editor-scale", String(k));
-    const box = (el: Element, kind: "selection" | "hover"): [HTMLElement, DOMRect] => {
-      const c = el.getBoundingClientRect();
-      const r = new DOMRect((c.left - host.left) / k, (c.top - host.top) / k, c.width / k, c.height / k);
+    const box = (el: Element, kind: "selection" | "hover"): [HTMLElement, Box] => {
+      const r = relativeBox(el.getBoundingClientRect(), host, k);
       const b = document.createElement("div");
       b.className = `mkd-editor__box mkd-editor__box--${kind}`;
       b.setAttribute("part", kind);
-      b.style.left = `${r.left}px`;
-      b.style.top = `${r.top}px`;
-      b.style.width = `${r.width}px`;
-      b.style.height = `${r.height}px`;
+      placeAt(b, r);
       overlay.append(b);
       return [b, r];
     };
-    const label = (b: HTMLElement, r: DOMRect, cls: string, text: string): void => {
+    const label = (b: HTMLElement, r: Box, cls: string, text: string): void => {
       const span = document.createElement("span");
       span.className = cls;
       span.setAttribute("part", cls === "mkd-editor__tag" ? "tag" : "badge");
@@ -797,61 +578,8 @@ export class EditorElement extends Base {
       const [b, r] = box(el, "hover");
       if (i === 0) label(b, r, "mkd-editor__tag", sizeTag(elementName(el), r.width, r.height));
     });
-    const drop = this.#drop;
-    if (drop) {
-      const place = (cls: string, part: string, at: Box): HTMLElement => {
-        const d = document.createElement("div");
-        d.className = `${cls}${drop.allowed ? "" : ` ${cls}--refused`}`;
-        d.setAttribute("part", part);
-        d.style.left = `${at.left}px`;
-        d.style.top = `${at.top}px`;
-        d.style.width = `${at.width}px`;
-        d.style.height = `${at.height}px`;
-        overlay.append(d);
-        return d;
-      };
-      place("mkd-editor__drop", "drop-target", drop.container).dataset.refused = String(!drop.allowed);
-      const bar = place("mkd-editor__bar", "drop-bar", drop.bar);
-      bar.dataset.orientation = drop.axis === "vertical" ? "horizontal" : "vertical";
-      bar.dataset.refused = String(!drop.allowed);
-    }
+    this.#drop.draw(overlay);
   }
-}
-
-/**
- * The axis a container lays its children out along: by the first two children's boxes (side by side
- * is horizontal), else by the container's flex direction, else vertical.
- */
-function layoutAxis(container: Element, boxes: readonly Box[]): "vertical" | "horizontal" {
-  if (boxes.length >= 2) {
-    const [a, b] = [boxes[0]!, boxes[1]!];
-    const sideBySide = b.left >= a.left + a.width - 1 || a.left >= b.left + b.width - 1;
-    const stacked = b.top >= a.top + a.height - 1 || a.top >= b.top + b.height - 1;
-    if (sideBySide && !stacked) return "horizontal";
-    return "vertical";
-  }
-  const style = typeof getComputedStyle === "function" ? getComputedStyle(container) : null;
-  if (style && /flex/.test(style.display) && style.flexDirection.startsWith("row")) return "horizontal";
-  return "vertical";
-}
-
-/**
- * The insertion bar (C3): across the axis, spanning the container, at the middle of the gap between
- * the children before and after the position, at the edge of the one there is, or at the container's start.
- */
-function insertionBar(axis: "vertical" | "horizontal", c: Box, prev: Box | undefined, next: Box | undefined): Box {
-  if (axis === "vertical") {
-    const y = prev && next ? (prev.top + prev.height + next.top) / 2
-      : next ? next.top - 1 : prev ? prev.top + prev.height + 1 : c.top + 4;
-    return { left: c.left + 2, top: Math.round(y - BAR / 2), width: Math.max(c.width - 4, 8), height: BAR };
-  }
-  const x = prev && next ? (prev.left + prev.width + next.left) / 2
-    : next ? next.left - 1 : prev ? prev.left + prev.width + 1 : c.left + 4;
-  return { left: Math.round(x - BAR / 2), top: c.top + 2, width: BAR, height: Math.max(c.height - 4, 8) };
-}
-
-function sameList(a: readonly string[], b: readonly string[]): boolean {
-  return a.length === b.length && a.every((x, i) => x === b[i]);
 }
 
 declare global {
