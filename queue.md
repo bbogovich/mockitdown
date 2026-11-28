@@ -937,6 +937,15 @@ entries:
     queued-by: human:bbogovich
     started:
     finished:
+  - seq: 105
+    issue: 84
+    action: implement
+    state: planned
+    run:
+    queued: 2026-11-28T04:49:27Z
+    queued-by: agent:claude
+    started:
+    finished:
 ---
 
 Written only by the issue client. See R-ISSUE-015.
