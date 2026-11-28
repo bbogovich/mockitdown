@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The gsos pack, automated
-verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12]
+verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14]
 ---
 
 New tests, written by the issue that builds the pack:
@@ -21,4 +21,16 @@ New tests, written by the issue that builds the pack:
 6. `shared/patterns/index.json` lists `gsos-word-processor`, `gsos-card-stack` and `gsos-paint` with
    `packs: ["gsos"]`, device `screen` and chrome `none`, each rendering without a diagnostic in the Examples
    tab; the browser test finds two Finder windows in `gsos-finder-desktop`, the front one with a list
-   header of three columns; R-PACK-008.TC-2 passes for `gsos` (C12).
+   header of three columns; R-PACK-008.TC-2 passes for `gsos` (C12). In `test_retro_packs.py`
+   (`GsosPackTests.test_application_mimics`, `test_desktop_has_a_list_window_over_the_first`,
+   `test_paint_palette_bar`) each mimic holds its parts and renders without a diagnostic in both
+   appearances, and the paint program's palette bar holds the sixteen colours of C3 in the Color menu's
+   order; in `retro-packs.spec.mjs` ("TC-1: gsos shows the Finder with a list window and three application
+   mimics") the front Finder window is the topmost element where the two overlap, the ruler's tab stops lie
+   on the ruler above the letter, the letter shows bold, italic and underlined text, the Tools and
+   Navigation palettes lie on the screen, the tool column is right of the canvas and the sixteen swatches
+   below it have the colours of C3 (C12).
+7. `test_mimic_parts` checks the roles, variants and defaults of `Ruler`, `TabStop`, `Palette` and
+   `ToolButton` and their rules in the stylesheet, and `test_samples_declared` their samples (C13); the
+   browser test's screen boxes are 640 × 400 points, so the mimics' parts placed at the screen's edges lie
+   inside it (C14).

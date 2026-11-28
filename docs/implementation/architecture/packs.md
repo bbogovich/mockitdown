@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.80
+impl_version: 0.3.82
 status: draft
 updated: 2026-11-28
 page_id: IMPL.PACKS
@@ -158,10 +158,21 @@ renderer code changed.
 | Shut down, About | `ShutDownScreen`, `AboutBox` (dialog, `inline: true`) | defaults give the message, the Restart and Shut Down buttons, the Finder's name and version; the screen behind a shut-down box takes the desktop colour (`.mkd-screen:has(…)`) |
 | Desk accessories | `Calculator`, `KeyboardNDA`, `FindFile` (card, `variant: nda`), `ControlPanelItem` (listitem), `Launcher`, `TeachWindow` (card, `variant: document`) | windows whose content the author writes; compact keypad buttons, framed `Kbd` keys; Teach maps `.fontDesign(.serif)` to Times |
 | Teach menus | `FontMenu`, `SizeMenu`, `StyleMenu` (menu) | menu titles with their label as default |
+| Ruler | `Ruler` (canvas), `TabStop` (shape, variants `left`, `center`, `right`, `decimal`, `margin`) | three repeating gradients hang inch, half-inch and eighth marks (every 72, 36 and 9 points) from the ruler's top edge; the inch numbers and the stops are positioned children; a stop is a 9 × 7 box cut to a triangle (a diamond for `decimal`, pointing up for `margin`) by `clip-path` |
+| Palettes and tools | `Palette` (card, `variant: palette`), `ToolButton` (button) | a 14-point lined title bar with a small close box and title; tool cells fill their grid column (at least 28 × 24), share their rules (right and bottom borders) and invert when `.selected()` |
+| Screen | the `screen` device | the bezel is an `outline` outside the frame, so the screen keeps 640 × 400 points (it was a 6-point border inside them, leaving 628 × 388) |
 
-Every new element and `Desktop`, `ControlPanel`, `Folder`, `MenuBar` and `AppleMenu` declare a
-`sample`. The gallery example is `shared/patterns/gsos-finder-desktop.mockitdown` (device `screen`, chrome
-`none`), also the conformance case `gsos-screen`. Tests: IT-75.
+`.fontDesign(.serif)` and `.rounded` map to Times and Helvetica anywhere in the frame (they were Teach's
+only). Every new element and `Desktop`, `ControlPanel`, `Folder`, `MenuBar` and `AppleMenu` declare a
+`sample`. The gallery shows the system in four examples, all device `screen` and chrome `none`:
+`gsos-finder-desktop` (the startup disk in icon view behind a folder in list view, the Control Panel,
+the volumes, an alias and the Trash; also the conformance case `gsos-screen`) and three application
+mimics — `gsos-word-processor` (a document window with a `Ruler` and a styled letter, in the style of
+AppleWorks GS), `gsos-card-stack` (a full-screen `Canvas` card with fields and buttons, the Tools and
+Navigation `Palette`s, in the style of HyperCard IIgs) and `gsos-paint` (a `Canvas` picture, a column of
+`ToolButton`s and a `ColorSwatches` bar of the sixteen `gs-` colours, in the style of Deluxe Paint II).
+Their tools are icons of the shared set or single characters, never a product's artwork (ADR-16.D1).
+Tests: IT-75.
 
 ## Amiga Workbench 1.3 — `shared/packs/amiga/` (R-PACK-019)
 
@@ -215,3 +226,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.78 | 2026-11-28 | Windows 1.0 in its default colours (R-PACK-020) (#64) |
 | 0.3.79 | 2026-11-28 | GS/OS beyond the Finder window (R-PACK-021) (#65) |
 | 0.3.80 | 2026-11-28 | Amiga Workbench 1.3 (R-PACK-019) (#66) |
+| 0.3.82 | 2026-11-28 | GS/OS system examples: `Ruler`, `TabStop`, `Palette`, `ToolButton`, the screen bezel outside the screen, serif anywhere in the frame (R-PACK-021.C12–C14) (#103) |

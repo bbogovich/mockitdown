@@ -1,8 +1,8 @@
 ---
 title: The pack gallery
-impl_version: 0.3.33
+impl_version: 0.3.82
 status: draft
-updated: 2026-11-27
+updated: 2026-11-28
 page_id: IMPL.GALLERY
 ---
 
@@ -186,7 +186,8 @@ right edge, as a real application at that resolution would be.
 
 An entry with `packs` (R-WEB-004.C14) is an example application for those packs only: it may
 `import` their module and use their own elements. `packs.js` keeps it out of every other pack
-(`patternShown`) and copies its `device`, `chrome`, `menubar`, `app` and `windowed` onto the
+(`patternShown`) and lists a pack's own examples before the shared ones, each group in index order
+(`patternsShown`, R-WEB-004.C33), in the tab, its index and `renderAll()` alike; it copies its `device`, `chrome`, `menubar`, `app` and `windowed` onto the
 `<mockitdown-mockup>` as attributes of the same name (`patternAttributes` in `snippet.js`); its card heading carries
 the device. The unit tests render each one in its packs with those options and require no
 diagnostic at all, warnings included, so a showcase never shows an unknown icon or modifier.
@@ -197,6 +198,10 @@ diagnostic at all, warnings included, so a showcase never shows an unknown icon 
 | `swiftui-iphone-detail` | `phone` | the pushed detail: glass back button, inline title, map, glass and prominent glass buttons, ShareLink, stat group boxes, an elevation area chart, a toolbar menu |
 | `swiftui-ipad` | `tablet` | iPadOS 26: three-column NavigationSplitView, the floating glass sidebar with badges, a plain content list with a selected row, a detail with toolbar capsule, stepper, switches, a donut chart |
 | `swiftui-mac` | `desktop`, `menubar: Transaction`, `app: Ledger` | macOS 26: floating sidebar, unified toolbar (segmented picker, ControlGroup, search), group boxes, line and bar charts, a striped Table with a selected row, the menu bar with `.commands` (CommandGroup after New, CommandMenu open with shortcuts, a submenu, checkmarks, a disabled row) |
+| `gsos-finder-desktop` | `screen`, chrome `none` | GS/OS: the Finder with the startup disk in icon view behind a folder in list view (Name, Size, Kind), the Control Panel, the volume column, an alias and the Trash |
+| `gsos-word-processor` | `screen`, chrome `none` | a document window in the style of AppleWorks GS: menu bar, `Ruler` with tab stops, a letter in several fonts and styles with a tabbed table |
+| `gsos-card-stack` | `screen`, chrome `none` | a full-screen card in the style of HyperCard IIgs: fields, round-rect buttons, transparent icon buttons, the Tools and Navigation palettes |
+| `gsos-paint` | `screen`, chrome `none` | a paint program in the style of Deluxe Paint II: a picture on the canvas, the tool column, the sixteen-colour palette bar |
 
 The examples use no images: the gallery serves no example assets.
 
@@ -318,3 +323,4 @@ checks the gallery in Chromium. See [Build and publish](../build-publish.md#the-
 | 0.3.32 | 2026-11-27 | Hidden packs: `gallery.hidden` from `index.json`, selectable by `#pack=`, never listed; IT-44 (#61) |
 | 0.3.33 | 2026-11-27 | Home page `pages/index.html` (R-WEB-006): the sections, the easter-egg links from `hidden`, appearance; `/gallery/` redirects to it; brand link to the home page; IT-45 (#62) |
 | 0.3.63 | 2026-11-28 | `chrome.css`: the tokens, dark tokens and top bar shared by `index.css` and `packs.css` (#86) |
+| 0.3.82 | 2026-11-28 | A pack's own examples first (`patternsShown`, R-WEB-004.C33); the four GS/OS examples (#103) |

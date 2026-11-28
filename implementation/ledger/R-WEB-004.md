@@ -2,9 +2,9 @@
 requirement: R-WEB-004
 title: Pack gallery test page
 status: implemented
-version: 0.12.12
-date: 2026-11-27
-issue: 62
+version: 0.15.0
+date: 2026-11-28
+issue: 103
 ---
 
 # R-WEB-004 — Pack gallery test page
@@ -13,6 +13,7 @@ issue: 62
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.15.0 | 2026-11-28 | implemented | #103 | C33 (#103): the Examples tab, its index and renderAll() list a pack's own examples before the shared ones, each group in index order (patternsShown in packs.js) | [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.12.12 | 2026-11-27 | implemented | #62 | C29: scripts/assemble-gallery.mjs redirects /gallery/index.html to pages/index.html, the home page; the gallery's brand link goes to index.html; IT-26 follows the home page's gallery link | [The pack gallery](../narrative/architecture/gallery.md), [Build and publish](../narrative/build-publish.md), [Testing](../narrative/testing.md) |
 | 0.12.12 | 2026-11-27 | implemented | #61 | C32 (TC-11 step 4): packs.js keeps index.json hidden as gallery.hidden; knownPack accepts a hidden pack, so #pack=, select() and renderAll() show it with its facts (group left out when null) and both tabs, while the side panel lists none and marks none aria-current; #pack=nope still selects the first pack; IT-44 | [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.11.0 | 2026-11-27 | partial | #60 | TC-11 steps 1-3 as tests, no code change: the 720 px boundary of C7 (gallery-packs.spec.mjs), every element card at device fit and every example with its index entry's device and chrome or neither (C9), lazy card mockups by IntersectionObserver (C10) (gallery-render.spec.mjs); IT-42. C32 (hidden packs) and TC-11 step 4 not yet implemented (#61) | [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |

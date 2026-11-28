@@ -13,6 +13,14 @@ writes (their declared samples show a keypad, a keyboard, a search and a styled 
 `AboutBox` one with the Finder's name and version. The gallery example `gsos-finder-desktop` is also the
 conformance case `gsos-screen`.
 
+**As built (#103).** The Finder desktop shows the startup disk in icon view behind an open folder in list
+view, both inactive except the front one. The three application mimics are drawn from the core vocabulary
+and four new parts: a word processor's `Ruler` with `TabStop` markers, the HyperCard-style tear-off
+`Palette` and the square `ToolButton` cells of its palettes and of the paint program's tool column. The
+tools are neutral glyphs (icons of the shared set or single characters), never a product's artwork
+(ADR-16.D1). The `screen` frame used to draw its bezel inside the 640 × 400 points, leaving the screen 628
+× 388; the bezel is now an outline outside it (C14).
+
 **Verification.** TC-1 (automated), TC-M1 (side by side with the GUI Gallery's screenshots).
 
 Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its line fails the build, only an `@import` outside comments is refused at run time; #55: TC-2 and TC-3 as built, the four partials named): no obligation of this requirement changed.
