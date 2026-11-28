@@ -20,6 +20,12 @@ element names, maps them onto roles with default attributes, and restyles the ro
     fonts               font style aliases → canonical font style (e.g. "h4": "title2")
     sizes               device form → [width, height] in CSS points
     icons               icon name → built-in glyph name (pack-specific meaning of a name)
+    glyphs              the pack's own icons: name → SVG markup drawn in a 16 × 16 box, filled with the
+                        current colour (R-PACK-031.C2)
+    period              an operating-system pack's period rules (R-PACK-031.C1, ADR-25): ``palette`` (a list
+                        of ``#rrggbb``, {"light": [...], "dark": [...]} or "truecolor"), ``icons`` (core icon
+                        name → own glyph name), ``iconFallback`` (an own glyph name or "text") and
+                        ``imagery`` ("dither-1bit", "dither-palette", "placeholder" or "photo")
     attrs               argument label → attribute name it stands for (e.g. "placeholderText": "placeholder")
 
 Site-defined packs are loaded from extra directories (``pack_paths``) with the same layout.
@@ -81,6 +87,10 @@ class Pack:
     icons: dict[str, str] = field(default_factory=dict)
     #: Argument label → canonical attribute name, applied to every element's labelled arguments.
     attrs: dict[str, str] = field(default_factory=dict)
+    #: The pack's own icons (name → SVG markup in a 16 × 16 box), its ancestors' included.
+    glyphs: dict[str, str] = field(default_factory=dict)
+    #: The period rules (R-PACK-031.C1), the pack's own or its parent's; None for a pack without them.
+    period: dict | None = None
     directory: Path | None = None
     #: Hidden packs (easter eggs) work everywhere but are left out of listings.
     hidden: bool = False
@@ -203,6 +213,8 @@ class PackRegistry:
                    **{k: (int(v[0]), int(v[1])) for k, v in raw.get("sizes", {}).items()}},
             icons={**(parent.icons if parent else {}), **raw.get("icons", {})},
             attrs={**(parent.attrs if parent else {}), **raw.get("attrs", {})},
+            glyphs={**(parent.glyphs if parent else {}), **raw.get("glyphs", {})},
+            period=raw["period"] if isinstance(raw.get("period"), dict) else (parent.period if parent else None),
             directory=d,
             hidden=bool(raw.get("hidden", False)),
             own_elements=tuple(own),

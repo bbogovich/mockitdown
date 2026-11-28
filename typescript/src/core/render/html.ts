@@ -13,10 +13,11 @@
 
 import type { AssetResolver } from "../asset-resolver.js";
 import type { Diagnostics } from "../diagnostics.js";
-import { iconSvg } from "../icons.js";
+import { iconSvg, resolveIcon } from "../icons.js";
 import { EnumValue, Thunk, View, ViewList } from "../model.js";
 import type { Pack } from "../packs/registry.js";
 import { isList, isSeq, pyBool, PyDict, pyRepr, pyStr } from "../values.js";
+import { glyphSvg, iconTextFor, imagery } from "./period.js";
 import { cssColor, type DataMap, styleAttr, StyleBuilder, type StyleMap, u } from "./style.js";
 import {
   addDays, at, bool, cursorSvg, DATE_MIN, dateKey, decorate, esc, fmt, formatDate, has, initials, int, isIn, isNum,
@@ -77,12 +78,15 @@ export class Renderer {
   anchorSeq = 0;
   /** Edit mode (R-EDIT-004): write `data-mkd-node` and `data-mkd-derived` on role roots. */
   edit = false;
+  /** How pictures are drawn (R-PACK-031.C3): "placeholder" replaces them here, a dither is a filter. */
+  readonly imagery: string;
 
   constructor(pack: Pack, diags: Diagnostics, assets: AssetResolver) {
     this.pack = pack;
     this.diags = diags;
     this.assets = assets;
     this.styles = new StyleBuilder((n) => pack.font(n), diags);
+    this.imagery = imagery(pack.period);
   }
 
   // --- infrastructure ---------------------------------------------------------------------------
@@ -145,13 +149,62 @@ export class Renderer {
     return (v.node ? ` data-mkd-node="${esc(v.node)}"` : "") + (v.derived ? ` data-mkd-derived="${esc(v.derived)}"` : "");
   }
 
-  icon(nameValue: unknown, cls = "mkd-icon", v: View | null = null): string {
+  /**
+   * An icon: one of the pack's own glyphs, else the shared glyph its name resolves to. In a pack with period
+   * rules (R-PACK-031.C2) a core icon is drawn through `period.icons`, else as `iconFallback`: an own glyph,
+   * or `"text"` — the icon's text (`alt`, the `accessibilityLabel` of `v`, the shared text table's, or its
+   * name in words), or nothing when it stands beside a visible label (`labelled`; by default, when `v` has a
+   * title, label or text).
+   */
+  icon(nameValue: unknown, cls = "mkd-icon", v: View | null = null, labelled: boolean | null = null, alt = ""): string {
     const n0 = name(nameValue);
     if (!n0) return "";
-    const n = this.pack.icons.get(n0, n0);
-    const [markup, found] = iconSvg(pyStr(n), cls);
-    if (!found) this.diags.warning(`unknown icon ${pyRepr(n)}`, v ? v.loc : null, "icon");
-    return markup;
+    const pack = this.pack;
+    if (pack.glyphs.has(n0)) return glyphSvg(pack.id, n0, pack.glyphs.get(n0), cls);
+    const n = pyStr(pack.icons.get(n0, n0));
+    if (pack.period === null) {
+      if (pack.glyphs.has(n)) return glyphSvg(pack.id, n, pack.glyphs.get(n), cls);
+      const [markup, found] = iconSvg(n, cls);
+      if (!found) this.diags.warning(`unknown icon ${pyRepr(n)}`, v ? v.loc : null, "icon");
+      return markup;
+    }
+    const glyph = resolveIcon(n);
+    const mapped = pack.period.get("icons");
+    const lookup = (k: string | null): unknown => (k && mapped instanceof PyDict && mapped.has(k) ? mapped.get(k) : null);
+    const own = lookup(n0) || lookup(n) || lookup(glyph);
+    if (typeof own === "string" && pack.glyphs.has(own)) return glyphSvg(pack.id, own, pack.glyphs.get(own), cls);
+    if (pack.glyphs.has(n)) return glyphSvg(pack.id, n, pack.glyphs.get(n), cls);
+    if (glyph === null) this.diags.warning(`unknown icon ${pyRepr(n)}`, v ? v.loc : null, "icon");
+    const fallback = pack.period.get("iconFallback", "text");
+    if (fallback !== "text" && typeof fallback === "string" && pack.glyphs.has(fallback)) {
+      return glyphSvg(pack.id, fallback, pack.glyphs.get(fallback), cls);
+    }
+    if (labelled === null) labelled = v !== null && Renderer.labelled(v);
+    if (labelled) return "";
+    const spoken = alt || (v !== null && pyBool(at(v, "accessibilityLabel")) ? fmt(at(v, "accessibilityLabel")) : "");
+    const text = spoken || iconTextFor(glyph, n);
+    return `<span class="${cls} mkd-icon--text" data-icon="text">${esc(text)}</span>`;
+  }
+
+  /** Whether `v` shows a text label beside its icon (a title, label or text, as a value or a slot). */
+  static labelled(v: View): boolean {
+    if (["title", "label"].some((k) => v.slots.has(k))) return true;
+    const val = at(v, "title", "label", "text");
+    return val instanceof ViewList || (!isIn(val, [null, "", false]) && !(val instanceof Thunk));
+  }
+
+  /**
+   * An `<img>` of a resolved picture, or with `imagery: placeholder` an outlined frame holding its label
+   * (R-PACK-031.C3).
+   */
+  picture(src: string, label: string, cls = "", alt = "", style = ""): string {
+    const st = style ? ` style="${esc(style)}"` : "";
+    if (this.imagery === "placeholder") {
+      return `<span class="${esc(["mkd-picture", ...(cls ? [cls] : [])].join(" "))}" data-imagery="placeholder"`
+        + `${st}><span class="mkd-picture__label">${esc(label)}</span></span>`;
+    }
+    const c = cls ? ` class="${esc(cls)}"` : "";
+    return `<img${c} src="${esc(src)}" alt="${esc(alt)}"${st}>`;
   }
 
   /** Markup for a text-or-views attribute value. */
@@ -194,7 +247,7 @@ export class Renderer {
     const img = at(v, "image", "thumbnail");
     if (typeof img === "string" && img) {
       const src = this.assets.resolve(img, v.loc);
-      if (src) return `<img class="mkd-thumb" src="${esc(src)}" alt="">`;
+      if (src) return this.picture(src, img, "mkd-thumb");
       return `<span class="mkd-thumb mkd-thumb--missing">${this.icon("photo")}</span>`;
     }
     const av = at(v, "avatar");
@@ -203,7 +256,8 @@ export class Renderer {
   }
 
   avatarHtml(nameText: string, image: unknown, v: View, size = "", extra = ""): string {
-    const src = typeof image === "string" && image ? this.assets.resolve(image, v.loc) : null;
+    let src = typeof image === "string" && image ? this.assets.resolve(image, v.loc) : null;
+    if (src && this.imagery === "placeholder") src = null; // the picture's place is taken by the initials (R-PACK-031.C3)
     const hue = nameText ? (ordSum(nameText) % 8) + 1 : 1;
     const sizeAttr = size ? ` data-size="${esc(size)}"` : "";
     const inner = src ? `<img src="${esc(src)}" alt="">` : (esc(initials(nameText)) || this.icon("person"));
@@ -346,7 +400,7 @@ export class Renderer {
         if (o instanceof PyDict) {
           const lab = fmt(o.get("label", o.get("title", "")));
           const icon = o.get("icon", o.get("systemImage", null));
-          out.push([lab, (pyBool(icon) ? `<span class="mkd-option__icon">${this.icon(icon, "mkd-icon", v)}</span>` : "") + textHtml(lab)]);
+          out.push([lab, (pyBool(icon) ? `<span class="mkd-option__icon">${this.icon(icon, "mkd-icon", v, Boolean(lab))}</span>` : "") + textHtml(lab)]);
         } else out.push([fmt(o), textHtml(fmt(o))]);
       }
     } else {
@@ -403,7 +457,7 @@ export class Renderer {
       parts.push(`<label class="mkd-field__label">${label}${req}</label>`);
     }
     const ctrl: string[] = [];
-    if (pyBool(icon)) ctrl.push(`<span class="mkd-field__icon">${this.icon(icon, "mkd-icon", v)}</span>`);
+    if (pyBool(icon)) ctrl.push(`<span class="mkd-field__icon">${this.icon(icon, "mkd-icon", v, true)}</span>`);
     const prefix = at(v, "prefix");
     if (pyBool(prefix)) ctrl.push(`<span class="mkd-field__prefix">${esc(fmt(prefix))}</span>`);
     ctrl.push(`<span class="mkd-field__input"${o.placeholder ? PH : ""}>${valueHtml}</span>`);
@@ -411,11 +465,11 @@ export class Renderer {
     if (pyBool(suffix)) ctrl.push(`<span class="mkd-field__suffix">${esc(fmt(suffix))}</span>`);
     ctrl.push(o.controlExtra ?? "");
     if (bool(at(v, "clearButton", "clearable")) && !o.placeholder) {
-      ctrl.push(`<span class="mkd-field__icon mkd-field__icon--end">${this.icon("xmark.circle")}</span>`);
+      ctrl.push(`<span class="mkd-field__icon mkd-field__icon--end">${this.icon("xmark.circle", "mkd-icon", null, true)}</span>`);
     }
     const trailing = at(v, "trailingIcon", "endIcon");
-    if (pyBool(trailing)) ctrl.push(`<span class="mkd-field__icon mkd-field__icon--end">${this.icon(trailing, "mkd-icon", v)}</span>`);
-    if (o.endIcon) ctrl.push(`<span class="mkd-field__icon mkd-field__icon--end">${this.icon(o.endIcon)}</span>`);
+    if (pyBool(trailing)) ctrl.push(`<span class="mkd-field__icon mkd-field__icon--end">${this.icon(trailing, "mkd-icon", v, true)}</span>`);
+    if (o.endIcon) ctrl.push(`<span class="mkd-field__icon mkd-field__icon--end">${this.icon(o.endIcon, "mkd-icon", null, true)}</span>`);
     parts.push(`<div class="mkd-field__control">${ctrl.join("")}</div>`);
     if (helper) parts.push(`<div class="mkd-field__helper">${helper}</div>`);
     const count = at(v, "counter", "maxLength");

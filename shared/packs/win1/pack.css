@@ -213,3 +213,33 @@
 .mkd-pack-win1 .mkd-calendar__day[data-today="true"] { outline: 1px solid var(--mkd-frame-line); outline-offset: -1px; }
 .mkd-pack-win1 .mkd-code[data-kind="terminal"] { border: 0; background: var(--mkd-term-bg); color: var(--mkd-term-fg); }
 .mkd-pack-win1 .mkd-code, .mkd-pack-win1 .mkd-code * { font-family: var(--mkd-font-mono); }
+
+/* ---------- period rules (R-PACK-031): only the EGA colours, the system's own controls ---------- */
+/* Avatars and tags: a black-framed box with black initials (no pastel hues). */
+.mkd-pack-win1 .mkd-avatar, .mkd-pack-win1 .mkd-kanbancard__tag[data-hue], .mkd-pack-win1 .mkd-kanbancard__tag { --mkd-avatar-bg: var(--mkd-box-bg); --mkd-avatar-fg: var(--mkd-box-fg); border: 1px solid var(--mkd-frame-line); border-radius: 0; box-shadow: none; }
+/* Calendar events and Gantt bars: solid EGA colours, no tints. */
+.mkd-pack-win1 .mkd-schedule__event { border: 1px solid var(--mkd-frame-line); border-left: 3px solid var(--mkd-ev); border-radius: 0; background: var(--mkd-box-bg); }
+.mkd-pack-win1 .mkd-gantt__bar { border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bar); }
+/* A heat map's shades are dithered from the EGA colours. */
+.mkd-pack-win1 .mkd-chart rect[style*="color-mix"] { filter: var(--mkd-imagery); }
+.mkd-pack-win1 .mkd-stickynote { background: var(--mkd-note); color: var(--mkd-box-fg); border: 1px solid var(--mkd-frame-line); box-shadow: none; }
+.mkd-pack-win1 .mkd-map__me { box-shadow: none; border: 2px solid var(--mkd-frame-line); }
+/* A segmented control is a row of radio buttons: no track, a round mark before each option. */
+.mkd-pack-win1 .mkd-segmented__items { gap: 12px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-win1 .mkd-segmented__item { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; font-weight: 400; }
+.mkd-pack-win1 .mkd-segmented__item::before { content: ""; flex: none; width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-frame-line); border-radius: 50%; background: var(--mkd-field-bg); }
+.mkd-pack-win1 .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-win1 .mkd-segmented__item[aria-selected="true"]::before { background: radial-gradient(circle, var(--mkd-fg) 0 3px, var(--mkd-field-bg) 3px); }
+/* A switch is a check box before its label. */
+.mkd-pack-win1 .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
+.mkd-pack-win1 .mkd-toggle__track { width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-field-bg); }
+.mkd-pack-win1 .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { background: linear-gradient(45deg, transparent 46%, var(--mkd-fg) 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, var(--mkd-fg) 46% 54%, transparent 54%), var(--mkd-field-bg); }
+.mkd-pack-win1 .mkd-toggle__thumb { display: none; }
+/* A toast is a message box in the middle of the screen. */
+.mkd-pack-win1 .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-win1 .mkd-toast { padding: 14px 18px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-box-bg); color: var(--mkd-box-fg); box-shadow: none; outline: 3px solid var(--mkd-frame-line); outline-offset: 2px; }
+/* Messages are framed boxes, not rounded bubbles; rating stars are black asterisks. */
+.mkd-pack-win1 .mkd-message__bubble { border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-box-bg); color: var(--mkd-box-fg); }
+.mkd-pack-win1 .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-win1 .mkd-rating__star { color: var(--mkd-fg); }
+.mkd-pack-win1 .mkd-rating__star:where([data-fill="empty"]) { color: var(--mkd-fg-3); }

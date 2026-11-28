@@ -24,6 +24,7 @@ import { sha1Hex } from "../sha1.js";
 import { intStr, pyBool, pyRepr, pyStr, strRepr, strTitle } from "../values.js";
 import * as chromeMod from "./chrome.js";
 import * as menubarMod from "./menubar.js";
+import { figureParts } from "./period.js";
 import { Renderer, RENDER_ROLES } from "./html.js";
 import { bool, esc, name } from "./util.js";
 
@@ -164,8 +165,9 @@ export function renderScreen(screen: Screen, renderer: Renderer, opts: RenderOpt
   if (opts.caption && (title || sid)) caption = `<div class="mkd-caption">${esc([sid, title].filter((x) => x).join(" · "))}</div>`;
   const table = opts.elements ? elementsTable(screen) : "";
   const aria = ` aria-label="${esc(title || sid || pack.name + " mockup")}"`;
+  const [periodAttrs, filters] = figureParts(pack.id, pack.period, modes);
   return `<div class="mkd-figure mkd-pack-${esc(pack.id)}" role="figure"${aria} data-pack="${esc(pack.id)}" `
-    + `data-device="${esc(device)}" data-appearance="${esc(appearance)}">`
+    + `data-device="${esc(device)}" data-appearance="${esc(appearance)}"${periodAttrs}>${filters}`
     + `<div class="mkd-stage" data-count="${cells.length}">${cells.join("")}</div>${caption}${table}</div>`;
 }
 

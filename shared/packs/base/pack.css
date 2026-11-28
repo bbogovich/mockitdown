@@ -270,6 +270,13 @@
 .mkd-frame .mkd-image:where([data-content-mode="fill"]) { object-fit: cover; }
 .mkd-frame .mkd-image--placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 48px; min-height: 48px; background: var(--mkd-surface-2); color: var(--mkd-fg-3); border-radius: var(--mkd-radius-s); }
 .mkd-frame .mkd-image__label { font-size: 11px; }
+/* Period rules (R-PACK-031): an icon drawn as text, a picture replaced by its labelled frame, a dithered
+   picture (the filter of the frame's appearance, a pack token), and no empty icon slot. */
+.mkd-frame .mkd-icon.mkd-icon--text { width: auto; height: auto; min-width: 0; overflow: visible; stroke: none; font: inherit; line-height: 1; white-space: nowrap; vertical-align: baseline; }
+.mkd-frame .mkd-picture { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 32px; box-sizing: border-box; border: 1px solid currentColor; background: transparent; color: inherit; overflow: hidden; }
+.mkd-frame .mkd-picture__label { padding: 2px 4px; font-size: 11px; text-align: center; }
+:where(.mkd-figure[data-imagery^="dither"]) .mkd-frame img { filter: var(--mkd-imagery, none); }
+:where(.mkd-figure[data-period="true"]) .mkd-frame :where([class*="__icon"]):empty { display: none; }
 .mkd-frame .mkd-symbol { display: inline-flex; align-items: center; justify-content: center; flex: none; color: inherit; }
 .mkd-frame .mkd-symbol > .mkd-icon { width: 1.2em; height: 1.2em; }
 .mkd-frame .mkd-avatar { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--mkd-avatar-bg, var(--mkd-accent-soft)); color: var(--mkd-avatar-fg, var(--mkd-accent)); font-weight: 600; font-size: 14px; overflow: visible; }

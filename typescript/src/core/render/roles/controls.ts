@@ -36,7 +36,10 @@ export const ControlRoles: Record<string, RoleFn> = {
     if (pyBool(role)) data.role = name(role);
     if (iconOnly) data["icon-only"] = "true";
     const parts: string[] = [];
-    if (pyBool(icon)) parts.push(`<span class="mkd-button__icon">${this.icon(icon, "mkd-icon", v)}</span>`);
+    if (pyBool(icon)) {
+      const alt = iconOnly && label ? stripTags(label) : "";
+      parts.push(`<span class="mkd-button__icon">${this.icon(icon, "mkd-icon", v, !iconOnly, alt)}</span>`);
+    }
     if (label && !(iconOnly && pyBool(icon))) parts.push(`<span class="mkd-button__label">${label}</span>`);
     const end = at(v, "trailingIcon", "endIcon");
     if (pyBool(end)) parts.push(`<span class="mkd-button__icon mkd-button__icon--end">${this.icon(end, "mkd-icon", v)}</span>`);

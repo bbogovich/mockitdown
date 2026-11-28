@@ -8,6 +8,8 @@
   container-type: inline-size;
   text-align: initial;
 }
+/* The picture filters of a pack with period rules (R-PACK-031.C3): defined here, drawn nowhere. */
+.mkd-figure > .mkd-imagery { position: absolute; width: 0; height: 0; overflow: hidden; }
 .mkd-stage {
   display: flex;
   gap: 24px;

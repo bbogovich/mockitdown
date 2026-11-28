@@ -29,7 +29,7 @@ that file's resolved path as their source, so the corpus has none (the generator
 Areas (the name prefix): role-* (every base element, by render role), pack-* (every shipped pack,
 plus its own elements in chunks), <pack>-screen (a pack's complete example, its gallery pattern), appearance-*, device-*, chrome-*, option-*, import-*,
 annotate-*, overlay-*, chart-*, shape-*, control-* (SwiftUI control styles), present-* (SwiftUI
-presentations and navigation), image-*, lang-*, eval-* (name resolution, R-EVAL-003), edit-* (edit-mode rendering, ``edit: true``, R-EDIT-004),
+presentations and navigation), image-*, period-* (a pack's period rules, R-PACK-031), lang-*, eval-* (name resolution, R-EVAL-003), edit-* (edit-mode rendering, ``edit: true``, R-EDIT-004),
 diag-*.
 """
 
@@ -649,6 +649,28 @@ def image_cases() -> list[Case]:
     ]
 
 
+def period_cases() -> list[Case]:
+    """A pack's period rules (R-PACK-031, ADR-25), in win1: icons through its map, its own glyphs and the text
+    fallback; pictures dithered to its palette in both appearances; the controls it draws as its own."""
+    w1 = {"pack": "win1", "device": "fit"}
+    return [
+        Case("period-win1-icons", "win1: mapped icons draw its own glyphs, others fall back to text",
+             'VStack(alignment: .leading) {\n  Label("Find", systemImage: "magnifyingglass")\n'
+             '  HStack { Image(systemName: "calendar"); Image(systemName: "clock"); Image(systemName: "gear"); '
+             'Image(systemName: "chevron.right") }\n'
+             '  Button("Edit", systemImage: "pencil").labelStyle(.iconOnly)\n'
+             '  Button("Share", systemImage: "square.and.arrow.up") {}\n'
+             '  DialogIcon("exclamation")\n  TabView { Tab("Home", systemImage: "house") { Text("Welcome") } }\n}', w1),
+        Case("period-win1-imagery", "win1: pictures are drawn through its palette dither, light and dark",
+             f'HStack {{ Image("{SVG_URI}", alt: "Harbour").frame(width: 120, height: 90); '
+             f'Avatar("Ana Lima", image: "{SVG_URI}") }}', {**w1, "appearance": "both"}),
+        Case("period-win1-controls", "win1: a segmented picker, a toggle, a search field and a toast",
+             'VStack(alignment: .leading) {\n  Picker("View", selection: "Week") { Text("Day"); Text("Week"); '
+             'Text("Month") }.pickerStyle(.segmented)\n  Toggle("Work", isOn: true)\n  SearchField("Search")\n'
+             '  Toast("Saved")\n}', {"pack": "win1", "device": "desktop"}),
+    ]
+
+
 def lang_cases() -> list[Case]:
     out = [
         Case("lang-let-if", "let bindings and if/else", 'let n = 3\nVStack {\n  if n > 2 { Text("many") } else { Text("few") }\n'
@@ -891,7 +913,7 @@ def diag_cases() -> list[Case]:
 def build_cases() -> list[Case]:
     cases = (role_cases() + pack_cases() + screen_cases() + appearance_cases() + device_cases() + chrome_cases()
              + option_cases() + import_cases() + annotate_cases() + overlay_cases() + chart_cases()
-             + shape_cases() + control_cases() + present_cases() + image_cases() + lang_cases() + eval_cases() + edit_cases() + diag_cases())
+             + shape_cases() + control_cases() + present_cases() + image_cases() + period_cases() + lang_cases() + eval_cases() + edit_cases() + diag_cases())
     names = [c.name for c in cases]
     dupes = {n for n in names if names.count(n) > 1}
     if dupes:

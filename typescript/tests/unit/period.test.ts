@@ -1,0 +1,118 @@
+// R-PACK-031 TC-1 step 1 (C1-C3), the TypeScript half of python/tests/test_period.py with the same
+// expected values, written by hand: three packs registered here (a mapped icon and placeholders; an
+// own-icon fallback and a 1-bit dither; a text fallback and photographs) and win1, the first shipped
+// pack with a period (EGA palette, its own icons, a palette dither).
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { REPO, setup } from "./helpers.js";
+
+const core = setup();
+const PICTURE = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0"
+  + "IDMiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiM4OGIiLz48L3N2Zz4=";
+const LENS = '<path d="M2 2h8v8h-8z"/>';
+const BOX = '<path d="M1 1h14v14h-14z"/>';
+const TEST_PACKS: Record<string, Record<string, unknown>> = {
+  "period-a": { glyphs: { lens: LENS }, period: { palette: ["#000000", "#ffffff"], icons: { magnifyingglass: "lens" },
+    iconFallback: "text", imagery: "placeholder" } },
+  "period-b": { glyphs: { box: BOX }, period: { palette: ["#000000", "#55ff55", "#ffffff"], icons: {},
+    iconFallback: "box", imagery: "dither-1bit" } },
+  "period-c": { period: { palette: "truecolor", icons: {}, iconFallback: "text", imagery: "photo" } },
+};
+for (const [id, extra] of Object.entries(TEST_PACKS)) core.registerPack(JSON.stringify({ id, name: id, extends: "base", ...extra }), "");
+
+function render(src: string, pack: string, extra: Record<string, unknown> = {}): string {
+  const r = core.render(src, { pack, device: "fit", ...extra });
+  assert.deepEqual(r.diagnostics.map(String), []);
+  return r.html;
+}
+const screen = (html: string): string => /<div class="mkd-screen">([\s\S]*?)<\/div><\/div><\/div><\/div><\/div>$/.exec(html)![1]!;
+
+test("C1: win1 declares the EGA palette, a text fallback and a palette dither", () => {
+  const raw = JSON.parse(readFileSync(join(REPO, "shared", "packs", "win1", "pack.json"), "utf8"));
+  assert.deepEqual(raw.period.palette, ["#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aa5500", "#aaaaaa",
+    "#555555", "#5555ff", "#55ff55", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff"]);
+  assert.equal(raw.period.iconFallback, "text");
+  assert.equal(raw.period.imagery, "dither-palette");
+  for (const own of Object.values(raw.period.icons as Record<string, string>)) assert.ok(own in raw.glyphs, own);
+});
+
+test("C2: a mapped icon draws the pack's own icon", () => {
+  assert.equal(screen(render('Label("Find", systemImage: "magnifyingglass")', "period-a")),
+    '<span class="mkd-label" data-el="Label"><span class="mkd-label__icon">'
+    + '<svg class="mkd-icon" data-icon="period-a:lens" viewBox="0 0 16 16" aria-hidden="true" '
+    + 'focusable="false" fill="currentColor" stroke="none" shape-rendering="crispEdges">'
+    + '<path d="M2 2h8v8h-8z"/></svg></span><span class="mkd-label__title">Find</span></span>');
+});
+
+test("C2: an unmapped icon draws the fallback icon", () => {
+  const out = screen(render('Label("Find", systemImage: "magnifyingglass")', "period-b"));
+  assert.ok(out.includes('data-icon="period-b:box"'));
+  assert.ok(!out.includes('data-icon="search"'));
+});
+
+test("C2: the text fallback shows the label and no glyph", () => {
+  assert.equal(screen(render('Label("Find", systemImage: "magnifyingglass")', "period-c")),
+    '<span class="mkd-label" data-el="Label"><span class="mkd-label__title">Find</span></span>');
+  assert.equal(screen(render('Image(systemName: "gear")', "period-c")),
+    '<span class="mkd-symbol" data-el="Image"><span class="mkd-icon mkd-icon--text" data-icon="text">Settings</span></span>');
+  const out = screen(render('Button("Edit", systemImage: "pencil").labelStyle(.iconOnly)', "period-c"));
+  assert.ok(out.includes('<span class="mkd-icon mkd-icon--text" data-icon="text">Edit</span>'));
+  assert.ok(!out.includes("<svg"));
+});
+
+test("without a period the shared glyph is drawn", () => {
+  assert.ok(screen(render('Label("Find", systemImage: "magnifyingglass")', "base")).includes('data-icon="search"'));
+});
+
+test("C3: placeholder imagery", () => {
+  const html = render(`VStack { Image("${PICTURE}", alt: "Harbour"); Avatar("Ana Lima", image: "${PICTURE}") }`, "period-a");
+  assert.ok(html.includes(' data-period="true" data-imagery="placeholder">'));
+  const out = screen(html);
+  assert.ok(!out.includes("<img"));
+  assert.ok(out.includes('<span class="mkd-image mkd-picture" data-el="Image" data-imagery="placeholder">'
+    + '<span class="mkd-picture__label">Harbour</span></span>'));
+  assert.ok(out.includes('data-hue="4">AL</span>'));
+});
+
+test("C3: 1-bit dither imagery", () => {
+  const html = render(`Image("${PICTURE}", alt: "Harbour")`, "period-b");
+  assert.ok(html.includes(' data-period="true" data-imagery="dither-1bit"><svg class="mkd-imagery" aria-hidden="true" '
+    + 'focusable="false" width="0" height="0"><filter id="mkd-imagery-period-b-light"'));
+  assert.ok(html.includes('<feColorMatrix in="SourceGraphic" type="matrix"'));
+  assert.ok(html.includes('k3="1" k4="-0.5"'));
+  for (const ch of "RGB") assert.ok(html.includes(`<feFunc${ch} type="discrete" tableValues="0 1"/>`), ch);
+  assert.ok(screen(html).includes('<img class="mkd-image" data-el="Image"'));
+});
+
+test("C3: palette dither imagery in win1", () => {
+  const html = render(`Image("${PICTURE}", alt: "Harbour")`, "win1", { appearance: "both" });
+  assert.ok(html.includes('data-imagery="dither-palette">'));
+  assert.ok(html.includes('<filter id="mkd-imagery-win1-light"'));
+  assert.ok(html.includes('<filter id="mkd-imagery-win1-dark"'));
+  assert.ok(html.includes('k3="0.3333" k4="-0.1667"'));
+  assert.ok(html.includes('<feFuncG type="discrete" tableValues="0 0.3333 0.6667 1"/>'));
+  assert.ok(!html.includes("feColorMatrix"));
+});
+
+test("C3: photo imagery", () => {
+  const html = render(`Image("${PICTURE}", alt: "Harbour")`, "period-c");
+  assert.ok(html.includes(' data-period="true" data-imagery="photo">'));
+  assert.ok(!html.includes("mkd-imagery"));
+  assert.ok(screen(html).includes("<img"));
+});
+
+test("C2: win1 icons", () => {
+  const out = screen(render('VStack { Image(systemName: "calendar"); Image(systemName: "gear"); DialogIcon("exclamation") }', "win1"));
+  assert.ok(out.includes('data-icon="win1:calendar"'));
+  assert.ok(out.includes('<span class="mkd-icon mkd-icon--text" data-icon="text">Settings</span>'));
+  assert.ok(out.includes('data-icon="win1:exclamation"'));
+});
+
+test("the pack's stylesheet names the picture filter of each appearance", () => {
+  const css = core.tokenCss(core.registry.get("win1"));
+  assert.ok(css.includes("--mkd-imagery:url(#mkd-imagery-win1-light);"));
+  assert.ok(css.includes("--mkd-imagery:url(#mkd-imagery-win1-dark);"));
+  assert.ok(!core.tokenCss(core.registry.get("base")).includes("--mkd-imagery"));
+});

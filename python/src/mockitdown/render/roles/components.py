@@ -140,7 +140,7 @@ class ComponentRoles:
         cover = ""
         if isinstance(img, str) and img:
             src = self.assets.resolve(img, v.loc)
-            cover = f'<img class="mkd-kanbancard__cover" src="{esc(src)}" alt="">' if src else ""
+            cover = self.picture(src, img, "mkd-kanbancard__cover") if src else ""
         prio = v.attr("priority")
         return (self.open(v, "kanbancard", data={"priority": _name(prio)} if prio else None) + cover
                 + (f'<div class="mkd-kanbancard__tags">{tag_html}</div>' if tag_html else "")
@@ -192,7 +192,7 @@ class ComponentRoles:
         media = ""
         if isinstance(img, str) and img:
             src = self.assets.resolve(img, v.loc)
-            media = f'<img class="mkd-message__image" src="{esc(src)}" alt="">' if src else ""
+            media = self.picture(src, img, "mkd-message__image") if src else ""
         av = ""
         if not mine and (v.attr("avatar") or author):
             av = self.avatar_html(_fmt(v.attr("avatar") or re.sub(r"<[^>]+>", "", author)), v.attr("avatarImage"), v,
@@ -371,7 +371,7 @@ class ComponentRoles:
         dur = _fmt(v.attr("duration") or "")
         cur = _fmt(v.attr("time", "currentTime") or "")
         playing = _bool(v.attr("playing"))
-        poster = f'<img class="mkd-media__poster" src="{esc(src)}" alt="">' if src else \
+        poster = self.picture(src, _fmt(img), "mkd-media__poster") if src else \
             f'<span class="mkd-media__poster mkd-media__poster--empty">{self.icon("video")}</span>'
         bar = (f'<div class="mkd-media__controls"><span class="mkd-media__btn">{self.icon("pause" if playing else "play")}'
                f'</span><span class="mkd-media__time">{esc(cur)}</span><span class="mkd-media__scrub"><span '

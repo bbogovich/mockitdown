@@ -554,7 +554,7 @@ Paint pattern/colour palette from colors:
 <p class="ref-props">role <code>swatches</code></p>
 
 ```mockitdown pack="win1" device="fit" source="true"
-PatternPalette(colors: ["#000000", "#fcfcfc", "#5454fc", "#fc5454", "#54fc54", "#fcfc54"], selection: 2)
+PatternPalette(colors: ["#000000", "#ffffff", "#5555ff", "#ff5555", "#55ff55", "#ffff55"], selection: 2)
 ```
 
 </div>

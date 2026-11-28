@@ -47,7 +47,8 @@ class ControlRoles:
             data["icon-only"] = "true"
         parts = []
         if icon:
-            parts.append(f'<span class="mkd-button__icon">{self.icon(icon, v=v)}</span>')
+            alt = re.sub(r"<[^>]+>", "", label) if icon_only and label else ""
+            parts.append(f'<span class="mkd-button__icon">{self.icon(icon, v=v, labelled=not icon_only, alt=alt)}</span>')
         if label and not (icon_only and icon):
             parts.append(f'<span class="mkd-button__label">{label}</span>')
         end = v.attr("trailingIcon", "endIcon")
@@ -124,7 +125,7 @@ class ControlRoles:
                 if isinstance(o, dict):
                     lab = _fmt(o.get("label", o.get("title", "")))
                     icon = o.get("icon", o.get("systemImage"))
-                    out.append((lab, (f'<span class="mkd-option__icon">{self.icon(icon, v=v)}</span>' if icon else "")
+                    out.append((lab, (f'<span class="mkd-option__icon">{self.icon(icon, v=v, labelled=bool(lab))}</span>' if icon else "")
                                 + text_html(lab)))
                 else:
                     out.append((_fmt(o), text_html(_fmt(o))))
@@ -197,7 +198,7 @@ class ControlRoles:
             parts.append(f'<label class="mkd-field__label">{label}{req}</label>')
         ctrl = []
         if icon:
-            ctrl.append(f'<span class="mkd-field__icon">{self.icon(icon, v=v)}</span>')
+            ctrl.append(f'<span class="mkd-field__icon">{self.icon(icon, v=v, labelled=True)}</span>')
         prefix = v.attr("prefix")
         if prefix:
             ctrl.append(f'<span class="mkd-field__prefix">{esc(_fmt(prefix))}</span>')
@@ -208,12 +209,12 @@ class ControlRoles:
             ctrl.append(f'<span class="mkd-field__suffix">{esc(_fmt(suffix))}</span>')
         ctrl.append(control_extra)
         if _bool(v.attr("clearButton", "clearable")) and not placeholder:
-            ctrl.append(f'<span class="mkd-field__icon mkd-field__icon--end">{self.icon("xmark.circle")}</span>')
+            ctrl.append(f'<span class="mkd-field__icon mkd-field__icon--end">{self.icon("xmark.circle", labelled=True)}</span>')
         trailing = v.attr("trailingIcon", "endIcon")
         if trailing:
-            ctrl.append(f'<span class="mkd-field__icon mkd-field__icon--end">{self.icon(trailing, v=v)}</span>')
+            ctrl.append(f'<span class="mkd-field__icon mkd-field__icon--end">{self.icon(trailing, v=v, labelled=True)}</span>')
         if end_icon:
-            ctrl.append(f'<span class="mkd-field__icon mkd-field__icon--end">{self.icon(end_icon)}</span>')
+            ctrl.append(f'<span class="mkd-field__icon mkd-field__icon--end">{self.icon(end_icon, labelled=True)}</span>')
         parts.append(f'<div class="mkd-field__control">{"".join(ctrl)}</div>')
         if helper:
             parts.append(f'<div class="mkd-field__helper">{helper}</div>')

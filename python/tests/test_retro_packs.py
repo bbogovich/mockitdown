@@ -209,16 +209,16 @@ class Win1PackTests(RetroPackChecks, unittest.TestCase):
 
     def test_light_tokens(self):  # C3, C4, C5
         expected = {
-            "menu-bg": "#fcfc54", "menu-fg": "#000000",
-            "caption-bg": "#5454fc", "caption-fg": "#ffffff", "caption-title-bg": "#000000",
-            "caption-inactive-bg": "#5454fc", "caption-inactive-fg": "#ffffff",
+            "menu-bg": "#ffff55", "menu-fg": "#000000",
+            "caption-bg": "#5555ff", "caption-fg": "#ffffff", "caption-title-bg": "#000000",
+            "caption-inactive-bg": "#5555ff", "caption-inactive-fg": "#ffffff",
             "caption-dot-dark": "#000000", "caption-dot-light": "#ffffff",
-            "frame-line": "#000000", "bg": "#fcfcfc", "frame": "#fcfcfc",
-            "scroll-bg": "#fc5454", "box-bg": "#fcfcfc",
+            "frame-line": "#000000", "bg": "#ffffff", "frame": "#ffffff",
+            "scroll-bg": "#ff5555", "box-bg": "#ffffff",
             "hilite-bg": "#000000", "hilite-fg": "#ffffff",
-            "workspace": "#5454fc", "menu-popup-bg": "#fcfcfc",
-            "desktop": "#5454fc", "desktop-dither": "#54fcfc",
-            "icon-area": "#54fcfc", "icon-area-dither": "#54fc54",
+            "workspace": "#5555ff", "menu-popup-bg": "#ffffff",
+            "desktop": "#5555ff", "desktop-dither": "#55ffff",
+            "icon-area": "#55ffff", "icon-area-dither": "#55ff55",
         }
         got = {k: self.light.get(k, "").lower() for k in expected}
         self.assertEqual(got, expected)

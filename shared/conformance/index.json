@@ -2657,6 +2657,18 @@
       "area": "image"
     },
     {
+      "name": "period-win1-icons",
+      "area": "period"
+    },
+    {
+      "name": "period-win1-imagery",
+      "area": "period"
+    },
+    {
+      "name": "period-win1-controls",
+      "area": "period"
+    },
+    {
       "name": "lang-let-if",
       "area": "lang"
     },

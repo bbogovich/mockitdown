@@ -130,7 +130,7 @@ export const ComponentRoles: Record<string, RoleFn> = {
     let cover = "";
     if (typeof img === "string" && img) {
       const src = this.assets.resolve(img, v.loc);
-      cover = src ? `<img class="mkd-kanbancard__cover" src="${esc(src)}" alt="">` : "";
+      cover = src ? this.picture(src, img, "mkd-kanbancard__cover") : "";
     }
     const prio = at(v, "priority");
     return this.open(v, "kanbancard", "div", { data: pyBool(prio) ? { priority: name(prio) } : null }) + cover
@@ -184,7 +184,7 @@ export const ComponentRoles: Record<string, RoleFn> = {
     let media = "";
     if (typeof img === "string" && img) {
       const src = this.assets.resolve(img, v.loc);
-      media = src ? `<img class="mkd-message__image" src="${esc(src)}" alt="">` : "";
+      media = src ? this.picture(src, img, "mkd-message__image") : "";
     }
     let av = "";
     if (!mine && (pyBool(at(v, "avatar")) || author)) {
@@ -368,7 +368,7 @@ export const ComponentRoles: Record<string, RoleFn> = {
     const dur = fmt(or(at(v, "duration"), ""));
     const cur = fmt(or(at(v, "time", "currentTime"), ""));
     const playing = bool(at(v, "playing"));
-    const poster = src ? `<img class="mkd-media__poster" src="${esc(src)}" alt="">`
+    const poster = src ? this.picture(src, fmt(img), "mkd-media__poster")
       : `<span class="mkd-media__poster mkd-media__poster--empty">${this.icon("video")}</span>`;
     const frac = prog !== null && prog <= 1 ? prog : or0(prog, 0) / 100;
     const bar = `<div class="mkd-media__controls"><span class="mkd-media__btn">${this.icon(playing ? "pause" : "play")}`

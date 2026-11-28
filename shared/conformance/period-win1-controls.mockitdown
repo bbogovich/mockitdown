@@ -1,0 +1,7 @@
+// win1: a segmented picker, a toggle, a search field and a toast
+VStack(alignment: .leading) {
+  Picker("View", selection: "Week") { Text("Day"); Text("Week"); Text("Month") }.pickerStyle(.segmented)
+  Toggle("Work", isOn: true)
+  SearchField("Search")
+  Toast("Saved")
+}

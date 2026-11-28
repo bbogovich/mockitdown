@@ -11,6 +11,7 @@
  * tokens apply to `data-appearance="dark"` frames, and to `"auto"` frames when the page is dark.
  */
 
+import { imageryTokens } from "./render/period.js";
 import { pageCss } from "./assets.js";
 import { registry as defaultRegistry, type Pack, type PackRegistry } from "./packs/registry.js";
 import { PyDict, pyStr } from "./values.js";
@@ -50,9 +51,12 @@ function decls(tokens: PyDict<unknown>): string {
 export function tokenCss(pack: Pack): string {
   const scope = `.mkd-pack-${pack.id} .mkd-frame`;
   const lightTokens = pack.tokens.get("light") ?? new PyDict();
-  const light = decls(lightTokens);
+  const lightAll = lightTokens.copy();
+  for (const [k, v] of imageryTokens(pack.id, pack.period, "light")) lightAll.set(k, v);
+  const light = decls(lightAll);
   const darkTokens = lightTokens.copy();
   for (const [k, v] of (pack.tokens.get("dark") ?? new PyDict()).items()) darkTokens.set(k, v);
+  for (const [k, v] of imageryTokens(pack.id, pack.period, "dark")) darkTokens.set(k, v);
   const dark = decls(darkTokens);
   return (
     `${scope}{color-scheme:light;${light}}\n`

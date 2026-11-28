@@ -29,6 +29,7 @@ from ..model import View
 from ..options import DEVICES, RenderOptions, parse_bool
 from . import chrome as chrome_mod
 from . import menubar as menubar_mod
+from . import period as period_mod
 from .html import Renderer, _bool, _name, esc
 
 __all__ = ["render_screen", "Renderer"]
@@ -164,8 +165,9 @@ def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags
         caption = f'<div class="mkd-caption">{esc(" · ".join(x for x in (sid, title) if x))}</div>'
     table = elements_table(screen) if opts.elements else ""
     aria = f' aria-label="{esc(title or sid or pack.name + " mockup")}"'
+    period_attrs, filters = period_mod.figure_parts(pack.id, pack.period, modes)
     return (f'<div class="mkd-figure mkd-pack-{esc(pack.id)}" role="figure"{aria} data-pack="{esc(pack.id)}" '
-            f'data-device="{esc(device)}" data-appearance="{esc(appearance)}">'
+            f'data-device="{esc(device)}" data-appearance="{esc(appearance)}"{period_attrs}>{filters}'
             f'<div class="mkd-stage" data-count="{len(cells)}">{"".join(cells)}</div>{caption}{table}</div>')
 
 

@@ -13,7 +13,7 @@ import { chartHasData, chartSpec, renderChart } from "../charts.js";
 import { fontStyle, u } from "../style.js";
 import {
   at, bool, esc, fmt, fx, has, initials, int, isNumOrBool, iter, LEADING_WS, name, num, or, or0, ordSum, pyRound,
-  textHtml,
+  stripTags, textHtml,
 } from "../util.js";
 import type { RoleFn } from "../html.js";
 
@@ -37,9 +37,11 @@ export const ContentRoles: Record<string, RoleFn> = {
   label(v) {
     const style = name(at(v, "labelStyle"));
     const iconName = at(v, "systemImage", "icon", "image");
-    const icon = this.slot(v, "icon") || (pyBool(iconName) ? this.icon(iconName, "mkd-icon", v) : "");
     let title = this.slot(v, "title") || this.content(at(v, "title"));
     if (v.children.length && !title) title = this.views(v.children);
+    const shown = Boolean(title) && style !== "iconOnly";
+    const alt = title && !shown ? stripTags(title) : "";
+    const icon = this.slot(v, "icon") || (pyBool(iconName) ? this.icon(iconName, "mkd-icon", v, shown, alt) : "");
     const parts: string[] = [];
     if (icon && style !== "titleOnly") parts.push(`<span class="mkd-label__icon">${icon}</span>`);
     if (title && style !== "iconOnly") parts.push(`<span class="mkd-label__title">${title}</span>`);
@@ -53,6 +55,10 @@ export const ContentRoles: Record<string, RoleFn> = {
     const alt = fmt(at(v, "alt", "label", "accessibilityLabel")) || "";
     if (typeof ref === "string" && ref) {
       const src = this.assets.resolve(ref, v.loc);
+      if (src && this.imagery === "placeholder") {
+        return this.open(v, "image", "span", { cls: "mkd-picture", data: { imagery: "placeholder" } })
+          + `<span class="mkd-picture__label">${esc(alt || fmt(ref))}</span></span>`;
+      }
       if (src) return this.open(v, "image", "img", { attrs: { src, alt } });
     }
     const label = esc(alt || (pyBool(ref) ? fmt(ref) : ""));
@@ -68,7 +74,8 @@ export const ContentRoles: Record<string, RoleFn> = {
   avatar(v) {
     const nm = fmt(or(at(v, "name", "initials", "title", "label"), ""));
     const image = at(v, "image", "src", "url");
-    const src = typeof image === "string" && image ? this.assets.resolve(image, v.loc) : null;
+    let src = typeof image === "string" && image ? this.assets.resolve(image, v.loc) : null;
+    if (src && this.imagery === "placeholder") src = null; // the picture's place is taken by the initials (R-PACK-031.C3)
     const hue = nm ? (ordSum(nm) % 8) + 1 : 1;
     let inner: string;
     if (src) inner = `<img src="${esc(src)}" alt="${esc(nm)}">`;

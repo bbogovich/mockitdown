@@ -61,10 +61,10 @@ export const NavigationRoles: Record<string, RoleFn> = {
       const ph = !(typeof text === "string" && text);
       search = '<div class="mkd-navbar__search"><span class="mkd-field mkd-textfield" data-el="SearchField" '
         + `data-kind="search" data-filled="${ph ? "false" : "true"}"><span class="mkd-field__control">`
-        + `<span class="mkd-field__icon">${this.icon("magnifyingglass")}</span>`
+        + `<span class="mkd-field__icon">${this.icon("magnifyingglass", "mkd-icon", null, true)}</span>`
         + `<span class="mkd-field__input"${ph ? PH : ""}>`
         + `${esc(fmt(!ph ? text : prompt))}</span>`
-        + `<span class="mkd-field__icon mkd-field__icon--end" data-mic="true">${this.icon("mic")}</span>`
+        + `<span class="mkd-field__icon mkd-field__icon--end" data-mic="true">${this.icon("mic", "mkd-icon", null, true)}</span>`
         + "</span></span></div>";
     }
     const hidden = bool(at(v, "hideNavigationBar"));
@@ -175,7 +175,7 @@ export const NavigationRoles: Record<string, RoleFn> = {
     else if (sel !== null) tabs.forEach((t, i) => { if (fmt(t.label) === fmt(sel)) index = i; });
     tabs.forEach((t, i) => { if (t.selected) index = i; });
     const bar = tabs.map((t, i) => {
-      const icon = pyBool(t.icon) ? `<span class="mkd-tabs__icon">${this.icon(t.icon, "mkd-icon", v)}</span>` : "";
+      const icon = pyBool(t.icon) ? `<span class="mkd-tabs__icon">${this.icon(t.icon, "mkd-icon", v, t.label !== null && t.label !== undefined)}</span>` : "";
       const lab = t.label !== null ? `<span class="mkd-tabs__label">${this.content(t.label)}</span>` : "";
       const badge = this.badgeHtml(t.badge, "mkd-badge mkd-tabs__badge");
       const dis = t.disabled ? ' data-state="disabled"' : "";
@@ -196,7 +196,7 @@ export const NavigationRoles: Record<string, RoleFn> = {
     const placement = name(at(v, "placement")) || name(dflt ? dflt[1] : null) || "top";
     const iconName = at(v, "systemImage", "icon", "image");
     const label = at(v, "label", "title", "text");
-    const icon = pyBool(iconName) ? `<span class="mkd-tabs__icon">${this.icon(iconName, "mkd-icon", v)}</span>` : "";
+    const icon = pyBool(iconName) ? `<span class="mkd-tabs__icon">${this.icon(iconName, "mkd-icon", v, label !== null && label !== undefined)}</span>` : "";
     const lab = label !== null ? `<span class="mkd-tabs__label">${this.content(label)}</span>` : "";
     const badge = this.badgeHtml(at(v, "badge"), "mkd-badge mkd-tabs__badge");
     return this.open(v, "tabs", "div", { data: { placement, standalone: "true" } })
@@ -214,7 +214,7 @@ export const NavigationRoles: Record<string, RoleFn> = {
     const logo = at(v, "logo");
     if (typeof logo === "string" && logo) {
       const src = logo.includes(".") || logo.includes("/") ? this.assets.resolve(logo, v.loc) : null;
-      leading += src ? `<img class="mkd-appbar__logo" src="${esc(src)}" alt="">`
+      leading += src ? this.picture(src, logo, "mkd-appbar__logo")
         : `<span class="mkd-appbar__logo mkd-appbar__logo--icon">${this.icon(logo, "mkd-icon", v)}</span>`;
     }
     const title = this.textOrSlot(v, "title", "primaryTitle", "brand");
@@ -227,7 +227,7 @@ export const NavigationRoles: Record<string, RoleFn> = {
       const prompt = search === true ? "Search" : fmt(search);
       center = '<span class="mkd-field mkd-textfield mkd-appbar__search" data-el="Search" data-kind="search" '
         + 'data-filled="false"><span class="mkd-field__control"><span class="mkd-field__icon">'
-        + `${this.icon("magnifyingglass")}</span><span class="mkd-field__input" data-placeholder="true">`
+        + `${this.icon("magnifyingglass", "mkd-icon", null, true)}</span><span class="mkd-field__input" data-placeholder="true">`
         + `${esc(prompt)}</span></span></span>`;
     }
     let actions = this.views(v.children) + this.slot(v, "actions", "trailing", "end");

@@ -30,6 +30,7 @@ from __future__ import annotations
 import re
 
 from .. import icons
+from . import period as period_mod
 from ..assets import AssetResolver
 from ..diagnostics import Diagnostics
 from ..model import EnumValue, Thunk, View, ViewList
@@ -67,6 +68,8 @@ class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
         self.anchor_seq = 0
         #: Edit mode (R-EDIT-004): write ``data-mkd-node`` and ``data-mkd-derived`` on role roots.
         self.edit = False
+        #: How pictures are drawn (R-PACK-031.C3): "placeholder" replaces them here, a dither is a filter.
+        self.imagery = period_mod.imagery(pack.period)
 
     # --- infrastructure ---------------------------------------------------------------------------
 
@@ -134,15 +137,56 @@ class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
         return ((f' data-mkd-node="{esc(v.node)}"' if v.node else "")
                 + (f' data-mkd-derived="{esc(v.derived)}"' if v.derived else ""))
 
-    def icon(self, name: object, cls: str = "mkd-icon", v: View | None = None) -> str:
-        n = _name(name)
-        if not n:
+    def icon(self, name: object, cls: str = "mkd-icon", v: View | None = None, labelled: bool | None = None,
+             alt: str = "") -> str:
+        """An icon: one of the pack's own glyphs, else the shared glyph its name resolves to.
+
+        In a pack with period rules (R-PACK-031.C2) a core icon is drawn through ``period.icons``, else as
+        ``iconFallback``: an own glyph, or ``"text"`` — the icon's text (``alt``, the ``accessibilityLabel`` of ``v``,
+        the shared text table's, or its name in words), or nothing when it stands beside a visible label
+        (``labelled``; by default, when ``v`` has a title, label or text).
+        """
+        n0 = _name(name)
+        if not n0:
             return ""
-        n = self.pack.icons.get(n, n)
-        markup, found = icons.svg(n, cls)
-        if not found:
+        pack = self.pack
+        if n0 in pack.glyphs:
+            return period_mod.glyph_svg(pack.id, n0, pack.glyphs[n0], cls)
+        n = pack.icons.get(n0, n0)
+        if pack.period is None:
+            if n in pack.glyphs:
+                return period_mod.glyph_svg(pack.id, n, pack.glyphs[n], cls)
+            markup, found = icons.svg(n, cls)
+            if not found:
+                self.diags.warning(f"unknown icon {n!r}", v.loc if v else None, "icon")
+            return markup
+        glyph = icons.resolve(n)
+        mapped = pack.period.get("icons") or {}
+        own = mapped.get(n0) or mapped.get(n) or (mapped.get(glyph) if glyph else None)
+        if isinstance(own, str) and own in pack.glyphs:
+            return period_mod.glyph_svg(pack.id, own, pack.glyphs[own], cls)
+        if n in pack.glyphs:
+            return period_mod.glyph_svg(pack.id, n, pack.glyphs[n], cls)
+        if glyph is None:
             self.diags.warning(f"unknown icon {n!r}", v.loc if v else None, "icon")
-        return markup
+        fallback = pack.period.get("iconFallback", "text")
+        if fallback != "text" and isinstance(fallback, str) and fallback in pack.glyphs:
+            return period_mod.glyph_svg(pack.id, fallback, pack.glyphs[fallback], cls)
+        if labelled is None:
+            labelled = v is not None and self.labelled(v)
+        if labelled:
+            return ""
+        spoken = alt or (_fmt(v.attr("accessibilityLabel")) if v is not None and v.attr("accessibilityLabel") else "")
+        text = spoken or period_mod.icon_text(glyph, n)
+        return f'<span class="{cls} mkd-icon--text" data-icon="text">{esc(text)}</span>'
+
+    @staticmethod
+    def labelled(v: View) -> bool:
+        """Whether ``v`` shows a text label beside its icon (a title, label or text, as a value or a slot)."""
+        if any(n in v.slots for n in ("title", "label")):
+            return True
+        val = v.attr("title", "label", "text")
+        return isinstance(val, ViewList) or (val not in (None, "", False) and not isinstance(val, Thunk))
 
     def content(self, value: object) -> str:
         """Markup for a text-or-views attribute value."""
@@ -170,6 +214,16 @@ class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
                 return self.content(val)
         return ""
 
+    def picture(self, src: str, label: str, cls: str = "", alt: str = "", style: str = "") -> str:
+        """An ``<img>`` of a resolved picture, or with ``imagery: placeholder`` an outlined frame holding its
+        label (R-PACK-031.C3)."""
+        st = f' style="{esc(style)}"' if style else ""
+        if self.imagery == "placeholder":
+            return (f'<span class="{esc(" ".join(["mkd-picture", *([cls] if cls else [])]))}" data-imagery="placeholder"'
+                    f'{st}><span class="mkd-picture__label">{esc(label)}</span></span>')
+        c = f' class="{esc(cls)}"' if cls else ""
+        return f'<img{c} src="{esc(src)}" alt="{esc(alt)}"{st}>'
+
     def badge_html(self, value: object, cls: str = "mkd-badge") -> str:
         if value in (None, False, "") or isinstance(value, (ViewList, Thunk)):
             return ""
@@ -189,7 +243,7 @@ class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
         if isinstance(img, str) and img:
             src = self.assets.resolve(img, v.loc)
             if src:
-                return f'<img class="mkd-thumb" src="{esc(src)}" alt="">'
+                return self.picture(src, img, "mkd-thumb")
             return f'<span class="mkd-thumb mkd-thumb--missing">{self.icon("photo")}</span>'
         av = v.attr("avatar")
         if av:
@@ -200,6 +254,8 @@ class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
         src = self.assets.resolve(image, v.loc) if isinstance(image, str) and image else None
         hue = sum(ord(c) for c in name) % 8 + 1 if name else 1
         size_attr = f' data-size="{esc(size)}"' if size else ""
+        if src and self.imagery == "placeholder":
+            src = None  # the picture's place is taken by the initials (R-PACK-031.C3)
         inner = f'<img src="{esc(src)}" alt="">' if src else (esc(initials(name)) or self.icon("person"))
         return f'<span class="mkd-avatar{extra}" data-hue="{hue}"{size_attr}>{inner}</span>'
 

@@ -2,6 +2,7 @@
 // the page's `window.packGallery` hooks to select a pack and to render every mockup of it at once.
 // Shared by the gallery-*.spec.mjs files: the pack index, the references and patterns, and the page helpers.
 import { readFileSync } from "node:fs";
+import { patternsFor as patternsIn } from "../../pages/patterns.js";
 
 export const INDEX = JSON.parse(readFileSync(new URL("../../../shared/reference/index.json", import.meta.url), "utf8"));
 export const PACKS = INDEX.groups.flatMap((g) => g.packs);
@@ -9,8 +10,8 @@ export const REFERENCES = Object.fromEntries(PACKS.map((id) => [id,
   JSON.parse(readFileSync(new URL(`../../../shared/reference/${id}.json`, import.meta.url), "utf8"))]));
 export const PATTERNS = JSON.parse(readFileSync(new URL("../../../shared/patterns/index.json", import.meta.url), "utf8")).patterns;
 /** The patterns the gallery shows for `pack`: those naming it in `packs` (C14), then the core ones, each group
- * in index order (C33). */
-export const patternsFor = (pack) => [...PATTERNS.filter((p) => p.packs?.includes(pack)), ...PATTERNS.filter((p) => !p.packs)];
+ * in index order (C33), without those omitting it, each with the file shown for it (C34; pages/patterns.js). */
+export const patternsFor = (pack) => patternsIn(PATTERNS, pack);
 
 export async function open(page, hash = "") {
   const errors = [];

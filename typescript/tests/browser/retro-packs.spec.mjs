@@ -4,12 +4,13 @@
 import { expect, test } from "@playwright/test";
 import { open, renderPack } from "./gallery-helpers.mjs";
 
-const BLUE = "rgb(84, 84, 252)";
-const CYAN = "rgb(84, 252, 252)";
-const GREEN = "rgb(84, 252, 84)";
-const YELLOW = "rgb(252, 252, 84)";
-const RED = "rgb(252, 84, 84)";
-const WHITE = "rgb(252, 252, 252)";
+// win1's EGA colours (R-PACK-020.C3, C4; R-PACK-031.C1)
+const BLUE = "rgb(85, 85, 255)";
+const CYAN = "rgb(85, 255, 255)";
+const GREEN = "rgb(85, 255, 85)";
+const YELLOW = "rgb(255, 255, 85)";
+const RED = "rgb(255, 85, 85)";
+const WHITE = "rgb(255, 255, 255)";
 
 /** Computed styles of the parts of the win1 example and samples, read in the page. */
 function readWin1() {

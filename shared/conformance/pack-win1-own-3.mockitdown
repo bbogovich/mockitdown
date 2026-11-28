@@ -17,6 +17,6 @@ VStack(alignment: .leading, spacing: 12) {
   PageView() { Text("Content"); Button("Action") }
   PaletteTool("Label")
   PathLine("Content")
-  PatternPalette(colors: ["#000000", "#fcfcfc", "#5454fc", "#fc5454", "#54fc54", "#fcfc54"], selection: 2)
+  PatternPalette(colors: ["#000000", "#ffffff", "#5555ff", "#ff5555", "#55ff55", "#ffff55"], selection: 2)
 }
 .padding()

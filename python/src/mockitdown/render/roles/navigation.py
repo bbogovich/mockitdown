@@ -87,10 +87,10 @@ class NavigationRoles:
             ph = not (isinstance(text, str) and text)
             search = (f'<div class="mkd-navbar__search"><span class="mkd-field mkd-textfield" data-el="SearchField" '
                       f'data-kind="search" data-filled="{"false" if ph else "true"}"><span class="mkd-field__control">'
-                      f'<span class="mkd-field__icon">{self.icon("magnifyingglass")}</span>'
+                      f'<span class="mkd-field__icon">{self.icon("magnifyingglass", labelled=True)}</span>'
                       f'<span class="mkd-field__input"{PH if ph else ""}>'
                       f"{esc(_fmt(text if not ph else prompt))}</span>"
-                      f'<span class="mkd-field__icon mkd-field__icon--end" data-mic="true">{self.icon("mic")}</span>'
+                      f'<span class="mkd-field__icon mkd-field__icon--end" data-mic="true">{self.icon("mic", labelled=True)}</span>'
                       f"</span></span></div>")
         hidden = _bool(v.attr("hideNavigationBar"))
         bar = ""
@@ -204,7 +204,8 @@ class NavigationRoles:
                 index = i
         bar = []
         for i, t in enumerate(tabs):
-            icon = f'<span class="mkd-tabs__icon">{self.icon(t["icon"], v=v)}</span>' if t["icon"] else ""
+            icon = (f'<span class="mkd-tabs__icon">{self.icon(t["icon"], v=v, labelled=t["label"] is not None)}</span>'
+                    if t["icon"] else "")
             lab = f'<span class="mkd-tabs__label">{self.content(t["label"])}</span>' if t["label"] is not None else ""
             badge = self.badge_html(t["badge"], "mkd-badge mkd-tabs__badge")
             dis = ' data-state="disabled"' if t["disabled"] else ""
@@ -227,7 +228,8 @@ class NavigationRoles:
                                                            else None) or "top"
         icon_name = v.attr("systemImage", "icon", "image")
         label = v.attr("label", "title", "text")
-        icon = f'<span class="mkd-tabs__icon">{self.icon(icon_name, v=v)}</span>' if icon_name else ""
+        icon = (f'<span class="mkd-tabs__icon">{self.icon(icon_name, v=v, labelled=label is not None)}</span>'
+                if icon_name else "")
         lab = f'<span class="mkd-tabs__label">{self.content(label)}</span>' if label is not None else ""
         badge = self.badge_html(v.attr("badge"), "mkd-badge mkd-tabs__badge")
         return (self.open(v, "tabs", data={"placement": placement, "standalone": "true"})
@@ -248,7 +250,7 @@ class NavigationRoles:
         logo = v.attr("logo")
         if isinstance(logo, str) and logo:
             src = self.assets.resolve(logo, v.loc) if "." in logo or "/" in logo else None
-            leading += (f'<img class="mkd-appbar__logo" src="{esc(src)}" alt="">' if src else
+            leading += (self.picture(src, logo, "mkd-appbar__logo") if src else
                         f'<span class="mkd-appbar__logo mkd-appbar__logo--icon">{self.icon(logo, v=v)}</span>')
         title = self.text_or_slot(v, "title", "primaryTitle", "brand")
         subtitle = self.text_or_slot(v, "subtitle", "secondaryTitle")
@@ -261,7 +263,7 @@ class NavigationRoles:
             prompt = "Search" if search is True else _fmt(search)
             center = (f'<span class="mkd-field mkd-textfield mkd-appbar__search" data-el="Search" data-kind="search" '
                       f'data-filled="false"><span class="mkd-field__control"><span class="mkd-field__icon">'
-                      f'{self.icon("magnifyingglass")}</span><span class="mkd-field__input" data-placeholder="true">'
+                      f'{self.icon("magnifyingglass", labelled=True)}</span><span class="mkd-field__input" data-placeholder="true">'
                       f"{esc(prompt)}</span></span></span>")
         actions = self.views(v.children) + self.slot(v, "actions", "trailing", "end")
         notif = v.attr("notifications", "notificationsCount")

@@ -21,6 +21,8 @@ _DATA = json.loads((Path(__file__).resolve().parent / "icons.json").read_text(en
 ICONS: dict[str, str] = dict(_DATA["glyphs"])
 #: Framework icon name → glyph name.
 ALIASES: dict[str, str] = dict(_DATA["aliases"])
+#: Glyph name → the text standing for it where a period pack draws icons as text (R-PACK-031.C2).
+TEXT: dict[str, str] = dict(_DATA.get("text", {}))
 
 _DROP = {"16", "20", "24", "28", "32", "48", "regular", "filled", "outline", "outlined", "rounded", "sharp",
          "ic", "fluent", "symbol", "symbols", "light", "color"}

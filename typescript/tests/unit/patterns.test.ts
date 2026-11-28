@@ -5,7 +5,7 @@
 // Mac app, the Mac app with the menu bar and an open menu. TC-7 (C19): six complex layouts join the six
 // simple patterns, each built from the elements its layout names; TC-2 renders all twelve in every pack.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { REPO, setup } from "./helpers.js";
@@ -16,8 +16,9 @@ const PATTERNS = join(REPO, "shared", "patterns");
 interface PatternEntry {
   id: string; title: string; file: string;
   packs?: string[]; device?: string; chrome?: string; menubar?: string; app?: string; windowed?: boolean;
+  variants?: Record<string, string>; omit?: string[];
 }
-const KEYS = new Set(["id", "title", "file", "packs", "device", "chrome", "menubar", "app", "windowed"]);
+const KEYS = new Set(["id", "title", "file", "packs", "device", "chrome", "menubar", "app", "windowed", "variants", "omit"]);
 
 const index = JSON.parse(readFileSync(join(PATTERNS, "index.json"), "utf8")) as { patterns: PatternEntry[] };
 const patterns = index.patterns.map((p) => ({ ...p, source: readFileSync(join(PATTERNS, p.file), "utf8") }));
@@ -83,6 +84,25 @@ test("TC-5: each pack-specific pattern renders in its packs with its options wit
         if (!result.html.includes("mkd-figure")) failures.push(`${p.id} in ${pack}: no figure`);
       }
     }
+  }
+  assert.deepEqual(failures, []);
+});
+
+test("R-PACK-031 TC-2: variants name shipped packs and existing files that render there; omit names shipped packs (C6)", () => {
+  const packs = core.registry.ids();
+  const failures: string[] = [];
+  for (const p of index.patterns) {
+    for (const [pack, file] of Object.entries(p.variants ?? {})) {
+      assert.ok(packs.includes(pack), `${p.id}: variant pack ${pack} is shipped`);
+      assert.match(file, /^[\w.-]+\.mockitdown$/, `${p.id}: variant file name`);
+      if (!existsSync(join(PATTERNS, file))) {
+        failures.push(`${p.id}: variant file ${file} for ${pack} is missing`);
+        continue;
+      }
+      const result = core.render(readFileSync(join(PATTERNS, file), "utf8"), options(p, pack));
+      for (const d of result.diagnostics) failures.push(`${p.id} variant in ${pack}: ${d}`);
+    }
+    for (const pack of p.omit ?? []) assert.ok(packs.includes(pack), `${p.id}: omitted pack ${pack} is shipped`);
   }
   assert.deepEqual(failures, []);
 });

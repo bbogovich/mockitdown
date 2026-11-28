@@ -28,7 +28,7 @@ class ContainerRoles:
         if isinstance(media, str) and media:
             src = self.assets.resolve(media, v.loc)
             h = u(_num(v.attr("mediaHeight"), 140)) or ""
-            parts.append(f'<img class="mkd-card__media" src="{esc(src)}" alt="" style="height:{h}">' if src else
+            parts.append(self.picture(src, media, "mkd-card__media", style=f"height:{h}") if src else
                          f'<div class="mkd-card__media mkd-card__media--missing" style="height:{h}">'
                          f'{self.icon("photo")}</div>')
         title = self.text_or_slot(v, "title", "label")

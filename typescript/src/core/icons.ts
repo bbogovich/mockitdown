@@ -10,9 +10,9 @@ import { PyDict, pyStr } from "./values.js";
 const DROP = new Set(["16", "20", "24", "28", "32", "48", "regular", "filled", "outline", "outlined", "rounded", "sharp",
   "ic", "fluent", "symbol", "symbols", "light", "color"]);
 
-let cached: { table: PyDict<unknown>; glyphs: Map<string, string>; aliases: Map<string, string> } | null = null;
+let cached: { table: PyDict<unknown>; glyphs: Map<string, string>; aliases: Map<string, string>; text: Map<string, string> } | null = null;
 
-function tables(): { glyphs: Map<string, string>; aliases: Map<string, string> } {
+function tables(): { glyphs: Map<string, string>; aliases: Map<string, string>; text: Map<string, string> } {
   const table = iconTable();
   if (cached && cached.table === table) return cached;
   const toMap = (d: unknown): Map<string, string> => {
@@ -20,7 +20,7 @@ function tables(): { glyphs: Map<string, string>; aliases: Map<string, string> }
     if (d instanceof PyDict) for (const [k, v] of d.items()) m.set(pyStr(k), pyStr(v));
     return m;
   };
-  cached = { table, glyphs: toMap(table.get("glyphs")), aliases: toMap(table.get("aliases")) };
+  cached = { table, glyphs: toMap(table.get("glyphs")), aliases: toMap(table.get("aliases")), text: toMap(table.get("text")) };
   return cached;
 }
 
@@ -39,6 +39,11 @@ export function normalize(name: string): string {
 
 function removeSuffix(s: string, suffix: string): string {
   return s.endsWith(suffix) && suffix ? s.slice(0, s.length - suffix.length) : s;
+}
+
+/** The text standing for a glyph where a period pack draws icons as text (R-PACK-031.C2), or undefined. */
+export function iconText(glyph: string): string | undefined {
+  return tables().text.get(glyph);
 }
 
 /** The names of the built-in glyphs, sorted: what a design tool suggests for an `icon` value (R-TOOL-007.C3). */

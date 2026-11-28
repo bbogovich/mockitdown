@@ -28,8 +28,8 @@ COMPLEX = {
     "product-page": (r"Image\b", r"Rating\(", r"Picker\(|SegmentedControl\(", r"Stepper\(", r"Button\(", r"Comment\("),
     "calendar": (r"Schedule\(", r"events:", r"DatePicker\(|Calendar\("),
 }
-#: The keys an index entry may carry (C8, C14).
-KEYS = {"id", "title", "file", "packs", "device", "chrome", "menubar", "app", "windowed"}
+#: The keys an index entry may carry (C8, C14; `variants` and `omit`, R-PACK-031.C6).
+KEYS = {"id", "title", "file", "packs", "device", "chrome", "menubar", "app", "windowed", "variants", "omit"}
 
 
 def options(entry: dict, pack: str) -> RenderOptions:
@@ -108,6 +108,25 @@ class PatternTests(unittest.TestCase):
                     failures += [f"{p['id']} in {pack} ({appearance}): {d}" for d in result.diagnostics]
                     if "mkd-figure" not in result.html:
                         failures.append(f"{p['id']} in {pack}: no figure")
+        self.assertEqual(failures, [])
+
+    def test_variants_and_omit_name_shipped_packs_and_existing_files(self):
+        """R-PACK-031 TC-2 (C6): `variants` maps shipped pack ids to pattern files that exist and render in that
+        pack without a diagnostic; `omit` lists shipped pack ids."""
+        packs = PackRegistry().ids()
+        failures = []
+        for p in self.entries:
+            for pack, file in p.get("variants", {}).items():
+                self.assertIn(pack, packs, p["id"])
+                self.assertRegex(file, r"^[\w.-]+\.mockitdown$", p["id"])
+                path = PATTERNS / file
+                if not path.is_file():
+                    failures.append(f"{p['id']}: variant file {file} for {pack} is missing")
+                    continue
+                result = render(path.read_text(encoding="utf-8"), options(p, pack))
+                failures += [f"{p['id']} variant in {pack}: {d}" for d in result.diagnostics]
+            for pack in p.get("omit", []):
+                self.assertIn(pack, packs, p["id"])
         self.assertEqual(failures, [])
 
     def test_tc5_swiftui_has_phone_tablet_and_mac_apps(self):

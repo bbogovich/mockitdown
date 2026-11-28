@@ -1,0 +1,9 @@
+// win1: mapped icons draw its own glyphs, others fall back to text
+VStack(alignment: .leading) {
+  Label("Find", systemImage: "magnifyingglass")
+  HStack { Image(systemName: "calendar"); Image(systemName: "clock"); Image(systemName: "gear"); Image(systemName: "chevron.right") }
+  Button("Edit", systemImage: "pencil").labelStyle(.iconOnly)
+  Button("Share", systemImage: "square.and.arrow.up") {}
+  DialogIcon("exclamation")
+  TabView { Tab("Home", systemImage: "house") { Text("Welcome") } }
+}

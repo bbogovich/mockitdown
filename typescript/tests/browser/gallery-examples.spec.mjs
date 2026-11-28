@@ -317,3 +317,35 @@ for (const pack of ["base", "swiftui"]) {
     expect(errors).toEqual([]);
   });
 }
+
+// R-WEB-004 TC-12 (C34), R-PACK-031 TC-2 (C6): an index entry's `variants` and `omit`. The page is served an
+// index whose calendar entry names a variant file for win1 (an existing pattern file, chat's) and whose
+// chat entry omits nls: win1 shows the variant's text under the calendar's id, win95 the shared calendar,
+// nls no chat example and win1 the chat example; source(id) follows the same choice.
+test("TC-12: an entry's variant file is shown for its pack and its omit hides it there (C34)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const index = { patterns: PATTERNS.map((p) => p.id === "calendar" ? { ...p, variants: { win1: "chat.mockitdown" } }
+    : p.id === "chat" ? { ...p, omit: ["nls"] } : p) };
+  await page.route("**/shared/patterns/index.json", (route) => route.fulfill({ json: index }));
+  const read = (f) => readFileSync(new URL(`../../../shared/patterns/${f}`, import.meta.url), "utf8");
+  const errors = await open(page, "#pack=win1&tab=examples");
+  const shown = async (pack) => {
+    await page.evaluate((id) => window.packGallery.select(id), pack);
+    return page.evaluate(() => [...document.querySelectorAll("#tab-examples .pattern")].map((s) => s.dataset.pattern));
+  };
+  const scriptOf = (snippet) => /<script type="text\/mockitdown">\n([\s\S]*)\n<\/script>/.exec(snippet)[1];
+
+  expect(await shown("win1")).toEqual(expect.arrayContaining(["calendar", "chat"]));
+  expect(scriptOf(await page.evaluate(() => window.packGallery.source("calendar")))).toBe(read("chat.mockitdown").replace(/\n$/, ""));
+  const code = await page.locator("#example-calendar .source pre code").textContent();
+  expect(scriptOf(code)).toBe(read("chat.mockitdown").replace(/\n$/, ""));
+
+  await shown("win95");
+  expect(scriptOf(await page.evaluate(() => window.packGallery.source("calendar")))).toBe(read("calendar.mockitdown").replace(/\n$/, ""));
+
+  const nls = await shown("nls");
+  expect(nls).not.toContain("chat");
+  expect(nls).toContain("calendar");
+  expect(await page.evaluate(() => window.packGallery.source("chat"))).toBeNull();
+  expect(errors).toEqual([]);
+});

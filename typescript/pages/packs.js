@@ -25,7 +25,8 @@
 //                   when the pack does not show that example (C26)
 //
 // A pattern entry of shared/patterns/index.json without `packs` is a core pattern, shown for every pack;
-// one with `packs` is shown only for those packs. Any entry's `device`, `chrome`, `menubar`, `app` and
+// one with `packs` is shown only for those packs; one whose `omit` names a pack is not shown for it, and
+// one whose `variants` names a pack is shown from that variant file there (patterns.js, C34). Any entry's `device`, `chrome`, `menubar`, `app` and
 // `windowed` become the mockup's attributes of the same name (R-WEB-004.C14); without them a pattern
 // takes the pack's default device and chrome (C9). The complex layouts name `device: "desktop"`, so
 // the phone packs show them in their desktop form.
@@ -35,6 +36,7 @@
 // built with the card and only its `hidden` changes, so the mockup is never touched.
 
 import "../dist/mockitdown.js";
+import { patternsFor } from "./patterns.js";
 import { patternAttributes, snippet } from "./snippet.js";
 
 const REFERENCE = "../shared/reference/";
@@ -71,12 +73,19 @@ function fetchJson(url) {
   return jsonCache.get(url);
 }
 
+async function loadText(file) {
+  const r = await fetch(PATTERNS + file);
+  if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
+  return r.text();
+}
+
+/** The index entries, each with `sources`: file name → text, for its file and its variants' (C34). */
 async function loadPatterns() {
   const index = await fetchJson(PATTERNS + "index.json");
   return Promise.all(index.patterns.map(async (p) => {
-    const r = await fetch(PATTERNS + p.file);
-    if (!r.ok) throw new Error(`${p.file}: HTTP ${r.status}`);
-    return { ...p, source: await r.text() };
+    const files = [p.file, ...Object.values(p.variants ?? {})];
+    const texts = await Promise.all(files.map(loadText));
+    return { ...p, sources: Object.fromEntries(files.map((f, i) => [f, texts[i]])) };
   }));
 }
 
@@ -256,15 +265,13 @@ function elementCard(e, pack) {
   );
 }
 
-/** A core pattern (no `packs`) is shown for every pack; a pack-specific one only for its packs. */
-function patternShown(p, pack) {
-  return !Array.isArray(p.packs) || p.packs.includes(pack);
-}
-
-/** The patterns shown for `pack`: those naming it first, then the core ones, each group in index order (C33). */
+/**
+ * The patterns shown for `pack` (patterns.js): those naming it first, then the shared ones, each group in
+ * index order (C33), without those whose `omit` names it, each with the `source` of the file shown for
+ * it, a variant where the entry's `variants` names the pack (C34).
+ */
 function patternsShown(pack) {
-  const shown = gallery.patterns.filter((p) => patternShown(p, pack));
-  return [...shown.filter((p) => Array.isArray(p.packs)), ...shown.filter((p) => !Array.isArray(p.packs))];
+  return patternsFor(gallery.patterns, pack).map((p) => ({ ...p, source: p.sources[p.file] }));
 }
 
 function patternCard(p, pack) {
@@ -324,8 +331,8 @@ async function copySource(button) {
 async function source(id) {
   await gallery.current?.promise;
   const pack = gallery.current?.id ?? gallery.pack;
-  const p = gallery.patterns.find((q) => q.id === id);
-  return p && pack && patternShown(p, pack) ? snippet(p, p.source, pack) : null;
+  const p = pack ? patternsShown(pack).find((q) => q.id === id) : null;
+  return p ? snippet(p, p.source, pack) : null;
 }
 
 /** A placeholder holding what the mockup will need. */

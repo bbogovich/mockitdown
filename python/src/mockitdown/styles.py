@@ -23,6 +23,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .packs import Pack, PackRegistry
+from .render.period import imagery_tokens
 
 _PX = re.compile(r"(?<![\w.#-])(-?\d*\.?\d+)px\b")
 _PAGE_CSS = Path(__file__).resolve().parent / "page.css"
@@ -50,8 +51,9 @@ def _decls(tokens: dict[str, str]) -> str:
 
 def token_css(pack: Pack) -> str:
     scope = f".mkd-pack-{pack.id} .mkd-frame"
-    light = _decls(pack.tokens.get("light", {}))
-    dark_tokens = {**pack.tokens.get("light", {}), **pack.tokens.get("dark", {})}
+    light = _decls({**pack.tokens.get("light", {}), **imagery_tokens(pack.id, pack.period, "light")})
+    dark_tokens = {**pack.tokens.get("light", {}), **pack.tokens.get("dark", {}),
+                   **imagery_tokens(pack.id, pack.period, "dark")}
     dark = _decls(dark_tokens)
     return (
         f"{scope}{{color-scheme:light;{light}}}\n"

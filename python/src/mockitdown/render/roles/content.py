@@ -7,6 +7,8 @@ A mixin of :class:`mockitdown.render.html.Renderer`: the methods rely on its inf
 
 from __future__ import annotations
 
+import re
+
 from ...model import EnumValue, Thunk, View, ViewList
 from .._util import _bool, _fmt, _name, _num, esc, initials, text_html
 from ..style import u
@@ -35,11 +37,13 @@ class ContentRoles:
 
     def r_label(self, v: View) -> str:
         style = _name(v.attr("labelStyle"))
-        icon = self.slot(v, "icon") or (self.icon(v.attr("systemImage", "icon", "image"), v=v)
-                                        if v.attr("systemImage", "icon", "image") else "")
         title = self.slot(v, "title") or self.content(v.attr("title"))
         if v.children and not title:
             title = self.views(v.children)
+        shown = bool(title) and style != "iconOnly"
+        alt = re.sub(r"<[^>]+>", "", title) if title and not shown else ""
+        icon = self.slot(v, "icon") or (self.icon(v.attr("systemImage", "icon", "image"), v=v, labelled=shown, alt=alt)
+                                        if v.attr("systemImage", "icon", "image") else "")
         parts = []
         if icon and style != "titleOnly":
             parts.append(f'<span class="mkd-label__icon">{icon}</span>')
@@ -56,6 +60,9 @@ class ContentRoles:
         alt = _fmt(v.attr("alt", "label", "accessibilityLabel")) or ""
         if isinstance(ref, str) and ref:
             src = self.assets.resolve(ref, v.loc)
+            if src and self.imagery == "placeholder":
+                return (self.open(v, "image", "span", cls="mkd-picture", data={"imagery": "placeholder"})
+                        + f'<span class="mkd-picture__label">{esc(alt or _fmt(ref))}</span></span>')
             if src:
                 return self.open(v, "image", "img", attrs={"src": src, "alt": alt})
         label = esc(alt or (_fmt(ref) if ref else ""))
@@ -73,6 +80,8 @@ class ContentRoles:
         name = _fmt(v.attr("name", "initials", "title", "label") or "")
         image = v.attr("image", "src", "url")
         src = self.assets.resolve(image, v.loc) if isinstance(image, str) and image else None
+        if src and self.imagery == "placeholder":
+            src = None  # the picture's place is taken by the initials (R-PACK-031.C3)
         hue = sum(ord(c) for c in name) % 8 + 1 if name else 1
         if src:
             inner = f'<img src="{esc(src)}" alt="{esc(name)}">'

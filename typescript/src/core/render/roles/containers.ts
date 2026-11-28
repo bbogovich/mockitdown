@@ -26,7 +26,7 @@ export const ContainerRoles: Record<string, RoleFn> = {
     if (typeof media === "string" && media) {
       const src = this.assets.resolve(media, v.loc);
       const h = u(num(at(v, "mediaHeight"), 140)) || "";
-      parts.push(src ? `<img class="mkd-card__media" src="${esc(src)}" alt="" style="height:${h}">`
+      parts.push(src ? this.picture(src, media, "mkd-card__media", "", `height:${h}`)
         : `<div class="mkd-card__media mkd-card__media--missing" style="height:${h}">${this.icon("photo")}</div>`);
     }
     const title = this.textOrSlot(v, "title", "label");

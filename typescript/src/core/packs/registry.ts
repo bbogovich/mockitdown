@@ -96,6 +96,10 @@ export class Pack {
   icons: PyDict<Value> = new PyDict();
   /** Argument label → canonical attribute name, applied to every element's labelled arguments. */
   attrs: PyDict<Value> = new PyDict();
+  /** The pack's own icons (name → SVG markup in a 16 × 16 box), its ancestors' included. */
+  glyphs: PyDict<Value> = new PyDict();
+  /** The period rules (R-PACK-031.C1), the pack's own or its parent's; null for a pack without them. */
+  period: PyDict<Value> | null = null;
   /** This pack's own stylesheet text (not its ancestors'). */
   css = "";
   /** Hidden packs (easter eggs) work everywhere but are left out of listings. */
@@ -301,6 +305,9 @@ export class PackRegistry {
     }
     pack.icons = merge(parent?.icons, "icons");
     pack.attrs = merge(parent?.attrs, "attrs");
+    pack.glyphs = merge(parent?.glyphs, "glyphs");
+    const period = raw.get("period", null);
+    pack.period = period instanceof PyDict ? period : (parent ? parent.period : null);
     pack.css = data.css ?? "";
     pack.hidden = pyBool(raw.get("hidden", false));
     pack.own_elements = [...own.keys()];
