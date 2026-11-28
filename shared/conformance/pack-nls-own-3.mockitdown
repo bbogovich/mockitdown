@@ -1,10 +1,13 @@
 // nls own elements: StatementLink, Stroke, SystemMessage, VideoInset, ViewSpec, Window
 VStack(alignment: .leading, spacing: 12) {
-  StatementLink("Label")
-  Stroke().frame(width: 160, height: 96)
-  SystemMessage("Content")
-  VideoInset("Label").frame(width: 160, height: 96)
-  ViewSpec("Content")
-  Window("Title") { Text("Content"); Button("Action") }
+  StatementLink("2b")
+  Stroke().frame(width: 120, height: 2)
+  SystemMessage("FILE LOADED")
+  VideoInset("camera 2 — remote site").frame(width: 240, height: 170)
+  ViewSpec("abm")
+  Window("<ARC>PLAN, 3", viewspec: "bm") {
+  StatementFile { Statement("tables"); Statement("signs") }
+}
+.frame(width: 300)
 }
 .padding()

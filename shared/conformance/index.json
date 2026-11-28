@@ -1785,6 +1785,10 @@
       "area": "gsos"
     },
     {
+      "name": "nls-screen",
+      "area": "nls"
+    },
+    {
       "name": "appearance-light",
       "area": "appearance"
     },

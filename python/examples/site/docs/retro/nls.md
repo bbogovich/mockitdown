@@ -36,20 +36,99 @@ under it (the view-spec letters in these mockups are illustrative, not a referen
 grey field, lower contrast, more bloom — and the **dark** appearance is a deeper, crisper direct-view
 tube with near-black field and brighter characters. Use `appearance="both"` to compare.
 
-`NlsScreen`, `ShoppingFile`, `Keyset` and `ThreeButtonMouse` are custom components in
-`mockups/nls/console.mockitdown`, imported with `import "nls/console"`. All file names, lists and
-people below are invented; nothing is transcribed from the 1968 session.
+**Only what the display could show.** Every colour the pack paints is the field, the character colour
+or its intensified level, or the character colour at a lower brightness. The core elements the system
+had no form for are drawn as text or lines: an icon is its command word in brackets (`[SETTINGS]`), a
+picture an outlined frame holding its name, an avatar its initials in a box, a colour swatch an
+outlined box, a chart its lines and outlines, a switch a square box marked `x`, a slider a drawn line
+with a tick, a progress bar an outlined box. None of the gallery's shared examples (calendars, chats,
+dashboards) is offered for this pack: its examples are the screens below, which are also its gallery
+examples (`shared/patterns/nls-*.mockitdown`). All file names, lists and people are invented; nothing
+is transcribed from the 1968 session.
+
+## The display
+
+The whole display with nothing in progress: the feedback line waits, its cursor at the start, the
+view specification and the name register at the right; one file fills the single display area, and
+the bug rests at the end of a statement.
+
+```mockitdown pack="nls" device="desktop" appearance="both" title="The display"
+Display(file: "<ARC>NOTES, 1", viewspec: "abm") {
+  StatementFile {
+    Statement("notes for the week") {
+      Statement("errands for Saturday (ERRANDS, 1)")
+      Statement("the fair at the school (PLAN, 1)")
+    }
+    Statement("letters to answer") {
+      Statement("the printer, about the new keyset labels")
+      Statement("site 2, about the time of the next session")
+    }
+    Statement("things to try on the system") {
+      Statement("a view showing first lines only")
+      Statement("links between two files") { Bug() }
+    }
+  }
+} header: {
+  FeedbackLine("") {
+    Echo("")
+    Spacer()
+    ViewSpec("abm")
+    Register("ARC 940")
+  }
+}
+```
+
+## A shared session
+
+The system at work, with two people on one file: the display split into three areas — the file, a second
+view of it under its own view specification, and the television picture of the partner at site 2 mixed
+into the display. The person in control has the solid bug, the partner the hollow one.
+
+```mockitdown pack="nls" device="wide" title="Shared session"
+Display(file: "<ARC>PLAN, 1", viewspec: "bm") {
+  SplitScreen {
+    DisplayArea("<ARC>PLAN, 1", viewspec: "bm") {
+      StatementFile(levels: 2) {
+        Statement("Saturday: fair for the school") {
+          Statement("tables — six borrowed, two missing") { Bug() }
+          Statement("signs to paint (2b)")
+        }
+        Statement("people") {
+          Statement("Ada takes the cake stall")
+          Statement("Ben takes the raffle") { PartnerBug() }
+        }
+      }
+    }
+    DisplayArea("<ARC>PLAN, 2b", viewspec: "atm") {
+      StatementFile(levels: 1, lines: 1) {
+        Statement("signs: three for the gate, one for the hall, one by the road, all on card")
+        Statement("paint: borrow from the art room")
+        Statement("deadline Friday noon")
+      }
+    }
+    DisplayArea("site 2") {
+      VideoInset("camera 2 — site 2").frame(height: 220)
+      Caption("picture mixed into the display")
+      HStack(spacing: 10) { CommandButton("TALK", selected: true); CommandButton("QUIT") }
+    }
+  }
+} header: {
+  FeedbackLine("SHARE SCREEN") {
+    Echo("control: you")
+    Spacer()
+    Register("ARC 940")
+  }
+}
+```
 
 ## A shopping list
 
 A small structured file: four top-level statements with sub-statements, automatically numbered. The
-bug rests on statement `2b`, which is intensified (#1). Statement `1c` carries a link (#2, at the end of its line) to
-statement `3b`, shown in parentheses. The feedback line (#3) is empty, waiting for a command, and
-the view specifications (#4) are shown at the right.
+bug rests on statement `2b`, which is intensified. Statement `1c` carries a link, at the end of its
+line, to statement `3b`, shown in parentheses. The feedback line is empty, waiting for a command, and
+the view specifications are shown at the right.
 
 ```mockitdown pack="nls" appearance="both" height="470" title="Shopping list" source="true"
-import NLS
-
 Display(file: "<ARC>ERRANDS, 1") {
   StatementFile {
     Statement("produce") {
@@ -58,12 +137,11 @@ Display(file: "<ARC>ERRANDS, 1") {
         Statement("four if large")
       }
       Statement("carrots")
-      Statement("lettuce") { StatementLink("3b") }.callout(2, alignment: .trailing, inset: true)
+      Statement("lettuce") { StatementLink("3b") }
     }
     Statement("bakery") {
       Statement("rye loaf, sliced")
       Statement("rolls for Sunday", selected: true) { Bug() }
-        .callout(1, alignment: .trailing, inset: true)
     }
     Statement("market") {
       Statement("milk, two quarts")
@@ -73,9 +151,9 @@ Display(file: "<ARC>ERRANDS, 1") {
   }
 } header: {
   FeedbackLine("") {
-    Echo("").callout(3, alignment: .trailing)
+    Echo("")
     Spacer()
-    ViewSpec("abm").padding(.leading, 24).callout(4, alignment: .leading)
+    ViewSpec("abm").padding(.leading, 24)
     Register("ARC 940")
   }
 }
@@ -88,15 +166,71 @@ numbers on. Middle: first level only. Right: two levels, truncated to one line e
 file does not change — only the view does.
 
 ```mockitdown pack="nls" width="1040" height="600" title="View specifications"
-import "nls/console"
-
-NlsScreen(command: "SET VIEWSPECS", echo: "c w m", file: "<ARC>ERRANDS, 1", viewspec: "cwm") {
+Display(file: "<ARC>ERRANDS, 1", viewspec: "cwm") {
   SplitScreen {
-    DisplayArea("ERRANDS · all", viewspec: "cwm") { ShoppingFile() }
-    DisplayArea("ERRANDS · 1 level", viewspec: "awm") { ShoppingFile(levels: 1) }
-    DisplayArea("ERRANDS · 2 levels", viewspec: "btn") {
-      ShoppingFile(levels: 2, lines: 1, numbers: false)
+    DisplayArea("ERRANDS · all", viewspec: "cwm") {
+      StatementFile {
+        Statement("produce — pick up on the way back from the library, the stall closes early on Saturdays") {
+          Statement("apples, the tart green kind, for the pie") {
+            Statement("six if they are small")
+            Statement("four if they are large")
+          }
+          Statement("carrots")
+          Statement("lettuce") { StatementLink("3b") }
+        }
+        Statement("bakery") {
+          Statement("rye loaf, sliced")
+          Statement("rolls for Sunday")
+        }
+        Statement("market — the long list, kept short") {
+          Statement("milk, two quarts")
+          Statement("cheese for the lettuce salad")
+          Statement("coffee") { FileLink("PANTRY, 1c") }
+        }
+        Statement("drugstore") {
+          Statement("film for the camera, 12 exposures")
+        }
+      }
     }
+    DisplayArea("ERRANDS · 1 level", viewspec: "awm") {
+      StatementFile(levels: 1) {
+        Statement("produce — pick up on the way back from the library, the stall closes early on Saturdays") {
+          Statement("apples, the tart green kind, for the pie")
+        }
+        Statement("bakery") { Statement("rye loaf, sliced") }
+        Statement("market — the long list, kept short") { Statement("milk, two quarts") }
+        Statement("drugstore") { Statement("film for the camera, 12 exposures") }
+      }
+    }
+    DisplayArea("ERRANDS · 2 levels", viewspec: "btn") {
+      StatementFile(levels: 2, lines: 1, numbers: false) {
+        Statement("produce — pick up on the way back from the library, the stall closes early on Saturdays") {
+          Statement("apples, the tart green kind, for the pie") {
+            Statement("six if they are small")
+          }
+          Statement("carrots")
+          Statement("lettuce")
+        }
+        Statement("bakery") {
+          Statement("rye loaf, sliced")
+          Statement("rolls for Sunday")
+        }
+        Statement("market — the long list, kept short") {
+          Statement("milk, two quarts")
+          Statement("cheese for the lettuce salad")
+          Statement("coffee")
+        }
+        Statement("drugstore") {
+          Statement("film for the camera, 12 exposures")
+        }
+      }
+    }
+  }
+} header: {
+  FeedbackLine("SET VIEWSPECS") {
+    Echo("c w m")
+    Spacer()
+    Register("ARC 940")
   }
 }
 ```
@@ -108,8 +242,6 @@ already shows the target file with statement `1c` intensified. Statement numbers
 `3b` here is a statement in the same file.
 
 ```mockitdown pack="nls" height="520" title="Jump to link"
-import NLS
-
 Display(file: "<ARC>ERRANDS, 3c", viewspec: "bm") {
   SplitScreen(orientation: .vertical) {
     DisplayArea("<ARC>ERRANDS, 3", viewspec: "bm") {
@@ -149,13 +281,11 @@ Display(file: "<ARC>ERRANDS, 3c", viewspec: "bm") {
 
 The feedback line while a command is being composed: `DELETE WORD` has been chosen with two keyset
 chords, the bug has selected the word "stale" in `2a`, and the system waits for the mouse button that
-confirms. A help area at the right shows the chord being held on the keyset and the mouse button that
-confirms — drawn with the `Keyset` and `ThreeButtonMouse` custom components.
+confirms. A help area at the right draws the five keys of the keyset, with the chord being held, and the
+three buttons of the mouse, with the one that confirms.
 
 ```mockitdown pack="nls" width="1040" height="440" title="Mid-command" source="true"
-import "nls/console"
-
-NlsScreen(command: "DELETE WORD", echo: "at 2a", file: "<ARC>MEMO, 2a", viewspec: "bm") {
+Display(file: "<ARC>MEMO, 2a", viewspec: "bm") {
   HStack(alignment: .top, spacing: 18) {
     StatementFile(levels: 2) {
       Statement("Meeting on Thursday") {
@@ -173,13 +303,43 @@ NlsScreen(command: "DELETE WORD", echo: "at 2a", file: "<ARC>MEMO, 2a", viewspec
     .frame(maxWidth: .infinity)
     DisplayArea("<ARC>HELP, keyset") {
       HStack(alignment: .bottom, spacing: 18) {
-        Keyset(down: [false, true, false, false, true], caption: "chord: w")
-        ThreeButtonMouse(pressed: 1, caption: "confirm")
+        VStack(spacing: 4) {
+          HStack(alignment: .top, spacing: 3) {
+            Rectangle().frame(width: 13, height: 30).class("nls-key")
+            Rectangle().frame(width: 13, height: 40).class("nls-key").selected(true)
+            Rectangle().frame(width: 13, height: 40).class("nls-key")
+            Rectangle().frame(width: 13, height: 40).class("nls-key")
+            Rectangle().frame(width: 13, height: 34).class("nls-key").selected(true)
+          }
+          .padding(6)
+          .class("nls-device")
+          Caption("chord: w")
+        }
+        VStack(spacing: 4) {
+          VStack(alignment: .center, spacing: 0) {
+            HStack(spacing: 3) {
+              Rectangle().frame(width: 11, height: 14).class("nls-key").selected(true)
+              Rectangle().frame(width: 11, height: 14).class("nls-key")
+              Rectangle().frame(width: 11, height: 14).class("nls-key")
+            }
+            .padding(5)
+            Spacer()
+          }
+          .frame(width: 52, height: 64)
+          .class("nls-device")
+          Caption("confirm")
+        }
       }
       Caption("d = delete · w = word")
       HStack(spacing: 8) { Chord("d"); Chord("w"); CommandButton("CA", variant: .primary) }
     }
     .frame(width: 250)
+  }
+} header: {
+  FeedbackLine("DELETE WORD") {
+    Echo("at 2a")
+    Spacer()
+    Register("ARC 940")
   }
 }
 ```
@@ -187,25 +347,22 @@ NlsScreen(command: "DELETE WORD", echo: "at 2a", file: "<ARC>MEMO, 2a", viewspec
 ## Shared screen
 
 Two people working on one file over the link between sites, each display showing both bugs. The person
-in control has the solid bug, at the end of line (#1); the partner's hollow bug (#2) points at what
-they are talking about.
-The feedback line (#3) names the command and who is in control. Each area keeps its own view
-specification (#4): the right one shows one level, truncated to first lines.
+in control has the solid bug, at the end of a line; the partner's hollow bug points at what they are
+talking about. The feedback line names the command and who is in control. Each area keeps its own view
+specification: the right one shows one level, truncated to first lines.
 
 ```mockitdown pack="nls" appearance="both" width="1040" height="460" title="Shared screen"
-import "nls/console"
-
-NlsScreen(command: "SHARE SCREEN", echo: "control: you", file: "<ARC>PLAN, 1", viewspec: "bm") {
+Display(file: "<ARC>PLAN, 1", viewspec: "bm") {
   SplitScreen {
     DisplayArea("<ARC>PLAN, 1", viewspec: "bm") {
       StatementFile(levels: 2) {
         Statement("Saturday: fair for the school") {
-          Statement("tables — six borrowed, two missing") { Bug() }.callout(1, alignment: .trailing, inset: true)
+          Statement("tables — six borrowed, two missing") { Bug() }
           Statement("signs to paint (2b)")
         }
         Statement("people") {
           Statement("Ada takes the cake stall")
-          Statement("Ben takes the raffle") { PartnerBug() }.callout(2, alignment: .trailing, inset: true)
+          Statement("Ben takes the raffle") { PartnerBug() }
         }
       }
     }
@@ -216,10 +373,14 @@ NlsScreen(command: "SHARE SCREEN", echo: "control: you", file: "<ARC>PLAN, 1", v
         Statement("deadline Friday noon")
       }
     }
-    .callout(4, alignment: .trailing, inset: true)
+  }
+} header: {
+  FeedbackLine("SHARE SCREEN") {
+    Echo("control: you")
+    Spacer()
+    Register("ARC 940")
   }
 }
-.callout(3, alignment: .top, inset: true)
 ```
 
 ## Route map
@@ -228,8 +389,6 @@ The errands as a line drawing: the stops of the shopping list on a simple street
 between them, and the list beside it with links into `<ARC>ERRANDS`.
 
 ```mockitdown pack="nls" width="1040" height="520" title="Route map"
-import NLS
-
 Display(file: "<ARC>ROUTE, 1", viewspec: "bm") {
   HStack(alignment: .top, spacing: 18) {
     RouteMap(pins: [(12, 78, "home"), (30, 30, "library"), (55, 22, "bakery"), (80, 42, "market"), (62, 76, "drugstore")],
@@ -259,8 +418,6 @@ A file's hierarchy drawn as a tree of nodes and vector lines — a `Drawing` of 
 `Stroke`s placed with `.position(x:y:)`. The bug sits on one node.
 
 ```mockitdown pack="nls" width="1040" height="440" title="Diagram"
-import NLS
-
 Display(file: "<ARC>PLAN, diagram", viewspec: "bm") {
   Drawing {
     Node("PLAN").position(x: 450, y: 30)
@@ -295,9 +452,7 @@ once as a framed inset at the right and once superimposed, translucent, over the
 camera picture and the display could be combined on one monitor.
 
 ```mockitdown pack="nls" width="1040" height="460" title="Video session"
-import "nls/console"
-
-NlsScreen(command: "TALK", echo: "with site 2", file: "<ARC>PLAN, 3", viewspec: "bm") {
+Display(file: "<ARC>PLAN, 3", viewspec: "bm") {
   HStack(alignment: .top, spacing: 18) {
     ZStack(alignment: .bottomTrailing) {
       StatementFile(levels: 2) {
@@ -322,5 +477,7 @@ NlsScreen(command: "TALK", echo: "with site 2", file: "<ARC>PLAN, 3", viewspec: 
     }
     .frame(width: 280)
   }
+} header: {
+  FeedbackLine("TALK") { Echo("with site 2"); Spacer(); Register("ARC 940") }
 }
 ```

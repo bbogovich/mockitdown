@@ -1,16 +1,32 @@
 // nls own elements: Bug, Caption, Chord, CommandButton, CommandFeedback, CommandWord, Display, DisplayArea, Drawing, Echo, FeedbackLine, FileLink
 VStack(alignment: .leading, spacing: 12) {
   Bug()
-  Caption("Content")
-  Chord(["⌘", "K"])
-  CommandButton("Label")
-  CommandFeedback("Title") { Button("Save"); Button("Share") }
-  CommandWord("Content")
-  Display("Title") { Text("Content"); Button("Action") }
-  DisplayArea("Title") { Text("Content"); Button("Action") }
-  Drawing() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
-  Echo("Content")
-  FeedbackLine("Title") { Button("Save"); Button("Share") }
-  FileLink("Label")
+  Caption("about 2.4 miles, on foot")
+  Chord("d")
+  CommandButton("JUMP")
+  CommandFeedback("JUMP LINK") { Echo("PANTRY, 1c") }.frame(width: 360)
+  CommandWord("JUMP")
+  Display(file: "<ARC>NOTES, 1", viewspec: "abm") {
+  StatementFile {
+    Statement("first statement") { Statement("a sub-statement") }
+    Statement("second statement")
+  }
+} header: {
+  FeedbackLine("") { Echo(""); Spacer(); Register("ARC 940") }
+}
+.frame(width: 460, height: 220)
+  DisplayArea("<ARC>PLAN, 3", viewspec: "bm") {
+  StatementFile { Statement("tables"); Statement("signs") }
+}
+.frame(width: 300)
+  Drawing() {
+  Node("PLAN").position(x: 120, y: 24)
+  Stroke().frame(width: 60, height: 2).rotationEffect(.degrees(90)).position(x: 120, y: 70)
+  Node("1 fair").position(x: 120, y: 116)
+}
+.frame(width: 240, height: 140)
+  Echo("2b")
+  FeedbackLine("INSERT STATEMENT") { Echo("fresh bread"); Spacer(); Register("ARC 940") }.frame(width: 460)
+  FileLink("ARC, PLAN, 3a")
 }
 .padding()

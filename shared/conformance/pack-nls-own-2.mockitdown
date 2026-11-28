@@ -1,16 +1,31 @@
 // nls own elements: Heading, Marker, Node, Outline, PartnerBug, Register, RouteMap, Rule, Screen, SplitScreen, Statement, StatementFile
 VStack(alignment: .leading, spacing: 12) {
-  Heading("Content")
-  Marker("Content")
-  Node("Content")
-  Outline() { TreeItem("Folder") { TreeItem("File") } }
+  Heading("stops")
+  Marker("m")
+  Node("library")
+  Outline() {
+  Statement("produce") { Statement("apples"); Statement("carrots") }
+  Statement("bakery")
+}
   PartnerBug()
-  Register("Content")
-  RouteMap().frame(width: 160, height: 96)
-  Rule("Label")
-  Screen("Title") { Text("Content"); Button("Action") }
-  SplitScreen() { Text("Content"); Button("Action") }
-  Statement("Label")
-  StatementFile() { TreeItem("Folder") { TreeItem("File") } }
+  Register("BUG 2c")
+  RouteMap(pins: [(20, 70, "home"), (50, 30, "library"), (80, 60, "market")], route: true).frame(width: 320, height: 200)
+  Rule("ERRANDS").frame(width: 240)
+  Screen(file: "<ARC>NOTES, 1", viewspec: "abm") {
+  StatementFile { Statement("first statement"); Statement("second statement") }
+} header: {
+  FeedbackLine("") { Echo(""); Spacer(); Register("ARC 940") }
+}
+.frame(width: 460, height: 180)
+  SplitScreen() {
+  DisplayArea("<ARC>PLAN, 1") { Text("the left area") }
+  DisplayArea("<ARC>PLAN, 2") { Text("the right area") }
+}
+.frame(width: 460, height: 120)
+  Statement("rolls for Sunday", number: "2b", selected: true)
+  StatementFile() {
+  Statement("produce") { Statement("apples"); Statement("carrots") }
+  Statement("bakery") { Statement("rye loaf") }
+}
 }
 .padding()

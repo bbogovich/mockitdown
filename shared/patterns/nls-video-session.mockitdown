@@ -1,0 +1,28 @@
+Display(file: "<ARC>PLAN, 3", viewspec: "bm") {
+  HStack(alignment: .top, spacing: 18) {
+    ZStack(alignment: .bottomTrailing) {
+      StatementFile(levels: 2) {
+        Statement("money") {
+          Statement("float for the cake stall: small change only")
+          Statement("takings counted twice, by two people") { PartnerBug() }
+          Statement("receipts to the treasurer on Monday")
+        }
+        Statement("after the fair") {
+          Statement("return the tables (1a)")
+          Statement("thank-you notes") { Bug() }
+        }
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      VideoInset("superimposed: camera 1").variant(.overlay).frame(width: 240, height: 200)
+    }
+    .frame(maxWidth: .infinity)
+    VStack(alignment: .stretch, spacing: 8) {
+      VideoInset("camera 2 — site 2").frame(height: 220)
+      Caption("picture mixed into the display")
+      HStack(spacing: 10) { CommandButton("TALK", selected: true); CommandButton("QUIT") }
+    }
+    .frame(width: 280)
+  }
+} header: {
+  FeedbackLine("TALK") { Echo("with site 2"); Spacer(); Register("ARC 940") }
+}

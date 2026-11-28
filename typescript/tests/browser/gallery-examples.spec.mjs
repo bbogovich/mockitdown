@@ -324,7 +324,8 @@ for (const pack of ["base", "swiftui"]) {
 // nls no chat example and win1 the chat example; source(id) follows the same choice.
 test("TC-12: an entry's variant file is shown for its pack and its omit hides it there (C34)", async ({ page }) => {
   test.setTimeout(120_000);
-  const index = { patterns: PATTERNS.map((p) => p.id === "calendar" ? { ...p, variants: { win1: "chat.mockitdown" } }
+  // the shipped omits (every shared entry omits nls, R-PACK-032.C3) are left out, so only chat's is in force
+  const index = { patterns: PATTERNS.map(({ omit, ...p }) => p.id === "calendar" ? { ...p, variants: { win1: "chat.mockitdown" } }
     : p.id === "chat" ? { ...p, omit: ["nls"] } : p) };
   await page.route("**/shared/patterns/index.json", (route) => route.fulfill({ json: index }));
   const read = (f) => readFileSync(new URL(`../../../shared/patterns/${f}`, import.meta.url), "utf8");
@@ -362,5 +363,23 @@ test("TC-12: the facts of a pack drawing real logos show its trademark notice; b
   await expect(page.locator("#pack-title")).toHaveText("Wireframe");
   await expect(notice).toHaveCount(0);
   await expect(page.locator(".pack-head")).not.toContainText("trademark");
+  expect(errors).toEqual([]);
+});
+
+// R-PACK-032 TC-1 step 2 (C3, C4, C5): the nls Examples tab lists exactly its own examples, the bare display
+// and the shared-screen session first, then the eight screens of the 1968 demonstration, in index order;
+// every shared pattern is left out. Written out by hand.
+test("R-PACK-032 TC-1: nls shows only the 1968 demonstration's screens (C3-C5)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page, "#pack=nls&tab=examples");
+  const summary = await renderPack(page, "nls");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  const nls = ["nls-desktop", "nls-running", "nls-shopping-list", "nls-three-views", "nls-jump-link",
+    "nls-mid-command", "nls-shared-screen", "nls-route-map", "nls-structure-diagram", "nls-video-session"];
+  expect(summary.patterns).toEqual(nls);
+  expect(await page.$$eval(".pattern", (els) => els.map((e) => e.dataset.pattern))).toEqual(nls);
+  expect(await page.$$eval("#example-index a[data-example]", (as) => as.map((a) => a.dataset.example))).toEqual(nls);
+  expect(await page.evaluate(() => window.packGallery.source("calendar"))).toBeNull();
   expect(errors).toEqual([]);
 });

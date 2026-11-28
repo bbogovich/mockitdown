@@ -5,7 +5,11 @@
  * "bug" tracking spot, display areas split by drawn lines, links in parentheses, vector drawings and a
  * television picture mixed into the display.
  * Light = the projected look (low contrast, grey field); dark = a deeper, crisper direct-view tube.
- * Every colour comes from the --mkd-crt-* tokens and the base tokens.
+ * Every colour comes from the --mkd-crt-* tokens and the base tokens: the field, the character colour and its
+ * intensified level (the pack's period palette, R-PACK-032.C2), and the character colour at lower brightness
+ * (a translucent level). The display drew only characters and lines, so every core element the system had no
+ * form for — a picture, a colour swatch, a chart's fills, a switch, a slider, a progress bar — is drawn below
+ * as text or a line drawing (R-PACK-032.C1); an icon is its command word in brackets.
  */
 
 @import "../_partials/crt.css";
@@ -13,10 +17,11 @@
 /* ---------- the tube seen through a camera ---------- */
 .mkd-pack-nls .mkd-frame {
   /* the bezel lies outside the device size (R-DEV-001.C4); its outer corner keeps a 20px radius */
+  /* the unlit rim of the picture is the field itself; the darker surround is shadow only */
   border: 0;
-  outline: 12px solid var(--mkd-crt-bezel);
+  outline: 12px solid var(--mkd-crt-field);
   border-radius: 8px;
-  box-shadow: 0 0 0 13px #3d3c38, 0 2px 4px 12px rgb(0 0 0 / .3), 0 14px 36px 12px rgb(0 0 0 / .32);
+  box-shadow: 0 0 0 13px rgb(0 0 0 / .55), 0 2px 4px 12px rgb(0 0 0 / .3), 0 14px 36px 12px rgb(0 0 0 / .32);
   text-shadow: var(--mkd-crt-glow);
   letter-spacing: .03em;
   font-variant-numeric: tabular-nums;
@@ -366,7 +371,82 @@
 .mkd-pack-nls .mkd-chart__line { filter: drop-shadow(0 0 2px var(--mkd-crt-mid)); }
 .mkd-pack-nls .mkd-chart__bar { fill-opacity: .15; stroke: var(--mkd-crt); stroke-width: 1.2; }
 
-/* ---------- the keyset and mouse illustrations (custom components in mockups/nls/console) ---------- */
-.mkd-pack-nls .nls-device { border: 1px solid var(--mkd-crt-mid); border-radius: 5px; box-shadow: var(--mkd-crt-glow-box); }
-.mkd-pack-nls .mkd-shape.nls-key { flex: none; align-self: auto; min-width: 0; min-height: 0; background: transparent; border: 1px solid var(--mkd-crt-mid); border-radius: 2px; }
+/* ---------- the keyset and mouse drawn as keys (nls-mid-command: Rectangle().class("nls-key"), .class("nls-device")) ---------- */
+.mkd-pack-nls .nls-device { border: 1px solid var(--mkd-crt-mid); border-radius: 0; box-shadow: var(--mkd-crt-glow-box); }
+.mkd-pack-nls .mkd-shape.nls-key { flex: none; align-self: auto; min-width: 0; min-height: 0; background: transparent; border: 1px solid var(--mkd-crt-mid); border-radius: 0; }
 .mkd-pack-nls .mkd-shape.nls-key[data-selected="true"] { background: var(--mkd-crt-hi); border-color: var(--mkd-crt-hi); box-shadow: 0 0 6px var(--mkd-crt-mid); }
+
+/* ---------- only what the 1968 display could draw (R-PACK-032.C1) ---------- */
+/* icons: the command word in brackets (period iconFallback "text", R-PACK-031.C9) */
+.mkd-pack-nls .mkd-icon.mkd-icon--text { filter: none; text-transform: uppercase; letter-spacing: .1em; font-size: .85em; color: var(--mkd-fg-2); }
+.mkd-pack-nls .mkd-icon--text::before { content: "["; }
+.mkd-pack-nls .mkd-icon--text::after { content: "]"; }
+.mkd-pack-nls .mkd-button__label .mkd-icon--text::before,
+.mkd-pack-nls .mkd-button__label .mkd-icon--text::after { content: none; }
+/* pictures: an outlined frame holding the picture's name (imagery "placeholder", R-PACK-031.C11) */
+.mkd-pack-nls .mkd-picture { border: 1px dashed var(--mkd-crt-mid); border-radius: 0; color: var(--mkd-fg-2); }
+.mkd-pack-nls .mkd-picture__label { text-transform: uppercase; letter-spacing: .08em; }
+.mkd-pack-nls .mkd-picture__label::before { content: "picture: "; text-transform: none; color: var(--mkd-fg-3); }
+.mkd-pack-nls .mkd-image--placeholder { border: 1px dashed var(--mkd-crt-mid); border-radius: 0; background: transparent; }
+.mkd-pack-nls .mkd-avatar { border: 1px solid var(--mkd-crt-mid); border-radius: 0; background: transparent !important; color: var(--mkd-crt-hi); box-shadow: none; }
+.mkd-pack-nls .mkd-avatar__status { display: none; }
+/* a colour: an outlined box, never a fill */
+.mkd-pack-nls .mkd-color { background: transparent !important; border: 1px solid var(--mkd-crt-mid); }
+.mkd-pack-nls .mkd-swatches__swatch { background: transparent !important; border: 1px solid var(--mkd-crt-mid); border-radius: 0; box-shadow: none; }
+.mkd-pack-nls .mkd-swatches__swatch[aria-selected="true"], .mkd-pack-nls .mkd-swatches__swatch[data-selected="true"] { border-color: var(--mkd-crt-hi); outline: 1px solid var(--mkd-crt-hi); outline-offset: 2px; }
+.mkd-pack-nls .mkd-stickynote { background: transparent !important; border: 1px solid var(--mkd-crt-mid); border-radius: 0; box-shadow: none; color: var(--mkd-fg); rotate: none; }
+/* charts: lines and outlines of the character colour, the series told apart by their brightness */
+.mkd-pack-nls .mkd-chart__slice, .mkd-pack-nls .mkd-chart__area { fill-opacity: .12; stroke: var(--mkd-crt); stroke-width: 1.2; }
+.mkd-pack-nls .mkd-chart__dot { fill: var(--mkd-crt-field) !important; stroke: var(--mkd-crt); stroke-width: 1.2; }
+.mkd-pack-nls .mkd-chart__swatch, .mkd-pack-nls .mkd-chart__key { background: transparent !important; border: 1px solid var(--mkd-crt-mid); border-radius: 0; }
+.mkd-pack-nls .mkd-chart__track { stroke: var(--mkd-crt-faint); }
+.mkd-pack-nls .mkd-gantt__bar { background: transparent !important; border: 1px solid var(--mkd-crt); border-radius: 0; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-nls .mkd-gantt__progress { background: var(--mkd-crt-faint) !important; }
+.mkd-pack-nls .mkd-gantt__milestone { background: transparent !important; border: 1px solid var(--mkd-crt-hi); }
+.mkd-pack-nls .mkd-gantt__today { background: var(--mkd-crt-lo) !important; }
+/* a switch is the system's nearest control: a square box, marked with an x when on (R-PACK-031.C5) */
+.mkd-pack-nls .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 8px; }
+.mkd-pack-nls .mkd-toggle__track { width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-crt-mid); border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-nls .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { background: transparent; border-color: var(--mkd-crt-hi); }
+.mkd-pack-nls .mkd-toggle:where([data-on="true"]) .mkd-toggle__track::after { content: "x"; display: block; margin-top: -3px; text-align: center; font-size: 12px; line-height: 1; color: var(--mkd-crt-hi); }
+.mkd-pack-nls .mkd-toggle__thumb { display: none; }
+.mkd-pack-nls .mkd-checkbox__box, .mkd-pack-nls .mkd-radio__mark { border: 1px solid var(--mkd-crt-mid); border-radius: 0; background: transparent; box-shadow: none; }
+/* a segmented control: the options as words, each after a square mark, the chosen one intensified */
+.mkd-pack-nls .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-nls .mkd-segmented__item { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg-2); box-shadow: none; font-weight: 400; }
+.mkd-pack-nls .mkd-segmented__item::before { content: ""; flex: none; width: 11px; height: 11px; box-sizing: border-box; border: 1px solid var(--mkd-crt-mid); background: transparent; }
+.mkd-pack-nls .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-crt-hi); box-shadow: none; }
+.mkd-pack-nls .mkd-segmented__item[aria-selected="true"]::before { border-color: var(--mkd-crt-hi); background: var(--mkd-crt-hi); }
+/* a slider: a drawn line with a short upright tick for the value */
+.mkd-pack-nls .mkd-slider__track { height: 0; border: 0; border-top: 1px solid var(--mkd-crt-mid); border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-nls .mkd-slider__fill { height: 0; border-top: 1px solid var(--mkd-crt-hi); border-radius: 0; background: transparent; }
+.mkd-pack-nls .mkd-slider__thumb { width: 2px; height: 14px; border: 0; border-radius: 0; background: var(--mkd-crt-hi); box-shadow: none; }
+.mkd-pack-nls .mkd-slider__ticks { color: var(--mkd-crt-lo); }
+/* a progress bar: an outlined box filled with a line of the character colour */
+.mkd-pack-nls .mkd-progress__track { border: 1px solid var(--mkd-crt-mid); border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-nls .mkd-progress__bar { border-radius: 0; background: var(--mkd-crt-lo); box-shadow: none; }
+.mkd-pack-nls .mkd-progress__ring { filter: none; }
+/* a rating: a row of asterisks, the unfilled ones dim (the stars' text fallback, R-PACK-031.C9) */
+.mkd-pack-nls .mkd-rating__star { color: var(--mkd-crt-hi); }
+.mkd-pack-nls .mkd-rating__star .mkd-icon--text::before, .mkd-pack-nls .mkd-rating__star .mkd-icon--text::after { content: none; }
+.mkd-pack-nls .mkd-rating__star .mkd-icon--text { color: inherit; font-size: 1em; }
+/* a search field has no magnifier; a toast is a message on the field, framed and centred (R-PACK-031.C5) */
+.mkd-pack-nls .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-nls .mkd-toast { padding: 10px 16px; border: 1px solid var(--mkd-crt-mid); border-radius: 0; background: var(--mkd-crt-field); color: var(--mkd-crt-hi); box-shadow: none; text-transform: uppercase; letter-spacing: .08em; }
+/* no shadows, gradients or rounded surfaces in the core vocabulary */
+.mkd-pack-nls :is(.mkd-dialog, .mkd-sheet, .mkd-menu__popup, .mkd-popover, .mkd-tooltip, .mkd-alert, .mkd-banner, .mkd-callout) { border-radius: 0; box-shadow: none; }
+.mkd-pack-nls :is(.mkd-skeleton__line, .mkd-skeleton__avatar, .mkd-skeleton__image, .mkd-skeleton__block) { background: transparent; border: 1px dashed var(--mkd-crt-lo); border-radius: 0; }
+/* SVG parts that draw lines only: no fill */
+.mkd-pack-nls .mkd-frame :is(line, g.mkd-map__roads, g.mkd-map__minor) { fill: none; }
+.mkd-pack-nls .mkd-chart__label { fill: var(--mkd-fg); }
+/* the core pointer is the bug's arrow, solid */
+.mkd-pack-nls .mkd-pointer__svg path { fill: var(--mkd-crt-hi); stroke: var(--mkd-crt-field); }
+/* a terminal is the display itself: no window bar, no coloured buttons */
+.mkd-pack-nls .mkd-code, .mkd-pack-nls .mkd-code[data-kind="terminal"] { border-color: var(--mkd-crt-lo); border-radius: 0; box-shadow: none; }
+.mkd-pack-nls .mkd-code__bar, .mkd-pack-nls .mkd-code[data-kind="terminal"] .mkd-code__bar { background: transparent; border-color: var(--mkd-crt-lo); color: var(--mkd-fg-2); }
+.mkd-pack-nls .mkd-code__bar i, .mkd-pack-nls .mkd-code .mkd-chrome__lights { display: none; }
+.mkd-pack-nls .mkd-code__title { color: var(--mkd-fg-2); }
+/* a video is the camera picture: an outlined frame with its position as a drawn line */
+.mkd-pack-nls .mkd-media { background: transparent; border: 1px solid var(--mkd-crt-mid); border-radius: 0; }
+.mkd-pack-nls .mkd-media__fill { background: var(--mkd-crt-hi); }
+.mkd-pack-nls .mkd-callout__badge { box-shadow: none; }

@@ -13,7 +13,11 @@
     "desktop": "none",
     "wide": "none"
   },
-  "sizes": {"desktop": [880, 660], "wide": [1040, 780], "tablet": [720, 540]},
+  "sizes": {
+    "desktop": [880, 660],
+    "wide": [1040, 780],
+    "tablet": [720, 540]
+  },
   "fonts": {
     "statement": "body",
     "feedback": "headline",
@@ -25,39 +29,38 @@
     "light": {
       "crt": "#d3d7cf",
       "crt-hi": "#eef1ea",
-      "crt-mid": "#a9aea6",
-      "crt-lo": "#6f746d",
-      "crt-faint": "#353936",
-      "crt-ink": "#151716",
+      "crt-mid": "rgb(211 215 207 / 0.72)",
+      "crt-lo": "rgb(211 215 207 / 0.45)",
+      "crt-faint": "rgb(211 215 207 / 0.16)",
+      "crt-ink": "#1d201e",
       "crt-glow": "0 0 1px rgb(225 230 220 / 0.75), 0 0 5px rgb(210 215 205 / 0.38), 0 0 12px rgb(200 205 195 / 0.16)",
       "crt-glow-box": "0 0 5px rgb(210 215 205 / 0.28), inset 0 0 4px rgb(210 215 205 / 0.12)",
       "crt-blur": "0.35px",
       "crt-scan": "rgb(0 0 0 / 0.22)",
       "crt-vignette": "rgb(0 0 0 / 0.5)",
       "crt-field": "#1d201e",
-      "crt-field-hi": "#2a2e2b",
-      "crt-bezel": "#2b2a27",
-      "video-a": "#5d625c",
-      "video-b": "#3a3e3a",
+      "crt-field-hi": "rgb(211 215 207 / 0.06)",
+      "video-a": "rgb(211 215 207 / 0.3)",
+      "video-b": "rgb(211 215 207 / 0.14)",
       "bg": "#1d201e",
       "surface": "#1d201e",
-      "surface-2": "#242825",
-      "surface-3": "#353936",
+      "surface-2": "transparent",
+      "surface-3": "rgb(211 215 207 / 0.16)",
       "fg": "#d3d7cf",
-      "fg-2": "#a9aea6",
-      "fg-3": "#80857e",
-      "border": "#a9aea6",
-      "divider": "#555a54",
+      "fg-2": "rgb(211 215 207 / 0.72)",
+      "fg-3": "rgb(211 215 207 / 0.5)",
+      "border": "rgb(211 215 207 / 0.72)",
+      "divider": "rgb(211 215 207 / 0.35)",
       "accent": "#eef1ea",
-      "on-accent": "#151716",
-      "accent-soft": "#353936",
+      "on-accent": "#1d201e",
+      "accent-soft": "rgb(211 215 207 / 0.16)",
       "danger": "#eef1ea",
       "warning": "#eef1ea",
       "success": "#d3d7cf",
-      "info": "#a9aea6",
+      "info": "rgb(211 215 207 / 0.72)",
       "field-bg": "#1d201e",
-      "field-border": "#a9aea6",
-      "scrim": "rgb(10 11 10 / 0.6)",
+      "field-border": "rgb(211 215 207 / 0.72)",
+      "scrim": "rgb(29 32 30 / 0.6)",
       "shadow-1": "none",
       "shadow-2": "none",
       "shadow-3": "none",
@@ -104,130 +107,171 @@
       "fs-overline": "12px",
       "fw-overline": "400",
       "color-red": "#eef1ea",
-      "color-orange": "#e2e6de",
+      "color-orange": "#eef1ea",
       "color-yellow": "#eef1ea",
       "color-green": "#d3d7cf",
-      "color-mint": "#c4c9c0",
-      "color-teal": "#b7bcb3",
-      "color-cyan": "#c4c9c0",
-      "color-blue": "#a9aea6",
-      "color-indigo": "#959a92",
-      "color-purple": "#959a92",
-      "color-pink": "#e2e6de",
-      "color-brown": "#6f746d",
-      "color-gray": "#6f746d",
+      "color-mint": "#d3d7cf",
+      "color-teal": "#d3d7cf",
+      "color-cyan": "#d3d7cf",
+      "color-blue": "#d3d7cf",
+      "color-indigo": "#d3d7cf",
+      "color-purple": "#d3d7cf",
+      "color-pink": "#eef1ea",
+      "color-brown": "rgb(211 215 207 / 0.6)",
+      "color-gray": "rgb(211 215 207 / 0.6)",
       "chart-1": "#d3d7cf",
-      "chart-2": "#a9aea6",
-      "chart-3": "#eef1ea",
-      "chart-4": "#80857e",
-      "chart-5": "#c4c9c0",
-      "chart-6": "#6f746d",
-      "note": "#353936",
+      "chart-2": "#eef1ea",
+      "chart-3": "rgb(211 215 207 / 0.72)",
+      "chart-4": "rgb(211 215 207 / 0.5)",
+      "chart-5": "#eef1ea",
+      "chart-6": "rgb(211 215 207 / 0.6)",
+      "note": "rgb(211 215 207 / 0.16)",
       "code-bg": "#1d201e",
       "code-fg": "#d3d7cf",
       "code-kw": "#eef1ea",
-      "code-str": "#c4c9c0",
+      "code-str": "rgb(211 215 207 / 0.72)",
       "code-num": "#eef1ea",
-      "code-comment": "#80857e",
+      "code-comment": "rgb(211 215 207 / 0.5)",
       "code-fn": "#eef1ea",
-      "code-type": "#c4c9c0",
+      "code-type": "rgb(211 215 207 / 0.72)",
       "term-bg": "#1d201e",
       "term-fg": "#d3d7cf",
       "term-prompt": "#eef1ea",
-      "grid-line": "#353936",
+      "grid-line": "rgb(211 215 207 / 0.16)",
       "map-land": "#1d201e",
       "map-water": "#1d201e",
       "map-park": "#1d201e",
-      "map-road": "#6f746d"
+      "map-road": "rgb(211 215 207 / 0.45)",
+      "callout": "#eef1ea",
+      "on-callout": "#1d201e",
+      "marquee": "#eef1ea",
+      "desktop": "#1d201e",
+      "menubar-bg": "#1d201e",
+      "menubar-fg": "#d3d7cf",
+      "menubar-sel": "#eef1ea",
+      "menu-bg": "#1d201e",
+      "menu-fg": "#d3d7cf",
+      "menu-fg-2": "rgb(211 215 207 / 0.72)",
+      "menu-fg-3": "rgb(211 215 207 / 0.5)",
+      "menu-sep": "rgb(211 215 207 / 0.35)",
+      "menu-sel": "#eef1ea",
+      "on-menu-sel": "#1d201e",
+      "menu-shadow": "none"
     },
     "dark": {
       "crt": "#f1f4ee",
       "crt-hi": "#ffffff",
-      "crt-mid": "#c2c6be",
-      "crt-lo": "#7d827b",
-      "crt-faint": "#262a27",
-      "crt-ink": "#050605",
+      "crt-mid": "rgb(241 244 238 / 0.72)",
+      "crt-lo": "rgb(241 244 238 / 0.45)",
+      "crt-faint": "rgb(241 244 238 / 0.16)",
+      "crt-ink": "#060706",
       "crt-glow": "0 0 1px rgb(255 255 255 / 0.95), 0 0 4px rgb(235 242 230 / 0.5), 0 0 10px rgb(220 230 215 / 0.22)",
       "crt-glow-box": "0 0 4px rgb(235 242 230 / 0.35), inset 0 0 3px rgb(235 242 230 / 0.15)",
       "crt-blur": "0.15px",
       "crt-scan": "rgb(0 0 0 / 0.34)",
       "crt-vignette": "rgb(0 0 0 / 0.68)",
       "crt-field": "#060706",
-      "crt-field-hi": "#121513",
-      "crt-bezel": "#141413",
-      "video-a": "#4a4f49",
-      "video-b": "#1f231f",
+      "crt-field-hi": "rgb(241 244 238 / 0.06)",
+      "video-a": "rgb(241 244 238 / 0.3)",
+      "video-b": "rgb(241 244 238 / 0.14)",
       "bg": "#060706",
       "surface": "#060706",
-      "surface-2": "#0d0f0d",
-      "surface-3": "#262a27",
+      "surface-2": "transparent",
+            "surface-3": "rgb(241 244 238 / 0.16)",
       "fg": "#f1f4ee",
-      "fg-2": "#c2c6be",
-      "fg-3": "#8d928a",
-      "border": "#c2c6be",
-      "divider": "#4a4f49",
+      "fg-2": "rgb(241 244 238 / 0.72)",
+      "fg-3": "rgb(241 244 238 / 0.5)",
+      "border": "rgb(241 244 238 / 0.72)",
+      "divider": "rgb(241 244 238 / 0.35)",
       "accent": "#ffffff",
-      "on-accent": "#050605",
-      "accent-soft": "#262a27",
+      "on-accent": "#060706",
+      "accent-soft": "rgb(241 244 238 / 0.16)",
       "danger": "#ffffff",
       "warning": "#ffffff",
       "success": "#f1f4ee",
-      "info": "#c2c6be",
+      "info": "rgb(241 244 238 / 0.72)",
       "field-bg": "#060706",
-      "field-border": "#c2c6be",
-      "scrim": "rgb(0 0 0 / 0.66)",
+      "field-border": "rgb(241 244 238 / 0.72)",
+      "scrim": "rgb(6 7 6 / 0.6)",
       "chrome-bg": "#060706",
       "chrome-fg": "#f1f4ee",
       "color-red": "#ffffff",
-      "color-orange": "#f6f8f3",
+      "color-orange": "#ffffff",
       "color-yellow": "#ffffff",
       "color-green": "#f1f4ee",
-      "color-mint": "#dde1d9",
-      "color-teal": "#ced2ca",
-      "color-cyan": "#dde1d9",
-      "color-blue": "#c2c6be",
-      "color-indigo": "#a6aba3",
-      "color-purple": "#a6aba3",
-      "color-pink": "#f6f8f3",
-      "color-brown": "#7d827b",
-      "color-gray": "#7d827b",
+      "color-mint": "#f1f4ee",
+      "color-teal": "#f1f4ee",
+      "color-cyan": "#f1f4ee",
+      "color-blue": "#f1f4ee",
+      "color-indigo": "#f1f4ee",
+      "color-purple": "#f1f4ee",
+      "color-pink": "#ffffff",
+      "color-brown": "rgb(241 244 238 / 0.6)",
+      "color-gray": "rgb(241 244 238 / 0.6)",
       "chart-1": "#f1f4ee",
-      "chart-2": "#c2c6be",
-      "chart-3": "#ffffff",
-      "chart-4": "#8d928a",
-      "chart-5": "#dde1d9",
-      "chart-6": "#7d827b",
-      "note": "#262a27",
+      "chart-2": "#ffffff",
+      "chart-3": "rgb(241 244 238 / 0.72)",
+      "chart-4": "rgb(241 244 238 / 0.5)",
+      "chart-5": "#ffffff",
+      "chart-6": "rgb(241 244 238 / 0.6)",
+      "note": "rgb(241 244 238 / 0.16)",
       "code-bg": "#060706",
       "code-fg": "#f1f4ee",
       "code-kw": "#ffffff",
-      "code-str": "#dde1d9",
+      "code-str": "rgb(241 244 238 / 0.72)",
       "code-num": "#ffffff",
-      "code-comment": "#8d928a",
+      "code-comment": "rgb(241 244 238 / 0.5)",
       "code-fn": "#ffffff",
-      "code-type": "#dde1d9",
+      "code-type": "rgb(241 244 238 / 0.72)",
       "term-bg": "#060706",
       "term-fg": "#f1f4ee",
       "term-prompt": "#ffffff",
-      "grid-line": "#262a27",
+      "grid-line": "rgb(241 244 238 / 0.16)",
       "map-land": "#060706",
       "map-water": "#060706",
       "map-park": "#060706",
-      "map-road": "#7d827b"
+      "map-road": "rgb(241 244 238 / 0.45)",
+      "callout": "#ffffff",
+      "on-callout": "#060706",
+      "marquee": "#ffffff",
+      "desktop": "#060706",
+      "menubar-bg": "#060706",
+      "menubar-fg": "#f1f4ee",
+      "menubar-sel": "#ffffff",
+      "menu-bg": "#060706",
+      "menu-fg": "#f1f4ee",
+      "menu-fg-2": "rgb(241 244 238 / 0.72)",
+      "menu-fg-3": "rgb(241 244 238 / 0.5)",
+      "menu-sep": "rgb(241 244 238 / 0.35)",
+      "menu-sel": "#ffffff",
+      "on-menu-sel": "#060706"
     }
+  },
+  "period": {
+    "palette": {
+      "light": ["#1d201e", "#d3d7cf", "#eef1ea"],
+      "dark": ["#060706", "#f1f4ee", "#ffffff"]
+    },
+    "icons": {
+
+    },
+    "iconFallback": "text",
+    "imagery": "placeholder"
   },
   "elements": {
     "Display": {
       "role": "card",
       "params": ["title"],
       "attrs": {"file": "title", "viewspec": "status", "location": "subtitle"},
-      "doc": "The whole CRT display as the TV camera saw it: Display(file: \"<ARC>LIST,1\", viewspec: \"abm\") { … } header: { FeedbackLine(…) }"
+      "doc": "The whole CRT display as the TV camera saw it: Display(file: \"<ARC>LIST,1\", viewspec: \"abm\") { … } header: { FeedbackLine(…) }",
+      "sample": "Display(file: \"<ARC>NOTES, 1\", viewspec: \"abm\") {\n  StatementFile {\n    Statement(\"first statement\") { Statement(\"a sub-statement\") }\n    Statement(\"second statement\")\n  }\n} header: {\n  FeedbackLine(\"\") { Echo(\"\"); Spacer(); Register(\"ARC 940\") }\n}\n.frame(width: 460, height: 220)"
     },
     "Screen": {
       "role": "card",
       "params": ["title"],
       "attrs": {"file": "title", "viewspec": "status", "location": "subtitle"},
-      "doc": "Alias of Display"
+      "doc": "Alias of Display",
+      "sample": "Screen(file: \"<ARC>NOTES, 1\", viewspec: \"abm\") {\n  StatementFile { Statement(\"first statement\"); Statement(\"second statement\") }\n} header: {\n  FeedbackLine(\"\") { Echo(\"\"); Spacer(); Register(\"ARC 940\") }\n}\n.frame(width: 460, height: 180)"
     },
     "DisplayArea": {
       "role": "card",
@@ -235,7 +279,8 @@
       "defaults": {"variant": "area"},
       "attrs": {"file": "title", "viewspec": "status"},
       "variants": ["area", "bare"],
-      "doc": "One display area (window) of a split screen, its file address in the top rule: DisplayArea(\"<ARC>PLAN,3\", viewspec: \"bm\") { … }"
+      "doc": "One display area (window) of a split screen, its file address in the top rule: DisplayArea(\"<ARC>PLAN,3\", viewspec: \"bm\") { … }",
+      "sample": "DisplayArea(\"<ARC>PLAN, 3\", viewspec: \"bm\") {\n  StatementFile { Statement(\"tables\"); Statement(\"signs\") }\n}\n.frame(width: 300)"
     },
     "Window": {
       "role": "card",
@@ -243,151 +288,178 @@
       "defaults": {"variant": "area"},
       "attrs": {"file": "title", "viewspec": "status"},
       "variants": ["area", "bare"],
-      "doc": "Alias of DisplayArea"
+      "doc": "Alias of DisplayArea",
+      "sample": "Window(\"<ARC>PLAN, 3\", viewspec: \"bm\") {\n  StatementFile { Statement(\"tables\"); Statement(\"signs\") }\n}\n.frame(width: 300)"
     },
     "SplitScreen": {
       "role": "split",
-      "doc": "Display areas side by side (or stacked with orientation: .vertical), split by a single drawn line"
+      "doc": "Display areas side by side (or stacked with orientation: .vertical), split by a single drawn line",
+      "sample": "SplitScreen() {\n  DisplayArea(\"<ARC>PLAN, 1\") { Text(\"the left area\") }\n  DisplayArea(\"<ARC>PLAN, 2\") { Text(\"the right area\") }\n}\n.frame(width: 460, height: 120)"
     },
     "FeedbackLine": {
       "role": "toolbar",
       "params": ["title"],
-      "doc": "The command feedback line at the top of the screen: the command being composed, then the echo: FeedbackLine(\"INSERT STATEMENT\") { Echo(\"fresh bread\") }"
+      "doc": "The command feedback line at the top of the screen: the command being composed, then the echo: FeedbackLine(\"INSERT STATEMENT\") { Echo(\"fresh bread\") }",
+      "sample": "FeedbackLine(\"INSERT STATEMENT\") { Echo(\"fresh bread\"); Spacer(); Register(\"ARC 940\") }.frame(width: 460)"
     },
     "CommandFeedback": {
       "role": "toolbar",
       "params": ["title"],
-      "doc": "Alias of FeedbackLine"
+      "doc": "Alias of FeedbackLine",
+      "sample": "CommandFeedback(\"JUMP LINK\") { Echo(\"PANTRY, 1c\") }.frame(width: 360)"
     },
     "Echo": {
       "role": "text",
       "params": ["content"],
       "defaults": {"variant": "echo"},
-      "doc": "Characters echoed as they are typed on the keyset, ending in the underline cursor: Echo(\"2b\")"
+      "doc": "Characters echoed as they are typed on the keyset, ending in the underline cursor: Echo(\"2b\")",
+      "sample": "Echo(\"2b\")"
     },
     "CommandWord": {
       "role": "text",
       "params": ["content"],
       "defaults": {"variant": "command"},
-      "doc": "One command word (verb or noun) as shown in the feedback line: CommandWord(\"JUMP\")"
+      "doc": "One command word (verb or noun) as shown in the feedback line: CommandWord(\"JUMP\")",
+      "sample": "CommandWord(\"JUMP\")"
     },
     "ViewSpec": {
       "role": "text",
       "params": ["content"],
       "defaults": {"variant": "viewspec"},
-      "doc": "The current view-specification letters, shown dim: ViewSpec(\"abm\")"
+      "doc": "The current view-specification letters, shown dim: ViewSpec(\"abm\")",
+      "sample": "ViewSpec(\"abm\")"
     },
     "Register": {
       "role": "text",
       "params": ["content"],
       "defaults": {"variant": "register"},
-      "doc": "A name register or status slot at the edge of the feedback line: Register(\"BUG 2c\")"
+      "doc": "A name register or status slot at the edge of the feedback line: Register(\"BUG 2c\")",
+      "sample": "Register(\"BUG 2c\")"
     },
     "SystemMessage": {
       "role": "text",
       "params": ["content"],
       "defaults": {"variant": "message"},
-      "doc": "A short system reply in the feedback area, set in inverse: SystemMessage(\"FILE LOADED\")"
+      "doc": "A short system reply in the feedback area, set in inverse: SystemMessage(\"FILE LOADED\")",
+      "sample": "SystemMessage(\"FILE LOADED\")"
     },
     "StatementFile": {
       "role": "tree",
       "attrs": {"levels": "level", "lines": "density", "numbers": "labelStyle"},
-      "doc": "A structured file of hierarchical statements, numbered 1, 1a, 1a1 … automatically · view specs: levels: 1…4, lines: 1 (first line only), numbers: false"
+      "doc": "A structured file of hierarchical statements, numbered 1, 1a, 1a1 … automatically · view specs: levels: 1…4, lines: 1 (first line only), numbers: false",
+      "sample": "StatementFile() {\n  Statement(\"produce\") { Statement(\"apples\"); Statement(\"carrots\") }\n  Statement(\"bakery\") { Statement(\"rye loaf\") }\n}"
     },
     "Outline": {
       "role": "tree",
       "attrs": {"levels": "level", "lines": "density", "numbers": "labelStyle"},
-      "doc": "Alias of StatementFile"
+      "doc": "Alias of StatementFile",
+      "sample": "Outline() {\n  Statement(\"produce\") { Statement(\"apples\"); Statement(\"carrots\") }\n  Statement(\"bakery\")\n}"
     },
     "Statement": {
       "role": "treeitem",
       "params": ["label"],
       "attrs": {"number": "detail", "text": "label"},
-      "doc": "One statement; nest Statements for sub-statements. number: \"3b\" overrides the automatic number · .selected() intensifies it"
+      "doc": "One statement; nest Statements for sub-statements. number: \"3b\" overrides the automatic number · .selected() intensifies it",
+      "sample": "Statement(\"rolls for Sunday\", number: \"2b\", selected: true)"
     },
     "StatementLink": {
       "role": "link",
       "params": ["label"],
       "defaults": {"variant": "statement"},
       "variants": ["statement", "file"],
-      "doc": "A link to another statement, shown in parentheses: StatementLink(\"2b\") → (2b)"
+      "doc": "A link to another statement, shown in parentheses: StatementLink(\"2b\") → (2b)",
+      "sample": "StatementLink(\"2b\")"
     },
     "FileLink": {
       "role": "link",
       "params": ["label"],
       "defaults": {"variant": "file"},
       "variants": ["statement", "file"],
-      "doc": "A link to a statement in another file, shown in parentheses: FileLink(\"ARC, PLAN, 3a\") → (ARC, PLAN, 3a)"
+      "doc": "A link to a statement in another file, shown in parentheses: FileLink(\"ARC, PLAN, 3a\") → (ARC, PLAN, 3a)",
+      "sample": "FileLink(\"ARC, PLAN, 3a\")"
     },
     "Marker": {
       "role": "text",
       "params": ["content"],
       "defaults": {"variant": "marker"},
-      "doc": "A named marker set on a character, shown as a small tag: Marker(\"m\")"
+      "doc": "A named marker set on a character, shown as a small tag: Marker(\"m\")",
+      "sample": "Marker(\"m\")"
     },
     "Bug": {
       "role": "pointer",
       "defaults": {"kind": "bug"},
-      "doc": "The tracking spot moved by the mouse: a short upward arrow · use inline in a statement, or .position(x:y:) in a ZStack/Drawing"
+      "doc": "The tracking spot moved by the mouse: a short upward arrow · use inline in a statement, or .position(x:y:) in a ZStack/Drawing",
+      "sample": "Bug()"
     },
     "PartnerBug": {
       "role": "pointer",
       "defaults": {"kind": "partner"},
-      "doc": "A second user's tracking spot on a shared screen, drawn hollow"
+      "doc": "A second user's tracking spot on a shared screen, drawn hollow",
+      "sample": "PartnerBug()"
     },
     "CommandButton": {
       "role": "button",
       "params": ["label"],
-      "doc": "A command word set in brackets — there were no on-screen buttons; this stands for a keyset command: CommandButton(\"JUMP\")"
+      "doc": "A command word set in brackets — there were no on-screen buttons; this stands for a keyset command: CommandButton(\"JUMP\")",
+      "sample": "CommandButton(\"JUMP\")"
     },
     "Chord": {
       "role": "kbd",
       "params": ["keys"],
-      "doc": "A five-key keyset chord as typed (keys pressed together): Chord([\"·\",\"█\",\"·\",\"█\",\"·\"]) or Chord(\"d\")"
+      "doc": "A five-key keyset chord as typed (keys pressed together): Chord([\"·\",\"█\",\"·\",\"█\",\"·\"]) or Chord(\"d\")",
+      "sample": "Chord(\"d\")"
     },
     "Drawing": {
       "role": "canvas",
-      "doc": "A vector drawing area; place Strokes, Nodes and labels with .position(x:y:)"
+      "doc": "A vector drawing area; place Strokes, Nodes and labels with .position(x:y:)",
+      "sample": "Drawing() {\n  Node(\"PLAN\").position(x: 120, y: 24)\n  Stroke().frame(width: 60, height: 2).rotationEffect(.degrees(90)).position(x: 120, y: 70)\n  Node(\"1 fair\").position(x: 120, y: 116)\n}\n.frame(width: 240, height: 140)"
     },
     "Stroke": {
       "role": "shape",
       "defaults": {"variant": "line"},
       "variants": ["line", "dashed"],
-      "doc": "A drawn vector line: Stroke().frame(width: 120, height: 2).rotationEffect(.degrees(30)).position(x:y:)"
+      "doc": "A drawn vector line: Stroke().frame(width: 120, height: 2).rotationEffect(.degrees(30)).position(x:y:)",
+      "sample": "Stroke().frame(width: 120, height: 2)"
     },
     "Node": {
       "role": "text",
       "params": ["content"],
       "defaults": {"variant": "node"},
-      "doc": "A boxed label in a diagram: Node(\"library\")"
+      "doc": "A boxed label in a diagram: Node(\"library\")",
+      "sample": "Node(\"library\")"
     },
     "RouteMap": {
       "role": "map",
-      "doc": "A line-drawn map with stops and the route between them: RouteMap(pins: [(20, 30, \"library\")], route: true)"
+      "doc": "A line-drawn map with stops and the route between them: RouteMap(pins: [(20, 30, \"library\")], route: true)",
+      "sample": "RouteMap(pins: [(20, 70, \"home\"), (50, 30, \"library\"), (80, 60, \"market\")], route: true).frame(width: 320, height: 200)"
     },
     "VideoInset": {
       "role": "placeholder",
       "params": ["label"],
       "defaults": {"variant": "inset"},
       "variants": ["inset", "overlay"],
-      "doc": "The television picture of a person mixed into the display: VideoInset(\"camera 2 — remote site\") · .variant(.overlay) superimposes it translucently"
+      "doc": "The television picture of a person mixed into the display: VideoInset(\"camera 2 — remote site\") · .variant(.overlay) superimposes it translucently",
+      "sample": "VideoInset(\"camera 2 — remote site\").frame(width: 240, height: 170)"
     },
     "Heading": {
       "role": "text",
       "params": ["content"],
       "defaults": {"font": "title3"},
-      "doc": "A larger line of text"
+      "doc": "A larger line of text",
+      "sample": "Heading(\"stops\")"
     },
     "Caption": {
       "role": "text",
       "params": ["content"],
       "defaults": {"font": "caption"},
-      "doc": "Dim fine print"
+      "doc": "Dim fine print",
+      "sample": "Caption(\"about 2.4 miles, on foot\")"
     },
     "Rule": {
       "role": "divider",
       "params": ["label"],
-      "doc": "A drawn horizontal line; Rule(\"label\") sets text into it"
+      "doc": "A drawn horizontal line; Rule(\"label\") sets text into it",
+      "sample": "Rule(\"ERRANDS\").frame(width: 240)"
     }
   }
 }

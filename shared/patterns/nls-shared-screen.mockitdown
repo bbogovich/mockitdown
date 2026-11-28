@@ -1,0 +1,29 @@
+Display(file: "<ARC>PLAN, 1", viewspec: "bm") {
+  SplitScreen {
+    DisplayArea("<ARC>PLAN, 1", viewspec: "bm") {
+      StatementFile(levels: 2) {
+        Statement("Saturday: fair for the school") {
+          Statement("tables — six borrowed, two missing") { Bug() }
+          Statement("signs to paint (2b)")
+        }
+        Statement("people") {
+          Statement("Ada takes the cake stall")
+          Statement("Ben takes the raffle") { PartnerBug() }
+        }
+      }
+    }
+    DisplayArea("<ARC>PLAN, 2b", viewspec: "atm") {
+      StatementFile(levels: 1, lines: 1) {
+        Statement("signs: three for the gate, one for the hall, one by the road, all on card")
+        Statement("paint: borrow from the art room")
+        Statement("deadline Friday noon")
+      }
+    }
+  }
+} header: {
+  FeedbackLine("SHARE SCREEN") {
+    Echo("control: you")
+    Spacer()
+    Register("ARC 940")
+  }
+}

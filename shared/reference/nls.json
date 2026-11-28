@@ -38,7 +38,7 @@
    "variants": [],
    "doc": "Dim fine print",
    "own": true,
-   "sample": "Caption(\"Content\")",
+   "sample": "Caption(\"about 2.4 miles, on foot\")",
    "variants_sample": null
   },
   {
@@ -51,7 +51,7 @@
    "variants": [],
    "doc": "A five-key keyset chord as typed (keys pressed together): Chord([\"·\",\"█\",\"·\",\"█\",\"·\"]) or Chord(\"d\")",
    "own": true,
-   "sample": "Chord([\"⌘\", \"K\"])",
+   "sample": "Chord(\"d\")",
    "variants_sample": null
   },
   {
@@ -64,7 +64,7 @@
    "variants": [],
    "doc": "A command word set in brackets — there were no on-screen buttons; this stands for a keyset command: CommandButton(\"JUMP\")",
    "own": true,
-   "sample": "CommandButton(\"Label\")",
+   "sample": "CommandButton(\"JUMP\")",
    "variants_sample": null
   },
   {
@@ -77,7 +77,7 @@
    "variants": [],
    "doc": "Alias of FeedbackLine",
    "own": true,
-   "sample": "CommandFeedback(\"Title\") { Button(\"Save\"); Button(\"Share\") }",
+   "sample": "CommandFeedback(\"JUMP LINK\") { Echo(\"PANTRY, 1c\") }.frame(width: 360)",
    "variants_sample": null
   },
   {
@@ -92,7 +92,7 @@
    "variants": [],
    "doc": "One command word (verb or noun) as shown in the feedback line: CommandWord(\"JUMP\")",
    "own": true,
-   "sample": "CommandWord(\"Content\")",
+   "sample": "CommandWord(\"JUMP\")",
    "variants_sample": null
   },
   {
@@ -105,7 +105,7 @@
    "variants": [],
    "doc": "The whole CRT display as the TV camera saw it: Display(file: \"<ARC>LIST,1\", viewspec: \"abm\") { … } header: { FeedbackLine(…) }",
    "own": true,
-   "sample": "Display(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "Display(file: \"<ARC>NOTES, 1\", viewspec: \"abm\") {\n  StatementFile {\n    Statement(\"first statement\") { Statement(\"a sub-statement\") }\n    Statement(\"second statement\")\n  }\n} header: {\n  FeedbackLine(\"\") { Echo(\"\"); Spacer(); Register(\"ARC 940\") }\n}\n.frame(width: 460, height: 220)",
    "variants_sample": null
   },
   {
@@ -123,8 +123,8 @@
    ],
    "doc": "One display area (window) of a split screen, its file address in the top rule: DisplayArea(\"<ARC>PLAN,3\", viewspec: \"bm\") { … }",
    "own": true,
-   "sample": "DisplayArea(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DisplayArea(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"area\"); Text(\"area\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DisplayArea(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"bare\"); Text(\"bare\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "sample": "DisplayArea(\"<ARC>PLAN, 3\", viewspec: \"bm\") {\n  StatementFile { Statement(\"tables\"); Statement(\"signs\") }\n}\n.frame(width: 300)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DisplayArea(\"<ARC>PLAN, 3\", viewspec: \"bm\") {\n      StatementFile { Statement(\"tables\"); Statement(\"signs\") }\n    }\n    .frame(width: 300).variant(\"area\"); Text(\"area\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DisplayArea(\"<ARC>PLAN, 3\", viewspec: \"bm\") {\n      StatementFile { Statement(\"tables\"); Statement(\"signs\") }\n    }\n    .frame(width: 300).variant(\"bare\"); Text(\"bare\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "Drawing",
@@ -134,7 +134,7 @@
    "variants": [],
    "doc": "A vector drawing area; place Strokes, Nodes and labels with .position(x:y:)",
    "own": true,
-   "sample": "Drawing() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "sample": "Drawing() {\n  Node(\"PLAN\").position(x: 120, y: 24)\n  Stroke().frame(width: 60, height: 2).rotationEffect(.degrees(90)).position(x: 120, y: 70)\n  Node(\"1 fair\").position(x: 120, y: 116)\n}\n.frame(width: 240, height: 140)",
    "variants_sample": null
   },
   {
@@ -149,7 +149,7 @@
    "variants": [],
    "doc": "Characters echoed as they are typed on the keyset, ending in the underline cursor: Echo(\"2b\")",
    "own": true,
-   "sample": "Echo(\"Content\")",
+   "sample": "Echo(\"2b\")",
    "variants_sample": null
   },
   {
@@ -162,7 +162,7 @@
    "variants": [],
    "doc": "The command feedback line at the top of the screen: the command being composed, then the echo: FeedbackLine(\"INSERT STATEMENT\") { Echo(\"fresh bread\") }",
    "own": true,
-   "sample": "FeedbackLine(\"Title\") { Button(\"Save\"); Button(\"Share\") }",
+   "sample": "FeedbackLine(\"INSERT STATEMENT\") { Echo(\"fresh bread\"); Spacer(); Register(\"ARC 940\") }.frame(width: 460)",
    "variants_sample": null
   },
   {
@@ -180,8 +180,8 @@
    ],
    "doc": "A link to a statement in another file, shown in parentheses: FileLink(\"ARC, PLAN, 3a\") → (ARC, PLAN, 3a)",
    "own": true,
-   "sample": "FileLink(\"Label\")",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { FileLink(\"Label\").variant(\"statement\"); Text(\"statement\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileLink(\"Label\").variant(\"file\"); Text(\"file\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "sample": "FileLink(\"ARC, PLAN, 3a\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { FileLink(\"ARC, PLAN, 3a\").variant(\"statement\"); Text(\"statement\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileLink(\"ARC, PLAN, 3a\").variant(\"file\"); Text(\"file\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "Heading",
@@ -195,7 +195,7 @@
    "variants": [],
    "doc": "A larger line of text",
    "own": true,
-   "sample": "Heading(\"Content\")",
+   "sample": "Heading(\"stops\")",
    "variants_sample": null
   },
   {
@@ -210,7 +210,7 @@
    "variants": [],
    "doc": "A named marker set on a character, shown as a small tag: Marker(\"m\")",
    "own": true,
-   "sample": "Marker(\"Content\")",
+   "sample": "Marker(\"m\")",
    "variants_sample": null
   },
   {
@@ -225,7 +225,7 @@
    "variants": [],
    "doc": "A boxed label in a diagram: Node(\"library\")",
    "own": true,
-   "sample": "Node(\"Content\")",
+   "sample": "Node(\"library\")",
    "variants_sample": null
   },
   {
@@ -236,7 +236,7 @@
    "variants": [],
    "doc": "Alias of StatementFile",
    "own": true,
-   "sample": "Outline() { TreeItem(\"Folder\") { TreeItem(\"File\") } }",
+   "sample": "Outline() {\n  Statement(\"produce\") { Statement(\"apples\"); Statement(\"carrots\") }\n  Statement(\"bakery\")\n}",
    "variants_sample": null
   },
   {
@@ -264,7 +264,7 @@
    "variants": [],
    "doc": "A name register or status slot at the edge of the feedback line: Register(\"BUG 2c\")",
    "own": true,
-   "sample": "Register(\"Content\")",
+   "sample": "Register(\"BUG 2c\")",
    "variants_sample": null
   },
   {
@@ -275,7 +275,7 @@
    "variants": [],
    "doc": "A line-drawn map with stops and the route between them: RouteMap(pins: [(20, 30, \"library\")], route: true)",
    "own": true,
-   "sample": "RouteMap().frame(width: 160, height: 96)",
+   "sample": "RouteMap(pins: [(20, 70, \"home\"), (50, 30, \"library\"), (80, 60, \"market\")], route: true).frame(width: 320, height: 200)",
    "variants_sample": null
   },
   {
@@ -288,7 +288,7 @@
    "variants": [],
    "doc": "A drawn horizontal line; Rule(\"label\") sets text into it",
    "own": true,
-   "sample": "Rule(\"Label\")",
+   "sample": "Rule(\"ERRANDS\").frame(width: 240)",
    "variants_sample": null
   },
   {
@@ -301,7 +301,7 @@
    "variants": [],
    "doc": "Alias of Display",
    "own": true,
-   "sample": "Screen(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "Screen(file: \"<ARC>NOTES, 1\", viewspec: \"abm\") {\n  StatementFile { Statement(\"first statement\"); Statement(\"second statement\") }\n} header: {\n  FeedbackLine(\"\") { Echo(\"\"); Spacer(); Register(\"ARC 940\") }\n}\n.frame(width: 460, height: 180)",
    "variants_sample": null
   },
   {
@@ -312,7 +312,7 @@
    "variants": [],
    "doc": "Display areas side by side (or stacked with orientation: .vertical), split by a single drawn line",
    "own": true,
-   "sample": "SplitScreen() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "SplitScreen() {\n  DisplayArea(\"<ARC>PLAN, 1\") { Text(\"the left area\") }\n  DisplayArea(\"<ARC>PLAN, 2\") { Text(\"the right area\") }\n}\n.frame(width: 460, height: 120)",
    "variants_sample": null
   },
   {
@@ -325,7 +325,7 @@
    "variants": [],
    "doc": "One statement; nest Statements for sub-statements. number: \"3b\" overrides the automatic number · .selected() intensifies it",
    "own": true,
-   "sample": "Statement(\"Label\")",
+   "sample": "Statement(\"rolls for Sunday\", number: \"2b\", selected: true)",
    "variants_sample": null
   },
   {
@@ -336,7 +336,7 @@
    "variants": [],
    "doc": "A structured file of hierarchical statements, numbered 1, 1a, 1a1 … automatically · view specs: levels: 1…4, lines: 1 (first line only), numbers: false",
    "own": true,
-   "sample": "StatementFile() { TreeItem(\"Folder\") { TreeItem(\"File\") } }",
+   "sample": "StatementFile() {\n  Statement(\"produce\") { Statement(\"apples\"); Statement(\"carrots\") }\n  Statement(\"bakery\") { Statement(\"rye loaf\") }\n}",
    "variants_sample": null
   },
   {
@@ -354,8 +354,8 @@
    ],
    "doc": "A link to another statement, shown in parentheses: StatementLink(\"2b\") → (2b)",
    "own": true,
-   "sample": "StatementLink(\"Label\")",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { StatementLink(\"Label\").variant(\"statement\"); Text(\"statement\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { StatementLink(\"Label\").variant(\"file\"); Text(\"file\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "sample": "StatementLink(\"2b\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { StatementLink(\"2b\").variant(\"statement\"); Text(\"statement\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { StatementLink(\"2b\").variant(\"file\"); Text(\"file\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "Stroke",
@@ -370,8 +370,8 @@
    ],
    "doc": "A drawn vector line: Stroke().frame(width: 120, height: 2).rotationEffect(.degrees(30)).position(x:y:)",
    "own": true,
-   "sample": "Stroke().frame(width: 160, height: 96)",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Stroke().variant(\"line\").frame(width: 160, height: 96); Text(\"line\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Stroke().variant(\"dashed\").frame(width: 160, height: 96); Text(\"dashed\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "sample": "Stroke().frame(width: 120, height: 2)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Stroke().frame(width: 120, height: 2).variant(\"line\"); Text(\"line\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Stroke().frame(width: 120, height: 2).variant(\"dashed\"); Text(\"dashed\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "SystemMessage",
@@ -385,7 +385,7 @@
    "variants": [],
    "doc": "A short system reply in the feedback area, set in inverse: SystemMessage(\"FILE LOADED\")",
    "own": true,
-   "sample": "SystemMessage(\"Content\")",
+   "sample": "SystemMessage(\"FILE LOADED\")",
    "variants_sample": null
   },
   {
@@ -403,8 +403,8 @@
    ],
    "doc": "The television picture of a person mixed into the display: VideoInset(\"camera 2 — remote site\") · .variant(.overlay) superimposes it translucently",
    "own": true,
-   "sample": "VideoInset(\"Label\").frame(width: 160, height: 96)",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { VideoInset(\"Label\").variant(\"inset\").frame(width: 160, height: 96); Text(\"inset\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { VideoInset(\"Label\").variant(\"overlay\").frame(width: 160, height: 96); Text(\"overlay\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "sample": "VideoInset(\"camera 2 — remote site\").frame(width: 240, height: 170)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { VideoInset(\"camera 2 — remote site\").frame(width: 240, height: 170).variant(\"inset\"); Text(\"inset\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { VideoInset(\"camera 2 — remote site\").frame(width: 240, height: 170).variant(\"overlay\"); Text(\"overlay\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "ViewSpec",
@@ -418,7 +418,7 @@
    "variants": [],
    "doc": "The current view-specification letters, shown dim: ViewSpec(\"abm\")",
    "own": true,
-   "sample": "ViewSpec(\"Content\")",
+   "sample": "ViewSpec(\"abm\")",
    "variants_sample": null
   },
   {
@@ -436,8 +436,8 @@
    ],
    "doc": "Alias of DisplayArea",
    "own": true,
-   "sample": "Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"area\"); Text(\"area\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"bare\"); Text(\"bare\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "sample": "Window(\"<ARC>PLAN, 3\", viewspec: \"bm\") {\n  StatementFile { Statement(\"tables\"); Statement(\"signs\") }\n}\n.frame(width: 300)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"<ARC>PLAN, 3\", viewspec: \"bm\") {\n      StatementFile { Statement(\"tables\"); Statement(\"signs\") }\n    }\n    .frame(width: 300).variant(\"area\"); Text(\"area\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"<ARC>PLAN, 3\", viewspec: \"bm\") {\n      StatementFile { Statement(\"tables\"); Statement(\"signs\") }\n    }\n    .frame(width: 300).variant(\"bare\"); Text(\"bare\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "Accordion",

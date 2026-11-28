@@ -36,7 +36,7 @@ Dim fine print
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>font: &quot;caption&quot;</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Caption("Content")
+Caption("about 2.4 miles, on foot")
 ```
 
 </div>
@@ -50,7 +50,7 @@ A five-key keyset chord as typed (keys pressed together): Chord(["·","█","·"
 <p class="ref-props">role <code>kbd</code> · arguments <code>keys</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Chord(["⌘", "K"])
+Chord("d")
 ```
 
 </div>
@@ -64,7 +64,7 @@ A command word set in brackets — there were no on-screen buttons; this stands 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-CommandButton("Label")
+CommandButton("JUMP")
 ```
 
 </div>
@@ -78,7 +78,7 @@ Alias of FeedbackLine
 <p class="ref-props">role <code>toolbar</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-CommandFeedback("Title") { Button("Save"); Button("Share") }
+CommandFeedback("JUMP LINK") { Echo("PANTRY, 1c") }.frame(width: 360)
 ```
 
 </div>
@@ -92,7 +92,7 @@ One command word (verb or noun) as shown in the feedback line: CommandWord("JUMP
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>variant: &quot;command&quot;</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-CommandWord("Content")
+CommandWord("JUMP")
 ```
 
 </div>
@@ -106,7 +106,15 @@ The whole CRT display as the TV camera saw it: Display(file: "<ARC>LIST,1", view
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Display("Title") { Text("Content"); Button("Action") }
+Display(file: "<ARC>NOTES, 1", viewspec: "abm") {
+  StatementFile {
+    Statement("first statement") { Statement("a sub-statement") }
+    Statement("second statement")
+  }
+} header: {
+  FeedbackLine("") { Echo(""); Spacer(); Register("ARC 940") }
+}
+.frame(width: 460, height: 220)
 ```
 
 </div>
@@ -121,8 +129,14 @@ One display area (window) of a split screen, its file address in the top rule: D
 
 ```mockitdown pack="nls" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { DisplayArea("Title") { Text("Content"); Button("Action") }.variant("area"); Text("area").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { DisplayArea("Title") { Text("Content"); Button("Action") }.variant("bare"); Text("bare").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { DisplayArea("<ARC>PLAN, 3", viewspec: "bm") {
+      StatementFile { Statement("tables"); Statement("signs") }
+    }
+    .frame(width: 300).variant("area"); Text("area").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { DisplayArea("<ARC>PLAN, 3", viewspec: "bm") {
+      StatementFile { Statement("tables"); Statement("signs") }
+    }
+    .frame(width: 300).variant("bare"); Text("bare").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -137,7 +151,12 @@ A vector drawing area; place Strokes, Nodes and labels with .position(x:y:)
 <p class="ref-props">role <code>canvas</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Drawing() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+Drawing() {
+  Node("PLAN").position(x: 120, y: 24)
+  Stroke().frame(width: 60, height: 2).rotationEffect(.degrees(90)).position(x: 120, y: 70)
+  Node("1 fair").position(x: 120, y: 116)
+}
+.frame(width: 240, height: 140)
 ```
 
 </div>
@@ -151,7 +170,7 @@ Characters echoed as they are typed on the keyset, ending in the underline curso
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>variant: &quot;echo&quot;</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Echo("Content")
+Echo("2b")
 ```
 
 </div>
@@ -165,7 +184,7 @@ The command feedback line at the top of the screen: the command being composed, 
 <p class="ref-props">role <code>toolbar</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-FeedbackLine("Title") { Button("Save"); Button("Share") }
+FeedbackLine("INSERT STATEMENT") { Echo("fresh bread"); Spacer(); Register("ARC 940") }.frame(width: 460)
 ```
 
 </div>
@@ -180,8 +199,8 @@ A link to a statement in another file, shown in parentheses: FileLink("ARC, PLAN
 
 ```mockitdown pack="nls" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { FileLink("Label").variant("statement"); Text("statement").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { FileLink("Label").variant("file"); Text("file").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { FileLink("ARC, PLAN, 3a").variant("statement"); Text("statement").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { FileLink("ARC, PLAN, 3a").variant("file"); Text("file").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -196,7 +215,7 @@ A larger line of text
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>font: &quot;title3&quot;</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Heading("Content")
+Heading("stops")
 ```
 
 </div>
@@ -210,7 +229,7 @@ A named marker set on a character, shown as a small tag: Marker("m")
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>variant: &quot;marker&quot;</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Marker("Content")
+Marker("m")
 ```
 
 </div>
@@ -224,7 +243,7 @@ A boxed label in a diagram: Node("library")
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>variant: &quot;node&quot;</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Node("Content")
+Node("library")
 ```
 
 </div>
@@ -238,7 +257,10 @@ Alias of StatementFile
 <p class="ref-props">role <code>tree</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Outline() { TreeItem("Folder") { TreeItem("File") } }
+Outline() {
+  Statement("produce") { Statement("apples"); Statement("carrots") }
+  Statement("bakery")
+}
 ```
 
 </div>
@@ -266,7 +288,7 @@ A name register or status slot at the edge of the feedback line: Register("BUG 2
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>variant: &quot;register&quot;</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Register("Content")
+Register("BUG 2c")
 ```
 
 </div>
@@ -280,7 +302,7 @@ A line-drawn map with stops and the route between them: RouteMap(pins: [(20, 30,
 <p class="ref-props">role <code>map</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-RouteMap().frame(width: 160, height: 96)
+RouteMap(pins: [(20, 70, "home"), (50, 30, "library"), (80, 60, "market")], route: true).frame(width: 320, height: 200)
 ```
 
 </div>
@@ -294,7 +316,7 @@ A drawn horizontal line; Rule("label") sets text into it
 <p class="ref-props">role <code>divider</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Rule("Label")
+Rule("ERRANDS").frame(width: 240)
 ```
 
 </div>
@@ -308,7 +330,12 @@ Alias of Display
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Screen("Title") { Text("Content"); Button("Action") }
+Screen(file: "<ARC>NOTES, 1", viewspec: "abm") {
+  StatementFile { Statement("first statement"); Statement("second statement") }
+} header: {
+  FeedbackLine("") { Echo(""); Spacer(); Register("ARC 940") }
+}
+.frame(width: 460, height: 180)
 ```
 
 </div>
@@ -322,7 +349,11 @@ Display areas side by side (or stacked with orientation: .vertical), split by a 
 <p class="ref-props">role <code>split</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-SplitScreen() { Text("Content"); Button("Action") }
+SplitScreen() {
+  DisplayArea("<ARC>PLAN, 1") { Text("the left area") }
+  DisplayArea("<ARC>PLAN, 2") { Text("the right area") }
+}
+.frame(width: 460, height: 120)
 ```
 
 </div>
@@ -336,7 +367,7 @@ One statement; nest Statements for sub-statements. number: "3b" overrides the au
 <p class="ref-props">role <code>treeitem</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-Statement("Label")
+Statement("rolls for Sunday", number: "2b", selected: true)
 ```
 
 </div>
@@ -350,7 +381,10 @@ A structured file of hierarchical statements, numbered 1, 1a, 1a1 … automatica
 <p class="ref-props">role <code>tree</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-StatementFile() { TreeItem("Folder") { TreeItem("File") } }
+StatementFile() {
+  Statement("produce") { Statement("apples"); Statement("carrots") }
+  Statement("bakery") { Statement("rye loaf") }
+}
 ```
 
 </div>
@@ -365,8 +399,8 @@ A link to another statement, shown in parentheses: StatementLink("2b") → (2b)
 
 ```mockitdown pack="nls" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { StatementLink("Label").variant("statement"); Text("statement").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { StatementLink("Label").variant("file"); Text("file").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { StatementLink("2b").variant("statement"); Text("statement").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { StatementLink("2b").variant("file"); Text("file").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -382,8 +416,8 @@ A drawn vector line: Stroke().frame(width: 120, height: 2).rotationEffect(.degre
 
 ```mockitdown pack="nls" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { Stroke().variant("line").frame(width: 160, height: 96); Text("line").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Stroke().variant("dashed").frame(width: 160, height: 96); Text("dashed").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Stroke().frame(width: 120, height: 2).variant("line"); Text("line").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Stroke().frame(width: 120, height: 2).variant("dashed"); Text("dashed").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -398,7 +432,7 @@ A short system reply in the feedback area, set in inverse: SystemMessage("FILE L
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>variant: &quot;message&quot;</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-SystemMessage("Content")
+SystemMessage("FILE LOADED")
 ```
 
 </div>
@@ -413,8 +447,8 @@ The television picture of a person mixed into the display: VideoInset("camera 2 
 
 ```mockitdown pack="nls" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { VideoInset("Label").variant("inset").frame(width: 160, height: 96); Text("inset").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { VideoInset("Label").variant("overlay").frame(width: 160, height: 96); Text("overlay").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { VideoInset("camera 2 — remote site").frame(width: 240, height: 170).variant("inset"); Text("inset").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { VideoInset("camera 2 — remote site").frame(width: 240, height: 170).variant("overlay"); Text("overlay").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -429,7 +463,7 @@ The current view-specification letters, shown dim: ViewSpec("abm")
 <p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>variant: &quot;viewspec&quot;</code></p>
 
 ```mockitdown pack="nls" device="fit" source="true"
-ViewSpec("Content")
+ViewSpec("abm")
 ```
 
 </div>
@@ -444,8 +478,14 @@ Alias of DisplayArea
 
 ```mockitdown pack="nls" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { Window("Title") { Text("Content"); Button("Action") }.variant("area"); Text("area").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Window("Title") { Text("Content"); Button("Action") }.variant("bare"); Text("bare").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Window("<ARC>PLAN, 3", viewspec: "bm") {
+      StatementFile { Statement("tables"); Statement("signs") }
+    }
+    .frame(width: 300).variant("area"); Text("area").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Window("<ARC>PLAN, 3", viewspec: "bm") {
+      StatementFile { Statement("tables"); Statement("signs") }
+    }
+    .frame(width: 300).variant("bare"); Text("bare").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 

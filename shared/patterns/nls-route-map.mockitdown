@@ -1,0 +1,21 @@
+Display(file: "<ARC>ROUTE, 1", viewspec: "bm") {
+  HStack(alignment: .top, spacing: 18) {
+    RouteMap(pins: [(12, 78, "home"), (30, 30, "library"), (55, 22, "bakery"), (80, 42, "market"), (62, 76, "drugstore")],
+             route: true)
+      .frame(width: 600, height: 380)
+    VStack(alignment: .leading, spacing: 10) {
+      Heading("stops")
+      StatementFile {
+        Statement("library") { FileLink("ERRANDS, 1") }
+        Statement("bakery") { FileLink("ERRANDS, 2") }
+        Statement("market") { FileLink("ERRANDS, 3") }
+        Statement("drugstore") { FileLink("ERRANDS, 4") }
+      }
+      Rule()
+      Caption("about 2.4 miles, on foot")
+    }
+    .frame(width: 330)
+  }
+} header: {
+  FeedbackLine("SHOW DRAWING") { Echo("ROUTE"); Spacer(); Register("ARC 940") }
+}

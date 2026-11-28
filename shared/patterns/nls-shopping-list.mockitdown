@@ -1,0 +1,28 @@
+Display(file: "<ARC>ERRANDS, 1") {
+  StatementFile {
+    Statement("produce") {
+      Statement("apples, the tart green kind") {
+        Statement("six if small")
+        Statement("four if large")
+      }
+      Statement("carrots")
+      Statement("lettuce") { StatementLink("3b") }
+    }
+    Statement("bakery") {
+      Statement("rye loaf, sliced")
+      Statement("rolls for Sunday", selected: true) { Bug() }
+    }
+    Statement("market") {
+      Statement("milk, two quarts")
+      Statement("cheese for the salad")
+    }
+    Statement("drugstore")
+  }
+} header: {
+  FeedbackLine("") {
+    Echo("")
+    Spacer()
+    ViewSpec("abm").padding(.leading, 24)
+    Register("ARC 940")
+  }
+}

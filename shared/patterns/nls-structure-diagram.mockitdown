@@ -1,0 +1,25 @@
+Display(file: "<ARC>PLAN, diagram", viewspec: "bm") {
+  Drawing {
+    Node("PLAN").position(x: 450, y: 30)
+    Stroke().frame(width: 244, height: 2).rotationEffect(.degrees(160.4)).position(x: 335, y: 85)
+    Stroke().frame(width: 82, height: 2).rotationEffect(.degrees(90)).position(x: 450, y: 85)
+    Stroke().frame(width: 244, height: 2).rotationEffect(.degrees(19.6)).position(x: 565, y: 85)
+    Node("1 fair").position(x: 220, y: 140)
+    Node("2 people").position(x: 450, y: 140)
+    Node("3 money").position(x: 680, y: 140)
+    Stroke().frame(width: 94, height: 2).rotationEffect(.degrees(129.8)).position(x: 190, y: 195)
+    Stroke().frame(width: 94, height: 2).rotationEffect(.degrees(50.2)).position(x: 250, y: 195)
+    Stroke(variant: .dashed).frame(width: 72, height: 2).rotationEffect(.degrees(90)).position(x: 450, y: 195)
+    Stroke().frame(width: 94, height: 2).rotationEffect(.degrees(129.8)).position(x: 650, y: 195)
+    Stroke().frame(width: 94, height: 2).rotationEffect(.degrees(50.2)).position(x: 710, y: 195)
+    Node("1a tables").position(x: 160, y: 250)
+    Node("1b signs").position(x: 280, y: 250)
+    Node("2a stalls").position(x: 450, y: 250)
+    Node("3a float").position(x: 620, y: 250)
+    Node("3b takings").position(x: 740, y: 250)
+    Bug().position(x: 290, y: 280)
+  }
+  Caption("dashed: a link, not a branch")
+} header: {
+  FeedbackLine("SHOW STRUCTURE") { Echo("levels 2"); Spacer(); Register("ARC 940") }
+}

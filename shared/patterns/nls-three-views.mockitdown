@@ -1,0 +1,67 @@
+Display(file: "<ARC>ERRANDS, 1", viewspec: "cwm") {
+  SplitScreen {
+    DisplayArea("ERRANDS · all", viewspec: "cwm") {
+      StatementFile {
+        Statement("produce — pick up on the way back from the library, the stall closes early on Saturdays") {
+          Statement("apples, the tart green kind, for the pie") {
+            Statement("six if they are small")
+            Statement("four if they are large")
+          }
+          Statement("carrots")
+          Statement("lettuce") { StatementLink("3b") }
+        }
+        Statement("bakery") {
+          Statement("rye loaf, sliced")
+          Statement("rolls for Sunday")
+        }
+        Statement("market — the long list, kept short") {
+          Statement("milk, two quarts")
+          Statement("cheese for the lettuce salad")
+          Statement("coffee") { FileLink("PANTRY, 1c") }
+        }
+        Statement("drugstore") {
+          Statement("film for the camera, 12 exposures")
+        }
+      }
+    }
+    DisplayArea("ERRANDS · 1 level", viewspec: "awm") {
+      StatementFile(levels: 1) {
+        Statement("produce — pick up on the way back from the library, the stall closes early on Saturdays") {
+          Statement("apples, the tart green kind, for the pie")
+        }
+        Statement("bakery") { Statement("rye loaf, sliced") }
+        Statement("market — the long list, kept short") { Statement("milk, two quarts") }
+        Statement("drugstore") { Statement("film for the camera, 12 exposures") }
+      }
+    }
+    DisplayArea("ERRANDS · 2 levels", viewspec: "btn") {
+      StatementFile(levels: 2, lines: 1, numbers: false) {
+        Statement("produce — pick up on the way back from the library, the stall closes early on Saturdays") {
+          Statement("apples, the tart green kind, for the pie") {
+            Statement("six if they are small")
+          }
+          Statement("carrots")
+          Statement("lettuce")
+        }
+        Statement("bakery") {
+          Statement("rye loaf, sliced")
+          Statement("rolls for Sunday")
+        }
+        Statement("market — the long list, kept short") {
+          Statement("milk, two quarts")
+          Statement("cheese for the lettuce salad")
+          Statement("coffee")
+        }
+        Statement("drugstore") {
+          Statement("film for the camera, 12 exposures")
+        }
+      }
+    }
+  }
+} header: {
+  FeedbackLine("SET VIEWSPECS") {
+    Echo("c w m")
+    Spacer()
+    Register("ARC 940")
+  }
+}

@@ -1,0 +1,57 @@
+Display(file: "<ARC>MEMO, 2a", viewspec: "bm") {
+  HStack(alignment: .top, spacing: 18) {
+    StatementFile(levels: 2) {
+      Statement("Meeting on Thursday") {
+        Statement("room by the library, two o'clock")
+        Statement("bring the revised list")
+      }
+      Statement("Notes from Monday") {
+        Statement("the") { Text("**stale**"); Bug(); Text("draft of the plan is replaced by the outline") }
+        Statement("each of us edits a branch, not the whole file")
+      }
+      Statement("Open questions") {
+        Statement("who keeps the master copy (3b)")
+      }
+    }
+    .frame(maxWidth: .infinity)
+    DisplayArea("<ARC>HELP, keyset") {
+      HStack(alignment: .bottom, spacing: 18) {
+        VStack(spacing: 4) {
+          HStack(alignment: .top, spacing: 3) {
+            Rectangle().frame(width: 13, height: 30).class("nls-key")
+            Rectangle().frame(width: 13, height: 40).class("nls-key").selected(true)
+            Rectangle().frame(width: 13, height: 40).class("nls-key")
+            Rectangle().frame(width: 13, height: 40).class("nls-key")
+            Rectangle().frame(width: 13, height: 34).class("nls-key").selected(true)
+          }
+          .padding(6)
+          .class("nls-device")
+          Caption("chord: w")
+        }
+        VStack(spacing: 4) {
+          VStack(alignment: .center, spacing: 0) {
+            HStack(spacing: 3) {
+              Rectangle().frame(width: 11, height: 14).class("nls-key").selected(true)
+              Rectangle().frame(width: 11, height: 14).class("nls-key")
+              Rectangle().frame(width: 11, height: 14).class("nls-key")
+            }
+            .padding(5)
+            Spacer()
+          }
+          .frame(width: 52, height: 64)
+          .class("nls-device")
+          Caption("confirm")
+        }
+      }
+      Caption("d = delete · w = word")
+      HStack(spacing: 8) { Chord("d"); Chord("w"); CommandButton("CA", variant: .primary) }
+    }
+    .frame(width: 250)
+  }
+} header: {
+  FeedbackLine("DELETE WORD") {
+    Echo("at 2a")
+    Spacer()
+    Register("ARC 940")
+  }
+}

@@ -1,0 +1,24 @@
+// nls: NLS: the bare display — the feedback line waiting for a command, one file in its display area and the bug (the gallery example nls-desktop)
+Display(file: "<ARC>NOTES, 1", viewspec: "abm") {
+  StatementFile {
+    Statement("notes for the week") {
+      Statement("errands for Saturday (ERRANDS, 1)")
+      Statement("the fair at the school (PLAN, 1)")
+    }
+    Statement("letters to answer") {
+      Statement("the printer, about the new keyset labels")
+      Statement("site 2, about the time of the next session")
+    }
+    Statement("things to try on the system") {
+      Statement("a view showing first lines only")
+      Statement("links between two files") { Bug() }
+    }
+  }
+} header: {
+  FeedbackLine("") {
+    Echo("")
+    Spacer()
+    ViewSpec("abm")
+    Register("ARC 940")
+  }
+}

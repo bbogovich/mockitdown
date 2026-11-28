@@ -1,0 +1,33 @@
+Display(file: "<ARC>ERRANDS, 3c", viewspec: "bm") {
+  SplitScreen(orientation: .vertical) {
+    DisplayArea("<ARC>ERRANDS, 3", viewspec: "bm") {
+      StatementFile(levels: 2) {
+        Statement("market", number: "3") {
+          Statement("milk, two quarts", number: "3a")
+          Statement("cheese for the salad", number: "3b") { StatementLink("1c") }
+          Statement("coffee", number: "3c") { FileLink("PANTRY, 1c", selected: true); Bug() }
+        }
+      }
+    }
+    DisplayArea("<ARC>PANTRY, 1c", viewspec: "bm") {
+      StatementFile(levels: 2) {
+        Statement("shelf by the window", number: "1") {
+          Statement("flour and sugar — check before the pie", number: "1a")
+          Statement("tea", number: "1b")
+          Statement("coffee: half a tin left, enough until Thursday", number: "1c", selected: true)
+        }
+        Statement("cold box", number: "2") {
+          Statement("butter", number: "2a")
+        }
+      }
+    }
+  }
+} header: {
+  FeedbackLine("JUMP LINK") {
+    Echo("PANTRY, 1c")
+    SystemMessage("OK")
+    Spacer()
+    Chord("j")
+    Register("ARC 940")
+  }
+}
