@@ -20,8 +20,10 @@
  * Cmd/Ctrl-click.
  *
  * The types and constants are in `session-types.ts`, the pure helpers in `session-helpers.ts`, the
- * command planners (pure functions reading the session through `PlanContext`) in `command-plans.ts`;
- * this module re-exports the public names, applies the plans and holds every editing rule.
+ * command planners (pure functions reading the session through `PlanContext`) in `command-plans.ts`,
+ * the undo history (steps, cursor, coalescing, limit; restoring through `HistoryHost`) in `history.ts`;
+ * this module re-exports the public names, applies the plans, restores the steps and holds every
+ * editing rule.
  */
 
 import { check } from "../core/api.js";
@@ -34,19 +36,20 @@ import { bodySiblings, edit, nodeCode, statementChildren, stringLiteral, type Ed
 import { firstText } from "../core/syntax/sample.js";
 import { parseTree, reparse, type SyntaxTree, type TextEdit, type ViewNode } from "../core/syntax/tree.js";
 import { accepts, checkExtractSelection, packElement, planConvert, planExtract, planUnwrap, planWrap, selectedNodes } from "./command-plans.js";
+import { History } from "./history.js";
 import { findMockup, mockupOptions, mockupPack, type DesignDocument, type DesignMockup, type DesignSection, type DesignView } from "./document.js";
 import { duplicateMockupName, NEW_MOCKUP_CODE, newMockupName, newMockupPlace, renameRefusal } from "./frames.js";
 import type { CanvasBox, CanvasView } from "./canvas.js";
 import { documentView, framesInside, sectionAround, sectionNameRefusal } from "./sections.js";
 import {
-  diff, freshIdentifiers, insertedNode, notPlaced, pastedViews, sameDiagnostics, sameList, sameSnapshot, sentence, siblingGroup, usedIdentifiers,
+  diff, freshIdentifiers, insertedNode, notPlaced, pastedViews, sameDiagnostics, sameList, sentence, siblingGroup, usedIdentifiers,
 } from "./session-helpers.js";
 import {
-  COALESCE_MS, COMMANDS, HISTORY_LIMIT, TRANSPARENT, WRAP_DEFAULT,
+  COMMANDS, HISTORY_LIMIT, TRANSPARENT, WRAP_DEFAULT,
   type CommandArgs, type CommandName, type CommandPlan, type CutResult, type DesignCommand, type DesignListener, type DesignNotification,
   type DesignSessionOptions, type DragSource, type DropCheck, type DropPosition, type DropZone, type FrameMeasure, type HistoryOptions,
-  type MockupState, type MockupStep, type OpOf, type Pending, type Place, type Refused, type SectionsSnapshot, type SectionStep,
-  type SelectAfter, type Snapshot, type Step, type StepKind,
+  type MockupState, type MockupStep, type OpOf, type Pending, type Place, type Refused, type SectionsSnapshot,
+  type SelectAfter, type Snapshot,
 } from "./session-types.js";
 
 export {
@@ -73,13 +76,8 @@ export class DesignSession {
   private activeName: string | null;
   private selected: string[] = [];
   private hoveredId: string | null = null;
-  private readonly now: () => number;
-  private readonly historyLimit: number;
-  private readonly steps: Step[] = [];
-  /** How many steps of {@link steps} are done: the ones before it can be undone, the rest redone. */
-  private cursor = 0;
-  /** The step a coalescing change may still merge into: the latest, until an undo or a redo. */
-  private open: Step | null = null;
+  /** The undo history (R-EDIT-007), which restores a step through this session. */
+  private readonly history: History;
   /** The current section (R-TOOL-014.C11), held as the object so that it follows its index. */
   private current: DesignSection | null = null;
   /** Whether the document was opened with `sections`, which deleting its last section then keeps (R-TOOL-014.C15). */
@@ -92,9 +90,15 @@ export class DesignSession {
   constructor(document: DesignDocument, options: DesignSessionOptions = {}) {
     this.document = document;
     this.renderOptions = { ...(options.renderOptions ?? {}) };
-    this.now = options.now ?? Date.now;
     this.measure = options.measure ?? null;
-    this.historyLimit = Math.max(HISTORY_LIMIT, Math.floor(options.historyLimit ?? HISTORY_LIMIT));
+    const now = options.now ?? Date.now;
+    this.history = new History({
+      now: () => now(),
+      place: () => this.place(),
+      snapshot: (mockup, list) => this.snapshot(mockup, list),
+      restore: (step, snap, place, edits) => this.restore(step, snap, place, edits),
+      restoreSections: (snap) => this.restoreSections(snap),
+    }, options.historyLimit ?? HISTORY_LIMIT);
     this.openedWithSections = document.sections !== undefined;
     const viewActive = document.view?.active;
     this.activeName = typeof viewActive === "string" && findMockup(document, viewActive)
@@ -116,12 +120,12 @@ export class DesignSession {
 
   /** Whether a step can be undone (R-EDIT-007.C8). */
   get canUndo(): boolean {
-    return this.cursor > 0;
+    return this.history.canUndo;
   }
 
   /** Whether a step can be redone (R-EDIT-007.C8). */
   get canRedo(): boolean {
-    return this.cursor < this.steps.length;
+    return this.history.canRedo;
   }
 
   /** The hovered node id of the active mockup, or null. */
@@ -690,19 +694,19 @@ export class DesignSession {
     }
     if (tree.source === start.source) return { edits: [], source: start.source, tree: start };
     const edits = diff(start.source, tree.source);
-    const pending = this.begin(name, "code", {});
+    const pending = this.history.begin(this.mockup(name)!, "code", {});
     const mockup = this.mockup(name)!;
     mockup.code = tree.source;
     state.code = tree.source;
     state.tree = tree;
-    const step = this.record(pending, edits);
+    const step = this.history.record(pending, edits);
     this.notify({ kind: "change", detail: { kind: "code", mockup: name, edits, code: tree.source } });
     const final = tree;
     const added = inserted.map((id) => final.byId(id)).filter((n): n is ViewNode => !!n).sort((a, b) => a.first - b.first);
     for (const n of added) this.notify({ kind: "insert", detail: { mockup: name, node: n.id, element: n.name } });
     const next = select === "inserted" ? added.map((n) => n.id) : typeof select === "function" ? select(final, inserted) : select;
     this.afterCodeChange(name, state, next);
-    this.settle(step);
+    this.history.settle(step);
     return { edits, source: tree.source, tree };
   }
 
@@ -820,12 +824,12 @@ export class DesignSession {
     const result = edit(before, op);
     if ("error" in result) return result;
     if (result.edits.length === 0) return result;
-    const pending = this.begin(name, "code", history);
+    const pending = this.history.begin(this.mockup(name)!, "code", history);
     const mockup = this.mockup(name)!;
     mockup.code = result.source;
     state.code = result.source;
     state.tree = result.tree;
-    const step = this.record(pending, result.edits);
+    const step = this.history.record(pending, result.edits);
     this.notify({ kind: "change", detail: { kind: "code", mockup: name, edits: result.edits, code: result.source } });
     let next = select === "inserted" ? undefined : select;
     if (op.op === "insert") {
@@ -834,7 +838,7 @@ export class DesignSession {
       if (select === "inserted" && node) next = [node.id];
     }
     this.afterCodeChange(name, state, next);
-    this.settle(step);
+    this.history.settle(step);
     return result;
   }
 
@@ -851,13 +855,13 @@ export class DesignSession {
     const state = this.state(name)!;
     const edits = diff(mockup.code, code);
     if (edits.length === 0) return { edits };
-    const pending = this.begin(name, "code", history);
+    const pending = this.history.begin(this.mockup(name)!, "code", history);
     mockup.code = code;
     this.reparseState(state, code);
-    const step = this.record(pending, edits);
+    const step = this.history.record(pending, edits);
     this.notify({ kind: "change", detail: { kind: "code", mockup: name, edits, code } });
     this.afterCodeChange(name, state);
-    this.settle(step);
+    this.history.settle(step);
     return { edits };
   }
 
@@ -867,13 +871,13 @@ export class DesignSession {
     if (!mockup) return { error: `there is no mockup named ${JSON.stringify(name)}` };
     if (options !== null && (typeof options !== "object" || Array.isArray(options))) return { error: "options must be an object or null" };
     const state = this.state(name)!;
-    const pending = this.begin(name, "options", history);
+    const pending = this.history.begin(this.mockup(name)!, "options", history);
     if (options === null) delete mockup.options;
     else mockup.options = { ...options };
-    const step = this.record(pending, []);
+    const step = this.history.record(pending, []);
     this.notify({ kind: "change", detail: { kind: "options", mockup: name, edits: [], code: mockup.code } });
     this.updateDiagnostics(name, state);
-    this.settle(step);
+    this.history.settle(step);
     return { mockup: name };
   }
 
@@ -884,12 +888,12 @@ export class DesignSession {
     if (!Number.isFinite(x) || !Number.isFinite(y)) return { error: "x and y must be finite numbers" };
     if (mockup.x === x && mockup.y === y) return { mockup: name };
     this.state(name);
-    const pending = this.begin(name, "move", history);
+    const pending = this.history.begin(this.mockup(name)!, "move", history);
     mockup.x = x;
     mockup.y = y;
-    const step = this.record(pending, []);
+    const step = this.history.record(pending, []);
     this.notify({ kind: "change", detail: { kind: "move", mockup: name, edits: [], code: mockup.code } });
-    this.settle(step);
+    this.history.settle(step);
     return { mockup: name };
   }
 
@@ -905,11 +909,11 @@ export class DesignSession {
     const refused = renameRefusal(this.document.mockups.map((m) => m.name), from, to);
     if (refused !== null) return { error: refused };
     if (to === from) return { mockup: from };
-    const pending = this.begin(from, "rename", {});
+    const pending = this.history.begin(this.mockup(from)!, "rename", {});
     this.setName(mockup, to);
-    const step = this.record(pending, []);
+    const step = this.history.record(pending, []);
     this.notify({ kind: "rename", detail: { from, to } });
-    this.settle(step);
+    this.history.settle(step);
     return { mockup: to };
   }
 
@@ -960,11 +964,11 @@ export class DesignSession {
     if (target === null) return { error: "there is no active mockup" };
     const mockup = this.mockup(target);
     if (!mockup) return { error: `there is no mockup named ${JSON.stringify(target)}` };
-    const pending = this.begin(target, "mockups", {}, true);
+    const pending = this.history.begin(this.mockup(target)!, "mockups", {}, true);
     const list = this.document.mockups;
     const k = list.indexOf(mockup);
     list.splice(k, 1);
-    const step = this.record(pending, []);
+    const step = this.history.record(pending, []);
     // The active mockup moves on before the change is told, so that no listener reads a removed one.
     const switched = this.activeName === target;
     if (switched) this.activeName = (list[k] ?? list[k - 1])?.name ?? null;
@@ -981,7 +985,7 @@ export class DesignSession {
         this.notify({ kind: "hover", detail: { mockup: active, node: null } });
       }
     }
-    this.settle(step);
+    this.history.settle(step);
     return { mockup: target };
   }
 
@@ -1005,10 +1009,10 @@ export class DesignSession {
       options: mockup.options && structuredClone(mockup.options), x: mockup.x, y: mockup.y,
     };
     const pending: Pending = { mockup, kind: "mockups", before, place, key: undefined };
-    const step = this.record(pending, []);
+    const step = this.history.record(pending, []);
     this.notify({ kind: "change", detail: { kind: "mockups", mockup: mockup.name, edits: [], code: mockup.code } });
     this.setActive(mockup.name);
-    this.settle(step);
+    this.history.settle(step);
     return { mockup: mockup.name };
   }
 
@@ -1175,16 +1179,9 @@ export class DesignSession {
     const index = change(list);
     if (list.length === 0 && !this.openedWithSections) delete this.document.sections;
     if (current !== undefined) this.current = current;
-    const step: SectionStep = {
-      mockup: null, kind: "sections", before, after: this.sectionsSnapshot(), placeBefore: place, placeAfter: place, key: undefined, time: this.now(),
-    };
-    this.steps.length = this.cursor;
-    this.steps.push(step);
-    if (this.steps.length > this.historyLimit) this.steps.splice(0, this.steps.length - this.historyLimit);
-    this.cursor = this.steps.length;
-    this.open = step;
+    const step = this.history.recordSections(before, this.sectionsSnapshot(), place);
     this.notify({ kind: "change", detail: { kind: "sections", mockup: "", edits: [], code: "" } });
-    this.settle(step);
+    this.history.settle(step);
     return { section: index };
   }
 
@@ -1221,73 +1218,18 @@ export class DesignSession {
    * kind with the inverse edits (C7), then `active`, `select`, `hover` and `diagnostics` as they changed.
    */
   undo(): { mockup: string; edits: TextEdit[] } | Refused {
-    if (!this.canUndo) return { error: "there is nothing to undo" };
-    const step = this.steps[--this.cursor]!;
-    this.open = null;
-    if (step.kind === "sections") return this.restoreSections(step.before);
-    return this.restore(step, step.before, step.placeBefore, step.inverse);
+    return this.history.undo();
   }
 
   /** Reapply the step undone last (C3): the state and the selection from after it; one `change` (C7). */
   redo(): { mockup: string; edits: TextEdit[] } | Refused {
-    if (!this.canRedo) return { error: "there is nothing to redo" };
-    const step = this.steps[this.cursor++]!;
-    this.open = null;
-    if (step.kind === "sections") return this.restoreSections(step.after);
-    return this.restore(step, step.after, step.placeAfter, step.edits);
+    return this.history.redo();
   }
 
   // --- internals ----------------------------------------------------------------------------------
 
-  /** A change of a mockup begins: what its step keeps of the state before it. */
-  private begin(name: string, kind: StepKind, history: HistoryOptions, list = false): Pending {
-    const key = typeof history?.coalesce === "string" ? history.coalesce : undefined;
-    const mockup = this.mockup(name)!;
-    return { mockup, kind, before: this.snapshot(mockup, list), place: this.place(), key };
-  }
-
-  /**
-   * The change is made (before its `change` is notified, so that a listener reads `canUndo` right):
-   * merged into the open step when it coalesces with it (C4), else a new step that drops the steps that
-   * could have been redone (C6) and, past the limit, the oldest (C9). Returns the step to settle.
-   */
-  private record(p: Pending, edits: TextEdit[]): Step | null {
-    const after = this.snapshot(p.mockup, p.before.list !== undefined);
-    const time = this.now();
-    const last = this.cursor > 0 ? this.steps[this.cursor - 1]! : null;
-    if (p.key !== undefined && last && last.kind !== "sections" && last === this.open && this.cursor === this.steps.length
-      && last.key === p.key && last.mockup === p.mockup && last.kind === p.kind && time - last.time <= COALESCE_MS) {
-      last.after = after;
-      last.time = time;
-      last.edits = diff(last.before.code, after.code);
-      last.inverse = diff(after.code, last.before.code);
-      if (sameSnapshot(last.before, after)) {
-        // The burst came back to where it started: no step is left.
-        this.steps.pop();
-        this.cursor--;
-        this.open = null;
-        return null;
-      }
-      return last;
-    }
-    const step: MockupStep = {
-      mockup: p.mockup, kind: p.kind, before: p.before, after, edits: [...edits], inverse: diff(after.code, p.before.code),
-      placeBefore: p.place, placeAfter: p.place, key: p.key, time,
-    };
-    this.steps.length = this.cursor;
-    this.steps.push(step);
-    if (this.steps.length > this.historyLimit) this.steps.splice(0, this.steps.length - this.historyLimit);
-    this.cursor = this.steps.length;
-    this.open = step;
-    return step;
-  }
-
-  /** The change and its follow-up notifications are done: the step's selection after it. */
-  private settle(step: Step | null): void {
-    if (step) step.placeAfter = this.place();
-  }
-
-  private snapshot(mockup: DesignMockup, list = false): Snapshot {
+  /** What a step keeps of a mockup (and, with `list`, of the document's list of mockups): the history's {@link HistoryHost.snapshot}. */
+  private snapshot(mockup: DesignMockup, list: boolean): Snapshot {
     const state = this.stateOf(mockup);
     return {
       name: mockup.name, ...(list ? { list: [...this.document.mockups] } : {}),
@@ -1297,6 +1239,7 @@ export class DesignSession {
     };
   }
 
+  /** The active mockup and the selection as they are now: the history's {@link HistoryHost.place}. */
   private place(): Place {
     return { active: this.activeName === null ? null : this.mockup(this.activeName), nodes: [...this.selected] };
   }
