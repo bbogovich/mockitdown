@@ -35,7 +35,7 @@ flowchart LR
 | `typescript/src/design/session.ts` | `DesignSession`: the session options `now` and `historyLimit` (handed to its `History`), `canUndo`, `canRedo`, `undo()`, `redo()` delegating to it, and the private `place`; its `HistoryHost` hands `snapshot` and `restore` to `mockup-ops.ts` and `restoreSections` to its `Sections` (`section-ops.ts`), which make every notification of an undo or a redo through the session |
 | `typescript/src/design/session-types.ts` | `HistoryOptions`, `COALESCE_MS` (1000), `HISTORY_LIMIT` (200) (re-exported by `session.ts`), and the internal `StepKind`, `Snapshot`, `Place`, `Step`, `MockupStep`, `SectionsSnapshot`, `SectionStep`, `Pending` |
 | `typescript/src/design/index.ts` | exports `COALESCE_MS`, `HISTORY_LIMIT`, `HistoryOptions` |
-| `typescript/src/elements/designer.ts` | the toolbar group `History` with the parts `undo` and `redo`, `#history`, `#drawHistory`, the keys in `#onKey` |
+| `typescript/src/elements/designer.ts` | the toolbar group `History` with the parts `undo` and `redo` (markup in `designer-css.ts`), `#history`, `#drawHistory` (`drawHistory` in `designer-toolbar.ts`), the keys in `DesignerKeys.onKey` (`designer-keys.ts`, #98) |
 
 ## How it works
 
