@@ -36,141 +36,35 @@
  * (`session.validCode`), the tree carries `data-readonly` and dimmed rows, and the note of part
  * `readonly` says so; the session refuses every edit meanwhile.
  *
- * Drag and drop (R-TOOL-005, `./drag.ts`): a row of a view that is not derived drags its node (the
+ * Drag and drop (R-TOOL-005, `./drag.ts`, `./outline-drag.ts`): a row of a view that is not derived drags its node (the
  * selection, when the row is one of several selected rows); over a row the outline shows where a
  * drop goes — before the row, inside it or after it, by the upper, middle or lower third of the row —
  * and marks a position the session refuses (`checkDrop`), whose reason the drag shows by the pointer.
  * Below the last row a drop goes to the end of the mockup's top level. A drop calls `session.drop`.
  */
 
-import { assetsLoaded, ViewList, type Pack, type View } from "../core/index.js";
-import type { ViewNode } from "../core/syntax/tree.js";
+import { assetsLoaded } from "../core/index.js";
 import { mockupOptions, newDesign } from "../design/document.js";
 import { DEFAULT_NAME_WARNING, isDefaultName } from "../design/frames.js";
-import { DesignSession, type DesignNotification, type DropPosition, type DropZone } from "../design/session.js";
+import { DesignSession, type DesignNotification } from "../design/session.js";
 import { READ_ONLY_NOTE } from "../design/code-sync.js";
 import { loadAssetsFromUrl } from "./assets.js";
-import { armDrag, registerDropTarget, type Drag, type DropAnswer } from "./drag.js";
+import { registerDropTarget } from "./drag.js";
 import { baseUrls, evaluateWithImports } from "./mockup.js";
+import { OUTLINE_CSS } from "./outline-css.js";
+import { OutlineDrag } from "./outline-drag.js";
+import { allRows, rowElement, rowsFrom, visibleRows, type OutlineRow } from "./outline-rows.js";
 import { RenderScheduler } from "./scheduler.js";
 import { SessionLink } from "./session-link.js";
 
 export const OUTLINE_TAG = "mockitdown-outline";
 /** The attributes the outline observes: the base URL its mockups' imports resolve against. */
 export const OUTLINE_ATTRIBUTES: readonly string[] = ["import-base"];
-/** The indent of one level of the tree, in CSS pixels (C3). */
-export const OUTLINE_INDENT = 14;
+export { OUTLINE_INDENT, type OutlineRow } from "./outline-rows.js";
 /** Typed characters within this many milliseconds of each other form one search (C5). */
 const TYPEAHEAD_MS = 600;
 
-/** One row of the tree: a view a view node produced or derived. */
-export interface OutlineRow {
-  /** Stable across rebuilds while the nodes keep their ids: keeps the row's expansion. */
-  readonly key: string;
-  /** 1 for a top-level row. */
-  readonly level: number;
-  /** The element name (`View.name`). */
-  readonly name: string;
-  /** The main label: the first positional argument when its value is a string, else "". */
-  readonly label: string;
-  /** The `.id(…)` value, else "". */
-  readonly id: string;
-  /** Whether the view was derived from a `ForEach`, an `if` or a struct call (R-EDIT-004.C5). */
-  readonly derived: boolean;
-  /** The node the row selects: the one that derived it, else its own; null when the tree has none. */
-  readonly node: string | null;
-  readonly parent: OutlineRow | null;
-  readonly children: OutlineRow[];
-}
-
-/** The drop position an outline shows during a drag: its row (null: the end of the top level), zone and answer. */
-interface DropMark {
-  key: string | null;
-  zone: DropZone | "end";
-  position: DropPosition | null;
-  allowed: boolean;
-}
-
-const LINK_SVG = '<svg class="mkd-outline__link" part="link" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">'
-  + '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
-  + 'd="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8"/></svg>';
-
-const OUTLINE_CSS = `:host([hidden]){display:none}
-:host{display:flex;flex-direction:column;min-height:0;font:13px/1.4 system-ui,sans-serif;color:var(--mkd-outline-color,inherit);overflow:hidden}
-.mkd-outline__tabs{display:flex;gap:2px;padding:4px 6px 0;border-bottom:1px solid var(--mkd-outline-border,#d0d0d7);flex:none}
-.mkd-outline__tab{font:inherit;border:0;background:none;color:inherit;padding:4px 8px;border-bottom:2px solid transparent;cursor:pointer;opacity:.7}
-.mkd-outline__tab[aria-selected="true"]{opacity:1;border-bottom-color:var(--mkd-selection-color,#ff8a00)}
-.mkd-outline__panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-.mkd-outline__panel[hidden]{display:none}
-.mkd-outline__tree{flex:1 1 auto;min-height:0;overflow:auto;padding:4px;outline:none}
-.mkd-outline__tree[data-readonly] .mkd-outline__row{opacity:.55}
-.mkd-outline__readonly{margin:4px 8px 0;font-size:12px;color:var(--mkd-readonly-color,#9a5b00)}
-.mkd-outline__readonly[hidden]{display:none}
-.mkd-outline__tree:focus-visible{box-shadow:inset 0 0 0 2px var(--mkd-selection-color,#ff8a00)}
-.mkd-outline__row{display:flex;align-items:center;gap:4px;white-space:nowrap;padding:1px 6px 1px 0;border-radius:5px;cursor:default;user-select:none}
-.mkd-outline__row--hover{background:var(--mkd-outline-hover-background,rgba(47,128,237,.12))}
-.mkd-outline__row[aria-selected="true"]{background:var(--mkd-outline-selected-background,rgba(255,138,0,.22))}
-.mkd-outline__tree:focus .mkd-outline__row--current{box-shadow:inset 0 0 0 1px var(--mkd-selection-color,#ff8a00)}
-.mkd-outline__twisty{flex:none;width:12px;text-align:center;font-size:8px;opacity:.6;cursor:pointer}
-.mkd-outline__twisty--open::before{content:"\\25BC"}
-.mkd-outline__twisty--closed::before{content:"\\25B6"}
-.mkd-outline__link{flex:none;opacity:.7}
-.mkd-outline__name{font-weight:500}
-.mkd-outline__row--derived .mkd-outline__name,.mkd-outline__row--derived .mkd-outline__label{font-style:italic}
-.mkd-outline__label{opacity:.75;overflow:hidden;text-overflow:ellipsis}
-.mkd-outline__label::before{content:"\\201C"}
-.mkd-outline__label::after{content:"\\201D"}
-.mkd-outline__chip{flex:none;font:11px/16px ui-monospace,monospace;padding:0 4px;border-radius:3px;background:var(--mkd-outline-chip-background,#eceef2)}
-.mkd-outline__row--drop-before{box-shadow:inset 0 2px 0 var(--mkd-drop-color,#2f80ed)}
-.mkd-outline__row--drop-after{box-shadow:inset 0 -2px 0 var(--mkd-drop-color,#2f80ed)}
-.mkd-outline__row--drop-inside{box-shadow:inset 0 0 0 2px var(--mkd-drop-color,#2f80ed)}
-.mkd-outline__row--drop-refused{--mkd-drop-color:var(--mkd-drop-refused-color,#d93025)}
-.mkd-outline__tree--drop-end{box-shadow:inset 0 -2px 0 var(--mkd-drop-color,#2f80ed)}
-.mkd-outline__tree--drop-end.mkd-outline__tree--drop-refused{--mkd-drop-color:var(--mkd-drop-refused-color,#d93025)}
-.mkd-outline__mockups{list-style:none;margin:0;padding:4px;overflow:auto}
-.mkd-outline__mockup{padding:2px 8px;border-radius:5px;cursor:pointer}
-.mkd-outline__mockup:focus-visible{outline:2px solid var(--mkd-selection-color,#ff8a00);outline-offset:-2px}
-.mkd-outline__mockup[data-default-name]{display:flex;align-items:center;gap:6px}
-.mkd-outline__name-warning{display:inline-block;width:14px;height:14px;flex:none;border-radius:50%;background:var(--mkd-outline-warning-color,#e8a200);cursor:help}
-.mkd-outline__name-warning::before{content:"!";display:block;font:700 10px/14px system-ui,sans-serif;text-align:center;color:#fff}
-.mkd-outline__mockup[aria-current="true"]{font-weight:600;background:var(--mkd-outline-selected-background,rgba(255,138,0,.22))}
-.mkd-outline__empty{padding:6px 8px;opacity:.6}`;
-
 const Base: typeof HTMLElement = (typeof HTMLElement !== "undefined" ? HTMLElement : class {}) as typeof HTMLElement;
-
-/** The views directly inside a view, in the order `walk` visits them: content, slots, modifier content, view-list attributes. */
-function childViews(v: View): View[] {
-  const out: View[] = [...v.children];
-  for (const s of v.slots.values()) out.push(...s);
-  for (const m of v.modifiers) {
-    if (m.content) out.push(...m.content);
-    for (const s of m.slots.values()) out.push(...s);
-  }
-  for (const a of v.attrs.values()) if (a instanceof ViewList) out.push(...a.views);
-  return out;
-}
-
-/** The main label of a view (C3): its first argument when that is positional and its value a string. */
-function mainLabel(v: View, node: ViewNode | null, pack: Pack): string {
-  if (!node || node.kind !== "call" || node.syntax.kind !== "Call") return "";
-  const first = node.syntax.args[0];
-  if (!first || first.label !== null) return "";
-  let value: unknown;
-  const el = v.element;
-  if (el && el.params.length) {
-    const param = el.params[0]!;
-    value = v.attrs.get(el.attrFor(param) ?? (pack.attrs.get(param, param) as string));
-  } else {
-    value = v.extra_args[0];
-  }
-  return typeof value === "string" ? value : "";
-}
-
-/** The `.id(…)` of a view, else "". */
-function viewId(v: View): string {
-  const value = v.mod("id")?.arg();
-  return typeof value === "string" ? value : value === null || value === undefined ? "" : String(value);
-}
 
 export class OutlineElement extends Base {
   static get observedAttributes(): string[] {
@@ -204,8 +98,18 @@ export class OutlineElement extends Base {
   #reveal: string | null = null;
   /** The pack of the active mockup's evaluation, whose role rules a drop is checked by. */
   #pack = "";
-  /** The drop position shown during a drag: the row (null: the end of the top level), the zone, the session's answer. */
-  #drop: DropMark | null = null;
+  /** The drag and drop (R-TOOL-005): the drag from a row, the drop position shown, the drop. */
+  readonly #drag = new OutlineDrag({
+    root: () => this.#root,
+    tree: () => this.#tree,
+    current: () => this.#link.current,
+    session: () => this.session,
+    mockup: () => this.#rowsOf,
+    showsTree: () => this.#tab === "elements",
+    pack: () => this.#pack,
+    row: (key) => this.#all.find((r) => r.key === key),
+    rowAt: (e) => this.#rowAt(e),
+  });
   #typed = "";
   #typedAt = 0;
   readonly #scheduler = new RenderScheduler(this, (generation) => this.#build(generation));
@@ -240,11 +144,11 @@ export class OutlineElement extends Base {
     this.#tree?.addEventListener("keydown", (e) => this.#onKey(e));
     this.#tree?.addEventListener("pointerover", (e) => this.#onPointer(e));
     this.#tree?.addEventListener("pointerleave", () => this.#setHover(null));
-    this.#tree?.addEventListener("pointerdown", (e) => this.#onPointerDown(e));
+    this.#tree?.addEventListener("pointerdown", (e) => this.#drag.press(e));
     registerDropTarget(this, {
-      over: (drag, x, y) => this.#dragOver(drag, x, y),
-      leave: () => this.#showDrop(null),
-      drop: (drag) => this.#dragDrop(drag),
+      over: (drag, x, y) => this.#drag.over(drag, x, y),
+      leave: () => this.#drag.show(null),
+      drop: (drag) => this.#drag.drop(drag),
     });
     this.#showTab("elements");
   }
@@ -346,7 +250,7 @@ export class OutlineElement extends Base {
         const result = await evaluateWithImports(session.validCode(name) ?? "", options, baseUrls(this).importBase, stale);
         if (result === null) return;
         if (result.screen) {
-          roots = this.#rowsFrom(session, name, result.screen.views, result.screen.pack);
+          roots = rowsFrom(session, name, result.screen.views, result.screen.pack);
           this.#pack = result.screen.pack.id;
         }
       } else {
@@ -359,52 +263,11 @@ export class OutlineElement extends Base {
     if (roots === null) roots = name === this.#rowsOf ? this.#roots : [];
     this.#roots = roots;
     this.#rowsOf = name;
-    this.#all = [];
-    const flat = (rows: OutlineRow[]): void => {
-      for (const r of rows) {
-        this.#all.push(r);
-        flat(r.children);
-      }
-    };
-    flat(roots);
+    this.#all = allRows(roots);
     this.#scheduler.done();
     for (const id of session.selection) this.expandTo(id);
     this.#draw();
     this.#drawMockups();
-  }
-
-  #rowsFrom(session: DesignSession, mockup: string, views: readonly View[], pack: Pack): OutlineRow[] {
-    const tree = session.tree(mockup);
-    const seen = new Map<string, number>();
-    const roots: OutlineRow[] = [];
-    const visit = (list: readonly View[], level: number, parent: OutlineRow | null): void => {
-      for (const v of list) {
-        if (!v.node && !v.derived) {
-          visit(childViews(v), level, parent);
-          continue;
-        }
-        const own = v.node ? session.nodeFor(mockup, v.node) : null;
-        const by = v.derived ? session.nodeFor(mockup, v.derived) : null;
-        const base = `${own ?? "-"}/${by ?? "-"}`;
-        const count = seen.get(base) ?? 0;
-        seen.set(base, count + 1);
-        const row: OutlineRow = {
-          key: `${base}#${count}`,
-          level,
-          name: v.name,
-          label: mainLabel(v, own !== null && tree ? tree.byId(own) : null, pack),
-          id: viewId(v),
-          derived: !!v.derived,
-          node: by ?? own,
-          parent,
-          children: [],
-        };
-        (parent ? parent.children : roots).push(row);
-        visit(childViews(v), level + 1, row);
-      }
-    };
-    visit(views, 1, null);
-    return roots;
   }
 
   // --- drawing ------------------------------------------------------------------------------------
@@ -415,15 +278,7 @@ export class OutlineElement extends Base {
 
   /** The rows whose ancestors are all expanded, in document order. */
   #visible(): OutlineRow[] {
-    const out: OutlineRow[] = [];
-    const add = (rows: readonly OutlineRow[]): void => {
-      for (const r of rows) {
-        out.push(r);
-        if (r.children.length && this.#isExpanded(r)) add(r.children);
-      }
-    };
-    add(this.#roots);
-    return out;
+    return visibleRows(this.#roots, (r) => this.#isExpanded(r));
   }
 
   #currentRow(): OutlineRow | undefined {
@@ -446,47 +301,12 @@ export class OutlineElement extends Base {
       this.#current = r?.key ?? null;
     }
     const doc = tree.ownerDocument;
-    const items: HTMLElement[] = visible.map((row, i) => {
-      const el = doc.createElement("div");
-      el.id = `row-${i}`;
-      el.className = "mkd-outline__row";
-      el.setAttribute("part", "row");
-      el.setAttribute("role", "treeitem");
-      el.setAttribute("aria-level", String(row.level));
-      el.setAttribute("aria-selected", String(row.node !== null && selection.includes(row.node)));
-      if (row.children.length) el.setAttribute("aria-expanded", String(this.#isExpanded(row)));
-      if (row.derived) el.classList.add("mkd-outline__row--derived");
-      if (hovered !== null && row.node === hovered) el.classList.add("mkd-outline__row--hover");
-      if (row.key === this.#current) el.classList.add("mkd-outline__row--current");
-      el.dataset.key = row.key;
-      el.style.paddingInlineStart = `${(row.level - 1) * OUTLINE_INDENT}px`;
-      const twisty = doc.createElement("span");
-      twisty.className = `mkd-outline__twisty${row.children.length ? this.#isExpanded(row) ? " mkd-outline__twisty--open" : " mkd-outline__twisty--closed" : ""}`;
-      twisty.setAttribute("part", "twisty");
-      twisty.setAttribute("aria-hidden", "true");
-      el.append(twisty);
-      if (row.derived) el.insertAdjacentHTML("beforeend", LINK_SVG);
-      const nameEl = doc.createElement("span");
-      nameEl.className = "mkd-outline__name";
-      nameEl.setAttribute("part", "name");
-      nameEl.textContent = row.name;
-      el.append(nameEl);
-      if (row.label) {
-        const label = doc.createElement("span");
-        label.className = "mkd-outline__label";
-        label.setAttribute("part", "label");
-        label.textContent = row.label;
-        el.append(label);
-      }
-      if (row.id) {
-        const chip = doc.createElement("span");
-        chip.className = "mkd-outline__chip";
-        chip.setAttribute("part", "chip");
-        chip.textContent = `#${row.id}`;
-        el.append(chip);
-      }
-      return el;
-    });
+    const items: HTMLElement[] = visible.map((row, i) => rowElement(doc, row, i, {
+      expanded: this.#isExpanded(row),
+      selected: row.node !== null && selection.includes(row.node),
+      hovered: hovered !== null && row.node === hovered,
+      current: row.key === this.#current,
+    }));
     // R-TOOL-009.C3: the last valid tree, read-only, while the code does not parse.
     const readOnly = name !== null && !!session.mockup(name) && !session.parses(name);
     const note = this.#root.querySelector<HTMLElement>(".mkd-outline__readonly");
@@ -500,7 +320,7 @@ export class OutlineElement extends Base {
       empty.textContent = name === null ? "No mockup" : "No elements";
       tree.replaceChildren(empty);
     }
-    this.#markDrop();
+    this.#drag.mark();
     const current = items.find((el) => el.dataset.key === this.#current);
     if (current) tree.setAttribute("aria-activedescendant", current.id);
     else tree.removeAttribute("aria-activedescendant");
@@ -663,103 +483,6 @@ export class OutlineElement extends Base {
         }
       }
     }
-  }
-
-  // --- drag and drop (R-TOOL-005) -----------------------------------------------------------------
-
-  /** C1: a row of a view that is not derived drags its node, or the selection it is part of. */
-  #onPointerDown(e: PointerEvent): void {
-    const row = this.#rowAt(e);
-    if (!row || row.derived || row.node === null) return;
-    if (e.composedPath().some((t) => t instanceof HTMLElement && t.classList.contains("mkd-outline__twisty"))) return;
-    const mockup = this.#rowsOf;
-    const node = row.node;
-    armDrag(e, () => {
-      const session = this.session;
-      if (mockup === null || session.active !== mockup) return null;
-      const sel = session.selection;
-      const nodes = sel.length > 1 && sel.includes(node) ? [...sel] : [node];
-      const label = nodes.length > 1 ? `${row.name} + ${nodes.length - 1}` : row.name;
-      return { session, source: { kind: "nodes", mockup, nodes }, label };
-    });
-  }
-
-  /** C2, C4: the drop position at a point — before, inside or after the row by its thirds — and the session's answer. */
-  #dragOver(drag: Drag, x: number, y: number): DropAnswer | null {
-    const session = this.#link.current;
-    if (!session || drag.session !== session || session.active === null || session.active !== this.#rowsOf || this.#tab !== "elements") {
-      this.#showDrop(null);
-      return null;
-    }
-    const root = this.#root as ShadowRoot & { elementsFromPoint?: (x: number, y: number) => Element[] };
-    const hits = typeof root.elementsFromPoint === "function" ? root.elementsFromPoint(x, y) : [];
-    const el = hits.find((h): h is HTMLElement => h instanceof HTMLElement && h.getAttribute("role") === "treeitem");
-    const row = el ? this.#all.find((r) => r.key === el.dataset.key) : undefined;
-    let state: DropMark;
-    let reason: string | undefined;
-    if (row && el && row.node !== null) {
-      const r = el.getBoundingClientRect();
-      const zone: DropZone = y < r.top + r.height / 3 ? "before" : y > r.top + (2 * r.height) / 3 ? "after" : "inside";
-      const position = session.dropPosition(row.node, zone);
-      if ("error" in position) {
-        state = { key: row.key, zone, position: null, allowed: false };
-        reason = position.error;
-      } else {
-        const check = session.checkDrop(drag.source, position, this.#pack);
-        state = { key: row.key, zone, position, allowed: check.ok };
-        if (!check.ok) reason = check.reason;
-      }
-    } else if (hits.includes(this.#tree!) && !row) {
-      const position: DropPosition = { parent: null, index: "end" };
-      const check = session.checkDrop(drag.source, position, this.#pack);
-      state = { key: null, zone: "end", position, allowed: check.ok };
-      if (!check.ok) reason = check.reason;
-    } else {
-      this.#showDrop(null);
-      return null;
-    }
-    this.#showDrop(state);
-    return state.allowed ? { allowed: true } : { allowed: false, reason };
-  }
-
-  #dragDrop(drag: Drag): void {
-    const state = this.#drop;
-    this.#showDrop(null);
-    if (!state?.allowed || !state.position) return;
-    // C5, C6: one session operation — an insert, selected, or a move of the dragged nodes.
-    this.session.drop(drag.source, state.position, this.#pack);
-  }
-
-  #showDrop(state: DropMark | null): void {
-    this.#drop = state;
-    this.#markDrop();
-  }
-
-  /** Mark the row (or the tree's end) where the drop goes. */
-  #markDrop(): void {
-    const tree = this.#tree;
-    if (!tree) return;
-    const zones = ["before", "inside", "after"];
-    for (const el of Array.from(tree.querySelectorAll<HTMLElement>("[data-drop]"))) {
-      el.removeAttribute("data-drop");
-      for (const z of zones) el.classList.remove(`mkd-outline__row--drop-${z}`);
-      el.classList.remove("mkd-outline__row--drop-refused");
-    }
-    tree.classList.remove("mkd-outline__tree--drop-end", "mkd-outline__tree--drop-refused");
-    tree.removeAttribute("data-drop");
-    const d = this.#drop;
-    if (!d) return;
-    if (d.key === null) {
-      tree.dataset.drop = d.allowed ? "end" : "end refused";
-      tree.classList.add("mkd-outline__tree--drop-end");
-      if (!d.allowed) tree.classList.add("mkd-outline__tree--drop-refused");
-      return;
-    }
-    const el = tree.querySelector<HTMLElement>(`[data-key="${CSS.escape(d.key)}"]`);
-    if (!el) return;
-    el.dataset.drop = d.allowed ? d.zone : `${d.zone} refused`;
-    el.classList.add(`mkd-outline__row--drop-${d.zone}`);
-    if (!d.allowed) el.classList.add("mkd-outline__row--drop-refused");
   }
 
   #onPointer(e: Event): void {
