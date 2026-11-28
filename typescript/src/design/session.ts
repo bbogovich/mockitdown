@@ -19,8 +19,9 @@
  * {@link DesignSession.selectRange} and {@link DesignSession.toggleSelected} for Shift- and
  * Cmd/Ctrl-click.
  *
- * The types and constants are in `session-types.ts`, the pure helpers in `session-helpers.ts`; this
- * module re-exports the public ones and holds every editing rule.
+ * The types and constants are in `session-types.ts`, the pure helpers in `session-helpers.ts`, the
+ * command planners (pure functions reading the session through `PlanContext`) in `command-plans.ts`;
+ * this module re-exports the public names, applies the plans and holds every editing rule.
  */
 
 import { check } from "../core/api.js";
@@ -28,21 +29,20 @@ import { assetsLoaded } from "../core/assets.js";
 import { Diagnostic, MockitdownError } from "../core/diagnostics.js";
 import type { RenderOptions } from "../core/options.js";
 import { registry } from "../core/packs/registry.js";
-import { canContain, holdsChildren, labelUnderstood, roleRule, rolesLoaded } from "../core/roles.js";
-import type * as A from "../core/syntax/ast.js";
-import { bodySiblings, edit, indentUnit, nodeCode, statementChildren, stringLiteral, type EditIndex, type EditOp, type EditRefusal, type EditResult } from "../core/syntax/edit.js";
+import { canContain, holdsChildren, rolesLoaded } from "../core/roles.js";
+import { bodySiblings, edit, nodeCode, statementChildren, stringLiteral, type EditIndex, type EditOp, type EditRefusal, type EditResult } from "../core/syntax/edit.js";
 import { firstText } from "../core/syntax/sample.js";
 import { parseTree, reparse, type SyntaxTree, type TextEdit, type ViewNode } from "../core/syntax/tree.js";
+import { accepts, checkExtractSelection, packElement, planConvert, planExtract, planUnwrap, planWrap, selectedNodes } from "./command-plans.js";
 import { findMockup, mockupOptions, mockupPack, type DesignDocument, type DesignMockup, type DesignSection, type DesignView } from "./document.js";
 import { duplicateMockupName, NEW_MOCKUP_CODE, newMockupName, newMockupPlace, renameRefusal } from "./frames.js";
 import type { CanvasBox, CanvasView } from "./canvas.js";
 import { documentView, framesInside, sectionAround, sectionNameRefusal } from "./sections.js";
 import {
-  article, collectDeclarations, diff, freeNames, freshIdentifiers, holderOf, insertedNode, notPlaced, pastedViews, sameDiagnostics, sameList,
-  sameSnapshot, sentence, siblingGroup, usedIdentifiers,
+  diff, freshIdentifiers, insertedNode, notPlaced, pastedViews, sameDiagnostics, sameList, sameSnapshot, sentence, siblingGroup, usedIdentifiers,
 } from "./session-helpers.js";
 import {
-  COALESCE_MS, COMMANDS, COMPONENT_NAME, ELEMENT_NAME, HISTORY_LIMIT, TRANSPARENT, WRAP_DEFAULT,
+  COALESCE_MS, COMMANDS, HISTORY_LIMIT, TRANSPARENT, WRAP_DEFAULT,
   type CommandArgs, type CommandName, type CommandPlan, type CutResult, type DesignCommand, type DesignListener, type DesignNotification,
   type DesignSessionOptions, type DragSource, type DropCheck, type DropPosition, type DropZone, type FrameMeasure, type HistoryOptions,
   type MockupState, type MockupStep, type OpOf, type Pending, type Place, type Refused, type SectionsSnapshot, type SectionStep,
@@ -402,7 +402,7 @@ export class DesignSession {
     const name = this.activeName;
     const tree = name === null ? null : this.tree(name);
     if (!tree) return "";
-    return this.selectedNodes(tree).map((n) => nodeCode(tree, n)).join("\n");
+    return selectedNodes(this, tree).map((n) => nodeCode(tree, n)).join("\n");
   }
 
   /**
@@ -426,7 +426,7 @@ export class DesignSession {
     const name = this.activeName;
     const tree = name === null ? null : this.tree(name);
     if (name === null || !tree) return { error: "there is no active mockup", diagnostics: [] };
-    const nodes = this.selectedNodes(tree);
+    const nodes = selectedNodes(this, tree);
     if (!nodes.length) return { error: "nothing is selected", diagnostics: [] };
     const used = usedIdentifiers(tree);
     const ops: OpOf[] = [];
@@ -460,11 +460,11 @@ export class DesignSession {
     if ("error" in views) return views;
     const used = usedIdentifiers(tree);
     const codes = views.codes.map((c) => freshIdentifiers(c, used));
-    const nodes = this.selectedNodes(tree);
+    const nodes = selectedNodes(this, tree);
     const pack = mockupPack(this.document, name) ?? "base";
     const only = nodes.length === 1 ? nodes[0]! : null;
     let ops: OpOf[];
-    if (only && this.accepts(tree, only, views.elements, pack)) {
+    if (only && accepts(this, tree, only, views.elements, pack)) {
       ops = codes.map((code) => () => ({ op: "insert", parent: only.id, index: "end", code }));
     } else {
       const last = nodes[nodes.length - 1];
@@ -498,7 +498,7 @@ export class DesignSession {
     const name = this.activeName;
     const tree = name === null ? null : this.tree(name);
     if (name === null || !tree) return { error: "there is no active mockup", diagnostics: [] };
-    const nodes = this.selectedNodes(tree);
+    const nodes = selectedNodes(this, tree);
     if (!nodes.length) return { error: "nothing is selected", diagnostics: [] };
     const parent = nodes[0]!.parent;
     const children = statementChildren(tree, parent);
@@ -526,7 +526,7 @@ export class DesignSession {
    * nothing is selected or a selected node is not placed among its parent's children.
    */
   wrap(name: string): EditResult | EditRefusal {
-    return this.runPlan((tree, pack) => this.planWrap(tree, pack, name));
+    return this.runPlan((tree, pack) => planWrap(this, tree, pack, name));
   }
 
   /**
@@ -536,7 +536,7 @@ export class DesignSession {
    * closure parameter or a `let` its children could use (C11).
    */
   unwrap(): EditResult | EditRefusal {
-    return this.runPlan((tree, pack) => this.planUnwrap(tree, pack));
+    return this.runPlan((tree, pack) => planUnwrap(this, tree, pack));
   }
 
   /**
@@ -547,7 +547,7 @@ export class DesignSession {
    * which `setName` gives a new id, is selected.
    */
   convert(name: string): EditResult | EditRefusal {
-    return this.runPlan((tree, pack) => this.planConvert(tree, pack, name));
+    return this.runPlan((tree, pack) => planConvert(this, tree, pack, name));
   }
 
   /**
@@ -559,7 +559,7 @@ export class DesignSession {
    * `let`, a closure parameter or a struct property declared outside it (C7).
    */
   extractComponent(name: string): EditResult | EditRefusal {
-    return this.runPlan((tree, pack) => this.planExtract(tree, pack, name));
+    return this.runPlan((tree, pack) => planExtract(this, tree, pack, name));
   }
 
   /**
@@ -575,7 +575,7 @@ export class DesignSession {
     const state = name === null ? null : this.state(name);
     const tree = state && state.tree && state.tree.source === state.code ? state.tree : null;
     const pack = name === null ? "base" : mockupPack(this.document, name) ?? "base";
-    const nodes = tree ? this.selectedNodes(tree) : [];
+    const nodes = tree ? selectedNodes(this, tree) : [];
     const placed = !!tree && nodes.length > 0 && nodes.every((n) => statementChildren(tree, n.parent).includes(n));
     const ok = (p: CommandPlan | ViewNode[] | EditRefusal | null): boolean => !!p && !("error" in p);
     const enabled = (c: CommandName): boolean => {
@@ -594,10 +594,10 @@ export class DesignSession {
           const children = statementChildren(tree, nodes[0]!.parent);
           return c === "moveUp" ? children.indexOf(nodes[0]!) > 0 : children.indexOf(nodes[nodes.length - 1]!) < children.length - 1;
         }
-        case "wrap": return ok(this.planWrap(tree, pack, WRAP_DEFAULT));
-        case "unwrap": return ok(this.planUnwrap(tree, pack));
-        case "convert": return nodes.length === 1 && nodes[0]!.kind !== "if" && this.packElement(pack, nodes[0]!.name) !== null;
-        case "extractComponent": return ok(this.checkExtractSelection(tree));
+        case "wrap": return ok(planWrap(this, tree, pack, WRAP_DEFAULT));
+        case "unwrap": return ok(planUnwrap(this, tree, pack));
+        case "convert": return nodes.length === 1 && nodes[0]!.kind !== "if" && packElement(pack, nodes[0]!.name) !== null;
+        case "extractComponent": return ok(checkExtractSelection(this, tree));
       }
       return false;
     };
@@ -646,174 +646,6 @@ export class DesignSession {
     return this.applyOps(name, p.ops, p.select);
   }
 
-  /** The selected nodes, when there are some and each is placed among its parent's statement children. */
-  private placedSelection(tree: SyntaxTree): ViewNode[] | EditRefusal {
-    const nodes = this.selectedNodes(tree);
-    if (!nodes.length) return { error: "nothing is selected", diagnostics: [] };
-    for (const n of nodes) if (statementChildren(tree, n.parent).indexOf(n) < 0) return { error: notPlaced(n), diagnostics: [] };
-    return nodes;
-  }
-
-  /** Whether the role rules of `pack` can be asked. */
-  private rulesFor(pack: string): boolean {
-    return rolesLoaded() && registry.ids().includes(pack);
-  }
-
-  /** An element of `pack`, or null (also when the pack is not loaded). */
-  private packElement(pack: string, name: string) {
-    return registry.ids().includes(pack) ? registry.get(pack).element(name) ?? null : null;
-  }
-
-  private planWrap(tree: SyntaxTree, pack: string, name: string): CommandPlan | EditRefusal {
-    if (typeof name !== "string" || !ELEMENT_NAME.test(name)) {
-      return { error: `${JSON.stringify(name ?? null)} is not an element name: a capitalised identifier, or several joined by dots`, diagnostics: [] };
-    }
-    const nodes = this.placedSelection(tree);
-    if ("error" in nodes) return nodes;
-    const parent = nodes[0]!.parent;
-    if (this.rulesFor(pack)) {
-      const r = canContain(pack, holderOf(parent)?.name ?? null, name);
-      if (!r.ok) return { error: r.reason, diagnostics: [] };
-      for (const n of nodes) {
-        const c = canContain(pack, name, n.name);
-        if (!c.ok) return { error: c.reason, diagnostics: [] };
-      }
-    }
-    const index = statementChildren(tree, parent).indexOf(nodes[0]!);
-    const parentId = parent?.id ?? null;
-    const ids = nodes.map((n) => n.id);
-    const ops: OpOf[] = [
-      () => ({ op: "insert", parent: parentId, index, code: `${name} {\n}` }),
-      (_t, inserted) => ({ op: "move", nodes: ids, parent: inserted[0]!, index: "end" }),
-    ];
-    return { ops, select: "inserted" };
-  }
-
-  private planUnwrap(tree: SyntaxTree, pack: string): CommandPlan | EditRefusal {
-    const nodes = this.placedSelection(tree);
-    if ("error" in nodes) return nodes;
-    if (nodes.length !== 1) return { error: "unwrap needs one selected node", diagnostics: [] };
-    const n = nodes[0]!;
-    const children = n.kind === "call" ? statementChildren(tree, n) : [];
-    if (!children.length) return { error: `${n.name} has no children to unwrap`, diagnostics: [] };
-    const content = (n.syntax as A.Call).trailing.find(([label]) => label === null)?.[1];
-    if (content?.params.length) {
-      return { error: `${n.name} declares the parameter ${content.params.join(", ")} for its children, so they cannot stand without it`, diagnostics: [] };
-    }
-    if (content?.body.some((st) => st.kind === "LetStmt")) {
-      return { error: `${n.name} declares a let for its children, so they cannot stand without it`, diagnostics: [] };
-    }
-    if (this.rulesFor(pack)) {
-      const holder = holderOf(n.parent)?.name ?? null;
-      for (const c of children) {
-        const r = canContain(pack, holder, c.name);
-        if (!r.ok) return { error: r.reason, diagnostics: [] };
-      }
-    }
-    const index = statementChildren(tree, n.parent).indexOf(n);
-    const parentId = n.parent?.id ?? null;
-    const ids = children.map((c) => c.id);
-    return {
-      ops: [
-        () => ({ op: "move", nodes: ids, parent: parentId, index }),
-        () => ({ op: "remove", nodes: [n.id] }),
-      ],
-      select: ids,
-    };
-  }
-
-  private planConvert(tree: SyntaxTree, pack: string, name: string): CommandPlan | EditRefusal {
-    const nodes = this.selectedNodes(tree);
-    if (!nodes.length) return { error: "nothing is selected", diagnostics: [] };
-    if (nodes.length !== 1) return { error: "convert needs one selected node", diagnostics: [] };
-    const n = nodes[0]!;
-    if (n.kind === "if") return { error: `${n.ordinal} is an if statement, not an element`, diagnostics: [] };
-    if (typeof name !== "string" || !ELEMENT_NAME.test(name)) {
-      return { error: `${JSON.stringify(name ?? null)} is not an element name: a capitalised identifier, or several joined by dots`, diagnostics: [] };
-    }
-    if (!registry.ids().includes(pack)) return { error: `pack '${pack}' is not loaded`, diagnostics: [] };
-    const p = registry.get(pack);
-    const from = p.element(n.name);
-    const to = p.element(name);
-    if (!from) return { error: `${n.name} is not an element of pack '${pack}'`, diagnostics: [] };
-    if (!to) return { error: `${name} is not an element of pack '${pack}'`, diagnostics: [] };
-    if (from.role !== to.role) {
-      const title = (role: string) => roleRule(role)?.title ?? role;
-      return { error: `${n.name} is ${article(title(from.role))} and ${name} ${article(title(to.role))} in pack '${pack}': convert keeps the role`, diagnostics: [] };
-    }
-    const index = n.index;
-    const at = (t: SyntaxTree) => t.byOrdinal(index)!.id;
-    const ops: OpOf[] = [(t) => ({ op: "setName", node: at(t), name })];
-    if (n.kind === "call") {
-      const call = n.syntax as A.Call;
-      const viewArgs = new Set(n.children.map((c) => c.expr));
-      for (const arg of call.args) {
-        if (arg.label === null) continue;
-        const v = arg.value;
-        if (v.kind === "Closure" || viewArgs.has(v) || (v.kind === "Ident" && v.binding === true)) continue;
-        if (labelUnderstood(p, to, arg.label)) continue;
-        const label = arg.label;
-        ops.push((t) => ({ op: "setArgument", node: at(t), label, value: null }));
-      }
-      const positional = call.args.filter((a) => a.label === null).length;
-      for (let k = positional - 1; k >= to.params.length; k--) {
-        ops.push((t) => ({ op: "setArgument", node: at(t), label: null, position: k, value: null }));
-      }
-    }
-    return { ops, select: (t) => [at(t)] };
-  }
-
-  /** What extract asks of the selection whatever the name (C7): placed nodes using nothing declared outside them. */
-  private checkExtractSelection(tree: SyntaxTree): ViewNode[] | EditRefusal {
-    const nodes = this.placedSelection(tree);
-    if ("error" in nodes) return nodes;
-    const inside = (at: number | undefined) => at !== undefined && nodes.some((n) => n.span.start <= at && at < n.span.end);
-    const outside = new Set<string>();
-    collectDeclarations(tree.module, (name, at) => {
-      if (!inside(at)) outside.add(name);
-    });
-    const struct = tree.module.structs.find((st) => st.start !== undefined && st.end !== undefined && st.start <= nodes[0]!.first && nodes[0]!.first < st.end);
-    for (const prop of struct?.properties ?? []) outside.add(prop.name);
-    const used = new Set<string>();
-    for (const n of nodes) freeNames(n.expr, new Set(), used);
-    const bad = [...used].find((u) => outside.has(u));
-    if (bad !== undefined) return { error: `the selection uses ${bad}, declared outside it`, diagnostics: [] };
-    return nodes;
-  }
-
-  private planExtract(tree: SyntaxTree, pack: string, name: string): CommandPlan | EditRefusal {
-    if (typeof name !== "string" || !COMPONENT_NAME.test(name)) {
-      return { error: `${JSON.stringify(name ?? null)} is not a component name: an identifier beginning with an uppercase letter`, diagnostics: [] };
-    }
-    if (tree.module.structs.some((st) => st.name === name)) return { error: `${name} is already a struct of this mockup`, diagnostics: [] };
-    if (this.packElement(pack, name)) return { error: `${name} is an element of pack '${pack}'`, diagnostics: [] };
-    if (tree.nodes.some((n) => n.name === name)) {
-      return { error: `the mockup already uses ${name}, so the struct would change what it shows`, diagnostics: [] };
-    }
-    const nodes = this.checkExtractSelection(tree);
-    if ("error" in nodes) return nodes;
-    const unit = indentUnit(tree.source);
-    const body = nodes.flatMap((n) => nodeCode(tree, n).split("\n").map((l) => (l ? unit + unit + l : l)));
-    const decl = [`struct ${name}: View {`, `${unit}var body: some View {`, ...body, `${unit}}`, "}"].join("\n");
-    const parent = nodes[0]!.parent;
-    const parentId = parent?.id ?? null;
-    const index = statementChildren(tree, parent).indexOf(nodes[0]!);
-    const ids = nodes.map((n) => n.id);
-    const ops: OpOf[] = [
-      () => ({ op: "remove", nodes: ids }),
-      () => ({ op: "insert", parent: parentId, index, code: `${name}()` }),
-      (t) => {
-        const structs = t.module.structs.filter((st) => st.end !== undefined);
-        const last = structs[structs.length - 1];
-        if (last) return { op: "text", edits: [{ start: last.end!, end: last.end!, text: `\n\n${decl}` }] };
-        const first = statementChildren(t, null)[0];
-        const at = first ? t.source.lastIndexOf("\n", first.span.start - 1) + 1 : t.source.length;
-        return { op: "text", edits: [{ start: at, end: at, text: `${decl}\n\n` }] };
-      },
-    ];
-    return { ops, select: "inserted" };
-  }
-
   /** The node of the active mockup a click names, and its tree. */
   private clicked(node: string): { tree: SyntaxTree; target: ViewNode } | Refused {
     const name = this.activeName;
@@ -824,17 +656,6 @@ export class DesignSession {
     return { tree, target };
   }
 
-  /** The selected nodes of a tree, in source order. */
-  private selectedNodes(tree: SyntaxTree): ViewNode[] {
-    return this.selected.map((id) => tree.byId(id)).filter((n): n is ViewNode => !!n).sort((a, b) => a.first - b.first);
-  }
-
-  /** Whether pasted elements go into `node` (C5): it is a container whose role accepts each of them. */
-  private accepts(tree: SyntaxTree, node: ViewNode, elements: readonly string[], pack: string): boolean {
-    if (!this.isContainer(node.id, pack)) return false;
-    if (!rolesLoaded() || !registry.ids().includes(pack)) return true;
-    return elements.every((e) => canContain(pack, node.name, e).ok);
-  }
 
   /**
    * Apply a command's operations one after the other to the active mockup as one change and one step
