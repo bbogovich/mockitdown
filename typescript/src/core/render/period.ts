@@ -8,7 +8,8 @@
  *
  * Pictures: `dither-1bit` and `dither-palette` keep the `<img>` and filter it through an SVG filter the
  * figure carries (an ordered 4 × 4 Bayer dither, then each channel reduced to the palette's levels: the
- * darkest and lightest palette colours for 1-bit, the palette's distinct channel values otherwise);
+ * darkest and lightest palette colours for 1-bit, the palette's distinct channel values otherwise; a 1-bit
+ * dither, or a palette of greys only, dithers the picture's grey);
  * `placeholder` replaces the picture by an outlined frame holding its label; `photo` changes nothing.
  */
 
@@ -75,7 +76,8 @@ export function filterSvg(fid: string, palette: string[] | null, kind: string): 
   const lv = levels(palette ?? [], kind);
   const n = Math.max(2, ...lv.map((l) => l.length));
   const step = 1 / (n - 1);
-  const greyM = kind === "dither-1bit"
+  const greysOnly = !!palette?.length && palette.every((c) => new Set(channels(c)).size === 1);
+  const greyM = kind === "dither-1bit" || greysOnly
     ? '<feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 '
       + '0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>'
     : "";

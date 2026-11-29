@@ -1,7 +1,8 @@
-// nextstep own elements: Dock, DockTile, FileIcon, Form, FormCell, IconButton, ImageButton, Matrix, Menu, MenuCell, MenuItem, MiniWindow
+// nextstep own elements: DBTableView, Dock, DockTile, FileIcon, Form, FormCell, IconButton, ImageButton, Matrix, Menu, MenuCell, MenuItem
 VStack(alignment: .leading, spacing: 12) {
-  Dock() { Text("Content"); Button("Action") }
-  DockTile("Label")
+  DBTableView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
+  Dock() { DockTile(icon: "Workspace"); DockTile("Mail", icon: "Mail"); DockTile("Edit", icon: "Edit").variant(.idle) }
+  DockTile(icon: "Workspace")
   FileIcon("Title")
   Form() { Text("Content"); Button("Action") }
   FormCell("Label")
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   Menu("Title") { Text("Content"); Button("Action") }
   MenuCell("Label")
   MenuItem("Label")
-  MiniWindow("Label")
 }
 .padding()

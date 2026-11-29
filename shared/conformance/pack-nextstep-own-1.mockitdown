@@ -1,4 +1,4 @@
-// nextstep own elements: AlertPanel, AppIcon, Box, Browser, BrowserCell, BrowserColumn, BrowserLeaf, Button, ButtonCell, ButtonRow, ColorWell, DBTableView
+// nextstep own elements: AlertPanel, AppIcon, Box, Browser, BrowserCell, BrowserColumn, BrowserLeaf, Button, ButtonCell, ButtonRow, CategoryTile, ColorWell
 VStack(alignment: .leading, spacing: 12) {
   AlertPanel("Title") { Text("Content"); Button("Action") }
   AppIcon("Label")
@@ -10,7 +10,7 @@ VStack(alignment: .leading, spacing: 12) {
   Button("Label")
   ButtonCell("Label")
   ButtonRow() { Button("Save"); Button("Share") }
+  CategoryTile("Quarter")
   ColorWell(.blue).frame(width: 160, height: 96)
-  DBTableView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
 }
 .padding()

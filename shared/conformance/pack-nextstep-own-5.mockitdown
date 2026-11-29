@@ -1,5 +1,6 @@
-// nextstep own elements: NXColorWell, NXRunAlertPanel, NXSplitView, NXText, NXWorkspace, Panel, PathView, PopUpList, ProgressIndicator, PullDownList, RadioButton, RadioMatrix
+// nextstep own elements: NXBrowser, NXColorWell, NXRunAlertPanel, NXSplitView, NXText, NXWorkspace, Panel, PathView, PopUpList, ProgressIndicator, PullDownList, RadioButton
 VStack(alignment: .leading, spacing: 12) {
+  NXBrowser() { Text("Content"); Button("Action") }
   NXColorWell(.blue).frame(width: 160, height: 96)
   NXRunAlertPanel("Title") { Text("Content"); Button("Action") }
   NXSplitView() { Text("Content"); Button("Action") }
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   ProgressIndicator()
   PullDownList("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   RadioButton("Label")
-  RadioMatrix("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
 }
 .padding()

@@ -247,3 +247,7 @@ test("TC-1: the shipped packs with a period include gsos (R-PACK-021.C16)", () =
 test("TC-1: the shipped packs with a period include amiga (R-PACK-019.C12)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("amiga");
 });
+
+test("TC-1: the shipped packs with a period include nextstep (R-PACK-008.C23)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("nextstep");
+});

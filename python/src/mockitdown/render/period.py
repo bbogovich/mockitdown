@@ -9,7 +9,8 @@ both produce the same markup (the conformance corpus holds cases of every rule).
 
 Pictures: ``dither-1bit`` and ``dither-palette`` keep the ``<img>`` and filter it through an SVG filter the
 figure carries (an ordered 4 × 4 Bayer dither, then each channel reduced to the palette's levels: the
-darkest and lightest palette colours for 1-bit, the palette's distinct channel values otherwise);
+darkest and lightest palette colours for 1-bit, the palette's distinct channel values otherwise; a 1-bit
+dither, or a palette of greys only, dithers the picture's grey);
 ``placeholder`` replaces the picture by an outlined frame holding its label; ``photo`` changes nothing.
 """
 
@@ -90,8 +91,9 @@ def filter_svg(fid: str, palette: list[str] | None, kind: str) -> str:
     levels = _levels(palette or [], kind)
     n = max(2, max(len(lv) for lv in levels))
     step = 1 / (n - 1)
+    greys_only = bool(palette) and all(len(set(_channels(c))) == 1 for c in palette)
     grey = ('<feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 '
-            '0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>') if kind == "dither-1bit" else ""
+            '0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>') if kind == "dither-1bit" or greys_only else ""
     src = "src" if grey else "SourceGraphic"
     funcs = "".join(f'<feFunc{ch} type="discrete" tableValues="{" ".join(num(x) for x in lv)}"/>'
                     for ch, lv in zip("RGB", levels))

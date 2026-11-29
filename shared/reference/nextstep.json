@@ -166,6 +166,21 @@
    "variants_sample": null
   },
   {
+   "name": "CategoryTile",
+   "role": "chip",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "category"
+   },
+   "variants": [],
+   "doc": "A Lotus Improv category tile: a raised tab naming a category, dragged between the row, column and page areas",
+   "own": true,
+   "sample": "CategoryTile(\"Quarter\")",
+   "variants_sample": null
+  },
+  {
    "name": "ColorWell",
    "role": "color",
    "params": [
@@ -200,7 +215,7 @@
    "variants": [],
    "doc": "The Dock: a column of 64 px tiles at the right edge of the screen",
    "own": true,
-   "sample": "Dock() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "Dock() { DockTile(icon: \"Workspace\"); DockTile(\"Mail\", icon: \"Mail\"); DockTile(\"Edit\", icon: \"Edit\").variant(.idle) }",
    "variants_sample": null
   },
   {
@@ -217,10 +232,10 @@
     "running",
     "idle"
    ],
-   "doc": "A 64 px Dock tile; .variant(.idle) shows the ellipsis of an application that is not running",
+   "doc": "A 64 px Dock tile; .variant(.idle) shows the ellipsis of an application that is not running; icon: \"Workspace\" (the NeXT logo) tops the Dock",
    "own": true,
-   "sample": "DockTile(\"Label\")",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DockTile(\"Label\").variant(\"running\"); Text(\"running\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DockTile(\"Label\").variant(\"idle\"); Text(\"idle\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "sample": "DockTile(icon: \"Workspace\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DockTile(icon: \"Workspace\").variant(\"running\"); Text(\"running\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DockTile(icon: \"Workspace\").variant(\"idle\"); Text(\"idle\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "FileIcon",

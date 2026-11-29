@@ -24,8 +24,7 @@ OS_PACKS = ("nls", "xerox-star", "lisa", "mac-classic", "gem", "win1", "geos", "
             "wince", "blackberry")
 MODERN = ("swiftui", "android", "fluent", "gtk", "kde-plasma")
 #: Packs whose period is declared by their own issue (#108-#123) or that are not shipped yet (#67-#74).
-PENDING = {"nextstep",
-           "win31", "win95", "macos9", "cde", "aqua", "winxp", "vista"}
+PENDING = {"win31", "win95", "macos9", "cde", "aqua", "winxp", "vista"}
 IMAGERY = {"dither-1bit", "dither-palette", "placeholder", "photo"}
 HEX = re.compile(r"^#[0-9a-f]{6}$")
 
@@ -42,6 +41,8 @@ TEST_PACKS = {
     "period-b": {"glyphs": {"box": BOX}, "period": {"palette": ["#000000", "#55ff55", "#ffffff"], "icons": {},
                  "iconFallback": "box", "imagery": "dither-1bit"}},
     "period-c": {"period": {"palette": "truecolor", "icons": {}, "iconFallback": "text", "imagery": "photo"}},
+    "period-d": {"period": {"palette": ["#000000", "#555555", "#aaaaaa", "#ffffff"], "icons": {}, "iconFallback": "text",
+                            "imagery": "dither-palette"}},
 }
 
 
@@ -102,6 +103,7 @@ class PeriodDeclarationTests(unittest.TestCase):
         self.assertIn("mac-classic", shipped - PENDING)
         self.assertIn("win2", shipped - PENDING)
         self.assertIn("amiga", shipped - PENDING)
+        self.assertIn("nextstep", shipped - PENDING)
 
     def test_every_declared_period_is_well_formed(self):
         errors = []
@@ -207,6 +209,16 @@ class PeriodRenderingTests(unittest.TestCase):
         self.assertIn('k3="0.3333" k4="-0.1667"', html)
         self.assertIn('<feFuncG type="discrete" tableValues="0 0.3333 0.6667 1"/>', html)
         self.assertNotIn("feColorMatrix", html)
+
+    def test_grey_palette_dithers_the_grey_picture(self):  # C3, C10: a palette of greys only shows no colour
+        html = self.render(f'Image("{PICTURE}", alt: "Harbour")', "period-d")
+        self.assertIn('data-imagery="dither-palette">', html)
+        self.assertIn('<feTile in="bayer" result="tile"/><feColorMatrix in="SourceGraphic" type="matrix" values="0.299 '
+                      '0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>'
+                      '<feComposite in="src" in2="tile" operator="arithmetic" k1="0" k2="1" k3="0.3333" k4="-0.1667"',
+                      html)
+        for ch in "RGB":
+            self.assertIn(f'<feFunc{ch} type="discrete" tableValues="0 0.3333 0.6667 1"/>', html)
 
     def test_photo_imagery(self):  # C3
         html = self.render(f'Image("{PICTURE}", alt: "Harbour")', "period-c")

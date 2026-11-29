@@ -1,5 +1,6 @@
-// nextstep own elements: TextField, TextView, Title, TornOffMenu, Window, Workspace
+// nextstep own elements: Terminal, TextField, TextView, Title, TornOffMenu, Window, Workspace
 VStack(alignment: .leading, spacing: 12) {
+  Terminal("let total = items.count")
   TextField("Label")
   TextView("Label")
   Title("Content")

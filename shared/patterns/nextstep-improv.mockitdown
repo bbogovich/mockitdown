@@ -1,0 +1,68 @@
+Workspace {
+  Menu("Improv") {
+    SubmenuItem("Info")
+    SubmenuItem("Document")
+    SubmenuItem("Edit")
+    SubmenuItem("Create")
+    SubmenuItem("Worksheet")
+    SubmenuItem("Format")
+    SubmenuItem("Tools")
+    SubmenuItem("Windows")
+    MenuItem("Print...", shortcut: "p")
+    SubmenuItem("Services")
+    MenuItem("Hide", shortcut: "h")
+    MenuItem("Quit", shortcut: "q")
+  }
+  .frame(width: 112)
+  .position(x: 56, y: 144.5)
+
+  Window("Sales Plan: Chart") {
+    Chart(kind: .bar, values: [412, 455, 380, 520])
+      .padding(12)
+      .frame(maxHeight: .infinity)
+  }
+  .variant(.inactive)
+  .frame(width: 400, height: 300)
+  .position(x: 330, y: 640)
+
+  Window("Sales Plan: Worksheet") {
+    HStack(spacing: 6) {
+      CategoryTile("Product")
+      Spacer()
+      CategoryTile("Year")
+      CategoryTile("Quarter")
+    }
+    .padding(8)
+    TableView(columns: ["Product", "Q1 1993", "Q2 1993", "Q3 1993", "Q4 1993", "Year Total"]) {
+      TableRow { Text("Buoys"); Text("124"); Text("131"); Text("118"); Text("152"); Text("525") }
+      TableRow { Text("Moorings"); Text("88"); Text("95"); Text("79"); Text("110"); Text("372") }
+      TableRow { Text("Fenders"); Text("143"); Text("160"); Text("121"); Text("171"); Text("595") }
+      TableRow { Text("Chains"); Text("57"); Text("69"); Text("62"); Text("87"); Text("275") }.selected()
+      TableRow { Text("Total"); Text("412"); Text("455"); Text("380"); Text("520"); Text("1767") }
+    }
+    .frame(maxHeight: .infinity)
+    Divider()
+    VStack(alignment: .leading, spacing: 2) {
+      Text("Formulas").bold()
+      Text("1  Total = groupsum(Product)").font(.system(size: 11, design: .monospaced))
+      Text("2  Year Total = groupsum(Quarter)").font(.system(size: 11, design: .monospaced))
+    }
+    .padding(8)
+  }
+  .frame(width: 620, height: 400)
+  .position(x: 640, y: 280)
+
+  Dock {
+    DockTile(icon: "Workspace")
+    DockTile("Preferences", icon: "Preferences")
+    DockTile("Mail", icon: "Mail").variant(.idle)
+    DockTile("Edit", icon: "Edit").variant(.idle)
+    DockTile("Librarian", icon: "Librarian").variant(.idle)
+    DockTile("Terminal", icon: "Terminal").variant(.idle)
+    DockTile("Improv", icon: "Improv")
+    Spacer()
+    DockTile("Recycler", icon: "Recycler")
+  }
+  .frame(height: 832)
+  .position(x: 1088, y: 416)
+}

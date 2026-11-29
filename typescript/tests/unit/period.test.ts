@@ -19,6 +19,8 @@ const TEST_PACKS: Record<string, Record<string, unknown>> = {
   "period-b": { glyphs: { box: BOX }, period: { palette: ["#000000", "#55ff55", "#ffffff"], icons: {},
     iconFallback: "box", imagery: "dither-1bit" } },
   "period-c": { period: { palette: "truecolor", icons: {}, iconFallback: "text", imagery: "photo" } },
+  "period-d": { period: { palette: ["#000000", "#555555", "#aaaaaa", "#ffffff"], icons: {}, iconFallback: "text",
+    imagery: "dither-palette" } },
 };
 for (const [id, extra] of Object.entries(TEST_PACKS)) core.registerPack(JSON.stringify({ id, name: id, extends: "base", ...extra }), "");
 
@@ -94,6 +96,15 @@ test("C3: palette dither imagery in win1", () => {
   assert.ok(html.includes('k3="0.3333" k4="-0.1667"'));
   assert.ok(html.includes('<feFuncG type="discrete" tableValues="0 0.3333 0.6667 1"/>'));
   assert.ok(!html.includes("feColorMatrix"));
+});
+
+test("C3, C10: a palette of greys only dithers the grey picture", () => {
+  const html = render(`Image("${PICTURE}", alt: "Harbour")`, "period-d");
+  assert.ok(html.includes('data-imagery="dither-palette">'));
+  assert.ok(html.includes('<feTile in="bayer" result="tile"/><feColorMatrix in="SourceGraphic" type="matrix" values="0.299 '
+    + '0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>'
+    + '<feComposite in="src" in2="tile" operator="arithmetic" k1="0" k2="1" k3="0.3333" k4="-0.1667"'));
+  for (const ch of "RGB") assert.ok(html.includes(`<feFunc${ch} type="discrete" tableValues="0 0.3333 0.6667 1"/>`), ch);
 });
 
 test("C3: photo imagery", () => {

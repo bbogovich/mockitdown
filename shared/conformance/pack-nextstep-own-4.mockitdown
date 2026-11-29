@@ -1,5 +1,6 @@
-// nextstep own elements: NSRulerView, NSScrollView, NSSecureTextField, NSSlider, NSSplitView, NSSubmenuItem, NSSwitchButton, NSTableView, NSTextField, NSTextView, NSWindow, NXBrowser
+// nextstep own elements: NSRadioButton, NSRulerView, NSScrollView, NSSecureTextField, NSSlider, NSSplitView, NSSubmenuItem, NSSwitchButton, NSTableView, NSTextField, NSTextView, NSWindow
 VStack(alignment: .leading, spacing: 12) {
+  NSRadioButton("Label")
   NSRulerView() { Button("Save"); Button("Share") }
   NSScrollView() { Text("Content"); Button("Action") }
   NSSecureTextField("Label")
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   NSTextField("Label")
   NSTextView("Label")
   NSWindow("Title") { Text("Content"); Button("Action") }
-  NXBrowser() { Text("Content"); Button("Action") }
 }
 .padding()

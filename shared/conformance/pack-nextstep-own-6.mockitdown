@@ -1,5 +1,6 @@
-// nextstep own elements: ReturnButton, Ruler, ScrollView, SecureTextField, Separator, Shelf, Slider, SplitView, SubmenuItem, Switch, TableView, Terminal
+// nextstep own elements: RadioMatrix, ReturnButton, Ruler, ScrollView, SecureTextField, Separator, Shelf, Slider, SplitView, SubmenuItem, Switch, TableView
 VStack(alignment: .leading, spacing: 12) {
+  RadioMatrix("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   ReturnButton("Label")
   Ruler() { Button("Save"); Button("Share") }
   ScrollView() { Text("Content"); Button("Action") }
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   SubmenuItem("Label")
   Switch("Label")
   TableView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
-  Terminal("let total = items.count")
 }
 .padding()

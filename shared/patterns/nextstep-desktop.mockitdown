@@ -1,0 +1,68 @@
+Workspace {
+  Menu("Workspace") {
+    SubmenuItem("Info")
+    SubmenuItem("File")
+    SubmenuItem("Edit")
+    SubmenuItem("Disk")
+    SubmenuItem("View")
+    SubmenuItem("Tools")
+    SubmenuItem("Windows")
+    SubmenuItem("Services")
+    MenuItem("Hide", shortcut: "h")
+    MenuItem("Log Out", shortcut: "q")
+  }
+  .frame(width: 112)
+  .position(x: 56, y: 122.5)
+
+  Window("File Viewer") {
+    Shelf {
+      FileIcon("rowan", icon: "home")
+      FileIcon("NextApps", icon: "folder")
+      FileIcon("Survey", icon: "folder")
+      FileIcon("Mailboxes", icon: "folder")
+    }
+    Text("1486MB available on hard disk").font(.caption).padding(.horizontal, 8)
+    PathView {
+      FileIcon("/", icon: "computer")
+      FileIcon("rowan", icon: "home").selected()
+    }
+    NXBrowser {
+      BrowserColumn {
+        BrowserCell("rowan").selected()
+        BrowserCell("Net")
+        BrowserCell("NextAdmin")
+        BrowserCell("NextApps")
+        BrowserCell("NextDeveloper")
+        BrowserCell("NextLibrary")
+      }
+      BrowserColumn {
+        BrowserCell("Apps")
+        BrowserCell("Library")
+        BrowserCell("Mailboxes")
+        BrowserCell("Survey")
+        BrowserLeaf("north-quay.rtf")
+      }
+      BrowserColumn {
+        BrowserLeaf("")
+      }
+    }
+    .padding(6)
+    .frame(maxHeight: .infinity)
+  }
+  .frame(width: 600, height: 440)
+  .position(x: 600, y: 470)
+
+  Dock {
+    DockTile(icon: "Workspace")
+    DockTile("Preferences", icon: "Preferences")
+    DockTile("Mail", icon: "Mail").variant(.idle)
+    DockTile("Edit", icon: "Edit").variant(.idle)
+    DockTile("Librarian", icon: "Librarian").variant(.idle)
+    DockTile("Terminal", icon: "Terminal").variant(.idle)
+    DockTile("Improv", icon: "Improv").variant(.idle)
+    Spacer()
+    DockTile("Recycler", icon: "Recycler")
+  }
+  .frame(height: 832)
+  .position(x: 1088, y: 416)
+}

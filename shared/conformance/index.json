@@ -1945,6 +1945,10 @@
       "area": "mac"
     },
     {
+      "name": "nextstep-screen",
+      "area": "nextstep"
+    },
+    {
       "name": "appearance-light",
       "area": "appearance"
     },

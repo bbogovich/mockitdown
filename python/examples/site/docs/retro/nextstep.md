@@ -24,27 +24,30 @@ Application Kit class names — `Window` (`.variant(.key | .main | .inactive)`),
 `PopUpList`, `PullDownList`, `Slider`, `ColorWell`, `ScrollView`, `Box`, `SplitView`, `NXBrowser` /
 `BrowserColumn` / `BrowserCell` / `BrowserLeaf`, `TableView`, `Ruler` and `AlertPanel` (OPENSTEP
 `NS…` names are accepted too) — plus the Workspace's `Shelf`, `PathView`, `FileIcon`, `Dock`,
-`DockTile` (`.variant(.idle)` for a docked application that is not running) and `MiniWindow`. NeXT
-had no dark mode: `appearance: dark` switches to a *NeXTSTEP Color on darker greys* variant with a
-slate-blue selection. The NeXT logo is never drawn; the Workspace tile shows a neutral glyph, and
-every application, document and person is invented.
+`DockTile` (`.variant(.idle)` for a docked application that is not running), `MiniWindow` and Lotus
+Improv's `CategoryTile`. The pack draws the Workspace's own icons (`"folder"`, `"document"`,
+`"application"`, `"home"`, `"computer"`, `"recycler"`, `"mail"`, `"edit"`, `"terminal"`, `"preferences"`,
+`"librarian"`, `"improv"`, Mail's `"deleteSign"`, `"reply"`, `"compose"`, `"mailboxes"` and `"find"` …);
+other icons are written as their words. The Dock is topped by the **NeXT logo**, the cube with its
+lettering, drawn from SVG in the pack's stylesheet (`DockTile(icon: "Workspace")`). Everything stays in
+the four greys: shared examples are drawn as NeXTSTEP could show them, pictures dithered to the greys, a
+segmented control as a radio matrix, a switch as a check box and a toast as a panel in the middle of the
+screen. NeXT had no dark mode: `appearance: dark` turns the greys round, white text on dark grey cells
+over a black workspace, the key window's title bar white. The applications in the examples are the
+period's own (Mail, Edit, Lotus Improv); every document and person is invented.
 
-## The Workspace
+## The Workspace Manager
 
-The whole MegaPixel screen: the Workspace menu at the top-left, the key **File Viewer** with its shelf,
-icon path and browser, an inactive Edit window behind it, a miniaturized Terminal window and the Dock
-along the right edge. The callouts mark the miniaturize button (#1), the close button (#2), the
-resize bar (#3), a browser column's scroller on the left (#4) and the ellipsis on the tile of a
-docked application that is not running (#5). The Dock is the `StandardDock` component from
-[`mockups/nextstep/workspace.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/nextstep/workspace.mockitdown) (a [component file](../components.md#importing-a-component-library)).
+The whole MegaPixel screen as NeXTSTEP 3.3 starts: the Workspace menu at the top-left corner, the key
+**File Viewer** with its shelf, the space left on the disk, the icon path and the browser, and the Dock
+down the right edge, the NeXT logo on its first tile and the Recycler at its foot. A docked application
+that is not running shows the ellipsis on its tile.
 
-```mockitdown pack="nextstep" device="screen" chrome="none" title="Workspace Manager"
-import "nextstep/workspace"
-
+```mockitdown pack="nextstep" device="screen" chrome="none" title="Workspace Manager" source="true" appearance="both"
 Workspace {
   Menu("Workspace") {
     SubmenuItem("Info")
-    SubmenuItem("File").selected()
+    SubmenuItem("File")
     SubmenuItem("Edit")
     SubmenuItem("Disk")
     SubmenuItem("View")
@@ -54,57 +57,36 @@ Workspace {
     MenuItem("Hide", shortcut: "h")
     MenuItem("Log Out", shortcut: "q")
   }
-  .position(x: 60, y: 140)
+  .frame(width: 112)
+  .position(x: 56, y: 122.5)
 
-  Menu("File") {
-    MenuItem("Open", shortcut: "o")
-    MenuItem("Open as Folder")
-    MenuItem("New Folder", shortcut: "n")
-    MenuItem("Duplicate", shortcut: "d")
-    MenuItem("Compress")
-    MenuItem("Destroy")
-    MenuItem("Empty Recycler").disabled()
-  }
-  .position(x: 172, y: 107)
-
-  Window("Edit — ~/Documents/plans.rtf") {
-    TextView(text: "Harbour survey, spring term\n\nWalk the north quay with Ines on Monday.", rows: 8)
-      .frame(maxHeight: .infinity)
-  }
-  .variant(.inactive)
-  .frame(width: 430, height: 260)
-  .position(x: 640, y: 210)
-
-  Window("File Viewer — /Users/rowan") {
+  Window("File Viewer") {
     Shelf {
       FileIcon("rowan", icon: "home")
-      FileIcon("Apps", icon: "folder")
+      FileIcon("NextApps", icon: "folder")
       FileIcon("Survey", icon: "folder")
-      FileIcon("Terminal", icon: "Terminal")
-      FileIcon("Recycler", icon: "Recycler")
+      FileIcon("Mailboxes", icon: "folder")
     }
-    Divider()
+    Text("1486MB available on hard disk").font(.caption).padding(.horizontal, 8)
     PathView {
-      FileIcon("/", icon: "archivebox")
-      FileIcon("Users", icon: "folder")
-      FileIcon("rowan", icon: "home")
-      FileIcon("Survey", icon: "folder").selected()
+      FileIcon("/", icon: "computer")
+      FileIcon("rowan", icon: "home").selected()
     }
     NXBrowser {
+      BrowserColumn {
+        BrowserCell("rowan").selected()
+        BrowserCell("Net")
+        BrowserCell("NextAdmin")
+        BrowserCell("NextApps")
+        BrowserCell("NextDeveloper")
+        BrowserCell("NextLibrary")
+      }
       BrowserColumn {
         BrowserCell("Apps")
         BrowserCell("Library")
         BrowserCell("Mailboxes")
-        BrowserCell("Survey").selected()
-        BrowserCell("Projects")
-      }
-      .callout(4, alignment: .leading)
-      BrowserColumn {
-        BrowserCell("Charts")
-        BrowserCell("Photos")
-        BrowserLeaf("north-quay.rtf").selected()
-        BrowserLeaf("notes.rtf")
-        BrowserLeaf("tides.data")
+        BrowserCell("Survey")
+        BrowserLeaf("north-quay.rtf")
       }
       BrowserColumn {
         BrowserLeaf("")
@@ -113,18 +95,200 @@ Workspace {
     .padding(6)
     .frame(maxHeight: .infinity)
   }
-  .frame(width: 560, height: 470)
-  .position(x: 520, y: 470)
-  .callout(1, alignment: .topLeading)
-  .callout(2, alignment: .topTrailing)
-  .callout(3, alignment: .bottom)
+  .frame(width: 600, height: 440)
+  .position(x: 600, y: 470)
 
-  MiniWindow("Terminal", icon: "Terminal").position(x: 40, y: 796)
+  Dock {
+    DockTile(icon: "Workspace")
+    DockTile("Preferences", icon: "Preferences")
+    DockTile("Mail", icon: "Mail").variant(.idle)
+    DockTile("Edit", icon: "Edit").variant(.idle)
+    DockTile("Librarian", icon: "Librarian").variant(.idle)
+    DockTile("Terminal", icon: "Terminal").variant(.idle)
+    DockTile("Improv", icon: "Improv").variant(.idle)
+    Spacer()
+    DockTile("Recycler", icon: "Recycler")
+  }
+  .frame(height: 832)
+  .position(x: 1088, y: 416)
+}
+```
 
-  StandardDock()
-    .frame(height: 832)
-    .position(x: 1088, y: 416)
-    .callout(5, alignment: .leading)
+## Applications running
+
+Mail is active: its menu replaces the Workspace menu at the top-left corner, its **Message** submenu was
+torn off and stays on screen, and its mailbox window is key in front of Edit's inactive document, whose
+ruler and text sit below a light grey title bar. Two windows lie miniaturized at the bottom left, and the
+Dock's Mail and Edit tiles have lost their ellipsis.
+
+```mockitdown pack="nextstep" device="screen" chrome="none" title="Mail and Edit" source="true" appearance="both"
+Workspace {
+  Menu("Mail") {
+    SubmenuItem("Info")
+    SubmenuItem("Edit")
+    SubmenuItem("Format")
+    SubmenuItem("Mailbox")
+    SubmenuItem("Message")
+    SubmenuItem("Compose")
+    SubmenuItem("Windows")
+    MenuItem("Print...", shortcut: "p")
+    SubmenuItem("Services")
+    MenuItem("Hide", shortcut: "h")
+    MenuItem("Quit", shortcut: "q")
+  }
+  .frame(width: 112)
+  .position(x: 56, y: 133.5)
+
+  TornOffMenu("Message") {
+    MenuItem("Next", shortcut: "N")
+    MenuItem("Previous", shortcut: "P")
+    MenuItem("Reply", shortcut: "r")
+    MenuItem("Reply All", shortcut: "R")
+    MenuItem("Forward")
+    MenuItem("Delete", shortcut: "d")
+    MenuItem("Undelete", shortcut: "u")
+  }
+  .frame(width: 130)
+  .position(x: 65, y: 470)
+
+  Window("north-quay.rtf — ~/Survey") {
+    Ruler {
+      PopUpList(items: ["Helvetica"], selection: "Helvetica").frame(width: 100)
+      PopUpList(items: ["12"], selection: "12").frame(width: 46)
+      Spacer()
+    }
+    TextView(text: "North quay, survey notes\n\nThe east bollards were repainted in March; three of them have already lost their caps. The tide gauge reads 4 cm high against the benchmark on the harbour office wall.\n\nTo do before the spring meeting:\n  -  photograph the slipway at low water\n  -  ask Ines for the 1987 drawings", rows: 12)
+      .frame(maxHeight: .infinity)
+  }
+  .variant(.inactive)
+  .frame(width: 500, height: 380)
+  .position(x: 420, y: 230)
+
+  Window("Active.mbox — ~/Mailboxes") {
+    ButtonRow {
+      VStack(spacing: 2) {
+        IconButton(icon: "Previous")
+        IconButton(icon: "Next")
+      }
+      ImageButton("Delete", icon: "Delete")
+      ImageButton("Reply", icon: "Reply")
+      ImageButton("Compose", icon: "Compose")
+      ImageButton("Mailboxes", icon: "Mailboxes")
+      ImageButton("Find", icon: "Find")
+      Spacer()
+      Text("24 messages, 3 unread").font(.caption)
+    }
+    SplitView {
+      TableView(columns: ["", "Date", "From", "Subject", "Size"]) {
+        TableRow { Text("•"); Text("Nov 24"); Text("Ines Valdour"); Text("1987 harbour drawings"); Text("48K") }.selected()
+        TableRow { Text("•"); Text("Nov 24"); Text("Tomas Brecht"); Text("Re: crane rail gauge"); Text("2K") }
+        TableRow { Text("•"); Text("Nov 23"); Text("Harbour Office"); Text("Spring meeting agenda"); Text("6K") }
+        TableRow { Text(""); Text("Nov 21"); Text("Ada Pellworm"); Text("Tide table corrections"); Text("3K") }
+        TableRow { Text(""); Text("Nov 20"); Text("Rowan Castell"); Text("Slipway photographs"); Text("212K") }
+      }
+      .frame(height: 118)
+      Divider()
+      TextView(text: "Date: Tue, 24 Nov 92 09:12:40 GMT\nFrom: Ines Valdour\nTo: Rowan Castell\nSubject: 1987 harbour drawings\n\nRowan,\n\nI found the folder with the 1987 drawings of the north quay in the basement archive. They show the old crane rail at 1.43 m, so your measurement fits.\n\nSee you Monday at the quay.\nInes", rows: 14)
+        .frame(maxHeight: .infinity)
+    }
+    .frame(maxHeight: .infinity)
+  }
+  .frame(width: 580, height: 560)
+  .position(x: 650, y: 470)
+
+  MiniWindow("notes.rtf", icon: "Edit").position(x: 32, y: 800)
+  MiniWindow("Survey", icon: "folder").position(x: 96, y: 800)
+
+  Dock {
+    DockTile(icon: "Workspace")
+    DockTile("Preferences", icon: "Preferences")
+    DockTile("Mail", icon: "Mail")
+    DockTile("Edit", icon: "Edit")
+    DockTile("Librarian", icon: "Librarian").variant(.idle)
+    DockTile("Terminal", icon: "Terminal").variant(.idle)
+    DockTile("Improv", icon: "Improv").variant(.idle)
+    Spacer()
+    DockTile("Recycler", icon: "Recycler")
+  }
+  .frame(height: 832)
+  .position(x: 1088, y: 416)
+}
+```
+
+## Lotus Improv
+
+Lotus Improv, the spreadsheet that first shipped on NeXTSTEP: its worksheet names rows and columns by
+the items of categories, whose **tiles** sit above the grid and are dragged to pivot it, and its
+formulas are written in words in the pane below. A chart of the plan stands beside it.
+
+```mockitdown pack="nextstep" device="screen" chrome="none" title="Lotus Improv"
+Workspace {
+  Menu("Improv") {
+    SubmenuItem("Info")
+    SubmenuItem("Document")
+    SubmenuItem("Edit")
+    SubmenuItem("Create")
+    SubmenuItem("Worksheet")
+    SubmenuItem("Format")
+    SubmenuItem("Tools")
+    SubmenuItem("Windows")
+    MenuItem("Print...", shortcut: "p")
+    SubmenuItem("Services")
+    MenuItem("Hide", shortcut: "h")
+    MenuItem("Quit", shortcut: "q")
+  }
+  .frame(width: 112)
+  .position(x: 56, y: 144.5)
+
+  Window("Sales Plan: Chart") {
+    Chart(kind: .bar, values: [412, 455, 380, 520])
+      .padding(12)
+      .frame(maxHeight: .infinity)
+  }
+  .variant(.inactive)
+  .frame(width: 400, height: 300)
+  .position(x: 330, y: 640)
+
+  Window("Sales Plan: Worksheet") {
+    HStack(spacing: 6) {
+      CategoryTile("Product")
+      Spacer()
+      CategoryTile("Year")
+      CategoryTile("Quarter")
+    }
+    .padding(8)
+    TableView(columns: ["Product", "Q1 1993", "Q2 1993", "Q3 1993", "Q4 1993", "Year Total"]) {
+      TableRow { Text("Buoys"); Text("124"); Text("131"); Text("118"); Text("152"); Text("525") }
+      TableRow { Text("Moorings"); Text("88"); Text("95"); Text("79"); Text("110"); Text("372") }
+      TableRow { Text("Fenders"); Text("143"); Text("160"); Text("121"); Text("171"); Text("595") }
+      TableRow { Text("Chains"); Text("57"); Text("69"); Text("62"); Text("87"); Text("275") }.selected()
+      TableRow { Text("Total"); Text("412"); Text("455"); Text("380"); Text("520"); Text("1767") }
+    }
+    .frame(maxHeight: .infinity)
+    Divider()
+    VStack(alignment: .leading, spacing: 2) {
+      Text("Formulas").bold()
+      Text("1  Total = groupsum(Product)").font(.system(size: 11, design: .monospaced))
+      Text("2  Year Total = groupsum(Quarter)").font(.system(size: 11, design: .monospaced))
+    }
+    .padding(8)
+  }
+  .frame(width: 620, height: 400)
+  .position(x: 640, y: 280)
+
+  Dock {
+    DockTile(icon: "Workspace")
+    DockTile("Preferences", icon: "Preferences")
+    DockTile("Mail", icon: "Mail").variant(.idle)
+    DockTile("Edit", icon: "Edit").variant(.idle)
+    DockTile("Librarian", icon: "Librarian").variant(.idle)
+    DockTile("Terminal", icon: "Terminal").variant(.idle)
+    DockTile("Improv", icon: "Improv")
+    Spacer()
+    DockTile("Recycler", icon: "Recycler")
+  }
+  .frame(height: 832)
+  .position(x: 1088, y: 416)
 }
 ```
 

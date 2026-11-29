@@ -6,8 +6,8 @@
  * 1px black frame, a black title bar when key (dark grey when main, light grey otherwise) with the
  * miniaturize button at the left and the close button at the right, and a resize bar along the bottom.
  * Menus are columns of cells under their own title bar; scrollers sit on the LEFT with both arrows at
- * the bottom; the Dock is a column of 64px tiles. All colours are tokens so the dark scheme (a
- * "NeXTSTEP Color on darker greys" variant) switches by tokens alone.
+ * the bottom; the Dock is a column of 64px tiles topped by the NeXT logo. All colours are tokens, each one
+ * of the four greys (R-PACK-008.C23), so the dark scheme (the greys turned round) switches by tokens alone.
  */
 
 /* ---------- frame, screen, typography ---------- */
@@ -486,3 +486,84 @@
 .mkd-pack-nextstep .mkd-tooltip__bubble { border-radius: 0; background: var(--mkd-field-bg); color: var(--mkd-fg); border: 1px solid var(--mkd-dk); }
 .mkd-pack-nextstep .mkd-swatches__swatch { border-radius: 0; border: 4px solid var(--mkd-face); box-shadow: 0 0 0 1px var(--mkd-dk); }
 .mkd-pack-nextstep .mkd-stickynote { border-radius: 0; background: var(--mkd-note); color: var(--mkd-fg); box-shadow: 0 0 0 1px var(--mkd-dk); font-family: var(--mkd-font); font-size: 12px; }
+
+/* ---------- the NeXT logo (ADR-16.D1, D4; R-PACK-008.C22): the cube tilted 28 degrees, its lettering cut out ---------- */
+.mkd-pack-nextstep .mkd-frame {
+  /* the cube's left, bottom and front faces, "NeXT" cut out of the front; painted with --mkd-logo-cube, the tile shows through the letters */
+  --mkd-next-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-28 30 32)'%3E%3Cpath d='M15 9.5l-7 7.5v36.5l7-7.5z'/%3E%3Cpath d='M15.5 47l-7 7h35.5l7.5-7z'/%3E%3Cpath fill-rule='evenodd' d='M16 10h36v36h-36z M19 27V13h2.5l7 10V13H31v14h-2.5l-7-10v10z M34 17h14v6h-11.5v2h11.5v2h-14z M36.5 19h9v2h-9z M19 31h2.8l3.2 4.6 3.2-4.6H31l-4.6 6 4.6 6h-2.8l-3.2-4.6-3.2 4.6H19l4.6-6z M34 31h14v2.5h-5.75v9.5h-2.5v-9.5h-5.75z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mkd-pack-nextstep svg.mkd-icon[data-icon="nextstep:nextLogo"] {
+  background: var(--mkd-logo-cube);
+  -webkit-mask: var(--mkd-next-logo);
+  mask: var(--mkd-next-logo);
+}
+.mkd-pack-nextstep svg.mkd-icon[data-icon="nextstep:nextLogo"] > * { fill: transparent; }
+.mkd-pack-nextstep .mkd-button:where([data-el="DockTile"], [data-el="AppIcon"]) .mkd-button__icon .mkd-icon[data-icon="nextstep:nextLogo"] { width: 54px; height: 54px; }
+
+/* ---------- the Workspace's own icons: 16 x 16 drawings scaled by whole steps ---------- */
+.mkd-pack-nextstep .mkd-icon[data-icon^="nextstep:"] { shape-rendering: crispEdges; }
+.mkd-pack-nextstep .mkd-button:where([data-el="DockTile"], [data-el="AppIcon"]) .mkd-button__icon .mkd-icon { width: 40px; height: 40px; }
+.mkd-pack-nextstep .mkd-label[data-el="FileIcon"] .mkd-label__icon .mkd-icon { width: 40px; height: 40px; }
+
+/* ---------- Lotus Improv's category tiles ---------- */
+.mkd-pack-nextstep .mkd-chip[data-variant="category"] {
+  height: 20px;
+  padding: 0 8px 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--mkd-fg), var(--mkd-fg)) 4px 50% / 5px 5px no-repeat, var(--mkd-face);
+  color: var(--mkd-fg);
+  box-shadow: var(--mkd-raised);
+  font: 700 11px/20px var(--mkd-font);
+}
+
+/* ---------- period rules (R-PACK-031, R-PACK-008.C23): the four greys, NeXTSTEP's own controls ---------- */
+/* pictures, a heat map's shades and a reaction's emoji are dithered to the four greys; charts keep their grey series */
+.mkd-pack-nextstep .mkd-chart rect[style*="color-mix"], .mkd-pack-nextstep .mkd-message__reactions { filter: var(--mkd-imagery); }
+.mkd-pack-nextstep :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
+/* avatars and tags: framed light grey cells with black initials, no pastel hues */
+.mkd-pack-nextstep :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-face); --mkd-avatar-fg: var(--mkd-fg); border: 1px solid var(--mkd-dk); border-radius: 0; background: var(--mkd-face); color: var(--mkd-fg); box-shadow: none; }
+/* calendar events and Gantt bars: framed cells with a bar of the event's grey at their left */
+.mkd-pack-nextstep .mkd-schedule__event { padding: 0 3px; border: 1px solid var(--mkd-dk); border-left: 4px solid var(--mkd-ev); border-radius: 0; background: var(--mkd-field-bg); color: var(--mkd-fg); line-height: 1.15; }
+.mkd-pack-nextstep .mkd-schedule__event > * { flex: none; color: var(--mkd-fg); font-size: 11px; }
+.mkd-pack-nextstep .mkd-gantt__bar { border: 1px solid var(--mkd-dk); border-radius: 0; background: var(--mkd-bar); }
+.mkd-pack-nextstep .mkd-gantt__bar > * { background: transparent; }
+.mkd-pack-nextstep .mkd-map__me { border: 2px solid var(--mkd-dk); box-shadow: none; }
+/* a segmented control is a radio matrix: a sunken round mark before each option, no track */
+.mkd-pack-nextstep .mkd-segmented .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-nextstep .mkd-segmented .mkd-segmented__item { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-nextstep .mkd-segmented .mkd-segmented__item::before { content: ""; flex: none; box-sizing: border-box; width: 15px; height: 15px; border: 1px solid; border-color: var(--mkd-dk) var(--mkd-hi) var(--mkd-hi) var(--mkd-dk); border-radius: 50%; background: var(--mkd-face); }
+.mkd-pack-nextstep .mkd-segmented .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-nextstep .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before { background: radial-gradient(circle, var(--mkd-hi) 0 1.5px, var(--mkd-dk) 2px 4px, var(--mkd-face) 4.5px); }
+/* a switch is the Application Kit's switch: a raised square box before its label, ticked when on, no knob */
+.mkd-pack-nextstep .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
+.mkd-pack-nextstep .mkd-toggle__track { box-sizing: border-box; width: 15px; height: 15px; border: 1px solid; border-color: var(--mkd-hi) var(--mkd-dk) var(--mkd-dk) var(--mkd-hi); border-radius: 0; background: var(--mkd-face); box-shadow: none; }
+.mkd-pack-nextstep .mkd-toggle__track { position: relative; }
+.mkd-pack-nextstep .mkd-toggle:where([data-on="true"]) .mkd-toggle__track::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--mkd-fg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8l2-2 3 3 7-7 2 2-9 9z'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8l2-2 3 3 7-7 2 2-9 9z'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
+}
+/* a toast is an alert panel in the middle of the screen: framed on every side, without a shadow */
+.mkd-pack-nextstep .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-nextstep .mkd-toast { padding: 10px 16px; border: 1px solid var(--mkd-frame); border-top-width: 6px; border-radius: 0; background: var(--mkd-face); color: var(--mkd-fg); box-shadow: none; }
+/* messages are framed cells, mine highlighted white; rating stars black */
+.mkd-pack-nextstep .mkd-message__bubble { border: 1px solid var(--mkd-dk); border-radius: 0; background: var(--mkd-face); color: var(--mkd-fg); }
+.mkd-pack-nextstep .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-sel); color: var(--mkd-sel-fg); }
+.mkd-pack-nextstep .mkd-rating__star { color: var(--mkd-fg); }
+/* a selected navigation item or day is highlighted like a cell */
+.mkd-pack-nextstep .mkd-navitem[data-selected="true"] > .mkd-navitem__row { border-radius: 0; background: var(--mkd-sel); color: var(--mkd-sel-fg); }
+.mkd-pack-nextstep .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-nextstep .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-sel); color: var(--mkd-sel-fg); }
+/* chips are raised cells, never pills */
+.mkd-pack-nextstep .mkd-chip { border: 0; border-radius: 0; background: var(--mkd-face); color: var(--mkd-fg); box-shadow: var(--mkd-raised); }
+.mkd-pack-nextstep .mkd-chip[data-selected="true"] { background: var(--mkd-sel); color: var(--mkd-sel-fg); }
+/* an icon-only button whose icon is written as its word is a cell wide enough for the word */
+.mkd-pack-nextstep .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 8px; }
+.mkd-pack-nextstep .mkd-button[data-icon-only="true"] :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { width: auto; height: auto; }
+/* a search field is a plain text field; a picture without an image a framed cell holding its label */
+.mkd-pack-nextstep .mkd-field[data-el="SearchField"] .mkd-field__control { border-radius: 0; }
+.mkd-pack-nextstep .mkd-image--placeholder { box-sizing: border-box; border: 1px solid var(--mkd-dk); background: var(--mkd-face); color: var(--mkd-fg); }

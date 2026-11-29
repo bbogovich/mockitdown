@@ -1,0 +1,91 @@
+Workspace {
+  Menu("Mail") {
+    SubmenuItem("Info")
+    SubmenuItem("Edit")
+    SubmenuItem("Format")
+    SubmenuItem("Mailbox")
+    SubmenuItem("Message")
+    SubmenuItem("Compose")
+    SubmenuItem("Windows")
+    MenuItem("Print...", shortcut: "p")
+    SubmenuItem("Services")
+    MenuItem("Hide", shortcut: "h")
+    MenuItem("Quit", shortcut: "q")
+  }
+  .frame(width: 112)
+  .position(x: 56, y: 133.5)
+
+  TornOffMenu("Message") {
+    MenuItem("Next", shortcut: "N")
+    MenuItem("Previous", shortcut: "P")
+    MenuItem("Reply", shortcut: "r")
+    MenuItem("Reply All", shortcut: "R")
+    MenuItem("Forward")
+    MenuItem("Delete", shortcut: "d")
+    MenuItem("Undelete", shortcut: "u")
+  }
+  .frame(width: 130)
+  .position(x: 65, y: 470)
+
+  Window("north-quay.rtf — ~/Survey") {
+    Ruler {
+      PopUpList(items: ["Helvetica"], selection: "Helvetica").frame(width: 100)
+      PopUpList(items: ["12"], selection: "12").frame(width: 46)
+      Spacer()
+    }
+    TextView(text: "North quay, survey notes\n\nThe east bollards were repainted in March; three of them have already lost their caps. The tide gauge reads 4 cm high against the benchmark on the harbour office wall.\n\nTo do before the spring meeting:\n  -  photograph the slipway at low water\n  -  ask Ines for the 1987 drawings", rows: 12)
+      .frame(maxHeight: .infinity)
+  }
+  .variant(.inactive)
+  .frame(width: 500, height: 380)
+  .position(x: 420, y: 230)
+
+  Window("Active.mbox — ~/Mailboxes") {
+    ButtonRow {
+      VStack(spacing: 2) {
+        IconButton(icon: "Previous")
+        IconButton(icon: "Next")
+      }
+      ImageButton("Delete", icon: "Delete")
+      ImageButton("Reply", icon: "Reply")
+      ImageButton("Compose", icon: "Compose")
+      ImageButton("Mailboxes", icon: "Mailboxes")
+      ImageButton("Find", icon: "Find")
+      Spacer()
+      Text("24 messages, 3 unread").font(.caption)
+    }
+    SplitView {
+      TableView(columns: ["", "Date", "From", "Subject", "Size"]) {
+        TableRow { Text("•"); Text("Nov 24"); Text("Ines Valdour"); Text("1987 harbour drawings"); Text("48K") }.selected()
+        TableRow { Text("•"); Text("Nov 24"); Text("Tomas Brecht"); Text("Re: crane rail gauge"); Text("2K") }
+        TableRow { Text("•"); Text("Nov 23"); Text("Harbour Office"); Text("Spring meeting agenda"); Text("6K") }
+        TableRow { Text(""); Text("Nov 21"); Text("Ada Pellworm"); Text("Tide table corrections"); Text("3K") }
+        TableRow { Text(""); Text("Nov 20"); Text("Rowan Castell"); Text("Slipway photographs"); Text("212K") }
+      }
+      .frame(height: 118)
+      Divider()
+      TextView(text: "Date: Tue, 24 Nov 92 09:12:40 GMT\nFrom: Ines Valdour\nTo: Rowan Castell\nSubject: 1987 harbour drawings\n\nRowan,\n\nI found the folder with the 1987 drawings of the north quay in the basement archive. They show the old crane rail at 1.43 m, so your measurement fits.\n\nSee you Monday at the quay.\nInes", rows: 14)
+        .frame(maxHeight: .infinity)
+    }
+    .frame(maxHeight: .infinity)
+  }
+  .frame(width: 580, height: 560)
+  .position(x: 650, y: 470)
+
+  MiniWindow("notes.rtf", icon: "Edit").position(x: 32, y: 800)
+  MiniWindow("Survey", icon: "folder").position(x: 96, y: 800)
+
+  Dock {
+    DockTile(icon: "Workspace")
+    DockTile("Preferences", icon: "Preferences")
+    DockTile("Mail", icon: "Mail")
+    DockTile("Edit", icon: "Edit")
+    DockTile("Librarian", icon: "Librarian").variant(.idle)
+    DockTile("Terminal", icon: "Terminal").variant(.idle)
+    DockTile("Improv", icon: "Improv").variant(.idle)
+    Spacer()
+    DockTile("Recycler", icon: "Recycler")
+  }
+  .frame(height: 832)
+  .position(x: 1088, y: 416)
+}

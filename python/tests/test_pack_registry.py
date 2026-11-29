@@ -324,8 +324,8 @@ class CoreVocabularyTests(unittest.TestCase):
 LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
 LOGO_CSS = re.compile(r"Amiga[- ]key", re.I)
 #: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
-DRAWS_A_LOGO = {"amiga", "beos", "blackberry", "gem", "geos", "gsos", "lisa", "mac-classic", "macos9", "newton", "palm",
-                "riscos", "swiftui", "vista", "win95", "wince", "winxp"}
+DRAWS_A_LOGO = {"amiga", "beos", "blackberry", "gem", "geos", "gsos", "lisa", "mac-classic", "macos9", "newton", "nextstep",
+                "palm", "riscos", "swiftui", "vista", "win95", "wince", "winxp"}
 #: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
 #: operating-system packs whose logos the follow-up issues draw (#109–#128).
 NOTICES = {
@@ -341,6 +341,7 @@ NOTICES = {
     "lisa": "Apple, the Apple logo, Lisa, LisaWrite, LisaCalc, LisaDraw, LisaGraph, LisaList, LisaProject and ProFile "
             "are trademarks of Apple Inc.",
     "mac-classic": "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.",
+    "nextstep": "NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.",
     "newton": "Apple, Newton, the Newton logo and MessagePad are trademarks of Apple Inc.",
     "palm": "Palm OS, Graffiti and HotSync are trademarks of ACCESS Co., Ltd.; Palm, Palm V and the Palm logo are "
             "trademarks of TCL Corporation.",
@@ -350,7 +351,7 @@ NOTICES = {
              "the Microsoft group of companies.",
     "winxp": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
 }
-WITH_NOTICE = DRAWS_A_LOGO | {"nextstep", "win31", "aqua", "fluent", "android", "gtk", "kde-plasma"}
+WITH_NOTICE = DRAWS_A_LOGO | {"win31", "aqua", "fluent", "android", "gtk", "kde-plasma"}
 
 
 class TrademarkTests(PackDirTest):

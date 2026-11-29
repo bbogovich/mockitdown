@@ -3,7 +3,7 @@
 
 import NeXTSTEP
 
-/// The Dock: the Workspace tile (a neutral glyph) on top, then application tiles; `false` marks an
+/// The Dock: the Workspace tile (the NeXT logo) on top, then application tiles; `false` marks an
 /// application that is docked but not running (the ellipsis), and the Recycler sits at the bottom.
 struct StandardDock: View {
   var body: some View {

@@ -4,7 +4,7 @@
 
 **Imitates:** NeXTSTEP 3.x Application Kit / OPENSTEP 4 · Workspace Manager (1989–1997) NeXTSTEP 3.3 · **Pack id:** `nextstep` · **Selected by:** `pack="nextstep"`, `import NeXTSTEP`, `import AppKitNeXT`, `import OpenStep` · **Default device:** desktop (window chrome)
 
-78 own elements, plus 124 core elements in this pack's style.
+79 own elements, plus 124 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -168,6 +168,20 @@ ButtonRow() { Button("Save"); Button("Share") }
 
 <div class="ref-card" markdown>
 
+### `CategoryTile`
+
+A Lotus Improv category tile: a raised tab naming a category, dragged between the row, column and page areas
+
+<p class="ref-props">role <code>chip</code> · arguments <code>title</code> · defaults <code>variant: &quot;category&quot;</code></p>
+
+```mockitdown pack="nextstep" device="fit" source="true"
+CategoryTile("Quarter")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `ColorWell`
 
 A colour well: a bevelled frame around a colour swatch
@@ -203,7 +217,7 @@ The Dock: a column of 64 px tiles at the right edge of the screen
 <p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;center&quot;</code>, <code>spacing: 0</code></p>
 
 ```mockitdown pack="nextstep" device="fit" source="true"
-Dock() { Text("Content"); Button("Action") }
+Dock() { DockTile(icon: "Workspace"); DockTile("Mail", icon: "Mail"); DockTile("Edit", icon: "Edit").variant(.idle) }
 ```
 
 </div>
@@ -212,14 +226,14 @@ Dock() { Text("Content"); Button("Action") }
 
 ### `DockTile`
 
-A 64 px Dock tile; .variant(.idle) shows the ellipsis of an application that is not running
+A 64 px Dock tile; .variant(.idle) shows the ellipsis of an application that is not running; icon: "Workspace" (the NeXT logo) tops the Dock
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>iconOnly: True</code>, <code>variant: &quot;running&quot;</code> · variants <code>running</code>, <code>idle</code></p>
 
 ```mockitdown pack="nextstep" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { DockTile("Label").variant("running"); Text("running").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { DockTile("Label").variant("idle"); Text("idle").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { DockTile(icon: "Workspace").variant("running"); Text("running").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { DockTile(icon: "Workspace").variant("idle"); Text("idle").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
