@@ -4,7 +4,7 @@
 
 **Imitates:** Windows 3.1 / Windows for Workgroups 3.11 (Win16, Windows Default colour scheme) 3.11 · **Pack id:** `win31` · **Selected by:** `pack="win31"`, `import Windows31`, `import Win31`, `import Win16` · **Default device:** desktop (win31 chrome)
 
-85 own elements, plus 127 core elements in this pack's style.
+92 own elements, plus 127 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -351,7 +351,7 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `Desktop`
 
-The teal desktop; place windows with .offset(x:y:) (top-left anchored)
+The desktop (light grey in the Windows Default scheme); place windows with .offset(x:y:) (top-left anchored)
 
 <p class="ref-props">role <code>zstack</code> · defaults <code>alignment: &quot;topLeading&quot;</code></p>
 
@@ -365,7 +365,7 @@ Desktop() { Text("Content"); Button("Action") }
 
 ### `DesktopIcon`
 
-A minimized application icon on the desktop
+A minimised application on the desktop: its icon above its name, DesktopIcon("Program Manager", icon: "ProgramManager")
 
 <p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;app&quot;</code>, <code>variant: &quot;minimized&quot;</code></p>
 
@@ -522,6 +522,20 @@ EditText("Text")
 
 <div class="ref-card" markdown>
 
+### `Felt`
+
+Solitaire's green table; place PlayingCards with .offset(x:y:)
+
+<p class="ref-props">role <code>zstack</code> · defaults <code>alignment: &quot;topLeading&quot;</code>, <code>kind: &quot;felt&quot;</code></p>
+
+```mockitdown pack="win31" device="fit" source="true"
+Felt() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `FileItem`
 
 FileItem("win.com", kind: .program\|.document\|.file\|.folder, detail: "50,904")
@@ -671,6 +685,20 @@ Left-aligned static text
 
 ```mockitdown pack="win31" device="fit" source="true"
 LTEXT("Content")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `LineSizeBox`
+
+Paintbrush's line-size box below the Toolbox: five widths, the chosen one marked
+
+<p class="ref-props">role <code>color</code> · defaults <code>variant: &quot;linesize&quot;</code></p>
+
+```mockitdown pack="win31" device="fit" source="true"
+LineSizeBox()
 ```
 
 </div>
@@ -928,6 +956,55 @@ PUSHBUTTON("Label")
 
 <div class="ref-card" markdown>
 
+### `PaintPalette`
+
+Paintbrush's palette: the foreground and background colours, then 28 colours in two rows (colors:, selection:)
+
+<p class="ref-props">role <code>swatches</code> · defaults <code>variant: &quot;paint&quot;</code></p>
+
+```mockitdown pack="win31" device="fit" source="true"
+PaintPalette(colors: ["#000000", "#808080", "#800000", "#808000", "#008000", "#008080", "#000080", "#ffffff", "#c0c0c0", "#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff"], selection: "#000000")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PaintTool`
+
+A Paintbrush tool: icon: one of scissors, pick, airbrush, text, colorEraser, eraser, roller, brush, curve, line, box, filledBox, roundBox, filledRoundBox, ellipse, filledEllipse, polygon, filledPolygon; .selected()
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;painttool&quot;</code></p>
+
+```mockitdown pack="win31" device="fit" source="true"
+PaintTool(icon: "brush").selected()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PaintToolbox`
+
+Paintbrush's Toolbox: eighteen PaintTools in two columns
+
+<p class="ref-props">role <code>grid</code> · defaults <code>columns: 2</code>, <code>spacing: 0</code>, <code>variant: &quot;painttools&quot;</code></p>
+
+```mockitdown pack="win31" device="fit" source="true"
+PaintToolbox() {
+  PaintTool(icon: "scissors")
+  PaintTool(icon: "pick")
+  PaintTool(icon: "airbrush")
+  PaintTool(icon: "text")
+  PaintTool(icon: "brush").selected()
+  PaintTool(icon: "line")
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `PasswordEdit`
 
 ES_PASSWORD edit (asterisks)
@@ -936,6 +1013,22 @@ ES_PASSWORD edit (asterisks)
 
 ```mockitdown pack="win31" device="fit" source="true"
 PasswordEdit("Text")
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `PlayingCard`
+
+A Solitaire card, 71 × 96: PlayingCard("Q", kind: .hearts\|.diamonds\|.spades\|.clubs), PlayingCard(kind: .back) face down, PlayingCard(kind: .empty) an empty place
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>kind: &quot;back&quot;</code>, <code>variant: &quot;card&quot;</code> · variants <code>card</code></p>
+
+```mockitdown pack="win31" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { PlayingCard("Q", kind: .hearts).variant("card"); Text("card").font(.caption).foregroundStyle(.secondary) }
+}
 ```
 
 </div>
@@ -991,7 +1084,7 @@ ProgramGroupIcon("Title")
 
 ### `ProgramItem`
 
-ProgramItem("Notepad", icon: "doc") — 32×32 icon over a caption; .selected()
+ProgramItem("Notepad", icon: "Notepad") — the program's 32 × 32 icon (the pack's own, named after the program) over its caption; .selected()
 
 <p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;app&quot;</code>, <code>variant: &quot;item&quot;</code></p>
 
@@ -1234,6 +1327,20 @@ HStack(alignment: .top, spacing: 24) {
   VStack(alignment: .leading, spacing: 4) { Window("Title") { Text("Content"); Button("Action") }.variant("maximized"); Text("maximized").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 4) { Window("Title") { Text("Content"); Button("Action") }.variant("child"); Text("child").font(.caption).foregroundStyle(.secondary) }
 }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `WindowsLogo`
+
+The Windows logo as Windows 3.1 drew it in its About boxes: the waving flag in red, green, blue and yellow (32 × 32)
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;windowsLogo&quot;</code>, <code>variant: &quot;logo&quot;</code></p>
+
+```mockitdown pack="win31" device="fit" source="true"
+WindowsLogo()
 ```
 
 </div>

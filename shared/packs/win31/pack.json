@@ -41,20 +41,20 @@
     "Title": "title"
   },
   "icons": {
-    "Notepad": "doc",
-    "Write": "pencil",
-    "Paintbrush": "photo",
-    "Cardfile": "square.grid.2x2",
+    "Notepad": "notepad",
+    "Write": "write",
+    "Paintbrush": "pbrush",
+    "Cardfile": "cardfile",
     "Calendar": "calendar",
-    "Calculator": "number",
+    "Calculator": "calc",
     "Clock": "clock",
-    "Terminal": "phone",
-    "FileManager": "folder",
-    "ControlPanel": "slider.horizontal.3",
-    "PrintManager": "printer",
-    "Clipboard": "doc.on.doc",
-    "MSDOS": "app",
-    "Setup": "wrench",
+    "Terminal": "terminal",
+    "FileManager": "winfile",
+    "ControlPanel": "control",
+    "PrintManager": "printman",
+    "Clipboard": "clipbrd",
+    "MSDOS": "msdos",
+    "Setup": "setup",
     "Help": "questionmark.circle",
     "Mail": "envelope",
     "Schedule": "calendar",
@@ -74,7 +74,17 @@
     "Accessories": "briefcase",
     "Main": "house",
     "StartUp": "bolt",
-    "Applications": "square.grid.2x2"
+    "Applications": "square.grid.2x2",
+    "ProgramManager": "progman",
+    "PIFEditor": "pifedit",
+    "ReadMe": "readme",
+    "Recorder": "recorder",
+    "ObjectPackager": "packager",
+    "CharacterMap": "charmap",
+    "MediaPlayer": "mplayer",
+    "SoundRecorder": "soundrec",
+    "Solitaire": "sol",
+    "Minesweeper": "winmine"
   },
   "modifiers": {
     "isChecked": {
@@ -152,7 +162,7 @@
       "fs-overline": "11px",
       "fw-overline": "700",
       "color-red": "#ff0000",
-      "color-orange": "#ff8000",
+      "color-orange": "#808000",
       "color-yellow": "#ffff00",
       "color-green": "#008000",
       "color-mint": "#00ff00",
@@ -170,7 +180,7 @@
       "chart-4": "#008080",
       "chart-5": "#800080",
       "chart-6": "#808000",
-      "callout": "#e8590c",
+      "callout": "#ff0000",
       "on-callout": "#ffffff",
       "marquee": "#000080",
       "note": "#ffffff",
@@ -190,7 +200,7 @@
       "map-water": "#00ffff",
       "map-park": "#00ff00",
       "map-road": "#c0c0c0",
-      "desktop": "#008080",
+      "desktop": "#c0c0c0",
       "workspace": "#ffffff",
       "window-bg": "#ffffff",
       "window-fg": "#000000",
@@ -214,11 +224,27 @@
       "scroll-track": "#c0c0c0",
       "dialog-bg": "#ffffff",
       "card-line": "#ff0000",
-      "icon-caption-bg": "#ffffff",
+      "icon-caption-bg": "transparent",
       "icon-caption-fg": "#000000",
       "dos-bg": "#000000",
       "dos-fg": "#c0c0c0",
-      "icon-fg": "#000080"
+      "icon-fg": "#000000",
+      "menu-sel": "#000080",
+      "on-menu-sel": "#ffffff",
+      "menubar-bg": "#ffffff",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000080",
+      "menu-fg-2": "#808080",
+      "menu-fg-3": "#808080",
+      "menu-sep": "#000000",
+      "menu-shadow": "2px 2px 0 #000000",
+      "felt": "#008000",
+      "box-bg": "#ffffff",
+      "box-fg": "#000000",
+      "card-face": "#ffffff",
+      "card-back": "#0000ff",
+      "card-red": "#ff0000",
+      "card-black": "#000000"
     },
     "dark": {
       "bg": "#000000",
@@ -245,7 +271,7 @@
       "chrome-fg": "#ffffff",
       "color-indigo": "#00ffff",
       "color-gray": "#c0c0c0",
-      "color-brown": "#ff8000",
+      "color-brown": "#808000",
       "color-green": "#00ff00",
       "color-purple": "#ff00ff",
       "color-teal": "#00ffff",
@@ -294,12 +320,33 @@
       "scroll-track": "#000000",
       "dialog-bg": "#000000",
       "card-line": "#ffff00",
-      "icon-caption-bg": "#000000",
-      "icon-caption-fg": "#ffff00",
+      "icon-caption-bg": "transparent",
+      "icon-caption-fg": "#ffffff",
       "dos-bg": "#000000",
       "dos-fg": "#ffffff",
-      "icon-fg": "#00ffff",
-      "color-blue": "#8080ff"
+      "icon-fg": "#ffffff",
+      "color-blue": "#0000ff",
+      "color-orange": "#808000",
+      "callout": "#ff0000",
+      "on-callout": "#ffffff",
+      "menu-sel": "#00ffff",
+      "on-menu-sel": "#000000",
+      "menubar-bg": "#000000",
+      "menubar-fg": "#ffffff",
+      "menubar-sel": "#00ffff",
+      "menu-fg-2": "#00ff00",
+      "menu-fg-3": "#808080",
+      "menu-sep": "#ffffff",
+      "menu-shadow": "2px 2px 0 #808080",
+      "scrim": "transparent",
+      "shadow-1": "0 0 0 0 transparent",
+      "felt": "#008000",
+      "box-bg": "#000000",
+      "box-fg": "#ffffff",
+      "card-face": "#ffffff",
+      "card-back": "#0000ff",
+      "card-red": "#ff0000",
+      "card-black": "#000000"
     }
   },
   "elements": {
@@ -308,7 +355,7 @@
       "defaults": {
         "alignment": "topLeading"
       },
-      "doc": "The teal desktop; place windows with .offset(x:y:) (top-left anchored)"
+      "doc": "The desktop (light grey in the Windows Default scheme); place windows with .offset(x:y:) (top-left anchored)"
     },
     "Window": {
       "role": "card",
@@ -413,7 +460,7 @@
         "variant": "item",
         "icon": "app"
       },
-      "doc": "ProgramItem(\"Notepad\", icon: \"doc\") — 32×32 icon over a caption; .selected()"
+      "doc": "ProgramItem(\"Notepad\", icon: \"Notepad\") — the program's 32 × 32 icon (the pack's own, named after the program) over its caption; .selected()"
     },
     "ProgramGroupIcon": {
       "role": "label",
@@ -435,7 +482,7 @@
         "variant": "minimized",
         "icon": "app"
       },
-      "doc": "A minimized application icon on the desktop"
+      "doc": "A minimised application on the desktop: its icon above its name, DesktopIcon(\"Program Manager\", icon: \"ProgramManager\")"
     },
     "FileManager": {
       "role": "card",
@@ -1160,6 +1207,177 @@
     "MSGraph": {
       "role": "chart",
       "doc": "Microsoft Graph chart in the 16-colour VGA palette (kind:)"
+    },
+    "WindowsLogo": {
+      "role": "icon",
+      "params": [
+        "name"
+      ],
+      "defaults": {
+        "name": "windowsLogo",
+        "variant": "logo"
+      },
+      "doc": "The Windows logo as Windows 3.1 drew it in its About boxes: the waving flag in red, green, blue and yellow (32 × 32)",
+      "sample": "WindowsLogo()"
+    },
+    "Felt": {
+      "role": "zstack",
+      "defaults": {
+        "alignment": "topLeading",
+        "kind": "felt"
+      },
+      "doc": "Solitaire's green table; place PlayingCards with .offset(x:y:)"
+    },
+    "PlayingCard": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "card",
+        "kind": "back"
+      },
+      "variants": [
+        "card"
+      ],
+      "doc": "A Solitaire card, 71 × 96: PlayingCard(\"Q\", kind: .hearts|.diamonds|.spades|.clubs), PlayingCard(kind: .back) face down, PlayingCard(kind: .empty) an empty place",
+      "sample": "PlayingCard(\"Q\", kind: .hearts)"
+    },
+    "PaintToolbox": {
+      "role": "grid",
+      "defaults": {
+        "columns": 2,
+        "spacing": 0,
+        "variant": "painttools"
+      },
+      "doc": "Paintbrush's Toolbox: eighteen PaintTools in two columns",
+      "sample": "PaintToolbox() {\n  PaintTool(icon: \"scissors\")\n  PaintTool(icon: \"pick\")\n  PaintTool(icon: \"airbrush\")\n  PaintTool(icon: \"text\")\n  PaintTool(icon: \"brush\").selected()\n  PaintTool(icon: \"line\")\n}"
+    },
+    "PaintTool": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "painttool"
+      },
+      "doc": "A Paintbrush tool: icon: one of scissors, pick, airbrush, text, colorEraser, eraser, roller, brush, curve, line, box, filledBox, roundBox, filledRoundBox, ellipse, filledEllipse, polygon, filledPolygon; .selected()",
+      "sample": "PaintTool(icon: \"brush\").selected()"
+    },
+    "LineSizeBox": {
+      "role": "color",
+      "defaults": {
+        "variant": "linesize"
+      },
+      "doc": "Paintbrush's line-size box below the Toolbox: five widths, the chosen one marked",
+      "sample": "LineSizeBox()"
+    },
+    "PaintPalette": {
+      "role": "swatches",
+      "defaults": {
+        "variant": "paint"
+      },
+      "doc": "Paintbrush's palette: the foreground and background colours, then 28 colours in two rows (colors:, selection:)",
+      "sample": "PaintPalette(colors: [\"#000000\", \"#808080\", \"#800000\", \"#808000\", \"#008000\", \"#008080\", \"#000080\", \"#ffffff\", \"#c0c0c0\", \"#ff0000\", \"#ffff00\", \"#00ff00\", \"#00ffff\", \"#0000ff\"], selection: \"#000000\")"
     }
+  },
+  "glyphs": {
+    "progman": "<path fill=\"#000000\" d=\"M0 1h16v1h-16zM0 2h1v1h-1zM15 2h1v1h-1zM0 3h16v1h-16zM0 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM0 13h16v1h-16z\"/><path fill=\"#000080\" d=\"M1 2h14v1h-14z\"/><path fill=\"#ffffff\" d=\"M1 4h14v1h-14zM1 5h1v1h-1zM4 5h3v1h-3zM9 5h3v1h-3zM14 5h1v1h-1zM1 6h1v1h-1zM4 6h3v1h-3zM9 6h3v1h-3zM14 6h1v1h-1zM1 7h14v1h-14zM1 8h14v1h-14zM1 9h1v1h-1zM4 9h3v1h-3zM9 9h3v1h-3zM14 9h1v1h-1zM1 10h1v1h-1zM4 10h3v1h-3zM9 10h3v1h-3zM14 10h1v1h-1zM1 11h14v1h-14zM1 12h14v1h-14z\"/><path fill=\"#ff0000\" d=\"M2 5h2v1h-2zM2 6h2v1h-2z\"/><path fill=\"#00ff00\" d=\"M7 5h2v1h-2zM7 6h2v1h-2z\"/><path fill=\"#0000ff\" d=\"M12 5h2v1h-2zM12 6h2v1h-2z\"/><path fill=\"#ffff00\" d=\"M2 9h2v1h-2zM2 10h2v1h-2z\"/><path fill=\"#00ffff\" d=\"M7 9h2v1h-2zM7 10h2v1h-2z\"/><path fill=\"#ff00ff\" d=\"M12 9h2v1h-2zM12 10h2v1h-2z\"/>",
+    "winfile": "<path fill=\"#000000\" d=\"M4 1h9v1h-9zM4 2h1v1h-1zM12 2h1v1h-1zM4 3h1v1h-1zM6 3h5v1h-5zM12 3h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM4 5h1v1h-1zM6 5h5v1h-5zM12 5h1v1h-1zM4 6h1v1h-1zM7 6h3v1h-3zM12 6h1v1h-1zM4 7h1v1h-1zM12 7h1v1h-1zM4 8h1v1h-1zM6 8h5v1h-5zM12 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM6 10h5v1h-5zM12 10h1v1h-1zM4 11h1v1h-1zM7 11h3v1h-3zM12 11h1v1h-1zM4 12h1v1h-1zM12 12h1v1h-1zM4 13h9v1h-9z\"/><path fill=\"#c0c0c0\" d=\"M5 2h7v1h-7zM5 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM7 4h3v1h-3zM11 4h1v1h-1zM5 5h1v1h-1zM11 5h1v1h-1zM5 6h2v1h-2zM10 6h2v1h-2zM5 7h7v1h-7zM5 8h1v1h-1zM11 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM5 11h2v1h-2zM10 11h2v1h-2zM5 12h7v1h-7z\"/><path fill=\"#808080\" d=\"M13 2h1v1h-1zM13 3h1v1h-1zM13 4h1v1h-1zM13 5h1v1h-1zM13 6h1v1h-1zM13 7h1v1h-1zM13 8h1v1h-1zM13 9h1v1h-1zM13 10h1v1h-1zM13 11h1v1h-1zM13 12h1v1h-1zM13 13h1v1h-1zM5 14h9v1h-9z\"/>",
+    "control": "<path fill=\"#000000\" d=\"M2 1h12v1h-12zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM4 3h8v1h-8zM13 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h8v1h-8zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h12v1h-12zM5 11h1v1h-1zM10 11h1v1h-1zM3 12h10v1h-10zM3 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM3 14h10v1h-10z\"/><path fill=\"#c0c0c0\" d=\"M3 2h10v1h-10zM3 3h1v1h-1zM12 3h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h10v1h-10zM6 11h4v1h-4zM4 13h1v1h-1zM7 13h3v1h-3zM11 13h1v1h-1z\"/><path fill=\"#ff0000\" d=\"M5 4h2v1h-2zM5 5h2v1h-2z\"/><path fill=\"#00ff00\" d=\"M7 4h2v1h-2zM7 5h2v1h-2z\"/><path fill=\"#0000ff\" d=\"M9 4h2v1h-2zM9 5h2v1h-2z\"/><path fill=\"#ffff00\" d=\"M5 6h2v1h-2zM5 7h2v1h-2z\"/><path fill=\"#00ffff\" d=\"M7 6h2v1h-2zM7 7h2v1h-2z\"/><path fill=\"#ff00ff\" d=\"M9 6h2v1h-2zM9 7h2v1h-2z\"/><path fill=\"#808080\" d=\"M5 13h2v1h-2z\"/>",
+    "printman": "<path fill=\"#000000\" d=\"M5 1h6v1h-6zM5 2h1v1h-1zM10 2h1v1h-1zM5 3h1v1h-1zM7 3h2v1h-2zM10 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM2 5h12v1h-12zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM4 9h8v1h-8zM14 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM1 11h4v1h-4zM6 11h4v1h-4zM11 11h4v1h-4zM4 12h1v1h-1zM11 12h1v1h-1zM4 13h8v1h-8z\"/><path fill=\"#ffffff\" d=\"M6 2h4v1h-4zM6 3h1v1h-1zM9 3h1v1h-1zM6 4h4v1h-4zM5 10h6v1h-6zM5 11h1v1h-1zM10 11h1v1h-1zM5 12h6v1h-6z\"/><path fill=\"#c0c0c0\" d=\"M2 6h12v1h-12zM2 7h9v1h-9zM12 7h2v1h-2zM2 9h2v1h-2zM12 9h2v1h-2zM2 10h2v1h-2zM12 10h2v1h-2z\"/><path fill=\"#00ff00\" d=\"M11 7h1v1h-1z\"/><path fill=\"#808080\" d=\"M2 8h12v1h-12z\"/>",
+    "clipbrd": "<path fill=\"#000000\" d=\"M6 1h4v1h-4zM3 2h4v1h-4zM9 2h4v1h-4zM3 3h1v1h-1zM6 3h4v1h-4zM12 3h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM6 5h4v1h-4zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM6 7h4v1h-4zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h3v1h-3zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM6 11h4v1h-4zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h1v1h-1zM12 13h1v1h-1zM3 14h10v1h-10z\"/><path fill=\"#c0c0c0\" d=\"M7 2h2v1h-2z\"/><path fill=\"#808000\" d=\"M4 3h2v1h-2zM10 3h2v1h-2zM4 4h1v1h-1zM11 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM4 13h8v1h-8z\"/><path fill=\"#ffffff\" d=\"M5 4h6v1h-6zM5 5h1v1h-1zM10 5h1v1h-1zM5 6h6v1h-6zM5 7h1v1h-1zM10 7h1v1h-1zM5 8h6v1h-6zM5 9h1v1h-1zM9 9h2v1h-2zM5 10h6v1h-6zM5 11h1v1h-1zM10 11h1v1h-1zM5 12h6v1h-6z\"/>",
+    "msdos": "<path fill=\"#000000\" d=\"M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM3 3h10v1h-10zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM6 4h1v1h-1zM10 4h3v1h-3zM14 4h1v1h-1zM1 5h1v1h-1zM3 5h10v1h-10zM14 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM9 6h4v1h-4zM14 6h1v1h-1zM1 7h1v1h-1zM3 7h10v1h-10zM14 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM8 8h5v1h-5zM14 8h1v1h-1zM1 9h1v1h-1zM3 9h10v1h-10zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h14v1h-14zM5 12h1v1h-1zM10 12h1v1h-1zM3 13h10v1h-10zM3 14h10v1h-10z\"/><path fill=\"#c0c0c0\" d=\"M2 2h12v1h-12zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h12v1h-12zM6 12h4v1h-4z\"/><path fill=\"#ffffff\" d=\"M4 4h2v1h-2zM7 4h3v1h-3zM4 6h2v1h-2zM7 6h2v1h-2zM4 8h2v1h-2zM7 8h1v1h-1z\"/>",
+    "setup": "<path fill=\"#000000\" d=\"M2 1h10v1h-10zM2 2h1v1h-1zM11 2h1v1h-1zM2 3h1v1h-1zM11 3h1v1h-1zM2 4h1v1h-1zM11 4h1v1h-1zM2 5h1v1h-1zM11 5h1v1h-1zM2 6h1v1h-1zM11 6h1v1h-1zM2 7h1v1h-1zM11 7h1v1h-1zM2 8h10v1h-10zM13 8h3v1h-3zM3 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM1 10h12v1h-12zM15 10h1v1h-1zM1 11h1v1h-1zM12 11h4v1h-4zM1 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM1 13h12v1h-12z\"/><path fill=\"#c0c0c0\" d=\"M3 2h8v1h-8zM3 3h1v1h-1zM10 3h1v1h-1zM3 4h1v1h-1zM10 4h1v1h-1zM3 5h1v1h-1zM10 5h1v1h-1zM3 6h1v1h-1zM10 6h1v1h-1zM3 7h8v1h-8zM4 9h6v1h-6zM2 11h10v1h-10zM2 12h2v1h-2zM6 12h3v1h-3zM11 12h1v1h-1z\"/><path fill=\"#0000ff\" d=\"M4 3h6v1h-6zM4 4h1v1h-1zM9 4h1v1h-1zM4 5h1v1h-1zM9 5h1v1h-1zM4 6h6v1h-6zM13 10h1v1h-1z\"/><path fill=\"#00ffff\" d=\"M5 4h4v1h-4zM5 5h4v1h-4z\"/><path fill=\"#ff0000\" d=\"M13 9h1v1h-1z\"/><path fill=\"#00ff00\" d=\"M14 9h1v1h-1z\"/><path fill=\"#ffff00\" d=\"M14 10h1v1h-1z\"/><path fill=\"#808080\" d=\"M4 12h2v1h-2z\"/>",
+    "pifedit": "<path fill=\"#000000\" d=\"M5 2h10v1h-10zM4 3h1v1h-1zM14 3h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM14 7h1v1h-1zM3 8h1v1h-1zM14 8h1v1h-1zM4 9h1v1h-1zM14 9h1v1h-1zM5 10h10v1h-10z\"/><path fill=\"#ffffff\" d=\"M5 3h9v1h-9zM4 4h2v1h-2zM8 4h1v1h-1zM10 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h3v1h-3zM2 6h4v1h-4zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h3v1h-3zM4 8h2v1h-2zM7 8h3v1h-3zM11 8h3v1h-3zM5 9h9v1h-9z\"/><path fill=\"#000080\" d=\"M6 4h2v1h-2zM9 4h1v1h-1zM11 4h3v1h-3zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM6 6h2v1h-2zM9 6h1v1h-1zM11 6h2v1h-2zM6 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1z\"/>",
+    "readme": "<path fill=\"#000000\" d=\"M2 1h8v1h-8zM2 2h1v1h-1zM9 2h2v1h-2zM2 3h1v1h-1zM4 3h4v1h-4zM10 3h2v1h-2zM2 4h1v1h-1zM11 4h1v1h-1zM2 5h1v1h-1zM4 5h6v1h-6zM11 5h1v1h-1zM2 6h1v1h-1zM11 6h1v1h-1zM2 7h1v1h-1zM4 7h6v1h-6zM11 7h1v1h-1zM2 8h1v1h-1zM11 8h1v1h-1zM2 9h1v1h-1zM4 9h5v1h-5zM11 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM4 11h5v1h-5zM12 11h1v1h-1zM2 12h1v1h-1zM12 12h1v1h-1zM2 13h11v1h-11z\"/><path fill=\"#ffffff\" d=\"M3 2h6v1h-6zM3 3h1v1h-1zM8 3h2v1h-2zM3 4h8v1h-8zM3 5h1v1h-1zM10 5h1v1h-1zM3 6h8v1h-8zM3 7h1v1h-1zM10 7h1v1h-1zM3 8h8v1h-8zM3 9h1v1h-1zM9 9h2v1h-2zM3 10h8v1h-8zM3 11h1v1h-1zM9 11h1v1h-1zM3 12h7v1h-7zM11 12h1v1h-1z\"/><path fill=\"#000080\" d=\"M15 6h1v1h-1zM14 7h2v1h-2zM13 8h2v1h-2zM12 9h2v1h-2zM11 10h2v1h-2zM10 11h2v1h-2z\"/><path fill=\"#ffff00\" d=\"M10 12h1v1h-1z\"/>",
+    "write": "<path fill=\"#000000\" d=\"M13 1h2v1h-2zM12 2h1v1h-1zM14 2h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM4 10h5v1h-5zM3 11h2v1h-2zM2 12h2v1h-2zM5 12h3v1h-3zM10 12h1v1h-1zM1 13h2v1h-2zM5 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM5 14h3v1h-3zM10 14h3v1h-3z\"/><path fill=\"#000080\" d=\"M13 2h1v1h-1zM12 3h2v1h-2zM11 4h2v1h-2zM10 5h2v1h-2zM9 6h2v1h-2z\"/><path fill=\"#ffff00\" d=\"M8 7h2v1h-2zM7 8h1v1h-1zM9 8h1v1h-1zM6 9h3v1h-3z\"/>",
+    "pbrush": "<path fill=\"#000000\" d=\"M4 1h6v1h-6zM2 2h2v1h-2zM10 2h2v1h-2zM1 3h1v1h-1zM12 3h1v1h-1zM1 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM13 5h2v1h-2zM0 6h1v1h-1zM11 6h2v1h-2zM15 6h1v1h-1zM0 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM6 8h2v1h-2zM9 8h1v1h-1zM13 8h1v1h-1zM1 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM1 10h1v1h-1zM7 10h2v1h-2zM11 10h1v1h-1zM2 11h1v1h-1zM9 11h2v1h-2zM3 12h2v1h-2zM10 12h1v1h-1zM5 13h5v1h-5z\"/><path fill=\"#ffffff\" d=\"M4 2h6v1h-6zM2 3h1v1h-1zM5 3h7v1h-7zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h3v1h-3zM1 5h6v1h-6zM9 5h4v1h-4zM1 6h1v1h-1zM4 6h7v1h-7zM1 7h1v1h-1zM4 7h6v1h-6zM1 8h5v1h-5zM8 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h2v1h-2zM2 10h1v1h-1zM5 10h2v1h-2zM3 11h6v1h-6zM5 12h5v1h-5z\"/><path fill=\"#ff0000\" d=\"M3 3h2v1h-2zM3 4h2v1h-2z\"/><path fill=\"#00ff00\" d=\"M7 4h2v1h-2zM7 5h2v1h-2z\"/><path fill=\"#000080\" d=\"M15 5h1v1h-1zM13 6h2v1h-2zM11 7h3v1h-3zM10 8h3v1h-3z\"/><path fill=\"#0000ff\" d=\"M2 6h2v1h-2zM2 7h2v1h-2z\"/><path fill=\"#ffff00\" d=\"M3 9h2v1h-2zM3 10h2v1h-2z\"/><path fill=\"#808000\" d=\"M10 9h2v1h-2zM9 10h2v1h-2z\"/>",
+    "terminal": "<path fill=\"#000000\" d=\"M2 1h10v1h-10zM2 2h1v1h-1zM11 2h1v1h-1zM2 3h1v1h-1zM4 3h6v1h-6zM11 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM7 4h3v1h-3zM11 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM9 5h1v1h-1zM11 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM6 6h4v1h-4zM11 6h1v1h-1zM2 7h1v1h-1zM11 7h1v1h-1zM2 8h10v1h-10zM5 9h1v1h-1zM8 9h1v1h-1zM1 10h10v1h-10zM1 11h1v1h-1zM10 11h1v1h-1zM12 11h4v1h-4zM1 12h12v1h-12zM15 12h1v1h-1zM11 13h1v1h-1zM13 13h2v1h-2zM11 14h3v1h-3z\"/><path fill=\"#c0c0c0\" d=\"M3 2h8v1h-8zM3 3h1v1h-1zM10 3h1v1h-1zM3 4h1v1h-1zM10 4h1v1h-1zM3 5h1v1h-1zM10 5h1v1h-1zM3 6h1v1h-1zM10 6h1v1h-1zM3 7h8v1h-8zM6 9h2v1h-2zM2 11h8v1h-8zM13 12h2v1h-2zM12 13h1v1h-1z\"/><path fill=\"#00ff00\" d=\"M5 4h2v1h-2zM7 5h2v1h-2zM5 6h1v1h-1z\"/>",
+    "notepad": "<path fill=\"#000000\" d=\"M3 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM2 2h12v1h-12zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM4 4h8v1h-8zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h8v1h-8zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h8v1h-8zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h6v1h-6zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h12v1h-12zM3 13h11v1h-11z\"/><path fill=\"#ffffff\" d=\"M4 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1z\"/><path fill=\"#00ffff\" d=\"M3 3h10v1h-10zM3 4h1v1h-1zM12 4h1v1h-1zM3 5h10v1h-10zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h10v1h-10zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h10v1h-10zM3 10h1v1h-1zM10 10h3v1h-3zM3 11h10v1h-10z\"/>",
+    "recorder": "<path fill=\"#000000\" d=\"M4 2h3v1h-3zM10 2h3v1h-3zM3 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM4 6h9v1h-9zM2 7h2v1h-2zM12 7h2v1h-2zM15 7h1v1h-1zM2 8h1v1h-1zM12 8h4v1h-4zM2 9h1v1h-1zM12 9h4v1h-4zM2 10h1v1h-1zM12 10h4v1h-4zM2 11h12v1h-12zM15 11h1v1h-1zM4 12h2v1h-2zM9 12h2v1h-2zM3 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM3 14h4v1h-4zM8 14h4v1h-4z\"/><path fill=\"#808080\" d=\"M4 3h3v1h-3zM10 3h3v1h-3zM4 4h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM4 5h3v1h-3zM10 5h3v1h-3z\"/><path fill=\"#c0c0c0\" d=\"M4 7h8v1h-8zM3 8h9v1h-9zM3 9h2v1h-2zM6 9h6v1h-6zM3 10h9v1h-9z\"/><path fill=\"#ff0000\" d=\"M5 9h1v1h-1z\"/><path fill=\"#ffff00\" d=\"M4 13h2v1h-2zM9 13h2v1h-2z\"/>",
+    "cardfile": "<path fill=\"#000000\" d=\"M6 1h9v1h-9zM6 2h1v1h-1zM14 2h1v1h-1zM4 3h9v1h-9zM14 3h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM2 5h9v1h-9zM12 5h3v1h-3zM2 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM11 7h3v1h-3zM2 8h1v1h-1zM4 8h5v1h-5zM11 8h1v1h-1zM2 9h1v1h-1zM11 9h1v1h-1zM2 10h1v1h-1zM4 10h4v1h-4zM11 10h1v1h-1zM2 11h1v1h-1zM11 11h1v1h-1zM2 12h10v1h-10z\"/><path fill=\"#ffffff\" d=\"M7 2h1v1h-1zM13 2h1v1h-1zM13 3h1v1h-1zM5 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM11 5h1v1h-1zM3 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM3 7h8v1h-8zM3 8h1v1h-1zM9 8h2v1h-2zM3 9h8v1h-8zM3 10h1v1h-1zM8 10h3v1h-3zM3 11h8v1h-8z\"/><path fill=\"#ff0000\" d=\"M8 2h5v1h-5zM6 4h5v1h-5zM4 6h6v1h-6z\"/>",
+    "calendar": "<path fill=\"#000000\" d=\"M2 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM1 2h13v1h-13zM1 3h1v1h-1zM13 3h1v1h-1zM1 4h13v1h-13zM1 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h4v1h-4zM13 6h1v1h-1zM1 7h1v1h-1zM3 7h2v1h-2zM10 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM3 11h3v1h-3zM7 11h4v1h-4zM13 11h1v1h-1zM1 12h1v1h-1zM13 12h1v1h-1zM1 13h13v1h-13z\"/><path fill=\"#ff0000\" d=\"M2 3h11v1h-11z\"/><path fill=\"#ffffff\" d=\"M2 5h11v1h-11zM2 6h2v1h-2zM5 6h2v1h-2zM11 6h2v1h-2zM2 7h1v1h-1zM5 7h5v1h-5zM11 7h2v1h-2zM2 8h2v1h-2zM5 8h4v1h-4zM10 8h3v1h-3zM2 9h2v1h-2zM5 9h3v1h-3zM9 9h4v1h-4zM2 10h2v1h-2zM5 10h2v1h-2zM8 10h5v1h-5zM2 11h1v1h-1zM6 11h1v1h-1zM11 11h2v1h-2zM2 12h11v1h-11z\"/>",
+    "calc": "<path fill=\"#000000\" d=\"M2 1h11v1h-11zM2 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM4 3h7v1h-7zM12 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM4 5h7v1h-7zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM2 10h1v1h-1zM12 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM2 12h1v1h-1zM12 12h1v1h-1zM2 13h11v1h-11z\"/><path fill=\"#c0c0c0\" d=\"M3 2h9v1h-9zM3 3h1v1h-1zM11 3h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM3 5h1v1h-1zM11 5h1v1h-1zM3 6h9v1h-9zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM3 8h9v1h-9zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM3 10h9v1h-9zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM3 12h9v1h-9z\"/><path fill=\"#00ff00\" d=\"M5 4h5v1h-5z\"/><path fill=\"#ff0000\" d=\"M10 11h1v1h-1z\"/>",
+    "clock": "<path fill=\"#ff0000\" d=\"M2 1h12v1h-12zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h12v1h-12z\"/><path fill=\"#000000\" d=\"M3 2h10v1h-10zM3 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM3 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM3 6h2v1h-2zM8 6h1v1h-1zM11 6h2v1h-2zM3 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM8 8h5v1h-5zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h2v1h-2zM11 10h2v1h-2zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM3 13h10v1h-10z\"/><path fill=\"#ffffff\" d=\"M4 3h4v1h-4zM9 3h3v1h-3zM4 4h4v1h-4zM9 4h3v1h-3zM4 5h4v1h-4zM9 5h3v1h-3zM5 6h3v1h-3zM9 6h2v1h-2zM4 7h4v1h-4zM9 7h3v1h-3zM4 8h4v1h-4zM4 9h8v1h-8zM5 10h6v1h-6zM4 11h8v1h-8zM4 12h4v1h-4zM9 12h3v1h-3z\"/>",
+    "packager": "<path fill=\"#000000\" d=\"M4 2h9v1h-9zM3 3h1v1h-1zM12 3h2v1h-2zM2 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 5h9v1h-9zM13 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM2 8h9v1h-9zM13 8h1v1h-1zM2 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM2 11h1v1h-1zM7 11h1v1h-1zM10 11h2v1h-2zM2 12h9v1h-9z\"/><path fill=\"#808000\" d=\"M4 3h8v1h-8zM3 4h8v1h-8zM12 4h1v1h-1zM11 5h2v1h-2zM11 6h2v1h-2zM11 7h2v1h-2zM11 8h2v1h-2zM11 9h2v1h-2zM11 10h1v1h-1z\"/><path fill=\"#ffff00\" d=\"M3 6h4v1h-4zM8 6h2v1h-2zM3 7h4v1h-4zM8 7h2v1h-2zM3 9h4v1h-4zM8 9h2v1h-2zM3 10h4v1h-4zM8 10h2v1h-2zM3 11h4v1h-4zM8 11h2v1h-2z\"/>",
+    "charmap": "<path fill=\"#000000\" d=\"M1 1h14v1h-14zM1 2h1v1h-1zM5 2h1v1h-1zM9 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h2v1h-2zM14 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM9 4h1v1h-1zM14 4h1v1h-1zM1 5h14v1h-14zM1 6h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM5 8h1v1h-1zM9 8h1v1h-1zM14 8h1v1h-1zM1 9h14v1h-14zM1 10h1v1h-1zM5 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM5 12h1v1h-1zM9 12h1v1h-1zM14 12h1v1h-1zM1 13h14v1h-14z\"/><path fill=\"#ffffff\" d=\"M2 2h3v1h-3zM6 2h3v1h-3zM10 2h4v1h-4zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM2 4h3v1h-3zM6 4h3v1h-3zM10 4h4v1h-4zM2 6h3v1h-3zM10 6h4v1h-4zM2 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM12 7h2v1h-2zM2 8h3v1h-3zM10 8h4v1h-4zM2 10h3v1h-3zM6 10h3v1h-3zM10 10h4v1h-4zM2 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM12 11h2v1h-2zM2 12h3v1h-3zM6 12h3v1h-3zM10 12h4v1h-4z\"/><path fill=\"#000080\" d=\"M6 6h3v1h-3zM6 7h1v1h-1zM8 7h1v1h-1zM6 8h3v1h-3z\"/>",
+    "mplayer": "<path fill=\"#000000\" d=\"M1 1h14v1h-14zM1 2h1v1h-1zM3 2h2v1h-2zM6 2h2v1h-2zM9 2h2v1h-2zM12 2h3v1h-3zM1 3h14v1h-14zM1 4h1v1h-1zM6 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h14v1h-14zM1 8h1v1h-1zM3 8h2v1h-2zM6 8h2v1h-2zM9 8h2v1h-2zM12 8h3v1h-3zM1 9h14v1h-14zM4 11h7v1h-7zM4 12h2v1h-2zM9 12h2v1h-2zM3 13h3v1h-3zM8 13h3v1h-3zM2 14h4v1h-4zM7 14h4v1h-4zM3 15h2v1h-2zM8 15h2v1h-2z\"/><path fill=\"#ffffff\" d=\"M2 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1z\"/><path fill=\"#00ffff\" d=\"M2 4h4v1h-4zM2 5h4v1h-4zM2 6h4v1h-4z\"/><path fill=\"#0000ff\" d=\"M7 4h4v1h-4zM7 5h4v1h-4zM7 6h4v1h-4z\"/><path fill=\"#ffff00\" d=\"M12 4h2v1h-2zM12 5h2v1h-2zM12 6h2v1h-2z\"/>",
+    "soundrec": "<path fill=\"#000000\" d=\"M6 1h4v1h-4zM5 2h1v1h-1zM10 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM4 7h1v1h-1zM6 7h4v1h-4zM11 7h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM5 9h2v1h-2zM9 9h2v1h-2zM7 10h2v1h-2zM7 11h2v1h-2zM5 12h6v1h-6z\"/><path fill=\"#c0c0c0\" d=\"M6 2h4v1h-4zM6 3h1v1h-1zM9 3h1v1h-1zM6 4h4v1h-4zM6 5h1v1h-1zM9 5h1v1h-1zM6 6h4v1h-4z\"/><path fill=\"#808080\" d=\"M7 3h2v1h-2zM7 5h2v1h-2z\"/>",
+    "sol": "<path fill=\"#000000\" d=\"M1 1h8v1h-8zM1 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM8 3h7v1h-7zM1 4h1v1h-1zM7 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM7 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM14 9h1v1h-1zM1 10h7v1h-7zM14 10h1v1h-1zM7 11h1v1h-1zM14 11h1v1h-1zM7 12h1v1h-1zM14 12h1v1h-1zM7 13h8v1h-8z\"/><path fill=\"#0000ff\" d=\"M2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M3 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM8 4h6v1h-6zM2 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h4v1h-4zM3 6h1v1h-1zM5 6h1v1h-1zM8 6h6v1h-6zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM8 7h2v1h-2zM11 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM8 10h2v1h-2zM13 10h1v1h-1zM8 11h3v1h-3zM12 11h2v1h-2zM8 12h5v1h-5z\"/><path fill=\"#ff0000\" d=\"M9 5h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM9 8h5v1h-5zM9 9h5v1h-5zM10 10h3v1h-3zM11 11h1v1h-1zM13 12h1v1h-1z\"/>",
+    "winmine": "<path fill=\"#000000\" d=\"M7 1h1v1h-1zM7 2h1v1h-1zM3 3h1v1h-1zM5 3h5v1h-5zM11 3h1v1h-1zM4 4h7v1h-7zM3 5h2v1h-2zM7 5h5v1h-5zM3 6h2v1h-2zM7 6h5v1h-5zM1 7h13v1h-13zM3 8h9v1h-9zM3 9h9v1h-9zM4 10h7v1h-7zM3 11h1v1h-1zM5 11h5v1h-5zM11 11h1v1h-1zM7 12h1v1h-1zM7 13h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M5 5h2v1h-2zM5 6h2v1h-2z\"/>",
+    "folder": "<path fill=\"#000000\" d=\"M2 2h4v1h-4zM1 3h1v1h-1zM6 3h1v1h-1zM1 4h13v1h-13zM1 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM1 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM13 10h1v1h-1zM1 11h13v1h-13z\"/><path fill=\"#ffff00\" d=\"M2 3h4v1h-4zM2 5h11v1h-11zM2 6h11v1h-11zM2 7h11v1h-11zM2 8h11v1h-11zM2 9h11v1h-11zM2 10h11v1h-11z\"/>",
+    "document": "<path fill=\"#000000\" d=\"M2 1h8v1h-8zM2 2h1v1h-1zM9 2h2v1h-2zM2 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM2 4h1v1h-1zM4 4h4v1h-4zM9 4h4v1h-4zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM4 6h7v1h-7zM12 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM4 8h7v1h-7zM12 8h1v1h-1zM2 9h1v1h-1zM12 9h1v1h-1zM2 10h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM2 11h1v1h-1zM12 11h1v1h-1zM2 12h1v1h-1zM12 12h1v1h-1zM2 13h11v1h-11z\"/><path fill=\"#ffffff\" d=\"M3 2h6v1h-6zM3 3h6v1h-6zM10 3h1v1h-1zM3 4h1v1h-1zM8 4h1v1h-1zM3 5h9v1h-9zM3 6h1v1h-1zM11 6h1v1h-1zM3 7h9v1h-9zM3 8h1v1h-1zM11 8h1v1h-1zM3 9h9v1h-9zM3 10h1v1h-1zM11 10h1v1h-1zM3 11h9v1h-9zM3 12h9v1h-9z\"/>",
+    "application": "<path fill=\"#000000\" d=\"M1 2h14v1h-14zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h14v1h-14zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h14v1h-14z\"/><path fill=\"#000080\" d=\"M2 3h12v1h-12z\"/><path fill=\"#ffffff\" d=\"M2 5h12v1h-12zM2 6h12v1h-12zM2 7h12v1h-12zM2 8h12v1h-12zM2 9h12v1h-12zM2 10h12v1h-12z\"/>",
+    "check": "<path d=\"M13 4h2v1h-2zM12 5h2v1h-2zM11 6h2v1h-2zM2 7h2v1h-2zM10 7h2v1h-2zM3 8h2v1h-2zM9 8h2v1h-2zM4 9h2v1h-2zM8 9h2v1h-2zM5 10h4v1h-4zM6 11h2v1h-2z\"/>",
+    "arrowRight": "<path d=\"M6 4h1v1h-1zM6 5h2v1h-2zM6 6h3v1h-3zM6 7h4v1h-4zM6 8h3v1h-3zM6 9h2v1h-2zM6 10h1v1h-1z\"/>",
+    "arrowLeft": "<path d=\"M9 4h1v1h-1zM8 5h2v1h-2zM7 6h3v1h-3zM6 7h4v1h-4zM7 8h3v1h-3zM8 9h2v1h-2zM9 10h1v1h-1z\"/>",
+    "arrowUp": "<path d=\"M7 5h1v1h-1zM6 6h3v1h-3zM5 7h5v1h-5zM4 8h7v1h-7z\"/>",
+    "arrowDown": "<path d=\"M4 5h7v1h-7zM5 6h5v1h-5zM6 7h3v1h-3zM7 8h1v1h-1z\"/>",
+    "scissors": "<path d=\"M2 1h1v1h-1zM10 1h1v1h-1zM2 2h1v1h-1zM10 2h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM3 4h1v1h-1zM9 4h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM6 7h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM3 9h3v1h-3zM7 9h3v1h-3zM2 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM3 12h2v1h-2zM8 12h2v1h-2z\"/>",
+    "pick": "<path d=\"M2 2h2v1h-2zM5 2h2v1h-2zM8 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM12 3h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM2 8h1v1h-1zM12 8h1v1h-1zM2 9h2v1h-2zM5 9h2v1h-2zM8 9h2v1h-2zM11 9h2v1h-2z\"/>",
+    "airbrush": "<path d=\"M1 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM6 4h5v1h-5zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM6 11h5v1h-5z\"/>",
+    "text": "<path d=\"M7 4h1v1h-1zM7 5h1v1h-1zM2 6h2v1h-2zM7 6h3v1h-3zM13 6h2v1h-2zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM2 8h3v1h-3zM7 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM2 10h3v1h-3zM7 10h3v1h-3zM13 10h2v1h-2z\"/>",
+    "colorEraser": "<path d=\"M7 2h7v1h-7zM6 3h1v1h-1zM12 3h2v1h-2zM5 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM4 5h7v1h-7zM13 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM4 7h2v1h-2zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM4 8h7v1h-7z\"/>",
+    "eraser": "<path d=\"M7 2h7v1h-7zM6 3h1v1h-1zM12 3h2v1h-2zM5 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM4 5h7v1h-7zM13 5h1v1h-1zM4 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM4 7h1v1h-1zM10 7h2v1h-2zM4 8h7v1h-7z\"/>",
+    "roller": "<path d=\"M2 1h10v1h-10zM2 2h1v1h-1zM11 2h3v1h-3zM2 3h10v1h-10zM13 3h1v1h-1zM13 4h1v1h-1zM7 5h7v1h-7zM7 6h1v1h-1zM6 7h3v1h-3zM6 8h3v1h-3zM6 9h3v1h-3zM6 10h3v1h-3z\"/>",
+    "brush": "<path d=\"M13 0h2v1h-2zM12 1h3v1h-3zM11 2h3v1h-3zM10 3h3v1h-3zM9 4h3v1h-3zM8 5h3v1h-3zM7 6h1v1h-1zM9 6h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM4 9h4v1h-4zM3 10h3v1h-3zM2 11h3v1h-3zM1 12h2v1h-2z\"/>",
+    "curve": "<path d=\"M2 1h1v1h-1zM2 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM13 4h1v1h-1zM4 5h1v1h-1zM12 5h1v1h-1zM5 6h2v1h-2zM10 6h2v1h-2zM7 7h3v1h-3z\"/>",
+    "line": "<path d=\"M2 1h1v1h-1zM3 2h1v1h-1zM4 3h1v1h-1zM5 4h1v1h-1zM6 5h1v1h-1zM7 6h1v1h-1zM8 7h1v1h-1zM9 8h1v1h-1zM10 9h1v1h-1zM11 10h1v1h-1zM12 11h1v1h-1z\"/>",
+    "box": "<path d=\"M2 2h11v1h-11zM2 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM12 8h1v1h-1zM2 9h11v1h-11z\"/>",
+    "filledBox": "<path d=\"M2 2h11v1h-11zM2 3h11v1h-11zM2 4h11v1h-11zM2 5h11v1h-11zM2 6h11v1h-11zM2 7h11v1h-11zM2 8h11v1h-11zM2 9h11v1h-11z\"/>",
+    "roundBox": "<path d=\"M3 2h9v1h-9zM2 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM12 8h1v1h-1zM3 9h9v1h-9z\"/>",
+    "filledRoundBox": "<path d=\"M3 2h9v1h-9zM2 3h11v1h-11zM2 4h11v1h-11zM2 5h11v1h-11zM2 6h11v1h-11zM2 7h11v1h-11zM2 8h11v1h-11zM3 9h9v1h-9z\"/>",
+    "ellipse": "<path d=\"M5 2h5v1h-5zM3 3h2v1h-2zM10 3h2v1h-2zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM3 7h2v1h-2zM10 7h2v1h-2zM5 8h5v1h-5z\"/>",
+    "filledEllipse": "<path d=\"M5 2h5v1h-5zM3 3h9v1h-9zM2 4h11v1h-11zM2 5h11v1h-11zM2 6h11v1h-11zM3 7h9v1h-9zM5 8h5v1h-5z\"/>",
+    "polygon": "<path d=\"M5 2h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM8 5h6v1h-6zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM11 8h1v1h-1zM2 9h10v1h-10z\"/>",
+    "filledPolygon": "<path d=\"M5 2h1v1h-1zM4 3h3v1h-3zM3 4h5v1h-5zM2 5h12v1h-12zM2 6h12v1h-12zM2 7h11v1h-11zM2 8h10v1h-10zM2 9h10v1h-10z\"/>",
+    "windowsLogo": "<path fill=\"none\" d=\"M0 0h16v16h-16z\"/>"
+  },
+  "period": {
+    "palette": [
+      "#000000",
+      "#800000",
+      "#008000",
+      "#808000",
+      "#000080",
+      "#800080",
+      "#008080",
+      "#c0c0c0",
+      "#808080",
+      "#ff0000",
+      "#00ff00",
+      "#ffff00",
+      "#0000ff",
+      "#ff00ff",
+      "#00ffff",
+      "#ffffff"
+    ],
+    "icons": {
+      "doc": "document",
+      "doc.fill": "document",
+      "doc.text": "notepad",
+      "folder": "folder",
+      "folder.fill": "folder",
+      "printer": "printman",
+      "calendar": "calendar",
+      "clock": "clock",
+      "number": "calc",
+      "pencil": "write",
+      "square.and.pencil": "write",
+      "paintbrush": "pbrush",
+      "gear": "control",
+      "terminal": "msdos",
+      "app": "application",
+      "checkmark": "check",
+      "chevron.left": "arrowLeft",
+      "chevron.right": "arrowRight",
+      "chevron.up": "arrowUp",
+      "chevron.down": "arrowDown",
+      "scissors": "scissors",
+      "textformat": "text"
+    },
+    "iconFallback": "text",
+    "imagery": "dither-palette"
   }
 }

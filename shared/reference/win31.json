@@ -381,7 +381,7 @@
     "alignment": "topLeading"
    },
    "variants": [],
-   "doc": "The teal desktop; place windows with .offset(x:y:) (top-left anchored)",
+   "doc": "The desktop (light grey in the Windows Default scheme); place windows with .offset(x:y:) (top-left anchored)",
    "own": true,
    "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -397,7 +397,7 @@
     "variant": "minimized"
    },
    "variants": [],
-   "doc": "A minimized application icon on the desktop",
+   "doc": "A minimised application on the desktop: its icon above its name, DesktopIcon(\"Program Manager\", icon: \"ProgramManager\")",
    "own": true,
    "sample": "DesktopIcon(\"Title\")",
    "variants_sample": null
@@ -550,6 +550,20 @@
    "doc": "",
    "own": true,
    "sample": "EditText(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Felt",
+   "role": "zstack",
+   "params": [],
+   "defaults": {
+    "alignment": "topLeading",
+    "kind": "felt"
+   },
+   "variants": [],
+   "doc": "Solitaire's green table; place PlayingCards with .offset(x:y:)",
+   "own": true,
+   "sample": "Felt() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
   },
   {
@@ -715,6 +729,19 @@
    "doc": "Left-aligned static text",
    "own": true,
    "sample": "LTEXT(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "LineSizeBox",
+   "role": "color",
+   "params": [],
+   "defaults": {
+    "variant": "linesize"
+   },
+   "variants": [],
+   "doc": "Paintbrush's line-size box below the Toolbox: five widths, the chosen one marked",
+   "own": true,
+   "sample": "LineSizeBox()",
    "variants_sample": null
   },
   {
@@ -977,6 +1004,49 @@
    "variants_sample": null
   },
   {
+   "name": "PaintPalette",
+   "role": "swatches",
+   "params": [],
+   "defaults": {
+    "variant": "paint"
+   },
+   "variants": [],
+   "doc": "Paintbrush's palette: the foreground and background colours, then 28 colours in two rows (colors:, selection:)",
+   "own": true,
+   "sample": "PaintPalette(colors: [\"#000000\", \"#808080\", \"#800000\", \"#808000\", \"#008000\", \"#008080\", \"#000080\", \"#ffffff\", \"#c0c0c0\", \"#ff0000\", \"#ffff00\", \"#00ff00\", \"#00ffff\", \"#0000ff\"], selection: \"#000000\")",
+   "variants_sample": null
+  },
+  {
+   "name": "PaintTool",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "painttool"
+   },
+   "variants": [],
+   "doc": "A Paintbrush tool: icon: one of scissors, pick, airbrush, text, colorEraser, eraser, roller, brush, curve, line, box, filledBox, roundBox, filledRoundBox, ellipse, filledEllipse, polygon, filledPolygon; .selected()",
+   "own": true,
+   "sample": "PaintTool(icon: \"brush\").selected()",
+   "variants_sample": null
+  },
+  {
+   "name": "PaintToolbox",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "columns": 2,
+    "spacing": 0,
+    "variant": "painttools"
+   },
+   "variants": [],
+   "doc": "Paintbrush's Toolbox: eighteen PaintTools in two columns",
+   "own": true,
+   "sample": "PaintToolbox() {\n  PaintTool(icon: \"scissors\")\n  PaintTool(icon: \"pick\")\n  PaintTool(icon: \"airbrush\")\n  PaintTool(icon: \"text\")\n  PaintTool(icon: \"brush\").selected()\n  PaintTool(icon: \"line\")\n}",
+   "variants_sample": null
+  },
+  {
    "name": "PasswordEdit",
    "role": "textfield",
    "params": [
@@ -990,6 +1060,24 @@
    "own": true,
    "sample": "PasswordEdit(\"Text\")",
    "variants_sample": null
+  },
+  {
+   "name": "PlayingCard",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "kind": "back",
+    "variant": "card"
+   },
+   "variants": [
+    "card"
+   ],
+   "doc": "A Solitaire card, 71 × 96: PlayingCard(\"Q\", kind: .hearts|.diamonds|.spades|.clubs), PlayingCard(kind: .back) face down, PlayingCard(kind: .empty) an empty place",
+   "own": true,
+   "sample": "PlayingCard(\"Q\", kind: .hearts)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { PlayingCard(\"Q\", kind: .hearts).variant(\"card\"); Text(\"card\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "PopupMenu",
@@ -1050,7 +1138,7 @@
     "variant": "item"
    },
    "variants": [],
-   "doc": "ProgramItem(\"Notepad\", icon: \"doc\") — 32×32 icon over a caption; .selected()",
+   "doc": "ProgramItem(\"Notepad\", icon: \"Notepad\") — the program's 32 × 32 icon (the pack's own, named after the program) over its caption; .selected()",
    "own": true,
    "sample": "ProgramItem(\"Title\")",
    "variants_sample": null
@@ -1293,6 +1381,22 @@
    "own": true,
    "sample": "Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"maximized\"); Text(\"maximized\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"child\"); Text(\"child\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "WindowsLogo",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "name": "windowsLogo",
+    "variant": "logo"
+   },
+   "variants": [],
+   "doc": "The Windows logo as Windows 3.1 drew it in its About boxes: the waving flag in red, green, blue and yellow (32 × 32)",
+   "own": true,
+   "sample": "WindowsLogo()",
+   "variants_sample": null
   },
   {
    "name": "Worksheet",

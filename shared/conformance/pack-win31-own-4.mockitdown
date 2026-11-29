@@ -1,5 +1,6 @@
-// win31 own elements: FileManager, GROUPBOX, Gauge, GroupBox, ICON, Icon, IndexCard, LISTBOX, LTEXT, ListBox, ListBoxItem, MDIChildWindow
+// win31 own elements: FileList, FileManager, GROUPBOX, Gauge, GroupBox, ICON, Icon, IndexCard, LISTBOX, LTEXT, LineSizeBox, ListBox
 VStack(alignment: .leading, spacing: 12) {
+  FileList() { Text("First item"); Text("Second item") }
   FileManager() { Text("Content"); Button("Action") }
   GROUPBOX("Title") { Text("Content"); Button("Action") }
   Gauge(60)
@@ -9,8 +10,7 @@ VStack(alignment: .leading, spacing: 12) {
   IndexCard("Title", "Text")
   LISTBOX() { Text("First item"); Text("Second item") }
   LTEXT("Content")
+  LineSizeBox()
   ListBox() { Text("First item"); Text("Second item") }
-  ListBoxItem("Title")
-  MDIChildWindow("Title") { Text("Content"); Button("Action") }
 }
 .padding()

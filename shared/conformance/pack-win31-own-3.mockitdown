@@ -1,4 +1,4 @@
-// win31 own elements: DialogBox, Directory, DirectoryTree, DirectoryWindow, Drive, DriveBar, DropDownList, EDITTEXT, Edit, EditText, FileItem, FileList
+// win31 own elements: DialogBox, Directory, DirectoryTree, DirectoryWindow, Drive, DriveBar, DropDownList, EDITTEXT, Edit, EditText, Felt, FileItem
 VStack(alignment: .leading, spacing: 12) {
   DialogBox("Title") { Text("Content"); Button("Action") }
   Directory("Label")
@@ -10,7 +10,7 @@ VStack(alignment: .leading, spacing: 12) {
   EDITTEXT("Text")
   Edit("Text")
   EditText("Text")
+  Felt() { Text("Content"); Button("Action") }
   FileItem("Title")
-  FileList() { Text("First item"); Text("Second item") }
 }
 .padding()

@@ -1,5 +1,7 @@
-// win31 own elements: MDIClient, MENUITEM, MSDOSPrompt, MSGraph, Menu, MenuBar, MenuItem, MenuSeparator, MessageBox, ModalDialog, MultiLineEdit, Notepad
+// win31 own elements: ListBoxItem, MDIChildWindow, MDIClient, MENUITEM, MSDOSPrompt, MSGraph, Menu, MenuBar, MenuItem, MenuSeparator, MessageBox, ModalDialog
 VStack(alignment: .leading, spacing: 12) {
+  ListBoxItem("Title")
+  MDIChildWindow("Title") { Text("Content"); Button("Action") }
   MDIClient() { Text("Content"); Button("Action") }
   MENUITEM("Label")
   MSDOSPrompt("let total = items.count")
@@ -10,7 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   MenuSeparator()
   MessageBox("Title") { Text("Content"); Button("Action") }
   ModalDialog("Title") { Text("Content"); Button("Action") }
-  MultiLineEdit("Text")
-  Notepad() { Text("Content"); Button("Action") }
 }
 .padding()

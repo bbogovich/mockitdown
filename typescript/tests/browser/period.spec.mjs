@@ -251,3 +251,7 @@ test("TC-1: the shipped packs with a period include amiga (R-PACK-019.C12)", () 
 test("TC-1: the shipped packs with a period include nextstep (R-PACK-008.C23)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("nextstep");
 });
+
+test("TC-1: the shipped packs with a period include win31 (R-PACK-008.C25)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("win31");
+});

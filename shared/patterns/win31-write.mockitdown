@@ -1,0 +1,70 @@
+// Windows 3.1's Write with a letter, its About box open in front: About boxes of Windows 3.1 showed the Windows
+// logo, the program's name and version, the licensee, the mode Windows runs in, and the memory and system
+// resources free. The About box is active; Write waits behind it, its caption white. Program Manager waits
+// minimised at the bottom left of the desktop.
+Desktop {
+  Window("Write - LETTER.WRI") {
+    MenuBar {
+      Menu("File")
+      Menu("Edit")
+      Menu("Find")
+      Menu("Character")
+      Menu("Paragraph")
+      Menu("Document")
+      Menu("Help")
+    }
+    HStack(alignment: .stretch, spacing: 0) {
+      VStack(alignment: .leading, spacing: 12) {
+        Text("Harbour Street Print Shop")
+        Text("April 14, 1992")
+        Text("Dear Mrs. Benton,")
+        Text("Thank you for your order of two hundred flyers for the spring open house. The proofs are enclosed, and the press is booked for Thursday morning.")
+        Text("If you would like the harbour picture in colour, we can print it on the new colour printer at no extra charge.")
+        Text("Yours sincerely,")
+        Text("Ana Brown")
+        Spacer()
+      }
+      .padding(.horizontal, 12)
+      .padding(.top, 8)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      ScrollBar(value: 0, orientation: .vertical)
+    }
+    .frame(maxHeight: .infinity)
+    HStack(spacing: 0) {
+      Text("Page 1").frame(width: 70)
+      ScrollBar(value: 0).frame(maxWidth: .infinity)
+    }
+  }
+  .variant(.inactive)
+  .frame(width: 720, height: 500)
+  .offset(x: 30, y: 16)
+  DialogBox("About Write") {
+    HStack(alignment: .top, spacing: 14) {
+      WindowsLogo()
+      VStack(alignment: .leading, spacing: 2) {
+        Static("Microsoft Windows Write")
+        Static("Version 3.1")
+        Static("Copyright © 1985-1992 Microsoft Corp.")
+      }
+      Spacer()
+      Button("OK").variant(.default)
+    }
+    Divider()
+    VStack(alignment: .leading, spacing: 2) {
+      Static("This product is licensed to:")
+      Static("Ana Brown")
+      Static("Harbour Street Print Shop")
+    }
+    .padding(.leading, 46)
+    Divider()
+    VStack(alignment: .leading, spacing: 2) {
+      Static("386 Enhanced Mode")
+      Static("Memory:          14,560 KB Free")
+      Static("System Resources:  79% Free")
+    }
+    .padding(.leading, 46)
+  }
+  .frame(width: 430)
+  .offset(x: 185, y: 150)
+  DesktopIcon("Program Manager", icon: "ProgramManager").offset(x: 18, y: 522)
+}

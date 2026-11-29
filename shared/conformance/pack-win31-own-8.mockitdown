@@ -1,5 +1,12 @@
-// win31 own elements: Write
+// win31 own elements: SystemMenu, ToolBar, ToolBarButton, TrackBar, Window, WindowsLogo, Worksheet, Write
 VStack(alignment: .leading, spacing: 12) {
+  SystemMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  ToolBar() { Button("Save"); Button("Share") }
+  ToolBarButton("star")
+  TrackBar("Label")
+  Window("Title") { Text("Content"); Button("Action") }
+  WindowsLogo()
+  Worksheet(columns: ["A", "B"], rows: [[1, 2], [3, 4]])
   Write() { Text("Content"); Button("Action") }
 }
 .padding()

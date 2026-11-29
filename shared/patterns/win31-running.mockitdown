@@ -1,0 +1,168 @@
+// Windows 3.1 with applications running: File Manager with the WINDOWS directory open, Paintbrush with a picture
+// behind Solitaire, which is active and in front, its cards on the green table. Program Manager waits minimised
+// at the bottom left of the desktop. Only the front window is active: its caption navy, the others white.
+Desktop {
+  FileManager {
+    MenuBar {
+      Menu("File")
+      Menu("Disk")
+      Menu("Tree")
+      Menu("View")
+      Menu("Options")
+      Menu("Window")
+      Menu("Help")
+    }
+    MDIClient {
+      DirectoryWindow("C:\\WINDOWS\\\\*.*") {
+        DriveBar {
+          Drive("a", kind: .floppy)
+          Drive("b", kind: .floppy)
+          Drive("c", kind: .hard).selected()
+          Static("C: [MS-DOS_5]")
+        }
+        HStack(spacing: 0) {
+          DirectoryTree {
+            Directory("c:\\") {
+              Directory("dos")
+              Directory("windows") {
+                Directory("system")
+              }
+              .selected()
+            }
+          }
+          .frame(width: 130, maxHeight: .infinity)
+          FileList {
+            FileItem("system", kind: .folder)
+            FileItem("calc.exe", kind: .program)
+            FileItem("calendar.exe", kind: .program)
+            FileItem("cardfile.exe", kind: .program)
+            FileItem("clock.exe", kind: .program)
+            FileItem("control.exe", kind: .program)
+            FileItem("notepad.exe", kind: .program)
+            FileItem("pbrush.exe", kind: .program)
+            FileItem("progman.exe", kind: .program)
+            FileItem("sol.exe", kind: .program).selected()
+            FileItem("winfile.exe", kind: .program)
+            FileItem("write.exe", kind: .program)
+            FileItem("win.ini", kind: .document)
+            FileItem("system.ini", kind: .document)
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(width: 420, height: 250)
+      .offset(x: 4, y: 4)
+    }
+    StatusBar {
+      StatusBarPane("C: 14,280KB free")
+      StatusBarPane("Total 112 file(s)")
+    }
+  }
+  .variant(.inactive)
+  .frame(width: 440, height: 330)
+  .offset(x: 0, y: 0)
+  Window("Paintbrush - HARBOUR.BMP") {
+    MenuBar {
+      Menu("File")
+      Menu("Edit")
+      Menu("View")
+      Menu("Text")
+      Menu("Pick")
+      Menu("Options")
+      Menu("Help")
+    }
+    HStack(alignment: .top, spacing: 0) {
+      PaintToolbox {
+        PaintTool(icon: "scissors")
+        PaintTool(icon: "pick")
+        PaintTool(icon: "airbrush")
+        PaintTool(icon: "text")
+        PaintTool(icon: "colorEraser")
+        PaintTool(icon: "eraser")
+        PaintTool(icon: "roller")
+        PaintTool(icon: "brush").selected()
+        PaintTool(icon: "curve")
+        PaintTool(icon: "line")
+        PaintTool(icon: "box")
+        PaintTool(icon: "filledBox")
+        PaintTool(icon: "roundBox")
+        PaintTool(icon: "filledRoundBox")
+        PaintTool(icon: "ellipse")
+        PaintTool(icon: "filledEllipse")
+        PaintTool(icon: "polygon")
+        PaintTool(icon: "filledPolygon")
+      }
+      Canvas {
+        Rectangle().fill("#00ffff").frame(width: 330, height: 100).position(x: 165, y: 50)
+        Circle().fill("#ffff00").frame(width: 40, height: 40).position(x: 280, y: 36)
+        Rectangle().fill("#0000ff").frame(width: 330, height: 94).position(x: 165, y: 147)
+        Rectangle().fill("#008000").frame(width: 120, height: 30).position(x: 60, y: 86)
+        Rectangle().fill("#ffffff").frame(width: 4, height: 50).position(x: 150, y: 70)
+        Rectangle().fill("#ff0000").frame(width: 34, height: 30).position(x: 168, y: 78)
+        Rectangle().fill("#800000").frame(width: 90, height: 22).position(x: 160, y: 105)
+      }
+      .frame(width: 330, minHeight: 190, maxHeight: 190)
+      .padding(.top, 4)
+      Spacer()
+    }
+    HStack(spacing: 0) {
+      LineSizeBox()
+      PaintPalette(colors: ["#000000", "#808080", "#800000", "#808000", "#008000", "#008080", "#000080", "#800080",
+                            "#808000", "#008080", "#000080", "#800000", "#ff0000", "#808080",
+                            "#ffffff", "#c0c0c0", "#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff", "#ff00ff",
+                            "#ffff00", "#00ff00", "#00ffff", "#0000ff", "#ff00ff", "#c0c0c0"],
+                   selection: "#000000")
+      Spacer()
+    }
+    .padding(.horizontal, 4)
+  }
+  .variant(.inactive)
+  .frame(width: 416, height: 316)
+  .offset(x: 384, y: 0)
+  Window("Solitaire") {
+    MenuBar {
+      Menu("Game")
+      Menu("Help")
+    }
+    Felt {
+      PlayingCard(kind: .back).offset(x: 10, y: 8)
+      PlayingCard("7", kind: .diamonds).offset(x: 91, y: 8)
+      PlayingCard(kind: .empty).offset(x: 253, y: 8)
+      PlayingCard(kind: .empty).offset(x: 334, y: 8)
+      PlayingCard(kind: .empty).offset(x: 415, y: 8)
+      PlayingCard(kind: .empty).offset(x: 496, y: 8)
+      PlayingCard("K", kind: .clubs).offset(x: 10, y: 116)
+      PlayingCard(kind: .back).offset(x: 91, y: 116)
+      PlayingCard("10", kind: .hearts).offset(x: 91, y: 120)
+      PlayingCard(kind: .back).offset(x: 172, y: 116)
+      PlayingCard(kind: .back).offset(x: 172, y: 120)
+      PlayingCard("7", kind: .spades).offset(x: 172, y: 124)
+      PlayingCard(kind: .back).offset(x: 253, y: 116)
+      PlayingCard(kind: .back).offset(x: 253, y: 120)
+      PlayingCard(kind: .back).offset(x: 253, y: 124)
+      PlayingCard("5", kind: .clubs).offset(x: 253, y: 128)
+      PlayingCard(kind: .back).offset(x: 334, y: 116)
+      PlayingCard(kind: .back).offset(x: 334, y: 120)
+      PlayingCard(kind: .back).offset(x: 334, y: 124)
+      PlayingCard(kind: .back).offset(x: 334, y: 128)
+      PlayingCard("J", kind: .spades).offset(x: 334, y: 132)
+      PlayingCard(kind: .back).offset(x: 415, y: 116)
+      PlayingCard(kind: .back).offset(x: 415, y: 120)
+      PlayingCard(kind: .back).offset(x: 415, y: 124)
+      PlayingCard(kind: .back).offset(x: 415, y: 128)
+      PlayingCard(kind: .back).offset(x: 415, y: 132)
+      PlayingCard("3", kind: .hearts).offset(x: 415, y: 136)
+      PlayingCard(kind: .back).offset(x: 496, y: 116)
+      PlayingCard(kind: .back).offset(x: 496, y: 120)
+      PlayingCard(kind: .back).offset(x: 496, y: 124)
+      PlayingCard(kind: .back).offset(x: 496, y: 128)
+      PlayingCard(kind: .back).offset(x: 496, y: 132)
+      PlayingCard(kind: .back).offset(x: 496, y: 136)
+      PlayingCard("8", kind: .diamonds).offset(x: 496, y: 140)
+    }
+  }
+  .frame(width: 590, height: 296)
+  .offset(x: 130, y: 304)
+  DesktopIcon("Program Manager", icon: "ProgramManager").offset(x: 18, y: 528)
+}

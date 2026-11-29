@@ -1,0 +1,37 @@
+// Windows 3.1 (1992) as Setup leaves it, in the Windows Default colour scheme on a 16-colour Super VGA screen:
+// Program Manager, the shell, active on the light grey desktop, its Main group open with File Manager selected,
+// the other groups minimised along the bottom of its workspace. Windows 3.1 put no icons on the desktop itself.
+Desktop {
+  ProgramManager {
+    MenuBar {
+      Menu("File")
+      Menu("Options")
+      Menu("Window")
+      Menu("Help")
+    }
+    MDIClient {
+      ProgramGroup("Main") {
+        ProgramItem("File Manager", icon: "FileManager").selected()
+        ProgramItem("Control Panel", icon: "ControlPanel")
+        ProgramItem("Print Manager", icon: "PrintManager")
+        ProgramItem("Clipboard Viewer", icon: "Clipboard")
+        ProgramItem("MS-DOS Prompt", icon: "MSDOS")
+        ProgramItem("Windows Setup", icon: "Setup")
+        ProgramItem("PIF Editor", icon: "PIFEditor")
+        ProgramItem("Read Me", icon: "ReadMe")
+      }
+      .frame(width: 520, height: 250)
+      .offset(x: 4, y: 4)
+      HStack(spacing: 4) {
+        ProgramGroupIcon("Accessories")
+        ProgramGroupIcon("Games")
+        ProgramGroupIcon("StartUp")
+        ProgramGroupIcon("Applications")
+        Spacer()
+      }
+      .padding(8)
+    }
+  }
+  .frame(width: 640, height: 420)
+  .offset(x: 80, y: 60)
+}

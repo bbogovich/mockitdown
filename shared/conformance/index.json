@@ -1949,6 +1949,10 @@
       "area": "nextstep"
     },
     {
+      "name": "win31-screen",
+      "area": "win31"
+    },
+    {
       "name": "appearance-light",
       "area": "appearance"
     },
