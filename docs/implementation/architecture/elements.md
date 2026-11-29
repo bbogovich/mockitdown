@@ -1,8 +1,8 @@
 ---
 title: The mockup element
-impl_version: 0.3.43
+impl_version: 0.3.104
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: IMPL.ELEMENTS
 ---
 
@@ -18,6 +18,7 @@ element that renders one mockup in a web page, over the TypeScript core (A-WEB-1
 | File (`typescript/`) | What |
 |---|---|
 | `src/elements/mockup.ts` | `MockupElement`, `MOCKUP_TAG`, `MOCKUP_ATTRIBUTES`, `SCRIPT_TYPE`, `DIAGNOSTICS_EVENT`, `scriptCode(text)`, `shadowCss(css)`, `clearImportCache()`, and the helpers the editor and the outline share: `baseUrls(el)`, `renderWithImports(…)`, `evaluateWithImports(…)`, `showInShadow(…)` |
+| `src/elements/library.ts` | `LibraryElement`, `LIBRARY_ATTRIBUTES` (`name`, `source`, `import-base`, `imports`); `LIBRARY_TAG` and `LIBRARY_EVENT` come from `mockup.ts`, which also has `pageLibraries(el)`, `scriptChild(el)`, `libraryChangeConcerns(e, el)` and `checkLibraryWithImports(…)` (R-IMP-008.C8, C10, C11) |
 | `src/elements/scheduler.ts` | `RenderScheduler` (`schedule()`, `stale(generation)`, `done()`, `rendered`, `generation`), the render coalescing shared by the mockup, the editor, the outline and the gallery, and `renderFailure(e)`, the `cannot render: …` diagnostic and its error box (mockup and editor) |
 | `src/elements/session-link.ts` | `findDesignerSession(node)` (the session of the nearest `mockitdown-designer` around a node, walking parents and out of shadow roots) and `SessionLink` (`attach()`, `give(value)`, `current`, `own`, `isOwn`, `forward(n)`; options `own`, `notified`, `leaving`, `joined`): the session choice, the subscription and the own-session events shared by the canvas, the editor, the outline, the gallery, the inspector and the diagnostics list |
 | `src/elements/define.ts` | `defineElements()` and `ELEMENT_TAGS` for every element (see [The editor element](editor.md), [The outline element](outline.md), [The designer element](designer.md)) |
@@ -26,6 +27,7 @@ element that renders one mockup in a web page, over the TypeScript core (A-WEB-1
 | `tests/browser/mockup.spec.mjs` | IT-14, browser part (Playwright) |
 | `tests/browser/fixtures/markup-characters.html` | the Python variant's HTML for the TC-1 source |
 | `tests/unit/elements.test.ts` | IT-14, unit part (`node:test`) |
+| `tests/browser/library.spec.mjs` | IT-83, the library element (R-IMP-008.TC-2) |
 
 `tsconfig.json` now includes the `DOM` and `DOM.Iterable` libraries for `src/elements/`; the core
 stays DOM-free by test (A-WEB-1.K1), and `src/types/node-shim.d.ts` no longer declares `URL`.
@@ -124,6 +126,23 @@ flowchart TD
   element passes it its render (`#renderOnce` or `#build`), which asks `stale(generation)` after each
   await and calls `done()` once it has shown its result.
 
+## The library element
+
+`<mockitdown-library name="cards">` (R-IMP-008.C8) holds a library block's code as the mockup holds its
+own (the first `<script type="text/mockitdown">` child, or `code`). A mockup's render passes
+`pageLibraries(el)` as the `libraries` option: every `mockitdown-library` before it in document order
+(`compareDocumentPosition`), read straight from the DOM (so not waiting for the library element's
+upgrade), a later one of a name replacing an earlier one, names that are not identifiers left out (C5,
+C9). The library element renders nothing, or `libraryHtml(name, code)` with `source` (present or true);
+its diagnostics are `checkLibraryWithImports` (the core's `checkLibrary` through its own import map,
+`#name` against the libraries before it, fetching as a mockup does), the C5 warning when a library
+before it has its name, or "library name 'x' is not an identifier" (code `element`) (C10). After a render
+whose name or code differs from the last one announced it dispatches `mockitdown-library-change`
+(bubbling, composed); when removed it dispatches one on its old document. Mockups and library elements
+listen on their document and render again when the event comes from a library before them or from the
+document itself (`libraryChangeConcerns`, C11); a library re-rendered for an earlier one's change
+announces nothing, so the chain ends.
+
 ## Debugging
 
 - `npm run serve`, open `http://127.0.0.1:8173/pages/mockup.html`; in the console,
@@ -145,3 +164,4 @@ flowchart TD
 | 0.3.43 | 2026-11-28 | `ELEMENT_TAGS` includes `mockitdown-designer` (#27) |
 | 0.3.64 | 2026-11-28 | The render scheduling and the render-failure diagnostic factored into `scheduler.ts` (`RenderScheduler`, `renderFailure`), shared with the editor, the outline and the gallery (#87) |
 | 0.3.65 | 2026-11-28 | `session-link.ts`: `findDesignerSession` and `SessionLink`, the session lookup and subscription the six design-tool elements each carried (#89) |
+| 0.3.104 | 2026-11-29 | The library element `mockitdown-library`: `pageLibraries`, `checkLibraryWithImports`, `mockitdown-library-change` (R-IMP-008.C8, C10, C11); IT-83 (#78) |

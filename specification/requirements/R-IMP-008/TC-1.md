@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: Library blocks in a site page
-verifies: [C1, C2, C3, C4, C5, C6, C7, C9]
+verifies: [C1, C2, C3, C4, C5, C6, C7, C9, C12]
 ---
 
 Converting Markdown pages with `markdown.Markdown(extensions=["mockitdown", "pymdownx.superfences"], …)`:
@@ -13,4 +13,4 @@ Converting Markdown pages with `markdown.Markdown(extensions=["mockitdown", "pym
 5. A syntax error in the library block, with `strict: true`, fails with a `SuperFencesException` naming the library block (C7).
 6. `render(source, libraries={"cards": "struct Pill: View {…}"})` resolves `import "#cards"` (C9).
 
-Automated in `python/tests/`.
+Automated in `python/tests/test_page_libraries.py` (`LibraryBlockTests` 1 to 5, `LibrariesOptionTests` 6 with the `#name` library name, a library block importing another (C12) and a syntax error located in `#cards`, `ConformanceCaseTests` the corpus cases `import-page-library` and `diag-import-page-library` against values written by hand); the TypeScript variant renders the same cases (R-REPO-004).

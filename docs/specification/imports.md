@@ -1,6 +1,6 @@
 ---
 title: "Component imports"
-spec_version: 0.19.14
+spec_version: 0.19.15
 status: draft
 updated: 2026-11-29
 page_id: IMP.1
@@ -279,25 +279,28 @@ Converting Markdown pages with `markdown.Markdown(extensions=["mockitdown", "pym
 5. A syntax error in the library block, with `strict: true`, fails with a `SuperFencesException` naming the library block (C7).
 6. `render(source, libraries={"cards": "struct Pill: View {…}"})` resolves `import "#cards"` (C9).
 
-Automated in `python/tests/`.
+Automated in `python/tests/test_page_libraries.py` (`LibraryBlockTests` 1 to 5, `LibrariesOptionTests` 6 with the `#name` library name, a library block importing another (C12) and a syntax error located in `#cards`, `ConformanceCaseTests` the corpus cases `import-page-library` and `diag-import-page-library` against values written by hand); the TypeScript variant renders the same cases (R-REPO-004).
 
 **R-IMP-008.TC-2 — The mockitdown-library element**
 
-Browser test (Chromium): a page with `<mockitdown-library name="cards">` holding a `<script type="text/mockitdown">` that declares `Pill`, followed by a `mockitdown-mockup` importing `#cards`, renders the pill; the library element renders nothing, and with the attribute `source` renders a code listing; a mockup element placed before the library element reports the C4 error of R-IMP-008. A unit test calls the TypeScript `render` with `libraries` (C9).
+Browser test (Chromium): a page with `<mockitdown-library name="cards">` holding a `<script type="text/mockitdown">` that declares `Pill`, followed by a `mockitdown-mockup` importing `#cards`, renders the pill; the library element renders nothing, and with the attribute `source` renders a code listing; a mockup element placed before the library element reports the C4 error of R-IMP-008. A later library element of the same name replaces it for the mockups after it with the C5 warning on the library element; changing a library element's code re-renders the mockup after it (C11); a library element with a syntax error reports it, and so does the mockup importing it (C7, C10). Automated in `typescript/tests/browser/library.spec.mjs`. The unit tests `typescript/tests/unit/page-libraries.test.ts` call the TypeScript `render` with `libraries` (C9) with the cases of TC-1 6, `checkLibrary` (C7) and `libraryHtml` (C2).
 
 **Realizes.** F-4, F-11 · **Decisions.** ADR-24
 
 | | Statement |
 |---|---|
 | C1 | When a fence has the attribute `library="<name>"`, the fence MUST treat the block as a library block: parse its source as a component file (R-IMP-001.C2 to C4) and register it for its page under the name `name`. |
-| C2 | A library block MUST NOT render a mockup; while its `source` attribute is true it MUST render its source as a code listing, and otherwise it MUST render nothing. |
+| C2 | A library block MUST NOT render a mockup; while its `source` attribute is true it MUST render its source as a code listing, `<pre class="mkd-library" data-library="name"><code class="language-swift">…</code></pre>`, and otherwise it MUST render nothing visible (the fence an HTML comment, so that no empty paragraph is left), with the error box of its fence errors (R-MDX-003.C4) above either. |
 | C3 | An `import "#name"` MUST resolve to the library block `name` registered earlier on the same page, and never through the import map or the file system. |
 | C4 | If no library block `name` precedes the importing block on its page, then the evaluator MUST report the error "no library block '#name' earlier on this page" with code `import`. |
-| C5 | When a later library block on a page has the name of an earlier one, the fence MUST register it in place of the earlier one for the blocks after it and warn "library block '#name' redefined" with code `import`. |
+| C5 | When a later library block on a page has the name of an earlier one, the fence and the library element MUST register it in place of the earlier one for the blocks after it and warn "library block '#name' redefined" with code `import`, located at line 1, column 1 of the later block. |
 | C6 | The Markdown extension MUST forget the page's library blocks when Python-Markdown is reset between pages. |
-| C7 | A library block's diagnostics MUST be the block's own: logged and, under `strict`, failing the build as for any block (R-MDX-005), and located in the block. |
-| C8 | Loading the package entry of the web components MUST define the element `mockitdown-library`, which takes its source as the mockup element does (R-WEB-002.C2) and its name from its `name` attribute, registers it as C1 says for the mockup elements after it in document order, and renders nothing unless it has the attribute `source`, in which case it renders its source as a code listing. |
+| C7 | A library block's diagnostics MUST be the block's own — its syntax errors, the problems of its own imports (resolved as the block's, `#name` against the library blocks before it), and the warning "top-level views in a library block are ignored" with code `import` at its first top-level statement — logged with the label `library block '#name'` and, under `strict`, failing the build on an error as for any block (R-MDX-005), and located in the block. |
+| C8 | Loading the package entry of the web components MUST define the element `mockitdown-library`, which takes its source as the mockup element does (R-WEB-002.C2) and its name from its `name` attribute, registers it as C1 says for the mockup elements after it in document order, and renders nothing unless it has the attribute `source` (present without a value, or a true value), in which case it renders its source as the code listing of C2. |
 | C9 | The render API MUST accept the render option `libraries`, a mapping from library name to source, as the library blocks that `import "#name"` resolves against; the fence and the web components MUST pass the library blocks preceding a block through it. |
+| C10 | The library element MUST report its diagnostics as C7 says through its `diagnostics` property and a `mockitdown-diagnostics` event, and a `name` that is not an identifier as the error "library name 'x' is not an identifier" with code `element`, the mockups then not seeing it. |
+| C11 | When a library element's name or source changes, or it is removed, the mockup elements after it MUST render again (the event `mockitdown-library-change`). |
+| C12 | In the importing block, the imports inside a library block MUST resolve as the importing block's own do (its directory and import map; `#name` against the libraries given to it), and its `./` and `../` imports MUST belong to the library block's library (R-IMP-007.C1). |
 | V1 | A page whose first block is ```` ```mockitdown library="cards" ```` declaring `Pill`, followed by a block with `import "#cards"` and `Pill(text: "On")`, renders one mockup and no listing; on the next page `import "#cards"` is the C4 error; with `source="true"` the library block shows its code. |
 
 ---
@@ -363,6 +366,7 @@ Automated in `python/tests/test_render.py` (`TemplateSlotTests`), `typescript/te
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.15 | 2026-11-29 | as built (#78): the listing's markup and a comment for nothing visible (C2), the element's redefinition warning at 1:1 (C5), what a library block reports and its log label (C7), the source attribute (C8); new C10 the element's diagnostics, C11 re-rendering on change, C12 a library block's imports resolve as the importing block's; TC-1 and TC-2 name their tests |
 | 0.19.14 | 2026-11-29 | as built (#77): C1 the first non-empty segment, .mockitdown dropped from a single segment; C2 the identifier form; C4 a variable shadows a library, the unknown view named L.Name; C6 different structs only, first-import order, the unknown view; C9 (new) a file imported again joins another library; C10 (new) a bare L.Name as a value stays an enum case; TC-1 as tested; as built (#77): TC-1 imports ./b so that b shares a's library (R-IMP-007.C1); as built (#77): TC-1 automated in test_libraries.py and libraries.test.ts |
 | 0.19.13 | 2026-11-29 | as built (#76): TC-1 names the render order, the nested and forwarded slots, the self-embedding cases, diag-template-slots and the TypeScript tests |
 | 0.19.12 | 2026-11-29 | as built (#75): C4 lists both forms of every candidate and says why nothing was tried; C9 an unreadable candidate ends the search; C11 (new) imports inside a fetched file resolve beside its URL, file: targets are local paths; TC-1 names ImportMapTests, its hand-written messages and the conformance cases |
@@ -370,6 +374,7 @@ Automated in `python/tests/test_render.py` (`TemplateSlotTests`), `typescript/te
 | 0.12.8 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#57) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.14 | 2026-11-29 | as built (#77): C1 the first non-empty segment, .mockitdown dropped from a single segment; C2 the identifier form; C4 a variable shadows a library, the unknown view named L.Name; C6 different structs only, first-import order, the unknown view; C9 (new) a file imported again joins another library; C10 (new) a bare L.Name as a value stays an enum case; TC-1 as tested; as built (#77): TC-1 imports ./b so that b shares a's library (R-IMP-007.C1); as built (#77): TC-1 automated in test_libraries.py and libraries.test.ts |
 | 0.19.13 | 2026-11-29 | as built (#76): TC-1 names the render order, the nested and forwarded slots, the self-embedding cases, diag-template-slots and the TypeScript tests |
 | 0.19.12 | 2026-11-29 | as built (#75): C4 lists both forms of every candidate and says why nothing was tried; C9 an unreadable candidate ends the search; C11 (new) imports inside a fetched file resolve beside its URL, file: targets are local paths; TC-1 names ImportMapTests, its hand-written messages and the conformance cases |
 | 0.12.11 | 2026-11-27 | re-checked against R-MDX-003: unaffected (#81) |

@@ -6,7 +6,7 @@ verifies: [C1, C2]
 
 Python unit tests `python/tests/test_api.py` `RenderOptionsTests`: `RenderOptions` has every field of
 M-OPT-1 with its default and no other — a field a queued issue adds or retires is listed in the test
-with that issue (`edit` #23, `libraries` #78); assigning a
+with that issue (none is pending); assigning a
 field raises `FrozenInstanceError`; `RenderOptions(pack="fluent").with_overrides(device="phone", nope=1)`
 is a new value with pack `fluent` and device `phone`, the original unchanged (C1, V1). Every key of
 `FENCE_OPTIONS` is a field, and a fence with every attribute reaches `render` with each value, typed, on

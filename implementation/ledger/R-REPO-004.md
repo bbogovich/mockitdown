@@ -2,9 +2,9 @@
 requirement: R-REPO-004
 title: Conformance corpus
 status: implemented
-version: 0.12.17
-date: 2026-11-28
-issue: 23
+version: 0.19.14
+date: 2026-11-29
+issue: 78
 ---
 
 # R-REPO-004 — Conformance corpus
@@ -13,6 +13,7 @@ issue: 23
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.14 | 2026-11-29 | implemented | #78 | conformance cases may set libraries (import-page-library, diag-import-page-library; 754 cases) | [Testing](../narrative/testing.md) |
 | 0.12.17 | 2026-11-28 | implemented | #23 | C6: gen_conformance.py accepts the edit option key; edit-* cases (edit: true) added, 694 cases | [Conformance corpus](../narrative/conformance.md) |
 | 0.12.17 | 2026-11-27 | implemented | #21 | python/tools/gen_conformance.py skips shared/conformance/edit/ (C15): never stray, never removed; test_edit_corpus_is_ignored (TC-4) | [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.8.9 | 2026-11-25 | implemented | #13 | cases may set windowed; chrome-* platform cases | [Conformance corpus](../narrative/conformance.md) |

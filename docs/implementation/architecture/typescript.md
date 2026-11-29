@@ -1,6 +1,6 @@
 ---
 title: TypeScript core
-impl_version: 0.3.103
+impl_version: 0.3.104
 status: draft
 updated: 2026-11-29
 page_id: IMPL.TS
@@ -123,6 +123,12 @@ with `.mockitdown`; a candidate's text comes from the registered components, els
 says why there were none, word for word as Python. A component's diagnostics carry its normalised path
 or URL as source (C11). Parses are cached by path and text.
 
+`import "#name"` is answered before all of this from the render option `libraries` alone
+(`isPageLibrary`, R-IMP-008.C3), with Python's "no library block '#name' earlier on this page"
+(`missingMessage`, C4); `nestedDirectory` keeps a library block's own imports where the importing
+block's resolve (C12). `api.ts` adds `checkLibrary(name, source, options)` (`Evaluator.loadLibrary`,
+C7) and `libraryHtml(name, source)` (C2), the Python `check_library` and `library_html`.
+
 ## Rendering
 
 `render(source, options)` evaluates, then `renderScreen` assembles the figure exactly as the Python
@@ -222,3 +228,4 @@ messages are those of the Python registry; a cycle of `extends` is refused inste
 | 0.3.67 | 2026-11-28 | `core/syntax/edit.ts` split into `edit.ts`, `edit-types.ts`, `edit-arguments.ts` and `edit-text.ts`; exports unchanged (#100) |
 | 0.3.102 | 2026-11-29 | `core/slots.ts` in the module table (#76) |
 | 0.3.103 | 2026-11-29 | `core/libraries.ts` in the module table (#77) |
+| 0.3.104 | 2026-11-29 | `import "#name"` in `core/imports.ts`, `checkLibrary` and `libraryHtml` (#78) |

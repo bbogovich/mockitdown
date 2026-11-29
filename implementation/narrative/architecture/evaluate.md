@@ -1,6 +1,6 @@
 ---
 title: Evaluation
-impl_version: 0.3.103
+impl_version: 0.3.104
 status: draft
 updated: 2026-11-29
 page_id: IMPL.EVAL
@@ -47,6 +47,14 @@ kept as text and joined with `urljoin`. `fetch(url)` reads an `http(s)` candidat
 and ending the search (C9). A missing import lists every candidate tried, both forms, in order (C4). A
 resolved file's directory (`directory`: its parent, or the URL's directory) is the importing directory of
 its own imports. `api.evaluate` passes `RenderOptions.imports`, empty by default (C10).
+
+**Library blocks of the page** (R-IMP-008). `ImportContext.libraries` is the render option `libraries`
+(name → source). `_resolve_import` answers `import "#name"` from it alone (`imports.is_page_library`,
+`page_library`), its location the path itself (`#cards`), parsed with that as the diagnostics' source; a
+name it lacks is `imports.missing_message`'s "no library block '#cards' earlier on this page" (C3, C4).
+`imports.nested_directory` makes a library block's own imports resolve where the importing block's do
+(C12). `Evaluator.load_library(module, name)` loads a library block's imports into its library, for
+`api.check_library`, which the fence calls to report a library block's own diagnostics (C7).
 
 **Scopes** are `Env` objects chained by `parent`. `block` creates a child scope per block;
 `_instantiate` creates a fresh `Env()` for a struct body (caller variables invisible, R-EVAL-005.C6)
@@ -225,3 +233,4 @@ Where they relied on a label being dropped, the fix went where the label belonge
 | 0.3.61 | 2026-11-28 | Dotted element names (`_dotted`, `dottedName`): `Badge.Ribbon(…)` calls `BadgeRibbon` and keeps its name; IT-73 (#45) |
 | 0.3.102 | 2026-11-29 | Components as templates: `slots.py` (`is_slot`, `trailing_slot`, `is_view_argument`), labelled view arguments bound as view expressions, optional view types (R-IMP-009, R-EVAL-005.C2, R-LANG-004.C6); IT-81 (#76) |
 | 0.3.103 | 2026-11-29 | Libraries: `libraries.py` (`library_name`, `Libraries`), qualified `L.Name` before dotted names, unqualified resolution with the struct's library in `Env.library`, the ambiguity error, self-embedding over `(library, name)` keys (R-IMP-007, R-IMP-004, R-EVAL-003.C1, C9, R-EVAL-005.C10); IT-82 (#77) |
+| 0.3.104 | 2026-11-29 | Library blocks of the page: `import "#name"` from `ImportContext.libraries`, `missing_message`, `nested_directory`, `load_library` (R-IMP-008) (#78) |
