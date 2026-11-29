@@ -1,0 +1,80 @@
+// Mac OS 9.2 with two applications open: AppleWorks is in front, its menus fill the menu bar after the Apple
+// menu and the Application menu at the right end names it. Its word-processing letter is the active window,
+// the button bar and the ruler above the text, the proxy icon before its title; SimpleText's Read Me lies behind
+// it in an inactive window, its title bar plain. The Finder's disk, CD and Trash stay on the blue desktop, the
+// Control Strip along the bottom left.
+Desktop {
+  MenuBar {
+    AppleMenu()
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("Format")
+    MenuTitle("Font")
+    MenuTitle("Size")
+    MenuTitle("Style")
+    MenuTitle("Outline")
+    MenuTitle("Window")
+    Spacer()
+    Text("10:42 AM")
+    ApplicationMenu("AppleWorks", icon: "appleWorks")
+  }
+  Window("Read Me", systemImage: "simpleText") {
+    ScrollArea {
+      VStack(alignment: .leading, spacing: 8) {
+        Text("Harbour Club Newsletter Kit").font(.headline)
+        Text("Thank you for choosing the Newsletter Kit. This folder holds the templates for the spring and autumn issues, the club's masthead and a set of clip art.")
+        Text("To start a new issue, double-click Spring Issue and save it under a new name. Fonts: the templates use Times and Helvetica.")
+      }
+      .padding(10)
+    }
+  }
+  .inactive()
+  .frame(width: 330, height: 260)
+  .position(x: 525, y: 175)
+  Window("Letter (WP)", systemImage: "appleWorks") {
+    Toolbar {
+      BevelButton(icon: "doc")
+      BevelButton(icon: "folder")
+      BevelButton(icon: "square.and.arrow.down")
+      BevelButton(icon: "printer")
+      Divider()
+      BevelButton(icon: "scissors")
+      BevelButton(icon: "doc.on.doc")
+      BevelButton(icon: "doc.on.clipboard")
+      Divider()
+      PopupMenu(items: ["Times", "Helvetica", "Palatino"], selection: "Times").frame(width: 100)
+      PopupMenu(items: ["10", "12", "14"], selection: "12").frame(width: 56)
+      BevelButton("B")
+      BevelButton("I")
+      BevelButton("U")
+    }
+    Ruler()
+    ScrollArea {
+      VStack(alignment: .leading, spacing: 10) {
+        Text("14 Quay Street, Port Ellen")
+        Text("Dear Members,")
+        Text("The boat house roof is mended at last, and the committee has agreed to hold the summer regatta on the second Saturday of June. Entries close on the first of the month.")
+        Text("Please bring your own lifejackets; the club's are being re-stitched. Tea and cakes will be served on the slipway after the prize-giving.")
+        Text("Yours, Ben Okafor, Secretary")
+      }
+      .padding(.horizontal, 24)
+      .padding(.vertical, 12)
+    }
+  }
+  .frame(width: 520, height: 390)
+  .position(x: 300, y: 330)
+  Disk("Macintosh HD").position(x: 750, y: 52)
+  FinderIcon("Mac OS 9.2.2", icon: "cdrom").position(x: 750, y: 118)
+  TrashIcon().position(x: 750, y: 548)
+  ControlStrip {
+    ControlStripModule("appleTalk")
+    ControlStripModule("cdrom")
+    ControlStripModule("fileSharing")
+    ControlStripModule("monitor")
+    ControlStripModule("printer")
+    ControlStripModule("quickTime")
+    ControlStripModule("sound")
+  }
+  .frame(width: 290, height: 26)
+  .position(x: 145, y: 587)
+}

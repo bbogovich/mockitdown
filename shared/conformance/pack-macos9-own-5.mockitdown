@@ -1,8 +1,16 @@
-// macos9 own elements: TabControl, Tabs, TextField, Toolbar, TrashIcon, Window
+// macos9 own elements: Separator, Slider, StickyNote, TabControl, Tabs, TextField, TimeBar, TimeSlider, Toolbar, TrashIcon, Window
 VStack(alignment: .leading, spacing: 12) {
+  Separator()
+  Slider("Label")
+  StickyNote("Text")
   TabControl(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
   Tabs(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
   TextField("Placeholder")
+  TimeBar(spacing: 8) {
+  Text("00:01:12")
+  TimeSlider(value: 0.3)
+}.frame(width: 280)
+  TimeSlider(value: 0.3).frame(width: 200)
   Toolbar() { Button("Save"); Button("Share") }
   TrashIcon()
   Window("Title") { Text("Content"); Button("Action") }

@@ -1,16 +1,16 @@
-// macos9 own elements: PopupMenu, ProgressBar, PullDownMenu, PushButton, RadioButton, RadioGroup, ScrollArea, SearchField, SecondaryGroupBox, Separator, Slider, StickyNote
+// macos9 own elements: PasswordField, PopupMenu, ProgressBar, PullDownMenu, PushButton, RadioButton, RadioGroup, RoundButton, Ruler, ScrollArea, SearchField, SecondaryGroupBox
 VStack(alignment: .leading, spacing: 12) {
+  PasswordField("Placeholder")
   PopupMenu("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   ProgressBar("Label")
   PullDownMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
   PushButton("Label")
   RadioButton("Label")
   RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
+  RoundButton(icon: "qtPlay").controlSize(.large)
+  Ruler().frame(width: 280)
   ScrollArea() { Text("Content"); Button("Action") }
   SearchField("Placeholder")
   SecondaryGroupBox("Title") { Text("Content"); Button("Action") }
-  Separator()
-  Slider("Label")
-  StickyNote("Text")
 }
 .padding()

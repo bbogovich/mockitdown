@@ -1,0 +1,85 @@
+// Mac OS 9.2 playing a movie in QuickTime Player 4: its menus after the Apple menu, the Application menu naming
+// it. The movie window is brushed metal: the picture (a harbour at evening, drawn in the pack's movie colours),
+// the time display with the elapsed time and the playhead, the volume and the round buttons below, the play
+// button paused. The Movies folder lies behind it in an inactive Finder window; the disk, CD and Trash stand on
+// the blue desktop and the Control Strip along the bottom left.
+Desktop {
+  MenuBar {
+    AppleMenu()
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("Movie")
+    MenuTitle("Favorites")
+    MenuTitle("Window")
+    MenuTitle("Help")
+    Spacer()
+    Text("3:02 PM")
+    ApplicationMenu("QuickTime Player", icon: "quickTime")
+  }
+  Finder("Movies", systemImage: "folder") {
+    InfoBar("4 items", "6.1 GB available")
+    ScrollArea {
+      Grid(columns: 4, spacing: 14) {
+        FinderIcon("Harbour.mov", icon: "movie")
+        FinderIcon("Ferry.mov", icon: "movie")
+        FinderIcon("Regatta.mov", icon: "movie")
+        FinderIcon("Quay.jpg", icon: "picture")
+      }
+      .padding(8)
+    }
+  }
+  .inactive()
+  .frame(width: 400, height: 220)
+  .position(x: 230, y: 150)
+  MetalWindow("Harbour.mov") {
+    Canvas {
+      Rectangle().fill(.movieSky).frame(width: 480, height: 160).position(x: 240, y: 80)
+      Circle().fill(.movieSun).frame(width: 46, height: 46).position(x: 372, y: 92)
+      Rectangle().fill(.movieSea).frame(width: 480, height: 110).position(x: 240, y: 215)
+      Rectangle().fill(.movieWave).frame(width: 180, height: 3).position(x: 330, y: 190)
+      Rectangle().fill(.movieWave).frame(width: 120, height: 3).position(x: 380, y: 222)
+      Rectangle().fill(.movieWave).frame(width: 90, height: 3).position(x: 250, y: 248)
+      Rectangle().fill(.movieHill).frame(width: 170, height: 46).position(x: 85, y: 168)
+      Rectangle().fill(.movieTower).frame(width: 18, height: 74).position(x: 92, y: 108)
+      Rectangle().fill(.movieBand).frame(width: 18, height: 12).position(x: 92, y: 92)
+      Rectangle().fill(.movieBand).frame(width: 18, height: 12).position(x: 92, y: 120)
+      Rectangle().fill(.movieSun).frame(width: 12, height: 10).position(x: 92, y: 66)
+      Capsule().fill(.movieBoat).frame(width: 76, height: 14).position(x: 262, y: 196)
+      Rectangle().fill(.movieBoat).frame(width: 3, height: 62).position(x: 262, y: 160)
+      Rectangle().fill(.movieSail).frame(width: 26, height: 48).position(x: 278, y: 162)
+    }
+    .frame(width: 480, height: 270)
+    TimeBar {
+      Text("00:01:12")
+      TimeSlider(value: 0.3)
+    }
+    HStack(spacing: 8) {
+      Image(systemName: "speaker")
+      Slider(value: 0.6).frame(width: 60)
+      Spacer()
+      RoundButton(icon: "qtStepBack")
+      RoundButton(icon: "qtRewind")
+      RoundButton(icon: "qtPause").controlSize(.large)
+      RoundButton(icon: "qtForward")
+      RoundButton(icon: "qtStepForward")
+      Spacer()
+      Spacer().frame(width: 80)
+    }
+  }
+  .frame(width: 502, height: 384)
+  .position(x: 400, y: 330)
+  Disk("Macintosh HD").position(x: 750, y: 52)
+  FinderIcon("Mac OS 9.2.2", icon: "cdrom").position(x: 750, y: 118)
+  TrashIcon().position(x: 750, y: 548)
+  ControlStrip {
+    ControlStripModule("appleTalk")
+    ControlStripModule("cdrom")
+    ControlStripModule("fileSharing")
+    ControlStripModule("monitor")
+    ControlStripModule("printer")
+    ControlStripModule("quickTime")
+    ControlStripModule("sound")
+  }
+  .frame(width: 290, height: 26)
+  .position(x: 145, y: 587)
+}

@@ -11,7 +11,7 @@
  "device": "desktop",
  "chrome": "window",
  "group": "Retro",
- "trademarks": "Apple, the Apple logo, Macintosh and Mac OS are trademarks of Apple Inc.",
+ "trademarks": "Apple, the Apple logo, Macintosh, Mac OS, Finder, AppleWorks, SimpleText, QuickTime and Sherlock are trademarks of Apple Inc.",
  "elements": [
   {
    "name": "Alert",
@@ -38,12 +38,12 @@
    "params": [],
    "defaults": {
     "caret": false,
-    "icon": "circle"
+    "icon": "appleLogo"
    },
    "variants": [],
-   "doc": "The Apple menu at the left of the menu bar (a neutral rainbow glyph); open: true shows its items",
+   "doc": "The Apple menu at the left of the menu bar, titled with the six-colour Apple logo (the glyph appleLogo, masked from SVG in the pack stylesheet); open: true shows About This Computer and the Apple Menu Items",
    "own": true,
-   "sample": "AppleMenu() { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "sample": "AppleMenu()",
    "variants_sample": null
   },
   {
@@ -70,12 +70,12 @@
    ],
    "defaults": {
     "caret": false,
-    "icon": "app"
+    "icon": "finder"
    },
    "variants": [],
-   "doc": "The Application menu at the right of the menu bar: icon and name of the frontmost application",
+   "doc": "The Application menu at the right of the menu bar: the frontmost application's icon and name (the Finder's face by default; icon: \"appleWorks\", \"quickTime\" …)",
    "own": true,
-   "sample": "ApplicationMenu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "sample": "ApplicationMenu(\"SimpleText\", icon: \"simpleText\")",
    "variants_sample": null
   },
   {
@@ -212,7 +212,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "The Finder desktop (pattern background). Put a MenuBar first, then place windows and icons with .position(x:y:)",
+   "doc": "The Finder desktop, Mac OS 9's blue: a MenuBar first, then windows and icons placed with .position(x:y:) — the disks down the right edge, the Trash at the bottom right, the ControlStrip at the bottom left",
    "own": true,
    "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
    "variants_sample": null
@@ -315,7 +315,7 @@
     "variant": "document"
    },
    "variants": [],
-   "doc": "A Finder window; put an InfoBar, then FinderIcon/Folder… (icon view) or a FinderList (list view) inside",
+   "doc": "A Finder window: Finder(\"Macintosh HD\", systemImage: \"hardDisk\") draws the window's small icon before its title; put an InfoBar, then FinderIcon/Folder… (icon view) or a FinderList (list view) inside",
    "own": true,
    "sample": "Finder(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -481,6 +481,21 @@
    "variants_sample": null
   },
   {
+   "name": "MetalWindow",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "metal"
+   },
+   "variants": [],
+   "doc": "A brushed-metal window as QuickTime Player 4 and Sherlock 2 draw it: a grey gradient frame with rounded corners, the title centred without pinstripes; .inactive() greys the title",
+   "own": true,
+   "sample": "MetalWindow(\"Harbour.mov\") {\n  Text(\"A movie\").frame(width: 200, height: 60)\n}",
+   "variants_sample": null
+  },
+  {
    "name": "ModalDialog",
    "role": "card",
    "params": [
@@ -603,6 +618,35 @@
    "doc": "RadioGroup(\"Size\", items: […], selection:)",
    "own": true,
    "sample": "RadioGroup(\"Label\", options: [\"Small\", \"Medium\", \"Large\"], selection: \"Medium\")",
+   "variants_sample": null
+  },
+  {
+   "name": "RoundButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "iconOnly": true,
+    "variant": "round"
+   },
+   "variants": [],
+   "doc": "A round metal button of QuickTime Player (play, pause, rewind …): RoundButton(icon: \"qtPlay\"); .controlSize(.large) for the play button",
+   "own": true,
+   "sample": "RoundButton(icon: \"qtPlay\").controlSize(.large)",
+   "variants_sample": null
+  },
+  {
+   "name": "Ruler",
+   "role": "divider",
+   "params": [],
+   "defaults": {
+    "kind": "ruler"
+   },
+   "variants": [],
+   "doc": "AppleWorks's ruler above a word-processing document: inch marks with the margin and indent markers",
+   "own": true,
+   "sample": "Ruler().frame(width: 280)",
    "variants_sample": null
   },
   {
@@ -734,6 +778,30 @@
    "variants_sample": null
   },
   {
+   "name": "TimeBar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "QuickTime Player's time display: the elapsed time and the TimeSlider in the recessed LCD strip",
+   "own": true,
+   "sample": "TimeBar(spacing: 8) {\n  Text(\"00:01:12\")\n  TimeSlider(value: 0.3)\n}.frame(width: 280)",
+   "variants_sample": null
+  },
+  {
+   "name": "TimeSlider",
+   "role": "slider",
+   "params": [],
+   "defaults": {
+    "kind": "time"
+   },
+   "variants": [],
+   "doc": "The movie's time slider: a thin groove with the playhead's triangle; value: 0…1",
+   "own": true,
+   "sample": "TimeSlider(value: 0.3).frame(width: 200)",
+   "variants_sample": null
+  },
+  {
    "name": "Toolbar",
    "role": "toolbar",
    "params": [],
@@ -777,12 +845,13 @@
     "alert",
     "utility",
     "floating",
-    "plain"
+    "plain",
+    "metal"
    ],
    "doc": "A Platinum window: striped title bar, close box, zoom and collapse boxes. .inactive() greys the title bar",
    "own": true,
    "sample": "Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"document\"); Text(\"document\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"dialog\"); Text(\"dialog\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"movableModal\"); Text(\"movableModal\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"alert\"); Text(\"alert\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"utility\"); Text(\"utility\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"floating\"); Text(\"floating\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"document\"); Text(\"document\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"dialog\"); Text(\"dialog\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"movableModal\"); Text(\"movableModal\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"alert\"); Text(\"alert\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"utility\"); Text(\"utility\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"floating\"); Text(\"floating\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"metal\"); Text(\"metal\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "Accordion",

@@ -149,7 +149,7 @@
 /* ---------- desktop, menu bar, menus ---------- */
 .mkd-pack-macos9 .mkd-canvas[data-el="Desktop"] {
   min-height: 0;
-  background: repeating-conic-gradient(var(--mkd-desktop) 0 25%, var(--mkd-desktop-2) 0 50%) 0 0 / calc(1px * 4) calc(1px * 4);
+  background: var(--mkd-desktop);
   color: var(--mkd-fg);
 }
 .mkd-pack-macos9 .mkd-canvas[data-el="Desktop"] > .mkd-toolbar[data-el="MenuBar"] { position: relative; z-index: 40; }
@@ -178,19 +178,12 @@
 .mkd-pack-macos9 .mkd-toolbar[data-el="MenuBar"] .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-menu-sel); color: var(--mkd-on-menu-sel); }
 .mkd-pack-macos9 .mkd-toolbar[data-el="MenuBar"] .mkd-button__caret { display: none; }
 .mkd-pack-macos9 .mkd-toolbar[data-el="MenuBar"] .mkd-menu__popup { margin-top: 1px; }
-/* the Apple menu: a neutral six-colour glyph (not the Apple logo) */
+/* the Apple menu: titled with the six-colour Apple logo (ADR-16.D1), the glyph appleLogo masked below */
+.mkd-pack-macos9 .mkd-menu:is([data-el="AppleMenu"], [data-el="ApplicationMenu"]) > .mkd-menu__trigger { height: 19px; min-width: 0; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: var(--mkd-fw-system); }
 .mkd-pack-macos9 .mkd-menu[data-el="AppleMenu"] .mkd-menu__trigger { padding: 0 10px; }
-.mkd-pack-macos9 .mkd-menu[data-el="AppleMenu"] .mkd-button__icon .mkd-icon { display: none; }
-.mkd-pack-macos9 .mkd-menu[data-el="AppleMenu"] .mkd-button__icon::before {
-  content: "";
-  display: block;
-  width: 13px;
-  height: 14px;
-  border-radius: 45% 45% 50% 50% / 42% 42% 58% 58%;
-  background: linear-gradient(#5ebd3e 0 18%, #ffb900 18% 34%, #f78200 34% 50%, #e23838 50% 66%, #973999 66% 82%, #009cdf 82%);
-}
+.mkd-pack-macos9 .mkd-menu[data-el="AppleMenu"] .mkd-button__icon .mkd-icon { width: 14px; height: 16px; }
 .mkd-pack-macos9 .mkd-menu[data-el="ApplicationMenu"] { border-left: 1px solid var(--mkd-plat-lo); box-shadow: inset 1px 0 0 var(--mkd-plat-hi); }
-.mkd-pack-macos9 .mkd-menu[data-el="ApplicationMenu"] .mkd-button__icon .mkd-icon { width: 16px; height: 16px; color: var(--mkd-fg); fill: var(--mkd-folder); stroke-width: 1.6; }
+.mkd-pack-macos9 .mkd-menu[data-el="ApplicationMenu"] .mkd-button__icon .mkd-icon { width: 16px; height: 16px; color: var(--mkd-fg); }
 /* menus */
 .mkd-pack-macos9 .mkd-menu__popup,
 .mkd-pack-macos9 .mkd-select__popup {
@@ -486,7 +479,7 @@
 .mkd-pack-macos9 .mkd-label:where([data-el="FinderIcon"], [data-el="Folder"], [data-el="Disk"], [data-el="DocumentIcon"], [data-el="ApplicationIcon"], [data-el="TrashIcon"]) .mkd-label__title { max-width: 76px; padding: 0 2px; background: var(--mkd-surface); color: var(--mkd-fg); overflow-wrap: anywhere; }
 .mkd-pack-macos9 .mkd-label:where([data-selected="true"]) .mkd-label__title { background: var(--mkd-label-sel); color: var(--mkd-on-label-sel); }
 .mkd-pack-macos9 .mkd-label:where([data-el="FinderIcon"], [data-el="Folder"], [data-el="Disk"], [data-el="DocumentIcon"], [data-el="ApplicationIcon"], [data-el="TrashIcon"]) .mkd-label__icon { position: relative; width: 32px; height: 32px; justify-content: center; align-items: center; color: var(--mkd-icon-line); }
-.mkd-pack-macos9 .mkd-label[data-el="FinderIcon"] .mkd-label__icon .mkd-icon { width: 30px; height: 30px; stroke-width: 1.4; fill: var(--mkd-doc-bg); }
+.mkd-pack-macos9 .mkd-label[data-el="FinderIcon"] .mkd-label__icon .mkd-icon { width: 32px; height: 32px; }
 .mkd-pack-macos9 .mkd-label[data-kind] .mkd-label__icon .mkd-icon { display: none; }
 .mkd-pack-macos9 .mkd-label[data-kind] .mkd-label__icon::before,
 .mkd-pack-macos9 .mkd-label[data-kind] .mkd-label__icon::after { content: ""; position: absolute; box-sizing: border-box; }
@@ -535,7 +528,7 @@
 .mkd-pack-macos9 .mkd-table:has(th:nth-child(3) .mkd-table__sort) tr:not([aria-selected="true"]) td:nth-child(3),
 .mkd-pack-macos9 .mkd-table:has(th:nth-child(4) .mkd-table__sort) tr:not([aria-selected="true"]) td:nth-child(4) { background: var(--mkd-sort-col); }
 .mkd-pack-macos9 .mkd-table td .mkd-label { gap: 4px; font: inherit; }
-.mkd-pack-macos9 .mkd-table td .mkd-label__icon .mkd-icon { width: 14px; height: 14px; color: var(--mkd-icon-line); fill: var(--mkd-folder); stroke-width: 1.6; }
+.mkd-pack-macos9 .mkd-table td .mkd-label__icon .mkd-icon { width: 16px; height: 16px; color: var(--mkd-icon-line); }
 .mkd-pack-macos9 .mkd-table__toolbar { min-height: 0; padding: 0; border: 0; }
 .mkd-pack-macos9 .mkd-table__footer { min-height: 18px; border-top: 1px solid var(--mkd-plat-lo); font: 10px var(--mkd-font-small); color: var(--mkd-fg); }
 
@@ -550,7 +543,7 @@
 .mkd-pack-macos9 .mkd-listitem { min-height: 18px; padding: 1px 6px; gap: 6px; border-bottom: 0; font: 12px var(--mkd-font-small); }
 .mkd-pack-macos9 .mkd-listitem:where([data-selected="true"]) { background: var(--mkd-highlight); color: var(--mkd-on-highlight); }
 .mkd-pack-macos9 .mkd-listitem__subtitle, .mkd-pack-macos9 .mkd-listitem__trailing { font-size: 10px; color: var(--mkd-fg-2); }
-.mkd-pack-macos9 .mkd-listitem__leading .mkd-icon { width: 16px; height: 16px; fill: var(--mkd-folder); color: var(--mkd-icon-line); stroke-width: 1.6; }
+.mkd-pack-macos9 .mkd-listitem__leading .mkd-icon { width: 16px; height: 16px; color: var(--mkd-icon-line); }
 .mkd-pack-macos9 .mkd-list__header, .mkd-pack-macos9 .mkd-section__header { padding: 4px 6px 2px; color: var(--mkd-fg); font-weight: var(--mkd-fw-system); font-size: 12px; }
 .mkd-pack-macos9 .mkd-leading-icon { color: var(--mkd-icon-line); }
 
@@ -563,7 +556,7 @@
 .mkd-pack-macos9 .mkd-treeitem[data-expanded="false"] > .mkd-treeitem__row > .mkd-treeitem__chevron { background: conic-gradient(from 232deg at 100% 50%, var(--mkd-outline) 0 76deg, transparent 0) 2px 1px / 6px 9px no-repeat; }
 .mkd-pack-macos9 .mkd-treeitem[data-expanded="true"] > .mkd-treeitem__row > .mkd-treeitem__chevron { background: conic-gradient(from -38deg at 50% 100%, var(--mkd-outline) 0 76deg, transparent 0) 1px 3px / 9px 6px no-repeat; }
 .mkd-pack-macos9 .mkd-treeitem__icon { color: var(--mkd-icon-line); }
-.mkd-pack-macos9 .mkd-treeitem__icon .mkd-icon { width: 14px; height: 14px; fill: var(--mkd-folder); stroke-width: 1.6; }
+.mkd-pack-macos9 .mkd-treeitem__icon .mkd-icon { width: 16px; height: 16px; }
 .mkd-pack-macos9 .mkd-treeitem__detail { color: var(--mkd-fg); font-size: 10px; }
 
 /* ---------- scroll bars ---------- */
@@ -739,3 +732,155 @@
 
 /* This pack draws its own tooltip arrow (::after), so the base arrow is hidden. */
 .mkd-pack-macos9 .mkd-tooltip__arrow { display: none; }
+
+/* ---------- the pack's own icons (R-PACK-031.C8, R-PACK-008.C29) ---------- */
+/* drawn smooth, as Mac OS 9 drew its icons in millions of colours; those without a colour of their own take the text colour */
+.mkd-pack-macos9 .mkd-frame svg[data-icon^="macos9:"] { shape-rendering: geometricPrecision; }
+.mkd-pack-macos9 .mkd-menuitem__icon .mkd-icon[data-icon^="macos9:"] { width: 16px; height: 16px; }
+.mkd-pack-macos9 .mkd-toolbar[data-el="ControlStrip"] > .mkd-button .mkd-icon[data-icon^="macos9:"] { width: 16px; height: 16px; }
+
+/* ---------- the Apple logo (ADR-16.D1, R-PACK-008.C28): six stripes masked by the bitten apple and its leaf ---------- */
+/* Drawn here as SVG (ADR-16.D4); the glyph appleLogo carries the silhouette for a page without this stylesheet. */
+.mkd-pack-macos9 .mkd-frame {
+  --mkd-apple-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M17.3 0.3c0.1 1.9-0.6 3.6-1.7 4.8-1.1 1.2-2.6 1.9-4.1 1.8-0.2-1.8 0.6-3.5 1.7-4.7 1.1-1.1 2.7-1.9 4.1-1.9zM12 8.4c1.3 0 2.9-1.4 5.1-1.4 1.9 0 3.8 0.9 5 2.6-2.3 1.4-3.4 3.4-3.4 5.7 0 2.8 1.6 4.9 4.3 5.9-0.8 2.2-1.9 4.1-3.2 5.6-1 1.1-2 1.7-3.2 1.7-1.6 0-2.4-0.9-4.5-0.9-2 0-2.9 0.9-4.4 0.9-1.3 0-2.4-0.7-3.5-2C2.1 24 0.4 20.1 0.4 16.3c0-4.9 3.1-8.5 6.7-8.5 2.1 0 3.6 1.5 4.9 1.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  --mkd-logo-stripes: linear-gradient(var(--mkd-logo-1) 0 30%, var(--mkd-logo-2) 30% 44%, var(--mkd-logo-3) 44% 58%, var(--mkd-logo-4) 58% 72%, var(--mkd-logo-5) 72% 86%, var(--mkd-logo-6) 86%);
+}
+.mkd-pack-macos9 .mkd-frame svg[data-icon="macos9:appleLogo"] {
+  flex: none;
+  fill: none;
+  background: var(--mkd-logo-stripes);
+  -webkit-mask: var(--mkd-apple-logo);
+  mask: var(--mkd-apple-logo);
+}
+
+/* ---------- the proxy icon: a window's small icon before its title (Mac OS 8.5 and later) ---------- */
+.mkd-pack-macos9 .mkd-card:where([data-variant="document"]) > .mkd-card__header:has(> .mkd-card__icon) { justify-content: center; }
+.mkd-pack-macos9 .mkd-card:where([data-variant="document"]) > .mkd-card__header > .mkd-card__icon { display: flex; flex: none; align-items: center; height: 22px; padding-left: 7px; background: var(--mkd-plat); }
+.mkd-pack-macos9 .mkd-card:where([data-variant="document"]) > .mkd-card__header > .mkd-card__icon .mkd-icon { width: 16px; height: 16px; }
+.mkd-pack-macos9 .mkd-card:where([data-variant="document"]) > .mkd-card__header > .mkd-card__icon + .mkd-card__titles { flex: 0 1 auto; padding: 0; }
+.mkd-pack-macos9 .mkd-card:where([data-variant="document"]) > .mkd-card__header > .mkd-card__icon + .mkd-card__titles .mkd-card__title { padding-left: 5px; }
+
+/* ---------- brushed metal (QuickTime Player 4, Sherlock 2) ---------- */
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] {
+  padding: 0 10px 8px;
+  border: 1px solid var(--mkd-metal-dk);
+  border-radius: 8px;
+  background: linear-gradient(var(--mkd-metal-hi), var(--mkd-metal) 55%, var(--mkd-metal-lo));
+  box-shadow: inset 1px 1px 0 var(--mkd-metal-hi), inset -1px -1px 0 var(--mkd-metal-lo);
+  overflow: hidden;
+}
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] > .mkd-card__header { position: relative; flex: none; height: 22px; margin: 0 -10px; padding: 0; border: 0; background: none; }
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] > .mkd-card__header > .mkd-card__titles { flex: 1 1 auto; align-items: center; min-width: 0; padding: 0 40px; }
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] > .mkd-card__header .mkd-card__title { padding: 0; background: none; font: var(--mkd-fw-system) 12px/22px var(--mkd-font); color: var(--mkd-fg); }
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] > .mkd-card__header .mkd-card__subtitle { display: none; }
+/* the close box at the left, the zoom and collapse boxes at the right, small and flat */
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] > .mkd-card__header::before,
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] > .mkd-card__header::after { content: ""; position: absolute; top: 6px; width: 9px; height: 9px; box-sizing: border-box; border: 1px solid var(--mkd-metal-dk); background: var(--mkd-metal-hi); }
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] > .mkd-card__header::before { left: 9px; }
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] > .mkd-card__header::after { right: 9px; width: 20px; background: linear-gradient(90deg, var(--mkd-metal-hi) 0 9px, transparent 9px 11px, var(--mkd-metal-hi) 11px), linear-gradient(90deg, transparent 8px, var(--mkd-metal-dk) 8px 11px, transparent 11px); border-width: 1px; }
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] > .mkd-card__body { flex: 1 1 auto; min-height: 0; gap: 8px; padding: 0; border: 0; background: none; }
+.mkd-pack-macos9 .mkd-card[data-variant="metal"][data-state="inactive"] > .mkd-card__header .mkd-card__title { color: var(--mkd-title-inactive); }
+.mkd-pack-macos9 .mkd-card[data-variant="metal"][data-state="inactive"] > .mkd-card__header::before,
+.mkd-pack-macos9 .mkd-card[data-variant="metal"][data-state="inactive"] > .mkd-card__header::after { visibility: hidden; }
+/* the movie: framed in the metal, black round it */
+.mkd-pack-macos9 .mkd-card[data-variant="metal"] .mkd-canvas { flex: none; border: 1px solid var(--mkd-metal-dk); background: var(--mkd-outline); overflow: hidden; }
+/* the time display: the elapsed time and the time slider in a recessed LCD strip */
+.mkd-pack-macos9 .mkd-hstack[data-el="TimeBar"] {
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+  padding: 0 8px;
+  border: 1px solid var(--mkd-metal-dk);
+  border-radius: 3px;
+  background: var(--mkd-lcd);
+  box-shadow: inset 1px 1px 0 var(--mkd-metal-lo);
+  color: var(--mkd-lcd-fg);
+  font: 10px var(--mkd-font-mono);
+}
+.mkd-pack-macos9 .mkd-hstack[data-el="TimeBar"] > .mkd-text { flex: none; max-width: none; color: var(--mkd-lcd-fg); font: inherit; }
+.mkd-pack-macos9 .mkd-hstack[data-el="TimeBar"] > .mkd-slider { flex: 1 1 auto; }
+.mkd-pack-macos9 .mkd-slider[data-el="TimeSlider"] { min-width: 60px; gap: 0; }
+.mkd-pack-macos9 .mkd-slider[data-el="TimeSlider"] .mkd-slider__control { height: 12px; }
+.mkd-pack-macos9 .mkd-slider[data-el="TimeSlider"] .mkd-slider__track { height: 4px; margin-top: 0; border: 1px solid var(--mkd-lcd-fg); border-radius: 0; background: var(--mkd-lcd); box-shadow: none; }
+.mkd-pack-macos9 .mkd-slider[data-el="TimeSlider"] .mkd-slider__thumb { width: 9px; height: 10px; margin: -5px 0 0 -5px; }
+.mkd-pack-macos9 .mkd-slider[data-el="TimeSlider"] .mkd-slider__thumb::before { inset: 0; background: var(--mkd-lcd-fg); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.mkd-pack-macos9 .mkd-slider[data-el="TimeSlider"] .mkd-slider__thumb::after { display: none; }
+/* the round metal buttons: the play button larger, the icons in dark grey */
+.mkd-pack-macos9 .mkd-button[data-variant="round"] {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--mkd-metal-dk);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, var(--mkd-metal-hi), var(--mkd-metal) 60%, var(--mkd-metal-lo));
+  box-shadow: inset 0 -1px 0 var(--mkd-metal-hi), 0 1px 0 var(--mkd-metal-hi);
+  color: var(--mkd-fg-2);
+}
+.mkd-pack-macos9 .mkd-button[data-variant="round"][data-size="large"] { width: 34px; height: 34px; }
+.mkd-pack-macos9 .mkd-button[data-variant="round"] .mkd-icon { width: 12px; height: 12px; }
+.mkd-pack-macos9 .mkd-button[data-variant="round"][data-size="large"] .mkd-icon { width: 15px; height: 15px; }
+
+/* ---------- AppleWorks: the ruler above a word-processing document ---------- */
+.mkd-pack-macos9 .mkd-frame .mkd-divider[data-kind="ruler"] {
+  flex: none;
+  align-self: stretch;
+  width: auto;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--mkd-plat-lo);
+  background-color: var(--mkd-plat);
+  background-image:
+    conic-gradient(from 150deg at 50% 0, var(--mkd-fg) 0 60deg, transparent 0),
+    conic-gradient(from 150deg at 50% 0, var(--mkd-fg) 0 60deg, transparent 0),
+    conic-gradient(from -30deg at 50% 100%, var(--mkd-fg) 0 60deg, transparent 0),
+    repeating-linear-gradient(90deg, var(--mkd-fg) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, var(--mkd-fg) 0 1px, transparent 1px 72px),
+    linear-gradient(var(--mkd-ruler-bg), var(--mkd-ruler-bg));
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, no-repeat;
+  background-size: 9px 6px, 9px 6px, 9px 6px, calc(100% - 24px) 3px, calc(100% - 24px) 7px, calc(100% - 24px) 12px;
+  background-position: 22px 13px, 18px 2px, calc(100% - 22px) 13px, 12px 17px, 12px 13px, 12px 8px;
+}
+
+/* ---------- period rules (R-PACK-031.C5, R-PACK-008.C29): the controls Mac OS 9 had ---------- */
+/* a segmented control is a row of Platinum radio buttons: no track, a round mark before each option */
+.mkd-pack-macos9 .mkd-segmented .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-macos9 .mkd-segmented .mkd-segmented__item { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; font-weight: var(--mkd-fw-system); }
+.mkd-pack-macos9 .mkd-segmented .mkd-segmented__item::before { content: ""; flex: none; width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-outline); border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--mkd-plat-hi), var(--mkd-plat) 55%, var(--mkd-plat-lo)); }
+.mkd-pack-macos9 .mkd-segmented .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-macos9 .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before { background: radial-gradient(circle, var(--mkd-fg) 0 2.5px, transparent 3px), radial-gradient(circle at 35% 35%, var(--mkd-plat-hi), var(--mkd-plat) 55%, var(--mkd-plat-lo)); }
+/* a switch is a Platinum check box before its label, checked when on (never base's switch colour) */
+.mkd-pack-macos9 .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
+.mkd-pack-macos9 .mkd-toggle__track,
+.mkd-pack-macos9 .mkd-toggle[data-on="true"] .mkd-toggle__track { width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-outline); border-radius: 0; background: var(--mkd-plat); box-shadow: inset 1px 1px 0 var(--mkd-plat-hi), inset -1px -1px 0 var(--mkd-plat-lo); }
+.mkd-pack-macos9 .mkd-toggle__track { position: relative; overflow: visible; }
+.mkd-pack-macos9 .mkd-toggle[data-on="true"] .mkd-toggle__track::after {
+  content: "";
+  position: absolute;
+  inset: -3px -3px 1px 1px;
+  background: var(--mkd-fg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 4.5 6.8 7 9.6 12.4 3 14.3 4.6 7 13z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 4.5 6.8 7 9.6 12.4 3 14.3 4.6 7 13z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mkd-pack-macos9 .mkd-toggle__thumb { display: none; }
+/* a search field is a plain edit-text field */
+.mkd-pack-macos9 .mkd-field[data-kind="search"] .mkd-field__icon { display: none; }
+/* a toast is an alert box in the middle of the screen */
+.mkd-pack-macos9 .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-macos9 .mkd-toast { padding: 12px 16px; border: 1px solid var(--mkd-outline); border-radius: 0; background: var(--mkd-plat); color: var(--mkd-fg); box-shadow: none; outline: 3px solid var(--mkd-plat); outline-offset: -5px; }
+.mkd-pack-macos9 .mkd-toast__action { padding: 0 12px; border: 1px solid var(--mkd-outline); border-radius: 4px; background: var(--mkd-plat); color: var(--mkd-fg); font-weight: var(--mkd-fw-system); text-transform: none; }
+.mkd-pack-macos9 .mkd-toast__description { opacity: 1; }
+/* an icon-only button whose icon is written as its word is as wide as the word */
+.mkd-pack-macos9 .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 8px; }
+.mkd-pack-macos9 .mkd-button .mkd-button__icon:has(> .mkd-icon--text), .mkd-pack-macos9 .mkd-frame .mkd-icon.mkd-icon--text { width: auto; height: auto; }
+/* avatars, tags and message bubbles in the system's own boxes: framed, square-cornered */
+.mkd-pack-macos9 .mkd-avatar { border-radius: 0; box-shadow: inset 0 0 0 1px var(--mkd-outline); }
+.mkd-pack-macos9 .mkd-kanbancard__tag { border-radius: 0; }
+.mkd-pack-macos9 .mkd-message__bubble { border: 1px solid var(--mkd-outline); border-radius: 0; background: var(--mkd-surface); color: var(--mkd-fg); }
+.mkd-pack-macos9 .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-highlight); color: var(--mkd-on-highlight); }
+/* calendar days, events and Gantt bars square-cornered, as the period's date books drew them */
+.mkd-pack-macos9 .mkd-calendar__day, .mkd-pack-macos9 .mkd-calendar__day[aria-selected="true"] { border-radius: 0; }
+.mkd-pack-macos9 .mkd-schedule__event, .mkd-pack-macos9 .mkd-gantt__bar { border-radius: 0; }

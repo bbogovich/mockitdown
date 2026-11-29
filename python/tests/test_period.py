@@ -24,7 +24,7 @@ OS_PACKS = ("nls", "xerox-star", "lisa", "mac-classic", "gem", "win1", "geos", "
             "wince", "blackberry")
 MODERN = ("swiftui", "android", "fluent", "gtk", "kde-plasma")
 #: Packs whose period is declared by their own issue (#108-#123) or that are not shipped yet (#67-#74).
-PENDING = {"macos9", "cde", "aqua", "winxp", "vista"}
+PENDING = {"cde", "aqua", "winxp", "vista"}
 IMAGERY = {"dither-1bit", "dither-palette", "placeholder", "photo"}
 HEX = re.compile(r"^#[0-9a-f]{6}$")
 
@@ -107,6 +107,7 @@ class PeriodDeclarationTests(unittest.TestCase):
         self.assertIn("win31", shipped - PENDING)
         self.assertIn("irix", shipped - PENDING)
         self.assertIn("win95", shipped - PENDING)
+        self.assertIn("macos9", shipped - PENDING)
 
     def test_every_declared_period_is_well_formed(self):
         errors = []

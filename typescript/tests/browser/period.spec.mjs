@@ -263,3 +263,7 @@ test("TC-1: the shipped packs with a period include irix (R-PACK-033.C10)", () =
 test("TC-1: the shipped packs with a period include win95 (R-PACK-008.C27)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("win95");
 });
+
+test("TC-1: the shipped packs with a period include macos9 (R-PACK-008.C29)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("macos9");
+});

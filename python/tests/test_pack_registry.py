@@ -347,6 +347,8 @@ NOTICES = {
     "newton": "Apple, Newton, the Newton logo and MessagePad are trademarks of Apple Inc.",
     "palm": "Palm OS, Graffiti and HotSync are trademarks of ACCESS Co., Ltd.; Palm, Palm V and the Palm logo are "
             "trademarks of TCL Corporation.",
+    "macos9": "Apple, the Apple logo, Macintosh, Mac OS, Finder, AppleWorks, SimpleText, QuickTime and Sherlock are "
+              "trademarks of Apple Inc.",
     "riscos": "Acorn, the Acorn logo and Archimedes are trademarks of Acorn Computers Ltd; RISC OS is a trademark of "
               "RISC OS Developments Ltd.",
     "win31": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",

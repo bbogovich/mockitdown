@@ -1,0 +1,69 @@
+// Mac OS 9.2 (2001) on an 800 x 600 screen in millions of colours: the Finder. The Apple menu, titled with the
+// six-colour Apple logo, is pulled down: About This Computer, then the Apple Menu Items, each with its small icon.
+// The start-up disk is open in an icon-view window, its small icon before its title; the hard disk and the
+// installation CD stand at the top of the right edge of the blue desktop, the Trash at the bottom, and the
+// Control Strip lies along the bottom left. The Application menu at the right end names the Finder.
+Desktop {
+  MenuBar {
+    AppleMenu(open: true) {
+      MenuItem("About This Computer")
+      Divider()
+      MenuItem("Apple System Profiler", systemImage: "systemProfiler")
+      MenuItem("Calculator", systemImage: "calculator")
+      MenuItem("Chooser", systemImage: "chooser")
+      MenuItem("Control Panels", systemImage: "controlPanels") { MenuItem("Appearance") }
+      MenuItem("Favorites", systemImage: "favorites") { MenuItem("Add to Favorites") }
+      MenuItem("Key Caps", systemImage: "keyCaps")
+      MenuItem("Network Browser", systemImage: "networkBrowser")
+      MenuItem("Recent Applications", systemImage: "recent") { MenuItem("SimpleText") }
+      MenuItem("Recent Documents", systemImage: "recent") { MenuItem("Read Me") }
+      MenuItem("Recent Servers", systemImage: "recent") { MenuItem("Studio") }
+      MenuItem("Remote Access Status", systemImage: "remoteAccess")
+      MenuItem("Scrapbook", systemImage: "scrapbook")
+      MenuItem("Sherlock 2", systemImage: "sherlock")
+      MenuItem("Speakable Items", systemImage: "speakable")
+      MenuItem("Stickies", systemImage: "stickies")
+    }
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("View")
+    MenuTitle("Window")
+    MenuTitle("Special")
+    MenuTitle("Help")
+    Spacer()
+    Text("2:04 PM")
+    ApplicationMenu("Finder")
+  }
+  Finder("Macintosh HD", systemImage: "hardDisk") {
+    InfoBar("8 items", "6.1 GB available")
+    ScrollArea {
+      Grid(columns: 4, spacing: 14) {
+        Folder("Applications (Mac OS 9)")
+        Folder("Documents")
+        Folder("System Folder")
+        Folder("Utilities")
+        Folder("Internet")
+        Folder("Apple Extras")
+        Folder("Assistants")
+        Folder("Mac OS Read Me Files")
+      }
+      .padding(8)
+    }
+  }
+  .frame(width: 430, height: 290)
+  .position(x: 445, y: 250)
+  Disk("Macintosh HD").position(x: 750, y: 52)
+  FinderIcon("Mac OS 9.2.2", icon: "cdrom").position(x: 750, y: 118)
+  TrashIcon().position(x: 750, y: 548)
+  ControlStrip {
+    ControlStripModule("appleTalk")
+    ControlStripModule("cdrom")
+    ControlStripModule("fileSharing")
+    ControlStripModule("monitor")
+    ControlStripModule("printer")
+    ControlStripModule("quickTime")
+    ControlStripModule("sound")
+  }
+  .frame(width: 290, height: 26)
+  .position(x: 145, y: 587)
+}

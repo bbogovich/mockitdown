@@ -3,7 +3,7 @@
   "name": "Mac OS 9 (Platinum)",
   "framework": "Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001)",
   "version": "Mac OS 9.2",
-  "trademarks": "Apple, the Apple logo, Macintosh and Mac OS are trademarks of Apple Inc.",
+  "trademarks": "Apple, the Apple logo, Macintosh, Mac OS, Finder, AppleWorks, SimpleText, QuickTime and Sherlock are trademarks of Apple Inc.",
   "modules": [
     "MacOS9",
     "Platinum",
@@ -160,8 +160,8 @@
       "progress": "#6666cc",
       "progress-hi": "#9999ff",
       "progress-lo": "#333399",
-      "desktop": "#666699",
-      "desktop-2": "#5c5c8f",
+      "desktop": "#31427b",
+      "desktop-2": "#31427b",
       "balloon": "#ffffcc",
       "on-balloon": "#000000",
       "folder": "#9c9cff",
@@ -170,7 +170,30 @@
       "icon-line": "#000000",
       "label-sel": "#000000",
       "on-label-sel": "#ffffff",
-      "sort-col": "#eeeeee"
+      "sort-col": "#eeeeee",
+      "desktop-fg": "#ffffff",
+      "logo-1": "#61bb46",
+      "logo-2": "#fdb827",
+      "logo-3": "#f5821f",
+      "logo-4": "#e03a3e",
+      "logo-5": "#963d97",
+      "logo-6": "#009ddc",
+      "metal-hi": "#f0f0f0",
+      "metal": "#d6d6d6",
+      "metal-lo": "#a8a8a8",
+      "metal-dk": "#7b7b7b",
+      "lcd": "#eef3dc",
+      "lcd-fg": "#3c4034",
+      "ruler-bg": "#ffffff",
+      "movie-sky": "#86acd9",
+      "movie-sun": "#ffd25a",
+      "movie-sea": "#1f4f8a",
+      "movie-wave": "#5f8fc9",
+      "movie-hill": "#3d7a3a",
+      "movie-tower": "#f4f1e8",
+      "movie-band": "#c62f2f",
+      "movie-boat": "#5a3a24",
+      "movie-sail": "#fafafa"
     },
     "dark": {
       "bg": "#3c3c42",
@@ -231,8 +254,8 @@
       "progress": "#7a7ad0",
       "progress-hi": "#a8a8f0",
       "progress-lo": "#3a3a80",
-      "desktop": "#2a2a40",
-      "desktop-2": "#25253a",
+      "desktop": "#1c274a",
+      "desktop-2": "#1c274a",
       "balloon": "#56532e",
       "on-balloon": "#f4f0d0",
       "folder": "#7a7ad8",
@@ -241,7 +264,51 @@
       "icon-line": "#050507",
       "label-sel": "#ececf0",
       "on-label-sel": "#101014",
-      "sort-col": "#2d2d33"
+      "sort-col": "#2d2d33",
+      "desktop-fg": "#ececf0",
+      "logo-1": "#61bb46",
+      "logo-2": "#fdb827",
+      "logo-3": "#f5821f",
+      "logo-4": "#e03a3e",
+      "logo-5": "#963d97",
+      "logo-6": "#009ddc",
+      "metal-hi": "#76767c",
+      "metal": "#55555b",
+      "metal-lo": "#3a3a40",
+      "metal-dk": "#1c1c20",
+      "lcd": "#2a3020",
+      "lcd-fg": "#d8e0c0",
+      "ruler-bg": "#26262b",
+      "movie-sky": "#86acd9",
+      "movie-sun": "#ffd25a",
+      "movie-sea": "#1f4f8a",
+      "movie-wave": "#5f8fc9",
+      "movie-hill": "#3d7a3a",
+      "movie-tower": "#f4f1e8",
+      "movie-band": "#c62f2f",
+      "movie-boat": "#5a3a24",
+      "movie-sail": "#fafafa",
+      "color-red": "#ff5a50",
+      "color-orange": "#ff8a3d",
+      "color-yellow": "#f2e23a",
+      "color-green": "#4fcf44",
+      "color-mint": "#5ad6ad",
+      "color-teal": "#2fa8a8",
+      "color-cyan": "#3cc4f0",
+      "color-blue": "#6b7bff",
+      "color-indigo": "#7a5cff",
+      "color-purple": "#a46ae0",
+      "color-pink": "#ff5aa8",
+      "color-brown": "#b89260",
+      "color-gray": "#8a8a94",
+      "chart-2": "#4fcf44",
+      "chart-3": "#ff8a3d",
+      "chart-4": "#ff5a50",
+      "chart-5": "#3cc4f0",
+      "chart-6": "#ff5aa8",
+      "term-bg": "#000000",
+      "term-fg": "#ececf0",
+      "term-prompt": "#ececf0"
     }
   },
   "fonts": {
@@ -258,35 +325,35 @@
     "views": "footnote"
   },
   "icons": {
-    "Finder": "app",
-    "SimpleText": "doc",
+    "Finder": "finder",
+    "SimpleText": "simpleText",
+    "AppleWorks": "appleWorks",
+    "QuickTime Player": "quickTime",
+    "QuickTime": "quickTime",
+    "Sherlock": "sherlock",
+    "Sherlock 2": "sherlock",
     "Folder": "folder",
-    "Document": "doc",
+    "Document": "document",
     "Trash": "trash",
-    "Sherlock": "magnifyingglass",
-    "Find": "magnifyingglass",
     "Print": "printer",
-    "Sound": "speaker",
-    "Volume": "speaker",
-    "Monitor": "app",
-    "Monitors": "app",
-    "AppleTalk": "link",
-    "Network": "globe",
-    "Internet": "globe",
-    "Memory": "cube",
+    "Sound": "sound",
+    "Volume": "sound",
+    "Monitor": "monitor",
+    "Monitors": "monitor",
+    "AppleTalk": "appleTalk",
+    "Network": "networkBrowser",
+    "Internet": "internet",
     "Date": "clock",
     "Time": "clock",
-    "Help": "questionmark.circle",
-    "Battery": "battery",
-    "CD": "circle",
-    "Keychain": "key",
-    "Users": "person.2",
-    "Mouse": "app",
-    "Keyboard": "app",
-    "Appearance": "sparkles",
-    "Extensions": "cube",
-    "Control Panels": "slider.horizontal.3",
-    "ControlPanels": "slider.horizontal.3"
+    "Help": "help",
+    "CD": "cdrom",
+    "Keyboard": "keyCaps",
+    "Control Panels": "controlPanels",
+    "ControlPanels": "controlPanels",
+    "File Sharing": "fileSharing",
+    "Stickies": "stickies",
+    "Calculator": "calculator",
+    "Chooser": "chooser"
   },
   "modifiers": {
     "windowKind": {
@@ -312,7 +379,7 @@
   "elements": {
     "Desktop": {
       "role": "canvas",
-      "doc": "The Finder desktop (pattern background). Put a MenuBar first, then place windows and icons with .position(x:y:)"
+      "doc": "The Finder desktop, Mac OS 9's blue: a MenuBar first, then windows and icons placed with .position(x:y:) — the disks down the right edge, the Trash at the bottom right, the ControlStrip at the bottom left"
     },
     "MenuBar": {
       "role": "toolbar",
@@ -321,10 +388,11 @@
     "AppleMenu": {
       "role": "menu",
       "defaults": {
-        "icon": "circle",
+        "icon": "appleLogo",
         "caret": false
       },
-      "doc": "The Apple menu at the left of the menu bar (a neutral rainbow glyph); open: true shows its items"
+      "doc": "The Apple menu at the left of the menu bar, titled with the six-colour Apple logo (the glyph appleLogo, masked from SVG in the pack stylesheet); open: true shows About This Computer and the Apple Menu Items",
+      "sample": "AppleMenu()"
     },
     "ApplicationMenu": {
       "role": "menu",
@@ -332,10 +400,11 @@
         "label"
       ],
       "defaults": {
-        "icon": "app",
+        "icon": "finder",
         "caret": false
       },
-      "doc": "The Application menu at the right of the menu bar: icon and name of the frontmost application"
+      "doc": "The Application menu at the right of the menu bar: the frontmost application's icon and name (the Finder's face by default; icon: \"appleWorks\", \"quickTime\" …)",
+      "sample": "ApplicationMenu(\"SimpleText\", icon: \"simpleText\")"
     },
     "MenuTitle": {
       "role": "menu",
@@ -379,7 +448,8 @@
         "alert",
         "utility",
         "floating",
-        "plain"
+        "plain",
+        "metal"
       ],
       "doc": "A Platinum window: striped title bar, close box, zoom and collapse boxes. .inactive() greys the title bar"
     },
@@ -431,7 +501,7 @@
       "defaults": {
         "variant": "document"
       },
-      "doc": "A Finder window; put an InfoBar, then FinderIcon/Folder… (icon view) or a FinderList (list view) inside"
+      "doc": "A Finder window: Finder(\"Macintosh HD\", systemImage: \"hardDisk\") draws the window's small icon before its title; put an InfoBar, then FinderIcon/Folder… (icon view) or a FinderList (list view) inside"
     },
     "InfoBar": {
       "role": "labeled",
@@ -779,6 +849,170 @@
         "text"
       ],
       "doc": "A Stickies note"
+    },
+    "MetalWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "metal"
+      },
+      "doc": "A brushed-metal window as QuickTime Player 4 and Sherlock 2 draw it: a grey gradient frame with rounded corners, the title centred without pinstripes; .inactive() greys the title",
+      "sample": "MetalWindow(\"Harbour.mov\") {\n  Text(\"A movie\").frame(width: 200, height: 60)\n}"
+    },
+    "RoundButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "round",
+        "iconOnly": true
+      },
+      "doc": "A round metal button of QuickTime Player (play, pause, rewind …): RoundButton(icon: \"qtPlay\"); .controlSize(.large) for the play button",
+      "sample": "RoundButton(icon: \"qtPlay\").controlSize(.large)"
+    },
+    "TimeBar": {
+      "role": "hstack",
+      "doc": "QuickTime Player's time display: the elapsed time and the TimeSlider in the recessed LCD strip",
+      "sample": "TimeBar(spacing: 8) {\n  Text(\"00:01:12\")\n  TimeSlider(value: 0.3)\n}.frame(width: 280)"
+    },
+    "TimeSlider": {
+      "role": "slider",
+      "defaults": {
+        "kind": "time"
+      },
+      "doc": "The movie's time slider: a thin groove with the playhead's triangle; value: 0…1",
+      "sample": "TimeSlider(value: 0.3).frame(width: 200)"
+    },
+    "Ruler": {
+      "role": "divider",
+      "defaults": {
+        "kind": "ruler"
+      },
+      "doc": "AppleWorks's ruler above a word-processing document: inch marks with the margin and indent markers",
+      "sample": "Ruler().frame(width: 280)"
     }
+  },
+  "period": {
+    "palette": "truecolor",
+    "icons": {
+      "doc": "document",
+      "doc.text": "document",
+      "doc.richtext": "document",
+      "note.text": "stickies",
+      "folder": "folder",
+      "folder.fill": "folder",
+      "trash": "trash",
+      "trash.fill": "trash",
+      "archivebox": "hardDisk",
+      "externaldrive": "hardDisk",
+      "internaldrive": "hardDisk",
+      "opticaldisc": "cdrom",
+      "app": "application",
+      "square.grid.2x2": "application",
+      "printer": "printer",
+      "checkmark": "check",
+      "checkmark.circle": "check",
+      "checkmark.circle.fill": "check",
+      "gear": "controlPanels",
+      "gearshape": "controlPanels",
+      "slider.horizontal.3": "controlPanels",
+      "globe": "internet",
+      "envelope": "mail",
+      "tray": "mail",
+      "paperplane": "mail",
+      "paperplane.fill": "mail",
+      "photo": "picture",
+      "film": "movie",
+      "play": "qtPlay",
+      "play.fill": "qtPlay",
+      "pause": "qtPause",
+      "pause.fill": "qtPause",
+      "backward": "qtRewind",
+      "backward.fill": "qtRewind",
+      "forward": "qtForward",
+      "forward.fill": "qtForward",
+      "speaker": "sound",
+      "speaker.wave.2": "sound",
+      "speaker.wave.3": "sound",
+      "display": "monitor",
+      "desktopcomputer": "monitor",
+      "clock": "clock",
+      "number": "calculator",
+      "questionmark.circle": "help",
+      "apple.logo": "appleLogo",
+      "scissors": "cut",
+      "doc.on.doc": "copy",
+      "doc.on.clipboard": "paste",
+      "square.and.arrow.down": "save",
+      "arrow.down.to.line": "save",
+      "keyboard": "keyCaps",
+      "book": "scrapbook",
+      "link": "appleTalk",
+      "chevron.up": "arrowUp",
+      "chevron.down": "arrowDown",
+      "chevron.left": "arrowLeft",
+      "chevron.right": "arrowRight",
+      "arrow.up": "arrowUp",
+      "arrow.down": "arrowDown",
+      "arrow.left": "arrowLeft",
+      "arrow.right": "arrowRight"
+    },
+    "iconFallback": "text",
+    "imagery": "photo"
+  },
+  "glyphs": {
+    "appleLogo": "<path transform=\"translate(1.1 0) scale(.571)\" d=\"M17.3 0.3c0.1 1.9-0.6 3.6-1.7 4.8-1.1 1.2-2.6 1.9-4.1 1.8-0.2-1.8 0.6-3.5 1.7-4.7 1.1-1.1 2.7-1.9 4.1-1.9zM12 8.4c1.3 0 2.9-1.4 5.1-1.4 1.9 0 3.8 0.9 5 2.6-2.3 1.4-3.4 3.4-3.4 5.7 0 2.8 1.6 4.9 4.3 5.9-0.8 2.2-1.9 4.1-3.2 5.6-1 1.1-2 1.7-3.2 1.7-1.6 0-2.4-0.9-4.5-0.9-2 0-2.9 0.9-4.4 0.9-1.3 0-2.4-0.7-3.5-2C2.1 24 0.4 20.1 0.4 16.3c0-4.9 3.1-8.5 6.7-8.5 2.1 0 3.6 1.5 4.9 1.5z\"/>",
+    "finder": "<path fill=\"#000000\" d=\"M1 1h14v14h-14z\"/><path fill=\"#4a6bd6\" d=\"M2 2h6v12h-6z\"/><path fill=\"#d6dcf5\" d=\"M8 2h6v12h-6z\"/><path stroke=\"#000000\" stroke-width=\"1.1\" fill=\"none\" d=\"M8.6 2 7.4 8.6H9V14\"/><path fill=\"#000000\" d=\"M5 5h1v2h-1z\"/><path fill=\"#000000\" d=\"M11 5h1v2h-1z\"/><path stroke=\"#000000\" stroke-width=\"1\" fill=\"none\" d=\"M4 10.6q4 2.8 8 0\"/>",
+    "hardDisk": "<path fill=\"#000000\" d=\"M1 5h14v7h-14z\"/><path fill=\"#cccccc\" d=\"M2 6h12v5h-12z\"/><path fill=\"#ffffff\" d=\"M2 6h12v1h-12z\"/><path fill=\"#22bb22\" d=\"M3 9h2v1h-2z\"/><path fill=\"#666666\" d=\"M8 9h5v1h-5z\"/><path fill=\"#666666\" d=\"M1 12h14v1h-14z\"/>",
+    "cdrom": "<path fill=\"#000000\" d=\"M1 8a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z\"/><path fill=\"#dddddd\" d=\"M2 8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z\"/><path fill=\"#a9d4ff\" d=\"M8 2a6 6 0 0 1 5.2 3L8 8z\"/><path fill=\"#ffd27f\" d=\"M8 14a6 6 0 0 1-5.2-3L8 8z\"/><path fill=\"#000000\" d=\"M6 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z\"/><path fill=\"#ffffff\" d=\"M6.8 8a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z\"/>",
+    "folder": "<path fill=\"#000000\" d=\"M1 3h6v3h-6z\"/><path fill=\"#9c9cff\" d=\"M2 4h4v1h-4z\"/><path fill=\"#000000\" d=\"M1 5h14v10h-14z\"/><path fill=\"#9c9cff\" d=\"M2 6h12v8h-12z\"/><path fill=\"#ccccff\" d=\"M2 6h12v1h-12z\"/><path fill=\"#6666cc\" d=\"M2 13h12v1h-12z\"/>",
+    "document": "<path fill=\"#000000\" d=\"M3 1h7l4 4v10h-11z\"/><path fill=\"#ffffff\" d=\"M4 2h5.5l3.5 3.5v8.5h-9z\"/><path fill=\"#000000\" d=\"M9 1v5h5v-1h-4v-4z\"/><path fill=\"#999999\" d=\"M5 7h7v1h-7z\"/><path fill=\"#999999\" d=\"M5 9h7v1h-7z\"/><path fill=\"#999999\" d=\"M5 11h7v1h-7z\"/>",
+    "application": "<path fill=\"#000000\" d=\"M8 0.5 15.5 8 8 15.5 0.5 8z\"/><path fill=\"#9c9cff\" d=\"M8 2 14 8 8 14 2 8z\"/><path fill=\"#ccccff\" d=\"M8 2 14 8H2z\"/><path fill=\"#ffffff\" d=\"M6.5 5.5h3v5h-3z\"/>",
+    "trash": "<path fill=\"#000000\" d=\"M3 4h10v11h-10z\"/><path fill=\"#cccccc\" d=\"M4 5h8v9h-8z\"/><path fill=\"#999999\" d=\"M5 6h1v7h-1z\"/><path fill=\"#999999\" d=\"M7 6h1v7h-1z\"/><path fill=\"#999999\" d=\"M9 6h1v7h-1z\"/><path fill=\"#999999\" d=\"M11 6h1v7h-1z\"/><path fill=\"#000000\" d=\"M2 2h12v3h-12z\"/><path fill=\"#eeeeee\" d=\"M3 3h10v1h-10z\"/><path fill=\"#000000\" d=\"M6 1h4v1h-4z\"/>",
+    "simpleText": "<path fill=\"#000000\" d=\"M3 1h7l4 4v10h-11z\"/><path fill=\"#ffffff\" d=\"M4 2h5.5l3.5 3.5v8.5h-9z\"/><path fill=\"#000000\" d=\"M9 1v5h5v-1h-4v-4z\"/><path fill=\"#3355cc\" d=\"M5 7h7v1h-7z\"/><path fill=\"#3355cc\" d=\"M5 9h7v1h-7z\"/><path fill=\"#3355cc\" d=\"M5 11h7v1h-7z\"/><path fill=\"#3355cc\" d=\"M5 13h7v1h-7z\"/><path fill=\"#3355cc\" d=\"M5 5h4v1h-4z\"/>",
+    "appleWorks": "<path fill=\"#000000\" d=\"M3 1h7l4 4v10h-11z\"/><path fill=\"#ffffff\" d=\"M4 2h5.5l3.5 3.5v8.5h-9z\"/><path fill=\"#000000\" d=\"M9 1v5h5v-1h-4v-4z\"/><path fill=\"#dd2222\" d=\"M4.5 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z\"/><path fill=\"#2255dd\" d=\"M8 9h4v4h-4z\"/><path fill=\"#22aa33\" d=\"M4 14 6.5 10 9 14z\"/>",
+    "quickTime": "<path fill=\"#000000\" d=\"M1.5 7.5a6.5 6.5 0 1 0 13.0 0a6.5 6.5 0 1 0 -13.0 0z\"/><path fill=\"#3a6fd8\" d=\"M2.5 7.5a5.5 5.5 0 1 0 11.0 0a5.5 5.5 0 1 0 -11.0 0z\"/><path fill=\"#dfe8fa\" d=\"M5 7.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z\"/><path fill=\"#3a6fd8\" stroke=\"#000000\" stroke-width=\".6\" d=\"M10 10 14 14.5 15 13.5 11.5 9z\"/>",
+    "sherlock": "<path fill=\"#8a5a2b\" stroke=\"#000000\" stroke-width=\".6\" d=\"M3 4.5q4-4.5 9 0h2v1.5H2V4.5z\"/><path fill=\"#000000\" d=\"M3 9.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z\"/><path fill=\"#bfe4ff\" d=\"M4 9.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z\"/><path fill=\"#8a5a2b\" stroke=\"#000000\" stroke-width=\".6\" d=\"M9.8 12.3 14 15.5 15 14.5 11.3 11z\"/>",
+    "calculator": "<path fill=\"#000000\" d=\"M3 1h10v14h-10z\"/><path fill=\"#cccccc\" d=\"M4 2h8v12h-8z\"/><path fill=\"#000000\" d=\"M4 2h8v3h-8z\"/><path fill=\"#cfe8cf\" d=\"M5 3h6v1h-6z\"/><path fill=\"#666666\" d=\"M4 7h2v2h-2z\"/><path fill=\"#666666\" d=\"M7 7h2v2h-2z\"/><path fill=\"#666666\" d=\"M10 7h2v2h-2z\"/><path fill=\"#666666\" d=\"M4 10h2v2h-2z\"/><path fill=\"#666666\" d=\"M7 10h2v2h-2z\"/><path fill=\"#666666\" d=\"M10 10h2v2h-2z\"/><path fill=\"#666666\" d=\"M4 13h8v1h-8z\"/>",
+    "chooser": "<path fill=\"#000000\" d=\"M2 6h12v6h-12z\"/><path fill=\"#cccccc\" d=\"M3 7h10v4h-10z\"/><path fill=\"#000000\" d=\"M4 2h8v5h-8z\"/><path fill=\"#ffffff\" d=\"M5 3h6v3h-6z\"/><path fill=\"#000000\" d=\"M4 11h8v4h-8z\"/><path fill=\"#ffffff\" d=\"M5 12h6v2h-6z\"/><path fill=\"#22bb22\" d=\"M11 8h2v1h-2z\"/>",
+    "controlPanels": "<path fill=\"#000000\" d=\"M1 3h6v3h-6z\"/><path fill=\"#9c9cff\" d=\"M2 4h4v1h-4z\"/><path fill=\"#000000\" d=\"M1 5h14v10h-14z\"/><path fill=\"#9c9cff\" d=\"M2 6h12v8h-12z\"/><path fill=\"#ccccff\" d=\"M2 6h12v1h-12z\"/><path fill=\"#6666cc\" d=\"M2 13h12v1h-12z\"/><path fill=\"#000000\" d=\"M4 8h8v1h-8z\"/><path fill=\"#000000\" d=\"M4 11h8v1h-8z\"/><path fill=\"#000000\" d=\"M5 7h2v3h-2z\"/><path fill=\"#ffffff\" d=\"M6 8h0v1h-0z\"/><path fill=\"#000000\" d=\"M9 10h2v3h-2z\"/><path fill=\"#ffffff\" d=\"M10 11h0v1h-0z\"/>",
+    "favorites": "<path fill=\"#000000\" d=\"M1 3h6v3h-6z\"/><path fill=\"#9c9cff\" d=\"M2 4h4v1h-4z\"/><path fill=\"#000000\" d=\"M1 5h14v10h-14z\"/><path fill=\"#9c9cff\" d=\"M2 6h12v8h-12z\"/><path fill=\"#ccccff\" d=\"M2 6h12v1h-12z\"/><path fill=\"#6666cc\" d=\"M2 13h12v1h-12z\"/><path fill=\"#cc2277\" d=\"M8 13.5 4.6 10.2a2 2 0 0 1 3.4-2.4 2 2 0 0 1 3.4 2.4z\"/>",
+    "keyCaps": "<path fill=\"#000000\" d=\"M0 5h16v8h-16z\"/><path fill=\"#cccccc\" d=\"M1 6h14v6h-14z\"/><path fill=\"#666666\" d=\"M2 7h2v1h-2z\"/><path fill=\"#666666\" d=\"M5 7h2v1h-2z\"/><path fill=\"#666666\" d=\"M8 7h2v1h-2z\"/><path fill=\"#666666\" d=\"M11 7h2v1h-2z\"/><path fill=\"#666666\" d=\"M2 9h2v1h-2z\"/><path fill=\"#666666\" d=\"M5 9h2v1h-2z\"/><path fill=\"#666666\" d=\"M8 9h2v1h-2z\"/><path fill=\"#666666\" d=\"M11 9h2v1h-2z\"/><path fill=\"#666666\" d=\"M4 11h8v1h-8z\"/>",
+    "networkBrowser": "<path fill=\"#000000\" d=\"M1 8a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z\"/><path fill=\"#4f8fe0\" d=\"M2 8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z\"/><path fill=\"#3caa3c\" d=\"M4 5h3v3h-2l-1 2zM9 10h3l-1 3h-2z\"/><path fill=\"#666666\" d=\"M1 14h5v2h-5z\"/><path fill=\"#666666\" d=\"M10 14h5v2h-5z\"/>",
+    "internet": "<path fill=\"#000000\" d=\"M1 8a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z\"/><path fill=\"#4f8fe0\" d=\"M2 8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z\"/><path fill=\"#3caa3c\" d=\"M4 5h3v3h-2l-1 2zM9 10h3l-1 3h-2zM10 3h2v2h-2z\"/>",
+    "recent": "<path fill=\"#000000\" d=\"M1 3h6v3h-6z\"/><path fill=\"#9c9cff\" d=\"M2 4h4v1h-4z\"/><path fill=\"#000000\" d=\"M1 5h14v10h-14z\"/><path fill=\"#9c9cff\" d=\"M2 6h12v8h-12z\"/><path fill=\"#ccccff\" d=\"M2 6h12v1h-12z\"/><path fill=\"#6666cc\" d=\"M2 13h12v1h-12z\"/><path fill=\"#000000\" d=\"M4.5 10a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0z\"/><path fill=\"#ffffff\" d=\"M5.4 10a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z\"/><path fill=\"#000000\" d=\"M7.6 8h.8v2.4h1.6v.8h-2.4z\"/>",
+    "remoteAccess": "<path fill=\"#000000\" d=\"M2 7q6-5 12 0v2h-3.5v-2q-2.5-1-5 0v2H2z\"/><path fill=\"#000000\" d=\"M4 10h8v5h-8z\"/><path fill=\"#cccccc\" d=\"M5 11h6v3h-6z\"/><path fill=\"#000000\" d=\"M7 12h2v1h-2z\"/>",
+    "scrapbook": "<path fill=\"#000000\" d=\"M2 1h12v14h-12z\"/><path fill=\"#bb2222\" d=\"M3 2h10v12h-10z\"/><path fill=\"#f0e6cc\" d=\"M12 2h1v12h-1z\"/><path fill=\"#f0e6cc\" d=\"M4 4h6v4h-6z\"/>",
+    "speakable": "<path fill=\"#666666\" d=\"M3 14V9Q2 3 7 2.5 11 2.5 11 7l1.5 3H11v2.5H8.5V14z\"/><path stroke=\"#000000\" stroke-width=\".9\" fill=\"none\" d=\"M13 4q1.6 2 0 4M14.4 2.6q2.4 3.4 0 6.8\"/>",
+    "stickies": "<path fill=\"#000000\" d=\"M1 1h14v14h-14z\"/><path fill=\"#fff27a\" d=\"M2 2h12v8l-4 4H2z\"/><path fill=\"#d8c64a\" d=\"M10 14v-4h4z\"/><path fill=\"#a89a30\" d=\"M4 5h6v1h-6z\"/><path fill=\"#a89a30\" d=\"M4 8h4v1h-4z\"/>",
+    "systemProfiler": "<path fill=\"#000000\" d=\"M2 1h12v14h-12z\"/><path fill=\"#e6e0cc\" d=\"M3 2h10v12h-10z\"/><path fill=\"#000000\" d=\"M4 3h8v6h-8z\"/><path fill=\"#3a6fd8\" d=\"M5 4h6v4h-6z\"/><path fill=\"#666666\" d=\"M4 12h4v1h-4z\"/>",
+    "printer": "<path fill=\"#000000\" d=\"M1 6h14v6h-14z\"/><path fill=\"#cccccc\" d=\"M2 7h12v4h-12z\"/><path fill=\"#000000\" d=\"M4 1h8v6h-8z\"/><path fill=\"#ffffff\" d=\"M5 2h6v4h-6z\"/><path fill=\"#000000\" d=\"M3 11h10v4h-10z\"/><path fill=\"#ffffff\" d=\"M4 12h8v2h-8z\"/><path fill=\"#22bb22\" d=\"M12 8h1v1h-1z\"/>",
+    "check": "<path d=\"M2.5 8.5 4.5 6.8 7 9.6 12.4 3 14.3 4.6 7 13z\"/>",
+    "help": "<path fill=\"#000000\" d=\"M1 8a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z\"/><path fill=\"#3a6fd8\" d=\"M2 8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z\"/><path fill=\"#ffffff\" d=\"M6 6.2q0-2.2 2.2-2.2 2.1 0 2.1 2 0 1.2-1.3 1.8-.6.3-.6 1.2v.6H7v-.8q0-1.4 1.2-2 .7-.4.7-.9 0-.7-.8-.7-.7 0-.8 1z\"/><path fill=\"#ffffff\" d=\"M7 11h1.9v1.8h-1.9z\"/>",
+    "clock": "<path fill=\"#000000\" d=\"M1 8a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z\"/><path fill=\"#ffffff\" d=\"M2 8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z\"/><path fill=\"#000000\" d=\"M7.4 3.5h1.2v4.2l2.8 1.8-.6 1-3.4-2.2z\"/>",
+    "mail": "<path fill=\"#000000\" d=\"M1 3h14v10h-14z\"/><path fill=\"#ffffff\" d=\"M2 4h12v8h-12z\"/><path fill=\"#000000\" d=\"M2 4 8 9 14 4v1.3L8 10.3 2 5.3z\"/>",
+    "picture": "<path fill=\"#000000\" d=\"M3 1h7l4 4v10h-11z\"/><path fill=\"#ffffff\" d=\"M4 2h5.5l3.5 3.5v8.5h-9z\"/><path fill=\"#000000\" d=\"M9 1v5h5v-1h-4v-4z\"/><path fill=\"#9fd0ff\" d=\"M4 6h8v7h-8z\"/><path fill=\"#2e9a3a\" d=\"M4 13 6.5 9.5 8.5 12 10 10.5 12 13z\"/><path fill=\"#ffcc00\" d=\"M9 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z\"/>",
+    "movie": "<path fill=\"#000000\" d=\"M3 1h7l4 4v10h-11z\"/><path fill=\"#ffffff\" d=\"M4 2h5.5l3.5 3.5v8.5h-9z\"/><path fill=\"#000000\" d=\"M9 1v5h5v-1h-4v-4z\"/><path fill=\"#000000\" d=\"M4 6h8v7h-8z\"/><path fill=\"#ffffff\" d=\"M4.5 7h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M4.5 9h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M4.5 11h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M10.5 7h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M10.5 9h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M10.5 11h1v1h-1z\"/><path fill=\"#5a8fd8\" d=\"M6 7h4v5h-4z\"/>",
+    "sound": "<path fill=\"#000000\" d=\"M2 6h3l4-4v12l-4-4H2z\"/><path fill=\"#cccccc\" d=\"M3 7h2.3L8 4.4v7.2L5.3 9H3z\"/><path stroke=\"#000000\" stroke-width=\"1\" fill=\"none\" d=\"M10.5 5.5q1.5 2.5 0 5M12.5 3.8q3 4.2 0 8.4\"/>",
+    "monitor": "<path fill=\"#000000\" d=\"M1 1h14v11h-14z\"/><path fill=\"#cccccc\" d=\"M2 2h12v9h-12z\"/><path fill=\"#000000\" d=\"M3 3h10v7h-10z\"/><path fill=\"#3a6fd8\" d=\"M4 4h8v5h-8z\"/><path fill=\"#666666\" d=\"M5 12h6v1h-6z\"/><path fill=\"#cccccc\" d=\"M3 13h10v2h-10z\"/>",
+    "appleTalk": "<path fill=\"#000000\" d=\"M1 2h6v5h-6z\"/><path fill=\"#cccccc\" d=\"M2 3h4v3h-4z\"/><path fill=\"#000000\" d=\"M9 9h6v5h-6z\"/><path fill=\"#cccccc\" d=\"M10 10h4v3h-4z\"/><path fill=\"#000000\" d=\"M4 7v4h5v1H3V7z\"/>",
+    "fileSharing": "<path fill=\"#000000\" d=\"M1 3h6v3h-6z\"/><path fill=\"#9c9cff\" d=\"M2 4h4v1h-4z\"/><path fill=\"#000000\" d=\"M1 5h14v10h-14z\"/><path fill=\"#9c9cff\" d=\"M2 6h12v8h-12z\"/><path fill=\"#ccccff\" d=\"M2 6h12v1h-12z\"/><path fill=\"#6666cc\" d=\"M2 13h12v1h-12z\"/><path fill=\"#2255dd\" d=\"M5 12h4v-2l3 3-3 3v-2H5z\"/>",
+    "save": "<path fill=\"#000000\" d=\"M1 1h14v14h-14z\"/><path fill=\"#2a3f8a\" d=\"M2 2h12v12h-12z\"/><path fill=\"#000000\" d=\"M4 1h8v5h-8z\"/><path fill=\"#cccccc\" d=\"M5 2h6v3h-6z\"/><path fill=\"#000000\" d=\"M9 2h2v3h-2z\"/><path fill=\"#000000\" d=\"M3 9h10v6h-10z\"/><path fill=\"#ffffff\" d=\"M4 10h8v4h-8z\"/>",
+    "cut": "<path fill=\"#000000\" d=\"M2.2 12a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0z\"/><path fill=\"#ffffff\" d=\"M3.3 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z\"/><path fill=\"#000000\" d=\"M9.2 12a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0z\"/><path fill=\"#ffffff\" d=\"M10.3 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z\"/><path fill=\"#666666\" d=\"M5.6 10.4 11 1.5h1L6.6 11zM10.4 10.4 5 1.5H4l5.4 9.5z\"/>",
+    "copy": "<path fill=\"#000000\" d=\"M1 1h9v11h-9z\"/><path fill=\"#ffffff\" d=\"M2 2h7v9h-7z\"/><path fill=\"#000000\" d=\"M6 4h9v11h-9z\"/><path fill=\"#ffffff\" d=\"M7 5h7v9h-7z\"/><path fill=\"#999999\" d=\"M8 7h5v1h-5z\"/><path fill=\"#999999\" d=\"M8 10h5v1h-5z\"/>",
+    "paste": "<path fill=\"#000000\" d=\"M2 2h12v13h-12z\"/><path fill=\"#b98a4a\" d=\"M3 3h10v11h-10z\"/><path fill=\"#000000\" d=\"M5 1h6v3h-6z\"/><path fill=\"#cccccc\" d=\"M6 2h4v1h-4z\"/><path fill=\"#000000\" d=\"M4 5h8v9h-8z\"/><path fill=\"#ffffff\" d=\"M5 6h6v7h-6z\"/><path fill=\"#999999\" d=\"M5 8h6v1h-6z\"/>",
+    "qtPlay": "<path d=\"M5 3v10l8-5z\"/>",
+    "qtPause": "<path d=\"M4 3h3v10h-3zM9 3h3v10h-3z\"/>",
+    "qtRewind": "<path d=\"M8 3v10L2 8zM14 3v10L8 8z\"/>",
+    "qtForward": "<path d=\"M2 3v10l6-5zM8 3v10l6-5z\"/>",
+    "qtStepBack": "<path d=\"M3 3h2v10h-2zM13 3v10L5 8z\"/>",
+    "qtStepForward": "<path d=\"M3 3v10l8-5zM11 3h2v10h-2z\"/>",
+    "arrowUp": "<path d=\"M8 4 13 10H3z\"/>",
+    "arrowDown": "<path d=\"M3 6h10l-5 6z\"/>",
+    "arrowLeft": "<path d=\"M10 3v10L4 8z\"/>",
+    "arrowRight": "<path d=\"M6 3v10l6-5z\"/>"
   }
 }

@@ -4,7 +4,7 @@
 
 **Imitates:** Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) Mac OS 9.2 · **Pack id:** `macos9` · **Selected by:** `pack="macos9"`, `import MacOS9`, `import Platinum`, `import MacOS8` · **Default device:** desktop (window chrome)
 
-54 own elements, plus 120 core elements in this pack's style.
+59 own elements, plus 120 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -33,12 +33,12 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `AppleMenu`
 
-The Apple menu at the left of the menu bar (a neutral rainbow glyph); open: true shows its items
+The Apple menu at the left of the menu bar, titled with the six-colour Apple logo (the glyph appleLogo, masked from SVG in the pack stylesheet); open: true shows About This Computer and the Apple Menu Items
 
-<p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>icon: &quot;circle&quot;</code></p>
+<p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>icon: &quot;appleLogo&quot;</code></p>
 
 ```mockitdown pack="macos9" device="fit" source="true"
-AppleMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
+AppleMenu()
 ```
 
 </div>
@@ -61,12 +61,12 @@ ApplicationIcon("Title")
 
 ### `ApplicationMenu`
 
-The Application menu at the right of the menu bar: icon and name of the frontmost application
+The Application menu at the right of the menu bar: the frontmost application's icon and name (the Finder's face by default; icon: "appleWorks", "quickTime" …)
 
-<p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code>, <code>icon: &quot;app&quot;</code></p>
+<p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code>, <code>icon: &quot;finder&quot;</code></p>
 
 ```mockitdown pack="macos9" device="fit" source="true"
-ApplicationMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+ApplicationMenu("SimpleText", icon: "simpleText")
 ```
 
 </div>
@@ -205,7 +205,7 @@ DefaultButton("Label")
 
 ### `Desktop`
 
-The Finder desktop (pattern background). Put a MenuBar first, then place windows and icons with .position(x:y:)
+The Finder desktop, Mac OS 9's blue: a MenuBar first, then windows and icons placed with .position(x:y:) — the disks down the right edge, the Trash at the bottom right, the ControlStrip at the bottom left
 
 <p class="ref-props">role <code>canvas</code></p>
 
@@ -303,7 +303,7 @@ EditText("Placeholder")
 
 ### `Finder`
 
-A Finder window; put an InfoBar, then FinderIcon/Folder… (icon view) or a FinderList (list view) inside
+A Finder window: Finder("Macintosh HD", systemImage: "hardDisk") draws the window's small icon before its title; put an InfoBar, then FinderIcon/Folder… (icon view) or a FinderList (list view) inside
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>variant: &quot;document&quot;</code></p>
 
@@ -483,6 +483,22 @@ MenuTitle("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") 
 
 <div class="ref-card" markdown>
 
+### `MetalWindow`
+
+A brushed-metal window as QuickTime Player 4 and Sherlock 2 draw it: a grey gradient frame with rounded corners, the title centred without pinstripes; .inactive() greys the title
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>variant: &quot;metal&quot;</code></p>
+
+```mockitdown pack="macos9" device="fit" source="true"
+MetalWindow("Harbour.mov") {
+  Text("A movie").frame(width: 200, height: 60)
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `ModalDialog`
 
 A modal dialog drawn in place (no title bar); use Dialog for a centred overlay
@@ -603,6 +619,34 @@ RadioGroup("Size", items: […], selection:)
 
 ```mockitdown pack="macos9" device="fit" source="true"
 RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `RoundButton`
+
+A round metal button of QuickTime Player (play, pause, rewind …): RoundButton(icon: "qtPlay"); .controlSize(.large) for the play button
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>iconOnly: True</code>, <code>variant: &quot;round&quot;</code></p>
+
+```mockitdown pack="macos9" device="fit" source="true"
+RoundButton(icon: "qtPlay").controlSize(.large)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Ruler`
+
+AppleWorks's ruler above a word-processing document: inch marks with the margin and indent markers
+
+<p class="ref-props">role <code>divider</code> · defaults <code>kind: &quot;ruler&quot;</code></p>
+
+```mockitdown pack="macos9" device="fit" source="true"
+Ruler().frame(width: 280)
 ```
 
 </div>
@@ -740,6 +784,37 @@ TextField("Placeholder")
 
 <div class="ref-card" markdown>
 
+### `TimeBar`
+
+QuickTime Player's time display: the elapsed time and the TimeSlider in the recessed LCD strip
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="macos9" device="fit" source="true"
+TimeBar(spacing: 8) {
+  Text("00:01:12")
+  TimeSlider(value: 0.3)
+}.frame(width: 280)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `TimeSlider`
+
+The movie's time slider: a thin groove with the playhead's triangle; value: 0…1
+
+<p class="ref-props">role <code>slider</code> · defaults <code>kind: &quot;time&quot;</code></p>
+
+```mockitdown pack="macos9" device="fit" source="true"
+TimeSlider(value: 0.3).frame(width: 200)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `Toolbar`
 
 A window toolbar of BevelButtons (application-drawn, platinum)
@@ -772,7 +847,7 @@ TrashIcon()
 
 A Platinum window: striped title bar, close box, zoom and collapse boxes. .inactive() greys the title bar
 
-<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>variant: &quot;document&quot;</code> · variants <code>document</code>, <code>dialog</code>, <code>movableModal</code>, <code>alert</code>, <code>utility</code>, <code>floating</code>, <code>plain</code></p>
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>variant: &quot;document&quot;</code> · variants <code>document</code>, <code>dialog</code>, <code>movableModal</code>, <code>alert</code>, <code>utility</code>, <code>floating</code>, <code>plain</code>, <code>metal</code></p>
 
 ```mockitdown pack="macos9" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
@@ -783,6 +858,7 @@ HStack(alignment: .top, spacing: 24) {
   VStack(alignment: .leading, spacing: 4) { Window("Title") { Text("Content"); Button("Action") }.variant("utility"); Text("utility").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 4) { Window("Title") { Text("Content"); Button("Action") }.variant("floating"); Text("floating").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 4) { Window("Title") { Text("Content"); Button("Action") }.variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Window("Title") { Text("Content"); Button("Action") }.variant("metal"); Text("metal").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -2347,4 +2423,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-Apple, the Apple logo, Macintosh and Mac OS are trademarks of Apple Inc.
+Apple, the Apple logo, Macintosh, Mac OS, Finder, AppleWorks, SimpleText, QuickTime and Sherlock are trademarks of Apple Inc.

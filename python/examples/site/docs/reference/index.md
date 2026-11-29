@@ -74,7 +74,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [IRIX 6.5](irix.md) | SGI IRIX 6.5 (1998) with the IRIX Interactive Desktop, the Indigo Magic look: 4Dwm windows, the Toolchest, vector desktop icons and SGI's Motif IRIX 6.5 | `IRIX`, `IndigoMagic`, `SGIMotif`, `SGI` | 161 |
 | [Windows 95](win95.md) | Windows 95 · Win32 shell and common controls (Windows Standard colour scheme) Windows 95 (1995) | `Windows95`, `Win95`, `Win32` | 207 |
 | [BeOS R5](beos.md) | BeOS R5 (2000): the Tracker, the Deskbar and the Interface Kit's controls, in 32-bit colour BeOS R5 | `BeOS`, `BeAPI`, `InterfaceKit`, `Tracker` | 161 |
-| [Mac OS 9 (Platinum)](macos9.md) | Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) Mac OS 9.2 | `MacOS9`, `Platinum`, `MacOS8` | 174 |
+| [Mac OS 9 (Platinum)](macos9.md) | Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) Mac OS 9.2 | `MacOS9`, `Platinum`, `MacOS8` | 179 |
 | [CDE (Solaris)](cde.md) | Common Desktop Environment 1.x on Solaris 2.6–9 · Motif 1.2/2.1 · dtwm CDE 1.3–1.5 (Solaris default palette) | `CDE`, `Motif`, `Solaris` | 186 |
 | [Mac OS X Aqua (2001)](aqua.md) | Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) Mac OS X 10.2 | `Aqua`, `MacOSX`, `Cheetah`, `Jaguar` | 189 |
 | [Windows XP (Luna)](winxp.md) | Windows XP · Luna Blue visual style (Win32 common controls v6, shell) Windows XP (2001) | `WindowsXP`, `WinXP`, `Luna` | 203 |

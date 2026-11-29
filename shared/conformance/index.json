@@ -1977,6 +1977,10 @@
       "area": "win95"
     },
     {
+      "name": "macos9-screen",
+      "area": "macos9"
+    },
+    {
       "name": "irix-screen",
       "area": "irix"
     },
