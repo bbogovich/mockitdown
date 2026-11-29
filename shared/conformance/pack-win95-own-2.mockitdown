@@ -1,7 +1,9 @@
-// win95 own elements: DropDownList, DropDownMenu, FileIcon, Frame, GroupBox, IconView, ListBox, ListView, MSDOSPrompt, MenuBar, MenuBarItem, MenuSeparator
+// win95 own elements: DialogBody, DropDownList, DropDownMenu, FaceButton, FileIcon, Frame, GroupBox, IconView, ListBox, ListView, MSDOSPrompt, MenuBar
 VStack(alignment: .leading, spacing: 12) {
+  DialogBody() { Text("Content"); Button("Action") }
   DropDownList("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   DropDownMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  FaceButton()
   FileIcon("Title")
   Frame("Title") { Text("Content"); Button("Action") }
   GroupBox("Title") { Text("Content"); Button("Action") }
@@ -10,7 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   ListView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
   MSDOSPrompt()
   MenuBar() { Button("Save"); Button("Share") }
-  MenuBarItem("Label")
-  MenuSeparator()
 }
 .padding()

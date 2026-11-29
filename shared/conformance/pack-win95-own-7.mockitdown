@@ -1,0 +1,6 @@
+// win95 own elements: Wizard, Workspace
+VStack(alignment: .leading, spacing: 12) {
+  Wizard("Title") { Text("Content"); Button("Action") }
+  Workspace() { Canvas { Rectangle().fill("#a6caf0").frame(width: 120, height: 60).position(x: 60, y: 30) }.frame(width: 120, height: 60) }.frame(width: 200, height: 100)
+}
+.padding()

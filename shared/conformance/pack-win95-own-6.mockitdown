@@ -1,7 +1,16 @@
-// win95 own elements: UpDown, Window, Wizard
+// win95 own elements: TextBox, ToolBar, ToolBarButton, ToolTip, TrackBar, Tray, TrayIcon, TreeView, TreeViewItem, UpDown, Window, WindowsLogo
 VStack(alignment: .leading, spacing: 12) {
+  TextBox("Placeholder")
+  ToolBar() { Button("Save"); Button("Share") }
+  ToolBarButton("Label")
+  ToolTip("Text") { Text("Content"); Button("Action") }
+  TrackBar()
+  Tray() { Text("Content"); Button("Action") }
+  TrayIcon("star")
+  TreeView() { TreeItem("Folder") { TreeItem("File") } }
+  TreeViewItem("Label")
   UpDown("Label")
   Window("Title") { Text("Content"); Button("Action") }
-  Wizard("Title") { Text("Content"); Button("Action") }
+  WindowsLogo()
 }
 .padding()

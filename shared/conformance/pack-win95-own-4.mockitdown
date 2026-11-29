@@ -1,16 +1,23 @@
-// win95 own elements: PropertySheet, PushButton, RadioButtonList, ScrollBar, ScrollCorner, StartButton, StartMenu, StartMenuItem, StaticText, StatusBar, StatusBarPanel, TabControl
+// win95 own elements: PaintTool, PaintToolBox, PaneHeader, PasswordBox, PopupMenu, ProgressBar, PropertyRow, PropertySheet, PushButton, RadioButtonList, RichEdit, Ruler
 VStack(alignment: .leading, spacing: 12) {
+  PaintTool(systemImage: "brush").selected()
+  PaintToolBox() {
+  PaintTool(systemImage: "freeSelect")
+  PaintTool(systemImage: "select")
+  PaintTool(systemImage: "eraser")
+  PaintTool(systemImage: "fill")
+  PaintTool(systemImage: "pencil")
+  PaintTool(systemImage: "brush").selected()
+}
+  PaneHeader("Content")
+  PasswordBox("Placeholder")
+  PopupMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  ProgressBar("Label")
+  PropertyRow("Label", "Value") { Text("Content"); Button("Action") }
   PropertySheet() { Text("Content"); Button("Action") }
   PushButton("Label")
   RadioButtonList("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  ScrollBar()
-  ScrollCorner()
-  StartButton()
-  StartMenu() { Text("Content"); Button("Action") }
-  StartMenuItem("Title")
-  StaticText("Content")
-  StatusBar() { Text("Content"); Button("Action") }
-  StatusBarPanel("Content")
-  TabControl() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  RichEdit(text: "Dear Ana, the harbour photographs are ready.").frame(width: 260, height: 80)
+  Ruler().frame(width: 300)
 }
 .padding()

@@ -1849,6 +1849,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-win95-own-7",
+      "area": "pack"
+    },
+    {
       "name": "pack-wince-own-1",
       "area": "pack"
     },
@@ -1967,6 +1971,10 @@
     {
       "name": "win31-screen",
       "area": "win31"
+    },
+    {
+      "name": "win95-screen",
+      "area": "win95"
     },
     {
       "name": "irix-screen",

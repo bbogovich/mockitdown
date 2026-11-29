@@ -137,7 +137,7 @@ class ComponentRoleTests(unittest.TestCase):
         for src in sources:   # the same markup in every pack: packs restyle, they add none
             with self.subTest(src=src):
                 want = re.sub(r' class="mkd-pack-\w+"', "", screen(html(src, chrome="none")))
-                for pid in ("fluent", "mui", "carbon", "win95"):
+                for pid in ("fluent", "mui", "carbon", "qt"):  # no period: icons as the shared set draws them
                     self.assertEqual(screen(html(src, pack=pid, chrome="none")), want, pid)
         colour = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
         for role in ROLES:

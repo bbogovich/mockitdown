@@ -1,0 +1,65 @@
+// Windows 95 (1995) as Setup leaves it, in the Windows Standard colour scheme on an 800 x 600 Super VGA screen in
+// 256 colours: the teal desktop with its icons down the left edge, My Computer open on its drives, Control Panel
+// and Printers, and the Start menu open over the taskbar with the Windows 95 banner and Programs beside it. The
+// Start menu has the focus, so My Computer's caption is grey and its taskbar button is not pressed.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("My Computer", systemImage: "my.computer").position(x: 38, y: 38)
+    DesktopIcon("Network Neighborhood", systemImage: "network").position(x: 38, y: 112)
+    DesktopIcon("Inbox", systemImage: "inbox").position(x: 38, y: 186)
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 38, y: 260)
+    DesktopIcon("My Briefcase", systemImage: "briefcase").position(x: 38, y: 334)
+    Window("My Computer", systemImage: "my.computer") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("View")
+        MenuBarItem("Help")
+      }
+      IconView {
+        FileIcon("3½ Floppy (A:)", systemImage: "floppy")
+        FileIcon("(C:)", systemImage: "drive").selected()
+        FileIcon("(D:)", systemImage: "cdrom")
+        FileIcon("Control Panel", systemImage: "control.panel")
+        FileIcon("Printers", systemImage: "printers")
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      StatusBar {
+        StatusBarPanel("1 object(s) selected").frame(width: 150)
+        StatusBarPanel("Free Space: 312MB, Capacity: 520MB")
+      }
+    }
+    .variant(.inactive)
+    .frame(width: 400, height: 250)
+    .position(x: 540, y: 150)
+    StartMenu {
+      StartMenuItem("Programs", systemImage: "programs", submenu: true).selected()
+      StartMenuItem("Documents", systemImage: "documents", submenu: true)
+      StartMenuItem("Settings", systemImage: "settings", submenu: true)
+      StartMenuItem("Find", systemImage: "find", submenu: true)
+      StartMenuItem("Help", systemImage: "help")
+      StartMenuItem("Run...", systemImage: "run")
+      Divider()
+      StartMenuItem("Shut Down...", systemImage: "shut.down")
+    }
+    .position(x: 92, y: 432)
+    CascadeMenu {
+      MenuItem("Accessories", systemImage: "programs") { MenuItem("Calculator", systemImage: "calculator") }
+      MenuItem("StartUp", systemImage: "programs") { MenuItem("(Empty)") }
+      MenuItem("Microsoft Exchange", systemImage: "inbox")
+      MenuItem("MS-DOS Prompt", systemImage: "msdos")
+      MenuItem("The Microsoft Network", systemImage: "network")
+      MenuItem("Windows Explorer", systemImage: "explorer")
+    }
+    .position(x: 252, y: 350)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartButton().selected()
+    TaskbarButton("My Computer", systemImage: "my.computer")
+    Tray {
+      TrayIcon("volume")
+      Clock("10:42 AM")
+    }
+  }
+}

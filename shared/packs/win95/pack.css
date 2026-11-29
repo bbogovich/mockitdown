@@ -1,6 +1,8 @@
 /* mockitdown pack: win95 — Windows 95 (1995), "Windows Standard" colour scheme.
  *
- * #c0c0c0 3D objects with two-pixel bevels (white / #dfdfdf / #808080 / black), solid navy active
+ * Shown as an 800 x 600 Super VGA screen in 256 colours paints it (R-PACK-008.C26, C27): only the twenty static
+ * colours of the system palette, so the 3D light of the bevels is the face grey and the tooltip the palette's
+ * cream. #c0c0c0 3D objects with two-pixel bevels (white / grey / #808080 / black), solid navy active
  * captions (#808080 inactive), MS Sans Serif 8 pt (11 px), navy selection, dotted focus rectangles,
  * the teal #008080 desktop. Bevels are box-shadow tokens: bevel-raised (buttons), bevel-window
  * (window frames), bevel-sunken (fields, wells), bevel-pressed, bevel-thin-raised/-sunken (status
@@ -166,7 +168,6 @@
 .mkd-pack-win95 .mkd-label[data-el="DesktopIcon"] .mkd-label__icon .mkd-icon { width: 32px; height: 32px; stroke-width: 1.5; fill: color-mix(in srgb, currentColor 30%, transparent); }
 .mkd-pack-win95 .mkd-label[data-el="DesktopIcon"] .mkd-label__title { padding: 0 2px; line-height: 13px; }
 .mkd-pack-win95 .mkd-label[data-el="DesktopIcon"][data-selected="true"] .mkd-label__title { background: var(--mkd-hilite); color: var(--mkd-on-hilite); outline: 1px dotted var(--mkd-on-hilite); outline-offset: -1px; }
-.mkd-pack-win95 .mkd-label[data-el="DesktopIcon"][data-selected="true"] .mkd-label__icon { color: #8080ff; }
 
 .mkd-pack-win95 .mkd-hstack[data-el="Taskbar"] {
   flex: none;
@@ -185,7 +186,7 @@
   gap: 3px;
   font-weight: 700;
 }
-.mkd-pack-win95 .mkd-button[data-el="StartButton"] .mkd-icon { width: 16px; height: 16px; color: var(--mkd-icon-tint); fill: color-mix(in srgb, #008080 45%, transparent); stroke-width: 1.8; }
+.mkd-pack-win95 .mkd-button[data-el="StartButton"] .mkd-icon { width: 16px; height: 14px; }
 .mkd-pack-win95 .mkd-button[data-el="StartButton"][data-selected="true"] { box-shadow: var(--mkd-bevel-pressed); padding: 1px 4px 0 5px; }
 .mkd-pack-win95 .mkd-button[data-el="StartButton"][data-selected="true"] .mkd-button__label { outline: 1px dotted var(--mkd-face-fg); outline-offset: 1px; }
 .mkd-pack-win95 .mkd-button[data-el="TaskbarButton"] {
@@ -929,13 +930,6 @@
 .mkd-pack-win95 .mkd-text { color: inherit; }
 .mkd-pack-win95 .mkd-alert { border-radius: 0; border: 1px solid #000000; background: var(--mkd-tooltip-bg); color: var(--mkd-tooltip-fg); padding: 4px 8px; }
 .mkd-pack-win95 .mkd-alert__message { color: var(--mkd-tooltip-fg); }
-.mkd-pack-win95 .mkd-toast { border-radius: 0; border: 1px solid #000000; background: var(--mkd-tooltip-bg); color: var(--mkd-tooltip-fg); box-shadow: none; }
-.mkd-pack-win95 .mkd-segmented__items { padding: 0; gap: 0; border-radius: 0; background: none; }
-.mkd-pack-win95 .mkd-segmented__item { padding: 2px 10px; border: 0; border-radius: 0; background: var(--mkd-face); box-shadow: var(--mkd-bevel-raised); font-weight: 400; font-size: 11px; color: var(--mkd-face-fg); }
-.mkd-pack-win95 .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-dither); box-shadow: var(--mkd-bevel-pressed); color: var(--mkd-face-fg); }
-.mkd-pack-win95 .mkd-toggle__track { border-radius: 0; border: 0; background: var(--mkd-window-bg); box-shadow: var(--mkd-bevel-sunken); }
-.mkd-pack-win95 .mkd-toggle__thumb { border-radius: 0; background: var(--mkd-face); box-shadow: var(--mkd-bevel-raised); border: 0; }
-.mkd-pack-win95 .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-hilite); }
 .mkd-pack-win95 .mkd-avatar { border-radius: 0; }
 .mkd-pack-win95 .mkd-badge { border-radius: 0; font-size: 10px; }
 .mkd-pack-win95 .mkd-chart__title { font-size: 11px; font-weight: 700; }
@@ -943,3 +937,207 @@
 .mkd-pack-win95 .mkd-kbd__key { border-radius: 0; border: 0; background: var(--mkd-face); box-shadow: var(--mkd-bevel-raised); font-size: 10px; }
 .mkd-pack-win95 .mkd-spreadsheet { border-radius: 0; }
 .mkd-pack-win95 .mkd-stat { border-radius: 0; box-shadow: var(--mkd-bevel-sunken); border: 0; }
+
+/* ---------- the whole screen (R-PACK-008.C26): with chrome none, exactly the device's 800 x 600 ---------- */
+.mkd-pack-win95 .mkd-frame[data-chrome="none"] { border: 0; }
+.mkd-pack-win95 .mkd-frame[data-chrome="none"]:not([data-fit="true"]) { box-shadow: 0 0 0 4px var(--mkd-dk); }
+.mkd-pack-win95 .mkd-frame[data-chrome="none"] .mkd-screen { background: var(--mkd-desktop); }
+.mkd-pack-win95 .mkd-frame .mkd-screen > .mkd-vstack:has(> [data-el="Taskbar"]) { flex: 1 1 auto; align-self: stretch; min-height: 0; }
+.mkd-pack-win95 .mkd-frame .mkd-screen > .mkd-vstack > .mkd-canvas[data-el="Desktop"] { flex: 1 1 auto; align-self: stretch; overflow: hidden; }
+/* a window's caption: its 16 x 16 icon, the title, then Minimize and Maximize together and Close after a gap */
+.mkd-pack-win95 .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__icon .mkd-icon { width: 16px; height: 16px; }
+.mkd-pack-win95 .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__title { order: 0; }
+.mkd-pack-win95 .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__titles::before { order: 1; }
+.mkd-pack-win95 .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__titles::after { order: 2; }
+/* windows and the Start menu lie over the desktop icons */
+.mkd-pack-win95 .mkd-canvas[data-el="Desktop"] > :is(.mkd-card, .mkd-menu, [data-el="CascadeMenu"]) { z-index: 2; }
+.mkd-pack-win95 .mkd-canvas[data-el="Desktop"] > .mkd-card[data-el="StartMenu"] { z-index: 6; }
+/* the shell's and the applications' own icons: 32 x 32 on the desktop, in folders and in the Start menu */
+.mkd-pack-win95 :is(.mkd-label[data-el="DesktopIcon"], .mkd-label[data-el="FileIcon"]:not([data-variant="small"]), .mkd-label[data-el="ControlPanelItem"]) .mkd-label__icon .mkd-icon[data-icon^="win95:"] { width: 32px; height: 32px; }
+.mkd-pack-win95 .mkd-listitem[data-el="StartMenuItem"] .mkd-leading-icon .mkd-icon[data-icon^="win95:"] { width: 32px; height: 32px; }
+.mkd-pack-win95 .mkd-listitem[data-el="StartMenuItem"] { height: 38px; }
+.mkd-pack-win95 .mkd-label[data-el="DesktopIcon"] .mkd-label__title { color: var(--mkd-desktop-fg); }
+.mkd-pack-win95 .mkd-label[data-el="DesktopIcon"][data-selected="true"] .mkd-label__title { color: var(--mkd-on-hilite); }
+
+/* ---------- the Windows logo (ADR-16.D1, R-PACK-008.C26): the waving flag on the Start button ---------- */
+/* Drawn here as SVG (ADR-16.D4): the flag's silhouette and its trailing squares mask the glyph windowsLogo,
+ * which paints the four panes in red, green, blue and yellow over the black of the frame. */
+.mkd-pack-win95 .mkd-frame {
+  --mkd-windows-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M12 3C16 1 19 1 22 2C25 3 28 3 31 1L31 22C28 24 25 24 22 23C19 22 16 22 12 24Z'/%3E%3Cpath d='M8 4h2v2h-2zM8 9h2v2h-2zM8 14h2v2h-2zM8 19h2v2h-2zM5 6h2v2h-2zM5 11h2v2h-2zM5 16h2v2h-2zM2 9h2v2h-2zM2 14h2v2h-2z'/%3E%3C/svg%3E");
+}
+.mkd-pack-win95 .mkd-frame svg[data-icon="win95:windowsLogo"] {
+  flex: none; width: 16px; height: 14px; fill: none;
+  background-color: var(--mkd-logo-frame);
+  background-image: linear-gradient(var(--mkd-logo-red), var(--mkd-logo-red)), linear-gradient(var(--mkd-logo-green), var(--mkd-logo-green)),
+    linear-gradient(var(--mkd-logo-blue), var(--mkd-logo-blue)), linear-gradient(var(--mkd-logo-yellow), var(--mkd-logo-yellow));
+  background-repeat: no-repeat;
+  background-size: 21.875% 26.786%, 18.75% 28.571%, 21.875% 25%, 18.75% 25%;
+  background-position: 54% 19.51%, 90.38% 17.5%, 54% 64.29%, 90.38% 64.29%;
+  -webkit-mask: var(--mkd-windows-logo) center / 100% 100% no-repeat;
+  mask: var(--mkd-windows-logo) center / 100% 100% no-repeat;
+}
+.mkd-pack-win95 .mkd-frame .mkd-symbol[data-el="WindowsLogo"] { display: inline-flex; flex: none; }
+
+/* ---------- WordPad: the ruler and the document ---------- */
+.mkd-pack-win95 .mkd-frame .mkd-divider[data-kind="ruler"] {
+  flex: none; align-self: stretch; width: auto; height: 22px; min-height: 0; margin: 0; border: 0;
+  background-color: var(--mkd-face);
+  background-image: linear-gradient(var(--mkd-dk), var(--mkd-dk)), linear-gradient(var(--mkd-dk), var(--mkd-dk)),
+    repeating-linear-gradient(90deg, var(--mkd-dk) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(90deg, var(--mkd-dk) 0 1px, transparent 1px 96px),
+    linear-gradient(var(--mkd-ruler-bg), var(--mkd-ruler-bg));
+  background-repeat: no-repeat, no-repeat, repeat-x, repeat-x, no-repeat;
+  background-size: 7px 4px, 7px 4px, calc(100% - 40px) 3px, calc(100% - 40px) 8px, calc(100% - 40px) 14px;
+  background-position: 18px 2px, 18px 16px, 20px 12px, 20px 8px, 20px 4px;
+  box-shadow: inset 0 -1px var(--mkd-sh);
+}
+.mkd-pack-win95 .mkd-frame .mkd-field[data-el="RichEdit"] { flex: 1 1 auto; align-self: stretch; min-height: 0; }
+.mkd-pack-win95 .mkd-frame .mkd-field[data-el="RichEdit"] .mkd-field__control {
+  height: 100%; box-sizing: border-box; padding: 6px 24px; border: 0; border-radius: 0;
+  background: var(--mkd-window-bg); color: var(--mkd-window-fg); box-shadow: var(--mkd-bevel-sunken);
+  font: 13px/16px "Times New Roman", Times, serif; white-space: pre-wrap; overflow: hidden;
+}
+
+/* ---------- Minesweeper: the counters, the face and the board ---------- */
+.mkd-pack-win95 .mkd-card[data-el="Window"]:has([data-el="MineField"]) > .mkd-card__body > .mkd-vstack {
+  align-items: stretch; padding: 6px; gap: 6px; box-shadow: inset 3px 3px var(--mkd-hi);
+}
+.mkd-pack-win95 .mkd-frame .mkd-hstack:has(> [data-el="FaceButton"]) {
+  height: 37px; box-sizing: border-box; padding: 0 6px; align-items: center;
+  box-shadow: inset 2px 2px var(--mkd-sh), inset -2px -2px var(--mkd-hi);
+}
+.mkd-pack-win95 .mkd-frame .mkd-text[data-el="MineCounter"] {
+  flex: none; width: 41px; height: 25px; box-sizing: border-box; padding: 0 1px; overflow: hidden;
+  background: var(--mkd-led-bg); color: var(--mkd-led-fg); font: 700 22px/25px "Courier New", Courier, monospace;
+  letter-spacing: -1px; text-align: center; box-shadow: inset 1px 1px var(--mkd-sh), inset -1px -1px var(--mkd-hi);
+}
+.mkd-pack-win95 .mkd-frame .mkd-button[data-el="FaceButton"] {
+  flex: none; width: 26px; height: 26px; min-width: 0; padding: 0; outline: 1px solid var(--mkd-sh);
+}
+.mkd-pack-win95 .mkd-frame .mkd-button[data-el="FaceButton"] .mkd-icon { width: 16px; height: 16px; }
+.mkd-pack-win95 .mkd-frame .mkd-grid[data-variant="minefield"] {
+  display: grid; grid-template-columns: repeat(9, 16px); gap: 0; width: max-content; padding: 3px; margin: 0;
+  border: 0; border-radius: 0; background: var(--mkd-face);
+  box-shadow: inset 3px 3px var(--mkd-sh), inset -3px -3px var(--mkd-hi);
+}
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"] {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 16px; height: 16px;
+  box-sizing: border-box; padding: 0; gap: 0; background: var(--mkd-face); color: var(--mkd-face-fg);
+  font: 700 13px/16px var(--mkd-font); text-align: center; overflow: hidden;
+  box-shadow: inset 1px 1px var(--mkd-sh);
+}
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"] .mkd-label__icon { display: none; }
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"]:where([data-kind="hidden"], [data-kind="flag"]) {
+  box-shadow: inset -2px -2px var(--mkd-sh), inset 2px 2px var(--mkd-hi);
+}
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"][data-kind="flag"] {
+  background-image: linear-gradient(var(--mkd-dk), var(--mkd-dk)), linear-gradient(var(--mkd-dk), var(--mkd-dk)),
+    linear-gradient(var(--mkd-dk), var(--mkd-dk)), conic-gradient(from 180deg at 100% 50%, var(--mkd-mine-exploded) 0 0.5turn, transparent 0);
+  background-repeat: no-repeat;
+  background-size: 1px 5px, 4px 1px, 8px 2px, 5px 6px;
+  background-position: 8px 6px, 6px 11px, 4px 12px, 4px 3px;
+}
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"]:where([data-kind="mine"], [data-kind="exploded"]) {
+  background-image: radial-gradient(circle at 50% 50%, var(--mkd-dk) 0 4px, transparent 4.5px),
+    linear-gradient(var(--mkd-dk), var(--mkd-dk)), linear-gradient(var(--mkd-dk), var(--mkd-dk));
+  background-repeat: no-repeat; background-size: 16px 16px, 1px 12px, 12px 1px; background-position: 0 0, 7px 2px, 2px 7px;
+}
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"][data-kind="exploded"] { background-color: var(--mkd-mine-exploded); }
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"] .mkd-label__title { color: inherit; line-height: 16px; }
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"][data-kind="n1"] { color: var(--mkd-mine-1); }
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"][data-kind="n2"] { color: var(--mkd-mine-2); }
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"][data-kind="n3"] { color: var(--mkd-mine-3); }
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"][data-kind="n4"] { color: var(--mkd-mine-4); }
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"][data-kind="n5"] { color: var(--mkd-mine-5); }
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"][data-kind="n6"] { color: var(--mkd-mine-6); }
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"][data-kind="n7"] { color: var(--mkd-mine-7); }
+.mkd-pack-win95 .mkd-frame .mkd-label[data-variant="minecell"][data-kind="n8"] { color: var(--mkd-mine-8); }
+
+/* ---------- Paint: the tool box, the workspace and the colour box ---------- */
+.mkd-pack-win95 .mkd-frame .mkd-grid[data-variant="painttools"] {
+  display: grid; grid-template-columns: repeat(2, 25px); gap: 0; width: max-content; align-content: start;
+  padding: 2px 3px; margin: 0; border: 0; border-radius: 0; background: var(--mkd-face); box-shadow: none;
+}
+.mkd-pack-win95 .mkd-frame .mkd-grid[data-variant="painttools"]::after {
+  content: ""; grid-column: 1 / -1; height: 66px; margin: 4px 4px 0; box-shadow: var(--mkd-bevel-thin-sunken);
+}
+.mkd-pack-win95 .mkd-frame .mkd-button[data-variant="painttool"] {
+  width: 25px; height: 25px; min-width: 0; padding: 0; justify-content: center; box-shadow: var(--mkd-bevel-raised);
+}
+.mkd-pack-win95 .mkd-frame .mkd-button[data-variant="painttool"][data-selected="true"] {
+  padding: 1px 0 0 1px; background: var(--mkd-dither); box-shadow: var(--mkd-bevel-pressed);
+}
+.mkd-pack-win95 .mkd-frame .mkd-button[data-variant="painttool"] .mkd-icon { width: 16px; height: 16px; }
+.mkd-pack-win95 .mkd-frame .mkd-zstack[data-variant="paint"] {
+  align-self: stretch; overflow: hidden; background: var(--mkd-paint-workspace); box-shadow: var(--mkd-bevel-sunken);
+}
+.mkd-pack-win95 .mkd-frame .mkd-zstack[data-variant="paint"] > .mkd-canvas { flex: none; background: var(--mkd-window-bg); }
+.mkd-pack-win95 .mkd-frame .mkd-swatches[data-variant="paint"] {
+  display: flex; flex-direction: row; align-items: center; gap: 2px; padding: 3px 4px; align-self: stretch; background: var(--mkd-face);
+}
+.mkd-pack-win95 .mkd-frame .mkd-swatches[data-variant="paint"]::before {
+  content: ""; flex: none; width: 30px; height: 32px; margin-right: 2px; box-sizing: border-box;
+  background:
+    linear-gradient(var(--mkd-dk), var(--mkd-dk)) 5px 5px / 12px 12px no-repeat,
+    linear-gradient(var(--mkd-hi), var(--mkd-hi)) 12px 13px / 12px 12px no-repeat,
+    var(--mkd-dither);
+  box-shadow: var(--mkd-bevel-sunken);
+}
+.mkd-pack-win95 .mkd-frame .mkd-swatches[data-variant="paint"] .mkd-swatches__items { display: grid; grid-template-columns: repeat(14, 16px); gap: 0; }
+.mkd-pack-win95 .mkd-frame .mkd-swatches[data-variant="paint"] .mkd-swatches__swatch {
+  width: 16px; height: 16px; box-sizing: border-box; margin: 0; border: 0; border-radius: 0;
+  box-shadow: var(--mkd-bevel-sunken);
+}
+.mkd-pack-win95 .mkd-frame .mkd-swatches[data-variant="paint"] .mkd-swatches__swatch[aria-selected="true"] { outline: 0; box-shadow: var(--mkd-bevel-sunken); }
+
+/* ---------- period rules (R-PACK-031, R-PACK-008.C27): only the twenty static colours, Windows 95's own controls ---------- */
+/* charts keep their series colours; a heat map's shades and a reaction's emoji are dithered from the palette */
+.mkd-pack-win95 .mkd-chart rect[style*="color-mix"], .mkd-pack-win95 .mkd-message__reactions { filter: var(--mkd-imagery); }
+.mkd-pack-win95 :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
+/* avatars and tags: a black-framed white box with black initials (no pastel hues) */
+.mkd-pack-win95 :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-window-bg); --mkd-avatar-fg: var(--mkd-window-fg); border: 1px solid var(--mkd-dk); border-radius: 0; background: var(--mkd-window-bg); color: var(--mkd-window-fg); box-shadow: none; }
+/* calendar events and Gantt bars: white boxes with a solid bar */
+.mkd-pack-win95 .mkd-schedule__event { padding: 1px 3px; border: 1px solid var(--mkd-dk); border-left: 3px solid var(--mkd-ev); border-radius: 0; background: var(--mkd-window-bg); color: var(--mkd-window-fg); }
+.mkd-pack-win95 .mkd-schedule__event > * { flex: none; color: var(--mkd-window-fg); }
+.mkd-pack-win95 .mkd-gantt__bar { border: 1px solid var(--mkd-dk); border-radius: 0; background: var(--mkd-bar); }
+.mkd-pack-win95 .mkd-stickynote:not([data-variant="card"]) { background: var(--mkd-note); color: var(--mkd-window-fg); border: 1px solid var(--mkd-dk); border-radius: 0; box-shadow: none; }
+.mkd-pack-win95 .mkd-map__me { box-shadow: none; border: 2px solid var(--mkd-dk); }
+/* a segmented control is a row of option buttons: no track, a round sunken mark before each option */
+.mkd-pack-win95 .mkd-segmented .mkd-segmented__items { gap: 12px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-win95 .mkd-segmented .mkd-segmented__item { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; font-weight: 400; font-size: 11px; }
+.mkd-pack-win95 .mkd-segmented .mkd-segmented__item::before { content: ""; flex: none; width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-sh); border-radius: 50%; background: var(--mkd-window-bg); box-shadow: inset 1px 1px var(--mkd-dk); }
+.mkd-pack-win95 .mkd-segmented .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-win95 .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before { background: radial-gradient(circle, var(--mkd-check-fg) 0 2px, transparent 2.5px), var(--mkd-window-bg); }
+/* a switch is a check box before its label, ticked when on */
+.mkd-pack-win95 .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 5px; }
+.mkd-pack-win95 .mkd-frame .mkd-toggle__track { width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-sh); border-radius: 0; background: var(--mkd-window-bg); box-shadow: inset 1px 1px var(--mkd-dk); }
+.mkd-pack-win95 .mkd-frame .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { border-color: var(--mkd-sh); background: conic-gradient(from -135deg at 45% 70%, var(--mkd-check-fg) 0 90deg, transparent 0) 2px 1px / 8px 8px no-repeat, var(--mkd-window-bg); }
+.mkd-pack-win95 .mkd-frame .mkd-toggle__thumb { display: none; }
+/* a toast is a message box in the middle of the screen, its raised edge drawn as a border */
+.mkd-pack-win95 .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-win95 .mkd-frame .mkd-toast { padding: 12px 16px; border: 2px solid; border-color: var(--mkd-hi) var(--mkd-dk) var(--mkd-dk) var(--mkd-hi); border-radius: 0; background: var(--mkd-face); color: var(--mkd-face-fg); box-shadow: none; }
+.mkd-pack-win95 .mkd-frame .mkd-alert { border-radius: 0; border: 1px solid var(--mkd-dk); background: var(--mkd-tooltip-bg); color: var(--mkd-tooltip-fg); padding: 4px 8px; }
+.mkd-pack-win95 .mkd-frame .mkd-tooltip__bubble { background: var(--mkd-tooltip-bg); color: var(--mkd-tooltip-fg); box-shadow: none; }
+/* messages are framed boxes, mine in the selection colour; rating stars black */
+.mkd-pack-win95 .mkd-message__bubble { border: 1px solid var(--mkd-dk); border-radius: 0; background: var(--mkd-window-bg); color: var(--mkd-window-fg); }
+.mkd-pack-win95 .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-hilite); color: var(--mkd-on-hilite); }
+.mkd-pack-win95 .mkd-rating__star { color: var(--mkd-fg); }
+.mkd-pack-win95 .mkd-rating__star:where([data-fill="empty"]) { color: var(--mkd-fg-3); }
+/* a selected navigation item is in the selection colour like a selected list item */
+.mkd-pack-win95 .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-hilite); color: var(--mkd-on-hilite); }
+.mkd-pack-win95 .mkd-calendar__day { border-radius: 0; }
+/* an icon-only button whose icon is written as its word is a button wide enough for the word */
+.mkd-pack-win95 .mkd-frame .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 6px; }
+.mkd-pack-win95 .mkd-button[data-icon-only="true"] :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { width: auto; height: auto; }
+/* a search field is a plain edit control; a picture without an image a framed box holding its label */
+.mkd-pack-win95 .mkd-field[data-el="SearchField"] .mkd-field__icon { display: none; }
+.mkd-pack-win95 .mkd-field[data-el="SearchField"] .mkd-field__control { border-radius: 0; }
+.mkd-pack-win95 .mkd-image--placeholder { box-sizing: border-box; border: 1px solid var(--mkd-dk); background: var(--mkd-window-bg); }
+.mkd-pack-win95 .mkd-frame .mkd-image { filter: var(--mkd-imagery); }
+/* chips and reactions are square, as every Windows 95 control was */
+.mkd-pack-win95 .mkd-frame .mkd-chip { height: 20px; padding: 0 6px; border-radius: 0; border: 0; background: var(--mkd-face); color: var(--mkd-face-fg); font-size: 11px; box-shadow: var(--mkd-bevel-thin-raised); }
+.mkd-pack-win95 .mkd-frame .mkd-message__reactions > * { border-radius: 0; }
+/* the check mark is the system's own 7 x 7 tick, drawn pixel for pixel in the check box and before a menu command */
+.mkd-pack-win95 .mkd-checkbox__box { position: relative; }
+.mkd-pack-win95 .mkd-checkbox__box .mkd-icon[data-icon="win95:check"] { position: absolute; left: -1px; top: -1px; width: 16px; height: 16px; }
+.mkd-pack-win95 .mkd-menuitem__check .mkd-icon[data-icon="win95:check"] { width: 16px; height: 16px; }

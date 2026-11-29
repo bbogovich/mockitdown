@@ -53,6 +53,19 @@
    "variants_sample": null
   },
   {
+   "name": "ColorBox",
+   "role": "swatches",
+   "params": [],
+   "defaults": {
+    "variant": "paint"
+   },
+   "variants": [],
+   "doc": "Paint's colour box: the foreground and background colours, then 28 colours in two rows (colors:, selection:)",
+   "own": true,
+   "sample": "ColorBox(colors: [\"#000000\", \"#808080\", \"#800000\", \"#808000\", \"#008000\", \"#008080\", \"#000080\", \"#ffffff\", \"#c0c0c0\", \"#ff0000\", \"#ffff00\", \"#00ff00\", \"#00ffff\", \"#0000ff\"], selection: \"#000000\")",
+   "variants_sample": null
+  },
+  {
    "name": "ComboBox",
    "role": "select",
    "params": [
@@ -196,6 +209,24 @@
    "doc": "A menu-bar title with its menu dropped down: MenuBar { DropDownMenu(\"File\") { MenuItem… } MenuBarItem(\"Edit\") }",
    "own": true,
    "sample": "DropDownMenu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "FaceButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "iconOnly": true,
+    "label": "New game",
+    "systemImage": "smiley",
+    "variant": "face"
+   },
+   "variants": [],
+   "doc": "Minesweeper's smiley button between the counters, 24 × 24",
+   "own": true,
+   "sample": "FaceButton()",
    "variants_sample": null
   },
   {
@@ -348,6 +379,53 @@
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { MessageBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"information\"); Text(\"information\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MessageBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"warning\"); Text(\"warning\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MessageBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"error\"); Text(\"error\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MessageBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"question\"); Text(\"question\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
+   "name": "MineCell",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "kind": "hidden",
+    "variant": "minecell"
+   },
+   "variants": [],
+   "doc": "A Minesweeper square, 16 × 16: kind: .hidden (raised), .flag, .open (empty), .n1 … .n8 with the count in its colour (MineCell(\"3\", kind: .n3)), .mine, .exploded",
+   "own": true,
+   "sample": "MineCell(\"3\", kind: .n3)",
+   "variants_sample": null
+  },
+  {
+   "name": "MineCounter",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "content": "000",
+    "variant": "led"
+   },
+   "variants": [],
+   "doc": "Minesweeper's mine counter or timer: three red digits on black, sunken",
+   "own": true,
+   "sample": "MineCounter(\"010\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MineField",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "columns": 9,
+    "spacing": 0,
+    "variant": "minefield"
+   },
+   "variants": [],
+   "doc": "Minesweeper's board in its sunken well: MineCells nine to a row (the Beginner board)",
+   "own": true,
+   "sample": "MineField() {\n  MineCell(kind: .hidden)\n  MineCell(kind: .flag)\n  MineCell(\"1\", kind: .n1)\n  MineCell(\"2\", kind: .n2)\n  MineCell(\"3\", kind: .n3)\n  MineCell(kind: .open)\n  MineCell(kind: .mine)\n  MineCell(kind: .exploded)\n  MineCell(kind: .hidden)\n}",
+   "variants_sample": null
+  },
+  {
    "name": "Monitor",
    "role": "zstack",
    "params": [],
@@ -421,6 +499,37 @@
    "doc": "Round sunken option button (also RadioButton)",
    "own": true,
    "sample": "OptionButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "PaintTool",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "iconOnly": true,
+    "variant": "painttool"
+   },
+   "variants": [],
+   "doc": "A Paint tool, 25 × 25: systemImage: one of freeSelect, select, eraser, fill, pick, magnifier, pencil, brush, airbrush, text, line, curve, rectangle, polygon, ellipse, roundRect; .selected() is pressed",
+   "own": true,
+   "sample": "PaintTool(systemImage: \"brush\").selected()",
+   "variants_sample": null
+  },
+  {
+   "name": "PaintToolBox",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "columns": 2,
+    "spacing": 0,
+    "variant": "painttools"
+   },
+   "variants": [],
+   "doc": "Paint's tool box: sixteen PaintTools in two columns above the sunken options box",
+   "own": true,
+   "sample": "PaintToolBox() {\n  PaintTool(systemImage: \"freeSelect\")\n  PaintTool(systemImage: \"select\")\n  PaintTool(systemImage: \"eraser\")\n  PaintTool(systemImage: \"fill\")\n  PaintTool(systemImage: \"pencil\")\n  PaintTool(systemImage: \"brush\").selected()\n}",
    "variants_sample": null
   },
   {
@@ -540,6 +649,35 @@
    "variants_sample": null
   },
   {
+   "name": "RichEdit",
+   "role": "textfield",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "kind": "multiline",
+    "variant": "richedit"
+   },
+   "variants": [],
+   "doc": "WordPad's document: a rich-edit control filling its window, Times New Roman on white",
+   "own": true,
+   "sample": "RichEdit(text: \"Dear Ana, the harbour photographs are ready.\").frame(width: 260, height: 80)",
+   "variants_sample": null
+  },
+  {
+   "name": "Ruler",
+   "role": "divider",
+   "params": [],
+   "defaults": {
+    "kind": "ruler"
+   },
+   "variants": [],
+   "doc": "WordPad's ruler: the inch marks on white between the margins, the indent markers at the left",
+   "own": true,
+   "sample": "Ruler().frame(width: 300)",
+   "variants_sample": null
+  },
+  {
    "name": "ScrollBar",
    "role": "slider",
    "params": [],
@@ -575,7 +713,7 @@
     "systemImage": "start"
    },
    "variants": [],
-   "doc": "The raised bold Start button with a neutral glyph; .selected() while the menu is open",
+   "doc": "The raised bold Start button with the Windows logo; .selected() while the menu is open",
    "own": true,
    "sample": "StartButton()",
    "variants_sample": null
@@ -588,10 +726,10 @@
    ],
    "defaults": {
     "subtitle": "95",
-    "title": "Workspace"
+    "title": "Windows"
    },
    "variants": [],
-   "doc": "The Start menu with the vertical side banner: StartMenu(\"Workspace\", subtitle: \"95\") { StartMenuItem… }",
+   "doc": "The Start menu with the vertical Windows 95 banner: StartMenu { StartMenuItem… } (the banner is the title and subtitle, Windows and 95 by default)",
    "own": true,
    "sample": "StartMenu() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -844,6 +982,22 @@
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"dialog\"); Text(\"dialog\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"tool\"); Text(\"tool\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
+   "name": "WindowsLogo",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "name": "windowsLogo",
+    "variant": "logo"
+   },
+   "variants": [],
+   "doc": "The Windows logo of the Start button: the waving flag in red, green, blue and yellow (16 × 14), masked from SVG in the pack stylesheet",
+   "own": true,
+   "sample": "WindowsLogo()",
+   "variants_sample": null
+  },
+  {
    "name": "Wizard",
    "role": "card",
    "params": [
@@ -854,6 +1008,20 @@
    "doc": "Wizard page: the picture panel at left (systemImage:), title and body at right, actions: { < Back · Next > · Cancel } under an etched line",
    "own": true,
    "sample": "Wizard(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Workspace",
+   "role": "zstack",
+   "params": [],
+   "defaults": {
+    "alignment": "topLeading",
+    "variant": "paint"
+   },
+   "variants": [],
+   "doc": "Paint's dark grey workspace around the picture: Workspace { Canvas { … }.frame(width:height:) }",
+   "own": true,
+   "sample": "Workspace() { Canvas { Rectangle().fill(\"#a6caf0\").frame(width: 120, height: 60).position(x: 60, y: 30) }.frame(width: 120, height: 60) }.frame(width: 200, height: 100)",
    "variants_sample": null
   },
   {

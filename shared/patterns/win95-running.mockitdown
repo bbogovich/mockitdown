@@ -1,0 +1,170 @@
+// Windows 95 with applications running: Windows Explorer exploring drive C behind WordPad with a letter, and
+// Minesweeper in front, a Beginner game under way. Only the front window is active: its caption navy, the others
+// grey; the taskbar holds a button for each window, Minesweeper's pressed.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("My Computer", systemImage: "my.computer").position(x: 38, y: 38)
+    DesktopIcon("Network Neighborhood", systemImage: "network").position(x: 38, y: 112)
+    DesktopIcon("Inbox", systemImage: "inbox").position(x: 38, y: 186)
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 38, y: 260)
+    DesktopIcon("My Briefcase", systemImage: "briefcase").position(x: 38, y: 334)
+    Window("Exploring - (C:)", systemImage: "explorer") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("View")
+        MenuBarItem("Tools")
+        MenuBarItem("Help")
+      }
+      ToolBar {
+        ComboBox(items: ["(C:)"], selection: "(C:)").frame(width: 130)
+        ToolBarButton(systemImage: "up.folder")
+        Divider()
+        ToolBarButton(systemImage: "cut")
+        ToolBarButton(systemImage: "copy")
+        ToolBarButton(systemImage: "paste")
+        Divider()
+        ToolBarButton(systemImage: "undo")
+        Divider()
+        ToolBarButton(systemImage: "delete")
+        ToolBarButton(systemImage: "properties")
+        Divider()
+        ToolBarButton(systemImage: "large.icons")
+        ToolBarButton(systemImage: "small.icons")
+        ToolBarButton(systemImage: "list")
+        ToolBarButton(systemImage: "details").selected()
+      }
+      HStack(spacing: 2) {
+        VStack(spacing: 0) {
+          PaneHeader("All Folders")
+          TreeView {
+            TreeViewItem("Desktop", systemImage: "app", expanded: true) {
+              TreeViewItem("My Computer", systemImage: "my.computer", expanded: true) {
+                TreeViewItem("3½ Floppy (A:)", systemImage: "floppy")
+                TreeViewItem("(C:)", systemImage: "drive", expanded: true) {
+                  TreeViewItem("My Documents", systemImage: "folder")
+                  TreeViewItem("Program Files", systemImage: "folder")
+                  TreeViewItem("Windows", systemImage: "folder")
+                }
+                .selected()
+                TreeViewItem("(D:)", systemImage: "cdrom")
+                TreeViewItem("Control Panel", systemImage: "control.panel")
+                TreeViewItem("Printers", systemImage: "printers")
+              }
+              TreeViewItem("Network Neighborhood", systemImage: "network")
+              TreeViewItem("Recycle Bin", systemImage: "recycle.bin")
+            }
+          }
+          .frame(maxHeight: .infinity)
+        }
+        .frame(width: 170)
+        .frame(maxHeight: .infinity)
+        VStack(spacing: 0) {
+          PaneHeader("Contents of '(C:)'")
+          ListView(columns: ["Name", "Size", "Type", "Modified"], selectedRows: [1]) {
+            TableRow { Label("My Documents", systemImage: "folder"); Text(""); Text("Folder"); Text("8/24/95 9:30 AM") }
+            TableRow { Label("Program Files", systemImage: "folder"); Text(""); Text("Folder"); Text("8/24/95 9:12 AM") }
+            TableRow { Label("Windows", systemImage: "folder"); Text(""); Text("Folder"); Text("8/24/95 9:02 AM") }
+            TableRow { Label("Autoexec.bat", systemImage: "text.document"); Text("1KB"); Text("MS-DOS Batch File"); Text("8/24/95 9:40 AM") }
+            TableRow { Label("Command.com", systemImage: "msdos"); Text("92KB"); Text("MS-DOS Application"); Text("7/11/95 9:50 AM") }
+            TableRow { Label("Config.sys", systemImage: "text.document"); Text("1KB"); Text("System file"); Text("8/24/95 9:40 AM") }
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .padding(.top, 2)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      StatusBar {
+        StatusBarPanel("1 object(s) selected").frame(width: 170)
+        StatusBarPanel("Disk free space: 312MB")
+      }
+    }
+    .variant(.inactive)
+    .frame(width: 520, height: 300)
+    .position(x: 330, y: 164)
+    Window("Letter - WordPad", systemImage: "wordpad") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("View")
+        MenuBarItem("Insert")
+        MenuBarItem("Format")
+        MenuBarItem("Help")
+      }
+      ToolBar {
+        ToolBarButton(systemImage: "new")
+        ToolBarButton(systemImage: "open")
+        ToolBarButton(systemImage: "save")
+        Divider()
+        ToolBarButton(systemImage: "print")
+        Divider()
+        ToolBarButton(systemImage: "cut")
+        ToolBarButton(systemImage: "copy")
+        ToolBarButton(systemImage: "paste")
+        ToolBarButton(systemImage: "undo")
+      }
+      ToolBar {
+        ComboBox(items: ["Times New Roman"], selection: "Times New Roman").frame(width: 130)
+        ComboBox(items: ["10"], selection: "10").frame(width: 42)
+        ToolBarButton(systemImage: "bold")
+        ToolBarButton(systemImage: "italic")
+        ToolBarButton(systemImage: "underline")
+        ToolBarButton(systemImage: "text.color")
+        Divider()
+        ToolBarButton(systemImage: "align.left").selected()
+        ToolBarButton(systemImage: "align.center")
+        ToolBarButton(systemImage: "align.right")
+        ToolBarButton(systemImage: "bullets")
+      }
+      Ruler()
+      RichEdit(text: "14 Quay Street\nPortsea\n\n3 September 1995\n\nDear Ana,\n\nThe harbour photographs came back from the printer today, and the\nlighthouse ones are the best of the lot. I have scanned two of them\nin Paint so that we can use them for the club newsletter.\n\nShall we meet on Saturday to choose the rest?")
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      StatusBar {
+        StatusBarPanel("For Help, press F1")
+        StatusBarPanel("NUM").frame(width: 40)
+      }
+    }
+    .variant(.inactive)
+    .frame(width: 470, height: 330)
+    .position(x: 525, y: 290)
+    Window("Minesweeper", systemImage: "minesweeper") {
+      MenuBar {
+        MenuBarItem("Game")
+        MenuBarItem("Help")
+      }
+      VStack(spacing: 6) {
+        HStack {
+          MineCounter("008")
+          Spacer()
+          FaceButton()
+          Spacer()
+          MineCounter("042")
+        }
+        MineField {
+          MineCell(kind: .open); MineCell(kind: .open); MineCell(kind: .open); MineCell("1", kind: .n1); MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell(kind: .hidden)
+          MineCell(kind: .open); MineCell(kind: .open); MineCell(kind: .open); MineCell("1", kind: .n1); MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell(kind: .hidden)
+          MineCell("1", kind: .n1); MineCell("1", kind: .n1); MineCell(kind: .open); MineCell("1", kind: .n1); MineCell("2", kind: .n2); MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell(kind: .hidden)
+          MineCell(kind: .hidden); MineCell("1", kind: .n1); MineCell(kind: .open); MineCell(kind: .open); MineCell("1", kind: .n1); MineCell(kind: .flag); MineCell("2", kind: .n2); MineCell(kind: .hidden); MineCell(kind: .hidden)
+          MineCell(kind: .hidden); MineCell("2", kind: .n2); MineCell("1", kind: .n1); MineCell(kind: .open); MineCell("1", kind: .n1); MineCell("1", kind: .n1); MineCell("2", kind: .n2); MineCell("3", kind: .n3); MineCell(kind: .hidden)
+          MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell("1", kind: .n1); MineCell(kind: .open); MineCell(kind: .open); MineCell(kind: .open); MineCell("1", kind: .n1); MineCell(kind: .hidden); MineCell(kind: .hidden)
+          MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell("2", kind: .n2); MineCell("1", kind: .n1); MineCell(kind: .open); MineCell(kind: .open); MineCell("1", kind: .n1); MineCell(kind: .flag); MineCell(kind: .hidden)
+          MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell("1", kind: .n1); MineCell(kind: .open); MineCell("1", kind: .n1); MineCell("3", kind: .n3); MineCell(kind: .hidden); MineCell(kind: .hidden)
+          MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell(kind: .hidden); MineCell("2", kind: .n2); MineCell("1", kind: .n1); MineCell("1", kind: .n1); MineCell("1", kind: .n1); MineCell(kind: .hidden); MineCell(kind: .hidden)
+        }
+      }
+    }
+    .position(x: 664, y: 398)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartButton()
+    TaskbarButton("Exploring - (C:)", systemImage: "explorer")
+    TaskbarButton("Letter - WordPad", systemImage: "wordpad")
+    TaskbarButton("Minesweeper", systemImage: "minesweeper").selected()
+    Tray {
+      TrayIcon("volume")
+      Clock("11:07 AM")
+    }
+  }
+}

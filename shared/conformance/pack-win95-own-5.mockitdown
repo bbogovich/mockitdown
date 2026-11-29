@@ -1,16 +1,16 @@
-// win95 own elements: TabPage, Taskbar, TaskbarButton, TextBox, ToolBar, ToolBarButton, ToolTip, TrackBar, Tray, TrayIcon, TreeView, TreeViewItem
+// win95 own elements: ScrollBar, ScrollCorner, StartButton, StartMenu, StartMenuItem, StaticText, StatusBar, StatusBarPanel, TabControl, TabPage, Taskbar, TaskbarButton
 VStack(alignment: .leading, spacing: 12) {
+  ScrollBar()
+  ScrollCorner()
+  StartButton()
+  StartMenu() { Text("Content"); Button("Action") }
+  StartMenuItem("Title")
+  StaticText("Content")
+  StatusBar() { Text("Content"); Button("Action") }
+  StatusBarPanel("Content")
+  TabControl() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
   TabView { TabPage("Inbox") { Text("Inbox content") }; TabPage("Archive") { Text("Archive content") } }
   Taskbar() { Text("Content"); Button("Action") }
   TaskbarButton("Label")
-  TextBox("Placeholder")
-  ToolBar() { Button("Save"); Button("Share") }
-  ToolBarButton("Label")
-  ToolTip("Text") { Text("Content"); Button("Action") }
-  TrackBar()
-  Tray() { Text("Content"); Button("Action") }
-  TrayIcon("star")
-  TreeView() { TreeItem("Folder") { TreeItem("File") } }
-  TreeViewItem("Label")
 }
 .padding()

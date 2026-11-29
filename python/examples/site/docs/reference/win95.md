@@ -4,7 +4,7 @@
 
 **Imitates:** Windows 95 · Win32 shell and common controls (Windows Standard colour scheme) Windows 95 (1995) · **Pack id:** `win95` · **Selected by:** `pack="win95"`, `import Windows95`, `import Win95`, `import Win32` · **Default device:** desktop (window chrome)
 
-63 own elements, plus 133 core elements in this pack's style.
+74 own elements, plus 133 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -51,6 +51,20 @@ Taskbar clock
 
 ```mockitdown pack="win95" device="fit" source="true"
 Clock()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `ColorBox`
+
+Paint's colour box: the foreground and background colours, then 28 colours in two rows (colors:, selection:)
+
+<p class="ref-props">role <code>swatches</code> · defaults <code>variant: &quot;paint&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+ColorBox(colors: ["#000000", "#808080", "#800000", "#808000", "#008000", "#008080", "#000080", "#ffffff", "#c0c0c0", "#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff"], selection: "#000000")
 ```
 
 </div>
@@ -207,6 +221,20 @@ A menu-bar title with its menu dropped down: MenuBar { DropDownMenu("File") { Me
 
 ```mockitdown pack="win95" device="fit" source="true"
 DropDownMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FaceButton`
+
+Minesweeper's smiley button between the counters, 24 × 24
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>iconOnly: True</code>, <code>label: &quot;New game&quot;</code>, <code>systemImage: &quot;smiley&quot;</code>, <code>variant: &quot;face&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+FaceButton()
 ```
 
 </div>
@@ -378,6 +406,58 @@ HStack(alignment: .top, spacing: 24) {
 
 <div class="ref-card" markdown>
 
+### `MineCell`
+
+A Minesweeper square, 16 × 16: kind: .hidden (raised), .flag, .open (empty), .n1 … .n8 with the count in its colour (MineCell("3", kind: .n3)), .mine, .exploded
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>kind: &quot;hidden&quot;</code>, <code>variant: &quot;minecell&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+MineCell("3", kind: .n3)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MineCounter`
+
+Minesweeper's mine counter or timer: three red digits on black, sunken
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>content: &quot;000&quot;</code>, <code>variant: &quot;led&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+MineCounter("010")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MineField`
+
+Minesweeper's board in its sunken well: MineCells nine to a row (the Beginner board)
+
+<p class="ref-props">role <code>grid</code> · defaults <code>columns: 9</code>, <code>spacing: 0</code>, <code>variant: &quot;minefield&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+MineField() {
+  MineCell(kind: .hidden)
+  MineCell(kind: .flag)
+  MineCell("1", kind: .n1)
+  MineCell("2", kind: .n2)
+  MineCell("3", kind: .n3)
+  MineCell(kind: .open)
+  MineCell(kind: .mine)
+  MineCell(kind: .exploded)
+  MineCell(kind: .hidden)
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `Monitor`
 
 The monitor preview in Display Properties: a grey bezel around its child (the screen)
@@ -456,6 +536,41 @@ Round sunken option button (also RadioButton)
 
 ```mockitdown pack="win95" device="fit" source="true"
 OptionButton("Label")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PaintTool`
+
+A Paint tool, 25 × 25: systemImage: one of freeSelect, select, eraser, fill, pick, magnifier, pencil, brush, airbrush, text, line, curve, rectangle, polygon, ellipse, roundRect; .selected() is pressed
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>iconOnly: True</code>, <code>variant: &quot;painttool&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+PaintTool(systemImage: "brush").selected()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PaintToolBox`
+
+Paint's tool box: sixteen PaintTools in two columns above the sunken options box
+
+<p class="ref-props">role <code>grid</code> · defaults <code>columns: 2</code>, <code>spacing: 0</code>, <code>variant: &quot;painttools&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+PaintToolBox() {
+  PaintTool(systemImage: "freeSelect")
+  PaintTool(systemImage: "select")
+  PaintTool(systemImage: "eraser")
+  PaintTool(systemImage: "fill")
+  PaintTool(systemImage: "pencil")
+  PaintTool(systemImage: "brush").selected()
+}
 ```
 
 </div>
@@ -583,6 +698,34 @@ RadioButtonList("Label", options: ["Small", "Medium", "Large"], selection: "Medi
 
 <div class="ref-card" markdown>
 
+### `RichEdit`
+
+WordPad's document: a rich-edit control filling its window, Times New Roman on white
+
+<p class="ref-props">role <code>textfield</code> · arguments <code>text</code> · defaults <code>kind: &quot;multiline&quot;</code>, <code>variant: &quot;richedit&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+RichEdit(text: "Dear Ana, the harbour photographs are ready.").frame(width: 260, height: 80)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Ruler`
+
+WordPad's ruler: the inch marks on white between the margins, the indent markers at the left
+
+<p class="ref-props">role <code>divider</code> · defaults <code>kind: &quot;ruler&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+Ruler().frame(width: 300)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `ScrollBar`
 
 ScrollBar(value: 0.3, orientation: .vertical) — dithered track, arrow buttons and a square thumb
@@ -613,7 +756,7 @@ ScrollCorner()
 
 ### `StartButton`
 
-The raised bold Start button with a neutral glyph; .selected() while the menu is open
+The raised bold Start button with the Windows logo; .selected() while the menu is open
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Start&quot;</code>, <code>systemImage: &quot;start&quot;</code></p>
 
@@ -627,9 +770,9 @@ StartButton()
 
 ### `StartMenu`
 
-The Start menu with the vertical side banner: StartMenu("Workspace", subtitle: "95") { StartMenuItem… }
+The Start menu with the vertical Windows 95 banner: StartMenu { StartMenuItem… } (the banner is the title and subtitle, Windows and 95 by default)
 
-<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>subtitle: &quot;95&quot;</code>, <code>title: &quot;Workspace&quot;</code></p>
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>subtitle: &quot;95&quot;</code>, <code>title: &quot;Windows&quot;</code></p>
 
 ```mockitdown pack="win95" device="fit" source="true"
 StartMenu() { Text("Content"); Button("Action") }
@@ -910,6 +1053,20 @@ HStack(alignment: .top, spacing: 24) {
 
 <div class="ref-card" markdown>
 
+### `WindowsLogo`
+
+The Windows logo of the Start button: the waving flag in red, green, blue and yellow (16 × 14), masked from SVG in the pack stylesheet
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;windowsLogo&quot;</code>, <code>variant: &quot;logo&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+WindowsLogo()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `Wizard`
 
 Wizard page: the picture panel at left (systemImage:), title and body at right, actions: { < Back · Next > · Cancel } under an etched line
@@ -918,6 +1075,20 @@ Wizard page: the picture panel at left (systemImage:), title and body at right, 
 
 ```mockitdown pack="win95" device="fit" source="true"
 Wizard("Title") { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Workspace`
+
+Paint's dark grey workspace around the picture: Workspace { Canvas { … }.frame(width:height:) }
+
+<p class="ref-props">role <code>zstack</code> · defaults <code>alignment: &quot;topLeading&quot;</code>, <code>variant: &quot;paint&quot;</code></p>
+
+```mockitdown pack="win95" device="fit" source="true"
+Workspace() { Canvas { Rectangle().fill("#a6caf0").frame(width: 120, height: 60).position(x: 60, y: 30) }.frame(width: 120, height: 60) }.frame(width: 200, height: 100)
 ```
 
 </div>

@@ -1,8 +1,9 @@
-// win95 own elements: CascadeMenu, CheckBox, Clock, ComboBox, ContextMenu, ControlPanelItem, CopyAnimation, DateTimePicker, DefaultButton, Desktop, DesktopIcon, DialogBody
+// win95 own elements: CascadeMenu, CheckBox, Clock, ColorBox, ComboBox, ContextMenu, ControlPanelItem, CopyAnimation, DateTimePicker, DefaultButton, Desktop, DesktopIcon
 VStack(alignment: .leading, spacing: 12) {
   CascadeMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
   CheckBox("Label")
   Clock()
+  ColorBox(colors: ["#000000", "#808080", "#800000", "#808000", "#008000", "#008080", "#000080", "#ffffff", "#c0c0c0", "#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff"], selection: "#000000")
   ComboBox("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   ContextMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
   ControlPanelItem("Title")
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   DefaultButton("Label")
   Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
   DesktopIcon("Title")
-  DialogBody() { Text("Content"); Button("Action") }
 }
 .padding()

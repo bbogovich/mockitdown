@@ -350,6 +350,7 @@ NOTICES = {
     "riscos": "Acorn, the Acorn logo and Archimedes are trademarks of Acorn Computers Ltd; RISC OS is a trademark of "
               "RISC OS Developments Ltd.",
     "win31": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
+    "win95": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
     "wince": "Microsoft, Windows, Windows CE, Pocket PC, ActiveSync, Outlook and the Windows logo are trademarks of "
              "the Microsoft group of companies.",
     "winxp": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
