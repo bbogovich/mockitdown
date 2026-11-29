@@ -109,7 +109,7 @@ R-EDIT-005 | requirements | active | 0.13.3 r6 | WEB.3 | The design document mod
 R-EDIT-006 | requirements | active | 0.14.5 r10 | WEB.3 | The design session and its events
 R-EDIT-007 | requirements | active | 0.13.21 r6 | WEB.3 | Undo and redo history
 R-EDIT-008 | requirements | active | 0.14.4 r7 | WEB.3 | Commands: duplicate, clipboard, move and multi-select
-R-EDIT-009 | requirements | active | 0.18.0 r9 | WEB.3 | Commands: wrap, unwrap, convert and extract component
+R-EDIT-009 | requirements | active | 0.19.1 r10 | WEB.3 | Commands: wrap, unwrap, convert and extract component
 R-EVAL-001 | requirements | active | 0.12.9 r1 | LANG.2 | Evaluation always completes
 R-EVAL-002 | requirements | active | 0.12.9 r1 | LANG.2 | What a block renders
 R-EVAL-003 | requirements | active | 0.13.24 r3 | LANG.2 | Name resolution for views
@@ -198,7 +198,7 @@ R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant aft
 R-REPO-004 | requirements | active | 0.12.17 r9 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.13.5 r5 | WEB.4 | The outline: mockitdown-outline
-R-TOOL-003 | requirements | active | 0.18.0 r12 | WEB.4 | The composite designer and its test page
+R-TOOL-003 | requirements | active | 0.19.1 r13 | WEB.4 | The composite designer and its test page
 R-TOOL-004 | requirements | active | 0.13.10 r7 | WEB.4 | The gallery: mockitdown-gallery
 R-TOOL-005 | requirements | active | 0.13.10 r6 | WEB.4 | Drag and drop onto the outline and the view
 R-TOOL-006 | requirements | active | 0.13.10 r5 | WEB.4 | New elements: sample arguments and first-text editing

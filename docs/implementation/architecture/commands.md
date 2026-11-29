@@ -1,8 +1,8 @@
 ---
 title: Commands on the selection
-impl_version: 0.3.73
+impl_version: 0.3.89
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: IMPL.COMMANDS
 ---
 
@@ -25,7 +25,7 @@ flowchart LR
   t -- "one step, one change (diff before → after), insert per new view, select" --> l[listeners]
   d -- "navigator.clipboard.writeText / readText (fallback: last copy)" --> c[(clipboard text/plain)]
   d -- "Cmd/Ctrl+G · Shift+Cmd/Ctrl+G" --> s
-  h["host menus"] -- "commands · run(name, args)" --> s
+  h["designer's commands menu · host menus"] -- "commands · commandChoices · run(name, args)" --> s
   s -- "plan (role rules, bindings) → ops" --> s
 ```
 
@@ -40,7 +40,7 @@ flowchart LR
 | `typescript/src/elements/editor.ts` | `#onClick`: Shift- or Cmd/Ctrl-click on the innermost element under the pointer |
 | `typescript/src/elements/designer-keys.ts` (#98) | `DesignerKeys.onKey` (the command keys, Cmd/Ctrl+G and Shift+Cmd/Ctrl+G with `WRAP_DEFAULT`), `#toClipboard`, `#paste`, `#copied`; `designer.ts` creates it with a `KeysHost` over itself |
 | `typescript/src/design/session.ts` (#37) | `wrap`, `unwrap`, `convert`, `extractComponent`, `commands` (`DesignCommand`, the commands on the selection enabled by `selectionCommands`), `run` (`CommandArgs`, `CommandName`), `WRAP_DEFAULT`; the private `runPlan`, which applies a plan from `command-plans.ts` (or returns `planMove`'s unchanged result); `applyOps` takes a `TextStep` (`{op: "text", edits}`, re-parsed) and a selection function; helpers `holderOf`, `article`, `collectDeclarations`, `freeNames` |
-| `typescript/src/design/command-plans.ts` (#92) | the command planners, pure functions that read the session through `PlanContext` (`selection`, `isContainer`) and return a `CommandPlan` or an `EditRefusal`, changing nothing: `selectedNodes`, `placedSelection`, `rulesFor`, `packElement`, `planWrap`, `planUnwrap`, `planConvert`, `checkExtractSelection`, `planExtract`, `accepts`; not exported from `mockitdown/design`, and it does not import `session.ts` |
+| `typescript/src/design/command-plans.ts` (#92) | the command planners, pure functions that read the session through `PlanContext` (`selection`, `isContainer`) and return a `CommandPlan` or an `EditRefusal`, changing nothing: `selectedNodes`, `placedSelection`, `rulesFor`, `packElement`, `planWrap`, `planUnwrap`, `planConvert`, `checkExtractSelection`, `planExtract`, `accepts`, `planChoices` (#132); not exported from `mockitdown/design`, and it does not import `session.ts` |
 | `typescript/src/core/roles.ts` (#37) | `labelUnderstood(pack, element, label)` and `ACTION_LABELS`: the value-independent part of R-EVAL-004.C7, which the evaluator's `understood` now calls and convert uses |
 
 ## How it works
@@ -111,6 +111,14 @@ flowchart LR
   deleteSection (with a current section), [the section commands](sections.md) of R-TOOL-014.C13.
   `run(name, args)` dispatches by name (copy returns `{text}`, `{mockup}` names the mockup to duplicate or
   delete, `{name}` the new section, `{section}` the section to delete).
+- **The choices of a prompt** (C13, #132). `commandChoices(command)` (`CommandChoices`, `planChoices`)
+  reads the active mockup's current tree and pack as `commands` does. Wrap: `VStack` and, when the
+  selection is placed and the role rules are loaded, the pack's elements in its order for which
+  `holdsChildren`, `canContain(holder of the parent, element)` and `canContain(element, node)` for each
+  selected node hold. Convert: `""` and the pack's elements other than the one selected element's own name
+  with its `role`. Extract: `Component<n>` from 1, skipping the names the mockup calls, its structs and the
+  pack's elements. The designer's commands menu fills its prompt from it, so it holds no rule
+  (A-WEB-5.K2); see [The designer element](designer.md).
 
 ## Use
 
@@ -126,6 +134,7 @@ s.convert("VBtn");                            // vuetify: same role, unknown lab
 s.extractComponent("OrderCard");              // struct OrderCard: View { … } and OrderCard() in place
 s.commands.filter((c) => c.enabled);          // a host's Edit menu
 s.run("wrap", { name: "VStack" });
+s.commandChoices("convert");                  // {value: "", choices: ["IconButton"]} for a base Button
 ```
 
 ## Tests
@@ -133,7 +142,7 @@ s.run("wrap", { name: "VStack" });
 IT-64: `typescript/tests/unit/commands.test.ts` (R-EDIT-008 TC-1), `typescript/tests/browser/commands.spec.mjs`
 (TC-2 on `pages/designer.html`, expected clipboard text `tests/browser/fixtures/copied-card.mockitdown`)
 and `python/tests/test_clipboard.py` (that text in a fence, F-19.AC10). IT-65:
-`typescript/tests/unit/restructure.test.ts` (R-EDIT-009 TC-1, TC-2) and the Cmd/Ctrl+G test of
+`typescript/tests/unit/restructure.test.ts` (R-EDIT-009 TC-1, TC-2, TC-3) and the Cmd/Ctrl+G test of
 `typescript/tests/browser/commands.spec.mjs` (TC-2). See [Testing](../testing.md).
 
 ## Debugging
@@ -165,3 +174,4 @@ and `python/tests/test_clipboard.py` (that text in a fence, F-19.AC10). IT-65:
 | 0.3.69 | 2026-11-28 | New Section and Delete Section in `commands` and `run` (R-EDIT-009.C8, R-TOOL-014.C13; #90) |
 | 0.3.71 | 2026-11-28 | `session.ts` split, part 2 of 4: the command planners in `design/command-plans.ts`, called by `DesignSession`, which applies the plans as one step and keeps every editing rule (A-WEB-5.K2); behaviour unchanged (#92) |
 | 0.3.73 | 2026-11-28 | `session.ts` split, part 4 of 4: `planDuplicate`, `planPaste`, `planMove` and `selectionCommands` in `design/command-plans.ts`, `rangeSelection` and `toggledSelection` in `session-helpers.ts`; behaviour unchanged (#94) |
+| 0.3.89 | 2026-11-29 | `commandChoices` (`planChoices`, `CommandChoices`) for the designer's command prompt; IT-65 TC-3 (R-EDIT-009.C13; #132) |

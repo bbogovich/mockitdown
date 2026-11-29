@@ -50,3 +50,14 @@ menu, built from `session.commands` each time it opens, so its order, labels, sh
 are always the session's. Commands that need a name ask for it in a small inline prompt rather than a
 dialog; New Section reuses the inline name field the canvas already has. A host may still add its own
 menus through `designer.run`.
+
+**As built (#132).** The menu lives in its own module, `designer-commands.ts`, beside the designer's
+keys, layout and toolbar. Its entries come in four groups — the selection commands, the mockup
+commands, the section commands, undo and redo — with a separator between them. A disabled entry stays in
+the menu and does nothing when activated. The menu opens with its top-left corner at the pointer (below
+the Commands button, below the selected row or outline for the keyboard) and turns to the left or
+upwards where the window has no room. Right-clicking another mockup's frame makes that mockup active.
+The prompt is prefilled and filled with suggestions from `session.commandChoices` (R-EDIT-009.C13).
+Paste from the menu takes the text the designer copied last before the clipboard, so that it works
+without the browser's clipboard permission. The sample's Inbox is in the base pack, where `Row` is an
+element, so V2 extracts into the prefilled `Component1`.

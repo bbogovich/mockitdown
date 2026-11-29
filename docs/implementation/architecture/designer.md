@@ -1,8 +1,8 @@
 ---
 title: The designer element
-impl_version: 0.3.86
+impl_version: 0.3.89
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: IMPL.DESIGNER
 ---
 
@@ -22,7 +22,8 @@ dispatch, and components joining a designer's session) and adds the session's `d
 | `src/elements/designer.ts` | `DesignerElement`, `DESIGNER_TAG`, `DESIGNER_ATTRIBUTES` (`mode`, `docked`, `import-base`, `asset-base`, `help-href`), `DESIGNER_MODES`, `DESIGNER_SLOTS`, `PREVIEW_APPEARANCES`, `designerMode(value)`, `DesignOpenError`, and, re-exported from `designer-layout.ts`, `DEFAULT_LAYOUT`, `PANEL_MIN` (120), `PANEL_MAX` (640) and the `DesignerLayout` types; the session, `open`, `run`, the slots, the modes and the event dispatch |
 | `src/elements/designer-css.ts` (#98) | `DESIGNER_CSS`, the designer's shadow-root style sheet, specific to the designer, and `designerHtml(modes, appearances)`, its shadow-root markup |
 | `src/elements/designer-layout.ts` (#98) | `DesignerLayout`, `DesignerLayoutUpdate`, `DEFAULT_LAYOUT`, `PANEL_MIN`, `PANEL_MAX`, `clampPanel`, `copyLayout`, `updateLayout(layout, value)`, `makeResizable(edge, host)` through `ResizeHost` (`layout`, `update`, `draw`), `drawLayout(parts, root, layout, preview)` |
-| `src/elements/designer-keys.ts` (#98) | `DesignerKeys`: `onKey(e)` forwarding the keys to the session, the private `#toClipboard`, `#paste` and `#copied`, through `KeysHost` (`session`, `previewing`, `diagnosticsOpen`, `problems`, `closeDiagnostics`, `history`) |
+| `src/elements/designer-keys.ts` (#98) | `DesignerKeys`: `onKey(e)` forwarding the keys to the session; `copy()`, `cut()` and `pasteLast()` for the commands menu (#132); the private `#toClipboard`, `#paste` and `#copied`, through `KeysHost` (`session`, `previewing`, `diagnosticsOpen`, `problems`, `closeDiagnostics`, `history`) |
+| `src/elements/designer-commands.ts` (#132) | `DesignerCommands`, the commands menu and its inline prompt, through `CommandsHost` (`element`, `root`, `session`, `previewing`, `run`, `copy`, `cut`, `paste`): `open(x, y, returnFocus)`, `close(refocus)`, `isOpen`, `onContextMenu(e)`, `onKey(e)`; `PROMPTED_COMMANDS`, `shortcutText(shortcut, mac)`, `isMac()` |
 | `src/elements/designer-toolbar.ts` (#98) | the toolbar and the status bar drawn as functions of the parts and the session, changing nothing: `zoomLabel`, `drawStatus` (with the private `breadcrumb`), `drawHistory`, `drawZoom`, `drawPreviewList`, `markPreview`, `drawAppearance`, `drawHelp` (#129) |
 | `src/design/session.ts` | `DesignSession.delete()`; `apply` and `delete` share `applyOp(op, select?)` |
 | `src/core/syntax/edit.ts` | `bodySiblings(tree, node)`: the statements of the body a node stands in (used by `delete`) |
@@ -30,6 +31,7 @@ dispatch, and components joining a designer's session) and adds the session's `d
 | `scripts/serve.mjs` | serves `.mkdesign` as `application/json` |
 | `pages/designer.html`, `pages/designer-sample.mkdesign` | "Designer element": the sample document (Sign in on mui/phone, Inbox on base/fit with a comment, a `let`, a `ForEach` and the button in a card in a list; unknown keys at the document and mockup levels) and an event log |
 | `tests/browser/designer.spec.mjs`, `tests/browser/fixtures/designer-deleted.mkdesign` | IT-55 (Playwright); the hand-written document after the delete |
+| `tests/browser/designer-commands-menu.spec.mjs` (#132) | IT-80 (Playwright): R-TOOL-003.TC-4 |
 
 ## Use
 
@@ -101,6 +103,28 @@ flowchart TD
   (`part="help"`, text Help) as the last child of the toolbar slot's default content, made once and
   given the new `href`; with an empty one it removes it. A slotted toolbar replaces it with the rest of
   the toolbar. The demo page sets it to `designer-help.html` (see [The designer demo](designer-demo.md)).
+- **Commands menu** (C19-C22, #132, `designer-commands.ts`): the toolbar's Commands button (part
+  `commands`, `aria-haspopup="menu"`, `aria-expanded`, hidden in Preview) opens the menu below it; the
+  designer's `contextmenu` listener opens it at the pointer when the composed path passes through a
+  canvas, editor or outline on its session (not a text field, not Preview), after selecting the node
+  under the pointer — the editor's innermost `data-mkd-derived`/`data-mkd-node` element through
+  `session.nodeFor`, an outline row's `node`, or another frame's mockup made active — unless it is
+  already selected; Shift+F10 and the ContextMenu key (the designer's `keydown`, before `DesignerKeys`)
+  open it below the outline's first selected row or the editor's first `selection` outline, and the
+  `contextmenu` the key may fire within 500 ms is only suppressed. Each opening redraws one `menuitem`
+  per `session.commands` entry (`data-command`, parts `command-item`, `command-label`,
+  `command-shortcut`, `aria-keyshortcuts`, `aria-disabled`) with a separator between the selection,
+  mockup, section and history groups, places the menu (absolute in the host, moved left or up to stay in
+  the window, at most the window's height, scrolling) and focuses the first enabled entry. Keys inside
+  the menu are handled there and stop propagating. A `pointerdown` outside (capture, on the window),
+  Esc, Tab and a mode change (`#drawMode`) close it and focus the element that had the focus before; a
+  `focusout` to outside the designer closes it without moving the focus. Running an entry closes the
+  menu first, then calls the designer's `copy`, `cut`, `pasteLast` (its last copy, else the
+  clipboard) or `designer.run(name)` (New Section opens the canvas's name field). Wrap, Convert and
+  Extract open the prompt (part `command-prompt`, a `role="dialog"` with a labelled `input`, part
+  `command-field`, a `datalist` and the `command-error` alert) in the menu's place, prefilled and
+  suggesting `session.commandChoices(name)` (R-EDIT-009.C13); Enter runs `designer.run(name, {name})`
+  and shows a refusal's `error`, Esc cancels. The field takes the focus before the menu hides.
 - **Toolbar and status** (C10, C12): `#drawState` (`drawStatus`, `designer-toolbar.ts`) after `active`, `select`, `change`, `diagnostics` and
   `rename`: the active mockup's name, `mockupPack`, its `device` option else `registry.get(pack).device`,
   `N diagnostics` from `session.diagnostics`, and one crumb button per view node from the top level to
@@ -116,6 +140,10 @@ flowchart TD
 - Delete does nothing: the focus is not in the outline or the view, nothing is selected, the mode is
   Preview, or the mockup's code does not parse (`session.delete()` returns the refusal).
 - Panel sizes look wrong: read `designer.layout` and the main grid's `gridTemplateColumns`.
+- The commands menu does not open on a right-click: the target is not in a canvas, editor or outline on
+  the designer's session, it is a text field, or the mode is Preview. An entry is greyed out: read
+  `designer.session.commands` for its `enabled`; a prompt offers nothing: `session.commandChoices(name)`.
+- In Playwright, clicking an `aria-disabled` menu entry needs `{force: true}`.
 
 ## Revision history
 
@@ -135,3 +163,4 @@ flowchart TD
 | 0.3.65 | 2026-11-28 | The components find its session through the shared `findDesignerSession` (`session-link.ts`) (#89) |
 | 0.3.77 | 2026-11-28 | `elements/designer.ts` split: the style sheet and the markup into `designer-css.ts`, the layout and the resizers into `designer-layout.ts`, the keys and the clipboard into `designer-keys.ts`, the toolbar and the status bar into `designer-toolbar.ts`; designer.ts 563 lines (was 911), behaviour unchanged (#98) |
 | 0.3.86 | 2026-11-28 | The Help link: `help-href`, `helpHref`, `drawHelp`, part `help` (R-TOOL-003.C18); see [The designer demo](designer-demo.md) (#129) |
+| 0.3.89 | 2026-11-29 | The commands menu: `designer-commands.ts` (`DesignerCommands`), the Commands button (part `commands`), the right-click, Shift+F10 and ContextMenu menu on the canvas and the outline, the inline prompt (parts `command-menu`, `command-prompt`, `command-error`), `DesignerKeys.copy`, `cut`, `pasteLast`, IT-80 (R-TOOL-003.C19-C22; #132) |

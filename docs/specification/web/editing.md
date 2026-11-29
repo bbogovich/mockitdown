@@ -1,6 +1,6 @@
 ---
 title: "Editing core"
-spec_version: 0.18.0
+spec_version: 0.19.1
 status: draft
 updated: 2026-11-29
 page_id: WEB.3
@@ -832,6 +832,13 @@ contain itself. The role checks look past an `if` and a `ForEach` to the element
 children, as a drop does. `session.commands` reports wrap as enabled when wrapping in a `VStack`, the
 designer's Cmd/Ctrl+G, would be accepted.
 
+**As built (#132).** The designer's commands menu (R-TOOL-003.C22) asks Wrap in Stack, Convert To… and
+Extract Component… for their name in an inline prompt, and takes what to prefill and suggest from
+`session.commandChoices`, so that the role rules stay in the session (A-WEB-5.K2): for two buttons in a
+`VStack` of the base pack, wrap suggests the stacks, groups, cards, forms and sections that may stand
+there and hold a button; convert of a base `Button` suggests `IconButton`; extract offers `Component1`,
+or the next number when the mockup already uses that name.
+
 **R-EDIT-009.TC-1 — Restructuring commands**
 
 `node:test` (`typescript/tests/unit/restructure.test.ts`, IT-65), every expected code written by hand:
@@ -859,6 +866,18 @@ IT-65) on `pages/designer.html`: with the Inbox title and list selected, Cmd/Ctr
 `VStack` (hand-written code), Shift+Cmd/Ctrl+G unwraps back to the sample with both selected, and
 Cmd/Ctrl+Z undoes the unwrap.
 
+**R-EDIT-009.TC-3 — The choices of a command's prompt**
+
+`node:test` (`typescript/tests/unit/restructure.test.ts`, "TC-3", IT-65): with nothing selected,
+`commandChoices` gives `VStack` and no choices for wrap, `""` for convert, `Component1` for extract
+component, and nothing for another or an unknown command. For two buttons in a base `VStack`, wrap's
+choices hold `VStack`, `HStack`, `ZStack`, `ScrollView`, `Group`, `Card`, `GroupBox`, `Form` and
+`Section` in the pack's order and not `Text`, `Button`, `Grid`, `List`, `Row`, `TabView` or
+`NavigationStack`, and wrapping in each choice is accepted. Convert offers `IconButton` for a `Button`,
+nothing for a `Text`, `LazyVStack` for a `VStack` and nothing for two nodes. In a mockup that declares
+`struct Component1` and calls `Component2()`, extract offers `Component3`, which `extractComponent`
+accepts.
+
 **Realizes.** F-19
 
 | | Statement |
@@ -875,12 +894,14 @@ Cmd/Ctrl+Z undoes the unwrap.
 | C10 | Each command of this requirement MUST be one undo step (R-EDIT-007). |
 | C11 | `unwrap` MUST be refused when the node's content declares a closure parameter (a `ForEach`) or a `let`, which its children could use. |
 | C12 | `wrap`, `unwrap` and `extractComponent` MUST be refused, changing nothing, when nothing is selected or a selected node is not placed among its parent's statement children. |
+| C13 | `session.commandChoices(command)` MUST return `{value, choices}` for a host's prompt of a command's `{name}`: for wrap, `VStack` and the elements of the mockup's pack, in the pack's order, that hold children (R-PACK-016.C16), that the selection's parent (past an `if` or a `ForEach`) may hold and that may hold every selected node; for convert, `""` and the pack's other elements of the one selected element's role; for extract component, the first `Component<n>`, from 1, that is not a struct of the mockup, an element of its pack or a name it calls, and no choices; and `{value: "", choices: []}` for any other command, with no choices for a selection the command cannot take. |
 | V1 | Wrapping two buttons in an `HStack`, unwrapping it, converting a `Button` to the pack's `VBtn` and extracting a card into a struct each give the expected code, render without a new diagnostic and undo to the original. |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.1 | 2026-11-29 | as built (#132): C13 session.commandChoices for the designer's command prompt, TC-3 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
 | 0.14.5 | 2026-11-28 | as built (#90): the notification kind section {section} (C4, C5), the current section of R-TOOL-014.C16 |
 | 0.14.4 | 2026-11-28 | as built (#88): TC-2's Cmd/Ctrl+D duplicate of the card names the button's copy open-copy (C2), not open-2 |
@@ -906,6 +927,7 @@ Cmd/Ctrl+Z undoes the unwrap.
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
 | 0.14.5 | 2026-11-28 | as built (#90): the notification kind section {section} (C4, C5), the current section of R-TOOL-014.C16 |
 | 0.14.4 | 2026-11-28 | as built (#88): TC-2's Cmd/Ctrl+D duplicate of the card names the button's copy open-copy (C2), not open-2 |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.1 | 2026-11-29 | `WEB.3`, `WEB.4` | The designer's commands menu as built (#132): R-TOOL-003 C19-C22, V2, TC-4 corrected; R-EDIT-009.C13 session.commandChoices, TC-3 |
 | 0.19.0 | 2026-11-29 | `PACK.1`, `PACK.5` | an SGI IRIX pack (SRC-26): IRIX 6.5 Interactive Desktop, the Indigo Magic look, as an operating-system pack (#133, #134) |
 | 0.18.1 | 2026-11-29 | `PACK.5` | win1 system examples as built (#109): R-PACK-020 C11, C12 |
 | 0.18.0 | 2026-11-29 | `WEB.2`, `WEB.3`, `WEB.4` | #132: the designer's own commands menu (SRC-25) |

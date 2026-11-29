@@ -25,3 +25,10 @@ would lose their names; extract refuses a name the mockup already calls, so the 
 contain itself. The role checks look past an `if` and a `ForEach` to the element whose rule holds the
 children, as a drop does. `session.commands` reports wrap as enabled when wrapping in a `VStack`, the
 designer's Cmd/Ctrl+G, would be accepted.
+
+**As built (#132).** The designer's commands menu (R-TOOL-003.C22) asks Wrap in Stack, Convert To… and
+Extract Component… for their name in an inline prompt, and takes what to prefill and suggest from
+`session.commandChoices`, so that the role rules stay in the session (A-WEB-5.K2): for two buttons in a
+`VStack` of the base pack, wrap suggests the stacks, groups, cards, forms and sections that may stand
+there and hold a button; convert of a base `Button` suggests `IconButton`; extract offers `Component1`,
+or the next number when the mockup already uses that name.
