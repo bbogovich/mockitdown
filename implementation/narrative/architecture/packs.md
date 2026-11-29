@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.98
+impl_version: 0.3.99
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -244,9 +244,9 @@ A pack that draws a real product's logo or icon declares one sentence naming eac
 `Pack.trademarks` (Python and TypeScript registries) is the pack's own string, else its parent's, else
 `""` (R-PACK-002.C11). `python/tools/gen_reference.py` writes it to `shared/reference/<pack>.json`
 (`trademarks`, `null` without one, R-REPO-003.C6) and ends the pack's Reference page with
-`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty-two packs
+`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty-three packs
 carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
-and `swiftui`, and `newton` (#71); `palm` (ACCESS and TCL, #72); the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `gem` (Atari
+and `swiftui`, and `newton` (#71); `palm` (ACCESS and TCL, #72); the Microsoft packs `win31`, `win95`, `winxp`, `vista`, `wince` (#73) and `fluent`; `amiga`, `gem` (Atari
 and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
 Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128). Tests: IT-78.
@@ -518,6 +518,48 @@ Book's day); the example-site page `python/examples/site/docs/packs/palm.md` sho
 `PalmInfo` draws the Palm logo and `hotsync` the HotSync logo, so the pack declares its trademark notice. Tests:
 IT-75, IT-77, IT-78.
 
+## Windows CE (Pocket PC) — `shared/packs/wince/` (R-PACK-028)
+
+The third handheld pack, over existing roles with no renderer change and no stylesheet partial, in the Mobile
+group after `palm` (`KITS` in `gen_reference.py`). Every device form is the 240 × 320 colour screen at two
+points a pixel, 480 × 640 points, chrome `none` and the device's case a 12px `outline` (`case`) outside it.
+Every one-pixel rule is 2px; text is Tahoma at 22 points on a 28-point line. The tokens are the Pocket PC 2002
+default theme: the navigation bar's gradient (`nav-1` `#0a246a` to `nav-2` `#3a6ea5`, `nav-fg`), the command
+bar's grey (`cmd-bg`, `cmd-fg`), the selection (`sel`, `on-sel`), button faces with their bevel colours (`face`,
+`shadow`, `light`), white content; the dark set is a copy of the light one. Custom properties on
+`.mkd-pack-wince .mkd-frame` hold the small drawings as SVG masks (`--wc-up`, `--wc-down`, `--wc-left`,
+`--wc-right`, `--wc-check`, `--wc-x`) and the raised and sunken bevels as box shadows (`--wc-raised`,
+`--wc-sunken`).
+
+| Part | Elements (role) | Rule |
+|---|---|---|
+| Screen | `PocketPC` (canvas) | a column flex box: the navigation bar, then an unpositioned program or `TodayScreen` filling the rest, an `InputPanel` and the `CommandBar` at the bottom; an unpositioned `StartMenu` is absolute 52 points from the top at the left; a `Notification`'s layer (`data-kind="notification"`) starts 66 points down, a `MessageBox` is centred |
+| Navigation bar | `NavigationBar` (appbar, `logo: "windows-logo"`), `OkButton` (button, `variant: ok`) | 52 points of the left-to-right gradient; the appbar's logo icon is the 36-point Windows flag before the white bold 24-point title; the children (icons, the time, ok) in the actions at the right; ok a 40-point circle with a white border, `kind: "close"` its X through `--wc-x` |
+| Start menu | `StartMenu` (menu, `open: true`), `RecentPrograms` (hstack) | the standalone popup 300 points wide, framed with a 4-point grey shadow; the recent row of icon-only menu items on a rule; items 34 points tall with 32-point glyphs, the divider a grey rule |
+| Today | `TodayScreen` (vstack), `TodayItem` (listitem) | rows of a 32-point icon beside a bold title and a plain subtitle, a light rule under each; `kind: "date"` centres the date row and draws its rule in the dark blue |
+| Command bar | `CommandBar` (toolbar), `NewMenu` and `CommandBarMenu` (menu), `CommandBarButton` and `InputPanelButton` (button) | 52 points of grey with a grey and a white line at the top, no wrapping; menus open upwards (`bottom: 100%`), an open name inverted; New's arrow and the input-panel button's arrow are `--wc-up` masks (`::after`); buttons sunken when selected; the input-panel button pushed to the right (`margin-left: auto`); outside a bar a command-bar menu stacks its popup above its name (`column-reverse`) |
+| Input panel | `InputPanel` (kbd) | the default `keys` (60) on a 30-column grid of 32-point rows, 160 points tall: white keys with grey right and bottom rules on grey, the wide keys (123, ←, Tab, ], CAP, ', Shift, ↵, Ctl, áü and the space bar) spanning more, the modifier keys grey |
+| Controls | `Button`, `CheckBox`, `RadioButton`, `Edit` (textfield), `ComboBox` (select), `DateTimePicker` (datepicker) | a button's word on `face` in a 2-point black frame, inverted while pressed; square and round 26-point marks; fields white in a 2-point black frame; `.variant("document")` a borderless document area filling its parent; the end icon of a combo box or date picker a raised 32-point button (the date picker's glyph replaced by the `--wc-down` arrow) |
+| Lists, trees, tables | `ListView` (list), `TreeView` (tree), `DayStrip` (hstack) | rows 32 points tall, the selection the dark blue; tree branches a framed box with a minus or plus drawn by gradients, children on a dotted rule; table cells on light rules, the first column grey and right-aligned (Calendar's hours); the day strip's letters 24 points wide (`max-width: none`, as `base` caps a text in a row at its content), the selected one in the dark blue |
+| Tabs | `TabControl` (tabs, `placement: bottom`) | the bar after the panel under a black rule, tabs framed without a top edge, the selected one white and 2 points taller to cover the rule, the others grey |
+| Scroll bars | `ScrollBar` (slider, `variant: scrollbar`, `orientation: vertical`) | as in `palm`: a 22-point size container whose control is rotated upright, the frame unit restored from its width (`--u: calc(100cqw / 22)`); the arrow buttons framed boxes, the thumb a framed grey box on a light track |
+| Dialogs | `MessageBox` (dialog, `variant: messagebox`), `Notification` (dialog, `variant: notification`) | a 440-point grid: the title in a 40-point bar of the navigation gradient, the 40-point icon at the left of the message, the buttons centred; a notification a white bubble with rounded corners and a rotated square as its pointer, its title bold beside the icon, its buttons at the right |
+
+The period (R-PACK-031): `truecolor` (the 16-bit screen), 46 full-colour glyphs (the Windows flag, the
+programs of the Start menu, documents, folders, the alert icons, the formatting and Calendar view buttons, the
+arrows), the core icons mapped to them, no magnifier, `text` for the rest and `photo` pictures; the end of
+`pack.css` draws a segmented picker as round radio marks, a switch as a check box, a stepper as two framed
+buttons and a toast as a centred frame. The shared `admin-console`, `kanban-board`, `product-page`,
+`dashboard`, `data-table`, `chat`, `mail-client`, `calendar` and `list-detail` omit `wince` in
+`shared/patterns/index.json`: on a 240-pixel screen their desktop layouts have no faithful form. The gallery
+examples, all with `packs: ["wince"]`, device `phone` and chrome `none`, are
+`shared/patterns/wince-desktop.mockitdown` (the Today screen with the Start menu, also the conformance case
+`wince-screen`), `wince-running.mockitdown` (Pocket Word with the input panel) and `wince-calendar.mockitdown`
+(Calendar's day with a reminder); the example-site page `python/examples/site/docs/packs/wince.md` shows all
+three and the controls. The navigation bar draws the Windows flag, so the pack declares its trademark notice.
+The element samples are at most 300 points wide, so the gallery's cards show them whole. Tests: IT-75, IT-77,
+IT-78.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -558,4 +600,5 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.95 | 2026-11-29 | RISC OS 3: the `riscos` pack, its glyphs, period, examples and trademark notice (R-PACK-024, R-PACK-008.C13, #69) |
 | 0.3.96 | 2026-11-29 | BeOS R5 section: devices, tokens, the Deskbar and the BeOS logo, the tab, Tracker views, controls, alerts, period and examples; twenty packs with a notice (#70) |
 | 0.3.97 | 2026-11-29 | Apple Newton section: devices, the case, tokens, the button bar, Notepad, status bars, Extras drawer, Dates, slips, controls and keyboard, period with six omitted shared examples, examples and the Newton logo; twenty-one packs with a notice (#71) |
+| 0.3.99 | 2026-11-29 | Windows CE (Pocket PC) section: the screen and case, the Pocket PC 2002 theme repeated in dark, the navigation bar and ok, the Start menu, the Today screen, the command bar and input panel, controls, lists, tabs, the scroll bar, dialogs, period with nine omitted shared examples, examples and the Windows logo; twenty-three packs with a notice (#73) |
 | 0.3.98 | 2026-11-29 | Palm OS section: the face and case, tokens with the silkscreen kept in dark, form title tabs, the Launcher, buttons and triggers, fields, tables, the upright scroll bar and its frame unit, menus, alerts and keyboard, period with nine omitted shared examples, examples and the Palm and HotSync logos; twenty-two packs with a notice (#72) |

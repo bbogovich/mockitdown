@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.19.9
+spec_version: 0.19.10
 status: draft
 updated: 2026-11-29
 page_id: PACK.5
@@ -951,40 +951,87 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack): `wince`'s `pack.json` has the
-   `framework`, `version` and import modules of C1, the default device, size and chrome of C2, the
-   light and dark tokens of C3, and every element C8 names (C1, C2, C3, C8).
+1. `python/tests/test_retro_packs.py` (one test class per pack, here `WincePackTests`): `wince`'s `pack.json` has
+   the `framework`, `version` and import modules of C1, the default device, sizes and chrome of C2 (480 × 640
+   for every form, chrome `none`), the light tokens of C3 (`bg` white, `fg` black, `nav-1`, `nav-2`, `nav-fg`,
+   `cmd-bg`, `cmd-fg`, `sel`, `on-sel`, `accent`, the menu and field colours, `face`, `shadow`, `case`
+   `#2e3138`), a font starting with `Tahoma` and ending in `sans-serif`, dark tokens equal to the light ones,
+   and every element C8 names with its role; the `NavigationBar` draws the `windows-logo` glyph before its
+   title, its sample holding the connectivity and speaker icons, the time and the `OkButton` after it;
+   `OkButton()` is the `ok` variant reading "ok", and `kind: "close"` reaches the markup; the `StartMenu` sample
+   is open, its `RecentPrograms` before Today, its last four items Programs, Settings, Find and Help after the
+   divider, with the program glyphs; the `TodayScreen` sample holds the date row (`kind: "date"`) and the
+   Windows flag, owner, calendar, inbox and tasks glyphs in that order; the `CommandBar` sample holds New
+   (`kind: "new"`), Edit and Tools before the input-panel button (`kind: "sip"`), and the `CommandBarMenu`
+   sample is open without a caret; the `TabControl` sample places three tabs at the bottom; the `MessageBox`
+   sample is a `messagebox` titled "Pocket Word" with the `alert-question` glyph, the `Notification` sample a
+   `notification` with Dismiss; `InputPanel()` draws 60 keys, rows starting at 123, Tab, CAP, Shift and Ctl;
+   the scroll bar, document edit, combo box arrow and date picker render; the stylesheet holds the parts of C3
+   to C8; the pack is placed after `palm` in the Mobile group (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` renders the pack's gallery example and its element
-   samples and asserts, through computed styles and element geometry: the `NavigationBar` background is a gradient starting at `rgb(10, 36, 106)`; the `CommandBar` is at the bottom with its keyboard button at the right; a `TabControl`'s tabs are below its pages (C4, C5, C6, C7).
+3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: wince shows the Today screen, the Start menu, the
+   navigation and command bars …") renders the pack's gallery examples and its element samples and asserts,
+   through computed styles and element geometry: the screen's client size is 480 × 640 inside an outline, its
+   background white; the `NavigationBar` 52 points tall at the top, its background a gradient from
+   `rgb(10, 36, 106)` to `rgb(58, 110, 165)`, its title white and bold, the flag at its left before the title
+   and the actions at its right; the ok button a circle at the right of the bar; the `CommandBar` 52 points
+   tall at the bottom, `rgb(214, 211, 206)`, New at its left with its arrow drawn and the input-panel button at
+   its right; the Start menu white and framed, just below the bar at the left and above the command bar, the
+   recent icons at its top, Programs, Settings, Find and Help last after the separator; the Today rows with
+   their icons left of their text; a button grey with a two-point frame, a check box square, a radio button
+   round, an edit box white with a black frame, a combo box's arrow at its right, a list's selection the dark
+   blue with white text, a scroll bar upright; a tab control's tabs below its page, the selected one white, the
+   others grey; a message box framed, its title bar the blue gradient across its width, its icon at the left;
+   a command bar menu opening above its name; in dark the same white screen and blue bar (C2–C8).
 4. The conformance case `wince-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["wince"]`
    and renders in the Examples tab without a diagnostic (C9).
+6. `python/tests/test_retro_packs.py` (`WincePackTests`): the pack's own examples are, in index order,
+   `wince-desktop`, `wince-running` and `wince-calendar`, each with `packs: ["wince"]`, device `phone`, chrome
+   `none` and a title starting "Pocket PC 2002: " (the mimics naming Pocket Word and Calendar), holding the
+   parts C9 and C11 name and rendering light and dark without a diagnostic; each has one navigation bar before
+   one command bar; the omitted shared examples of C12; the period of C12 (`truecolor`, the mapped icons, no
+   magnifier, text fallback, `photo`); the `windows-logo` glyph drawn by the `NavigationBar` and the notice of
+   C13; the example-site page holds both examples' bodies. `SystemExamplesTests` lists `wince` in its built and
+   running packs (R-PACK-008.TC-2); `test_period.py` no longer counts `wince` pending; `TrademarkTests` finds
+   `wince` drawing a logo (R-PACK-008.TC-3) (C11–C13).
+7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: wince shows applications running …"): Pocket
+   Word's white document area lies between the navigation bar and the input panel, the panel 160 points tall
+   directly above the command bar with 60 keys in five rows on `rgb(214, 211, 206)`; Calendar's day strip lies
+   directly under the navigation bar with the selected day `rgb(10, 36, 106)`, at least sixteen table cells, a
+   pressed view button, and the reminder between the navigation and command bars. `period.spec.mjs` checks
+   `wince` light and dark like every pack with a period (R-PACK-031.TC-1) (C7, C11, C12).
 
 **R-PACK-028.TC-M1 — The wince pack looks like the real system**
 
 Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and
-Examples, light and dark) beside Pocket PC 2002 screenshots and the Pocket PC 2002 emulator of eMbedded Visual Tools, and confirm each part C4, C5, C6, C7 describes is recognisable;
-record any difference in the issue as a finding (fixed in the same issue, or a follow-up bug citing the
-clause).
+Examples, light and dark) beside Pocket PC 2002 screenshots and the Pocket PC 2002 emulator of eMbedded Visual
+Tools (the Today screen, the Start menu, Pocket Word with the input panel, Calendar's day view, a reminder, a
+message box and a tabbed settings page), and confirm each part C4, C5, C6, C7 describes is recognisable; compare
+`wince-desktop`, `wince-running`, `wince-calendar` and the shared sign-in, settings and wizard with the same
+screenshots (C11, C12); record any difference in the issue as a finding (fixed in the same issue, or a
+follow-up bug citing the clause).
 
 **Realizes.** F-3
 
 | | Statement |
 |---|---|
-| C1 | The pack `wince` MUST imitate Pocket PC 2002 on Windows CE 3.0 (2001), with `framework` naming it, `version` "Pocket PC 2002", and the import modules `WindowsCE`, `PocketPC`, `WinCE` and `WindowsMobile`, listed in the Mobile group after `palm` (R-PACK-008.C9). |
-| C2 | Its default device MUST be `phone` at 480 × 640 points (the 240 × 320 screen at two points per pixel), chrome `none`. |
-| C3 | Its light tokens MUST use the Pocket PC 2002 default theme: navigation bar a dark blue gradient from `#0A246A` to `#3A6EA5` with white text, command bar light grey `#D6D3CE`, content white, selection `#0A246A` with white text, and Tahoma-like text (`Tahoma` with sans-serif fallbacks); its dark tokens MAY repeat the light ones. |
-| C4 | The navigation bar MUST run across the top: the Start flag and the title at its left, then the connectivity and speaker icons and the time, and an `ok` or close (X) button in a circle at the right for dialogs and settings. |
-| C5 | The Start menu MUST drop from the Start flag as a white list with a row of recently used icons, the program names with their icons, and Programs, Settings, Find and Help below a separator. |
-| C6 | The Today screen MUST show the date with the owner's name, then the Calendar, Inbox and Tasks summary rows, each with its icon, over a background picture or white. |
-| C7 | The command bar MUST run along the bottom with New, the menu names and the input-panel (keyboard) button at its right; tabbed forms MUST show their tabs at the bottom of the form, above the command bar. |
-| C8 | The pack MUST define at least `NavigationBar`, `StartMenu`, `TodayScreen`, `TodayItem`, `CommandBar`, `CommandBarMenu`, `InputPanel`, `OkButton`, `TabControl`, `ListView`, `TreeView`, `MessageBox`, `Notification`, `Button`, `CheckBox`, `RadioButton`, `Edit`, `ComboBox`, `DateTimePicker` and `ScrollBar`. |
-| C9 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system (a pattern of `shared/patterns/` with `"packs": ["wince"]`, R-WEB-004.C14). |
-| C10 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `wince-screen` rendering the example of the previous clause (R-REPO-004.C2). |
+| C1 | The pack `wince` MUST imitate Pocket PC 2002 on Windows CE 3.0 (2001, 240 × 320 colour), with `framework` naming it, `version` "Pocket PC 2002", and the import modules `WindowsCE`, `PocketPC`, `WinCE` and `WindowsMobile`, listed in the Mobile group after `palm` (R-PACK-008.C9). |
+| C2 | Its default device MUST be `phone` at 480 × 640 points showing the whole screen: the 240 × 320 screen at two points per pixel, chrome `none`, with the device's case (`case` `#2E3138`) drawn as an outline outside the screen (R-DEV-001.C4); the devices `tablet`, `desktop` and `wide` MUST be the same screen. |
+| C3 | Its light tokens MUST use the Pocket PC 2002 default theme: the navigation bar a dark blue gradient from `nav-1` `#0A246A` to `nav-2` `#3A6EA5` with white text (`nav-fg`), the command bar light grey (`cmd-bg` `#D6D3CE`), content white (`bg`), the selection `sel` `#0A246A` with white text (`on-sel`), button faces `face` `#D6D3CE` with the `shadow` `#808080`, and text set in `Tahoma` with sans-serif fallbacks, 22 points on a 28-point line; its dark tokens MUST repeat the light ones, as Pocket PC 2002 had no dark theme. |
+| C4 | The navigation bar (`NavigationBar`, 52 points tall) MUST run across the top: the Windows flag (the glyph `windows-logo`) and the title in white bold at its left, then its children at its right: the connectivity and speaker icons, the time and, for dialogs and settings, the `OkButton`, "ok" in white in a circle (with `kind: "close"` the X). |
+| C5 | The Start menu (`StartMenu`) MUST drop from the Start flag, below the navigation bar at the left, as a white framed list: the `RecentPrograms` row of recently used program icons first, the program names with their icons, and Programs, Settings, Find and Help below a separator. |
+| C6 | The Today screen (`TodayScreen`) MUST show, on white, the date row (`TodayItem` with `kind: "date"`, the Windows flag as its icon) and the owner's row, then the Calendar, Inbox and Tasks summary rows, each a `TodayItem` with its icon at the left of its text and a rule below it. |
+| C7 | The command bar (`CommandBar`, 52 points tall) MUST run along the bottom with New and its up arrow (`NewMenu`) at its left, the menu names (`CommandBarMenu`, opening upwards with its name inverted), the program's buttons (`CommandBarButton`, sunken when selected) and the input-panel button (`InputPanelButton`, the keyboard and its up arrow) at its right; the input panel (`InputPanel`) MUST stand above the command bar, 160 points tall, its 60 keys in five rows; tabbed forms (`TabControl`) MUST show their tabs at the bottom of the form, above the command bar, the selected tab white and joined to its page, the others grey. |
+| C8 | The pack MUST define at least `PocketPC` (the screen: the navigation bar, the program or the Today screen, the input panel and the command bar), `NavigationBar`, `OkButton`, `StartMenu`, `RecentPrograms`, `TodayScreen`, `TodayItem`, `CommandBar`, `CommandBarMenu`, `NewMenu`, `CommandBarButton`, `InputPanelButton`, `InputPanel`, `TabControl`, `ListView`, `TreeView`, `MessageBox` (a framed box, its title in a blue bar, the icon at the left of the message), `Notification` (a white bubble below the navigation bar pointing up at it), `Button` (a word on grey in a one-pixel black frame), `CheckBox`, `RadioButton`, `Edit` (white in a one-pixel black frame; `.variant("document")` a program's borderless document area), `ComboBox` and `DateTimePicker` (the arrow button at the right), `ScrollBar` (upright, the arrow buttons at its ends) and `DayStrip` (Calendar's date and week letters); its icons MUST be the pack's own full-colour glyphs. |
+| C9 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system: the pattern `wince-desktop` of `shared/patterns/` with `"packs": ["wince"]`, device `phone` and chrome `none` (R-WEB-004.C14): the Today screen with the date, the owner, the next appointment, the unread messages and the tasks, the Start menu dropped from the flag with six recent program icons, nine programs and Programs, Settings, Find and Help, and the command bar with New and the input-panel button. |
+| C10 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `wince-screen` rendering the example of the previous clause with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file. |
+| C11 | The gallery MUST show, after `wince-desktop`, an application running and a second application mimic (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["wince"]`, device `phone` and chrome `none`: `wince-running`, Pocket Word full screen under the navigation bar with a letter in its borderless document area, the input panel up and the command bar with the Edit, Format and Tools menus, its buttons and the input-panel button pressed, and `wince-calendar`, Calendar's day view with the day strip under the navigation bar, the hours in a table, a reminder `Notification` below the bar and the Agenda, Day, Week and Month buttons in the command bar; the pack's example-site page (`packs/wince.md`, in the Mobile section) MUST show `wince-desktop` and `wince-running`. |
+| C12 | The pack MUST declare its period (R-PACK-031): the palette `truecolor` (the 16-bit colour screen), the core icons for documents and notes, people, the calendar, clocks and alarms, checklists, mail, settings, the web, folders, programs, media, messaging, pictures, the calculator, synchronising, text formatting, the keyboard, the alert icons, the check mark and the chevrons and arrows drawn as its own glyphs, no magnifier (a search field is a plain edit box), other icons as their words, and photographs shown (`photo`); the shared examples `admin-console`, `kanban-board`, `product-page`, `dashboard`, `data-table`, `chat`, `mail-client`, `calendar` and `list-detail` MUST omit the pack (R-PACK-031.C6), as a 240-pixel-wide handheld screen had no faithful form of them, and the others MUST be shown in the pack's own controls. |
+| C13 | The pack MUST draw the Windows flag as its glyph `windows-logo` (ADR-16), shown by the `NavigationBar` as its Start flag, and declare the notice "Microsoft, Windows, Windows CE, Pocket PC, ActiveSync, Outlook and the Windows logo are trademarks of the Microsoft group of companies." (R-PACK-008.C11). |
 | V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, and its key colours and parts are present. |
 
 ---
@@ -1294,6 +1341,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.10 | 2026-11-29 | as built (#73): the wince pack built: the 480 x 640 screen with the case outside on every form, the Pocket PC 2002 theme repeated in dark, the navigation bar with the Windows flag and ok, the Start menu with its recent programs, the Today screen, the command bar with New, its menus and the input-panel button, the input panel, bottom tabs, message boxes and notifications, the added elements, the examples wince-desktop (wince-screen), wince-running and wince-calendar, the period with nine shared examples omitted, the Windows logo and its notice; TC-1, TC-M1 |
 | 0.19.9 | 2026-11-29 | as built (#72): the palm pack built: the 320 x 440 face with the case outside on every form, the LCD greys and the inverted backlit screen, the silkscreen kept in dark, form title tabs, the Launcher with the battery gauge, buttons, push buttons, triggers, fields, menus, scroll bars and alerts, the added elements, the examples palm-desktop (palm-screen), palm-running and palm-datebook, the period with nine shared examples omitted, the Palm and HotSync logos and their notice; TC-1, TC-M1 |
 | 0.19.8 | 2026-11-29 | as built (#71): the newton pack built: the 320 x 480 screen upright with the case outside, the other forms on their side, the LCD tones and the backlit screen, the button bar with the keyboard and clock, the Notepad, status bars, slips, pickers, the Extras drawer, Dates and the keyboard, the added elements, the examples newton-desktop (newton-screen), newton-running and newton-dates, the period with six shared examples omitted, the logo and its notice; TC-1, TC-M1 |
 | 0.19.7 | 2026-11-29 | as built (#70): the beos pack built: the 1024 x 768 screen with the bezel outside, the BeOS R5 colours repeated in dark, the tab and document window, the Deskbar with the real BeOS logo and the tray below it, the controls and Tracker views, the added elements, the examples beos-desktop (beos-screen), beos-running and beos-mediaplayer, the period, the logo and its notice; TC-1, TC-M1 |
@@ -1315,6 +1363,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.19.9 | 2026-11-29 | as built (#72): the palm pack built: the 320 x 440 face with the case outside on every form, the LCD greys and the inverted backlit screen, the silkscreen kept in dark, form title tabs, the Launcher with the battery gauge, buttons, push buttons, triggers, fields, menus, scroll bars and alerts, the added elements, the examples palm-desktop (palm-screen), palm-running and palm-datebook, the period with nine shared examples omitted, the Palm and HotSync logos and their notice; TC-1, TC-M1 |
 | 0.19.8 | 2026-11-29 | as built (#71): the newton pack built: the 320 x 480 screen upright with the case outside, the other forms on their side, the LCD tones and the backlit screen, the button bar with the keyboard and clock, the Notepad, status bars, slips, pickers, the Extras drawer, Dates and the keyboard, the added elements, the examples newton-desktop (newton-screen), newton-running and newton-dates, the period with six shared examples omitted, the logo and its notice; TC-1, TC-M1 |
 | 0.19.7 | 2026-11-29 | as built (#70): the beos pack built: the 1024 x 768 screen with the bezel outside, the BeOS R5 colours repeated in dark, the tab and document window, the Deskbar with the real BeOS logo and the tray below it, the controls and Tracker views, the added elements, the examples beos-desktop (beos-screen), beos-running and beos-mediaplayer, the period, the logo and its notice; TC-1, TC-M1 |
 | 0.19.6 | 2026-11-29 | as built (#69): the riscos pack built — mode 20 devices with the bezel outside, the sixteen Wimp colours (cream #EEEEBB focus, mid grey #999999 wells) repeated in dark, the icon bar's places, window furniture and focus, menu, save box and control forms, the elements DiscIcon, TaskManagerIcon, BumpIcon and Toolbox, the examples riscos-desktop (riscos-screen), riscos-running and riscos-draw, the period, the Acorn logo and its notice; TC-1, TC-M1 |

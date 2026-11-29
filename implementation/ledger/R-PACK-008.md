@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.19.8
+version: 0.19.9
 date: 2026-11-29
-issue: 72
+issue: 73
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 72
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.9 | 2026-11-29 | implemented | #73 | wince shipped (C8), placed after palm in the Mobile group (C9), its desktop, running and Calendar examples (C10), the Windows logo and its notice (C11, C13) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.8 | 2026-11-29 | implemented | #72 | palm shipped (C8), placed after newton in the Mobile group (C9), its desktop, running and Date Book examples (C10), the Palm logo and its notice (C11, C13) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.7 | 2026-11-29 | implemented | #71 | newton shipped (C8), placed after android in the Mobile group (C9), its desktop, running and Dates examples (C10), the Newton logo and its notice (C11, C13) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.6 | 2026-11-29 | implemented | #70 | beos shipped (C8), placed after win95 in the Retro group (C9), its desktop, running and MediaPlayer examples (C10), the BeOS logo and its notice (C11, C13) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

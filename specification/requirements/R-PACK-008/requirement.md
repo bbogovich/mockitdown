@@ -2,8 +2,8 @@
 id: R-PACK-008
 title: Shipped packs
 status: active
-version: 0.19.9
-rev: 16
+version: 0.19.10
+rev: 17
 page: PACK.1
 slot: reqs
 order: 8
@@ -11,7 +11,7 @@ source: [SRC-2, SRC-4, SRC-5, SRC-6, SRC-7, SRC-18, SRC-22, SRC-23, SRC-26]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-13, ADR-16, ADR-25]
-hash: 843584a7e0f7
+hash: 1eb20e8e25a8
 refs: [ADR-16, F-14, R-PACK-010, R-PACK-019, R-PACK-022, R-PACK-023, R-PACK-024, R-PACK-025, R-PACK-026, R-PACK-027, R-PACK-028, R-PACK-029, R-PACK-031, R-PACK-032, R-PACK-033, R-WEB-004]
 ---
 
@@ -26,6 +26,6 @@ C8: mockitdown MUST also ship the retro packs `gem` (R-PACK-022), `geos` (R-PACK
 C9: The Retro group MUST list its packs in this order: `nls`, `xerox-star`, `lisa`, `mac-classic`, `gem`, `win1`, `geos`, `win2`, `amiga`, `gsos`, `nextstep`, `riscos`, `win31`, `irix`, `win95`, `beos`, `macos9`, `cde`, `aqua`, `winxp`, `vista` (by the year each system first appeared); the Mobile group MUST list `swiftui`, `android`, `newton`, `palm`, `wince`, `blackberry`.
 C10: The gallery MUST show, for every operating-system pack of C12, at least two examples of its own before the shared ones: a full desktop — the system's desktop (a handheld's home screen or launcher) with its file manager or launcher window, its menu bar or taskbar, and its disk or volume icons and Trash where the system has them — and the same desktop with applications running on it (on a single-tasking handheld, an application open over the system's own status area); at least two of the pack's own examples MUST mimic applications that were well known on that system, named descriptively in the entry's title; each is a pattern of `shared/patterns/` whose index entry names the pack (R-WEB-004.C14), and the pack's page on the example site MUST show the full desktop and the desktop with running applications. The pack's own requirement names its examples; for `nls` the examples are those of R-PACK-032.
 C11: A pack that draws a trademarked logo or icon (ADR-16.D1) MUST declare a `trademarks` notice in its `pack.json`, one string naming each mark and its owner (for example "Apple, the Apple logo and Macintosh are trademarks of Apple Inc."), the marks drawn from SVG or CSS in the pack's own files (ADR-16.D4); the gallery shows it in the pack's facts (R-WEB-004.C35) and the example site under a closing "Trademarks" heading, the last section of the pack's Reference page.
-C13: The packs `lisa`, `mac-classic`, `gem`, `geos`, `gsos`, `amiga`, `nextstep`, `riscos`, `win31`, `irix`, `win95`, `beos`, `macos9`, `aqua`, `winxp`, `vista`, `newton`, `palm`, `fluent`, `swiftui`, `android`, `gtk` and `kde-plasma` MUST declare a `trademarks` notice (C11).
+C13: The packs `lisa`, `mac-classic`, `gem`, `geos`, `gsos`, `amiga`, `nextstep`, `riscos`, `win31`, `irix`, `win95`, `beos`, `macos9`, `aqua`, `winxp`, `vista`, `newton`, `palm`, `wince`, `fluent`, `swiftui`, `android`, `gtk` and `kde-plasma` MUST declare a `trademarks` notice (C11).
 C12: The operating-system packs MUST be every retro pack of C7 and C8 other than the hidden ones, every handheld pack of C8, and `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma`; their examples follow R-PACK-031.
 V1: `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14).
