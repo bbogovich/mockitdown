@@ -203,6 +203,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "riscos-screen": "riscos-desktop",  # R-PACK-024.C10
     "newton-screen": "newton-desktop",  # R-PACK-026.C10
     "palm-screen": "palm-desktop",  # R-PACK-027.C10
+    "wince-screen": "wince-desktop",  # R-PACK-028.C10
     "beos-screen": "beos-desktop",  # R-PACK-025.C10
     "win1-screen": "win1-calendar-cardfile",  # R-PACK-020.C10
     "gsos-screen": "gsos-finder-desktop",  # R-PACK-021.C11

@@ -1,0 +1,313 @@
+/* mockitdown pack: wince — Pocket PC 2002 on Windows CE 3.0 (Microsoft, 2001).
+ *
+ * The 240 × 320 colour screen drawn at two points a pixel (480 × 640; every one-pixel rule is 2px), in the
+ * Pocket PC 2002 default theme: the navigation bar across the top a dark blue gradient (#0A246A to #3A6EA5)
+ * with the Start flag and the title in white bold at its left and the connectivity and speaker icons, the
+ * time and the ok button at its right; the command bar along the bottom light grey (#D6D3CE) with New, the
+ * menu names, the program's buttons and the input-panel button at its right; content white, the selection the
+ * dark blue with white text, Tahoma throughout. The Start menu drops from the flag as a white framed list, the
+ * recently used icons first, Programs, Settings, Find and Help below a separator. Tabbed forms show their tabs
+ * at the bottom, above the command bar. The device's case is drawn as an outline outside the screen. Pocket PC
+ * 2002 had no dark theme: the dark appearance repeats the light one.
+ */
+
+/* ---------- frame, type and the small drawings ---------- */
+.mkd-pack-wince .mkd-frame {
+  border-radius: 0;
+  font-size: 22px;
+  line-height: 28px;
+  --wc-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 6h10L5 0z'/%3E%3C/svg%3E");
+  --wc-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z'/%3E%3C/svg%3E");
+  --wc-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10'%3E%3Cpath d='M6 0v10L0 5z'/%3E%3C/svg%3E");
+  --wc-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10'%3E%3Cpath d='M0 0v10l6-5z'/%3E%3C/svg%3E");
+  --wc-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.2l1.3-1.3 2.9 2.9 6.5-6.5L14 4.6l-7.8 7.8z'/%3E%3C/svg%3E");
+  --wc-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.6 5l1.4-1.4L8 6.6l3-3L12.4 5l-3 3 3 3-1.4 1.4-3-3-3 3L3.6 11l3-3z'/%3E%3C/svg%3E");
+  --wc-raised: inset -2px -2px 0 var(--mkd-shadow), inset 2px 2px 0 var(--mkd-light);
+  --wc-sunken: inset 2px 2px 0 var(--mkd-shadow), inset -2px -2px 0 var(--mkd-light);
+}
+/* the whole screen keeps its 480 x 640 points: the device's case is drawn outside it (R-DEV-001.C4) */
+.mkd-pack-wince .mkd-frame[data-chrome="none"] { border: 0; outline: 12px solid var(--mkd-case); }
+.mkd-pack-wince .mkd-frame .mkd-screen { background: var(--mkd-bg); color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-text { color: inherit; }
+
+/* ---------- the screen: the navigation bar, the program, the input panel, the command bar ---------- */
+.mkd-pack-wince .mkd-canvas[data-el="PocketPC"] { display: flex; flex-direction: column; min-height: 0; border: 0; background: var(--mkd-bg); color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-canvas[data-el="PocketPC"] > :not([data-positioned]):not([data-el="NavigationBar"]):not([data-el="CommandBar"]):not([data-el="InputPanel"]):not([data-el="StartMenu"]):not([data-el="DayStrip"]) { flex: 1 1 auto; min-height: 0; }
+/* the Start menu drops from the flag, below the navigation bar at the left */
+.mkd-pack-wince .mkd-canvas[data-el="PocketPC"] > [data-el="StartMenu"]:not([data-positioned]) { position: absolute; top: 52px; left: 0; z-index: 6; }
+/* message boxes in the middle of the screen; notifications below the navigation bar */
+.mkd-pack-wince .mkd-layer { padding: 8px; }
+.mkd-pack-wince .mkd-layer[data-kind="notification"] { align-items: flex-start; padding: 66px 8px 0; }
+
+/* ---------- the navigation bar: the Start flag and the title, the icons, the time, ok ---------- */
+.mkd-pack-wince .mkd-appbar[data-el="NavigationBar"] {
+  flex: none;
+  align-self: stretch;
+  gap: 6px;
+  height: 52px;
+  min-height: 0;
+  padding: 0 6px 0 4px;
+  box-sizing: border-box;
+  border: 0;
+  background: linear-gradient(to right, var(--mkd-nav-1), var(--mkd-nav-2));
+  color: var(--mkd-nav-fg);
+}
+.mkd-pack-wince .mkd-appbar[data-el="NavigationBar"] .mkd-appbar__leading { gap: 0; }
+.mkd-pack-wince .mkd-appbar[data-el="NavigationBar"] .mkd-appbar__logo--icon { display: inline-flex; height: auto; }
+.mkd-pack-wince .mkd-appbar[data-el="NavigationBar"] .mkd-appbar__logo--icon .mkd-icon { width: 36px; height: 36px; }
+.mkd-pack-wince .mkd-appbar[data-el="NavigationBar"] .mkd-appbar__titles { flex: 1 1 auto; }
+.mkd-pack-wince .mkd-appbar[data-el="NavigationBar"] .mkd-appbar__title { overflow: hidden; color: var(--mkd-nav-fg); font: 700 24px/30px var(--mkd-font); text-overflow: ellipsis; }
+.mkd-pack-wince .mkd-appbar[data-el="NavigationBar"] .mkd-appbar__center { display: none; }
+.mkd-pack-wince .mkd-appbar[data-el="NavigationBar"] .mkd-appbar__actions { gap: 8px; color: var(--mkd-nav-fg); font: 400 22px/28px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-wince .mkd-appbar[data-el="NavigationBar"] .mkd-appbar__actions .mkd-icon { width: 28px; height: 28px; }
+/* the ok button: "ok" in white in a circle; kind close: the X */
+.mkd-pack-wince .mkd-button[data-variant="ok"] { width: 40px; height: 40px; min-width: 0; padding: 0; justify-content: center; border: 2px solid var(--mkd-nav-fg); border-radius: 50%; background: var(--mkd-nav-1); color: var(--mkd-nav-fg); box-shadow: none; font: 700 20px/1 var(--mkd-font); }
+.mkd-pack-wince .mkd-button[data-variant="ok"][data-kind="close"] > .mkd-button__label { display: none; }
+.mkd-pack-wince .mkd-button[data-variant="ok"][data-kind="close"]::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--wc-x) 50% 50% / 24px 24px no-repeat; mask: var(--wc-x) 50% 50% / 24px 24px no-repeat; }
+
+/* ---------- the Start menu: the recent icons, the programs, then Programs, Settings, Find and Help ---------- */
+.mkd-pack-wince .mkd-menu[data-el="StartMenu"] > .mkd-menu__popup { width: 300px; min-width: 0; margin: 0; padding: 0 0 2px; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: 4px 4px 0 var(--mkd-shadow); }
+.mkd-pack-wince .mkd-menu[data-el="StartMenu"] > .mkd-menu__popup > .mkd-menuitem { min-height: 34px; gap: 10px; padding: 0 8px; }
+.mkd-pack-wince .mkd-menu[data-el="StartMenu"] > .mkd-menu__popup > .mkd-menuitem .mkd-icon { width: 32px; height: 32px; }
+.mkd-pack-wince .mkd-hstack[data-el="RecentPrograms"] { flex: none; align-self: stretch; gap: 0; height: 48px; padding: 0 4px; box-sizing: border-box; border-bottom: 2px solid var(--mkd-divider); background: var(--mkd-menu-bg); }
+.mkd-pack-wince .mkd-hstack[data-el="RecentPrograms"] > .mkd-menuitem { min-height: 0; padding: 4px 6px; gap: 0; }
+.mkd-pack-wince .mkd-hstack[data-el="RecentPrograms"] .mkd-menuitem__label:empty { display: none; }
+.mkd-pack-wince .mkd-hstack[data-el="RecentPrograms"] .mkd-icon { width: 32px; height: 32px; }
+
+/* ---------- menus: white framed lists, the item under the stylus in the dark blue ---------- */
+.mkd-pack-wince .mkd-menu__popup { min-width: 200px; margin: 0; padding: 2px 0; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-menuitem { display: flex; align-items: center; min-height: 34px; padding: 0 12px; gap: 10px; border-radius: 0; background: transparent; color: var(--mkd-menu-fg); font: 400 22px/28px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-wince .mkd-menuitem:where([data-selected="true"], [data-state="hover"]) { background: var(--mkd-menu-sel); color: var(--mkd-on-menu-sel); }
+.mkd-pack-wince .mkd-menuitem__shortcut { margin-left: auto; color: inherit; opacity: 1; }
+.mkd-pack-wince .mkd-menuitem__icon .mkd-icon { width: 32px; height: 32px; }
+.mkd-pack-wince .mkd-menu__popup > .mkd-divider { height: 0; margin: 2px 6px; border: 0; border-top: 2px solid var(--mkd-divider); background: none; }
+.mkd-pack-wince .mkd-menu .mkd-button__caret { display: none; }
+.mkd-pack-wince .mkd-menu > .mkd-menu__trigger { height: 40px; padding: 0 10px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; font: 400 22px/28px var(--mkd-font); }
+
+/* ---------- the Today screen: the date, the owner, Calendar, Inbox and Tasks ---------- */
+.mkd-pack-wince .mkd-vstack[data-el="TodayScreen"] { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; background: var(--mkd-bg); color: var(--mkd-fg); overflow: hidden; }
+.mkd-pack-wince .mkd-listitem[data-el="TodayItem"] { align-items: flex-start; min-height: 44px; padding: 6px 8px; gap: 10px; box-sizing: border-box; border: 0; border-bottom: 2px solid var(--mkd-grid-line); border-radius: 0; background: transparent; color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-listitem[data-el="TodayItem"] .mkd-listitem__leading { flex: none; width: 32px; height: 32px; }
+.mkd-pack-wince .mkd-listitem[data-el="TodayItem"] .mkd-icon { width: 32px; height: 32px; }
+.mkd-pack-wince .mkd-listitem[data-el="TodayItem"] .mkd-listitem__title { color: var(--mkd-fg); font: 700 22px/28px var(--mkd-font); }
+.mkd-pack-wince .mkd-listitem[data-el="TodayItem"] .mkd-listitem__subtitle { color: var(--mkd-fg); font: 400 22px/28px var(--mkd-font); }
+.mkd-pack-wince .mkd-listitem[data-el="TodayItem"][data-kind="date"] { align-items: center; border-bottom-color: var(--mkd-nav-1); }
+
+/* ---------- the command bar: New, the menus, the buttons, the input-panel button ---------- */
+.mkd-pack-wince .mkd-toolbar[data-el="CommandBar"] {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0;
+  height: 52px;
+  min-height: 0;
+  padding: 2px 0 0;
+  box-sizing: border-box;
+  border: 0;
+  border-top: 2px solid var(--mkd-shadow);
+  border-radius: 0;
+  background: var(--mkd-cmd-bg);
+  color: var(--mkd-cmd-fg);
+  box-shadow: inset 0 2px 0 var(--mkd-light);
+}
+.mkd-pack-wince .mkd-toolbar[data-el="CommandBar"] .mkd-menu__popup { position: absolute; top: auto; bottom: 100%; left: 0; margin: 0 0 4px; }
+.mkd-pack-wince .mkd-toolbar[data-el="CommandBar"] > .mkd-menu > .mkd-menu__trigger { height: 46px; padding: 0 8px; color: var(--mkd-cmd-fg); }
+.mkd-pack-wince .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+/* a command bar menu outside the bar: its items above its name */
+.mkd-pack-wince .mkd-menu[data-el="CommandBarMenu"] { flex-direction: column-reverse; align-items: flex-start; }
+/* New: the word and the up arrow that opens the list of new items */
+.mkd-pack-wince .mkd-menu[data-kind="new"] > .mkd-menu__trigger { gap: 6px; padding: 0 8px; }
+.mkd-pack-wince .mkd-menu[data-kind="new"] > .mkd-menu__trigger::after { content: ""; flex: none; width: 12px; height: 8px; background: currentColor; -webkit-mask: var(--wc-up) 50% 50% / 12px 8px no-repeat; mask: var(--wc-up) 50% 50% / 12px 8px no-repeat; }
+.mkd-pack-wince .mkd-button[data-el="CommandBarButton"] { width: 44px; height: 44px; min-width: 0; padding: 0; justify-content: center; border: 0; border-radius: 0; background: transparent; color: var(--mkd-cmd-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-button[data-el="CommandBarButton"] .mkd-icon { width: 32px; height: 32px; }
+.mkd-pack-wince .mkd-button[data-el="CommandBarButton"][data-selected="true"] { background: var(--mkd-cmd-bg); box-shadow: var(--wc-sunken); }
+/* the input-panel button at the right: the keyboard and its up arrow */
+.mkd-pack-wince .mkd-button[data-kind="sip"] { gap: 2px; width: auto; height: 44px; min-width: 0; margin-left: auto; padding: 0 4px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-cmd-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-button[data-kind="sip"] .mkd-icon { width: 36px; height: 36px; }
+.mkd-pack-wince .mkd-button[data-kind="sip"]::after { content: ""; flex: none; width: 12px; height: 8px; background: currentColor; -webkit-mask: var(--wc-up) 50% 50% / 12px 8px no-repeat; mask: var(--wc-up) 50% 50% / 12px 8px no-repeat; }
+.mkd-pack-wince .mkd-button[data-kind="sip"][data-selected="true"] { background: var(--mkd-cmd-bg); box-shadow: var(--wc-sunken); }
+
+/* ---------- the input panel: 60 white keys in five rows on grey ---------- */
+.mkd-pack-wince .mkd-kbd[data-el="InputPanel"] { flex: none; align-self: stretch; display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); grid-auto-rows: 32px; gap: 0; width: auto; min-width: 0; height: 160px; padding: 0; box-sizing: border-box; border: 0; border-top: 2px solid var(--mkd-shadow); border-radius: 0; background: var(--mkd-face); }
+.mkd-pack-wince .mkd-kbd__key { min-width: 0; height: auto; padding: 0; box-sizing: border-box; border: 2px solid var(--mkd-shadow); border-width: 0 2px 2px 0; border-radius: 0; background: var(--mkd-light); color: var(--mkd-fg); box-shadow: none; font: 400 18px/1 var(--mkd-font); }
+.mkd-pack-wince .mkd-kbd[data-el="InputPanel"] > .mkd-kbd__key { grid-column: span 2; }
+.mkd-pack-wince .mkd-kbd[data-el="InputPanel"] > .mkd-kbd__key:is(:nth-child(1), :nth-child(14), :nth-child(52), :nth-child(53)) { grid-column: span 3; }
+.mkd-pack-wince .mkd-kbd[data-el="InputPanel"] > .mkd-kbd__key:is(:nth-child(15), :nth-child(27), :nth-child(51)) { grid-column: span 4; }
+.mkd-pack-wince .mkd-kbd[data-el="InputPanel"] > .mkd-kbd__key:is(:nth-child(28), :nth-child(39)) { grid-column: span 5; }
+.mkd-pack-wince .mkd-kbd[data-el="InputPanel"] > .mkd-kbd__key:nth-child(40) { grid-column: span 6; }
+.mkd-pack-wince .mkd-kbd[data-el="InputPanel"] > .mkd-kbd__key:nth-child(56) { grid-column: span 12; }
+.mkd-pack-wince .mkd-kbd[data-el="InputPanel"] > .mkd-kbd__key:is(:nth-child(1), :nth-child(15), :nth-child(28), :nth-child(40), :nth-child(52), :nth-child(53)) { background: var(--mkd-face); }
+
+/* ---------- buttons: a word on grey in a one-pixel black frame ---------- */
+.mkd-pack-wince .mkd-button { height: 40px; min-width: 0; padding: 0 12px; gap: 6px; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-face); color: var(--mkd-fg); box-shadow: none; font: 400 22px/1 var(--mkd-font); }
+.mkd-pack-wince .mkd-button:where([data-variant]) { background: var(--mkd-face); color: var(--mkd-fg); border-color: var(--mkd-border); font-weight: 400; }
+.mkd-pack-wince .mkd-button:where([data-selected="true"], [data-pressed="true"], [data-state="pressed"], [data-state="hover"]) { background: var(--mkd-fg); color: var(--mkd-bg); }
+.mkd-pack-wince .mkd-button:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); border-color: var(--mkd-fg-3); }
+.mkd-pack-wince .mkd-button .mkd-icon { width: 32px; height: 32px; }
+.mkd-pack-wince .mkd-button:where([data-icon-only="true"]):not([data-el="CommandBarButton"]) { padding: 0 4px; }
+.mkd-pack-wince .mkd-button .mkd-icon--text { width: auto; height: auto; font: 400 20px/1 var(--mkd-font); }
+.mkd-pack-wince .mkd-button__caret { display: none; }
+.mkd-pack-wince .mkd-link { color: var(--mkd-nav-1); text-decoration: underline; }
+
+/* ---------- check boxes and radio buttons ---------- */
+.mkd-pack-wince :is(.mkd-checkbox, .mkd-radio) { gap: 8px; color: var(--mkd-fg); font: 400 22px/28px var(--mkd-font); }
+.mkd-pack-wince .mkd-checkbox__box { width: 26px; height: 26px; box-sizing: border-box; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-field-bg); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { background: var(--mkd-field-bg); color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-checkbox__box .mkd-icon { width: 20px; height: 20px; color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-radio__dot { position: relative; width: 26px; height: 26px; box-sizing: border-box; border: 2px solid var(--mkd-border); border-radius: 50%; background: var(--mkd-field-bg); box-shadow: none; }
+.mkd-pack-wince .mkd-radio:where([data-checked="true"]) .mkd-radio__dot { border-color: var(--mkd-border); background: var(--mkd-field-bg); }
+.mkd-pack-wince .mkd-radio:where([data-checked="true"]) .mkd-radio__dot::after { content: ""; position: absolute; inset: 6px; display: block; width: auto; height: auto; border-radius: 50%; background: var(--mkd-fg); transform: none; }
+.mkd-pack-wince :where(.mkd-checkbox, .mkd-radio, .mkd-field):where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); }
+
+/* ---------- edit boxes, combo boxes and date pickers: white in a black frame ---------- */
+.mkd-pack-wince .mkd-field { gap: 4px; min-width: 60px; }
+.mkd-pack-wince .mkd-field[data-labeled="true"] { flex-direction: row; align-items: center; }
+.mkd-pack-wince :is(.mkd-field__label, .mkd-field__helper) { flex: none; color: var(--mkd-fg); font: 400 22px/28px var(--mkd-font); }
+.mkd-pack-wince .mkd-field__control { flex: 1 1 auto; min-height: 40px; padding: 0 6px; box-sizing: border-box; border: 2px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-field-bg); color: var(--mkd-fg); box-shadow: none; font: 400 22px/28px var(--mkd-font); }
+.mkd-pack-wince .mkd-field:where([data-state="focused"]) .mkd-field__control { box-shadow: none; }
+.mkd-pack-wince .mkd-field__input[data-placeholder="true"] { color: var(--mkd-fg-3); }
+.mkd-pack-wince .mkd-field__icon { color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-field__icon .mkd-icon { width: 24px; height: 24px; }
+.mkd-pack-wince .mkd-field[data-kind="multiline"] .mkd-field__control { align-items: flex-start; height: calc(var(--mkd-rows, 3) * 28px + 8px); padding: 2px 6px; overflow: hidden; white-space: pre-wrap; }
+/* a program's document area: borderless from edge to edge, as in Pocket Word and Notes */
+.mkd-pack-wince .mkd-field[data-variant="document"] { align-self: stretch; }
+.mkd-pack-wince .mkd-field[data-variant="document"] .mkd-field__control { height: 100%; min-height: 0; padding: 4px 8px; border: 0; }
+/* a search field is a plain edit box: Find is the Start menu's */
+.mkd-pack-wince .mkd-field[data-kind="search"] .mkd-field__icon { display: none; }
+/* the arrow button at the right of a combo box or a date picker */
+.mkd-pack-wince :is(.mkd-select, .mkd-datepicker) .mkd-field__control { padding-right: 0; }
+.mkd-pack-wince :is(.mkd-select, .mkd-datepicker) .mkd-field__icon--end { align-self: stretch; display: inline-flex; align-items: center; justify-content: center; width: 32px; margin-left: auto; background: var(--mkd-face); box-shadow: var(--wc-raised); }
+.mkd-pack-wince :is(.mkd-select, .mkd-datepicker) .mkd-field__icon--end .mkd-icon { width: 20px; height: 20px; }
+.mkd-pack-wince .mkd-datepicker .mkd-field__icon--end > * { display: none; }
+.mkd-pack-wince .mkd-datepicker .mkd-field__icon--end::before { content: ""; width: 14px; height: 8px; background: var(--mkd-fg); -webkit-mask: var(--wc-down) 50% 50% / 14px 8px no-repeat; mask: var(--wc-down) 50% 50% / 14px 8px no-repeat; }
+.mkd-pack-wince .mkd-select__popup { margin: 0; padding: 0; border: 2px solid var(--mkd-border); border-radius: 0; box-shadow: none; }
+.mkd-pack-wince .mkd-select__option[aria-selected="true"] { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+
+/* ---------- list and tree views: rows on white, the selection in the dark blue ---------- */
+.mkd-pack-wince :is(.mkd-list, .mkd-tree) { gap: 0; border: 0; border-radius: 0; background: var(--mkd-bg); box-shadow: none; }
+.mkd-pack-wince .mkd-listitem { min-height: 32px; padding: 0 6px; gap: 8px; border: 0; border-radius: 0; color: var(--mkd-fg); font: 400 22px/28px var(--mkd-font); }
+.mkd-pack-wince .mkd-listitem:where([data-selected="true"]) { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+.mkd-pack-wince .mkd-listitem .mkd-icon { width: 32px; height: 32px; }
+.mkd-pack-wince :is(.mkd-listitem__subtitle, .mkd-listitem__trailing, .mkd-leading-icon) { color: inherit; }
+.mkd-pack-wince :is(.mkd-list__header, .mkd-section__header) { color: var(--mkd-fg); font-weight: 700; text-transform: none; }
+.mkd-pack-wince .mkd-treeitem__row { min-height: 32px; gap: 6px; color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-treeitem__row:where([data-selected="true"]) { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+.mkd-pack-wince .mkd-treeitem__chevron { position: relative; flex: none; width: 18px; height: 18px; box-sizing: border-box; }
+.mkd-pack-wince .mkd-treeitem__chevron > * { display: none; }
+.mkd-pack-wince .mkd-treeitem__chevron:not(:empty) { border: 2px solid var(--mkd-shadow); background: linear-gradient(var(--mkd-fg), var(--mkd-fg)) 50% 50% / 8px 2px no-repeat, var(--mkd-bg); }
+.mkd-pack-wince .mkd-treeitem[data-expanded="false"] > .mkd-treeitem__row > .mkd-treeitem__chevron:not(:empty) { background: linear-gradient(var(--mkd-fg), var(--mkd-fg)) 50% 50% / 8px 2px no-repeat, linear-gradient(var(--mkd-fg), var(--mkd-fg)) 50% 50% / 2px 8px no-repeat, var(--mkd-bg); }
+.mkd-pack-wince .mkd-treeitem__children { margin-left: 8px; padding-left: 4px; border-left: 2px dotted var(--mkd-shadow); }
+.mkd-pack-wince .mkd-treeitem__icon .mkd-icon { width: 32px; height: 32px; }
+/* tables: Calendar's hours, a grey hour column and light lines */
+.mkd-pack-wince .mkd-table-wrap { border: 0; border-radius: 0; background: var(--mkd-bg); box-shadow: none; overflow: hidden; }
+.mkd-pack-wince .mkd-table { width: 100%; border-collapse: collapse; font: 400 22px/28px var(--mkd-font); }
+.mkd-pack-wince .mkd-table th { padding: 0 6px; border: 2px solid var(--mkd-shadow); background: var(--mkd-face); color: var(--mkd-fg); font-weight: 400; text-align: left; box-shadow: var(--wc-raised); }
+.mkd-pack-wince .mkd-table td { height: 36px; padding: 0 6px; box-sizing: border-box; border: 0; border-bottom: 2px solid var(--mkd-grid-line); background: var(--mkd-bg); color: var(--mkd-fg); white-space: nowrap; }
+.mkd-pack-wince .mkd-table td:first-child:not(:only-child) { width: 1%; border-right: 2px solid var(--mkd-shadow); background: var(--mkd-face); text-align: right; }
+.mkd-pack-wince .mkd-table tr[aria-selected="true"] td { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+
+/* ---------- Calendar's day strip: the date, the week's letters, the day selected ---------- */
+.mkd-pack-wince .mkd-hstack[data-el="DayStrip"] { flex: none; align-self: stretch; align-items: center; gap: 0; height: 40px; padding: 0 0 0 8px; box-sizing: border-box; border-bottom: 2px solid var(--mkd-shadow); background: var(--mkd-bg); color: var(--mkd-fg); font: 700 22px/28px var(--mkd-font); }
+.mkd-pack-wince .mkd-hstack[data-el="DayStrip"] > .mkd-text:not(:first-child) { flex: none; width: 24px; max-width: none; text-align: center; font-weight: 400; }
+.mkd-pack-wince .mkd-hstack[data-el="DayStrip"] > .mkd-text[data-selected="true"] { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+
+/* ---------- tabs at the bottom of the form, above the command bar ---------- */
+.mkd-pack-wince .mkd-tabs { gap: 0; }
+.mkd-pack-wince .mkd-tabs[data-placement="bottom"] { display: flex; flex-direction: column; }
+.mkd-pack-wince .mkd-tabs[data-placement="bottom"] > .mkd-tabs__panel { flex: 1 1 auto; order: 1; padding: 6px 8px; }
+.mkd-pack-wince .mkd-tabs__bar { gap: 0; padding: 0 0 0 4px; border: 0; background: transparent; box-shadow: none; justify-content: flex-start; }
+.mkd-pack-wince .mkd-tabs[data-placement="bottom"] > .mkd-tabs__bar { order: 2; padding: 0 0 4px 4px; border: 0; border-top: 2px solid var(--mkd-border); background: var(--mkd-bg); justify-content: flex-start; }
+.mkd-pack-wince .mkd-tabs__tab { flex: none; flex-direction: row; margin: 0 -2px 0 0; padding: 0 12px; height: 36px; box-sizing: border-box; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-face); color: var(--mkd-fg); font: 400 22px/32px var(--mkd-font); box-shadow: none; }
+.mkd-pack-wince .mkd-tabs[data-placement="bottom"] .mkd-tabs__tab { flex: none; flex-direction: row; padding: 0 12px; border-top: 0; font-size: 22px; }
+.mkd-pack-wince .mkd-tabs__tab[aria-selected="true"] { position: relative; z-index: 1; background: var(--mkd-bg); color: var(--mkd-fg); font-weight: 400; }
+.mkd-pack-wince .mkd-tabs[data-placement="bottom"] .mkd-tabs__tab[aria-selected="true"] { margin-top: -2px; height: 38px; }
+.mkd-pack-wince .mkd-tabs__tab[aria-selected="true"] .mkd-tabs__label { color: var(--mkd-fg); }
+
+/* ---------- scroll bars: an upright grey track, the arrow buttons at its ends, a framed thumb ---------- */
+.mkd-pack-wince .mkd-slider[data-variant="scrollbar"] { position: relative; flex: none; align-self: stretch; width: 22px; min-width: 0; min-height: 80px; padding: 0; container-type: size; }
+/* the slider is a size container for the control's length (100cqh); the frame unit is restored from its 22-point width */
+.mkd-pack-wince .mkd-slider[data-variant="scrollbar"] .mkd-slider__control { --u: calc(100cqw / 22); position: absolute; top: 0; left: 0; width: 100cqh; height: 22px; margin: 0; transform-origin: 0 0; transform: translate(22px, 0) rotate(90deg); background: var(--mkd-grid-line); }
+.mkd-pack-wince .mkd-slider[data-variant="scrollbar"] .mkd-slider__control::before,
+.mkd-pack-wince .mkd-slider[data-variant="scrollbar"] .mkd-slider__control::after { content: ""; position: absolute; top: 0; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid var(--mkd-border); }
+.mkd-pack-wince .mkd-slider[data-variant="scrollbar"] .mkd-slider__control::before { left: 0; background: var(--wc-left) 50% 50% / 6px 10px no-repeat, var(--mkd-face); }
+.mkd-pack-wince .mkd-slider[data-variant="scrollbar"] .mkd-slider__control::after { right: 0; background: var(--wc-right) 50% 50% / 6px 10px no-repeat, var(--mkd-face); }
+.mkd-pack-wince .mkd-slider[data-variant="scrollbar"] .mkd-slider__track { position: absolute; top: 0; bottom: 0; left: 22px; right: 62px; width: auto; height: auto; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-wince .mkd-slider[data-variant="scrollbar"] .mkd-slider__fill { display: none; }
+.mkd-pack-wince .mkd-slider[data-variant="scrollbar"] .mkd-slider__thumb { position: absolute; top: 0; width: 40px; height: 22px; margin: 0; box-sizing: border-box; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-face); box-shadow: none; transform: none; translate: none; }
+/* sliders and progress elsewhere: a sunken track, a raised thumb, a blue bar */
+.mkd-pack-wince .mkd-slider__track { height: 8px; border: 0; border-radius: 0; background: var(--mkd-light); box-shadow: var(--wc-sunken); }
+.mkd-pack-wince .mkd-slider__fill { border-radius: 0; background: transparent; }
+.mkd-pack-wince .mkd-slider__thumb { width: 18px; height: 32px; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-face); box-shadow: none; }
+.mkd-pack-wince .mkd-slider__ticks { display: none; }
+.mkd-pack-wince .mkd-progress__track { height: 20px; border: 2px solid var(--mkd-shadow); border-radius: 0; background: var(--mkd-bg); box-shadow: none; }
+.mkd-pack-wince .mkd-progress__bar { border-radius: 0; background: var(--mkd-nav-1); }
+
+/* ---------- message boxes: a framed box, the title in a blue bar, the icon at the left ---------- */
+.mkd-pack-wince .mkd-scrim { background: transparent; }
+.mkd-pack-wince .mkd-dialog { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 10px; row-gap: 8px; width: 440px; max-height: none; padding: 0 0 10px; box-sizing: border-box; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: 4px 4px 0 var(--mkd-shadow); }
+.mkd-pack-wince .mkd-dialog > * { grid-column: 1 / -1; margin: 0 10px; }
+.mkd-pack-wince .mkd-dialog > .mkd-dialog__header { display: flex; align-items: center; height: 40px; margin: 0; padding: 0 10px; background: linear-gradient(to right, var(--mkd-nav-1), var(--mkd-nav-2)); color: var(--mkd-nav-fg); }
+.mkd-pack-wince .mkd-dialog__title { color: inherit; font: 700 22px/28px var(--mkd-font); }
+.mkd-pack-wince .mkd-dialog__close { display: none; }
+.mkd-pack-wince .mkd-dialog > .mkd-dialog__icon { grid-column: 1; grid-row: 2; margin: 4px 0 0 10px; }
+.mkd-pack-wince .mkd-dialog > .mkd-dialog__icon .mkd-icon { width: 40px; height: 40px; }
+.mkd-pack-wince .mkd-dialog > .mkd-dialog__icon ~ .mkd-dialog__message { grid-column: 2; grid-row: 2; margin-left: 0; }
+.mkd-pack-wince :is(.mkd-dialog__message, .mkd-dialog__body) { color: var(--mkd-fg); font: 400 22px/28px var(--mkd-font); white-space: pre-line; }
+.mkd-pack-wince .mkd-dialog__actions { display: flex; justify-content: center; gap: 10px; padding: 0; }
+.mkd-pack-wince .mkd-dialog__actions .mkd-button { min-width: 80px; justify-content: center; }
+/* a message box sits in the middle of the screen, as wide as the screen allows */
+.mkd-pack-wince .mkd-dialog[data-variant="messagebox"] { justify-self: center; }
+/* a notification: a white bubble pointing up at the navigation bar, its title in bold */
+.mkd-pack-wince .mkd-dialog[data-variant="notification"] { position: relative; overflow: visible; padding-top: 6px; border-radius: 12px; box-shadow: none; }
+.mkd-pack-wince .mkd-dialog[data-variant="notification"]::before { content: ""; position: absolute; top: -12px; left: 40px; width: 20px; height: 20px; box-sizing: border-box; border: 2px solid var(--mkd-border); border-width: 2px 0 0 2px; background: var(--mkd-bg); transform: rotate(45deg); }
+.mkd-pack-wince .mkd-dialog[data-variant="notification"] > .mkd-dialog__header { height: auto; margin: 0 10px; padding: 0; background: none; color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-dialog[data-variant="notification"] > .mkd-dialog__icon { grid-row: 1 / span 2; }
+.mkd-pack-wince .mkd-dialog[data-variant="notification"] > .mkd-dialog__icon ~ .mkd-dialog__header { grid-column: 2; margin-left: 0; }
+.mkd-pack-wince .mkd-dialog[data-variant="notification"] > .mkd-dialog__actions { justify-content: flex-end; }
+
+/* ---------- cards, dividers and the rest ---------- */
+.mkd-pack-wince .mkd-card { border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-divider { height: 0; border: 0; border-top: 2px solid var(--mkd-divider); background: none; }
+.mkd-pack-wince .mkd-hstack > .mkd-divider { width: 0; height: auto; border: 0; border-left: 2px solid var(--mkd-divider); }
+.mkd-pack-wince .mkd-canvas:not([data-el="PocketPC"]) { border: 2px solid var(--mkd-border); background: var(--mkd-bg); }
+.mkd-pack-wince .mkd-chip { border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-face); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-badge { border-radius: 0; background: var(--mkd-nav-1); color: var(--mkd-nav-fg); }
+.mkd-pack-wince .mkd-tooltip__bubble { border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-note); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-code { border: 2px solid var(--mkd-border); border-radius: 0; }
+.mkd-pack-wince .mkd-alert { border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-toolbar:not([data-el="CommandBar"]) { border-radius: 0; background: var(--mkd-cmd-bg); color: var(--mkd-cmd-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-appbar:not([data-el="NavigationBar"]) { border-bottom: 2px solid var(--mkd-shadow); background: var(--mkd-bg); }
+
+/* ---------- period rules (R-PACK-031): the controls Pocket PC 2002 had ---------- */
+/* a segmented control is a row of radio buttons: no track, a circle before each option */
+.mkd-pack-wince .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-wince .mkd-segmented__item { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; font-weight: 400; }
+.mkd-pack-wince .mkd-segmented__item::before { content: ""; flex: none; width: 26px; height: 26px; box-sizing: border-box; border: 2px solid var(--mkd-border); border-radius: 50%; background: var(--mkd-field-bg); }
+.mkd-pack-wince .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-segmented__item[aria-selected="true"]::before { background: radial-gradient(circle, var(--mkd-fg) 0 5px, transparent 6px), var(--mkd-field-bg); }
+/* a switch is a check box before its label */
+.mkd-pack-wince .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 8px; }
+.mkd-pack-wince .mkd-toggle__track { position: relative; width: 26px; height: 26px; box-sizing: border-box; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-field-bg); box-shadow: none; }
+.mkd-pack-wince .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { border-color: var(--mkd-border); background: var(--mkd-field-bg); }
+.mkd-pack-wince .mkd-toggle:where([data-on="true"]) .mkd-toggle__track::after { content: ""; position: absolute; inset: 0; background: var(--mkd-fg); -webkit-mask: var(--wc-check) 50% 50% / 18px 18px no-repeat; mask: var(--wc-check) 50% 50% / 18px 18px no-repeat; }
+.mkd-pack-wince .mkd-toggle__thumb { display: none; }
+/* a stepper is an edit box with up and down arrow buttons */
+.mkd-pack-wince .mkd-stepper__value { color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-stepper__buttons { gap: 0; border-radius: 0; background: transparent; }
+.mkd-pack-wince .mkd-stepper__button { width: 26px; height: 26px; box-sizing: border-box; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-face); color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-stepper__divider { display: none; }
+/* a toast is a message box in the middle of the screen */
+.mkd-pack-wince .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-wince .mkd-toast { padding: 10px 14px; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-wince .mkd-toast__action { padding: 4px 10px; border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-face); color: var(--mkd-fg); font-weight: 400; text-transform: none; }
+.mkd-pack-wince .mkd-toast__description { opacity: 1; }
+/* messages and calendar days in the theme's colours */
+.mkd-pack-wince .mkd-message__bubble { border: 2px solid var(--mkd-border); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); }
+.mkd-pack-wince .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-accent-soft); }
+.mkd-pack-wince .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-sel); color: var(--mkd-on-sel); font-weight: 400; }
+.mkd-pack-wince .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-wince .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-sel); color: var(--mkd-on-sel); }
+.mkd-pack-wince .mkd-schedule__event { border: 2px solid var(--mkd-nav-1); border-radius: 0; background: var(--mkd-accent-soft); color: var(--mkd-fg); }

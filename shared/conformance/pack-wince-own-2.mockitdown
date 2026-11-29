@@ -1,0 +1,68 @@
+// wince own elements: MessageBox, NavigationBar, NewMenu, Notification, OkButton, PocketPC, RadioButton, RecentPrograms, ScrollBar, StartMenu, TabControl, TodayItem
+VStack(alignment: .leading, spacing: 12) {
+  MessageBox("Pocket Word", message: "Save changes to Document1?", icon: "alert-question", buttons: ["Yes", "No", "Cancel"], inline: true).frame(width: 300)
+  NavigationBar("Settings") {
+  Icon("connectivity")
+  Icon("speaker")
+  Text("4:52")
+  OkButton()
+}
+.frame(width: 300)
+  NewMenu()
+  Notification("Reminder", message: "Staff meeting at 10:00 AM in Room 4", icon: "reminder", buttons: ["Snooze", "Dismiss"], inline: true).frame(width: 300)
+  OkButton()
+  PocketPC() {
+  NavigationBar("Today") {
+    Icon("connectivity")
+    Icon("speaker")
+    Text("4:52")
+  }
+  TodayScreen {
+    TodayItem("Tuesday, November 26, 2002", icon: "windows-logo", kind: "date")
+    TodayItem("Ana Lima", subtitle: "Contoso Ltd. · 555-0100", icon: "contacts")
+    TodayItem("Staff meeting", subtitle: "10:00 AM - 11:00 AM (Room 4)", icon: "calendar")
+  }
+  CommandBar {
+    NewMenu()
+    Spacer()
+    InputPanelButton()
+  }
+}
+.frame(width: 300, height: 420)
+  RadioButton("Large", checked: true)
+  RecentPrograms() {
+  MenuItem(icon: "word")
+  MenuItem(icon: "excel")
+  MenuItem(icon: "msn")
+  MenuItem(icon: "media")
+}
+  ScrollBar(value: 0.3).frame(height: 200)
+  StartMenu() {
+  RecentPrograms {
+    MenuItem(icon: "word")
+    MenuItem(icon: "excel")
+    MenuItem(icon: "msn")
+    MenuItem(icon: "media")
+    MenuItem(icon: "solitaire")
+    MenuItem(icon: "calculator")
+  }
+  MenuItem("Today", icon: "windows-logo")
+  MenuItem("ActiveSync", icon: "activesync")
+  MenuItem("Calendar", icon: "calendar")
+  MenuItem("Contacts", icon: "contacts")
+  MenuItem("Inbox", icon: "inbox")
+  Divider()
+  MenuItem("Programs", icon: "programs")
+  MenuItem("Settings", icon: "settings")
+  MenuItem("Find", icon: "find")
+  MenuItem("Help", icon: "help")
+}
+  TabControl(selection: "Buttons") {
+  Tab("Buttons") { CheckBox("Lock buttons", isOn: true) }
+  Tab("Input") { Text("Input method") }
+  Tab("Menus") { Text("Show in New menu") }
+}
+.frame(width: 300, height: 200)
+  TodayItem("No upcoming appointments", icon: "calendar").frame(width: 300)
+}
+.padding()

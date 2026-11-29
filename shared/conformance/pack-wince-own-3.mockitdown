@@ -1,0 +1,20 @@
+// wince own elements: TodayScreen, TreeView
+VStack(alignment: .leading, spacing: 12) {
+  TodayScreen() {
+  TodayItem("Tuesday, November 26, 2002", icon: "windows-logo", kind: "date")
+  TodayItem("Ana Lima", subtitle: "Contoso Ltd. · 555-0100", icon: "contacts")
+  TodayItem("Staff meeting", subtitle: "10:00 AM - 11:00 AM (Room 4)", icon: "calendar")
+  TodayItem("2 Unread", subtitle: "Inbox", icon: "inbox")
+  TodayItem("3 Active tasks", icon: "tasks")
+}
+.frame(width: 300)
+  TreeView() {
+  TreeItem("My Device", expanded: true) {
+    TreeItem("My Documents")
+    TreeItem("Program Files")
+    TreeItem("Windows")
+  }
+}
+.frame(width: 300)
+}
+.padding()

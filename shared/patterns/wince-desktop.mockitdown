@@ -1,0 +1,50 @@
+// Pocket PC 2002 on the 240 x 320 colour screen, drawn at two points a pixel: the Today screen with the
+// date and the owner's details, the next appointment, the unread messages and the active tasks, and the
+// Start menu dropped from the Windows flag: the recently used programs' icons, the programs with their
+// icons, and Programs, Settings, Find and Help below the separator; the command bar along the bottom with New
+// and the input-panel button.
+import PocketPC
+
+PocketPC {
+  NavigationBar("Start") {
+    Icon("connectivity")
+    Icon("speaker")
+    Text("4:52")
+  }
+  TodayScreen {
+    TodayItem("Tuesday, November 26, 2002", icon: "windows-logo", kind: "date")
+    TodayItem("Ana Lima", subtitle: "Contoso Ltd. · 555-0100", icon: "contacts")
+    TodayItem("Staff meeting", subtitle: "10:00 AM - 11:00 AM (Room 4)", icon: "calendar")
+    TodayItem("2 Unread", subtitle: "Inbox", icon: "inbox")
+    TodayItem("3 Active tasks", icon: "tasks")
+  }
+  StartMenu {
+    RecentPrograms {
+      MenuItem(icon: "word")
+      MenuItem(icon: "excel")
+      MenuItem(icon: "msn")
+      MenuItem(icon: "media")
+      MenuItem(icon: "solitaire")
+      MenuItem(icon: "calculator")
+    }
+    MenuItem("Today", icon: "windows-logo")
+    MenuItem("ActiveSync", icon: "activesync")
+    MenuItem("Calendar", icon: "calendar")
+    MenuItem("Contacts", icon: "contacts")
+    MenuItem("Inbox", icon: "inbox")
+    MenuItem("Internet Explorer", icon: "ie")
+    MenuItem("Notes", icon: "notes")
+    MenuItem("Tasks", icon: "tasks")
+    MenuItem("Windows Media", icon: "media")
+    Divider()
+    MenuItem("Programs", icon: "programs")
+    MenuItem("Settings", icon: "settings")
+    MenuItem("Find", icon: "find")
+    MenuItem("Help", icon: "help")
+  }
+  CommandBar {
+    NewMenu()
+    Spacer()
+    InputPanelButton()
+  }
+}

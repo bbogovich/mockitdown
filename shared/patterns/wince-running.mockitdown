@@ -1,0 +1,26 @@
+// Pocket Word running on Pocket PC 2002, full screen under the navigation bar: a letter open in typing view
+// on white from edge to edge, the input panel's keyboard up above the command bar, and the command bar with
+// New, the Edit, Format and Tools menus, the bold, italic and undo buttons, and the input-panel
+// button sunken at its right.
+import PocketPC
+
+PocketPC {
+  NavigationBar("Pocket Word") {
+    Icon("connectivity")
+    Icon("speaker")
+    Text("4:52")
+    OkButton()
+  }
+  Edit(text: "Dear Ana,\n\nThank you for sending the slides for Tuesday's meeting. I have added the sales figures for October and a page on the new cradle.\n\nSee you at ten,\nTom", kind: "multiline", rows: 8).variant("document")
+  InputPanel()
+  CommandBar {
+    NewMenu()
+    CommandBarMenu("Edit")
+    CommandBarMenu("Format")
+    CommandBarMenu("Tools")
+    CommandBarButton(icon: "bold")
+    CommandBarButton(icon: "italic")
+    CommandBarButton(icon: "undo")
+    InputPanelButton().selected()
+  }
+}

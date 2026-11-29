@@ -1,0 +1,35 @@
+// Calendar (Pocket Outlook) running on Pocket PC 2002: the day view of Tuesday, November 26, 2002, the date
+// and the week's day letters under the navigation bar with Tuesday selected, the day's hours from 8a with its
+// appointments, the reminder for the staff meeting below the navigation bar, and the command bar with New,
+// Tools, the Agenda, Day, Week and Month view buttons (Day pressed) and the input-panel button.
+import PocketPC
+
+PocketPC {
+  NavigationBar("Calendar") {
+    Icon("connectivity")
+    Icon("speaker")
+    Text("9:55")
+  }
+  DayStrip {
+    Text("11/26/02")
+    Spacer()
+    Text("S")
+    Text("M")
+    Text("T").selected()
+    Text("W")
+    Text("T")
+    Text("F")
+    Text("S")
+  }
+  Table(rows: [["8a", ""], ["9a", "Call the bank"], ["10a", "Staff meeting (Room 4)"], ["11a", ""], ["12p", "Lunch with Ana"], ["1p", ""], ["2p", "Dentist"], ["3p", ""], ["4p", ""], ["5p", ""], ["6p", ""]])
+  Notification("Reminder", message: "Staff meeting at 10:00 AM in Room 4", buttons: ["Snooze", "Dismiss"])
+  CommandBar {
+    NewMenu()
+    CommandBarMenu("Tools")
+    CommandBarButton(icon: "agenda")
+    CommandBarButton(icon: "day").selected()
+    CommandBarButton(icon: "week")
+    CommandBarButton(icon: "month")
+    InputPanelButton()
+  }
+}

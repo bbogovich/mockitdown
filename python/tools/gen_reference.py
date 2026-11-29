@@ -54,7 +54,7 @@ JSON_OUT = ROOT.parent / "shared" / "reference"
 KITS = ["fluent", "gtk", "qt", "avalonia", "kde-plasma",
         "mui", "angular-material", "sapui5", "bootstrap", "shadcn", "antd", "tailwind", "carbon", "primer",
         "vuetify", "prime",
-        "swiftui", "android", "newton", "palm"]
+        "swiftui", "android", "newton", "palm", "wince"]
 WIREFRAME = ["sketch"]  # alternative wireframe looks of the core vocabulary, listed after Core
 KIND_TITLES = {"desktop": "Desktop", "web": "Web", "mobile": "Mobile"}
 # Retro packs in chronological order of the version they imitate (as in the example site's nav).

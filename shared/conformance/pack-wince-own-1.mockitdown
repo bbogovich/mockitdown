@@ -1,0 +1,44 @@
+// wince own elements: Button, CheckBox, ComboBox, CommandBar, CommandBarButton, CommandBarMenu, DateTimePicker, DayStrip, Edit, InputPanel, InputPanelButton, ListView
+VStack(alignment: .leading, spacing: 12) {
+  Button("OK")
+  CheckBox("Lock buttons", isOn: true)
+  ComboBox("Category", selection: "Business", options: ["Business", "Personal", "Unfiled"]).frame(width: 300)
+  CommandBar() {
+  NewMenu()
+  CommandBarMenu("Edit")
+  CommandBarMenu("Tools")
+  CommandBarButton(icon: "bold")
+  Spacer()
+  InputPanelButton()
+}
+.frame(width: 300)
+  CommandBarButton(icon: "bold").selected()
+  CommandBarMenu("Tools", open: true) {
+  MenuItem("Options...")
+  MenuItem("Beam Document...")
+  MenuItem("Delete Document")
+}
+  DateTimePicker("Starts", selection: "2002-11-26").frame(width: 300)
+  DayStrip() {
+  Text("11/26/02")
+  Spacer()
+  Text("S")
+  Text("M")
+  Text("T").selected()
+  Text("W")
+  Text("T")
+  Text("F")
+  Text("S")
+}
+.frame(width: 300)
+  Edit("Name", text: "Ana Lima").frame(width: 300)
+  InputPanel().frame(width: 300)
+  InputPanelButton()
+  ListView(selection: "Business") {
+  Label("Business", systemImage: "folder").tag("Business")
+  Label("Personal", systemImage: "folder").tag("Personal")
+  Label("My Documents", systemImage: "folder").tag("My Documents")
+}
+.frame(width: 300)
+}
+.padding()

@@ -709,6 +709,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-wince",
+      "area": "pack"
+    },
+    {
       "name": "pack-winxp",
       "area": "pack"
     },
@@ -1813,6 +1817,18 @@
       "area": "pack"
     },
     {
+      "name": "pack-wince-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-wince-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-wince-own-3",
+      "area": "pack"
+    },
+    {
       "name": "pack-winxp-own-1",
       "area": "pack"
     },
@@ -1871,6 +1887,10 @@
     {
       "name": "palm-screen",
       "area": "palm"
+    },
+    {
+      "name": "wince-screen",
+      "area": "wince"
     },
     {
       "name": "beos-screen",
