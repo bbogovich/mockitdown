@@ -9,7 +9,7 @@
  */
 
 import { loadComponent } from "./components.js";
-import { locationDir, resolveImport, type ImportMap } from "./imports.js";
+import { missingMessage as importMissingMessage, nestedDirectory, resolveImport, type ImportMap } from "./imports.js";
 import { Diagnostics, Location, MockitdownError, MockitdownSyntaxError } from "./diagnostics.js";
 import { ambiguousMessage, isIdentifier, Libraries, libraryName, missingMessage, notIdentifierMessage } from "./libraries.js";
 import { CallValue, EnumValue, Modifier, Screen, Thunk, View, ViewList, type Value } from "./model.js";
@@ -82,6 +82,8 @@ export interface ImportContext {
   base_dir: string | null;
   /** Supplies a candidate's text when no registered component holds it. */
   resolver: ImportResolver | null;
+  /** The page's library blocks, name → source, for `import "#name"` (R-IMP-008.C3, C9). */
+  libraries?: Readonly<Record<string, string>>;
 }
 
 /** How a value is written into text: `nil`, `true`, `3`, `0.5`, `[a, b]`. */
@@ -227,9 +229,9 @@ export class Evaluator {
   private loadImports(imports: readonly A.Import[], baseDir: string | null, importing: string | null, blockSource = ""): void {
     for (const imp of imports) {
       if (imp.path === null) continue;
-      const resolved = resolveImport(imp.path, baseDir, this.imports.imports, this.imports.resolver);
+      const resolved = resolveImport(imp.path, baseDir, this.imports.imports, this.imports.resolver, this.imports.libraries);
       if ("tried" in resolved) {
-        this.diags.error(`cannot find import ${strRepr(imp.path)} (${resolved.tried})`, imp.loc, "import");
+        this.diags.error(importMissingMessage(imp.path, resolved.tried), imp.loc, "import");
         continue;
       }
       const { location: key, text } = resolved;
@@ -255,13 +257,18 @@ export class Evaluator {
       }
       this.loaded.set(key, mod);
       this.libraries.open(library);
-      this.loadImports(mod.imports, locationDir(key), library);
+      this.loadImports(mod.imports, nestedDirectory(key, baseDir), library);
       this.join(key, mod, library, name);
       if (mod.statements.length) {
         this.diags.warning(`${name}: top-level views in an imported file are ignored`,
           mod.statements[0].loc, "import");
       }
     }
+  }
+
+  /** Load the imports of a library block as importing it would (R-IMP-008.C7), into `library`. */
+  loadLibrary(module: A.Module, library: string): void {
+    this.loadImports(module.imports, this.imports.base_dir, library);
   }
 
   /** Add a loaded file's structs to `library`, once per library (R-IMP-004.C1, C4). */

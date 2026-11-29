@@ -76,6 +76,8 @@ export interface RenderOptions {
    * without a source path, an import tries its path as written (R-WEB-001.C10).
    */
   imports: ImportMap;
+  /** The page's library blocks (R-IMP-008.C9): name → source, what `import "#name"` resolves against. */
+  libraries: Readonly<Record<string, string>>;
   /** The path the source came from (relative imports resolve against its directory), if any. */
   source_path: string | null;
   show_warnings: boolean;
@@ -114,6 +116,7 @@ export const DEFAULT_OPTIONS: Readonly<RenderOptions> = Object.freeze({
   menubar: null,
   app: null,
   imports: Object.freeze({}),
+  libraries: Object.freeze({}),
   source_path: null,
   show_warnings: false,
   import_resolver: null,

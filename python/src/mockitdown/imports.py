@@ -13,6 +13,10 @@ URL, or a list of them.
 
 A candidate is a :class:`~pathlib.Path` or an ``http(s)`` URL string; each is tried as written and
 then with ``.mockitdown`` appended (C3). The TypeScript variant mirrors this in ``core/imports.ts``.
+
+``import "#name"`` is different (R-IMP-008.C3): it names a library block of the page, given to the render
+as the option ``libraries``, and is never looked up in the map or the file system. Its location is the
+path itself (``#cards``), and the imports inside it resolve as the importing block's do.
 """
 
 from __future__ import annotations
@@ -33,6 +37,35 @@ NO_KEY = "no import map key matches"
 Candidate = Path | str
 #: An import map with every target a tuple: key → targets.
 ImportMap = dict[str, tuple[str, ...]]
+
+
+#: The first character of an import naming a library block of the page (R-IMP-008.C3).
+PAGE_LIBRARY = "#"
+
+
+def is_page_library(path: str) -> bool:
+    """Whether ``import "path"`` names a library block of the page."""
+    return path.startswith(PAGE_LIBRARY)
+
+
+def page_library(path: str, libraries: Mapping[str, str]) -> str | None:
+    """The source of the library block ``import "#name"`` names, or None when the page has none before it."""
+    return libraries.get(path[len(PAGE_LIBRARY):])
+
+
+def missing_message(path: str, tried: str) -> str:
+    """The error of an import that found nothing (R-IMP-002.C4, R-IMP-008.C4)."""
+    if is_page_library(path):
+        return f"no library block {path!r} earlier on this page"
+    return f"cannot find import {path!r} ({tried})"
+
+
+def nested_directory(location: Candidate, base_dir: Candidate | None) -> Candidate | None:
+    """Where the imports of a loaded file resolve: beside it, or for a library block of the page where the
+    importing file's do (``base_dir``)."""
+    if isinstance(location, str) and is_page_library(location):
+        return base_dir
+    return directory(location)
 
 
 class ImportMapError(ValueError):

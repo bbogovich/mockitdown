@@ -1,8 +1,8 @@
 """The Markdown extension and the superfences fence (R-MDX-001, R-MDX-002, R-MDX-003, R-MDX-004,
 R-MDX-005, R-MDX-006).
 
-Each test names the test case (TC-n) and the clauses it verifies. R-MDX-003.TC-1 (the library
-attribute) belongs to the issue that builds that option (#78).
+Each test names the test case (TC-n) and the clauses it verifies. Library blocks themselves
+(R-IMP-008.TC-1) are tested in test_page_libraries.py.
 """
 
 import importlib
@@ -262,6 +262,29 @@ class FenceAttributeTests(unittest.TestCase):
         out, _ = self.convert("", '@Screen(title: "Meta", device: .phone)\nText("x")', default_device="desktop")
         self.assertIn('data-device="phone"', out)
         self.assertIn('aria-label="Meta"', out)
+
+
+@unittest.skipIf(markdown is None, "Markdown / pymdown-extensions not installed")
+class LibraryAttributeTests(unittest.TestCase):
+    """R-MDX-003 TC-1."""
+
+    def test_library_is_accepted(self):  # TC-1 (C1)
+        options = {}
+        self.assertTrue(fence.validate("mockitdown", {"library": "cards"}, options, {}, None))
+        with Capture() as cap:
+            out = make_md().convert(block('struct Pill: View {\n  var body: some View { Text("p") }\n}', 'library="cards"'))
+        self.assertEqual(cap.records, [])
+        self.assertNotIn('class="mkd-figure ', out)
+
+    def test_library_must_be_an_identifier(self):  # TC-1 (C6)
+        with Capture() as cap:
+            out = make_md().convert(block('Text("x")', 'library="my-cards"'))
+        errors = cap.messages(logging.ERROR)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("error [fence]", errors[0])
+        self.assertIn("fence option library='my-cards' is not an identifier", errors[0])
+        self.assertIn('class="mkd-figure ', out)       # rendered as a mockup
+        self.assertLess(out.index('<div class="mkd-error"'), out.index('class="mkd-figure '))
 
 
 @unittest.skipIf(markdown is None, "Markdown / pymdown-extensions not installed")

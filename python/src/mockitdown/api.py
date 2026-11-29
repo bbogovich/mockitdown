@@ -50,11 +50,37 @@ def evaluate(source: str, options: RenderOptions | None = None,
     except MockitdownSyntaxError as e:
         diags.extend([e.diagnostic])
         return None, diags
+    return _evaluator(opts, diags).evaluate(module), diags
+
+
+def _evaluator(opts: RenderOptions, diags: Diagnostics) -> Evaluator:
     reg = _registry(tuple(str(p) for p in opts.pack_paths))
     base_dir = opts.source_path.parent if opts.source_path else None
-    ev = Evaluator(reg, diags, default_pack=opts.default_pack, pack_override=opts.pack,
-                   imports=ImportContext(normalize_map(opts.imports), base_dir), edit=opts.edit)
-    return ev.evaluate(module), diags
+    imports = ImportContext(normalize_map(opts.imports), base_dir, dict(opts.libraries))
+    return Evaluator(reg, diags, default_pack=opts.default_pack, pack_override=opts.pack, imports=imports,
+                     edit=opts.edit)
+
+
+def check_library(name: str, source: str, options: RenderOptions | None = None, /,
+                  **overrides: object) -> list[Diagnostic]:
+    """The diagnostics of the library block ``name`` (R-IMP-008.C1, C7): its syntax, its own imports (resolved
+    as the block's, ``#name`` against ``libraries``) and its ignored top-level views, located in the block."""
+    opts = (options or RenderOptions()).with_overrides(**overrides)
+    diags = Diagnostics()
+    try:
+        module = parse(source, source=str(opts.source_path) if opts.source_path else "")
+    except MockitdownSyntaxError as e:
+        return [e.diagnostic]
+    _evaluator(opts, diags).load_library(module, name)
+    if module.statements:
+        diags.warning("top-level views in a library block are ignored", module.statements[0].loc, "import")
+    return diags.items
+
+
+def library_html(name: str, source: str) -> str:
+    """A library block's code listing (R-IMP-008.C2), shown when its ``source`` option is true."""
+    return (f'<pre class="mkd-library" data-library="{esc(name)}"><code class="language-swift">'
+            f"{esc(source.strip())}</code></pre>")
 
 
 def render(source: str, options: RenderOptions | None = None, /, **overrides: object) -> RenderResult:

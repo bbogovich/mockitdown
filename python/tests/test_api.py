@@ -156,7 +156,7 @@ M_OPT_1 = {
     "edit": False, "libraries": {}, "default_device": None, "window": None, "windowed": None,
     "menubar": None, "app": None,
 }
-PENDING = {"edit": "#23 (R-EDIT-004)", "libraries": "#78 (R-IMP-008)"}
+PENDING: dict[str, str] = {}
 #: Built fields that a pending issue retires.
 RETIRING: set[str] = set()
 

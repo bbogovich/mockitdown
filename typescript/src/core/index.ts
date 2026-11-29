@@ -3,15 +3,15 @@
  * It touches no DOM, network or file system (A-WEB-1.K1); assets reach it through `loadAssets`.
  */
 
-export { check, errorHtml, evaluate, render, RenderResult, stylesheet, type Evaluation } from "./api.js";
+export { check, checkLibrary, errorHtml, evaluate, libraryHtml, render, RenderResult, stylesheet, type Evaluation } from "./api.js";
 export { AssetResolver } from "./asset-resolver.js";
 export { iconNames, iconSvg, normalize as normalizeIconName, resolveIcon } from "./icons.js";
 export { anchorPrefix, elementsTable, Renderer, RENDER_ROLES, renderScreen } from "./render/index.js";
 export { sha1Hex } from "./sha1.js";
 export { assetsLoaded, iconTable, loadAssets, pageCss, type SharedAssets, type SharedManifest } from "./assets.js";
 export { clearComponents, registerComponents } from "./components.js";
-export { importMapProblem, type ImportMap } from "./imports.js";
-export { libraryName } from "./libraries.js";
+export { importMapProblem, isPageLibrary, type ImportMap } from "./imports.js";
+export { isIdentifier, libraryName } from "./libraries.js";
 export {
   Diagnostic, Diagnostics, Location, MockitdownError, MockitdownSyntaxError, type Severity,
 } from "./diagnostics.js";

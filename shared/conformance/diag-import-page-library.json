@@ -1,0 +1,6 @@
+{
+  "libraries": {
+    "cards": "struct Pill: View {\n  var text: String\n  var body: some View {\n    Text(text).font(.footnote).padding(.horizontal, 10).padding(.vertical, 4).border(.separator)\n  }\n}\nText(\"demo\")\n"
+  },
+  "device": "fit"
+}

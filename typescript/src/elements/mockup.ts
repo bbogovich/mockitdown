@@ -21,6 +21,9 @@
  * present without a value is true, and so is `menubar` (R-DEV-009.C1). Note that `id` and `title` are also global HTML attributes: they
  * set the figure's id and title (and its caption) as well as the element's id and tooltip.
  *
+ * A mockup imports the library elements before it in document order as `import "#name"` (R-IMP-008.C8,
+ * `<mockitdown-library name="…">`), and re-renders when one of them changes.
+ *
  * The element renders into an open shadow root: the stylesheet of the packs used (one constructed
  * `CSSStyleSheet` per pack set, shared by every element through `adoptedStyleSheets`; a `<style>`
  * where constructed sheets are missing) and the rendered HTML. It re-renders when an attribute or
@@ -29,8 +32,8 @@
  */
 
 import {
-  assetsLoaded, coerceFenceOptions, Diagnostic, errorHtml, evaluate, FENCE_OPTIONS, Location, parseBool, render, stylesheet,
-  type Evaluation, type RenderResult,
+  assetsLoaded, checkLibrary, coerceFenceOptions, Diagnostic, errorHtml, evaluate, FENCE_OPTIONS, isIdentifier, Location, parseBool,
+  render, stylesheet, type Evaluation, type RenderResult,
 } from "../core/index.js";
 import { loadAssetsFromUrl } from "./assets.js";
 import { elementImportMap } from "./import-map.js";
@@ -43,6 +46,14 @@ export const SCRIPT_TYPE = "text/mockitdown";
 export const MOCKUP_ATTRIBUTES: readonly string[] = [...FENCE_OPTIONS.keys(), "import-base", "asset-base", "imports", "edit"];
 /** The event dispatched after a render that produced diagnostics. */
 export const DIAGNOSTICS_EVENT = "mockitdown-diagnostics";
+
+/** The tag of the library element (R-IMP-008.C8, `library.ts`). */
+export const LIBRARY_TAG = "mockitdown-library";
+/**
+ * The event a library element dispatches (bubbling, composed) when its name or code changed, and the
+ * document receives when one is removed: the mockups after it render again.
+ */
+export const LIBRARY_EVENT = "mockitdown-library-change";
 
 /** Rounds of fetching imports before a render gives up waiting for more (nested imports). */
 const MAX_IMPORT_ROUNDS = 32;
@@ -72,6 +83,39 @@ export function scriptCode(text: string): string {
   }
   const cut = margin ? margin.length : 0;
   return lines.map((line) => (line.trim() === "" ? "" : line.slice(cut))).join("\n");
+}
+
+/** The code of an element's first `<script type="text/mockitdown">` child, or null without one. */
+export function scriptChild(el: Element): HTMLScriptElement | null {
+  for (const child of Array.from(el.children)) {
+    if (child.localName === "script" && (child.getAttribute("type") ?? "").trim().toLowerCase() === SCRIPT_TYPE) {
+      return child as HTMLScriptElement;
+    }
+  }
+  return null;
+}
+
+/**
+ * The library elements before `el` in document order (R-IMP-008.C8), as the render option `libraries`:
+ * name → code, a later element of a name replacing an earlier one (C5). Elements whose name is not an
+ * identifier are left out.
+ */
+export function pageLibraries(el: Element): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const lib of Array.from(el.ownerDocument.querySelectorAll(LIBRARY_TAG))) {
+    if (lib === el || !(lib.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+    const name = lib.getAttribute("name") ?? "";
+    const script = scriptChild(lib);
+    if (isIdentifier(name)) out[name] = script ? scriptCode(script.textContent ?? "") : "";
+  }
+  return out;
+}
+
+/** Whether a library event concerns `el`: one from a library element before it, or one sent to the document. */
+export function libraryChangeConcerns(e: Event, el: Element): boolean {
+  const target = e.target as Node | null;
+  return !target || target.nodeType === Node.DOCUMENT_NODE
+    || (target !== el && !!(target.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING));
 }
 
 /**
@@ -185,9 +229,25 @@ export async function renderWithImports(
   el: Element | null = null,
 ): Promise<(RenderResult & { importProblems?: string[] }) | null> {
   const { map, problems } = elementImportMap(el, importBase);
-  const result = await withImports((resolver) => render(code, { ...options, imports: map, asset_base: assetBase, import_resolver: resolver }),
+  const libraries = el ? { libraries: pageLibraries(el) } : {};
+  const result = await withImports(
+    (resolver) => render(code, { ...libraries, ...options, imports: map, asset_base: assetBase, import_resolver: resolver }),
     importBase, stale);
   return result && Object.assign(result, { importProblems: problems });
+}
+
+/**
+ * The diagnostics of the library element `el` named `name` ({@link checkLibrary}): its imports through
+ * its import map, `#name` against the library elements before it. Null when `stale()` turned true.
+ */
+export async function checkLibraryWithImports(
+  name: string, code: string, importBase: string, stale: () => boolean, el: Element,
+): Promise<Diagnostic[] | null> {
+  const { map, problems } = elementImportMap(el, importBase);
+  const result = await withImports(
+    (resolver) => checkLibrary(name, code, { libraries: pageLibraries(el), imports: map, import_resolver: resolver }),
+    importBase, stale);
+  return result && [...problems.map((p) => new Diagnostic("error", p, new Location(), "import")), ...result];
 }
 
 /**
@@ -292,16 +352,25 @@ export class MockupElement extends Base {
     return this.#scheduler.rendered;
   }
 
+  #libraryDocument: Document | null = null;
+  readonly #onLibrary = (e: Event): void => {
+    if (libraryChangeConcerns(e, this)) this.#scheduler.schedule();
+  };
+
   connectedCallback(): void {
     if (!this.#observer) {
       this.#observer = new MutationObserver(() => this.#scheduler.schedule());
     }
     this.#observer.observe(this, { childList: true, characterData: true, subtree: true });
+    this.#libraryDocument = this.ownerDocument;
+    this.#libraryDocument.addEventListener(LIBRARY_EVENT, this.#onLibrary);
     this.#scheduler.schedule();
   }
 
   disconnectedCallback(): void {
     this.#observer?.disconnect();
+    this.#libraryDocument?.removeEventListener(LIBRARY_EVENT, this.#onLibrary);
+    this.#libraryDocument = null;
   }
 
   attributeChangedCallback(_name: string, old: string | null, value: string | null): void {
@@ -309,12 +378,7 @@ export class MockupElement extends Base {
   }
 
   #script(): HTMLScriptElement | null {
-    for (const child of Array.from(this.children)) {
-      if (child.localName === "script" && (child.getAttribute("type") ?? "").trim().toLowerCase() === SCRIPT_TYPE) {
-        return child as HTMLScriptElement;
-      }
-    }
-    return null;
+    return scriptChild(this);
   }
 
   /** One render; abandoned (without touching the shadow root) when a newer change arrived meanwhile. */

@@ -71,6 +71,8 @@ class ImportContext:
     imports: ImportMap = field(default_factory=dict)
     #: Directory of the file holding the block (for relative imports), if known.
     base_dir: Path | None = None
+    #: The page's library blocks, name → source, for ``import "#name"`` (R-IMP-008.C3, C9).
+    libraries: dict[str, str] = field(default_factory=dict)
 
 
 class ImportCache:
@@ -206,6 +208,9 @@ class Evaluator:
     def _resolve_import(self, path: str, base_dir: Candidate | None) -> tuple[Candidate | None, str | None, str]:
         """The first existing candidate for ``import "path"`` and its text (None for a local file,
         read through the cache), or None and the message part listing what was tried (R-IMP-002)."""
+        if importmap.is_page_library(path):  # a library block of the page, nothing else (R-IMP-008.C3)
+            text = importmap.page_library(path, self.imports.libraries)
+            return (path, text, "") if text is not None else (None, None, "")
         tried: list[str] = []
         found, why = importmap.candidates(path, base_dir, self.imports.imports)
         for c in found:
@@ -233,7 +238,7 @@ class Evaluator:
                 self.diags.error(f"cannot read import {imp.path!r}: {e}", imp.loc, "import")
                 continue
             if resolved is None:
-                self.diags.error(f"cannot find import {imp.path!r} ({tried})", imp.loc, "import")
+                self.diags.error(importmap.missing_message(imp.path, tried), imp.loc, "import")
                 continue
             library = library_name(imp.path, imp.alias, importing, block_source)
             if not is_identifier(library):  # reachable unqualified only (R-IMP-007.C2)
@@ -253,11 +258,15 @@ class Evaluator:
                 continue
             self._loaded[resolved] = mod
             self.libraries.open(library)
-            self._load_imports(mod.imports, importmap.directory(resolved), library)
+            self._load_imports(mod.imports, importmap.nested_directory(resolved, base_dir), library)
             self._join(resolved, mod, library, name)
             if mod.statements:
                 self.diags.warning(f"{name}: top-level views in an imported file are ignored",
                                    mod.statements[0].loc, "import")
+
+    def load_library(self, module: A.Module, library: str) -> None:
+        """Load the imports of a library block as importing it would (R-IMP-008.C7), into ``library``."""
+        self._load_imports(module.imports, self.imports.base_dir, library)
 
     def _join(self, location: Candidate, mod: A.Module, library: str, name: str) -> None:
         """Add a loaded file's structs to ``library``, once per library (R-IMP-004.C1, C4)."""

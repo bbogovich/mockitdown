@@ -1,0 +1,3 @@
+// `import "#cards"` resolves to a library block of the page (R-IMP-008.C3, C9)
+import "#cards"
+HStack(spacing: 8) { Pill(text: "On"); Pill(text: "Off") }

@@ -51,14 +51,45 @@ export function evaluate(source: string, options?: Partial<RenderOptions> | null
     }
     throw e;
   }
-  const baseDir = opts.source_path ? dirname(opts.source_path) : null;
-  const ev = new Evaluator(registry, diags, {
-    default_pack: opts.default_pack, pack_override: opts.pack,
-    imports: { imports: opts.imports, base_dir: baseDir, resolver: opts.import_resolver },
-    edit: opts.edit,
-  });
+  const ev = evaluator(opts, diags);
   const screen = ev.evaluate(module);
   return { screen, diagnostics: diags, structs: ev.structNames() };
+}
+
+function evaluator(opts: RenderOptions, diags: Diagnostics): Evaluator {
+  const baseDir = opts.source_path ? dirname(opts.source_path) : null;
+  return new Evaluator(registry, diags, {
+    default_pack: opts.default_pack, pack_override: opts.pack,
+    imports: { imports: opts.imports, base_dir: baseDir, resolver: opts.import_resolver, libraries: opts.libraries },
+    edit: opts.edit,
+  });
+}
+
+/**
+ * The diagnostics of the library block `name` (R-IMP-008.C1, C7): its syntax, its own imports (resolved
+ * as the block's, `#name` against `libraries`) and its ignored top-level views, located in the block.
+ */
+export function checkLibrary(name: string, source: string, options?: Partial<RenderOptions> | null): Diagnostic[] {
+  requireAssets();
+  const opts = renderOptions(options);
+  const diags = new Diagnostics();
+  let module;
+  try {
+    module = parse(source, opts.source_path ? opts.source_path : "");
+  } catch (e) {
+    if (e instanceof MockitdownSyntaxError) return [e.diagnostic];
+    throw e;
+  }
+  evaluator(opts, diags).loadLibrary(module, name);
+  if (module.statements.length) {
+    diags.warning("top-level views in a library block are ignored", module.statements[0]!.loc, "import");
+  }
+  return diags.items;
+}
+
+/** A library block's code listing (R-IMP-008.C2), shown when its `source` option is true. */
+export function libraryHtml(name: string, source: string): string {
+  return `<pre class="mkd-library" data-library="${esc(name)}"><code class="language-swift">${esc(pyStrip(source))}</code></pre>`;
 }
 
 /** CSS for the given pack ids (all known packs when null), their ancestors included once. */

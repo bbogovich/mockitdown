@@ -2221,6 +2221,10 @@
       "area": "import"
     },
     {
+      "name": "import-page-library",
+      "area": "import"
+    },
+    {
       "name": "import-inline-overrides",
       "area": "import"
     },
@@ -2950,6 +2954,10 @@
     },
     {
       "name": "diag-import-libraries",
+      "area": "diag"
+    },
+    {
+      "name": "diag-import-page-library",
       "area": "diag"
     },
     {

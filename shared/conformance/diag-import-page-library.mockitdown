@@ -1,0 +1,4 @@
+// library blocks: top-level views in one are ignored; none named #nope precedes the block (R-IMP-008.C4)
+import "#cards"
+import "#nope"
+Text("x")

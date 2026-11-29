@@ -1,0 +1,23 @@
+{
+  "packs": [
+    "base"
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "import",
+      "message": "#cards: top-level views in an imported file are ignored",
+      "line": 7,
+      "col": 1,
+      "source": "#cards"
+    },
+    {
+      "severity": "error",
+      "code": "import",
+      "message": "no library block '#nope' earlier on this page",
+      "line": 3,
+      "col": 1,
+      "source": ""
+    }
+  ]
+}

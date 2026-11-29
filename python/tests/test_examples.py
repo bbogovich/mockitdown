@@ -13,6 +13,8 @@ from tests.helpers import ROOT
 SITE = ROOT / "examples" / "site"
 DOCS = SITE / "docs"
 FENCE = re.compile(r"^[ \t]*```mockitdown", re.M)
+#: A library block (R-IMP-008.C2) renders no figure.
+LIBRARY_FENCE = re.compile(r"^[ \t]*```mockitdown[^\n]*\blibrary=", re.M)
 
 try:
     import markdown
@@ -66,7 +68,8 @@ class ExampleSiteTests(unittest.TestCase):
                 self.assertEqual(errors, [])
                 warnings = [r.getMessage() for r in cap.records if r.levelno == logging.WARNING]
                 self.assertEqual(warnings, [], "warnings are not allowed in the examples")
-                fences = len(FENCE.findall(page.read_text(encoding="utf-8")))
+                text = page.read_text(encoding="utf-8")
+                fences = len(FENCE.findall(text)) - len(LIBRARY_FENCE.findall(text))
                 self.assertEqual(out.count('class="mkd-figure '), fences)
                 if fences:
                     self.assertIn("<style data-mockitdown=", out)

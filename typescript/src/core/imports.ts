@@ -11,10 +11,16 @@
  * path. The longest matching key wins, and a shorter one is never tried after it. A candidate is a POSIX
  * path or a URL (`http:`, `https:`, `file:`), tried as written and then with `.mockitdown` (C3); its text
  * comes from the registered components or the render options' `import_resolver`.
+ *
+ * `import "#name"` is different (R-IMP-008.C3): it names a library block of the page, given to the
+ * render as the option `libraries`, and is never looked up in the registered components, the map or the
+ * resolver. Its location is the path itself (`#cards`), and the imports inside it resolve as the
+ * importing block's do.
  */
 
 import { joinPath, normalizePath, readComponent, registeredComponent } from "./components.js";
 import type { ImportResolver } from "./options.js";
+import { strRepr } from "./values.js";
 
 /** An import map as the render option `imports` takes it: key → a path, a URL or a list of them. */
 export type ImportMap = Readonly<Record<string, string | readonly string[]>>;
@@ -22,6 +28,28 @@ export type ImportMap = Readonly<Record<string, string | readonly string[]>>;
 /** Why nothing was tried, when nothing was. */
 export const NO_IMPORTING_FILE = "no importing file is known";
 export const NO_KEY = "no import map key matches";
+
+/** The first character of an import naming a library block of the page (R-IMP-008.C3). */
+export const PAGE_LIBRARY = "#";
+
+/** Whether `import "path"` names a library block of the page. */
+export function isPageLibrary(path: string): boolean {
+  return path.startsWith(PAGE_LIBRARY);
+}
+
+/** The error of an import that found nothing (R-IMP-002.C4, R-IMP-008.C4); `tried` says what was tried. */
+export function missingMessage(path: string, tried: string): string {
+  if (isPageLibrary(path)) return `no library block ${strRepr(path)} earlier on this page`;
+  return `cannot find import ${strRepr(path)} (${tried})`;
+}
+
+/**
+ * Where the imports of a loaded file resolve: beside it, or for a library block of the page where the
+ * importing file's do (`baseDir`).
+ */
+export function nestedDirectory(location: string, baseDir: string | null): string | null {
+  return isPageLibrary(location) ? baseDir : locationDir(location);
+}
 
 /** A URL target or candidate (R-IMP-002.C8); anything else is a POSIX path. */
 export function isUrl(text: string): boolean {
@@ -111,7 +139,12 @@ export interface FoundImport {
  */
 export function resolveImport(
   path: string, importingDir: string | null, imports: ImportMap, resolver: ImportResolver | null,
+  libraries: Readonly<Record<string, string>> = {},
 ): FoundImport | { tried: string } {
+  if (isPageLibrary(path)) {  // a library block of the page, nothing else (R-IMP-008.C3)
+    const name = path.slice(PAGE_LIBRARY.length);
+    return Object.hasOwn(libraries, name) ? { location: path, text: libraries[name]! } : { tried: "" };
+  }
   if (!path.startsWith("./") && !path.startsWith("../")) {
     for (const cand of [path, path + ".mockitdown"]) {
       const text = registeredComponent(cand);

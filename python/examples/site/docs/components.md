@@ -1,7 +1,8 @@
 # Custom components
 
 Apps have their own controls. Declare them once as SwiftUI-style `struct` views — inside a block,
-or in a `.mockitdown` file that any block can `import` — and use them like built-in elements.
+in a library block that the later blocks of its page import, or in a `.mockitdown` file that any block
+can `import` — and use them like built-in elements.
 
 ## Declaring a component
 
@@ -69,6 +70,47 @@ VStack(spacing: 16) {
   }
 }
 ```
+
+## Components on the same page
+
+A component several mockups of one page share needs no file: declare it in a **library block**, a
+fence with `library="name"`, and import it in the blocks after it with `import "#name"`. A library
+block renders no mockup; with `source="true"` it shows its code, as here:
+
+```mockitdown library="tags" source="true"
+struct Tag: View {
+  var text: String
+  var tint: Color = .blue
+  var body: some View {
+    Text(text).font(.caption)
+      .padding(.horizontal, 8).padding(.vertical, 2)
+      .foregroundStyle(tint).border(tint).cornerRadius(8)
+  }
+}
+```
+
+```mockitdown source="true" title="A component from a library block" device="fit"
+import "#tags"
+
+HStack(spacing: 6) {
+  Tag(text: "design")
+  Tag(text: "urgent", tint: .red)
+  tags.Tag(text: "qualified")
+}
+.padding()
+```
+
+- `#name` finds only a library block **earlier on the same page**; a block before it, or on another
+  page, gets the error "no library block '#name' earlier on this page". The import map is never used.
+- The name must be an identifier, and it is the library's name, so `tags.Tag` qualifies its components.
+- A later library block of the same name replaces the earlier one for the blocks after it (with a
+  warning). A library block may itself import files or earlier library blocks.
+- Its errors are reported like any block's, in the build log and, with `strict: true`, failing the build.
+- With the render API, pass the page's library blocks yourself: `render(source, libraries={"tags": src})`
+  in Python, `render(source, { libraries: { tags: src } })` in TypeScript.
+- In an HTML page, the web components do the same with `<mockitdown-library name="tags">`, holding its
+  code in a `<script type="text/mockitdown">` like `<mockitdown-mockup>`; the mockups after it in the
+  document import it, and its attribute `source` shows its code.
 
 ## Importing a component library
 
@@ -141,6 +183,7 @@ that imports it.
 
 - `import "path"` is resolved against the directory of the file that contains the import (for
   libraries importing libraries), then through the import map (`imports`).
+- `import "#name"` is the library block `name` earlier on the page, and nothing else.
 - Libraries may import other libraries; each file is loaded once (cycles are ignored).
 - A plain name is, in order: a struct declared in the block, the calling component's own library's,
   then the one library that declares it.

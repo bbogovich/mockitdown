@@ -62,6 +62,8 @@ class RenderOptions:
     app: str | None = None
     #: The import map (R-IMP-002.C7, C8): key → a path, a URL or a list of them. Empty by default (C10).
     imports: Mapping[str, str | list[str] | tuple[str, ...]] = MappingProxyType({})
+    #: The page's library blocks (R-IMP-008.C9): name → source, what `import "#name"` resolves against.
+    libraries: Mapping[str, str] = MappingProxyType({})
     asset_paths: tuple[Path, ...] = ()
     pack_paths: tuple[Path, ...] = ()
     embed_assets: bool = True

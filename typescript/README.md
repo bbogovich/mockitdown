@@ -92,6 +92,23 @@ target of `""` when the map has none:
 </mockitdown-mockup>
 ```
 
+`import "#name"` is a library block of the page, never a file: the render option `libraries`
+(`{ cards: "struct Pill: View { … }" }`) supplies them, and in a page a `<mockitdown-library name="cards">`
+holding its code in a `<script type="text/mockitdown">` serves the `mockitdown-mockup` elements after it
+in document order. It renders nothing (its code, with the attribute `source`), reports its own
+diagnostics, and a later library of the same name replaces it for the mockups after that one:
+
+```html
+<mockitdown-library name="cards"><script type="text/mockitdown">
+struct Pill: View {
+  var text: String
+  var body: some View { Text(text).padding(4) }
+}
+</script></mockitdown-library>
+<mockitdown-mockup><script type="text/mockitdown">import "#cards"
+Pill(text: "On")</script></mockitdown-mockup>
+```
+
 ### Editing
 
 For visual editors, `parseTree(source)` gives the view nodes of a source (ordinals `n1`, `n2`, … and

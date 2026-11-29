@@ -18,6 +18,8 @@ Layout of ``shared/conformance/``::
     <name>.diag.json           the expected result: {"packs": [...], "diagnostics": [...]}
     components/*.mockitdown    component libraries the import-* cases import
     acme/, contoso/, my-lib/   the libraries of the library cases (R-IMP-007)
+
+A case's options may hold ``libraries`` (name → source), the library blocks of its page (R-IMP-008.C9).
     edit/                      the edit corpus (R-EDIT-002), hand-written; never read or written here
 
 How a case is rendered (the harness every variant reproduces): no source path and no asset or pack
@@ -62,7 +64,7 @@ OPTION_KEYS: dict[str, type] = {
     "pack": str, "default_pack": str, "device": str, "default_device": str, "appearance": str,
     "default_appearance": str, "width": int, "height": int, "chrome": str, "title": str, "id": str,
     "caption": bool, "elements": bool, "source": bool, "window": str, "url": str, "show_warnings": bool,
-    "windowed": bool, "menubar": (bool, str), "app": str, "edit": bool,
+    "windowed": bool, "menubar": (bool, str), "app": str, "edit": bool, "libraries": dict,
 }
 
 #: Own elements per pack-<id>-own-<n> case.
@@ -92,6 +94,10 @@ class Case:
 
 
 # --- component libraries for the import-* cases ---------------------------------------------------
+
+#: The library block of the page-library cases (the render option `libraries`, R-IMP-008.C9).
+PAGE_PILL = ('struct Pill: View {\n  var text: String\n  var body: some View {\n'
+             '    Text(text).font(.footnote).padding(.horizontal, 10).padding(.vertical, 4).border(.separator)\n  }\n}\n')
 
 COMPONENTS: dict[str, str] = {
     "components/pill.mockitdown": """\
@@ -474,6 +480,9 @@ def import_cases() -> list[Case]:
         Case("import-library-alias", "`import … as` names the library (R-IMP-007.C1)",
              'import "acme/cards"\nimport "contoso/cards" as Co\nVStack(spacing: 8) {\n  Co.Card()\n  acme.Card()\n}',
              {"device": "fit"}),
+        Case("import-page-library", "`import \"#cards\"` resolves to a library block of the page (R-IMP-008.C3, C9)",
+             'import "#cards"\nHStack(spacing: 8) { Pill(text: "On"); Pill(text: "Off") }',
+             {"device": "fit", "libraries": {"cards": PAGE_PILL}}),
         Case("import-inline-overrides", "a struct in the block replaces an imported one",
              'import "components/pill"\nstruct StatusPill: View {\n  var text: String\n  var color: Color = .blue\n'
              '  var body: some View { Badge(text) }\n}\nStatusPill(text: "Local")', {"device": "fit"}),
@@ -995,6 +1004,9 @@ def diag_cases() -> list[Case]:
              "libraries: a name that is not an identifier, an ambiguous Card, a missing qualified component (R-IMP-007)",
              'import "acme/cards"\nimport "contoso/cards"\nimport "my-lib/tags"\nVStack {\n  Card()\n'
              '  acme.Nope()\n  Tag()\n}'),
+        Case("diag-import-page-library",
+             "library blocks: top-level views in one are ignored; none named #nope precedes the block (R-IMP-008.C4)",
+             'import "#cards"\nimport "#nope"\nText("x")', {"libraries": {"cards": PAGE_PILL + 'Text("demo")\n'}}),
         Case("diag-import-relative", "a ./ import in a block with no importing file",
              'import "./components/pill"\nText("x")'),
         Case("diag-image-missing", "a local image with no asset paths", 'Image("photo.png").frame(width: 80, height: 60)'),
