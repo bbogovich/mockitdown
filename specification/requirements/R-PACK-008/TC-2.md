@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -306,6 +306,42 @@ Automated, grown by each pack issue that builds a system's examples:
    Paint's six menus, sixteen own tools and 28 colours. `period.spec.mjs` checks the icons, pictures and controls of C35
    for the pack (C34, C35).
 
+17. `vista` (C36, C37): `python/tests/test_retro_packs.py` (`VistaPackTests`): the pack's own examples are, in index order,
+   `vista-desktop`, `vista-running`, `vista-media-player`, `vista-photo-gallery` and `vista-mail`, each with
+   `packs: ["vista"]`, device `desktop`, chrome `none`, a title starting "Windows Vista: " (the mimics naming Windows
+   Explorer, Windows Media Player and Windows Photo Gallery, Windows Media Player 11, Windows Photo Gallery, and Windows
+   Mail), the parts C36 names, no colour written but the pack's own tokens, as many taskbar buttons as windows in the
+   same order, only the active window's pressed (none on the desktop, where the Start menu is open), rendering light and
+   dark without a diagnostic; the conformance case `vista-screen` renders the desktop; the screen is 1024 × 768 with the
+   device `desktop`; the period of C37 (`truecolor`, `photo`, text fallback, no magnifier among the period icons, the
+   stylesheet drawing `SearchBox`'s) with its own icons, every icon alias naming one of them and drawing it
+   (`Image(systemName:)` of each alias), `DesktopIcon("Recycle Bin", systemImage: "recycle.bin")` drawing
+   `vista:recycleBin`; the light flag and aurora colours of C36 and C37; every colour token of the light appearance
+   defined in the dark one, the dark aurora its own; no `data-appearance` in the stylesheet; `WindowsLogo`,
+   `GroupHeader`, `DriveTile`, `Thumbnail` (its six variants), `SlideShowGadget`, `FeedGadget`, `RefreshButton`,
+   `MediaPlayer`, `PlayerTabs`, `PlayerTab`, `TransportBar`, `TransportButton`, `SeekBar`, `Playlist`, `PlaylistItem`,
+   `ToolBar`, `ToolBarButton` and `PreviewPane` with their roles and samples; the logo of C36 (`StartOrb()`,
+   `StartButton()`, `WindowsLogo()` and `BrandGlyph()` drawing `vista:windowsLogo`, the stylesheet's `--mkd-windows-logo`
+   SVG mask painted with the four logo tokens, no neutral glyph) and the notice; the desktop's Start menu with both
+   panes and the user's picture, the orb the flag; no shared pattern omits the pack or gives it a variant; the
+   example-site page holds both desktops' bodies and no longer speaks of a neutral glyph.
+   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: vista …"), light and dark: each example's frame is
+   1024 × 768, the desktop a gradient holding the aurora's base and glow in light and not in dark, the taskbar 30 points
+   high across the screen's bottom with a gradient, Quick Launch's own icons, the clock and the notification area at the
+   right edge; the round orb first at the left edge, its flag at least 18 points wide masked from SVG and painted in the
+   four logo colours; the Sidebar at the right edge above the taskbar with the clock, a slide show and View headlines;
+   every window inside the desktop left of the Sidebar and above the taskbar, at most one active and on top, the
+   taskbar buttons the windows' titles in order with the active one's pressed and each an own icon; the Recycle Bin
+   (`vista:recycleBin`) at the top left; on the desktop the orb pressed, Computer inactive with its favorite links, own
+   command icons, the two group headers and the two drives, the Start menu at the screen's left edge down to the
+   taskbar with the user's picture, Internet and E-mail first, every program an own icon, the thirteen places without
+   icons, the power, lock and arrow buttons and Start Search; running: Pictures and Windows Media Player inactive behind
+   Windows Photo Gallery, at least six thumbnails drawn as gradients; the player's six tabs with Library chosen, the
+   seven transport buttons with the large Pause, at least three songs listed, own tree icons; Windows Photo Gallery's
+   eight commands with own icons, own tree icons, at least eight thumbnails and its eight controls; Windows Mail's six
+   menus, seven toolbar buttons with own icons, own folder icons and the preview. `period.spec.mjs` checks the icons,
+   pictures and controls of C37 for the pack (C36, C37).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -331,4 +367,6 @@ examples (C30, C31); for `aqua`, which has none either, the Mac OS X 10.1 screen
 icon, list and column views, the Dock and the Apple menu's blue gel logo, System Preferences) on toastytech's Mac OS X
 pages, with the same shared examples (C32, C33); for `winxp`, which has none either, the Windows XP screenshots (the
 default desktop with the Start menu, My Computer with its task pane, Windows Media Player 8) on toastytech's Windows XP
-pages, with the same shared examples (C34, C35).
+pages, with the same shared examples (C34, C35); for `vista`, which has none either, the Windows Vista screenshots (the
+desktop with the Sidebar, the Start menu, Explorer on a folder, Flip 3D) on toastytech's Windows Vista pages, with the
+same shared examples (C36, C37).

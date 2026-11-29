@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.34 | 2026-11-29 | `PACK.1` | vista system examples (#123): R-PACK-008 corrected as built — C36 and C37 (new: Windows Vista's five examples on the 1024 x 768 screen, the Windows flag on the Start orb, the drawn aurora, the period in 32-bit colour), TC-2 step 17, TC-3 |
 | 0.19.33 | 2026-11-29 | `PACK.1` | as built (#122): winxp's system examples and period (R-PACK-008 C34, C35, TC-2 step 16, TC-3) |
 | 0.19.32 | 2026-11-29 | `PACK.1` | aqua system examples (#121): R-PACK-008 C32, C33 (new), TC-2 step 15, TC-3 |
 | 0.19.31 | 2026-11-29 | `PACK.1` | cde system examples (#120): R-PACK-008 C13, C30, C31 (new), TC-2 step 14, TC-3 |

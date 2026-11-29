@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.122
+impl_version: 0.3.123
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -637,6 +637,49 @@ Computer), `winxp-media-player.mockitdown`, `winxp-outlook-express.mockitdown` a
 `python/examples/site/docs/retro/winxp.md` opens with all five; its former desktop section is gone, its Welcome
 screen shows the flag. Tests: IT-75, IT-77, IT-78.
 
+## Windows Vista, Aero — `shared/packs/vista/` (R-PACK-008.C36, C37)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. Its system examples show Windows
+Vista with Aero on the 1024 × 768 screen of toastytech's Windows Vista screenshots (device `desktop`, now 1024 × 768,
+800 × 600 before; `wide` 1280 × 1024), in 32-bit colour. The graphite dark set now defines every colour token the light
+set does (the named colours, the command bar's text and the terminal colours were missing). New tokens: the flag's
+panes `logo-red` `#cd471e`, `logo-green` `#80ae3b`, `logo-blue` `#4aa3d5` and `logo-yellow` `#fbc82b` (sampled from the
+orb in winvistaexplorer.png, the same in dark); the wallpaper's `aurora-base` `#0b3d4f`, `aurora-deep`, `aurora-glow`
+`#8ed34a`, `aurora-lime`, `aurora-teal` and `aurora-blue` (darker in dark); the player's `player-*`, `play-orb` and
+`transport-bg`; `gallery-bar`, `toolbar-bg`, `toolbar-line`, `preview-head`, `gadget-dark`, `gadget-line` and
+`capacity-bar`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The Windows logo | `StartOrb` and `StartButton` (icon `start`), `WindowsLogo`, `BrandGlyph` | the glyph `windowsLogo` (winxp's four waving panes); its `svg` gets `fill: none`, the four logo tokens as quadrant layers of one `background` shorthand under a white sheen, and the mask `--mkd-windows-logo` (winxp's inline SVG); 22 × 20 points on the orb, which keeps its dark glass |
+| The aurora | `Desktop` | layered gradients in the stylesheet: lime and green ribbons sweeping across the middle and lower left, teal and blue glows, over a deep teal; no picture is shipped |
+| Icons | the `icons` aliases (`photo.gallery` → `galleryApp`, `media.player` → `mediaPlayer` …), `period.icons` | 103 own vector glyphs in colour (`geometricPrecision`): the shell's places, the Start menu's programs, Explorer's command bar, the navigation balls, drives, files, the user picture, the power and lock buttons, Quick Launch, the tray, Windows Mail's folders and toolbar, the players' and Windows Photo Gallery's controls (in the current colour); `galleryApp` and `wmDelete` are named so, since `photoGallery` and `deleteItem` resolve to the mapped core icons `photo` and `trash` and `period.icons` would take their aliases over |
+| The Start menu | `StartMenu(…, systemImage: "user.picture")`, `StartMenuPrograms`, `StartMenuPlaces`, `StartMenuItem(…, submenu:)`, `AllProgramsButton`, `StartSearch`, `PowerButton`, `LockButton`, `PowerMenuButton` | a column flex box; the user's picture framed above the glass pane; 30-point program icons, the pinned programs bold; the places without icons; All Programs with the black arrow before it; Start Search and `SearchBox` draw the magnifier as a masked `::before` on their empty icon slot |
+| Explorer | `NavigationBar`, `BackButton`, `ForwardButton`, `BreadcrumbBar`, `RefreshButton`, `SearchBox`, `CommandBar`, `NavigationPane`, `GroupHeader`, `DriveTile`, `DetailsPane`, `Thumbnail` | a window whose body opens with the navigation bar hides its title and icon and holds the bar in its glass top; the blue balls are the glyphs `goBack`/`goForward` (the CSS circle is dropped when a glyph is drawn); group headers blue with a fading rule; a drive tile a grid of its 44-point icon, name, capacity bar (a `ProgressBar` child) and free space |
+| Pictures | `Thumbnail(.sea / .hills / .autumn / .flower / .desert / .winter)`, `SlideShowGadget` | a white-framed `::before` painted with gradients for each variant, its name below; never a photograph |
+| The Sidebar | `GadgetSidebar`, `ClockGadget`, `SlideShowGadget`, `FeedGadget` | the clock face as before (no caption when empty), the slide show a dark frame round a thumbnail, Feed Headlines a dark panel with the feed symbol masked from SVG |
+| Windows Media Player 11 | `MediaPlayer` (card), `PlayerTabs`, `PlayerTab`, `Playlist`, `PlaylistItem`, `SeekBar`, `TransportBar`, `TransportButton` | the black glass frame with the window's caption buttons; the tabs with their arrows, the chosen one lit; the address row, tree, album view and List pane on white; the thin blue seek bar; dark round buttons and the blue `play-orb` for `.variant(.large)` on the black transport |
+| Windows Photo Gallery | `CommandBar`, `TreeView`, `GroupHeader`, `Thumbnail`, `TransportBar` | Explorer's bars; the thumbnails on white; the transport light (`gallery-bar`) with silver buttons and the blue Play Slide Show |
+| Windows Mail | `MenuBar`, `ToolBar`, `ToolBarButton`, `TreeView`, `ListView`, `PreviewPane`, `StatusBar` | the light toolbar, icons before labels; the preview's header band (`preview-head`) with bold labels over the message |
+| Period rules | — | option-button segmented controls; a `Toggle` as an Aero check box with the check masked from SVG (base's switch colour overridden); a shared search field plain; a toast as a notification balloon framed on every side in the middle of the screen; messages framed, not rounded; avatars as framed user pictures; text-fallback icon buttons as wide as the word |
+
+The period: `palette` `truecolor`, `text` fallback and `photo` pictures. `period.icons` maps `doc`, `doc.fill`,
+`doc.text`, `folder`, `folder.fill`, `trash`, `trash.fill`, `printer`, `gear`, `gearshape`, `envelope`, `tray`, `photo`,
+`questionmark.circle`, `globe`, `desktopcomputer`, `app`, `macwindow`, `music.note`, `film`, `play`, `pause`, `stop`,
+`backward`, `forward`, their filled forms, `shuffle`, `repeat`, `speaker`, `speaker.slash`, `checkmark`, `person`,
+`person.2`, `clock`, `calendar`, `lock`, `power`, `star`, `shield`, `number`, `terminal`, `pencil`,
+`arrowshape.turn.up.left`, `square.and.pencil`, `arrow.clockwise`, `arrow.left`, `arrow.right`, `arrow.up`,
+`arrow.down`, `xmark`, `wifi`, `info.circle`, `tag`, `paperplane` and the chevrons to the pack's glyphs; every `icons`
+alias names a glyph and draws it. `magnifyingglass` is left unmapped, so a shared search field shows no magnifier.
+`CommandLink` defaults to the green `command.arrow`. No shared example needed a variant or an omission. The gallery
+examples, all with `packs: ["vista"]`, device `desktop` and chrome `none`, each a `Desktop` with the Recycle Bin and the
+Sidebar, windows placed with `.position`, the active window last, then the `Taskbar`:
+`shared/patterns/vista-desktop.mockitdown` (Computer under the open Start menu; also the conformance case
+`vista-screen`), `vista-running.mockitdown` (Windows Photo Gallery in front of Windows Media Player and Pictures),
+`vista-media-player.mockitdown`, `vista-photo-gallery.mockitdown` and `vista-mail.mockitdown`.
+`python/examples/site/docs/retro/vista.md` opens with all five; its former desktop section is gone, and its Quick
+Launch component (`mockups/vista/shell.mockitdown`) uses the pack's own icons. Tests: IT-75, IT-77, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -657,9 +700,10 @@ Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The
 menu since #112, `nextstep` the NeXT cube on the Dock since #116, `win31` the Windows flag in its About
 boxes since #117, `win95` the Windows flag on its Start button since #118, `macos9` the six-colour Apple logo on
 its Apple menu since #119, `cde` the Solaris logo on its default backdrop since #120, `aqua` the blue gel Apple
-logo on its Apple menu since #121, and `winxp` the XP flag on its start button, All Programs menu, Explorer's throbber
-and Windows Media Player since #122, its notice naming Windows XP, Windows Media, Internet Explorer and Outlook as well.
-Tests: IT-78.
+logo on its Apple menu since #121, `winxp` the XP flag on its start button, All Programs menu, Explorer's throbber
+and Windows Media Player since #122, its notice naming Windows XP, Windows Media, Internet Explorer and Outlook as well,
+and `vista` the Windows flag on its Start orb since #123, its notice naming Windows Vista, Aero, Windows Media, Internet
+Explorer and Windows Mail as well. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -1160,3 +1204,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.120 | 2026-11-29 | CDE on Solaris 8 section: the 1152 × 900 screen in 256 colours, the Solaris default palette's colour sets and CDE's static icon colours, the embossed Solaris logo backdrop masked from SVG, the Front Panel with handles and a four-column workspace switch, minimised window icons, the File Manager's iconic path, the Calendar's month, 43 own pixel icons, the period rules; `cde` in the trademark paragraph (#120) |
 | 0.3.121 | 2026-11-29 | Mac OS X Aqua section: the 1024 × 768 screen in millions of colours, the Jaguar blues, the blue gel Apple logo masked from SVG on the Apple menu, 82 own icons in colour, the Dock and Finder icons without tiles, proxy icons, iTunes's Source list, Safari's bookmarks bar, the period rules, `SegmentedControl`'s positional items; `aqua` in the trademark paragraph (#121) |
 | 0.3.122 | 2026-11-29 | Windows XP section: the 800 × 600 screen in 32-bit colour, the XP flag masked from SVG on start, All Programs, Explorer's throbber and Windows Media Player, the drawn Bliss-like hill and sky, 85 own icons in colour, the Start menu's columns and All Programs cascade, Explorer's group headers, Outlook Express's folder bar and preview, Windows Media Player 8's skin, Paint, the period rules, Luna Noir's full colour set; `winxp` in the trademark paragraph (#122) |
+| 0.3.123 | 2026-11-29 | Windows Vista section: the 1024 × 768 screen in 32-bit colour, the Windows flag masked from SVG on the Start orb, the drawn aurora, 103 own icons in colour, the Start menu with the user's picture, Explorer's glass top, drive tiles, drawn thumbnails, the Sidebar's gadgets, Windows Media Player 11, Windows Photo Gallery, Windows Mail, the period rules, the graphite set's full colours; `vista` in the trademark paragraph (#123) |

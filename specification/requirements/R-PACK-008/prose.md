@@ -115,3 +115,15 @@ its colours are read from the screenshots. The XP flag on the start button, the 
 and Windows Media Player is drawn from SVG in the stylesheet, its four panes in the colours of the screenshots. The
 mimics are programs that came with Windows XP: Windows Explorer's My Computer, Windows Media Player 8, Outlook Express 6
 and Paint. The dark appearance is the pack's Luna Noir variant, with the hill at dusk.
+
+**Windows Vista (C36, C37).** The pack shows Windows Vista with Aero on the 1024 × 768 screen of toastytech's Windows
+Vista screenshots. Vista ran in 32-bit colour, so, as for Windows XP, faithfulness comes from the controls, the icons and
+the logo rather than from a palette: pictures are shown as they are. The wallpaper is drawn by the stylesheet after the
+aurora Vista shipped as its default, ribbons of green light over a deep teal, and every picture is a drawn thumbnail,
+never a photograph. The Windows flag on the Start orb is drawn from SVG in the stylesheet, its four panes in the colours
+of the orb in the screenshots. The Sidebar with the Clock, Slide Show and Feed Headlines gadgets stands along the right
+edge as on a freshly installed Vista. The mimics are programs that came with Windows Vista: Windows Explorer, Windows
+Media Player 11, Windows Photo Gallery and Windows Mail. Vista had search boxes with a magnifier in the shell, which the
+pack keeps on its own `SearchBox` and `StartSearch`; a shared example's search field is drawn as a plain edit control,
+as R-PACK-031.C5 asks of every pack with a period. The dark appearance is the pack's graphite colourisation, with a
+darker aurora.
