@@ -1,8 +1,8 @@
 ---
 title: TypeScript core
-impl_version: 0.3.45
+impl_version: 0.3.102
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: IMPL.TS
 ---
 
@@ -31,6 +31,7 @@ module for module, held to the Python output by the conformance corpus.
 | `core/evaluate.ts` | `evaluate.py` | `Evaluator`, `Env`, `formatValue`, `truthy` |
 | `core/components.ts` | `ImportCache` | component files as data: `registerComponents`, `readComponent`, POSIX path helpers, parse cache |
 | `core/imports.ts` | `imports.py`, `Evaluator._resolve_import` | the import map: `importCandidates`, `matchKey`, `joinLocation`, `resolveImport`, `importMapProblem` |
+| `core/slots.ts` | `slots.py` | components as templates: `isSlot`, `trailingSlot`, `isViewArgument` ([Evaluation](evaluate.md#elements-structs-modifiers)) |
 | `core/packs/registry.ts` | `packs/__init__.py` | `PackRegistry`, `Pack`, `ElementDef` (with `rules`, TypeScript only), `registerPack` |
 | `core/vocabulary.ts` | `vocabulary.py` | `RENDERED`, `IGNORED`, `NEUTRAL_MODULES` (filled from `vocabulary.json`) |
 | `core/roles.ts` | — | the role rules from `roles.json`: `canContain`, `allowedChildren`, `roleRule`, `setRoles` ([Role rules](roles.md)) |
@@ -218,3 +219,4 @@ messages are those of the Python registry; a cycle of `extends` is refused inste
 | 0.3.44 | 2026-11-28 | `core/roles.ts` in the module table; `ElementDef.rules`; `RENDER_ROLES` (#28) |
 | 0.3.45 | 2026-11-28 | `dist/shared/reference/` and the manifest's `reference`; `Evaluation.structs`; `elements/gallery.ts` (#29) |
 | 0.3.67 | 2026-11-28 | `core/syntax/edit.ts` split into `edit.ts`, `edit-types.ts`, `edit-arguments.ts` and `edit-text.ts`; exports unchanged (#100) |
+| 0.3.102 | 2026-11-29 | `core/slots.ts` in the module table (#76) |

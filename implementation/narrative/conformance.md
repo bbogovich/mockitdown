@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.100
+impl_version: 0.3.102
 status: draft
 updated: 2026-11-29
 page_id: IMPL.CONF
@@ -61,8 +61,9 @@ repository path.
 | `image-` | 9 | data URI, remote, protocol-relative, placeholder, icons, avatar, modifiers |
 | `lang-` | 11 | let/if, ForEach, inline Markdown, fonts, layout modifiers, colours, escaping; operators, a ternary over three lines and the text of values (`lang-expressions`, R-LANG-006, R-EVAL-008) |
 | `eval-` | 3 | name resolution (R-EVAL-003.TC-2, pack `antd`): `eval-dotted-names` (`Badge.Ribbon` beside `BadgeRibbon`, `Color.red`), `-unknown` (`Nope.Thing` under its dotted name), `-variable` (a `let Badge` makes a member access) |
+| `template-` | 1 | components as templates (R-IMP-009.C5): `template-slots`, `AppShell` with a `content` slot, a defaulted `sidebar`, an optional `toolbar` and a defaulted `title`, called once filling all of them and once filling only `content` (`template_cases()`, `APP_SHELL`) |
 | `edit-` | 11 | edit-mode rendering (`edit: true`, R-EDIT-004.C9): nested stacks and a bare identifier, a list of cards, modifier chains with a view in an overlay, labelled closures and a view-valued argument, an alert and a sheet, `ForEach` (with an `if` inside), `if`/`else` and `else if`, a struct with passed content, a string literal and variables, an imported component, marks with the Elements table and the source |
-| `diag-` | 17 | syntax errors, unknown element/module/pack/device/chrome/appearance/icon, imports, images, shown warnings |
+| `diag-` | 18 | syntax errors, unknown element/module/pack/device/chrome/appearance/icon, imports, images, shown warnings; a template's slots (`diag-template-slots`: a missing `content`, a labelled trailing closure naming no property, a trailing closure on a struct with no slot) |
 
 ## Regenerating
 
@@ -123,3 +124,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.99 | 2026-11-29 | `wince-screen`, `pack-wince` and three `pack-wince-own` cases (741 cases) (#73) |
 | 0.3.98 | 2026-11-29 | `palm-screen`, `pack-palm` and two `pack-palm-own` cases (736 cases) (#72) |
 | 0.3.100 | 2026-11-29 | `blackberry-screen`, `pack-blackberry` and two `pack-blackberry-own` cases (745 cases) (#74) |
+| 0.3.102 | 2026-11-29 | `template-` area: `template-slots`; `diag-template-slots` (749 cases) (#76) |

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.13 | 2026-11-29 | `IMP.1` | Components as templates as built (#76): R-IMP-009 TC-1 |
 | 0.19.12 | 2026-11-29 | `API.1`, `IMP.1`, `MDX.1`, `REPO.1`, `WEB.1` | Import map as built (#75): R-IMP-002 C4, C9, C11 (new), TC-1; R-MDX-002 C6, TC-1; R-WEB-001 C6, TC-6; R-WEB-002 C15, TC-5; R-REPO-004 C9; R-API-003 TC-1 |
 | 0.19.11 | 2026-11-29 | `PACK.1`, `PACK.5` | blackberry pack, BlackBerry OS 5 (#74): R-PACK-029 as built (the screen, theme, banner, Home screen with the grid and the dock, title bar, lists, the BlackBerry menu, dialogs, examples, period, BlackBerry logo and notice); R-PACK-008 C13 and TC-3 add blackberry |
 | 0.19.10 | 2026-11-29 | `PACK.1`, `PACK.5` | wince pack, Pocket PC 2002 (#73): R-PACK-028 as built (the screen, theme, bars, Start menu, Today screen, input panel, examples, period, Windows logo and notice); R-PACK-008 C13 and TC-3 add wince |

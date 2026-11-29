@@ -1,14 +1,14 @@
 ---
 title: Evaluation
-impl_version: 0.3.61
+impl_version: 0.3.102
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: IMPL.EVAL
 ---
 
 # Evaluation
 
-Realizes **A-EVAL-1**; requirements R-EVAL-001 – R-EVAL-011, R-PACK-005, R-IMP-001 – R-IMP-006.
+Realizes **A-EVAL-1**; requirements R-EVAL-001 – R-EVAL-011, R-PACK-005, R-IMP-001 – R-IMP-006, R-IMP-009.
 
 ## `Evaluator` — `evaluate.py`
 
@@ -109,6 +109,21 @@ Closures are captured as `Thunk(closure, env)` and run only where views are expe
   guards depth with `MAX_DEPTH = 48` ("struct S nests too deeply", C11, now only reachable by a chain
   of distinct structs), binds struct arguments as in R-EVAL-005, and tags root views with
   `component`. TypeScript: `cycle`, `structUses` and `cyclesReported` in `evaluate.ts`.
+- **Components as templates** — `slots.py` (R-IMP-009, R-EVAL-005.C2; TypeScript `core/slots.ts`). A
+  struct's slots are its view-typed, stored properties (`is_slot`: `Property.is_view`, not `computed`).
+  `trailing_slot(props, bound)` picks the slot the unlabelled trailing closure fills among those no
+  labelled argument bound: `content`, else the first without a default, else the first; `None` keeps
+  the warning "struct S has no view property for a trailing closure". `is_view_argument(prop, value)`
+  says a labelled argument that is not a closure binds a slot: `_instantiate` then binds
+  `ViewList(self.views(value, env))`, the argument evaluated as a view expression in the caller's scope
+  (a string literal becomes a `Text`, a forwarded slot variable its views, `nil` none). A labelled
+  closure stays a `Thunk` over the caller's scope. Unfilled slots go through the ordinary property
+  loop: a default is evaluated in the struct scope after the properties before it, an optional slot
+  (`Property.is_optional_view`, a type ending in `?`) is `None` and renders nothing with no
+  diagnostic. Self-embedding is unaffected: slot defaults and the struct's own calls are edges of
+  `_struct_uses`, while a slot the caller fills is caller code, evaluated in the caller's scope and
+  bounded by its finite source. `syntax/ast.py` `_bare_type` drops one trailing `?` and enclosing
+  parentheses before the view-type test (R-LANG-004.C6; TypeScript `bareType` in `syntax/ast.ts`).
 - `_for_each` normalises the data (count, list, dict items, string), truncates at
   `MAX_ITERATIONS = 500`.
 - `_apply_modifier` resolves the modifier against the pack's `modifiers` map, then
@@ -161,3 +176,4 @@ Where they relied on a label being dropped, the fix went where the label belonge
 | 0.3.48 | 2026-11-28 | Unknown labelled arguments warned in both variants (`_understood`, `roles.py`, `Arg.loc`, `Ident.binding`); the fixes that keep the shipped content clean; IT-60 (#32) |
 | 0.3.49 | 2026-11-28 | The labels come from the `params` keys; a label an element's `types` names is understood (#33) |
 | 0.3.61 | 2026-11-28 | Dotted element names (`_dotted`, `dottedName`): `Badge.Ribbon(…)` calls `BadgeRibbon` and keeps its name; IT-73 (#45) |
+| 0.3.102 | 2026-11-29 | Components as templates: `slots.py` (`is_slot`, `trailing_slot`, `is_view_argument`), labelled view arguments bound as view expressions, optional view types (R-IMP-009, R-EVAL-005.C2, R-LANG-004.C6); IT-81 (#76) |

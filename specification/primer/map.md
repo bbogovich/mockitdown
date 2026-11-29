@@ -129,7 +129,7 @@ R-IMP-005 | requirements | active | 0.2.0 r0 | IMP.1 | Import errors and caching
 R-IMP-006 | requirements | active | 0.12.8 r1 | IMP.1 | Module imports are not file imports
 R-IMP-007 | requirements | active | 0.12.0 r0 | IMP.1 | Library names and qualified references
 R-IMP-008 | requirements | active | 0.12.11 r1 | IMP.1 | Library blocks on a page
-R-IMP-009 | requirements | active | 0.12.0 r0 | IMP.1 | Components as templates with content slots
+R-IMP-009 | requirements | active | 0.19.13 r1 | IMP.1 | Components as templates with content slots
 R-LANG-001 | requirements | active | 0.2.0 r0 | LANG.1 | Lexical structure
 R-LANG-002 | requirements | active | 0.2.0 r0 | LANG.1 | String literals and interpolation
 R-LANG-003 | requirements | active | 0.12.0 r1 | LANG.1 | Module structure

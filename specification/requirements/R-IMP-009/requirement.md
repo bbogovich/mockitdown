@@ -2,17 +2,18 @@
 id: R-IMP-009
 title: Components as templates with content slots
 status: active
-version: 0.12.0
-rev: 0
+version: 0.19.13
+rev: 1
 page: IMP.1
 slot: reqs
 order: 9
-hash: c793cd97d87d
+hash: d57354de57a8
 source: [SRC-19]
 realizes: [F-4]
 requires: [R-EVAL-005, R-LANG-004]
 constrained_by: [A-EVAL-1]
 decisions: [ADR-24]
+refs: [R-EVAL-005, R-LANG-004, R-REPO-004]
 ---
 
 C1: When no argument binds a view-typed stored property that has a default, the evaluator MUST evaluate the default in the struct's own scope and place its views wherever the body names the property.
