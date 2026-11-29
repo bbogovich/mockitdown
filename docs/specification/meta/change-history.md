@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.18 | 2026-11-29 | `PACK.5` | amiga system examples as built (#104): R-PACK-019 C9 amiga-desktop, C11 (new) amiga-running, amiga-paint and amiga-basic, TC-1 steps 6 and 7 |
 | 0.19.17 | 2026-11-29 | `PACK.1`, `WEB.2` | User guide (#79): the example site's first tab is User guide, with an Installation page, a fuller Custom components page and every term defined or linked; corrected as built: R-PACK-012 C5, R-WEB-004 TC-9, R-PACK-030 TC-1, TC-2 |
 | 0.19.16 | 2026-11-29 | `ARCH.1` | A-EVAL-1 as built: the TypeScript evaluator split into env, component-loader, struct-cycles and operators modules (#101) |
 | 0.19.15 | 2026-11-29 | `API.1`, `IMP.1`, `MDX.1`, `REPO.1` | Library blocks on a page in both variants (#78): the fence's library= blocks, import "#name" through the render option libraries, the mockitdown-library element; corrected as built R-IMP-008 (C2, C5, C7, C8, C10-C12 new, TC-1, TC-2), R-MDX-003 (C6, TC-1), R-REPO-004 (C6), R-API-003 (TC-1) |

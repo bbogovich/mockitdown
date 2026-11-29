@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.100
+impl_version: 0.3.107
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -301,9 +301,16 @@ the window chrome, the `Window` header's `::before` / `::after`, the requester h
 | Icons | `DiskIcon`, `RamDiskIcon`, `DrawerIcon`, `ToolIcon`, `ProjectIcon`, `TrashcanIcon` (label, `kind:`) | shapes drawn by `::before` / `::after` in white, black and orange; a selected icon is complemented by `filter: invert(1) hue-rotate(180deg)` |
 | Requesters | `Requester`, `GuruMeditation` (dialog, `inline: true`) | the requester is a window titled "System Request" with its buttons at the two bottom corners (`justify-content: space-between`); the Guru alert is red (`guru-red`) on black with an 8 × 6 px red border, the screen behind it black (`.mkd-screen:has(…)`) |
 
-The pack declares samples for twelve of its elements. The gallery example is
-`shared/patterns/amiga-workbench-screen.mockitdown` (device `desktop`, chrome `none`), also the conformance case
-`amiga-screen`. Tests: IT-75.
+The pack declares samples for twelve of its elements. Its own gallery examples (device `desktop`, chrome `none`)
+are `shared/patterns/amiga-desktop.mockitdown` (the Workbench disk's window inactive behind the Utilities
+drawer, the disks and the RAM disk down the right edge), also the conformance case `amiga-screen`;
+`amiga-running.mockitdown` (Notepad active, the Calculator's sixteen `BoolGadget` keys in a `Grid`, the AmigaShell
+and the Clock); `amiga-paint.mockitdown` (in the style of Deluxe Paint: a `Canvas` of shapes, mountains being
+squares turned 45° half hidden by the sea, the toolbox a `Grid` of eighteen `BoolGadget`s with characters, the
+palette four `Rectangle`s); and `amiga-basic.mockitdown` (in the style of AmigaBASIC: the List window over the
+BASIC output window, whose stroked shapes are what the listed program draws). They paint only with the tokens
+`wbBlue`, `wbWhite`, `wbBlack` and `wbOrange`. A `BoolGadget` keeps the pack's 64-point minimum width unless the
+call gives `.frame(minWidth:)`, which the calculator keys and the tools do. Tests: IT-75.
 
 ## Atari ST GEM — `shared/packs/gem/` (R-PACK-022)
 
@@ -646,3 +653,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.99 | 2026-11-29 | Windows CE (Pocket PC) section: the screen and case, the Pocket PC 2002 theme repeated in dark, the navigation bar and ok, the Start menu, the Today screen, the command bar and input panel, controls, lists, tabs, the scroll bar, dialogs, period with nine omitted shared examples, examples and the Windows logo; twenty-three packs with a notice (#73) |
 | 0.3.98 | 2026-11-29 | Palm OS section: the face and case, tokens with the silkscreen kept in dark, form title tabs, the Launcher, buttons and triggers, fields, tables, the upright scroll bar and its frame unit, menus, alerts and keyboard, period with nine omitted shared examples, examples and the Palm and HotSync logos; twenty-two packs with a notice (#72) |
 | 0.3.100 | 2026-11-29 | BlackBerry section: the screen and case, the Precision theme repeated in dark, the banner and indicators, the Home screen with the grid and the dock, the title bar, lists, the BlackBerry menu, dialogs, controls, period with nine omitted shared examples, examples and the BlackBerry logo; twenty-four packs with a notice (#74) |
+| 0.3.107 | 2026-11-29 | Amiga section: the system examples amiga-desktop (also amiga-screen), amiga-running, amiga-paint and amiga-basic in the four pens (#104) |

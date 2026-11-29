@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The amiga pack, automated
-verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10]
+verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11]
 ---
 
 Built by #66 as `AmigaPackTests` (with the checks every retro pack shares in `RetroPackChecks`) and the browser
@@ -24,3 +24,23 @@ test "TC-1: amiga shows the Workbench 1.3 screen in its four colours":
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["amiga"]`
    and renders in the Examples tab without a diagnostic (C9).
+6. `python/tests/test_retro_packs.py` (`AmigaPackTests`): the pack's own examples are, in index order,
+   `amiga-desktop`, `amiga-running`, `amiga-paint` and `amiga-basic`, each with `packs: ["amiga"]`, device
+   `desktop`, chrome `none` and a title starting "Amiga Workbench 1.3: " (the mimics naming Notepad, Deluxe Paint
+   and AmigaBASIC), holding the parts C9 and C11 name and rendering light and dark without a diagnostic; they
+   name no hex colour and paint only with the tokens `wbBlue`, `wbWhite`, `wbBlack` and `wbOrange`; the desktop
+   and the running screen leave their two disks and the RAM disk unpositioned; the example-site page holds both
+   desktops' bodies. `SystemExamplesTests` lists `amiga` in its built and running packs (R-PACK-008.TC-2)
+   (C4, C9, C11).
+7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: amiga shows the desktop, applications running, a
+   paint program and a BASIC interpreter …"): each of the four examples fills the 640 × 512 screen, blue under
+   the white screen title bar at its top, every window inside it, and every background, text and border colour
+   painted on it is `rgb(0, 85, 170)`, white, black or `rgb(255, 136, 0)`; on the desktop the three disk icons
+   stand one below the other at the right edge, the Workbench disk's window inactive (blue title bar) and the
+   Utilities drawer active (white title bar, black title) holding Clock and Notepad; on the running screen the
+   Notepad is the one active window, the Workbench, Calculator and AmigaShell windows inactive, the Clock shown
+   and the Calculator's sixteen keys inside its window; the paint program's picture is at least 560 points wide
+   under the title bar, its eighteen tools in two columns right of it with only the rectangle chosen, orange, and
+   its shapes in white, black and orange; the BASIC interpreter's List window is active over the inactive BASIC
+   window, which holds "Box 3 of 3" and six shapes stroked white, black, orange, white, black, orange (C2–C5, C9,
+   C11).

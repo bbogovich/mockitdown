@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.19.11
+spec_version: 0.19.18
 status: draft
 updated: 2026-11-29
 page_id: PACK.5
@@ -44,6 +44,8 @@ conformance, key colours and parts), TC-M1 (visual comparison with the real syst
 
 **As built (#66).** The pack is drawn without a stylesheet partial: no rule of it repeats another pack's. The menu strip is the top band of its box, so `.padding(.bottom, …)` under a `MenuStrip` leaves room for an open menu. The Amiga-key glyph is a neutral outlined "A" drawn in CSS, not a logo (ADR-16.D1). The blue of the screen title bar's text is the one place text is neither white nor black, as on the real screen.
 
+**As built (#104).** The gallery example of C9 is now `amiga-desktop` (it was `amiga-workbench-screen`, which held the AmigaShell and the Clock); those run in `amiga-running`, beside the two mimics of C11. The conformance case `amiga-screen` follows the renamed pattern. The paint mimic keeps the four Workbench pens rather than a picture palette of its own, and its tools are drawn as characters in boolean gadgets; the real Amiga key, the period rules and the full faithfulness pass are #115's.
+
 Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its line fails the build, only an `@import` outside comments is refused at run time; #55: TC-2 and TC-3 as built, the four partials named): no obligation of this requirement changed.
 
 
@@ -74,6 +76,26 @@ test "TC-1: amiga shows the Workbench 1.3 screen in its four colours":
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["amiga"]`
    and renders in the Examples tab without a diagnostic (C9).
+6. `python/tests/test_retro_packs.py` (`AmigaPackTests`): the pack's own examples are, in index order,
+   `amiga-desktop`, `amiga-running`, `amiga-paint` and `amiga-basic`, each with `packs: ["amiga"]`, device
+   `desktop`, chrome `none` and a title starting "Amiga Workbench 1.3: " (the mimics naming Notepad, Deluxe Paint
+   and AmigaBASIC), holding the parts C9 and C11 name and rendering light and dark without a diagnostic; they
+   name no hex colour and paint only with the tokens `wbBlue`, `wbWhite`, `wbBlack` and `wbOrange`; the desktop
+   and the running screen leave their two disks and the RAM disk unpositioned; the example-site page holds both
+   desktops' bodies. `SystemExamplesTests` lists `amiga` in its built and running packs (R-PACK-008.TC-2)
+   (C4, C9, C11).
+7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: amiga shows the desktop, applications running, a
+   paint program and a BASIC interpreter …"): each of the four examples fills the 640 × 512 screen, blue under
+   the white screen title bar at its top, every window inside it, and every background, text and border colour
+   painted on it is `rgb(0, 85, 170)`, white, black or `rgb(255, 136, 0)`; on the desktop the three disk icons
+   stand one below the other at the right edge, the Workbench disk's window inactive (blue title bar) and the
+   Utilities drawer active (white title bar, black title) holding Clock and Notepad; on the running screen the
+   Notepad is the one active window, the Workbench, Calculator and AmigaShell windows inactive, the Clock shown
+   and the Calculator's sixteen keys inside its window; the paint program's picture is at least 560 points wide
+   under the title bar, its eighteen tools in two columns right of it with only the rectangle chosen, orange, and
+   its shapes in white, black and orange; the BASIC interpreter's List window is active over the inactive BASIC
+   window, which holds "Box 3 of 3" and six shapes stroked white, black, orange, white, black, orange (C2–C5, C9,
+   C11).
 
 **R-PACK-019.TC-M1 — The amiga pack looks like the real system**
 
@@ -94,8 +116,9 @@ clause).
 | C6 | Menus MUST open from the screen title bar (the right mouse button's menu strip: a `MenuStrip` of `Menu` titles in place of the `ScreenTitleBar`): menu titles in the title bar, the open one orange, items in black on white, the highlighted item (`.highlighted()`) orange with black text, a disabled item ghosted by a dot pattern, a `CheckMarkItem` with its check mark at the left, and keyboard shortcuts as the Amiga-key glyph (a neutral outlined "A", ADR-16.D1) followed by a letter (`MenuItem("Open", shortcut: "O")`). |
 | C7 | A system `Requester` MUST be drawn as a window titled "System Request" showing its text centred over the window background with Retry and Cancel (`buttons:`, by default) as bordered boolean gadgets at the bottom corners; a `GuruMeditation` alert MUST draw the red-on-black rectangle with its red border (`guru-red` `#FF0000` on `guru-bg`) and the two lines "Software Failure.  Press left mouse button to continue." and "Guru Meditation #…" (`message:`, by default `Guru Meditation #00000004.0000AAC0`). |
 | C8 | The pack MUST define at least `WorkbenchScreen`, `ScreenTitleBar`, `Window` (variants `workbench`, `drawer`, `tool`), `DiskIcon`, `DrawerIcon`, `ToolIcon`, `ProjectIcon`, `TrashcanIcon`, `RamDiskIcon`, `Shell` (the CLI/AmigaShell window), `Requester`, `GuruMeditation`, `MenuStrip`, `Menu`, `MenuItem`, `BoolGadget`, `StringGadget`, `PropGadget`, `CheckMarkItem`, `Preferences` (the Preferences tool with its colour sliders) and `Clock`, and the modifiers `.inactive()` and `.highlighted()`. |
-| C9 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system: the pattern `amiga-workbench-screen` of `shared/patterns/` with `"packs": ["amiga"]`, device `desktop` and chrome `none` (R-WEB-004.C14), the Workbench screen with its disks down the right edge, an inactive drawer window, the AmigaShell and the Clock. |
+| C9 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system: the pattern `amiga-desktop` of `shared/patterns/` with `"packs": ["amiga"]`, device `desktop` and chrome `none` (R-WEB-004.C14), the Workbench screen with its title bar, the Workbench and Extras disks and the RAM disk down the right edge, the Workbench disk's window (its drawers, the Shell and the Trashcan) inactive, and the Utilities drawer open and active with the Workbench tools. |
 | C10 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `amiga-screen` rendering the example of the previous clause with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file. |
+| C11 | The gallery MUST show, after `amiga-desktop`, the pack's desktop with applications running and two application mimics (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["amiga"]`, device `desktop` and chrome `none`, painted in the four pens of C3 only: `amiga-running`, the Notepad with a letter in the one active window and the Calculator, the AmigaShell and the Clock beside it over the inactive Workbench disk's window; `amiga-paint`, a paint program in the style of Deluxe Paint on its own screen (the picture, the screen title bar with its name and the pointer's position, the toolbox of brush sizes and tools in two columns with one chosen, the current colour and the palette down the right edge); and `amiga-basic`, a BASIC interpreter in the style of AmigaBASIC (the List window with a program, active, over the output window titled BASIC with what it drew); the pack's example-site page MUST show `amiga-desktop` and `amiga-running`. |
 | V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, and its key colours and parts are present. |
 
 ---
@@ -1390,6 +1413,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.18 | 2026-11-29 | as built (#104): C9 the gallery example is amiga-desktop (the Workbench and Utilities windows, the disks, the RAM disk and the Trashcan); C11 (new) amiga-running, amiga-paint (in the style of Deluxe Paint) and amiga-basic (in the style of AmigaBASIC) in the four pens, both desktops on the example-site page; TC-1 steps 6 and 7 |
 | 0.19.11 | 2026-11-29 | as built (#74): the blackberry pack built: the 480 x 360 screen with the case outside on every form, the Precision theme repeated in dark, the banner with its indicators, the Home screen with the application grid or the dock, the title bar, lists with date separators and the focus highlight, the BlackBerry menu at the right, dialogs with stacked buttons, the added elements, the examples blackberry-desktop (blackberry-screen), blackberry-running, blackberry-messenger and blackberry-calendar, the period with nine shared examples omitted, the BlackBerry logo and its notice; TC-1, TC-M1 |
 | 0.19.10 | 2026-11-29 | as built (#73): the wince pack built: the 480 x 640 screen with the case outside on every form, the Pocket PC 2002 theme repeated in dark, the navigation bar with the Windows flag and ok, the Start menu with its recent programs, the Today screen, the command bar with New, its menus and the input-panel button, the input panel, bottom tabs, message boxes and notifications, the added elements, the examples wince-desktop (wince-screen), wince-running and wince-calendar, the period with nine shared examples omitted, the Windows logo and its notice; TC-1, TC-M1 |
 | 0.19.9 | 2026-11-29 | as built (#72): the palm pack built: the 320 x 440 face with the case outside on every form, the LCD greys and the inverted backlit screen, the silkscreen kept in dark, form title tabs, the Launcher with the battery gauge, buttons, push buttons, triggers, fields, menus, scroll bars and alerts, the added elements, the examples palm-desktop (palm-screen), palm-running and palm-datebook, the period with nine shared examples omitted, the Palm and HotSync logos and their notice; TC-1, TC-M1 |
@@ -1413,6 +1437,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.19.11 | 2026-11-29 | as built (#74): the blackberry pack built: the 480 x 360 screen with the case outside on every form, the Precision theme repeated in dark, the banner with its indicators, the Home screen with the application grid or the dock, the title bar, lists with date separators and the focus highlight, the BlackBerry menu at the right, dialogs with stacked buttons, the added elements, the examples blackberry-desktop (blackberry-screen), blackberry-running, blackberry-messenger and blackberry-calendar, the period with nine shared examples omitted, the BlackBerry logo and its notice; TC-1, TC-M1 |
 | 0.19.10 | 2026-11-29 | as built (#73): the wince pack built: the 480 x 640 screen with the case outside on every form, the Pocket PC 2002 theme repeated in dark, the navigation bar with the Windows flag and ok, the Start menu with its recent programs, the Today screen, the command bar with New, its menus and the input-panel button, the input panel, bottom tabs, message boxes and notifications, the added elements, the examples wince-desktop (wince-screen), wince-running and wince-calendar, the period with nine shared examples omitted, the Windows logo and its notice; TC-1, TC-M1 |
 | 0.19.9 | 2026-11-29 | as built (#72): the palm pack built: the 320 x 440 face with the case outside on every form, the LCD greys and the inverted backlit screen, the silkscreen kept in dark, form title tabs, the Launcher with the battery gauge, buttons, push buttons, triggers, fields, menus, scroll bars and alerts, the added elements, the examples palm-desktop (palm-screen), palm-running and palm-datebook, the period with nine shared examples omitted, the Palm and HotSync logos and their notice; TC-1, TC-M1 |
 | 0.19.8 | 2026-11-29 | as built (#71): the newton pack built: the 320 x 480 screen upright with the case outside, the other forms on their side, the LCD tones and the backlit screen, the button bar with the keyboard and clock, the Notepad, status bars, slips, pickers, the Extras drawer, Dates and the keyboard, the added elements, the examples newton-desktop (newton-screen), newton-running and newton-dates, the period with six shared examples omitted, the logo and its notice; TC-1, TC-M1 |

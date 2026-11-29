@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.19.10
+version: 0.19.11
 date: 2026-11-29
-issue: 74
+issue: 104
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 74
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.11 | 2026-11-29 | implemented | #104 | C10 for amiga (#104): a desktop, a desktop with running applications and two application mimics in shared/patterns; SystemExamplesTests (TC-2) for amiga | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.10 | 2026-11-29 | implemented | #74 | C8, C9, C10, C13 for blackberry (#74): the handheld pack shipped last in the Mobile group, a desktop and three application mimics, the BlackBerry logo with its notice; SystemExamplesTests and TrademarkTests | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.9 | 2026-11-29 | implemented | #73 | wince shipped (C8), placed after palm in the Mobile group (C9), its desktop, running and Calendar examples (C10), the Windows logo and its notice (C11, C13) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.8 | 2026-11-29 | implemented | #72 | palm shipped (C8), placed after newton in the Mobile group (C9), its desktop, running and Date Book examples (C10), the Palm logo and its notice (C11, C13) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
