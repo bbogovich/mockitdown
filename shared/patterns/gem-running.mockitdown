@@ -1,0 +1,48 @@
+// A word processor in the style of 1st Word Plus running on the Atari ST: it owns the menu bar, its letter is
+// open in a GEM window over the green desktop, and the Control Panel desk accessory is open on top of it.
+import GEM
+
+Desktop {
+  MenuBar {
+    MenuTitle("Desk")
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("Block")
+    MenuTitle("Style")
+    MenuTitle("Layout")
+  }
+  Window("A:\\LETTER.DOC") {
+    InfoLine("Page 1  Line 6  Column 22   Insert  Justify")
+    Text("[----!-------!-------!-------!-------!-------]").monospaced()
+    VStack(alignment: .leading, spacing: 2) {
+      Text("Mr. J. Harper")
+      Text("14 Mill Lane, Reading")
+      Text("")
+      Text("Dear Mr. Harper,")
+      Text("")
+      Text("Thank you for the order of the twelve")
+      Text("disks. They were sent today by post")
+      Text("and should reach you by Friday.")
+      Text("")
+      Text("Yours sincerely,")
+    }
+    Spacer()
+  }
+  .inactive()
+  .frame(width: 620, height: 360)
+  .position(x: 320, y: 206)
+  ControlPanel() {
+    HStack { Text("12:04 PM"); Spacer(); Text("11-29-86") }
+    Slider("Key repeat", value: 0.4)
+    Slider("Double click", value: 0.6)
+    ColorSwatches(colors: [.white, .red, .green, .black], selection: 2)
+    HStack(spacing: 6) {
+      Slider("R", value: 0).frame(width: 84)
+      Slider("G", value: 1).frame(width: 84)
+      Slider("B", value: 0).frame(width: 84)
+    }
+    HStack { Checkbox("Click", isOn: true); Checkbox("Bell", isOn: true) }
+  }
+  .frame(width: 300)
+  .position(x: 466, y: 214)
+}

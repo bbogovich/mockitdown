@@ -1,0 +1,48 @@
+// A BASIC editor in the style of GFA BASIC 3 on the Atari ST: the two rows of function-key boxes with the
+// Atari logo and the clock across the top, and the program listing, indented by its structure, below.
+import GEM
+
+VStack(alignment: .leading, spacing: 0) {
+  Grid(columns: 10, spacing: 0) {
+    ExitButton(icon: "atari-logo")
+    ExitButton("Load")
+    ExitButton("Save,A")
+    ExitButton("Merge")
+    ExitButton("Llist")
+    ExitButton("Quit")
+    ExitButton("Blk Sta")
+    ExitButton("Find")
+    ExitButton("Pg down")
+    ExitButton("Insert")
+    ExitButton("12:04")
+    ExitButton("Save")
+    ExitButton("Deflist")
+    ExitButton("New")
+    ExitButton("Block")
+    ExitButton("Blk End")
+    ExitButton("Replace")
+    ExitButton("Pg up")
+    ExitButton("Direct")
+    ExitButton("Run").selected()
+  }
+  .frame(width: 640)
+  VStack(alignment: .leading, spacing: 0) {
+    Text("' Bouncing box").monospaced()
+    Text("DEFFILL 1,2,8").monospaced()
+    Text("x%=20").monospaced()
+    Text("dx%=4").monospaced()
+    Text("DO").monospaced()
+    Text("\u{a0}\u{a0}PBOX x%,100,x%+40,120").monospaced()
+    Text("\u{a0}\u{a0}ADD x%,dx%").monospaced()
+    Text("\u{a0}\u{a0}IF x%<0 OR x%>600").monospaced()
+    Text("\u{a0}\u{a0}\u{a0}\u{a0}dx%=-dx%").monospaced()
+    Text("\u{a0}\u{a0}ENDIF").monospaced()
+    Text("\u{a0}\u{a0}@wait").monospaced()
+    Text("LOOP").monospaced()
+    Text("PROCEDURE wait").monospaced()
+    Text("\u{a0}\u{a0}PAUSE 2").monospaced()
+    Text("RETURN").monospaced()
+  }
+  .padding(8)
+  Spacer()
+}

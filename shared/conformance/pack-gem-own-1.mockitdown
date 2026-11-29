@@ -1,0 +1,51 @@
+// gem own elements: Alert, ControlPanel, DefaultButton, Desktop, DesktopInfo, Dialog, DriveIcon, ExitButton, FileIcon, FolderIcon, InfoLine, ItemSelector
+VStack(alignment: .leading, spacing: 12) {
+  Alert(message: "The disk in drive A: is write protected.", icon: "exclamation", buttons: ["Cancel", "Retry"], primary: "Retry")
+  ControlPanel() {
+  HStack { Text("12:04 PM"); Spacer(); Text("11-29-86") }
+  Slider("Key repeat", value: 0.4)
+  Slider("Double click", value: 0.6)
+  ColorSwatches(colors: [.white, .red, .green, .black], selection: 2)
+  Slider("R", value: 0)
+  Slider("G", value: 1)
+  Slider("B", value: 0)
+  HStack { Checkbox("Click", isOn: true); Checkbox("Bell", isOn: true) }
+}
+.frame(width: 280)
+  DefaultButton("Label")
+  Desktop() {
+  MenuBar { MenuTitle("Desk"); MenuTitle("File"); MenuTitle("View"); MenuTitle("Options") }
+  DriveIcon("A")
+  DriveIcon("B")
+  TrashIcon()
+}
+.frame(width: 360, height: 320)
+  DesktopInfo()
+  Dialog("SET PREFERENCES", inline: true) {
+  HStack { Text("Confirm Deletes:"); ExitButton("Yes").selected(); ExitButton("No") }
+  HStack { Text("Confirm Copies:"); ExitButton("Yes").selected(); ExitButton("No") }
+  Text("Set Screen Resolution:")
+  HStack { ExitButton("Low"); ExitButton("Medium").selected(); ExitButton("High").disabled() }
+  HStack { Spacer(); DefaultButton("OK"); ExitButton("Cancel") }
+}
+  DriveIcon("A")
+  ExitButton("Label")
+  FileIcon("Title")
+  FolderIcon("Title")
+  InfoLine()
+  ItemSelector() {
+  TextField(label: "Directory:", text: "A:\\\\*.DOC")
+  HStack(alignment: .top, spacing: 16) {
+    List {
+      ListItem("♦ LETTERS")
+      ListItem("BUDGET.DOC")
+      ListItem("LETTER.DOC").selected()
+      ListItem("MINUTES.DOC")
+      ListItem("README.DOC")
+    }
+    .frame(width: 170, height: 110)
+    TextField(label: "Selection:", text: "LETTER.DOC")
+  }
+}
+}
+.padding()

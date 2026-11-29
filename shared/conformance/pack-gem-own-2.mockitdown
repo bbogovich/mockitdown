@@ -1,0 +1,36 @@
+// gem own elements: MenuBar, MenuItem, MenuSeparator, MenuTitle, ProgramIcon, Slider, TrashIcon, Window
+VStack(alignment: .leading, spacing: 12) {
+  MenuBar() {
+  MenuTitle("Desk")
+  MenuTitle("File")
+  MenuTitle("View")
+  MenuTitle("Options")
+}
+.frame(width: 360)
+  MenuItem("Label")
+  MenuSeparator()
+  MenuTitle("File", open: true) {
+  MenuItem("Open")
+  MenuItem("Show Info...")
+  MenuSeparator()
+  MenuItem("New Folder...").disabled()
+  MenuItem("Close")
+  MenuItem("Close Window")
+  MenuSeparator()
+  MenuItem("Format...")
+}
+  ProgramIcon("Title")
+  Slider("Key repeat", value: 0.4).frame(width: 220)
+  TrashIcon()
+  Window("A:\\") {
+  InfoLine("418230 bytes used in 3 items.")
+  HStack(alignment: .top, spacing: 12) {
+    FolderIcon("AUTO")
+    ProgramIcon("1STWORD.PRG")
+    FileIcon("DESKTOP.INF")
+  }
+  Spacer()
+}
+.frame(width: 340, height: 170)
+}
+.padding()

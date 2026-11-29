@@ -581,6 +581,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-gem",
+      "area": "pack"
+    },
+    {
       "name": "pack-gsos",
       "area": "pack"
     },
@@ -1022,6 +1026,14 @@
     },
     {
       "name": "pack-fluent-own-9",
+      "area": "pack"
+    },
+    {
+      "name": "pack-gem-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-gem-own-2",
       "area": "pack"
     },
     {
@@ -1775,6 +1787,10 @@
     {
       "name": "amiga-screen",
       "area": "amiga"
+    },
+    {
+      "name": "gem-screen",
+      "area": "gem"
     },
     {
       "name": "win1-screen",

@@ -1,0 +1,555 @@
+{
+  "id": "gem",
+  "name": "Atari ST GEM",
+  "framework": "Atari ST GEM Desktop, TOS 1.0–1.04 (1985–1989), medium resolution 640 × 200 in four colours / monochrome high resolution",
+  "version": "TOS 1.04",
+  "trademarks": "Atari, the Atari logo and Atari ST are trademarks of Atari Interactive, Inc.; GEM is a trademark of Digital Research, Inc.",
+  "modules": [
+    "GEM",
+    "AtariST",
+    "TOS",
+    "GEMDesktop"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "none",
+    "wide": "none",
+    "tablet": "none",
+    "phone": "none",
+    "window": "window"
+  },
+  "sizes": {
+    "desktop": [
+      640,
+      400
+    ],
+    "wide": [
+      640,
+      400
+    ],
+    "tablet": [
+      640,
+      400
+    ],
+    "phone": [
+      640,
+      400
+    ],
+    "window": [
+      480,
+      300
+    ]
+  },
+  "tokens": {
+    "light": {
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "surface-2": "#ffffff",
+      "surface-3": "#ffffff",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#000000",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#000000",
+      "on-accent": "#ffffff",
+      "accent-soft": "#ffffff",
+      "danger": "#e00000",
+      "warning": "#e00000",
+      "success": "#00e000",
+      "info": "#000000",
+      "field-bg": "#ffffff",
+      "field-border": "#000000",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "1px 2px 0 #000000",
+      "shadow-3": "1px 2px 0 #000000",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "\"Atari ST 8x16 System Font\", \"Atari Classic\", Monaco, Menlo, \"Lucida Console\", Consolas, \"Courier New\", monospace",
+      "font-mono": "\"Atari ST 8x16 System Font\", \"Atari Classic\", Monaco, Menlo, \"Lucida Console\", Consolas, \"Courier New\", monospace",
+      "font-size": "13px",
+      "line-height": "1.25",
+      "icon-stroke": "2",
+      "icon-size": "16px",
+      "control-h": "20px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#ffffff",
+      "chrome-fg": "#000000",
+      "fs-display": "16px",
+      "fw-display": "700",
+      "fs-largeTitle": "16px",
+      "fw-largeTitle": "700",
+      "fs-title": "13px",
+      "fw-title": "700",
+      "fs-title2": "13px",
+      "fw-title2": "700",
+      "fs-title3": "13px",
+      "fw-title3": "700",
+      "fs-headline": "13px",
+      "fw-headline": "700",
+      "fs-subheadline": "13px",
+      "fw-subheadline": "400",
+      "fs-body": "13px",
+      "fw-body": "400",
+      "fs-callout": "13px",
+      "fw-callout": "400",
+      "fs-footnote": "11px",
+      "fw-footnote": "400",
+      "fs-caption": "11px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "11px",
+      "fw-overline": "400",
+      "color-red": "#e00000",
+      "color-orange": "#e00000",
+      "color-yellow": "#00e000",
+      "color-green": "#00e000",
+      "color-mint": "#00e000",
+      "color-teal": "#00e000",
+      "color-cyan": "#00e000",
+      "color-blue": "#000000",
+      "color-indigo": "#000000",
+      "color-purple": "#e00000",
+      "color-pink": "#e00000",
+      "color-brown": "#e00000",
+      "color-gray": "#000000",
+      "chart-1": "#000000",
+      "chart-2": "#e00000",
+      "chart-3": "#00e000",
+      "chart-4": "#000000",
+      "chart-5": "#e00000",
+      "chart-6": "#00e000",
+      "callout": "#e00000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffff",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#000000",
+      "code-str": "#000000",
+      "code-num": "#000000",
+      "code-comment": "#000000",
+      "code-fn": "#000000",
+      "code-type": "#000000",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#000000",
+      "map-land": "#ffffff",
+      "map-water": "#00e000",
+      "map-park": "#00e000",
+      "map-road": "#000000",
+      "desktop": "#00e000",
+      "desktop-dither": "#00e000",
+      "menubar-bg": "#ffffff",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#000000",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "1px 2px 0 #000000",
+      "ink": "#000000",
+      "paper": "#ffffff",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#ffffff",
+      "icon-bg": "#ffffff",
+      "label-bg": "#ffffff",
+      "label-fg": "#000000"
+    },
+    "dark": {
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "surface-2": "#ffffff",
+      "surface-3": "#ffffff",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#000000",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#000000",
+      "on-accent": "#ffffff",
+      "accent-soft": "#ffffff",
+      "danger": "#000000",
+      "warning": "#000000",
+      "success": "#000000",
+      "info": "#000000",
+      "field-bg": "#ffffff",
+      "field-border": "#000000",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "1px 2px 0 #000000",
+      "shadow-3": "1px 2px 0 #000000",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "\"Atari ST 8x16 System Font\", \"Atari Classic\", Monaco, Menlo, \"Lucida Console\", Consolas, \"Courier New\", monospace",
+      "font-mono": "\"Atari ST 8x16 System Font\", \"Atari Classic\", Monaco, Menlo, \"Lucida Console\", Consolas, \"Courier New\", monospace",
+      "font-size": "13px",
+      "line-height": "1.25",
+      "icon-stroke": "2",
+      "icon-size": "16px",
+      "control-h": "20px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#ffffff",
+      "chrome-fg": "#000000",
+      "fs-display": "16px",
+      "fw-display": "700",
+      "fs-largeTitle": "16px",
+      "fw-largeTitle": "700",
+      "fs-title": "13px",
+      "fw-title": "700",
+      "fs-title2": "13px",
+      "fw-title2": "700",
+      "fs-title3": "13px",
+      "fw-title3": "700",
+      "fs-headline": "13px",
+      "fw-headline": "700",
+      "fs-subheadline": "13px",
+      "fw-subheadline": "400",
+      "fs-body": "13px",
+      "fw-body": "400",
+      "fs-callout": "13px",
+      "fw-callout": "400",
+      "fs-footnote": "11px",
+      "fw-footnote": "400",
+      "fs-caption": "11px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "11px",
+      "fw-overline": "400",
+      "color-red": "#000000",
+      "color-orange": "#000000",
+      "color-yellow": "#000000",
+      "color-green": "#000000",
+      "color-mint": "#000000",
+      "color-teal": "#000000",
+      "color-cyan": "#000000",
+      "color-blue": "#000000",
+      "color-indigo": "#000000",
+      "color-purple": "#000000",
+      "color-pink": "#000000",
+      "color-brown": "#000000",
+      "color-gray": "#000000",
+      "chart-1": "#000000",
+      "chart-2": "#000000",
+      "chart-3": "#ffffff",
+      "chart-4": "#000000",
+      "chart-5": "#000000",
+      "chart-6": "#ffffff",
+      "callout": "#000000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffff",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#000000",
+      "code-str": "#000000",
+      "code-num": "#000000",
+      "code-comment": "#000000",
+      "code-fn": "#000000",
+      "code-type": "#000000",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#000000",
+      "map-land": "#ffffff",
+      "map-water": "#000000",
+      "map-park": "#000000",
+      "map-road": "#000000",
+      "desktop": "#000000",
+      "desktop-dither": "#ffffff",
+      "menubar-bg": "#ffffff",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#000000",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "1px 2px 0 #000000",
+      "ink": "#000000",
+      "paper": "#ffffff",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#ffffff",
+      "icon-bg": "#ffffff",
+      "label-bg": "#ffffff",
+      "label-fg": "#000000"
+    }
+  },
+  "fonts": {
+    "system": "body",
+    "small": "footnote"
+  },
+  "glyphs": {
+    "drive": "<path class=\"gem-w\" d=\"M8 0.5h4.5v0.5h-4.5z M11.5 1h1v1.5h-1z M6.5 1.5h1v1h-1z M4.5 3h1.5v0.5h-1.5z M6.5 3h4.5v0.5h-4.5z M11.5 3h2.5v0.5h-2.5z M4 3.5h2v0.5h-2z M11.5 3.5h2v0.5h-2z M14 3.5h0.5v0.5h-0.5z M3 4h9.5v0.5h-9.5z M13.5 4h0.5v0.5h-0.5z M2.5 4.5h9.5v0.5h-9.5z M12.5 4.5h1v0.5h-1z M14 4.5h0.5v0.5h-0.5z M12 5h1v0.5h-1z M13.5 5h1v0.5h-1z M2 5.5h9.5v1h-9.5z M12 5.5h0.5v0.5h-0.5z M13 5.5h1v0.5h-1z M12.5 6h1v0.5h-1z M14 6h0.5v0.5h-0.5z M2 6.5h2v4.5h-2z M9.5 6.5h2v4.5h-2z M12 6.5h1v0.5h-1z M13.5 6.5h1v0.5h-1z M4.5 7h4.5v3.5h-4.5z M12 7h0.5v0.5h-0.5z M13 7h1v0.5h-1z M12.5 7.5h1v0.5h-1z M14 7.5h0.5v0.5h-0.5z M12 8h1v0.5h-1z M13.5 8h1v0.5h-1z M12 8.5h0.5v0.5h-0.5z M13 8.5h1v0.5h-1z M12.5 9h1v0.5h-1z M14 9h0.5v0.5h-0.5z M12 9.5h1v0.5h-1z M13.5 9.5h1v0.5h-1z M12 10h0.5v0.5h-0.5z M13 10h1v0.5h-1z M12.5 10.5h1v0.5h-1z M14 10.5h0.5v0.5h-0.5z M2 11h9.5v1h-9.5z M12 11h1v0.5h-1z M13.5 11h1v0.5h-1z M12 11.5h0.5v0.5h-0.5z M13 11.5h1v0.5h-1z M2 12h3v2h-3z M8.5 12h3v2h-3z M12.5 12h1v0.5h-1z M14 12h0.5v0.5h-0.5z M5.5 12.5h2.5v1h-2.5z M12 12.5h1v0.5h-1z M13.5 12.5h0.5v0.5h-0.5z M12 13h0.5v0.5h-0.5z M13 13h0.5v0.5h-0.5z M12.5 13.5h0.5v0.5h-0.5z M14 13.5h0.5v0.5h-0.5z M2 14h9.5v1h-9.5z M12 14h0.5v0.5h-0.5z M13.5 14h1v0.5h-1z M13 14.5h1v0.5h-1z\"/><path d=\"M7.5 0h5.5v0.5h-5.5z M7.5 0.5h0.5v0.5h-0.5z M12.5 0.5h0.5v2h-0.5z M6 1h5.5v0.5h-5.5z M6 1.5h0.5v1h-0.5z M7.5 1.5h0.5v1h-0.5z M11 1.5h0.5v1h-0.5z M4.5 2.5h10.5v0.5h-10.5z M4 3h0.5v0.5h-0.5z M6 3h0.5v0.5h-0.5z M11 3h0.5v0.5h-0.5z M14 3h1v0.5h-1z M3 3.5h1v0.5h-1z M6 3.5h5.5v0.5h-5.5z M13.5 3.5h0.5v0.5h-0.5z M14.5 3.5h0.5v0.5h-0.5z M2.5 4h0.5v0.5h-0.5z M12.5 4h1v0.5h-1z M14 4h1v0.5h-1z M2 4.5h0.5v0.5h-0.5z M12 4.5h0.5v0.5h-0.5z M13.5 4.5h0.5v0.5h-0.5z M14.5 4.5h0.5v1h-0.5z M1.5 5h10.5v0.5h-10.5z M13 5h0.5v0.5h-0.5z M1.5 5.5h0.5v9.5h-0.5z M11.5 5.5h0.5v0.5h-0.5z M12.5 5.5h0.5v0.5h-0.5z M14 5.5h1v0.5h-1z M11.5 6h1v0.5h-1z M13.5 6h0.5v0.5h-0.5z M14.5 6h0.5v1h-0.5z M4 6.5h5.5v0.5h-5.5z M11.5 6.5h0.5v1h-0.5z M13 6.5h0.5v0.5h-0.5z M4 7h0.5v3.5h-0.5z M9 7h0.5v3.5h-0.5z M12.5 7h0.5v0.5h-0.5z M14 7h1v0.5h-1z M11.5 7.5h1v0.5h-1z M13.5 7.5h0.5v0.5h-0.5z M14.5 7.5h0.5v1h-0.5z M11.5 8h0.5v1h-0.5z M13 8h0.5v0.5h-0.5z M12.5 8.5h0.5v0.5h-0.5z M14 8.5h1v0.5h-1z M11.5 9h1v0.5h-1z M13.5 9h0.5v0.5h-0.5z M14.5 9h0.5v1h-0.5z M11.5 9.5h0.5v1h-0.5z M13 9.5h0.5v0.5h-0.5z M12.5 10h0.5v0.5h-0.5z M14 10h1v0.5h-1z M4 10.5h5.5v0.5h-5.5z M11.5 10.5h1v0.5h-1z M13.5 10.5h0.5v0.5h-0.5z M14.5 10.5h0.5v1h-0.5z M11.5 11h0.5v1h-0.5z M13 11h0.5v0.5h-0.5z M12.5 11.5h0.5v0.5h-0.5z M14 11.5h1v0.5h-1z M5 12h3.5v0.5h-3.5z M11.5 12h1v0.5h-1z M13.5 12h0.5v0.5h-0.5z M14.5 12h0.5v0.5h-0.5z M5 12.5h0.5v1h-0.5z M8 12.5h0.5v1h-0.5z M11.5 12.5h0.5v1h-0.5z M13 12.5h0.5v0.5h-0.5z M14 12.5h0.5v0.5h-0.5z M12.5 13h0.5v0.5h-0.5z M13.5 13h1v0.5h-1z M5 13.5h3.5v0.5h-3.5z M11.5 13.5h1v0.5h-1z M13 13.5h1v0.5h-1z M11.5 14h0.5v0.5h-0.5z M12.5 14h1v0.5h-1z M11.5 14.5h1.5v0.5h-1.5z M14 14.5h0.5v0.5h-0.5z M1.5 15h11v0.5h-11z M13.5 15h0.5v0.5h-0.5z M13 15.5h0.5v0.5h-0.5z\"/>",
+    "trash": "<path class=\"gem-w\" d=\"M7 1h2v0.5h-2z M3.5 2.5h9v1h-9z M4 4.5h8v0.5h-8z M4 5h1.5v2h-1.5z M6 5h4v1h-4z M10.5 5h1.5v2h-1.5z M6.5 6h3v1h-3z M4.5 7h1v2.5h-1z M6 7h0.5v1.5h-0.5z M7 7h2v1.5h-2z M9.5 7h0.5v1.5h-0.5z M10.5 7h1v2.5h-1z M6 8.5h1v1h-1z M7.5 8.5h1v1h-1z M9 8.5h1v1h-1z M4.5 9.5h1.5v3h-1.5z M6.5 9.5h1v5h-1z M8.5 9.5h1v5h-1z M10 9.5h1.5v3h-1.5z M5 12.5h1v2h-1z M10 12.5h1v2h-1z M5 14.5h6v0.5h-6z\"/><path d=\"M6.5 0.5h3v0.5h-3z M6.5 1h0.5v0.5h-0.5z M9 1h0.5v0.5h-0.5z M6.5 1.5h3v0.5h-3z M3 2h10v0.5h-10z M3 2.5h0.5v1h-0.5z M12.5 2.5h0.5v1h-0.5z M3 3.5h10v0.5h-10z M3.5 4h9v0.5h-9z M3.5 4.5h0.5v2.5h-0.5z M12 4.5h0.5v2.5h-0.5z M5.5 5h0.5v1h-0.5z M10 5h0.5v1h-0.5z M5.5 6h1v1h-1z M9.5 6h1v1h-1z M4 7h0.5v5.5h-0.5z M5.5 7h0.5v2.5h-0.5z M6.5 7h0.5v1.5h-0.5z M9 7h0.5v1.5h-0.5z M10 7h0.5v2.5h-0.5z M11.5 7h0.5v5.5h-0.5z M7 8.5h0.5v1h-0.5z M8.5 8.5h0.5v1h-0.5z M6 9.5h0.5v5h-0.5z M7.5 9.5h1v5h-1z M9.5 9.5h0.5v5h-0.5z M4.5 12.5h0.5v2.5h-0.5z M11 12.5h0.5v2.5h-0.5z M4.5 15h7v0.5h-7z\"/>",
+    "folder": "<path class=\"gem-w\" d=\"M1.5 3.5h4.5v1.5h-4.5z M1.5 5.5h13v7.5h-13z\"/><path d=\"M1 3h5.5v0.5h-5.5z M1 3.5h0.5v1.5h-0.5z M6 3.5h0.5v1.5h-0.5z M1 5h14v0.5h-14z M1 5.5h0.5v7.5h-0.5z M14.5 5.5h0.5v7.5h-0.5z M1 13h14v1h-14z\"/>",
+    "program": "<path class=\"gem-w\" d=\"M2 5h12v8.5h-12z\"/><path d=\"M1.5 2.5h13v0.5h-13z M1.5 3h13.5v2h-13.5z M1.5 5h0.5v8.5h-0.5z M14 5h1v8.5h-1z M1.5 13.5h13.5v0.5h-13.5z M2 14h13v0.5h-13z\"/>",
+    "document": "<path class=\"gem-w\" d=\"M5.5 1.5h8.5v1h-8.5z M13 2.5h1v9.5h-1z M4 3h8.5v1h-8.5z M8.5 4h4v0.5h-4z M2.5 4.5h5.5v3h-5.5z M9 4.5h3.5v0.5h-3.5z M8.5 5h0.5v0.5h-0.5z M9.5 5h3v0.5h-3z M8.5 5.5h1v0.5h-1z M10 5.5h2.5v0.5h-2.5z M8.5 6h1.5v0.5h-1.5z M10.5 6h2v0.5h-2z M8.5 6.5h2v0.5h-2z M11 6.5h1.5v0.5h-1.5z M11.5 7h1v6.5h-1z M2.5 7.5h8.5v1.5h-8.5z M2.5 9h1v0.5h-1z M10 9h1v0.5h-1z M2.5 9.5h8.5v1h-8.5z M2.5 10.5h1v0.5h-1z M10 10.5h1v0.5h-1z M2.5 11h8.5v1h-8.5z M2.5 12h1v0.5h-1z M10 12h1v0.5h-1z M2.5 12.5h8.5v1h-8.5z M2.5 13.5h1v0.5h-1z M10 13.5h1v0.5h-1z M2.5 14h8.5v1h-8.5z\"/><path d=\"M5 1h9.5v0.5h-9.5z M5 1.5h0.5v1h-0.5z M14 1.5h0.5v10.5h-0.5z M3.5 2.5h9.5v0.5h-9.5z M3.5 3h0.5v1h-0.5z M12.5 3h0.5v9h-0.5z M2 4h6.5v0.5h-6.5z M2 4.5h0.5v10.5h-0.5z M8 4.5h1v0.5h-1z M8 5h0.5v2h-0.5z M9 5h0.5v0.5h-0.5z M9.5 5.5h0.5v0.5h-0.5z M10 6h0.5v0.5h-0.5z M10.5 6.5h0.5v0.5h-0.5z M8 7h3.5v0.5h-3.5z M11 7.5h0.5v6h-0.5z M3.5 9h6.5v0.5h-6.5z M3.5 10.5h6.5v0.5h-6.5z M3.5 12h6.5v0.5h-6.5z M12.5 12h2v0.5h-2z M12.5 12.5h0.5v1h-0.5z M3.5 13.5h6.5v0.5h-6.5z M11 13.5h2v0.5h-2z M11 14h0.5v1h-0.5z M2 15h9.5v0.5h-9.5z\"/>",
+    "exclamation": "<path class=\"gem-w\" d=\"M7.5 1.5h1v0.5h-1z M7 2h2v0.5h-2z M6.5 2.5h3v0.5h-3z M6 3h4v0.5h-4z M5.5 3.5h5v0.5h-5z M5 4h2.5v0.5h-2.5z M8.5 4h2.5v0.5h-2.5z M4.5 4.5h3v0.5h-3z M8.5 4.5h3v0.5h-3z M4 5h3.5v0.5h-3.5z M8.5 5h3.5v0.5h-3.5z M3.5 5.5h4v0.5h-4z M8.5 5.5h4v0.5h-4z M3 6h4.5v0.5h-4.5z M8.5 6h4.5v0.5h-4.5z M2.5 6.5h5v0.5h-5z M8.5 6.5h5v0.5h-5z M2 7h5.5v0.5h-5.5z M8.5 7h5.5v0.5h-5.5z M1.5 7.5h6v1h-6z M8.5 7.5h6v1h-6z M2 8.5h5.5v0.5h-5.5z M8.5 8.5h5.5v0.5h-5.5z M2.5 9h5v0.5h-5z M8.5 9h5v0.5h-5z M3 9.5h4.5v0.5h-4.5z M8.5 9.5h4.5v0.5h-4.5z M3.5 10h9v0.5h-9z M4 10.5h8v0.5h-8z M4.5 11h3v0.5h-3z M8.5 11h3v0.5h-3z M5 11.5h2.5v0.5h-2.5z M8.5 11.5h2.5v0.5h-2.5z M5.5 12h2v0.5h-2z M8.5 12h2v0.5h-2z M6 12.5h4v0.5h-4z M6.5 13h3v0.5h-3z M7 13.5h2v0.5h-2z M7.5 14h1v0.5h-1z\"/><path d=\"M7.5 0.5h1v0.5h-1z M7 1h2v0.5h-2z M6.5 1.5h1v0.5h-1z M8.5 1.5h1v0.5h-1z M6 2h1v0.5h-1z M9 2h1v0.5h-1z M5.5 2.5h1v0.5h-1z M9.5 2.5h1v0.5h-1z M5 3h1v0.5h-1z M10 3h1v0.5h-1z M4.5 3.5h1v0.5h-1z M10.5 3.5h1v0.5h-1z M4 4h1v0.5h-1z M7.5 4h1v6h-1z M11 4h1v0.5h-1z M3.5 4.5h1v0.5h-1z M11.5 4.5h1v0.5h-1z M3 5h1v0.5h-1z M12 5h1v0.5h-1z M2.5 5.5h1v0.5h-1z M12.5 5.5h1v0.5h-1z M2 6h1v0.5h-1z M13 6h1v0.5h-1z M1.5 6.5h1v0.5h-1z M13.5 6.5h1v0.5h-1z M1 7h1v0.5h-1z M14 7h1v0.5h-1z M0.5 7.5h1v1h-1z M14.5 7.5h1v1h-1z M1 8.5h1v0.5h-1z M14 8.5h1v0.5h-1z M1.5 9h1v0.5h-1z M13.5 9h1v0.5h-1z M2 9.5h1v0.5h-1z M13 9.5h1v0.5h-1z M2.5 10h1v0.5h-1z M12.5 10h1v0.5h-1z M3 10.5h1v0.5h-1z M12 10.5h1v0.5h-1z M3.5 11h1v0.5h-1z M7.5 11h1v1.5h-1z M11.5 11h1v0.5h-1z M4 11.5h1v0.5h-1z M11 11.5h1v0.5h-1z M4.5 12h1v0.5h-1z M10.5 12h1v0.5h-1z M5 12.5h1v0.5h-1z M10 12.5h1v0.5h-1z M5.5 13h1v0.5h-1z M9.5 13h1v0.5h-1z M6 13.5h1v0.5h-1z M9 13.5h1v0.5h-1z M6.5 14h1v0.5h-1z M8.5 14h1v0.5h-1z M7 14.5h2v0.5h-2z M7.5 15h1v0.5h-1z\"/>",
+    "question": "<path class=\"gem-w\" d=\"M2.5 2h11v1h-11z M2.5 3h4v0.5h-4z M9.5 3h4v0.5h-4z M2.5 3.5h3.5v1h-3.5z M7 3.5h2v1h-2z M10 3.5h3.5v1h-3.5z M2.5 4.5h6v0.5h-6z M9.5 4.5h4v0.5h-4z M2.5 5h5.5v0.5h-5.5z M9 5h4.5v0.5h-4.5z M2.5 5.5h5v1h-5z M8.5 5.5h5v1h-5z M2.5 6.5h11v0.5h-11z M2.5 7h5v1h-5z M8.5 7h5v1h-5z M2.5 8h11v4h-11z\"/><path d=\"M1.5 1h13v1h-13z M1.5 2h1v10h-1z M13.5 2h1v10h-1z M6.5 3h3v0.5h-3z M6 3.5h1v1h-1z M9 3.5h1v1h-1z M8.5 4.5h1v0.5h-1z M8 5h1v0.5h-1z M7.5 5.5h1v1h-1z M7.5 7h1v1h-1z M1.5 12h13v1h-13z M5 13h1v0.5h-1z M7.5 13h1v0.5h-1z M4.5 13.5h1v0.5h-1z M6.5 13.5h1v0.5h-1z M4 14h2.5v0.5h-2.5z M3.5 14.5h1.5v0.5h-1.5z M3 15h1v0.5h-1z\"/>",
+    "stop": "<path class=\"gem-w\" d=\"M5.5 2h5v0.5h-5z M5 2.5h6v0.5h-6z M4.5 3h1.5v0.5h-1.5z M10 3h1.5v0.5h-1.5z M4 3.5h1.5v0.5h-1.5z M10.5 3.5h1.5v0.5h-1.5z M3.5 4h1.5v0.5h-1.5z M11 4h1.5v0.5h-1.5z M3 4.5h1.5v0.5h-1.5z M11.5 4.5h1.5v0.5h-1.5z M2.5 5h1.5v0.5h-1.5z M12 5h1.5v0.5h-1.5z M2 5.5h1.5v0.5h-1.5z M12.5 5.5h1.5v0.5h-1.5z M2 6h1v4h-1z M13 6h1v4h-1z M4 6.5h1.5v0.5h-1.5z M6 6.5h1.5v0.5h-1.5z M8 6.5h1.5v0.5h-1.5z M10 6.5h1.5v0.5h-1.5z M4 7h0.5v0.5h-0.5z M6.5 7h0.5v2h-0.5z M8 7h0.5v1.5h-0.5z M9 7h0.5v1.5h-0.5z M10 7h0.5v0.5h-0.5z M11 7h0.5v0.5h-0.5z M4 7.5h1.5v0.5h-1.5z M10 7.5h1.5v0.5h-1.5z M5 8h0.5v0.5h-0.5z M10 8h0.5v1h-0.5z M4 8.5h1.5v0.5h-1.5z M8 8.5h1.5v0.5h-1.5z M2 10h1.5v0.5h-1.5z M12.5 10h1.5v0.5h-1.5z M2.5 10.5h1.5v0.5h-1.5z M12 10.5h1.5v0.5h-1.5z M3 11h1.5v0.5h-1.5z M11.5 11h1.5v0.5h-1.5z M3.5 11.5h1.5v0.5h-1.5z M11 11.5h1.5v0.5h-1.5z M4 12h1.5v0.5h-1.5z M10.5 12h1.5v0.5h-1.5z M4.5 12.5h1.5v0.5h-1.5z M10 12.5h1.5v0.5h-1.5z M5 13h6v0.5h-6z M5.5 13.5h5v0.5h-5z\"/><path d=\"M5 1h6v0.5h-6z M4.5 1.5h7v0.5h-7z M4 2h1.5v0.5h-1.5z M10.5 2h1.5v0.5h-1.5z M3.5 2.5h1.5v0.5h-1.5z M11 2.5h1.5v0.5h-1.5z M3 3h1.5v0.5h-1.5z M6 3h4v0.5h-4z M11.5 3h1.5v0.5h-1.5z M2.5 3.5h1.5v0.5h-1.5z M5.5 3.5h5v0.5h-5z M12 3.5h1.5v0.5h-1.5z M2 4h1.5v0.5h-1.5z M5 4h6v0.5h-6z M12.5 4h1.5v0.5h-1.5z M1.5 4.5h1.5v0.5h-1.5z M4.5 4.5h7v0.5h-7z M13 4.5h1.5v0.5h-1.5z M1 5h1.5v0.5h-1.5z M4 5h8v0.5h-8z M13.5 5h1.5v0.5h-1.5z M1 5.5h1v5h-1z M3.5 5.5h9v0.5h-9z M14 5.5h1v5h-1z M3 6h10v0.5h-10z M3 6.5h1v1.5h-1z M5.5 6.5h0.5v0.5h-0.5z M7.5 6.5h0.5v0.5h-0.5z M9.5 6.5h0.5v2.5h-0.5z M11.5 6.5h1.5v1.5h-1.5z M4.5 7h2v0.5h-2z M7 7h1v2h-1z M8.5 7h0.5v1.5h-0.5z M10.5 7h0.5v0.5h-0.5z M5.5 7.5h1v1.5h-1z M3 8h2v0.5h-2z M10.5 8h2.5v1h-2.5z M3 8.5h1v0.5h-1z M3 9h10v1h-10z M3.5 10h9v0.5h-9z M1 10.5h1.5v0.5h-1.5z M4 10.5h8v0.5h-8z M13.5 10.5h1.5v0.5h-1.5z M1.5 11h1.5v0.5h-1.5z M4.5 11h7v0.5h-7z M13 11h1.5v0.5h-1.5z M2 11.5h1.5v0.5h-1.5z M5 11.5h6v0.5h-6z M12.5 11.5h1.5v0.5h-1.5z M2.5 12h1.5v0.5h-1.5z M5.5 12h5v0.5h-5z M12 12h1.5v0.5h-1.5z M3 12.5h1.5v0.5h-1.5z M6 12.5h4v0.5h-4z M11.5 12.5h1.5v0.5h-1.5z M3.5 13h1.5v0.5h-1.5z M11 13h1.5v0.5h-1.5z M4 13.5h1.5v0.5h-1.5z M10.5 13.5h1.5v0.5h-1.5z M4.5 14h7v0.5h-7z M5 14.5h6v0.5h-6z\"/>",
+    "check": "<path d=\"M13.5 3.5h0.5v0.5h-0.5z M13 4h1v0.5h-1z M12.5 4.5h1.5v0.5h-1.5z M12 5h1.5v0.5h-1.5z M11.5 5.5h1.5v0.5h-1.5z M11 6h1.5v0.5h-1.5z M10.5 6.5h1.5v0.5h-1.5z M10 7h1.5v0.5h-1.5z M9.5 7.5h1.5v0.5h-1.5z M2 8h0.5v0.5h-0.5z M9 8h1.5v0.5h-1.5z M2 8.5h1v0.5h-1z M8.5 8.5h1.5v0.5h-1.5z M2 9h1.5v0.5h-1.5z M8 9h1.5v0.5h-1.5z M2.5 9.5h1.5v0.5h-1.5z M7.5 9.5h1.5v0.5h-1.5z M3 10h1.5v0.5h-1.5z M7 10h1.5v0.5h-1.5z M3.5 10.5h1.5v0.5h-1.5z M6.5 10.5h1.5v0.5h-1.5z M4 11h1.5v0.5h-1.5z M6 11h1.5v0.5h-1.5z M4.5 11.5h2.5v0.5h-2.5z M5 12h1.5v0.5h-1.5z M5.5 12.5h0.5v0.5h-0.5z\"/>",
+    "atari-logo": "<path d=\"M5 1h1.5v4h-1.5z M7 1h2v14h-2z M9.5 1h1.5v4h-1.5z M4.5 5h1.5v2h-1.5z M10 5h1.5v2h-1.5z M4 7h2v1.5h-2z M10 7h2v1.5h-2z M4 8.5h1.5v0.5h-1.5z M10.5 8.5h1.5v0.5h-1.5z M3.5 9h2v1h-2z M10.5 9h2v1h-2z M3 10h2.5v1h-2.5z M10.5 10h2.5v1h-2.5z M2.5 11h3v0.5h-3z M10.5 11h3v0.5h-3z M2.5 11.5h2.5v0.5h-2.5z M11 11.5h2.5v0.5h-2.5z M2 12h3v1h-3z M11 12h3v1h-3z M1.5 13h3.5v0.5h-3.5z M11 13h3.5v0.5h-3.5z M1 13.5h3.5v1h-3.5z M11.5 13.5h3.5v1h-3.5z M0.5 14.5h4v0.5h-4z M11.5 14.5h4v0.5h-4z\"/>"
+  },
+  "period": {
+    "palette": {
+      "light": [
+        "#000000",
+        "#00e000",
+        "#e00000",
+        "#ffffff"
+      ],
+      "dark": [
+        "#000000",
+        "#ffffff"
+      ]
+    },
+    "icons": {
+      "trash": "trash",
+      "folder": "folder",
+      "doc": "document",
+      "app": "program",
+      "archivebox": "drive",
+      "exclamationmark.triangle": "exclamation",
+      "exclamationmark.circle": "exclamation",
+      "info.circle": "exclamation",
+      "questionmark.circle": "question",
+      "questionmark": "question",
+      "xmark.circle": "stop",
+      "checkmark": "check"
+    },
+    "iconFallback": "text",
+    "imagery": "dither-1bit"
+  },
+  "modifiers": {
+    "inactive": {
+      "attr": "state",
+      "value": "inactive"
+    },
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    }
+  },
+  "elements": {
+    "Desktop": {
+      "role": "canvas",
+      "doc": "The GEM Desktop: the green desktop (dark: the grey dither of the monochrome monitor) under the MenuBar; unpositioned DriveIcon stack down the left from the top, the TrashIcon at the bottom left; place windows and other icons with .position(x:y:)",
+      "sample": "Desktop() {\n  MenuBar { MenuTitle(\"Desk\"); MenuTitle(\"File\"); MenuTitle(\"View\"); MenuTitle(\"Options\") }\n  DriveIcon(\"A\")\n  DriveIcon(\"B\")\n  TrashIcon()\n}\n.frame(width: 360, height: 320)"
+    },
+    "MenuBar": {
+      "role": "toolbar",
+      "doc": "The white menu bar across the top of the screen: MenuTitle children (Desk, File, View, Options)",
+      "sample": "MenuBar() {\n  MenuTitle(\"Desk\")\n  MenuTitle(\"File\")\n  MenuTitle(\"View\")\n  MenuTitle(\"Options\")\n}\n.frame(width: 360)"
+    },
+    "MenuTitle": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false
+      },
+      "doc": "A menu title; GEM drops the menu when the pointer rests on it: MenuTitle(\"File\", open: true) { MenuItem(…) } draws it dropped, the title inverted",
+      "sample": "MenuTitle(\"File\", open: true) {\n  MenuItem(\"Open\")\n  MenuItem(\"Show Info...\")\n  MenuSeparator()\n  MenuItem(\"New Folder...\").disabled()\n  MenuItem(\"Close\")\n  MenuItem(\"Close Window\")\n  MenuSeparator()\n  MenuItem(\"Format...\")\n}"
+    },
+    "MenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu item; checked: true draws the check mark, .disabled() lays the grey dither over it, .highlighted() inverts it"
+    },
+    "MenuSeparator": {
+      "role": "divider",
+      "doc": "A menu's separator: GEM's disabled row of dashes"
+    },
+    "DriveIcon": {
+      "role": "label",
+      "params": [
+        "kind",
+        "title"
+      ],
+      "defaults": {
+        "icon": "drive",
+        "title": "FLOPPY DISK"
+      },
+      "doc": "A drive on the desktop: the file-drawer bitmap with its drive letter, its label in a white box below; DriveIcon(\"C\", \"HARD DISK\"); .selected() inverts it",
+      "sample": "DriveIcon(\"A\")"
+    },
+    "TrashIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "trash",
+        "title": "TRASH"
+      },
+      "doc": "The trash can at the bottom left of the desktop",
+      "sample": "TrashIcon()"
+    },
+    "FolderIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "folder"
+      },
+      "doc": "A folder in a desktop window, its name below"
+    },
+    "ProgramIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "program"
+      },
+      "doc": "A program (.PRG, .TOS, .TTP) in a desktop window"
+    },
+    "FileIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "document"
+      },
+      "doc": "A document or other file in a desktop window"
+    },
+    "Window": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "doc": "A GEM window: the close box at the left of the title bar, the mover dithered while the window is active with the title centred on it, the full box at the right; an InfoLine first, scroll arrows and dithered slider wells on the right and bottom, the size box at the bottom right; .inactive() leaves the mover white",
+      "sample": "Window(\"A:\\\\\") {\n  InfoLine(\"418230 bytes used in 3 items.\")\n  HStack(alignment: .top, spacing: 12) {\n    FolderIcon(\"AUTO\")\n    ProgramIcon(\"1STWORD.PRG\")\n    FileIcon(\"DESKTOP.INF\")\n  }\n  Spacer()\n}\n.frame(width: 340, height: 170)"
+    },
+    "InfoLine": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "content": "123456 bytes used in 12 items."
+      },
+      "doc": "The info line under a window's title bar"
+    },
+    "Alert": {
+      "role": "dialog",
+      "params": [
+        "message"
+      ],
+      "defaults": {
+        "variant": "alert",
+        "icon": "exclamation"
+      },
+      "doc": "A GEM alert box: the exclamation, question or stop icon (icon:), the message and up to three exit buttons (buttons:, primary: the default, drawn with a thick border); centred on the screen",
+      "sample": "Alert(message: \"The disk in drive A: is write protected.\", icon: \"exclamation\", buttons: [\"Cancel\", \"Retry\"], primary: \"Retry\")"
+    },
+    "Dialog": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "modal"
+      },
+      "doc": "A GEM dialog box, centred on the screen (inline: true draws it in place): a thick black frame round a thin one, white inside",
+      "sample": "Dialog(\"SET PREFERENCES\", inline: true) {\n  HStack { Text(\"Confirm Deletes:\"); ExitButton(\"Yes\").selected(); ExitButton(\"No\") }\n  HStack { Text(\"Confirm Copies:\"); ExitButton(\"Yes\").selected(); ExitButton(\"No\") }\n  Text(\"Set Screen Resolution:\")\n  HStack { ExitButton(\"Low\"); ExitButton(\"Medium\").selected(); ExitButton(\"High\").disabled() }\n  HStack { Spacer(); DefaultButton(\"OK\"); ExitButton(\"Cancel\") }\n}"
+    },
+    "ExitButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "doc": "An exit (or selectable) button: a rectangle; .selected() inverts it"
+    },
+    "DefaultButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "default"
+      },
+      "doc": "The default exit button (Return chooses it): a thick border"
+    },
+    "ItemSelector": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "selector",
+        "inline": true,
+        "title": "ITEM SELECTOR",
+        "buttons": [
+          "OK",
+          "Cancel"
+        ],
+        "primary": "OK"
+      },
+      "doc": "The GEM file selector: the title ITEM SELECTOR, a Directory field, the file list with its scroll bar, a Selection field, OK and Cancel; folders listed with a diamond before their names",
+      "sample": "ItemSelector() {\n  TextField(label: \"Directory:\", text: \"A:\\\\\\\\*.DOC\")\n  HStack(alignment: .top, spacing: 16) {\n    List {\n      ListItem(\"♦ LETTERS\")\n      ListItem(\"BUDGET.DOC\")\n      ListItem(\"LETTER.DOC\").selected()\n      ListItem(\"MINUTES.DOC\")\n      ListItem(\"README.DOC\")\n    }\n    .frame(width: 170, height: 110)\n    TextField(label: \"Selection:\", text: \"LETTER.DOC\")\n  }\n}"
+    },
+    "ControlPanel": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "accessory",
+        "title": "Control Panel"
+      },
+      "doc": "The Control Panel desk accessory: time and date, the key-repeat and double-click sliders, the palette's colour boxes with their red, green and blue sliders, the key click and bell switches",
+      "sample": "ControlPanel() {\n  HStack { Text(\"12:04 PM\"); Spacer(); Text(\"11-29-86\") }\n  Slider(\"Key repeat\", value: 0.4)\n  Slider(\"Double click\", value: 0.6)\n  ColorSwatches(colors: [.white, .red, .green, .black], selection: 2)\n  Slider(\"R\", value: 0)\n  Slider(\"G\", value: 1)\n  Slider(\"B\", value: 0)\n  HStack { Checkbox(\"Click\", isOn: true); Checkbox(\"Bell\", isOn: true) }\n}\n.frame(width: 280)"
+    },
+    "Slider": {
+      "role": "slider",
+      "params": [
+        "label"
+      ],
+      "doc": "A GEM slider: a white box in a dithered well",
+      "sample": "Slider(\"Key repeat\", value: 0.4).frame(width: 220)"
+    },
+    "DesktopInfo": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "about",
+        "inline": true,
+        "title": "GEM, Graphics Environment Manager",
+        "icon": "atari-logo",
+        "message": "TOS · Copyright © 1985, 86, 87, 88, 89 Atari Corp., Digital Research, Inc. All Rights Reserved.",
+        "buttons": [
+          "OK"
+        ],
+        "primary": "OK"
+      },
+      "doc": "The Desktop Info box of the Desk menu: the GEM title, the Atari logo and the copyright lines",
+      "sample": "DesktopInfo()"
+    }
+  }
+}

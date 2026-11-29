@@ -1,0 +1,43 @@
+// gem: GEM (Atari ST): the GEM Desktop with its floppy drives, the trash can and two drive windows in medium resolution (the gallery example gem-desktop)
+// The GEM Desktop of TOS 1.04 in medium resolution: the white menu bar, the two floppy drives down the left
+// of the green desktop and the trash can at the bottom left; drive A's window, active, open over drive B's.
+import GEM
+
+Desktop {
+  MenuBar {
+    MenuTitle("Desk")
+    MenuTitle("File")
+    MenuTitle("View")
+    MenuTitle("Options")
+  }
+  DriveIcon("A").selected()
+  DriveIcon("B")
+  Window("B:\\") {
+    InfoLine("41982 bytes used in 2 items.")
+    HStack(alignment: .top, spacing: 8) {
+      ProgramIcon("NEOCHROM.PRG")
+      FileIcon("PICTURE.NEO")
+      Spacer()
+    }
+    Spacer()
+  }
+  .inactive()
+  .frame(width: 290, height: 160)
+  .position(x: 241, y: 112)
+  Window("A:\\") {
+    InfoLine("418230 bytes used in 7 items.")
+    Grid(columns: 4, spacing: 6) {
+      FolderIcon("AUTO")
+      FolderIcon("LETTERS")
+      ProgramIcon("1STWORD.PRG")
+      ProgramIcon("GFABASIC.PRG")
+      FileIcon("CONTROL.ACC")
+      FileIcon("DESKTOP.INF")
+      FileIcon("README.DOC")
+    }
+    Spacer()
+  }
+  .frame(width: 410, height: 260)
+  .position(x: 425, y: 268)
+  TrashIcon()
+}
