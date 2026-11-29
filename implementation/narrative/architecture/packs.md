@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.120
+impl_version: 0.3.121
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -554,6 +554,51 @@ paint; the semantic and chart colours are static colours. `period.icons` maps `d
 with all three in place of its former desktop section; its component `StandardFrontPanel` uses the four-column switch.
 Tests: IT-75, IT-77, IT-78.
 
+## Mac OS X Aqua, 10.2 Jaguar — `shared/packs/aqua/` (R-PACK-008.C32, C33)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. Its system examples show Mac OS X
+10.2 Jaguar on the 1024 × 768 screen (device `screen`, chrome `none`; the default device stays the 720 × 500 `desktop`
+window), in millions of colours, compared with the Mac OS X 10.1 screenshots on toastytech's GUI Gallery (the
+closest it has to Jaguar: the same desktop, Apple menu, Finder and Dock). The desktop's wave gradient takes its blues
+from those screenshots (`desktop-a` `#4973ad`, `desktop-b` `#2e599e`, `desktop-c` `#234791`; brighter until #121).
+The dark set, a deepened Graphite, now defines every colour token the light set does (the named colours were
+missing). New tokens: the Apple logo's gel `logo-top` `#9bc7f4`, `logo-mid` `#357ccc`, `logo-bot` `#68acf3` and
+`logo-rim` `#173484`, slate greys in dark.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The Apple logo | `AppleMenu` (default icon `appleLogo`), its alias `SystemMenu`, `Image(systemName: "apple.logo")` | the glyph `appleLogo` (the bitten apple's silhouette); its `svg` gets `fill: none`, a gel gradient of the four logo tokens under a soft white highlight and the mask `--mkd-apple-logo`, gsos's and macos9's inline SVG of the apple and its leaf; white (`on-menu-hi`) while the Apple menu is pulled down. The neutral gel orb drawn until #121 is gone |
+| Icons | the `icons` aliases (`Finder` → `finder`, `Safari` → `safari` …), `period.icons` | 82 own vector glyphs in colour (`fill` per part, smooth `geometricPrecision`): the Finder's face, the hard disk, CD, folder, document, the Applications "A", the Trash, the toolbar's places, the Dock's applications (Mail's stamp, iChat, Safari's compass, iTunes's CD, iPhoto, iCal, QuickTime, TextEdit, Sherlock, Terminal, Address Book, System Preferences), Mail's toolbar, iTunes's sources and transport buttons, Safari's buttons, System Preferences' panes, the menu extras and arrows; transport and navigation glyphs take the text colour |
+| Finder icons, the Dock, alerts | `FolderIcon`, `DiskIcon`, `DocumentIcon`, `ApplicationIcon`, `PreferenceIcon`, `DockItem`, `Alert` | the pack's own picture at 46 points (34 for a preference pane, 64 in an alert) without the glossy tile, which now holds only an icon written as its word; the CSS-drawn folder, disk and document pictures are gone; a label inside a window is no longer drawn in the desktop's white |
+| The Dock | `Dock` | one row (`nowrap`, `max-content`), its pictures with a soft shadow, centred on the screen's bottom edge by `.position(x: 512, y: 735.5)` |
+| Proxy icons, the toolbar button | `Window(…, systemImage:)`, `MetalWindow(…, systemImage:)` | the header's `.mkd-card__icon` before the centred title; the white lozenge at the right of the title bar of a window whose body starts with a `Toolbar` |
+| The Finder toolbar | `ToolbarButton`, `SegmentedControl` in a `Toolbar` | 32-point own pictures; Back as a gel bead around the arrow; a segmented control in a toolbar keeps the gel segments of the View buttons |
+| iTunes | `SourceList` (list), `SourceItem` (listitem) | a white list framed in grey, 16-point source icons, the selection in the highlight colour |
+| Safari | `BookmarksBar` (toolbar), `Bookmark` (button, variants `bookmark`, `folder`) | a 20-point row of plain 11-point text items, a folder's small down arrow drawn by a `conic-gradient` |
+| Period rules | — | Aqua radio-button segmented controls (gel beads, blue with the dark dot when chosen) outside toolbars; a `Toggle` as an Aqua check box, blue gel with a check mark masked from SVG when on (base's switch colour overridden); a plain rounded search field (its icon hidden); a toast as a pinstriped message box framed on every side in the middle of the screen; avatars as framed buddy pictures; text-fallback icon buttons as wide as the word |
+
+`SegmentedControl` takes its items positionally (`params: ["items"]`) as base's does; until #121 a positional list
+became its label, so the shared calendar and settings examples showed the list as text.
+
+The period: `palette` `truecolor`, `text` fallback and `photo` pictures. `period.icons` maps `doc`, `doc.text`,
+`doc.richtext`, `note.text`, `folder`, `trash`, `archivebox`, `externaldrive`, `internaldrive`, `opticaldisc`, `app`,
+`square.grid.2x2`, `house`, `desktopcomputer`, `display`, `heart`, `globe`, `network`, `gear`, `gearshape`,
+`slider.horizontal.3`, `envelope`, `tray`, `paperplane`, `photo`, `camera`, `film`, `video`, `music.note`,
+`music.note.list`, `play`, `pause`, `backward`, `forward`, `speaker`, `clock`, `calendar`, `number`, `printer`,
+`checkmark`, `questionmark.circle`, `apple.logo`, `lock`, `person`, `person.2`, `book`, `wifi`, `battery.100`,
+`message`, `bubble.left`, `terminal`, `keyboard`, `lightbulb`, `mic`, `arrow.clockwise`, `arrowshape.turn.up.left`,
+`arrowshape.turn.up.left.2`, `arrowshape.turn.up.right`, `square.and.pencil`, `plus`, `shuffle`, `repeat`, `eject`,
+`list.bullet`, `sidebar.left`, `square.grid.3x3`, `moon`, `sparkles`, `circle`, `cloud`, the chevrons and the arrows to
+the pack's glyphs (and their filled forms); every `icons` alias names a glyph. `magnifyingglass` is left unmapped, so a
+search field shows no magnifier. No shared example needed a variant or an omission. The gallery examples, all with
+`packs: ["aqua"]`, device `screen` and chrome `none`, each a `Desktop` with the `MenuBar` first, the hard disk, windows
+placed with `.position`, the active window last, then the `Dock`: `shared/patterns/aqua-desktop.mockitdown` (the
+Finder with the Apple menu pulled down; also the conformance case `aqua-screen`), `aqua-running.mockitdown` (Mail with
+its drawer in front of Safari and iTunes), `aqua-itunes.mockitdown` (iTunes 4) and `aqua-safari.mockitdown` (Safari
+1.0 in front of TextEdit). `python/examples/site/docs/retro/aqua.md` opens with all four in place of its former
+column-view Finder, jukebox and mail sections; its components (`AquaMenuBar`, `FinderToolbar`, `StandardDock`) and
+the Dock anatomy use the Apple menu, the pack's own icons and the real applications. Tests: IT-75, IT-77, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -573,7 +618,8 @@ Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The
 (#109–#128); `lisa` draws the Apple logo as its Apple key since #111, `mac-classic` in its Apple
 menu since #112, `nextstep` the NeXT cube on the Dock since #116, `win31` the Windows flag in its About
 boxes since #117, `win95` the Windows flag on its Start button since #118, `macos9` the six-colour Apple logo on
-its Apple menu since #119, and `cde` the Solaris logo on its default backdrop since #120. Tests: IT-78.
+its Apple menu since #119, `cde` the Solaris logo on its default backdrop since #120, and `aqua` the blue gel Apple
+logo on its Apple menu since #121. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -1072,3 +1118,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.118 | 2026-11-29 | Windows 95 section: the 800 × 600 screen in the twenty static colours of 256-colour mode, the Windows logo masked from SVG on the Start button, 89 own pixel icons, WordPad's, Minesweeper's and Paint's elements, the period rules, the three examples; the notice paragraph names `win95` (#118) |
 | 0.3.119 | 2026-11-29 | Mac OS 9 section: the 800 × 600 screen in millions of colours, the blue desktop, the six-colour Apple logo masked from SVG on the Apple menu, 50 own icons, proxy icons, AppleWorks's ruler, QuickTime Player's metal window, time bar and round buttons, the period rules; `macos9` in the trademark paragraph (#119) |
 | 0.3.120 | 2026-11-29 | CDE on Solaris 8 section: the 1152 × 900 screen in 256 colours, the Solaris default palette's colour sets and CDE's static icon colours, the embossed Solaris logo backdrop masked from SVG, the Front Panel with handles and a four-column workspace switch, minimised window icons, the File Manager's iconic path, the Calendar's month, 43 own pixel icons, the period rules; `cde` in the trademark paragraph (#120) |
+| 0.3.121 | 2026-11-29 | Mac OS X Aqua section: the 1024 × 768 screen in millions of colours, the Jaguar blues, the blue gel Apple logo masked from SVG on the Apple menu, 82 own icons in colour, the Dock and Finder icons without tiles, proxy icons, iTunes's Source list, Safari's bookmarks bar, the period rules, `SegmentedControl`'s positional items; `aqua` in the trademark paragraph (#121) |

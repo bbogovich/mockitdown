@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.19.30
+version: 0.19.31
 date: 2026-11-29
-issue: 120
+issue: 121
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 120
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.31 | 2026-11-29 | implemented | #121 | aqua system examples (#121): aqua-desktop, aqua-running, aqua-itunes, aqua-safari on the 1024 x 768 screen (C10, C32), the blue gel Apple logo masked from SVG on the Apple menu with the trademarks notice naming Finder, iTunes, Safari, iChat, iPhoto, iCal, QuickTime and Sherlock (C11, C13), its period in millions of colours with 82 own icons (C33); the example-site page shows the desktop and the running applications | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.19.30 | 2026-11-29 | implemented | #120 | cde system examples (#120): cde-desktop, cde-running, cde-calendar on the 1152 x 900 screen with the Front Panel and the embossed Solaris logo backdrop (C30), the period (C31), the Solaris notice (C11, C13); CdePackTests, SystemExamplesTests, TC-2 cde, cde-screen | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.19.29 | 2026-11-29 | implemented | #119 | macos9 (#119): macos9-desktop, macos9-running and macos9-quicktime on the 800 x 600 screen (C10, C28), the six-colour Apple logo masked from SVG on the Apple menu with the trademarks notice naming Finder, AppleWorks, SimpleText, QuickTime and Sherlock (C11, C13), its period in millions of colours with 50 own icons (C29); the example-site page shows the desktop and the running applications | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.19.28 | 2026-11-29 | implemented | #118 | win95 system examples (C26, C27): win95-desktop, win95-running, win95-paint; the Windows logo on the Start button; the period in the twenty static colours of a 256-colour screen with 89 own icons | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |

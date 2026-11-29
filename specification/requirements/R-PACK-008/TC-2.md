@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -242,6 +242,35 @@ Automated, grown by each pack issue that builds a system's examples:
    nine `cde:` settings. `period.spec.mjs` checks the palette, icons, pictures and controls of C31 for the pack (C30,
    C31).
 
+
+15. `aqua` (C32, C33): `python/tests/test_retro_packs.py` (`AquaPackTests`): the pack's own examples are, in index order,
+   `aqua-desktop`, `aqua-running`, `aqua-itunes` and `aqua-safari`, each with `packs: ["aqua"]`, device `screen`,
+   chrome `none`, a title starting "Mac OS X: " (the mimics naming Mail, Safari and iTunes, iTunes, and Safari), the
+   parts C32 names, no colour written but the pack's own tokens, exactly one active window each, the Apple menu first
+   and the application menu after it naming the frontmost application (Finder, Mail, iTunes, Safari), rendering light
+   and dark without a diagnostic; the conformance case `aqua-screen` renders the desktop; the screen is 1024 × 768 with
+   chrome `none`, the version Mac OS X 10.2; the period of C33 (`truecolor`, `photo`, text fallback, no magnifier among
+   the period icons) with its own icons, every icon alias naming one of them, `Label(…, systemImage: "archivebox")`
+   drawing `aqua:hardDisk` and `DockItem("Finder", icon: "finder")` `aqua:finder`; the light desktop and logo colours
+   of C33; every colour token of the light appearance defined in the dark one, the dark logo its own; no
+   `data-appearance` in the stylesheet; `AppleMenu`, `SourceList`, `SourceItem`, `BookmarksBar` and `Bookmark` with
+   samples; the logo of C32 (`AppleMenu()`, `SystemMenu()` and `Image(systemName: "apple.logo")` drawing
+   `aqua:appleLogo`, the stylesheet's `--mkd-apple-logo` SVG mask painted with the logo tokens, no neutral orb) and the
+   notice; no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops' bodies
+   and no longer speaks of a neutral bead. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: aqua …"),
+   light and dark: each example's frame is 1024 × 768, the desktop a gradient, the menu bar 22 points high across the
+   screen's top; the Apple menu first, its logo at least 13 points wide masked from SVG, painted in the blue gel in light
+   and not in dark, white while pulled down; the application menu second, in bold, naming the frontmost application;
+   every window inside the screen below the menu bar, exactly one active and on top, its close button red in light,
+   the others' not; Macintosh HD (`aqua:hardDisk`) at the top of the right edge; the Dock centred on the screen's
+   bottom edge with at least eight items, the Finder first and running, the Trash last, every item an `aqua:` picture
+   without a tile; the Finder's menus, the Apple menu's eleven items in order and Macintosh HD active; Mail's menus,
+   the two inactive metal windows (iTunes first) behind Mail's active viewer with its drawer and the LCD, the Finder,
+   Mail, Safari and iTunes running; iTunes's menus, its active metal window with the previous, pause and next buttons,
+   the LCD and the sources Library, Radio and Music Store first, every source an `aqua:` icon; Safari's menus, the
+   inactive Untitled TextEdit window behind its active metal window and at least four bookmarks. `period.spec.mjs`
+   checks the icons, pictures and controls of C33 for the pack (C32, C33).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -263,4 +292,6 @@ Mac OS 9.2.2 screenshots (the desktop with About This Computer, the Finder's fol
 on toastytech's Mac OS 9.2.2 page, with the same shared examples (C28, C29); for `cde`, which has none either,
 the Solaris 8 CDE screenshots (the desktop with the Workspace menu and subpanels, the File Manager with the Icon
 Editor, and the Calculator, Calendar and Application Manager) on toastytech's Solaris 8 page, with the same shared
-examples (C30, C31).
+examples (C30, C31); for `aqua`, which has none either, the Mac OS X 10.1 screenshots (the desktop with the Finder's
+icon, list and column views, the Dock and the Apple menu's blue gel logo, System Preferences) on toastytech's Mac OS X
+pages, with the same shared examples (C32, C33).

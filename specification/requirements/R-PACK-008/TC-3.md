@@ -1,17 +1,17 @@
 ---
 id: TC-3
 title: Trademark notices
-verifies: [C11, C13, C16, C18, C20, C22, C24, C26, C28, C30]
+verifies: [C11, C13, C16, C18, C20, C22, C24, C26, C28, C30, C32]
 ---
 
 1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
    element, icon or glyph saying `logo` (not `logout`), `AppleMenu`, `StartButton` or `StartOrb`, or whose
-   `pack.css` draws the Amiga key, are exactly `amiga`, `beos`, `blackberry`, `cde`, `gem`, `geos`, `gsos`,
+   `pack.css` draws the Amiga key, are exactly `amiga`, `aqua`, `beos`, `blackberry`, `cde`, `gem`, `geos`, `gsos`,
    `irix`, `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win31`, `win95`, `wince` and `winxp`; each of
-   them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`,
+   them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`, `aqua`,
    `beos`, `blackberry`, `cde`, `gem`, `geos`, `gsos`, `irix`, `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `win31`, `win95`, `wince`
    and `winxp` notices written by hand; `base`,
-   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20, C22, C24, C26, C28, C30). A pack declaring none takes its
+   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20, C22, C24, C26, C28, C30, C32). A pack declaring none takes its
    parent's (R-PACK-002.C1).
 2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and
    `winxp.json` carry their notices in `trademarks`, `base.json` and `lcars.json` null; the gallery shows
