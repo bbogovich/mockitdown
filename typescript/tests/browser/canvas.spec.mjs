@@ -404,3 +404,88 @@ test("TC-2: crisp at 400 % — laid out again above 200 %, a transform up to it 
   expect(diff.mean, JSON.stringify(diff)).toBeLessThan(8);
   expect(errors).toEqual([]);
 });
+
+// TC-3 (#135): Preview with the appearance Both on a document of two phone mockups 480 units apart in
+// one section and a fit mockup in another (BOTH below). Worked out by hand before the code ran:
+//   - Light: a phone frame is 393 units wide (the phone device, R-TOOL-011.C1): Sign in 40..433, Trails
+//     520..913, both inside Phones (0..960 × 0..1120) and apart (433 < 520).
+//   - Both: every frame keeps its Light width (393, 393 and the fit frame's own width), its rendering
+//     holding two cells (Light, Dark) side by side inside it (R-APP-003.C2): a phone cell is then
+//     (393 - 24) / 2 = 184.5 px wide, so the frame is no taller than in Light. So the frames still do
+//     not intersect and each stays inside its section.
+//   - Light again gives back the Light widths, and the frames' x and y never change.
+const BOTH = {
+  format: "mockitdown-design",
+  version: 1,
+  name: "Both",
+  defaults: { pack: "base", caption: false },
+  sections: [
+    { name: "Phones", x: 0, y: 0, w: 960, h: 1120 },
+    { name: "Notes", x: 0, y: 1200, w: 960, h: 600 },
+  ],
+  mockups: [
+    { name: "Sign in", x: 40, y: 160, options: { device: "phone" }, code: 'VStack {\n  Text("Welcome back")\n  Button("Sign in") {}\n}\n' },
+    { name: "Trails", x: 520, y: 160, options: { device: "phone" }, code: 'VStack {\n  Text("Trails")\n}\n' },
+    { name: "Note", x: 40, y: 1240, options: { device: "fit" }, code: 'Text("A note")\n' },
+  ],
+  view: { zoom: 1, x: 0, y: 0, active: "Trails" },
+};
+
+test("TC-3: Preview with Both — every frame keeps its single-rendering width, two cells inside it, no overlap (C1, C14)", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/pages/designer.html");
+  await page.waitForFunction(() => window.mockitdownDemo === "rendered");
+  await page.evaluate(async (doc) => {
+    const d = document.querySelector("#designer");
+    await d.open(doc);
+    await d.rendered;
+  }, BOTH);
+  await page.click(`${D} .mkd-designer__modes [role="radio"] >> text=Preview`);
+  const look = async (label) => {
+    await page.click(`${D} .mkd-designer__appearance button >> text=${label}`);
+    return page.evaluate(async () => {
+      const d = document.querySelector("#designer");
+      await d.rendered;
+      await d.canvas.rendered;
+      const cells = Object.fromEntries([...d.canvas.shadowRoot.querySelectorAll("[part=frame]")].map((f) => [
+        f.dataset.mockup,
+        f.querySelector("mockitdown-mockup").shadowRoot.querySelectorAll(".mkd-stage > .mkd-cell").length,
+      ]));
+      return { frames: d.canvas.frames, cells, sections: d.session.document.sections.map((s) => ({ ...s })) };
+    });
+  };
+  const light = await look("Light");
+  const w = Object.fromEntries(light.frames.map((f) => [f.name, f.w]));
+  expect([w["Sign in"], w.Trails]).toEqual([393, 393]);
+  expect(w.Note).toBeGreaterThan(0);
+  expect(light.cells).toEqual({ "Sign in": 1, Trails: 1, Note: 1 });
+
+  const both = await look("Both");
+  expect(both.cells).toEqual({ "Sign in": 2, Trails: 2, Note: 2 });
+  expect(both.frames.map((f) => [f.name, f.x, f.y, f.w])).toEqual([
+    ["Sign in", 40, 160, 393],
+    ["Trails", 520, 160, 393],
+    ["Note", 40, 1240, w.Note],
+  ]);
+  const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  for (const a of both.frames) for (const b of both.frames) if (a !== b) expect(hits(a, b), `${a.name} × ${b.name}`).toBe(false);
+  const inside = (f, s) => f.x >= s.x && f.y >= s.y && f.x + f.w <= s.x + s.w && f.y + f.h <= s.y + s.h;
+  const sectionOf = { "Sign in": "Phones", Trails: "Phones", Note: "Notes" };
+  for (const f of both.frames) {
+    const s = both.sections.find((x) => x.name === sectionOf[f.name]);
+    expect(inside(f, s), `${f.name} in ${s.name}: ${JSON.stringify(f)}`).toBe(true);
+  }
+  // A phone frame with its two half-size cells is no taller than with one.
+  const lh = Object.fromEntries(light.frames.map((f) => [f.name, f.h]));
+  for (const f of both.frames.filter((x) => x.name !== "Note")) expect(f.h).toBeLessThanOrEqual(lh[f.name]);
+
+  const back = await look("Light");
+  expect(back.frames.map((f) => [f.name, f.w])).toEqual(light.frames.map((f) => [f.name, f.w]));
+  // Measured again, in Both after Dark: the fit frame is not halved by its own narrowing.
+  await look("Dark");
+  const again = await look("Both");
+  expect(again.frames.map((f) => [f.name, f.w])).toEqual(both.frames.map((f) => [f.name, f.w]));
+  expect(errors).toEqual([]);
+});
