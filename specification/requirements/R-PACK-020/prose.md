@@ -12,6 +12,17 @@ partners, so the checkerboards and the dots vanish into the monochrome screen. T
 `win1-calendar-cardfile` is also the conformance case `win1-screen`; `gen_conformance.py` turns such a
 pattern into a `<pack>-screen` case through its `SCREEN_PATTERNS` table.
 
+**As built (#109).** The pack's own examples, in the gallery and on the example site, now include
+the system as a whole (R-PACK-008.C10, F-3.C16): `win1-desktop`, the MS-DOS Executive as Windows 1.0
+starts, and `win1-running`, Write and Paint sharing the screen with the Executive and Notepad iconised
+(the Executive's icon is the pack glyph `executive`, a small window). Paint is in black and white, as it
+was. The shared examples needed no variant and no omission (F-3.C17): the period rules of R-PACK-031
+already reduce them to the EGA colours and the system's controls, and the pack's stylesheet adds the
+forms of C12 where the shared layout broke in the fixed-pitch font (a black-on-black selected navigation
+item, squeezed calendar events, figures wider than their boxes) or showed a tint EGA could not. The fix
+for icons drawn as words in a Kanban card's footer is in the base stylesheet, so it holds for every pack
+whose icons fall back to text. Windows 1.0 drew no logo, so the pack has no trademark notice.
+
 **Verification.** TC-1 (automated, including the colours of C3 and C4 as computed styles), TC-M1
 (side by side with the screenshot).
 

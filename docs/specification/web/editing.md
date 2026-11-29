@@ -1,8 +1,8 @@
 ---
 title: "Editing core"
-spec_version: 0.14.5
+spec_version: 0.18.0
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: WEB.3
 ---
 
@@ -881,6 +881,7 @@ Cmd/Ctrl+Z undoes the unwrap.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
 | 0.14.5 | 2026-11-28 | as built (#90): the notification kind section {section} (C4, C5), the current section of R-TOOL-014.C16 |
 | 0.14.4 | 2026-11-28 | as built (#88): TC-2's Cmd/Ctrl+D duplicate of the card names the button's copy open-copy (C2), not open-2 |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
@@ -905,6 +906,7 @@ Cmd/Ctrl+Z undoes the unwrap.
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.14.5 | 2026-11-28 | as built (#90): the notification kind section {section} (C4, C5), the current section of R-TOOL-014.C16 |
 | 0.14.4 | 2026-11-28 | as built (#88): TC-2's Cmd/Ctrl+D duplicate of the card names the button's copy open-copy (C2), not open-2 |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
 | 0.13.23 | 2026-11-28 | as built (#44): change notifications gain the kind sections, with an empty mockup and code (C5) |

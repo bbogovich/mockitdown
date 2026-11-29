@@ -1,8 +1,8 @@
 ---
 title: Packs
-impl_version: 0.3.87
+impl_version: 0.3.88
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: IMPL.PACKS
 ---
 
@@ -142,8 +142,23 @@ so the dark appearance keeps the CGA-style monochrome inversion by giving the ne
 
 Twenty of the pack's own elements declare a `sample` (R-PACK-013), so their Reference and gallery
 cards show a tiled window, a menu bar, an open menu, the desktop with its icon area, a card stack and
-the rest. The gallery example is `shared/patterns/win1-calendar-cardfile.mockitdown` (device
-`desktop`, chrome `none`); the same source is the conformance case `win1-screen`. Tests: IT-75.
+the rest. The gallery examples, in this order, all with `packs: ["win1"]`, device `desktop` and chrome
+`none`, are `shared/patterns/win1-calendar-cardfile.mockitdown` (also the conformance case
+`win1-screen`), `win1-desktop.mockitdown` (the MS-DOS Executive as Windows 1.0 starts: `DriveBar`,
+`PathLine`, a four-column `FileList`, an empty `IconArea`) and `win1-running.mockitdown` (Write and Paint
+tiled side by side, Paint in black, the two greys and white; the Executive iconised with the pack glyph
+`executive` and Notepad with `pencil`) (R-PACK-020.C11, R-PACK-008.C10). The example-site page
+`python/examples/site/docs/retro/win1.md` shows the two desktops first.
+
+The shared examples are shown in `win1` without variants or omissions (R-PACK-020.C12). Besides the
+period section below, the end of `pack.css` adds what the shared layouts need in the fixed-pitch font:
+`MenuBar` wraps (`flex-wrap: wrap; height: auto`), so a narrow window's titles take a second line;
+a selected `NavItem` row on `hilite-bg`/`hilite-fg` (the base rule uses `accent-soft` and `accent`, both
+black here); calendar events with `flex: none` children and 1 × 3 px padding, so the title is not
+squeezed under the time; `.mkd-chart__area` at opacity 1 (solid series colour, no tint); `Stat` with
+6 × 8 px padding and its figure at `fs-title2`. The base stylesheet sizes a Kanban card's meta icon to
+12 px only when it is not a text fallback (`:not(.mkd-icon--text)`), so the words of a text-fallback icon
+are never cut. Tests: IT-75.
 
 ## Period rules — `period` and `glyphs` in `pack.json` (R-PACK-031, ADR-25)
 
@@ -169,9 +184,9 @@ pack, shared patterns included:
 | `period.imagery` | `Renderer.picture`, the figure's filters, the `imagery` token | `dither-1bit`, `dither-palette`, `placeholder` or `photo` (C3, C10, C11) |
 
 `Pack.period` is the pack's own `period`, else its parent's. `win1` is the first pack with one: the
-sixteen EGA colours (dark uses four of them), eleven pixel glyphs (the message-box `hand`,
+sixteen EGA colours (dark uses four of them), twelve pixel glyphs (the message-box `hand`,
 `exclamation`, `question` and `asterisk`; `calendar`, `clock`, `calculator`, `paint`; Paint's `pencil`,
-`rectangle` and `oval`) that also replace its old `icons` aliases, the text fallback and a palette dither.
+`rectangle` and `oval`; the MS-DOS Executive's iconic window, `executive`, #109) that also replace its old `icons` aliases, the text fallback and a palette dither.
 
 The stylesheet does the rest (C4, C5). For `win1` the period section of `pack.css` gives avatars and
 Kanban tags a black-framed box with black initials instead of the base pastel hues; calendar events and
@@ -323,3 +338,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.84 | 2026-11-28 | Period rules: `glyphs` and `period` in `pack.json`, `win1` the first period pack in the EGA palette with its own icons and controls; win1 tokens at the standard EGA levels (R-PACK-031, R-PACK-020, #106) |
 | 0.3.85 | 2026-11-28 | Trademark notices: `trademarks` in `pack.json`, sixteen packs (R-PACK-008.C11, C13, #107) |
 | 0.3.87 | 2026-11-28 | The 1968 oN-Line System: `nls` period, levels of one colour, line-drawn core elements, its ten examples (R-PACK-032, #108) |
+| 0.3.88 | 2026-11-29 | Windows 1.0 system examples: `win1-desktop`, `win1-running`, the `executive` glyph; the shared examples in Windows 1.0 forms (R-PACK-020.C11, C12, #109) |

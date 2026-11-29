@@ -3,8 +3,8 @@ requirement: R-PACK-008
 title: Shipped packs
 status: implemented
 version: 0.17.3
-date: 2026-11-28
-issue: 108
+date: 2026-11-29
+issue: 109
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 108
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.17.3 | 2026-11-29 | implemented | #109 | C10 for win1: win1-desktop and win1-running beside win1-calendar-cardfile, both on the win1 example-site page; win1 in SystemExamplesTests | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.3 | 2026-11-28 | implemented | #108 | nls: nls-desktop and nls-running and the eight demonstration screens as its examples (C10); SystemExamplesTests covers nls | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.3 | 2026-11-28 | implemented | #107 | at the corrected version 0.17.3 (#107) | [Packs](../narrative/architecture/packs.md) |
 | 0.16.0 | 2026-11-28 | implemented | #107 | trademarks notice in pack.json for sixteen packs (C11, C13); Reference page ends with ## Trademarks; TrademarkTests (#107) | [Packs](../narrative/architecture/packs.md), [Pack authoring guide](../narrative/pack-authoring.md) |

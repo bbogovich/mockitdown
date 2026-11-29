@@ -12,6 +12,8 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.18.1 | 2026-11-29 | `PACK.5` | win1 system examples as built (#109): R-PACK-020 C11, C12 |
+| 0.18.0 | 2026-11-29 | `WEB.2`, `WEB.3`, `WEB.4` | #132: the designer's own commands menu (SRC-25) |
 | 0.17.5 | 2026-11-28 | `PACK.5` | R-PACK-032 corrected as built: C5 the two desktops, C6 the page holds C4's and C5's pattern text, C7 the colours and line-drawn forms of the core elements; TC-1 names its tests (#108) |
 | 0.17.4 | 2026-11-28 | `WEB.2` | R-WEB-008 corrected as built: C3 saves at once after Open and on pagehide; TC-1 names its tests (#129) |
 | 0.17.3 | 2026-11-28 | `PACK.1`, `REPO.1`, `WEB.2` | trademark notices for packs that draw real logos, as built (#107) |

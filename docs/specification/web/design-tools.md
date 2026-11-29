@@ -1,8 +1,8 @@
 ---
 title: "Design-tool components"
-spec_version: 0.17.0
+spec_version: 0.18.0
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: WEB.4
 ---
 
@@ -895,6 +895,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C18 the help-href attribute and the toolbar's Help link, TC-3 |
 | 0.13.20 | 2026-11-28 | as built (#41): Preview mode shows the mockups on the canvas and its list reveals each frame (C9) |
 | 0.13.19 | 2026-11-28 | as built (#40): entries in the session's order with their parts (C1); mockitdown-reveal for an entry with no node (C5); the designer reveals in the dock or Code mode (C6); imported-file and unlocated diagnostics lead nowhere (C7); the rules in mockitdown/design, columns in code points (C8); the count button, the problems part and diagnosticsOpen (C9); TC-1 names its tests (IT-68); as built (#40): the status bar's diagnostic count is a button opening the diagnostics list (C12) |
@@ -913,6 +914,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C18 the help-href attribute and the toolbar's Help link, TC-3 |
 | 0.13.20 | 2026-11-28 | as built (#41): Preview mode shows the mockups on the canvas and its list reveals each frame (C9) |
 | 0.13.19 | 2026-11-28 | as built (#40): entries in the session's order with their parts (C1); mockitdown-reveal for an entry with no node (C5); the designer reveals in the dock or Code mode (C6); imported-file and unlocated diagnostics lead nowhere (C7); the rules in mockitdown/design, columns in code points (C8); the count button, the problems part and diagnosticsOpen (C9); TC-1 names its tests (IT-68); as built (#40): the status bar's diagnostic count is a button opening the diagnostics list (C12) |
 | 0.13.18 | 2026-11-28 | as built (#39): Code mode's code view is editable, joined to the session by two-way editing (C15); TC-2: code.spec.mjs checks it is editable; as built (#39): typed text is applied 300 ms after the last keystroke or when the focus leaves, coalesced as code (C1); broken code: the status bar names the first error, outline and editor show the last valid code read-only, edits, commands and drops refused (C3); only the pointer and navigation keys select by the caret, nothing outside every node, typing never selects (C4); typed text waiting is kept past other edits (C5); CodeSync in mockitdown/design holds the rules (C9); session parses, validCode, nodeAt, selectionSpan (C10); the dock toggle, docked and codeView (C11); TC-1, TC-2 name their tests (IT-67); as built (#39): Edit in code for an if, a ForEach, a struct's call or a code-only value, part edit-in-code, dispatching mockitdown-edit-in-code on which the designer switches to Code mode and reveals the span; the model's editInCode (C11); TC-3 names its tests (IT-67); as built (#39): applyEdits keeps the caret, selection and lines in view and sends no input event (C14); mark(range) marks a span without the focus (C15); mockitdown-caret on pointer release and navigation keys (C16); TC-1: Code mode is editable |

@@ -1,8 +1,8 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.17.5
+spec_version: 0.18.1
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: PACK.5
 ---
 
@@ -118,6 +118,17 @@ partners, so the checkerboards and the dots vanish into the monochrome screen. T
 `win1-calendar-cardfile` is also the conformance case `win1-screen`; `gen_conformance.py` turns such a
 pattern into a `<pack>-screen` case through its `SCREEN_PATTERNS` table.
 
+**As built (#109).** The pack's own examples, in the gallery and on the example site, now include
+the system as a whole (R-PACK-008.C10, F-3.C16): `win1-desktop`, the MS-DOS Executive as Windows 1.0
+starts, and `win1-running`, Write and Paint sharing the screen with the Executive and Notepad iconised
+(the Executive's icon is the pack glyph `executive`, a small window). Paint is in black and white, as it
+was. The shared examples needed no variant and no omission (F-3.C17): the period rules of R-PACK-031
+already reduce them to the EGA colours and the system's controls, and the pack's stylesheet adds the
+forms of C12 where the shared layout broke in the fixed-pitch font (a black-on-black selected navigation
+item, squeezed calendar events, figures wider than their boxes) or showed a tint EGA could not. The fix
+for icons drawn as words in a Kanban card's footer is in the base stylesheet, so it holds for every pack
+whose icons fall back to text. Windows 1.0 drew no logo, so the pack has no trademark notice.
+
 **Verification.** TC-1 (automated, including the colours of C3 and C4 as computed styles), TC-M1
 (side by side with the screenshot).
 
@@ -145,11 +156,26 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["win1"]`
    and renders in the Examples tab without a diagnostic (C9).
+6. `python/tests/test_retro_packs.py` (`Win1PackTests`): the pack's own examples are, in index order,
+   `win1-calendar-cardfile`, `win1-desktop` and `win1-running`, the two new ones with `packs: ["win1"]`,
+   device `desktop`, chrome `none` and a title starting "Windows 1.0: ", holding the parts C11 names and
+   rendering light and dark without a diagnostic; the running example names no colour but black, white
+   and the two greys; no shared pattern omits `win1` or gives it a variant; the stylesheet holds the
+   rules of C12; the example-site page holds both examples' bodies. `SystemExamplesTests` lists `win1`
+   in its built and running packs (R-PACK-008.TC-2) (C11, C12).
+7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: win1 shows the MS-DOS Executive desktop
+   …"): in the gallery, the desktop has the one active MS-DOS Executive window across the screen, the
+   selected drive black, at least 12 file names and no icon in the icon area below it; the running
+   example has Write (active) and Paint (inactive) side by side without overlap, tops level, the icons
+   "MS-DOS" and "Notepad" below them, a white canvas and swatches of black, white and the two greys;
+   in the shared examples a selected navigation item is white on black, each icon drawn as words is at
+   least as wide as its text, each calendar event's time is below its title, each chart area has
+   opacity 1 and each of the four statistics' figures fits its box (C11, C12).
 
 **R-PACK-020.TC-M1 — The win1 pack looks like the real system**
 
 Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and
-Examples, light and dark) beside SRC-18#image1 (`definition/sources/assets/SRC-18-win1.png`); a conformance case and the gallery example reproduce its Calendar and Cardfile layout, and confirm each part C4, C5, C6, C7 describes is recognisable;
+Examples, light and dark) beside SRC-18#image1 (`definition/sources/assets/SRC-18-win1.png`); a conformance case and the gallery example reproduce its Calendar and Cardfile layout, and confirm each part C4, C5, C6, C7 describes is recognisable; compare `win1-desktop` and `win1-running` and the shared calendar, chat and dashboard (R-PACK-031.TC-M1) with the same screenshot and with the system as C11 describes it, and confirm nothing appears that Windows 1.0 could not show (C11, C12);
 record any difference in the issue as a finding (fixed in the same issue, or a follow-up bug citing the
 clause).
 
@@ -167,7 +193,9 @@ clause).
 | C8 | The pack's own elements MUST stay those it defines at 0.10.8; `MonthView`, `CardStack`, `IndexCard`, `MenuBar`, `VScrollBar`, `IconArea` and `Desktop` MUST take the colours above. |
 | C9 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system: the pattern `win1-calendar-cardfile` of `shared/patterns/` with `"packs": ["win1"]`, device `desktop` and chrome `none` (R-WEB-004.C14), Calendar active above an inactive Cardfile with the icon area along the bottom, as in SRC-18#image1. |
 | C10 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `win1-screen` rendering the example of the previous clause with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file. |
-| V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, and its key colours and parts are present. |
+| C11 | The gallery MUST show, after `win1-calendar-cardfile`, the pack's full desktop and its desktop with running applications (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["win1"]`, device `desktop` and chrome `none`: `win1-desktop`, the MS-DOS Executive (menus File, View and Special, the drive icons A, B and C with C selected, the path `C:\WINDOWS` and its files in four columns) alone in the tiled area above an empty icon area, and `win1-running`, Write (active, a letter) and Paint (inactive, drawing in black and white only, with its tool palette and a pattern row of black, the two greys and white) tiled side by side, the MS-DOS Executive and Notepad iconised in the icon area; the pack's example-site page MUST show both, and no logo is drawn, since Windows 1.0 showed none on its screen. |
+| C12 | The pack MUST show every shared example of `shared/patterns/` in Windows 1.0's own forms, with no variant or omission (R-PACK-031.C6): a menu bar too narrow for its titles wraps them onto a second line; a selected navigation item is inverted like a selected list item; a calendar event keeps its title whole above its time; a chart's area is filled solid in its series colour, without a tint; a statistic's figure is one bold step above the system font and stays inside its box; an icon drawn as its words (R-PACK-031.C9) is never cut to an icon's width. |
+| V1 | The pack's elements all render without a diagnostic, its reference page and gallery entries are generated, and its key colours and parts are present. |
 
 ---
 
@@ -905,6 +933,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.18.1 | 2026-11-29 | as built (#109): C11 the win1-desktop and win1-running examples, C12 the shared examples in Windows 1.0 forms; TC-1 steps 6 and 7, TC-M1 |
 | 0.17.5 | 2026-11-28 | as built (#108): C5 the two desktops' contents and order, C6 also C5's examples with the pattern text, C7 the colours and the forms of core elements, TC-1 the tests |
 | 0.17.2 | 2026-11-28 | as built (#106): the pack's own icons (glyphs, C8), the text fallback (C9), the figure's picture filters and the imagery token (C10), placeholders and avatar initials (C11); C1 icons keys, C4 the colours checked and dithered elements, C5 the nearest controls measured; TC-1 and TC-2 name the tests; as built (#106): C3 and C4 give SRC-18's colours at the standard EGA levels (#FFFF55, #5555FF, #FFFFFF, #FF5555, #55FFFF, #55FF55), the period palette of R-PACK-031; TC-1 step 3 the same values |
 | 0.15.3 | 2026-11-28 | as built (#103): C13 the mimic parts Ruler, TabStop, Palette and ToolButton; C14 the screen bezel drawn outside the 640 x 400 screen; TC-1 steps 6 and 7 name the tests |
@@ -918,6 +947,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.17.5 | 2026-11-28 | as built (#108): C5 the two desktops' contents and order, C6 also C5's examples with the pattern text, C7 the colours and the forms of core elements, TC-1 the tests |
 | 0.17.2 | 2026-11-28 | as built (#106): the pack's own icons (glyphs, C8), the text fallback (C9), the figure's picture filters and the imagery token (C10), placeholders and avatar initials (C11); C1 icons keys, C4 the colours checked and dithered elements, C5 the nearest controls measured; TC-1 and TC-2 name the tests; as built (#106): C3 and C4 give SRC-18's colours at the standard EGA levels (#FFFF55, #5555FF, #FFFFFF, #FF5555, #55FFFF, #55FF55), the period palette of R-PACK-031; TC-1 step 3 the same values |
 | 0.15.3 | 2026-11-28 | as built (#103): C13 the mimic parts Ruler, TabStop, Palette and ToolButton; C14 the screen bezel drawn outside the 640 x 400 screen; TC-1 steps 6 and 7 name the tests |
 | 0.15.1 | 2026-11-28 | as built (#66): C2 the other devices and the window device; C3 names the palette and window-part tokens, Topaz and its aliases, the dark tokens repeat the palette; C4 ScreenTitleBar with the memory as a Text child, unpositioned disks down the right edge; C5 inactive title bars blue, scroll gadgets on workbench and drawer windows only, Shell and Clock variants; C6 MenuStrip and Menu, ghosted and check-mark items, the neutral Amiga-key glyph (ADR-16.D1); C7 the requester window and the Guru defaults; C8 adds Menu and the modifiers; C9 names the example amiga-workbench-screen; C10 says how amiga-screen is generated; TC-1 names AmigaPackTests and the browser test |
