@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.97
+impl_version: 0.3.98
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -244,9 +244,9 @@ A pack that draws a real product's logo or icon declares one sentence naming eac
 `Pack.trademarks` (Python and TypeScript registries) is the pack's own string, else its parent's, else
 `""` (R-PACK-002.C11). `python/tools/gen_reference.py` writes it to `shared/reference/<pack>.json`
 (`trademarks`, `null` without one, R-REPO-003.C6) and ends the pack's Reference page with
-`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty-one packs
+`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty-two packs
 carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
-and `swiftui`, and `newton` (#71); the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `gem` (Atari
+and `swiftui`, and `newton` (#71); `palm` (ACCESS and TCL, #72); the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `gem` (Atari
 and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
 Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128). Tests: IT-78.
@@ -480,6 +480,44 @@ slip); the example-site page `python/examples/site/docs/packs/newton.md` shows a
 `NewtonInfo` draws the Newton logo, so the pack declares its trademark notice. A dialog's message is one line:
 a line break would emit a `<br>`, which the frame does not reset. Tests: IT-75, IT-77, IT-78.
 
+## Palm OS — `shared/packs/palm/` (R-PACK-027)
+
+The second handheld pack, over existing roles with no renderer change and no stylesheet partial, in the Mobile
+group after `newton` (`KITS` in `gen_reference.py`). Every device form is the Palm V's face, 320 × 440 points:
+the 160 × 160 screen at two points a pixel (320 × 320) above the 120-point silkscreen, chrome `none` and the
+aluminium case a 12px `outline` (`case`) outside the face. Every one-pixel rule is 2px. The tokens are the LCD's
+four greys (`paper`, `lcd-1`, `lcd-2`, `ink`; every colour token of `base` set to one of them), swapped in dark
+for the backlight's inverted screen, `case`, and `silk` and `silk-ink`, which stay the same in dark: the
+backlight lights only the screen. Custom properties on `.mkd-pack-palm .mkd-frame` hold the small drawings as SVG
+masks (`--pm-down`, `--pm-up`, `--pm-left`, `--pm-right`, `--pm-check`, `--pm-stroke`) and the whole silkscreen
+print (`--pm-silk`, a 160 × 60 drawing stretched over the area).
+
+| Part | Elements (role) | Rule |
+|---|---|---|
+| Face | `PalmScreen` (canvas) | a column flex box: an unpositioned form or launcher fills the 320 points above the `SilkscreenArea`; an unpositioned `MenuBar` is absolute at the top left; the frame's `.mkd-layer` stops 120 points above the bottom, so an `Alert` sits at the bottom of the screen |
+| Silkscreen | `SilkscreenArea` (hstack) | 120 points of `silk` under a 2-point rule, its `::before` the `--pm-silk` mask in `silk-ink`: the house and menu icons at the left, the Graffiti area split into letters and numbers with the divider's triangles, the calculator and magnifier at the right |
+| Forms | `Form`, `Launcher` (vstack), `FormTitle` (toolbar), `BatteryGauge` (progress) | the title's rule a 4-point gradient along the bottom of its 26 points; the title a black tab with rounded top corners reaching the rule; children at the right; the battery a framed 26 × 12 bar with a nub (`::after`) |
+| Launcher | `Launcher`, `AppIcon` (label) | a grid of four columns, the title across it; icons 44 points above 14-point names |
+| Buttons | `Button`, `PushButton` (`variant: push`), `CategoryTrigger` and `PopupTrigger` (`variant: popup`), `SelectorTrigger` (`variant: selector`), `PushButtonGroup` (hstack) | rounded 8px with a 2-point frame; push buttons square, overlapping by their frame in a group, the selected one inverted, icon-only ones narrow; pop-up triggers unframed after the `--pm-down` triangle (`::before`); selector triggers a dotted grey frame |
+| Fields, lists, tables | `Field` (textfield), `CheckBox` (checkbox), `List` (list), `Table` (table) | a field's control over a dotted grey bottom border; `kind: "multiline"` lines every 22-point row with two gradients (the paper's half-stripes over grey rules) and is `--mkd-rows` rows tall; a popup list framed; table cells on dotted grey lines, the first column bold and right-aligned |
+| Scroll bars | `ScrollBar` (slider, `variant: scrollbar`, `orientation: vertical`) | the slider 14 points wide is a size container; its control is the slider's height long (`100cqh`), rotated upright, the arrows its `::before` and `::after`, the car the thumb placed by its inline `left`; the control restores the frame unit from the slider's width (`--u: calc(100cqw / 14)`), as the container would otherwise shrink every length inside it |
+| Menus | `MenuBar` (toolbar), `MenuTitle` (menu), `MenuItem` (menuitem) | a framed bar as wide as its bold titles, the open title inverted, the popup framed with a 2-point shadow; a shortcut's stroke the `--pm-stroke` mask before its letter at the right |
+| Alerts | `Alert`, `PalmInfo` (dialog, `variant: alert` and `about`) | a grid: the title bar across the top, the 32-point icon at the left of the message, the buttons along the bottom; the splash centred with the 96-point logo |
+| Keyboard | `Keyboard` (kbd) | the default `keys` (40) on a 24-column grid of 11-point columns, wide keys spanning more, `abc` inverted |
+
+The period (R-PACK-031): one palette for both appearances (the four greys and the case), 28 glyphs drawn in
+`currentColor` with paper parts (`.pm-p`), the core icons mapped to them, no magnifier, `text` for the rest and
+`dither-1bit` pictures; the end of `pack.css` draws charts, maps, pointers, players and the terminal in ink and
+paper, a segmented picker as square check marks, a switch as a check box, a stepper as two framed buttons and a
+toast as a centred frame. The shared `admin-console`, `kanban-board`, `product-page`, `dashboard`, `data-table`,
+`chat`, `mail-client`, `calendar` and `list-detail` omit `palm` in `shared/patterns/index.json`: on a 320-point
+face their desktop layouts have no faithful form. The gallery examples, all with `packs: ["palm"]`, device `phone`
+and chrome `none`, are `shared/patterns/palm-desktop.mockitdown` (the Launcher, also the conformance case
+`palm-screen`), `palm-running.mockitdown` (Memo Pad with the Record menu) and `palm-datebook.mockitdown` (Date
+Book's day); the example-site page `python/examples/site/docs/packs/palm.md` shows all three and the controls.
+`PalmInfo` draws the Palm logo and `hotsync` the HotSync logo, so the pack declares its trademark notice. Tests:
+IT-75, IT-77, IT-78.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -520,3 +558,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.95 | 2026-11-29 | RISC OS 3: the `riscos` pack, its glyphs, period, examples and trademark notice (R-PACK-024, R-PACK-008.C13, #69) |
 | 0.3.96 | 2026-11-29 | BeOS R5 section: devices, tokens, the Deskbar and the BeOS logo, the tab, Tracker views, controls, alerts, period and examples; twenty packs with a notice (#70) |
 | 0.3.97 | 2026-11-29 | Apple Newton section: devices, the case, tokens, the button bar, Notepad, status bars, Extras drawer, Dates, slips, controls and keyboard, period with six omitted shared examples, examples and the Newton logo; twenty-one packs with a notice (#71) |
+| 0.3.98 | 2026-11-29 | Palm OS section: the face and case, tokens with the silkscreen kept in dark, form title tabs, the Launcher, buttons and triggers, fields, tables, the upright scroll bar and its frame unit, menus, alerts and keyboard, period with nine omitted shared examples, examples and the Palm and HotSync logos; twenty-two packs with a notice (#72) |

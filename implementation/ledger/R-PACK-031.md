@@ -4,7 +4,7 @@ title: Period-faithful examples in system packs
 status: implemented
 version: 0.17.2
 date: 2026-11-29
-issue: 71
+issue: 72
 ---
 
 # R-PACK-031 — Period-faithful examples in system packs
@@ -13,6 +13,7 @@ issue: 71
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.17.2 | 2026-11-29 | implemented | #72 | palm declares its period: the four greys and the case in both appearances, the core icons mapped to its glyphs, no magnifier, text fallback, dither-1bit; admin-console, kanban-board, product-page, dashboard, data-table, chat, mail-client, calendar and list-detail omit palm | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #71 | newton declares its period: the LCD's six tones light, the backlit tones and the case dark, the core icons mapped to its glyphs, no magnifier, text fallback, dither-1bit; admin-console, kanban-board, product-page, dashboard, data-table and chat omit newton | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #70 | beos declares its period: truecolor, the core icons mapped to its glyphs, no magnifier, text fallback, photo; every shared example shown in beos without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #69 | riscos declares its period: the sixteen Wimp colours, the core icons, chevrons, arrows, minus and plus mapped to its glyphs, text fallback, dither-palette; every shared example shown in riscos without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

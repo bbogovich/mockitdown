@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.9 | 2026-11-29 | `PACK.1`, `PACK.5` | palm pack (Palm OS 3.5) as built (#72): R-PACK-027 face, case, LCD and inverted backlit tokens, silkscreen, form title tabs, Launcher, buttons, push buttons, triggers, fields, menus, scroll bars, alerts, elements, examples, period with nine shared examples omitted, logos and notice; R-PACK-008.C13 palm |
 | 0.19.8 | 2026-11-29 | `PACK.1`, `PACK.5` | newton pack (Newton OS 2.1) as built (#71): R-PACK-026 devices, case, LCD and backlit tokens, button bar, Notepad, status bars, slips, pickers, Extras drawer, Dates, keyboard, elements, examples, period with six shared examples omitted, logo and notice; R-PACK-008.C13 newton |
 | 0.19.7 | 2026-11-29 | `PACK.1`, `PACK.5` | beos pack (BeOS R5) as built (#70): R-PACK-025 devices, bezel, colour tokens, tab, Deskbar with the BeOS logo, controls, Tracker views and alerts, elements, examples, period, logo and notice; R-PACK-008.C13 beos |
 | 0.19.6 | 2026-11-29 | `PACK.1`, `PACK.5` | riscos pack (RISC OS 3.11, Acorn) as built (#69): R-PACK-024 devices, bezel, Wimp colour tokens, icon bar places, window furniture and focus, menus, save box and controls, elements, examples, period, Acorn logo and notice; R-PACK-008.C13 riscos |
