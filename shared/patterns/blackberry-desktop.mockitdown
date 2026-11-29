@@ -1,0 +1,40 @@
+// BlackBerry OS 5.0 on the BlackBerry Bold 9700's 480 x 360 screen, in the Precision theme: the Home screen
+// with the status banner across the top (the time in large type, the date and the carrier at the left, the new
+// messages, the 3G signal and the battery at the right) and the full grid of the applications opened over the
+// dark wallpaper with the menu key, BlackBerry Messenger focused in the blue highlight with its name above.
+import BlackBerry
+
+HomeScreen {
+  Banner(kind: "home") {
+    Text("10:42")
+    VStack(alignment: .leading, spacing: 0) {
+      Text("Tue, Nov 24")
+      Text("Contoso")
+    }
+    Spacer()
+    Indicator("2", icon: "msg-unread")
+    Indicator("1", icon: "bbm")
+    Indicator("3G", icon: "signal", kind: "signal")
+    Indicator(icon: "battery")
+  }
+  IconGrid {
+    AppIcon("Messages", icon: "messages")
+    AppIcon("Text Messages", icon: "text-messages")
+    AppIcon("BlackBerry Messenger", icon: "bbm").selected()
+    AppIcon("Browser", icon: "browser")
+    AppIcon("Contacts", icon: "contacts")
+    AppIcon("Calendar", icon: "calendar")
+    AppIcon("Call Log", icon: "phone")
+    AppIcon("Media", icon: "media")
+    AppIcon("Camera", icon: "camera")
+    AppIcon("Pictures", icon: "pictures")
+    AppIcon("Maps", icon: "maps")
+    AppIcon("App World", icon: "app-world")
+    AppIcon("Tasks", icon: "tasks")
+    AppIcon("MemoPad", icon: "memopad")
+    AppIcon("Calculator", icon: "calculator")
+    AppIcon("Clock", icon: "clock")
+    AppIcon("BrickBreaker", icon: "brickbreaker")
+    AppIcon("Options", icon: "options")
+  }
+}

@@ -569,6 +569,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-blackberry",
+      "area": "pack"
+    },
+    {
       "name": "pack-bootstrap",
       "area": "pack"
     },
@@ -922,6 +926,14 @@
     },
     {
       "name": "pack-beos-own-3",
+      "area": "pack"
+    },
+    {
+      "name": "pack-blackberry-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-blackberry-own-2",
       "area": "pack"
     },
     {
@@ -1891,6 +1903,10 @@
     {
       "name": "wince-screen",
       "area": "wince"
+    },
+    {
+      "name": "blackberry-screen",
+      "area": "blackberry"
     },
     {
       "name": "beos-screen",

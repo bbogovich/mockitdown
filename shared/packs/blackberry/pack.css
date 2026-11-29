@@ -1,0 +1,256 @@
+/* mockitdown pack: blackberry — BlackBerry OS 5.0 on the BlackBerry Bold 9700 (Research In Motion, 2009).
+ *
+ * The Bold's 480 × 360 landscape screen, one point a pixel, in the default Precision theme: the status banner
+ * across the top on a dark gradient (#1B1B1B to #3A3A3A) with the time, the date and the carrier at its left and
+ * the new-message, signal and battery indicators at its right; the Home screen's dark wallpaper with the dock row
+ * of icons along the bottom, or the full grid of the applications, the focused icon framed by the blue highlight
+ * (#2F7BC9 to #1A4F8B) and its name shown above. Applications have a light grey title bar under the banner and
+ * white lists with thin rules, the focused row in the blue highlight with white text: there is no touch, focus is
+ * shown by the highlight alone. The BlackBerry key's menu opens as a white list at the right of the screen, the
+ * full height of it; dialogs are rounded grey boxes in the middle with their icon, the message and a stack of
+ * buttons. Text is set in BBAlpha Sans. The Precision theme had no dark variant: the dark appearance repeats the
+ * light one. The device's case is drawn as an outline outside the screen.
+ */
+
+/* ---------- frame, type and the small drawings ---------- */
+.mkd-pack-blackberry .mkd-frame {
+  border-radius: 0;
+  font-size: 20px;
+  line-height: 24px;
+  --bb-hl: linear-gradient(to bottom, var(--mkd-hl-1), var(--mkd-hl-2));
+  --bb-dark: linear-gradient(to bottom, var(--mkd-dark-2), var(--mkd-dark-1));
+  --bb-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z'/%3E%3C/svg%3E");
+  --bb-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.8 8.4l1.6-1.6 3 3 6.2-6.2 1.6 1.6-7.8 7.8z'/%3E%3C/svg%3E");
+}
+/* the whole 480 x 360 screen: the Bold's case is drawn outside it (R-DEV-001.C4) */
+.mkd-pack-blackberry .mkd-frame[data-chrome="none"] { border: 0; outline: 12px solid var(--mkd-case); }
+.mkd-pack-blackberry .mkd-frame .mkd-screen { background: var(--mkd-bg); color: var(--mkd-fg); }
+.mkd-pack-blackberry .mkd-text { color: inherit; }
+
+/* ---------- the screens: the Home screen over its wallpaper, an application's screen on white ---------- */
+.mkd-pack-blackberry .mkd-canvas:is([data-el="HomeScreen"], [data-el="MainScreen"]) { display: flex; flex-direction: column; min-height: 0; border: 0; overflow: hidden; }
+.mkd-pack-blackberry .mkd-canvas[data-el="HomeScreen"] { background: radial-gradient(ellipse 70% 60% at 30% 70%, #24456e, transparent 70%), var(--bb-dark); color: var(--mkd-on-dark); }
+.mkd-pack-blackberry .mkd-canvas[data-el="MainScreen"] { background: var(--mkd-bg); color: var(--mkd-fg); }
+.mkd-pack-blackberry .mkd-canvas[data-el="MainScreen"] > :not([data-positioned]):not([data-el="Banner"]):not([data-el="TitleBar"]):not([data-el="MenuPopup"]):not([data-el="SeparatorField"]):not([data-el="EditField"]) { flex: 1 1 auto; min-height: 0; }
+.mkd-pack-blackberry .mkd-canvas[data-el="HomeScreen"] > [data-el="IconGrid"] { flex: 1 1 auto; min-height: 0; }
+.mkd-pack-blackberry .mkd-canvas[data-el="HomeScreen"] > [data-el="Dock"] { margin-top: auto; }
+/* the BlackBerry key's menu: at the right of the screen, its full height */
+.mkd-pack-blackberry .mkd-canvas[data-el="MainScreen"] > [data-el="MenuPopup"]:not([data-positioned]) { position: absolute; top: 0; right: 0; bottom: 0; z-index: 6; }
+/* dialogs in the middle of the screen */
+.mkd-pack-blackberry .mkd-layer { padding: 8px; }
+
+/* ---------- the banner: the time, the date and the carrier, then the indicators ---------- */
+.mkd-pack-blackberry .mkd-hstack[data-el="Banner"] { flex: none; flex-wrap: nowrap; align-self: stretch; align-items: center; gap: 8px; height: 28px; padding: 0 8px; box-sizing: border-box; background: var(--bb-dark); color: var(--mkd-on-dark); font: 700 16px/20px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-blackberry .mkd-hstack[data-el="Banner"] .mkd-text { color: inherit; }
+.mkd-pack-blackberry .mkd-hstack[data-el="Banner"] > :not(.mkd-spacer) { flex: none; min-width: auto; max-width: none; }
+.mkd-pack-blackberry .mkd-hstack[data-el="Banner"] .mkd-vstack { gap: 0; }
+.mkd-pack-blackberry .mkd-hstack[data-el="Banner"] .mkd-vstack .mkd-text { color: var(--mkd-on-dark-2); font: 400 15px/18px var(--mkd-font); }
+/* the Home screen's banner: the time in large type beside the date and the carrier */
+.mkd-pack-blackberry .mkd-hstack[data-el="Banner"][data-kind="home"] { height: 60px; padding: 0 10px; gap: 10px; background: linear-gradient(to bottom, var(--mkd-dark-2), rgba(27, 27, 27, 0.4)); }
+.mkd-pack-blackberry .mkd-hstack[data-el="Banner"][data-kind="home"] > .mkd-text:first-child { font: 400 40px/44px var(--mkd-font); letter-spacing: -1px; }
+.mkd-pack-blackberry .mkd-hstack[data-el="Banner"][data-kind="home"] > .mkd-text:not(:first-child) { color: var(--mkd-on-dark-2); font: 400 16px/20px var(--mkd-font); }
+/* an indicator: its glyph and its count; the signal's network type before its bars */
+.mkd-pack-blackberry .mkd-label[data-el="Indicator"] { display: inline-flex; flex: none; align-items: center; gap: 2px; color: var(--mkd-on-dark); font: 700 14px/16px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-label[data-el="Indicator"][data-kind="signal"] { flex-direction: row-reverse; }
+.mkd-pack-blackberry .mkd-label[data-el="Indicator"] > .mkd-label__icon,
+.mkd-pack-blackberry .mkd-label[data-el="Indicator"] .mkd-icon { width: 20px; height: 20px; }
+.mkd-pack-blackberry .mkd-label[data-el="Indicator"] > .mkd-label__title:empty { display: none; }
+.mkd-pack-blackberry .mkd-hstack[data-el="Banner"][data-kind="home"] .mkd-label[data-el="Indicator"] .mkd-icon { width: 24px; height: 24px; }
+
+/* ---------- the dock and the grid: the icons, the focused one framed by the highlight, its name above ---------- */
+.mkd-pack-blackberry .mkd-hstack[data-el="Dock"] { position: relative; flex: none; flex-wrap: nowrap; align-self: stretch; justify-content: space-around; align-items: center; gap: 0; height: 68px; padding: 0 6px; box-sizing: border-box; background: var(--mkd-dock-bg); border-top: 1px solid var(--mkd-dark-2); }
+.mkd-pack-blackberry .mkd-vstack[data-el="IconGrid"] { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 88px; align-content: start; justify-items: stretch; gap: 0; padding: 28px 6px 2px; box-sizing: border-box; background: var(--mkd-dock-bg); color: var(--mkd-on-dark); overflow: hidden; }
+.mkd-pack-blackberry .mkd-label[data-el="AppIcon"] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; color: var(--mkd-fg); font: 400 15px/18px var(--mkd-font); text-align: center; }
+.mkd-pack-blackberry .mkd-label[data-el="AppIcon"] > .mkd-label__icon { display: flex; align-items: center; justify-content: center; width: 64px; max-width: 100%; height: auto; aspect-ratio: 1; box-sizing: border-box; border-radius: 8px; }
+.mkd-pack-blackberry .mkd-label[data-el="AppIcon"] > .mkd-label__icon .mkd-icon { width: 75%; height: 75%; }
+.mkd-pack-blackberry .mkd-label[data-el="AppIcon"][data-selected="true"] > .mkd-label__icon { border: 1px solid #8cc4f0; background: var(--bb-hl); }
+.mkd-pack-blackberry .mkd-hstack[data-el="Dock"] > .mkd-label[data-el="AppIcon"] { flex: 0 1 64px; }
+.mkd-pack-blackberry .mkd-hstack[data-el="Dock"] .mkd-label[data-el="AppIcon"] > .mkd-label__icon { width: 58px; }
+/* only the focused icon's name, above the dock or the grid, in white */
+.mkd-pack-blackberry :is(.mkd-hstack[data-el="Dock"], .mkd-vstack[data-el="IconGrid"]) .mkd-label[data-el="AppIcon"] > .mkd-label__title { display: none; }
+.mkd-pack-blackberry :is(.mkd-hstack[data-el="Dock"], .mkd-vstack[data-el="IconGrid"]) .mkd-label[data-el="AppIcon"][data-selected="true"] > .mkd-label__title { position: absolute; left: 0; right: 0; display: block; color: var(--mkd-on-dark); font: 700 18px/26px var(--mkd-font); text-align: center; text-shadow: 0 1px 2px #000000; }
+.mkd-pack-blackberry .mkd-hstack[data-el="Dock"] .mkd-label[data-el="AppIcon"][data-selected="true"] > .mkd-label__title { bottom: 100%; }
+.mkd-pack-blackberry .mkd-vstack[data-el="IconGrid"] .mkd-label[data-el="AppIcon"][data-selected="true"] > .mkd-label__title { top: 1px; }
+
+/* ---------- an application's title bar: its glyph and title, its children at the right ---------- */
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"] { flex: none; align-self: stretch; gap: 6px; height: 34px; min-height: 0; padding: 0 8px 0 6px; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--mkd-title-border); background: linear-gradient(to bottom, var(--mkd-title-1), var(--mkd-title-2)); color: var(--mkd-title-fg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"] .mkd-appbar__leading { gap: 0; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"] .mkd-appbar__logo--icon { display: inline-flex; height: auto; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"] .mkd-appbar__logo--icon .mkd-icon { width: 26px; height: 26px; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"] .mkd-appbar__titles { flex: 1 1 auto; min-width: 0; gap: 0; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"] .mkd-appbar__title { overflow: hidden; color: var(--mkd-title-fg); font: 700 19px/22px var(--mkd-font); text-overflow: ellipsis; white-space: nowrap; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"] .mkd-appbar__subtitle { overflow: hidden; color: var(--mkd-fg-2); font: 400 14px/16px var(--mkd-font); text-overflow: ellipsis; white-space: nowrap; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"]:has(.mkd-appbar__subtitle) { height: 44px; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"]:has(.mkd-appbar__subtitle) .mkd-appbar__logo--icon .mkd-icon { width: 34px; height: 34px; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"] .mkd-appbar__center { display: none; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"] .mkd-appbar__actions { gap: 8px; color: var(--mkd-fg-2); font: 400 16px/20px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-blackberry .mkd-appbar[data-el="TitleBar"] .mkd-appbar__actions .mkd-icon { width: 20px; height: 20px; }
+
+/* ---------- lists: one row per item, thin rules, the focused row in the highlight ---------- */
+.mkd-pack-blackberry :is(.mkd-list, .mkd-tree) { gap: 0; border: 0; border-radius: 0; background: var(--mkd-bg); box-shadow: none; overflow: hidden; }
+.mkd-pack-blackberry .mkd-listitem { min-height: 30px; padding: 2px 6px; gap: 6px; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--mkd-divider); border-radius: 0; background: transparent; color: var(--mkd-fg); font: 400 18px/22px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-listitem:where([data-selected="true"]) { background: var(--bb-hl); color: var(--mkd-on-hl); }
+.mkd-pack-blackberry .mkd-listitem .mkd-icon { width: 22px; height: 22px; }
+.mkd-pack-blackberry :is(.mkd-listitem__subtitle, .mkd-listitem__trailing, .mkd-leading-icon, .mkd-listitem__detail) { color: inherit; }
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"] { align-items: center; min-height: 46px; padding: 2px 8px 2px 6px; }
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"] .mkd-listitem__leading { flex: none; align-self: flex-start; margin-top: 2px; }
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"] .mkd-listitem__text { min-width: 0; }
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"] :is(.mkd-listitem__title, .mkd-listitem__subtitle) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"] .mkd-listitem__title { font: 700 18px/21px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"] .mkd-listitem__subtitle { color: var(--mkd-fg-2); font: 400 16px/19px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"] .mkd-listitem__detail { align-self: flex-start; font: 400 15px/21px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"][data-selected="true"] :is(.mkd-listitem__subtitle, .mkd-listitem__detail) { color: var(--mkd-on-hl); }
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"]:not([data-lines]) { min-height: 32px; }
+/* a date separator: a grey band with the day in bold */
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"][data-kind="date"] { min-height: 24px; padding: 0 8px; background: var(--mkd-date-bg); color: var(--mkd-date-fg); }
+.mkd-pack-blackberry .mkd-listitem[data-el="ListRow"][data-kind="date"] .mkd-listitem__title { font: 700 15px/22px var(--mkd-font); }
+.mkd-pack-blackberry :is(.mkd-list__header, .mkd-section__header) { padding: 0 8px; background: var(--mkd-date-bg); color: var(--mkd-date-fg); font: 700 15px/22px var(--mkd-font); text-transform: none; }
+.mkd-pack-blackberry .mkd-treeitem__row { min-height: 28px; gap: 6px; color: var(--mkd-fg); }
+.mkd-pack-blackberry .mkd-treeitem__row:where([data-selected="true"]) { background: var(--bb-hl); color: var(--mkd-on-hl); }
+
+/* ---------- the BlackBerry menu: a white list, the focused item in the highlight ---------- */
+.mkd-pack-blackberry .mkd-menu .mkd-button__caret { display: none; }
+.mkd-pack-blackberry .mkd-menu[data-el="MenuPopup"] { display: flex; flex-direction: column; }
+.mkd-pack-blackberry .mkd-menu[data-el="MenuPopup"] > .mkd-menu__trigger { display: none; }
+.mkd-pack-blackberry .mkd-menu[data-el="MenuPopup"] > .mkd-menu__popup { position: static; flex: 1 1 auto; width: 230px; min-width: 0; box-sizing: border-box; margin: 0; padding: 3px 0; border: 1px solid var(--mkd-menu-border); border-radius: 6px; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: -2px 0 6px rgba(0, 0, 0, 0.35); overflow: hidden; }
+.mkd-pack-blackberry .mkd-canvas[data-el="MainScreen"] > .mkd-menu[data-el="MenuPopup"] > .mkd-menu__popup { border-right: 0; border-radius: 6px 0 0 6px; }
+.mkd-pack-blackberry .mkd-menu__popup { min-width: 180px; margin: 0; padding: 3px 0; border: 1px solid var(--mkd-menu-border); border-radius: 6px; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-menuitem { display: flex; align-items: center; min-height: 27px; padding: 0 8px; gap: 8px; border-radius: 0; background: transparent; color: var(--mkd-menu-fg); font: 400 17px/21px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-blackberry .mkd-menuitem:where([data-selected="true"], [data-state="hover"]) { background: var(--bb-hl); color: var(--mkd-on-menu-sel); }
+.mkd-pack-blackberry .mkd-menuitem__icon { display: inline-flex; width: 18px; }
+.mkd-pack-blackberry .mkd-menuitem__icon .mkd-icon { width: 18px; height: 18px; }
+.mkd-pack-blackberry .mkd-menuitem__shortcut { margin-left: auto; color: inherit; opacity: 1; }
+.mkd-pack-blackberry .mkd-menu__popup > .mkd-divider { height: 0; margin: 2px 0; border: 0; border-top: 1px solid var(--mkd-menu-sep); background: none; }
+.mkd-pack-blackberry .mkd-menu > .mkd-menu__trigger { height: 32px; padding: 0 8px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; font: 400 18px/22px var(--mkd-font); }
+
+/* ---------- buttons: a word on a light grey gradient in a thin rounded frame ---------- */
+.mkd-pack-blackberry .mkd-button { height: 34px; min-width: 0; padding: 0 16px; gap: 6px; box-sizing: border-box; border: 1px solid var(--mkd-btn-border); border-radius: 6px; background: linear-gradient(to bottom, var(--mkd-btn-1), var(--mkd-btn-2)); color: var(--mkd-fg); box-shadow: none; font: 400 18px/1 var(--mkd-font); }
+.mkd-pack-blackberry .mkd-button:where([data-variant]) { background: linear-gradient(to bottom, var(--mkd-btn-1), var(--mkd-btn-2)); color: var(--mkd-fg); border-color: var(--mkd-btn-border); font-weight: 400; }
+.mkd-pack-blackberry .mkd-button:where([data-selected="true"], [data-pressed="true"], [data-state="pressed"], [data-state="hover"], [data-state="focused"]) { border-color: var(--mkd-hl-2); background: var(--bb-hl); color: var(--mkd-on-hl); }
+.mkd-pack-blackberry .mkd-button:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); border-color: var(--mkd-fg-3); }
+.mkd-pack-blackberry .mkd-button .mkd-icon { width: 22px; height: 22px; }
+.mkd-pack-blackberry .mkd-button .mkd-icon--text { width: auto; height: auto; font: 400 16px/1 var(--mkd-font); }
+.mkd-pack-blackberry .mkd-button__caret { display: none; }
+.mkd-pack-blackberry .mkd-link { color: var(--mkd-hl-2); text-decoration: underline; }
+
+/* ---------- check boxes and radio buttons: small framed boxes and circles ---------- */
+.mkd-pack-blackberry :is(.mkd-checkbox, .mkd-radio) { gap: 8px; color: var(--mkd-fg); font: 400 18px/22px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-checkbox__box { width: 18px; height: 18px; box-sizing: border-box; border: 1px solid var(--mkd-dark-2); border-radius: 2px; background: var(--mkd-field-bg); color: var(--mkd-fg); box-shadow: inset 1px 1px 0 var(--mkd-divider); }
+.mkd-pack-blackberry .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { border-color: var(--mkd-dark-2); background: var(--mkd-field-bg); color: var(--mkd-fg); }
+.mkd-pack-blackberry .mkd-checkbox__box .mkd-icon { width: 14px; height: 14px; color: var(--mkd-fg); }
+.mkd-pack-blackberry .mkd-radio__dot { position: relative; width: 18px; height: 18px; box-sizing: border-box; border: 1px solid var(--mkd-dark-2); border-radius: 50%; background: var(--mkd-field-bg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-radio:where([data-checked="true"]) .mkd-radio__dot { border-color: var(--mkd-dark-2); background: var(--mkd-field-bg); }
+.mkd-pack-blackberry .mkd-radio:where([data-checked="true"]) .mkd-radio__dot::after { content: ""; position: absolute; inset: 4px; display: block; width: auto; height: auto; border-radius: 50%; background: var(--mkd-dark-1); transform: none; }
+.mkd-pack-blackberry :where(.mkd-checkbox, .mkd-radio, .mkd-field):where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); }
+
+/* ---------- edit and choice fields: the label, then the text on a thin underline or the value with its arrow ---------- */
+.mkd-pack-blackberry .mkd-field { gap: 6px; min-width: 60px; }
+.mkd-pack-blackberry .mkd-field[data-labeled="true"] { flex-direction: row; align-items: center; }
+.mkd-pack-blackberry :is(.mkd-field__label, .mkd-field__helper) { flex: none; color: var(--mkd-fg); font: 400 18px/22px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-field__control { flex: 1 1 auto; min-height: 30px; padding: 0 2px; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-field-bg); color: var(--mkd-fg); box-shadow: none; font: 400 18px/22px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-field:where([data-state="focused"]) .mkd-field__control { border-bottom-color: var(--mkd-hl-1); box-shadow: none; }
+.mkd-pack-blackberry .mkd-field__input[data-placeholder="true"] { color: var(--mkd-fg-3); }
+.mkd-pack-blackberry .mkd-field__icon { color: var(--mkd-fg); }
+.mkd-pack-blackberry .mkd-field__icon .mkd-icon { width: 18px; height: 18px; }
+.mkd-pack-blackberry .mkd-field[data-kind="multiline"] .mkd-field__control { align-items: flex-start; height: calc(var(--mkd-rows, 3) * 22px + 8px); padding: 2px 4px; border: 1px solid var(--mkd-field-border); overflow: hidden; white-space: pre-wrap; }
+/* a search field is a plain edit field: Search is its own application */
+.mkd-pack-blackberry .mkd-field[data-kind="search"] .mkd-field__icon { display: none; }
+/* a choice field: the value at the right with a small down arrow, no box */
+.mkd-pack-blackberry :is(.mkd-select, .mkd-datepicker) .mkd-field__control { flex: 0 1 auto; margin-left: auto; padding: 0 2px 0 6px; border: 0; background: transparent; gap: 4px; }
+.mkd-pack-blackberry .mkd-select[data-el="ObjectChoiceField"] { align-self: stretch; }
+.mkd-pack-blackberry :is(.mkd-select, .mkd-datepicker) .mkd-field__icon--end { margin-left: 2px; }
+.mkd-pack-blackberry :is(.mkd-select, .mkd-datepicker) .mkd-field__icon--end .mkd-icon { width: 14px; height: 14px; }
+.mkd-pack-blackberry .mkd-datepicker .mkd-field__icon--end > * { display: none; }
+.mkd-pack-blackberry .mkd-datepicker .mkd-field__icon--end::before { content: ""; display: block; width: 12px; height: 8px; background: var(--mkd-fg); -webkit-mask: var(--bb-down) 50% 50% / 12px 8px no-repeat; mask: var(--bb-down) 50% 50% / 12px 8px no-repeat; }
+.mkd-pack-blackberry .mkd-select__popup { margin: 0; padding: 0; border: 1px solid var(--mkd-menu-border); border-radius: 4px; box-shadow: none; }
+.mkd-pack-blackberry .mkd-select__option[aria-selected="true"] { background: var(--bb-hl); color: var(--mkd-on-hl); }
+
+/* ---------- labels, separators, the busy indicator and gauges ---------- */
+.mkd-pack-blackberry .mkd-text[data-el="LabelField"] { display: block; padding: 1px 6px; font: 400 18px/22px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-text[data-el="LabelField"] strong { color: var(--mkd-hl-2); font-weight: 700; }
+.mkd-pack-blackberry .mkd-text[data-el="LabelField"][data-kind="me"] strong { color: var(--mkd-fg-2); }
+.mkd-pack-blackberry .mkd-divider { height: 0; border: 0; border-top: 1px solid var(--mkd-divider); background: none; }
+.mkd-pack-blackberry .mkd-hstack > .mkd-divider { width: 0; height: auto; border: 0; border-left: 1px solid var(--mkd-divider); }
+.mkd-pack-blackberry .mkd-progress[data-kind="circular"] .mkd-progress__ring { width: 32px; height: 32px; }
+.mkd-pack-blackberry .mkd-progress[data-kind="circular"] .mkd-progress__track { stroke: var(--mkd-divider); }
+.mkd-pack-blackberry .mkd-progress[data-kind="circular"] .mkd-progress__bar { stroke: var(--mkd-hl-1); }
+.mkd-pack-blackberry .mkd-progress__track { height: 14px; box-sizing: border-box; border: 1px solid var(--mkd-border); border-radius: 3px; background: var(--mkd-face); box-shadow: inset 1px 1px 0 var(--mkd-fg-3); }
+.mkd-pack-blackberry .mkd-progress__bar { border-radius: 2px; background: var(--bb-hl); }
+.mkd-pack-blackberry .mkd-progress__label { color: var(--mkd-fg); font: 400 16px/20px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-slider__track { height: 6px; border: 1px solid var(--mkd-border); border-radius: 3px; background: var(--mkd-face); box-shadow: none; }
+.mkd-pack-blackberry .mkd-slider__fill { border-radius: 3px; background: var(--bb-hl); }
+.mkd-pack-blackberry .mkd-slider__thumb { width: 14px; height: 22px; border: 1px solid var(--mkd-btn-border); border-radius: 4px; background: linear-gradient(to bottom, var(--mkd-btn-1), var(--mkd-btn-2)); box-shadow: none; }
+.mkd-pack-blackberry .mkd-slider__ticks { display: none; }
+
+/* ---------- dialogs: a rounded grey box, the icon at the left of the message, the buttons stacked ---------- */
+.mkd-pack-blackberry .mkd-scrim { background: transparent; }
+.mkd-pack-blackberry .mkd-dialog { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; row-gap: 10px; width: 360px; max-height: none; padding: 14px 16px; box-sizing: border-box; border: 1px solid var(--mkd-dialog-border); border-radius: 8px; background: linear-gradient(to bottom, var(--mkd-dialog-1), var(--mkd-dialog-2)); color: var(--mkd-fg); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+.mkd-pack-blackberry .mkd-dialog > * { grid-column: 1 / -1; margin: 0; }
+.mkd-pack-blackberry .mkd-dialog > .mkd-dialog__header { padding: 0; border: 0; background: none; color: var(--mkd-fg); }
+.mkd-pack-blackberry .mkd-dialog__title { color: inherit; font: 700 18px/22px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-dialog__close { display: none; }
+.mkd-pack-blackberry .mkd-dialog > .mkd-dialog__icon { grid-column: 1; grid-row: 1; }
+.mkd-pack-blackberry .mkd-dialog > .mkd-dialog__icon .mkd-icon { width: 36px; height: 36px; }
+.mkd-pack-blackberry .mkd-dialog > .mkd-dialog__icon ~ :is(.mkd-dialog__message, .mkd-dialog__header) { grid-column: 2; grid-row: 1; }
+.mkd-pack-blackberry .mkd-dialog > .mkd-dialog__icon ~ .mkd-dialog__header ~ .mkd-dialog__message { grid-row: 2; }
+.mkd-pack-blackberry :is(.mkd-dialog__message, .mkd-dialog__body) { color: var(--mkd-fg); font: 400 18px/22px var(--mkd-font); white-space: pre-line; }
+.mkd-pack-blackberry .mkd-dialog__actions { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; }
+.mkd-pack-blackberry .mkd-dialog__actions .mkd-button { width: 180px; justify-content: center; }
+.mkd-pack-blackberry .mkd-dialog__actions .mkd-button:first-child { border-color: var(--mkd-hl-2); background: var(--bb-hl); color: var(--mkd-on-hl); }
+.mkd-pack-blackberry .mkd-dialog[data-variant] { justify-self: center; }
+
+/* ---------- tables: Calendar's day, the hours in a grey column ---------- */
+.mkd-pack-blackberry .mkd-table-wrap { border: 0; border-radius: 0; background: var(--mkd-bg); box-shadow: none; overflow: hidden; }
+.mkd-pack-blackberry .mkd-table { width: 100%; border-collapse: collapse; font: 400 17px/20px var(--mkd-font); }
+.mkd-pack-blackberry .mkd-table th { padding: 0 6px; border: 0; border-bottom: 1px solid var(--mkd-title-border); background: linear-gradient(to bottom, var(--mkd-title-1), var(--mkd-title-2)); color: var(--mkd-fg); font-weight: 700; text-align: left; }
+.mkd-pack-blackberry .mkd-table td { height: 26px; padding: 0 6px; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--mkd-divider); background: var(--mkd-bg); color: var(--mkd-fg); white-space: nowrap; }
+.mkd-pack-blackberry .mkd-table td:first-child:not(:only-child) { width: 1%; border-right: 1px solid var(--mkd-divider); background: var(--mkd-date-bg); color: var(--mkd-date-fg); text-align: right; }
+.mkd-pack-blackberry .mkd-table tr[aria-selected="true"] td { background: var(--bb-hl); color: var(--mkd-on-hl); }
+
+/* ---------- tabs, cards and the rest ---------- */
+.mkd-pack-blackberry .mkd-tabs { gap: 0; }
+.mkd-pack-blackberry .mkd-tabs__bar { gap: 0; padding: 0; border: 0; border-bottom: 1px solid var(--mkd-title-border); background: linear-gradient(to bottom, var(--mkd-title-1), var(--mkd-title-2)); box-shadow: none; justify-content: flex-start; }
+.mkd-pack-blackberry .mkd-tabs__tab { flex: none; padding: 0 12px; height: 30px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); font: 400 17px/30px var(--mkd-font); box-shadow: none; }
+.mkd-pack-blackberry .mkd-tabs__tab[aria-selected="true"] { background: var(--bb-hl); color: var(--mkd-on-hl); font-weight: 700; }
+.mkd-pack-blackberry .mkd-tabs__tab[aria-selected="true"] .mkd-tabs__label { color: var(--mkd-on-hl); }
+.mkd-pack-blackberry .mkd-card { border: 1px solid var(--mkd-border); border-radius: 6px; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-canvas:not([data-el="HomeScreen"]):not([data-el="MainScreen"]) { border: 1px solid var(--mkd-border); background: var(--mkd-bg); }
+.mkd-pack-blackberry .mkd-chip { border: 1px solid var(--mkd-border); border-radius: 4px; background: var(--mkd-face); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-badge { border-radius: 9px; background: var(--mkd-danger); color: var(--mkd-on-hl); }
+.mkd-pack-blackberry .mkd-tooltip__bubble { border: 1px solid var(--mkd-dialog-border); border-radius: 4px; background: var(--mkd-note); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-code { border: 1px solid var(--mkd-border); border-radius: 0; }
+.mkd-pack-blackberry .mkd-alert { border: 1px solid var(--mkd-border); border-radius: 6px; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-toolbar { border-radius: 0; background: linear-gradient(to bottom, var(--mkd-title-1), var(--mkd-title-2)); color: var(--mkd-title-fg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-appbar:not([data-el="TitleBar"]) { border-bottom: 1px solid var(--mkd-title-border); background: linear-gradient(to bottom, var(--mkd-title-1), var(--mkd-title-2)); color: var(--mkd-title-fg); }
+.mkd-pack-blackberry .mkd-appbar:not([data-el="TitleBar"]) .mkd-appbar__title { color: var(--mkd-title-fg); }
+
+/* ---------- period rules (R-PACK-031): the controls BlackBerry OS 5 had ---------- */
+/* a segmented control is a row of radio buttons: no track, a circle before each option */
+.mkd-pack-blackberry .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-blackberry .mkd-segmented__item { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; font-weight: 400; }
+.mkd-pack-blackberry .mkd-segmented__item::before { content: ""; flex: none; width: 18px; height: 18px; box-sizing: border-box; border: 1px solid var(--mkd-dark-2); border-radius: 50%; background: var(--mkd-field-bg); }
+.mkd-pack-blackberry .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-segmented__item[aria-selected="true"]::before { background: radial-gradient(circle, var(--mkd-dark-1) 0 4px, transparent 5px), var(--mkd-field-bg); }
+/* a switch is a check box before its label */
+.mkd-pack-blackberry .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 8px; }
+.mkd-pack-blackberry .mkd-toggle__track { position: relative; width: 18px; height: 18px; box-sizing: border-box; border: 1px solid var(--mkd-dark-2); border-radius: 2px; background: var(--mkd-field-bg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { border-color: var(--mkd-dark-2); background: var(--mkd-field-bg); }
+.mkd-pack-blackberry .mkd-toggle:where([data-on="true"]) .mkd-toggle__track::after { content: ""; position: absolute; inset: 0; background: var(--mkd-fg); -webkit-mask: var(--bb-tick) 50% 50% / 14px 14px no-repeat; mask: var(--bb-tick) 50% 50% / 14px 14px no-repeat; }
+.mkd-pack-blackberry .mkd-toggle__thumb { display: none; }
+/* a stepper is a numeric choice field with its arrow buttons */
+.mkd-pack-blackberry .mkd-stepper__value { color: var(--mkd-fg); }
+.mkd-pack-blackberry .mkd-stepper__buttons { gap: 2px; border-radius: 0; background: transparent; }
+.mkd-pack-blackberry .mkd-stepper__button { width: 24px; height: 24px; box-sizing: border-box; border: 1px solid var(--mkd-btn-border); border-radius: 4px; background: linear-gradient(to bottom, var(--mkd-btn-1), var(--mkd-btn-2)); color: var(--mkd-fg); }
+.mkd-pack-blackberry .mkd-stepper__divider { display: none; }
+/* a toast is a dialog in the middle of the screen */
+.mkd-pack-blackberry .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-blackberry .mkd-toast { padding: 10px 16px; border: 1px solid var(--mkd-dialog-border); border-radius: 8px; background: linear-gradient(to bottom, var(--mkd-dialog-1), var(--mkd-dialog-2)); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-blackberry .mkd-toast__action { padding: 4px 12px; border: 1px solid var(--mkd-btn-border); border-radius: 6px; background: linear-gradient(to bottom, var(--mkd-btn-1), var(--mkd-btn-2)); color: var(--mkd-fg); font-weight: 400; text-transform: none; }
+.mkd-pack-blackberry .mkd-toast__description { opacity: 1; }
+/* messages and calendar days in the theme's colours */
+.mkd-pack-blackberry .mkd-message__bubble { border: 1px solid var(--mkd-border); border-radius: 6px; background: var(--mkd-bg); color: var(--mkd-fg); }
+.mkd-pack-blackberry .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-accent-soft); }
+.mkd-pack-blackberry .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--bb-hl); color: var(--mkd-on-hl); font-weight: 400; }
+.mkd-pack-blackberry .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-blackberry .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--bb-hl); color: var(--mkd-on-hl); }
+.mkd-pack-blackberry .mkd-schedule__event { border: 1px solid var(--mkd-hl-2); border-radius: 3px; background: var(--mkd-accent-soft); color: var(--mkd-fg); }

@@ -1,0 +1,45 @@
+// blackberry own elements: LabelField, ListField, ListRow, MainScreen, MenuItem, MenuPopup, ObjectChoiceField, RadioButtonField, SeparatorField, TitleBar
+VStack(alignment: .leading, spacing: 12) {
+  LabelField("**Ana Lima:** Are you at the office?").frame(width: 300)
+  ListField() {
+  ListRow("Tue, Nov 24, 2009", kind: "date")
+  ListRow("Ana Lima", subtitle: "Slides for Tuesday", detail: "10:31a", icon: "msg-unread").selected()
+  ListRow("Ben Okafor", subtitle: "Re: Lunch on Friday?", detail: "9:58a", icon: "msg-read")
+  ListRow("Chen Wu", subtitle: "Call me back", detail: "9:12a", icon: "text-messages")
+}
+.frame(width: 300)
+  ListRow("Ana Lima", subtitle: "Slides for Tuesday", detail: "10:31a", icon: "msg-unread").selected().frame(width: 300)
+  MainScreen() {
+  Banner {
+    Text("10:42a")
+    Spacer()
+    Indicator("2", icon: "msg-unread")
+    Indicator("3G", icon: "signal", kind: "signal")
+    Indicator(icon: "battery")
+  }
+  TitleBar("Messages", logo: "messages")
+  ListField {
+    ListRow("Ana Lima", subtitle: "Slides for Tuesday", detail: "10:31a", icon: "msg-unread").selected()
+    ListRow("Ben Okafor", subtitle: "Re: Lunch on Friday?", detail: "9:58a", icon: "msg-read")
+  }
+}
+.frame(width: 300, height: 225)
+  MenuItem("Reply", icon: "reply").selected()
+  MenuPopup() {
+  MenuItem("Open", icon: "open")
+  MenuItem("Reply", icon: "reply").selected()
+  MenuItem("Forward", icon: "forward")
+  MenuItem("Reply to All", icon: "reply-all")
+  Divider()
+  MenuItem("Delete", icon: "delete")
+  MenuItem("Compose Email", icon: "compose")
+}
+  ObjectChoiceField("Send Using:", selection: "Email", options: ["Email", "PIN", "SMS"]).frame(width: 300)
+  RadioButtonField("Ring", checked: true)
+  SeparatorField().frame(width: 300)
+  TitleBar("Messages", logo: "messages") {
+  Text("2 new")
+}
+.frame(width: 300)
+}
+.padding()

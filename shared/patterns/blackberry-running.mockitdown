@@ -1,0 +1,40 @@
+// Messages running on BlackBerry OS 5.0, full screen under the status banner: the title bar, the messages of
+// the last two days under their grey date separators, the newest unread one focused in the blue highlight, and
+// the BlackBerry key's menu open at the right of the screen, the full height of it, with Reply focused.
+import BlackBerry
+
+MainScreen {
+  Banner {
+    Text("10:42a")
+    Spacer()
+    Indicator("2", icon: "msg-unread")
+    Indicator("3G", icon: "signal", kind: "signal")
+    Indicator(icon: "battery")
+  }
+  TitleBar("Messages", logo: "messages") {
+    Text("2 new")
+  }
+  ListField {
+    ListRow("Tue, Nov 24, 2009", kind: "date")
+    ListRow("Ana Lima", subtitle: "Slides for Tuesday's meeting", detail: "10:31a", icon: "msg-unread").selected()
+    ListRow("Ben Okafor", subtitle: "Re: Lunch on Friday?", detail: "9:58a", icon: "msg-unread")
+    ListRow("Chen Wu", subtitle: "Can you call me back?", detail: "9:12a", icon: "text-messages")
+    ListRow("Mon, Nov 23, 2009", kind: "date")
+    ListRow("Contoso IT", subtitle: "Your new BlackBerry Bold is ready", detail: "4:45p", icon: "msg-read")
+    ListRow("Ana Lima", subtitle: "Re: Quarterly figures", detail: "2:10p", icon: "msg-sent")
+  }
+  MenuPopup {
+    MenuItem("Help", icon: "help")
+    MenuItem("Open", icon: "open")
+    MenuItem("Mark Unopened", icon: "msg-unread")
+    MenuItem("Reply", icon: "reply").selected()
+    MenuItem("Forward", icon: "forward")
+    MenuItem("Reply to All", icon: "reply-all")
+    MenuItem("Delete", icon: "delete")
+    Divider()
+    MenuItem("Compose Email", icon: "compose")
+    MenuItem("Search", icon: "search")
+    MenuItem("Options", icon: "options")
+    MenuItem("Switch Application")
+  }
+}

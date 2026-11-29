@@ -1,0 +1,19 @@
+// Calendar running on BlackBerry OS 5.0: the day view of Tuesday, November 24, 2009 under the status banner,
+// the hours from 8a in a grey column beside the day's appointments, and the reminder for the staff meeting in
+// the middle of the screen with its icon, the message and the Open, Snooze and Dismiss buttons stacked.
+import BlackBerry
+
+MainScreen {
+  Banner {
+    Text("9:45a")
+    Spacer()
+    Indicator(icon: "alarm")
+    Indicator("3G", icon: "signal", kind: "signal")
+    Indicator(icon: "battery")
+  }
+  TitleBar("Tue, Nov 24, 2009", logo: "calendar") {
+    Text("Day")
+  }
+  Table(rows: [["8a", ""], ["9a", "Call the bank"], ["10a", "Staff meeting (Room 4)"], ["11a", ""], ["12p", "Lunch with Ana"], ["1p", ""], ["2p", "Dentist"], ["3p", ""], ["4p", ""], ["5p", ""]])
+  Dialog("Staff meeting at 10:00a in Room 4", icon: "alarm", buttons: ["Open", "Snooze", "Dismiss"])
+}

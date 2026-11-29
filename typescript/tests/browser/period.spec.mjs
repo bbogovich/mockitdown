@@ -219,3 +219,7 @@ test("TC-1: the shipped packs with a period include palm (R-PACK-027)", () => {
 test("TC-1: the shipped packs with a period include wince (R-PACK-028)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("wince");
 });
+
+test("TC-1: the shipped packs with a period include blackberry (R-PACK-029)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("blackberry");
+});

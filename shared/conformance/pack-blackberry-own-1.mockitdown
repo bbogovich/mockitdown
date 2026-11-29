@@ -1,0 +1,63 @@
+// blackberry own elements: ActivityIndicator, AppIcon, Banner, ButtonField, CheckboxField, Dialog, Dock, EditField, GaugeField, HomeScreen, IconGrid, Indicator
+VStack(alignment: .leading, spacing: 12) {
+  ActivityIndicator()
+  AppIcon("BlackBerry Messenger", icon: "bbm").selected()
+  Banner(kind: "home") {
+  Text("10:42")
+  VStack(alignment: .leading, spacing: 0) {
+    Text("Tue, Nov 24")
+    Text("Contoso")
+  }
+  Spacer()
+  Indicator("2", icon: "msg-unread")
+  Indicator(icon: "battery")
+}
+.frame(width: 300)
+  ButtonField("Send").selected()
+  CheckboxField("Show Tasks", isOn: true)
+  Dialog("Save changes to this message?", icon: "alert-question", buttons: ["Save", "Discard", "Cancel"], inline: true).frame(width: 300)
+  Dock() {
+  AppIcon("Messages", icon: "messages").selected()
+  AppIcon("Browser", icon: "browser")
+  AppIcon("Calendar", icon: "calendar")
+  AppIcon("Contacts", icon: "contacts")
+  AppIcon("Media", icon: "media")
+  AppIcon("Options", icon: "options")
+}
+.frame(width: 300)
+  EditField("To:", text: "Ana Lima").frame(width: 300)
+  GaugeField("Downloading", value: 0.6).frame(width: 300)
+  HomeScreen() {
+  Banner(kind: "home") {
+    Text("10:42")
+    Text("Tue, Nov 24")
+    Spacer()
+    Indicator("3G", icon: "signal", kind: "signal")
+    Indicator(icon: "battery")
+  }
+  Dock {
+    AppIcon("Messages", icon: "messages").selected()
+    AppIcon("Browser", icon: "browser")
+    AppIcon("Calendar", icon: "calendar")
+    AppIcon("Contacts", icon: "contacts")
+  }
+}
+.frame(width: 300, height: 225)
+  IconGrid() {
+  AppIcon("Messages", icon: "messages")
+  AppIcon("Text Messages", icon: "text-messages")
+  AppIcon("BlackBerry Messenger", icon: "bbm").selected()
+  AppIcon("Browser", icon: "browser")
+  AppIcon("Contacts", icon: "contacts")
+  AppIcon("Calendar", icon: "calendar")
+  AppIcon("Media", icon: "media")
+  AppIcon("Camera", icon: "camera")
+  AppIcon("Maps", icon: "maps")
+  AppIcon("Options", icon: "options")
+  AppIcon("App World", icon: "app-world")
+  AppIcon("BrickBreaker", icon: "brickbreaker")
+}
+.frame(width: 300)
+  Indicator("3G", icon: "signal", kind: "signal")
+}
+.padding()

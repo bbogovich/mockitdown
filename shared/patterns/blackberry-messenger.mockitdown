@@ -1,0 +1,27 @@
+// BlackBerry Messenger 5 running on BlackBerry OS 5.0: a chat with a contact under the status banner, her
+// display picture, name and status message in the title bar, the conversation with each sender's name in bold
+// and the message being typed in the edit field at the bottom.
+import BlackBerry
+
+MainScreen {
+  Banner {
+    Text("10:44a")
+    Spacer()
+    Indicator("1", icon: "bbm")
+    Indicator("3G", icon: "signal", kind: "signal")
+    Indicator(icon: "battery")
+  }
+  TitleBar("Ana Lima", subtitle: "Available - At the office until 6", logo: "person") {
+    Indicator(icon: "available")
+  }
+  VStack(alignment: .leading, spacing: 4) {
+    LabelField("**Ana Lima:** Morning! Did you get the slides for Tuesday?")
+    LabelField("**Me:** Yes, thanks. I added the October figures.", kind: "me")
+    LabelField("**Ana Lima:** Great. Are you at the office?")
+    LabelField("**Me:** On my way, there in ten minutes", kind: "me")
+    LabelField("**Ana Lima:** Ping me when you are in")
+    Spacer()
+  }
+  SeparatorField()
+  EditField(text: "Just parked, coming up")
+}

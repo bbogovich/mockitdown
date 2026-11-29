@@ -52,6 +52,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [Apple Newton](newton.md) | Newton OS 2.1 on the MessagePad 2000/2100 (Apple, 1997): the Notepad, the Extras drawer and the button bar on the 320 × 480 greyscale screen Newton OS 2.1 | `Newton`, `NewtonOS`, `NewtonScript` | 155 |
 | [Palm OS](palm.md) | Palm OS 3.5 on the Palm V (Palm Computing, 1999): the Launcher, forms under their title tabs and the Graffiti silkscreen on the 160 × 160 greyscale screen Palm OS 3.5 | `PalmOS`, `Palm`, `PalmPilot` | 152 |
 | [Windows CE (Pocket PC)](wince.md) | Pocket PC 2002 on Windows CE 3.0 (Microsoft, 2001): the Today screen, the Start menu, the navigation and command bars and the input panel on the 240 × 320 colour screen Pocket PC 2002 | `WindowsCE`, `PocketPC`, `WinCE`, `WindowsMobile` | 158 |
+| [BlackBerry](blackberry.md) | BlackBerry OS 5.0 on the BlackBerry Bold 9700 (Research In Motion, 2009): the Home screen with its banner, dock and application grid, lists in the blue focus highlight, the BlackBerry menu and dialogs in the Precision theme on the 480 × 360 screen BlackBerry OS 5.0 | `BlackBerry`, `BlackBerryOS`, `RIM` | 153 |
 
 ## Retro
 
