@@ -411,7 +411,9 @@ the complete `mockitdown-designer` on a sample document chosen to show sections,
 reusable component, data-driven lists and a form. The visitor's work stays in their own browser
 (`localStorage`, never a server), with Open, Save and Reset in the top bar. The help page walks through
 every part of the tools; its command table is checked against the session's own command list, so it
-cannot fall behind the commands. The Pages workflow assembles both pages at `/designer/` exactly as it
+cannot fall behind the commands. It is written for someone who has never used the tools, opens
+with an annotated screenshot of the designer's parts, and shows the Commands menu, its inline prompt and a
+gallery drag as screenshots of the demo. The Pages workflow assembles both pages at `/designer/` exactly as it
 assembles the gallery at `/gallery/`.
 
 The sample, "Trailhead", has two sections: "Phone app" holds a sign-in form ("Sign in") and a list of
@@ -442,11 +444,12 @@ Browser tests (`typescript/tests/browser/designer-demo.spec.mjs`, "TC-1 steps 1,
 **R-WEB-008.TC-2 — The help page and its command table**
 
 Browser test (`typescript/tests/browser/designer-demo.spec.mjs`, "TC-2") on `pages/designer-help.html`:
-the page has a link to `designer-demo.html` and a section with an `id` for each topic of C6 (the list of
-ids written by hand in the test); its command table's rows equal, in order, the label and shortcut of
+the page loads `chrome.css` and has a link to `designer-demo.html`; its sections with an `id` are, in order,
+the fifteen ids of C6 (`parts` … `saving`, written by hand in the test), each with an `h2`; its command table's
+rows (`#commands tbody tr`, `data-command` the name) equal, in order, the label and shortcut of
 every entry of a `DesignSession`'s `commands` ("—" where there is none); the page makes no request
-outside the served folders. Pressing Help in the demo opens the help page, and following its link back
-shows the visitor's edit made before (C6, C7, C8).
+outside the served folders, and every image has loaded and has an `alt` text (C11). Pressing Help in the demo opens the help page, and following its link back
+shows the visitor's edit made before (C6, C7, C8, C11).
 
 **R-WEB-008.TC-3 — Published at /designer/**
 
@@ -469,9 +472,10 @@ shows the visitor's edit made before (C6, C7, C8).
 | C3 | The demo MUST save `writeDesign(designer.toJSON())` to `localStorage` under the key `mockitdown.designer-demo` within 500 ms after each `mockitdown-change`, at once after Open opens a file, and when the page is hidden with a save pending; on load it MUST open the stored document when there is one and it opens without throwing, else the sample; every storage access MUST be guarded so that the demo works, without keeping edits, when storage is unavailable. |
 | C4 | The top bar MUST hold the buttons Open, Save and Reset: Open MUST read a file chosen in a file field accepting `.mkdesign` and `.json` and open it, showing the reason in an element with `role="alert"` in the bar and keeping the current document when it does not open; Save MUST download the current document as `design.mkdesign`; Reset MUST, after the visitor confirms, remove the stored document and open the sample. |
 | C5 | The demo MUST set the designer's `help-href` (R-TOOL-003.C18) to `designer-help.html`. |
-| C6 | The TypeScript project MUST include the help page `pages/designer-help.html`, using `pages/chrome.css`, with a link back to the demo and one section, each with an `id`, for: the canvas (panning, zooming, the minimap); mockups and frames (new, duplicate, delete, rename, move); sections (new, delete, rename, move, resize, the current section); selecting (click, range and toggle selection, the outline, the breadcrumb); editing (the inspector's arguments, variant and state, modifiers, identity and the mockup's options; delete; wrap, unwrap, convert and extract); adding elements from the gallery (search, Add, dragging onto the canvas or the outline, the first-text field); the code view; commands and shortcuts (the Commands menu and the right-click menu, R-TOOL-003.C19); undo and redo; Preview; diagnostics; and saving work (the browser keeps edits, Save, Open, Reset). |
+| C6 | The TypeScript project MUST include the help page `pages/designer-help.html`, using `pages/chrome.css`, with a link back to the demo and one section, each with an `id` and an `h2`, in this order, for: the designer's parts (`parts`); the canvas, its panning, zooming and minimap (`canvas`); mockups and frames, new, duplicate, delete, rename, move (`mockups`); sections, new, delete, rename, move, resize, the current section (`sections`); selecting, by click, range and toggle selection, the outline and the breadcrumb (`selecting`); editing in the inspector, its arguments, variant and state, modifiers, identity and the mockup's options (`inspector`); editing the structure, delete, duplicate, cut, copy, paste, move, wrap, unwrap, convert and extract (`editing`); adding elements from the gallery, search, Add, dragging onto the canvas or the outline, the first-text field (`gallery`); the Commands menu and the right-click menu with their inline prompt, R-TOOL-003.C19-C22 (`commands-menu`); commands and shortcuts (`commands`); undo and redo (`undo`); Preview (`preview`); the code view (`code-view`); diagnostics (`diagnostics`); and saving work, the browser keeping edits, Save, Open, Reset (`saving`). |
 | C7 | The commands section of the help page MUST hold a table with one row per entry of the designer session's `commands`, in that order, giving its label and its shortcut as the session reports it ("—" for none). |
 | C8 | The demo and help pages MUST make no request outside the folder that holds them and the built package beside it, and load no third-party script. |
 | C9 | The Pages workflow MUST publish the demo at `/designer/` in the development server's layout (`designer/pages/`, `designer/dist/`, `designer/shared/`), assembled by `scripts/assemble-gallery.mjs` (or a script beside it) after `npm run build`, with `/designer/index.html` redirecting to `pages/designer-demo.html` by a meta refresh and a link. |
 | C10 | The published-site check of the Pages workflow (R-WEB-004.C31) MUST also open `/designer/`, and fail when the designer's `rendered` does not resolve, when a request fails, when the active mockup has an error diagnostic, or when `designer-help.html` does not load. |
+| C11 | The help page MAY illustrate its topics with screenshots of the demo kept in `pages/help/`, each image with an `alt` text. |
 | V1 | Opening `/designer/` on the published site shows the sample in the designer; dragging a card onto a mockup, reloading, and finding the card still there; pressing Help and coming back finds it too. |
