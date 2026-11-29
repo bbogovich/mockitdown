@@ -28,7 +28,11 @@ module for module, held to the Python output by the conformance corpus.
 | `core/syntax/tree.ts` | — | the editing core's tree: view nodes, spans, ids, `parseTree`, `reparse` ([Editing core](editing.md)) |
 | `core/syntax/edit.ts` | — | the edit API: `edit(source or tree, op)` for insert, remove and move, the argument, modifier, identifier, comment and name operations, `indentUnit` ([Editing core](editing.md#the-edit-api)); its operation types in `edit-types.ts`, the operations on one node in `edit-arguments.ts`, text helpers in `edit-text.ts` |
 | `core/model.ts` | `model.py` | `View`, `Modifier`, `EnumValue`, `CallValue`, `Thunk`, `ViewList`, `Screen`, `walk` |
-| `core/evaluate.ts` | `evaluate.py` | `Evaluator`, `Env`, `formatValue`, `truthy` |
+| `core/evaluate.ts` | `evaluate.py` | `Evaluator`; re-exports `Env`, `formatValue`, `truthy`, `MAX_DEPTH`, `MAX_ITERATIONS`, `ImportContext` from `env.ts` |
+| `core/env.ts` | `evaluate.py` (`Env`, `format_value`, `truthy`) | the evaluator's scope (`Env`), `ImportContext`, `MAX_DEPTH`, `MAX_ITERATIONS`, `ONCE_MODIFIERS`, `formatValue`, `truthy` |
+| `core/component-loader.ts` | `Evaluator._load_imports`, `_join` | `ComponentLoader`: imported component files loaded once per mockup, their imports depth first, their structs joined to their libraries |
+| `core/struct-cycles.ts` | `Evaluator._struct_uses`, `_cycle` | struct self-embedding (R-EVAL-005.C10): `structKey`, `structUses`, `structCycle` over the `Libraries` |
+| `core/operators.ts` | `Evaluator._binary`, `_dotted` and the subscript and range code | pure value helpers: `binaryOp`, `subscript`, `range`, `dottedName`, `textCall` |
 | `core/components.ts` | `ImportCache` | component files as data: `registerComponents`, `readComponent`, POSIX path helpers, parse cache |
 | `core/imports.ts` | `imports.py`, `Evaluator._resolve_import` | the import map: `importCandidates`, `matchKey`, `joinLocation`, `resolveImport`, `importMapProblem` |
 | `core/slots.ts` | `slots.py` | components as templates: `isSlot`, `trailingSlot`, `isViewArgument` ([Evaluation](evaluate.md#elements-structs-modifiers)) |
@@ -111,7 +115,7 @@ The evaluator computes with Python values, because the Python variant is the ref
 
 ## Imports
 
-`Evaluator.loadImports` calls `resolveImport` (`core/imports.ts`). A path that is not `./` or `../` is
+`ComponentLoader.load` (`core/component-loader.ts`) calls `resolveImport` (`core/imports.ts`). A path that is not `./` or `../` is
 looked up first among the registered components, as written and with `.mockitdown` (R-WEB-001.C6).
 Then `importCandidates` gives the Python candidates (R-IMP-002): the path if absolute; beside the
 importing file only for `./` and `../`; otherwise beside the importing file (`source_path`'s directory

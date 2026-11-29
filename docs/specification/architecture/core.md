@@ -1,8 +1,8 @@
 ---
 title: "Architecture: core modules"
-spec_version: 0.11.0
+spec_version: 0.19.16
 status: draft
-updated: 2026-11-27
+updated: 2026-11-29
 page_id: ARCH.1
 ---
 
@@ -165,6 +165,7 @@ R-PACK-005 and R-IMP-001 to R-IMP-006.
 | | Statement |
 |---|---|
 | P1 | provides: `Evaluator.evaluate(module)` → `Screen`; the modifier vocabulary (`RENDERED`, `IGNORED`, `NEUTRAL_MODULES`); the import cache (`mockitdown.evaluate`, `mockitdown.vocabulary`) |
+| P2 | provides (TypeScript): `Evaluator`, `Env`, `formatValue`, `truthy`, `MAX_DEPTH`, `MAX_ITERATIONS`, `ImportContext` from `core/evaluate.ts`, which re-exports the scope and limits of `core/env.ts` and uses `core/component-loader.ts` (loading imported component files), `core/struct-cycles.ts` (self-embedding) and `core/operators.ts` (pure value operators); none of these imports `core/evaluate.ts` |
 | U1 | uses A-PACK-1 — select the pack and look up elements and modifier maps |
 | U2 | uses A-SYN-2 — parse imported component files |
 | U3 | uses A-DIAG-1 — report semantic problems |
@@ -205,6 +206,8 @@ The framework knowledge of mockitdown, as data. Realizes R-PACK-008 and R-PACK-0
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.16 | 2026-11-29 | as built (#101): the TypeScript evaluator split into core/env.ts, core/component-loader.ts, core/struct-cycles.ts and core/operators.ts behind core/evaluate.ts |
 | 0.11.0 | 2026-11-27 | SRC-18: provides every shipped pack, not the first eight; pack.css copies resolved from partials |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.11.0 | 2026-11-27 | SRC-18: provides every shipped pack, not the first eight; pack.css copies resolved from partials |
 | 0.2.0 | 2026-11-24 | Page created |

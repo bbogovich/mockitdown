@@ -7,7 +7,7 @@ A-ASSET-1 | architecture | active | 0.2.0 r0 | ARCH.2 | Asset resolver
 A-ASSET-2 | architecture | active | 0.2.0 r0 | ARCH.2 | Icon set
 A-CLI-1 | architecture | active | 0.2.0 r0 | ARCH.2 | Command-line interface
 A-DIAG-1 | architecture | active | 0.2.0 r0 | ARCH.1 | Diagnostics
-A-EVAL-1 | architecture | active | 0.2.0 r0 | ARCH.1 | Evaluator
+A-EVAL-1 | architecture | active | 0.19.16 r1 | ARCH.1 | Evaluator
 A-MDX-1 | architecture | active | 0.2.0 r0 | ARCH.2 | Markdown extension
 A-MDX-2 | architecture | active | 0.2.0 r0 | ARCH.2 | Superfences fence
 A-OPT-1 | architecture | active | 0.2.0 r0 | ARCH.1 | Render options

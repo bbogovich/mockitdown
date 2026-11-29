@@ -109,7 +109,7 @@ Two mutually recursive entry points:
 ## Dotted element names — `_dotted`
 
 `Badge.Ribbon("New")` parses as a call on a member callee (R-LANG-007.C8; the parser needed no change).
-`_dotted(callee, env)` (TypeScript: the module function `dottedName` in `evaluate.ts`) returns the
+`_dotted(callee, env)` (TypeScript: the module function `dottedName` in `operators.ts`) returns the
 dotted name `Badge.Ribbon` when the callee is a chain of members on an identifier, every part begins
 with an uppercase letter (`str.isupper` on the first character; `/^\p{Lu}/u`), the first part is not
 `Color` and not a variable in scope, and the identifier is no `$binding`; otherwise `None`, and the
@@ -163,7 +163,8 @@ Closures are captured as `Thunk(closure, env)` and run only where views are expe
   (`_cycles_reported`) at its first use and yields no views, without binding its arguments. Then it
   guards depth with `MAX_DEPTH = 48` ("struct S nests too deeply", C11, now only reachable by a chain
   of distinct structs), binds struct arguments as in R-EVAL-005, and tags root views with
-  `component`. TypeScript: `cycle`, `structUses` and `cyclesReported` in `evaluate.ts`.
+  `component`. TypeScript: `structUses` and `structCycle` in `struct-cycles.ts`, pure functions over the `Libraries`;
+  `Evaluator.cycle` memoizes them and `cyclesReported` stays in `evaluate.ts`.
 - **Components as templates** — `slots.py` (R-IMP-009, R-EVAL-005.C2; TypeScript `core/slots.ts`). A
   struct's slots are its view-typed, stored properties (`is_slot`: `Property.is_view`, not `computed`).
   `trailing_slot(props, bound)` picks the slot the unlabelled trailing closure fills among those no
