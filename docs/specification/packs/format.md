@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.28
+spec_version: 0.19.29
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -316,6 +316,19 @@ stylesheet put round them. The mimics are the accessories and games that came wi
 Paintbrush, Solitaire and Write; Write's About box shows the Windows logo, the waving flag of Windows 3.1, drawn from
 SVG in the stylesheet. Windows 3.1 had no dark mode; the dark appearance is a high-contrast scheme on a black desktop.
 
+**Windows 95 (C26, C27).** The pack shows Windows 95 as Setup left it, in the Windows Standard colour scheme, on an
+800 × 600 Super VGA screen in 256 colours, the mode most Windows 95 machines ran; the examples follow the Windows 95
+screenshots on toastytech's GUI Gallery. A 256-colour screen gives the system only the twenty static colours of the
+palette (the sixteen VGA colours and four more), and applications the rest; the period palette is those twenty, so the
+bevels' light edge, `#dfdfdf` in the scheme, is drawn in the face grey, and the tooltip's pale yellow is the palette's
+cream, as a 256-colour screen showed them. Pictures are dithered to the levels of those colours, which comes close to
+the halftone palette of the time. High colour was rejected as the period because it would leave the shared examples'
+pictures and pastel hues unchanged, which most Windows 95 screens could not show. The desktop holds the shell's own
+icons down its left edge and the taskbar along its bottom; the Start button carries the Windows logo, the waving flag
+drawn from SVG in the stylesheet, and the Start menu's banner reads Windows 95. The mimics are the programs that came
+with Windows 95: Windows Explorer, WordPad, Minesweeper and Paint. The dark appearance is the High Contrast Black
+scheme Windows 95 shipped.
+
 **R-PACK-008.TC-1 — The shipped packs**
 
 Automated. Steps 1 and 6 were written by the test backfill for the pack area (#59); steps 1 and 6 grow with
@@ -494,6 +507,34 @@ Automated, grown by each pack issue that builds a system's examples:
    32 points wide, painted red, green, blue and yellow. `period.spec.mjs` checks the palette, icons, pictures and
    controls of C25 for the pack (C24, C25).
 
+12. `win95` (C26, C27): `python/tests/test_retro_packs.py` (`Win95PackTests`): the pack's own examples are, in index
+   order, `win95-desktop`, `win95-running` and `win95-paint`, each with `packs: ["win95"]`, device `desktop`, chrome
+   `none`, a title starting "Windows 95: " (the mimics naming Explorer, WordPad and Minesweeper, and Paint), the parts
+   C26 names, no colour but the twenty of C27, no window active on the desktop and exactly one in the others, a
+   taskbar button per window with the active one's pressed, 81 mine cells and two counters, rendering light and dark
+   without a diagnostic; the conformance case `win95-screen` renders the desktop; the screen is 800 × 600; the period
+   of C27 with its own icons, every icon alias naming one of them, `DesktopIcon("My Computer", systemImage:
+   "my.computer")` drawing `win95:computer`, every glyph filled only with palette colours or the current colour, every
+   token colour of both appearances and every colour written in the stylesheet one of the twenty, the light Windows
+   Standard colours of C26, the dark desktop black and its map, menu, callout, workspace, counter and mine colours its
+   own; `MineField`, `MineCell`, `MineCounter`, `FaceButton`, `PaintToolBox`, `PaintTool`, `ColorBox`, `Ruler`,
+   `WindowsLogo`, `RichEdit` and `Workspace` with samples; the logo of C26 (`StartButton()` and `WindowsLogo()`
+   drawing `win95:windowsLogo`, the stylesheet's `--mkd-windows-logo` SVG mask, the Start menu's banner Windows 95) and
+   the notice; no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops'
+   bodies and no longer speaks of a neutral glyph. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: win95
+   …"), light and dark: each example's frame is 800 × 600, the desktop teal (black in dark), the taskbar 28 points
+   high along the screen's whole bottom, face grey (black), with a clock; the Start button first, labelled Start, its
+   logo 16 points wide masked from SVG and painted red, green, blue and yellow; every window inside the desktop above
+   the taskbar with a `win95:` caption icon, in light its caption navy when active and grey otherwise, the active one
+   on top; the taskbar's buttons are the windows' titles in order, each with a `win95:` icon, the active window's
+   pressed; the desktop's five icons in order down the left edge drawn as `win95:` icons, My Computer inactive with its
+   menus and five `win95:` file icons, the Start button pressed, the banner Windows 95, the seven Start menu items with
+   their own icons, the menu at the screen's left above the taskbar and Programs' menu beside it; Exploring - (C:),
+   Letter - WordPad and Minesweeper in that order, only Minesweeper active, their menus, the ruler, 81 cells, two
+   three-digit counters red on black and the `win95:smiley` face; Paint's one active window with its menus, sixteen
+   `win95:` tools, 28 colours and the grey (black) workspace. `period.spec.mjs` checks the palette, icons, pictures
+   and controls of C27 for the pack (C26, C27).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -508,7 +549,9 @@ Digital Webster, the window list) and the NeXTSTEP 3.3 ones on toastytech's NeXT
 chat, dashboard, settings, product page and kanban board (C22, C23); for `win31`, which has none either, the
 Windows 3.1 screenshots (the default desktop, Program Manager, File Manager, the accessories, the games and the
 logo) on toastytech's Windows 3.1 pages, with the shared calendar, chat, dashboard, settings, product page,
-kanban board, sign-in, wizard and mail client (C24, C25).
+kanban board, sign-in, wizard and mail client (C24, C25); for `win95`, which has none either, the Windows 95
+screenshots (the desktop, the Start menu, Explorer, WordPad, Paint, Minesweeper and the logo) on toastytech's
+Windows 95 pages, with the same shared examples (C26, C27).
 
 **R-PACK-008.TC-3 — Trademark notices**
 
@@ -517,9 +560,9 @@ kanban board, sign-in, wizard and mail client (C24, C25).
    `pack.css` draws the Amiga key, are exactly `amiga`, `beos`, `blackberry`, `gem`, `geos`, `gsos`,
    `irix`, `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win31`, `win95`, `wince` and `winxp`; each of
    them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`,
-   `beos`, `blackberry`, `gem`, `geos`, `gsos`, `irix`, `lisa`, `mac-classic`, `newton`, `nextstep`, `palm`, `riscos`, `win31`, `wince`
+   `beos`, `blackberry`, `gem`, `geos`, `gsos`, `irix`, `lisa`, `mac-classic`, `newton`, `nextstep`, `palm`, `riscos`, `win31`, `win95`, `wince`
    and `winxp` notices written by hand; `base`,
-   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20, C22, C24). A pack declaring none takes its
+   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20, C22, C24, C26). A pack declaring none takes its
    parent's (R-PACK-002.C1).
 2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and
    `winxp.json` carry their notices in `trademarks`, `base.json` and `lcars.json` null; the gallery shows
@@ -558,6 +601,8 @@ kanban board, sign-in, wizard and mail client (C24, C25).
 | C23 | The `nextstep` pack MUST declare its period (R-PACK-031): the four greys of the MegaPixel display (black, `#555555`, `#aaaaaa`, white) in both appearances, the light one a dark grey workspace under light grey windows and the dark one the greys turned round on a black workspace; the core icons `folder`, `doc`, `doc.text`, `app`, `house`, `archivebox`, `trash`, `printer`, `envelope`, `clock`, `calendar`, `number`, `book`, `square.and.pencil`, `pencil`, `gear`, `checkmark`, `arrow.up`, `arrow.down`, `arrowshape.turn.up.left`, `forward`, `paperplane` and `photo` drawn as its own 16 × 16 icons, its application names (`Workspace`, `Mail`, `Edit`, `Terminal`, `Preferences`, `Librarian`, `Improv`, `Recycler`, Mail's buttons) naming its own icons, and other icons as their words; pictures, a heat map's shades and a reaction's emoji dithered to the four greys, charts in grey series; and every shared example of `shared/patterns/` shown in NeXTSTEP's own forms with no variant or omission (R-PACK-031.C6): a segmented control as a radio matrix, a switch as a raised box ticked when on, a search field as a plain text field, a toast as a panel framed on every side in the middle of the screen, avatars, tags, calendar events and message bubbles as framed grey cells, and an icon-only button whose icon is written as its word as a button as wide as the word. |
 | C24 | The `win31` pack, which has no requirement of its own, MUST show three examples of its own showing Windows 3.1 in the Windows Default colour scheme on a 16-colour Super VGA screen, each a pattern of `shared/patterns/` with `"packs": ["win31"]`, device `desktop` (800 × 600), chrome `none` and a title starting "Windows 3.1: ": `win31-desktop`, Program Manager (the menus File, Options, Window and Help; the Main group open with File Manager, Control Panel, Print Manager, Clipboard Viewer, MS-DOS Prompt, Windows Setup, PIF Editor and Read Me, File Manager selected; Accessories, Games, StartUp and Applications minimised along the bottom of its workspace) active on the light grey desktop; `win31-running`, File Manager (the menus File, Disk, Tree, View, Options, Window and Help; a directory window with the drive bar, the directory tree and the file list, and the status bar) and Paintbrush (the menus File, Edit, View, Text, Pick, Options and Help; the Toolbox of eighteen tools `PaintToolbox`/`PaintTool`, the line-size box `LineSizeBox`, the palette of 28 colours `PaintPalette` and a picture) inactive behind Solitaire (the menus Game and Help; the deck, the four empty foundations and seven piles of `PlayingCard`s on its green table `Felt`), with Program Manager minimised on the desktop; and `win31-write`, Write (the menus File, Edit, Find, Character, Paragraph, Document and Help; a letter, the page number Page 1 beside the horizontal scroll bar) inactive behind its About box, which shows the Windows logo (`WindowsLogo`), the program's name, version and copyright, the licensee, the mode and the memory and system resources free. Every window lies inside the screen; exactly one window is active and on top of the others, its caption navy (`#000080`) with white text, the others' white with black text; a program's icon is the pack's own 32 × 32 icon above its name, with no frame; a minimised application stands on the desktop as its icon above its name; the Windows logo is the waving flag in red, green, blue and yellow, masked from SVG in the pack's stylesheet (`--mkd-windows-logo`), with the pack's `trademarks` notice naming Microsoft, Windows and the Windows logo; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `win31-screen` rendering `win31-desktop`. |
 | C25 | The `win31` pack MUST declare its period (R-PACK-031): the sixteen colours of the VGA palette Windows 3.1 reserved (black, `#800000`, `#008000`, `#808000`, `#000080`, `#800080`, `#008080`, `#c0c0c0`, `#808080`, `#ff0000`, `#00ff00`, `#ffff00`, `#0000ff`, `#ff00ff`, `#00ffff`, white) in both appearances, the light one the Windows Default scheme (a light grey desktop, a white application workspace) and the dark one a high-contrast scheme on a black desktop; its own 16 × 16 icons drawn in those colours and shown at 32 × 32 for Program Manager's programs (its icon names `ProgramManager`, `FileManager`, `ControlPanel`, `PrintManager`, `Clipboard`, `MSDOS`, `Setup`, `PIFEditor`, `ReadMe`, `Write`, `Paintbrush`, `Terminal`, `Notepad`, `Recorder`, `Cardfile`, `Calendar`, `Calculator`, `Clock`, `ObjectPackager`, `CharacterMap`, `MediaPlayer`, `SoundRecorder`, `Solitaire` and `Minesweeper` naming them) and Paintbrush's eighteen tools, the core icons `doc`, `doc.text`, `folder`, `printer`, `calendar`, `clock`, `number`, `pencil`, `paintbrush`, `gear`, `terminal`, `app`, `checkmark` and the four chevrons drawn as its own icons, and other icons as their words; pictures, a heat map's shades and a reaction's emoji reduced to the palette by dithering, charts in the VGA series colours; and every shared example of `shared/patterns/` shown in Windows 3.1's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box crossed when on, a search field as a plain edit control, a toast as a message box framed in navy in the middle of the screen, avatars, tags, calendar events and message bubbles as framed boxes, and an icon-only button whose icon is written as its word as a button as wide as the word. |
+| C26 | The `win95` pack, which has no requirement of its own, MUST show three examples of its own showing Windows 95 in the Windows Standard colour scheme on an 800 × 600 Super VGA screen in 256 colours, each a pattern of `shared/patterns/` with `"packs": ["win95"]`, device `desktop` (800 × 600), chrome `none` and a title starting "Windows 95: ", each a `Desktop` above the `Taskbar` (the `StartButton` first, a `TaskbarButton` per window in order, the active window's pressed, and the `Tray` with the `Clock`): `win95-desktop`, the teal desktop with My Computer, Network Neighborhood, Inbox, the Recycle Bin and My Briefcase down its left edge, My Computer open on 3½ Floppy (A:), (C:), (D:), Control Panel and Printers, and the Start menu open over the taskbar with the Windows 95 banner, Programs, Documents, Settings, Find, Help, Run... and Shut Down..., Programs' menu beside it, the Start button pressed and no window active; `win95-running`, Windows Explorer (the menus File, Edit, View, Tools and Help, the toolbar, the folder tree and the Details view, the status bar) and WordPad (the menus File, Edit, View, Insert, Format and Help, the toolbar and the format bar, the ruler `Ruler`, a letter in `RichEdit`) inactive behind Minesweeper (the menus Game and Help; the mine counter and timer `MineCounter`, the smiley `FaceButton` and the Beginner board of 81 `MineCell`s in a `MineField`) in front and active; and `win95-paint`, Paint (the menus File, Edit, View, Image, Options and Help; the tool box `PaintToolBox` of sixteen `PaintTool`s, the brush chosen, a picture on the grey `Workspace`, the colour box `ColorBox` of 28 colours and the status bar) active. Every window lies inside the desktop above the taskbar; the active window's caption is navy (`#000080`) and on top, the others' grey (`#808080`); every window's and taskbar button's icon is one of the pack's own; the Windows logo is the waving flag in red, green, blue and yellow, masked from SVG in the pack's stylesheet (`--mkd-windows-logo`) on the pack's glyph `windowsLogo`, drawn on the Start button (`StartButton` defaults to the icon `start`) and by `WindowsLogo`, with the pack's `trademarks` notice naming Microsoft, Windows and the Windows logo; the Start menu's banner defaults to Windows 95; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `win95-screen` rendering `win95-desktop`. |
+| C27 | The `win95` pack MUST declare its period (R-PACK-031): the twenty static colours Windows reserves in a 256-colour palette (black, `#800000`, `#008000`, `#808000`, `#000080`, `#800080`, `#008080`, `#c0c0c0`, `#c0dcc0`, `#a6caf0`, `#fffbf0`, `#a0a0a4`, `#808080`, `#ff0000`, `#00ff00`, `#ffff00`, `#0000ff`, `#ff00ff`, `#00ffff`, white) in both appearances, the light one the Windows Standard scheme as a 256-colour screen shows it (the teal desktop, the bevels' 3D light the face grey `#c0c0c0`, a tooltip cream `#fffbf0`) and the dark one the High Contrast Black scheme on a black desktop; its own 16 × 16 icons drawn in those colours and shown at 32 × 32 on the desktop, in folders and in the Start menu (the shell's, the applications', the Control Panel applets', the toolbars' and Paint's sixteen tools), every icon alias of the pack naming one of them, the core icons `doc`, `doc.text`, `doc.richtext`, `folder`, `printer`, `trash`, `gear`, `number`, `pencil`, `paintbrush`, `terminal`, `app`, `checkmark`, `envelope`, `tray`, `photo`, `questionmark.circle`, `globe`, `briefcase`, `desktopcomputer`, `clock`, `speaker`, `scissors`, `doc.on.doc`, `doc.on.clipboard`, `arrow.uturn.backward`, `xmark`, `square.and.arrow.down`, the text styles and alignments, `list.bullet` and the four chevrons drawn as its own icons, and other icons as their words; pictures, a heat map's shades and a reaction's emoji reduced to the palette by dithering, charts in the palette's colours; and every shared example of `shared/patterns/` shown in Windows 95's own forms with no variant or omission (R-PACK-031.C6): a segmented control as option buttons, a switch as a check box ticked when on, a search field as a plain edit control, a toast as a message box with a raised edge in the middle of the screen, avatars, tags, calendar events and message bubbles as framed boxes, chips and reactions square, and an icon-only button whose icon is written as its word as a button as wide as the word. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -1055,6 +1100,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.29 | 2026-11-29 | as built (#118): win95's examples and period — C26 (new: win95-desktop, win95-running, win95-paint, the Windows logo on the Start button), C27 (new: the twenty static colours of a 256-colour screen, own icons), TC-2 step 12, TC-3 |
 | 0.19.28 | 2026-11-29 | as built (#134): TC-2 step 1 — no pack is built desktop-only any more; irix has its running desktop and mimics |
 | 0.19.27 | 2026-11-29 | as built (#133): TC-2 step 1 checks a pack whose desktop is built ahead of its other examples (irix); TC-3 lists irix among the packs drawing a logo with a hand-written notice |
 | 0.19.26 | 2026-11-29 | as built (#117): the win31 system examples (Program Manager, File Manager with Paintbrush and Solitaire, Write's About box with the Windows logo) and the pack's VGA period (C24, C25 new); TC-2 step 11 and manual comparison, TC-3 (win31 draws a logo) |
@@ -1105,6 +1151,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.28 | 2026-11-29 | as built (#134): TC-2 step 1 — no pack is built desktop-only any more; irix has its running desktop and mimics |
 | 0.19.27 | 2026-11-29 | as built (#133): TC-2 step 1 checks a pack whose desktop is built ahead of its other examples (irix); TC-3 lists irix among the packs drawing a logo with a hand-written notice |
 | 0.19.26 | 2026-11-29 | as built (#117): the win31 system examples (Program Manager, File Manager with Paintbrush and Solitaire, Write's About box with the Windows logo) and the pack's VGA period (C24, C25 new); TC-2 step 11 and manual comparison, TC-3 (win31 draws a logo) |
 | 0.19.25 | 2026-11-29 | as built (#116): C22 (new), the nextstep examples nextstep-desktop, nextstep-running and nextstep-improv with the NeXT logo; C23 (new), its period in the four greys; TC-2 step 10 and manual, TC-3 (nextstep draws a logo, its notice by hand) |

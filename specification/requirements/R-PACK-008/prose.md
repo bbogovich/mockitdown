@@ -93,3 +93,16 @@ applications. The pack draws its own 32-point program icons in the VGA colours, 
 stylesheet put round them. The mimics are the accessories and games that came with Windows 3.1: File Manager,
 Paintbrush, Solitaire and Write; Write's About box shows the Windows logo, the waving flag of Windows 3.1, drawn from
 SVG in the stylesheet. Windows 3.1 had no dark mode; the dark appearance is a high-contrast scheme on a black desktop.
+
+**Windows 95 (C26, C27).** The pack shows Windows 95 as Setup left it, in the Windows Standard colour scheme, on an
+800 × 600 Super VGA screen in 256 colours, the mode most Windows 95 machines ran; the examples follow the Windows 95
+screenshots on toastytech's GUI Gallery. A 256-colour screen gives the system only the twenty static colours of the
+palette (the sixteen VGA colours and four more), and applications the rest; the period palette is those twenty, so the
+bevels' light edge, `#dfdfdf` in the scheme, is drawn in the face grey, and the tooltip's pale yellow is the palette's
+cream, as a 256-colour screen showed them. Pictures are dithered to the levels of those colours, which comes close to
+the halftone palette of the time. High colour was rejected as the period because it would leave the shared examples'
+pictures and pastel hues unchanged, which most Windows 95 screens could not show. The desktop holds the shell's own
+icons down its left edge and the taskbar along its bottom; the Start button carries the Windows logo, the waving flag
+drawn from SVG in the stylesheet, and the Start menu's banner reads Windows 95. The mimics are the programs that came
+with Windows 95: Windows Explorer, WordPad, Minesweeper and Paint. The dark appearance is the High Contrast Black
+scheme Windows 95 shipped.

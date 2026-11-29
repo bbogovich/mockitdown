@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -159,6 +159,34 @@ Automated, grown by each pack issue that builds a system's examples:
    32 points wide, painted red, green, blue and yellow. `period.spec.mjs` checks the palette, icons, pictures and
    controls of C25 for the pack (C24, C25).
 
+12. `win95` (C26, C27): `python/tests/test_retro_packs.py` (`Win95PackTests`): the pack's own examples are, in index
+   order, `win95-desktop`, `win95-running` and `win95-paint`, each with `packs: ["win95"]`, device `desktop`, chrome
+   `none`, a title starting "Windows 95: " (the mimics naming Explorer, WordPad and Minesweeper, and Paint), the parts
+   C26 names, no colour but the twenty of C27, no window active on the desktop and exactly one in the others, a
+   taskbar button per window with the active one's pressed, 81 mine cells and two counters, rendering light and dark
+   without a diagnostic; the conformance case `win95-screen` renders the desktop; the screen is 800 × 600; the period
+   of C27 with its own icons, every icon alias naming one of them, `DesktopIcon("My Computer", systemImage:
+   "my.computer")` drawing `win95:computer`, every glyph filled only with palette colours or the current colour, every
+   token colour of both appearances and every colour written in the stylesheet one of the twenty, the light Windows
+   Standard colours of C26, the dark desktop black and its map, menu, callout, workspace, counter and mine colours its
+   own; `MineField`, `MineCell`, `MineCounter`, `FaceButton`, `PaintToolBox`, `PaintTool`, `ColorBox`, `Ruler`,
+   `WindowsLogo`, `RichEdit` and `Workspace` with samples; the logo of C26 (`StartButton()` and `WindowsLogo()`
+   drawing `win95:windowsLogo`, the stylesheet's `--mkd-windows-logo` SVG mask, the Start menu's banner Windows 95) and
+   the notice; no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops'
+   bodies and no longer speaks of a neutral glyph. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: win95
+   …"), light and dark: each example's frame is 800 × 600, the desktop teal (black in dark), the taskbar 28 points
+   high along the screen's whole bottom, face grey (black), with a clock; the Start button first, labelled Start, its
+   logo 16 points wide masked from SVG and painted red, green, blue and yellow; every window inside the desktop above
+   the taskbar with a `win95:` caption icon, in light its caption navy when active and grey otherwise, the active one
+   on top; the taskbar's buttons are the windows' titles in order, each with a `win95:` icon, the active window's
+   pressed; the desktop's five icons in order down the left edge drawn as `win95:` icons, My Computer inactive with its
+   menus and five `win95:` file icons, the Start button pressed, the banner Windows 95, the seven Start menu items with
+   their own icons, the menu at the screen's left above the taskbar and Programs' menu beside it; Exploring - (C:),
+   Letter - WordPad and Minesweeper in that order, only Minesweeper active, their menus, the ruler, 81 cells, two
+   three-digit counters red on black and the `win95:smiley` face; Paint's one active window with its menus, sixteen
+   `win95:` tools, 28 colours and the grey (black) workspace. `period.spec.mjs` checks the palette, icons, pictures
+   and controls of C27 for the pack (C26, C27).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -173,4 +201,6 @@ Digital Webster, the window list) and the NeXTSTEP 3.3 ones on toastytech's NeXT
 chat, dashboard, settings, product page and kanban board (C22, C23); for `win31`, which has none either, the
 Windows 3.1 screenshots (the default desktop, Program Manager, File Manager, the accessories, the games and the
 logo) on toastytech's Windows 3.1 pages, with the shared calendar, chat, dashboard, settings, product page,
-kanban board, sign-in, wizard and mail client (C24, C25).
+kanban board, sign-in, wizard and mail client (C24, C25); for `win95`, which has none either, the Windows 95
+screenshots (the desktop, the Start menu, Explorer, WordPad, Paint, Minesweeper and the logo) on toastytech's
+Windows 95 pages, with the same shared examples (C26, C27).

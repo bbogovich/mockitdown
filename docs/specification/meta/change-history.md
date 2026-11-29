@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.29 | 2026-11-29 | `PACK.1` | as built (#118): win95's examples and period (R-PACK-008 C26, C27) |
 | 0.19.28 | 2026-11-29 | `PACK.1`, `PACK.5` | irix examples (#134): R-PACK-033 C7, C8, C9 and TC-1 as built (the Desks Overview's menu bar, System Manager's parts and colours, irix-running and the mimics); R-PACK-008 TC-2 step 1 |
 | 0.19.27 | 2026-11-29 | `PACK.1`, `PACK.5` | irix pack as built (#133): R-PACK-033 corrected (modules, the default scheme's colours, 4Dwm title bar, icons, Motif controls, Directory View and Desks Overview, elements, period, logo and notice, no partial); R-PACK-008 TC-2, TC-3 |
 | 0.19.26 | 2026-11-29 | `PACK.1` | win31 system examples (#117): R-PACK-008 C24 (new) win31-desktop, win31-running and win31-write with the Windows logo in Write's About box, C25 (new) its period in the sixteen VGA colours, TC-2 step 11, TC-3 |

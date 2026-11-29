@@ -4,7 +4,7 @@ title: Period-faithful examples in system packs
 status: implemented
 version: 0.19.25
 date: 2026-11-29
-issue: 117
+issue: 118
 ---
 
 # R-PACK-031 — Period-faithful examples in system packs
@@ -13,6 +13,7 @@ issue: 117
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.25 | 2026-11-29 | implemented | #118 | win95 declares its period: the twenty static colours, own icons, text fallback, dither-palette; period rules in its stylesheet, no variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.25 | 2026-11-29 | implemented | #117 | win31 declares its period (R-PACK-008.C25, #117): the sixteen VGA colours, own icons, text fallback, dither-palette, the period rules in pack.css | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.25 | 2026-11-29 | implemented | #117 | win31 declares its period (R-PACK-008.C25): sixteen VGA colours, own icons, text fallback, dither-palette, period rules in pack.css | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #116 | C10 (#116): a palette of greys only dithers the picture's grey in both renderers (period-d); nextstep passes the period audit | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.117
+impl_version: 0.3.118
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -431,6 +431,47 @@ omission. The gallery examples, all with `packs: ["win31"]`, device `desktop` an
 with `.offset`, the active one last. `python/examples/site/docs/retro/win31.md` opens with all three in place of its
 former Program Manager section. Tests: IT-75, IT-77, IT-78.
 
+## Windows 95 — `shared/packs/win95/` (R-PACK-008.C26, C27)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. It draws Windows 95 in the
+Windows Standard colour scheme on an 800 × 600 Super VGA screen in 256 colours (device `desktop`, 640 × 480 until
+#118), compared with the Windows 95 screenshots on toastytech's GUI Gallery. Only the twenty static colours of the
+256-colour system palette are painted: every colour token of both appearances and every colour written in
+`pack.css` is one of them. The light set replaces `#dfdfdf` (the 3D light, in every bevel token), `#ffffe1` (tooltip,
+note), `#ffff80` (folder), `#ff8000` and `#e8590c` with palette colours, and sets `menu-sel`; the dark set, High
+Contrast Black, defines `callout`, `color-orange` and `menu-sel` rather than take `base`'s. New tokens: `paint-workspace`,
+`led-bg`, `led-fg`, `mine-1` … `mine-8`, `mine-exploded`, `ruler-bg` and the logo's `logo-red`, `logo-green`,
+`logo-blue`, `logo-yellow` and `logo-frame`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The Windows logo | `StartButton` (default icon `start` → the glyph `windowsLogo`), `WindowsLogo()` (role `icon`) | the glyph's `svg`, 16 × 14 points, masked by `--mkd-windows-logo` (win31's inline SVG of the waving flag and its trailing squares); the frame colour behind four `linear-gradient` panes in the logo tokens |
+| The Start menu | `StartMenu` (defaults `Windows`, `95`), `StartMenuItem` | the banner as before; items 38 points high with 32-point icons |
+| Icons | the `icons` aliases (`my.computer` → `computer` …), `period.icons` | 89 own 16 × 16 pixel glyphs in palette colours (`fill` per colour, `crispEdges`), 32 × 32 on `DesktopIcon`, large `FileIcon`, `ControlPanelItem` and `StartMenuItem`; Paint's tools and some accessories copied from `win31`'s; the check mark the system's 7 × 7 tick placed pixel for pixel in the 13-point box |
+| Windows | `Window` | the caption's 16-point icon, then the title, Minimize and Maximize (`order`) and Close; windows and the Start menu above the desktop icons (`z-index`) |
+| WordPad | `Ruler` (divider, kind `ruler`), `RichEdit` (textfield, variant `richedit`) | tick marks by gradients on the white band; Times New Roman on white in a sunken well, the text's line breaks kept |
+| Minesweeper | `MineCounter` (text, variant `led`), `FaceButton` (button, variant `face`, the glyph `smiley`), `MineField` (grid, variant `minefield`), `MineCell` (label, variant `minecell`, kinds `hidden`, `flag`, `open`, `n1` … `n8`, `mine`, `exploded`) | red digits on black; the sunken panel holding the counters and the face (`:has`); 16-point cells, raised when hidden, the count in its colour token, the flag and mine drawn by gradients |
+| Paint | `PaintToolBox` (grid, variant `painttools`), `PaintTool` (button, variant `painttool`), `Workspace` (zstack, variant `paint`), `ColorBox` (swatches, variant `paint`) | sixteen raised 25-point tools in two columns above the sunken options box (`::after`), the chosen one pressed and dithered; the grey workspace round the white canvas; the current colours (`::before`) beside 14 × 2 sunken swatches |
+| Period rules | — | as `win31`'s, in this pack's tokens: dithered heat maps and reactions, opaque chart areas, framed avatars, tags, events, Gantt bars and bubbles; option-button segmented controls; a `Toggle` as a check box ticked when on; a toast as a message box with a raised border in the middle of the screen; square chips and reactions; a plain search field (its icon hidden); text-fallback icon buttons as wide as the word |
+
+A screen with chrome `none` has no border, so its content is exactly the device's 800 × 600; the root `VStack`
+holding the `Taskbar` fills it and the `Desktop` takes what the taskbar leaves.
+
+The period: `palette` the twenty static colours for both appearances, `text` fallback and `dither-palette`
+pictures. `period.icons` maps `doc`, `doc.fill`, `doc.text`, `doc.richtext`, `folder`, `folder.fill`, `printer`,
+`trash`, `trash.fill`, `gear`, `number`, `pencil`, `paintbrush`, `terminal`, `app`, `macwindow`, `checkmark`,
+`envelope`, `tray`, `photo`, `questionmark.circle`, `globe`, `briefcase`, `desktopcomputer`, `clock`, `speaker`,
+`scissors`, `doc.on.doc`, `doc.on.clipboard`, `arrow.uturn.backward`, `xmark`, `square.and.arrow.down`, `bold`,
+`italic`, `underline`, the three text alignments, `list.bullet` and the four chevrons to the pack's glyphs; every
+`icons` alias names a glyph. `magnifyingglass` is left unmapped, so a search field shows no magnifier. A glyph whose
+name is a core icon's (`flag`, `list`) draws that icon too (R-PACK-031.C8). No shared example needed a variant or an
+omission. The gallery examples, all with `packs: ["win95"]`, device `desktop` and chrome `none`, each a `Desktop`
+above the `Taskbar`, windows placed with `.position`, the active one last:
+`shared/patterns/win95-desktop.mockitdown` (My Computer and the open Start menu; also the conformance case
+`win95-screen`), `win95-running.mockitdown` (Explorer and WordPad behind Minesweeper) and `win95-paint.mockitdown`.
+`python/examples/site/docs/retro/win95.md` opens with all three in place of its former desktop section. Tests: IT-75,
+IT-77, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -448,8 +489,8 @@ and `swiftui`, and `newton` (#71); `palm` (ACCESS and TCL, #72); the Microsoft p
 and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
 Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128); `lisa` draws the Apple logo as its Apple key since #111, `mac-classic` in its Apple
-menu since #112, `nextstep` the NeXT cube on the Dock since #116, and `win31` the Windows flag in its About
-boxes since #117. Tests: IT-78.
+menu since #112, `nextstep` the NeXT cube on the Dock since #116, `win31` the Windows flag in its About
+boxes since #117, and `win95` the Windows flag on its Start button since #118. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -945,3 +986,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.115 | 2026-11-29 | Windows 3.1 section: the light grey Windows Default desktop and every token a VGA colour, the Windows logo masked from SVG in the About boxes, the pack's own 16 × 16 program and Paintbrush tool icons shown at 32 points without a frame, Paintbrush's and Solitaire's elements, the period rules, the three examples; the notice paragraph names `win31` (#117) |
 | 0.3.116 | 2026-11-29 | SGI IRIX 6.5 section: the IRIX Interactive Desktop on the 1280 × 1024 screen, 4Dwm windows, the Toolchest, vector desktop icons, Motif controls with the thumbwheel, the Directory View and Desks Overview, the truecolor period, the SGI cube masked from SVG and its notice (#133) |
 | 0.3.117 | 2026-11-29 | SGI IRIX 6.5: the Desks Overview's menu bar, winterm and jot, System Manager's menu bar, bulleted categories, page and status line; the examples irix-running, irix-winterm, irix-jot and irix-system-manager (#134) |
+| 0.3.118 | 2026-11-29 | Windows 95 section: the 800 × 600 screen in the twenty static colours of 256-colour mode, the Windows logo masked from SVG on the Start button, 89 own pixel icons, WordPad's, Minesweeper's and Paint's elements, the period rules, the three examples; the notice paragraph names `win95` (#118) |
