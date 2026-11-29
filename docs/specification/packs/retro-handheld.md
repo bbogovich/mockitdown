@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.19.28
+spec_version: 0.21.0
 status: draft
 updated: 2026-11-29
 page_id: PACK.5
@@ -1345,6 +1345,150 @@ follow-up bug citing the clause).
 
 ---
 
+### R-PACK-034 — Salesforce Lightning Design System 2 pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018
+
+**Requirement.** Salesforce Lightning Design System 2 pack (F-3.C2, SRC-28).
+
+**Rationale.** SLDS is the design system of Salesforce's Lightning Experience; SLDS 2, with its Cosmos theme,
+moves its styling to global styling hooks (`--slds-g-*` CSS custom properties), which map one for one onto a
+pack's tokens. Mockups of Salesforce applications and of apps built on the platform need its page shell
+(global header and navigation bar), its record pages and its list views; those are the pack's examples.
+
+**Licences** (SRC-28#licences, ADR-26). SLDS's code is BSD 3-Clause and its icons CC BY-ND 4.0: the pack
+copies the icons it needs unchanged, with the licence's attribution beside them, and takes the styling hooks'
+values as its token values. A test keeps the copied files byte-identical to the originals.
+
+**Not in scope.** The Salesforce mobile app's own screens beyond its frame, Experience Cloud themes and the
+older SLDS 1 (Salesforce Lightning) look; Salesforce Sans is not bundled.
+
+Built in two issues: #140 the pack and `slds-record-page` (C1–C9, C11, C12 and C10's first example), #141
+`slds-list-view`, `slds-home` and the shared examples checked (the rest of C10).
+
+**R-PACK-034.TC-1 — The slds pack, automated**
+
+1. `python/tests/test_web_packs.py` (`SldsPackTests`): `slds`'s `pack.json` has the `framework`, `version` and
+   modules of C1, the device and chrome of C2, the tokens C3 names in light and dark with the Salesforce Sans
+   font stack first, every element C5 names with its role, a sample for each element of C6 that needs one, and
+   the `trademarks` notice of C8 (C1, C2, C3, C5, C6, C8).
+2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the
+   gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after
+   `prime` (R-PACK-008.TC-1) and the example site has its page (C6, C9, C11).
+3. `SldsIconTests`: every file in `shared/packs/slds/icons/` is listed in `icons/SOURCES.json` with its path in
+   the Salesforce icon set and the SHA-256 of the original, and its own SHA-256 matches; `icons/LICENSE.md`
+   names the icon set, Salesforce, Inc., "Creative Commons Attribution-NoDerivatives 4.0" with its URL and
+   "unmodified"; each icon the pack maps exists (C7).
+4. The gallery's `slds` Examples tab lists `slds-record-page`, `slds-list-view` and `slds-home` before the shared
+   examples, each rendering without a diagnostic, and every shared example renders in `slds` without one;
+   `SldsPackTests` checks each example's index entry and the parts it must show (C10).
+5. `typescript/tests/browser/web-packs.spec.mjs` (test "TC-1: slds …"), light and dark: `slds-record-page`
+   shows the global header with the logo drawn from the pack's stylesheet and no network request, the
+   navigation bar with the current tab underlined in the brand colour, the page header, the Path with its
+   current stage, and cards on the Cosmos background; icons are masks of the pack's files; the conformance case
+   `slds-record-page` exists and both variants match it (C3, C4, C7, C8, C12).
+
+**R-PACK-034.TC-M1 — The slds pack looks like Lightning Experience in SLDS 2**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and
+Examples, light and dark) beside SLDS 2's component documentation (https://www.lightningdesignsystem.com/)
+and screenshots of Lightning Experience in the Cosmos theme, and confirm that the colours, the page shell,
+the components and the examples are recognisable; record any difference in the issue as a finding (fixed in
+the same issue, or a follow-up bug citing the clause).
+
+**Realizes.** F-3 · **Decisions.** ADR-16, ADR-26
+
+| | Statement |
+|---|---|
+| C1 | The pack `slds` MUST imitate the Salesforce Lightning Design System 2 (SLDS 2) with its Cosmos theme, as Lightning Experience shows it, with `framework` naming "Salesforce Lightning Design System 2 · Cosmos theme, global styling hooks", `version` "2", the import modules `SLDS` and `Lightning`, and MUST be listed in the Web group after `prime` (R-PACK-008.C1, C9). |
+| C2 | Its default device MUST be `desktop` with chrome `browser`, like the other web kits, and `phone` MUST show the Salesforce mobile app's frame. |
+| C3 | Its light tokens MUST take their values from SLDS 2's global styling hooks (`--slds-g-color-*`, `--slds-g-spacing-*`, `--slds-g-radius-*`, `--slds-g-font-*`) as the design system publishes them for the Cosmos theme — at least the brand blue, the surface and container colours, the borders, the text colours, the error, warning and success colours, the radii and the shadow — and its dark tokens the values SLDS 2 publishes for its dark mode where it publishes them, else a derived dark set that keeps the same roles; each value MUST be recorded as built with the hook it comes from. Text MUST use `"Salesforce Sans"` first with system sans-serif fallbacks; the font is not bundled (ADR-16.C1). |
+| C4 | The page shell MUST be drawn as Lightning Experience draws it: `GlobalHeader` (the logo at the left, the global search in the centre, the favourites, help, setup, notifications and user avatar at the right) over `NavigationBar` (the App Launcher's waffle, the app's name and its tabs, the current tab underlined in the brand colour); a page sits on the Cosmos background below them. |
+| C5 | The pack MUST offer SLDS's components as its own elements over existing roles, at least: `GlobalHeader`, `NavigationBar`, `AppLauncher`, `PageHeader` (record, object-home and related-list variants, with its icon, title, fields and actions), `Card` (header with icon and actions, body, footer), `RecordLayout` and `RecordField` (label over value, read-only and edit), `Highlights` (the compact layout), `Path` (the sales path chevrons with its current and complete stages), `DataTable` (with row selection, sortable headers and row actions), `ListView` (the list view's header, filters and table), `Activity` and `ActivityItem` (the timeline), `Tabs` (default and scoped), `Badge`, `Pill`, `Avatar`, `Button` (neutral, brand, outline-brand, destructive, success; stateful; icon buttons), `ButtonGroup`, `Input`, `Combobox`, `Checkbox`, `Toggle`, `Radio`, `Textarea`, `DatePicker`, `Modal`, `Toast`, `Spinner`, `ProgressBar`, `Tooltip`, `Tree` and `VerticalNavigation`, each with its SLDS name and its role. |
+| C6 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and every element it lists MUST render without a diagnostic. |
+| C7 | Icons MUST be SLDS's own (ADR-26.D2): the utility icons, and the standard object icons on their coloured tiles, that the pack maps — at least those the core icon vocabulary names and those its elements and examples use (account, contact, opportunity, lead, case, task, event, home, search, settings, notification, help, add, close, edit, delete, chevrondown, chevronright, filter, refresh, apps) — each copied unchanged from the Salesforce icon set into `shared/packs/slds/icons/` and drawn as a CSS mask, coloured and sized by the stylesheet; the folder MUST hold `LICENSE.md` with the CC BY-ND 4.0 attribution (the icon set, Salesforce, Inc., the licence's name and URL, "unmodified"), and a test MUST check that every file there is listed with its source path and SHA-256 of the original. |
+| C8 | The Salesforce cloud logo MUST be drawn from SVG in the pack's own stylesheet (`--mkd-salesforce-logo`), never fetched (ADR-16.D4), at the left of `GlobalHeader`, and the pack MUST declare the `trademarks` notice "Salesforce, the Salesforce logo, Lightning and Salesforce Lightning Design System are trademarks of Salesforce, Inc." (R-PACK-008.C11, C13). |
+| C9 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
+| C10 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern of `shared/patterns/` with `"packs": ["slds"]`, device `desktop` and chrome `browser`: `slds-record-page` (an Opportunity record page: the global header and navigation bar, the record's page header with its Highlights fields and actions, the Path, a Details card beside an Activity timeline and related-list cards), `slds-list-view` (an Accounts list view: its page header with the list view switcher, filters and actions over a data table with selection and row actions) and `slds-home` (a Lightning app home page with cards: a chart placeholder, a task list and recent records); application content is invented (ADR-16.C2), and the example site's SLDS page MUST show `slds-record-page` and `slds-list-view`. Every shared example MUST render in `slds` without a diagnostic, its controls in SLDS's style. |
+| C11 | The example site MUST have a page for the pack in the Web section after PrimeVue, and the reference page and `shared/reference/slds.json` MUST be generated (R-PACK-012). |
+| C12 | The conformance corpus MUST hold the pack's own-element cases (R-REPO-004.C2) and a case `slds-record-page` rendering that pattern, generated by `python/tools/gen_conformance.py`. |
+| V1 | The pack's elements render without a diagnostic, its reference page and gallery entry exist, its record page is recognisably Lightning Experience in SLDS 2's Cosmos colours, its icons are SLDS's unmodified files with their attribution, and its logo and notice are present. |
+
+---
+
+### R-PACK-035 — Atlassian Design System pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018
+
+**Requirement.** Atlassian Design System pack (F-3.C2, SRC-28).
+
+**Rationale.** The Atlassian Design System is the design language of Jira, Confluence and the other Atlassian
+Cloud products, published as design tokens and the Atlaskit React components; its current visual refresh
+changes the colours, the typography (Atlassian Sans) and the icons. Mockups of Atlassian apps, and of apps
+that sit beside them in a team's tools, need its top and side navigation, the Jira board and issue view and the
+Confluence page; those are the pack's examples.
+
+**Licences** (SRC-28#licences, ADR-26). The npm packages declare Apache-2.0, but the Atlassian Design System's
+own licence restricts its use to Atlassian add-ons and forbids distribution and derivative works. mockitdown
+is not an add-on, so the pack copies no ADS file: its icons and logos are drawn anew, and its token values are
+the documented colours and sizes written as the pack's own tokens. Fidelity of the icons is checked by eye
+(TC-M1).
+
+**Not in scope.** The legacy (pre-refresh) ADS look, Trello and Bitbucket screens; Atlassian Sans is not
+bundled.
+
+Built in two issues: #142 the pack and `atlassian-board` (C1–C9, C11, C12 and C10's first example), #143
+`atlassian-page`, `atlassian-issue` and the shared examples checked (the rest of C10).
+
+**R-PACK-035.TC-1 — The atlassian pack, automated**
+
+1. `python/tests/test_web_packs.py` (`AtlassianPackTests`): `atlassian`'s `pack.json` has the `framework`,
+   `version` and modules of C1, the device and chrome of C2, the tokens C3 names in light and dark with the
+   Atlassian Sans font stack first, every element C5 names with its role, a sample for each element of C6 that
+   needs one, and the `trademarks` notice of C8 (C1, C2, C3, C5, C6, C8).
+2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the
+   gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after
+   `slds` (R-PACK-008.TC-1) and the example site has its page (C6, C9, C11).
+3. `AtlassianArtworkTests`: `shared/packs/atlassian/` holds only `pack.json` and `pack.css` (no copied icon or
+   logo file), the glyphs and logo masks are SVG written in those files, and each icon C7 names is drawn by the
+   pack (C7, C8).
+4. The gallery's `atlassian` Examples tab lists `atlassian-board`, `atlassian-page` and `atlassian-issue` before
+   the shared examples, each rendering without a diagnostic, and every shared example renders in `atlassian`
+   without one; `AtlassianPackTests` checks each example's index entry and the parts it must show (C10).
+5. `typescript/tests/browser/web-packs.spec.mjs` (test "TC-1: atlassian …"), light and dark: `atlassian-board`
+   shows the top navigation with the Jira logo drawn from the pack's stylesheet and no network request, the
+   side navigation with its selected item, four board columns holding issue cards with type icons, keys and
+   avatars, on the default surface in the theme's colours; the conformance case `atlassian-board` exists and
+   both variants match it (C3, C4, C7, C8, C12).
+
+**R-PACK-035.TC-M1 — The atlassian pack looks like the refreshed Jira and Confluence**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and
+Examples, light and dark) beside the Atlassian Design System's component documentation
+(https://atlassian.design/components) and screenshots of Jira and Confluence Cloud after the visual refresh,
+and confirm that the colours, the navigation, the components, the icons and the examples are recognisable;
+record any difference in the issue as a finding (fixed in the same issue, or a follow-up bug citing the clause).
+
+**Realizes.** F-3 · **Decisions.** ADR-16, ADR-26
+
+| | Statement |
+|---|---|
+| C1 | The pack `atlassian` MUST imitate the Atlassian Design System (ADS) in its current visual refresh — its design tokens, its Atlaskit React components and the refreshed typography and iconography — as Jira and Confluence Cloud show it, with `framework` naming "Atlassian Design System · Atlaskit, design tokens (visual refresh)", `version` naming the refresh, the import modules `Atlassian` and `Atlaskit`, and MUST be listed in the Web group after `slds` (R-PACK-008.C1, C9). |
+| C2 | Its default device MUST be `desktop` with chrome `browser`, like the other web kits. |
+| C3 | Its light and dark tokens MUST take their values from the colour, elevation, spacing, radius and typography tokens ADS documents for its light and dark themes (`color.background.*`, `color.text.*`, `color.border.*`, `color.icon.*`, `elevation.surface.*`, `space.*`, `radius.*`) — at least the brand and selected blues, the neutral surfaces and their raised and overlay elevations, the text and subtle text, the borders, and the danger, warning, success, discovery and information accents — written as the pack's own tokens (ADR-26.D3), each value recorded as built with the token it comes from. Text MUST use `"Atlassian Sans"` first, then `"Charlie Text"`, then system sans-serif fallbacks; fonts are not bundled (ADR-16.C1). |
+| C4 | The page shell MUST be drawn as the refreshed Jira and Confluence draw it: `TopNavigation` (the app switcher, the product logo and name, the search field in the centre, create, notifications, help, settings and the profile avatar) beside or over `SideNavigation` (the space or project header, its sections and items, the current item selected in the selected colour, nested items and an expandable page tree), the content on the default surface. |
+| C5 | The pack MUST offer ADS components as its own elements over existing roles, at least: `TopNavigation`, `SideNavigation`, `NavigationItem`, `PageHeader` (breadcrumbs, title, actions), `Breadcrumbs`, `Button` (default, primary, subtle, warning, danger, discovery; icon buttons; split buttons), `ButtonGroup`, `Textfield`, `TextArea`, `Select`, `Checkbox`, `Radio`, `Toggle`, `DatePicker`, `Avatar` and `AvatarGroup`, `Lozenge` (default, success, removed, in progress, new, moved; subtle and bold), `Badge`, `Tag`, `Banner`, `SectionMessage`, `Flag` (the toast), `InlineMessage`, `Modal`, `Popup`, `DropdownMenu`, `Tabs`, `DynamicTable`, `ProgressBar`, `Spinner`, `Tooltip`, `EmptyState`, the Jira board's `Board`, `BoardColumn` and `IssueCard` (summary, issue type icon, key, priority, assignee avatar, story points) and Confluence's `PageTree` and `PageTreeItem`, each with its ADS name and its role. |
+| C6 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and every element it lists MUST render without a diagnostic. |
+| C7 | Icons MUST be the pack's own drawings in ADS's refreshed icon style (16-point grid, rounded strokes), drawn as SVG in the pack's own files (ADR-26.D3): at least those the core icon vocabulary names and those its elements and examples use (the issue types story, task, bug, epic and subtask; the priorities highest to lowest; add, search, notification, help, settings, app switcher, chevrons, more, edit, delete, star, watch, link, attachment, comment, page, space, filter); no file is copied from `@atlaskit/icon` or atlassian.design. |
+| C8 | The Atlassian, Jira and Confluence logos MUST be drawn from SVG in the pack's own stylesheet (`--mkd-atlassian-logo`, `--mkd-jira-logo`, `--mkd-confluence-logo`), drawn anew rather than copied from `@atlaskit/logo` (ADR-26.D3), never fetched (ADR-16.D4), shown by `TopNavigation` for its product, and the pack MUST declare the `trademarks` notice "Atlassian, Jira, Confluence and their logos are trademarks of Atlassian Pty Ltd." (R-PACK-008.C11, C13). |
+| C9 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
+| C10 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern of `shared/patterns/` with `"packs": ["atlassian"]`, device `desktop` and chrome `browser`: `atlassian-board` (a Jira-like Scrum board: the top navigation, the project's side navigation, the board's header with sprint, filters and avatars, and columns To do, In progress, In review and Done holding issue cards), `atlassian-page` (a Confluence-like page: the top navigation, the space's side navigation with its page tree, breadcrumbs, the page title, byline, headings, a table, a panel and comments) and `atlassian-issue` (a Jira-like issue view: the issue's key, summary, description and activity beside its details panel of status, assignee, reporter, labels and priority); application content is invented (ADR-16.C2), and the example site's Atlassian page MUST show `atlassian-board` and `atlassian-page`. Every shared example MUST render in `atlassian` without a diagnostic, its controls in ADS's style. |
+| C11 | The example site MUST have a page for the pack in the Web section after SLDS, and the reference page and `shared/reference/atlassian.json` MUST be generated (R-PACK-012). |
+| C12 | The conformance corpus MUST hold the pack's own-element cases (R-REPO-004.C2) and a case `atlassian-board` rendering that pattern, generated by `python/tools/gen_conformance.py`. |
+| V1 | The pack's elements render without a diagnostic, its reference page and gallery entry exist, its board is recognisably Jira in ADS's refreshed colours, no ADS file is copied, and its logos and notice are present. |
+
+---
+
 ### R-PACK-031 — Period-faithful examples in system packs
 
 **Requires:** R-PACK-008, R-WEB-004
@@ -1510,6 +1654,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.21.0 | 2026-11-29 | New R-PACK-034: Salesforce Lightning Design System 2 pack; New R-PACK-035: Atlassian Design System pack |
 | 0.19.28 | 2026-11-29 | as built (#134): the Desks Overview's menu bar across its top; System Manager's menu bar, bulleted categories on #3e7188 (the chosen one's bullet #00aa55), its page on #ffffe7 and its status line; the examples irix-running, irix-winterm, irix-jot and irix-system-manager as drawn, the example site also showing System Manager; TC-1 step 4 checks them |
 | 0.19.27 | 2026-11-29 | as built (#133): modules IRIX, IndigoMagic, SGIMotif, SGI (Motif is cde's); the default scheme's colours recorded; 4Dwm title at the left after the window-menu button, resize-corner grooves; icon sizes and label colours; Motif controls; Directory View and Desks Overview parts; elements IconView, Desk, DeskWindow, SgiLogo, MenuBar, MenuTitle and modifiers submenu, highlighted; period truecolor/text/photo; the cube as an SVG mask, notice owned by Hewlett Packard Enterprise; no partial needed |
 | 0.19.25 | 2026-11-29 | as built (#116): C10, a palette of greys only dithers the picture's grey; TC-1 step 1 (period-d) |
@@ -1538,6 +1683,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.19.28 | 2026-11-29 | as built (#134): the Desks Overview's menu bar across its top; System Manager's menu bar, bulleted categories on #3e7188 (the chosen one's bullet #00aa55), its page on #ffffe7 and its status line; the examples irix-running, irix-winterm, irix-jot and irix-system-manager as drawn, the example site also showing System Manager; TC-1 step 4 checks them |
 | 0.19.27 | 2026-11-29 | as built (#133): modules IRIX, IndigoMagic, SGIMotif, SGI (Motif is cde's); the default scheme's colours recorded; 4Dwm title at the left after the window-menu button, resize-corner grooves; icon sizes and label colours; Motif controls; Directory View and Desks Overview parts; elements IconView, Desk, DeskWindow, SgiLogo, MenuBar, MenuTitle and modifiers submenu, highlighted; period truecolor/text/photo; the cube as an SVG mask, notice owned by Hewlett Packard Enterprise; no partial needed |
 | 0.19.25 | 2026-11-29 | as built (#116): C10, a palette of greys only dithers the picture's grey; TC-1 step 1 (period-d) |
 | 0.19.24 | 2026-11-29 | as built (#115): C3 title and menu pens; C5 the drag bar's lines, a blue active title; C6 the complemented highlight and the Amiga key masked from SVG; C11 the Calculator's keys, the Clock inactive; C12 (new) the period: four pens and the alert's red, own icons, dither-palette, the paint mimic kept to four pens, every shared example in the Workbench's forms; C13 (new) the pack's own 16 x 16 glyphs for its icons; TC-1 steps 3 and 7, TC-2 (new), TC-M1 |

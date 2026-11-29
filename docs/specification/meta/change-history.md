@@ -12,6 +12,8 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.21.0 | 2026-11-29 | `ADR.2`, `PACK.1`, `PACK.5` | New packs slds (Salesforce Lightning Design System 2, R-PACK-034) and atlassian (Atlassian Design System, R-PACK-035), ADR-26 (vendor artwork follows each design system's licence: SLDS icons copied unchanged under CC BY-ND 4.0, no ADS file copied), R-PACK-008 C1 and C13 (#140-#143; SRC-28); with #124's as-built fluent records R-PACK-008.CR-35 and ADR-16.CR-5 |
+| 0.20.0 | 2026-11-29 | `WEB.2`, `WEB.4`, `WEB.5` | R-TOOL-005.C13 no text selection during a drag; R-TOOL-003.C23 the left column's split; R-TOOL-002.C16 Add mockup; R-TOOL-015 new mockups from templates; R-WEB-008.C12 (SRC-27) |
 | 0.19.34 | 2026-11-29 | `PACK.1` | vista system examples (#123): R-PACK-008 corrected as built — C36 and C37 (new: Windows Vista's five examples on the 1024 x 768 screen, the Windows flag on the Start orb, the drawn aurora, the period in 32-bit colour), TC-2 step 17, TC-3 |
 | 0.19.33 | 2026-11-29 | `PACK.1` | as built (#122): winxp's system examples and period (R-PACK-008 C34, C35, TC-2 step 16, TC-3) |
 | 0.19.32 | 2026-11-29 | `PACK.1` | aqua system examples (#121): R-PACK-008 C32, C33 (new), TC-2 step 15, TC-3 |

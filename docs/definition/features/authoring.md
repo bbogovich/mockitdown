@@ -1,6 +1,6 @@
 ---
 title: "Features: authoring"
-def_version: 0.19.0
+def_version: 0.21.0
 status: approved
 updated: 2026-11-29
 page_id: FEAT.1
@@ -291,6 +291,7 @@ elements the pack inherits.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.21.0 | 2026-11-29 | C2 names the Salesforce Lightning Design System 2 and the Atlassian Design System packs (#140, #142; SRC-28) |
 | 0.19.0 | 2026-11-29 | SRC-26 (#133): an SGI IRIX pack — IRIX 6.5 Interactive Desktop (Indigo Magic) in the Retro group after win31, an operating-system pack with its trademark notice (R-PACK-033) |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.15.0 | 2026-11-28 | SRC-22: C16 and AC12, retro and handheld packs show a full desktop and application mimics |
@@ -304,6 +305,7 @@ AC9 added for C9 |
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Ant Design has shipped; the roadmap page now names the next packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.0 | 2026-11-29 | SRC-26 (#133): an SGI IRIX pack — IRIX 6.5 Interactive Desktop (Indigo Magic) in the Retro group after win31, an operating-system pack with its trademark notice (R-PACK-033) |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.15.0 | 2026-11-28 | SRC-22: C16 and AC12, retro and handheld packs show a full desktop and application mimics |
 | 0.13.0 | 2026-11-27 | components may not embed themselves (#84, SRC-20): F-4.C11/AC9; R-EVAL-005.C10 cycle detection replaces the depth limit for recursion, C11 depth backstop, TC-3 |

@@ -32,7 +32,7 @@ ADR-12 | decisions | active | 0.12.11 r1 | ADR.2 | Zero runtime dependencies in 
 ADR-13 | decisions | active | 0.12.11 r4 | ADR.2 | The shipped packs
 ADR-14 | decisions | active | 0.12.11 r1 | ADR.2 | Documentation sites build with Zensical
 ADR-15 | decisions | active | 0.10.8 r2 | ADR.1 | Annotation marks use CSS anchor positioning with an inline fallback
-ADR-16 | decisions | active | 0.16.0 r4 | ADR.2 | Retro packs imitate the real systems with their logos; easter-egg packs are original homages
+ADR-16 | decisions | active | 0.21.0 r5 | ADR.2 | Retro packs imitate the real systems with their logos; easter-egg packs are original homages
 ADR-17 | decisions | active | 0.12.11 r7 | ADR.2 | One repository for both variants, with shared assets
 ADR-18 | decisions | active | 0.12.12 r6 | ADR.2 | The web variant is a TypeScript port held to the Python output
 ADR-19 | decisions | active | 0.12.12 r7 | ADR.2 | The mockup element carries its code in a script child
@@ -43,6 +43,7 @@ ADR-22 | decisions | active | 0.12.12 r4 | ADR.3 | The edit-mode rendering exist
 ADR-23 | decisions | active | 0.12.12 r1 | ADR.3 | TypeScript releases under their own tags, as GitHub release assets
 ADR-24 | decisions | active | 0.12.12 r2 | ADR.2 | An import map of named libraries replaces import directories
 ADR-25 | decisions | active | 0.16.0 r0 | ADR.2 | System packs degrade shared examples by period rules, with per-pack variants
+ADR-26 | decisions | active | 0.21.0 r0 | ADR.2 | Vendor artwork follows each design system's licence
 ADR-3 | decisions | active | 0.12.11 r2 | ADR.1 | Integrate as a Python-Markdown extension and a superfences fence, without a MkDocs plugin
 ADR-4 | decisions | active | 0.12.11 r3 | ADR.1 | Packs are data mapped onto a fixed set of render roles
 ADR-5 | decisions | active | 0.12.11 r2 | ADR.1 | Static CSS replicas, no framework runtime, no scripts, no network
@@ -152,7 +153,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.19.34 r34 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.21.0 r36 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -178,6 +179,8 @@ R-PACK-030 | requirements | active | 0.19.17 r2 | PACK.1 | User guide: installat
 R-PACK-031 | requirements | active | 0.19.25 r2 | PACK.5 | Period-faithful examples in system packs
 R-PACK-032 | requirements | active | 0.17.5 r1 | PACK.5 | NLS faithful to the 1968 demonstration
 R-PACK-033 | requirements | active | 0.19.28 r2 | PACK.5 | SGI IRIX pack
+R-PACK-034 | requirements | active | 0.21.0 r0 | PACK.5 | Salesforce Lightning Design System 2 pack
+R-PACK-035 | requirements | active | 0.21.0 r0 | PACK.5 | Atlassian Design System pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup
@@ -197,10 +200,10 @@ R-REPO-002 | requirements | active | 0.13.7 r9 | REPO.1 | Shared assets are the 
 R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant after the move
 R-REPO-004 | requirements | active | 0.19.15 r12 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
-R-TOOL-002 | requirements | active | pending r6 | WEB.4 | The outline: mockitdown-outline
-R-TOOL-003 | requirements | active | pending r14 | WEB.4 | The composite designer and its test page
+R-TOOL-002 | requirements | active | 0.20.0 r6 | WEB.4 | The outline: mockitdown-outline
+R-TOOL-003 | requirements | active | 0.20.0 r14 | WEB.4 | The composite designer and its test page
 R-TOOL-004 | requirements | active | 0.13.10 r7 | WEB.4 | The gallery: mockitdown-gallery
-R-TOOL-005 | requirements | active | pending r7 | WEB.4 | Drag and drop onto the outline and the view
+R-TOOL-005 | requirements | active | 0.20.0 r7 | WEB.4 | Drag and drop onto the outline and the view
 R-TOOL-006 | requirements | active | 0.13.10 r5 | WEB.4 | New elements: sample arguments and first-text editing
 R-TOOL-007 | requirements | active | 0.13.18 r6 | WEB.4 | The inspector: mockitdown-inspector
 R-TOOL-008 | requirements | active | 0.13.18 r6 | WEB.4 | The code view: mockitdown-code
@@ -210,7 +213,7 @@ R-TOOL-011 | requirements | active | 0.19.3 r6 | WEB.5 | The canvas: mockitdown-
 R-TOOL-012 | requirements | active | 0.13.21 r5 | WEB.5 | Mockup frames: labels, moving, renaming and placement
 R-TOOL-013 | requirements | active | 0.14.0 r6 | WEB.5 | The active mockup and inactive previews
 R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas round trip
-R-TOOL-015 | requirements | draft | pending r1 | WEB.5 | New mockups from templates
+R-TOOL-015 | requirements | active | 0.20.0 r1 | WEB.5 | New mockups from templates
 R-WEB-001 | requirements | active | 0.19.12 r10 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.19.12 r10 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.12.12 r7 | WEB.2 | Development server
@@ -218,4 +221,4 @@ R-WEB-004 | requirements | active | 0.19.17 r20 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.12.12 r6 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.12.15 r3 | WEB.1 | TypeScript release builds on GitHub
-R-WEB-008 | requirements | active | pending r4 | WEB.2 | Designer demo and help pages
+R-WEB-008 | requirements | active | 0.20.0 r4 | WEB.2 | Designer demo and help pages

@@ -12,6 +12,8 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.21.0 | 2026-11-29 | `FEAT.1` | F-3.C2 names the Salesforce Lightning Design System 2 and Atlassian Design System packs (#140, #142; SRC-28) |
+| 0.20.0 | 2026-11-29 | `FEAT.3` | designer drag selection, the left split, and new mockups from templates (SRC-27) |
 | 0.19.0 | 2026-11-29 | `FEAT.1` | an SGI IRIX pack (SRC-26): IRIX 6.5 Interactive Desktop, the Indigo Magic look, as an operating-system pack (#133, #134) |
 | 0.18.0 | 2026-11-29 | `FEAT.3` | #132: the designer's own commands menu (SRC-25) |
 | 0.17.0 | 2026-11-28 | `FEAT.2`, `FEAT.3` | SRC-24: Designer header tab with the designer demo and its help screen (F-22; F-14.C5, F-18.C13) |

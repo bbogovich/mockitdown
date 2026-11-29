@@ -1,6 +1,6 @@
 ---
 title: "Design-tool components"
-spec_version: 0.19.1
+spec_version: 0.20.0
 status: draft
 updated: 2026-11-29
 page_id: WEB.4
@@ -936,6 +936,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.20.0 | 2026-11-29 | designer drag selection, the left column's split and new mockups from templates (#136, #137, #138; SRC-27) |
 | 0.19.1 | 2026-11-29 | as built (#132): C19 (parts, groups, arrows), C20 (another frame made active, menu kept in the window), C21 (click, Tab, a disabled entry, focus leaving), C22 (session.commandChoices, copy and cut, paste order), V2 (Component1, as Row is a base element), TC-4 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C18 the help-href attribute and the toolbar's Help link, TC-3 |
@@ -956,6 +957,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.19.1 | 2026-11-29 | as built (#132): C19 (parts, groups, arrows), C20 (another frame made active, menu kept in the window), C21 (click, Tab, a disabled entry, focus leaving), C22 (session.commandChoices, copy and cut, paste order), V2 (Component1, as Row is a base element), TC-4 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C18 the help-href attribute and the toolbar's Help link, TC-3 |
 | 0.13.20 | 2026-11-28 | as built (#41): Preview mode shows the mockups on the canvas and its list reveals each frame (C9) |

@@ -2,21 +2,21 @@
 id: F-3
 title: Framework design packs
 status: active
-version: 0.19.0
-rev: 8
+version: 0.21.0
+rev: 9
 page: FEAT.1
 slot: features
 order: 3
 family: authoring
-source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23, SRC-26]
-hash: 39fc160d90a1
+source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23, SRC-26, SRC-28]
+hash: dc8b3d5fe00e
 requires: [F-2]
 refs: [R-PACK-009, R-PACK-018]
 ---
 
 G1: A mockup must look like the framework the final application is built with, so reviewers judge a realistic screen rather than a generic wireframe.
 C1: A design pack provides the element vocabulary, design tokens, device chrome and stylesheet of one UI framework.
-C2: Packs are shipped for a neutral wireframe, a hand-drawn wireframe sketch, SwiftUI, Jetpack Compose (Android, Material 3), Windows with Fluent design (WinUI 3), GTK 4 (libadwaita), Qt 6 Widgets, Avalonia UI, KDE Plasma, Material UI (current major version), Angular Material, SAPUI5 (Fiori), Bootstrap, shadcn/ui, Ant Design, Tailwind Catalyst, IBM Carbon, GitHub Primer, Vuetify and PrimeVue / PrimeNG.
+C2: Packs are shipped for a neutral wireframe, a hand-drawn wireframe sketch, SwiftUI, Jetpack Compose (Android, Material 3), Windows with Fluent design (WinUI 3), GTK 4 (libadwaita), Qt 6 Widgets, Avalonia UI, KDE Plasma, Material UI (current major version), Angular Material, SAPUI5 (Fiori), Bootstrap, shadcn/ui, Ant Design, Tailwind Catalyst, IBM Carbon, GitHub Primer, Vuetify, PrimeVue / PrimeNG, the Salesforce Lightning Design System 2 and the Atlassian Design System.
 C3: Each framework pack offers the framework's native component names (for example Fluent's `InfoBar`) in addition to the portable core vocabulary shared by all packs.
 C4: Every pack offers the whole core vocabulary of the `base` pack (134 elements, R-PACK-009), each element drawn in the pack's own style or, where the pack defines none, inherited from `base`; a pack also declares its own elements, its framework's native components and variants, so that a framework pack offers between 142 and 275 elements in all, of which 8 (the sketch pack) to 154 are its own. Packs are grouped as the example site and the gallery list them: Core, Wireframe, Desktop, Web, Mobile and Retro.
 C5: The pack is chosen per mockup by a fence attribute, by an `import <Module>` line in the block, by the `@Screen(pack:)` directive, or by the site's default.

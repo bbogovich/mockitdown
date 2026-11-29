@@ -127,3 +127,14 @@ Media Player 11, Windows Photo Gallery and Windows Mail. Vista had search boxes 
 pack keeps on its own `SearchBox` and `StartSearch`; a shared example's search field is drawn as a plain edit control,
 as R-PACK-031.C5 asks of every pack with a period. The dark appearance is the pack's graphite colourisation, with a
 darker aurora.
+
+**Windows 11 (C38).** The `fluent` pack imitates the WinUI 3 controls of Windows 11 apps, so its system examples show
+Windows 11 itself, on the pack's own 1280 × 800 desktop, compared with the Windows 11 desktop screenshot of
+Wikipedia's article. Windows 11 is the present, so the pack declares no period and nothing is degraded (ADR-25.C2);
+faithfulness comes from the shell's parts, the logo and the icons. The wallpaper is drawn by the stylesheet after
+Bloom, Windows 11's default, never the picture. The Windows 11 logo on Start is drawn from SVG in the stylesheet, its
+four squares in the blues of the screenshot. The Start menu follows the current one: search, Pinned, Recommended and
+All in category view, the account and power at its foot. The mimics are Windows 11's own File Explorer, Microsoft
+Edge and Outlook, and the desktop with running applications shows them in a snap layout. Because `fluent` is also
+the pack of real WinUI and web mockups, the shell's elements and icons are additions with names of their own: a
+mockup that does not use them looks as it did before.

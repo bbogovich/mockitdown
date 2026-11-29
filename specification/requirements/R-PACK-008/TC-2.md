@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -342,6 +342,34 @@ Automated, grown by each pack issue that builds a system's examples:
    menus, seven toolbar buttons with own icons, own folder icons and the preview. `period.spec.mjs` checks the icons,
    pictures and controls of C37 for the pack (C36, C37).
 
+18. `fluent` (C38): `python/tests/test_modern_packs.py` (`FluentSystemTests`): the pack's own examples are, in index
+   order, `fluent-desktop`, `fluent-running`, `fluent-file-explorer`, `fluent-edge` and `fluent-outlook`, each with
+   `packs: ["fluent"]`, device `desktop`, chrome `none`, a title starting "Windows 11: " (the mimics naming File
+   Explorer, Microsoft Edge and Outlook), the parts C38 names, no colour written but the pack's own tokens, as many
+   taskbar buttons as windows in the same order, only the active window's pressed (none on the desktop, where the
+   Start menu is open), rendering light and dark without a diagnostic; the conformance case `fluent-screen` renders
+   the desktop; no period and no own screen size; its own colour icons, each alias naming its glyph and drawing it,
+   no glyph named like a shared icon, and the shared icons (`folder`, `gear`, `Home`, `Mail` …) still drawn from the
+   shared set; the light logo and Bloom colours of C38; every colour token of the light appearance defined in the
+   dark one, the dark Bloom its own; no `data-appearance` in the stylesheet; the shell's elements with their roles
+   and samples; the logo (`StartButton()` and `WindowsLogo()` drawing `fluent:windowsLogo`, the stylesheet's
+   `--mkd-windows-logo` SVG mask painted with the two logo tokens) and the notice; the Start menu with its search,
+   sections, at least twelve pinned apps, the account and power; the example-site page holds both desktops' bodies.
+   `SystemExamplesTests` lists `fluent` (step 1). `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2:
+   fluent …"), light and dark: each example's frame is 1280 × 800, the desktop a gradient holding the Bloom's sky and
+   deepest blue in light and not in dark, the taskbar 48 points high across the screen's bottom, its apps centred
+   with Start first and the search box, the weather at the left, the tray and the clock (time over date) at the
+   right edge, the pinned apps own icons; the logo at least 18 points wide masked from SVG and painted in the two
+   logo blues; every window inside the desktop above the taskbar, at most one active and on top, the taskbar buttons
+   the windows' titles in order with the active one's pressed and its indicator 16 points long (6 otherwise), each an
+   own icon; the Recycle Bin (`fluent:recycleBin`) at the top left; on the desktop Start pressed, File Explorer
+   inactive on Home, the Start menu centred 8 to 16 points above the taskbar with its search, the sections Pinned,
+   Recommended and All, at least twelve pinned apps in rows (Edge first) and four categories, own icons throughout,
+   the user's picture and power; running: Microsoft Edge active on the left half (640 × 752), File Explorer and
+   Outlook in the right quarters (640 × 376), none with a round corner; File Explorer on This PC with its own tree
+   icons and the drives; Microsoft Edge with at least three tabs, the first selected, and the address; Outlook's app
+   bar of own icons with Mail chosen and at least five messages (C10, C38).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -369,4 +397,5 @@ pages, with the same shared examples (C32, C33); for `winxp`, which has none eit
 default desktop with the Start menu, My Computer with its task pane, Windows Media Player 8) on toastytech's Windows XP
 pages, with the same shared examples (C34, C35); for `vista`, which has none either, the Windows Vista screenshots (the
 desktop with the Sidebar, the Start menu, Explorer on a folder, Flip 3D) on toastytech's Windows Vista pages, with the
-same shared examples (C36, C37).
+same shared examples (C36, C37); for `fluent`, the Windows 11 desktop screenshot of Wikipedia's Windows 11 article (the
+Bloom wallpaper, the Start menu with Pinned, Recent and All, the centred taskbar with Start and search) (C38).

@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.123
+impl_version: 0.3.124
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -680,6 +680,34 @@ Sidebar, windows placed with `.position`, the active window last, then the `Task
 `python/examples/site/docs/retro/vista.md` opens with all five; its former desktop section is gone, and its Quick
 Launch component (`mockups/vista/shell.mockitdown`) uses the pack's own icons. Tests: IT-75, IT-77, IT-78.
 
+## Windows 11 — `shared/packs/fluent/` (R-PACK-008.C38, ADR-16.D5)
+
+`fluent` imitates WinUI 3 controls for app and web mockups; since #124 it also draws Windows 11 itself for its system
+examples, on the shared 1280 × 800 desktop (no `sizes` of its own). It declares no period (ADR-25.C2). Everything the
+shell needs is added under names of its own, so the WinUI elements, their styles and the shared icons are untouched:
+the new CSS selects only the new `data-el` names and `svg[data-icon^="fluent:"]`. New tokens, light and dark:
+`logo-light` `#2cc3fb` (read from the Start button in Wikipedia's Windows 11 desktop screenshot) and `logo-deep`
+`#0078d4`, the same in dark; the Bloom's `bloom-bg` `#9cbcd5` and `bloom-deep` `#033399` (read from the screenshot),
+`bloom-mid`, `bloom-light` `#55c5f4` and `bloom-haze` (a navy night in dark); `taskbar-bg`, `taskbar-fg`,
+`taskbar-hover`, `startmenu-bg`, `startmenu-stroke`, `start-tile` and `start-footer`. A pack modifier `.snapped()` sets
+`data-kind="snapped"`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The Windows 11 logo | `StartButton` (icon `start`), `WindowsLogo` | the glyph `windowsLogo` (four squares); its path transparent, the `svg` masked by `--mkd-windows-logo` (SVG data URL) and painted with a diagonal gradient from `logo-light` to `logo-deep` |
+| Bloom | `Desktop` | layered gradients: elliptical rings in the Bloom's blues read as curling ribbons around the lower centre, over a haze and the sky; no picture is shipped |
+| Icons | the `icons` aliases (`file.explorer` → `fileExplorer`, `edge` → `edgeBrowser`, `user.documents` → `documentsFolder` …) | 45 own vector glyphs in colour (`geometricPrecision`): the apps (Edge, Word, Excel, PowerPoint, Outlook, OneNote, Microsoft Store, File Explorer, Settings, Photos, Calculator, Clock, Paint, Notepad, Terminal, Snipping Tool, Get Started), File Explorer's places, folders, drives and files, the user's picture, the weather, Task View and Outlook's apps; no glyph or alias shares a name with a shared icon or an existing alias, which `test_shared_icons_unchanged` checks; the command bars keep WinUI's line icons |
+| Windows | `Window(…, systemImage:)` (`.variant(.inactive)`, `.snapped()`), `WindowTabs`, `WindowTab`, `NewTabButton`, `AddressBar`, `GroupHeader`, `FolderTile`, `StatusBar`, `AppRail`, `AppRailItem` | Mica with an 8-point corner and the large shadow; the minimize, maximize and close glyphs drawn by the title bar's `::after` from gradients; a window whose body starts with `WindowTabs` hides its icon and title and pulls the tabs up into its title bar; a snapped window has square corners and no shadow; a drive's `FolderTile` puts its capacity bar under the name (a grid) |
+| The taskbar | `Taskbar`, `WidgetsButton`, `TaskbarApps`, `StartButton`, `TaskbarSearch`, `TaskbarPin`, `TaskbarButton`, `NotificationArea`, `TrayIcon`, `Clock` | 48 points; `TaskbarApps` absolutely centred inside a `Taskbar` (in place elsewhere, so its gallery sample fits); 40-point buttons with labels hidden; a running app's indicator its `::after`, 6 points grey, 16 points accent when active; the search box a pill; the clock a list item, time over date |
+| The Start menu | `StartMenu`, `StartSearch`, `StartSection`, `PinnedApp`, `RecommendedItem`, `AppCategory`, `StartMenuFooter`, `UserButton`, `PowerButton` | a column; the sections' bodies wrap (eight pinned apps a row, recommended items two a row, the categories as framed tiles of four icons with the name below); the footer pinned to the bottom |
+
+The gallery examples, all with `packs: ["fluent"]`, device `desktop` and chrome `none`, each a `Desktop` with the
+Recycle Bin and Microsoft Edge at the top left, then the `Taskbar`: `shared/patterns/fluent-desktop.mockitdown` (the
+Start menu over File Explorer on Home; also the conformance case `fluent-screen`), `fluent-running.mockitdown`
+(Microsoft Edge snapped left, File Explorer and Outlook in the right quarters), `fluent-file-explorer.mockitdown`,
+`fluent-edge.mockitdown` and `fluent-outlook.mockitdown`. `python/examples/site/docs/packs/fluent.md` shows the
+desktop and the running applications after its introduction. Tests: IT-75, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -702,8 +730,10 @@ boxes since #117, `win95` the Windows flag on its Start button since #118, `maco
 its Apple menu since #119, `cde` the Solaris logo on its default backdrop since #120, `aqua` the blue gel Apple
 logo on its Apple menu since #121, `winxp` the XP flag on its start button, All Programs menu, Explorer's throbber
 and Windows Media Player since #122, its notice naming Windows XP, Windows Media, Internet Explorer and Outlook as well,
-and `vista` the Windows flag on its Start orb since #123, its notice naming Windows Vista, Aero, Windows Media, Internet
-Explorer and Windows Mail as well. Tests: IT-78.
+`vista` the Windows flag on its Start orb since #123, its notice naming Windows Vista, Aero, Windows Media, Internet
+Explorer and Windows Mail as well, and `fluent` the Windows 11 logo on Start since #124, its notice naming Windows 11,
+File Explorer, Microsoft Edge, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive and Microsoft Store as well. Tests:
+IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -1205,3 +1235,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.121 | 2026-11-29 | Mac OS X Aqua section: the 1024 × 768 screen in millions of colours, the Jaguar blues, the blue gel Apple logo masked from SVG on the Apple menu, 82 own icons in colour, the Dock and Finder icons without tiles, proxy icons, iTunes's Source list, Safari's bookmarks bar, the period rules, `SegmentedControl`'s positional items; `aqua` in the trademark paragraph (#121) |
 | 0.3.122 | 2026-11-29 | Windows XP section: the 800 × 600 screen in 32-bit colour, the XP flag masked from SVG on start, All Programs, Explorer's throbber and Windows Media Player, the drawn Bliss-like hill and sky, 85 own icons in colour, the Start menu's columns and All Programs cascade, Explorer's group headers, Outlook Express's folder bar and preview, Windows Media Player 8's skin, Paint, the period rules, Luna Noir's full colour set; `winxp` in the trademark paragraph (#122) |
 | 0.3.123 | 2026-11-29 | Windows Vista section: the 1024 × 768 screen in 32-bit colour, the Windows flag masked from SVG on the Start orb, the drawn aurora, 103 own icons in colour, the Start menu with the user's picture, Explorer's glass top, drive tiles, drawn thumbnails, the Sidebar's gadgets, Windows Media Player 11, Windows Photo Gallery, Windows Mail, the period rules, the graphite set's full colours; `vista` in the trademark paragraph (#123) |
+| 0.3.124 | 2026-11-29 | Windows 11 section: the fluent system examples on the 1280 × 800 desktop, the Windows 11 logo masked from SVG on Start, the drawn Bloom, the centred taskbar, the Start menu, windows with title-bar tabs and snap layouts, 45 own colour icons under names of their own, no period; the trademark paragraph names fluent's logo (#124) |
