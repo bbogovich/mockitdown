@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.116
+impl_version: 0.3.117
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -871,7 +871,9 @@ token set is a copy of the light one, so the stylesheet has no appearance branch
 | The Toolchest | `Toolchest` (card), `ToolchestMenu` (menu) | raised Motif titles with the drawer (`--irix-drawer`) at their right; an open menu's popup is in the flow beside its title when it stands alone and absolute at the Toolchest's right inside it; nested menus cascade with the `--irix-cascade` arrow |
 | Desktop icons | `HomeIcon`, `FolderIcon`, `FileIcon`, `CdromIcon`, `DumpsterIcon`, `CameraIcon`, `MicIcon` (labels with `kind` `file` or `device`) | the pack's vector glyphs at `--irix-icon` (56 points; `.iconSize(_:)` sets `data-size`, mapped to sizes 16–128); italic names, bold white for devices, pale yellow for files |
 | Directory View | `DirectoryView`, `IconView` (hstack), `ContentViewer` (vstack), a `TextField` and a vertical `Thumbwheel` | a grid of two columns: the menu bar, the path field (pink, the drop pocket `--irix-pocket` on its `::before`), the roller left of the teal icon view, the Content Viewer; the subtitle is placed along the bottom of the window above the body |
-| Desks Overview | `DesktopOverview`, `Desk` (card), `DeskWindow` (vstack) | desks in a row on `list-bg`, each a picture of the blue desktop holding outlines; `.selected()` outlined in `desk-current` |
+| Desks Overview | `DesktopOverview`, `Desk` (card), `DeskWindow` (vstack) | desks in a row on `list-bg` (the body wraps, so a `MenuBar` first spans its top), each a picture of the blue desktop holding outlines; `.selected()` outlined in `desk-current` |
+| winterm and jot | `WinTerm`, `JotWindow` (cards) | winterm's body white on black in `font-mono`; jot's a `MenuBar` over white; both keep their lines' spaces (`white-space: pre`) |
+| System Manager | `SystemManager` (card), a `MenuBar`, two `VStack`s of `Text` and `Link` | a grid of two columns, the menu bar across both; the panes are chosen with `:nth-child(n of :not([data-el="MenuBar"]))`, so the menu bar is optional: the categories on `manager-bg`, each link's bullet its `::before` in `bullet-off` (`bullet-on` when `data-selected`), the page in a serif face on `page-bg`; the subtitle is the status line, placed like the Directory View's count |
 | Motif controls | `Thumbwheel` (slider, variant `thumbwheel`), `OptionMenu` (select), `Alert` (dialog), `MenuBar`, `MenuTitle` | the wheel's ribs a `repeating-linear-gradient` under a shading gradient, its home button the control's `::after`; check boxes with the red check (`--irix-check`), diamonds `rotate: 45deg` filled `radio-on` |
 | The SGI logo | `SgiLogo` (icon, glyph `sgiLogo`), `AboutIrix` | `--mkd-sgi-logo`, an inline SVG of the cube's twelve edges as round-capped strokes, two of them broken where they pass under others, masks a `logo-1` to `logo-2` gradient on the glyph's `svg` and on the About window's body `::before` |
 
@@ -883,7 +885,10 @@ toast as a framed message box in the middle of the screen; no shared example has
 gallery example `shared/patterns/irix-desktop.mockitdown` (`packs: ["irix"]`, device `desktop`, chrome `none`; also
 the conformance case `irix-screen`) shows the Toolchest, the five desktop icons and the home folder in a Directory
 View; `python/examples/site/docs/retro/irix.md` shows it with the Motif controls, About This System, the System
-menu and the Desks Overview. `irix-running` and the application mimics follow in #134. The stylesheet repeats no
+menu and the Desks Overview. The pack's other examples (#134) are `irix-running` (the Desks Overview, jot inactive
+behind the active winterm, imgview minimised), `irix-winterm` (`uname -a` and `hinv`), `irix-jot` (a week's notes in
+front of the home folder's Directory View) and `irix-system-manager` (Hardware and Devices chosen); the example-site
+page also shows the running desktop and System Manager. The stylesheet repeats no
 six-line run of another pack's, so it includes no partial (R-PACK-033.C12).
 
 ## The contract tests — `tests/test_packs.py`
@@ -939,3 +944,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.114 | 2026-11-29 | NeXTSTEP 3.3 section: the four greys in both appearances (the dark set the greys turned round), the NeXT logo masked from SVG on the Dock's first tile, the pack's own 16 × 16 icons and the aliases naming them, `CategoryTile`, the period rules, the three examples; the picture filter takes a grey palette's grey; the notice paragraph names `nextstep` (#116) |
 | 0.3.115 | 2026-11-29 | Windows 3.1 section: the light grey Windows Default desktop and every token a VGA colour, the Windows logo masked from SVG in the About boxes, the pack's own 16 × 16 program and Paintbrush tool icons shown at 32 points without a frame, Paintbrush's and Solitaire's elements, the period rules, the three examples; the notice paragraph names `win31` (#117) |
 | 0.3.116 | 2026-11-29 | SGI IRIX 6.5 section: the IRIX Interactive Desktop on the 1280 × 1024 screen, 4Dwm windows, the Toolchest, vector desktop icons, Motif controls with the thumbwheel, the Directory View and Desks Overview, the truecolor period, the SGI cube masked from SVG and its notice (#133) |
+| 0.3.117 | 2026-11-29 | SGI IRIX 6.5: the Desks Overview's menu bar, winterm and jot, System Manager's menu bar, bulleted categories, page and status line; the examples irix-running, irix-winterm, irix-jot and irix-system-manager (#134) |

@@ -16,7 +16,10 @@ Silicon Graphics International with SGI's assets in 2009 and to Hewlett Packard 
 company in 2016. The import module is `SGIMotif`, not `Motif`, which already selects the `cde` pack.
 
 Built in two issues: #133 the pack and `irix-desktop` (C1–C8, C10–C12 and C9's first example), #134
-`irix-running` and the application mimics (the rest of C9).
+`irix-running` and the application mimics (the rest of C9). The examples' application content (a build in
+winterm, the hardware inventory of an Octane, a week's notes in jot, System Manager's hardware tasks) is invented
+in the style of the period (R-PACK-031.C7); the System Manager's colours were read from the reference's About This
+System screenshot.
 
 **Verification.** TC-1 (automated: definition, tokens, rendering, generated reference and gallery,
 period, logo and notice, conformance, key colours and parts), TC-M1 (visual comparison with the real

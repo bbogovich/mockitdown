@@ -12,7 +12,7 @@ Automated, grown by each pack issue that builds a system's examples:
    applications running) — and at least two application mimics among the pack's entries; each file
    exists, imports no module other than the pack's, and renders without an error diagnostic (C10). The
    test's list of built packs is C12's list once every pack is built (C12). A pack whose full desktop is built
-   ahead of its other examples (`DESKTOP_ONLY`, `irix` in #133) has its `-desktop` entry, imports only its own
+   ahead of its other examples (`DESKTOP_ONLY`; none since #134 built `irix`'s) has its `-desktop` entry, imports only its own
    modules and renders without an error diagnostic (C10).
 2. The pack's example-site page (`python/examples/site/docs/<group>/<pack>.md`) holds a mockup with the
    `-desktop` example's body and one with the `-running` example's body (C10).

@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.19.26
+version: 0.19.27
 date: 2026-11-29
-issue: 133
+issue: 134
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 133
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.27 | 2026-11-29 | implemented | #134 | irix joins SystemExamplesTests' PACKS and RUNNING: its running desktop and three application mimics (C10) | [Testing](../narrative/testing.md) |
 | 0.19.26 | 2026-11-29 | implemented | #133 | irix shipped after win31 in the Retro group with its trademark notice (C8, C9, C13) | [Packs](../narrative/architecture/packs.md) |
 | 0.19.26 | 2026-11-29 | implemented | #117 | C24, C25 for win31 (#117): win31-desktop, win31-running and win31-write on the 800 x 600 screen, the Windows logo masked from SVG in Write's About box, the VGA period with its own program and Paintbrush tool icons, the light grey Windows Default desktop; Win31PackTests, SystemExamplesTests, TC-2 win31 browser test, TrademarkTests | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.19.25 | 2026-11-29 | implemented | #117 | win31 system examples (C24, C25): Program Manager, File Manager with Paintbrush and Solitaire, Write's About box with the Windows logo masked from SVG; VGA period, own program and tool icons, light grey Windows Default desktop | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |

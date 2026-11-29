@@ -22,9 +22,19 @@ With the checks every retro pack shares (`RetroPackChecks` in `python/tests/test
    unpositioned desktop icons line up down its right edge; a desktop icon is an SVG whose size follows
    `.iconSize(_:)`; the `Thumbwheel` and the Directory View's roller are present; the cube logo is drawn on
    `AboutIrix` from the pack's own files with no network request (C2, C3, C4, C5, C6, C7, C11).
-4. The gallery's `irix` Examples tab lists (as built in #133 only `irix-desktop`; #134 adds the others) `irix-desktop`, `irix-running`, `irix-winterm`, `irix-jot` and
+4. The gallery's `irix` Examples tab lists `irix-desktop`, `irix-running`, `irix-winterm`, `irix-jot` and
    `irix-system-manager` before the shared examples, each rendering without a diagnostic, and the example site's
-   IRIX page shows `irix-desktop` and `irix-running` (R-PACK-008.TC-2) (C9).
+   IRIX page shows `irix-desktop` and `irix-running` (R-PACK-008.TC-2) (C9). `IrixPackTests` checks each example's
+   index entry (title starting "IRIX 6.5: " and naming the application it mimics), the parts it must show, no
+   colour written in the pattern, exactly one active window per desktop, winterm drawn over jot with a minimised
+   application and two desks in `irix-running`, and the System Manager's chosen category and colours (C7, C8, C9).
+   `retro-packs.spec.mjs` (test "TC-1: irix shows winterm in front of jot …"), light and dark: each example's frame
+   is 1280 × 1024 on the blue desktop with the Toolchest at its top left; every window lies inside the screen; exactly
+   one is active, khaki and on top, the others grey; the Desks Overview's menu bar and two desks, the current one
+   outlined in yellow; the minimised icon down the right edge; winterm white on black in the fixed-width font with the
+   session's commands; jot's menu bar over at least ten lines on white; System Manager's menu bar, the categories on
+   teal with only the chosen one's bullet green, the page on pale yellow at the right, and the status line along the
+   bottom (C4, C5, C7, C8, C9).
 5. `period.spec.mjs` runs for `irix`: a shared example shown in the pack paints only period colours and shows only
    the pack's own icons or the fallback (R-PACK-031.TC-1) (C10).
 6. The conformance case `irix-screen` exists and both variants match it; `test_no_duplicated_css_runs`
