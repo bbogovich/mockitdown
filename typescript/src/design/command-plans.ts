@@ -9,10 +9,10 @@
 import type * as A from "../core/syntax/ast.js";
 import { indentUnit, nodeCode, statementChildren, type EditRefusal, type EditResult } from "../core/syntax/edit.js";
 import { registry } from "../core/packs/registry.js";
-import { canContain, labelUnderstood, roleRule, rolesLoaded } from "../core/roles.js";
+import { canContain, holdsChildren, labelUnderstood, roleRule, rolesLoaded } from "../core/roles.js";
 import type { SyntaxTree, ViewNode } from "../core/syntax/tree.js";
 import { article, collectDeclarations, freeNames, freshIdentifiers, holderOf, notPlaced, pastedViews, usedIdentifiers } from "./session-helpers.js";
-import { COMPONENT_NAME, ELEMENT_NAME, WRAP_DEFAULT, type CommandName, type CommandPlan, type OpOf } from "./session-types.js";
+import { COMPONENT_NAME, ELEMENT_NAME, WRAP_DEFAULT, type CommandChoices, type CommandName, type CommandPlan, type OpOf } from "./session-types.js";
 
 /** What the planners read of the session: its selection, and whether a node of the active mockup is a container. */
 export interface PlanContext {
@@ -333,4 +333,38 @@ export function selectionCommands(ctx: PlanContext, tree: SyntaxTree, pack: stri
     }
     return false;
   };
+}
+
+/**
+ * What a host's prompt for the `{name}` of wrap, convert or extract component offers (R-EDIT-009.C13):
+ * for wrap, {@link WRAP_DEFAULT} and the pack's elements, in its order, that hold children, that the
+ * selection's parent may hold and that may hold every selected node; for convert, the pack's other
+ * elements of the one selected element's role; for extract component, the first `Component<n>` (from
+ * 1) that {@link planExtract} does not refuse as a name. Any other command, or a selection a command
+ * cannot take, offers no choices.
+ */
+export function planChoices(ctx: PlanContext, tree: SyntaxTree | null, pack: string, command: string): CommandChoices {
+  if (command === "extractComponent") {
+    let n = 1;
+    const called = new Set(tree?.nodes.map((x) => x.name) ?? []);
+    const structs = new Set(tree?.module.structs.map((st) => st.name) ?? []);
+    while (called.has(`Component${n}`) || structs.has(`Component${n}`) || packElement(pack, `Component${n}`)) n++;
+    return { value: `Component${n}`, choices: [] };
+  }
+  if (command !== "wrap" && command !== "convert") return { value: "", choices: [] };
+  const value = command === "wrap" ? WRAP_DEFAULT : "";
+  if (!tree || !registry.ids().includes(pack)) return { value, choices: [] };
+  const p = registry.get(pack);
+  if (command === "convert") {
+    const nodes = selectedNodes(ctx, tree);
+    const from = nodes.length === 1 && nodes[0]!.kind !== "if" ? p.element(nodes[0]!.name) : null;
+    if (!from) return { value, choices: [] };
+    return { value, choices: [...p.elements.keys()].filter((name) => name !== nodes[0]!.name && p.element(name)?.role === from.role) };
+  }
+  const nodes = placedSelection(ctx, tree);
+  if ("error" in nodes || !rulesFor(pack)) return { value, choices: [] };
+  const holder = holderOf(nodes[0]!.parent)?.name ?? null;
+  const choices = [...p.elements.keys()].filter((name) => holdsChildren(p, name) && canContain(p, holder, name).ok
+    && nodes.every((n) => canContain(p, name, n.name).ok));
+  return { value, choices };
 }

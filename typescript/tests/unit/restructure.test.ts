@@ -384,3 +384,59 @@ test("TC-2: session.run runs a command by name with its arguments, as the method
   assert.match(why(a.run("nope")), /^unknown command "nope"/);
   assert.match(why(a.run("wrap", {})), /not an element name/);
 });
+
+test("TC-3: session.commandChoices gives the prompt of wrap, convert and extract component its value and suggestions (C13)", () => {
+  const s = session(BUTTONS);
+  // Nothing selected: nothing to suggest; extract still offers a free name.
+  assert.deepEqual(s.commandChoices("wrap"), { value: "VStack", choices: [] });
+  assert.deepEqual(s.commandChoices("convert"), { value: "", choices: [] });
+  assert.deepEqual(s.commandChoices("extractComponent"), { value: "Component1", choices: [] });
+  assert.deepEqual(s.commandChoices("delete"), { value: "", choices: [] });
+  assert.deepEqual(s.commandChoices("nope"), { value: "", choices: [] });
+
+  // Two buttons in a VStack: the containers the VStack may hold that may hold a button, in the pack's order.
+  s.select([node(s, 'Button("A")'), node(s, 'Button("B")')]);
+  const wrap = s.commandChoices("wrap");
+  assert.equal(wrap.value, "VStack");
+  for (const name of ["VStack", "HStack", "ZStack", "ScrollView", "Group", "Card", "GroupBox", "Form", "Section"]) {
+    assert.ok(wrap.choices.includes(name), `${name} can wrap the buttons`);
+  }
+  for (const name of ["Text", "Button", "Grid", "List", "Row", "TabView", "NavigationStack"]) {
+    assert.ok(!wrap.choices.includes(name), `${name} cannot wrap the buttons there`);
+  }
+  assert.ok(wrap.choices.indexOf("VStack") < wrap.choices.indexOf("HStack") && wrap.choices.indexOf("HStack") < wrap.choices.indexOf("Card"), "the pack's order");
+  // Every suggestion is one wrap accepts.
+  for (const name of wrap.choices) {
+    const t = session(BUTTONS);
+    t.select([node(t, 'Button("A")'), node(t, 'Button("B")')]);
+    assert.equal(why(t.wrap(name)), "applied", name);
+  }
+
+  // Convert: the pack's other elements of the selection's role.
+  s.select([node(s, 'Button("A")')]);
+  assert.deepEqual(s.commandChoices("convert"), { value: "", choices: ["IconButton"] });
+  s.select([node(s, 'Text("Title")')]);
+  assert.deepEqual(s.commandChoices("convert"), { value: "", choices: [] });
+  s.select([node(s, "VStack")]);
+  assert.deepEqual(s.commandChoices("convert"), { value: "", choices: ["LazyVStack"] });
+  s.select([node(s, 'Button("A")'), node(s, 'Button("B")')]);
+  assert.deepEqual(s.commandChoices("convert"), { value: "", choices: [] }, "convert takes one node");
+
+  // Extract component: the first Component<n> that is not a struct, an element or a name the mockup calls.
+  const t = session(lines(
+    "struct Component1: View {",
+    "  var body: some View {",
+    '    Text("x")',
+    "  }",
+    "}",
+    "",
+    "VStack {",
+    "  Component1()",
+    "  Component2()",
+    '  Text("Title")',
+    "}",
+  ));
+  t.select([node(t, 'Text("Title")')]);
+  assert.deepEqual(t.commandChoices("extractComponent"), { value: "Component3", choices: [] });
+  assert.equal(why(t.extractComponent(t.commandChoices("extractComponent").value)), "applied");
+});

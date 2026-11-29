@@ -26,7 +26,7 @@ import { edit, nodeCode, stringLiteral, type EditIndex, type EditOp, type EditRe
 import { firstText } from "../core/syntax/sample.js";
 import { reparse, type SyntaxTree, type TextEdit, type ViewNode } from "../core/syntax/tree.js";
 import {
-  planConvert, planDuplicate, planExtract, planMove, planPaste, planUnwrap, planWrap, selectedNodes, selectionCommands,
+  planChoices, planConvert, planDuplicate, planExtract, planMove, planPaste, planUnwrap, planWrap, selectedNodes, selectionCommands,
 } from "./command-plans.js";
 import { checkDropIn, childrenIn, containerIn, dropPositionIn } from "./drop-checks.js";
 import { History } from "./history.js";
@@ -41,14 +41,14 @@ import {
 } from "./session-helpers.js";
 import {
   COMMANDS, HISTORY_LIMIT, WRAP_DEFAULT,
-  type CommandArgs, type CommandName, type CommandPlan, type CutResult, type DesignCommand, type DesignListener, type DesignNotification,
+  type CommandArgs, type CommandChoices, type CommandName, type CommandPlan, type CutResult, type DesignCommand, type DesignListener, type DesignNotification,
   type DesignSessionOptions, type DragSource, type DropCheck, type DropPosition, type DropZone, type FrameMeasure, type HistoryOptions,
   type MockupState, type OpOf, type Place, type Refused, type SelectAfter,
 } from "./session-types.js";
 
 export {
   COALESCE_MS, DESIGN_EVENTS, HISTORY_LIMIT, WRAP_DEFAULT,
-  type ChangeKind, type CommandArgs, type CommandName, type CutResult, type DesignCommand, type DesignListener, type DesignNotification,
+  type ChangeKind, type CommandArgs, type CommandChoices, type CommandName, type CutResult, type DesignCommand, type DesignListener, type DesignNotification,
   type DesignNotificationKind, type DesignSessionOptions, type DragSource, type DropCheck, type DropPosition, type DropZone, type FrameMeasure,
   type HistoryOptions, type Refused,
 } from "./session-types.js";
@@ -464,6 +464,20 @@ export class DesignSession {
       return onSelection(c);
     };
     return COMMANDS.map((c) => ({ ...c, enabled: enabled(c.name) }));
+  }
+
+  /**
+   * What a prompt for the `{name}` of `command` offers (C13): for wrap, `VStack` and the containers the
+   * pack accepts at the selection that accept it; for convert, the pack's other elements of the one
+   * selected element's role; for extractComponent, a free `Component<n>`; `{value: "", choices: []}`
+   * for any other command. The designer's commands menu fills its inline prompt from it.
+   */
+  commandChoices(command: string): CommandChoices {
+    const name = this.activeName;
+    const state = name === null ? null : this.state(name);
+    const tree = state && state.tree && state.tree.source === state.code ? state.tree : null;
+    const pack = name === null ? "base" : mockupPack(this.document, name) ?? "base";
+    return planChoices(this, tree, pack, command);
   }
 
   /**

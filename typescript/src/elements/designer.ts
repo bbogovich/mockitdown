@@ -2,7 +2,7 @@
  * `<mockitdown-designer>`: the composite designer (R-TOOL-003, A-WEB-5). It owns a design session
  * (R-EDIT-006) that its components join, and lays the design tools out in panels:
  *
- *   ┌ toolbar: mode switch · Undo, Redo · panel toggles · zoom · mockup, pack and device ────┐
+ *   ┌ toolbar: mode switch · Undo, Redo · Commands · panel toggles · zoom · mockup, pack, device ┐
  *   │ outline (240 px)  │                                    │ properties (260 px)          │
  *   │ gallery           │ the canvas, the active mockup      │                              │
  *   │                   │ editable                           │                              │
@@ -52,6 +52,10 @@
  * The gallery panel holds `mockitdown-gallery`
  * (R-TOOL-004) and the properties panel `mockitdown-inspector` (R-TOOL-007). A host naming its help
  * page in `help-href` (`helpHref`) gets a Help link (part `help`) at the end of the toolbar (C18). The
+ * toolbar's Commands button (part `commands`), a right-click, Shift+F10 or the ContextMenu key in the
+ * canvas or the outline open the commands menu (part `command-menu`) of every `session.commands` entry,
+ * Wrap in Stack, Convert To… and Extract Component… asking for their name in an inline prompt (part
+ * `command-prompt`) filled from `session.commandChoices` (C19-C22, designer-commands.ts). The
  * designer holds no editing rule of its own (A-WEB-5.K2).
  */
 
@@ -63,6 +67,7 @@ import { REVEAL_EVENT } from "../design/diagnostics.js";
 import { CANVAS_TAG, VIEW_EVENT, type CanvasElement } from "./canvas.js";
 import { CODE_TAG, type CodeElement } from "./code.js";
 import { designerHtml } from "./designer-css.js";
+import { DesignerCommands } from "./designer-commands.js";
 import { DesignerKeys } from "./designer-keys.js";
 import { copyLayout, DEFAULT_LAYOUT, drawLayout, makeResizable, updateLayout, type DesignerLayout, type DesignerLayoutUpdate } from "./designer-layout.js";
 import { drawAppearance, drawHelp, drawHistory, drawPreviewList, drawStatus, drawZoom, markPreview } from "./designer-toolbar.js";
@@ -123,11 +128,13 @@ export class DesignerElement extends Base {
   #appearance: PreviewAppearance | null = null;
   /** The keys forwarded to the session, and the clipboard (R-EDIT-008). */
   #keys: DesignerKeys;
+  /** The commands menu and its inline prompt (C19-C22). */
+  #commands: DesignerCommands;
   #el: {
     main: HTMLElement; left: HTMLElement; right: HTMLElement; leftEdge: HTMLElement; rightEdge: HTMLElement;
     view: HTMLElement; code: HTMLElement; previewList: HTMLElement; canvas: HTMLElement; zoom: HTMLSelectElement;
     appearance: HTMLElement; name: HTMLElement; pack: HTMLElement; device: HTMLElement;
-    undo: HTMLButtonElement; redo: HTMLButtonElement;
+    undo: HTMLButtonElement; redo: HTMLButtonElement; commands: HTMLButtonElement; menu: HTMLElement;
     diagnostics: HTMLElement; statusMessage: HTMLElement; breadcrumb: HTMLElement; dock: HTMLElement;
     editor: HTMLElement; outline: HTMLElement; gallery: HTMLElement; inspector: HTMLElement;
     problems: HTMLElement; problemsList: HTMLElement;
@@ -146,6 +153,7 @@ export class DesignerElement extends Base {
       appearance: q(".mkd-designer__appearance"), name: q(".mkd-designer__name"), pack: q(".mkd-designer__pack"),
       device: q(".mkd-designer__device"), diagnostics: q(".mkd-designer__diagnostics"),
       undo: q(".mkd-designer__undo"), redo: q(".mkd-designer__redo"),
+      commands: q(".mkd-designer__commands"), menu: q(".mkd-designer__menu"),
       breadcrumb: q(".mkd-designer__breadcrumb"), statusMessage: q(".mkd-designer__status-message"), dock: q(".mkd-designer__dock"),
       editor: q("mockitdown-editor"), outline: q("mockitdown-outline"), gallery: q("mockitdown-gallery"),
       inspector: q("mockitdown-inspector"), problems: q(".mkd-designer__problems"), problemsList: q(DIAGNOSTICS_TAG),
@@ -162,6 +170,16 @@ export class DesignerElement extends Base {
       },
       history: (which) => this.#history(which),
     });
+    this.#commands = new DesignerCommands({
+      element: () => this,
+      root: () => this.#root,
+      session: () => this.#session,
+      previewing: () => this.mode === "preview",
+      run: (command, args) => this.run(command, args),
+      copy: () => this.#keys.copy(),
+      cut: () => this.#keys.cut(),
+      paste: () => void this.#keys.pasteLast(),
+    }, this.#el.commands, this.#el.menu);
     this.#subscribe();
     for (const b of this.#root.querySelectorAll<HTMLElement>(".mkd-designer__modes [role=radio]")) {
       b.addEventListener("click", () => {
@@ -204,7 +222,11 @@ export class DesignerElement extends Base {
     const resize = { layout: () => this.#layout, update: (v: DesignerLayoutUpdate) => (this.layout = v), draw: () => this.#drawLayout() };
     for (const edge of [this.#el.leftEdge, this.#el.rightEdge]) makeResizable(edge, resize);
     for (const slot of this.#root.querySelectorAll("slot")) slot.addEventListener("slotchange", () => this.#giveSlotted(slot));
-    this.addEventListener("keydown", (e) => this.#keys.onKey(e));
+    this.addEventListener("keydown", (e) => {
+      if (!this.#commands.onKey(e)) this.#keys.onKey(e);
+    });
+    // C20: a right-click in the canvas or the outline opens the commands menu instead of the browser's.
+    this.addEventListener("contextmenu", (e) => this.#commands.onContextMenu(e));
     this.#el.breadcrumb.addEventListener("click", (e) => {
       const crumb = (e.target as Element).closest?.(".mkd-designer__crumb") as HTMLElement | null;
       if (crumb?.dataset.node) this.#session.select([crumb.dataset.node]);
@@ -511,6 +533,9 @@ export class DesignerElement extends Base {
     this.#el.code.hidden = mode !== "code" && !docked;
     this.#el.code.classList.toggle("mkd-designer__code--docked", docked);
     this.#el.dock.hidden = mode !== "design";
+    // C19, C21: the Commands button outside Preview mode; a mode change closes the menu.
+    this.#el.commands.hidden = mode === "preview";
+    this.#commands?.close(true);
     this.#el.dock.setAttribute("aria-pressed", String(this.docked));
     this.#el.previewList.hidden = mode !== "preview";
     this.#el.appearance.hidden = mode !== "preview";

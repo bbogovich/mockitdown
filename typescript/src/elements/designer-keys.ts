@@ -112,6 +112,35 @@ export class DesignerKeys {
     session.delete();
   }
 
+  /** Copy the selection, as Cmd/Ctrl+C does (R-EDIT-008.C3): for the commands menu (R-TOOL-003.C22). */
+  copy(): void {
+    const session = this.#host.session();
+    if (session.selection.length) this.#toClipboard(session.copy());
+  }
+
+  /** Cut the selection, as Cmd/Ctrl+X does (R-EDIT-008.C4): for the commands menu. */
+  cut(): void {
+    const r = this.#host.session().cut();
+    if (!("error" in r)) this.#toClipboard(r.text);
+  }
+
+  /**
+   * Paste for the commands menu (R-TOOL-003.C22): the text this designer copied or cut last, else the
+   * system clipboard's, so that a menu entry needs no clipboard permission after a copy.
+   */
+  async pasteLast(): Promise<void> {
+    const session = this.#host.session();
+    let text = this.#copied;
+    if (!text) {
+      try {
+        text = (await navigator.clipboard?.readText()) ?? "";
+      } catch {
+        text = "";
+      }
+    }
+    if (text && session === this.#host.session()) session.paste(text);
+  }
+
   /**
    * Write copied code to the system clipboard as `text/plain` (R-EDIT-008.C3). The designer keeps the
    * text too, for a paste where the clipboard cannot be read.

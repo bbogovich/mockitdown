@@ -123,6 +123,15 @@ export interface CommandArgs {
   section?: number;
 }
 
+/**
+ * What a host's prompt for a command's `{name}` offers (R-EDIT-009.C13): the value to prefill and the
+ * names to suggest.
+ */
+export interface CommandChoices {
+  value: string;
+  choices: string[];
+}
+
 /** The element wrap's menu entry and shortcut wrap in (R-EDIT-009.C9). */
 export const WRAP_DEFAULT = "VStack";
 

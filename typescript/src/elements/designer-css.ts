@@ -65,7 +65,20 @@ export const DESIGNER_CSS = `:host{display:block;position:relative;height:32rem;
 .mkd-designer__diagnostics{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:4px;padding:0 6px;cursor:pointer;white-space:nowrap}
 .mkd-designer__diagnostics:hover,.mkd-designer__diagnostics[aria-expanded="true"]{background:var(--mkd-designer-pressed-background,#e2e4ea)}
 .mkd-designer__problems{position:absolute;left:8px;bottom:28px;z-index:5;width:min(32rem,calc(100% - 16px));max-height:40%;overflow:auto;box-sizing:border-box;background:var(--mkd-designer-background,#fff);border:1px solid var(--mkd-designer-border,#d0d0d7);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.16)}
-.mkd-designer__problems[hidden]{display:none}`;
+.mkd-designer__problems[hidden]{display:none}
+.mkd-designer__menu,.mkd-designer__prompt{position:absolute;z-index:10;box-sizing:border-box;background:var(--mkd-designer-background,#fff);border:1px solid var(--mkd-designer-border,#d0d0d7);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.mkd-designer__menu{min-width:13rem;padding:4px 0;overflow:auto;outline:none}
+.mkd-designer__menu[hidden],.mkd-designer__toolbar button[hidden],.mkd-designer__prompt-error[hidden]{display:none}
+.mkd-designer__menu-item{display:flex;align-items:center;gap:16px;padding:2px 12px;line-height:20px;cursor:default;white-space:nowrap;outline:none}
+.mkd-designer__menu-item>[part="command-label"]{flex:1 1 auto}
+.mkd-designer__menu-item:focus,.mkd-designer__menu-item:hover:not([aria-disabled="true"]){background:var(--mkd-designer-menu-focus-background,#e2e4ea)}
+.mkd-designer__menu-item[aria-disabled="true"]{opacity:.45}
+.mkd-designer__menu-shortcut{font-size:11px;opacity:.7}
+.mkd-designer__menu-separator{height:1px;margin:4px 0;background:var(--mkd-designer-border,#d0d0d7)}
+.mkd-designer__prompt{display:flex;flex-direction:column;gap:4px;padding:8px;width:16rem}
+.mkd-designer__prompt label{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.mkd-designer__prompt input{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--mkd-designer-border,#d0d0d7);border-radius:4px}
+.mkd-designer__prompt-error{color:var(--mkd-designer-error-color,#d12f2f);font-size:12px}`;
 
 /** The designer's shadow-root markup: the style sheet, a radio per mode and a toggle per preview appearance. */
 export function designerHtml(modes: readonly string[], appearances: readonly string[]): string {
@@ -78,6 +91,7 @@ export function designerHtml(modes: readonly string[], appearances: readonly str
     + `<button type="button" class="mkd-designer__undo" part="undo" title="Undo (Cmd/Ctrl+Z)" disabled>Undo</button>`
     + `<button type="button" class="mkd-designer__redo" part="redo" title="Redo (Shift+Cmd/Ctrl+Z)" disabled>Redo</button>`
     + `</div>`
+    + `<button type="button" class="mkd-designer__commands" part="commands" aria-haspopup="menu" aria-expanded="false" aria-controls="mkd-designer-commands" title="Every command, also on a right-click in the canvas and the outline (Shift+F10)">Commands</button>`
     + `<button type="button" class="mkd-designer__toggle" part="toggle" data-panel="left" aria-pressed="true" title="Show or hide the outline and the gallery">Outline</button>`
     + `<button type="button" class="mkd-designer__toggle" part="toggle" data-panel="right" aria-pressed="true" title="Show or hide the properties">Properties</button>`
     + `<button type="button" class="mkd-designer__dock" part="dock" aria-pressed="false" title="Show or hide the code below the view">Dock code</button>`
@@ -110,6 +124,7 @@ export function designerHtml(modes: readonly string[], appearances: readonly str
     + `<span class="mkd-designer__status-message" part="status-message" role="status"></span>`
     + `<nav class="mkd-designer__breadcrumb" part="breadcrumb" aria-label="Path"></nav>`
     + `</slot></div>`
+    + `<div class="mkd-designer__menu" id="mkd-designer-commands" part="command-menu" role="menu" aria-label="Commands" tabindex="-1" hidden></div>`
     + `<div class="mkd-designer__problems" id="mkd-designer-problems" part="problems" role="dialog" aria-label="Diagnostics" hidden><${DIAGNOSTICS_TAG}></${DIAGNOSTICS_TAG}></div>`
     + `</div>`;
 }
