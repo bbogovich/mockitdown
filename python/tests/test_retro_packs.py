@@ -80,7 +80,7 @@ class AmigaPackTests(RetroPackChecks, unittest.TestCase):
     SAMPLED = ("WorkbenchScreen", "ScreenTitleBar", "Window", "Shell", "Requester", "GuruMeditation", "MenuStrip",
                "Menu", "Preferences", "Clock", "PropGadget", "StringGadget")  # C9
     EXAMPLE_NEEDLES = ("WorkbenchScreen", "ScreenTitleBar", "Window(", "DiskIcon", "DrawerIcon", "ToolIcon",
-                       "TrashcanIcon", "RamDiskIcon", "Shell", ".variant(.drawer)", ".inactive()")  # C9
+                       "TrashcanIcon", "RamDiskIcon", ".variant(.drawer)", ".inactive()")  # C9
     #: C3: the Workbench 1.3 palette.
     PALETTE = {"#0055aa", "#ffffff", "#000000", "#ff8800"}
     #: The window parts and the colour each takes, from C3 to C6.
@@ -178,6 +178,71 @@ class AmigaPackTests(RetroPackChecks, unittest.TestCase):
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")
         self.assertEqual(retro[retro.index("win2") + 1], "amiga")
+
+    #: C9, C11, R-PACK-008.C10: the pack's own examples, in gallery order.
+    EXAMPLES = ("amiga-desktop", "amiga-running", "amiga-paint", "amiga-basic")
+    #: What each example must show.
+    NEEDLES = {
+        "amiga-desktop": ('ScreenTitleBar() { Text("427552 free memory") }', 'DiskIcon("Workbench1.3")',
+                          'DiskIcon("Extras1.3")', "RamDiskIcon()", 'Window("Workbench1.3")', 'DrawerIcon("Utilities")',
+                          "TrashcanIcon()", 'Window("Utilities")', 'ToolIcon("Clock")', 'ToolIcon("Notepad")',
+                          'ToolIcon("Calculator")', ".variant(.drawer)", ".inactive()"),
+        "amiga-running": ("ScreenTitleBar()", 'DiskIcon("Workbench1.3")', "RamDiskIcon()", 'Window("Workbench1.3")',
+                          "TrashcanIcon()", 'Window("Notepad', 'Window("Calculator")', 'BoolGadget("=")', "Shell()",
+                          "Clock()", ".variant(.tool)", ".inactive()"),
+        "amiga-paint": ('ScreenTitleBar(title: "Harbour")', "Canvas {", "Pointer(.crosshair)", 'BoolGadget("CLR")',
+                        ".selected()", ".fill(.wbBlue)", ".fill(.wbWhite)", ".fill(.wbBlack)", ".fill(.wbOrange)"),
+        "amiga-basic": ('Window("BASIC")', 'Window("List")', "Canvas {", 'Text("FOR i = 1 TO 3")', 'Text("NEXT i")',
+                        ".stroke(.wbOrange", ".variant(.workbench)"),
+    }
+    #: The application each mimic imitates, named in its title.
+    MIMIC_TITLES = {"amiga-running": "Notepad", "amiga-paint": "Deluxe Paint", "amiga-basic": "AmigaBASIC"}
+
+    def test_system_examples(self):  # C9, C11, R-PACK-008.C10
+        index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
+        entries = [p for p in index if "amiga" in p.get("packs", [])]
+        self.assertEqual(tuple(p["id"] for p in entries), self.EXAMPLES)
+        for entry in entries:
+            with self.subTest(pattern=entry["id"]):
+                self.assertEqual(entry["packs"], ["amiga"])
+                self.assertEqual(entry["file"], entry["id"] + ".mockitdown")
+                self.assertEqual((entry.get("device"), entry.get("chrome")), ("desktop", "none"))
+                self.assertTrue(entry["title"].startswith("Amiga Workbench 1.3: "), entry["title"])
+                if entry["id"] in self.MIMIC_TITLES:
+                    self.assertIn(self.MIMIC_TITLES[entry["id"]], entry["title"])
+                src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+                for needle in self.NEEDLES[entry["id"]]:
+                    self.assertIn(needle, src)
+                for appearance in ("light", "dark"):
+                    res = render(src, RenderOptions(pack="amiga", device="desktop", chrome="none",
+                                                    appearance=appearance))
+                    self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
+
+    def test_examples_paint_only_the_four_pens(self):  # C3, C11: blue, white, black and orange, by token
+        for pid in self.EXAMPLES:
+            src = (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8")
+            with self.subTest(pattern=pid):
+                self.assertEqual(re.findall(r"#[0-9a-fA-F]{3,6}\b", src), [])
+                named = set(re.findall(r"\.(?:fill|stroke|foregroundColor|foregroundStyle|background|border)\(\.([A-Za-z]+)",
+                                       src))
+                self.assertLessEqual(named, {"wbBlue", "wbWhite", "wbBlack", "wbOrange"})
+
+    def test_disks_line_up_down_the_right_edge(self):  # C4: disks left unpositioned on the screens with icons
+        for pid in ("amiga-desktop", "amiga-running"):
+            src = (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8")
+            for line in src.splitlines():
+                if line.startswith("  DiskIcon(") or line.startswith("  RamDiskIcon("):
+                    self.assertNotIn(".position(", line, pid)
+            res = render(src, RenderOptions(pack="amiga", device="desktop", chrome="none"))
+            self.assertEqual(res.html.count('data-el="DiskIcon"'), 2, pid)
+            self.assertEqual(res.html.count('data-el="RamDiskIcon"'), 1, pid)
+
+    def test_example_site_page_shows_both_desktops(self):  # R-PACK-008.C10
+        page = (ROOT / "examples" / "site" / "docs" / "retro" / "amiga.md").read_text(encoding="utf-8")
+        for pid in ("amiga-desktop", "amiga-running"):
+            with self.subTest(pattern=pid):
+                body = (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8").strip()
+                self.assertIn(body, page)
 
 
 class Win1PackTests(RetroPackChecks, unittest.TestCase):
@@ -2207,9 +2272,9 @@ class SystemExamplesTests(unittest.TestCase):
 
     Each pack issue of R-PACK-008.C8 adds its pack to PACKS."""
 
-    PACKS = ("nls", "gsos", "win1", "gem", "geos", "riscos", "beos", "newton", "palm", "wince", "blackberry")
+    PACKS = ("nls", "gsos", "win1", "gem", "geos", "amiga", "riscos", "beos", "newton", "palm", "wince", "blackberry")
     #: Packs whose desktop with running applications is built (R-PACK-008.C10).
-    RUNNING = ("nls", "win1", "gem", "geos", "riscos", "beos", "newton", "palm", "wince", "blackberry")
+    RUNNING = ("nls", "win1", "gem", "geos", "amiga", "riscos", "beos", "newton", "palm", "wince", "blackberry")
 
     @classmethod
     def setUpClass(cls):

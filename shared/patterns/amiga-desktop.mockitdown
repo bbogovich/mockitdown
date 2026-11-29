@@ -1,0 +1,37 @@
+// The Amiga Workbench 1.3 desktop on the 640 x 256 PAL screen: the screen title bar with the free memory, the
+// Workbench and Extras disks and the RAM disk down the right edge, the Workbench disk's window (its drawers,
+// the Shell and the Trashcan) left inactive behind the Utilities drawer, open with the Workbench tools.
+import Amiga
+
+WorkbenchScreen() {
+  ScreenTitleBar() { Text("427552 free memory") }
+  DiskIcon("Workbench1.3")
+  DiskIcon("Extras1.3")
+  RamDiskIcon()
+  Window("Workbench1.3") {
+    DrawerIcon("System")
+    DrawerIcon("Utilities")
+    DrawerIcon("Prefs")
+    DrawerIcon("Expansion")
+    DrawerIcon("Empty")
+    ToolIcon("Shell")
+    TrashcanIcon()
+  }
+  .variant(.drawer)
+  .inactive()
+  .frame(width: 470, height: 190)
+  .position(x: 245, y: 130)
+  Window("Utilities") {
+    ToolIcon("Clock")
+    ToolIcon("Notepad")
+    ToolIcon("Calculator")
+    ToolIcon("CMD")
+    ToolIcon("Say")
+    ToolIcon("PrintFiles")
+    ToolIcon("GraphicDump")
+    ToolIcon("ShowConfig")
+  }
+  .variant(.drawer)
+  .frame(width: 440, height: 200)
+  .position(x: 290, y: 372)
+}

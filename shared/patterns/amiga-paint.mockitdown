@@ -1,0 +1,59 @@
+// A paint program in the style of Deluxe Paint on its own high-resolution screen: the screen title bar with the
+// picture's name and the pointer's position, a harbour at sunset drawn in the four pens, and the toolbox down
+// the right edge (brush sizes, the drawing tools in two columns, the rectangle tool chosen) above the palette.
+import Amiga
+
+WorkbenchScreen() {
+  ScreenTitleBar(title: "Harbour") { Text("x 412  y 188") }
+  Canvas {
+    Circle().fill(.wbOrange).frame(width: 96, height: 96).position(x: 400, y: 262)
+    Rectangle().fill(.wbWhite).frame(width: 150, height: 150).rotationEffect(.degrees(45)).position(x: 140, y: 250)
+    Rectangle().fill(.wbWhite).frame(width: 110, height: 110).rotationEffect(.degrees(45)).position(x: 250, y: 270)
+    Rectangle().fill(.wbBlack).frame(width: 576, height: 220).position(x: 288, y: 380)
+    Rectangle().fill(.wbOrange).frame(width: 200, height: 4).position(x: 400, y: 290)
+    Rectangle().fill(.wbOrange).frame(width: 140, height: 4).position(x: 400, y: 306)
+    Rectangle().fill(.wbOrange).frame(width: 90, height: 4).position(x: 400, y: 322)
+    Rectangle().fill(.wbWhite).frame(width: 120, height: 18).position(x: 160, y: 330)
+    Rectangle().fill(.wbWhite).frame(width: 4, height: 70).position(x: 160, y: 286)
+    Rectangle().fill(.wbWhite).frame(width: 40, height: 46).position(x: 184, y: 292)
+    Ellipse().fill(.wbWhite).frame(width: 110, height: 26).position(x: 220, y: 70)
+    Ellipse().fill(.wbWhite).frame(width: 70, height: 20).position(x: 270, y: 54)
+    Pointer(.crosshair).position(x: 412, y: 166)
+  }
+  .frame(width: 576, height: 490)
+  .position(x: 288, y: 267)
+  VStack(spacing: 2) {
+    Text("· • ● ⬤")
+    Grid(columns: 2, spacing: 0) {
+      BoolGadget("⁘").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("∿").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("╲").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("⌒").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("◣").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("∴").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("□").frame(minWidth: 28, maxWidth: .infinity).selected()
+      BoolGadget("○").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("⬭").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("⬠").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("⬚").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("A").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("#").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("✳").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("⊕").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("±").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("U").frame(minWidth: 28, maxWidth: .infinity)
+      BoolGadget("CLR").frame(minWidth: 28, maxWidth: .infinity)
+    }
+    Spacer()
+    Rectangle().fill(.wbOrange).frame(width: 40, height: 24).border(.wbWhite, width: 6)
+    Grid(columns: 2, spacing: 2) {
+      Rectangle().fill(.wbBlue).frame(width: 28, height: 22).border(.wbWhite, width: 1)
+      Rectangle().fill(.wbWhite).frame(width: 28, height: 22)
+      Rectangle().fill(.wbBlack).frame(width: 28, height: 22).border(.wbWhite, width: 1)
+      Rectangle().fill(.wbOrange).frame(width: 28, height: 22)
+    }
+  }
+  .padding(.vertical, 4)
+  .frame(width: 64, height: 490)
+  .position(x: 608, y: 267)
+}

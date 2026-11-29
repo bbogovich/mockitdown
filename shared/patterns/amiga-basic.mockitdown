@@ -1,0 +1,37 @@
+// A BASIC interpreter in the style of AmigaBASIC on the Workbench screen: its output window, titled BASIC,
+// drawing the program's boxes and circles, and the List window in front with the program being edited.
+import Amiga
+
+WorkbenchScreen() {
+  ScreenTitleBar() { Text("291448 free memory") }
+  Window("BASIC") {
+    Canvas {
+      Rectangle().stroke(.wbWhite, lineWidth: 2).frame(width: 160, height: 160).position(x: 100, y: 100)
+      Rectangle().stroke(.wbBlack, lineWidth: 2).frame(width: 120, height: 120).position(x: 100, y: 100)
+      Rectangle().stroke(.wbOrange, lineWidth: 2).frame(width: 80, height: 80).position(x: 100, y: 100)
+      Circle().stroke(.wbWhite, lineWidth: 2).frame(width: 90, height: 90).position(x: 470, y: 80)
+      Circle().stroke(.wbBlack, lineWidth: 2).frame(width: 60, height: 60).position(x: 470, y: 80)
+      Circle().stroke(.wbOrange, lineWidth: 2).frame(width: 30, height: 30).position(x: 470, y: 80)
+      Text("Box 3 of 3").position(x: 276, y: 152)
+    }
+  }
+  .variant(.drawer)
+  .inactive()
+  .frame(width: 632, height: 240)
+  .position(x: 320, y: 144)
+  Window("List") {
+    VStack(alignment: .leading, spacing: 0) {
+      Text("REM Boxes and circles").monospaced()
+      Text("CLS").monospaced()
+      Text("FOR i = 1 TO 3").monospaced()
+      Text("\u{a0}\u{a0}LINE (20*i,10*i)-(200-20*i,100-10*i),i,b").monospaced()
+      Text("\u{a0}\u{a0}CIRCLE (470,40),60-15*i,i").monospaced()
+      Text("\u{a0}\u{a0}LOCATE 10,30 : PRINT \"Box\";i;\"of 3\"").monospaced()
+      Text("NEXT i").monospaced()
+      Text("END").monospaced()
+    }
+  }
+  .variant(.workbench)
+  .frame(width: 440, height: 230)
+  .position(x: 240, y: 384)
+}

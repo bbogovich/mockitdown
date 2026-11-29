@@ -1,0 +1,74 @@
+// The Amiga Workbench 1.3 with applications running: the Notepad holding a letter in the active window, the
+// AmigaShell listing the Extras disk and the Calculator inactive beside it, the Clock, and the Workbench
+// disk's window behind them all.
+import Amiga
+
+WorkbenchScreen() {
+  ScreenTitleBar() { Text("382104 free memory") }
+  DiskIcon("Workbench1.3")
+  DiskIcon("Extras1.3")
+  RamDiskIcon()
+  Window("Workbench1.3") {
+    DrawerIcon("System")
+    DrawerIcon("Utilities")
+    DrawerIcon("Prefs")
+    ToolIcon("Shell")
+    TrashcanIcon()
+  }
+  .variant(.drawer)
+  .inactive()
+  .frame(width: 400, height: 150)
+  .position(x: 210, y: 104)
+  Window("Notepad - Letter") {
+    VStack(alignment: .leading, spacing: 0) {
+      Text("Dear Kate,")
+      Text("the new disks came today. Extras1.3")
+      Text("has the BASIC demos you asked for,")
+      Text("and the Clock keeps time at last.")
+      Text("See you at the club on Friday.")
+      Text("Tom")
+    }
+  }
+  .variant(.tool)
+  .frame(width: 340, height: 160)
+  .position(x: 180, y: 272)
+  Window("Calculator") {
+    Text("1988").frame(maxWidth: .infinity, alignment: .trailing)
+    Grid(columns: 4, spacing: 2) {
+      BoolGadget("7").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("8").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("9").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("CA").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("4").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("5").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("6").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("*").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("1").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("2").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("3").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("-").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("0").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget(".").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("=").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("+").frame(minWidth: 34, maxWidth: .infinity)
+    }
+  }
+  .variant(.tool)
+  .inactive()
+  .frame(width: 180, height: 170)
+  .position(x: 450, y: 282)
+  Shell() {
+    Text("1.Workbench1.3:> cd df1:")
+    Text("1.Extras1.3:> list")
+    Text("BasicDemos      Dir ----rwed 17-Oct-88")
+    Text("Tools           Dir ----rwed 17-Oct-88")
+    Text("ReadMe          612 ----rwed 17-Oct-88")
+    Text("1.Extras1.3:> ")
+  }
+  .inactive()
+  .frame(width: 380, height: 136)
+  .position(x: 200, y: 436)
+  Clock()
+  .frame(width: 130, height: 120)
+  .position(x: 572, y: 440)
+}
