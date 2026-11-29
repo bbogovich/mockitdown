@@ -2,8 +2,8 @@
 id: R-IMP-004
 title: Definition precedence
 status: active
-version: 0.12.0
-rev: 1
+version: 0.19.14
+rev: 2
 page: IMP.1
 slot: reqs
 order: 4
@@ -12,7 +12,7 @@ realizes: [F-4]
 constrained_by: [A-EVAL-1]
 decisions: [ADR-10]
 reverse_engineered: true
-hash: a9708a1c5f9a
+hash: 4c9d4c7c60e1
 refs: [R-EVAL-003, R-IMP-007]
 ---
 

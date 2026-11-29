@@ -2,8 +2,8 @@
 id: R-EVAL-003
 title: Name resolution for views
 status: active
-version: 0.13.24
-rev: 3
+version: 0.19.14
+rev: 4
 page: LANG.2
 slot: reqs
 order: 3
@@ -11,7 +11,7 @@ source: [SRC-2, SRC-12]
 realizes: [F-2, F-3, F-4]
 constrained_by: [A-EVAL-1, A-PACK-1]
 reverse_engineered: true
-hash: 6f4828f542de
+hash: f6103cdf65df
 refs: [M-VIEW-1, R-IMP-007]
 ---
 
@@ -24,5 +24,5 @@ C6: When `Color.<name>` appears where views are expected, the evaluator MUST pro
 C7: When a member access without parentheses (`view.modifier`) appears where views are expected, the evaluator MUST treat it as a modifier call with no arguments.
 C8: If an expression that cannot produce views appears where views are expected, then the evaluator MUST report "this expression does not produce a view" with code `view`.
 V1: With a struct `Card` declared in the block, `Card("x")` instantiates the struct even when the pack also has a `Card` element; `Foo()` with no such struct or element is an `unknown` error and an `unknown` view.
-C9: When a call's callee is a dotted name `A.B` (or `A.B.C`) whose parts all begin with an uppercase letter and whose first part is neither a variable in scope nor `Color`, the evaluator MUST resolve the call as C1 resolves the joined name (`AB`), so that `Badge.Ribbon(…)` calls the element `BadgeRibbon`.
+C9: When a call's callee is a dotted name `A.B` (or `A.B.C`) whose parts all begin with an uppercase letter and whose first part is neither a variable in scope, nor `Color`, nor a loaded library (R-IMP-007.C4), the evaluator MUST resolve the call as C1 resolves the joined name (`AB`), so that `Badge.Ribbon(…)` calls the element `BadgeRibbon`.
 C10: The element view of a dotted call MUST keep the dotted name as written as its name (M-VIEW-1.F1), and an unresolved dotted call MUST be reported by C2 with the dotted name, its `unknown` view named by it; a dotted call that resolves to a struct produces the struct's views.

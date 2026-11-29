@@ -1,8 +1,8 @@
 ---
 title: "Language: semantics"
-spec_version: 0.13.24
+spec_version: 0.19.14
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: LANG.2
 ---
 
@@ -100,7 +100,7 @@ dotted node (`data-mkd-node`).
 
 **R-EVAL-003.TC-3 — Qualified components in resolution order**
 
-With library `acme` declaring `Card` and the pack also having a `Card` element, `acme.Card()` instantiates the struct, `Card()` instantiates the struct (unique), and a block-local `Card` wins over both for `Card()` but not for `acme.Card()`. Automated in `python/tests/` and the TypeScript unit tests.
+With library `acme` declaring `Card` and the pack also having a `Card` element, `acme.Card()` instantiates the struct, `Card()` instantiates the struct (unique), and a block-local `Card` wins over both for `Card()` but not for `acme.Card()`. In pack `antd`, a loaded library `Badge` makes `Badge.Ribbon()` its struct `Ribbon`, or the R-IMP-007.C4 error "library 'Badge' has no component 'Ribbon'" when it has none, while without the library `Badge.Ribbon("New")` stays the dotted element (C9). Automated in `python/tests/test_libraries.py` (`QualifiedResolutionOrderTests`) and `typescript/tests/unit/libraries.test.ts`.
 
 **Realizes.** F-2, F-3, F-4
 
@@ -115,7 +115,7 @@ With library `acme` declaring `Card` and the pack also having a `Card` element, 
 | C7 | When a member access without parentheses (`view.modifier`) appears where views are expected, the evaluator MUST treat it as a modifier call with no arguments. |
 | C8 | If an expression that cannot produce views appears where views are expected, then the evaluator MUST report "this expression does not produce a view" with code `view`. |
 | V1 | With a struct `Card` declared in the block, `Card("x")` instantiates the struct even when the pack also has a `Card` element; `Foo()` with no such struct or element is an `unknown` error and an `unknown` view. |
-| C9 | When a call's callee is a dotted name `A.B` (or `A.B.C`) whose parts all begin with an uppercase letter and whose first part is neither a variable in scope nor `Color`, the evaluator MUST resolve the call as C1 resolves the joined name (`AB`), so that `Badge.Ribbon(…)` calls the element `BadgeRibbon`. |
+| C9 | When a call's callee is a dotted name `A.B` (or `A.B.C`) whose parts all begin with an uppercase letter and whose first part is neither a variable in scope, nor `Color`, nor a loaded library (R-IMP-007.C4), the evaluator MUST resolve the call as C1 resolves the joined name (`AB`), so that `Badge.Ribbon(…)` calls the element `BadgeRibbon`. |
 | C10 | The element view of a dotted call MUST keep the dotted name as written as its name (M-VIEW-1.F1), and an unresolved dotted call MUST be reported by C2 with the dotted name, its `unknown` view named by it; a dotted call that resolves to a struct produces the struct's views. |
 
 ---
@@ -218,7 +218,7 @@ A struct with `@ViewBuilder var sidebar: some View = Text("Nav")` declared befor
 **when** each is checked and rendered in both variants, **then** each finishes promptly (well under a second, no memory growth) with exactly one error with code `recursion` whose message names the cycle (`Row → Row`, `Row → Row`, `A → B → A`), the component use renders nothing, and `Text("after")` renders.
 **And** a chain of 49 distinct structs, each using the next, reports "nests too deeply" with code `recursion` (C11).
 
-Automated in both variants: Python `tests/test_evaluate.py::SelfEmbeddingTests` (`test_cycles_report_once_and_render_nothing`, `test_reported_once_per_struct_per_screen`, `test_cycle_through_defaults_and_computed_properties`, `test_deep_chain_reports_nests_too_deeply`); TypeScript `tests/unit/evaluate.test.ts` ("self-embedding components report one recursion error naming the cycle and render nothing (R-EVAL-005 TC-3, C10)", "a chain of 49 distinct structs nests too deeply (R-EVAL-005 TC-3, C11)"). Both also check a cycle through a property default and through a computed property, and that a second use reports nothing more.
+Automated in both variants: Python `tests/test_evaluate.py::SelfEmbeddingTests` (`test_cycles_report_once_and_render_nothing`, `test_reported_once_per_struct_per_screen`, `test_cycle_through_defaults_and_computed_properties`, `test_deep_chain_reports_nests_too_deeply`); TypeScript `tests/unit/evaluate.test.ts` ("self-embedding components report one recursion error naming the cycle and render nothing (R-EVAL-005 TC-3, C10)", "a chain of 49 distinct structs nests too deeply (R-EVAL-005 TC-3, C11)"). Both also check a cycle through a property default and through a computed property, and that a second use reports nothing more. Through libraries (`python/tests/test_libraries.py` `QualifiedSelfEmbeddingTests`, `typescript/tests/unit/libraries.test.ts`): `acme.Loop()` whose body calls `acme.Loop()` reports "struct Loop uses itself (Loop → Loop)", `acme.Ping` calling `contoso.Pong` calling `acme.Ping` reports "struct Ping uses itself (Ping → Pong → Ping)", and contoso's `Card` whose body calls `acme.Card()` renders both with no diagnostic.
 
 **Realizes.** F-4 · **Decisions.** ADR-10
 
@@ -233,7 +233,7 @@ Automated in both variants: Python `tests/test_evaluate.py::SelfEmbeddingTests` 
 | C7 | The evaluator MUST make each computed property a deferred view value evaluated in the struct's scope when used. |
 | C8 | If the struct has no body, then the evaluator MUST report "struct S has no `var body: some View { … }`" with code `struct` and produce no views. |
 | C9 | The evaluator MUST mark every top-level view of the body with the struct's name as its component, unless it already carries an inner component's name, and MUST record the struct in the screen's list of used components. |
-| C10 | Before instantiating a struct, the evaluator MUST decide from the declarations whether the struct can reach itself through the struct names its body, computed properties and property defaults call, directly or through other structs (block-local or imported), counting branches that do not run and not counting a bare name that is one of the struct's own properties; if it can, then the evaluator MUST report "struct S uses itself (S → T → S)" with code `recursion`, naming the first cycle found in source order, at its first use only, once per struct per screen, and MUST produce no views for that use, without expanding it or recording it among the used components. |
+| C10 | Before instantiating a struct, the evaluator MUST decide from the declarations whether the struct can reach itself through the structs its body, computed properties and property defaults name, directly or through other structs (block-local or imported), each name resolved as it would be inside that struct (R-IMP-007.C4, C5) so that a qualified `L.Name` counts and a call of another library's struct of the same name is no cycle, counting branches that do not run and not counting a bare name that is one of the struct's own properties; if it can, then the evaluator MUST report "struct S uses itself (S → T → S)" with code `recursion`, naming the first cycle found in source order, at its first use only, once per struct per screen, and MUST produce no views for that use, without expanding it or recording it among the used components. |
 | C11 | If struct instantiation of structs that do not reach themselves nests 48 levels deep, then the evaluator MUST report "struct S nests too deeply" with code `recursion` and produce no views. |
 | V1 | `struct Pill: View { var text: String; var color: Color = .green; var body: some View { … } }` called as `Pill(text: "On")` binds `color` to `.green`; `Pill()` reports the missing `text`; a `struct Row` whose body is `VStack { Row(); Row() }` reports one `recursion` error "struct Row uses itself (Row → Row)" at once, without expanding it. |
 | V2 | `struct Shell: View { @ViewBuilder var sidebar: some View = Text("Nav"); @ViewBuilder var content: some View; var body: some View { … } }` called as `Shell { Text("Hi") }` binds `content` to the closure and `sidebar` to its default, with no diagnostic. |
@@ -409,6 +409,7 @@ closures produce no views and no diagnostics (C5).
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.14 | 2026-11-29 | as built (#77): C10 names resolved as inside the struct (qualified names count, another library's struct of the same name is no cycle); TC-3 the library cases; as built (#77): C9 a loaded library is not a dotted name's first part; TC-3 the dotted and library cases, as tested |
 | 0.13.24 | 2026-11-28 | as built (#45): C10 names the element and unknown views of a dotted call (a struct gives its own views); TC-2 names the eval-dotted-names cases and the unit tests |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |
 | 0.13.11 | 2026-11-28 | as built (#32): C7 element aliases and closure or view values; C8 the reads lists of shared/language/roles.json; C11 no rule, no warning; C12 the Python guard over the corpus; V2; TC-1 names the tests |
@@ -420,6 +421,7 @@ closures produce no views and no diagnostics (C5).
 | 0.10.0 | 2026-11-26 | dotted element names resolve to the joined name (F-2.C7): C9, C10, TC-2 (ING-1); unknown labelled arguments are warned (F-12.C6): C7-C10, TC-1 (ING-1) |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.13.24 | 2026-11-28 | as built (#45): C10 names the element and unknown views of a dotted call (a struct gives its own views); TC-2 names the eval-dotted-names cases and the unit tests |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |
 | 0.13.11 | 2026-11-28 | as built (#32): C7 element aliases and closure or view values; C8 the reads lists of shared/language/roles.json; C11 no rule, no warning; C12 the Python guard over the corpus; V2; TC-1 names the tests |
 | 0.13.1 | 2026-11-28 | as built (#84): C10 names where the error is reported (first use), the first cycle in source order, own-property names not counted, no used-component entry; TC-3 names its tests; prose explains cycle detection |

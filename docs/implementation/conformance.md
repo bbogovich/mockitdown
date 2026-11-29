@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.102
+impl_version: 0.3.103
 status: draft
 updated: 2026-11-29
 page_id: IMPL.CONF
@@ -19,6 +19,9 @@ shared/conformance/
   index.json                  {"cases": [{"name": "role-badge-badge", "area": "role"}, …]}
   components/pill.mockitdown  component libraries the import-* cases import
   components/person.mockitdown
+  acme/cards.mockitdown       the libraries of the library cases (R-IMP-007): acme, contoso and my-lib
+  contoso/cards.mockitdown
+  my-lib/tags.mockitdown
   <name>.mockitdown           the source; line 1 is "// <what the case exercises>"
   <name>.json                 render options, e.g. {"device": "fit", "pack": "mui"}
   <name>.html                 RenderResult.html + "\n"
@@ -51,7 +54,7 @@ repository path.
 | `device-` | 12 | the six sizes, `fit`, from `@Screen`, default, pack default, width/height |
 | `chrome-` | 35 | every chrome kind, auto per pack, browser url, `@Screen`, window; SwiftUI split view at phone, tablet and desktop, `windowed` (option, `@Screen`, ignored on a Mac with its warning), the macOS title bar modes (stack, plain root with toolbar, sidebar-adaptable tabs, plain, base pack), a split column toolbar, Form automatic on a Mac; the menu bar (`chrome-menubar-*`: R-DEV-009 V1, `true` with the title as app name, `@Screen(app:, menubar:)`, `.commands` with every row kind in dark, the base pack's Edit menu, ignored on a phone, an unknown title and placement) |
 | `option-` | 9 | title, id, caption, elements table, source, pack and default pack |
-| `import-` | 8 | `import <Module>`, component files, nested imports, inline structs |
+| `import-` | 10 | `import <Module>`, component files, nested imports, inline structs; libraries (R-IMP-007): `import-libraries` (`acme/cards` and `contoso/cards` both declaring `Card`, called `acme.Card` and `contoso.Card`, acme's `Row` unqualified, `acme.Panel` using acme's own `Card`) and `import-library-alias` (`import "contoso/cards" as Co`) |
 | `annotate-` | 23 | callouts, pointers, marquee, highlight, tap, free marks, position, in dialog, on overlays (`annotate-overlay-callouts`), inside a `Dialog` (`annotate-dialog-contents`) |
 | `overlay-` | 9 | alert, sheet, confirmation dialog, overlay, badge, toast, dialog, FAB, navigation |
 | `chart-` | 30 | every chart kind and data form, `Chart {}` marks, a dark pack, candlesticks from values, bubble and heatmap from `series:`, charts without data (with the `chart` warning) |
@@ -63,7 +66,7 @@ repository path.
 | `eval-` | 3 | name resolution (R-EVAL-003.TC-2, pack `antd`): `eval-dotted-names` (`Badge.Ribbon` beside `BadgeRibbon`, `Color.red`), `-unknown` (`Nope.Thing` under its dotted name), `-variable` (a `let Badge` makes a member access) |
 | `template-` | 1 | components as templates (R-IMP-009.C5): `template-slots`, `AppShell` with a `content` slot, a defaulted `sidebar`, an optional `toolbar` and a defaulted `title`, called once filling all of them and once filling only `content` (`template_cases()`, `APP_SHELL`) |
 | `edit-` | 11 | edit-mode rendering (`edit: true`, R-EDIT-004.C9): nested stacks and a bare identifier, a list of cards, modifier chains with a view in an overlay, labelled closures and a view-valued argument, an alert and a sheet, `ForEach` (with an `if` inside), `if`/`else` and `else if`, a struct with passed content, a string literal and variables, an imported component, marks with the Elements table and the source |
-| `diag-` | 18 | syntax errors, unknown element/module/pack/device/chrome/appearance/icon, imports, images, shown warnings; a template's slots (`diag-template-slots`: a missing `content`, a labelled trailing closure naming no property, a trailing closure on a struct with no slot) |
+| `diag-` | 19 | syntax errors, unknown element/module/pack/device/chrome/appearance/icon, imports, images, shown warnings; a template's slots (`diag-template-slots`: a missing `content`, a labelled trailing closure naming no property, a trailing closure on a struct with no slot); libraries (`diag-import-libraries`: `my-lib/tags`'s name not an identifier, an ambiguous `Card()`, `acme.Nope()`) |
 
 ## Regenerating
 
@@ -125,3 +128,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.98 | 2026-11-29 | `palm-screen`, `pack-palm` and two `pack-palm-own` cases (736 cases) (#72) |
 | 0.3.100 | 2026-11-29 | `blackberry-screen`, `pack-blackberry` and two `pack-blackberry-own` cases (745 cases) (#74) |
 | 0.3.102 | 2026-11-29 | `template-` area: `template-slots`; `diag-template-slots` (749 cases) (#76) |
+| 0.3.103 | 2026-11-29 | Libraries: `import-libraries`, `import-library-alias`, `diag-import-libraries`, the `acme/`, `contoso/` and `my-lib/` component folders (752 cases) (#77) |

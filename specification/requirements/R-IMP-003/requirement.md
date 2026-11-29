@@ -2,8 +2,8 @@
 id: R-IMP-003
 title: Nested imports and cycles
 status: active
-version: 0.12.8
-rev: 1
+version: 0.19.14
+rev: 2
 page: IMP.1
 slot: reqs
 order: 3
@@ -12,7 +12,7 @@ realizes: [F-4]
 constrained_by: [A-EVAL-1]
 decisions: [ADR-10]
 reverse_engineered: true
-hash: d1216904ab4a
+hash: 450b542729a1
 ---
 
 C1: The evaluator MUST process a component file's own file imports, depth first, before taking its struct declarations.

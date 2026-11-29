@@ -1,6 +1,6 @@
 ---
 title: Evaluation
-impl_version: 0.3.102
+impl_version: 0.3.103
 status: draft
 updated: 2026-11-29
 page_id: IMPL.EVAL
@@ -8,7 +8,7 @@ page_id: IMPL.EVAL
 
 # Evaluation
 
-Realizes **A-EVAL-1**; requirements R-EVAL-001 – R-EVAL-011, R-PACK-005, R-IMP-001 – R-IMP-006, R-IMP-009.
+Realizes **A-EVAL-1**; requirements R-EVAL-001 – R-EVAL-011, R-PACK-005, R-IMP-001 – R-IMP-007, R-IMP-009.
 
 ## `Evaluator` — `evaluate.py`
 
@@ -18,13 +18,17 @@ evaluates one `Module` into a `Screen` (M-VIEW-3):
 1. `_directives` reads `@Screen` arguments into `meta` (R-EVAL-010).
 2. `_select_pack` applies the order fence/option `pack` → first `import <Module>` known to
    `PackRegistry.for_module` → `meta["pack"]` → `default_pack` (R-PACK-005).
-3. `_load_imports` resolves `import "path"` (`_resolve_import` over the candidates of
-   `imports.candidates`, each as written and with `.mockitdown`; below), recursing into the imported
-   file's imports with a `seen` set; local files are parsed through the module-level `ImportCache` keyed
-   by path and mtime, fetched ones on every load (R-IMP). The `seen` set is made per mockup, so a file is loaded once per mockup, cycles
-   included (R-IMP-003.C2); a component file's directives, module imports and top-level views take no
-   effect, the views with one `import` warning (R-IMP-001). Tests: IT-34.
-4. The block's own structs are registered last, replacing imported ones (R-IMP-004).
+3. `_load_imports(imports, base_dir, importing, block_source)` resolves `import "path"`
+   (`_resolve_import` over the candidates of `imports.candidates`, each as written and with
+   `.mockitdown`; below), names its library (`libraries.library_name`, below) and recurses into the
+   imported file's imports with that library as `importing`; local files are parsed through the
+   module-level `ImportCache` keyed by path and mtime, fetched ones on every load (R-IMP). `_loaded`
+   (resolved location → module) is made per mockup, so a file is loaded once per mockup, cycles included
+   (R-IMP-003.C2); imported again under another library name it only joins that library (`_join`, once
+   per location and library, R-IMP-007.C9). A component file's directives, module imports and top-level
+   views take no effect, the views with one `import` warning (R-IMP-001). Tests: IT-34.
+4. The block's own structs are declared last (`Libraries.declare`); a plain name finds them first
+   (R-IMP-004.C2, R-IMP-007.C5).
 5. `block(statements, Env())` evaluates statements to views.
 
 **Import resolution** — `imports.py` (R-IMP-002). `ImportContext(imports, base_dir)` holds the import
@@ -45,7 +49,45 @@ resolved file's directory (`directory`: its parent, or the URL's directory) is t
 its own imports. `api.evaluate` passes `RenderOptions.imports`, empty by default (C10).
 
 **Scopes** are `Env` objects chained by `parent`. `block` creates a child scope per block;
-`_instantiate` creates a fresh `Env()` for a struct body (caller variables invisible, R-EVAL-005.C6).
+`_instantiate` creates a fresh `Env()` for a struct body (caller variables invisible, R-EVAL-005.C6)
+whose `library` is the library the struct was found in (`None` for the block's own); child scopes
+inherit it, and a closure the caller passed keeps the caller's scope, so its names resolve as the
+caller's (R-IMP-007.C5).
+
+## Libraries — `libraries.py`
+
+R-IMP-007, R-IMP-004 (TypeScript `core/libraries.ts`, the same functions in camel case).
+`library_name(path, alias, importing, block_source)` is C1's rule: the alias; `#name`; for `./` and
+`../` the importing file's library, or for the block its source file's base name without extension
+(`docs/guide/page.md` → `page`); otherwise the first non-empty path segment without a leading `@`, and
+without `.mockitdown` when it is the only segment (`kpi.mockitdown` → `kpi`, so both spellings of one
+file name one library). `is_identifier` is the lexer's identifier form; a name that is not one is
+warned about once per import (C2) and stays a library key nobody can write qualified, so its structs
+are reachable only unqualified.
+
+`Libraries` holds the block's structs (`local`) and, in the order of their first import (`open`), each
+library's structs by name. `put(library, decl)` replaces a struct of the same name in that library and
+returns whether another file's was replaced, which `_join` reports as "struct S from <file> replaces an
+earlier definition" (R-IMP-004.C1); different libraries never replace one another (C4).
+`resolve(name, library)` is C5: `local`, then the calling struct's library, then the one library
+declaring it; when several libraries hold different structs of that name it returns their names and
+`_call_view` reports C6's `import` error with an `unknown` view (a file joined to two libraries holds
+the same struct in both, which is not ambiguous). `known(name)` says whether any struct has the name,
+which is what the view-versus-value tests ask.
+
+**Qualified names** — `_qualified(node, env)` returns `(L, Name)` for a member `L.Name` on a
+non-binding identifier that names a loaded library and is not a variable in scope (a `let acme` or a
+closure parameter shadows the library, as a Swift local shadows a module). `views` asks it before the
+dotted-name test and the modifier call (a call, or a bare `L.Name`, where views are expected), and so do
+`_call_value` (a call in a value position) and `_is_view_expr` (so `acme.Card().padding()` is a modifier
+chain on a view); `_member_value` does not, so a bare `Font.title` in an argument stays an enum case
+(C10). `_call_qualified` instantiates the struct or reports "library 'L' has no component 'Name'"
+(`unknown`) with an `unknown` view `L.Name` holding the trailing closure's views (C4).
+`_instantiate(decl, call, env, library, recorded)` records `recorded` among the used components:
+`acme.Card` for a qualified call, the name as written otherwise (C8); `data-component` stays the
+struct's own name (R-EVAL-005.C9). With dotted element names: a loaded library `Badge` makes
+`Badge.Ribbon(…)` its struct `Ribbon` (or C4's error) ahead of the pack's `BadgeRibbon`; without such a
+library `_dotted` is unchanged (R-EVAL-003.C9). Tests: IT-82.
 
 ## Views versus values
 
@@ -53,7 +95,8 @@ Two mutually recursive entry points:
 
 - `views(expr, env)` — where a view is expected: calls go to `_call_view` (ForEach → struct →
   variable → pack element → unknown) or `_apply_modifier` for member calls; literals become `Text`.
-  A member call whose callee is a dotted name goes to `_call_view` instead (below).
+  A member call whose callee is a qualified name `L.Name` goes to `_call_qualified`, one whose callee
+  is a dotted name to `_call_view` (below).
 
 ## Dotted element names — `_dotted`
 
@@ -100,10 +143,14 @@ Closures are captured as `Thunk(closure, env)` and run only where views are expe
   `understood`, `ACTION_LABELS` in `evaluate.ts`, `roleReads` in `roles.ts`, `ElementDef.types`, `Arg.loc` and
   `Ident.binding` in `syntax/ast.ts`. Warnings come in argument order, before the element's children
   are evaluated, alike in both variants.
-- `_instantiate` first asks `_cycle(name)` whether the struct reaches itself (R-EVAL-005.C10): an
-  iterative depth-first search over the struct-use graph, whose edges `_struct_uses(decl)` collects
-  from the body, computed properties and property defaults (every branch, closures included; a bare
-  name that is one of the struct's own properties is not an edge). The answer is memoized per
+- `_instantiate` first asks `_cycle(key)` whether the struct reaches itself (R-EVAL-005.C10): an
+  iterative depth-first search over the struct-use graph, whose nodes are `(library, name)` keys
+  (`StructKey`; `None` for the block's own; TypeScript a JSON string of the pair) and whose edges
+  `_struct_uses(key)` collects from the body, computed properties and property defaults (every branch,
+  closures included; a bare name that is one of the struct's own properties is not an edge). Each name
+  is resolved as it would be inside that struct (`Libraries.resolve` with the struct's library, a
+  qualified `L.Name` through `Libraries.qualified`), so `acme.Loop` calling `acme.Loop()` is a cycle
+  and contoso's `Card` calling `acme.Card()` is not; the message names the structs by name. The answer is memoized per
   evaluator, so per screen; a cyclic struct reports "struct S uses itself (S → T → S)" once
   (`_cycles_reported`) at its first use and yields no views, without binding its arguments. Then it
   guards depth with `MAX_DEPTH = 48` ("struct S nests too deeply", C11, now only reachable by a chain
@@ -177,3 +224,4 @@ Where they relied on a label being dropped, the fix went where the label belonge
 | 0.3.49 | 2026-11-28 | The labels come from the `params` keys; a label an element's `types` names is understood (#33) |
 | 0.3.61 | 2026-11-28 | Dotted element names (`_dotted`, `dottedName`): `Badge.Ribbon(…)` calls `BadgeRibbon` and keeps its name; IT-73 (#45) |
 | 0.3.102 | 2026-11-29 | Components as templates: `slots.py` (`is_slot`, `trailing_slot`, `is_view_argument`), labelled view arguments bound as view expressions, optional view types (R-IMP-009, R-EVAL-005.C2, R-LANG-004.C6); IT-81 (#76) |
+| 0.3.103 | 2026-11-29 | Libraries: `libraries.py` (`library_name`, `Libraries`), qualified `L.Name` before dotted names, unqualified resolution with the struct's library in `Env.library`, the ambiguity error, self-embedding over `(library, name)` keys (R-IMP-007, R-IMP-004, R-EVAL-003.C1, C9, R-EVAL-005.C10); IT-82 (#77) |

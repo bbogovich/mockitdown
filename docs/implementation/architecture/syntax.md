@@ -1,8 +1,8 @@
 ---
 title: Syntax
-impl_version: 0.3.27
+impl_version: 0.3.103
 status: draft
-updated: 2026-11-27
+updated: 2026-11-29
 page_id: IMPL.SYN
 ---
 
@@ -51,6 +51,9 @@ Dataclasses: expressions (`Literal`, `StringLit`, `Ident`, `EnumCase`, `Member`,
 `Ternary`, `Subscript`, `KeyPath`, `Closure`), statements (`ExprStmt`, `IfStmt`, `LetStmt`) and
 declarations (`Import`, `Attribute`, `Property` with `is_view`, `StructDecl`, `Module`). Views and
 values share the expression grammar, as in Swift; the evaluator decides which is which (M-SYN-1).
+`Import.alias` is the library name of `import "path" as Name`: `parse_import` reads `as` (an
+identifier, not a keyword) only after a quoted path, and after a module import raises "only a file
+import can be renamed with `as`" at the `as` (R-LANG-003.C8, C9; TypeScript `parseImport`).
 
 ## Errors
 
@@ -77,3 +80,4 @@ Tests: `tests/test_syntax.py`.
 |---|---|---|
 | 0.1.0 | 2026-11-24 | Page written |
 | 0.3.27 | 2026-11-27 | A ternary's `?` may start the next line (R-LANG-006.C2), in both parsers; IT-37 (#58) |
+| 0.3.103 | 2026-11-29 | `import "path" as Name` (`Import.alias`, R-LANG-003.C8, C9) in both parsers; IT-82 (#77) |

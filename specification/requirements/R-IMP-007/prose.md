@@ -17,4 +17,9 @@ An unqualified name stays the convenient default and becomes an error only when 
 ambiguous. Inside a library's own structs, its own components win, so a library keeps working when
 another library with overlapping names is imported beside it.
 
+A file imported twice under different library names joins both libraries; a plain name is ambiguous
+only when the libraries declaring it hold different structs. A variable in scope shadows a library of
+its name, as a Swift local shadows a module. A library name must be an identifier: a path such as
+`kde-plasma/components` is imported with `as`.
+
 **Verification.** TC-1, in both variants.

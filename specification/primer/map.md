@@ -112,9 +112,9 @@ R-EDIT-008 | requirements | active | 0.14.4 r7 | WEB.3 | Commands: duplicate, cl
 R-EDIT-009 | requirements | active | 0.19.1 r10 | WEB.3 | Commands: wrap, unwrap, convert and extract component
 R-EVAL-001 | requirements | active | 0.12.9 r1 | LANG.2 | Evaluation always completes
 R-EVAL-002 | requirements | active | 0.12.9 r1 | LANG.2 | What a block renders
-R-EVAL-003 | requirements | active | 0.13.24 r3 | LANG.2 | Name resolution for views
+R-EVAL-003 | requirements | active | 0.19.14 r4 | LANG.2 | Name resolution for views
 R-EVAL-004 | requirements | active | 0.13.12 r3 | LANG.2 | Binding element arguments
-R-EVAL-005 | requirements | active | 0.13.1 r3 | LANG.2 | Instantiating struct components
+R-EVAL-005 | requirements | active | 0.19.14 r4 | LANG.2 | Instantiating struct components
 R-EVAL-006 | requirements | active | 0.2.0 r0 | LANG.2 | ForEach
 R-EVAL-007 | requirements | active | 0.2.0 r0 | LANG.2 | Conditionals and local bindings
 R-EVAL-008 | requirements | active | 0.12.9 r1 | LANG.2 | Values and operators
@@ -123,11 +123,11 @@ R-EVAL-010 | requirements | active | 0.2.0 r0 | LANG.2 | The @Screen directive
 R-EVAL-011 | requirements | active | 0.12.9 r2 | LANG.2 | Tolerance for pasted SwiftUI
 R-IMP-001 | requirements | active | 0.12.8 r1 | IMP.1 | File imports load components
 R-IMP-002 | requirements | active | 0.19.12 r2 | IMP.1 | Resolving import paths
-R-IMP-003 | requirements | active | 0.12.8 r1 | IMP.1 | Nested imports and cycles
-R-IMP-004 | requirements | active | 0.12.0 r1 | IMP.1 | Definition precedence
+R-IMP-003 | requirements | active | 0.19.14 r2 | IMP.1 | Nested imports and cycles
+R-IMP-004 | requirements | active | 0.19.14 r2 | IMP.1 | Definition precedence
 R-IMP-005 | requirements | active | 0.2.0 r0 | IMP.1 | Import errors and caching
 R-IMP-006 | requirements | active | 0.12.8 r1 | IMP.1 | Module imports are not file imports
-R-IMP-007 | requirements | active | 0.12.0 r0 | IMP.1 | Library names and qualified references
+R-IMP-007 | requirements | active | 0.19.14 r1 | IMP.1 | Library names and qualified references
 R-IMP-008 | requirements | active | 0.12.11 r1 | IMP.1 | Library blocks on a page
 R-IMP-009 | requirements | active | 0.19.13 r1 | IMP.1 | Components as templates with content slots
 R-LANG-001 | requirements | active | 0.2.0 r0 | LANG.1 | Lexical structure
@@ -195,7 +195,7 @@ R-REND-014 | requirements | active | 0.10.7 r2 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.12.11 r3 | REPO.1 | Repository layout
 R-REPO-002 | requirements | active | 0.13.7 r9 | REPO.1 | Shared assets are the single source
 R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant after the move
-R-REPO-004 | requirements | active | 0.19.12 r10 | REPO.1 | Conformance corpus
+R-REPO-004 | requirements | active | 0.19.14 r11 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.13.5 r5 | WEB.4 | The outline: mockitdown-outline
 R-TOOL-003 | requirements | active | 0.19.1 r13 | WEB.4 | The composite designer and its test page

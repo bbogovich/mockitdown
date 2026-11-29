@@ -1,6 +1,6 @@
 ---
 title: "Component imports"
-spec_version: 0.19.13
+spec_version: 0.19.14
 status: draft
 updated: 2026-11-29
 page_id: IMP.1
@@ -94,9 +94,9 @@ Cycles are harmless — libraries only declare — so they are ignored rather th
 
 **R-IMP-003.TC-1 — Nested imports and cycles**
 
-Python unit tests `python/tests/test_imports.py` `NestedImportTests`: `lib/a` importing `b` resolves it
-beside `a`; both files' structs are available, and for a struct both declare, `b`'s is taken first and
-`a`'s replaces it with the R-IMP-004.C1 warning (C1). Files `a` and `b` importing each other both load,
+Python unit tests `python/tests/test_imports.py` `NestedImportTests`: `lib/a` importing `./b` resolves it
+beside `a`, in `a`'s library `lib` (R-IMP-007.C1); both files' structs are available, and for a struct both
+declare, `b`'s is taken first and `a`'s replaces it with the R-IMP-004.C1 warning (C1). Files `a` and `b` importing each other both load,
 with no diagnostic (C2, V1). A file imported by the block, by a nested import and again as
 `kpi.mockitdown` and `./kpi.mockitdown` is loaded once (its ignored-view warning appears once), and
 another mockup loads it again (C2).
@@ -118,7 +118,7 @@ replace a pack element with its own component.
 
 **R-IMP-004.TC-1 — Precedence within and across libraries**
 
-Two files imported `as UI` both declaring `Card`: one warning of C1, the later `Card` is used; `acme/cards` and `contoso/cards` both declaring `Card` load with no diagnostic (C4); a block-local `Card` replaces the imported ones silently (C2); a struct `Text` replaces the pack's `Text` (C3). Automated in `python/tests/test_imports.py` and mirrored in the TypeScript unit tests.
+Two files imported `as UI` both declaring `Card`: one warning of C1, the later `Card` is used; `acme/cards` and `contoso/cards` both declaring `Card` load with no diagnostic (C4); a block-local `Card` replaces the imported ones silently (C2); a struct `Text` replaces the pack's `Text` (C3). Automated in `python/tests/test_libraries.py` (`PrecedenceTests`) and mirrored in `typescript/tests/unit/libraries.test.ts`; within one library the later `Card` is also reached unqualified, and a block-local `Card` is what a library struct's plain `Card()` calls too (R-IMP-007.C5).
 
 **Realizes.** F-4 · **Decisions.** ADR-10
 
@@ -198,33 +198,41 @@ An unqualified name stays the convenient default and becomes an error only when 
 ambiguous. Inside a library's own structs, its own components win, so a library keeps working when
 another library with overlapping names is imported beside it.
 
+A file imported twice under different library names joins both libraries; a plain name is ambiguous
+only when the libraries declaring it hold different structs. A variable in scope shadows a library of
+its name, as a Swift local shadows a module. A library name must be an identifier: a path such as
+`kde-plasma/components` is imported with `as`.
+
 **Verification.** TC-1, in both variants.
 
 **R-IMP-007.TC-1 — Library names, qualified and ambiguous references**
 
 With registered or temporary files `acme/cards` (`Card`, `Row`, and `Panel` whose body calls `Card()`), `contoso/cards` (`Card`), `@vendor/kit` (`Chip`), `my-lib/x` (`Tag`) and `acme/more` (`Badge`, importing `contoso/cards`):
 
-1. `acme.Card()` and `contoso.Card()` render their own bodies; `vendor.Chip()` works (C1, C4); `import "contoso/cards" as Co` makes `Co.Card()` work and `contoso.Card()` an `unknown` error of C4 (C1).
+1. `acme.Card()` and `contoso.Card()` render their own bodies; `vendor.Chip()` works (C1, C4); `import "contoso/cards" as Co` makes `Co.Card()` work, and `contoso`, no longer a library, is the `unknown` error "unknown view or variable 'contoso'" (C1); a bare `acme.Row` where views are expected renders acme's `Row`, and a `let acme` or a closure parameter `acme` shadows the library (C4).
 2. `Card()` alone reports the C6 message naming `acme, contoso` in load order; `Row()` resolves to acme's (C5); `acme.Panel()` uses acme's `Card` inside its body (C5).
-3. `acme.Nope()` reports C4's error; `import "my-lib/x"` warns as C2 says and `Tag()` still works.
+3. `acme.Nope { Text("in") }` reports C4's error at its brace and keeps `Text("in")` in the `unknown` view `acme.Nope`; `import "my-lib/x"` warns as C2 says and `Tag()` still works, and `import "my-lib/x" as mine` makes `mine.Tag()` work silently; a library `Font` leaves `Font.title` an enum case in `.font(Font.title)` while `Font.Title()` calls its struct (C10).
 4. Importing `acme/more` makes contoso's `Card` belong to `contoso`, not `acme` (C3); `acme/cards` and `acme/more` form one library `acme` (C7).
 5. The screen's used components list `acme.Card` for the qualified call (C8).
+6. The library names of C1 by rule: `acme/cards`, `@acme/cards`, `kpi`, `kpi.mockitdown`, `/abs/lib/x`, `#cards`, an alias, `./rows` inside library `shared`, and `../rows` in a block whose source is `docs/guide/page.md` (`page`); a block with source `page.mockitdown` importing `./acme/cards` reaches it as `page.Card()`.
 
-Automated in the Python tests and the TypeScript unit tests with the same sources; one conformance case covers 1 and 2.
+Automated in `python/tests/test_libraries.py` (`LibraryNameTests`) and `typescript/tests/unit/libraries.test.ts` with the same sources. The conformance cases `import-libraries` (1, 2), `import-library-alias` (1) and `diag-import-libraries` (C2, C4, C6, its diagnostics checked by hand in `ConformanceCaseTests`) run in both suites.
 
 **Realizes.** F-4 · **Decisions.** ADR-24
 
 | | Statement |
 |---|---|
-| C1 | Every file import MUST belong to a library, named by the first rule that applies: the alias given with `as` (R-LANG-003.C8); for `import "#name"`, `name` (R-IMP-008); for a path beginning with `./` or `../`, the library of the importing component file, or for a block the importing file's base name without extension; otherwise the first segment of the path as written, without a leading `@` (`acme/cards` and `@acme/cards` → `acme`, `kpi` → `kpi`). |
-| C2 | If the name C1 gives is not an identifier, then the evaluator MUST warn "library name of 'x' is not an identifier; import it with `as`" with code `import`, and the import's structs MUST be reachable only unqualified. |
+| C1 | Every file import MUST belong to a library, named by the first rule that applies: the alias given with `as` (R-LANG-003.C8); for `import "#name"`, `name` (R-IMP-008); for a path beginning with `./` or `../`, the library of the importing component file, or for a block the importing file's base name without extension; otherwise the first non-empty segment of the path as written, without a leading `@`, and without `.mockitdown` when it is the only segment (`acme/cards` and `@acme/cards` → `acme`, `kpi` and `kpi.mockitdown` → `kpi`, `/abs/lib/x` → `abs`). |
+| C2 | If the name C1 gives is not of the identifier form (a letter or `_`, then letters, digits or `_`), then the evaluator MUST warn "library name of 'x' is not an identifier; import it with `as`" with code `import`, and the import's structs MUST be reachable only unqualified. |
 | C3 | Structs that a component file loads through its own imports MUST belong to the libraries of those imports, not to the importing file's library. |
-| C4 | When `L.Name` is called, or named bare, where views are expected and `L` names a library loaded in the mockup, the evaluator MUST instantiate the struct `Name` of library `L`, even when the pack has an element or the language an enum namespace written `L.Name`; if library `L` has no struct `Name`, then it MUST report the error "library 'L' has no component 'Name'" with code `unknown` and produce an `unknown` view. |
+| C4 | When `L.Name` is called, or named bare where views are expected, and `L` names a library loaded in the mockup and is not a variable in scope, the evaluator MUST instantiate the struct `Name` of library `L`, even when the pack has an element or the language an enum namespace written `L.Name`; if library `L` has no struct `Name`, then it MUST report the error "library 'L' has no component 'Name'" with code `unknown` and produce an `unknown` view named `L.Name` whose children are the views of its unlabelled trailing closure. |
 | C5 | The evaluator MUST resolve an unqualified struct name `Name` to, in order: a struct declared in the block; inside the body of a struct of library `L`, `L`'s struct `Name`; the struct `Name` of the one loaded library that declares it. |
-| C6 | If several loaded libraries declare `Name` and C5 does not settle it, then the evaluator MUST report the error "'Name' is ambiguous: declared by libraries a, b; write a.Name or b.Name" (the libraries in load order) with code `import` and produce an `unknown` view. |
+| C6 | If several loaded libraries declare `Name` as different structs and C5 does not settle it, then the evaluator MUST report the error "'Name' is ambiguous: declared by libraries a, b; write a.Name or b.Name" (the libraries in the order of their first import, each qualified name joined by " or ") with code `import`, at the call's opening parenthesis or brace, and produce an `unknown` view named `Name` whose children are the views of its unlabelled trailing closure. |
 | C7 | Imports giving the same library name to different files MUST form one library holding the structs of all of them (R-IMP-004.C1). |
 | C8 | The screen's list of used components (R-EVAL-005.C9) MUST record a qualified call by its qualified name `L.Name`. |
 | V1 | With `acme/cards` and `contoso/cards` imported, both declaring `Card`, `acme.Card()` and `contoso.Card()` render their own bodies, `Card()` is an `import` error naming `acme` and `contoso`, and `import "contoso/cards" as Co` makes the second `Co.Card()`; a `Row` declared only by `acme` is reachable as `Row()`. |
+| C9 | When a file already loaded in the mockup is imported again under another library name, the evaluator MUST add its structs to that library as well, without loading the file again (R-IMP-003.C2). |
+| C10 | A bare `L.Name` used as a value where no view is expected (an argument of an element or a modifier) MUST keep its meaning as an enum case of namespace `L` (R-EVAL-003.C9), even when `L` names a loaded library. |
 
 ---
 
@@ -355,14 +363,16 @@ Automated in `python/tests/test_render.py` (`TemplateSlotTests`), `typescript/te
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.14 | 2026-11-29 | as built (#77): C1 the first non-empty segment, .mockitdown dropped from a single segment; C2 the identifier form; C4 a variable shadows a library, the unknown view named L.Name; C6 different structs only, first-import order, the unknown view; C9 (new) a file imported again joins another library; C10 (new) a bare L.Name as a value stays an enum case; TC-1 as tested; as built (#77): TC-1 imports ./b so that b shares a's library (R-IMP-007.C1); as built (#77): TC-1 automated in test_libraries.py and libraries.test.ts |
 | 0.19.13 | 2026-11-29 | as built (#76): TC-1 names the render order, the nested and forwarded slots, the self-embedding cases, diag-template-slots and the TypeScript tests |
 | 0.19.12 | 2026-11-29 | as built (#75): C4 lists both forms of every candidate and says why nothing was tried; C9 an unreadable candidate ends the search; C11 (new) imports inside a fetched file resolve beside its URL, file: targets are local paths; TC-1 names ImportMapTests, its hand-written messages and the conformance cases |
 | 0.12.11 | 2026-11-27 | re-checked against R-MDX-003: unaffected (#81) |
 | 0.12.8 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#57) |
-| 0.12.0 | 2026-11-27 | New R-IMP-007: Library names and qualified references; SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
+| 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.13 | 2026-11-29 | as built (#76): TC-1 names the render order, the nested and forwarded slots, the self-embedding cases, diag-template-slots and the TypeScript tests |
 | 0.19.12 | 2026-11-29 | as built (#75): C4 lists both forms of every candidate and says why nothing was tried; C9 an unreadable candidate ends the search; C11 (new) imports inside a fetched file resolve beside its URL, file: targets are local paths; TC-1 names ImportMapTests, its hand-written messages and the conformance cases |
 | 0.12.11 | 2026-11-27 | re-checked against R-MDX-003: unaffected (#81) |
 | 0.12.8 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#57) |
-| 0.12.0 | 2026-11-27 | New R-IMP-007: Library names and qualified references; SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
+| 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.2.0 | 2026-11-24 | Page created |
