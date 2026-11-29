@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.118
+impl_version: 0.3.119
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -472,6 +472,43 @@ above the `Taskbar`, windows placed with `.position`, the active one last:
 `python/examples/site/docs/retro/win95.md` opens with all three in place of its former desktop section. Tests: IT-75,
 IT-77, IT-78.
 
+## Mac OS 9 — `shared/packs/macos9/` (R-PACK-008.C28, C29)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. It draws Mac OS 9.2 with the
+Platinum appearance on the 800 × 600 screen of the Mac OS 9.2.2 screenshots on toastytech's GUI Gallery (device
+`screen`, chrome `none`; the default device stays the 640 × 480 `desktop` window), in millions of colours. The
+desktop is the solid blue `#31427b` read from those screenshots (a lavender-grey dither until #119), `#1c274a` in
+dark. The dark set now defines every colour token the light set does (the named colours, chart series and terminal
+colours were missing). New tokens: `desktop-fg`, the logo's `logo-1` … `logo-6` (green, yellow, orange, red, purple,
+blue), brushed metal's `metal-hi`, `metal`, `metal-lo`, `metal-dk`, QuickTime's `lcd`, `lcd-fg`, `ruler-bg`, and the
+movie picture's `movie-sky`, `movie-sun`, `movie-sea`, `movie-wave`, `movie-hill`, `movie-tower`, `movie-band`,
+`movie-boat` and `movie-sail` (named by the pattern as `.fill(.movieSky)` …, so no colour is written in it).
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The Apple logo | `AppleMenu` (default icon `appleLogo`), `Image(systemName: "apple.logo")` | the glyph `appleLogo` (the bitten apple's silhouette); its `svg` gets `fill: none`, the six stripes as a `linear-gradient` (`--mkd-logo-stripes`) and the mask `--mkd-apple-logo`, gsos's inline SVG of the apple and its leaf |
+| The Application menu | `ApplicationMenu` (default icon `finder`) | the frontmost application's own icon (`finder`, `appleWorks`, `quickTime`, `simpleText` …) and name |
+| Icons | the `icons` aliases (`Finder` → `finder` …), `period.icons` | 50 own vector glyphs in colour (`fill` per part, smooth `geometricPrecision`): the Finder's face, the disk, CD, folders, documents, applications, the Trash, the Apple Menu Items, SimpleText, AppleWorks, QuickTime and its six buttons, the Control Strip's modules, the toolbars' save, cut, copy and paste, arrows; the Finder's large icons stay drawn in CSS from their `kind` |
+| Proxy icons | `Finder(…, systemImage:)`, `Window(…, systemImage:)` | the header's `.mkd-card__icon` before the title, both centred on the pinstripes with a platinum gap (`:has`) |
+| AppleWorks | `Ruler` (divider, kind `ruler`) | inch and eighth marks by gradients on the white band, the margin and indent triangles by `conic-gradient`s |
+| QuickTime Player | `MetalWindow` (card, variant `metal`; `Window`'s variants gain `metal`), `TimeBar` (hstack), `TimeSlider` (slider, kind `time`), `RoundButton` (button, variant `round`) | a rounded grey gradient frame with flat boxes and no pinstripes, the movie's `Canvas` framed in black; the LCD strip with the time in the fixed-width font and the playhead's triangle; 26-point round buttons (34 with `.controlSize(.large)`) with a radial gradient |
+| Period rules | — | Platinum radio-button segmented controls; a `Toggle` as a check box with a check mark masked from SVG when on (base's switch colour overridden); a plain search field (its icon hidden); a toast as an alert box framed on every side in the middle of the screen; square framed avatars, tags and message bubbles; text-fallback icon buttons as wide as the word |
+
+The period: `palette` `truecolor`, `text` fallback and `photo` pictures. `period.icons` maps `doc`, `doc.text`,
+`doc.richtext`, `note.text`, `folder`, `trash`, `archivebox`, `externaldrive`, `internaldrive`, `opticaldisc`, `app`,
+`square.grid.2x2`, `printer`, `checkmark`, `gear`, `gearshape`, `slider.horizontal.3`, `globe`, `envelope`, `tray`,
+`paperplane`, `photo`, `film`, `play`, `pause`, `backward`, `forward`, `speaker`, `display`, `desktopcomputer`,
+`clock`, `number`, `questionmark.circle`, `apple.logo`, `scissors`, `doc.on.doc`, `doc.on.clipboard`,
+`square.and.arrow.down`, `keyboard`, `book`, `link`, the chevrons and the arrows to the pack's glyphs; every `icons`
+alias names a glyph. `magnifyingglass` is left unmapped, so a search field shows no magnifier, and `video` too, so a
+video-call button reads Video rather than show a film. No shared example needed a variant or an omission. The gallery
+examples, all with `packs: ["macos9"]`, device `screen` and chrome `none`, each a `Desktop` with the `MenuBar` first,
+windows and icons placed with `.position`, the active window last: `shared/patterns/macos9-desktop.mockitdown` (the
+Finder with the Apple menu pulled down; also the conformance case `macos9-screen`), `macos9-running.mockitdown`
+(AppleWorks in front of SimpleText) and `macos9-quicktime.mockitdown` (QuickTime Player 4).
+`python/examples/site/docs/retro/macos9.md` opens with all three in place of its former Finder section. Tests: IT-75,
+IT-77, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -490,7 +527,8 @@ and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `ris
 Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128); `lisa` draws the Apple logo as its Apple key since #111, `mac-classic` in its Apple
 menu since #112, `nextstep` the NeXT cube on the Dock since #116, `win31` the Windows flag in its About
-boxes since #117, and `win95` the Windows flag on its Start button since #118. Tests: IT-78.
+boxes since #117, `win95` the Windows flag on its Start button since #118, and `macos9` the six-colour Apple logo on
+its Apple menu since #119. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -987,3 +1025,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.116 | 2026-11-29 | SGI IRIX 6.5 section: the IRIX Interactive Desktop on the 1280 × 1024 screen, 4Dwm windows, the Toolchest, vector desktop icons, Motif controls with the thumbwheel, the Directory View and Desks Overview, the truecolor period, the SGI cube masked from SVG and its notice (#133) |
 | 0.3.117 | 2026-11-29 | SGI IRIX 6.5: the Desks Overview's menu bar, winterm and jot, System Manager's menu bar, bulleted categories, page and status line; the examples irix-running, irix-winterm, irix-jot and irix-system-manager (#134) |
 | 0.3.118 | 2026-11-29 | Windows 95 section: the 800 × 600 screen in the twenty static colours of 256-colour mode, the Windows logo masked from SVG on the Start button, 89 own pixel icons, WordPad's, Minesweeper's and Paint's elements, the period rules, the three examples; the notice paragraph names `win95` (#118) |
+| 0.3.119 | 2026-11-29 | Mac OS 9 section: the 800 × 600 screen in millions of colours, the blue desktop, the six-colour Apple logo masked from SVG on the Apple menu, 50 own icons, proxy icons, AppleWorks's ruler, QuickTime Player's metal window, time bar and round buttons, the period rules; `macos9` in the trademark paragraph (#119) |

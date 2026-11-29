@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -187,6 +187,33 @@ Automated, grown by each pack issue that builds a system's examples:
    `win95:` tools, 28 colours and the grey (black) workspace. `period.spec.mjs` checks the palette, icons, pictures
    and controls of C27 for the pack (C26, C27).
 
+13. `macos9` (C28, C29): `python/tests/test_retro_packs.py` (`MacOS9PackTests`): the pack's own examples are, in
+   index order, `macos9-desktop`, `macos9-running` and `macos9-quicktime`, each with `packs: ["macos9"]`, device
+   `screen`, chrome `none`, a title starting "Mac OS 9: " (the mimics naming AppleWorks and SimpleText, and QuickTime
+   Player), the parts C28 names, no colour written but the pack's own tokens, exactly one active window each, the Apple
+   menu first and the Application menu naming the frontmost application (Finder, AppleWorks, QuickTime Player),
+   rendering light and dark without a diagnostic; the conformance case `macos9-screen` renders the desktop; the screen
+   is 800 × 600 with chrome `none`; the period of C29 (`truecolor`, `photo`, text fallback, no magnifier among the
+   period icons) with its own icons, every icon alias naming one of them, `Label(…, systemImage: "archivebox")` drawing
+   `macos9:hardDisk` and `ApplicationMenu("Finder")` `macos9:finder`; the light desktop `#31427b`, the Platinum greys
+   and the six logo stripes; every colour token of the light appearance defined in the dark one, the dark desktop its
+   own; no `data-appearance` in the stylesheet; `Ruler`, `MetalWindow`, `RoundButton`, `TimeBar`, `TimeSlider`,
+   `AppleMenu` and `ApplicationMenu` with samples; the logo of C28 (`AppleMenu()` and `Image(systemName:
+   "apple.logo")` drawing `macos9:appleLogo`, the stylesheet's `--mkd-apple-logo` SVG mask painted with the six logo
+   tokens, no neutral glyph) and the notice; no shared pattern omits the pack or gives it a variant; the example-site
+   page holds both desktops' bodies and no longer speaks of a neutral glyph.
+   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: macos9 …"), light and dark: each example's frame is
+   800 × 600, the desktop `#31427b` (`#1c274a` in dark), the menu bar 20 points high across the screen's top, Platinum
+   grey in light; the Apple menu first, its logo at least 12 points wide masked from SVG and painted in the six
+   stripes; the Application menu last at the right end, naming the frontmost application with a `macos9:` icon; every
+   window inside the screen below the menu bar, exactly one active and on top, its title bar pinstriped unless it is
+   metal, the inactive ones' plain; Macintosh HD at the top of the right edge, the Trash at its bottom, the Control
+   Strip at the bottom left with at least six `macos9:` modules; the Finder's menus, the Apple menu's sixteen items in
+   order with their `macos9:` icons and Macintosh HD active; AppleWorks's menus, Read Me inactive behind Letter (WP)
+   and the ruler; QuickTime Player's menus, the Movies folder inactive behind the metal Harbour.mov window with its
+   gradient, the time slider, at least five round `macos9:` buttons and the movie wider than 300 points.
+   `period.spec.mjs` checks the icons, pictures and controls of C29 for the pack (C28, C29).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -203,4 +230,6 @@ Windows 3.1 screenshots (the default desktop, Program Manager, File Manager, the
 logo) on toastytech's Windows 3.1 pages, with the shared calendar, chat, dashboard, settings, product page,
 kanban board, sign-in, wizard and mail client (C24, C25); for `win95`, which has none either, the Windows 95
 screenshots (the desktop, the Start menu, Explorer, WordPad, Paint, Minesweeper and the logo) on toastytech's
-Windows 95 pages, with the same shared examples (C26, C27).
+Windows 95 pages, with the same shared examples (C26, C27); for `macos9`, which has none either, the
+Mac OS 9.2.2 screenshots (the desktop with About This Computer, the Finder's folders, Sherlock 2 and QuickTime Player)
+on toastytech's Mac OS 9.2.2 page, with the same shared examples (C28, C29).

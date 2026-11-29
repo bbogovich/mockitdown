@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.19.28
+version: 0.19.29
 date: 2026-11-29
-issue: 118
+issue: 119
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 118
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.29 | 2026-11-29 | implemented | #119 | macos9 (#119): macos9-desktop, macos9-running and macos9-quicktime on the 800 x 600 screen (C10, C28), the six-colour Apple logo masked from SVG on the Apple menu with the trademarks notice naming Finder, AppleWorks, SimpleText, QuickTime and Sherlock (C11, C13), its period in millions of colours with 50 own icons (C29); the example-site page shows the desktop and the running applications | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.19.28 | 2026-11-29 | implemented | #118 | win95 system examples (C26, C27): win95-desktop, win95-running, win95-paint; the Windows logo on the Start button; the period in the twenty static colours of a 256-colour screen with 89 own icons | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.19.27 | 2026-11-29 | implemented | #134 | irix joins SystemExamplesTests' PACKS and RUNNING: its running desktop and three application mimics (C10) | [Testing](../narrative/testing.md) |
 | 0.19.26 | 2026-11-29 | implemented | #133 | irix shipped after win31 in the Retro group with its trademark notice (C8, C9, C13) | [Packs](../narrative/architecture/packs.md) |
