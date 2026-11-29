@@ -31,6 +31,153 @@ Executive's `DriveBar`, `DriveIcon`, `PathLine` and `FileName`, and `IndexCard`,
 `SliderRow` and `EditRow` components live in `mockups/win1/apps.mockitdown`. All application names and
 content are invented.
 
+## The desktop
+
+Windows 1.0 starts in the **MS-DOS Executive**, its file manager: the drive icons along the top (the
+current drive inverted), the current directory below them, and the directory's files in columns. It takes
+the whole tiled area; the icon area along the bottom stays empty until an application is shrunk to an
+icon. Windows 1.0 showed no logo on its screen. This is the gallery's `win1-desktop` example.
+
+```mockitdown source="true" chrome="none" title="Windows 1.0 desktop" appearance="both" height="350"
+// Windows 1.0 as it starts: the MS-DOS Executive, its drive icons, the current directory and the files in
+// columns, takes the whole tiled area; the icon area along the bottom is empty until an application is iconised.
+import Windows1
+
+Desktop {
+  TiledArea {
+    Window("MS-DOS Executive") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("View")
+        MenuBarItem("Special")
+      }
+      DriveBar {
+        DriveIcon("A")
+        DriveIcon("B")
+        DriveIcon("C").selected()
+        Spacer()
+      }
+      PathLine("C:\\WINDOWS")
+      FileList(columns: 4) {
+        FileName("CALC.EXE")
+        FileName("CALENDAR.EXE")
+        FileName("CARDFILE.EXE")
+        FileName("CLIPBRD.EXE")
+        FileName("CLOCK.EXE")
+        FileName("CONTROL.EXE")
+        FileName("MSDOS.EXE")
+        FileName("NOTEPAD.EXE")
+        FileName("PAINT.EXE")
+        FileName("REVERSI.EXE")
+        FileName("SPOOLER.EXE")
+        FileName("TERMINAL.EXE")
+        FileName("WIN.COM")
+        FileName("WIN.INI").selected()
+        FileName("WRITE.EXE")
+        FileName("LETTER.WRI")
+        FileName("FLYER.MSP")
+        FileName("TODO.TXT")
+      }
+      Spacer()
+    }
+  }
+  IconArea {
+    Spacer()
+  }
+}
+```
+
+## Applications running
+
+Two applications share the screen side by side: **Write** (active, its caption dotted) with a letter, and
+**Paint** (inactive), which drew in black and white only, with its tool palette and the pattern row along
+the bottom. Write's menu bar is too narrow for its six menus and wraps onto a second line, as Windows 1.0
+did. The MS-DOS Executive and Notepad wait as icons in the icon area. This is the gallery's `win1-running`
+example.
+
+```mockitdown source="true" chrome="none" title="Windows 1.0 with Write and Paint" appearance="both" height="350"
+// Windows 1.0 with applications running: Write (active, its caption dotted) and Paint (inactive) share the
+// screen side by side, never overlapping; the MS-DOS Executive and Notepad wait as icons in the icon area.
+// Paint drew in black and white only.
+import Windows1
+
+Desktop {
+  TiledArea {
+    Window("Write - LETTER.WRI") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("Search")
+        MenuBarItem("Character")
+        MenuBarItem("Paragraph")
+        MenuBarItem("Document")
+      }
+      HStack(alignment: .stretch, spacing: 0) {
+        PageView {
+          Text("Harbour Street Print Shop").bold().frame(maxWidth: .infinity, alignment: .center)
+          Text("April 11, 1986")
+          Text("Dear Mrs. Benton,")
+          Text("Thank you for your order of two hundred flyers for the spring open house. The proofs are ready and the press is booked for Thursday.")
+          Text("Yours sincerely,")
+          Spacer()
+        }
+        .padding(.horizontal, 8)
+        .padding(.top, 4)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        VScrollBar(value: 0)
+      }
+      .frame(maxHeight: .infinity)
+      StatusLine {
+        Text("Page 1")
+        Spacer()
+      }
+    }
+    Window("Paint - FLYER.MSP") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("Font")
+        MenuBarItem("Style")
+        MenuBarItem("Size")
+        MenuBarItem("Pattern")
+      }
+      HStack(alignment: .top, spacing: 4) {
+        ToolPalette {
+          PaletteTool(icon: "rectangle")
+          PaletteTool(icon: "pencil").selected()
+          PaletteTool(icon: "paint")
+          PaletteTool("A")
+          PaletteTool(icon: "oval")
+          PaletteTool("/")
+        }
+        .padding(4)
+        Canvas {
+          Rectangle().stroke(.black, lineWidth: 2).frame(width: 150, height: 44).position(x: 100, y: 40)
+          Text("OPEN HOUSE").bold().position(x: 100, y: 40)
+          Circle().fill(.black).frame(width: 30, height: 30).position(x: 60, y: 120)
+          Rectangle().fill(.black).frame(width: 60, height: 30).position(x: 140, y: 120)
+        }
+        .frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+        .padding(.vertical, 4)
+        .padding(.trailing, 4)
+      }
+      .frame(maxHeight: .infinity)
+      HStack(spacing: 6) {
+        PatternPalette(colors: ["#000000", "#555555", "#aaaaaa", "#ffffff"], selection: 0)
+        Spacer()
+      }
+      .padding(4)
+    }
+    .variant(.inactive)
+  }
+  IconArea {
+    IconicWindow("MS-DOS", icon: "executive")
+    IconicWindow("Notepad", icon: "pencil")
+    Spacer()
+  }
+}
+```
+
 ## The tiled screen
 
 Three applications tiled across the screen: the MS-DOS Executive on the left (#1), a clock under it,

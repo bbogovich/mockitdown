@@ -901,7 +901,7 @@
 .mkd-frame .mkd-kanbancard__footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .mkd-frame .mkd-kanbancard__metas { display: flex; gap: 10px; color: var(--mkd-fg-3); font-size: 11px; }
 .mkd-frame .mkd-kanbancard__meta { display: inline-flex; align-items: center; gap: 3px; }
-.mkd-frame .mkd-kanbancard__meta .mkd-icon { width: 12px; height: 12px; }
+.mkd-frame .mkd-kanbancard__meta .mkd-icon:not(.mkd-icon--text) { width: 12px; height: 12px; }
 .mkd-frame .mkd-kanbancard__avatars { display: flex; }
 .mkd-frame .mkd-kanbancard__avatar { width: 22px; height: 22px; font-size: 9px; margin-left: -6px; box-shadow: 0 0 0 2px var(--mkd-surface); }
 

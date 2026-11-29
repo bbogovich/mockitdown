@@ -1,0 +1,80 @@
+// Windows 1.0 with applications running: Write (active, its caption dotted) and Paint (inactive) share the
+// screen side by side, never overlapping; the MS-DOS Executive and Notepad wait as icons in the icon area.
+// Paint drew in black and white only.
+import Windows1
+
+Desktop {
+  TiledArea {
+    Window("Write - LETTER.WRI") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("Search")
+        MenuBarItem("Character")
+        MenuBarItem("Paragraph")
+        MenuBarItem("Document")
+      }
+      HStack(alignment: .stretch, spacing: 0) {
+        PageView {
+          Text("Harbour Street Print Shop").bold().frame(maxWidth: .infinity, alignment: .center)
+          Text("April 11, 1986")
+          Text("Dear Mrs. Benton,")
+          Text("Thank you for your order of two hundred flyers for the spring open house. The proofs are ready and the press is booked for Thursday.")
+          Text("Yours sincerely,")
+          Spacer()
+        }
+        .padding(.horizontal, 8)
+        .padding(.top, 4)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        VScrollBar(value: 0)
+      }
+      .frame(maxHeight: .infinity)
+      StatusLine {
+        Text("Page 1")
+        Spacer()
+      }
+    }
+    Window("Paint - FLYER.MSP") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("Font")
+        MenuBarItem("Style")
+        MenuBarItem("Size")
+        MenuBarItem("Pattern")
+      }
+      HStack(alignment: .top, spacing: 4) {
+        ToolPalette {
+          PaletteTool(icon: "rectangle")
+          PaletteTool(icon: "pencil").selected()
+          PaletteTool(icon: "paint")
+          PaletteTool("A")
+          PaletteTool(icon: "oval")
+          PaletteTool("/")
+        }
+        .padding(4)
+        Canvas {
+          Rectangle().stroke(.black, lineWidth: 2).frame(width: 150, height: 44).position(x: 100, y: 40)
+          Text("OPEN HOUSE").bold().position(x: 100, y: 40)
+          Circle().fill(.black).frame(width: 30, height: 30).position(x: 60, y: 120)
+          Rectangle().fill(.black).frame(width: 60, height: 30).position(x: 140, y: 120)
+        }
+        .frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+        .padding(.vertical, 4)
+        .padding(.trailing, 4)
+      }
+      .frame(maxHeight: .infinity)
+      HStack(spacing: 6) {
+        PatternPalette(colors: ["#000000", "#555555", "#aaaaaa", "#ffffff"], selection: 0)
+        Spacer()
+      }
+      .padding(4)
+    }
+    .variant(.inactive)
+  }
+  IconArea {
+    IconicWindow("MS-DOS", icon: "executive")
+    IconicWindow("Notepad", icon: "pencil")
+    Spacer()
+  }
+}

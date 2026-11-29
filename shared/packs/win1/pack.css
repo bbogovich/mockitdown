@@ -41,7 +41,8 @@
 .mkd-pack-win1 .mkd-label[data-el="IconicWindow"][data-selected="true"] .mkd-label__title { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
 
 /* ---------- menus ---------- */
-.mkd-pack-win1 .mkd-toolbar[data-el="MenuBar"] { flex: none; min-height: 20px; height: 20px; padding: 0 2px; gap: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); border-bottom: 1px solid var(--mkd-frame-line); }
+/* A menu bar too narrow for its titles wraps them onto a second line, as Windows 1.0 did. */
+.mkd-pack-win1 .mkd-toolbar[data-el="MenuBar"] { flex: none; flex-wrap: wrap; min-height: 20px; height: auto; padding: 0 2px; gap: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); border-bottom: 1px solid var(--mkd-frame-line); }
 .mkd-pack-win1 .mkd-button[data-variant="menubar"] { height: 19px; padding: 0 7px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-menu-fg); font-weight: 400; }
 .mkd-pack-win1 .mkd-button[data-variant="menubar"]:is([data-selected="true"], [data-pressed="true"]), .mkd-pack-win1 .mkd-menu[data-open="true"] > .mkd-button[data-variant="menubar"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
 /* An open menu: a white box with a black border, under the yellow bar. */
@@ -243,3 +244,13 @@
 .mkd-pack-win1 .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
 .mkd-pack-win1 .mkd-rating__star { color: var(--mkd-fg); }
 .mkd-pack-win1 .mkd-rating__star:where([data-fill="empty"]) { color: var(--mkd-fg-3); }
+/* The shared examples (R-PACK-020.C12): a selected navigation item inverted like a selected list item, a calendar
+ * event's title kept whole above its time (the fixed-pitch font is taller than the shared layout expects), a
+ * chart's area filled solid in its series colour, as EGA had no tints, and a statistic's figure inside its box. */
+.mkd-pack-win1 .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); font-weight: 400; }
+.mkd-pack-win1 .mkd-schedule__event { padding: 1px 3px; }
+.mkd-pack-win1 .mkd-schedule__event > * { flex: none; }
+.mkd-pack-win1 .mkd-chart__area, .mkd-pack-win1 .mkd-chart[data-kind="area"] .mkd-chart__area { opacity: 1; }
+/* A statistic's figure stays inside its box: one bold step above the system font, not a display size. */
+.mkd-pack-win1 .mkd-stat { padding: 6px 8px; }
+.mkd-pack-win1 .mkd-stat__value { font-size: var(--mkd-fs-title2); }

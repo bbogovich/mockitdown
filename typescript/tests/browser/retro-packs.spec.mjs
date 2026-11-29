@@ -110,6 +110,88 @@ test("TC-1: win1 shows the Windows 1.0 default colours (R-PACK-020 C4–C7)", as
   expect(errors).toEqual([]);
 });
 
+/** Geometry and computed styles of win1's system examples and of the shared examples it shows, read in the page. */
+function readWin1Examples() {
+  const root = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`)?.shadowRoot;
+  const box = (e) => e && (({ left, right, top, bottom }) => ({ left, right, top, bottom }))(e.getBoundingClientRect());
+  const windows = (r) => [...(r?.querySelectorAll('.mkd-card[data-el="Window"]') ?? [])].map((w) => ({
+    title: w.querySelector(".mkd-card__title")?.textContent, inactive: w.dataset.variant === "inactive",
+    caption: getComputedStyle(w.querySelector(":scope > .mkd-card__header")).backgroundImage, ...box(w) }));
+  const icons = (r) => [...(r?.querySelectorAll('.mkd-label[data-el="IconicWindow"]') ?? [])]
+    .map((l) => l.querySelector(".mkd-label__title")?.textContent);
+  const desk = root("win1-desktop");
+  const run = root("win1-running");
+  const drive = desk?.querySelector('.mkd-chip[data-el="DriveIcon"][data-selected="true"]');
+  const swatches = [...(run?.querySelectorAll(".mkd-swatches__swatch") ?? [])].map((s) => getComputedStyle(s).backgroundColor);
+  const admin = root("admin-console")?.querySelector('.mkd-navitem[data-selected="true"] > .mkd-navitem__row');
+  const metas = [...(root("kanban-board")?.querySelectorAll(".mkd-kanbancard__meta .mkd-icon--text") ?? [])]
+    .map((i) => ({ width: i.getBoundingClientRect().width, text: i.scrollWidth }));
+  const events = [...(root("calendar")?.querySelectorAll(".mkd-schedule__event") ?? [])].map((e) => ({
+    title: box(e.querySelector(".mkd-schedule__event-title")), time: box(e.querySelector(".mkd-schedule__event-time")),
+    titleHeight: e.querySelector(".mkd-schedule__event-title")?.getBoundingClientRect().height }));
+  const areas = [...(root("dashboard")?.querySelectorAll(".mkd-chart__area") ?? [])].map((a) => getComputedStyle(a).opacity);
+  const stats = [...(root("admin-console")?.querySelectorAll(".mkd-stat__value") ?? [])].map((v) => ({ value: v.scrollWidth, box: v.clientWidth }));
+  return {
+    desktop: { windows: windows(desk), icons: icons(desk), iconArea: box(desk?.querySelector('.mkd-hstack[data-el="IconArea"]')),
+      screen: box(desk?.querySelector('.mkd-vstack[data-el="Desktop"]')), drive: drive && getComputedStyle(drive).backgroundColor,
+      files: desk?.querySelectorAll('.mkd-text[data-el="FileName"]').length ?? 0 },
+    running: { windows: windows(run), icons: icons(run), iconArea: box(run?.querySelector('.mkd-hstack[data-el="IconArea"]')),
+      canvas: run && getComputedStyle(run.querySelector(".mkd-canvas")).backgroundColor, swatches },
+    admin: admin && { bg: getComputedStyle(admin).backgroundColor, fg: getComputedStyle(admin).color },
+    metas, events, areas, stats,
+  };
+}
+
+test("TC-1: win1 shows the MS-DOS Executive desktop, Write and Paint running, and the shared examples faithfully (R-PACK-020 C11, C12)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page, "#pack=win1&tab=examples");
+  const summary = await renderPack(page, "win1");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  // C11: the pack's own examples first, the accepted Calendar and Cardfile, then the two desktops
+  expect(summary.patterns.slice(0, 3)).toEqual(["win1-calendar-cardfile", "win1-desktop", "win1-running"]);
+  await page.evaluate(() => window.packGallery.tab("examples"));
+  const s = await page.evaluate(readWin1Examples);
+
+  // the desktop: the MS-DOS Executive alone, active, across the screen, above the empty icon area
+  expect(s.desktop.windows.map((w) => [w.title, w.inactive])).toEqual([["MS-DOS Executive", false]]);
+  const [exec] = s.desktop.windows;
+  expect(exec.caption).toContain("rgb(0, 0, 0)");
+  expect(exec.right - exec.left).toBeGreaterThan((s.desktop.screen.right - s.desktop.screen.left) - 4);
+  expect(s.desktop.iconArea.top).toBeGreaterThanOrEqual(exec.bottom - 1);
+  expect(s.desktop.icons).toEqual([]);
+  expect(s.desktop.drive).toBe("rgb(0, 0, 0)");
+  expect(s.desktop.files).toBeGreaterThanOrEqual(12);
+
+  // running: Write (active) and Paint (inactive) tiled side by side, never overlapping; MS-DOS and Notepad iconic
+  expect(s.running.windows.map((w) => [w.title, w.inactive])).toEqual([["Write - LETTER.WRI", false], ["Paint - FLYER.MSP", true]]);
+  const [write, paint] = s.running.windows;
+  expect(write.right).toBeLessThanOrEqual(paint.left + 1);
+  expect(Math.abs(write.top - paint.top)).toBeLessThan(1);
+  expect(s.running.iconArea.top).toBeGreaterThanOrEqual(write.bottom - 1);
+  expect(s.running.icons).toEqual(["MS-DOS", "Notepad"]);
+  // Paint drew in black and white: a white canvas, a palette of black, white and the two greys
+  expect(s.running.canvas).toBe(WHITE);
+  expect(s.running.swatches.length).toBeGreaterThan(0);
+  for (const c of s.running.swatches) expect(["rgb(0, 0, 0)", WHITE, "rgb(85, 85, 85)", "rgb(170, 170, 170)"]).toContain(c);
+
+  // C12: the shared examples — a selected navigation item inverted, icon words not cut off,
+  // an event's title above its time, a chart's area a solid colour, a statistic's figure inside its box
+  expect(s.admin).toEqual({ bg: "rgb(0, 0, 0)", fg: WHITE });
+  expect(s.metas.length).toBeGreaterThan(0);
+  for (const m of s.metas) expect(m.width).toBeGreaterThanOrEqual(m.text - 0.5);
+  expect(s.events.length).toBeGreaterThan(0);
+  for (const e of s.events) {
+    expect(e.titleHeight).toBeGreaterThan(8);
+    if (e.time) expect(e.time.top).toBeGreaterThanOrEqual(e.title.bottom - 0.5);
+  }
+  expect(s.areas.length).toBeGreaterThan(0);
+  for (const a of s.areas) expect(a).toBe("1");
+  expect(s.stats.length).toBe(4);
+  for (const v of s.stats) expect(v.value).toBeLessThanOrEqual(v.box);
+  expect(errors).toEqual([]);
+});
+
 /** Geometry and computed styles of the gsos example and samples, read in the page. */
 function readGsos() {
   const box = (e) => e && (({ left, right, top, bottom }) => ({ left, right, top, bottom }))(e.getBoundingClientRect());

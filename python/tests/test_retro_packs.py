@@ -247,6 +247,65 @@ class Win1PackTests(RetroPackChecks, unittest.TestCase):
             self.assertIn(needle, css)
         self.assertTrue(PackRegistry().get("win1"))
 
+    #: C9, C11: the pack's own examples, in gallery order: the accepted Calendar and Cardfile, then the
+    #: desktop (the MS-DOS Executive) and the desktop with Write and Paint running.
+    EXAMPLES = ("win1-calendar-cardfile", "win1-desktop", "win1-running")
+    #: What each new example must show (C11).
+    NEEDLES = {
+        "win1-desktop": ('Window("MS-DOS Executive")', 'MenuBarItem("Special")', "DriveBar", 'DriveIcon("A")',
+                         'DriveIcon("C").selected()', 'PathLine("C:\\\\WINDOWS")', "FileList", 'FileName("WRITE.EXE")',
+                         "IconArea"),
+        "win1-running": ('Window("Write - LETTER.WRI")', 'MenuBarItem("Paragraph")', "PageView", "StatusLine",
+                         'Window("Paint - FLYER.MSP")', "ToolPalette", "PaletteTool(", "PatternPalette", "Canvas",
+                         'IconicWindow("Notepad"', 'IconicWindow("MS-DOS"', ".variant(.inactive)"),
+    }
+
+    def test_system_examples(self):  # C11, R-PACK-008.C10
+        index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
+        entries = [p for p in index if "win1" in p.get("packs", [])]
+        self.assertEqual(tuple(p["id"] for p in entries), self.EXAMPLES)
+        for entry in entries[1:]:
+            with self.subTest(pattern=entry["id"]):
+                self.assertEqual(entry["packs"], ["win1"])
+                self.assertEqual(entry["file"], entry["id"] + ".mockitdown")
+                self.assertEqual((entry.get("device"), entry.get("chrome")), ("desktop", "none"))
+                self.assertTrue(entry["title"].startswith("Windows 1.0: "), entry["title"])
+                src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+                for needle in self.NEEDLES[entry["id"]]:
+                    self.assertIn(needle, src)
+                self.assertNotIn('import "', src)
+                for appearance in ("light", "dark"):
+                    res = render(src, RenderOptions(pack="win1", device="desktop", chrome="none", appearance=appearance))
+                    self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
+
+    def test_paint_is_black_and_white(self):  # C11: Windows 1.0 Paint drew in black and white only
+        src = (SHARED / "patterns" / "win1-running.mockitdown").read_text(encoding="utf-8")
+        colours = {c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}\b", src)}
+        self.assertLessEqual(colours, {"#000000", "#ffffff", "#555555", "#aaaaaa"})
+        named = set(re.findall(r"\.(?:fill|stroke|foregroundColor|foregroundStyle)\(\.([a-z]+)", src))
+        self.assertLessEqual(named, {"black", "white", "gray"})
+
+    def test_no_shared_example_is_left_out(self):  # C12: every shared example is drawn faithfully in win1
+        index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
+        for entry in index:
+            if "packs" not in entry:
+                with self.subTest(pattern=entry["id"]):
+                    self.assertNotIn("win1", entry.get("omit", []))
+                    self.assertNotIn("win1", entry.get("variants", {}))
+
+    def test_shared_example_rules(self):  # C12
+        css = (SHARED / "packs" / "win1" / "pack.css").read_text(encoding="utf-8")
+        for needle in ('.mkd-navitem[data-selected="true"] > .mkd-navitem__row', ".mkd-schedule__event > *",
+                       ".mkd-chart__area", ".mkd-stat__value"):
+            self.assertIn(needle, css)
+
+    def test_example_site_page_shows_both_desktops(self):  # C11, R-PACK-008.C10
+        page = (ROOT / "examples" / "site" / "docs" / "retro" / "win1.md").read_text(encoding="utf-8")
+        for pid in ("win1-desktop", "win1-running"):
+            with self.subTest(pattern=pid):
+                body = (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8").strip()
+                self.assertIn(body, page)
+
 
 class GsosPackTests(RetroPackChecks, unittest.TestCase):
     """R-PACK-021 TC-1: Apple IIgs GS/OS beyond the Finder window."""
@@ -543,9 +602,9 @@ class SystemExamplesTests(unittest.TestCase):
 
     Each pack issue of R-PACK-008.C8 adds its pack to PACKS."""
 
-    PACKS = ("nls", "gsos")
+    PACKS = ("nls", "gsos", "win1")
     #: Packs whose desktop with running applications is built (R-PACK-008.C10).
-    RUNNING = ("nls",)
+    RUNNING = ("nls", "win1")
 
     @classmethod
     def setUpClass(cls):

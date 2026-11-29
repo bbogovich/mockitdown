@@ -1,0 +1,46 @@
+// Windows 1.0 as it starts: the MS-DOS Executive, its drive icons, the current directory and the files in
+// columns, takes the whole tiled area; the icon area along the bottom is empty until an application is iconised.
+import Windows1
+
+Desktop {
+  TiledArea {
+    Window("MS-DOS Executive") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("View")
+        MenuBarItem("Special")
+      }
+      DriveBar {
+        DriveIcon("A")
+        DriveIcon("B")
+        DriveIcon("C").selected()
+        Spacer()
+      }
+      PathLine("C:\\WINDOWS")
+      FileList(columns: 4) {
+        FileName("CALC.EXE")
+        FileName("CALENDAR.EXE")
+        FileName("CARDFILE.EXE")
+        FileName("CLIPBRD.EXE")
+        FileName("CLOCK.EXE")
+        FileName("CONTROL.EXE")
+        FileName("MSDOS.EXE")
+        FileName("NOTEPAD.EXE")
+        FileName("PAINT.EXE")
+        FileName("REVERSI.EXE")
+        FileName("SPOOLER.EXE")
+        FileName("TERMINAL.EXE")
+        FileName("WIN.COM")
+        FileName("WIN.INI").selected()
+        FileName("WRITE.EXE")
+        FileName("LETTER.WRI")
+        FileName("FLYER.MSP")
+        FileName("TODO.TXT")
+      }
+      Spacer()
+    }
+  }
+  IconArea {
+    Spacer()
+  }
+}
