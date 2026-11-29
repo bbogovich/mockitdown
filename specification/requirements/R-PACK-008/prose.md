@@ -106,3 +106,12 @@ icons down its left edge and the taskbar along its bottom; the Start button carr
 drawn from SVG in the stylesheet, and the Start menu's banner reads Windows 95. The mimics are the programs that came
 with Windows 95: Windows Explorer, WordPad, Minesweeper and Paint. The dark appearance is the High Contrast Black
 scheme Windows 95 shipped.
+
+**Windows XP (C34, C35).** The pack shows Windows XP in its default Luna Blue style on the 800 × 600 screen of
+toastytech's Windows XP screenshots. XP ran in 32-bit colour, so, as for Mac OS 9 and Mac OS X, faithfulness comes from
+the controls, the icons and the logo rather than from a palette: pictures are shown as they are. The wallpaper is drawn
+by the stylesheet as a green hill under a blue sky with clouds, after *Bliss*, whose photograph the pack never ships;
+its colours are read from the screenshots. The XP flag on the start button, the All Programs menu, Explorer's throbber
+and Windows Media Player is drawn from SVG in the stylesheet, its four panes in the colours of the screenshots. The
+mimics are programs that came with Windows XP: Windows Explorer's My Computer, Windows Media Player 8, Outlook Express 6
+and Paint. The dark appearance is the pack's Luna Noir variant, with the hill at dusk.

@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -271,6 +271,41 @@ Automated, grown by each pack issue that builds a system's examples:
    inactive Untitled TextEdit window behind its active metal window and at least four bookmarks. `period.spec.mjs`
    checks the icons, pictures and controls of C33 for the pack (C32, C33).
 
+16. `winxp` (C34, C35): `python/tests/test_retro_packs.py` (`WinXPPackTests`): the pack's own examples are, in index order,
+   `winxp-desktop`, `winxp-running`, `winxp-media-player`, `winxp-outlook-express` and `winxp-paint`, each with
+   `packs: ["winxp"]`, device `desktop`, chrome `none`, a title starting "Windows XP: " (the mimics naming My Computer,
+   Windows Media Player and Outlook Express, Windows Media Player, Outlook Express, and Paint), the parts C34 names, no
+   colour written but the pack's own tokens (Paint's picture and colour box excepted), as many taskbar buttons as
+   windows in the same order, only the active window's pressed (none on the desktop, where the Start menu is open),
+   rendering light and dark without a diagnostic; the conformance case `winxp-screen` renders the desktop; the screen is
+   800 × 600 with the device `desktop`; the period of C35 (`truecolor`, `photo`, text fallback, no magnifier among the
+   period icons) with its own icons, every icon alias naming one of them and drawing it (`Image(systemName:)` of each
+   alias), `DesktopIcon("Recycle Bin", systemImage: "recycle.bin")` drawing `winxp:recycleBin`; the light flag, sky and
+   hill colours of C34 and C35; every colour token of the light appearance defined in the dark one, the dark sky its own;
+   no `data-appearance` in the stylesheet; `WindowsLogo`, `Throbber`, `CascadeMenu`, `GroupHeader`, `FolderBar`,
+   `PaneHeader`, `PreviewPane`, `MediaPlayer`, `PlayerTaskList`, `PlayerTask`, `NowPlaying`, `Playlist`, `PlaylistItem`,
+   `PlayerStatus`, `TransportBar`, `TransportButton`, `PaintToolBox`, `PaintTool`, `ColorBox` and `Workspace` with their
+   roles and samples; the logo of C34 (`StartButton()`, `WindowsLogo()`, `Throbber()` and `BrandGlyph()` drawing
+   `winxp:windowsLogo`, the stylesheet's `--mkd-windows-logo` SVG mask painted with the four logo tokens, no neutral
+   glyph) and the notice; the desktop's Start menu with both columns, its All Programs cascade drawing the flag at least
+   twice and the start button the flag; no shared pattern omits the pack or gives it a variant; the example-site page
+   holds both desktops' bodies and no longer speaks of a neutral glyph. `typescript/tests/browser/retro-packs.spec.mjs`
+   (test "TC-2: winxp …"), light and dark: each example's frame is 800 × 600, the desktop a gradient holding the sky and
+   hill colours in light and not in dark, the taskbar 30 points high across the screen's bottom with a gradient, the
+   clock and the notification area at the right edge; the start button first at the left edge labelled start, its flag
+   at least 18 points wide masked from SVG and painted in the four logo colours; every window inside the desktop above
+   the taskbar, at most one active and on top, the taskbar buttons the windows' titles in order with the active one's
+   pressed and each an own icon; the Recycle Bin (`winxp:recycleBin`) at the bottom right; on the desktop the start
+   button pressed, My Computer inactive with its six menus, the throbber's flag, the three task pane sections and the
+   three group headers, the Start menu at the screen's left edge down to the taskbar with Internet and E-mail first,
+   the ten places and Log Off and Turn Off Computer, each an own icon, and All Programs beside it, Windows Catalog and
+   Windows Update first under the flag; running: My Computer and Windows Media Player inactive behind Outlook Express
+   with its folder bar and preview; the player's seven tasks with Now Playing chosen, the flag at the list's foot, the
+   black Now Playing pane, at least three playlist songs, Ready and the play, stop, previous and next buttons; Outlook
+   Express's six menus, nine toolbar buttons with own icons, the folder bar Inbox, own folder icons and the preview;
+   Paint's six menus, sixteen own tools and 28 colours. `period.spec.mjs` checks the icons, pictures and controls of C35
+   for the pack (C34, C35).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -294,4 +329,6 @@ the Solaris 8 CDE screenshots (the desktop with the Workspace menu and subpanels
 Editor, and the Calculator, Calendar and Application Manager) on toastytech's Solaris 8 page, with the same shared
 examples (C30, C31); for `aqua`, which has none either, the Mac OS X 10.1 screenshots (the desktop with the Finder's
 icon, list and column views, the Dock and the Apple menu's blue gel logo, System Preferences) on toastytech's Mac OS X
-pages, with the same shared examples (C32, C33).
+pages, with the same shared examples (C32, C33); for `winxp`, which has none either, the Windows XP screenshots (the
+default desktop with the Start menu, My Computer with its task pane, Windows Media Player 8) on toastytech's Windows XP
+pages, with the same shared examples (C34, C35).

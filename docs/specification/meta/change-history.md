@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.33 | 2026-11-29 | `PACK.1` | as built (#122): winxp's system examples and period (R-PACK-008 C34, C35, TC-2 step 16, TC-3) |
 | 0.19.32 | 2026-11-29 | `PACK.1` | aqua system examples (#121): R-PACK-008 C32, C33 (new), TC-2 step 15, TC-3 |
 | 0.19.31 | 2026-11-29 | `PACK.1` | cde system examples (#120): R-PACK-008 C13, C30, C31 (new), TC-2 step 14, TC-3 |
 | 0.19.30 | 2026-11-29 | `PACK.1` | macos9 system examples (#119): R-PACK-008 C28, C29 (new), TC-2 step 13, TC-3 |

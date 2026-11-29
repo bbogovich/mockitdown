@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.121
+impl_version: 0.3.122
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -599,6 +599,44 @@ its drawer in front of Safari and iTunes), `aqua-itunes.mockitdown` (iTunes 4) a
 column-view Finder, jukebox and mail sections; its components (`AquaMenuBar`, `FinderToolbar`, `StandardDock`) and
 the Dock anatomy use the Apple menu, the pack's own icons and the real applications. Tests: IT-75, IT-77, IT-78.
 
+## Windows XP, Luna — `shared/packs/winxp/` (R-PACK-008.C34, C35)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. Its system examples show Windows XP
+in the Luna Blue style on the 800 × 600 screen of toastytech's Windows XP screenshots (device `desktop`, chrome
+`none`), in 32-bit colour. The Luna Noir dark set now defines every colour token the light set does (the named
+colours, the tab hot-track, the terminal and callout colours were missing). New tokens: the flag's panes `logo-red`
+`#ff6e13`, `logo-green` `#8fda0b`, `logo-blue` `#5078ff` and `logo-yellow` `#fecd0b` (sampled from the start button,
+the same in dark); the desktop's `bliss-sky-top`, `bliss-sky` `#2c65e8`, `bliss-haze`, `bliss-cloud`, `bliss-hill`
+`#7aa12e`, `bliss-crest`, `bliss-hill-deep` and `bliss-far` (a night sky and dark hill in dark); the player's skin
+`player-*`; `folderbar-bg`/`-fg`; `paint-workspace`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The Windows logo | `StartButton` (icon `start`), `WindowsLogo`, `Throbber`, `BrandGlyph`, the icons `windows.update` and `windows.catalog` | the glyph `windowsLogo` (the four waving panes' silhouette); its `svg` gets `fill: none`, the four logo tokens as quadrant gradients under a white sheen, and the mask `--mkd-windows-logo`, an inline SVG of the four panes (win95's flag mask curved for XP, without the trailing squares); the selector carries `[viewBox][aria-hidden]` so it outranks the older per-element icon rules |
+| Bliss | `Desktop` | layered gradients in the stylesheet: clouds as soft white ellipses, the hill as an ellipse rising from below the left half with a bright crest, a far blue ridge at the right, the sky from deep blue to haze; no picture is shipped |
+| Icons | the `icons` aliases (`my.computer` → `computer`, `media.player` → `mediaPlayer` …), `period.icons` | 85 own vector glyphs in colour (`geometricPrecision`): the shell's places, the Start menu's programs, Explorer's and Outlook Express's toolbar buttons, folders and drives, the user picture, the player's transport (in the current colour) and Paint's sixteen tools (win95's pixel drawings); glyph names whose first word is a mapped core icon were renamed (`myNetworkPlaces`, `oeForward`, `oeDelete`), since `period.icons` would otherwise take the alias over |
+| The Start menu | `StartMenu(…, systemImage: "user.picture")`, `StartMenuPrograms`, `StartMenuPlaces`, `StartMenuItem(…, submenu:)`, `AllProgramsButton`, `CascadeMenu` | a column flex box so the footer sits at the bottom of the given height; two equal columns, 32-point icons on the left, 24 on the right; All Programs pressed in the menu highlight; the cascade a plain menu popup with 16-point icons |
+| Explorer | `MenuBar` with `Throbber`, `BackButton`, `ForwardButton`, `UpButton` (icon `up`), `GoButton` (icon `go`), `GroupHeader`, `FileIcon(.tiles)` | the throbber a white box at the menu bar's end with a 22-point flag; the green arrows are the glyphs (the CSS circle is dropped when a glyph is drawn); a view holding `GroupHeader`s is white, each header bold over a rule fading to the right |
+| Outlook Express | `ToolBar(.large)`, `FolderBar`, `PaneHeader`, `PreviewPane` | labels below 24-point icons; the folder bar a blue band with the folder name in 16-point Trebuchet; pane captions with a close mark; the preview's `PropertyRow`s left-aligned on a pale band above the text |
+| Windows Media Player 8 | `MediaPlayer` (card), `PlayerTaskList`, `PlayerTask`, `NowPlaying`, `Playlist`, `PlaylistItem`, `PlayerStatus`, `TransportBar`, `TransportButton` | the default skin: a rounded frame in the `player-*` tokens, the title hidden behind a pill with round buttons, the task list as a wing down the left with the flag at its foot, a black screen holding Now Playing, the playlist (the current song red) and the green status line, round glossy transport buttons |
+| Paint | `PaintToolBox`, `PaintTool`, `ColorBox`, `Workspace` | win95's elements in Luna colours: flat tools, the chosen one framed, square swatches, the grey workspace |
+| Period rules | — | option-button segmented controls; a `Toggle` as a Luna check box with the green check masked from SVG (base's switch colour overridden); a plain search field; a toast as a cream notification balloon framed on every side in the middle of the screen; messages framed, not rounded; avatars as framed display pictures; text-fallback icon buttons as wide as the word |
+
+The period: `palette` `truecolor`, `text` fallback and `photo` pictures. `period.icons` maps `doc`, `doc.fill`,
+`doc.text`, `folder`, `folder.fill`, `trash`, `trash.fill`, `printer`, `gear`, `envelope`, `tray`, `photo`,
+`questionmark.circle`, `globe`, `desktopcomputer`, `app`, `macwindow`, `music.note`, `play`, `pause`, `stop`, `backward`,
+`forward`, their filled forms, `speaker`, `checkmark`, `person`, `clock`, `key`, `power`, `pencil`, `paintbrush`,
+`xmark`, `shield`, `number`, `terminal`, `arrowshape.turn.up.left`, `square.and.pencil`, `arrow.left`, `arrow.right`,
+`arrow.up`, `arrow.down` and the chevrons to the pack's glyphs; every `icons` alias names a glyph and draws it.
+`magnifyingglass` is left unmapped, so a search field shows no magnifier. No shared example needed a variant or an
+omission. The gallery examples, all with `packs: ["winxp"]`, device `desktop` and chrome `none`, each a `Desktop`
+with the Recycle Bin, windows placed with `.position`, the active window last, then the `Taskbar`:
+`shared/patterns/winxp-desktop.mockitdown` (My Computer under the open Start menu and All Programs; also the
+conformance case `winxp-screen`), `winxp-running.mockitdown` (Outlook Express in front of Windows Media Player and My
+Computer), `winxp-media-player.mockitdown`, `winxp-outlook-express.mockitdown` and `winxp-paint.mockitdown`.
+`python/examples/site/docs/retro/winxp.md` opens with all five; its former desktop section is gone, its Welcome
+screen shows the flag. Tests: IT-75, IT-77, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -618,8 +656,10 @@ Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The
 (#109–#128); `lisa` draws the Apple logo as its Apple key since #111, `mac-classic` in its Apple
 menu since #112, `nextstep` the NeXT cube on the Dock since #116, `win31` the Windows flag in its About
 boxes since #117, `win95` the Windows flag on its Start button since #118, `macos9` the six-colour Apple logo on
-its Apple menu since #119, `cde` the Solaris logo on its default backdrop since #120, and `aqua` the blue gel Apple
-logo on its Apple menu since #121. Tests: IT-78.
+its Apple menu since #119, `cde` the Solaris logo on its default backdrop since #120, `aqua` the blue gel Apple
+logo on its Apple menu since #121, and `winxp` the XP flag on its start button, All Programs menu, Explorer's throbber
+and Windows Media Player since #122, its notice naming Windows XP, Windows Media, Internet Explorer and Outlook as well.
+Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -1119,3 +1159,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.119 | 2026-11-29 | Mac OS 9 section: the 800 × 600 screen in millions of colours, the blue desktop, the six-colour Apple logo masked from SVG on the Apple menu, 50 own icons, proxy icons, AppleWorks's ruler, QuickTime Player's metal window, time bar and round buttons, the period rules; `macos9` in the trademark paragraph (#119) |
 | 0.3.120 | 2026-11-29 | CDE on Solaris 8 section: the 1152 × 900 screen in 256 colours, the Solaris default palette's colour sets and CDE's static icon colours, the embossed Solaris logo backdrop masked from SVG, the Front Panel with handles and a four-column workspace switch, minimised window icons, the File Manager's iconic path, the Calendar's month, 43 own pixel icons, the period rules; `cde` in the trademark paragraph (#120) |
 | 0.3.121 | 2026-11-29 | Mac OS X Aqua section: the 1024 × 768 screen in millions of colours, the Jaguar blues, the blue gel Apple logo masked from SVG on the Apple menu, 82 own icons in colour, the Dock and Finder icons without tiles, proxy icons, iTunes's Source list, Safari's bookmarks bar, the period rules, `SegmentedControl`'s positional items; `aqua` in the trademark paragraph (#121) |
+| 0.3.122 | 2026-11-29 | Windows XP section: the 800 × 600 screen in 32-bit colour, the XP flag masked from SVG on start, All Programs, Explorer's throbber and Windows Media Player, the drawn Bliss-like hill and sky, 85 own icons in colour, the Start menu's columns and All Programs cascade, Explorer's group headers, Outlook Express's folder bar and preview, Windows Media Player 8's skin, Paint, the period rules, Luna Noir's full colour set; `winxp` in the trademark paragraph (#122) |

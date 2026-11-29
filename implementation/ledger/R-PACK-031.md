@@ -4,7 +4,7 @@ title: Period-faithful examples in system packs
 status: implemented
 version: 0.19.25
 date: 2026-11-29
-issue: 121
+issue: 122
 ---
 
 # R-PACK-031 — Period-faithful examples in system packs
@@ -13,6 +13,7 @@ issue: 121
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.25 | 2026-11-29 | implemented | #122 | winxp declares its period (#122): truecolor, own icons for the core icons it maps, text fallback, photo; option-button segmented controls, a Luna check-box switch, a plain search field and a centred notification-balloon toast, framed messages and avatars; every shared example shown without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.25 | 2026-11-29 | implemented | #121 | aqua declares its period (#121): truecolor, own icons for the core icons it maps, text fallback, photo; Aqua radio-button segmented controls (toolbars keep gel segments), a check-box switch, a plain rounded search field and a centred pinstriped toast; every shared example shown without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.25 | 2026-11-29 | implemented | #120 | cde declares its period (#120): the colour-set palette model in 256 colours (light and dark lists with CDE's static icon colours), own pixel icons, text fallback, dither-palette; Motif radio-box segmented controls, toggle-button switches, a plain search field, a centred framed toast; every shared example without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.25 | 2026-11-29 | implemented | #119 | macos9 declares its period (#119): truecolor, own icons for the core icons it maps, text fallback, photo; Platinum radio buttons, a check-box switch, a plain search field and a centred alert-box toast; every shared example shown without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
