@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designer help</title>
+  <link rel="stylesheet" href="chrome.css">
+  <style>
+    body { font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--accent); }
+    .bar a:not(.brand) { text-decoration: none; }
+    .layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+    nav.toc { position: sticky; top: calc(var(--bar) + 1rem); align-self: start; max-height: calc(100vh - var(--bar) - 2rem);
+      overflow: auto; padding: 1rem 0; font-size: 14px; }
+    nav.toc ol { list-style: none; margin: 0; padding: 0; }
+    nav.toc li { margin: .15rem 0; }
+    nav.toc a { color: var(--muted); text-decoration: none; }
+    nav.toc a:hover { color: var(--accent); }
+    main { padding: 1rem 0 4rem; max-width: 50rem; }
+    section { padding: .25rem 0 1rem; scroll-margin-top: calc(var(--bar) + .5rem); }
+    section + section { border-top: 1px solid var(--line); }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 1rem 0 .5rem; }
+    h2 { font-size: 1.3rem; margin: 1.1rem 0 .4rem; }
+    .lead { color: var(--muted); font-size: 1.05rem; }
+    .cta { margin: 1rem 0; }
+    .button { display: inline-block; padding: .45rem .95rem; border-radius: 8px; background: var(--accent);
+      color: var(--panel); font-weight: 600; text-decoration: none; }
+    .button:hover, .button:focus-visible { filter: brightness(1.1); }
+    code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); border-radius: 4px; padding: .05rem .3rem; }
+    kbd { font: .85em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel); border: 1px solid var(--line);
+      border-bottom-width: 2px; border-radius: 4px; padding: .02rem .3rem; white-space: nowrap; }
+    .ui { font-weight: 600; }
+    table { border-collapse: collapse; width: 100%; margin: .75rem 0; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: .35rem .6rem; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 600; }
+    tbody tr.group-start td { border-top: 2px solid var(--line); }
+    figure { margin: 1rem 0; }
+    figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    figcaption { color: var(--muted); font-size: 13.5px; margin-top: .4rem; }
+    .annotated { position: relative; display: inline-block; max-width: 100%; }
+    .annotated .mark { position: absolute; transform: translate(-50%, -50%); width: 1.6rem; height: 1.6rem; border-radius: 50%;
+      background: #e8590c; color: #fff; font: 700 13px/1.6rem system-ui, sans-serif; text-align: center;
+      box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0,0,0,.35); }
+    ol.legend { padding-left: 1.4rem; }
+    .tip { border-left: 3px solid var(--accent); background: var(--accent-bg); padding: .5rem .8rem; border-radius: 0 6px 6px 0; margin: .75rem 0; }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      nav.toc { display: none; }
+    }
+  </style>
+  <script>
+    // Follow the system's light or dark appearance (chrome.css reads data-appearance on <html>).
+    (() => {
+      const dark = matchMedia("(prefers-color-scheme: dark)");
+      const apply = () => { document.documentElement.dataset.appearance = dark.matches ? "dark" : "light"; };
+      apply();
+      dark.addEventListener("change", apply);
+    })();
+  </script>
+</head>
+<body>
+  <!-- The designer's help page (R-WEB-008.C6-C8, F-22.C5, C6): one section per topic, written for a
+       first-time visitor of designer-demo.html, which opens it from the designer's Help link. The rows
+       of the commands table (#commands) are the entries of DesignSession.commands, in that order, with
+       the shortcut as the session reports it; tests/browser/designer-demo.spec.mjs (TC-2) compares them.
+       Static text and the screenshots in help/ only: no request outside this folder. -->
+  <header class="bar">
+    <a class="brand" href="index.html">mockitdown</a>
+    <span class="brand-sub">Designer help</span>
+    <span class="spacer"></span>
+    <a href="designer-demo.html">Back to the designer</a>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Topics">
+      <ol>
+        <li><a href="#parts">The parts of the designer</a></li>
+        <li><a href="#canvas">Moving around the canvas</a></li>
+        <li><a href="#mockups">Mockups and frames</a></li>
+        <li><a href="#sections">Sections</a></li>
+        <li><a href="#selecting">Selecting elements</a></li>
+        <li><a href="#inspector">The inspector</a></li>
+        <li><a href="#editing">Changing the structure</a></li>
+        <li><a href="#gallery">Adding elements from the gallery</a></li>
+        <li><a href="#commands-menu">The Commands menu</a></li>
+        <li><a href="#commands">Commands and shortcuts</a></li>
+        <li><a href="#undo">Undo and redo</a></li>
+        <li><a href="#preview">Preview</a></li>
+        <li><a href="#code-view">The code view</a></li>
+        <li><a href="#diagnostics">Diagnostics</a></li>
+        <li><a href="#saving">Saving your work</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <h1>Using the designer</h1>
+      <p class="lead">The designer is a visual editor for mockitdown mockups: screens written in SwiftUI-style
+        code and drawn in the style of a real UI framework. You arrange whole screens on a canvas, pick
+        elements, change them in a properties panel and drop new ones in from a gallery, while the code is
+        written for you. Everything you do can be undone, and nothing leaves your browser.</p>
+      <p class="cta"><a class="button" href="designer-demo.html">Back to the designer</a></p>
+      <p>The demo opens a small design called <em>Trailhead</em>: a sign-in form and a list of trails for
+        a phone, and a dashboard and a settings page for the web. Try each step below on it; Reset in the
+        top bar brings the sample back whenever you like.</p>
+
+      <section id="parts">
+        <h2>The parts of the designer</h2>
+        <figure>
+          <div class="annotated">
+            <img src="help/designer-parts.png" width="1280" height="708"
+              alt="The designer with the Dashboard mockup active and its Export button selected: toolbar at the top, outline and gallery on the left, the canvas with two sections of mockups in the middle, the properties of the button on the right, the status bar at the bottom.">
+            <span class="mark" style="left: 62%; top: 2.3%">1</span>
+            <span class="mark" style="left: 13%; top: 40%">2</span>
+            <span class="mark" style="left: 16%; top: 70%">3</span>
+            <span class="mark" style="left: 49%; top: 82%">4</span>
+            <span class="mark" style="left: 52.5%; top: 27.3%">5</span>
+            <span class="mark" style="left: 64%; top: 85%">6</span>
+            <span class="mark" style="left: 96%; top: 49%">7</span>
+            <span class="mark" style="left: 50%; top: 98.3%">8</span>
+          </div>
+          <figcaption>The Dashboard is the active mockup (orange frame), and its Export button is selected.</figcaption>
+        </figure>
+        <ol class="legend">
+          <li><strong>Toolbar.</strong> The modes Design, Preview and Code; Undo and Redo; the
+            <span class="ui">Commands</span> menu; <span class="ui">Outline</span> and
+            <span class="ui">Properties</span> show or hide the side panels; <span class="ui">Dock code</span>
+            shows the code under the canvas; the zoom; then the active mockup's name, pack and device, and Help.</li>
+          <li><strong>Outline.</strong> The <span class="ui">Elements</span> tab is the tree of the active
+            mockup's elements; the <span class="ui">Mockups</span> tab lists every mockup of the design.</li>
+          <li><strong>Gallery.</strong> The elements you can add where you are, with a live preview of each.</li>
+          <li><strong>Canvas.</strong> Every mockup of the design, each in its own frame. The active one is
+            editable; the others are shown as pictures until you click them.</li>
+          <li><strong>Section.</strong> A named area grouping frames, such as <em>Web console</em>.</li>
+          <li><strong>Minimap.</strong> The whole canvas in small, with the part you see outlined.</li>
+          <li><strong>Properties</strong> (the inspector). What can be changed on the selected element, or on
+            the mockup when nothing is selected.</li>
+          <li><strong>Status bar.</strong> The number of problems in the active mockup, and the path from the
+            top of the mockup to the selected element.</li>
+        </ol>
+        <p>The side panels can be resized by dragging their inner edge, or by the left and right arrow keys
+          on it.</p>
+      </section>
+
+      <section id="canvas">
+        <h2>Moving around the canvas</h2>
+        <p>The canvas is a large surface on which the mockups lie side by side.</p>
+        <ul>
+          <li><strong>Scroll</strong> with the mouse wheel or the trackpad to move around (hold
+            <kbd>Shift</kbd> to turn a vertical wheel sideways). You can also drag with the
+            <kbd>Space</kbd> bar held down, or with the middle mouse button.</li>
+          <li><strong>Zoom</strong> with <kbd>Ctrl</kbd> (<kbd>⌘</kbd> on a Mac) and the wheel, or a pinch on
+            the trackpad; the zoom follows the pointer. <kbd>Ctrl</kbd>/<kbd>⌘</kbd> with <kbd>+</kbd> and
+            <kbd>-</kbd> step between 10 % and 400 %, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>0</kbd> fits every
+            mockup in view, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>1</kbd> is 100 %, and <kbd>Shift</kbd>+<kbd>2</kbd>
+            fits the selected element (or the active mockup). The zoom list in the toolbar has the same
+            steps and <span class="ui">Fit</span>.</li>
+          <li><strong>The minimap</strong> in the bottom right corner shows the whole canvas: click it to jump
+            there, or drag in it to move the view.</li>
+        </ul>
+      </section>
+
+      <section id="mockups">
+        <h2>Mockups and frames</h2>
+        <p>A design holds several <strong>mockups</strong>, one per screen. Each is drawn in a
+          <strong>frame</strong> on the canvas with its name above it. One mockup is <strong>active</strong>
+          (its frame is outlined in orange): the outline, the gallery and the properties all show that one,
+          and only that one can be edited in place.</p>
+        <ul>
+          <li><strong>Make a mockup active</strong> by clicking its frame, or its row in the outline's
+            <span class="ui">Mockups</span> tab.</li>
+          <li><strong>Move a frame</strong> by dragging its name. It snaps to an 8-unit grid and to the edges
+            of other frames; hold <kbd>Alt</kbd> to place it freely.</li>
+          <li><strong>Rename a mockup</strong> by double-clicking its name: type, then <kbd>Enter</kbd>
+            (<kbd>Esc</kbd> cancels). Names must be unique; the field says so when one is taken.</li>
+          <li><strong>New Mockup</strong> (in the Commands menu) adds an empty mockup called
+            <em>Mockup 1</em> (or the next free number) to the right of the active one and makes it active.
+            Rename it: the Mockups tab marks every <em>Mockup n</em> name with a warning, because other tools
+            find mockups by their name.</li>
+          <li><strong>Duplicate Mockup</strong> copies the active mockup, with all its settings, beside it as
+            <em>name-copy</em>.</li>
+          <li><strong>Delete Mockup</strong> removes the active mockup at once; the next one becomes active.
+            Undo brings it back.</li>
+        </ul>
+        <p>With nothing selected, the properties panel shows the active mockup's own settings: its pack, device,
+          width, height, appearance, title, caption and Elements table.</p>
+      </section>
+
+      <section id="sections">
+        <h2>Sections</h2>
+        <p>A <strong>section</strong> is a named, tinted area behind a group of frames, such as
+          <em>Phone app</em> and <em>Web console</em> in the sample. It keeps related screens together.</p>
+        <ul>
+          <li><strong>New Section</strong> (in the Commands menu) draws a section around the active mockup's
+            frame and opens a field on its name: type a name and press <kbd>Enter</kbd> (<kbd>Esc</kbd> keeps
+            <em>Section n</em>).</li>
+          <li><strong>Move a section</strong> by dragging its name: every frame lying wholly inside it moves
+            with it. Hold <kbd>Alt</kbd> to place it off the grid.</li>
+          <li><strong>Resize a section</strong> by dragging any of its edges or corners.</li>
+          <li><strong>Rename a section</strong> by double-clicking its name.</li>
+          <li><strong>The current section.</strong> Clicking a section's name makes it the current section
+            (a new section is current too). <strong>Delete Section</strong> removes the current section only,
+            leaving its frames where they are; it is greyed out in the menu until a section is current.</li>
+        </ul>
+      </section>
+
+      <section id="selecting">
+        <h2>Selecting elements</h2>
+        <p>Before you change an element, you select it. The selection is outlined in orange on the canvas and
+          highlighted in the outline.</p>
+        <ul>
+          <li><strong>Click</strong> an element in the active mockup to select the innermost element under
+            the pointer. Click it again, or press <kbd>Esc</kbd>, to select the element around it; press
+            <kbd>Enter</kbd> to go back in. <kbd>Alt</kbd>-click cycles through the elements stacked under the
+            pointer. A click on empty space clears the selection.</li>
+          <li><strong>Several elements:</strong> <kbd>Shift</kbd>-click selects a run of siblings, and
+            <kbd>Ctrl</kbd>-click (<kbd>⌘</kbd>-click on a Mac) adds or removes one. Commands then apply to all
+            of them.</li>
+          <li><strong>The outline</strong> selects too: click a row, or use <kbd>↑</kbd> <kbd>↓</kbd>,
+            <kbd>Home</kbd> and <kbd>End</kbd>; <kbd>→</kbd> opens a row and <kbd>←</kbd> closes it or goes to
+            its parent; typing the start of a name jumps to it. Hovering a row outlines its element on the
+            canvas.</li>
+          <li><strong>The breadcrumb</strong> in the status bar shows the path to the selection
+            (<em>VStack › HStack › Button</em>); click a crumb to select that element.</li>
+        </ul>
+        <p class="tip">Rows in italics with a link icon come from a list (<code>ForEach</code>), a condition or a
+          reusable component; selecting one selects what produces it, marked <em>derived</em> on the canvas.</p>
+      </section>
+
+      <section id="inspector">
+        <h2>The inspector</h2>
+        <p>The <strong>Properties</strong> panel on the right shows what the selected element offers, read
+          from its pack, so every element gets the right fields:</p>
+        <ul>
+          <li><strong>Arguments</strong> such as a button's label; <span class="ui">Add argument…</span> lists
+            the ones not in use.</li>
+          <li><strong>Variant and state</strong>: the element's variants (filled, outlined, …) and states such as
+            selected, disabled or checked.</li>
+          <li><strong>Modifiers</strong> such as the font or the padding, each with its own fields and a
+            Remove; <span class="ui">Add modifier…</span> adds one.</li>
+          <li><strong>Identity</strong>: an id, the references it satisfies, and a comment.</li>
+        </ul>
+        <p>Each field takes the right kind of value: text, numbers, switches, choices, colours (names or
+          <code>#hex</code>) and icon names. A change is applied a moment after you stop typing; a value that
+          cannot be used is marked in red with the reason, and nothing changes. A value the panel cannot
+          show, such as a variable, is edited as code, and <span class="ui">Edit in code</span> takes you to
+          it. With several elements selected the panel says how many; with none it shows the mockup's
+          settings.</p>
+      </section>
+
+      <section id="editing">
+        <h2>Changing the structure</h2>
+        <p>These commands work on the selection, from the keyboard (with the focus on the canvas or the
+          outline) or from the <a href="#commands-menu">Commands menu</a>:</p>
+        <ul>
+          <li><strong>Delete</strong> (<kbd>Delete</kbd> or <kbd>Backspace</kbd>) removes the selected elements
+            and selects the next one.</li>
+          <li><strong>Duplicate</strong> puts a copy after each selected element.</li>
+          <li><strong>Cut, Copy and Paste</strong> move elements as code, also between mockups. Paste puts them
+            inside the selected element when it can hold them, else after it.</li>
+          <li><strong>Move Up and Move Down</strong> move the selection one place among its siblings.</li>
+          <li><strong>Wrap in Stack</strong> puts the selected siblings inside a new container: the keyboard
+            uses a <code>VStack</code>; the menu asks which (see below).</li>
+          <li><strong>Unwrap</strong> replaces the selected container by its children.</li>
+          <li><strong>Convert To…</strong> turns the element into another of the same kind (a button into an
+            icon button), keeping what the new one understands.</li>
+          <li><strong>Extract Component…</strong> turns the selection into a reusable component, a
+            <code>struct</code> declared in the mockup and used in its place. It then appears under
+            <em>Components</em> in the gallery.</li>
+        </ul>
+        <p>A command that cannot apply is refused with the reason and changes nothing; in the menu it is
+          greyed out. Moving an element can also be done by dragging its row in the outline.</p>
+      </section>
+
+      <section id="gallery">
+        <h2>Adding elements from the gallery</h2>
+        <p>The gallery under the outline lists the elements of the active mockup's pack that fit where you
+          are: with nothing selected, what a mockup's top level can hold; with an element selected, what that
+          element can hold. The others are listed under <span class="ui">Hidden here</span> at the bottom,
+          with the reason. Components the mockup declares come first.</p>
+        <ul>
+          <li><strong>Search</strong> with the field at the top: it matches the name, kind and description.</li>
+          <li><strong>Add</strong> (or a double-click on a card, or <kbd>Enter</kbd> on it) puts the element
+            at the end of the selected element, or of the mockup.</li>
+          <li><strong>Drag a card</strong> onto the canvas: the container under the pointer is outlined, and a
+            blue bar shows where the element will go. Over the outline, the upper, middle and lower third of a
+            row put it before, inside or after that row. Red means it cannot go there. <kbd>Esc</kbd> cancels.</li>
+          <li>When the new element has a text, such as a button's label, a field opens on it at once: type
+            the text and press <kbd>Enter</kbd>, or <kbd>Esc</kbd> to keep the sample's.</li>
+        </ul>
+        <figure>
+          <img src="help/gallery-drag.png" width="960" height="520"
+            alt="A Text card dragged from the gallery onto the Team settings mockup: the Notifications card is outlined with a dashed line and a blue bar marks the place below its last toggle.">
+          <figcaption>Dragging the <em>Text</em> card into the Notifications card of <em>Team settings</em>.</figcaption>
+        </figure>
+      </section>
+
+      <section id="commands-menu">
+        <h2>The Commands menu</h2>
+        <p>Every command of the designer is in one menu, so you need not remember any shortcut. Open it:</p>
+        <ul>
+          <li>with the <span class="ui">Commands</span> button in the toolbar, or</li>
+          <li>with a <strong>right-click</strong> on the canvas or the outline (or <kbd>Shift</kbd>+<kbd>F10</kbd>,
+            or the menu key, to open it at the selection). A right-click selects the element under the
+            pointer first; on another mockup's frame it makes that mockup active, so right-click again on
+            the element you want.</li>
+        </ul>
+        <figure>
+          <img src="help/commands-menu.png" width="448" height="519"
+            alt="The commands menu opened by a right-click on the Export button: the element commands with their shortcuts, then New, Duplicate and Delete Mockup, New and Delete Section, and Undo and Redo; Move Down, Unwrap, Delete Section, Undo and Redo are greyed out.">
+          <figcaption>The menu on a right-click of the Dashboard's Export button. Greyed entries cannot be
+            used now.</figcaption>
+        </figure>
+        <p>The menu is grouped: the element commands, the mockup commands, the section commands, then Undo
+          and Redo. Use <kbd>↑</kbd> and <kbd>↓</kbd> to move, <kbd>Enter</kbd> or a click to run a command,
+          and <kbd>Esc</kbd> or a click elsewhere to close it.</p>
+        <p><strong>Wrap in Stack</strong>, <strong>Convert To…</strong> and <strong>Extract Component…</strong>
+          ask for a name in a small field in place of the menu. It comes filled in (a <code>VStack</code>, a
+          free name such as <code>Component1</code>) and suggests what fits: the containers for a wrap, the
+          elements of the same kind for a convert. Press <kbd>Enter</kbd> to run the command or
+          <kbd>Esc</kbd> to cancel; if the name cannot be used, the reason appears beside the field.</p>
+        <figure>
+          <img src="help/command-prompt.png" width="376" height="122"
+            alt="The Component name field over the Dashboard, filled in with Component1.">
+          <figcaption>Extract Component… asking for the component's name.</figcaption>
+        </figure>
+        <p>Copy and Cut in the menu write to the clipboard as the shortcuts do; Paste uses what the designer
+          copied last, so it works without asking for clipboard access.</p>
+      </section>
+
+      <section id="commands">
+        <h2>Commands and shortcuts</h2>
+        <p>Every command, in the order of the menu. <kbd>Mod</kbd> is <kbd>⌘</kbd> on a Mac and
+          <kbd>Ctrl</kbd> elsewhere. The shortcuts work with the focus on the canvas or the outline, not
+          while typing in a field; Undo and Redo work anywhere in the designer. A command without a
+          shortcut is in the <a href="#commands-menu">Commands menu</a>.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Command</th><th scope="col">Shortcut</th><th scope="col">What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr data-command="delete"><td>Delete</td><td><kbd>Delete</kbd></td><td>Removes the selected elements (<kbd>Backspace</kbd> too).</td></tr>
+            <tr data-command="duplicate"><td>Duplicate</td><td><kbd>Mod+D</kbd></td><td>Puts a copy after each selected element.</td></tr>
+            <tr data-command="cut"><td>Cut</td><td><kbd>Mod+X</kbd></td><td>Copies the selection to the clipboard and removes it.</td></tr>
+            <tr data-command="copy"><td>Copy</td><td><kbd>Mod+C</kbd></td><td>Copies the selection's code to the clipboard.</td></tr>
+            <tr data-command="paste"><td>Paste</td><td><kbd>Mod+V</kbd></td><td>Pastes into the selected element, else after it.</td></tr>
+            <tr data-command="moveUp"><td>Move Up</td><td><kbd>Alt+ArrowUp</kbd></td><td>Moves the selection one place up.</td></tr>
+            <tr data-command="moveDown"><td>Move Down</td><td><kbd>Alt+ArrowDown</kbd></td><td>Moves the selection one place down.</td></tr>
+            <tr data-command="wrap"><td>Wrap in Stack</td><td><kbd>Mod+G</kbd></td><td>Puts the selected siblings in a new container (a <code>VStack</code> from the keyboard).</td></tr>
+            <tr data-command="unwrap"><td>Unwrap</td><td><kbd>Mod+Shift+G</kbd></td><td>Replaces the selected container by its children.</td></tr>
+            <tr data-command="convert"><td>Convert To…</td><td>—</td><td>Turns the element into another of the same kind.</td></tr>
+            <tr data-command="extractComponent"><td>Extract Component…</td><td>—</td><td>Makes the selection a reusable component.</td></tr>
+            <tr data-command="newMockup" class="group-start"><td>New Mockup</td><td>—</td><td>Adds an empty mockup beside the active one.</td></tr>
+            <tr data-command="duplicateMockup"><td>Duplicate Mockup</td><td>—</td><td>Copies the active mockup.</td></tr>
+            <tr data-command="deleteMockup"><td>Delete Mockup</td><td>—</td><td>Removes the active mockup.</td></tr>
+            <tr data-command="newSection" class="group-start"><td>New Section</td><td>—</td><td>Adds a section around the active mockup and asks for its name.</td></tr>
+            <tr data-command="deleteSection"><td>Delete Section</td><td>—</td><td>Removes the current section, keeping its frames.</td></tr>
+            <tr data-command="undo" class="group-start"><td>Undo</td><td><kbd>Mod+Z</kbd></td><td>Takes back the last change.</td></tr>
+            <tr data-command="redo"><td>Redo</td><td><kbd>Mod+Shift+Z</kbd></td><td>Makes the change again (<kbd>Ctrl+Y</kbd> too).</td></tr>
+          </tbody>
+        </table>
+        <p>On the canvas: <kbd>Mod</kbd> with <kbd>+</kbd>, <kbd>-</kbd>, <kbd>0</kbd> and <kbd>1</kbd> zoom,
+          and <kbd>Shift+2</kbd> fits the selection (see <a href="#canvas">Moving around the canvas</a>).</p>
+      </section>
+
+      <section id="undo">
+        <h2>Undo and redo</h2>
+        <p>Every change is a step you can take back, whatever made it: a command, a drag, an inspector field,
+          a rename or typing in the code. Use <span class="ui">Undo</span> and <span class="ui">Redo</span> in
+          the toolbar, <kbd>Mod+Z</kbd> and <kbd>Mod+Shift+Z</kbd>, or the Commands menu. Undo also brings back
+          the selection and the active mockup of that moment.</p>
+        <ul>
+          <li>A burst of typing in one field, or in the code, counts as one step.</li>
+          <li>The designer keeps the last 200 steps. Making a new change after an undo drops the steps you
+            could have redone.</li>
+          <li>Undo and Redo do not work in Preview, which changes nothing.</li>
+        </ul>
+      </section>
+
+      <section id="preview">
+        <h2>Preview</h2>
+        <p><span class="ui">Preview</span> in the toolbar shows the mockups as readers will see them: the side
+          panels and the editing outlines go away, and every mockup is drawn read-only on the canvas. A list
+          on the left names the mockups; click one to bring its frame into view. <span class="ui">Light</span>,
+          <span class="ui">Dark</span> and <span class="ui">Both</span> in the toolbar show them in the light
+          appearance, the dark one, or both. Switch back with <span class="ui">Design</span>.</p>
+      </section>
+
+      <section id="code-view">
+        <h2>The code view</h2>
+        <p>Every mockup is code, and you can edit it directly. <span class="ui">Code</span> in the toolbar
+          shows the active mockup's code in place of the canvas, with the outline, gallery and properties still
+          beside it; <span class="ui">Dock code</span> shows the same code under the canvas while you design.</p>
+        <ul>
+          <li>What you type is applied a moment after you stop, and the canvas, outline and properties follow.
+            Changes made elsewhere appear in the code at once.</li>
+          <li>Moving the caret selects the element it is in, so the gallery's Add inserts there.</li>
+          <li>Line numbers mark the lines with problems; the messages of the caret's line are shown below.</li>
+          <li>While the code does not parse, the canvas and the outline show the last version that did,
+            read-only, and say so; fix the code (or undo) to go on designing.</li>
+          <li><kbd>Tab</kbd> indents; press <kbd>Esc</kbd> then <kbd>Tab</kbd> to leave the code.</li>
+        </ul>
+      </section>
+
+      <section id="diagnostics">
+        <h2>Diagnostics</h2>
+        <p>The status bar counts the active mockup's problems (<em>0 diagnostics</em>): code that does not
+          parse, an element or argument the pack does not know, an unknown icon. Click the count to list them;
+          click an entry to select the element concerned, or to show the place in the code when it is a
+          syntax error. <kbd>Esc</kbd> closes the list. The latest error is also repeated in red in the status
+          bar.</p>
+      </section>
+
+      <section id="saving">
+        <h2>Saving your work</h2>
+        <p>In this demo your work stays in <strong>your browser</strong>: every change is kept a moment after
+          you make it, and the design is there again when you come back, or when you return from this page.
+          Nothing is sent anywhere. The buttons at the top of the demo:</p>
+        <ul>
+          <li><span class="ui">Save</span> downloads the design as <code>design.mkdesign</code>, a text file you
+            can keep, share or put under version control.</li>
+          <li><span class="ui">Open</span> loads a <code>.mkdesign</code> (or <code>.json</code>) file from your
+            disk. If it cannot be read, the reason is shown in the bar and your current design stays.</li>
+          <li><span class="ui">Reset</span>, after you confirm, throws your changes away and opens the sample
+            again.</li>
+        </ul>
+        <p>Clearing the browser's site data clears the design too, so Save what you want to keep.</p>
+        <p class="cta"><a class="button" href="designer-demo.html">Back to the designer</a></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
