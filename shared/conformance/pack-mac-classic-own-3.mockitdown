@@ -1,6 +1,8 @@
-// mac-classic own elements: ModalDialog, NoGrowWindow, NoteAlert, PaintCanvas, PatternPalette, PopUpMenu, ProgressBar, PushButton, RadioButton, RadioGroup, RoundWindow, ScrollBar
+// mac-classic own elements: MenuSeparator, ModalDialog, MultiFinderIcon, NoGrowWindow, NoteAlert, PaintCanvas, PatternPalette, PopUpMenu, ProgressBar, PushButton, RadioButton, RadioGroup
 VStack(alignment: .leading, spacing: 12) {
+  MenuSeparator()
   ModalDialog("Title") { Text("Content"); Button("Action") }
+  MultiFinderIcon("MacWrite")
   NoGrowWindow("Title") { Text("Content"); Button("Action") }
   NoteAlert("Message") { Text("Content"); Button("Action") }
   PaintCanvas() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
@@ -10,7 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   PushButton("Label")
   RadioButton("Label", true)
   RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  RoundWindow("Title") { Text("Content"); Button("Action") }
-  ScrollBar()
 }
 .padding()

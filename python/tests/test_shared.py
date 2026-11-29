@@ -212,7 +212,7 @@ class ReferenceJsonTests(unittest.TestCase):
         import json
         ref = lambda pid: json.loads((SHARED / "reference" / f"{pid}.json").read_text(encoding="utf-8"))
         self.assertEqual(ref("mac-classic")["trademarks"],
-                         "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.")
+                         "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.")
         self.assertEqual(ref("winxp")["trademarks"],
                          "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.")
         self.assertIsNone(ref("base")["trademarks"])

@@ -1,0 +1,46 @@
+// The black-and-white Macintosh under System 6 (1988): the Finder. The Apple menu, titled with the Apple
+// logo, is pulled down: About the Finder, then the desk accessories. The start-up disk is open in an
+// icon-view window (its icon on the desktop greyed while it is open) holding the System Folder, MacWrite,
+// MacPaint, HyperCard, a folder of letters and the Home stack; a floppy below the disk and the Trash in
+// the bottom right corner of the grey desktop.
+import MacClassic
+
+MenuBar {
+  AppleMenu(open: true) {
+    MenuItem("About the Finder…")
+    MenuSeparator()
+    MenuItem("Alarm Clock")
+    MenuItem("Calculator")
+    MenuItem("Chooser")
+    MenuItem("Control Panel")
+    MenuItem("Find File")
+    MenuItem("Key Caps")
+    MenuItem("Note Pad")
+    MenuItem("Scrapbook")
+  }
+  Menu("File")
+  Menu("Edit")
+  Menu("View")
+  Menu("Special")
+}
+Desktop {
+  FinderWindow("Hard Disk", subtitle: "6 items    1,204K in disk    376K available") {
+    VStack(alignment: .leading, spacing: 8) {
+      HStack(alignment: .top, spacing: 0) {
+        FinderIcon("System Folder", kind: .system)
+        FinderIcon("MacWrite", kind: .application)
+        FinderIcon("MacPaint", kind: .application)
+      }
+      HStack(alignment: .top, spacing: 0) {
+        FinderIcon("HyperCard", kind: .application)
+        FinderIcon("Letters", kind: .folder).selected()
+        FinderIcon("Home", kind: .stack)
+      }
+    }
+  }
+  .frame(width: 256, height: 206)
+  .offset(x: 176, y: 42)
+  DesktopIcon("Hard Disk", kind: .disk).state(.open).offset(x: 440, y: 4)
+  DesktopIcon("Untitled", kind: .floppy).offset(x: 440, y: 56)
+  DesktopIcon("Trash", kind: .trash).offset(x: 440, y: 270)
+}

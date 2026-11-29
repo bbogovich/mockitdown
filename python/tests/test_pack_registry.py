@@ -339,7 +339,7 @@ NOTICES = {
             "trademark of Berkeley Softworks.",
     "lisa": "Apple, the Apple logo, Lisa, LisaWrite, LisaCalc, LisaDraw, LisaGraph, LisaList, LisaProject and ProFile "
             "are trademarks of Apple Inc.",
-    "mac-classic": "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.",
+    "mac-classic": "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.",
     "newton": "Apple, Newton, the Newton logo and MessagePad are trademarks of Apple Inc.",
     "palm": "Palm OS, Graffiti and HotSync are trademarks of ACCESS Co., Ltd.; Palm, Palm V and the Palm logo are "
             "trademarks of TCL Corporation.",

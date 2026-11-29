@@ -20,3 +20,180 @@
 /* the title bar spans the scroll-bar column too */
 .mkd-pack-mac-classic .mkd-card:is([data-variant="document"], [data-variant="finder"]) > .mkd-card__header { margin-right: -16px; }
 .mkd-pack-mac-classic .mkd-hstack > .mkd-canvas { align-self: stretch; }
+
+/* ---------- the Apple menu: the Apple logo (ADR-16.D1), 12 × 14 pixels masked from SVG ---------- */
+.mkd-pack-mac-classic .mkd-menu[data-el="AppleMenu"] > .mkd-menu__trigger { width: 34px; }
+.mkd-pack-mac-classic .mkd-menu[data-el="AppleMenu"] > .mkd-menu__trigger .mkd-button__label {
+  width: 12px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14' shape-rendering='crispEdges'%3E%3Cpath d='M8 0h2v1h-2zM7 1h2v1h-2zM7 2h1v1h-1zM2 3h4v1h-4zM7 3h4v1h-4zM1 4h10v1h-10zM0 5h10v1h-10zM0 6h9v1h-9zM0 7h9v1h-9zM0 8h9v1h-9zM0 9h10v1h-10zM0 10h11v1h-11zM1 11h10v1h-10zM1 12h10v1h-10zM2 13h3v1h-3zM7 13h3v1h-3z'/%3E%3C/svg%3E") center / 12px 14px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14' shape-rendering='crispEdges'%3E%3Cpath d='M8 0h2v1h-2zM7 1h2v1h-2zM7 2h1v1h-1zM2 3h4v1h-4zM7 3h4v1h-4zM1 4h10v1h-10zM0 5h10v1h-10zM0 6h9v1h-9zM0 7h9v1h-9zM0 8h9v1h-9zM0 9h10v1h-10zM0 10h11v1h-11zM1 11h10v1h-10zM1 12h10v1h-10zM2 13h3v1h-3zM7 13h3v1h-3z'/%3E%3C/svg%3E") center / 12px 14px no-repeat;
+}
+
+/* ---------- MultiFinder: the active application's small icon at the right end of the menu bar ---------- */
+.mkd-pack-mac-classic .mkd-toolbar[data-el="MenuBar"]:has(> [data-el="MultiFinderIcon"]) { padding-right: 0; }
+.mkd-pack-mac-classic .mkd-label[data-el="MultiFinderIcon"] { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 19px; margin-left: auto; flex: none; }
+.mkd-pack-mac-classic .mkd-label[data-el="MultiFinderIcon"] :is(.mkd-label__title, .mkd-label__icon) { display: none; }
+.mkd-pack-mac-classic .mkd-label[data-el="MultiFinderIcon"]::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--mkd-ink);
+  transform: rotate(45deg);
+  background: linear-gradient(var(--mkd-ink), var(--mkd-ink)) center / 3px 3px no-repeat, var(--mkd-paper);
+}
+
+/* ---------- MacWrite's ruler: inch marks numbered, margin and indent markers, spacing and alignment boxes ---------- */
+.mkd-pack-mac-classic .mkd-divider[data-kind="ruler"] {
+  position: relative;
+  height: 34px;
+  min-height: 34px;
+  background:
+    repeating-linear-gradient(90deg, var(--mkd-ink) 0 1px, transparent 1px 72px) 8px 4px / calc(100% - 16px) 9px no-repeat,
+    repeating-linear-gradient(90deg, var(--mkd-ink) 0 1px, transparent 1px 9px) 8px 9px / calc(100% - 16px) 4px no-repeat,
+    linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 13px / 100% 1px no-repeat,
+    conic-gradient(from 150deg at 50% 0, var(--mkd-ink) 0 60deg, transparent 0) 4px 14px / 8px 6px no-repeat,
+    conic-gradient(from 150deg at 50% 0, var(--mkd-ink) 0 60deg, transparent 0) right 40px top 14px / 8px 6px no-repeat,
+    linear-gradient(var(--mkd-ink), var(--mkd-ink)) 4px 20px / 8px 2px no-repeat,
+    var(--mkd-paper);
+  border-bottom: 1px solid var(--mkd-ink);
+}
+/* the line-spacing boxes at the left and the four alignment boxes at the right of the ruler's lower row */
+.mkd-pack-mac-classic .mkd-divider[data-kind="ruler"]::before,
+.mkd-pack-mac-classic .mkd-divider[data-kind="ruler"]::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  height: 10px;
+  background:
+    repeating-linear-gradient(var(--mkd-ink) 0 1px, transparent 1px 3px) 3px 2px / 10px 7px no-repeat;
+  box-sizing: border-box;
+}
+.mkd-pack-mac-classic .mkd-divider[data-kind="ruler"]::before { left: 24px; width: 16px; border: 1px solid var(--mkd-ink); background-color: var(--mkd-paper); box-shadow: 20px 0 0 -1px var(--mkd-paper), 20px 0 0 0 var(--mkd-ink); }
+.mkd-pack-mac-classic .mkd-divider[data-kind="ruler"]::after {
+  right: 8px;
+  width: 76px;
+  background:
+    linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 0 / 16px 10px no-repeat,
+    repeating-linear-gradient(var(--mkd-paper) 0 1px, transparent 1px 3px) 3px 2px / 10px 7px no-repeat,
+    linear-gradient(90deg, var(--mkd-ink) 1px, transparent 1px calc(100% - 1px), var(--mkd-ink) 0) 20px 0 / 16px 10px no-repeat,
+    linear-gradient(90deg, var(--mkd-ink) 1px, transparent 1px calc(100% - 1px), var(--mkd-ink) 0) 40px 0 / 16px 10px no-repeat,
+    linear-gradient(90deg, var(--mkd-ink) 1px, transparent 1px calc(100% - 1px), var(--mkd-ink) 0) 60px 0 / 16px 10px no-repeat,
+    repeating-linear-gradient(var(--mkd-ink) 0 1px, transparent 1px 3px) 23px 2px / 10px 7px no-repeat,
+    repeating-linear-gradient(var(--mkd-ink) 0 1px, transparent 1px 3px) 43px 2px / 10px 7px no-repeat,
+    repeating-linear-gradient(var(--mkd-ink) 0 1px, transparent 1px 3px) 63px 2px / 10px 7px no-repeat;
+  border-top: 1px solid var(--mkd-ink);
+  border-bottom: 1px solid var(--mkd-ink);
+}
+
+/* ---------- HyperCard: stack icons and the card arrows ---------- */
+.mkd-pack-mac-classic .mkd-label[data-el="StackIcon"] {
+  --ic-edge: var(--mkd-ink);
+  --ic-fill: var(--mkd-paper);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 80px;
+  flex: none;
+  font: 400 10px/1.25 var(--mkd-font-app);
+  color: var(--mkd-ink);
+}
+.mkd-pack-mac-classic .mkd-label[data-el="StackIcon"] .mkd-label__icon { display: none; }
+.mkd-pack-mac-classic .mkd-label[data-el="StackIcon"] .mkd-label__title { padding: 0 2px; white-space: nowrap; }
+/* a stack: three cards, each offset down and right of the one behind */
+.mkd-pack-mac-classic .mkd-label[data-kind="stack"]::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 17px;
+  margin: 6px 8px 9px 0;
+  border: 1px solid var(--ic-edge);
+  border-radius: 2px;
+  background: linear-gradient(var(--ic-edge), var(--ic-edge)) 3px 4px / 12px 1px no-repeat, linear-gradient(var(--ic-edge), var(--ic-edge)) 3px 7px / 16px 1px no-repeat, var(--ic-fill);
+  box-shadow: 3px 3px 0 0 var(--ic-fill), 3px 3px 0 1px var(--ic-edge), 6px 6px 0 0 var(--ic-fill), 6px 6px 0 1px var(--ic-edge);
+}
+.mkd-pack-mac-classic .mkd-label[data-kind="stack"][data-selected="true"] { --ic-fill: var(--mkd-ink); }
+.mkd-pack-mac-classic .mkd-button[data-el="CardArrow"] {
+  position: relative;
+  width: 34px;
+  min-width: 0;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.mkd-pack-mac-classic .mkd-button[data-el="CardArrow"] .mkd-button__label { display: none; }
+/* an arrow: a black head and an outlined shaft */
+.mkd-pack-mac-classic .mkd-button[data-el="CardArrow"]::before,
+.mkd-pack-mac-classic .mkd-button[data-el="CardArrow"]::after { content: ""; position: absolute; top: 0; }
+.mkd-pack-mac-classic .mkd-button[data-el="CardArrow"]::before {
+  width: 16px;
+  height: 22px;
+  background: var(--mkd-ink);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.mkd-pack-mac-classic .mkd-button[data-el="CardArrow"]::after { top: 6px; width: 18px; height: 10px; box-sizing: border-box; border: 2px solid var(--mkd-ink); background: var(--mkd-paper); }
+.mkd-pack-mac-classic .mkd-button[data-el="CardArrow"][data-kind="left"]::before { left: 0; }
+.mkd-pack-mac-classic .mkd-button[data-el="CardArrow"][data-kind="left"]::after { left: 14px; border-left: 0; }
+.mkd-pack-mac-classic .mkd-button[data-el="CardArrow"][data-kind="right"]::before { right: 0; clip-path: polygon(100% 50%, 0 0, 0 100%); }
+.mkd-pack-mac-classic .mkd-button[data-el="CardArrow"][data-kind="right"]::after { left: 2px; border-right: 0; }
+
+/* ---------- period rules (R-PACK-031): the 1-bit screen, the Toolbox's own controls ---------- */
+/* charts, swatches and a reaction's emoji are drawn in black, white and dither, as MacPaint drew them */
+.mkd-pack-mac-classic .mkd-chart svg, .mkd-pack-mac-classic .mkd-chart__swatch, .mkd-pack-mac-classic .mkd-chart rect[style*="color-mix"],
+.mkd-pack-mac-classic .mkd-message__reactions { filter: var(--mkd-imagery); }
+.mkd-pack-mac-classic :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
+/* avatars and tags: framed boxes with initials */
+.mkd-pack-mac-classic :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-paper); --mkd-avatar-fg: var(--mkd-ink); border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+/* calendar events and Gantt bars: white boxes with a black bar at their left */
+.mkd-pack-mac-classic .mkd-schedule__event { padding: 0 3px; border: 1px solid var(--mkd-ink); border-left-width: 4px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); line-height: 1.15; }
+.mkd-pack-mac-classic .mkd-schedule__event > * { flex: none; color: var(--mkd-ink); font-size: 10px; }
+.mkd-pack-mac-classic .mkd-gantt__bar { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+/* a segmented control is a row of radio buttons, no track */
+.mkd-pack-mac-classic .mkd-segmented .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-mac-classic .mkd-segmented .mkd-segmented__item { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-mac-classic .mkd-segmented .mkd-segmented__item::before { content: ""; flex: none; width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 50%; background: var(--mkd-paper); }
+.mkd-pack-mac-classic .mkd-segmented .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-ink); }
+.mkd-pack-mac-classic .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before { background: var(--mkd-ink); box-shadow: inset 0 0 0 2px var(--mkd-paper); }
+/* a switch is a check box before its label, crossed with an X when on */
+.mkd-pack-mac-classic .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
+.mkd-pack-mac-classic .mkd-toggle__track { width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-mac-classic .mkd-toggle[data-on="true"] .mkd-toggle__track {
+  background:
+    linear-gradient(45deg, transparent calc(50% - .7px), var(--mkd-ink) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px)),
+    linear-gradient(-45deg, transparent calc(50% - .7px), var(--mkd-ink) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px)),
+    var(--mkd-paper);
+}
+.mkd-pack-mac-classic .mkd-toggle__thumb { display: none; }
+/* a toast is a message box with the dialog's double border in the middle of the screen, without a shadow */
+.mkd-pack-mac-classic .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-mac-classic .mkd-toast { padding: 10px 16px; border: 4px double var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+/* messages are framed boxes, mine reversed; rating stars black */
+.mkd-pack-mac-classic .mkd-message__bubble { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-mac-classic .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-mac-classic .mkd-rating__star { color: var(--mkd-ink); }
+/* a selected navigation item or day is reversed like a selected icon */
+.mkd-pack-mac-classic .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-mac-classic .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-mac-classic .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-mac-classic .mkd-stickynote { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-note); color: var(--mkd-ink); box-shadow: 1px 1px 0 var(--mkd-ink); }
+.mkd-pack-mac-classic .mkd-map__me { border: 2px solid var(--mkd-ink); box-shadow: none; }
+/* banners are framed boxes; a terminal has no window bar of its own */
+.mkd-pack-mac-classic .mkd-alert { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-mac-classic .mkd-alert__icon { color: var(--mkd-ink); }
+.mkd-pack-mac-classic .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+/* the screen's black surround, in both appearances */
+.mkd-pack-mac-classic .mkd-frame { box-shadow: 0 0 0 3px #000000, 0 10px 28px rgb(0 0 0 / .25); }
+.mkd-pack-mac-classic .mkd-frame[data-chrome="none"] { box-shadow: 0 0 0 4px #000000, 0 10px 28px 1px rgb(0 0 0 / .25); }
+.mkd-pack-mac-classic .mkd-frame[data-fit="true"] { box-shadow: 1px 1px 0 var(--mkd-ink); }
+/* an icon-only button whose icon is written as its word is a button wide enough for the word */
+.mkd-pack-mac-classic .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 8px; border-radius: 8px; }
+.mkd-pack-mac-classic .mkd-button[data-icon-only="true"] :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { width: auto; height: auto; }
+/* a search field is a plain framed box; a picture without an image is a framed box holding its label */
+.mkd-pack-mac-classic .mkd-field[data-el="SearchField"] .mkd-field__control { border-radius: 0; }
+.mkd-pack-mac-classic .mkd-image--placeholder { box-sizing: border-box; border: 1px solid var(--mkd-ink); background: var(--mkd-paper); }

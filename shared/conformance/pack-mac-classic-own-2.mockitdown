@@ -1,5 +1,6 @@
-// mac-classic own elements: DocumentWindow, EditText, FileItem, FinderIcon, FinderWindow, GrowBox, LineWidths, ListBox, Menu, MenuBar, MenuItem, MenuSeparator
+// mac-classic own elements: DialogWindow, DocumentWindow, EditText, FileItem, FinderIcon, FinderWindow, GrowBox, LineWidths, ListBox, Menu, MenuBar, MenuItem
 VStack(alignment: .leading, spacing: 12) {
+  DialogWindow() { Text("Content"); Button("Action") }
   DocumentWindow("Title") { Text("Content"); Button("Action") }
   EditText("Text")
   FileItem("Title")
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
   MenuBar() { Button("Save"); Button("Share") }
   MenuItem("Label", "⌘S")
-  MenuSeparator()
 }
 .padding()

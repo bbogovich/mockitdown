@@ -11,7 +11,7 @@
  "device": "desktop",
  "chrome": "none",
  "group": "Retro",
- "trademarks": "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.",
+ "trademarks": "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.",
  "elements": [
   {
    "name": "Alert",
@@ -41,7 +41,7 @@
     "label": " "
    },
    "variants": [],
-   "doc": "The leftmost menu, titled with a neutral apple-ish glyph; holds desk accessories",
+   "doc": "The leftmost menu, titled with the Apple logo; holds About … and the desk accessories",
    "own": true,
    "sample": "AppleMenu() { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
    "variants_sample": null
@@ -76,6 +76,25 @@
    "own": true,
    "sample": "CalcKey(\"Label\")",
    "variants_sample": null
+  },
+  {
+   "name": "CardArrow",
+   "role": "button",
+   "params": [
+    "kind"
+   ],
+   "defaults": {
+    "iconOnly": true,
+    "kind": "right"
+   },
+   "variants": [
+    "left",
+    "right"
+   ],
+   "doc": "HyperCard's arrow button to the previous (.left) or next (.right) card",
+   "own": true,
+   "sample": "CardArrow(.right)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { CardArrow(.right).variant(\"left\"); Text(\"left\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CardArrow(.right).variant(\"right\"); Text(\"right\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "CautionAlert",
@@ -175,9 +194,10 @@
     "preferences",
     "profile",
     "printer",
-    "openFolder"
+    "openFolder",
+    "stack"
    ],
-   "doc": "A 32×32 1-bit icon with its name below; kind: .folder/.document/.application/.disk/.floppy/.trash/.system",
+   "doc": "A 32×32 1-bit icon with its name below; kind: .folder/.document/.application/.disk/.floppy/.trash/.system/.stack (a HyperCard stack); .state(.open) greys an opened disk or folder",
    "own": true,
    "sample": "DesktopIcon(\"Title\")",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"folder\"); Text(\"folder\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"document\"); Text(\"document\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"application\"); Text(\"application\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"disk\"); Text(\"disk\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"floppy\"); Text(\"floppy\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"trash\"); Text(\"trash\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"system\"); Text(\"system\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"stationery\"); Text(\"stationery\").font(.caption).foregroundStyle(.secondary) }\n}"
@@ -274,7 +294,8 @@
     "preferences",
     "profile",
     "printer",
-    "openFolder"
+    "openFolder",
+    "stack"
    ],
    "doc": "An icon in a Finder window's icon view",
    "own": true,
@@ -396,6 +417,21 @@
    "doc": "Same as Dialog",
    "own": true,
    "sample": "ModalDialog(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "MultiFinderIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "kind": "application"
+   },
+   "variants": [],
+   "doc": "The active application's small icon at the right end of the menu bar under MultiFinder",
+   "own": true,
+   "sample": "MultiFinderIcon(\"MacWrite\")",
    "variants_sample": null
   },
   {
@@ -553,6 +589,19 @@
    "variants_sample": null
   },
   {
+   "name": "Ruler",
+   "role": "divider",
+   "params": [],
+   "defaults": {
+    "kind": "ruler"
+   },
+   "variants": [],
+   "doc": "MacWrite's ruler: inch marks, the margin and indent markers, the spacing and alignment boxes",
+   "own": true,
+   "sample": "Ruler().frame(width: 300)",
+   "variants_sample": null
+  },
+  {
    "name": "ScrollBar",
    "role": "divider",
    "params": [
@@ -590,6 +639,21 @@
    "doc": "A worksheet grid (rows: [[…]], selection: \"B2\")",
    "own": true,
    "sample": "Spreadsheet(columns: [\"A\", \"B\"], rows: [[1, 2], [3, 4]])",
+   "variants_sample": null
+  },
+  {
+   "name": "StackIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "kind": "stack"
+   },
+   "variants": [],
+   "doc": "A HyperCard stack's icon button on a card, its name below",
+   "own": true,
+   "sample": "StackIcon(\"Addresses\")",
    "variants_sample": null
   },
   {

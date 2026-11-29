@@ -1,9 +1,10 @@
-// mac-classic own elements: Alert, AppleMenu, Button, CalcKey, CautionAlert, CheckBox, DefaultButton, DeskAccessory, Desktop, DesktopIcon, Dialog, DialogWindow
+// mac-classic own elements: Alert, AppleMenu, Button, CalcKey, CardArrow, CautionAlert, CheckBox, DefaultButton, DeskAccessory, Desktop, DesktopIcon, Dialog
 VStack(alignment: .leading, spacing: 12) {
   Alert("Message") { Text("Content"); Button("Action") }
   AppleMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
   Button("Label")
   CalcKey("Label")
+  CardArrow(.right)
   CautionAlert("Message") { Text("Content"); Button("Action") }
   CheckBox("Label", true)
   DefaultButton("Label")
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   Desktop() { Text("Content"); Button("Action") }
   DesktopIcon("Title")
   Dialog("Title") { Text("Content"); Button("Action") }
-  DialogWindow() { Text("Content"); Button("Action") }
 }
 .padding()

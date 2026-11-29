@@ -112,7 +112,7 @@ class ReferencePagesTests(unittest.TestCase):
     def test_a_pack_page_ends_with_its_trademark_notice(self):  # R-PACK-008 TC-3 step 3 (C11)
         mac = (SITE / "docs" / "reference" / "mac-classic.md").read_text(encoding="utf-8")
         self.assertTrue(mac.endswith("\n## Trademarks\n\n"
-                                     "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.\n"), mac[-300:])
+                                     "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.\n"), mac[-300:])
         xp = (SITE / "docs" / "reference" / "winxp.md").read_text(encoding="utf-8")
         self.assertTrue(xp.endswith("\n## Trademarks\n\nMicrosoft, Windows and the Windows logo are trademarks of"
                                     " the Microsoft group of companies.\n"), xp[-300:])
@@ -292,7 +292,7 @@ class ZensicalBuildTests(unittest.TestCase):
         # R-PACK-008 TC-3 step 3 (C11): the built pack page ends with its notice
         mac = (SITE / "site" / "reference" / "mac-classic" / "index.html").read_text(encoding="utf-8")
         body = mac[mac.index('id="trademarks"'):]
-        self.assertIn("Apple, the Apple logo and Macintosh are trademarks of Apple Inc.", body)
+        self.assertIn("Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.", body)
         self.assertNotIn('class="mkd-', body)                         # after every element
         self.assertNotIn('id="trademarks"', (SITE / "site" / "reference" / "base" / "index.html").read_text(encoding="utf-8"))
 

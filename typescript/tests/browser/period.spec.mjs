@@ -231,3 +231,7 @@ test("TC-1: the shipped packs with a period include xerox-star (R-PACK-008.C15)"
 test("TC-1: the shipped packs with a period include lisa (R-PACK-008.C17)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("lisa");
 });
+
+test("TC-1: the shipped packs with a period include mac-classic (R-PACK-008.C19)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("mac-classic");
+});

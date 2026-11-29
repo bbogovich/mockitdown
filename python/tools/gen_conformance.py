@@ -281,6 +281,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "nls-screen": "nls-desktop",  # R-PACK-032.C5
     "xerox-star-screen": "xerox-star-desktop",  # R-PACK-008.C14
     "lisa-screen": "lisa-desktop",  # R-PACK-008.C16
+    "mac-classic-screen": "mac-classic-desktop",  # R-PACK-008.C18
 }
 
 

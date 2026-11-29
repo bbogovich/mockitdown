@@ -1241,6 +1241,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-mac-classic-own-5",
+      "area": "pack"
+    },
+    {
       "name": "pack-macos9-own-1",
       "area": "pack"
     },
@@ -1931,6 +1935,10 @@
     {
       "name": "lisa-screen",
       "area": "lisa"
+    },
+    {
+      "name": "mac-classic-screen",
+      "area": "mac"
     },
     {
       "name": "appearance-light",

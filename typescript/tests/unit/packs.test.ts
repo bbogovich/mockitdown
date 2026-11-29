@@ -63,7 +63,7 @@ test("the trademarks notice is read from pack.json and inherited", () => {
     assert.equal(core.registry.get("tm-a").trademarks, "Acme is a trademark of Acme Inc.");
     assert.equal(core.registry.get("tm-b").trademarks, "Acme is a trademark of Acme Inc.");
     assert.equal(core.registry.get("base").trademarks, "");
-    assert.equal(core.registry.get("mac-classic").trademarks, "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.");
+    assert.equal(core.registry.get("mac-classic").trademarks, "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.");
   } finally {
     core.registry.clearRegistered();
   }

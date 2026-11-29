@@ -4,7 +4,7 @@
 
 **Imitates:** Classic Macintosh system software, System 1 – System 6 (1984 – 1991), 1-bit System 6.0.8 · **Pack id:** `mac-classic` · **Selected by:** `pack="mac-classic"`, `import MacClassic`, `import System6`, `import Macintosh` · **Default device:** desktop (none chrome)
 
-45 own elements, plus 125 core elements in this pack's style.
+49 own elements, plus 125 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -33,7 +33,7 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `AppleMenu`
 
-The leftmost menu, titled with a neutral apple-ish glyph; holds desk accessories
+The leftmost menu, titled with the Apple logo; holds About … and the desk accessories
 
 <p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>kind: &quot;apple&quot;</code>, <code>label: &quot; &quot;</code></p>
 
@@ -70,6 +70,23 @@ A calculator key
 
 ```mockitdown pack="mac-classic" device="fit" source="true"
 CalcKey("Label")
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `CardArrow`
+
+HyperCard's arrow button to the previous (.left) or next (.right) card
+
+<p class="ref-props">role <code>button</code> · arguments <code>kind</code> · defaults <code>iconOnly: True</code>, <code>kind: &quot;right&quot;</code> · variants <code>left</code>, <code>right</code></p>
+
+```mockitdown pack="mac-classic" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { CardArrow(.right).variant("left"); Text("left").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { CardArrow(.right).variant("right"); Text("right").font(.caption).foregroundStyle(.secondary) }
+}
 ```
 
 </div>
@@ -148,9 +165,9 @@ Desktop() { Text("Content"); Button("Action") }
 
 ### `DesktopIcon`
 
-A 32×32 1-bit icon with its name below; kind: .folder/.document/.application/.disk/.floppy/.trash/.system
+A 32×32 1-bit icon with its name below; kind: .folder/.document/.application/.disk/.floppy/.trash/.system/.stack (a HyperCard stack); .state(.open) greys an opened disk or folder
 
-<p class="ref-props">role <code>label</code> · arguments <code>title</code>, <code>kind</code> · defaults <code>kind: &quot;document&quot;</code> · variants <code>folder</code>, <code>document</code>, <code>application</code>, <code>disk</code>, <code>floppy</code>, <code>trash</code>, <code>system</code>, <code>stationery</code>, <code>clipboard</code>, <code>calculator</code>, <code>preferences</code>, <code>profile</code>, <code>printer</code>, <code>openFolder</code></p>
+<p class="ref-props">role <code>label</code> · arguments <code>title</code>, <code>kind</code> · defaults <code>kind: &quot;document&quot;</code> · variants <code>folder</code>, <code>document</code>, <code>application</code>, <code>disk</code>, <code>floppy</code>, <code>trash</code>, <code>system</code>, <code>stationery</code>, <code>clipboard</code>, <code>calculator</code>, <code>preferences</code>, <code>profile</code>, <code>printer</code>, <code>openFolder</code>, <code>stack</code></p>
 
 ```mockitdown pack="mac-classic" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
@@ -243,7 +260,7 @@ FileItem("Title")
 
 An icon in a Finder window's icon view
 
-<p class="ref-props">role <code>label</code> · arguments <code>title</code>, <code>kind</code> · defaults <code>kind: &quot;document&quot;</code> · variants <code>folder</code>, <code>document</code>, <code>application</code>, <code>disk</code>, <code>floppy</code>, <code>trash</code>, <code>system</code>, <code>stationery</code>, <code>clipboard</code>, <code>calculator</code>, <code>preferences</code>, <code>profile</code>, <code>printer</code>, <code>openFolder</code></p>
+<p class="ref-props">role <code>label</code> · arguments <code>title</code>, <code>kind</code> · defaults <code>kind: &quot;document&quot;</code> · variants <code>folder</code>, <code>document</code>, <code>application</code>, <code>disk</code>, <code>floppy</code>, <code>trash</code>, <code>system</code>, <code>stationery</code>, <code>clipboard</code>, <code>calculator</code>, <code>preferences</code>, <code>profile</code>, <code>printer</code>, <code>openFolder</code>, <code>stack</code></p>
 
 ```mockitdown pack="mac-classic" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
@@ -382,6 +399,20 @@ Same as Dialog
 
 ```mockitdown pack="mac-classic" device="fit" source="true"
 ModalDialog("Title") { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MultiFinderIcon`
+
+The active application's small icon at the right end of the menu bar under MultiFinder
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>kind: &quot;application&quot;</code></p>
+
+```mockitdown pack="mac-classic" device="fit" source="true"
+MultiFinderIcon("MacWrite")
 ```
 
 </div>
@@ -529,6 +560,20 @@ RoundWindow("Title") { Text("Content"); Button("Action") }
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `Ruler`
+
+MacWrite's ruler: inch marks, the margin and indent markers, the spacing and alignment boxes
+
+<p class="ref-props">role <code>divider</code> · defaults <code>kind: &quot;ruler&quot;</code></p>
+
+```mockitdown pack="mac-classic" device="fit" source="true"
+Ruler().frame(width: 300)
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `ScrollBar`
@@ -570,6 +615,20 @@ A worksheet grid (rows: [[…]], selection: "B2")
 
 ```mockitdown pack="mac-classic" device="fit" source="true"
 Spreadsheet(columns: ["A", "B"], rows: [[1, 2], [3, 4]])
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `StackIcon`
+
+A HyperCard stack's icon button on a card, its name below
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>kind: &quot;stack&quot;</code></p>
+
+```mockitdown pack="mac-classic" device="fit" source="true"
+StackIcon("Addresses")
 ```
 
 </div>
@@ -2311,4 +2370,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-Apple, the Apple logo and Macintosh are trademarks of Apple Inc.
+Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.

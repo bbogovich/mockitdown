@@ -61,7 +61,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [NLS (oN-Line System)](nls.md) | oN-Line System, SRI Augmentation Research Center — as shown at the Fall Joint Computer Conference, 9 December 1968 NLS on the SDS 940, 1968 | `NLS`, `OnLineSystem`, `ARC` | 164 |
 | [Xerox Star](xerox-star.md) | Xerox 8010 Information System “Star” (1981), 1-bit bitmapped display ViewPoint precursor, Star 1981 | `XeroxStar`, `Star8010`, `Xerox` | 161 |
 | [Lisa Office System](lisa.md) | Apple Lisa Office System (Lisa 7/7), 1983 – 1985, 1-bit Office System 3.1 | `Lisa`, `LisaOffice` | 164 |
-| [Macintosh (System 6)](mac-classic.md) | Classic Macintosh system software, System 1 – System 6 (1984 – 1991), 1-bit System 6.0.8 | `MacClassic`, `System6`, `Macintosh` | 170 |
+| [Macintosh (System 6)](mac-classic.md) | Classic Macintosh system software, System 1 – System 6 (1984 – 1991), 1-bit System 6.0.8 | `MacClassic`, `System6`, `Macintosh` | 174 |
 | [Atari ST GEM](gem.md) | Atari ST GEM Desktop, TOS 1.0–1.04 (1985–1989), medium resolution 640 × 200 in four colours / monochrome high resolution TOS 1.04 | `GEM`, `AtariST`, `TOS`, `GEMDesktop` | 150 |
 | [Windows 1.0](win1.md) | Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours, default colour scheme / CGA monochrome Windows 1.03 | `Windows1`, `Win1`, `Windows101`, `MSDOSExecutive1` | 183 |
 | [GEOS (Commodore 64)](geos.md) | GEOS 64 2.0 on the Commodore 64 (Berkeley Softworks, 1988), the deskTop on the 320 × 200 high-resolution screen GEOS 64 2.0 | `GEOS`, `GEOS64`, `deskTop` | 153 |

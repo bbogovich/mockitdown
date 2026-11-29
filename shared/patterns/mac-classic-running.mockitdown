@@ -1,0 +1,47 @@
+// System 6 with MultiFinder (1988): MacWrite and MacPaint running at once. MacWrite is in front: its menus
+// fill the menu bar after the Apple menu, its small icon stands at the menu bar's right end, and its
+// letter is the active window, the ruler above the text. MacPaint's picture lies behind it in an inactive
+// window, its title bar plain. The disks stand down the right of the grey desktop, the Trash at the bottom.
+import MacClassic
+
+MenuBar {
+  AppleMenu()
+  Menu("File")
+  Menu("Edit")
+  Menu("Search")
+  Menu("Format")
+  Menu("Font")
+  Menu("Style")
+  MultiFinderIcon("MacWrite")
+}
+Desktop {
+  NoGrowWindow("Harbour") {
+    PaintCanvas {
+      Circle().stroke(.primary, lineWidth: 2).frame(width: 30, height: 30).position(x: 236, y: 28)
+      Capsule().stroke(.primary, lineWidth: 1).fill(.background).frame(width: 60, height: 16).position(x: 150, y: 20)
+      Rectangle().fill(.primary).frame(width: 2, height: 86).position(x: 38, y: 66)
+      Rectangle().stroke(.primary, lineWidth: 2).fill(.background).frame(width: 26, height: 56).position(x: 54, y: 58)
+      Capsule().fill(.primary).frame(width: 64, height: 14).position(x: 40, y: 112)
+      Rectangle().fill(.primary).frame(width: 300, height: 1).position(x: 150, y: 124)
+    }
+  }
+  .state(.inactive)
+  .frame(width: 300, height: 170)
+  .offset(x: 8, y: 26)
+  DocumentWindow("Letter to Ana", position: .top) {
+    VStack(alignment: .leading, spacing: 6) {
+      Ruler()
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Dear Ana,").font(.callout)
+        Text("The boat house is painted at last, and the club has agreed to hold the regatta in June.").font(.callout)
+        Text("Yours, Ben").font(.callout)
+      }
+      .padding(.horizontal, 8)
+    }
+  }
+  .frame(width: 340, height: 196)
+  .offset(x: 84, y: 104)
+  DesktopIcon("Hard Disk", kind: .disk).offset(x: 440, y: 4)
+  DesktopIcon("Untitled", kind: .floppy).offset(x: 440, y: 56)
+  DesktopIcon("Trash", kind: .trash).offset(x: 440, y: 270)
+}

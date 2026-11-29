@@ -356,7 +356,7 @@ test("TC-12: an entry's variant file is shown for its pack and its omit hides it
 test("TC-12: the facts of a pack drawing real logos show its trademark notice; base shows none (C35)", async ({ page }) => {
   const errors = await open(page, "#pack=mac-classic");
   const notice = page.locator(".pack-head .trademarks");
-  await expect(notice).toHaveText("Apple, the Apple logo and Macintosh are trademarks of Apple Inc.");
+  await expect(notice).toHaveText("Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.");
   await page.evaluate(() => window.packGallery.select("winxp"));
   await expect(notice).toHaveText("Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.");
   await page.evaluate(() => window.packGallery.select("base"));

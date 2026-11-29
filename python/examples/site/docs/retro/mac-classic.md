@@ -21,60 +21,252 @@ grow box) and `device="dialog"` makes it a modal dialog box. Elements use the To
 `.document`, `.trash` …), `Button`, `DefaultButton`, `CheckBox`, `RadioButton`, `EditText`,
 `StaticText`, `PopUpMenu`, `ListBox` with `FileItem`, `ScrollBar`, `GrowBox`, `ProgressBar`,
 `StopAlert`, `NoteAlert`, `CautionAlert`, `Dialog`, `ToolPalette` with `Tool`, `PatternPalette`,
-`LineWidths`, `PaintCanvas` and `CalcKey`. `.state(.inactive)` draws a window as it looks behind the
-front one; `.state(.open)` greys the icon of an opened disk or folder. `appearance: dark` inverts the
-screen to white on black, as the Mac's own *Invert* utilities did. All application names and documents
-are invented.
+`LineWidths`, `PaintCanvas`, `CalcKey`, MacWrite's `Ruler`, `MultiFinderIcon` and HyperCard's
+`StackIcon` and `CardArrow`. The Apple menu is titled with the **Apple logo**
+(`Image(systemName: "apple.logo")` draws it too); menu shortcuts use the ⌘ key, as the Mac did.
+`.state(.inactive)` draws a window as it looks behind the front one; `.state(.open)` greys the icon of an opened disk or folder. `appearance: dark` inverts the
+screen to white on black, as the Mac's own *Invert* utilities did. Shared examples are drawn as the Mac
+could show them: pictures and charts dithered to black and white, other icons as their words, a
+segmented control as radio buttons, a switch as a check box and a toast as a message box in the middle
+of the screen. The applications in the examples are the Mac's own (MacWrite, MacPaint, HyperCard); the
+documents are invented.
 
 The examples' reusable pieces are [custom components](../components.md#importing-a-component-library) from [`mockups/mac-classic/desk.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/mac-classic/desk.mockitdown), imported with `import "mac-classic/desk" as desk` (a library name must be an identifier, so the path's library is named with `as`).
 
 ## The Finder
 
-The desktop as the Finder draws it: the menu bar with *File* pulled down, the start-up disk opened in an
-icon-view window (its icon on the desktop is greyed because it is open), a floppy and the Trash.
+The Finder of System 6 with the Apple menu pulled down: *About the Finder…*, then the desk accessories.
+The menu is titled with the Apple logo, as on every Macintosh menu bar. The start-up disk is open in an
+icon-view window, so its icon on the desktop is greyed; a floppy stands below it and the Trash in the
+bottom right corner. This is the gallery's `mac-classic-desktop` example.
 
-```mockitdown pack="mac-classic" title="Finder" source="true"
-import "mac-classic/desk" as desk
+```mockitdown source="true" chrome="none" title="Finder" appearance="both" height="342"
+// The black-and-white Macintosh under System 6 (1988): the Finder. The Apple menu, titled with the Apple
+// logo, is pulled down: About the Finder, then the desk accessories. The start-up disk is open in an
+// icon-view window (its icon on the desktop greyed while it is open) holding the System Folder, MacWrite,
+// MacPaint, HyperCard, a folder of letters and the Home stack; a floppy below the disk and the Trash in
+// the bottom right corner of the grey desktop.
+import MacClassic
 
-SystemMenuBar {
-  Menu("File", open: true) {
-    MenuItem("New Folder", shortcut: "⌘N")
-    MenuItem("Open", shortcut: "⌘O")
-    MenuItem("Print").disabled()
-    MenuItem("Close", shortcut: "⌘W")
+MenuBar {
+  AppleMenu(open: true) {
+    MenuItem("About the Finder…")
     MenuSeparator()
-    MenuItem("Get Info", shortcut: "⌘I")
-    MenuItem("Duplicate", shortcut: "⌘D")
-    MenuItem("Put Away").disabled()
-    MenuSeparator()
-    MenuItem("Page Setup…")
-    MenuItem("Print Directory…")
-    MenuSeparator()
-    MenuItem("Eject", shortcut: "⌘E")
+    MenuItem("Alarm Clock")
+    MenuItem("Calculator")
+    MenuItem("Chooser")
+    MenuItem("Control Panel")
+    MenuItem("Find File")
+    MenuItem("Key Caps")
+    MenuItem("Note Pad")
+    MenuItem("Scrapbook")
   }
+  Menu("File")
   Menu("Edit")
   Menu("View")
   Menu("Special")
 }
 Desktop {
-  FinderFolder(title: "Hard Disk", info: "5 items       1,204K in disk       376K available") {
-    FinderIcon("System Folder", kind: .system)
-    FinderIcon("Letters", kind: .folder).selected()
-    FinderIcon("PaintBox", kind: .application)
-    FinderIcon("Budget 91", kind: .document)
+  FinderWindow("Hard Disk", subtitle: "6 items    1,204K in disk    376K available") {
+    VStack(alignment: .leading, spacing: 8) {
+      HStack(alignment: .top, spacing: 0) {
+        FinderIcon("System Folder", kind: .system)
+        FinderIcon("MacWrite", kind: .application)
+        FinderIcon("MacPaint", kind: .application)
+      }
+      HStack(alignment: .top, spacing: 0) {
+        FinderIcon("HyperCard", kind: .application)
+        FinderIcon("Letters", kind: .folder).selected()
+        FinderIcon("Home", kind: .stack)
+      }
+    }
   }
-  .frame(width: 330, height: 170)
-  .offset(x: 70, y: 36)
-  FinderFolder(title: "Letters", info: "3 items       1,204K in disk       376K available") {
-    FinderIcon("To Ana", kind: .document)
-    FinderIcon("Rent", kind: .document)
-    FinderIcon("Club news", kind: .document)
+  .frame(width: 256, height: 206)
+  .offset(x: 176, y: 42)
+  DesktopIcon("Hard Disk", kind: .disk).state(.open).offset(x: 440, y: 4)
+  DesktopIcon("Untitled", kind: .floppy).offset(x: 440, y: 56)
+  DesktopIcon("Trash", kind: .trash).offset(x: 440, y: 270)
+}
+```
+
+## Applications running
+
+MultiFinder (System 6) keeps several applications open at once. MacWrite is in front: its menus fill the
+menu bar, its small icon stands at the bar's right end, and its letter is the active window, the ruler
+above the text. MacPaint's picture lies behind it in an inactive window, its title bar plain. This is
+the gallery's `mac-classic-running` example.
+
+```mockitdown source="true" chrome="none" title="MacWrite and MacPaint" appearance="both" height="342"
+// System 6 with MultiFinder (1988): MacWrite and MacPaint running at once. MacWrite is in front: its menus
+// fill the menu bar after the Apple menu, its small icon stands at the menu bar's right end, and its
+// letter is the active window, the ruler above the text. MacPaint's picture lies behind it in an inactive
+// window, its title bar plain. The disks stand down the right of the grey desktop, the Trash at the bottom.
+import MacClassic
+
+MenuBar {
+  AppleMenu()
+  Menu("File")
+  Menu("Edit")
+  Menu("Search")
+  Menu("Format")
+  Menu("Font")
+  Menu("Style")
+  MultiFinderIcon("MacWrite")
+}
+Desktop {
+  NoGrowWindow("Harbour") {
+    PaintCanvas {
+      Circle().stroke(.primary, lineWidth: 2).frame(width: 30, height: 30).position(x: 236, y: 28)
+      Capsule().stroke(.primary, lineWidth: 1).fill(.background).frame(width: 60, height: 16).position(x: 150, y: 20)
+      Rectangle().fill(.primary).frame(width: 2, height: 86).position(x: 38, y: 66)
+      Rectangle().stroke(.primary, lineWidth: 2).fill(.background).frame(width: 26, height: 56).position(x: 54, y: 58)
+      Capsule().fill(.primary).frame(width: 64, height: 14).position(x: 40, y: 112)
+      Rectangle().fill(.primary).frame(width: 300, height: 1).position(x: 150, y: 124)
+    }
   }
   .state(.inactive)
-  .frame(width: 260, height: 120)
-  .offset(x: 150, y: 190)
-  DesktopVolumes(floppy: "Untitled", diskOpen: true)
+  .frame(width: 300, height: 170)
+  .offset(x: 8, y: 26)
+  DocumentWindow("Letter to Ana", position: .top) {
+    VStack(alignment: .leading, spacing: 6) {
+      Ruler()
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Dear Ana,").font(.callout)
+        Text("The boat house is painted at last, and the club has agreed to hold the regatta in June.").font(.callout)
+        Text("Yours, Ben").font(.callout)
+      }
+      .padding(.horizontal, 8)
+    }
+  }
+  .frame(width: 340, height: 196)
+  .offset(x: 84, y: 104)
+  DesktopIcon("Hard Disk", kind: .disk).offset(x: 440, y: 4)
+  DesktopIcon("Untitled", kind: .floppy).offset(x: 440, y: 56)
+  DesktopIcon("Trash", kind: .trash).offset(x: 440, y: 270)
 }
+```
+
+## MacPaint
+
+MacPaint as it came with the first Macintosh: the twenty tools down the left, the line widths below them,
+the patterns along the bottom with the current one at their left, and the picture in its window. The
+picture is invented. This is the gallery's `mac-classic-paint` example.
+
+```mockitdown chrome="none" title="MacPaint" height="342"
+// MacPaint (1984), the Macintosh's paint program: the Goodies, Font, FontSize and Style menus after File
+// and Edit; the twenty tools in two columns down the left of the white screen, the pencil chosen; the line
+// widths below them; the patterns in two rows along the bottom, the current one in the box at their
+// left; the picture in its window in the middle.
+import MacClassic
+
+MenuBar {
+  AppleMenu()
+  Menu("File")
+  Menu("Edit")
+  Menu("Goodies")
+  Menu("Font")
+  Menu("FontSize")
+  Menu("Style")
+}
+Desktop {
+  ToolPalette {
+    Tool(.lasso)
+    Tool(.select)
+    Tool(.hand)
+    Tool(.text)
+    Tool(.bucket)
+    Tool(.spray)
+    Tool(.brush)
+    Tool(.pencil).selected()
+    Tool(.line)
+    Tool(.eraser)
+    Tool(.rect)
+    Tool(.filledRect)
+    Tool(.roundRect)
+    Tool(.filledRoundRect)
+    Tool(.oval)
+    Tool(.filledOval)
+    Tool(.freehand)
+    Tool(.arc)
+    Tool(.polygon)
+    Tool(.grid)
+  }
+  .offset(x: 6, y: 6)
+  LineWidths()
+  .offset(x: 14, y: 238)
+  NoGrowWindow("Harbour") {
+    PaintCanvas {
+      Text("Harbour at dusk").font(.title2).position(x: 90, y: 22)
+      Circle().fill(.primary).frame(width: 34, height: 34).position(x: 330, y: 40)
+      Rectangle().fill(.primary).frame(width: 2, height: 110).position(x: 160, y: 104)
+      Rectangle().stroke(.primary, lineWidth: 2).fill(.background).frame(width: 46, height: 84).position(x: 186, y: 98)
+      Rectangle().stroke(.primary, lineWidth: 2).fill(.background).frame(width: 30, height: 64).position(x: 140, y: 112)
+      Capsule().fill(.primary).frame(width: 150, height: 22).position(x: 166, y: 168)
+      Rectangle().fill(.primary).frame(width: 420, height: 2).position(x: 210, y: 186)
+    }
+  }
+  .frame(width: 420, height: 256)
+  .offset(x: 84, y: 6)
+  VStack {
+    Rectangle().fill(.primary).frame(width: 30, height: 20)
+  }
+  .padding(4)
+  .border(.primary)
+  .offset(x: 84, y: 272)
+  PatternPalette(colors: ["gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray"], selection: 1)
+  .offset(x: 128, y: 272)
+  PatternPalette(colors: ["gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray"], selection: -1)
+  .offset(x: 128, y: 287)
+}
+.background(.background)
+```
+
+## HyperCard
+
+HyperCard's Home card. A card is exactly the size of the compact Mac's screen, so it fills the screen
+below the menu bar: a button for each stack, its icon above its name, and the arrows to the previous and
+next card (`StackIcon`, `CardArrow`). The stacks are invented. This is the gallery's
+`mac-classic-hypercard` example.
+
+```mockitdown chrome="none" title="HyperCard" height="342"
+// HyperCard (1987): the Home card. A HyperCard card is the size of the compact Macintosh's screen, so the
+// card fills the screen below the menu bar (File, Edit and Go at the browsing user level). The Home card
+// holds a button for each stack, its icon above its name, and the arrows to the previous and the next card.
+import MacClassic
+
+MenuBar {
+  AppleMenu()
+  Menu("File")
+  Menu("Edit")
+  Menu("Go")
+}
+Desktop {
+  VStack(spacing: 12) {
+    Text("Home").font(.largeTitle)
+    Text("Click a picture to open its stack.").font(.callout)
+    Grid(columns: 4, spacing: 14) {
+      StackIcon("Help")
+      StackIcon("Addresses")
+      StackIcon("Appointments")
+      StackIcon("Club Members")
+      StackIcon("Recipes")
+      StackIcon("Boat Plans")
+      StackIcon("Art Ideas")
+      StackIcon("Stack Ideas")
+    }
+    Spacer()
+    HStack {
+      CardArrow(.left)
+      Spacer()
+      Text("HyperCard 1.2").font(.footnote)
+      Spacer()
+      CardArrow(.right)
+    }
+  }
+  .padding(16)
+  .frame(width: 512, height: 322)
+}
+.background(.background)
 ```
 
 ## A document window

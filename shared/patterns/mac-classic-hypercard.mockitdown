@@ -1,0 +1,38 @@
+// HyperCard (1987): the Home card. A HyperCard card is the size of the compact Macintosh's screen, so the
+// card fills the screen below the menu bar (File, Edit and Go at the browsing user level). The Home card
+// holds a button for each stack, its icon above its name, and the arrows to the previous and the next card.
+import MacClassic
+
+MenuBar {
+  AppleMenu()
+  Menu("File")
+  Menu("Edit")
+  Menu("Go")
+}
+Desktop {
+  VStack(spacing: 12) {
+    Text("Home").font(.largeTitle)
+    Text("Click a picture to open its stack.").font(.callout)
+    Grid(columns: 4, spacing: 14) {
+      StackIcon("Help")
+      StackIcon("Addresses")
+      StackIcon("Appointments")
+      StackIcon("Club Members")
+      StackIcon("Recipes")
+      StackIcon("Boat Plans")
+      StackIcon("Art Ideas")
+      StackIcon("Stack Ideas")
+    }
+    Spacer()
+    HStack {
+      CardArrow(.left)
+      Spacer()
+      Text("HyperCard 1.2").font(.footnote)
+      Spacer()
+      CardArrow(.right)
+    }
+  }
+  .padding(16)
+  .frame(width: 512, height: 322)
+}
+.background(.background)
