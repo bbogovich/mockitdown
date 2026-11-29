@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -82,6 +82,30 @@ Automated, grown by each pack issue that builds a system's examples:
    Home, at least eight stacks and two arrows. `period.spec.mjs` checks the palette, icons, pictures and
    controls of C19 for the pack (C18, C19).
 
+7. `win2` (C20, C21): `python/tests/test_retro_packs.py` (`Win2PackTests`): the pack's own examples are, in
+   index order, `win2-desktop`, `win2-running` and `win2-pagemaker`, each with `packs: ["win2"]`, device
+   `desktop`, chrome `none`, a title starting "Windows 2: " (the mimics naming Microsoft Excel and Write, and
+   PageMaker), the parts C20 names, no colour but the sixteen EGA colours, exactly one active window,
+   rendering light and dark without a diagnostic; the conformance case `win2-screen` renders the desktop;
+   the screen is 640 × 480; the light tokens of C20; the period of C21 with its own icons and no `icons`
+   aliases left, `DialogIcon("exclamation")` drawing `win2:exclamation`, every token colour of both
+   appearances one of the sixteen, the dark desktop and map colours its own; `ClockFace`, `SizeBox` and
+   `Worksheet` with samples; no `trademarks` and no logo glyph; no shared pattern omits the pack or gives it
+   a variant; the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-packs.spec.mjs`
+   (test "TC-2: win2 …"), light and dark: each example's frame is 640 × 480; the desktop light cyan (black
+   in dark); every window lies inside the screen with a dithered frame (a repeating conic gradient), its
+   title in a black (white in dark) box with white (black) text and its arrow boxes masked from SVG, the
+   caption light blue when active and white otherwise, the menu bar light cyan; exactly one window is
+   active and drawn on top of the others; every iconised application draws a `win2:` glyph and shows no
+   name; the desktop's windows are Clock behind MS-DOS Executive (File, View, Special; drives A, B and C,
+   C reversed; the path C:\WINDOWS; at least fourteen files; the clock face) with the Calendar and Cardfile
+   icons; the running example's are Write - REPORT.WRI behind Microsoft Excel - SALES.XLS with their menus,
+   at least sixty cells, one active cell, the reference E6, the status line Page 1 reversed, a dithered
+   scroll-bar shaft and the MS-DOS Executive and Paint icons; PageMaker's one window has its seven menus and
+   eight tools; the `PopupMenu` sample's chosen command is light red with white text on a light cyan menu
+   (white with black text on black in dark). `period.spec.mjs` checks the palette, icons, pictures and
+   controls of C21 for the pack (C20, C21).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -89,4 +113,6 @@ shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15); for `lisa`, w
 the Lisa Office System 1.0 tour and the Office System 3.1 screen dumps on the Lisa pages the GUI
 timeline of SRC-18#refs links to, with the same shared examples (C16, C17); for `mac-classic`, which has
 none either, the System 1.1 screenshots (the Finder, MacWrite, MacPaint) on the Macintosh pages the same
-timeline links to, with the same shared examples (C18, C19).
+timeline links to, with the same shared examples (C18, C19); for `win2`, which has none either, the
+Windows 2.03 screenshots (the MS-DOS Executive, the accessories, a dialog, Notepad, Write with a message
+box) on toastytech's Windows 2.03 page in the GUI Gallery, with the same shared examples (C20, C21).

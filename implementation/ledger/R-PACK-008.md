@@ -4,7 +4,7 @@ title: Shipped packs
 status: implemented
 version: 0.19.21
 date: 2026-11-29
-issue: 112
+issue: 113
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 112
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.21 | 2026-11-29 | implemented | #113 | win2 system examples (C20, C21): win2-desktop, win2-running and win2-pagemaker in the Windows 2.03 default colours, the period with its own glyphs, the conformance case win2-screen | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.19.21 | 2026-11-29 | implemented | #112 | at the corrected version 0.19.21 (#112) | [Packs](../narrative/architecture/packs.md) |
 | 0.19.20 | 2026-11-29 | implemented | #112 | mac-classic system examples (C18) and period (C19): mac-classic-desktop (also mac-classic-screen), mac-classic-running, mac-classic-paint and mac-classic-hypercard; the Apple menu titled with the real Apple logo, the appleLogo glyph and the notice naming MacPaint, MacWrite and HyperCard; Ruler, MultiFinderIcon, StackIcon, CardArrow; black-and-white tokens and the period rules | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.19.20 | 2026-11-29 | implemented | #111 | at the corrected version 0.19.20 (#111) | [Packs](../narrative/architecture/packs.md) |

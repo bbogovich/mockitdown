@@ -1,7 +1,7 @@
 ---
 id: TC-3
 title: Trademark notices
-verifies: [C11, C13, C16, C18]
+verifies: [C11, C13, C16, C18, C20]
 ---
 
 1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
@@ -11,7 +11,7 @@ verifies: [C11, C13, C16, C18]
    them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`,
    `beos`, `blackberry`, `gem`, `geos`, `lisa`, `mac-classic`, `newton`, `palm`, `riscos`, `wince` and `winxp` notices
    written by hand; `base`,
-   `mui`, `bootstrap`, `nls`, `win1` and `lcars` have none (C11, C13). A pack declaring none takes its
+   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20). A pack declaring none takes its
    parent's (R-PACK-002.C1).
 2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and
    `winxp.json` carry their notices in `trademarks`, `base.json` and `lcars.json` null; the gallery shows

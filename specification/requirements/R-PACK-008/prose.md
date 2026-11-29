@@ -63,3 +63,14 @@ menu is titled with the real Apple logo instead of the neutral glyph it had befo
 drawn as SVG in the pack's stylesheet and as its own glyph; menu shortcuts keep the ⌘ key the Mac used.
 The notice names the system's applications as well. MultiFinder's application icon at the right end of
 the menu bar shows that MacWrite is in front.
+
+**As built (#113).** `win2` has no requirement of its own, so its system examples and period are named
+here (C20, C21). The examples follow the Windows 2.03 screenshots on toastytech's GUI Gallery (SRC-18),
+whose default colour scheme the pack now draws in place of its earlier grey desktop, white menu bars and
+dark blue caption: a light cyan desktop and menus, the active caption light blue, every title in a black
+box, dithered window frames and scroll-bar shafts, the chosen menu command light red and the modal frame
+light blue, in the fixed-pitch System font. Windows overlap and the active one is always on top. An
+iconised application stood on the desktop as its icon alone, with no name, wherever it was put down. The
+mimics are the applications people ran on Windows 2: Microsoft Excel 2 and Aldus PageMaker 1.0, which
+shipped with the Windows run-time, and Windows Write. Windows 2 showed no logo on its desktop, so the pack
+draws none and has no trademark notice.

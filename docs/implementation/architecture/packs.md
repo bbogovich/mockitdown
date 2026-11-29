@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.110
+impl_version: 0.3.111
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -316,6 +316,46 @@ menu pulled down; also the conformance case `mac-classic-screen`), `mac-classic-
 `python/examples/site/docs/retro/mac-classic.md` opens with all four in place of its former Finder
 section. The notice names Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard.
 Tests: IT-75, IT-77, IT-78.
+
+## Windows 2.x — `shared/packs/win2/` (R-PACK-008.C20, C21)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. It draws Windows 2.03's
+default colour scheme on the 640 × 480 VGA screen, taken from the Windows 2.03 screenshots on toastytech's
+GUI Gallery, in place of its earlier grey desktop, white menu bars and dark blue caption: light tokens
+`desktop`, `menu-bg` `#55ffff`, `caption-bg` `#5555ff`, `caption-inactive-bg` `#ffffff`, `caption-title-bg`
+`#000000` with `caption-fg` white, `menu-hilite-bg` `#ff5555`, `dialog-frame` and `workspace` `#5555ff`,
+`frame`/`frame-line` and `scroll-bg`/`scroll-dither` the two colours of the 50 % dithers; the dark set is a
+monochrome inversion on a black desktop that defines every token `base` would otherwise supply (`desktop`,
+the map colours, `callout`). The `font` stack is now fixed-pitch (`Fixedsys`, `Terminal`, … `monospace`).
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Window frame | `Window` (card) | a 1-point line, 3 points of `repeating-conic-gradient` dither, the caption and client area each in their own line |
+| Caption | `Window`'s header | the system-menu box (`::before`, line gradients), the title in a `caption-title-bg` box (`.mkd-card__titles`), the minimise and maximise boxes as background gradients with the outlined ⇩ ⇧ arrows a `currentColor` box masked by one inline SVG (`::after`); `.variant(.inactive)` changes only `background-color`; the frame chrome `window` draws the same caption with each arrow masked in its `i[data-btn]` |
+| Menus | `MenuBar`, `MenuBarItem`, `PopupMenu`, `MenuItem` | cyan bars and popups; a chosen command or open title `menu-hilite-bg` with white text; a greyed command's letters a dither clipped to the text (`background-clip: text`); the bar wraps when narrow |
+| Iconic windows | `IconicWindow` (label) | the 32-point glyph alone, the title clipped to 1 × 1 point (kept for assistive technology), placed with `.offset` |
+| Executive | `DriveBar`, `DriveIcon`, `PathLine`, `FileList` | a drive is its letter, then a slotted box (`::after`); the path follows the drives in the bar; `FileList` defaults to one column |
+| Scroll bars | `ScrollBar`, `VScrollBar`, `SizeBox` (color, `sizebox`) | dithered shafts, arrows with stems (U+2190–2193) in white boxes; the size box where the bars meet |
+| Clock | `ClockFace` (color, `clockface`) | radial and repeating conic gradients for the sixty dots and the hour marks; the hands are `::before` and `::after` rotated to ten past ten |
+| Excel | `Worksheet` (spreadsheet) | the formula bar without `fx`, white headers ruled in black, grey cell lines, the active cell framed by an inset shadow, no sheet tabs |
+| Dialogs | `DialogBox`, `MessageBox` | a 1-point line and the light blue modal frame as inset shadows; a message box with a title gets a caption bar (`:has(> .mkd-dialog__header)`) and no modal frame |
+| Period rules | — | a heat map's shades and a message's reactions through `filter: var(--mkd-imagery)`; chart areas opaque; framed avatars, tags, events, Gantt bars and bubbles; a segmented control as radio buttons; a toggle as a check box crossed when on; a plain search field; a centred toast with the light blue frame as its border; a picture without an image framed; an icon-only button whose icon fell back to text as wide as the word; the screen's surround black |
+
+The period: `palette` the sixteen EGA colours for both appearances, `text` fallback and `dither-palette`
+pictures. The pack's `icons` aliases are gone: its own glyphs `hand`, `exclamation` (a triangle),
+`question`, `asterisk`, `application`, `drive`, `file`, `executive` (the floppy disk of the iconised MS-DOS
+Executive), `paint` (the palette), `notepad`, `cardfile`, `write`, `calendar`, `clock`, `calculator`,
+`pencil`, `rectangle`, `oval`, `check` and PageMaker's `pointer`, `line`, `perpline`, `roundrect` and `crop`
+(the hand, question, asterisk, calendar, clock, calculator, pencil, rectangle and oval pixels shared with
+`win1`), with the core icons `exclamationmark.triangle`, `questionmark.circle`, `info.circle`,
+`xmark.circle`, `number`, `palette`, `square`, `circle`, `doc`, `doc.text`, `checkmark`, `archivebox` and
+`app` mapped to them. No shared example needed a variant or an omission. The gallery examples, all with
+`packs: ["win2"]`, device `desktop` and chrome `none`: `shared/patterns/win2-desktop.mockitdown` (the
+MS-DOS Executive in front of the Clock; also the conformance case `win2-screen`), `win2-running.mockitdown`
+(Microsoft Excel 2 in front of Windows Write) and `win2-pagemaker.mockitdown` (Aldus PageMaker 1.0 with
+its Toolbox); each places its windows and icons in the `Desktop` with `.offset`, the active window last.
+`python/examples/site/docs/retro/win2.md` opens with all three in place of its former desktop section.
+Windows 2 showed no logo, so the pack has no notice. Tests: IT-75, IT-77, IT-78.
 
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
@@ -742,3 +782,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.108 | 2026-11-29 | Xerox Star section: the two-line striped window header, the pictograms with their names inside, ghosts, the period in black and white with dithered charts, the system examples xerox-star-desktop (also xerox-star-screen), xerox-star-running and xerox-star-records (#110) |
 | 0.3.109 | 2026-11-29 | Apple Lisa Office System section: the Office System 1.0 title bars (the small icon, the active title reversed between stripes), the Lisa's Wastebasket, Twiggy and Clock icons, white silhouettes, the Apple key in shortcuts and LisaCalc, the period in black and white, the system examples lisa-desktop (also lisa-screen), lisa-running and lisa-draw; lisa draws a logo (#111) |
 | 0.3.110 | 2026-11-29 | Black-and-white Macintosh section: the Apple menu titled with the Apple logo (no longer the neutral glyph), MultiFinder's icon, MacWrite's ruler, HyperCard's stacks and card arrows, the period in black and white, the system examples mac-classic-desktop (also mac-classic-screen), mac-classic-running, mac-classic-paint and mac-classic-hypercard (#112) |
+| 0.3.111 | 2026-11-29 | Windows 2.x section: the Windows 2.03 default colours, dithered frames and scroll shafts, title boxes and SVG-masked arrow boxes, cyan menus with the light red choice and dotted greyed commands, iconised windows without names, `ClockFace`, `SizeBox`, Excel's `Worksheet`, the period with its own glyphs in place of the icon aliases, the three examples (#113) |

@@ -4,7 +4,7 @@ title: Period-faithful examples in system packs
 status: implemented
 version: 0.17.2
 date: 2026-11-29
-issue: 74
+issue: 113
 ---
 
 # R-PACK-031 — Period-faithful examples in system packs
@@ -13,6 +13,7 @@ issue: 74
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.17.2 | 2026-11-29 | implemented | #113 | win2 declares its period: the sixteen EGA colours, its own glyphs in place of the icon aliases, text fallback, dither-palette; period rules in its stylesheet; the icon role's table lists the labels the text fallback reads | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #74 | blackberry declares its period: truecolor, the core icons mapped to its glyphs, no magnifier, text fallback, photo; admin-console, kanban-board, product-page, dashboard, data-table, chat, mail-client, calendar and list-detail omit blackberry | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #73 | wince declares its period: truecolor, the core icons mapped to its glyphs, no magnifier, text fallback, photo; admin-console, kanban-board, product-page, dashboard, data-table, chat, mail-client, calendar and list-detail omit wince | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #72 | palm declares its period: the four greys and the case in both appearances, the core icons mapped to its glyphs, no magnifier, text fallback, dither-1bit; admin-console, kanban-board, product-page, dashboard, data-table, chat, mail-client, calendar and list-detail omit palm | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

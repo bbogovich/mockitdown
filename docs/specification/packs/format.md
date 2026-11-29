@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.21
+spec_version: 0.19.22
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -286,6 +286,17 @@ drawn as SVG in the pack's stylesheet and as its own glyph; menu shortcuts keep 
 The notice names the system's applications as well. MultiFinder's application icon at the right end of
 the menu bar shows that MacWrite is in front.
 
+**As built (#113).** `win2` has no requirement of its own, so its system examples and period are named
+here (C20, C21). The examples follow the Windows 2.03 screenshots on toastytech's GUI Gallery (SRC-18),
+whose default colour scheme the pack now draws in place of its earlier grey desktop, white menu bars and
+dark blue caption: a light cyan desktop and menus, the active caption light blue, every title in a black
+box, dithered window frames and scroll-bar shafts, the chosen menu command light red and the modal frame
+light blue, in the fixed-pitch System font. Windows overlap and the active one is always on top. An
+iconised application stood on the desktop as its icon alone, with no name, wherever it was put down. The
+mimics are the applications people ran on Windows 2: Microsoft Excel 2 and Aldus PageMaker 1.0, which
+shipped with the Windows run-time, and Windows Write. Windows 2 showed no logo on its desktop, so the pack
+draws none and has no trademark notice.
+
 **R-PACK-008.TC-1 — The shipped packs**
 
 Automated. Steps 1 and 6 were written by the test backfill for the pack area (#59); steps 1 and 6 grow with
@@ -387,6 +398,30 @@ Automated, grown by each pack issue that builds a system's examples:
    Home, at least eight stacks and two arrows. `period.spec.mjs` checks the palette, icons, pictures and
    controls of C19 for the pack (C18, C19).
 
+7. `win2` (C20, C21): `python/tests/test_retro_packs.py` (`Win2PackTests`): the pack's own examples are, in
+   index order, `win2-desktop`, `win2-running` and `win2-pagemaker`, each with `packs: ["win2"]`, device
+   `desktop`, chrome `none`, a title starting "Windows 2: " (the mimics naming Microsoft Excel and Write, and
+   PageMaker), the parts C20 names, no colour but the sixteen EGA colours, exactly one active window,
+   rendering light and dark without a diagnostic; the conformance case `win2-screen` renders the desktop;
+   the screen is 640 × 480; the light tokens of C20; the period of C21 with its own icons and no `icons`
+   aliases left, `DialogIcon("exclamation")` drawing `win2:exclamation`, every token colour of both
+   appearances one of the sixteen, the dark desktop and map colours its own; `ClockFace`, `SizeBox` and
+   `Worksheet` with samples; no `trademarks` and no logo glyph; no shared pattern omits the pack or gives it
+   a variant; the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-packs.spec.mjs`
+   (test "TC-2: win2 …"), light and dark: each example's frame is 640 × 480; the desktop light cyan (black
+   in dark); every window lies inside the screen with a dithered frame (a repeating conic gradient), its
+   title in a black (white in dark) box with white (black) text and its arrow boxes masked from SVG, the
+   caption light blue when active and white otherwise, the menu bar light cyan; exactly one window is
+   active and drawn on top of the others; every iconised application draws a `win2:` glyph and shows no
+   name; the desktop's windows are Clock behind MS-DOS Executive (File, View, Special; drives A, B and C,
+   C reversed; the path C:\WINDOWS; at least fourteen files; the clock face) with the Calendar and Cardfile
+   icons; the running example's are Write - REPORT.WRI behind Microsoft Excel - SALES.XLS with their menus,
+   at least sixty cells, one active cell, the reference E6, the status line Page 1 reversed, a dithered
+   scroll-bar shaft and the MS-DOS Executive and Paint icons; PageMaker's one window has its seven menus and
+   eight tools; the `PopupMenu` sample's chosen command is light red with white text on a light cyan menu
+   (white with black text on black in dark). `period.spec.mjs` checks the palette, icons, pictures and
+   controls of C21 for the pack (C20, C21).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -394,7 +429,9 @@ shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15); for `lisa`, w
 the Lisa Office System 1.0 tour and the Office System 3.1 screen dumps on the Lisa pages the GUI
 timeline of SRC-18#refs links to, with the same shared examples (C16, C17); for `mac-classic`, which has
 none either, the System 1.1 screenshots (the Finder, MacWrite, MacPaint) on the Macintosh pages the same
-timeline links to, with the same shared examples (C18, C19).
+timeline links to, with the same shared examples (C18, C19); for `win2`, which has none either, the
+Windows 2.03 screenshots (the MS-DOS Executive, the accessories, a dialog, Notepad, Write with a message
+box) on toastytech's Windows 2.03 page in the GUI Gallery, with the same shared examples (C20, C21).
 
 **R-PACK-008.TC-3 — Trademark notices**
 
@@ -405,7 +442,7 @@ timeline links to, with the same shared examples (C18, C19).
    them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`,
    `beos`, `blackberry`, `gem`, `geos`, `lisa`, `mac-classic`, `newton`, `palm`, `riscos`, `wince` and `winxp` notices
    written by hand; `base`,
-   `mui`, `bootstrap`, `nls`, `win1` and `lcars` have none (C11, C13). A pack declaring none takes its
+   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20). A pack declaring none takes its
    parent's (R-PACK-002.C1).
 2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and
    `winxp.json` carry their notices in `trademarks`, `base.json` and `lcars.json` null; the gallery shows
@@ -438,6 +475,8 @@ timeline links to, with the same shared examples (C18, C19).
 | C17 | The `lisa` pack MUST declare its period (R-PACK-031): black and white in both appearances (the dark one inverts the screen); the core icons `doc`, `doc.text`, `folder`, `printer`, `trash`, `doc.on.doc`, `clock`, `gear`, `number`, `checkmark` and `apple.logo` drawn as its own 16 × 16 icons and other icons as their words; pictures, charts and a reaction's emoji dithered to black and white; and every shared example of `shared/patterns/` shown in the Lisa's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box, a toast as a message box with the Lisa's thick border in the middle of the screen, avatars, tags, calendar events, banners and message bubbles as framed black and white boxes, and an icon-only button whose icon is written as its word as a button as wide as the word. |
 | C18 | The `mac-classic` pack, which has no requirement of its own, MUST show four examples of its own showing the black-and-white Macintosh under System 6, each a pattern of `shared/patterns/` with `"packs": ["mac-classic"]`, device `desktop` (the compact Macintosh's 512 × 342 screen), chrome `none` and a title starting "Macintosh System 6: ": `mac-classic-desktop`, the Finder (the Apple menu pulled down with About the Finder… and the desk accessories Alarm Clock, Calculator, Chooser, Control Panel, Find File, Key Caps, Note Pad and Scrapbook, then File, Edit, View and Special; the hard disk open in an icon-view window whose information line gives the items and the space in disk and available, holding the System Folder, MacWrite, MacPaint, HyperCard, a folder and a HyperCard stack; the disk's icon greyed at the top of the right edge, a floppy below it and the Trash in the bottom right corner of the 50 % grey desktop); `mac-classic-running`, MacWrite and MacPaint under MultiFinder (MacWrite's menus File, Edit, Search, Format, Font and Style with its small icon at the menu bar's right end, its letter in the active document window below its ruler, in front of MacPaint's picture in an inactive window); `mac-classic-paint`, MacPaint (the menus File, Edit, Goodies, Font, FontSize and Style, the twenty tools in two columns at the left with the pencil chosen, the line widths below them, the current pattern and two rows of patterns along the bottom, the picture in its window); and `mac-classic-hypercard`, HyperCard's Home card filling the screen below the menus File, Edit and Go (a button for each stack, its icon above its name, and the arrows to the previous and next card). Every menu bar starts with the Apple menu, titled with the Apple logo drawn from SVG in the pack's stylesheet, and the pack's own glyph `appleLogo` (R-PACK-031.C8) draws `Image(systemName: "apple.logo")`; the pack's `trademarks` notice names Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard; in the desktop and running examples the windows lie inside the screen below the menu bar and exactly one is active, its title bar striped; the pack offers `Ruler` (MacWrite's ruler), `MultiFinderIcon`, `StackIcon` and `CardArrow` and the icon kind `stack`; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `mac-classic-screen` rendering `mac-classic-desktop`. |
 | C19 | The `mac-classic` pack MUST declare its period (R-PACK-031): black and white in both appearances (the dark one inverts the screen, keeping the 50 % grey desktop); the core icons `doc`, `doc.text`, `folder`, `printer`, `trash`, `archivebox`, `clock`, `number`, `checkmark` and `apple.logo` drawn as its own 16 × 16 icons and other icons as their words; pictures, charts and a reaction's emoji dithered to black and white; and every shared example of `shared/patterns/` shown in the Macintosh's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box crossed when on, a search field as a plain framed box, a toast as a message box with a double border in the middle of the screen, avatars, tags, calendar events, banners and message bubbles as framed black and white boxes, a picture without an image as a framed box holding its label, and an icon-only button whose icon is written as its word as a button as wide as the word. |
+| C20 | The `win2` pack, which has no requirement of its own, MUST show three examples of its own showing Windows 2.03 in its default colour scheme on the VGA screen, each a pattern of `shared/patterns/` with `"packs": ["win2"]`, device `desktop` (640 × 480), chrome `none` and a title starting "Windows 2: ": `win2-desktop`, the MS-DOS Executive (the menus File, View and Special; the drive icons A, B and C with C selected, then the path C:\WINDOWS; the files of the WINDOWS directory in a column, the PIF directory first) active in front of the Clock (an analogue face, `ClockFace`), with Calendar and Cardfile iconised at the bottom left of the desktop; `win2-running`, Microsoft Excel 2 (the menus File, Edit, Formula, Format, Data, Options, Macro and Window; a worksheet, `Worksheet`, with the formula bar showing the active cell's reference and formula) active in front of Windows Write (a report, the status line Page 1 reversed at the bottom left, the size box `SizeBox` where the scroll bars meet), with the MS-DOS Executive and Paint iconised; and `win2-pagemaker`, Aldus PageMaker 1.0 maximised (the menus File, Edit, Options, Page, Type, Lines and Shades, the ruler, a newsletter's page on the pasteboard, the page icons and the Toolbox of eight tools: the pointer, the diagonal and perpendicular lines, text, the square-cornered and rounded rectangles, the oval and cropping). Every window lies inside the screen; exactly one is active and on top of the others, its caption light blue (`#5555ff`) and the others' white; every title is white in a black box between the system-menu box and the outlined minimise and maximise arrow boxes, masked from SVG in the pack's stylesheet; a window is framed by a 50 % dithered sizing border; the desktop, the menu bars and the open menus are light cyan (`#55ffff`), a chosen menu command light red (`#ff5555`) with white text and a greyed one dotted; scroll-bar shafts are dithered; a modal dialog box is framed in light blue; an iconised application is its icon alone, with no name below it; Windows 2 showed no logo, so the pack draws none and declares no `trademarks`; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `win2-screen` rendering `win2-desktop`. |
+| C21 | The `win2` pack MUST declare its period (R-PACK-031): the sixteen EGA colours in both appearances (the dark one a monochrome inversion on a black desktop); the core icons `exclamationmark.triangle`, `questionmark.circle`, `info.circle`, `xmark.circle`, `calendar`, `clock`, `number`, `palette`, `pencil`, `square`, `circle`, `doc`, `doc.text`, `checkmark`, `archivebox` and `app` drawn as its own 16 × 16 icons in Windows 2's pixel style, which replace its former icon aliases, and other icons as their words; pictures, a heat map's shades and a reaction's emoji reduced to the palette by dithering, charts in the EGA series colours; and every shared example of `shared/patterns/` shown in Windows 2's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box crossed when on, a search field as a plain edit control, a toast as a message box framed in light blue in the middle of the screen, avatars, tags, calendar events and message bubbles as framed boxes, and an icon-only button whose icon is written as its word as a button as wide as the word. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -935,6 +974,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.22 | 2026-11-29 | as built (#113): C20 (new) the win2 examples win2-desktop (the MS-DOS Executive in front of the Clock, Calendar and Cardfile iconised), win2-running (Microsoft Excel 2 in front of Windows Write, the MS-DOS Executive and Paint iconised) and win2-pagemaker (Aldus PageMaker 1.0 with its Toolbox), the Windows 2.03 default colours, title boxes, dithered frames and scroll shafts, icons without names, no logo and no notice, ClockFace, SizeBox and Worksheet, the conformance case win2-screen; C21 (new) its period, the sixteen EGA colours, its own icons replacing the aliases, dithered pictures, every shared example in its own forms; TC-2 step 7 and the manual reference; TC-3 lists win2 among the packs without a notice |
 | 0.19.21 | 2026-11-29 | as built (#112): C18 (new) the mac-classic examples mac-classic-desktop (the System 6 Finder, the Apple menu pulled down), mac-classic-running (MacWrite over MacPaint under MultiFinder), mac-classic-paint (MacPaint) and mac-classic-hypercard (the HyperCard Home card), every menu bar starting with the Apple menu titled with the real Apple logo, the notice naming the applications, Ruler, MultiFinderIcon, StackIcon and CardArrow, the conformance case mac-classic-screen; C19 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 6 and the manual reference; TC-3 verifies C18 |
 | 0.19.20 | 2026-11-29 | as built (#111): C16 (new) the lisa examples lisa-desktop (the Office System 1.0 Desktop Manager), lisa-running (LisaWrite over LisaCalc) and lisa-draw (LisaDraw), icons along the bottom of the grey desktop, the active title reversed between stripes, white silhouettes, no Apple menu, the Apple logo in shortcuts and LisaCalc with the notice, the conformance case lisa-screen; C17 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 5 and the manual reference; TC-3 lists lisa |
 | 0.19.19 | 2026-11-29 | as built (#110): C14 (new) the xerox-star examples xerox-star-desktop, xerox-star-running (the document editor) and xerox-star-records (records processing), tiled windows left of the icons, the two-line striped header, ghosts, no waste basket and no logo, the conformance case xerox-star-screen; C15 (new) its period, black and white, its own pictograms, dithered pictures and charts, every shared example in its own forms; TC-2 step 4 and the manual reference |
@@ -978,6 +1018,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.21 | 2026-11-29 | as built (#112): C18 (new) the mac-classic examples mac-classic-desktop (the System 6 Finder, the Apple menu pulled down), mac-classic-running (MacWrite over MacPaint under MultiFinder), mac-classic-paint (MacPaint) and mac-classic-hypercard (the HyperCard Home card), every menu bar starting with the Apple menu titled with the real Apple logo, the notice naming the applications, Ruler, MultiFinderIcon, StackIcon and CardArrow, the conformance case mac-classic-screen; C19 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 6 and the manual reference; TC-3 verifies C18 |
 | 0.19.20 | 2026-11-29 | as built (#111): C16 (new) the lisa examples lisa-desktop (the Office System 1.0 Desktop Manager), lisa-running (LisaWrite over LisaCalc) and lisa-draw (LisaDraw), icons along the bottom of the grey desktop, the active title reversed between stripes, white silhouettes, no Apple menu, the Apple logo in shortcuts and LisaCalc with the notice, the conformance case lisa-screen; C17 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 5 and the manual reference; TC-3 lists lisa |
 | 0.19.19 | 2026-11-29 | as built (#110): C14 (new) the xerox-star examples xerox-star-desktop, xerox-star-running (the document editor) and xerox-star-records (records processing), tiled windows left of the icons, the two-line striped header, ghosts, no waste basket and no logo, the conformance case xerox-star-screen; C15 (new) its period, black and white, its own pictograms, dithered pictures and charts, every shared example in its own forms; TC-2 step 4 and the manual reference |
 | 0.19.17 | 2026-11-29 | as built (#79): C5 names the example site's first menu User guide (formerly Demo); as built (#79): TC-1 with the hand-written option and attribute lists, the four import map blocks sharing vendor/acme/ and the first-site configuration as a subset of the site's; TC-2 with the blocks it extracts and the routed reader folder |
