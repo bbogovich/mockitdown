@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.109
+impl_version: 0.3.110
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -284,6 +284,39 @@ ending above y 288. `python/examples/site/docs/retro/lisa.md` opens with all thr
 `DeskIcons` now stands along the bottom. The notice names Apple, the Apple logo, Lisa, LisaWrite, LisaCalc,
 LisaDraw, LisaGraph, LisaList, LisaProject and ProFile. Tests: IT-75, IT-77, IT-78.
 
+## Black-and-white Macintosh, System 1 – 6 — `shared/packs/mac-classic/` (R-PACK-008.C18, C19)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. Like `lisa` it includes
+the `mac-1bit` partial and overrides it in `pack.css` only (the partial is unchanged, so `lisa` is
+unaffected), drawing the 512 × 342 screen in `ink` and `paper` (black and white, swapped in dark) over the
+`desktop` token, the 50 % dither, now in both token sets so the dark screen never takes `base`'s desktop.
+The colour and grey tokens (`color-*`, `fg-3`, `grey`, `callout`, `code-comment`, `map-park`,
+`map-water`) are black, or white in dark; the chart series keep their greys, drawn through the dither.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The Apple menu | `AppleMenu` (menu) | the trigger is 34 points wide; its label is a 12 × 14 `currentColor` box masked by an inline SVG data URL of the Apple logo (ADR-16.D1, D4), replacing the partial's neutral four-petal glyph; pulled down it is reversed, so the logo turns paper |
+| The logo as an icon | `Image(systemName: "apple.logo")` | `apple.logo` maps to the glyph `appleLogo`, the same pixels in a 16 × 16 box |
+| MultiFinder | `MultiFinderIcon` (label) | pushed to the menu bar's right end (`margin-left: auto`); `::before` is a small application diamond |
+| MacWrite's ruler | `Ruler` (divider, `kind: ruler`) | 34 points: inch and eighth marks and the margin and indent markers as background gradients; `::before` the line-spacing boxes, `::after` the four alignment boxes, the first reversed |
+| HyperCard | `StackIcon` (label, `kind: stack`), `CardArrow` (button, `kind: left/right`) | a stack is three cards offset by box shadows (also `DesktopIcon`/`FinderIcon` `kind: stack`); an arrow is a black triangle (`::before`, clip-path) and an outlined shaft (`::after`) |
+| Period rules | — | charts, their swatches and a message's reactions through `filter: var(--mkd-imagery)`; framed avatars, tags, events, Gantt bars, banners and bubbles; a segmented control as radio buttons; a toggle as a check box crossed when on (overriding the partial's dithered on-track); a plain square search field; a centred toast with a 4-point double border; a picture without an image framed; an icon-only button whose icon fell back to text as wide as the word; the terminal's window bar hidden; the screen's surround black |
+
+The period: `palette` `["#000000", "#ffffff"]` for both appearances, the core icons `doc`, `doc.text`,
+`folder`, `printer`, `trash`, `archivebox`, `clock`, `number`, `checkmark` and `apple.logo` mapped to the
+glyphs `document`, `folder`, `printer`, `trash`, `disk`, `clock`, `calculator`, `check` and `appleLogo`
+(the document, folder, printer, clock, calculator and check pixels shared with `lisa`; the trash can, the
+hard disk and the logo drawn for the Mac), `text` for the rest and `dither-1bit` pictures. No shared
+example needed a variant or an omission. The gallery examples, all with `packs: ["mac-classic"]`, device
+`desktop` and chrome `none`: `shared/patterns/mac-classic-desktop.mockitdown` (the Finder with the Apple
+menu pulled down; also the conformance case `mac-classic-screen`), `mac-classic-running.mockitdown`
+(MacWrite over MacPaint under MultiFinder), `mac-classic-paint.mockitdown` (MacPaint) and
+`mac-classic-hypercard.mockitdown` (the Home card); each places its windows, palettes and icons in the
+`Desktop` with `.offset`, MacPaint and HyperCard over a white `.background(.background)`.
+`python/examples/site/docs/retro/mac-classic.md` opens with all four in place of its former Finder
+section. The notice names Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard.
+Tests: IT-75, IT-77, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -300,7 +333,8 @@ carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `next
 and `swiftui`, and `newton` (#71); `palm` (ACCESS and TCL, #72); the Microsoft packs `win31`, `win95`, `winxp`, `vista`, `wince` (#73) and `fluent`; `blackberry` (BlackBerry Limited, #74); `amiga`, `gem` (Atari
 and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
 Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
-(#109–#128); `lisa` draws the Apple logo as its Apple key since #111. Tests: IT-78.
+(#109–#128); `lisa` draws the Apple logo as its Apple key since #111, and `mac-classic` in its Apple
+menu since #112. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -707,3 +741,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.107 | 2026-11-29 | Amiga section: the system examples amiga-desktop (also amiga-screen), amiga-running, amiga-paint and amiga-basic in the four pens (#104) |
 | 0.3.108 | 2026-11-29 | Xerox Star section: the two-line striped window header, the pictograms with their names inside, ghosts, the period in black and white with dithered charts, the system examples xerox-star-desktop (also xerox-star-screen), xerox-star-running and xerox-star-records (#110) |
 | 0.3.109 | 2026-11-29 | Apple Lisa Office System section: the Office System 1.0 title bars (the small icon, the active title reversed between stripes), the Lisa's Wastebasket, Twiggy and Clock icons, white silhouettes, the Apple key in shortcuts and LisaCalc, the period in black and white, the system examples lisa-desktop (also lisa-screen), lisa-running and lisa-draw; lisa draws a logo (#111) |
+| 0.3.110 | 2026-11-29 | Black-and-white Macintosh section: the Apple menu titled with the Apple logo (no longer the neutral glyph), MultiFinder's icon, MacWrite's ruler, HyperCard's stacks and card arrows, the period in black and white, the system examples mac-classic-desktop (also mac-classic-screen), mac-classic-running, mac-classic-paint and mac-classic-hypercard (#112) |

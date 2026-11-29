@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -56,10 +56,37 @@ Automated, grown by each pack issue that builds a system's examples:
    least 40 cells; the drawing's menus end with Arrangement, Lines and Shades, its one window Office Plan
    with at least nine tools and the canvas, the one shortcut D drawn after an ink Apple key masked from
    SVG. `period.spec.mjs` checks the palette, icons, pictures and controls of C17 for the pack (C16, C17).
+6. `mac-classic` (C18, C19): `python/tests/test_retro_packs.py` (`MacClassicPackTests`): the pack's own
+   examples are, in index order, `mac-classic-desktop`, `mac-classic-running`, `mac-classic-paint` and
+   `mac-classic-hypercard`, each with `packs: ["mac-classic"]`, device `desktop`, chrome `none`, a title
+   starting "Macintosh System 6: " (the mimics naming MacWrite and MacPaint, MacPaint, and HyperCard), the
+   parts C18 names, no colour but black and white, a menu bar starting with the Apple menu, rendering light
+   and dark without a diagnostic; the conformance case `mac-classic-screen` renders the desktop; the screen
+   is 512 × 342; the period of C19 with its own icons, `Image(systemName: "apple.logo")` drawing
+   `mac-classic:appleLogo`, the Apple menu's title a `mask` of SVG in the stylesheet, `AppleMenu`'s doc no
+   longer naming a neutral glyph, `Ruler`, `MultiFinderIcon`, `StackIcon` and `CardArrow` with samples and
+   `DesktopIcon` offering `stack`, no token colour but black and white outside the chart series, the dark
+   `desktop` token the 50 % dither, the charts filtered; the notice of C18; no shared pattern omits the pack
+   or gives it a variant; the example-site page holds both desktops' bodies.
+   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: mac-classic …"), light and dark: each
+   example's frame is 512 × 342 with the menu bar across its top, File its first menu after the Apple menu,
+   whose title at the left is an ink (paper when pulled down) box at least 11 × 13 masked by SVG; every
+   window lies inside the screen below the menu bar; the desktop and running examples are a repeating conic
+   gradient (the 50 % dither) with the Hard Disk at the top and the Trash at the bottom of the right edge and
+   exactly one active window with a striped title bar; the desktop's menus are File, Edit, View and Special,
+   the Apple menu pulled down with About the Finder… and the eight desk accessories, its one window Hard Disk
+   with the System Folder, MacWrite, MacPaint and HyperCard and the disk's icon opened; the running
+   example's menus are MacWrite's, Harbour inactive behind Letter to Ana, the MultiFinder icon at the menu
+   bar's right end, a ruler and a canvas; MacPaint's menus end with Goodies, Font, FontSize and Style, its
+   one active window Harbour with twenty tools and the canvas; HyperCard's menus are File, Edit and Go, with
+   Home, at least eight stacks and two arrows. `period.spec.mjs` checks the palette, icons, pictures and
+   controls of C19 for the pack (C18, C19).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
 shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15); for `lisa`, which has none either,
 the Lisa Office System 1.0 tour and the Office System 3.1 screen dumps on the Lisa pages the GUI
-timeline of SRC-18#refs links to, with the same shared examples (C16, C17).
+timeline of SRC-18#refs links to, with the same shared examples (C16, C17); for `mac-classic`, which has
+none either, the System 1.1 screenshots (the Finder, MacWrite, MacPaint) on the Macintosh pages the same
+timeline links to, with the same shared examples (C18, C19).

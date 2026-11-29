@@ -53,3 +53,13 @@ The Lisa drew the Apple logo only on its keyboard's command key, so the pack dra
 appears on screen: before a menu command's shortcut letter and in LisaCalc's status panel. The pixel
 artwork of the logo is taken from the screen dumps and drawn as the pack's own glyph and as SVG in its
 stylesheet (ADR-16.D4); the notice names the Office System's tools as well.
+
+**As built (#112).** `mac-classic` has no requirement of its own, so its system examples and period are
+named here too (C18, C19). The examples show System 6 on the compact black-and-white Macs, compared with
+the System 1.1 screenshots on the Macintosh pages the GUI timeline links to (SRC-18): the Finder with the
+disks down the right of a 50 % grey desktop and the Trash in its corner, MacWrite with its ruler, MacPaint
+with its tools and patterns, and HyperCard, whose cards were exactly the size of that screen. The Apple
+menu is titled with the real Apple logo instead of the neutral glyph it had before (ADR-16.D1, SRC-23),
+drawn as SVG in the pack's stylesheet and as its own glyph; menu shortcuts keep the ⌘ key the Mac used.
+The notice names the system's applications as well. MultiFinder's application icon at the right end of
+the menu bar shows that MacWrite is in front.

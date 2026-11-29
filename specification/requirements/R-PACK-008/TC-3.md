@@ -1,7 +1,7 @@
 ---
 id: TC-3
 title: Trademark notices
-verifies: [C11, C13, C16]
+verifies: [C11, C13, C16, C18]
 ---
 
 1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an

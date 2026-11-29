@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.20
+spec_version: 0.19.21
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -276,6 +276,16 @@ appears on screen: before a menu command's shortcut letter and in LisaCalc's sta
 artwork of the logo is taken from the screen dumps and drawn as the pack's own glyph and as SVG in its
 stylesheet (ADR-16.D4); the notice names the Office System's tools as well.
 
+**As built (#112).** `mac-classic` has no requirement of its own, so its system examples and period are
+named here too (C18, C19). The examples show System 6 on the compact black-and-white Macs, compared with
+the System 1.1 screenshots on the Macintosh pages the GUI timeline links to (SRC-18): the Finder with the
+disks down the right of a 50 % grey desktop and the Trash in its corner, MacWrite with its ruler, MacPaint
+with its tools and patterns, and HyperCard, whose cards were exactly the size of that screen. The Apple
+menu is titled with the real Apple logo instead of the neutral glyph it had before (ADR-16.D1, SRC-23),
+drawn as SVG in the pack's stylesheet and as its own glyph; menu shortcuts keep the ⌘ key the Mac used.
+The notice names the system's applications as well. MultiFinder's application icon at the right end of
+the menu bar shows that MacWrite is in front.
+
 **R-PACK-008.TC-1 — The shipped packs**
 
 Automated. Steps 1 and 6 were written by the test backfill for the pack area (#59); steps 1 and 6 grow with
@@ -351,13 +361,40 @@ Automated, grown by each pack issue that builds a system's examples:
    least 40 cells; the drawing's menus end with Arrangement, Lines and Shades, its one window Office Plan
    with at least nine tools and the canvas, the one shortcut D drawn after an ink Apple key masked from
    SVG. `period.spec.mjs` checks the palette, icons, pictures and controls of C17 for the pack (C16, C17).
+6. `mac-classic` (C18, C19): `python/tests/test_retro_packs.py` (`MacClassicPackTests`): the pack's own
+   examples are, in index order, `mac-classic-desktop`, `mac-classic-running`, `mac-classic-paint` and
+   `mac-classic-hypercard`, each with `packs: ["mac-classic"]`, device `desktop`, chrome `none`, a title
+   starting "Macintosh System 6: " (the mimics naming MacWrite and MacPaint, MacPaint, and HyperCard), the
+   parts C18 names, no colour but black and white, a menu bar starting with the Apple menu, rendering light
+   and dark without a diagnostic; the conformance case `mac-classic-screen` renders the desktop; the screen
+   is 512 × 342; the period of C19 with its own icons, `Image(systemName: "apple.logo")` drawing
+   `mac-classic:appleLogo`, the Apple menu's title a `mask` of SVG in the stylesheet, `AppleMenu`'s doc no
+   longer naming a neutral glyph, `Ruler`, `MultiFinderIcon`, `StackIcon` and `CardArrow` with samples and
+   `DesktopIcon` offering `stack`, no token colour but black and white outside the chart series, the dark
+   `desktop` token the 50 % dither, the charts filtered; the notice of C18; no shared pattern omits the pack
+   or gives it a variant; the example-site page holds both desktops' bodies.
+   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: mac-classic …"), light and dark: each
+   example's frame is 512 × 342 with the menu bar across its top, File its first menu after the Apple menu,
+   whose title at the left is an ink (paper when pulled down) box at least 11 × 13 masked by SVG; every
+   window lies inside the screen below the menu bar; the desktop and running examples are a repeating conic
+   gradient (the 50 % dither) with the Hard Disk at the top and the Trash at the bottom of the right edge and
+   exactly one active window with a striped title bar; the desktop's menus are File, Edit, View and Special,
+   the Apple menu pulled down with About the Finder… and the eight desk accessories, its one window Hard Disk
+   with the System Folder, MacWrite, MacPaint and HyperCard and the disk's icon opened; the running
+   example's menus are MacWrite's, Harbour inactive behind Letter to Ana, the MultiFinder icon at the menu
+   bar's right end, a ruler and a canvas; MacPaint's menus end with Goodies, Font, FontSize and Style, its
+   one active window Harbour with twenty tools and the canvas; HyperCard's menus are File, Edit and Go, with
+   Home, at least eight stacks and two arrows. `period.spec.mjs` checks the palette, icons, pictures and
+   controls of C19 for the pack (C18, C19).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
 shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15); for `lisa`, which has none either,
 the Lisa Office System 1.0 tour and the Office System 3.1 screen dumps on the Lisa pages the GUI
-timeline of SRC-18#refs links to, with the same shared examples (C16, C17).
+timeline of SRC-18#refs links to, with the same shared examples (C16, C17); for `mac-classic`, which has
+none either, the System 1.1 screenshots (the Finder, MacWrite, MacPaint) on the Macintosh pages the same
+timeline links to, with the same shared examples (C18, C19).
 
 **R-PACK-008.TC-3 — Trademark notices**
 
@@ -399,6 +436,8 @@ timeline of SRC-18#refs links to, with the same shared examples (C16, C17).
 | C15 | The `xerox-star` pack MUST declare its period (R-PACK-031): black and white in both appearances (the dark one inverts the screen); the core icons `doc`, `folder`, `printer`, `tray`, `tray.full`, `archivebox`, `book`, `number`, `square.grid.3x3`, `chart.bar`, `envelope`, `person` and `checkmark` drawn as its own pictograms and other icons as their words; pictures, charts and a reaction's emoji dithered to black and white; and every shared example of `shared/patterns/` shown in the Star's own forms with no variant or omission (R-PACK-031.C6): a segmented picker other than its own `ChoiceButtons` as boxes to tick, a switch as an on/off box, a toast as a boxed message in the middle of the screen, avatars, tags, calendar events and message bubbles as framed black and white boxes. |
 | C16 | The `lisa` pack, which has no requirement of its own, MUST show three examples of its own showing the Lisa Office System 1.0 as the Lisa shipped it in 1983, each a pattern of `shared/patterns/` with `"packs": ["lisa"]`, device `desktop` (the Lisa's 720 × 364 screen), chrome `none` and a title starting "Lisa Office System: ": `lisa-desktop`, the Desktop Manager (the menus File/Print, Edit, View and Disk with View pulled down; the Profile hard disk open in a window whose information line gives the free blocks, holding folders, the Clock, the Calculator and a stationery pad for each tool; the Twiggy diskette, the Wastebasket, Preferences, the Clipboard and the Profile along the bottom of the 50 % grey desktop, the Profile's icon a white silhouette); `lisa-running`, a LisaWrite document active in front of an inactive LisaCalc worksheet whose status panel shows the Apple logo before its G Cells and M Formula lines, both documents' icons white silhouettes; and `lisa-draw`, LisaDraw with its tool palette and a drawing on the dotted grid, Edit pulled down with a command whose shortcut is the Apple key and a letter. The windows lie inside the screen below the menu bar and above the icons; exactly one window is active, its title reversed in a black box at the centre of its title bar between stripes, the window's small icon at the title bar's left; the menu bar has no Apple menu; the Apple logo is drawn from the pack's own glyph `appleLogo` (R-PACK-031.C8) and, in a menu command's shortcut, from SVG in its stylesheet, with the pack's `trademarks` notice naming Apple, the Apple logo, Lisa, LisaWrite, LisaCalc, LisaDraw, LisaGraph, LisaList, LisaProject and ProFile; the pack's example-site page shows the first two, and the conformance corpus holds a case `lisa-screen` rendering `lisa-desktop`. |
 | C17 | The `lisa` pack MUST declare its period (R-PACK-031): black and white in both appearances (the dark one inverts the screen); the core icons `doc`, `doc.text`, `folder`, `printer`, `trash`, `doc.on.doc`, `clock`, `gear`, `number`, `checkmark` and `apple.logo` drawn as its own 16 × 16 icons and other icons as their words; pictures, charts and a reaction's emoji dithered to black and white; and every shared example of `shared/patterns/` shown in the Lisa's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box, a toast as a message box with the Lisa's thick border in the middle of the screen, avatars, tags, calendar events, banners and message bubbles as framed black and white boxes, and an icon-only button whose icon is written as its word as a button as wide as the word. |
+| C18 | The `mac-classic` pack, which has no requirement of its own, MUST show four examples of its own showing the black-and-white Macintosh under System 6, each a pattern of `shared/patterns/` with `"packs": ["mac-classic"]`, device `desktop` (the compact Macintosh's 512 × 342 screen), chrome `none` and a title starting "Macintosh System 6: ": `mac-classic-desktop`, the Finder (the Apple menu pulled down with About the Finder… and the desk accessories Alarm Clock, Calculator, Chooser, Control Panel, Find File, Key Caps, Note Pad and Scrapbook, then File, Edit, View and Special; the hard disk open in an icon-view window whose information line gives the items and the space in disk and available, holding the System Folder, MacWrite, MacPaint, HyperCard, a folder and a HyperCard stack; the disk's icon greyed at the top of the right edge, a floppy below it and the Trash in the bottom right corner of the 50 % grey desktop); `mac-classic-running`, MacWrite and MacPaint under MultiFinder (MacWrite's menus File, Edit, Search, Format, Font and Style with its small icon at the menu bar's right end, its letter in the active document window below its ruler, in front of MacPaint's picture in an inactive window); `mac-classic-paint`, MacPaint (the menus File, Edit, Goodies, Font, FontSize and Style, the twenty tools in two columns at the left with the pencil chosen, the line widths below them, the current pattern and two rows of patterns along the bottom, the picture in its window); and `mac-classic-hypercard`, HyperCard's Home card filling the screen below the menus File, Edit and Go (a button for each stack, its icon above its name, and the arrows to the previous and next card). Every menu bar starts with the Apple menu, titled with the Apple logo drawn from SVG in the pack's stylesheet, and the pack's own glyph `appleLogo` (R-PACK-031.C8) draws `Image(systemName: "apple.logo")`; the pack's `trademarks` notice names Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard; in the desktop and running examples the windows lie inside the screen below the menu bar and exactly one is active, its title bar striped; the pack offers `Ruler` (MacWrite's ruler), `MultiFinderIcon`, `StackIcon` and `CardArrow` and the icon kind `stack`; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `mac-classic-screen` rendering `mac-classic-desktop`. |
+| C19 | The `mac-classic` pack MUST declare its period (R-PACK-031): black and white in both appearances (the dark one inverts the screen, keeping the 50 % grey desktop); the core icons `doc`, `doc.text`, `folder`, `printer`, `trash`, `archivebox`, `clock`, `number`, `checkmark` and `apple.logo` drawn as its own 16 × 16 icons and other icons as their words; pictures, charts and a reaction's emoji dithered to black and white; and every shared example of `shared/patterns/` shown in the Macintosh's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box crossed when on, a search field as a plain framed box, a toast as a message box with a double border in the middle of the screen, avatars, tags, calendar events, banners and message bubbles as framed black and white boxes, a picture without an image as a framed box holding its label, and an icon-only button whose icon is written as its word as a button as wide as the word. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -896,6 +935,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.21 | 2026-11-29 | as built (#112): C18 (new) the mac-classic examples mac-classic-desktop (the System 6 Finder, the Apple menu pulled down), mac-classic-running (MacWrite over MacPaint under MultiFinder), mac-classic-paint (MacPaint) and mac-classic-hypercard (the HyperCard Home card), every menu bar starting with the Apple menu titled with the real Apple logo, the notice naming the applications, Ruler, MultiFinderIcon, StackIcon and CardArrow, the conformance case mac-classic-screen; C19 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 6 and the manual reference; TC-3 verifies C18 |
 | 0.19.20 | 2026-11-29 | as built (#111): C16 (new) the lisa examples lisa-desktop (the Office System 1.0 Desktop Manager), lisa-running (LisaWrite over LisaCalc) and lisa-draw (LisaDraw), icons along the bottom of the grey desktop, the active title reversed between stripes, white silhouettes, no Apple menu, the Apple logo in shortcuts and LisaCalc with the notice, the conformance case lisa-screen; C17 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 5 and the manual reference; TC-3 lists lisa |
 | 0.19.19 | 2026-11-29 | as built (#110): C14 (new) the xerox-star examples xerox-star-desktop, xerox-star-running (the document editor) and xerox-star-records (records processing), tiled windows left of the icons, the two-line striped header, ghosts, no waste basket and no logo, the conformance case xerox-star-screen; C15 (new) its period, black and white, its own pictograms, dithered pictures and charts, every shared example in its own forms; TC-2 step 4 and the manual reference |
 | 0.19.17 | 2026-11-29 | as built (#79): C5 names the example site's first menu User guide (formerly Demo); as built (#79): TC-1 with the hand-written option and attribute lists, the four import map blocks sharing vendor/acme/ and the first-site configuration as a subset of the site's; TC-2 with the blocks it extracts and the routed reader folder |
@@ -938,6 +978,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.20 | 2026-11-29 | as built (#111): C16 (new) the lisa examples lisa-desktop (the Office System 1.0 Desktop Manager), lisa-running (LisaWrite over LisaCalc) and lisa-draw (LisaDraw), icons along the bottom of the grey desktop, the active title reversed between stripes, white silhouettes, no Apple menu, the Apple logo in shortcuts and LisaCalc with the notice, the conformance case lisa-screen; C17 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 5 and the manual reference; TC-3 lists lisa |
 | 0.19.19 | 2026-11-29 | as built (#110): C14 (new) the xerox-star examples xerox-star-desktop, xerox-star-running (the document editor) and xerox-star-records (records processing), tiled windows left of the icons, the two-line striped header, ghosts, no waste basket and no logo, the conformance case xerox-star-screen; C15 (new) its period, black and white, its own pictograms, dithered pictures and charts, every shared example in its own forms; TC-2 step 4 and the manual reference |
 | 0.19.17 | 2026-11-29 | as built (#79): C5 names the example site's first menu User guide (formerly Demo); as built (#79): TC-1 with the hand-written option and attribute lists, the four import map blocks sharing vendor/acme/ and the first-site configuration as a subset of the site's; TC-2 with the blocks it extracts and the routed reader folder |
 | 0.19.11 | 2026-11-29 | as built (#74): blackberry draws the BlackBerry logo and joins the packs of C13; TC-3 |

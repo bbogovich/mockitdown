@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.21 | 2026-11-29 | `PACK.1` | mac-classic system examples and period as built (#112): R-PACK-008 C18, C19 (new), TC-2 step 6, TC-3 |
 | 0.19.20 | 2026-11-29 | `PACK.1` | lisa system examples and period as built (#111): R-PACK-008 C16, C17 (new), TC-2 step 5, TC-3 |
 | 0.19.19 | 2026-11-29 | `PACK.1` | xerox-star system examples and period as built (#110): R-PACK-008 C14, C15 (new), TC-2 step 4 |
 | 0.19.18 | 2026-11-29 | `PACK.5` | amiga system examples as built (#104): R-PACK-019 C9 amiga-desktop, C11 (new) amiga-running, amiga-paint and amiga-basic, TC-1 steps 6 and 7 |
