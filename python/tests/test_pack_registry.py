@@ -324,8 +324,8 @@ class CoreVocabularyTests(unittest.TestCase):
 LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
 LOGO_CSS = re.compile(r"Amiga[- ]key", re.I)
 #: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
-DRAWS_A_LOGO = {"amiga", "beos", "gem", "geos", "gsos", "mac-classic", "macos9", "newton", "riscos", "swiftui",
-                "vista", "win95", "winxp"}
+DRAWS_A_LOGO = {"amiga", "beos", "gem", "geos", "gsos", "mac-classic", "macos9", "newton", "palm", "riscos",
+                "swiftui", "vista", "win95", "winxp"}
 #: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
 #: operating-system packs whose logos the follow-up issues draw (#109–#128).
 NOTICES = {
@@ -337,6 +337,8 @@ NOTICES = {
             "trademark of Berkeley Softworks.",
     "mac-classic": "Apple, the Apple logo and Macintosh are trademarks of Apple Inc.",
     "newton": "Apple, Newton, the Newton logo and MessagePad are trademarks of Apple Inc.",
+    "palm": "Palm OS, Graffiti and HotSync are trademarks of ACCESS Co., Ltd.; Palm, Palm V and the Palm logo are "
+            "trademarks of TCL Corporation.",
     "riscos": "Acorn, the Acorn logo and Archimedes are trademarks of Acorn Computers Ltd; RISC OS is a trademark of "
               "RISC OS Developments Ltd.",
     "winxp": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",

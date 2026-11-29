@@ -1,0 +1,42 @@
+// palm own elements: Alert, AppIcon, BatteryGauge, Button, CategoryTrigger, CheckBox, Field, Form, FormTitle, Keyboard, Launcher, List
+VStack(alignment: .leading, spacing: 12) {
+  Alert("Delete Memo", message: "Delete selected memo?", icon: "alert-confirm", buttons: ["OK", "Cancel"], inline: true)
+  AppIcon("Memo Pad", icon: "memo")
+  BatteryGauge(value: 0.8)
+  Button("Done")
+  CategoryTrigger("All")
+  CheckBox("Private", isOn: true)
+  Field("Name:", text: "Ana Lima").frame(width: 260)
+  Form() {
+  FormTitle("Memo Pad") { Spacer(); CategoryTrigger("All") }
+  List {
+    Text("1. Shopping list")
+    Text("2. Call Ana about the cradle")
+    Text("3. Books to read")
+  }
+  Spacer()
+  HStack { Button("New") }
+}
+.frame(width: 320, height: 200)
+  FormTitle("Memo Pad") { Spacer(); CategoryTrigger("All") }
+.frame(width: 320)
+  Keyboard()
+  Launcher() {
+  FormTitle("10:42 am") { BatteryGauge(value: 0.8); Spacer(); CategoryTrigger("All") }
+  AppIcon("Address", icon: "address")
+  AppIcon("Calc", icon: "calc")
+  AppIcon("Date Book", icon: "datebook")
+  AppIcon("Expense", icon: "expense")
+  AppIcon("HotSync", icon: "hotsync")
+  AppIcon("Mail", icon: "mail")
+}
+.frame(width: 320, height: 220)
+  List(selection: "Personal") {
+  Text("Business").tag("Business")
+  Text("Personal").tag("Personal")
+  Text("Unfiled").tag("Unfiled")
+}
+.variant("popup")
+.frame(width: 140)
+}
+.padding()

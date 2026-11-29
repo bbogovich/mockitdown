@@ -1,0 +1,28 @@
+// palm: Palm OS 3.5: the Applications launcher on the Palm V, the time and battery gauge in its title, the category trigger, the applications in rows of four and the Graffiti silkscreen below the screen (the gallery example palm-desktop)
+// Palm OS 3.5 on the Palm V's 160 x 160 screen, drawn at two points a pixel: the Applications launcher
+// showing the category All, the time in the title tab with the battery gauge beside it and the category
+// trigger at the right, the built-in applications in rows of four with their names, and the silkscreen
+// below the screen: the Applications and Menu icons, the Graffiti area, the Calc and Find icons.
+import PalmOS
+
+PalmScreen {
+  Launcher {
+    FormTitle("10:42 am") {
+      BatteryGauge(value: 0.8)
+      Spacer()
+      CategoryTrigger("All")
+    }
+    AppIcon("Address", icon: "address")
+    AppIcon("Calc", icon: "calc")
+    AppIcon("Date Book", icon: "datebook")
+    AppIcon("Expense", icon: "expense")
+    AppIcon("HotSync", icon: "hotsync")
+    AppIcon("Mail", icon: "mail")
+    AppIcon("Memo Pad", icon: "memo")
+    AppIcon("Prefs", icon: "prefs")
+    AppIcon("Security", icon: "security")
+    AppIcon("To Do List", icon: "todo")
+    AppIcon("Welcome", icon: "welcome")
+  }
+  SilkscreenArea()
+}

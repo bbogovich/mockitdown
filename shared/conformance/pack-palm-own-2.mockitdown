@@ -1,0 +1,43 @@
+// palm own elements: MenuBar, MenuItem, MenuTitle, PalmInfo, PalmScreen, PopupTrigger, PushButton, PushButtonGroup, ScrollBar, SelectorTrigger, SilkscreenArea, Table
+VStack(alignment: .leading, spacing: 12) {
+  MenuBar() {
+  MenuTitle("Record", open: true) {
+    MenuItem("New Memo", shortcut: "N")
+    MenuItem("Delete Memo...", shortcut: "D")
+    MenuItem("Beam Memo", shortcut: "B")
+  }
+  MenuTitle("Edit")
+  MenuTitle("Options")
+}
+.frame(width: 300, height: 120)
+  MenuItem("Label")
+  MenuTitle("Options", open: true) {
+  MenuItem("Font...", shortcut: "F")
+  MenuItem("Preferences...", shortcut: "R")
+  MenuItem("About Memo Pad")
+}
+  PalmInfo()
+  PalmScreen() {
+  Launcher {
+    FormTitle("10:42 am") { BatteryGauge(value: 0.8); Spacer(); CategoryTrigger("All") }
+    AppIcon("Address", icon: "address")
+    AppIcon("Date Book", icon: "datebook")
+    AppIcon("Memo Pad", icon: "memo")
+    AppIcon("To Do List", icon: "todo")
+  }
+  SilkscreenArea()
+}
+.frame(width: 320, height: 440)
+  PopupTrigger("Unfiled")
+  PushButton("Day").selected()
+  PushButtonGroup() {
+  PushButton("Low")
+  PushButton("Medium").selected()
+  PushButton("High")
+}
+  ScrollBar(value: 0.3).frame(height: 160)
+  SelectorTrigger("Tue 11/23/99")
+  SilkscreenArea().frame(width: 320)
+  Table(rows: [["8:00", "Staff meeting"], ["9:00", ""], ["10:00", "Call the bank"], ["11:00", ""]]).frame(width: 300)
+}
+.padding()

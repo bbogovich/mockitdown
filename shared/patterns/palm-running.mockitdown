@@ -1,0 +1,33 @@
+// Memo Pad running on Palm OS 3.5, full screen above the silkscreen: a memo open for editing under its
+// title tab "Memo 3 of 12" with the category Personal at the right, its lines written on dotted rules
+// beside the scroll bar, Done and Details... along the bottom, and the menu bar dropped over the title
+// with the Record menu open, each command's stroke and letter at its right.
+import PalmOS
+
+PalmScreen {
+  Form {
+    FormTitle("Memo 3 of 12") {
+      Spacer()
+      CategoryTrigger("Personal")
+    }
+    HStack(spacing: 2) {
+      Field(text: "Books to read\n- The Cuckoo's Egg\n- Neuromancer\n- Snow Crash\n- The Soul of a New Machine\n- Hackers\nAsk Ana for the cradle", kind: "multiline", rows: 10)
+      ScrollBar(value: 0)
+    }
+    Spacer()
+    HStack(spacing: 6) {
+      Button("Done")
+      Button("Details...")
+    }
+  }
+  MenuBar {
+    MenuTitle("Record", open: true) {
+      MenuItem("New Memo", shortcut: "N")
+      MenuItem("Delete Memo...", shortcut: "D")
+      MenuItem("Beam Memo", shortcut: "B")
+    }
+    MenuTitle("Edit")
+    MenuTitle("Options")
+  }
+  SilkscreenArea()
+}

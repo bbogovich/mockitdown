@@ -641,6 +641,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-palm",
+      "area": "pack"
+    },
+    {
       "name": "pack-phosphor",
       "area": "pack"
     },
@@ -1329,6 +1333,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-palm-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-palm-own-2",
+      "area": "pack"
+    },
+    {
       "name": "pack-phosphor-own-1",
       "area": "pack"
     },
@@ -1855,6 +1867,10 @@
     {
       "name": "newton-screen",
       "area": "newton"
+    },
+    {
+      "name": "palm-screen",
+      "area": "palm"
     },
     {
       "name": "beos-screen",

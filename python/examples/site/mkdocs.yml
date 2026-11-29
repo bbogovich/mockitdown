@@ -85,6 +85,7 @@ nav:
         - SwiftUI (iOS, iPadOS, macOS): packs/swiftui.md
         - Android (Material 3): packs/android.md
         - Apple Newton (Newton OS 2.1): packs/newton.md
+        - Palm OS (Palm OS 3.5): packs/palm.md
     - Retro:
         - NLS, Mother of All Demos (1968): retro/nls.md
         - Xerox Star (1981): retro/xerox-star.md
@@ -140,6 +141,7 @@ nav:
           - SwiftUI: reference/swiftui.md
           - Android · Jetpack Compose: reference/android.md
           - Apple Newton: reference/newton.md
+          - Palm OS: reference/palm.md
       - Retro:
           - NLS (oN-Line System): reference/nls.md
           - Xerox Star: reference/xerox-star.md

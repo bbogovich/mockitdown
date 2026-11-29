@@ -1,0 +1,642 @@
+{
+  "id": "palm",
+  "name": "Palm OS",
+  "framework": "Palm OS 3.5 on the Palm V (Palm Computing, 1999): the Launcher, forms under their title tabs and the Graffiti silkscreen on the 160 × 160 greyscale screen",
+  "version": "Palm OS 3.5",
+  "trademarks": "Palm OS, Graffiti and HotSync are trademarks of ACCESS Co., Ltd.; Palm, Palm V and the Palm logo are trademarks of TCL Corporation.",
+  "modules": [
+    "PalmOS",
+    "Palm",
+    "PalmPilot"
+  ],
+  "device": "phone",
+  "chrome": {
+    "phone": "none",
+    "tablet": "none",
+    "desktop": "none",
+    "wide": "none"
+  },
+  "sizes": {
+    "phone": [
+      320,
+      440
+    ],
+    "tablet": [
+      320,
+      440
+    ],
+    "desktop": [
+      320,
+      440
+    ],
+    "wide": [
+      320,
+      440
+    ]
+  },
+  "tokens": {
+    "light": {
+      "bg": "#b8c4a8",
+      "surface": "#b8c4a8",
+      "surface-2": "#b8c4a8",
+      "surface-3": "#808875",
+      "fg": "#101010",
+      "fg-2": "#484c43",
+      "fg-3": "#484c43",
+      "border": "#101010",
+      "divider": "#101010",
+      "accent": "#101010",
+      "on-accent": "#b8c4a8",
+      "accent-soft": "#808875",
+      "danger": "#101010",
+      "warning": "#101010",
+      "success": "#101010",
+      "info": "#101010",
+      "field-bg": "#b8c4a8",
+      "field-border": "#101010",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "6px",
+      "radius-m": "6px",
+      "radius-l": "8px",
+      "radius-xl": "8px",
+      "radius-pill": "8px",
+      "font": "\"Palm OS\", \"PalmOS\", Geneva, Verdana, \"DejaVu Sans\", sans-serif",
+      "font-mono": "Monaco, Menlo, Consolas, \"Courier New\", monospace",
+      "font-size": "16px",
+      "line-height": "1.375",
+      "icon-stroke": "2",
+      "icon-size": "20px",
+      "control-h": "24px",
+      "gap": "4px",
+      "pad": "4px",
+      "chrome-bg": "#b8c4a8",
+      "chrome-fg": "#101010",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "16px",
+      "fw-title": "700",
+      "fs-title2": "16px",
+      "fw-title2": "700",
+      "fs-title3": "16px",
+      "fw-title3": "700",
+      "fs-headline": "16px",
+      "fw-headline": "700",
+      "fs-subheadline": "16px",
+      "fw-subheadline": "400",
+      "fs-body": "16px",
+      "fw-body": "400",
+      "fs-callout": "16px",
+      "fw-callout": "400",
+      "fs-footnote": "14px",
+      "fw-footnote": "400",
+      "fs-caption": "14px",
+      "fw-caption": "400",
+      "fs-caption2": "14px",
+      "fw-caption2": "400",
+      "fs-overline": "14px",
+      "fw-overline": "700",
+      "color-red": "#101010",
+      "color-orange": "#484c43",
+      "color-yellow": "#484c43",
+      "color-green": "#808875",
+      "color-mint": "#101010",
+      "color-teal": "#484c43",
+      "color-cyan": "#484c43",
+      "color-blue": "#808875",
+      "color-indigo": "#101010",
+      "color-purple": "#484c43",
+      "color-pink": "#484c43",
+      "color-brown": "#808875",
+      "color-gray": "#101010",
+      "chart-1": "#101010",
+      "chart-2": "#484c43",
+      "chart-3": "#808875",
+      "chart-4": "#484c43",
+      "chart-5": "#808875",
+      "chart-6": "#101010",
+      "callout": "#101010",
+      "on-callout": "#b8c4a8",
+      "marquee": "#101010",
+      "note": "#b8c4a8",
+      "code-bg": "#b8c4a8",
+      "code-fg": "#101010",
+      "code-kw": "#101010",
+      "code-str": "#484c43",
+      "code-num": "#101010",
+      "code-comment": "#484c43",
+      "code-fn": "#101010",
+      "code-type": "#101010",
+      "term-bg": "#b8c4a8",
+      "term-fg": "#101010",
+      "term-prompt": "#101010",
+      "grid-line": "#808875",
+      "map-land": "#b8c4a8",
+      "map-water": "#808875",
+      "map-park": "#808875",
+      "map-road": "#b8c4a8",
+      "desktop": "#b8c4a8",
+      "menubar-bg": "#b8c4a8",
+      "menubar-fg": "#101010",
+      "menubar-sel": "#101010",
+      "menu-bg": "#b8c4a8",
+      "menu-fg": "#101010",
+      "menu-fg-2": "#484c43",
+      "menu-fg-3": "#484c43",
+      "menu-sep": "#101010",
+      "menu-sel": "#101010",
+      "on-menu-sel": "#b8c4a8",
+      "menu-shadow": "none",
+      "hilite-bg": "#101010",
+      "hilite-fg": "#b8c4a8",
+      "case": "#a4a6a4",
+      "paper": "#b8c4a8",
+      "lcd-1": "#808875",
+      "lcd-2": "#484c43",
+      "ink": "#101010",
+      "silk": "#b8c4a8",
+      "silk-ink": "#484c43"
+    },
+    "dark": {
+      "bg": "#101010",
+      "surface": "#101010",
+      "surface-2": "#101010",
+      "surface-3": "#484c43",
+      "fg": "#b8c4a8",
+      "fg-2": "#808875",
+      "fg-3": "#808875",
+      "border": "#b8c4a8",
+      "divider": "#b8c4a8",
+      "accent": "#b8c4a8",
+      "on-accent": "#101010",
+      "accent-soft": "#484c43",
+      "danger": "#b8c4a8",
+      "warning": "#b8c4a8",
+      "success": "#b8c4a8",
+      "info": "#b8c4a8",
+      "field-bg": "#101010",
+      "field-border": "#b8c4a8",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "6px",
+      "radius-m": "6px",
+      "radius-l": "8px",
+      "radius-xl": "8px",
+      "radius-pill": "8px",
+      "font": "\"Palm OS\", \"PalmOS\", Geneva, Verdana, \"DejaVu Sans\", sans-serif",
+      "font-mono": "Monaco, Menlo, Consolas, \"Courier New\", monospace",
+      "font-size": "16px",
+      "line-height": "1.375",
+      "icon-stroke": "2",
+      "icon-size": "20px",
+      "control-h": "24px",
+      "gap": "4px",
+      "pad": "4px",
+      "chrome-bg": "#101010",
+      "chrome-fg": "#b8c4a8",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "16px",
+      "fw-title": "700",
+      "fs-title2": "16px",
+      "fw-title2": "700",
+      "fs-title3": "16px",
+      "fw-title3": "700",
+      "fs-headline": "16px",
+      "fw-headline": "700",
+      "fs-subheadline": "16px",
+      "fw-subheadline": "400",
+      "fs-body": "16px",
+      "fw-body": "400",
+      "fs-callout": "16px",
+      "fw-callout": "400",
+      "fs-footnote": "14px",
+      "fw-footnote": "400",
+      "fs-caption": "14px",
+      "fw-caption": "400",
+      "fs-caption2": "14px",
+      "fw-caption2": "400",
+      "fs-overline": "14px",
+      "fw-overline": "700",
+      "color-red": "#b8c4a8",
+      "color-orange": "#808875",
+      "color-yellow": "#808875",
+      "color-green": "#484c43",
+      "color-mint": "#b8c4a8",
+      "color-teal": "#808875",
+      "color-cyan": "#808875",
+      "color-blue": "#484c43",
+      "color-indigo": "#b8c4a8",
+      "color-purple": "#808875",
+      "color-pink": "#808875",
+      "color-brown": "#484c43",
+      "color-gray": "#b8c4a8",
+      "chart-1": "#b8c4a8",
+      "chart-2": "#808875",
+      "chart-3": "#484c43",
+      "chart-4": "#808875",
+      "chart-5": "#484c43",
+      "chart-6": "#b8c4a8",
+      "callout": "#b8c4a8",
+      "on-callout": "#101010",
+      "marquee": "#b8c4a8",
+      "note": "#101010",
+      "code-bg": "#101010",
+      "code-fg": "#b8c4a8",
+      "code-kw": "#b8c4a8",
+      "code-str": "#808875",
+      "code-num": "#b8c4a8",
+      "code-comment": "#808875",
+      "code-fn": "#b8c4a8",
+      "code-type": "#b8c4a8",
+      "term-bg": "#101010",
+      "term-fg": "#b8c4a8",
+      "term-prompt": "#b8c4a8",
+      "grid-line": "#484c43",
+      "map-land": "#101010",
+      "map-water": "#484c43",
+      "map-park": "#484c43",
+      "map-road": "#101010",
+      "desktop": "#101010",
+      "menubar-bg": "#101010",
+      "menubar-fg": "#b8c4a8",
+      "menubar-sel": "#b8c4a8",
+      "menu-bg": "#101010",
+      "menu-fg": "#b8c4a8",
+      "menu-fg-2": "#808875",
+      "menu-fg-3": "#808875",
+      "menu-sep": "#b8c4a8",
+      "menu-sel": "#b8c4a8",
+      "on-menu-sel": "#101010",
+      "menu-shadow": "none",
+      "hilite-bg": "#b8c4a8",
+      "hilite-fg": "#101010",
+      "case": "#a4a6a4",
+      "paper": "#101010",
+      "lcd-1": "#484c43",
+      "lcd-2": "#808875",
+      "ink": "#b8c4a8",
+      "silk": "#b8c4a8",
+      "silk-ink": "#484c43"
+    }
+  },
+  "fonts": {
+    "system": "body",
+    "bold": "headline",
+    "small": "footnote"
+  },
+  "glyphs": {
+    "address": "<path fill-rule=\"evenodd\" d=\"M1 4h14v10H1zM2 5v8h12V5z\"/><path d=\"M3 2h4v2H3zM3 7h4v1H3zM3 9h9v1H3zM3 11h7v1H3z\"/><path d=\"M10 6h3v2h-3z\"/>",
+    "calc": "<path fill-rule=\"evenodd\" d=\"M3 1h10v14H3zM4 2v12h8V2z\"/><path d=\"M5 3h6v3H5zM5 7h2v2H5zM9 7h2v2H9zM5 10h2v2H5zM9 10h2v2H9z\"/>",
+    "datebook": "<path fill-rule=\"evenodd\" d=\"M1 3h14v12H1zM2 7v7h12V7z\"/><path d=\"M4 1h1v2H4zM11 1h1v2h-1z\"/><path d=\"M4 9h2v1H4zM7 9h2v1H7zM10 9h2v1h-2zM4 11h2v1H4zM7 11h2v1H7zM10 11h2v1h-2z\"/>",
+    "expense": "<path d=\"M3 1h10v14l-2-1-2 1-2-1-2 1-2-1z\"/><path class=\"pm-p\" d=\"M5 4h6v1H5zM5 6h6v1H5zM5 8h4v1H5zM8 11h3v1H8z\"/>",
+    "hotsync": "<path d=\"M8 2a6 6 0 0 1 5.2 3H15l-3 4-3-4h2.2A4 4 0 0 0 4 8H2a6 6 0 0 1 6-6z\"/><path d=\"M8 14a6 6 0 0 1-5.2-3H1l3-4 3 4H4.8A4 4 0 0 0 12 8h2a6 6 0 0 1-6 6z\"/>",
+    "mail": "<path fill-rule=\"evenodd\" d=\"M1 3h14v10H1zM2 4v8h12V4z\"/><path d=\"M2 4l6 5 6-5v1.3l-6 5-6-5z\"/>",
+    "memo": "<path fill-rule=\"evenodd\" d=\"M2 2h12v13H2zM3 4v10h10V4z\"/><path d=\"M4 6h8v1H4zM4 8h8v1H4zM4 10h8v1H4zM4 12h5v1H4z\"/><path class=\"pm-p\" d=\"M4 2h1v1H4zM7 2h1v1H7zM10 2h1v1h-1z\"/>",
+    "prefs": "<path d=\"M2 4h12v1H2zM2 11h12v1H2z\"/><path d=\"M4 2h3v5H4zM9 9h3v5H9z\"/>",
+    "security": "<path d=\"M5 7V5a3 3 0 0 1 6 0v2h-1.5V5a1.5 1.5 0 0 0-3 0v2z\"/><path d=\"M3 7h10v8H3z\"/><path class=\"pm-p\" d=\"M7 10h2v3H7z\"/>",
+    "todo": "<path fill-rule=\"evenodd\" d=\"M1 2h5v5H1zM2 3v3h3V3z\"/><path d=\"M2.5 4l1 1 2.5-3 .8.6-3.3 3.8-1.7-1.7z\"/><path d=\"M8 4h7v1H8zM8 11h7v1H8z\"/><path fill-rule=\"evenodd\" d=\"M1 9h5v5H1zM2 10v3h3v-3z\"/>",
+    "welcome": "<path d=\"M12 1l3 3-8 8-4 1 1-4z\"/><path class=\"pm-p\" d=\"M11.5 3.1l1.4 1.4-6.3 6.3-1.4-1.4z\"/><path d=\"M1 14h14v1H1z\"/>",
+    "apps": "<path d=\"M8 1l7 6h-2v8H3V7H1z\"/><path class=\"pm-p\" d=\"M7 10h2v5H7z\"/>",
+    "menu": "<path d=\"M1 2h14v3H1z\"/><path fill-rule=\"evenodd\" d=\"M4 5h9v10H4zM5 6v8h7V6z\"/><path d=\"M6 8h5v1H6zM6 10h5v1H6zM6 12h5v1H6z\"/>",
+    "find": "<path d=\"M6.5 1a5.5 5.5 0 1 0 0 11A5.5 5.5 0 0 0 6.5 1zm0 1.8a3.7 3.7 0 1 1 0 7.4 3.7 3.7 0 0 1 0-7.4z\"/><path d=\"M10 11.3l1.3-1.3 4.2 4.2-1.3 1.3z\"/>",
+    "alert-info": "<circle cx=\"8\" cy=\"8\" r=\"7.5\"/><path class=\"pm-p\" d=\"M7 3h2v2H7zM6 6h3v6h1v1H6v-1h1V7H6z\"/>",
+    "alert-confirm": "<circle cx=\"8\" cy=\"8\" r=\"7.5\"/><path class=\"pm-p\" d=\"M5 5a3 3 0 0 1 6 0c0 1.6-2 2-2 3.5V9H7v-.6C7 6.8 9 6.4 9 5a1 1 0 0 0-2 0zM7 11h2v2H7z\"/>",
+    "alert-warning": "<path d=\"M8 .5l7.5 14H.5z\"/><path class=\"pm-p\" d=\"M7 5h2v5H7zM7 11h2v2H7z\"/>",
+    "alert-error": "<path d=\"M5 .5h6L15.5 5v6L11 15.5H5L.5 11V5z\"/><path class=\"pm-p\" d=\"M3 7h10v2H3z\"/>",
+    "check": "<path d=\"M2 8.2l1.3-1.3 2.9 2.9 6.5-6.5L14 4.6l-7.8 7.8z\"/>",
+    "arrow-up": "<path d=\"M8 3l6 8H2z\"/>",
+    "arrow-down": "<path d=\"M2 5h12l-6 8z\"/>",
+    "arrow-left": "<path d=\"M11 2v12L3 8z\"/>",
+    "arrow-right": "<path d=\"M5 2v12l8-6z\"/>",
+    "day": "<path fill-rule=\"evenodd\" d=\"M3 1h10v14H3zM4 3v11h8V3z\"/><path d=\"M5 5h6v1H5zM5 8h6v1H5zM5 11h6v1H5z\"/>",
+    "week": "<path fill-rule=\"evenodd\" d=\"M1 3h14v10H1zM2 4v8h12V4z\"/><path d=\"M4 4h1v8H4zM7 4h1v8H7zM10 4h1v8h-1z\"/>",
+    "month": "<path fill-rule=\"evenodd\" d=\"M1 2h14v12H1zM2 3v10h12V3z\"/><path d=\"M2 6h12v1H2zM2 9h12v1H2zM5 3h1v10H5zM9 3h1v10H9z\"/>",
+    "agenda": "<path d=\"M2 3h2v2H2zM6 3h8v2H6zM2 7h2v2H2zM6 7h8v2H6zM2 11h2v2H2zM6 11h8v2H6z\"/>",
+    "palm-logo": "<path fill-rule=\"evenodd\" d=\"M0 5h3v4H1v3H0zM1 6v2h1V6z\"/><path fill-rule=\"evenodd\" d=\"M4 5h3v5H4V7h2V6H4zM5 8v1h1V8z\"/><path d=\"M8 3h1v7H8z\"/><path d=\"M10 5h5v5h-1V6h-1v4h-1V6h-1v4h-1z\"/>"
+  },
+  "period": {
+    "palette": [
+      "#101010",
+      "#484c43",
+      "#808875",
+      "#b8c4a8",
+      "#a4a6a4"
+    ],
+    "icons": {
+      "doc": "memo",
+      "doc.text": "memo",
+      "doc.richtext": "memo",
+      "note.text": "memo",
+      "note": "memo",
+      "square.and.pencil": "memo",
+      "pencil": "welcome",
+      "person": "address",
+      "person.2": "address",
+      "person.crop.circle": "address",
+      "person.circle": "address",
+      "book": "address",
+      "calendar": "datebook",
+      "clock": "datebook",
+      "checklist": "todo",
+      "list.bullet": "agenda",
+      "checkmark.square": "todo",
+      "envelope": "mail",
+      "tray": "mail",
+      "paperplane": "mail",
+      "gear": "prefs",
+      "gearshape": "prefs",
+      "slider.horizontal.3": "prefs",
+      "lock": "security",
+      "key": "security",
+      "number": "calc",
+      "plus.forwardslash.minus": "calc",
+      "dollarsign": "expense",
+      "creditcard": "expense",
+      "arrow.triangle.2.circlepath": "hotsync",
+      "arrow.clockwise": "hotsync",
+      "arrow.2.circlepath": "hotsync",
+      "house": "apps",
+      "square.grid.2x2": "apps",
+      "app": "apps",
+      "line.3.horizontal": "menu",
+      "ellipsis": "menu",
+      "info.circle": "alert-info",
+      "info": "alert-info",
+      "questionmark.circle": "alert-confirm",
+      "exclamationmark.triangle": "alert-warning",
+      "xmark.octagon": "alert-error",
+      "checkmark": "check",
+      "chevron.up": "arrow-up",
+      "chevron.down": "arrow-down",
+      "chevron.left": "arrow-left",
+      "chevron.right": "arrow-right",
+      "arrow.up": "arrow-up",
+      "arrow.down": "arrow-down",
+      "arrow.left": "arrow-left",
+      "arrow.right": "arrow-right",
+      "triangle.fill": "arrow-up",
+      "star": "welcome"
+    },
+    "iconFallback": "text",
+    "imagery": "dither-1bit"
+  },
+  "modifiers": {
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    }
+  },
+  "elements": {
+    "PalmScreen": {
+      "role": "canvas",
+      "doc": "The Palm V's face: the 160 x 160 screen (320 x 320 points) showing the open Form or the Launcher, above the SilkscreenArea; an unpositioned MenuBar drops over the title at the top left, an Alert sits at the bottom of the screen, and the Keyboard floats over it with .position(x:y:)",
+      "sample": "PalmScreen() {\n  Launcher {\n    FormTitle(\"10:42 am\") { BatteryGauge(value: 0.8); Spacer(); CategoryTrigger(\"All\") }\n    AppIcon(\"Address\", icon: \"address\")\n    AppIcon(\"Date Book\", icon: \"datebook\")\n    AppIcon(\"Memo Pad\", icon: \"memo\")\n    AppIcon(\"To Do List\", icon: \"todo\")\n  }\n  SilkscreenArea()\n}\n.frame(width: 320, height: 440)"
+    },
+    "Form": {
+      "role": "vstack",
+      "doc": "A form, the screen of an application: its FormTitle first, then its fields, lists and tables, and its Buttons along the bottom (after a Spacer)",
+      "sample": "Form() {\n  FormTitle(\"Memo Pad\") { Spacer(); CategoryTrigger(\"All\") }\n  List {\n    Text(\"1. Shopping list\")\n    Text(\"2. Call Ana about the cradle\")\n    Text(\"3. Books to read\")\n  }\n  Spacer()\n  HStack { Button(\"New\") }\n}\n.frame(width: 320, height: 200)"
+    },
+    "FormTitle": {
+      "role": "toolbar",
+      "params": [
+        "title"
+      ],
+      "doc": "The form's title: the title in white bold in a black tab at the top left, a black rule continuing across the rest of the top; its children (a CategoryTrigger, the BatteryGauge, PushButtons) sit at the right, above the rule",
+      "sample": "FormTitle(\"Memo Pad\") { Spacer(); CategoryTrigger(\"All\") }\n.frame(width: 320)"
+    },
+    "Launcher": {
+      "role": "vstack",
+      "doc": "The Applications launcher: its FormTitle (the time, the BatteryGauge and the CategoryTrigger at the right), then the AppIcons in rows of four with their names below",
+      "sample": "Launcher() {\n  FormTitle(\"10:42 am\") { BatteryGauge(value: 0.8); Spacer(); CategoryTrigger(\"All\") }\n  AppIcon(\"Address\", icon: \"address\")\n  AppIcon(\"Calc\", icon: \"calc\")\n  AppIcon(\"Date Book\", icon: \"datebook\")\n  AppIcon(\"Expense\", icon: \"expense\")\n  AppIcon(\"HotSync\", icon: \"hotsync\")\n  AppIcon(\"Mail\", icon: \"mail\")\n}\n.frame(width: 320, height: 220)"
+    },
+    "AppIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "memo"
+      },
+      "doc": "An application in the Launcher: its icon above its name (icon: address, calc, datebook, expense, hotsync, mail, memo, prefs, security, todo, welcome); .selected() inverts the name",
+      "sample": "AppIcon(\"Memo Pad\", icon: \"memo\")"
+    },
+    "CategoryTrigger": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "popup",
+        "label": "All"
+      },
+      "doc": "The category pop-up trigger at the right of a form's title: a down triangle before the category's name (All, Business, Personal, Unfiled)",
+      "sample": "CategoryTrigger(\"All\")"
+    },
+    "BatteryGauge": {
+      "role": "progress",
+      "defaults": {
+        "value": 0.8
+      },
+      "doc": "The battery gauge in the Launcher's title: a small battery filled to its charge (value: 0 to 1)",
+      "sample": "BatteryGauge(value: 0.8)"
+    },
+    "Button": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "doc": "A button: its word in a rounded rectangle with a one-pixel frame; .selected() inverts it while it is tapped",
+      "sample": "Button(\"Done\")"
+    },
+    "PushButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "push"
+      },
+      "doc": "A push button: its word or icon in a square box, inverted when selected (.selected()); a PushButtonGroup sets them side by side",
+      "sample": "PushButton(\"Day\").selected()"
+    },
+    "PushButtonGroup": {
+      "role": "hstack",
+      "doc": "Push buttons side by side, their frames touching, only the selected one inverted",
+      "sample": "PushButtonGroup() {\n  PushButton(\"Low\")\n  PushButton(\"Medium\").selected()\n  PushButton(\"High\")\n}"
+    },
+    "CheckBox": {
+      "role": "checkbox",
+      "params": [
+        "label"
+      ],
+      "doc": "A check box: a square frame, a check mark in it when on (isOn: true), its label at the right",
+      "sample": "CheckBox(\"Private\", isOn: true)"
+    },
+    "PopupTrigger": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "popup"
+      },
+      "doc": "A pop-up trigger: a down triangle before the current choice, which opens a List over the form",
+      "sample": "PopupTrigger(\"Unfiled\")"
+    },
+    "SelectorTrigger": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "selector"
+      },
+      "doc": "A selector trigger: the value (a date, a time) in a dotted grey box; tapping it opens a dialog",
+      "sample": "SelectorTrigger(\"Tue 11/23/99\")"
+    },
+    "Field": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "doc": "A text field: its text on a dotted grey line, a label in bold before it; kind: \"multiline\" lines every row, as Memo Pad's page",
+      "sample": "Field(\"Name:\", text: \"Ana Lima\").frame(width: 260)"
+    },
+    "List": {
+      "role": "list",
+      "doc": "A list: rows of text, the selected one inverted; .variant(\"popup\") frames it as the list a PopupTrigger opens",
+      "sample": "List(selection: \"Personal\") {\n  Text(\"Business\").tag(\"Business\")\n  Text(\"Personal\").tag(\"Personal\")\n  Text(\"Unfiled\").tag(\"Unfiled\")\n}\n.variant(\"popup\")\n.frame(width: 140)"
+    },
+    "Table": {
+      "role": "table",
+      "doc": "A table: rows of cells with no grid, each row's text cells on a dotted grey line, as Date Book's day and To Do's items",
+      "sample": "Table(rows: [[\"8:00\", \"Staff meeting\"], [\"9:00\", \"\"], [\"10:00\", \"Call the bank\"], [\"11:00\", \"\"]]).frame(width: 300)"
+    },
+    "ScrollBar": {
+      "role": "slider",
+      "defaults": {
+        "variant": "scrollbar",
+        "orientation": "vertical"
+      },
+      "doc": "A scroll bar: an upright grey track with the up and down arrows at its ends and a black car showing the position (value: 0 to 1)",
+      "sample": "ScrollBar(value: 0.3).frame(height: 160)"
+    },
+    "Alert": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "alert",
+        "icon": "alert-info"
+      },
+      "doc": "An alert: a modal form at the bottom of the screen, its title across the top in a black bar, the icon at the left (icon: alert-info, alert-confirm, alert-warning, alert-error), the message and its buttons along the bottom; inline: true draws it in place",
+      "sample": "Alert(\"Delete Memo\", message: \"Delete selected memo?\", icon: \"alert-confirm\", buttons: [\"OK\", \"Cancel\"], inline: true)"
+    },
+    "MenuBar": {
+      "role": "toolbar",
+      "doc": "The menu bar, dropped over the form's title by the silkscreen's Menu icon: MenuTitles in a framed bar, one open (open: true) with its MenuItems",
+      "sample": "MenuBar() {\n  MenuTitle(\"Record\", open: true) {\n    MenuItem(\"New Memo\", shortcut: \"N\")\n    MenuItem(\"Delete Memo...\", shortcut: \"D\")\n    MenuItem(\"Beam Memo\", shortcut: \"B\")\n  }\n  MenuTitle(\"Edit\")\n  MenuTitle(\"Options\")\n}\n.frame(width: 300, height: 120)"
+    },
+    "MenuTitle": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false
+      },
+      "doc": "A menu's title in the MenuBar; open: true drops its MenuItems below it, the title inverted",
+      "sample": "MenuTitle(\"Options\", open: true) {\n  MenuItem(\"Font...\", shortcut: \"F\")\n  MenuItem(\"Preferences...\", shortcut: \"R\")\n  MenuItem(\"About Memo Pad\")\n}"
+    },
+    "MenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu item; shortcut: the letter written after the command stroke, drawn at the item's right; .highlighted() inverts it"
+    },
+    "SilkscreenArea": {
+      "role": "hstack",
+      "doc": "The silkscreen below the screen, printed in dark grey: the Applications and Menu icons at the left, the Graffiti writing area with its letter and number halves, the Calc and Find icons at the right",
+      "sample": "SilkscreenArea().frame(width: 320)"
+    },
+    "Keyboard": {
+      "role": "kbd",
+      "params": [
+        "keys"
+      ],
+      "defaults": {
+        "keys": [
+          "q",
+          "w",
+          "e",
+          "r",
+          "t",
+          "y",
+          "u",
+          "i",
+          "o",
+          "p",
+          "←",
+          "tab",
+          "a",
+          "s",
+          "d",
+          "f",
+          "g",
+          "h",
+          "j",
+          "k",
+          "l",
+          "'",
+          "↵",
+          "cap",
+          "z",
+          "x",
+          "c",
+          "v",
+          "b",
+          "n",
+          "m",
+          ",",
+          ".",
+          "-",
+          "shift",
+          "space",
+          "/",
+          "abc",
+          "123",
+          "Int'l"
+        ]
+      },
+      "doc": "The on-screen keyboard: its keys in four rows in a frame, the abc, 123 and Int'l choices at the end",
+      "sample": "Keyboard()"
+    },
+    "PalmInfo": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "about",
+        "inline": true,
+        "title": "Palm OS 3.5",
+        "icon": "palm-logo",
+        "message": "© 1994–2000 Palm, Inc."
+      },
+      "doc": "The Palm OS splash shown at a reset: the Palm logo, the version and the copyright",
+      "sample": "PalmInfo()"
+    }
+  }
+}

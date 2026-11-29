@@ -1,0 +1,36 @@
+// Date Book running on Palm OS 3.5: the day view of Tuesday, November 23, 1999, the date in the title tab
+// and the week's days as push buttons at the right with Tuesday selected, the day's hours from 8:00 with its
+// appointments on dotted lines, and along the bottom the Day, Week, Month and Agenda view buttons (Day
+// selected) beside New, Details... and Go to.
+import PalmOS
+
+PalmScreen {
+  Form {
+    FormTitle("Nov 23, 99") {
+      Spacer()
+      PushButtonGroup {
+        PushButton("S")
+        PushButton("M")
+        PushButton("T").selected()
+        PushButton("W")
+        PushButton("T")
+        PushButton("F")
+        PushButton("S")
+      }
+    }
+    Table(rows: [["8:00", "Staff meeting"], ["9:00", ""], ["10:00", "Call Ana re: the cradle"], ["11:00", ""], ["12:00", "Lunch with the sales team"], ["1:00", ""], ["2:00", ""], ["3:00", "Dentist"], ["4:00", ""], ["5:00", ""], ["6:00", ""]])
+    Spacer()
+    HStack(spacing: 2) {
+      PushButtonGroup {
+        PushButton(icon: "day").selected()
+        PushButton(icon: "week")
+        PushButton(icon: "month")
+        PushButton(icon: "agenda")
+      }
+      Button("New")
+      Button("Details...")
+      Button("Go to")
+    }
+  }
+  SilkscreenArea()
+}
