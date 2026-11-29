@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.17
+spec_version: 0.19.19
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -254,6 +254,17 @@ on the GEOS system file's icon) and joins the packs of C13 with the notice of R-
 **As built (#69).** `riscos` draws the Acorn logo (its glyph `acorn-logo`, the Task Manager's icon at the right
 end of the icon bar) and joins the packs of C13 with the notice of R-PACK-024.C13.
 
+
+**As built (#110).** `xerox-star` has no requirement of its own, so its system examples and period are
+named here (C14, C15). The reference is the 8010's bit-mapped screen dump and the photograph of its
+screen on the Xerox Star pages the GUI timeline links to (SRC-18): application windows tiled so that they
+never overlap and open at the left, clear of the icons on the right; property and option sheets the only
+windows allowed over them; an opened icon left on the desktop as a white ghost; no waste basket, which
+came later; and a window header two lines deep, its name boxed at the centre of a band of black and white
+lines and its commands below. The Star showed no logo on its screen, so the pack has no trademark notice.
+Charts are dithered, as Star printed them in halftones; the pack's own `ChoiceButtons` keep the Star's
+reverse-video choices while a core segmented picker becomes boxes to tick (R-PACK-031.C5).
+
 **R-PACK-008.TC-1 — The shipped packs**
 
 Automated. Steps 1 and 6 were written by the test backfill for the pack area (#59); steps 1 and 6 grow with
@@ -288,9 +299,31 @@ Automated, grown by each pack issue that builds a system's examples:
 2. The pack's example-site page (`python/examples/site/docs/<group>/<pack>.md`) holds a mockup with the
    `-desktop` example's body and one with the `-running` example's body (C10).
 3. The gallery's every-pack test (R-WEB-004.TC-1) renders them for the pack (C10).
+4. `xerox-star` (C14, C15): `python/tests/test_retro_packs.py` (`XeroxStarPackTests`): the pack's own
+   examples are, in index order, `xerox-star-desktop`, `xerox-star-running` and `xerox-star-records`, each
+   with `packs: ["xerox-star"]`, device `desktop`, chrome `none`, a title starting "Xerox Star: " (the
+   mimics naming the document editor and records processing), the parts C14 names, no colour but black
+   and white, no waste basket, rendering light and dark without a diagnostic; the conformance case
+   `xerox-star-screen` renders the desktop; the period of C15, its pictograms drawn by `DesktopIcon`, no
+   token colour but black and white outside the chart series, the charts filtered; no shared pattern
+   omits the pack or gives it a variant; no `trademarks` and no logo glyph; the example-site page holds
+   both desktops' bodies. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: xerox-star …"),
+   light and dark: each example's frame is 1024 × 808 with the message line across its top; the
+   application windows lie inside the screen, below the message line and left of every icon, and never
+   overlap one another; every window and sheet header is a repeating line gradient of black and white,
+   its name in a box of the paper colour outlined in ink centred on the window, its commands below the
+   name and `?` first; every icon is right of the screen's middle and draws a `xerox-star:` glyph,
+   documents, record files and folders hold their names inside; a ghost is paper on paper, a selected
+   icon ink; no text says trash or waste; the desktop has the one window Projects (`?`, Close), the
+   running example Q3 Report above Customers with the Paragraph Properties sheet (`?`, Done, Cancel,
+   Defaults) and a dithered chart, the records example Customers above its record with the Filter
+   Options sheet. `period.spec.mjs` (R-PACK-031.TC-1 steps 2 and 3) checks the palette, icons, pictures
+   and controls of C15 for the pack (C14, C15).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
-requirement's TC-M1 names (C10).
+requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
+the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
+shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15).
 
 **R-PACK-008.TC-3 — Trademark notices**
 
@@ -328,6 +361,8 @@ requirement's TC-M1 names (C10).
 | C11 | A pack that draws a trademarked logo or icon (ADR-16.D1) MUST declare a `trademarks` notice in its `pack.json`, one string naming each mark and its owner (for example "Apple, the Apple logo and Macintosh are trademarks of Apple Inc."), the marks drawn from SVG or CSS in the pack's own files (ADR-16.D4); the gallery shows it in the pack's facts (R-WEB-004.C35) and the example site under a closing "Trademarks" heading, the last section of the pack's Reference page. |
 | C13 | The packs `lisa`, `mac-classic`, `gem`, `geos`, `gsos`, `amiga`, `nextstep`, `riscos`, `win31`, `irix`, `win95`, `beos`, `macos9`, `aqua`, `winxp`, `vista`, `newton`, `palm`, `wince`, `blackberry`, `fluent`, `swiftui`, `android`, `gtk` and `kde-plasma` MUST declare a `trademarks` notice (C11). |
 | C12 | The operating-system packs MUST be every retro pack of C7 and C8 other than the hidden ones, every handheld pack of C8, and `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma`; their examples follow R-PACK-031. |
+| C14 | The `xerox-star` pack, which has no requirement of its own, MUST show three examples of its own, each a pattern of `shared/patterns/` with `"packs": ["xerox-star"]`, device `desktop` (the 8010's 1024 × 808 display) and chrome `none`: `xerox-star-desktop`, the Star desktop (the message line across the top; the out- and in-baskets, a file drawer, a directory, documents, folders, a record file, the calculator and a printer in columns down the right of the stippled desktop, documents, record files and folders named inside their pictograms and the others below theirs, one icon selected; the Projects folder open in a window at the top left, its icon a ghost); `xerox-star-running`, the document editor (a report with a heading, text and a bar chart in a graphics frame) tiled above a record file shown as a table, both icons ghosts, a paragraph's property sheet over them; and `xerox-star-records`, records processing (a record file's table above one record's form, a filter's option sheet over them). Application windows never overlap one another and lie left of the icons; a window's header is a band of black and white lines with the name in a box at its centre and the commands, `?` first, in a row below it; no waste basket and no logo are drawn, since the original Star showed neither; the pack's example-site page shows the first two, and the conformance corpus holds a case `xerox-star-screen` rendering `xerox-star-desktop`. |
+| C15 | The `xerox-star` pack MUST declare its period (R-PACK-031): black and white in both appearances (the dark one inverts the screen); the core icons `doc`, `folder`, `printer`, `tray`, `tray.full`, `archivebox`, `book`, `number`, `square.grid.3x3`, `chart.bar`, `envelope`, `person` and `checkmark` drawn as its own pictograms and other icons as their words; pictures, charts and a reaction's emoji dithered to black and white; and every shared example of `shared/patterns/` shown in the Star's own forms with no variant or omission (R-PACK-031.C6): a segmented picker other than its own `ChoiceButtons` as boxes to tick, a switch as an on/off box, a toast as a boxed message in the middle of the screen, avatars, tags, calendar events and message bubbles as framed black and white boxes. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -825,6 +860,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.19 | 2026-11-29 | as built (#110): C14 (new) the xerox-star examples xerox-star-desktop, xerox-star-running (the document editor) and xerox-star-records (records processing), tiled windows left of the icons, the two-line striped header, ghosts, no waste basket and no logo, the conformance case xerox-star-screen; C15 (new) its period, black and white, its own pictograms, dithered pictures and charts, every shared example in its own forms; TC-2 step 4 and the manual reference |
 | 0.19.17 | 2026-11-29 | as built (#79): C5 names the example site's first menu User guide (formerly Demo); as built (#79): TC-1 with the hand-written option and attribute lists, the four import map blocks sharing vendor/acme/ and the first-site configuration as a subset of the site's; TC-2 with the blocks it extracts and the routed reader folder |
 | 0.19.11 | 2026-11-29 | as built (#74): blackberry draws the BlackBerry logo and joins the packs of C13; TC-3 |
 | 0.19.10 | 2026-11-29 | as built (#73): wince draws the Windows logo and joins the packs of C13; TC-3 |
@@ -865,6 +901,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.17 | 2026-11-29 | as built (#79): C5 names the example site's first menu User guide (formerly Demo); as built (#79): TC-1 with the hand-written option and attribute lists, the four import map blocks sharing vendor/acme/ and the first-site configuration as a subset of the site's; TC-2 with the blocks it extracts and the routed reader folder |
 | 0.19.11 | 2026-11-29 | as built (#74): blackberry draws the BlackBerry logo and joins the packs of C13; TC-3 |
 | 0.19.10 | 2026-11-29 | as built (#73): wince draws the Windows logo and joins the packs of C13; TC-3 |
 | 0.19.9 | 2026-11-29 | as built (#72): palm draws the Palm logo and joins the packs of C13; TC-3 |

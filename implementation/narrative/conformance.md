@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.107
+impl_version: 0.3.108
 status: draft
 updated: 2026-11-29
 page_id: IMPL.CONF
@@ -49,7 +49,7 @@ repository path.
 | `role-<role>-<element>` | 134 | every base element (all 89 roles), its Reference sample, device `fit` |
 | `pack-<id>` | 47 | a small settings screen in every shipped pack, hidden ones included |
 | `pack-<id>-own-<n>` | 288 | each listed pack's own elements, twelve per case, device `fit` |
-| `<pack>-screen` | 12 | a pack's complete example of its system, from the gallery pattern `SCREEN_PATTERNS` names, with its index entry's device and chrome (`screen_cases()`); `amiga-screen` is `amiga-desktop` (R-PACK-019.C10), `win1-screen` is `win1-calendar-cardfile` (R-PACK-020.C10), `gsos-screen` is `gsos-finder-desktop` (R-PACK-021.C11), `nls-screen` is `nls-desktop` (R-PACK-032.C5), `gem-screen` is `gem-desktop` (R-PACK-022.C10), `geos-screen` is `geos-desktop` (R-PACK-023.C10), `riscos-screen` is `riscos-desktop` (R-PACK-024.C10), `beos-screen` is `beos-desktop` (R-PACK-025.C10), `newton-screen` is `newton-desktop` (R-PACK-026.C10, device `phone`), `palm-screen` is `palm-desktop` (R-PACK-027.C10, device `phone`), `wince-screen` is `wince-desktop` (R-PACK-028.C10, device `phone`), `blackberry-screen` is `blackberry-desktop` (R-PACK-029.C10, device `phone`) |
+| `<pack>-screen` | 13 | a pack's complete example of its system, from the gallery pattern `SCREEN_PATTERNS` names, with its index entry's device and chrome (`screen_cases()`); `amiga-screen` is `amiga-desktop` (R-PACK-019.C10), `win1-screen` is `win1-calendar-cardfile` (R-PACK-020.C10), `gsos-screen` is `gsos-finder-desktop` (R-PACK-021.C11), `nls-screen` is `nls-desktop` (R-PACK-032.C5), `gem-screen` is `gem-desktop` (R-PACK-022.C10), `geos-screen` is `geos-desktop` (R-PACK-023.C10), `riscos-screen` is `riscos-desktop` (R-PACK-024.C10), `beos-screen` is `beos-desktop` (R-PACK-025.C10), `newton-screen` is `newton-desktop` (R-PACK-026.C10, device `phone`), `palm-screen` is `palm-desktop` (R-PACK-027.C10, device `phone`), `wince-screen` is `wince-desktop` (R-PACK-028.C10, device `phone`), `blackberry-screen` is `blackberry-desktop` (R-PACK-029.C10, device `phone`), `xerox-star-screen` is `xerox-star-desktop` (R-PACK-008.C14) |
 | `appearance-` | 8 | light, dark, auto, both; from `@Screen`; option over `@Screen`; default |
 | `device-` | 12 | the six sizes, `fit`, from `@Screen`, default, pack default, width/height |
 | `chrome-` | 35 | every chrome kind, auto per pack, browser url, `@Screen`, window; SwiftUI split view at phone, tablet and desktop, `windowed` (option, `@Screen`, ignored on a Mac with its warning), the macOS title bar modes (stack, plain root with toolbar, sidebar-adaptable tabs, plain, base pack), a split column toolbar, Form automatic on a Mac; the menu bar (`chrome-menubar-*`: R-DEV-009 V1, `true` with the title as app name, `@Screen(app:, menubar:)`, `.commands` with every row kind in dark, the base pack's Edit menu, ignored on a phone, an unknown title and placement) |
@@ -130,3 +130,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.102 | 2026-11-29 | `template-` area: `template-slots`; `diag-template-slots` (749 cases) (#76) |
 | 0.3.103 | 2026-11-29 | Libraries: `import-libraries`, `import-library-alias`, `diag-import-libraries`, the `acme/`, `contoso/` and `my-lib/` component folders (752 cases) (#77) |
 | 0.3.107 | 2026-11-29 | `amiga-screen` follows the renamed pattern `amiga-desktop` (754 cases) (#104) |
+| 0.3.108 | 2026-11-29 | `xerox-star-screen` from `xerox-star-desktop`; the xerox-star cases regenerated (755 cases) (#110) |

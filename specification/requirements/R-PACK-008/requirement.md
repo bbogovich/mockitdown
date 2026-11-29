@@ -2,8 +2,8 @@
 id: R-PACK-008
 title: Shipped packs
 status: active
-version: 0.19.11
-rev: 18
+version: 0.19.19
+rev: 19
 page: PACK.1
 slot: reqs
 order: 8
@@ -11,7 +11,7 @@ source: [SRC-2, SRC-4, SRC-5, SRC-6, SRC-7, SRC-18, SRC-22, SRC-23, SRC-26]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-13, ADR-16, ADR-25]
-hash: 28613836ec7a
+hash: a8bb05ac5fa1
 refs: [ADR-16, F-14, R-PACK-010, R-PACK-019, R-PACK-022, R-PACK-023, R-PACK-024, R-PACK-025, R-PACK-026, R-PACK-027, R-PACK-028, R-PACK-029, R-PACK-031, R-PACK-032, R-PACK-033, R-WEB-004]
 ---
 
@@ -28,4 +28,6 @@ C10: The gallery MUST show, for every operating-system pack of C12, at least two
 C11: A pack that draws a trademarked logo or icon (ADR-16.D1) MUST declare a `trademarks` notice in its `pack.json`, one string naming each mark and its owner (for example "Apple, the Apple logo and Macintosh are trademarks of Apple Inc."), the marks drawn from SVG or CSS in the pack's own files (ADR-16.D4); the gallery shows it in the pack's facts (R-WEB-004.C35) and the example site under a closing "Trademarks" heading, the last section of the pack's Reference page.
 C13: The packs `lisa`, `mac-classic`, `gem`, `geos`, `gsos`, `amiga`, `nextstep`, `riscos`, `win31`, `irix`, `win95`, `beos`, `macos9`, `aqua`, `winxp`, `vista`, `newton`, `palm`, `wince`, `blackberry`, `fluent`, `swiftui`, `android`, `gtk` and `kde-plasma` MUST declare a `trademarks` notice (C11).
 C12: The operating-system packs MUST be every retro pack of C7 and C8 other than the hidden ones, every handheld pack of C8, and `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma`; their examples follow R-PACK-031.
+C14: The `xerox-star` pack, which has no requirement of its own, MUST show three examples of its own, each a pattern of `shared/patterns/` with `"packs": ["xerox-star"]`, device `desktop` (the 8010's 1024 × 808 display) and chrome `none`: `xerox-star-desktop`, the Star desktop (the message line across the top; the out- and in-baskets, a file drawer, a directory, documents, folders, a record file, the calculator and a printer in columns down the right of the stippled desktop, documents, record files and folders named inside their pictograms and the others below theirs, one icon selected; the Projects folder open in a window at the top left, its icon a ghost); `xerox-star-running`, the document editor (a report with a heading, text and a bar chart in a graphics frame) tiled above a record file shown as a table, both icons ghosts, a paragraph's property sheet over them; and `xerox-star-records`, records processing (a record file's table above one record's form, a filter's option sheet over them). Application windows never overlap one another and lie left of the icons; a window's header is a band of black and white lines with the name in a box at its centre and the commands, `?` first, in a row below it; no waste basket and no logo are drawn, since the original Star showed neither; the pack's example-site page shows the first two, and the conformance corpus holds a case `xerox-star-screen` rendering `xerox-star-desktop`.
+C15: The `xerox-star` pack MUST declare its period (R-PACK-031): black and white in both appearances (the dark one inverts the screen); the core icons `doc`, `folder`, `printer`, `tray`, `tray.full`, `archivebox`, `book`, `number`, `square.grid.3x3`, `chart.bar`, `envelope`, `person` and `checkmark` drawn as its own pictograms and other icons as their words; pictures, charts and a reaction's emoji dithered to black and white; and every shared example of `shared/patterns/` shown in the Star's own forms with no variant or omission (R-PACK-031.C6): a segmented picker other than its own `ChoiceButtons` as boxes to tick, a switch as an on/off box, a toast as a boxed message in the middle of the screen, avatars, tags, calendar events and message bubbles as framed black and white boxes.
 V1: `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14).

@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12]
+verifies: [C10, C12, C14, C15]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -15,6 +15,28 @@ Automated, grown by each pack issue that builds a system's examples:
 2. The pack's example-site page (`python/examples/site/docs/<group>/<pack>.md`) holds a mockup with the
    `-desktop` example's body and one with the `-running` example's body (C10).
 3. The gallery's every-pack test (R-WEB-004.TC-1) renders them for the pack (C10).
+4. `xerox-star` (C14, C15): `python/tests/test_retro_packs.py` (`XeroxStarPackTests`): the pack's own
+   examples are, in index order, `xerox-star-desktop`, `xerox-star-running` and `xerox-star-records`, each
+   with `packs: ["xerox-star"]`, device `desktop`, chrome `none`, a title starting "Xerox Star: " (the
+   mimics naming the document editor and records processing), the parts C14 names, no colour but black
+   and white, no waste basket, rendering light and dark without a diagnostic; the conformance case
+   `xerox-star-screen` renders the desktop; the period of C15, its pictograms drawn by `DesktopIcon`, no
+   token colour but black and white outside the chart series, the charts filtered; no shared pattern
+   omits the pack or gives it a variant; no `trademarks` and no logo glyph; the example-site page holds
+   both desktops' bodies. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: xerox-star …"),
+   light and dark: each example's frame is 1024 × 808 with the message line across its top; the
+   application windows lie inside the screen, below the message line and left of every icon, and never
+   overlap one another; every window and sheet header is a repeating line gradient of black and white,
+   its name in a box of the paper colour outlined in ink centred on the window, its commands below the
+   name and `?` first; every icon is right of the screen's middle and draws a `xerox-star:` glyph,
+   documents, record files and folders hold their names inside; a ghost is paper on paper, a selected
+   icon ink; no text says trash or waste; the desktop has the one window Projects (`?`, Close), the
+   running example Q3 Report above Customers with the Paragraph Properties sheet (`?`, Done, Cancel,
+   Defaults) and a dithered chart, the records example Customers above its record with the Filter
+   Options sheet. `period.spec.mjs` (R-PACK-031.TC-1 steps 2 and 3) checks the palette, icons, pictures
+   and controls of C15 for the pack (C14, C15).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
-requirement's TC-M1 names (C10).
+requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
+the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
+shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15).

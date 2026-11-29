@@ -31,3 +31,14 @@ on the GEOS system file's icon) and joins the packs of C13 with the notice of R-
 
 **As built (#69).** `riscos` draws the Acorn logo (its glyph `acorn-logo`, the Task Manager's icon at the right
 end of the icon bar) and joins the packs of C13 with the notice of R-PACK-024.C13.
+
+
+**As built (#110).** `xerox-star` has no requirement of its own, so its system examples and period are
+named here (C14, C15). The reference is the 8010's bit-mapped screen dump and the photograph of its
+screen on the Xerox Star pages the GUI timeline links to (SRC-18): application windows tiled so that they
+never overlap and open at the left, clear of the icons on the right; property and option sheets the only
+windows allowed over them; an opened icon left on the desktop as a white ghost; no waste basket, which
+came later; and a window header two lines deep, its name boxed at the centre of a band of black and white
+lines and its commands below. The Star showed no logo on its screen, so the pack has no trademark notice.
+Charts are dithered, as Star printed them in halftones; the pack's own `ChoiceButtons` keep the Star's
+reverse-video choices while a core segmented picker becomes boxes to tick (R-PACK-031.C5).

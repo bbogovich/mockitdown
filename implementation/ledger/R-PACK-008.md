@@ -4,7 +4,7 @@ title: Shipped packs
 status: implemented
 version: 0.19.11
 date: 2026-11-29
-issue: 104
+issue: 110
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 104
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.11 | 2026-11-29 | implemented | #110 | xerox-star (#110): xerox-star-desktop, xerox-star-running (the document editor) and xerox-star-records (records processing) as its examples, both desktops on the example-site page, the conformance case xerox-star-screen (C10, C14); its period, black and white, thirteen own pictograms, dithered pictures and charts, every shared example in its own forms (C15); SystemExamplesTests and XeroxStarPackTests cover it | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.19.11 | 2026-11-29 | implemented | #104 | C10 for amiga (#104): a desktop, a desktop with running applications and two application mimics in shared/patterns; SystemExamplesTests (TC-2) for amiga | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.10 | 2026-11-29 | implemented | #74 | C8, C9, C10, C13 for blackberry (#74): the handheld pack shipped last in the Mobile group, a desktop and three application mimics, the BlackBerry logo with its notice; SystemExamplesTests and TrademarkTests | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.9 | 2026-11-29 | implemented | #73 | wince shipped (C8), placed after palm in the Mobile group (C9), its desktop, running and Calendar examples (C10), the Windows logo and its notice (C11, C13) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

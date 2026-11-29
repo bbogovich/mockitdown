@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.107
+impl_version: 0.3.108
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -232,6 +232,29 @@ drawing of `nls-mid-command` uses `Rectangle().class("nls-key")` inside `.class(
 so the page's former custom components (`mockups/nls/console.mockitdown`) are gone. Every shared pattern
 omits `nls` (C3), and `python/examples/site/docs/retro/nls.md` holds each pattern file's text unchanged
 (C6). Tests: IT-75, IT-77.
+
+## Xerox Star 8010 — `shared/packs/xerox-star/` (R-PACK-008.C14, C15)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. It draws the 8010's
+1-bit 1024 × 808 screen in `ink` and `paper` (black and white, swapped in dark) over the stippled
+`desktop` token.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Windows and sheets | `StarWindow`/`Window`, `PropertySheet`, `OptionSheet` (card), `WindowCommand` (button, `variant: command`) | the header wraps onto two lines: a `repeating-linear-gradient` of one-point black and white lines, the title centred in a paper box outlined in ink, the commands (`?` first in the examples) in the row below at the left; the chrome `window` bar draws the same band and hides an empty title box |
+| Icons | `DesktopIcon` (label) | the period glyphs (`document`, `folder`, `printer`, `inbasket`, `outbasket`, `filedrawer`, `directory`, `calculator`, `recordfile`, `graphics`, `mail`, `user`, `check`: 16 × 16 pixel art, one path of one-point rects each); a label whose glyph is a document, record file, graphics or folder (`:has(svg[data-icon$=…])`) becomes the pictogram itself, a 56 × 68 paper box with its name written inside: the document's folded corner a `clip-path` and a diagonal gradient, the record file's grid a band of gradients, the folder's tab a `::before`; the others keep the picture above a name box. `.selected()` inverts; `.disabled()` is the ghost of an opened icon, paper without an outline |
+| Period rules | — | charts, their swatches, heat-map cells and a message's reactions through `filter: var(--mkd-imagery)` (the 1-bit dither: the chart series keep their grey tokens, drawn as halftones); framed avatars, tags, events, Gantt bars and bubbles; a core segmented picker (not `ChoiceButtons`, which keeps the Star's reverse-video choices) as boxes to tick, a toggle as an on/off box, a centred toast without a shadow; map, note and callout tokens black and white; the terminal bar hidden |
+
+The period: `palette` `["#000000", "#ffffff"]` for both appearances, the core icons `doc`, `doc.text`,
+`folder`, `printer`, `tray`, `tray.full`, `archivebox`, `book`, `number`, `square.grid.3x3`, `chart.bar`,
+`envelope`, `person` and `checkmark` mapped to the glyphs, `text` for the rest and `dither-1bit` pictures. No
+shared example needed a variant or an omission. The gallery examples, all with `packs: ["xerox-star"]`, device
+`desktop` and chrome `none`, are `shared/patterns/xerox-star-desktop.mockitdown` (also the conformance case
+`xerox-star-screen`), `xerox-star-running.mockitdown` (the document editor above a record file, a property sheet
+over them) and `xerox-star-records.mockitdown` (records processing); each lays out an `HStack` of the tiled
+windows (fixed width 636, as the 8010 opened them left of the icons) and the `IconColumn`s inside the `Desktop`,
+and places a sheet over it with padding. `python/examples/site/docs/retro/xerox-star.md` opens with the first two.
+No logo, so no trademark notice. Tests: IT-75, IT-77.
 
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
@@ -654,3 +677,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.98 | 2026-11-29 | Palm OS section: the face and case, tokens with the silkscreen kept in dark, form title tabs, the Launcher, buttons and triggers, fields, tables, the upright scroll bar and its frame unit, menus, alerts and keyboard, period with nine omitted shared examples, examples and the Palm and HotSync logos; twenty-two packs with a notice (#72) |
 | 0.3.100 | 2026-11-29 | BlackBerry section: the screen and case, the Precision theme repeated in dark, the banner and indicators, the Home screen with the grid and the dock, the title bar, lists, the BlackBerry menu, dialogs, controls, period with nine omitted shared examples, examples and the BlackBerry logo; twenty-four packs with a notice (#74) |
 | 0.3.107 | 2026-11-29 | Amiga section: the system examples amiga-desktop (also amiga-screen), amiga-running, amiga-paint and amiga-basic in the four pens (#104) |
+| 0.3.108 | 2026-11-29 | Xerox Star section: the two-line striped window header, the pictograms with their names inside, ghosts, the period in black and white with dithered charts, the system examples xerox-star-desktop (also xerox-star-screen), xerox-star-running and xerox-star-records (#110) |
