@@ -1,106 +1,36 @@
 /**
  * Evaluator: syntax tree → resolved {@link Screen} (port of `mockitdown.evaluate`).
  *
- * It selects the pack, loads imported component files into their libraries (`libraries.ts`), instantiates
- * user `struct` views, expands
+ * It selects the pack, loads imported component files into their libraries (`component-loader.ts`,
+ * `libraries.ts`), instantiates user `struct` views (self-embedding: `struct-cycles.ts`), expands
  * `ForEach`/`if`/`let`, interpolates strings and maps call arguments onto element attributes.
  * Problems are reported to a {@link Diagnostics}; evaluation always completes, substituting an
  * `unknown` view for anything it cannot resolve.
  */
 
-import { loadComponent } from "./components.js";
-import { missingMessage as importMissingMessage, nestedDirectory, resolveImport, type ImportMap } from "./imports.js";
-import { Diagnostics, Location, MockitdownError, MockitdownSyntaxError } from "./diagnostics.js";
-import { ambiguousMessage, isIdentifier, Libraries, libraryName, missingMessage, notIdentifierMessage } from "./libraries.js";
+import { ComponentLoader } from "./component-loader.js";
+import { Diagnostics, Location, MockitdownError } from "./diagnostics.js";
+import { Env, formatValue, MAX_DEPTH, MAX_ITERATIONS, ONCE_MODIFIERS, truthy, type ImportContext } from "./env.js";
+import { ambiguousMessage, Libraries, missingMessage } from "./libraries.js";
 import { CallValue, EnumValue, Modifier, Screen, Thunk, View, ViewList, type Value } from "./model.js";
-import type { ImportResolver } from "./options.js";
+import { binaryOp, dottedName, range, subscript, textCall } from "./operators.js";
 import type { ElementDef, Pack, PackRegistry } from "./packs/registry.js";
+import { ACTION_LABELS, labelUnderstood } from "./roles.js";
+import { isViewArgument, trailingSlot } from "./slots.js";
+import { structCycle, structKey, type StructKey } from "./struct-cycles.js";
 import type * as A from "./syntax/ast.js";
 import { isViewProperty } from "./syntax/ast.js";
-import { isViewArgument, trailingSlot } from "./slots.js";
 import { structViewNodes, viewNodeOrdinals } from "./syntax/tree.js";
 import {
-  codePoints, isDigits, isFloat, isIntLike, isList, isNumberLike, isSeq, isTuple, num, parseDigits, pyAdd,
-  pyBool, pyCompare, PyDict, pyDiv, pyEq, PyError, PyFloat, pyLen, pyMul, pyNeg, pyStr, pySub, pyTypeName,
-  strLen, strRepr, strTitle, toFloat, tuple, floatRepr, formatG, intStr,
+  floatRepr, formatG, isDigits, isFloat, isIntLike, isNumberLike, isSeq, isTuple, num, parseDigits, PyDict, PyError,
+  pyEq, pyLen, pyNeg, pyStr, pyTypeName, strLen, strRepr, strTitle, toFloat, tuple,
 } from "./values.js";
-import { ACTION_LABELS, labelUnderstood } from "./roles.js";
 import { IGNORED, NEUTRAL_MODULES, RENDERED } from "./vocabulary.js";
 
-export const MAX_DEPTH = 48;
-export const MAX_ITERATIONS = 500;
+// The scope, limits and value formatting live in env.ts; re-exported so the module's API is unchanged.
+export { Env, formatValue, MAX_DEPTH, MAX_ITERATIONS, truthy, type ImportContext };
 
 const MISSING = Symbol("missing");
-/** Closure-valued labelled arguments discarded without evaluation (R-EVAL-004.C5). */
-const ONCE_MODIFIERS = new Set(["callout", "annotation", "pointer", "cursor", "marquee", "dragSelect", "highlight", "tap"]);
-
-export class Env {
-  readonly vars: Map<string, Value>;
-  readonly parent: Env | null;
-  /** In edit mode, the ordinal of the innermost ForEach, if or struct call evaluating here (R-EDIT-004.C5). */
-  derived: string;
-  /** The library of the struct whose body is evaluated here, null for the block (R-IMP-007.C5). */
-  library: string | null;
-
-  constructor(parent: Env | null = null, values?: Map<string, Value>) {
-    this.vars = new Map(values ?? []);
-    this.parent = parent;
-    this.derived = parent !== null ? parent.derived : "";
-    this.library = parent !== null ? parent.library : null;
-  }
-
-  lookup(name: string): [boolean, Value] {
-    for (let e: Env | null = this; e !== null; e = e.parent) {
-      if (e.vars.has(name)) return [true, e.vars.get(name)];
-    }
-    return [false, null];
-  }
-
-  child(values?: Map<string, Value>): Env {
-    return new Env(this, values);
-  }
-
-  /** A child environment whose views are derived from `ordinal` (this one when it is ""). */
-  deriving(ordinal: string): Env {
-    if (!ordinal) return this;
-    const env = new Env(this);
-    env.derived = ordinal;
-    return env;
-  }
-}
-
-/** A struct as a node of the self-embedding search: its library (null for the block's own) and name. */
-type StructKey = string;
-const structKey = (library: string | null, name: string): StructKey => JSON.stringify([library, name]);
-const keyParts = (key: StructKey): [string | null, string] => JSON.parse(key) as [string | null, string];
-
-/** Where `import "path"` statements are resolved (R-IMP-002, `imports.ts`). */
-export interface ImportContext {
-  /** The import map. */
-  imports: ImportMap;
-  /** Directory of the file holding the block (for relative imports), if known. */
-  base_dir: string | null;
-  /** Supplies a candidate's text when no registered component holds it. */
-  resolver: ImportResolver | null;
-  /** The page's library blocks, name → source, for `import "#name"` (R-IMP-008.C3, C9). */
-  libraries?: Readonly<Record<string, string>>;
-}
-
-/** How a value is written into text: `nil`, `true`, `3`, `0.5`, `[a, b]`. */
-export function formatValue(v: Value): string {
-  if (v === null || v === undefined) return "nil";
-  if (typeof v === "boolean") return v ? "true" : "false";
-  if (v instanceof PyFloat) {
-    return Number.isInteger(v.value) ? intStr(v.value) : formatG(v.value);
-  }
-  if (v instanceof EnumValue) return v.name;
-  if (isList(v)) return "[" + v.map(formatValue).join(", ") + "]";
-  if (v instanceof ViewList) return "";
-  return pyStr(v);
-}
-
-/** Python truthiness: empty strings and collections are false. */
-export const truthy = pyBool;
 
 export class Evaluator {
   readonly registry: PackRegistry;
@@ -110,9 +40,8 @@ export class Evaluator {
   readonly imports: ImportContext;
   /** The block's structs and those of each loaded library (R-IMP-007). */
   readonly libraries = new Libraries();
-  /** Component files loaded in this mockup, by resolved location, and the libraries each joined. */
-  private readonly loaded = new Map<string, A.Module>();
-  private readonly joined = new Set<string>();
+  /** Loads the imported component files into the libraries. */
+  private readonly loader: ComponentLoader;
   pack: Pack | null = null;
   depth = 0;
   /** Per struct: the cycle it reaches itself through (by struct name), or null (R-EVAL-005.C10). */
@@ -138,6 +67,7 @@ export class Evaluator {
     this.default_pack = opts.default_pack ?? "base";
     this.pack_override = opts.pack_override ?? null;
     this.imports = opts.imports ?? { imports: {}, base_dir: null, resolver: null };
+    this.loader = new ComponentLoader(this.libraries, diagnostics, this.imports);
   }
 
   private get p(): Pack {
@@ -153,7 +83,7 @@ export class Evaluator {
   evaluate(module: A.Module): Screen {
     const meta = this.directives(module);
     this.pack = this.selectPack(module, meta);
-    this.loadImports(module.imports, this.imports.base_dir, null, module.source);
+    this.loader.load(module.imports, this.imports.base_dir, null, module.source);
     for (const s of module.structs) this.libraries.declare(s);
     if (this.edit) {
       this.ordinals = viewNodeOrdinals(module);
@@ -222,66 +152,9 @@ export class Evaluator {
     return this.libraries.names();
   }
 
-  /**
-   * Load file imports depth first (R-IMP-003), each into its library (R-IMP-007.C1, C3); `importing` is
-   * the importing component file's library, null for the block.
-   */
-  private loadImports(imports: readonly A.Import[], baseDir: string | null, importing: string | null, blockSource = ""): void {
-    for (const imp of imports) {
-      if (imp.path === null) continue;
-      const resolved = resolveImport(imp.path, baseDir, this.imports.imports, this.imports.resolver, this.imports.libraries);
-      if ("tried" in resolved) {
-        this.diags.error(importMissingMessage(imp.path, resolved.tried), imp.loc, "import");
-        continue;
-      }
-      const { location: key, text } = resolved;
-      const library = libraryName(imp.path, imp.alias ?? null, importing, blockSource);
-      // Reachable unqualified only (R-IMP-007.C2).
-      if (!isIdentifier(library)) this.diags.warning(notIdentifierMessage(imp.path), imp.loc, "import");
-      const name = key.slice(key.lastIndexOf("/") + 1);
-      const known = this.loaded.get(key);
-      if (known !== undefined) {
-        // Loaded once (R-IMP-003.C2); imported again under another library name, it joins that one too.
-        this.join(key, known, library, name);
-        continue;
-      }
-      let mod: A.Module;
-      try {
-        mod = loadComponent(key, text);
-      } catch (e) {
-        if (e instanceof MockitdownSyntaxError) {
-          this.diags.extend([e.diagnostic]);
-          continue;
-        }
-        throw e;
-      }
-      this.loaded.set(key, mod);
-      this.libraries.open(library);
-      this.loadImports(mod.imports, nestedDirectory(key, baseDir), library);
-      this.join(key, mod, library, name);
-      if (mod.statements.length) {
-        this.diags.warning(`${name}: top-level views in an imported file are ignored`,
-          mod.statements[0].loc, "import");
-      }
-    }
-  }
-
   /** Load the imports of a library block as importing it would (R-IMP-008.C7), into `library`. */
   loadLibrary(module: A.Module, library: string): void {
-    this.loadImports(module.imports, this.imports.base_dir, library);
-  }
-
-  /** Add a loaded file's structs to `library`, once per library (R-IMP-004.C1, C4). */
-  private join(location: string, mod: A.Module, library: string, name: string): void {
-    const key = `${location}\u0000${library}`;
-    if (this.joined.has(key)) return;
-    this.joined.add(key);
-    this.libraries.open(library);
-    for (const s of mod.structs) {
-      if (this.libraries.put(library, s)) {
-        this.diags.warning(`struct ${s.name} from ${name} replaces an earlier definition`, s.loc, "import");
-      }
-    }
+    this.loader.load(module.imports, this.imports.base_dir, library);
   }
 
   // --- statements → views ----------------------------------------------------------------------
@@ -372,10 +245,6 @@ export class Evaluator {
   }
 
   /**
-   * Resolve a call by R-EVAL-003.C1. `written` is a dotted name as written (C9): `name` is it joined,
-   * and the view keeps the dotted name (C10).
-   */
-  /**
    * R-IMP-007.C4: the library and name of `L.Name` when `L` names a loaded library and is not a variable in
    * scope (a variable shadows a library, as in Swift); else null.
    */
@@ -397,6 +266,10 @@ export class Evaluator {
     return [v];
   }
 
+  /**
+   * Resolve a call by R-EVAL-003.C1. `written` is a dotted name as written (C9): `name` is it joined,
+   * and the view keeps the dotted name (C10).
+   */
   private callView(name: string, call: A.Call, env: Env, written: string | null = null): View[] {
     if (name === "ForEach") return this.forEach(call, env);
     const struct = this.libraries.resolve(name, env.library); // R-IMP-007.C5
@@ -468,93 +341,11 @@ export class Evaluator {
 
   // --- self-embedding (R-EVAL-005.C10) ---------------------------------------------------------
 
-  /**
-   * The structs named in a struct's body, computed properties and property defaults, in source order,
-   * counting branches that may never run; a name resolves as it would inside that struct (R-IMP-007.C4,
-   * C5), so a struct calling another library's struct of its own name is no cycle.
-   */
-  private structUses(key: StructKey): StructKey[] {
-    const [library, structName] = keyParts(key);
-    const decl = this.libraries.lookup(library, structName);
-    const props = new Set(decl.properties.map((p) => p.name));
-    const out: StructKey[] = [];
-    const use = (found: StructKey): void => {
-      if (!out.includes(found)) out.push(found);
-    };
-    const walk = (node: unknown, callee = false): void => {
-      if (node === null || typeof node !== "object") return;
-      if (Array.isArray(node)) {
-        for (const item of node) walk(item);
-        return;
-      }
-      const n = node as { kind?: string; [key: string]: unknown };
-      if (n.kind === "Ident") {
-        const name = (n as unknown as A.Ident).name;
-        // A bare name that is one of the struct's own properties is that property, not the struct.
-        if (callee || !props.has(name)) {
-          const r = this.libraries.resolve(name, library);
-          if (r.decl !== null) use(structKey(r.library, name));
-        }
-        return;
-      }
-      if (n.kind === "Member") {
-        const m = n as unknown as A.Member;
-        if (m.base.kind === "Ident" && !props.has(m.base.name) && this.libraries.isLibrary(m.base.name)) {
-          if (this.libraries.qualified(m.base.name, m.name) !== null) use(structKey(m.base.name, m.name));
-          return;
-        }
-      }
-      if (n.kind === "Call") {
-        const c = n as unknown as A.Call;
-        walk(c.callee, true);
-        walk(c.args);
-        walk(c.trailing);
-        return;
-      }
-      for (const [key, value] of Object.entries(n)) if (key !== "loc" && key !== "start" && key !== "end") walk(value);
-    };
-    for (const p of decl.properties) walk(p.default);
-    walk(decl.body);
-    return out;
-  }
-
   /** The path by which a struct reaches itself (`[S, T, S]`, by struct name), or null; memoized per screen. */
   private cycle(name: StructKey): string[] | null {
     const known = this.cycles.get(name);
     if (known !== undefined) return known;
-    const uses = new Map<StructKey, StructKey[]>();
-    const edges = (n: StructKey): StructKey[] => {
-      let e = uses.get(n);
-      if (e === undefined) {
-        e = this.structUses(n);
-        uses.set(n, e);
-      }
-      return e;
-    };
-    let found: StructKey[] | null = null;
-    const path = [name];
-    const onPath = new Set([name]);
-    const visited = new Set<StructKey>();
-    // Iterative depth-first search, so a long chain of structs cannot exhaust the stack.
-    const stack = [edges(name)[Symbol.iterator]()];
-    while (stack.length && found === null) {
-      const step = stack[stack.length - 1].next();
-      if (step.done) {
-        stack.pop();
-        const done = path.pop()!;
-        onPath.delete(done);
-        visited.add(done);
-        continue;
-      }
-      const next = step.value;
-      if (next === name) found = [...path, name];
-      else if (!onPath.has(next) && !visited.has(next)) {
-        path.push(next);
-        onPath.add(next);
-        stack.push(edges(next)[Symbol.iterator]());
-      }
-    }
-    const names = found !== null ? found.map((k) => keyParts(k)[1]) : null;
+    const names = structCycle(this.libraries, name);
     this.cycles.set(name, names);
     return names;
   }
@@ -885,21 +676,7 @@ export class Evaluator {
     const a = this.value(expr.left, env);
     const b = this.value(expr.right, env);
     try {
-      switch (op) {
-        case "==": return pyEq(a, b);
-        case "!=": return !pyEq(a, b);
-        case "+":
-          if (typeof a === "string" || typeof b === "string") return formatValue(a) + formatValue(b);
-          return pyAdd(a, b);
-        case "-": return pySub(a, b);
-        case "*": return pyMul(a, b);
-        case "/": return pyDiv(a, b);
-        case "<": return pyCompare(a, b, "<") < 0;
-        case ">": return pyCompare(a, b, ">") > 0;
-        case "<=": return pyCompare(a, b, "<=") <= 0;
-        case ">=": return pyCompare(a, b, ">=") >= 0;
-        default: return null;
-      }
+      return binaryOp(op, a, b);
     } catch (e) {
       if (e instanceof PyError && (e.kind === "TypeError" || e.kind === "ZeroDivisionError")) {
         this.diags.error(`cannot apply ${strRepr(op)} to these values`, expr.loc, "value");
@@ -1013,51 +790,6 @@ export class Evaluator {
   }
 }
 
-/**
- * R-EVAL-003.C9: the dotted name a callee writes (`Badge.Ribbon`), when every part begins with an
- * uppercase letter and the first is neither a variable in scope nor `Color`; else null.
- */
-function dottedName(callee: A.Node, env: Env): string | null {
-  const parts: string[] = [];
-  while (callee.kind === "Member") {
-    parts.push(callee.name);
-    callee = callee.base;
-  }
-  if (!parts.length || callee.kind !== "Ident" || callee.binding) return null;
-  parts.push(callee.name);
-  parts.reverse();
-  if (!parts.every((p) => /^\p{Lu}/u.test(p)) || parts[0] === "Color" || env.lookup(parts[0])[0]) return null;
-  return parts.join(".");
-}
-
-function textCall(text: Value, loc: Location): A.Call {
-  return {
-    kind: "Call", callee: { kind: "Ident", name: "Text", loc },
-    args: [{ label: null, value: { kind: "Literal", value: text as A.LiteralValue, loc: new Location() } }],
-    trailing: [], loc,
-  };
-}
-
-/** Python's `list(range(lo, hi))`. */
-function range(lo: number, hi: number): number[] {
-  const out: number[] = [];
-  for (let i = lo; i < hi; i++) out.push(i);
-  return out;
-}
-
-/** Python's `base[idx]` for lists, tuples, strings and dicts. */
-function subscript(base: Value, idx: Value): Value {
-  if (base instanceof PyDict) return base.item(idx);
-  if (isSeq(base) || typeof base === "string") {
-    if (!isIntLike(idx)) throw new PyError("TypeError", "indices must be integers");
-    const items: readonly Value[] = typeof base === "string" ? codePoints(base) : base;
-    let i = num(idx);
-    if (i < 0) i += items.length;
-    if (i < 0 || i >= items.length) throw new PyError("IndexError", "index out of range");
-    return items[i];
-  }
-  throw new PyError("TypeError", `'${pyTypeName(base)}' object is not subscriptable`);
-}
 
 // Re-exported for callers that format values the way the evaluator does.
 export { floatRepr, formatG, isFloat, strLen };
