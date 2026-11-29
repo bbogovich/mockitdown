@@ -104,9 +104,9 @@ Desktop() { Text("Content"); Button("Action") }
 
 ### `DesktopIcon`
 
-An Office System icon: kind .stationery / .document / .folder / .profile / .clipboard / .trash / .preferences / .calculator / .printer
+An Office System icon: kind .stationery / .document / .folder / .profile / .floppy (the Twiggy) / .clipboard / .trash (the Wastebasket) / .preferences / .calculator / .clock / .printer; .state(.open) leaves the white silhouette of an opened object
 
-<p class="ref-props">role <code>label</code> · arguments <code>title</code>, <code>kind</code> · defaults <code>kind: &quot;document&quot;</code> · variants <code>folder</code>, <code>document</code>, <code>application</code>, <code>disk</code>, <code>floppy</code>, <code>trash</code>, <code>system</code>, <code>stationery</code>, <code>clipboard</code>, <code>calculator</code>, <code>preferences</code>, <code>profile</code>, <code>printer</code>, <code>openFolder</code></p>
+<p class="ref-props">role <code>label</code> · arguments <code>title</code>, <code>kind</code> · defaults <code>kind: &quot;document&quot;</code> · variants <code>folder</code>, <code>document</code>, <code>application</code>, <code>disk</code>, <code>floppy</code>, <code>trash</code>, <code>system</code>, <code>stationery</code>, <code>clipboard</code>, <code>calculator</code>, <code>preferences</code>, <code>profile</code>, <code>printer</code>, <code>openFolder</code>, <code>clock</code></p>
 
 ```mockitdown pack="lisa" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
@@ -295,12 +295,12 @@ MenuBar() { Button("Save"); Button("Share") }
 
 ### `MenuItem`
 
-A menu command: MenuItem("Quit", shortcut: "⌘Q"); .disabled() greys it
+A menu command: MenuItem("Duplicate", shortcut: "D") draws the Apple key before the letter; checked: true ticks it; .disabled() greys it
 
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code>, <code>shortcut</code></p>
 
 ```mockitdown pack="lisa" device="fit" source="true"
-MenuItem("Label", "⌘S")
+MenuItem("Duplicate", shortcut: "D")
 ```
 
 </div>
@@ -2209,4 +2209,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-Apple, the Apple logo and Lisa are trademarks of Apple Inc.
+Apple, the Apple logo, Lisa, LisaWrite, LisaCalc, LisaDraw, LisaGraph, LisaList, LisaProject and ProFile are trademarks of Apple Inc.

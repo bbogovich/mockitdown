@@ -1,0 +1,49 @@
+// The Apple Lisa (1983) running the Lisa Office System 1.0: the Desktop Manager. The menu bar holds
+// File/Print, Edit, View and Disk (no Apple menu: the Lisa had none), with View pulled down. The Profile
+// hard disk is open in a window, its icon a ghost while it is open: the window's title bar carries the
+// disk's small icon at the left and the name in reverse at the centre, the information line below it the
+// free blocks, and the window holds the folders, the Clock and the Calculator and a stationery pad for
+// each tool. The Twiggy diskette (here named Office Disk), the Wastebasket, Preferences, the Clipboard and the Profile stand along
+// the bottom of the grey desktop.
+import Lisa
+
+MenuBar {
+  Menu("File/Print")
+  Menu("Edit")
+  Menu("View", open: true) {
+    MenuItem("Pictorial", checked: true)
+    MenuItem("Alphabetical", checked: false)
+    MenuItem("Chronological", checked: false)
+    MenuSeparator()
+    MenuItem("Straighten up Icons", checked: false)
+  }
+  Menu("Disk")
+}
+Desktop {
+  FolderWindow("Profile", subtitle: "5872 blocks free out of 9636.   Backed up: never.") {
+    VStack(alignment: .leading, spacing: 4) {
+      HStack(alignment: .top, spacing: 8) {
+        Folder("Empty Folders")
+        DesktopIcon("Clock", kind: .clock)
+        DesktopIcon("Calculator", kind: .calculator)
+        Folder("Tools")
+        StationeryPad("LisaWrite Paper")
+      }
+      HStack(alignment: .top, spacing: 8) {
+        StationeryPad("LisaDraw Paper")
+        StationeryPad("LisaGraph Paper")
+        StationeryPad("LisaProject Paper")
+        StationeryPad("LisaCalc Paper")
+        StationeryPad("LisaList Paper")
+      }
+    }
+    .padding(.leading, 12)
+  }
+  .frame(width: 560, height: 196)
+  .offset(x: 40, y: 72)
+  DesktopIcon("Office Disk", kind: .floppy).offset(x: 176, y: 288)
+  DesktopIcon("Wastebasket", kind: .trash).offset(x: 270, y: 288)
+  DesktopIcon("Preferences", kind: .preferences).offset(x: 364, y: 288)
+  DesktopIcon("Clipboard", kind: .clipboard).offset(x: 458, y: 288)
+  DesktopIcon("Profile", kind: .profile).state(.open).offset(x: 644, y: 288)
+}

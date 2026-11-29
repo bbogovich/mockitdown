@@ -1,0 +1,66 @@
+// The Apple Lisa (1983), Lisa Office System 1.0: LisaDraw with an office floor plan. The tool palette runs
+// down the left of the window (the arrow, text, lines and the rectangle, rounded rectangle, oval, arc,
+// freehand and polygon shapes), the drawing lies on a dotted grid, and Edit is pulled down: a command with
+// a key equivalent shows the Apple key and the letter. The drawing's icon is a white silhouette on the
+// desktop while it is open.
+import Lisa
+
+MenuBar {
+  Menu("File/Print")
+  Menu("Edit", open: true) {
+    MenuItem("Undo Last Change")
+    MenuSeparator()
+    MenuItem("Cut")
+    MenuItem("Copy")
+    MenuItem("Paste").disabled()
+    MenuSeparator()
+    MenuItem("Duplicate", shortcut: "D")
+    MenuItem("Select All of Drawing")
+  }
+  Menu("Type Style")
+  Menu("Page Layout")
+  Menu("Arrangement")
+  Menu("Lines")
+  Menu("Shades")
+}
+Desktop {
+  DocumentWindow("Office Plan") {
+    HStack(alignment: .top, spacing: 0) {
+      DrawPalette {
+        Tool(.select).selected()
+        Tool(.text)
+        Tool(.line)
+        Tool(.rect)
+        Tool(.roundRect)
+        Tool(.oval)
+        Tool(.arc)
+        Tool(.freehand)
+        Tool(.polygon)
+      }
+      DrawCanvas(grid: .dots) {
+        Rectangle().stroke(.primary, lineWidth: 2).fill(.background).frame(width: 300, height: 170)
+          .position(x: 200, y: 115)
+        Rectangle().stroke(.primary, lineWidth: 2).fill(.background).frame(width: 100, height: 100)
+          .position(x: 300, y: 80)
+        RoundedRectangle(cornerRadius: 6).stroke(.primary, lineWidth: 1).fill(.background)
+          .frame(width: 60, height: 26).position(x: 110, y: 70)
+        RoundedRectangle(cornerRadius: 6).stroke(.primary, lineWidth: 1).fill(.background)
+          .frame(width: 60, height: 26).position(x: 110, y: 150)
+        Ellipse().stroke(.primary, lineWidth: 1).fill(.background).frame(width: 70, height: 40)
+          .position(x: 300, y: 80)
+        Text("Meeting").position(x: 300, y: 112)
+        Text("Reception").position(x: 300, y: 175)
+        Text("Sales").position(x: 110, y: 110)
+      }
+    }
+    .frame(maxHeight: .infinity)
+  }
+  .frame(width: 560, height: 272)
+  .offset(x: 70, y: 6)
+  DesktopIcon("Office Plan", kind: .document).state(.open).offset(x: 0, y: 288)
+  DesktopIcon("Office Disk", kind: .floppy).offset(x: 176, y: 288)
+  DesktopIcon("Wastebasket", kind: .trash).offset(x: 270, y: 288)
+  DesktopIcon("Preferences", kind: .preferences).offset(x: 364, y: 288)
+  DesktopIcon("Clipboard", kind: .clipboard).offset(x: 458, y: 288)
+  DesktopIcon("Profile", kind: .profile).offset(x: 644, y: 288)
+}

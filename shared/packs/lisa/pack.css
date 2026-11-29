@@ -9,7 +9,7 @@
 @import "../_partials/mac-1bit.css";
 
 /* =====================================================================================
- * Lisa overrides
+ * Lisa overrides (the Office System 1.0 of 1983 on the 720 × 364 screen, from its screen photographs)
  * ===================================================================================== */
 .mkd-pack-lisa .mkd-frame { font-weight: 400; border-radius: 4px; }
 .mkd-pack-lisa .mkd-menu > .mkd-menu__trigger,
@@ -25,22 +25,43 @@
 .mkd-pack-lisa .mkd-menu__popup { box-shadow: 2px 2px 0 var(--mkd-ink); }
 .mkd-pack-lisa .mkd-menuitem { height: 17px; min-height: 17px; padding-left: 12px; }
 
-/* title bars: tall, white, title centred and bold; no stripes, no boxes */
+/* title bars: white, no close or zoom box; the window's small icon at the left; the active window's title
+ * reversed in a black box at the centre, edged with stripes that thicken towards it; others' titles plain */
 .mkd-pack-lisa .mkd-card:is([data-variant="document"], [data-variant="tool"], [data-variant="zoom"], [data-variant="folder"]) > .mkd-card__header {
-  height: 24px;
-  padding: 0 12px;
+  height: 19px;
+  padding: 0 24px;
   background: var(--mkd-paper);
-  border-bottom: 2px solid var(--mkd-ink);
+  border-bottom: 1px solid var(--mkd-ink);
 }
-.mkd-pack-lisa .mkd-card:is([data-variant="document"], [data-variant="tool"], [data-variant="zoom"], [data-variant="folder"]) > .mkd-card__header .mkd-card__title { line-height: 22px; font-weight: 700; padding: 0; }
+.mkd-pack-lisa .mkd-card:is([data-variant="document"], [data-variant="tool"], [data-variant="zoom"], [data-variant="folder"]) > .mkd-card__header .mkd-card__title {
+  padding: 0 26px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--mkd-paper);
+  background:
+    linear-gradient(90deg, var(--mkd-ink) 0 1px, var(--mkd-paper) 1px 2px, var(--mkd-ink) 2px 3px, var(--mkd-paper) 3px 4px, var(--mkd-ink) 4px 5px, var(--mkd-paper) 5px 6px, var(--mkd-ink) 6px 8px, var(--mkd-paper) 8px 9px, var(--mkd-ink) 9px 12px, var(--mkd-paper) 12px 13px, var(--mkd-ink) 13px 17px, var(--mkd-paper) 17px 18px) left / 18px 100% no-repeat,
+    linear-gradient(270deg, var(--mkd-ink) 0 1px, var(--mkd-paper) 1px 2px, var(--mkd-ink) 2px 3px, var(--mkd-paper) 3px 4px, var(--mkd-ink) 4px 5px, var(--mkd-paper) 5px 6px, var(--mkd-ink) 6px 8px, var(--mkd-paper) 8px 9px, var(--mkd-ink) 9px 12px, var(--mkd-paper) 12px 13px, var(--mkd-ink) 13px 17px, var(--mkd-paper) 17px 18px) right / 18px 100% no-repeat,
+    var(--mkd-ink);
+}
+.mkd-pack-lisa .mkd-card[data-state="inactive"] > .mkd-card__header .mkd-card__title { padding: 0 6px; background: var(--mkd-paper); color: var(--mkd-ink); font-weight: 400; }
 .mkd-pack-lisa .mkd-card > .mkd-card__header::before,
 .mkd-pack-lisa .mkd-card > .mkd-card__header::after { display: none; }
-.mkd-pack-lisa .mkd-card[data-state="inactive"] > .mkd-card__header { border-bottom-width: 1px; }
-.mkd-pack-lisa .mkd-card[data-state="inactive"] > .mkd-card__header .mkd-card__title { font-weight: 400; }
+/* the small icon: a page for a document, the disk for a disk's or folder's window */
+.mkd-pack-lisa .mkd-card:is([data-variant="document"], [data-variant="folder"]) > .mkd-card__header::before {
+  display: block;
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 9px;
+  height: 11px;
+  border: 1px solid var(--mkd-ink);
+  background: linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 2px / 100% 1px no-repeat, var(--mkd-paper);
+  box-shadow: none;
+}
+.mkd-pack-lisa .mkd-card[data-variant="folder"] > .mkd-card__header::before { top: 6px; width: 14px; height: 5px; border-radius: 2px; background: linear-gradient(var(--mkd-ink), var(--mkd-ink)) left 2px top 2px / 3px 1px no-repeat, var(--mkd-paper); }
 .mkd-pack-lisa .mkd-card { box-shadow: 2px 2px 0 var(--mkd-ink); }
-.mkd-pack-lisa .mkd-card:is([data-variant="document"], [data-variant="folder"])::before { top: 24px; }
-.mkd-pack-lisa .mkd-card[data-variant="folder"]::before { top: 44px; }
-.mkd-pack-lisa .mkd-card[data-variant="folder"] .mkd-card__subtitle { top: 24px; border-bottom: 1px solid var(--mkd-ink); }
+.mkd-pack-lisa .mkd-card[data-variant="folder"] .mkd-card__subtitle { border-bottom: 1px solid var(--mkd-ink); }
 /* size control: a plain box in the corner */
 .mkd-pack-lisa .mkd-card:is([data-variant="document"], [data-variant="folder"]) {
   background:
@@ -120,3 +141,104 @@
 /* the title bar spans the scroll-bar column too */
 .mkd-pack-lisa .mkd-card:is([data-variant="document"], [data-variant="folder"]) > .mkd-card__header { margin-right: -16px; }
 .mkd-pack-lisa .mkd-hstack > .mkd-canvas { align-self: stretch; }
+
+/* ---------- the Office System's icons (1983) ---------- */
+/* an opened object stays on the desktop as a white silhouette, without its outline or its drawing */
+.mkd-pack-lisa .mkd-label:is([data-el="DesktopIcon"], [data-el="StationeryPad"], [data-el="Folder"])[data-state="open"]::before { border-color: var(--mkd-paper); background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-lisa .mkd-label:is([data-el="DesktopIcon"], [data-el="StationeryPad"], [data-el="Folder"])[data-state="open"]::after { border-color: var(--mkd-paper); background: var(--mkd-paper); }
+/* the Wastebasket: a ribbed wire basket without a lid, a rolled sheet standing out of it */
+.mkd-pack-lisa .mkd-label[data-kind="trash"]::before {
+  width: 20px;
+  height: 24px;
+  margin: 7px 0 1px;
+  border-top-width: 3px;
+  background: repeating-linear-gradient(90deg, transparent 0 3px, var(--ic-line) 3px 4px) 1px 0 / calc(100% - 2px) 100% no-repeat, var(--ic-fill);
+}
+.mkd-pack-lisa .mkd-label[data-kind="trash"]::after { top: 0; width: 1px; height: 13px; margin-left: 12px; rotate: 40deg; background: var(--ic-edge); }
+/* the Twiggy: a square diskette, the head window down its middle, the hub between */
+.mkd-pack-lisa .mkd-label[data-kind="floppy"]::before {
+  width: 26px;
+  height: 26px;
+  margin: 3px 0 2px;
+  clip-path: none;
+  background:
+    linear-gradient(var(--ic-line), var(--ic-line)) center 2px / 2px 7px no-repeat,
+    linear-gradient(var(--ic-fill), var(--ic-fill)) center 12px / 4px 2px no-repeat,
+    linear-gradient(var(--ic-line), var(--ic-line)) center 11px / 8px 4px no-repeat,
+    linear-gradient(var(--ic-line), var(--ic-line)) center 17px / 2px 6px no-repeat,
+    var(--ic-fill);
+}
+/* the Clock: a square face with its hands */
+.mkd-pack-lisa .mkd-label[data-kind="clock"]::before {
+  width: 24px;
+  height: 22px;
+  margin: 5px 0 3px;
+  background:
+    linear-gradient(var(--ic-line), var(--ic-line)) 10px 4px / 1px 7px no-repeat,
+    linear-gradient(var(--ic-line), var(--ic-line)) 10px 10px / 6px 1px no-repeat,
+    linear-gradient(var(--ic-line), var(--ic-line)) 10px 1px / 2px 2px no-repeat,
+    linear-gradient(var(--ic-line), var(--ic-line)) 10px 17px / 2px 2px no-repeat,
+    linear-gradient(var(--ic-line), var(--ic-line)) 1px 9px / 2px 2px no-repeat,
+    linear-gradient(var(--ic-line), var(--ic-line)) 19px 9px / 2px 2px no-repeat,
+    var(--ic-fill);
+}
+
+/* ---------- the Apple key: a menu command's shortcut is the Apple logo and a letter ---------- */
+.mkd-pack-lisa .mkd-menuitem__shortcut { display: inline-flex; align-items: center; gap: 1px; }
+.mkd-pack-lisa .mkd-menuitem__shortcut::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 9px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9' shape-rendering='crispEdges'%3E%3Cpath d='M6 0h2v1h-2zM5 1h1v1h-1zM1 2h3v1h-3zM6 2h3v1h-3zM0 3h10v1h-10zM0 4h8v1h-8zM0 5h8v1h-8zM0 6h10v1h-10zM1 7h8v1h-8zM2 8h2v1h-2zM6 8h2v1h-2z'/%3E%3C/svg%3E") center / 10px 9px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9' shape-rendering='crispEdges'%3E%3Cpath d='M6 0h2v1h-2zM5 1h1v1h-1zM1 2h3v1h-3zM6 2h3v1h-3zM0 3h10v1h-10zM0 4h8v1h-8zM0 5h8v1h-8zM0 6h10v1h-10zM1 7h8v1h-8zM2 8h2v1h-2zM6 8h2v1h-2z'/%3E%3C/svg%3E") center / 10px 9px no-repeat;
+}
+.mkd-pack-lisa .mkd-menuitem[data-state="disabled"] .mkd-menuitem__shortcut::before { background: var(--mc-dither); }
+
+/* ---------- period rules (R-PACK-031): the 1-bit screen, the Office System's own controls ---------- */
+/* charts, swatches and a reaction's emoji are drawn in black, white and dither, as LisaGraph printed them */
+.mkd-pack-lisa .mkd-chart svg, .mkd-pack-lisa .mkd-chart__swatch, .mkd-pack-lisa .mkd-chart rect[style*="color-mix"],
+.mkd-pack-lisa .mkd-message__reactions { filter: var(--mkd-imagery); }
+.mkd-pack-lisa :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
+/* avatars and tags: framed boxes with initials */
+.mkd-pack-lisa :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-paper); --mkd-avatar-fg: var(--mkd-ink); border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+/* calendar events and Gantt bars: white boxes with a black bar at their left */
+.mkd-pack-lisa .mkd-schedule__event { padding: 0 3px; border: 1px solid var(--mkd-ink); border-left-width: 4px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); line-height: 1.15; }
+.mkd-pack-lisa .mkd-schedule__event > * { flex: none; color: var(--mkd-ink); font-size: 11px; }
+.mkd-pack-lisa .mkd-gantt__bar { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+/* a segmented control is a row of radio buttons, no track */
+.mkd-pack-lisa .mkd-segmented .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-lisa .mkd-segmented .mkd-segmented__item { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; font-weight: 400; }
+.mkd-pack-lisa .mkd-segmented .mkd-segmented__item::before { content: ""; flex: none; width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 50%; background: var(--mkd-paper); }
+.mkd-pack-lisa .mkd-segmented .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-ink); font-weight: 400; }
+.mkd-pack-lisa .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before { background: var(--mkd-ink); box-shadow: inset 0 0 0 2px var(--mkd-paper); }
+/* a switch is a check box before its label, filled black when on */
+.mkd-pack-lisa .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
+.mkd-pack-lisa .mkd-toggle__track { width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-lisa .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { background: var(--mkd-ink); box-shadow: inset 0 0 0 2px var(--mkd-paper); }
+.mkd-pack-lisa .mkd-toggle__thumb { display: none; }
+/* a toast is a message box with the thick Lisa border in the middle of the screen, without a shadow */
+.mkd-pack-lisa .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-lisa .mkd-toast { padding: 12px 18px; border: 3px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+/* messages are framed boxes, mine reversed; rating stars black */
+.mkd-pack-lisa .mkd-message__bubble { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-lisa .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-lisa .mkd-rating__star { color: var(--mkd-ink); }
+/* a selected navigation item or day is reversed like a selected icon */
+.mkd-pack-lisa .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-lisa .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-lisa .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-lisa .mkd-stickynote { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-note); color: var(--mkd-ink); box-shadow: 2px 2px 0 var(--mkd-ink); }
+.mkd-pack-lisa .mkd-map__me { border: 2px solid var(--mkd-ink); box-shadow: none; }
+/* banners are framed boxes; a terminal has no window bar of its own */
+.mkd-pack-lisa .mkd-alert { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-lisa .mkd-alert__icon { color: var(--mkd-ink); }
+.mkd-pack-lisa .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+/* the screen's black surround, in both appearances */
+.mkd-pack-lisa .mkd-frame { box-shadow: 0 0 0 3px #000000, 0 10px 28px rgb(0 0 0 / .25); }
+.mkd-pack-lisa .mkd-frame[data-chrome="none"] { box-shadow: 0 0 0 4px #000000, 0 10px 28px 1px rgb(0 0 0 / .25); }
+.mkd-pack-lisa .mkd-frame[data-fit="true"] { box-shadow: 1px 1px 0 var(--mkd-ink); }
+/* an icon-only button whose icon is written as its word is a button wide enough for the word */
+.mkd-pack-lisa .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 8px; border-radius: 11px; }
+.mkd-pack-lisa .mkd-button[data-icon-only="true"] :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { width: auto; height: auto; }

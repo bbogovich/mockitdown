@@ -3,7 +3,7 @@
   "name": "Lisa Office System",
   "framework": "Apple Lisa Office System (Lisa 7/7), 1983 – 1985, 1-bit",
   "version": "Office System 3.1",
-  "trademarks": "Apple, the Apple logo and Lisa are trademarks of Apple Inc.",
+  "trademarks": "Apple, the Apple logo, Lisa, LisaWrite, LisaCalc, LisaDraw, LisaGraph, LisaList, LisaProject and ProFile are trademarks of Apple Inc.",
   "modules": [
     "Lisa",
     "LisaOffice"
@@ -69,7 +69,7 @@
       "surface-3": "#ffffff",
       "fg": "#000000",
       "fg-2": "#000000",
-      "fg-3": "#808080",
+      "fg-3": "#000000",
       "border": "#000000",
       "divider": "#000000",
       "accent": "#000000",
@@ -146,7 +146,7 @@
       "chart-4": "#2a2a2a",
       "chart-5": "#808080",
       "chart-6": "#d4d4d4",
-      "callout": "#e8590c",
+      "callout": "#000000",
       "on-callout": "#ffffff",
       "marquee": "#000000",
       "note": "#ffffff",
@@ -155,7 +155,7 @@
       "code-kw": "#000000",
       "code-str": "#000000",
       "code-num": "#000000",
-      "code-comment": "#808080",
+      "code-comment": "#000000",
       "code-fn": "#000000",
       "code-type": "#000000",
       "term-bg": "#000000",
@@ -163,20 +163,24 @@
       "term-prompt": "#ffffff",
       "grid-line": "#000000",
       "map-land": "#ffffff",
-      "map-water": "#aaaaaa",
-      "map-park": "#d4d4d4",
+      "map-water": "#000000",
+      "map-park": "#000000",
       "map-road": "#000000",
       "ink": "#000000",
       "paper": "#ffffff",
-      "grey": "#808080",
+      "grey": "#000000",
       "font-app": "\"Geneva\", \"Verdana\", \"Lucida Grande\", \"DejaVu Sans\", sans-serif",
       "font-serif": "\"New York\", \"Times\", \"Times New Roman\", serif",
-      "desktop": "linear-gradient(90deg, transparent 1px, var(--mkd-paper) 1px) 0 0 / 2px 2px, linear-gradient(transparent 1px, var(--mkd-paper) 1px) 0 0 / 2px 2px, var(--mkd-ink)"
+      "desktop": "repeating-conic-gradient(var(--mkd-ink) 0 25%, var(--mkd-paper) 0 50%) 0 0 / 2px 2px"
     },
     "dark": {
       "ink": "#ffffff",
       "paper": "#000000",
-      "grey": "#808080",
+      "grey": "#ffffff",
+      "fg-3": "#ffffff",
+      "callout": "#ffffff",
+      "on-callout": "#000000",
+      "code-comment": "#ffffff",
       "bg": "#000000",
       "surface": "#000000",
       "surface-2": "#000000",
@@ -216,10 +220,31 @@
       "grid-line": "#ffffff",
       "marquee": "#ffffff",
       "map-land": "#000000",
-      "map-water": "#555555",
-      "map-park": "#2a2a2a",
+      "map-water": "#ffffff",
+      "map-park": "#ffffff",
+      "desktop": "repeating-conic-gradient(var(--mkd-ink) 0 25%, var(--mkd-paper) 0 50%) 0 0 / 2px 2px",
       "map-road": "#ffffff"
     }
+  },
+  "glyphs": {
+    "document": "<path d=\"M2 1h9v1h-9zM2 2h1v1h-1zM10 2h2v1h-2zM2 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM10 4h4v1h-4zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h7v1h-7zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h7v1h-7zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h7v1h-7zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h5v1h-5zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h12v1h-12z\"/>",
+    "folder": "<path d=\"M2 2h5v1h-5zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM8 4h7v1h-7zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h14v1h-14zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h14v1h-14z\"/>",
+    "wastebasket": "<path d=\"M14 1h1v1h-1zM13 2h1v1h-1zM2 3h10v1h-10zM13 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h10v1h-10zM13 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM3 14h11v1h-11z\"/>",
+    "clipboard": "<path d=\"M6 1h4v1h-4zM2 2h4v1h-4zM7 2h2v1h-2zM10 2h4v1h-4zM2 3h1v1h-1zM5 3h6v1h-6zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h8v1h-8zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h8v1h-8zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h8v1h-8zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM4 11h5v1h-5zM13 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h12v1h-12z\"/>",
+    "clock": "<path d=\"M2 2h12v1h-12zM2 3h1v1h-1zM7 3h2v1h-2zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM2 7h2v1h-2zM8 7h1v1h-1zM12 7h2v1h-2zM2 8h1v1h-1zM8 8h3v1h-3zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM7 11h2v1h-2zM13 11h1v1h-1zM2 12h12v1h-12z\"/>",
+    "preferences": "<path d=\"M1 2h14v1h-14zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h8v1h-8zM14 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM3 8h8v1h-8zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h14v1h-14zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h12v1h-12z\"/>",
+    "calculator": "<path d=\"M3 1h10v1h-10zM3 2h1v1h-1zM12 2h1v1h-1zM3 3h1v1h-1zM5 3h6v1h-6zM12 3h1v1h-1zM3 4h1v1h-1zM5 4h6v1h-6zM12 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM5 6h2v1h-2zM8 6h2v1h-2zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h2v1h-2zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM5 10h2v1h-2zM8 10h2v1h-2zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h10v1h-10z\"/>",
+    "printer": "<path d=\"M4 2h8v1h-8zM4 3h1v1h-1zM11 3h1v1h-1zM4 4h1v1h-1zM6 4h4v1h-4zM11 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM2 6h12v1h-12zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h14v1h-14zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h12v1h-12z\"/>",
+    "profile": "<path d=\"M1 4h14v1h-14zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h14v1h-14zM1 9h1v1h-1zM12 9h3v1h-3zM1 10h14v1h-14z\"/>",
+    "diskette": "<path d=\"M2 1h12v1h-12zM2 2h1v1h-1zM7 2h2v1h-2zM13 2h1v1h-1zM2 3h1v1h-1zM7 3h2v1h-2zM13 3h1v1h-1zM2 4h1v1h-1zM7 4h2v1h-2zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM6 6h4v1h-4zM13 6h1v1h-1zM2 7h1v1h-1zM5 7h2v1h-2zM9 7h2v1h-2zM13 7h1v1h-1zM2 8h1v1h-1zM6 8h4v1h-4zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM7 10h2v1h-2zM13 10h1v1h-1zM2 11h1v1h-1zM7 11h2v1h-2zM13 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h12v1h-12z\"/>",
+    "check": "<path d=\"M14 2h1v1h-1zM13 3h2v1h-2zM12 4h2v1h-2zM11 5h2v1h-2zM1 6h1v1h-1zM10 6h2v1h-2zM1 7h2v1h-2zM9 7h2v1h-2zM2 8h2v1h-2zM8 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2zM4 10h4v1h-4zM5 11h2v1h-2z\"/>",
+    "appleLogo": "<path d=\"M9 3h2v1h-2zM8 4h1v1h-1zM4 5h3v1h-3zM9 5h3v1h-3zM3 6h10v1h-10zM3 7h8v1h-8zM3 8h8v1h-8zM3 9h10v1h-10zM4 10h8v1h-8zM5 11h2v1h-2zM9 11h2v1h-2z\"/>"
+  },
+  "period": {
+    "palette": ["#000000", "#ffffff"],
+    "icons": {"doc": "document", "doc.text": "document", "folder": "folder", "printer": "printer", "trash": "wastebasket", "doc.on.doc": "clipboard", "clock": "clock", "gear": "preferences", "number": "calculator", "checkmark": "check", "apple.logo": "appleLogo"},
+    "iconFallback": "text",
+    "imagery": "dither-1bit"
   },
   "elements": {
     "MenuBar": {
@@ -242,7 +267,8 @@
         "label",
         "shortcut"
       ],
-      "doc": "A menu command: MenuItem(\"Quit\", shortcut: \"⌘Q\"); .disabled() greys it"
+      "sample": "MenuItem(\"Duplicate\", shortcut: \"D\")",
+      "doc": "A menu command: MenuItem(\"Duplicate\", shortcut: \"D\") draws the Apple key before the letter; checked: true ticks it; .disabled() greys it"
     },
     "MenuSeparator": {
       "role": "divider",
@@ -489,9 +515,10 @@
         "preferences",
         "profile",
         "printer",
-        "openFolder"
+        "openFolder",
+        "clock"
       ],
-      "doc": "An Office System icon: kind .stationery / .document / .folder / .profile / .clipboard / .trash / .preferences / .calculator / .printer"
+      "doc": "An Office System icon: kind .stationery / .document / .folder / .profile / .floppy (the Twiggy) / .clipboard / .trash (the Wastebasket) / .preferences / .calculator / .clock / .printer; .state(.open) leaves the white silhouette of an opened object"
     },
     "StationeryPad": {
       "role": "label",

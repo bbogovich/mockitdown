@@ -3,26 +3,28 @@
 
 import Lisa
 
-/// The menu bar of the desktop manager: File/Print, Edit, Housekeeping (none pulled down).
+/// The menu bar of the Desktop Manager (Office System 1.0): File/Print, Edit, View, Disk (none pulled down).
 struct DeskMenus: View {
   var body: some View {
     MenuBar {
       Menu("File/Print")
       Menu("Edit")
-      Menu("Housekeeping")
+      Menu("View")
+      Menu("Disk")
     }
   }
 }
 
-/// The icons the Office System keeps along the right edge of the 720 × 364 screen.
+/// The icons the Office System keeps along the bottom of the 720 × 364 screen.
 struct DeskIcons: View {
   var profileOpen: Bool = false
 
   var body: some View {
-    DesktopIcon("Profile", kind: .profile).state(profileOpen ? .open : .normal).offset(x: 636, y: 8)
-    DesktopIcon("Clipboard", kind: .clipboard).offset(x: 636, y: 74)
-    DesktopIcon("Preferences", kind: .preferences).offset(x: 636, y: 140)
-    DesktopIcon("Wastebasket", kind: .trash).offset(x: 636, y: 280)
+    DesktopIcon("Office Disk", kind: .floppy).offset(x: 176, y: 288)
+    DesktopIcon("Wastebasket", kind: .trash).offset(x: 270, y: 288)
+    DesktopIcon("Preferences", kind: .preferences).offset(x: 364, y: 288)
+    DesktopIcon("Clipboard", kind: .clipboard).offset(x: 458, y: 288)
+    DesktopIcon("Profile", kind: .profile).state(profileOpen ? .open : .normal).offset(x: 644, y: 288)
   }
 }
 

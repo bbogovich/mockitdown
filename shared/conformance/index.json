@@ -1929,6 +1929,10 @@
       "area": "xerox"
     },
     {
+      "name": "lisa-screen",
+      "area": "lisa"
+    },
+    {
       "name": "appearance-light",
       "area": "appearance"
     },

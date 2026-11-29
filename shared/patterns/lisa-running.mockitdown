@@ -1,0 +1,69 @@
+// The Apple Lisa (1983), Lisa Office System 1.0, with two documents open: a LisaCalc worksheet behind, a
+// LisaWrite memo in front. Windows overlap; only the front one is active, its title reversed between
+// stripes, and the menu bar holds the active tool's menus. LisaCalc's status panel names the Apple key
+// commands that move to a cell (G) and to its formula (M) with the Apple logo, as the Lisa's keyboard
+// labelled them. Each open document's icon stays on the desktop as a white silhouette beside the
+// Twiggy, the Wastebasket, Preferences, the Clipboard and the Profile.
+import Lisa
+
+MenuBar {
+  Menu("File/Print")
+  Menu("Edit")
+  Menu("Search")
+  Menu("Type Style")
+  Menu("Format")
+  Menu("Page Layout")
+}
+Desktop {
+  DocumentWindow("Sales Forecast") {
+    VStack(alignment: .stretch, spacing: 0) {
+      HStack(spacing: 4) {
+        Image(systemName: "apple.logo")
+        Text("G Cells:  B5")
+        Divider().frame(width: 1, height: 16)
+        Text("Value:  1,460")
+        Spacer()
+      }
+      .padding(.horizontal, 4)
+      Divider()
+      HStack(spacing: 4) {
+        Image(systemName: "apple.logo")
+        Text("M Formula:  B4*1.15")
+        Spacer()
+      }
+      .padding(.horizontal, 4)
+      Worksheet(rows: [
+        ["Region", "Qtr 1", "Qtr 2", "Qtr 3", "Qtr 4"],
+        ["North", 1180, 1240, 1310, 1420],
+        ["South", 960, 1010, 1090, 1150],
+        ["East", 1270, 1300, 1380, 1460],
+        ["West", 880, 940, 1020, 1100],
+        ["Total", 4290, 4490, 4800, 5130]
+      ], headerRow: true, rowCount: 9, active: "B5", columnWidths: [80, 64, 64, 64, 64])
+    }
+  }
+  .state(.inactive)
+  .frame(width: 470, height: 224)
+  .offset(x: 10, y: 8)
+  DocumentWindow("Sales Memo") {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("MEMORANDUM").bold()
+      Text("To: Regional managers")
+      Text("From: Sales office")
+      Text("The forecast for next year is on the Profile in the folder Sales. Please check the figures for your region and send corrections before the end of the month.")
+      Text("The new price list will be ready next week.")
+    }
+    .padding(.horizontal, 12)
+    .padding(.top, 8)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+  }
+  .frame(width: 470, height: 206)
+  .offset(x: 236, y: 70)
+  DesktopIcon("Sales Memo", kind: .document).state(.open).offset(x: 0, y: 288)
+  DesktopIcon("Sales Forecast", kind: .document).state(.open).offset(x: 82, y: 288)
+  DesktopIcon("Office Disk", kind: .floppy).offset(x: 176, y: 288)
+  DesktopIcon("Wastebasket", kind: .trash).offset(x: 270, y: 288)
+  DesktopIcon("Preferences", kind: .preferences).offset(x: 364, y: 288)
+  DesktopIcon("Clipboard", kind: .clipboard).offset(x: 458, y: 288)
+  DesktopIcon("Profile", kind: .profile).offset(x: 644, y: 288)
+}

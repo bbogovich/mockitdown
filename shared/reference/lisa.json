@@ -10,7 +10,7 @@
  "device": "desktop",
  "chrome": "none",
  "group": "Retro",
- "trademarks": "Apple, the Apple logo and Lisa are trademarks of Apple Inc.",
+ "trademarks": "Apple, the Apple logo, Lisa, LisaWrite, LisaCalc, LisaDraw, LisaGraph, LisaList, LisaProject and ProFile are trademarks of Apple Inc.",
  "elements": [
   {
    "name": "Alert",
@@ -126,9 +126,10 @@
     "preferences",
     "profile",
     "printer",
-    "openFolder"
+    "openFolder",
+    "clock"
    ],
-   "doc": "An Office System icon: kind .stationery / .document / .folder / .profile / .clipboard / .trash / .preferences / .calculator / .printer",
+   "doc": "An Office System icon: kind .stationery / .document / .folder / .profile / .floppy (the Twiggy) / .clipboard / .trash (the Wastebasket) / .preferences / .calculator / .clock / .printer; .state(.open) leaves the white silhouette of an opened object",
    "own": true,
    "sample": "DesktopIcon(\"Title\")",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"folder\"); Text(\"folder\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"document\"); Text(\"document\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"application\"); Text(\"application\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"disk\"); Text(\"disk\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"floppy\"); Text(\"floppy\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"trash\"); Text(\"trash\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"system\"); Text(\"system\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DesktopIcon(\"Title\").variant(\"stationery\"); Text(\"stationery\").font(.caption).foregroundStyle(.secondary) }\n}"
@@ -304,9 +305,9 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "A menu command: MenuItem(\"Quit\", shortcut: \"⌘Q\"); .disabled() greys it",
+   "doc": "A menu command: MenuItem(\"Duplicate\", shortcut: \"D\") draws the Apple key before the letter; checked: true ticks it; .disabled() greys it",
    "own": true,
-   "sample": "MenuItem(\"Label\", \"⌘S\")",
+   "sample": "MenuItem(\"Duplicate\", shortcut: \"D\")",
    "variants_sample": null
   },
   {
