@@ -649,6 +649,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-riscos",
+      "area": "pack"
+    },
+    {
       "name": "pack-sapui5",
       "area": "pack"
     },
@@ -1425,6 +1429,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-riscos-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-riscos-own-2",
+      "area": "pack"
+    },
+    {
       "name": "pack-sapui5-own-1",
       "area": "pack"
     },
@@ -1807,6 +1819,10 @@
     {
       "name": "geos-screen",
       "area": "geos"
+    },
+    {
+      "name": "riscos-screen",
+      "area": "riscos"
     },
     {
       "name": "win1-screen",

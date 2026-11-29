@@ -1,0 +1,51 @@
+// riscos own elements: ActionButton, BumpIcon, CheckIcon, DefaultActionButton, Desktop, Dialogue, DiscIcon, ErrorBox, FilerIcon, FilerWindow, IconBar, IconBarIcon
+VStack(alignment: .leading, spacing: 12) {
+  ActionButton("Cancel")
+  BumpIcon("arrow-right")
+  CheckIcon("Automatic mode selection", isOn: true)
+  DefaultActionButton("OK")
+  Desktop() {
+  FilerWindow("ADFS::HardDisc4.$") {
+    FilerIcon("Documents", icon: "directory")
+    FilerIcon("!Edit", icon: "edit")
+  }
+  .frame(width: 260, height: 120)
+  .position(x: 180, y: 90)
+  IconBar {
+    DiscIcon(":0")
+    DiscIcon("HardDisc4", icon: "harddisc")
+    IconBarIcon(icon: "palette")
+    TaskManagerIcon()
+  }
+}
+.frame(width: 440, height: 260)
+  Dialogue("Screen", inline: true) {
+  Text("Monitor type")
+  HStack(spacing: 18) { OptionIcon("Normal"); OptionIcon("VGA", isOn: true); OptionIcon("Multiscan") }
+  CheckIcon("Automatic mode selection", isOn: true)
+  HStack { Text("Blank delay"); Spacer(); BumpIcon("arrow-left"); WritableIcon("Off").frame(width: 80); BumpIcon("arrow-right") }
+}
+.frame(width: 360)
+  DiscIcon("HardDisc4", icon: "harddisc")
+  ErrorBox("Disc not present", title: "Error from Filer", inline: true)
+  FilerIcon("!Draw", icon: "draw")
+  FilerWindow("ADFS::HardDisc4.$") {
+  FilerIcon("Documents", icon: "directory")
+  FilerIcon("!Draw", icon: "draw")
+  FilerIcon("!Edit", icon: "edit").selected()
+  FilerIcon("Letter", icon: "file-text")
+  FilerIcon("Plan", icon: "file-draw")
+}
+.frame(width: 420, height: 170)
+  IconBar() {
+  DiscIcon(":0")
+  DiscIcon("HardDisc4", icon: "harddisc")
+  DiscIcon("RAM", icon: "ramdisc")
+  IconBarIcon(icon: "edit")
+  IconBarIcon(icon: "palette")
+  TaskManagerIcon()
+}
+.frame(width: 480)
+  IconBarIcon(icon: "edit")
+}
+.padding()

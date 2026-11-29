@@ -200,6 +200,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "amiga-screen": "amiga-workbench-screen",  # R-PACK-019.C10
     "gem-screen": "gem-desktop",  # R-PACK-022.C10
     "geos-screen": "geos-desktop",  # R-PACK-023.C10
+    "riscos-screen": "riscos-desktop",  # R-PACK-024.C10
     "win1-screen": "win1-calendar-cardfile",  # R-PACK-020.C10
     "gsos-screen": "gsos-finder-desktop",  # R-PACK-021.C11
     "nls-screen": "nls-desktop",  # R-PACK-032.C5

@@ -1,0 +1,67 @@
+// Applications running on RISC OS 3.11: Edit has the input focus with a letter open (its title bar cream), the
+// Task Manager's window over its corner showing the tasks and the memory, Edit's menu popped up at the pointer
+// with the Display submenu open, and the running applications' icons on the icon bar before the Acorn.
+import RISCOS
+
+Desktop {
+  Window("ADFS::HardDisc4.$.Letter *") {
+    Text("Acorn User Group")
+    Text("14 Fulbourn Road, Cambridge")
+    Text("")
+    Text("Dear Members,")
+    Text("")
+    Text("The next meeting is on Tuesday at 7.30.")
+    Text("Bring your discs: we shall look at the")
+    Text("new RISC OS 3.11 applications, Draw")
+    Text("and Paint, and the Task Manager.")
+    Text("")
+    Text("Yours sincerely,")
+  }
+  .variant("document")
+  .focused()
+  .frame(width: 400, height: 290)
+  .position(x: 430, y: 153)
+  TaskManager() {
+    Text("Application tasks")
+    ProgressView("Alarm", value: 0.04, currentValueLabel: "32K")
+    ProgressView("Draw", value: 0.22, currentValueLabel: "176K")
+    ProgressView("Edit", value: 0.16, currentValueLabel: "128K")
+    ProgressView("Paint", value: 0.2, currentValueLabel: "160K")
+    Text("Memory")
+    ProgressView("Module area", value: 0.3, currentValueLabel: "240K")
+    ProgressView("Next", value: 0.08, currentValueLabel: "640K")
+    ProgressView("Free", value: 0.7, currentValueLabel: "2240K")
+  }
+  .frame(width: 320, height: 250)
+  .position(x: 168, y: 312)
+  Menu("Edit", open: true) {
+    MenuItem("Misc").submenu()
+    MenuItem("Save", shortcut: "F3").submenu()
+    MenuItem("Select").submenu()
+    MenuItem("Edit").submenu()
+    MenuItem("Display").submenu().highlighted()
+  }
+  .frame(width: 150)
+  .position(x: 395, y: 190)
+  Menu("Display", open: true) {
+    MenuItem("Font").submenu()
+    MenuItem("Font size").submenu()
+    MenuItem("Line spacing").submenu()
+    MenuItem("Margin").submenu()
+    MenuItem("Invert")
+    MenuItem("Window wrap", checked: true)
+  }
+  .frame(width: 160)
+  .position(x: 550, y: 314)
+  IconBar {
+    DiscIcon(":0")
+    DiscIcon("HardDisc4", icon: "harddisc")
+    DiscIcon("Apps", icon: "apps")
+    IconBarIcon(icon: "alarm")
+    IconBarIcon(icon: "draw")
+    IconBarIcon(icon: "edit")
+    IconBarIcon(icon: "paint")
+    IconBarIcon(icon: "palette")
+    TaskManagerIcon()
+  }
+}

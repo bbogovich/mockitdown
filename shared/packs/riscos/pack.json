@@ -1,0 +1,645 @@
+{
+  "id": "riscos",
+  "name": "RISC OS 3",
+  "framework": "Acorn RISC OS 3.11 desktop (1992), the Wimp on the Archimedes in mode 20: 640 × 512 in sixteen colours",
+  "version": "RISC OS 3.11",
+  "trademarks": "Acorn, the Acorn logo and Archimedes are trademarks of Acorn Computers Ltd; RISC OS is a trademark of RISC OS Developments Ltd.",
+  "modules": [
+    "RISCOS",
+    "Acorn",
+    "Archimedes",
+    "Wimp"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "none",
+    "wide": "none",
+    "tablet": "none",
+    "phone": "none",
+    "window": "window"
+  },
+  "sizes": {
+    "desktop": [
+      640,
+      512
+    ],
+    "wide": [
+      640,
+      512
+    ],
+    "tablet": [
+      640,
+      512
+    ],
+    "phone": [
+      640,
+      512
+    ],
+    "window": [
+      480,
+      300
+    ]
+  },
+  "tokens": {
+    "light": {
+      "bg": "#777777",
+      "surface": "#dddddd",
+      "surface-2": "#ffffff",
+      "surface-3": "#bbbbbb",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#555555",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#004499",
+      "on-accent": "#ffffff",
+      "accent-soft": "#eeeebb",
+      "danger": "#dd0000",
+      "warning": "#ffbb00",
+      "success": "#00cc00",
+      "info": "#004499",
+      "field-bg": "#ffffff",
+      "field-border": "#000000",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "\"Acorn System Font\", \"RISC OS System\", Menlo, Monaco, \"Lucida Console\", Consolas, \"Courier New\", monospace",
+      "font-mono": "\"Acorn System Font\", \"RISC OS System\", Menlo, Monaco, \"Lucida Console\", Consolas, \"Courier New\", monospace",
+      "font-size": "14px",
+      "line-height": "1.25",
+      "icon-stroke": "2",
+      "icon-size": "16px",
+      "control-h": "24px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#bbbbbb",
+      "chrome-fg": "#000000",
+      "fs-display": "20px",
+      "fw-display": "700",
+      "fs-largeTitle": "18px",
+      "fw-largeTitle": "700",
+      "fs-title": "16px",
+      "fw-title": "700",
+      "fs-title2": "15px",
+      "fw-title2": "700",
+      "fs-title3": "14px",
+      "fw-title3": "700",
+      "fs-headline": "14px",
+      "fw-headline": "700",
+      "fs-subheadline": "14px",
+      "fw-subheadline": "400",
+      "fs-body": "14px",
+      "fw-body": "400",
+      "fs-callout": "14px",
+      "fw-callout": "400",
+      "fs-footnote": "12px",
+      "fw-footnote": "400",
+      "fs-caption": "12px",
+      "fw-caption": "400",
+      "fs-caption2": "11px",
+      "fw-caption2": "400",
+      "fs-overline": "12px",
+      "fw-overline": "400",
+      "color-red": "#dd0000",
+      "color-orange": "#ffbb00",
+      "color-yellow": "#eeee00",
+      "color-green": "#00cc00",
+      "color-mint": "#00cc00",
+      "color-teal": "#558800",
+      "color-cyan": "#00bbff",
+      "color-blue": "#004499",
+      "color-indigo": "#004499",
+      "color-purple": "#004499",
+      "color-pink": "#dd0000",
+      "color-brown": "#558800",
+      "color-gray": "#999999",
+      "chart-1": "#004499",
+      "chart-2": "#dd0000",
+      "chart-3": "#00cc00",
+      "chart-4": "#ffbb00",
+      "chart-5": "#00bbff",
+      "chart-6": "#558800",
+      "callout": "#dd0000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#eeeebb",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#004499",
+      "code-str": "#dd0000",
+      "code-num": "#558800",
+      "code-comment": "#555555",
+      "code-fn": "#000000",
+      "code-type": "#004499",
+      "term-bg": "#000000",
+      "term-fg": "#ffffff",
+      "term-prompt": "#ffffff",
+      "grid-line": "#bbbbbb",
+      "map-land": "#eeeebb",
+      "map-water": "#00bbff",
+      "map-park": "#00cc00",
+      "map-road": "#ffffff",
+      "menubar-bg": "#bbbbbb",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#999999",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "none",
+      "desktop": "#777777",
+      "workarea": "#dddddd",
+      "title-focus": "#eeeebb",
+      "title-bg": "#bbbbbb",
+      "furniture": "#bbbbbb",
+      "well": "#999999",
+      "slider": "#dddddd",
+      "iconbar": "#dddddd",
+      "ink": "#000000",
+      "paper": "#ffffff",
+      "menu-title-bg": "#bbbbbb",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#ffffff",
+      "caret": "#dd0000",
+      "option-on": "#00cc00",
+      "check-on": "#004499",
+      "bump": "#00bbff",
+      "bar": "#dd0000",
+      "shade": "#555555"
+    },
+    "dark": {
+      "bg": "#777777",
+      "surface": "#dddddd",
+      "surface-2": "#ffffff",
+      "surface-3": "#bbbbbb",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#555555",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#004499",
+      "on-accent": "#ffffff",
+      "accent-soft": "#eeeebb",
+      "danger": "#dd0000",
+      "warning": "#ffbb00",
+      "success": "#00cc00",
+      "info": "#004499",
+      "field-bg": "#ffffff",
+      "field-border": "#000000",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "\"Acorn System Font\", \"RISC OS System\", Menlo, Monaco, \"Lucida Console\", Consolas, \"Courier New\", monospace",
+      "font-mono": "\"Acorn System Font\", \"RISC OS System\", Menlo, Monaco, \"Lucida Console\", Consolas, \"Courier New\", monospace",
+      "font-size": "14px",
+      "line-height": "1.25",
+      "icon-stroke": "2",
+      "icon-size": "16px",
+      "control-h": "24px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#bbbbbb",
+      "chrome-fg": "#000000",
+      "fs-display": "20px",
+      "fw-display": "700",
+      "fs-largeTitle": "18px",
+      "fw-largeTitle": "700",
+      "fs-title": "16px",
+      "fw-title": "700",
+      "fs-title2": "15px",
+      "fw-title2": "700",
+      "fs-title3": "14px",
+      "fw-title3": "700",
+      "fs-headline": "14px",
+      "fw-headline": "700",
+      "fs-subheadline": "14px",
+      "fw-subheadline": "400",
+      "fs-body": "14px",
+      "fw-body": "400",
+      "fs-callout": "14px",
+      "fw-callout": "400",
+      "fs-footnote": "12px",
+      "fw-footnote": "400",
+      "fs-caption": "12px",
+      "fw-caption": "400",
+      "fs-caption2": "11px",
+      "fw-caption2": "400",
+      "fs-overline": "12px",
+      "fw-overline": "400",
+      "color-red": "#dd0000",
+      "color-orange": "#ffbb00",
+      "color-yellow": "#eeee00",
+      "color-green": "#00cc00",
+      "color-mint": "#00cc00",
+      "color-teal": "#558800",
+      "color-cyan": "#00bbff",
+      "color-blue": "#004499",
+      "color-indigo": "#004499",
+      "color-purple": "#004499",
+      "color-pink": "#dd0000",
+      "color-brown": "#558800",
+      "color-gray": "#999999",
+      "chart-1": "#004499",
+      "chart-2": "#dd0000",
+      "chart-3": "#00cc00",
+      "chart-4": "#ffbb00",
+      "chart-5": "#00bbff",
+      "chart-6": "#558800",
+      "callout": "#dd0000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#eeeebb",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#004499",
+      "code-str": "#dd0000",
+      "code-num": "#558800",
+      "code-comment": "#555555",
+      "code-fn": "#000000",
+      "code-type": "#004499",
+      "term-bg": "#000000",
+      "term-fg": "#ffffff",
+      "term-prompt": "#ffffff",
+      "grid-line": "#bbbbbb",
+      "map-land": "#eeeebb",
+      "map-water": "#00bbff",
+      "map-park": "#00cc00",
+      "map-road": "#ffffff",
+      "menubar-bg": "#bbbbbb",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#999999",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "none",
+      "desktop": "#777777",
+      "workarea": "#dddddd",
+      "title-focus": "#eeeebb",
+      "title-bg": "#bbbbbb",
+      "furniture": "#bbbbbb",
+      "well": "#999999",
+      "slider": "#dddddd",
+      "iconbar": "#dddddd",
+      "ink": "#000000",
+      "paper": "#ffffff",
+      "menu-title-bg": "#bbbbbb",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#ffffff",
+      "caret": "#dd0000",
+      "option-on": "#00cc00",
+      "check-on": "#004499",
+      "bump": "#00bbff",
+      "bar": "#dd0000",
+      "shade": "#555555"
+    }
+  },
+  "fonts": {
+    "system": "body",
+    "small": "footnote"
+  },
+  "glyphs": {
+    "floppy": "<path fill=\"#000000\" d=\"M0.5 5h15v7h-15z\"/><path fill=\"#eeeebb\" d=\"M1 5.5h14v6h-14z\"/><path fill=\"#000000\" d=\"M2.5 7h8v1h-8z\"/><path fill=\"#dd0000\" d=\"M2.5 9h5v1h-5z\"/><path fill=\"#eeee00\" d=\"M7.5 9h3v1h-3z\"/><path fill=\"#555555\" d=\"M12 9h2v1.5h-2z\"/><path fill=\"#000000\" d=\"M12 6.5h2v1h-2z\"/>",
+    "harddisc": "<path fill=\"#000000\" d=\"M0.5 4.5h15v8h-15z\"/><path fill=\"#bbbbbb\" d=\"M1 5h14v7h-14z\"/><path fill=\"#777777\" d=\"M1 10h14v2h-14z\"/><path fill=\"#555555\" d=\"M2.5 6h7v0.5h-7z M2.5 7.5h7v0.5h-7z\"/><path fill=\"#00cc00\" d=\"M12 6.5h2v1h-2z\"/>",
+    "ramdisc": "<path fill=\"#bbbbbb\" d=\"M1.5 3.5h1v1.5h-1z M1.5 11h1v1.5h-1z M3.5 3.5h1v1.5h-1z M3.5 11h1v1.5h-1z M5.5 3.5h1v1.5h-1z M5.5 11h1v1.5h-1z M7.5 3.5h1v1.5h-1z M7.5 11h1v1.5h-1z M9.5 3.5h1v1.5h-1z M9.5 11h1v1.5h-1z M11.5 3.5h1v1.5h-1z M11.5 11h1v1.5h-1z M13.5 3.5h1v1.5h-1z M13.5 11h1v1.5h-1z\"/><path fill=\"#000000\" d=\"M0.5 5h15v6h-15z\"/><path fill=\"#555555\" d=\"M0.5 7h1v2h-1z M3 6.5h8v0.5h-8z M3 8.5h6v0.5h-6z\"/>",
+    "apps": "<path fill=\"#000000\" d=\"M1 2.5h5v2.5h-5z\"/><path fill=\"#eeeebb\" d=\"M1.5 3h4v1.5h-4z\"/><path fill=\"#000000\" d=\"M1 4h14v3h-14z\"/><path fill=\"#eeeebb\" d=\"M1.5 4.5h13v2h-13z\"/><path fill=\"#000000\" d=\"M4 0.5h1.5v9h-1.5z\"/><path fill=\"#00cc00\" d=\"M4.5 1h0.5v8h-0.5z\"/><path fill=\"#000000\" d=\"M4.5 0.5h0.5v1h-0.5z M7 1h1.5v8h-1.5z\"/><path fill=\"#dd0000\" d=\"M7.5 1.5h0.5v7h-0.5z\"/><path fill=\"#000000\" d=\"M10 0.5h1.5v9h-1.5z\"/><path fill=\"#004499\" d=\"M10.5 1h0.5v8h-0.5z\"/><path fill=\"#000000\" d=\"M1 6.5h14v8h-14z\"/><path fill=\"#eeeebb\" d=\"M1.5 7h13v7h-13z\"/><path fill=\"#558800\" d=\"M2 8h12v0.5h-12z\"/>",
+    "acorn-logo": "<path fill=\"#558800\" d=\"M7.5 0.5h1v2.5h-1z\"/><path fill=\"#000000\" d=\"M2.5 7.5C2.5 3 13.5 3 13.5 7.5z\"/><path fill=\"#558800\" d=\"M3.2 7C3.5 3.9 12.5 3.9 12.8 7z\"/><path fill=\"#000000\" d=\"M4.5 7.5C4.5 12.5 6.5 15.5 8 15.5C9.5 15.5 11.5 12.5 11.5 7.5z\"/><path fill=\"#00cc00\" d=\"M5.1 8C5.2 12 6.8 14.8 8 14.8C9.2 14.8 10.8 12 10.9 8z\"/><path fill=\"#ffffff\" d=\"M6.5 9h1v3.5h-1z\"/><path fill=\"#00cc00\" d=\"M5.5 4.5h0.75v0.75h-0.75z M7 4.5h0.75v0.75h-0.75z M8.5 4.5h0.75v0.75h-0.75z M10 4.5h0.75v0.75h-0.75z M4.5 5.75h0.75v0.75h-0.75z M6 5.75h0.75v0.75h-0.75z M7.5 5.75h0.75v0.75h-0.75z M9 5.75h0.75v0.75h-0.75z M10.5 5.75h0.75v0.75h-0.75z M12 5.75h0.75v0.75h-0.75z\"/>",
+    "palette": "<path fill=\"#000000\" d=\"M0.5 0.5h15v15h-15z\"/><path fill=\"#ffffff\" d=\"M1 1h3.5v3.5h-3.5z\"/><path fill=\"#dddddd\" d=\"M4.5 1h3.5v3.5h-3.5z\"/><path fill=\"#bbbbbb\" d=\"M8 1h3.5v3.5h-3.5z\"/><path fill=\"#999999\" d=\"M11.5 1h3.5v3.5h-3.5z\"/><path fill=\"#777777\" d=\"M1 4.5h3.5v3.5h-3.5z\"/><path fill=\"#555555\" d=\"M4.5 4.5h3.5v3.5h-3.5z\"/><path fill=\"#333333\" d=\"M8 4.5h3.5v3.5h-3.5z\"/><path fill=\"#000000\" d=\"M11.5 4.5h3.5v3.5h-3.5z\"/><path fill=\"#004499\" d=\"M1 8h3.5v3.5h-3.5z\"/><path fill=\"#eeee00\" d=\"M4.5 8h3.5v3.5h-3.5z\"/><path fill=\"#00cc00\" d=\"M8 8h3.5v3.5h-3.5z\"/><path fill=\"#dd0000\" d=\"M11.5 8h3.5v3.5h-3.5z\"/><path fill=\"#eeeebb\" d=\"M1 11.5h3.5v3.5h-3.5z\"/><path fill=\"#558800\" d=\"M4.5 11.5h3.5v3.5h-3.5z\"/><path fill=\"#ffbb00\" d=\"M8 11.5h3.5v3.5h-3.5z\"/><path fill=\"#00bbff\" d=\"M11.5 11.5h3.5v3.5h-3.5z\"/>",
+    "directory": "<path fill=\"#000000\" d=\"M1 2.5h6v3h-6z\"/><path fill=\"#eeeebb\" d=\"M1.5 3h5v2h-5z\"/><path fill=\"#000000\" d=\"M1 4.5h14v10h-14z\"/><path fill=\"#eeeebb\" d=\"M1.5 5h13v9h-13z\"/><path fill=\"#ffffff\" d=\"M1.5 5h13v0.5h-13z\"/>",
+    "application": "<path fill=\"#000000\" d=\"M1.5 2h13v12h-13z\"/><path fill=\"#dddddd\" d=\"M2 2.5h12v11h-12z\"/><path fill=\"#004499\" d=\"M2 2.5h12v2.5h-12z\"/><path fill=\"#000000\" d=\"M2 5h12v0.5h-12z\"/><path fill=\"#777777\" d=\"M3.5 7h9v0.5h-9z M3.5 9h9v0.5h-9z M3.5 11h6v0.5h-6z\"/>",
+    "file-text": "<path fill=\"#000000\" d=\"M3 1h8l2.5 2.5V15H3z\"/><path fill=\"#ffffff\" d=\"M3.5 1.5h7.3l2.2 2.2V14.5H3.5z\"/><path fill=\"#bbbbbb\" d=\"M10.5 1.5v2.5h2.5z\"/><path fill=\"#000000\" d=\"M5 5h6.5v0.5h-6.5z M5 6.5h6.5v0.5h-6.5z M5 8h6.5v0.5h-6.5z M5 9.5h6.5v0.5h-6.5z M5 11h6.5v0.5h-6.5z M5 12.5h6.5v0.5h-6.5z\"/>",
+    "file-obey": "<path fill=\"#000000\" d=\"M3 1h8l2.5 2.5V15H3z\"/><path fill=\"#ffffff\" d=\"M3.5 1.5h7.3l2.2 2.2V14.5H3.5z\"/><path fill=\"#bbbbbb\" d=\"M10.5 1.5v2.5h2.5z\"/><path fill=\"#dd0000\" d=\"M7.5 4.5h1.5v6h-1.5z M7.5 11.5h1.5v1.5h-1.5z\"/>",
+    "file-basic": "<path fill=\"#000000\" d=\"M3 1h8l2.5 2.5V15H3z\"/><path fill=\"#ffffff\" d=\"M3.5 1.5h7.3l2.2 2.2V14.5H3.5z\"/><path fill=\"#bbbbbb\" d=\"M10.5 1.5v2.5h2.5z\"/><path fill=\"#004499\" d=\"M4.5 4.5h7v2.5h-7z\"/><path fill=\"#000000\" d=\"M5 8.5h6v0.5h-6z M5 10h4v0.5h-4z M5 11.5h5.5v0.5h-5.5z\"/>",
+    "file-sprite": "<path fill=\"#000000\" d=\"M3 1h8l2.5 2.5V15H3z\"/><path fill=\"#ffffff\" d=\"M3.5 1.5h7.3l2.2 2.2V14.5H3.5z\"/><path fill=\"#bbbbbb\" d=\"M10.5 1.5v2.5h2.5z\"/><path fill=\"#00bbff\" d=\"M4.5 4.5h7v5h-7z\"/><path fill=\"#00cc00\" d=\"M4.5 9.5h7v3h-7z\"/><circle cx=\"9.5\" cy=\"6.5\" r=\"1.2\" fill=\"#eeee00\"/><path fill=\"#dd0000\" d=\"M5.5 8h2v1.5h-2z\"/>",
+    "file-draw": "<path fill=\"#000000\" d=\"M3 1h8l2.5 2.5V15H3z\"/><path fill=\"#ffffff\" d=\"M3.5 1.5h7.3l2.2 2.2V14.5H3.5z\"/><path fill=\"#bbbbbb\" d=\"M10.5 1.5v2.5h2.5z\"/><path fill=\"#dd0000\" d=\"M4.5 8h4v4h-4z\"/><circle cx=\"9.5\" cy=\"7\" r=\"2.3\" fill=\"#00bbff\"/><path fill=\"#eeee00\" d=\"M8.5 11h3v2h-3z\"/>",
+    "file-data": "<path fill=\"#000000\" d=\"M3 1h8l2.5 2.5V15H3z\"/><path fill=\"#ffffff\" d=\"M3.5 1.5h7.3l2.2 2.2V14.5H3.5z\"/><path fill=\"#bbbbbb\" d=\"M10.5 1.5v2.5h2.5z\"/><path fill=\"#999999\" d=\"M4.5 5h7v1h-7z M4.5 7h7v1h-7z M4.5 9h7v1h-7z M4.5 11h7v1h-7z\"/>",
+    "edit": "<path fill=\"#000000\" d=\"M2 9.5h7.5v5.5h-7.5z\"/><path fill=\"#004499\" d=\"M2.5 10h6.5v4.5h-6.5z\"/><path fill=\"#000000\" d=\"M4 8h3.5v1.5h-3.5z\"/><path fill=\"#00bbff\" d=\"M3 11h1v2h-1z\"/><path fill=\"#000000\" d=\"M12 0.5l3 3-7 7-3.5 1 1-3.5z\"/><path fill=\"#004499\" d=\"M12 1.9l1.6 1.6-6.1 6.1-1.6.4.4-1.6z\"/><path fill=\"#ffffff\" d=\"M13 2.9l.6.6-1.2 1.2-.6-.6z\"/>",
+    "draw": "<path fill=\"#000000\" d=\"M7 0.5h2v2.5l-4 12.5h-1.5l3.5-12.5z\"/><path fill=\"#000000\" d=\"M9 3l3 12.5h-1.5l-2.5-10z\"/><path fill=\"#000000\" d=\"M12.5 1.5l2 1-4.5 10.5-1.5 1.5-.3-2.2z\"/><path fill=\"#00cc00\" d=\"M12.7 2.2l1.1.6-4.2 9.8-.7.7-.1-1.1z\"/><circle cx=\"8\" cy=\"2\" r=\"1\" fill=\"#999999\"/>",
+    "paint": "<path fill=\"#ffffff\" d=\"M3 0.5h3l-.5 6.5h-2z\"/><path fill=\"#bbbbbb\" d=\"M3 0.5h3l-.2 1h-2.6z\"/><path fill=\"#999999\" d=\"M3 7h2.5v1.5h-2.5z\"/><path fill=\"#dd0000\" d=\"M3 8.5h2.5v7h-2.5z\"/><path fill=\"#ffffff\" d=\"M3.5 9.5h0.5v0.5h-0.5z M4.5 10.5h0.5v0.5h-0.5z M3.5 11.5h0.5v0.5h-0.5z M4.5 12.5h0.5v0.5h-0.5z M3.5 13.5h0.5v0.5h-0.5z\"/><circle cx=\"9.5\" cy=\"4\" r=\"1.6\" fill=\"#558800\"/><circle cx=\"13\" cy=\"2.5\" r=\"1.5\" fill=\"#004499\"/><circle cx=\"8.5\" cy=\"8\" r=\"1.4\" fill=\"#558800\"/><circle cx=\"13.2\" cy=\"6.5\" r=\"1.5\" fill=\"#004499\"/><circle cx=\"12.5\" cy=\"10.5\" r=\"1.5\" fill=\"#dd0000\"/><circle cx=\"9.5\" cy=\"12\" r=\"1.4\" fill=\"#558800\"/>",
+    "calc": "<path fill=\"#000000\" d=\"M2 0.5h12v15h-12z\"/><path fill=\"#eeeebb\" d=\"M2.5 1h11v14h-11z\"/><path fill=\"#000000\" d=\"M3 1.5h6.5v3h-6.5z\"/><path fill=\"#ffffff\" d=\"M3.5 2h5.5v2h-5.5z\"/><path fill=\"#000000\" d=\"M10.5 1.5h2.5v3h-2.5z\"/><path fill=\"#dd0000\" d=\"M11 2h1.5v2h-1.5z\"/><path fill=\"#000000\" d=\"M3 5.5h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M3.5 6h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M6.75 5.5h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M7.25 6h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M10.5 5.5h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M11 6h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M3 8h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M3.5 8.5h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M6.75 8h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M7.25 8.5h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M10.5 8h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M11 8.5h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M3 10.5h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M3.5 11h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M6.75 10.5h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M7.25 11h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M10.5 10.5h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M11 11h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M3 12.75h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M3.5 13.25h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M6.75 12.75h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M7.25 13.25h1.5v1h-1.5z\"/><path fill=\"#000000\" d=\"M10.5 12.75h2.5v2h-2.5z\"/><path fill=\"#555555\" d=\"M11 13.25h1.5v1h-1.5z\"/>",
+    "alarm": "<path fill=\"#000000\" d=\"M7.5 1h1v1.5h-1z\"/><path fill=\"#000000\" d=\"M8 2C4.5 2 4 6 4 9L2.5 12.5h11L12 9C12 6 11.5 2 8 2z\"/><path fill=\"#bbbbbb\" d=\"M8 2.6C5.2 2.6 4.6 6 4.6 9.1L3.6 11.9h8.8L11.4 9.1C11.4 6 10.8 2.6 8 2.6z\"/><path fill=\"#ffffff\" d=\"M6.5 3.5h1v6h-1z\"/><path fill=\"#000000\" d=\"M2.5 12.5h11v1h-11z\"/><circle cx=\"8\" cy=\"14.5\" r=\"1.2\" fill=\"#000000\"/><path fill=\"#dd0000\" d=\"M0.5 3h1v3.5h-1z M14.5 3h1v3.5h-1z M1.5 1.5h1v1h-1z M13.5 1.5h1v1h-1z\"/>",
+    "help": "<path fill=\"#004499\" d=\"M1 1h14v14h-14z\"/><path fill=\"#ffffff\" d=\"M8.6 3h2.2l-.5 2H8.1z\"/><path fill=\"#ffffff\" d=\"M7.3 6.5h2.8l-1.5 6h1.1l-.4 1.5H5.7l.4-1.5h1.1l1.1-4.5H6.9z\"/>",
+    "configure": "<path fill=\"#000000\" d=\"M4 0.5h8v7h-8z\"/><path fill=\"#999999\" d=\"M4.5 1h7v6h-7z\"/><path fill=\"#000000\" d=\"M5.5 2h5v4h-5z\"/><path fill=\"#ffffff\" d=\"M6 2.5h4v3h-4z\"/><path fill=\"#555555\" d=\"M6 7.5h4v1h-4z\"/><path fill=\"#000000\" d=\"M0.5 8.5h13v5h-13z\"/><path fill=\"#eeeebb\" d=\"M1 9h12v4h-12z\"/><path fill=\"#555555\" d=\"M1.5 10h11v0.5h-11z M1.5 11.5h11v0.5h-11z M3 12.5h7v0.5h-7z\"/><path fill=\"#000000\" d=\"M13.5 10.5h2v3h-2z\"/><path fill=\"#eeeebb\" d=\"M14 11h1v2h-1z\"/><path fill=\"#000000\" d=\"M14 9h0.5v1.5h-0.5z\"/>",
+    "printer": "<path fill=\"#000000\" d=\"M4 1h8v7h-8z\"/><path fill=\"#ffffff\" d=\"M4.5 1.5h7v6h-7z\"/><path fill=\"#000000\" d=\"M5 3h6v0.5h-6z M5 4.5h5v0.5h-5z M0.5 7h15v6.5h-15z\"/><path fill=\"#eeeebb\" d=\"M1 7.5h14v5.5h-14z\"/><path fill=\"#000000\" d=\"M2.5 9.5h11v1h-11z\"/><path fill=\"#00cc00\" d=\"M12 8h1.5v1h-1.5z\"/><path fill=\"#555555\" d=\"M1 13.5h14v1h-14z\"/>",
+    "arrow-up": "<path fill=\"#000000\" d=\"M8 1L15 8H11.5V15H4.5V8H1z\"/><path fill=\"#ffffff\" d=\"M8 2.4L12.6 7H10.5V14H5.5V7H3.4z\"/>",
+    "arrow-right": "<g transform=\"rotate(90 8 8)\"><path fill=\"#000000\" d=\"M8 1L15 8H11.5V15H4.5V8H1z\"/><path fill=\"#ffffff\" d=\"M8 2.4L12.6 7H10.5V14H5.5V7H3.4z\"/></g>",
+    "arrow-down": "<g transform=\"rotate(180 8 8)\"><path fill=\"#000000\" d=\"M8 1L15 8H11.5V15H4.5V8H1z\"/><path fill=\"#ffffff\" d=\"M8 2.4L12.6 7H10.5V14H5.5V7H3.4z\"/></g>",
+    "arrow-left": "<g transform=\"rotate(270 8 8)\"><path fill=\"#000000\" d=\"M8 1L15 8H11.5V15H4.5V8H1z\"/><path fill=\"#ffffff\" d=\"M8 2.4L12.6 7H10.5V14H5.5V7H3.4z\"/></g>",
+    "tick": "<path fill=\"#000000\" d=\"M1.5 8.5L3.5 6.5L6.5 9.5L12.5 2.5L14.5 4.5L6.5 13.5z\"/>",
+    "tool-line": "<path d=\"M2 13.5L6 3.5L10.5 10.5L14 2.5\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1\"/>",
+    "tool-polygon": "<path d=\"M2 13.5L5.5 2.5L14 5.5L11 13.5z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1\"/>",
+    "tool-curve": "<path d=\"M2 13.5C4 0 10 16 14 2.5\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1\"/>",
+    "tool-closed-curve": "<path d=\"M3 12C0.5 4 10 0.5 13 5C15.5 9 9 15.5 3 12z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1\"/>",
+    "tool-move": "<path d=\"M2 14L6.5 9.5\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1\"/><path d=\"M9.5 6.5L14 2\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1\"/><path fill=\"#000000\" d=\"M7 7h2v2h-2z\"/>",
+    "tool-rect": "<path d=\"M2.5 4.5h11v7h-11z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1\"/>",
+    "tool-ellipse": "<ellipse cx=\"8\" cy=\"8\" rx=\"6\" ry=\"4.5\" fill=\"none\" stroke=\"#000000\" stroke-width=\"1\"/>",
+    "tool-text": "<path fill=\"#000000\" d=\"M3 14L7 2h2l4 12h-2l-1-3H6l-1 3zM6.6 9.3h2.8L8 5z\"/>",
+    "tool-select": "<path fill=\"#000000\" d=\"M4 1v12.5l3-3 2.5 5 2-1-2.5-5h4.5z\"/>"
+  },
+  "period": {
+    "palette": [
+      "#ffffff",
+      "#dddddd",
+      "#bbbbbb",
+      "#999999",
+      "#777777",
+      "#555555",
+      "#333333",
+      "#000000",
+      "#004499",
+      "#eeee00",
+      "#00cc00",
+      "#dd0000",
+      "#eeeebb",
+      "#558800",
+      "#ffbb00",
+      "#00bbff"
+    ],
+    "icons": {
+      "doc": "file-text",
+      "doc.text": "file-text",
+      "folder": "directory",
+      "app": "application",
+      "archivebox": "harddisc",
+      "externaldrive": "harddisc",
+      "internaldrive": "harddisc",
+      "printer": "printer",
+      "pencil": "edit",
+      "square.and.pencil": "edit",
+      "paintbrush": "paint",
+      "palette": "palette",
+      "photo": "file-sprite",
+      "number": "calc",
+      "bell": "alarm",
+      "alarm": "alarm",
+      "gear": "configure",
+      "info.circle": "help",
+      "questionmark.circle": "help",
+      "questionmark": "help",
+      "chevron.left": "arrow-left",
+      "chevron.right": "arrow-right",
+      "chevron.up": "arrow-up",
+      "chevron.down": "arrow-down",
+      "arrow.left": "arrow-left",
+      "arrow.right": "arrow-right",
+      "arrow.up": "arrow-up",
+      "arrow.down": "arrow-down",
+      "minus": "arrow-left",
+      "plus": "arrow-right",
+      "checkmark": "tick",
+      "square": "tool-rect",
+      "circle": "tool-ellipse",
+      "textformat": "tool-text"
+    },
+    "iconFallback": "text",
+    "imagery": "dither-palette"
+  },
+  "modifiers": {
+    "focused": {
+      "attr": "state",
+      "value": "focused"
+    },
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    },
+    "submenu": {
+      "attr": "kind",
+      "value": "submenu"
+    }
+  },
+  "elements": {
+    "Desktop": {
+      "role": "canvas",
+      "doc": "The RISC OS desktop: the mid grey pinboard behind the windows, the IconBar along the bottom when left unpositioned; place windows, menus and pinned icons with .position(x:y:)",
+      "sample": "Desktop() {\n  FilerWindow(\"ADFS::HardDisc4.$\") {\n    FilerIcon(\"Documents\", icon: \"directory\")\n    FilerIcon(\"!Edit\", icon: \"edit\")\n  }\n  .frame(width: 260, height: 120)\n  .position(x: 180, y: 90)\n  IconBar {\n    DiscIcon(\":0\")\n    DiscIcon(\"HardDisc4\", icon: \"harddisc\")\n    IconBarIcon(icon: \"palette\")\n    TaskManagerIcon()\n  }\n}\n.frame(width: 440, height: 260)"
+    },
+    "IconBar": {
+      "role": "hstack",
+      "doc": "The icon bar along the bottom of the screen, light grey under a black rule: the disc and filing system icons (DiscIcon) at the left, the applications' icons (IconBarIcon) at the right, the Acorn (TaskManagerIcon) last",
+      "sample": "IconBar() {\n  DiscIcon(\":0\")\n  DiscIcon(\"HardDisc4\", icon: \"harddisc\")\n  DiscIcon(\"RAM\", icon: \"ramdisc\")\n  IconBarIcon(icon: \"edit\")\n  IconBarIcon(icon: \"palette\")\n  TaskManagerIcon()\n}\n.frame(width: 480)"
+    },
+    "IconBarIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "application"
+      },
+      "doc": "A running application's icon on the icon bar (icon: edit, draw, paint, calc, alarm, help, configure, palette); a title below it when given",
+      "sample": "IconBarIcon(icon: \"edit\")"
+    },
+    "DiscIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "floppy",
+        "kind": "device",
+        "title": ":0"
+      },
+      "doc": "A disc or filing system on the left of the icon bar, its name below: DiscIcon(\":0\") the floppy drive, DiscIcon(\"HardDisc4\", icon: \"harddisc\"), DiscIcon(\"RAM\", icon: \"ramdisc\"), DiscIcon(\"Apps\", icon: \"apps\")",
+      "sample": "DiscIcon(\"HardDisc4\", icon: \"harddisc\")"
+    },
+    "TaskManagerIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "acorn-logo"
+      },
+      "doc": "The Acorn logo at the right end of the icon bar: the Task Manager's icon",
+      "sample": "TaskManagerIcon()"
+    },
+    "FilerWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "doc": "A Filer window: the directory's path as its title, the window furniture of Window, the FilerIcon children in rows of large icons on the light grey work area",
+      "sample": "FilerWindow(\"ADFS::HardDisc4.$\") {\n  FilerIcon(\"Documents\", icon: \"directory\")\n  FilerIcon(\"!Draw\", icon: \"draw\")\n  FilerIcon(\"!Edit\", icon: \"edit\").selected()\n  FilerIcon(\"Letter\", icon: \"file-text\")\n  FilerIcon(\"Plan\", icon: \"file-draw\")\n}\n.frame(width: 420, height: 170)"
+    },
+    "FilerIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "file-text"
+      },
+      "doc": "A file, directory or application in a Filer window (or pinned on the desktop): the large icon (icon: directory, application, file-text, file-obey, file-basic, file-sprite, file-draw, file-data, or an application's own) over its name; .selected() inverts the name",
+      "sample": "FilerIcon(\"!Draw\", icon: \"draw\")"
+    },
+    "Window": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "doc": "A RISC OS window: from the left of its title bar the back and close icons, the title centred, the toggle-size icon at the right; scroll bars on the right and bottom with arrows at both ends, the adjust-size icon at the bottom right; .focused() gives the window with the input focus its cream title bar; .variant(\"document\") a white work area",
+      "sample": "Window(\"ADFS::HardDisc4.$.Letter\") {\n  Text(\"Dear Sir,\")\n  Text(\"Thank you for your letter.\")\n  Spacer()\n}\n.variant(\"document\")\n.focused()\n.frame(width: 360, height: 150)"
+    },
+    "Menu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false
+      },
+      "doc": "A RISC OS menu, popped up at the pointer by the middle button: Menu(\"Edit\", open: true) { MenuItem(…) } draws its title in a grey bar above the items; Divider() separates groups; closed, it is a menu button",
+      "sample": "Menu(\"Edit\", open: true) {\n  MenuItem(\"Misc\") { MenuItem(\"Info\"); MenuItem(\"Print\") }\n  MenuItem(\"Save\", shortcut: \"F3\").submenu()\n  MenuItem(\"Select\").submenu()\n  Divider()\n  MenuItem(\"Wordwrap\", checked: true)\n  MenuItem(\"Display\").submenu().highlighted()\n}"
+    },
+    "MenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu item, black on white: checked: true draws the tick at its left, .submenu() the arrow at its right of an item leading to a submenu or a dialogue box, .highlighted() inverts it"
+    },
+    "SaveBox": {
+      "role": "dialog",
+      "params": [
+        "message"
+      ],
+      "defaults": {
+        "variant": "save",
+        "inline": true,
+        "title": "Save as:",
+        "icon": "file-text",
+        "buttons": [
+          "OK"
+        ],
+        "primary": "OK"
+      },
+      "doc": "The save dialogue: the file's icon to drag to a Filer window, the writable name (the first argument) and OK; icon: the file type's icon",
+      "sample": "SaveBox(\"Letter\")"
+    },
+    "Dialogue": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "dialogue"
+      },
+      "doc": "A dialogue box: a window with its back and close icons and title, the icons on its light grey work area, its action buttons at the bottom right (actions:); centred on the screen, inline: true draws it in place",
+      "sample": "Dialogue(\"Screen\", inline: true) {\n  Text(\"Monitor type\")\n  HStack(spacing: 18) { OptionIcon(\"Normal\"); OptionIcon(\"VGA\", isOn: true); OptionIcon(\"Multiscan\") }\n  CheckIcon(\"Automatic mode selection\", isOn: true)\n  HStack { Text(\"Blank delay\"); Spacer(); BumpIcon(\"arrow-left\"); WritableIcon(\"Off\").frame(width: 80); BumpIcon(\"arrow-right\") }\n}\n.frame(width: 360)"
+    },
+    "ActionButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "doc": "An action button: a light grey box with a black border",
+      "sample": "ActionButton(\"Cancel\")"
+    },
+    "DefaultActionButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "default"
+      },
+      "doc": "The default action button (Return chooses it): an extra black outline round the action button",
+      "sample": "DefaultActionButton(\"OK\")"
+    },
+    "BumpIcon": {
+      "role": "button",
+      "params": [
+        "icon"
+      ],
+      "defaults": {
+        "variant": "bump"
+      },
+      "doc": "A bump icon beside a writable icon: a light blue box with a white arrow (\"arrow-left\", \"arrow-right\", \"arrow-up\", \"arrow-down\")",
+      "sample": "BumpIcon(\"arrow-right\")"
+    },
+    "OptionIcon": {
+      "role": "radio",
+      "params": [
+        "label"
+      ],
+      "doc": "An option (radio) icon: a diamond, its centre green when chosen (isOn: true)",
+      "sample": "OptionIcon(\"VGA\", isOn: true)"
+    },
+    "CheckIcon": {
+      "role": "checkbox",
+      "params": [
+        "label"
+      ],
+      "doc": "A check (option) icon: a small white square, starred in dark blue when on (isOn: true)",
+      "sample": "CheckIcon(\"Automatic mode selection\", isOn: true)"
+    },
+    "WritableIcon": {
+      "role": "textfield",
+      "params": [
+        "text"
+      ],
+      "doc": "A writable icon: white with a black border; .focused() shows the red caret",
+      "sample": "WritableIcon(\"Letter\").focused().frame(width: 160)"
+    },
+    "Slider": {
+      "role": "slider",
+      "params": [
+        "label"
+      ],
+      "doc": "A slider: a red bar in a white box with a black border, as in !Configure",
+      "sample": "Slider(\"Volume\", value: 0.6).frame(width: 220)"
+    },
+    "TaskManager": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "Task Manager"
+      },
+      "doc": "The Task Manager's window (the Acorn icon's Task display): the application tasks, then the memory, each a ProgressView with its size as currentValueLabel and a red bar",
+      "sample": "TaskManager() {\n  Text(\"Application tasks\")\n  ProgressView(\"Edit\", value: 0.25, currentValueLabel: \"128K\")\n  ProgressView(\"Draw\", value: 0.3, currentValueLabel: \"160K\")\n  Text(\"Next\")\n  ProgressView(\"Free\", value: 0.6, currentValueLabel: \"1856K\")\n}\n.frame(width: 340, height: 190)"
+    },
+    "ErrorBox": {
+      "role": "dialog",
+      "params": [
+        "message"
+      ],
+      "defaults": {
+        "variant": "error",
+        "title": "Error from Filer",
+        "buttons": [
+          "OK",
+          "Cancel"
+        ],
+        "primary": "OK"
+      },
+      "doc": "An error box: \"Error from …\" as its title, the message centred, OK and Cancel; centred on the screen, inline: true draws it in place",
+      "sample": "ErrorBox(\"Disc not present\", title: \"Error from Filer\", inline: true)"
+    },
+    "Toolbox": {
+      "role": "vstack",
+      "doc": "Draw's toolbox down the left of its window: ActionButton(icon:) children (tool-line, tool-polygon, tool-curve, tool-closed-curve, tool-move, tool-rect, tool-ellipse, tool-text, tool-select); .selected() marks the tool in use",
+      "sample": "Toolbox() {\n  ActionButton(icon: \"tool-line\")\n  ActionButton(icon: \"tool-rect\").selected()\n  ActionButton(icon: \"tool-ellipse\")\n  ActionButton(icon: \"tool-text\")\n  ActionButton(icon: \"tool-select\")\n}"
+    }
+  }
+}

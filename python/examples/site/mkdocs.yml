@@ -96,6 +96,7 @@ nav:
         - Amiga Workbench 1.3 (1988): retro/amiga.md
         - Apple IIgs GS/OS (1988): retro/gsos.md
         - NeXTSTEP (1989): retro/nextstep.md
+        - Acorn RISC OS 3 (1991): retro/riscos.md
         - Windows 3.1 (1992): retro/win31.md
         - Windows 95 (1995): retro/win95.md
         - Mac OS 8–9, Platinum (1997): retro/macos9.md
@@ -148,6 +149,7 @@ nav:
           - Amiga Workbench: reference/amiga.md
           - GS/OS (Apple IIgs): reference/gsos.md
           - NeXTSTEP: reference/nextstep.md
+          - RISC OS 3: reference/riscos.md
           - Windows 3.1: reference/win31.md
           - Windows 95: reference/win95.md
           - Mac OS 9 (Platinum): reference/macos9.md

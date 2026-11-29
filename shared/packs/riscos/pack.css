@@ -1,0 +1,359 @@
+/* mockitdown pack: riscos — the Acorn RISC OS 3.11 desktop (1992) on the Archimedes.
+ *
+ * Mode 20: the 640 × 512 screen in sixteen colours, one pixel one point. Only the Wimp's sixteen colours are
+ * painted: the mid grey desktop (pinboard), light grey work areas and icon bar, light grey title bars (cream for
+ * the window with the input focus), window furniture in light grey with black outlines, scroll bars with a light
+ * grey slider in a mid grey well. Windows have the back and close icons at the left of the title bar and the
+ * toggle-size icon at its right, scroll bars down the right and along the bottom with arrows at both ends and the
+ * adjust-size icon at the bottom right. Menus pop up at the pointer: the title in a light grey bar, the items black
+ * on white, a tick before a chosen item and an arrow after one that leads on. Option icons are diamonds with a
+ * green centre, check icons squares starred in dark blue, bump icons light blue, the caret red. Icons are the
+ * pack's glyphs in the Wimp colours. RISC OS 3 had one look: the dark appearance repeats the light one.
+ */
+
+/* ---------- frame, type and the window furniture's drawings ---------- */
+.mkd-pack-riscos .mkd-frame {
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 18px;
+  --ro-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M3.5 3.5h9v9h-9z' fill='%23555555' stroke='%23000'/%3E%3Cpath d='M7.5 7.5h9v9h-9z' fill='%23bbbbbb' stroke='%23000'/%3E%3C/svg%3E") 0 0 / 20px 20px no-repeat;
+  --ro-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M4.5 6.5l2-2 3.5 3.5 3.5-3.5 2 2-3.5 3.5 3.5 3.5-2 2-3.5-3.5-3.5 3.5-2-2 3.5-3.5z' fill='%23bbbbbb' stroke='%23000'/%3E%3C/svg%3E") 21px 0 / 20px 20px no-repeat;
+  --ro-toggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M3.5 3.5h7v7h-7z' fill='%23bbbbbb' stroke='%23000'/%3E%3Cpath d='M7.5 7.5h9v9h-9z' fill='%23555555' stroke='%23000'/%3E%3C/svg%3E") 1px 0 / 20px 20px no-repeat;
+  --ro-adjust: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M3.5 3.5h13v13h-13z' fill='%23bbbbbb' stroke='%23000'/%3E%3Cpath d='M3.5 9.5h7v7' fill='none' stroke='%23000'/%3E%3C/svg%3E") 1px 1px / 20px 20px no-repeat;
+  --ro-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M10 3.5l6.5 6.5h-3.5v6.5h-6v-6.5h-3.5z' fill='%23bbbbbb' stroke='%23000'/%3E%3C/svg%3E") 50% 0 / 20px 20px no-repeat;
+  --ro-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M10 16.5l6.5-6.5h-3.5v-6.5h-6v6.5h-3.5z' fill='%23bbbbbb' stroke='%23000'/%3E%3C/svg%3E") 50% 100% / 20px 20px no-repeat;
+  --ro-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M3.5 10l6.5-6.5v3.5h6.5v6h-6.5v3.5z' fill='%23bbbbbb' stroke='%23000'/%3E%3C/svg%3E") 0 50% / 20px 20px no-repeat;
+  --ro-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M16.5 10l-6.5-6.5v3.5h-6.5v6h6.5v3.5z' fill='%23bbbbbb' stroke='%23000'/%3E%3C/svg%3E") 100% 50% / 20px 20px no-repeat;
+  --ro-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M14 8l-6-6v3h-6v6h6v3z' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E") 50% 50% / 14px 14px no-repeat;
+}
+/* the whole screen keeps all 640 x 512 points: the monitor's bezel is drawn outside it (R-DEV-001.C4) */
+.mkd-pack-riscos .mkd-frame[data-chrome="none"] { border: 0; outline: 6px solid var(--mkd-ink); }
+.mkd-pack-riscos .mkd-frame[data-chrome="window"] { border: 1px solid var(--mkd-ink); background: var(--mkd-workarea); box-shadow: none; }
+.mkd-pack-riscos .mkd-frame .mkd-screen { background: var(--mkd-workarea); color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-text { color: inherit; }
+
+/* ---------- window chrome (device "window"): a RISC OS title bar ---------- */
+.mkd-pack-riscos .mkd-chrome--window { position: relative; height: 21px; padding: 0 21px 0 42px; gap: 0; border: 0; border-bottom: 1px solid var(--mkd-ink); background: var(--mkd-title-focus); color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-chrome--window i[data-btn] { display: none; }
+.mkd-pack-riscos .mkd-chrome--window::before { content: ""; position: absolute; left: 0; top: 0; width: 42px; height: 20px; background: var(--ro-back), var(--ro-close), linear-gradient(var(--mkd-ink), var(--mkd-ink)) 20px 0 / 1px 100% no-repeat, linear-gradient(var(--mkd-ink), var(--mkd-ink)) 41px 0 / 1px 100% no-repeat, var(--mkd-furniture); }
+.mkd-pack-riscos .mkd-chrome--window .mkd-chrome__title { flex: 1 1 auto; justify-content: center; }
+.mkd-pack-riscos .mkd-chrome--window .mkd-chrome__title-text { font: 400 14px/20px var(--mkd-font); white-space: nowrap; }
+
+/* ---------- the desktop (pinboard) and the icon bar ---------- */
+.mkd-pack-riscos .mkd-canvas[data-el="Desktop"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 0;
+  background: var(--mkd-desktop);
+  color: var(--mkd-ink);
+}
+/* the icon bar runs along the bottom of the screen when left unpositioned */
+.mkd-pack-riscos .mkd-canvas[data-el="Desktop"] > .mkd-hstack[data-el="IconBar"]:not([data-positioned]) { margin-top: auto; align-self: stretch; }
+.mkd-pack-riscos .mkd-hstack[data-el="IconBar"] {
+  flex: none;
+  box-sizing: border-box;
+  height: 68px;
+  padding: 0 10px 2px;
+  gap: 14px;
+  align-items: flex-end;
+  border-top: 1px solid var(--mkd-ink);
+  background: var(--mkd-iconbar);
+  color: var(--mkd-ink);
+}
+/* discs and filing systems at the left, the applications at the right, the Acorn last */
+.mkd-pack-riscos .mkd-hstack[data-el="IconBar"] > .mkd-label[data-kind="device"] + .mkd-label:not([data-kind="device"]) { margin-left: auto; }
+
+/* ---------- icons: a large sprite over its name ---------- */
+.mkd-pack-riscos .mkd-label:is([data-el="IconBarIcon"], [data-el="DiscIcon"], [data-el="TaskManagerIcon"], [data-el="FilerIcon"]) {
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1px;
+  min-height: 0;
+  color: var(--mkd-ink);
+  font: 400 14px/16px var(--mkd-font);
+  text-align: center;
+}
+.mkd-pack-riscos .mkd-label[data-el] > .mkd-label__icon { width: 34px; height: 34px; color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-label[data-el] > .mkd-label__icon .mkd-icon { width: 34px; height: 34px; }
+.mkd-pack-riscos .mkd-label:is([data-el="IconBarIcon"], [data-el="DiscIcon"], [data-el="TaskManagerIcon"], [data-el="FilerIcon"]) > .mkd-label__title { padding: 0 2px; color: var(--mkd-ink); white-space: nowrap; }
+.mkd-pack-riscos .mkd-hstack[data-el="IconBar"] > .mkd-label { padding-bottom: 4px; }
+.mkd-pack-riscos .mkd-hstack[data-el="IconBar"] > .mkd-label:not(:has(> .mkd-label__title)) { padding-bottom: 12px; }
+.mkd-pack-riscos .mkd-label[data-el="DiscIcon"] > .mkd-label__icon { width: 46px; height: 34px; }
+.mkd-pack-riscos .mkd-label[data-el="DiscIcon"] > .mkd-label__icon .mkd-icon { width: 46px; height: 46px; margin-top: -6px; }
+.mkd-pack-riscos .mkd-label[data-el="TaskManagerIcon"] > .mkd-label__icon { width: 40px; height: 42px; }
+.mkd-pack-riscos .mkd-label[data-el="TaskManagerIcon"] > .mkd-label__icon .mkd-icon { width: 42px; height: 42px; }
+/* a selected icon has its name inverted */
+.mkd-pack-riscos .mkd-label[data-selected="true"] > .mkd-label__title { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+
+/* ---------- windows: title bar furniture, scroll bars, the adjust-size icon ---------- */
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"]) { position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-workarea); color: var(--mkd-ink); box-shadow: none; overflow: hidden; }
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"]) > .mkd-card__header {
+  position: relative;
+  flex: none;
+  justify-content: center;
+  height: 21px;
+  box-sizing: border-box;
+  padding: 0 21px 0 42px;
+  gap: 0;
+  border: 0;
+  border-bottom: 1px solid var(--mkd-ink);
+  background: var(--mkd-title-bg);
+  color: var(--mkd-ink);
+}
+.mkd-pack-riscos .mkd-card[data-state="focused"] > .mkd-card__header { background: var(--mkd-title-focus); }
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"]) > .mkd-card__header .mkd-card__titles { flex: 0 1 auto; min-width: 0; align-items: center; }
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"]) > .mkd-card__header .mkd-card__title { color: inherit; font: 400 14px/20px var(--mkd-font); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"]) > .mkd-card__header .mkd-card__subtitle { display: none; }
+/* the back and close icons at the left, the toggle-size icon at the right */
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"]) > .mkd-card__header::before { content: ""; position: absolute; left: 0; top: 0; width: 42px; height: 20px; box-sizing: border-box; border-right: 1px solid var(--mkd-ink); background: var(--ro-back), var(--ro-close), linear-gradient(var(--mkd-ink), var(--mkd-ink)) 20px 0 / 1px 100% no-repeat, var(--mkd-furniture); }
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"]) > .mkd-card__header::after { content: ""; position: absolute; right: 0; top: 0; width: 21px; height: 20px; box-sizing: border-box; border-left: 1px solid var(--mkd-ink); background: var(--ro-toggle), var(--mkd-furniture); }
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"]) > .mkd-card__body { flex: 1 1 auto; min-height: 0; gap: 4px; padding: 6px 27px 27px 8px; background: var(--mkd-workarea); overflow: hidden; }
+.mkd-pack-riscos .mkd-card[data-variant="document"] > .mkd-card__body { background: var(--mkd-paper); }
+/* the scroll bars: an arrow at each end of a mid grey well holding the light grey slider */
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"])::before,
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"])::after,
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"]) > .mkd-card__body::after { content: ""; position: absolute; z-index: 2; box-sizing: border-box; }
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"])::before {
+  top: 21px;
+  right: 0;
+  bottom: 21px;
+  width: 21px;
+  border-left: 1px solid var(--mkd-ink);
+  background:
+    var(--ro-up),
+    var(--ro-down),
+    linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 20px / 100% 1px no-repeat,
+    linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 calc(100% - 20px) / 100% 1px no-repeat,
+    linear-gradient(var(--mkd-slider), var(--mkd-slider)) 4px 25px / 12px calc(45% - 2px) no-repeat,
+    linear-gradient(var(--mkd-ink), var(--mkd-ink)) 3px 24px / 14px 45% no-repeat,
+    linear-gradient(var(--mkd-furniture), var(--mkd-furniture)) 0 0 / 100% 20px no-repeat,
+    linear-gradient(var(--mkd-furniture), var(--mkd-furniture)) 0 100% / 100% 20px no-repeat,
+    var(--mkd-well);
+}
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"])::after {
+  left: 0;
+  right: 20px;
+  bottom: 0;
+  height: 21px;
+  border-top: 1px solid var(--mkd-ink);
+  background:
+    var(--ro-left),
+    var(--ro-right),
+    linear-gradient(var(--mkd-ink), var(--mkd-ink)) 20px 0 / 1px 100% no-repeat,
+    linear-gradient(var(--mkd-ink), var(--mkd-ink)) calc(100% - 20px) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--mkd-slider), var(--mkd-slider)) 25px 4px / calc(60% - 2px) 12px no-repeat,
+    linear-gradient(var(--mkd-ink), var(--mkd-ink)) 24px 3px / 60% 14px no-repeat,
+    linear-gradient(var(--mkd-furniture), var(--mkd-furniture)) 0 0 / 20px 100% no-repeat,
+    linear-gradient(var(--mkd-furniture), var(--mkd-furniture)) 100% 0 / 20px 100% no-repeat,
+    var(--mkd-well);
+}
+.mkd-pack-riscos .mkd-card:is([data-el="Window"], [data-el="FilerWindow"], [data-el="TaskManager"]) > .mkd-card__body::after { right: 0; bottom: 0; width: 21px; height: 21px; border-top: 1px solid var(--mkd-ink); border-left: 1px solid var(--mkd-ink); background: var(--ro-adjust), var(--mkd-furniture); }
+/* the Filer's large-icon view: rows of icons on the work area */
+.mkd-pack-riscos .mkd-card[data-el="FilerWindow"] > .mkd-card__body { display: grid; grid-template-columns: repeat(auto-fill, 96px); grid-auto-rows: 56px; align-content: start; justify-content: start; gap: 2px 0; padding: 6px 25px 25px 4px; }
+.mkd-pack-riscos .mkd-card[data-el="FilerWindow"] > .mkd-card__body > .mkd-label { justify-self: center; justify-content: flex-start; }
+/* a plain card or group: a black rule round the light grey */
+.mkd-pack-riscos .mkd-card:where(:not([data-el="Window"]):not([data-el="FilerWindow"]):not([data-el="TaskManager"])) { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-workarea); color: var(--mkd-ink); box-shadow: none; }
+
+/* ---------- the Task Manager: name, size and a red bar per task ---------- */
+.mkd-pack-riscos .mkd-card[data-el="TaskManager"] > .mkd-card__body { gap: 2px; }
+.mkd-pack-riscos .mkd-card[data-el="TaskManager"] > .mkd-card__body > .mkd-text { margin-top: 4px; font-weight: 700; }
+.mkd-pack-riscos .mkd-progress { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(80px, 1.2fr); align-items: center; gap: 8px; }
+.mkd-pack-riscos .mkd-progress__label { grid-column: 1; color: var(--mkd-ink); font-weight: 400; }
+.mkd-pack-riscos .mkd-progress__value { grid-column: 2; grid-row: 1; color: var(--mkd-ink); text-align: right; }
+.mkd-pack-riscos .mkd-progress__track { grid-column: 3; grid-row: 1; height: 12px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-riscos .mkd-progress__bar { border-radius: 0; background: var(--mkd-bar); }
+.mkd-pack-riscos .mkd-progress:not(:has(.mkd-progress__value)) { grid-template-columns: minmax(0, auto) minmax(80px, 1fr); }
+.mkd-pack-riscos .mkd-progress:not(:has(.mkd-progress__value)) .mkd-progress__track { grid-column: 2; }
+.mkd-pack-riscos .mkd-progress:not(:has(.mkd-progress__label)) .mkd-progress__track { grid-column: 1 / -1; }
+.mkd-pack-riscos :is(.mkd-progress__min, .mkd-progress__max) { display: none; }
+
+/* ---------- menus: the title in a light grey bar, the items black on white ---------- */
+.mkd-pack-riscos .mkd-menu[data-open="true"] { display: inline-flex; flex-direction: column; align-items: stretch; }
+.mkd-pack-riscos .mkd-menu[data-open="true"] > .mkd-menu__trigger { display: flex; justify-content: center; height: 24px; min-width: 0; padding: 0 12px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-menu-title-bg); color: var(--mkd-ink); box-shadow: none; font: 400 14px/22px var(--mkd-font); }
+.mkd-pack-riscos .mkd-menu .mkd-button__caret { display: none; }
+.mkd-pack-riscos .mkd-menu[data-open="true"] > .mkd-menu__popup { position: static; margin: 0; border-top: 0; }
+.mkd-pack-riscos :is(.mkd-menu__popup, .mkd-select__popup) { min-width: 130px; padding: 0; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: none; }
+.mkd-pack-riscos .mkd-menuitem { position: relative; min-height: 22px; padding: 0 26px 0 20px; gap: 12px; border-radius: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); font: 400 14px/22px var(--mkd-font); }
+.mkd-pack-riscos .mkd-menuitem:where([data-selected="true"], [data-state="hover"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-riscos .mkd-menuitem:where([data-state="disabled"], [data-disabled="true"]) { opacity: 1; color: var(--mkd-menu-fg-3); }
+.mkd-pack-riscos .mkd-menuitem__check { position: absolute; left: 3px; width: 14px; color: inherit; }
+.mkd-pack-riscos .mkd-menuitem__check .mkd-icon { width: 14px; height: 14px; }
+.mkd-pack-riscos :is(.mkd-menuitem__icon, .mkd-menuitem__shortcut) { color: inherit; }
+.mkd-pack-riscos .mkd-menuitem__shortcut { margin-left: auto; font: 400 14px/22px var(--mkd-font); }
+/* the arrow of an item leading to a submenu or a dialogue box, white on the menu's right edge */
+.mkd-pack-riscos .mkd-menuitem__chevron { position: absolute; right: 4px; top: 4px; display: block; width: 14px; height: 14px; line-height: 0; }
+.mkd-pack-riscos .mkd-menuitem__chevron .mkd-icon { width: 14px; height: 14px; }
+.mkd-pack-riscos .mkd-menuitem[data-kind="submenu"]::after { content: ""; position: absolute; right: 4px; top: 4px; width: 14px; height: 14px; background: var(--ro-arrow); }
+.mkd-pack-riscos .mkd-menu__popup > .mkd-divider { height: 0; margin: 2px 0; border: 0; border-top: 2px dashed var(--mkd-ink); background: none; }
+.mkd-pack-riscos .mkd-select__option { min-height: 22px; border-radius: 0; color: var(--mkd-menu-fg); }
+.mkd-pack-riscos .mkd-select__option:where([aria-selected="true"], [data-state="hover"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+
+/* ---------- action buttons, the default action button, bump icons ---------- */
+.mkd-pack-riscos .mkd-button { position: relative; height: 24px; min-width: 56px; padding: 0 12px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-workarea); color: var(--mkd-ink); box-shadow: none; font: 400 14px/1 var(--mkd-font); }
+.mkd-pack-riscos .mkd-button:where([data-variant]) { background: var(--mkd-workarea); color: var(--mkd-ink); border-color: var(--mkd-ink); }
+/* the default action button: an extra black outline round it */
+.mkd-pack-riscos .mkd-button:is([data-variant="default"], [data-variant="primary"], [data-variant="borderedProminent"]) { margin: 3px; box-shadow: 0 0 0 2px var(--mkd-workarea), 0 0 0 3px var(--mkd-ink); }
+.mkd-pack-riscos .mkd-button:where([data-selected="true"], [data-pressed="true"], [data-state="pressed"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-riscos .mkd-button:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-shade); }
+.mkd-pack-riscos .mkd-button:where([data-icon-only="true"]) { min-width: 0; padding: 0 4px; }
+.mkd-pack-riscos .mkd-button .mkd-icon { width: 16px; height: 16px; }
+/* a picture button whose icon RISC OS lacked grows to hold the word */
+.mkd-pack-riscos .mkd-button:where([data-icon-only="true"]):has(.mkd-icon--text) { width: auto; padding: 0 8px; }
+.mkd-pack-riscos .mkd-button .mkd-icon--text { width: auto; height: auto; font: 400 14px/1 var(--mkd-font); }
+.mkd-pack-riscos .mkd-button__caret { display: none; }
+.mkd-pack-riscos .mkd-button[data-variant="bump"] { width: 24px; min-width: 0; height: 24px; padding: 0; justify-content: center; background: var(--mkd-bump); }
+.mkd-pack-riscos .mkd-grid > .mkd-button { justify-self: stretch; min-width: 0; padding: 0 2px; }
+.mkd-pack-riscos .mkd-link { color: var(--mkd-accent); text-decoration: underline; }
+/* Draw's toolbox down the left of its window, the tool in use inverted */
+.mkd-pack-riscos .mkd-vstack[data-el="Toolbox"] { flex: none; gap: 0; padding: 2px; border: 1px solid var(--mkd-ink); background: var(--mkd-workarea); }
+.mkd-pack-riscos .mkd-vstack[data-el="Toolbox"] > .mkd-button { width: 34px; height: 30px; min-width: 0; margin: 0 0 -1px; padding: 0; justify-content: center; }
+.mkd-pack-riscos .mkd-vstack[data-el="Toolbox"] > .mkd-button .mkd-icon { width: 22px; height: 22px; }
+.mkd-pack-riscos .mkd-vstack[data-el="Toolbox"] > .mkd-button[data-selected="true"] .mkd-icon :not([fill="none"]) { fill: var(--mkd-paper); }
+.mkd-pack-riscos .mkd-vstack[data-el="Toolbox"] > .mkd-button[data-selected="true"] .mkd-icon [stroke] { stroke: var(--mkd-paper); }
+
+/* ---------- dialogue boxes, the save box and error boxes ---------- */
+.mkd-pack-riscos .mkd-scrim { background: transparent; }
+.mkd-pack-riscos .mkd-dialog { position: relative; gap: 8px; width: min(420px, 100%); padding: 0 12px 12px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-workarea); color: var(--mkd-ink); box-shadow: none; }
+/* the title bar across the top of the box */
+.mkd-pack-riscos .mkd-dialog__header { justify-content: center; height: 21px; margin: 0 -12px; padding: 0 8px; box-sizing: border-box; border-bottom: 1px solid var(--mkd-ink); background: var(--mkd-title-focus); }
+.mkd-pack-riscos .mkd-dialog__title { color: inherit; font: 400 14px/20px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-riscos .mkd-dialog__close { display: none; }
+.mkd-pack-riscos :is(.mkd-dialog__message, .mkd-dialog__body) { color: var(--mkd-ink); white-space: pre-line; }
+.mkd-pack-riscos .mkd-dialog__body { display: flex; flex-direction: column; gap: 8px; }
+.mkd-pack-riscos .mkd-dialog__actions { justify-content: flex-end; gap: 12px; padding-top: 4px; }
+.mkd-pack-riscos .mkd-dialog__icon { color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-dialog__icon .mkd-icon { width: 34px; height: 34px; }
+/* a dialogue box is a window: its back and close icons left of the title */
+.mkd-pack-riscos .mkd-dialog[data-variant="dialogue"] { width: 380px; max-width: 100%; }
+.mkd-pack-riscos .mkd-dialog[data-variant="dialogue"] > .mkd-dialog__header { position: relative; padding: 0 8px 0 42px; background: var(--mkd-title-bg); }
+.mkd-pack-riscos .mkd-dialog[data-variant="dialogue"] > .mkd-dialog__header::before { content: ""; position: absolute; left: 0; top: 0; width: 42px; height: 20px; box-sizing: border-box; border-right: 1px solid var(--mkd-ink); background: var(--ro-back), var(--ro-close), linear-gradient(var(--mkd-ink), var(--mkd-ink)) 20px 0 / 1px 100% no-repeat, var(--mkd-furniture); }
+/* the save box: the file's icon above the writable name and OK */
+.mkd-pack-riscos .mkd-dialog[data-variant="save"] { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 6px; align-items: center; width: 250px; max-width: 100%; }
+.mkd-pack-riscos .mkd-dialog[data-variant="save"] > .mkd-dialog__header { grid-column: 1 / -1; grid-row: 1; }
+.mkd-pack-riscos .mkd-dialog[data-variant="save"] > .mkd-dialog__icon { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+.mkd-pack-riscos .mkd-dialog[data-variant="save"] > .mkd-dialog__message { grid-column: 1; grid-row: 3; height: 24px; box-sizing: border-box; padding: 0 4px; border: 1px solid var(--mkd-ink); background: var(--mkd-field-bg); font: 400 14px/22px var(--mkd-font); white-space: nowrap; overflow: hidden; }
+.mkd-pack-riscos .mkd-dialog[data-variant="save"] > .mkd-dialog__body { grid-column: 1 / -1; }
+.mkd-pack-riscos .mkd-dialog[data-variant="save"] > .mkd-dialog__actions { grid-column: 2; grid-row: 3; padding: 0; }
+.mkd-pack-riscos .mkd-dialog[data-variant="save"] .mkd-dialog__actions > .mkd-button { min-width: 44px; }
+/* an error box: the message centred above OK and Cancel */
+.mkd-pack-riscos .mkd-dialog[data-variant="error"] { width: 400px; max-width: 100%; }
+.mkd-pack-riscos .mkd-dialog[data-variant="error"] > .mkd-dialog__message { padding: 10px 8px 4px; text-align: center; }
+.mkd-pack-riscos .mkd-dialog[data-variant="error"] > .mkd-dialog__actions { justify-content: center; }
+
+/* ---------- writable icons, option icons, check icons ---------- */
+.mkd-pack-riscos .mkd-field { gap: 2px; min-width: 60px; }
+.mkd-pack-riscos :is(.mkd-field__label, .mkd-field__helper) { color: var(--mkd-ink); font-weight: 400; font-size: 14px; }
+.mkd-pack-riscos .mkd-field__control { min-height: 24px; padding: 0 4px; border: 1px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-field-bg); box-shadow: none; color: var(--mkd-ink); font-family: var(--mkd-font); }
+.mkd-pack-riscos .mkd-field:where([data-state="focused"]) .mkd-field__control { border-color: var(--mkd-field-border); box-shadow: none; }
+/* the caret: a red bar */
+.mkd-pack-riscos .mkd-field:where([data-state="focused"]) .mkd-field__input::after { content: ""; display: inline-block; width: 2px; height: 18px; margin-left: 1px; vertical-align: -4px; background: var(--mkd-caret); }
+.mkd-pack-riscos .mkd-field__input[data-placeholder="true"] { color: var(--mkd-shade); }
+.mkd-pack-riscos .mkd-field__icon { color: var(--mkd-ink); }
+.mkd-pack-riscos :is(.mkd-checkbox, .mkd-radio) { gap: 8px; color: var(--mkd-ink); }
+/* an option icon: a diamond, its centre green when chosen */
+.mkd-pack-riscos .mkd-radio__dot { width: 13px; height: 13px; margin: 3px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; transform: rotate(45deg); }
+.mkd-pack-riscos .mkd-radio:where([data-checked="true"]) .mkd-radio__dot { border-color: var(--mkd-ink); background: linear-gradient(var(--mkd-option-on), var(--mkd-option-on)) 50% 50% / 5px 5px no-repeat, var(--mkd-paper); }
+.mkd-pack-riscos .mkd-radio:where([data-checked="true"]) .mkd-radio__dot::after { display: none; }
+/* a check icon: a white square, starred in dark blue when on (a switch is drawn as one, below) */
+.mkd-pack-riscos .mkd-checkbox__box { width: 18px; height: 18px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-checkbox__box .mkd-icon { display: none; }
+.mkd-pack-riscos .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box,
+.mkd-pack-riscos .mkd-toggle:where([data-on="true"]) .mkd-toggle__track {
+  border-color: var(--mkd-ink);
+  background:
+    linear-gradient(45deg, transparent 0 44%, var(--mkd-check-on) 44% 56%, transparent 56%) 50% 50% / 12px 12px no-repeat,
+    linear-gradient(-45deg, transparent 0 44%, var(--mkd-check-on) 44% 56%, transparent 56%) 50% 50% / 12px 12px no-repeat,
+    linear-gradient(var(--mkd-check-on), var(--mkd-check-on)) 50% 50% / 12px 2px no-repeat,
+    linear-gradient(var(--mkd-check-on), var(--mkd-check-on)) 50% 50% / 2px 12px no-repeat,
+    var(--mkd-paper);
+}
+.mkd-pack-riscos :where(.mkd-checkbox, .mkd-radio, .mkd-field):where([data-state="disabled"]) { opacity: 1; color: var(--mkd-shade); }
+
+/* ---------- sliders: a red bar in a white box ---------- */
+.mkd-pack-riscos .mkd-slider { gap: 6px; min-width: 100px; color: var(--mkd-ink); }
+.mkd-pack-riscos :is(.mkd-slider__label, .mkd-slider__min, .mkd-slider__max, .mkd-slider__value) { color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-slider__track { height: 14px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-riscos .mkd-slider__fill { top: 0; height: 100%; border-radius: 0; background: var(--mkd-bar); }
+.mkd-pack-riscos .mkd-slider__thumb { display: none; }
+.mkd-pack-riscos .mkd-slider__ticks { display: none; }
+/* a stepper is a writable number between two bump icons */
+.mkd-pack-riscos .mkd-stepper { gap: 4px; color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-stepper__buttons { display: contents; }
+.mkd-pack-riscos .mkd-stepper__divider { display: none; }
+.mkd-pack-riscos .mkd-stepper__button { order: 1; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-bump); color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-stepper__button[data-step="up"] { order: 3; }
+.mkd-pack-riscos .mkd-stepper__value { order: 2; min-width: 48px; height: 22px; box-sizing: border-box; padding: 0 4px; border: 1px solid var(--mkd-ink); background: var(--mkd-paper); text-align: center; line-height: 20px; }
+.mkd-pack-riscos .mkd-stepper__label { order: 0; margin-right: 6px; }
+.mkd-pack-riscos .mkd-stepper__button .mkd-icon { width: 14px; height: 14px; }
+
+/* ---------- lists, tables, swatches, the rest ---------- */
+.mkd-pack-riscos .mkd-list { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-riscos .mkd-listitem { min-height: 20px; padding: 0 6px; gap: 6px; border-bottom: 0; color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-listitem:where([data-selected="true"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-riscos :is(.mkd-listitem__subtitle, .mkd-listitem__trailing, .mkd-leading-icon) { color: inherit; }
+.mkd-pack-riscos :is(.mkd-list__header, .mkd-section__header) { color: var(--mkd-ink); font-weight: 700; }
+.mkd-pack-riscos .mkd-table-wrap { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-riscos .mkd-table :is(th, td) { padding: 1px 6px; border-bottom: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-table th { border-bottom: 1px solid var(--mkd-ink); background: var(--mkd-workarea); font-weight: 400; }
+.mkd-pack-riscos .mkd-table tr[aria-selected="true"] td { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-riscos .mkd-swatches__items { gap: 0; }
+.mkd-pack-riscos .mkd-swatches__swatch { width: 24px; height: 20px; margin: 0 -1px 0 0; border: 1px solid var(--mkd-ink); border-radius: 0; box-shadow: none; }
+.mkd-pack-riscos .mkd-swatches__swatch[aria-selected="true"] { outline: 2px solid var(--mkd-ink); outline-offset: 1px; }
+.mkd-pack-riscos .mkd-divider { height: 1px; border: 0; background: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-hstack > .mkd-divider { width: 1px; height: auto; }
+.mkd-pack-riscos .mkd-canvas:not([data-el="Desktop"]) { border: 1px solid var(--mkd-ink); background: var(--mkd-paper); }
+.mkd-pack-riscos .mkd-chip { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-workarea); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-riscos .mkd-badge { border-radius: 0; background: var(--mkd-danger); color: var(--mkd-paper); }
+.mkd-pack-riscos .mkd-kbd__key { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-workarea); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-riscos .mkd-tooltip__bubble { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-accent-soft); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-riscos .mkd-code { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-code-bg); color: var(--mkd-code-fg); }
+.mkd-pack-riscos .mkd-code, .mkd-pack-riscos .mkd-code * { font-family: var(--mkd-font-mono); }
+.mkd-pack-riscos .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+.mkd-pack-riscos :is(.mkd-code__prompt, .mkd-code__cmd) { color: var(--mkd-term-prompt); font-weight: 400; }
+.mkd-pack-riscos .mkd-alert { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-workarea); color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-alert__icon { color: inherit; }
+.mkd-pack-riscos .mkd-labeled__value { color: var(--mkd-ink); }
+
+/* ---------- period rules (R-PACK-031): the sixteen Wimp colours, the system's own controls ---------- */
+/* avatars and tags: framed cream boxes with black initials */
+.mkd-pack-riscos :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-accent-soft); --mkd-avatar-fg: var(--mkd-ink); border: 1px solid var(--mkd-ink); border-radius: 0; box-shadow: none; }
+/* calendar events and Gantt bars: white boxes marked with their solid colour */
+.mkd-pack-riscos .mkd-schedule__event { padding: 1px 3px; border: 1px solid var(--mkd-ink); border-left: 4px solid var(--mkd-ev); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-schedule__event > * { flex: none; color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-gantt__bar { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-bar); }
+/* a heat map's shades are dithered from the sixteen colours */
+.mkd-pack-riscos .mkd-chart rect[style*="color-mix"] { filter: var(--mkd-imagery); }
+.mkd-pack-riscos .mkd-chart__slice { stroke: var(--mkd-ink); stroke-width: 1; }
+.mkd-pack-riscos .mkd-chart__axis { stroke: var(--mkd-ink); }
+.mkd-pack-riscos :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
+.mkd-pack-riscos .mkd-stickynote { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-note); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-riscos .mkd-map__me { border: 2px solid var(--mkd-ink); box-shadow: none; }
+/* a segmented control is a row of option icons: no track, a diamond before each option */
+.mkd-pack-riscos .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-riscos .mkd-segmented__item { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; font-weight: 400; }
+.mkd-pack-riscos .mkd-segmented__item::before { content: ""; flex: none; width: 12px; height: 12px; margin: 2px; box-sizing: border-box; border: 1px solid var(--mkd-ink); background: var(--mkd-paper); transform: rotate(45deg); }
+.mkd-pack-riscos .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-riscos .mkd-segmented__item[aria-selected="true"]::before { background: linear-gradient(var(--mkd-option-on), var(--mkd-option-on)) 50% 50% / 4px 4px no-repeat, var(--mkd-paper); }
+/* a switch is a check icon before its label */
+.mkd-pack-riscos .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 8px; }
+.mkd-pack-riscos .mkd-toggle__track { width: 18px; height: 18px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-riscos .mkd-toggle__thumb { display: none; }
+/* a toast is an error box in the middle of the screen */
+.mkd-pack-riscos .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-riscos .mkd-toast { padding: 33px 18px 12px; border: 1px solid var(--mkd-ink); border-radius: 0; background: linear-gradient(var(--mkd-title-focus), var(--mkd-title-focus)) 0 0 / 100% 20px no-repeat, linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 20px / 100% 1px no-repeat, var(--mkd-workarea); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-riscos .mkd-toast__action { padding: 3px 10px; border: 1px solid var(--mkd-ink); background: var(--mkd-workarea); color: var(--mkd-ink); font-weight: 400; text-transform: none; }
+.mkd-pack-riscos .mkd-toast__description { opacity: 1; }
+/* messages are framed boxes, mine cream; rating stars dark blue */
+.mkd-pack-riscos .mkd-message__bubble { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-accent-soft); color: var(--mkd-ink); }
+.mkd-pack-riscos .mkd-rating__star { color: var(--mkd-accent); }
+/* a selected navigation item is inverted like a selected menu item */
+.mkd-pack-riscos .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); font-weight: 400; }
+.mkd-pack-riscos .mkd-stat { padding: 6px 8px; }
+.mkd-pack-riscos .mkd-stat__value { font-size: var(--mkd-fs-largeTitle); }
+/* calendar days are cells, the selected one inverted as a rectangle */
+.mkd-pack-riscos .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-riscos .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }

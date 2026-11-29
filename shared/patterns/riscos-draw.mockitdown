@@ -1,0 +1,46 @@
+// Draw, RISC OS 3.11's object drawing application: a drawing with its toolbox down the left of the window (the
+// rectangle tool in use), and the save box popped up from its menu to drag the drawing to a Filer window.
+import RISCOS
+
+Desktop {
+  Window("ADFS::HardDisc4.$.Plan *") {
+    HStack(alignment: .top, spacing: 6) {
+      Toolbox {
+        ActionButton(icon: "tool-line")
+        ActionButton(icon: "tool-polygon")
+        ActionButton(icon: "tool-curve")
+        ActionButton(icon: "tool-closed-curve")
+        ActionButton(icon: "tool-move")
+        ActionButton(icon: "tool-rect").selected()
+        ActionButton(icon: "tool-ellipse")
+        ActionButton(icon: "tool-text")
+        ActionButton(icon: "tool-select")
+      }
+      Canvas {
+        Rectangle().fill(.cyan).frame(width: 400, height: 170).position(x: 230, y: 115)
+        Ellipse().fill(.yellow).frame(width: 64, height: 64).position(x: 370, y: 80)
+        Rectangle().fill(.green).frame(width: 400, height: 80).position(x: 230, y: 240)
+        Rectangle().fill(.red).frame(width: 120, height: 90).position(x: 150, y: 165)
+        Rectangle().fill(.orange).frame(width: 26, height: 44).position(x: 150, y: 188)
+        Rectangle().fill(.blue).frame(width: 24, height: 24).position(x: 118, y: 150)
+        Rectangle().fill(.blue).frame(width: 24, height: 24).position(x: 182, y: 150)
+        Ellipse().fill(.green).frame(width: 70, height: 50).position(x: 300, y: 185)
+        Text("The cottage garden").font(.title2).position(x: 230, y: 302)
+      }
+      .frame(width: 466, height: 330)
+    }
+  }
+  .focused()
+  .frame(width: 560, height: 400)
+  .position(x: 300, y: 214)
+  SaveBox("Plan", icon: "file-draw")
+  .position(x: 500, y: 330)
+  IconBar {
+    DiscIcon(":0")
+    DiscIcon("HardDisc4", icon: "harddisc")
+    DiscIcon("Apps", icon: "apps")
+    IconBarIcon(icon: "draw")
+    IconBarIcon(icon: "palette")
+    TaskManagerIcon()
+  }
+}

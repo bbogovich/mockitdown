@@ -1,0 +1,42 @@
+// riscos: RISC OS 3: the desktop with the hard disc's root and the Apps directory in Filer windows, icons pinned on the pinboard and the icon bar with the discs, the palette and the Acorn (the gallery example riscos-desktop)
+// The RISC OS 3.11 desktop in mode 20: the hard disc's root directory and the Apps directory open in Filer
+// windows over the grey pinboard, with two icons pinned on it, and the icon bar along the bottom: the floppy
+// drive, the hard disc and Apps at its left, !Help and the palette at its right and the Acorn last.
+import RISCOS
+
+Desktop {
+  FilerIcon("!Help", icon: "help").position(x: 40, y: 250)
+  FilerIcon("Letter", icon: "file-text").position(x: 40, y: 320)
+  FilerWindow("ADFS::HardDisc4.$") {
+    FilerIcon("!System", icon: "application")
+    FilerIcon("Documents", icon: "directory")
+    FilerIcon("Games", icon: "directory")
+    FilerIcon("Utilities", icon: "directory")
+    FilerIcon("Letter", icon: "file-text")
+    FilerIcon("Plan", icon: "file-draw")
+    FilerIcon("Picture", icon: "file-sprite")
+    FilerIcon("Startup", icon: "file-obey")
+  }
+  .frame(width: 430, height: 180)
+  .position(x: 300, y: 104)
+  FilerWindow("Resources:$.Apps") {
+    FilerIcon("!Alarm", icon: "alarm")
+    FilerIcon("!Calc", icon: "calc")
+    FilerIcon("!Configure", icon: "configure")
+    FilerIcon("!Draw", icon: "draw")
+    FilerIcon("!Edit", icon: "edit")
+    FilerIcon("!Help", icon: "help")
+    FilerIcon("!Paint", icon: "paint").selected()
+    FilerIcon("!Printers", icon: "printer")
+  }
+  .frame(width: 430, height: 180)
+  .position(x: 400, y: 316)
+  IconBar {
+    DiscIcon(":0")
+    DiscIcon("HardDisc4", icon: "harddisc")
+    DiscIcon("Apps", icon: "apps")
+    IconBarIcon(icon: "help")
+    IconBarIcon(icon: "palette")
+    TaskManagerIcon()
+  }
+}

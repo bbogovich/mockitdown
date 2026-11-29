@@ -1,0 +1,41 @@
+// riscos own elements: Menu, MenuItem, OptionIcon, SaveBox, Slider, TaskManager, TaskManagerIcon, Toolbox, Window, WritableIcon
+VStack(alignment: .leading, spacing: 12) {
+  Menu("Edit", open: true) {
+  MenuItem("Misc") { MenuItem("Info"); MenuItem("Print") }
+  MenuItem("Save", shortcut: "F3").submenu()
+  MenuItem("Select").submenu()
+  Divider()
+  MenuItem("Wordwrap", checked: true)
+  MenuItem("Display").submenu().highlighted()
+}
+  MenuItem("Label")
+  OptionIcon("VGA", isOn: true)
+  SaveBox("Letter")
+  Slider("Volume", value: 0.6).frame(width: 220)
+  TaskManager() {
+  Text("Application tasks")
+  ProgressView("Edit", value: 0.25, currentValueLabel: "128K")
+  ProgressView("Draw", value: 0.3, currentValueLabel: "160K")
+  Text("Next")
+  ProgressView("Free", value: 0.6, currentValueLabel: "1856K")
+}
+.frame(width: 340, height: 190)
+  TaskManagerIcon()
+  Toolbox() {
+  ActionButton(icon: "tool-line")
+  ActionButton(icon: "tool-rect").selected()
+  ActionButton(icon: "tool-ellipse")
+  ActionButton(icon: "tool-text")
+  ActionButton(icon: "tool-select")
+}
+  Window("ADFS::HardDisc4.$.Letter") {
+  Text("Dear Sir,")
+  Text("Thank you for your letter.")
+  Spacer()
+}
+.variant("document")
+.focused()
+.frame(width: 360, height: 150)
+  WritableIcon("Letter").focused().frame(width: 160)
+}
+.padding()
