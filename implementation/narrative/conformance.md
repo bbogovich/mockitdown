@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.99
+impl_version: 0.3.100
 status: draft
 updated: 2026-11-29
 page_id: IMPL.CONF
@@ -43,9 +43,9 @@ repository path.
 | Area | Cases | What |
 |---|---|---|
 | `role-<role>-<element>` | 134 | every base element (all 89 roles), its Reference sample, device `fit` |
-| `pack-<id>` | 46 | a small settings screen in every shipped pack, hidden ones included |
-| `pack-<id>-own-<n>` | 286 | each listed pack's own elements, twelve per case, device `fit` |
-| `<pack>-screen` | 11 | a pack's complete example of its system, from the gallery pattern `SCREEN_PATTERNS` names, with its index entry's device and chrome (`screen_cases()`); `amiga-screen` is `amiga-workbench-screen` (R-PACK-019.C10), `win1-screen` is `win1-calendar-cardfile` (R-PACK-020.C10), `gsos-screen` is `gsos-finder-desktop` (R-PACK-021.C11), `nls-screen` is `nls-desktop` (R-PACK-032.C5), `gem-screen` is `gem-desktop` (R-PACK-022.C10), `geos-screen` is `geos-desktop` (R-PACK-023.C10), `riscos-screen` is `riscos-desktop` (R-PACK-024.C10), `beos-screen` is `beos-desktop` (R-PACK-025.C10), `newton-screen` is `newton-desktop` (R-PACK-026.C10, device `phone`), `palm-screen` is `palm-desktop` (R-PACK-027.C10, device `phone`), `wince-screen` is `wince-desktop` (R-PACK-028.C10, device `phone`) |
+| `pack-<id>` | 47 | a small settings screen in every shipped pack, hidden ones included |
+| `pack-<id>-own-<n>` | 288 | each listed pack's own elements, twelve per case, device `fit` |
+| `<pack>-screen` | 12 | a pack's complete example of its system, from the gallery pattern `SCREEN_PATTERNS` names, with its index entry's device and chrome (`screen_cases()`); `amiga-screen` is `amiga-workbench-screen` (R-PACK-019.C10), `win1-screen` is `win1-calendar-cardfile` (R-PACK-020.C10), `gsos-screen` is `gsos-finder-desktop` (R-PACK-021.C11), `nls-screen` is `nls-desktop` (R-PACK-032.C5), `gem-screen` is `gem-desktop` (R-PACK-022.C10), `geos-screen` is `geos-desktop` (R-PACK-023.C10), `riscos-screen` is `riscos-desktop` (R-PACK-024.C10), `beos-screen` is `beos-desktop` (R-PACK-025.C10), `newton-screen` is `newton-desktop` (R-PACK-026.C10, device `phone`), `palm-screen` is `palm-desktop` (R-PACK-027.C10, device `phone`), `wince-screen` is `wince-desktop` (R-PACK-028.C10, device `phone`), `blackberry-screen` is `blackberry-desktop` (R-PACK-029.C10, device `phone`) |
 | `appearance-` | 8 | light, dark, auto, both; from `@Screen`; option over `@Screen`; default |
 | `device-` | 12 | the six sizes, `fit`, from `@Screen`, default, pack default, width/height |
 | `chrome-` | 35 | every chrome kind, auto per pack, browser url, `@Screen`, window; SwiftUI split view at phone, tablet and desktop, `windowed` (option, `@Screen`, ignored on a Mac with its warning), the macOS title bar modes (stack, plain root with toolbar, sidebar-adaptable tabs, plain, base pack), a split column toolbar, Form automatic on a Mac; the menu bar (`chrome-menubar-*`: R-DEV-009 V1, `true` with the title as app name, `@Screen(app:, menubar:)`, `.commands` with every row kind in dark, the base pack's Edit menu, ignored on a phone, an unknown title and placement) |
@@ -121,3 +121,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.97 | 2026-11-29 | `newton-screen`, `pack-newton` and two `pack-newton-own` cases (732 cases) (#71) |
 | 0.3.99 | 2026-11-29 | `wince-screen`, `pack-wince` and three `pack-wince-own` cases (741 cases) (#73) |
 | 0.3.98 | 2026-11-29 | `palm-screen`, `pack-palm` and two `pack-palm-own` cases (736 cases) (#72) |
+| 0.3.100 | 2026-11-29 | `blackberry-screen`, `pack-blackberry` and two `pack-blackberry-own` cases (745 cases) (#74) |

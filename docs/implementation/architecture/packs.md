@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.99
+impl_version: 0.3.100
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -244,9 +244,9 @@ A pack that draws a real product's logo or icon declares one sentence naming eac
 `Pack.trademarks` (Python and TypeScript registries) is the pack's own string, else its parent's, else
 `""` (R-PACK-002.C11). `python/tools/gen_reference.py` writes it to `shared/reference/<pack>.json`
 (`trademarks`, `null` without one, R-REPO-003.C6) and ends the pack's Reference page with
-`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty-three packs
+`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty-four packs
 carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
-and `swiftui`, and `newton` (#71); `palm` (ACCESS and TCL, #72); the Microsoft packs `win31`, `win95`, `winxp`, `vista`, `wince` (#73) and `fluent`; `amiga`, `gem` (Atari
+and `swiftui`, and `newton` (#71); `palm` (ACCESS and TCL, #72); the Microsoft packs `win31`, `win95`, `winxp`, `vista`, `wince` (#73) and `fluent`; `blackberry` (BlackBerry Limited, #74); `amiga`, `gem` (Atari
 and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
 Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128). Tests: IT-78.
@@ -560,6 +560,49 @@ three and the controls. The navigation bar draws the Windows flag, so the pack d
 The element samples are at most 300 points wide, so the gallery's cards show them whole. Tests: IT-75, IT-77,
 IT-78.
 
+## BlackBerry — `shared/packs/blackberry/` (R-PACK-029)
+
+The fourth handheld pack, over existing roles with no renderer change and no stylesheet partial, last in the
+Mobile group after `wince` (`KITS` in `gen_reference.py`). Every device form is the BlackBerry Bold 9700's
+480 × 360 landscape screen at one point a pixel, chrome `none` and the device's case a 12px `outline` (`case`
+`#1c1c1c`) outside it. Text is BBAlpha Sans (with sans-serif fallbacks) at 20 points on a 24-point line; rules
+are 1px. The tokens are the Precision theme: the banner's and the Home screen's dark gradient (`dark-2`
+`#3a3a3a` to `dark-1` `#1b1b1b`, `on-dark`, `on-dark-2`), the focus highlight (`hl-1` `#2f7bc9` to `hl-2`
+`#1a4f8b`, `on-hl`), the title bar's light grey gradient (`title-1`, `title-2`, `title-fg`, `title-border`), the
+date separators (`date-bg`, `date-fg`), the dialog's and the buttons' gradients (`dialog-1`, `dialog-2`,
+`btn-1`, `btn-2` with their borders), the translucent `dock-bg`, white lists with `divider` rules; the dark set
+is a copy of the light one. Custom properties on `.mkd-pack-blackberry .mkd-frame` hold the two gradients
+(`--bb-hl`, `--bb-dark`) and two SVG masks (`--bb-down`, `--bb-tick`).
+
+| Part | Elements (role) | Rule |
+|---|---|---|
+| Screens | `HomeScreen`, `MainScreen` (canvas) | column flex boxes; the Home screen's wallpaper a blue radial glow over `--bb-dark`, an `IconGrid` filling the rest, a `Dock` pushed to the bottom; an application's screen white, the unpositioned content filling the space between the title bar and an `EditField` or `SeparatorField` at the bottom; an unpositioned `MenuPopup` absolute at the right, top 0 and bottom 0; dialogs in the centred layer |
+| Banner | `Banner` (hstack), `Indicator` (label) | 28 points of `--bb-dark`, no wrapping, its children not shrinking (the `Spacer` excepted), the time and the date in bold white, a nested `VStack`'s lines grey; `kind: "home"` 60 points, the first `Text` 40 points; an indicator a 20-point glyph and its bold count, `kind: "signal"` reversed so the network type precedes the bars |
+| Home | `Dock` (hstack), `IconGrid` (vstack), `AppIcon` (label) | the dock 68 points of `dock-bg`, icons spread in one row and shrinking to fit; the grid six columns of 88-point rows on `dock-bg` with 28 points at the top; an icon's box at most 64 points and square, its glyph 75 % of it, the selected box in `--bb-hl` with a light rim; in the dock and the grid only the selected icon's name shows, absolutely above the dock or at the top of the grid, white with a shadow |
+| Title bar | `TitleBar` (appbar) | 34 points of the light grey gradient over a rule, the 26-point `logo` glyph and the bold 19-point title, the actions grey at the right; with a subtitle 44 points and a 34-point picture |
+| Lists | `ListField` (list), `ListRow` (listitem) | rows with a 1px `divider` rule; a two-line row 46 points with its 22-point glyph at the top left, the bold title over the grey subtitle, both ellipsed, the detail at the top right; the selected row in `--bb-hl`, all its text white; `kind: "date"` a 24-point `date-bg` band with the day in bold |
+| Menu | `MenuPopup` (menu, `open: true`, `caret: false`), `MenuItem` (menuitem) | the trigger hidden; the popup static, 230 points wide, white in a dark grey frame with a left shadow, rounded; inside a `MainScreen` its right edge flush and square; 27-point items with 18-point glyphs, the selected one in `--bb-hl`, dividers 1px |
+| Dialogs | `Dialog` (dialog, `message` first, `icon: "alert-question"`) | a 360-point grid of the dialog gradient, rounded 8 points with a shadow: the 36-point glyph at the left of the message, then the actions as a column of 180-point buttons, the first in `--bb-hl` |
+| Controls | `ButtonField`, `CheckboxField`, `RadioButtonField`, `ObjectChoiceField` (select), `EditField` (textfield), `LabelField` (text), `SeparatorField` (divider), `ActivityIndicator` and `GaugeField` (progress) | buttons rounded on the button gradient, in `--bb-hl` when selected or focused; 18-point square and round marks framed in `dark-2`; a field's label then its text on a 1px underline (multiline: framed); a choice field's control borderless at the right with a 14-point down arrow; a label field's `strong` in `hl-2` (`kind: "me"` grey); the indicator a 32-point ring in `hl-1`; the gauge a sunken track filled with `--bb-hl` |
+| Tables, tabs | `Table`, `TabView` | Calendar's hours: 26-point rows on `divider` rules, the first column on `date-bg`, right-aligned; tabs on the title gradient, the selected in the highlight |
+
+The period (R-PACK-031): `truecolor` (the Bold's colour screen), 49 full-colour glyphs (the BlackBerry logo,
+the applications of the Home screen, the message states, the banner's indicators, the menu's actions, the alert
+icons and the arrows), the core icons mapped to them, no magnifier, `text` for the rest and `photo` pictures;
+the end of `pack.css` draws a segmented picker as round radio marks, a switch as a check box, a stepper as two
+small buttons and a toast as a centred dialog box. The shared `admin-console`, `kanban-board`, `product-page`,
+`dashboard`, `data-table`, `chat`, `mail-client`, `calendar` and `list-detail` omit `blackberry` in
+`shared/patterns/index.json`: on a 480 × 360 handheld screen their desktop layouts have no faithful form. The
+gallery examples, all with `packs: ["blackberry"]`, device `phone` and chrome `none`, are
+`shared/patterns/blackberry-desktop.mockitdown` (the Home screen with the application grid, also the
+conformance case `blackberry-screen`), `blackberry-running.mockitdown` (Messages with the BlackBerry menu),
+`blackberry-messenger.mockitdown` (a BlackBerry Messenger chat) and `blackberry-calendar.mockitdown`
+(Calendar's day with a reminder); the example-site page `python/examples/site/docs/packs/blackberry.md` shows all
+four and the controls. The `blackberry-logo` glyph is the logo's seven pebbles, drawn in the pack's own path
+data and reused, scaled, inside the `bbm` and `app-world` glyphs, so the pack declares its trademark notice. The
+element samples are at most 300 points wide, so the gallery's cards show them whole. Tests: IT-75, IT-77,
+IT-78.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -602,3 +645,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.97 | 2026-11-29 | Apple Newton section: devices, the case, tokens, the button bar, Notepad, status bars, Extras drawer, Dates, slips, controls and keyboard, period with six omitted shared examples, examples and the Newton logo; twenty-one packs with a notice (#71) |
 | 0.3.99 | 2026-11-29 | Windows CE (Pocket PC) section: the screen and case, the Pocket PC 2002 theme repeated in dark, the navigation bar and ok, the Start menu, the Today screen, the command bar and input panel, controls, lists, tabs, the scroll bar, dialogs, period with nine omitted shared examples, examples and the Windows logo; twenty-three packs with a notice (#73) |
 | 0.3.98 | 2026-11-29 | Palm OS section: the face and case, tokens with the silkscreen kept in dark, form title tabs, the Launcher, buttons and triggers, fields, tables, the upright scroll bar and its frame unit, menus, alerts and keyboard, period with nine omitted shared examples, examples and the Palm and HotSync logos; twenty-two packs with a notice (#72) |
+| 0.3.100 | 2026-11-29 | BlackBerry section: the screen and case, the Precision theme repeated in dark, the banner and indicators, the Home screen with the grid and the dock, the title bar, lists, the BlackBerry menu, dialogs, controls, period with nine omitted shared examples, examples and the BlackBerry logo; twenty-four packs with a notice (#74) |

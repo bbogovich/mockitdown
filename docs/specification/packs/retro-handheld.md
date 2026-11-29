@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.19.10
+spec_version: 0.19.11
 status: draft
 updated: 2026-11-29
 page_id: PACK.5
@@ -1057,40 +1057,89 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack): `blackberry`'s `pack.json` has the
-   `framework`, `version` and import modules of C1, the default device, size and chrome of C2, the
-   light and dark tokens of C3, and every element C8 names (C1, C2, C3, C8).
+1. `python/tests/test_retro_packs.py` (one test class per pack, here `BlackberryPackTests`): `blackberry`'s
+   `pack.json` has the `framework`, `version` and import modules of C1, the default device, sizes and chrome of
+   C2 (480 × 360 for every form, chrome `none`), the light tokens of C3 (`bg` white, `fg` black, `dark-1`,
+   `dark-2`, `on-dark`, `hl-1`, `hl-2`, `on-hl`, `sel`, `on-sel`, `accent`, `divider`, `title-1`, `title-2`,
+   `title-fg`, `menu-bg`, `date-bg`, `field-bg`, `btn-1`, `btn-2`, `case` `#1c1c1c`), a font starting with
+   `"BBAlpha Sans"` and ending in `sans-serif`, dark tokens equal to the light ones, and every element C8 names
+   with its role; the `Banner` sample is the home banner with the time, the date and the carrier before the
+   `Spacer` and the new-message indicator before the battery after it, and the `Indicator` sample the `signal`
+   kind reading 3G; the `Dock` sample holds six `AppIcon`s and the `IconGrid` sample at least twelve, one
+   selected in each; the `ListField` sample holds a `date` row, one selected row, the detail 10:31a and the
+   `msg-unread` glyph; the `MenuPopup` sample is open without a caret, its items Open, Reply and Forward first,
+   one selected, with the open, reply, forward and delete glyphs; the `Dialog` sample has no header, the
+   `alert-question` glyph, its message and the buttons Save, Discard and Cancel; the `ObjectChoiceField` sample
+   shows its label and the `arrow-down` glyph, the `CheckboxField` sample is checked, the `EditField` sample shows
+   To:, `ActivityIndicator()` is circular and `SeparatorField()` a separator; the stylesheet holds the parts of
+   C3 to C7; the pack is placed after `wince`, last in the Mobile group (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` renders the pack's gallery example and its element
-   samples and asserts, through computed styles and element geometry: the focused `ListRow` has the blue highlight gradient; the `MenuPopup` is anchored at the right edge; the `Banner` is at the top with the battery indicator at the right (C4, C5, C6, C7).
+3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: blackberry shows the Home screen, the banner,
+   lists, the menu and dialogs …") renders the pack's gallery examples and its element samples and asserts,
+   through computed styles and element geometry: the pack's four examples first, in order; the screen's client
+   size is 480 × 360 inside an outline; the banner at the top of every example, as wide as the screen, a
+   gradient holding `rgb(58, 58, 58)` and `rgb(27, 27, 27)` with white text, the time first at its left and the
+   battery within 14 points of its right; the Home screen's wallpaper dark, its grid of eighteen icons in three
+   rows, one focused with the highlight `rgb(47, 123, 201)` to `rgb(26, 79, 139)` and only its name shown, white,
+   above the icons; the dock's icons in one row and the focused name above the dock; the title bar's gradient
+   from `rgb(244, 244, 244)`, its title bold; in Messages the title bar directly under the banner, one focused
+   row in the highlight with white text, the other rows with a one-point rule and no highlight, the date row
+   `rgb(230, 230, 230)`; the menu flush with the screen's right, top and bottom, narrower than half the screen,
+   white, one item highlighted; the dialog sample's icon left of its message, its three buttons stacked, the first
+   in the highlight and the second not, its corners rounded; the choice field's arrow right of its value with no
+   box; a square check box with a one-point frame; an edit field with only an underline; a focused button
+   rounded in the highlight; in dark the same white list and dark banner (C2–C7).
 4. The conformance case `blackberry-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["blackberry"]`
    and renders in the Examples tab without a diagnostic (C9).
+6. `python/tests/test_retro_packs.py` (`BlackberryPackTests`): the pack's own examples are, in index order,
+   `blackberry-desktop`, `blackberry-running`, `blackberry-messenger` and `blackberry-calendar`, each with
+   `packs: ["blackberry"]`, device `phone`, chrome `none` and a title starting "BlackBerry OS 5: " (the mimics
+   naming Messages, BlackBerry Messenger and Calendar), holding the parts C9 and C11 name and rendering light and
+   dark without a diagnostic; each screen starts with its one banner; the omitted shared examples of C12; the
+   period of C12 (`truecolor`, the mapped icons, each a glyph of the pack, no magnifier, text fallback,
+   `photo`); the seven-path `blackberry-logo` glyph, its pebbles inside the `bbm` and `app-world` glyphs, and the
+   notice of C13; the example-site page holds both desktops' bodies. `SystemExamplesTests` lists `blackberry` in
+   its built and running packs (R-PACK-008.TC-2); `test_period.py` no longer counts `blackberry` pending;
+   `TrademarkTests` finds `blackberry` drawing a logo with its notice (R-PACK-008.TC-3) (C11–C13).
+7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: blackberry shows applications running …"):
+   BlackBerry Messenger's title bar lies directly under the banner, its five conversation lines below it, each
+   sender's name bold, the contact's `rgb(26, 79, 139)`, and the edit field at the bottom of the screen;
+   Calendar's table holds at least sixteen cells and its reminder dialog is centred in the screen with its three
+   buttons stacked. `period.spec.mjs` checks `blackberry` light and dark like every pack with a period
+   (R-PACK-031.TC-1) (C11, C12).
 
 **R-PACK-029.TC-M1 — The blackberry pack looks like the real system**
 
 Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and
-Examples, light and dark) beside BlackBerry OS 5 Precision theme screenshots on the Bold 9700, and confirm each part C4, C5, C6, C7 describes is recognisable;
-record any difference in the issue as a finding (fixed in the same issue, or a follow-up bug citing the
-clause).
+Examples, light and dark) beside BlackBerry OS 5.0 screenshots of the Bold 9700 in the Precision theme and the
+BlackBerry Smartphone Simulator (the Home screen with its banner, dock and application grid, Messages with the
+BlackBerry menu, a BlackBerry Messenger chat, Calendar's day view, a reminder and a dialog), and confirm each
+part C4, C5, C6, C7 describes is recognisable; compare `blackberry-desktop`, `blackberry-running`,
+`blackberry-messenger`, `blackberry-calendar` and the shared sign-in, settings and wizard with the same
+screenshots (C11, C12); record any difference in the issue as a finding (fixed in the same issue, or a
+follow-up bug citing the clause).
 
 **Realizes.** F-3
 
 | | Statement |
 |---|---|
-| C1 | The pack `blackberry` MUST imitate BlackBerry OS 5 on the BlackBerry Bold 9700 (2009) with its default Precision theme, with `framework` naming it, `version` "BlackBerry OS 5.0", and the import modules `BlackBerry`, `BlackBerryOS` and `RIM`, listed in the Mobile group after `wince` (R-PACK-008.C9). |
-| C2 | Its default device MUST be `phone` with the size 480 × 360 points (the Bold's landscape screen), chrome `none`. |
-| C3 | Its light tokens MUST use the Precision theme: home screen and banner dark (`#1B1B1B` to `#3A3A3A` gradient), lists white with black text, the focus highlight a blue gradient from `#2F7BC9` to `#1A4F8B` with white text, and text in a BBAlpha-like sans (`BBAlpha Sans` with sans-serif fallbacks); its dark tokens MAY repeat the light ones. |
-| C4 | The banner MUST run across the top: the carrier name, the date and time at the left, and the signal, connection type and battery indicators at the right; the home screen MUST show a dock row of application icons (or the full grid of icons) over the wallpaper, the focused icon framed by the highlight with its name above the dock. |
-| C5 | Lists MUST show one row per item with a thin separator, the focused row in the blue highlight; there is no touch: focus is shown by the highlight alone. |
-| C6 | The menu (the BlackBerry key) MUST open as a full-height list at the right of the screen, items with their icons, the focused one highlighted; dialogs MUST be centred boxes with an icon, the message and a vertical stack of buttons. |
-| C7 | Choice fields MUST show their value between angled brackets or with a down arrow, check boxes as square boxes with a tick, and edit fields with a thin underline or box. |
-| C8 | The pack MUST define at least `HomeScreen`, `Banner`, `Dock`, `AppIcon`, `IconGrid`, `TitleBar`, `ListField`, `ListRow`, `MenuPopup`, `MenuItem`, `Dialog`, `ButtonField`, `CheckboxField`, `ObjectChoiceField`, `EditField`, `LabelField`, `SeparatorField`, `Indicator` and `ActivityIndicator`. |
-| C9 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system (a pattern of `shared/patterns/` with `"packs": ["blackberry"]`, R-WEB-004.C14). |
-| C10 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `blackberry-screen` rendering the example of the previous clause (R-REPO-004.C2). |
+| C1 | The pack `blackberry` MUST imitate BlackBerry OS 5.0 on the BlackBerry Bold 9700 (2009) with its default Precision theme, with `framework` naming it, `version` "BlackBerry OS 5.0", and the import modules `BlackBerry`, `BlackBerryOS` and `RIM`, listed in the Mobile group after `wince` (R-PACK-008.C9). |
+| C2 | Its default device MUST be `phone` at 480 × 360 points showing the whole screen: the Bold's landscape screen at one point per pixel, chrome `none`, with the device's case (`case` `#1C1C1C`) drawn as an outline outside the screen (R-DEV-001.C4); the devices `tablet`, `desktop` and `wide` MUST be the same screen. |
+| C3 | Its light tokens MUST use the Precision theme: the banner and the Home screen dark, a gradient from `dark-2` `#3A3A3A` to `dark-1` `#1B1B1B` with white text (`on-dark`), lists white (`bg`) with black text and thin `divider` `#D4D4D4` rules, the focus highlight a gradient from `hl-1` `#2F7BC9` to `hl-2` `#1A4F8B` with white text (`on-hl`), title bars a light grey gradient from `title-1` `#F4F4F4` to `title-2` `#D2D2D2`, date separators `date-bg` `#E6E6E6`, buttons a gradient from `btn-1` `#FBFBFB` to `btn-2` `#CFCFCF`, and text set in `BBAlpha Sans` with sans-serif fallbacks, 20 points on a 24-point line; its dark tokens MUST repeat the light ones, as the Precision theme had no dark variant. |
+| C4 | The status banner (`Banner`, 28 points tall; `kind: "home"` 60 points with the time in large type) MUST run across the top of every screen: the time, the date and the carrier (`Text`) at its left, then after a `Spacer` the `Indicator`s (a glyph and its count, `kind: "signal"` the network type before the bars) with the battery at its right; the Home screen (`HomeScreen`) MUST show the dark wallpaper with the full grid of the applications (`IconGrid`, rows of six `AppIcon`s on a dark translucent panel) or the dock row (`Dock`) along the bottom, the focused icon (`.selected()`) framed by the highlight and only its name shown, above the icons. |
+| C5 | Lists (`ListField`) MUST show one row per item (`ListRow`: its glyph at the left, the title in bold over the subtitle, the detail at the right) with a thin rule below it, grey date separators (`kind: "date"`), and the focused row (`.selected()`) in the blue highlight with white text; there is no touch: focus is shown by the highlight alone. An application's screen (`MainScreen`) MUST show the banner, its title bar (`TitleBar`: the application's glyph and its title in bold, a subtitle below it, its children at the right) and its fields on white. |
+| C6 | The menu of the BlackBerry key (`MenuPopup`, open) MUST open at the right of a `MainScreen`, the full height of it, as a white list 230 points wide, its items (`MenuItem`) with their glyphs, the focused one in the highlight; dialogs (`Dialog`) MUST be rounded grey boxes in the middle of the screen with the glyph at the left of the message and a vertical stack of buttons below it, the first focused. |
+| C7 | Choice fields (`ObjectChoiceField`) MUST show their label at the left and the value at the right with a small down arrow, check boxes (`CheckboxField`) square boxes with a tick, radio buttons (`RadioButtonField`) circles, edit fields (`EditField`) their label and the text on a thin underline, and buttons (`ButtonField`) a word on a light grey gradient in a thin rounded frame, in the highlight when focused. |
+| C8 | The pack MUST define at least `HomeScreen`, `MainScreen`, `Banner`, `Indicator`, `Dock`, `AppIcon`, `IconGrid`, `TitleBar`, `ListField`, `ListRow`, `MenuPopup`, `MenuItem`, `Dialog`, `ButtonField`, `CheckboxField`, `RadioButtonField`, `ObjectChoiceField`, `EditField`, `LabelField` (a line of text, a sender's name in bold), `SeparatorField`, `ActivityIndicator` (a ring in the highlight) and `GaugeField` (a sunken track filled with the highlight); its icons MUST be the pack's own full-colour glyphs. |
+| C9 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements, and the gallery MUST show at least one complete example of the system: the pattern `blackberry-desktop` of `shared/patterns/` with `"packs": ["blackberry"]`, device `phone` and chrome `none` (R-WEB-004.C14): the Home screen with the home banner (the time, the date, the carrier, the new-message, BlackBerry Messenger, signal and battery indicators) and the grid of eighteen applications, BlackBerry Messenger focused. |
+| C10 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `blackberry-screen` rendering the example of the previous clause with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file. |
+| C11 | The gallery MUST show, after `blackberry-desktop`, an application running and two more application mimics (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["blackberry"]`, device `phone` and chrome `none`: `blackberry-running`, Messages full screen under the banner with its messages under date separators, the newest focused, and the BlackBerry menu open at the right with Reply focused; `blackberry-messenger`, a BlackBerry Messenger chat with the contact's picture, name and status in the title bar, the conversation and the message being typed in an edit field at the bottom; and `blackberry-calendar`, Calendar's day view with the hours in a table and a reminder `Dialog` with Open, Snooze and Dismiss; the pack's example-site page (`packs/blackberry.md`, in the Mobile section) MUST show `blackberry-desktop` and `blackberry-running`. |
+| C12 | The pack MUST declare its period (R-PACK-031): the palette `truecolor` (the Bold's colour screen), the core icons for documents and notes, people, contacts, the calendar, clocks and alarms, checklists, mail, messaging, settings, the web, folders, media, pictures, the camera, the phone, maps, the calculator, keys, deleting, replying and forwarding, connections, the alert icons, the check mark and the chevrons and arrows drawn as its own glyphs, no magnifier (a search field is a plain edit field), other icons as their words, and photographs shown (`photo`); the shared examples `admin-console`, `kanban-board`, `product-page`, `dashboard`, `data-table`, `chat`, `mail-client`, `calendar` and `list-detail` MUST omit the pack (R-PACK-031.C6), as a 480 × 360 handheld screen had no faithful form of them, and the others MUST be shown in the pack's own controls. |
+| C13 | The pack MUST draw the BlackBerry logo, its seven pebbles, as its glyph `blackberry-logo` (ADR-16), also inside the `bbm` (BlackBerry Messenger) and `app-world` (BlackBerry App World) glyphs, and declare the notice "BlackBerry, BlackBerry Bold, BlackBerry Messenger, BlackBerry App World, BrickBreaker and the BlackBerry logo are trademarks of BlackBerry Limited." (R-PACK-008.C11). |
 | V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, and its key colours and parts are present. |
 
 ---
@@ -1341,6 +1390,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.11 | 2026-11-29 | as built (#74): the blackberry pack built: the 480 x 360 screen with the case outside on every form, the Precision theme repeated in dark, the banner with its indicators, the Home screen with the application grid or the dock, the title bar, lists with date separators and the focus highlight, the BlackBerry menu at the right, dialogs with stacked buttons, the added elements, the examples blackberry-desktop (blackberry-screen), blackberry-running, blackberry-messenger and blackberry-calendar, the period with nine shared examples omitted, the BlackBerry logo and its notice; TC-1, TC-M1 |
 | 0.19.10 | 2026-11-29 | as built (#73): the wince pack built: the 480 x 640 screen with the case outside on every form, the Pocket PC 2002 theme repeated in dark, the navigation bar with the Windows flag and ok, the Start menu with its recent programs, the Today screen, the command bar with New, its menus and the input-panel button, the input panel, bottom tabs, message boxes and notifications, the added elements, the examples wince-desktop (wince-screen), wince-running and wince-calendar, the period with nine shared examples omitted, the Windows logo and its notice; TC-1, TC-M1 |
 | 0.19.9 | 2026-11-29 | as built (#72): the palm pack built: the 320 x 440 face with the case outside on every form, the LCD greys and the inverted backlit screen, the silkscreen kept in dark, form title tabs, the Launcher with the battery gauge, buttons, push buttons, triggers, fields, menus, scroll bars and alerts, the added elements, the examples palm-desktop (palm-screen), palm-running and palm-datebook, the period with nine shared examples omitted, the Palm and HotSync logos and their notice; TC-1, TC-M1 |
 | 0.19.8 | 2026-11-29 | as built (#71): the newton pack built: the 320 x 480 screen upright with the case outside, the other forms on their side, the LCD tones and the backlit screen, the button bar with the keyboard and clock, the Notepad, status bars, slips, pickers, the Extras drawer, Dates and the keyboard, the added elements, the examples newton-desktop (newton-screen), newton-running and newton-dates, the period with six shared examples omitted, the logo and its notice; TC-1, TC-M1 |
@@ -1363,6 +1413,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.19.10 | 2026-11-29 | as built (#73): the wince pack built: the 480 x 640 screen with the case outside on every form, the Pocket PC 2002 theme repeated in dark, the navigation bar with the Windows flag and ok, the Start menu with its recent programs, the Today screen, the command bar with New, its menus and the input-panel button, the input panel, bottom tabs, message boxes and notifications, the added elements, the examples wince-desktop (wince-screen), wince-running and wince-calendar, the period with nine shared examples omitted, the Windows logo and its notice; TC-1, TC-M1 |
 | 0.19.9 | 2026-11-29 | as built (#72): the palm pack built: the 320 x 440 face with the case outside on every form, the LCD greys and the inverted backlit screen, the silkscreen kept in dark, form title tabs, the Launcher with the battery gauge, buttons, push buttons, triggers, fields, menus, scroll bars and alerts, the added elements, the examples palm-desktop (palm-screen), palm-running and palm-datebook, the period with nine shared examples omitted, the Palm and HotSync logos and their notice; TC-1, TC-M1 |
 | 0.19.8 | 2026-11-29 | as built (#71): the newton pack built: the 320 x 480 screen upright with the case outside, the other forms on their side, the LCD tones and the backlit screen, the button bar with the keyboard and clock, the Notepad, status bars, slips, pickers, the Extras drawer, Dates and the keyboard, the added elements, the examples newton-desktop (newton-screen), newton-running and newton-dates, the period with six shared examples omitted, the logo and its notice; TC-1, TC-M1 |
 | 0.19.7 | 2026-11-29 | as built (#70): the beos pack built: the 1024 x 768 screen with the bezel outside, the BeOS R5 colours repeated in dark, the tab and document window, the Deskbar with the real BeOS logo and the tray below it, the controls and Tracker views, the added elements, the examples beos-desktop (beos-screen), beos-running and beos-mediaplayer, the period, the logo and its notice; TC-1, TC-M1 |

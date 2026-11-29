@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.10
+spec_version: 0.19.11
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -296,10 +296,11 @@ requirement's TC-M1 names (C10).
 
 1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
    element, icon or glyph saying `logo` (not `logout`), `AppleMenu`, `StartButton` or `StartOrb`, or whose
-   `pack.css` draws the Amiga key, are exactly `amiga`, `beos`, `gem`, `geos`, `gsos`, `mac-classic`,
-   `macos9`, `newton`, `palm`, `riscos`, `swiftui`, `vista`, `win95`, `wince` and `winxp`; each of them and each
-   pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`, `beos`, `gem`,
-   `geos`, `mac-classic`, `newton`, `palm`, `riscos`, `wince` and `winxp` notices written by hand; `base`,
+   `pack.css` draws the Amiga key, are exactly `amiga`, `beos`, `blackberry`, `gem`, `geos`, `gsos`,
+   `mac-classic`, `macos9`, `newton`, `palm`, `riscos`, `swiftui`, `vista`, `win95`, `wince` and `winxp`; each of
+   them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`,
+   `beos`, `blackberry`, `gem`, `geos`, `mac-classic`, `newton`, `palm`, `riscos`, `wince` and `winxp` notices
+   written by hand; `base`,
    `mui`, `bootstrap`, `nls`, `win1` and `lcars` have none (C11, C13). A pack declaring none takes its
    parent's (R-PACK-002.C1).
 2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and
@@ -325,7 +326,7 @@ requirement's TC-M1 names (C10).
 | C9 | The Retro group MUST list its packs in this order: `nls`, `xerox-star`, `lisa`, `mac-classic`, `gem`, `win1`, `geos`, `win2`, `amiga`, `gsos`, `nextstep`, `riscos`, `win31`, `irix`, `win95`, `beos`, `macos9`, `cde`, `aqua`, `winxp`, `vista` (by the year each system first appeared); the Mobile group MUST list `swiftui`, `android`, `newton`, `palm`, `wince`, `blackberry`. |
 | C10 | The gallery MUST show, for every operating-system pack of C12, at least two examples of its own before the shared ones: a full desktop — the system's desktop (a handheld's home screen or launcher) with its file manager or launcher window, its menu bar or taskbar, and its disk or volume icons and Trash where the system has them — and the same desktop with applications running on it (on a single-tasking handheld, an application open over the system's own status area); at least two of the pack's own examples MUST mimic applications that were well known on that system, named descriptively in the entry's title; each is a pattern of `shared/patterns/` whose index entry names the pack (R-WEB-004.C14), and the pack's page on the example site MUST show the full desktop and the desktop with running applications. The pack's own requirement names its examples; for `nls` the examples are those of R-PACK-032. |
 | C11 | A pack that draws a trademarked logo or icon (ADR-16.D1) MUST declare a `trademarks` notice in its `pack.json`, one string naming each mark and its owner (for example "Apple, the Apple logo and Macintosh are trademarks of Apple Inc."), the marks drawn from SVG or CSS in the pack's own files (ADR-16.D4); the gallery shows it in the pack's facts (R-WEB-004.C35) and the example site under a closing "Trademarks" heading, the last section of the pack's Reference page. |
-| C13 | The packs `lisa`, `mac-classic`, `gem`, `geos`, `gsos`, `amiga`, `nextstep`, `riscos`, `win31`, `irix`, `win95`, `beos`, `macos9`, `aqua`, `winxp`, `vista`, `newton`, `palm`, `wince`, `fluent`, `swiftui`, `android`, `gtk` and `kde-plasma` MUST declare a `trademarks` notice (C11). |
+| C13 | The packs `lisa`, `mac-classic`, `gem`, `geos`, `gsos`, `amiga`, `nextstep`, `riscos`, `win31`, `irix`, `win95`, `beos`, `macos9`, `aqua`, `winxp`, `vista`, `newton`, `palm`, `wince`, `blackberry`, `fluent`, `swiftui`, `android`, `gtk` and `kde-plasma` MUST declare a `trademarks` notice (C11). |
 | C12 | The operating-system packs MUST be every retro pack of C7 and C8 other than the hidden ones, every handheld pack of C8, and `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma`; their examples follow R-PACK-031. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
@@ -824,6 +825,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.11 | 2026-11-29 | as built (#74): blackberry draws the BlackBerry logo and joins the packs of C13; TC-3 |
 | 0.19.10 | 2026-11-29 | as built (#73): wince draws the Windows logo and joins the packs of C13; TC-3 |
 | 0.19.9 | 2026-11-29 | as built (#72): palm draws the Palm logo and joins the packs of C13; TC-3 |
 | 0.19.8 | 2026-11-29 | as built (#71): newton draws the Newton logo and joins the packs of C13; TC-3 |
@@ -862,6 +864,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.10 | 2026-11-29 | as built (#73): wince draws the Windows logo and joins the packs of C13; TC-3 |
 | 0.19.9 | 2026-11-29 | as built (#72): palm draws the Palm logo and joins the packs of C13; TC-3 |
 | 0.19.8 | 2026-11-29 | as built (#71): newton draws the Newton logo and joins the packs of C13; TC-3 |
 | 0.19.7 | 2026-11-29 | as built (#70): beos draws the BeOS logo and joins the packs of C13; TC-3 |

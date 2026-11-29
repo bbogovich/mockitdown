@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.11 | 2026-11-29 | `PACK.1`, `PACK.5` | blackberry pack, BlackBerry OS 5 (#74): R-PACK-029 as built (the screen, theme, banner, Home screen with the grid and the dock, title bar, lists, the BlackBerry menu, dialogs, examples, period, BlackBerry logo and notice); R-PACK-008 C13 and TC-3 add blackberry |
 | 0.19.10 | 2026-11-29 | `PACK.1`, `PACK.5` | wince pack, Pocket PC 2002 (#73): R-PACK-028 as built (the screen, theme, bars, Start menu, Today screen, input panel, examples, period, Windows logo and notice); R-PACK-008 C13 and TC-3 add wince |
 | 0.19.9 | 2026-11-29 | `PACK.1`, `PACK.5` | palm pack (Palm OS 3.5) as built (#72): R-PACK-027 face, case, LCD and inverted backlit tokens, silkscreen, form title tabs, Launcher, buttons, push buttons, triggers, fields, menus, scroll bars, alerts, elements, examples, period with nine shared examples omitted, logos and notice; R-PACK-008.C13 palm |
 | 0.19.8 | 2026-11-29 | `PACK.1`, `PACK.5` | newton pack (Newton OS 2.1) as built (#71): R-PACK-026 devices, case, LCD and backlit tokens, button bar, Notepad, status bars, slips, pickers, Extras drawer, Dates, keyboard, elements, examples, period with six shared examples omitted, logo and notice; R-PACK-008.C13 newton |
