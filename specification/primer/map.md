@@ -206,7 +206,7 @@ R-TOOL-007 | requirements | active | 0.13.18 r6 | WEB.4 | The inspector: mockitd
 R-TOOL-008 | requirements | active | 0.13.18 r6 | WEB.4 | The code view: mockitdown-code
 R-TOOL-009 | requirements | active | 0.13.18 r5 | WEB.4 | Two-way editing and Code mode
 R-TOOL-010 | requirements | active | 0.13.19 r5 | WEB.4 | The diagnostics list: mockitdown-diagnostics
-R-TOOL-011 | requirements | active | 0.13.20 r5 | WEB.5 | The canvas: mockitdown-canvas
+R-TOOL-011 | requirements | active | 0.19.3 r6 | WEB.5 | The canvas: mockitdown-canvas
 R-TOOL-012 | requirements | active | 0.13.21 r5 | WEB.5 | Mockup frames: labels, moving, renaming and placement
 R-TOOL-013 | requirements | active | 0.14.0 r6 | WEB.5 | The active mockup and inactive previews
 R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas round trip

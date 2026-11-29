@@ -2,9 +2,9 @@
 requirement: R-TOOL-003
 title: The composite designer and its test page
 status: implemented
-version: 0.18.0
+version: 0.19.1
 date: 2026-11-29
-issue: 132
+issue: 135
 ---
 
 # R-TOOL-003 — The composite designer and its test page
@@ -13,6 +13,7 @@ issue: 132
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.1 | 2026-11-29 | implemented | #135 | C9: Preview with Both shows every mockup without overlap, each canvas frame keeping one rendering's width (R-TOOL-011.C14) | [The canvas](../narrative/architecture/canvas.md) |
 | 0.18.0 | 2026-11-29 | implemented | #132 | The commands menu (C19-C22): designer-commands.ts (DesignerCommands), the Commands button, the right-click / Shift+F10 / ContextMenu menu on the canvas and the outline, keyboard navigation, the inline prompt filled from session.commandChoices; IT-80 | [The designer element](../narrative/architecture/designer.md), [Testing](../narrative/testing.md) |
 | 0.17.0 | 2026-11-28 | implemented | #129 | C18: help-href attribute and helpHref property; a Help link (a, part help) appended as the toolbar's last item while non-empty, removed when empty (drawHelp in designer-toolbar.ts); IT-55 TC-3 | [The designer element](../narrative/architecture/designer.md), [Testing](../narrative/testing.md) |
 | 0.13.19 | 2026-11-28 | implemented | #41 | Design and Preview modes on the canvas (canvas property); Preview sets the canvas's preview attribute, its list reveals frames, the appearance toggle sets the canvas's appearance; the zoom control (part zoom) | [The designer element](../narrative/architecture/designer.md), [The canvas](../narrative/architecture/canvas.md) |

@@ -1,8 +1,8 @@
 ---
 title: The canvas
-impl_version: 0.3.75
+impl_version: 0.3.92
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: IMPL.CANVAS
 ---
 
@@ -62,9 +62,13 @@ flowchart LR
 - **Widths** (C1): a rendering's figure is an inline-size container whose device frames shrink to fit
   it, so its natural width is 0. After every redraw and every `diagnostics` notification (a render the
   change caused), `#remeasure` waits a microtask (so the editor has seen the same notification), awaits
-  every frame's `rendered` and sets the frame's width to the rendering's natural width: the cells'
-  `--mkd-w` device widths, or a fit frame's laid-out width, plus the stage's gaps. A hidden canvas is
-  not measured; the resize observer measures again when it is shown.
+  every frame's `rendered` and sets the frame's width to the rendering's natural width: one cell's
+  `--mkd-w` device width, or a fit frame's laid-out width (`max-content`, so the same however narrow
+  its cell), the widest when there are several. With the appearance `both` (C14) the two cells share
+  that width side by side, each at about half size (R-APP-003.C2), and two fit cells wrap one below the
+  other; summing the cells and the gap, as before #135, made the frame twice as wide at the same `x`, so
+  it covered its neighbour and left its section. A hidden canvas is not measured; the resize observer
+  measures again when it is shown.
 - **Drawing the zoom** (C8): `zoomRendering(z)` gives `{transform: z, layout: 1}` up to 200 % and
   `{transform: 1, layout: z}` above it. The world gets `translate(-x·z, -y·z) scale(transform)`; each
   frame gets the CSS `zoom` `layout`, which lays it out again at that size (a frame's `left`/`top` are
@@ -134,3 +138,4 @@ IT-55's Preview check reads the previews from the canvas's frames. See [Testing]
 | 0.3.65 | 2026-11-28 | The session found and subscribed to through the shared `SessionLink` (`session-link.ts`): `leaving` releases `measure` and closes a rename, `joined` sets `measure`, restores the view and redraws (#89) |
 | 0.3.74 | 2026-11-28 | `elements/canvas.ts` split: the style sheet into `canvas-css.ts`, the minimap into `canvas-minimap.ts`, the sections into `canvas-sections.ts`, the rename field into `canvas-rename.ts`; canvas.ts 763 lines (was 1085), behaviour unchanged (#95) |
 | 0.3.75 | 2026-11-28 | The editor's scale computed by `scaleOf` in `editor-geometry.ts` (#96) |
+| 0.3.92 | 2026-11-29 | A frame takes one cell's width (`naturalWidth`), so with the appearance Both the light and dark cells share it and no frame covers its neighbour (R-TOOL-011.C14) (#135) |

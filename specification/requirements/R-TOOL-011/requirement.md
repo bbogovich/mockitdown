@@ -2,17 +2,17 @@
 id: R-TOOL-011
 title: "The canvas: mockitdown-canvas"
 status: active
-version: 0.13.20
-rev: 5
+version: 0.19.3
+rev: 6
 page: WEB.5
 slot: reqs
 order: 1
-hash: 5d2f8af6f837
+hash: 6f33cd8bb9fd
 source: [SRC-12, SRC-15]
 realizes: [F-20]
 requires: [R-TOOL-003]
 constrained_by: [A-WEB-5]
-refs: [F-20]
+refs: [F-20, R-APP-003]
 ---
 
 C1: The package MUST define the custom element `mockitdown-canvas`, which shows every mockup of its session's document as a frame (part `frame`, `data-mockup`) at the mockup's `x` and `y`, one canvas unit being one CSS pixel at 100 %, as wide as its rendering's device, or a fit rendering's own width, with the mockup's name above it (part `label`) at the same size at every zoom.
@@ -28,4 +28,5 @@ C10: A click on an inactive frame MUST make its mockup the session's active one 
 C11: The canvas's `view` (`{zoom, x, y}`, the canvas point at the viewport's top left corner) MUST start as the document's `view` and MUST NOT be written back to the document, and every change of it MUST dispatch `mockitdown-view` (bubbling, composed, `detail: {zoom, x, y}`).
 C12: The arithmetic of C2 to C8 MUST be held by `mockitdown/design` (`clampZoom`, `stepZoom`, `zoomAt`, `fitView`, `zoomRendering`, `minimapMapping`), which uses no DOM.
 C13: The editor's selection and hover outlines, inline text field and drop marks MUST stay on their elements in a scaled or zoomed canvas.
+C14: When the canvas's `appearance` is `both`, the canvas MUST give each frame the width of one rendering (C1), the light and dark cells sharing it side by side as R-APP-003.C2 lays them out, so that a frame covers no more of the canvas than with one appearance; a fit rendering's width MUST be its frame's own width, unaffected by the frame's narrowing.
 V1: A canvas holding three mockups zooms from 10 % to 400 % and pans in every direction, and the mockups' text stays sharp (F-20.AC1).

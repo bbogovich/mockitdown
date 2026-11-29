@@ -1,8 +1,8 @@
 ---
 title: "Canvas of named mockups"
-spec_version: 0.14.5
+spec_version: 0.19.3
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: WEB.5
 ---
 
@@ -34,7 +34,14 @@ As built (#41): the active mockup's frame shows the designer's own editor, slott
 so selection, drag and drop and the inline text field work on the canvas as they did in the view; the
 editor measures how much its ancestors scale it and keeps its outlines on their elements. A
 rendering fills the width it is given, its device frames shrinking to fit, so a frame is given the
-rendering's natural width: the device's width, or a fit rendering's own. Above 200 % the frames are
+rendering's natural width: the device's width, or a fit rendering's own.
+
+As built (#135): with the appearance `both` a rendering has two cells, and the frame still takes the
+width of one of them (the widest device or fit width), not their sum: the frame's position and the
+sections are the document's, which Preview does not change, so a frame twice as wide covered its
+neighbour and ran out of its section. The page stylesheet lays the light and dark cells side by side in
+that width, each at about half size; two fit cells, which keep their own size, wrap one below the
+other. Above 200 % the frames are
 laid out again with the CSS `zoom` property, which lays text out and draws it at the zoomed size. The
 view the user pans and zooms to is the canvas's own; saving it in the document is left to the work on
 canvas documents.
@@ -69,6 +76,16 @@ its 100 % height (±1 px); the canvas's world is scaled by 1, 2 and 1 and the fr
 and 4, so no transform scales above 2 (F-20.AC1); a screenshot of the text at 400 % matches, within a
 mean channel difference of 8, the same mockup laid out alone at CSS `zoom` 4.
 
+**R-TOOL-011.TC-3 — Both appearances in a frame's width**
+
+Browser test (`canvas.spec.mjs`, IT-69) on `pages/designer.html` at 1280 × 800 with a document of two
+phone mockups 480 units apart ("Sign in" at 40, 160 and "Trails" at 520, 160 in the section "Phones",
+0, 0, 960 × 1120) and a fit mockup ("Note" at 40, 1240 in "Notes", 0, 1200, 960 × 600), in Preview
+mode: with Light every rendering has one cell and the phone frames are 393 wide; with Both every
+rendering has two cells, every frame keeps its x, y and Light width (393, 393 and Note's own), no two
+frames intersect, each lies inside its section, and a phone frame is no taller than in Light; Light
+again gives back the Light widths, and Both after Dark the same Both widths.
+
 **Realizes.** F-20
 
 | | Statement |
@@ -86,6 +103,7 @@ mean channel difference of 8, the same mockup laid out alone at CSS `zoom` 4.
 | C11 | The canvas's `view` (`{zoom, x, y}`, the canvas point at the viewport's top left corner) MUST start as the document's `view` and MUST NOT be written back to the document, and every change of it MUST dispatch `mockitdown-view` (bubbling, composed, `detail: {zoom, x, y}`). |
 | C12 | The arithmetic of C2 to C8 MUST be held by `mockitdown/design` (`clampZoom`, `stepZoom`, `zoomAt`, `fitView`, `zoomRendering`, `minimapMapping`), which uses no DOM. |
 | C13 | The editor's selection and hover outlines, inline text field and drop marks MUST stay on their elements in a scaled or zoomed canvas. |
+| C14 | When the canvas's `appearance` is `both`, the canvas MUST give each frame the width of one rendering (C1), the light and dark cells sharing it side by side as R-APP-003.C2 lays them out, so that a frame covers no more of the canvas than with one appearance; a fit rendering's width MUST be its frame's own width, unaffected by the frame's narrowing. |
 | V1 | A canvas holding three mockups zooms from 10 % to 400 % and pans in every direction, and the mockups' text stays sharp (F-20.AC1). |
 
 ---
@@ -342,6 +360,7 @@ document whose only section was added and deleted writes back as it was opened (
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.3 | 2026-11-29 | as built (#135): with the appearance both a frame keeps one rendering's width, the light and dark cells side by side in it (C14 new; TC-3 new; prose) |
 | 0.14.5 | 2026-11-28 | as built (#90): the current section through session.currentSection and setCurrentSection (C16, notifying section), following its section and cleared by an undo removing it (C17); designer.run and canvas.editSectionName for New Section without a name (C14); deleting the last section of a document opened without sections removes the key (C15); TC-3 verifies C11-C17 |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
 | 0.13.23 | 2026-11-28 | as built (#44): the sections layer, its parts and the label inside the top-left corner (C1); newSection's frame size, place and result (C2); toJSON through session.saveView, other view keys kept (C4); saveView writes only a changed view (C6); grid snapping, minimum size and handles of a section drag (C7); moveSection, resizeSection, renameSection and the change of kind sections (C8); refusals, names need not be unique (C9); the rules in mockitdown/design (C10); TC-1 and TC-2 name their tests (IT-72) |
@@ -353,6 +372,7 @@ document whose only section was added and deleted writes back as it was opened (
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.14.5 | 2026-11-28 | as built (#90): the current section through session.currentSection and setCurrentSection (C16, notifying section), following its section and cleared by an undo removing it (C17); designer.run and canvas.editSectionName for New Section without a name (C14); deleting the last section of a document opened without sections removes the key (C15); TC-3 verifies C11-C17 |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
 | 0.13.23 | 2026-11-28 | as built (#44): the sections layer, its parts and the label inside the top-left corner (C1); newSection's frame size, place and result (C2); toJSON through session.saveView, other view keys kept (C4); saveView writes only a changed view (C6); grid snapping, minimum size and handles of a section drag (C7); moveSection, resizeSection, renameSection and the change of kind sections (C8); refusals, names need not be unique (C9); the rules in mockitdown/design (C10); TC-1 and TC-2 name their tests (IT-72) |
 | 0.13.22 | 2026-11-28 | as built (#43): Enter or Space on a Mockups row, through setActive (C1); no mockup shown after the last is deleted (C2); labels, no shortcut, order and enabled states in session.commands (C4); the copy holds code, options and other keys, placed beside the mockup it copies, made active (C5); deleteMockup's next active mockup and undo (C6); refusals and the run argument mockup (C7); duplicateMockupName in mockitdown/design (C8); TC-1 and TC-2 name their tests (IT-71) |

@@ -14,7 +14,14 @@ As built (#41): the active mockup's frame shows the designer's own editor, slott
 so selection, drag and drop and the inline text field work on the canvas as they did in the view; the
 editor measures how much its ancestors scale it and keeps its outlines on their elements. A
 rendering fills the width it is given, its device frames shrinking to fit, so a frame is given the
-rendering's natural width: the device's width, or a fit rendering's own. Above 200 % the frames are
+rendering's natural width: the device's width, or a fit rendering's own.
+
+As built (#135): with the appearance `both` a rendering has two cells, and the frame still takes the
+width of one of them (the widest device or fit width), not their sum: the frame's position and the
+sections are the document's, which Preview does not change, so a frame twice as wide covered its
+neighbour and ran out of its section. The page stylesheet lays the light and dark cells side by side in
+that width, each at about half size; two fit cells, which keep their own size, wrap one below the
+other. Above 200 % the frames are
 laid out again with the CSS `zoom` property, which lays text out and draws it at the zoomed size. The
 view the user pans and zooms to is the canvas's own; saving it in the document is left to the work on
 canvas documents.
