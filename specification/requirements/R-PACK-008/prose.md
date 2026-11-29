@@ -74,3 +74,12 @@ iconised application stood on the desktop as its icon alone, with no name, where
 mimics are the applications people ran on Windows 2: Microsoft Excel 2 and Aldus PageMaker 1.0, which
 shipped with the Windows run-time, and Windows Write. Windows 2 showed no logo on its desktop, so the pack
 draws none and has no trademark notice.
+
+**NeXTSTEP (C22, C23).** The pack shows NeXTSTEP 3.3 as it looked on the monochrome MegaPixel display, which
+NeXT shipped with the NeXTstation and the NeXTcube and on which NeXTSTEP drew in four greys; the colour NeXTstations
+showed the same interface with colour icons, so the four greys are the period the pack imitates. The examples follow the
+NeXTSTEP 2.0 and 3.3 screenshots on toastytech's GUI Gallery: applications have no menu bar, the active one's main
+menu stands at the top-left corner of the screen, and its submenus can be torn off and left on screen; the Dock of
+64-point tiles stands at the right edge, the NeXT logo on its first tile and the Recycler at its foot. The mimics are
+applications people ran on NeXT machines: Mail and Edit, which came with the system, and Lotus Improv, the spreadsheet
+that first shipped on NeXTSTEP. NeXT had no dark mode, so the dark appearance turns the greys round.

@@ -2,8 +2,8 @@
 id: R-PACK-031
 title: Period-faithful examples in system packs
 status: active
-version: 0.17.2
-rev: 1
+version: 0.19.25
+rev: 2
 page: PACK.5
 slot: reqs
 order: 999
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-25, ADR-16]
 requires: [R-PACK-008, R-WEB-004]
-hash: 653b7083ffbe
+hash: 823d6288f8ff
 refs: [ADR-16, ADR-25, R-PACK-008]
 ---
 
@@ -26,5 +26,5 @@ C7: Each operating-system pack's own examples (R-PACK-008.C10) MUST show only wh
 V1: A gallery example in `win1` that paints `#6b7280` (a shared pattern's grey) fails TC-1; a `mac-classic` calendar showing the shared magnifier glyph or a colour photograph fails TC-1.
 C8: A pack's `pack.json` MAY declare `glyphs`, its own icons (name → SVG markup drawn in a 16 × 16 box), inherited by packs extending it; in any pack the renderer MUST draw an icon whose name is one of the pack's glyphs as that glyph, filled with the current colour, its `data-icon` reading `<pack>:<name>`.
 C9: Where `iconFallback` is `"text"`, the renderer MUST leave out an icon that stands beside a visible label (the title of a Label or Button, a field's icons, a tab's or an option's label) and MUST draw any other icon as a `span.mkd-icon--text` holding its text: the label of an icon-only Button or Label, else the element's `accessibilityLabel`, else the text the shared icon table's `text` map gives the icon's glyph, else the glyph's name in words.
-C10: The renderer MUST mark the figure of a pack with a `period` with `data-period="true"` and `data-imagery`, and for a dither MUST place in the figure an SVG filter for each appearance it renders (`mkd-imagery-<pack>-<appearance>`: an ordered 4 × 4 dither reducing each colour channel to the levels of that appearance's palette; for `dither-1bit`, the grey picture reduced to the palette's darkest and lightest colours), named by the pack token `--mkd-imagery`, through which the base stylesheet draws every picture of the frame.
+C10: The renderer MUST mark the figure of a pack with a `period` with `data-period="true"` and `data-imagery`, and for a dither MUST place in the figure an SVG filter for each appearance it renders (`mkd-imagery-<pack>-<appearance>`: an ordered 4 × 4 dither reducing each colour channel to the levels of that appearance's palette; for `dither-1bit`, the grey picture reduced to the palette's darkest and lightest colours; for a palette of greys only, the grey picture reduced to its greys), named by the pack token `--mkd-imagery`, through which the base stylesheet draws every picture of the frame.
 C11: With `imagery: "placeholder"` the renderer MUST draw a picture as a `span.mkd-picture` holding a `span.mkd-picture__label` (the image's alt text, else its name) and an avatar's picture as the avatar's initials.

@@ -11,7 +11,8 @@ tools). A core icon its `period.icons` does not map becomes text (C9): beside a 
 label already names it — and alone it reads as a word or a character (`Settings`, `►`, `+`), from the
 `text` map of `shared/icons/icons.json`. Pictures keep their `<img>` and are dithered by an SVG filter the
 figure carries (C10), the same markup in both renderers; the filter's levels come from the palette, so
-`win1` reduces a photograph to the EGA levels and a 1-bit pack to its two colours. The gallery and the
+`win1` reduces a photograph to the EGA levels, a 1-bit pack to its two colours and `nextstep`, whose
+palette is grey only, to the grey of each pixel in its four greys. The gallery and the
 index tests read `variants` and `omit` through one pure module, `typescript/pages/patterns.js` (C6).
 
 **Rationale.** SRC-23 asks that calendars, chats and the other shared examples be "degraded" to the

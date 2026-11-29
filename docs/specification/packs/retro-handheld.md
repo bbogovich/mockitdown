@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.19.24
+spec_version: 0.19.25
 status: draft
 updated: 2026-11-29
 page_id: PACK.5
@@ -1347,7 +1347,8 @@ tools). A core icon its `period.icons` does not map becomes text (C9): beside a 
 label already names it — and alone it reads as a word or a character (`Settings`, `►`, `+`), from the
 `text` map of `shared/icons/icons.json`. Pictures keep their `<img>` and are dithered by an SVG filter the
 figure carries (C10), the same markup in both renderers; the filter's levels come from the palette, so
-`win1` reduces a photograph to the EGA levels and a 1-bit pack to its two colours. The gallery and the
+`win1` reduces a photograph to the EGA levels, a 1-bit pack to its two colours and `nextstep`, whose
+palette is grey only, to the grey of each pixel in its four greys. The gallery and the
 index tests read `variants` and `omit` through one pure module, `typescript/pages/patterns.js` (C6).
 
 **Rationale.** SRC-23 asks that calendars, chats and the other shared examples be "degraded" to the
@@ -1371,7 +1372,8 @@ Automated, written by the issue that builds the mechanism (#106) and grown by ea
    `Image(systemName: "gear")` alone renders the text "Settings"; an icon-only Button renders its label
    as text (C2, C8, C9). A picture renders as a `span.mkd-picture` and an avatar picture as its initials
    (`placeholder`), through a 1-bit filter with levels `0 1` (`dither-1bit`), through `win1`'s filter with
-   levels `0 0.3333 0.6667 1` in both appearances (`dither-palette`), or unchanged (`photo`), and the
+   levels `0 0.3333 0.6667 1` in both appearances (`dither-palette`), through a filter that first takes the
+   picture's grey for a palette of the four greys (`period-d`, `dither-palette`), or unchanged (`photo`), and the
    pack token `--mkd-imagery` names the filter (C3, C10, C11). The same assertions in
    `typescript/tests/unit/period.test.ts`, with the same expected values; the conformance cases
    `period-win1-icons`, `period-win1-imagery` and `period-win1-controls` hold the markup both renderers
@@ -1420,7 +1422,7 @@ shown (C7).
 | V1 | A gallery example in `win1` that paints `#6b7280` (a shared pattern's grey) fails TC-1; a `mac-classic` calendar showing the shared magnifier glyph or a colour photograph fails TC-1. |
 | C8 | A pack's `pack.json` MAY declare `glyphs`, its own icons (name → SVG markup drawn in a 16 × 16 box), inherited by packs extending it; in any pack the renderer MUST draw an icon whose name is one of the pack's glyphs as that glyph, filled with the current colour, its `data-icon` reading `<pack>:<name>`. |
 | C9 | Where `iconFallback` is `"text"`, the renderer MUST leave out an icon that stands beside a visible label (the title of a Label or Button, a field's icons, a tab's or an option's label) and MUST draw any other icon as a `span.mkd-icon--text` holding its text: the label of an icon-only Button or Label, else the element's `accessibilityLabel`, else the text the shared icon table's `text` map gives the icon's glyph, else the glyph's name in words. |
-| C10 | The renderer MUST mark the figure of a pack with a `period` with `data-period="true"` and `data-imagery`, and for a dither MUST place in the figure an SVG filter for each appearance it renders (`mkd-imagery-<pack>-<appearance>`: an ordered 4 × 4 dither reducing each colour channel to the levels of that appearance's palette; for `dither-1bit`, the grey picture reduced to the palette's darkest and lightest colours), named by the pack token `--mkd-imagery`, through which the base stylesheet draws every picture of the frame. |
+| C10 | The renderer MUST mark the figure of a pack with a `period` with `data-period="true"` and `data-imagery`, and for a dither MUST place in the figure an SVG filter for each appearance it renders (`mkd-imagery-<pack>-<appearance>`: an ordered 4 × 4 dither reducing each colour channel to the levels of that appearance's palette; for `dither-1bit`, the grey picture reduced to the palette's darkest and lightest colours; for a palette of greys only, the grey picture reduced to its greys), named by the pack token `--mkd-imagery`, through which the base stylesheet draws every picture of the frame. |
 | C11 | With `imagery: "placeholder"` the renderer MUST draw a picture as a `span.mkd-picture` holding a `span.mkd-picture__label` (the image's alt text, else its name) and an avatar's picture as the avatar's initials. |
 
 ---
@@ -1493,6 +1495,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.25 | 2026-11-29 | as built (#116): C10, a palette of greys only dithers the picture's grey; TC-1 step 1 (period-d) |
 | 0.19.24 | 2026-11-29 | as built (#115): C3 title and menu pens; C5 the drag bar's lines, a blue active title; C6 the complemented highlight and the Amiga key masked from SVG; C11 the Calculator's keys, the Clock inactive; C12 (new) the period: four pens and the alert's red, own icons, dither-palette, the paint mimic kept to four pens, every shared example in the Workbench's forms; C13 (new) the pack's own 16 x 16 glyphs for its icons; TC-1 steps 3 and 7, TC-2 (new), TC-M1 |
 | 0.19.23 | 2026-11-29 | as built (#114): the rainbow Apple logo (SVG mask painted with the stripes, now Color-menu colours) on the Apple menu, boot screen and About box (C3, C4); the Finder example renamed gsos-desktop with the System 6.0.1 menus (C10); C15 (new) the system examples gsos-desktop and gsos-running (Teach with Find File and the Calculator); C16 (new) the period: sixteen colours, own pixel icons, shared examples in GS/OS's forms; TC-1 steps 3 and 6, TC-2 (new), TC-M1 |
 | 0.19.18 | 2026-11-29 | as built (#104): C9 the gallery example is amiga-desktop (the Workbench and Utilities windows, the disks, the RAM disk and the Trashcan); C11 (new) amiga-running, amiga-paint (in the style of Deluxe Paint) and amiga-basic (in the style of AmigaBASIC) in the four pens, both desktops on the example-site page; TC-1 steps 6 and 7 |
@@ -1519,6 +1522,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.19.24 | 2026-11-29 | as built (#115): C3 title and menu pens; C5 the drag bar's lines, a blue active title; C6 the complemented highlight and the Amiga key masked from SVG; C11 the Calculator's keys, the Clock inactive; C12 (new) the period: four pens and the alert's red, own icons, dither-palette, the paint mimic kept to four pens, every shared example in the Workbench's forms; C13 (new) the pack's own 16 x 16 glyphs for its icons; TC-1 steps 3 and 7, TC-2 (new), TC-M1 |
 | 0.19.23 | 2026-11-29 | as built (#114): the rainbow Apple logo (SVG mask painted with the stripes, now Color-menu colours) on the Apple menu, boot screen and About box (C3, C4); the Finder example renamed gsos-desktop with the System 6.0.1 menus (C10); C15 (new) the system examples gsos-desktop and gsos-running (Teach with Find File and the Calculator); C16 (new) the period: sixteen colours, own pixel icons, shared examples in GS/OS's forms; TC-1 steps 3 and 6, TC-2 (new), TC-M1 |
 | 0.19.18 | 2026-11-29 | as built (#104): C9 the gallery example is amiga-desktop (the Workbench and Utilities windows, the disks, the RAM disk and the Trashcan); C11 (new) amiga-running, amiga-paint (in the style of Deluxe Paint) and amiga-basic (in the style of AmigaBASIC) in the four pens, both desktops on the example-site page; TC-1 steps 6 and 7 |
 | 0.19.11 | 2026-11-29 | as built (#74): the blackberry pack built: the 480 x 360 screen with the case outside on every form, the Precision theme repeated in dark, the banner with its indicators, the Home screen with the application grid or the dock, the title bar, lists with date separators and the focus highlight, the BlackBerry menu at the right, dialogs with stacked buttons, the added elements, the examples blackberry-desktop (blackberry-screen), blackberry-running, blackberry-messenger and blackberry-calendar, the period with nine shared examples omitted, the BlackBerry logo and its notice; TC-1, TC-M1 |

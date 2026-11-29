@@ -4,7 +4,7 @@ title: Period-faithful examples in system packs
 status: implemented
 version: 0.17.2
 date: 2026-11-29
-issue: 115
+issue: 116
 ---
 
 # R-PACK-031 — Period-faithful examples in system packs
@@ -13,6 +13,7 @@ issue: 115
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.17.2 | 2026-11-29 | implemented | #116 | C10 (#116): a palette of greys only dithers the picture's grey in both renderers (period-d); nextstep passes the period audit | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #115 | amiga declares its period; no longer pending in test_period.py; period.spec.mjs checks it | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #114 | gsos declares its period (R-PACK-021.C16); no shared pattern needs a variant or omission for it | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #113 | win2 declares its period: the sixteen EGA colours, its own glyphs in place of the icon aliases, text fallback, dither-palette; period rules in its stylesheet; the icon role's table lists the labels the text fallback reads | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

@@ -16,7 +16,8 @@ Automated, written by the issue that builds the mechanism (#106) and grown by ea
    `Image(systemName: "gear")` alone renders the text "Settings"; an icon-only Button renders its label
    as text (C2, C8, C9). A picture renders as a `span.mkd-picture` and an avatar picture as its initials
    (`placeholder`), through a 1-bit filter with levels `0 1` (`dither-1bit`), through `win1`'s filter with
-   levels `0 0.3333 0.6667 1` in both appearances (`dither-palette`), or unchanged (`photo`), and the
+   levels `0 0.3333 0.6667 1` in both appearances (`dither-palette`), through a filter that first takes the
+   picture's grey for a palette of the four greys (`period-d`, `dither-palette`), or unchanged (`photo`), and the
    pack token `--mkd-imagery` names the filter (C3, C10, C11). The same assertions in
    `typescript/tests/unit/period.test.ts`, with the same expected values; the conformance cases
    `period-win1-icons`, `period-win1-imagery` and `period-win1-controls` hold the markup both renderers

@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (53)
+## Changes pending (54)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -30,7 +30,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-LANG-007 | Calls, modifier chains and closures | 0.10.0 | 0.13.24 | 2026-11-28 | #45 |
 | R-MDX-002 | Extension options | 0.12.10 | 0.19.12 | 2026-11-29 | #75 |
 | R-MDX-003 | Fence attributes | 0.12.10 | 0.19.15 | 2026-11-29 | #78 |
-| R-PACK-008 | Shipped packs | 0.19.23 | 0.19.24 | 2026-11-29 | #115 |
+| R-PACK-008 | Shipped packs | 0.19.24 | 0.19.25 | 2026-11-29 | #116 |
 | R-PACK-012 | Pack reference gallery and site sections | 0.17.0 | 0.19.17 | 2026-11-29 | #79 |
 | R-PACK-013 | Element samples | 0.8.4 | 0.12.11 | 2026-11-25 | #10 |
 | R-PACK-014 | SwiftUI control styles | 0.8.13 | 0.12.12 | 2026-11-25 | #15 |
@@ -48,6 +48,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-028 | Windows CE (Pocket PC) pack | 0.12.12 | 0.19.10 | 2026-11-29 | #73 |
 | R-PACK-029 | BlackBerry pack | 0.12.12 | 0.19.11 | 2026-11-29 | #74 |
 | R-PACK-030 | User guide: installation and defined terms | 0.12.12 | 0.19.17 | 2026-11-29 | #79 |
+| R-PACK-031 | Period-faithful examples in system packs | 0.17.2 | 0.19.25 | 2026-11-29 | #116 |
 | R-PACK-032 | NLS faithful to the 1968 demonstration | 0.16.0 | 0.17.5 | 2026-11-28 | #108 |
 | R-REND-014 | Shape framing | 0.8.3 | 0.10.7 | 2026-11-25 | #9 |
 | R-REPO-001 | Repository layout | 0.6.0 | 0.12.11 | 2026-11-25 | #1 |
@@ -88,7 +89,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.10.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 
-## Implemented (80)
+## Implemented (79)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -147,7 +148,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
 | R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.19.23 | 0.19.23 | 2026-11-29 | #114 |
-| R-PACK-031 | Period-faithful examples in system packs | 0.17.2 | 0.17.2 | 2026-11-29 | #115 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |

@@ -64,7 +64,7 @@ search field in an app bar). The table is generated from the renderer.
 | `board` | `Board` | — | — | — |
 | `boardcolumn` | `BoardColumn` | `addButton`, `color`, `count`, `label`, `title` | `add`, `cards`, `count`, `dot`, `header`, `more`, `title` | — |
 | `breadcrumb` | `Breadcrumb` | `items`, `path` | `item`, `sep` | — |
-| `button` | `Button`, `IconButton` | `badge`, `dropdown`, `endIcon`, `icon`, `iconOnly`, `label`, `labelStyle`, `leadingIcon`, `loading`, `menu`, `role`, `split`, `startIcon`, `systemImage`, `text`, `title`, `trailingIcon` | `badge`, `caret`, `icon`, `icon--end`, `label`, `spinner` | `deco`, `icon-only`, `placeholder`, `pressed`, `role` |
+| `button` | `Button`, `IconButton` | `accessibilityLabel`, `badge`, `dropdown`, `endIcon`, `icon`, `iconOnly`, `label`, `labelStyle`, `leadingIcon`, `loading`, `menu`, `role`, `split`, `startIcon`, `systemImage`, `text`, `title`, `trailingIcon` | `badge`, `caret`, `icon`, `icon--end`, `label`, `spinner` | `deco`, `icon-only`, `placeholder`, `pressed`, `role` |
 | `calendar` | `Calendar` | `date`, `events`, `firstWeekday`, `label`, `marked`, `month`, `range`, `selection`, `showToday`, `title`, `value`, `year` | `day`, `grid`, `header`, `label`, `nav`, `title`, `title-chevron`, `weekday` | `in-range`, `marked`, `outside`, `today` |
 | `callout` | `Callout` | `color`, `index`, `label`, `message`, `number`, `text`, `title` | `badge`, `text` | — |
 | `canvas` | `Canvas`, `Whiteboard` | `background`, `grid`, `height` | — | `grid` |
@@ -178,3 +178,4 @@ timelineitem, gantt, schedule, kbd, skeleton, swatches, canvas, media, emptystat
 | 0.13.2 | 2026-11-28 | As built (#23): the edit-mode attributes `data-mkd-node` and `data-mkd-derived` (R-EDIT-004) in the common table; the card's `band` part (its `header` slot) and `data-deco` on a marked `text` root, both first exercised by the edit-mode corpus |
 | 0.13.25 | 2026-11-28 | As built (#46): `data-deco` on a marked `dialog`, `fab` and `toast` root — an overlay keeps its marks (R-ANN-001.C6), first exercised by the conformance case annotate-overlay-callouts |
 | 0.19.22 | 2026-11-29 | As built (#113): the `icon` role also reads `accessibilityLabel`, `label`, `text` and `title`, for the text an icon falls back to in a period pack (R-PACK-031.C9), first exercised by the `win2` conformance cases |
+| 0.19.25 | 2026-11-29 | As built (#116): the `button` role also reads `accessibilityLabel`, the text an icon-only button's icon falls back to in a period pack (R-PACK-031.C9), first exercised by the `nextstep` conformance cases |

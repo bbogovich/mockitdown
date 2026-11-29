@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.24
+spec_version: 0.19.25
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -297,6 +297,15 @@ mimics are the applications people ran on Windows 2: Microsoft Excel 2 and Aldus
 shipped with the Windows run-time, and Windows Write. Windows 2 showed no logo on its desktop, so the pack
 draws none and has no trademark notice.
 
+**NeXTSTEP (C22, C23).** The pack shows NeXTSTEP 3.3 as it looked on the monochrome MegaPixel display, which
+NeXT shipped with the NeXTstation and the NeXTcube and on which NeXTSTEP drew in four greys; the colour NeXTstations
+showed the same interface with colour icons, so the four greys are the period the pack imitates. The examples follow the
+NeXTSTEP 2.0 and 3.3 screenshots on toastytech's GUI Gallery: applications have no menu bar, the active one's main
+menu stands at the top-left corner of the screen, and its submenus can be torn off and left on screen; the Dock of
+64-point tiles stands at the right edge, the NeXT logo on its first tile and the Recycler at its foot. The mimics are
+applications people ran on NeXT machines: Mail and Edit, which came with the system, and Lotus Improv, the spreadsheet
+that first shipped on NeXTSTEP. NeXT had no dark mode, so the dark appearance turns the greys round.
+
 **R-PACK-008.TC-1 — The shipped packs**
 
 Automated. Steps 1 and 6 were written by the test backfill for the pack area (#59); steps 1 and 6 grow with
@@ -426,6 +435,29 @@ Automated, grown by each pack issue that builds a system's examples:
    (R-PACK-021.C16), the Apple logo it draws and its notice (C10, C11, C12).
 9. `amiga`, which has its own requirement: R-PACK-019.TC-1 and TC-2 check its examples (R-PACK-019.C9, C11),
    period (R-PACK-019.C12), its own icons and the Amiga key it draws, and its notice (C10, C11, C12).
+10. `nextstep` (C22, C23): `python/tests/test_retro_packs.py` (`NextstepPackTests`): the pack's own examples are,
+   in index order, `nextstep-desktop`, `nextstep-running` and `nextstep-improv`, each with `packs: ["nextstep"]`,
+   device `screen`, chrome `none`, a title starting "NeXTSTEP 3.3: " (the mimics naming Mail and Edit, and Lotus
+   Improv), the parts C22 names, no colour but the four greys, exactly one key window, rendering light and dark
+   without a diagnostic; the conformance case `nextstep-screen` renders the desktop; the screen is 1120 × 832; the
+   period of C23 with its own icons, `DockTile("Mail", icon: "Mail")` drawing `nextstep:mail`, every token colour of
+   both appearances one of the four greys, the light desktop, face, key and inactive titles and selection of C22,
+   the dark desktop black and its map, menu and callout colours its own; `CategoryTile` (role `chip`, variant
+   `category`) with a sample; the logo of C22 (`DockTile(icon: "Workspace")` drawing `nextstep:nextLogo`, the
+   stylesheet's `--mkd-next-logo` SVG mask and logo token) and the notice; no shared pattern omits the pack or gives
+   it a variant; the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-packs.spec.mjs`
+   (test "TC-2: nextstep …"), light and dark: each example's frame is 1120 × 832, the workspace dark grey (black in
+   dark); the main menu's top-left corner at the screen's, its last items Hide and Quit (Log Out in the Workspace);
+   the Dock's top and right edges at the screen's, its first tile the NeXT logo masked from SVG in black at least 48
+   points wide, its last the Recycler at the screen's foot, every tile a `nextstep:` icon; every window inside the
+   screen and left of the Dock, the key window's title black with white text (white with black in dark) and the
+   others' light grey with black (dark grey with white), exactly one key window, on top; the desktop's Workspace menu
+   and its ten items, its one window File Viewer with the available space, at least three shelf icons, two path
+   icons and three browser columns, one docked application running; Mail's menu and the torn-off Message menu,
+   north-quay.rtf behind the key Active.mbox, at least five messages, two miniwindows at the screen's foot, the Mail
+   and Edit tiles without the ellipsis; Improv's menu, Sales Plan: Chart behind the key Sales Plan: Worksheet, the
+   tiles Product, Year and Quarter, at least five rows and a chart. `period.spec.mjs` checks the palette, icons,
+   pictures and controls of C23 for the pack (C22, C23).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
@@ -436,18 +468,20 @@ timeline of SRC-18#refs links to, with the same shared examples (C16, C17); for 
 none either, the System 1.1 screenshots (the Finder, MacWrite, MacPaint) on the Macintosh pages the same
 timeline links to, with the same shared examples (C18, C19); for `win2`, which has none either, the
 Windows 2.03 screenshots (the MS-DOS Executive, the accessories, a dialog, Notepad, Write with a message
-box) on toastytech's Windows 2.03 page in the GUI Gallery, with the same shared examples (C20, C21).
+box) on toastytech's Windows 2.03 page in the GUI Gallery, with the same shared examples (C20, C21); for `nextstep`, which has none either, the NeXTSTEP 2.0 screenshots (the desktop, Mail with
+Digital Webster, the window list) and the NeXTSTEP 3.3 ones on toastytech's NeXTSTEP pages, with the shared calendar,
+chat, dashboard, settings, product page and kanban board (C22, C23).
 
 **R-PACK-008.TC-3 — Trademark notices**
 
 1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
    element, icon or glyph saying `logo` (not `logout`), `AppleMenu`, `StartButton` or `StartOrb`, or whose
    `pack.css` draws the Amiga key, are exactly `amiga`, `beos`, `blackberry`, `gem`, `geos`, `gsos`,
-   `lisa`, `mac-classic`, `macos9`, `newton`, `palm`, `riscos`, `swiftui`, `vista`, `win95`, `wince` and `winxp`; each of
+   `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win95`, `wince` and `winxp`; each of
    them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`,
-   `beos`, `blackberry`, `gem`, `geos`, `gsos`, `lisa`, `mac-classic`, `newton`, `palm`, `riscos`, `wince` and `winxp` notices
-   written by hand; `base`,
-   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20). A pack declaring none takes its
+   `beos`, `blackberry`, `gem`, `geos`, `gsos`, `lisa`, `mac-classic`, `newton`, `nextstep`, `palm`, `riscos`, `wince` and
+   `winxp` notices written by hand; `base`,
+   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20, C22). A pack declaring none takes its
    parent's (R-PACK-002.C1).
 2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and
    `winxp.json` carry their notices in `trademarks`, `base.json` and `lcars.json` null; the gallery shows
@@ -482,6 +516,8 @@ box) on toastytech's Windows 2.03 page in the GUI Gallery, with the same shared 
 | C19 | The `mac-classic` pack MUST declare its period (R-PACK-031): black and white in both appearances (the dark one inverts the screen, keeping the 50 % grey desktop); the core icons `doc`, `doc.text`, `folder`, `printer`, `trash`, `archivebox`, `clock`, `number`, `checkmark` and `apple.logo` drawn as its own 16 × 16 icons and other icons as their words; pictures, charts and a reaction's emoji dithered to black and white; and every shared example of `shared/patterns/` shown in the Macintosh's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box crossed when on, a search field as a plain framed box, a toast as a message box with a double border in the middle of the screen, avatars, tags, calendar events, banners and message bubbles as framed black and white boxes, a picture without an image as a framed box holding its label, and an icon-only button whose icon is written as its word as a button as wide as the word. |
 | C20 | The `win2` pack, which has no requirement of its own, MUST show three examples of its own showing Windows 2.03 in its default colour scheme on the VGA screen, each a pattern of `shared/patterns/` with `"packs": ["win2"]`, device `desktop` (640 × 480), chrome `none` and a title starting "Windows 2: ": `win2-desktop`, the MS-DOS Executive (the menus File, View and Special; the drive icons A, B and C with C selected, then the path C:\WINDOWS; the files of the WINDOWS directory in a column, the PIF directory first) active in front of the Clock (an analogue face, `ClockFace`), with Calendar and Cardfile iconised at the bottom left of the desktop; `win2-running`, Microsoft Excel 2 (the menus File, Edit, Formula, Format, Data, Options, Macro and Window; a worksheet, `Worksheet`, with the formula bar showing the active cell's reference and formula) active in front of Windows Write (a report, the status line Page 1 reversed at the bottom left, the size box `SizeBox` where the scroll bars meet), with the MS-DOS Executive and Paint iconised; and `win2-pagemaker`, Aldus PageMaker 1.0 maximised (the menus File, Edit, Options, Page, Type, Lines and Shades, the ruler, a newsletter's page on the pasteboard, the page icons and the Toolbox of eight tools: the pointer, the diagonal and perpendicular lines, text, the square-cornered and rounded rectangles, the oval and cropping). Every window lies inside the screen; exactly one is active and on top of the others, its caption light blue (`#5555ff`) and the others' white; every title is white in a black box between the system-menu box and the outlined minimise and maximise arrow boxes, masked from SVG in the pack's stylesheet; a window is framed by a 50 % dithered sizing border; the desktop, the menu bars and the open menus are light cyan (`#55ffff`), a chosen menu command light red (`#ff5555`) with white text and a greyed one dotted; scroll-bar shafts are dithered; a modal dialog box is framed in light blue; an iconised application is its icon alone, with no name below it; Windows 2 showed no logo, so the pack draws none and declares no `trademarks`; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `win2-screen` rendering `win2-desktop`. |
 | C21 | The `win2` pack MUST declare its period (R-PACK-031): the sixteen EGA colours in both appearances (the dark one a monochrome inversion on a black desktop); the core icons `exclamationmark.triangle`, `questionmark.circle`, `info.circle`, `xmark.circle`, `calendar`, `clock`, `number`, `palette`, `pencil`, `square`, `circle`, `doc`, `doc.text`, `checkmark`, `archivebox` and `app` drawn as its own 16 × 16 icons in Windows 2's pixel style, which replace its former icon aliases, and other icons as their words; pictures, a heat map's shades and a reaction's emoji reduced to the palette by dithering, charts in the EGA series colours; and every shared example of `shared/patterns/` shown in Windows 2's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box crossed when on, a search field as a plain edit control, a toast as a message box framed in light blue in the middle of the screen, avatars, tags, calendar events and message bubbles as framed boxes, and an icon-only button whose icon is written as its word as a button as wide as the word. |
+| C22 | The `nextstep` pack, which has no requirement of its own, MUST show three examples of its own showing NeXTSTEP 3.3 on the MegaPixel display, each a pattern of `shared/patterns/` with `"packs": ["nextstep"]`, device `screen` (1120 × 832), chrome `none` and a title starting "NeXTSTEP 3.3: ": `nextstep-desktop`, the Workspace Manager (the Workspace menu at the screen's top-left corner with Info, File, Edit, Disk, View, Tools, Windows, Services, Hide and Log Out; the File Viewer as the key window with its shelf, the space available on the hard disk, the icon path from the computer to the home folder and a browser of at least three columns; the Dock down the right edge, its first tile the NeXT logo, the tiles of docked applications that are not running marked with the ellipsis, and the Recycler at its foot); `nextstep-running`, Mail and Edit running (Mail's menu at the top-left corner, its Message submenu torn off, Mail's mailbox window key with its button row, message list and message in front of Edit's inactive document with its ruler, two miniwindows at the bottom left, and the Dock's Mail and Edit tiles without the ellipsis); and `nextstep-improv`, Lotus Improv (its menu at the top-left corner, a worksheet window key with its category tiles `CategoryTile`, the grid and the formulas written in words, beside an inactive chart window). Every window lies inside the screen and left of the Dock; exactly one is key, its title bar black with white text (white with black text in dark) and on top of the others, the others' light grey (dark grey in dark); the NeXT logo is the cube tilted with its lettering cut out, masked from SVG in the pack's stylesheet and painted in the logo token (`DockTile(icon: "Workspace")`), with the pack's `trademarks` notice naming NeXT, the NeXT logo and NeXTSTEP; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `nextstep-screen` rendering `nextstep-desktop`. |
+| C23 | The `nextstep` pack MUST declare its period (R-PACK-031): the four greys of the MegaPixel display (black, `#555555`, `#aaaaaa`, white) in both appearances, the light one a dark grey workspace under light grey windows and the dark one the greys turned round on a black workspace; the core icons `folder`, `doc`, `doc.text`, `app`, `house`, `archivebox`, `trash`, `printer`, `envelope`, `clock`, `calendar`, `number`, `book`, `square.and.pencil`, `pencil`, `gear`, `checkmark`, `arrow.up`, `arrow.down`, `arrowshape.turn.up.left`, `forward`, `paperplane` and `photo` drawn as its own 16 × 16 icons, its application names (`Workspace`, `Mail`, `Edit`, `Terminal`, `Preferences`, `Librarian`, `Improv`, `Recycler`, Mail's buttons) naming its own icons, and other icons as their words; pictures, a heat map's shades and a reaction's emoji dithered to the four greys, charts in grey series; and every shared example of `shared/patterns/` shown in NeXTSTEP's own forms with no variant or omission (R-PACK-031.C6): a segmented control as a radio matrix, a switch as a raised box ticked when on, a search field as a plain text field, a toast as a panel framed on every side in the middle of the screen, avatars, tags, calendar events and message bubbles as framed grey cells, and an icon-only button whose icon is written as its word as a button as wide as the word. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -979,6 +1015,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.25 | 2026-11-29 | as built (#116): C22 (new), the nextstep examples nextstep-desktop, nextstep-running and nextstep-improv with the NeXT logo; C23 (new), its period in the four greys; TC-2 step 10 and manual, TC-3 (nextstep draws a logo, its notice by hand) |
 | 0.19.24 | 2026-11-29 | as built (#115): TC-2 step 9, amiga checked by R-PACK-019 TC-1 and TC-2 |
 | 0.19.23 | 2026-11-29 | as built (#114): TC-2 step 8 names R-PACK-021.TC-2 for gsos; TC-3 lists the gsos notice among those written by hand |
 | 0.19.22 | 2026-11-29 | as built (#113): C20 (new) the win2 examples win2-desktop (the MS-DOS Executive in front of the Clock, Calendar and Cardfile iconised), win2-running (Microsoft Excel 2 in front of Windows Write, the MS-DOS Executive and Paint iconised) and win2-pagemaker (Aldus PageMaker 1.0 with its Toolbox), the Windows 2.03 default colours, title boxes, dithered frames and scroll shafts, icons without names, no logo and no notice, ClockFace, SizeBox and Worksheet, the conformance case win2-screen; C21 (new) its period, the sixteen EGA colours, its own icons replacing the aliases, dithered pictures, every shared example in its own forms; TC-2 step 7 and the manual reference; TC-3 lists win2 among the packs without a notice |
@@ -1025,6 +1062,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.24 | 2026-11-29 | as built (#115): TC-2 step 9, amiga checked by R-PACK-019 TC-1 and TC-2 |
 | 0.19.23 | 2026-11-29 | as built (#114): TC-2 step 8 names R-PACK-021.TC-2 for gsos; TC-3 lists the gsos notice among those written by hand |
 | 0.19.22 | 2026-11-29 | as built (#113): C20 (new) the win2 examples win2-desktop (the MS-DOS Executive in front of the Clock, Calendar and Cardfile iconised), win2-running (Microsoft Excel 2 in front of Windows Write, the MS-DOS Executive and Paint iconised) and win2-pagemaker (Aldus PageMaker 1.0 with its Toolbox), the Windows 2.03 default colours, title boxes, dithered frames and scroll shafts, icons without names, no logo and no notice, ClockFace, SizeBox and Worksheet, the conformance case win2-screen; C21 (new) its period, the sixteen EGA colours, its own icons replacing the aliases, dithered pictures, every shared example in its own forms; TC-2 step 7 and the manual reference; TC-3 lists win2 among the packs without a notice |
 | 0.19.21 | 2026-11-29 | as built (#112): C18 (new) the mac-classic examples mac-classic-desktop (the System 6 Finder, the Apple menu pulled down), mac-classic-running (MacWrite over MacPaint under MultiFinder), mac-classic-paint (MacPaint) and mac-classic-hypercard (the HyperCard Home card), every menu bar starting with the Apple menu titled with the real Apple logo, the notice naming the applications, Ruler, MultiFinderIcon, StackIcon and CardArrow, the conformance case mac-classic-screen; C19 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 6 and the manual reference; TC-3 verifies C18 |

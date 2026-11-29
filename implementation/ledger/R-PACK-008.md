@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.19.23
+version: 0.19.24
 date: 2026-11-29
-issue: 115
+issue: 116
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 115
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.24 | 2026-11-29 | implemented | #116 | C22, C23 for nextstep (#116): nextstep-desktop, nextstep-running and nextstep-improv on the 1120 x 832 screen, the NeXT logo masked from SVG on the Dock, the period in the four greys with its own icons; NextstepPackTests, SystemExamplesTests, TC-2 nextstep browser test, TrademarkTests | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.19.23 | 2026-11-29 | implemented | #115 | amiga: TC-2 step 9 (R-PACK-019 TC-1, TC-2 check its examples, period, own icons, Amiga key and notice) | [Packs](../narrative/architecture/packs.md) |
 | 0.19.23 | 2026-11-29 | implemented | #114 | at the corrected version 0.19.23 (#114) | [Packs](../narrative/architecture/packs.md) |
 | 0.19.22 | 2026-11-29 | implemented | #114 | gsos: a -desktop and a -running example (C10), the rainbow Apple logo with its notice (C11); TC-2 step 8, TC-3 as built | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

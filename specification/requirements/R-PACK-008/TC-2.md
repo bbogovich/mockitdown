@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -110,6 +110,29 @@ Automated, grown by each pack issue that builds a system's examples:
    (R-PACK-021.C16), the Apple logo it draws and its notice (C10, C11, C12).
 9. `amiga`, which has its own requirement: R-PACK-019.TC-1 and TC-2 check its examples (R-PACK-019.C9, C11),
    period (R-PACK-019.C12), its own icons and the Amiga key it draws, and its notice (C10, C11, C12).
+10. `nextstep` (C22, C23): `python/tests/test_retro_packs.py` (`NextstepPackTests`): the pack's own examples are,
+   in index order, `nextstep-desktop`, `nextstep-running` and `nextstep-improv`, each with `packs: ["nextstep"]`,
+   device `screen`, chrome `none`, a title starting "NeXTSTEP 3.3: " (the mimics naming Mail and Edit, and Lotus
+   Improv), the parts C22 names, no colour but the four greys, exactly one key window, rendering light and dark
+   without a diagnostic; the conformance case `nextstep-screen` renders the desktop; the screen is 1120 × 832; the
+   period of C23 with its own icons, `DockTile("Mail", icon: "Mail")` drawing `nextstep:mail`, every token colour of
+   both appearances one of the four greys, the light desktop, face, key and inactive titles and selection of C22,
+   the dark desktop black and its map, menu and callout colours its own; `CategoryTile` (role `chip`, variant
+   `category`) with a sample; the logo of C22 (`DockTile(icon: "Workspace")` drawing `nextstep:nextLogo`, the
+   stylesheet's `--mkd-next-logo` SVG mask and logo token) and the notice; no shared pattern omits the pack or gives
+   it a variant; the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-packs.spec.mjs`
+   (test "TC-2: nextstep …"), light and dark: each example's frame is 1120 × 832, the workspace dark grey (black in
+   dark); the main menu's top-left corner at the screen's, its last items Hide and Quit (Log Out in the Workspace);
+   the Dock's top and right edges at the screen's, its first tile the NeXT logo masked from SVG in black at least 48
+   points wide, its last the Recycler at the screen's foot, every tile a `nextstep:` icon; every window inside the
+   screen and left of the Dock, the key window's title black with white text (white with black in dark) and the
+   others' light grey with black (dark grey with white), exactly one key window, on top; the desktop's Workspace menu
+   and its ten items, its one window File Viewer with the available space, at least three shelf icons, two path
+   icons and three browser columns, one docked application running; Mail's menu and the torn-off Message menu,
+   north-quay.rtf behind the key Active.mbox, at least five messages, two miniwindows at the screen's foot, the Mail
+   and Edit tiles without the ellipsis; Improv's menu, Sales Plan: Chart behind the key Sales Plan: Worksheet, the
+   tiles Product, Year and Quarter, at least five rows and a chart. `period.spec.mjs` checks the palette, icons,
+   pictures and controls of C23 for the pack (C22, C23).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
@@ -120,4 +143,6 @@ timeline of SRC-18#refs links to, with the same shared examples (C16, C17); for 
 none either, the System 1.1 screenshots (the Finder, MacWrite, MacPaint) on the Macintosh pages the same
 timeline links to, with the same shared examples (C18, C19); for `win2`, which has none either, the
 Windows 2.03 screenshots (the MS-DOS Executive, the accessories, a dialog, Notepad, Write with a message
-box) on toastytech's Windows 2.03 page in the GUI Gallery, with the same shared examples (C20, C21).
+box) on toastytech's Windows 2.03 page in the GUI Gallery, with the same shared examples (C20, C21); for `nextstep`, which has none either, the NeXTSTEP 2.0 screenshots (the desktop, Mail with
+Digital Webster, the window list) and the NeXTSTEP 3.3 ones on toastytech's NeXTSTEP pages, with the shared calendar,
+chat, dashboard, settings, product page and kanban board (C22, C23).
