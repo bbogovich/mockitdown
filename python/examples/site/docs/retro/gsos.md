@@ -11,7 +11,7 @@ outline round the default button, check boxes with an X, pop-up menus with a dro
 dialogs and alerts with the double frame, selection shown by inverting, and the Control Panel desk
 accessory. Type imitates Shaston, the IIgs system font, falling back to Chicago and Geneva.
 
-Select it with `import GSOS` (also `AppleIIgs`, `IIgs`) or `pack="gsos"` on the fence. The default
+[Select it](../tour.md#choosing-a-pack) with `import GSOS` (also `AppleIIgs`, `IIgs`) or `pack="gsos"` on the fence. The default
 device is a 640 × 400 window drawn by the `window` chrome; `device="screen"` gives the whole screen for
 a `Desktop` holding a `MenuBar`, windows and icons placed with `.position(x:y:)`. The main elements
 are `MenuBar`, `AppleMenu`, `MenuTitle`, `MenuItem`, `Window` / `FinderWindow` / `NDAWindow`,
@@ -19,6 +19,8 @@ are `MenuBar`, `AppleMenu`, `MenuTitle`, `MenuItem`, `Window` / `FinderWindow` /
 `Button` / `DefaultButton`, `CheckBox`, `RadioButton`, `RadioGroup`, `PopupMenu`, `LineEdit`,
 `TextEdit`, `ListControl`, `ScrollArea`, `ProgressBar`, `Frame`, `ModalDialog`, `Dialog`,
 `Alert` (`severity: .stop | .note | .caution`) and `ControlPanel`.
+
+The examples' reusable pieces are [custom components](../components.md#importing-a-component-library) from [`mockups/gsos/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/gsos/components.mockitdown), imported with `import "gsos/components"`.
 
 Beyond the Finder window the pack draws the rest of System 6.0.1: the `BootScreen` (the striped glyph,
 "Welcome to the IIGS", a thermometer and the loaded extensions' `ExtensionIcon` along the lower left),

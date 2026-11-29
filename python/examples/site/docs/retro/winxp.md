@@ -8,7 +8,7 @@ the orange line on the selected tab, the green **start** button on the blue task
 task pane, and the Welcome screen. Text is Tahoma 8 pt (11 px). Logos are replaced by a neutral
 flag glyph, and every app and file name is invented.
 
-Select it with `import WindowsXP` (also `WinXP`, `Luna`) or `pack="winxp"` on the fence. A desktop
+[Select it](../tour.md#choosing-a-pack) with `import WindowsXP` (also `WinXP`, `Luna`) or `pack="winxp"` on the fence. A desktop
 fence gets the Luna window frame automatically; use `chrome="none"` for full-screen scenes. Element
 names follow Win32 and the XP shell: `Window`, `DialogBody`, `MessageBox`, `Wizard`, `TabControl`,
 `TabPage`, `GroupBox`, `PushButton`, `DefaultButton`, `CheckBox`, `OptionButton`, `RadioButtonList`,
@@ -121,7 +121,7 @@ DialogBody(variant: "help") {
 `My Documents` in Details view: the menu bar, the Standard Buttons toolbar with the green Back
 arrow, the address bar with **Go**, the blue task pane with its collapsible boxes, and a `ListView`
 with the selected row in the Luna highlight. The bars come from a custom `ExplorerBars` component in
-`docs/mockups/winxp/shell.mockitdown`.
+[`mockups/winxp/shell.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/winxp/shell.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ```mockitdown pack="winxp" source="true" appearance="both" width="820" height="560" title="My Documents"
 import "winxp/shell"

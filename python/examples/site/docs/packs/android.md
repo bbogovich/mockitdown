@@ -4,7 +4,7 @@ The **android** pack imitates Android apps built with **Jetpack Compose Material
 1.4, the Material 3 Expressive era, Android 16) in the **baseline colour scheme** — no dynamic colour:
 primary `#6750A4` (`#D0BCFF` in dark theme), the tonal `surfaceContainerLowest…Highest` roles, Roboto
 with the M3 type scale, full-pill 40dp buttons, 12dp cards, 16dp FABs, 28dp dialogs and sheets, and
-tonal elevation. Phones get the Android status bar and gesture handle; tablets too. Select it with
+tonal elevation. Phones get the Android status bar and gesture handle; tablets too. [Select it](../tour.md#choosing-a-pack) with
 
 ```swift
 import Compose      // or: import Android, import JetpackCompose, import Material3
@@ -29,7 +29,7 @@ meaning (a list row), so use `HStack` for a horizontal layout. Callbacks such as
 `"photo_library"`) work wherever an icon is accepted.
 
 The custom components below — `MailRow`, `SettingRow`, `GoalRing`, `TimeDisplay` and `AlarmCard` — are
-ordinary structs in [`mockups/android/components.mockitdown`](https://github.com/), imported with
+ordinary structs in [`mockups/android/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/android/components.mockitdown), [imported](../components.md#importing-a-component-library) with
 `import "android/components"`.
 
 ## Inbox

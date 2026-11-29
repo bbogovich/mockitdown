@@ -20,7 +20,7 @@ and white, an inactive one plain blue), red scroll-bar shafts, a blue and cyan c
 cyan and green icon area; open menus are white boxes. The dark appearance is a **CGA**-style monochrome screen: white lines on black,
 inverted captions and selections.
 
-Select it with `import Windows1` (also `Win1`, `Windows101`, `MSDOSExecutive1`) or `pack="win1"`.
+[Select it](../tour.md#choosing-a-pack) with `import Windows1` (also `Win1`, `Windows101`, `MSDOSExecutive1`) or `pack="win1"`.
 Besides the dialog-template names (`PushButton`, `DefPushButton`, `CheckBox`, `RadioButton`, `GroupBox`,
 `EditText`, `ListBox`, `LText`, `ScrollBar`, `DialogBox`, `MessageBox`) and the menu elements
 (`MenuBar`, `MenuBarItem`, `PopupMenu`, `MenuItem`), the pack has the tiling elements `Desktop`,
@@ -28,7 +28,7 @@ Besides the dialog-template names (`PushButton`, `DefPushButton`, `CheckBox`, `R
 Executive's `DriveBar`, `DriveIcon`, `PathLine` and `FileName`, and `IndexCard`, `CardStack`,
 `AppointmentList`, `MonthView`, `Clock`, `ToolPalette`, `PatternPalette`, `Ruler`, `SizeBox` and
 `TerminalScreen` for the desk accessories. The reusable `AppWindow`, `Executive`, `FileColumn`,
-`SliderRow` and `EditRow` components live in `mockups/win1/apps.mockitdown`. All application names and
+`SliderRow` and `EditRow` components live in [`mockups/win1/apps.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/win1/apps.mockitdown) (a [component file](../components.md#importing-a-component-library)). All application names and
 content are invented.
 
 ## The desktop

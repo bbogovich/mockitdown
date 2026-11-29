@@ -2,7 +2,9 @@
 
 mockitdown's primary targets are **macOS and iOS apps**, with a heavy emphasis on **web
 development**. These are the packs that would add the most value next, in priority order. Each is a
-`pack.json` + `pack.css` extending the base pack, like the packs on this site.
+`pack.json` (its elements and defaults) + `pack.css` (its look) extending the base pack, like the packs
+on this site; a site can add its own the same way through the extension option
+[`pack_paths`](installation.md#extension-options).
 
 ## Apple platforms
 

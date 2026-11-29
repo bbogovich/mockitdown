@@ -11,14 +11,14 @@ on the keyboard that act on whatever is selected. **Property sheets** are forms 
 and rows of choice boxes in which the chosen value is shown in reverse video. Text uses the stack
 `Helvetica`, Arial, sans-serif; document pages use a serif.
 
-Select it with `import XeroxStar` (also `Star8010`, `Xerox`) or `pack="xerox-star"`. Elements:
+[Select it](../tour.md#choosing-a-pack) with `import XeroxStar` (also `Star8010`, `Xerox`) or `pack="xerox-star"`. Elements:
 `Desktop`, `IconRow`/`IconColumn`, `DesktopIcon` (pictograms named `"Document"`, `"Folder"`,
 `"Printer"`, `"InBasket"`, `"OutBasket"`, `"FileDrawer"`, `"Directory"`, `"Calculator"`, …),
 `StarWindow` with `WindowCommand`s, `PropertySheet`/`OptionSheet`, `PropertyField`, `FieldBox`,
 `ChoiceButtons`, `ChoiceButton`, `OnOffBox`, `CommandKeys`, `MessageLine`, `DocumentPage`, `Heading`,
 `Paragraph`, `Frame`, `FolderList`/`FolderEntry`, `ScrollBar`, `PopUpMenu` and `Confirmation`. The
 dark appearance inverts the 1-bit screen (white on black). `CommandWindow`, `ChoiceProperty` and
-`TextProperty` come from `mockups/xerox-star/star.mockitdown`.
+`TextProperty` come from [`mockups/xerox-star/star.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/xerox-star/star.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ## The desktop
 

@@ -12,7 +12,7 @@ edge of a sunken box, and progress bars are blue gel with moving barber stripes.
 13 pt. The system menu is drawn as a neutral blue gel bead; every application, person and document is
 invented.
 
-Select it with `import Aqua` (also `MacOSX`, `Cheetah`, `Jaguar`) or `pack="aqua"` on the fence. The
+[Select it](../tour.md#choosing-a-pack) with `import Aqua` (also `MacOSX`, `Cheetah`, `Jaguar`) or `pack="aqua"` on the fence. The
 default device is a 720 × 500 document window drawn by the `window` chrome; `device="screen"` (1024 ×
 768) gives a whole `Desktop`. The main elements use the Cocoa names: `Window` / `MetalWindow` /
 `Panel`, `Sheet`, `Drawer`, `Alert`, `Toolbar` and `ToolbarButton`, `Button` / `DefaultButton` /
@@ -33,7 +33,7 @@ uses a deepened Graphite: the same gel, darker pinstripes and surfaces.
 The desktop of 10.2: the translucent menu bar, a Finder window in column view with the 10.1 toolbar
 (Back, the three view segments and the standard places), the hard disk and a folder on the blue
 desktop, and the Dock along the bottom edge. The menu bar, toolbar and Dock are the `AquaMenuBar`,
-`FinderToolbar` and `StandardDock` components from `docs/mockups/aqua/components.mockitdown`.
+`FinderToolbar` and `StandardDock` components from [`mockups/aqua/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/aqua/components.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ```mockitdown pack="aqua" device="screen" title="Finder"
 import "aqua/components"

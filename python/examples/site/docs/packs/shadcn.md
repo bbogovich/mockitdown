@@ -6,7 +6,7 @@ uses the library's CSS variables as tokens (`--background` `#ffffff` / `#0a0a0a`
 `#171717` / `#e5e5e5`, `--muted` `#f5f5f5` / `#262626`, `--border` `#e5e5e5` / white 10 %,
 `--radius` 0.625rem, `--chart-1…5`), the Geist / system sans stack at 14 px, `h-9` controls with
 `shadow-xs`, `rounded-xl` cards with `shadow-sm`, and a ring focus style. Dark mode is the `.dark`
-class palette. Select it with `import Shadcn` (or `import ShadcnUI`, `import Radix`).
+class palette. [Select it](../tour.md#choosing-a-pack) with `import Shadcn` (or `import ShadcnUI`, `import Radix`).
 
 Elements use the component names of the library: `Button` (`variant: .default | .secondary |
 .destructive | .outline | .ghost | .link`, `size: .sm | .lg | .icon`), `Badge`, `Card` (with
@@ -25,7 +25,7 @@ Elements use the component names of the library: `Button` (`variant: .default | 
 `chevrons-up-down`, `log-out`, `credit-card`, `trending-up` …) map onto the built-in icon set.
 
 The custom components below (`TeamSwitcher`, `NavUser`, `SiteHeader`, `SectionCard`, `SwitchRow`,
-`MailItem`, `PlanCard`) live in `mockups/shadcn/blocks.mockitdown` and are imported with
+`MailItem`, `PlanCard`) live in [`mockups/shadcn/blocks.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/shadcn/blocks.mockitdown) and are [imported](../components.md#importing-a-component-library) with
 `import "shadcn/blocks"`.
 
 ## Login

@@ -9,7 +9,7 @@ import { expect, test } from "@playwright/test";
 const GALLERY = new URL(process.env.GALLERY_URL ?? "http://127.0.0.1:8174/gallery/");
 const SITE = new URL("../", GALLERY);
 const DESIGNER = new URL("designer/", SITE);
-const TABS = ["Demo", "Designer", "Gallery", "Definition", "Specification", "Implementation", "Reference"];
+const TABS = ["User guide", "Designer", "Gallery", "Definition", "Specification", "Implementation", "Reference"];
 
 /** Record every request of `page`: those outside `root` (/gallery/ by default, C30) and those that fail. */
 function watch(page, root = GALLERY) {

@@ -18,7 +18,7 @@ the discs and filing systems at its left, the running applications at its right 
 Task Manager's icon — last. Option icons are diamonds with a green centre, check icons small squares starred
 in dark blue, bump icons light blue boxes with white arrows, and the caret is red.
 
-Select it with `import RISCOS` (also `Acorn`, `Archimedes`, `Wimp`) or `pack="riscos"`. The default device
+[Select it](../tour.md#choosing-a-pack) with `import RISCOS` (also `Acorn`, `Archimedes`, `Wimp`) or `pack="riscos"`. The default device
 is the whole 640 × 512 screen with no chrome, for a `Desktop` holding `FilerWindow`s of `FilerIcon`s,
 `Window`s (`.focused()` for the one with the input focus), `Menu`s with `MenuItem`s (`.submenu()`,
 `.highlighted()`) and the `IconBar` of `DiscIcon`s, `IconBarIcon`s and the `TaskManagerIcon`; the icon bar

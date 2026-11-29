@@ -2,7 +2,7 @@
 
 The **sapui5** pack imitates **SAPUI5 / OpenUI5 1.136** in the **SAP Fiori Horizon** theme
 (`sap_horizon` for light, `sap_horizon_dark` for dark), "cozy" content density, the "72" typeface
-(falling back to Arial/Helvetica) and the Horizon colours, radii and shadows. Select it with
+(falling back to Arial/Helvetica) and the Horizon colours, radii and shadows. [Select it](../tour.md#choosing-a-pack) with
 `import SAPUI5` (also `OpenUI5`, `UI5`, `Fiori`, `sap.m`, `sap.f`, `sap.uxap` or `sap.tnt`).
 
 The pack speaks the control names of `sap.m`, `sap.f`, `sap.uxap` and `sap.tnt`: **ShellBar**,
@@ -22,7 +22,7 @@ A few SAPUI5 properties are spelled through modifiers: `.type(.Emphasized)` sets
 `state:` (Success, Warning, Error, Information) colours ObjectStatus, ObjectNumber,
 ProgressIndicator, list highlights and Dialog headers.
 
-The examples below import a small component library, `mockups/sapui5/fiori.mockitdown`, that
+The examples below import a small component library, [`mockups/sapui5/fiori.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/sapui5/fiori.mockitdown) (a [component file](../components.md#importing-a-component-library)), that
 defines `KpiTile`, `LaunchTile`, `ProductRow`, `HeaderFact` and `OrderItem` from SAPUI5 controls.
 
 ## Launchpad home

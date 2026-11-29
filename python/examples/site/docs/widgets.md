@@ -1,8 +1,9 @@
 # Beyond the framework kits
 
 Real applications are full of components no UI kit ships: spreadsheets, boards, editors, chat
-threads, schedules. mockitdown has them in its core vocabulary, so they work in every pack and take
-that pack's colours, type and corner radii.
+threads, schedules. mockitdown has them in its core vocabulary — the elements every [pack](tour.md#choosing-a-pack)
+inherits from the base pack, listed in [Reference: Core](reference/base.md) — so they work in every
+pack and take that pack's colours, type and corner radii.
 
 ## Spreadsheet
 

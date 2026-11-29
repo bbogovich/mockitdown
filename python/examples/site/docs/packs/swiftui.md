@@ -7,7 +7,7 @@ Caption 2 11), the system colours (`systemBlue` `#007AFF` / `#0A84FF`, `systemGr
 `#F2F2F7` / black, label / secondaryLabel / tertiaryLabel, separators), inset-grouped lists with
 rounded sections, a large-title navigation bar whose buttons sit in glass capsules, the floating glass
 tab bar, 51 × 31 green switches, capsule segmented controls and sliders, the iOS alert and action
-sheet, sheets with a grabber and glass context menus. Select it with `import SwiftUI`.
+sheet, sheets with a grabber and glass context menus. [Select it](../tour.md#choosing-a-pack) with `import SwiftUI`.
 
 The mockup syntax is SwiftUI, so the element names are SwiftUI's own: `NavigationStack`,
 `NavigationSplitView`, `TabView` / `Tab`, `List`, `Form`, `Section`, `NavigationLink`,
@@ -25,7 +25,7 @@ the Settings app.
 The device decides the platform: `phone` (the default) renders iOS, `tablet` renders iPadOS with a
 floating sidebar and a top tab bar, `desktop` renders macOS with 13 pt type, compact controls and a
 glass sidebar. The custom components used below (`SettingsRow`, `SettingsToggle`, `TripRow`,
-`MetricCard`, `MailRow`) live in `mockups/swiftui/components.mockitdown` and are imported with
+`MetricCard`, `MailRow`) live in [`mockups/swiftui/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/swiftui/components.mockitdown) and are [imported](../components.md#importing-a-component-library) with
 `import "swiftui/components"`.
 
 ## Sign in

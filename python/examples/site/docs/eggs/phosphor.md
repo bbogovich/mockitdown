@@ -8,7 +8,7 @@ of 1970s–80s science fiction*. One colour of light on a black tube, monospaced
 soft glow, scanlines and a dark vignette over the whole screen, boxed frames drawn with single and
 double rules, numbered menus with dotted leaders, block-character bars, vector outlines for charts
 and maps, and priority banners that stay perfectly steady — nothing on this screen blinks at you.
-Every label, number and order below is invented. Select it with `import Phosphor` (also `Mainframe`,
+Every label, number and order below is invented. [Select it](../tour.md#choosing-a-pack) with `import Phosphor` (also `Mainframe`,
 `CRT`) or `pack="phosphor"` on the fence. The dark appearance is the canonical green tube; the light
 appearance swaps in an amber tube, because someone in procurement got a deal.
 
@@ -23,7 +23,7 @@ priority banner; `.variant(.notice)` is the outlined form), `Priority` (the inve
 restyled to match.
 
 The reusable pieces (`ShipStatus`, `DirectoryMenu`, `SubsystemPanel`) live in
-`mockups/phosphor/mainframe.mockitdown` and are imported with `import "phosphor/mainframe"`.
+[`mockups/phosphor/mainframe.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/phosphor/mainframe.mockitdown) and are [imported](../components.md#importing-a-component-library) with `import "phosphor/mainframe"`.
 
 ## Main directory
 

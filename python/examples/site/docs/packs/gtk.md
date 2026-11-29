@@ -7,7 +7,7 @@ boxed lists, a 47 px header bar that draws the window's own close button, the ac
 for suggested actions and checked controls, and the Adwaita Sans type scale (11 pt body, `title-1`
 20 pt heavy, `heading` bold, `caption` 9 pt).
 
-Select it with `import Adwaita` (also `Gtk`, `Libadwaita`, `GNOME`) or `pack="gtk"` on the fence.
+[Select it](../tour.md#choosing-a-pack) with `import Adwaita` (also `Gtk`, `Libadwaita`, `GNOME`) or `pack="gtk"` on the fence.
 Desktop and tablet mockups get the `gnome` window frame — there is no title bar, because a
 libadwaita app's `HeaderBar` *is* the title bar — and phones get none (the adaptive mobile layout).
 
@@ -26,7 +26,7 @@ Icons accept freedesktop symbolic names such as `"open-menu-symbolic"`, `"system
 `"user-trash"`.
 
 The custom rows used below — `PanelItem`, `NavRow`, `FileItem`, `ResourceRow`, `AlarmRow` and
-`UpdateRow` — live in `mockups/gtk/widgets.mockitdown` and are imported with `import "gtk/widgets"`.
+`UpdateRow` — live in [`mockups/gtk/widgets.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/gtk/widgets.mockitdown) and are [imported](../components.md#importing-a-component-library) with `import "gtk/widgets"`.
 
 ## Widgets
 

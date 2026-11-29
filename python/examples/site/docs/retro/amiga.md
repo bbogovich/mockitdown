@@ -13,7 +13,7 @@ borders. Menus open from the title bar, black on white, the highlighted item in 
 shown as the Amiga-key glyph (a neutral outlined "A") followed by its letter. Text is Topaz, the
 Amiga's fixed-pitch font, falling back to monospace fonts.
 
-Select it with `import Amiga` (also `Workbench`, `Intuition`, `AmigaOS`) or `pack="amiga"` on the
+[Select it](../tour.md#choosing-a-pack) with `import Amiga` (also `Workbench`, `Intuition`, `AmigaOS`) or `pack="amiga"` on the
 fence. The default device is the whole 640 × 512 screen with no chrome, for a `WorkbenchScreen` holding
 a `ScreenTitleBar` (or a `MenuStrip` while the right mouse button is held), windows and icons placed with
 `.position(x:y:)`; the disk and RAM disk icons line up down the right edge when they are not positioned.

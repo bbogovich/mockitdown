@@ -6,7 +6,7 @@ controls with 4 px corners and the darker "elevation" bottom edge, accent-pill s
 and the Segoe UI Variable type ramp (Caption 12 · Body 14 · BodyStrong 14 · Subtitle 20 · Title 28 ·
 TitleLarge 40 · Display 68).
 
-Select it with `import WinUI` (also `FluentUI`, `Fluent`, `WindowsAppSDK`, `Microsoft.UI.Xaml`) or
+[Select it](../tour.md#choosing-a-pack) with `import WinUI` (also `FluentUI`, `Fluent`, `WindowsAppSDK`, `Microsoft.UI.Xaml`) or
 `pack="fluent"` on the fence. Elements use the WinUI names: `NavigationView`, `NavigationViewItem`,
 `TitleBar`, `CommandBar`, `AppBarButton`, `Button` (`.accent` / `.standard` / `.subtle`),
 `ToggleSwitch`, `CheckBox`, `RadioButtons`, `ComboBox`, `TextBox`, `PasswordBox`, `NumberBox`,
@@ -132,7 +132,7 @@ ScrollViewer {
 
 The Windows 11 Settings pattern: a custom `TitleBar`, a `NavigationView` whose pane sits on Mica,
 and a page on the content layer with a `BreadcrumbBar` title, `SettingsCard`s and an expanded
-`SettingsExpander`. The rows are custom components from `mockups/fluent/components.mockitdown`
+`SettingsExpander`. The rows are custom components from [`mockups/fluent/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/fluent/components.mockitdown) (a [component file](../components.md#importing-a-component-library))
 (`SettingToggle`, `SettingChoice`, `SettingLink`).
 
 ```mockitdown source="true" appearance="both" chrome="none" width="1100" height="720" title="Settings"

@@ -11,7 +11,7 @@ alerts, Finder icons and the tool palette of a paint program. The system font is
 application font Geneva (the pack names `ChicagoFLF`, `Chicago`, `Charcoal` and `Geneva` and falls back
 to a bold sans-serif where they are missing; no fonts are downloaded).
 
-Select it with `import MacClassic` (also `System6`, `Macintosh`) or `pack="mac-classic"` on the fence.
+[Select it](../tour.md#choosing-a-pack) with `import MacClassic` (also `System6`, `Macintosh`) or `pack="mac-classic"` on the fence.
 The default device is the 512 × 342 screen of the compact Macs; `device="tablet"` is the 640 × 480 Mac II
 screen, `device="window"` makes the frame itself one document window (striped title bar, scroll bars,
 grow box) and `device="dialog"` makes it a modal dialog box. Elements use the Toolbox vocabulary:
@@ -25,6 +25,8 @@ grow box) and `device="dialog"` makes it a modal dialog box. Elements use the To
 front one; `.state(.open)` greys the icon of an opened disk or folder. `appearance: dark` inverts the
 screen to white on black, as the Mac's own *Invert* utilities did. All application names and documents
 are invented.
+
+The examples' reusable pieces are [custom components](../components.md#importing-a-component-library) from [`mockups/mac-classic/desk.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/mac-classic/desk.mockitdown), imported with `import "mac-classic/desk" as desk` (a library name must be an identifier, so the path's library is named with `as`).
 
 ## The Finder
 

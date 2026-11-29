@@ -9,7 +9,7 @@ subtle frame, focus and hover show the Breeze blue (`#3daee9`), item views and m
 translucent blue fill and outline, and checked boxes, radios and switches fill with blue. Text is
 Noto Sans 10 pt (13.3 px), code is Hack; Kirigami headings scale 1.35×, 1.2×, 1.15×, 1.1× and 1×.
 
-Select it with `import Kirigami` (also `KDE`, `Plasma`, `Breeze`, `KF6`) or `pack="kde-plasma"` on the
+[Select it](../tour.md#choosing-a-pack) with `import Kirigami` (also `KDE`, `Plasma`, `Breeze`, `KF6`) or `pack="kde-plasma"` on the
 fence. Elements use the Kirigami, Qt Quick Controls and KDE application names: `ApplicationWindow`,
 `GlobalDrawer`, `ContextDrawer`, `PageRow`, `Page`, `ScrollablePage`, `Action`, `ToolBar`,
 `ActionToolBar`, `Heading`, `Button` (`highlighted:` / `flat:`), `ToolButton`, `CheckBox`,
@@ -25,8 +25,8 @@ accept freedesktop / Breeze icon names such as `"document-open"`, `"list-add"`, 
 `"view-list-icons"` or `"configure"`.
 
 The custom components used below — a Dolphin file item, a Discover app card, the Plasma Mobile status
-bar and a System Monitor sensor tile — live in `mockups/kde-plasma/components.mockitdown` and are
-brought in with `import "kde-plasma/components" as plasma` (a library name must be an identifier).
+bar and a System Monitor sensor tile — live in [`mockups/kde-plasma/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/kde-plasma/components.mockitdown) and are
+[brought in](../components.md#importing-a-component-library) with `import "kde-plasma/components" as plasma` (a library name must be an identifier).
 
 ## Breeze controls
 

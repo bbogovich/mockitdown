@@ -7,7 +7,7 @@ AlternateBase `#f7f7f7`, Highlight `#308cc6`, and in dark mode (Qt 6.5+ colour s
 outline and 2 px corners; item views are square framed panels with Highlight selection; the type is
 the desktop's 9 pt UI font ("Segoe UI", "Noto Sans", "DejaVu Sans" …, 12 px).
 
-Select it with `import QtWidgets` (also `Qt`, `Qt6`, `PySide`, `PyQt`) or `pack="qt"`. Elements
+[Select it](../tour.md#choosing-a-pack) with `import QtWidgets` (also `Qt`, `Qt6`, `PySide`, `PyQt`) or `pack="qt"`. Elements
 use the Qt class names without the `Q`: `MainWindow`, `MenuBar` / `Menu` / `Action` / `Separator`,
 `ToolBar` / `ToolButton`, `StatusBar`, `DockWidget`, `GroupBox`, `TabWidget`, `Splitter`,
 `PushButton`, `CheckBox`, `RadioButton`, `ComboBox`, `LineEdit`, `TextEdit`, `SpinBox`, `DateEdit`,
@@ -631,7 +631,7 @@ FileDialog("Export Table as CSV", inline: true) {
 
 ## Custom components
 
-The page imports `qt/widgets` from `docs/mockups/qt/widgets.mockitdown`. It defines `ToolAction`
+The page imports `qt/widgets` from [`mockups/qt/widgets.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/qt/widgets.mockitdown) (a [component file](../components.md#importing-a-component-library)). It defines `ToolAction`
 (an icon-only tool-bar button), `Property` and `PropertyClass` (Designer's property grid),
 `Readout` (an LCD instrument) and `FileDialogSidebar` (the places list of `QFileDialog`):
 

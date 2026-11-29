@@ -9,7 +9,7 @@ an underline, and the document-centred desktop where you tear a new document off
 instead of launching an application. The fonts fall back the same way as the Macintosh pack (`ChicagoFLF`,
 `Chicago`, `Charcoal`, `Geneva`, then a sans-serif); nothing is downloaded.
 
-Select it with `import Lisa` (also `LisaOffice`) or `pack="lisa"` on the fence. The default device is
+[Select it](../tour.md#choosing-a-pack) with `import Lisa` (also `LisaOffice`) or `pack="lisa"` on the fence. The default device is
 the 720 × 364 screen; `device="window"` makes the frame one document window and `device="dialog"` a
 dialog box. Elements: `MenuBar`, `Menu`, `MenuItem`, `MenuSeparator`, `Desktop`, `Window`
 (`.document`, `.tool`, `.folder`, `.dialog`), `DocumentWindow`, `FolderWindow`, `ToolWindow`,
@@ -21,6 +21,8 @@ dialog box. Elements: `MenuBar`, `Menu`, `MenuItem`, `MenuSeparator`, `Desktop`,
 `PatternPalette` and `DrawCanvas`. The Lisa had no dark mode; `appearance: dark` shows the screen
 inverted. The tools and documents below are invented; they only follow the patterns of the Office
 System's word processor, worksheet and drawing tools.
+
+The examples' reusable pieces are [custom components](../components.md#importing-a-component-library) from [`mockups/lisa/office.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/lisa/office.mockitdown), imported with `import "lisa/office"`.
 
 ## The Office System desktop
 

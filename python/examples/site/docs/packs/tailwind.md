@@ -6,7 +6,7 @@ classes at the `sm:` breakpoint — `text-sm/6` (14/24 px) in Inter with a syste
 neutrals, 36 px controls with `rounded-lg` corners, hairline **rings** (`zinc-950/10`, `white/10` in
 dark mode) instead of borders, `rounded-xl` menus with the **blue-500** active item, `rounded-2xl`
 dialogs, and the inset white panel on a `zinc-100` (`zinc-950` in dark mode) application shell. A few
-**Tailwind Plus marketing sections** (hero, feature grid, pricing) come with it. Select it with
+**Tailwind Plus marketing sections** (hero, feature grid, pricing) come with it. [Select it](../tour.md#choosing-a-pack) with
 `import Tailwind` (or `import TailwindPlus`, `import TailwindCatalyst`).
 
 Elements use the Catalyst component names: the shells `SidebarLayout`, `StackedLayout`,
@@ -31,7 +31,7 @@ plus `zinc`, `slate`, `gray`, `neutral`, `stone` — and buttons also take Catal
 the built-in icon set.
 
 The custom components below — `AppSidebar`, `UserChip`, `StatBlock`, `SettingsRow` and `Tier` —
-live in `mockups/tailwind/catalyst.mockitdown` and are imported with `import "tailwind/catalyst"`.
+live in [`mockups/tailwind/catalyst.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/tailwind/catalyst.mockitdown) and are [imported](../components.md#importing-a-component-library) with `import "tailwind/catalyst"`.
 
 ## Sign in
 

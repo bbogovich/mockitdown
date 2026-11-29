@@ -30,7 +30,7 @@ What was on that screen, and what this pack draws:
 - There were no on-screen buttons; `CommandButton` (and the core `Button`) render a command word in
   brackets, `[JUMP]`.
 
-Select it with `import NLS` (also `OnLineSystem`, `ARC`) or `pack="nls"`. The whole screen is a
+[Select it](../tour.md#choosing-a-pack) with `import NLS` (also `OnLineSystem`, `ARC`) or `pack="nls"`. The whole screen is a
 `Display` (alias `Screen`) whose `header:` slot holds the `FeedbackLine`; `file:` and `viewspec:` show
 under it (the view-spec letters in these mockups are illustrative, not a reference). There was no colour and no dark mode: the **light** appearance is the projected picture —
 grey field, lower contrast, more bloom — and the **dark** appearance is a deeper, crisper direct-view

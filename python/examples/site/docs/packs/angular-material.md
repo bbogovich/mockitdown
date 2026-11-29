@@ -3,7 +3,7 @@
 The `angular-material` pack imitates **Angular Material 20** with its default **Material 3**
 theme (the azure palette: primary `#005cbb` light, `#abc7ff` dark), Roboto and the M3 type scale,
 pill-shaped buttons, 12 px cards, 28 px dialogs, filled and outlined form fields and tonal surfaces.
-Select it with `import AngularMaterial` (or `import Angular`).
+[Select it](../tour.md#choosing-a-pack) with `import AngularMaterial` (or `import Angular`).
 
 Elements use the component names of the library with the `Mat` prefix in PascalCase:
 `MatToolbar`, `MatSidenavContainer` / `MatSidenav`, `MatNavList`, `MatList` / `MatListItem`,
@@ -21,7 +21,7 @@ Elements use the component names of the library with the `Mat` prefix in PascalC
 `NavigationStack`, …) keeps working and picks up the Material 3 look.
 
 The custom components used below (`AdminShell`, `StatCard`, `ContactRow`, `ToggleRow`) live in
-`mockups/angular-material/shell.mockitdown` and are imported with `import "angular-material/shell" as material` (a library name must be an identifier).
+[`mockups/angular-material/shell.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/angular-material/shell.mockitdown) and are [imported](../components.md#importing-a-component-library) with `import "angular-material/shell" as material` (a library name must be an identifier).
 
 ## Sign in
 

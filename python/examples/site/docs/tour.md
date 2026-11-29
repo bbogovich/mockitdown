@@ -1,8 +1,10 @@
 # Language tour
 
-A mockup is a fenced block whose language is `mockitdown`. The code inside is a declarative subset
-of Swift and SwiftUI. Every example below uses the neutral **Wireframe** pack (`base`). A pack page
-shows the same notation in a real framework's style.
+A mockup is a fenced block whose language is `mockitdown` (a **fence**: three backticks, the word
+`mockitdown`, the code, three backticks; [Installation](installation.md) sets a site up to render
+them). The code inside is a declarative subset of Swift and SwiftUI. A **pack** is the design system a
+mockup is drawn in — its elements, colours and type; every example below uses the neutral
+**Wireframe** pack (`base`), and each pack page shows the same notation in a real framework's style.
 
 ## Anatomy of a block
 
@@ -17,14 +19,35 @@ import "shared/kpi"                // custom components from docs/mockups/shared
 NavigationStack { /* … */ }        // the views that make up the screen
 ```
 
-Fence attributes: `pack`, `device` (`phone`, `phone-landscape`, `tablet`, `tablet-portrait`,
-`desktop`, `wide`, `fit`), `appearance` (`light`, `dark`, `auto` — follows this site's toggle —,
-`both`), `width`, `height`, `chrome`, `title`, `id`, `caption`, `elements`, `url`, `source`.
+- `import SwiftUI` names a framework module and so [chooses the pack](#choosing-a-pack).
+- `import "shared/kpi"` (a quoted path) loads [custom components](components.md) from a component file,
+  found through the site's [import map](installation.md#the-import-map).
+- `@Screen(…)` sets the mockup's metadata in the code itself — `id`, `title`, `device`, `pack`,
+  `appearance` and the other fence attributes of the same name; a fence attribute overrides it.
+- The **fence attributes** (`title="Inbox"`, `device="phone"`, …) are listed, each with its meaning, in
+  [Installation: fence attributes](installation.md#fence-attributes); the most used are `pack`,
+  `device` (`phone`, `phone-landscape`, `tablet`, `tablet-portrait`, `desktop`, `wide`, `fit`),
+  `appearance` (`light`, `dark`, `auto` — follows this site's toggle —, `both`), `title` and `source`
+  (show the code under the figure, as on this page).
+
+## Choosing a pack
+
+A block is drawn in the first pack named by: its fence attribute `pack="fluent"`, an
+`import <Module>` line naming a framework module (`import SwiftUI`, `import WinUI`,
+`import AngularMaterial`; each pack page lists its module names), `@Screen(pack:)`, and finally the
+site's extension option [`default_pack`](installation.md#extension-options) (this site: `base`). The
+command `mockitdown packs` lists the installed packs and `mockitdown elements <pack>` the elements of
+one ([command line](installation.md#a-single-file-from-the-command-line)); the
+[Reference](reference/index.md) section shows every element of every pack. Each pack page also names
+the devices, chrome and window kinds the pack offers, chosen with the
+[fence attributes](installation.md#fence-attributes) `device`, `chrome` and `window`, and its
+appearances (`appearance="both"` draws light and dark side by side).
 
 ## Elements, arguments and modifiers
 
-Elements take positional and labelled arguments, as in SwiftUI. Modifiers chain with a leading dot,
-on the same line or on the next.
+An **element** is a built-in view (`Text`, `Button`, `VStack`, …). Elements take positional and
+labelled (`spacing: 10`) arguments, as in SwiftUI. **Modifiers** (`.font(.title2)`, `.padding()`)
+change the view before them; they chain with a leading dot, on the same line or on the next.
 
 ```mockitdown source="true" device="fit" title="Elements and modifiers"
 VStack(alignment: .leading, spacing: 10) {
@@ -128,8 +151,9 @@ NavigationStack {
 ## Images and icons
 
 `Image(systemName:)` draws a built-in icon; SF Symbols, Material, Fluent and SAP icon names are all
-understood. `Image("path")` embeds a local file at build time (searched in the extension's
-`asset_paths`), so the page needs no extra asset handling; `http(s)` URLs are linked.
+understood. `Image("path")` embeds a local file at build time (searched in the directories of the
+extension option [`asset_paths`](installation.md#extension-options), here `docs`), so the page needs no
+extra asset handling; `http(s)` URLs are linked.
 
 ```mockitdown source="true" device="fit" title="Images and icons"
 HStack(spacing: 16) {
@@ -151,8 +175,10 @@ HStack(spacing: 16) {
 
 ## Appearance and devices
 
-Packs define light and dark colours. `appearance="auto"` (this site's default) follows the page;
-`both` draws the two side by side. Devices set the frame size; `fit` shrink-wraps the content.
+Packs define light and dark colours. `appearance="auto"` (this site's default, the extension option
+[`default_appearance`](installation.md#extension-options)) follows the page; `both` draws the two side
+by side. The `device` attribute sets the frame size and the **chrome** — the status bar, title bar or
+browser frame drawn around the screen (`chrome="none"` leaves it out); `fit` shrink-wraps the content.
 
 ```mockitdown source="true" appearance="both" device="fit" title="Light and dark"
 HStack(spacing: 12) {
@@ -165,8 +191,11 @@ HStack(spacing: 12) {
 
 ## Traceability: the Elements table
 
-`.id("…")` and `.ref("…")` tag elements; `elements="true"` lists them under the figure — the
-structural contract a specification can cite.
+`.id("…")` names an element and `.ref("…")` ties it to what it satisfies (an identifier of your own
+documents, such as a use case `UC-CHK-3`); the fence attribute `elements="true"` (or the extension
+option [`elements`](installation.md#extension-options) for every block) lists them in an **Elements
+table** under the figure — the structural contract a specification can cite. The fence attribute
+`id` sets the mockup's own identifier, shown in its caption with the `title`.
 
 ```mockitdown source="true" elements="true" device="fit" title="Checkout summary" id="SCR-CHK-2"
 VStack(alignment: .leading, spacing: 10) {

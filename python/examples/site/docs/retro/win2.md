@@ -9,14 +9,14 @@ menu bar whose titles have underlined mnemonics, inverse-video selection, rounde
 scroll-bar shafts with white thumb boxes. Text uses the bold proportional **System** font (stack
 `Fixedsys`, `"MS Sans Serif"`, Arial, monospace — no web fonts).
 
-Select it with `import Windows2` (also `Win2`, `MSDOSExecutive`) or `pack="win2"`. Elements use the
+[Select it](../tour.md#choosing-a-pack) with `import Windows2` (also `Win2`, `MSDOSExecutive`) or `pack="win2"`. Elements use the
 dialog-template and window-class names of the Windows 2 SDK: `Window`, `MenuBar`, `MenuBarItem`,
 `PopupMenu`, `MenuItem`, `PushButton`, `DefPushButton`, `CheckBox`, `RadioButton`, `GroupBox`,
 `EditText`, `ListBox`, `LText`/`RText`/`CText`, `ScrollBar`, `DialogBox`, `MessageBox`, plus the MS-DOS
 Executive's `DriveBar`, `DriveIcon`, `PathLine`, `FileList`, `FileName`, the `IconArea` with
 `IconicWindow`s, and a Paint-style `ToolPalette` / `PatternPalette`. The dark appearance is an inverted
 black-background scheme of the kind people set up in the Control Panel for plasma and LCD laptops. The
-reusable `AppWindow`, `FileColumn` and `EditRow` components live in `mockups/win2/apps.mockitdown`.
+reusable `AppWindow`, `FileColumn` and `EditRow` components live in [`mockups/win2/apps.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/win2/apps.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ## The desktop
 

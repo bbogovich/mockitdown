@@ -5,7 +5,7 @@ The **antd** pack imitates [Ant Design](https://ant.design/) **v5** for React to
 `StatisticCard`), in the default token theme: seed colour `colorPrimary #1677ff`, `borderRadius` 6
 (4 small, 8 large), `controlHeight` 32 (24 / 40), 14 px system font with a 1.5715 line height, the
 grey `colorBgLayout` page behind white containers and the AntV G2 categorical palette for charts.
-Dark mode follows `theme.darkAlgorithm` (`#141414` containers on black, primary `#1668dc`). Select it with
+Dark mode follows `theme.darkAlgorithm` (`#141414` containers on black, primary `#1668dc`). [Select it](../tour.md#choosing-a-pack) with
 
 ```swift
 import Antd        // or: import AntDesign, import ProComponents
@@ -27,7 +27,7 @@ type: "circular")`. `Modal`, `Drawer`, `Message` (`message.success`), `Notificat
 `"SettingFilled"`, `"InboxOutlined"`) work wherever an icon is accepted.
 
 The examples import a few Pro blocks from
-[`mockups/antd/pro.mockitdown`](https://github.com/) (`import "antd/pro"`): `ChartCard` and `Trend` for
+[`mockups/antd/pro.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/antd/pro.mockitdown) (a [component file](../components.md#importing-a-component-library)) (`import "antd/pro"`): `ChartCard` and `Trend` for
 the analysis KPIs, `OrderStatus` for status badges, `RowActions` for a table's operation column and
 `TransferBox` for a two-list `Transfer`.
 

@@ -1,6 +1,7 @@
-# mockitdown example site — one page per design pack, built with Zensical (or MkDocs).
+# mockitdown example site, the User guide (published at /demos/) — installation, the language, components and
+# one page per design pack, built with Zensical (or MkDocs).
 # Every page is also a test fixture: tests/test_examples.py renders each block and fails on errors.
-site_name: mockitdown examples
+site_name: mockitdown User guide
 site_url: https://bbogovich.github.io/mockitdown/demos/
 repo_url: https://github.com/bbogovich/mockitdown
 site_description: UI mockups written in SwiftUI syntax, rendered in the style of each UI framework.
@@ -54,8 +55,9 @@ markdown_extensions:
           validator: !!python/name:mockitdown.fence.validate
 
 nav:
-  - Demo:
+  - User guide:
     - Home: index.md
+    - Installation: installation.md
     - Language tour: tour.md
     - Custom components: components.md
     - Annotations and overlays: annotations.md

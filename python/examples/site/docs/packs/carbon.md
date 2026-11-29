@@ -4,7 +4,7 @@ The **carbon** pack imitates IBM's [Carbon Design System](https://carbondesignsy
 as shipped in `@carbon/react`: the **White** theme in light mode and **g100** in dark mode, IBM Plex
 Sans first in the font stack (with the system font as fallback — no web fonts are loaded), the
 productive type scale, square corners, fields on `field-01` with a 1px bottom border, the 48px black UI
-Shell header and the Carbon Charts categorical palette. Select it with
+Shell header and the Carbon Charts categorical palette. [Select it](../tour.md#choosing-a-pack) with
 
 ```swift
 import Carbon          // or: import CarbonReact
@@ -31,7 +31,7 @@ g100 zone). **`Layer { … }`** raises its content one layer (`layer-02`, `field
 Modals do automatically.
 
 The examples import a small component library,
-[`mockups/carbon/components.mockitdown`](https://github.com/), with `AppHeader`, `StatusTag`,
+[`mockups/carbon/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/carbon/components.mockitdown) (a [component file](../components.md#importing-a-component-library)), with `AppHeader`, `StatusTag`,
 `KpiTile`, `DeploymentRow`, `ExpandRow`, `PageHeader` and `PlanTile` built from Carbon elements.
 
 ## Log in

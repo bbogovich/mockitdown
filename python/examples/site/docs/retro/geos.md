@@ -18,7 +18,7 @@ printer and the waste basket at its right. Dialog boxes are white with a black b
 shadow at their bottom right; their icons — OK, CANCEL, YES, NO, OPEN, DISK — are rounded boxes with
 bold labels.
 
-Select it with `import GEOS` (also `GEOS64`, `deskTop`) or `pack="geos"`. The default device is the
+[Select it](../tour.md#choosing-a-pack) with `import GEOS` (also `GEOS64`, `deskTop`) or `pack="geos"`. The default device is the
 whole 640 × 400 screen with no chrome, for a `DeskTop` holding the `MenuBar` (`MenuTitle`, `MenuItem`),
 the `Clock`, a `Notepad` with its `NotepadPage` of `FileIcon`s, the `DriveIcon`s and the `BorderArea`
 with the `PrinterIcon` and the `WasteBasket`; they fall into their places when they are not positioned.

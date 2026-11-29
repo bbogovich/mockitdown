@@ -15,6 +15,8 @@ DOCS = SITE / "docs"
 FENCE = re.compile(r"^[ \t]*```mockitdown", re.M)
 #: A library block (R-IMP-008.C2) renders no figure.
 LIBRARY_FENCE = re.compile(r"^[ \t]*```mockitdown[^\n]*\blibrary=", re.M)
+#: A listing of four or more backticks (````markdown) shows fences as text: they render nothing.
+OUTER_LISTING = re.compile(r"^(`{4,})[^\n]*\n.*?^\1[ \t]*$", re.M | re.S)
 
 try:
     import markdown
@@ -68,7 +70,7 @@ class ExampleSiteTests(unittest.TestCase):
                 self.assertEqual(errors, [])
                 warnings = [r.getMessage() for r in cap.records if r.levelno == logging.WARNING]
                 self.assertEqual(warnings, [], "warnings are not allowed in the examples")
-                text = page.read_text(encoding="utf-8")
+                text = OUTER_LISTING.sub("", page.read_text(encoding="utf-8"))
                 fences = len(FENCE.findall(text)) - len(LIBRARY_FENCE.findall(text))
                 self.assertEqual(out.count('class="mkd-figure '), fences)
                 if fences:
@@ -127,6 +129,153 @@ class ReferencePagesTests(unittest.TestCase):
                 self.assertTrue((SITE / "docs" / "eggs" / f"{pid}.md").is_file())
                 self.assertNotIn(f"reference/{pid}.md", nav)
                 self.assertNotIn(f"eggs/{pid}.md", nav)
+
+
+INSTALL = DOCS / "installation.md"
+COMPONENTS = DOCS / "components.md"
+#: R-MDX-002.C1, by hand: the extension's options (import_paths, removed, is listed as such, C6).
+EXTENSION_OPTIONS = ["default_pack", "default_appearance", "default_device", "imports", "import_paths", "asset_paths",
+                     "pack_paths", "embed_assets", "max_embed_bytes", "css", "strict", "caption", "elements",
+                     "show_warnings", "callout_refs"]
+#: R-MDX-003.C1, by hand: the fence attributes.
+FENCE_ATTRIBUTES = ["pack", "device", "appearance", "chrome", "title", "id", "url", "library", "window", "menubar",
+                    "app", "width", "height", "caption", "elements", "source", "windowed"]
+#: The one import map the Installation page writes for every integration (R-PACK-030.C5).
+EXAMPLE_MAP_TARGET = "vendor/acme/"
+
+
+def blocks(text, info):
+    """The bodies of the fenced blocks whose info string starts with `info`, outer listings and blocks
+    indented in a list included (dedented)."""
+    import textwrap
+    found = re.finditer(r"^([ \t]*)(`{3,})" + re.escape(info) + r"[^\n]*\n(.*?)^\1\2[ \t]*$", text, re.M | re.S)
+    return [textwrap.dedent(m.group(3)) for m in found]
+
+
+def first_column(text, header):
+    """The first-column cells (backticks stripped) of the Markdown table whose first header cell is `header`."""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if re.match(r"^\|\s*" + re.escape(header) + r"\s*\|", line):
+            cells = []
+            for row in lines[i + 2:]:
+                if not row.startswith("|"):
+                    break
+                cells.append(row.split("|")[1].strip().strip("`"))
+            return cells
+    return []
+
+
+def first_nav_section(mkdocs):
+    """(title, [(entry, value), …]) of the first `nav:` section of mkdocs.yml text."""
+    nav = mkdocs.split("\nnav:\n", 1)[1].split("\n")
+    title = re.match(r"^  - ([^:]+):\s*$", nav[0]).group(1)
+    entries = []
+    for line in nav[1:]:
+        if line.startswith("  - "):
+            break
+        m = re.match(r"^    - ([^:]+):\s*(.*)$", line)
+        if m:
+            entries.append((m.group(1), m.group(2)))
+    return title, entries
+
+
+class UserGuideTests(unittest.TestCase):
+    """R-PACK-030 TC-1: the User guide's structure, the Installation tables and the Custom components page."""
+
+    def setUp(self):
+        self.mkdocs = (SITE / "mkdocs.yml").read_text(encoding="utf-8")
+        self.install = INSTALL.read_text(encoding="utf-8")
+        self.components = COMPONENTS.read_text(encoding="utf-8")
+
+    def test_first_section_is_the_user_guide(self):  # C1
+        title, entries = first_nav_section(self.mkdocs)
+        self.assertEqual(title, "User guide")
+        self.assertEqual(entries[:4], [("Home", "index.md"), ("Installation", "installation.md"),
+                                       ("Language tour", "tour.md"), ("Custom components", "components.md")])
+        self.assertIn(("Annotations and overlays", "annotations.md"), entries)  # the pages it listed before
+
+    def test_option_table_lists_every_extension_option(self):  # C4
+        from mockitdown.extension import MockitdownExtension
+        cells = first_column(self.install, "Option")
+        self.assertEqual(sorted(MockitdownExtension().config), sorted(EXTENSION_OPTIONS))
+        for name in EXTENSION_OPTIONS:
+            with self.subTest(option=name):
+                self.assertIn(name, cells)
+
+    def test_attribute_table_lists_every_fence_attribute(self):  # C4
+        from mockitdown.options import FENCE_OPTIONS
+        cells = first_column(self.install, "Attribute")
+        self.assertEqual(sorted([*FENCE_OPTIONS, "library"]), sorted(FENCE_ATTRIBUTES))
+        for name in FENCE_ATTRIBUTES:
+            with self.subTest(attribute=name):
+                self.assertIn(name, cells)
+
+    def test_installation_says_where_the_import_map_is_defined(self):  # C5
+        yaml = [b for b in blocks(self.install, "yaml") if "imports:" in b and EXAMPLE_MAP_TARGET in b]
+        cli = [b for b in blocks(self.install, "bash") if " -I " in b and EXAMPLE_MAP_TARGET in b]
+        api = [b for b in blocks(self.install, "python") if "imports=" in b and EXAMPLE_MAP_TARGET in b]
+        html = [b for b in blocks(self.install, "html") if '<script type="mockitdown-imports">' in b and EXAMPLE_MAP_TARGET in b]
+        for name, found in (("extension imports", yaml), ("-I", cli), ("render option imports", api), ("mockitdown-imports", html)):
+            with self.subTest(integration=name):
+                self.assertTrue(found, f"no {name} example with the map to {EXAMPLE_MAP_TARGET}")
+
+    def test_components_page_shows_maps_library_blocks_qualified_names_and_templates(self):  # C6
+        page = self.components
+        self.assertTrue([b for b in blocks(page, "yaml") if "imports:" in b], "the site's import map configuration")
+        lib = re.search(r'^```mockitdown[^\n]*\blibrary="(\w+)"', page, re.M)
+        self.assertIsNotNone(lib, "a library block")
+        self.assertIn(f'import "#{lib.group(1)}"', page[lib.end():], "a later block importing it")
+        rendered = "\n".join(blocks(page, "mockitdown"))
+        self.assertRegex(rendered, r'\bimport "[\w/-]+" as \w+')
+        self.assertRegex(rendered, r"\b(?!tags\b)[a-z]\w*\.[A-Z]\w*\(")  # a call qualified by a file library
+        self.assertRegex(rendered, r"@ViewBuilder var content: some View\n")
+        self.assertRegex(rendered, r"@ViewBuilder var \w+: some View = ")
+        self.assertRegex(rendered, r"@ViewBuilder var \w+: \(some View\)\?")
+
+    def test_site_configuration_uses_imports(self):  # C8
+        self.assertIn("      imports: ", self.mkdocs)
+        self.assertNotIn("import_paths", self.mkdocs)
+
+    def test_first_site_configuration_is_a_subset_of_this_site(self):  # C8
+        config = first_site_config(self.install)
+        site = {ln.strip() for ln in self.mkdocs.split("\n")}
+        for line in config.split("\n"):
+            if line.strip() and not line.startswith("site_name:"):
+                with self.subTest(line=line):
+                    self.assertIn(line.strip(), site)
+
+
+def first_site_config(install):
+    """The Installation page's mkdocs.yml for a first site: its first yaml block with markdown_extensions."""
+    return next(b for b in blocks(install, "yaml") if "markdown_extensions:" in b)
+
+
+def first_page(install):
+    """The Installation page's first page, docs/index.md: its first ````markdown listing."""
+    return next(b for b in blocks(install, "markdown") if "```mockitdown" in b)
+
+
+@unittest.skipUnless(shutil.which("zensical") or os.environ.get("ZENSICAL"), "zensical not installed")
+class InstallationBuildTests(unittest.TestCase):
+    """R-PACK-030 TC-2 (C2): the Installation page's configuration and first page build a page with a mockup."""
+
+    def test_installation_snippets_build_a_page_with_a_mockup(self):
+        import tempfile
+        exe = os.environ.get("ZENSICAL") or shutil.which("zensical")
+        install = INSTALL.read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            from pathlib import Path
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "mkdocs.yml").write_text(first_site_config(install), encoding="utf-8")
+            (root / "docs" / "index.md").write_text(first_page(install), encoding="utf-8")
+            proc = subprocess.run([exe, "build"], cwd=root, capture_output=True, text=True, timeout=300)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            out = (root / "site" / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(out.count('class="mkd-figure '), 1)
+            self.assertNotIn('class="mkd-error', out)
+            self.assertIn("<style data-mockitdown=", out)
 
 
 @unittest.skipUnless(shutil.which("zensical") or os.environ.get("ZENSICAL"), "zensical not installed")

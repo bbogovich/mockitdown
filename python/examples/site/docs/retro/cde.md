@@ -14,7 +14,7 @@ selected list items, scale troughs), a lighter `#C6CAD6` behind text and lists, 
 frame of the active window and a teal backdrop. The dark appearance switches to CDE's **Charcoal**
 palette with its teal `#87B4B0` active frame. Text uses `Helvetica`, `"Lucida Sans"`, Arial.
 
-Select it with `import CDE` (also `Motif`, `Solaris`) or `pack="cde"`. Elements use the Motif class
+[Select it](../tour.md#choosing-a-pack) with `import CDE` (also `Motif`, `Solaris`) or `pack="cde"`. Elements use the Motif class
 names — `XmMainWindow`, `XmMenuBar`, `XmCascadeButton`, `XmPulldownMenu`, `XmPushButton`
 (`.showAsDefault()`), `XmToggleButton` (square), `XmRadioButton` / `XmRadioBox` (diamond),
 `XmTextField`, `XmScrolledText`, `XmScale`, `XmScrollBar`, `XmList` / `XmScrolledList`, `XmOptionMenu`,
@@ -22,7 +22,7 @@ names — `XmMainWindow`, `XmMenuBar`, `XmCascadeButton`, `XmPulldownMenu`, `XmP
 CDE's own `DtWindow`, `Workspace`, `FrontPanel`, `FrontPanelControl`, `WorkspaceSwitch`,
 `WorkspaceButton`, `DtIcon`, `DtIconGrid`, `DtIconButton`, `DtSpinBox`, `DtComboBox` and `DtTerm`. Icons
 accept CDE action names such as `"Dtfile"`, `"Dtpad"`, `"Dtmail"`, `"Dtcm"` and `"Dtprint"`. The
-`StandardFrontPanel`, `MainWindow` and `SettingRow` components live in `mockups/cde/desktop.mockitdown`.
+`StandardFrontPanel`, `MainWindow` and `SettingRow` components live in [`mockups/cde/desktop.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/cde/desktop.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ## The desktop
 

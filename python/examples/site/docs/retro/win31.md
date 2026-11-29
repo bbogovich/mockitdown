@@ -5,9 +5,11 @@ Windows that put Program Manager, File Manager and the common dialogs on million
 the *Windows Default* colour scheme: a teal desktop, navy caption bars with the control-menu box and the
 minimize/maximize arrows, the thick grey sizing border, white client areas and dialogs, push buttons with
 their two-pixel bevel and the heavy outline on the default button, check boxes with an X, round radio
-buttons, scroll bars with arrow boxes, and everything set in the bold System font. Select it with
+buttons, scroll bars with arrow boxes, and everything set in the bold System font. [Select it](../tour.md#choosing-a-pack) with
 `import Windows31` (also `Win31`, `Win16`) or `pack="win31"` on the fence; the default device is an
 800 × 600 SVGA screen, and `chrome="none"` turns the screen into the desktop for composing several windows.
+
+The examples' reusable pieces are [custom components](../components.md#importing-a-component-library) from [`mockups/win31/apps.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/win31/apps.mockitdown), imported with `import "win31/apps"`.
 
 The elements use Win16 vocabulary: `Window`, `ProgramManager`, `ProgramGroup`, `ProgramItem`,
 `MenuBar`, `Menu`, `MenuItem`, `Button` (`.variant(.default)` is the DEFPUSHBUTTON), `CheckBox`,

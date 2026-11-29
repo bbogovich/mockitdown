@@ -1,4 +1,4 @@
-# Publishes GitHub Pages: the documentation site (docs branch) at /, the demo (example) site at /demos/,
+# Publishes GitHub Pages: the documentation site (docs branch) at /, the User guide (the example site) at /demos/,
 # the pack gallery (typescript/pages/ of main, R-WEB-004.C27-C31) at /gallery/ and the designer demo
 # with its help page (the same files, R-WEB-008.C9, C10) at /designer/.
 # Runs the tests first; the example site build is itself a test (strict mockitdown errors fail it), and
@@ -52,7 +52,7 @@ jobs:
           mkdir -p public
           cp -R docs/site/. public/
           mkdir -p public/demos && cp -R main/python/examples/site/site/. public/demos/
-          # The site has no top-level page: send / to the first header tab, Demo.
+          # The site has no top-level page: send / to the first header tab, User guide.
           if [ ! -f public/index.html ]; then
             printf '<!doctype html><meta charset="utf-8"><title>mockitdown</title><meta http-equiv="refresh" content="0; url=demos/"><link rel="canonical" href="demos/"><a href="demos/">mockitdown</a>\n' > public/index.html
           fi

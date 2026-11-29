@@ -15,7 +15,7 @@ right names the folder shown. **Slips** float over the application in a thick bl
 corners, their close box at the bottom right; **pickers** are a label after a diamond, opening a framed list
 with a check mark on the choice; buttons are rounded rectangles with a one-point border.
 
-Select it with `import Newton` (also `NewtonOS`, `NewtonScript`) or `pack="newton"`. The default device is the
+[Select it](../tour.md#choosing-a-pack) with `import Newton` (also `NewtonOS`, `NewtonScript`) or `pack="newton"`. The default device is the
 whole 320 × 480 screen with no chrome (the `tablet`, `desktop` and `wide` forms turn it on its side, 480 × 320),
 for a `MessagePad` holding the open application and the `ButtonBar` of `ButtonBarItem`s, the `KeyboardButton`
 and the `ButtonBarClock`; slips and the `Keyboard` float over it with `.position(x:y:)`. The applications are

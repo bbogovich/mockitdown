@@ -1,7 +1,7 @@
 # Charts
 
 `Chart(kind: …)` — or a named element such as `BarChart`, `LineChart`, `PieChart` — draws the
-chart as inline SVG in the pack's chart colours. Data is given as `values:` (one series),
+chart as inline SVG in the [pack's](tour.md#choosing-a-pack) chart colours. Data is given as `values:` (one series),
 `series:` (several, with `seriesNames:`), `labels:` for categories, `points:` for scatter, bubble and
 candlestick data, and `matrix:` for heatmaps. SwiftUI's `Chart { BarMark(…) }` form works too.
 

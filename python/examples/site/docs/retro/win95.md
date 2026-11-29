@@ -10,7 +10,7 @@ with the taskbar, the **Start** button and the clock. The Start button carries a
 of the system logo, the Start menu banner reads an invented product name, and every app, file and
 company is made up.
 
-Select it with `import Windows95` (also `Win95`, `Win32`) or `pack="win95"` on the fence. A desktop
+[Select it](../tour.md#choosing-a-pack) with `import Windows95` (also `Win95`, `Win32`) or `pack="win95"` on the fence. A desktop
 fence gets the window frame automatically (default size 640 × 480); use `chrome="none"` for the whole
 desktop. Element names follow Win32 and the shell: `Window`, `DialogBody`, `PropertySheet`,
 `MessageBox`, `Wizard`, `TabControl`, `TabPage`, `GroupBox`, `PushButton`, `DefaultButton`,
@@ -27,7 +27,7 @@ captions and selection, green grey-text.
 The whole shell: the teal desktop with its icons, an inactive MS-DOS Prompt, the Start menu with the
 vertical banner and the **Programs** cascade open, and the taskbar with the pressed Start button,
 one button per window and the sunken tray. The taskbar is the `Taskbar95` component from
-`docs/mockups/win95/shell.mockitdown`.
+[`mockups/win95/shell.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/win95/shell.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ```mockitdown pack="win95" source="true" appearance="both" chrome="none" width="800" height="600" title="Desktop"
 import "win95/shell"

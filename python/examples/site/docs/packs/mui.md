@@ -3,7 +3,7 @@
 The **mui** pack imitates [Material UI](https://mui.com/material-ui/) **v9** (MUI Core for React, with
 MUI X data grid, date pickers and charts) in its **default theme**: Roboto, primary `#1976d2`
 (`#90caf9` in dark mode), secondary `#9c27b0`, 4px corners, the 24-step elevation shadows and, in dark
-mode, the lighter Paper overlays that MUI paints on raised surfaces. Select it with
+mode, the lighter Paper overlays that MUI paints on raised surfaces. [Select it](../tour.md#choosing-a-pack) with
 
 ```swift
 import MUI          // or: import MaterialUI
@@ -22,7 +22,7 @@ an icon is accepted.
 
 The custom components used below — `StatCard`, `ProductCard`, `SettingRow`, `ContactRow` and
 `TableToolbar` — are ordinary structs in
-[`mockups/mui/components.mockitdown`](https://github.com/), imported with `import "mui/components"`.
+[`mockups/mui/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/mui/components.mockitdown), [imported](../components.md#importing-a-component-library) with `import "mui/components"`.
 
 ## Sign in
 

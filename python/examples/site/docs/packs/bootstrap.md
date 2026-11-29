@@ -3,7 +3,7 @@
 The **bootstrap** pack imitates **Bootstrap 5.3** with its default theme, used directly or through
 React-Bootstrap or ng-bootstrap: the system-ui font stack at 16 px / 1.5, primary `#0d6efd`, 38 px
 controls with 6 px corners, the `.25rem` blue focus ring, cards with header and footer bands, and the
-`data-bs-theme="dark"` colour mode (body `#212529`, text `#dee2e6`, borders `#495057`). Select it with
+`data-bs-theme="dark"` colour mode (body `#212529`, text `#dee2e6`, borders `#495057`). [Select it](../tour.md#choosing-a-pack) with
 
 ```swift
 import Bootstrap        // or: import ReactBootstrap
@@ -25,7 +25,7 @@ classes work through `.class("…")` (`text-body-secondary`, `fw-bold`, `display
 (`"speedometer2"`, `"three-dots"`, `"person-circle"`) are understood.
 
 The custom components used below (`FeatureCard`, `StatCard`, `CartLine`, `TableToolbar`,
-`OrderStatus`) live in `mockups/bootstrap/components.mockitdown` and are imported with
+`OrderStatus`) live in [`mockups/bootstrap/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/bootstrap/components.mockitdown) and are [imported](../components.md#importing-a-component-library) with
 `import "bootstrap/components"`.
 
 ## Buttons, badges and alerts

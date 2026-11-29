@@ -7,7 +7,7 @@ functional variables (`bgColor-default` `#ffffff` / `#0d1117`, `bgColor-muted` `
 `fgColor-accent` `#0969da` / `#4493f8`, the success / attention / severe / danger / done scales,
 the green primary button `#1f883d` / `#238636` and the coral UnderlineNav marker), the system
 font stack at 14 px / 20 px, `ui-monospace` for code, 32 px medium controls (28 small, 40 large),
-6 px control radius and 12 px overlay radius. Select it with `import Primer` (or `import
+6 px control radius and 12 px overlay radius. [Select it](../tour.md#choosing-a-pack) with `import Primer` (or `import
 PrimerReact`, `import GitHub`).
 
 Elements use the Primer React component names, with sub-components spelled without the dot
@@ -32,7 +32,7 @@ and diff views reuse the `code` role (`CodeView`, `Snippet`) plus diff rows (`Di
 icon set.
 
 The custom components (`RepoHeader`, `IssueRow`, `FileRow`, `Line`, `Hunk`, `CommentBlock`,
-`SettingsSection`) live in `mockups/primer/github.mockitdown` and are imported with
+`SettingsSection`) live in [`mockups/primer/github.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/primer/github.mockitdown) and are [imported](../components.md#importing-a-component-library) with
 `import "primer/github"`. All repositories and people are invented; the header mark is a neutral
 glyph.
 

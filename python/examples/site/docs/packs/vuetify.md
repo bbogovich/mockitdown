@@ -4,7 +4,7 @@ The **vuetify** pack imitates [Vuetify](https://vuetifyjs.com/) **3** — the Ma
 for Vue 3 — in its **default light and dark themes**: Roboto, primary `#1867C0` (`#2196F3` in dark),
 secondary `#48A9A6`, error `#B00020`, white surfaces (`#212121` in dark), 4px corners, the MD2 elevation
 shadows 0–24, the dark `surface-variant` snackbars and tooltips, and Vuetify's own control metrics (36px
-buttons, 56px filled fields, 48px list items, a 256px navigation drawer). Select it with
+buttons, 56px filled fields, 48px list items, a 256px navigation drawer). [Select it](../tour.md#choosing-a-pack) with
 
 ```swift
 import Vuetify      // or: import Vue
@@ -33,7 +33,7 @@ Icons are [Material Design Icons](https://pictogrammers.com/library/mdi/) names 
 
 The custom components below — `StatCard`, `AdminDrawer`, `SettingSwitch`, `ThreadItem` and
 `SummaryLine` — are ordinary structs in
-[`mockups/vuetify/components.mockitdown`](https://github.com/), imported with `import "vuetify/components"`.
+[`mockups/vuetify/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/vuetify/components.mockitdown), [imported](../components.md#importing-a-component-library) with `import "vuetify/components"`.
 
 ## Sign in
 

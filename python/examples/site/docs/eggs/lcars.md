@@ -7,7 +7,7 @@ licence file — and that deserves a second reward.
 starship computer interface*. Black ground, thick colour bars that bend with a large radius into a
 side bar, pill buttons with right-aligned labels and numeric codes, solid pastel blocks, condensed
 uppercase type and big numeric readouts. Nothing here reproduces a real screen; every label,
-number and name is invented. Select it with `import LCARS` (also `Console`, `StarshipConsole`) or
+number and name is invented. [Select it](../tour.md#choosing-a-pack) with `import LCARS` (also `Console`, `StarshipConsole`) or
 `pack="lcars"` on the fence. The dark appearance is the canonical one; the light appearance is the
 same console on a warm grey day-shift ground.
 
@@ -22,7 +22,7 @@ coloured element takes `.color(…)` with the palette names `.orange`, `.peach`,
 `.periwinkle`, `.tan`, `.gold`, `.blue` and `.red`.
 
 The reusable pieces below (`ConsoleSidebar`, `SystemRow`, `DeckPanel`, `ConsoleFooter`) live in
-`mockups/lcars/console.mockitdown` and are imported with `import "lcars/console"`.
+[`mockups/lcars/console.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/lcars/console.mockitdown) and are [imported](../components.md#importing-a-component-library) with `import "lcars/console"`.
 
 ## Main operations console
 

@@ -10,7 +10,7 @@ slider thumb is an accent disc and `TabItem` headers are 24 px SemiLight with an
 **Inter** at 14 px, the font the Avalonia templates register with `WithInterFont()`; the accent is the
 default `SystemAccentColor` `#0078D7`. Light and dark follow the app's `RequestedThemeVariant`.
 
-Select it with `import Avalonia` (also `AvaloniaUI`, `Avalonia.Controls`, `Avalonia.Themes.Fluent`) or
+[Select it](../tour.md#choosing-a-pack) with `import Avalonia` (also `AvaloniaUI`, `Avalonia.Controls`, `Avalonia.Themes.Fluent`) or
 `pack="avalonia"`. Elements use the XAML control names: `Window`, `StackPanel`, `DockPanel`, `Grid`,
 `WrapPanel`, `Canvas`, `Border`, `ScrollViewer`, `SplitView`, `TabControl` / `TabItem`, `Expander`,
 `Button` (`classes: "accent"`), `RepeatButton`, `ToggleButton`, `SplitButton`, `DropDownButton`,
@@ -565,6 +565,6 @@ StackPanel(spacing: 12) {
 
 ## Custom components
 
-`mockups/avalonia/controls.mockitdown` defines the reusable pieces used above — `SettingRow`,
+[`mockups/avalonia/controls.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/avalonia/controls.mockitdown) (a [component file](../components.md#importing-a-component-library)) defines the reusable pieces used above — `SettingRow`,
 `ContactItem`, `KpiTile` and `EditorToolBar` — as `struct … : View` declarations, the mockitdown
 counterpart of an Avalonia `UserControl` or `DataTemplate`. Import them with `import "avalonia/controls"`.

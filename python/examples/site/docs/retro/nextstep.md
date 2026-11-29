@@ -14,7 +14,7 @@ the bottom. The Workspace Manager's File Viewer has the **shelf**, the icon path
 **browser**; the **Dock** of 64-pixel tiles stands at the right edge of the screen. Type is Helvetica
 12 (`Helvetica`, `"Helvetica Neue"`, Arial) with Helvetica Bold for titles.
 
-Select it with `import NeXTSTEP` (also `AppKitNeXT`, `OpenStep`) or `pack="nextstep"`. The default
+[Select it](../tour.md#choosing-a-pack) with `import NeXTSTEP` (also `AppKitNeXT`, `OpenStep`) or `pack="nextstep"`. The default
 device is a 640 × 480 window drawn by the `window` chrome (`window="main"` or `window="inactive"` on
 the fence greys its title bar); `device="screen"` gives the 1120 × 832 MegaPixel screen for a
 `Workspace` holding windows, menus and the Dock placed with `.position(x:y:)`. Elements use the
@@ -36,7 +36,7 @@ icon path and browser, an inactive Edit window behind it, a miniaturized Termina
 along the right edge. The callouts mark the miniaturize button (#1), the close button (#2), the
 resize bar (#3), a browser column's scroller on the left (#4) and the ellipsis on the tile of a
 docked application that is not running (#5). The Dock is the `StandardDock` component from
-`docs/mockups/nextstep/workspace.mockitdown`.
+[`mockups/nextstep/workspace.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/nextstep/workspace.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ```mockitdown pack="nextstep" device="screen" chrome="none" title="Workspace Manager"
 import "nextstep/workspace"

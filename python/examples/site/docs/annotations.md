@@ -8,7 +8,8 @@ attached to the element when the layout changes.
 
 Attach `.callout(n)` to any element. A numbered circle sits on the element's corner (choose it with
 `alignment:`), optionally with a label. In the surrounding text, write `(#n)` and it renders as the
-same circle (#1) — so prose and picture refer to each other. A label points away from the element;
+same circle (#1) — so prose and picture refer to each other (the extension option
+[`callout_refs`](installation.md#extension-options), on by default, does this). A label points away from the element;
 `labelSide: .leading` or `.trailing` turns it when the element sits at the edge of the screen.
 
 ```mockitdown pack="swiftui" device="phone" title="Composing a message" source="true"

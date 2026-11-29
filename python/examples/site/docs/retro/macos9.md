@@ -12,7 +12,7 @@ Charcoal (falling back to Chicago and Geneva) for the system font and Geneva for
 bar shows a neutral six-colour glyph where the Apple menu was; all applications and documents are
 invented.
 
-Select it with `import MacOS9` (also `Platinum`, `MacOS8`) or `pack="macos9"` on the fence. The default
+[Select it](../tour.md#choosing-a-pack) with `import MacOS9` (also `Platinum`, `MacOS8`) or `pack="macos9"` on the fence. The default
 device is a 640 × 480 document window drawn by the `window` chrome; `device="screen"` (800 × 600) or
 `device="screen-large"` (1024 × 768) gives the whole screen for a `Desktop` holding a `MenuBar`,
 windows and icons placed with `.position(x:y:)`. The main elements are `MenuBar`, `AppleMenu`,
@@ -32,7 +32,7 @@ third-party Appearance themes of the time: charcoal surfaces, the same bevels an
 The desktop with the File menu pulled down: the active *Macintosh HD* window in icon view, an
 inactive *Documents* window in list view sorted by name, the disk and Trash icons along the right edge
 and the Control Strip collapsed at the bottom left. The menu bar is the `MacMenuBar` component from
-`docs/mockups/macos9/components.mockitdown`.
+[`mockups/macos9/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/macos9/components.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ```mockitdown pack="macos9" device="screen" title="Finder"
 import "macos9/components"

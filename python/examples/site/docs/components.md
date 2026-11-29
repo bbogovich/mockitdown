@@ -1,14 +1,17 @@
 # Custom components
 
 Apps have their own controls. Declare them once as SwiftUI-style `struct` views — inside a block,
-in a library block that the later blocks of its page import, or in a `.mockitdown` file that any block
-can `import` — and use them like built-in elements.
+in a [library block](#components-on-the-same-page) that the later blocks of its page import, or in a
+[component file](#importing-a-component-library) (a `.mockitdown` file that only declares structs) that
+any block can `import` — and use them like built-in elements. A **component** is such a struct; a
+**library** is the set of components imported under one name. The blocks, fences and options used
+here are introduced in [Installation](installation.md) and the [Language tour](tour.md).
 
 ## Declaring a component
 
 A component is a `struct … : View` with properties and a `body`. Properties with defaults are
 optional; a property typed `Content`/`some View` (or marked `@ViewBuilder`) receives the trailing
-closure, and the body places it by naming it.
+closure — the `{ … }` written after a call's parentheses — and the body places it by naming it.
 
 ```mockitdown source="true" title="Inline component" device="fit"
 struct StatusPill: View {
@@ -105,22 +108,35 @@ HStack(spacing: 6) {
 - The name must be an identifier, and it is the library's name, so `tags.Tag` qualifies its components.
 - A later library block of the same name replaces the earlier one for the blocks after it (with a
   warning). A library block may itself import files or earlier library blocks.
-- Its errors are reported like any block's, in the build log and, with `strict: true`, failing the build.
-- With the render API, pass the page's library blocks yourself: `render(source, libraries={"tags": src})`
-  in Python, `render(source, { libraries: { tags: src } })` in TypeScript.
-- In an HTML page, the web components do the same with `<mockitdown-library name="tags">`, holding its
+- Its errors are reported like any block's, in the build log and, with the extension option
+  [`strict: true`](installation.md#extension-options), failing the build.
+- With the [render API](installation.md#rendering-from-code), pass the page's library blocks yourself:
+  `render(source, libraries={"tags": src})` in Python, `render(source, { libraries: { tags: src } })` in TypeScript.
+- In an HTML page, the [web components](installation.md#typescript-web-components-in-an-html-page) do the same with `<mockitdown-library name="tags">`, holding its
   code in a `<script type="text/mockitdown">` like `<mockitdown-mockup>`; the mockups after it in the
   document import it, and its attribute `source` shows its code.
 
 ## Importing a component library
 
-Put shared components in a file the import map reaches (this site maps every path to `docs/mockups`
-with the extension's `imports: {"": docs/mockups}`) and import it by path; `.mockitdown` is appended
-when missing:
+Put shared components in a component file and import it by path; `.mockitdown` is appended when
+missing. Paths are looked up through the **import map**, which maps the start of an import path to a
+directory or URL. Where it is defined depends on the integration
+([Installation: the import map](installation.md#the-import-map)); this site sets it in the `mockitdown`
+entry of its `mkdocs.yml`, mapping every path (the key `""`) to `docs/mockups`:
+
+```yaml
+markdown_extensions:
+  - mockitdown:
+      imports: {"": docs/mockups}
+```
 
 ```swift
 import "shared/kpi"      // docs/mockups/shared/kpi.mockitdown
 ```
+
+A key ending in `/` maps a namespace (`"acme/": vendor/acme/` sends `acme/cards` to
+`vendor/acme/cards.mockitdown`), any other key one exact path, and the longest matching key wins; a
+target may be a list, tried in order, or an `https://` URL.
 
 The library on this site defines `KPI` and `PersonRow` with core elements only, so every pack can
 use them — the same block renders in the style of whichever pack it is given:
@@ -161,18 +177,25 @@ HStack(spacing: 12) {
 Every import belongs to a library, named by the first segment of its path (`shared/kpi` is the library
 `shared`; a leading `@` is dropped, so `@acme/cards` is `acme`) or by `as`. Two libraries may declare
 components of the same name without replacing one another; write `Library.Name` to choose one, as
-Swift qualifies a type by its module:
+Swift qualifies a type by its module. This site has two such libraries,
+`docs/mockups/acme/cards.mockitdown` and `docs/mockups/contoso/cards.mockitdown`, each declaring a
+`Tile`; only acme declares `Meter`:
 
-```swift
+```mockitdown source="true" title="Two libraries, one component name" device="fit"
 import "acme/cards"
 import "contoso/cards" as Co
 
-acme.Card(title: "Vendor")
-Co.Card(title: "Ours")
-Row()                 // only acme declares Row: no prefix needed
+HStack(alignment: .top, spacing: 12) {
+  acme.Tile(title: "Vendor", value: "$12.4k")
+  Co.Tile(title: "Ours", value: "$9.8k")
+  Meter(level: 0.4)
+}
+.padding()
 ```
 
-A plain `Card()` here is an error naming both libraries. A library name must be an identifier, so a
+`import "contoso/cards" as Co` names that library `Co`, so its `Tile` is `Co.Tile` (and no longer
+`contoso.Tile`). A plain `Tile()` here is the error "'Tile' is ambiguous: declared by libraries acme,
+Co; write acme.Tile or Co.Tile"; `Meter()` needs no prefix, as only one library declares it. A library name must be an identifier, so a
 path such as `kde-plasma/components` is imported with `as` (`import "kde-plasma/components" as plasma`);
 without it its components are still reachable by their plain names. Inside a library's own components,
 a plain name means that library's component first, so a library keeps working when another library
@@ -182,7 +205,8 @@ that imports it.
 ## Resolution rules
 
 - `import "path"` is resolved against the directory of the file that contains the import (for
-  libraries importing libraries), then through the import map (`imports`).
+  libraries importing libraries), then through the import map (`imports`); a path starting with `./`
+  or `../` only beside that file.
 - `import "#name"` is the library block `name` earlier on the page, and nothing else.
 - Libraries may import other libraries; each file is loaded once (cycles are ignored).
 - A plain name is, in order: a struct declared in the block, the calling component's own library's,
@@ -190,5 +214,6 @@ that imports it.
 - A struct declared in the block replaces an imported one of the same name; within one library, a later
   file's struct replaces an earlier one's (with a warning); across libraries nothing is replaced.
 - Top-level views in a library file are ignored (with a warning) — libraries only declare.
-- Packs can be added the same way: a site can ship its own design pack in a directory listed in
-  the extension's `pack_paths` (`<dir>/<id>/pack.json` + `pack.css`).
+- Packs can be added the same way: a site can ship its own design pack (the look an element is drawn
+  in, see [Choosing a pack](tour.md#choosing-a-pack)) in a directory listed in the extension option
+  [`pack_paths`](installation.md#extension-options) (`<dir>/<id>/pack.json` + `pack.css`).

@@ -15,7 +15,7 @@ entry per running application. Buttons are rounded at their corners, the default
 boxes and radio buttons take the blue-grey mark; scroll bars have arrows at both ends and a knob carrying three
 grip lines; a menu field shows its choice with a down arrow.
 
-Select it with `import BeOS` (also `BeAPI`, `InterfaceKit`, `Tracker`) or `pack="beos"`. The default device is
+[Select it](../tour.md#choosing-a-pack) with `import BeOS` (also `BeAPI`, `InterfaceKit`, `Tracker`) or `pack="beos"`. The default device is
 the whole 1024 × 768 screen with no chrome, for a `Desktop` holding `DesktopIcon`s, `Window`s (`.focused()` for
 the one with the focus, `.variant("document")` for a text area) with a `MenuBar` of `MenuTitle`s,
 `TrackerWindow`s (a `Table` with the columns Name, Size and Modified, or `TrackerIcon`s; `subtitle:` the count of

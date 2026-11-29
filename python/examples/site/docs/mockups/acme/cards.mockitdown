@@ -1,0 +1,21 @@
+// Library `acme` (the first segment of `acme/cards`): a Tile, and a Meter only acme declares.
+// Shown on the Custom components page beside contoso's Tile of the same name.
+struct Tile: View {
+  var title: String
+  var value: String
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text(title).font(.caption).foregroundStyle(.secondary)
+      Text(value).font(.title2)
+      Meter(level: 0.7)
+    }
+    .padding(12).border(.separator).cornerRadius(8).frame(width: 160)
+  }
+}
+
+struct Meter: View {
+  var level: Double
+  var body: some View {
+    ProgressView(value: level).frame(width: 120)
+  }
+}

@@ -1,5 +1,5 @@
 """R-PACK-012 TC-1: the example site's header tabs — seven top-level sections, Designer second (after
-the first tab, Demo) and Gallery third, sticky tabs; R-PACK-008 TC-1 step 6: the order of the Retro and Mobile groups. The built pages of both sites are checked again by the Pages workflow (R-WEB-004 TC-9)."""
+the first tab, User guide) and Gallery third, sticky tabs; R-PACK-008 TC-1 step 6: the order of the Retro and Mobile groups. The built pages of both sites are checked again by the Pages workflow (R-WEB-004 TC-9)."""
 
 import re
 import unittest
@@ -13,7 +13,7 @@ DESIGNER = "https://bbogovich.github.io/mockitdown/designer/"
 RETRO_ORDER = ["nls", "xerox-star", "lisa", "mac-classic", "gem", "win1", "geos", "win2", "amiga", "gsos", "nextstep",
                "riscos", "win31", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista"]
 MOBILE_ORDER = ["swiftui", "android", "newton", "palm", "wince", "blackberry"]
-TABS = ["Demo", "Designer", "Gallery", "Definition", "Specification", "Implementation", "Reference"]
+TABS = ["User guide", "Designer", "Gallery", "Definition", "Specification", "Implementation", "Reference"]
 
 
 def top_level_nav(text: str) -> list[tuple[str, str]]:

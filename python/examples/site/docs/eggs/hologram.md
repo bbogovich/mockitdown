@@ -7,7 +7,7 @@ last hidden console is for you, and it floats.
 modern science-fiction films*. Thin 1px line-work on a deep navy ground, chamfered panels with
 corner brackets, radial gauges and segmented rings, hexagon accents, tiny spaced capitals and a soft
 glow on everything; amber warns, red is critical. Every label, number and place below is invented.
-Select it with `import Hologram` (also `HUD`, `HoloHUD`) or `pack="hologram"` on the fence. The dark
+[Select it](../tour.md#choosing-a-pack) with `import Hologram` (also `HUD`, `HoloHUD`) or `pack="hologram"` on the fence. The dark
 appearance is the canonical projection; the light appearance is a *daylight AR* variant — dark cyan
 line-work on a pale, translucent ground, for when the visor is pointed at the sky.
 
@@ -21,7 +21,7 @@ rest: `Reticle` and `TargetLock`, `RadialGauge`, `Ring`, `SegmentBar`, `Scanner`
 toggles and sliders from the core are restyled to match.
 
 The reusable pieces (`HUDFooter`, `SystemMeter`, `SystemPanel`) live in
-`mockups/hologram/hud.mockitdown` and are imported with `import "hologram/hud"`.
+[`mockups/hologram/hud.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/hologram/hud.mockitdown) and are [imported](../components.md#importing-a-component-library) with `import "hologram/hud"`.
 
 ## Flight display
 

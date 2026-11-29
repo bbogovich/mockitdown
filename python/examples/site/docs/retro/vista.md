@@ -13,7 +13,7 @@ Real glass blurs whatever is behind the window; a static page cannot, so the fra
 with layered translucent gradients over a fixed streak pattern instead. Logos are replaced by a
 neutral glyph, and every app, file and place name is invented.
 
-Select it with `import WindowsVista` (also `Vista`, `Aero`, `Windows7`) or `pack="vista"`. Desktop
+[Select it](../tour.md#choosing-a-pack) with `import WindowsVista` (also `Vista`, `Aero`, `Windows7`) or `pack="vista"`. Desktop
 fences get the glass window frame; use `chrome="none"` for full-screen scenes. Main elements:
 `Window`, `DialogBody`, `DialogFooter`, `TaskDialog`, `MainInstruction`, `CommandLink`,
 `ExpandoButton`, `ConsentBanner`, `Wizard`, `TabControl`, `GroupBox`, `PushButton`,
@@ -84,7 +84,7 @@ DialogBody(variant: "help") {
 The Documents folder in Details view: the glass navigation bar with the round Back/Forward buttons,
 breadcrumb and search box, the command bar, the Favorite Links pane, the selected row in Explorer's
 light-blue highlight, and the Details pane at the foot. The bars are an `ExplorerBars` component in
-`docs/mockups/vista/shell.mockitdown`.
+[`mockups/vista/shell.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/vista/shell.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ```mockitdown pack="vista" source="true" appearance="both" width="840" height="560" title="Documents"
 import "vista/shell"

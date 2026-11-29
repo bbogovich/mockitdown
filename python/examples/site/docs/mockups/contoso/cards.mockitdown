@@ -1,0 +1,15 @@
+// Library `contoso`, or the name given with `as`: a Tile with the name of acme's.
+struct Tile: View {
+  var title: String
+  var value: String
+  var body: some View {
+    HStack(spacing: 8) {
+      Image(systemName: "chart.bar")
+      VStack(alignment: .leading, spacing: 0) {
+        Text(value).bold()
+        Text(title).font(.footnote)
+      }
+    }
+    .padding(10).background(.surface).cornerRadius(16)
+  }
+}

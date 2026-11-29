@@ -18,7 +18,7 @@ corner. An inactive window keeps a plain white title bar without its boxes. Dial
 black frame round a thin one, exit buttons are rectangles, the default one with a thick border, and a
 selected button is inverted. Text is the ST's fixed-pitch system font (a monospace stack).
 
-Select it with `import GEM` (also `AtariST`, `TOS`, `GEMDesktop`) or `pack="gem"`. The default device is
+[Select it](../tour.md#choosing-a-pack) with `import GEM` (also `AtariST`, `TOS`, `GEMDesktop`) or `pack="gem"`. The default device is
 the whole 640 × 400 screen with no chrome, for a `Desktop` holding the `MenuBar` (`MenuTitle`,
 `MenuItem`, `MenuSeparator`), the desktop icons (`DriveIcon`, `TrashIcon`) and windows placed with
 `.position(x:y:)`; drives line up down the left and the trash at the bottom left when they are not

@@ -7,7 +7,7 @@ template use: emerald primary (`primary.500` `#10b981`, `primary.400` in dark mo
 a 1 px `surface.300` border, `.5rem .75rem` padding and a primary border on focus, `borderRadius.md`
 6 px (4 px for list options, 12 px for cards and dialogs), soft `color.100 / color.700` tags, tinted
 messages and toasts, and the Inter → system font stack. Light mode uses the **slate** surface scale,
-dark mode the **zinc** scale. Select it with
+dark mode the **zinc** scale. [Select it](../tour.md#choosing-a-pack) with
 
 ```swift
 import PrimeVue      // or: import PrimeNG, import PrimeReact, import Prime
@@ -32,8 +32,8 @@ pre-v4 `Dropdown`), `MultiSelect`, `AutoComplete`, `CascadeSelect`, `TreeSelect`
 accepted wherever an icon is: `"pi pi-check"`, `"pi-check"` or `"check"`.
 
 The custom components on this page (`BrandMark`, `AppTopbar`, `KpiCard`, `RowActions`, `StockTag`,
-`ProductRow`, `SettingRow`, `TransferControls`) live in `mockups/prime/blocks.mockitdown` and are
-imported with `import "prime/blocks"`. All content is invented; the brand mark is a neutral glyph.
+`ProductRow`, `SettingRow`, `TransferControls`) live in [`mockups/prime/blocks.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/prime/blocks.mockitdown) and are
+[imported](../components.md#importing-a-component-library) with `import "prime/blocks"`. All content is invented; the brand mark is a neutral glyph.
 
 ## Sign in
 

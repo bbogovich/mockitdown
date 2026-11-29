@@ -11,7 +11,7 @@ outlined in pencil greys, and sticky notes and callouts sit slightly askew. Devi
 sketched too: a pencil browser bar on the desktop and a double-outlined phone or tablet. Dark
 appearance is a **chalkboard** — white chalk on green-black slate.
 
-Select it with `import Sketch` (or `import HandDrawn`, `import Napkin`), or put `pack="sketch"` on a
+[Select it](../tour.md#choosing-a-pack) with `import Sketch` (or `import HandDrawn`, `import Napkin`), or put `pack="sketch"` on a
 fence: the pack adds almost no vocabulary of its own, so **any core mockup renders sketched
 unchanged**. Several examples below are plain core code with only the fence attribute.
 
@@ -22,7 +22,7 @@ handwritten margin note with an arrow), `Note("…", title:)` (a taped paper not
 `Arrow("label", variant: .right | .down …)` (a pencil arrow between steps of a flow).
 
 The custom components used below (`SiteNav`, `FeatureCard`, `ThingRow`, `KpiBox`, `FlowStep`) live in
-`mockups/sketch/blocks.mockitdown` and are imported with `import "sketch/blocks"`.
+[`mockups/sketch/blocks.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/sketch/blocks.mockitdown) and are [imported](../components.md#importing-a-component-library) with `import "sketch/blocks"`.
 
 ## Landing page
 
