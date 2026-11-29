@@ -1,0 +1,294 @@
+/* mockitdown pack: geos — GEOS 64 2.0 on the Commodore 64 (Berkeley Softworks, 1988), the deskTop.
+ *
+ * The C64's 320 × 200 high-resolution screen is drawn as 640 × 400 points, each pixel two points square:
+ * every rule is 2px. Black on white (dark: the screen inverted, white on black), the deskTop a 50 % dither
+ * of the two, and the C64's light blue border drawn round the screen, outside it. The menu bar is a box at
+ * the top left as wide as its titles, which dotted rules separate; menus open below their title as boxes
+ * whose items dotted rules separate, the highlighted one inverted. The disk notepad has a striped title bar
+ * with the disk's name and the close box, the files and bytes below, two rows of four file icons per page,
+ * the page number and the dog-eared lower-left corner; the border area runs along the bottom of the screen
+ * with the printer and the waste basket at its right. Dialog boxes cast a solid black shadow down and to
+ * the right; their icons (OK, CANCEL, YES, NO, OPEN, DISK) are rounded boxes with bold labels. The pack's
+ * own glyphs are 24 × 21 bitmaps (white parts: the class geos-w) drawn 48 points wide.
+ */
+
+/* ---------- frame, type and the shared drawings ---------- */
+.mkd-pack-geos .mkd-frame {
+  border-radius: 0;
+  font-size: 15px;
+  line-height: 18px;
+  --geos-dither: repeating-conic-gradient(var(--mkd-desktop) 0 25%, var(--mkd-desktop-dither) 0 50%) 0 0 / 4px 4px;
+  --geos-stripes: repeating-linear-gradient(var(--mkd-ink) 0 2px, var(--mkd-paper) 2px 4px);
+  --geos-shadow: 16px 16px 0 var(--mkd-ink);
+}
+/* the whole 640 x 400 screen; the C64's border is drawn round it, outside it (R-DEV-001.C4) */
+.mkd-pack-geos .mkd-frame[data-chrome="none"] { border: 0; outline: 20px solid var(--mkd-c64-border); }
+.mkd-pack-geos .mkd-frame[data-chrome="window"] { border: 2px solid var(--mkd-ink); background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-geos .mkd-frame .mkd-screen { background: var(--mkd-bg); color: var(--mkd-fg); }
+.mkd-pack-geos .mkd-text { color: inherit; }
+.mkd-pack-geos svg[data-icon^="geos:"] .geos-w { fill: var(--mkd-paper); }
+
+/* ---------- window chrome (device "window"): a striped title bar ---------- */
+.mkd-pack-geos .mkd-chrome--window { height: 22px; padding: 0; border: 0; border-bottom: 2px solid var(--mkd-ink); background: var(--geos-stripes); color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-chrome--window i[data-btn] { display: none; }
+.mkd-pack-geos .mkd-chrome--window .mkd-chrome__title { flex: 0 1 auto; margin: 0 auto; padding: 0 10px; background: var(--mkd-paper); }
+.mkd-pack-geos .mkd-chrome--window .mkd-chrome__title-text { font: 400 15px/22px var(--mkd-font); white-space: nowrap; }
+
+/* ---------- the deskTop and an application's screen ---------- */
+.mkd-pack-geos .mkd-canvas:is([data-el="DeskTop"], [data-el="AppScreen"]) { position: relative; align-self: stretch; min-height: 0; padding: 0; border: 0; color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-canvas[data-el="DeskTop"] { background: var(--geos-dither); }
+.mkd-pack-geos .mkd-canvas[data-el="AppScreen"] { display: flex; flex-direction: column; gap: 4px; padding-top: 34px; background: var(--mkd-paper); }
+/* the menu bar at the top left, the clock (or the document's title) at the top right */
+.mkd-pack-geos .mkd-canvas:is([data-el="DeskTop"], [data-el="AppScreen"]) > .mkd-toolbar[data-el="MenuBar"]:not([data-positioned]) { position: absolute; z-index: 40; left: 0; top: 0; }
+.mkd-pack-geos .mkd-canvas[data-el="DeskTop"] > [data-el="Clock"]:not([data-positioned]) { position: absolute; right: 8px; top: 0; }
+.mkd-pack-geos .mkd-canvas[data-el="AppScreen"] > .mkd-card[data-el="DocumentTitle"]:not([data-positioned]) { position: absolute; right: 0; top: 0; width: 260px; }
+/* the notepad in the centre, the drives down the right edge, the border area along the bottom */
+.mkd-pack-geos .mkd-canvas[data-el="DeskTop"] > .mkd-card[data-el="Notepad"]:not([data-positioned]) { position: absolute; left: 16px; top: 40px; width: 512px; height: 264px; }
+.mkd-pack-geos .mkd-canvas[data-el="DeskTop"] > .mkd-label[data-el="DriveIcon"]:not([data-positioned]) { position: absolute; right: 6px; top: 44px; }
+.mkd-pack-geos .mkd-canvas[data-el="DeskTop"] > .mkd-label[data-el="DriveIcon"]:not([data-positioned]):nth-child(2 of [data-el="DriveIcon"]) { top: 124px; }
+.mkd-pack-geos .mkd-canvas[data-el="DeskTop"] > .mkd-label[data-el="DriveIcon"]:not([data-positioned]):nth-child(3 of [data-el="DriveIcon"]) { top: 204px; }
+.mkd-pack-geos .mkd-canvas[data-el="DeskTop"] > .mkd-hstack[data-el="BorderArea"]:not([data-positioned]) { position: absolute; left: 0; right: 0; bottom: 0; }
+
+/* ---------- the menu bar and the menus ---------- */
+.mkd-pack-geos .mkd-toolbar[data-el="MenuBar"] {
+  flex: none;
+  align-self: flex-start;
+  width: max-content;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  border: 2px solid var(--mkd-ink);
+  border-radius: 0;
+  background: var(--mkd-menu-bg);
+  color: var(--mkd-menu-fg);
+  box-shadow: none;
+}
+.mkd-pack-geos .mkd-menu > .mkd-menu__trigger { height: 26px; min-width: 0; padding: 0 8px; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: 400 15px/26px var(--mkd-font); }
+.mkd-pack-geos .mkd-toolbar[data-el="MenuBar"] > .mkd-menu + .mkd-menu > .mkd-menu__trigger { border-left: 2px dotted var(--mkd-ink); }
+.mkd-pack-geos .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-geos .mkd-menu .mkd-button__caret { display: none; }
+.mkd-pack-geos :is(.mkd-menu__popup, .mkd-select__popup) { min-width: 150px; margin-top: 2px; padding: 0; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: none; }
+.mkd-pack-geos .mkd-menuitem { position: relative; min-height: 26px; padding: 0 10px; gap: 12px; border-radius: 0; border-bottom: 2px dotted var(--mkd-ink); background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); font: 400 15px/26px var(--mkd-font); }
+.mkd-pack-geos .mkd-menuitem:last-child { border-bottom: 0; }
+.mkd-pack-geos .mkd-menuitem:where([data-selected="true"], [data-state="hover"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+/* a disabled item: every other pixel of its text masked */
+.mkd-pack-geos .mkd-menuitem:where([data-state="disabled"], [data-disabled="true"]) { opacity: 1; }
+.mkd-pack-geos .mkd-menuitem:where([data-state="disabled"], [data-disabled="true"])::after { content: ""; position: absolute; inset: 0 0 2px; background: repeating-conic-gradient(var(--mkd-menu-bg) 0 25%, transparent 0 50%) 0 0 / 4px 4px; }
+.mkd-pack-geos .mkd-menuitem__check { width: 12px; color: inherit; }
+.mkd-pack-geos :is(.mkd-menuitem__icon, .mkd-menuitem__shortcut) { color: inherit; }
+.mkd-pack-geos .mkd-menu__popup > .mkd-divider { height: 0; margin: 0; border: 0; border-top: 2px solid var(--mkd-ink); background: none; }
+.mkd-pack-geos .mkd-select__option { min-height: 24px; border-radius: 0; color: var(--mkd-menu-fg); }
+.mkd-pack-geos .mkd-select__option:where([aria-selected="true"], [data-state="hover"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+
+/* ---------- the clock: the date and time in a box ---------- */
+.mkd-pack-geos .mkd-text[data-el="Clock"] { flex: none; height: 30px; padding: 0 10px; box-sizing: border-box; border: 2px solid var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); font: 400 15px/26px var(--mkd-font); white-space: pre; }
+
+/* ---------- icons: 24 x 21 bitmaps, two points to the pixel, the name below ---------- */
+.mkd-pack-geos .mkd-label:is([data-el="FileIcon"], [data-el="DriveIcon"], [data-el="PrinterIcon"], [data-el="WasteBasket"]) {
+  position: relative;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 96px;
+  color: var(--mkd-ink);
+  font: 400 13px/16px var(--mkd-font);
+  text-align: center;
+}
+.mkd-pack-geos .mkd-label[data-el] > .mkd-label__icon { width: 48px; height: 44px; overflow: hidden; color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-label[data-el] > .mkd-label__icon .mkd-icon { width: 48px; height: 48px; margin-top: -2px; }
+.mkd-pack-geos .mkd-label:is([data-el="FileIcon"], [data-el="DriveIcon"], [data-el="PrinterIcon"], [data-el="WasteBasket"]) .mkd-label__title { padding: 0 4px; color: inherit; white-space: nowrap; }
+/* on the dither, the names stand in white boxes */
+.mkd-pack-geos :is(.mkd-canvas[data-el="DeskTop"], .mkd-hstack[data-el="BorderArea"]) > .mkd-label .mkd-label__title { background: var(--mkd-paper); }
+/* the drive's letter at the top left of its disk */
+.mkd-pack-geos .mkd-label[data-el="DriveIcon"][data-kind]::before { content: attr(data-kind); position: absolute; left: 6px; top: 0; padding: 0 3px; background: var(--mkd-paper); color: var(--mkd-ink); font: 700 13px/16px var(--mkd-font); }
+/* the selected file, the open disk: inverted */
+.mkd-pack-geos .mkd-label[data-selected="true"] > .mkd-label__icon { color: var(--mkd-paper); }
+.mkd-pack-geos .mkd-label[data-selected="true"] > .mkd-label__icon .geos-w { fill: var(--mkd-ink); }
+.mkd-pack-geos .mkd-label[data-selected="true"] > .mkd-label__title,
+.mkd-pack-geos .mkd-canvas[data-el="DeskTop"] > .mkd-label[data-selected="true"] > .mkd-label__title { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+
+/* ---------- the disk notepad, a desk accessory, an application's title ---------- */
+.mkd-pack-geos .mkd-card:is([data-el="Notepad"], [data-el="DeskAccessory"], [data-el="DocumentTitle"]) { position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; overflow: hidden; }
+.mkd-pack-geos .mkd-card[data-el="DeskAccessory"] { overflow: visible; box-shadow: var(--geos-shadow); }
+/* the striped title bar: the name in a white box in the middle, the close box at the right */
+.mkd-pack-geos .mkd-card:is([data-el="Notepad"], [data-el="DeskAccessory"], [data-el="DocumentTitle"]) > .mkd-card__header {
+  position: relative;
+  display: grid;
+  grid-template-rows: 22px auto;
+  flex: none;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  background: var(--geos-stripes) 0 2px / 100% 18px no-repeat, var(--mkd-paper);
+  color: var(--mkd-ink);
+}
+.mkd-pack-geos .mkd-card:is([data-el="Notepad"], [data-el="DeskAccessory"], [data-el="DocumentTitle"]) > .mkd-card__header .mkd-card__titles { display: contents; }
+.mkd-pack-geos .mkd-card:is([data-el="Notepad"], [data-el="DeskAccessory"], [data-el="DocumentTitle"]) > .mkd-card__header .mkd-card__title { grid-row: 1; justify-self: center; max-width: calc(100% - 80px); padding: 0 10px; background: var(--mkd-paper); color: inherit; font: 400 15px/22px var(--mkd-font); white-space: nowrap; overflow: hidden; }
+.mkd-pack-geos .mkd-card:is([data-el="Notepad"], [data-el="DeskAccessory"]) > .mkd-card__header::after { content: ""; position: absolute; right: 10px; top: 2px; width: 30px; height: 18px; box-sizing: border-box; border: 2px solid var(--mkd-ink); background: linear-gradient(var(--mkd-ink), var(--mkd-ink)) 50% 50% / 14px 4px no-repeat, var(--mkd-paper); }
+/* the files and bytes on the line below the title */
+.mkd-pack-geos .mkd-card[data-el="Notepad"] > .mkd-card__header .mkd-card__subtitle { grid-row: 2; display: block; padding: 0 12px; border-top: 2px solid var(--mkd-ink); border-bottom: 2px solid var(--mkd-ink); color: var(--mkd-ink); font: 400 15px/22px var(--mkd-font); text-align: center; white-space: pre; overflow: hidden; }
+.mkd-pack-geos .mkd-card[data-el="DeskAccessory"] > .mkd-card__header { border-bottom: 2px solid var(--mkd-ink); }
+.mkd-pack-geos .mkd-card[data-el="Notepad"] > .mkd-card__body { display: flex; flex: 1 1 auto; min-height: 0; padding: 0; border-bottom: 6px double var(--mkd-ink); background: var(--mkd-paper); }
+.mkd-pack-geos .mkd-card[data-el="DeskAccessory"] > .mkd-card__body { gap: 6px; padding: 8px; background: var(--mkd-paper); }
+
+/* a page: two rows of four files, the page number below them, the dog-eared corner at the lower left */
+.mkd-pack-geos .mkd-hstack[data-el="NotepadPage"] {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 70px;
+  align-content: start;
+  justify-items: center;
+  flex: 1 1 auto;
+  gap: 12px 0;
+  min-height: 0;
+  padding: 12px 8px 40px;
+  background: var(--mkd-paper);
+  color: var(--mkd-ink);
+}
+.mkd-pack-geos .mkd-hstack[data-el="NotepadPage"]::before { content: ""; position: absolute; left: 0; bottom: 0; width: 32px; height: 32px; box-sizing: border-box; border-top: 2px solid var(--mkd-ink); border-right: 2px solid var(--mkd-ink); background: linear-gradient(to top right, var(--mkd-paper) calc(50% - 1px), var(--mkd-ink) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); }
+.mkd-pack-geos .mkd-hstack[data-el="NotepadPage"]::after { content: attr(data-kind); position: absolute; left: 0; right: 0; bottom: 10px; color: var(--mkd-ink); font: 400 15px/18px var(--mkd-font); text-align: center; }
+
+/* ---------- the border area: along the bottom, the printer and the waste basket at its right ---------- */
+.mkd-pack-geos .mkd-hstack[data-el="BorderArea"] { align-items: flex-end; gap: 12px; min-height: 84px; padding: 6px 8px 4px; box-sizing: border-box; border-top: 2px solid var(--mkd-ink); color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-hstack[data-el="BorderArea"] > .mkd-label[data-el="PrinterIcon"] { margin-left: auto; }
+
+/* ---------- dialog boxes: white, a black border and a solid shadow; icons are rounded boxes ---------- */
+.mkd-pack-geos .mkd-scrim { background: transparent; }
+.mkd-pack-geos .mkd-dialog { gap: 12px; width: min(400px, 100%); padding: 16px 20px; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: var(--geos-shadow); }
+/* a dialog box keeps its width in a fit frame, which takes a dialog's max-content width */
+.mkd-pack-geos .mkd-dialog[data-el="DialogBox"] { width: 384px; max-width: 100%; }
+.mkd-pack-geos .mkd-dialog__header { justify-content: flex-start; }
+.mkd-pack-geos .mkd-dialog__title { color: inherit; font: 700 15px/20px var(--mkd-font); }
+.mkd-pack-geos :is(.mkd-dialog__message, .mkd-dialog__body) { color: var(--mkd-ink); font: 700 15px/20px var(--mkd-font); white-space: pre-line; }
+.mkd-pack-geos .mkd-dialog__actions { justify-content: space-between; gap: 16px; padding-top: 8px; }
+.mkd-pack-geos .mkd-dialog__icon { color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-dialog__icon .mkd-icon { width: 40px; height: 40px; }
+.mkd-pack-geos .mkd-dialog[data-variant="about"] { width: 340px; align-items: center; text-align: center; }
+.mkd-pack-geos .mkd-dialog[data-variant="about"] > .mkd-dialog__header { justify-content: center; }
+.mkd-pack-geos .mkd-dialog[data-variant="about"] > .mkd-dialog__message { font-weight: 400; text-align: center; }
+.mkd-pack-geos .mkd-dialog[data-variant="about"] > .mkd-dialog__actions { justify-content: center; }
+.mkd-pack-geos .mkd-button { position: relative; height: 32px; min-width: 96px; padding: 0 12px; border: 2px solid var(--mkd-ink); border-radius: 8px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; font: 700 15px/1 var(--mkd-font); }
+.mkd-pack-geos .mkd-button:where([data-variant]) { border-color: var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-button:where([data-selected="true"], [data-pressed="true"], [data-state="pressed"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-geos .mkd-button:where([data-state="disabled"]) { opacity: 1; }
+.mkd-pack-geos .mkd-button:where([data-state="disabled"])::after { content: ""; position: absolute; inset: 0; border-radius: 6px; background: repeating-conic-gradient(var(--mkd-paper) 0 25%, transparent 0 50%) 0 0 / 4px 4px; }
+.mkd-pack-geos .mkd-button__caret { display: none; }
+.mkd-pack-geos .mkd-grid > .mkd-button { justify-self: stretch; min-width: 0; padding: 0 2px; }
+.mkd-pack-geos .mkd-link { color: var(--mkd-ink); text-decoration: underline; }
+
+/* ---------- picture icons: the geoPaint tools and patterns ---------- */
+.mkd-pack-geos .mkd-button:where([data-icon-only="true"]) { width: 32px; min-width: 0; height: 32px; padding: 0; border-radius: 0; }
+.mkd-pack-geos .mkd-button:where([data-icon-only="true"]) .mkd-icon { width: 24px; height: 24px; }
+/* an icon GEOS did not have stands as its word: the button grows to hold it */
+.mkd-pack-geos .mkd-button:where([data-icon-only="true"]):has(.mkd-icon--text) { width: auto; padding: 0 8px; border-radius: 8px; }
+.mkd-pack-geos .mkd-button .mkd-icon--text { width: auto; height: auto; font: 700 15px/1 var(--mkd-font); }
+.mkd-pack-geos .mkd-button[data-selected="true"] .geos-w { fill: var(--mkd-ink); }
+.mkd-pack-geos .mkd-vstack[data-el="GeoPaintToolbox"] { display: grid; grid-template-columns: repeat(2, 32px); gap: 4px; padding: 4px; border: 2px solid var(--mkd-ink); background: var(--mkd-paper); }
+.mkd-pack-geos .mkd-vstack[data-el="GeoPaintToolbox"] > .mkd-button:not([data-icon-only="true"]) { grid-column: 1 / -1; width: auto; min-width: 0; height: 28px; padding: 0 4px; border-radius: 0; }
+.mkd-pack-geos .mkd-hstack[data-el="PatternPalette"] { flex: none; gap: 0; padding: 2px; border: 2px solid var(--mkd-ink); background: var(--mkd-paper); }
+.mkd-pack-geos .mkd-hstack[data-el="PatternPalette"] > .mkd-button { width: 28px; height: 28px; margin-left: -2px; }
+.mkd-pack-geos .mkd-hstack[data-el="PatternPalette"] > .mkd-button:first-child { margin-left: 0; }
+.mkd-pack-geos .mkd-hstack[data-el="PatternPalette"] > .mkd-button .mkd-icon { width: 24px; height: 24px; }
+.mkd-pack-geos .mkd-hstack[data-el="PatternPalette"] > .mkd-button[data-selected="true"] { outline: 2px solid var(--mkd-ink); outline-offset: 2px; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-hstack[data-el="PatternPalette"] > .mkd-button[data-selected="true"] .geos-w { fill: var(--mkd-paper); }
+/* geoWrite's ruler: a tick every eighth of an inch, a longer one every inch */
+.mkd-pack-geos .mkd-divider[data-el="Ruler"] { align-self: stretch; height: 14px; border: 0; border-bottom: 2px solid var(--mkd-ink); background: repeating-linear-gradient(90deg, var(--mkd-ink) 0 2px, transparent 2px 80px) 0 0 / 100% 12px no-repeat, repeating-linear-gradient(90deg, var(--mkd-ink) 0 2px, transparent 2px 10px) 0 100% / 100% 6px no-repeat; }
+
+/* ---------- fields, check boxes, radio buttons ---------- */
+.mkd-pack-geos .mkd-field { gap: 4px; min-width: 80px; }
+.mkd-pack-geos :is(.mkd-field__label, .mkd-field__helper) { color: var(--mkd-ink); font: 700 15px/20px var(--mkd-font); }
+.mkd-pack-geos .mkd-field__control { min-height: 28px; padding: 0 6px; border: 2px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-field-bg); box-shadow: none; color: var(--mkd-ink); font-family: var(--mkd-font); }
+.mkd-pack-geos .mkd-field:where([data-state="focused"]) .mkd-field__control { border-color: var(--mkd-field-border); box-shadow: none; }
+.mkd-pack-geos .mkd-field:where([data-state="focused"]) .mkd-field__input::after { content: ""; display: inline-block; width: 2px; height: 16px; margin-left: 1px; vertical-align: -3px; background: var(--mkd-ink); }
+.mkd-pack-geos .mkd-field__input[data-placeholder="true"] { color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-field__icon { color: var(--mkd-ink); }
+.mkd-pack-geos :is(.mkd-checkbox, .mkd-radio) { gap: 8px; color: var(--mkd-ink); }
+.mkd-pack-geos :is(.mkd-checkbox__box, .mkd-radio__dot) { width: 16px; height: 16px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-radio__dot { border-radius: 50%; }
+.mkd-pack-geos .mkd-checkbox__box .mkd-icon { width: 12px; height: 12px; color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { border-color: var(--mkd-ink); background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-geos .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box .mkd-icon { color: var(--mkd-paper); }
+.mkd-pack-geos .mkd-radio:where([data-checked="true"]) .mkd-radio__dot { border-color: var(--mkd-ink); background: var(--mkd-paper); }
+.mkd-pack-geos .mkd-radio:where([data-checked="true"]) .mkd-radio__dot::after { inset: 3px; background: var(--mkd-ink); }
+.mkd-pack-geos :where(.mkd-checkbox, .mkd-radio, .mkd-field):where([data-state="disabled"]) { opacity: 1; }
+
+/* ---------- sliders (the preference manager's): a box riding on a rule ---------- */
+.mkd-pack-geos .mkd-slider { gap: 6px; min-width: 100px; color: var(--mkd-ink); }
+.mkd-pack-geos :is(.mkd-slider__label, .mkd-slider__min, .mkd-slider__max, .mkd-slider__value) { color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-slider__track { height: 10px; margin: 3px 0; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-geos .mkd-slider__fill { display: none; }
+.mkd-pack-geos .mkd-slider__thumb { width: 12px; height: 22px; margin: -11px 0 0 -6px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 4px; background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-geos .mkd-slider__ticks { display: none; }
+
+/* ---------- lists, tables, progress, swatches ---------- */
+.mkd-pack-geos .mkd-list { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-pack-geos .mkd-listitem { min-height: 22px; padding: 0 8px; gap: 8px; border-bottom: 0; color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-listitem:where([data-selected="true"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-geos :is(.mkd-listitem__subtitle, .mkd-listitem__trailing, .mkd-leading-icon) { color: inherit; }
+.mkd-pack-geos :is(.mkd-list__header, .mkd-section__header) { color: var(--mkd-ink); font-weight: 700; }
+.mkd-pack-geos .mkd-table-wrap { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-geos .mkd-table :is(th, td) { padding: 1px 8px; border-bottom: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-table th { border-bottom: 2px solid var(--mkd-ink); font-weight: 700; }
+.mkd-pack-geos .mkd-table tr[aria-selected="true"] td { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-geos .mkd-progress__track { height: 14px; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-geos .mkd-progress__bar { border-radius: 0; background: var(--mkd-ink); }
+.mkd-pack-geos :is(.mkd-progress__label, .mkd-progress__value) { color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-swatches__items { gap: 0; }
+.mkd-pack-geos .mkd-swatches__swatch { width: 24px; height: 20px; margin: 0 -2px 0 0; border: 2px solid var(--mkd-ink); border-radius: 0; box-shadow: none; }
+.mkd-pack-geos .mkd-swatches__swatch[aria-selected="true"] { outline: 2px solid var(--mkd-ink); outline-offset: 2px; }
+.mkd-pack-geos .mkd-divider { height: 2px; border: 0; background: var(--mkd-ink); }
+.mkd-pack-geos .mkd-hstack > .mkd-divider { width: 2px; height: auto; }
+.mkd-pack-geos .mkd-canvas:not([data-el="DeskTop"]):not([data-el="AppScreen"]) { border: 2px solid var(--mkd-ink); background: var(--mkd-paper); }
+.mkd-pack-geos .mkd-badge { border-radius: 0; background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-geos .mkd-kbd__key { border: 2px solid var(--mkd-ink); border-radius: 4px; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-geos .mkd-tooltip__bubble { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: 8px 8px 0 var(--mkd-ink); }
+.mkd-pack-geos .mkd-code { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-code-bg); color: var(--mkd-code-fg); }
+.mkd-pack-geos .mkd-code, .mkd-pack-geos .mkd-code * { font-family: var(--mkd-font-mono); }
+.mkd-pack-geos .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+.mkd-pack-geos :is(.mkd-code__prompt, .mkd-code__cmd) { color: var(--mkd-term-prompt); font-weight: 400; }
+.mkd-pack-geos .mkd-alert { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-alert__icon { color: inherit; }
+.mkd-pack-geos .mkd-labeled__value { color: var(--mkd-ink); }
+
+/* ---------- period rules (R-PACK-031): black and white, GEOS's own controls ---------- */
+/* avatars and tags: framed boxes with initials */
+.mkd-pack-geos :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-paper); --mkd-avatar-fg: var(--mkd-ink); border: 2px solid var(--mkd-ink); border-radius: 0; box-shadow: none; }
+/* calendar events and Gantt bars: white boxes, a black bar at their left */
+.mkd-pack-geos .mkd-schedule__event { padding: 1px 4px; border: 2px solid var(--mkd-ink); border-left-width: 6px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-schedule__event > * { flex: none; color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-gantt__bar { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-bar); }
+/* a heat map's shades are dithered to black and white */
+.mkd-pack-geos .mkd-chart rect[style*="color-mix"] { filter: var(--mkd-imagery); }
+.mkd-pack-geos .mkd-chart__slice { stroke: var(--mkd-paper); stroke-width: 2; }
+.mkd-pack-geos .mkd-chart__axis { stroke: var(--mkd-ink); }
+.mkd-pack-geos :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
+.mkd-pack-geos .mkd-stickynote { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-note); color: var(--mkd-ink); box-shadow: 8px 8px 0 var(--mkd-ink); }
+.mkd-pack-geos .mkd-map__me { border: 2px solid var(--mkd-ink); box-shadow: none; }
+/* a segmented control is a row of radio buttons: no track, a round mark before each option */
+.mkd-pack-geos .mkd-segmented__items { gap: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-geos .mkd-segmented__item { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; font-weight: 400; }
+.mkd-pack-geos .mkd-segmented__item::before { content: ""; flex: none; width: 16px; height: 16px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 50%; background: var(--mkd-paper); }
+.mkd-pack-geos .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-geos .mkd-segmented__item[aria-selected="true"]::before { background: radial-gradient(circle, var(--mkd-ink) 0 3px, var(--mkd-paper) 3px); }
+/* a switch is a check box before its label, filled black when on */
+.mkd-pack-geos .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 8px; }
+.mkd-pack-geos .mkd-toggle__track { width: 16px; height: 16px; box-sizing: border-box; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-geos .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { background: var(--mkd-ink); }
+.mkd-pack-geos .mkd-toggle__thumb { display: none; }
+/* a toast is a message box in the middle of the screen, without a shadow */
+.mkd-pack-geos .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-geos .mkd-toast { padding: 14px 20px; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+/* messages are framed boxes, mine inverted; rating stars black */
+.mkd-pack-geos .mkd-message__bubble { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-geos .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-geos .mkd-rating__star { color: var(--mkd-ink); }
+/* a selected navigation item is inverted like a selected file */
+.mkd-pack-geos .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); font-weight: 400; }
+.mkd-pack-geos .mkd-stat { padding: 6px 8px; }
+.mkd-pack-geos .mkd-stat__value { font-size: var(--mkd-fs-title); }
+/* calendar days are cells, the selected one inverted as a rectangle */
+.mkd-pack-geos .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-geos .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }

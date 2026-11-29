@@ -585,6 +585,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-geos",
+      "area": "pack"
+    },
+    {
       "name": "pack-gsos",
       "area": "pack"
     },
@@ -1034,6 +1038,14 @@
     },
     {
       "name": "pack-gem-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-geos-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-geos-own-2",
       "area": "pack"
     },
     {
@@ -1791,6 +1803,10 @@
     {
       "name": "gem-screen",
       "area": "gem"
+    },
+    {
+      "name": "geos-screen",
+      "area": "geos"
     },
     {
       "name": "win1-screen",

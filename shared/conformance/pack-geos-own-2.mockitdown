@@ -1,0 +1,56 @@
+// geos own elements: MenuBar, MenuItem, MenuTitle, Notepad, NotepadPage, PatternPalette, PrinterIcon, Ruler, TextField, WasteBasket
+VStack(alignment: .leading, spacing: 12) {
+  MenuBar() {
+  MenuTitle("geos")
+  MenuTitle("file")
+  MenuTitle("view")
+  MenuTitle("disk")
+  MenuTitle("select")
+  MenuTitle("page")
+  MenuTitle("options")
+}
+  MenuItem("Label")
+  MenuTitle("file", open: true) {
+  MenuItem("open").highlighted()
+  MenuItem("duplicate")
+  MenuItem("rename")
+  MenuItem("info")
+  MenuItem("print")
+  MenuItem("delete")
+  MenuItem("undo delete").disabled()
+}
+  Notepad("GEOS V2.0") {
+  NotepadPage("1") {
+    FileIcon("GEOS", icon: "geos-boot")
+    FileIcon("DESK TOP", icon: "desktop")
+    FileIcon("GEOWRITE", icon: "geowrite")
+    FileIcon("GEOPAINT", icon: "geopaint")
+    FileIcon("Preferences", icon: "preferences")
+    FileIcon("Calculator", icon: "calculator")
+    FileIcon("Note Pad", icon: "notepad")
+    FileIcon("Letter to Ann")
+  }
+}
+.frame(width: 528, height: 264)
+  NotepadPage("2") {
+  FileIcon("Photo Scrap", icon: "picture")
+  FileIcon("Text Scrap")
+  FileIcon("Sailboat", icon: "picture")
+}
+.frame(width: 480, height: 190)
+  PatternPalette() {
+  IconButton(icon: "pattern-black")
+  IconButton(icon: "pattern-white")
+  IconButton(icon: "pattern-grey").selected()
+  IconButton(icon: "pattern-dots")
+  IconButton(icon: "pattern-lines")
+  IconButton(icon: "pattern-columns")
+  IconButton(icon: "pattern-diagonal")
+  IconButton(icon: "pattern-bricks")
+}
+  PrinterIcon()
+  Ruler().frame(width: 400)
+  TextField(label: "Rename to:", text: "Letter to Ann").focused()
+  WasteBasket()
+}
+.padding()

@@ -1,0 +1,36 @@
+// geos: GEOS (C64): the deskTop with the boot disk's notepad, its file icons and page, the drives, the printer and the waste basket (the gallery example geos-desktop)
+// GEOS 64 2.0's deskTop on the Commodore 64: the menu bar at the top left and the date and time at the top
+// right, the boot disk's notepad in the centre showing its first page of files, the two drives down the right
+// edge (drive A's disk open) and the border along the bottom with the printer and the waste basket.
+import GEOS
+
+DeskTop {
+  MenuBar {
+    MenuTitle("geos")
+    MenuTitle("file")
+    MenuTitle("view")
+    MenuTitle("disk")
+    MenuTitle("select")
+    MenuTitle("page")
+    MenuTitle("options")
+  }
+  Clock("11/29/88  12:04 PM")
+  Notepad("GEOS V2.0", subtitle: "8 files    124 K bytes used    41 K bytes free") {
+    NotepadPage("1") {
+      FileIcon("GEOS", icon: "geos-boot")
+      FileIcon("DESK TOP", icon: "desktop")
+      FileIcon("GEOWRITE", icon: "geowrite").selected()
+      FileIcon("GEOPAINT", icon: "geopaint")
+      FileIcon("Preferences", icon: "preferences")
+      FileIcon("Calculator", icon: "calculator")
+      FileIcon("Note Pad", icon: "notepad")
+      FileIcon("Letter to Ann")
+    }
+  }
+  DriveIcon("GEOS V2.0", kind: "A").selected()
+  DriveIcon("WORK DISK", kind: "B")
+  BorderArea {
+    PrinterIcon("Commodore")
+    WasteBasket()
+  }
+}

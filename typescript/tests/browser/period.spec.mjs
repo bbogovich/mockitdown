@@ -195,3 +195,7 @@ test("TC-1: the shipped packs with a period include win1", () => {
 test("TC-1: the shipped packs with a period include gem (R-PACK-022)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("gem");
 });
+
+test("TC-1: the shipped packs with a period include geos (R-PACK-023)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("geos");
+});

@@ -1,0 +1,40 @@
+// geoWrite running on GEOS 64: the application owns the screen, its menu bar at the top left and the
+// document's title at the top right, the ruler across the page and a letter set in two fonts; the
+// Calculator desk accessory is open over it.
+import GEOS
+
+AppScreen {
+  MenuBar {
+    MenuTitle("geos")
+    MenuTitle("file")
+    MenuTitle("edit")
+    MenuTitle("options")
+    MenuTitle("page")
+    MenuTitle("font")
+    MenuTitle("style")
+  }
+  DocumentTitle("Letter to Ann")
+  Ruler()
+  VStack(alignment: .leading, spacing: 4) {
+    Text("Berkeley, November 29, 1988")
+    Text("Dear Ann,").font(.largeTitle).bold()
+    Text("The new disk of fonts came today, so this")
+    Text("letter is set in two of them, with bold and")
+    Text("italic words where they help.").italic()
+    Text("")
+    Text("Yours,")
+    Text("Ed").bold()
+  }
+  .padding(.horizontal, 8)
+  DeskAccessory("Calculator") {
+    TextField(text: "1988")
+    Grid(columns: 4, spacing: 4) {
+      IconButton(label: "7"); IconButton(label: "8"); IconButton(label: "9"); IconButton(label: "/")
+      IconButton(label: "4"); IconButton(label: "5"); IconButton(label: "6"); IconButton(label: "*")
+      IconButton(label: "1"); IconButton(label: "2"); IconButton(label: "3"); IconButton(label: "-")
+      IconButton(label: "0"); IconButton(label: "."); IconButton(label: "="); IconButton(label: "+")
+    }
+  }
+  .frame(width: 200)
+  .position(x: 500, y: 240)
+}

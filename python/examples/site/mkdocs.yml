@@ -91,6 +91,7 @@ nav:
         - Macintosh, System 1–6 (1984): retro/mac-classic.md
         - Atari ST GEM (1985): retro/gem.md
         - Windows 1.0 (1985): retro/win1.md
+        - GEOS, Commodore 64 (1986): retro/geos.md
         - Windows 2.x (1987): retro/win2.md
         - Amiga Workbench 1.3 (1988): retro/amiga.md
         - Apple IIgs GS/OS (1988): retro/gsos.md
@@ -142,6 +143,7 @@ nav:
           - Macintosh (System 6): reference/mac-classic.md
           - Atari ST GEM: reference/gem.md
           - Windows 1.0: reference/win1.md
+          - GEOS (Commodore 64): reference/geos.md
           - Windows 2.x: reference/win2.md
           - Amiga Workbench: reference/amiga.md
           - GS/OS (Apple IIgs): reference/gsos.md

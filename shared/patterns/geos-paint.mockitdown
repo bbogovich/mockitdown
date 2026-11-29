@@ -1,0 +1,65 @@
+// geoPaint on GEOS 64: its menu bar and the picture's title across the top, the tool palette down the left
+// with the pencil chosen, the drawing window with a lighthouse by the sea, and the current pattern and the
+// pattern palette along the bottom.
+import GEOS
+
+AppScreen {
+  MenuBar {
+    MenuTitle("geos")
+    MenuTitle("file")
+    MenuTitle("edit")
+    MenuTitle("options")
+    MenuTitle("font")
+  }
+  DocumentTitle("Lighthouse")
+  HStack(alignment: .top, spacing: 6) {
+    GeoPaintToolbox {
+      IconButton(icon: "tool-move")
+      IconButton(icon: "tool-select")
+      IconButton(icon: "tool-pencil").selected()
+      IconButton(icon: "tool-line")
+      IconButton(icon: "tool-brush")
+      IconButton(icon: "tool-text")
+      IconButton(icon: "tool-rect")
+      IconButton(icon: "tool-frect")
+      IconButton(icon: "tool-oval")
+      IconButton(icon: "tool-foval")
+      IconButton(icon: "tool-eraser")
+      IconButton(icon: "tool-fill")
+      IconButton(label: "color")
+      IconButton(label: "Undo")
+    }
+    Canvas {
+      Circle().fill(.ink).frame(width: 52, height: 52).position(x: 430, y: 60)
+      Circle().fill(.paper).frame(width: 44, height: 44).position(x: 430, y: 60)
+      Ellipse().fill(.ink).frame(width: 96, height: 26).position(x: 260, y: 44)
+      Ellipse().fill(.paper).frame(width: 88, height: 18).position(x: 260, y: 44)
+      Rectangle().fill(.ink).frame(width: 532, height: 74).position(x: 266, y: 251)
+      Rectangle().fill(.ink).frame(width: 46, height: 160).position(x: 120, y: 150)
+      Rectangle().fill(.paper).frame(width: 38, height: 22).position(x: 120, y: 112)
+      Rectangle().fill(.paper).frame(width: 38, height: 22).position(x: 120, y: 160)
+      Rectangle().fill(.ink).frame(width: 30, height: 30).position(x: 120, y: 62)
+      Rectangle().fill(.paper).frame(width: 22, height: 16).position(x: 120, y: 64)
+      Capsule().fill(.paper).frame(width: 90, height: 16).position(x: 360, y: 240)
+      Rectangle().fill(.ink).frame(width: 4, height: 64).position(x: 360, y: 200)
+      Rectangle().fill(.ink).frame(width: 34, height: 44).position(x: 382, y: 204)
+    }
+    .frame(width: 536, height: 290)
+  }
+  .padding(.horizontal, 4)
+  HStack(spacing: 10) {
+    IconButton(icon: "pattern-grey")
+    PatternPalette {
+      IconButton(icon: "pattern-black")
+      IconButton(icon: "pattern-white")
+      IconButton(icon: "pattern-grey").selected()
+      IconButton(icon: "pattern-dots")
+      IconButton(icon: "pattern-lines")
+      IconButton(icon: "pattern-columns")
+      IconButton(icon: "pattern-diagonal")
+      IconButton(icon: "pattern-bricks")
+    }
+    Spacer()
+  }
+  .padding(.horizontal, 4)
+}

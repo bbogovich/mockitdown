@@ -1,0 +1,65 @@
+// geos own elements: AppScreen, BorderArea, Clock, DeskAccessory, DeskTop, DialogBox, DocumentTitle, DriveIcon, FileIcon, GeoPaintToolbox, GeosInfo, IconButton
+VStack(alignment: .leading, spacing: 12) {
+  AppScreen() {
+  MenuBar { MenuTitle("geos"); MenuTitle("file"); MenuTitle("edit"); MenuTitle("options") }
+  DocumentTitle("My Document")
+  Text("Dear Ann,")
+}
+.frame(width: 480, height: 160)
+  BorderArea() {
+  FileIcon("Letter to Ann")
+  PrinterIcon()
+  WasteBasket()
+}
+.frame(width: 560)
+  Clock("11/29/88  12:04 PM")
+  DeskAccessory("Calculator") {
+  TextField(text: "1988")
+  Grid(columns: 4, spacing: 4) {
+    IconButton(label: "7"); IconButton(label: "8"); IconButton(label: "9"); IconButton(label: "/")
+    IconButton(label: "4"); IconButton(label: "5"); IconButton(label: "6"); IconButton(label: "*")
+    IconButton(label: "1"); IconButton(label: "2"); IconButton(label: "3"); IconButton(label: "-")
+    IconButton(label: "0"); IconButton(label: "."); IconButton(label: "="); IconButton(label: "+")
+  }
+}
+.frame(width: 200)
+  DeskTop() {
+  MenuBar { MenuTitle("geos"); MenuTitle("file"); MenuTitle("view"); MenuTitle("disk"); MenuTitle("select"); MenuTitle("page"); MenuTitle("options") }
+  Clock()
+  Notepad("GEOS V2.0") {
+    NotepadPage("1") {
+      FileIcon("GEOS", icon: "geos-boot")
+      FileIcon("DESK TOP", icon: "desktop")
+      FileIcon("GEOWRITE", icon: "geowrite")
+      FileIcon("GEOPAINT", icon: "geopaint")
+    }
+  }
+  DriveIcon("GEOS V2.0", kind: "A").selected()
+  DriveIcon("WORK DISK", kind: "B")
+  BorderArea { PrinterIcon(); WasteBasket() }
+}
+.frame(width: 640, height: 400)
+  DialogBox(message: "Are you sure you want to delete the file 'Letter to Ann'?", buttons: ["YES", "NO"], inline: true)
+  DocumentTitle("My Document").frame(width: 300)
+  DriveIcon("GEOS V2.0", kind: "A")
+  FileIcon("Title")
+  GeoPaintToolbox() {
+  IconButton(icon: "tool-move")
+  IconButton(icon: "tool-select")
+  IconButton(icon: "tool-pencil").selected()
+  IconButton(icon: "tool-line")
+  IconButton(icon: "tool-brush")
+  IconButton(icon: "tool-text")
+  IconButton(icon: "tool-rect")
+  IconButton(icon: "tool-frect")
+  IconButton(icon: "tool-oval")
+  IconButton(icon: "tool-foval")
+  IconButton(icon: "tool-eraser")
+  IconButton(icon: "tool-fill")
+  IconButton(label: "color")
+  IconButton(label: "Undo")
+}
+  GeosInfo()
+  IconButton(label: "OK")
+}
+.padding()
