@@ -7,9 +7,9 @@ verifies: [C11, C13]
 1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
    element, icon or glyph saying `logo` (not `logout`), `AppleMenu`, `StartButton` or `StartOrb`, or whose
    `pack.css` draws the Amiga key, are exactly `amiga`, `beos`, `gem`, `geos`, `gsos`, `mac-classic`,
-   `macos9`, `riscos`, `swiftui`, `vista`, `win95` and `winxp`; each of them and each pack of C13 declares a
-   `trademarks` string saying "trademark(s) of" an owner, with the `amiga`, `beos`, `gem`, `geos`, `mac-classic`,
-   `riscos` and `winxp` notices written by hand; `base`,
+   `macos9`, `newton`, `riscos`, `swiftui`, `vista`, `win95` and `winxp`; each of them and each pack of C13
+   declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`, `beos`, `gem`, `geos`,
+   `mac-classic`, `newton`, `riscos` and `winxp` notices written by hand; `base`,
    `mui`, `bootstrap`, `nls`, `win1` and `lcars` have none (C11, C13). A pack declaring none takes its
    parent's (R-PACK-002.C1).
 2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and

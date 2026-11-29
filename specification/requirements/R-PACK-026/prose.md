@@ -1,4 +1,4 @@
-**Requirement.** Apple Newton pack (F-3.C14, SRC-18#mobile).
+**Requirement.** Apple Newton pack (F-3.C14, SRC-18#mobile). As built (#71): the MessagePad 2100's upright 320 × 480 greyscale screen in its case, ink on the grey-green LCD and the backlit screen in dark; the button bar along the bottom; the Extras drawer, the Notepad with dated notes, typed text and ink, Dates, slips with the close box, pickers after a diamond and the keyboard slip; the Newton light-bulb logo on the About slip; three examples (the Extras drawer, the Notepad with the keyboard, Dates with a meeting slip), and six shared examples a 1997 handheld could not show left out.
 
 **Verification.** TC-1 (automated: definition, tokens, rendering, generated reference and gallery,
 conformance, key colours and parts), TC-M1 (visual comparison with the real system).

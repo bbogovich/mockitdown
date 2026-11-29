@@ -4,7 +4,7 @@ title: Period-faithful examples in system packs
 status: implemented
 version: 0.17.2
 date: 2026-11-29
-issue: 70
+issue: 71
 ---
 
 # R-PACK-031 — Period-faithful examples in system packs
@@ -13,6 +13,7 @@ issue: 70
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.17.2 | 2026-11-29 | implemented | #71 | newton declares its period: the LCD's six tones light, the backlit tones and the case dark, the core icons mapped to its glyphs, no magnifier, text fallback, dither-1bit; admin-console, kanban-board, product-page, dashboard, data-table and chat omit newton | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #70 | beos declares its period: truecolor, the core icons mapped to its glyphs, no magnifier, text fallback, photo; every shared example shown in beos without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #69 | riscos declares its period: the sixteen Wimp colours, the core icons, chevrons, arrows, minus and plus mapped to its glyphs, text fallback, dither-palette; every shared example shown in riscos without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #68 | geos declares its period: black, white and the C64 border's light blue in both appearances, the core icons, chevrons and arrows mapped to its glyphs, text fallback, dither-1bit; every shared example shown in geos without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

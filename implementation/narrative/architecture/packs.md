@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.96
+impl_version: 0.3.97
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -244,9 +244,9 @@ A pack that draws a real product's logo or icon declares one sentence naming eac
 `Pack.trademarks` (Python and TypeScript registries) is the pack's own string, else its parent's, else
 `""` (R-PACK-002.C11). `python/tools/gen_reference.py` writes it to `shared/reference/<pack>.json`
 (`trademarks`, `null` without one, R-REPO-003.C6) and ends the pack's Reference page with
-`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty packs
+`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty-one packs
 carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
-and `swiftui`; the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `gem` (Atari
+and `swiftui`, and `newton` (#71); the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `gem` (Atari
 and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
 Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128). Tests: IT-78.
@@ -443,6 +443,43 @@ example-site page `python/examples/site/docs/retro/beos.md` shows all three and 
 BeOS logo, so the pack declares its trademark notice. A pattern paints a picture's colours with `.fill("#rrggbb")`;
 `Color(hex:)` passed to `.fill` draws nothing (the argument is read as a `Color` view). Tests: IT-75, IT-77, IT-78.
 
+## Apple Newton — `shared/packs/newton/` (R-PACK-026)
+
+The first handheld pack: a pack of its own over existing roles, with no renderer change and no stylesheet
+partial, in the Mobile group after `android` (`KITS` in `gen_reference.py`; its default device `phone` files it
+there). `phone` is the MessagePad's upright 320 × 480 screen and `tablet`, `desktop` and `wide` the same screen on
+its side (480 × 320), all with chrome `none` and the case a 12px `outline` (`case`) outside the screen. The tokens
+are the LCD's tones (`paper`, `lcd-1` to `lcd-4`, `ink`; every colour token of `base` set to one of them), the
+backlit screen in dark, `case`, and `font-ink`, the pen-like hand of `Ink`. Custom properties on
+`.mkd-pack-newton .mkd-frame` hold the small drawings as SVG masks (`--nw-diamond`, `--nw-check`, `--nw-down`,
+`--nw-left`, `--nw-right`, `--nw-x`), painted with `background: var(--mkd-ink)` so they follow the appearance.
+
+| Part | Elements (role) | Rule |
+|---|---|---|
+| Screen | `MessagePad` (canvas) | a column flex box: an unpositioned child fills it, the `ButtonBar` stays at its bottom; slips and the `Keyboard` float with `.position(x:y:)` |
+| Button bar | `ButtonBar` (hstack), `ButtonBarItem`, `KeyboardButton` (label), `ButtonBarClock` (text) | 40 points under a 2-point rule; items share the width, a 20-point icon over a 9-point name; the keyboard button after a rule, the time at the right |
+| Notepad | `Notepad`, `Note` (vstack), `NoteRule`, `Ink` (text), `FolderTab` (label) | the page's lines a repeating gradient every 22 points; a note rule the date between a short and a long 3-point bar (`::before`, `::after`); ink in `font-ink`; the folder tab's title a rounded tab at the right of a 2-point rule, its down arrow a `::before` |
+| Status bar | `StatusBar` (hstack), `CloseBox` (button, `variant: close`) | 24 points under a rule, `margin-top: auto` at the bottom of its application; the close box the `--nw-x` mask, its label hidden |
+| Extras drawer | `ExtrasDrawer` (vstack), `AppIcon` (label) | a grid of four columns, the folder tab across it, the status bar absolute at its bottom; icons 32 points over their names |
+| Dates | `DateHeader` (text) | the date in bold between the arrow masks (`::before`, `::after`) under a 2-point rule |
+| Slips | `Slip`, `NewtonInfo` (dialog, `variant: about`) | a 3-point border with 8-point corners, the close box an absolute `::after` at the bottom right; the About slip centred with the 48-point logo |
+| Controls | `Picker` (select), `TextButton` (button), `CheckBox`, `RadioButton`, `InputLine` (textfield), `Keyboard` (kbd) | a picker's label after the diamond (`::before`), its list framed with a check mask on the chosen option; buttons rounded 6px with a 1-point border; an input line's control transparent over a dotted rule; the keyboard's default `keys` (55) on a 28-column grid, wide keys spanning more columns by position |
+
+The period (R-PACK-031): the palette per appearance (the six LCD tones; the backlit tones and the case), 33
+glyphs drawn in `currentColor` with paper parts (`.nw-p`) and the core icons for notes, folders, people, the
+calendar, the clock, undo, settings, mail, the In and Out Boxes, information, help, the keyboard, the telephone,
+the globe, applications, the calculator, the light bulb, the check mark, chevrons and arrows mapped to them, no
+magnifier, `text` for the rest and `dither-1bit` pictures; a heat map's shades go through the same filter, and the
+end of `pack.css` draws charts, maps, pointers, players and the terminal in ink and paper, a segmented picker as
+radio buttons, a switch as a check box and a toast as a centred slip. The shared `admin-console`, `kanban-board`,
+`product-page`, `dashboard`, `data-table` and `chat` omit `newton` in `shared/patterns/index.json`. The gallery
+examples, all with `packs: ["newton"]`, device `phone` and chrome `none`, are
+`shared/patterns/newton-desktop.mockitdown` (the Extras drawer, also the conformance case `newton-screen`),
+`newton-running.mockitdown` (the Notepad with the keyboard) and `newton-dates.mockitdown` (Dates with a meeting
+slip); the example-site page `python/examples/site/docs/packs/newton.md` shows all three and the controls.
+`NewtonInfo` draws the Newton logo, so the pack declares its trademark notice. A dialog's message is one line:
+a line break would emit a `<br>`, which the frame does not reset. Tests: IT-75, IT-77, IT-78.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -482,3 +519,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.94 | 2026-11-29 | GEOS on the Commodore 64: the `geos` pack, its glyphs, period, examples and trademark notice (R-PACK-023, R-PACK-008.C13, #68) |
 | 0.3.95 | 2026-11-29 | RISC OS 3: the `riscos` pack, its glyphs, period, examples and trademark notice (R-PACK-024, R-PACK-008.C13, #69) |
 | 0.3.96 | 2026-11-29 | BeOS R5 section: devices, tokens, the Deskbar and the BeOS logo, the tab, Tracker views, controls, alerts, period and examples; twenty packs with a notice (#70) |
+| 0.3.97 | 2026-11-29 | Apple Newton section: devices, the case, tokens, the button bar, Notepad, status bars, Extras drawer, Dates, slips, controls and keyboard, period with six omitted shared examples, examples and the Newton logo; twenty-one packs with a notice (#71) |
