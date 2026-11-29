@@ -745,6 +745,37 @@ def eval_cases() -> list[Case]:
     return out
 
 
+#: The template of the template-* cases (R-IMP-009.C5): a `content` slot, a slot with a default, an optional
+#: slot and a defaulted value property.
+APP_SHELL = """\
+struct AppShell: View {
+  var title = "App"
+  @ViewBuilder var sidebar: some View = Text("Nav")
+  @ViewBuilder var toolbar: (some View)?
+  @ViewBuilder var content: some View
+  var body: some View {
+    HStack(alignment: .top, spacing: 16) {
+      sidebar
+      VStack(alignment: .leading, spacing: 8) { Text(title).font(.headline); toolbar; content }
+    }
+  }
+}
+"""
+
+
+def template_cases() -> list[Case]:
+    """Components as templates (R-IMP-009.C5): filling every slot, and only `content`."""
+    out = [
+        Case("template-slots", "a template filled completely, then only its content slot (R-IMP-009)",
+             APP_SHELL + 'VStack(alignment: .leading, spacing: 24) {\n'
+             '  AppShell(title: "Orders", toolbar: Button("New")) { Text("Table") }\n'
+             '  AppShell { Text("Table") }\n}'),
+    ]
+    for c in out:
+        c.options.setdefault("device", "fit")
+    return out
+
+
 def edit_cases() -> list[Case]:
     """Edit-mode rendering (R-EDIT-004.C9): `data-mkd-node` on every role root a view node produced and
     `data-mkd-derived` on those a ForEach, an if or a struct body produced."""
@@ -927,6 +958,14 @@ def diag_cases() -> list[Case]:
              '  Input("Search", allowClear: true, onSearch: $query)\n'
              '  Card(title: "Orders", extra: Link("More")) { Text("Body") }\n'
              '  Switch("Wi-Fi", chekced: true)\n}', {"pack": "antd"}),
+        Case("diag-template-slots",
+             "a template's slots: a missing content, an unknown labelled closure, a trailing closure with no slot "
+             "(R-EVAL-005.C2, C4)",
+             'struct Panel: View {\n  var title = "Panel"\n  @ViewBuilder var content: some View\n'
+             '  var body: some View { VStack { Text(title); content } }\n}\n'
+             'struct Caption: View {\n  var text: String\n  var body: some View { Text(text) }\n}\n'
+             'VStack {\n  Panel()\n  Panel { Text("in") } footer: { Text("x") }\n'
+             '  Caption(text: "a") { Text("b") }\n}'),
     ]
     for c in out:
         c.diagnostics = True
@@ -939,7 +978,7 @@ def diag_cases() -> list[Case]:
 def build_cases() -> list[Case]:
     cases = (role_cases() + pack_cases() + screen_cases() + appearance_cases() + device_cases() + chrome_cases()
              + option_cases() + import_cases() + annotate_cases() + overlay_cases() + chart_cases()
-             + shape_cases() + control_cases() + present_cases() + image_cases() + period_cases() + lang_cases() + eval_cases() + edit_cases() + diag_cases())
+             + shape_cases() + control_cases() + present_cases() + image_cases() + period_cases() + lang_cases() + eval_cases() + template_cases() + edit_cases() + diag_cases())
     names = [c.name for c in cases]
     dupes = {n for n in names if names.count(n) > 1}
     if dupes:

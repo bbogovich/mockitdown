@@ -67,3 +67,14 @@ test("syntax errors are located and worded as in the Python variant", () => {
   assert.deepEqual(syntaxError('Text("\\q")'), { message: "unknown escape \\q", line: 1, col: 7 });
   assert.deepEqual(syntaxError("/* open"), { message: "unterminated block comment", line: 1, col: 1 });
 });
+
+// R-LANG-004 TC-2: optional view properties (C6).
+test("optional view properties: (some View)?, some View? and Content? are view-typed and optional (R-LANG-004 TC-2, C6)", async () => {
+  const { ast } = await import("../../dist/node.js");
+  const mod = parse('struct S: View {\n  @ViewBuilder var toolbar: (some View)?\n  var footer: some View?\n'
+    + '  var x: Content?\n  var t: String?\n  var y: (Content)\n  var z: AnyView\n  var body: some View { Text("s") }\n}');
+  const got = Object.fromEntries(mod.structs[0].properties.map((p) => [p.name, [ast.isViewProperty(p), ast.isOptionalViewProperty(p)]]));
+  assert.deepEqual(got, {
+    toolbar: [true, true], footer: [true, true], x: [true, true], t: [false, false], y: [true, false], z: [true, false],
+  });
+});

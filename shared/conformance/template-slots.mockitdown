@@ -1,0 +1,17 @@
+// a template filled completely, then only its content slot (R-IMP-009)
+struct AppShell: View {
+  var title = "App"
+  @ViewBuilder var sidebar: some View = Text("Nav")
+  @ViewBuilder var toolbar: (some View)?
+  @ViewBuilder var content: some View
+  var body: some View {
+    HStack(alignment: .top, spacing: 16) {
+      sidebar
+      VStack(alignment: .leading, spacing: 8) { Text(title).font(.headline); toolbar; content }
+    }
+  }
+}
+VStack(alignment: .leading, spacing: 24) {
+  AppShell(title: "Orders", toolbar: Button("New")) { Text("Table") }
+  AppShell { Text("Table") }
+}

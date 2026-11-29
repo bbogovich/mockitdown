@@ -140,5 +140,142 @@ class CollectionMethodTests(unittest.TestCase):
         self.assertIn("&#160;", html('VStack { Text("a"); Text(""); Text("b") }'))
 
 
+
+# R-IMP-009 TC-1: a layout template with slots (C1-C5). The expected values are written by hand.
+APP_SHELL = (
+    'struct AppShell: View {\n'
+    '  var title = "App"\n'
+    '  @ViewBuilder var sidebar: some View = Text("Nav")\n'
+    '  @ViewBuilder var toolbar: (some View)?\n'
+    '  @ViewBuilder var content: some View\n'
+    '  var body: some View { HStack { sidebar; VStack { Text(title); toolbar; content } } }\n'
+    '}\n')
+
+
+def _texts(out: str) -> list[str]:
+    import re
+    return re.findall(r'data-el="Text"[^>]*>([^<]*)<', out)
+
+
+class TemplateSlotTests(unittest.TestCase):
+    """R-IMP-009 TC-1: components as templates (C1-C5)."""
+
+    def test_labelled_view_argument_fills_a_slot(self):  # TC-1 step 1 (C3, C4)
+        r = render(APP_SHELL + 'AppShell(title: "Orders", toolbar: Button("New")) { Text("Table") }')
+        self.assertEqual([str(d) for d in r.diagnostics], [])
+        self.assertEqual(_texts(r.html), ["Nav", "Orders", "Table"])
+        self.assertEqual(r.html.count('data-el="Button"'), 1)
+        self.assertLess(r.html.index("Orders"), r.html.index('data-el="Button"'))
+        self.assertLess(r.html.index('data-el="Button"'), r.html.index("Table"))
+
+    def test_labelled_closure_and_trailing_closure_replace_a_default(self):  # TC-1 step 2 (C4)
+        for call in ('AppShell(sidebar: { Text("Mine") }) { Text("Table") }',
+                     'AppShell { Text("Table") } sidebar: { Text("Mine") }'):
+            with self.subTest(call=call):
+                r = render(APP_SHELL + call)
+                self.assertEqual([str(d) for d in r.diagnostics], [])
+                self.assertEqual(_texts(r.html), ["Mine", "App", "Table"])
+
+    def test_unfilled_slots_show_their_default_or_nothing(self):  # TC-1 step 3 (C1, C2)
+        for src in (APP_SHELL + 'AppShell { Text("Table") }',
+                    APP_SHELL + 'VStack { AppShell { Text("Table") } }'):
+            with self.subTest(src=src[-40:]):
+                r = render(src)
+                self.assertEqual([str(d) for d in r.diagnostics], [])
+                self.assertEqual(_texts(r.html), ["Nav", "App", "Table"])
+                self.assertNotIn('data-el="Button"', r.html)
+
+    def test_optional_slot_in_a_nested_struct(self):  # TC-1 step 3 (C2: outside a preview)
+        src = APP_SHELL + ('struct Page: View {\n  var body: some View { AppShell { Text("Inner") } }\n}\n'
+                           'Page()')
+        r = render(src)
+        self.assertEqual([str(d) for d in r.diagnostics], [])
+        self.assertEqual(_texts(r.html), ["Nav", "App", "Inner"])
+
+    def test_default_slot_reads_the_bound_title(self):  # TC-1 step 4 (C1: struct scope)
+        src = ('struct Shell: View {\n  var title = "App"\n'
+               '  @ViewBuilder var sidebar: some View = Text("Menu of \\(title)")\n'
+               '  @ViewBuilder var content: some View\n'
+               '  var body: some View { VStack { sidebar; content } }\n}\n'
+               'let title = "caller"\nShell(title: "Orders") { Text(title) }')
+        r = render(src)
+        self.assertEqual([str(d) for d in r.diagnostics], [])
+        self.assertEqual(_texts(r.html), ["Menu of Orders", "caller"])
+
+    def test_labelled_view_arguments_take_any_view_expression(self):  # TC-1 (C3)
+        src = APP_SHELL + ('let label = "Go"\n'
+                           'VStack {\n'
+                           '  AppShell(toolbar: "Plain") { Text("a") }\n'
+                           '  AppShell(toolbar: Text(label).bold()) { Text("b") }\n'
+                           '  AppShell(toolbar: true ? Text("yes") : Text("no")) { Text("c") }\n'
+                           '}')
+        r = render(src)
+        self.assertEqual([str(d) for d in r.diagnostics], [])
+        self.assertEqual(_texts(r.html), ["Nav", "App", "Plain", "a", "Nav", "App", "Go", "b",
+                                          "Nav", "App", "yes", "c"])
+
+    def test_forwarded_slot_through_another_template(self):  # TC-1 (C3, C4)
+        src = APP_SHELL + ('struct Orders: View {\n  @ViewBuilder var actions: (some View)?\n'
+                           '  var body: some View { AppShell(title: "Orders", toolbar: actions) { Text("Table") } }\n}\n'
+                           'VStack { Orders(actions: Button("New")); Orders() }')
+        r = render(src)
+        self.assertEqual([str(d) for d in r.diagnostics], [])
+        self.assertEqual(_texts(r.html), ["Nav", "Orders", "Table", "Nav", "Orders", "Table"])
+        self.assertEqual(r.html.count('data-el="Button"'), 1)
+
+    def test_slots_do_not_open_a_path_around_self_embedding(self):  # R-EVAL-005.C10 with slots
+        for decl, cycle in (
+                ('struct A: View {\n  @ViewBuilder var content: some View\n'
+                 '  var body: some View { VStack { content; A { Text("x") } } }\n}', "A → A"),
+                ('struct A: View {\n  @ViewBuilder var side: some View = B()\n'
+                 '  @ViewBuilder var content: some View\n  var body: some View { side }\n}\n'
+                 'struct B: View {\n  var body: some View { A { Text("x") } }\n}', "A → B → A"),
+                ('struct A: View {\n  @ViewBuilder var content: some View\n  var body: some View { content }\n}\n'
+                 'struct B: View {\n  var body: some View { A(content: B()) }\n}', "B → B"),
+        ):
+            with self.subTest(cycle=cycle):
+                first = cycle.split(" → ")[0]
+                call = f'{first} {{ Text("x") }}' if first == "A" else f"{first}()"
+                r = render(decl + f'\nVStack {{ {call}; Text("after") }}')
+                self.assertEqual([d.message for d in r.diagnostics if d.code == "recursion"],
+                                 [f"struct {first} uses itself ({cycle})"])
+                self.assertEqual(_texts(r.html), ["after"])
+
+    def test_a_slot_filled_with_the_struct_itself_is_finite(self):  # R-EVAL-005.C10: caller-side nesting
+        src = ('struct Box: View {\n  @ViewBuilder var content: some View\n'
+               '  var body: some View { VStack { content } }\n}\n'
+               'Box { Box { Text("deep") } }')
+        r = render(src)
+        self.assertEqual([str(d) for d in r.diagnostics], [])
+        self.assertEqual(_texts(r.html), ["deep"])
+
+    def test_conformance_case(self):  # TC-1 step 5 (C5)
+        import json
+        conf = Path(__file__).resolve().parents[2] / "shared" / "conformance"
+        names = [c["name"] for c in json.loads((conf / "index.json").read_text(encoding="utf-8"))["cases"]]
+        self.assertIn("template-slots", names)
+        self.assertIn("diag-template-slots", names)
+        source = (conf / "template-slots.mockitdown").read_text(encoding="utf-8")
+        self.assertIn('AppShell(title: "Orders", toolbar: Button("New")) { Text("Table") }', source)
+        self.assertIn('AppShell { Text("Table") }', source)
+        self.assertEqual(json.loads((conf / "template-slots.diag.json").read_text(encoding="utf-8"))["diagnostics"],
+                         [])
+        out = (conf / "template-slots.html").read_text(encoding="utf-8")
+        self.assertEqual(_texts(out), ["Nav", "Orders", "Table", "Nav", "App", "Table"])
+        self.assertEqual(out.count('data-el="Button"'), 1)
+        # A call's diagnostics sit at its opening parenthesis or brace (as diag-errors-shown's do).
+        expected = [
+            {"severity": "error", "code": "argument", "message": "missing argument 'content' for struct Panel",
+             "line": 12, "col": 8, "source": ""},
+            {"severity": "warning", "code": "argument", "message": "struct Panel has no property 'footer'",
+             "line": 13, "col": 9, "source": ""},
+            {"severity": "warning", "code": "argument",
+             "message": "struct Caption has no view property for a trailing closure",
+             "line": 14, "col": 10, "source": ""},
+        ]
+        got = json.loads((conf / "diag-template-slots.diag.json").read_text(encoding="utf-8"))["diagnostics"]
+        self.assertEqual(got, expected)
+
+
 if __name__ == "__main__":
     unittest.main()

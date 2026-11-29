@@ -291,6 +291,39 @@ if __name__ == "__main__":
     unittest.main()
 
 
+
+class TrailingClosureTargetTests(unittest.TestCase):
+    """R-EVAL-005 TC-2: the unlabelled trailing closure prefers `content` (C2)."""
+
+    def test_content_wins_over_an_earlier_defaulted_slot(self):  # TC-2 (C2)
+        r = render('struct Shell: View {\n  @ViewBuilder var sidebar: some View = Text("Nav")\n'
+                   '  @ViewBuilder var content: some View\n'
+                   '  var body: some View { VStack { sidebar; content } }\n}\nShell { Text("Hi") }')
+        self.assertEqual([str(d) for d in r.diagnostics], [])
+        self.assertEqual(texts(r.html), ["Nav", "Hi"])
+
+    def test_first_slot_without_a_default_when_there_is_no_content(self):  # TC-2 (C2)
+        r = render('struct Two: View {\n  @ViewBuilder var header: some View = Text("Head")\n'
+                   '  @ViewBuilder var body2: some View\n'
+                   '  var body: some View { VStack { header; body2 } }\n}\nTwo { Text("Main") }')
+        self.assertEqual([str(d) for d in r.diagnostics], [])
+        self.assertEqual(texts(r.html), ["Head", "Main"])
+
+    def test_the_only_slot_even_with_a_default(self):  # TC-2 (C2)
+        r = render('struct One: View {\n  @ViewBuilder var extra: some View = Text("Default")\n'
+                   '  var body: some View { VStack { extra } }\n}\nVStack { One { Text("Given") }; One() }')
+        self.assertEqual([str(d) for d in r.diagnostics], [])
+        self.assertEqual(texts(r.html), ["Given", "Default"])
+
+    def test_a_bound_content_passes_the_closure_on(self):  # TC-2 (C2: "that no labelled argument bound")
+        r = render('struct Two: View {\n  @ViewBuilder var content: some View\n'
+                   '  @ViewBuilder var footer: some View = Text("Foot")\n'
+                   '  var body: some View { VStack { content; footer } }\n}\n'
+                   'Two(content: Text("C")) { Text("F") }')
+        self.assertEqual([str(d) for d in r.diagnostics], [])
+        self.assertEqual(texts(r.html), ["C", "F"])
+
+
 class SelfEmbeddingTests(unittest.TestCase):
     """R-EVAL-005 TC-3: a component that reaches itself is rejected statically (C10); the depth limit stays a
     backstop for non-cyclic nesting (C11)."""

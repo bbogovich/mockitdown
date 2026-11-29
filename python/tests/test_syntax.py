@@ -64,6 +64,20 @@ if __name__ == "__main__":
     unittest.main()
 
 
+
+class OptionalViewPropertyTests(unittest.TestCase):
+    """R-LANG-004 TC-2: optional view properties (C6)."""
+
+    def test_optional_view_types(self):  # TC-2 (C6)
+        m = parse('struct S: View {\n  @ViewBuilder var toolbar: (some View)?\n  var footer: some View?\n'
+                  '  var x: Content?\n  var t: String?\n  var y: (Content)\n  var z: AnyView\n'
+                  '  var body: some View { Text("s") }\n}')
+        props = {p.name: p for p in m.structs[0].properties}
+        self.assertEqual({n: (p.is_view, p.is_optional_view) for n, p in props.items()}, {
+            "toolbar": (True, True), "footer": (True, True), "x": (True, True), "t": (False, False),
+            "y": (True, False), "z": (True, False)})
+
+
 class DottedCalleeTests(unittest.TestCase):
     """R-LANG-007 TC-2 (C8): a capitalised member with an argument list or trailing closure is a call."""
 

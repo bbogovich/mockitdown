@@ -2869,6 +2869,10 @@
       "area": "eval"
     },
     {
+      "name": "template-slots",
+      "area": "template"
+    },
+    {
       "name": "edit-nested-stacks",
       "area": "edit"
     },
@@ -2986,6 +2990,10 @@
     },
     {
       "name": "diag-unknown-label",
+      "area": "diag"
+    },
+    {
+      "name": "diag-template-slots",
       "area": "diag"
     }
   ]

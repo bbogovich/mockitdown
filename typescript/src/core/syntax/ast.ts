@@ -73,11 +73,40 @@ export interface Property {
 
 const VIEW_TYPES = new Set(["someView", "View", "Content", "AnyView"]);
 
-/** Whether a property holds views (a `@ViewBuilder` or view-typed property). */
+/**
+ * Whether a property holds views (R-LANG-004.C6): `@ViewBuilder`, or a view type with one trailing `?`
+ * and enclosing parentheses ignored.
+ */
 export function isViewProperty(p: Property): boolean {
-  const t = p.type.split(" ").join("");
+  const t = bareType(p.type);
   return p.attributes.includes("ViewBuilder") || VIEW_TYPES.has(t)
     || t.endsWith("->someView") || t.endsWith("->Content");
+}
+
+/** R-LANG-004.C6: a view-typed property whose type ends in `?` (`(some View)?`, `Content?`). */
+export function isOptionalViewProperty(p: Property): boolean {
+  return isViewProperty(p) && p.type.split(" ").join("").endsWith("?");
+}
+
+/** A type with spaces removed, one trailing `?` dropped and enclosing parentheses removed. */
+function bareType(written: string): string {
+  let t = written.split(" ").join("");
+  if (t.endsWith("?")) t = t.slice(0, -1);
+  while (t.startsWith("(") && t.endsWith(")") && closesAtEnd(t)) t = t.slice(1, -1);
+  return t;
+}
+
+/** Whether the parenthesis opening `t` is the one closing it. */
+function closesAtEnd(t: string): boolean {
+  let depth = 0;
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] === "(") depth += 1;
+    else if (t[i] === ")") {
+      depth -= 1;
+      if (depth === 0) return i === t.length - 1;
+    }
+  }
+  return false;
 }
 
 export interface StructDecl {

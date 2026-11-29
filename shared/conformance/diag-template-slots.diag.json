@@ -1,0 +1,31 @@
+{
+  "packs": [
+    "base"
+  ],
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "argument",
+      "message": "missing argument 'content' for struct Panel",
+      "line": 12,
+      "col": 8,
+      "source": ""
+    },
+    {
+      "severity": "warning",
+      "code": "argument",
+      "message": "struct Panel has no property 'footer'",
+      "line": 13,
+      "col": 9,
+      "source": ""
+    },
+    {
+      "severity": "warning",
+      "code": "argument",
+      "message": "struct Caption has no view property for a trailing closure",
+      "line": 14,
+      "col": 10,
+      "source": ""
+    }
+  ]
+}

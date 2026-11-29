@@ -1,0 +1,15 @@
+// a template's slots: a missing content, an unknown labelled closure, a trailing closure with no slot (R-EVAL-005.C2, C4)
+struct Panel: View {
+  var title = "Panel"
+  @ViewBuilder var content: some View
+  var body: some View { VStack { Text(title); content } }
+}
+struct Caption: View {
+  var text: String
+  var body: some View { Text(text) }
+}
+VStack {
+  Panel()
+  Panel { Text("in") } footer: { Text("x") }
+  Caption(text: "a") { Text("b") }
+}

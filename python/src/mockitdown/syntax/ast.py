@@ -195,9 +195,39 @@ class Property:
 
     @property
     def is_view(self) -> bool:
-        t = self.type.replace(" ", "")
+        """R-LANG-004.C6: ``@ViewBuilder``, or a view type with one trailing ``?`` and enclosing parentheses
+        ignored."""
+        t = _bare_type(self.type)
         return ("ViewBuilder" in self.attributes or t in {"someView", "View", "Content", "AnyView"}
                 or t.endswith("->someView") or t.endswith("->Content"))
+
+    @property
+    def is_optional_view(self) -> bool:
+        """R-LANG-004.C6: a view-typed property whose type ends in ``?`` (``(some View)?``, ``Content?``)."""
+        return self.is_view and self.type.replace(" ", "").endswith("?")
+
+
+def _bare_type(written: str) -> str:
+    """A type with spaces removed, one trailing ``?`` dropped and enclosing parentheses removed."""
+    t = written.replace(" ", "")
+    if t.endswith("?"):
+        t = t[:-1]
+    while t.startswith("(") and t.endswith(")") and _closes_at_end(t):
+        t = t[1:-1]
+    return t
+
+
+def _closes_at_end(t: str) -> bool:
+    """Whether the parenthesis opening ``t`` is the one closing it."""
+    depth = 0
+    for i, ch in enumerate(t):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                return i == len(t) - 1
+    return False
 
 
 @dataclass

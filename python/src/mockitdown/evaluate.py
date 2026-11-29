@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, fields, is_dataclass
 from pathlib import Path
 
-from . import roles, vocabulary
+from . import roles, slots, vocabulary
 from . import imports as importmap
 from .diagnostics import Diagnostics, Location, MockitdownError, MockitdownSyntaxError
 from .imports import Candidate, ImportMap
@@ -487,19 +487,21 @@ class Evaluator:
             if arg.label is None:
                 positional.append(self.value(arg.value, env))
             elif arg.label in by_name:
-                bound[arg.label] = self.value(arg.value, env)
+                if slots.is_view_argument(by_name[arg.label], arg.value):  # `toolbar: Button("New")`
+                    bound[arg.label] = ViewList(self.views(arg.value, env))
+                else:
+                    bound[arg.label] = self.value(arg.value, env)
             else:
                 self.diags.warning(f"struct {decl.name} has no property {arg.label!r}", call.loc, "argument")
         for label, closure in call.trailing:
             thunk = Thunk(closure, env)
             if label is None:
-                target = next((p.name for p in props if p.is_view and p.name not in bound
-                               and "computed" not in p.attributes), None)
+                target = slots.trailing_slot(props, bound)
                 if target is None:
                     self.diags.warning(f"struct {decl.name} has no view property for a trailing closure",
                                        call.loc, "argument")
                 else:
-                    bound[target] = thunk
+                    bound[target.name] = thunk
             elif label in by_name:
                 bound[label] = thunk
             else:

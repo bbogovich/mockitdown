@@ -30,6 +30,46 @@ HStack(spacing: 8) {
 }
 ```
 
+## Components as templates
+
+A component can be a layout that a design fills in. Its value properties are overridable defaults
+and its view properties (`@ViewBuilder var x: some View`) are content slots:
+
+- the trailing closure fills the slot named `content` (with no `content`, the first slot without a
+  default, else the first slot);
+- a labelled closure (`sidebar: { … }`, or a labelled trailing closure `} sidebar: { … }`) or a
+  labelled view argument (`toolbar: Button("New")`) fills the slot of that name;
+- a slot left out shows its default (`= Text("Navigation")`, evaluated with the component's own
+  properties), or nothing when its type is optional (`(some View)?`, `Content?`).
+
+```mockitdown source="true" title="A layout template" device="fit"
+struct AppShell: View {
+  var title = "App"
+  @ViewBuilder var sidebar: some View = Text("Navigation").foregroundStyle(.secondary)
+  @ViewBuilder var toolbar: (some View)?
+  @ViewBuilder var content: some View
+  var body: some View {
+    HStack(alignment: .top, spacing: 16) {
+      sidebar
+      VStack(alignment: .leading, spacing: 8) {
+        HStack { Text(title).font(.headline); Spacer(); toolbar }
+        content
+      }
+    }
+    .padding(12).border(.separator).frame(width: 360)
+  }
+}
+
+VStack(spacing: 16) {
+  AppShell(title: "Orders", toolbar: Button("New order")) {
+    Text("12 open orders")
+  }
+  AppShell {
+    Text("Only the content slot is filled")
+  }
+}
+```
+
 ## Importing a component library
 
 Put shared components in a file under an import directory (this site uses `docs/mockups`, set by

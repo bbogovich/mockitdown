@@ -15,6 +15,7 @@ import type { ImportResolver } from "./options.js";
 import type { ElementDef, Pack, PackRegistry } from "./packs/registry.js";
 import type * as A from "./syntax/ast.js";
 import { isViewProperty } from "./syntax/ast.js";
+import { isViewArgument, trailingSlot } from "./slots.js";
 import { structViewNodes, viewNodeOrdinals } from "./syntax/tree.js";
 import {
   codePoints, isDigits, isFloat, isIntLike, isList, isNumberLike, isSeq, isTuple, num, parseDigits, pyAdd,
@@ -479,14 +480,16 @@ export class Evaluator {
     const positional: Value[] = [];
     for (const arg of call.args) {
       if (arg.label === null) positional.push(this.value(arg.value, env));
-      else if (byName.has(arg.label)) bound.set(arg.label, this.value(arg.value, env));
-      else this.diags.warning(`struct ${decl.name} has no property ${strRepr(arg.label)}`, call.loc, "argument");
+      else if (byName.has(arg.label)) {
+        bound.set(arg.label, isViewArgument(byName.get(arg.label), arg.value) // `toolbar: Button("New")`
+          ? new ViewList(this.views(arg.value, env)) : this.value(arg.value, env));
+      } else this.diags.warning(`struct ${decl.name} has no property ${strRepr(arg.label)}`, call.loc, "argument");
     }
     for (const [label, closure] of call.trailing) {
       const thunk = new Thunk(closure, env);
       if (label === null) {
-        const target = props.find((p) => isViewProperty(p) && !bound.has(p.name) && !p.attributes.includes("computed"));
-        if (target === undefined) {
+        const target = trailingSlot(props, bound);
+        if (target === null) {
           this.diags.warning(`struct ${decl.name} has no view property for a trailing closure`, call.loc, "argument");
         } else bound.set(target.name, thunk);
       } else if (byName.has(label)) bound.set(label, thunk);

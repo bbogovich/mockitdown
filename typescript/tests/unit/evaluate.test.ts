@@ -178,3 +178,77 @@ test("a chain of 49 distinct structs nests too deeply (R-EVAL-005 TC-3, C11)", (
   assert.match(recursion[0].message, /nests too deeply/);
   assert.deepEqual(text(src).text, ["after"]);
 });
+
+// R-EVAL-005 TC-2: the unlabelled trailing closure prefers `content` (C2).
+test("the trailing closure fills content, else the first slot without a default, else the first (R-EVAL-005 TC-2, C2)", () => {
+  const shell = text('struct Shell: View {\n  @ViewBuilder var sidebar: some View = Text("Nav")\n  @ViewBuilder var content: some View\n'
+    + '  var body: some View { VStack { sidebar; content } }\n}\nShell { Text("Hi") }');
+  assert.deepEqual(shell, { text: ["Nav", "Hi"], diags: [] });
+  const two = text('struct Two: View {\n  @ViewBuilder var header: some View = Text("Head")\n  @ViewBuilder var body2: some View\n'
+    + '  var body: some View { VStack { header; body2 } }\n}\nTwo { Text("Main") }');
+  assert.deepEqual(two, { text: ["Head", "Main"], diags: [] });
+  const one = text('struct One: View {\n  @ViewBuilder var extra: some View = Text("Default")\n'
+    + '  var body: some View { VStack { extra } }\n}\nVStack { One { Text("Given") }; One() }');
+  assert.deepEqual(one, { text: ["Given", "Default"], diags: [] });
+  const bound = text('struct Two: View {\n  @ViewBuilder var content: some View\n  @ViewBuilder var footer: some View = Text("Foot")\n'
+    + '  var body: some View { VStack { content; footer } }\n}\nTwo(content: Text("C")) { Text("F") }');
+  assert.deepEqual(bound, { text: ["C", "F"], diags: [] });
+});
+
+// R-IMP-009 TC-1: a layout template with slots (C1-C4); C5 is the conformance case template-slots.
+const APP_SHELL = 'struct AppShell: View {\n  var title = "App"\n  @ViewBuilder var sidebar: some View = Text("Nav")\n'
+  + '  @ViewBuilder var toolbar: (some View)?\n  @ViewBuilder var content: some View\n'
+  + '  var body: some View { HStack { sidebar; VStack { Text(title); toolbar; content } } }\n}\n';
+
+function buttons(src: string): number {
+  const { screen } = core.evaluate(src);
+  return [...core.walk(screen ? screen.views : [])].filter((v) => v.name === "Button").length;
+}
+
+test("a template: labelled view arguments, labelled closures and the trailing closure fill its slots (R-IMP-009 TC-1, C3, C4)", () => {
+  const full = APP_SHELL + 'AppShell(title: "Orders", toolbar: Button("New")) { Text("Table") }';
+  assert.deepEqual(text(full), { text: ["Nav", "Orders", "Table"], diags: [] });
+  assert.equal(buttons(full), 1);
+  for (const call of ['AppShell(sidebar: { Text("Mine") }) { Text("Table") }', 'AppShell { Text("Table") } sidebar: { Text("Mine") }']) {
+    assert.deepEqual(text(APP_SHELL + call), { text: ["Mine", "App", "Table"], diags: [] }, call);
+  }
+  const exprs = APP_SHELL + 'let label = "Go"\nVStack {\n  AppShell(toolbar: "Plain") { Text("a") }\n'
+    + '  AppShell(toolbar: Text(label).bold()) { Text("b") }\n  AppShell(toolbar: true ? Text("yes") : Text("no")) { Text("c") }\n}';
+  assert.deepEqual(text(exprs), { text: ["Nav", "App", "Plain", "a", "Nav", "App", "Go", "b", "Nav", "App", "yes", "c"], diags: [] });
+  const forwarded = APP_SHELL + 'struct Orders: View {\n  @ViewBuilder var actions: (some View)?\n'
+    + '  var body: some View { AppShell(title: "Orders", toolbar: actions) { Text("Table") } }\n}\n'
+    + 'VStack { Orders(actions: Button("New")); Orders() }';
+  assert.deepEqual(text(forwarded), { text: ["Nav", "Orders", "Table", "Nav", "Orders", "Table"], diags: [] });
+  assert.equal(buttons(forwarded), 1);
+});
+
+test("a template's unfilled slots show their default or nothing, in a struct scope (R-IMP-009 TC-1, C1, C2)", () => {
+  for (const src of [APP_SHELL + 'AppShell { Text("Table") }', APP_SHELL + 'VStack { AppShell { Text("Table") } }',
+    APP_SHELL + 'struct Page: View {\n  var body: some View { AppShell { Text("Table") } }\n}\nPage()']) {
+    assert.deepEqual(text(src), { text: ["Nav", "App", "Table"], diags: [] }, src);
+    assert.equal(buttons(src), 0);
+  }
+  const scoped = 'struct Shell: View {\n  var title = "App"\n  @ViewBuilder var sidebar: some View = Text("Menu of \\(title)")\n'
+    + '  @ViewBuilder var content: some View\n  var body: some View { VStack { sidebar; content } }\n}\n'
+    + 'let title = "caller"\nShell(title: "Orders") { Text(title) }';
+  assert.deepEqual(text(scoped), { text: ["Menu of Orders", "caller"], diags: [] });
+});
+
+test("slots open no path around self-embedding (R-IMP-009 with R-EVAL-005.C10)", () => {
+  const cases: [string, string, string][] = [
+    ['struct A: View {\n  @ViewBuilder var content: some View\n  var body: some View { VStack { content; A { Text("x") } } }\n}', "A → A", 'A { Text("x") }'],
+    ['struct A: View {\n  @ViewBuilder var side: some View = B()\n  @ViewBuilder var content: some View\n  var body: some View { side }\n}\n'
+      + 'struct B: View {\n  var body: some View { A { Text("x") } }\n}', "A → B → A", 'A { Text("x") }'],
+    ['struct A: View {\n  @ViewBuilder var content: some View\n  var body: some View { content }\n}\n'
+      + 'struct B: View {\n  var body: some View { A(content: B()) }\n}', "B → B", "B()"],
+  ];
+  for (const [decl, cycle, call] of cases) {
+    const src = `${decl}\nVStack { ${call}; Text("after") }`;
+    const first = cycle.split(" → ")[0];
+    assert.deepEqual(core.render(src).diagnostics.filter((d) => d.code === "recursion").map((d) => d.message),
+      [`struct ${first} uses itself (${cycle})`], cycle);
+    assert.deepEqual(text(src).text, ["after"], cycle);
+  }
+  const nested = 'struct Box: View {\n  @ViewBuilder var content: some View\n  var body: some View { VStack { content } }\n}\nBox { Box { Text("deep") } }';
+  assert.deepEqual(text(nested), { text: ["deep"], diags: [] });
+});
