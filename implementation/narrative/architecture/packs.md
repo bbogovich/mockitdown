@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.95
+impl_version: 0.3.96
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -244,11 +244,11 @@ A pack that draws a real product's logo or icon declares one sentence naming eac
 `Pack.trademarks` (Python and TypeScript registries) is the pack's own string, else its parent's, else
 `""` (R-PACK-002.C11). `python/tools/gen_reference.py` writes it to `shared/reference/<pack>.json`
 (`trademarks`, `null` without one, R-REPO-003.C6) and ends the pack's Reference page with
-`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Nineteen packs
+`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty packs
 carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
 and `swiftui`; the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `gem` (Atari
 and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
-Developments, #69), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
+Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128). Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
@@ -411,6 +411,38 @@ needed a variant or an omission. The gallery examples, all with `packs: ["riscos
 save box); the example-site page `python/examples/site/docs/retro/riscos.md` shows all three. The Task
 Manager's icon draws the Acorn logo, so the pack declares its trademark notice. Tests: IT-75, IT-77, IT-78.
 
+## BeOS R5 — `shared/packs/beos/` (R-PACK-025)
+
+A pack of its own over existing roles, with no renderer change and no stylesheet partial. Every device but
+`window` is the 1024 × 768 screen with chrome `none` and the monitor's bezel an 8px dark `outline` outside it;
+`window` (480 × 300) draws the yellow tab over a strip of desktop blue. The tokens name the parts (`desktop`,
+`tab-focus`, `tab-bg`, `panel`, `selection`, `bevel-light`, `bevel-dark`, `frame-dark`, `mark`, `navigation`,
+`status-bar`, `scroll-track`, `alert-strip`, `be-blue`, `be-red`, `bezel`), and the dark set is a copy of the light
+one. Custom properties on `.mkd-pack-beos .mkd-frame` hold the drawings (`--be-close`, `--be-zoom`, the scroll
+arrows `--be-sb-*`, `--be-down`, `--be-right`) and the two bevels (`--be-raised`, `--be-sunken`, inset shadows).
+
+| Part | Elements (role) | Rule |
+|---|---|---|
+| Desktop | `Desktop` (canvas), `DesktopIcon` (label) | the desktop `#336698`, a column flex box aligned to the end, so an unpositioned `Deskbar` stands at the top right (`position: relative; z-index: 10`, above the windows); icons 32 points over a white name |
+| Deskbar | `Deskbar` (vstack, 150 wide), `BeMenu` (menu, icon `beos-logo`), `DeskbarTray` (hstack, sunken), `DeskbarClock` (text), `DeskbarItem` (label) | the logo glyph is drawn wider than its 16-point box (`overflow: visible`); open, the Be menu's popup is absolute at `right: 100%`, level with the logo; items 22 points with a white top and grey bottom rule |
+| Windows | `Window`, `TrackerWindow`, `Workspaces` (card) | the card is transparent; its header is the tab (`align-self: flex-start`, the close box its `::before` and the zoom box its `::after`, both flex items), `#E8E8E8`, yellow with `.focused()` (`state: focused`); the body is the frame, a dark rule round the raised panel; `.variant("document")` a white body with a scroll bar (`::after`); a first `MenuBar` spans the frame's top |
+| Tracker | `TrackerWindow`, `TrackerIcon`, `Table` | the body white with scroll bars as its `::before` and `::after`; the `subtitle` (the count) absolute at the card's bottom left; a `Table` the list view (grey headers, the first underlined); `TrackerIcon` children make the body a grid of 92 × 62 cells |
+| Menus | `MenuBar` (toolbar), `MenuTitle` (button, `variant: menutitle`), `Menu`, `MenuItem` | menus `#DBDBDB` with a dark rule and a 1px shadow, the highlighted item `#989898`, an item leading on (`.submenu()` → `kind: submenu`, or nested items) a black triangle at its right, a divider an etched rule |
+| Controls | `BButton` (`.defaultButton()` → `variant: default`), `BCheckBox`, `BRadioButton`, `BTextControl`, `BMenuField`, `BSlider`, `BScrollBar` (slider, `variant: scrollbar`), `BStatusBar` (progress), `BTabView`, `BListView`, `BOutlineListView`, `BBox` (card, `variant: box`), `BColorControl` (hstack) | buttons rounded 3px with the raised bevel, the default one ringed by a second dark line; the X of a check box and the centre of a radio button in `mark`; fields white and sunken with the label at the left; a menu field raised with a down arrow (`::after`); a scroll bar's trough with two arrows at each end and a 48-point knob carrying three grip lines (`::after`); a status bar's label and text above the blue bar; tabs with slanted corners joined to the panel; boxes etched with the label on the edge; the colour control's four ramps its `::before` |
+| Alerts | `BAlert` (dialog, `variant: alert`) | `min(360px, 100%)` wide, the strip `::before` at the left, the icon (`alert-info`, `alert-idea`, `alert-warning`, `alert-stop`) absolute over it, no title, the buttons at the bottom right |
+
+The period (R-PACK-031): `palette` `truecolor`; 31 glyphs and the core icons for documents, folders,
+applications, volumes, the Trash, home, the web, mail, settings, the alerts, people, the terminal, editing, media,
+the clock, books, the chevrons and arrows, minus and plus and the check mark mapped to them; no magnifier (a search
+field is a plain text control), `text` for the rest and `photo` pictures. The end of `pack.css` draws a segmented
+picker as radio buttons, a switch as a check box and a toast as a centred alert; no shared example needed a
+variant or an omission. The gallery examples, all with `packs: ["beos"]`, device `desktop` and chrome `none`, are
+`shared/patterns/beos-desktop.mockitdown` (also the conformance case `beos-screen`), `beos-running.mockitdown`
+(NetPositive, StyledEdit and the Be menu open) and `beos-mediaplayer.mockitdown` (MediaPlayer and Pulse); the
+example-site page `python/examples/site/docs/retro/beos.md` shows all three and the controls. The Be menu draws the
+BeOS logo, so the pack declares its trademark notice. A pattern paints a picture's colours with `.fill("#rrggbb")`;
+`Color(hex:)` passed to `.fill` draws nothing (the argument is read as a `Color` view). Tests: IT-75, IT-77, IT-78.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -449,3 +481,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.93 | 2026-11-29 | Atari ST GEM: the `gem` pack, its glyphs, period, examples and trademark notice (R-PACK-022, R-PACK-008.C13, #67) |
 | 0.3.94 | 2026-11-29 | GEOS on the Commodore 64: the `geos` pack, its glyphs, period, examples and trademark notice (R-PACK-023, R-PACK-008.C13, #68) |
 | 0.3.95 | 2026-11-29 | RISC OS 3: the `riscos` pack, its glyphs, period, examples and trademark notice (R-PACK-024, R-PACK-008.C13, #69) |
+| 0.3.96 | 2026-11-29 | BeOS R5 section: devices, tokens, the Deskbar and the BeOS logo, the tab, Tracker views, controls, alerts, period and examples; twenty packs with a notice (#70) |

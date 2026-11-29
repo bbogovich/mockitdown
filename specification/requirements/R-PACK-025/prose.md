@@ -1,4 +1,8 @@
-**Requirement.** BeOS pack (F-3.C13, SRC-18#refs).
+**Requirement.** BeOS pack (F-3.C13, SRC-18#refs). As built (#70): the 1024 × 768 screen in 32-bit colour with
+the blue desktop, the Deskbar at the top right with the real BeOS logo (Be on blue, OS on red) on its Be menu and
+the tray with the clock below it, as the R5 Deskbar shows them; windows with the yellow tab of the focus; the
+Tracker's list and icon views; the Interface Kit's controls; three examples (the desktop, NetPositive and
+StyledEdit with the Be menu open, MediaPlayer with Pulse).
 
 **Verification.** TC-1 (automated: definition, tokens, rendering, generated reference and gallery,
 conformance, key colours and parts), TC-M1 (visual comparison with the real system).

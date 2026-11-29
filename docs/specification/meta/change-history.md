@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.7 | 2026-11-29 | `PACK.1`, `PACK.5` | beos pack (BeOS R5) as built (#70): R-PACK-025 devices, bezel, colour tokens, tab, Deskbar with the BeOS logo, controls, Tracker views and alerts, elements, examples, period, logo and notice; R-PACK-008.C13 beos |
 | 0.19.6 | 2026-11-29 | `PACK.1`, `PACK.5` | riscos pack (RISC OS 3.11, Acorn) as built (#69): R-PACK-024 devices, bezel, Wimp colour tokens, icon bar places, window furniture and focus, menus, save box and controls, elements, examples, period, Acorn logo and notice; R-PACK-008.C13 riscos |
 | 0.19.5 | 2026-11-29 | `PACK.1`, `PACK.5` | geos pack (GEOS 64, Commodore 64) as built (#68): R-PACK-023 devices, border, tokens, deskTop places, notepad, dialog boxes, menus, elements, examples, period, Commodore logo and notice; R-PACK-008.C13 geos |
 | 0.19.4 | 2026-11-29 | `PACK.1`, `PACK.5` | gem pack (Atari ST GEM) as built (#67): R-PACK-022 devices, tokens, icons, inactive windows, elements, examples, period, logo and notice; R-PACK-008.C13 gem |
