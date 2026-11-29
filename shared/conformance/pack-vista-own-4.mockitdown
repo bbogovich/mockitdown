@@ -1,5 +1,21 @@
-// vista own elements: MenuBarItem, MonthCalendar, MultilineTextBox, NavigationBar, NavigationPane, NotesGadget, NotificationArea, OptionButton, PasswordBox, PowerButton, PowerMenuButton, ProgressBar
+// vista own elements: LockButton, MainInstruction, MediaPlayer, MenuBar, MenuBarItem, MonthCalendar, MultilineTextBox, NavigationBar, NavigationPane, NotesGadget, NotificationArea, OptionButton
 VStack(alignment: .leading, spacing: 12) {
+  LockButton("Label")
+  MainInstruction("Content")
+  MediaPlayer("Windows Media Player") {
+  PlayerTabs {
+    PlayerTab("Now Playing")
+    PlayerTab("Library").selected()
+  }
+  Spacer()
+  TransportBar {
+    TransportButton(systemImage: "stop")
+    TransportButton(systemImage: "play").variant(.large)
+    TransportButton(systemImage: "next")
+  }
+}
+.frame(width: 300, height: 180)
+  MenuBar() { Button("Save"); Button("Share") }
   MenuBarItem("Label")
   MonthCalendar()
   MultilineTextBox("Text")
@@ -8,9 +24,5 @@ VStack(alignment: .leading, spacing: 12) {
   NotesGadget("Text")
   NotificationArea() { Text("Content"); Button("Action") }
   OptionButton("Label")
-  PasswordBox("Placeholder")
-  PowerButton("Label")
-  PowerMenuButton("Label")
-  ProgressBar("Label")
 }
 .padding()

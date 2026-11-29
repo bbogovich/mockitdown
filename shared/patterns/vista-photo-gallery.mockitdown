@@ -1,0 +1,108 @@
+// Windows Photo Gallery (2007): the pictures of All Pictures and Videos grouped by the date they were taken, the
+// navigation tree (All Pictures and Videos, Recently Imported, Tags, Date Taken, Ratings, Folders), the blue command
+// bar File, Fix, Info, Print, E-mail, Burn, Make a Movie and Open, and the controls along the bottom with the round
+// blue Play Slide Show between Previous and Next. The pictures are drawn by the pack, never photographs.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 42)
+    Window("All Pictures and Videos - Windows Photo Gallery", systemImage: "photo.gallery") {
+      NavigationBar {
+        BackButton()
+        ForwardButton()
+        Spacer()
+        SearchBox()
+      }
+      CommandBar {
+        CommandButton("File", dropdown: true)
+        CommandButton("Fix", systemImage: "fix")
+        CommandButton("Info", systemImage: "info")
+        CommandButton("Print", systemImage: "printer", dropdown: true)
+        CommandButton("E-mail", systemImage: "email")
+        CommandButton("Burn", systemImage: "burn", dropdown: true)
+        CommandButton("Make a Movie", systemImage: "make.movie")
+        CommandButton("Open", systemImage: "open", dropdown: true)
+      }
+      HStack(spacing: 0) {
+        TreeView {
+          TreeViewItem("All Pictures and Videos", systemImage: "photo.gallery", expanded: true) {
+            TreeViewItem("Pictures", systemImage: "photo").selected()
+            TreeViewItem("Videos", systemImage: "video")
+          }
+          TreeViewItem("Recently Imported", systemImage: "folder")
+          TreeViewItem("Tags", systemImage: "tag", expanded: true) {
+            TreeViewItem("Create a New Tag", systemImage: "tag")
+            TreeViewItem("Holiday", systemImage: "tag")
+            TreeViewItem("Garden", systemImage: "tag")
+          }
+          TreeViewItem("Date Taken", systemImage: "date.taken")
+          TreeViewItem("Ratings", systemImage: "rating")
+          TreeViewItem("Folders", systemImage: "folder")
+        }
+        .frame(width: 180)
+        .frame(maxHeight: .infinity)
+        VStack(alignment: .leading, spacing: 6) {
+          GroupHeader("2007 - 6 items")
+          IconView {
+            Thumbnail("Lighthouse").variant(.sea)
+            Thumbnail("Dunes").variant(.desert)
+            Thumbnail("First snow").variant(.winter)
+            Thumbnail("Tulips").variant(.flower)
+            Thumbnail("Ridge trail").variant(.hills)
+            Thumbnail("Maple walk").variant(.autumn)
+          }
+          GroupHeader("2006 - 4 items")
+          IconView {
+            Thumbnail("Harbor at dawn").variant(.sea)
+            Thumbnail("Orchard").variant(.hills)
+            Thumbnail("Leaves").variant(.autumn)
+            Thumbnail("Frozen pond").variant(.winter)
+          }
+          Spacer()
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      TransportBar {
+        TransportButton(systemImage: "zoom")
+        TransportButton(systemImage: "actual.size")
+        Divider()
+        TransportButton(systemImage: "previous")
+        TransportButton(systemImage: "slide.show").variant(.large)
+        TransportButton(systemImage: "next")
+        Divider()
+        TransportButton(systemImage: "rotate.left")
+        TransportButton(systemImage: "rotate.right")
+        Divider()
+        TransportButton(systemImage: "delete.item")
+      }
+    }
+    .frame(width: 756, height: 680)
+    .position(x: 492, y: 366)
+    GadgetSidebar {
+      ClockGadget("")
+      SlideShowGadget {
+        Thumbnail().variant(.sea)
+      }
+      FeedGadget("View headlines")
+      Spacer()
+    }
+    .frame(width: 150, height: 738)
+    .position(x: 949, y: 369)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartOrb()
+    QuickLaunch {
+      IconButton("show.desktop")
+      IconButton("switch.windows")
+    }
+    TaskbarButton("All Pictures and Videos - Windows Photo Gallery", systemImage: "photo.gallery").selected()
+    NotificationArea {
+      TrayIcon("wifi")
+      TrayIcon("volume")
+      TrayIcon("security")
+      Clock("11:20 AM")
+    }
+  }
+}

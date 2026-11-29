@@ -1,10 +1,20 @@
-// vista own elements: TreeView, TreeViewItem, UpDown, WeatherGadget, Window, Wizard
+// vista own elements: StatusBar, StatusBarPanel, SysLink, TabControl, TabPage, TaskDialog, Taskbar, TaskbarButton, TextBox, Thumbnail, ToolBar, ToolBarButton
 VStack(alignment: .leading, spacing: 12) {
-  TreeView() { TreeItem("Folder") { TreeItem("File") } }
-  TreeViewItem("Label")
-  UpDown("Label")
-  WeatherGadget("Label", 60)
-  Window("Title") { Text("Content"); Button("Action") }
-  Wizard("Title") { Text("Content"); Button("Action") }
+  StatusBar() { Text("Content"); Button("Action") }
+  StatusBarPanel("Content")
+  SysLink("Label")
+  TabControl() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TabView { TabPage("Inbox") { Text("Inbox content") }; TabPage("Archive") { Text("Archive content") } }
+  TaskDialog("Title") { Text("Content"); Button("Action") }
+  Taskbar() { Text("Content"); Button("Action") }
+  TaskbarButton("Label")
+  TextBox("Placeholder")
+  Thumbnail("Harbor at dawn").variant(.sea)
+  ToolBar() {
+  ToolBarButton("Reply", systemImage: "reply")
+  ToolBarButton("Forward", systemImage: "forward.mail")
+}
+.frame(width: 240)
+  ToolBarButton("Reply", systemImage: "reply")
 }
 .padding()

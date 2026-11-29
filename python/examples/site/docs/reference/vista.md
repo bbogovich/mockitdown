@@ -4,7 +4,7 @@
 
 **Imitates:** Windows Vista / Windows 7 · Aero Glass (common controls v6, Explorer, Task Dialog, UAC) Windows Vista (2007) – Windows 7 (2009) · **Pack id:** `vista` · **Selected by:** `pack="vista"`, `import WindowsVista`, `import Vista`, `import Aero`, `import Windows7` · **Default device:** desktop (window chrome)
 
-78 own elements, plus 134 core elements in this pack's style.
+96 own elements, plus 134 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -59,9 +59,9 @@ Balloon("Text") { Text("Content"); Button("Action") }
 
 ### `BrandGlyph`
 
-Neutral glyph standing in for the system logo
+The Windows flag (ADR-16.D1) of the Welcome Center and About boxes, masked from SVG in the pack stylesheet
 
-<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;flag&quot;</code></p>
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;windowsLogo&quot;</code></p>
 
 ```mockitdown pack="vista" device="fit" source="true"
 BrandGlyph()
@@ -129,7 +129,7 @@ Clock()
 
 ### `ClockGadget`
 
-Analog clock gadget (hands at 10:10); the text is the caption under the face
+Analog clock gadget (hands at 10:10); the text is the caption under the face, empty for none
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
@@ -187,7 +187,7 @@ CommandButton("Label")
 
 Task dialog command link: green arrow, title and subtitle:
 
-<p class="ref-props">role <code>listitem</code> · arguments <code>title</code> · defaults <code>systemImage: &quot;arrow.right&quot;</code></p>
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code> · defaults <code>systemImage: &quot;command.arrow&quot;</code></p>
 
 ```mockitdown pack="vista" device="fit" source="true"
 CommandLink("Title")
@@ -255,7 +255,7 @@ DefaultButton("Label")
 
 ### `Desktop`
 
-The desktop with an aurora-like wallpaper; place windows, icons and gadgets with .position(x:y:)
+The desktop with the aurora wallpaper drawn in the stylesheet; place windows, icons and the Sidebar with .position(x:y:)
 
 <p class="ref-props">role <code>canvas</code></p>
 
@@ -325,6 +325,23 @@ DialogFooter() { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `DriveTile`
+
+A drive in Computer: its icon, name, the capacity bar and the free space: DriveTile("Local Disk (C:)", subtitle: "14.2 GB free of 30.0 GB", systemImage: "drive") { ProgressBar(value: 0.53) }
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+DriveTile("Local Disk (C:)", subtitle: "14.2 GB free of 30.0 GB", systemImage: "drive") {
+  ProgressBar(value: 0.53)
+}
+.frame(width: 240)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `DropDownList`
 
 Drop-down list drawn as a glossy button
@@ -361,6 +378,20 @@ FavoriteLink("Documents", systemImage: "folder")
 
 ```mockitdown pack="vista" device="fit" source="true"
 FavoriteLink("Label")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FeedGadget`
+
+The Feed Headlines gadget: the dark panel with the feed symbol
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>content: &quot;View headlines&quot;</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+FeedGadget("View headlines")
 ```
 
 </div>
@@ -414,12 +445,26 @@ Frame("Title") { Text("Content"); Button("Action") }
 
 ### `GadgetSidebar`
 
-The translucent Sidebar strip holding gadgets
+The translucent Sidebar along the right edge: ClockGadget, SlideShowGadget, FeedGadget…
 
 <p class="ref-props">role <code>vstack</code></p>
 
 ```mockitdown pack="vista" device="fit" source="true"
 GadgetSidebar() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `GroupHeader`
+
+A group heading of Explorer's views, blue with the rule after it: GroupHeader("Hard Disk Drives (1)")
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+GroupHeader("Hard Disk Drives (1)").frame(width: 260)
 ```
 
 </div>
@@ -506,6 +551,32 @@ The big blue (#003399) main instruction of a task dialog or Aero wizard
 
 ```mockitdown pack="vista" device="fit" source="true"
 MainInstruction("Content")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MediaPlayer`
+
+Windows Media Player 11: the black glass frame, the tabs, the library and the transport along the bottom. MediaPlayer("Windows Media Player") { PlayerTabs {…} … TransportBar {…} }
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+MediaPlayer("Windows Media Player") {
+  PlayerTabs {
+    PlayerTab("Now Playing")
+    PlayerTab("Library").selected()
+  }
+  Spacer()
+  TransportBar {
+    TransportButton(systemImage: "stop")
+    TransportButton(systemImage: "play").variant(.large)
+    TransportButton(systemImage: "next")
+  }
+}
+.frame(width: 300, height: 180)
 ```
 
 </div>
@@ -652,6 +723,71 @@ PasswordBox("Placeholder")
 
 <div class="ref-card" markdown>
 
+### `PlayerTab`
+
+A tab of the player, its arrow below; .selected() lit
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+PlayerTab("Library").selected()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PlayerTabs`
+
+The player's tabs along its top: PlayerTab("Now Playing") … PlayerTab("Media Guide")
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+PlayerTabs() {
+  PlayerTab("Now Playing")
+  PlayerTab("Library").selected()
+  PlayerTab("Rip")
+}
+.frame(width: 280)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Playlist`
+
+The player's List pane: Playlist("Unsaved List") { PlaylistItem(…) }
+
+<p class="ref-props">role <code>list</code> · arguments <code>title</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+Playlist("Unsaved List") {
+  PlaylistItem("Harbour Lights").selected()
+  PlaylistItem("Northern Road")
+}
+.frame(width: 200)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PlaylistItem`
+
+A song of the list; .selected() is the one playing
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+PlaylistItem("Harbour Lights", subtitle: "3:42").selected()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `PowerButton`
 
 Red power (sleep) button
@@ -674,6 +810,25 @@ The arrow opening the shut-down menu
 
 ```mockitdown pack="vista" device="fit" source="true"
 PowerMenuButton("Label")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PreviewPane`
+
+Windows Mail's preview: the header band (PropertyRow From:, To:, Subject:) over the message
+
+<p class="ref-props">role <code>vstack</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+PreviewPane(spacing: 0) {
+  PropertyRow("From:", "Sam Lee")
+  PropertyRow("Subject:", "Picnic")
+  Text("See you at noon.")
+}
+.frame(width: 260)
 ```
 
 </div>
@@ -757,6 +912,20 @@ RadioButtonList("Label", options: ["Small", "Medium", "Large"], selection: "Medi
 
 <div class="ref-card" markdown>
 
+### `RefreshButton`
+
+The refresh button at the right end of the address bar
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>iconOnly: True</code>, <code>label: &quot;Refresh&quot;</code>, <code>systemImage: &quot;refresh&quot;</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+RefreshButton()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `SearchBox`
 
 Explorer search box (italic prompt, magnifier at the right)
@@ -771,11 +940,41 @@ SearchBox()
 
 <div class="ref-card" markdown>
 
+### `SeekBar`
+
+The player's thin seek bar above the transport: SeekBar(value: 40, in: 0...100)
+
+<p class="ref-props">role <code>slider</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+SeekBar(value: 40, in: 0...100).frame(width: 240)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `SlideShowGadget`
+
+The Slide Show gadget: a framed Thumbnail on the Sidebar
+
+<p class="ref-props">role <code>vstack</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+SlideShowGadget() {
+  Thumbnail().variant(.autumn)
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `StartButton`
 
 Alias of StartOrb
 
-<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;flag&quot;</code></p>
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;start&quot;</code></p>
 
 ```mockitdown pack="vista" device="fit" source="true"
 StartButton("Label")
@@ -787,7 +986,7 @@ StartButton("Label")
 
 ### `StartMenu`
 
-Glass Start menu: StartMenu("Alex", avatar:, avatarImage:) { StartMenuPrograms{…} StartMenuPlaces{…} }
+Glass Start menu: StartMenu("Nathan", systemImage: "user.picture") { StartMenuPrograms{…} StartMenuPlaces{…} } — the user's picture framed above its top edge
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
@@ -801,7 +1000,7 @@ StartMenu("Title") { Text("Content"); Button("Action") }
 
 ### `StartMenuItem`
 
-StartMenuItem("Internet", subtitle: "Web browser", systemImage: "globe")
+StartMenuItem("Internet", subtitle: "Internet Explorer", systemImage: "internet") — submenu: true draws the ▸ of Recent Items
 
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
 
@@ -843,9 +1042,9 @@ StartMenuPrograms() { Text("Content"); Button("Action") }
 
 ### `StartOrb`
 
-The round glossy Start orb with a neutral glyph; .selected() while the menu is open
+The round glass Start orb with the Windows flag (ADR-16.D1); .selected() while the Start menu is open
 
-<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;flag&quot;</code></p>
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;start&quot;</code></p>
 
 ```mockitdown pack="vista" device="fit" source="true"
 StartOrb("Label")
@@ -993,6 +1192,59 @@ TextBox("Placeholder")
 
 </div>
 
+<div class="ref-card ref-card--wide" markdown>
+
+### `Thumbnail`
+
+A picture's thumbnail, drawn in the stylesheet (never a photograph), its name below: Thumbnail("Harbor at dawn").variant(.sea \| .hills \| .autumn \| .flower \| .desert \| .winter)
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>variant: &quot;sea&quot;</code> · variants <code>sea</code>, <code>hills</code>, <code>autumn</code>, <code>flower</code>, <code>desert</code>, <code>winter</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { Thumbnail("Harbor at dawn").variant(.sea).variant("sea"); Text("sea").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Thumbnail("Harbor at dawn").variant(.sea).variant("hills"); Text("hills").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Thumbnail("Harbor at dawn").variant(.sea).variant("autumn"); Text("autumn").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Thumbnail("Harbor at dawn").variant(.sea).variant("flower"); Text("flower").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Thumbnail("Harbor at dawn").variant(.sea).variant("desert"); Text("desert").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Thumbnail("Harbor at dawn").variant(.sea).variant("winter"); Text("winter").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `ToolBar`
+
+Windows Mail's light toolbar: ToolBarButton("Reply", systemImage: "reply")…
+
+<p class="ref-props">role <code>toolbar</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+ToolBar() {
+  ToolBarButton("Reply", systemImage: "reply")
+  ToolBarButton("Forward", systemImage: "forward.mail")
+}
+.frame(width: 240)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `ToolBarButton`
+
+A toolbar button: icon then label, glass on hover
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;toolbar&quot;</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+ToolBarButton("Reply", systemImage: "reply")
+```
+
+</div>
+
 <div class="ref-card" markdown>
 
 ### `ToolTip`
@@ -1017,6 +1269,43 @@ Slider: TrackBar(value: 30, in: 0...100, ticks: 10)
 
 ```mockitdown pack="vista" device="fit" source="true"
 TrackBar()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `TransportBar`
+
+The player's black glass controls: round TransportButtons and the volume
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+TransportBar() {
+  TransportButton(systemImage: "stop")
+  TransportButton(systemImage: "previous")
+  TransportButton(systemImage: "play").variant(.large)
+  TransportButton(systemImage: "next")
+}
+.frame(width: 240)
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `TransportButton`
+
+A round player button: TransportButton(systemImage: "next") · .variant(.large) the blue Play orb
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>iconOnly: True</code>, <code>variant: &quot;transport&quot;</code> · variants <code>transport</code>, <code>large</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { TransportButton(systemImage: "play").variant(.large).variant("transport"); Text("transport").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { TransportButton(systemImage: "play").variant(.large).variant("large"); Text("large").font(.caption).foregroundStyle(.secondary) }
+}
 ```
 
 </div>
@@ -1106,6 +1395,20 @@ HStack(alignment: .top, spacing: 24) {
   VStack(alignment: .leading, spacing: 4) { Window("Title") { Text("Content"); Button("Action") }.variant("dialog"); Text("dialog").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 4) { Window("Title") { Text("Content"); Button("Action") }.variant("tool"); Text("tool").font(.caption).foregroundStyle(.secondary) }
 }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `WindowsLogo`
+
+The Windows flag (ADR-16.D1): four waving panes in red, green, blue and yellow, masked from SVG in the pack stylesheet
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;windowsLogo&quot;</code>, <code>variant: &quot;logo&quot;</code></p>
+
+```mockitdown pack="vista" device="fit" source="true"
+WindowsLogo()
 ```
 
 </div>
@@ -2859,4 +3162,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.
+Microsoft, Windows, the Windows logo, Windows Vista, Aero, Windows Media, Internet Explorer and Windows Mail are trademarks of the Microsoft group of companies.

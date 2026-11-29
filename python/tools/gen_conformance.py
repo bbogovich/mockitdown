@@ -289,6 +289,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "macos9-screen": "macos9-desktop",  # R-PACK-008.C28
     "aqua-screen": "aqua-desktop",  # R-PACK-008.C32
     "winxp-screen": "winxp-desktop",  # R-PACK-008.C34
+    "vista-screen": "vista-desktop",  # R-PACK-008.C36
     "cde-screen": "cde-desktop",  # R-PACK-008.C30
     "irix-screen": "irix-desktop",  # R-PACK-033.C12
 }

@@ -1,0 +1,149 @@
+// Windows Vista with applications running: the Pictures folder in Windows Explorer and Windows Media Player behind
+// Windows Photo Gallery. Only the front window is active: its glass frame deeper and its Close button red, the
+// others' frames pale; the taskbar holds a button for each window, Windows Photo Gallery's pressed.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 42)
+    Window("Pictures", systemImage: "pictures") {
+      NavigationBar {
+        BackButton()
+        ForwardButton()
+        BreadcrumbBar(["Nathan", "Pictures"])
+        RefreshButton()
+        SearchBox()
+      }
+      CommandBar {
+        CommandButton("Organize", systemImage: "organize", dropdown: true)
+        CommandButton("Views", systemImage: "views", dropdown: true)
+        CommandButton("Slide Show", systemImage: "slide.show")
+      }
+      HStack(spacing: 0) {
+        NavigationPane("Favorite Links") {
+          FavoriteLink("Documents", systemImage: "documents")
+          FavoriteLink("Pictures", systemImage: "pictures").selected()
+          FavoriteLink("Music", systemImage: "music")
+        }
+        IconView {
+          Thumbnail("Harbor at dawn").variant(.sea)
+          Thumbnail("Maple walk").variant(.autumn)
+          Thumbnail("Garden").variant(.flower)
+          Thumbnail("Ridge trail").variant(.hills)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .variant(.inactive)
+    .frame(width: 520, height: 360)
+    .position(x: 370, y: 214)
+    MediaPlayer("Windows Media Player") {
+      PlayerTabs {
+        PlayerTab("Now Playing")
+        PlayerTab("Library").selected()
+        PlayerTab("Rip")
+        PlayerTab("Burn")
+      }
+      HStack(spacing: 0) {
+        Thumbnail().variant(.hills).frame(width: 96)
+        VStack(alignment: .leading, spacing: 2) {
+          Text("**Harbour Lights**")
+          Text("The Lanterns")
+          Text("Northern Road")
+          Spacer()
+        }
+        .padding(8)
+        Spacer()
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      SeekBar(value: 35, in: 0...100)
+      TransportBar {
+        TransportButton(systemImage: "stop")
+        TransportButton(systemImage: "previous")
+        TransportButton(systemImage: "pause").variant(.large)
+        TransportButton(systemImage: "next")
+        TransportButton(systemImage: "mute")
+      }
+    }
+    .variant(.inactive)
+    .frame(width: 420, height: 284)
+    .position(x: 650, y: 178)
+    Window("All Pictures and Videos - Windows Photo Gallery", systemImage: "photo.gallery") {
+      NavigationBar {
+        BackButton()
+        ForwardButton()
+        Spacer()
+        SearchBox()
+      }
+      CommandBar {
+        CommandButton("File", dropdown: true)
+        CommandButton("Fix", systemImage: "fix")
+        CommandButton("Info", systemImage: "info")
+        CommandButton("Print", systemImage: "printer", dropdown: true)
+        CommandButton("E-mail", systemImage: "email")
+      }
+      HStack(spacing: 0) {
+        TreeView {
+          TreeViewItem("All Pictures and Videos", systemImage: "photo.gallery", expanded: true) {
+            TreeViewItem("Pictures", systemImage: "photo").selected()
+            TreeViewItem("Videos", systemImage: "video")
+          }
+          TreeViewItem("Tags", systemImage: "tag")
+          TreeViewItem("Date Taken", systemImage: "date.taken")
+        }
+        .frame(width: 160)
+        .frame(maxHeight: .infinity)
+        VStack(alignment: .leading, spacing: 6) {
+          GroupHeader("2007 - 4 items")
+          IconView {
+            Thumbnail("Lighthouse").variant(.sea)
+            Thumbnail("Dunes").variant(.desert)
+            Thumbnail("First snow").variant(.winter)
+            Thumbnail("Tulips").variant(.flower)
+          }
+          Spacer()
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      TransportBar {
+        TransportButton(systemImage: "zoom")
+        TransportButton(systemImage: "previous")
+        TransportButton(systemImage: "slide.show").variant(.large)
+        TransportButton(systemImage: "next")
+        TransportButton(systemImage: "rotate.left")
+        TransportButton(systemImage: "rotate.right")
+        TransportButton(systemImage: "delete.item")
+      }
+    }
+    .frame(width: 580, height: 410)
+    .position(x: 420, y: 526)
+    GadgetSidebar {
+      ClockGadget("")
+      SlideShowGadget {
+        Thumbnail().variant(.flower)
+      }
+      FeedGadget("View headlines")
+      Spacer()
+    }
+    .frame(width: 150, height: 738)
+    .position(x: 949, y: 369)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartOrb()
+    QuickLaunch {
+      IconButton("show.desktop")
+      IconButton("switch.windows")
+    }
+    TaskbarButton("Pictures", systemImage: "pictures")
+    TaskbarButton("Windows Media Player", systemImage: "media.player")
+    TaskbarButton("All Pictures and Videos - Windows Photo Gallery", systemImage: "photo.gallery").selected()
+    NotificationArea {
+      TrayIcon("wifi")
+      TrayIcon("volume")
+      TrayIcon("security")
+      Clock("3:14 PM")
+    }
+  }
+}

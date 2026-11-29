@@ -1,0 +1,97 @@
+// Windows Mail (2007), Outlook Express's successor in Windows Vista: the menus File, Edit, View, Tools, Message and
+// Help, the light toolbar (Create Mail, Reply, Reply All, Forward, Send/Receive, Contacts, Windows Calendar) with the
+// search box, the folders of Local Folders and Microsoft Communities, the Inbox with the unread messages in bold, the
+// preview pane with its header band, and the status bar. Every person and message is invented.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 42)
+    Window("Inbox - Windows Mail", systemImage: "windows.mail") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("View")
+        MenuBarItem("Tools")
+        MenuBarItem("Message")
+        MenuBarItem("Help")
+      }
+      ToolBar {
+        ToolBarButton("Create Mail", systemImage: "create.mail", dropdown: true)
+        Divider()
+        ToolBarButton("Reply", systemImage: "reply")
+        ToolBarButton("Reply All", systemImage: "reply.all")
+        ToolBarButton("Forward", systemImage: "forward.mail")
+        Divider()
+        ToolBarButton("Send/Receive", systemImage: "send.receive", dropdown: true)
+        ToolBarButton("Contacts", systemImage: "contacts")
+        ToolBarButton("Windows Calendar", systemImage: "calendar")
+        Spacer()
+        SearchBox()
+      }
+      HStack(spacing: 0) {
+        TreeView {
+          TreeViewItem("Local Folders", systemImage: "local.folders", expanded: true) {
+            TreeViewItem("**Inbox (2)**", systemImage: "inbox").selected()
+            TreeViewItem("Outbox", systemImage: "outbox")
+            TreeViewItem("Sent Items", systemImage: "sent.items")
+            TreeViewItem("Deleted Items", systemImage: "deleted.items")
+            TreeViewItem("Drafts", systemImage: "drafts")
+            TreeViewItem("Junk E-mail", systemImage: "junk.mail")
+          }
+          TreeViewItem("Microsoft Communities", systemImage: "communities")
+        }
+        .frame(width: 190)
+        .frame(maxHeight: .infinity)
+        VStack(spacing: 0) {
+          ListView(columns: ["From", "Subject", "Received"], sortColumn: 2, selectedRows: [0]) {
+            TableRow { Text("**Dana Whitfield**"); Text("**Saturday's picnic**"); Text("**5/19/2007 9:41 AM**") }
+            TableRow { Text("**Garden Club**"); Text("**June newsletter**"); Text("**5/19/2007 8:02 AM**") }
+            TableRow { Text("Sam Okafor"); Text("Photos from the lake"); Text("5/18/2007 7:55 PM") }
+            TableRow { Text("Harbor Library"); Text("Your books are due"); Text("5/17/2007 10:12 AM") }
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          PreviewPane(spacing: 0) {
+            PropertyRow("From:", "Dana Whitfield")
+            PropertyRow("To:", "Nathan")
+            PropertyRow("Subject:", "Saturday's picnic")
+            Text("Hi Nathan, we are meeting at the park by the harbor at noon. Bring the blue blanket and the kite!")
+            Spacer()
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      StatusBar {
+        StatusBarPanel("4 message(s), 2 unread")
+        StatusBarPanel("Working Online").frame(width: 130)
+      }
+    }
+    .frame(width: 756, height: 680)
+    .position(x: 492, y: 366)
+    GadgetSidebar {
+      ClockGadget("")
+      SlideShowGadget {
+        Thumbnail().variant(.winter)
+      }
+      FeedGadget("View headlines")
+      Spacer()
+    }
+    .frame(width: 150, height: 738)
+    .position(x: 949, y: 369)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartOrb()
+    QuickLaunch {
+      IconButton("show.desktop")
+      IconButton("switch.windows")
+    }
+    TaskbarButton("Inbox - Windows Mail", systemImage: "windows.mail").selected()
+    NotificationArea {
+      TrayIcon("wifi")
+      TrayIcon("volume")
+      TrayIcon("security")
+      Clock("9:52 AM")
+    }
+  }
+}

@@ -12,7 +12,7 @@
  "device": "desktop",
  "chrome": "window",
  "group": "Retro",
- "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
+ "trademarks": "Microsoft, Windows, the Windows logo, Windows Vista, Aero, Windows Media, Internet Explorer and Windows Mail are trademarks of the Microsoft group of companies.",
  "elements": [
   {
    "name": "AllProgramsButton",
@@ -67,10 +67,10 @@
     "name"
    ],
    "defaults": {
-    "name": "flag"
+    "name": "windowsLogo"
    },
    "variants": [],
-   "doc": "Neutral glyph standing in for the system logo",
+   "doc": "The Windows flag (ADR-16.D1) of the Welcome Center and About boxes, masked from SVG in the pack stylesheet",
    "own": true,
    "sample": "BrandGlyph()",
    "variants_sample": null
@@ -137,7 +137,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "Analog clock gadget (hands at 10:10); the text is the caption under the face",
+   "doc": "Analog clock gadget (hands at 10:10); the text is the caption under the face, empty for none",
    "own": true,
    "sample": "ClockGadget(\"Content\")",
    "variants_sample": null
@@ -188,7 +188,7 @@
     "title"
    ],
    "defaults": {
-    "systemImage": "arrow.right"
+    "systemImage": "command.arrow"
    },
    "variants": [],
    "doc": "Task dialog command link: green arrow, title and subtitle:",
@@ -256,7 +256,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "The desktop with an aurora-like wallpaper; place windows, icons and gadgets with .position(x:y:)",
+   "doc": "The desktop with the aurora wallpaper drawn in the stylesheet; place windows, icons and the Sidebar with .position(x:y:)",
    "own": true,
    "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
    "variants_sample": null
@@ -312,6 +312,19 @@
    "variants_sample": null
   },
   {
+   "name": "DriveTile",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A drive in Computer: its icon, name, the capacity bar and the free space: DriveTile(\"Local Disk (C:)\", subtitle: \"14.2 GB free of 30.0 GB\", systemImage: \"drive\") { ProgressBar(value: 0.53) }",
+   "own": true,
+   "sample": "DriveTile(\"Local Disk (C:)\", subtitle: \"14.2 GB free of 30.0 GB\", systemImage: \"drive\") {\n  ProgressBar(value: 0.53)\n}\n.frame(width: 240)",
+   "variants_sample": null
+  },
+  {
    "name": "DropDownList",
    "role": "select",
    "params": [
@@ -353,6 +366,21 @@
    "doc": "FavoriteLink(\"Documents\", systemImage: \"folder\")",
    "own": true,
    "sample": "FavoriteLink(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "FeedGadget",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "content": "View headlines"
+   },
+   "variants": [],
+   "doc": "The Feed Headlines gadget: the dark panel with the feed symbol",
+   "own": true,
+   "sample": "FeedGadget(\"View headlines\")",
    "variants_sample": null
   },
   {
@@ -406,9 +434,22 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "The translucent Sidebar strip holding gadgets",
+   "doc": "The translucent Sidebar along the right edge: ClockGadget, SlideShowGadget, FeedGadget…",
    "own": true,
    "sample": "GadgetSidebar() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "GroupHeader",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A group heading of Explorer's views, blue with the rule after it: GroupHeader(\"Hard Disk Drives (1)\")",
+   "own": true,
+   "sample": "GroupHeader(\"Hard Disk Drives (1)\").frame(width: 260)",
    "variants_sample": null
   },
   {
@@ -486,6 +527,19 @@
    "doc": "The big blue (#003399) main instruction of a task dialog or Aero wizard",
    "own": true,
    "sample": "MainInstruction(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MediaPlayer",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Windows Media Player 11: the black glass frame, the tabs, the library and the transport along the bottom. MediaPlayer(\"Windows Media Player\") { PlayerTabs {…} … TransportBar {…} }",
+   "own": true,
+   "sample": "MediaPlayer(\"Windows Media Player\") {\n  PlayerTabs {\n    PlayerTab(\"Now Playing\")\n    PlayerTab(\"Library\").selected()\n  }\n  Spacer()\n  TransportBar {\n    TransportButton(systemImage: \"stop\")\n    TransportButton(systemImage: \"play\").variant(.large)\n    TransportButton(systemImage: \"next\")\n  }\n}\n.frame(width: 300, height: 180)",
    "variants_sample": null
   },
   {
@@ -617,6 +671,56 @@
    "variants_sample": null
   },
   {
+   "name": "PlayerTab",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A tab of the player, its arrow below; .selected() lit",
+   "own": true,
+   "sample": "PlayerTab(\"Library\").selected()",
+   "variants_sample": null
+  },
+  {
+   "name": "PlayerTabs",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The player's tabs along its top: PlayerTab(\"Now Playing\") … PlayerTab(\"Media Guide\")",
+   "own": true,
+   "sample": "PlayerTabs() {\n  PlayerTab(\"Now Playing\")\n  PlayerTab(\"Library\").selected()\n  PlayerTab(\"Rip\")\n}\n.frame(width: 280)",
+   "variants_sample": null
+  },
+  {
+   "name": "Playlist",
+   "role": "list",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The player's List pane: Playlist(\"Unsaved List\") { PlaylistItem(…) }",
+   "own": true,
+   "sample": "Playlist(\"Unsaved List\") {\n  PlaylistItem(\"Harbour Lights\").selected()\n  PlaylistItem(\"Northern Road\")\n}\n.frame(width: 200)",
+   "variants_sample": null
+  },
+  {
+   "name": "PlaylistItem",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A song of the list; .selected() is the one playing",
+   "own": true,
+   "sample": "PlaylistItem(\"Harbour Lights\", subtitle: \"3:42\").selected()",
+   "variants_sample": null
+  },
+  {
    "name": "PowerButton",
    "role": "button",
    "params": [
@@ -646,6 +750,17 @@
    "doc": "The arrow opening the shut-down menu",
    "own": true,
    "sample": "PowerMenuButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "PreviewPane",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Windows Mail's preview: the header band (PropertyRow From:, To:, Subject:) over the message",
+   "own": true,
+   "sample": "PreviewPane(spacing: 0) {\n  PropertyRow(\"From:\", \"Sam Lee\")\n  PropertyRow(\"Subject:\", \"Picnic\")\n  Text(\"See you at noon.\")\n}\n.frame(width: 260)",
    "variants_sample": null
   },
   {
@@ -720,6 +835,23 @@
    "variants_sample": null
   },
   {
+   "name": "RefreshButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "iconOnly": true,
+    "label": "Refresh",
+    "systemImage": "refresh"
+   },
+   "variants": [],
+   "doc": "The refresh button at the right end of the address bar",
+   "own": true,
+   "sample": "RefreshButton()",
+   "variants_sample": null
+  },
+  {
    "name": "SearchBox",
    "role": "textfield",
    "params": [
@@ -736,13 +868,35 @@
    "variants_sample": null
   },
   {
+   "name": "SeekBar",
+   "role": "slider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The player's thin seek bar above the transport: SeekBar(value: 40, in: 0...100)",
+   "own": true,
+   "sample": "SeekBar(value: 40, in: 0...100).frame(width: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "SlideShowGadget",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Slide Show gadget: a framed Thumbnail on the Sidebar",
+   "own": true,
+   "sample": "SlideShowGadget() {\n  Thumbnail().variant(.autumn)\n}",
+   "variants_sample": null
+  },
+  {
    "name": "StartButton",
    "role": "button",
    "params": [
     "label"
    ],
    "defaults": {
-    "systemImage": "flag"
+    "systemImage": "start"
    },
    "variants": [],
    "doc": "Alias of StartOrb",
@@ -758,7 +912,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "Glass Start menu: StartMenu(\"Alex\", avatar:, avatarImage:) { StartMenuPrograms{…} StartMenuPlaces{…} }",
+   "doc": "Glass Start menu: StartMenu(\"Nathan\", systemImage: \"user.picture\") { StartMenuPrograms{…} StartMenuPlaces{…} } — the user's picture framed above its top edge",
    "own": true,
    "sample": "StartMenu(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -771,7 +925,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "StartMenuItem(\"Internet\", subtitle: \"Web browser\", systemImage: \"globe\")",
+   "doc": "StartMenuItem(\"Internet\", subtitle: \"Internet Explorer\", systemImage: \"internet\") — submenu: true draws the ▸ of Recent Items",
    "own": true,
    "sample": "StartMenuItem(\"Title\")",
    "variants_sample": null
@@ -805,10 +959,10 @@
     "label"
    ],
    "defaults": {
-    "systemImage": "flag"
+    "systemImage": "start"
    },
    "variants": [],
-   "doc": "The round glossy Start orb with a neutral glyph; .selected() while the menu is open",
+   "doc": "The round glass Start orb with the Windows flag (ADR-16.D1); .selected() while the Start menu is open",
    "own": true,
    "sample": "StartOrb(\"Label\")",
    "variants_sample": null
@@ -943,6 +1097,54 @@
    "variants_sample": null
   },
   {
+   "name": "Thumbnail",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "sea"
+   },
+   "variants": [
+    "sea",
+    "hills",
+    "autumn",
+    "flower",
+    "desert",
+    "winter"
+   ],
+   "doc": "A picture's thumbnail, drawn in the stylesheet (never a photograph), its name below: Thumbnail(\"Harbor at dawn\").variant(.sea | .hills | .autumn | .flower | .desert | .winter)",
+   "own": true,
+   "sample": "Thumbnail(\"Harbor at dawn\").variant(.sea)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Thumbnail(\"Harbor at dawn\").variant(.sea).variant(\"sea\"); Text(\"sea\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Thumbnail(\"Harbor at dawn\").variant(.sea).variant(\"hills\"); Text(\"hills\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Thumbnail(\"Harbor at dawn\").variant(.sea).variant(\"autumn\"); Text(\"autumn\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Thumbnail(\"Harbor at dawn\").variant(.sea).variant(\"flower\"); Text(\"flower\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Thumbnail(\"Harbor at dawn\").variant(.sea).variant(\"desert\"); Text(\"desert\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Thumbnail(\"Harbor at dawn\").variant(.sea).variant(\"winter\"); Text(\"winter\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "ToolBar",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Windows Mail's light toolbar: ToolBarButton(\"Reply\", systemImage: \"reply\")…",
+   "own": true,
+   "sample": "ToolBar() {\n  ToolBarButton(\"Reply\", systemImage: \"reply\")\n  ToolBarButton(\"Forward\", systemImage: \"forward.mail\")\n}\n.frame(width: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "ToolBarButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "toolbar"
+   },
+   "variants": [],
+   "doc": "A toolbar button: icon then label, glass on hover",
+   "own": true,
+   "sample": "ToolBarButton(\"Reply\", systemImage: \"reply\")",
+   "variants_sample": null
+  },
+  {
    "name": "ToolTip",
    "role": "tooltip",
    "params": [
@@ -965,6 +1167,36 @@
    "own": true,
    "sample": "TrackBar()",
    "variants_sample": null
+  },
+  {
+   "name": "TransportBar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The player's black glass controls: round TransportButtons and the volume",
+   "own": true,
+   "sample": "TransportBar() {\n  TransportButton(systemImage: \"stop\")\n  TransportButton(systemImage: \"previous\")\n  TransportButton(systemImage: \"play\").variant(.large)\n  TransportButton(systemImage: \"next\")\n}\n.frame(width: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "TransportButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "iconOnly": true,
+    "variant": "transport"
+   },
+   "variants": [
+    "transport",
+    "large"
+   ],
+   "doc": "A round player button: TransportButton(systemImage: \"next\") · .variant(.large) the blue Play orb",
+   "own": true,
+   "sample": "TransportButton(systemImage: \"play\").variant(.large)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TransportButton(systemImage: \"play\").variant(.large).variant(\"transport\"); Text(\"transport\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TransportButton(systemImage: \"play\").variant(.large).variant(\"large\"); Text(\"large\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "TrayIcon",
@@ -1047,6 +1279,22 @@
    "own": true,
    "sample": "Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"dialog\"); Text(\"dialog\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"tool\"); Text(\"tool\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "WindowsLogo",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "name": "windowsLogo",
+    "variant": "logo"
+   },
+   "variants": [],
+   "doc": "The Windows flag (ADR-16.D1): four waving panes in red, green, blue and yellow, masked from SVG in the pack stylesheet",
+   "own": true,
+   "sample": "WindowsLogo()",
+   "variants_sample": null
   },
   {
    "name": "Wizard",

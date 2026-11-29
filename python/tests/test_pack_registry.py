@@ -358,6 +358,8 @@ NOTICES = {
     "win95": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
     "wince": "Microsoft, Windows, Windows CE, Pocket PC, ActiveSync, Outlook and the Windows logo are trademarks of "
              "the Microsoft group of companies.",
+    "vista": ("Microsoft, Windows, the Windows logo, Windows Vista, Aero, Windows Media, Internet Explorer and Windows "
+              "Mail are trademarks of the Microsoft group of companies."),
     "winxp": ("Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are "
               "trademarks of the Microsoft group of companies."),
 }

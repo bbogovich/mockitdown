@@ -1,0 +1,121 @@
+// vista: Windows Vista: the Aero desktop on the aurora wallpaper with the Sidebar's clock, slide show and feed headlines, Computer open on its drives, and the Start menu open under the Start orb with the Windows logo, the Recycle Bin at the top left (the gallery example vista-desktop)
+// Windows Vista (2007) with Aero on a 1024 x 768 screen in 32-bit colour: the aurora wallpaper, the Recycle Bin at
+// the top left, the Sidebar along the right edge with the Clock, Slide Show and Feed Headlines gadgets, Computer
+// open on its drives, and the Start menu open over the taskbar under the Start orb with the Windows flag: the user's
+// picture above it, Internet and E-mail pinned, the recently used programs, All Programs and Start Search on the
+// white side, the user's folders and the system places on the glass side, the power, lock and arrow buttons. The
+// Start menu has the focus, so Computer is inactive and its taskbar button is not pressed.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 42)
+    Window("Computer", systemImage: "computer") {
+      NavigationBar {
+        BackButton()
+        ForwardButton()
+        BreadcrumbBar(["Computer"])
+        RefreshButton()
+        SearchBox()
+      }
+      CommandBar {
+        CommandButton("Organize", systemImage: "organize", dropdown: true)
+        CommandButton("Views", systemImage: "views", dropdown: true)
+        CommandButton("System properties", systemImage: "system.properties")
+        CommandButton("Map network drive", systemImage: "map.drive")
+      }
+      HStack(spacing: 0) {
+        NavigationPane("Favorite Links") {
+          FavoriteLink("Documents", systemImage: "documents")
+          FavoriteLink("Pictures", systemImage: "pictures")
+          FavoriteLink("Music", systemImage: "music")
+        }
+        VStack(alignment: .leading, spacing: 6) {
+          GroupHeader("Hard Disk Drives (1)")
+          DriveTile("Local Disk (C:)", subtitle: "14.2 GB free of 30.0 GB", systemImage: "drive") {
+            ProgressBar(value: 0.53)
+          }
+          .frame(width: 250)
+          GroupHeader("Devices with Removable Storage (1)")
+          DriveTile("DVD Drive (D:)", systemImage: "dvd.drive").frame(width: 250)
+          Spacer()
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      DetailsPane("NATHAN-PC", subtitle: "Workgroup: WORKGROUP", systemImage: "computer") {
+        PropertyRow("Processor:", "Intel(R) Core(TM)2 CPU 1.86GHz")
+        PropertyRow("Memory:", "2.00 GB")
+      }
+    }
+    .variant(.inactive)
+    .frame(width: 600, height: 440)
+    .position(x: 548, y: 286)
+    GadgetSidebar {
+      ClockGadget("")
+      SlideShowGadget {
+        Thumbnail().variant(.autumn)
+      }
+      FeedGadget("View headlines")
+      Spacer()
+    }
+    .frame(width: 150, height: 738)
+    .position(x: 949, y: 369)
+    StartMenu("Nathan", systemImage: "user.picture") {
+      StartMenuPrograms {
+        StartMenuItem("Internet", subtitle: "Internet Explorer", systemImage: "internet")
+        StartMenuItem("E-mail", subtitle: "Windows Mail", systemImage: "email")
+        Divider()
+        StartMenuItem("Welcome Center", systemImage: "welcome.center")
+        StartMenuItem("Windows Media Center", systemImage: "media.center")
+        StartMenuItem("Windows Media Player", systemImage: "media.player")
+        StartMenuItem("Windows Photo Gallery", systemImage: "photo.gallery")
+        StartMenuItem("Windows DVD Maker", systemImage: "dvd.maker")
+        StartMenuItem("Windows Meeting Space", systemImage: "meeting.space")
+        StartMenuItem("Paint", systemImage: "paint")
+        Spacer()
+        AllProgramsButton()
+        StartSearch()
+      }
+      StartMenuPlaces {
+        StartMenuItem("Nathan")
+        StartMenuItem("Documents")
+        StartMenuItem("Pictures")
+        StartMenuItem("Music")
+        StartMenuItem("Games")
+        Divider()
+        StartMenuItem("Search")
+        StartMenuItem("Recent Items", submenu: true)
+        StartMenuItem("Computer")
+        StartMenuItem("Network")
+        StartMenuItem("Connect To")
+        Divider()
+        StartMenuItem("Control Panel").selected()
+        StartMenuItem("Default Programs")
+        StartMenuItem("Help and Support")
+        Spacer()
+        HStack {
+          PowerButton()
+          LockButton()
+          PowerMenuButton()
+        }
+      }
+    }
+    .frame(width: 408, height: 520)
+    .position(x: 204, y: 478)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartOrb().selected()
+    QuickLaunch {
+      IconButton("show.desktop")
+      IconButton("switch.windows")
+    }
+    TaskbarButton("Computer", systemImage: "computer")
+    NotificationArea {
+      TrayIcon("wifi")
+      TrayIcon("volume")
+      TrayIcon("security")
+      Clock("3:06 PM")
+    }
+  }
+}

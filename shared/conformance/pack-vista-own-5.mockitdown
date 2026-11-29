@@ -1,16 +1,30 @@
-// vista own elements: PropertyRow, PushButton, QuickLaunch, RadioButtonList, SearchBox, StartButton, StartMenu, StartMenuItem, StartMenuPlaces, StartMenuPrograms, StartOrb, StartSearch
+// vista own elements: PasswordBox, PlayerTab, PlayerTabs, Playlist, PlaylistItem, PowerButton, PowerMenuButton, PreviewPane, ProgressBar, PropertyRow, PushButton, QuickLaunch
 VStack(alignment: .leading, spacing: 12) {
+  PasswordBox("Placeholder")
+  PlayerTab("Library").selected()
+  PlayerTabs() {
+  PlayerTab("Now Playing")
+  PlayerTab("Library").selected()
+  PlayerTab("Rip")
+}
+.frame(width: 280)
+  Playlist("Unsaved List") {
+  PlaylistItem("Harbour Lights").selected()
+  PlaylistItem("Northern Road")
+}
+.frame(width: 200)
+  PlaylistItem("Harbour Lights", subtitle: "3:42").selected()
+  PowerButton("Label")
+  PowerMenuButton("Label")
+  PreviewPane(spacing: 0) {
+  PropertyRow("From:", "Sam Lee")
+  PropertyRow("Subject:", "Picnic")
+  Text("See you at noon.")
+}
+.frame(width: 260)
+  ProgressBar("Label")
   PropertyRow("Label", "Value") { Text("Content"); Button("Action") }
   PushButton("Label")
   QuickLaunch() { Text("Content"); Button("Action") }
-  RadioButtonList("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  SearchBox()
-  StartButton("Label")
-  StartMenu("Title") { Text("Content"); Button("Action") }
-  StartMenuItem("Title")
-  StartMenuPlaces() { Text("Content"); Button("Action") }
-  StartMenuPrograms() { Text("Content"); Button("Action") }
-  StartOrb("Label")
-  StartSearch()
 }
 .padding()

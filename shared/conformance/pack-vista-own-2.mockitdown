@@ -1,4 +1,4 @@
-// vista own elements: CommandLink, ConsentBanner, ContextMenu, DateTimePicker, DefaultButton, Desktop, DesktopIcon, DetailsPane, DialogBody, DialogFooter, DropDownList, ExpandoButton
+// vista own elements: CommandLink, ConsentBanner, ContextMenu, DateTimePicker, DefaultButton, Desktop, DesktopIcon, DetailsPane, DialogBody, DialogFooter, DriveTile, DropDownList
 VStack(alignment: .leading, spacing: 12) {
   CommandLink("Title")
   ConsentBanner("Title")
@@ -10,7 +10,10 @@ VStack(alignment: .leading, spacing: 12) {
   DetailsPane("Title") { Text("Content"); Button("Action") }
   DialogBody() { Text("Content"); Button("Action") }
   DialogFooter() { Text("Content"); Button("Action") }
+  DriveTile("Local Disk (C:)", subtitle: "14.2 GB free of 30.0 GB", systemImage: "drive") {
+  ProgressBar(value: 0.53)
+}
+.frame(width: 240)
   DropDownList("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  ExpandoButton("Label")
 }
 .padding()

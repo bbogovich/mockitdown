@@ -58,6 +58,7 @@
 .mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__titles::before,
 .mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__header .mkd-card__titles::after,
 .mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__header::after,
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] > .mkd-card__header::after,
 .mkd-pack-vista .mkd-dialog__header::after,
 .mkd-pack-vista .mkd-code[data-kind="terminal"] .mkd-code__bar::after {
   content: "";
@@ -90,6 +91,7 @@
 }
 .mkd-pack-vista .mkd-chrome--window .mkd-chrome__trail i[data-btn="close"],
 .mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__header::after,
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] > .mkd-card__header::after,
 .mkd-pack-vista .mkd-dialog__header::after,
 .mkd-pack-vista .mkd-code[data-kind="terminal"] .mkd-code__bar::after {
   width: 43px;
@@ -163,7 +165,7 @@
 .mkd-pack-vista .mkd-card[data-el="Window"]:is([data-variant="dialog"], [data-variant="tool"]) > .mkd-card__header::after { border-radius: 0 0 5px 5px; }
 
 /* ---------- desktop, taskbar, Start ---------- */
-.mkd-pack-vista .mkd-canvas[data-el="Desktop"] { background: var(--mkd-desktop-bg); min-height: 0; }
+.mkd-pack-vista .mkd-canvas[data-el="Desktop"] { min-height: 0; }
 .mkd-pack-vista .mkd-label[data-el="DesktopIcon"] {
   flex-direction: column;
   gap: 3px;
@@ -216,7 +218,6 @@
   background: linear-gradient(180deg, rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.08));
 }
 .mkd-pack-vista .mkd-button.mkd-button:is([data-el="StartOrb"], [data-el="StartButton"]) .mkd-button__label { display: none; }
-.mkd-pack-vista .mkd-button.mkd-button:is([data-el="StartOrb"], [data-el="StartButton"]) .mkd-icon { width: 18px; height: 18px; fill: #ffffff; stroke: #ffffff; stroke-width: 1.3; filter: drop-shadow(0 0 3px #8fd6ff); }
 .mkd-pack-vista .mkd-button.mkd-button:is([data-el="StartOrb"], [data-el="StartButton"])[data-selected="true"] { box-shadow: inset 0 0 0 1px rgb(170 220 255 / 0.9), 0 0 12px rgb(120 200 255 / 0.9); }
 .mkd-pack-vista .mkd-hstack[data-el="QuickLaunch"] { gap: 2px; padding: 0 6px 0 2px; align-self: stretch; border-right: 1px solid rgb(0 0 0 / 0.6); box-shadow: 1px 0 rgb(255 255 255 / 0.15); }
 .mkd-pack-vista .mkd-hstack[data-el="QuickLaunch"] .mkd-button { width: 22px; height: 22px; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; color: #ffffff; }
@@ -306,13 +307,12 @@
   box-shadow: none;
   color: var(--mkd-fg);
   font-weight: 700;
-  flex-direction: row-reverse;
 }
 .mkd-pack-vista .mkd-button[data-el="AllProgramsButton"]::after {
   content: "";
   order: -1;
-  border: 5px solid transparent;
-  border-left: 6px solid #2a7a2a;
+  border: 4px solid transparent;
+  border-left: 5px solid var(--mkd-fg);
   border-right: 0;
 }
 .mkd-pack-vista .mkd-field[data-el="StartSearch"] { min-width: 0; margin-top: 4px; }
@@ -650,7 +650,7 @@
 .mkd-pack-vista .mkd-stepper__button { width: 17px; height: auto; flex: 1 1 0; border: 1px solid var(--mkd-btn-border); background: var(--mkd-btn-bg); }
 .mkd-pack-vista .mkd-stepper__button[data-step="up"] { order: -1; border-radius: 0 2px 0 0; border-bottom: 0; }
 .mkd-pack-vista .mkd-stepper__button[data-step="down"] { border-radius: 0 0 2px 0; }
-.mkd-pack-vista .mkd-stepper__button svg, .mkd-pack-vista .mkd-stepper__divider { display: none; }
+.mkd-pack-vista .mkd-stepper__button :is(svg, .mkd-icon), .mkd-pack-vista .mkd-stepper__divider { display: none; }
 .mkd-pack-vista .mkd-stepper__button::before { content: ""; border: 3px solid transparent; border-bottom: 0; border-top: 3px solid var(--mkd-fg); }
 .mkd-pack-vista .mkd-stepper__button[data-step="up"]::before { border-top: 0; border-bottom: 3px solid var(--mkd-fg); }
 
@@ -859,8 +859,6 @@
 .mkd-pack-vista .mkd-labeled { gap: 8px; }
 .mkd-pack-vista .mkd-labeled__value { color: var(--mkd-fg); }
 .mkd-pack-vista .mkd-divider { background: var(--mkd-divider); }
-.mkd-pack-vista .mkd-symbol[data-el="BrandGlyph"] { color: #ffffff; font-size: 56px; filter: drop-shadow(0 0 8px rgb(140 210 255 / 0.8)); }
-.mkd-pack-vista .mkd-symbol[data-el="BrandGlyph"] > .mkd-icon { width: 1em; height: 1em; fill: rgb(255 255 255 / 0.9); stroke-width: 1.2; }
 .mkd-pack-vista .mkd-toast { border-radius: 5px; border: 1px solid var(--mkd-tooltip-border); background: var(--mkd-tooltip-bg); color: var(--mkd-fg); box-shadow: 2px 4px 10px rgb(0 0 0 / 0.45); }
 .mkd-pack-vista .mkd-segmented__items { padding: 0; gap: 0; border-radius: 3px; background: none; }
 .mkd-pack-vista .mkd-segmented__item { padding: 2px 10px; border: 1px solid var(--mkd-btn-border); border-radius: 0; background: var(--mkd-btn-bg); font-weight: 400; font-size: 12px; }
@@ -893,3 +891,298 @@
 
 /* The Balloon draws its own tail, so the base arrow is hidden there. */
 .mkd-pack-vista .mkd-tooltip[data-el="Balloon"] .mkd-tooltip__arrow { display: none; }
+
+/* ---------- the pack's own icons (R-PACK-031.C8, R-PACK-008.C37): drawn in colour, never recoloured ---------- */
+.mkd-pack-vista .mkd-frame svg[data-icon^="vista:"][viewBox][aria-hidden] { shape-rendering: geometricPrecision; stroke: none; stroke-width: 0; fill: currentColor; filter: none; }
+.mkd-pack-vista .mkd-label[data-el="DesktopIcon"] .mkd-label__icon .mkd-icon[data-icon^="vista:"] { width: 44px; height: 44px; }
+.mkd-pack-vista .mkd-label[data-el="FileIcon"] .mkd-label__icon .mkd-icon[data-icon^="vista:"] { width: 44px; height: 44px; }
+.mkd-pack-vista .mkd-listitem[data-el="StartMenuItem"] .mkd-leading-icon .mkd-icon[data-icon^="vista:"] { width: 30px; height: 30px; }
+.mkd-pack-vista .mkd-listitem[data-el="StartMenuItem"] .mkd-listitem__chevron .mkd-icon[data-icon^="vista:"] { width: 9px; height: 9px; color: #ffffff; }
+.mkd-pack-vista .mkd-card[data-el="DetailsPane"] .mkd-card__icon .mkd-icon[data-icon^="vista:"] { width: 48px; height: 48px; }
+.mkd-pack-vista .mkd-link[data-el="CategoryLink"] .mkd-icon[data-icon^="vista:"] { width: 36px; height: 36px; }
+.mkd-pack-vista .mkd-hstack[data-el="QuickLaunch"] .mkd-button .mkd-icon[data-icon^="vista:"] { width: 18px; height: 18px; }
+.mkd-pack-vista .mkd-button[data-el="TaskbarButton"] .mkd-icon[data-icon^="vista:"] { width: 16px; height: 16px; flex: none; }
+.mkd-pack-vista .mkd-button.mkd-button:is([data-el="BackButton"], [data-el="ForwardButton"]):has(.mkd-icon[data-icon^="vista:"]) { border: 0; background: none; box-shadow: none; }
+.mkd-pack-vista .mkd-button.mkd-button:is([data-el="BackButton"], [data-el="ForwardButton"]) .mkd-icon[data-icon^="vista:"] { width: 26px; height: 26px; filter: drop-shadow(0 0 2px rgb(255 255 255 / .7)); }
+.mkd-pack-vista .mkd-button.mkd-button:is([data-el="BackButton"], [data-el="ForwardButton"])[data-state="disabled"] .mkd-icon[data-icon^="vista:"] { filter: grayscale(1) opacity(.55); }
+.mkd-pack-vista .mkd-listitem[data-el="CommandLink"] .mkd-leading-icon .mkd-icon[data-icon^="vista:"] { width: 18px; height: 18px; }
+.mkd-pack-vista .mkd-alert[data-el="ConsentBanner"] .mkd-alert__icon .mkd-icon[data-icon^="vista:"] { width: 32px; height: 32px; }
+
+/* ---------- the Windows logo (ADR-16.D1, R-PACK-008.C36): the flag on the Start orb ---------- */
+/* Drawn here as SVG (ADR-16.D4): the four waving panes mask the glyph windowsLogo, which paints them in red, green,
+ * blue and yellow under a light sheen; the glyph keeps the silhouette for a page without this stylesheet. */
+.mkd-pack-vista .mkd-frame {
+  --mkd-windows-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 28'%3E%3Cpath d='M3 3.2C6.6 1.6 10 1.6 14.2 3.2L12.8 12.8C9 11.4 5.6 11.4 1.6 12.8Z'/%3E%3Cpath d='M16.4 3.6C19.8 5 23.2 5 28.4 3L27 12.8C22.2 14.6 19 13.6 15.2 12.8Z'/%3E%3Cpath d='M1.6 15.4C5.4 14.4 9 14.4 12.6 15.6L11.2 25.4C7.4 24 4 24 .2 25.4Z'/%3E%3Cpath d='M16.6 15.8C20 17.2 23.4 17.2 28 15.4L26.6 25.4C22 27.2 18.6 26.4 15.2 25.2Z'/%3E%3C/svg%3E");
+}
+.mkd-pack-vista .mkd-frame svg[data-icon="vista:windowsLogo"][viewBox][aria-hidden] {
+  flex: none; width: 19px; height: 17px; fill: none; stroke: none; filter: none;
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / .55), rgb(255 255 255 / 0) 45%, rgb(0 0 0 / 0) 70%, rgb(0 0 0 / .15)) 0 0 / 100% 100% no-repeat,
+    linear-gradient(var(--mkd-logo-red), var(--mkd-logo-red)) 0 0 / 50% 50% no-repeat,
+    linear-gradient(var(--mkd-logo-green), var(--mkd-logo-green)) 100% 0 / 50% 50% no-repeat,
+    linear-gradient(var(--mkd-logo-blue), var(--mkd-logo-blue)) 0 100% / 50% 50% no-repeat,
+    linear-gradient(var(--mkd-logo-yellow), var(--mkd-logo-yellow)) 100% 100% / 50% 50% no-repeat transparent;
+  -webkit-mask: var(--mkd-windows-logo) center / 100% 100% no-repeat;
+  mask: var(--mkd-windows-logo) center / 100% 100% no-repeat;
+}
+.mkd-pack-vista .mkd-button.mkd-button:is([data-el="StartOrb"], [data-el="StartButton"]) .mkd-button__icon { position: relative; z-index: 1; filter: drop-shadow(0 0 2px rgb(140 210 255 / .8)); }
+.mkd-pack-vista .mkd-button.mkd-button:is([data-el="StartOrb"], [data-el="StartButton"]) svg[data-icon="vista:windowsLogo"][viewBox][aria-hidden] { width: 22px; height: 20px; }
+.mkd-pack-vista .mkd-frame .mkd-symbol:is([data-el="WindowsLogo"], [data-el="BrandGlyph"]) { display: inline-flex; flex: none; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .35)); }
+.mkd-pack-vista .mkd-symbol[data-el="BrandGlyph"] > svg[data-icon="vista:windowsLogo"][viewBox][aria-hidden] { width: 72px; height: 64px; }
+
+/* ---------- the aurora wallpaper (img24), drawn here: ribbons of green light over a deep teal ---------- */
+.mkd-pack-vista .mkd-canvas[data-el="Desktop"] {
+  background-color: var(--mkd-aurora-base);
+  background-image:
+    radial-gradient(ellipse 80% 7% at 50% 52%, color-mix(in srgb, var(--mkd-aurora-lime) 85%, transparent), transparent 70%),
+    radial-gradient(ellipse 95% 14% at 45% 54%, var(--mkd-aurora-glow), transparent 72%),
+    radial-gradient(ellipse 60% 6% at 22% 64%, color-mix(in srgb, var(--mkd-aurora-lime) 70%, transparent), transparent 70%),
+    radial-gradient(ellipse 70% 12% at 18% 66%, color-mix(in srgb, var(--mkd-aurora-glow) 75%, transparent), transparent 72%),
+    radial-gradient(ellipse 50% 9% at 80% 40%, color-mix(in srgb, var(--mkd-aurora-glow) 70%, transparent), transparent 72%),
+    radial-gradient(ellipse 65% 22% at 75% 30%, color-mix(in srgb, var(--mkd-aurora-teal) 85%, transparent), transparent 72%),
+    radial-gradient(ellipse 70% 28% at 25% 82%, color-mix(in srgb, var(--mkd-aurora-teal) 60%, transparent), transparent 75%),
+    radial-gradient(ellipse 70% 30% at 88% 78%, color-mix(in srgb, var(--mkd-aurora-blue) 75%, transparent), transparent 75%),
+    radial-gradient(ellipse 60% 25% at 15% 15%, color-mix(in srgb, var(--mkd-aurora-blue) 55%, transparent), transparent 75%),
+    linear-gradient(165deg, var(--mkd-aurora-deep) 0%, var(--mkd-aurora-base) 40%, var(--mkd-aurora-base) 60%, var(--mkd-aurora-deep) 100%);
+}
+.mkd-pack-vista .mkd-canvas[data-el="Desktop"] > :is(.mkd-card, .mkd-menu) { z-index: 2; }
+.mkd-pack-vista .mkd-canvas[data-el="Desktop"] > .mkd-card[data-el="StartMenu"] { z-index: 6; }
+
+/* ---------- the Start orb and the Start menu ---------- */
+.mkd-pack-vista .mkd-button.mkd-button:is([data-el="StartOrb"], [data-el="StartButton"]) { width: 38px; height: 38px; margin: -8px 4px 0 1px; align-self: flex-start; }
+.mkd-pack-vista .mkd-card[data-el="StartMenu"] { margin: 0; display: flex; flex-direction: column; }
+.mkd-pack-vista .mkd-card[data-el="StartMenu"] > .mkd-card__header { position: absolute; top: -28px; right: 46px; z-index: 2; padding: 0; }
+.mkd-pack-vista .mkd-card[data-el="StartMenu"] > .mkd-card__header .mkd-card__icon {
+  display: inline-flex; padding: 3px; border: 1px solid rgb(0 0 0 / .7); border-radius: 6px;
+  background: linear-gradient(180deg, rgb(255 255 255 / .95), rgb(215 232 250 / .85)); box-shadow: 0 2px 8px rgb(0 0 0 / .6);
+}
+.mkd-pack-vista .mkd-card[data-el="StartMenu"] > .mkd-card__header .mkd-card__icon .mkd-icon[data-icon^="vista:"] { width: 50px; height: 50px; }
+.mkd-pack-vista .mkd-card[data-el="StartMenu"] > .mkd-card__body { flex: 1 1 auto; min-height: 0; }
+.mkd-pack-vista .mkd-vstack[data-el="StartMenuPlaces"] { padding-top: 34px; }
+.mkd-pack-vista .mkd-vstack[data-el="StartMenuPlaces"] > .mkd-hstack { flex-wrap: nowrap; justify-content: flex-start; padding: 6px 0 2px 2px; }
+.mkd-pack-vista .mkd-listitem[data-el="StartMenuItem"] .mkd-listitem__title { white-space: nowrap; }
+.mkd-pack-vista [data-el="StartMenuPrograms"] .mkd-listitem[data-el="StartMenuItem"]:has(.mkd-listitem__subtitle) .mkd-listitem__title { font-weight: 700; }
+.mkd-pack-vista .mkd-listitem[data-el="StartMenuItem"] .mkd-listitem__trailing { margin-left: auto; }
+.mkd-pack-vista .mkd-button.mkd-button:is([data-el="PowerButton"], [data-el="LockButton"], [data-el="PowerMenuButton"]) .mkd-icon[data-icon^="vista:"] { width: 15px; height: 15px; }
+.mkd-pack-vista .mkd-button.mkd-button[data-el="PowerMenuButton"] .mkd-icon[data-icon^="vista:"] { width: 9px; height: 9px; color: #ffffff; }
+.mkd-pack-vista .mkd-field:is([data-el="StartSearch"], [data-el="SearchBox"]) .mkd-field__icon::before {
+  content: ""; display: block; width: 14px; height: 14px; background: #2a5a8a;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='4.3' fill='none' stroke='black' stroke-width='1.7'/%3E%3Cpath d='M9.6 9.6L14.2 14.2' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='4.3' fill='none' stroke='black' stroke-width='1.7'/%3E%3Cpath d='M9.6 9.6L14.2 14.2' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mkd-pack-vista .mkd-field[data-el="StartSearch"] .mkd-field__control { flex-direction: row-reverse; }
+.mkd-pack-vista .mkd-field[data-el="SearchBox"] { width: 170px; }
+
+/* ---------- Explorer's windows: the glass top holds the navigation bar, no title ---------- */
+.mkd-pack-vista .mkd-card[data-el="Window"]:has(> .mkd-card__body > .mkd-hstack[data-el="NavigationBar"]:first-child) > .mkd-card__header :is(.mkd-card__icon, .mkd-card__title) { visibility: hidden; }
+.mkd-pack-vista .mkd-card[data-el="Window"]:has(> .mkd-card__body > .mkd-hstack[data-el="NavigationBar"]:first-child) > .mkd-card__header { height: 22px; }
+.mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__body:has(> .mkd-hstack[data-el="NavigationBar"]:first-child) { border-top: 0; box-shadow: none; background: transparent; }
+.mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__body:has(> .mkd-hstack[data-el="NavigationBar"]:first-child) > :not([data-el="NavigationBar"]) { background-color: var(--mkd-bg); }
+.mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__body > .mkd-hstack[data-el="NavigationBar"]:first-child { background: none; padding: 0 2px 6px 0; }
+.mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__body > .mkd-hstack[data-el="NavigationBar"]:first-child > .mkd-spacer { min-width: 0; }
+.mkd-pack-vista .mkd-button[data-el="RefreshButton"] { width: 24px; height: 24px; min-width: 0; padding: 0; margin-left: -6px; border: 1px solid var(--mkd-field-border); border-radius: 0 2px 2px 0; background: var(--mkd-field-bg); box-shadow: none; }
+.mkd-pack-vista .mkd-button[data-el="RefreshButton"] .mkd-icon[data-icon^="vista:"] { width: 14px; height: 14px; }
+.mkd-pack-vista .mkd-sidebar[data-el="NavigationPane"] .mkd-navitem__icon .mkd-icon[data-icon^="vista:"] { width: 16px; height: 16px; }
+.mkd-pack-vista .mkd-toolbar[data-el="CommandBar"] { flex-wrap: nowrap; overflow: hidden; }
+.mkd-pack-vista .mkd-button[data-variant="command"] .mkd-button__label { white-space: nowrap; }
+.mkd-pack-vista .mkd-text[data-el="GroupHeader"] {
+  display: flex; align-items: center; gap: 6px; align-self: stretch; max-width: none; padding: 2px 0;
+  color: var(--mkd-navpane-head); font-size: 12px; white-space: nowrap;
+}
+.mkd-pack-vista .mkd-text[data-el="GroupHeader"]::after { content: ""; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, var(--mkd-details-line), transparent); }
+.mkd-pack-vista .mkd-listitem[data-el="DriveTile"] {
+  display: grid; grid-template-columns: 48px 1fr; grid-template-areas: "icon title" "icon bar" "icon sub"; align-items: center;
+  column-gap: 8px; row-gap: 2px; min-height: 0; padding: 4px 6px; border: 1px solid transparent; border-radius: 3px; background: none;
+}
+.mkd-pack-vista .mkd-listitem[data-el="DriveTile"] > .mkd-listitem__leading { grid-area: icon; }
+.mkd-pack-vista .mkd-listitem[data-el="DriveTile"] .mkd-leading-icon .mkd-icon[data-icon^="vista:"] { width: 44px; height: 44px; }
+.mkd-pack-vista .mkd-listitem[data-el="DriveTile"] > .mkd-listitem__text { display: contents; }
+.mkd-pack-vista .mkd-listitem[data-el="DriveTile"] .mkd-listitem__title { grid-area: title; color: var(--mkd-fg); }
+.mkd-pack-vista .mkd-listitem[data-el="DriveTile"] .mkd-listitem__subtitle { grid-area: sub; color: var(--mkd-fg-3); font-size: 11px; }
+.mkd-pack-vista .mkd-listitem[data-el="DriveTile"] > .mkd-listitem__trailing { grid-area: bar; margin: 0; }
+.mkd-pack-vista .mkd-listitem[data-el="DriveTile"] .mkd-progress { width: 100%; }
+.mkd-pack-vista .mkd-listitem[data-el="DriveTile"] .mkd-progress .mkd-progress__track { height: 13px; border-radius: 0; }
+.mkd-pack-vista .mkd-listitem[data-el="DriveTile"] .mkd-progress .mkd-progress__bar { background: var(--mkd-capacity-bar); border-radius: 0; }
+
+/* ---------- pictures: thumbnails drawn here, never photographs ---------- */
+.mkd-pack-vista .mkd-label[data-el="Thumbnail"] { flex-direction: column; align-items: center; gap: 4px; width: 112px; color: var(--mkd-fg); text-align: center; }
+.mkd-pack-vista .mkd-label[data-el="Thumbnail"]::before {
+  content: ""; flex: none; width: 100px; height: 75px; box-sizing: border-box; border: 3px solid #ffffff; box-shadow: 0 1px 3px rgb(0 0 0 / .45);
+  background: linear-gradient(180deg, #8ccaf2 0%, #d6eefc 46%, #3a8cc4 47%, #1f6ea8 72%, #e8d6a4 73%, #d8c084 100%);
+}
+.mkd-pack-vista .mkd-label[data-el="Thumbnail"][data-variant="hills"]::before {
+  background: radial-gradient(ellipse 70% 40% at 25% 100%, #4c9a2e 60%, transparent 62%), radial-gradient(ellipse 80% 45% at 85% 105%, #6cb83a 60%, transparent 62%),
+    radial-gradient(ellipse 12% 9% at 76% 22%, #ffffff 60%, transparent 70%), linear-gradient(180deg, #5aa6e6 0%, #bfe2fa 70%);
+}
+.mkd-pack-vista .mkd-label[data-el="Thumbnail"][data-variant="autumn"]::before {
+  background: radial-gradient(circle at 30% 34%, #e0581c 0 22%, transparent 23%), radial-gradient(circle at 62% 26%, #f0a02a 0 24%, transparent 25%),
+    radial-gradient(circle at 82% 46%, #c8361a 0 18%, transparent 19%), linear-gradient(90deg, transparent 47%, #5a3a1c 47% 53%, transparent 53%) 0 0 / 100% 100%,
+    linear-gradient(180deg, #f6d88a 0%, #f2c060 70%, #b0782c 71%, #c88a3a 100%);
+}
+.mkd-pack-vista .mkd-label[data-el="Thumbnail"][data-variant="flower"]::before {
+  background: radial-gradient(circle at 50% 50%, #f6d34a 0 7%, #e8306a 8% 26%, transparent 27%), radial-gradient(circle at 22% 70%, #f070a0 0 12%, transparent 13%),
+    radial-gradient(circle at 80% 28%, #ffffff 0 9%, transparent 10%), linear-gradient(160deg, #2f7a2a 0%, #6cb83a 55%, #2a5a1c 100%);
+}
+.mkd-pack-vista .mkd-label[data-el="Thumbnail"][data-variant="desert"]::before {
+  background: radial-gradient(ellipse 90% 40% at 30% 100%, #c8641c 60%, transparent 62%), radial-gradient(ellipse 70% 35% at 90% 92%, #e0843a 60%, transparent 62%),
+    radial-gradient(circle at 74% 30%, #fff4c8 0 8%, transparent 9%), linear-gradient(180deg, #f6b25a 0%, #fbe0a0 75%);
+}
+.mkd-pack-vista .mkd-label[data-el="Thumbnail"][data-variant="winter"]::before {
+  background: linear-gradient(90deg, transparent 22%, #3a4a40 22% 24%, transparent 24% 68%, #3a4a40 68% 70%, transparent 70%) 0 18% / 100% 50% no-repeat,
+    radial-gradient(ellipse 80% 40% at 30% 100%, #ffffff 60%, transparent 62%), radial-gradient(ellipse 70% 38% at 85% 100%, #eaf2fa 60%, transparent 62%),
+    linear-gradient(180deg, #a8c8e8 0%, #e6f0fa 70%);
+}
+.mkd-pack-vista .mkd-label[data-el="Thumbnail"] .mkd-label__title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mkd-pack-vista .mkd-card[data-el="Window"] > .mkd-card__body { overflow: hidden; }
+.mkd-pack-vista .mkd-grid[data-el="IconView"] { align-self: stretch; }
+.mkd-pack-vista .mkd-grid[data-el="IconView"]:has(> [data-el="Thumbnail"]) { grid-template-columns: repeat(auto-fill, 112px); gap: 12px 8px; }
+
+/* ---------- the Sidebar's gadgets ---------- */
+.mkd-pack-vista .mkd-vstack[data-el="GadgetSidebar"] { padding: 30px 10px 14px; gap: 12px; }
+.mkd-pack-vista .mkd-text[data-el="ClockGadget"]:empty { padding-top: 124px; }
+.mkd-pack-vista .mkd-vstack[data-el="SlideShowGadget"] { flex: none; align-items: center; padding: 4px; border: 1px solid rgb(0 0 0 / .7); border-radius: 4px; background: var(--mkd-gadget-dark); box-shadow: 0 3px 8px rgb(0 0 0 / .5); }
+.mkd-pack-vista .mkd-vstack[data-el="SlideShowGadget"] .mkd-label[data-el="Thumbnail"] { width: auto; }
+.mkd-pack-vista .mkd-vstack[data-el="SlideShowGadget"] .mkd-label[data-el="Thumbnail"]::before { width: 122px; height: 90px; border: 0; box-shadow: none; }
+.mkd-pack-vista .mkd-vstack[data-el="SlideShowGadget"] .mkd-label__title:empty { display: none; }
+.mkd-pack-vista .mkd-text[data-el="FeedGadget"] {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 130px; height: 160px; max-width: none;
+  border: 1px solid rgb(0 0 0 / .8); border-radius: 4px; background: var(--mkd-gadget-dark); box-shadow: inset 0 0 0 1px var(--mkd-gadget-line), 0 3px 8px rgb(0 0 0 / .5);
+  color: #ffffff; font-size: 11px; text-align: center;
+}
+.mkd-pack-vista .mkd-text[data-el="FeedGadget"]::before {
+  content: ""; width: 18px; height: 18px; background: #ffffff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='3.6' cy='12.4' r='1.8'/%3E%3Cpath d='M2 7.4A6.6 6.6 0 0 1 8.6 14M2 3A11 11 0 0 1 13 14' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='3.6' cy='12.4' r='1.8'/%3E%3Cpath d='M2 7.4A6.6 6.6 0 0 1 8.6 14M2 3A11 11 0 0 1 13 14' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Windows Media Player 11: the black glass frame, the tabs and the transport ---------- */
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] {
+  display: flex; flex-direction: column; overflow: visible; padding: 0 6px 6px;
+  border: 1px solid #000000; border-radius: 8px 8px 6px 6px; background: linear-gradient(180deg, #3c434c 0%, var(--mkd-player-face) 40px, var(--mkd-player-bg) 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18), 0 8px 24px rgb(0 0 0 / .55); color: var(--mkd-player-fg);
+}
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] > .mkd-card__header { flex: none; height: 24px; margin: 0 -3px 0 0; padding: 0 0 0 4px; align-items: flex-start; }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] > .mkd-card__header .mkd-card__title { align-self: center; flex: 1 1 auto; font: 400 12px/1.2 var(--mkd-font); color: #ffffff; text-shadow: 0 0 6px #000000; }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] > .mkd-card__body { flex: 1 1 auto; min-height: 0; padding: 0; gap: 0; border: 1px solid #000000; background: var(--mkd-surface); color: var(--mkd-fg); overflow: hidden; }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"][data-variant="inactive"] { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 4px 14px rgb(0 0 0 / .4); }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"][data-variant="inactive"] > .mkd-card__header::after { background:
+    linear-gradient(45deg, transparent calc(50% - 1.3px), #ffffff calc(50% - 1.3px) calc(50% + 1.3px), transparent calc(50% + 1.3px)) no-repeat center / 10px 10px,
+    linear-gradient(-45deg, transparent calc(50% - 1.3px), #ffffff calc(50% - 1.3px) calc(50% + 1.3px), transparent calc(50% + 1.3px)) no-repeat center / 10px 10px,
+    var(--mkd-cap-glass); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+.mkd-pack-vista .mkd-hstack[data-el="PlayerTabs"] {
+  flex: none; align-self: stretch; flex-wrap: nowrap; align-items: center; gap: 2px; height: 40px; padding: 0 8px 4px 4px;
+  background: linear-gradient(180deg, #2a3038 0%, var(--mkd-player-bg) 100%); color: var(--mkd-player-fg);
+}
+.mkd-pack-vista .mkd-hstack[data-el="PlayerTabs"] > .mkd-button:is([data-el="BackButton"], [data-el="ForwardButton"]) { flex: none; }
+.mkd-pack-vista .mkd-button[data-el="PlayerTab"] {
+  position: relative; height: 30px; min-width: 0; padding: 0 12px 6px; border: 1px solid transparent; border-radius: 3px;
+  background: none; box-shadow: none; color: var(--mkd-player-fg); font-size: 12px; white-space: nowrap;
+}
+.mkd-pack-vista .mkd-button[data-el="PlayerTab"]::after { content: ""; position: absolute; left: 50%; bottom: 3px; margin-left: -3px; border: 3px solid transparent; border-top: 3px solid var(--mkd-player-dim); border-bottom: 0; }
+.mkd-pack-vista .mkd-button[data-el="PlayerTab"][data-selected="true"] {
+  border-color: rgb(0 0 0 / .9); background: linear-gradient(180deg, rgb(255 255 255 / .32) 0%, rgb(255 255 255 / .12) 50%, rgb(255 255 255 / .02) 51%, rgb(120 190 255 / .3) 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25), 0 0 6px rgb(80 170 255 / .5); color: #ffffff;
+}
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] > .mkd-card__body > .mkd-hstack:has(> .mkd-breadcrumb) { flex: none; align-self: stretch; padding: 4px 6px; background: linear-gradient(180deg, #e9edf2, #d3dae3); border-bottom: 1px solid var(--mkd-details-line); }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-tree { align-self: stretch; padding: 6px 4px; border-right: 1px solid var(--mkd-details-line); background: var(--mkd-navpane-bg); }
+.mkd-pack-vista .mkd-treeitem__icon .mkd-icon[data-icon^="vista:"], .mkd-pack-vista .mkd-treeitem .mkd-icon[data-icon^="vista:"] { width: 16px; height: 16px; }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-label[data-el="Thumbnail"] { width: auto; }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-label[data-el="Thumbnail"]::before { width: 96px; height: 96px; border-width: 0; }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-label[data-el="Thumbnail"] .mkd-label__title:empty { display: none; }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-table-wrap { flex: 1 1 auto; min-width: 0; }
+.mkd-pack-vista .mkd-list[data-el="Playlist"] { align-self: stretch; border: 0; border-left: 1px solid var(--mkd-details-line); background: linear-gradient(180deg, var(--mkd-surface), var(--mkd-surface-2)); }
+.mkd-pack-vista .mkd-list[data-el="Playlist"] > .mkd-list__header { padding: 6px 8px; font-weight: 700; color: var(--mkd-navpane-head); border-bottom: 1px solid var(--mkd-details-line); }
+.mkd-pack-vista .mkd-listitem[data-el="PlaylistItem"] { padding: 2px 8px; }
+.mkd-pack-vista .mkd-listitem[data-el="PlaylistItem"] .mkd-listitem__text { flex-direction: row; justify-content: space-between; gap: 6px; flex: 1 1 auto; }
+.mkd-pack-vista .mkd-listitem[data-el="PlaylistItem"] .mkd-listitem__subtitle { color: var(--mkd-fg-3); }
+.mkd-pack-vista .mkd-list .mkd-listitem[data-el="PlaylistItem"][data-selected="true"] { color: var(--mkd-link); font-weight: 700; }
+.mkd-pack-vista .mkd-slider[data-el="SeekBar"] { flex: none; align-self: stretch; margin: 0; padding: 0; background: var(--mkd-player-bg); }
+.mkd-pack-vista .mkd-slider[data-el="SeekBar"] .mkd-slider__control { min-height: 8px; }
+.mkd-pack-vista .mkd-slider[data-el="SeekBar"] .mkd-slider__track { height: 3px; border: 0; border-radius: 0; background: var(--mkd-player-line); }
+.mkd-pack-vista .mkd-slider[data-el="SeekBar"] .mkd-slider__fill { display: block; background: var(--mkd-player-hot); }
+.mkd-pack-vista .mkd-slider[data-el="SeekBar"] .mkd-slider__thumb { width: 9px; height: 9px; margin: -4px 0 0 -4px; border: 1px solid #0c2f66; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #ffffff, var(--mkd-player-hot)); }
+
+/* the transport: black glass in the player, the light bar of Windows Photo Gallery elsewhere */
+.mkd-pack-vista .mkd-hstack[data-el="TransportBar"] {
+  flex: none; align-self: stretch; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 4px; height: 46px; padding: 0 10px;
+  background: var(--mkd-gallery-bar); border-top: 1px solid var(--mkd-toolbar-line); color: var(--mkd-fg);
+}
+.mkd-pack-vista .mkd-hstack[data-el="TransportBar"] > .mkd-divider { align-self: center; min-height: 24px; margin: 0 6px; }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-hstack[data-el="TransportBar"] { height: 52px; border-top: 0; background: var(--mkd-transport-bg); color: var(--mkd-player-fg); }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-hstack[data-el="TransportBar"] > .mkd-text { color: var(--mkd-player-fg); font-size: 11px; white-space: nowrap; }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-hstack[data-el="TransportBar"] .mkd-slider__track { height: 3px; border: 0; background: var(--mkd-player-line); }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-hstack[data-el="TransportBar"] .mkd-slider__thumb { width: 8px; height: 12px; margin: -6px 0 0 -4px; border-radius: 2px; }
+.mkd-pack-vista .mkd-button[data-el="TransportButton"] {
+  width: 26px; height: 26px; min-width: 0; padding: 0; justify-content: center; border: 1px solid rgb(0 0 0 / .45); border-radius: 50%;
+  background: linear-gradient(180deg, rgb(255 255 255 / .9) 0%, rgb(225 232 240 / .9) 50%, rgb(200 210 222 / .9) 51%, rgb(232 238 245 / .9) 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6); color: #2c3e50;
+}
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-button[data-el="TransportButton"] { border-color: rgb(0 0 0 / .9); background: linear-gradient(180deg, #5a636e 0%, #363d46 50%, #1d2228 51%, #2c333b 100%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); color: #ffffff; }
+.mkd-pack-vista .mkd-button[data-el="TransportButton"] .mkd-button__icon { width: auto; height: auto; }
+.mkd-pack-vista .mkd-button[data-el="TransportButton"] .mkd-icon[data-icon^="vista:"] { width: 13px; height: 13px; }
+.mkd-pack-vista .mkd-button.mkd-button[data-el="TransportButton"][data-variant="large"] { width: 42px; height: 42px; margin: 0 4px; border-color: #061a36; background: var(--mkd-play-orb); box-shadow: inset 0 1px rgb(255 255 255 / .45), 0 0 6px rgb(80 170 255 / .55); color: #ffffff; }
+.mkd-pack-vista .mkd-button[data-el="TransportButton"][data-variant="large"] .mkd-icon[data-icon^="vista:"] { width: 20px; height: 20px; }
+
+/* ---------- Windows Mail: the light toolbar and the preview pane ---------- */
+.mkd-pack-vista .mkd-toolbar[data-el="ToolBar"] {
+  flex: none; align-self: stretch; flex-wrap: nowrap; align-items: center; min-height: 0; height: 32px; gap: 1px; padding: 0 6px;
+  background: var(--mkd-toolbar-bg); border-bottom: 1px solid var(--mkd-toolbar-line);
+}
+.mkd-pack-vista .mkd-toolbar[data-el="ToolBar"] > .mkd-divider { min-height: 20px; margin: 0 3px; background: var(--mkd-toolbar-line); }
+.mkd-pack-vista .mkd-button[data-variant="toolbar"] { height: 24px; min-width: 0; padding: 0 6px; gap: 5px; border: 1px solid transparent; border-radius: 3px; background: none; box-shadow: none; color: var(--mkd-fg); white-space: nowrap; }
+.mkd-pack-vista .mkd-button[data-variant="toolbar"]:is([data-state="hover"], [data-selected="true"]) { border-color: var(--mkd-hot-border); background: var(--mkd-sel-bg); }
+.mkd-pack-vista .mkd-button[data-variant="toolbar"] .mkd-icon[data-icon^="vista:"] { width: 16px; height: 16px; }
+.mkd-pack-vista .mkd-card[data-el="Window"] .mkd-tree { align-self: stretch; padding: 6px 4px; border-right: 1px solid var(--mkd-details-line); background: var(--mkd-surface); }
+.mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] { align-items: stretch; gap: 0; border-top: 4px solid var(--mkd-bg); background: var(--mkd-surface); overflow: hidden; }
+.mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled { justify-content: flex-start; gap: 6px; padding: 1px 10px; background: var(--mkd-preview-head); }
+.mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled:first-child { padding-top: 6px; }
+.mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled .mkd-labeled__label { min-width: 52px; font-weight: 700; color: var(--mkd-fg); }
+.mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled .mkd-labeled__value { margin-left: 0; text-align: left; }
+.mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-labeled:has(+ :not(.mkd-labeled)) { padding-bottom: 6px; border-bottom: 1px solid var(--mkd-details-line); }
+.mkd-pack-vista .mkd-vstack[data-el="PreviewPane"] > .mkd-text { max-width: none; padding: 10px; text-align: left; }
+
+/* ---------- period rules (R-PACK-031.C5, R-PACK-008.C37): the controls Windows Vista had ---------- */
+/* a segmented control is a row of option buttons: no track, the round Aero mark with the blue dot when chosen */
+.mkd-pack-vista .mkd-segmented .mkd-segmented__items { justify-content: flex-start; gap: 12px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-vista .mkd-segmented .mkd-segmented__item,
+.mkd-pack-vista .mkd-segmented .mkd-segmented__item[aria-selected="true"],
+.mkd-pack-vista .mkd-segmented .mkd-segmented__item + .mkd-segmented__item {
+  display: inline-flex; flex: none; align-items: center; gap: 5px; height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--mkd-fg);
+}
+.mkd-pack-vista .mkd-segmented .mkd-segmented__item::before {
+  content: ""; flex: none; width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-check-border); border-radius: 50%; background: var(--mkd-check-bg);
+}
+.mkd-pack-vista .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before {
+  background: radial-gradient(circle at 45% 40%, #b8ecff 0, #46b0ea 2.5px, #126ab3 3.5px, transparent 4px), var(--mkd-check-bg);
+}
+/* a switch is an Aero check box before its label, the dark check when on (never base's switch colour) */
+.mkd-pack-vista .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 5px; }
+.mkd-pack-vista .mkd-toggle__track,
+.mkd-pack-vista .mkd-toggle[data-on="true"] .mkd-toggle__track {
+  position: relative; width: 13px; height: 13px; box-sizing: border-box; overflow: visible;
+  border: 1px solid var(--mkd-check-border); border-radius: 0; background: var(--mkd-check-bg); box-shadow: inset 0 0 0 2px var(--mkd-surface);
+}
+.mkd-pack-vista .mkd-toggle[data-on="true"] .mkd-toggle__track::after {
+  content: ""; position: absolute; inset: 1px;
+  background: var(--mkd-check-mark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 4.8 6.3 7 8.6 12 3.3 14 5.3 7 12.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 4.8 6.3 7 8.6 12 3.3 14 5.3 7 12.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mkd-pack-vista .mkd-toggle__thumb { display: none; }
+/* a shared search field is a plain edit control; the shell's own search boxes (SearchBox, StartSearch) draw the magnifier */
+.mkd-pack-vista .mkd-field[data-kind="search"]:not([data-el="SearchBox"], [data-el="StartSearch"]) .mkd-field__icon { display: none; }
+/* a toast is a notification balloon in the middle of the screen, framed on every side, without a shadow */
+.mkd-pack-vista .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-vista .mkd-toast { padding: 9px 12px; border: 1px solid var(--mkd-tooltip-border); border-radius: 5px; background: var(--mkd-tooltip-bg); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-vista .mkd-toast__description { opacity: 1; }
+/* an icon-only button whose icon is written as its word is as wide as the word */
+.mkd-pack-vista .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 6px; }
+.mkd-pack-vista .mkd-button .mkd-button__icon:has(> .mkd-icon--text), .mkd-pack-vista .mkd-frame .mkd-icon.mkd-icon--text { width: auto; height: auto; }
+/* messages as Windows Live Messenger wrote them: framed lines, never rounded bubbles; avatars as framed user pictures */
+.mkd-pack-vista .mkd-message__bubble { border: 1px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-surface); color: var(--mkd-fg); }
+.mkd-pack-vista .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-accent-soft); color: var(--mkd-fg); }
+.mkd-pack-vista .mkd-avatar { border-radius: 4px; box-shadow: inset 0 0 0 1px var(--mkd-field-border), 0 1px 2px rgb(0 0 0 / .3); }
+.mkd-pack-vista .mkd-button__caret .mkd-icon[data-icon^="vista:"] { width: 8px; height: 8px; }
+.mkd-pack-vista .mkd-toolbar[data-el="ToolBar"] .mkd-field[data-el="SearchBox"] { width: 130px; flex: 0 1 auto; }
+.mkd-pack-vista .mkd-card[data-el="Window"] .mkd-vstack:has(> .mkd-text[data-el="GroupHeader"]) { background: var(--mkd-surface); }
+.mkd-pack-vista .mkd-card[data-el="MediaPlayer"] .mkd-table-wrap .mkd-table { width: 100%; }

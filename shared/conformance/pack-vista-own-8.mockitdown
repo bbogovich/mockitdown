@@ -1,0 +1,22 @@
+// vista own elements: ToolTip, TrackBar, TransportBar, TransportButton, TrayIcon, TreeView, TreeViewItem, UpDown, WeatherGadget, Window, WindowsLogo, Wizard
+VStack(alignment: .leading, spacing: 12) {
+  ToolTip("Text") { Text("Content"); Button("Action") }
+  TrackBar()
+  TransportBar() {
+  TransportButton(systemImage: "stop")
+  TransportButton(systemImage: "previous")
+  TransportButton(systemImage: "play").variant(.large)
+  TransportButton(systemImage: "next")
+}
+.frame(width: 240)
+  TransportButton(systemImage: "play").variant(.large)
+  TrayIcon("star")
+  TreeView() { TreeItem("Folder") { TreeItem("File") } }
+  TreeViewItem("Label")
+  UpDown("Label")
+  WeatherGadget("Label", 60)
+  Window("Title") { Text("Content"); Button("Action") }
+  WindowsLogo()
+  Wizard("Title") { Text("Content"); Button("Action") }
+}
+.padding()

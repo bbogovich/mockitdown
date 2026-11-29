@@ -1,16 +1,18 @@
-// vista own elements: StatusBar, StatusBarPanel, SysLink, TabControl, TabPage, TaskDialog, Taskbar, TaskbarButton, TextBox, ToolTip, TrackBar, TrayIcon
+// vista own elements: RadioButtonList, RefreshButton, SearchBox, SeekBar, SlideShowGadget, StartButton, StartMenu, StartMenuItem, StartMenuPlaces, StartMenuPrograms, StartOrb, StartSearch
 VStack(alignment: .leading, spacing: 12) {
-  StatusBar() { Text("Content"); Button("Action") }
-  StatusBarPanel("Content")
-  SysLink("Label")
-  TabControl() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { TabPage("Inbox") { Text("Inbox content") }; TabPage("Archive") { Text("Archive content") } }
-  TaskDialog("Title") { Text("Content"); Button("Action") }
-  Taskbar() { Text("Content"); Button("Action") }
-  TaskbarButton("Label")
-  TextBox("Placeholder")
-  ToolTip("Text") { Text("Content"); Button("Action") }
-  TrackBar()
-  TrayIcon("star")
+  RadioButtonList("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
+  RefreshButton()
+  SearchBox()
+  SeekBar(value: 40, in: 0...100).frame(width: 240)
+  SlideShowGadget() {
+  Thumbnail().variant(.autumn)
+}
+  StartButton("Label")
+  StartMenu("Title") { Text("Content"); Button("Action") }
+  StartMenuItem("Title")
+  StartMenuPlaces() { Text("Content"); Button("Action") }
+  StartMenuPrograms() { Text("Content"); Button("Action") }
+  StartOrb("Label")
+  StartSearch()
 }
 .padding()

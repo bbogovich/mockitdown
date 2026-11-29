@@ -47,8 +47,8 @@ struct VistaTaskbar: View {
     Taskbar {
       StartOrb().selected(startOpen)
       QuickLaunch {
-        IconButton("square.grid.2x2")
-        IconButton("globe")
+        IconButton("show.desktop")
+        IconButton("switch.windows")
       }
       ForEach(windows) { w in
         TaskbarButton(w, systemImage: "folder").selected(w == active)

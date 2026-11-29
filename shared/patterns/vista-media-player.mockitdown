@@ -1,0 +1,127 @@
+// Windows Media Player 11 (2006) as Windows Vista shipped it: the black glass frame with the tabs Now Playing, Library,
+// Rip, Burn, Sync and Media Guide, the Library chosen in album view (Music > Library > Songs) with its navigation
+// tree, the List pane with the songs queued, and the transport along the bottom: shuffle, repeat, stop, previous, the
+// round blue Pause, next, mute and the volume, the seek bar above it. Every song and artist is invented.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 42)
+    MediaPlayer("Windows Media Player") {
+      PlayerTabs {
+        BackButton()
+        ForwardButton()
+        PlayerTab("Now Playing")
+        PlayerTab("Library").selected()
+        PlayerTab("Rip")
+        PlayerTab("Burn")
+        PlayerTab("Sync")
+        PlayerTab("Media Guide")
+      }
+      HStack(spacing: 6) {
+        BreadcrumbBar(["Music", "Library", "Songs"])
+        SearchBox()
+      }
+      HStack(spacing: 0) {
+        TreeView {
+          TreeViewItem("Playlists", systemImage: "playlist", expanded: true) {
+            TreeViewItem("Create Playlist", systemImage: "playlist")
+          }
+          TreeViewItem("Library", systemImage: "library", expanded: true) {
+            TreeViewItem("Recently Added", systemImage: "recent")
+            TreeViewItem("Artist", systemImage: "person")
+            TreeViewItem("Album", systemImage: "rip")
+            TreeViewItem("Songs", systemImage: "music.note").selected()
+            TreeViewItem("Genre", systemImage: "tag")
+            TreeViewItem("Year", systemImage: "date.taken")
+            TreeViewItem("Rating", systemImage: "rating")
+          }
+        }
+        .frame(width: 150)
+        .frame(maxHeight: .infinity)
+        VStack(alignment: .leading, spacing: 8) {
+          HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 1) {
+              Thumbnail().variant(.sea)
+              Text("**Harbour Lights**")
+              Text("The Lanterns")
+              Text("Folk · 2006")
+            }
+            .frame(width: 104)
+            ListView(columns: ["#", "Title", "Length", "Rating"], selectedRows: [1]) {
+              TableRow { Text("1"); Text("Northern Road"); Text("4:05"); Text("★★★★☆") }
+              TableRow { Text("2"); Text("Harbour Lights"); Text("3:42"); Text("★★★★★") }
+              TableRow { Text("3"); Text("Salt and Cedar"); Text("5:11"); Text("★★★☆☆") }
+              TableRow { Text("4"); Text("Low Tide"); Text("3:58"); Text("★★★☆☆") }
+            }
+          }
+          HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 1) {
+              Thumbnail().variant(.desert)
+              Text("**Copper Sky**")
+              Text("Mesa Quartet")
+              Text("Jazz · 2005")
+            }
+            .frame(width: 104)
+            ListView(columns: ["#", "Title", "Length", "Rating"]) {
+              TableRow { Text("1"); Text("Red Rock Waltz"); Text("6:20"); Text("★★★★☆") }
+              TableRow { Text("2"); Text("Dry Wash"); Text("4:47"); Text("★★★☆☆") }
+              TableRow { Text("3"); Text("Long Shadows"); Text("5:33"); Text("★★★★☆") }
+            }
+          }
+          Spacer()
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        Playlist("Unsaved List") {
+          PlaylistItem("Northern Road", subtitle: "4:05")
+          PlaylistItem("Harbour Lights", subtitle: "3:42").selected()
+          PlaylistItem("Salt and Cedar", subtitle: "5:11")
+          PlaylistItem("Low Tide", subtitle: "3:58")
+        }
+        .frame(width: 170)
+        .frame(maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      SeekBar(value: 35, in: 0...100)
+      TransportBar {
+        Text("Harbour Lights  01:17")
+        Spacer()
+        TransportButton(systemImage: "shuffle")
+        TransportButton(systemImage: "repeat")
+        TransportButton(systemImage: "stop")
+        TransportButton(systemImage: "previous")
+        TransportButton(systemImage: "pause").variant(.large)
+        TransportButton(systemImage: "next")
+        TransportButton(systemImage: "mute")
+        Slider(value: 70, in: 0...100).frame(width: 70)
+        Spacer()
+      }
+    }
+    .frame(width: 756, height: 680)
+    .position(x: 492, y: 366)
+    GadgetSidebar {
+      ClockGadget("")
+      SlideShowGadget {
+        Thumbnail().variant(.hills)
+      }
+      FeedGadget("View headlines")
+      Spacer()
+    }
+    .frame(width: 150, height: 738)
+    .position(x: 949, y: 369)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartOrb()
+    QuickLaunch {
+      IconButton("show.desktop")
+      IconButton("switch.windows")
+    }
+    TaskbarButton("Windows Media Player", systemImage: "media.player").selected()
+    NotificationArea {
+      TrayIcon("wifi")
+      TrayIcon("volume")
+      TrayIcon("security")
+      Clock("8:41 PM")
+    }
+  }
+}

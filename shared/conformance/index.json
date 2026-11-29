@@ -1709,6 +1709,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-vista-own-8",
+      "area": "pack"
+    },
+    {
       "name": "pack-vuetify-own-1",
       "area": "pack"
     },
@@ -1995,6 +1999,10 @@
     {
       "name": "winxp-screen",
       "area": "winxp"
+    },
+    {
+      "name": "vista-screen",
+      "area": "vista"
     },
     {
       "name": "cde-screen",

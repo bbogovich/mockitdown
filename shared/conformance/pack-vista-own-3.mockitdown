@@ -1,16 +1,16 @@
-// vista own elements: FavoriteLink, FileIcon, ForwardButton, Frame, GadgetSidebar, IconView, InfoBar, ListBox, ListView, LockButton, MainInstruction, MenuBar
+// vista own elements: ExpandoButton, FavoriteLink, FeedGadget, FileIcon, ForwardButton, Frame, GadgetSidebar, GroupHeader, IconView, InfoBar, ListBox, ListView
 VStack(alignment: .leading, spacing: 12) {
+  ExpandoButton("Label")
   FavoriteLink("Label")
+  FeedGadget("View headlines")
   FileIcon("Title")
   ForwardButton("Label")
   Frame("Title") { Text("Content"); Button("Action") }
   GadgetSidebar() { Text("Content"); Button("Action") }
+  GroupHeader("Hard Disk Drives (1)").frame(width: 260)
   IconView() { Text("Content"); Button("Action") }
   InfoBar("Title")
   ListBox() { Text("First item"); Text("Second item") }
   ListView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
-  LockButton("Label")
-  MainInstruction("Content")
-  MenuBar() { Button("Save"); Button("Share") }
 }
 .padding()
