@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.23 | 2026-11-29 | `PACK.1`, `PACK.5` | gsos system examples (#114): the rainbow Apple logo, gsos-desktop and gsos-running, the period (R-PACK-021 C3, C4, C10, C15, C16, TC-1, TC-2, TC-M1; R-PACK-008 TC-2, TC-3) |
 | 0.19.22 | 2026-11-29 | `PACK.1` | win2 system examples as built (#113): R-PACK-008 C20 and C21 (new), TC-2 step 7, TC-3; the role catalogue's icon row lists the labels the period text fallback reads |
 | 0.19.21 | 2026-11-29 | `PACK.1` | mac-classic system examples and period as built (#112): R-PACK-008 C18, C19 (new), TC-2 step 6, TC-3 |
 | 0.19.20 | 2026-11-29 | `PACK.1` | lisa system examples and period as built (#111): R-PACK-008 C16, C17 (new), TC-2 step 5, TC-3 |

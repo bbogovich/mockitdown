@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.111
+impl_version: 0.3.112
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -383,8 +383,8 @@ renderer code changed.
 
 | Part | Elements (role) | Rule |
 |---|---|---|
-| Colours | `.iconColor(_:)` → the `color` attribute | tokens `gs-black` … `gs-mid-grey` (the IIgs standard palette, `gs-red` `#dd0033`), light only, so dark inherits them; `.mkd-label[data-color="<name>"]` sets `--mkd-icon-fill` and `--mkd-folder` to the token |
-| Apple glyph | `AppleMenu`, `BootScreen`, `AboutBox` | `--mkd-logo-stripes`, a six-stop gradient of `logo-1` … `logo-6` declared on `.mkd-pack-gsos .mkd-frame`, painted on a rounded box (ADR-16: not the logo) |
+| Colours | `.iconColor(_:)` → the `color` attribute | tokens `gs-black` … `gs-mid-grey` (the IIgs standard palette, `gs-red` `#dd0033`), light only, so dark inherits them; `.mkd-label[data-color="<name>"]` sets `--mkd-icon-fill` and `--mkd-folder` to the token; every other colour token of both appearances is one of these sixteen (#114) |
+| Apple logo | `AppleMenu` (default icon `appleLogo`), `BootScreen`, `AboutBox` | `--mkd-logo-stripes`, a six-stop gradient of `logo-1` … `logo-6` (light green, yellow, orange, red, purple, blue of the Color menu), painted on a `::before` masked by `--mkd-apple-logo`, the bitten apple and its leaf as an inline SVG data URL; both custom properties are declared on `.mkd-pack-gsos .mkd-frame` (ADR-16.D1, D4; until #114 a neutral rounded box) |
 | Desktop | `Desktop` (canvas) | a flex column aligned to the end: unpositioned labels (`HardDisk`, `Disk35`, `Disk525`, `RamDisk`) stack down the right edge, `TrashIcon` takes `margin-top: auto`; positioned children stay absolute |
 | Volumes and aliases | `Disk525` (`kind: floppy525`), `Disk35` (`floppy`), `RamDisk` (`ramdisk`), `AliasIcon` (label) | icon shapes drawn by `::before` / `::after` like the existing kinds; the alias title is italic |
 | Boot screen | `BootScreen` (card, `variant: boot`), `ExtensionIcon` (icon) | the header holds the glyph (`::before`) and the title; the body is a grid of 36 px columns whose non-icon children span the row, `align-content: space-between`, so the extension icons sit at the lower left |
@@ -404,8 +404,32 @@ mimics — `gsos-word-processor` (a document window with a `Ruler` and a styled 
 AppleWorks GS), `gsos-card-stack` (a full-screen `Canvas` card with fields and buttons, the Tools and
 Navigation `Palette`s, in the style of HyperCard IIgs) and `gsos-paint` (a `Canvas` picture, a column of
 `ToolButton`s and a `ColorSwatches` bar of the sixteen `gs-` colours, in the style of Deluxe Paint II).
-Their tools are icons of the shared set or single characters, never a product's artwork (ADR-16.D1).
-Tests: IT-75.
+Their tools are the pack's own pixel icons or single characters, never a product's artwork.
+
+**System examples and period (#114, R-PACK-021.C15, C16).** The Finder example is now
+`shared/patterns/gsos-desktop.mockitdown` (renamed from `gsos-finder-desktop`, with System 6.0.1's menus
+File, Edit, Windows, View, Disk, Special, Colors and Extras; `gsos-screen` follows it), and
+`gsos-running.mockitdown` follows it in the index: Teach running with Find File and the Calculator over its
+document, the Calculator active, its keypad on a red body (`.mkd-card[data-el="Calculator"] > .mkd-card__body`);
+no Finder volume, Trash or window, since GS/OS's Finder quits when an application starts. The period:
+`palette` the sixteen Color-menu colours for both appearances, `text` fallback and `dither-palette` pictures;
+the dark set defines every colour token `base` sets (ink white on black, the desktop a dither of black and
+`#000099`, `note-paper` brown for sticky notes). The `icons` aliases are gone: thirty 16 × 16 glyphs drawn row
+by row as pixel runs — `appleLogo`, `application`, `document`, `folder`, `trash`, `printer`, `clock`,
+`calculator`, `disk`, `check`, the Control Panel's `general`, `monitor`, `sound`, `mouse`, `keyboard`, `slots`
+and `ram`, and the tools `pencil`, `spray`, `bucket`, `zoom`, `grid`, `undo`, `home`, `left`, `right`,
+`first`, `last`, `buttonTool` and `fieldTool` — with the core icons `doc`, `doc.text`, `folder`, `trash`,
+`printer`, `clock`, `number`, `gear`, `speaker`, `archivebox`, `externaldrive`, `checkmark`, `apple.logo`,
+`house`, `arrow.left`, `arrow.right`, `pencil`, `app`, `display`, `keyboard`, `memorychip`, `cube` and
+`square.grid.2x2` mapped to them; `magnifyingglass` stays unmapped so a search field shows no magnifier. The
+Finder icons keep their CSS drawings (the mapped glyph only fills the icon slot they paint over). Period
+rules at the end of `pack.css`: a heat map's shades and reactions through `filter: var(--mkd-imagery)`, chart
+areas opaque, framed avatars, tags, events, Gantt bars, banners and bubbles (2 × 1-point borders), a
+segmented control as radio buttons, a toggle as a crossed check box, a plain search field, a centred toast
+with a double frame, a stepper as two framed buttons, no terminal bar, a picture without an image framed,
+text-fallback icon buttons as wide as the word; the screen's bezel outline is black. No shared example needed
+a variant or an omission. `python/examples/site/docs/retro/gsos.md` opens with both desktops. Tests: IT-75,
+IT-77, IT-78.
 
 ## Amiga Workbench 1.3 — `shared/packs/amiga/` (R-PACK-019)
 
@@ -783,3 +807,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.109 | 2026-11-29 | Apple Lisa Office System section: the Office System 1.0 title bars (the small icon, the active title reversed between stripes), the Lisa's Wastebasket, Twiggy and Clock icons, white silhouettes, the Apple key in shortcuts and LisaCalc, the period in black and white, the system examples lisa-desktop (also lisa-screen), lisa-running and lisa-draw; lisa draws a logo (#111) |
 | 0.3.110 | 2026-11-29 | Black-and-white Macintosh section: the Apple menu titled with the Apple logo (no longer the neutral glyph), MultiFinder's icon, MacWrite's ruler, HyperCard's stacks and card arrows, the period in black and white, the system examples mac-classic-desktop (also mac-classic-screen), mac-classic-running, mac-classic-paint and mac-classic-hypercard (#112) |
 | 0.3.111 | 2026-11-29 | Windows 2.x section: the Windows 2.03 default colours, dithered frames and scroll shafts, title boxes and SVG-masked arrow boxes, cyan menus with the light red choice and dotted greyed commands, iconised windows without names, `ClockFace`, `SizeBox`, Excel's `Worksheet`, the period with its own glyphs in place of the icon aliases, the three examples (#113) |
+| 0.3.112 | 2026-11-29 | GS/OS section: the rainbow Apple logo masked from SVG (no longer the neutral glyph) on the Apple menu, boot screen and About box, the logo stripes in Color-menu colours, the system examples gsos-desktop (renamed, also gsos-screen) and gsos-running, the period with thirty pixel glyphs in place of the icon aliases and the period rules (#114) |

@@ -106,6 +106,9 @@ Automated, grown by each pack issue that builds a system's examples:
    (white with black text on black in dark). `period.spec.mjs` checks the palette, icons, pictures and
    controls of C21 for the pack (C20, C21).
 
+8. `gsos`, which has its own requirement: R-PACK-021.TC-2 checks its examples (R-PACK-021.C15) and period
+   (R-PACK-021.C16), the Apple logo it draws and its notice (C10, C11, C12).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the

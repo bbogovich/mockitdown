@@ -9,7 +9,7 @@ verifies: [C11, C13, C16, C18, C20]
    `pack.css` draws the Amiga key, are exactly `amiga`, `beos`, `blackberry`, `gem`, `geos`, `gsos`,
    `lisa`, `mac-classic`, `macos9`, `newton`, `palm`, `riscos`, `swiftui`, `vista`, `win95`, `wince` and `winxp`; each of
    them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`,
-   `beos`, `blackberry`, `gem`, `geos`, `lisa`, `mac-classic`, `newton`, `palm`, `riscos`, `wince` and `winxp` notices
+   `beos`, `blackberry`, `gem`, `geos`, `gsos`, `lisa`, `mac-classic`, `newton`, `palm`, `riscos`, `wince` and `winxp` notices
    written by hand; `base`,
    `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20). A pack declaring none takes its
    parent's (R-PACK-002.C1).
