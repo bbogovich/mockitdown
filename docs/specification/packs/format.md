@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.26
+spec_version: 0.19.27
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -346,7 +346,9 @@ Automated, grown by each pack issue that builds a system's examples:
    pack — one whose id ends in `-desktop`, one whose id ends in `-running` (the desktop with
    applications running) — and at least two application mimics among the pack's entries; each file
    exists, imports no module other than the pack's, and renders without an error diagnostic (C10). The
-   test's list of built packs is C12's list once every pack is built (C12).
+   test's list of built packs is C12's list once every pack is built (C12). A pack whose full desktop is built
+   ahead of its other examples (`DESKTOP_ONLY`, `irix` in #133) has its `-desktop` entry, imports only its own
+   modules and renders without an error diagnostic (C10).
 2. The pack's example-site page (`python/examples/site/docs/<group>/<pack>.md`) holds a mockup with the
    `-desktop` example's body and one with the `-running` example's body (C10).
 3. The gallery's every-pack test (R-WEB-004.TC-1) renders them for the pack (C10).
@@ -513,9 +515,9 @@ kanban board, sign-in, wizard and mail client (C24, C25).
 1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
    element, icon or glyph saying `logo` (not `logout`), `AppleMenu`, `StartButton` or `StartOrb`, or whose
    `pack.css` draws the Amiga key, are exactly `amiga`, `beos`, `blackberry`, `gem`, `geos`, `gsos`,
-   `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win31`, `win95`, `wince` and `winxp`; each of
+   `irix`, `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win31`, `win95`, `wince` and `winxp`; each of
    them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`,
-   `beos`, `blackberry`, `gem`, `geos`, `gsos`, `lisa`, `mac-classic`, `newton`, `nextstep`, `palm`, `riscos`, `win31`, `wince`
+   `beos`, `blackberry`, `gem`, `geos`, `gsos`, `irix`, `lisa`, `mac-classic`, `newton`, `nextstep`, `palm`, `riscos`, `win31`, `wince`
    and `winxp` notices written by hand; `base`,
    `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20, C22, C24). A pack declaring none takes its
    parent's (R-PACK-002.C1).
@@ -1053,6 +1055,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.27 | 2026-11-29 | as built (#133): TC-2 step 1 checks a pack whose desktop is built ahead of its other examples (irix); TC-3 lists irix among the packs drawing a logo with a hand-written notice |
 | 0.19.26 | 2026-11-29 | as built (#117): the win31 system examples (Program Manager, File Manager with Paintbrush and Solitaire, Write's About box with the Windows logo) and the pack's VGA period (C24, C25 new); TC-2 step 11 and manual comparison, TC-3 (win31 draws a logo) |
 | 0.19.25 | 2026-11-29 | as built (#116): C22 (new), the nextstep examples nextstep-desktop, nextstep-running and nextstep-improv with the NeXT logo; C23 (new), its period in the four greys; TC-2 step 10 and manual, TC-3 (nextstep draws a logo, its notice by hand) |
 | 0.19.24 | 2026-11-29 | as built (#115): TC-2 step 9, amiga checked by R-PACK-019 TC-1 and TC-2 |
@@ -1101,6 +1104,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.26 | 2026-11-29 | as built (#117): the win31 system examples (Program Manager, File Manager with Paintbrush and Solitaire, Write's About box with the Windows logo) and the pack's VGA period (C24, C25 new); TC-2 step 11 and manual comparison, TC-3 (win31 draws a logo) |
 | 0.19.25 | 2026-11-29 | as built (#116): C22 (new), the nextstep examples nextstep-desktop, nextstep-running and nextstep-improv with the NeXT logo; C23 (new), its period in the four greys; TC-2 step 10 and manual, TC-3 (nextstep draws a logo, its notice by hand) |
 | 0.19.24 | 2026-11-29 | as built (#115): TC-2 step 9, amiga checked by R-PACK-019 TC-1 and TC-2 |
 | 0.19.23 | 2026-11-29 | as built (#114): TC-2 step 8 names R-PACK-021.TC-2 for gsos; TC-3 lists the gsos notice among those written by hand |

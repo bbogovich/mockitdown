@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.115
+impl_version: 0.3.116
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -854,6 +854,38 @@ data and reused, scaled, inside the `bbm` and `app-world` glyphs, so the pack de
 element samples are at most 300 points wide, so the gallery's cards show them whole. Tests: IT-75, IT-77,
 IT-78.
 
+## SGI IRIX 6.5 — `shared/packs/irix/` (R-PACK-033)
+
+The pack draws IRIX 6.5 with the IRIX Interactive Desktop (the Indigo Magic look) on the 1280 × 1024 workstation
+screen (every device form but `window`, chrome `none`, the monitor a 12-point `bezel` outline outside the screen;
+the `window` device, 640 × 480, a 4Dwm window). Its colours were read from the GUI Gallery's IRIX 6.5 screenshots
+(SRC-26#refs): the blue desktop `#4c719e`, the grey Motif panels `#c1c1c1` with `#e8e8e8` and `#707070` bevels, the
+active 4Dwm frame and title bar khaki `#a59f80` (bevels `#dad7ca`, `#5b5746`), the inactive grey `#808080`. The dark
+token set is a copy of the light one, so the stylesheet has no appearance branch. The import modules are `IRIX`,
+`IndigoMagic`, `SGIMotif` and `SGI` (`Motif` selects `cde`).
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| 4Dwm windows | `Window`, `DirectoryView`, `DesktopOverview`, `WinTerm`, `JotWindow`, `SystemManager`, `AboutIrix` (cards); `.inactive()` sets `data-variant="inactive"` | custom properties `--irix-f`, `--irix-fl`, `--irix-fd`, `--irix-ff` take the active or inactive title tokens; the card's padding is the 5-point frame, six one-point `linear-gradient` layers are the resize-corner grooves; the header is the title bar, its `::before` (the window-menu button) and `::after` (minimise and maximise) placed in the frame from the SVG data URLs `--irix-wm-menu`, `--irix-wm-min`, `--irix-wm-max`, drawn in translucent white and black so they suit either frame colour |
+| The desktop | `IrixDesktop` (canvas) | a column aligned to its right edge, so unpositioned icons line up down it; an unpositioned `Toolchest` is placed absolutely at 10, 10 |
+| The Toolchest | `Toolchest` (card), `ToolchestMenu` (menu) | raised Motif titles with the drawer (`--irix-drawer`) at their right; an open menu's popup is in the flow beside its title when it stands alone and absolute at the Toolchest's right inside it; nested menus cascade with the `--irix-cascade` arrow |
+| Desktop icons | `HomeIcon`, `FolderIcon`, `FileIcon`, `CdromIcon`, `DumpsterIcon`, `CameraIcon`, `MicIcon` (labels with `kind` `file` or `device`) | the pack's vector glyphs at `--irix-icon` (56 points; `.iconSize(_:)` sets `data-size`, mapped to sizes 16–128); italic names, bold white for devices, pale yellow for files |
+| Directory View | `DirectoryView`, `IconView` (hstack), `ContentViewer` (vstack), a `TextField` and a vertical `Thumbwheel` | a grid of two columns: the menu bar, the path field (pink, the drop pocket `--irix-pocket` on its `::before`), the roller left of the teal icon view, the Content Viewer; the subtitle is placed along the bottom of the window above the body |
+| Desks Overview | `DesktopOverview`, `Desk` (card), `DeskWindow` (vstack) | desks in a row on `list-bg`, each a picture of the blue desktop holding outlines; `.selected()` outlined in `desk-current` |
+| Motif controls | `Thumbwheel` (slider, variant `thumbwheel`), `OptionMenu` (select), `Alert` (dialog), `MenuBar`, `MenuTitle` | the wheel's ribs a `repeating-linear-gradient` under a shading gradient, its home button the control's `::after`; check boxes with the red check (`--irix-check`), diamonds `rotate: 45deg` filled `radio-on` |
+| The SGI logo | `SgiLogo` (icon, glyph `sgiLogo`), `AboutIrix` | `--mkd-sgi-logo`, an inline SVG of the cube's twelve edges as round-capped strokes, two of them broken where they pass under others, masks a `logo-1` to `logo-2` gradient on the glyph's `svg` and on the About window's body `::before` |
+
+The `period` is `truecolor`, the core icons mapped to the pack's 26 glyphs (documents, folders, home, the dumpster,
+discs, camera, microphone, winterm, jot, System Manager, applications, printer, mail, help, information, warning,
+error, check, arrows, pictures and films), `iconFallback` `text` and `imagery` `photo`; the period rules draw a
+segmented control as Motif radio diamonds, a switch as a check box, a search field without its magnifier and a
+toast as a framed message box in the middle of the screen; no shared example has a variant or an omission. The
+gallery example `shared/patterns/irix-desktop.mockitdown` (`packs: ["irix"]`, device `desktop`, chrome `none`; also
+the conformance case `irix-screen`) shows the Toolchest, the five desktop icons and the home folder in a Directory
+View; `python/examples/site/docs/retro/irix.md` shows it with the Motif controls, About This System, the System
+menu and the Desks Overview. `irix-running` and the application mimics follow in #134. The stylesheet repeats no
+six-line run of another pack's, so it includes no partial (R-PACK-033.C12).
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -906,3 +938,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.113 | 2026-11-29 | Amiga section: the period with fourteen own 16 × 16 glyphs in place of the icon aliases and the CSS icon drawings, the Amiga key masked from SVG, menus complemented (orange on black), the drag bar's lines in title bars, the period rules for the shared examples (#115) |
 | 0.3.114 | 2026-11-29 | NeXTSTEP 3.3 section: the four greys in both appearances (the dark set the greys turned round), the NeXT logo masked from SVG on the Dock's first tile, the pack's own 16 × 16 icons and the aliases naming them, `CategoryTile`, the period rules, the three examples; the picture filter takes a grey palette's grey; the notice paragraph names `nextstep` (#116) |
 | 0.3.115 | 2026-11-29 | Windows 3.1 section: the light grey Windows Default desktop and every token a VGA colour, the Windows logo masked from SVG in the About boxes, the pack's own 16 × 16 program and Paintbrush tool icons shown at 32 points without a frame, Paintbrush's and Solitaire's elements, the period rules, the three examples; the notice paragraph names `win31` (#117) |
+| 0.3.116 | 2026-11-29 | SGI IRIX 6.5 section: the IRIX Interactive Desktop on the 1280 × 1024 screen, 4Dwm windows, the Toolchest, vector desktop icons, Motif controls with the thumbwheel, the Directory View and Desks Overview, the truecolor period, the SGI cube masked from SVG and its notice (#133) |
