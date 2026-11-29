@@ -7,11 +7,15 @@ Four pens make up everything: the blue background `#0055AA`, white, black and or
 screen title bar runs white across the top with "Workbench release." and the free memory in blue at
 its left and the screen depth gadgets at its right. Windows have a white frame and a title bar with the
 close gadget at the left and the two overlapping depth gadgets at the right; the active window's title
-bar is filled white, an inactive one is left blue. The sizing gadget sits at the bottom right, and
-windows that scroll carry proportional gadgets — a white knob in a blue well — on the right and bottom
-borders. Menus open from the title bar, black on white, the highlighted item in orange, each shortcut
-shown as the Amiga-key glyph (a neutral outlined "A") followed by its letter. Text is Topaz, the
-Amiga's fixed-pitch font, falling back to monospace fonts.
+bar is filled white with its title and drag-bar lines in blue, an inactive one is left blue with white
+lines. The sizing gadget sits at the bottom right, and windows that scroll carry proportional gadgets — a
+white knob in a blue well — on the right and bottom borders. Menus open from the title bar, blue on white,
+the highlighted item complemented to orange on black as Intuition drew it, each shortcut shown as the
+Amiga key followed by its letter. Disks, drawers, tools, projects and the Trashcan are drawn as the pack's
+own icons in the four pens, each tool with its own (the Clock, Notepad, Calculator, Shell). Text is Topaz,
+the Amiga's fixed-pitch font, falling back to monospace fonts. Every shared example keeps to the four pens
+(and the alert's red): pictures are dithered to them, segmented controls and switches become toggle
+gadgets, and a toast is a white-framed box in the middle of the screen.
 
 [Select it](../tour.md#choosing-a-pack) with `import Amiga` (also `Workbench`, `Intuition`, `AmigaOS`) or `pack="amiga"` on the
 fence. The default device is the whole 640 × 512 screen with no chrome, for a `WorkbenchScreen` holding
@@ -48,7 +52,7 @@ WorkbenchScreen() {
     DrawerIcon("Prefs")
     DrawerIcon("Expansion")
     DrawerIcon("Empty")
-    ToolIcon("Shell")
+    ToolIcon("Shell", icon: "shell")
     TrashcanIcon()
   }
   .variant(.drawer)
@@ -56,12 +60,12 @@ WorkbenchScreen() {
   .frame(width: 470, height: 190)
   .position(x: 245, y: 130)
   Window("Utilities") {
-    ToolIcon("Clock")
-    ToolIcon("Notepad")
-    ToolIcon("Calculator")
+    ToolIcon("Clock", icon: "clock")
+    ToolIcon("Notepad", icon: "notepad")
+    ToolIcon("Calculator", icon: "calculator")
     ToolIcon("CMD")
     ToolIcon("Say")
-    ToolIcon("PrintFiles")
+    ToolIcon("PrintFiles", icon: "printer")
     ToolIcon("GraphicDump")
     ToolIcon("ShowConfig")
   }
@@ -92,7 +96,7 @@ WorkbenchScreen() {
     DrawerIcon("System")
     DrawerIcon("Utilities")
     DrawerIcon("Prefs")
-    ToolIcon("Shell")
+    ToolIcon("Shell", icon: "shell")
     TrashcanIcon()
   }
   .variant(.drawer)
@@ -115,28 +119,31 @@ WorkbenchScreen() {
   Window("Calculator") {
     Text("1988").frame(maxWidth: .infinity, alignment: .trailing)
     Grid(columns: 4, spacing: 2) {
+      BoolGadget("CA").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("CE").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("←").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("÷").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("7").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("8").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("9").frame(minWidth: 34, maxWidth: .infinity)
-      BoolGadget("CA").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("*").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("4").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("5").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("6").frame(minWidth: 34, maxWidth: .infinity)
-      BoolGadget("*").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("-").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("1").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("2").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("3").frame(minWidth: 34, maxWidth: .infinity)
-      BoolGadget("-").frame(minWidth: 34, maxWidth: .infinity)
+      BoolGadget("+").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("0").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget(".").frame(minWidth: 34, maxWidth: .infinity)
       BoolGadget("=").frame(minWidth: 34, maxWidth: .infinity)
-      BoolGadget("+").frame(minWidth: 34, maxWidth: .infinity)
     }
   }
   .variant(.tool)
   .inactive()
-  .frame(width: 180, height: 170)
-  .position(x: 450, y: 282)
+  .frame(width: 180, height: 196)
+  .position(x: 450, y: 290)
   Shell() {
     Text("1.Workbench1.3:> cd df1:")
     Text("1.Extras1.3:> list")
@@ -149,6 +156,7 @@ WorkbenchScreen() {
   .frame(width: 380, height: 136)
   .position(x: 200, y: 436)
   Clock()
+  .inactive()
   .frame(width: 130, height: 120)
   .position(x: 572, y: 440)
 }

@@ -62,7 +62,7 @@ Clock()
 
 A 3.5-inch disk icon (a volume)
 
-<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;archivebox&quot;</code>, <code>kind: &quot;disk&quot;</code></p>
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;disk&quot;</code>, <code>kind: &quot;disk&quot;</code></p>
 
 ```mockitdown pack="amiga" device="fit" source="true"
 DiskIcon("Title")
@@ -76,7 +76,7 @@ DiskIcon("Title")
 
 A drawer icon (a directory)
 
-<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;folder&quot;</code>, <code>kind: &quot;drawer&quot;</code></p>
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;drawer&quot;</code>, <code>kind: &quot;drawer&quot;</code></p>
 
 ```mockitdown pack="amiga" device="fit" source="true"
 DrawerIcon("Title")
@@ -103,7 +103,7 @@ GuruMeditation(message: "Guru Meditation #00000003.00C04A28")
 
 ### `Menu`
 
-A menu title of the MenuStrip; Menu("Workbench", open: true) { MenuItem(…) } shows its items, black on white
+A menu title of the MenuStrip; Menu("Workbench", open: true) { MenuItem(…) } shows its items, blue on white, the open title complemented
 
 <p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code></p>
 
@@ -124,7 +124,7 @@ Menu("Workbench", open: true) {
 
 ### `MenuItem`
 
-A menu item: MenuItem("Open", shortcut: "O") shows the Amiga-key glyph before the letter; .highlighted() inverts it with orange; .disabled() ghosts it
+A menu item: MenuItem("Open", shortcut: "O") shows the Amiga key before the letter; .highlighted() complements it (orange on black); .disabled() ghosts it
 
 <p class="ref-props">role <code>menuitem</code> · arguments <code>label</code>, <code>shortcut</code></p>
 
@@ -188,7 +188,7 @@ Preferences() {
 
 A project icon (a document)
 
-<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;doc&quot;</code>, <code>kind: &quot;project&quot;</code></p>
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;project&quot;</code>, <code>kind: &quot;project&quot;</code></p>
 
 ```mockitdown pack="amiga" device="fit" source="true"
 ProjectIcon("Title")
@@ -217,7 +217,7 @@ PropGadget(value: 0.3)
 
 The RAM disk icon (RAM:)
 
-<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;cube&quot;</code>, <code>kind: &quot;ramdisk&quot;</code>, <code>title: &quot;RAM DISK&quot;</code></p>
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;ramdisk&quot;</code>, <code>kind: &quot;ramdisk&quot;</code>, <code>title: &quot;RAM DISK&quot;</code></p>
 
 ```mockitdown pack="amiga" device="fit" source="true"
 RamDiskIcon()
@@ -308,9 +308,9 @@ StringGadget(text: "df0:Utilities").focused()
 
 ### `ToolIcon`
 
-A tool icon (a program)
+A tool icon (a program): ToolIcon("Clock", icon: "clock") draws the tool's own icon (clock, notepad, calculator, shell, prefs, printer), else a generic program
 
-<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;app&quot;</code>, <code>kind: &quot;tool&quot;</code></p>
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;tool&quot;</code>, <code>kind: &quot;tool&quot;</code></p>
 
 ```mockitdown pack="amiga" device="fit" source="true"
 ToolIcon("Title")
@@ -324,7 +324,7 @@ ToolIcon("Title")
 
 The Trashcan drawer of a disk
 
-<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;trash&quot;</code>, <code>kind: &quot;trashcan&quot;</code>, <code>title: &quot;Trashcan&quot;</code></p>
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;trashcan&quot;</code>, <code>kind: &quot;trashcan&quot;</code>, <code>title: &quot;Trashcan&quot;</code></p>
 
 ```mockitdown pack="amiga" device="fit" source="true"
 TrashcanIcon()

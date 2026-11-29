@@ -14,7 +14,7 @@ WorkbenchScreen() {
     DrawerIcon("Prefs")
     DrawerIcon("Expansion")
     DrawerIcon("Empty")
-    ToolIcon("Shell")
+    ToolIcon("Shell", icon: "shell")
     TrashcanIcon()
   }
   .variant(.drawer)
@@ -22,12 +22,12 @@ WorkbenchScreen() {
   .frame(width: 470, height: 190)
   .position(x: 245, y: 130)
   Window("Utilities") {
-    ToolIcon("Clock")
-    ToolIcon("Notepad")
-    ToolIcon("Calculator")
+    ToolIcon("Clock", icon: "clock")
+    ToolIcon("Notepad", icon: "notepad")
+    ToolIcon("Calculator", icon: "calculator")
     ToolIcon("CMD")
     ToolIcon("Say")
-    ToolIcon("PrintFiles")
+    ToolIcon("PrintFiles", icon: "printer")
     ToolIcon("GraphicDump")
     ToolIcon("ShowConfig")
   }

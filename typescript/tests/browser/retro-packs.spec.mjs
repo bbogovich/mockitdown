@@ -423,18 +423,18 @@ test("TC-1: amiga shows the Workbench 1.3 screen in its four colours (R-PACK-019
   expect(ex.windows).toBeGreaterThanOrEqual(2);
   expect(ex.activeFrame.border).toBe(WB_WHITE);
   expect(ex.activeTitle.bg).toBe(WB_WHITE);
-  expect(ex.activeTitle.fg).toBe(WB_BLACK);
+  expect(ex.activeTitle.fg).toBe(AMIGA_BLUE);
   expect(ex.inactiveTitle.bg).toBe(AMIGA_BLUE);
   expect(ex.activeBody.bg).toBe(AMIGA_BLUE);
   // C5: the proportional gadget's knob in a blue well
   expect(samples.well.bg).toBe(AMIGA_BLUE);
   expect(samples.knob.bg).toBe(WB_WHITE);
 
-  // C6: menu items black on white, the highlighted one orange
+  // C6: menu items blue on white, the highlighted one complemented: orange on black (#115)
   expect(samples.popup.bg).toBe(WB_WHITE);
-  expect(samples.item.fg).toBe(WB_BLACK);
-  expect(samples.hilite.bg).toBe(WB_ORANGE);
-  expect(samples.hilite.fg).toBe(WB_BLACK);
+  expect(samples.item.fg).toBe(AMIGA_BLUE);
+  expect(samples.hilite.bg).toBe(WB_BLACK);
+  expect(samples.hilite.fg).toBe(WB_ORANGE);
 
   // C7: the Guru Meditation alert: red on black inside a red border
   expect(samples.guru.bg).toBe(WB_BLACK);
@@ -529,14 +529,14 @@ test("TC-1: amiga shows the desktop, applications running, a paint program and a
   expect(wb.header.bg).toBe(BLUE);
   expect(util.inactive).toBe(false);
   expect(util.header.bg).toBe(WHITE);
-  expect(util.header.fg).toBe(BLACK);
+  expect(util.header.fg).toBe(BLUE);
   expect(util.text).toContain("Clock");
   expect(util.text).toContain("Notepad");
   expect(wb.text).toContain("Trashcan");
 
   // applications running: Notepad the one active window, the Calculator, the AmigaShell and the Clock beside it (C11)
   const r = s.running;
-  const active = r.windows.filter((w) => !w.inactive && w.el !== "Clock");
+  const active = r.windows.filter((w) => !w.inactive);
   expect(active.map((w) => w.title)).toEqual(["Notepad - Letter"]);
   expect(active[0].header.bg).toBe(WHITE);
   expect(active[0].text).toContain("Dear Kate,");
@@ -2740,6 +2740,117 @@ test("TC-2: gsos shows the Finder desktop and Teach with desk accessories under 
       expect(l.mask, `${appearance} ${name}`).toContain("data:image/svg+xml");
     }
     expect(el.boot.h).toBeGreaterThanOrEqual(40);
+  }
+  expect(errors).toEqual([]);
+});
+
+// amiga: Workbench 1.3 as toastytech's Workbench 1.x pages show it (R-PACK-019 C5, C6, C12, C13; R-PACK-008.C10, C11)
+const AM_BLUE = "rgb(0, 85, 170)";
+const AM_WHITE = "rgb(255, 255, 255)";
+const AM_BLACK = "rgb(0, 0, 0)";
+const AM_ORANGE = "rgb(255, 136, 0)";
+
+/** Geometry and computed styles of the amiga system examples, the menus and the Amiga key, read in the page. */
+function readAmigaSystem() {
+  const box = (e) => e && (({ left, right, top, bottom, width, height }) => ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
+  const host = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`)?.shadowRoot;
+  const sample = (name) => document.querySelector(`.element[data-name="${name}"] mockitdown-mockup`)?.shadowRoot;
+  const screen = (r) => {
+    const frame = r?.querySelector(".mkd-frame");
+    if (!frame) return null;
+    frame.scrollIntoView({ block: "center" });
+    const desk = frame.querySelector('.mkd-canvas[data-el="WorkbenchScreen"]');
+    const windows = [...desk.querySelectorAll(':scope > .mkd-card')].map((w) => {
+      const b = box(w);
+      const probe = (x, y) => w.contains(r.elementFromPoint(x, y));
+      const header = w.querySelector(":scope > .mkd-card__header");
+      const hs = getComputedStyle(header);
+      return { title: w.querySelector(".mkd-card__title")?.textContent, active: w.dataset.state !== "inactive", ...b,
+        headerBg: hs.backgroundColor, headerImage: hs.backgroundImage, headerFg: hs.color,
+        onTop: probe(b.left + 30, b.top + 10) && probe(b.right - 30, b.bottom - 6) };
+    });
+    const icons = [...desk.querySelectorAll(".mkd-label[data-kind]")].map((l) => {
+      const svg = l.querySelector(".mkd-label__icon svg");
+      return { el: l.dataset.el, title: l.textContent.trim(), icon: svg?.getAttribute("data-icon") ?? null,
+        shown: !!svg && svg.checkVisibility(), ...(svg ? { w: box(svg).width, h: box(svg).height } : {}) };
+    });
+    return { frame: { clientWidth: frame.clientWidth, clientHeight: frame.clientHeight }, screen: box(frame.querySelector(".mkd-screen")),
+      windows, icons, text: frame.querySelectorAll(".mkd-icon--text").length };
+  };
+  const menu = sample("Menu");
+  const shortcut = (item) => {
+    const e = item?.querySelector(".mkd-menuitem__shortcut");
+    if (!e) return null;
+    const p = getComputedStyle(e, "::before");
+    return { bg: p.backgroundColor, fg: getComputedStyle(e).color, mask: p.maskImage || p.webkitMaskImage,
+      w: parseFloat(p.width), h: parseFloat(p.height), content: p.content };
+  };
+  const strip = sample("MenuStrip")?.querySelector('.mkd-menu[data-open="true"] > .mkd-menu__trigger');
+  return {
+    desktop: screen(host("amiga-desktop")), running: screen(host("amiga-running")),
+    key: shortcut(menu?.querySelector('.mkd-menuitem:not([data-state="hover"])')),
+    hiliteKey: shortcut(menu?.querySelector('.mkd-menuitem[data-state="hover"]')),
+    openTitle: strip && { bg: getComputedStyle(strip).backgroundColor, fg: getComputedStyle(strip).color },
+  };
+}
+
+test("TC-2: amiga shows the Workbench with its own icons, applications running and the Amiga key (R-PACK-008 C10, C11; R-PACK-019 C5, C6, C12, C13)", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  const errors = await open(page, "#pack=amiga&tab=examples");
+  const summary = await renderPack(page, "amiga");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  for (const appearance of ["light", "dark"]) {
+    await page.selectOption("#appearance", appearance);
+    await page.evaluate(() => Promise.all([...document.querySelectorAll("mockitdown-mockup")].map((m) => m.rendered)));
+    await page.evaluate(() => window.packGallery.tab("examples"));
+    const ex = await page.evaluate(readAmigaSystem);
+    await page.evaluate(() => window.packGallery.tab("elements"));
+    const el = await page.evaluate(readAmigaSystem);
+    for (const id of ["desktop", "running"]) {
+      const x = ex[id];
+      const at = `${appearance} ${id}`;
+      // the whole 640 x 512 screen (the Workbench had no dark mode: dark is the same screen)
+      expect(x.frame, at).toEqual({ clientWidth: 640, clientHeight: 512 });
+      // every icon draws one of the pack's own glyphs, at least 32 points wide; no icon falls back to words
+      expect(x.icons.length, at).toBeGreaterThanOrEqual(id === "desktop" ? 18 : 8);
+      for (const i of x.icons) {
+        expect(i.icon, `${at} ${i.title}`).toMatch(/^amiga:/);
+        expect(i.shown, `${at} ${i.title}`).toBe(true);
+        expect(i.w, `${at} ${i.title}`).toBeGreaterThanOrEqual(32);
+      }
+      expect(x.text, at).toBe(0);
+      // exactly one window is active, drawn on top: white title bar, blue title, blue stripes; the others blue with white stripes
+      const active = x.windows.filter((w) => w.active);
+      expect(active.length, at).toBe(1);
+      expect(active[0].onTop, `${at} ${active[0].title}`).toBe(true);
+      for (const w of x.windows) {
+        expect(w.left, `${at} ${w.title}`).toBeGreaterThanOrEqual(x.screen.left - 0.5);
+        expect(w.right, `${at} ${w.title}`).toBeLessThanOrEqual(x.screen.right + 0.5);
+        expect(w.bottom, `${at} ${w.title}`).toBeLessThanOrEqual(x.screen.bottom + 0.5);
+        expect(w.headerBg, `${at} ${w.title}`).toBe(w.active ? AM_WHITE : AM_BLUE);
+        expect(w.headerFg, `${at} ${w.title}`).toBe(w.active ? AM_BLUE : AM_WHITE);
+        expect(colours(w.headerImage), `${at} ${w.title}`).toContain(w.active ? AM_BLUE : AM_WHITE);
+      }
+    }
+    // the tools each draw their own icon
+    const byTitle = Object.fromEntries(ex.desktop.icons.map((i) => [i.title, i.icon]));
+    expect(byTitle).toMatchObject({ "Workbench1.3": "amiga:disk", "RAM DISK": "amiga:ramdisk", Utilities: "amiga:drawer",
+      Trashcan: "amiga:trashcan", Clock: "amiga:clock", Notepad: "amiga:notepad", Calculator: "amiga:calculator",
+      Shell: "amiga:shell" });
+    expect(ex.running.windows.filter((w) => w.active).map((w) => w.title)).toEqual(["Notepad - Letter"]);
+    // the menu shortcut: the Amiga key masked from SVG, painted in the item's pen, before the letter
+    for (const [k, fg] of [[el.key, AM_BLUE], [el.hiliteKey, AM_ORANGE]]) {
+      expect(k.fg, appearance).toBe(fg);
+      expect(k.bg, appearance).toBe(fg);
+      expect(k.mask, appearance).toContain("data:image/svg+xml");
+      expect(k.content, appearance).toBe('""');
+      expect(k.w, appearance).toBeGreaterThanOrEqual(12);
+      expect(k.h, appearance).toBeGreaterThanOrEqual(12);
+    }
+    // the open menu's title complemented like a highlighted item: orange on black
+    expect(el.openTitle, appearance).toEqual({ bg: AM_BLACK, fg: AM_ORANGE });
   }
   expect(errors).toEqual([]);
 });

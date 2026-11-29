@@ -45,12 +45,50 @@
   "topaz8": "body",
   "topaz9": "title3"
  },
- "icons": {
-  "Clock": "clock",
-  "Preferences": "gear",
-  "Notepad": "doc.text",
-  "Shell": "terminal",
-  "Calculator": "number"
+ "period": {
+  "palette": [
+   "#0055aa",
+   "#ffffff",
+   "#000000",
+   "#ff8800",
+   "#ff0000"
+  ],
+  "icons": {
+   "archivebox": "disk",
+   "externaldrive": "disk",
+   "cube": "ramdisk",
+   "memorychip": "ramdisk",
+   "folder": "drawer",
+   "app": "tool",
+   "doc": "project",
+   "trash": "trashcan",
+   "clock": "clock",
+   "doc.text": "notepad",
+   "number": "calculator",
+   "terminal": "shell",
+   "gear": "prefs",
+   "printer": "printer",
+   "checkmark": "check",
+   "command": "amigaKey"
+  },
+  "iconFallback": "text",
+  "imagery": "dither-palette"
+ },
+ "glyphs": {
+  "amigaKey": "<path d=\"M0 0h16v1h-16zM0 1h1v1h-1zM15 1h1v1h-1zM0 2h1v1h-1zM10 2h4v1h-4zM15 2h1v1h-1zM0 3h1v1h-1zM9 3h2v1h-2zM12 3h2v1h-2zM15 3h1v1h-1zM0 4h1v1h-1zM8 4h2v1h-2zM12 4h2v1h-2zM15 4h1v1h-1zM0 5h1v1h-1zM7 5h2v1h-2zM12 5h2v1h-2zM15 5h1v1h-1zM0 6h1v1h-1zM6 6h2v1h-2zM12 6h2v1h-2zM15 6h1v1h-1zM0 7h1v1h-1zM5 7h9v1h-9zM15 7h1v1h-1zM0 8h1v1h-1zM4 8h2v1h-2zM12 8h2v1h-2zM15 8h1v1h-1zM0 9h1v1h-1zM3 9h2v1h-2zM12 9h2v1h-2zM15 9h1v1h-1zM0 10h1v1h-1zM2 10h2v1h-2zM12 10h2v1h-2zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM0 13h1v1h-1zM15 13h1v1h-1zM0 14h1v1h-1zM15 14h1v1h-1zM0 15h16v1h-16z\"/>",
+  "disk": "<path fill=\"#000000\" d=\"M1 1h13v1h-13zM1 2h1v1h-1zM4 2h7v1h-7zM13 2h2v1h-2zM1 3h1v1h-1zM4 3h5v1h-5zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM4 4h5v1h-5zM11 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM4 5h8v1h-8zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM5 9h6v1h-6zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM5 11h4v1h-4zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h14v1h-14z\"/><path fill=\"#ffffff\" d=\"M2 2h2v1h-2zM11 2h2v1h-2zM2 3h2v1h-2zM12 3h2v1h-2zM2 4h2v1h-2zM12 4h2v1h-2zM2 5h2v1h-2zM12 5h2v1h-2zM2 6h12v1h-12zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h8v1h-8zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h8v1h-8zM13 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM9 11h3v1h-3zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h8v1h-8zM13 12h1v1h-1z\"/><path fill=\"#ff8800\" d=\"M3 7h10v1h-10zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1z\"/><path fill=\"#0055aa\" d=\"M9 3h2v1h-2zM9 4h2v1h-2z\"/>",
+  "ramdisk": "<path fill=\"#000000\" d=\"M1 5h13v1h-13zM1 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM6 8h6v1h-6zM13 8h1v1h-1zM1 9h1v1h-1zM13 9h1v1h-1zM1 10h13v1h-13z\"/><path fill=\"#ffffff\" d=\"M2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM2 6h11v1h-11zM2 7h1v1h-1zM5 7h8v1h-8zM2 8h1v1h-1zM5 8h1v1h-1zM12 8h1v1h-1zM2 9h11v1h-11zM2 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1z\"/><path fill=\"#ff8800\" d=\"M3 7h2v1h-2zM3 8h2v1h-2z\"/>",
+  "drawer": "<path fill=\"#000000\" d=\"M2 3h12v1h-12zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM3 5h10v1h-10zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM6 8h4v1h-4zM14 8h1v1h-1zM1 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h14v1h-14zM2 12h1v1h-1zM13 12h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M2 4h12v1h-12zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h12v1h-12zM2 7h12v1h-12zM2 8h4v1h-4zM10 8h4v1h-4zM2 9h4v1h-4zM10 9h4v1h-4zM2 10h12v1h-12z\"/><path fill=\"#ff8800\" d=\"M7 9h2v1h-2z\"/>",
+  "tool": "<path fill=\"#000000\" d=\"M1 1h14v1h-14zM1 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM1 3h14v1h-14zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM3 5h4v1h-4zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM3 7h6v1h-6zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM3 9h3v1h-3zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h14v1h-14z\"/><path fill=\"#ffffff\" d=\"M13 2h1v1h-1zM2 4h12v1h-12zM2 5h1v1h-1zM7 5h7v1h-7zM2 6h12v1h-12zM2 7h1v1h-1zM9 7h5v1h-5zM2 8h12v1h-12zM2 9h1v1h-1zM6 9h8v1h-8zM2 10h12v1h-12z\"/><path fill=\"#ff8800\" d=\"M2 2h10v1h-10z\"/>",
+  "project": "<path fill=\"#000000\" d=\"M3 1h8v1h-8zM3 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM3 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM5 4h4v1h-4zM10 4h5v1h-5zM3 5h1v1h-1zM14 5h1v1h-1zM3 6h1v1h-1zM5 6h8v1h-8zM14 6h1v1h-1zM3 7h1v1h-1zM14 7h1v1h-1zM3 8h1v1h-1zM5 8h8v1h-8zM14 8h1v1h-1zM3 9h1v1h-1zM14 9h1v1h-1zM3 10h1v1h-1zM5 10h5v1h-5zM14 10h1v1h-1zM3 11h1v1h-1zM14 11h1v1h-1zM3 12h12v1h-12z\"/><path fill=\"#ffffff\" d=\"M4 2h6v1h-6zM4 3h6v1h-6zM4 4h1v1h-1zM9 4h1v1h-1zM4 5h10v1h-10zM4 6h1v1h-1zM13 6h1v1h-1zM4 7h10v1h-10zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h10v1h-10zM4 10h1v1h-1zM10 10h4v1h-4zM4 11h10v1h-10z\"/><path fill=\"#ff8800\" d=\"M11 2h1v1h-1zM11 3h2v1h-2z\"/>",
+  "trashcan": "<path fill=\"#000000\" d=\"M6 0h4v1h-4zM5 1h1v1h-1zM10 1h1v1h-1zM1 2h14v1h-14zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h14v1h-14zM2 5h1v1h-1zM4 5h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM3 13h10v1h-10z\"/><path fill=\"#ff8800\" d=\"M2 3h12v1h-12zM3 5h1v1h-1zM5 5h2v1h-2zM8 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM5 6h2v1h-2zM8 6h2v1h-2zM11 6h2v1h-2zM3 7h1v1h-1zM5 7h2v1h-2zM8 7h2v1h-2zM11 7h2v1h-2zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h2v1h-2zM11 8h2v1h-2zM3 9h1v1h-1zM5 9h2v1h-2zM8 9h2v1h-2zM11 9h2v1h-2zM3 10h1v1h-1zM5 10h2v1h-2zM8 10h2v1h-2zM11 10h2v1h-2zM3 11h1v1h-1zM5 11h2v1h-2zM8 11h2v1h-2zM11 11h2v1h-2zM3 12h1v1h-1zM5 12h2v1h-2zM8 12h2v1h-2zM11 12h2v1h-2z\"/>",
+  "clock": "<path fill=\"#000000\" d=\"M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM7 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM7 7h2v1h-2zM15 7h1v1h-1zM0 8h1v1h-1zM9 8h2v1h-2zM15 8h1v1h-1zM0 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM2 12h1v1h-1zM7 12h1v1h-1zM13 12h1v1h-1zM3 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z\"/><path fill=\"#ffffff\" d=\"M5 1h6v1h-6zM3 2h4v1h-4zM8 2h5v1h-5zM2 3h5v1h-5zM8 3h4v1h-4zM13 3h1v1h-1zM2 4h5v1h-5zM8 4h3v1h-3zM12 4h2v1h-2zM1 5h6v1h-6zM8 5h2v1h-2zM11 5h4v1h-4zM1 6h1v1h-1zM3 6h4v1h-4zM8 6h1v1h-1zM10 6h3v1h-3zM14 6h1v1h-1zM1 7h6v1h-6zM9 7h6v1h-6zM1 8h8v1h-8zM11 8h4v1h-4zM1 9h10v1h-10zM12 9h3v1h-3zM2 10h12v1h-12zM2 11h12v1h-12zM3 12h4v1h-4zM8 12h5v1h-5zM5 13h6v1h-6z\"/><path fill=\"#ff8800\" d=\"M12 3h1v1h-1zM11 4h1v1h-1zM10 5h1v1h-1zM9 6h1v1h-1z\"/>",
+  "notepad": "<path fill=\"#000000\" d=\"M1 2h13v1h-13zM1 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM3 4h7v1h-7zM13 4h1v1h-1zM1 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM3 6h9v1h-9zM13 6h1v1h-1zM1 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM3 8h5v1h-5zM13 8h1v1h-1zM1 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM3 10h8v1h-8zM13 10h1v1h-1zM1 11h1v1h-1zM13 11h1v1h-1zM1 12h13v1h-13z\"/><path fill=\"#ffffff\" d=\"M2 3h11v1h-11zM2 4h1v1h-1zM10 4h3v1h-3zM2 5h11v1h-11zM2 6h1v1h-1zM12 6h1v1h-1zM2 7h11v1h-11zM2 8h1v1h-1zM8 8h5v1h-5zM2 9h11v1h-11zM2 10h1v1h-1zM11 10h2v1h-2zM2 11h11v1h-11z\"/><path fill=\"#ff8800\" d=\"M2 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1z\"/>",
+  "calculator": "<path fill=\"#000000\" d=\"M2 0h11v1h-11zM2 1h1v1h-1zM12 1h1v1h-1zM2 2h1v1h-1zM4 2h7v1h-7zM12 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM4 4h7v1h-7zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM12 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM2 11h1v1h-1zM12 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM2 13h1v1h-1zM12 13h1v1h-1zM2 14h11v1h-11z\"/><path fill=\"#ffffff\" d=\"M3 1h9v1h-9zM3 2h1v1h-1zM11 2h1v1h-1zM3 3h1v1h-1zM5 3h3v1h-3zM11 3h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM3 5h9v1h-9zM3 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM3 7h9v1h-9zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM3 9h9v1h-9zM3 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM3 11h9v1h-9zM3 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM3 13h9v1h-9z\"/><path fill=\"#ff8800\" d=\"M8 3h2v1h-2zM10 12h1v1h-1z\"/>",
+  "shell": "<path fill=\"#000000\" d=\"M1 1h14v1h-14zM1 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM1 3h14v1h-14zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h14v1h-14z\"/><path fill=\"#ffffff\" d=\"M2 2h10v1h-10zM13 2h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1z\"/><path fill=\"#ff8800\" d=\"M3 9h2v1h-2z\"/><path fill=\"#0055aa\" d=\"M2 4h12v1h-12zM2 5h1v1h-1zM4 5h1v1h-1zM6 5h8v1h-8zM2 6h1v1h-1zM4 6h2v1h-2zM7 6h7v1h-7zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h8v1h-8zM2 8h12v1h-12zM2 9h1v1h-1zM5 9h9v1h-9zM2 10h12v1h-12z\"/>",
+  "prefs": "<path fill=\"#000000\" d=\"M1 8h14v1h-14zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM3 10h5v1h-5zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h14v1h-14z\"/><path fill=\"#ffffff\" d=\"M2 9h12v1h-12zM2 10h1v1h-1zM8 10h4v1h-4zM13 10h1v1h-1zM2 11h12v1h-12z\"/><path fill=\"#ff8800\" d=\"M5 0h5v1h-5zM4 1h2v1h-2zM9 1h2v1h-2zM9 2h2v1h-2zM8 3h2v1h-2zM7 4h2v1h-2zM7 5h2v1h-2zM7 7h2v1h-2zM12 10h1v1h-1z\"/>",
+  "printer": "<path fill=\"#000000\" d=\"M4 1h8v1h-8zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM6 3h4v1h-4zM11 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM4 5h1v1h-1zM6 5h3v1h-3zM11 5h1v1h-1zM1 6h14v1h-14zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h14v1h-14zM2 11h1v1h-1zM13 11h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M5 2h6v1h-6zM5 3h1v1h-1zM10 3h1v1h-1zM5 4h6v1h-6zM5 5h1v1h-1zM9 5h2v1h-2zM11 8h2v1h-2z\"/><path fill=\"#ff8800\" d=\"M2 7h12v1h-12zM2 8h8v1h-8zM13 8h1v1h-1zM2 9h12v1h-12z\"/>",
+  "check": "<path d=\"M14 2h2v1h-2zM13 3h2v1h-2zM12 4h2v1h-2zM11 5h2v1h-2zM2 6h2v1h-2zM10 6h2v1h-2zM3 7h2v1h-2zM9 7h2v1h-2zM4 8h2v1h-2zM8 8h2v1h-2zM5 9h4v1h-4zM6 10h2v1h-2z\"/>"
  },
  "modifiers": {
   "inactive": {
@@ -177,20 +215,32 @@
    "screen-title-bg": "#ffffff",
    "screen-title-fg": "#0055aa",
    "title-bg": "#ffffff",
-   "title-fg": "#000000",
+   "title-fg": "#0055aa",
    "title-inactive-bg": "#0055aa",
    "title-inactive-fg": "#ffffff",
    "menu-bg": "#ffffff",
-   "menu-fg": "#000000",
-   "hilite-bg": "#ff8800",
-   "hilite-fg": "#000000",
+   "menu-fg": "#0055aa",
+   "hilite-bg": "#000000",
+   "hilite-fg": "#ff8800",
    "well": "#0055aa",
    "knob": "#ffffff",
    "gadget-bg": "#0055aa",
    "gadget-fg": "#ffffff",
    "cursor": "#ff8800",
    "guru-red": "#ff0000",
-   "guru-bg": "#000000"
+   "guru-bg": "#000000",
+   "callout": "#ff8800",
+   "on-callout": "#000000",
+   "marquee": "#ffffff",
+   "menubar-bg": "#ffffff",
+   "menubar-fg": "#0055aa",
+   "menubar-sel": "#000000",
+   "menu-fg-2": "#0055aa",
+   "menu-fg-3": "#0055aa",
+   "menu-sep": "#0055aa",
+   "menu-sel": "#000000",
+   "on-menu-sel": "#ff8800",
+   "menu-shadow": "none"
   },
   "dark": {
    "wb-blue": "#0055aa",
@@ -306,20 +356,32 @@
    "screen-title-bg": "#ffffff",
    "screen-title-fg": "#0055aa",
    "title-bg": "#ffffff",
-   "title-fg": "#000000",
+   "title-fg": "#0055aa",
    "title-inactive-bg": "#0055aa",
    "title-inactive-fg": "#ffffff",
    "menu-bg": "#ffffff",
-   "menu-fg": "#000000",
-   "hilite-bg": "#ff8800",
-   "hilite-fg": "#000000",
+   "menu-fg": "#0055aa",
+   "hilite-bg": "#000000",
+   "hilite-fg": "#ff8800",
    "well": "#0055aa",
    "knob": "#ffffff",
    "gadget-bg": "#0055aa",
    "gadget-fg": "#ffffff",
    "cursor": "#ff8800",
    "guru-red": "#ff0000",
-   "guru-bg": "#000000"
+   "guru-bg": "#000000",
+   "callout": "#ff8800",
+   "on-callout": "#000000",
+   "marquee": "#ffffff",
+   "menubar-bg": "#ffffff",
+   "menubar-fg": "#0055aa",
+   "menubar-sel": "#000000",
+   "menu-fg-2": "#0055aa",
+   "menu-fg-3": "#0055aa",
+   "menu-sep": "#0055aa",
+   "menu-sel": "#000000",
+   "on-menu-sel": "#ff8800",
+   "menu-shadow": "none"
   }
  },
  "elements": {
@@ -352,7 +414,7 @@
    "defaults": {
     "caret": false
    },
-   "doc": "A menu title of the MenuStrip; Menu(\"Workbench\", open: true) { MenuItem(…) } shows its items, black on white",
+   "doc": "A menu title of the MenuStrip; Menu(\"Workbench\", open: true) { MenuItem(…) } shows its items, blue on white, the open title complemented",
    "sample": "Menu(\"Workbench\", open: true) {\n  MenuItem(\"Open\", shortcut: \"O\")\n  MenuItem(\"Close\", shortcut: \"Q\").highlighted()\n  MenuItem(\"Duplicate\")\n  MenuItem(\"Rename\")\n  MenuItem(\"Info\", shortcut: \"I\")\n  MenuItem(\"Discard\").disabled()\n}"
   },
   "MenuItem": {
@@ -361,7 +423,7 @@
     "label",
     "shortcut"
    ],
-   "doc": "A menu item: MenuItem(\"Open\", shortcut: \"O\") shows the Amiga-key glyph before the letter; .highlighted() inverts it with orange; .disabled() ghosts it"
+   "doc": "A menu item: MenuItem(\"Open\", shortcut: \"O\") shows the Amiga key before the letter; .highlighted() complements it (orange on black); .disabled() ghosts it"
   },
   "CheckMarkItem": {
    "role": "menuitem",
@@ -396,7 +458,7 @@
     "title"
    ],
    "defaults": {
-    "icon": "archivebox",
+    "icon": "disk",
     "kind": "disk"
    },
    "doc": "A 3.5-inch disk icon (a volume)"
@@ -407,7 +469,7 @@
     "title"
    ],
    "defaults": {
-    "icon": "cube",
+    "icon": "ramdisk",
     "kind": "ramdisk",
     "title": "RAM DISK"
    },
@@ -419,7 +481,7 @@
     "title"
    ],
    "defaults": {
-    "icon": "folder",
+    "icon": "drawer",
     "kind": "drawer"
    },
    "doc": "A drawer icon (a directory)"
@@ -430,10 +492,10 @@
     "title"
    ],
    "defaults": {
-    "icon": "app",
+    "icon": "tool",
     "kind": "tool"
    },
-   "doc": "A tool icon (a program)"
+   "doc": "A tool icon (a program): ToolIcon(\"Clock\", icon: \"clock\") draws the tool's own icon (clock, notepad, calculator, shell, prefs, printer), else a generic program"
   },
   "ProjectIcon": {
    "role": "label",
@@ -441,7 +503,7 @@
     "title"
    ],
    "defaults": {
-    "icon": "doc",
+    "icon": "project",
     "kind": "project"
    },
    "doc": "A project icon (a document)"
@@ -452,7 +514,7 @@
     "title"
    ],
    "defaults": {
-    "icon": "trash",
+    "icon": "trashcan",
     "kind": "trashcan",
     "title": "Trashcan"
    },

@@ -5,14 +5,16 @@
  * pens only: blue (the background), white, black and orange (--mkd-wb-*). Windows have a white frame, a
  * title bar with the close gadget at the left and the two depth gadgets at the right, the sizing gadget at
  * the bottom right, and proportional gadgets (a white knob in a blue well) on the right and bottom borders.
- * Menus open from the screen title bar, black on white, the highlighted item inverted with orange. Text is
- * Topaz (a fixed-pitch stack). The Kickstart alert is the one thing in red.
+ * Menus open from the screen title bar, blue on white, the highlighted item complemented (orange on black),
+ * a shortcut drawn as the Amiga key (masked from SVG below) and its letter. Icons are the pack's own glyphs
+ * (pack.json `glyphs`) in the four pens. Text is Topaz (a fixed-pitch stack). The Kickstart alert is the one
+ * thing in red. The Workbench had no dark mode: the dark tokens repeat the light ones.
  */
 
 /* ---------- frame and type ---------- */
 .mkd-pack-amiga .mkd-frame { border-radius: 0; font-size: 13px; line-height: 16px; }
 /* the whole screen keeps all 640 x 512 points: the bezel is drawn outside it (R-DEV-001.C4) */
-.mkd-pack-amiga .mkd-frame[data-chrome="none"] { border: 0; outline: 6px solid #1c1c1c; box-shadow: 0 2px 10px 6px rgb(0 0 0 / .25); }
+.mkd-pack-amiga .mkd-frame[data-chrome="none"] { border: 0; outline: 6px solid #000000; box-shadow: 0 2px 10px 6px rgb(0 0 0 / .25); }
 .mkd-pack-amiga .mkd-frame[data-chrome="window"] {
   border: solid var(--mkd-frame);
   border-width: 2px 1px;
@@ -46,6 +48,8 @@
     linear-gradient(var(--mkd-wb-black), var(--mkd-wb-black)) 3px 3px / 6px 7px no-repeat,
     linear-gradient(var(--mkd-wb-black), var(--mkd-wb-black)) 3px 3px / 11px 12px no-repeat,
     var(--mkd-wb-white);
+  /* the Amiga key (the right Amiga key's outlined, slanted A in its key), drawn here as SVG (ADR-16.D4) */
+  --mkd-amiga-key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h16v1h-16zM0 1h1v14h-1zM15 1h1v14h-1zM0 15h16v1h-16zM10 2h4v1h-4zM9 3h2v1h-2zM12 3h2v1h-2zM8 4h2v1h-2zM12 4h2v1h-2zM7 5h2v1h-2zM12 5h2v1h-2zM6 6h2v1h-2zM12 6h2v1h-2zM5 7h9v1h-9zM4 8h2v1h-2zM12 8h2v1h-2zM3 9h2v1h-2zM12 9h2v1h-2zM2 10h2v1h-2zM12 10h2v1h-2z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* ---------- window chrome (device "window") ---------- */
@@ -88,14 +92,18 @@
   position: relative;
   flex: none;
   height: 20px;
-  padding: 0 52px 0 22px;
+  padding: 0 52px 0 20px;
   gap: 0;
   border: 0;
   border-bottom: 2px solid var(--mkd-frame);
-  background: var(--mkd-title-bg);
+  /* the drag bar: two lines in the title's pen run from the title to the depth gadgets */
+  background:
+    linear-gradient(var(--mkd-title-fg), var(--mkd-title-fg)) 0 5px / 100% 2px no-repeat,
+    linear-gradient(var(--mkd-title-fg), var(--mkd-title-fg)) 0 11px / 100% 2px no-repeat,
+    var(--mkd-title-bg);
   color: var(--mkd-title-fg);
 }
-.mkd-pack-amiga .mkd-card > .mkd-card__header .mkd-card__titles { flex: 1 1 auto; min-width: 0; }
+.mkd-pack-amiga .mkd-card > .mkd-card__header .mkd-card__titles { flex: 0 1 auto; min-width: 0; }
 .mkd-pack-amiga .mkd-card > .mkd-card__header .mkd-card__title {
   padding: 0 4px;
   color: inherit;
@@ -104,6 +112,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* a window's title masks the drag bar's lines behind it */
+.mkd-pack-amiga .mkd-card:where([data-variant="workbench"], [data-variant="drawer"], [data-variant="tool"], [data-variant="shell"], [data-variant="clock"]) > .mkd-card__header .mkd-card__title { background: var(--mkd-title-bg); }
 .mkd-pack-amiga .mkd-card > .mkd-card__header .mkd-card__subtitle { display: none; }
 /* the close gadget at the left (::before), the two depth gadgets at the right (::after) */
 .mkd-pack-amiga .mkd-card:where([data-variant="workbench"], [data-variant="drawer"], [data-variant="tool"], [data-variant="shell"], [data-variant="clock"]) > .mkd-card__header::before,
@@ -116,8 +126,15 @@
 }
 .mkd-pack-amiga .mkd-card > .mkd-card__header::before { left: 0; width: 20px; border-right: 1px solid var(--mkd-wb-black); background: var(--amiga-close); }
 .mkd-pack-amiga .mkd-card > .mkd-card__header::after { right: 0; width: 48px; border-left: 1px solid var(--mkd-wb-black); background: var(--amiga-depth); }
-/* an inactive window: the title bar left unfilled */
-.mkd-pack-amiga .mkd-card[data-state="inactive"] > .mkd-card__header { background: var(--mkd-title-inactive-bg); color: var(--mkd-title-inactive-fg); }
+/* an inactive window: the title bar left unfilled, its drag bar's lines white */
+.mkd-pack-amiga .mkd-card[data-state="inactive"] > .mkd-card__header {
+  background:
+    linear-gradient(var(--mkd-title-inactive-fg), var(--mkd-title-inactive-fg)) 0 5px / 100% 2px no-repeat,
+    linear-gradient(var(--mkd-title-inactive-fg), var(--mkd-title-inactive-fg)) 0 11px / 100% 2px no-repeat,
+    var(--mkd-title-inactive-bg);
+  color: var(--mkd-title-inactive-fg);
+}
+.mkd-pack-amiga .mkd-card[data-state="inactive"]:where([data-variant]) > .mkd-card__header .mkd-card__title { background: var(--mkd-title-inactive-bg); }
 .mkd-pack-amiga .mkd-card:where([data-variant="workbench"], [data-variant="drawer"], [data-variant="tool"], [data-variant="shell"], [data-variant="clock"]) > .mkd-card__body {
   flex: 1 1 auto;
   min-height: 0;
@@ -234,12 +251,12 @@
 .mkd-pack-amiga .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
 .mkd-pack-amiga .mkd-menu .mkd-button__caret { display: none; }
 
-/* ---------- menus: black on white, the highlighted item orange ---------- */
+/* ---------- menus: blue on white, the highlighted item complemented (orange on black), as Intuition drew it ---------- */
 .mkd-pack-amiga :is(.mkd-menu__popup, .mkd-select__popup) {
   min-width: 150px;
   margin-top: 0;
   padding: 2px 0;
-  border: solid var(--mkd-wb-black);
+  border: solid var(--mkd-menu-fg);
   border-width: 2px 1px;
   border-radius: 0;
   background: var(--mkd-menu-bg);
@@ -268,17 +285,16 @@
 .mkd-pack-amiga .mkd-menuitem__check { position: absolute; left: 4px; width: 12px; color: inherit; }
 .mkd-pack-amiga .mkd-menuitem__check .mkd-icon { width: 12px; height: 12px; stroke-width: 3; }
 .mkd-pack-amiga .mkd-menuitem__icon { color: inherit; }
-/* the shortcut: the Amiga-key glyph (a neutral outlined A, ADR-16) followed by the letter */
+/* the shortcut: the Amiga key (ADR-16.D1), masked from the SVG above in the item's pen, then the letter */
 .mkd-pack-amiga .mkd-menuitem__shortcut { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; color: inherit; font: 400 13px/1 var(--mkd-font); }
 .mkd-pack-amiga .mkd-menuitem__shortcut::before {
-  content: "A";
-  box-sizing: border-box;
-  width: 12px;
+  content: "";
+  flex: none;
+  width: 14px;
   height: 14px;
-  border: solid currentColor;
-  border-width: 2px 1px;
-  font: italic 700 10px/10px var(--mkd-font);
-  text-align: center;
+  background: currentColor;
+  -webkit-mask: var(--mkd-amiga-key);
+  mask: var(--mkd-amiga-key);
 }
 .mkd-pack-amiga .mkd-menu__popup > .mkd-divider { margin: 2px 4px; height: 2px; border: 0; background: repeating-linear-gradient(90deg, var(--mkd-menu-fg) 0 1px, transparent 1px 2px); }
 
@@ -378,7 +394,7 @@
 .mkd-pack-amiga .mkd-badge { border-radius: 0; background: var(--mkd-accent); color: var(--mkd-on-accent); }
 .mkd-pack-amiga .mkd-link { color: var(--mkd-accent); }
 .mkd-pack-amiga .mkd-tooltip__bubble { border: solid var(--mkd-wb-black); border-width: 2px 1px; border-radius: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: none; }
-.mkd-pack-amiga .mkd-stickynote { border-radius: 0; box-shadow: none; color: var(--mkd-wb-black); }
+.mkd-pack-amiga .mkd-stickynote { border: solid var(--mkd-wb-black); border-width: 2px 1px; border-radius: 0; background: var(--mkd-wb-white); box-shadow: none; color: var(--mkd-wb-black); }
 
 /* ---------- icons: white and black drawings with orange, the name in white below ---------- */
 .mkd-pack-amiga .mkd-label:where([data-el="DiskIcon"], [data-el="RamDiskIcon"], [data-el="DrawerIcon"], [data-el="ToolIcon"], [data-el="ProjectIcon"], [data-el="TrashcanIcon"]) {
@@ -392,33 +408,9 @@
 .mkd-pack-amiga .mkd-label .mkd-label__title { padding: 0 2px; color: var(--mkd-fg); white-space: nowrap; }
 /* a selected icon is drawn complemented: white and black swap, blue and orange swap */
 .mkd-pack-amiga .mkd-label[data-selected="true"] .mkd-label__icon { filter: invert(1) hue-rotate(180deg); }
-.mkd-pack-amiga .mkd-label[data-kind] .mkd-label__icon { position: relative; width: 40px; height: 32px; justify-content: center; align-items: center; color: var(--mkd-fg); }
-.mkd-pack-amiga .mkd-label[data-kind] .mkd-label__icon .mkd-icon { display: none; }
-.mkd-pack-amiga .mkd-label[data-kind] .mkd-label__icon::before,
-.mkd-pack-amiga .mkd-label[data-kind] .mkd-label__icon::after { content: ""; position: absolute; box-sizing: border-box; }
-/* disk: a white 3.5-inch disk with its black shutter and orange label */
-.mkd-pack-amiga .mkd-label[data-kind="disk"] .mkd-label__icon::before { left: 6px; top: 2px; width: 28px; height: 28px; border: solid var(--mkd-wb-black); border-width: 2px 1px; background: linear-gradient(var(--mkd-wb-orange), var(--mkd-wb-orange)) 4px 14px / 18px 10px no-repeat, var(--mkd-wb-white); }
-.mkd-pack-amiga .mkd-label[data-kind="disk"] .mkd-label__icon::after { left: 12px; top: 2px; width: 14px; height: 10px; background: linear-gradient(90deg, transparent 9px, var(--mkd-wb-white) 9px 12px, transparent 12px), var(--mkd-wb-black); }
-/* RAM disk: a chip with its legs */
-.mkd-pack-amiga .mkd-label[data-kind="ramdisk"] .mkd-label__icon::before { left: 6px; top: 8px; width: 28px; height: 16px; border: solid var(--mkd-wb-black); border-width: 2px 1px; background: linear-gradient(var(--mkd-wb-orange), var(--mkd-wb-orange)) 3px 3px / 6px 6px no-repeat, var(--mkd-wb-white); }
-.mkd-pack-amiga .mkd-label[data-kind="ramdisk"] .mkd-label__icon::after { left: 8px; top: 4px; width: 24px; height: 24px; background: repeating-linear-gradient(90deg, var(--mkd-wb-white) 0 2px, transparent 2px 5px); -webkit-mask: linear-gradient(#000 0 4px, transparent 4px 20px, #000 20px); mask: linear-gradient(#000 0 4px, transparent 4px 20px, #000 20px); }
-/* drawer: a cabinet drawer with its handle */
-.mkd-pack-amiga .mkd-label[data-kind="drawer"] .mkd-label__icon::before { left: 4px; top: 6px; width: 32px; height: 22px; border: solid var(--mkd-wb-black); border-width: 2px 1px; background: linear-gradient(var(--mkd-wb-black), var(--mkd-wb-black)) 0 4px / 100% 2px no-repeat, var(--mkd-wb-white); }
-.mkd-pack-amiga .mkd-label[data-kind="drawer"] .mkd-label__icon::after { left: 14px; top: 16px; width: 12px; height: 6px; border: solid var(--mkd-wb-black); border-width: 2px 1px; background: var(--mkd-wb-orange); }
-/* tool: a generic program, a white window with an orange title bar */
-.mkd-pack-amiga .mkd-label[data-kind="tool"] .mkd-label__icon::before { left: 6px; top: 4px; width: 28px; height: 24px; border: solid var(--mkd-wb-black); border-width: 2px 1px; background: linear-gradient(var(--mkd-wb-orange), var(--mkd-wb-orange)) 0 0 / 100% 6px no-repeat, var(--mkd-wb-white); }
-.mkd-pack-amiga .mkd-label[data-kind="tool"] .mkd-label__icon::after { left: 12px; top: 14px; width: 16px; height: 8px; border: solid var(--mkd-wb-black); border-width: 2px 1px; }
-/* project: a page with a turned corner */
-.mkd-pack-amiga .mkd-label[data-kind="project"] .mkd-label__icon::before {
-  left: 10px; top: 1px; width: 22px; height: 30px;
-  border: solid var(--mkd-wb-black); border-width: 2px 1px;
-  background: repeating-linear-gradient(180deg, var(--mkd-wb-black) 0 2px, transparent 2px 6px) 4px 10px / 12px 14px no-repeat, var(--mkd-wb-white);
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-}
-.mkd-pack-amiga .mkd-label[data-kind="project"] .mkd-label__icon::after { left: 24px; top: 1px; width: 8px; height: 9px; background: linear-gradient(225deg, transparent 45%, var(--mkd-wb-orange) 45%); }
-/* trashcan: a ribbed can with its lid */
-.mkd-pack-amiga .mkd-label[data-kind="trashcan"] .mkd-label__icon::before { left: 10px; top: 9px; width: 20px; height: 22px; border: solid var(--mkd-wb-black); border-width: 2px 1px; background: repeating-linear-gradient(90deg, var(--mkd-wb-white) 0 4px, var(--mkd-wb-black) 4px 5px); }
-.mkd-pack-amiga .mkd-label[data-kind="trashcan"] .mkd-label__icon::after { left: 8px; top: 3px; width: 24px; height: 6px; border: solid var(--mkd-wb-black); border-width: 2px 1px; background: var(--mkd-wb-white); }
+/* the icon is the pack's own glyph (C13), 48 points square (each glyph pixel three points), in a 40-point row */
+.mkd-pack-amiga .mkd-label[data-kind] .mkd-label__icon { width: 48px; height: 40px; justify-content: center; align-items: center; color: var(--mkd-fg); }
+.mkd-pack-amiga .mkd-label[data-kind] .mkd-label__icon .mkd-icon { display: block; flex: none; width: 48px; height: 48px; }
 
 /* ---------- the AmigaShell window ---------- */
 .mkd-pack-amiga .mkd-card[data-variant="shell"] > .mkd-card__body { gap: 0; padding: 4px 22px 4px 4px; align-items: flex-start; }
@@ -475,3 +467,54 @@
 .mkd-pack-amiga .mkd-dialog[data-el="GuruMeditation"] :is(.mkd-dialog__title, .mkd-dialog__message) { color: var(--mkd-guru-red); font: 400 13px/16px var(--mkd-font); white-space: pre; }
 .mkd-pack-amiga .mkd-dialog[data-el="GuruMeditation"] .mkd-dialog__actions { display: none; }
 .mkd-pack-amiga .mkd-screen:has(> .mkd-dialog[data-el="GuruMeditation"]) { justify-content: flex-start; background: var(--mkd-guru-bg); }
+
+/* ---------- period rules (R-PACK-031, R-PACK-019.C12): the four pens, the Workbench's own controls ---------- */
+/* pictures, a heat map's shades and a reaction's emoji are dithered to the pens; charts keep their series pens */
+.mkd-pack-amiga .mkd-chart rect[style*="color-mix"], .mkd-pack-amiga .mkd-message__reactions { filter: var(--mkd-imagery); }
+.mkd-pack-amiga :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
+/* avatars and tags: white-framed blue boxes with white initials, no pastel hues */
+.mkd-pack-amiga :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-wb-blue); --mkd-avatar-fg: var(--mkd-wb-white); border: solid var(--mkd-frame); border-width: 2px 1px; border-radius: 0; background: var(--mkd-wb-blue); color: var(--mkd-wb-white); box-shadow: none; }
+/* calendar events and Gantt bars: white-framed boxes with a bar of the event's pen at their left */
+.mkd-pack-amiga .mkd-schedule__event { padding: 0 3px; border: solid var(--mkd-frame); border-width: 2px 1px 2px 4px; border-left-color: var(--mkd-ev); border-radius: 0; background: var(--mkd-wb-blue); color: var(--mkd-wb-white); line-height: 1.15; }
+.mkd-pack-amiga .mkd-schedule__event > * { flex: none; color: var(--mkd-wb-white); font-size: 11px; }
+.mkd-pack-amiga .mkd-gantt__bar { border: solid var(--mkd-frame); border-width: 2px 1px; border-radius: 0; background: var(--mkd-bar); }
+.mkd-pack-amiga .mkd-gantt__bar > * { background: transparent; }
+.mkd-pack-amiga .mkd-map__me { border: 2px solid var(--mkd-wb-black); box-shadow: none; }
+/* a segmented control is a row of mutually exclusive gadgets, each a small box filled orange when chosen, no track */
+.mkd-pack-amiga .mkd-segmented .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-amiga .mkd-segmented .mkd-segmented__item { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-amiga .mkd-segmented .mkd-segmented__item::before { content: ""; flex: none; box-sizing: border-box; width: 14px; height: 14px; border: solid; border-width: 2px 1px; border-color: var(--mkd-wb-white) var(--mkd-wb-black) var(--mkd-wb-black) var(--mkd-wb-white); background: var(--mkd-gadget-bg); }
+.mkd-pack-amiga .mkd-segmented .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-fg); }
+.mkd-pack-amiga .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before { border-color: var(--mkd-wb-black) var(--mkd-wb-white) var(--mkd-wb-white) var(--mkd-wb-black); background: var(--mkd-accent); }
+/* a switch is a toggle gadget before its label: a box complemented to orange when on, no knob */
+.mkd-pack-amiga .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 8px; }
+.mkd-pack-amiga .mkd-toggle__track { width: 16px; height: 16px; box-sizing: border-box; border: solid; border-width: 2px 1px; border-color: var(--mkd-wb-white) var(--mkd-wb-black) var(--mkd-wb-black) var(--mkd-wb-white); border-radius: 0; background: var(--mkd-gadget-bg); }
+.mkd-pack-amiga .mkd-toggle[data-on="true"] .mkd-toggle__track { border-color: var(--mkd-wb-black) var(--mkd-wb-white) var(--mkd-wb-white) var(--mkd-wb-black); background: var(--mkd-accent); }
+.mkd-pack-amiga .mkd-toggle__thumb { display: none; }
+/* a toast is a requester-like box framed in white in the middle of the screen, without a shadow */
+.mkd-pack-amiga .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-amiga .mkd-toast { padding: 10px 16px; border: double var(--mkd-frame); border-width: 6px 3px; border-radius: 0; background: var(--mkd-wb-blue); color: var(--mkd-wb-white); box-shadow: none; }
+/* messages are white-framed boxes, mine complemented to orange; rating stars orange */
+.mkd-pack-amiga .mkd-message__bubble { border: solid var(--mkd-frame); border-width: 2px 1px; border-radius: 0; background: var(--mkd-wb-blue); color: var(--mkd-wb-white); }
+.mkd-pack-amiga .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+.mkd-pack-amiga .mkd-rating__star { color: var(--mkd-wb-orange); }
+/* a selected navigation item or day is complemented like a highlighted menu item */
+.mkd-pack-amiga .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+.mkd-pack-amiga .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-amiga .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-sel); color: var(--mkd-on-sel); }
+/* banners are white-framed boxes; a terminal has no window bar of its own (the AmigaShell is the window) */
+.mkd-pack-amiga .mkd-alert { border: solid var(--mkd-frame); border-width: 2px 1px; border-radius: 0; background: var(--mkd-wb-blue); color: var(--mkd-wb-white); }
+.mkd-pack-amiga .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+/* an icon-only button whose icon is written as its word is a gadget wide enough for the word */
+.mkd-pack-amiga .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 8px; }
+.mkd-pack-amiga .mkd-button[data-icon-only="true"] :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { width: auto; height: auto; }
+/* a search field is a plain string gadget; a picture without an image a white-framed box holding its label */
+.mkd-pack-amiga .mkd-field[data-el="SearchField"] .mkd-field__control { border-radius: 0; }
+.mkd-pack-amiga .mkd-image--placeholder { box-sizing: border-box; border: solid var(--mkd-frame); border-width: 2px 1px; background: var(--mkd-wb-blue); color: var(--mkd-wb-white); }
+/* a stepper is a pair of boolean gadgets */
+.mkd-pack-amiga .mkd-stepper__buttons { gap: 2px; border-radius: 0; background: transparent; }
+.mkd-pack-amiga .mkd-stepper__button { width: 22px; height: 20px; box-sizing: border-box; border: solid; border-width: 2px 1px; border-color: var(--mkd-wb-white) var(--mkd-wb-black) var(--mkd-wb-black) var(--mkd-wb-white); border-radius: 0; background: var(--mkd-gadget-bg); color: var(--mkd-gadget-fg); }
+.mkd-pack-amiga .mkd-stepper__divider { display: none; }
+/* chips and tags are square white-framed boxes, never pills */
+.mkd-pack-amiga .mkd-chip { border: solid var(--mkd-frame); border-width: 2px 1px; border-radius: 0; background: var(--mkd-wb-blue); color: var(--mkd-wb-white); }
+.mkd-pack-amiga .mkd-chip[data-selected="true"] { background: var(--mkd-sel); color: var(--mkd-on-sel); }

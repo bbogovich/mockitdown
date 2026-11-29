@@ -66,7 +66,7 @@
     "title"
    ],
    "defaults": {
-    "icon": "archivebox",
+    "icon": "disk",
     "kind": "disk"
    },
    "variants": [],
@@ -82,7 +82,7 @@
     "title"
    ],
    "defaults": {
-    "icon": "folder",
+    "icon": "drawer",
     "kind": "drawer"
    },
    "variants": [],
@@ -119,7 +119,7 @@
     "caret": false
    },
    "variants": [],
-   "doc": "A menu title of the MenuStrip; Menu(\"Workbench\", open: true) { MenuItem(…) } shows its items, black on white",
+   "doc": "A menu title of the MenuStrip; Menu(\"Workbench\", open: true) { MenuItem(…) } shows its items, blue on white, the open title complemented",
    "own": true,
    "sample": "Menu(\"Workbench\", open: true) {\n  MenuItem(\"Open\", shortcut: \"O\")\n  MenuItem(\"Close\", shortcut: \"Q\").highlighted()\n  MenuItem(\"Duplicate\")\n  MenuItem(\"Rename\")\n  MenuItem(\"Info\", shortcut: \"I\")\n  MenuItem(\"Discard\").disabled()\n}",
    "variants_sample": null
@@ -133,7 +133,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "A menu item: MenuItem(\"Open\", shortcut: \"O\") shows the Amiga-key glyph before the letter; .highlighted() inverts it with orange; .disabled() ghosts it",
+   "doc": "A menu item: MenuItem(\"Open\", shortcut: \"O\") shows the Amiga key before the letter; .highlighted() complements it (orange on black); .disabled() ghosts it",
    "own": true,
    "sample": "MenuItem(\"Label\", \"⌘S\")",
    "variants_sample": null
@@ -172,7 +172,7 @@
     "title"
    ],
    "defaults": {
-    "icon": "doc",
+    "icon": "project",
     "kind": "project"
    },
    "variants": [],
@@ -201,7 +201,7 @@
     "title"
    ],
    "defaults": {
-    "icon": "cube",
+    "icon": "ramdisk",
     "kind": "ramdisk",
     "title": "RAM DISK"
    },
@@ -295,11 +295,11 @@
     "title"
    ],
    "defaults": {
-    "icon": "app",
+    "icon": "tool",
     "kind": "tool"
    },
    "variants": [],
-   "doc": "A tool icon (a program)",
+   "doc": "A tool icon (a program): ToolIcon(\"Clock\", icon: \"clock\") draws the tool's own icon (clock, notepad, calculator, shell, prefs, printer), else a generic program",
    "own": true,
    "sample": "ToolIcon(\"Title\")",
    "variants_sample": null
@@ -311,7 +311,7 @@
     "title"
    ],
    "defaults": {
-    "icon": "trash",
+    "icon": "trashcan",
     "kind": "trashcan",
     "title": "Trashcan"
    },
