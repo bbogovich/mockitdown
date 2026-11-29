@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.26 | 2026-11-29 | `PACK.1` | win31 system examples (#117): R-PACK-008 C24 (new) win31-desktop, win31-running and win31-write with the Windows logo in Write's About box, C25 (new) its period in the sixteen VGA colours, TC-2 step 11, TC-3 |
 | 0.19.25 | 2026-11-29 | `PACK.1`, `PACK.5` | nextstep system examples (#116): R-PACK-008 C22 (new) nextstep-desktop, nextstep-running and nextstep-improv with the NeXT logo, C23 (new) its period in the four greys, TC-2 step 10, TC-3; R-PACK-031 C10 and TC-1, a palette of greys only dithers the picture's grey |
 | 0.19.24 | 2026-11-29 | `PACK.1`, `PACK.5` | amiga faithfulness pass (#115): the Workbench period (four pens and the alert's red, own icons, dither-palette), the pack's own 16 x 16 icons, the Amiga key masked from SVG, menus complemented as Intuition drew them, the drag bar's lines in title bars |
 | 0.19.23 | 2026-11-29 | `PACK.1`, `PACK.5` | gsos system examples (#114): the rainbow Apple logo, gsos-desktop and gsos-running, the period (R-PACK-021 C3, C4, C10, C15, C16, TC-1, TC-2, TC-M1; R-PACK-008 TC-2, TC-3) |

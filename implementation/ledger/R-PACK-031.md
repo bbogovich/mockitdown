@@ -2,9 +2,9 @@
 requirement: R-PACK-031
 title: Period-faithful examples in system packs
 status: implemented
-version: 0.17.2
+version: 0.19.25
 date: 2026-11-29
-issue: 116
+issue: 117
 ---
 
 # R-PACK-031 — Period-faithful examples in system packs
@@ -13,6 +13,8 @@ issue: 116
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.25 | 2026-11-29 | implemented | #117 | win31 declares its period (R-PACK-008.C25, #117): the sixteen VGA colours, own icons, text fallback, dither-palette, the period rules in pack.css | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
+| 0.19.25 | 2026-11-29 | implemented | #117 | win31 declares its period (R-PACK-008.C25): sixteen VGA colours, own icons, text fallback, dither-palette, period rules in pack.css | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #116 | C10 (#116): a palette of greys only dithers the picture's grey in both renderers (period-d); nextstep passes the period audit | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #115 | amiga declares its period; no longer pending in test_period.py; period.spec.mjs checks it | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #114 | gsos declares its period (R-PACK-021.C16); no shared pattern needs a variant or omission for it | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

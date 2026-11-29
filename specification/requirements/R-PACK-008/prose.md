@@ -83,3 +83,13 @@ menu stands at the top-left corner of the screen, and its submenus can be torn o
 64-point tiles stands at the right edge, the NeXT logo on its first tile and the Recycler at its foot. The mimics are
 applications people ran on NeXT machines: Mail and Edit, which came with the system, and Lotus Improv, the spreadsheet
 that first shipped on NeXTSTEP. NeXT had no dark mode, so the dark appearance turns the greys round.
+
+**Windows 3.1 (C24, C25).** The pack shows Windows 3.1 as Setup left it, in the Windows Default colour scheme: a
+light grey desktop, navy active captions, white inactive ones, and a white application workspace. It is drawn on the
+800 × 600 Super VGA screen in sixteen colours, which Windows 3.1 Setup offered beside VGA; the examples follow the
+Windows 3.1 screenshots on toastytech's GUI Gallery. Program Manager is the shell: its program groups open as child
+windows or lie minimised along the bottom of its workspace, and nothing stands on the desktop but minimised
+applications. The pack draws its own 32-point program icons in the VGA colours, without the frame the earlier
+stylesheet put round them. The mimics are the accessories and games that came with Windows 3.1: File Manager,
+Paintbrush, Solitaire and Write; Write's About box shows the Windows logo, the waving flag of Windows 3.1, drawn from
+SVG in the stylesheet. Windows 3.1 had no dark mode; the dark appearance is a high-contrast scheme on a black desktop.

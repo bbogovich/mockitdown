@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.19.24
+version: 0.19.26
 date: 2026-11-29
-issue: 116
+issue: 117
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,8 @@ issue: 116
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.26 | 2026-11-29 | implemented | #117 | C24, C25 for win31 (#117): win31-desktop, win31-running and win31-write on the 800 x 600 screen, the Windows logo masked from SVG in Write's About box, the VGA period with its own program and Paintbrush tool icons, the light grey Windows Default desktop; Win31PackTests, SystemExamplesTests, TC-2 win31 browser test, TrademarkTests | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
+| 0.19.25 | 2026-11-29 | implemented | #117 | win31 system examples (C24, C25): Program Manager, File Manager with Paintbrush and Solitaire, Write's About box with the Windows logo masked from SVG; VGA period, own program and tool icons, light grey Windows Default desktop | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.19.24 | 2026-11-29 | implemented | #116 | C22, C23 for nextstep (#116): nextstep-desktop, nextstep-running and nextstep-improv on the 1120 x 832 screen, the NeXT logo masked from SVG on the Dock, the period in the four greys with its own icons; NextstepPackTests, SystemExamplesTests, TC-2 nextstep browser test, TrademarkTests | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.19.23 | 2026-11-29 | implemented | #115 | amiga: TC-2 step 9 (R-PACK-019 TC-1, TC-2 check its examples, period, own icons, Amiga key and notice) | [Packs](../narrative/architecture/packs.md) |
 | 0.19.23 | 2026-11-29 | implemented | #114 | at the corrected version 0.19.23 (#114) | [Packs](../narrative/architecture/packs.md) |

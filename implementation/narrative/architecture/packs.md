@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.114
+impl_version: 0.3.115
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -395,6 +395,42 @@ corner, its windows and miniwindows and the Dock in the `Workspace` with `.posit
 last. `python/examples/site/docs/retro/nextstep.md` opens with all three in place of its former Workspace
 section. Tests: IT-75, IT-77, IT-78.
 
+## Windows 3.1 — `shared/packs/win31/` (R-PACK-008.C24, C25)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. It draws Windows 3.1 in the
+Windows Default colour scheme on the 800 × 600 Super VGA screen (device `desktop`), compared with the Windows 3.1
+screenshots on toastytech's GUI Gallery, in the sixteen colours of the VGA palette only: every colour token of both
+appearances is one of them. The light set now gives the desktop Windows 3.1's light grey (`#c0c0c0`, teal until
+#117, which was Windows 95's), and sets the tokens `base` would supply (`callout`, `menu-sel`, the menu bar and
+menu text tokens, `menu-shadow`) in VGA colours; the dark set, the high-contrast scheme on a black desktop, defines
+the same and replaces its two colours outside the palette (`color-brown`, `color-blue`). New tokens: `felt`
+(Solitaire's table), `card-face`, `card-back`, `card-red`, `card-black`, `box-bg` and `box-fg` (the period rules),
+`icon-caption-bg` now transparent (a minimised application's name stands on the desktop without a box).
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The Windows logo | `WindowsLogo()` (role `icon`, the glyph `windowsLogo`) | the glyph's `svg`, 32 × 28 points, masked by `--mkd-windows-logo` (an inline SVG of the waving flag and its trailing squares); its black background shows as the frame, four `linear-gradient` layers paint the panes red, green, blue and yellow inside it |
+| Program icons | `ProgramItem`, `DesktopIcon`, the `icons` aliases (`FileManager` → `winfile` …) | the pack's own 16 × 16 pixel glyphs in VGA colours (`fill` per colour, `crispEdges`) shown at 32 × 32, without the bevelled box the stylesheet drew round them before #117 |
+| Program groups | `ProgramGroupIcon` | the minimised group's little window with six coloured squares, drawn on the label's `::before` (the label has no glyph) |
+| Paintbrush | `PaintToolbox` (grid, variant `painttools`), `PaintTool` (button, variant `painttool`), `LineSizeBox` (role `color`, variant `linesize`), `PaintPalette` (swatches, variant `paint`) | eighteen tools in two columns of white cells on black lines, the chosen one reversed; five line widths with the marker drawn by gradients; the foreground-and-background box (`::before`) beside 14 × 2 framed colours |
+| Solitaire | `Felt` (zstack, kind `felt`), `PlayingCard` (label, variant `card`, kinds `back`, `empty`, `hearts`, `diamonds`, `spades`, `clubs`) | the green table; 71 × 96 cards, the rank and a small suit at the top left and a large suit (`::after`, a Unicode suit sign) in the middle, red for hearts and diamonds; the back a blue crosshatch in a white margin, an empty place its outline |
+| Period rules | — | as `win2`'s: a heat map's shades and a message's reactions through `filter: var(--mkd-imagery)`; chart areas opaque; framed avatars, tags, events, Gantt bars and bubbles; a segmented control as radio buttons; a `Toggle` as a check box crossed when on (the base switch-on colour overridden); a toast as a message box framed in navy in the middle of the screen; a plain search field; text-fallback icon buttons as wide as the word; pictures through the dither |
+
+A screen with chrome `none` has no border, so its content is exactly the device's 800 × 600 (a black surround
+is drawn outside it with a `box-shadow`). A scroll bar given the row's width (`data-fill~="x"`) takes it.
+
+The period: `palette` the sixteen VGA colours for both appearances, `text` fallback and `dither-palette`
+pictures. `period.icons` maps the core icons `doc`, `doc.fill`, `doc.text`, `folder`, `folder.fill`, `printer`,
+`calendar`, `clock`, `number`, `pencil`, `square.and.pencil`, `paintbrush`, `gear`, `terminal`, `app`, `checkmark`,
+the four chevrons, `scissors` and `textformat` to the pack's glyphs; the other `icons` aliases (the Control Panel's
+applets) still name shared icons, which the period writes as words. No shared example needed a variant or an
+omission. The gallery examples, all with `packs: ["win31"]`, device `desktop` and chrome `none`:
+`shared/patterns/win31-desktop.mockitdown` (Program Manager with its Main group; also the conformance case
+`win31-screen`), `win31-running.mockitdown` (File Manager and Paintbrush behind Solitaire) and
+`win31-write.mockitdown` (Write behind its About box with the logo); each places its windows on the `Desktop`
+with `.offset`, the active one last. `python/examples/site/docs/retro/win31.md` opens with all three in place of its
+former Program Manager section. Tests: IT-75, IT-77, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -412,7 +448,8 @@ and `swiftui`, and `newton` (#71); `palm` (ACCESS and TCL, #72); the Microsoft p
 and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
 Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128); `lisa` draws the Apple logo as its Apple key since #111, `mac-classic` in its Apple
-menu since #112, and `nextstep` the NeXT cube on the Dock since #116. Tests: IT-78.
+menu since #112, `nextstep` the NeXT cube on the Dock since #116, and `win31` the Windows flag in its About
+boxes since #117. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -868,3 +905,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.112 | 2026-11-29 | GS/OS section: the rainbow Apple logo masked from SVG (no longer the neutral glyph) on the Apple menu, boot screen and About box, the logo stripes in Color-menu colours, the system examples gsos-desktop (renamed, also gsos-screen) and gsos-running, the period with thirty pixel glyphs in place of the icon aliases and the period rules (#114) |
 | 0.3.113 | 2026-11-29 | Amiga section: the period with fourteen own 16 × 16 glyphs in place of the icon aliases and the CSS icon drawings, the Amiga key masked from SVG, menus complemented (orange on black), the drag bar's lines in title bars, the period rules for the shared examples (#115) |
 | 0.3.114 | 2026-11-29 | NeXTSTEP 3.3 section: the four greys in both appearances (the dark set the greys turned round), the NeXT logo masked from SVG on the Dock's first tile, the pack's own 16 × 16 icons and the aliases naming them, `CategoryTile`, the period rules, the three examples; the picture filter takes a grey palette's grey; the notice paragraph names `nextstep` (#116) |
+| 0.3.115 | 2026-11-29 | Windows 3.1 section: the light grey Windows Default desktop and every token a VGA colour, the Windows logo masked from SVG in the About boxes, the pack's own 16 × 16 program and Paintbrush tool icons shown at 32 points without a frame, Paintbrush's and Solitaire's elements, the period rules, the three examples; the notice paragraph names `win31` (#117) |

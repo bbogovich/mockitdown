@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.25
+spec_version: 0.19.26
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -306,6 +306,16 @@ menu stands at the top-left corner of the screen, and its submenus can be torn o
 applications people ran on NeXT machines: Mail and Edit, which came with the system, and Lotus Improv, the spreadsheet
 that first shipped on NeXTSTEP. NeXT had no dark mode, so the dark appearance turns the greys round.
 
+**Windows 3.1 (C24, C25).** The pack shows Windows 3.1 as Setup left it, in the Windows Default colour scheme: a
+light grey desktop, navy active captions, white inactive ones, and a white application workspace. It is drawn on the
+800 × 600 Super VGA screen in sixteen colours, which Windows 3.1 Setup offered beside VGA; the examples follow the
+Windows 3.1 screenshots on toastytech's GUI Gallery. Program Manager is the shell: its program groups open as child
+windows or lie minimised along the bottom of its workspace, and nothing stands on the desktop but minimised
+applications. The pack draws its own 32-point program icons in the VGA colours, without the frame the earlier
+stylesheet put round them. The mimics are the accessories and games that came with Windows 3.1: File Manager,
+Paintbrush, Solitaire and Write; Write's About box shows the Windows logo, the waving flag of Windows 3.1, drawn from
+SVG in the stylesheet. Windows 3.1 had no dark mode; the dark appearance is a high-contrast scheme on a black desktop.
+
 **R-PACK-008.TC-1 — The shipped packs**
 
 Automated. Steps 1 and 6 were written by the test backfill for the pack area (#59); steps 1 and 6 grow with
@@ -459,6 +469,29 @@ Automated, grown by each pack issue that builds a system's examples:
    tiles Product, Year and Quarter, at least five rows and a chart. `period.spec.mjs` checks the palette, icons,
    pictures and controls of C23 for the pack (C22, C23).
 
+11. `win31` (C24, C25): `python/tests/test_retro_packs.py` (`Win31PackTests`): the pack's own examples are, in
+   index order, `win31-desktop`, `win31-running` and `win31-write`, each with `packs: ["win31"]`, device `desktop`,
+   chrome `none`, a title starting "Windows 3.1: " (the mimics naming File Manager, Paintbrush and Solitaire, and
+   Write), the parts C24 names, no colour but the sixteen of C25, exactly one active window, rendering light and dark
+   without a diagnostic; the conformance case `win31-screen` renders the desktop; the screen is 800 × 600; the period
+   of C25 with its own icons, `ProgramItem("Write", icon: "Write")` drawing `win31:write`, every glyph filled only
+   with palette colours or the current colour, every token colour of both appearances one of the sixteen, the light
+   Windows Default colours of C24 (the desktop `#c0c0c0`, the captions, frames, menus, selection, button face and
+   Solitaire's green table), the dark desktop black and its map, menu, callout and table colours its own;
+   `PaintToolbox`, `PaintTool`, `LineSizeBox`, `PaintPalette`, `PlayingCard` and `WindowsLogo` with samples; the logo
+   of C24 (`WindowsLogo()` drawing `win31:windowsLogo`, the stylesheet's `--mkd-windows-logo` SVG mask) and the
+   notice; no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops' bodies.
+   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: win31 …"), light and dark: each example's frame is
+   800 × 600, the desktop light grey (black in dark); every window inside the screen, exactly one active and on top,
+   in light its caption navy with white text and the others' white with black text; every minimised application's
+   icon a `win31:` icon inside the screen; Program Manager's menus, its one open group Main with its eight programs
+   in order drawn as `win31:` icons and the four minimised groups; File Manager, Paintbrush and Solitaire in that
+   order, only Solitaire active, their menus, the drives a, b and c, at least twelve files, eighteen `win31:` tools,
+   28 palette colours, a face-down card, four empty foundations, at least seven face-up cards and the green table,
+   Program Manager minimised; Write behind its About box, the box's texts and the Windows logo masked from SVG,
+   32 points wide, painted red, green, blue and yellow. `period.spec.mjs` checks the palette, icons, pictures and
+   controls of C25 for the pack (C24, C25).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -470,18 +503,21 @@ timeline links to, with the same shared examples (C18, C19); for `win2`, which h
 Windows 2.03 screenshots (the MS-DOS Executive, the accessories, a dialog, Notepad, Write with a message
 box) on toastytech's Windows 2.03 page in the GUI Gallery, with the same shared examples (C20, C21); for `nextstep`, which has none either, the NeXTSTEP 2.0 screenshots (the desktop, Mail with
 Digital Webster, the window list) and the NeXTSTEP 3.3 ones on toastytech's NeXTSTEP pages, with the shared calendar,
-chat, dashboard, settings, product page and kanban board (C22, C23).
+chat, dashboard, settings, product page and kanban board (C22, C23); for `win31`, which has none either, the
+Windows 3.1 screenshots (the default desktop, Program Manager, File Manager, the accessories, the games and the
+logo) on toastytech's Windows 3.1 pages, with the shared calendar, chat, dashboard, settings, product page,
+kanban board, sign-in, wizard and mail client (C24, C25).
 
 **R-PACK-008.TC-3 — Trademark notices**
 
 1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
    element, icon or glyph saying `logo` (not `logout`), `AppleMenu`, `StartButton` or `StartOrb`, or whose
    `pack.css` draws the Amiga key, are exactly `amiga`, `beos`, `blackberry`, `gem`, `geos`, `gsos`,
-   `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win95`, `wince` and `winxp`; each of
+   `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win31`, `win95`, `wince` and `winxp`; each of
    them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`,
-   `beos`, `blackberry`, `gem`, `geos`, `gsos`, `lisa`, `mac-classic`, `newton`, `nextstep`, `palm`, `riscos`, `wince` and
-   `winxp` notices written by hand; `base`,
-   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20, C22). A pack declaring none takes its
+   `beos`, `blackberry`, `gem`, `geos`, `gsos`, `lisa`, `mac-classic`, `newton`, `nextstep`, `palm`, `riscos`, `win31`, `wince`
+   and `winxp` notices written by hand; `base`,
+   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20, C22, C24). A pack declaring none takes its
    parent's (R-PACK-002.C1).
 2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and
    `winxp.json` carry their notices in `trademarks`, `base.json` and `lcars.json` null; the gallery shows
@@ -518,6 +554,8 @@ chat, dashboard, settings, product page and kanban board (C22, C23).
 | C21 | The `win2` pack MUST declare its period (R-PACK-031): the sixteen EGA colours in both appearances (the dark one a monochrome inversion on a black desktop); the core icons `exclamationmark.triangle`, `questionmark.circle`, `info.circle`, `xmark.circle`, `calendar`, `clock`, `number`, `palette`, `pencil`, `square`, `circle`, `doc`, `doc.text`, `checkmark`, `archivebox` and `app` drawn as its own 16 × 16 icons in Windows 2's pixel style, which replace its former icon aliases, and other icons as their words; pictures, a heat map's shades and a reaction's emoji reduced to the palette by dithering, charts in the EGA series colours; and every shared example of `shared/patterns/` shown in Windows 2's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box crossed when on, a search field as a plain edit control, a toast as a message box framed in light blue in the middle of the screen, avatars, tags, calendar events and message bubbles as framed boxes, and an icon-only button whose icon is written as its word as a button as wide as the word. |
 | C22 | The `nextstep` pack, which has no requirement of its own, MUST show three examples of its own showing NeXTSTEP 3.3 on the MegaPixel display, each a pattern of `shared/patterns/` with `"packs": ["nextstep"]`, device `screen` (1120 × 832), chrome `none` and a title starting "NeXTSTEP 3.3: ": `nextstep-desktop`, the Workspace Manager (the Workspace menu at the screen's top-left corner with Info, File, Edit, Disk, View, Tools, Windows, Services, Hide and Log Out; the File Viewer as the key window with its shelf, the space available on the hard disk, the icon path from the computer to the home folder and a browser of at least three columns; the Dock down the right edge, its first tile the NeXT logo, the tiles of docked applications that are not running marked with the ellipsis, and the Recycler at its foot); `nextstep-running`, Mail and Edit running (Mail's menu at the top-left corner, its Message submenu torn off, Mail's mailbox window key with its button row, message list and message in front of Edit's inactive document with its ruler, two miniwindows at the bottom left, and the Dock's Mail and Edit tiles without the ellipsis); and `nextstep-improv`, Lotus Improv (its menu at the top-left corner, a worksheet window key with its category tiles `CategoryTile`, the grid and the formulas written in words, beside an inactive chart window). Every window lies inside the screen and left of the Dock; exactly one is key, its title bar black with white text (white with black text in dark) and on top of the others, the others' light grey (dark grey in dark); the NeXT logo is the cube tilted with its lettering cut out, masked from SVG in the pack's stylesheet and painted in the logo token (`DockTile(icon: "Workspace")`), with the pack's `trademarks` notice naming NeXT, the NeXT logo and NeXTSTEP; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `nextstep-screen` rendering `nextstep-desktop`. |
 | C23 | The `nextstep` pack MUST declare its period (R-PACK-031): the four greys of the MegaPixel display (black, `#555555`, `#aaaaaa`, white) in both appearances, the light one a dark grey workspace under light grey windows and the dark one the greys turned round on a black workspace; the core icons `folder`, `doc`, `doc.text`, `app`, `house`, `archivebox`, `trash`, `printer`, `envelope`, `clock`, `calendar`, `number`, `book`, `square.and.pencil`, `pencil`, `gear`, `checkmark`, `arrow.up`, `arrow.down`, `arrowshape.turn.up.left`, `forward`, `paperplane` and `photo` drawn as its own 16 × 16 icons, its application names (`Workspace`, `Mail`, `Edit`, `Terminal`, `Preferences`, `Librarian`, `Improv`, `Recycler`, Mail's buttons) naming its own icons, and other icons as their words; pictures, a heat map's shades and a reaction's emoji dithered to the four greys, charts in grey series; and every shared example of `shared/patterns/` shown in NeXTSTEP's own forms with no variant or omission (R-PACK-031.C6): a segmented control as a radio matrix, a switch as a raised box ticked when on, a search field as a plain text field, a toast as a panel framed on every side in the middle of the screen, avatars, tags, calendar events and message bubbles as framed grey cells, and an icon-only button whose icon is written as its word as a button as wide as the word. |
+| C24 | The `win31` pack, which has no requirement of its own, MUST show three examples of its own showing Windows 3.1 in the Windows Default colour scheme on a 16-colour Super VGA screen, each a pattern of `shared/patterns/` with `"packs": ["win31"]`, device `desktop` (800 × 600), chrome `none` and a title starting "Windows 3.1: ": `win31-desktop`, Program Manager (the menus File, Options, Window and Help; the Main group open with File Manager, Control Panel, Print Manager, Clipboard Viewer, MS-DOS Prompt, Windows Setup, PIF Editor and Read Me, File Manager selected; Accessories, Games, StartUp and Applications minimised along the bottom of its workspace) active on the light grey desktop; `win31-running`, File Manager (the menus File, Disk, Tree, View, Options, Window and Help; a directory window with the drive bar, the directory tree and the file list, and the status bar) and Paintbrush (the menus File, Edit, View, Text, Pick, Options and Help; the Toolbox of eighteen tools `PaintToolbox`/`PaintTool`, the line-size box `LineSizeBox`, the palette of 28 colours `PaintPalette` and a picture) inactive behind Solitaire (the menus Game and Help; the deck, the four empty foundations and seven piles of `PlayingCard`s on its green table `Felt`), with Program Manager minimised on the desktop; and `win31-write`, Write (the menus File, Edit, Find, Character, Paragraph, Document and Help; a letter, the page number Page 1 beside the horizontal scroll bar) inactive behind its About box, which shows the Windows logo (`WindowsLogo`), the program's name, version and copyright, the licensee, the mode and the memory and system resources free. Every window lies inside the screen; exactly one window is active and on top of the others, its caption navy (`#000080`) with white text, the others' white with black text; a program's icon is the pack's own 32 × 32 icon above its name, with no frame; a minimised application stands on the desktop as its icon above its name; the Windows logo is the waving flag in red, green, blue and yellow, masked from SVG in the pack's stylesheet (`--mkd-windows-logo`), with the pack's `trademarks` notice naming Microsoft, Windows and the Windows logo; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `win31-screen` rendering `win31-desktop`. |
+| C25 | The `win31` pack MUST declare its period (R-PACK-031): the sixteen colours of the VGA palette Windows 3.1 reserved (black, `#800000`, `#008000`, `#808000`, `#000080`, `#800080`, `#008080`, `#c0c0c0`, `#808080`, `#ff0000`, `#00ff00`, `#ffff00`, `#0000ff`, `#ff00ff`, `#00ffff`, white) in both appearances, the light one the Windows Default scheme (a light grey desktop, a white application workspace) and the dark one a high-contrast scheme on a black desktop; its own 16 × 16 icons drawn in those colours and shown at 32 × 32 for Program Manager's programs (its icon names `ProgramManager`, `FileManager`, `ControlPanel`, `PrintManager`, `Clipboard`, `MSDOS`, `Setup`, `PIFEditor`, `ReadMe`, `Write`, `Paintbrush`, `Terminal`, `Notepad`, `Recorder`, `Cardfile`, `Calendar`, `Calculator`, `Clock`, `ObjectPackager`, `CharacterMap`, `MediaPlayer`, `SoundRecorder`, `Solitaire` and `Minesweeper` naming them) and Paintbrush's eighteen tools, the core icons `doc`, `doc.text`, `folder`, `printer`, `calendar`, `clock`, `number`, `pencil`, `paintbrush`, `gear`, `terminal`, `app`, `checkmark` and the four chevrons drawn as its own icons, and other icons as their words; pictures, a heat map's shades and a reaction's emoji reduced to the palette by dithering, charts in the VGA series colours; and every shared example of `shared/patterns/` shown in Windows 3.1's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box crossed when on, a search field as a plain edit control, a toast as a message box framed in navy in the middle of the screen, avatars, tags, calendar events and message bubbles as framed boxes, and an icon-only button whose icon is written as its word as a button as wide as the word. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -1015,6 +1053,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.26 | 2026-11-29 | as built (#117): the win31 system examples (Program Manager, File Manager with Paintbrush and Solitaire, Write's About box with the Windows logo) and the pack's VGA period (C24, C25 new); TC-2 step 11 and manual comparison, TC-3 (win31 draws a logo) |
 | 0.19.25 | 2026-11-29 | as built (#116): C22 (new), the nextstep examples nextstep-desktop, nextstep-running and nextstep-improv with the NeXT logo; C23 (new), its period in the four greys; TC-2 step 10 and manual, TC-3 (nextstep draws a logo, its notice by hand) |
 | 0.19.24 | 2026-11-29 | as built (#115): TC-2 step 9, amiga checked by R-PACK-019 TC-1 and TC-2 |
 | 0.19.23 | 2026-11-29 | as built (#114): TC-2 step 8 names R-PACK-021.TC-2 for gsos; TC-3 lists the gsos notice among those written by hand |
@@ -1062,6 +1101,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.25 | 2026-11-29 | as built (#116): C22 (new), the nextstep examples nextstep-desktop, nextstep-running and nextstep-improv with the NeXT logo; C23 (new), its period in the four greys; TC-2 step 10 and manual, TC-3 (nextstep draws a logo, its notice by hand) |
 | 0.19.24 | 2026-11-29 | as built (#115): TC-2 step 9, amiga checked by R-PACK-019 TC-1 and TC-2 |
 | 0.19.23 | 2026-11-29 | as built (#114): TC-2 step 8 names R-PACK-021.TC-2 for gsos; TC-3 lists the gsos notice among those written by hand |
 | 0.19.22 | 2026-11-29 | as built (#113): C20 (new) the win2 examples win2-desktop (the MS-DOS Executive in front of the Clock, Calendar and Cardfile iconised), win2-running (Microsoft Excel 2 in front of Windows Write, the MS-DOS Executive and Paint iconised) and win2-pagemaker (Aldus PageMaker 1.0 with its Toolbox), the Windows 2.03 default colours, title boxes, dithered frames and scroll shafts, icons without names, no logo and no notice, ClockFace, SizeBox and Worksheet, the conformance case win2-screen; C21 (new) its period, the sixteen EGA colours, its own icons replacing the aliases, dithered pictures, every shared example in its own forms; TC-2 step 7 and the manual reference; TC-3 lists win2 among the packs without a notice |

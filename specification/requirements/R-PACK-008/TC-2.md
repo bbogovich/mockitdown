@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -134,6 +134,29 @@ Automated, grown by each pack issue that builds a system's examples:
    tiles Product, Year and Quarter, at least five rows and a chart. `period.spec.mjs` checks the palette, icons,
    pictures and controls of C23 for the pack (C22, C23).
 
+11. `win31` (C24, C25): `python/tests/test_retro_packs.py` (`Win31PackTests`): the pack's own examples are, in
+   index order, `win31-desktop`, `win31-running` and `win31-write`, each with `packs: ["win31"]`, device `desktop`,
+   chrome `none`, a title starting "Windows 3.1: " (the mimics naming File Manager, Paintbrush and Solitaire, and
+   Write), the parts C24 names, no colour but the sixteen of C25, exactly one active window, rendering light and dark
+   without a diagnostic; the conformance case `win31-screen` renders the desktop; the screen is 800 × 600; the period
+   of C25 with its own icons, `ProgramItem("Write", icon: "Write")` drawing `win31:write`, every glyph filled only
+   with palette colours or the current colour, every token colour of both appearances one of the sixteen, the light
+   Windows Default colours of C24 (the desktop `#c0c0c0`, the captions, frames, menus, selection, button face and
+   Solitaire's green table), the dark desktop black and its map, menu, callout and table colours its own;
+   `PaintToolbox`, `PaintTool`, `LineSizeBox`, `PaintPalette`, `PlayingCard` and `WindowsLogo` with samples; the logo
+   of C24 (`WindowsLogo()` drawing `win31:windowsLogo`, the stylesheet's `--mkd-windows-logo` SVG mask) and the
+   notice; no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops' bodies.
+   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: win31 …"), light and dark: each example's frame is
+   800 × 600, the desktop light grey (black in dark); every window inside the screen, exactly one active and on top,
+   in light its caption navy with white text and the others' white with black text; every minimised application's
+   icon a `win31:` icon inside the screen; Program Manager's menus, its one open group Main with its eight programs
+   in order drawn as `win31:` icons and the four minimised groups; File Manager, Paintbrush and Solitaire in that
+   order, only Solitaire active, their menus, the drives a, b and c, at least twelve files, eighteen `win31:` tools,
+   28 palette colours, a face-down card, four empty foundations, at least seven face-up cards and the green table,
+   Program Manager minimised; Write behind its About box, the box's texts and the Windows logo masked from SVG,
+   32 points wide, painted red, green, blue and yellow. `period.spec.mjs` checks the palette, icons, pictures and
+   controls of C25 for the pack (C24, C25).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -145,4 +168,7 @@ timeline links to, with the same shared examples (C18, C19); for `win2`, which h
 Windows 2.03 screenshots (the MS-DOS Executive, the accessories, a dialog, Notepad, Write with a message
 box) on toastytech's Windows 2.03 page in the GUI Gallery, with the same shared examples (C20, C21); for `nextstep`, which has none either, the NeXTSTEP 2.0 screenshots (the desktop, Mail with
 Digital Webster, the window list) and the NeXTSTEP 3.3 ones on toastytech's NeXTSTEP pages, with the shared calendar,
-chat, dashboard, settings, product page and kanban board (C22, C23).
+chat, dashboard, settings, product page and kanban board (C22, C23); for `win31`, which has none either, the
+Windows 3.1 screenshots (the default desktop, Program Manager, File Manager, the accessories, the games and the
+logo) on toastytech's Windows 3.1 pages, with the shared calendar, chat, dashboard, settings, product page,
+kanban board, sign-in, wizard and mail client (C24, C25).
