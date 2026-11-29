@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.11
+spec_version: 0.19.17
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -451,7 +451,7 @@ checks the same seven tabs, in order, in the built pages of both sites.
 | C2 | Each Reference page MUST list every element the pack offers — its own elements first, then the inherited core vocabulary — each with its role, positional arguments, defaults, variants and `doc` line, and a mockup rendering it in the pack's style with its source. |
 | C3 | The sample of an element MUST render without any diagnostic; unless the element declares a sample (R-PACK-013.C2), the generator MUST simplify a sample (fewer arguments, no children) until it does, falling back to the bare call. |
 | C4 | A pack's own elements that declare variants SHOULD be shown once per variant (at most eight) in one mockup. |
-| C5 | The generator MUST also maintain the Reference block of the example site's navigation, between the `>>> reference nav` and `<<< reference nav` markers of `mkdocs.yml`, grouping packs as Core, Wireframe (alternative looks of the core vocabulary, such as `sketch`), Desktop, Web, Mobile and Retro — a framework pack is Web when its default device uses browser chrome, Mobile when its default device is a phone or tablet, Desktop otherwise — the retro packs in chronological order; the Demo menu of the example site MUST use the same groups. |
+| C5 | The generator MUST also maintain the Reference block of the example site's navigation, between the `>>> reference nav` and `<<< reference nav` markers of `mkdocs.yml`, grouping packs as Core, Wireframe (alternative looks of the core vocabulary, such as `sketch`), Desktop, Web, Mobile and Retro — a framework pack is Web when its default device uses browser chrome, Mobile when its default device is a phone or tablet, Desktop otherwise — the retro packs in chronological order; the User guide menu of the example site MUST use the same groups. |
 | C8 | Both sites MUST keep the header tabs visible at every window width and while scrolling (`navigation.tabs.sticky`, and a stylesheet overriding the theme's narrow-screen rule that moves the tabs into the drawer). |
 | C6 | Both published sites (documentation and example site) MUST enable header tabs and list the same seven top-level sections in the order User guide, Designer, Gallery, Definition, Specification, Implementation, Reference; a section built elsewhere (by the other site, the designer demo at `/designer/`, R-WEB-008.C9, or the pack gallery at `/gallery/`, R-WEB-004.C27) is a link to its published URL. |
 | C7 | The site root MUST redirect to the User guide section, which stays published at `/demos/`. |
@@ -655,11 +655,11 @@ they cannot fall behind it; the published URL stays `/demos/` so existing links 
 
 **R-PACK-030.TC-1 — User guide structure and option tables**
 
-`python/tests/test_examples.py`: the first nav section of `python/examples/site/mkdocs.yml` is `User guide` with Home, Installation, Language tour, Custom components first (C1); every key of the extension's configuration schema and every fence attribute of R-MDX-003.C1 appears in the first column of the Installation page's option and attribute tables (C4); the Installation page names `imports`, `-I`, the render option `imports` and `mockitdown-imports` (C5); the Custom components page holds a block with `library=`, an `import "#` in a later block, a qualified call, an `as` import and a struct with a `content` slot, a defaulted and an optional view property (C6); the site configuration has `imports` and no `import_paths` (C8).
+`python/tests/test_examples.py`: the first nav section of `python/examples/site/mkdocs.yml` is `User guide` with Home, Installation, Language tour, Custom components first (C1); every key of the extension's configuration schema (the removed `import_paths` included, listed as removed) and every fence attribute of R-MDX-003.C1, both lists also written by hand in the test and compared with `MockitdownExtension().config` and `FENCE_OPTIONS`, appears in the first column of the Installation page's `Option` and `Attribute` tables (C4); the Installation page has a `yaml` block with `imports:`, a `bash` block with ` -I `, a `python` block with `imports=` and an `html` block with `<script type="mockitdown-imports">`, each holding the same example target `vendor/acme/` (C5); the Custom components page holds a block with `library=`, an `import "#` in a later block, a qualified call, an `as` import and a struct with a `content` slot, a defaulted and an optional view property (C6); the site configuration has `imports` and no `import_paths`, and every line of the Installation page's first-site configuration (its first `yaml` block with `markdown_extensions:`) but `site_name:` is a line of the site's `mkdocs.yml` (C8). The example-site page test counts no figure for a fence shown inside a listing of four or more backticks.
 
 **R-PACK-030.TC-2 — The Installation steps build a page**
 
-`python/tests/test_examples.py` (with Zensical installed): extracts the Installation page's Python configuration block and first page into a temporary directory, runs `zensical build` and finds a rendered mockup figure in the built page (C2). A browser test serves a temporary directory holding `dist/` and the Installation page's HTML snippet and finds a rendered `mockitdown-mockup` with no diagnostic (C3).
+`python/tests/test_examples.py` (with Zensical installed): `InstallationBuildTests` writes the Installation page's first-site configuration (its first `yaml` block with `markdown_extensions:`) as `mkdocs.yml` and its first page (the ```` ````markdown ```` listing holding a `mockitdown` fence) as `docs/index.md` into a temporary directory, runs `zensical build` and finds exactly one `mkd-figure`, no `mkd-error` and the page stylesheet in `site/index.html` (C2). `typescript/tests/browser/installation.spec.mjs` serves the page's first `html` block holding a `<mockitdown-mockup>` as `/my-site/index.html` and the built `typescript/dist/` as `/my-site/dist/` (a Playwright route standing for the reader's folder), and finds one `mockitdown-mockup` rendered with a figure, no error box, no diagnostic and no page error (C3).
 
 **R-PACK-030.TC-M1 — Every term defined or linked**
 
@@ -825,6 +825,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.17 | 2026-11-29 | as built (#79): C5 names the example site's first menu User guide (formerly Demo); as built (#79): TC-1 with the hand-written option and attribute lists, the four import map blocks sharing vendor/acme/ and the first-site configuration as a subset of the site's; TC-2 with the blocks it extracts and the routed reader folder |
 | 0.19.11 | 2026-11-29 | as built (#74): blackberry draws the BlackBerry logo and joins the packs of C13; TC-3 |
 | 0.19.10 | 2026-11-29 | as built (#73): wince draws the Windows logo and joins the packs of C13; TC-3 |
 | 0.19.9 | 2026-11-29 | as built (#72): palm draws the Palm logo and joins the packs of C13; TC-3 |
@@ -864,6 +865,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.11 | 2026-11-29 | as built (#74): blackberry draws the BlackBerry logo and joins the packs of C13; TC-3 |
 | 0.19.10 | 2026-11-29 | as built (#73): wince draws the Windows logo and joins the packs of C13; TC-3 |
 | 0.19.9 | 2026-11-29 | as built (#72): palm draws the Palm logo and joins the packs of C13; TC-3 |
 | 0.19.8 | 2026-11-29 | as built (#71): newton draws the Newton logo and joins the packs of C13; TC-3 |

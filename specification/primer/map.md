@@ -156,7 +156,7 @@ R-PACK-008 | requirements | active | 0.19.11 r18 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
-R-PACK-012 | requirements | active | 0.17.0 r6 | PACK.1 | Pack reference gallery and site sections
+R-PACK-012 | requirements | active | 0.19.17 r7 | PACK.1 | Pack reference gallery and site sections
 R-PACK-013 | requirements | active | 0.12.11 r5 | PACK.1 | Element samples
 R-PACK-014 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI control styles
 R-PACK-015 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI presentations and navigation
@@ -174,7 +174,7 @@ R-PACK-026 | requirements | active | 0.19.8 r6 | PACK.5 | Apple Newton pack
 R-PACK-027 | requirements | active | 0.19.9 r6 | PACK.5 | Palm OS pack
 R-PACK-028 | requirements | active | 0.19.10 r6 | PACK.5 | Windows CE (Pocket PC) pack
 R-PACK-029 | requirements | active | 0.19.11 r6 | PACK.5 | BlackBerry pack
-R-PACK-030 | requirements | active | 0.12.12 r1 | PACK.1 | User guide: installation and defined terms
+R-PACK-030 | requirements | active | 0.19.17 r2 | PACK.1 | User guide: installation and defined terms
 R-PACK-031 | requirements | active | 0.17.2 r1 | PACK.5 | Period-faithful examples in system packs
 R-PACK-032 | requirements | active | 0.17.5 r1 | PACK.5 | NLS faithful to the 1968 demonstration
 R-PACK-033 | requirements | active | 0.19.0 r0 | PACK.5 | SGI IRIX pack
@@ -213,7 +213,7 @@ R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas
 R-WEB-001 | requirements | active | 0.19.12 r10 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.19.12 r10 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.12.12 r7 | WEB.2 | Development server
-R-WEB-004 | requirements | active | 0.17.3 r19 | WEB.2 | Pack gallery test page
+R-WEB-004 | requirements | active | 0.19.17 r20 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.12.12 r6 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.12.15 r3 | WEB.1 | TypeScript release builds on GitHub

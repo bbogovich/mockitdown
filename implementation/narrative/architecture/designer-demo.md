@@ -134,7 +134,7 @@ writes an `index.html` sending `/designer/` to `pages/designer-demo.html` by a m
 published site* opens `/designer/` (IT-26, TC-3): `designerDemo` `ready`, `rendered`, the sample's four
 mockups, no error diagnostic on the active mockup, Help opening `designer-help.html` with its images, no
 failed request and none outside `/designer/` (C10). Both sites' nav has
-`Designer: https://bbogovich.github.io/mockitdown/designer/` second, after Demo
+`Designer: https://bbogovich.github.io/mockitdown/designer/` second, after User guide
 ([Build and publish](../build-publish.md#header-tabs)). The published demo keeps its own
 `localStorage` copy per origin, under the same key as on the development server.
 

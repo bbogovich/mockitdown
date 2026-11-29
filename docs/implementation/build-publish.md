@@ -82,6 +82,35 @@ cd mockitdown/python/examples/site
 ../../../.venv/bin/zensical build --clean
 ```
 
+The example site is the **User guide** (R-PACK-030, F-14.C8): its first nav section, `User guide`,
+lists Home (`index.md`), Installation (`installation.md`), Language tour (`tour.md`) and Custom
+components (`components.md`) before the feature pages and the pack menus (Wireframe, Desktop, Web,
+Mobile, Retro). It is still published at `/demos/`, so existing links keep working.
+
+- `docs/installation.md` sets up both variants: the Python package from PyPI (with a repository
+  install until the release after 0.4.0, which first has the import map) in a Zensical or MkDocs site —
+  a first-site `mkdocs.yml` that is a subset of the example site's own lines, a first page, the build
+  and `site/index.html`, `mockitdown render` — and the TypeScript web components from their GitHub
+  release archive (R-WEB-007, never the npm registry; `npm run build` until the first `ts-v` release) in
+  a plain HTML page served over HTTP. It says where the import map is defined in each integration (the
+  extension's `imports`, `-I`, the render option `imports`, `<script type="mockitdown-imports">`) with
+  one map, `{"": "docs/mockups", "acme/": "vendor/acme/"}`, and holds the tables of every extension
+  option (`MockitdownExtension().config`, `import_paths` listed as removed) and every fence attribute
+  (`FENCE_OPTIONS` and `library`), each row linking its requirement on the specification site.
+- `docs/components.md` shows the site's import map configuration, inline components, a template with
+  `content`, a defaulted and an optional slot, a library block used by a later block, the `shared/kpi`
+  file library, and two libraries declaring `Tile` (`docs/mockups/acme/cards.mockitdown`,
+  `docs/mockups/contoso/cards.mockitdown`, the latter imported `as Co`) used qualified.
+- Terms are defined where first used or linked (R-PACK-030.C7): the tour defines fence, pack, element,
+  modifier, chrome and the Elements table and has a *Choosing a pack* section the pack, retro and egg
+  pages link from their "Select it with" sentence; those pages link their component files to the file
+  on GitHub (formerly placeholder links to `https://github.com/`) and to *Importing a component
+  library*; option names link the Installation tables.
+- `python/tests/test_examples.py` `UserGuideTests` (TC-1) and `InstallationBuildTests` (TC-2, with
+  Zensical) check this, and `typescript/tests/browser/installation.spec.mjs` serves the page's HTML
+  snippet beside `dist/` (TC-2). The page test counts no figure for a fence inside a ```` ```` ````
+  listing (`OUTER_LISTING`).
+
 ### Reference pages
 
 The Reference section (`python/examples/site/docs/reference/`), its block of the example site's
@@ -97,20 +126,20 @@ cd python
 
 ## Header tabs
 
-Both sites enable `navigation.tabs` and list the same seven sections in the same order — Demo,
+Both sites enable `navigation.tabs` and list the same seven sections in the same order — User guide,
 Designer, Gallery, Definition, Specification, Implementation, Reference (R-PACK-012.C6). Each site's own
 sections are nav sections (with their own sidebar); the other site's sections, Designer (the designer
 demo at `/designer/`) and Gallery (the pack gallery at `/gallery/`), built by neither site, are absolute
 links to their published URLs (`https://bbogovich.github.io/mockitdown/…`), so they leave a local
 preview. The Designer and Gallery entries are in `site.yml` (documentation) and
-`python/examples/site/mkdocs.yml` (example site), right after Demo, in that order;
+`python/examples/site/mkdocs.yml` (example site), right after User guide, in that order;
 `python/tests/test_site_nav.py` checks the example site's seven tabs, Designer second with its published
 URL (R-PACK-012.TC-1).
 
 `navigation.tabs.sticky` keeps the tabs in the header while scrolling, and a small stylesheet
 (`assets/site.css` on the example site, `specification/stylesheets/tabs.css` on the documentation)
 overrides the theme's rule that hides them below 1220 px. Framework packs are grouped as Desktop,
-Web and Mobile in both the Demo and the Reference menus; `python/tools/gen_reference.py` derives the group
+Web and Mobile in both the User guide and the Reference menus; `python/tools/gen_reference.py` derives the group
 from each pack's default device and chrome.
 
 ## GitHub Pages
@@ -120,7 +149,7 @@ keep them identical): it checks out both branches, installs `main/python` with t
 and both sites' requirements, runs the tests from `main/python`, builds
 the documentation site (published at `/`) and the example site (published at `/demos/`, with the
 Reference section at `/demos/reference/`), builds the web components (Node 22, `npm ci` and
-`npm run build` in `main/typescript`), writes a root `index.html` that redirects to the Demo
+`npm run build` in `main/typescript`), writes a root `index.html` that redirects to the User guide
 section, assembles the pack gallery at `/gallery/` and the designer demo at `/designer/`, tests the
 assembled site, and deploys it with `actions/deploy-pages`.
 

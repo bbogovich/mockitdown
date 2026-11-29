@@ -2,12 +2,12 @@
 id: R-PACK-030
 title: "User guide: installation and defined terms"
 status: active
-version: 0.12.12
-rev: 1
+version: 0.19.17
+rev: 2
 page: PACK.1
 slot: reqs
 order: 1000
-hash: bccd78c3473f
+hash: c3f5a4b52db3
 source: [SRC-19]
 realizes: [F-14]
 requires: [R-PACK-012, R-IMP-007, R-IMP-008, R-IMP-009]

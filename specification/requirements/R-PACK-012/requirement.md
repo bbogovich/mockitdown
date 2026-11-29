@@ -2,14 +2,14 @@
 id: R-PACK-012
 title: Pack reference gallery and site sections
 status: active
-version: 0.17.0
-rev: 6
+version: 0.19.17
+rev: 7
 page: PACK.1
 slot: reqs
 order: 999
 source: [SRC-6, SRC-7, SRC-17, SRC-24]
 realizes: [F-14]
-hash: 951b1e78f123
+hash: f1022d0b3a7e
 refs: [R-PACK-013, R-WEB-004, R-WEB-008]
 ---
 
@@ -17,7 +17,7 @@ C1: The example site MUST have a Reference section with an overview page and one
 C2: Each Reference page MUST list every element the pack offers — its own elements first, then the inherited core vocabulary — each with its role, positional arguments, defaults, variants and `doc` line, and a mockup rendering it in the pack's style with its source.
 C3: The sample of an element MUST render without any diagnostic; unless the element declares a sample (R-PACK-013.C2), the generator MUST simplify a sample (fewer arguments, no children) until it does, falling back to the bare call.
 C4: A pack's own elements that declare variants SHOULD be shown once per variant (at most eight) in one mockup.
-C5: The generator MUST also maintain the Reference block of the example site's navigation, between the `>>> reference nav` and `<<< reference nav` markers of `mkdocs.yml`, grouping packs as Core, Wireframe (alternative looks of the core vocabulary, such as `sketch`), Desktop, Web, Mobile and Retro — a framework pack is Web when its default device uses browser chrome, Mobile when its default device is a phone or tablet, Desktop otherwise — the retro packs in chronological order; the Demo menu of the example site MUST use the same groups.
+C5: The generator MUST also maintain the Reference block of the example site's navigation, between the `>>> reference nav` and `<<< reference nav` markers of `mkdocs.yml`, grouping packs as Core, Wireframe (alternative looks of the core vocabulary, such as `sketch`), Desktop, Web, Mobile and Retro — a framework pack is Web when its default device uses browser chrome, Mobile when its default device is a phone or tablet, Desktop otherwise — the retro packs in chronological order; the User guide menu of the example site MUST use the same groups.
 C8: Both sites MUST keep the header tabs visible at every window width and while scrolling (`navigation.tabs.sticky`, and a stylesheet overriding the theme's narrow-screen rule that moves the tabs into the drawer).
 C6: Both published sites (documentation and example site) MUST enable header tabs and list the same seven top-level sections in the order User guide, Designer, Gallery, Definition, Specification, Implementation, Reference; a section built elsewhere (by the other site, the designer demo at `/designer/`, R-WEB-008.C9, or the pack gallery at `/gallery/`, R-WEB-004.C27) is a link to its published URL.
 C7: The site root MUST redirect to the User guide section, which stays published at `/demos/`.
