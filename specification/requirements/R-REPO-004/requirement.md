@@ -2,12 +2,12 @@
 id: R-REPO-004
 title: Conformance corpus
 status: active
-version: 0.12.17
-rev: 9
+version: 0.19.12
+rev: 10
 page: REPO.1
 slot: reqs
 order: 4
-hash: 68a9d3ba6a57
+hash: b48b475872f4
 source: [SRC-8, SRC-12]
 realizes: [F-16]
 requires: [R-REPO-003]
@@ -23,7 +23,7 @@ C5: Each variant's test suite MUST render every case and fail on any difference 
 C6: Each `<name>.json` MUST be a JSON object holding only render options — `pack`, `default_pack`, `device`, `default_device`, `appearance`, `default_appearance`, `chrome`, `title`, `id`, `window`, `url` (strings), `width`, `height` (integers), `caption`, `elements`, `source`, `show_warnings`, `windowed`, `edit` (booleans) — with every absent key taking its default.
 C7: Each case MUST have `<name>.diag.json`, an object `{"packs": [id, …], "diagnostics": [{"severity", "code", "message", "line", "col", "source"}, …]}` holding the render's pack lineage and its diagnostics in order, and each variant's test suite MUST fail when its result differs from it.
 C8: `<name>.html` MUST be the rendered HTML followed by one line feed.
-C9: A case MUST be rendered with no source path, no asset or pack search paths and the single import search path `.` resolved against `shared/conformance/`; component files the cases import MUST lie under `shared/conformance/components/`.
+C9: A case MUST be rendered with no source path, no asset or pack search paths and the import map `{"": "."}`, `.` resolved against `shared/conformance/`; component files the cases import MUST lie under `shared/conformance/components/`.
 C10: An expected file MUST NOT contain a path of the machine that generated it; `gen_conformance.py` MUST refuse a case whose output does.
 C11: `shared/conformance/index.json` MUST list every case in generation order as `{"cases": [{"name", "area"}, …]}`, the area being the case name up to its first hyphen.
 C12: Each case source MUST begin with a `//` comment line saying what the case exercises.

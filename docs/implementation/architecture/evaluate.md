@@ -18,14 +18,31 @@ evaluates one `Module` into a `Screen` (M-VIEW-3):
 1. `_directives` reads `@Screen` arguments into `meta` (R-EVAL-010).
 2. `_select_pack` applies the order fence/option `pack` → first `import <Module>` known to
    `PackRegistry.for_module` → `meta["pack"]` → `default_pack` (R-PACK-005).
-3. `_load_imports` resolves `import "path"` (`_resolve_import`: absolute, then the base directory,
-   then `search_paths`; each as written and with `.mockitdown`), recursing into the imported file's
-   imports with a `seen` set; files are parsed through the module-level `ImportCache` keyed by path
-   and mtime (R-IMP). The `seen` set is made per mockup, so a file is loaded once per mockup, cycles
+3. `_load_imports` resolves `import "path"` (`_resolve_import` over the candidates of
+   `imports.candidates`, each as written and with `.mockitdown`; below), recursing into the imported
+   file's imports with a `seen` set; local files are parsed through the module-level `ImportCache` keyed
+   by path and mtime, fetched ones on every load (R-IMP). The `seen` set is made per mockup, so a file is loaded once per mockup, cycles
    included (R-IMP-003.C2); a component file's directives, module imports and top-level views take no
    effect, the views with one `import` warning (R-IMP-001). Tests: IT-34.
 4. The block's own structs are registered last, replacing imported ones (R-IMP-004).
 5. `block(statements, Env())` evaluates statements to views.
+
+**Import resolution** — `imports.py` (R-IMP-002). `ImportContext(imports, base_dir)` holds the import
+map, its targets made tuples by `normalize_map` (which raises `ImportMapError` on a malformed map), and
+the block's directory (`source_path.parent`, or None). `candidates(path, importing_dir, imports)`:
+
+| Path | Candidates |
+|---|---|
+| absolute | the path (C1) |
+| `./…`, `../…` | beside the importing file; none without one (`tried nothing: no importing file is known`, C2) |
+| any other | beside the importing file when known, then each target of the longest matching key (`match`): a `…/` key joins the rest of the path to the target, `""` the whole path, an exact key is the target itself; none: `tried nothing: no import map key matches` (C6, C7, C8) |
+
+A target is a `Path` relative to the working directory, a `file:` URL made a `Path`, or an `http(s)` URL
+kept as text and joined with `urljoin`. `fetch(url)` reads an `http(s)` candidate with `urllib.request`
+(10 s timeout): 404 is a missing candidate, any other failure `OSError`, reported as `cannot read import`
+and ending the search (C9). A missing import lists every candidate tried, both forms, in order (C4). A
+resolved file's directory (`directory`: its parent, or the URL's directory) is the importing directory of
+its own imports. `api.evaluate` passes `RenderOptions.imports`, empty by default (C10).
 
 **Scopes** are `Env` objects chained by `parent`. `block` creates a child scope per block;
 `_instantiate` creates a fresh `Env()` for a struct body (caller variables invisible, R-EVAL-005.C6).

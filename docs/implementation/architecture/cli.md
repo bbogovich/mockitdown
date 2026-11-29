@@ -24,6 +24,9 @@ Realizes **A-CLI-1**; requirements R-CLI-001 – R-CLI-006.
 absence leaves `windowed` to `@Screen`, R-DEV-010.C4; a bare `--menubar` is `"true"`, the bar with no
 menu open, and `--app` names the application, R-DEV-009); `_options` maps them onto
 `RenderOptions`, setting `source_path` from the file so relative imports and assets work.
+`_import_map` turns the repeatable `-I/--import` values into the import map: `KEY=TARGET` adds
+`TARGET` to `KEY`'s list, a bare `TARGET` to the empty key's, in order (R-CLI-002.C3); `--import-path`
+is gone and a usage error.
 `main(argv)` returns the exit code; `MockitdownError` and `OSError` become `mockitdown: <message>`
 with exit 1; argparse usage errors exit 2. `_print_diags` looks up `sys.stderr` when it prints, not
 when the module is imported, so a caller (or a test) that redirects standard error receives the

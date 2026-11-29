@@ -2,12 +2,12 @@
 id: R-WEB-002
 title: The mockitdown-mockup element
 status: active
-version: 0.12.12
-rev: 9
+version: 0.19.12
+rev: 10
 page: WEB.1
 slot: reqs
 order: 2
-hash: dd7ed92fe04d
+hash: 5f9cc24f20e8
 source: [SRC-8, SRC-12]
 realizes: [F-17]
 requires: [R-WEB-001]
@@ -30,4 +30,4 @@ C12: If the mockup element cannot render (the shared assets fail to load, or ren
 V1: The browser tests mount mockup elements with code containing `<`, `>` and `&`, change attributes and code, and compare the shadow root's HTML with the conformance output.
 C13: The mockup element MUST accept the boolean attribute `edit`, which renders with the `edit` option (R-EDIT-004.C1); like `import-base` and `asset-base`, it is not a fence attribute.
 C14: The mockup element MUST take the document's import map from the first `<script type="mockitdown-imports">` element in the document, whose text is a JSON object of the form of R-IMP-002.C7 and C8, and MUST apply its `imports` attribute, a JSON object of the same form, on top of it for that element, its keys replacing the document's.
-C15: If the document's import map or an `imports` attribute is not valid JSON of that form, then the mockup element MUST report the error "invalid import map: <reason>" with code `import` and render with the map ignored.
+C15: If the document's import map or an `imports` attribute is not valid JSON of that form, then the mockup element MUST report the error "invalid import map: <reason>" with code `import`, before the render's diagnostics and in an error box above the rendering, and render with that map ignored.

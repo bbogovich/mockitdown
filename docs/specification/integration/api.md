@@ -1,8 +1,8 @@
 ---
 title: "Library API"
-spec_version: 0.12.7
+spec_version: 0.19.12
 status: draft
-updated: 2026-11-27
+updated: 2026-11-29
 page_id: API.1
 ---
 
@@ -77,14 +77,14 @@ Checked at 0.10.1 after M-OPT-1.F22 (`edit`, R-EDIT-004): C1 takes the new field
 
 Python unit tests `python/tests/test_api.py` `RenderOptionsTests`: `RenderOptions` has every field of
 M-OPT-1 with its default and no other — a field a queued issue adds or retires is listed in the test
-with that issue (`imports` #75, `edit` #23, `libraries` #78; `import_paths`, retired by #75); assigning a
+with that issue (`edit` #23, `libraries` #78); assigning a
 field raises `FrozenInstanceError`; `RenderOptions(pack="fluent").with_overrides(device="phone", nope=1)`
 is a new value with pack `fluent` and device `phone`, the original unchanged (C1, V1). Every key of
 `FENCE_OPTIONS` is a field, and a fence with every attribute reaches `render` with each value, typed, on
 the field of the same name; `mockitdown render` with every rendering flag (`--pack`, `--default-pack`,
 `--device`, `--appearance`, `--width`, `--height`, `--chrome`, `--title`, `--windowed`, `--menubar`,
 `--app`, `--elements`, `-A`, `-P`, `--no-embed`) reaches `render` with the corresponding option, and the
-file sets `source_path` (C2). `-I` is covered with R-IMP-002 (#75).
+file sets `source_path` (C2). `-I` is covered by R-CLI-002.TC-1.
 
 **Realizes.** F-11, F-13
 
@@ -147,9 +147,11 @@ page = f"<style>{stylesheet(result.packs)}</style>{result.html}"
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.12 | 2026-11-29 | as built (#75): TC-1 no longer lists imports and import_paths as pending; -I is covered by R-CLI-002.TC-1 |
 | 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56); test cases backfilled (TC-1); prose: source and options are positional, so source=True works as an override (#56) |
 | 0.12.0 | 2026-11-27 | `imports` replaces `import_paths` in the example (ADR-24) |
 | 0.10.2 | 2026-11-26 | checked against the changed item it cites; no obligation changes (audit #51) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.12.0 | 2026-11-27 | `imports` replaces `import_paths` in the example (ADR-24) |
 | 0.10.2 | 2026-11-26 | checked against the changed item it cites; no obligation changes (audit #51) |
 | 0.2.0 | 2026-11-24 | Page created |

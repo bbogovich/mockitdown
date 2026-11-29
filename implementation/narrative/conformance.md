@@ -31,9 +31,10 @@ defaults: `pack`, `default_pack`, `device`, `default_device`, `appearance`, `def
 `chrome`, `title`, `id`, `window`, `url` (strings); `width`, `height` (integers); `caption`,
 `elements`, `source`, `show_warnings` (booleans). `gen_conformance.OPTION_KEYS` is the list.
 
-**The harness** every variant reproduces: no source path, no asset or pack paths, one import
-search path `.` resolved against `shared/conformance/`. Hence block diagnostics read `line L:C`,
-a missing import says `(searched .)`, a local image says `(no asset paths)`, and images in the
+**The harness** every variant reproduces: no source path, no asset or pack paths, the import
+map `{"": "."}` with `.` resolved against `shared/conformance/`. Hence block diagnostics read `line L:C`,
+a missing import says `(tried components/nope, components/nope.mockitdown)`, a `./` import in a block
+says `(tried nothing: no importing file is known)`, a local image says `(no asset paths)`, and images in the
 corpus are `data:` or remote URLs. Diagnostics inside an imported file carry that file's resolved
 (absolute) path, so the corpus has none; the generator refuses any output containing the
 repository path.

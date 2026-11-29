@@ -3,8 +3,8 @@ requirement: R-WEB-002
 title: The mockitdown-mockup element
 status: implemented
 version: 0.12.12
-date: 2026-11-28
-issue: 23
+date: 2026-11-29
+issue: 75
 ---
 
 # R-WEB-002 — The mockitdown-mockup element
@@ -13,6 +13,7 @@ issue: 23
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.12.12 | 2026-11-29 | implemented | #75 | typescript/src/elements/import-map.ts: the document's <script type="mockitdown-imports"> map, the observed imports attribute on top, targets resolved against import-base, "" -> import-base when absent; invalid maps reported as invalid import map: <reason> (code import) and ignored; renderWithImports and evaluateWithImports pass the map | [The mockup element](../narrative/architecture/elements.md), [Testing](../narrative/testing.md) |
 | 0.12.12 | 2026-11-28 | implemented | #23 | C13: the mockup element observes the boolean edit attribute (no fence attribute) and renders with the edit option; removing it re-renders without data-mkd-node (TC-4) | [The mockup element](../narrative/architecture/elements.md), [Testing](../narrative/testing.md) |
 | 0.8.9 | 2026-11-25 | implemented | #13 | the windowed attribute (FENCE_OPTIONS) | [TypeScript core](../narrative/architecture/typescript.md) |
 | 0.6.7 | 2026-11-25 | implemented | #7 | no code change: editorial prose at 0.6.7 (the gallery creates elements on demand); reviewed against ADR-19 as clarified | [The mockup element](../narrative/architecture/elements.md) |

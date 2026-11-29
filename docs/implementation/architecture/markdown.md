@@ -13,7 +13,10 @@ Realizes **A-MDX-1** (extension) and **A-MDX-2** (fence); requirements R-MDX-001
 ## Extension — `extension.py`
 
 `MockitdownExtension` declares the site options (`self.config`) with their defaults, validates
-`default_appearance` and `css`, builds a `RenderOptions` and a `MockitdownSession(options, css,
+`default_appearance`, `css` and `imports` (the import map, default `{"": "docs"}`, checked by
+`imports.normalize_map`; R-MDX-002.C7), refuses the removed `import_paths` with the map it should be
+(`imports: {"": ["docs/mockups"]}`, C6; its config entry is kept with a sentinel default only to be
+recognised), builds a `RenderOptions` and a `MockitdownSession(options, css,
 strict)`, attaches it to the `Markdown` instance as `md.mockitdown`, and registers
 `_StylePostprocessor` (priority 5). The postprocessor prepends
 `<style data-mockitdown="…">` with `stylesheet(session.used, registry)` when `css` is `inline` and

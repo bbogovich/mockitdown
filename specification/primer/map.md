@@ -70,7 +70,7 @@ R-ANN-003 | requirements | active | 0.13.25 r5 | ANN.1 | Overlay placement and f
 R-ANN-004 | requirements | active | 0.12.7 r1 | ANN.1 | Callout references in prose
 R-API-001 | requirements | active | 0.12.7 r1 | API.1 | render
 R-API-002 | requirements | active | 0.12.7 r1 | API.1 | check, evaluate and stylesheet
-R-API-003 | requirements | active | 0.12.7 r2 | API.1 | Render options
+R-API-003 | requirements | active | 0.19.12 r3 | API.1 | Render options
 R-API-004 | requirements | active | 0.12.7 r1 | API.1 | Dependencies and platform
 R-APP-001 | requirements | active | 0.12.7 r2 | REND.2 | Appearance selection
 R-APP-002 | requirements | active | 0.12.7 r2 | REND.2 | Token application by appearance
@@ -122,7 +122,7 @@ R-EVAL-009 | requirements | active | 0.10.8 r1 | LANG.2 | Modifiers
 R-EVAL-010 | requirements | active | 0.2.0 r0 | LANG.2 | The @Screen directive
 R-EVAL-011 | requirements | active | 0.12.9 r2 | LANG.2 | Tolerance for pasted SwiftUI
 R-IMP-001 | requirements | active | 0.12.8 r1 | IMP.1 | File imports load components
-R-IMP-002 | requirements | active | 0.12.0 r1 | IMP.1 | Resolving import paths
+R-IMP-002 | requirements | active | 0.19.12 r2 | IMP.1 | Resolving import paths
 R-IMP-003 | requirements | active | 0.12.8 r1 | IMP.1 | Nested imports and cycles
 R-IMP-004 | requirements | active | 0.12.0 r1 | IMP.1 | Definition precedence
 R-IMP-005 | requirements | active | 0.2.0 r0 | IMP.1 | Import errors and caching
@@ -140,7 +140,7 @@ R-LANG-007 | requirements | active | 0.13.24 r2 | LANG.1 | Calls, modifier chain
 R-LANG-008 | requirements | active | 0.12.9 r1 | LANG.1 | Collection and tuple literals
 R-LANG-009 | requirements | active | 0.2.0 r0 | LANG.1 | Syntax errors
 R-MDX-001 | requirements | active | 0.12.10 r1 | MDX.1 | Integration points
-R-MDX-002 | requirements | active | 0.12.10 r3 | MDX.1 | Extension options
+R-MDX-002 | requirements | active | 0.19.12 r4 | MDX.1 | Extension options
 R-MDX-003 | requirements | active | 0.12.10 r2 | MDX.1 | Fence attributes
 R-MDX-004 | requirements | active | 0.12.10 r2 | MDX.1 | Per-page CSS delivery
 R-MDX-005 | requirements | active | 0.12.10 r1 | MDX.1 | Build log and strict mode
@@ -195,7 +195,7 @@ R-REND-014 | requirements | active | 0.10.7 r2 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.12.11 r3 | REPO.1 | Repository layout
 R-REPO-002 | requirements | active | 0.13.7 r9 | REPO.1 | Shared assets are the single source
 R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant after the move
-R-REPO-004 | requirements | active | 0.12.17 r9 | REPO.1 | Conformance corpus
+R-REPO-004 | requirements | active | 0.19.12 r10 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.13.5 r5 | WEB.4 | The outline: mockitdown-outline
 R-TOOL-003 | requirements | active | 0.19.1 r13 | WEB.4 | The composite designer and its test page
@@ -210,8 +210,8 @@ R-TOOL-011 | requirements | active | 0.19.3 r6 | WEB.5 | The canvas: mockitdown-
 R-TOOL-012 | requirements | active | 0.13.21 r5 | WEB.5 | Mockup frames: labels, moving, renaming and placement
 R-TOOL-013 | requirements | active | 0.14.0 r6 | WEB.5 | The active mockup and inactive previews
 R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas round trip
-R-WEB-001 | requirements | active | 0.13.8 r9 | WEB.1 | TypeScript package and core
-R-WEB-002 | requirements | active | 0.12.12 r9 | WEB.1 | The mockitdown-mockup element
+R-WEB-001 | requirements | active | 0.19.12 r10 | WEB.1 | TypeScript package and core
+R-WEB-002 | requirements | active | 0.19.12 r10 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.12.12 r7 | WEB.2 | Development server
 R-WEB-004 | requirements | active | 0.17.3 r19 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.12.12 r6 | WEB.2 | Web test suites

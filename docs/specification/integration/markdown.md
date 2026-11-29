@@ -1,8 +1,8 @@
 ---
 title: "Markdown extension and fence"
-spec_version: 0.12.10
+spec_version: 0.19.12
 status: draft
-updated: 2026-11-27
+updated: 2026-11-29
 page_id: MDX.1
 ---
 
@@ -49,7 +49,7 @@ Checked at 0.10.1 after M-OPT-1.F22 (`edit`): it is not an extension option and 
 
 **R-MDX-002.TC-1 — The import map option replaces import_paths**
 
-Python unit tests on the extension's configuration: with no options the effective import map is `{"": "docs"}` and `import "shared/kpi"` is looked up as `docs/shared/kpi` (C1); `import_paths: [docs/mockups]` raises at `markdown.Markdown(...)` with the exact message of C6 naming `docs/mockups`; `imports: {"a/": 3}` and `imports: [docs]` raise with the message of C7; `imports: {"shared/": "docs/mockups/shared/", "": ["docs", "lib"]}` is accepted. Automated in `python/tests/` by the issue that implements it.
+Python unit tests on the extension's configuration: with no options the effective import map is `{"": "docs"}` and `import "shared/kpi"` is looked up as `docs/shared/kpi` (C1); `import_paths: [docs/mockups]` raises at `markdown.Markdown(...)` with the exact message of C6 naming `docs/mockups`; `imports: {"a/": 3}`, `imports: [docs]`, a list holding a number and a key that is not a string raise with the message of C7; `imports: {"shared/": "docs/mockups/shared/", "": ["docs", "lib"]}` is accepted and reaches the render options unchanged. Automated in `python/tests/test_markdown_ext.py` `ImportMapOptionTests`.
 
 **R-MDX-002.TC-2 — Defaults, path options, validation and site-wide options**
 
@@ -69,7 +69,7 @@ SwiftUI, dark, without a caption or CSS, except the block whose fence names `pac
 | C3 | If `default_appearance` is not `light`, `dark`, `auto` or `both`, then the Markdown extension MUST fail configuration with "mockitdown: default_appearance must be one of …". |
 | C4 | If `css` is not `inline` or `none`, then the Markdown extension MUST fail configuration with "mockitdown: css must be 'inline' or 'none'". |
 | C5 | The options MUST apply to every block on the site unless a fence attribute overrides them. |
-| C6 | If the option `import_paths` is given, then the Markdown extension MUST fail configuration with "mockitdown: import_paths was replaced by imports; write imports: {\"\": [<the given directories>]}", the given directories filled in. |
+| C6 | If the option `import_paths` is given, then the Markdown extension MUST fail configuration with "mockitdown: import_paths was replaced by imports; write imports: {\"\": [<the given directories>]}", the given directories filled in as JSON strings separated by ", " (`{"": ["docs/mockups"]}`). |
 | C7 | If `imports` is not a mapping whose keys are strings and whose values are a string or a list of strings, then the Markdown extension MUST fail configuration with "mockitdown: imports must map each namespace to a path, a URL or a list of them". |
 | V1 | `- mockitdown: {default_pack: swiftui, css: none}` renders every block without a pack in SwiftUI and injects no CSS; `default_appearance: dim` fails the build at startup. |
 | V2 | `import_paths: [docs/mockups]` fails the build at startup with the message of C6 naming `docs/mockups`; `imports: {"shared/": docs/mockups/shared/}` is accepted. |
@@ -200,6 +200,7 @@ instant navigation swaps in — and the same script tags as the page without moc
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.12 | 2026-11-29 | as built (#75): C6 writes the given directories as JSON strings; TC-1 automated in test_markdown_ext.py ImportMapOptionTests |
 | 0.12.10 | 2026-11-27 | test cases backfilled (#59); as built: C1 the block label is quoted ('Inbox'); TC-1 verifies C1-C4 (#59); as built: C1 lists callout_refs (true, R-ANN-004.C1); TC-2 verifies C1-C5 (#59); as built: C1 lists window, menubar, app (text) and windowed (boolean); TC-2 verifies C1-C5 (#59) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
@@ -207,6 +208,7 @@ instant navigation swaps in — and the same script tags as the page without moc
 | 0.10.2 | 2026-11-26 | checked against the changed item it cites; no obligation changes (audit #51) |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.12.10 | 2026-11-27 | test cases backfilled (#59); as built: C1 the block label is quoted ('Inbox'); TC-1 verifies C1-C4 (#59); as built: C1 lists callout_refs (true, R-ANN-004.C1); TC-2 verifies C1-C5 (#59); as built: C1 lists window, menubar, app (text) and windowed (boolean); TC-2 verifies C1-C5 (#59) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |

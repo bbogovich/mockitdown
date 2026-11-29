@@ -91,11 +91,20 @@ flowchart TD
   root carries `data-mkd-node` and the derived ones `data-mkd-derived`; removing it re-renders without them.
 - **Bases**: `import-base` (made a directory URL) and `asset-base` resolve against `document.baseURI`;
   without them imports resolve against the document URL and images against its directory.
+- **Import map** (`elements/import-map.ts`, R-WEB-002.C3, C14, C15): `elementImportMap(el, importBase)`
+  reads the document's map from the first `<script type="mockitdown-imports">` at every render, puts the
+  element's `imports` attribute (JSON, observed) on top, its keys replacing the document's, resolves
+  every target with `new URL(target, importBase)` and adds `""` → `importBase` when no key is empty. A
+  map that is not JSON, or not an object of strings and string lists (`importMapProblem`), is left out
+  and reported as `invalid import map: <reason>` with code `import`, before the render's diagnostics,
+  in an error box above the rendering. `renderWithImports(…, el)` and `evaluateWithImports` pass the map
+  as the `imports` option; the design elements (editor, outline, gallery) use the document's map only.
 - **Imports** (K3): the core's resolver is synchronous. The element's resolver answers from
   `importTexts` (URL → text, or null for a failed fetch) and records every URL it does not have; the
-  element fetches them and renders again, at most 32 rounds. A path is tried as written, then with
-  `.mockitdown` (R-WEB-001.C6, C10), so an import costs one round per candidate and nesting level, and
-  `import "components/pill"` requests `components/pill` (404) before `components/pill.mockitdown`.
+  element fetches them and renders again, at most 32 rounds. The candidates are absolute URLs under the
+  map's targets, each as written, then with `.mockitdown` (R-IMP-002.C3), so an import costs one round
+  per candidate and nesting level, and `import "components/pill"` requests `<import-base>components/pill`
+  (404) before `components/pill.mockitdown`.
   Registered components (`registerComponents`) are found first and never fetched.
   `clearImportCache()` forgets fetched files.
 - **Styles** (K4, K5): one constructed `CSSStyleSheet` per pack set (`packs.join(",")`), replaced in

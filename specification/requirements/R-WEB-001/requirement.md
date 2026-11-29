@@ -2,12 +2,12 @@
 id: R-WEB-001
 title: TypeScript package and core
 status: active
-version: 0.13.8
-rev: 9
+version: 0.19.12
+rev: 10
 page: WEB.1
 slot: reqs
 order: 1
-hash: 7c385d995da9
+hash: dae974a5b55f
 source: [SRC-8, SRC-12]
 realizes: [F-16, F-17]
 requires: [R-REPO-004]
@@ -20,7 +20,7 @@ C2: `npm run build` MUST compile the TypeScript with `tsc` into `dist/` as ES mo
 C3: The package MUST export `render`, `check` and `stylesheet` with the semantics of the Python library API (R-API-001, R-API-002), taking a source string and render options and returning HTML strings and diagnostics.
 C4: The TypeScript core MUST accept the same language, pack selection by `import <Module>` and by option, options and diagnostics as the Python variant.
 C5: Packs MUST be registered from data: the built-in packs from the package's shared assets, an application's own packs by `registerPack(json, css)`; packs MUST extend one another as in the Python variant.
-C6: `import "path"` of components MUST resolve first against components registered by `registerComponents(name, source)`, then as R-IMP-002 says through the import map given by the render option `imports` — in the custom elements, the document's import map (R-WEB-002), whose relative targets resolve against the import base URL.
+C6: `import "path"` of components MUST resolve first against components registered by `registerComponents(name, source)` — a path not beginning with `./` or `../`, as written and with `.mockitdown` — then as R-IMP-002 says through the import map given by the render option `imports`, each candidate read from the registered components and then from the render option `import_resolver` — in the custom elements, the document's import map (R-WEB-002), whose relative targets resolve against the import base URL.
 C7: Image references MUST follow R-ASSET-001; local paths MUST resolve against an asset base URL, and no asset is embedded.
 C8: For every case of the conformance corpus (R-REPO-004), `render` MUST return exactly the expected HTML, and its pack lineage and diagnostics MUST equal the case's `<name>.diag.json`.
 C9: The TypeScript core MUST run in current Chromium, Firefox and WebKit browsers and in Node 22 or later.

@@ -1,8 +1,8 @@
 ---
 title: "Component imports"
-spec_version: 0.12.11
+spec_version: 0.19.12
 status: draft
-updated: 2026-11-27
+updated: 2026-11-29
 page_id: IMP.1
 ---
 
@@ -64,9 +64,10 @@ In a temporary directory used as the working directory, with files `docs/mockups
 2. `import "shared/kpi"` loads the library and its two nested imports, with `.mockitdown` appended (C3, C5, C6); `shared/` wins over `""` for that path (C7).
 3. `import "acme/cards"` loads the vendor file; `import "acme/extra"` falls through to the HTTP candidate (C8, C9); a 404 for `acme/none` reports C4 listing the four candidates in order, and does not try `docs/acme/none` (C8); a server that is stopped produces `cannot read import` (C9).
 4. `import "one"` loads `alt/one.mockitdown`; `import "one/x"` does not match the exact key (C7).
-5. Without `imports`, the API and the CLI resolve `import "kpi"` only beside the source file (C10).
+5. `import "acme/nested"`, fetched, loads its `./extra` and `deep/more` beside its URL; a `file:` target for `f/` loads `alt/one.mockitdown` (C11).
+6. Without `imports`, the API and the CLI resolve `import "kpi"` only beside the source file (C10).
 
-Automated in `python/tests/test_imports.py`; the TypeScript variant runs the same cases through R-WEB-001.TC-6.
+Automated in `python/tests/test_imports.py` `ImportMapTests` (the expected messages written by hand: `tried nothing: no importing file is known` for step 1, `tried docs/one/x, docs/one/x.mockitdown` for step 4, `tried nothing: no import map key matches` for step 6); the TypeScript variant runs the same cases through R-WEB-001.TC-6, and the conformance cases `import-relative-nested` and `diag-import-relative` hold both variants to the same output.
 
 **Realizes.** F-4 · **Decisions.** ADR-10
 
@@ -75,14 +76,15 @@ Automated in `python/tests/test_imports.py`; the TypeScript variant runs the sam
 | C1 | The evaluator MUST resolve an absolute import path as written. |
 | C2 | The evaluator MUST resolve an import path beginning with `./` or `../` against the directory of the importing file only — the component file for nested imports, the block's source file when known; without a known importing file it MUST report the error of C4. |
 | C3 | For each candidate, the evaluator MUST try the path as written and then with `.mockitdown` appended, and MUST use the first existing file. |
-| C4 | If no candidate exists, then the evaluator MUST report the error "cannot find import 'x' (tried …)" listing every candidate tried, in order, with code `import`. |
+| C4 | If no candidate exists, then the evaluator MUST report the error "cannot find import 'x' (tried …)" listing every candidate tried, both forms of C3, in order, with code `import`; when there was none to try, the list MUST read "nothing: no importing file is known" for a `./` or `../` path (C2) and "nothing: no import map key matches" otherwise. |
 | C5 | Relative paths in an import map MUST be resolved against the process's working directory — for a site build, the directory the build is run from; in the web components, against the import base URL (R-WEB-002.C3). |
 | C6 | The evaluator MUST resolve any other relative path (a bare specifier such as `shared/kpi`) first against the directory of the importing file, when that file is known, and then through the import map. |
 | C7 | An import map MUST be a mapping from keys to targets: a key ending in `/` matches every path that starts with it, the remainder of the path being joined to the target; any other non-empty key matches only the identical path, its target naming the file; the empty key `""` matches every path, the whole path being the remainder; when several keys match, the evaluator MUST use the longest. |
 | C8 | A target MUST be a directory or file path, an `http:`, `https:` or `file:` URL, or a list of these; the evaluator MUST try the candidates of each list entry (C3) in list order, and MUST NOT fall back to a shorter key when the longest matching key yields no file. |
-| C9 | The Python evaluator MUST read an `http:` or `https:` candidate with a GET request and a 10-second timeout, treating status 404 as a missing candidate and any other failure as an unreadable file (R-IMP-005.C1). |
+| C9 | The Python evaluator MUST read an `http:` or `https:` candidate with a GET request and a 10-second timeout, treating status 404 as a missing candidate and any other failure as an unreadable file (R-IMP-005.C1), which ends the search. |
 | C10 | The render API and the command line MUST default to an empty import map; the Markdown extension's default is R-MDX-002.C1's. |
 | V1 | With `imports: {"shared/": docs/mockups/shared/, "acme/": [vendor/acme/, "https://example.com/acme/"]}`, `import "shared/kpi"` loads `docs/mockups/shared/kpi.mockitdown`; inside it, `import "rows"` and `import "./rows"` load `docs/mockups/shared/rows.mockitdown`; `import "acme/cards"` loads `vendor/acme/cards.mockitdown` when it exists and otherwise `https://example.com/acme/cards.mockitdown`; `import "other/x"` reports C4 listing the candidates it tried. |
+| C11 | The evaluator MUST resolve a `./`, `../` or bare import inside a component file fetched from a URL against that URL's directory, and a `file:` target as the local path it names. |
 
 ---
 
@@ -351,10 +353,12 @@ Automated in `python/tests/test_render.py` and the conformance corpus.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.12 | 2026-11-29 | as built (#75): C4 lists both forms of every candidate and says why nothing was tried; C9 an unreadable candidate ends the search; C11 (new) imports inside a fetched file resolve beside its URL, file: targets are local paths; TC-1 names ImportMapTests, its hand-written messages and the conformance cases |
 | 0.12.11 | 2026-11-27 | re-checked against R-MDX-003: unaffected (#81) |
 | 0.12.8 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#57) |
 | 0.12.0 | 2026-11-27 | New R-IMP-009: Components as templates with content slots; New R-IMP-007: Library names and qualified references; SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.12.11 | 2026-11-27 | re-checked against R-MDX-003: unaffected (#81) |
 | 0.12.8 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#57) |
 | 0.12.0 | 2026-11-27 | New R-IMP-009: Components as templates with content slots; New R-IMP-007: Library names and qualified references; SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.2.0 | 2026-11-24 | Page created |

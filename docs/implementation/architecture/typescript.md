@@ -29,7 +29,8 @@ module for module, held to the Python output by the conformance corpus.
 | `core/syntax/edit.ts` | — | the edit API: `edit(source or tree, op)` for insert, remove and move, the argument, modifier, identifier, comment and name operations, `indentUnit` ([Editing core](editing.md#the-edit-api)); its operation types in `edit-types.ts`, the operations on one node in `edit-arguments.ts`, text helpers in `edit-text.ts` |
 | `core/model.ts` | `model.py` | `View`, `Modifier`, `EnumValue`, `CallValue`, `Thunk`, `ViewList`, `Screen`, `walk` |
 | `core/evaluate.ts` | `evaluate.py` | `Evaluator`, `Env`, `formatValue`, `truthy` |
-| `core/components.ts` | `ImportContext`, `ImportCache` | component files as data: `registerComponents`, candidate paths, parse cache |
+| `core/components.ts` | `ImportCache` | component files as data: `registerComponents`, `readComponent`, POSIX path helpers, parse cache |
+| `core/imports.ts` | `imports.py`, `Evaluator._resolve_import` | the import map: `importCandidates`, `matchKey`, `joinLocation`, `resolveImport`, `importMapProblem` |
 | `core/packs/registry.ts` | `packs/__init__.py` | `PackRegistry`, `Pack`, `ElementDef` (with `rules`, TypeScript only), `registerPack` |
 | `core/vocabulary.ts` | `vocabulary.py` | `RENDERED`, `IGNORED`, `NEUTRAL_MODULES` (filled from `vocabulary.json`) |
 | `core/roles.ts` | — | the role rules from `roles.json`: `canContain`, `allowedChildren`, `roleRule`, `setRoles` ([Role rules](roles.md)) |
@@ -108,12 +109,17 @@ The evaluator computes with Python values, because the Python variant is the ref
 
 ## Imports
 
-`Evaluator.loadImports` tries the Python candidates as POSIX paths: the importing file's directory
-(`source_path`'s for the block, the component's for a nested import), then each `import_paths`
-entry, each as written and then with `.mockitdown`. A candidate's text comes from the registered
-components (`registerComponents`), else from the `import_resolver` option. With no source path and
-no search paths the path is tried as written (R-WEB-001.C10). A component's diagnostics carry its
-normalised path as source (C11). Parses are cached by path and text.
+`Evaluator.loadImports` calls `resolveImport` (`core/imports.ts`). A path that is not `./` or `../` is
+looked up first among the registered components, as written and with `.mockitdown` (R-WEB-001.C6).
+Then `importCandidates` gives the Python candidates (R-IMP-002): the path if absolute; beside the
+importing file only for `./` and `../`; otherwise beside the importing file (`source_path`'s directory
+for the block, the component's for a nested import, a URL's directory for a fetched one), then the
+targets of the longest matching key of the render option `imports`. Each is tried as written and then
+with `.mockitdown`; a candidate's text comes from the registered components, else from the
+`import_resolver` option. With neither a source path nor an import map the path is tried as written
+(R-WEB-001.C10). A missing import lists the candidates tried (normalised paths, URLs as they are) or
+says why there were none, word for word as Python. A component's diagnostics carry its normalised path
+or URL as source (C11). Parses are cached by path and text.
 
 ## Rendering
 

@@ -102,7 +102,7 @@ sequenceDiagram
 
 | # | Where | Deviation from the specification | Requirement |
 |---|---|---|---|
-| 4 | `fence.py` | A fenced block has no `source_path`, so its relative imports and images resolve only through `import_paths` / `asset_paths`. This is inherent to Python-Markdown (ADR-3.C3) and documented, not a defect. | R-IMP-002, R-ASSET-002 |
+| 4 | `fence.py` | A fenced block has no `source_path`, so its own imports resolve only through the import map `imports` (a `./` import reports that no importing file is known) and its images through `asset_paths`. This is inherent to Python-Markdown (ADR-3.C3) and documented, not a defect. | R-IMP-002, R-ASSET-002 |
 
 Fixed in 0.1.1 (commit "Fix spec-recorded deviations…" and "Emit the page stylesheet once…" on `main`):
 #1 `default_device` now sits below `@Screen(device:)` (R-DEV-002.C1); #2 behaviour-only modifiers'
