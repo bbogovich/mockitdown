@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.88
+impl_version: 0.3.93
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -244,10 +244,10 @@ A pack that draws a real product's logo or icon declares one sentence naming eac
 `Pack.trademarks` (Python and TypeScript registries) is the pack's own string, else its parent's, else
 `""` (R-PACK-002.C11). `python/tools/gen_reference.py` writes it to `shared/reference/<pack>.json`
 (`trademarks`, `null` without one, R-REPO-003.C6) and ends the pack's Reference page with
-`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Sixteen packs
+`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Seventeen packs
 carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
-and `swiftui`; the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `android`,
-`gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
+and `swiftui`; the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `gem` (Atari
+and Digital Research, #67), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128). Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
@@ -304,6 +304,42 @@ The pack declares samples for twelve of its elements. The gallery example is
 `shared/patterns/amiga-workbench-screen.mockitdown` (device `desktop`, chrome `none`), also the conformance case
 `amiga-screen`. Tests: IT-75.
 
+## Atari ST GEM — `shared/packs/gem/` (R-PACK-022)
+
+A pack of its own over existing roles, with no renderer change and no stylesheet partial. It draws the
+medium-resolution screen point for point: one ST pixel is one point wide and two tall, so horizontal rules
+are 2px and vertical rules 1px (`border-width: 2px 1px`), and every device but `window` is the 640 × 400
+screen with chrome `none` (the bezel a black `outline` outside it). The light tokens name only white,
+`#00e000`, `#e00000` and black; the dark ones only black and white, the dark desktop being the `desktop` /
+`desktop-dither` pair as a one-pixel checkerboard. The window parts are custom properties declared on
+`.mkd-pack-gem .mkd-frame`: `--gem-dither` and `--gem-ghost` (2 × 4 px `repeating-conic-gradient` tiles: the
+mover and slider wells, and the white dots over a disabled item), `--gem-close` (two crossed gradients), and
+`--gem-full`, `--gem-up`, `--gem-down`, `--gem-left`, `--gem-right` (small SVG drawings as data URIs, black
+on white in both appearances).
+
+| Part | Elements (role) | Rule |
+|---|---|---|
+| Desktop | `Desktop` (canvas) | a flex column aligned to the start: the `MenuBar` first, unpositioned labels stack down the left, `TrashIcon` takes `margin-top: auto`; positioned children stay absolute |
+| Icons | `DriveIcon` (label, params `kind`, `title`), `TrashIcon`, `FolderIcon`, `ProgramIcon`, `FileIcon` (label) | the pack's 32 × 32 bitmap glyphs (`drive`, `trash`, `folder`, `program`, `document`), drawn 32 × 64 by `transform: scaleY(2)`; their white parts (`.gem-w`) filled `paper`; the drive letter is `content: attr(data-kind)` on the label's `::after`; a selected icon swaps ink and paper |
+| Menus | `MenuBar` (toolbar), `MenuTitle` (menu), `MenuItem` (menuitem), `MenuSeparator` (divider) | a white bar with a 2px rule; an open title inverted; the popup white with a black `2px 1px` border and a `1px 2px` black shadow; a disabled item under `--gem-ghost`; a separator a dashed line under the same dots |
+| Windows | `Window` (card), `ControlPanel` (card, `variant: accessory`), `InfoLine` (text) | the header is the mover (`--gem-dither`, the title on a white field), its `::before` the close box and, for `Window`, `::after` the full box; `[data-state="inactive"]` (`.inactive()`) leaves it white without the boxes and the scroll bars empty; the card's `::before` / `::after` draw the right and bottom scroll bars (arrows, a white slider, the dithered well), the body's `::after` the size box; `InfoLine` as a window's first child spans the window under the title and moves the right scroll bar below it (`:has()`) |
+| Dialogs | `Alert` (dialog, `variant: alert`), `Dialog` (`modal`), `ItemSelector` (`selector`, inline, OK and Cancel), `DesktopInfo` (`about`, inline) | a `4px 2px` black frame round a thin inner rule (inset shadows); an alert a grid with its 32-point icon (`exclamation`, `question`, `stop` glyphs) left of the message and buttons; the selector's list carries its own scroll bar; the Desktop Info box stacks the title, the `atari-logo` glyph at 48 points, the copyright and OK |
+| Controls | `ExitButton`, `DefaultButton` (button), `Slider` (slider) | rectangular buttons, the default (`default`, `primary`) with a `4px 3px` border, a selected one inverted, a disabled one under `--gem-ghost`; the slider's well reaches under half the thumb at each end through transparent side borders, its frame drawn by shadows |
+
+The period (R-PACK-031): `palette` `{light: four colours, dark: black and white}`, ten glyphs (the five
+icons, the alert's three, `check` and `atari-logo`), `trash`, `folder`, `doc`, `app`, `archivebox`, the
+warning, question and stop icons and `checkmark` mapped to them, `text` for the rest and `dither-1bit`
+pictures. The end of `pack.css` draws the shared examples' parts in the four colours (framed avatars and
+tags, events marked with their solid colour, a heat map through the dither filter, solid chart areas,
+radio-button pickers, check-box switches, a centred toast, inverted navigation selection and calendar
+day); no shared example needed a variant or an omission. Every element whose generic sample shows
+nothing declares one. The gallery examples, all with `packs: ["gem"]`, device `desktop` and chrome
+`none`, are `shared/patterns/gem-desktop.mockitdown` (also the conformance case `gem-screen`),
+`gem-running.mockitdown` (a word processor in the style of 1st Word Plus with the Control Panel accessory
+over it) and `gem-basic.mockitdown` (a BASIC editor in the style of GFA BASIC 3); the example-site page
+`python/examples/site/docs/retro/gem.md` shows the first two and the third. The `DesktopInfo` box draws the
+Atari logo, so the pack declares its trademark notice. Tests: IT-75, IT-77, IT-78.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -339,3 +375,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.85 | 2026-11-28 | Trademark notices: `trademarks` in `pack.json`, sixteen packs (R-PACK-008.C11, C13, #107) |
 | 0.3.87 | 2026-11-28 | The 1968 oN-Line System: `nls` period, levels of one colour, line-drawn core elements, its ten examples (R-PACK-032, #108) |
 | 0.3.88 | 2026-11-29 | Windows 1.0 system examples: `win1-desktop`, `win1-running`, the `executive` glyph; the shared examples in Windows 1.0 forms (R-PACK-020.C11, C12, #109) |
+| 0.3.93 | 2026-11-29 | Atari ST GEM: the `gem` pack, its glyphs, period, examples and trademark notice (R-PACK-022, R-PACK-008.C13, #67) |

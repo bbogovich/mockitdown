@@ -19,3 +19,7 @@ The notice is a single sentence in `pack.json` (`trademarks`), written once and 
 gallery's pack facts and at the foot of the example site's pack page. The operating-system packs whose
 real logos are drawn now or by their own follow-up issues carry it already (C13); swiftui names the
 Apple logo among its icon names.
+
+
+**As built (#67).** `gem` draws the Atari logo (its glyph `atari-logo`, in the Desktop Info box) and joins
+the packs of C13 with the notice of R-PACK-022.C13.

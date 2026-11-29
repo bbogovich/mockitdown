@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.19.0
+spec_version: 0.19.4
 status: draft
 updated: 2026-11-29
 page_id: PACK.5
@@ -315,27 +315,69 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
 
+
+**As built (#67).** The pack draws the ST's medium-resolution screen point for point: one pixel is one
+point wide and two tall, so horizontal rules are 2px and vertical rules 1px, and the icons — 32 × 32 pixel
+bitmaps written as the pack's glyphs (`drive`, `trash`, `folder`, `program`, `document`, `exclamation`,
+`question`, `stop`, `check` and `atari-logo`, their white parts the class `gem-w`) — stand 64 points tall.
+A drive is a file drawer with its letter (the `DriveIcon`'s first argument, `kind`) on the drawer. The light
+tokens name only the four colours and the dark ones only black and white: the dark desktop is the `desktop`
+/ `desktop-dither` pair drawn as a one-pixel checkerboard. Scroll arrows and the full box are small SVG
+drawings in the stylesheet; the mover, the slider wells and the grey dither of disabled items are
+`repeating-conic-gradient` tiles of 2 × 4 px. The pack's examples are the desktop (`gem-desktop`, also the
+conformance case `gem-screen`), the desktop with an application running (`gem-running`, a word processor
+in the style of 1st Word Plus with the Control Panel accessory over it: TOS ran one application at a time,
+with desk accessories over it) and a BASIC editor in the style of GFA BASIC 3 (`gem-basic`). The Desk
+menu's Desktop Info box (`DesktopInfo`) shows the Atari logo, drawn in the pack's own glyph, so the pack
+carries a trademark notice. The shared examples needed no variant and no omission: the period rules reduce
+them to the four colours, the pack's icons and its controls, and pictures are dithered to black and white.
+
 **R-PACK-022.TC-1 — The gem pack, automated**
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack): `gem`'s `pack.json` has the
+1. `python/tests/test_retro_packs.py` (one test class per pack, here `GemPackTests`): `gem`'s `pack.json` has the
    `framework`, `version` and import modules of C1, the default device, size and chrome of C2, the
-   light and dark tokens of C3, and every element C8 names (C1, C2, C3, C8).
+   light and dark tokens of C3 (light colours only the four, dark only black and white), and every element C8
+   names with its role; `DriveIcon("A")` renders its letter, "FLOPPY DISK" and the glyph `gem:drive`,
+   `TrashIcon()` "TRASH" and `gem:trash`, `InfoLine()` its default text, an `Alert` each of the three icons and
+   a primary button, the `ItemSelector` sample its title, both fields, a list, OK and Cancel; the stylesheet
+   holds the parts of C4 to C7; the pack is placed after `mac-classic` and before `win1` (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` renders the pack's gallery example and its element
-   samples and asserts, through computed styles and element geometry: the `Desktop` background is `rgb(0, 224, 0)`; an `Alert`'s default button border is thicker than its other buttons'; the `ItemSelector` shows a Directory field, a Selection field and a list (C4, C5, C6, C7).
+3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: gem shows the GEM Desktop …") renders the
+   pack's gallery examples and its element samples and asserts, through computed styles and element
+   geometry: the `Desktop` background is `rgb(0, 224, 0)`, the drives A and B labelled FLOPPY DISK lie down
+   the left under the menu bar and the trash can at the bottom left; the menu bar is white with Desk, File,
+   View and Options; an open menu is white with a black border and a `1px 2px` black shadow, a disabled item
+   under a `repeating-conic-gradient`; the active window's mover is dithered black and white, an inactive one
+   plain white, the info line counts bytes and items; an `Alert` shows `gem:exclamation` and its default
+   button border is thicker than its other buttons'; the `ItemSelector` shows ITEM SELECTOR, a Directory
+   field, a Selection field, a list and OK and Cancel; in dark the desktop is a black and white dither and
+   windows stay white (C3–C7).
 4. The conformance case `gem-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["gem"]`
    and renders in the Examples tab without a diagnostic (C9).
+6. `python/tests/test_retro_packs.py` (`GemPackTests`): the pack's own examples are, in index order,
+   `gem-desktop`, `gem-running` and `gem-basic`, each with `packs: ["gem"]`, device `desktop`, chrome `none`
+   and a title starting "GEM (Atari ST): " (the mimics naming 1st Word Plus and GFA BASIC), holding the
+   parts C9 and C11 name and rendering light and dark without a diagnostic; they name no colour but the four;
+   the period of C12 (both palettes, the mapped icons, text fallback, `dither-1bit`); the `atari-logo` glyph,
+   `DesktopInfo` drawing it and the notice of C13; the example-site page holds both desktops' bodies.
+   `SystemExamplesTests` lists `gem` in its built and running packs (R-PACK-008.TC-2); `test_period.py` no
+   longer counts `gem` pending; `TrademarkTests` finds `gem` drawing a logo (R-PACK-008.TC-3) (C11–C13).
+7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: gem shows applications running …"): the
+   running example's desktop is green, its menu bar holds Desk, File, Block and Style, no drive is shown, the
+   letter's window `A:\LETTER.DOC` is inactive and the Control Panel active, every window inside the screen
+   under the menu bar; the BASIC editor has at least ten buttons. `period.spec.mjs` checks `gem` light and
+   dark like every pack with a period (R-PACK-031.TC-1) (C11, C12).
 
 **R-PACK-022.TC-M1 — The gem pack looks like the real system**
 
 Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and
-Examples, light and dark) beside Atari ST GEM screenshots, for example the GEM pages of the GUI Gallery (toastytech.com/guis), and confirm each part C4, C5, C6, C7 describes is recognisable;
+Examples, light and dark) beside Atari ST GEM screenshots, for example the GEM pages of the GUI Gallery (toastytech.com/guis, its "Atari TOS 1.0" page: the desktop, folders in windows, the View menu, the trash alert, Set Preferences and the Desktop Info box), and confirm each part C4, C5, C6, C7 describes is recognisable; compare `gem-desktop`, `gem-running` and the shared calendar, dashboard and admin console with the same screenshots, and confirm nothing appears that the ST in medium resolution could not show (C11, C12);
 record any difference in the issue as a finding (fixed in the same issue, or a follow-up bug citing the
 clause).
 
@@ -344,15 +386,18 @@ clause).
 | | Statement |
 |---|---|
 | C1 | The pack `gem` MUST imitate the GEM Desktop of the Atari ST (TOS 1.0 to 1.04, 1985–1989) in medium resolution, with `framework` naming it, `version` "TOS 1.04", and the import modules `GEM`, `AtariST`, `TOS` and `GEMDesktop`, listed in the Retro group after `mac-classic` (R-PACK-008.C9). |
-| C2 | Its default device MUST be `desktop` at 640 × 400 points (the 640 × 200 medium-resolution screen, each pixel one point wide and two tall), chrome `none`. |
-| C3 | Its light tokens MUST use the ST's default medium-resolution palette: white `#FFFFFF`, green `#00E000` (the desktop), red `#E00000` and black `#000000`; its dark tokens MUST be the monochrome high-resolution look (black on white windows over a grey dither desktop). |
-| C4 | The desktop MUST be green, with the drive icons (floppy disks `A` and `B`, labelled "FLOPPY DISK") at the top left and the trash can at the bottom left, each icon a black-and-white bitmap with a label below. |
-| C5 | The menu bar MUST be white across the top with the titles Desk, File, View and Options; a menu MUST drop down when the pointer rests on its title (no click), as a white box with a black border and a one-point shadow, disabled items in a grey dither. |
-| C6 | A window MUST have a white title bar (the mover) filled with a dither pattern when the window is active, the close box at its left and the full box at its right, an info line under the title ("123456 bytes used in 12 items."), scroll arrows and dithered slider wells on the right and bottom, and the size box at the bottom right. |
+| C2 | Its default device MUST be `desktop` at 640 × 400 points (the 640 × 200 medium-resolution screen, each pixel one point wide and two tall), chrome `none`; the devices `wide`, `tablet` and `phone` MUST be the same screen, and the device `window` MUST be 480 × 300 points with chrome `window`, drawn as a GEM title bar. |
+| C3 | Its light tokens MUST use the ST's default medium-resolution palette: white `#FFFFFF`, green `#00E000` (the desktop), red `#E00000` and black `#000000`; its dark tokens MUST be the monochrome high-resolution look (black on white windows over a grey dither desktop), naming only black and white. |
+| C4 | The desktop MUST be green, with the drive icons (floppy disks `A` and `B`, labelled "FLOPPY DISK") stacked down the left from the top and the trash can at the bottom left when they are not positioned, each icon a black-and-white 32 × 32 bitmap (one of the pack's glyphs) drawn 64 points tall, as a medium-resolution pixel is, with its label in a white box below; a drive is a file drawer with its letter on the drawer, and a selected icon is drawn inverted. |
+| C5 | The menu bar MUST be white across the top with the titles Desk, File, View and Options; a menu MUST drop down when the pointer rests on its title (no click), as a white box with a black border and a one-point shadow, disabled items in a grey dither and separators a dimmed row of dashes. |
+| C6 | A window MUST have a white title bar (the mover) filled with a dither pattern when the window is active, the close box at its left and the full box at its right, an info line under the title ("123456 bytes used in 12 items."), scroll arrows and dithered slider wells on the right and bottom, and the size box at the bottom right; an inactive window (`.inactive()`) MUST keep a plain white title bar without the close and full boxes, and empty scroll bars. |
 | C7 | An alert MUST show one of the exclamation, question or stop icons and up to three exit buttons, the default one with a thick border; the `ItemSelector` MUST show the GEM file selector: the title ITEM SELECTOR, Directory and Selection fields, the file list with its scroll bar, and OK and Cancel. |
-| C8 | The pack MUST define at least `Desktop`, `DriveIcon`, `TrashIcon`, `FolderIcon`, `ProgramIcon`, `FileIcon`, `MenuBar`, `MenuTitle`, `MenuItem`, `Window`, `InfoLine`, `Alert`, `Dialog`, `ExitButton`, `DefaultButton`, `ItemSelector`, `ControlPanel` (the desk accessory with its colour sliders) and `Slider`. |
-| C9 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system (a pattern of `shared/patterns/` with `"packs": ["gem"]`, R-WEB-004.C14). |
-| C10 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `gem-screen` rendering the example of the previous clause (R-REPO-004.C2). |
+| C8 | The pack MUST define at least `Desktop`, `DriveIcon`, `TrashIcon`, `FolderIcon`, `ProgramIcon`, `FileIcon`, `MenuBar`, `MenuTitle`, `MenuItem`, `MenuSeparator`, `Window`, `InfoLine`, `Alert`, `Dialog`, `ExitButton`, `DefaultButton`, `ItemSelector`, `ControlPanel` (the desk accessory with its colour sliders), `Slider` and `DesktopInfo` (the Desk menu's Desktop Info box). |
+| C9 | The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system: the pattern `gem-desktop` of `shared/patterns/` with `"packs": ["gem"]`, device `desktop` and chrome `none` (R-WEB-004.C14), the menu bar, drives A (selected) and B down the left, the trash can at the bottom left, and drive A's active window, its folders, programs and files under the info line, over drive B's inactive one. |
+| C10 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `gem-screen` rendering the example of the previous clause with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file. |
+| C11 | The gallery MUST show, after `gem-desktop`, the pack's desktop with running applications and a second application mimic (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["gem"]`, device `desktop` and chrome `none`: `gem-running`, a word processor in the style of 1st Word Plus owning the menu bar (Desk, File, Edit, Block, Style, Layout), its letter in an inactive window over the green desktop and the Control Panel desk accessory active on top, and `gem-basic`, a BASIC editor in the style of GFA BASIC 3, its two rows of function-key boxes (the Atari logo first) above an indented program listing; the pack's example-site page MUST show `gem-desktop` and `gem-running`. |
+| C12 | The pack MUST declare its period (R-PACK-031): the palette of C3 for each appearance, the core icons `trash`, `folder`, `doc`, `app`, `archivebox`, the exclamation, question and stop icons and `checkmark` drawn as its own glyphs, other icons as their words, and pictures dithered to black and white; every shared example of `shared/patterns/` MUST be shown in the pack's own forms, with no variant or omission (R-PACK-031.C6). |
+| C13 | The pack MUST draw the Atari logo as its glyph `atari-logo` (ADR-16), shown by `DesktopInfo` and available to any icon, and declare the notice "Atari, the Atari logo and Atari ST are trademarks of Atari Interactive, Inc.; GEM is a trademark of Digital Research, Inc." (R-PACK-008.C11). |
 | V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, and its key colours and parts are present. |
 
 ---
@@ -1016,6 +1061,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.4 | 2026-11-29 | as built (#67): the gem pack built — devices, monochrome dark tokens, drawers drawn 64 points tall down the left, inactive windows, MenuSeparator and DesktopInfo, the examples gem-desktop (gem-screen), gem-running and gem-basic, the period, the Atari logo and its notice; TC-1 steps 1, 3, 6, 7, TC-M1 |
 | 0.19.0 | 2026-11-29 | New R-PACK-033: SGI IRIX pack |
 | 0.18.1 | 2026-11-29 | as built (#109): C11 the win1-desktop and win1-running examples, C12 the shared examples in Windows 1.0 forms; TC-1 steps 6 and 7, TC-M1 |
 | 0.17.5 | 2026-11-28 | as built (#108): C5 the two desktops' contents and order, C6 also C5's examples with the pattern text, C7 the colours and the forms of core elements, TC-1 the tests |
@@ -1031,6 +1077,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.19.0 | 2026-11-29 | New R-PACK-033: SGI IRIX pack |
 | 0.18.1 | 2026-11-29 | as built (#109): C11 the win1-desktop and win1-running examples, C12 the shared examples in Windows 1.0 forms; TC-1 steps 6 and 7, TC-M1 |
 | 0.17.5 | 2026-11-28 | as built (#108): C5 the two desktops' contents and order, C6 also C5's examples with the pattern text, C7 the colours and the forms of core elements, TC-1 the tests |
 | 0.17.2 | 2026-11-28 | as built (#106): the pack's own icons (glyphs, C8), the text fallback (C9), the figure's picture filters and the imagery token (C10), placeholders and avatar initials (C11); C1 icons keys, C4 the colours checked and dithered elements, C5 the nearest controls measured; TC-1 and TC-2 name the tests; as built (#106): C3 and C4 give SRC-18's colours at the standard EGA levels (#FFFF55, #5555FF, #FFFFFF, #FF5555, #55FFFF, #55FF55), the period palette of R-PACK-031; TC-1 step 3 the same values |
