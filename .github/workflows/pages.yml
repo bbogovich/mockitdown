@@ -1,5 +1,6 @@
 # Publishes GitHub Pages: the documentation site (docs branch) at /, the demo (example) site at /demos/,
-# the pack gallery (typescript/pages/ of main, R-WEB-004.C27-C31) at /gallery/.
+# the pack gallery (typescript/pages/ of main, R-WEB-004.C27-C31) at /gallery/ and the designer demo
+# with its help page (the same files, R-WEB-008.C9, C10) at /designer/.
 # Runs the tests first; the example site build is itself a test (strict mockitdown errors fail it), and
 # the assembled site is served and checked in Chromium before it is uploaded (R-WEB-004 TC-9).
 # The same file is on main and docs (a push runs the copy on the pushed branch): change both.
@@ -41,7 +42,7 @@ jobs:
       - name: Build example site
         working-directory: main/python/examples/site
         run: zensical build --clean
-      - name: Build the web components (pack gallery)
+      - name: Build the web components (pack gallery, designer demo)
         working-directory: main/typescript
         run: |
           npm ci
@@ -57,6 +58,8 @@ jobs:
           fi
           # The pack gallery in the development server's URL layout: gallery/pages, dist, shared.
           node main/typescript/scripts/assemble-gallery.mjs public/gallery
+          # The designer demo in the same layout, /designer/ sending to pages/designer-demo.html.
+          node main/typescript/scripts/assemble-gallery.mjs --designer public/designer
       - name: Test the published site
         working-directory: main/typescript
         run: |

@@ -1,6 +1,6 @@
 ---
 title: The designer demo
-impl_version: 0.3.90
+impl_version: 0.3.91
 status: draft
 updated: 2026-11-29
 page_id: IMPL.DESIGNERDEMO
@@ -12,7 +12,9 @@ Implements **R-WEB-008** C1-C5 and C8 (#129): `pages/designer-demo.html`, the co
 [designer element](designer.md) on a sample design document, filling the window below a slim top bar
 with Open, Save and Reset, the visitor's work kept in their own browser. It sets the designer's
 `help-href` (R-TOOL-003.C18) to `designer-help.html`, the help page (C6, C7, #130, see
-[below](#the-help-page)); publishing the demo at `/designer/` is #131.
+[below](#the-help-page)); C9 and C10 (#131): the Pages workflow publishes both at
+`https://bbogovich.github.io/mockitdown/designer/` ([below](#published-at-designer)), the second header
+tab of both sites.
 
 ## Files
 
@@ -123,6 +125,19 @@ this order, each with an `h2`:
   into Team settings' Notifications card) and clip `page.screenshot`. Move the marks of
   `designer-parts.png` when the layout changes.
 
+## Published at /designer/
+
+`scripts/assemble-gallery.mjs --designer public/designer` (`assembleDesigner`) copies `pages/`, `dist/`
+and `shared/reference/`, `shared/patterns/` in the development server's layout, as for the gallery, and
+writes an `index.html` sending `/designer/` to `pages/designer-demo.html` by a meta refresh and a link
+(R-WEB-008.C9). `pages.yml` runs it after `npm run build`, on both branches, and the step *Test the
+published site* opens `/designer/` (IT-26, TC-3): `designerDemo` `ready`, `rendered`, the sample's four
+mockups, no error diagnostic on the active mockup, Help opening `designer-help.html` with its images, no
+failed request and none outside `/designer/` (C10). Both sites' nav has
+`Designer: https://bbogovich.github.io/mockitdown/designer/` second, after Demo
+([Build and publish](../build-publish.md#header-tabs)). The published demo keeps its own
+`localStorage` copy per origin, under the same key as on the development server.
+
 ## Debugging
 
 - `npm run serve`, open `http://127.0.0.1:8173/pages/designer-demo.html`. In the console:
@@ -139,3 +154,4 @@ this order, each with an `h2`:
 |---|---|---|
 | 0.3.86 | 2026-11-28 | Page written: `pages/designer-demo.html`, the sample `designer-demo.mkdesign`, storage, Open, Save and Reset, IT-79 (#129) |
 | 0.3.90 | 2026-11-29 | The help page: `pages/designer-help.html`, its sections, the command table and the screenshots in `pages/help/`; IT-79 TC-2 (#130) |
+| 0.3.91 | 2026-11-29 | Published at /designer/: `assembleDesigner`, `pages.yml`, the published check (IT-26, R-WEB-008.TC-3); the Designer header tab (#131) |

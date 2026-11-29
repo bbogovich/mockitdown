@@ -1,8 +1,8 @@
 ---
 title: Build and publish
-impl_version: 0.3.44
+impl_version: 0.3.91
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 page_id: IMPL.BUILD
 ---
 
@@ -97,13 +97,15 @@ cd python
 
 ## Header tabs
 
-Both sites enable `navigation.tabs` and list the same six sections in the same order — Demo,
-Gallery, Definition, Specification, Implementation, Reference (R-PACK-012.C6). Each site's own sections
-are nav sections (with their own sidebar); the other site's sections, and Gallery (the pack gallery at
-`/gallery/`, built by neither site), are absolute links to their published URLs
-(`https://bbogovich.github.io/mockitdown/…`), so they leave a local preview. The Gallery entry is in
-`site.yml` (documentation) and `python/examples/site/mkdocs.yml` (example site), right after Demo;
-`python/tests/test_site_nav.py` checks the example site's six tabs (R-PACK-012.TC-1).
+Both sites enable `navigation.tabs` and list the same seven sections in the same order — Demo,
+Designer, Gallery, Definition, Specification, Implementation, Reference (R-PACK-012.C6). Each site's own
+sections are nav sections (with their own sidebar); the other site's sections, Designer (the designer
+demo at `/designer/`) and Gallery (the pack gallery at `/gallery/`), built by neither site, are absolute
+links to their published URLs (`https://bbogovich.github.io/mockitdown/…`), so they leave a local
+preview. The Designer and Gallery entries are in `site.yml` (documentation) and
+`python/examples/site/mkdocs.yml` (example site), right after Demo, in that order;
+`python/tests/test_site_nav.py` checks the example site's seven tabs, Designer second with its published
+URL (R-PACK-012.TC-1).
 
 `navigation.tabs.sticky` keeps the tabs in the header while scrolling, and a small stylesheet
 (`assets/site.css` on the example site, `specification/stylesheets/tabs.css` on the documentation)
@@ -119,8 +121,8 @@ and both sites' requirements, runs the tests from `main/python`, builds
 the documentation site (published at `/`) and the example site (published at `/demos/`, with the
 Reference section at `/demos/reference/`), builds the web components (Node 22, `npm ci` and
 `npm run build` in `main/typescript`), writes a root `index.html` that redirects to the Demo
-section, assembles the pack gallery at `/gallery/`, tests the assembled site, and deploys it with
-`actions/deploy-pages`.
+section, assembles the pack gallery at `/gallery/` and the designer demo at `/designer/`, tests the
+assembled site, and deploys it with `actions/deploy-pages`.
 
 ### The published pack gallery
 
@@ -139,16 +141,29 @@ Every request of the gallery is relative (`../dist/`, `../shared/`, the package'
 so it stays under `/gallery/` (C30). The page's brand link goes to `../`: the index on the development
 server, the redirect back to the gallery when published.
 
-**Before upload** (C31, R-WEB-004.TC-9) the step *Test the published site* installs Playwright's
+### The published designer demo
+
+`node main/typescript/scripts/assemble-gallery.mjs --designer public/designer` (`assembleDesigner`, the
+same copy as the gallery's) writes the same layout under `/designer/` — `pages/`, `dist/`,
+`shared/reference/`, `shared/patterns/` — with an `index.html` whose meta refresh and link go to
+`pages/designer-demo.html` (R-WEB-008.C9). The demo reaches `designer-help.html`, `help/*.png`,
+`chrome.css`, `designer-demo.mkdesign` and `../dist/` by relative paths, so every request stays under
+`/designer/` (C8). Its brand link opens `pages/index.html` beside it, the gallery home page.
+
+**Before upload** (C31, R-WEB-004.TC-9; R-WEB-008.C10, TC-3) the step *Test the published site* installs Playwright's
 Chromium, serves `public/` with `python -m http.server 8174` and runs
 `GALLERY_URL=http://127.0.0.1:8174/gallery/ npx playwright test -c playwright.published.config.mjs`
-(`typescript/tests/browser/published.spec.mjs`, IT-26). A failure fails the build job, so nothing is
+(`typescript/tests/browser/published.spec.mjs`, IT-26): the gallery, the seven header tabs of both
+sites and `/designer/` — the demo reaching `window.designerDemo === "ready"` and `rendered`, the
+sample's four mockups, no error diagnostic on the active mockup, its Help link opening
+`designer-help.html` with its command table and every image loaded, no failed request, none outside
+`/designer/`. A failure fails the build job, so nothing is
 deployed. The same check locally, after building both sites and the package:
 
 ```sh
 P=$(mktemp -d)/public; mkdir -p "$P/demos"
 cp -R ../mockitdown.docs/site/. "$P/"; cp -R python/examples/site/site/. "$P/demos/"
-(cd typescript && node scripts/assemble-gallery.mjs "$P/gallery")
+(cd typescript && node scripts/assemble-gallery.mjs "$P/gallery" && node scripts/assemble-gallery.mjs --designer "$P/designer")
 python3 -m http.server 8174 --bind 127.0.0.1 --directory "$P" &
 (cd typescript && GALLERY_URL=http://127.0.0.1:8174/gallery/ npx playwright test -c playwright.published.config.mjs)
 ```
@@ -222,3 +237,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.33 | 2026-11-27 | The `/gallery/` redirect goes to the home page, `pages/index.html` (#62) |
 | 0.3.34 | 2026-11-27 | TypeScript releases: `release-ts.yml`, `ts-v` tags, the `npm pack` archive on a GitHub release (#63) |
 | 0.3.44 | 2026-11-28 | `roles.json` in the package data (#28) |
+| 0.3.91 | 2026-11-29 | Designer demo published at /designer/ and checked before upload; Designer header tab second on both sites (#131) |
