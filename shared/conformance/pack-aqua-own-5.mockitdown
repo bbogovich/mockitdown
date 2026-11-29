@@ -1,16 +1,16 @@
-// aqua own elements: RadioGroup, RoundButton, ScrollView, SearchField, SecureTextField, SegmentedControl, Separator, Sheet, Slider, Spinner, StatusDisplay, Stepper
+// aqua own elements: PullDownButton, PushButton, RadioButton, RadioGroup, RoundButton, ScrollView, SearchField, SecureTextField, SegmentedControl, Separator, Sheet, Slider
 VStack(alignment: .leading, spacing: 12) {
+  PullDownButton("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  PushButton("Label")
+  RadioButton("Label")
   RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   RoundButton("star")
   ScrollView() { Text("Content"); Button("Action") }
   SearchField("Placeholder")
   SecureTextField("Placeholder")
-  SegmentedControl("Label", options: ["Day", "Week", "Month"], selection: "Week")
+  SegmentedControl(["One", "Two", "Three"])
   Separator()
   Sheet("Title") { Text("Content"); Button("Action") }
   Slider("Label")
-  Spinner()
-  StatusDisplay("Title") { Text("Content"); Button("Action") }
-  Stepper("Label")
 }
 .padding()

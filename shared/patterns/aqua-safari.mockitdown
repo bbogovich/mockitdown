@@ -1,0 +1,101 @@
+// Safari 1.0 on Mac OS X 10.2 Jaguar: its brushed-metal window is in front, the Back, Forward, Reload and Add
+// Bookmark buttons and the address field across the top with the search field at the right, the bookmarks bar
+// under them (the bookmarks book first, then the bookmarks and a folder), and an invented local newspaper's page.
+// A TextEdit document lies behind it, inactive.
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Safari")
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("View")
+    MenuTitle("History")
+    MenuTitle("Bookmarks")
+    MenuTitle("Window")
+    MenuTitle("Help")
+    Spacer()
+    MenuExtra(icon: "sound")
+    MenuExtra(icon: "airport")
+    MenuExtra(icon: "battery")
+    Text("Tue 9:41 AM")
+  }
+  DiskIcon("Macintosh HD").position(x: 972, y: 64)
+  Window("Untitled", systemImage: "textEdit") {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 8) {
+        Text("Notes for the regatta article")
+        Text("Ask the harbour office for the tide times on the second Saturday of June.")
+        Text("Photos: the slipway at dawn, the committee boat, the prize-giving.")
+      }
+      .padding(10)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+      .background(.surface)
+    }
+  }
+  .inactive()
+  .frame(width: 380, height: 280)
+  .position(x: 720, y: 200)
+  MetalWindow("The Harbour Gazette: Regatta on the second Saturday of June", systemImage: "document") {
+    HStack(spacing: 6) {
+      Button(icon: "goBack").variant(.metal)
+      Button(icon: "goForward").variant(.metal)
+      Button(icon: "reload").variant(.metal)
+      Button(icon: "addBookmark").variant(.metal)
+      TextField(text: "http://www.harbourgazette.example/news/regatta.html").frame(maxWidth: .infinity)
+      SearchField("Search").frame(width: 150)
+    }
+    BookmarksBar {
+      Bookmark(icon: "bookmarks")
+      Bookmark("Harbour Gazette")
+      Bookmark("Tide Tables")
+      Bookmark("Weather")
+      Bookmark("Ferry Times")
+      Bookmark("Clubs").variant(.folder)
+    }
+    HStack(alignment: .top, spacing: 18) {
+      VStack(alignment: .leading, spacing: 8) {
+        Text("The Harbour Gazette").font(.largeTitle).bold()
+        Text("Tuesday, 12 November 2002").font(.footnote)
+        Divider()
+        Text("Regatta on the second Saturday of June").font(.title2).bold()
+        Text("The sailing club's committee has set the summer regatta for the second Saturday of June. Entries close on the first of the month; forms are at the boat house and the harbour office.")
+        Text("The club asks entrants to bring their own lifejackets this year while the club's are re-stitched. Tea and cakes will be served on the slipway after the prize-giving.")
+        Text("North Jetty lamp relit after the storm").font(.title3).bold()
+        Text("The keepers restored the light at the North Jetty on Tuesday night after the gale tripped its fuse panel twice.")
+      }
+      .frame(maxWidth: .infinity, alignment: .topLeading)
+      VStack(alignment: .leading, spacing: 6) {
+        Text("In this issue").font(.headline)
+        Link("Tide tables", destination: "#")
+        Link("Ferry times", destination: "#")
+        Link("Letters", destination: "#")
+        Link("Classifieds", destination: "#")
+        Divider()
+        Text("High water 7:12 AM").font(.footnote)
+        Text("Low water 1:30 PM").font(.footnote)
+      }
+      .frame(width: 160, alignment: .topLeading)
+    }
+    .padding(16)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .background(.surface)
+  }
+  .frame(width: 800, height: 560)
+  .position(x: 440, y: 340)
+  Dock {
+    DockItem("Finder", icon: "finder").running()
+    DockItem("Mail", icon: "mail")
+    DockItem("iChat", icon: "ichat")
+    DockItem("Safari", icon: "safari").running()
+    DockItem("iTunes", icon: "itunes")
+    DockItem("iPhoto", icon: "iphoto")
+    DockItem("iCal", icon: "ical")
+    DockItem("TextEdit", icon: "textEdit").running()
+    DockItem("Sherlock", icon: "sherlock")
+    DockItem("System Preferences", icon: "systemPreferences")
+    DockSeparator()
+    DockItem("Documents", icon: "folder")
+    DockItem("Trash", icon: "trash")
+  }
+  .position(x: 512, y: 735.5)
+}

@@ -324,12 +324,14 @@ class CoreVocabularyTests(unittest.TestCase):
 LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
 LOGO_CSS = re.compile(r"Amiga[- ]key", re.I)
 #: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
-DRAWS_A_LOGO = {"amiga", "beos", "blackberry", "cde", "gem", "geos", "gsos", "irix", "lisa", "mac-classic", "macos9", "newton", "nextstep",
+DRAWS_A_LOGO = {"amiga", "aqua", "beos", "blackberry", "cde", "gem", "geos", "gsos", "irix", "lisa", "mac-classic", "macos9", "newton", "nextstep",
                 "palm", "riscos", "swiftui", "vista", "win31", "win95", "wince", "winxp"}
 #: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
 #: operating-system packs whose logos the follow-up issues draw (#109–#128).
 NOTICES = {
     "amiga": "Amiga and the Amiga logo are trademarks of Amiga Corporation.",
+    "aqua": "Apple, the Apple logo, Mac OS X, Aqua, Finder, iTunes, Safari, iChat, iPhoto, iCal, QuickTime and Sherlock "
+            "are trademarks of Apple Inc.",
     "beos": "Be, BeOS and the BeOS logo are trademarks of ACCESS Co., Ltd.",
     "blackberry": "BlackBerry, BlackBerry Bold, BlackBerry Messenger, BlackBerry App World, BrickBreaker and the "
                   "BlackBerry logo are trademarks of BlackBerry Limited.",

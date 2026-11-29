@@ -1,0 +1,143 @@
+// Mac OS X 10.2 Jaguar with Mail, Safari and iTunes running: Mail is in front, its name in bold after the Apple
+// menu and its menus after it. Its viewer is the active window (the toolbar, the message list with the unread
+// messages' blue dots, the message below) with the Mailboxes drawer slid out of its left side; Safari's and
+// iTunes's brushed-metal windows lie behind it, inactive, their window buttons grey. The running applications
+// carry the black triangle in the Dock.
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Mail")
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("View")
+    MenuTitle("Mailbox")
+    MenuTitle("Message")
+    MenuTitle("Format")
+    MenuTitle("Window")
+    MenuTitle("Help")
+    Spacer()
+    MenuExtra(icon: "sound")
+    MenuExtra(icon: "airport")
+    MenuExtra(icon: "battery")
+    Text("Tue 9:41 AM")
+  }
+  DiskIcon("Macintosh HD").position(x: 972, y: 64)
+  MetalWindow("iTunes") {
+    HStack(spacing: 8) {
+      RoundButton(icon: "previous")
+      RoundButton(icon: "pause").size(.large)
+      RoundButton(icon: "next")
+      Spacer()
+      StatusDisplay("Harbour Lights", subtitle: "The Breakwater Quartet") {
+        ProgressIndicator(value: 0.42)
+      }
+      .frame(width: 230)
+      Spacer()
+    }
+    HStack(alignment: .top, spacing: 8) {
+      SourceList {
+        SourceItem("Library", icon: "library").selected()
+        SourceItem("Radio", icon: "radio")
+        SourceItem("Music Store", icon: "musicStore")
+      }
+      .frame(width: 110, maxHeight: .infinity)
+      TableView(columns: ["Song Name", "Time", "Artist"], variant: .alternating) {
+        TableRow { Text("Low Tide Waltz"); Text("3:12"); Text("The Breakwater Quartet") }
+        TableRow { Text("Harbour Lights"); Text("4:39"); Text("The Breakwater Quartet") }.selected()
+        TableRow { Text("Foghorn Blues"); Text("5:02"); Text("Mira Castellan") }
+        TableRow { Text("Salt on the Window"); Text("3:47"); Text("Mira Castellan") }
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .frame(maxHeight: .infinity)
+  }
+  .inactive()
+  .frame(width: 520, height: 300)
+  .position(x: 650, y: 200)
+  MetalWindow("The Harbour Gazette", systemImage: "document") {
+    HStack(spacing: 6) {
+      Button(icon: "goBack").variant(.metal)
+      Button(icon: "goForward").variant(.metal)
+      Button(icon: "reload").variant(.metal)
+      Button(icon: "addBookmark").variant(.metal)
+      TextField(text: "http://www.harbourgazette.example/").frame(maxWidth: .infinity)
+    }
+    BookmarksBar {
+      Bookmark(icon: "bookmarks")
+      Bookmark("News")
+      Bookmark("Tides")
+      Bookmark("Weather")
+    }
+    VStack(alignment: .leading, spacing: 6) {
+      Text("The Harbour Gazette").font(.title).bold()
+      Text("North Jetty lamp relit after the storm").font(.headline)
+      Text("The keepers restored the light at the North Jetty on Tuesday night after the gale tripped its fuse panel twice.")
+    }
+    .padding(12)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .background(.surface)
+  }
+  .inactive()
+  .frame(width: 470, height: 330)
+  .position(x: 300, y: 250)
+  Drawer("Mailboxes") {
+    OutlineView {
+      OutlineItem("In", icon: "mail", badge: 2).selected()
+      OutlineItem("Out", icon: "mail")
+      OutlineItem("Drafts", icon: "document")
+      OutlineItem("Sent", icon: "mail")
+      OutlineItem("Trash", icon: "trash")
+      OutlineItem("Survey", icon: "folder")
+    }
+  }
+  .frame(width: 150, height: 340)
+  .position(x: 271, y: 476)
+  Window("In (2 unread)", systemImage: "mail") {
+    Toolbar {
+      ToolbarButton("Delete", icon: "trash")
+      ToolbarButton("Reply", icon: "reply")
+      ToolbarButton("Reply All", icon: "replyAll")
+      ToolbarButton("New", icon: "compose")
+      ToolbarButton("Forward", icon: "forwardMail")
+      ToolbarButton("Get Mail", icon: "getMail")
+      ToolbarButton("Junk", icon: "junk")
+      Spacer()
+    }
+    TableView(columns: ["●", "From", "Subject", "Date Received"], sortColumn: 3, variant: .alternating) {
+      TableRow { Text("●"); Text("Harbour Office"); Text("October readings, due Friday"); Text("Today 8:02 AM") }
+      TableRow { Text("●"); Text("Mira Castellan"); Text("Lamp gaskets are on the way"); Text("Today 7:41 AM") }.selected()
+      TableRow { Text(""); Text("Ollie Stroud"); Text("Re: gallery handrail paint"); Text("Yesterday") }
+      TableRow { Text(""); Text("Tide Tables Weekly"); Text("Spring tides next week"); Text("11/16/02") }
+    }
+    .frame(height: 112)
+    ScrollView {
+      VStack(alignment: .leading, spacing: 5) {
+        Text("From: Mira Castellan").font(.footnote)
+        Text("Subject: Lamp gaskets are on the way").font(.footnote)
+        Divider()
+        Text("Hi Ollie, the brass gaskets shipped this morning, four in the pack. They should reach the jetty by Thursday's boat.")
+        Text("Mira")
+      }
+      .padding(10)
+    }
+    .frame(maxHeight: .infinity)
+  }
+  .frame(width: 560, height: 360)
+  .position(x: 625, y: 466)
+  Dock {
+    DockItem("Finder", icon: "finder").running()
+    DockItem("Mail", icon: "mail").running()
+    DockItem("iChat", icon: "ichat")
+    DockItem("Safari", icon: "safari").running()
+    DockItem("iTunes", icon: "itunes").running()
+    DockItem("iPhoto", icon: "iphoto")
+    DockItem("iCal", icon: "ical")
+    DockItem("QuickTime Player", icon: "quickTime")
+    DockItem("Sherlock", icon: "sherlock")
+    DockItem("System Preferences", icon: "systemPreferences")
+    DockSeparator()
+    DockItem("Documents", icon: "folder")
+    DockItem("Trash", icon: "trash")
+  }
+  .position(x: 512, y: 735.5)
+}

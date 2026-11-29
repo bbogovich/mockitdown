@@ -1,0 +1,97 @@
+// Mac OS X 10.2 Jaguar on the 1024 x 768 screen: the Finder is the frontmost application, its name in bold after
+// the Apple menu, which is pulled down under the blue gel Apple logo. Macintosh HD is open in an icon-view window
+// with the Finder toolbar (Back, View and the places Computer, Home, Favorites and Applications), its proxy icon
+// before its title; the hard disk sits at the top of the right edge of the blue wave, and the Dock runs along the
+// bottom with the Finder running and the Trash at its end.
+Desktop {
+  MenuBar {
+    AppleMenu(open: true) {
+      MenuItem("About This Mac")
+      MenuItem("Get Mac OS X Software…")
+      Divider()
+      MenuItem("System Preferences…")
+      MenuItem("Dock") {
+        MenuItem("Turn Hiding On")
+      }
+      MenuItem("Location") {
+        MenuItem("Automatic")
+      }
+      Divider()
+      MenuItem("Recent Items") {
+        MenuItem("TextEdit")
+      }
+      Divider()
+      MenuItem("Force Quit…", shortcut: "⌥⌘⎋")
+      Divider()
+      MenuItem("Sleep")
+      MenuItem("Restart…")
+      MenuItem("Shut Down…")
+      Divider()
+      MenuItem("Log Out…", shortcut: "⇧⌘Q")
+    }
+    AppMenu("Finder")
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("View")
+    MenuTitle("Go")
+    MenuTitle("Window")
+    MenuTitle("Help")
+    Spacer()
+    MenuExtra(icon: "sound")
+    MenuExtra(icon: "airport")
+    MenuExtra(icon: "battery")
+    Text("Tue 9:41 AM")
+  }
+  DiskIcon("Macintosh HD").position(x: 972, y: 64)
+  Window("Macintosh HD", systemImage: "hardDisk") {
+    Toolbar {
+      ToolbarButton("Back", icon: "goBack")
+      VStack(spacing: 2) {
+        SegmentedControl(items: [["icon": "iconView"], ["icon": "listView"], ["icon": "columnView"]], selection: 0)
+        Text("View").font(.caption)
+      }
+      Divider()
+      ToolbarButton("Computer", icon: "computer")
+      ToolbarButton("Home", icon: "home")
+      ToolbarButton("Favorites", icon: "favorites")
+      ToolbarButton("Applications", icon: "applications")
+      Spacer()
+    }
+    InfoBar("7 items", "3.2 GB available")
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        HStack(spacing: 34) {
+          FolderIcon("Applications", icon: "applications")
+          FolderIcon("Applications (Mac OS 9)")
+          FolderIcon("Documents")
+          FolderIcon("Library")
+        }
+        HStack(spacing: 34) {
+          FolderIcon("System")
+          FolderIcon("System Folder")
+          FolderIcon("Users")
+        }
+      }
+      .padding(.horizontal, 26)
+      .padding(.vertical, 16)
+    }
+  }
+  .frame(width: 560, height: 380)
+  .position(x: 470, y: 290)
+  Dock {
+    DockItem("Finder", icon: "finder").running()
+    DockItem("Mail", icon: "mail")
+    DockItem("iChat", icon: "ichat")
+    DockItem("Safari", icon: "safari")
+    DockItem("iTunes", icon: "itunes")
+    DockItem("iPhoto", icon: "iphoto")
+    DockItem("iCal", icon: "ical")
+    DockItem("QuickTime Player", icon: "quickTime")
+    DockItem("Sherlock", icon: "sherlock")
+    DockItem("System Preferences", icon: "systemPreferences")
+    DockSeparator()
+    DockItem("Documents", icon: "folder")
+    DockItem("Trash", icon: "trash")
+  }
+  .position(x: 512, y: 735.5)
+}

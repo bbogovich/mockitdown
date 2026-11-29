@@ -3,7 +3,7 @@
 
 import Aqua
 
-/// The menu bar: the system menu, the bold application menu, the application's menus (trailing
+/// The menu bar: the Apple menu, the bold application menu, the application's menus (trailing
 /// closure), then the menu extras and the clock at the right.
 struct AquaMenuBar: View {
   var app: String = "Finder"
@@ -12,12 +12,12 @@ struct AquaMenuBar: View {
 
   var body: some View {
     MenuBar {
-      SystemMenu()
+      AppleMenu()
       AppMenu(app)
       menus
       Spacer()
-      MenuExtra(icon: "speaker")
-      MenuExtra(icon: "wifi")
+      MenuExtra(icon: "sound")
+      MenuExtra(icon: "airport")
       Text(clock)
     }
   }
@@ -30,21 +30,21 @@ struct FinderToolbar: View {
 
   var body: some View {
     Toolbar {
-      ToolbarButton("Back", icon: "chevron.left")
+      ToolbarButton("Back", icon: "goBack")
       VStack(spacing: 2) {
-        SegmentedControl(items: [["icon": "square.grid.2x2"], ["icon": "list.bullet"], ["icon": "sidebar.left"]], selection: view)
+        SegmentedControl(items: [["icon": "iconView"], ["icon": "listView"], ["icon": "columnView"]], selection: view)
         Text("View").font(.caption)
       }
       Spacer()
-      ToolbarButton("Computer", icon: "app").selected(place == "Computer")
-      ToolbarButton("Home", icon: "house").selected(place == "Home")
-      ToolbarButton("Favorites", icon: "heart").selected(place == "Favorites")
-      ToolbarButton("Applications", icon: "square.grid.2x2").selected(place == "Applications")
+      ToolbarButton("Computer", icon: "computer").selected(place == "Computer")
+      ToolbarButton("Home", icon: "home").selected(place == "Home")
+      ToolbarButton("Favorites", icon: "favorites").selected(place == "Favorites")
+      ToolbarButton("Applications", icon: "applications").selected(place == "Applications")
     }
   }
 }
 
-/// One application in the Dock; running: true draws the black triangle under it.
+/// One application in the Dock, drawn with the pack's own icon; running: true draws the black triangle under it.
 struct DockApp: View {
   var name: String
   var icon: String
@@ -62,16 +62,17 @@ struct DockApp: View {
 struct StandardDock: View {
   var body: some View {
     Dock {
-      DockApp(name: "Finder", icon: "app", color: .blue, running: true)
-      DockApp(name: "Mail", icon: "envelope", color: .cyan, running: true)
-      DockApp(name: "Web Browser", icon: "globe", color: .teal)
-      DockApp(name: "Jukebox", icon: "music.note", color: .purple, running: true)
-      DockApp(name: "Photo Album", icon: "photo", color: .orange)
-      DockApp(name: "Address Book", icon: "person.2", color: .brown)
-      DockApp(name: "System Preferences", icon: "gear", color: .gray)
+      DockApp(name: "Finder", icon: "finder", running: true)
+      DockApp(name: "Mail", icon: "mail", running: true)
+      DockApp(name: "iChat", icon: "ichat")
+      DockApp(name: "Safari", icon: "safari")
+      DockApp(name: "iTunes", icon: "itunes", running: true)
+      DockApp(name: "iPhoto", icon: "iphoto")
+      DockApp(name: "Address Book", icon: "addressBook")
+      DockApp(name: "System Preferences", icon: "systemPreferences")
       DockSeparator()
-      DockApp(name: "Documents", icon: "folder", color: .indigo)
-      DockApp(name: "Trash", icon: "trash", color: .gray)
+      DockApp(name: "Documents", icon: "folder")
+      DockApp(name: "Trash", icon: "trash")
     }
   }
 }

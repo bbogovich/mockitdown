@@ -1981,6 +1981,10 @@
       "area": "macos9"
     },
     {
+      "name": "aqua-screen",
+      "area": "aqua"
+    },
+    {
       "name": "cde-screen",
       "area": "cde"
     },

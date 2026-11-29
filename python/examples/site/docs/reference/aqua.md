@@ -4,7 +4,7 @@
 
 **Imitates:** Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) Mac OS X 10.2 · **Pack id:** `aqua` · **Selected by:** `pack="aqua"`, `import Aqua`, `import MacOSX`, `import Cheetah`, `import Jaguar` · **Default device:** desktop (window chrome)
 
-73 own elements, plus 116 core elements in this pack's style.
+78 own elements, plus 116 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -57,9 +57,32 @@ AppMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
 
 <div class="ref-card" markdown>
 
+### `AppleMenu`
+
+The Apple menu at the far left of the menu bar, titled with the blue gel Apple logo (graphite in the dark appearance); open: true shows its items
+
+<p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>icon: &quot;appleLogo&quot;</code></p>
+
+```mockitdown pack="aqua" device="fit" source="true"
+AppleMenu(open: true) {
+  MenuItem("About This Mac")
+  MenuItem("Get Mac OS X Software…")
+  Divider()
+  MenuItem("System Preferences…")
+  Divider()
+  MenuItem("Force Quit…", shortcut: "⌥⌘⎋")
+  Divider()
+  MenuItem("Log Out…", shortcut: "⇧⌘Q")
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `ApplicationIcon`
 
-An application icon: a glossy tile in the colour given by color:
+An application icon: its own picture (icon:), else its name on a glossy tile in the colour given by color:
 
 <p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;app&quot;</code>, <code>kind: &quot;application&quot;</code></p>
 
@@ -79,6 +102,43 @@ A square bevel button (NSRegularSquareBezelStyle) for icons and image wells
 
 ```mockitdown pack="aqua" device="fit" source="true"
 BevelButton("Label")
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `Bookmark`
+
+An item of the bookmarks bar: Bookmark("News"); .variant(.folder) adds the small down arrow of a bookmarks folder
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;bookmark&quot;</code> · variants <code>bookmark</code>, <code>folder</code></p>
+
+```mockitdown pack="aqua" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { Bookmark("Field Guide").variant("bookmark"); Text("bookmark").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Bookmark("Field Guide").variant("folder"); Text("folder").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `BookmarksBar`
+
+Safari's bookmarks bar under the toolbar: the bookmarks book, then Bookmark items and folders
+
+<p class="ref-props">role <code>toolbar</code></p>
+
+```mockitdown pack="aqua" device="fit" source="true"
+BookmarksBar() {
+  Bookmark(icon: "bookmarks")
+  Bookmark("News")
+  Bookmark("Weather")
+  Bookmark("Maps").variant(.folder)
+}
+.frame(width: 280)
 ```
 
 </div>
@@ -236,7 +296,7 @@ DefaultButton("Label")
 
 ### `Desktop`
 
-The Aqua desktop (blue wave). Put a MenuBar first, then windows, icons and the Dock placed with .position(x:y:)
+The Aqua desktop (the Jaguar blue wave). Put a MenuBar first (AppleMenu, AppMenu, the menus), then windows, icons and the Dock placed with .position(x:y:)
 
 <p class="ref-props">role <code>canvas</code></p>
 
@@ -278,7 +338,7 @@ Dock() { Button("Save"); Button("Share") }
 
 ### `DockItem`
 
-An icon in the Dock: DockItem("Mail", icon: "envelope", color: .blue); .running() adds the black triangle, .highlighted() shows the name above
+An icon in the Dock: DockItem("Mail", icon: "mail") draws the pack's own picture; .running() adds the black triangle, .highlighted() shows the name above; an icon the pack does not draw is written on a glossy tile coloured by color:
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>iconOnly: True</code>, <code>variant: &quot;dock&quot;</code></p>
 
@@ -376,7 +436,7 @@ FinderIcon("Title")
 
 ### `FolderIcon`
 
-A translucent blue Aqua folder
+A translucent blue Aqua folder; icon: draws another folder picture ("applications", "sharing")
 
 <p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;folder&quot;</code>, <code>kind: &quot;folder&quot;</code></p>
 
@@ -488,7 +548,7 @@ Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
 
 ### `MenuBar`
 
-The translucent menu bar: SystemMenu(), AppMenu("Finder"), MenuTitle("File") …, Spacer(), MenuExtra/Text(clock)
+The translucent menu bar: AppleMenu(), AppMenu("Finder"), MenuTitle("File") …, Spacer(), MenuExtra/Text(clock)
 
 <p class="ref-props">role <code>toolbar</code></p>
 
@@ -614,7 +674,7 @@ PopUpButton("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
 
 ### `PreferenceIcon`
 
-A System Preferences pane icon: glossy tile (color:) with the glyph and its name below
+A System Preferences pane icon: its own picture (icon:) with its name below, else the name on a glossy tile (color:)
 
 <p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>kind: &quot;pref&quot;</code></p>
 
@@ -745,7 +805,7 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `SearchField`
 
-A search field (rounded, with the magnifying glass)
+A search field: a rounded text field (Jaguar had no search-field control, so no magnifier; R-PACK-031.C5)
 
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;search&quot;</code></p>
 
@@ -773,12 +833,12 @@ SecureTextField("Placeholder")
 
 ### `SegmentedControl`
 
-A gel segmented control (items:, selection:)
+A segmented control (items:, selection:, label:); Jaguar had none, so it is drawn as a row of Aqua radio buttons (R-PACK-031.C5), except in a toolbar, where it keeps the Finder's gel View segments
 
-<p class="ref-props">role <code>segmented</code> · arguments <code>label</code></p>
+<p class="ref-props">role <code>segmented</code> · arguments <code>items</code></p>
 
 ```mockitdown pack="aqua" device="fit" source="true"
-SegmentedControl("Label", options: ["Day", "Week", "Month"], selection: "Week")
+SegmentedControl(["One", "Two", "Three"])
 ```
 
 </div>
@@ -821,6 +881,41 @@ An Aqua slider: thin gel track and the blue gel knob (pointed when ticks: is set
 
 ```mockitdown pack="aqua" device="fit" source="true"
 Slider("Label")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `SourceItem`
+
+A row of the Source list: SourceItem("Radio", icon: "radio"); .selected() for the chosen source
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
+
+```mockitdown pack="aqua" device="fit" source="true"
+SourceItem("Music Store", icon: "musicStore").frame(width: 170)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `SourceList`
+
+iTunes's Source list: SourceItem rows, each with its icon, on white with the blue selection
+
+<p class="ref-props">role <code>list</code></p>
+
+```mockitdown pack="aqua" device="fit" source="true"
+SourceList() {
+  SourceItem("Library", icon: "library").selected()
+  SourceItem("Radio", icon: "radio")
+  SourceItem("Music Store", icon: "musicStore")
+  SourceItem("My Top Rated", icon: "smartPlaylist")
+  SourceItem("Road Trip", icon: "playlist")
+}
+.frame(width: 170)
 ```
 
 </div>
@@ -885,9 +980,9 @@ StickyNote("Text")
 
 ### `SystemMenu`
 
-The system menu at the far left of the menu bar (drawn as a neutral blue gel orb); open: true shows its items
+Alias of AppleMenu: the Apple menu titled with the blue gel Apple logo
 
-<p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>icon: &quot;circle&quot;</code></p>
+<p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>icon: &quot;appleLogo&quot;</code></p>
 
 ```mockitdown pack="aqua" device="fit" source="true"
 SystemMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
@@ -2561,4 +2656,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-Apple, the Apple logo, Mac OS X and Aqua are trademarks of Apple Inc.
+Apple, the Apple logo, Mac OS X, Aqua, Finder, iTunes, Safari, iChat, iPhoto, iCal, QuickTime and Sherlock are trademarks of Apple Inc.

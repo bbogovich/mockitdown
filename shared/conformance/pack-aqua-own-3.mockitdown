@@ -1,5 +1,8 @@
-// aqua own elements: FinderIcon, FolderIcon, HelpButton, InfoBar, LevelIndicator, ListItem, ListView, Matrix, Menu, MenuBar, MenuExtra, MenuItem
+// aqua own elements: DocumentWindow, Drawer, FileCell, FinderIcon, FolderIcon, HelpButton, InfoBar, LevelIndicator, ListItem, ListView, Matrix, Menu
 VStack(alignment: .leading, spacing: 12) {
+  DocumentWindow("Title") { Text("Content"); Button("Action") }
+  Drawer("Title") { Text("Content"); Button("Action") }
+  FileCell("Title")
   FinderIcon("Title")
   FolderIcon("Title")
   HelpButton()
@@ -9,8 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   ListView() { Text("First item"); Text("Second item") }
   Matrix("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
-  MenuBar() { Button("Save"); Button("Share") }
-  MenuExtra("Title")
-  MenuItem("Label")
 }
 .padding()

@@ -1,0 +1,121 @@
+// iTunes 4 on Mac OS X 10.2 Jaguar: its brushed-metal window is in front, the transport buttons and the volume at
+// the top left, the LCD display with the playing song in the middle and the search field at the right; the Source
+// list (the Library, the Radio, the Music Store, the smart playlists in purple and the playlists in blue) beside
+// the song list, the playing song marked with the speaker; the buttons and the song count along the bottom. The
+// Music folder's Finder window lies behind it, inactive.
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("iTunes")
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("Controls")
+    MenuTitle("Visualizer")
+    MenuTitle("Advanced")
+    MenuTitle("Window")
+    MenuTitle("Help")
+    Spacer()
+    MenuExtra(icon: "sound")
+    MenuExtra(icon: "airport")
+    MenuExtra(icon: "battery")
+    Text("Tue 9:41 AM")
+  }
+  DiskIcon("Macintosh HD").position(x: 972, y: 64)
+  Window("Music", systemImage: "folder") {
+    Toolbar {
+      ToolbarButton("Back", icon: "goBack")
+      Divider()
+      ToolbarButton("Computer", icon: "computer")
+      ToolbarButton("Home", icon: "home")
+      ToolbarButton("Applications", icon: "applications")
+      Spacer()
+    }
+    InfoBar("2 items", "3.2 GB available")
+    HStack(spacing: 34) {
+      FolderIcon("iTunes")
+      DocumentIcon("Harbour Lights.mp3")
+    }
+    .padding(20)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+  }
+  .inactive()
+  .frame(width: 420, height: 300)
+  .position(x: 700, y: 230)
+  MetalWindow("iTunes") {
+    HStack(spacing: 10) {
+      VStack(spacing: 6) {
+        HStack(spacing: 6) {
+          RoundButton(icon: "previous")
+          RoundButton(icon: "pause").size(.large)
+          RoundButton(icon: "next")
+        }
+        Slider(value: 0.7).frame(width: 110)
+      }
+      Spacer()
+      StatusDisplay("Harbour Lights", subtitle: "The Breakwater Quartet") {
+        ProgressIndicator(value: 0.42)
+        HStack { Text("1:58"); Spacer(); Text("-2:41") }
+      }
+      .frame(width: 300)
+      Spacer()
+      SearchField("Search").frame(width: 120)
+    }
+    HStack(alignment: .top, spacing: 8) {
+      SourceList {
+        SourceItem("Library", icon: "library").selected()
+        SourceItem("Radio", icon: "radio")
+        SourceItem("Music Store", icon: "musicStore")
+        SourceItem("My Top Rated", icon: "smartPlaylist")
+        SourceItem("Recently Played", icon: "smartPlaylist")
+        SourceItem("Top 25 Most Played", icon: "smartPlaylist")
+        SourceItem("Evening Watch", icon: "playlist")
+        SourceItem("Long Drive", icon: "playlist")
+        SourceItem("Sea Shanties", icon: "playlist")
+      }
+      .frame(width: 150, maxHeight: .infinity)
+      TableView(columns: ["", "Song Name", "Time", "Artist", "Album"], sortColumn: 3, variant: .alternating) {
+        TableRow { Text(""); Text("Low Tide Waltz"); Text("3:12"); Text("The Breakwater Quartet"); Text("Night Ferry") }
+        TableRow { Image(systemName: "sound"); Text("Harbour Lights"); Text("4:39"); Text("The Breakwater Quartet"); Text("Night Ferry") }.selected()
+        TableRow { Text(""); Text("Foghorn Blues"); Text("5:02"); Text("Mira Castellan"); Text("Grey Morning") }
+        TableRow { Text(""); Text("Salt on the Window"); Text("3:47"); Text("Mira Castellan"); Text("Grey Morning") }
+        TableRow { Text(""); Text("The Keeper's Daughter"); Text("4:15"); Text("Ollie Stroud"); Text("Coastline") }
+        TableRow { Text(""); Text("North Jetty"); Text("2:58"); Text("Ollie Stroud"); Text("Coastline") }
+        TableRow { Text(""); Text("Signal Fires"); Text("6:20"); Text("Wren & Tamsin"); Text("Lantern Songs") }
+        TableRow { Text(""); Text("Last Boat Home"); Text("3:33"); Text("Wren & Tamsin"); Text("Lantern Songs") }
+        TableRow { Text(""); Text("Morning Ferry"); Text("4:02"); Text("Wren & Tamsin"); Text("Lantern Songs") }
+        TableRow { Text(""); Text("Breakwater"); Text("3:21"); Text("Mira Castellan"); Text("Grey Morning") }
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .frame(maxHeight: .infinity)
+    HStack(spacing: 6) {
+      Button(icon: "add").variant(.metal)
+      Button(icon: "shuffle").variant(.metal)
+      Button(icon: "repeat").variant(.metal)
+      Spacer()
+      Text("212 songs, 14.6 hours, 1.02 GB").font(.footnote)
+      Spacer()
+      Button(icon: "equalizer").variant(.metal)
+      Button(icon: "visualizer").variant(.metal)
+      Button(icon: "eject").variant(.metal)
+    }
+  }
+  .frame(width: 760, height: 470)
+  .position(x: 440, y: 330)
+  Dock {
+    DockItem("Finder", icon: "finder").running()
+    DockItem("Mail", icon: "mail")
+    DockItem("iChat", icon: "ichat")
+    DockItem("Safari", icon: "safari")
+    DockItem("iTunes", icon: "itunes").running()
+    DockItem("iPhoto", icon: "iphoto")
+    DockItem("iCal", icon: "ical")
+    DockItem("QuickTime Player", icon: "quickTime")
+    DockItem("Sherlock", icon: "sherlock")
+    DockItem("System Preferences", icon: "systemPreferences")
+    DockSeparator()
+    DockItem("Documents", icon: "folder")
+    DockItem("Trash", icon: "trash")
+  }
+  .position(x: 512, y: 735.5)
+}

@@ -12,7 +12,7 @@
  "device": "desktop",
  "chrome": "window",
  "group": "Retro",
- "trademarks": "Apple, the Apple logo, Mac OS X and Aqua are trademarks of Apple Inc.",
+ "trademarks": "Apple, the Apple logo, Mac OS X, Aqua, Finder, iTunes, Safari, iChat, iPhoto, iCal, QuickTime and Sherlock are trademarks of Apple Inc.",
  "elements": [
   {
    "name": "Alert",
@@ -62,6 +62,20 @@
    "variants_sample": null
   },
   {
+   "name": "AppleMenu",
+   "role": "menu",
+   "params": [],
+   "defaults": {
+    "caret": false,
+    "icon": "appleLogo"
+   },
+   "variants": [],
+   "doc": "The Apple menu at the far left of the menu bar, titled with the blue gel Apple logo (graphite in the dark appearance); open: true shows its items",
+   "own": true,
+   "sample": "AppleMenu(open: true) {\n  MenuItem(\"About This Mac\")\n  MenuItem(\"Get Mac OS X Software…\")\n  Divider()\n  MenuItem(\"System Preferences…\")\n  Divider()\n  MenuItem(\"Force Quit…\", shortcut: \"⌥⌘⎋\")\n  Divider()\n  MenuItem(\"Log Out…\", shortcut: \"⇧⌘Q\")\n}",
+   "variants_sample": null
+  },
+  {
    "name": "ApplicationIcon",
    "role": "label",
    "params": [
@@ -72,7 +86,7 @@
     "kind": "application"
    },
    "variants": [],
-   "doc": "An application icon: a glossy tile in the colour given by color:",
+   "doc": "An application icon: its own picture (icon:), else its name on a glossy tile in the colour given by color:",
    "own": true,
    "sample": "ApplicationIcon(\"Title\")",
    "variants_sample": null
@@ -90,6 +104,35 @@
    "doc": "A square bevel button (NSRegularSquareBezelStyle) for icons and image wells",
    "own": true,
    "sample": "BevelButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Bookmark",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "bookmark"
+   },
+   "variants": [
+    "bookmark",
+    "folder"
+   ],
+   "doc": "An item of the bookmarks bar: Bookmark(\"News\"); .variant(.folder) adds the small down arrow of a bookmarks folder",
+   "own": true,
+   "sample": "Bookmark(\"Field Guide\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Bookmark(\"Field Guide\").variant(\"bookmark\"); Text(\"bookmark\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Bookmark(\"Field Guide\").variant(\"folder\"); Text(\"folder\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "BookmarksBar",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Safari's bookmarks bar under the toolbar: the bookmarks book, then Bookmark items and folders",
+   "own": true,
+   "sample": "BookmarksBar() {\n  Bookmark(icon: \"bookmarks\")\n  Bookmark(\"News\")\n  Bookmark(\"Weather\")\n  Bookmark(\"Maps\").variant(.folder)\n}\n.frame(width: 280)",
    "variants_sample": null
   },
   {
@@ -240,7 +283,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "The Aqua desktop (blue wave). Put a MenuBar first, then windows, icons and the Dock placed with .position(x:y:)",
+   "doc": "The Aqua desktop (the Jaguar blue wave). Put a MenuBar first (AppleMenu, AppMenu, the menus), then windows, icons and the Dock placed with .position(x:y:)",
    "own": true,
    "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
    "variants_sample": null
@@ -283,7 +326,7 @@
     "variant": "dock"
    },
    "variants": [],
-   "doc": "An icon in the Dock: DockItem(\"Mail\", icon: \"envelope\", color: .blue); .running() adds the black triangle, .highlighted() shows the name above",
+   "doc": "An icon in the Dock: DockItem(\"Mail\", icon: \"mail\") draws the pack's own picture; .running() adds the black triangle, .highlighted() shows the name above; an icon the pack does not draw is written on a glossy tile coloured by color:",
    "own": true,
    "sample": "DockItem(\"Label\")",
    "variants_sample": null
@@ -386,7 +429,7 @@
     "kind": "folder"
    },
    "variants": [],
-   "doc": "A translucent blue Aqua folder",
+   "doc": "A translucent blue Aqua folder; icon: draws another folder picture (\"applications\", \"sharing\")",
    "own": true,
    "sample": "FolderIcon(\"Title\")",
    "variants_sample": null
@@ -488,7 +531,7 @@
    "params": [],
    "defaults": {},
    "variants": [],
-   "doc": "The translucent menu bar: SystemMenu(), AppMenu(\"Finder\"), MenuTitle(\"File\") …, Spacer(), MenuExtra/Text(clock)",
+   "doc": "The translucent menu bar: AppleMenu(), AppMenu(\"Finder\"), MenuTitle(\"File\") …, Spacer(), MenuExtra/Text(clock)",
    "own": true,
    "sample": "MenuBar() { Button(\"Save\"); Button(\"Share\") }",
    "variants_sample": null
@@ -611,7 +654,7 @@
     "kind": "pref"
    },
    "variants": [],
-   "doc": "A System Preferences pane icon: glossy tile (color:) with the glyph and its name below",
+   "doc": "A System Preferences pane icon: its own picture (icon:) with its name below, else the name on a glossy tile (color:)",
    "own": true,
    "sample": "PreferenceIcon(\"Title\")",
    "variants_sample": null
@@ -741,7 +784,7 @@
     "kind": "search"
    },
    "variants": [],
-   "doc": "A search field (rounded, with the magnifying glass)",
+   "doc": "A search field: a rounded text field (Jaguar had no search-field control, so no magnifier; R-PACK-031.C5)",
    "own": true,
    "sample": "SearchField(\"Placeholder\")",
    "variants_sample": null
@@ -765,13 +808,13 @@
    "name": "SegmentedControl",
    "role": "segmented",
    "params": [
-    "label"
+    "items"
    ],
    "defaults": {},
    "variants": [],
-   "doc": "A gel segmented control (items:, selection:)",
+   "doc": "A segmented control (items:, selection:, label:); Jaguar had none, so it is drawn as a row of Aqua radio buttons (R-PACK-031.C5), except in a toolbar, where it keeps the Finder's gel View segments",
    "own": true,
-   "sample": "SegmentedControl(\"Label\", options: [\"Day\", \"Week\", \"Month\"], selection: \"Week\")",
+   "sample": "SegmentedControl([\"One\", \"Two\", \"Three\"])",
    "variants_sample": null
   },
   {
@@ -811,6 +854,30 @@
    "doc": "An Aqua slider: thin gel track and the blue gel knob (pointed when ticks: is set)",
    "own": true,
    "sample": "Slider(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "SourceItem",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A row of the Source list: SourceItem(\"Radio\", icon: \"radio\"); .selected() for the chosen source",
+   "own": true,
+   "sample": "SourceItem(\"Music Store\", icon: \"musicStore\").frame(width: 170)",
+   "variants_sample": null
+  },
+  {
+   "name": "SourceList",
+   "role": "list",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "iTunes's Source list: SourceItem rows, each with its icon, on white with the blue selection",
+   "own": true,
+   "sample": "SourceList() {\n  SourceItem(\"Library\", icon: \"library\").selected()\n  SourceItem(\"Radio\", icon: \"radio\")\n  SourceItem(\"Music Store\", icon: \"musicStore\")\n  SourceItem(\"My Top Rated\", icon: \"smartPlaylist\")\n  SourceItem(\"Road Trip\", icon: \"playlist\")\n}\n.frame(width: 170)",
    "variants_sample": null
   },
   {
@@ -873,10 +940,10 @@
    "params": [],
    "defaults": {
     "caret": false,
-    "icon": "circle"
+    "icon": "appleLogo"
    },
    "variants": [],
-   "doc": "The system menu at the far left of the menu bar (drawn as a neutral blue gel orb); open: true shows its items",
+   "doc": "Alias of AppleMenu: the Apple menu titled with the blue gel Apple logo",
    "own": true,
    "sample": "SystemMenu() { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
    "variants_sample": null

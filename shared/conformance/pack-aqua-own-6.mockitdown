@@ -1,5 +1,17 @@
-// aqua own elements: StickyNote, SystemMenu, TabView, TabViewItem, TableView, Terminal, TextField, TextView, ToolTip, Toolbar, ToolbarButton, UtilityWindow
+// aqua own elements: SourceItem, SourceList, Spinner, StatusDisplay, Stepper, StickyNote, SystemMenu, TabView, TabViewItem, TableView, Terminal, TextField
 VStack(alignment: .leading, spacing: 12) {
+  SourceItem("Music Store", icon: "musicStore").frame(width: 170)
+  SourceList() {
+  SourceItem("Library", icon: "library").selected()
+  SourceItem("Radio", icon: "radio")
+  SourceItem("Music Store", icon: "musicStore")
+  SourceItem("My Top Rated", icon: "smartPlaylist")
+  SourceItem("Road Trip", icon: "playlist")
+}
+.frame(width: 170)
+  Spinner()
+  StatusDisplay("Title") { Text("Content"); Button("Action") }
+  Stepper("Label")
   StickyNote("Text")
   SystemMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
   TabView(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
@@ -7,10 +19,5 @@ VStack(alignment: .leading, spacing: 12) {
   TableView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
   Terminal()
   TextField("Placeholder")
-  TextView("Placeholder")
-  ToolTip("Text") { Text("Content"); Button("Action") }
-  Toolbar() { Button("Save"); Button("Share") }
-  ToolbarButton("Label")
-  UtilityWindow("Title") { Text("Content"); Button("Action") }
 }
 .padding()

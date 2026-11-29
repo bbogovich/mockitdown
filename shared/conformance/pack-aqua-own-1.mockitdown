@@ -1,16 +1,31 @@
-// aqua own elements: Alert, AlertSheet, AppMenu, ApplicationIcon, BevelButton, Box, Browser, BrowserCell, BrowserColumn, Button, CheckBox, ColorWell
+// aqua own elements: Alert, AlertSheet, AppMenu, AppleMenu, ApplicationIcon, BevelButton, Bookmark, BookmarksBar, Box, Browser, BrowserCell, BrowserColumn
 VStack(alignment: .leading, spacing: 12) {
   Alert("Title") { Text("Content"); Button("Action") }
   AlertSheet("Title") { Text("Content"); Button("Action") }
   AppMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  AppleMenu(open: true) {
+  MenuItem("About This Mac")
+  MenuItem("Get Mac OS X Software…")
+  Divider()
+  MenuItem("System Preferences…")
+  Divider()
+  MenuItem("Force Quit…", shortcut: "⌥⌘⎋")
+  Divider()
+  MenuItem("Log Out…", shortcut: "⇧⌘Q")
+}
   ApplicationIcon("Title")
   BevelButton("Label")
+  Bookmark("Field Guide")
+  BookmarksBar() {
+  Bookmark(icon: "bookmarks")
+  Bookmark("News")
+  Bookmark("Weather")
+  Bookmark("Maps").variant(.folder)
+}
+.frame(width: 280)
   Box("Title") { Text("Content"); Button("Action") }
   Browser() { Text("Content"); Button("Action") }
   BrowserCell("Title")
   BrowserColumn() { Text("First item"); Text("Second item") }
-  Button("Label")
-  CheckBox("Label")
-  ColorWell()
 }
 .padding()

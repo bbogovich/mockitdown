@@ -9,8 +9,18 @@ Window bodies are fine horizontal pinstripes; some applications use **brushed me
 are translucent white with a blue gel highlight, sheets slide down from a window's title bar instead
 of floating free, drawers slide out of a window's side, tab views are gel segments centred on the top
 edge of a sunken box, and progress bars are blue gel with moving barber stripes. Type is Lucida Grande
-13 pt. The system menu is drawn as a neutral blue gel bead; every application, person and document is
+13 pt. The Apple menu is titled with the blue gel Apple logo, drawn in the pack's own stylesheet (see the
+trademarks notice on the [reference page](../reference/aqua.md)); every person, song, page and document is
 invented.
+
+The screen is the 1024 × 768 display of the Mac OS X screenshots, in millions of colours, so pictures are
+shown as they are. The pack draws its own icons in colour: the Apple logo, the Finder's face, the hard disk,
+the CD, folders, documents, the Applications "A", the Trash, the Finder toolbar's places, the Dock's
+applications (Mail, iChat, Safari, iTunes, iPhoto, iCal, QuickTime Player, Sherlock, TextEdit, Terminal,
+Address Book, System Preferences), Mail's and Safari's toolbar buttons, iTunes's sources and buttons and the
+menu extras; other icons are written as their words. Shared examples are drawn with the controls Jaguar had:
+a segmented control as radio buttons, a switch as a check box, a search field as a plain rounded field and a
+toast as a message box in the middle of the screen.
 
 [Select it](../tour.md#choosing-a-pack) with `import Aqua` (also `MacOSX`, `Cheetah`, `Jaguar`) or `pack="aqua"` on the fence. The
 default device is a 720 × 500 document window drawn by the `window` chrome; `device="screen"` (1024 ×
@@ -20,86 +30,509 @@ default device is a 720 × 500 document window drawn by the `window` chrome; `de
 `RadioButton` / `Matrix`, `TextField`, `SecureTextField`, `SearchField`, `Stepper`, `Slider`,
 `ProgressIndicator`, `Spinner`, `TabView` / `TabViewItem`, `SegmentedControl`, `Box`, `ScrollView`,
 `TableView`, `OutlineView`, `Browser` / `BrowserColumn` / `BrowserCell`, the desktop's `MenuBar`,
-`SystemMenu`, `AppMenu`, `MenuTitle`, `MenuExtra`, `FolderIcon` / `DiskIcon` / `DocumentIcon`,
-`PreferenceIcon`, and the `Dock` with `DockItem` and `DockSeparator`. `.inactive()` greys a window's
-buttons, `.running()` marks a Dock application.
+`AppleMenu`, `AppMenu`, `MenuTitle`, `MenuExtra`, `FolderIcon` / `DiskIcon` / `DocumentIcon`,
+`PreferenceIcon`, the `Dock` with `DockItem` and `DockSeparator`, iTunes's `SourceList` and `SourceItem`
+and Safari's `BookmarksBar` and `Bookmark`. A window given `systemImage:` shows its proxy icon before its
+title; `.inactive()` greys a window's buttons, `.running()` marks a Dock application.
 
 Aqua had no dark mode, but it had a second appearance: **Graphite**, which turned every blue and the
 three window buttons slate grey for people who found the colour distracting. `appearance: dark`
-uses a deepened Graphite: the same gel, darker pinstripes and surfaces.
+uses a deepened Graphite: the same gel, darker pinstripes and surfaces, and a graphite Apple logo.
 
-## The Finder in column view
+## The Finder
 
-The desktop of 10.2: the translucent menu bar, a Finder window in column view with the 10.1 toolbar
-(Back, the three view segments and the standard places), the hard disk and a folder on the blue
-desktop, and the Dock along the bottom edge. The menu bar, toolbar and Dock are the `AquaMenuBar`,
-`FinderToolbar` and `StandardDock` components from [`mockups/aqua/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/aqua/components.mockitdown) (a [component file](../components.md#importing-a-component-library)).
+The Finder in front on the Jaguar desktop, the Apple menu pulled down under the blue Apple logo. Macintosh HD
+is open in icon view with the Finder toolbar (Back, the View buttons, Computer, Home, Favorites and
+Applications), its proxy icon before its title; the hard disk stands at the top of the right edge, and the
+Dock runs along the bottom with the Finder running and the Trash at its end.
 
-```mockitdown pack="aqua" device="screen" title="Finder"
-import "aqua/components"
-
+```mockitdown pack="aqua" source="true" device="screen" chrome="none" title="Mac OS X desktop" appearance="both"
+// Mac OS X 10.2 Jaguar on the 1024 x 768 screen: the Finder is the frontmost application, its name in bold after
+// the Apple menu, which is pulled down under the blue gel Apple logo. Macintosh HD is open in an icon-view window
+// with the Finder toolbar (Back, View and the places Computer, Home, Favorites and Applications), its proxy icon
+// before its title; the hard disk sits at the top of the right edge of the blue wave, and the Dock runs along the
+// bottom with the Finder running and the Trash at its end.
 Desktop {
-  AquaMenuBar {
+  MenuBar {
+    AppleMenu(open: true) {
+      MenuItem("About This Mac")
+      MenuItem("Get Mac OS X Software…")
+      Divider()
+      MenuItem("System Preferences…")
+      MenuItem("Dock") {
+        MenuItem("Turn Hiding On")
+      }
+      MenuItem("Location") {
+        MenuItem("Automatic")
+      }
+      Divider()
+      MenuItem("Recent Items") {
+        MenuItem("TextEdit")
+      }
+      Divider()
+      MenuItem("Force Quit…", shortcut: "⌥⌘⎋")
+      Divider()
+      MenuItem("Sleep")
+      MenuItem("Restart…")
+      MenuItem("Shut Down…")
+      Divider()
+      MenuItem("Log Out…", shortcut: "⇧⌘Q")
+    }
+    AppMenu("Finder")
     MenuTitle("File")
     MenuTitle("Edit")
-    MenuTitle("View", open: true) {
-      MenuItem("as Icons", shortcut: "⌘1")
-      MenuItem("as List", shortcut: "⌘2")
-      MenuItem("as Columns", shortcut: "⌘3", checked: true).highlighted()
-      Divider()
-      MenuItem("Clean Up").disabled()
-      MenuItem("Arrange by Name").disabled()
-      Divider()
-      MenuItem("Hide Toolbar", shortcut: "⌥⌘T")
-      MenuItem("Customize Toolbar…")
-      MenuItem("Show Status Bar")
-      Divider()
-      MenuItem("Show View Options", shortcut: "⌘J")
-    }
+    MenuTitle("View")
     MenuTitle("Go")
     MenuTitle("Window")
     MenuTitle("Help")
+    Spacer()
+    MenuExtra(icon: "sound")
+    MenuExtra(icon: "airport")
+    MenuExtra(icon: "battery")
+    Text("Tue 9:41 AM")
   }
-
-  Window("Projects") {
-    FinderToolbar(view: 2, place: "Home")
-    InfoBar("4 items", "2.4 GB available")
-    ScrollView(variant: .both) {
-      Browser {
-        BrowserColumn {
-          BrowserCell("Desktop")
-          BrowserCell("Documents").selected()
-          BrowserCell("Library")
-          BrowserCell("Movies")
-          BrowserCell("Music")
-          BrowserCell("Pictures")
-          BrowserCell("Public")
-          BrowserCell("Sites")
+  DiskIcon("Macintosh HD").position(x: 972, y: 64)
+  Window("Macintosh HD", systemImage: "hardDisk") {
+    Toolbar {
+      ToolbarButton("Back", icon: "goBack")
+      VStack(spacing: 2) {
+        SegmentedControl(items: [["icon": "iconView"], ["icon": "listView"], ["icon": "columnView"]], selection: 0)
+        Text("View").font(.caption)
+      }
+      Divider()
+      ToolbarButton("Computer", icon: "computer")
+      ToolbarButton("Home", icon: "home")
+      ToolbarButton("Favorites", icon: "favorites")
+      ToolbarButton("Applications", icon: "applications")
+      Spacer()
+    }
+    InfoBar("7 items", "3.2 GB available")
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        HStack(spacing: 34) {
+          FolderIcon("Applications", icon: "applications")
+          FolderIcon("Applications (Mac OS 9)")
+          FolderIcon("Documents")
+          FolderIcon("Library")
         }
-        BrowserColumn {
-          BrowserCell("Correspondence")
-          BrowserCell("Lighthouse Survey").selected()
-          BrowserCell("Recipes")
-          FileCell("Packing list.rtf")
-        }
-        BrowserColumn {
-          FileCell("Gallery deck.tiff")
-          FileCell("Lamp readings.txt").selected()
-          FileCell("Survey notes.rtf")
-          BrowserCell("Photos")
+        HStack(spacing: 34) {
+          FolderIcon("System")
+          FolderIcon("System Folder")
+          FolderIcon("Users")
         }
       }
+      .padding(.horizontal, 26)
+      .padding(.vertical, 16)
     }
   }
-  .frame(width: 640, height: 400)
-  .position(x: 420, y: 300)
+  .frame(width: 560, height: 380)
+  .position(x: 470, y: 290)
+  Dock {
+    DockItem("Finder", icon: "finder").running()
+    DockItem("Mail", icon: "mail")
+    DockItem("iChat", icon: "ichat")
+    DockItem("Safari", icon: "safari")
+    DockItem("iTunes", icon: "itunes")
+    DockItem("iPhoto", icon: "iphoto")
+    DockItem("iCal", icon: "ical")
+    DockItem("QuickTime Player", icon: "quickTime")
+    DockItem("Sherlock", icon: "sherlock")
+    DockItem("System Preferences", icon: "systemPreferences")
+    DockSeparator()
+    DockItem("Documents", icon: "folder")
+    DockItem("Trash", icon: "trash")
+  }
+  .position(x: 512, y: 735.5)
+}
+```
 
-  DiskIcon("Macintosh HD").position(x: 960, y: 70)
-  DiskIcon("Backup").position(x: 960, y: 160)
-  FolderIcon("Field Work").selected().position(x: 960, y: 250)
-  DocumentIcon("Read Me").position(x: 960, y: 340)
+## Applications running
 
-  StandardDock().position(x: 512, y: 735)
+Mail in front: its menus fill the menu bar after the Apple menu and its bold name. Its viewer is active, with
+the Mailboxes drawer slid out of its side, in front of Safari's and iTunes's brushed-metal windows, whose
+window buttons are grey. Each running application carries the black triangle in the Dock.
+
+```mockitdown pack="aqua" source="true" device="screen" chrome="none" title="Mail, Safari and iTunes" appearance="both"
+// Mac OS X 10.2 Jaguar with Mail, Safari and iTunes running: Mail is in front, its name in bold after the Apple
+// menu and its menus after it. Its viewer is the active window (the toolbar, the message list with the unread
+// messages' blue dots, the message below) with the Mailboxes drawer slid out of its left side; Safari's and
+// iTunes's brushed-metal windows lie behind it, inactive, their window buttons grey. The running applications
+// carry the black triangle in the Dock.
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Mail")
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("View")
+    MenuTitle("Mailbox")
+    MenuTitle("Message")
+    MenuTitle("Format")
+    MenuTitle("Window")
+    MenuTitle("Help")
+    Spacer()
+    MenuExtra(icon: "sound")
+    MenuExtra(icon: "airport")
+    MenuExtra(icon: "battery")
+    Text("Tue 9:41 AM")
+  }
+  DiskIcon("Macintosh HD").position(x: 972, y: 64)
+  MetalWindow("iTunes") {
+    HStack(spacing: 8) {
+      RoundButton(icon: "previous")
+      RoundButton(icon: "pause").size(.large)
+      RoundButton(icon: "next")
+      Spacer()
+      StatusDisplay("Harbour Lights", subtitle: "The Breakwater Quartet") {
+        ProgressIndicator(value: 0.42)
+      }
+      .frame(width: 230)
+      Spacer()
+    }
+    HStack(alignment: .top, spacing: 8) {
+      SourceList {
+        SourceItem("Library", icon: "library").selected()
+        SourceItem("Radio", icon: "radio")
+        SourceItem("Music Store", icon: "musicStore")
+      }
+      .frame(width: 110, maxHeight: .infinity)
+      TableView(columns: ["Song Name", "Time", "Artist"], variant: .alternating) {
+        TableRow { Text("Low Tide Waltz"); Text("3:12"); Text("The Breakwater Quartet") }
+        TableRow { Text("Harbour Lights"); Text("4:39"); Text("The Breakwater Quartet") }.selected()
+        TableRow { Text("Foghorn Blues"); Text("5:02"); Text("Mira Castellan") }
+        TableRow { Text("Salt on the Window"); Text("3:47"); Text("Mira Castellan") }
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .frame(maxHeight: .infinity)
+  }
+  .inactive()
+  .frame(width: 520, height: 300)
+  .position(x: 650, y: 200)
+  MetalWindow("The Harbour Gazette", systemImage: "document") {
+    HStack(spacing: 6) {
+      Button(icon: "goBack").variant(.metal)
+      Button(icon: "goForward").variant(.metal)
+      Button(icon: "reload").variant(.metal)
+      Button(icon: "addBookmark").variant(.metal)
+      TextField(text: "http://www.harbourgazette.example/").frame(maxWidth: .infinity)
+    }
+    BookmarksBar {
+      Bookmark(icon: "bookmarks")
+      Bookmark("News")
+      Bookmark("Tides")
+      Bookmark("Weather")
+    }
+    VStack(alignment: .leading, spacing: 6) {
+      Text("The Harbour Gazette").font(.title).bold()
+      Text("North Jetty lamp relit after the storm").font(.headline)
+      Text("The keepers restored the light at the North Jetty on Tuesday night after the gale tripped its fuse panel twice.")
+    }
+    .padding(12)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .background(.surface)
+  }
+  .inactive()
+  .frame(width: 470, height: 330)
+  .position(x: 300, y: 250)
+  Drawer("Mailboxes") {
+    OutlineView {
+      OutlineItem("In", icon: "mail", badge: 2).selected()
+      OutlineItem("Out", icon: "mail")
+      OutlineItem("Drafts", icon: "document")
+      OutlineItem("Sent", icon: "mail")
+      OutlineItem("Trash", icon: "trash")
+      OutlineItem("Survey", icon: "folder")
+    }
+  }
+  .frame(width: 150, height: 340)
+  .position(x: 271, y: 476)
+  Window("In (2 unread)", systemImage: "mail") {
+    Toolbar {
+      ToolbarButton("Delete", icon: "trash")
+      ToolbarButton("Reply", icon: "reply")
+      ToolbarButton("Reply All", icon: "replyAll")
+      ToolbarButton("New", icon: "compose")
+      ToolbarButton("Forward", icon: "forwardMail")
+      ToolbarButton("Get Mail", icon: "getMail")
+      ToolbarButton("Junk", icon: "junk")
+      Spacer()
+    }
+    TableView(columns: ["●", "From", "Subject", "Date Received"], sortColumn: 3, variant: .alternating) {
+      TableRow { Text("●"); Text("Harbour Office"); Text("October readings, due Friday"); Text("Today 8:02 AM") }
+      TableRow { Text("●"); Text("Mira Castellan"); Text("Lamp gaskets are on the way"); Text("Today 7:41 AM") }.selected()
+      TableRow { Text(""); Text("Ollie Stroud"); Text("Re: gallery handrail paint"); Text("Yesterday") }
+      TableRow { Text(""); Text("Tide Tables Weekly"); Text("Spring tides next week"); Text("11/16/02") }
+    }
+    .frame(height: 112)
+    ScrollView {
+      VStack(alignment: .leading, spacing: 5) {
+        Text("From: Mira Castellan").font(.footnote)
+        Text("Subject: Lamp gaskets are on the way").font(.footnote)
+        Divider()
+        Text("Hi Ollie, the brass gaskets shipped this morning, four in the pack. They should reach the jetty by Thursday's boat.")
+        Text("Mira")
+      }
+      .padding(10)
+    }
+    .frame(maxHeight: .infinity)
+  }
+  .frame(width: 560, height: 360)
+  .position(x: 625, y: 466)
+  Dock {
+    DockItem("Finder", icon: "finder").running()
+    DockItem("Mail", icon: "mail").running()
+    DockItem("iChat", icon: "ichat")
+    DockItem("Safari", icon: "safari").running()
+    DockItem("iTunes", icon: "itunes").running()
+    DockItem("iPhoto", icon: "iphoto")
+    DockItem("iCal", icon: "ical")
+    DockItem("QuickTime Player", icon: "quickTime")
+    DockItem("Sherlock", icon: "sherlock")
+    DockItem("System Preferences", icon: "systemPreferences")
+    DockSeparator()
+    DockItem("Documents", icon: "folder")
+    DockItem("Trash", icon: "trash")
+  }
+  .position(x: 512, y: 735.5)
+}
+```
+
+## iTunes
+
+iTunes 4 in its brushed-metal window: the transport buttons and the volume, the LCD display with the playing
+song, the search field, the Source list with the Library, the Radio, the Music Store and the smart and plain
+playlists, the song list and the buttons along the bottom.
+
+```mockitdown pack="aqua" source="true" device="screen" chrome="none" title="iTunes"
+// iTunes 4 on Mac OS X 10.2 Jaguar: its brushed-metal window is in front, the transport buttons and the volume at
+// the top left, the LCD display with the playing song in the middle and the search field at the right; the Source
+// list (the Library, the Radio, the Music Store, the smart playlists in purple and the playlists in blue) beside
+// the song list, the playing song marked with the speaker; the buttons and the song count along the bottom. The
+// Music folder's Finder window lies behind it, inactive.
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("iTunes")
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("Controls")
+    MenuTitle("Visualizer")
+    MenuTitle("Advanced")
+    MenuTitle("Window")
+    MenuTitle("Help")
+    Spacer()
+    MenuExtra(icon: "sound")
+    MenuExtra(icon: "airport")
+    MenuExtra(icon: "battery")
+    Text("Tue 9:41 AM")
+  }
+  DiskIcon("Macintosh HD").position(x: 972, y: 64)
+  Window("Music", systemImage: "folder") {
+    Toolbar {
+      ToolbarButton("Back", icon: "goBack")
+      Divider()
+      ToolbarButton("Computer", icon: "computer")
+      ToolbarButton("Home", icon: "home")
+      ToolbarButton("Applications", icon: "applications")
+      Spacer()
+    }
+    InfoBar("2 items", "3.2 GB available")
+    HStack(spacing: 34) {
+      FolderIcon("iTunes")
+      DocumentIcon("Harbour Lights.mp3")
+    }
+    .padding(20)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+  }
+  .inactive()
+  .frame(width: 420, height: 300)
+  .position(x: 700, y: 230)
+  MetalWindow("iTunes") {
+    HStack(spacing: 10) {
+      VStack(spacing: 6) {
+        HStack(spacing: 6) {
+          RoundButton(icon: "previous")
+          RoundButton(icon: "pause").size(.large)
+          RoundButton(icon: "next")
+        }
+        Slider(value: 0.7).frame(width: 110)
+      }
+      Spacer()
+      StatusDisplay("Harbour Lights", subtitle: "The Breakwater Quartet") {
+        ProgressIndicator(value: 0.42)
+        HStack { Text("1:58"); Spacer(); Text("-2:41") }
+      }
+      .frame(width: 300)
+      Spacer()
+      SearchField("Search").frame(width: 120)
+    }
+    HStack(alignment: .top, spacing: 8) {
+      SourceList {
+        SourceItem("Library", icon: "library").selected()
+        SourceItem("Radio", icon: "radio")
+        SourceItem("Music Store", icon: "musicStore")
+        SourceItem("My Top Rated", icon: "smartPlaylist")
+        SourceItem("Recently Played", icon: "smartPlaylist")
+        SourceItem("Top 25 Most Played", icon: "smartPlaylist")
+        SourceItem("Evening Watch", icon: "playlist")
+        SourceItem("Long Drive", icon: "playlist")
+        SourceItem("Sea Shanties", icon: "playlist")
+      }
+      .frame(width: 150, maxHeight: .infinity)
+      TableView(columns: ["", "Song Name", "Time", "Artist", "Album"], sortColumn: 3, variant: .alternating) {
+        TableRow { Text(""); Text("Low Tide Waltz"); Text("3:12"); Text("The Breakwater Quartet"); Text("Night Ferry") }
+        TableRow { Image(systemName: "sound"); Text("Harbour Lights"); Text("4:39"); Text("The Breakwater Quartet"); Text("Night Ferry") }.selected()
+        TableRow { Text(""); Text("Foghorn Blues"); Text("5:02"); Text("Mira Castellan"); Text("Grey Morning") }
+        TableRow { Text(""); Text("Salt on the Window"); Text("3:47"); Text("Mira Castellan"); Text("Grey Morning") }
+        TableRow { Text(""); Text("The Keeper's Daughter"); Text("4:15"); Text("Ollie Stroud"); Text("Coastline") }
+        TableRow { Text(""); Text("North Jetty"); Text("2:58"); Text("Ollie Stroud"); Text("Coastline") }
+        TableRow { Text(""); Text("Signal Fires"); Text("6:20"); Text("Wren & Tamsin"); Text("Lantern Songs") }
+        TableRow { Text(""); Text("Last Boat Home"); Text("3:33"); Text("Wren & Tamsin"); Text("Lantern Songs") }
+        TableRow { Text(""); Text("Morning Ferry"); Text("4:02"); Text("Wren & Tamsin"); Text("Lantern Songs") }
+        TableRow { Text(""); Text("Breakwater"); Text("3:21"); Text("Mira Castellan"); Text("Grey Morning") }
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .frame(maxHeight: .infinity)
+    HStack(spacing: 6) {
+      Button(icon: "add").variant(.metal)
+      Button(icon: "shuffle").variant(.metal)
+      Button(icon: "repeat").variant(.metal)
+      Spacer()
+      Text("212 songs, 14.6 hours, 1.02 GB").font(.footnote)
+      Spacer()
+      Button(icon: "equalizer").variant(.metal)
+      Button(icon: "visualizer").variant(.metal)
+      Button(icon: "eject").variant(.metal)
+    }
+  }
+  .frame(width: 760, height: 470)
+  .position(x: 440, y: 330)
+  Dock {
+    DockItem("Finder", icon: "finder").running()
+    DockItem("Mail", icon: "mail")
+    DockItem("iChat", icon: "ichat")
+    DockItem("Safari", icon: "safari")
+    DockItem("iTunes", icon: "itunes").running()
+    DockItem("iPhoto", icon: "iphoto")
+    DockItem("iCal", icon: "ical")
+    DockItem("QuickTime Player", icon: "quickTime")
+    DockItem("Sherlock", icon: "sherlock")
+    DockItem("System Preferences", icon: "systemPreferences")
+    DockSeparator()
+    DockItem("Documents", icon: "folder")
+    DockItem("Trash", icon: "trash")
+  }
+  .position(x: 512, y: 735.5)
+}
+```
+
+## Safari
+
+Safari 1.0 with its bookmarks bar, showing an invented local newspaper in front of a TextEdit document.
+
+```mockitdown pack="aqua" source="true" device="screen" chrome="none" title="Safari"
+// Safari 1.0 on Mac OS X 10.2 Jaguar: its brushed-metal window is in front, the Back, Forward, Reload and Add
+// Bookmark buttons and the address field across the top with the search field at the right, the bookmarks bar
+// under them (the bookmarks book first, then the bookmarks and a folder), and an invented local newspaper's page.
+// A TextEdit document lies behind it, inactive.
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Safari")
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("View")
+    MenuTitle("History")
+    MenuTitle("Bookmarks")
+    MenuTitle("Window")
+    MenuTitle("Help")
+    Spacer()
+    MenuExtra(icon: "sound")
+    MenuExtra(icon: "airport")
+    MenuExtra(icon: "battery")
+    Text("Tue 9:41 AM")
+  }
+  DiskIcon("Macintosh HD").position(x: 972, y: 64)
+  Window("Untitled", systemImage: "textEdit") {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 8) {
+        Text("Notes for the regatta article")
+        Text("Ask the harbour office for the tide times on the second Saturday of June.")
+        Text("Photos: the slipway at dawn, the committee boat, the prize-giving.")
+      }
+      .padding(10)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+      .background(.surface)
+    }
+  }
+  .inactive()
+  .frame(width: 380, height: 280)
+  .position(x: 720, y: 200)
+  MetalWindow("The Harbour Gazette: Regatta on the second Saturday of June", systemImage: "document") {
+    HStack(spacing: 6) {
+      Button(icon: "goBack").variant(.metal)
+      Button(icon: "goForward").variant(.metal)
+      Button(icon: "reload").variant(.metal)
+      Button(icon: "addBookmark").variant(.metal)
+      TextField(text: "http://www.harbourgazette.example/news/regatta.html").frame(maxWidth: .infinity)
+      SearchField("Search").frame(width: 150)
+    }
+    BookmarksBar {
+      Bookmark(icon: "bookmarks")
+      Bookmark("Harbour Gazette")
+      Bookmark("Tide Tables")
+      Bookmark("Weather")
+      Bookmark("Ferry Times")
+      Bookmark("Clubs").variant(.folder)
+    }
+    HStack(alignment: .top, spacing: 18) {
+      VStack(alignment: .leading, spacing: 8) {
+        Text("The Harbour Gazette").font(.largeTitle).bold()
+        Text("Tuesday, 12 November 2002").font(.footnote)
+        Divider()
+        Text("Regatta on the second Saturday of June").font(.title2).bold()
+        Text("The sailing club's committee has set the summer regatta for the second Saturday of June. Entries close on the first of the month; forms are at the boat house and the harbour office.")
+        Text("The club asks entrants to bring their own lifejackets this year while the club's are re-stitched. Tea and cakes will be served on the slipway after the prize-giving.")
+        Text("North Jetty lamp relit after the storm").font(.title3).bold()
+        Text("The keepers restored the light at the North Jetty on Tuesday night after the gale tripped its fuse panel twice.")
+      }
+      .frame(maxWidth: .infinity, alignment: .topLeading)
+      VStack(alignment: .leading, spacing: 6) {
+        Text("In this issue").font(.headline)
+        Link("Tide tables", destination: "#")
+        Link("Ferry times", destination: "#")
+        Link("Letters", destination: "#")
+        Link("Classifieds", destination: "#")
+        Divider()
+        Text("High water 7:12 AM").font(.footnote)
+        Text("Low water 1:30 PM").font(.footnote)
+      }
+      .frame(width: 160, alignment: .topLeading)
+    }
+    .padding(16)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .background(.surface)
+  }
+  .frame(width: 800, height: 560)
+  .position(x: 440, y: 340)
+  Dock {
+    DockItem("Finder", icon: "finder").running()
+    DockItem("Mail", icon: "mail")
+    DockItem("iChat", icon: "ichat")
+    DockItem("Safari", icon: "safari").running()
+    DockItem("iTunes", icon: "itunes")
+    DockItem("iPhoto", icon: "iphoto")
+    DockItem("iCal", icon: "ical")
+    DockItem("TextEdit", icon: "textEdit").running()
+    DockItem("Sherlock", icon: "sherlock")
+    DockItem("System Preferences", icon: "systemPreferences")
+    DockSeparator()
+    DockItem("Documents", icon: "folder")
+    DockItem("Trash", icon: "trash")
+  }
+  .position(x: 512, y: 735.5)
 }
 ```
 
@@ -151,10 +584,10 @@ VStack(spacing: 0) {
   Toolbar {
     PreferenceIcon("Show All", icon: "square.grid.3x3", color: .gray)
     Separator()
-    PreferenceIcon("Displays", icon: "app", color: .blue)
-    PreferenceIcon("Sound", icon: "speaker", color: .indigo)
-    PreferenceIcon("Network", icon: "globe", color: .teal)
-    PreferenceIcon("Startup Disk", icon: "archivebox", color: .gray)
+    PreferenceIcon("Displays", icon: "computer")
+    PreferenceIcon("Sound", icon: "Sound")
+    PreferenceIcon("Network", icon: "network")
+    PreferenceIcon("Startup Disk", icon: "hardDisk")
     Spacer()
   }
   VStack(alignment: .leading, spacing: 12) {
@@ -190,127 +623,6 @@ VStack(spacing: 0) {
 .frame(maxWidth: .infinity, maxHeight: .infinity)
 ```
 
-## A brushed-metal jukebox
-
-Brushed metal was the look of the digital-media applications: no pinstripes, the window texture
-runs right into the title bar, the transport buttons are round metal gel, and the status of the
-current track sits in the rounded LCD display. The track list uses `TrackRow`, a custom component;
-its table alternates white and pale blue rows.
-
-```mockitdown pack="aqua" device="fit" title="Jukebox"
-import "aqua/components"
-
-MetalWindow("Jukebox") {
-  HStack(spacing: 10) {
-    RoundButton(icon: "backward")
-    RoundButton(icon: "pause").size(.large)
-    RoundButton(icon: "forward")
-    Slider(value: 0.6).frame(width: 90)
-    Spacer()
-    StatusDisplay("Harbour Lights", subtitle: "The Breakwater Quartet") {
-      ProgressIndicator(value: 0.42)
-      HStack { Text("1:58"); Spacer(); Text("-2:41") }
-    }
-    .frame(width: 260)
-    Spacer()
-    SearchField("Search").frame(width: 130)
-  }
-  HStack(alignment: .top, spacing: 10) {
-    ListView {
-      ListItem("Library", icon: "music.note")
-      ListItem("Radio Tuner", icon: "globe")
-      ListItem("Audio CD", icon: "circle")
-      ListItem("Evening Watch", icon: "list.bullet").selected()
-      ListItem("Long Drive", icon: "list.bullet")
-      ListItem("Sea Shanties", icon: "list.bullet")
-    }
-    .frame(width: 150, maxHeight: .infinity)
-    TableView(columns: ["Song", "Time", "Artist", "Album"], sortColumn: 2, variant: .alternating) {
-      TrackRow(title: "Low Tide Waltz", time: "3:12", artist: "The Breakwater Quartet", album: "Night Ferry")
-      TrackRow(title: "Harbour Lights", time: "4:39", artist: "The Breakwater Quartet", album: "Night Ferry", playing: true)
-      TrackRow(title: "Foghorn Blues", time: "5:02", artist: "Mira Castellan", album: "Grey Morning")
-      TrackRow(title: "Salt on the Window", time: "3:47", artist: "Mira Castellan", album: "Grey Morning")
-      TrackRow(title: "The Keeper's Daughter", time: "4:15", artist: "Ollie Stroud", album: "Coastline")
-      TrackRow(title: "North Jetty", time: "2:58", artist: "Ollie Stroud", album: "Coastline")
-      TrackRow(title: "Signal Fires", time: "6:20", artist: "Wren & Tamsin", album: "Lantern Songs")
-      TrackRow(title: "Last Boat Home", time: "3:33", artist: "Wren & Tamsin", album: "Lantern Songs")
-    }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-  }
-  .frame(maxHeight: .infinity)
-  HStack(spacing: 8) {
-    Button(icon: "plus").variant(.round)
-    Button(icon: "arrow.clockwise").variant(.round)
-    Spacer()
-    Text("8 songs, 33.6 minutes, 42.1 MB").font(.footnote)
-    Spacer()
-    Button(icon: "square.and.arrow.up").variant(.round)
-  }
-}
-.frame(width: 760, height: 400)
-```
-
-## Mail with the mailboxes drawer
-
-A three-pane mail reader in the manner of the first Mail: the toolbar, the message list (blue dots
-for unread messages, the sorted *Date Received* column header in blue gel), the message below, and
-the *Mailboxes* drawer slid out of the window's right side. The message rows are `MessageRow`
-components.
-
-```mockitdown pack="aqua" device="fit" title="Mail" source="true"
-import "aqua/components"
-
-HStack(spacing: 0) {
-  Window("In (2 messages unread)") {
-    Toolbar {
-      ToolbarButton("Delete", icon: "trash")
-      ToolbarButton("Reply", icon: "arrowshape.turn.up.left")
-      ToolbarButton("Forward", icon: "forward")
-      ToolbarButton("Compose", icon: "square.and.pencil")
-      ToolbarButton("Mailbox", icon: "tray").selected()
-      Spacer()
-      SearchField("Search").frame(width: 140)
-    }
-    TableView(columns: ["●", "From", "Subject", "Date Received"], sortColumn: 3, variant: .alternating) {
-      MessageRow(from: "Harbour Office", subject: "October readings — due Friday", date: "Today 8:02 AM", unread: true)
-      MessageRow(from: "Mira Castellan", subject: "Lamp gaskets are on the way", date: "Today 7:41 AM", unread: true, selected: true)
-      MessageRow(from: "Ollie Stroud", subject: "Re: gallery handrail paint", date: "Yesterday", unread: false)
-      MessageRow(from: "Tide Tables Weekly", subject: "Spring tides next week", date: "Mon 11/16/26", unread: false)
-      MessageRow(from: "Wren Tamsin", subject: "Photos from the survey", date: "Sun 11/15/26", unread: false)
-    }
-    .frame(height: 140)
-    ScrollView {
-      VStack(alignment: .leading, spacing: 6) {
-        Text("**From:** Mira Castellan").font(.footnote)
-        Text("**Subject:** Lamp gaskets are on the way").font(.footnote)
-        Text("**Date:** Tue, 24 Nov 2026 07:41").font(.footnote)
-        Separator()
-        Text("Hi Ollie — the brass gaskets shipped this morning, four in the pack. They should reach the jetty by Thursday's boat. I put the spare fuses in the same box.")
-        Text("Mira")
-      }
-      .padding(12)
-    }
-    .frame(maxHeight: .infinity)
-  }
-  .frame(width: 600, height: 440)
-
-  Drawer("Mailboxes") {
-    OutlineView {
-      OutlineItem("In", icon: "tray", badge: 2).selected()
-      OutlineItem("Out", icon: "paperplane")
-      OutlineItem("Drafts", icon: "doc")
-      OutlineItem("Sent", icon: "paperplane")
-      OutlineItem("Trash", icon: "trash")
-      OutlineItem("Survey", icon: "folder", expanded: true) {
-        OutlineItem("Readings", icon: "folder")
-        OutlineItem("Suppliers", icon: "folder")
-      }
-    }
-  }
-  .frame(width: 170)
-}
-```
-
 ## Every control
 
 A movable *Print* panel showing the Aqua controls together: pop-up and pull-down buttons, a combo
@@ -340,7 +652,7 @@ VStack(alignment: .leading, spacing: 12) {
       CheckBox("Reverse page order")
       CheckBox("Fractional widths", checked: .mixed)
       CheckBox("Cover page").disabled()
-      SegmentedControl("Layout:", items: ["1-up", "2-up", "4-up"], selection: 0)
+      SegmentedControl(label: "Layout:", items: ["1-up", "2-up", "4-up"], selection: 0)
     }
   }
   ProgressIndicator("Preparing pages…", value: 0.55)
@@ -411,23 +723,23 @@ Desktop {
 
 ## Anatomy of the Dock
 
-The Dock close up, with the pointer over *Mail*: its name appears above it (#1); running applications such as *Finder* and *Jukebox* carry the small black triangle (#2); the separator (#3) divides applications from
-documents, folders and the Trash (#4). The icons are `DockItem`s coloured with `color:`.
+The Dock close up, with the pointer over *Mail*: its name appears above it (#1); running applications such as *Finder* and *iTunes* carry the small black triangle (#2); the separator (#3) divides applications from
+documents, folders and the Trash (#4). The icons are `DockItem`s drawn with the pack's own pictures.
 
 ```mockitdown pack="aqua" device="fit" title="Dock"
 import "aqua/components"
 
 Desktop {
   Dock {
-    DockApp(name: "Finder", icon: "app", color: .blue, running: true).callout(2, alignment: .bottomLeading)
-    DockApp(name: "Mail", icon: "envelope", color: .cyan, hover: true).callout(1, alignment: .topLeading)
-    DockApp(name: "Web Browser", icon: "globe", color: .teal)
-    DockApp(name: "Jukebox", icon: "music.note", color: .purple, running: true)
-    DockApp(name: "Photo Album", icon: "photo", color: .orange)
-    DockApp(name: "System Preferences", icon: "gear", color: .gray)
+    DockApp(name: "Finder", icon: "finder", running: true).callout(2, alignment: .bottomLeading)
+    DockApp(name: "Mail", icon: "mail", hover: true).callout(1, alignment: .topLeading)
+    DockApp(name: "Safari", icon: "safari")
+    DockApp(name: "iTunes", icon: "itunes", running: true)
+    DockApp(name: "iPhoto", icon: "iphoto")
+    DockApp(name: "System Preferences", icon: "systemPreferences")
     DockSeparator().callout(3, alignment: .top)
-    DockApp(name: "Documents", icon: "folder", color: .indigo)
-    DockApp(name: "Trash", icon: "trash", color: .gray).callout(4, alignment: .top)
+    DockApp(name: "Documents", icon: "folder")
+    DockApp(name: "Trash", icon: "trash").callout(4, alignment: .top)
   }
   .position(x: 340, y: 150)
 }
