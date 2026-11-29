@@ -1,5 +1,27 @@
-// cde own elements: DtComboBox, DtIcon, DtIconButton, DtIconGrid, DtSpinBox, DtTerm, DtWindow, FrontPanel, FrontPanelControl, FrontPanelIcon, StatusLine, SwitchControl
+// cde own elements: CalendarDay, CalendarMonth, DtComboBox, DtIcon, DtIconButton, DtIconGrid, DtSpinBox, DtTerm, DtWindow, DtWindowIcon, FrontPanel, FrontPanelControl
 VStack(alignment: .leading, spacing: 12) {
+  CalendarDay("12") {
+  Text("9:00 Staff")
+  Text("14:30 Dentist")
+}
+.frame(width: 90, height: 70)
+  CalendarMonth() {
+  XmLabel("Sun")
+  XmLabel("Mon")
+  XmLabel("Tue")
+  XmLabel("Wed")
+  XmLabel("Thu")
+  XmLabel("Fri")
+  XmLabel("Sat")
+  CalendarDay("1")
+  CalendarDay("2")
+  CalendarDay("3") { Text("9:00 Staff") }
+  CalendarDay("4")
+  CalendarDay("5").selected()
+  CalendarDay("6")
+  CalendarDay("7")
+}
+.frame(width: 300)
   DtComboBox("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   DtIcon("Title")
   DtIconButton("Label")
@@ -7,10 +29,12 @@ VStack(alignment: .leading, spacing: 12) {
   DtSpinBox("Label")
   DtTerm("let total = items.count")
   DtWindow("Title") { Text("Content"); Button("Action") }
-  FrontPanel() { Button("Save"); Button("Share") }
+  DtWindowIcon("Terminal", icon: "Dtterm")
+  FrontPanel() {
+  FrontPanelControl("Calendar", icon: "Dtcm")
+  FrontPanelControl("Mail", icon: "Dtmail")
+  FrontPanelControl("Trash", icon: "Dttrash")
+}
   FrontPanelControl("Label")
-  FrontPanelIcon("Label")
-  StatusLine() { Button("Save"); Button("Share") }
-  SwitchControl("Label")
 }
 .padding()

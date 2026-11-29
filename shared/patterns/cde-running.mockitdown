@@ -1,0 +1,112 @@
+// The Solaris 8 CDE desktop with applications running: a Terminal where a build has just finished and the Mailer
+// reading the Inbox (its menus, the message list, the buttons and the message) inactive behind the Text Editor, which
+// is active with a note open; the File Manager minimised at the top of the workspace's left edge.
+import CDE
+
+Workspace {
+  DtWindowIcon("File Manager", icon: "homeFolder").position(x: 40, y: 46)
+  DtWindow("Terminal") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("Window")
+        XmCascadeButton("Edit")
+        XmCascadeButton("Options")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      DtTerm("""
+      kestrel% cd projects/survey
+      kestrel% make
+      cc -O -c survey.c
+      cc -O -c regions.c
+      cc -o survey survey.o regions.o -lm
+      kestrel% ./survey -r north data/1101.dat
+      north: 412 responses, 37 regions
+      kestrel%
+      """)
+      .frame(maxHeight: .infinity)
+    }
+  }
+  .frame(width: 560, height: 330)
+  .position(x: 420, y: 205)
+  .variant(.inactive)
+  DtWindow("Mailer - Inbox") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("Mailbox")
+        XmCascadeButton("Message")
+        XmCascadeButton("Edit")
+        XmCascadeButton("Attachments")
+        XmCascadeButton("View")
+        XmCascadeButton("Compose")
+        XmCascadeButton("Move")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      Table(columns: ["Sender", "Subject", "Date and Time", "Size"],
+            rows: [["lee", "Field office plots", "Thu Nov 15 09:12", "42/1830"],
+                   ["root", "Patch window Saturday", "Thu Nov 15 08:40", "18/612"],
+                   ["mara", "Re: Ultra 10 for printing", "Wed Nov 14 17:05", "31/1204"],
+                   ["kim", "Survey regions, north", "Wed Nov 14 11:47", "57/2551"],
+                   ["lee", "Lunch on Friday?", "Tue Nov 13 12:20", "12/402"],
+                   ["facilities", "Room 4 projector", "Mon Nov 12 15:33", "22/877"]])
+        .padding(4)
+      HStack(spacing: 8) {
+        XmPushButton("Delete")
+        XmPushButton("Next")
+        XmPushButton("Previous")
+        XmPushButton("Reply to Sender")
+        XmPushButton("Print One")
+      }
+      .padding(.horizontal, 6)
+      XmScrolledText(text: "From: lee@kestrel\nTo: dana@kestrel\nSubject: Field office plots\n\nDana,\n\nThe plots for the north regions are in ~lee/plots.\nCan you check them before they go out on Friday?\n\nLee", rows: 9)
+        .padding(4)
+        .frame(maxHeight: .infinity)
+      StatusLine {
+        XmLabel("6 messages, 2 new")
+      }
+    }
+  }
+  .frame(width: 660, height: 500)
+  .position(x: 730, y: 330)
+  .variant(.inactive)
+  DtWindow("Text Editor - notes.txt") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("File")
+        XmCascadeButton("Edit")
+        XmCascadeButton("Format")
+        XmCascadeButton("Options")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      XmScrolledText(text: "Survey follow-up, week 46\n\n- Re-run the regional summaries on kestrel\n- Mail the plots to the field office before Friday\n- Ask facilities about the second Ultra 10\n- Back up /export/home before the patch window\n\nOpen questions:\n  Do we keep the old SPARCstation for printing?", rows: 12)
+        .padding(4)
+        .frame(maxHeight: .infinity)
+    }
+  }
+  .frame(width: 540, height: 390)
+  .position(x: 480, y: 580)
+  FrontPanel {
+    FrontPanelControl("Links", icon: "globe")
+    FrontPanelControl("Calendar", icon: "calendar")
+    FrontPanelControl("Files", icon: "homeFolder")
+    FrontPanelControl("Text Editor", icon: "textEditor")
+    FrontPanelControl("Mail", icon: "mailbox")
+    WorkspaceSwitch {
+      SwitchControl("Lock", icon: "lock")
+      WorkspaceButton("One").selected()
+      WorkspaceButton("Two")
+      SwitchControl("Busy", icon: "globe")
+      Spacer()
+      WorkspaceButton("Three")
+      WorkspaceButton("Four")
+      SwitchControl("Exit", icon: "exit")
+    }
+    FrontPanelControl("Printer", icon: "printer")
+    FrontPanelControl("Style Manager", icon: "styleManager")
+    FrontPanelControl("Applications", icon: "appManager")
+    FrontPanelControl("Help", icon: "help")
+    FrontPanelControl("Trash", icon: "trash")
+  }
+}

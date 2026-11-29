@@ -1,10 +1,12 @@
-/* cde — the Common Desktop Environment on Solaris (CDE 1.x, Solaris 2.6–9).
- * Motif widgets with 2px bevels (light top-left, dark bottom-right), the dtwm window frame (5px resize
- * border with corner grooves, window-menu button, raised title, minimise/maximise buttons) and the
- * Front Panel. Colours: the Solaris default palette — #AEB2C3 slate-blue window background, #9397A5
- * select colour, #C6CAD6 text background, #B24D7A maroon active frame, teal workspace backdrop. The dark
- * appearance uses CDE's "Charcoal" palette (teal #87B4B0 active frame). Bevels are tokens (raised,
- * sunken, raised-1, sunken-1, etched) so light and dark switch by tokens alone.
+/* cde — the Common Desktop Environment 1.4 of Solaris 8 on a Sun's 1152 x 900 screen in 256 colours.
+ * Motif widgets with 2px bevels (light top-left, dark bottom-right), the dtwm window frame (5px resize border with
+ * corner grooves, window-menu button, raised title, minimise/maximise buttons), the Front Panel and the Solaris
+ * backdrop. Colours are the pack's tokens only: the colour sets of the Solaris default palette as toastytech's
+ * Solaris 8 screenshots show them (the slate window background with its top and bottom shadows, the select colour,
+ * the cream text background, the maroon active frame, the workspace buttons' blue and the purple backdrop) and
+ * CDE's static icon colours, eight colours and eight greys, for the icons (R-PACK-008.C30, C31). The dark appearance
+ * uses a Charcoal palette with a teal active frame. Bevels are tokens (raised, sunken, raised-1, sunken-1, etched),
+ * so light and dark switch by tokens alone.
  */
 
 /* ---------- dtwm frame: the mockup window and DtWindow ---------- */
@@ -34,7 +36,8 @@
     var(--cde-f);
 }
 .mkd-pack-cde .mkd-frame[data-chrome="window"] .mkd-screen { border: 1px solid; border-color: var(--cde-fbs) var(--cde-fts) var(--cde-fts) var(--cde-fbs); background: var(--mkd-bg); }
-.mkd-pack-cde .mkd-frame[data-chrome="none"] .mkd-screen { background: repeating-linear-gradient(45deg, var(--mkd-backdrop) 0 5px, var(--mkd-backdrop-2) 5px 7px); }
+.mkd-pack-cde .mkd-frame[data-chrome="none"] { outline: 0; }
+.mkd-pack-cde .mkd-frame[data-chrome="none"] .mkd-screen { background: var(--mkd-bg); }
 .mkd-pack-cde .mkd-chrome--window { height: 24px; padding: 0; gap: 0; border: 0; background: var(--cde-f); color: var(--cde-ffg); font-size: 13px; }
 .mkd-pack-cde .mkd-chrome--window .mkd-chrome__lead, .mkd-pack-cde .mkd-chrome--window .mkd-chrome__trail { gap: 0; height: 100%; }
 .mkd-pack-cde .mkd-chrome--window .mkd-chrome__title { align-self: stretch; align-items: center; font-weight: 400; box-shadow: var(--cde-fraised); }
@@ -55,23 +58,56 @@
 .mkd-pack-cde .mkd-card[data-el="DtWindow"] > .mkd-card__body:last-child { padding-bottom: 0; }
 .mkd-pack-cde .mkd-card__body > [data-fill~="y"] { flex: 1 1 0; min-height: 0; }
 .mkd-pack-cde .mkd-card[data-el="DtWindow"] > .mkd-card__body > .mkd-vstack:only-child { flex: 1 1 auto; min-height: 0; }
-.mkd-pack-cde .mkd-zstack[data-el="Workspace"] { flex: 1 1 auto; align-self: stretch; min-height: 0; overflow: hidden; background: repeating-linear-gradient(45deg, var(--mkd-backdrop) 0 5px, var(--mkd-backdrop-2) 5px 7px); }
+/* ---------- the workspace and the Solaris backdrop ----------
+ * Drawn here as SVG (ADR-16.D4): the Solaris logo — seven rays of the rising sun, the sun's dome, the swoosh and the
+ * word SOLARIS — masks the backdrop's face colour, tiled every 113 x 88 points as Solaris 8's default backdrop is, and
+ * the same mask one point lower and to the right paints its shadow, so the logo stands embossed on the workspace. */
+.mkd-pack-cde {
+  --mkd-solaris-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 113 88'%3E%3Cpath d='M56.5 9l2 19h-4zM44 13l7 16-3.6 1.6zM69 13l-3.4 17.6-3.6-1.6zM34 21l13 12-2.8 2.6zM79 21l-10.2 14.6-2.8-2.6zM27 31l16.4 5.4-1.6 3.2zM86 31l-14.8 8.6-1.6-3.2z'/%3E%3Cpath d='M44 40a12.5 11 0 0 1 25 0z'/%3E%3Cpath fill-rule='evenodd' d='M9 47c0-6 24-10 55-9 21 .6 37 2.4 40 3.2-12-.4-30-.8-46-.4-25 .6-41 3.4-41 6.6 0 3 11 5.6 30 6.4-22 0-38-2.6-38-6.8z'/%3E%3Ctext x='56.5' y='76' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='22' letter-spacing='.6'%3ESOLARIS%3C/text%3E%3C/svg%3E");
+}
+.mkd-pack-cde .mkd-zstack[data-el="Workspace"] { position: relative; isolation: isolate; flex: 1 1 auto; align-self: stretch; min-height: 0; overflow: hidden; background: var(--mkd-backdrop); }
+.mkd-pack-cde .mkd-zstack[data-el="Workspace"]::before, .mkd-pack-cde .mkd-zstack[data-el="Workspace"]::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask: var(--mkd-solaris-logo) 0 0 / 113px 88px repeat; mask: var(--mkd-solaris-logo) 0 0 / 113px 88px repeat; }
+.mkd-pack-cde .mkd-zstack[data-el="Workspace"]::before { inset: 1px -1px -1px 1px; background: var(--mkd-backdrop-3); }
+.mkd-pack-cde .mkd-zstack[data-el="Workspace"]::after { background: var(--mkd-backdrop-2); }
+.mkd-pack-cde .mkd-frame svg[data-icon="cde:solarisLogo"] { background: var(--mkd-backdrop); -webkit-mask: var(--mkd-solaris-logo) center / 100% 100% no-repeat; mask: var(--mkd-solaris-logo) center / 100% 100% no-repeat; }
+.mkd-pack-cde .mkd-symbol[data-el="SolarisLogo"] { display: inline-flex; }
+.mkd-pack-cde .mkd-symbol[data-el="SolarisLogo"] > svg { flex: 1 1 auto; width: 100%; height: 100%; min-width: 113px; min-height: 88px; }
+/* the icons are CDE's own pixel pictures, kept crisp at every size */
+.mkd-pack-cde svg[data-icon^="cde:"] { shape-rendering: crispEdges; }
+/* a minimised window: its picture and name in a raised square, down the workspace's left edge */
+.mkd-pack-cde .mkd-label[data-el="DtWindowIcon"] { box-sizing: border-box; flex-direction: column; justify-content: flex-end; gap: 4px; width: 66px; height: 76px; padding: 6px 3px 4px; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: var(--mkd-raised); font-size: 12px; }
+.mkd-pack-cde .mkd-label[data-el="DtWindowIcon"] .mkd-label__icon { color: var(--mkd-fg); }
+.mkd-pack-cde .mkd-label[data-el="DtWindowIcon"] .mkd-label__icon .mkd-icon { width: 40px; height: 40px; }
+.mkd-pack-cde .mkd-label[data-el="DtWindowIcon"] .mkd-label__title { max-width: 60px; overflow: hidden; white-space: nowrap; text-overflow: clip; }
 
-/* ---------- Front Panel ---------- */
-.mkd-pack-cde .mkd-toolbar[data-variant="frontpanel"] { align-self: end; justify-self: center; align-items: stretch; gap: 0; min-height: 0; padding: 3px; background: var(--mkd-bg); box-shadow: var(--mkd-raised); }
-.mkd-pack-cde .mkd-button:is([data-variant="fpcontrol"], [data-variant="fpplain"]) { flex-direction: column; justify-content: flex-end; gap: 2px; width: 64px; height: 78px; padding: 18px 2px 6px; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: var(--mkd-raised); font-size: 10px; font-weight: 400; }
-.mkd-pack-cde .mkd-button[data-variant="fpcontrol"]::before { content: "\25B2"; position: absolute; left: 3px; right: 3px; top: 3px; height: 12px; display: flex; align-items: center; justify-content: center; font-size: 7px; line-height: 1; box-shadow: var(--mkd-raised-1); }
-.mkd-pack-cde .mkd-button:is([data-variant="fpcontrol"], [data-variant="fpplain"]) .mkd-button__icon .mkd-icon { width: 34px; height: 34px; stroke-width: 1.3; }
-.mkd-pack-cde .mkd-button:is([data-variant="fpcontrol"], [data-variant="fpplain"]):where([data-selected="true"], [data-pressed="true"]) { box-shadow: var(--mkd-sunken); background: var(--mkd-sel); }
-.mkd-pack-cde .mkd-grid[data-el="WorkspaceSwitch"] { align-self: stretch; align-content: center; gap: 4px; padding: 6px 8px; background: var(--mkd-bg); box-shadow: var(--mkd-sunken); }
-.mkd-pack-cde .mkd-button[data-variant="workspace"] { width: 84px; height: 26px; padding: 0 4px; font-size: 12px; font-weight: 400; color: #000000; box-shadow: var(--mkd-raised); }
-.mkd-pack-cde .mkd-grid > .mkd-button[data-variant="workspace"]:nth-child(4n+1) { background: var(--mkd-ws-1); }
-.mkd-pack-cde .mkd-grid > .mkd-button[data-variant="workspace"]:nth-child(4n+2) { background: var(--mkd-ws-2); }
-.mkd-pack-cde .mkd-grid > .mkd-button[data-variant="workspace"]:nth-child(4n+3) { background: var(--mkd-ws-3); }
-.mkd-pack-cde .mkd-grid > .mkd-button[data-variant="workspace"]:nth-child(4n+4) { background: var(--mkd-ws-4); }
-.mkd-pack-cde .mkd-button[data-variant="workspace"][data-selected="true"] { box-shadow: var(--mkd-sunken); font-weight: 700; }
-.mkd-pack-cde .mkd-button[data-variant="switchctl"] { width: 30px; height: 26px; padding: 0; background: var(--mkd-bg); box-shadow: var(--mkd-raised); }
-.mkd-pack-cde .mkd-button[data-variant="switchctl"] .mkd-icon { width: 14px; height: 14px; }
+/* ---------- Front Panel: a handle at each end, the controls below their subpanel arrows, the workspace switch ---------- */
+.mkd-pack-cde .mkd-toolbar[data-variant="frontpanel"] { position: relative; align-self: end; justify-self: center; align-items: stretch; gap: 0; min-height: 0; height: 84px; box-sizing: border-box; padding: 3px 24px; background: var(--mkd-bg); box-shadow: var(--mkd-raised); }
+.mkd-pack-cde .mkd-toolbar[data-variant="frontpanel"]::before, .mkd-pack-cde .mkd-toolbar[data-variant="frontpanel"]::after {
+  content: ""; position: absolute; top: 3px; bottom: 3px; width: 18px; box-shadow: var(--mkd-raised-1);
+  background:
+    linear-gradient(var(--mkd-ts), var(--mkd-ts)) 2px 2px / 14px 1px no-repeat,
+    linear-gradient(var(--mkd-bs), var(--mkd-bs)) 2px 14px / 14px 1px no-repeat,
+    repeating-linear-gradient(to bottom, var(--mkd-ts) 0 1px, var(--mkd-bs) 1px 2px, var(--mkd-bg) 2px 4px) 3px 19px / 12px calc(100% - 22px) no-repeat,
+    var(--mkd-bg);
+}
+/* the minimise button above the left handle (a bar), the window-menu button above the right one (a dot) */
+.mkd-pack-cde .mkd-toolbar[data-variant="frontpanel"]::before { left: 3px; background: linear-gradient(var(--mkd-fg), var(--mkd-fg)) 5px 8px / 8px 1px no-repeat, linear-gradient(var(--mkd-ts), var(--mkd-ts)) 2px 2px / 14px 1px no-repeat, linear-gradient(var(--mkd-bs), var(--mkd-bs)) 2px 14px / 14px 1px no-repeat, repeating-linear-gradient(to bottom, var(--mkd-ts) 0 1px, var(--mkd-bs) 1px 2px, var(--mkd-bg) 2px 4px) 3px 19px / 12px calc(100% - 22px) no-repeat, var(--mkd-bg); }
+.mkd-pack-cde .mkd-toolbar[data-variant="frontpanel"]::after { right: 3px; background: linear-gradient(var(--mkd-fg), var(--mkd-fg)) 7px 7px / 3px 3px no-repeat, linear-gradient(var(--mkd-ts), var(--mkd-ts)) 2px 2px / 14px 1px no-repeat, linear-gradient(var(--mkd-bs), var(--mkd-bs)) 2px 14px / 14px 1px no-repeat, repeating-linear-gradient(to bottom, var(--mkd-ts) 0 1px, var(--mkd-bs) 1px 2px, var(--mkd-bg) 2px 4px) 3px 19px / 12px calc(100% - 22px) no-repeat, var(--mkd-bg); }
+.mkd-pack-cde .mkd-button:is([data-variant="fpcontrol"], [data-variant="fpplain"]) { position: relative; flex-direction: column; justify-content: center; gap: 0; width: 58px; height: auto; padding: 15px 2px 2px; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: var(--mkd-raised-1); font-size: 10px; font-weight: 400; }
+.mkd-pack-cde .mkd-button:is([data-variant="fpcontrol"], [data-variant="fpplain"]) .mkd-button__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* the subpanel arrow: a raised strip with an outlined triangle above the control */
+.mkd-pack-cde .mkd-button[data-variant="fpcontrol"]::before { content: "\25B3"; position: absolute; left: 0; right: 0; top: 0; height: 13px; display: flex; align-items: center; justify-content: center; font-size: 9px; line-height: 1; color: var(--mkd-fg); background: var(--mkd-bg); box-shadow: var(--mkd-raised-1); }
+.mkd-pack-cde .mkd-button:is([data-variant="fpcontrol"], [data-variant="fpplain"]) .mkd-button__icon .mkd-icon { width: 48px; height: 48px; }
+.mkd-pack-cde .mkd-button:is([data-variant="fpcontrol"], [data-variant="fpplain"]):where([data-selected="true"], [data-pressed="true"]) { box-shadow: var(--mkd-sunken-1); background: var(--mkd-sel); }
+/* the workspace switch: the lock, two buttons and the busy light over a gap, two buttons and Exit */
+.mkd-pack-cde .mkd-grid[data-el="WorkspaceSwitch"] { grid-template-columns: 24px minmax(0, 124px) minmax(0, 124px) 28px !important; align-self: stretch; align-content: center; align-items: center; justify-items: center; gap: 10px 8px !important; padding: 4px 10px; background: var(--mkd-bg); box-shadow: var(--mkd-raised-1); }
+.mkd-pack-cde .mkd-button[data-variant="workspace"] { justify-self: stretch; justify-content: flex-start; width: auto; height: 28px; padding: 0 8px; font-size: 13px; font-weight: 400; background: var(--mkd-ws-1); color: var(--mkd-ws-fg); box-shadow: var(--mkd-ws-raised); }
+.mkd-pack-cde .mkd-button[data-variant="workspace"][data-selected="true"] { background: var(--mkd-ws-1); box-shadow: var(--mkd-ws-sunken); }
+.mkd-pack-cde .mkd-button[data-variant="switchctl"] { width: auto; height: auto; padding: 0; background: transparent; box-shadow: none; }
+.mkd-pack-cde .mkd-button[data-variant="switchctl"] .mkd-button__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mkd-pack-cde .mkd-button[data-variant="switchctl"] .mkd-icon { width: 16px; height: 16px; }
+.mkd-pack-cde .mkd-button[data-variant="switchctl"] .mkd-icon[data-icon="cde:globe"] { width: 24px; height: 24px; }
+.mkd-pack-cde .mkd-button[data-variant="switchctl"] .mkd-icon[data-icon="cde:exit"] { width: 24px; height: 24px; }
 
 /* ---------- menus ---------- */
 .mkd-pack-cde .mkd-toolbar[data-variant="menubar"] { min-height: 30px; padding: 3px; gap: 0; background: var(--mkd-bg); box-shadow: var(--mkd-raised); }
@@ -199,13 +235,35 @@
 .mkd-pack-cde .mkd-dialog[data-el="XmErrorDialog"] .mkd-dialog__icon { color: var(--mkd-danger); }
 
 /* ---------- File Manager icons, terminal, misc ---------- */
-.mkd-pack-cde .mkd-hstack[data-el="DtIconGrid"] { align-self: stretch; align-content: flex-start; padding: 10px; }
-.mkd-pack-cde .mkd-label[data-el="DtIcon"] { flex-direction: column; gap: 3px; width: 84px; font-size: 12px; text-align: center; }
+/* the File Manager's icon view: the icons on the select colour in a sunken pane */
+.mkd-pack-cde .mkd-hstack[data-el="DtIconGrid"] { align-self: stretch; align-content: flex-start; margin: 4px; padding: 12px 10px; background: var(--mkd-view-bg); box-shadow: var(--mkd-sunken); }
+.mkd-pack-cde .mkd-label[data-el="DtIcon"] { position: relative; flex-direction: column; gap: 3px; width: 92px; font-size: 13px; text-align: center; }
 .mkd-pack-cde .mkd-label[data-el="DtIcon"] .mkd-label__icon { color: var(--mkd-fg); }
-.mkd-pack-cde .mkd-label[data-el="DtIcon"] .mkd-label__icon .mkd-icon { width: 36px; height: 36px; stroke-width: 1.3; }
-.mkd-pack-cde .mkd-label[data-el="DtIcon"] .mkd-label__title { padding: 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 84px; }
-.mkd-pack-cde .mkd-label[data-el="DtIcon"][data-selected="true"] .mkd-label__title { background: var(--mkd-sel); box-shadow: 0 0 0 1px var(--mkd-fg); }
-.mkd-pack-cde .mkd-label[data-el="DtIcon"][data-selected="true"] .mkd-label__icon { background: var(--mkd-sel); }
+.mkd-pack-cde .mkd-label[data-el="DtIcon"] .mkd-label__icon .mkd-icon { width: 32px; height: 32px; }
+.mkd-pack-cde .mkd-label[data-el="DtIcon"] .mkd-label__title { padding: 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92px; color: var(--mkd-fg); }
+.mkd-pack-cde .mkd-label[data-el="DtIcon"][data-selected="true"] { outline: 2px solid var(--mkd-act); outline-offset: 1px; }
+/* the iconic path: a folder for each folder from / down, joined by lines, its name below */
+.mkd-pack-cde .mkd-hstack[data-el="IconPath"] { flex: none; align-self: stretch; padding: 8px 10px 4px; }
+.mkd-pack-cde .mkd-hstack[data-el="IconPath"] > .mkd-label[data-el="DtIcon"] { width: 64px; align-items: center; }
+.mkd-pack-cde .mkd-hstack[data-el="IconPath"] > .mkd-label[data-el="DtIcon"] + .mkd-label[data-el="DtIcon"] { margin-left: 12px; }
+.mkd-pack-cde .mkd-hstack[data-el="IconPath"] > .mkd-label[data-el="DtIcon"] + .mkd-label[data-el="DtIcon"]::before { content: ""; position: absolute; left: -26px; top: 15px; width: 40px; height: 2px; background: var(--mkd-fg); }
+.mkd-pack-cde .mkd-hstack[data-el="IconPath"] > .mkd-label[data-el="DtIcon"] .mkd-label__icon { position: relative; z-index: 1; }
+.mkd-pack-cde .mkd-hstack[data-el="IconPath"] > .mkd-label[data-el="DtIcon"] .mkd-label__icon .mkd-icon { width: 32px; height: 32px; }
+/* the path line below the iconic path: an etched text field */
+.mkd-pack-cde .mkd-vstack[data-el="XmMainWindow"] > .mkd-field[data-el="XmTextField"] { margin: 0 10px 2px; }
+/* Calendar's month: day names over a grid of squares ruled in the foreground colour */
+.mkd-pack-cde .mkd-grid[data-el="CalendarMonth"] { align-self: stretch; margin: 0 10px 10px; border-left: 1px solid var(--mkd-fg); border-top: 1px solid var(--mkd-fg); grid-auto-rows: minmax(0, 1fr); }
+.mkd-pack-cde .mkd-grid[data-el="CalendarMonth"] > .mkd-text { padding: 4px 0; border-right: 1px solid var(--mkd-fg); border-bottom: 1px solid var(--mkd-fg); text-align: center; justify-content: center; }
+.mkd-pack-cde .mkd-card[data-el="CalendarDay"] { display: flex; flex-direction: column; gap: 1px; min-height: 0; overflow: hidden; padding: 3px; border: 0; border-right: 1px solid var(--mkd-fg); border-bottom: 1px solid var(--mkd-fg); background: var(--mkd-bg); box-shadow: none; }
+.mkd-pack-cde .mkd-card[data-el="CalendarDay"] > .mkd-card__header { padding: 0; }
+.mkd-pack-cde .mkd-card[data-el="CalendarDay"] .mkd-card__titles { align-items: flex-start; }
+.mkd-pack-cde .mkd-card[data-el="CalendarDay"] .mkd-card__title { display: inline-block; min-width: 14px; padding: 0 2px; font-size: 11px; font-weight: 400; text-align: center; box-shadow: var(--mkd-raised-1); }
+.mkd-pack-cde .mkd-card[data-el="CalendarDay"] > .mkd-card__body { padding: 0; gap: 0; font-size: 11px; }
+.mkd-pack-cde .mkd-card[data-el="CalendarDay"] > .mkd-card__body .mkd-text { font-size: 11px; white-space: nowrap; overflow: hidden; }
+.mkd-pack-cde .mkd-card[data-el="CalendarDay"][data-selected="true"] { box-shadow: inset 0 0 0 2px var(--mkd-act); }
+/* a scrolled text: the scroll bar down its right side */
+.mkd-pack-cde .mkd-field[data-el="XmScrolledText"] > .mkd-field__control { position: relative; padding-right: 30px; }
+.mkd-pack-cde .mkd-field[data-el="XmScrolledText"] > .mkd-field__control::after { content: ""; position: absolute; top: 3px; right: 3px; bottom: 3px; width: 18px; box-shadow: var(--mkd-sunken-1); background: linear-gradient(var(--mkd-bg), var(--mkd-bg)) 2px 20px / 14px 34px no-repeat, linear-gradient(135deg, var(--mkd-ts) 50%, var(--mkd-bs) 50%) 1px 19px / 16px 36px no-repeat, linear-gradient(var(--mkd-bg), var(--mkd-bg)) 2px 2px / 14px 15px no-repeat, linear-gradient(135deg, var(--mkd-ts) 50%, var(--mkd-bs) 50%) 1px 1px / 16px 17px no-repeat, linear-gradient(var(--mkd-bg), var(--mkd-bg)) 2px calc(100% - 2px) / 14px 15px no-repeat, linear-gradient(135deg, var(--mkd-ts) 50%, var(--mkd-bs) 50%) 1px calc(100% - 1px) / 16px 17px no-repeat, var(--mkd-trough); }
 .mkd-pack-cde .mkd-code { border: 0; border-radius: 0; box-shadow: var(--mkd-sunken); font-size: 13px; }
 .mkd-pack-cde .mkd-code[data-kind="terminal"] { border: 0; background: var(--mkd-term-bg); color: var(--mkd-term-fg); }
 .mkd-pack-cde .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
@@ -232,3 +290,63 @@
 .mkd-pack-cde .mkd-calendar__day[data-today="true"] { color: var(--mkd-fg); outline: 1px solid var(--mkd-fg); }
 .mkd-pack-cde .mkd-calendar__nav { color: var(--mkd-fg); }
 .mkd-pack-cde .mkd-field[data-fill~="y"] > .mkd-field__control { flex: 1 1 auto; }
+.mkd-pack-cde .mkd-button[data-variant="arrow"]::before { content: "\25C0"; font-size: 10px; color: var(--mkd-fg); }
+.mkd-pack-cde .mkd-button[data-variant="arrow"]:where([data-direction="right"])::before { content: "\25B6"; }
+.mkd-pack-cde .mkd-button[data-variant="arrow"]:where([data-direction="up"])::before { content: "\25B2"; }
+.mkd-pack-cde .mkd-button[data-variant="arrow"]:where([data-direction="down"])::before { content: "\25BC"; }
+.mkd-pack-cde .mkd-card[data-el="CalendarDay"]:empty { display: flex; }
+.mkd-pack-cde .mkd-grid[data-el="CalendarMonth"] { grid-template-rows: auto; }
+/* the File Manager's path line is an etched field on the window's background */
+.mkd-pack-cde .mkd-vstack[data-el="XmMainWindow"] > .mkd-field[data-el="XmTextField"] .mkd-field__control { min-height: 24px; background: var(--mkd-bg); box-shadow: var(--mkd-etched); }
+/* text keeps its spaces, as Motif's text widgets do */
+.mkd-pack-cde .mkd-field[data-kind="multiline"] .mkd-field__input { white-space: pre-wrap; }
+
+/* ---------- period rules (R-PACK-031, R-PACK-008.C31): the palette's colour sets and CDE's static colours, Motif's own controls ---------- */
+/* charts keep their series colours; a heat map's shades and a reaction's emoji are dithered from the palette */
+.mkd-pack-cde .mkd-chart rect[style*="color-mix"], .mkd-pack-cde .mkd-message__reactions { filter: var(--mkd-imagery); }
+.mkd-pack-cde :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
+/* avatars and tags: a framed box on the text colour set (no pastel hues) */
+.mkd-pack-cde :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-field-bg); --mkd-avatar-fg: var(--mkd-text-fg); border: 1px solid var(--mkd-bs); border-radius: 0; background: var(--mkd-field-bg); color: var(--mkd-text-fg); box-shadow: none; }
+/* calendar events and Gantt bars: framed boxes with a solid bar */
+.mkd-pack-cde .mkd-schedule__event { padding: 1px 3px; border: 1px solid var(--mkd-bs); border-left: 3px solid var(--mkd-ev); border-radius: 0; background: var(--mkd-field-bg); color: var(--mkd-text-fg); }
+.mkd-pack-cde .mkd-schedule__event > * { flex: none; color: var(--mkd-text-fg); }
+.mkd-pack-cde .mkd-gantt__bar { border: 1px solid var(--mkd-bs); border-radius: 0; background: var(--mkd-field-bg); }
+.mkd-pack-cde .mkd-stickynote:not([data-variant="card"]) { background: var(--mkd-note); color: #000000; border: 1px solid var(--mkd-bs); border-radius: 0; box-shadow: none; }
+.mkd-pack-cde .mkd-stickynote:not([data-variant="card"]) .mkd-stickynote__text { color: #000000; }
+.mkd-pack-cde .mkd-map__me { box-shadow: none; border: 2px solid var(--mkd-fg); }
+/* a segmented control is a Motif radio box: no track, a diamond before each option, filled with the select colour when set */
+.mkd-pack-cde .mkd-segmented .mkd-segmented__items { gap: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-cde .mkd-segmented .mkd-segmented__item { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; font-weight: 400; }
+.mkd-pack-cde .mkd-segmented .mkd-segmented__item::before { content: ""; flex: none; width: 11px; height: 11px; margin: 0 2px; box-sizing: border-box; border: 2px solid; border-color: var(--mkd-ts) var(--mkd-bs) var(--mkd-bs) var(--mkd-ts); rotate: 45deg; background: var(--mkd-bg); }
+.mkd-pack-cde .mkd-segmented .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-cde .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before { border-color: var(--mkd-bs) var(--mkd-ts) var(--mkd-ts) var(--mkd-bs); background: var(--mkd-toggle-on); }
+/* a switch is a Motif toggle button: a square bevelled box before its label, sunken and filled with the select colour when on */
+.mkd-pack-cde .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 8px; }
+.mkd-pack-cde .mkd-frame .mkd-toggle__track { width: 13px; height: 13px; box-sizing: border-box; border: 2px solid; border-color: var(--mkd-ts) var(--mkd-bs) var(--mkd-bs) var(--mkd-ts); border-radius: 0; background: var(--mkd-bg); box-shadow: none; }
+.mkd-pack-cde .mkd-frame .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { border-color: var(--mkd-bs) var(--mkd-ts) var(--mkd-ts) var(--mkd-bs); background: var(--mkd-toggle-on); }
+.mkd-pack-cde .mkd-frame .mkd-toggle__thumb { display: none; }
+/* a toast is a message box in the middle of the screen, framed in the active window's colour */
+.mkd-pack-cde .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-cde .mkd-frame .mkd-toast { padding: 12px 16px; border: 5px solid var(--mkd-act); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; outline: 1px solid var(--mkd-act-bs); }
+.mkd-pack-cde .mkd-frame .mkd-toast__action { padding: 3px 10px; border: 0; border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: var(--mkd-raised); font-weight: 400; text-transform: none; }
+.mkd-pack-cde .mkd-frame .mkd-toast__description { opacity: 1; }
+.mkd-pack-cde .mkd-frame .mkd-tooltip__bubble { border: 1px solid var(--mkd-fg); border-radius: 0; background: var(--mkd-note); color: #000000; box-shadow: none; }
+/* messages are framed boxes, mine in the select colour; rating stars in the foreground colour */
+.mkd-pack-cde .mkd-message__bubble { border: 1px solid var(--mkd-bs); border-radius: 0; background: var(--mkd-field-bg); color: var(--mkd-text-fg); }
+.mkd-pack-cde .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-sel); color: var(--mkd-fg); }
+.mkd-pack-cde .mkd-rating__star { color: var(--mkd-fg); }
+.mkd-pack-cde .mkd-rating__star:where([data-fill="empty"]) { color: var(--mkd-fg-3); }
+.mkd-pack-cde .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-sel); color: var(--mkd-fg); }
+/* an icon-only button whose icon is written as its word is a push button wide enough for the word */
+.mkd-pack-cde .mkd-frame .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 8px; }
+.mkd-pack-cde .mkd-button[data-icon-only="true"] :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { width: auto; height: auto; }
+/* a search field is a plain text field; a picture without an image a framed box holding its label */
+.mkd-pack-cde .mkd-field[data-el="SearchField"] .mkd-field__icon { display: none; }
+.mkd-pack-cde .mkd-image--placeholder { box-sizing: border-box; border: 1px solid var(--mkd-bs); background: var(--mkd-field-bg); }
+.mkd-pack-cde .mkd-frame .mkd-image { filter: var(--mkd-imagery); }
+/* chips and reactions are square, raised like every Motif button */
+.mkd-pack-cde .mkd-frame .mkd-chip { height: 22px; padding: 0 8px; border-radius: 0; border: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: var(--mkd-raised-1); }
+.mkd-pack-cde .mkd-frame .mkd-message__reactions > * { border-radius: 0; }
+/* Motif drew no round marks: status dots, step and timeline markers and counts are square */
+.mkd-pack-cde .mkd-frame :is(.mkd-boardcolumn__dot, .mkd-timelineitem__dot, .mkd-steps__marker, .mkd-avatar__status, .mkd-progress__marker, .mkd-boardcolumn__count, .mkd-badge) { border-radius: 0; }
+.mkd-pack-cde .mkd-frame .mkd-calendar__day[data-marked="true"]::after { border-radius: 0; }

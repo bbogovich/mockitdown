@@ -1,92 +1,392 @@
 # CDE (Solaris)
 
-The **cde** pack imitates the **Common Desktop Environment 1.x** as Sun shipped it on **Solaris 2.6
-to 9** (late 1990s): Motif widgets with thick two-pixel bevels (light top-left, dark bottom-right
-shadows), the **dtwm** window frame — a resize border with grooves marking the corner handles, the
-window-menu button on the left of the raised title bar and the minimise and maximise buttons on the
-right — and the **Front Panel** along the bottom of the screen, with the clock, calendar, File Manager,
-Text Editor and mail controls on the left, the four workspace buttons (One, Two, Three, Four) in the
-middle and printer, Style Manager, Application Manager, Help and Trash on the right.
+The **cde** pack imitates the **Common Desktop Environment 1.4** as Sun shipped it with **Solaris 8**
+(2000): Motif widgets with thick two-pixel bevels (light top-left, dark bottom-right shadows), the
+**dtwm** window frame — a resize border with grooves marking the corner handles, the window-menu button
+on the left of the raised title bar and the minimise and maximise buttons on the right — the
+**Front Panel** along the bottom of the screen and the Solaris backdrop behind everything. The Front Panel
+holds the Links, Calendar, Files, Text Editor and Mail controls on the left, each below its subpanel arrow,
+the workspace switch in the middle (the lock, the four workspace buttons One to Four, the busy light and
+Exit) and the Printer, Style Manager, Applications, Help and Trash controls on the right, between a handle
+at each end.
 
-Colours follow the Solaris default palette: a slate blue-grey `#AEB2C3` for window backgrounds with
-`#E2E4EC` / `#626578` bevel shadows, `#9397A5` as the select colour (armed buttons, set toggles,
-selected list items, scale troughs), a lighter `#C6CAD6` behind text and lists, the maroon `#B24D7A`
-frame of the active window and a teal backdrop. The dark appearance switches to CDE's **Charcoal**
-palette with its teal `#87B4B0` active frame. Text uses `Helvetica`, `"Lucida Sans"`, Arial.
+The screen is a Sun workstation's 1152 × 900 display in 256 colours. CDE gave its desktop eight
+*colour sets*, each a background with its foreground, top and bottom shadows and select colour, and
+drew its icons in eight static colours and eight greys; the pack paints only those colours, as
+toastytech's Solaris 8 screenshots show them: the slate window background with its bevel shadows, the
+select colour behind armed buttons, set toggles and the File Manager's icons, the cream text background,
+the maroon frame of the active window, the workspace buttons' blue and the purple backdrop. The dark
+appearance switches to a Charcoal palette with a teal active frame. The pack draws its own icons in CDE's
+pixel style — the Front Panel's, the File Manager's folders and files, the Style Manager's settings and the
+Motif message symbols — and writes other icons as their words; pictures are dithered to the palette. Shared
+examples are drawn with Motif's own controls: a segmented control as a radio box with diamonds, a switch as a
+toggle button, a search field as a plain text field and a toast as a message box in the middle of the
+screen. The default backdrop tiles the embossed Solaris logo, drawn in the pack's own stylesheet (see the
+trademarks notice on the [reference page](../reference/cde.md)); all documents and mail are invented.
 
 [Select it](../tour.md#choosing-a-pack) with `import CDE` (also `Motif`, `Solaris`) or `pack="cde"`. Elements use the Motif class
 names — `XmMainWindow`, `XmMenuBar`, `XmCascadeButton`, `XmPulldownMenu`, `XmPushButton`
 (`.showAsDefault()`), `XmToggleButton` (square), `XmRadioButton` / `XmRadioBox` (diamond),
 `XmTextField`, `XmScrolledText`, `XmScale`, `XmScrollBar`, `XmList` / `XmScrolledList`, `XmOptionMenu`,
 `XmComboBox`, `XmFrame`, `XmSeparator`, `XmErrorDialog`, `XmWarningDialog`, `XmQuestionDialog` — and
-CDE's own `DtWindow`, `Workspace`, `FrontPanel`, `FrontPanelControl`, `WorkspaceSwitch`,
-`WorkspaceButton`, `DtIcon`, `DtIconGrid`, `DtIconButton`, `DtSpinBox`, `DtComboBox` and `DtTerm`. Icons
-accept CDE action names such as `"Dtfile"`, `"Dtpad"`, `"Dtmail"`, `"Dtcm"` and `"Dtprint"`. The
+CDE's own `Workspace`, `DtWindow`, `DtWindowIcon`, `FrontPanel`, `FrontPanelControl`, `WorkspaceSwitch`,
+`WorkspaceButton`, `SwitchControl`, `DtIcon`, `DtIconGrid`, `IconPath`, `DtIconButton`, `DtSpinBox`,
+`DtComboBox`, `DtTerm`, the Calendar's `CalendarMonth` and `CalendarDay`, and `SolarisLogo`. Icons accept
+CDE action names such as `"Dtfile"`, `"Dtpad"`, `"Dtmail"`, `"Dtcm"` and `"Dtprint"`. The
 `StandardFrontPanel`, `MainWindow` and `SettingRow` components live in [`mockups/cde/desktop.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/cde/desktop.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ## The desktop
 
-Two windows on the workspace backdrop and the Front Panel below them. The callouts mark the dtwm
-window-menu button (#1), the minimise and maximise buttons (#2), a corner resize handle (#3), the
-workspace switch with the current workspace pressed in (#4) and a subpanel arrow above a Front Panel
-control (#5).
+The File Manager open on the home folder: its menus, the iconic path from `/` down to `dana`, the path,
+the folder's icons on the select colour with `budget.txt` selected, and the item count. The Terminal and the
+Calculator are minimised down the workspace's left edge; workspace One is current.
 
-```mockitdown source="true" chrome="none" title="CDE desktop" width="1152" height="820"
+```mockitdown pack="cde" source="true" device="desktop" chrome="none" title="CDE desktop" appearance="both"
+// The Common Desktop Environment of Solaris 8 on a Sun's 1152 x 900 screen: the Solaris backdrop, the Terminal and
+// the Calculator minimised down the workspace's left edge, the File Manager open on the home folder (its menus, the
+// iconic path from / down to dana, the path, the folder's icons on the select colour and the item count) and the
+// Front Panel along the bottom, the workspace switch between its controls with workspace One current.
 import CDE
-import "cde/desktop"
 
 Workspace {
-  VStack {
-    DtWindow("File Manager - /export/home/dana") {
-      MainWindow(menus: ["File", "Selected", "View", "Help"], status: "9 Items 2 Hidden") {
-        XmLabel("/export/home/dana").padding(6)
-        DtIconGrid {
-          DtIcon("..", icon: "folder")
-          DtIcon("Mail", icon: "folder")
-          DtIcon("projects", icon: "folder")
-          DtIcon("budget.txt", icon: "doc").selected()
-          DtIcon("notes.txt", icon: "doc")
-          DtIcon("report.ps", icon: "printer")
-          DtIcon("build.sh", icon: "app")
-          DtIcon("plan.cal", icon: "calendar")
+  DtWindowIcon("Terminal", icon: "terminal").position(x: 40, y: 46)
+  DtWindowIcon("Calculator", icon: "calculator").position(x: 40, y: 128)
+  DtWindow("File Manager - dana") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("File")
+        XmCascadeButton("Selected")
+        XmCascadeButton("View")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      IconPath {
+        DtIcon("/", icon: "folder")
+        DtIcon("export", icon: "folder")
+        DtIcon("home", icon: "folder")
+        DtIcon("dana", icon: "folder")
+      }
+      XmTextField(text: "/export/home/dana")
+      DtIconGrid {
+        DtIcon("..(go up)", icon: "goUp")
+        DtIcon("Mail", icon: "folder")
+        DtIcon("projects", icon: "folder")
+        DtIcon("survey", icon: "folder")
+        DtIcon("budget.txt", icon: "textFile").selected()
+        DtIcon("notes.txt", icon: "textFile")
+        DtIcon("plot.pm", icon: "image")
+        DtIcon("logo.bm", icon: "bitmap")
+        DtIcon("report.ps", icon: "document")
+        DtIcon("build.sh", icon: "executable")
+        DtIcon("regress", icon: "executable")
+      }
+      .frame(maxHeight: .infinity)
+      StatusLine {
+        XmLabel("11 Items 2 Hidden")
+      }
+    }
+  }
+  .frame(width: 640, height: 560)
+  .position(x: 560, y: 310)
+  FrontPanel {
+    FrontPanelControl("Links", icon: "globe")
+    FrontPanelControl("Calendar", icon: "calendar")
+    FrontPanelControl("Files", icon: "homeFolder")
+    FrontPanelControl("Text Editor", icon: "textEditor")
+    FrontPanelControl("Mail", icon: "mailbox")
+    WorkspaceSwitch {
+      SwitchControl("Lock", icon: "lock")
+      WorkspaceButton("One").selected()
+      WorkspaceButton("Two")
+      SwitchControl("Busy", icon: "globe")
+      Spacer()
+      WorkspaceButton("Three")
+      WorkspaceButton("Four")
+      SwitchControl("Exit", icon: "exit")
+    }
+    FrontPanelControl("Printer", icon: "printer")
+    FrontPanelControl("Style Manager", icon: "styleManager")
+    FrontPanelControl("Applications", icon: "appManager")
+    FrontPanelControl("Help", icon: "help")
+    FrontPanelControl("Trash", icon: "trash")
+  }
+}
+```
+
+## Applications running
+
+The Text Editor with a note, active in front of the Mailer reading the Inbox (its message list, buttons and
+message) and a Terminal where a build has just finished; the File Manager is minimised.
+
+```mockitdown pack="cde" source="true" device="desktop" chrome="none" title="Text Editor, Mailer and Terminal" appearance="both"
+// The Solaris 8 CDE desktop with applications running: a Terminal where a build has just finished and the Mailer
+// reading the Inbox (its menus, the message list, the buttons and the message) inactive behind the Text Editor, which
+// is active with a note open; the File Manager minimised at the top of the workspace's left edge.
+import CDE
+
+Workspace {
+  DtWindowIcon("File Manager", icon: "homeFolder").position(x: 40, y: 46)
+  DtWindow("Terminal") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("Window")
+        XmCascadeButton("Edit")
+        XmCascadeButton("Options")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      DtTerm("""
+      kestrel% cd projects/survey
+      kestrel% make
+      cc -O -c survey.c
+      cc -O -c regions.c
+      cc -o survey survey.o regions.o -lm
+      kestrel% ./survey -r north data/1101.dat
+      north: 412 responses, 37 regions
+      kestrel%
+      """)
+      .frame(maxHeight: .infinity)
+    }
+  }
+  .frame(width: 560, height: 330)
+  .position(x: 420, y: 205)
+  .variant(.inactive)
+  DtWindow("Mailer - Inbox") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("Mailbox")
+        XmCascadeButton("Message")
+        XmCascadeButton("Edit")
+        XmCascadeButton("Attachments")
+        XmCascadeButton("View")
+        XmCascadeButton("Compose")
+        XmCascadeButton("Move")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      Table(columns: ["Sender", "Subject", "Date and Time", "Size"],
+            rows: [["lee", "Field office plots", "Thu Nov 15 09:12", "42/1830"],
+                   ["root", "Patch window Saturday", "Thu Nov 15 08:40", "18/612"],
+                   ["mara", "Re: Ultra 10 for printing", "Wed Nov 14 17:05", "31/1204"],
+                   ["kim", "Survey regions, north", "Wed Nov 14 11:47", "57/2551"],
+                   ["lee", "Lunch on Friday?", "Tue Nov 13 12:20", "12/402"],
+                   ["facilities", "Room 4 projector", "Mon Nov 12 15:33", "22/877"]])
+        .padding(4)
+      HStack(spacing: 8) {
+        XmPushButton("Delete")
+        XmPushButton("Next")
+        XmPushButton("Previous")
+        XmPushButton("Reply to Sender")
+        XmPushButton("Print One")
+      }
+      .padding(.horizontal, 6)
+      XmScrolledText(text: "From: lee@kestrel\nTo: dana@kestrel\nSubject: Field office plots\n\nDana,\n\nThe plots for the north regions are in ~lee/plots.\nCan you check them before they go out on Friday?\n\nLee", rows: 9)
+        .padding(4)
+        .frame(maxHeight: .infinity)
+      StatusLine {
+        XmLabel("6 messages, 2 new")
+      }
+    }
+  }
+  .frame(width: 660, height: 500)
+  .position(x: 730, y: 330)
+  .variant(.inactive)
+  DtWindow("Text Editor - notes.txt") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("File")
+        XmCascadeButton("Edit")
+        XmCascadeButton("Format")
+        XmCascadeButton("Options")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      XmScrolledText(text: "Survey follow-up, week 46\n\n- Re-run the regional summaries on kestrel\n- Mail the plots to the field office before Friday\n- Ask facilities about the second Ultra 10\n- Back up /export/home before the patch window\n\nOpen questions:\n  Do we keep the old SPARCstation for printing?", rows: 12)
+        .padding(4)
+        .frame(maxHeight: .infinity)
+    }
+  }
+  .frame(width: 540, height: 390)
+  .position(x: 480, y: 580)
+  FrontPanel {
+    FrontPanelControl("Links", icon: "globe")
+    FrontPanelControl("Calendar", icon: "calendar")
+    FrontPanelControl("Files", icon: "homeFolder")
+    FrontPanelControl("Text Editor", icon: "textEditor")
+    FrontPanelControl("Mail", icon: "mailbox")
+    WorkspaceSwitch {
+      SwitchControl("Lock", icon: "lock")
+      WorkspaceButton("One").selected()
+      WorkspaceButton("Two")
+      SwitchControl("Busy", icon: "globe")
+      Spacer()
+      WorkspaceButton("Three")
+      WorkspaceButton("Four")
+      SwitchControl("Exit", icon: "exit")
+    }
+    FrontPanelControl("Printer", icon: "printer")
+    FrontPanelControl("Style Manager", icon: "styleManager")
+    FrontPanelControl("Applications", icon: "appManager")
+    FrontPanelControl("Help", icon: "help")
+    FrontPanelControl("Trash", icon: "trash")
+  }
+}
+```
+
+## Calendar
+
+The Calendar's month view with the day's appointments and the 14th selected, in front of the Style
+Manager's row of settings.
+
+```mockitdown pack="cde" source="true" device="desktop" chrome="none" title="Calendar"
+// Solaris 8 CDE's Calendar showing November 2001 (the Calendar's menus, the arrows either side of Today, the Day,
+// Week, Month and Year views with Month chosen, the month's squares with their appointments, the 14th selected)
+// active in front of the Style Manager's row of settings.
+import CDE
+
+Workspace {
+  DtWindow("Style Manager") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("File")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      HStack(spacing: 4) {
+        DtIconButton("Color", icon: "Dtcolor")
+        DtIconButton("Font", icon: "Dtfont")
+        DtIconButton("Backdrop", icon: "Dtbackdrop")
+        DtIconButton("Keyboard", icon: "Dtkeyboard")
+        DtIconButton("Mouse", icon: "Dtmouse")
+        DtIconButton("Beep", icon: "Dtbeep")
+        DtIconButton("Screen", icon: "Dtscreen")
+        DtIconButton("Window", icon: "Dtwindow")
+        DtIconButton("Startup", icon: "Dtstartup")
+      }
+      .padding(6)
+    }
+  }
+  .frame(width: 760, height: 150)
+  .position(x: 520, y: 100)
+  .variant(.inactive)
+  DtWindow("Calendar : dana@kestrel") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("File")
+        XmCascadeButton("Edit")
+        XmCascadeButton("View")
+        XmCascadeButton("Browse")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      HStack(spacing: 6) {
+        Spacer()
+        XmArrowButton("left")
+        XmPushButton("Today")
+        XmArrowButton("right")
+        Spacer()
+        XmPushButton("Day")
+        XmPushButton("Week")
+        XmPushButton("Month").selected()
+        XmPushButton("Year")
+      }
+      .padding(6)
+      XmLabel("November 2001").padding(.leading, 12)
+      CalendarMonth {
+        XmLabel("Sun")
+        XmLabel("Mon")
+        XmLabel("Tue")
+        XmLabel("Wed")
+        XmLabel("Thu")
+        XmLabel("Fri")
+        XmLabel("Sat")
+        CalendarDay()
+        CalendarDay()
+        CalendarDay()
+        CalendarDay()
+        CalendarDay("1")
+        CalendarDay("2") {
+          Text("16:00 Seminar")
         }
-        .frame(maxHeight: .infinity)
+        CalendarDay("3")
+        CalendarDay("4")
+        CalendarDay("5") {
+          Text("9:00 Staff")
+        }
+        CalendarDay("6")
+        CalendarDay("7")
+        CalendarDay("8") {
+          Text("14:00 Budget")
+        }
+        CalendarDay("9")
+        CalendarDay("10")
+        CalendarDay("11")
+        CalendarDay("12") {
+          Text("9:00 Staff")
+        }
+        CalendarDay("13")
+        CalendarDay("14") {
+          Text("10:30 Dentist")
+          Text("15:00 Lee")
+        }
+        .selected()
+        CalendarDay("15")
+        CalendarDay("16") {
+          Text("Plots due")
+        }
+        CalendarDay("17")
+        CalendarDay("18")
+        CalendarDay("19") {
+          Text("9:00 Staff")
+        }
+        CalendarDay("20")
+        CalendarDay("21")
+        CalendarDay("22") {
+          Text("Thanksgiving")
+        }
+        CalendarDay("23")
+        CalendarDay("24")
+        CalendarDay("25")
+        CalendarDay("26") {
+          Text("9:00 Staff")
+        }
+        CalendarDay("27") {
+          Text("Survey report")
+        }
+        CalendarDay("28")
+        CalendarDay("29")
+        CalendarDay("30") {
+          Text("Patch window")
+        }
+        CalendarDay()
       }
+      .frame(maxHeight: .infinity)
     }
-    .variant(.inactive)
-    .frame(width: 520, height: 400)
   }
-  .padding(.leading, 40)
-  .padding(.top, 30)
-
-  VStack {
-    DtWindow("Terminal") {
-      MainWindow(menus: ["Window", "Edit", "Options", "Help"]) {
-        DtTerm("""
-        $ uname -a
-        SunOS kestrel 5.8 Generic_108528-13 sun4u sparc SUNW,Ultra-5_10
-        $ cd projects/survey
-        $ ls
-        Makefile   README     data/      survey.c   survey.h
-        $ make
-        cc -O -c survey.c
-        cc -o survey survey.o -lm
-        $
-        """)
-        .frame(maxHeight: .infinity)
-      }
+  .frame(width: 640, height: 600)
+  .position(x: 610, y: 480)
+  FrontPanel {
+    FrontPanelControl("Links", icon: "globe")
+    FrontPanelControl("Calendar", icon: "calendar")
+    FrontPanelControl("Files", icon: "homeFolder")
+    FrontPanelControl("Text Editor", icon: "textEditor")
+    FrontPanelControl("Mail", icon: "mailbox")
+    WorkspaceSwitch {
+      SwitchControl("Lock", icon: "lock")
+      WorkspaceButton("One").selected()
+      WorkspaceButton("Two")
+      SwitchControl("Busy", icon: "globe")
+      Spacer()
+      WorkspaceButton("Three")
+      WorkspaceButton("Four")
+      SwitchControl("Exit", icon: "exit")
     }
-    .frame(width: 560, height: 330)
-    .callout(1, alignment: .topLeading)
-    .callout(2, alignment: .topTrailing)
-    .callout(3, alignment: .bottomTrailing)
+    FrontPanelControl("Printer", icon: "printer")
+    FrontPanelControl("Style Manager", icon: "styleManager")
+    FrontPanelControl("Applications", icon: "appManager")
+    FrontPanelControl("Help", icon: "help")
+    FrontPanelControl("Trash", icon: "trash")
   }
-  .padding(.leading, 500)
-  .padding(.top, 200)
-
-  StandardFrontPanel(workspace: "One")
-    .callout(4, alignment: .top)
-    .callout(5, alignment: .topTrailing)
 }
 ```
 
@@ -189,7 +489,7 @@ XmForm {
           XmListItem("SouthWest")
         }
         .frame(height: 150)
-        ColorSwatches(colors: ["#b24d7a", "#aeb2c3", "#9397a5", "#c6cad6", "#4992a7", "#c6b2a8", "#7e95b8", "#b7878d"], selection: 0)
+        ColorSwatches(colors: ["#b54a7b", "#adb5c6", "#9494a5", "#fff7ef", "#63639c", "#524a8c", "#5a636b", "#dedee7"], selection: 0)
       }
       XmFrame("Window focus") {
         DtComboBox(items: ["Click In Window", "Point In Window"], selection: "Click In Window")

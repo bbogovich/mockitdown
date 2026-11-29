@@ -1,5 +1,10 @@
-// cde own elements: XmLabel, XmList, XmListItem, XmMainWindow, XmMenuBar, XmMenuItem, XmMessageBox, XmNotebook, XmOptionMenu, XmPanedWindow, XmPopupMenu, XmPulldownMenu
+// cde own elements: XmDrawingArea, XmErrorDialog, XmForm, XmFrame, XmInformationDialog, XmLabel, XmList, XmListItem, XmMainWindow, XmMenuBar, XmMenuItem, XmMessageBox
 VStack(alignment: .leading, spacing: 12) {
+  XmDrawingArea() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+  XmErrorDialog("Title") { Text("Content"); Button("Action") }
+  XmForm() { Text("Content"); Button("Action") }
+  XmFrame("Title") { Text("Content"); Button("Action") }
+  XmInformationDialog("Title") { Text("Content"); Button("Action") }
   XmLabel("Content")
   XmList() { Text("First item"); Text("Second item") }
   XmListItem("Title")
@@ -7,10 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   XmMenuBar() { Button("Save"); Button("Share") }
   XmMenuItem("Label")
   XmMessageBox("Title") { Text("Content"); Button("Action") }
-  XmNotebook() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  XmOptionMenu("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  XmPanedWindow() { Text("Content"); Button("Action") }
-  XmPopupMenu() { Button("Open"); Button("Save"); Divider(); Button("Close") }
-  XmPulldownMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
 }
 .padding()

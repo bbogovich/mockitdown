@@ -1,8 +1,8 @@
 {
  "id": "cde",
  "name": "CDE (Solaris)",
- "framework": "Common Desktop Environment 1.x on Solaris 2.6–9 · Motif 1.2/2.1 · dtwm",
- "version": "CDE 1.3–1.5 (Solaris default palette)",
+ "framework": "Common Desktop Environment 1.4 on Solaris 8 · Motif 2.1 · dtwm",
+ "version": "CDE 1.4 (Solaris 8, the Solaris default palette)",
  "modules": [
   "CDE",
   "Motif",
@@ -11,8 +11,35 @@
  "device": "desktop",
  "chrome": "window",
  "group": "Retro",
- "trademarks": null,
+ "trademarks": "Sun, Sun Microsystems, Solaris and the Solaris logo are trademarks of Oracle and/or its affiliates.",
  "elements": [
+  {
+   "name": "CalendarDay",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A day's square in CalendarMonth: its number in a small raised box, its appointments below; CalendarDay() an empty square, .selected() the day shown",
+   "own": true,
+   "sample": "CalendarDay(\"12\") {\n  Text(\"9:00 Staff\")\n  Text(\"14:30 Dentist\")\n}\n.frame(width: 90, height: 70)",
+   "variants_sample": null
+  },
+  {
+   "name": "CalendarMonth",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "columns": 7,
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "Calendar's month view: the seven day names (XmLabel) and a CalendarDay for each square",
+   "own": true,
+   "sample": "CalendarMonth() {\n  XmLabel(\"Sun\")\n  XmLabel(\"Mon\")\n  XmLabel(\"Tue\")\n  XmLabel(\"Wed\")\n  XmLabel(\"Thu\")\n  XmLabel(\"Fri\")\n  XmLabel(\"Sat\")\n  CalendarDay(\"1\")\n  CalendarDay(\"2\")\n  CalendarDay(\"3\") { Text(\"9:00 Staff\") }\n  CalendarDay(\"4\")\n  CalendarDay(\"5\").selected()\n  CalendarDay(\"6\")\n  CalendarDay(\"7\")\n}\n.frame(width: 300)",
+   "variants_sample": null
+  },
   {
    "name": "DtComboBox",
    "role": "select",
@@ -110,10 +137,23 @@
     "active",
     "inactive"
    ],
-   "doc": "A dtwm-framed window inside a Workspace (resize border, window-menu button, minimise/maximise); .variant(.inactive)",
+   "doc": "A dtwm-framed window inside a Workspace (resize border, window-menu button, title, minimise and maximise), its frame in the active colour set; .variant(.inactive) for the others",
    "own": true,
    "sample": "DtWindow(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DtWindow(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DtWindow(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "DtWindowIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A minimised window: its icon in a raised square with the window's name below, down the workspace's left edge",
+   "own": true,
+   "sample": "DtWindowIcon(\"Terminal\", icon: \"Dtterm\")",
+   "variants_sample": null
   },
   {
    "name": "FrontPanel",
@@ -123,9 +163,9 @@
     "variant": "frontpanel"
    },
    "variants": [],
-   "doc": "The CDE Front Panel along the bottom of the screen",
+   "doc": "The CDE Front Panel: a handle at each end (the minimise button above the left one, the window menu above the right one), its controls with their subpanel arrows and the WorkspaceSwitch in the middle",
    "own": true,
-   "sample": "FrontPanel() { Button(\"Save\"); Button(\"Share\") }",
+   "sample": "FrontPanel() {\n  FrontPanelControl(\"Calendar\", icon: \"Dtcm\")\n  FrontPanelControl(\"Mail\", icon: \"Dtmail\")\n  FrontPanelControl(\"Trash\", icon: \"Dttrash\")\n}",
    "variants_sample": null
   },
   {
@@ -138,7 +178,7 @@
     "variant": "fpcontrol"
    },
    "variants": [],
-   "doc": "A Front Panel control (icon:) with the subpanel arrow above it",
+   "doc": "A Front Panel control (icon:) below its subpanel arrow; the label names it for readers",
    "own": true,
    "sample": "FrontPanelControl(\"Label\")",
    "variants_sample": null
@@ -156,6 +196,36 @@
    "doc": "A Front Panel control without a subpanel (e.g. the clock)",
    "own": true,
    "sample": "FrontPanelIcon(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IconPath",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "alignment": "top",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The File Manager's iconic path: a folder icon for each folder from / down to the current one, joined by lines",
+   "own": true,
+   "sample": "IconPath() {\n  DtIcon(\"/\", icon: \"folder\")\n  DtIcon(\"export\", icon: \"folder\")\n  DtIcon(\"home\", icon: \"folder\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "SolarisLogo",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "name": "solarisLogo",
+    "variant": "logo"
+   },
+   "variants": [],
+   "doc": "The Solaris logo of the default backdrop (the sun rising over its swoosh and the word SOLARIS), masked from SVG in the pack stylesheet",
+   "own": true,
+   "sample": "SolarisLogo().frame(width: 113, height: 88)",
    "variants_sample": null
   },
   {
@@ -194,7 +264,7 @@
     "alignment": "topLeading"
    },
    "variants": [],
-   "doc": "The workspace backdrop; place windows with .padding and the FrontPanel with .frame(maxHeight: .infinity, alignment: .bottom)",
+   "doc": "The workspace filling the screen: the Solaris backdrop (the embossed Solaris logo tiled over the workspace colour); place windows and icons with .position(x:y:); an unpositioned FrontPanel stands centred along the bottom",
    "own": true,
    "sample": "Workspace() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -209,7 +279,7 @@
     "variant": "workspace"
    },
    "variants": [],
-   "doc": "A workspace button; .selected() for the current workspace; .color(.ws2) etc.",
+   "doc": "A workspace button in the workspace buttons' colour set; .selected() presses in the current workspace",
    "own": true,
    "sample": "WorkspaceButton(\"Label\")",
    "variants_sample": null
@@ -219,13 +289,13 @@
    "role": "grid",
    "params": [],
    "defaults": {
-    "columns": 2,
+    "columns": 4,
     "spacing": 3
    },
    "variants": [],
-   "doc": "The workspace switch in the middle of the Front Panel",
+   "doc": "The workspace switch in the middle of the Front Panel, four columns: the lock, two workspace buttons and the busy light, then a Spacer, two more buttons and Exit",
    "own": true,
-   "sample": "WorkspaceSwitch() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "WorkspaceSwitch() {\n  SwitchControl(\"Lock\", icon: \"Dtlock\")\n  WorkspaceButton(\"One\").selected()\n  WorkspaceButton(\"Two\")\n  SwitchControl(\"Busy\", icon: \"Dtbusy\")\n  Spacer()\n  WorkspaceButton(\"Three\")\n  WorkspaceButton(\"Four\")\n  SwitchControl(\"Exit\", icon: \"Dtexit\")\n}\n.frame(width: 290)",
    "variants_sample": null
   },
   {

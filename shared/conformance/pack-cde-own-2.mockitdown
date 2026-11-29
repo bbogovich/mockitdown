@@ -1,16 +1,30 @@
-// cde own elements: Workspace, WorkspaceButton, WorkspaceSwitch, XmArrowButton, XmCascadeButton, XmComboBox, XmDialogShell, XmDrawingArea, XmErrorDialog, XmForm, XmFrame, XmInformationDialog
+// cde own elements: FrontPanelIcon, IconPath, SolarisLogo, StatusLine, SwitchControl, Workspace, WorkspaceButton, WorkspaceSwitch, XmArrowButton, XmCascadeButton, XmComboBox, XmDialogShell
 VStack(alignment: .leading, spacing: 12) {
+  FrontPanelIcon("Label")
+  IconPath() {
+  DtIcon("/", icon: "folder")
+  DtIcon("export", icon: "folder")
+  DtIcon("home", icon: "folder")
+}
+  SolarisLogo().frame(width: 113, height: 88)
+  StatusLine() { Button("Save"); Button("Share") }
+  SwitchControl("Label")
   Workspace() { Text("Content"); Button("Action") }
   WorkspaceButton("Label")
-  WorkspaceSwitch() { Text("Content"); Button("Action") }
+  WorkspaceSwitch() {
+  SwitchControl("Lock", icon: "Dtlock")
+  WorkspaceButton("One").selected()
+  WorkspaceButton("Two")
+  SwitchControl("Busy", icon: "Dtbusy")
+  Spacer()
+  WorkspaceButton("Three")
+  WorkspaceButton("Four")
+  SwitchControl("Exit", icon: "Dtexit")
+}
+.frame(width: 290)
   XmArrowButton()
   XmCascadeButton("Label")
   XmComboBox("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   XmDialogShell("Title") { Text("Content"); Button("Action") }
-  XmDrawingArea() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
-  XmErrorDialog("Title") { Text("Content"); Button("Action") }
-  XmForm() { Text("Content"); Button("Action") }
-  XmFrame("Title") { Text("Content"); Button("Action") }
-  XmInformationDialog("Title") { Text("Content"); Button("Action") }
 }
 .padding()

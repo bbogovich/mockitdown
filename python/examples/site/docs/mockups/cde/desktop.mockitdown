@@ -14,17 +14,16 @@ struct StandardFrontPanel: View {
       FrontPanelControl("Home", icon: "Dtfile")
       FrontPanelControl("Editor", icon: "Dtpad")
       FrontPanelControl("Mail", icon: "Dtmail")
-      HStack(spacing: 4) {
-        VStack(spacing: 4) {
-          SwitchControl(icon: "Dtlock")
-          SwitchControl(icon: "Dtbusy")
-        }
-        WorkspaceSwitch {
-          ForEach(["One", "Two", "Three", "Four"]) { w in WorkspaceButton(w).selected(w == workspace) }
-        }
-        SwitchControl(icon: "Dtexit")
+      WorkspaceSwitch {
+        SwitchControl("Lock", icon: "Dtlock")
+        WorkspaceButton("One").selected(workspace == "One")
+        WorkspaceButton("Two").selected(workspace == "Two")
+        SwitchControl("Busy", icon: "Dtbusy")
+        Spacer()
+        WorkspaceButton("Three").selected(workspace == "Three")
+        WorkspaceButton("Four").selected(workspace == "Four")
+        SwitchControl("Exit", icon: "Dtexit")
       }
-      .padding(.horizontal, 4)
       FrontPanelControl("Printer", icon: "Dtprint")
       FrontPanelControl("Style", icon: "Dtstyle")
       FrontPanelControl("Apps", icon: "Dtappmgr")

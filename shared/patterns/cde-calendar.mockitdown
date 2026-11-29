@@ -1,0 +1,149 @@
+// Solaris 8 CDE's Calendar showing November 2001 (the Calendar's menus, the arrows either side of Today, the Day,
+// Week, Month and Year views with Month chosen, the month's squares with their appointments, the 14th selected)
+// active in front of the Style Manager's row of settings.
+import CDE
+
+Workspace {
+  DtWindow("Style Manager") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("File")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      HStack(spacing: 4) {
+        DtIconButton("Color", icon: "Dtcolor")
+        DtIconButton("Font", icon: "Dtfont")
+        DtIconButton("Backdrop", icon: "Dtbackdrop")
+        DtIconButton("Keyboard", icon: "Dtkeyboard")
+        DtIconButton("Mouse", icon: "Dtmouse")
+        DtIconButton("Beep", icon: "Dtbeep")
+        DtIconButton("Screen", icon: "Dtscreen")
+        DtIconButton("Window", icon: "Dtwindow")
+        DtIconButton("Startup", icon: "Dtstartup")
+      }
+      .padding(6)
+    }
+  }
+  .frame(width: 760, height: 150)
+  .position(x: 520, y: 100)
+  .variant(.inactive)
+  DtWindow("Calendar : dana@kestrel") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("File")
+        XmCascadeButton("Edit")
+        XmCascadeButton("View")
+        XmCascadeButton("Browse")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      HStack(spacing: 6) {
+        Spacer()
+        XmArrowButton("left")
+        XmPushButton("Today")
+        XmArrowButton("right")
+        Spacer()
+        XmPushButton("Day")
+        XmPushButton("Week")
+        XmPushButton("Month").selected()
+        XmPushButton("Year")
+      }
+      .padding(6)
+      XmLabel("November 2001").padding(.leading, 12)
+      CalendarMonth {
+        XmLabel("Sun")
+        XmLabel("Mon")
+        XmLabel("Tue")
+        XmLabel("Wed")
+        XmLabel("Thu")
+        XmLabel("Fri")
+        XmLabel("Sat")
+        CalendarDay()
+        CalendarDay()
+        CalendarDay()
+        CalendarDay()
+        CalendarDay("1")
+        CalendarDay("2") {
+          Text("16:00 Seminar")
+        }
+        CalendarDay("3")
+        CalendarDay("4")
+        CalendarDay("5") {
+          Text("9:00 Staff")
+        }
+        CalendarDay("6")
+        CalendarDay("7")
+        CalendarDay("8") {
+          Text("14:00 Budget")
+        }
+        CalendarDay("9")
+        CalendarDay("10")
+        CalendarDay("11")
+        CalendarDay("12") {
+          Text("9:00 Staff")
+        }
+        CalendarDay("13")
+        CalendarDay("14") {
+          Text("10:30 Dentist")
+          Text("15:00 Lee")
+        }
+        .selected()
+        CalendarDay("15")
+        CalendarDay("16") {
+          Text("Plots due")
+        }
+        CalendarDay("17")
+        CalendarDay("18")
+        CalendarDay("19") {
+          Text("9:00 Staff")
+        }
+        CalendarDay("20")
+        CalendarDay("21")
+        CalendarDay("22") {
+          Text("Thanksgiving")
+        }
+        CalendarDay("23")
+        CalendarDay("24")
+        CalendarDay("25")
+        CalendarDay("26") {
+          Text("9:00 Staff")
+        }
+        CalendarDay("27") {
+          Text("Survey report")
+        }
+        CalendarDay("28")
+        CalendarDay("29")
+        CalendarDay("30") {
+          Text("Patch window")
+        }
+        CalendarDay()
+      }
+      .frame(maxHeight: .infinity)
+    }
+  }
+  .frame(width: 640, height: 600)
+  .position(x: 610, y: 480)
+  FrontPanel {
+    FrontPanelControl("Links", icon: "globe")
+    FrontPanelControl("Calendar", icon: "calendar")
+    FrontPanelControl("Files", icon: "homeFolder")
+    FrontPanelControl("Text Editor", icon: "textEditor")
+    FrontPanelControl("Mail", icon: "mailbox")
+    WorkspaceSwitch {
+      SwitchControl("Lock", icon: "lock")
+      WorkspaceButton("One").selected()
+      WorkspaceButton("Two")
+      SwitchControl("Busy", icon: "globe")
+      Spacer()
+      WorkspaceButton("Three")
+      WorkspaceButton("Four")
+      SwitchControl("Exit", icon: "exit")
+    }
+    FrontPanelControl("Printer", icon: "printer")
+    FrontPanelControl("Style Manager", icon: "styleManager")
+    FrontPanelControl("Applications", icon: "appManager")
+    FrontPanelControl("Help", icon: "help")
+    FrontPanelControl("Trash", icon: "trash")
+  }
+}

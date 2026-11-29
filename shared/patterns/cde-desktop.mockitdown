@@ -1,0 +1,69 @@
+// The Common Desktop Environment of Solaris 8 on a Sun's 1152 x 900 screen: the Solaris backdrop, the Terminal and
+// the Calculator minimised down the workspace's left edge, the File Manager open on the home folder (its menus, the
+// iconic path from / down to dana, the path, the folder's icons on the select colour and the item count) and the
+// Front Panel along the bottom, the workspace switch between its controls with workspace One current.
+import CDE
+
+Workspace {
+  DtWindowIcon("Terminal", icon: "terminal").position(x: 40, y: 46)
+  DtWindowIcon("Calculator", icon: "calculator").position(x: 40, y: 128)
+  DtWindow("File Manager - dana") {
+    XmMainWindow {
+      XmMenuBar {
+        XmCascadeButton("File")
+        XmCascadeButton("Selected")
+        XmCascadeButton("View")
+        Spacer()
+        XmCascadeButton("Help")
+      }
+      IconPath {
+        DtIcon("/", icon: "folder")
+        DtIcon("export", icon: "folder")
+        DtIcon("home", icon: "folder")
+        DtIcon("dana", icon: "folder")
+      }
+      XmTextField(text: "/export/home/dana")
+      DtIconGrid {
+        DtIcon("..(go up)", icon: "goUp")
+        DtIcon("Mail", icon: "folder")
+        DtIcon("projects", icon: "folder")
+        DtIcon("survey", icon: "folder")
+        DtIcon("budget.txt", icon: "textFile").selected()
+        DtIcon("notes.txt", icon: "textFile")
+        DtIcon("plot.pm", icon: "image")
+        DtIcon("logo.bm", icon: "bitmap")
+        DtIcon("report.ps", icon: "document")
+        DtIcon("build.sh", icon: "executable")
+        DtIcon("regress", icon: "executable")
+      }
+      .frame(maxHeight: .infinity)
+      StatusLine {
+        XmLabel("11 Items 2 Hidden")
+      }
+    }
+  }
+  .frame(width: 640, height: 560)
+  .position(x: 560, y: 310)
+  FrontPanel {
+    FrontPanelControl("Links", icon: "globe")
+    FrontPanelControl("Calendar", icon: "calendar")
+    FrontPanelControl("Files", icon: "homeFolder")
+    FrontPanelControl("Text Editor", icon: "textEditor")
+    FrontPanelControl("Mail", icon: "mailbox")
+    WorkspaceSwitch {
+      SwitchControl("Lock", icon: "lock")
+      WorkspaceButton("One").selected()
+      WorkspaceButton("Two")
+      SwitchControl("Busy", icon: "globe")
+      Spacer()
+      WorkspaceButton("Three")
+      WorkspaceButton("Four")
+      SwitchControl("Exit", icon: "exit")
+    }
+    FrontPanelControl("Printer", icon: "printer")
+    FrontPanelControl("Style Manager", icon: "styleManager")
+    FrontPanelControl("Applications", icon: "appManager")
+    FrontPanelControl("Help", icon: "help")
+    FrontPanelControl("Trash", icon: "trash")
+  }
+}

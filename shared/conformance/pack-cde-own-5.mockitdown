@@ -1,5 +1,10 @@
-// cde own elements: XmText, XmTextField, XmToggleButton, XmWarningDialog
+// cde own elements: XmScrolledList, XmScrolledText, XmScrolledWindow, XmSeparator, XmSpinBox, XmText, XmTextField, XmToggleButton, XmWarningDialog
 VStack(alignment: .leading, spacing: 12) {
+  XmScrolledList() { Text("First item"); Text("Second item") }
+  XmScrolledText("Label")
+  XmScrolledWindow() { Text("Content"); Button("Action") }
+  XmSeparator()
+  XmSpinBox("Label")
   XmText("Label")
   XmTextField("Label")
   XmToggleButton("Label")

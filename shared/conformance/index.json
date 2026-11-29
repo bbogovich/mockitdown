@@ -1981,6 +1981,10 @@
       "area": "macos9"
     },
     {
+      "name": "cde-screen",
+      "area": "cde"
+    },
+    {
       "name": "irix-screen",
       "area": "irix"
     },
