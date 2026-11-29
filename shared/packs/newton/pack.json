@@ -1,0 +1,668 @@
+{
+  "id": "newton",
+  "name": "Apple Newton",
+  "framework": "Newton OS 2.1 on the MessagePad 2000/2100 (Apple, 1997): the Notepad, the Extras drawer and the button bar on the 320 × 480 greyscale screen",
+  "version": "Newton OS 2.1",
+  "trademarks": "Apple, Newton, the Newton logo and MessagePad are trademarks of Apple Inc.",
+  "modules": [
+    "Newton",
+    "NewtonOS",
+    "NewtonScript"
+  ],
+  "device": "phone",
+  "chrome": {
+    "phone": "none",
+    "tablet": "none",
+    "desktop": "none",
+    "wide": "none"
+  },
+  "sizes": {
+    "phone": [
+      320,
+      480
+    ],
+    "tablet": [
+      480,
+      320
+    ],
+    "desktop": [
+      480,
+      320
+    ],
+    "wide": [
+      480,
+      320
+    ]
+  },
+  "tokens": {
+    "light": {
+      "bg": "#c8ccbe",
+      "surface": "#c8ccbe",
+      "surface-2": "#c8ccbe",
+      "surface-3": "#a5a89d",
+      "fg": "#1a1a1a",
+      "fg-2": "#3d3e3b",
+      "fg-3": "#60615c",
+      "border": "#1a1a1a",
+      "divider": "#1a1a1a",
+      "accent": "#1a1a1a",
+      "on-accent": "#c8ccbe",
+      "accent-soft": "#a5a89d",
+      "danger": "#1a1a1a",
+      "warning": "#1a1a1a",
+      "success": "#1a1a1a",
+      "info": "#1a1a1a",
+      "field-bg": "#c8ccbe",
+      "field-border": "#1a1a1a",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "4px",
+      "radius-m": "6px",
+      "radius-l": "8px",
+      "radius-xl": "10px",
+      "radius-pill": "10px",
+      "font": "\"Espy Sans\", \"Espy\", Geneva, Verdana, \"DejaVu Sans\", sans-serif",
+      "font-mono": "Monaco, Menlo, Consolas, \"Courier New\", monospace",
+      "font-ink": "\"Bradley Hand\", \"Segoe Print\", \"Comic Sans MS\", \"Chalkboard SE\", cursive",
+      "font-size": "12px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "22px",
+      "gap": "6px",
+      "pad": "6px",
+      "chrome-bg": "#c8ccbe",
+      "chrome-fg": "#1a1a1a",
+      "fs-display": "22px",
+      "fw-display": "700",
+      "fs-largeTitle": "18px",
+      "fw-largeTitle": "700",
+      "fs-title": "16px",
+      "fw-title": "700",
+      "fs-title2": "14px",
+      "fw-title2": "700",
+      "fs-title3": "13px",
+      "fw-title3": "700",
+      "fs-headline": "12px",
+      "fw-headline": "700",
+      "fs-subheadline": "12px",
+      "fw-subheadline": "400",
+      "fs-body": "12px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "10px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "9px",
+      "fw-caption2": "400",
+      "fs-overline": "10px",
+      "fw-overline": "700",
+      "color-red": "#1a1a1a",
+      "color-orange": "#3d3e3b",
+      "color-yellow": "#60615c",
+      "color-green": "#82857c",
+      "color-mint": "#1a1a1a",
+      "color-teal": "#3d3e3b",
+      "color-cyan": "#60615c",
+      "color-blue": "#82857c",
+      "color-indigo": "#1a1a1a",
+      "color-purple": "#3d3e3b",
+      "color-pink": "#60615c",
+      "color-brown": "#82857c",
+      "color-gray": "#1a1a1a",
+      "chart-1": "#1a1a1a",
+      "chart-2": "#60615c",
+      "chart-3": "#82857c",
+      "chart-4": "#3d3e3b",
+      "chart-5": "#a5a89d",
+      "chart-6": "#1a1a1a",
+      "callout": "#1a1a1a",
+      "on-callout": "#c8ccbe",
+      "marquee": "#1a1a1a",
+      "note": "#c8ccbe",
+      "code-bg": "#c8ccbe",
+      "code-fg": "#1a1a1a",
+      "code-kw": "#1a1a1a",
+      "code-str": "#3d3e3b",
+      "code-num": "#1a1a1a",
+      "code-comment": "#60615c",
+      "code-fn": "#1a1a1a",
+      "code-type": "#1a1a1a",
+      "term-bg": "#c8ccbe",
+      "term-fg": "#1a1a1a",
+      "term-prompt": "#1a1a1a",
+      "grid-line": "#82857c",
+      "map-land": "#c8ccbe",
+      "map-water": "#a5a89d",
+      "map-park": "#82857c",
+      "map-road": "#c8ccbe",
+      "desktop": "#c8ccbe",
+      "menubar-bg": "#c8ccbe",
+      "menubar-fg": "#1a1a1a",
+      "menubar-sel": "#1a1a1a",
+      "menu-bg": "#c8ccbe",
+      "menu-fg": "#1a1a1a",
+      "menu-fg-2": "#3d3e3b",
+      "menu-fg-3": "#60615c",
+      "menu-sep": "#1a1a1a",
+      "menu-sel": "#1a1a1a",
+      "on-menu-sel": "#c8ccbe",
+      "menu-shadow": "none",
+      "hilite-bg": "#1a1a1a",
+      "hilite-fg": "#c8ccbe",
+      "case": "#1a1a1a",
+      "paper": "#c8ccbe",
+      "lcd-1": "#a5a89d",
+      "lcd-2": "#82857c",
+      "lcd-3": "#60615c",
+      "lcd-4": "#3d3e3b",
+      "ink": "#1a1a1a"
+    },
+    "dark": {
+      "bg": "#1f3a33",
+      "surface": "#1f3a33",
+      "surface-2": "#1f3a33",
+      "surface-3": "#445e56",
+      "fg": "#d8eee4",
+      "fg-2": "#b3cac1",
+      "fg-3": "#8ea69d",
+      "border": "#d8eee4",
+      "divider": "#d8eee4",
+      "accent": "#d8eee4",
+      "on-accent": "#1f3a33",
+      "accent-soft": "#445e56",
+      "danger": "#d8eee4",
+      "warning": "#d8eee4",
+      "success": "#d8eee4",
+      "info": "#d8eee4",
+      "field-bg": "#1f3a33",
+      "field-border": "#d8eee4",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "4px",
+      "radius-m": "6px",
+      "radius-l": "8px",
+      "radius-xl": "10px",
+      "radius-pill": "10px",
+      "font": "\"Espy Sans\", \"Espy\", Geneva, Verdana, \"DejaVu Sans\", sans-serif",
+      "font-mono": "Monaco, Menlo, Consolas, \"Courier New\", monospace",
+      "font-ink": "\"Bradley Hand\", \"Segoe Print\", \"Comic Sans MS\", \"Chalkboard SE\", cursive",
+      "font-size": "12px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "22px",
+      "gap": "6px",
+      "pad": "6px",
+      "chrome-bg": "#1f3a33",
+      "chrome-fg": "#d8eee4",
+      "fs-display": "22px",
+      "fw-display": "700",
+      "fs-largeTitle": "18px",
+      "fw-largeTitle": "700",
+      "fs-title": "16px",
+      "fw-title": "700",
+      "fs-title2": "14px",
+      "fw-title2": "700",
+      "fs-title3": "13px",
+      "fw-title3": "700",
+      "fs-headline": "12px",
+      "fw-headline": "700",
+      "fs-subheadline": "12px",
+      "fw-subheadline": "400",
+      "fs-body": "12px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "10px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "9px",
+      "fw-caption2": "400",
+      "fs-overline": "10px",
+      "fw-overline": "700",
+      "color-red": "#d8eee4",
+      "color-orange": "#b3cac1",
+      "color-yellow": "#8ea69d",
+      "color-green": "#69827a",
+      "color-mint": "#d8eee4",
+      "color-teal": "#b3cac1",
+      "color-cyan": "#8ea69d",
+      "color-blue": "#69827a",
+      "color-indigo": "#d8eee4",
+      "color-purple": "#b3cac1",
+      "color-pink": "#8ea69d",
+      "color-brown": "#69827a",
+      "color-gray": "#d8eee4",
+      "chart-1": "#d8eee4",
+      "chart-2": "#8ea69d",
+      "chart-3": "#69827a",
+      "chart-4": "#b3cac1",
+      "chart-5": "#445e56",
+      "chart-6": "#d8eee4",
+      "callout": "#d8eee4",
+      "on-callout": "#1f3a33",
+      "marquee": "#d8eee4",
+      "note": "#1f3a33",
+      "code-bg": "#1f3a33",
+      "code-fg": "#d8eee4",
+      "code-kw": "#d8eee4",
+      "code-str": "#b3cac1",
+      "code-num": "#d8eee4",
+      "code-comment": "#8ea69d",
+      "code-fn": "#d8eee4",
+      "code-type": "#d8eee4",
+      "term-bg": "#1f3a33",
+      "term-fg": "#d8eee4",
+      "term-prompt": "#d8eee4",
+      "grid-line": "#69827a",
+      "map-land": "#1f3a33",
+      "map-water": "#445e56",
+      "map-park": "#69827a",
+      "map-road": "#1f3a33",
+      "desktop": "#1f3a33",
+      "menubar-bg": "#1f3a33",
+      "menubar-fg": "#d8eee4",
+      "menubar-sel": "#d8eee4",
+      "menu-bg": "#1f3a33",
+      "menu-fg": "#d8eee4",
+      "menu-fg-2": "#b3cac1",
+      "menu-fg-3": "#8ea69d",
+      "menu-sep": "#d8eee4",
+      "menu-sel": "#d8eee4",
+      "on-menu-sel": "#1f3a33",
+      "menu-shadow": "none",
+      "hilite-bg": "#d8eee4",
+      "hilite-fg": "#1f3a33",
+      "case": "#1a1a1a",
+      "paper": "#1f3a33",
+      "lcd-1": "#445e56",
+      "lcd-2": "#69827a",
+      "lcd-3": "#8ea69d",
+      "lcd-4": "#b3cac1",
+      "ink": "#d8eee4"
+    }
+  },
+  "fonts": {
+    "system": "body",
+    "bold": "headline",
+    "small": "footnote"
+  },
+  "glyphs": {
+    "names": "<path class=\"nw-p\" d=\"M2 4h12v9H2z\"/><path d=\"M1.5 3.5h13v10h-13z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M5.5 3.5V2h5v1.5\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"8\" cy=\"7\" r=\"1.7\"/><path d=\"M4.8 11.8c0-2.1 1.4-2.8 3.2-2.8s3.2.7 3.2 2.8z\"/><path d=\"M0 14.5h16v1H0z\"/>",
+    "dates": "<path class=\"nw-p\" d=\"M2 4h12v10H2z\"/><path d=\"M1.5 3.5h13v11h-13z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M1.5 3.5h13V6h-13z\"/><path d=\"M4 1.5h1.2v3.5H4zM10.8 1.5H12v3.5h-1.2z\"/><path d=\"M3.5 7.5h2v2h-2zM7 7.5h2v2H7zM10.5 7.5h2v2h-2zM3.5 11h2v2h-2zM7 11h2v2H7z\"/>",
+    "extras": "<circle cx=\"4.5\" cy=\"4.5\" r=\"3\"/><path d=\"M11.5 1.2l3.4 6h-6.8z\"/><path d=\"M2 9.5h5v5H2z\"/><path class=\"nw-p\" d=\"M3 10.5h3v3H3z\"/><path d=\"M9 9h6v6H9z\" fill=\"none\" stroke=\"currentColor\"/>",
+    "undo": "<path d=\"M5.5 3L1 6.8l4.5 3.8V8.4c3.6 0 6.6.8 8.5 4.6.1-4.8-2.9-8-8.5-8z\"/>",
+    "find": "<circle cx=\"6.5\" cy=\"6.5\" r=\"4.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M9.4 10.5l1.1-1.1 4.6 4.6-1.1 1.1z\"/>",
+    "assist": "<path class=\"nw-p\" d=\"M8 2a4 4 0 0 0-2.4 7.2V11h4.8V9.2A4 4 0 0 0 8 2z\"/><path d=\"M8 1.5a4.5 4.5 0 0 0-2.9 7.9v2.1h5.8V9.4A4.5 4.5 0 0 0 8 1.5z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M5.6 12.4h4.8v1.1H5.6zM6.4 14.2h3.2v1.1H6.4z\"/><path d=\"M7.4 6.5h1.2v4.5H7.4z\"/>",
+    "keyboard": "<path class=\"nw-p\" d=\"M1 5h14v7H1z\"/><path d=\"M.5 4.5h15v8H.5z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M2 6h2v1.5H2zM5 6h2v1.5H5zM8 6h2v1.5H8zM11 6h3v1.5h-3zM2 8.5h3V10H2zM6 8.5h2V10H6zM9 8.5h2V10H9zM12 8.5h2V10h-2zM4 10.8h8v1H4z\"/>",
+    "clock": "<circle class=\"nw-p\" cx=\"8\" cy=\"8\" r=\"6.5\"/><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M7.4 3.5h1.2v5.1H7.4z\"/><path d=\"M8 7.4h3.6v1.2H8z\"/>",
+    "filing": "<path class=\"nw-p\" d=\"M2 5h4.3l1 1.5H14V13H2z\"/><path d=\"M1.5 4.5h5l1 1.5h7v7.5h-13z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M1.5 7h13v1h-13z\"/>",
+    "action": "<path class=\"nw-p\" d=\"M2 5h12v7H2z\"/><path d=\"M1.5 4.5h13v8h-13z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M1.5 4.5L8 9.4l6.5-4.9\" fill=\"none\" stroke=\"currentColor\"/>",
+    "info": "<circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M7.2 4h1.6v1.6H7.2zM6.2 6.8h2.6v4.6h1v1.1H6.2v-1.1h1V7.9h-1z\"/>",
+    "check": "<path d=\"M2 8.2l1.3-1.3 2.9 2.9 6.5-6.5L14 4.6l-7.8 7.8z\"/>",
+    "arrow-left": "<path d=\"M10.5 3v10L4 8z\"/>",
+    "arrow-right": "<path d=\"M5.5 3v10L12 8z\"/>",
+    "arrow-up": "<path d=\"M3 10.5h10L8 4z\"/>",
+    "arrow-down": "<path d=\"M3 5.5h10L8 12z\"/>",
+    "note": "<path class=\"nw-p\" d=\"M2.5 1.5h9l2 2v11h-11z\"/><path d=\"M2.5 1.5h9l2 2v11h-11z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M4.5 5h7v.8h-7zM4.5 7.5h7v.8h-7zM4.5 10h7v.8h-7zM4.5 12.5h4v.8h-4z\"/>",
+    "inbox": "<path d=\"M1.5 9.5h4l1 2h3l1-2h4v5h-13z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M7.3 1.5h1.4V6h2L8 9 5.3 6h2z\"/>",
+    "outbox": "<path d=\"M1.5 9.5h4l1 2h3l1-2h4v5h-13z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M7.3 9V4.5h-2L8 1.5l2.7 3h-2V9z\"/>",
+    "help": "<circle class=\"nw-p\" cx=\"8\" cy=\"8\" r=\"6.5\"/><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M5.8 6.2a2.2 2.2 0 1 1 3.3 1.9c-.7.4-1.1.8-1.1 1.6v.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M7.3 11.3h1.4v1.4H7.3z\"/>",
+    "prefs": "<path d=\"M1.5 4h13v1h-13zM1.5 11h13v1h-13z\"/><path class=\"nw-p\" d=\"M4.5 2.5h3v4h-3zM9 9.5h3v4H9z\"/><path d=\"M4.5 2.5h3v4h-3zM9 9.5h3v4H9z\" fill=\"none\" stroke=\"currentColor\"/>",
+    "calls": "<path d=\"M4.3 1.5l2.4 2.9-1.3 1.6c.8 1.9 2.4 3.6 4.5 4.6l1.6-1.3 2.9 2.4-1.6 2.3C7 13.6 2.4 9 2 3.1z\"/>",
+    "time-zones": "<circle class=\"nw-p\" cx=\"8\" cy=\"8\" r=\"6.5\"/><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\"/><ellipse cx=\"8\" cy=\"8\" rx=\"2.8\" ry=\"6.5\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M1.5 7.5h13v1h-13zM3 4.5h10v.8H3zM3 10.7h10v.8H3z\"/>",
+    "calculator": "<path class=\"nw-p\" d=\"M4 2h8v12H4z\"/><path d=\"M3.5 1.5h9v13h-9z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M5 3h6v2.5H5z\"/><path d=\"M5 7h1.6v1.6H5zM7.2 7h1.6v1.6H7.2zM9.4 7H11v1.6H9.4zM5 9.4h1.6V11H5zM7.2 9.4h1.6V11H7.2zM9.4 9.4H11V11H9.4zM5 11.8h1.6v1.6H5zM7.2 11.8h1.6v1.6H7.2zM9.4 11.8H11v1.6H9.4z\"/>",
+    "connection": "<path d=\"M5.4 1.5h1.4v3H5.4zM9.2 1.5h1.4v3H9.2z\"/><path d=\"M4 4.5h8v3a4 4 0 0 1-8 0z\"/><path d=\"M7.3 11.4h1.4v3.1H7.3z\"/>",
+    "works": "<path class=\"nw-p\" d=\"M2.5 2.5h8v12h-8z\"/><path d=\"M2.5 2.5h8v12h-8z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M4 5h5v.8H4zM4 7.4h5v.8H4zM4 9.8h3v.8H4z\"/><path d=\"M13.6 1.4l1.3 1.3-5.6 7.2-2 .8.7-2z\"/>",
+    "formulas": "<path d=\"M3.5 2h9v2.6h-1.1l-.4-1H6.6l3.5 4.4-3.7 4.4H11l.4-1h1.1V14h-9v-1.1l4.3-4.9-4.3-4.9z\"/>",
+    "styles": "<path d=\"M1.5 14L6.6 2h2.2l5.1 12h-2.3l-1.2-3H5l-1.2 3zM5.7 9h4l-2-4.8z\"/>",
+    "setup": "<path d=\"M11.8 1.2a3.5 3.5 0 0 0-3.9 4.6L1.6 12.1a1.5 1.5 0 0 0 2.2 2.2l6.3-6.3a3.5 3.5 0 0 0 4.6-3.9l-2 2-2-.8-.8-2z\"/>",
+    "notepad-small": "<path d=\"M2.5 1.5h11v13h-11z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M4 4.5h8v.8H4zM4 7h8v.8H4zM4 9.5h8v.8H4z\"/>",
+    "dock": "<path d=\"M1.5 9.5h13v4h-13z\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M5 3h6v6.5H5z\"/><path class=\"nw-p\" d=\"M6 4h4v4H6z\"/>",
+    "extensions": "<path d=\"M2 5h4V3.5a1.5 1.5 0 0 1 3 0V5h4v4h-1.5a1.5 1.5 0 0 0 0 3H13v2.5H2z\" fill=\"none\" stroke=\"currentColor\"/>",
+    "newton-logo": "<path d=\"M8 .8a5.2 5.2 0 0 0-3.2 9.3c.6.5.9 1.2.9 1.9v.5h4.6V12c0-.7.3-1.4.9-1.9A5.2 5.2 0 0 0 8 .8z\"/><path class=\"nw-p\" d=\"M6.4 11.2l-.8-4.8.9-.4.9 1.1.6-1.1.6 1.1.9-1.1.9.4-.8 4.8h-.9l.6-3.6-.5.6-.7-1-.7 1-.5-.6.6 3.6z\"/><path d=\"M5.7 13.3h4.6v.9H5.7zM6.3 14.6h3.4v.9H6.3z\"/>"
+  },
+  "period": {
+    "palette": {
+      "light": [
+        "#1a1a1a",
+        "#3d3e3b",
+        "#60615c",
+        "#82857c",
+        "#a5a89d",
+        "#c8ccbe"
+      ],
+      "dark": [
+        "#1a1a1a",
+        "#1f3a33",
+        "#445e56",
+        "#69827a",
+        "#8ea69d",
+        "#b3cac1",
+        "#d8eee4"
+      ]
+    },
+    "icons": {
+      "doc": "note",
+      "doc.text": "note",
+      "doc.richtext": "works",
+      "note.text": "note",
+      "note": "note",
+      "square.and.pencil": "note",
+      "pencil": "works",
+      "folder": "filing",
+      "folder.fill": "filing",
+      "person": "names",
+      "person.2": "names",
+      "person.crop.circle": "names",
+      "person.circle": "names",
+      "calendar": "dates",
+      "clock": "clock",
+      "alarm": "clock",
+      "arrow.uturn.left": "undo",
+      "arrow.uturn.backward": "undo",
+      "gear": "prefs",
+      "gearshape": "prefs",
+      "slider.horizontal.3": "prefs",
+      "envelope": "action",
+      "square.and.arrow.up": "action",
+      "tray": "inbox",
+      "tray.and.arrow.down": "inbox",
+      "paperplane": "outbox",
+      "info.circle": "info",
+      "info": "info",
+      "questionmark.circle": "help",
+      "keyboard": "keyboard",
+      "phone": "calls",
+      "globe": "time-zones",
+      "square.grid.2x2": "extras",
+      "app": "extras",
+      "number": "calculator",
+      "plus.forwardslash.minus": "calculator",
+      "checkmark": "check",
+      "lightbulb": "assist",
+      "chevron.left": "arrow-left",
+      "chevron.right": "arrow-right",
+      "chevron.up": "arrow-up",
+      "chevron.down": "arrow-down",
+      "arrow.left": "arrow-left",
+      "arrow.right": "arrow-right",
+      "arrow.up": "arrow-up",
+      "arrow.down": "arrow-down",
+      "triangle.fill": "arrow-up",
+      "puzzlepiece": "extensions",
+      "wrench": "setup"
+    },
+    "iconFallback": "text",
+    "imagery": "dither-1bit"
+  },
+  "modifiers": {
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    }
+  },
+  "elements": {
+    "MessagePad": {
+      "role": "canvas",
+      "doc": "The MessagePad's screen: the open application (a Notepad, the ExtrasDrawer, Dates' day) fills it above the ButtonBar along its bottom; slips and the Keyboard float over it with .position(x:y:)",
+      "sample": "MessagePad() {\n  Notepad {\n    FolderTab(\"Unfiled Notes\")\n    Note {\n      NoteRule(\"11/23\")\n      Ink(\"Call Anna re: Dock\")\n    }\n    StatusBar { Icon(\"clock\"); TextButton(\"New\"); Spacer(); Icon(\"action\"); Icon(\"filing\"); CloseBox() }\n  }\n  ButtonBar() {\n    ButtonBarItem(\"Names\", icon: \"names\")\n    ButtonBarItem(\"Dates\", icon: \"dates\")\n    ButtonBarItem(\"Extras\", icon: \"extras\")\n    ButtonBarItem(\"Undo\", icon: \"undo\")\n    ButtonBarItem(\"Find\", icon: \"find\")\n    ButtonBarItem(\"Assist\", icon: \"assist\")\n    KeyboardButton()\n    ButtonBarClock(\"10:42\")\n  }\n}\n.frame(width: 320, height: 260)"
+    },
+    "Notepad": {
+      "role": "vstack",
+      "doc": "The Notepad: a lined page under its FolderTab (the folder at the top right), its Notes one below the other, each under a NoteRule carrying its date, and the StatusBar along its bottom",
+      "sample": "Notepad() {\n  FolderTab(\"Unfiled Notes\")\n  Note {\n    NoteRule(\"11/23\")\n    Text(\"Pick up the MessagePad 2100 from Ana\")\n    Ink(\"milk, bread, AA batteries\")\n  }\n  Note {\n    NoteRule(\"11/24\")\n    Text(\"Newton Works: draft the talk\")\n  }\n  StatusBar { Icon(\"clock\"); TextButton(\"New\"); Picker(\"Show\", selection: \"All\"); Spacer(); Icon(\"action\"); Icon(\"filing\"); CloseBox() }\n}\n.frame(width: 320, height: 240)"
+    },
+    "Note": {
+      "role": "vstack",
+      "doc": "A note on the Notepad's lined page: its NoteRule (the date) first, then typed Text and handwritten Ink",
+      "sample": "Note() {\n  NoteRule(\"11/23\")\n  Text(\"Meeting with Ana at 10\")\n  Ink(\"bring the modem card\")\n}\n.frame(width: 300)"
+    },
+    "NoteRule": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "content": "11/23"
+      },
+      "doc": "The rule above a note: a bar across the page with the note's date in a tab at its left",
+      "sample": "NoteRule(\"11/23\").frame(width: 300)"
+    },
+    "Ink": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "doc": "Handwriting left as ink: the words in a pen-like hand, as the Newton keeps unrecognised writing",
+      "sample": "Ink(\"Call Anna re: the Dock\")"
+    },
+    "ButtonBar": {
+      "role": "hstack",
+      "doc": "The button bar along the bottom of the screen: the ButtonBarItems Names, Dates, Extras, Undo, Find and Assist, each an icon above its name, then the KeyboardButton and the ButtonBarClock at the right",
+      "sample": "ButtonBar() {\n  ButtonBarItem(\"Names\", icon: \"names\")\n  ButtonBarItem(\"Dates\", icon: \"dates\")\n  ButtonBarItem(\"Extras\", icon: \"extras\")\n  ButtonBarItem(\"Undo\", icon: \"undo\")\n  ButtonBarItem(\"Find\", icon: \"find\")\n  ButtonBarItem(\"Assist\", icon: \"assist\")\n  KeyboardButton()\n  ButtonBarClock(\"10:42\")\n}\n.frame(width: 320)"
+    },
+    "ButtonBarItem": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "extras"
+      },
+      "doc": "A button of the button bar: its icon above its name (icon: names, dates, extras, undo, find, assist); .selected() inverts it while its application is open",
+      "sample": "ButtonBarItem(\"Extras\", icon: \"extras\")"
+    },
+    "KeyboardButton": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "keyboard",
+        "title": ""
+      },
+      "doc": "The keyboard button at the right of the button bar, which opens the Keyboard slip"
+    },
+    "ButtonBarClock": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "content": "10:42"
+      },
+      "doc": "The time at the right end of the button bar"
+    },
+    "ExtrasDrawer": {
+      "role": "vstack",
+      "doc": "The Extras drawer: its FolderTab (the folder of icons shown) across the top, the AppIcons in rows of four with their names, and its StatusBar along the bottom",
+      "sample": "ExtrasDrawer() {\n  FolderTab(\"Unfiled Icons\")\n  AppIcon(\"Names\", icon: \"names\")\n  AppIcon(\"Dates\", icon: \"dates\")\n  AppIcon(\"Calculator\", icon: \"calculator\")\n  AppIcon(\"Prefs\", icon: \"prefs\")\n  AppIcon(\"Clock\", icon: \"clock\")\n  StatusBar { Icon(\"clock\"); TextButton(\"Edit\"); Spacer(); Icon(\"info\"); CloseBox() }\n}\n.frame(width: 320, height: 200)"
+    },
+    "AppIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "note"
+      },
+      "doc": "An application in the Extras drawer: its 32-point icon above its name (icon: names, dates, note, calculator, clock, connection, prefs, help, inbox, outbox, works, formulas, styles, setup, calls, time-zones, dock, extensions); .selected() inverts the name",
+      "sample": "AppIcon(\"Calculator\", icon: \"calculator\")"
+    },
+    "FolderTab": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "Unfiled Notes"
+      },
+      "doc": "The folder tab at the top right of an application: the folder shown (Unfiled Notes, All Icons) on a tab above a rule across the screen, with the down arrow of its list",
+      "sample": "FolderTab(\"Unfiled Notes\").frame(width: 300)"
+    },
+    "Slip": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "doc": "A slip: a floating box in a thick black border with rounded corners, its title at the top and the close box (an X in a circle) at its bottom right; centred over the screen, inline: true draws it in place",
+      "sample": "Slip(\"Meeting\", inline: true) {\n  InputLine(\"Title:\", text: \"Lunch with Ana\")\n  InputLine(\"Time:\", text: \"12:30 pm\")\n  CheckBox(\"Alarm\", isOn: true)\n}\n.frame(width: 260)"
+    },
+    "CloseBox": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "close",
+        "label": "Close"
+      },
+      "doc": "The close box: an X in a circle, at the right of a StatusBar or the bottom right of a slip",
+      "sample": "CloseBox()"
+    },
+    "Picker": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "doc": "A picker: its label preceded by a diamond, the choice after it; open: true shows its list in a bordered box with a check mark on the chosen item",
+      "sample": "Picker(\"Show\", selection: \"All Notes\", open: true) {\n  Text(\"All Notes\")\n  Text(\"Business\")\n  Text(\"Personal\")\n}"
+    },
+    "TextButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "doc": "A text button: its word in a rounded rectangle with a one-point border; .selected() inverts it",
+      "sample": "TextButton(\"New\")"
+    },
+    "CheckBox": {
+      "role": "checkbox",
+      "params": [
+        "label"
+      ],
+      "doc": "A check box: a square, a check mark in it when on (isOn: true), its label at the right",
+      "sample": "CheckBox(\"Alarm\", isOn: true)"
+    },
+    "RadioButton": {
+      "role": "radio",
+      "params": [
+        "label"
+      ],
+      "doc": "A radio button: a circle, filled when chosen (isOn: true), its label at the right",
+      "sample": "RadioButton(\"Weekly\", isOn: true)"
+    },
+    "InputLine": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "doc": "An input line: its label in bold at the left, the text written on a dotted line after it",
+      "sample": "InputLine(\"Name:\", text: \"Ana Lima\").frame(width: 260)"
+    },
+    "Keyboard": {
+      "role": "kbd",
+      "params": [
+        "keys"
+      ],
+      "defaults": {
+        "keys": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "0",
+          "-",
+          "=",
+          "del",
+          "tab",
+          "q",
+          "w",
+          "e",
+          "r",
+          "t",
+          "y",
+          "u",
+          "i",
+          "o",
+          "p",
+          "[",
+          "]",
+          "caps",
+          "a",
+          "s",
+          "d",
+          "f",
+          "g",
+          "h",
+          "j",
+          "k",
+          "l",
+          ";",
+          "'",
+          "return",
+          "shift",
+          "z",
+          "x",
+          "c",
+          "v",
+          "b",
+          "n",
+          "m",
+          ",",
+          ".",
+          "/",
+          "shift",
+          "opt",
+          "space",
+          "←",
+          "→"
+        ]
+      },
+      "doc": "The keyboard slip: the typewriter keyboard's keys in five rows in a slip with rounded corners",
+      "sample": "Keyboard()"
+    },
+    "StatusBar": {
+      "role": "hstack",
+      "doc": "An application's status bar along its bottom: the clock (Icon(\"clock\")) at the left, the application's TextButtons and Pickers, then the action (envelope) and filing (folder) buttons and the CloseBox at the right",
+      "sample": "StatusBar() { Icon(\"clock\"); TextButton(\"New\"); Picker(\"Show\", selection: \"All\"); Spacer(); Icon(\"action\"); Icon(\"filing\"); CloseBox() }\n.frame(width: 320)"
+    },
+    "DateHeader": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "doc": "Dates' header across the top of the day: the date in bold between the arrows to the previous and next day",
+      "sample": "DateHeader(\"Tuesday, November 23, 1999\").frame(width: 320)"
+    },
+    "NewtonInfo": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "about",
+        "inline": true,
+        "title": "Newton OS 2.1",
+        "icon": "newton-logo",
+        "message": "© 1992–1997 Apple Computer, Inc."
+      },
+      "doc": "The About slip of the Extras drawer's info button: the Newton logo, the version and the copyright",
+      "sample": "NewtonInfo()"
+    }
+  }
+}

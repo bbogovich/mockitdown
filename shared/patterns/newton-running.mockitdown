@@ -1,0 +1,45 @@
+// The Notepad running on Newton OS 2.1, full screen above the button bar: the folder tab "Unfiled Notes" at the
+// top right, three notes on the lined page, each under the bar carrying its date, one note's words recognised
+// as typed text and the rest left as ink, the keyboard slip open over the page, and the Notepad's status bar
+// with the clock, New, the Show picker, the action and filing buttons and the close box.
+import Newton
+
+MessagePad {
+  Notepad {
+    FolderTab("Unfiled Notes")
+    Note {
+      NoteRule("11/23")
+      Text("Call Ana about the Dock and the modem card")
+      Ink("milk, bread, AA batteries")
+    }
+    Note {
+      NoteRule("11/24")
+      Ink("Lunch 12:30 with the Newton group")
+      Ink("bring the keyboard!")
+    }
+    Note {
+      NoteRule("11/26")
+      Text("Newton Works: finish the talk")
+    }
+    StatusBar {
+      Icon("clock")
+      TextButton("New")
+      Picker("Show", selection: "Note") { Text("Note"); Text("Checklist"); Text("Outline") }
+      Spacer()
+      Icon("action")
+      Icon("filing")
+      CloseBox()
+    }
+  }
+  Keyboard().position(x: 160, y: 338)
+  ButtonBar {
+    ButtonBarItem("Names", icon: "names")
+    ButtonBarItem("Dates", icon: "dates")
+    ButtonBarItem("Extras", icon: "extras")
+    ButtonBarItem("Undo", icon: "undo")
+    ButtonBarItem("Find", icon: "find")
+    ButtonBarItem("Assist", icon: "assist")
+    KeyboardButton()
+    ButtonBarClock("10:42")
+  }
+}

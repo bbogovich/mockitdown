@@ -629,6 +629,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-newton",
+      "area": "pack"
+    },
+    {
       "name": "pack-nextstep",
       "area": "pack"
     },
@@ -1277,6 +1281,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-newton-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-newton-own-2",
+      "area": "pack"
+    },
+    {
       "name": "pack-nextstep-own-1",
       "area": "pack"
     },
@@ -1839,6 +1851,10 @@
     {
       "name": "riscos-screen",
       "area": "riscos"
+    },
+    {
+      "name": "newton-screen",
+      "area": "newton"
     },
     {
       "name": "beos-screen",

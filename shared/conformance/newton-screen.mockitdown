@@ -1,0 +1,47 @@
+// newton: Newton OS 2.1: the Extras drawer open on the MessagePad 2100, the applications in rows of four under the folder tab, its status bar and the button bar along the bottom (the gallery example newton-desktop)
+// The Newton OS 2.1 home screen on the MessagePad 2100's 320 x 480 screen: the Extras drawer open, the folder
+// tab "Unfiled Icons" at the top right, the applications in rows of four with their names, the drawer's status
+// bar with the clock, Edit, Info and the close box, and the button bar along the bottom: Names, Dates, Extras,
+// Undo, Find and Assist, the keyboard and the time.
+import Newton
+
+MessagePad {
+  ExtrasDrawer {
+    FolderTab("Unfiled Icons")
+    AppIcon("Calculator", icon: "calculator")
+    AppIcon("Calls", icon: "calls")
+    AppIcon("Clock", icon: "clock")
+    AppIcon("Connection", icon: "connection")
+    AppIcon("Dates", icon: "dates")
+    AppIcon("Dock", icon: "dock")
+    AppIcon("Extensions", icon: "extensions")
+    AppIcon("Formulas", icon: "formulas")
+    AppIcon("Help", icon: "help")
+    AppIcon("In Box", icon: "inbox")
+    AppIcon("Names", icon: "names")
+    AppIcon("Newton Works", icon: "works")
+    AppIcon("Notepad", icon: "note")
+    AppIcon("Out Box", icon: "outbox")
+    AppIcon("Prefs", icon: "prefs")
+    AppIcon("Setup", icon: "setup")
+    AppIcon("Styles", icon: "styles")
+    AppIcon("Time Zones", icon: "time-zones")
+    StatusBar {
+      Icon("clock")
+      TextButton("Edit")
+      Spacer()
+      Icon("info")
+      CloseBox()
+    }
+  }
+  ButtonBar {
+    ButtonBarItem("Names", icon: "names")
+    ButtonBarItem("Dates", icon: "dates")
+    ButtonBarItem("Extras", icon: "extras")
+    ButtonBarItem("Undo", icon: "undo")
+    ButtonBarItem("Find", icon: "find")
+    ButtonBarItem("Assist", icon: "assist")
+    KeyboardButton()
+    ButtonBarClock("10:42")
+  }
+}

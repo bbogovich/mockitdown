@@ -1,0 +1,63 @@
+// newton own elements: KeyboardButton, MessagePad, NewtonInfo, Note, NoteRule, Notepad, Picker, RadioButton, Slip, StatusBar, TextButton
+VStack(alignment: .leading, spacing: 12) {
+  KeyboardButton()
+  MessagePad() {
+  Notepad {
+    FolderTab("Unfiled Notes")
+    Note {
+      NoteRule("11/23")
+      Ink("Call Anna re: Dock")
+    }
+    StatusBar { Icon("clock"); TextButton("New"); Spacer(); Icon("action"); Icon("filing"); CloseBox() }
+  }
+  ButtonBar() {
+    ButtonBarItem("Names", icon: "names")
+    ButtonBarItem("Dates", icon: "dates")
+    ButtonBarItem("Extras", icon: "extras")
+    ButtonBarItem("Undo", icon: "undo")
+    ButtonBarItem("Find", icon: "find")
+    ButtonBarItem("Assist", icon: "assist")
+    KeyboardButton()
+    ButtonBarClock("10:42")
+  }
+}
+.frame(width: 320, height: 260)
+  NewtonInfo()
+  Note() {
+  NoteRule("11/23")
+  Text("Meeting with Ana at 10")
+  Ink("bring the modem card")
+}
+.frame(width: 300)
+  NoteRule("11/23").frame(width: 300)
+  Notepad() {
+  FolderTab("Unfiled Notes")
+  Note {
+    NoteRule("11/23")
+    Text("Pick up the MessagePad 2100 from Ana")
+    Ink("milk, bread, AA batteries")
+  }
+  Note {
+    NoteRule("11/24")
+    Text("Newton Works: draft the talk")
+  }
+  StatusBar { Icon("clock"); TextButton("New"); Picker("Show", selection: "All"); Spacer(); Icon("action"); Icon("filing"); CloseBox() }
+}
+.frame(width: 320, height: 240)
+  Picker("Show", selection: "All Notes", open: true) {
+  Text("All Notes")
+  Text("Business")
+  Text("Personal")
+}
+  RadioButton("Weekly", isOn: true)
+  Slip("Meeting", inline: true) {
+  InputLine("Title:", text: "Lunch with Ana")
+  InputLine("Time:", text: "12:30 pm")
+  CheckBox("Alarm", isOn: true)
+}
+.frame(width: 260)
+  StatusBar() { Icon("clock"); TextButton("New"); Picker("Show", selection: "All"); Spacer(); Icon("action"); Icon("filing"); CloseBox() }
+.frame(width: 320)
+  TextButton("New")
+}
+.padding()

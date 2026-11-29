@@ -1,0 +1,35 @@
+// newton own elements: AppIcon, ButtonBar, ButtonBarClock, ButtonBarItem, CheckBox, CloseBox, DateHeader, ExtrasDrawer, FolderTab, Ink, InputLine, Keyboard
+VStack(alignment: .leading, spacing: 12) {
+  AppIcon("Calculator", icon: "calculator")
+  ButtonBar() {
+  ButtonBarItem("Names", icon: "names")
+  ButtonBarItem("Dates", icon: "dates")
+  ButtonBarItem("Extras", icon: "extras")
+  ButtonBarItem("Undo", icon: "undo")
+  ButtonBarItem("Find", icon: "find")
+  ButtonBarItem("Assist", icon: "assist")
+  KeyboardButton()
+  ButtonBarClock("10:42")
+}
+.frame(width: 320)
+  ButtonBarClock()
+  ButtonBarItem("Extras", icon: "extras")
+  CheckBox("Alarm", isOn: true)
+  CloseBox()
+  DateHeader("Tuesday, November 23, 1999").frame(width: 320)
+  ExtrasDrawer() {
+  FolderTab("Unfiled Icons")
+  AppIcon("Names", icon: "names")
+  AppIcon("Dates", icon: "dates")
+  AppIcon("Calculator", icon: "calculator")
+  AppIcon("Prefs", icon: "prefs")
+  AppIcon("Clock", icon: "clock")
+  StatusBar { Icon("clock"); TextButton("Edit"); Spacer(); Icon("info"); CloseBox() }
+}
+.frame(width: 320, height: 200)
+  FolderTab("Unfiled Notes").frame(width: 300)
+  Ink("Call Anna re: the Dock")
+  InputLine("Name:", text: "Ana Lima").frame(width: 260)
+  Keyboard()
+}
+.padding()

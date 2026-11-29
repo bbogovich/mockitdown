@@ -49,6 +49,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 |---|---|---|---|
 | [SwiftUI](swiftui.md) | SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass) iOS 26 SDK | `SwiftUI` | 177 |
 | [Android · Jetpack Compose](android.md) | Jetpack Compose · Material 3 Expressive (baseline scheme) Compose Material 3 1.4 · Android 16 | `Android`, `JetpackCompose`, `Compose`, `Material3` | 237 |
+| [Apple Newton](newton.md) | Newton OS 2.1 on the MessagePad 2000/2100 (Apple, 1997): the Notepad, the Extras drawer and the button bar on the 320 × 480 greyscale screen Newton OS 2.1 | `Newton`, `NewtonOS`, `NewtonScript` | 155 |
 
 ## Retro
 

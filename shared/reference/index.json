@@ -42,7 +42,8 @@
    "title": "Mobile",
    "packs": [
     "swiftui",
-    "android"
+    "android",
+    "newton"
    ]
   },
   {

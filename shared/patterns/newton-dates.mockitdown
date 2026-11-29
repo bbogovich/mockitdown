@@ -1,0 +1,57 @@
+// Dates running on Newton OS 2.1: the day's header with the arrows to the previous and next day, the day's
+// hours with two meetings, the slip of the meeting open over the day with its input lines, the Repeat
+// picker, how often, and the alarm, and Dates' status bar above the button bar.
+import Newton
+
+MessagePad {
+  VStack(alignment: .leading, spacing: 0) {
+    DateHeader("Tuesday, November 23, 1999")
+    VStack(alignment: .leading, spacing: 6) {
+      HStack(spacing: 8) { Text("8 am").frame(width: 40, alignment: .trailing); Text("") }
+      Divider()
+      HStack(spacing: 8) { Text("9 am").frame(width: 40, alignment: .trailing); Text("Staff meeting").bold() }
+      Divider()
+      HStack(spacing: 8) { Text("10 am").frame(width: 40, alignment: .trailing); Text("") }
+      Divider()
+      HStack(spacing: 8) { Text("11 am").frame(width: 40, alignment: .trailing); Text("") }
+      Divider()
+      HStack(spacing: 8) { Text("12 pm").frame(width: 40, alignment: .trailing); Text("Lunch with Ana").bold() }
+      Divider()
+      HStack(spacing: 8) { Text("1 pm").frame(width: 40, alignment: .trailing); Text("") }
+    }
+    .padding(8)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    StatusBar {
+      Icon("clock")
+      Picker("Show", selection: "Day") { Text("Day"); Text("Week"); Text("Month") }
+      TextButton("New")
+      Spacer()
+      Icon("action")
+      Icon("filing")
+      CloseBox()
+    }
+  }
+  Slip("Meeting") {
+    InputLine("Title:", text: "Lunch with Ana")
+    InputLine("Time:", text: "12:30 pm to 1:30 pm")
+    InputLine("Where:", text: "Cafe Venetia")
+    Picker("Repeat", selection: "Weekly") { Text("Never"); Text("Daily"); Text("Weekly"); Text("Monthly") }
+    HStack(spacing: 12) {
+      RadioButton("Tuesdays", isOn: true)
+      RadioButton("Every 2 weeks")
+    }
+    CheckBox("Alarm", isOn: true)
+  }
+  .frame(width: 270)
+  .position(x: 160, y: 300)
+  ButtonBar {
+    ButtonBarItem("Names", icon: "names")
+    ButtonBarItem("Dates", icon: "dates")
+    ButtonBarItem("Extras", icon: "extras")
+    ButtonBarItem("Undo", icon: "undo")
+    ButtonBarItem("Find", icon: "find")
+    ButtonBarItem("Assist", icon: "assist")
+    KeyboardButton()
+    ButtonBarClock("10:42")
+  }
+}
