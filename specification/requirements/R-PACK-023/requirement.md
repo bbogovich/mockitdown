@@ -2,8 +2,8 @@
 id: R-PACK-023
 title: GEOS pack
 status: active
-version: 0.12.12
-rev: 5
+version: 0.19.5
+rev: 6
 page: PACK.5
 slot: reqs
 order: 5
@@ -11,18 +11,21 @@ source: [SRC-18]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 0246ea2cc98a
-refs: [R-PACK-008, R-PACK-013, R-PACK-018, R-REPO-004, R-WEB-004]
+hash: d1653ae31159
+refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 
 C1: The pack `geos` MUST imitate GEOS on the Commodore 64 (GEOS 64 2.0, 1988, the deskTop), with `framework` naming it, `version` "GEOS 64 2.0", and the import modules `GEOS`, `GEOS64` and `deskTop`, listed in the Retro group after `win1` (R-PACK-008.C9).
-C2: Its default device MUST be `desktop` at 640 × 400 points showing the 320 × 200 screen (each C64 pixel two points square) inside the C64's border, chrome `none`.
-C3: Its light tokens MUST be black `#000000` on white `#FFFFFF` for the screen, a 50 % dither for the desktop pattern, and the C64 light blue `#7869C4` for the border around the screen; its dark tokens MUST be the inverted screen (white on black).
-C4: The deskTop MUST show the horizontal menu bar in a box at the top left (geos, file, view, disk, select, page, options), the date and time at the top right, the disk notepad in the centre and the drive icons at the right edge.
-C5: The disk notepad MUST be a page with a dog-eared lower-left corner for turning pages, the disk's name in its title bar with the close box at its right, up to eight file icons per page with names below, and the page number; the border area MUST run along the bottom of the screen, with the printer and the waste basket at its right.
-C6: A dialog box MUST be a white box with a black border and a solid drop shadow at its bottom right, its buttons (OK, CANCEL, YES, NO, OPEN, DISK) drawn as rounded labelled boxes.
-C7: Menus MUST open below their title as boxes with a black border and items separated by rules, the highlighted item inverted.
-C8: The pack MUST define at least `DeskTop`, `MenuBar`, `MenuItem`, `Notepad`, `NotepadPage`, `FileIcon`, `DriveIcon`, `PrinterIcon`, `WasteBasket`, `BorderArea`, `DialogBox`, `IconButton`, `TextField`, `Clock` and `GeoPaintToolbox` (the geoPaint tool and pattern palettes).
-C9: The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system (a pattern of `shared/patterns/` with `"packs": ["geos"]`, R-WEB-004.C14).
-C10: Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `geos-screen` rendering the example of the previous clause (R-REPO-004.C2).
+C2: Its default device MUST be `desktop` at 640 × 400 points showing the 320 × 200 screen (each C64 pixel two points square, every rule two points thick), chrome `none`, with the C64's border drawn as a 20-point outline outside the screen (R-DEV-001.C4); the devices `wide`, `tablet` and `phone` MUST be the same screen, and the device `window` MUST be 480 × 300 points with chrome `window`, drawn as a striped GEOS title bar.
+C3: Its light tokens MUST be black `#000000` on white `#FFFFFF` for the screen, a 50 % dither of the two (the tokens `desktop` and `desktop-dither`, a checkerboard of one C64 pixel) for the deskTop, and the C64 light blue `#7869C4` (the token `c64-border`) for the border around the screen; its dark tokens MUST be the inverted screen (white on black), the border staying light blue; neither appearance's tokens name another colour.
+C4: The deskTop MUST show the horizontal menu bar in a box at the top left, as wide as its titles and separated by dotted rules (geos, file, view, disk, select, page, options), the date and time in a box at the top right, the disk notepad in the centre and the drive icons down the right edge, each with its drive letter (`kind`) and the disk's name below, the open disk's name inverted.
+C5: The disk notepad MUST be a page with a dog-eared lower-left corner for turning pages, the disk's name in a white box on its striped title bar with the close box at its right, the number of files and the bytes used and free on the line below, up to eight file icons per page in two rows of four with names below, and the page number (the `NotepadPage`'s first argument), closed by a double rule; the border area MUST run along the bottom of the screen below a rule, with the printer and the waste basket at its right.
+C6: A dialog box MUST be a white box with a black border and a solid black drop shadow of 16 points at its bottom right, 384 points wide, its message bold and its buttons (OK, CANCEL, YES, NO, OPEN, DISK) drawn as rounded boxes with bold labels, 96 × 32 points.
+C7: Menus MUST open below their title as boxes with a black border and items separated by dotted rules, the open title and the highlighted item (`.highlighted()`) inverted.
+C8: The pack MUST define at least `DeskTop`, `MenuBar`, `MenuTitle`, `MenuItem`, `Clock`, `Notepad`, `NotepadPage`, `FileIcon`, `DriveIcon`, `PrinterIcon`, `WasteBasket`, `BorderArea`, `DialogBox`, `IconButton` (a picture as its first argument, as the base pack's, or a rounded box with `label:`), `TextField`, `GeosInfo`, `DeskAccessory`, `AppScreen` (a running application's white screen, its `MenuBar` at the top left and its `DocumentTitle` at the top right), `DocumentTitle`, `Ruler` (geoWrite's), `GeoPaintToolbox` (the geoPaint tool palette) and `PatternPalette` (the geoPaint pattern palette); its icons MUST be 24 × 21 bitmaps among the pack's glyphs, drawn 48 points wide.
+C9: The pack MUST declare a `sample` (R-PACK-013.C1) for each of its own elements whose generic sample would show nothing of its job, and the gallery MUST show at least one complete example of the system: the pattern `geos-desktop` of `shared/patterns/` with `"packs": ["geos"]`, device `desktop` and chrome `none` (R-WEB-004.C14), the menu bar, the clock, the notepad of the disk GEOS V2.0 on page 1 with eight files (the GEOS system file, the deskTop, geoWrite selected, geoPaint, the preference manager, the Calculator and Note Pad desk accessories and a letter), drives A (open) and B, and the border area with the printer and the waste basket.
+C10: Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `geos-screen` rendering the example of the previous clause with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file.
+C11: The gallery MUST show, after `geos-desktop`, the pack's desktop with an application running and a second application mimic (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["geos"]`, device `desktop` and chrome `none`: `geos-running`, geoWrite owning the screen (geos, file, edit, options, page, font, style) with the ruler and a letter in two fonts and the Calculator desk accessory open over it, and `geos-paint`, geoPaint with its tool palette (the pencil chosen), a drawing in black and white, the current pattern and the pattern palette; the pack's example-site page MUST show `geos-desktop` and `geos-running`.
+C12: The pack MUST declare its period (R-PACK-031): the palette of C3 for each appearance, the core icons `trash`, `doc`, `app`, `archivebox`, `printer`, `pencil`, `square`, `circle`, `number`, `checkmark` and the chevrons and arrows drawn as its own glyphs, other icons as their words (a picture button growing to hold the word), and pictures dithered to black and white; every shared example of `shared/patterns/` MUST be shown in the pack's own forms, with no variant or omission (R-PACK-031.C6).
+C13: The pack MUST draw the Commodore logo as its glyph `commodore-logo` (ADR-16), shown by `GeosInfo` and on the GEOS system file's icon (`geos-boot`), and declare the notice "Commodore, the Commodore logo and Commodore 64 are trademarks of Commodore Corporation B.V.; GEOS is a trademark of Berkeley Softworks." (R-PACK-008.C11).
 V1: The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, and its key colours and parts are present.

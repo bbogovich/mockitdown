@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.93
+impl_version: 0.3.94
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -244,10 +244,11 @@ A pack that draws a real product's logo or icon declares one sentence naming eac
 `Pack.trademarks` (Python and TypeScript registries) is the pack's own string, else its parent's, else
 `""` (R-PACK-002.C11). `python/tools/gen_reference.py` writes it to `shared/reference/<pack>.json`
 (`trademarks`, `null` without one, R-REPO-003.C6) and ends the pack's Reference page with
-`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Seventeen packs
+`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Eighteen packs
 carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
 and `swiftui`; the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `gem` (Atari
-and Digital Research, #67), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
+and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `android`, `gtk` and
+`kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128). Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
@@ -340,6 +341,42 @@ over it) and `gem-basic.mockitdown` (a BASIC editor in the style of GFA BASIC 3)
 `python/examples/site/docs/retro/gem.md` shows the first two and the third. The `DesktopInfo` box draws the
 Atari logo, so the pack declares its trademark notice. Tests: IT-75, IT-77, IT-78.
 
+## GEOS on the Commodore 64 — `shared/packs/geos/` (R-PACK-023)
+
+A pack of its own over existing roles, with no renderer change and no stylesheet partial. It draws the
+C64's 320 × 200 high-resolution screen with each pixel two points square, so every rule is 2px and every
+device but `window` is the 640 × 400 screen with chrome `none`; the C64's light blue border is a 20-point
+`outline` in the token `c64-border`, outside the screen and kept light blue in dark. The light tokens name
+black and white only (and the border), the dark ones the same pair swapped, so the screen inverts. Three
+custom properties on `.mkd-pack-geos .mkd-frame` carry the shared drawings: `--geos-dither` (the deskTop's
+checkerboard of one C64 pixel, the `desktop` / `desktop-dither` pair as a 4 × 4 px `repeating-conic-gradient`),
+`--geos-stripes` (the title bars' 2px rules) and `--geos-shadow` (the solid `16px 16px` shadow of dialog boxes
+and desk accessories).
+
+| Part | Elements (role) | Rule |
+|---|---|---|
+| deskTop | `DeskTop` (canvas), `AppScreen` (canvas) | the deskTop dithered, an application's screen white; their unpositioned `MenuBar` sits at the top left and the `Clock` (deskTop) or `DocumentTitle` (application, 260 points wide) at the top right; on the deskTop the `Notepad` stands at (16, 40), 512 × 264, `DriveIcon`s down the right edge (`:nth-child(n of [data-el="DriveIcon"])`, up to three) and the `BorderArea` along the bottom; an application's other children flow in a column under the menu bar; positioned children stay absolute |
+| Menus | `MenuBar` (toolbar), `MenuTitle` (menu), `MenuItem` (menuitem), `Clock` (text) | a white box as wide as its titles (`width: max-content`), the titles separated by 2px dotted rules; an open title inverted; the popup a black-bordered box, each item above a dotted rule, `.highlighted()` inverted, a disabled one masked by a dot pattern; the clock a box with the date and time |
+| Notepad | `Notepad` (card, params `title`, `subtitle`), `NotepadPage` (hstack, param `kind`), `DeskAccessory`, `DocumentTitle` (card) | the header is a grid with `.mkd-card__titles` as `display: contents`: row 1 the stripes with the title on a white field and, for the notepad and accessories, the close box as `::after`; row 2 the subtitle (files and bytes) between rules; the notepad's body ends in a `6px double` rule. The page is a four-column grid; its `::before` is the dog-eared corner (a diagonal gradient under a top and right rule), its `::after` the page number `attr(data-kind)` |
+| Icons | `FileIcon`, `DriveIcon` (params `title`, `kind`), `PrinterIcon`, `WasteBasket` (label), `BorderArea` (hstack) | the pack's 24 × 21 bitmap glyphs (`disk`, `printer`, `wastebasket`, `geowrite`, `geopaint`, `desktop`, `geos-boot`, `document`, `picture`, `preferences`, `calculator`, `notepad`), each written in a 24-cell grid scaled into the 16 × 16 glyph box and drawn 48 points wide; their white parts (`.geos-w`) filled `paper`; on the dither the names stand in white boxes; the drive letter is `attr(data-kind)` on the label's `::before`; a selected icon swaps ink and paper; the border area has a rule on top and pushes `PrinterIcon` (and the `WasteBasket` after it) to its right |
+| Dialogs | `DialogBox` (dialog, `variant: box`, 384 points wide), `GeosInfo` (`about`, inline) | white, a 2px black border, `--geos-shadow`; messages bold; the info box stacks the `commodore-logo` glyph, the version, the copyright and OK |
+| Controls | `IconButton` (button, params `icon`, `label`), `TextField`, `GeoPaintToolbox` (vstack), `PatternPalette` (hstack), `Ruler` (divider) | buttons are rounded 96 × 32 boxes with bold labels; an icon-only button a 32-point square holding a 12-cell tool glyph or a pattern tile, and wider when its icon falls back to a word; the toolbox a two-column grid with full-width text buttons after the tools; the pattern palette a row of tiles, the current one outlined; the ruler two repeating gradients of ticks |
+
+The period (R-PACK-031): `palette` `{light, dark}` each black, white and `#7869c4`; 34 glyphs and
+`trash`, `doc`, `app`, `archivebox`, `printer`, `pencil`, `square`, `circle`, `number`, `checkmark` and the
+chevrons and arrows mapped to them; `text` for the rest and `dither-1bit` pictures. The end of `pack.css`
+draws the shared examples' parts in black and white (framed avatars and tags, events marked by a black left
+bar, a heat map through the dither filter, solid chart areas, radio-button pickers, check-box switches, a
+centred toast without a shadow, inverted navigation selection and calendar day); no shared example needed a
+variant or an omission. `IconButton` keeps the base pack's first parameter, the icon, so the shared
+examples' `IconButton("chevron.left")` finds the pack's arrows; GEOS's labelled icons use `label:`. The gallery
+examples, all with `packs: ["geos"]`, device `desktop` and chrome `none`, are
+`shared/patterns/geos-desktop.mockitdown` (also the conformance case `geos-screen`),
+`geos-running.mockitdown` (geoWrite with the Calculator desk accessory over it) and `geos-paint.mockitdown`
+(geoPaint, drawing with `.ink` and `.paper` so the picture inverts in dark); the example-site page
+`python/examples/site/docs/retro/geos.md` shows all three. The info box and the GEOS system file's icon draw the
+Commodore logo, so the pack declares its trademark notice. Tests: IT-75, IT-77, IT-78.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -376,3 +413,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.87 | 2026-11-28 | The 1968 oN-Line System: `nls` period, levels of one colour, line-drawn core elements, its ten examples (R-PACK-032, #108) |
 | 0.3.88 | 2026-11-29 | Windows 1.0 system examples: `win1-desktop`, `win1-running`, the `executive` glyph; the shared examples in Windows 1.0 forms (R-PACK-020.C11, C12, #109) |
 | 0.3.93 | 2026-11-29 | Atari ST GEM: the `gem` pack, its glyphs, period, examples and trademark notice (R-PACK-022, R-PACK-008.C13, #67) |
+| 0.3.94 | 2026-11-29 | GEOS on the Commodore 64: the `geos` pack, its glyphs, period, examples and trademark notice (R-PACK-023, R-PACK-008.C13, #68) |

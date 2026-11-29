@@ -23,3 +23,7 @@ Apple logo among its icon names.
 
 **As built (#67).** `gem` draws the Atari logo (its glyph `atari-logo`, in the Desktop Info box) and joins
 the packs of C13 with the notice of R-PACK-022.C13.
+
+
+**As built (#68).** `geos` draws the Commodore logo (its glyph `commodore-logo`, in the GEOS info box, and
+on the GEOS system file's icon) and joins the packs of C13 with the notice of R-PACK-023.C13.

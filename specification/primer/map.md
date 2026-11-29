@@ -152,7 +152,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.19.4 r11 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.19.5 r12 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -167,7 +167,7 @@ R-PACK-019 | requirements | active | 0.15.1 r6 | PACK.5 | Amiga Workbench pack
 R-PACK-020 | requirements | active | 0.18.1 r8 | PACK.5 | Windows 1.0 in its default colours
 R-PACK-021 | requirements | active | 0.15.3 r8 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
 R-PACK-022 | requirements | active | 0.19.4 r6 | PACK.5 | Atari ST GEM pack
-R-PACK-023 | requirements | active | 0.12.12 r5 | PACK.5 | GEOS pack
+R-PACK-023 | requirements | active | 0.19.5 r6 | PACK.5 | GEOS pack
 R-PACK-024 | requirements | active | 0.12.12 r5 | PACK.5 | RISC OS pack
 R-PACK-025 | requirements | active | 0.12.12 r5 | PACK.5 | BeOS pack
 R-PACK-026 | requirements | active | 0.12.12 r5 | PACK.5 | Apple Newton pack

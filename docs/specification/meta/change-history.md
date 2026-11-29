@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.5 | 2026-11-29 | `PACK.1`, `PACK.5` | geos pack (GEOS 64, Commodore 64) as built (#68): R-PACK-023 devices, border, tokens, deskTop places, notepad, dialog boxes, menus, elements, examples, period, Commodore logo and notice; R-PACK-008.C13 geos |
 | 0.19.4 | 2026-11-29 | `PACK.1`, `PACK.5` | gem pack (Atari ST GEM) as built (#67): R-PACK-022 devices, tokens, icons, inactive windows, elements, examples, period, logo and notice; R-PACK-008.C13 gem |
 | 0.19.3 | 2026-11-29 | `WEB.5` | Preview with Both: a canvas frame keeps one rendering's width, the light and dark cells side by side in it (R-TOOL-011 C14, TC-3; #135) |
 | 0.19.2 | 2026-11-29 | `WEB.2` | The designer's help page (#130): pages/designer-help.html with fifteen topic sections, the command table checked against session.commands, screenshots in pages/help/; R-WEB-008 C6, C11, TC-2 corrected as built |
