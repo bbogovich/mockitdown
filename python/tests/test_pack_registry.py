@@ -389,7 +389,7 @@ class TrademarkTests(PackDirTest):
 
     def test_packs_without_a_logo_declare_none(self):  # TC-3 step 1 (C11)
         reg = PackRegistry()
-        for pid in ("base", "mui", "bootstrap", "nls", "win1", "lcars"):
+        for pid in ("base", "mui", "bootstrap", "nls", "win1", "win2", "lcars"):
             self.assertEqual(reg.get(pid).trademarks, "", pid)
 
 

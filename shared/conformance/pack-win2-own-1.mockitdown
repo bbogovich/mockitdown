@@ -1,16 +1,21 @@
-// win2 own elements: AutoCheckBox, AutoRadioButton, CText, CheckBox, ClientArea, DefPushButton, Desktop, DialogBox, DialogIcon, DriveBar, DriveIcon, Edit
+// win2 own elements: AutoCheckBox, AutoRadioButton, CText, CheckBox, ClientArea, ClockFace, DefPushButton, Desktop, DialogBox, DialogIcon, DriveBar, DriveIcon
 VStack(alignment: .leading, spacing: 12) {
   AutoCheckBox("Label")
   AutoRadioButton("Label")
   CText("Content")
   CheckBox("Label")
   ClientArea() { Text("Content"); Button("Action") }
+  ClockFace().frame(width: 120, height: 120)
   DefPushButton("Label")
   Desktop() { Text("Content"); Button("Action") }
   DialogBox("Title") { Text("Content"); Button("Action") }
   DialogIcon("star")
-  DriveBar() { Text("Content"); Button("Action") }
+  DriveBar() {
+  DriveIcon("A")
+  DriveIcon("B")
+  DriveIcon("C").selected()
+  PathLine("C:\\WINDOWS")
+}
   DriveIcon("Label")
-  Edit("Text")
 }
 .padding()

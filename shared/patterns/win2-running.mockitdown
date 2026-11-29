@@ -1,0 +1,77 @@
+// Windows 2 with applications running: Microsoft Excel 2 (1987), active and in front, with a sales worksheet
+// (the formula bar shows the active cell's formula), overlapping Windows Write, inactive behind it, with a
+// report, its status line reversed at the bottom left and the size box where the scroll bars meet. The
+// MS-DOS Executive and Paint wait as icons at the bottom left of the desktop. Only the front window is
+// active: its caption light blue, the other white.
+import Windows2
+
+Desktop {
+  Window("Write - REPORT.WRI") {
+    MenuBar {
+      MenuBarItem("File")
+      MenuBarItem("Edit")
+      MenuBarItem("Search")
+      MenuBarItem("Character")
+      MenuBarItem("Paragraph")
+      MenuBarItem("Document")
+    }
+    HStack(alignment: .stretch, spacing: 0) {
+      PageView {
+        Text("Harbour Street Print Shop").bold().frame(maxWidth: .infinity, alignment: .center)
+        Text("Sales report, first half of 1988")
+        Text("Orders rose in every region this spring. The new laser printer has paid for itself: flyers and price lists now leave the shop the day they are ordered.")
+        Text("The figures are in SALES.XLS.")
+        Spacer()
+      }
+      .padding(.horizontal, 8)
+      .padding(.top, 4)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      VScrollBar(value: 0)
+    }
+    .frame(maxHeight: .infinity)
+    HStack(spacing: 0) {
+      StatusLine {
+        Text("Page 1")
+      }
+      .frame(width: 80)
+      ScrollBar(value: 0).frame(maxWidth: .infinity)
+      SizeBox()
+    }
+  }
+  .variant(.inactive)
+  .frame(width: 452, height: 290)
+  .offset(x: 6, y: 6)
+  Window("Microsoft Excel - SALES.XLS") {
+    MenuBar {
+      MenuBarItem("File")
+      MenuBarItem("Edit")
+      MenuBarItem("Formula")
+      MenuBarItem("Format")
+      MenuBarItem("Data")
+      MenuBarItem("Options")
+      MenuBarItem("Macro")
+      MenuBarItem("Window")
+    }
+    HStack(alignment: .stretch, spacing: 0) {
+      Worksheet(rows: [
+        ["Region", "Jan", "Feb", "Mar", "Total"],
+        ["North", 1180, 1240, 1310, 3730],
+        ["South", 960, 1010, 1090, 3060],
+        ["East", 1270, 1300, 1380, 3950],
+        ["West", 880, 940, 1020, 2840],
+        ["Total", 4290, 4490, 4800, 13580]
+      ], headerRow: true, rowCount: 12, active: "E6", formula: "=SUM(B6:D6)", columnWidths: [80, 64, 64, 64, 72, 64])
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      VScrollBar(value: 0)
+    }
+    .frame(maxHeight: .infinity)
+    HStack(spacing: 0) {
+      ScrollBar(value: 0).frame(maxWidth: .infinity)
+      SizeBox()
+    }
+  }
+  .frame(width: 500, height: 330)
+  .offset(x: 134, y: 112)
+  IconicWindow("MS-DOS Executive", icon: "executive").offset(x: 16, y: 330)
+  IconicWindow("Paint - FLYER.MSP", icon: "paint").offset(x: 16, y: 400)
+}

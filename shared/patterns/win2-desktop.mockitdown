@@ -1,0 +1,55 @@
+// Windows 2.03 (1987) on a VGA screen, as it starts: the MS-DOS Executive, its file manager, active in front
+// (menus File, View and Special; the drive icons A, B and C with C selected, then the current directory; the
+// files of the WINDOWS directory in a column, the PIF directory first), overlapping the Clock, inactive, behind
+// it. Windows overlap and only the front one is active: its caption light blue, the others white, every title
+// white in a black box. Calendar and Cardfile wait as icons at the bottom left of the light cyan desktop; Windows 2
+// drew an iconised application as its icon alone.
+import Windows2
+
+Desktop {
+  Window("Clock") {
+    ClockFace()
+      .frame(width: 120, height: 120)
+      .padding(.horizontal, 20)
+      .padding(.vertical, 8)
+  }
+  .variant(.inactive)
+  .frame(width: 176, height: 170)
+  .offset(x: 452, y: 190)
+  Window("MS-DOS Executive") {
+    MenuBar {
+      MenuBarItem("File")
+      MenuBarItem("View")
+      MenuBarItem("Special")
+    }
+    DriveBar {
+      DriveIcon("A")
+      DriveIcon("B")
+      DriveIcon("C").selected()
+      PathLine("C:\\WINDOWS")
+    }
+    FileList {
+      FileName("PIF").bold()
+      FileName("CALC.EXE")
+      FileName("CALENDAR.EXE")
+      FileName("CARDFILE.EXE")
+      FileName("CLIPBRD.EXE")
+      FileName("CLOCK.EXE")
+      FileName("CONTROL.EXE")
+      FileName("MSDOS.EXE")
+      FileName("NOTEPAD.EXE")
+      FileName("PAINT.EXE")
+      FileName("REVERSI.EXE")
+      FileName("SPOOLER.EXE")
+      FileName("TERMINAL.EXE")
+      FileName("WIN.COM")
+      FileName("WIN.INI")
+      FileName("WRITE.EXE")
+    }
+    Spacer()
+  }
+  .frame(width: 476, height: 370)
+  .offset(x: 6, y: 6)
+  IconicWindow("Calendar", icon: "calendar").offset(x: 14, y: 432)
+  IconicWindow("Cardfile", icon: "cardfile").offset(x: 62, y: 432)
+}

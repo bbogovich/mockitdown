@@ -1921,6 +1921,10 @@
       "area": "win1"
     },
     {
+      "name": "win2-screen",
+      "area": "win2"
+    },
+    {
       "name": "gsos-screen",
       "area": "gsos"
     },

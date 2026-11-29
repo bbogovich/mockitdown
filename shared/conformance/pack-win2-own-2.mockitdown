@@ -1,16 +1,22 @@
-// win2 own elements: EditText, FileList, FileName, GroupBox, IconArea, IconicWindow, LText, ListBox, ListBoxItem, MenuBar, MenuBarItem, MenuItem
+// win2 own elements: Edit, EditText, FileList, FileName, GroupBox, IconArea, IconicWindow, LText, ListBox, ListBoxItem, MenuBar, MenuBarItem
 VStack(alignment: .leading, spacing: 12) {
+  Edit("Text")
   EditText("Text")
   FileList() { Text("Content"); Button("Action") }
   FileName("Content")
   GroupBox("Title") { Text("Content"); Button("Action") }
   IconArea() { Text("Content"); Button("Action") }
-  IconicWindow("Title")
+  IconicWindow("Paint", icon: "paint")
   LText("Content")
   ListBox() { Text("First item"); Text("Second item") }
   ListBoxItem("Title")
-  MenuBar() { Button("Save"); Button("Share") }
+  MenuBar() {
+  MenuBarItem("File")
+  MenuBarItem("Edit")
+  MenuBarItem("Search").selected()
+  MenuBarItem("Help")
+}
+.frame(width: 280)
   MenuBarItem("Label")
-  MenuItem("Label")
 }
 .padding()

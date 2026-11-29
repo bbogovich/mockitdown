@@ -1,7 +1,7 @@
 {
  "id": "win2",
  "name": "Windows 2.x",
- "framework": "Microsoft Windows 2.0 / 2.1 (1987–88), EGA/VGA 16 colours",
+ "framework": "Microsoft Windows 2.0 / 2.1 (1987–88), EGA/VGA 16 colours, default colour scheme",
  "version": "Windows 2.11",
  "modules": [
   "Windows2",
@@ -80,6 +80,19 @@
    "variants_sample": null
   },
   {
+   "name": "ClockFace",
+   "role": "color",
+   "params": [],
+   "defaults": {
+    "variant": "clockface"
+   },
+   "variants": [],
+   "doc": "The Clock's round face: sixty dots, the hours bigger, and the hands at ten past ten",
+   "own": true,
+   "sample": "ClockFace().frame(width: 120, height: 120)",
+   "variants_sample": null
+  },
+  {
    "name": "DefPushButton",
    "role": "button",
    "params": [
@@ -115,7 +128,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "Modal dialog box (DS_MODALFRAME double border, no caption unless a title is given)",
+   "doc": "Modal dialog box: a black line, then the thick blue modal frame (DS_MODALFRAME); no caption unless a title is given",
    "own": true,
    "sample": "DialogBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -143,7 +156,7 @@
    "variants": [],
    "doc": "MS-DOS Executive: the row of drive icons",
    "own": true,
-   "sample": "DriveBar() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "DriveBar() {\n  DriveIcon(\"A\")\n  DriveIcon(\"B\")\n  DriveIcon(\"C\").selected()\n  PathLine(\"C:\\\\WINDOWS\")\n}",
    "variants_sample": null
   },
   {
@@ -154,7 +167,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "MS-DOS Executive drive icon, e.g. DriveIcon(\"C\").selected()",
+   "doc": "MS-DOS Executive drive icon: the letter, then the drive's picture; DriveIcon(\"C\").selected()",
    "own": true,
    "sample": "DriveIcon(\"Label\")",
    "variants_sample": null
@@ -190,11 +203,11 @@
    "role": "grid",
    "params": [],
    "defaults": {
-    "columns": 4,
+    "columns": 1,
     "spacing": 0
    },
    "variants": [],
-   "doc": "MS-DOS Executive file names in columns",
+   "doc": "MS-DOS Executive file names, in columns: (one by default, as Windows 2 listed them)",
    "own": true,
    "sample": "FileList() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -249,9 +262,9 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "A minimised application: icon box with its name below",
+   "doc": "A minimised application: its icon alone on the desktop, no name below it (place it with .offset(x:y:))",
    "own": true,
-   "sample": "IconicWindow(\"Title\")",
+   "sample": "IconicWindow(\"Paint\", icon: \"paint\")",
    "variants_sample": null
   },
   {
@@ -299,7 +312,7 @@
    "variants": [],
    "doc": "The menu bar under the caption; children are MenuBarItem or PopupMenu",
    "own": true,
-   "sample": "MenuBar() { Button(\"Save\"); Button(\"Share\") }",
+   "sample": "MenuBar() {\n  MenuBarItem(\"File\")\n  MenuBarItem(\"Edit\")\n  MenuBarItem(\"Search\").selected()\n  MenuBarItem(\"Help\")\n}\n.frame(width: 280)",
    "variants_sample": null
   },
   {
@@ -408,7 +421,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "MS-DOS Executive current path, e.g. \"C: \\\\WINDOWS\"",
+   "doc": "MS-DOS Executive current path after the drive icons, e.g. \"C:\\\\WINDOWS\"",
    "own": true,
    "sample": "PathLine(\"Content\")",
    "variants_sample": null
@@ -437,7 +450,7 @@
    "variants": [],
    "doc": "PopupMenu(\"File\", open: true) { MenuItem(\"New\") … }",
    "own": true,
-   "sample": "PopupMenu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "sample": "PopupMenu(\"File\", open: true) {\n  MenuItem(\"New\")\n  MenuItem(\"Open...\").selected()\n  MenuItem(\"Save\")\n  MenuSeparator()\n  MenuItem(\"Print\").disabled()\n}",
    "variants_sample": null
   },
   {
@@ -524,6 +537,19 @@
    "variants_sample": null
   },
   {
+   "name": "SizeBox",
+   "role": "color",
+   "params": [],
+   "defaults": {
+    "variant": "sizebox"
+   },
+   "variants": [],
+   "doc": "The size box where the two scroll bars meet, new in Windows 2",
+   "own": true,
+   "sample": "SizeBox()",
+   "variants_sample": null
+  },
+  {
    "name": "Static",
    "role": "text",
    "params": [
@@ -544,7 +570,7 @@
     "variant": "status"
    },
    "variants": [],
-   "doc": "Status text line at the bottom of a window",
+   "doc": "Write's status line at the bottom left of the window, reversed: StatusLine { Text(\"Page 1\") }",
    "own": true,
    "sample": "StatusLine() { Button(\"Save\"); Button(\"Share\") }",
    "variants_sample": null
@@ -590,10 +616,21 @@
     "active",
     "inactive"
    ],
-   "doc": "Overlapped window: caption with system-menu box, minimise/maximise arrow boxes; .variant(.inactive) for an inactive caption",
+   "doc": "Overlapped window: a dithered sizing border, the caption with the system-menu box, the title in a black box and the minimise/maximise arrow boxes; blue when active, white for .variant(.inactive)",
    "own": true,
-   "sample": "Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "sample": "Window(\"Notepad - TODO.TXT\") {\n  MenuBar { MenuBarItem(\"File\"); MenuBarItem(\"Edit\"); MenuBarItem(\"Search\") }\n  Text(\"Call the print shop\").padding(4)\n  Spacer()\n}\n.frame(width: 280, height: 120)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Notepad - TODO.TXT\") {\n      MenuBar { MenuBarItem(\"File\"); MenuBarItem(\"Edit\"); MenuBarItem(\"Search\") }\n      Text(\"Call the print shop\").padding(4)\n      Spacer()\n    }\n    .frame(width: 280, height: 120).variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Notepad - TODO.TXT\") {\n      MenuBar { MenuBarItem(\"File\"); MenuBarItem(\"Edit\"); MenuBarItem(\"Search\") }\n      Text(\"Call the print shop\").padding(4)\n      Spacer()\n    }\n    .frame(width: 280, height: 120).variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Worksheet",
+   "role": "spreadsheet",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A Microsoft Excel 2 worksheet: the formula bar (the cell's reference and its formula), lettered columns, numbered rows, the active cell framed (rows:, active:, formula:, columnWidths:, rowCount:)",
+   "own": true,
+   "sample": "Worksheet(rows: [[\"Region\", \"Q1\", \"Q2\"], [\"North\", 1180, 1240], [\"South\", 960, 1010]], active: \"C3\", formula: \"1010\", columnWidths: [72, 56, 56])",
+   "variants_sample": null
   },
   {
    "name": "Accordion",

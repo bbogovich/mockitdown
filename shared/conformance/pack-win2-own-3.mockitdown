@@ -1,5 +1,6 @@
-// win2 own elements: MenuSeparator, MessageBox, MultiLineEdit, PageView, PaletteTool, PathLine, PatternPalette, PopupMenu, PushButton, RText, RadioButton, RadioGroup
+// win2 own elements: MenuItem, MenuSeparator, MessageBox, MultiLineEdit, PageView, PaletteTool, PathLine, PatternPalette, PopupMenu, PushButton, RText, RadioButton
 VStack(alignment: .leading, spacing: 12) {
+  MenuItem("Label")
   MenuSeparator()
   MessageBox("Title") { Text("Content"); Button("Action") }
   MultiLineEdit("Text")
@@ -7,10 +8,15 @@ VStack(alignment: .leading, spacing: 12) {
   PaletteTool("Label")
   PathLine("Content")
   PatternPalette()
-  PopupMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  PopupMenu("File", open: true) {
+  MenuItem("New")
+  MenuItem("Open...").selected()
+  MenuItem("Save")
+  MenuSeparator()
+  MenuItem("Print").disabled()
+}
   PushButton("Label")
   RText("Content")
   RadioButton("Label")
-  RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
 }
 .padding()

@@ -65,7 +65,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [Atari ST GEM](gem.md) | Atari ST GEM Desktop, TOS 1.0–1.04 (1985–1989), medium resolution 640 × 200 in four colours / monochrome high resolution TOS 1.04 | `GEM`, `AtariST`, `TOS`, `GEMDesktop` | 150 |
 | [Windows 1.0](win1.md) | Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours, default colour scheme / CGA monochrome Windows 1.03 | `Windows1`, `Win1`, `Windows101`, `MSDOSExecutive1` | 183 |
 | [GEOS (Commodore 64)](geos.md) | GEOS 64 2.0 on the Commodore 64 (Berkeley Softworks, 1988), the deskTop on the 320 × 200 high-resolution screen GEOS 64 2.0 | `GEOS`, `GEOS64`, `deskTop` | 153 |
-| [Windows 2.x](win2.md) | Microsoft Windows 2.0 / 2.1 (1987–88), EGA/VGA 16 colours Windows 2.11 | `Windows2`, `Win2`, `MSDOSExecutive` | 173 |
+| [Windows 2.x](win2.md) | Microsoft Windows 2.0 / 2.1 (1987–88), EGA/VGA 16 colours, default colour scheme Windows 2.11 | `Windows2`, `Win2`, `MSDOSExecutive` | 176 |
 | [Amiga Workbench](amiga.md) | Commodore Amiga Workbench 1.3 (Kickstart 1.3, 1988), 4-colour high-resolution PAL screen Workbench 1.3 | `Amiga`, `Workbench`, `Intuition`, `AmigaOS` | 154 |
 | [GS/OS (Apple IIgs)](gsos.md) | Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993) System 6.0.1 | `GSOS`, `AppleIIgs`, `IIgs` | 183 |
 | [NeXTSTEP](nextstep.md) | NeXTSTEP 3.x Application Kit / OPENSTEP 4 · Workspace Manager (1989–1997) NeXTSTEP 3.3 | `NeXTSTEP`, `AppKitNeXT`, `OpenStep` | 202 |

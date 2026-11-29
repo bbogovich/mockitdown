@@ -1,11 +1,19 @@
-// win2 own elements: Ruler, ScrollBar, Static, StatusLine, ToolPalette, VScrollBar, Window
+// win2 own elements: RadioGroup, Ruler, ScrollBar, SizeBox, Static, StatusLine, ToolPalette, VScrollBar, Window, Worksheet
 VStack(alignment: .leading, spacing: 12) {
+  RadioGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   Ruler()
   ScrollBar(60)
+  SizeBox()
   Static("Content")
   StatusLine() { Button("Save"); Button("Share") }
   ToolPalette() { Text("Content"); Button("Action") }
   VScrollBar(60)
-  Window("Title") { Text("Content"); Button("Action") }
+  Window("Notepad - TODO.TXT") {
+  MenuBar { MenuBarItem("File"); MenuBarItem("Edit"); MenuBarItem("Search") }
+  Text("Call the print shop").padding(4)
+  Spacer()
+}
+.frame(width: 280, height: 120)
+  Worksheet(rows: [["Region", "Q1", "Q2"], ["North", 1180, 1240], ["South", 960, 1010]], active: "C3", formula: "1010", columnWidths: [72, 56, 56])
 }
 .padding()
