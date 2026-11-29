@@ -3193,8 +3193,9 @@ test("TC-1: irix shows the IRIX 6.5 desktop, 4Dwm windows, the Toolchest, vector
   const summary = await renderPack(page, "irix");
   expect(summary.errors).toEqual([]);
   expect(summary.empty).toEqual([]);
-  // C9: the pack's own example first (#134 adds the others)
-  expect(summary.patterns[0]).toBe("irix-desktop");
+  // C9: the pack's own examples first, in index order
+  expect(summary.patterns.slice(0, 5)).toEqual(["irix-desktop", "irix-running", "irix-winterm", "irix-jot",
+    "irix-system-manager"]);
   await page.evaluate(() => window.packGallery.tab("examples"));
   for (const appearance of ["light", "dark"]) {
     await page.selectOption("#appearance", appearance);
@@ -3275,5 +3276,137 @@ test("TC-1: irix shows the IRIX 6.5 desktop, 4Dwm windows, the Toolchest, vector
   expect(parts.menu).toContain("data:image/svg+xml");
   expect(parts.first).toBe("SgiLogo");
   expect(external).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+const IX_BLACK = "rgb(0, 0, 0)";
+const IX_WHITE = "rgb(255, 255, 255)";
+const IX_TEAL = "rgb(62, 113, 136)";
+const IX_PAGE = "rgb(255, 255, 231)";
+const IX_BULLET_ON = "rgb(0, 170, 85)";
+const IX_YELLOW = "rgb(255, 255, 0)";
+
+/** Geometry and computed styles of the irix examples with applications running, read in the page. */
+function readIrixSystem() {
+  const box = (e) => e && (({ left, right, top, bottom, width, height }) => ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
+  const host = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`)?.shadowRoot;
+  const screen = (r) => {
+    const frame = r?.querySelector(".mkd-frame");
+    if (!frame) return null;
+    frame.scrollIntoView({ block: "center" });  // elementFromPoint sees only the viewport
+    const root = frame.querySelector('.mkd-canvas[data-el="IrixDesktop"]');
+    const windows = [...root.querySelectorAll(":scope > .mkd-card")].map((w) => {
+      const header = w.querySelector(":scope > .mkd-card__header");
+      const b = box(w);
+      const probe = (x, y) => w.contains(r.elementFromPoint(x, y));
+      const menubar = w.querySelector(':scope > .mkd-card__body > .mkd-toolbar[data-el="MenuBar"]');
+      return { el: w.dataset.el, title: w.querySelector(".mkd-card__title")?.textContent, ...b,
+        inactive: w.dataset.variant === "inactive", caption: getComputedStyle(header).backgroundColor,
+        menus: menubar ? [...menubar.querySelectorAll(":scope > .mkd-button")].map((m) => m.textContent.trim()) : [],
+        onTop: [[b.left + 40, b.top + 12], [b.right - 60, b.top + 12], [b.left + 12, b.bottom - 8], [b.right - 12, b.bottom - 8]]
+          .every(([x, y]) => probe(x, y)) };
+    });
+    const term = frame.querySelector('[data-el="WinTerm"] > .mkd-card__body');
+    const jot = frame.querySelector('[data-el="JotWindow"] > .mkd-card__body');
+    const sm = frame.querySelector('[data-el="SystemManager"] > .mkd-card__body');
+    const panes = sm ? [...sm.children].filter((c) => c.dataset.el !== "MenuBar") : [];
+    const mini = frame.querySelector('.mkd-label[data-el="MinimizedIcon"]');
+    const desk = frame.querySelector('.mkd-card[data-el="Desk"][data-selected="true"]');
+    return {
+      frame: { clientWidth: frame.clientWidth, clientHeight: frame.clientHeight },
+      root: { ...box(root), bg: getComputedStyle(root).backgroundColor },
+      windows,
+      term: term && { bg: getComputedStyle(term).backgroundColor, fg: getComputedStyle(term.querySelector(".mkd-text")).color,
+        mono: getComputedStyle(term.querySelector(".mkd-text")).fontFamily, text: term.textContent },
+      jot: jot && { bg: getComputedStyle(jot).backgroundColor, lines: jot.querySelectorAll(":scope > .mkd-text").length },
+      sm: sm && { left: { ...box(panes[0]), bg: getComputedStyle(panes[0]).backgroundColor },
+        right: { ...box(panes[1]), bg: getComputedStyle(panes[1]).backgroundColor },
+        links: [...panes[0].querySelectorAll(".mkd-link")].map((l) => [l.textContent, getComputedStyle(l, "::before").backgroundColor]),
+        status: (() => { const s = frame.querySelector('[data-el="SystemManager"] .mkd-card__subtitle'); return s && { ...box(s), display: getComputedStyle(s).display, text: s.textContent }; })() },
+      mini: mini && { ...box(mini), glyph: mini.querySelector("[data-icon]")?.getAttribute("data-icon") },
+      desks: frame.querySelectorAll('.mkd-card[data-el="Desk"]').length,
+      current: desk && getComputedStyle(desk).outlineColor,
+    };
+  };
+  return { running: screen(host("irix-running")), winterm: screen(host("irix-winterm")), jot: screen(host("irix-jot")),
+    sysmgr: screen(host("irix-system-manager")) };
+}
+
+test("TC-1: irix shows winterm in front of jot with the Desks Overview, a shell session, a jot document and System Manager (R-PACK-033 C4, C5, C7, C8, C9)", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 1800, height: 1300 });
+  const errors = await open(page, "#pack=irix&tab=examples");
+  const summary = await renderPack(page, "irix");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  await page.evaluate(() => window.packGallery.tab("examples"));
+  for (const appearance of ["light", "dark"]) {
+    await page.selectOption("#appearance", appearance);
+    await page.evaluate(() => Promise.all([...document.querySelectorAll("mockitdown-mockup")].map((m) => m.rendered)));
+    const s = await page.evaluate(readIrixSystem);
+    for (const [id, x] of Object.entries(s)) {
+      const at = `${appearance} ${id}`;
+      // C2, C3: the whole 1280 x 1024 screen, the blue desktop in both appearances
+      expect(x.frame, at).toEqual({ clientWidth: 1280, clientHeight: 1024 });
+      expect(x.root.bg, at).toBe(IX_DESKTOP);
+      // C4: every window inside the screen; exactly one active, khaki, on top; the others grey
+      for (const w of x.windows) {
+        const wt = `${at} ${w.title}`;
+        expect(w.left, wt).toBeGreaterThanOrEqual(x.root.left - 0.5);
+        expect(w.right, wt).toBeLessThanOrEqual(x.root.right + 0.5);
+        expect(w.top, wt).toBeGreaterThanOrEqual(x.root.top - 0.5);
+        expect(w.bottom, wt).toBeLessThanOrEqual(x.root.bottom + 0.5);
+        expect(w.caption, wt).toBe(w.inactive ? IX_GREY : IX_KHAKI);
+      }
+      const active = x.windows.filter((w) => !w.inactive);
+      expect(active.length, at).toBe(1);
+      expect(active[0].onTop, `${at} ${active[0].title}`).toBe(true);
+      // C5: the Toolchest at the top left of every desktop
+      expect(x.windows[0].el, at).toBe("Toolchest");
+    }
+    // running: the Desks Overview, jot behind the active winterm, a minimised application down the right edge
+    const r = s.running;
+    expect(r.windows.map((w) => [w.el, w.inactive])).toEqual([["Toolchest", true], ["DesktopOverview", true],
+      ["JotWindow", true], ["WinTerm", false]]);
+    expect(r.windows[1].title).toBe("Desks Overview");
+    expect(r.windows[1].menus).toEqual(["Overview", "Desk", "Window", "Help"]);
+    expect(r.desks).toBe(2);
+    expect(r.current).toBe(IX_YELLOW);
+    expect(r.mini.glyph).toMatch(/^irix:/);
+    expect(r.root.right - r.mini.right).toBeLessThan(40);
+    expect(r.term.bg).toBe(IX_BLACK);
+    expect(r.jot.bg).toBe(IX_WHITE);
+    // winterm: a shell session in the fixed-width font, white on black
+    const w = s.winterm;
+    expect(w.windows.map((v) => [v.el, v.inactive])).toEqual([["Toolchest", true], ["WinTerm", false]]);
+    expect(w.windows[1].title).toBe("winterm");
+    expect([w.term.bg, w.term.fg]).toEqual([IX_BLACK, IX_WHITE]);
+    expect(w.term.mono).toMatch(/Courier|monospace/);
+    for (const needle of ["guest@octane 1% uname -a", "IRIX64 octane 6.5", "hinv", "MIPS R10000"]) expect(w.term.text).toContain(needle);
+    // jot: its menu bar over a document on white
+    const j = s.jot;
+    const jw = j.windows.find((v) => v.el === "JotWindow");
+    expect(jw.inactive).toBe(false);
+    expect(jw.title).toMatch(/^jot - /);
+    expect(jw.menus).toEqual(["File", "Edit", "Search", "Format", "Help"]);
+    expect(j.jot.bg).toBe(IX_WHITE);
+    expect(j.jot.lines).toBeGreaterThanOrEqual(10);
+    // System Manager: its menu bar, the categories on teal at the left with the chosen one's bullet green, the
+    // tasks on the pale page at the right, the status line along the bottom
+    const m = s.sysmgr;
+    const mw = m.windows.find((v) => v.el === "SystemManager");
+    expect(mw.title).toBe("System Manager on octane");
+    expect(mw.menus).toEqual(["File", "Help"]);
+    expect(m.sm.left.bg).toBe(IX_TEAL);
+    expect(m.sm.right.bg).toBe(IX_PAGE);
+    expect(m.sm.left.right).toBeLessThanOrEqual(m.sm.right.left + 0.5);
+    expect(m.sm.links.map(([t]) => t)).toEqual(["Overview", "About This System", "Search", "Software",
+      "Hardware and Devices", "Security and Access Control", "Networking and Connectivity", "Files and Data",
+      "System Performance"]);
+    expect(m.sm.links.filter(([, c]) => c === IX_BULLET_ON).map(([t]) => t)).toEqual(["Hardware and Devices"]);
+    expect(m.sm.status.display).not.toBe("none");
+    expect(m.sm.status.top).toBeGreaterThanOrEqual(m.sm.left.bottom);
+    expect(m.sm.status.bottom).toBeLessThanOrEqual(mw.bottom);
+  }
   expect(errors).toEqual([]);
 });

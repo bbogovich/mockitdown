@@ -1,0 +1,49 @@
+// IRIX 6.5: a shell session in winterm, the desktop's terminal, active on the desktop: the user asks the
+// workstation what it is (uname -a) and what it holds (hinv, the hardware inventory), then lists the home folder;
+// jot is minimised below the desktop icons.
+import IRIX
+
+IrixDesktop {
+  Toolchest {
+    ToolchestMenu("Desktop")
+    ToolchestMenu("Selected")
+    ToolchestMenu("Find")
+    ToolchestMenu("System")
+    ToolchestMenu("Demos")
+    ToolchestMenu("Help")
+  }
+  .inactive()
+  CameraIcon()
+  MicIcon()
+  HomeIcon("guest")
+  DumpsterIcon()
+  CdromIcon()
+  MinimizedIcon("jot", icon: "jot")
+  WinTerm("winterm") {
+    Text("IRIX Release 6.5 IP30 octane")
+    Text("Copyright 1987-1998 Silicon Graphics, Inc. All Rights Reserved.")
+    Text("Last login: Tue Mar  9 09:41:22 PST 1999 on :0")
+    Text("guest@octane 1% uname -a")
+    Text("IRIX64 octane 6.5 07151432 IP30")
+    Text("guest@octane 2% hinv")
+    Text("1 250 MHZ IP30 Processor")
+    Text("CPU: MIPS R10000 Processor Chip Revision: 3.4")
+    Text("FPU: MIPS R10010 Floating Point Chip Revision: 0.0")
+    Text("Main memory size: 512 Mbytes")
+    Text("Instruction cache size: 32 Kbytes")
+    Text("Data cache size: 32 Kbytes")
+    Text("Secondary unified instruction/data cache size: 1 Mbyte")
+    Text("Integral SCSI controller 0: Version QL1040B (rev. 2), single ended")
+    Text("  Disk drive: unit 1 on SCSI controller 0")
+    Text("  CDROM: unit 4 on SCSI controller 0")
+    Text("Graphics board: SSI")
+    Text("Integral Fast Ethernet: ef0, version 1, pci 2")
+    Text("Iris Audio Processor: version RAD revision 7.0, number 1")
+    Text("guest@octane 3% ls")
+    Text("Desktop         models          render.rgb      teapot.iv")
+    Text("mail            notes.txt       flythrough.mov  viewer")
+    Text("guest@octane 4%")
+  }
+  .frame(width: 720, height: 560)
+  .position(x: 610, y: 470)
+}

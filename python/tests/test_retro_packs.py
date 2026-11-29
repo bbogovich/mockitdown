@@ -3641,8 +3641,29 @@ class IrixPackTests(RetroPackChecks, unittest.TestCase):
         self.assertEqual(retro[retro.index("win31") + 1], "irix")
         self.assertEqual(retro[retro.index("irix") + 1], "win95")
 
-    #: C9: the pack's own examples built so far, in gallery order (#134 adds irix-running and the mimics).
-    EXAMPLES = ("irix-desktop",)
+    #: C9: the pack's own examples, in gallery order.
+    EXAMPLES = ("irix-desktop", "irix-running", "irix-winterm", "irix-jot", "irix-system-manager")
+    #: What each example must show (C9, SRC-26#apps), written by hand.
+    NEEDLES = {
+        "irix-desktop": EXAMPLE_NEEDLES,
+        "irix-running": ("IrixDesktop {", "Toolchest {", 'ToolchestMenu("Desktop")', 'HomeIcon("guest")', "CdromIcon()",
+                         "DumpsterIcon()", "CameraIcon()", "MicIcon()", "MinimizedIcon(", "DesktopOverview {",
+                         'Desk("Desk 1")', 'Desk("Desk 2")', "  .selected()", "WinTerm(", "JotWindow(",
+                         'MenuTitle("File")', 'MenuTitle("Search")', "guest@octane"),
+        "irix-winterm": ("IrixDesktop {", "Toolchest {", 'WinTerm("winterm")', "guest@octane 1%", "uname -a",
+                         "IRIX64 octane 6.5", "hinv", "MIPS R10000", "Main memory size", "Graphics board"),
+        "irix-jot": ("IrixDesktop {", "Toolchest {", 'JotWindow("jot - ', 'MenuTitle("File")', 'MenuTitle("Edit")',
+                     'MenuTitle("Search")', 'MenuTitle("Format")', 'MenuTitle("Help")'),
+        "irix-system-manager": ("IrixDesktop {", "Toolchest {", 'SystemManager("System Manager on octane"',
+                                'MenuTitle("File")', 'MenuTitle("Help")', 'Text("System Manager")', 'Link("Overview")',
+                                'Link("About This System")', 'Link("Search")', 'Link("Software")',
+                                'Link("Hardware and Devices").selected()', 'Link("Security and Access Control")',
+                                'Link("Networking and Connectivity")', 'Link("Files and Data")',
+                                'Link("System Performance")', 'Text("Hardware and Devices")'),
+    }
+    #: The application each mimic imitates, named in its title.
+    MIMIC_TITLES = {"irix-running": ("winterm", "jot", "Desks Overview"), "irix-winterm": ("winterm",),
+                    "irix-jot": ("jot",), "irix-system-manager": ("System Manager",)}
 
     def test_system_examples(self):  # C9, R-PACK-008.C10
         index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
@@ -3654,6 +3675,59 @@ class IrixPackTests(RetroPackChecks, unittest.TestCase):
                 self.assertEqual(entry["file"], entry["id"] + ".mockitdown")
                 self.assertEqual((entry.get("device"), entry.get("chrome")), ("desktop", "none"))
                 self.assertTrue(entry["title"].startswith("IRIX 6.5: "), entry["title"])
+                for name in self.MIMIC_TITLES.get(entry["id"], ()):
+                    self.assertIn(name, entry["title"])
+                src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+                for needle in self.NEEDLES[entry["id"]]:
+                    self.assertIn(needle, src)
+                self.assertNotIn('import "', src)
+                for appearance in ("light", "dark"):
+                    res = render(src, RenderOptions(pack="irix", device="desktop", chrome="none", appearance=appearance))
+                    self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
+
+    def test_examples_name_only_pack_colours(self):  # C3, C9: colours come from the pack's tokens, never written in
+        for pid in self.EXAMPLES:
+            src = (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8")
+            with self.subTest(pattern=pid):
+                self.assertEqual(re.findall(r"#[0-9a-fA-F]{3,6}\b", src), [])
+                named = set(re.findall(r"\.(?:fill|stroke|foregroundColor|foregroundStyle|background|border)\(\.([A-Za-z]+)",
+                                       src))
+                self.assertLessEqual(named, {"desktop", "primary", "background"})
+
+    def test_one_active_window_per_desktop(self):  # C4, C9: only the front window is active
+        for pid in self.EXAMPLES:
+            src = (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8")
+            with self.subTest(pattern=pid):
+                tops = re.findall(r"^  (?:Toolchest|Window|DirectoryView|DesktopOverview|WinTerm|JotWindow|SystemManager|"
+                                  r"AboutIrix)\b", src, re.M)
+                inactive = re.findall(r"^  \.inactive\(\)", src, re.M)
+                self.assertEqual(len(tops) - len(inactive), 1)
+
+    def test_running_desktop(self):  # C9: winterm in front of jot, a minimised application, the Desks Overview
+        src = (SHARED / "patterns" / "irix-running.mockitdown").read_text(encoding="utf-8")
+        tops = re.findall(r"^  (Toolchest|DesktopOverview|WinTerm|JotWindow)\b", src, re.M)
+        self.assertEqual(tops[-1], "WinTerm")  # drawn last, so on top
+        self.assertLess(tops.index("JotWindow"), tops.index("WinTerm"))
+        res = render(src, RenderOptions(pack="irix", device="desktop", chrome="none"))
+        self.assertEqual(res.html.count('data-el="MinimizedIcon"'), 1)
+        self.assertEqual(res.html.count('data-el="Desk"'), 2)
+        self.assertEqual(res.html.count('data-el="Desk" data-selected="true"'), 1)
+
+    def test_system_manager_categories(self):  # C8, C9: the categories at the left, the chosen one's tasks at the right
+        res = render((SHARED / "patterns" / "irix-system-manager.mockitdown").read_text(encoding="utf-8"),
+                     RenderOptions(pack="irix", device="desktop", chrome="none"))
+        self.assertEqual(re.findall(r'data-el="Link" data-selected="true"[^>]*>([^<]+)<', res.html),
+                         ["Hardware and Devices"])
+        # the System Manager's colours, read from the reference's About This System screenshot by hand
+        for mode in ("light", "dark"):
+            tokens = self.pack["tokens"][mode]
+            self.assertEqual({k: tokens.get(k, "").lower() for k in ("manager-bg", "page-bg", "bullet-on", "bullet-off")},
+                             {"manager-bg": "#3e7188", "page-bg": "#ffffe7", "bullet-on": "#00aa55",
+                              "bullet-off": "#555555"}, mode)
+        for needle in ('[data-el="SystemManager"] > .mkd-card__body > :nth-child(1 of :not([data-el="MenuBar"]))',
+                       '[data-el="SystemManager"] > .mkd-card__body > :nth-child(2 of :not([data-el="MenuBar"]))',
+                       '.mkd-link[data-selected="true"]::before', "var(--mkd-bullet-on)"):
+            self.assertIn(needle, self.css)
 
     def test_desktop_icons_line_up_unpositioned(self):  # C5: no .position on the desktop icons
         src = (SHARED / "patterns" / "irix-desktop.mockitdown").read_text(encoding="utf-8")
@@ -3670,10 +3744,12 @@ class IrixPackTests(RetroPackChecks, unittest.TestCase):
                     self.assertNotIn("irix", entry.get("omit", []))
                     self.assertNotIn("irix", entry.get("variants", {}))
 
-    def test_example_site_page_shows_the_desktop(self):  # C9 (irix-running follows in #134)
+    def test_example_site_page_shows_both_desktops(self):  # C9, R-PACK-008.C10
         page = (ROOT / "examples" / "site" / "docs" / "retro" / "irix.md").read_text(encoding="utf-8")
-        body = (SHARED / "patterns" / "irix-desktop.mockitdown").read_text(encoding="utf-8").strip()
-        self.assertIn(body, page)
+        for pid in ("irix-desktop", "irix-running"):
+            with self.subTest(pattern=pid):
+                body = (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8").strip()
+                self.assertIn(body, page)
 
 
 class SystemExamplesTests(unittest.TestCase):
@@ -3681,11 +3757,11 @@ class SystemExamplesTests(unittest.TestCase):
 
     Each pack issue of R-PACK-008.C8 adds its pack to PACKS."""
 
-    PACKS = ("nls", "xerox-star", "lisa", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "amiga", "nextstep", "riscos", "win31", "beos", "newton", "palm", "wince", "blackberry")
-    #: Packs whose full desktop is built ahead of their other examples (#133 irix; #134 moves it to PACKS and RUNNING).
-    DESKTOP_ONLY = ("irix",)
+    PACKS = ("nls", "xerox-star", "lisa", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "amiga", "nextstep", "riscos", "win31", "irix", "beos", "newton", "palm", "wince", "blackberry")
+    #: Packs whose full desktop is built ahead of their other examples.
+    DESKTOP_ONLY = ()
     #: Packs whose desktop with running applications is built (R-PACK-008.C10).
-    RUNNING = ("nls", "xerox-star", "lisa", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "amiga", "nextstep", "riscos", "win31", "beos", "newton", "palm", "wince", "blackberry")
+    RUNNING = ("nls", "xerox-star", "lisa", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "amiga", "nextstep", "riscos", "win31", "irix", "beos", "newton", "palm", "wince", "blackberry")
 
     @classmethod
     def setUpClass(cls):

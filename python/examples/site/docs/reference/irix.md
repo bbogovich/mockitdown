@@ -124,7 +124,7 @@ DeskWindow().frame(width: 40, height: 26)
 
 ### `DesktopOverview`
 
-The Desks Overview window: the desks (Desk) as small labelled rectangles in a row, each holding its windows' outlines (DeskWindow), the current desk (.selected()) outlined in yellow
+The Desks Overview window: a MenuBar first spans its top (Overview, Desk, Window, Help), then the desks (Desk) as small labelled rectangles in a row, each holding its windows' outlines (DeskWindow), the current desk (.selected()) outlined in yellow
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>title: &quot;Desks Overview&quot;</code></p>
 
@@ -377,24 +377,25 @@ SgiLogo()
 
 ### `SystemManager`
 
-The System Manager window: the categories in the dark teal pane at the left (its first child), the tasks of the chosen category at the right (its second)
+The System Manager window: a MenuBar first (File, Help), then the categories in the teal pane at the left (a VStack: the heading, then Links with their bullets, .selected() green for the chosen one) and the chosen category's page at the right (a VStack of its tasks); subtitle: the status line along the bottom
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code> · variants <code>inactive</code></p>
 
 ```mockitdown pack="irix" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { SystemManager("System Manager") {
+  VStack(alignment: .leading, spacing: 4) { SystemManager("System Manager", subtitle: "Add and test devices.") {
+      MenuBar { MenuTitle("File"); MenuTitle("Help") }
       VStack(alignment: .leading) {
-        Text("Overview")
-        Text("Software")
-        Text("Hardware and Devices")
+        Text("System Manager")
+        Link("Overview")
+        Link("Hardware").selected()
       }
       VStack(alignment: .leading) {
-        Text("Software")
-        Text("Install software")
+        Text("Hardware")
+        Link("Add a Printer")
       }
     }
-    .frame(width: 300, height: 150).variant("inactive"); Text("inactive").font(.caption).foregroundStyle(.secondary) }
+    .frame(width: 300, height: 220).variant("inactive"); Text("inactive").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 

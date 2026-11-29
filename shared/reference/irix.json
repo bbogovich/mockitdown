@@ -130,7 +130,7 @@
     "title": "Desks Overview"
    },
    "variants": [],
-   "doc": "The Desks Overview window: the desks (Desk) as small labelled rectangles in a row, each holding its windows' outlines (DeskWindow), the current desk (.selected()) outlined in yellow",
+   "doc": "The Desks Overview window: a MenuBar first spans its top (Overview, Desk, Window, Help), then the desks (Desk) as small labelled rectangles in a row, each holding its windows' outlines (DeskWindow), the current desk (.selected()) outlined in yellow",
    "own": true,
    "sample": "DesktopOverview() {\n  Desk(\"Desk 1\") {\n    DeskWindow().frame(width: 34, height: 22)\n    DeskWindow().frame(width: 20, height: 14)\n  }\n  .selected()\n  Desk(\"Desk 2\") { DeskWindow().frame(width: 40, height: 26) }\n}",
    "variants_sample": null
@@ -350,10 +350,10 @@
    "variants": [
     "inactive"
    ],
-   "doc": "The System Manager window: the categories in the dark teal pane at the left (its first child), the tasks of the chosen category at the right (its second)",
+   "doc": "The System Manager window: a MenuBar first (File, Help), then the categories in the teal pane at the left (a VStack: the heading, then Links with their bullets, .selected() green for the chosen one) and the chosen category's page at the right (a VStack of its tasks); subtitle: the status line along the bottom",
    "own": true,
-   "sample": "SystemManager(\"System Manager\") {\n  VStack(alignment: .leading) {\n    Text(\"Overview\")\n    Text(\"Software\")\n    Text(\"Hardware and Devices\")\n  }\n  VStack(alignment: .leading) {\n    Text(\"Software\")\n    Text(\"Install software\")\n  }\n}\n.frame(width: 300, height: 150)",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { SystemManager(\"System Manager\") {\n      VStack(alignment: .leading) {\n        Text(\"Overview\")\n        Text(\"Software\")\n        Text(\"Hardware and Devices\")\n      }\n      VStack(alignment: .leading) {\n        Text(\"Software\")\n        Text(\"Install software\")\n      }\n    }\n    .frame(width: 300, height: 150).variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "sample": "SystemManager(\"System Manager\", subtitle: \"Add and test devices.\") {\n  MenuBar { MenuTitle(\"File\"); MenuTitle(\"Help\") }\n  VStack(alignment: .leading) {\n    Text(\"System Manager\")\n    Link(\"Overview\")\n    Link(\"Hardware\").selected()\n  }\n  VStack(alignment: .leading) {\n    Text(\"Hardware\")\n    Link(\"Add a Printer\")\n  }\n}\n.frame(width: 300, height: 220)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { SystemManager(\"System Manager\", subtitle: \"Add and test devices.\") {\n      MenuBar { MenuTitle(\"File\"); MenuTitle(\"Help\") }\n      VStack(alignment: .leading) {\n        Text(\"System Manager\")\n        Link(\"Overview\")\n        Link(\"Hardware\").selected()\n      }\n      VStack(alignment: .leading) {\n        Text(\"Hardware\")\n        Link(\"Add a Printer\")\n      }\n    }\n    .frame(width: 300, height: 220).variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "Thumbwheel",

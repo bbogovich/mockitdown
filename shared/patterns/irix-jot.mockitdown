@@ -1,0 +1,70 @@
+// IRIX 6.5: a document open in jot, the desktop's text editor, active in front of the home folder's Directory View
+// it was opened from: jot's menu bar over the text of the notes.
+import IRIX
+
+IrixDesktop {
+  Toolchest {
+    ToolchestMenu("Desktop")
+    ToolchestMenu("Selected")
+    ToolchestMenu("Find")
+    ToolchestMenu("System")
+    ToolchestMenu("Demos")
+    ToolchestMenu("Help")
+  }
+  .inactive()
+  CameraIcon()
+  MicIcon()
+  HomeIcon("guest")
+  DumpsterIcon()
+  CdromIcon()
+  DirectoryView("/usr/people/guest", subtitle: "6 of total 6 file(s) shown; last sorted by \"Name\"") {
+    MenuBar {
+      MenuTitle("Actions")
+      MenuTitle("Selected")
+      MenuTitle("Sort")
+      MenuTitle("View")
+      MenuTitle("Options")
+      MenuTitle("Help")
+    }
+    TextField("Path", text: "/usr/people/guest")
+    Thumbwheel(value: 0.3, orientation: .vertical)
+    IconView {
+      FolderIcon("Desktop")
+      FolderIcon("mail")
+      FolderIcon("models")
+      FileIcon("notes.txt", icon: "jot").selected()
+      FileIcon("render.rgb", icon: "image")
+      FileIcon("teapot.iv")
+    }
+  }
+  .frame(width: 560, height: 420)
+  .position(x: 560, y: 310)
+  .inactive()
+  JotWindow("jot - /usr/people/guest/notes.txt") {
+    MenuBar {
+      MenuTitle("File")
+      MenuTitle("Edit")
+      MenuTitle("Search")
+      MenuTitle("Format")
+      MenuTitle("Help")
+    }
+    Text("Notes for the week of March 8")
+    Text("")
+    Text("Monday")
+    Text("  Install the IRIX 6.5.3 overlays from the CD-ROM.")
+    Text("  Run the confidence tests on the new graphics board.")
+    Text("")
+    Text("Tuesday")
+    Text("  Model the harbour: water, terrain and three boats.")
+    Text("  Textures in models/harbour, 512 x 512 .rgb files.")
+    Text("")
+    Text("Wednesday")
+    Text("  Render the fly-through, 900 frames at 640 x 480.")
+    Text("  Back up /usr/people/guest to tape before the render.")
+    Text("")
+    Text("Thursday")
+    Text("  Show the render team the preview in movieplayer.")
+  }
+  .frame(width: 600, height: 500)
+  .position(x: 780, y: 640)
+}

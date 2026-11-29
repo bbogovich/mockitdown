@@ -72,9 +72,11 @@
       "check-mark": "#dd0000",
       "radio-on": "#0000ff",
       "desk-current": "#ffff00",
-      "manager-bg": "#3d6b7b",
+      "manager-bg": "#3e7188",
       "manager-fg": "#ffffff",
-      "page-bg": "#ffffef",
+      "page-bg": "#ffffe7",
+      "bullet-on": "#00aa55",
+      "bullet-off": "#555555",
       "frame-line": "#000000",
       "bezel": "#2b2b2b",
       "tile-light": "#c6c6c6",
@@ -224,9 +226,11 @@
       "check-mark": "#dd0000",
       "radio-on": "#0000ff",
       "desk-current": "#ffff00",
-      "manager-bg": "#3d6b7b",
+      "manager-bg": "#3e7188",
       "manager-fg": "#ffffff",
-      "page-bg": "#ffffef",
+      "page-bg": "#ffffe7",
+      "bullet-on": "#00aa55",
+      "bullet-off": "#555555",
       "frame-line": "#000000",
       "bezel": "#2b2b2b",
       "tile-light": "#c6c6c6",
@@ -623,7 +627,7 @@
       "defaults": {
         "title": "Desks Overview"
       },
-      "doc": "The Desks Overview window: the desks (Desk) as small labelled rectangles in a row, each holding its windows' outlines (DeskWindow), the current desk (.selected()) outlined in yellow",
+      "doc": "The Desks Overview window: a MenuBar first spans its top (Overview, Desk, Window, Help), then the desks (Desk) as small labelled rectangles in a row, each holding its windows' outlines (DeskWindow), the current desk (.selected()) outlined in yellow",
       "sample": "DesktopOverview() {\n  Desk(\"Desk 1\") {\n    DeskWindow().frame(width: 34, height: 22)\n    DeskWindow().frame(width: 20, height: 14)\n  }\n  .selected()\n  Desk(\"Desk 2\") { DeskWindow().frame(width: 40, height: 26) }\n}"
     },
     "Desk": {
@@ -689,8 +693,8 @@
       "variants": [
         "inactive"
       ],
-      "doc": "The System Manager window: the categories in the dark teal pane at the left (its first child), the tasks of the chosen category at the right (its second)",
-      "sample": "SystemManager(\"System Manager\") {\n  VStack(alignment: .leading) {\n    Text(\"Overview\")\n    Text(\"Software\")\n    Text(\"Hardware and Devices\")\n  }\n  VStack(alignment: .leading) {\n    Text(\"Software\")\n    Text(\"Install software\")\n  }\n}\n.frame(width: 300, height: 150)"
+      "doc": "The System Manager window: a MenuBar first (File, Help), then the categories in the teal pane at the left (a VStack: the heading, then Links with their bullets, .selected() green for the chosen one) and the chosen category's page at the right (a VStack of its tasks); subtitle: the status line along the bottom",
+      "sample": "SystemManager(\"System Manager\", subtitle: \"Add and test devices.\") {\n  MenuBar { MenuTitle(\"File\"); MenuTitle(\"Help\") }\n  VStack(alignment: .leading) {\n    Text(\"System Manager\")\n    Link(\"Overview\")\n    Link(\"Hardware\").selected()\n  }\n  VStack(alignment: .leading) {\n    Text(\"Hardware\")\n    Link(\"Add a Printer\")\n  }\n}\n.frame(width: 300, height: 220)"
     },
     "AboutIrix": {
       "role": "card",

@@ -66,7 +66,7 @@
 .mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__header::after { content: ""; position: absolute; right: 5px; top: 5px; width: 44px; height: 22px; background: var(--irix-wm-min) 0 0 / 22px 22px no-repeat, var(--irix-wm-max) 22px 0 / 22px 22px no-repeat; }
 .mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__header .mkd-card__titles { flex: 0 1 auto; min-width: 0; }
 .mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__header .mkd-card__title { color: inherit; font: italic 400 15px/22px var(--mkd-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__header .mkd-card__subtitle { display: none; }
+.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="AboutIrix"]) > .mkd-card__header .mkd-card__subtitle { display: none; }
 /* the content sits sunken inside the frame */
 .mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__body { position: relative; flex: 1 1 auto; min-height: 0; gap: 6px; padding: 8px; border: 1px solid; border-color: var(--irix-fd) var(--irix-fl) var(--irix-fl) var(--irix-fd); background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; overflow: hidden; }
 /* a menu bar first in a window spans its top */
@@ -216,8 +216,8 @@
 .mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-slider[data-el="Thumbwheel"] .mkd-slider__track { flex: 0 1 120px; height: auto; min-height: 24px; }
 .mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-hstack[data-el="IconView"] { grid-column: 2; grid-row: 3; }
 .mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-vstack[data-el="ContentViewer"] { grid-row: 4; margin-top: 8px; }
-/* the count of files shown, along the bottom of the window */
-.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__header .mkd-card__subtitle { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 9px; color: var(--mkd-fg); font: 400 12px/16px var(--mkd-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the count of files shown (System Manager: the status line), along the bottom of the window */
+.mkd-pack-irix .mkd-card:is([data-el="DirectoryView"], [data-el="SystemManager"]) > .mkd-card__header .mkd-card__subtitle { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 9px; color: var(--mkd-fg); font: 400 12px/16px var(--mkd-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* the icon view: icons in rows on the teal ground, names in black */
 .mkd-pack-irix .mkd-hstack[data-el="IconView"] { flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 10px 12px; min-height: 0; padding: 10px; border: 0; background: var(--mkd-view-bg); box-shadow: var(--irix-sunken-2); overflow: hidden; }
 .mkd-pack-irix .mkd-hstack[data-el="IconView"] > .mkd-label { --irix-icon: 32px; width: 76px; color: var(--mkd-fg); font: 400 12px/15px var(--mkd-font); }
@@ -226,7 +226,9 @@
 .mkd-pack-irix .mkd-vstack[data-el="ContentViewer"] { align-items: center; justify-content: center; min-height: 90px; padding: 8px; background: var(--mkd-viewer-bg); box-shadow: var(--irix-sunken-2); color: var(--mkd-icon-label-fg); }
 
 /* ---------- the Desktop Overview: the desks in a row, the current one outlined in yellow ---------- */
-.mkd-pack-irix .mkd-card[data-el="DesktopOverview"] > .mkd-card__body { flex-direction: row; align-items: flex-start; gap: 6px; padding: 6px; background: var(--mkd-list-bg); }
+.mkd-pack-irix .mkd-card[data-el="DesktopOverview"] > .mkd-card__body { flex-direction: row; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 6px; padding: 6px; background: var(--mkd-list-bg); }
+/* its menu bar (Overview, Desk, Window, Help) spans the top, the desks in a row below it */
+.mkd-pack-irix .mkd-card[data-el="DesktopOverview"] > .mkd-card__body > .mkd-toolbar[data-el="MenuBar"]:first-child { flex: 0 0 calc(100% + 12px); margin: -6px -6px 0; }
 .mkd-pack-irix .mkd-card[data-el="Desk"] { flex: none; gap: 0; width: 90px; padding: 2px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: var(--irix-raised); }
 .mkd-pack-irix .mkd-card[data-el="Desk"][data-selected="true"] { outline: 2px solid var(--mkd-desk-current); outline-offset: -1px; }
 .mkd-pack-irix .mkd-card[data-el="Desk"] > .mkd-card__header { height: 18px; margin: 0; padding: 0 4px; border: 0; background: transparent; }
@@ -239,13 +241,24 @@
 .mkd-pack-irix .mkd-card[data-el="WinTerm"] > .mkd-card__body > .mkd-text { color: var(--mkd-term-fg); font: inherit; white-space: pre; }
 .mkd-pack-irix .mkd-card[data-el="JotWindow"] > .mkd-card__body { gap: 0; padding: 0 8px 8px; background: var(--mkd-code-bg); }
 .mkd-pack-irix .mkd-card[data-el="JotWindow"] > .mkd-card__body > .mkd-toolbar[data-el="MenuBar"]:first-child { margin: 0 -8px 6px; }
-.mkd-pack-irix .mkd-card[data-el="JotWindow"] > .mkd-card__body > .mkd-text { font: 400 13px/17px var(--mkd-font-mono); }
-.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0; padding: 0; }
-.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1) { gap: 10px; padding: 12px 16px; background: var(--mkd-manager-bg); color: var(--mkd-manager-fg); box-shadow: var(--irix-sunken); }
-.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1) :is(.mkd-text, .mkd-link) { color: inherit; text-decoration: underline; }
-.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1) > :first-child { text-decoration: none; font-size: 15px; }
-.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(2) { gap: 6px; padding: 12px 16px; background: var(--mkd-page-bg); color: var(--mkd-fg); box-shadow: var(--irix-sunken); font-family: "Times New Roman", Times, serif; }
-.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(2) > :first-child { align-self: center; font-weight: 700; }
+.mkd-pack-irix .mkd-card[data-el="JotWindow"] > .mkd-card__body > .mkd-text { font: 400 13px/17px var(--mkd-font-mono); white-space: pre; }
+/* System Manager: its menu bar, the categories on teal at the left (a bullet before each, green for the chosen one),
+ * the chosen category's page at the right, the status line along the bottom */
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto minmax(0, 1fr); gap: 0; padding: 0 0 22px; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > .mkd-toolbar[data-el="MenuBar"]:first-child { grid-column: 1 / -1; margin: 0; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1 of :not([data-el="MenuBar"])) { gap: 12px; padding: 14px 16px; background: var(--mkd-manager-bg); color: var(--mkd-manager-fg); box-shadow: var(--irix-sunken); overflow: hidden; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1 of :not([data-el="MenuBar"])) :is(.mkd-text, .mkd-link) { color: inherit; text-decoration: underline; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1 of :not([data-el="MenuBar"])) > :first-child { align-self: center; margin-bottom: 4px; text-decoration: none; font-size: 16px; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1 of :not([data-el="MenuBar"])) > .mkd-link { position: relative; padding-left: 30px; font-size: 14px; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] .mkd-link::before { content: ""; position: absolute; left: 4px; top: 1px; width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-frame-line); border-radius: 50%; background: var(--mkd-bullet-off); box-shadow: inset -2px -2px 0 rgb(0 0 0 / .35); }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] .mkd-link[data-selected="true"]::before { background: var(--mkd-bullet-on); }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1 of :not([data-el="MenuBar"])) > .mkd-divider { margin: 4px 0; background: var(--mkd-manager-fg); }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(2 of :not([data-el="MenuBar"])) { gap: 8px; padding: 12px 18px; background: var(--mkd-page-bg); color: var(--mkd-fg); box-shadow: var(--irix-sunken); font-family: "Times New Roman", Times, serif; overflow: hidden; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(2 of :not([data-el="MenuBar"])) > :first-child { align-self: center; font-size: 15px; font-weight: 700; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(2 of :not([data-el="MenuBar"])) > .mkd-divider { background: var(--mkd-bevel-dark); }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(2 of :not([data-el="MenuBar"])) .mkd-link { font-family: inherit; font-size: 14px; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(2 of :not([data-el="MenuBar"])) .mkd-link::before { display: none; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(2 of :not([data-el="MenuBar"])) .mkd-text { font-family: inherit; }
 /* About This System: the SGI logo at the top left, the facts beside it */
 .mkd-pack-irix .mkd-card[data-el="AboutIrix"] > .mkd-card__body { gap: 2px; padding: 12px 12px 12px 88px; min-height: 84px; }
 .mkd-pack-irix .mkd-card[data-el="AboutIrix"] > .mkd-card__body::before { content: ""; position: absolute; left: 12px; top: 12px; width: 64px; height: 64px; background: linear-gradient(135deg, var(--mkd-logo-1), var(--mkd-logo-2)); -webkit-mask: var(--mkd-sgi-logo) center / 100% 100% no-repeat; mask: var(--mkd-sgi-logo) center / 100% 100% no-repeat; }

@@ -32,18 +32,19 @@ VStack(alignment: .leading, spacing: 12) {
   Text("Headphones")
 }
   SgiLogo()
-  SystemManager("System Manager") {
+  SystemManager("System Manager", subtitle: "Add and test devices.") {
+  MenuBar { MenuTitle("File"); MenuTitle("Help") }
   VStack(alignment: .leading) {
-    Text("Overview")
-    Text("Software")
-    Text("Hardware and Devices")
+    Text("System Manager")
+    Link("Overview")
+    Link("Hardware").selected()
   }
   VStack(alignment: .leading) {
-    Text("Software")
-    Text("Install software")
+    Text("Hardware")
+    Link("Add a Printer")
   }
 }
-.frame(width: 300, height: 150)
+.frame(width: 300, height: 220)
   Thumbwheel("Icon size", value: 64, in: [16, 128], showValue: true).frame(width: 240)
 }
 .padding()

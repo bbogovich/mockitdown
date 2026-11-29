@@ -23,8 +23,8 @@ of `ToolchestMenu`s (`open: true` drops a submenu of `MenuItem`s, `.submenu()` f
 icons `HomeIcon`, `FolderIcon`, `FileIcon`, `CdromIcon`, `DumpsterIcon`, `CameraIcon` and `MicIcon` (`.iconSize(_:)`
 scales them), `MinimizedIcon`s, and windows: `Window` (`.inactive()` for one without the focus) with a `MenuBar`
 of `MenuTitle`s, the `DirectoryView` file manager (a path `TextField`, a vertical `Thumbwheel`, an `IconView` and an
-optional `ContentViewer`; `subtitle:` the count of files), the `DesktopOverview` of `Desk`s and `DeskWindow`s,
-`WinTerm`, `JotWindow`, `SystemManager` and `AboutIrix`. The Toolchest falls into its place at the top left and the
+optional `ContentViewer`; `subtitle:` the count of files), the `DesktopOverview` of `Desk`s and `DeskWindow`s
+(a `MenuBar` first spans its top), `WinTerm`, `JotWindow`, `SystemManager` and `AboutIrix`. The Toolchest falls into its place at the top left and the
 icons line up down the right edge when they are not positioned. `SgiLogo` draws the SGI cube; `Alert`,
 `OptionMenu` and `Thumbwheel` complete the Motif controls. Shared examples are drawn with the pack's own icons and
 controls. A `window` device (640 × 480) is drawn as a 4Dwm window.
@@ -88,6 +88,163 @@ IrixDesktop {
   }
   .frame(width: 660, height: 700)
   .position(x: 590, y: 420)
+}
+```
+
+## Applications running
+
+The same desktop with applications running: the Desks Overview at the top showing two desks, the first current
+and outlined in yellow; jot editing a note, inactive behind the active winterm, where a build has just finished;
+imgview minimised below the desktop icons. This is the gallery's `irix-running` example; the gallery also shows a
+shell session in winterm (`irix-winterm`), a document open in jot (`irix-jot`) and System Manager
+(`irix-system-manager`).
+
+```mockitdown source="true" chrome="none" title="IRIX 6.5 with applications running" appearance="both" height="1024"
+// IRIX 6.5 with applications running: the Desks Overview at the top showing two desks, the first current; jot
+// editing a note, inactive behind the active winterm, where a build has just finished; imgview minimised below
+// the desktop icons down the right edge.
+import IRIX
+
+IrixDesktop {
+  Toolchest {
+    ToolchestMenu("Desktop")
+    ToolchestMenu("Selected")
+    ToolchestMenu("Find")
+    ToolchestMenu("System")
+    ToolchestMenu("Demos")
+    ToolchestMenu("Help")
+  }
+  .inactive()
+  CameraIcon()
+  MicIcon()
+  HomeIcon("guest")
+  DumpsterIcon()
+  CdromIcon()
+  MinimizedIcon("imgview", icon: "image")
+  DesktopOverview {
+    MenuBar {
+      MenuTitle("Overview")
+      MenuTitle("Desk")
+      MenuTitle("Window")
+      MenuTitle("Help")
+    }
+    Desk("Desk 1") {
+      DeskWindow().frame(width: 36, height: 26)
+      DeskWindow().frame(width: 40, height: 24)
+      DeskWindow().frame(width: 18, height: 12)
+    }
+    .selected()
+    Desk("Desk 2") {
+      DeskWindow().frame(width: 44, height: 30)
+    }
+  }
+  .frame(width: 300, height: 176)
+  .position(x: 520, y: 108)
+  .inactive()
+  JotWindow("jot - render-notes.txt") {
+    MenuBar {
+      MenuTitle("File")
+      MenuTitle("Edit")
+      MenuTitle("Search")
+      MenuTitle("Format")
+      MenuTitle("Help")
+    }
+    Text("Fly-through for the harbour model")
+    Text("")
+    Text("- 640 x 480, 30 frames a second")
+    Text("- 900 frames: thirty seconds")
+    Text("- textures from models/harbour/*.rgb")
+    Text("- render on octane overnight")
+    Text("- preview the frames in movieplayer")
+    Text("")
+    Text("Ask the render team about the water shader.")
+  }
+  .frame(width: 560, height: 400)
+  .position(x: 400, y: 460)
+  .inactive()
+  WinTerm("winterm") {
+    Text("guest@octane 1% cd models/harbour")
+    Text("guest@octane 2% make")
+    Text("cc -O2 -n32 -mips4 -c water.c")
+    Text("cc -O2 -n32 -mips4 -c terrain.c")
+    Text("cc -O2 -n32 -mips4 -c boats.c")
+    Text("cc -n32 -mips4 -o harbour water.o terrain.o boats.o -lGL -lGLU -lX11 -lm")
+    Text("guest@octane 3% ./harbour -frames 900 &")
+    Text("[1] 2214")
+    Text("guest@octane 4%")
+  }
+  .frame(width: 640, height: 340)
+  .position(x: 760, y: 700)
+}
+```
+
+## System Manager
+
+System Manager, the desktop's control panel, with Hardware and Devices chosen: the categories on teal at the left,
+each with its bullet (green for the chosen one), the chosen category's tasks on the pale page at the right, and
+the status line along the bottom. `SystemManager` takes a `MenuBar` first, then the categories' `VStack` of
+`Link`s (`.selected()` for the chosen one) and the page's `VStack`; `subtitle:` is the status line.
+
+```mockitdown source="true" chrome="none" title="System Manager" height="1024"
+// IRIX 6.5: System Manager, the control panel of the desktop, with Hardware and Devices chosen: the categories on
+// teal at the left, the chosen one's bullet green, its tasks on the pale page at the right, the status line along
+// the bottom; About This System's facts are one link away.
+import IRIX
+
+IrixDesktop {
+  Toolchest {
+    ToolchestMenu("Desktop")
+    ToolchestMenu("Selected")
+    ToolchestMenu("Find")
+    ToolchestMenu("System")
+    ToolchestMenu("Demos")
+    ToolchestMenu("Help")
+  }
+  .inactive()
+  CameraIcon()
+  MicIcon()
+  HomeIcon("guest")
+  DumpsterIcon()
+  CdromIcon()
+  SystemManager("System Manager on octane", subtitle: "List the tasks that let you add, set up and test the hardware connected to this system.") {
+    MenuBar {
+      MenuTitle("File")
+      MenuTitle("Help")
+    }
+    VStack(alignment: .leading) {
+      Text("System Manager")
+      Link("Overview")
+      Link("About This System")
+      Link("Search")
+      Divider()
+      Link("Software")
+      Link("Hardware and Devices").selected()
+      Link("Security and Access Control")
+      Link("Networking and Connectivity")
+      Link("Files and Data")
+      Link("System Performance")
+    }
+    VStack(alignment: .leading) {
+      Text("Hardware and Devices")
+      Divider()
+      Text("Find out about the hardware").bold()
+      Link("Hardware Inventory")
+      Link("Run Confidence Tests")
+      Text("Printers").bold()
+      Link("Add a Printer")
+      Link("Printer Manager")
+      Text("Other devices").bold()
+      Link("Set Up a Modem")
+      Link("Add a Tape Drive")
+      Link("Set Up a Removable Media Drive")
+      Text("Graphics and video").bold()
+      Link("Graphics Back End Controller")
+      Link("Video Panel")
+      Spacer()
+    }
+  }
+  .frame(width: 760, height: 640)
+  .position(x: 630, y: 390)
 }
 ```
 

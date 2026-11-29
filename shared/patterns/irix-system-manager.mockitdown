@@ -1,0 +1,60 @@
+// IRIX 6.5: System Manager, the control panel of the desktop, with Hardware and Devices chosen: the categories on
+// teal at the left, the chosen one's bullet green, its tasks on the pale page at the right, the status line along
+// the bottom; About This System's facts are one link away.
+import IRIX
+
+IrixDesktop {
+  Toolchest {
+    ToolchestMenu("Desktop")
+    ToolchestMenu("Selected")
+    ToolchestMenu("Find")
+    ToolchestMenu("System")
+    ToolchestMenu("Demos")
+    ToolchestMenu("Help")
+  }
+  .inactive()
+  CameraIcon()
+  MicIcon()
+  HomeIcon("guest")
+  DumpsterIcon()
+  CdromIcon()
+  SystemManager("System Manager on octane", subtitle: "List the tasks that let you add, set up and test the hardware connected to this system.") {
+    MenuBar {
+      MenuTitle("File")
+      MenuTitle("Help")
+    }
+    VStack(alignment: .leading) {
+      Text("System Manager")
+      Link("Overview")
+      Link("About This System")
+      Link("Search")
+      Divider()
+      Link("Software")
+      Link("Hardware and Devices").selected()
+      Link("Security and Access Control")
+      Link("Networking and Connectivity")
+      Link("Files and Data")
+      Link("System Performance")
+    }
+    VStack(alignment: .leading) {
+      Text("Hardware and Devices")
+      Divider()
+      Text("Find out about the hardware").bold()
+      Link("Hardware Inventory")
+      Link("Run Confidence Tests")
+      Text("Printers").bold()
+      Link("Add a Printer")
+      Link("Printer Manager")
+      Text("Other devices").bold()
+      Link("Set Up a Modem")
+      Link("Add a Tape Drive")
+      Link("Set Up a Removable Media Drive")
+      Text("Graphics and video").bold()
+      Link("Graphics Back End Controller")
+      Link("Video Panel")
+      Spacer()
+    }
+  }
+  .frame(width: 760, height: 640)
+  .position(x: 630, y: 390)
+}
