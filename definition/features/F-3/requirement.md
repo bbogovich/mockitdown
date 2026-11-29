@@ -2,14 +2,14 @@
 id: F-3
 title: Framework design packs
 status: active
-version: 0.16.0
-rev: 7
+version: 0.19.0
+rev: 8
 page: FEAT.1
 slot: features
 order: 3
 family: authoring
-source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23]
-hash: 10df6a785fa7
+source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23, SRC-26]
+hash: 39fc160d90a1
 requires: [F-2]
 refs: [R-PACK-009, R-PACK-018]
 ---
@@ -34,7 +34,7 @@ C9: Science-fiction interfaces (a Star Trek LCARS console, a green-screen phosph
 C10: A retro pack for the Commodore Amiga Workbench is shipped in the Retro group.
 C11: The Windows 1.0 pack shows Windows 1.0's default colour scheme — yellow menu bars, blue caption bars, red scroll bars, a blue and cyan desktop and a cyan icon area — rather than a monochrome look.
 C12: The Apple IIgs GS/OS pack covers the system beyond the Finder window: the boot screen, the Launcher, the desktop with its drive icons and Trash, coloured icons, the desk accessories, the Control Panel, the Teach text editor and the shut-down screen.
-C13: Further retro packs are shipped for systems with a distinct look of their own: Atari ST GEM, GEOS on the Commodore 64, Acorn RISC OS and BeOS.
+C13: Further retro packs are shipped for systems with a distinct look of their own: Atari ST GEM, GEOS on the Commodore 64, Acorn RISC OS, SGI IRIX (the IRIX 6.5 Interactive Desktop) and BeOS.
 C14: Classic handheld packs are shipped in the Mobile group for Apple Newton, Palm OS, Windows CE (Pocket PC) and BlackBerry.
 C16: The gallery and the example site show each operating-system pack's system as a whole, not only its controls: a full desktop (on a handheld, the home screen) with the system's own file manager or launcher, menu bar or taskbar, disk or volume icons and Trash where the system has them, and the same desktop with applications running on it, among them mimics of two or three applications that were well known on that system. The operating-system packs are every retro and handheld pack and the current systems `swiftui` (macOS, iOS, iPadOS), `android`, `fluent` (Windows 11), `gtk` (GNOME) and `kde-plasma`. The Windows 1.0 example of C11 is accepted as built.
 C17: Every example an operating-system pack shows is faithful to the original system: a shared example (a calendar, a chat, a dashboard …) is degraded to what the system could show — its colours to the system's palette, its icons to the system's own icons, photographs dithered or replaced as the system would have shown them, and controls the system lacked drawn as its nearest control — or is not offered for that pack when no faithful form exists.
@@ -43,7 +43,7 @@ C19: Packs draw the real logos and system icons of the systems and frameworks th
 AC5: Every pack the example site's Reference section and the gallery list belongs to one of C2, C8, C10, C13 or C14, and no shipped pack is missing from the lists except the easter eggs of C9.
 AC6: Naming an easter-egg pack in a fence (`pack="lcars"`) renders it, while `mockitdown packs` and the Reference section do not list it.
 AC7: A Windows 1.0 mockup of two tiled windows over the desktop and icon area shows the colours of SRC-18#image1.
-AC8: The Amiga, GEM, GEOS, RISC OS and BeOS packs appear in the Retro group in chronological order, and the Newton, Palm OS, Windows CE and BlackBerry packs in the Mobile group.
+AC8: The Amiga, GEM, GEOS, RISC OS, IRIX and BeOS packs appear in the Retro group in chronological order, and the Newton, Palm OS, Windows CE and BlackBerry packs in the Mobile group.
 AC10: A mockup in the Apple IIgs GS/OS pack renders each of the screens named in C12 — the boot screen, the Launcher, the desktop with drive icons and Trash, a desk accessory, the Control Panel, the Teach editor and the shut-down screen — without a diagnostic, with coloured icons.
 AC12: For every operating-system pack of C16, the gallery's Examples tab shows, before the shared examples, a full-desktop example and a desktop with running applications, at least two of them application mimics, each rendering without a diagnostic, and the pack's example-site page shows the same two desktops.
 AC13: In every operating-system pack whose system had a limited palette, every colour a gallery example paints is one of the pack's period colours, and every icon it shows is one of the pack's own icons.

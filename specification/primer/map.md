@@ -152,7 +152,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.17.3 r9 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.19.0 r10 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -177,6 +177,7 @@ R-PACK-029 | requirements | active | 0.12.12 r5 | PACK.5 | BlackBerry pack
 R-PACK-030 | requirements | active | 0.12.12 r1 | PACK.1 | User guide: installation and defined terms
 R-PACK-031 | requirements | active | 0.17.2 r1 | PACK.5 | Period-faithful examples in system packs
 R-PACK-032 | requirements | active | 0.17.5 r1 | PACK.5 | NLS faithful to the 1968 demonstration
+R-PACK-033 | requirements | active | 0.19.0 r0 | PACK.5 | SGI IRIX pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup
