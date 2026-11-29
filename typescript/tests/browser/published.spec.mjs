@@ -1,20 +1,22 @@
-// IT-26 (R-WEB-004 TC-9, R-PACK-012 TC-1 step 5): the published site, as the Pages workflow
-// assembles it, served by a plain static file server. GALLERY_URL names the served `/gallery/`;
-// the documentation site is at its parent and the example site at `demos/` beside it.
+// IT-26 (R-WEB-004 TC-9, R-PACK-012 TC-1 step 5, R-WEB-008 TC-3 step 3): the published site, as the
+// Pages workflow assembles it, served by a plain static file server. GALLERY_URL names the served
+// `/gallery/`; the documentation site is at its parent, the example site at `demos/` and the designer
+// demo at `designer/` beside it.
 // Run by .github/workflows/pages.yml through playwright.published.config.mjs; nothing is deployed
 // when it fails.
 import { expect, test } from "@playwright/test";
 
 const GALLERY = new URL(process.env.GALLERY_URL ?? "http://127.0.0.1:8174/gallery/");
 const SITE = new URL("../", GALLERY);
-const TABS = ["Demo", "Gallery", "Definition", "Specification", "Implementation", "Reference"];
+const DESIGNER = new URL("designer/", SITE);
+const TABS = ["Demo", "Designer", "Gallery", "Definition", "Specification", "Implementation", "Reference"];
 
-/** Record every request of `page`: those outside /gallery/ and those that fail (C30). */
-function watch(page) {
+/** Record every request of `page`: those outside `root` (/gallery/ by default, C30) and those that fail. */
+function watch(page, root = GALLERY) {
   const seen = { outside: [], failed: [], errors: [] };
   page.on("request", (r) => {
     const url = r.url();
-    if (!url.startsWith("data:") && !url.startsWith(GALLERY.href)) seen.outside.push(url);
+    if (!url.startsWith("data:") && !url.startsWith("blob:") && !url.startsWith(root.href)) seen.outside.push(url);
   });
   page.on("requestfailed", (r) => seen.failed.push(`${r.failure()?.errorText ?? "failed"} ${r.url()}`));
   page.on("response", (r) => { if (r.status() >= 400) seen.failed.push(`${r.status()} ${r.url()}`); });
@@ -54,13 +56,46 @@ test("TC-9 step 4: the assembled gallery holds the pages, the package and the sh
   }
 });
 
-test("TC-9 step 5: both sites show the six header tabs, and Gallery links to /gallery/ (R-PACK-012.C6)", async ({ page }) => {
+test("TC-9 step 5: both sites show the seven header tabs, Designer second linking to /designer/ and Gallery to /gallery/ (R-PACK-012.C6)", async ({ page }) => {
   // The documentation site is mounted at / (its first page is /definition/); the example site at /demos/.
   for (const path of ["definition/", "demos/"]) {
     await page.goto(new URL(path, SITE).href);
     const tabs = page.locator(".md-tabs__link");
     await expect(tabs, path).toHaveText(TABS);
-    const href = await tabs.nth(1).getAttribute("href");
-    expect(new URL(href, page.url()).pathname, `${path}: Gallery tab`).toMatch(/\/gallery\/$/);
+    const designer = await tabs.nth(1).getAttribute("href");
+    expect(new URL(designer, page.url()).pathname, `${path}: Designer tab`).toMatch(/\/designer\/$/);
+    const gallery = await tabs.nth(2).getAttribute("href");
+    expect(new URL(gallery, page.url()).pathname, `${path}: Gallery tab`).toMatch(/\/gallery\/$/);
   }
+});
+
+test("R-WEB-008 TC-3 step 3: /designer/ opens the demo on the sample, no failed request or error diagnostic, and the help page loads (C9, C10)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const seen = watch(page, DESIGNER);
+  await page.goto(DESIGNER.href);
+  await page.waitForURL(new URL("pages/designer-demo.html", DESIGNER).href);
+  await page.waitForFunction(() => window.designerDemo === "ready");
+  const state = await page.evaluate(async () => {
+    const d = document.querySelector("#designer");
+    await d.rendered;
+    const s = d.session;
+    return {
+      mockups: s.document.mockups.map((m) => m.name),
+      active: s.active,
+      errors: s.diagnostics(s.active).filter((x) => x.severity === "error").map((x) => x.message),
+    };
+  });
+  expect(state.mockups).toEqual(["Sign in", "Trails", "Dashboard", "Team settings"]);
+  expect(state.errors, `${state.active}: error diagnostics`).toEqual([]);
+
+  // The designer's Help link opens the help page beside it (R-WEB-008.C5).
+  await page.click('#designer [part="help"]');
+  await page.waitForURL(new URL("pages/designer-help.html", DESIGNER).href);
+  await expect(page.locator("section#commands table tr[data-command]").first()).toBeAttached();
+  await page.waitForLoadState("load");
+  expect(await page.evaluate(() => [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src)),
+    "help images not loaded").toEqual([]);
+  expect(seen.failed, "failed requests").toEqual([]);
+  expect(seen.outside, "requests outside /designer/").toEqual([]);
+  expect(seen.errors, "page errors").toEqual([]);
 });

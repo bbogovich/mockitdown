@@ -74,9 +74,9 @@ test("TC-5: swiftui shows its iPhone, iPad and Mac example apps; other packs do 
 test("TC-6: Elements and Examples tabs, kept in the fragment, with an in-tab index, a pack's own examples first (C16–C18, C20, C33)", async ({ page }) => {
   test.setTimeout(120_000);
   const errors = await open(page, "#pack=mui");
-  const tabs = page.locator('#main [role="tab"]');
+  const tabs = page.locator('#main .tabs[role="tablist"] [role="tab"]');
   await expect(tabs).toHaveText([/^Elements\d*$/, /^Examples\d*$/]);
-  await expect(page.locator('#main [role="tab"][aria-selected="true"]')).toHaveText(/^Elements/);
+  await expect(page.locator('#main .tabs[role="tablist"] [role="tab"][aria-selected="true"]')).toHaveText(/^Elements/);
   await expect(page.locator("#tab-elements")).toBeVisible();
   await expect(page.locator("#tab-examples")).toBeHidden();
   await expect(page.locator("#filter")).toBeVisible();
@@ -88,7 +88,7 @@ test("TC-6: Elements and Examples tabs, kept in the fragment, with an in-tab ind
   await page.reload();
   await page.waitForFunction(() => window.packGallery?.state === "ready");
   await expect(page.locator("#pack-title")).toHaveText("Carbon");
-  await expect(page.locator('#main [role="tab"][aria-selected="true"]')).toHaveText(/^Examples/);
+  await expect(page.locator('#main .tabs[role="tablist"] [role="tab"][aria-selected="true"]')).toHaveText(/^Examples/);
   await expect(page.locator("#tab-elements")).toBeHidden();
   await expect(page.locator("#filter")).toBeHidden();
   await expect(page.locator(".pattern").first()).toBeInViewport();
