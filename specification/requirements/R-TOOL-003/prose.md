@@ -41,3 +41,12 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
+
+## The commands menu (C19–C22)
+
+The designer offers every session command itself, so no command depends on the host having menus
+(SRC-25): the Commands button in the toolbar and a right-click in the canvas or the outline open the same
+menu, built from `session.commands` each time it opens, so its order, labels, shortcuts and enabled states
+are always the session's. Commands that need a name ask for it in a small inline prompt rather than a
+dialog; New Section reuses the inline name field the canvas already has. A host may still add its own
+menus through `designer.run`.

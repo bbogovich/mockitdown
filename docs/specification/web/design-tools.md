@@ -233,6 +233,15 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
 
+## The commands menu (C19–C22)
+
+The designer offers every session command itself, so no command depends on the host having menus
+(SRC-25): the Commands button in the toolbar and a right-click in the canvas or the outline open the same
+menu, built from `session.commands` each time it opens, so its order, labels, shortcuts and enabled states
+are always the session's. Commands that need a name ask for it in a small inline prompt rather than a
+dialog; New Section reuses the inline name field the canvas already has. A host may still add its own
+menus through `designer.run`.
+
 **R-TOOL-003.TC-1 — Open, select, delete, toJSON**
 
 Browser test (`typescript/tests/browser/designer.spec.mjs`, "TC-1") on `pages/designer.html`, which opens
@@ -271,6 +280,31 @@ toolbar has no `help` part; setting `help-href="designer-help.html"` adds one li
 item, with the text Help and that `href`, and `helpHref` reads it back; setting `helpHref = ""` removes
 the link again.
 
+**R-TOOL-003.TC-4 — The commands menu**
+
+Browser test (`typescript/tests/browser/designer-commands-menu.spec.mjs`, "TC-4") on `pages/designer.html`:
+
+1. The toolbar has a `commands` part; activating it opens a `command-menu` with one `menuitem` per entry
+   of `session.commands`, in order, each label and shortcut as `session.commands` gives them, and three
+   separators; the focus is on the first enabled entry.
+2. With nothing selected, Delete, Duplicate, Cut, Copy, Wrap in Stack, Unwrap, Convert To… and Extract
+   Component… are `aria-disabled="true"`, and activating one runs nothing; Undo is disabled on a fresh
+   document.
+3. Down, Up, Home and End move the focus among enabled entries only; Esc closes the menu and returns the
+   focus to the Commands button.
+4. New Mockup from the menu adds `Mockup <n>` as the active mockup; Duplicate Mockup adds
+   `<name>-copy`; Delete Mockup removes it; each is one Undo step.
+5. New Section opens the inline name field over the new section's label; Delete Section removes the
+   current section.
+6. Right-clicking an unselected element on the canvas selects it and opens the menu at the pointer, and
+   no browser menu appears; Shift+F10 in the outline opens it at the selected row.
+7. Convert To… shows the `command-prompt` with the pack's elements of the selection's role as
+   suggestions; an unknown name shows `command-error` and keeps the prompt; a valid one converts the
+   element; Esc in the prompt cancels with no change.
+8. Extract Component… prefilled with an unused `Component<n>`, Enter: the element is replaced by a call
+   and one Undo restores the code (V2).
+9. In Preview mode the toolbar shows no Commands button and a right-click opens no menu.
+
 **Realizes.** F-19, F-20, F-22
 
 | | Statement |
@@ -293,7 +327,12 @@ the link again.
 | C16 | The gallery panel MUST hold a `mockitdown-gallery` (R-TOOL-004) that joins the designer's session and takes its `import-base`, and until the inspector exists the properties panel MUST hold a placeholder naming the first selected element. |
 | C17 | The designer MUST expose the property `rendered`, a promise that resolves once its outline, its view and, in Preview mode, its previews are rendered, and MUST pass its `import-base` and `asset-base` attributes on to its view, outline and previews. |
 | C18 | The designer MUST take the attribute `help-href` and the property `helpHref` reflecting it; when it is a non-empty string the toolbar MUST end with a link (`part="help"`, text Help) to that address, and when it is absent or empty the toolbar MUST show no Help link. |
+| C19 | Outside Preview mode the toolbar MUST hold a Commands button (`part="commands"`, `aria-haspopup="menu"`) that opens the commands menu (`part="command-menu"`, `role="menu"`): one `menuitem` per entry of `session.commands` in its order, showing the entry's label and its shortcut (`Mod` shown as ⌘ on macOS and Ctrl elsewhere), with a separator between the selection commands, the mockup and section commands, and undo and redo, and each entry `aria-disabled="true"` and not runnable while its `enabled` is false, recomputed each time the menu opens. |
+| C20 | A right-click (the `contextmenu` event), Shift+F10 or the ContextMenu key in the canvas or the outline, outside Preview mode and outside a text field, MUST open the same menu at the pointer (or at the first selected node for the keyboard), first selecting the node under the pointer when it is not already selected, and MUST suppress the browser's own menu there. |
+| C21 | The open menu MUST take the focus on its first enabled entry; Up and Down MUST move between enabled entries (wrapping), Home and End to the first and last, Enter or Space MUST run the focused entry, and Esc, a click outside the menu, a blur of the designer or a mode change MUST close it, returning the focus to where it was; running an entry MUST close the menu and call `session.run` with the entry's name, except as C22 says, the run being one undo step as R-EDIT-009 gives it. |
+| C22 | Wrap in Stack, Convert To… and Extract Component… MUST ask for their `{name}` in an inline prompt (`part="command-prompt"`) shown in place of the menu: a text field with the choices as suggestions (wrap: the containers the pack accepts there; convert: the pack's elements of the selection's role; extract component: a free name, prefilled with an unused `Component<n>`), Enter running the command, a refusal shown beside the field (`part="command-error"`) keeping the prompt open, and Esc cancelling; Paste MUST run as the designer's own paste does (its last copy, else the clipboard); New Section MUST run as `designer.run('newSection')` does (R-TOOL-014.C14), opening the inline name field. |
 | V1 | On `pages/designer.html`, deleting the selected button fires one `mockitdown-change` with its text edits, and `toJSON()` returns the sample document with only that button's lines removed. |
+| V2 | On `pages/designer.html`, right-clicking a frame's element, choosing Extract Component… and entering `Row` adds `struct Row` to the mockup and replaces the element with `Row()`, and one Undo restores the code. |
 
 ---
 
