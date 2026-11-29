@@ -27,3 +27,7 @@ the packs of C13 with the notice of R-PACK-022.C13.
 
 **As built (#68).** `geos` draws the Commodore logo (its glyph `commodore-logo`, in the GEOS info box, and
 on the GEOS system file's icon) and joins the packs of C13 with the notice of R-PACK-023.C13.
+
+
+**As built (#69).** `riscos` draws the Acorn logo (its glyph `acorn-logo`, the Task Manager's icon at the right
+end of the icon bar) and joins the packs of C13 with the notice of R-PACK-024.C13.

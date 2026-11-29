@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.94
+impl_version: 0.3.95
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -244,11 +244,11 @@ A pack that draws a real product's logo or icon declares one sentence naming eac
 `Pack.trademarks` (Python and TypeScript registries) is the pack's own string, else its parent's, else
 `""` (R-PACK-002.C11). `python/tools/gen_reference.py` writes it to `shared/reference/<pack>.json`
 (`trademarks`, `null` without one, R-REPO-003.C6) and ends the pack's Reference page with
-`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Eighteen packs
+`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Nineteen packs
 carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
 and `swiftui`; the Microsoft packs `win31`, `win95`, `winxp`, `vista` and `fluent`; `amiga`, `gem` (Atari
-and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `android`, `gtk` and
-`kde-plasma`. The logo artwork for most of them comes with their own system-example issues
+and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
+Developments, #69), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128). Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
@@ -377,6 +377,40 @@ examples, all with `packs: ["geos"]`, device `desktop` and chrome `none`, are
 `python/examples/site/docs/retro/geos.md` shows all three. The info box and the GEOS system file's icon draw the
 Commodore logo, so the pack declares its trademark notice. Tests: IT-75, IT-77, IT-78.
 
+## RISC OS 3 — `shared/packs/riscos/` (R-PACK-024)
+
+A pack of its own over existing roles, with no renderer change and no stylesheet partial. It draws mode 20,
+640 × 512 pixels one point each, so every device but `window` is the 640 × 512 screen with chrome `none` and
+the monitor's bezel a 6px black `outline` outside it; `window` (480 × 300) gets a RISC OS title bar. The
+tokens name only the sixteen Wimp colours, the parts by their own names (`desktop`, `workarea`, `iconbar`,
+`title-bg`, `title-focus`, `furniture`, `well`, `slider`, `caret`, `option-on`, `check-on`, `bump`, `bar`,
+`shade`), and the dark set is a copy of the light one. The window furniture is drawn by custom properties on
+`.mkd-pack-riscos .mkd-frame` (`--ro-back`, `--ro-close`, `--ro-toggle`, `--ro-adjust`, the four scroll
+arrows and `--ro-arrow`, each an inline SVG in Wimp colours).
+
+| Part | Elements (role) | Rule |
+|---|---|---|
+| Desktop | `Desktop` (canvas), `IconBar` (hstack) | the desktop `#777777`; an unpositioned `IconBar` is pushed to the bottom (`margin-top: auto`), 68 points tall, light grey under a 1px black rule; the first non-device icon after a device icon gets `margin-left: auto`, so the discs stay left and the applications and the Acorn go right |
+| Icons | `DiscIcon` (label, `kind: device`, default `:0` and `floppy`), `IconBarIcon`, `TaskManagerIcon` (`acorn-logo`), `FilerIcon` (label) | a 34-point glyph over its name (discs 46 points wide, the Acorn 42); a selected icon's name inverted |
+| Windows | `Window`, `FilerWindow`, `TaskManager` (card) | a 1px black border; the 21-point title bar light grey, cream with `.focused()` (`state: focused`); `::before` of the header the back and close icons (42 points), `::after` the toggle-size icon (21); the card's `::before` and `::after` the scroll bars (21 points, arrows, a light grey slider outlined in black on the mid grey well), the body's `::after` the adjust-size icon; `.variant("document")` a white work area; the Filer's body a grid of 96-point columns and 56-point rows |
+| Task Manager | `TaskManager`, `ProgressView` | each task a three-column grid: name, size (`currentValueLabel`), a white track holding the red bar |
+| Menus | `Menu` (menu), `MenuItem` (menuitem) | open: the trigger is the title, a light grey bar, the popup static below it; items black on white, the tick (`checked`) at the left, `.submenu()` (`kind: submenu`) or nested items a white arrow at the right, `.highlighted()` inverted; a divider a 2px dashed rule |
+| Dialogues | `SaveBox`, `Dialogue`, `ErrorBox` (dialog) | a cream title bar on a light grey box; `Dialogue` (380 points) adds the back and close icons on a grey title bar; `SaveBox` (250 points) a grid: the file's glyph above the name, drawn as a writable field from the dialog's message, and OK; `ErrorBox` (400 points) the message centred above OK and Cancel |
+| Controls | `ActionButton`, `DefaultActionButton` (`variant: default`), `BumpIcon` (`variant: bump`), `OptionIcon` (radio), `CheckIcon` (checkbox), `WritableIcon` (textfield), `Slider`, `Toolbox` (vstack) | buttons light grey with a black border, the default one ringed by a second black line (`box-shadow`); bump icons light blue with the white arrow glyph; option icons a rotated square with a green centre; check icons (and switches) a white square with a dark blue star of gradients; the focused field's red caret; sliders and progress a red bar in a white box; a stepper's minus and plus drawn as bump icons each side of its value; Draw's toolbox a column of 34 × 30 buttons, the chosen one black with its tool in white |
+
+The period (R-PACK-031): `palette` the sixteen Wimp colours; 36 glyphs and the core icons for documents,
+folders, applications, discs, the printer, editing, painting, the palette, pictures, the calculator, the bell,
+settings, help, chevrons and arrows, minus and plus, the tick and the shapes mapped to them; `text` for the rest
+(a picture button grows to hold the word) and `dither-palette` pictures. The end of `pack.css` draws the shared
+examples' parts in the sixteen colours (cream framed avatars and tags, events marked by a coloured left bar, a
+heat map through the dither filter, solid chart areas, diamond option pickers, check-icon switches, a centred
+toast with a cream title bar, inverted navigation selection and calendar day, square chips); no shared example
+needed a variant or an omission. The gallery examples, all with `packs: ["riscos"]`, device `desktop` and chrome
+`none`, are `shared/patterns/riscos-desktop.mockitdown` (also the conformance case `riscos-screen`),
+`riscos-running.mockitdown` (Edit, its menus and the Task Manager) and `riscos-draw.mockitdown` (Draw and its
+save box); the example-site page `python/examples/site/docs/retro/riscos.md` shows all three. The Task
+Manager's icon draws the Acorn logo, so the pack declares its trademark notice. Tests: IT-75, IT-77, IT-78.
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -414,3 +448,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.88 | 2026-11-29 | Windows 1.0 system examples: `win1-desktop`, `win1-running`, the `executive` glyph; the shared examples in Windows 1.0 forms (R-PACK-020.C11, C12, #109) |
 | 0.3.93 | 2026-11-29 | Atari ST GEM: the `gem` pack, its glyphs, period, examples and trademark notice (R-PACK-022, R-PACK-008.C13, #67) |
 | 0.3.94 | 2026-11-29 | GEOS on the Commodore 64: the `geos` pack, its glyphs, period, examples and trademark notice (R-PACK-023, R-PACK-008.C13, #68) |
+| 0.3.95 | 2026-11-29 | RISC OS 3: the `riscos` pack, its glyphs, period, examples and trademark notice (R-PACK-024, R-PACK-008.C13, #69) |

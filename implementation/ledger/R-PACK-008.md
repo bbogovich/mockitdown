@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.19.4
+version: 0.19.5
 date: 2026-11-29
-issue: 68
+issue: 69
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 68
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.5 | 2026-11-29 | implemented | #69 | riscos: shipped in the Retro group after nextstep (C8, C9), its desktop, running and mimic examples (C10), the Acorn logo and its trademark notice (C11, C13) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.4 | 2026-11-29 | implemented | #68 | geos: shipped in the Retro group after win1 (C8, C9), its desktop, running and mimic examples (C10), the Commodore logo and its trademark notice (C11, C13) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.0 | 2026-11-29 | implemented | #67 | gem shipped in the Retro group after mac-classic (C8, C9), its desktop, running and mimic examples (C10), the Atari logo and its trademark notice (C11, C13) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.3 | 2026-11-29 | implemented | #109 | C10 for win1: win1-desktop and win1-running beside win1-calendar-cardfile, both on the win1 example-site page; win1 in SystemExamplesTests | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

@@ -4,7 +4,7 @@ title: Period-faithful examples in system packs
 status: implemented
 version: 0.17.2
 date: 2026-11-29
-issue: 68
+issue: 69
 ---
 
 # R-PACK-031 — Period-faithful examples in system packs
@@ -13,6 +13,7 @@ issue: 68
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.17.2 | 2026-11-29 | implemented | #69 | riscos declares its period: the sixteen Wimp colours, the core icons, chevrons, arrows, minus and plus mapped to its glyphs, text fallback, dither-palette; every shared example shown in riscos without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #68 | geos declares its period: black, white and the C64 border's light blue in both appearances, the core icons, chevrons and arrows mapped to its glyphs, text fallback, dither-1bit; every shared example shown in geos without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #67 | gem declares its period: light four colours, dark black and white, eight core icons mapped to its glyphs, text fallback, dither-1bit; every shared example shown in gem without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #109 | win1: every shared example faithful without a variant or omission (C6, C7); a text-fallback icon in a Kanban card's footer no longer cut to 12 px (base stylesheet, C9) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
