@@ -214,7 +214,8 @@ class ReferenceJsonTests(unittest.TestCase):
         self.assertEqual(ref("mac-classic")["trademarks"],
                          "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.")
         self.assertEqual(ref("winxp")["trademarks"],
-                         "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.")
+                         "Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are "
+                         "trademarks of the Microsoft group of companies.")
         self.assertIsNone(ref("base")["trademarks"])
         self.assertIsNone(ref("lcars")["trademarks"])
 

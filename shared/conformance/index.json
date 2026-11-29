@@ -1889,6 +1889,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-winxp-own-7",
+      "area": "pack"
+    },
+    {
+      "name": "pack-winxp-own-8",
+      "area": "pack"
+    },
+    {
       "name": "pack-xerox-star-own-1",
       "area": "pack"
     },
@@ -1983,6 +1991,10 @@
     {
       "name": "aqua-screen",
       "area": "aqua"
+    },
+    {
+      "name": "winxp-screen",
+      "area": "winxp"
     },
     {
       "name": "cde-screen",

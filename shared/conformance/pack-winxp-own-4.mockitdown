@@ -1,16 +1,42 @@
-// winxp own elements: RadioButtonList, StartButton, StartMenu, StartMenuItem, StartMenuPlaces, StartMenuPrograms, StatusBar, StatusBarPanel, SysLink, SystemTray, TabControl, TabPage
+// winxp own elements: OptionButton, PaintTool, PaintToolBox, PaneHeader, PasswordBox, PlayerStatus, PlayerTask, PlayerTaskList, Playlist, PlaylistItem, PreviewPane, ProgressBar
 VStack(alignment: .leading, spacing: 12) {
-  RadioButtonList("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  StartButton()
-  StartMenu("Title") { Text("Content"); Button("Action") }
-  StartMenuItem("Title")
-  StartMenuPlaces() { Text("Content"); Button("Action") }
-  StartMenuPrograms() { Text("Content"); Button("Action") }
-  StatusBar() { Text("Content"); Button("Action") }
-  StatusBarPanel("Content")
-  SysLink("Label")
-  SystemTray() { Text("Content"); Button("Action") }
-  TabControl() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { TabPage("Inbox") { Text("Inbox content") }; TabPage("Archive") { Text("Archive content") } }
+  OptionButton("Label")
+  PaintTool(systemImage: "brush").selected()
+  PaintToolBox() {
+  PaintTool(systemImage: "freeSelect")
+  PaintTool(systemImage: "select")
+  PaintTool(systemImage: "eraser")
+  PaintTool(systemImage: "fill")
+  PaintTool(systemImage: "pencil")
+  PaintTool(systemImage: "brush").selected()
+}
+  PaneHeader("Folders").frame(width: 200)
+  PasswordBox("Placeholder")
+  PlayerStatus(spacing: 0) {
+  Text("Ready")
+  Spacer()
+  Text("00:00")
+}
+.frame(width: 240)
+  PlayerTask("Now Playing").selected()
+  PlayerTaskList() {
+  PlayerTask("Now Playing").selected()
+  PlayerTask("Media Library")
+  WindowsLogo()
+}
+.frame(width: 90, height: 120)
+  Playlist("Sample Playlist") {
+  PlaylistItem("Harbour Lights").selected()
+  PlaylistItem("Northern Road")
+}
+.frame(width: 200)
+  PlaylistItem("Harbour Lights").selected()
+  PreviewPane(spacing: 0) {
+  PropertyRow("From:", "Sam Lee")
+  PropertyRow("Subject:", "Picnic")
+  Text("See you at noon.")
+}
+.frame(width: 260)
+  ProgressBar("Label")
 }
 .padding()

@@ -77,5 +77,5 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [Mac OS 9 (Platinum)](macos9.md) | Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) Mac OS 9.2 | `MacOS9`, `Platinum`, `MacOS8` | 179 |
 | [CDE (Solaris)](cde.md) | Common Desktop Environment 1.4 on Solaris 8 · Motif 2.1 · dtwm CDE 1.4 (Solaris 8, the Solaris default palette) | `CDE`, `Motif`, `Solaris` | 191 |
 | [Mac OS X Aqua (2001)](aqua.md) | Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) Mac OS X 10.2 | `Aqua`, `MacOSX`, `Cheetah`, `Jaguar` | 194 |
-| [Windows XP (Luna)](winxp.md) | Windows XP · Luna Blue visual style (Win32 common controls v6, shell) Windows XP (2001) | `WindowsXP`, `WinXP`, `Luna` | 203 |
+| [Windows XP (Luna)](winxp.md) | Windows XP · Luna Blue visual style (Win32 common controls v6, shell) Windows XP (2001) | `WindowsXP`, `WinXP`, `Luna` | 223 |
 | [Windows Vista / 7 (Aero)](vista.md) | Windows Vista / Windows 7 · Aero Glass (common controls v6, Explorer, Task Dialog, UAC) Windows Vista (2007) – Windows 7 (2009) | `WindowsVista`, `Vista`, `Aero`, `Windows7` | 212 |

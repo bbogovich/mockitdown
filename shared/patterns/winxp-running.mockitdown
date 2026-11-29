@@ -1,0 +1,159 @@
+// Windows XP with applications running: My Computer and Windows Media Player behind Outlook Express, which is
+// reading the Inbox. Only the front window is active: its title bar the saturated Luna blue, the others pale; the
+// taskbar holds a button for each window, Outlook Express's pressed.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 758, y: 534)
+    Window("My Computer", systemImage: "my.computer") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("View")
+        MenuBarItem("Favorites")
+        MenuBarItem("Tools")
+        MenuBarItem("Help")
+        Spacer()
+        Throbber()
+      }
+      ToolBar {
+        BackButton()
+        ForwardButton()
+        UpButton()
+        Divider()
+        ToolBarButton("Search", systemImage: "search")
+        ToolBarButton("Folders", systemImage: "folders")
+      }
+      HStack(spacing: 0) {
+        TaskPane {
+          TaskPaneSection("System Tasks") {
+            TaskLink("View system information", systemImage: "system.info")
+            TaskLink("Add or remove programs", systemImage: "add.remove")
+          }
+        }
+        .frame(width: 150)
+        .frame(maxHeight: .infinity)
+        VStack(alignment: .leading, spacing: 4) {
+          GroupHeader("Hard Disk Drives")
+          IconView {
+            FileIcon("Local Disk (C:)", systemImage: "drive").variant(.tiles)
+          }
+          Spacer()
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .variant(.inactive)
+    .frame(width: 400, height: 300)
+    .position(x: 206, y: 156)
+    MediaPlayer("Windows Media Player") {
+      HStack(spacing: 0) {
+        PlayerTaskList {
+          PlayerTask("Now Playing").selected()
+          PlayerTask("Media Guide")
+          PlayerTask("Copy from CD")
+          PlayerTask("Media Library")
+          PlayerTask("Radio Tuner")
+          Spacer()
+          WindowsLogo()
+        }
+        .frame(width: 84)
+        VStack(spacing: 0) {
+          NowPlaying(spacing: 2) {
+            Text("The Lanterns")
+            Text("Harbour Lights").font(.title2)
+            Spacer()
+          }
+          PlayerStatus(spacing: 0) {
+            Text("Playing")
+            Spacer()
+            Text("01:24")
+          }
+        }
+      }
+      TransportBar {
+        TransportButton(systemImage: "pause").variant(.large)
+        TransportButton(systemImage: "stop")
+        TransportButton(systemImage: "previous")
+        TransportButton(systemImage: "next")
+        TransportButton(systemImage: "speaker")
+        Slider(value: 70, in: 0...100).frame(width: 60)
+      }
+    }
+    .variant(.inactive)
+    .frame(width: 370, height: 300)
+    .position(x: 608, y: 180)
+    Window("Inbox - Outlook Express", systemImage: "outlook.express") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("View")
+        MenuBarItem("Tools")
+        MenuBarItem("Message")
+        MenuBarItem("Help")
+        Spacer()
+        Throbber()
+      }
+      ToolBar {
+        ToolBarButton("Create Mail", systemImage: "create.mail")
+        Divider()
+        ToolBarButton("Reply", systemImage: "reply")
+        ToolBarButton("Reply All", systemImage: "reply.all")
+        ToolBarButton("Forward", systemImage: "forward.mail")
+        Divider()
+        ToolBarButton("Delete", systemImage: "delete.item")
+        ToolBarButton("Send/Recv", systemImage: "send.receive")
+      }
+      .variant(.large)
+      FolderBar("Inbox")
+      HStack(spacing: 2) {
+        TreeView {
+          TreeViewItem("Local Folders", systemImage: "local.folders", expanded: true) {
+            TreeViewItem("**Inbox (2)**", systemImage: "inbox").selected()
+            TreeViewItem("Outbox", systemImage: "outbox")
+            TreeViewItem("Sent Items", systemImage: "sent.items")
+            TreeViewItem("Deleted Items", systemImage: "deleted.items")
+            TreeViewItem("Drafts", systemImage: "drafts")
+          }
+        }
+        .frame(width: 140)
+        .frame(maxHeight: .infinity)
+        VStack(spacing: 2) {
+          ListView(columns: ["From", "Subject", "Received"], sortColumn: 2, selectedRows: [0]) {
+            TableRow { Text("**Dana Whitfield**"); Text("**Saturday's picnic**"); Text("**5/18/2002 9:41 AM**") }
+            TableRow { Text("**Garden Club**"); Text("**June newsletter**"); Text("**5/18/2002 8:02 AM**") }
+            TableRow { Text("Sam Okafor"); Text("Photos from the lake"); Text("5/17/2002 7:55 PM") }
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          PreviewPane(spacing: 0) {
+            PropertyRow("From:", "Dana Whitfield")
+            PropertyRow("Subject:", "Saturday's picnic")
+            Text("Hi Nathan, we are meeting at the park at noon. Bring the blue blanket!")
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      StatusBar {
+        StatusBarPanel("3 message(s), 2 unread")
+        StatusBarPanel("Working Online").frame(width: 120)
+      }
+    }
+    .frame(width: 560, height: 380)
+    .position(x: 330, y: 352)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartButton()
+    TaskbarButton("My Computer", systemImage: "my.computer")
+    TaskbarButton("Windows Media Player", systemImage: "media.player")
+    TaskbarButton("Inbox - Outlook Express", systemImage: "outlook.express").selected()
+    NotificationArea {
+      TrayIcon("volume")
+      TrayIcon("security")
+      Clock("10:58 AM")
+    }
+  }
+}

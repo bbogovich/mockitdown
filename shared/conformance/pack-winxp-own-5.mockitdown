@@ -1,16 +1,16 @@
-// winxp own elements: TaskLink, TaskPane, TaskPaneSection, Taskbar, TaskbarButton, TextBox, ToolBar, ToolBarButton, ToolTip, TrackBar, TrayIcon, TreeView
+// winxp own elements: PropertyRow, PushButton, QuickLaunch, RadioButtonList, StartButton, StartMenu, StartMenuItem, StartMenuPlaces, StartMenuPrograms, StatusBar, StatusBarPanel, SysLink
 VStack(alignment: .leading, spacing: 12) {
-  TaskLink("Label")
-  TaskPane() { Text("Content"); Button("Action") }
-  TaskPaneSection("Title") { Text("Content"); Button("Action") }
-  Taskbar() { Text("Content"); Button("Action") }
-  TaskbarButton("Label")
-  TextBox("Placeholder")
-  ToolBar() { Button("Save"); Button("Share") }
-  ToolBarButton("Label")
-  ToolTip("Text") { Text("Content"); Button("Action") }
-  TrackBar()
-  TrayIcon("star")
-  TreeView() { TreeItem("Folder") { TreeItem("File") } }
+  PropertyRow("Label", "Value") { Text("Content"); Button("Action") }
+  PushButton("Label")
+  QuickLaunch() { Text("Content"); Button("Action") }
+  RadioButtonList("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
+  StartButton()
+  StartMenu("Title") { Text("Content"); Button("Action") }
+  StartMenuItem("Title")
+  StartMenuPlaces() { Text("Content"); Button("Action") }
+  StartMenuPrograms() { Text("Content"); Button("Action") }
+  StatusBar() { Text("Content"); Button("Action") }
+  StatusBarPanel("Content")
+  SysLink("Label")
 }
 .padding()

@@ -1,0 +1,67 @@
+// Windows XP: Windows Media Player 8 in its default skin, stopped and Ready: the task list down its left side with
+// Now Playing chosen and the Windows flag at its foot, the black Now Playing pane with the artist and the title, the
+// playlist beside it with the current song in red, the green status line, and the round transport buttons with the
+// seek and volume sliders along the bottom.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 758, y: 534)
+    MediaPlayer("Windows Media Player") {
+      HStack(spacing: 0) {
+        PlayerTaskList {
+          PlayerTask("Now Playing").selected()
+          PlayerTask("Media Guide")
+          PlayerTask("Copy from CD")
+          PlayerTask("Media Library")
+          PlayerTask("Radio Tuner")
+          PlayerTask("Copy to CD or Device")
+          PlayerTask("Skin Chooser")
+          Spacer()
+          WindowsLogo()
+        }
+        .frame(width: 92)
+        VStack(spacing: 0) {
+          HStack(spacing: 0) {
+            NowPlaying(spacing: 2) {
+              Text("The Lanterns")
+              Text("Harbour Lights (radio edit)").font(.title2)
+              Spacer()
+            }
+            Playlist("Sample Playlist") {
+              PlaylistItem("Harbour Lights (radio edit)").selected()
+              PlaylistItem("Northern Road")
+              PlaylistItem("Paper Boats")
+              PlaylistItem("Last Ferry Home")
+            }
+            .frame(width: 196)
+          }
+          PlayerStatus(spacing: 0) {
+            Text("Ready")
+            Spacer()
+            Text("00:00")
+          }
+        }
+      }
+      TransportBar {
+        TransportButton(systemImage: "play").variant(.large)
+        TransportButton(systemImage: "stop")
+        TransportButton(systemImage: "previous")
+        TransportButton(systemImage: "next")
+        TransportButton(systemImage: "speaker")
+        Slider(value: 70, in: 0...100).frame(width: 60)
+        Slider(value: 0, in: 0...100).frame(width: 150)
+      }
+    }
+    .frame(width: 660, height: 460)
+    .position(x: 392, y: 280)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartButton()
+    TaskbarButton("Windows Media Player", systemImage: "media.player").selected()
+    NotificationArea {
+      TrayIcon("volume")
+      TrayIcon("security")
+      Clock("11:01 AM")
+    }
+  }
+}

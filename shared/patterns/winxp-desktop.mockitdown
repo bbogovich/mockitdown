@@ -1,0 +1,138 @@
+// Windows XP (2001) in the Luna Blue visual style on an 800 x 600 screen in 32-bit colour: the rolling green hill
+// under a blue sky, the Recycle Bin at the bottom right, My Computer open on its drives with Explorer's task pane,
+// and the two-column Start menu open over the taskbar with All Programs beside it, Windows Catalog and Windows
+// Update first under the Windows flag. The Start menu has the focus, so My Computer's title bar is pale and its
+// taskbar button is not pressed.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 758, y: 534)
+    Window("My Computer", systemImage: "my.computer") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("View")
+        MenuBarItem("Favorites")
+        MenuBarItem("Tools")
+        MenuBarItem("Help")
+        Spacer()
+        Throbber()
+      }
+      ToolBar {
+        BackButton()
+        ForwardButton()
+        UpButton()
+        Divider()
+        ToolBarButton("Search", systemImage: "search")
+        ToolBarButton("Folders", systemImage: "folders")
+        Divider()
+        ToolBarButton(systemImage: "views")
+      }
+      HStack(spacing: 4) {
+        AddressBar("My Computer", systemImage: "my.computer")
+        GoButton()
+      }
+      HStack(spacing: 0) {
+        TaskPane {
+          TaskPaneSection("System Tasks") {
+            TaskLink("View system information", systemImage: "system.info")
+            TaskLink("Add or remove programs", systemImage: "add.remove")
+            TaskLink("Change a setting", systemImage: "change.setting")
+          }
+          TaskPaneSection("Other Places") {
+            TaskLink("My Network Places", systemImage: "network")
+            TaskLink("My Documents", systemImage: "my.documents")
+            TaskLink("Shared Documents", systemImage: "shared.documents")
+            TaskLink("Control Panel", systemImage: "control.panel")
+          }
+          TaskPaneSection("Details") {
+            Text("**My Computer**")
+            Text("System Folder")
+          }
+        }
+        .frame(width: 168)
+        .frame(maxHeight: .infinity)
+        VStack(alignment: .leading, spacing: 4) {
+          GroupHeader("Files Stored on This Computer")
+          IconView {
+            FileIcon("Shared Documents", systemImage: "shared.documents").variant(.tiles)
+            FileIcon("Nathan's Documents", systemImage: "folder").variant(.tiles)
+          }
+          GroupHeader("Hard Disk Drives")
+          IconView {
+            FileIcon("Local Disk (C:)", systemImage: "drive").variant(.tiles)
+          }
+          GroupHeader("Devices with Removable Storage")
+          IconView {
+            FileIcon("3½ Floppy (A:)", systemImage: "floppy").variant(.tiles)
+            FileIcon("CD Drive (D:)", systemImage: "cdrom").variant(.tiles)
+          }
+          Spacer()
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .variant(.inactive)
+    .frame(width: 414, height: 496)
+    .position(x: 590, y: 254)
+    StartMenu("Nathan", systemImage: "user.picture") {
+      StartMenuPrograms {
+        StartMenuItem("Internet", subtitle: "Internet Explorer", systemImage: "internet")
+        StartMenuItem("E-mail", subtitle: "Outlook Express", systemImage: "email")
+        Divider()
+        StartMenuItem("Windows Media Player", systemImage: "media.player")
+        StartMenuItem("Paint", systemImage: "paint")
+        StartMenuItem("Notepad", systemImage: "notepad")
+        StartMenuItem("Calculator", systemImage: "calculator")
+        StartMenuItem("Command Prompt", systemImage: "command.prompt")
+        Spacer()
+        AllProgramsButton().selected()
+      }
+      StartMenuPlaces {
+        StartMenuItem("My Documents", systemImage: "my.documents")
+        StartMenuItem("My Recent Documents", systemImage: "recent.documents", submenu: true)
+        StartMenuItem("My Pictures", systemImage: "my.pictures")
+        StartMenuItem("My Music", systemImage: "my.music")
+        StartMenuItem("My Computer", systemImage: "my.computer")
+        Divider()
+        StartMenuItem("Control Panel", systemImage: "control.panel")
+        StartMenuItem("Printers and Faxes", systemImage: "printers.faxes")
+        Divider()
+        StartMenuItem("Help and Support", systemImage: "help")
+        StartMenuItem("Search", systemImage: "search")
+        StartMenuItem("Run...", systemImage: "run")
+      }
+    } actions: {
+      LogOffButton()
+      TurnOffButton()
+    }
+    .frame(width: 380, height: 476)
+    .position(x: 190, y: 332)
+    CascadeMenu {
+      MenuItem("Windows Catalog", systemImage: "windows.catalog")
+      MenuItem("Windows Update", systemImage: "windows.update")
+      Divider()
+      MenuItem("Accessories", systemImage: "programs") { MenuItem("Calculator", systemImage: "calculator") }
+      MenuItem("Games", systemImage: "programs") { MenuItem("Solitaire") }
+      MenuItem("Startup", systemImage: "programs") { MenuItem("(Empty)") }
+      MenuItem("Internet Explorer", systemImage: "internet")
+      MenuItem("Outlook Express", systemImage: "outlook.express")
+      MenuItem("Remote Assistance", systemImage: "help")
+      MenuItem("Windows Media Player", systemImage: "media.player")
+      MenuItem("Windows Messenger", systemImage: "messenger")
+    }
+    .frame(width: 214)
+    .position(x: 297, y: 400)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartButton().selected()
+    TaskbarButton("My Computer", systemImage: "my.computer")
+    NotificationArea {
+      TrayIcon("volume")
+      TrayIcon("security")
+      Clock("10:35 AM")
+    }
+  }
+}

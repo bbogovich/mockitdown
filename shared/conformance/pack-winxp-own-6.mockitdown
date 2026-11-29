@@ -1,13 +1,16 @@
-// winxp own elements: TreeViewItem, TurnOffButton, UpButton, UpDown, UserTile, WelcomeBand, WelcomeScreen, Window, Wizard
+// winxp own elements: SystemTray, TabControl, TabPage, TaskLink, TaskPane, TaskPaneSection, Taskbar, TaskbarButton, TextBox, Throbber, ToolBar, ToolBarButton
 VStack(alignment: .leading, spacing: 12) {
-  TreeViewItem("Label")
-  TurnOffButton()
-  UpButton("Label")
-  UpDown("Label")
-  UserTile("Title")
-  WelcomeBand() { Text("Content"); Button("Action") }
-  WelcomeScreen() { Text("Content"); Button("Action") }
-  Window("Title") { Text("Content"); Button("Action") }
-  Wizard("Title") { Text("Content"); Button("Action") }
+  SystemTray() { Text("Content"); Button("Action") }
+  TabControl() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TabView { TabPage("Inbox") { Text("Inbox content") }; TabPage("Archive") { Text("Archive content") } }
+  TaskLink("Label")
+  TaskPane() { Text("Content"); Button("Action") }
+  TaskPaneSection("Title") { Text("Content"); Button("Action") }
+  Taskbar() { Text("Content"); Button("Action") }
+  TaskbarButton("Label")
+  TextBox("Placeholder")
+  Throbber()
+  ToolBar() { Button("Save"); Button("Share") }
+  ToolBarButton("Label")
 }
 .padding()

@@ -3,7 +3,7 @@
   "name": "Windows XP (Luna)",
   "framework": "Windows XP · Luna Blue visual style (Win32 common controls v6, shell)",
   "version": "Windows XP (2001)",
-  "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
+  "trademarks": "Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are trademarks of the Microsoft group of companies.",
   "modules": [
     "WindowsXP",
     "WinXP",
@@ -136,7 +136,7 @@
       "taskpane-body": "#d6dff7",
       "taskpane-body-special": "#eff3ff",
       "taskpane-title": "#215dc6",
-      "desktop-bg": "radial-gradient(ellipse 120% 55% at 30% 105%, #63a83a 0%, #4f9a2c 45%, #3a7f1f 62%, transparent 63%), radial-gradient(ellipse 90% 40% at 95% 100%, #4d9327 0%, #3f8a22 60%, transparent 61%), radial-gradient(ellipse 30% 12% at 22% 28%, rgb(255 255 255 / 0.85) 0%, rgb(255 255 255 / 0) 100%), radial-gradient(ellipse 22% 9% at 70% 18%, rgb(255 255 255 / 0.7) 0%, rgb(255 255 255 / 0) 100%), linear-gradient(180deg, #2a62c9 0%, #4a8be0 35%, #8dbcf0 70%, #b9d6f5 100%)",
+      "desktop-bg": "var(--mkd-bliss-sky)",
       "welcome-top": "#00309c",
       "welcome-mid": "#5a7edc",
       "welcome-bottom": "#00309c",
@@ -202,7 +202,34 @@
       "term-prompt": "#c0c0c0",
       "grid-line": "#d0d0bf",
       "taskpane-chevron": "radial-gradient(circle at 40% 30%, #ffffff 30%, #dce5fb 100%)",
-      "taskpane-chevron-border": "#b7c6ee"
+      "taskpane-chevron-border": "#b7c6ee",
+      "logo-red": "#ff6e13",
+      "logo-green": "#8fda0b",
+      "logo-blue": "#5078ff",
+      "logo-yellow": "#fecd0b",
+      "bliss-sky-top": "#1c4fd8",
+      "bliss-sky": "#2c65e8",
+      "bliss-haze": "#b5ccfe",
+      "bliss-cloud": "#ffffff",
+      "bliss-hill": "#7aa12e",
+      "bliss-crest": "#9cc23e",
+      "bliss-hill-deep": "#3e5a16",
+      "bliss-far": "#7e9ad0",
+      "player-frame": "#3d5fc4",
+      "player-face": "#c6d4f6",
+      "player-face-2": "#8fa6e6",
+      "player-edge": "#22388f",
+      "player-screen": "#000000",
+      "player-text": "#ffffff",
+      "player-led": "#22e022",
+      "player-task": "#ffffff",
+      "player-task-hot": "#f2a234",
+      "player-button": "#2a62c9",
+      "player-button-2": "#8fb2f2",
+      "folderbar-bg": "#4a6ec8",
+      "folderbar-fg": "#ffffff",
+      "paint-workspace": "#808080",
+      "player-current": "#ff3030"
     },
     "dark": {
       "bg": "#2b2b2b",
@@ -294,7 +321,7 @@
       "taskpane-body": "#2a2a2a",
       "taskpane-body-special": "#222222",
       "taskpane-title": "#ffd28a",
-      "desktop-bg": "radial-gradient(ellipse 120% 55% at 30% 105%, #1f3a18 0%, #1a3214 45%, #132810 62%, transparent 63%), radial-gradient(ellipse 90% 40% at 95% 100%, #18300f 0%, #14290d 60%, transparent 61%), linear-gradient(180deg, #05070f 0%, #0b1530 50%, #1a2a4a 100%)",
+      "desktop-bg": "var(--mkd-bliss-sky)",
       "welcome-top": "#111111",
       "welcome-mid": "#2e2e2e",
       "welcome-bottom": "#111111",
@@ -316,7 +343,54 @@
       "chart-5": "#ff6b5e",
       "chart-6": "#40c4c4",
       "taskpane-chevron": "radial-gradient(circle at 40% 30%, #5a5a5a 30%, #333333 100%)",
-      "taskpane-chevron-border": "#6a6a6a"
+      "taskpane-chevron-border": "#6a6a6a",
+      "logo-red": "#ff6e13",
+      "logo-green": "#8fda0b",
+      "logo-blue": "#5078ff",
+      "logo-yellow": "#fecd0b",
+      "bliss-sky-top": "#050b24",
+      "bliss-sky": "#0e1f52",
+      "bliss-haze": "#3d4f86",
+      "bliss-cloud": "#9aa6c8",
+      "bliss-hill": "#2f4a14",
+      "bliss-crest": "#47662a",
+      "bliss-hill-deep": "#14200a",
+      "bliss-far": "#26345e",
+      "player-frame": "#3a3a3a",
+      "player-face": "#5a5a5a",
+      "player-face-2": "#3a3a3a",
+      "player-edge": "#111111",
+      "player-screen": "#000000",
+      "player-text": "#f2f2f2",
+      "player-led": "#22e022",
+      "player-task": "#f2f2f2",
+      "player-task-hot": "#e07b1f",
+      "player-button": "#e07b1f",
+      "player-button-2": "#f5b26a",
+      "folderbar-bg": "#2a2a2a",
+      "folderbar-fg": "#ffd28a",
+      "paint-workspace": "#3a3a3a",
+      "tab-hot": "#e07b1f",
+      "tab-hot-2": "#b85c10",
+      "on-callout": "#ffffff",
+      "marquee": "#e07b1f",
+      "term-bg": "#000000",
+      "term-fg": "#c0c0c0",
+      "term-prompt": "#c0c0c0",
+      "color-red": "#ff6b5e",
+      "color-orange": "#f5a623",
+      "color-yellow": "#f5c518",
+      "color-green": "#59c459",
+      "color-mint": "#5fd8a8",
+      "color-teal": "#40c4c4",
+      "color-cyan": "#40c8f8",
+      "color-blue": "#5c9bf6",
+      "color-indigo": "#7a8ef0",
+      "color-purple": "#b48ae6",
+      "color-brown": "#c08a5a",
+      "color-gray": "#9a9a9a",
+      "color-pink": "#f08ac8",
+      "player-current": "#ff6b5e"
     }
   },
   "fonts": {
@@ -330,34 +404,210 @@
     "heading": "title2"
   },
   "icons": {
-    "my.computer": "app",
-    "computer": "app",
-    "my.documents": "folder",
-    "my.pictures": "photo",
-    "my.music": "music.note",
-    "control.panel": "gear",
-    "network": "globe",
-    "internet": "globe",
-    "email": "envelope",
-    "recycle.bin": "trash",
-    "help": "questionmark.circle",
-    "run": "play",
-    "log.off": "key",
-    "turn.off": "power",
-    "back": "arrow.left",
-    "forward": "arrow.right",
-    "up": "arrow.up",
-    "folders": "folder",
-    "views": "square.grid.2x2",
-    "go": "arrow.right",
+    "start": "windowsLogo",
+    "windows.update": "windowsLogo",
+    "windows.catalog": "windowsLogo",
+    "my.computer": "computer",
+    "computer": "computer",
+    "my.documents": "myDocuments",
+    "my.pictures": "myPictures",
+    "my.music": "myMusic",
+    "recent.documents": "recentDocuments",
+    "shared.documents": "folder",
+    "control.panel": "controlPanel",
+    "change.setting": "controlPanel",
+    "network": "myNetworkPlaces",
+    "internet": "internet",
+    "email": "email",
+    "outlook.express": "outlookExpress",
+    "media.player": "mediaPlayer",
+    "recycle.bin": "recycleBin",
+    "help": "help",
+    "search": "find",
+    "run": "run",
+    "log.off": "logOff",
+    "turn.off": "turnOff",
+    "programs": "programs",
+    "back": "goBack",
+    "up": "goUp",
+    "folders": "folders",
+    "views": "views",
+    "go": "go",
     "printer": "printer",
-    "user.accounts": "person.2",
-    "security": "shield",
-    "notepad": "doc",
-    "paint": "pencil",
-    "media.player": "play",
-    "messenger": "person.2",
-    "command.prompt": "square"
+    "printers.faxes": "printer",
+    "user.accounts": "person",
+    "security": "security",
+    "notepad": "notepad",
+    "paint": "paint",
+    "calculator": "calculator",
+    "command.prompt": "commandPrompt",
+    "messenger": "person",
+    "drive": "drive",
+    "floppy": "floppy",
+    "cdrom": "cdrom",
+    "system.info": "systemInfo",
+    "add.remove": "addRemove",
+    "local.folders": "localFolders",
+    "inbox": "inbox",
+    "outbox": "outbox",
+    "sent.items": "sentItems",
+    "deleted.items": "deletedItems",
+    "drafts": "drafts",
+    "create.mail": "createMail",
+    "reply": "reply",
+    "reply.all": "replyAll",
+    "forward.mail": "oeForward",
+    "delete.item": "oeDelete",
+    "send.receive": "sendReceive",
+    "addresses": "addresses",
+    "contacts": "person",
+    "user.picture": "userPicture",
+    "volume": "speaker",
+    "previous": "previous",
+    "next": "next"
+  },
+  "period": {
+    "palette": "truecolor",
+    "icons": {
+      "doc": "document",
+      "doc.fill": "document",
+      "doc.text": "textDocument",
+      "folder": "folder",
+      "folder.fill": "folder",
+      "trash": "recycleBin",
+      "trash.fill": "recycleBin",
+      "printer": "printer",
+      "gear": "controlPanel",
+      "envelope": "email",
+      "tray": "inbox",
+      "photo": "picture",
+      "questionmark.circle": "help",
+      "globe": "internet",
+      "desktopcomputer": "computer",
+      "app": "application",
+      "macwindow": "application",
+      "music.note": "music",
+      "play": "play",
+      "play.fill": "play",
+      "pause": "pause",
+      "pause.fill": "pause",
+      "stop": "stop",
+      "backward": "previous",
+      "backward.fill": "previous",
+      "forward": "next",
+      "forward.fill": "next",
+      "speaker": "speaker",
+      "checkmark": "check",
+      "person": "person",
+      "clock": "clock",
+      "key": "logOff",
+      "power": "turnOff",
+      "pencil": "pencil",
+      "paintbrush": "brush",
+      "xmark": "oeDelete",
+      "shield": "security",
+      "number": "calculator",
+      "terminal": "commandPrompt",
+      "arrowshape.turn.up.left": "reply",
+      "square.and.pencil": "createMail",
+      "arrow.left": "goBack",
+      "arrow.right": "goForward",
+      "arrow.up": "arrowUp",
+      "arrow.down": "arrowDown",
+      "chevron.up": "arrowUp",
+      "chevron.down": "arrowDown",
+      "chevron.left": "arrowLeft",
+      "chevron.right": "arrowRight"
+    },
+    "iconFallback": "text",
+    "imagery": "photo"
+  },
+  "glyphs": {
+    "windowsLogo": "<g transform=\"translate(0 .6) scale(.5333)\"><path d=\"M3 3.2C6.6 1.6 10 1.6 14.2 3.2L12.8 12.8C9 11.4 5.6 11.4 1.6 12.8Z\"/><path d=\"M16.4 3.6C19.8 5 23.2 5 28.4 3L27 12.8C22.2 14.6 19 13.6 15.2 12.8Z\"/><path d=\"M1.6 15.4C5.4 14.4 9 14.4 12.6 15.6L11.2 25.4C7.4 24 4 24 .2 25.4Z\"/><path d=\"M16.6 15.8C20 17.2 23.4 17.2 28 15.4L26.6 25.4C22 27.2 18.6 26.4 15.2 25.2Z\"/></g>",
+    "computer": "<rect x=\"1\" y=\"1.5\" width=\"11\" height=\"8.5\" rx=\".8\" fill=\"#e6e2d2\" stroke=\"#7d7864\" stroke-width=\".5\"/><rect x=\"2.3\" y=\"2.8\" width=\"8.4\" height=\"5.8\" fill=\"#2f6fd6\"/><path d=\"M2.3 7.2Q5 5.6 10.7 6.8V8.6H2.3z\" fill=\"#5aa832\"/><rect x=\"5\" y=\"10\" width=\"3\" height=\"1.6\" fill=\"#b9b4a0\"/><rect x=\"3\" y=\"11.4\" width=\"7\" height=\"1.4\" rx=\".5\" fill=\"#d8d3c0\" stroke=\"#7d7864\" stroke-width=\".4\"/><rect x=\"12\" y=\"4\" width=\"3.4\" height=\"10\" rx=\".5\" fill=\"#e6e2d2\" stroke=\"#7d7864\" stroke-width=\".5\"/><rect x=\"12.6\" y=\"5.4\" width=\"2.2\" height=\"0.7\" fill=\"#8a8570\"/><circle cx=\"13.7\" cy=\"12.6\" r=\"0.45\" fill=\"#3fc43f\"/>",
+    "myDocuments": "<path d=\"M1 3.5h5l1.2 1.3H15V13.5H1z\" fill=\"#e8b74a\" stroke=\"#b0821c\" stroke-width=\".5\"/><rect x=\"3\" y=\"1.5\" width=\"9.5\" height=\"8\" fill=\"#ffffff\" stroke=\"#7a7a7a\" stroke-width=\".4\"/><path d=\"M4.5 3.5H11M4.5 5H11M4.5 6.5H9.5\" fill=\"none\" stroke=\"#8aa4d0\" stroke-width=\".6\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><path d=\"M1 7.2H15L14.4 13.5H1.6z\" fill=\"#f7d774\" stroke=\"#b0821c\" stroke-width=\".5\"/><rect x=\"1.8\" y=\"7.8\" width=\"12.4\" height=\"0.8\" fill=\"#ffffff\" fill-opacity=\".45\"/>",
+    "myPictures": "<path d=\"M1 3.5h5l1.2 1.3H15V13.5H1z\" fill=\"#e8b74a\" stroke=\"#b0821c\" stroke-width=\".5\"/><rect x=\"3.5\" y=\"1.2\" width=\"9\" height=\"7\" fill=\"#ffffff\" stroke=\"#7a7a7a\" stroke-width=\".4\"/><rect x=\"4.3\" y=\"2\" width=\"7.4\" height=\"5.4\" fill=\"#6aa6f0\"/><path d=\"M4.3 6.2Q7.5 4.6 11.7 5.8V7.4H4.3z\" fill=\"#5aa832\"/><circle cx=\"10.2\" cy=\"3.4\" r=\"0.8\" fill=\"#f6d743\"/><path d=\"M1 7.2H15L14.4 13.5H1.6z\" fill=\"#f7d774\" stroke=\"#b0821c\" stroke-width=\".5\"/><rect x=\"1.8\" y=\"7.8\" width=\"12.4\" height=\"0.8\" fill=\"#ffffff\" fill-opacity=\".45\"/>",
+    "myMusic": "<path d=\"M1 3.5h5l1.2 1.3H15V13.5H1z\" fill=\"#e8b74a\" stroke=\"#b0821c\" stroke-width=\".5\"/><path d=\"M1 7.2H15L14.4 13.5H1.6z\" fill=\"#f7d774\" stroke=\"#b0821c\" stroke-width=\".5\"/><ellipse cx=\"6\" cy=\"11\" rx=\"1.7\" ry=\"1.2\" fill=\"#2a52b8\"/><rect x=\"7.2\" y=\"2\" width=\"1\" height=\"9\" fill=\"#2a52b8\"/><path d=\"M8.2 2Q12 2.8 11.6 6Q11 4.4 8.2 4.3z\" fill=\"#2a52b8\"/>",
+    "recentDocuments": "<path d=\"M1 3.5h5l1.2 1.3H15V13.5H1z\" fill=\"#e8b74a\" stroke=\"#b0821c\" stroke-width=\".5\"/><path d=\"M1 6.2H15L14.4 13.5H1.6z\" fill=\"#f7d774\" stroke=\"#b0821c\" stroke-width=\".5\"/><rect x=\"1.8\" y=\"6.8\" width=\"12.4\" height=\"0.9\" fill=\"#ffffff\" fill-opacity=\".45\"/><rect x=\"4\" y=\"1.6\" width=\"7\" height=\"6\" fill=\"#ffffff\" stroke=\"#7a7a7a\" stroke-width=\".4\"/><circle cx=\"11.4\" cy=\"10.6\" r=\"3.4\" fill=\"#ffffff\" stroke=\"#1a4796\" stroke-width=\".7\"/><path d=\"M11.4 8.6V10.6H13\" fill=\"none\" stroke=\"#222222\" stroke-width=\".7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "myNetworkPlaces": "<circle cx=\"9\" cy=\"6.5\" r=\"5.8\" fill=\"#3a8ae8\" stroke=\"#1a4796\" stroke-width=\".5\"/><path d=\"M5 3Q7.5 2.4 8 4.6Q6.6 6 7.6 8Q5 9 4 6.4z\" fill=\"#5aa832\"/><path d=\"M10.5 7.5Q13 6.6 14.4 8Q13.6 11 11.4 11.8Q10.2 10 10.5 7.5z\" fill=\"#5aa832\"/><rect x=\"1\" y=\"8.6\" width=\"6.6\" height=\"5\" rx=\".5\" fill=\"#e6e2d2\" stroke=\"#7d7864\" stroke-width=\".5\"/><rect x=\"1.8\" y=\"9.4\" width=\"5\" height=\"3.2\" fill=\"#2f6fd6\"/><rect x=\"2.2\" y=\"13.6\" width=\"4.2\" height=\"1.4\" fill=\"#d8d3c0\" stroke=\"#7d7864\" stroke-width=\".4\"/>",
+    "recycleBin": "<path d=\"M3 3.6H13L12 15H4z\" fill=\"#c9d6e6\" stroke=\"#6a7c94\" stroke-width=\".5\" fill-opacity=\".9\"/><ellipse cx=\"8\" cy=\"3.6\" rx=\"5.2\" ry=\"1.3\" fill=\"#e8eef6\" stroke=\"#6a7c94\" stroke-width=\".5\"/><path d=\"M6 9.4A2.2 2.2 0 0 1 9.8 8M10.2 10.4A2.2 2.2 0 0 1 6.4 11.8\" fill=\"none\" stroke=\"#2f9e3a\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9.2 6.8L10.6 8.4L8.6 8.8z\" fill=\"#2f9e3a\"/><path d=\"M6.8 13L5.4 11.4L7.4 11z\" fill=\"#2f9e3a\"/>",
+    "internet": "<path d=\"M12.6 9.2H5.4Q5.6 12.2 8.4 12.2Q10.2 12.2 11.2 11L12.4 12Q10.9 14 8.3 14Q3.4 14 3.4 9Q3.4 4 8.2 4Q12.8 4 12.6 9.2ZM5.5 7.6H10.5Q10.3 5.6 8.1 5.6Q5.9 5.6 5.5 7.6Z\" fill=\"#1f6fd6\" stroke=\"#0d3f8f\" stroke-width=\".4\" fill-rule=\"evenodd\"/><ellipse cx=\"8\" cy=\"8.6\" rx=\"7.4\" ry=\"2.8\" fill=\"none\" stroke=\"#f2b632\" stroke-width=\"1.1\" transform=\"rotate(-24 8 8.6)\"/>",
+    "email": "<rect x=\"1\" y=\"4\" width=\"12\" height=\"8.5\" fill=\"#f6f2e2\" stroke=\"#7d6f4a\" stroke-width=\".5\"/><path d=\"M1 4L7.0 8.675L13 4\" fill=\"none\" stroke=\"#7d6f4a\" stroke-width=\".6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"11\" r=\"3\" fill=\"#2f7be6\" stroke=\"#ffffff\" stroke-width=\".6\"/><path d=\"M10.65 11.45A1.5 1.5 0 1 1 12.3 12.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\".9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12.3 11.45l.9 .4-.9 .9z\" fill=\"#ffffff\"/>",
+    "outlookExpress": "<rect x=\"1\" y=\"4\" width=\"12\" height=\"8.5\" fill=\"#f6f2e2\" stroke=\"#7d6f4a\" stroke-width=\".5\"/><path d=\"M1 4L7.0 8.675L13 4\" fill=\"none\" stroke=\"#7d6f4a\" stroke-width=\".6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"11\" r=\"3\" fill=\"#2f7be6\" stroke=\"#ffffff\" stroke-width=\".6\"/><path d=\"M10.65 11.45A1.5 1.5 0 1 1 12.3 12.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\".9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12.3 11.45l.9 .4-.9 .9z\" fill=\"#ffffff\"/>",
+    "mediaPlayer": "<circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#f39a1d\" stroke=\"#b5600b\" stroke-width=\".5\"/><circle cx=\"8\" cy=\"8\" r=\"5\" fill=\"#2a62c9\" stroke=\"#173f8a\" stroke-width=\".4\"/><ellipse cx=\"8\" cy=\"6\" rx=\"4\" ry=\"2.2\" fill=\"#ffffff\" fill-opacity=\".3\"/><path d=\"M6.4 5.2L11.4 8L6.4 10.8Z\" fill=\"#ffffff\"/>",
+    "paint": "<path d=\"M8 2Q14.6 2 14.6 7.6Q14.6 10.4 11.6 10Q9.8 9.8 9.8 11.6Q9.8 14 7.2 14Q1.4 14 1.4 8Q1.4 2 8 2Z\" fill=\"#f2e3b4\" stroke=\"#8a7240\" stroke-width=\".5\"/><circle cx=\"5\" cy=\"6\" r=\"1.1\" fill=\"#d8402a\"/><circle cx=\"8.2\" cy=\"4.6\" r=\"1.1\" fill=\"#2f6fd6\"/><circle cx=\"11.4\" cy=\"6\" r=\"1.1\" fill=\"#3fa83f\"/><circle cx=\"4.6\" cy=\"9.6\" r=\"1.1\" fill=\"#f6d743\"/><path d=\"M15 1L10 8\" fill=\"none\" stroke=\"#8a5a2a\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10.4 7.2L9.4 9.6L11.4 8.4z\" fill=\"#333333\"/>",
+    "notepad": "<rect x=\"3\" y=\"1.5\" width=\"10\" height=\"13\" fill=\"#ffffff\" stroke=\"#5a7fb8\" stroke-width=\".5\"/><rect x=\"3\" y=\"1.5\" width=\"10\" height=\"2.2\" fill=\"#5a8fd8\"/><path d=\"M4.5 6H11.5M4.5 8H11.5M4.5 10H11.5M4.5 12H9\" fill=\"none\" stroke=\"#9aa8c0\" stroke-width=\".6\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/>",
+    "calculator": "<rect x=\"3\" y=\"1\" width=\"10\" height=\"14\" rx=\"1\" fill=\"#d8d8d0\" stroke=\"#6d6d66\" stroke-width=\".5\"/><rect x=\"4.2\" y=\"2.2\" width=\"7.6\" height=\"2.6\" fill=\"#e6f0d8\" stroke=\"#6d6d66\" stroke-width=\".3\"/><rect x=\"4.2\" y=\"6.0\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"4.2\" y=\"8.1\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"4.2\" y=\"10.2\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"4.2\" y=\"12.3\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"6.2\" y=\"6.0\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"6.2\" y=\"8.1\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"6.2\" y=\"10.2\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"6.2\" y=\"12.3\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"8.2\" y=\"6.0\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"8.2\" y=\"8.1\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"8.2\" y=\"10.2\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"8.2\" y=\"12.3\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"10.2\" y=\"6.0\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"10.2\" y=\"8.1\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"10.2\" y=\"10.2\" width=\"1.6\" height=\"1.5\" fill=\"#ffffff\" stroke=\"#8a8a84\" stroke-width=\".2\"/><rect x=\"10.2\" y=\"12.3\" width=\"1.6\" height=\"1.5\" fill=\"#d8402a\" stroke=\"#8a8a84\" stroke-width=\".2\"/>",
+    "commandPrompt": "<rect x=\"1\" y=\"2.5\" width=\"14\" height=\"11\" fill=\"#000000\" stroke=\"#6d6d6d\" stroke-width=\".5\"/><rect x=\"1\" y=\"2.5\" width=\"14\" height=\"2\" fill=\"#2f6fd6\"/><path d=\"M3 7L5 8.5L3 10\" fill=\"none\" stroke=\"#c0c0c0\" stroke-width=\".9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"6\" y=\"9.6\" width=\"3\" height=\"0.8\" fill=\"#c0c0c0\"/>",
+    "controlPanel": "<rect x=\"1\" y=\"1.5\" width=\"14\" height=\"13\" fill=\"#ffffff\" stroke=\"#4a72b8\" stroke-width=\".5\"/><rect x=\"1\" y=\"1.5\" width=\"14\" height=\"2.6\" fill=\"#2f6fd6\"/><rect x=\"12.8\" y=\"2.1\" width=\"1.5\" height=\"1.4\" fill=\"#d8402a\"/><circle cx=\"6\" cy=\"9.4\" r=\"3\" fill=\"#3fa83f\"/><path d=\"M6 9.4V6.4A3 3 0 0 1 9 9.4Z\" fill=\"#f2b632\"/><circle cx=\"11.4\" cy=\"10.4\" r=\"2\" fill=\"#8a95a8\" stroke=\"#4e5866\" stroke-width=\".5\"/><circle cx=\"11.4\" cy=\"10.4\" r=\"0.7\" fill=\"#ffffff\"/>",
+    "printer": "<rect x=\"4\" y=\"1.5\" width=\"8\" height=\"5.5\" fill=\"#ffffff\" stroke=\"#8a8a8a\" stroke-width=\".4\"/><rect x=\"1.5\" y=\"6.5\" width=\"13\" height=\"6\" rx=\"1\" fill=\"#d9d6cc\" stroke=\"#6d6a60\" stroke-width=\".5\"/><rect x=\"4\" y=\"11\" width=\"8\" height=\"3.5\" fill=\"#ffffff\" stroke=\"#8a8a8a\" stroke-width=\".4\"/><circle cx=\"12.6\" cy=\"8.4\" r=\"0.5\" fill=\"#3fc43f\"/>",
+    "help": "<circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#2f6fd6\" stroke=\"#1a4796\" stroke-width=\".5\"/><ellipse cx=\"8\" cy=\"5.2\" rx=\"5\" ry=\"2.6\" fill=\"#ffffff\" fill-opacity=\".3\"/><path d=\"M5.8 6.2Q5.8 3.8 8.1 3.8Q10.4 3.8 10.4 5.8Q10.4 7.1 9 7.8Q8.4 8.2 8.4 9.4H7.4Q7.3 7.6 8.4 7Q9.2 6.5 9.2 5.8Q9.2 4.9 8.1 4.9Q7 4.9 7 6.2z\" fill=\"#ffffff\"/><rect x=\"7.3\" y=\"10.4\" width=\"1.2\" height=\"1.3\" fill=\"#ffffff\"/>",
+    "find": "<circle cx=\"6.5\" cy=\"6.5\" r=\"4.3\" fill=\"#cfe6fb\" stroke=\"#3c5a86\" stroke-width=\"1.2\" fill-opacity=\".85\"/><path d=\"M9.8 9.8L14 14\" fill=\"none\" stroke=\"#8a5a2a\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "run": "<rect x=\"1\" y=\"3\" width=\"11\" height=\"10\" fill=\"#ffffff\" stroke=\"#4a72b8\" stroke-width=\".5\"/><rect x=\"1\" y=\"3\" width=\"11\" height=\"2.6\" fill=\"#2f6fd6\"/><rect x=\"9.8\" y=\"3.6\" width=\"1.5\" height=\"1.4\" fill=\"#d8402a\"/><path d=\"M9 7.4H12.4V5.4L15.4 8.6L12.4 11.8V9.8H9z\" fill=\"#3fa83f\" stroke=\"#1f6e24\" stroke-width=\".4\"/>",
+    "logOff": "<rect x=\"0.5\" y=\"0.5\" width=\"15\" height=\"15\" rx=\"2\" fill=\"#f0a32c\" stroke=\"#ffffff\" stroke-width=\".8\"/><circle cx=\"5.4\" cy=\"8\" r=\"2.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><path d=\"M7.8 8H13.2M11.6 8V10.2M13.2 8V9.6\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.3\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/>",
+    "turnOff": "<rect x=\"0.5\" y=\"0.5\" width=\"15\" height=\"15\" rx=\"2\" fill=\"#d4321c\" stroke=\"#ffffff\" stroke-width=\".8\"/><path d=\"M8 3.4V8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5.2 5.4A3.9 3.9 0 1 0 10.8 5.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "programs": "<path d=\"M1 3.5h5l1.2 1.3H15V13.5H1z\" fill=\"#e8b74a\" stroke=\"#b0821c\" stroke-width=\".5\"/><path d=\"M1 6.2H15L14.4 13.5H1.6z\" fill=\"#f7d774\" stroke=\"#b0821c\" stroke-width=\".5\"/><rect x=\"1.8\" y=\"6.8\" width=\"12.4\" height=\"0.9\" fill=\"#ffffff\" fill-opacity=\".45\"/><rect x=\"7\" y=\"7.5\" width=\"7.5\" height=\"6\" fill=\"#ffffff\" stroke=\"#4a72b8\" stroke-width=\".5\"/><rect x=\"7\" y=\"7.5\" width=\"7.5\" height=\"2.6\" fill=\"#2f6fd6\"/><rect x=\"12.3\" y=\"8.1\" width=\"1.5\" height=\"1.4\" fill=\"#d8402a\"/>",
+    "folder": "<path d=\"M1 3.5h5l1.2 1.3H15V13.5H1z\" fill=\"#e8b74a\" stroke=\"#b0821c\" stroke-width=\".5\"/><path d=\"M1 6.2H15L14.4 13.5H1.6z\" fill=\"#f7d774\" stroke=\"#b0821c\" stroke-width=\".5\"/><rect x=\"1.8\" y=\"6.8\" width=\"12.4\" height=\"0.9\" fill=\"#ffffff\" fill-opacity=\".45\"/>",
+    "document": "<path d=\"M3 1H10L13 4V15H3z\" fill=\"#ffffff\" stroke=\"#7a7a7a\" stroke-width=\".5\"/><path d=\"M10 1V4H13\" fill=\"#dcdcdc\" stroke=\"#7a7a7a\" stroke-width=\".4\"/>",
+    "textDocument": "<path d=\"M3 1H10L13 4V15H3z\" fill=\"#ffffff\" stroke=\"#7a7a7a\" stroke-width=\".5\"/><path d=\"M10 1V4H13\" fill=\"#dcdcdc\" stroke=\"#7a7a7a\" stroke-width=\".4\"/><path d=\"M5 6H11M5 8H11M5 10H11M5 12H9\" fill=\"none\" stroke=\"#8aa4d0\" stroke-width=\".6\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/>",
+    "picture": "<rect x=\"1.5\" y=\"3\" width=\"13\" height=\"10\" fill=\"#ffffff\" stroke=\"#7a7a7a\" stroke-width=\".5\"/><rect x=\"2.5\" y=\"4\" width=\"11\" height=\"8\" fill=\"#6aa6f0\"/><path d=\"M2.5 10Q7 7.5 13.5 9.5V12H2.5z\" fill=\"#5aa832\"/><circle cx=\"11\" cy=\"6\" r=\"1.2\" fill=\"#f6d743\"/>",
+    "music": "<ellipse cx=\"5.5\" cy=\"12\" rx=\"2.2\" ry=\"1.6\" fill=\"#2a52b8\"/><rect x=\"6.9\" y=\"3\" width=\"1.2\" height=\"9\" fill=\"#2a52b8\"/><path d=\"M8.1 3Q12.4 4 11.8 7.8Q11 5.8 8.1 5.6z\" fill=\"#2a52b8\"/>",
+    "application": "<rect x=\"1\" y=\"2\" width=\"14\" height=\"12\" fill=\"#ffffff\" stroke=\"#4a72b8\" stroke-width=\".5\"/><rect x=\"1\" y=\"2\" width=\"14\" height=\"2.6\" fill=\"#2f6fd6\"/><rect x=\"12.8\" y=\"2.6\" width=\"1.5\" height=\"1.4\" fill=\"#d8402a\"/>",
+    "drive": "<path d=\"M1.5 7L3.5 4H14.5L14.5 7Z\" fill=\"#e6e6e6\" stroke=\"#6b6b6b\" stroke-width=\".5\"/><rect x=\"1.5\" y=\"7\" width=\"13\" height=\"5\" rx=\".6\" fill=\"#b9b9b9\" stroke=\"#5a5a5a\" stroke-width=\".5\"/><rect x=\"2.5\" y=\"9\" width=\"9\" height=\"1\" fill=\"#8a8a8a\"/><circle cx=\"13\" cy=\"9.5\" r=\"0.6\" fill=\"#3fc43f\"/>",
+    "floppy": "<rect x=\"3.5\" y=\"0.8\" width=\"9\" height=\"9\" rx=\".6\" fill=\"#3a5fc8\" stroke=\"#1f3780\" stroke-width=\".5\"/><rect x=\"5.5\" y=\"0.8\" width=\"5\" height=\"3.2\" fill=\"#c8ccd4\"/><rect x=\"4.6\" y=\"5.4\" width=\"6.8\" height=\"4.4\" fill=\"#ffffff\"/><rect x=\"1\" y=\"10.5\" width=\"14\" height=\"4\" rx=\".6\" fill=\"#b9b9b9\" stroke=\"#5a5a5a\" stroke-width=\".5\"/><rect x=\"2\" y=\"12.1\" width=\"8\" height=\"0.9\" fill=\"#8a8a8a\"/><circle cx=\"13\" cy=\"12.5\" r=\"0.6\" fill=\"#3fc43f\"/>",
+    "cdrom": "<circle cx=\"8\" cy=\"6.6\" r=\"5.6\" fill=\"#e4e8ee\" stroke=\"#8a93a3\" stroke-width=\".5\"/><path d=\"M8 1A5.6 5.6 0 0 1 13.4 5Z\" fill=\"#9fd0f0\" fill-opacity=\".8\"/><path d=\"M8 1A5.6 5.6 0 0 0 2.6 5Z\" fill=\"#f0c0e8\" fill-opacity=\".7\"/><circle cx=\"8\" cy=\"6.6\" r=\"1.3\" fill=\"#ffffff\" stroke=\"#8a93a3\" stroke-width=\".4\"/><rect x=\"1\" y=\"10.5\" width=\"14\" height=\"4\" rx=\".6\" fill=\"#b9b9b9\" stroke=\"#5a5a5a\" stroke-width=\".5\"/><rect x=\"2\" y=\"12.1\" width=\"8\" height=\"0.9\" fill=\"#8a8a8a\"/><circle cx=\"13\" cy=\"12.5\" r=\"0.6\" fill=\"#3fc43f\"/>",
+    "systemInfo": "<path d=\"M3 1H10L13 4V15H3z\" fill=\"#ffffff\" stroke=\"#7a7a7a\" stroke-width=\".5\"/><path d=\"M10 1V4H13\" fill=\"#dcdcdc\" stroke=\"#7a7a7a\" stroke-width=\".4\"/><circle cx=\"8\" cy=\"9.5\" r=\"3.2\" fill=\"#2f6fd6\" stroke=\"#1a4796\" stroke-width=\".4\"/><rect x=\"7.4\" y=\"9\" width=\"1.2\" height=\"3\" fill=\"#ffffff\"/><rect x=\"7.4\" y=\"7.2\" width=\"1.2\" height=\"1.1\" fill=\"#ffffff\"/>",
+    "addRemove": "<rect x=\"1.5\" y=\"5\" width=\"9\" height=\"9.5\" fill=\"#f0d79a\" stroke=\"#9a7a2e\" stroke-width=\".5\"/><path d=\"M1.5 7.4H10.5\" fill=\"none\" stroke=\"#9a7a2e\" stroke-width=\".4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"11\" cy=\"6\" r=\"4.2\" fill=\"#e4e8ee\" stroke=\"#8a93a3\" stroke-width=\".5\"/><path d=\"M11 1.8A4.2 4.2 0 0 1 15.2 6H11z\" fill=\"#9fd0f0\"/><circle cx=\"11\" cy=\"6\" r=\"1\" fill=\"#ffffff\" stroke=\"#8a93a3\" stroke-width=\".3\"/>",
+    "goBack": "<circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#3fa83f\" stroke=\"#1f6e24\" stroke-width=\".6\"/><ellipse cx=\"8\" cy=\"5.4\" rx=\"5\" ry=\"2.6\" fill=\"#ffffff\" fill-opacity=\".35\"/><path d=\"M3.6 8L8 3.8V6.4H12.4V9.6H8V12.2z\" fill=\"#ffffff\"/>",
+    "goForward": "<circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#3fa83f\" stroke=\"#1f6e24\" stroke-width=\".6\"/><ellipse cx=\"8\" cy=\"5.4\" rx=\"5\" ry=\"2.6\" fill=\"#ffffff\" fill-opacity=\".35\"/><path d=\"M12.4 8L8 3.8V6.4H3.6V9.6H8V12.2z\" fill=\"#ffffff\"/>",
+    "goUp": "<path d=\"M1 5.5h4.5l1.2 1.3H12V14H1z\" fill=\"#e8b74a\" stroke=\"#b0821c\" stroke-width=\".5\"/><path d=\"M1 8.2H12L11.4 14H1.6z\" fill=\"#f7d774\" stroke=\"#b0821c\" stroke-width=\".5\"/><path d=\"M12 .6L15.6 4.4H13.4V9H10.6V4.4H8.4z\" fill=\"#3fa83f\" stroke=\"#1f6e24\" stroke-width=\".4\"/>",
+    "folders": "<path d=\"M1 2h4l1 1.1H11V9H1z\" fill=\"#e8b74a\" stroke=\"#b0821c\" stroke-width=\".5\"/><path d=\"M1 4.2H11L10.6 9H1.4z\" fill=\"#f7d774\" stroke=\"#b0821c\" stroke-width=\".5\"/><path d=\"M5 7.5h4l1 1.1H15V14.5H5z\" fill=\"#e8b74a\" stroke=\"#b0821c\" stroke-width=\".5\"/><path d=\"M5 9.7H15L14.6 14.5H5.4z\" fill=\"#f7d774\" stroke=\"#b0821c\" stroke-width=\".5\"/>",
+    "views": "<rect x=\"1.5\" y=\"2\" width=\"13\" height=\"12\" fill=\"#ffffff\" stroke=\"#4a72b8\" stroke-width=\".5\"/><rect x=\"3\" y=\"3.5\" width=\"4.4\" height=\"4\" fill=\"#3a76d8\"/><rect x=\"8.6\" y=\"3.5\" width=\"4.4\" height=\"4\" fill=\"#3a76d8\"/><rect x=\"3\" y=\"8.6\" width=\"4.4\" height=\"4\" fill=\"#3a76d8\"/><rect x=\"8.6\" y=\"8.6\" width=\"4.4\" height=\"4\" fill=\"#3a76d8\"/>",
+    "go": "<rect x=\"1\" y=\"1\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#3fa83f\" stroke=\"#1f6e24\" stroke-width=\".5\"/><path d=\"M3.5 6.6H8.5V4L12.6 8L8.5 12V9.4H3.5z\" fill=\"#ffffff\"/>",
+    "security": "<path d=\"M8 1L14 3V8Q14 12.5 8 15Q2 12.5 2 8V3z\" fill=\"#e9eef6\" stroke=\"#49638f\" stroke-width=\".6\"/><rect x=\"4.5\" y=\"4.3\" width=\"3.2\" height=\"3.2\" fill=\"#f05a28\"/><rect x=\"8.3\" y=\"4.3\" width=\"3.2\" height=\"3.2\" fill=\"#7fba00\"/><rect x=\"4.5\" y=\"8.1\" width=\"3.2\" height=\"3.2\" fill=\"#2f7be6\"/><rect x=\"8.3\" y=\"8.1\" width=\"3.2\" height=\"3.2\" fill=\"#fdb900\"/>",
+    "speaker": "<path d=\"M2 6H5L9 2.5V13.5L5 10H2z\" fill=\"#e9e9e9\" stroke=\"#5a5a5a\" stroke-width=\".6\"/><path d=\"M11 5.5Q12.6 8 11 10.5M12.8 4Q15.2 8 12.8 12\" fill=\"none\" stroke=\"#3a76d8\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "clock": "<circle cx=\"8\" cy=\"8\" r=\"6.8\" fill=\"#ffffff\" stroke=\"#3a5fa0\" stroke-width=\"1\"/><path d=\"M8 4V8H11\" fill=\"none\" stroke=\"#222222\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 2.2V3M8 13V13.8M2.2 8H3M13 8H13.8\" fill=\"none\" stroke=\"#3a5fa0\" stroke-width=\".8\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/>",
+    "check": "<path d=\"M2.5 8.5L4.8 6.3L7 8.6L12 3.3L14 5.3L7 12.6z\" fill=\"#21a121\" stroke=\"#157a15\" stroke-width=\".4\"/>",
+    "person": "<circle cx=\"8\" cy=\"5\" r=\"3\" fill=\"#f2c9a0\" stroke=\"#8a6a4a\" stroke-width=\".4\"/><path d=\"M2.5 15Q2.5 9 8 9Q13.5 9 13.5 15z\" fill=\"#3a76d8\" stroke=\"#1f4796\" stroke-width=\".4\"/>",
+    "inbox": "<rect x=\"4\" y=\"2\" width=\"8\" height=\"5.5\" fill=\"#ffffff\" stroke=\"#8a7a4a\" stroke-width=\".5\"/><path d=\"M4 2L8.0 5.025L12 2\" fill=\"none\" stroke=\"#8a7a4a\" stroke-width=\".6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M1 9H5L6 11H10L11 9H15V14.5H1z\" fill=\"#6f8fc8\" stroke=\"#2f4f86\" stroke-width=\".5\"/>",
+    "outbox": "<rect x=\"2\" y=\"2.4\" width=\"8\" height=\"5.5\" fill=\"#ffffff\" stroke=\"#8a7a4a\" stroke-width=\".5\"/><path d=\"M2 2.4L6.0 5.425000000000001L10 2.4\" fill=\"none\" stroke=\"#8a7a4a\" stroke-width=\".6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M1 9H5L6 11H10L11 9H15V14.5H1z\" fill=\"#c8a86f\" stroke=\"#86602f\" stroke-width=\".5\"/><path d=\"M12.4 1L15.4 4.4H13.6V8H11.2V4.4H9.4z\" fill=\"#d8402a\" stroke=\"#8a2010\" stroke-width=\".3\"/>",
+    "sentItems": "<rect x=\"1\" y=\"4\" width=\"10\" height=\"7\" fill=\"#f6f2e2\" stroke=\"#7d6f4a\" stroke-width=\".5\"/><path d=\"M1 4L6.0 7.8500000000000005L11 4\" fill=\"none\" stroke=\"#7d6f4a\" stroke-width=\".6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 9.6H12V7.6L15.4 10.8L12 14V12H9z\" fill=\"#3fa83f\" stroke=\"#1f6e24\" stroke-width=\".4\"/>",
+    "deletedItems": "<path d=\"M3.5 4.4H12.5L11.6 14.8H4.4z\" fill=\"#8fa3c0\" stroke=\"#3e5476\" stroke-width=\".5\"/><rect x=\"2.6\" y=\"2.8\" width=\"10.8\" height=\"1.8\" rx=\".4\" fill=\"#b9c8dc\" stroke=\"#3e5476\" stroke-width=\".5\"/><path d=\"M6 6.2V13.2M8 6.2V13.2M10 6.2V13.2\" fill=\"none\" stroke=\"#3e5476\" stroke-width=\".6\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/>",
+    "drafts": "<path d=\"M3 1H10L13 4V15H3z\" fill=\"#ffffff\" stroke=\"#7a7a7a\" stroke-width=\".5\"/><path d=\"M10 1V4H13\" fill=\"#dcdcdc\" stroke=\"#7a7a7a\" stroke-width=\".4\"/><path d=\"M5 7H10M5 9H9\" fill=\"none\" stroke=\"#8aa4d0\" stroke-width=\".6\" stroke-linecap=\"butt\" stroke-linejoin=\"round\"/><path d=\"M14.4 6.6L8.6 12.4\" fill=\"none\" stroke=\"#e8a020\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8.6 12.4L7.8 14L9.4 13.2z\" fill=\"#333333\"/>",
+    "localFolders": "<path d=\"M1 3.5h5l1.2 1.3H15V13.5H1z\" fill=\"#e8b74a\" stroke=\"#b0821c\" stroke-width=\".5\"/><path d=\"M1 6.2H15L14.4 13.5H1.6z\" fill=\"#f7d774\" stroke=\"#b0821c\" stroke-width=\".5\"/><rect x=\"1.8\" y=\"6.8\" width=\"12.4\" height=\"0.9\" fill=\"#ffffff\" fill-opacity=\".45\"/><rect x=\"6.6\" y=\"7.8\" width=\"6.4\" height=\"4.6\" fill=\"#e6e2d2\" stroke=\"#7d7864\" stroke-width=\".4\"/><rect x=\"7.3\" y=\"8.5\" width=\"5\" height=\"3\" fill=\"#2f6fd6\"/>",
+    "createMail": "<rect x=\"1\" y=\"5\" width=\"11\" height=\"8\" fill=\"#f6f2e2\" stroke=\"#7d6f4a\" stroke-width=\".5\"/><path d=\"M1 5L6.5 9.4L12 5\" fill=\"none\" stroke=\"#7d6f4a\" stroke-width=\".6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 1L13.8 3.2L16 4L13.8 4.8L13 7L12.2 4.8L10 4L12.2 3.2z\" fill=\"#f6c40b\" stroke=\"#b08a08\" stroke-width=\".3\"/>",
+    "reply": "<rect x=\"4\" y=\"5\" width=\"11\" height=\"8\" fill=\"#f6f2e2\" stroke=\"#7d6f4a\" stroke-width=\".5\"/><path d=\"M4 5L9.5 9.4L15 5\" fill=\"none\" stroke=\"#7d6f4a\" stroke-width=\".6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M1 6L5 2.6V4.8Q9 4.8 9.4 8.6Q8 6.8 5 6.8V9z\" fill=\"#6b3fb8\" stroke=\"#3e2276\" stroke-width=\".3\"/>",
+    "replyAll": "<rect x=\"5\" y=\"5\" width=\"10\" height=\"8\" fill=\"#f6f2e2\" stroke=\"#7d6f4a\" stroke-width=\".5\"/><path d=\"M5 5L10.0 9.4L15 5\" fill=\"none\" stroke=\"#7d6f4a\" stroke-width=\".6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M2.6 6L6.2 2.8V4.8Q10 4.8 10.4 8.6Q9 6.8 6.2 6.8V9z\" fill=\"#6b3fb8\" stroke=\"#3e2276\" stroke-width=\".3\"/><path d=\"M.4 6L3.4 3.4V8.6z\" fill=\"#6b3fb8\"/>",
+    "oeForward": "<rect x=\"1\" y=\"5\" width=\"11\" height=\"8\" fill=\"#f6f2e2\" stroke=\"#7d6f4a\" stroke-width=\".5\"/><path d=\"M1 5L6.5 9.4L12 5\" fill=\"none\" stroke=\"#7d6f4a\" stroke-width=\".6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 6L11 2.6V4.8Q7 4.8 6.6 8.6Q8 6.8 11 6.8V9z\" fill=\"#2f7be6\" stroke=\"#173f8a\" stroke-width=\".3\"/>",
+    "oeDelete": "<path d=\"M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5\" fill=\"none\" stroke=\"#8a1a0a\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5\" fill=\"none\" stroke=\"#e8432c\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "sendReceive": "<rect x=\"1\" y=\"3\" width=\"10\" height=\"7\" fill=\"#f6f2e2\" stroke=\"#7d6f4a\" stroke-width=\".5\"/><path d=\"M1 3L6.0 6.8500000000000005L11 3\" fill=\"none\" stroke=\"#7d6f4a\" stroke-width=\".6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"11.5\" cy=\"11.5\" r=\"3.8\" fill=\"#ffffff\" stroke=\"#5a5a5a\" stroke-width=\".4\"/><path d=\"M9.4 11A2.2 2.2 0 0 1 13.4 10.4\" fill=\"none\" stroke=\"#3fa83f\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13.6 12A2.2 2.2 0 0 1 9.6 12.6\" fill=\"none\" stroke=\"#2f6fd6\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13.8 9.2V11.4H11.8z\" fill=\"#3fa83f\"/><path d=\"M9.2 13.8V11.6H11.2z\" fill=\"#2f6fd6\"/>",
+    "addresses": "<rect x=\"2.5\" y=\"1\" width=\"11\" height=\"14\" rx=\".6\" fill=\"#3a6fc8\" stroke=\"#1f3f86\" stroke-width=\".5\"/><rect x=\"2.5\" y=\"1\" width=\"1.6\" height=\"14\" fill=\"#1f3f86\"/><circle cx=\"9\" cy=\"6\" r=\"2\" fill=\"#f2c9a0\" stroke=\"#8a6a4a\" stroke-width=\".3\"/><path d=\"M5.6 12Q5.6 8.6 9 8.6Q12.4 8.6 12.4 12z\" fill=\"#ffffff\"/>",
+    "play": "<path d=\"M4.5 2.5L13 8L4.5 13.5Z\"/>",
+    "pause": "<rect x=\"4\" y=\"3\" width=\"3\" height=\"10\" fill=\"currentColor\"/><rect x=\"9\" y=\"3\" width=\"3\" height=\"10\" fill=\"currentColor\"/>",
+    "stop": "<rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" fill=\"currentColor\"/>",
+    "previous": "<rect x=\"3\" y=\"4\" width=\"1.6\" height=\"8\" fill=\"currentColor\"/><path d=\"M12.6 4V12L8.6 8ZM8.6 4V12L4.6 8Z\"/>",
+    "next": "<rect x=\"11.4\" y=\"4\" width=\"1.6\" height=\"8\" fill=\"currentColor\"/><path d=\"M3.4 4V12L7.4 8ZM7.4 4V12L11.4 8Z\"/>",
+    "arrowUp": "<path d=\"M8 4L13 10H3z\"/>",
+    "arrowDown": "<path d=\"M8 12L13 6H3z\"/>",
+    "arrowLeft": "<path d=\"M4 8L10 3V13z\"/>",
+    "arrowRight": "<path d=\"M12 8L6 3V13z\"/>",
+    "userPicture": "<rect x=\"0.5\" y=\"0.5\" width=\"15\" height=\"15\" rx=\"1.2\" fill=\"#6aa6f0\" stroke=\"#ffffff\" stroke-width=\".8\"/><rect x=\"0.9\" y=\"9.5\" width=\"14.2\" height=\"5.6\" fill=\"#5aa832\"/><ellipse cx=\"11.2\" cy=\"7.0\" rx=\"1.9\" ry=\"1.9\" fill=\"#ffffff\" stroke=\"#c8c8c8\" stroke-width=\".3\"/><ellipse cx=\"4.8\" cy=\"7.0\" rx=\"1.9\" ry=\"1.9\" fill=\"#ffffff\" stroke=\"#c8c8c8\" stroke-width=\".3\"/><ellipse cx=\"8.0\" cy=\"10.2\" rx=\"1.9\" ry=\"1.9\" fill=\"#ffffff\" stroke=\"#c8c8c8\" stroke-width=\".3\"/><ellipse cx=\"8.0\" cy=\"3.8\" rx=\"1.9\" ry=\"1.9\" fill=\"#ffffff\" stroke=\"#c8c8c8\" stroke-width=\".3\"/><ellipse cx=\"10.24\" cy=\"9.24\" rx=\"1.9\" ry=\"1.9\" fill=\"#ffffff\" stroke=\"#c8c8c8\" stroke-width=\".3\"/><ellipse cx=\"5.76\" cy=\"9.24\" rx=\"1.9\" ry=\"1.9\" fill=\"#ffffff\" stroke=\"#c8c8c8\" stroke-width=\".3\"/><ellipse cx=\"10.24\" cy=\"4.76\" rx=\"1.9\" ry=\"1.9\" fill=\"#ffffff\" stroke=\"#c8c8c8\" stroke-width=\".3\"/><ellipse cx=\"5.76\" cy=\"4.76\" rx=\"1.9\" ry=\"1.9\" fill=\"#ffffff\" stroke=\"#c8c8c8\" stroke-width=\".3\"/><circle cx=\"8\" cy=\"7\" r=\"2\" fill=\"#f6c40b\" stroke=\"#c08a08\" stroke-width=\".4\"/>",
+    "freeSelect": "<path fill=\"#000000\" d=\"M7 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM4 8h1v1h-1zM10 8h1v1h-1zM3 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1z\"/>",
+    "select": "<path fill=\"#000000\" d=\"M2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 9h1v1h-1zM12 9h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1z\"/>",
+    "eraser": "<path d=\"M7 2h7v1h-7zM6 3h1v1h-1zM12 3h2v1h-2zM5 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM4 5h7v1h-7zM13 5h1v1h-1zM4 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM4 7h1v1h-1zM10 7h2v1h-2zM4 8h7v1h-7z\"/>",
+    "fill": "<path fill=\"#000000\" d=\"M7 2h2v1h-2zM6 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM8 4h3v1h-3zM5 5h3v1h-3zM11 5h1v1h-1zM4 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM13 7h1v1h-1zM3 8h2v1h-2zM12 8h1v1h-1zM4 9h2v1h-2zM11 9h2v1h-2zM5 10h2v1h-2zM10 10h2v1h-2zM6 11h2v1h-2zM9 11h2v1h-2zM7 12h3v1h-3z\"/><path fill=\"#ffffff\" d=\"M8 5h3v1h-3zM5 6h7v1h-7zM4 7h9v1h-9zM5 8h7v1h-7zM6 9h5v1h-5zM7 10h3v1h-3zM8 11h1v1h-1z\"/><path fill=\"#0000ff\" d=\"M14 7h1v1h-1zM13 8h2v1h-2zM13 9h2v1h-2zM13 10h2v1h-2zM13 11h2v1h-2zM13 12h1v1h-1z\"/>",
+    "pick": "<path fill=\"#000000\" d=\"M12 2h2v1h-2zM11 3h4v1h-4zM10 4h5v1h-5zM9 5h5v1h-5zM9 6h4v1h-4zM10 7h2v1h-2zM9 8h1v1h-1zM11 8h1v1h-1zM9 9h1v1h-1zM8 10h1v1h-1zM7 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM2 13h1v1h-1zM4 13h2v1h-2z\"/><path fill=\"#ffffff\" d=\"M8 6h1v1h-1zM7 7h3v1h-3zM6 8h3v1h-3zM10 8h1v1h-1zM5 9h4v1h-4zM4 10h4v1h-4zM3 11h4v1h-4zM4 12h2v1h-2z\"/>",
+    "magnifier": "<path fill=\"#000000\" d=\"M5 1h4v1h-4zM4 2h1v1h-1zM9 2h1v1h-1zM3 3h1v1h-1zM6 3h2v1h-2zM10 3h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM3 8h1v1h-1zM6 8h2v1h-2zM10 8h1v1h-1zM4 9h1v1h-1zM9 9h2v1h-2zM5 10h7v1h-7zM10 11h3v1h-3zM11 12h3v1h-3zM12 13h3v1h-3zM13 14h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M5 2h4v1h-4zM4 3h2v1h-2zM8 3h2v1h-2zM3 4h2v1h-2zM6 4h2v1h-2zM9 4h2v1h-2zM3 5h1v1h-1zM5 5h4v1h-4zM10 5h1v1h-1zM3 6h1v1h-1zM5 6h4v1h-4zM10 6h1v1h-1zM3 7h2v1h-2zM6 7h2v1h-2zM9 7h2v1h-2zM4 8h2v1h-2zM8 8h2v1h-2zM5 9h4v1h-4z\"/>",
+    "pencil": "<path fill=\"#000000\" d=\"M11 2h2v1h-2zM10 3h1v1h-1zM13 3h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM5 8h1v1h-1zM9 8h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM3 12h3v1h-3zM3 13h1v1h-1z\"/><path fill=\"#ffffff\" d=\"M11 3h1v1h-1zM10 4h1v1h-1zM9 5h1v1h-1zM8 6h1v1h-1zM7 7h1v1h-1zM6 8h1v1h-1zM5 9h1v1h-1z\"/><path fill=\"#ff0000\" d=\"M12 3h1v1h-1z\"/><path fill=\"#ffff00\" d=\"M11 4h2v1h-2zM10 5h2v1h-2zM9 6h2v1h-2zM8 7h2v1h-2zM7 8h2v1h-2zM6 9h2v1h-2zM6 10h1v1h-1z\"/><path fill=\"#c0c0c0\" d=\"M5 10h1v1h-1zM4 11h2v1h-2z\"/>",
+    "brush": "<path d=\"M13 0h2v1h-2zM12 1h3v1h-3zM11 2h3v1h-3zM10 3h3v1h-3zM9 4h3v1h-3zM8 5h3v1h-3zM7 6h1v1h-1zM9 6h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM4 9h4v1h-4zM3 10h3v1h-3zM2 11h3v1h-3zM1 12h2v1h-2z\"/>",
+    "airbrush": "<path d=\"M1 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM6 4h5v1h-5zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM6 11h5v1h-5z\"/>",
+    "text": "<path d=\"M7 4h1v1h-1zM7 5h1v1h-1zM2 6h2v1h-2zM7 6h3v1h-3zM13 6h2v1h-2zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM2 8h3v1h-3zM7 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM2 10h3v1h-3zM7 10h3v1h-3zM13 10h2v1h-2z\"/>",
+    "line": "<path d=\"M2 1h1v1h-1zM3 2h1v1h-1zM4 3h1v1h-1zM5 4h1v1h-1zM6 5h1v1h-1zM7 6h1v1h-1zM8 7h1v1h-1zM9 8h1v1h-1zM10 9h1v1h-1zM11 10h1v1h-1zM12 11h1v1h-1z\"/>",
+    "curve": "<path d=\"M2 1h1v1h-1zM2 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM13 4h1v1h-1zM4 5h1v1h-1zM12 5h1v1h-1zM5 6h2v1h-2zM10 6h2v1h-2zM7 7h3v1h-3z\"/>",
+    "rectangle": "<path d=\"M2 2h11v1h-11zM2 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM12 8h1v1h-1zM2 9h11v1h-11z\"/>",
+    "polygon": "<path d=\"M5 2h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM8 5h6v1h-6zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM11 8h1v1h-1zM2 9h10v1h-10z\"/>",
+    "ellipse": "<path d=\"M5 2h5v1h-5zM3 3h2v1h-2zM10 3h2v1h-2zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM3 7h2v1h-2zM10 7h2v1h-2zM5 8h5v1h-5z\"/>",
+    "roundRect": "<path d=\"M3 2h9v1h-9zM2 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM12 8h1v1h-1zM3 9h9v1h-9z\"/>"
   },
   "elements": {
     "Window": {
@@ -402,9 +652,9 @@
       ],
       "defaults": {
         "label": "start",
-        "systemImage": "flag"
+        "systemImage": "start"
       },
-      "doc": "The green Start button (.selected() while the menu is open)"
+      "doc": "The green start button with the Windows flag (ADR-16.D1); .selected() while the Start menu is open"
     },
     "QuickLaunch": {
       "role": "hstack",
@@ -415,7 +665,10 @@
       "params": [
         "label"
       ],
-      "doc": "A window's taskbar button; .selected() for the active window"
+      "doc": "A window's taskbar button; .selected() for the active window",
+      "defaults": {
+        "systemImage": "app"
+      }
     },
     "NotificationArea": {
       "role": "hstack",
@@ -472,7 +725,11 @@
       "params": [
         "title"
       ],
-      "doc": "StartMenuItem(\"Internet\", subtitle: \"Web browser\", systemImage: \"globe\")"
+      "doc": "StartMenuItem(\"Internet\", subtitle: \"Internet Explorer\", systemImage: \"internet\") — submenu: true draws the ▸ of My Recent Documents",
+      "attrs": {
+        "submenu": "chevron",
+        "cascade": "chevron"
+      }
     },
     "AllProgramsButton": {
       "role": "button",
@@ -578,7 +835,7 @@
         "label"
       ],
       "defaults": {
-        "systemImage": "arrow.up",
+        "systemImage": "up",
         "variant": "toolbar"
       },
       "doc": "Up one level"
@@ -601,7 +858,7 @@
       ],
       "defaults": {
         "label": "Go",
-        "systemImage": "arrow.right",
+        "systemImage": "go",
         "variant": "toolbar"
       },
       "doc": "The green Go arrow beside the address bar"
@@ -872,9 +1129,9 @@
         "name"
       ],
       "defaults": {
-        "name": "flag"
+        "name": "windowsLogo"
       },
-      "doc": "A neutral waving-flag glyph standing in for the system logo (Welcome screen, About boxes)"
+      "doc": "The Windows flag (ADR-16.D1) of the Welcome screen and About boxes, masked from SVG in the pack stylesheet"
     },
     "CategoryLink": {
       "role": "link",
@@ -882,6 +1139,171 @@
         "label"
       ],
       "doc": "Control Panel category: CategoryLink(\"Appearance and Themes\", systemImage: \"photo\") — 32 px icon and blue text"
+    },
+    "WindowsLogo": {
+      "role": "icon",
+      "params": [
+        "name"
+      ],
+      "defaults": {
+        "name": "windowsLogo",
+        "variant": "logo"
+      },
+      "doc": "The Windows XP flag (ADR-16.D1): four waving panes in red, green, blue and yellow, masked from SVG in the pack stylesheet",
+      "sample": "WindowsLogo()"
+    },
+    "Throbber": {
+      "role": "icon",
+      "params": [
+        "name"
+      ],
+      "defaults": {
+        "name": "windowsLogo",
+        "variant": "throbber"
+      },
+      "doc": "The Windows flag on white at the right end of Explorer's and Outlook Express's menu bar: MenuBar { … Spacer() Throbber() }",
+      "sample": "Throbber()"
+    },
+    "CascadeMenu": {
+      "role": "menu",
+      "doc": "A menu cascading from the Start menu (All Programs) or a menu: CascadeMenu { MenuItem(\"Windows Update\", systemImage: \"windows.update\") }",
+      "sample": "CascadeMenu() {\n  MenuItem(\"Windows Update\", systemImage: \"windows.update\")\n  MenuItem(\"Accessories\", systemImage: \"programs\")\n  MenuItem(\"Outlook Express\", systemImage: \"outlook.express\")\n}\n.frame(width: 200)"
+    },
+    "GroupHeader": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "doc": "A group heading of Explorer's icon views, bold with the blue rule fading to the right: GroupHeader(\"Hard Disk Drives\")",
+      "sample": "GroupHeader(\"Hard Disk Drives\").frame(width: 260)"
+    },
+    "PaneHeader": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "doc": "The caption over a pane, with its close box: PaneHeader(\"Folders\")",
+      "sample": "PaneHeader(\"Folders\").frame(width: 200)"
+    },
+    "FolderBar": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "doc": "Outlook Express's blue bar naming the folder shown: FolderBar(\"Inbox\")",
+      "sample": "FolderBar(\"Inbox\").frame(width: 280)"
+    },
+    "PreviewPane": {
+      "role": "vstack",
+      "doc": "Outlook Express's preview: the header block (PropertyRow From:, To:, Subject:) over the message text",
+      "sample": "PreviewPane(spacing: 0) {\n  PropertyRow(\"From:\", \"Sam Lee\")\n  PropertyRow(\"Subject:\", \"Picnic\")\n  Text(\"See you at noon.\")\n}\n.frame(width: 260)"
+    },
+    "MediaPlayer": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "doc": "Windows Media Player 8's default skin: the blue rounded frame, the task list at the left, the transport along the bottom. MediaPlayer(\"Windows Media Player\") { HStack { PlayerTaskList {…} NowPlaying {…} Playlist(…) {…} } PlayerStatus {…} TransportBar {…} }",
+      "sample": "MediaPlayer(\"Windows Media Player\") {\n  HStack(spacing: 0) {\n    PlayerTaskList {\n      PlayerTask(\"Now Playing\").selected()\n      PlayerTask(\"Media Guide\")\n    }\n    NowPlaying(spacing: 2) {\n      Text(\"Artist\")\n      Text(\"Song\")\n    }\n  }\n  TransportBar {\n    TransportButton(systemImage: \"play\").variant(.large)\n    TransportButton(systemImage: \"stop\")\n  }\n}\n.frame(width: 300, height: 190)"
+    },
+    "PlayerTaskList": {
+      "role": "vstack",
+      "doc": "The player's task list down its left side (Now Playing … Skin Chooser), the Windows flag at its foot",
+      "sample": "PlayerTaskList() {\n  PlayerTask(\"Now Playing\").selected()\n  PlayerTask(\"Media Library\")\n  WindowsLogo()\n}\n.frame(width: 90, height: 120)"
+    },
+    "PlayerTask": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "doc": "A task of the player's list, white bold text; .selected() underlined in orange",
+      "sample": "PlayerTask(\"Now Playing\").selected()"
+    },
+    "NowPlaying": {
+      "role": "vstack",
+      "doc": "The black Now Playing pane: the artist, then the title in large type, the visualisation below",
+      "sample": "NowPlaying(spacing: 2) {\n  Text(\"The Lanterns\")\n  Text(\"Harbour Lights\").font(.title2)\n  Spacer()\n}\n.frame(width: 220, height: 100)"
+    },
+    "Playlist": {
+      "role": "list",
+      "params": [
+        "title"
+      ],
+      "doc": "The playlist pane at the right of Now Playing: Playlist(\"Sample Playlist\") { PlaylistItem(…) }",
+      "sample": "Playlist(\"Sample Playlist\") {\n  PlaylistItem(\"Harbour Lights\").selected()\n  PlaylistItem(\"Northern Road\")\n}\n.frame(width: 200)"
+    },
+    "PlaylistItem": {
+      "role": "listitem",
+      "params": [
+        "title"
+      ],
+      "doc": "A song of the playlist; .selected() is the one playing, in red",
+      "sample": "PlaylistItem(\"Harbour Lights\").selected()"
+    },
+    "PlayerStatus": {
+      "role": "hstack",
+      "doc": "The status line under Now Playing in green: PlayerStatus { Text(\"Playing\") Spacer() Text(\"01:24\") }",
+      "sample": "PlayerStatus(spacing: 0) {\n  Text(\"Ready\")\n  Spacer()\n  Text(\"00:00\")\n}\n.frame(width: 240)"
+    },
+    "TransportBar": {
+      "role": "hstack",
+      "doc": "The player's controls: round TransportButtons, the seek and volume sliders",
+      "sample": "TransportBar() {\n  TransportButton(systemImage: \"play\").variant(.large)\n  TransportButton(systemImage: \"stop\")\n  TransportButton(systemImage: \"previous\")\n  TransportButton(systemImage: \"next\")\n}"
+    },
+    "TransportButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "transport",
+        "iconOnly": true
+      },
+      "variants": [
+        "transport",
+        "large"
+      ],
+      "doc": "A round blue player button: TransportButton(systemImage: \"play\") · .variant(.large) for Play",
+      "sample": "TransportButton(systemImage: \"play\").variant(.large)"
+    },
+    "PaintToolBox": {
+      "role": "grid",
+      "defaults": {
+        "columns": 2,
+        "spacing": 0,
+        "variant": "painttools"
+      },
+      "doc": "Paint's tool box: sixteen PaintTools in two columns above the options box",
+      "sample": "PaintToolBox() {\n  PaintTool(systemImage: \"freeSelect\")\n  PaintTool(systemImage: \"select\")\n  PaintTool(systemImage: \"eraser\")\n  PaintTool(systemImage: \"fill\")\n  PaintTool(systemImage: \"pencil\")\n  PaintTool(systemImage: \"brush\").selected()\n}"
+    },
+    "PaintTool": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "painttool",
+        "iconOnly": true
+      },
+      "doc": "A Paint tool, 25 × 25: systemImage: one of freeSelect, select, eraser, fill, pick, magnifier, pencil, brush, airbrush, text, line, curve, rectangle, polygon, ellipse, roundRect; .selected() is pressed",
+      "sample": "PaintTool(systemImage: \"brush\").selected()"
+    },
+    "ColorBox": {
+      "role": "swatches",
+      "defaults": {
+        "variant": "paint"
+      },
+      "doc": "Paint's colour box: the foreground and background colours, then 28 colours in two rows (colors:, selection:)",
+      "sample": "ColorBox(colors: [\"#000000\", \"#808080\", \"#800000\", \"#808000\", \"#008000\", \"#008080\", \"#000080\", \"#ffffff\", \"#c0c0c0\", \"#ff0000\", \"#ffff00\", \"#00ff00\", \"#00ffff\", \"#0000ff\"], selection: \"#000000\")"
+    },
+    "Workspace": {
+      "role": "zstack",
+      "defaults": {
+        "alignment": "topLeading",
+        "variant": "paint"
+      },
+      "doc": "Paint's grey workspace around the picture: Workspace { Canvas { … }.frame(width:height:) }",
+      "sample": "Workspace() { Canvas { Rectangle().fill(\"#6aa6f0\").frame(width: 120, height: 60).position(x: 60, y: 30) }.frame(width: 120, height: 60) }.frame(width: 200, height: 100)"
     }
   }
 }

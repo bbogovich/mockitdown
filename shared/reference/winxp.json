@@ -11,7 +11,7 @@
  "device": "desktop",
  "chrome": "window",
  "group": "Retro",
- "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
+ "trademarks": "Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are trademarks of the Microsoft group of companies.",
  "elements": [
   {
    "name": "AddressBar",
@@ -83,12 +83,23 @@
     "name"
    ],
    "defaults": {
-    "name": "flag"
+    "name": "windowsLogo"
    },
    "variants": [],
-   "doc": "A neutral waving-flag glyph standing in for the system logo (Welcome screen, About boxes)",
+   "doc": "The Windows flag (ADR-16.D1) of the Welcome screen and About boxes, masked from SVG in the pack stylesheet",
    "own": true,
    "sample": "BrandGlyph()",
+   "variants_sample": null
+  },
+  {
+   "name": "CascadeMenu",
+   "role": "menu",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A menu cascading from the Start menu (All Programs) or a menu: CascadeMenu { MenuItem(\"Windows Update\", systemImage: \"windows.update\") }",
+   "own": true,
+   "sample": "CascadeMenu() {\n  MenuItem(\"Windows Update\", systemImage: \"windows.update\")\n  MenuItem(\"Accessories\", systemImage: \"programs\")\n  MenuItem(\"Outlook Express\", systemImage: \"outlook.express\")\n}\n.frame(width: 200)",
    "variants_sample": null
   },
   {
@@ -130,6 +141,19 @@
    "doc": "Taskbar clock",
    "own": true,
    "sample": "Clock()",
+   "variants_sample": null
+  },
+  {
+   "name": "ColorBox",
+   "role": "swatches",
+   "params": [],
+   "defaults": {
+    "variant": "paint"
+   },
+   "variants": [],
+   "doc": "Paint's colour box: the foreground and background colours, then 28 colours in two rows (colors:, selection:)",
+   "own": true,
+   "sample": "ColorBox(colors: [\"#000000\", \"#808080\", \"#800000\", \"#808000\", \"#008000\", \"#008080\", \"#000080\", \"#ffffff\", \"#c0c0c0\", \"#ff0000\", \"#ffff00\", \"#00ff00\", \"#00ffff\", \"#0000ff\"], selection: \"#000000\")",
    "variants_sample": null
   },
   {
@@ -253,6 +277,19 @@
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { FileIcon(\"Title\").variant(\"icons\"); Text(\"icons\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileIcon(\"Title\").variant(\"tiles\"); Text(\"tiles\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
+   "name": "FolderBar",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Outlook Express's blue bar naming the folder shown: FolderBar(\"Inbox\")",
+   "own": true,
+   "sample": "FolderBar(\"Inbox\").frame(width: 280)",
+   "variants_sample": null
+  },
+  {
    "name": "ForwardButton",
    "role": "button",
    "params": [
@@ -289,13 +326,26 @@
    ],
    "defaults": {
     "label": "Go",
-    "systemImage": "arrow.right",
+    "systemImage": "go",
     "variant": "toolbar"
    },
    "variants": [],
    "doc": "The green Go arrow beside the address bar",
    "own": true,
    "sample": "GoButton()",
+   "variants_sample": null
+  },
+  {
+   "name": "GroupHeader",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A group heading of Explorer's icon views, bold with the blue rule fading to the right: GroupHeader(\"Hard Disk Drives\")",
+   "own": true,
+   "sample": "GroupHeader(\"Hard Disk Drives\").frame(width: 260)",
    "variants_sample": null
   },
   {
@@ -348,6 +398,19 @@
    "doc": "Start menu footer: Log Off",
    "own": true,
    "sample": "LogOffButton()",
+   "variants_sample": null
+  },
+  {
+   "name": "MediaPlayer",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Windows Media Player 8's default skin: the blue rounded frame, the task list at the left, the transport along the bottom. MediaPlayer(\"Windows Media Player\") { HStack { PlayerTaskList {…} NowPlaying {…} Playlist(…) {…} } PlayerStatus {…} TransportBar {…} }",
+   "own": true,
+   "sample": "MediaPlayer(\"Windows Media Player\") {\n  HStack(spacing: 0) {\n    PlayerTaskList {\n      PlayerTask(\"Now Playing\").selected()\n      PlayerTask(\"Media Guide\")\n    }\n    NowPlaying(spacing: 2) {\n      Text(\"Artist\")\n      Text(\"Song\")\n    }\n  }\n  TransportBar {\n    TransportButton(systemImage: \"play\").variant(.large)\n    TransportButton(systemImage: \"stop\")\n  }\n}\n.frame(width: 300, height: 190)",
    "variants_sample": null
   },
   {
@@ -432,6 +495,17 @@
    "variants_sample": null
   },
   {
+   "name": "NowPlaying",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The black Now Playing pane: the artist, then the title in large type, the visualisation below",
+   "own": true,
+   "sample": "NowPlaying(spacing: 2) {\n  Text(\"The Lanterns\")\n  Text(\"Harbour Lights\").font(.title2)\n  Spacer()\n}\n.frame(width: 220, height: 100)",
+   "variants_sample": null
+  },
+  {
    "name": "OptionButton",
    "role": "radio",
    "params": [
@@ -442,6 +516,50 @@
    "doc": "Radio button with the green dot (also RadioButton)",
    "own": true,
    "sample": "OptionButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "PaintTool",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "iconOnly": true,
+    "variant": "painttool"
+   },
+   "variants": [],
+   "doc": "A Paint tool, 25 × 25: systemImage: one of freeSelect, select, eraser, fill, pick, magnifier, pencil, brush, airbrush, text, line, curve, rectangle, polygon, ellipse, roundRect; .selected() is pressed",
+   "own": true,
+   "sample": "PaintTool(systemImage: \"brush\").selected()",
+   "variants_sample": null
+  },
+  {
+   "name": "PaintToolBox",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "columns": 2,
+    "spacing": 0,
+    "variant": "painttools"
+   },
+   "variants": [],
+   "doc": "Paint's tool box: sixteen PaintTools in two columns above the options box",
+   "own": true,
+   "sample": "PaintToolBox() {\n  PaintTool(systemImage: \"freeSelect\")\n  PaintTool(systemImage: \"select\")\n  PaintTool(systemImage: \"eraser\")\n  PaintTool(systemImage: \"fill\")\n  PaintTool(systemImage: \"pencil\")\n  PaintTool(systemImage: \"brush\").selected()\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "PaneHeader",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The caption over a pane, with its close box: PaneHeader(\"Folders\")",
+   "own": true,
+   "sample": "PaneHeader(\"Folders\").frame(width: 200)",
    "variants_sample": null
   },
   {
@@ -457,6 +575,78 @@
    "doc": "Password edit (black dots)",
    "own": true,
    "sample": "PasswordBox(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "PlayerStatus",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The status line under Now Playing in green: PlayerStatus { Text(\"Playing\") Spacer() Text(\"01:24\") }",
+   "own": true,
+   "sample": "PlayerStatus(spacing: 0) {\n  Text(\"Ready\")\n  Spacer()\n  Text(\"00:00\")\n}\n.frame(width: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "PlayerTask",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A task of the player's list, white bold text; .selected() underlined in orange",
+   "own": true,
+   "sample": "PlayerTask(\"Now Playing\").selected()",
+   "variants_sample": null
+  },
+  {
+   "name": "PlayerTaskList",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The player's task list down its left side (Now Playing … Skin Chooser), the Windows flag at its foot",
+   "own": true,
+   "sample": "PlayerTaskList() {\n  PlayerTask(\"Now Playing\").selected()\n  PlayerTask(\"Media Library\")\n  WindowsLogo()\n}\n.frame(width: 90, height: 120)",
+   "variants_sample": null
+  },
+  {
+   "name": "Playlist",
+   "role": "list",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The playlist pane at the right of Now Playing: Playlist(\"Sample Playlist\") { PlaylistItem(…) }",
+   "own": true,
+   "sample": "Playlist(\"Sample Playlist\") {\n  PlaylistItem(\"Harbour Lights\").selected()\n  PlaylistItem(\"Northern Road\")\n}\n.frame(width: 200)",
+   "variants_sample": null
+  },
+  {
+   "name": "PlaylistItem",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A song of the playlist; .selected() is the one playing, in red",
+   "own": true,
+   "sample": "PlaylistItem(\"Harbour Lights\").selected()",
+   "variants_sample": null
+  },
+  {
+   "name": "PreviewPane",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Outlook Express's preview: the header block (PropertyRow From:, To:, Subject:) over the message text",
+   "own": true,
+   "sample": "PreviewPane(spacing: 0) {\n  PropertyRow(\"From:\", \"Sam Lee\")\n  PropertyRow(\"Subject:\", \"Picnic\")\n  Text(\"See you at noon.\")\n}\n.frame(width: 260)",
    "variants_sample": null
   },
   {
@@ -537,10 +727,10 @@
    ],
    "defaults": {
     "label": "start",
-    "systemImage": "flag"
+    "systemImage": "start"
    },
    "variants": [],
-   "doc": "The green Start button (.selected() while the menu is open)",
+   "doc": "The green start button with the Windows flag (ADR-16.D1); .selected() while the Start menu is open",
    "own": true,
    "sample": "StartButton()",
    "variants_sample": null
@@ -566,7 +756,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "StartMenuItem(\"Internet\", subtitle: \"Web browser\", systemImage: \"globe\")",
+   "doc": "StartMenuItem(\"Internet\", subtitle: \"Internet Explorer\", systemImage: \"internet\") — submenu: true draws the ▸ of My Recent Documents",
    "own": true,
    "sample": "StartMenuItem(\"Title\")",
    "variants_sample": null
@@ -726,7 +916,9 @@
    "params": [
     "label"
    ],
-   "defaults": {},
+   "defaults": {
+    "systemImage": "app"
+   },
    "variants": [],
    "doc": "A window's taskbar button; .selected() for the active window",
    "own": true,
@@ -744,6 +936,22 @@
    "doc": "Edit control with the #7f9db9 border",
    "own": true,
    "sample": "TextBox(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Throbber",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "name": "windowsLogo",
+    "variant": "throbber"
+   },
+   "variants": [],
+   "doc": "The Windows flag on white at the right end of Explorer's and Outlook Express's menu bar: MenuBar { … Spacer() Throbber() }",
+   "own": true,
+   "sample": "Throbber()",
    "variants_sample": null
   },
   {
@@ -795,6 +1003,36 @@
    "own": true,
    "sample": "TrackBar()",
    "variants_sample": null
+  },
+  {
+   "name": "TransportBar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The player's controls: round TransportButtons, the seek and volume sliders",
+   "own": true,
+   "sample": "TransportBar() {\n  TransportButton(systemImage: \"play\").variant(.large)\n  TransportButton(systemImage: \"stop\")\n  TransportButton(systemImage: \"previous\")\n  TransportButton(systemImage: \"next\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "TransportButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "iconOnly": true,
+    "variant": "transport"
+   },
+   "variants": [
+    "transport",
+    "large"
+   ],
+   "doc": "A round blue player button: TransportButton(systemImage: \"play\") · .variant(.large) for Play",
+   "own": true,
+   "sample": "TransportButton(systemImage: \"play\").variant(.large)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TransportButton(systemImage: \"play\").variant(.large).variant(\"transport\"); Text(\"transport\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TransportButton(systemImage: \"play\").variant(.large).variant(\"large\"); Text(\"large\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "TrayIcon",
@@ -856,7 +1094,7 @@
     "label"
    ],
    "defaults": {
-    "systemImage": "arrow.up",
+    "systemImage": "up",
     "variant": "toolbar"
    },
    "variants": [],
@@ -932,6 +1170,22 @@
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"dialog\"); Text(\"dialog\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Title\") { Text(\"Content\"); Button(\"Action\") }.variant(\"tool\"); Text(\"tool\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
+   "name": "WindowsLogo",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "name": "windowsLogo",
+    "variant": "logo"
+   },
+   "variants": [],
+   "doc": "The Windows XP flag (ADR-16.D1): four waving panes in red, green, blue and yellow, masked from SVG in the pack stylesheet",
+   "own": true,
+   "sample": "WindowsLogo()",
+   "variants_sample": null
+  },
+  {
    "name": "Wizard",
    "role": "card",
    "params": [
@@ -942,6 +1196,20 @@
    "doc": "Wizard page: white header band (title, subtitle:, systemImage:), body, and actions: { < Back · Next > · Cancel }",
    "own": true,
    "sample": "Wizard(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Workspace",
+   "role": "zstack",
+   "params": [],
+   "defaults": {
+    "alignment": "topLeading",
+    "variant": "paint"
+   },
+   "variants": [],
+   "doc": "Paint's grey workspace around the picture: Workspace { Canvas { … }.frame(width:height:) }",
+   "own": true,
+   "sample": "Workspace() { Canvas { Rectangle().fill(\"#6aa6f0\").frame(width: 120, height: 60).position(x: 60, y: 30) }.frame(width: 120, height: 60) }.frame(width: 200, height: 100)",
    "variants_sample": null
   },
   {

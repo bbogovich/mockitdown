@@ -4,7 +4,7 @@
 
 **Imitates:** Windows XP · Luna Blue visual style (Win32 common controls v6, shell) Windows XP (2001) · **Pack id:** `winxp` · **Selected by:** `pack="winxp"`, `import WindowsXP`, `import WinXP`, `import Luna` · **Default device:** desktop (window chrome)
 
-69 own elements, plus 134 core elements in this pack's style.
+89 own elements, plus 134 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -73,12 +73,31 @@ Balloon("Text") { Text("Content"); Button("Action") }
 
 ### `BrandGlyph`
 
-A neutral waving-flag glyph standing in for the system logo (Welcome screen, About boxes)
+The Windows flag (ADR-16.D1) of the Welcome screen and About boxes, masked from SVG in the pack stylesheet
 
-<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;flag&quot;</code></p>
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;windowsLogo&quot;</code></p>
 
 ```mockitdown pack="winxp" device="fit" source="true"
 BrandGlyph()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `CascadeMenu`
+
+A menu cascading from the Start menu (All Programs) or a menu: CascadeMenu { MenuItem("Windows Update", systemImage: "windows.update") }
+
+<p class="ref-props">role <code>menu</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+CascadeMenu() {
+  MenuItem("Windows Update", systemImage: "windows.update")
+  MenuItem("Accessories", systemImage: "programs")
+  MenuItem("Outlook Express", systemImage: "outlook.express")
+}
+.frame(width: 200)
 ```
 
 </div>
@@ -121,6 +140,20 @@ Taskbar clock
 
 ```mockitdown pack="winxp" device="fit" source="true"
 Clock()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `ColorBox`
+
+Paint's colour box: the foreground and background colours, then 28 colours in two rows (colors:, selection:)
+
+<p class="ref-props">role <code>swatches</code> · defaults <code>variant: &quot;paint&quot;</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+ColorBox(colors: ["#000000", "#808080", "#800000", "#808000", "#008000", "#008080", "#000080", "#ffffff", "#c0c0c0", "#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff"], selection: "#000000")
 ```
 
 </div>
@@ -258,6 +291,20 @@ HStack(alignment: .top, spacing: 24) {
 
 <div class="ref-card" markdown>
 
+### `FolderBar`
+
+Outlook Express's blue bar naming the folder shown: FolderBar("Inbox")
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+FolderBar("Inbox").frame(width: 280)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `ForwardButton`
 
 Green round Forward arrow
@@ -290,10 +337,24 @@ Frame("Title") { Text("Content"); Button("Action") }
 
 The green Go arrow beside the address bar
 
-<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Go&quot;</code>, <code>systemImage: &quot;arrow.right&quot;</code>, <code>variant: &quot;toolbar&quot;</code></p>
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Go&quot;</code>, <code>systemImage: &quot;go&quot;</code>, <code>variant: &quot;toolbar&quot;</code></p>
 
 ```mockitdown pack="winxp" device="fit" source="true"
 GoButton()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `GroupHeader`
+
+A group heading of Explorer's icon views, bold with the blue rule fading to the right: GroupHeader("Hard Disk Drives")
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+GroupHeader("Hard Disk Drives").frame(width: 260)
 ```
 
 </div>
@@ -353,6 +414,36 @@ Start menu footer: Log Off
 
 ```mockitdown pack="winxp" device="fit" source="true"
 LogOffButton()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MediaPlayer`
+
+Windows Media Player 8's default skin: the blue rounded frame, the task list at the left, the transport along the bottom. MediaPlayer("Windows Media Player") { HStack { PlayerTaskList {…} NowPlaying {…} Playlist(…) {…} } PlayerStatus {…} TransportBar {…} }
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+MediaPlayer("Windows Media Player") {
+  HStack(spacing: 0) {
+    PlayerTaskList {
+      PlayerTask("Now Playing").selected()
+      PlayerTask("Media Guide")
+    }
+    NowPlaying(spacing: 2) {
+      Text("Artist")
+      Text("Song")
+    }
+  }
+  TransportBar {
+    TransportButton(systemImage: "play").variant(.large)
+    TransportButton(systemImage: "stop")
+  }
+}
+.frame(width: 300, height: 190)
 ```
 
 </div>
@@ -448,6 +539,25 @@ NotificationArea() { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `NowPlaying`
+
+The black Now Playing pane: the artist, then the title in large type, the visualisation below
+
+<p class="ref-props">role <code>vstack</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+NowPlaying(spacing: 2) {
+  Text("The Lanterns")
+  Text("Harbour Lights").font(.title2)
+  Spacer()
+}
+.frame(width: 220, height: 100)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `OptionButton`
 
 Radio button with the green dot (also RadioButton)
@@ -462,6 +572,55 @@ OptionButton("Label")
 
 <div class="ref-card" markdown>
 
+### `PaintTool`
+
+A Paint tool, 25 × 25: systemImage: one of freeSelect, select, eraser, fill, pick, magnifier, pencil, brush, airbrush, text, line, curve, rectangle, polygon, ellipse, roundRect; .selected() is pressed
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>iconOnly: True</code>, <code>variant: &quot;painttool&quot;</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+PaintTool(systemImage: "brush").selected()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PaintToolBox`
+
+Paint's tool box: sixteen PaintTools in two columns above the options box
+
+<p class="ref-props">role <code>grid</code> · defaults <code>columns: 2</code>, <code>spacing: 0</code>, <code>variant: &quot;painttools&quot;</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+PaintToolBox() {
+  PaintTool(systemImage: "freeSelect")
+  PaintTool(systemImage: "select")
+  PaintTool(systemImage: "eraser")
+  PaintTool(systemImage: "fill")
+  PaintTool(systemImage: "pencil")
+  PaintTool(systemImage: "brush").selected()
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PaneHeader`
+
+The caption over a pane, with its close box: PaneHeader("Folders")
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+PaneHeader("Folders").frame(width: 200)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `PasswordBox`
 
 Password edit (black dots)
@@ -470,6 +629,109 @@ Password edit (black dots)
 
 ```mockitdown pack="winxp" device="fit" source="true"
 PasswordBox("Placeholder")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PlayerStatus`
+
+The status line under Now Playing in green: PlayerStatus { Text("Playing") Spacer() Text("01:24") }
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+PlayerStatus(spacing: 0) {
+  Text("Ready")
+  Spacer()
+  Text("00:00")
+}
+.frame(width: 240)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PlayerTask`
+
+A task of the player's list, white bold text; .selected() underlined in orange
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+PlayerTask("Now Playing").selected()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PlayerTaskList`
+
+The player's task list down its left side (Now Playing … Skin Chooser), the Windows flag at its foot
+
+<p class="ref-props">role <code>vstack</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+PlayerTaskList() {
+  PlayerTask("Now Playing").selected()
+  PlayerTask("Media Library")
+  WindowsLogo()
+}
+.frame(width: 90, height: 120)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Playlist`
+
+The playlist pane at the right of Now Playing: Playlist("Sample Playlist") { PlaylistItem(…) }
+
+<p class="ref-props">role <code>list</code> · arguments <code>title</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+Playlist("Sample Playlist") {
+  PlaylistItem("Harbour Lights").selected()
+  PlaylistItem("Northern Road")
+}
+.frame(width: 200)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PlaylistItem`
+
+A song of the playlist; .selected() is the one playing, in red
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+PlaylistItem("Harbour Lights").selected()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PreviewPane`
+
+Outlook Express's preview: the header block (PropertyRow From:, To:, Subject:) over the message text
+
+<p class="ref-props">role <code>vstack</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+PreviewPane(spacing: 0) {
+  PropertyRow("From:", "Sam Lee")
+  PropertyRow("Subject:", "Picnic")
+  Text("See you at noon.")
+}
+.frame(width: 260)
 ```
 
 </div>
@@ -554,9 +816,9 @@ RadioButtonList("Label", options: ["Small", "Medium", "Large"], selection: "Medi
 
 ### `StartButton`
 
-The green Start button (.selected() while the menu is open)
+The green start button with the Windows flag (ADR-16.D1); .selected() while the Start menu is open
 
-<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;start&quot;</code>, <code>systemImage: &quot;flag&quot;</code></p>
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;start&quot;</code>, <code>systemImage: &quot;start&quot;</code></p>
 
 ```mockitdown pack="winxp" device="fit" source="true"
 StartButton()
@@ -582,7 +844,7 @@ StartMenu("Title") { Text("Content"); Button("Action") }
 
 ### `StartMenuItem`
 
-StartMenuItem("Internet", subtitle: "Web browser", systemImage: "globe")
+StartMenuItem("Internet", subtitle: "Internet Explorer", systemImage: "internet") — submenu: true draws the ▸ of My Recent Documents
 
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
 
@@ -769,7 +1031,7 @@ Taskbar() { Text("Content"); Button("Action") }
 
 A window's taskbar button; .selected() for the active window
 
-<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;app&quot;</code></p>
 
 ```mockitdown pack="winxp" device="fit" source="true"
 TaskbarButton("Label")
@@ -787,6 +1049,20 @@ Edit control with the #7f9db9 border
 
 ```mockitdown pack="winxp" device="fit" source="true"
 TextBox("Placeholder")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Throbber`
+
+The Windows flag on white at the right end of Explorer's and Outlook Express's menu bar: MenuBar { … Spacer() Throbber() }
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;windowsLogo&quot;</code>, <code>variant: &quot;throbber&quot;</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+Throbber()
 ```
 
 </div>
@@ -843,6 +1119,42 @@ Slider with the pointed thumb: TrackBar(value: 30, in: 0...100, ticks: 10)
 
 ```mockitdown pack="winxp" device="fit" source="true"
 TrackBar()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `TransportBar`
+
+The player's controls: round TransportButtons, the seek and volume sliders
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+TransportBar() {
+  TransportButton(systemImage: "play").variant(.large)
+  TransportButton(systemImage: "stop")
+  TransportButton(systemImage: "previous")
+  TransportButton(systemImage: "next")
+}
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `TransportButton`
+
+A round blue player button: TransportButton(systemImage: "play") · .variant(.large) for Play
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>iconOnly: True</code>, <code>variant: &quot;transport&quot;</code> · variants <code>transport</code>, <code>large</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { TransportButton(systemImage: "play").variant(.large).variant("transport"); Text("transport").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { TransportButton(systemImage: "play").variant(.large).variant("large"); Text("large").font(.caption).foregroundStyle(.secondary) }
+}
 ```
 
 </div>
@@ -909,7 +1221,7 @@ TurnOffButton()
 
 Up one level
 
-<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;arrow.up&quot;</code>, <code>variant: &quot;toolbar&quot;</code></p>
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;up&quot;</code>, <code>variant: &quot;toolbar&quot;</code></p>
 
 ```mockitdown pack="winxp" device="fit" source="true"
 UpButton("Label")
@@ -994,6 +1306,20 @@ HStack(alignment: .top, spacing: 24) {
 
 <div class="ref-card" markdown>
 
+### `WindowsLogo`
+
+The Windows XP flag (ADR-16.D1): four waving panes in red, green, blue and yellow, masked from SVG in the pack stylesheet
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;windowsLogo&quot;</code>, <code>variant: &quot;logo&quot;</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+WindowsLogo()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `Wizard`
 
 Wizard page: white header band (title, subtitle:, systemImage:), body, and actions: { < Back · Next > · Cancel }
@@ -1002,6 +1328,20 @@ Wizard page: white header band (title, subtitle:, systemImage:), body, and actio
 
 ```mockitdown pack="winxp" device="fit" source="true"
 Wizard("Title") { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Workspace`
+
+Paint's grey workspace around the picture: Workspace { Canvas { … }.frame(width:height:) }
+
+<p class="ref-props">role <code>zstack</code> · defaults <code>alignment: &quot;topLeading&quot;</code>, <code>variant: &quot;paint&quot;</code></p>
+
+```mockitdown pack="winxp" device="fit" source="true"
+Workspace() { Canvas { Rectangle().fill("#6aa6f0").frame(width: 120, height: 60).position(x: 60, y: 30) }.frame(width: 120, height: 60) }.frame(width: 200, height: 100)
 ```
 
 </div>
@@ -2741,4 +3081,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.
+Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are trademarks of the Microsoft group of companies.

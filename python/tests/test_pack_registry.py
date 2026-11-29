@@ -358,7 +358,8 @@ NOTICES = {
     "win95": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
     "wince": "Microsoft, Windows, Windows CE, Pocket PC, ActiveSync, Outlook and the Windows logo are trademarks of "
              "the Microsoft group of companies.",
-    "winxp": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
+    "winxp": ("Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are "
+              "trademarks of the Microsoft group of companies."),
 }
 WITH_NOTICE = DRAWS_A_LOGO | {"aqua", "fluent", "android", "gtk", "kde-plasma"}
 

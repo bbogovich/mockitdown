@@ -1,16 +1,21 @@
-// winxp own elements: AddressBar, AllProgramsButton, BackButton, Balloon, BrandGlyph, CategoryLink, CheckBox, Clock, ComboBox, ContextMenu, DateTimePicker, DefaultButton
+// winxp own elements: AddressBar, AllProgramsButton, BackButton, Balloon, BrandGlyph, CascadeMenu, CategoryLink, CheckBox, Clock, ColorBox, ComboBox, ContextMenu
 VStack(alignment: .leading, spacing: 12) {
   AddressBar("Value", options: ["Small", "Medium", "Large"], selection: "Medium")
   AllProgramsButton()
   BackButton()
   Balloon("Text") { Text("Content"); Button("Action") }
   BrandGlyph()
+  CascadeMenu() {
+  MenuItem("Windows Update", systemImage: "windows.update")
+  MenuItem("Accessories", systemImage: "programs")
+  MenuItem("Outlook Express", systemImage: "outlook.express")
+}
+.frame(width: 200)
   CategoryLink("Label")
   CheckBox("Label")
   Clock()
+  ColorBox(colors: ["#000000", "#808080", "#800000", "#808000", "#008000", "#008080", "#000080", "#ffffff", "#c0c0c0", "#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff"], selection: "#000000")
   ComboBox("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   ContextMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
-  DateTimePicker("Label", selection: "2026-11-23")
-  DefaultButton("Label")
 }
 .padding()

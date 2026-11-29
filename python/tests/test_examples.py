@@ -114,8 +114,9 @@ class ReferencePagesTests(unittest.TestCase):
         self.assertTrue(mac.endswith("\n## Trademarks\n\n"
                                      "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.\n"), mac[-300:])
         xp = (SITE / "docs" / "reference" / "winxp.md").read_text(encoding="utf-8")
-        self.assertTrue(xp.endswith("\n## Trademarks\n\nMicrosoft, Windows and the Windows logo are trademarks of"
-                                    " the Microsoft group of companies.\n"), xp[-300:])
+        self.assertTrue(xp.endswith("\n## Trademarks\n\nMicrosoft, Windows, the Windows logo, Windows XP, Windows Media,"
+                                    " Internet Explorer and Outlook are trademarks of the Microsoft group of companies.\n"),
+                        xp[-300:])
         for pid in ("base", "mui", "nls"):
             with self.subTest(pack=pid):
                 self.assertNotIn("## Trademarks", (SITE / "docs" / "reference" / f"{pid}.md").read_text(encoding="utf-8"))

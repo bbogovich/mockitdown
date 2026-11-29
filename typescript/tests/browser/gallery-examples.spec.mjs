@@ -358,7 +358,7 @@ test("TC-12: the facts of a pack drawing real logos show its trademark notice; b
   const notice = page.locator(".pack-head .trademarks");
   await expect(notice).toHaveText("Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.");
   await page.evaluate(() => window.packGallery.select("winxp"));
-  await expect(notice).toHaveText("Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.");
+  await expect(notice).toHaveText("Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are trademarks of the Microsoft group of companies.");
   await page.evaluate(() => window.packGallery.select("base"));
   await expect(page.locator("#pack-title")).toHaveText("Wireframe");
   await expect(notice).toHaveCount(0);

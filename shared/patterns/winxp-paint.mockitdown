@@ -1,0 +1,76 @@
+// Windows XP: Paint with a picture of a sailing boat under way, the brush chosen in the tool box at the left, the
+// colour box along the bottom and the status bar; the picture sits at the top left of the grey workspace.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 758, y: 534)
+    Window("untitled - Paint", systemImage: "paint") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("View")
+        MenuBarItem("Image")
+        MenuBarItem("Colors")
+        MenuBarItem("Help")
+      }
+      HStack(alignment: .top, spacing: 0) {
+        PaintToolBox {
+          PaintTool(systemImage: "freeSelect")
+          PaintTool(systemImage: "select")
+          PaintTool(systemImage: "eraser")
+          PaintTool(systemImage: "fill")
+          PaintTool(systemImage: "pick")
+          PaintTool(systemImage: "magnifier")
+          PaintTool(systemImage: "pencil")
+          PaintTool(systemImage: "brush").selected()
+          PaintTool(systemImage: "airbrush")
+          PaintTool(systemImage: "text")
+          PaintTool(systemImage: "line")
+          PaintTool(systemImage: "curve")
+          PaintTool(systemImage: "rectangle")
+          PaintTool(systemImage: "polygon")
+          PaintTool(systemImage: "ellipse")
+          PaintTool(systemImage: "roundRect")
+        }
+        Workspace {
+          Canvas {
+            Rectangle().fill("#8ec8f6").frame(width: 400, height: 180).position(x: 200, y: 90)
+            Circle().fill("#ffe23a").frame(width: 46, height: 46).position(x: 330, y: 52)
+            Rectangle().fill("#1e5fae").frame(width: 400, height: 110).position(x: 200, y: 235)
+            Rectangle().fill("#ffffff").frame(width: 6, height: 110).position(x: 170, y: 120)
+            Rectangle().fill("#f4f0e0").frame(width: 56, height: 80).position(x: 142, y: 128)
+            Rectangle().fill("#e8432c").frame(width: 70, height: 70).position(x: 205, y: 135)
+            Rectangle().fill("#8a4a1e").frame(width: 150, height: 24).position(x: 170, y: 184)
+            Rectangle().fill("#ffffff").frame(width: 300, height: 4).position(x: 220, y: 214)
+            Rectangle().fill("#3c8a2e").frame(width: 90, height: 30).position(x: 45, y: 166)
+          }
+          .frame(width: 400, height: 290)
+          .padding(4)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      ColorBox(colors: ["#000000", "#808080", "#800000", "#808000", "#008000", "#008080", "#000080", "#800080",
+                        "#808040", "#004040", "#0080ff", "#004080", "#8000ff", "#804000",
+                        "#ffffff", "#c0c0c0", "#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff", "#ff00ff",
+                        "#ffff80", "#00ff80", "#80ffff", "#8080ff", "#ff0080", "#ff8040"],
+               selection: "#000000")
+      StatusBar {
+        StatusBarPanel("For Help, click Help Topics on the Help Menu.")
+        StatusBarPanel("").frame(width: 90)
+        StatusBarPanel("").frame(width: 90)
+      }
+    }
+    .frame(width: 620, height: 480)
+    .position(x: 390, y: 270)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartButton()
+    TaskbarButton("untitled - Paint", systemImage: "paint").selected()
+    NotificationArea {
+      TrayIcon("volume")
+      TrayIcon("security")
+      Clock("2:15 PM")
+    }
+  }
+}

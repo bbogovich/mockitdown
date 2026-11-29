@@ -1,16 +1,37 @@
-// winxp own elements: MenuBar, MenuBarItem, MessageBox, MonthCalendar, MultilineTextBox, NotificationArea, OptionButton, PasswordBox, ProgressBar, PropertyRow, PushButton, QuickLaunch
+// winxp own elements: IconView, ListBox, ListView, LogOffButton, MediaPlayer, MenuBar, MenuBarItem, MessageBox, MonthCalendar, MultilineTextBox, NotificationArea, NowPlaying
 VStack(alignment: .leading, spacing: 12) {
+  IconView() { Text("Content"); Button("Action") }
+  ListBox() { Text("First item"); Text("Second item") }
+  ListView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
+  LogOffButton()
+  MediaPlayer("Windows Media Player") {
+  HStack(spacing: 0) {
+    PlayerTaskList {
+      PlayerTask("Now Playing").selected()
+      PlayerTask("Media Guide")
+    }
+    NowPlaying(spacing: 2) {
+      Text("Artist")
+      Text("Song")
+    }
+  }
+  TransportBar {
+    TransportButton(systemImage: "play").variant(.large)
+    TransportButton(systemImage: "stop")
+  }
+}
+.frame(width: 300, height: 190)
   MenuBar() { Button("Save"); Button("Share") }
   MenuBarItem("Label")
   MessageBox("Title") { Text("Content"); Button("Action") }
   MonthCalendar()
   MultilineTextBox("Text")
   NotificationArea() { Text("Content"); Button("Action") }
-  OptionButton("Label")
-  PasswordBox("Placeholder")
-  ProgressBar("Label")
-  PropertyRow("Label", "Value") { Text("Content"); Button("Action") }
-  PushButton("Label")
-  QuickLaunch() { Text("Content"); Button("Action") }
+  NowPlaying(spacing: 2) {
+  Text("The Lanterns")
+  Text("Harbour Lights").font(.title2)
+  Spacer()
+}
+.frame(width: 220, height: 100)
 }
 .padding()

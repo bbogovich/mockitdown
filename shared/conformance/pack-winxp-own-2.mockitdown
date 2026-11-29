@@ -1,16 +1,16 @@
-// winxp own elements: Desktop, DesktopIcon, DialogBody, DropDownList, FileIcon, ForwardButton, Frame, GoButton, IconView, ListBox, ListView, LogOffButton
+// winxp own elements: DateTimePicker, DefaultButton, Desktop, DesktopIcon, DialogBody, DropDownList, FileIcon, FolderBar, ForwardButton, Frame, GoButton, GroupHeader
 VStack(alignment: .leading, spacing: 12) {
+  DateTimePicker("Label", selection: "2026-11-23")
+  DefaultButton("Label")
   Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
   DesktopIcon("Title")
   DialogBody() { Text("Content"); Button("Action") }
   DropDownList("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   FileIcon("Title")
+  FolderBar("Inbox").frame(width: 280)
   ForwardButton("Label")
   Frame("Title") { Text("Content"); Button("Action") }
   GoButton()
-  IconView() { Text("Content"); Button("Action") }
-  ListBox() { Text("First item"); Text("Second item") }
-  ListView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
-  LogOffButton()
+  GroupHeader("Hard Disk Drives").frame(width: 260)
 }
 .padding()

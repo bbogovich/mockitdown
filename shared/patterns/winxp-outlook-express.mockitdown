@@ -1,0 +1,98 @@
+// Windows XP: Outlook Express 6 reading the Inbox: the menus and the large toolbar buttons with their labels, the
+// Windows flag at the end of the menu bar, the blue folder bar, the Folders tree over the Contacts list, the message
+// list with the unread messages in bold, the preview pane with the message's header, and the status bar.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 758, y: 534)
+    Window("Inbox - Outlook Express", systemImage: "outlook.express") {
+      MenuBar {
+        MenuBarItem("File")
+        MenuBarItem("Edit")
+        MenuBarItem("View")
+        MenuBarItem("Tools")
+        MenuBarItem("Message")
+        MenuBarItem("Help")
+        Spacer()
+        Throbber()
+      }
+      ToolBar {
+        ToolBarButton("Create Mail", systemImage: "create.mail")
+        Divider()
+        ToolBarButton("Reply", systemImage: "reply")
+        ToolBarButton("Reply All", systemImage: "reply.all")
+        ToolBarButton("Forward", systemImage: "forward.mail")
+        Divider()
+        ToolBarButton("Print", systemImage: "printer")
+        ToolBarButton("Delete", systemImage: "delete.item")
+        Divider()
+        ToolBarButton("Send/Recv", systemImage: "send.receive")
+        Divider()
+        ToolBarButton("Addresses", systemImage: "addresses")
+        ToolBarButton("Find", systemImage: "search")
+      }
+      .variant(.large)
+      FolderBar("Inbox")
+      HStack(spacing: 2) {
+        VStack(spacing: 0) {
+          PaneHeader("Folders")
+          TreeView {
+            TreeViewItem("Outlook Express", systemImage: "outlook.express", expanded: true) {
+              TreeViewItem("Local Folders", systemImage: "local.folders", expanded: true) {
+                TreeViewItem("**Inbox (2)**", systemImage: "inbox").selected()
+                TreeViewItem("Outbox", systemImage: "outbox")
+                TreeViewItem("Sent Items", systemImage: "sent.items")
+                TreeViewItem("Deleted Items", systemImage: "deleted.items")
+                TreeViewItem("Drafts", systemImage: "drafts")
+              }
+            }
+          }
+          .frame(maxHeight: .infinity)
+          PaneHeader("Contacts")
+          TreeView {
+            TreeViewItem("Dana Whitfield", systemImage: "contacts")
+            TreeViewItem("Garden Club", systemImage: "contacts")
+            TreeViewItem("Sam Okafor", systemImage: "contacts")
+          }
+          .frame(height: 96)
+        }
+        .frame(width: 180)
+        .frame(maxHeight: .infinity)
+        VStack(spacing: 2) {
+          ListView(columns: ["From", "Subject", "Received"], sortColumn: 2, selectedRows: [0]) {
+            TableRow { Text("**Dana Whitfield**"); Text("**Saturday's picnic**"); Text("**5/18/2002 9:41 AM**") }
+            TableRow { Text("**Garden Club**"); Text("**June newsletter**"); Text("**5/18/2002 8:02 AM**") }
+            TableRow { Text("Sam Okafor"); Text("Photos from the lake"); Text("5/17/2002 7:55 PM") }
+            TableRow { Text("Dana Whitfield"); Text("Re: Recipe"); Text("5/16/2002 6:12 PM") }
+            TableRow { Text("Microsoft Outlook Express Team"); Text("Welcome to Outlook Express 6"); Text("5/14/2002 4:30 PM") }
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          PreviewPane(spacing: 0) {
+            PropertyRow("From:", "Dana Whitfield")
+            PropertyRow("To:", "Nathan")
+            PropertyRow("Subject:", "Saturday's picnic")
+            Text("Hi Nathan, we are meeting at the park at noon on Saturday. Could you bring the blue blanket and some lemonade? See you there, Dana")
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      StatusBar {
+        StatusBarPanel("5 message(s), 2 unread")
+        StatusBarPanel("Working Online").frame(width: 120)
+      }
+    }
+    .frame(width: 720, height: 500)
+    .position(x: 380, y: 270)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    StartButton()
+    TaskbarButton("Inbox - Outlook Express", systemImage: "outlook.express").selected()
+    NotificationArea {
+      TrayIcon("volume")
+      TrayIcon("security")
+      Clock("9:44 AM")
+    }
+  }
+}
