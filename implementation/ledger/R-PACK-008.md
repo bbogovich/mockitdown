@@ -4,7 +4,7 @@ title: Shipped packs
 status: implemented
 version: 0.19.23
 date: 2026-11-29
-issue: 114
+issue: 115
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 114
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.23 | 2026-11-29 | implemented | #115 | amiga: TC-2 step 9 (R-PACK-019 TC-1, TC-2 check its examples, period, own icons, Amiga key and notice) | [Packs](../narrative/architecture/packs.md) |
 | 0.19.23 | 2026-11-29 | implemented | #114 | at the corrected version 0.19.23 (#114) | [Packs](../narrative/architecture/packs.md) |
 | 0.19.22 | 2026-11-29 | implemented | #114 | gsos: a -desktop and a -running example (C10), the rainbow Apple logo with its notice (C11); TC-2 step 8, TC-3 as built | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.21 | 2026-11-29 | implemented | #113 | win2 system examples (C20, C21): win2-desktop, win2-running and win2-pagemaker in the Windows 2.03 default colours, the period with its own glyphs, the conformance case win2-screen | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |

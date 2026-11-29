@@ -152,7 +152,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.19.23 r23 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.19.24 r24 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -163,7 +163,7 @@ R-PACK-015 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI presentations
 R-PACK-016 | requirements | active | 0.14.0 r11 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
 R-PACK-018 | requirements | active | 0.12.12 r5 | PACK.4 | Stylesheet partials
-R-PACK-019 | requirements | active | 0.19.18 r7 | PACK.5 | Amiga Workbench pack
+R-PACK-019 | requirements | active | 0.19.24 r8 | PACK.5 | Amiga Workbench pack
 R-PACK-020 | requirements | active | 0.18.1 r8 | PACK.5 | Windows 1.0 in its default colours
 R-PACK-021 | requirements | active | 0.19.23 r9 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
 R-PACK-022 | requirements | active | 0.19.4 r6 | PACK.5 | Atari ST GEM pack

@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.112
+impl_version: 0.3.113
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -444,10 +444,10 @@ the window chrome, the `Window` header's `::before` / `::after`, the requester h
 | Part | Elements (role) | Rule |
 |---|---|---|
 | Screen | `WorkbenchScreen` (canvas), `ScreenTitleBar`, `MenuStrip` (toolbar), `Menu` (menu) | a flex column aligned to the end: unpositioned icons line up down the right edge; the title bar's text blue, its depth gadgets drawn by `::after`; the strip is the top 20 px of its box (two background layers), so padding under it leaves room for an open menu |
-| Windows | `Window` (card, `workbench`, `drawer`, `tool`), `Shell` (`shell`), `Clock` (`clock`), `Preferences` (`tool`) | white frame (`border-width: 2px 1px`), the header filled `title-bg`, `[data-state="inactive"]` (`.inactive()`) `title-inactive-bg`; the sizing gadget is the body's `::after`; `workbench` and `drawer` draw the proportional gadgets as the card's `::before` (right) and `::after` (bottom); the Shell's last line ends in an orange block cursor; the Clock's face is a conic and radial gradient stack on the card's `::after` |
-| Menus | `MenuItem`, `CheckMarkItem` (menuitem, `checked: true`) | black on white, `[data-state="hover"]` (`.highlighted()`) orange; a disabled item covered by a 2 × 4 px dot pattern; the shortcut's `::before` draws the outlined "A" of the Amiga key (ADR-16.D1) |
+| Windows | `Window` (card, `workbench`, `drawer`, `tool`), `Shell` (`shell`), `Clock` (`clock`), `Preferences` (`tool`) | white frame (`border-width: 2px 1px`), the header filled `title-bg` under two 2-px lines of `title-fg` (the drag bar; the title's own `title-bg` background masks them), `[data-state="inactive"]` (`.inactive()`) `title-inactive-bg` with lines of `title-inactive-fg`; the sizing gadget is the body's `::after`; `workbench` and `drawer` draw the proportional gadgets as the card's `::before` (right) and `::after` (bottom); the Shell's last line ends in an orange block cursor; the Clock's face is a conic and radial gradient stack on the card's `::after` |
+| Menus | `MenuItem`, `CheckMarkItem` (menuitem, `checked: true`) | blue (`menu-fg`) on white, `[data-state="hover"]` (`.highlighted()`) and the open title complemented, `hilite-fg` orange on `hilite-bg` black; a disabled item covered by a 2 × 4 px dot pattern; the shortcut's `::before` is `currentColor` masked by `--mkd-amiga-key`, the Amiga key as an inline SVG data URL declared on `.mkd-pack-amiga .mkd-frame` (ADR-16.D1, D4) |
 | Gadgets | `BoolGadget` (button), `StringGadget` (textfield), `PropGadget` (slider) | buttons, check boxes and radio boxes share one bevel rule (white top left, black bottom right); a focused string gadget ends in the orange cursor; the slider track's side borders are well-coloured and half a knob wide, so the knob stays inside at 0 and 1, and its white frame is drawn by shadows |
-| Icons | `DiskIcon`, `RamDiskIcon`, `DrawerIcon`, `ToolIcon`, `ProjectIcon`, `TrashcanIcon` (label, `kind:`) | shapes drawn by `::before` / `::after` in white, black and orange; a selected icon is complemented by `filter: invert(1) hue-rotate(180deg)` |
+| Icons | `DiskIcon`, `RamDiskIcon`, `DrawerIcon`, `ToolIcon`, `ProjectIcon`, `TrashcanIcon` (label, `kind:`, default `icon:` the glyph `disk`, `ramdisk`, `drawer`, `tool`, `project`, `trashcan`) | the pack's own glyph, a 48 × 48 `svg` in a 40-point row; a selected icon is complemented by `filter: invert(1) hue-rotate(180deg)` (an approximation of the pens' swap) |
 | Requesters | `Requester`, `GuruMeditation` (dialog, `inline: true`) | the requester is a window titled "System Request" with its buttons at the two bottom corners (`justify-content: space-between`); the Guru alert is red (`guru-red`) on black with an 8 × 6 px red border, the screen behind it black (`.mkd-screen:has(…)`) |
 
 The pack declares samples for twelve of its elements. Its own gallery examples (device `desktop`, chrome `none`)
@@ -460,6 +460,26 @@ palette four `Rectangle`s); and `amiga-basic.mockitdown` (in the style of AmigaB
 BASIC output window, whose stroked shapes are what the listed program draws). They paint only with the tokens
 `wbBlue`, `wbWhite`, `wbBlack` and `wbOrange`. A `BoolGadget` keeps the pack's 64-point minimum width unless the
 call gives `.frame(minWidth:)`, which the calculator keys and the tools do. Tests: IT-75.
+
+**Period, icons and the Amiga key (#115, R-PACK-019.C6, C12, C13).** `pack.json` declares the period: `palette`
+the four pens and `#ff0000` (the Guru alert's own screen), for both appearances; `text` fallback;
+`dither-palette` pictures. The `icons` aliases are gone: fourteen 16 × 16 glyphs drawn row by row as pixel runs
+filled with the pens — `amigaKey` (the current colour), `disk`, `ramdisk`, `drawer`, `tool`, `project`,
+`trashcan`, `clock`, `notepad`, `calculator`, `shell`, `prefs`, `printer` and `check` (the current colour) — with
+the core icons `archivebox`, `externaldrive`, `cube`, `memorychip`, `folder`, `app`, `doc`, `trash`, `clock`,
+`doc.text`, `number`, `terminal`, `gear`, `printer`, `checkmark` and `command` mapped to them; `magnifyingglass`
+stays unmapped so a search field shows no magnifier. The icon elements' CSS drawings are gone; the desktop and
+running examples name the tools' own icons (`ToolIcon("Clock", icon: "clock")`). The tokens add the
+`base` colour tokens the pack did not set (menu bar, menu, callout, marquee) in the pens, the title and menu
+text `#0055aa`, the highlight orange on black. Period rules at the end of `pack.css`: heat-map shades and
+reactions through `filter: var(--mkd-imagery)`, chart areas opaque, white-framed blue avatars, tags, chips,
+events, Gantt bars, banners and bubbles (mine `sel`), a segmented control as small bevelled toggle gadgets
+filled orange when chosen, a toggle as a bevelled box complemented to orange, a plain search field, a centred
+toast with a white double frame, a stepper as two gadgets, no terminal bar, a picture without an image framed,
+text-fallback icon buttons as wide as the word, a sticky note a black-framed white sheet; the bezel outline is
+black. No shared example needed a variant or an omission. The running example's Calculator gains CE, ← and ÷,
+and the Clock is inactive, so one window is active. `python/examples/site/docs/retro/amiga.md` describes them.
+Tests: IT-75, IT-77.
 
 ## Atari ST GEM — `shared/packs/gem/` (R-PACK-022)
 
@@ -808,3 +828,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.110 | 2026-11-29 | Black-and-white Macintosh section: the Apple menu titled with the Apple logo (no longer the neutral glyph), MultiFinder's icon, MacWrite's ruler, HyperCard's stacks and card arrows, the period in black and white, the system examples mac-classic-desktop (also mac-classic-screen), mac-classic-running, mac-classic-paint and mac-classic-hypercard (#112) |
 | 0.3.111 | 2026-11-29 | Windows 2.x section: the Windows 2.03 default colours, dithered frames and scroll shafts, title boxes and SVG-masked arrow boxes, cyan menus with the light red choice and dotted greyed commands, iconised windows without names, `ClockFace`, `SizeBox`, Excel's `Worksheet`, the period with its own glyphs in place of the icon aliases, the three examples (#113) |
 | 0.3.112 | 2026-11-29 | GS/OS section: the rainbow Apple logo masked from SVG (no longer the neutral glyph) on the Apple menu, boot screen and About box, the logo stripes in Color-menu colours, the system examples gsos-desktop (renamed, also gsos-screen) and gsos-running, the period with thirty pixel glyphs in place of the icon aliases and the period rules (#114) |
+| 0.3.113 | 2026-11-29 | Amiga section: the period with fourteen own 16 × 16 glyphs in place of the icon aliases and the CSS icon drawings, the Amiga key masked from SVG, menus complemented (orange on black), the drag bar's lines in title bars, the period rules for the shared examples (#115) |

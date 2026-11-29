@@ -18,8 +18,8 @@ test "TC-1: amiga shows the Workbench 1.3 screen in its four colours":
 3. `typescript/tests/browser/retro-packs.spec.mjs` renders the pack's gallery example and its element
    samples and asserts, through computed styles and element geometry: the Workbench screen's background is `rgb(0, 85, 170)`; the screen title bar is white with blue text; the active
    window's frame and title bar are white, an inactive one's title bar blue, window interiors blue; the proportional
-   gadget's knob is white in a blue well; menu items are black on white and the highlighted one's background is
-   `rgb(255, 136, 0)`; the `GuruMeditation` alert has a solid `rgb(255, 0, 0)` border and red text on black (C3, C4, C5, C6, C7).
+   gadget's knob is white in a blue well; the active window's title is blue; menu items are blue on white and the highlighted one
+   complemented, its background `rgb(0, 0, 0)` and its text `rgb(255, 136, 0)` (#115); the `GuruMeditation` alert has a solid `rgb(255, 0, 0)` border and red text on black (C3, C4, C5, C6, C7).
 4. The conformance case `amiga-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["amiga"]`
@@ -37,9 +37,9 @@ test "TC-1: amiga shows the Workbench 1.3 screen in its four colours":
    the white screen title bar at its top, every window inside it, and every background, text and border colour
    painted on it is `rgb(0, 85, 170)`, white, black or `rgb(255, 136, 0)`; on the desktop the three disk icons
    stand one below the other at the right edge, the Workbench disk's window inactive (blue title bar) and the
-   Utilities drawer active (white title bar, black title) holding Clock and Notepad; on the running screen the
-   Notepad is the one active window, the Workbench, Calculator and AmigaShell windows inactive, the Clock shown
-   and the Calculator's sixteen keys inside its window; the paint program's picture is at least 560 points wide
+   Utilities drawer active (white title bar, blue title) holding Clock and Notepad; on the running screen the
+   Notepad is the one active window, the Workbench, Calculator, AmigaShell and Clock windows inactive, the Clock
+   shown and the Calculator's sixteen digit, point, operator and CA keys inside its window; the paint program's picture is at least 560 points wide
    under the title bar, its eighteen tools in two columns right of it with only the rectangle chosen, orange, and
    its shapes in white, black and orange; the BASIC interpreter's List window is active over the inactive BASIC
    window, which holds "Box 3 of 3" and six shapes stroked white, black, orange, white, black, orange (C2–C5, C9,

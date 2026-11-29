@@ -108,6 +108,8 @@ Automated, grown by each pack issue that builds a system's examples:
 
 8. `gsos`, which has its own requirement: R-PACK-021.TC-2 checks its examples (R-PACK-021.C15) and period
    (R-PACK-021.C16), the Apple logo it draws and its notice (C10, C11, C12).
+9. `amiga`, which has its own requirement: R-PACK-019.TC-1 and TC-2 check its examples (R-PACK-019.C9, C11),
+   period (R-PACK-019.C12), its own icons and the Amiga key it draws, and its notice (C10, C11, C12).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and

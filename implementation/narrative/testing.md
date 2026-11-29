@@ -1,6 +1,6 @@
 ---
 title: Testing
-impl_version: 0.3.112
+impl_version: 0.3.113
 status: draft
 updated: 2026-11-29
 page_id: IMPL.TEST
@@ -242,3 +242,4 @@ test suite then covers it without new test code.
 | 0.3.110 | 2026-11-29 | IT-75: `mac-classic` (`MacClassicPackTests`, the browser test) and `SystemExamplesTests`; IT-77: `mac-classic`'s period; IT-78: `mac-classic` draws the real Apple logo, its notice written by hand (#112) |
 | 0.3.111 | 2026-11-29 | IT-75: `win2` (`Win2PackTests`, the browser test) and `SystemExamplesTests`; IT-77: `win2`'s period; IT-78: `win2` declares no notice (#113) |
 | 0.3.112 | 2026-11-29 | IT-75: `gsos` system examples (`GsosPackTests`, the browser test "TC-2: gsos …") and `gsos` in `SystemExamplesTests` with a `-running` example; IT-77: `gsos`'s period; IT-78: the `gsos` notice written by hand, its rainbow Apple logo (#114) |
+| 0.3.113 | 2026-11-29 | IT-75: `AmigaPackTests` period, glyphs, tokens, Amiga key and notice, icons, calculator keys, one active window, no omission, and the browser test "TC-2: amiga …"; IT-77: `amiga`'s period, no longer pending (#115) |

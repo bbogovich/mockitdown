@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.23
+spec_version: 0.19.24
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -424,6 +424,8 @@ Automated, grown by each pack issue that builds a system's examples:
 
 8. `gsos`, which has its own requirement: R-PACK-021.TC-2 checks its examples (R-PACK-021.C15) and period
    (R-PACK-021.C16), the Apple logo it draws and its notice (C10, C11, C12).
+9. `amiga`, which has its own requirement: R-PACK-019.TC-1 and TC-2 check its examples (R-PACK-019.C9, C11),
+   period (R-PACK-019.C12), its own icons and the Amiga key it draws, and its notice (C10, C11, C12).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
@@ -977,6 +979,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.24 | 2026-11-29 | as built (#115): TC-2 step 9, amiga checked by R-PACK-019 TC-1 and TC-2 |
 | 0.19.23 | 2026-11-29 | as built (#114): TC-2 step 8 names R-PACK-021.TC-2 for gsos; TC-3 lists the gsos notice among those written by hand |
 | 0.19.22 | 2026-11-29 | as built (#113): C20 (new) the win2 examples win2-desktop (the MS-DOS Executive in front of the Clock, Calendar and Cardfile iconised), win2-running (Microsoft Excel 2 in front of Windows Write, the MS-DOS Executive and Paint iconised) and win2-pagemaker (Aldus PageMaker 1.0 with its Toolbox), the Windows 2.03 default colours, title boxes, dithered frames and scroll shafts, icons without names, no logo and no notice, ClockFace, SizeBox and Worksheet, the conformance case win2-screen; C21 (new) its period, the sixteen EGA colours, its own icons replacing the aliases, dithered pictures, every shared example in its own forms; TC-2 step 7 and the manual reference; TC-3 lists win2 among the packs without a notice |
 | 0.19.21 | 2026-11-29 | as built (#112): C18 (new) the mac-classic examples mac-classic-desktop (the System 6 Finder, the Apple menu pulled down), mac-classic-running (MacWrite over MacPaint under MultiFinder), mac-classic-paint (MacPaint) and mac-classic-hypercard (the HyperCard Home card), every menu bar starting with the Apple menu titled with the real Apple logo, the notice naming the applications, Ruler, MultiFinderIcon, StackIcon and CardArrow, the conformance case mac-classic-screen; C19 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 6 and the manual reference; TC-3 verifies C18 |
@@ -1022,6 +1025,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.23 | 2026-11-29 | as built (#114): TC-2 step 8 names R-PACK-021.TC-2 for gsos; TC-3 lists the gsos notice among those written by hand |
 | 0.19.22 | 2026-11-29 | as built (#113): C20 (new) the win2 examples win2-desktop (the MS-DOS Executive in front of the Clock, Calendar and Cardfile iconised), win2-running (Microsoft Excel 2 in front of Windows Write, the MS-DOS Executive and Paint iconised) and win2-pagemaker (Aldus PageMaker 1.0 with its Toolbox), the Windows 2.03 default colours, title boxes, dithered frames and scroll shafts, icons without names, no logo and no notice, ClockFace, SizeBox and Worksheet, the conformance case win2-screen; C21 (new) its period, the sixteen EGA colours, its own icons replacing the aliases, dithered pictures, every shared example in its own forms; TC-2 step 7 and the manual reference; TC-3 lists win2 among the packs without a notice |
 | 0.19.21 | 2026-11-29 | as built (#112): C18 (new) the mac-classic examples mac-classic-desktop (the System 6 Finder, the Apple menu pulled down), mac-classic-running (MacWrite over MacPaint under MultiFinder), mac-classic-paint (MacPaint) and mac-classic-hypercard (the HyperCard Home card), every menu bar starting with the Apple menu titled with the real Apple logo, the notice naming the applications, Ruler, MultiFinderIcon, StackIcon and CardArrow, the conformance case mac-classic-screen; C19 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 6 and the manual reference; TC-3 verifies C18 |
 | 0.19.20 | 2026-11-29 | as built (#111): C16 (new) the lisa examples lisa-desktop (the Office System 1.0 Desktop Manager), lisa-running (LisaWrite over LisaCalc) and lisa-draw (LisaDraw), icons along the bottom of the grey desktop, the active title reversed between stripes, white silhouettes, no Apple menu, the Apple logo in shortcuts and LisaCalc with the notice, the conformance case lisa-screen; C17 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 5 and the manual reference; TC-3 lists lisa |

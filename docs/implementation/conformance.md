@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.112
+impl_version: 0.3.113
 status: draft
 updated: 2026-11-29
 page_id: IMPL.CONF
@@ -135,3 +135,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.110 | 2026-11-29 | `mac-classic-screen` from `mac-classic-desktop`; the mac-classic cases regenerated (758 cases) (#112) |
 | 0.3.111 | 2026-11-29 | `win2-screen` from `win2-desktop`; the win2 cases regenerated (759 cases) (#113) |
 | 0.3.112 | 2026-11-29 | `gsos-screen` from `gsos-desktop` (renamed from `gsos-finder-desktop`); the gsos cases regenerated (759 cases) (#114) |
+| 0.3.113 | 2026-11-29 | `amiga-screen` and the `pack-amiga` cases regenerated: the desktop's tools name their own icons, the running screen's Calculator gains CE, ← and ÷ (759 cases) (#115) |
