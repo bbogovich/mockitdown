@@ -1925,6 +1925,10 @@
       "area": "nls"
     },
     {
+      "name": "xerox-star-screen",
+      "area": "xerox"
+    },
+    {
       "name": "appearance-light",
       "area": "appearance"
     },

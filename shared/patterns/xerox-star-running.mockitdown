@@ -1,0 +1,107 @@
+// The Xerox Star 8010 (1981) at work: the document editor and records processing. The Q3 Report is open
+// in the document editor at the top left, a page with a heading, text and a bar chart in a graphics frame;
+// the Customers record file is open as a table in the window tiled below it, for Star tiles its
+// application windows so that they never overlap. A paragraph is selected and PROPS has opened its
+// property sheet, which, like every property and option sheet, may lie over the windows and the desktop.
+// The two opened icons stay on the desktop as ghosts.
+import XeroxStar
+
+VStack(alignment: .stretch, spacing: 0) {
+  MessageLine {
+    Text("Paragraph properties: make the changes, then select Done.")
+  }
+  Desktop {
+    HStack(alignment: .top, spacing: 0) {
+      VStack(alignment: .stretch, spacing: 0) {
+        StarWindow("Q3 Report") {
+          HStack(alignment: .top, spacing: 0) {
+            DocumentPage {
+              Heading("Third Quarter Report")
+              Paragraph("Orders rose eleven per cent over the second quarter, and for the first time the western region led the company in new accounts.")
+              Frame("Orders by region") {
+                BarChart(values: [[412, 305, 288], [431, 340, 462]], labels: ["East", "Central", "West"], seriesNames: ["Q2", "Q3"], height: 150)
+              }
+              Paragraph("Copies of this report are in the Sales Files drawer.")
+            }
+            .frame(maxWidth: .infinity)
+            ScrollBar(value: 0)
+          }
+          .frame(maxHeight: .infinity)
+        } headerAction: {
+          WindowCommand("?")
+          WindowCommand("Close")
+          WindowCommand("Show Properties")
+        }
+        .frame(height: 470)
+        StarWindow("Customers") {
+          HStack(alignment: .top, spacing: 0) {
+            Table(columns: ["Name", "City", "Region", "Orders"], rows: [
+              ["Allied Mills", "Rochester", "East", "42"],
+              ["Bayside Supply", "Oakland", "West", "57"],
+              ["Carver & Sons", "Dayton", "Central", "18"],
+              ["Delta Freight", "Memphis", "Central", "23"],
+              ["Evans Office", "Portland", "West", "35"]
+            ])
+            .frame(maxWidth: .infinity)
+            ScrollBar(value: 0)
+          }
+          .frame(maxHeight: .infinity)
+        } headerAction: {
+          WindowCommand("?")
+          WindowCommand("Close")
+          WindowCommand("Show Properties")
+        }
+        .frame(height: 300)
+      }
+      .frame(width: 636)
+      Spacer()
+      IconColumn {
+        DesktopIcon("Out", icon: "OutBasket")
+        DesktopIcon("In", icon: "InBasket")
+        DesktopIcon("Sales Files", icon: "FileDrawer")
+        DesktopIcon("Printer 2", icon: "Printer")
+      }
+      .padding(.trailing, 24)
+      IconColumn {
+        DesktopIcon("Q3 Report", icon: "Document").disabled()
+        DesktopIcon("Customers", icon: "Record").disabled()
+        DesktopIcon("Projects", icon: "Folder")
+        DesktopIcon("Calculator", icon: "Calculator")
+      }
+    }
+    .padding(.top, 2)
+    .padding(.leading, 2)
+    .padding(.trailing, 44)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+
+    VStack {
+      PropertySheet("Paragraph Properties") {
+        PropertyField("Alignment") {
+          ChoiceButtons(items: ["Flush Left", "Centered", "Flush Right", "Justified"], selection: "Justified")
+        }
+        PropertyField("Line height") {
+          ChoiceButtons(items: ["Single", "1 1/2", "Double"], selection: "Single")
+        }
+        PropertyField("Space before") {
+          FieldBox("6").frame(width: 60)
+          Text("points")
+        }
+        PropertyField("Space after") {
+          FieldBox("12").frame(width: 60)
+          Text("points")
+        }
+        PropertyField("Keep on page") {
+          OnOffBox("With next paragraph")
+        }
+      } headerAction: {
+        WindowCommand("?")
+        WindowCommand("Done")
+        WindowCommand("Cancel")
+        WindowCommand("Defaults")
+      }
+      .frame(width: 452)
+    }
+    .padding(.leading, 548)
+    .padding(.top, 452)
+  }
+}

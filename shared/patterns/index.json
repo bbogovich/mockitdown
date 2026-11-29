@@ -61,6 +61,9 @@
   {"id": "nls-shared-screen", "title": "NLS (1968 demonstration): two users and two bugs on one display", "file": "nls-shared-screen.mockitdown", "packs": ["nls"], "device": "wide", "chrome": "none"},
   {"id": "nls-route-map", "title": "NLS (1968 demonstration): the errands as a line-drawn route map", "file": "nls-route-map.mockitdown", "packs": ["nls"], "device": "wide", "chrome": "none"},
   {"id": "nls-structure-diagram", "title": "NLS (1968 demonstration): a file's structure drawn as a diagram", "file": "nls-structure-diagram.mockitdown", "packs": ["nls"], "device": "wide", "chrome": "none"},
-  {"id": "nls-video-session", "title": "NLS (1968 demonstration): the camera picture superimposed on the display", "file": "nls-video-session.mockitdown", "packs": ["nls"], "device": "wide", "chrome": "none"}
+  {"id": "nls-video-session", "title": "NLS (1968 demonstration): the camera picture superimposed on the display", "file": "nls-video-session.mockitdown", "packs": ["nls"], "device": "wide", "chrome": "none"},
+  {"id": "xerox-star-desktop", "title": "Xerox Star: the desktop with its in- and out-baskets, file drawer, printer, documents, folders and record files down the right, the Projects folder open in a window at the top left and its icon a ghost", "file": "xerox-star-desktop.mockitdown", "packs": ["xerox-star"], "device": "desktop", "chrome": "none"},
+  {"id": "xerox-star-running", "title": "Xerox Star: the document editor with a report, its text and a bar chart, tiled above a records file, and a paragraph's property sheet over them", "file": "xerox-star-running.mockitdown", "packs": ["xerox-star"], "device": "desktop", "chrome": "none"},
+  {"id": "xerox-star-records", "title": "Xerox Star: records processing, a record file as a table above one record's form, and the option sheet of a filter", "file": "xerox-star-records.mockitdown", "packs": ["xerox-star"], "device": "desktop", "chrome": "none"}
  ]
 }

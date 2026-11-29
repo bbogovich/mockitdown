@@ -1,0 +1,100 @@
+// The Xerox Star 8010 (1981): records processing. The Customers record file is open as a table in a window
+// tiled across the top of the screen, and the record under the selection is shown below it in its form, a
+// window of the record's fields; the option sheet for a filter has been opened over them: the records whose
+// region is West and whose orders are over 30, sorted by name. The record file's icon stays on the desktop
+// as a ghost.
+import XeroxStar
+
+VStack(alignment: .stretch, spacing: 0) {
+  MessageLine {
+    Text("Type the filter's conditions, then select Done.")
+  }
+  Desktop {
+    HStack(alignment: .top, spacing: 0) {
+      VStack(alignment: .stretch, spacing: 0) {
+        StarWindow("Customers") {
+          HStack(alignment: .top, spacing: 0) {
+            Table(columns: ["Name", "City", "Region", "Orders", "Since"], rows: [
+              ["Allied Mills", "Rochester", "East", "42", "1978"],
+              ["Bayside Supply", "Oakland", "West", "57", "1979"],
+              ["Carver & Sons", "Dayton", "Central", "18", "1980"],
+              ["Delta Freight", "Memphis", "Central", "23", "1977"],
+              ["Evans Office", "Portland", "West", "35", "1981"],
+              ["Fulton Paper", "Buffalo", "East", "12", "1980"],
+              ["Granite Works", "Denver", "West", "29", "1979"]
+            ])
+            .frame(maxWidth: .infinity)
+            ScrollBar(value: 0)
+          }
+          .frame(maxHeight: .infinity)
+        } headerAction: {
+          WindowCommand("?")
+          WindowCommand("Close")
+          WindowCommand("Show Properties")
+          WindowCommand("Filter")
+          WindowCommand("Sort")
+        }
+        .frame(height: 330)
+        StarWindow("Customers: Bayside Supply") {
+          VStack(alignment: .leading, spacing: 10) {
+            PropertyField("Name") { FieldBox("Bayside Supply").frame(width: 220) }
+            PropertyField("City") { FieldBox("Oakland").frame(width: 160) }
+            PropertyField("Region") { FieldBox("West").frame(width: 100) }
+            PropertyField("Orders") { FieldBox("57").frame(width: 60) }
+            PropertyField("Customer since") { FieldBox("1979").frame(width: 60) }
+          }
+          .padding(16)
+          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        } headerAction: {
+          WindowCommand("?")
+          WindowCommand("Close")
+          WindowCommand("Next")
+          WindowCommand("Previous")
+        }
+        .frame(height: 260)
+      }
+      .frame(width: 636)
+      Spacer()
+      IconColumn {
+        DesktopIcon("Out", icon: "OutBasket")
+        DesktopIcon("In", icon: "InBasket")
+        DesktopIcon("Printer 2", icon: "Printer")
+      }
+      .padding(.trailing, 24)
+      IconColumn {
+        DesktopIcon("Customers", icon: "Record").disabled()
+        DesktopIcon("Price List", icon: "Record")
+        DesktopIcon("Sales Files", icon: "FileDrawer")
+      }
+    }
+    .padding(.top, 2)
+    .padding(.leading, 2)
+    .padding(.trailing, 44)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+
+    VStack {
+      OptionSheet("Filter Options") {
+        PropertyField("Region") {
+          FieldBox("West").frame(width: 120)
+        }
+        PropertyField("Orders") {
+          ChoiceButtons(items: ["=", "<", ">"], selection: ">")
+          FieldBox("30").frame(width: 60)
+        }
+        PropertyField("Sort by") {
+          ChoiceButtons(items: ["Name", "City", "Orders"], selection: "Name")
+        }
+        PropertyField("Show") {
+          OnOffBox("Matching records only", isOn: true)
+        }
+      } headerAction: {
+        WindowCommand("?")
+        WindowCommand("Done")
+        WindowCommand("Cancel")
+      }
+      .frame(width: 420)
+    }
+    .padding(.leading, 560)
+    .padding(.top, 380)
+  }
+}

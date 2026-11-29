@@ -3,9 +3,12 @@
 The **xerox-star** pack imitates the **Xerox 8010 Information System — "Star"** (1981), the first
 commercial computer sold with a graphical user interface. Its 1-bit, black-on-white bitmapped screen
 shows a light grey stippled **desktop** with white **pictogram icons** (documents, folders, printers,
-in- and out-baskets, file drawers) named in a box below each picture. Opened icons become **windows**
-whose black header strip carries the name on the left and command buttons such as `Close` or
-`Show Properties` on the right. There are no application menus: the system is document-centric, and
+in- and out-baskets, file drawers, printers); documents, record files and folders carry their names
+inside the pictogram, the others in a box below the picture. Opened icons become **windows** whose
+header is a band of black and white lines with the name in a box at its centre and a row of command
+buttons such as `?`, `Close` or `Show Properties` below it, and the opened icon stays on the desktop as
+a white **ghost**. Application windows are **tiled**, never overlapping one another, and open at the left
+so that they do not cover the icons; only property and option sheets lie over them. There are no application menus: the system is document-centric, and
 the **universal commands** — Move, Copy, Delete, Show Properties (PROPS), Again, Undo, Help — are keys
 on the keyboard that act on whatever is selected. **Property sheets** are forms with boxed text fields
 and rows of choice boxes in which the chosen value is shown in reverse video. Text uses the stack
@@ -21,6 +24,196 @@ dark appearance inverts the 1-bit screen (white on black). `CommandWindow`, `Cho
 `TextProperty` come from [`mockups/xerox-star/star.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/xerox-star/star.mockitdown) (a [component file](../components.md#importing-a-component-library)).
 
 ## The desktop
+
+The Star desktop as the day starts: the message line across the top of the screen, the icons in
+columns down the right, and the **Projects** folder open in a window at the top left, its icon a ghost.
+The original Star had no waste basket; the DELETE key removes what is selected. Star showed no logo on
+its screen. This is the gallery's `xerox-star-desktop` example.
+
+```mockitdown source="true" chrome="none" title="Xerox Star desktop" appearance="both" height="808"
+// The Xerox Star 8010 (1981): the desktop as the day starts. The message line runs across the top of the
+// screen; the icons stand in columns down the right of the stippled desktop, documents and folders named
+// inside their pictograms, the baskets, the file drawer and the printer named below theirs; the Projects
+// folder is open in a window at the top left, where Star opens a window so that it does not cover the
+// icons, and its icon stays on the desktop as a ghost while it is open. The original Star had no waste
+// basket: the DELETE key removes what is selected.
+import XeroxStar
+
+VStack(alignment: .stretch, spacing: 0) {
+  MessageLine {
+    Text("")
+  }
+  Desktop {
+    HStack(alignment: .top, spacing: 0) {
+      StarWindow("Projects") {
+        HStack(alignment: .top, spacing: 0) {
+          FolderList {
+            FolderEntry("Budget 1982", icon: "Document", detail: "6 Pages, 12-Mar-81")
+            FolderEntry("Office move", icon: "Document", detail: "2 Pages, 11-Mar-81").selected()
+            FolderEntry("Price list", icon: "Record", detail: "48 Records, 10-Mar-81")
+            FolderEntry("Sales by region", icon: "Graphics", detail: "1 Page, 9-Mar-81")
+            FolderEntry("Status reports", icon: "Folder", detail: "7 Items, 6-Mar-81")
+            FolderEntry("Training schedule", icon: "Document", detail: "3 Pages, 4-Mar-81")
+            FolderEntry("Travel policy", icon: "Document", detail: "4 Pages, 2-Mar-81")
+          }
+          .frame(maxWidth: .infinity)
+          ScrollBar(value: 0)
+        }
+        .frame(maxHeight: .infinity)
+      } headerAction: {
+        WindowCommand("?")
+        WindowCommand("Close")
+      }
+      .frame(width: 636, height: 404)
+      .padding(.leading, 2)
+      Spacer()
+      IconColumn {
+        DesktopIcon("Out", icon: "OutBasket")
+        DesktopIcon("In", icon: "InBasket")
+        DesktopIcon("Sales Files", icon: "FileDrawer")
+        DesktopIcon("Directory", icon: "Directory")
+      }
+      .padding(.trailing, 24)
+      IconColumn {
+        DesktopIcon("Projects", icon: "Folder").disabled()
+        DesktopIcon("Q3 Report", icon: "Document").selected()
+        DesktopIcon("Customers", icon: "Record")
+        DesktopIcon("Calculator", icon: "Calculator")
+      }
+      .padding(.trailing, 24)
+      IconColumn {
+        DesktopIcon("Blank Document", icon: "Document")
+        DesktopIcon("Blank Folder", icon: "Folder")
+        DesktopIcon("Memo to Staff", icon: "Document")
+        DesktopIcon("Printer 2", icon: "Printer")
+      }
+    }
+    .padding(.top, 14)
+    .padding(.trailing, 20)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+  }
+}
+```
+
+## Applications running
+
+The **document editor** with the Q3 Report (a heading, text and a bar chart in a graphics frame,
+printed in black, white and a halftone) tiled above the **Customers** record file shown as a table. A
+paragraph is selected and PROPS has opened its property sheet over the windows. This is the gallery's
+`xerox-star-running` example; `xerox-star-records` shows records processing with a record's form and
+a filter's option sheet.
+
+```mockitdown source="true" chrome="none" title="Xerox Star with the document editor and a record file" appearance="both" height="808"
+// The Xerox Star 8010 (1981) at work: the document editor and records processing. The Q3 Report is open
+// in the document editor at the top left, a page with a heading, text and a bar chart in a graphics frame;
+// the Customers record file is open as a table in the window tiled below it, for Star tiles its
+// application windows so that they never overlap. A paragraph is selected and PROPS has opened its
+// property sheet, which, like every property and option sheet, may lie over the windows and the desktop.
+// The two opened icons stay on the desktop as ghosts.
+import XeroxStar
+
+VStack(alignment: .stretch, spacing: 0) {
+  MessageLine {
+    Text("Paragraph properties: make the changes, then select Done.")
+  }
+  Desktop {
+    HStack(alignment: .top, spacing: 0) {
+      VStack(alignment: .stretch, spacing: 0) {
+        StarWindow("Q3 Report") {
+          HStack(alignment: .top, spacing: 0) {
+            DocumentPage {
+              Heading("Third Quarter Report")
+              Paragraph("Orders rose eleven per cent over the second quarter, and for the first time the western region led the company in new accounts.")
+              Frame("Orders by region") {
+                BarChart(values: [[412, 305, 288], [431, 340, 462]], labels: ["East", "Central", "West"], seriesNames: ["Q2", "Q3"], height: 150)
+              }
+              Paragraph("Copies of this report are in the Sales Files drawer.")
+            }
+            .frame(maxWidth: .infinity)
+            ScrollBar(value: 0)
+          }
+          .frame(maxHeight: .infinity)
+        } headerAction: {
+          WindowCommand("?")
+          WindowCommand("Close")
+          WindowCommand("Show Properties")
+        }
+        .frame(height: 470)
+        StarWindow("Customers") {
+          HStack(alignment: .top, spacing: 0) {
+            Table(columns: ["Name", "City", "Region", "Orders"], rows: [
+              ["Allied Mills", "Rochester", "East", "42"],
+              ["Bayside Supply", "Oakland", "West", "57"],
+              ["Carver & Sons", "Dayton", "Central", "18"],
+              ["Delta Freight", "Memphis", "Central", "23"],
+              ["Evans Office", "Portland", "West", "35"]
+            ])
+            .frame(maxWidth: .infinity)
+            ScrollBar(value: 0)
+          }
+          .frame(maxHeight: .infinity)
+        } headerAction: {
+          WindowCommand("?")
+          WindowCommand("Close")
+          WindowCommand("Show Properties")
+        }
+        .frame(height: 300)
+      }
+      .frame(width: 636)
+      Spacer()
+      IconColumn {
+        DesktopIcon("Out", icon: "OutBasket")
+        DesktopIcon("In", icon: "InBasket")
+        DesktopIcon("Sales Files", icon: "FileDrawer")
+        DesktopIcon("Printer 2", icon: "Printer")
+      }
+      .padding(.trailing, 24)
+      IconColumn {
+        DesktopIcon("Q3 Report", icon: "Document").disabled()
+        DesktopIcon("Customers", icon: "Record").disabled()
+        DesktopIcon("Projects", icon: "Folder")
+        DesktopIcon("Calculator", icon: "Calculator")
+      }
+    }
+    .padding(.top, 2)
+    .padding(.leading, 2)
+    .padding(.trailing, 44)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+
+    VStack {
+      PropertySheet("Paragraph Properties") {
+        PropertyField("Alignment") {
+          ChoiceButtons(items: ["Flush Left", "Centered", "Flush Right", "Justified"], selection: "Justified")
+        }
+        PropertyField("Line height") {
+          ChoiceButtons(items: ["Single", "1 1/2", "Double"], selection: "Single")
+        }
+        PropertyField("Space before") {
+          FieldBox("6").frame(width: 60)
+          Text("points")
+        }
+        PropertyField("Space after") {
+          FieldBox("12").frame(width: 60)
+          Text("points")
+        }
+        PropertyField("Keep on page") {
+          OnOffBox("With next paragraph")
+        }
+      } headerAction: {
+        WindowCommand("?")
+        WindowCommand("Done")
+        WindowCommand("Cancel")
+        WindowCommand("Defaults")
+      }
+      .frame(width: 452)
+    }
+    .padding(.leading, 548)
+    .padding(.top, 452)
+  }
+}
+```
+
+## The desktop, annotated
 
 The Star desktop with its icons, one icon selected, and two opened windows. The callouts mark a
 pictogram icon (#1), the selection shown in reverse video (#2), a window header with its name (#3) and

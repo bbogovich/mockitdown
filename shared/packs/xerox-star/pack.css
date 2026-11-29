@@ -9,10 +9,11 @@
 .mkd-pack-xerox-star .mkd-frame { border: 2px solid var(--mkd-ink); border-radius: 0; box-shadow: none; background: var(--mkd-paper); font-variant-ligatures: none; }
 .mkd-pack-xerox-star .mkd-frame[data-chrome="none"] { border: 0; outline: 1px solid var(--mkd-ink); }
 .mkd-pack-xerox-star .mkd-frame[data-chrome="none"] .mkd-screen { background: var(--mkd-desktop); }
-.mkd-pack-xerox-star .mkd-chrome--window { height: 22px; padding: 0 4px 0 8px; gap: 6px; background: var(--mkd-ink); color: var(--mkd-paper); font-size: 13px; }
-.mkd-pack-xerox-star .mkd-chrome--window .mkd-chrome__title { justify-content: flex-start; font-weight: 700; }
+.mkd-pack-xerox-star .mkd-chrome--window { height: 24px; padding: 0 4px 0 8px; gap: 6px; border-bottom: 2px solid var(--mkd-ink); background: repeating-linear-gradient(to bottom, var(--mkd-ink) 0 1px, var(--mkd-paper) 1px 2px); color: var(--mkd-ink); font-size: 13px; }
+.mkd-pack-xerox-star .mkd-chrome--window .mkd-chrome__title { justify-content: center; font-weight: 400; }
+.mkd-pack-xerox-star .mkd-chrome--window .mkd-chrome__title > * { padding: 0 8px; border: 1px solid var(--mkd-ink); background: var(--mkd-paper); line-height: 16px; }
 .mkd-pack-xerox-star .mkd-chrome--window .mkd-chrome__lead { display: none; }
-.mkd-pack-xerox-star .mkd-chrome--window .mkd-chrome__trail i[data-btn="close"] { display: inline-flex; align-items: center; width: auto; height: 16px; padding: 0 8px; border-radius: 8px; background: var(--mkd-paper); color: var(--mkd-ink); font: 700 11px/1 var(--mkd-font); font-style: normal; }
+.mkd-pack-xerox-star .mkd-chrome--window .mkd-chrome__trail i[data-btn="close"] { display: inline-flex; align-items: center; width: auto; height: 16px; padding: 0 6px; border: 1px solid var(--mkd-ink); border-radius: 3px; background: var(--mkd-paper); color: var(--mkd-ink); font: 400 11px/1 var(--mkd-font); font-style: normal; }
 .mkd-pack-xerox-star .mkd-chrome--window .mkd-chrome__trail i[data-btn="close"]::before { content: "Close"; }
 
 /* ---------- desktop and icons ---------- */
@@ -22,13 +23,35 @@
 .mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"] .mkd-label__icon .mkd-icon { width: 32px; height: 32px; stroke-width: 1.3; }
 .mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"] .mkd-label__title { width: 76px; padding: 2px 2px; border: 1px solid var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); font-size: 11px; line-height: 1.15; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"][data-selected="true"] :is(.mkd-label__icon, .mkd-label__title) { background: var(--mkd-ink); color: var(--mkd-paper); }
-.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"][data-state="disabled"] .mkd-label__icon { background: var(--mkd-desktop); }
+/* an opened icon stays as a ghost: white, without its outline */
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"][data-state="disabled"] :is(.mkd-label__icon, .mkd-label__title) { border-color: var(--mkd-paper); opacity: 1; }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"][data-state="disabled"] { opacity: 1; }
+/* documents, record files and graphics are pages with a folded corner, folders have a tab: their names are
+ * written inside the pictogram; the baskets, drawers, printers and tools keep a picture above a name box */
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"]:has(svg:is([data-icon$=":document"], [data-icon$=":recordfile"], [data-icon$=":graphics"], [data-icon$=":folder"])) { position: relative; width: 56px; height: 68px; margin: 0 10px; }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"]:has(svg:is([data-icon$=":document"], [data-icon$=":recordfile"], [data-icon$=":graphics"], [data-icon$=":folder"])) .mkd-label__icon { position: absolute; inset: 0; width: auto; height: auto; border: 1px solid var(--mkd-ink); }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"]:has(svg:is([data-icon$=":document"], [data-icon$=":recordfile"], [data-icon$=":graphics"], [data-icon$=":folder"])) .mkd-label__icon .mkd-icon { display: none; }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"]:has(svg:is([data-icon$=":document"], [data-icon$=":recordfile"], [data-icon$=":graphics"], [data-icon$=":folder"])) .mkd-label__title { position: absolute; top: 18px; left: 1px; right: 1px; width: auto; max-height: 39px; padding: 0 4px; border: 0; background: transparent; color: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"]:has(svg:is([data-icon$=":document"], [data-icon$=":recordfile"], [data-icon$=":graphics"])) .mkd-label__icon { clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%); }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"]:has(svg:is([data-icon$=":document"], [data-icon$=":recordfile"], [data-icon$=":graphics"])) .mkd-label__icon::before { content: ""; position: absolute; top: -1px; right: -1px; width: 13px; height: 13px; border-left: 1px solid var(--mkd-ink); border-bottom: 1px solid var(--mkd-ink); background: linear-gradient(to bottom left, transparent calc(50% - 1px), var(--mkd-ink) calc(50% - 1px) 50%, var(--mkd-paper) 50%); }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"]:has(svg[data-icon$=":recordfile"]) .mkd-label__icon { background: linear-gradient(var(--mkd-ink), var(--mkd-ink)) 0 52px / 100% 1px no-repeat, repeating-linear-gradient(to right, var(--mkd-paper) 0 13px, var(--mkd-ink) 13px 14px) 0 52px / 100% 13px no-repeat, var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"]:has(svg[data-icon$=":folder"]) .mkd-label__icon { top: 7px; }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"]:has(svg[data-icon$=":folder"]) .mkd-label__icon::before { content: ""; position: absolute; top: -8px; left: -1px; width: 24px; height: 7px; border: 1px solid var(--mkd-ink); border-bottom: 0; border-radius: 4px 4px 0 0; background: var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"]:has(svg[data-icon$=":folder"]) .mkd-label__title { top: 24px; }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"][data-selected="true"]:has(svg[data-icon$=":folder"]) .mkd-label__icon::before { background: var(--mkd-ink); }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"][data-state="disabled"]:has(svg[data-icon$=":folder"]) .mkd-label__icon::before { border-color: var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"][data-state="disabled"]:has(svg:is([data-icon$=":document"], [data-icon$=":recordfile"], [data-icon$=":graphics"])) .mkd-label__icon::before { border-color: var(--mkd-paper); background: var(--mkd-paper); }
 
 /* ---------- windows, property sheets ---------- */
 .mkd-pack-xerox-star .mkd-card { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
 .mkd-pack-xerox-star .mkd-card:where([data-el="StarWindow"], [data-el="Window"], [data-variant="sheet"]) { border-width: 2px; }
-.mkd-pack-xerox-star .mkd-card:where([data-el="StarWindow"], [data-el="Window"], [data-variant="sheet"]) > .mkd-card__header { flex: none; min-height: 22px; padding: 0 4px 0 8px; gap: 6px; background: var(--mkd-ink); color: var(--mkd-paper); }
-.mkd-pack-xerox-star .mkd-card:where([data-el="StarWindow"], [data-el="Window"], [data-variant="sheet"]) > .mkd-card__header:last-child { padding-bottom: 0; }
+/* a window's header is a band of black and white lines: the name in a box at its centre, the commands in a
+ * row below it at the left (Star 8010; ViewPoint later narrowed it to one line) */
+.mkd-pack-xerox-star .mkd-card:where([data-el="StarWindow"], [data-el="Window"], [data-variant="sheet"]) > .mkd-card__header { flex: none; flex-wrap: wrap; min-height: 22px; padding: 3px 4px; gap: 3px 6px; border-bottom: 2px solid var(--mkd-ink); background: repeating-linear-gradient(to bottom, var(--mkd-ink) 0 1px, var(--mkd-paper) 1px 2px); color: var(--mkd-ink); }
+.mkd-pack-xerox-star .mkd-card:where([data-el="StarWindow"], [data-el="Window"], [data-variant="sheet"]) > .mkd-card__header:last-child { padding-bottom: 3px; }
+.mkd-pack-xerox-star .mkd-card:where([data-el="StarWindow"], [data-el="Window"], [data-variant="sheet"]) > .mkd-card__header > .mkd-card__titles { flex: 1 0 100%; align-items: center; }
+.mkd-pack-xerox-star .mkd-card:where([data-el="StarWindow"], [data-el="Window"], [data-variant="sheet"]) > .mkd-card__header .mkd-card__title { padding: 0 8px; border: 1px solid var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); font-weight: 400; line-height: 16px; }
+.mkd-pack-xerox-star .mkd-card:where([data-el="StarWindow"], [data-el="Window"], [data-variant="sheet"]) > .mkd-card__header > .mkd-card__header-actions { flex: 1 0 100%; margin-left: 0; justify-content: flex-start; }
 .mkd-pack-xerox-star .mkd-card__title { font-size: 13px; font-weight: 700; white-space: nowrap; }
 .mkd-pack-xerox-star .mkd-card__subtitle { color: inherit; font-size: 11px; }
 .mkd-pack-xerox-star .mkd-card__header-actions { gap: 4px; }
@@ -38,8 +61,8 @@
 .mkd-pack-xerox-star .mkd-card[data-variant="frame"] { border-style: dashed; }
 .mkd-pack-xerox-star .mkd-card[data-variant="frame"] > .mkd-card__header { padding: 4px 8px 0; }
 .mkd-pack-xerox-star .mkd-card[data-variant="frame"] .mkd-card__title { font-size: 11px; }
-.mkd-pack-xerox-star .mkd-button[data-variant="command"] { height: 16px; padding: 0 8px; border: 0; border-radius: 8px; background: var(--mkd-paper); color: var(--mkd-ink); font-size: 11px; font-weight: 700; }
-.mkd-pack-xerox-star .mkd-button[data-variant="command"]:where([data-selected="true"], [data-pressed="true"]) { outline: 1px solid var(--mkd-paper); outline-offset: 1px; background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-button[data-variant="command"] { height: 16px; padding: 0 6px; border: 1px solid var(--mkd-ink); border-radius: 3px; background: var(--mkd-paper); color: var(--mkd-ink); font-size: 11px; font-weight: 400; }
+.mkd-pack-xerox-star .mkd-button[data-variant="command"]:where([data-selected="true"], [data-pressed="true"]) { background: var(--mkd-ink); color: var(--mkd-paper); }
 
 /* ---------- property fields, choices, check boxes ---------- */
 .mkd-pack-xerox-star .mkd-labeled { justify-content: flex-start; gap: 12px; align-items: center; }
@@ -135,3 +158,46 @@
 .mkd-pack-xerox-star .mkd-dialog[data-variant="alert"] > .mkd-dialog__icon .mkd-icon { width: 28px; height: 28px; }
 .mkd-pack-xerox-star .mkd-dialog[data-variant="alert"] > .mkd-dialog__message { grid-column: 2; grid-row: 2; }
 .mkd-pack-xerox-star .mkd-dialog[data-variant="alert"] > :is(.mkd-dialog__body, .mkd-dialog__actions) { grid-column: 1 / -1; }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"][data-selected="true"]:has(svg:is([data-icon$=":document"], [data-icon$=":recordfile"], [data-icon$=":graphics"], [data-icon$=":folder"])) .mkd-label__title { background: transparent; color: var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-label[data-el="DesktopIcon"][data-state="disabled"]:has(svg:is([data-icon$=":document"], [data-icon$=":recordfile"], [data-icon$=":graphics"], [data-icon$=":folder"])) .mkd-label__icon { border-color: var(--mkd-paper); }
+
+/* ---------- period rules (R-PACK-031): the 1-bit screen, the Star's own controls ---------- */
+/* charts are drawn in black, white and halftone dither, as Star's graphics printed them */
+.mkd-pack-xerox-star .mkd-chart svg, .mkd-pack-xerox-star .mkd-chart__swatch, .mkd-pack-xerox-star .mkd-chart rect[style*="color-mix"] { filter: var(--mkd-imagery); }
+/* avatars and tags: framed boxes with initials */
+.mkd-pack-xerox-star :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-paper); --mkd-avatar-fg: var(--mkd-ink); border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+/* calendar events and Gantt bars: white boxes with a black bar at their left */
+.mkd-pack-xerox-star .mkd-schedule__event { padding: 1px 4px; border: 1px solid var(--mkd-ink); border-left-width: 4px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-xerox-star .mkd-schedule__event > * { flex: none; color: var(--mkd-ink); }
+.mkd-pack-xerox-star .mkd-gantt__bar { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-xerox-star :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
+/* a segmented control (other than the Star's own ChoiceButtons) is a row of boxes to tick, no track */
+.mkd-pack-xerox-star .mkd-segmented:not([data-el="ChoiceButtons"]) .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-xerox-star .mkd-segmented:not([data-el="ChoiceButtons"]) .mkd-segmented__item { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; font-weight: 400; }
+.mkd-pack-xerox-star .mkd-segmented:not([data-el="ChoiceButtons"]) .mkd-segmented__item::before { content: ""; flex: none; width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-ink); background: var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-segmented:not([data-el="ChoiceButtons"]) .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-ink); font-weight: 400; }
+.mkd-pack-xerox-star .mkd-segmented:not([data-el="ChoiceButtons"]) .mkd-segmented__item[aria-selected="true"]::before { background: var(--mkd-ink); box-shadow: inset 0 0 0 2px var(--mkd-paper); }
+/* a switch is the Star's on/off box before its label, filled when on */
+.mkd-pack-xerox-star .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
+.mkd-pack-xerox-star .mkd-toggle__track { width: 13px; height: 13px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { background: var(--mkd-ink); box-shadow: inset 0 0 0 2px var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-toggle__thumb { display: none; }
+/* a toast is a boxed message in the middle of the screen, without a shadow */
+.mkd-pack-xerox-star .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-xerox-star .mkd-toast { padding: 12px 18px; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+/* messages are framed boxes, mine inverted; rating stars black */
+.mkd-pack-xerox-star .mkd-message__bubble { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-xerox-star .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-rating__star { color: var(--mkd-ink); }
+/* a selected navigation item is inverted like a selected icon */
+.mkd-pack-xerox-star .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-xerox-star .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-pack-xerox-star .mkd-stickynote { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-note); color: var(--mkd-ink); box-shadow: 3px 3px 0 var(--mkd-ink); }
+.mkd-pack-xerox-star .mkd-map__me { border: 2px solid var(--mkd-ink); box-shadow: none; }
+.mkd-pack-xerox-star .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+.mkd-pack-xerox-star .mkd-chrome--window .mkd-chrome__title > :empty { display: none; }
+.mkd-pack-xerox-star .mkd-schedule__event { padding: 0 3px; line-height: 1.15; }
+.mkd-pack-xerox-star .mkd-schedule__event > * { font-size: 11px; }
+/* pictures in text (a reaction's emoji) are shown dithered, as Star showed any picture */
+.mkd-pack-xerox-star .mkd-message__reactions { filter: var(--mkd-imagery); }

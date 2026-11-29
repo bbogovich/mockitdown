@@ -1,0 +1,63 @@
+// xerox-star: Xerox Star: the desktop with its in- and out-baskets, file drawer, printer, documents, folders and record files down the right, the Projects folder open in a window at the top left and its icon a ghost (the gallery example xerox-star-desktop)
+// The Xerox Star 8010 (1981): the desktop as the day starts. The message line runs across the top of the
+// screen; the icons stand in columns down the right of the stippled desktop, documents and folders named
+// inside their pictograms, the baskets, the file drawer and the printer named below theirs; the Projects
+// folder is open in a window at the top left, where Star opens a window so that it does not cover the
+// icons, and its icon stays on the desktop as a ghost while it is open. The original Star had no waste
+// basket: the DELETE key removes what is selected.
+import XeroxStar
+
+VStack(alignment: .stretch, spacing: 0) {
+  MessageLine {
+    Text("")
+  }
+  Desktop {
+    HStack(alignment: .top, spacing: 0) {
+      StarWindow("Projects") {
+        HStack(alignment: .top, spacing: 0) {
+          FolderList {
+            FolderEntry("Budget 1982", icon: "Document", detail: "6 Pages, 12-Mar-81")
+            FolderEntry("Office move", icon: "Document", detail: "2 Pages, 11-Mar-81").selected()
+            FolderEntry("Price list", icon: "Record", detail: "48 Records, 10-Mar-81")
+            FolderEntry("Sales by region", icon: "Graphics", detail: "1 Page, 9-Mar-81")
+            FolderEntry("Status reports", icon: "Folder", detail: "7 Items, 6-Mar-81")
+            FolderEntry("Training schedule", icon: "Document", detail: "3 Pages, 4-Mar-81")
+            FolderEntry("Travel policy", icon: "Document", detail: "4 Pages, 2-Mar-81")
+          }
+          .frame(maxWidth: .infinity)
+          ScrollBar(value: 0)
+        }
+        .frame(maxHeight: .infinity)
+      } headerAction: {
+        WindowCommand("?")
+        WindowCommand("Close")
+      }
+      .frame(width: 636, height: 404)
+      .padding(.leading, 2)
+      Spacer()
+      IconColumn {
+        DesktopIcon("Out", icon: "OutBasket")
+        DesktopIcon("In", icon: "InBasket")
+        DesktopIcon("Sales Files", icon: "FileDrawer")
+        DesktopIcon("Directory", icon: "Directory")
+      }
+      .padding(.trailing, 24)
+      IconColumn {
+        DesktopIcon("Projects", icon: "Folder").disabled()
+        DesktopIcon("Q3 Report", icon: "Document").selected()
+        DesktopIcon("Customers", icon: "Record")
+        DesktopIcon("Calculator", icon: "Calculator")
+      }
+      .padding(.trailing, 24)
+      IconColumn {
+        DesktopIcon("Blank Document", icon: "Document")
+        DesktopIcon("Blank Folder", icon: "Folder")
+        DesktopIcon("Memo to Staff", icon: "Document")
+        DesktopIcon("Printer 2", icon: "Printer")
+      }
+    }
+    .padding(.top, 14)
+    .padding(.trailing, 20)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+  }
+}
