@@ -1,5 +1,5 @@
 // Reusable Xerox Star building blocks for the xerox-star pack page.
-// Import with:  import "xerox-star/star"
+// Import with:  import "xerox-star/star" as star
 
 import XeroxStar
 

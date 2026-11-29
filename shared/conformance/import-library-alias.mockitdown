@@ -1,0 +1,7 @@
+// `import … as` names the library (R-IMP-007.C1)
+import "acme/cards"
+import "contoso/cards" as Co
+VStack(spacing: 8) {
+  Co.Card()
+  acme.Card()
+}

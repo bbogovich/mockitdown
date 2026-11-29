@@ -1,0 +1,31 @@
+{
+  "packs": [
+    "base"
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "import",
+      "message": "library name of 'my-lib/tags' is not an identifier; import it with `as`",
+      "line": 4,
+      "col": 1,
+      "source": ""
+    },
+    {
+      "severity": "error",
+      "code": "import",
+      "message": "'Card' is ambiguous: declared by libraries acme, contoso; write acme.Card or contoso.Card",
+      "line": 6,
+      "col": 7,
+      "source": ""
+    },
+    {
+      "severity": "error",
+      "code": "unknown",
+      "message": "library 'acme' has no component 'Nope'",
+      "line": 7,
+      "col": 12,
+      "source": ""
+    }
+  ]
+}

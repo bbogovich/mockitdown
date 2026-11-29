@@ -4,7 +4,7 @@
  * Grammar (informal; see the specification's language reference for the normative form):
  *
  *     module     := { import | attribute | struct | preview | statement }
- *     import     := 'import' ( STRING | IDENT { '.' IDENT } )
+ *     import     := 'import' ( STRING [ 'as' IDENT ] | IDENT { '.' IDENT } )
  *     attribute  := '@' IDENT [ '(' args ')' ]            -- top level: a directive such as @Screen
  *     struct     := 'struct' IDENT [ ':' IDENT { ',' IDENT } ] '{' { property } '}'
  *     property   := { '@' IDENT | modifier-kw } ('var'|'let') IDENT [ ':' type ] [ '=' expr ] [ block ]
@@ -155,13 +155,19 @@ export class Parser {
       if (parts.length !== 1 || typeof parts[0] !== "string") {
         throw this.error("an import path cannot contain interpolation", s);
       }
-      return this.fin<A.Import>({ module: null, path: parts[0], loc: tok.location }, tok.start);
+      let alias: string | null = null;
+      if (this.at("IDENT", "as")) { // R-LANG-003.C8
+        this.next();
+        alias = this.name("IDENT", "a library name");
+      }
+      return this.fin<A.Import>({ module: null, path: parts[0], alias, loc: tok.location }, tok.start);
     }
     let name = this.name("IDENT", "a module name or a quoted path");
     while (this.at("DOT")) {
       this.next();
       name += "." + this.name("IDENT", "a module name");
     }
+    if (this.at("IDENT", "as")) throw this.error("only a file import can be renamed with `as`"); // R-LANG-003.C9
     return this.fin<A.Import>({ module: name, path: null, loc: tok.location }, tok.start);
   }
 

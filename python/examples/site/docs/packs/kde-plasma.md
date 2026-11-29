@@ -26,7 +26,7 @@ accept freedesktop / Breeze icon names such as `"document-open"`, `"list-add"`, 
 
 The custom components used below — a Dolphin file item, a Discover app card, the Plasma Mobile status
 bar and a System Monitor sensor tile — live in `mockups/kde-plasma/components.mockitdown` and are
-brought in with `import "kde-plasma/components"`.
+brought in with `import "kde-plasma/components" as plasma` (a library name must be an identifier).
 
 ## Breeze controls
 
@@ -103,7 +103,7 @@ shows the zoom slider and the free space on the current device.
 
 ```mockitdown source="true" width="1180" height="660" title="Pictures — Dolphin"
 import KDE
-import "kde-plasma/components"
+import "kde-plasma/components" as plasma
 
 MainWindow {
   ToolBar {
@@ -255,7 +255,7 @@ pending updates, and a `CardsLayout` arranges the application cards — `AppCard
 
 ```mockitdown source="true" width="1100" height="620" appearance="both" title="Discover"
 import Kirigami
-import "kde-plasma/components"
+import "kde-plasma/components" as plasma
 
 ApplicationWindow {
   GlobalDrawer {
@@ -523,7 +523,7 @@ A Kirigami app on Plasma Mobile (phone, no window decoration): the shell's statu
 
 ```mockitdown source="true" device="phone" appearance="both" title="Contacts"
 import Kirigami
-import "kde-plasma/components"
+import "kde-plasma/components" as plasma
 
 VStack(alignment: .stretch, spacing: 0) {
   MobileStatusBar()
@@ -570,7 +570,7 @@ busiest processes in a `TableView`.
 
 ```mockitdown source="true" width="1180" height="720" title="Overview — System Monitor"
 import Kirigami
-import "kde-plasma/components"
+import "kde-plasma/components" as plasma
 
 ApplicationWindow {
   GlobalDrawer {

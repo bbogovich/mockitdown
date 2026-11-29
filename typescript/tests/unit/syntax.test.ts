@@ -78,3 +78,12 @@ test("optional view properties: (some View)?, some View? and Content? are view-t
     toolbar: [true, true], footer: [true, true], x: [true, true], t: [false, false], y: [true, false], z: [true, false],
   });
 });
+
+// R-LANG-003 TC-2: file import aliases (C8, C9).
+test("file import aliases: `as` renames a file import only (R-LANG-003 TC-2, C8, C9)", () => {
+  const mod = parse('import "acme/cards" as Acme\nimport "x"\nText("a")');
+  assert.deepEqual(mod.imports.map((i) => [i.path, i.alias ?? null]), [["acme/cards", "Acme"], ["x", null]]);
+  assert.deepEqual(syntaxError('import SwiftUI as S\nText("a")'),
+    { message: "only a file import can be renamed with `as`", line: 1, col: 16 });
+  assert.deepEqual(syntaxError('import "x" as 3\nText("a")'), { message: "expected a library name, found 'NUMBER'", line: 1, col: 15 });
+});

@@ -101,3 +101,24 @@ class DottedCalleeTests(unittest.TestCase):
         self.assertEqual(call.callee.name, "font")
         self.assertIsInstance(call.callee.base, A.Call)
         self.assertEqual(call.callee.base.callee.name, "Text")
+
+
+class FileImportAliasTests(unittest.TestCase):
+    """R-LANG-003 TC-2: file import aliases (C8, C9)."""
+
+    def test_alias(self):  # TC-2 (C8)
+        m = parse('import "acme/cards" as Acme\nimport "x"\nText("a")')
+        self.assertEqual([(i.path, i.alias) for i in m.imports], [("acme/cards", "Acme"), ("x", None)])
+
+    def test_a_module_import_cannot_be_renamed(self):  # TC-2 (C9)
+        with self.assertRaises(MockitdownSyntaxError) as cm:
+            parse('import SwiftUI as S\nText("a")')
+        d = cm.exception.diagnostic
+        self.assertEqual((d.message, d.location.line, d.location.col), ("only a file import can be renamed with `as`", 1, 16))
+
+    def test_the_alias_is_an_identifier(self):  # TC-2 (C8)
+        with self.assertRaises(MockitdownSyntaxError) as cm:
+            parse('import "x" as 3\nText("a")')
+        d = cm.exception.diagnostic
+        self.assertEqual((d.message, d.location.line, d.location.col), ("expected a library name, found 'NUMBER'", 1, 15))
+

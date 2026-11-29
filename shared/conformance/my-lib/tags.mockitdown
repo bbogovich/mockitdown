@@ -1,0 +1,4 @@
+// A library whose name, `my-lib`, is not an identifier (R-IMP-007.C2).
+struct Tag: View {
+  var body: some View { Text("tag") }
+}

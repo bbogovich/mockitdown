@@ -1,6 +1,7 @@
 """Evaluator: syntax tree → resolved :class:`~mockitdown.model.Screen`.
 
-It selects the pack, loads imported component files, instantiates user ``struct`` views, expands
+It selects the pack, loads imported component files into their libraries (:mod:`mockitdown.libraries`),
+instantiates user ``struct`` views, expands
 ``ForEach``/``if``/``let``, interpolates strings and maps call arguments onto element attributes.
 Problems are reported to a :class:`~mockitdown.diagnostics.Diagnostics`; evaluation always
 completes, substituting an ``unknown`` view for anything it cannot resolve.
@@ -15,6 +16,8 @@ from . import roles, slots, vocabulary
 from . import imports as importmap
 from .diagnostics import Diagnostics, Location, MockitdownError, MockitdownSyntaxError
 from .imports import Candidate, ImportMap
+from .libraries import Libraries, ambiguous_message, is_identifier, library_name, missing_message, \
+    not_identifier_message
 from .model import CallValue, EnumValue, Modifier, Screen, Thunk, View, ViewList
 from .packs import Pack, PackRegistry
 from .syntax import ast as A
@@ -26,13 +29,15 @@ MAX_ITERATIONS = 500
 
 
 class Env:
-    __slots__ = ("vars", "parent", "derived")
+    __slots__ = ("vars", "parent", "derived", "library")
 
     def __init__(self, parent: Env | None = None, values: dict | None = None) -> None:
         self.vars: dict[str, object] = dict(values or {})
         self.parent = parent
         #: In edit mode, the ordinal of the innermost ForEach, if or struct call evaluating here (R-EDIT-004.C5).
         self.derived: str = parent.derived if parent is not None else ""
+        #: The library of the struct whose body is evaluated here, None for the block (R-IMP-007.C5).
+        self.library: str | None = parent.library if parent is not None else None
 
     def lookup(self, name: str) -> tuple[bool, object]:
         e: Env | None = self
@@ -52,6 +57,10 @@ class Env:
         env = Env(self)
         env.derived = ordinal
         return env
+
+
+#: A struct as a node of the self-embedding search: its library (None for the block's own) and name.
+StructKey = tuple[str | None, str]
 
 
 @dataclass
@@ -114,12 +123,16 @@ class Evaluator:
         self.default_pack = default_pack
         self.pack_override = pack_override
         self.imports = imports or ImportContext()
-        self.structs: dict[str, A.StructDecl] = {}
+        #: The block's structs and those of each loaded library (R-IMP-007).
+        self.libraries = Libraries()
+        #: Component files loaded in this mockup, by resolved location, and the libraries each joined.
+        self._loaded: dict[Candidate, A.Module] = {}
+        self._joined: set[tuple[Candidate, str]] = set()
         self.pack: Pack | None = None
         self.depth = 0
-        #: Per struct name: the cycle it reaches itself through (a list of names), or None (R-EVAL-005.C10).
-        self._cycles: dict[str, list[str] | None] = {}
-        self._cycles_reported: set[str] = set()
+        #: Per struct: the cycle it reaches itself through (a list of names), or None (R-EVAL-005.C10).
+        self._cycles: dict[StructKey, list[str] | None] = {}
+        self._cycles_reported: set[StructKey] = set()
         self.used_components: list[str] = []
         #: True while rendering the implicit preview of a declarations-only block.
         self.preview = False
@@ -136,9 +149,9 @@ class Evaluator:
     def evaluate(self, module: A.Module) -> Screen:
         meta = self._directives(module)
         self.pack = self._select_pack(module, meta)
-        self._load_imports(module.imports, self.imports.base_dir, set())
+        self._load_imports(module.imports, self.imports.base_dir, None, module.source)
         for s in module.structs:
-            self.structs[s.name] = s
+            self.libraries.declare(s)
         if self.edit:
             self._ordinals = {id(n.node): n.ordinal for n in view_nodes(module)}
             self._foreign_done = {id(s) for s in module.structs}
@@ -207,7 +220,10 @@ class Evaluator:
                         return cand, text, ""
         return None, None, f"tried {', '.join(tried)}" if tried else f"tried nothing: {why}"
 
-    def _load_imports(self, imports: list[A.Import], base_dir: Candidate | None, seen: set[Candidate]) -> None:
+    def _load_imports(self, imports: list[A.Import], base_dir: Candidate | None, importing: str | None,
+                      block_source: str = "") -> None:
+        """Load file imports depth first (R-IMP-003), each into its library (R-IMP-007.C1, C3); ``importing``
+        is the importing component file's library, None for the block."""
         for imp in imports:
             if imp.path is None:
                 continue
@@ -219,9 +235,14 @@ class Evaluator:
             if resolved is None:
                 self.diags.error(f"cannot find import {imp.path!r} ({tried})", imp.loc, "import")
                 continue
-            if resolved in seen:
+            library = library_name(imp.path, imp.alias, importing, block_source)
+            if not is_identifier(library):  # reachable unqualified only (R-IMP-007.C2)
+                self.diags.warning(not_identifier_message(imp.path), imp.loc, "import")
+            name = resolved.name if isinstance(resolved, Path) else resolved.rsplit("/", 1)[-1]
+            if resolved in self._loaded:
+                # Loaded once (R-IMP-003.C2); imported again under another library name, it joins that one too.
+                self._join(resolved, self._loaded[resolved], library, name)
                 continue
-            seen.add(resolved)
             try:
                 mod = _IMPORT_CACHE.load(resolved) if text is None else parse(text, source=str(resolved))
             except MockitdownSyntaxError as e:
@@ -230,16 +251,23 @@ class Evaluator:
             except OSError as e:
                 self.diags.error(f"cannot read import {imp.path!r}: {e}", imp.loc, "import")
                 continue
-            name = resolved.name if isinstance(resolved, Path) else resolved.rsplit("/", 1)[-1]
-            self._load_imports(mod.imports, importmap.directory(resolved), seen)
-            for s in mod.structs:
-                if s.name in self.structs and self.structs[s.name].source != s.source:
-                    self.diags.warning(f"struct {s.name} from {name} replaces an earlier definition",
-                                       s.loc, "import")
-                self.structs[s.name] = s
+            self._loaded[resolved] = mod
+            self.libraries.open(library)
+            self._load_imports(mod.imports, importmap.directory(resolved), library)
+            self._join(resolved, mod, library, name)
             if mod.statements:
                 self.diags.warning(f"{name}: top-level views in an imported file are ignored",
                                    mod.statements[0].loc, "import")
+
+    def _join(self, location: Candidate, mod: A.Module, library: str, name: str) -> None:
+        """Add a loaded file's structs to ``library``, once per library (R-IMP-004.C1, C4)."""
+        if (location, library) in self._joined:
+            return
+        self._joined.add((location, library))
+        self.libraries.open(library)
+        for s in mod.structs:
+            if self.libraries.put(library, s):
+                self.diags.warning(f"struct {s.name} from {name} replaces an earlier definition", s.loc, "import")
 
     # --- statements → views ----------------------------------------------------------------------
 
@@ -274,6 +302,8 @@ class Evaluator:
         if isinstance(expr, A.Call):
             callee = expr.callee
             if isinstance(callee, A.Member):
+                if (qualified := self._qualified(callee, env)) is not None:  # `acme.Card()` (R-IMP-007.C4)
+                    return self._call_qualified(*qualified, expr, env)
                 dotted = self._dotted(callee, env)
                 if dotted is not None:
                     return self._call_view(dotted.replace(".", ""), expr, env, written=dotted)
@@ -283,6 +313,8 @@ class Evaluator:
             self.diags.error("this expression does not produce a view", expr.loc, "view")
             return []
         if isinstance(expr, A.Member):
+            if (qualified := self._qualified(expr, env)) is not None:  # a bare `acme.Card`
+                return self._call_qualified(*qualified, A.Call(expr, [], [], expr.loc), env)
             if isinstance(expr.base, A.Ident) and expr.base.name == "Color" and self.pack.element("Color"):
                 return [self._mark(self._element_view("Color", A.Call(A.Ident("Color", expr.loc),
                                                             [A.Arg(None, A.EnumCase(expr.name, expr.loc))],
@@ -293,7 +325,7 @@ class Evaluator:
             found, val = env.lookup(expr.name)
             if found:
                 return self._views_from_value(val, expr.loc)
-            if expr.name in self.structs or self.pack.element(expr.name):
+            if self.libraries.known(expr.name) or self.pack.element(expr.name):
                 return self._call_view(expr.name, A.Call(expr, [], [], expr.loc), env)
             self.diags.error(f"unknown view or variable {expr.name!r}", expr.loc, "unknown")
             return [self._mark(View(expr.name, "unknown", loc=expr.loc), expr, env)]
@@ -335,13 +367,38 @@ class Evaluator:
             return None
         return ".".join(parts)
 
+    def _qualified(self, node: A.Node, env: Env) -> tuple[str, str] | None:
+        """R-IMP-007.C4: the library and name of ``L.Name`` when ``L`` names a loaded library and is not a
+        variable in scope (a variable shadows a library, as in Swift); else None."""
+        if isinstance(node, A.Member) and isinstance(node.base, A.Ident) and not node.base.binding:
+            lib = node.base.name
+            if self.libraries.is_library(lib) and not env.lookup(lib)[0]:
+                return lib, node.name
+        return None
+
+    def _call_qualified(self, library: str, name: str, call: A.Call, env: Env) -> list[View]:
+        """Instantiate ``library.name`` (R-IMP-007.C4, C8), or report it missing with an ``unknown`` view."""
+        decl = self.libraries.qualified(library, name)
+        if decl is not None:
+            return self._instantiate(decl, call, env, library, f"{library}.{name}")
+        self.diags.error(missing_message(library, name), call.loc, "unknown")
+        v = self._mark(View(f"{library}.{name}", "unknown", loc=call.loc), call, env)
+        v.children = self._trailing_children(call, env)
+        return [v]
+
     def _call_view(self, name: str, call: A.Call, env: Env, written: str | None = None) -> list[View]:
         """Resolve a call by R-EVAL-003.C1. ``written`` is a dotted name as written (C9): ``name`` is it
         joined, and the view keeps the dotted name (C10)."""
         if name == "ForEach":
             return self._for_each(call, env)
-        if name in self.structs:
-            return self._instantiate(self.structs[name], call, env)
+        found_struct = self.libraries.resolve(name, env.library)  # R-IMP-007.C5
+        if found_struct.decl is not None:
+            return self._instantiate(found_struct.decl, call, env, found_struct.library, name)
+        if found_struct.ambiguous:  # R-IMP-007.C6
+            self.diags.error(ambiguous_message(name, found_struct.ambiguous), call.loc, "import")
+            v = self._mark(View(written or name, "unknown", loc=call.loc), call, env)
+            v.children = self._trailing_children(call, env)
+            return [v]
         found, val = env.lookup(name)
         if found:  # calling a view-typed property: `content()`
             return self._views_from_value(val, call.loc)
@@ -402,17 +459,31 @@ class Evaluator:
 
     # --- self-embedding (R-EVAL-005.C10) --------------------------------------------------------
 
-    def _struct_uses(self, decl: A.StructDecl) -> list[str]:
-        """The declared structs named in a struct's body, computed properties and property defaults, in
-        source order, counting branches that may never run."""
+    def _struct_uses(self, key: StructKey) -> list[StructKey]:
+        """The structs named in a struct's body, computed properties and property defaults, in source order,
+        counting branches that may never run; a name resolves as it would inside that struct (R-IMP-007.C4,
+        C5), so a struct calling another library's struct of its own name is no cycle."""
+        library = key[0]
+        decl = self.libraries.lookup(*key)
         props = {p.name for p in decl.properties}
-        out: list[str] = []
+        out: list[StructKey] = []
+
+        def use(found: StructKey) -> None:
+            if found not in out:
+                out.append(found)
 
         def walk(node: object, callee: bool = False) -> None:
             if isinstance(node, A.Ident):
                 # A bare name that is one of the struct's own properties is that property, not the struct.
-                if node.name in self.structs and (callee or node.name not in props) and node.name not in out:
-                    out.append(node.name)
+                if callee or node.name not in props:
+                    r = self.libraries.resolve(node.name, library)
+                    if r.decl is not None:
+                        use((r.library, node.name))
+                return
+            if isinstance(node, A.Member) and isinstance(node.base, A.Ident) and node.base.name not in props \
+                    and self.libraries.is_library(node.base.name):
+                if self.libraries.qualified(node.base.name, node.name) is not None:
+                    use((node.base.name, node.name))
                 return
             if isinstance(node, A.Call):
                 walk(node.callee, True)
@@ -433,19 +504,20 @@ class Evaluator:
         walk(decl.body)
         return out
 
-    def _cycle(self, name: str) -> list[str] | None:
-        """The path by which struct ``name`` reaches itself (``[S, T, S]``), or None; memoized per screen."""
+    def _cycle(self, name: StructKey) -> list[str] | None:
+        """The path by which a struct reaches itself (``[S, T, S]``, by struct name), or None; memoized per
+        screen."""
         if name in self._cycles:
             return self._cycles[name]
-        found: list[str] | None = None
+        found: list[StructKey] | None = None
         path = [name]
         on_path = {name}
-        visited: set[str] = set()
-        uses: dict[str, list[str]] = {}
+        visited: set[StructKey] = set()
+        uses: dict[StructKey, list[StructKey]] = {}
 
-        def edges(n: str) -> list[str]:
+        def edges(n: StructKey) -> list[StructKey]:
             if n not in uses:
-                uses[n] = self._struct_uses(self.structs[n])
+                uses[n] = self._struct_uses(n)
             return uses[n]
 
         # Iterative depth-first search, so a long chain of structs cannot exhaust the stack.
@@ -464,21 +536,26 @@ class Evaluator:
                 path.append(nxt)
                 on_path.add(nxt)
                 stack.append(iter(edges(nxt)))
-        self._cycles[name] = found
-        return found
+        names = [n for _, n in found] if found is not None else None
+        self._cycles[name] = names
+        return names
 
-    def _instantiate(self, decl: A.StructDecl, call: A.Call, env: Env) -> list[View]:
-        cycle = self._cycle(decl.name)
+    def _instantiate(self, decl: A.StructDecl, call: A.Call, env: Env, library: str | None,
+                     recorded: str) -> list[View]:
+        """Instantiate a struct found in ``library`` (None: the block's own), recorded among the used
+        components as ``recorded``: ``acme.Card`` for a qualified call (R-IMP-007.C8)."""
+        key = (library, decl.name)
+        cycle = self._cycle(key)
         if cycle is not None:
-            if decl.name not in self._cycles_reported:
-                self._cycles_reported.add(decl.name)
+            if key not in self._cycles_reported:
+                self._cycles_reported.add(key)
                 self.diags.error(f"struct {decl.name} uses itself ({' → '.join(cycle)})", call.loc, "recursion")
             return []
         if self.depth >= MAX_DEPTH:
             self.diags.error(f"struct {decl.name} nests too deeply", call.loc, "recursion")
             return []
-        if decl.name not in self.used_components:
-            self.used_components.append(decl.name)
+        if recorded not in self.used_components:
+            self.used_components.append(recorded)
         props = [p for p in decl.properties]
         by_name = {p.name: p for p in props}
         bound: dict[str, object] = {}
@@ -507,6 +584,7 @@ class Evaluator:
             else:
                 self.diags.warning(f"struct {decl.name} has no property {label!r}", call.loc, "argument")
         senv = Env()
+        senv.library = library  # the body resolves names in its own library first (R-IMP-007.C5)
         if self.edit:
             senv.derived = self._ordinal(call) or env.derived
             self._note_foreign(decl)
@@ -708,7 +786,7 @@ class Evaluator:
             found, val = env.lookup(expr.name)
             if found:
                 return val
-            if expr.name in self.structs or (self.pack and self.pack.element(expr.name)):
+            if self.libraries.known(expr.name) or (self.pack and self.pack.element(expr.name)):
                 return ViewList(self.views(expr, env))
             self.diags.error(f"unknown name {expr.name!r}", expr.loc, "unknown")
             return None
@@ -800,22 +878,24 @@ class Evaluator:
     def _is_view_expr(self, expr: A.Node, env: Env) -> bool:
         """Whether an expression's root is a view call (so a member call on it is a modifier)."""
         while isinstance(expr, (A.Call, A.Member)):
+            if self._qualified(expr.callee if isinstance(expr, A.Call) else expr, env) is not None:
+                return True
             if isinstance(expr, A.Call) and (dotted := self._dotted(expr.callee, env)) is not None:
                 joined = dotted.replace(".", "")
-                return joined in self.structs or joined == "ForEach" or bool(self.pack and self.pack.element(joined))
+                return self.libraries.known(joined) or joined == "ForEach" or bool(self.pack and self.pack.element(joined))
             expr = expr.callee if isinstance(expr, A.Call) else expr.base
         if isinstance(expr, A.Ident):
             if env.lookup(expr.name)[0]:
                 found = env.lookup(expr.name)[1]
                 return isinstance(found, (Thunk, ViewList))
-            return expr.name in self.structs or bool(self.pack and self.pack.element(expr.name))
+            return self.libraries.known(expr.name) or bool(self.pack and self.pack.element(expr.name))
         return False
 
     def _member_value(self, expr: A.Member, env: Env) -> object:
         base = expr.base
         if isinstance(base, A.Ident):
             found, _ = env.lookup(base.name)
-            if not found and base.name not in self.structs:
+            if not found and not self.libraries.known(base.name):
                 return EnumValue(expr.name, namespace=base.name)
         val = self.value(base, env)
         name = expr.name
@@ -848,13 +928,15 @@ class Evaluator:
             return EnumValue(callee.name, args=tuple(args), kwargs=kwargs)
         if isinstance(callee, A.Ident):
             n = callee.name
-            if n in self.structs or n == "ForEach" or (self.pack and self.pack.element(n)):
+            if self.libraries.known(n) or n == "ForEach" or (self.pack and self.pack.element(n)):
                 return ViewList(self.views(expr, env))
             found, val = env.lookup(n)
             if found and isinstance(val, Thunk):
                 return ViewList(self.run_thunk(val))
             return CallValue(n, tuple(args), kwargs)
         if isinstance(callee, A.Member):
+            if self._qualified(callee, env) is not None:  # `acme.Card()` (R-IMP-007.C4)
+                return ViewList(self.views(expr, env))
             dotted = self._dotted(callee, env)
             if dotted is not None and self._is_view_expr(expr, env):  # `Badge.Ribbon("New")` (R-EVAL-003.C9)
                 return ViewList(self.views(expr, env))
@@ -880,7 +962,7 @@ class Evaluator:
                 if isinstance(base_val, EnumValue):  # .red.opacity(0.3), .title.bold()
                     return EnumValue(callee.name, namespace=base_val.name, args=tuple(args), kwargs=kwargs)
             if isinstance(callee.base, A.Ident) and not env.lookup(callee.base.name)[0] \
-                    and not self.pack.element(callee.base.name) and callee.base.name not in self.structs:
+                    and not self.pack.element(callee.base.name) and not self.libraries.known(callee.base.name):
                 return EnumValue(callee.name, namespace=callee.base.name, args=tuple(args), kwargs=kwargs)
             return ViewList(self.views(expr, env))
         return CallValue("", tuple(args), kwargs)

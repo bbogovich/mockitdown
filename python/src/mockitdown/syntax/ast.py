@@ -168,10 +168,13 @@ class LetStmt(Node):
 
 @dataclass
 class Import(Node):
-    """``import SwiftUI`` (a pack module) or ``import "path/to/file.mockitdown"`` (components)."""
+    """``import SwiftUI`` (a pack module) or ``import "path/to/file.mockitdown"`` (components), the
+    latter optionally renamed: ``import "acme/cards" as Acme`` (R-LANG-003.C8)."""
 
     module: str | None = None
     path: str | None = None
+    #: The library name given with ``as`` (R-IMP-007.C1), or None.
+    alias: str | None = None
     loc: Location = field(default_factory=Location)
 
 

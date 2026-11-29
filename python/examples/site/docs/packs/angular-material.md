@@ -21,7 +21,7 @@ Elements use the component names of the library with the `Mat` prefix in PascalC
 `NavigationStack`, …) keeps working and picks up the Material 3 look.
 
 The custom components used below (`AdminShell`, `StatCard`, `ContactRow`, `ToggleRow`) live in
-`mockups/angular-material/shell.mockitdown` and are imported with `import "angular-material/shell"`.
+`mockups/angular-material/shell.mockitdown` and are imported with `import "angular-material/shell" as material` (a library name must be an identifier).
 
 ## Sign in
 
@@ -64,7 +64,7 @@ route; the dashboard is a grid of raised `MatCard`s.
 
 ```mockitdown device="desktop" title="Dashboard" url="https://console.acme.io/dashboard"
 import AngularMaterial
-import "angular-material/shell"
+import "angular-material/shell" as material
 
 AdminShell(active: "Dashboard") {
   VStack(alignment: .leading, spacing: 20) {
@@ -114,7 +114,7 @@ AdminShell(active: "Dashboard") {
 
 ```mockitdown device="desktop" title="Orders" url="https://console.acme.io/orders" source="true"
 import AngularMaterial
-import "angular-material/shell"
+import "angular-material/shell" as material
 
 AdminShell(active: "Orders") {
   VStack(alignment: .leading, spacing: 16) {
@@ -204,7 +204,7 @@ inside `MatTabNavBar` sections.
 
 ```mockitdown device="desktop" title="Settings" url="https://console.acme.io/settings" appearance="both" source="true"
 import AngularMaterial
-import "angular-material/shell"
+import "angular-material/shell" as material
 
 AdminShell(active: "Settings") {
   VStack(alignment: .leading, spacing: 16) {
@@ -250,7 +250,7 @@ an extended `MatFab`.
 
 ```mockitdown device="phone" title="Contacts" source="true"
 import AngularMaterial
-import "angular-material/shell"
+import "angular-material/shell" as material
 
 VStack(alignment: .stretch, spacing: 0) {
   MatToolbar("Contacts", menu: true) {
@@ -363,7 +363,7 @@ fields, a `MatCalendar` and a `MatTimepicker`.
 
 ```mockitdown device="desktop" title="Schedule" url="https://console.acme.io/customers/ana-lima" appearance="both" width="1100" height="720"
 import AngularMaterial
-import "angular-material/shell"
+import "angular-material/shell" as material
 
 AdminShell(active: "Customers") {
   VStack(alignment: .leading, spacing: 16) {

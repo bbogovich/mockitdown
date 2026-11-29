@@ -32,7 +32,7 @@ The desktop as the Finder draws it: the menu bar with *File* pulled down, the st
 icon-view window (its icon on the desktop is greyed because it is open), a floppy and the Trash.
 
 ```mockitdown pack="mac-classic" title="Finder" source="true"
-import "mac-classic/desk"
+import "mac-classic/desk" as desk
 
 SystemMenuBar {
   Menu("File", open: true) {
@@ -83,7 +83,7 @@ tracks with a white thumb, and the grow box (#5) sits where they meet. The windo
 title bar, empty scroll bars, no boxes.
 
 ```mockitdown pack="mac-classic" title="Document window"
-import "mac-classic/desk"
+import "mac-classic/desk" as desk
 
 SystemMenuBar {
   Menu("File")
@@ -251,7 +251,7 @@ menu — Calculator, Note Pad and Alarm Clock, reusable components from `mac-cla
 the document.
 
 ```mockitdown pack="mac-classic" device="tablet" title="PaintBox" source="true"
-import "mac-classic/desk"
+import "mac-classic/desk" as desk
 
 SystemMenuBar {
   Menu("File")

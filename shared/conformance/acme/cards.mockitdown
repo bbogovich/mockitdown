@@ -1,0 +1,29 @@
+// Library `acme` (R-IMP-007): a Card, a Row, and a Panel whose body uses acme's own Card.
+struct Card: View {
+  var title: String = "Acme"
+  var body: some View {
+    VStack(alignment: .leading, spacing: 2) {
+      Text(title).font(.headline)
+      Text("by Acme").font(.caption)
+    }
+    .padding(8)
+  }
+}
+
+struct Row: View {
+  var body: some View {
+    HStack(spacing: 6) {
+      Image(systemName: "star")
+      Text("Acme row")
+    }
+  }
+}
+
+struct Panel: View {
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Panel").font(.caption)
+      Card(title: "In panel")
+    }
+  }
+}

@@ -1,8 +1,8 @@
 """Component imports (R-IMP-001, R-IMP-002, R-IMP-003, R-IMP-006): loading component files, the import
 map, nested imports and cycles, and module imports that load no file.
 
-Each test names the test case (TC-n) and the clauses it verifies. R-IMP-004.TC-1 (libraries) is queued
-with #77; R-IMP-005.TC-1 is in test_render.py.
+Each test names the test case (TC-n) and the clauses it verifies. R-IMP-004.TC-1 and R-IMP-007.TC-1
+(libraries) are in test_libraries.py; R-IMP-005.TC-1 is in test_render.py.
 """
 
 import contextlib
@@ -80,7 +80,8 @@ class NestedImportTests(TempDirTest):
     """R-IMP-003 TC-1."""
 
     def test_nested_imports_depth_first(self):  # TC-1 (C1)
-        self.write("lib/a.mockitdown", 'import "b"\n' + struct("A", "from-a") + struct("Same", "same-a"))
+        # `./b` keeps b in a's library `lib` (R-IMP-007.C1), so a's `Same` replaces b's (R-IMP-004.C1).
+        self.write("lib/a.mockitdown", 'import "./b"\n' + struct("A", "from-a") + struct("Same", "same-a"))
         self.write("lib/b.mockitdown", struct("B", "from-b") + struct("Same", "same-b"))
         r = self.render('import SwiftUI\nimport "lib/a"\nVStack {\n  A()\n  B()\n  Same()\n}')
         self.assertIn("from-a", r.html)

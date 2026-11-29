@@ -1,5 +1,5 @@
 // Reusable Angular Material components for the angular-material pack page.
-// Imported with:  import "angular-material/shell"
+// Imported with:  import "angular-material/shell" as material
 
 import AngularMaterial
 

@@ -54,7 +54,13 @@ export type Node =
 // --- declarations --------------------------------------------------------------------------------
 
 /** `import SwiftUI` (a pack module) or `import "path/to/file.mockitdown"` (components). */
-export interface Import { module: string | null; path: string | null; loc: Location; start?: number; end?: number }
+/**
+ * `import SwiftUI` (a pack module) or `import "path/to/file.mockitdown"` (components), the latter optionally
+ * renamed: `import "acme/cards" as Acme` (R-LANG-003.C8); `alias` is the library name given with `as`.
+ */
+export interface Import {
+  module: string | null; path: string | null; alias?: string | null; loc: Location; start?: number; end?: number;
+}
 
 /** A top-level `@Screen(...)` directive (other attributes are parsed and dropped). */
 export interface Attribute { name: string; args: Arg[]; loc: Location; start?: number; end?: number }

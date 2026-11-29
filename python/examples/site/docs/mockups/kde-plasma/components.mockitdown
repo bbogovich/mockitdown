@@ -1,5 +1,5 @@
 // Reusable KDE Plasma building blocks for the kde-plasma pack page.
-// Import with:  import "kde-plasma/components"
+// Import with:  import "kde-plasma/components" as plasma
 
 import Kirigami
 

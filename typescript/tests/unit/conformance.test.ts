@@ -2,7 +2,8 @@
 //
 // Every case is run the way the corpus was generated (R-REPO-004.C9): no source path, no asset or
 // pack paths, the import map {"": "."} resolved against shared/conformance/ (its component files
-// are registered under "components/…"). For every case:
+// are registered under "components/…", and the library cases' under "acme/…", "contoso/…" and
+// "my-lib/…"). For every case:
 //
 //   evaluates  the source parses (or fails with the expected syntax error) and the evaluation stage
 //              reproduces <name>.diag.json: the pack lineage and every diagnostic that arises before
@@ -17,7 +18,7 @@ import { describe, it } from "node:test";
 import { CONF, setup } from "./helpers.js";
 
 const core = setup();
-core.registerComponentFiles(join(CONF, "components"), "components");
+for (const dir of ["components", "acme", "contoso", "my-lib"]) core.registerComponentFiles(join(CONF, dir), dir);
 
 interface Expected {
   packs: string[];

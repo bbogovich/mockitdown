@@ -1,0 +1,9 @@
+// libraries: a name that is not an identifier, an ambiguous Card, a missing qualified component (R-IMP-007)
+import "acme/cards"
+import "contoso/cards"
+import "my-lib/tags"
+VStack {
+  Card()
+  acme.Nope()
+  Tag()
+}

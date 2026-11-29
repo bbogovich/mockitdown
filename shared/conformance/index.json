@@ -2213,6 +2213,14 @@
       "area": "import"
     },
     {
+      "name": "import-libraries",
+      "area": "import"
+    },
+    {
+      "name": "import-library-alias",
+      "area": "import"
+    },
+    {
       "name": "import-inline-overrides",
       "area": "import"
     },
@@ -2938,6 +2946,10 @@
     },
     {
       "name": "diag-import-missing",
+      "area": "diag"
+    },
+    {
+      "name": "diag-import-libraries",
       "area": "diag"
     },
     {

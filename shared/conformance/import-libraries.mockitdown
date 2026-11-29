@@ -1,0 +1,9 @@
+// two libraries declaring Card, called qualified; Row and Panel unqualified (R-IMP-007)
+import "acme/cards"
+import "contoso/cards"
+VStack(alignment: .leading, spacing: 8) {
+  acme.Card(title: "Vendor")
+  contoso.Card(title: "Ours")
+  Row()
+  acme.Panel()
+}

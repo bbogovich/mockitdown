@@ -1,5 +1,5 @@
 // Reusable pieces of the black-and-white Macintosh desktop for the mac-classic page.
-// Import with:  import "mac-classic/desk"
+// Import with:  import "mac-classic/desk" as desk
 
 import MacClassic
 

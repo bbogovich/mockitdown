@@ -1,0 +1,11 @@
+// Library `contoso` (R-IMP-007): a Card with the name of acme's.
+struct Card: View {
+  var title: String = "Contoso"
+  var body: some View {
+    HStack(spacing: 6) {
+      Text(title).bold()
+      Text("by Contoso")
+    }
+    .padding(8)
+  }
+}

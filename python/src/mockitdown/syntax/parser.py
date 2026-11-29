@@ -3,7 +3,7 @@
 Grammar (informal; see the specification's language reference for the normative form)::
 
     module     := { import | attribute | struct | preview | statement }
-    import     := 'import' ( STRING | IDENT { '.' IDENT } )
+    import     := 'import' ( STRING [ 'as' IDENT ] | IDENT { '.' IDENT } )
     attribute  := '@' IDENT [ '(' args ')' ]            -- top level: a directive such as @Screen
     struct     := 'struct' IDENT [ ':' IDENT { ',' IDENT } ] '{' { property } '}'
     property   := { '@' IDENT | modifier-kw } ('var'|'let') IDENT [ ':' type ] [ '=' expr ] [ block ]
@@ -106,11 +106,17 @@ class Parser:
             parts = s.value
             if len(parts) != 1 or not isinstance(parts[0], str):
                 raise self.error("an import path cannot contain interpolation", s)
-            return A.Import(path=parts[0], loc=tok.location)
+            alias = None
+            if self.at("IDENT", "as"):  # R-LANG-003.C8
+                self.next()
+                alias = self.expect("IDENT", "a library name").value
+            return A.Import(path=parts[0], alias=alias, loc=tok.location)
         name = self.expect("IDENT", "a module name or a quoted path").value
         while self.at("DOT"):
             self.next()
             name += "." + self.expect("IDENT", "a module name").value
+        if self.at("IDENT", "as"):  # R-LANG-003.C9
+            raise self.error("only a file import can be renamed with `as`")
         return A.Import(module=name, loc=tok.location)
 
     def parse_preview(self) -> list[A.Node]:

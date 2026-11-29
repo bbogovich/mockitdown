@@ -72,8 +72,9 @@ VStack(spacing: 16) {
 
 ## Importing a component library
 
-Put shared components in a file under an import directory (this site uses `docs/mockups`, set by
-the extension's `import_paths`) and import it by path; `.mockitdown` is appended when missing:
+Put shared components in a file the import map reaches (this site maps every path to `docs/mockups`
+with the extension's `imports: {"": docs/mockups}`) and import it by path; `.mockitdown` is appended
+when missing:
 
 ```swift
 import "shared/kpi"      // docs/mockups/shared/kpi.mockitdown
@@ -113,12 +114,38 @@ HStack(spacing: 12) {
 .frame(width: 560)
 ```
 
+## Libraries and qualified names
+
+Every import belongs to a library, named by the first segment of its path (`shared/kpi` is the library
+`shared`; a leading `@` is dropped, so `@acme/cards` is `acme`) or by `as`. Two libraries may declare
+components of the same name without replacing one another; write `Library.Name` to choose one, as
+Swift qualifies a type by its module:
+
+```swift
+import "acme/cards"
+import "contoso/cards" as Co
+
+acme.Card(title: "Vendor")
+Co.Card(title: "Ours")
+Row()                 // only acme declares Row: no prefix needed
+```
+
+A plain `Card()` here is an error naming both libraries. A library name must be an identifier, so a
+path such as `kde-plasma/components` is imported with `as` (`import "kde-plasma/components" as plasma`);
+without it its components are still reachable by their plain names. Inside a library's own components,
+a plain name means that library's component first, so a library keeps working when another library
+with overlapping names is imported beside it. A `./` or `../` import belongs to the library of the file
+that imports it.
+
 ## Resolution rules
 
 - `import "path"` is resolved against the directory of the file that contains the import (for
-  libraries importing libraries), then each directory in `import_paths`.
+  libraries importing libraries), then through the import map (`imports`).
 - Libraries may import other libraries; each file is loaded once (cycles are ignored).
-- A struct declared in the block replaces an imported one of the same name.
+- A plain name is, in order: a struct declared in the block, the calling component's own library's,
+  then the one library that declares it.
+- A struct declared in the block replaces an imported one of the same name; within one library, a later
+  file's struct replaces an earlier one's (with a warning); across libraries nothing is replaced.
 - Top-level views in a library file are ignored (with a warning) — libraries only declare.
 - Packs can be added the same way: a site can ship its own design pack in a directory listed in
   the extension's `pack_paths` (`<dir>/<id>/pack.json` + `pack.css`).

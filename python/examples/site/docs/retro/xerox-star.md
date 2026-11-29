@@ -28,7 +28,7 @@ its commands (#4), and the message line where Star prompts the user (#5).
 
 ```mockitdown source="true" chrome="none" title="Star desktop"
 import XeroxStar
-import "xerox-star/star"
+import "xerox-star/star" as star
 
 VStack(alignment: .stretch, spacing: 0) {
   MessageLine {
@@ -138,7 +138,7 @@ header carries the sheet's `Done`, `Cancel` and `Defaults` commands.
 
 ```mockitdown source="true" chrome="none" title="Paragraph properties" width="900" height="560"
 import XeroxStar
-import "xerox-star/star"
+import "xerox-star/star" as star
 
 Desktop {
   VStack {
@@ -212,7 +212,7 @@ message line repeats the prompt.
 
 ```mockitdown source="true" chrome="none" title="Confirm delete" width="760" height="420" appearance="both"
 import XeroxStar
-import "xerox-star/star"
+import "xerox-star/star" as star
 
 VStack(alignment: .stretch, spacing: 0) {
   MessageLine {

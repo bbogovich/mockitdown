@@ -1,7 +1,8 @@
 /**
  * Evaluator: syntax tree → resolved {@link Screen} (port of `mockitdown.evaluate`).
  *
- * It selects the pack, loads imported component files, instantiates user `struct` views, expands
+ * It selects the pack, loads imported component files into their libraries (`libraries.ts`), instantiates
+ * user `struct` views, expands
  * `ForEach`/`if`/`let`, interpolates strings and maps call arguments onto element attributes.
  * Problems are reported to a {@link Diagnostics}; evaluation always completes, substituting an
  * `unknown` view for anything it cannot resolve.
@@ -10,6 +11,7 @@
 import { loadComponent } from "./components.js";
 import { locationDir, resolveImport, type ImportMap } from "./imports.js";
 import { Diagnostics, Location, MockitdownError, MockitdownSyntaxError } from "./diagnostics.js";
+import { ambiguousMessage, isIdentifier, Libraries, libraryName, missingMessage, notIdentifierMessage } from "./libraries.js";
 import { CallValue, EnumValue, Modifier, Screen, Thunk, View, ViewList, type Value } from "./model.js";
 import type { ImportResolver } from "./options.js";
 import type { ElementDef, Pack, PackRegistry } from "./packs/registry.js";
@@ -37,11 +39,14 @@ export class Env {
   readonly parent: Env | null;
   /** In edit mode, the ordinal of the innermost ForEach, if or struct call evaluating here (R-EDIT-004.C5). */
   derived: string;
+  /** The library of the struct whose body is evaluated here, null for the block (R-IMP-007.C5). */
+  library: string | null;
 
   constructor(parent: Env | null = null, values?: Map<string, Value>) {
     this.vars = new Map(values ?? []);
     this.parent = parent;
     this.derived = parent !== null ? parent.derived : "";
+    this.library = parent !== null ? parent.library : null;
   }
 
   lookup(name: string): [boolean, Value] {
@@ -63,6 +68,11 @@ export class Env {
     return env;
   }
 }
+
+/** A struct as a node of the self-embedding search: its library (null for the block's own) and name. */
+type StructKey = string;
+const structKey = (library: string | null, name: string): StructKey => JSON.stringify([library, name]);
+const keyParts = (key: StructKey): [string | null, string] => JSON.parse(key) as [string | null, string];
 
 /** Where `import "path"` statements are resolved (R-IMP-002, `imports.ts`). */
 export interface ImportContext {
@@ -96,12 +106,16 @@ export class Evaluator {
   readonly default_pack: string;
   readonly pack_override: string | null;
   readonly imports: ImportContext;
-  readonly structs = new Map<string, A.StructDecl>();
+  /** The block's structs and those of each loaded library (R-IMP-007). */
+  readonly libraries = new Libraries();
+  /** Component files loaded in this mockup, by resolved location, and the libraries each joined. */
+  private readonly loaded = new Map<string, A.Module>();
+  private readonly joined = new Set<string>();
   pack: Pack | null = null;
   depth = 0;
-  /** Per struct name: the cycle it reaches itself through, or null (R-EVAL-005.C10). */
-  private readonly cycles = new Map<string, string[] | null>();
-  private readonly cyclesReported = new Set<string>();
+  /** Per struct: the cycle it reaches itself through (by struct name), or null (R-EVAL-005.C10). */
+  private readonly cycles = new Map<StructKey, string[] | null>();
+  private readonly cyclesReported = new Set<StructKey>();
   used_components: string[] = [];
   /** True while rendering the implicit preview of a declarations-only block. */
   preview = false;
@@ -137,8 +151,8 @@ export class Evaluator {
   evaluate(module: A.Module): Screen {
     const meta = this.directives(module);
     this.pack = this.selectPack(module, meta);
-    this.loadImports(module.imports, this.imports.base_dir, new Set());
-    for (const s of module.structs) this.structs.set(s.name, s);
+    this.loadImports(module.imports, this.imports.base_dir, null, module.source);
+    for (const s of module.structs) this.libraries.declare(s);
     if (this.edit) {
       this.ordinals = viewNodeOrdinals(module);
       for (const s of module.structs) this.foreignDone.add(s);
@@ -201,7 +215,16 @@ export class Evaluator {
     }
   }
 
-  private loadImports(imports: readonly A.Import[], baseDir: string | null, seen: Set<string>): void {
+  /** Every struct name of the mockup (the libraries' in load order, then the block's). */
+  structNames(): string[] {
+    return this.libraries.names();
+  }
+
+  /**
+   * Load file imports depth first (R-IMP-003), each into its library (R-IMP-007.C1, C3); `importing` is
+   * the importing component file's library, null for the block.
+   */
+  private loadImports(imports: readonly A.Import[], baseDir: string | null, importing: string | null, blockSource = ""): void {
     for (const imp of imports) {
       if (imp.path === null) continue;
       const resolved = resolveImport(imp.path, baseDir, this.imports.imports, this.imports.resolver);
@@ -210,8 +233,16 @@ export class Evaluator {
         continue;
       }
       const { location: key, text } = resolved;
-      if (seen.has(key)) continue;
-      seen.add(key);
+      const library = libraryName(imp.path, imp.alias ?? null, importing, blockSource);
+      // Reachable unqualified only (R-IMP-007.C2).
+      if (!isIdentifier(library)) this.diags.warning(notIdentifierMessage(imp.path), imp.loc, "import");
+      const name = key.slice(key.lastIndexOf("/") + 1);
+      const known = this.loaded.get(key);
+      if (known !== undefined) {
+        // Loaded once (R-IMP-003.C2); imported again under another library name, it joins that one too.
+        this.join(key, known, library, name);
+        continue;
+      }
       let mod: A.Module;
       try {
         mod = loadComponent(key, text);
@@ -222,18 +253,26 @@ export class Evaluator {
         }
         throw e;
       }
-      this.loadImports(mod.imports, locationDir(key), seen);
-      const name = key.slice(key.lastIndexOf("/") + 1);
-      for (const s of mod.structs) {
-        const prev = this.structs.get(s.name);
-        if (prev && prev.source !== s.source) {
-          this.diags.warning(`struct ${s.name} from ${name} replaces an earlier definition`, s.loc, "import");
-        }
-        this.structs.set(s.name, s);
-      }
+      this.loaded.set(key, mod);
+      this.libraries.open(library);
+      this.loadImports(mod.imports, locationDir(key), library);
+      this.join(key, mod, library, name);
       if (mod.statements.length) {
         this.diags.warning(`${name}: top-level views in an imported file are ignored`,
           mod.statements[0].loc, "import");
+      }
+    }
+  }
+
+  /** Add a loaded file's structs to `library`, once per library (R-IMP-004.C1, C4). */
+  private join(location: string, mod: A.Module, library: string, name: string): void {
+    const key = `${location}\u0000${library}`;
+    if (this.joined.has(key)) return;
+    this.joined.add(key);
+    this.libraries.open(library);
+    for (const s of mod.structs) {
+      if (this.libraries.put(library, s)) {
+        this.diags.warning(`struct ${s.name} from ${name} replaces an earlier definition`, s.loc, "import");
       }
     }
   }
@@ -271,6 +310,8 @@ export class Evaluator {
     if (expr.kind === "Call") {
       const callee = expr.callee;
       if (callee.kind === "Member") {
+        const qualified = this.qualified(callee, env); // `acme.Card()` (R-IMP-007.C4)
+        if (qualified !== null) return this.callQualified(qualified[0], qualified[1], expr, env);
         const dotted = dottedName(callee, env);
         if (dotted !== null) return this.callView(dotted.replaceAll(".", ""), expr, env, dotted);
         return this.applyModifier(callee, expr, env);
@@ -280,6 +321,10 @@ export class Evaluator {
       return [];
     }
     if (expr.kind === "Member") {
+      const qualified = this.qualified(expr, env); // a bare `acme.Card`
+      if (qualified !== null) {
+        return this.callQualified(qualified[0], qualified[1], { kind: "Call", callee: expr, args: [], trailing: [], loc: expr.loc }, env);
+      }
       if (expr.base.kind === "Ident" && expr.base.name === "Color" && this.p.element("Color")) {
         return [this.mark(this.elementView("Color", { kind: "Call", callee: { kind: "Ident", name: "Color", loc: expr.loc },
           args: [{ label: null, value: { kind: "EnumCase", name: expr.name, loc: expr.loc } }], trailing: [], loc: expr.loc }, env),
@@ -291,7 +336,7 @@ export class Evaluator {
     if (expr.kind === "Ident") {
       const [found, val] = env.lookup(expr.name);
       if (found) return this.viewsFromValue(val, expr.loc);
-      if (this.structs.has(expr.name) || this.p.element(expr.name)) {
+      if (this.libraries.known(expr.name) || this.p.element(expr.name)) {
         return this.callView(expr.name, { kind: "Call", callee: expr, args: [], trailing: [], loc: expr.loc }, env);
       }
       this.diags.error(`unknown view or variable ${strRepr(expr.name)}`, expr.loc, "unknown");
@@ -323,10 +368,38 @@ export class Evaluator {
    * Resolve a call by R-EVAL-003.C1. `written` is a dotted name as written (C9): `name` is it joined,
    * and the view keeps the dotted name (C10).
    */
+  /**
+   * R-IMP-007.C4: the library and name of `L.Name` when `L` names a loaded library and is not a variable in
+   * scope (a variable shadows a library, as in Swift); else null.
+   */
+  private qualified(node: A.Node, env: Env): [string, string] | null {
+    if (node.kind === "Member" && node.base.kind === "Ident" && !node.base.binding) {
+      const lib = node.base.name;
+      if (this.libraries.isLibrary(lib) && !env.lookup(lib)[0]) return [lib, node.name];
+    }
+    return null;
+  }
+
+  /** Instantiate `library.name` (R-IMP-007.C4, C8), or report it missing with an `unknown` view. */
+  private callQualified(library: string, name: string, call: A.Call, env: Env): View[] {
+    const decl = this.libraries.qualified(library, name);
+    if (decl !== null) return this.instantiate(decl, call, env, library, `${library}.${name}`);
+    this.diags.error(missingMessage(library, name), call.loc, "unknown");
+    const v = this.mark(new View(`${library}.${name}`, "unknown", { loc: call.loc }), call, env);
+    v.children = this.trailingChildren(call, env);
+    return [v];
+  }
+
   private callView(name: string, call: A.Call, env: Env, written: string | null = null): View[] {
     if (name === "ForEach") return this.forEach(call, env);
-    const decl = this.structs.get(name);
-    if (decl) return this.instantiate(decl, call, env);
+    const struct = this.libraries.resolve(name, env.library); // R-IMP-007.C5
+    if (struct.decl !== null) return this.instantiate(struct.decl, call, env, struct.library, name);
+    if (struct.ambiguous.length) { // R-IMP-007.C6
+      this.diags.error(ambiguousMessage(name, struct.ambiguous), call.loc, "import");
+      const v = this.mark(new View(written || name, "unknown", { loc: call.loc }), call, env);
+      v.children = this.trailingChildren(call, env);
+      return [v];
+    }
     const [found, val] = env.lookup(name);
     if (found) return this.viewsFromValue(val, call.loc); // calling a view-typed property: `content()`
     if (this.p.element(name)) {
@@ -388,11 +461,19 @@ export class Evaluator {
 
   // --- self-embedding (R-EVAL-005.C10) ---------------------------------------------------------
 
-  /** The declared structs named in a struct's body, computed properties and property defaults, in source
-   *  order, counting branches that may never run. */
-  private structUses(decl: A.StructDecl): string[] {
+  /**
+   * The structs named in a struct's body, computed properties and property defaults, in source order,
+   * counting branches that may never run; a name resolves as it would inside that struct (R-IMP-007.C4,
+   * C5), so a struct calling another library's struct of its own name is no cycle.
+   */
+  private structUses(key: StructKey): StructKey[] {
+    const [library, structName] = keyParts(key);
+    const decl = this.libraries.lookup(library, structName);
     const props = new Set(decl.properties.map((p) => p.name));
-    const out: string[] = [];
+    const out: StructKey[] = [];
+    const use = (found: StructKey): void => {
+      if (!out.includes(found)) out.push(found);
+    };
     const walk = (node: unknown, callee = false): void => {
       if (node === null || typeof node !== "object") return;
       if (Array.isArray(node)) {
@@ -403,8 +484,18 @@ export class Evaluator {
       if (n.kind === "Ident") {
         const name = (n as unknown as A.Ident).name;
         // A bare name that is one of the struct's own properties is that property, not the struct.
-        if (this.structs.has(name) && (callee || !props.has(name)) && !out.includes(name)) out.push(name);
+        if (callee || !props.has(name)) {
+          const r = this.libraries.resolve(name, library);
+          if (r.decl !== null) use(structKey(r.library, name));
+        }
         return;
+      }
+      if (n.kind === "Member") {
+        const m = n as unknown as A.Member;
+        if (m.base.kind === "Ident" && !props.has(m.base.name) && this.libraries.isLibrary(m.base.name)) {
+          if (this.libraries.qualified(m.base.name, m.name) !== null) use(structKey(m.base.name, m.name));
+          return;
+        }
       }
       if (n.kind === "Call") {
         const c = n as unknown as A.Call;
@@ -420,23 +511,23 @@ export class Evaluator {
     return out;
   }
 
-  /** The path by which struct `name` reaches itself (`[S, T, S]`), or null; memoized per screen. */
-  private cycle(name: string): string[] | null {
+  /** The path by which a struct reaches itself (`[S, T, S]`, by struct name), or null; memoized per screen. */
+  private cycle(name: StructKey): string[] | null {
     const known = this.cycles.get(name);
     if (known !== undefined) return known;
-    const uses = new Map<string, string[]>();
-    const edges = (n: string): string[] => {
+    const uses = new Map<StructKey, StructKey[]>();
+    const edges = (n: StructKey): StructKey[] => {
       let e = uses.get(n);
       if (e === undefined) {
-        e = this.structUses(this.structs.get(n)!);
+        e = this.structUses(n);
         uses.set(n, e);
       }
       return e;
     };
-    let found: string[] | null = null;
+    let found: StructKey[] | null = null;
     const path = [name];
     const onPath = new Set([name]);
-    const visited = new Set<string>();
+    const visited = new Set<StructKey>();
     // Iterative depth-first search, so a long chain of structs cannot exhaust the stack.
     const stack = [edges(name)[Symbol.iterator]()];
     while (stack.length && found === null) {
@@ -456,15 +547,21 @@ export class Evaluator {
         stack.push(edges(next)[Symbol.iterator]());
       }
     }
-    this.cycles.set(name, found);
-    return found;
+    const names = found !== null ? found.map((k) => keyParts(k)[1]) : null;
+    this.cycles.set(name, names);
+    return names;
   }
 
-  private instantiate(decl: A.StructDecl, call: A.Call, env: Env): View[] {
-    const cycle = this.cycle(decl.name);
+  /**
+   * Instantiate a struct found in `library` (null: the block's own), recorded among the used components as
+   * `recorded`: `acme.Card` for a qualified call (R-IMP-007.C8).
+   */
+  private instantiate(decl: A.StructDecl, call: A.Call, env: Env, library: string | null, recorded: string): View[] {
+    const key = structKey(library, decl.name);
+    const cycle = this.cycle(key);
     if (cycle !== null) {
-      if (!this.cyclesReported.has(decl.name)) {
-        this.cyclesReported.add(decl.name);
+      if (!this.cyclesReported.has(key)) {
+        this.cyclesReported.add(key);
         this.diags.error(`struct ${decl.name} uses itself (${cycle.join(" → ")})`, call.loc, "recursion");
       }
       return [];
@@ -473,7 +570,7 @@ export class Evaluator {
       this.diags.error(`struct ${decl.name} nests too deeply`, call.loc, "recursion");
       return [];
     }
-    if (!this.used_components.includes(decl.name)) this.used_components.push(decl.name);
+    if (!this.used_components.includes(recorded)) this.used_components.push(recorded);
     const props = [...decl.properties];
     const byName = new Map(props.map((p) => [p.name, p]));
     const bound = new Map<string, Value>();
@@ -496,6 +593,7 @@ export class Evaluator {
       else this.diags.warning(`struct ${decl.name} has no property ${strRepr(label)}`, call.loc, "argument");
     }
     const senv = new Env();
+    senv.library = library; // the body resolves names in its own library first (R-IMP-007.C5)
     if (this.edit) {
       senv.derived = this.ordinal(call) || env.derived;
       this.noteForeign(decl);
@@ -701,7 +799,7 @@ export class Evaluator {
       case "Ident": {
         const [found, val] = env.lookup(expr.name);
         if (found) return val;
-        if (this.structs.has(expr.name) || this.element(expr.name)) return new ViewList(this.views(expr, env));
+        if (this.libraries.known(expr.name) || this.element(expr.name)) return new ViewList(this.views(expr, env));
         this.diags.error(`unknown name ${strRepr(expr.name)}`, expr.loc, "unknown");
         return null;
       }
@@ -807,17 +905,18 @@ export class Evaluator {
   /** Whether an expression's root is a view call (so a member call on it is a modifier). */
   private isViewExpr(expr: A.Node, env: Env): boolean {
     while (expr.kind === "Call" || expr.kind === "Member") {
+      if (this.qualified(expr.kind === "Call" ? expr.callee : expr, env) !== null) return true;
       const dotted = expr.kind === "Call" ? dottedName(expr.callee, env) : null;
       if (dotted !== null) {
         const joined = dotted.replaceAll(".", "");
-        return this.structs.has(joined) || joined === "ForEach" || this.element(joined);
+        return this.libraries.known(joined) || joined === "ForEach" || this.element(joined);
       }
       expr = expr.kind === "Call" ? expr.callee : expr.base;
     }
     if (expr.kind === "Ident") {
       const [found, val] = env.lookup(expr.name);
       if (found) return val instanceof Thunk || val instanceof ViewList;
-      return this.structs.has(expr.name) || this.element(expr.name);
+      return this.libraries.known(expr.name) || this.element(expr.name);
     }
     return false;
   }
@@ -826,7 +925,7 @@ export class Evaluator {
     const base = expr.base;
     if (base.kind === "Ident") {
       const [found] = env.lookup(base.name);
-      if (!found && !this.structs.has(base.name)) return new EnumValue(expr.name, base.name);
+      if (!found && !this.libraries.known(base.name)) return new EnumValue(expr.name, base.name);
     }
     const val = this.value(base, env);
     const name = expr.name;
@@ -855,12 +954,13 @@ export class Evaluator {
     }
     if (callee.kind === "Ident") {
       const n = callee.name;
-      if (this.structs.has(n) || n === "ForEach" || this.element(n)) return new ViewList(this.views(expr, env));
+      if (this.libraries.known(n) || n === "ForEach" || this.element(n)) return new ViewList(this.views(expr, env));
       const [found, val] = env.lookup(n);
       if (found && val instanceof Thunk) return new ViewList(this.runThunk(val));
       return new CallValue(n, args, kwargs);
     }
     if (callee.kind === "Member") {
+      if (this.qualified(callee, env) !== null) return new ViewList(this.views(expr, env)); // `acme.Card()` (R-IMP-007.C4)
       // `Badge.Ribbon("New")` (R-EVAL-003.C9)
       if (dottedName(callee, env) !== null && this.isViewExpr(expr, env)) return new ViewList(this.views(expr, env));
       // String / collection methods; otherwise a view with modifiers used as a value.
@@ -897,7 +997,7 @@ export class Evaluator {
         }
       }
       if (callee.base.kind === "Ident" && !env.lookup(callee.base.name)[0]
-        && !this.element(callee.base.name) && !this.structs.has(callee.base.name)) {
+        && !this.element(callee.base.name) && !this.libraries.known(callee.base.name)) {
         return new EnumValue(callee.name, callee.base.name, args, kwargs);
       }
       return new ViewList(this.views(expr, env));

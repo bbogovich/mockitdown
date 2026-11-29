@@ -17,6 +17,7 @@ Layout of ``shared/conformance/``::
     <name>.html                the expected HTML: RenderResult.html followed by one line feed
     <name>.diag.json           the expected result: {"packs": [...], "diagnostics": [...]}
     components/*.mockitdown    component libraries the import-* cases import
+    acme/, contoso/, my-lib/   the libraries of the library cases (R-IMP-007)
     edit/                      the edit corpus (R-EDIT-002), hand-written; never read or written here
 
 How a case is rendered (the harness every variant reproduces): no source path and no asset or pack
@@ -143,6 +144,56 @@ struct PillRow: View {
       StatusPill(text: "Away", color: .orange)
     }
   }
+}
+""",
+    "acme/cards.mockitdown": """\
+// Library `acme` (R-IMP-007): a Card, a Row, and a Panel whose body uses acme's own Card.
+struct Card: View {
+  var title: String = "Acme"
+  var body: some View {
+    VStack(alignment: .leading, spacing: 2) {
+      Text(title).font(.headline)
+      Text("by Acme").font(.caption)
+    }
+    .padding(8)
+  }
+}
+
+struct Row: View {
+  var body: some View {
+    HStack(spacing: 6) {
+      Image(systemName: "star")
+      Text("Acme row")
+    }
+  }
+}
+
+struct Panel: View {
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Panel").font(.caption)
+      Card(title: "In panel")
+    }
+  }
+}
+""",
+    "contoso/cards.mockitdown": """\
+// Library `contoso` (R-IMP-007): a Card with the name of acme's.
+struct Card: View {
+  var title: String = "Contoso"
+  var body: some View {
+    HStack(spacing: 6) {
+      Text(title).bold()
+      Text("by Contoso")
+    }
+    .padding(8)
+  }
+}
+""",
+    "my-lib/tags.mockitdown": """\
+// A library whose name, `my-lib`, is not an identifier (R-IMP-007.C2).
+struct Tag: View {
+  var body: some View { Text("tag") }
 }
 """,
 }
@@ -416,6 +467,13 @@ def import_cases() -> list[Case]:
         Case("import-inline-struct", "a struct declared in the block",
              'struct Hello: View {\n  var who: String = "World"\n  var body: some View { Text("Hello, \\(who)!") }\n}\n'
              'VStack { Hello(); Hello(who: "Ana") }', {"device": "fit"}),
+        Case("import-libraries", "two libraries declaring Card, called qualified; Row and Panel unqualified (R-IMP-007)",
+             'import "acme/cards"\nimport "contoso/cards"\nVStack(alignment: .leading, spacing: 8) {\n'
+             '  acme.Card(title: "Vendor")\n  contoso.Card(title: "Ours")\n  Row()\n  acme.Panel()\n}',
+             {"device": "fit"}),
+        Case("import-library-alias", "`import … as` names the library (R-IMP-007.C1)",
+             'import "acme/cards"\nimport "contoso/cards" as Co\nVStack(spacing: 8) {\n  Co.Card()\n  acme.Card()\n}',
+             {"device": "fit"}),
         Case("import-inline-overrides", "a struct in the block replaces an imported one",
              'import "components/pill"\nstruct StatusPill: View {\n  var text: String\n  var color: Color = .blue\n'
              '  var body: some View { Badge(text) }\n}\nStatusPill(text: "Local")', {"device": "fit"}),
@@ -933,6 +991,10 @@ def diag_cases() -> list[Case]:
         Case("diag-unknown-module", "an import naming no known pack", 'import NoSuchKit\nText("x")'),
         Case("diag-module-conflict", "a second pack import is ignored", 'import SwiftUI\nimport FluentUI\nText("x")'),
         Case("diag-import-missing", "a missing component file", 'import "components/nope"\nText("x")'),
+        Case("diag-import-libraries",
+             "libraries: a name that is not an identifier, an ambiguous Card, a missing qualified component (R-IMP-007)",
+             'import "acme/cards"\nimport "contoso/cards"\nimport "my-lib/tags"\nVStack {\n  Card()\n'
+             '  acme.Nope()\n  Tag()\n}'),
         Case("diag-import-relative", "a ./ import in a block with no importing file",
              'import "./components/pill"\nText("x")'),
         Case("diag-image-missing", "a local image with no asset paths", 'Image("photo.png").frame(width: 80, height: 60)'),

@@ -58,7 +58,7 @@ export function evaluate(source: string, options?: Partial<RenderOptions> | null
     edit: opts.edit,
   });
   const screen = ev.evaluate(module);
-  return { screen, diagnostics: diags, structs: [...ev.structs.keys()] };
+  return { screen, diagnostics: diags, structs: ev.structNames() };
 }
 
 /** CSS for the given pack ids (all known packs when null), their ancestors included once. */
