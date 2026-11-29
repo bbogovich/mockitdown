@@ -1,0 +1,46 @@
+// MediaPlayer on BeOS R5 playing a clip of waves on a beach, with its position slider and transport buttons and
+// the volume, while Pulse shows the load of the two processors; the Deskbar lists both applications.
+import BeOS
+
+Desktop {
+  DesktopIcon("Personal Edition", icon: "volume").position(x: 50, y: 34)
+  DesktopIcon("home", icon: "home").position(x: 140, y: 34)
+  DesktopIcon("Trash", icon: "trash").position(x: 230, y: 34)
+  Window("Pulse") {
+    BStatusBar("CPU 1", value: 0.62, currentValueLabel: "62%")
+    BStatusBar("CPU 2", value: 0.38, currentValueLabel: "38%")
+    HStack { BCheckBox("CPU 1", isOn: true); BCheckBox("CPU 2", isOn: true) }
+  }
+  .frame(width: 220, height: 140)
+  .position(x: 820, y: 330)
+  Window("waves.mpg") {
+    MenuBar { MenuTitle("File"); MenuTitle("View"); MenuTitle("Settings") }
+    Canvas {
+      Rectangle().fill("#7fb2e5").frame(width: 400, height: 240).position(x: 200, y: 120)
+      Rectangle().fill("#2f6f9f").frame(width: 400, height: 70).position(x: 200, y: 150)
+      Rectangle().fill("#e8d49a").frame(width: 400, height: 60).position(x: 200, y: 210)
+      Ellipse().fill("#fff2a8").frame(width: 46, height: 46).position(x: 320, y: 50)
+      Ellipse().fill("#ffffff").frame(width: 180, height: 14).position(x: 160, y: 182)
+    }
+    .frame(width: 400, height: 240)
+    BSlider("00:00:12:99", value: 0.32)
+    HStack(spacing: 6) {
+      BButton("<<")
+      BButton("Stop")
+      BButton("Play").defaultButton()
+      BButton(">>")
+      Spacer()
+      BSlider("Volume", value: 0.7).frame(width: 100)
+    }
+  }
+  .focused()
+  .frame(width: 430, height: 384)
+  .position(x: 420, y: 330)
+  Deskbar {
+    BeMenu()
+    DeskbarTray { Icon("mail"); DeskbarClock("10:15 AM") }
+    DeskbarItem("Tracker", icon: "tracker")
+    DeskbarItem("MediaPlayer", icon: "mediaplayer")
+    DeskbarItem("Pulse", icon: "pulse")
+  }
+}

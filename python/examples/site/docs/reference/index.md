@@ -68,6 +68,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [RISC OS 3](riscos.md) | Acorn RISC OS 3.11 desktop (1992), the Wimp on the Archimedes in mode 20: 640 × 512 in sixteen colours RISC OS 3.11 | `RISCOS`, `Acorn`, `Archimedes`, `Wimp` | 153 |
 | [Windows 3.1](win31.md) | Windows 3.1 / Windows for Workgroups 3.11 (Win16, Windows Default colour scheme) 3.11 | `Windows31`, `Win31`, `Win16` | 212 |
 | [Windows 95](win95.md) | Windows 95 · Win32 shell and common controls (Windows Standard colour scheme) Windows 95 (1995) | `Windows95`, `Win95`, `Win32` | 196 |
+| [BeOS R5](beos.md) | BeOS R5 (2000): the Tracker, the Deskbar and the Interface Kit's controls, in 32-bit colour BeOS R5 | `BeOS`, `BeAPI`, `InterfaceKit`, `Tracker` | 161 |
 | [Mac OS 9 (Platinum)](macos9.md) | Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) Mac OS 9.2 | `MacOS9`, `Platinum`, `MacOS8` | 174 |
 | [CDE (Solaris)](cde.md) | Common Desktop Environment 1.x on Solaris 2.6–9 · Motif 1.2/2.1 · dtwm CDE 1.3–1.5 (Solaris default palette) | `CDE`, `Motif`, `Solaris` | 186 |
 | [Mac OS X Aqua (2001)](aqua.md) | Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) Mac OS X 10.2 | `Aqua`, `MacOSX`, `Cheetah`, `Jaguar` | 189 |

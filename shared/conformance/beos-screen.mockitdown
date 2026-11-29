@@ -1,0 +1,50 @@
+// beos: BeOS R5: the desktop with the boot volume, home, bookmarks and the Trash, the home folder in a Tracker list view, the Applications folder in the icon view and the Deskbar (the gallery example beos-desktop)
+// The BeOS R5 desktop on the 1024 x 768 screen: the boot volume, home, two bookmarks and the Trash on the blue
+// desktop, the home folder open in a Tracker window's list view (Name, Size, Modified) with the focus, the
+// Applications folder behind it in the icon view, and the Deskbar at the top right: the BeOS logo of the Be
+// menu, the tray with the mail icon and the clock, and the Tracker running.
+import BeOS
+
+Desktop {
+  DesktopIcon("Personal Edition", icon: "volume").position(x: 50, y: 34)
+  DesktopIcon("home", icon: "home").position(x: 140, y: 34)
+  DesktopIcon("Welcome to BeOS", icon: "netpositive").position(x: 240, y: 34)
+  DesktopIcon("BeOS Cool Stuff", icon: "netpositive").position(x: 350, y: 34)
+  DesktopIcon("Trash", icon: "trash").position(x: 450, y: 34)
+  DesktopIcon("The World of Be", icon: "bookmark").position(x: 140, y: 104)
+  DesktopIcon("Register BeOS 5", icon: "bookmark").position(x: 250, y: 104)
+  TrackerWindow("Applications", subtitle: "12 items") {
+    MenuBar { MenuTitle("File"); MenuTitle("Window") }
+    TrackerIcon("BeMail", icon: "mail")
+    TrackerIcon("Clock", icon: "clock")
+    TrackerIcon("MediaPlayer", icon: "mediaplayer")
+    TrackerIcon("NetPositive", icon: "netpositive")
+    TrackerIcon("People", icon: "people")
+    TrackerIcon("Pulse", icon: "pulse")
+    TrackerIcon("StyledEdit", icon: "styled-edit")
+    TrackerIcon("Terminal", icon: "terminal")
+  }
+  .frame(width: 420, height: 230)
+  .position(x: 690, y: 250)
+  TrackerWindow("home", subtitle: "7 items") {
+    MenuBar { MenuTitle("File"); MenuTitle("Window"); MenuTitle("Attributes") }
+    Table {
+      TableColumn("Name"); TableColumn("Size"); TableColumn("Modified")
+      TableRow { Label("config", systemImage: "folder"); Text("-"); Text("Fri, Mar 24 2000, 07:15 PM") }
+      TableRow { Label("mail", systemImage: "folder"); Text("-"); Text("Sat, Mar 25 2000, 10:02 AM") }
+      TableRow { Label("people", systemImage: "folder"); Text("-"); Text("Sat, Mar 25 2000, 10:04 AM") }
+      TableRow { Label("queries", systemImage: "folder"); Text("-"); Text("Mon, Mar 27 2000, 09:30 AM") }
+      TableRow { Label("Desktop", systemImage: "folder"); Text("-"); Text("Mon, Mar 27 2000, 09:31 AM") }
+      TableRow { Label("Notes", systemImage: "doc"); Text("2 K"); Text("Tue, Mar 28 2000, 04:12 PM") }.selected()
+      TableRow { Label("Budget", systemImage: "doc"); Text("6 K"); Text("Wed, Mar 29 2000, 11:47 AM") }
+    }
+  }
+  .focused()
+  .frame(width: 480, height: 250)
+  .position(x: 330, y: 420)
+  Deskbar {
+    BeMenu()
+    DeskbarTray { Icon("mail"); DeskbarClock("7:17 PM") }
+    DeskbarItem("Tracker", icon: "tracker")
+  }
+}

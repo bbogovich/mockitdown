@@ -1,0 +1,24 @@
+// beos own elements: TrackerWindow, Window, Workspaces
+VStack(alignment: .leading, spacing: 12) {
+  TrackerWindow("home", subtitle: "3 items") {
+  MenuBar { MenuTitle("File"); MenuTitle("Window"); MenuTitle("Attributes") }
+  Table {
+    TableColumn("Name"); TableColumn("Size"); TableColumn("Modified")
+    TableRow { Label("config", systemImage: "folder"); Text("-"); Text("Fri, Mar 24 2000") }
+    TableRow { Label("mail", systemImage: "folder"); Text("-"); Text("Sat, Mar 25 2000") }
+    TableRow { Label("notes", systemImage: "doc"); Text("2 K"); Text("Mon, Mar 27 2000") }
+  }
+}
+.focused()
+.frame(width: 380, height: 160)
+  Window("StyledEdit") {
+  MenuBar { MenuTitle("File"); MenuTitle("Edit"); MenuTitle("Font") }
+  Text("Meeting at noon in the lab.")
+  Spacer()
+}
+.focused()
+.frame(width: 300, height: 140)
+  Workspaces()
+.frame(width: 200, height: 140)
+}
+.padding()

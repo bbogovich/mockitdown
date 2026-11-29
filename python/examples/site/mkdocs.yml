@@ -99,6 +99,7 @@ nav:
         - Acorn RISC OS 3 (1991): retro/riscos.md
         - Windows 3.1 (1992): retro/win31.md
         - Windows 95 (1995): retro/win95.md
+        - BeOS R5 (1995–2000): retro/beos.md
         - Mac OS 8–9, Platinum (1997): retro/macos9.md
         - Solaris CDE (1997): retro/cde.md
         - Mac OS X Aqua (2001): retro/aqua.md
@@ -152,6 +153,7 @@ nav:
           - RISC OS 3: reference/riscos.md
           - Windows 3.1: reference/win31.md
           - Windows 95: reference/win95.md
+          - BeOS R5: reference/beos.md
           - Mac OS 9 (Platinum): reference/macos9.md
           - CDE (Solaris): reference/cde.md
           - Mac OS X Aqua (2001): reference/aqua.md

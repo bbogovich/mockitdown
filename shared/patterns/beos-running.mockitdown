@@ -1,0 +1,74 @@
+// Applications running on BeOS R5: NetPositive, the web browser, has the focus (its tab yellow) with a page of
+// BeNews open; StyledEdit, the text editor, holds a to-do list behind it (its tab grey); the Be menu is open
+// from the BeOS logo, dropped to the left of the Deskbar, which lists the running applications below the tray.
+import BeOS
+
+Desktop {
+  DesktopIcon("Personal Edition", icon: "volume").position(x: 50, y: 34)
+  DesktopIcon("home", icon: "home").position(x: 140, y: 34)
+  DesktopIcon("Trash", icon: "trash").position(x: 230, y: 34)
+  Window("To do") {
+    MenuBar { MenuTitle("File"); MenuTitle("Edit"); MenuTitle("Font"); MenuTitle("Document") }
+    Text("Thursday")
+    Text("- Mount the Zip disk and back up home")
+    Text("- Try the OpenGL teapot demo")
+    Text("- Mail the photos to Anna with BeMail")
+    Text("- Install the BeOS 5 update from BeDepot")
+    Text("- Order a second CPU for the BeBox")
+    Spacer()
+  }
+  .variant("document")
+  .frame(width: 360, height: 230)
+  .position(x: 210, y: 500)
+  Window("BeNews: Welcome to BeOS 5") {
+    MenuBar { MenuTitle("File"); MenuTitle("Edit"); MenuTitle("Go"); MenuTitle("Bookmarks"); MenuTitle("View") }
+    HStack(spacing: 8) {
+      Icon("netpositive")
+      BTextControl("", text: "http://www.be.com/").frame(width: 300)
+      Icon("back")
+      Icon("forward")
+      Icon("stop")
+      Icon("home")
+      Spacer()
+    }
+    VStack(alignment: .leading, spacing: 8) {
+      Text("Welcome to BeOS 5").font(.title)
+      Text("BeOS 5 Personal Edition is free: download it, install it beside Windows and boot straight into the media OS.")
+      Link("Download BeOS 5 Personal Edition", destination: "http://www.be.com/")
+      Divider()
+      Text("BeNews").font(.headline)
+      Text("Thirty new applications reached BeDepot this week, among them a sound editor, a mail client and a game of Minesweeper.")
+      Link("Read more on BeDepot", destination: "http://www.bedepot.com/")
+      Text("Developers: the BeOS 5 SDK and the Be Book are on the CD and on the web.")
+      Spacer()
+    }
+    .padding(10)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .background(.paper)
+  }
+  .focused()
+  .frame(width: 560, height: 400)
+  .position(x: 480, y: 300)
+  Deskbar {
+    BeMenu(open: true) {
+      MenuItem("About BeOS")
+      MenuItem("Find…")
+      MenuItem("Show Replicants")
+      MenuItem("Configure Be Menu…")
+      Divider()
+      MenuItem("Restart")
+      MenuItem("Shut Down")
+      Divider()
+      MenuItem("Recent Documents").submenu()
+      MenuItem("Recent Applications").submenu()
+      Divider()
+      MenuItem("Applications", systemImage: "folder").submenu().highlighted()
+      MenuItem("Demos", systemImage: "folder").submenu()
+      MenuItem("Preferences", systemImage: "folder").submenu()
+    }
+    DeskbarTray { Icon("mail"); DeskbarClock("10:42 AM") }
+    DeskbarItem("Tracker", icon: "tracker")
+    DeskbarItem("NetPositive", icon: "netpositive")
+    DeskbarItem("StyledEdit", icon: "styled-edit")
+  }
+}

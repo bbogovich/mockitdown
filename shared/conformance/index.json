@@ -565,6 +565,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-beos",
+      "area": "pack"
+    },
+    {
       "name": "pack-bootstrap",
       "area": "pack"
     },
@@ -894,6 +898,18 @@
     },
     {
       "name": "pack-avalonia-own-8",
+      "area": "pack"
+    },
+    {
+      "name": "pack-beos-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-beos-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-beos-own-3",
       "area": "pack"
     },
     {
@@ -1823,6 +1839,10 @@
     {
       "name": "riscos-screen",
       "area": "riscos"
+    },
+    {
+      "name": "beos-screen",
+      "area": "beos"
     },
     {
       "name": "win1-screen",

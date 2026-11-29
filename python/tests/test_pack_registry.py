@@ -324,12 +324,13 @@ class CoreVocabularyTests(unittest.TestCase):
 LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
 LOGO_CSS = re.compile(r"Amiga[- ]key", re.I)
 #: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
-DRAWS_A_LOGO = {"amiga", "gem", "geos", "gsos", "mac-classic", "macos9", "riscos", "swiftui", "vista", "win95",
-                "winxp"}
+DRAWS_A_LOGO = {"amiga", "beos", "gem", "geos", "gsos", "mac-classic", "macos9", "riscos", "swiftui", "vista",
+                "win95", "winxp"}
 #: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
 #: operating-system packs whose logos the follow-up issues draw (#109–#128).
 NOTICES = {
     "amiga": "Amiga and the Amiga logo are trademarks of Amiga Corporation.",
+    "beos": "Be, BeOS and the BeOS logo are trademarks of ACCESS Co., Ltd.",
     "gem": "Atari, the Atari logo and Atari ST are trademarks of Atari Interactive, Inc.; GEM is a trademark of "
            "Digital Research, Inc.",
     "geos": "Commodore, the Commodore logo and Commodore 64 are trademarks of Commodore Corporation B.V.; GEOS is a "

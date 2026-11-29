@@ -1,0 +1,673 @@
+{
+  "id": "beos",
+  "name": "BeOS R5",
+  "framework": "BeOS R5 (2000): the Tracker, the Deskbar and the Interface Kit's controls, in 32-bit colour",
+  "version": "BeOS R5",
+  "trademarks": "Be, BeOS and the BeOS logo are trademarks of ACCESS Co., Ltd.",
+  "modules": [
+    "BeOS",
+    "BeAPI",
+    "InterfaceKit",
+    "Tracker"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "none",
+    "wide": "none",
+    "tablet": "none",
+    "phone": "none",
+    "window": "window"
+  },
+  "sizes": {
+    "desktop": [
+      1024,
+      768
+    ],
+    "wide": [
+      1024,
+      768
+    ],
+    "tablet": [
+      1024,
+      768
+    ],
+    "phone": [
+      1024,
+      768
+    ],
+    "window": [
+      480,
+      300
+    ]
+  },
+  "tokens": {
+    "light": {
+      "bg": "#336698",
+      "surface": "#d8d8d8",
+      "surface-2": "#ffffff",
+      "surface-3": "#e8e8e8",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#6b6b6b",
+      "border": "#989898",
+      "divider": "#989898",
+      "accent": "#0000e5",
+      "on-accent": "#ffffff",
+      "accent-soft": "#b8b8b8",
+      "danger": "#e70000",
+      "warning": "#ffcb00",
+      "success": "#00a000",
+      "info": "#1b528c",
+      "field-bg": "#ffffff",
+      "field-border": "#989898",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "3px",
+      "radius-m": "3px",
+      "radius-l": "4px",
+      "radius-xl": "4px",
+      "radius-pill": "4px",
+      "font": "\"Swis721 BT\", \"Swiss 721\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+      "font-mono": "\"Courier10 BT\", \"Courier 10 Pitch\", \"Courier New\", Courier, monospace",
+      "font-size": "12px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "22px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#d8d8d8",
+      "chrome-fg": "#000000",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "17px",
+      "fw-title": "700",
+      "fs-title2": "15px",
+      "fw-title2": "700",
+      "fs-title3": "13px",
+      "fw-title3": "700",
+      "fs-headline": "12px",
+      "fw-headline": "700",
+      "fs-subheadline": "12px",
+      "fw-subheadline": "400",
+      "fs-body": "12px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "11px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "10px",
+      "fw-overline": "700",
+      "color-red": "#e70000",
+      "color-orange": "#ff9900",
+      "color-yellow": "#ffcb00",
+      "color-green": "#00a000",
+      "color-mint": "#33cc99",
+      "color-teal": "#008080",
+      "color-cyan": "#3296ff",
+      "color-blue": "#1b528c",
+      "color-indigo": "#0000b5",
+      "color-purple": "#663399",
+      "color-pink": "#ff6699",
+      "color-brown": "#996633",
+      "color-gray": "#989898",
+      "chart-1": "#1b528c",
+      "chart-2": "#e70000",
+      "chart-3": "#00a000",
+      "chart-4": "#ffcb00",
+      "chart-5": "#3296ff",
+      "chart-6": "#663399",
+      "callout": "#e70000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffb0",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#0000b5",
+      "code-str": "#a00000",
+      "code-num": "#008080",
+      "code-comment": "#6b6b6b",
+      "code-fn": "#000000",
+      "code-type": "#1b528c",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#b8b8b8",
+      "map-land": "#e8e0c8",
+      "map-water": "#99bbdd",
+      "map-park": "#99cc88",
+      "map-road": "#ffffff",
+      "menubar-bg": "#dbdbdb",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#989898",
+      "menu-bg": "#dbdbdb",
+      "menu-fg": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#808080",
+      "menu-sep": "#989898",
+      "menu-sel": "#989898",
+      "on-menu-sel": "#000000",
+      "menu-shadow": "1px 1px 0 #6b6b6b",
+      "desktop": "#336698",
+      "tab-focus": "#ffcb00",
+      "tab-bg": "#e8e8e8",
+      "panel": "#d8d8d8",
+      "selection": "#b8b8b8",
+      "bevel-light": "#ffffff",
+      "bevel-dark": "#989898",
+      "frame-dark": "#6b6b6b",
+      "mark": "#1b528c",
+      "navigation": "#0000e5",
+      "status-bar": "#3296ff",
+      "scroll-track": "#c8c8c8",
+      "alert-strip": "#bdbdbd",
+      "be-blue": "#0000b5",
+      "be-red": "#e70000",
+      "bezel": "#2b2b2b",
+      "ink": "#000000",
+      "paper": "#ffffff"
+    },
+    "dark": {
+      "bg": "#336698",
+      "surface": "#d8d8d8",
+      "surface-2": "#ffffff",
+      "surface-3": "#e8e8e8",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#6b6b6b",
+      "border": "#989898",
+      "divider": "#989898",
+      "accent": "#0000e5",
+      "on-accent": "#ffffff",
+      "accent-soft": "#b8b8b8",
+      "danger": "#e70000",
+      "warning": "#ffcb00",
+      "success": "#00a000",
+      "info": "#1b528c",
+      "field-bg": "#ffffff",
+      "field-border": "#989898",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "3px",
+      "radius-m": "3px",
+      "radius-l": "4px",
+      "radius-xl": "4px",
+      "radius-pill": "4px",
+      "font": "\"Swis721 BT\", \"Swiss 721\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+      "font-mono": "\"Courier10 BT\", \"Courier 10 Pitch\", \"Courier New\", Courier, monospace",
+      "font-size": "12px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "22px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#d8d8d8",
+      "chrome-fg": "#000000",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "17px",
+      "fw-title": "700",
+      "fs-title2": "15px",
+      "fw-title2": "700",
+      "fs-title3": "13px",
+      "fw-title3": "700",
+      "fs-headline": "12px",
+      "fw-headline": "700",
+      "fs-subheadline": "12px",
+      "fw-subheadline": "400",
+      "fs-body": "12px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "11px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "10px",
+      "fw-overline": "700",
+      "color-red": "#e70000",
+      "color-orange": "#ff9900",
+      "color-yellow": "#ffcb00",
+      "color-green": "#00a000",
+      "color-mint": "#33cc99",
+      "color-teal": "#008080",
+      "color-cyan": "#3296ff",
+      "color-blue": "#1b528c",
+      "color-indigo": "#0000b5",
+      "color-purple": "#663399",
+      "color-pink": "#ff6699",
+      "color-brown": "#996633",
+      "color-gray": "#989898",
+      "chart-1": "#1b528c",
+      "chart-2": "#e70000",
+      "chart-3": "#00a000",
+      "chart-4": "#ffcb00",
+      "chart-5": "#3296ff",
+      "chart-6": "#663399",
+      "callout": "#e70000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffb0",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#0000b5",
+      "code-str": "#a00000",
+      "code-num": "#008080",
+      "code-comment": "#6b6b6b",
+      "code-fn": "#000000",
+      "code-type": "#1b528c",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#b8b8b8",
+      "map-land": "#e8e0c8",
+      "map-water": "#99bbdd",
+      "map-park": "#99cc88",
+      "map-road": "#ffffff",
+      "menubar-bg": "#dbdbdb",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#989898",
+      "menu-bg": "#dbdbdb",
+      "menu-fg": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#808080",
+      "menu-sep": "#989898",
+      "menu-sel": "#989898",
+      "on-menu-sel": "#000000",
+      "menu-shadow": "1px 1px 0 #6b6b6b",
+      "desktop": "#336698",
+      "tab-focus": "#ffcb00",
+      "tab-bg": "#e8e8e8",
+      "panel": "#d8d8d8",
+      "selection": "#b8b8b8",
+      "bevel-light": "#ffffff",
+      "bevel-dark": "#989898",
+      "frame-dark": "#6b6b6b",
+      "mark": "#1b528c",
+      "navigation": "#0000e5",
+      "status-bar": "#3296ff",
+      "scroll-track": "#c8c8c8",
+      "alert-strip": "#bdbdbd",
+      "be-blue": "#0000b5",
+      "be-red": "#e70000",
+      "bezel": "#2b2b2b",
+      "ink": "#000000",
+      "paper": "#ffffff"
+    }
+  },
+  "fonts": {
+    "plain": "body",
+    "bold": "headline",
+    "fixed": "body"
+  },
+  "glyphs": {
+    "beos-logo": "<path fill=\"#0000b5\" d=\"M-19 0h27.5v16h-27.5z\"/><path fill=\"#e70000\" d=\"M8.5 0h26.5v16h-26.5z\"/><text x=\"-5.2\" y=\"13.6\" fill=\"#ffffff\" font-family=\"&quot;Times New Roman&quot;, Times, serif\" font-size=\"15.5\" text-anchor=\"middle\">Be</text><text x=\"21.7\" y=\"13.6\" fill=\"#ffffff\" font-family=\"&quot;Times New Roman&quot;, Times, serif\" font-size=\"15.5\" text-anchor=\"middle\">OS</text>",
+    "volume": "<path fill=\"#9c9c9c\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 7.5l6-3 7 2.5-6 3z\"/><path fill=\"#6b6b6b\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 7.5v4l7 2.5v-4z\"/><path fill=\"#bdbdbd\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M8.5 10l6-3v4l-6 3z\"/><path fill=\"#e70000\" d=\"M3 9.2l3 1.1v2.2l-3-1.1z\"/><path fill=\"#ffffff\" d=\"M4 9.9h1v1.5h-1z\"/>",
+    "folder": "<path fill=\"#cc9933\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 4.5h5l1 1.5h7v8h-13z\"/><path fill=\"#ffcc66\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 7h13v7h-13z\"/>",
+    "home": "<path fill=\"#cc9933\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 4.5h5l1 1.5h7v8h-13z\"/><path fill=\"#ffcc66\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 7h13v7h-13z\"/><path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M6 13v-2.5l2-1.8 2 1.8v2.5z\"/><path fill=\"#e70000\" d=\"M5.3 10.6l2.7-2.5 2.7 2.5z\"/>",
+    "trash": "<path fill=\"#3d6b3d\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M3.5 4.5h9l-1 10h-7z\"/><path fill=\"#669966\" d=\"M5 6h1v7.5h-1z M7.5 6h1v7.5h-1z M10 6h1v7.5h-1z\"/><path fill=\"#9c9c9c\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 2.8h11v1.7h-11z\"/><path fill=\"#bdbdbd\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M6.5 1.5h3v1.3h-3z\"/>",
+    "document": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M3.5 1.5h6l3 3v10h-9z\"/><path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M9.5 1.5v3h3z\"/><path fill=\"#6b6b6b\" d=\"M5 7h6v0.8h-6z M5 9h6v0.8h-6z M5 11h4v0.8h-4z\"/>",
+    "application": "<path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 8l6.5-6.5 6.5 6.5-6.5 6.5z\"/><path fill=\"#3296ff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M4.5 8l3.5-3.5 3.5 3.5-3.5 3.5z\"/>",
+    "tracker": "<path fill=\"#cc9933\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 5.5h6l1 1.5h4v7h-11z\"/><path fill=\"#ffcc66\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 8h11v6h-11z\"/><path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M9 1.5h4.5v5h-4.5z\"/><path fill=\"#e70000\" d=\"M10 2.8h2.5v0.8h-2.5z M10 4.3h2.5v0.8h-2.5z\"/>",
+    "netpositive": "<circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"#3296ff\" stroke=\"#000\" stroke-width=\"0.8\"/><path fill=\"#00a000\" d=\"M4 4.5c1.5-0.5 3 0.5 2.5 2s-2 1.5-2 3-1.5 1-2-0.5c0-2 0.5-3.5 1.5-4.5z M9 8c1.5-1 3.5 0 3.5 1.5s-1.5 3-3 3-1.5-1.5-1.5-2.5 0-1.5 1-2z\"/>",
+    "styled-edit": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 2.5h8v12h-8z\"/><path fill=\"#6b6b6b\" d=\"M4 5h5v0.8h-5z M4 7h5v0.8h-5z M4 9h3v0.8h-3z\"/><path fill=\"#ffcb00\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M9 13l5-8.5 1.5 1-5 8.5-1.8 0.6z\"/><path fill=\"#e70000\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M13.6 4.5l0.7-1.2 1.5 1-0.7 1.2z\"/>",
+    "mediaplayer": "<path fill=\"#6b6b6b\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 3.5h13v9h-13z\"/><path fill=\"#1b528c\" d=\"M3 5h10v6h-10z\"/><path fill=\"#ffcb00\" d=\"M6.5 6l3.5 2-3.5 2z\"/><path fill=\"#bdbdbd\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M5 12.5h6v2h-6z\"/>",
+    "pulse": "<path fill=\"#2b2b2b\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 2.5h13v11h-13z\"/><path fill=\"#00d000\" d=\"M3.5 9h2v3h-2z M7 6h2v6h-2z M10.5 4h2v8h-2z\"/>",
+    "terminal": "<path fill=\"#bdbdbd\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 2.5h13v10h-13z\"/><path fill=\"#ffffff\" d=\"M3 4h10v7h-10z\"/><path fill=\"#000000\" d=\"M4 5.5l2 1.5-2 1.5z M7 8.5h3v0.8h-3z\"/><path fill=\"#989898\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M4.5 12.5h7v2h-7z\"/>",
+    "mail": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 4.5h13v8h-13z\"/><path fill=\"none\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 4.5l6.5 5 6.5-5\"/><path fill=\"#e70000\" d=\"M11 1.5h1v4h-1z\"/><path fill=\"#e70000\" d=\"M12 1.5h2.5v1.5h-2.5z\"/>",
+    "people": "<circle cx=\"8\" cy=\"5\" r=\"3\" fill=\"#ffcc99\" stroke=\"#000\" stroke-width=\"0.8\"/><path fill=\"#3296ff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 14.5c0-4 2.5-5.5 5.5-5.5s5.5 1.5 5.5 5.5z\"/>",
+    "preferences": "<path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 2.5h13v11h-13z\"/><path fill=\"#989898\" d=\"M3.5 5h9v1h-9z M3.5 10h9v1h-9z\"/><path fill=\"#3296ff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M6 3.5h2v4h-2z\"/><path fill=\"#e70000\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M9.5 8.5h2v4h-2z\"/>",
+    "query": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M3.5 1.5h6l3 3v10h-9z\"/><path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M9.5 1.5v3h3z\"/><path fill=\"#6b6b6b\" d=\"M5 7h6v0.8h-6z M5 9h6v0.8h-6z M5 11h4v0.8h-4z\"/><circle cx=\"9.5\" cy=\"9.5\" r=\"2.6\" fill=\"#ffffff\" stroke=\"#000\" stroke-width=\"1.2\"/><path fill=\"#000000\" d=\"M11.2 11.6l0.9-0.9 2.6 2.6-0.9 0.9z\"/>",
+    "bookmark": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 5l6.5 1.5v8l-6.5-1.5z\"/><path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M8 6.5l6.5-1.5v8l-6.5 1.5z\"/><path fill=\"#e70000\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M10.5 3.5h1.5v6l-0.75-0.8-0.75 0.8z\"/>",
+    "clock": "<circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"#ffffff\" stroke=\"#000\" stroke-width=\"0.8\"/><path fill=\"#000000\" d=\"M7.6 3.5h0.8v4.7h-0.8z M8 7.6l3 1.5-0.4 0.7-3-1.5z\"/>",
+    "alert-info": "<circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#3296ff\" stroke=\"#000\" stroke-width=\"0.8\"/><path fill=\"#ffffff\" d=\"M7 6.5h2v6h-2z M7 3.2h2v2h-2z\"/>",
+    "alert-idea": "<circle cx=\"8\" cy=\"6.5\" r=\"5\" fill=\"#ffee66\" stroke=\"#000\" stroke-width=\"0.8\"/><path fill=\"#bdbdbd\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M6 11h4v3.5h-4z\"/><path fill=\"#ff9900\" d=\"M7 4.5h2v4h-2z\"/>",
+    "alert-warning": "<path fill=\"#ffcb00\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M8 1l7.3 13.5h-14.6z\"/><path fill=\"#000000\" d=\"M7.1 5h1.8l-0.4 5.5h-1z M7.1 11.5h1.8v1.8h-1.8z\"/>",
+    "alert-stop": "<path fill=\"#e70000\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M5 1h6l4 4v6l-4 4h-6l-4-4v-6z\"/><path fill=\"#ffffff\" d=\"M3.5 7h9v2h-9z\"/>",
+    "back": "<path fill=\"#00a000\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 8l6-5.5v3.5h7v4h-7v3.5z\"/>",
+    "forward": "<path fill=\"#00a000\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M14.5 8l-6-5.5v3.5h-7v4h7v3.5z\"/>",
+    "stop": "<circle cx=\"8\" cy=\"8\" r=\"5.5\" fill=\"#989898\" stroke=\"#000\" stroke-width=\"0.8\"/>",
+    "check": "<path fill=\"#000000\" d=\"M2.5 8.5l1.5-1.5 2.5 2.5 5.5-6 1.5 1.5-7 7.5z\"/>",
+    "arrow-up": "<path fill=\"#000000\" d=\"M8 4.5l4 6h-8z\"/>",
+    "arrow-down": "<path fill=\"#000000\" d=\"M8 11.5l4-6h-8z\"/>",
+    "arrow-left": "<path fill=\"#000000\" d=\"M4.5 8l6-4v8z\"/>",
+    "arrow-right": "<path fill=\"#000000\" d=\"M11.5 8l-6-4v8z\"/>"
+  },
+  "period": {
+    "palette": "truecolor",
+    "icons": {
+      "doc": "document",
+      "doc.text": "document",
+      "doc.richtext": "document",
+      "note.text": "document",
+      "folder": "folder",
+      "folder.fill": "folder",
+      "app": "application",
+      "square.grid.2x2": "application",
+      "archivebox": "volume",
+      "externaldrive": "volume",
+      "internaldrive": "volume",
+      "opticaldisc": "volume",
+      "trash": "trash",
+      "house": "home",
+      "globe": "netpositive",
+      "safari": "netpositive",
+      "link": "netpositive",
+      "envelope": "mail",
+      "tray": "mail",
+      "paperplane": "mail",
+      "gear": "preferences",
+      "gearshape": "preferences",
+      "slider.horizontal.3": "preferences",
+      "info.circle": "alert-info",
+      "info": "alert-info",
+      "questionmark.circle": "alert-info",
+      "exclamationmark.triangle": "alert-warning",
+      "exclamationmark.circle": "alert-warning",
+      "lightbulb": "alert-idea",
+      "xmark.octagon": "alert-stop",
+      "xmark.circle": "alert-stop",
+      "person": "people",
+      "person.2": "people",
+      "person.crop.circle": "people",
+      "terminal": "terminal",
+      "pencil": "styled-edit",
+      "square.and.pencil": "styled-edit",
+      "play": "mediaplayer",
+      "play.fill": "mediaplayer",
+      "film": "mediaplayer",
+      "music.note": "mediaplayer",
+      "cpu": "pulse",
+      "arrow.uturn.left": "back",
+      "arrow.backward": "back",
+      "arrow.forward": "forward",
+      "stop": "stop",
+      "stop.fill": "stop",
+      "chart.bar": "pulse",
+      "clock": "clock",
+      "alarm": "clock",
+      "book": "bookmark",
+      "bookmark": "bookmark",
+      "chevron.left": "arrow-left",
+      "chevron.right": "arrow-right",
+      "chevron.up": "arrow-up",
+      "chevron.down": "arrow-down",
+      "arrow.left": "arrow-left",
+      "arrow.right": "arrow-right",
+      "arrow.up": "arrow-up",
+      "arrow.down": "arrow-down",
+      "minus": "arrow-left",
+      "plus": "arrow-right",
+      "checkmark": "check"
+    },
+    "iconFallback": "text",
+    "imagery": "photo"
+  },
+  "modifiers": {
+    "focused": {
+      "attr": "state",
+      "value": "focused"
+    },
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    },
+    "submenu": {
+      "attr": "kind",
+      "value": "submenu"
+    },
+    "defaultButton": {
+      "attr": "variant",
+      "value": "default"
+    }
+  },
+  "elements": {
+    "Desktop": {
+      "role": "canvas",
+      "doc": "The BeOS desktop: the blue background behind the windows, the Deskbar at its top right when left unpositioned; place DesktopIcons, windows and menus with .position(x:y:)",
+      "sample": "Desktop() {\n  DesktopIcon(\"Personal Edition\", icon: \"volume\").position(x: 50, y: 34)\n  DesktopIcon(\"Trash\", icon: \"trash\").position(x: 50, y: 100)\n  Window(\"home\") { Text(\"5 items\") }\n  .frame(width: 180, height: 90)\n  .position(x: 170, y: 150)\n  Deskbar {\n    BeMenu()\n    DeskbarTray { Icon(\"mail\"); DeskbarClock(\"7:17 PM\") }\n    DeskbarItem(\"Tracker\", icon: \"tracker\")\n  }\n}\n.frame(width: 330, height: 220)"
+    },
+    "Deskbar": {
+      "role": "vstack",
+      "doc": "The Deskbar at the top right of the screen: the Be menu (BeMenu, the BeOS logo) on top, the replicant tray with the clock (DeskbarTray) below it, then one DeskbarItem per running application",
+      "sample": "Deskbar() {\n  BeMenu()\n  DeskbarTray { Icon(\"mail\"); DeskbarClock(\"7:17 PM\") }\n  DeskbarItem(\"Tracker\", icon: \"tracker\")\n  DeskbarItem(\"NetPositive\", icon: \"netpositive\")\n}"
+    },
+    "BeMenu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "icon": "beos-logo",
+        "caret": false
+      },
+      "doc": "The Be menu: the BeOS logo at the top of the Deskbar; open: true drops its items to the left of the Deskbar (About BeOS, Find…, the folders Applications, Demos and Preferences with .submenu())",
+      "sample": "BeMenu(open: true) {\n  MenuItem(\"About BeOS\")\n  MenuItem(\"Find…\")\n  MenuItem(\"Show Replicants\")\n  Divider()\n  MenuItem(\"Restart\")\n  MenuItem(\"Shut Down\")\n  Divider()\n  MenuItem(\"Recent Documents\").submenu()\n  MenuItem(\"Recent Applications\").submenu()\n  Divider()\n  MenuItem(\"Applications\", systemImage: \"folder\").submenu()\n  MenuItem(\"Demos\", systemImage: \"folder\").submenu().highlighted()\n  MenuItem(\"Preferences\", systemImage: \"folder\").submenu()\n}"
+    },
+    "DeskbarTray": {
+      "role": "hstack",
+      "doc": "The replicant tray below the Be menu: a sunken strip holding the tray's icons at its left and the clock (DeskbarClock) at its right",
+      "sample": "DeskbarTray() { Icon(\"mail\"); DeskbarClock(\"7:17 PM\") }.frame(width: 140)"
+    },
+    "DeskbarClock": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "content": "7:17 PM"
+      },
+      "doc": "The Deskbar's clock, at the right of the tray"
+    },
+    "DeskbarItem": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "application"
+      },
+      "doc": "A running application in the Deskbar: its small icon and name (icon: tracker, netpositive, styled-edit, mediaplayer, pulse, terminal, people, mail, preferences); .selected() for the active one",
+      "sample": "DeskbarItem(\"Tracker\", icon: \"tracker\")"
+    },
+    "DesktopIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "document"
+      },
+      "doc": "An icon on the desktop: the 32-point icon over its name in white (icon: volume, home, folder, trash, bookmark, netpositive, document, application, query); .selected() inverts the name",
+      "sample": "DesktopIcon(\"Personal Edition\", icon: \"volume\").padding(8).background(.desktop)"
+    },
+    "Window": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "doc": "A BeOS window: its title in the tab at the top left, only as wide as the title, with the close box at the tab's left and the zoom box at its right; .focused() makes the tab yellow; the grey frame holds the content (a MenuBar first); .variant(\"document\") a white text area with a scroll bar",
+      "sample": "Window(\"StyledEdit\") {\n  MenuBar { MenuTitle(\"File\"); MenuTitle(\"Edit\"); MenuTitle(\"Font\") }\n  Text(\"Meeting at noon in the lab.\")\n  Spacer()\n}\n.focused()\n.frame(width: 300, height: 140)"
+    },
+    "TrackerWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "doc": "A Tracker window: the folder's name in the tab, the menu bar File, Window and Attributes, the files in the list view (a Table with the columns Name, Size and Modified) or as TrackerIcons; subtitle: the count of items at the bottom left beside the horizontal scroll bar",
+      "sample": "TrackerWindow(\"home\", subtitle: \"3 items\") {\n  MenuBar { MenuTitle(\"File\"); MenuTitle(\"Window\"); MenuTitle(\"Attributes\") }\n  Table {\n    TableColumn(\"Name\"); TableColumn(\"Size\"); TableColumn(\"Modified\")\n    TableRow { Label(\"config\", systemImage: \"folder\"); Text(\"-\"); Text(\"Fri, Mar 24 2000\") }\n    TableRow { Label(\"mail\", systemImage: \"folder\"); Text(\"-\"); Text(\"Sat, Mar 25 2000\") }\n    TableRow { Label(\"notes\", systemImage: \"doc\"); Text(\"2 K\"); Text(\"Mon, Mar 27 2000\") }\n  }\n}\n.focused()\n.frame(width: 380, height: 160)"
+    },
+    "TrackerIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "document"
+      },
+      "doc": "A file or folder in a Tracker window's icon view: the 32-point icon over its name; .selected() inverts the name",
+      "sample": "TrackerIcon(\"StyledEdit\", icon: \"styled-edit\")"
+    },
+    "MenuBar": {
+      "role": "toolbar",
+      "doc": "A window's menu bar across the top of its frame: MenuTitle children in black on the menu grey",
+      "sample": "MenuBar() { MenuTitle(\"File\"); MenuTitle(\"Edit\"); MenuTitle(\"Go\"); MenuTitle(\"Bookmarks\") }.frame(width: 300)"
+    },
+    "MenuTitle": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "menutitle"
+      },
+      "doc": "A menu's title in a window's menu bar; .highlighted() while its menu is open",
+      "sample": "MenuTitle(\"File\").highlighted()"
+    },
+    "BButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "variants": [
+        "default"
+      ],
+      "doc": "A BButton: rounded at its corners with the 3-D bevel; .defaultButton() (or variant default) outlines the default button in a darker frame",
+      "sample": "BButton(\"Defaults\").defaultButton()"
+    },
+    "BCheckBox": {
+      "role": "checkbox",
+      "params": [
+        "label"
+      ],
+      "doc": "A BCheckBox: a sunken white box, crossed with the blue-grey mark when on (isOn: true)",
+      "sample": "BCheckBox(\"Icon label background\", isOn: true)"
+    },
+    "BRadioButton": {
+      "role": "radio",
+      "params": [
+        "label"
+      ],
+      "doc": "A BRadioButton: a sunken round button, its centre the blue-grey mark when chosen (isOn: true)",
+      "sample": "BRadioButton(\"Click to Open\", isOn: true)"
+    },
+    "BTextControl": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "doc": "A BTextControl: its label at the left of a sunken white field (text:); .focused() draws the field's frame in the keyboard navigation blue",
+      "sample": "BTextControl(\"Name:\", text: \"Personal Edition\").frame(width: 260)"
+    },
+    "BMenuField": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "doc": "A BMenuField: its label at the left of a pop-up menu button showing the choice with a down arrow at its right",
+      "sample": "BMenuField(\"Colors:\", selection: \"16 Bits/Pixel\") { Text(\"8 Bits/Pixel\"); Text(\"16 Bits/Pixel\"); Text(\"32 Bits/Pixel\") }"
+    },
+    "BSlider": {
+      "role": "slider",
+      "params": [
+        "label"
+      ],
+      "doc": "A BSlider: a sunken bar filled to its value with a bevelled knob",
+      "sample": "BSlider(\"Volume\", value: 0.6).frame(width: 220)"
+    },
+    "BStatusBar": {
+      "role": "progress",
+      "params": [
+        "label"
+      ],
+      "doc": "A BStatusBar: its label above the bar at the left and its text at the right, the bar filled in blue",
+      "sample": "BStatusBar(\"Copying files\", value: 0.45, currentValueLabel: \"45%\").frame(width: 260)"
+    },
+    "BAlert": {
+      "role": "dialog",
+      "params": [
+        "message"
+      ],
+      "defaults": {
+        "variant": "alert",
+        "icon": "alert-info",
+        "severity": "info",
+        "buttons": [
+          "OK"
+        ],
+        "primary": "OK"
+      },
+      "doc": "A BAlert: its icon at the left on a darker strip (icon: alert-info, alert-idea, alert-warning, alert-stop, with severity info, idea, warning or stop), the message, the buttons at the bottom right; centred on the screen, inline: true draws it in place",
+      "sample": "BAlert(\"Are you sure you want to shut down?\", icon: \"alert-warning\", severity: \"warning\", inline: true, buttons: [\"Cancel\", \"Shut Down\"], primary: \"Shut Down\")"
+    },
+    "BTabView": {
+      "role": "tabs",
+      "defaults": {
+        "placement": "top"
+      },
+      "doc": "A BTabView: its tabs along the top, the chosen one joined to the panel below",
+      "sample": "BTabView() {\n  Tab(\"Fonts\") { Text(\"Plain font: Swis721 BT Roman\") }\n  Tab(\"Cache\") { Text(\"Cache size: 256 K\") }\n}\n.frame(width: 300, height: 90)"
+    },
+    "BListView": {
+      "role": "list",
+      "doc": "A BListView: rows on white in a sunken frame, the selected row grey",
+      "sample": "BListView() {\n  Row(\"Flip\")\n  Row(\"Icons\")\n  Row(\"Lissart\")\n  Row(\"SuperString\").selected()\n}\n.frame(width: 180)"
+    },
+    "BOutlineListView": {
+      "role": "tree",
+      "doc": "A BOutlineListView: a BListView whose items open and close with triangles",
+      "sample": "BOutlineListView() {\n  TreeItem(\"boot\", expanded: true) {\n    TreeItem(\"apps\")\n    TreeItem(\"home\", expanded: true) { TreeItem(\"config\"); TreeItem(\"mail\") }\n  }\n  TreeItem(\"Personal Edition\")\n}\n.frame(width: 200)"
+    },
+    "BScrollBar": {
+      "role": "slider",
+      "defaults": {
+        "variant": "scrollbar",
+        "orientation": "horizontal"
+      },
+      "doc": "A BScrollBar: a grey trough with arrows at both ends and a bevelled knob carrying three grip lines (orientation: horizontal or vertical)",
+      "sample": "BScrollBar(value: 0.3).frame(width: 220)"
+    },
+    "BColorControl": {
+      "role": "hstack",
+      "doc": "A BColorControl: the ramps of grey, red, green and blue in a sunken frame, the children (the Red, Green and Blue fields) at its right",
+      "sample": "BColorControl() {\n  VStack(alignment: .trailing, spacing: 4) {\n    BTextControl(\"Red:\", text: \"51\").frame(width: 110)\n    BTextControl(\"Green:\", text: \"102\").frame(width: 110)\n    BTextControl(\"Blue:\", text: \"152\").frame(width: 110)\n  }\n}"
+    },
+    "BBox": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "box"
+      },
+      "doc": "A BBox: an etched frame with its label on the top edge",
+      "sample": "BBox(\"Module settings\") {\n  Text(\"SuperString, by Jon Watte\")\n  BCheckBox(\"Fade Colors\")\n}\n.frame(width: 240)"
+    },
+    "Workspaces": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "Workspaces"
+      },
+      "doc": "The Workspaces window: the screen's nine workspaces as small desktops, the current one first; its children are small windows drawn in the first",
+      "sample": "Workspaces()\n.frame(width: 200, height: 140)"
+    }
+  }
+}

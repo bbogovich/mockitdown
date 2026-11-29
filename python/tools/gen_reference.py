@@ -59,7 +59,7 @@ WIREFRAME = ["sketch"]  # alternative wireframe looks of the core vocabulary, li
 KIND_TITLES = {"desktop": "Desktop", "web": "Web", "mobile": "Mobile"}
 # Retro packs in chronological order of the version they imitate (as in the example site's nav).
 RETRO = ["nls", "xerox-star", "lisa", "mac-classic", "gem", "win1", "geos", "win2", "amiga", "gsos", "nextstep", "riscos",
-         "win31", "win95", "macos9", "cde", "aqua", "winxp", "vista"]
+         "win31", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista"]
 
 STR = {"label": "Label", "title": "Title", "text": "Text", "content": "Content", "name": "Ana Lima",
        "message": "Message", "placeholder": "Placeholder", "header": "Header", "subtitle": "Subtitle",

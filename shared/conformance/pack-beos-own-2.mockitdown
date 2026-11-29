@@ -1,0 +1,51 @@
+// beos own elements: BTabView, BTextControl, BeMenu, Deskbar, DeskbarClock, DeskbarItem, DeskbarTray, Desktop, DesktopIcon, MenuBar, MenuTitle, TrackerIcon
+VStack(alignment: .leading, spacing: 12) {
+  BTabView() {
+  Tab("Fonts") { Text("Plain font: Swis721 BT Roman") }
+  Tab("Cache") { Text("Cache size: 256 K") }
+}
+.frame(width: 300, height: 90)
+  BTextControl("Name:", text: "Personal Edition").frame(width: 260)
+  BeMenu(open: true) {
+  MenuItem("About BeOS")
+  MenuItem("Find…")
+  MenuItem("Show Replicants")
+  Divider()
+  MenuItem("Restart")
+  MenuItem("Shut Down")
+  Divider()
+  MenuItem("Recent Documents").submenu()
+  MenuItem("Recent Applications").submenu()
+  Divider()
+  MenuItem("Applications", systemImage: "folder").submenu()
+  MenuItem("Demos", systemImage: "folder").submenu().highlighted()
+  MenuItem("Preferences", systemImage: "folder").submenu()
+}
+  Deskbar() {
+  BeMenu()
+  DeskbarTray { Icon("mail"); DeskbarClock("7:17 PM") }
+  DeskbarItem("Tracker", icon: "tracker")
+  DeskbarItem("NetPositive", icon: "netpositive")
+}
+  DeskbarClock()
+  DeskbarItem("Tracker", icon: "tracker")
+  DeskbarTray() { Icon("mail"); DeskbarClock("7:17 PM") }.frame(width: 140)
+  Desktop() {
+  DesktopIcon("Personal Edition", icon: "volume").position(x: 50, y: 34)
+  DesktopIcon("Trash", icon: "trash").position(x: 50, y: 100)
+  Window("home") { Text("5 items") }
+  .frame(width: 180, height: 90)
+  .position(x: 170, y: 150)
+  Deskbar {
+    BeMenu()
+    DeskbarTray { Icon("mail"); DeskbarClock("7:17 PM") }
+    DeskbarItem("Tracker", icon: "tracker")
+  }
+}
+.frame(width: 330, height: 220)
+  DesktopIcon("Personal Edition", icon: "volume").padding(8).background(.desktop)
+  MenuBar() { MenuTitle("File"); MenuTitle("Edit"); MenuTitle("Go"); MenuTitle("Bookmarks") }.frame(width: 300)
+  MenuTitle("File").highlighted()
+  TrackerIcon("StyledEdit", icon: "styled-edit")
+}
+.padding()

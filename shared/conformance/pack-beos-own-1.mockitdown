@@ -1,0 +1,39 @@
+// beos own elements: BAlert, BBox, BButton, BCheckBox, BColorControl, BListView, BMenuField, BOutlineListView, BRadioButton, BScrollBar, BSlider, BStatusBar
+VStack(alignment: .leading, spacing: 12) {
+  BAlert("Are you sure you want to shut down?", icon: "alert-warning", severity: "warning", inline: true, buttons: ["Cancel", "Shut Down"], primary: "Shut Down")
+  BBox("Module settings") {
+  Text("SuperString, by Jon Watte")
+  BCheckBox("Fade Colors")
+}
+.frame(width: 240)
+  BButton("Defaults").defaultButton()
+  BCheckBox("Icon label background", isOn: true)
+  BColorControl() {
+  VStack(alignment: .trailing, spacing: 4) {
+    BTextControl("Red:", text: "51").frame(width: 110)
+    BTextControl("Green:", text: "102").frame(width: 110)
+    BTextControl("Blue:", text: "152").frame(width: 110)
+  }
+}
+  BListView() {
+  Row("Flip")
+  Row("Icons")
+  Row("Lissart")
+  Row("SuperString").selected()
+}
+.frame(width: 180)
+  BMenuField("Colors:", selection: "16 Bits/Pixel") { Text("8 Bits/Pixel"); Text("16 Bits/Pixel"); Text("32 Bits/Pixel") }
+  BOutlineListView() {
+  TreeItem("boot", expanded: true) {
+    TreeItem("apps")
+    TreeItem("home", expanded: true) { TreeItem("config"); TreeItem("mail") }
+  }
+  TreeItem("Personal Edition")
+}
+.frame(width: 200)
+  BRadioButton("Click to Open", isOn: true)
+  BScrollBar(value: 0.3).frame(width: 220)
+  BSlider("Volume", value: 0.6).frame(width: 220)
+  BStatusBar("Copying files", value: 0.45, currentValueLabel: "45%").frame(width: 260)
+}
+.padding()
