@@ -197,10 +197,10 @@ R-REPO-002 | requirements | active | 0.13.7 r9 | REPO.1 | Shared assets are the 
 R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant after the move
 R-REPO-004 | requirements | active | 0.19.15 r12 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
-R-TOOL-002 | requirements | active | 0.13.5 r5 | WEB.4 | The outline: mockitdown-outline
-R-TOOL-003 | requirements | active | 0.19.1 r13 | WEB.4 | The composite designer and its test page
+R-TOOL-002 | requirements | active | pending r6 | WEB.4 | The outline: mockitdown-outline
+R-TOOL-003 | requirements | active | pending r14 | WEB.4 | The composite designer and its test page
 R-TOOL-004 | requirements | active | 0.13.10 r7 | WEB.4 | The gallery: mockitdown-gallery
-R-TOOL-005 | requirements | active | 0.13.10 r6 | WEB.4 | Drag and drop onto the outline and the view
+R-TOOL-005 | requirements | active | pending r7 | WEB.4 | Drag and drop onto the outline and the view
 R-TOOL-006 | requirements | active | 0.13.10 r5 | WEB.4 | New elements: sample arguments and first-text editing
 R-TOOL-007 | requirements | active | 0.13.18 r6 | WEB.4 | The inspector: mockitdown-inspector
 R-TOOL-008 | requirements | active | 0.13.18 r6 | WEB.4 | The code view: mockitdown-code
@@ -210,6 +210,7 @@ R-TOOL-011 | requirements | active | 0.19.3 r6 | WEB.5 | The canvas: mockitdown-
 R-TOOL-012 | requirements | active | 0.13.21 r5 | WEB.5 | Mockup frames: labels, moving, renaming and placement
 R-TOOL-013 | requirements | active | 0.14.0 r6 | WEB.5 | The active mockup and inactive previews
 R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas round trip
+R-TOOL-015 | requirements | draft | pending r1 | WEB.5 | New mockups from templates
 R-WEB-001 | requirements | active | 0.19.12 r10 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.19.12 r10 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.12.12 r7 | WEB.2 | Development server
@@ -217,4 +218,4 @@ R-WEB-004 | requirements | active | 0.19.17 r20 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.12.12 r6 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.12.15 r3 | WEB.1 | TypeScript release builds on GitHub
-R-WEB-008 | requirements | active | 0.19.2 r3 | WEB.2 | Designer demo and help pages
+R-WEB-008 | requirements | active | pending r4 | WEB.2 | Designer demo and help pages

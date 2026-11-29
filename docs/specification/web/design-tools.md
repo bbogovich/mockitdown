@@ -173,7 +173,7 @@ mockups A and B with B active lists both, B marked, and shows B's rows `VStack` 
 | C5 | A row with children MUST expand and collapse by its disclosure triangle and by Right and Left; Up and Down MUST move the selection between visible rows, Home and End to the first and last visible row, and typed characters MUST select the next visible row whose name starts with them. |
 | C6 | `expandTo(nodeId)` MUST expand the ancestors of every row of the node and scroll the first into view, and the outline MUST call it for each selected node whenever the session's selection changes and after its rows are rebuilt. |
 | C7 | Hovering a row MUST set the session's hovered node, and the row of a node hovered elsewhere MUST be highlighted. |
-| C8 | The outline MUST have two tabs, Elements (the tree) and Mockups, the latter listing the document's mockups by name in document order with the active one marked by `aria-current="true"`. |
+| C8 | The outline MUST have two tabs, Elements (the tree) and Mockups, the latter listing the document's mockups by name in document order with the active one marked by `aria-current="true"`, below an Add button (C16). |
 | C9 | `pages/editor.html` MUST also hold a `mockitdown-outline` that shares the editor's session. |
 | C10 | Rows of the first level MUST start expanded and deeper rows collapsed, and a row MUST keep its expansion when the rows are rebuilt while its nodes keep their ids. |
 | C11 | Right on an expanded row MUST select its first child and Left on a collapsed row or a row without children MUST select its parent row; characters typed within 600 milliseconds of each other MUST form one search, a new search starting after the current row. |
@@ -182,6 +182,7 @@ mockups A and B with B active lists both, B marked, and shows B's rows `VStack` 
 | C14 | The outline MUST rebuild its rows after every `change` of the active mockup other than a move and after an `active` notification, and MUST keep its last rows when the mockup does not evaluate. |
 | C15 | The outline MUST expose the properties `rows` (every row in document order) and `rendered` (a promise that resolves once the rows are up to date), the shadow parts `tabs`, `tab`, `tree`, `row`, `twisty`, `link`, `name`, `label`, `chip`, `mockups` and `mockup`, and the custom properties `--mkd-outline-selected-background` and `--mkd-outline-hover-background` for the row colours. |
 | V1 | On `pages/editor.html`, selecting the nested button in the editor expands the list and the card in the outline and selects and shows the button's row (F-19.AC3). |
+| C16 | Outside Preview mode the Mockups tab MUST show an Add button (`part="add-mockup"`, accessible name "Add mockup", a `+` and the text Add) above the list; activating it MUST dispatch a cancelable `mockitdown-new-mockup` event (bubbling, composed) and, when no listener cancels it, run `session.run('newMockup')`, adding a blank mockup (R-TOOL-012.C11); the designer cancels it and opens its template picker instead (R-TOOL-015.C4). |
 
 ---
 
@@ -322,13 +323,23 @@ Browser test (`typescript/tests/browser/designer-commands-menu.spec.mjs`, "TC-4"
 9. A mode change closes the menu; Code mode keeps the Commands button; in Preview mode the toolbar shows
    no Commands button and a right-click opens no menu.
 
+**R-TOOL-003.TC-5 — The left column's split**
+
+Browser test on `pages/designer.html` in a 1280 × 800 window: the split resizer sits between the
+outline and the gallery at half the left column's height, and `layout.left.split` is 0.5. Dragging it
+up by 100 CSS pixels shrinks the outline and grows the gallery by 100 pixels and changes
+`layout.left.split` accordingly; Down on the focused resizer moves the boundary 16 pixels down; dragging
+it to the column's top or bottom stops with 80 pixels left to the outline or the gallery. Setting
+`designer.layout = {left: {split: 0.25}}` places the boundary at a quarter of the column, a split of 2
+is clamped, and collapsing and expanding the left column keeps the split.
+
 **Realizes.** F-19, F-20, F-22
 
 | | Statement |
 |---|---|
 | C1 | The package MUST define the custom element `mockitdown-designer`, which owns a design session (its `session` property) that its components join (R-EDIT-006.C11). |
-| C2 | The designer's default layout MUST be a toolbar at the top, a left column of 240 CSS pixels holding the outline above the gallery, the view in the centre, a properties panel of 260 CSS pixels on the right, and a status bar at the bottom. |
-| C3 | The side panels MUST be resizable between 120 and 640 CSS pixels by dragging their inner edges and by Left and Right on them, and collapsible by a toggle each in the toolbar, and the designer MUST expose their sizes and collapsed states as its `layout` property `{left: {size, collapsed}, right: {size, collapsed}}`, which a host may read and set in part. |
+| C2 | The designer's default layout MUST be a toolbar at the top, a left column of 240 CSS pixels holding the outline above the gallery, split between them at half its height (C23), the view in the centre, a properties panel of 260 CSS pixels on the right, and a status bar at the bottom. |
+| C3 | The side panels MUST be resizable between 120 and 640 CSS pixels by dragging their inner edges and by Left and Right on them, and collapsible by a toggle each in the toolbar, and the designer MUST expose their sizes and collapsed states as its `layout` property `{left: {size, collapsed, split}, right: {size, collapsed}}` (`split` of C23), which a host may read and set in part. |
 | C4 | The designer MUST offer the named slots `toolbar`, `outline`, `gallery`, `view`, `inspector` and `status`; an element in a slot MUST replace that panel and join the designer's session, the designer setting its `session` property once its custom element is defined. |
 | C5 | `designer.open(json)` MUST accept JSON text or an object (written as JSON text first), read it with `readDesign` (R-EDIT-005.C2), start a new session over it whose active mockup is the one `view.active` names, else the first mockup, and resolve; it MUST reject with a `DesignOpenError` whose `errors` are those of `readDesign`, and keep the current document, when they are not empty. |
 | C6 | The `document` property MUST return what `toJSON()` returns and, when set, open the document as `open` does, throwing the `DesignOpenError` where `open` rejects. |
@@ -347,9 +358,10 @@ Browser test (`typescript/tests/browser/designer-commands-menu.spec.mjs`, "TC-4"
 | C19 | Outside Preview mode the toolbar MUST hold a Commands button (`part="commands"`, `aria-haspopup="menu"`, `aria-expanded` while the menu is open) that opens the commands menu (`part="command-menu"`, `role="menu"`) below it: one `menuitem` per entry of `session.commands` in its order (`data-command` its name), showing the entry's label (`part="command-label"`) and its shortcut (`part="command-shortcut"`, `Mod` shown as ⌘ on macOS and Ctrl elsewhere, ArrowUp and ArrowDown as ↑ and ↓), with a separator (`role="separator"`) between the selection commands, the mockup commands, the section commands, and undo and redo, and each entry `aria-disabled="true"` and not runnable while its `enabled` is false, recomputed each time the menu opens. |
 | C20 | A right-click (the `contextmenu` event), Shift+F10 or the ContextMenu key in the canvas or the outline, outside Preview mode and outside a text field, MUST open the same menu at the pointer (or below the first selected node — its outline row, its selection outline — for the keyboard), first selecting the node under the pointer when it is not already selected (on another mockup's frame, making that mockup active), and MUST suppress the browser's own menu there; a menu that would leave the window MUST open to the left of or above the point instead. |
 | C21 | The open menu MUST take the focus on its first enabled entry; Up and Down MUST move between enabled entries (wrapping), Home and End to the first and last, Enter, Space or a click MUST run the focused entry (a disabled one running nothing and leaving the menu open), and Esc, Tab, a click outside the menu or a mode change MUST close it, returning the focus to where it was, and the focus leaving the designer MUST close it where the focus went; running an entry MUST close the menu and call `session.run` with the entry's name, except as C22 says, the run being one undo step as R-EDIT-009 gives it. |
-| C22 | Wrap in Stack, Convert To… and Extract Component… MUST ask for their `{name}` in an inline prompt (`part="command-prompt"`) shown in place of the menu: a text field (`part="command-field"`) prefilled with the `value` of `session.commandChoices` (R-EDIT-009.C13) and suggesting its `choices` (a `datalist`), Enter running the command with the trimmed text, a refusal shown beside the field (`part="command-error"`) keeping the prompt open, and Esc cancelling; Copy and Cut MUST run as the designer's own copy and cut do, writing the clipboard; Paste MUST paste the text the designer copied or cut last, else the clipboard's; New Section MUST run as `designer.run('newSection')` does (R-TOOL-014.C14), opening the inline name field. |
+| C22 | Wrap in Stack, Convert To… and Extract Component… MUST ask for their `{name}` in an inline prompt (`part="command-prompt"`) shown in place of the menu: a text field (`part="command-field"`) prefilled with the `value` of `session.commandChoices` (R-EDIT-009.C13) and suggesting its `choices` (a `datalist`), Enter running the command with the trimmed text, a refusal shown beside the field (`part="command-error"`) keeping the prompt open, and Esc cancelling; Copy and Cut MUST run as the designer's own copy and cut do, writing the clipboard; Paste MUST paste the text the designer copied or cut last, else the clipboard's; New Section MUST run as `designer.run('newSection')` does (R-TOOL-014.C14), opening the inline name field; New Mockup MUST run as `designer.run('newMockup')` does, opening the template picker (R-TOOL-015.C4). |
 | V1 | On `pages/designer.html`, deleting the selected button fires one `mockitdown-change` with its text edits, and `toJSON()` returns the sample document with only that button's lines removed. |
 | V2 | On `pages/designer.html`, right-clicking a frame's element, choosing Extract Component… and accepting the prefilled `Component1` adds `struct Component1` to the mockup and replaces the element with `Component1()`, and one Undo restores the code. |
+| C23 | The boundary between the outline and the gallery MUST be a resizer (`part="split-resizer"`, `role="separator"`, `aria-orientation="horizontal"`, focusable, `aria-valuenow` the outline's share in percent): dragging it MUST move the boundary with the pointer, and Up and Down on it MUST move it by 16 CSS pixels; the outline's share of the column's height (`layout.left.split`, a number from 0 to 1, 0.5 by default) MUST be clamped so that the outline and the gallery each keep at least 80 CSS pixels, MUST be kept when the column is resized or collapsed and expanded, and MUST be set by a host through `layout` as C3 says, a value out of range clamped. |
 
 ---
 
@@ -491,6 +503,17 @@ lower third moves after it, its node id kept and selected, in one change. The se
 positions, checks through a `ForEach`, refusals, one change per drop) is also tested in
 `typescript/tests/unit/design-session.test.ts` with hand-written expectations.
 
+**R-TOOL-005.TC-3 — A drag selects no text**
+
+Browser test on `pages/designer.html`: the pointer is pressed on a gallery card in the lower left panel
+and moved, in steps, across the outline, the toolbar's labels and the canvas onto a container of the
+active mockup, then released. During the move and after the drop `document.getSelection()` is collapsed
+(its `toString()` is empty) and the root element's computed `user-select` is `none` while the drag runs
+and back to its former value after it; the element is inserted as C5 says. The same holds for an outline
+row dragged onto another row, and for a drag cancelled with Esc. A press on a card released without
+moving still selects the card's add behaviour of R-TOOL-004 (a click), and after the drag a double-click
+in the inspector's text field selects its word.
+
 **Realizes.** F-19
 
 | | Statement |
@@ -508,6 +531,7 @@ positions, checks through a `ForEach`, refusals, one change per drop) is also te
 | C10 | `session.isContainer(node, pack)` MUST be true for an element call other than a `ForEach` that already has statement children or whose element holds children in the pack (R-PACK-016.C16), and `session.childrenOf(parent)` MUST give the statement children a position's index counts (null: the top level). |
 | C11 | Only the editor showing the session's active mockup MUST take drops, and only a drag of the component's own session MUST be shown or dropped. |
 | C12 | The outline MUST mark the row of the position with `data-drop` (`before`, `inside` or `after`, followed by ` refused` when refused), and the editor MUST draw the outlined container and the bar as the shadow parts `drop-target` and `drop-bar`, the bar carrying `data-orientation`; allowed positions MUST be coloured by `--mkd-drop-color` (default `#2f80ed`) and refused ones by `--mkd-drop-refused-color` (default `#d93025`). |
+| C13 | While a drag of C7 is armed (pressed, not yet moved 4 CSS pixels) or running, no text of the document MUST become selected: the drag module MUST cancel `selectstart` in the document, MUST clear the document's selection when the drag begins, and MUST set `user-select: none` on the document's root element until the drag ends, restoring its previous value; pressing a drag source MUST still focus it, a press released without moving MUST still act as a click, and outside a drag text fields and the code view MUST select text as before. |
 
 ---
 

@@ -2,22 +2,22 @@
 id: R-TOOL-003
 title: The composite designer and its test page
 status: active
-version: 0.19.1
-rev: 13
+version: 0.20.0
+rev: 14
 page: WEB.4
 slot: reqs
 order: 3
-hash: a462797b0c8c
+hash: f095e3e639a3
 source: [SRC-12, SRC-13, SRC-16, SRC-24, SRC-25]
 realizes: [F-19, F-20, F-22]
 requires: [R-TOOL-001, R-TOOL-002]
 constrained_by: [A-WEB-5]
-refs: [R-EDIT-005, R-EDIT-006, R-EDIT-009, R-TOOL-004, R-TOOL-008, R-TOOL-009, R-TOOL-010, R-TOOL-011, R-TOOL-014]
+refs: [R-EDIT-005, R-EDIT-006, R-EDIT-009, R-TOOL-004, R-TOOL-008, R-TOOL-009, R-TOOL-010, R-TOOL-011, R-TOOL-014, R-TOOL-015]
 ---
 
 C1: The package MUST define the custom element `mockitdown-designer`, which owns a design session (its `session` property) that its components join (R-EDIT-006.C11).
-C2: The designer's default layout MUST be a toolbar at the top, a left column of 240 CSS pixels holding the outline above the gallery, the view in the centre, a properties panel of 260 CSS pixels on the right, and a status bar at the bottom.
-C3: The side panels MUST be resizable between 120 and 640 CSS pixels by dragging their inner edges and by Left and Right on them, and collapsible by a toggle each in the toolbar, and the designer MUST expose their sizes and collapsed states as its `layout` property `{left: {size, collapsed}, right: {size, collapsed}}`, which a host may read and set in part.
+C2: The designer's default layout MUST be a toolbar at the top, a left column of 240 CSS pixels holding the outline above the gallery, split between them at half its height (C23), the view in the centre, a properties panel of 260 CSS pixels on the right, and a status bar at the bottom.
+C3: The side panels MUST be resizable between 120 and 640 CSS pixels by dragging their inner edges and by Left and Right on them, and collapsible by a toggle each in the toolbar, and the designer MUST expose their sizes and collapsed states as its `layout` property `{left: {size, collapsed, split}, right: {size, collapsed}}` (`split` of C23), which a host may read and set in part.
 C4: The designer MUST offer the named slots `toolbar`, `outline`, `gallery`, `view`, `inspector` and `status`; an element in a slot MUST replace that panel and join the designer's session, the designer setting its `session` property once its custom element is defined.
 C5: `designer.open(json)` MUST accept JSON text or an object (written as JSON text first), read it with `readDesign` (R-EDIT-005.C2), start a new session over it whose active mockup is the one `view.active` names, else the first mockup, and resolve; it MUST reject with a `DesignOpenError` whose `errors` are those of `readDesign`, and keep the current document, when they are not empty.
 C6: The `document` property MUST return what `toJSON()` returns and, when set, open the document as `open` does, throwing the `DesignOpenError` where `open` rejects.
@@ -36,6 +36,7 @@ C18: The designer MUST take the attribute `help-href` and the property `helpHref
 C19: Outside Preview mode the toolbar MUST hold a Commands button (`part="commands"`, `aria-haspopup="menu"`, `aria-expanded` while the menu is open) that opens the commands menu (`part="command-menu"`, `role="menu"`) below it: one `menuitem` per entry of `session.commands` in its order (`data-command` its name), showing the entry's label (`part="command-label"`) and its shortcut (`part="command-shortcut"`, `Mod` shown as ⌘ on macOS and Ctrl elsewhere, ArrowUp and ArrowDown as ↑ and ↓), with a separator (`role="separator"`) between the selection commands, the mockup commands, the section commands, and undo and redo, and each entry `aria-disabled="true"` and not runnable while its `enabled` is false, recomputed each time the menu opens.
 C20: A right-click (the `contextmenu` event), Shift+F10 or the ContextMenu key in the canvas or the outline, outside Preview mode and outside a text field, MUST open the same menu at the pointer (or below the first selected node — its outline row, its selection outline — for the keyboard), first selecting the node under the pointer when it is not already selected (on another mockup's frame, making that mockup active), and MUST suppress the browser's own menu there; a menu that would leave the window MUST open to the left of or above the point instead.
 C21: The open menu MUST take the focus on its first enabled entry; Up and Down MUST move between enabled entries (wrapping), Home and End to the first and last, Enter, Space or a click MUST run the focused entry (a disabled one running nothing and leaving the menu open), and Esc, Tab, a click outside the menu or a mode change MUST close it, returning the focus to where it was, and the focus leaving the designer MUST close it where the focus went; running an entry MUST close the menu and call `session.run` with the entry's name, except as C22 says, the run being one undo step as R-EDIT-009 gives it.
-C22: Wrap in Stack, Convert To… and Extract Component… MUST ask for their `{name}` in an inline prompt (`part="command-prompt"`) shown in place of the menu: a text field (`part="command-field"`) prefilled with the `value` of `session.commandChoices` (R-EDIT-009.C13) and suggesting its `choices` (a `datalist`), Enter running the command with the trimmed text, a refusal shown beside the field (`part="command-error"`) keeping the prompt open, and Esc cancelling; Copy and Cut MUST run as the designer's own copy and cut do, writing the clipboard; Paste MUST paste the text the designer copied or cut last, else the clipboard's; New Section MUST run as `designer.run('newSection')` does (R-TOOL-014.C14), opening the inline name field.
+C22: Wrap in Stack, Convert To… and Extract Component… MUST ask for their `{name}` in an inline prompt (`part="command-prompt"`) shown in place of the menu: a text field (`part="command-field"`) prefilled with the `value` of `session.commandChoices` (R-EDIT-009.C13) and suggesting its `choices` (a `datalist`), Enter running the command with the trimmed text, a refusal shown beside the field (`part="command-error"`) keeping the prompt open, and Esc cancelling; Copy and Cut MUST run as the designer's own copy and cut do, writing the clipboard; Paste MUST paste the text the designer copied or cut last, else the clipboard's; New Section MUST run as `designer.run('newSection')` does (R-TOOL-014.C14), opening the inline name field; New Mockup MUST run as `designer.run('newMockup')` does, opening the template picker (R-TOOL-015.C4).
 V1: On `pages/designer.html`, deleting the selected button fires one `mockitdown-change` with its text edits, and `toJSON()` returns the sample document with only that button's lines removed.
 V2: On `pages/designer.html`, right-clicking a frame's element, choosing Extract Component… and accepting the prefilled `Component1` adds `struct Component1` to the mockup and replaces the element with `Component1()`, and one Undo restores the code.
+C23: The boundary between the outline and the gallery MUST be a resizer (`part="split-resizer"`, `role="separator"`, `aria-orientation="horizontal"`, focusable, `aria-valuenow` the outline's share in percent): dragging it MUST move the boundary with the pointer, and Up and Down on it MUST move it by 16 CSS pixels; the outline's share of the column's height (`layout.left.split`, a number from 0 to 1, 0.5 by default) MUST be clamped so that the outline and the gallery each keep at least 80 CSS pixels, MUST be kept when the column is resized or collapsed and expanded, and MUST be set by a host through `layout` as C3 says, a value out of range clamped.

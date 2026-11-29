@@ -2,12 +2,12 @@
 id: R-TOOL-005
 title: Drag and drop onto the outline and the view
 status: active
-version: 0.13.10
-rev: 6
+version: 0.20.0
+rev: 7
 page: WEB.4
 slot: reqs
 order: 5
-hash: 2fcfca24fb3e
+hash: ca58d2f48fae
 source: [SRC-12, SRC-14]
 realizes: [F-19]
 requires: [R-TOOL-004, R-TOOL-001, R-TOOL-002]
@@ -28,3 +28,4 @@ C9: The role rules of C4 MUST be those of the pack of the target component's las
 C10: `session.isContainer(node, pack)` MUST be true for an element call other than a `ForEach` that already has statement children or whose element holds children in the pack (R-PACK-016.C16), and `session.childrenOf(parent)` MUST give the statement children a position's index counts (null: the top level).
 C11: Only the editor showing the session's active mockup MUST take drops, and only a drag of the component's own session MUST be shown or dropped.
 C12: The outline MUST mark the row of the position with `data-drop` (`before`, `inside` or `after`, followed by ` refused` when refused), and the editor MUST draw the outlined container and the bar as the shadow parts `drop-target` and `drop-bar`, the bar carrying `data-orientation`; allowed positions MUST be coloured by `--mkd-drop-color` (default `#2f80ed`) and refused ones by `--mkd-drop-refused-color` (default `#d93025`).
+C13: While a drag of C7 is armed (pressed, not yet moved 4 CSS pixels) or running, no text of the document MUST become selected: the drag module MUST cancel `selectstart` in the document, MUST clear the document's selection when the drag begins, and MUST set `user-select: none` on the document's root element until the drag ends, restoring its previous value; pressing a drag source MUST still focus it, a press released without moving MUST still act as a click, and outside a drag text fields and the code view MUST select text as before.

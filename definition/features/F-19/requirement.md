@@ -2,12 +2,12 @@
 id: F-19
 title: Visual mockup editing components
 status: active
-version: 0.14.0
-rev: 6
+version: 0.20.0
+rev: 7
 page: FEAT.3
 slot: features
 order: 4
-hash: 4d5304b49847
+hash: a8f0c771e23a
 family: design-tools
 source: [SRC-8, SRC-12, SRC-13, SRC-21]
 requires: [F-17, F-21]
@@ -48,3 +48,7 @@ AC9: Each command of C19 can be undone and redone, and after undo the selection 
 AC10: Elements copied from the design tools paste into a Markdown fence as mockitdown code that renders them.
 C23: A duplicated element's identifier is its original's followed by `-copy`, numbered when that is taken, and the designer renames it afterwards.
 AC11: Duplicating an element whose identifier is `ok` gives a copy whose identifier is `ok-copy`, and a second duplicate of the original gives `ok-copy-2`.
+C24: Dragging an element from the gallery, the outline or the view never selects text in the page; text can still be selected in fields and in the code view when nothing is being dragged.
+C25: The outline and the gallery share the left column, and the boundary between them can be moved to give either more room; its position is kept with the rest of the designer's layout.
+AC12: Dragging a gallery card across the page onto the canvas inserts the element and leaves no text of the page selected.
+AC13: Moving the boundary between the outline and the gallery, by pointer or keyboard, resizes both, and the layout the designer reports holds the new position.

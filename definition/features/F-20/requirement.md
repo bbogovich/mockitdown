@@ -2,12 +2,12 @@
 id: F-20
 title: Infinite canvas of named mockups
 status: active
-version: 0.14.0
-rev: 5
+version: 0.20.0
+rev: 6
 page: FEAT.3
 slot: features
 order: 5
-hash: c14efe1a49ef
+hash: 237e4fb7290b
 family: design-tools
 source: [SRC-8, SRC-12, SRC-15, SRC-18, SRC-21]
 requires: [F-19]
@@ -37,3 +37,5 @@ C12: Sections can be added and deleted on the canvas; deleting a section leaves 
 AC8: A section added around a mockup and then deleted leaves the canvas as it was, and each step can be undone.
 AC9: Duplicating a mockup named `Inbox` gives `Inbox-copy`, and duplicating `Inbox` again gives `Inbox-copy-2`.
 N1: C6 (one JSON file, `.mkdesign`) and C10 (one module of the mockitdown package, no browser needed) are deliberate constraints of the product, not implementation hints: they keep an implementer from adding a database, a second format or a framework for a document that tools must read without the designer (SRC-18#answers).
+C13: The Mockups list has an Add button; a new mockup — from it, from the commands or from the host — is chosen from templates of common app layouts for the active mockup's pack (the example patterns the gallery shows for that pack), with a blank mockup offered first for the rare empty start.
+AC10: Pressing Add in the Mockups list and choosing the Sign-in form template adds a mockup holding the sign-in form in the active mockup's pack and makes it active; choosing Blank adds an empty one; Esc adds nothing.
