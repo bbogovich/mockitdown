@@ -64,9 +64,9 @@ AliasIcon("Letters", kind: "folder")
 
 ### `AppleMenu`
 
-The Apple menu at the left: the six-colour striped glyph (a neutral shape standing in for the logo, ADR-16); open: true shows the desk accessories
+The Apple menu at the left, titled with the rainbow Apple logo (the six stripes masked by the logo's SVG, ADR-16.D1); open: true shows the desk accessories
 
-<p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>icon: &quot;circle&quot;</code></p>
+<p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>icon: &quot;appleLogo&quot;</code></p>
 
 ```mockitdown pack="gsos" device="fit" source="true"
 AppleMenu(open: true) {
@@ -99,7 +99,7 @@ ApplicationIcon("Title")
 
 ### `BootScreen`
 
-The boot screen on the screen device: the striped glyph above the welcome text, a ProgressBar, and the loaded extensions' ExtensionIcon along the lower left
+The boot screen on the screen device: the rainbow Apple logo above the welcome text, a ProgressBar, and the loaded extensions' ExtensionIcon along the lower left
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>title: &quot;Welcome to the IIGS&quot;</code>, <code>variant: &quot;boot&quot;</code></p>
 
@@ -182,15 +182,15 @@ The Control Panel NDA window: a list of ControlPanelItem at the left, the select
 ControlPanel() {
   HStack(alignment: .top, spacing: 12) {
     ListControl {
-      ControlPanelItem("General", icon: "gear").selected()
-      ControlPanelItem("Monitor", icon: "square")
-      ControlPanelItem("Sound", icon: "speaker")
-      ControlPanelItem("Mouse", icon: "app")
+      ControlPanelItem("General", icon: "general").selected()
+      ControlPanelItem("Monitor", icon: "monitor")
+      ControlPanelItem("Sound", icon: "sound")
+      ControlPanelItem("Mouse", icon: "mouse")
       ControlPanelItem("Keyboard", icon: "keyboard")
       ControlPanelItem("Clock", icon: "clock")
       ControlPanelItem("Printer", icon: "printer")
-      ControlPanelItem("Slots", icon: "square.grid.2x2")
-      ControlPanelItem("RAM", icon: "cube")
+      ControlPanelItem("Slots", icon: "slots")
+      ControlPanelItem("RAM", icon: "ram")
     }
     .frame(width: 130)
     VStack(alignment: .leading, spacing: 8) {
@@ -334,7 +334,7 @@ DocumentIcon("Title")
 
 A loaded extension's icon in the BootScreen's row (an icon name)
 
-<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;app&quot;</code></p>
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;general&quot;</code></p>
 
 ```mockitdown pack="gsos" device="fit" source="true"
 ExtensionIcon("speaker")
@@ -656,7 +656,7 @@ A tear-off tool palette (HyperCard's Tools and Navigation palettes): a narrow li
 ```mockitdown pack="gsos" device="fit" source="true"
 Palette("Tools") {
   Grid(columns: 3, spacing: 0) {
-    ToolButton("☞").selected(); ToolButton(icon: "app"); ToolButton(icon: "doc")
+    ToolButton("☞").selected(); ToolButton(icon: "buttonTool"); ToolButton(icon: "fieldTool")
     ToolButton("⬚"); ToolButton("◌"); ToolButton(icon: "pencil")
   }
 }

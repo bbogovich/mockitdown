@@ -337,6 +337,7 @@ NOTICES = {
            "Digital Research, Inc.",
     "geos": "Commodore, the Commodore logo and Commodore 64 are trademarks of Commodore Corporation B.V.; GEOS is a "
             "trademark of Berkeley Softworks.",
+    "gsos": "Apple, the Apple logo, Apple IIGS and GS/OS are trademarks of Apple Inc.",
     "lisa": "Apple, the Apple logo, Lisa, LisaWrite, LisaCalc, LisaDraw, LisaGraph, LisaList, LisaProject and ProFile "
             "are trademarks of Apple Inc.",
     "mac-classic": "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.",

@@ -70,10 +70,10 @@
    "params": [],
    "defaults": {
     "caret": false,
-    "icon": "circle"
+    "icon": "appleLogo"
    },
    "variants": [],
-   "doc": "The Apple menu at the left: the six-colour striped glyph (a neutral shape standing in for the logo, ADR-16); open: true shows the desk accessories",
+   "doc": "The Apple menu at the left, titled with the rainbow Apple logo (the six stripes masked by the logo's SVG, ADR-16.D1); open: true shows the desk accessories",
    "own": true,
    "sample": "AppleMenu(open: true) {\n  MenuItem(\"About the Finder...\")\n  Separator()\n  MenuItem(\"Calculator\")\n  MenuItem(\"Control Panel\")\n  MenuItem(\"Find File\")\n  MenuItem(\"Keyboard\")\n}",
    "variants_sample": null
@@ -105,7 +105,7 @@
     "variant": "boot"
    },
    "variants": [],
-   "doc": "The boot screen on the screen device: the striped glyph above the welcome text, a ProgressBar, and the loaded extensions' ExtensionIcon along the lower left",
+   "doc": "The boot screen on the screen device: the rainbow Apple logo above the welcome text, a ProgressBar, and the loaded extensions' ExtensionIcon along the lower left",
    "own": true,
    "sample": "BootScreen() {\n  ProgressBar(value: 0.6)\n  ExtensionIcon(\"speaker\")\n  ExtensionIcon(\"printer\")\n  ExtensionIcon(\"keyboard\")\n  ExtensionIcon(\"clock\")\n}\n.frame(width: 360, height: 240)",
    "variants_sample": null
@@ -168,7 +168,7 @@
    "variants": [],
    "doc": "The Control Panel NDA window: a list of ControlPanelItem at the left, the selected item's settings at the right",
    "own": true,
-   "sample": "ControlPanel() {\n  HStack(alignment: .top, spacing: 12) {\n    ListControl {\n      ControlPanelItem(\"General\", icon: \"gear\").selected()\n      ControlPanelItem(\"Monitor\", icon: \"square\")\n      ControlPanelItem(\"Sound\", icon: \"speaker\")\n      ControlPanelItem(\"Mouse\", icon: \"app\")\n      ControlPanelItem(\"Keyboard\", icon: \"keyboard\")\n      ControlPanelItem(\"Clock\", icon: \"clock\")\n      ControlPanelItem(\"Printer\", icon: \"printer\")\n      ControlPanelItem(\"Slots\", icon: \"square.grid.2x2\")\n      ControlPanelItem(\"RAM\", icon: \"cube\")\n    }\n    .frame(width: 130)\n    VStack(alignment: .leading, spacing: 8) {\n      Text(\"General\").bold()\n      RadioGroup(\"Display:\", items: [\"Color\", \"Monochrome\"], selection: 0)\n      CheckBox(\"Shift key caps lock\", isOn: true)\n      Slider(\"Cursor blink:\", value: 0.5)\n    }\n  }\n}\n.frame(width: 380)",
+   "sample": "ControlPanel() {\n  HStack(alignment: .top, spacing: 12) {\n    ListControl {\n      ControlPanelItem(\"General\", icon: \"general\").selected()\n      ControlPanelItem(\"Monitor\", icon: \"monitor\")\n      ControlPanelItem(\"Sound\", icon: \"sound\")\n      ControlPanelItem(\"Mouse\", icon: \"mouse\")\n      ControlPanelItem(\"Keyboard\", icon: \"keyboard\")\n      ControlPanelItem(\"Clock\", icon: \"clock\")\n      ControlPanelItem(\"Printer\", icon: \"printer\")\n      ControlPanelItem(\"Slots\", icon: \"slots\")\n      ControlPanelItem(\"RAM\", icon: \"ram\")\n    }\n    .frame(width: 130)\n    VStack(alignment: .leading, spacing: 8) {\n      Text(\"General\").bold()\n      RadioGroup(\"Display:\", items: [\"Color\", \"Monochrome\"], selection: 0)\n      CheckBox(\"Shift key caps lock\", isOn: true)\n      Slider(\"Cursor blink:\", value: 0.5)\n    }\n  }\n}\n.frame(width: 380)",
    "variants_sample": null
   },
   {
@@ -296,7 +296,7 @@
     "name"
    ],
    "defaults": {
-    "name": "app"
+    "name": "general"
    },
    "variants": [],
    "doc": "A loaded extension's icon in the BootScreen's row (an icon name)",
@@ -586,7 +586,7 @@
    "variants": [],
    "doc": "A tear-off tool palette (HyperCard's Tools and Navigation palettes): a narrow lined title bar with the close box and a small title over a grid of tool buttons",
    "own": true,
-   "sample": "Palette(\"Tools\") {\n  Grid(columns: 3, spacing: 0) {\n    ToolButton(\"☞\").selected(); ToolButton(icon: \"app\"); ToolButton(icon: \"doc\")\n    ToolButton(\"⬚\"); ToolButton(\"◌\"); ToolButton(icon: \"pencil\")\n  }\n}",
+   "sample": "Palette(\"Tools\") {\n  Grid(columns: 3, spacing: 0) {\n    ToolButton(\"☞\").selected(); ToolButton(icon: \"buttonTool\"); ToolButton(icon: \"fieldTool\")\n    ToolButton(\"⬚\"); ToolButton(\"◌\"); ToolButton(icon: \"pencil\")\n  }\n}",
    "variants_sample": null
   },
   {

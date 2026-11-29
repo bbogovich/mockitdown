@@ -195,7 +195,7 @@ test("TC-1: win1 shows the MS-DOS Executive desktop, Write and Paint running, an
 /** Geometry and computed styles of the gsos example and samples, read in the page. */
 function readGsos() {
   const box = (e) => e && (({ left, right, top, bottom }) => ({ left, right, top, bottom }))(e.getBoundingClientRect());
-  const example = document.querySelector('.pattern[data-pattern="gsos-finder-desktop"] mockitdown-mockup')?.shadowRoot;
+  const example = document.querySelector('.pattern[data-pattern="gsos-desktop"] mockitdown-mockup')?.shadowRoot;
   const sample = (name) => document.querySelector(`.element[data-name="${name}"] mockitdown-mockup`)?.shadowRoot;
   const desktopParts = (root) => {
     const desktop = root?.querySelector('.mkd-canvas[data-el="Desktop"]');
@@ -236,7 +236,7 @@ test("TC-1: gsos shows the desktop volumes, aliases and coloured icons (R-PACK-0
   const summary = await renderPack(page, "gsos");
   expect(summary.errors).toEqual([]);
   expect(summary.empty).toEqual([]);
-  expect(summary.patterns).toContain("gsos-finder-desktop");
+  expect(summary.patterns).toContain("gsos-desktop");
   // the samples are measured on the Elements tab, the example on the Examples tab (a hidden tab has no geometry)
   const samples = await page.evaluate(readGsos);
   await page.evaluate(() => window.packGallery.tab("examples"));
@@ -253,10 +253,10 @@ test("TC-1: gsos shows the desktop volumes, aliases and coloured icons (R-PACK-0
   expect(s.redFolder).toBe("rgb(221, 0, 51)");
   expect(s.exampleColoured.length).toBeGreaterThan(0);
   for (const [, fill] of s.exampleColoured) expect(fill).not.toBe("rgb(255, 255, 255)");
-  // C3: the Apple menu's six-colour stripes
+  // C3: the Apple menu's six-colour stripes, light green to blue, in colours of the Color menu
   // a stop with two positions computes as two stops of one colour
-  expect([...new Set(colours(s.logo))]).toEqual(["rgb(0, 187, 0)", "rgb(255, 255, 0)", "rgb(255, 136, 0)", "rgb(238, 0, 0)",
-    "rgb(187, 0, 187)", "rgb(0, 0, 238)"]);
+  expect([...new Set(colours(s.logo))]).toEqual(["rgb(17, 221, 0)", "rgb(255, 255, 0)", "rgb(255, 102, 0)", "rgb(221, 0, 51)",
+    "rgb(221, 34, 221)", "rgb(34, 34, 255)"]);
   expect(errors).toEqual([]);
 });
 
@@ -264,7 +264,7 @@ test("TC-1: gsos shows the desktop volumes, aliases and coloured icons (R-PACK-0
 function readGsosExamples() {
   const box = (e) => e && (({ left, right, top, bottom }) => ({ left, right, top, bottom }))(e.getBoundingClientRect());
   const root = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`)?.shadowRoot;
-  const desktop = root("gsos-finder-desktop");
+  const desktop = root("gsos-desktop");
   // elementFromPoint finds only what is in the viewport
   desktop?.host.scrollIntoView({ block: "center" });
   const windows = [...(desktop?.querySelectorAll('.mkd-card[data-el="FinderWindow"]') ?? [])];
@@ -281,7 +281,8 @@ function readGsosExamples() {
     windows: windows.length,
     back, front,
     frontOnTop: !!hit && hit.closest('.mkd-card[data-el="FinderWindow"]') === windows[1],
-    frontColumns: [...(windows[1]?.querySelectorAll(".mkd-table thead th") ?? [])].map((th) => th.textContent.trim()),
+    // innerText: the sort mark, hidden in GS/OS (the sorted column is underlined), is not read
+    frontColumns: [...(windows[1]?.querySelectorAll(".mkd-table thead th") ?? [])].map((th) => th.innerText.trim()),
     screen: box(desktop?.querySelector(".mkd-screen")),
     ruler: box(ruler),
     stops: [...(ruler?.querySelectorAll('[data-el="TabStop"]') ?? [])].map(box),
@@ -312,7 +313,7 @@ test("TC-1: gsos shows the Finder with a list window and three application mimic
   expect(summary.errors).toEqual([]);
   expect(summary.empty).toEqual([]);
   // the pack's own examples first (R-WEB-004.C33)
-  expect(summary.patterns.slice(0, 4)).toEqual(["gsos-finder-desktop", "gsos-word-processor", "gsos-card-stack", "gsos-paint"]);
+  expect(summary.patterns.slice(0, 5)).toEqual(["gsos-desktop", "gsos-running", "gsos-word-processor", "gsos-card-stack", "gsos-paint"]);
   await page.evaluate(() => window.packGallery.tab("examples"));
   const s = await page.evaluate(readGsosExamples);
 
@@ -2637,6 +2638,108 @@ test("TC-2: win2 shows the MS-DOS Executive with the Clock, Excel over Write, an
     });
     expect(menu).toEqual(light ? { bg: W2_RED, fg: W2_WHITE, popup: W2_CYAN } : { bg: W2_WHITE, fg: W2_BLACK, popup: W2_BLACK });
     await page.evaluate(() => window.packGallery.tab("examples"));
+  }
+  expect(errors).toEqual([]);
+});
+
+// gsos: GS/OS System 6.0.1 as the toastytech GS/OS screenshots show it (R-PACK-021 C15, C16; R-PACK-008.C10, C11)
+const GS_RAINBOW = ["rgb(17, 221, 0)", "rgb(255, 255, 0)", "rgb(255, 102, 0)", "rgb(221, 0, 51)", "rgb(221, 34, 221)", "rgb(34, 34, 255)"];
+
+/** Geometry and computed styles of the gsos system examples and the logo's places, read in the page. */
+function readGsosSystem() {
+  const box = (e) => e && (({ left, right, top, bottom, width, height }) => ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
+  const host = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`)?.shadowRoot;
+  /** A pseudo-element painting the logo: its stripes and its mask. */
+  const logo = (el, pseudo = "::before") => {
+    if (!el) return null;
+    const p = getComputedStyle(el, pseudo);
+    return { image: p.backgroundImage, mask: p.maskImage || p.webkitMaskImage, w: parseFloat(p.width), h: parseFloat(p.height) };
+  };
+  const screen = (r) => {
+    const frame = r?.querySelector(".mkd-frame");
+    if (!frame) return null;
+    frame.scrollIntoView({ block: "center" });
+    const desktop = frame.querySelector('.mkd-canvas[data-el="Desktop"]');
+    const menubar = desktop?.querySelector(':scope > .mkd-toolbar[data-el="MenuBar"]');
+    const cards = desktop ? [...desktop.querySelectorAll(':scope > .mkd-card')].map((w) => {
+      const b = box(w);
+      const probe = (x, y) => w.contains(r.elementFromPoint(x, y));
+      return { el: w.dataset.el, title: w.querySelector(".mkd-card__title")?.textContent, active: w.dataset.state !== "inactive", ...b,
+        onTop: probe(b.left + 20, b.top + 30) && probe(b.right - 20, b.bottom - 20) };
+    }) : [];
+    return {
+      frame: { clientWidth: frame.clientWidth, clientHeight: frame.clientHeight },
+      screen: box(frame.querySelector(".mkd-screen")),
+      desktopImage: desktop && getComputedStyle(desktop).backgroundImage,
+      menubar: box(menubar),
+      menus: menubar ? [...menubar.querySelectorAll(':scope > .mkd-menu:not([data-el="AppleMenu"])')].map((m) => m.textContent.trim()) : [],
+      apple: logo(menubar?.querySelector('.mkd-menu[data-el="AppleMenu"] .mkd-button__icon')),
+      appleFirst: menubar?.querySelector(":scope > .mkd-menu")?.dataset.el,
+      cards,
+      volumes: desktop ? desktop.querySelectorAll(':scope > .mkd-label:is([data-el="HardDisk"], [data-el="Disk35"], [data-el="Disk525"], [data-el="RamDisk"], [data-el="TrashIcon"])').length : 0,
+    };
+  };
+  const sample = (name) => document.querySelector(`.element[data-name="${name}"] mockitdown-mockup`)?.shadowRoot;
+  return {
+    desktop: screen(host("gsos-desktop")), running: screen(host("gsos-running")),
+    boot: logo(sample("BootScreen")?.querySelector('.mkd-card[data-el="BootScreen"] > .mkd-card__header')),
+    about: logo(sample("AboutBox")?.querySelector('.mkd-dialog[data-el="AboutBox"] .mkd-dialog__header')),
+  };
+}
+
+test("TC-2: gsos shows the Finder desktop and Teach with desk accessories under the rainbow Apple logo (R-PACK-008 C10, C11; R-PACK-021 C15, C16)", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  const errors = await open(page, "#pack=gsos&tab=examples");
+  const summary = await renderPack(page, "gsos");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  for (const appearance of ["light", "dark"]) {
+    await page.selectOption("#appearance", appearance);
+    await page.evaluate(() => Promise.all([...document.querySelectorAll("mockitdown-mockup")].map((m) => m.rendered)));
+    await page.evaluate(() => window.packGallery.tab("examples"));
+    const ex = await page.evaluate(readGsosSystem);
+    await page.evaluate(() => window.packGallery.tab("elements"));
+    const el = await page.evaluate(readGsosSystem);
+    for (const id of ["desktop", "running"]) {
+      const x = ex[id];
+      const at = `${appearance} ${id}`;
+      // the whole 640 x 400 super hi-res screen, the dithered desktop pattern, the menu bar across the top
+      expect(x.frame, at).toEqual({ clientWidth: 640, clientHeight: 400 });
+      expect(x.desktopImage, at).toContain("repeating-conic-gradient");
+      expect(Math.abs(x.menubar.top - x.screen.top), at).toBeLessThan(1);
+      expect(Math.round(x.menubar.width), at).toBe(640);
+      // the Apple menu first, titled with the rainbow Apple logo: six stripes masked by the logo's SVG
+      expect(x.appleFirst, at).toBe("AppleMenu");
+      expect([...new Set(colours(x.apple.image))], at).toEqual(GS_RAINBOW);
+      expect(x.apple.mask, at).toContain("data:image/svg+xml");
+      expect(x.apple.w, at).toBeGreaterThanOrEqual(12);
+      expect(x.apple.h, at).toBeGreaterThanOrEqual(14);
+      // every window inside the screen below the menu bar; exactly one active, drawn on top of the others
+      for (const w of x.cards) {
+        expect(w.left, `${at} ${w.title}`).toBeGreaterThanOrEqual(x.screen.left - 0.5);
+        expect(w.right, `${at} ${w.title}`).toBeLessThanOrEqual(x.screen.right + 0.5);
+        expect(w.top, `${at} ${w.title}`).toBeGreaterThanOrEqual(x.menubar.bottom - 0.5);
+        expect(w.bottom, `${at} ${w.title}`).toBeLessThanOrEqual(x.screen.bottom + 0.5);
+      }
+      const active = x.cards.filter((w) => w.active);
+      expect(active.length, at).toBe(1);
+      expect(active[0].onTop, `${at} ${active[0].title}`).toBe(true);
+    }
+    // the Finder: the System 6.0.1 menus, the volumes and the Trash
+    expect(ex.desktop.menus).toEqual(["File", "Edit", "Windows", "View", "Disk", "Special", "Colors", "Extras"]);
+    expect(ex.desktop.volumes).toBeGreaterThanOrEqual(5);
+    // Teach running: its menus, the document behind the Calculator and Find File, the Finder's icons gone
+    expect(ex.running.menus).toEqual(["File", "Edit", "Font", "Style", "Size"]);
+    expect(ex.running.cards.map((w) => [w.el, w.title, w.active])).toEqual([["TeachWindow", "Harbour.Notes", false],
+      ["FindFile", "Find File", false], ["Calculator", "Calculator", true]]);
+    expect(ex.running.volumes).toBe(0);
+    // the boot screen and the About box draw the same logo
+    for (const [name, l] of [["BootScreen", el.boot], ["AboutBox", el.about]]) {
+      expect([...new Set(colours(l.image))], `${appearance} ${name}`).toEqual(GS_RAINBOW);
+      expect(l.mask, `${appearance} ${name}`).toContain("data:image/svg+xml");
+    }
+    expect(el.boot.h).toBeGreaterThanOrEqual(40);
   }
   expect(errors).toEqual([]);
 });

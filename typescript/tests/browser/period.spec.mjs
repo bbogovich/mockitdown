@@ -239,3 +239,7 @@ test("TC-1: the shipped packs with a period include mac-classic (R-PACK-008.C19)
 test("TC-1: the shipped packs with a period include win2 (R-PACK-008.C21)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("win2");
 });
+
+test("TC-1: the shipped packs with a period include gsos (R-PACK-021.C16)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("gsos");
+});

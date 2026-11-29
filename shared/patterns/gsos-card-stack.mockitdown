@@ -23,9 +23,9 @@ Desktop() {
     Button("Find Station").position(x: 140, y: 286)
     Button("Print Card").position(x: 260, y: 286)
     Button("New Card").position(x: 370, y: 286)
-    IconButton("arrow.left").position(x: 30, y: 344)
-    IconButton("house").position(x: 210, y: 344)
-    IconButton("arrow.right").position(x: 390, y: 344)
+    IconButton("left").position(x: 30, y: 344)
+    IconButton("home").position(x: 210, y: 344)
+    IconButton("right").position(x: 390, y: 344)
   }
   .background(.paper)
   .frame(width: 640, height: 378)
@@ -33,15 +33,15 @@ Desktop() {
   Palette("Tools") {
     Grid(columns: 3, spacing: 0) {
       ToolButton("☞").selected()
-      ToolButton(icon: "app")
-      ToolButton(icon: "doc")
+      ToolButton(icon: "buttonTool")
+      ToolButton(icon: "fieldTool")
       ToolButton("⬚")
       ToolButton("◌")
       ToolButton(icon: "pencil")
-      ToolButton(icon: "circle.fill")
+      ToolButton(icon: "bucket")
       ToolButton("⌫")
       ToolButton("╲")
-      ToolButton(icon: "sparkles")
+      ToolButton(icon: "spray")
       ToolButton("□")
       ToolButton("▢")
       ToolButton("◒")
@@ -55,12 +55,12 @@ Desktop() {
   .position(x: 560, y: 130)
   Palette("Navigation") {
     Grid(columns: 3, spacing: 0) {
-      ToolButton(icon: "arrow.left")
-      ToolButton(icon: "house")
-      ToolButton(icon: "arrow.right")
-      ToolButton(icon: "backward")
-      ToolButton(icon: "search")
-      ToolButton(icon: "forward")
+      ToolButton(icon: "left")
+      ToolButton(icon: "home")
+      ToolButton(icon: "right")
+      ToolButton(icon: "first")
+      ToolButton(icon: "zoom")
+      ToolButton(icon: "last")
     }
   }
   .position(x: 560, y: 300)

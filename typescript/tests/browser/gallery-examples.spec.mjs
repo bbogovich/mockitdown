@@ -111,7 +111,7 @@ test("TC-6: Elements and Examples tabs, kept in the fragment, with an in-tab ind
   await page.goto("/pages/packs.html#pack=gsos&tab=examples");
   await page.reload();
   await page.waitForFunction(() => window.packGallery?.state === "ready");
-  const gsos = ["gsos-finder-desktop", "gsos-word-processor", "gsos-card-stack", "gsos-paint",
+  const gsos = ["gsos-desktop", "gsos-running", "gsos-word-processor", "gsos-card-stack", "gsos-paint",
     "sign-in", "list-detail", "settings", "dashboard", "data-table", "wizard",
     "mail-client", "admin-console", "kanban-board", "chat", "product-page", "calendar"];
   expect(await page.$$eval(".pattern", (els) => els.map((e) => e.dataset.pattern))).toEqual(gsos);

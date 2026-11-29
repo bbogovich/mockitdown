@@ -3,8 +3,8 @@
 The **gsos** pack imitates the **Apple IIgs Finder under GS/OS System 6** (1988–1993) in the super
 hi-res 640 mode: a 640 × 200 screen whose pixels are twice as tall as they are wide, drawn here as
 640 × 400 points — so horizontal rules are two points thick and vertical rules one. The look is the
-IIgs desktop: a white menu bar with a colour glyph at the left where the Apple menu was (a neutral
-striped shape, not the logo), a dithered blue desktop pattern, white windows with black frames and
+IIgs desktop: a white menu bar with the rainbow Apple logo at the left as the Apple menu's title, a
+dithered blue desktop pattern, white windows with black frames and
 lined title bars, the close box at the left and the zoom box at the right, the Finder's info bar,
 scroll bars with dithered tracks and arrow boxes at each end, rounded push buttons with the bold
 outline round the default button, check boxes with an X, pop-up menus with a drop shadow, modal
@@ -22,7 +22,7 @@ are `MenuBar`, `AppleMenu`, `MenuTitle`, `MenuItem`, `Window` / `FinderWindow` /
 
 The examples' reusable pieces are [custom components](../components.md#importing-a-component-library) from [`mockups/gsos/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/gsos/components.mockitdown), imported with `import "gsos/components"`.
 
-Beyond the Finder window the pack draws the rest of System 6.0.1: the `BootScreen` (the striped glyph,
+Beyond the Finder window the pack draws the rest of System 6.0.1: the `BootScreen` (the Apple logo,
 "Welcome to the IIGS", a thermometer and the loaded extensions' `ExtensionIcon` along the lower left),
 the `Launcher` of application disks, the volume icons `Disk525` (one per 5.25-inch drive, disk or
 not), `Disk35`, `RamDisk` and `HardDisk`, which a `Desktop` stacks down its right edge when they are
@@ -39,10 +39,158 @@ points, with the inch numbers and `TabStop` markers — `.left`, `.center`, `.ri
 `ToolButton`, the square cell of a palette or a paint program's tool column (an icon or a one-character
 glyph; `.selected()` inverts it). The gallery shows them in its GS/OS examples: a word processor in the
 style of AppleWorks GS, a card stack in the style of HyperCard IIgs and a paint program in the style of
-Deluxe Paint II, all with neutral glyphs.
+Deluxe Paint II.
+
+The pack paints only the sixteen colours of the Finder's Colors menu, in both appearances. It draws its own
+16 × 16 icons in the IIgs's pixel style — the document, folder, Trash, printer, clock, calculator, disk and
+check mark, the Control Panel's `general`, `monitor`, `sound`, `mouse`, `keyboard`, `slots` and `ram`, and
+the tools `pencil`, `spray`, `bucket`, `zoom`, `grid`, `undo`, `home`, `left`, `right`, `first`, `last`,
+`buttonTool` and `fieldTool` — and writes other icons as their words. `Image(systemName: "apple.logo")` draws
+the pack's `appleLogo`; the Apple menu, the boot screen and the About box draw the rainbow logo itself.
+Shared examples are drawn as GS/OS could show them: pictures dithered to the sixteen colours, a segmented
+control as radio buttons, a switch as a check box and a toast as a message box with the alert's double frame
+in the middle of the screen. The applications in the examples are the system's own (Teach, the Calculator and
+Find File) or imitations of the period's (AppleWorks GS, HyperCard IIgs, Deluxe Paint II); the documents are
+invented.
 
 The IIgs had no dark mode, but the Finder could put windows on a black desktop; `appearance: dark`
-inverts the screen — white ink on black, a near-black desktop — in that spirit.
+inverts the screen — white ink on black, a black and dark blue desktop — in that spirit.
+
+## The desktop
+
+GS/OS System 6.0.1 as the Finder shows it: the Apple menu and the Finder's eight menus, the startup disk open
+in icon view with coloured folders, a folder in list view over it, the Control Panel, and the volumes and the
+Trash down the right edge of the blue desktop.
+
+```mockitdown pack="gsos" device="screen" chrome="none" title="GS/OS desktop" appearance="both" source="true"
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    MenuTitle("File")
+    MenuTitle("Edit")
+    MenuTitle("Windows")
+    MenuTitle("View")
+    MenuTitle("Disk")
+    MenuTitle("Special")
+    MenuTitle("Colors")
+    MenuTitle("Extras")
+  }
+  HardDisk("System.Disk")
+  Disk35("AppleWorks")
+  Disk525("Disk 5.25 #1")
+  RamDisk("RAM5")
+  FinderWindow("System.Disk") {
+    InfoBar("6 items", "1,204K available")
+    ScrollArea {
+      Grid(columns: 6, spacing: 4) {
+        Folder("System").iconColor(.blue)
+        Folder("Games").iconColor(.red)
+        Folder("Letters").iconColor(.yellow).selected()
+        ApplicationIcon("Teach").iconColor(.lightGreen)
+        ApplicationIcon("AppleWorks").iconColor(.orange)
+        DocumentIcon("Read.Me")
+      }
+    }
+  }
+  .inactive()
+  .frame(width: 460, height: 140)
+  .position(x: 245, y: 102)
+  ControlPanel() {
+    HStack(alignment: .top, spacing: 10) {
+      ListControl {
+        ControlPanelItem("General", icon: "general")
+        ControlPanelItem("Monitor", icon: "monitor")
+        ControlPanelItem("Sound", icon: "sound").selected()
+        ControlPanelItem("Mouse", icon: "mouse")
+        ControlPanelItem("Clock", icon: "clock")
+      }
+      .frame(width: 120)
+      VStack(alignment: .leading, spacing: 8) {
+        Slider("Volume:", value: 0.6)
+        Slider("Pitch:", value: 0.4)
+        CheckBox("Alert beep", isOn: true)
+      }
+    }
+  }
+  .inactive()
+  .frame(width: 300)
+  .position(x: 165, y: 290)
+  FinderWindow("Letters") {
+    InfoBar("4 items", "1,204K available")
+    ScrollArea {
+      FinderList(columns: ["Name", "Size", "Kind"], sortColumn: 0) {
+        TableRow { Label("Harbour.Office", systemImage: "doc"); Text("4K"); Text("AppleWorks GS") }
+        TableRow { Label("Lamp.Order", systemImage: "doc"); Text("2K"); Text("AppleWorks GS") }
+        TableRow { Label("Readings.Oct", systemImage: "doc"); Text("9K"); Text("Teach Document") }
+        TableRow { Label("Old.Letters", systemImage: "folder"); Text("—"); Text("Folder") }
+      }
+    }
+  }
+  .frame(width: 330, height: 176)
+  .position(x: 362, y: 216)
+  AliasIcon("Letters.Mom").position(x: 400, y: 352)
+  TrashIcon()
+}
+```
+
+## Applications running
+
+GS/OS ran one application at a time: when Teach starts, the Finder quits and its icons leave the desktop. Desk
+accessories open from the Apple menu over any application — here Find File and the Calculator, active in front
+of Teach's document.
+
+```mockitdown pack="gsos" device="screen" chrome="none" title="Teach with desk accessories" appearance="both" source="true"
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    MenuTitle("File")
+    MenuTitle("Edit")
+    FontMenu()
+    StyleMenu()
+    SizeMenu()
+  }
+  TeachWindow("Harbour.Notes") {
+    ScrollArea {
+      VStack(alignment: .leading, spacing: 6) {
+        Text("North Jetty Light").font(.system(size: 24)).fontDesign(.serif).bold()
+        Text("Keeper's notes for October").italic()
+        Text("The fog signal was tested on the 12th and on the 26th; both times it ran to time. Lamp 3 still needs a new 22-B gasket before the winter season.")
+        Text("Stores to order").underline()
+        Text("4 lamp gaskets, 22-B    1 tin deck enamel, grey").monospaced()
+        Text("Next visit of the supply boat: November 3.").fontDesign(.rounded)
+      }
+      .padding(.horizontal, 10)
+      .padding(.vertical, 6)
+    }
+  }
+  .inactive()
+  .frame(width: 600, height: 236)
+  .position(x: 318, y: 146)
+  FindFile() {
+    HStack { LineEdit(text: "Harbour"); DefaultButton("Find") }
+    ListControl {
+      ListItem("Harbour.Notes").selected()
+      ListItem("Harbour.Office")
+      ListItem("Harbour.Pic")
+    }
+    .frame(height: 62)
+  }
+  .inactive()
+  .frame(width: 270)
+  .position(x: 150, y: 310)
+  Calculator() {
+    LineEdit(text: "16.75")
+    Grid(columns: 4, spacing: 4) {
+      Button("C"); Button("="); Button("/"); Button("*")
+      Button("7"); Button("8"); Button("9"); Button("-")
+      Button("4"); Button("5"); Button("6"); Button("+")
+      Button("1"); Button("2"); Button("3"); Button(".")
+    }
+  }
+  .frame(width: 190)
+  .position(x: 520, y: 282)
+}
+```
 
 ## The Finder
 
@@ -278,14 +426,14 @@ Desktop {
   ControlPanel {
     HStack(alignment: .top, spacing: 12) {
       ListControl {
-        CDevRow(name: "General", icon: "gear", selected: true)
-        CDevRow(name: "Sound", icon: "speaker")
+        CDevRow(name: "General", icon: "general", selected: true)
+        CDevRow(name: "Sound", icon: "sound")
         CDevRow(name: "Time", icon: "clock")
-        CDevRow(name: "Mouse", icon: "app")
-        CDevRow(name: "Keyboard", icon: "app")
+        CDevRow(name: "Mouse", icon: "mouse")
+        CDevRow(name: "Keyboard", icon: "keyboard")
         CDevRow(name: "Printer", icon: "printer")
-        CDevRow(name: "RAM", icon: "cube")
-        CDevRow(name: "Slots", icon: "square.grid.2x2")
+        CDevRow(name: "RAM", icon: "ram")
+        CDevRow(name: "Slots", icon: "slots")
       }
       .frame(width: 140, height: 200)
       VStack(alignment: .leading, spacing: 8) {

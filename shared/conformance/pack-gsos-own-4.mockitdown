@@ -4,7 +4,7 @@ VStack(alignment: .leading, spacing: 12) {
   NDAWindow("Title") { Text("Content"); Button("Action") }
   Palette("Tools") {
   Grid(columns: 3, spacing: 0) {
-    ToolButton("☞").selected(); ToolButton(icon: "app"); ToolButton(icon: "doc")
+    ToolButton("☞").selected(); ToolButton(icon: "buttonTool"); ToolButton(icon: "fieldTool")
     ToolButton("⬚"); ToolButton("◌"); ToolButton(icon: "pencil")
   }
 }

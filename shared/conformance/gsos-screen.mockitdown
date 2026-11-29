@@ -1,12 +1,15 @@
-// gsos: GS/OS: the Finder desktop with its volumes, coloured icons, a folder in list view and the Control Panel (the gallery example gsos-finder-desktop)
+// gsos: GS/OS: the Finder desktop with its volumes, coloured icons, a folder in list view and the Control Panel (the gallery example gsos-desktop)
 Desktop() {
   MenuBar {
     AppleMenu()
     MenuTitle("File")
     MenuTitle("Edit")
+    MenuTitle("Windows")
     MenuTitle("View")
+    MenuTitle("Disk")
     MenuTitle("Special")
-    MenuTitle("Color")
+    MenuTitle("Colors")
+    MenuTitle("Extras")
   }
   HardDisk("System.Disk")
   Disk35("AppleWorks")
@@ -31,10 +34,10 @@ Desktop() {
   ControlPanel() {
     HStack(alignment: .top, spacing: 10) {
       ListControl {
-        ControlPanelItem("General", icon: "gear")
-        ControlPanelItem("Monitor", icon: "square")
-        ControlPanelItem("Sound", icon: "speaker").selected()
-        ControlPanelItem("Mouse", icon: "app")
+        ControlPanelItem("General", icon: "general")
+        ControlPanelItem("Monitor", icon: "monitor")
+        ControlPanelItem("Sound", icon: "sound").selected()
+        ControlPanelItem("Mouse", icon: "mouse")
         ControlPanelItem("Clock", icon: "clock")
       }
       .frame(width: 120)

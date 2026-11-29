@@ -10,7 +10,7 @@
 /* ---------- frame and type ---------- */
 .mkd-pack-gsos .mkd-frame { border-radius: 0; font-size: 13px; }
 /* the whole screen (C2): the bezel is drawn outside it, so the screen keeps all 640 x 400 points (R-DEV-001.C4) */
-.mkd-pack-gsos .mkd-frame[data-chrome="none"] { border: 0; outline: 6px solid #1a1a1a; box-shadow: 0 2px 10px 6px rgb(0 0 0 / .25); }
+.mkd-pack-gsos .mkd-frame[data-chrome="none"] { border: 0; outline: 6px solid #000000; box-shadow: 0 2px 10px 6px rgb(0 0 0 / .25); }
 .mkd-pack-gsos .mkd-frame[data-chrome="window"] {
   border: solid var(--mkd-ink);
   border-width: 2px 1px;
@@ -145,15 +145,16 @@
 .mkd-pack-gsos .mkd-toolbar[data-el="MenuBar"] .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-sel); color: var(--mkd-on-sel); }
 .mkd-pack-gsos .mkd-toolbar[data-el="MenuBar"] .mkd-button__caret { display: none; }
 .mkd-pack-gsos .mkd-toolbar[data-el="MenuBar"] .mkd-menu__popup { margin-top: 2px; }
-/* the colour Apple-menu glyph: a neutral striped shape in the six logo colours, not the Apple logo (ADR-16) */
+/* the Apple menu's title: the rainbow Apple logo (ADR-16.D1), its six stripes masked by the logo's SVG */
 .mkd-pack-gsos .mkd-menu[data-el="AppleMenu"] .mkd-button__icon .mkd-icon { display: none; }
 .mkd-pack-gsos .mkd-menu[data-el="AppleMenu"] .mkd-button__icon::before {
   content: "";
   display: block;
-  width: 12px;
+  width: 14px;
   height: 16px;
-  border-radius: 40% 40% 45% 45%;
   background: var(--mkd-logo-stripes);
+  -webkit-mask: var(--mkd-apple-logo);
+  mask: var(--mkd-apple-logo);
 }
 .mkd-pack-gsos .mkd-menu__popup,
 .mkd-pack-gsos .mkd-select__popup {
@@ -346,7 +347,7 @@
 .mkd-pack-gsos .mkd-label[data-kind="floppy"] .mkd-label__icon::after { left: 11px; top: 2px; width: 14px; height: 10px; border: solid var(--mkd-ink); border-width: 0 1px 2px; background: linear-gradient(90deg, transparent 8px, var(--mkd-ink) 8px 10px, transparent 10px), var(--mkd-disk-fill); }
 /* hard disk */
 .mkd-pack-gsos .mkd-label[data-kind="harddisk"] .mkd-label__icon::before { left: 1px; top: 8px; width: 34px; height: 16px; border: solid var(--mkd-ink); border-width: 2px 1px; background: var(--mkd-icon-fill); }
-.mkd-pack-gsos .mkd-label[data-kind="harddisk"] .mkd-label__icon::after { left: 5px; top: 16px; width: 4px; height: 2px; background: #00aa00; box-shadow: 18px 0 0 var(--mkd-ink), 22px 0 0 var(--mkd-ink); }
+.mkd-pack-gsos .mkd-label[data-kind="harddisk"] .mkd-label__icon::after { left: 5px; top: 16px; width: 4px; height: 2px; background: var(--mkd-gs-light-green); box-shadow: 18px 0 0 var(--mkd-ink), 22px 0 0 var(--mkd-ink); }
 /* document: page with a dog-ear */
 .mkd-pack-gsos .mkd-label[data-kind="document"] .mkd-label__icon::before {
   left: 8px; top: 1px; width: 21px; height: 28px;
@@ -474,7 +475,7 @@
 .mkd-pack-gsos .mkd-dialog[data-severity="stop"] .mkd-dialog__icon::before,
 .mkd-pack-gsos .mkd-dialog[data-severity="error"] .mkd-dialog__icon::before { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
 .mkd-pack-gsos .mkd-dialog[data-severity="stop"] .mkd-dialog__icon::after,
-.mkd-pack-gsos .mkd-dialog[data-severity="error"] .mkd-dialog__icon::after { inset: 4px 3px; padding-top: 5px; background: #ee0000; color: #fff; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.mkd-pack-gsos .mkd-dialog[data-severity="error"] .mkd-dialog__icon::after { inset: 4px 3px; padding-top: 5px; background: var(--mkd-gs-red); color: var(--mkd-gs-white); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
 /* note: a speech balloon */
 .mkd-pack-gsos .mkd-dialog[data-severity="note"] .mkd-dialog__icon::before,
 .mkd-pack-gsos .mkd-dialog[data-severity="info"] .mkd-dialog__icon::before { inset: 0 0 8px; clip-path: none; border-radius: 50%; }
@@ -485,7 +486,7 @@
 
 /* ---------- tooltips, notes, charts ---------- */
 .mkd-pack-gsos .mkd-tooltip__bubble { border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: 1px 2px 0 var(--mkd-ink); font-size: 12px; }
-.mkd-pack-gsos .mkd-stickynote { border-radius: 0; border: solid var(--mkd-ink); border-width: 2px 1px; box-shadow: 1px 2px 0 var(--mkd-ink); color: #000; }
+.mkd-pack-gsos .mkd-stickynote { border-radius: 0; border: solid var(--mkd-ink); border-width: 2px 1px; box-shadow: 1px 2px 0 var(--mkd-ink); color: var(--mkd-ink); }
 .mkd-pack-gsos .mkd-chart__title { font-size: 13px; font-weight: 700; }
 .mkd-pack-gsos .mkd-chart__legend, .mkd-pack-gsos .mkd-chart__subtitle { font-size: 11px; color: var(--mkd-ink); }
 .mkd-pack-gsos .mkd-chart__slice { stroke: var(--mkd-ink); stroke-width: 1; }
@@ -501,6 +502,8 @@
 
 /* ---------- GS/OS beyond the Finder window (R-PACK-021) ---------- */
 .mkd-pack-gsos .mkd-frame {
+  /* the Apple logo's silhouette (bitten apple and leaf), drawn here as SVG (ADR-16.D4) and painted with the stripes */
+  --mkd-apple-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M17.3 0.3c0.1 1.9-0.6 3.6-1.7 4.8-1.1 1.2-2.6 1.9-4.1 1.8-0.2-1.8 0.6-3.5 1.7-4.7 1.1-1.1 2.7-1.9 4.1-1.9zM12 8.4c1.3 0 2.9-1.4 5.1-1.4 1.9 0 3.8 0.9 5 2.6-2.3 1.4-3.4 3.4-3.4 5.7 0 2.8 1.6 4.9 4.3 5.9-0.8 2.2-1.9 4.1-3.2 5.6-1 1.1-2 1.7-3.2 1.7-1.6 0-2.4-0.9-4.5-0.9-2 0-2.9 0.9-4.4 0.9-1.3 0-2.4-0.7-3.5-2C2.1 24 0.4 20.1 0.4 16.3c0-4.9 3.1-8.5 6.7-8.5 2.1 0 3.6 1.5 4.9 1.5z'/%3E%3C/svg%3E") center / contain no-repeat;
   --mkd-logo-stripes: linear-gradient(var(--mkd-logo-1) 0 17%, var(--mkd-logo-2) 17% 34%, var(--mkd-logo-3) 34% 50%, var(--mkd-logo-4) 50% 67%, var(--mkd-logo-5) 67% 84%, var(--mkd-logo-6) 84%);
 }
 /* .iconColor(…): the sixteen colours of the Finder's Color menu fill an icon */
@@ -530,7 +533,7 @@
 .mkd-pack-gsos .mkd-label[data-kind="ramdisk"] .mkd-label__icon::before { left: 6px; top: 8px; width: 24px; height: 16px; border: solid var(--mkd-ink); border-width: 2px 1px; background: var(--mkd-icon-fill); }
 .mkd-pack-gsos .mkd-label[data-kind="ramdisk"] .mkd-label__icon::after { left: 8px; top: 4px; width: 20px; height: 24px; background: repeating-linear-gradient(90deg, var(--mkd-ink) 0 2px, transparent 2px 5px); -webkit-mask: linear-gradient(#000 0 4px, transparent 4px 20px, #000 20px); mask: linear-gradient(#000 0 4px, transparent 4px 20px, #000 20px); }
 
-/* boot screen: the striped glyph, "Welcome to the IIGS", a thermometer, the extensions along the lower left */
+/* boot screen: the rainbow Apple logo, "Welcome to the IIGS", a thermometer, the extensions along the lower left */
 .mkd-pack-gsos .mkd-card[data-el="BootScreen"] {
   flex: 1 1 auto;
   align-self: stretch;
@@ -542,7 +545,7 @@
   color: var(--mkd-ink);
 }
 .mkd-pack-gsos .mkd-card[data-el="BootScreen"] > .mkd-card__header { flex: none; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; height: auto; padding: 18% 0 0; border: 0; background: none; }
-.mkd-pack-gsos .mkd-card[data-el="BootScreen"] > .mkd-card__header::before { position: static; width: 40px; height: 48px; outline: 0; border-radius: 40% 40% 45% 45%; background: var(--mkd-logo-stripes); }
+.mkd-pack-gsos .mkd-card[data-el="BootScreen"] > .mkd-card__header::before { position: static; width: 40px; height: 48px; outline: 0; border-radius: 0; background: var(--mkd-logo-stripes); -webkit-mask: var(--mkd-apple-logo); mask: var(--mkd-apple-logo); }
 .mkd-pack-gsos .mkd-card[data-el="BootScreen"] > .mkd-card__header::after { display: none; }
 .mkd-pack-gsos .mkd-card[data-el="BootScreen"] .mkd-card__title { padding: 0; background: none; font: 700 18px/1.2 var(--mkd-font); }
 .mkd-pack-gsos .mkd-card[data-el="BootScreen"] > .mkd-card__body {
@@ -578,12 +581,15 @@
 /* About the Finder: the name and version centred over the memory figures */
 .mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] { width: min(340px, 100%); text-align: center; }
 .mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-dialog__header { justify-content: center; }
-.mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-dialog__header::before { content: ""; width: 14px; height: 17px; margin-right: 8px; border-radius: 40% 40% 45% 45%; background: var(--mkd-logo-stripes); }
+.mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-dialog__header::before { content: ""; width: 14px; height: 17px; margin-right: 8px; background: var(--mkd-logo-stripes); -webkit-mask: var(--mkd-apple-logo); mask: var(--mkd-apple-logo); }
 .mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-dialog__title { font-size: 18px; }
 .mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-dialog__body { gap: 2px; padding-top: 6px; border-top: 2px solid var(--mkd-ink); text-align: left; }
 .mkd-pack-gsos .mkd-dialog[data-el="AboutBox"] .mkd-labeled { justify-content: space-between; }
 
 /* desk accessories: Calculator, Keyboard, Find File, the Control Panel list */
+/* the Calculator's keypad sits on a red body, as System 6's Calculator draws it */
+.mkd-pack-gsos .mkd-card[data-el="Calculator"] > .mkd-card__body { background: var(--mkd-gs-red); }
+.mkd-pack-gsos .mkd-card[data-el="Calculator"] .mkd-field__control { background: var(--mkd-gs-white); color: var(--mkd-gs-black); }
 .mkd-pack-gsos .mkd-card[data-el="Calculator"] .mkd-button { min-width: 0; height: 20px; padding: 0 4px; border-radius: 0; }
 .mkd-pack-gsos .mkd-card[data-el="Calculator"] .mkd-field__control { justify-content: flex-end; font-family: var(--mkd-font-mono); }
 .mkd-pack-gsos .mkd-card[data-el="KeyboardNDA"] .mkd-kbd__key { min-width: 18px; height: 18px; padding: 0 3px; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); box-shadow: 1px 2px 0 var(--mkd-ink); color: var(--mkd-ink); font: 700 11px/14px var(--mkd-font); }
@@ -678,3 +684,58 @@
 /* icon buttons on a card (HyperCard's transparent buttons): the icon alone */
 .mkd-pack-gsos .mkd-canvas > .mkd-button[data-icon-only="true"] { min-width: 0; padding: 0 4px; border: 0; background: none; }
 .mkd-pack-gsos .mkd-canvas > .mkd-button[data-icon-only="true"] .mkd-icon { width: 26px; height: 26px; stroke-width: 2.5; }
+
+/* ---------- period rules (R-PACK-031, R-PACK-021.C16): the Color menu's sixteen colours, GS/OS's own controls ---------- */
+/* charts keep their series colours; a heat map's shades and a reaction's emoji are dithered to the palette */
+.mkd-pack-gsos .mkd-chart rect[style*="color-mix"], .mkd-pack-gsos .mkd-message__reactions { filter: var(--mkd-imagery); }
+.mkd-pack-gsos :is(.mkd-chart__area, .mkd-chart[data-kind="area"] .mkd-chart__area) { opacity: 1; }
+/* avatars and tags: framed boxes with initials, no pastel hues */
+.mkd-pack-gsos :is(.mkd-avatar, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-paper); --mkd-avatar-fg: var(--mkd-ink); border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+/* calendar events and Gantt bars: framed paper boxes with a bar of the event's colour at their left */
+.mkd-pack-gsos .mkd-schedule__event { padding: 0 3px; border: solid var(--mkd-ink); border-width: 2px 1px 2px 4px; border-left-color: var(--mkd-ev); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); line-height: 1.15; }
+.mkd-pack-gsos .mkd-schedule__event > * { flex: none; color: var(--mkd-ink); font-size: 10px; }
+.mkd-pack-gsos .mkd-gantt__bar { border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-bar); }
+.mkd-pack-gsos .mkd-gantt__bar > * { background: transparent; }
+/* a sticky note is the Note Pad's yellow (brown in dark), never base's pastel */
+.mkd-pack-gsos .mkd-stickynote { background: var(--mkd-note-paper); }
+.mkd-pack-gsos .mkd-map__me { border: 2px solid var(--mkd-ink); box-shadow: none; }
+/* a segmented control is a row of radio buttons, no track */
+.mkd-pack-gsos .mkd-segmented .mkd-segmented__items { gap: 14px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-gsos .mkd-segmented .mkd-segmented__item { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-ink); box-shadow: none; }
+.mkd-pack-gsos .mkd-segmented .mkd-segmented__item::before { content: ""; flex: none; width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 50%; background: var(--mkd-paper); }
+.mkd-pack-gsos .mkd-segmented .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-ink); }
+.mkd-pack-gsos .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before { background: var(--mkd-ink); box-shadow: inset 0 0 0 2px var(--mkd-paper); }
+/* a switch is a check box before its label, crossed with an X when on (as GS/OS's check boxes) */
+.mkd-pack-gsos .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
+.mkd-pack-gsos .mkd-toggle__track { width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-pack-gsos .mkd-toggle[data-on="true"] .mkd-toggle__track {
+  background:
+    linear-gradient(45deg, transparent calc(50% - .7px), var(--mkd-ink) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px)),
+    linear-gradient(-45deg, transparent calc(50% - .7px), var(--mkd-ink) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .7px)),
+    var(--mkd-paper);
+}
+.mkd-pack-gsos .mkd-toggle__thumb { display: none; }
+/* a toast is a message box with the alert's double frame in the middle of the screen, without a shadow */
+.mkd-pack-gsos .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-gsos .mkd-toast { padding: 10px 16px; border: double var(--mkd-ink); border-width: 6px 3px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+/* messages are framed boxes, mine reversed; rating stars ink */
+.mkd-pack-gsos .mkd-message__bubble { border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-gsos .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+.mkd-pack-gsos .mkd-rating__star { color: var(--mkd-ink); }
+/* a selected navigation item or day is inverted like a selected list item */
+.mkd-pack-gsos .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-sel); color: var(--mkd-on-sel); }
+.mkd-pack-gsos .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-gsos .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-sel); color: var(--mkd-on-sel); }
+/* banners are framed boxes; a terminal has no window bar of its own (GS/OS had none) */
+.mkd-pack-gsos .mkd-alert { border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-gsos .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+/* an icon-only button whose icon is written as its word is a button wide enough for the word */
+.mkd-pack-gsos .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 8px; }
+.mkd-pack-gsos .mkd-button[data-icon-only="true"] :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { width: auto; height: auto; }
+/* a search field is a plain framed box; a picture without an image a framed box holding its label */
+.mkd-pack-gsos .mkd-field[data-el="SearchField"] .mkd-field__control { border-radius: 0; }
+.mkd-pack-gsos .mkd-image--placeholder { box-sizing: border-box; border: solid var(--mkd-ink); border-width: 2px 1px; background: var(--mkd-paper); }
+/* a stepper is a pair of framed buttons, as GS/OS's own little arrow boxes */
+.mkd-pack-gsos .mkd-stepper__buttons { gap: 2px; border-radius: 0; background: transparent; }
+.mkd-pack-gsos .mkd-stepper__button { width: 22px; height: 20px; box-sizing: border-box; border: solid var(--mkd-ink); border-width: 2px 1px; border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-pack-gsos .mkd-stepper__divider { display: none; }

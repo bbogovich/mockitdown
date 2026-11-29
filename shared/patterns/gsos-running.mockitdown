@@ -1,0 +1,50 @@
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    MenuTitle("File")
+    MenuTitle("Edit")
+    FontMenu()
+    StyleMenu()
+    SizeMenu()
+  }
+  TeachWindow("Harbour.Notes") {
+    ScrollArea {
+      VStack(alignment: .leading, spacing: 6) {
+        Text("North Jetty Light").font(.system(size: 24)).fontDesign(.serif).bold()
+        Text("Keeper's notes for October").italic()
+        Text("The fog signal was tested on the 12th and on the 26th; both times it ran to time. Lamp 3 still needs a new 22-B gasket before the winter season.")
+        Text("Stores to order").underline()
+        Text("4 lamp gaskets, 22-B    1 tin deck enamel, grey").monospaced()
+        Text("Next visit of the supply boat: November 3.").fontDesign(.rounded)
+      }
+      .padding(.horizontal, 10)
+      .padding(.vertical, 6)
+    }
+  }
+  .inactive()
+  .frame(width: 600, height: 236)
+  .position(x: 318, y: 146)
+  FindFile() {
+    HStack { LineEdit(text: "Harbour"); DefaultButton("Find") }
+    ListControl {
+      ListItem("Harbour.Notes").selected()
+      ListItem("Harbour.Office")
+      ListItem("Harbour.Pic")
+    }
+    .frame(height: 62)
+  }
+  .inactive()
+  .frame(width: 270)
+  .position(x: 150, y: 310)
+  Calculator() {
+    LineEdit(text: "16.75")
+    Grid(columns: 4, spacing: 4) {
+      Button("C"); Button("="); Button("/"); Button("*")
+      Button("7"); Button("8"); Button("9"); Button("-")
+      Button("4"); Button("5"); Button("6"); Button("+")
+      Button("1"); Button("2"); Button("3"); Button(".")
+    }
+  }
+  .frame(width: 190)
+  .position(x: 520, y: 282)
+}

@@ -40,15 +40,15 @@ VStack(alignment: .leading, spacing: 12) {
   ControlPanel() {
   HStack(alignment: .top, spacing: 12) {
     ListControl {
-      ControlPanelItem("General", icon: "gear").selected()
-      ControlPanelItem("Monitor", icon: "square")
-      ControlPanelItem("Sound", icon: "speaker")
-      ControlPanelItem("Mouse", icon: "app")
+      ControlPanelItem("General", icon: "general").selected()
+      ControlPanelItem("Monitor", icon: "monitor")
+      ControlPanelItem("Sound", icon: "sound")
+      ControlPanelItem("Mouse", icon: "mouse")
       ControlPanelItem("Keyboard", icon: "keyboard")
       ControlPanelItem("Clock", icon: "clock")
       ControlPanelItem("Printer", icon: "printer")
-      ControlPanelItem("Slots", icon: "square.grid.2x2")
-      ControlPanelItem("RAM", icon: "cube")
+      ControlPanelItem("Slots", icon: "slots")
+      ControlPanelItem("RAM", icon: "ram")
     }
     .frame(width: 130)
     VStack(alignment: .leading, spacing: 8) {
