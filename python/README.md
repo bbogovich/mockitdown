@@ -52,7 +52,7 @@ markdown_extensions:
   - mockitdown:
       default_pack: swiftui          # pack for blocks that name none
       default_appearance: auto       # light | dark | auto (follow the page) | both
-      import_paths: [docs/mockups]   # where import "…" looks
+      imports: {"": docs/mockups}    # import map: where import "…" looks (namespace → path or URL)
       asset_paths: [docs]            # where Image("…") looks
       strict: true                   # fail the build on mockup errors
   - pymdownx.superfences:

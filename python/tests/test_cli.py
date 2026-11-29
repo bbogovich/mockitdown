@@ -1,13 +1,13 @@
 """The command line (R-CLI-001 to R-CLI-006): commands, exit codes, rendering options, render, check,
 css, packs and elements.
 
-Each test names the test case (TC-n) and the clauses it verifies. R-CLI-002.TC-1 (the import-map
-flags) is queued with #75.
+Each test names the test case (TC-n) and the clauses it verifies.
 """
 
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -106,7 +106,7 @@ class CommandTests(TempDirTest):
 
 
 class RenderingOptionTests(TempDirTest):
-    """R-CLI-002 TC-2 (the import-map flags are TC-1, queued with #75)."""
+    """R-CLI-002 TC-2 (the import-map flags are TC-1, ImportFlagTests)."""
 
     def capture(self, argv, stdin=""):
         seen = []
@@ -163,6 +163,52 @@ class RenderingOptionTests(TempDirTest):
         self.assertNotIn("[asset]", err)
         _, (o,) = self.capture(["render", "-"], stdin=GOOD)
         self.assertIsNone(o.source_path)
+
+
+class ImportFlagTests(TempDirTest):
+    """R-CLI-002 TC-1: -I KEY=TARGET and bare -I TARGET, relative targets against the working directory."""
+
+    capture = RenderingOptionTests.capture
+
+    def setUp(self):
+        super().setUp()
+        self._cwd = os.getcwd()
+        os.chdir(self.dir)
+        self.page = self.write("screens/a.mockitdown", 'import SwiftUI\nimport "acme/cards"\nimport "kpi"\nVStack {\n  Cards()\n  KPI()\n}')
+        self.write("vendor/acme/cards.mockitdown", 'struct Cards: View {\n  var body: some View { Text("cards-vendor") }\n}')
+        self.write("lib/kpi.mockitdown", 'struct KPI: View {\n  var body: some View { Text("kpi-lib") }\n}')
+
+    def tearDown(self):
+        os.chdir(self._cwd)
+        super().tearDown()
+
+    def test_keyed_and_bare_targets(self):  # TC-1 (C1, C2, C3)
+        argv = ["render", "screens/a.mockitdown", "-I", "acme/=vendor/acme/", "-I", "lib"]
+        _, (o,) = self.capture(argv)
+        self.assertEqual(o.imports, {"acme/": ["vendor/acme/"], "": ["lib"]})
+        code, out, err = run(argv)
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("cards-vendor", out)
+        self.assertIn("kpi-lib", out)
+        self.write("screens/kpi.mockitdown", 'struct KPI: View {\n  var body: some View { Text("kpi-beside") }\n}')
+        code, out, err = run(argv)
+        self.assertEqual((code, "kpi-beside" in out, "kpi-lib" in out), (0, True, False))  # the file's directory first
+
+    def test_repeated_key_forms_a_list(self):  # TC-1 (C3)
+        f = self.write("b.mockitdown", 'import "acme/none"\nText("x")')
+        _, (o,) = self.capture(["check", str(f), "-I", "acme/=x", "--import", "acme/=y"])
+        self.assertEqual(o.imports, {"acme/": ["x", "y"]})
+        code, out, err = run(["check", str(f), "-I", "acme/=x", "-I", "acme/=y"])
+        self.assertEqual(code, 1)
+        err += out
+        # after the candidates beside the file (R-IMP-002.C6), x then y
+        self.assertIn(f"cannot find import 'acme/none' (tried {self.dir.resolve() / 'acme' / 'none'}, ", err)
+        self.assertIn(".mockitdown, x/none, x/none.mockitdown, y/none, y/none.mockitdown)", err)
+
+    def test_import_path_is_gone(self):  # TC-1 (C1)
+        code, _, err = run(["render", "screens/a.mockitdown", "--import-path", "lib"])
+        self.assertEqual(code, 2)
+        self.assertIn("--import-path", err)
 
 
 class RenderCommandTests(TempDirTest):

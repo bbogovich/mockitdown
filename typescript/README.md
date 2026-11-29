@@ -70,9 +70,27 @@ const { html, packs } = render(source, {});
 
 Options use the Python `RenderOptions` field names (`pack`, `default_pack`, `device`, `appearance`,
 `width`, `height`, `chrome`, `title`, `id`, `caption`, `elements`, `source`, `window`, `windowed`, `menubar`, `app`, `url`,
-`import_paths`, `source_path`, `show_warnings`, `edit`), plus `import_resolver`, a function returning a
-component file's text for a candidate path, and `asset_base`, the URL local image paths resolve
+`imports`, `source_path`, `show_warnings`, `edit`), plus `import_resolver`, a function returning a
+component file's text for a candidate path or URL, and `asset_base`, the URL local image paths resolve
 against (images are never embedded; without it a local path is reported as not found).
+
+`import "path"` looks first among the registered components, then as the Python variant does: a path
+starting with `./` or `../` beside the importing file only, any other path beside the importing file
+and then through the import map `imports` — keys ending in `/` are namespaces, other keys exact paths,
+`""` every path; the longest key wins; a target is a path, a URL or a list of them
+(`{"acme/": ["vendor/acme/", "https://example.com/acme/"], "": "mockups"}`). With neither an import map
+nor a source path, the path is tried as written. In a page, the elements read the document's map from
+the first `<script type="mockitdown-imports">` (JSON of the same form); a `mockitdown-mockup` adds its
+own `imports` attribute on top, and relative targets resolve against `import-base`, which is also the
+target of `""` when the map has none:
+
+```html
+<script type="mockitdown-imports">{"acme/": "libs/acme/"}</script>
+<mockitdown-mockup import-base="/mockups/">
+  <script type="text/mockitdown">import "acme/cards"
+  Card()</script>
+</mockitdown-mockup>
+```
 
 ### Editing
 

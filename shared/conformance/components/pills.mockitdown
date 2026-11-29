@@ -1,0 +1,11 @@
+// A row of status pills; imports the pill library beside it with a ./ path.
+import "./pill"
+
+struct PillRow: View {
+  var body: some View {
+    HStack(spacing: 8) {
+      StatusPill(text: "Online")
+      StatusPill(text: "Away", color: .orange)
+    }
+  }
+}

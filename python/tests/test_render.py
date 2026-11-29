@@ -93,10 +93,10 @@ class EvaluateRenderTests(unittest.TestCase):
             (p / "lib" / "rows.mockitdown").write_text('struct Hello: View { var body: some View { Text("hi") } }')
             (p / "pic.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>')
             out = html('import "lib/rows"\nVStack { Hello(); Image("pic.svg") }',
-                       import_paths=(p,), asset_paths=(p,))
+                       imports={"": str(p)}, asset_paths=(p,))
             self.assertIn(">hi<", out)
             self.assertIn('src="data:image/svg+xml;base64,', out)
-            r = render('import "nope"\nText("x")', RenderOptions(import_paths=(p,)))
+            r = render('import "nope"\nText("x")', RenderOptions(imports={"": str(p)}))
             self.assertTrue(any("cannot find import" in str(e) for e in r.errors))
             r = render('Image("../../etc/passwd")', RenderOptions(asset_paths=(p,)))
             self.assertNotIn("data:", r.html)

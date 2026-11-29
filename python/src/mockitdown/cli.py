@@ -37,10 +37,22 @@ def _options(a: argparse.Namespace, source_path: Path | None) -> RenderOptions:
         pack=a.pack, default_pack=a.default_pack, device=a.device, appearance=a.appearance,
         width=a.width, height=a.height, chrome=a.chrome or "auto", title=a.title, windowed=a.windowed,
         menubar=a.menubar, app=a.app,
-        elements=a.elements, import_paths=tuple(Path(p) for p in a.import_path),
+        elements=a.elements, imports=_import_map(a.imports),
         asset_paths=tuple(Path(p) for p in a.asset_path), pack_paths=tuple(Path(p) for p in a.pack_path),
         embed_assets=not a.no_embed, source_path=source_path,
     )
+
+
+def _import_map(values: list[str]) -> dict[str, list[str]]:
+    """``-I KEY=TARGET`` and bare ``-I TARGET`` (the empty key) as an import map; a key given again
+    gains another target, in order (R-CLI-002.C3)."""
+    out: dict[str, list[str]] = {}
+    for v in values:
+        key, eq, target = v.partition("=")
+        if not eq:
+            key, target = "", v
+        out.setdefault(key, []).append(target)
+    return out
 
 
 def _common(p: argparse.ArgumentParser) -> None:
@@ -58,7 +70,8 @@ def _common(p: argparse.ArgumentParser) -> None:
                    help="draw the macOS menu bar (macos chrome); MENU: the title of the menu drawn open")
     p.add_argument("--app", help="the application name in the macOS menu bar (default: the title)")
     p.add_argument("--elements", action="store_true", help="append the Elements table")
-    p.add_argument("-I", "--import-path", action="append", default=[], help="directory for import \"…\"")
+    p.add_argument("-I", "--import", dest="imports", action="append", default=[], metavar="[KEY=]TARGET",
+                   help="import map entry for import \"…\": KEY=TARGET, or a bare TARGET for the empty key")
     p.add_argument("-A", "--asset-path", action="append", default=[], help="directory for Image(\"…\")")
     p.add_argument("-P", "--pack-path", action="append", default=[], help="directory of site packs")
     p.add_argument("--no-embed", action="store_true", help="link local images instead of inlining them")

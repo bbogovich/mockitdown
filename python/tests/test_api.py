@@ -156,9 +156,9 @@ M_OPT_1 = {
     "edit": False, "libraries": {}, "default_device": None, "window": None, "windowed": None,
     "menubar": None, "app": None,
 }
-PENDING = {"imports": "#75 (R-IMP-002)", "edit": "#23 (R-EDIT-004)", "libraries": "#78 (R-IMP-008)"}
-#: Built fields that a pending issue retires: import_paths gives way to imports in #75.
-RETIRING = {"import_paths"}
+PENDING = {"edit": "#23 (R-EDIT-004)", "libraries": "#78 (R-IMP-008)"}
+#: Built fields that a pending issue retires.
+RETIRING: set[str] = set()
 
 
 class RenderOptionsTests(unittest.TestCase):

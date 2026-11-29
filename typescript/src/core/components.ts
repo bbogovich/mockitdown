@@ -1,12 +1,10 @@
 /**
  * Component files for `import "path"`, as data (R-WEB-001.C6, A-WEB-1.K1).
  *
- * The Python variant resolves an import against the importing file's directory, then each import
- * search path, trying each candidate as written and then with `.mockitdown`, and reads the file it
- * finds. Here the candidates are the same POSIX paths, and a candidate's text comes from the
- * components an application registered with {@link registerComponents} or, failing that, from the
- * render options' `import_resolver` (which the custom elements back with URLs under an import base).
- * With neither a source path nor search paths, the path is tried as written.
+ * Which candidates an import tries is `imports.ts` (R-IMP-002): the same POSIX paths and URLs as the
+ * Python variant. A candidate's text comes from the components an application registered with
+ * {@link registerComponents} or, failing that, from the render options' `import_resolver` (which the
+ * custom elements back with fetched URLs).
  */
 
 import { parse } from "./syntax/parser.js";
@@ -69,9 +67,14 @@ export function clearComponents(): void {
   registered.clear();
 }
 
-/** The text of a candidate path: a registered component, else what the resolver supplies. */
+/** The registered source of a path, or null. */
+export function registeredComponent(path: string): string | null {
+  return registered.get(normalizePath(path)) ?? null;
+}
+
+/** The text of a candidate path or URL: a registered component, else what the resolver supplies. */
 export function readComponent(candidate: string, resolver: ImportResolver | null): string | null {
-  const key = normalizePath(candidate);
+  const key = /^(https?|file):/i.test(candidate) ? candidate : normalizePath(candidate);
   const hit = registered.get(key);
   if (hit !== undefined) return hit;
   if (resolver) {

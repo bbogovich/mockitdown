@@ -1,0 +1,4 @@
+// R-WEB-002 TC-5: the card an imports attribute finds under other/.
+struct Card: View {
+  var body: some View { Text("card from other") }
+}

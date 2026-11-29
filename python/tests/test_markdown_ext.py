@@ -1,8 +1,8 @@
 """The Markdown extension and the superfences fence (R-MDX-001, R-MDX-002, R-MDX-003, R-MDX-004,
 R-MDX-005, R-MDX-006).
 
-Each test names the test case (TC-n) and the clauses it verifies. R-MDX-002.TC-1 (the import map) and
-R-MDX-003.TC-1 (the library attribute) belong to the issues that build those options (#75, #78).
+Each test names the test case (TC-n) and the clauses it verifies. R-MDX-003.TC-1 (the library
+attribute) belongs to the issue that builds that option (#78).
 """
 
 import importlib
@@ -166,6 +166,34 @@ class OptionTests(unittest.TestCase):
         self.assertEqual(figures, [("swiftui", "dark"), ("swiftui", "dark"), ("fluent", "light")])
         self.assertEqual(out.count('class="mkd-caption"'), 1)
         self.assertNotIn("<style", out)
+
+
+@unittest.skipIf(markdown is None, "Markdown / pymdown-extensions not installed")
+class ImportMapOptionTests(unittest.TestCase):
+    """R-MDX-002 TC-1."""
+
+    def test_default_import_map(self):  # TC-1 (C1)
+        md = make_md()
+        ext = next(e for e in md.registeredExtensions if isinstance(e, MockitdownExtension))
+        self.assertEqual(ext.getConfigs()["imports"], {"": "docs"})
+        self.assertEqual(md.mockitdown.options.imports, {"": "docs"})
+        out = md.convert(block('import "shared/kpi"\nText("x")'))
+        self.assertIn("cannot find import &#x27;shared/kpi&#x27; (tried docs/shared/kpi, docs/shared/kpi.mockitdown)", out)
+
+    def test_import_paths_is_a_configuration_error(self):  # TC-1 (C6)
+        with self.assertRaises(ValueError) as cm:
+            make_md(import_paths=["docs/mockups"])
+        self.assertEqual(str(cm.exception),
+                         'mockitdown: import_paths was replaced by imports; write imports: {"": ["docs/mockups"]}')
+
+    def test_invalid_import_maps(self):  # TC-1 (C7)
+        for bad in ({"a/": 3}, ["docs"], {"a/": ["x", 3]}, {3: "x"}):
+            with self.assertRaises(ValueError) as cm:
+                make_md(imports=bad)
+            self.assertEqual(str(cm.exception),
+                             "mockitdown: imports must map each namespace to a path, a URL or a list of them")
+        good = {"shared/": "docs/mockups/shared/", "": ["docs", "lib"]}
+        self.assertEqual(make_md(imports=good).mockitdown.options.imports, good)
 
 
 @unittest.skipIf(markdown is None, "Markdown / pymdown-extensions not installed")

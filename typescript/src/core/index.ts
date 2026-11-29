@@ -10,6 +10,7 @@ export { anchorPrefix, elementsTable, Renderer, RENDER_ROLES, renderScreen } fro
 export { sha1Hex } from "./sha1.js";
 export { assetsLoaded, iconTable, loadAssets, pageCss, type SharedAssets, type SharedManifest } from "./assets.js";
 export { clearComponents, registerComponents } from "./components.js";
+export { importMapProblem, type ImportMap } from "./imports.js";
 export {
   Diagnostic, Diagnostics, Location, MockitdownError, MockitdownSyntaxError, type Severity,
 } from "./diagnostics.js";

@@ -1,0 +1,3 @@
+// a ./ import in a block with no importing file
+import "./components/pill"
+Text("x")

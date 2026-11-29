@@ -2201,6 +2201,10 @@
       "area": "import"
     },
     {
+      "name": "import-relative-nested",
+      "area": "import"
+    },
+    {
       "name": "import-component-in-pack",
       "area": "import"
     },
@@ -2930,6 +2934,10 @@
     },
     {
       "name": "diag-import-missing",
+      "area": "diag"
+    },
+    {
+      "name": "diag-import-relative",
       "area": "diag"
     },
     {

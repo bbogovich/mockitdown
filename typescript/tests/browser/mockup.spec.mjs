@@ -267,3 +267,71 @@ test("the demo page renders its mockups without page errors", async ({ page }) =
   await page.goto("/");
   await expect(page.locator('a[href="pages/mockup.html"]')).toHaveText("Mockup element");
 });
+
+// TC-5: the document's import map (<script type="mockitdown-imports">), the imports attribute and
+// import-base as the base of relative targets; the files are tests/fixtures/, served under /fixtures/.
+const FIXTURES = new URL("../fixtures/", import.meta.url);
+
+async function withFixtures(page) {
+  await page.route("**/fixtures/**", (route) => {
+    const path = new URL(route.request().url()).pathname.replace(/^\/fixtures\//, "");
+    try {
+      route.fulfill({ status: 200, contentType: "text/plain", body: readFileSync(new URL(path, FIXTURES), "utf8") });
+    } catch {
+      route.fulfill({ status: 404, body: "not found" });
+    }
+  });
+}
+
+/** Put the document import map in the head (replacing an earlier one), as a page would. */
+function setDocumentMap(page, text) {
+  return page.evaluate((t) => {
+    document.querySelector('script[type="mockitdown-imports"]')?.remove();
+    const s = document.createElement("script");
+    s.type = "mockitdown-imports";
+    s.textContent = t;
+    document.head.prepend(s);
+  }, text);
+}
+
+const CARD = '<script type="text/mockitdown">import "acme/cards"\nVStack { Card(); Text("still here") }</script>';
+
+test("TC-5: the document import map resolves against import-base; the imports attribute replaces its keys (C3, C14)", async ({ page }) => {
+  await withFixtures(page);
+  await open(page);
+  await setDocumentMap(page, '{"acme/": "libs/acme/"}');
+  await mount(page, `<mockitdown-mockup device="fit" import-base="/fixtures/">${CARD}</mockitdown-mockup>`
+    + `<mockitdown-mockup device="fit" import-base="/fixtures/" imports='{"acme/": "other/"}'>${CARD}</mockitdown-mockup>`);
+  const got = await page.evaluate(() => [...document.querySelectorAll("#fixture mockitdown-mockup")].map((m) => [
+    m.diagnostics.map((d) => d.message), m.shadowRoot.querySelector(".mkd-figure")?.textContent ?? ""]));
+  expect(got[0][0]).toEqual([]);
+  expect(got[0][1]).toContain("card from libs/acme");
+  expect(got[1][0]).toEqual([]);
+  expect(got[1][1]).toContain("card from other");
+});
+
+test("TC-5: an invalid import map is reported with code import and ignored (C15)", async ({ page }) => {
+  await withFixtures(page);
+  await open(page);
+  const result = () => page.evaluate(() => {
+    const m = document.querySelector("#fixture mockitdown-mockup");
+    return [m.diagnostics.filter((d) => d.code === "import").map((d) => d.message),
+      m.shadowRoot.querySelector(".mkd-error")?.textContent ?? "", m.shadowRoot.querySelector(".mkd-figure")?.textContent ?? ""];
+  });
+  await setDocumentMap(page, '{"acme/": 3}');
+  await mount(page, `<mockitdown-mockup device="fit" import-base="/fixtures/">${CARD}</mockitdown-mockup>`);
+  let [messages, box, figure] = await result();
+  expect(messages[0]).toBe('invalid import map: "acme/" must map to a path, a URL or a list of them');
+  expect(messages.slice(1).every((m) => m.startsWith("cannot find import 'acme/cards'"))).toBe(true);  // the map is ignored
+  expect(box).toContain("invalid import map: ");
+  expect(figure).toContain("still here");
+
+  await setDocumentMap(page, '{"acme/": "libs/acme/"}');
+  await mount(page, `<mockitdown-mockup device="fit" import-base="/fixtures/" imports="{not json">${CARD}</mockitdown-mockup>`);
+  [messages, box, figure] = await result();
+  expect(messages.length).toBe(1);
+  expect(messages[0]).toMatch(/^invalid import map: /);
+  expect(box).toContain("invalid import map: ");
+  expect(figure).toContain("card from libs/acme");  // the document's map still applies
+  expect(figure).toContain("still here");
+});

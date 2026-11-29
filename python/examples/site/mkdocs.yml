@@ -43,7 +43,7 @@ markdown_extensions:
   - mockitdown:
       default_pack: base
       default_appearance: auto
-      import_paths: [docs/mockups]
+      imports: {"": docs/mockups}
       asset_paths: [docs]
       strict: true
   - pymdownx.superfences:

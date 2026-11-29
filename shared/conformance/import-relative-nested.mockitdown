@@ -1,0 +1,3 @@
+// a component file importing its neighbour with a ./ path
+import "components/pills"
+PillRow()

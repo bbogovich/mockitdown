@@ -20,9 +20,9 @@ Layout of ``shared/conformance/``::
     edit/                      the edit corpus (R-EDIT-002), hand-written; never read or written here
 
 How a case is rendered (the harness every variant reproduces): no source path and no asset or pack
-paths; one import search path, ``.``, resolved against ``shared/conformance/``. So imports name files
-relative to the corpus, a missing import reports ``(searched .)``, a local image reports ``(no asset
-paths)``, and no output carries a machine path. Diagnostics located inside an imported file carry
+paths; the import map ``{"": "."}``, ``.`` resolved against ``shared/conformance/``. So imports name
+files relative to the corpus, a missing import reports ``(tried <path>, <path>.mockitdown)``, a local
+image reports ``(no asset paths)``, and no output carries a machine path. Diagnostics located inside an imported file carry
 that file's resolved path as their source, so the corpus has none (the generator refuses them). Each diagnostic is
 ``{"severity", "code", "message", "line", "col", "source"}`` (``source`` is "" for the block itself).
 
@@ -129,6 +129,19 @@ struct PersonRow: View {
       trailing
     }
     .padding(.vertical, 6)
+  }
+}
+""",
+    "components/pills.mockitdown": """\
+// A row of status pills; imports the pill library beside it with a ./ path.
+import "./pill"
+
+struct PillRow: View {
+  var body: some View {
+    HStack(spacing: 8) {
+      StatusPill(text: "Online")
+      StatusPill(text: "Away", color: .orange)
+    }
   }
 }
 """,
@@ -395,6 +408,8 @@ def import_cases() -> list[Case]:
         Case("import-nested", "a component file importing another, with trailing content",
              'import "components/person"\nVStack { PersonRow(name: "Ana Lima", role: "Design lead") '
              '{ Button("Message") } }.frame(width: 420)', {"device": "fit"}),
+        Case("import-relative-nested", "a component file importing its neighbour with a ./ path",
+             'import "components/pills"\nPillRow()', {"device": "fit"}),
         Case("import-component-in-pack", "an imported component rendered in another pack",
              'import Bootstrap\nimport "components/pill"\nStatusPill(text: "Degraded", color: .orange)',
              {"device": "fit"}),
@@ -887,6 +902,8 @@ def diag_cases() -> list[Case]:
         Case("diag-unknown-module", "an import naming no known pack", 'import NoSuchKit\nText("x")'),
         Case("diag-module-conflict", "a second pack import is ignored", 'import SwiftUI\nimport FluentUI\nText("x")'),
         Case("diag-import-missing", "a missing component file", 'import "components/nope"\nText("x")'),
+        Case("diag-import-relative", "a ./ import in a block with no importing file",
+             'import "./components/pill"\nText("x")'),
         Case("diag-image-missing", "a local image with no asset paths", 'Image("photo.png").frame(width: 80, height: 60)'),
         Case("diag-image-scheme", "an unsupported image scheme", 'Image("javascript:alert(1)")'),
         Case("diag-image-data-not-image", "a data: URI that is not an image", 'Image("data:text/html,hi")'),
@@ -947,9 +964,9 @@ def _in_corpus(directory: Path):
 
 
 def render_case(source: str, options: dict, directory: Path = CONF):
-    """Render one case the way every variant must: import search path `.` = the corpus directory."""
+    """Render one case the way every variant must: the import map `{"": "."}`, `.` the corpus directory."""
     with _in_corpus(directory):
-        return render(source, RenderOptions(**options, import_paths=(Path("."),)))
+        return render(source, RenderOptions(**options, imports={"": "."}))
 
 
 def result_json(result) -> dict:

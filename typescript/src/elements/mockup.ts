@@ -14,7 +14,8 @@
  *
  * Attributes: the fence attributes (`pack`, `device`, `appearance`, `chrome`, `title`, `id`, `url`,
  * `width`, `height`, `caption`, `elements`, `source`, `window`, `windowed`, `menubar`, `app`) with the fence's
- * meanings, plus `import-base` and `asset-base` (URLs, default: the document's base URL) and the boolean `edit`,
+ * meanings, plus `import-base` and `asset-base` (URLs, default: the document's base URL), `imports` (an
+ * import map as JSON, on top of the document's `<script type="mockitdown-imports">`, R-WEB-002.C14) and the boolean `edit`,
  * which renders with the `edit` option (R-EDIT-004: `data-mkd-node` and `data-mkd-derived` on role roots;
  * R-WEB-002.C13) and, like the base URLs, is no fence attribute. A boolean attribute
  * present without a value is true, and so is `menubar` (R-DEV-009.C1). Note that `id` and `title` are also global HTML attributes: they
@@ -32,13 +33,14 @@ import {
   type Evaluation, type RenderResult,
 } from "../core/index.js";
 import { loadAssetsFromUrl } from "./assets.js";
+import { elementImportMap } from "./import-map.js";
 import { RenderScheduler, renderFailure } from "./scheduler.js";
 
 export const MOCKUP_TAG = "mockitdown-mockup";
 /** The `type` of the script child that holds the code. */
 export const SCRIPT_TYPE = "text/mockitdown";
 /** The attributes the element observes: the fence attributes, then the two base URLs and `edit`. */
-export const MOCKUP_ATTRIBUTES: readonly string[] = [...FENCE_OPTIONS.keys(), "import-base", "asset-base", "edit"];
+export const MOCKUP_ATTRIBUTES: readonly string[] = [...FENCE_OPTIONS.keys(), "import-base", "asset-base", "imports", "edit"];
 /** The event dispatched after a render that produced diagnostics. */
 export const DIAGNOSTICS_EVENT = "mockitdown-diagnostics";
 
@@ -148,9 +150,10 @@ export function baseUrls(el: Element): { importBase: string; assetBase: string }
 }
 
 /**
- * Run `run` (a render or an evaluation) with imports fetched from `importBase`. The core resolves
- * imports synchronously: run, fetch the import files it asked for and did not have, and run again
- * until it asks for nothing new. Null when `stale()` turned true while fetching.
+ * Run `run` (a render or an evaluation) with the import map `imports` (already resolved against the
+ * import base, {@link elementImportMap}), fetching the files it names. The core resolves imports
+ * synchronously: run, fetch the import files it asked for and did not have, and run again until it
+ * asks for nothing new. Null when `stale()` turned true while fetching.
  */
 async function withImports<T>(
   run: (resolver: (path: string) => string | null | undefined) => T, importBase: string, stale: () => boolean,
@@ -172,24 +175,31 @@ async function withImports<T>(
 }
 
 /**
- * Render code with imports fetched from `importBase` and images resolved against `assetBase`
- * ({@link withImports}). Null when `stale()` turned true while fetching.
+ * Render code with imports through the import map of `el` (the document's, with the element's
+ * `imports` attribute when it has one; `importBase` the base of its relative targets) and images
+ * resolved against `assetBase` ({@link withImports}). Null when `stale()` turned true while fetching.
+ * Invalid import maps are left out and reported as `importProblems` (R-WEB-002.C15).
  */
-export function renderWithImports(
+export async function renderWithImports(
   code: string, options: Record<string, unknown>, importBase: string, assetBase: string, stale: () => boolean = () => false,
-): Promise<RenderResult | null> {
-  return withImports((resolver) => render(code, { ...options, asset_base: assetBase, import_resolver: resolver }), importBase, stale);
+  el: Element | null = null,
+): Promise<(RenderResult & { importProblems?: string[] }) | null> {
+  const { map, problems } = elementImportMap(el, importBase);
+  const result = await withImports((resolver) => render(code, { ...options, imports: map, asset_base: assetBase, import_resolver: resolver }),
+    importBase, stale);
+  return result && Object.assign(result, { importProblems: problems });
 }
 
 /**
- * Evaluate code (the view tree, without rendering) with imports fetched from `importBase`, as
- * {@link renderWithImports} renders it: the design tools that show the views of a rendering (the
- * outline, R-TOOL-002.C2) evaluate with the same options. Null when `stale()` turned true while fetching.
+ * Evaluate code (the view tree, without rendering) with imports as {@link renderWithImports} renders
+ * it: the design tools that show the views of a rendering (the outline, R-TOOL-002.C2) evaluate with
+ * the same options and the document's import map. Null when `stale()` turned true while fetching.
  */
 export function evaluateWithImports(
   code: string, options: Record<string, unknown>, importBase: string, stale: () => boolean = () => false,
 ): Promise<Evaluation | null> {
-  return withImports((resolver) => evaluate(code, { ...options, import_resolver: resolver }), importBase, stale);
+  const { map } = elementImportMap(null, importBase);
+  return withImports((resolver) => evaluate(code, { ...options, imports: map, import_resolver: resolver }), importBase, stale);
 }
 
 /**
@@ -326,11 +336,12 @@ export class MockupElement extends Base {
       const { importBase, assetBase } = baseUrls(this);
       const editAttr = this.getAttribute("edit");
       const edit = editAttr !== null && (editAttr === "" || parseBool(editAttr));
-      const result = await renderWithImports(this.code, { ...typed, edit }, importBase, assetBase, stale);
+      const result = await renderWithImports(this.code, { ...typed, edit }, importBase, assetBase, stale, this);
       if (result === null) return;
+      const maps = (result.importProblems ?? []).map((p) => new Diagnostic("error", p, new Location(), "import"));
       const fence = problems.map((p) => new Diagnostic("error", p, new Location(), "fence"));
-      diagnostics = [...result.diagnostics, ...fence];
-      html = (fence.length ? errorHtml(fence) : "") + result.html;
+      diagnostics = [...maps, ...result.diagnostics, ...fence];
+      html = (maps.length || fence.length ? errorHtml([...maps, ...fence]) : "") + result.html;
       packs = result.packs;
     } catch (e) {
       if (stale()) return;

@@ -12,7 +12,9 @@ from dataclasses import dataclass, field, fields, is_dataclass
 from pathlib import Path
 
 from . import roles, vocabulary
+from . import imports as importmap
 from .diagnostics import Diagnostics, Location, MockitdownError, MockitdownSyntaxError
+from .imports import Candidate, ImportMap
 from .model import CallValue, EnumValue, Modifier, Screen, Thunk, View, ViewList
 from .packs import Pack, PackRegistry
 from .syntax import ast as A
@@ -54,9 +56,10 @@ class Env:
 
 @dataclass
 class ImportContext:
-    """Where ``import "path"`` statements are resolved."""
+    """Where ``import "path"`` statements are resolved (R-IMP-002, :mod:`mockitdown.imports`)."""
 
-    search_paths: list[Path] = field(default_factory=list)
+    #: The import map, every target a tuple (:func:`mockitdown.imports.normalize_map`).
+    imports: ImportMap = field(default_factory=dict)
     #: Directory of the file holding the block (for relative imports), if known.
     base_dir: Path | None = None
 
@@ -187,49 +190,55 @@ class Evaluator:
             self.diags.error(str(e.diagnostic.message), Location(1, 1, module.source), "pack")
             return self.registry.get("base")
 
-    def _resolve_import(self, path: str, base_dir: Path | None) -> Path | None:
-        candidates: list[Path] = []
-        p = Path(path)
-        if p.is_absolute():
-            candidates.append(p)
-        else:
-            if base_dir is not None:
-                candidates.append(base_dir / p)
-            candidates.extend(d / p for d in self.imports.search_paths)
-        for c in candidates:
-            for cand in (c, c.with_name(c.name + ".mockitdown")):
-                if cand.is_file():
-                    return cand.resolve()
-        return None
+    def _resolve_import(self, path: str, base_dir: Candidate | None) -> tuple[Candidate | None, str | None, str]:
+        """The first existing candidate for ``import "path"`` and its text (None for a local file,
+        read through the cache), or None and the message part listing what was tried (R-IMP-002)."""
+        tried: list[str] = []
+        found, why = importmap.candidates(path, base_dir, self.imports.imports)
+        for c in found:
+            for cand in (c, importmap.with_extension(c)):
+                tried.append(str(cand))
+                if isinstance(cand, Path):
+                    if cand.is_file():
+                        return cand.resolve(), None, ""
+                else:
+                    text = importmap.fetch(cand)  # OSError: an unreadable file (C9)
+                    if text is not None:
+                        return cand, text, ""
+        return None, None, f"tried {', '.join(tried)}" if tried else f"tried nothing: {why}"
 
-    def _load_imports(self, imports: list[A.Import], base_dir: Path | None, seen: set[Path]) -> None:
+    def _load_imports(self, imports: list[A.Import], base_dir: Candidate | None, seen: set[Candidate]) -> None:
         for imp in imports:
             if imp.path is None:
                 continue
-            resolved = self._resolve_import(imp.path, base_dir)
+            try:
+                resolved, text, tried = self._resolve_import(imp.path, base_dir)
+            except OSError as e:
+                self.diags.error(f"cannot read import {imp.path!r}: {e}", imp.loc, "import")
+                continue
             if resolved is None:
-                searched = ", ".join(str(d) for d in self.imports.search_paths) or "(no import paths)"
-                self.diags.error(f"cannot find import {imp.path!r} (searched {searched})", imp.loc, "import")
+                self.diags.error(f"cannot find import {imp.path!r} ({tried})", imp.loc, "import")
                 continue
             if resolved in seen:
                 continue
             seen.add(resolved)
             try:
-                mod = _IMPORT_CACHE.load(resolved)
+                mod = _IMPORT_CACHE.load(resolved) if text is None else parse(text, source=str(resolved))
             except MockitdownSyntaxError as e:
                 self.diags.extend([e.diagnostic])
                 continue
             except OSError as e:
                 self.diags.error(f"cannot read import {imp.path!r}: {e}", imp.loc, "import")
                 continue
-            self._load_imports(mod.imports, resolved.parent, seen)
+            name = resolved.name if isinstance(resolved, Path) else resolved.rsplit("/", 1)[-1]
+            self._load_imports(mod.imports, importmap.directory(resolved), seen)
             for s in mod.structs:
                 if s.name in self.structs and self.structs[s.name].source != s.source:
-                    self.diags.warning(f"struct {s.name} from {resolved.name} replaces an earlier definition",
+                    self.diags.warning(f"struct {s.name} from {name} replaces an earlier definition",
                                        s.loc, "import")
                 self.structs[s.name] = s
             if mod.statements:
-                self.diags.warning(f"{resolved.name}: top-level views in an imported file are ignored",
+                self.diags.warning(f"{name}: top-level views in an imported file are ignored",
                                    mod.statements[0].loc, "import")
 
     # --- statements → views ----------------------------------------------------------------------

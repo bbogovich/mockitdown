@@ -77,7 +77,7 @@ describe("R-EDIT-001 TC-1: spans, ordinals and ids", () => {
       if (expected.diagnostics.some((d) => d.code === "syntax")) {
         // C5: no tree, and the same diagnostics as check.
         assert.equal(r.tree, null, c.name);
-        const options = { ...(JSON.parse(readFileSync(join(CONF, c.name + ".json"), "utf8")) as object), import_paths: ["."] };
+        const options = { ...(JSON.parse(readFileSync(join(CONF, c.name + ".json"), "utf8")) as object), imports: { "": "." } };
         assert.deepEqual(r.diagnostics.map((d) => d.toJSON()), core.check(source, options).map((d) => d.toJSON()), c.name);
         failed++;
         continue;

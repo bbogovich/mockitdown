@@ -8,6 +8,7 @@ from pathlib import Path
 from .assets import AssetResolver
 from .diagnostics import Diagnostic, Diagnostics, MockitdownSyntaxError, Severity
 from .evaluate import Evaluator, ImportContext
+from .imports import normalize_map
 from .model import Screen
 from .options import RenderOptions
 from .packs import registry as _registry
@@ -52,7 +53,7 @@ def evaluate(source: str, options: RenderOptions | None = None,
     reg = _registry(tuple(str(p) for p in opts.pack_paths))
     base_dir = opts.source_path.parent if opts.source_path else None
     ev = Evaluator(reg, diags, default_pack=opts.default_pack, pack_override=opts.pack,
-                   imports=ImportContext(_search_paths(opts.import_paths), base_dir), edit=opts.edit)
+                   imports=ImportContext(normalize_map(opts.imports), base_dir), edit=opts.edit)
     return ev.evaluate(module), diags
 
 

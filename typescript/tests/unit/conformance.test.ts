@@ -1,7 +1,7 @@
 // R-WEB-001 TC-1 (C8, V1) and R-REPO-004.C5, C7: the conformance corpus against dist/.
 //
 // Every case is run the way the corpus was generated (R-REPO-004.C9): no source path, no asset or
-// pack paths, one import search path "." resolved against shared/conformance/ (its component files
+// pack paths, the import map {"": "."} resolved against shared/conformance/ (its component files
 // are registered under "components/…"). For every case:
 //
 //   evaluates  the source parses (or fails with the expected syntax error) and the evaluation stage
@@ -34,7 +34,7 @@ function load(name: string): { source: string; options: Record<string, unknown>;
   const read = (ext: string): string => readFileSync(join(CONF, name + ext), "utf8");
   return {
     source: read(".mockitdown"),
-    options: { ...(JSON.parse(read(".json")) as Record<string, unknown>), import_paths: ["."] },
+    options: { ...(JSON.parse(read(".json")) as Record<string, unknown>), imports: { "": "." } },
     expected: JSON.parse(read(".diag.json")) as Expected,
     html: read(".html"),
   };

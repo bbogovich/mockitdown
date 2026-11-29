@@ -123,12 +123,11 @@ class RoleReads(unittest.TestCase):
             cwd = os.getcwd()
             os.chdir(CONF)
             try:
-                from pathlib import Path
                 for case in json.loads((CONF / "index.json").read_text(encoding="utf-8"))["cases"]:
                     n = case["name"]
                     options = json.loads((CONF / f"{n}.json").read_text(encoding="utf-8"))
                     render((CONF / f"{n}.mockitdown").read_text(encoding="utf-8"),
-                           RenderOptions(**options, import_paths=(Path("."),)))
+                           RenderOptions(**options, imports={"": "."}))
             finally:
                 os.chdir(cwd)
         finally:

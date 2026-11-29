@@ -54,7 +54,7 @@ export function evaluate(source: string, options?: Partial<RenderOptions> | null
   const baseDir = opts.source_path ? dirname(opts.source_path) : null;
   const ev = new Evaluator(registry, diags, {
     default_pack: opts.default_pack, pack_override: opts.pack,
-    imports: { search_paths: [...opts.import_paths], base_dir: baseDir, resolver: opts.import_resolver },
+    imports: { imports: opts.imports, base_dir: baseDir, resolver: opts.import_resolver },
     edit: opts.edit,
   });
   const screen = ev.evaluate(module);

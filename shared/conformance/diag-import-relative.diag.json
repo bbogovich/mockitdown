@@ -1,0 +1,15 @@
+{
+  "packs": [
+    "base"
+  ],
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "import",
+      "message": "cannot find import './components/pill' (tried nothing: no importing file is known)",
+      "line": 2,
+      "col": 1,
+      "source": ""
+    }
+  ]
+}

@@ -6,7 +6,7 @@
     {
       "severity": "error",
       "code": "import",
-      "message": "cannot find import 'components/nope' (searched .)",
+      "message": "cannot find import 'components/nope' (tried components/nope, components/nope.mockitdown)",
       "line": 2,
       "col": 1,
       "source": ""

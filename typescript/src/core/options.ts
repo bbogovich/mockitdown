@@ -8,6 +8,7 @@
  * registered as data and no asset is embedded (R-WEB-001.C5, C7).
  */
 
+import type { ImportMap } from "./imports.js";
 import { strRepr } from "./values.js";
 
 export const APPEARANCES = ["light", "dark", "auto", "both"] as const;
@@ -70,8 +71,11 @@ export interface RenderOptions {
   menubar: boolean | string | null;
   /** The application name in the menu bar (R-DEV-009.C4). null: `@Screen(app:)`, the title, then "App". */
   app: string | null;
-  /** Search paths for `import "path"`, joined with the path as POSIX paths. */
-  import_paths: readonly string[];
+  /**
+   * The import map (R-IMP-002.C7, C8): key → a path, a URL or a list of them. Empty by default: then,
+   * without a source path, an import tries its path as written (R-WEB-001.C10).
+   */
+  imports: ImportMap;
   /** The path the source came from (relative imports resolve against its directory), if any. */
   source_path: string | null;
   show_warnings: boolean;
@@ -109,7 +113,7 @@ export const DEFAULT_OPTIONS: Readonly<RenderOptions> = Object.freeze({
   windowed: null,
   menubar: null,
   app: null,
-  import_paths: [],
+  imports: Object.freeze({}),
   source_path: null,
   show_warnings: false,
   import_resolver: null,

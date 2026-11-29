@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
+from types import MappingProxyType
 
 APPEARANCES = ("light", "dark", "auto", "both")
 
@@ -58,7 +60,8 @@ class RenderOptions:
     menubar: bool | str | None = None
     #: The application name in the menu bar (R-DEV-009.C4). None: @Screen(app:), the title, then "App".
     app: str | None = None
-    import_paths: tuple[Path, ...] = ()
+    #: The import map (R-IMP-002.C7, C8): key → a path, a URL or a list of them. Empty by default (C10).
+    imports: Mapping[str, str | list[str] | tuple[str, ...]] = MappingProxyType({})
     asset_paths: tuple[Path, ...] = ()
     pack_paths: tuple[Path, ...] = ()
     embed_assets: bool = True

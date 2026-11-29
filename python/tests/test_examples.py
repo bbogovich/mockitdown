@@ -31,7 +31,7 @@ def convert(path):
         "pymdownx.superfences",
     ], extension_configs={
         "mockitdown": {"default_pack": "base", "default_appearance": "auto",
-                       "import_paths": [str(DOCS / "mockups")], "asset_paths": [str(DOCS)], "strict": False},
+                       "imports": {"": str(DOCS / "mockups")}, "asset_paths": [str(DOCS)], "strict": False},
         "pymdownx.tabbed": {"alternate_style": True},
         "pymdownx.superfences": {"custom_fences": [
             {"name": "mockitdown", "class": "mockitdown", "format": fence.format, "validator": fence.validate}]},

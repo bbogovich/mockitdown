@@ -69,11 +69,59 @@ test("imports resolve against registered components, as written and with .mockit
   assert.deepEqual(text('import "lib/badge"\nTag(t: "x")').text, ["x"]);
   assert.deepEqual(text('import "lib/badge.mockitdown"\nTag(t: "y")').text, ["y"]);
   assert.deepEqual(text('import "lib/row"\nRow()').text, ["in row"]);
-  assert.deepEqual(text('import "badge"\nTag(t: "z")', { import_paths: ["lib"] }).text, ["z"]);
-  assert.deepEqual(text('import "nope"\nText("x")', { import_paths: ["."] }).diags,
-    ["error [import] 1:1 cannot find import 'nope' (searched .)"]);
+  assert.deepEqual(text('import "badge"\nTag(t: "z")', { imports: { "": "lib" } }).text, ["z"]);
+});
+
+// R-WEB-001 TC-6: the cases of R-IMP-002.TC-1 that need no file system, with registered components and a
+// stub resolver standing in for fetch.
+function stub(files: Record<string, string>): { asked: string[]; import_resolver: (p: string) => string | null } {
+  const asked: string[] = [];
+  return { asked, import_resolver: (p: string) => { asked.push(p); return files[p] ?? null; } };
+}
+const SAYS = (name: string, what: string): string => `struct ${name}: View {\n  var body: some View { Text("${what}") }\n}\n`;
+
+test("TC-6: a registered component wins over the import map (C6)", () => {
+  core.registerComponents("shared/kpi.mockitdown", SAYS("KPI", "registered"));
+  const s = stub({ "https://h/shared/kpi.mockitdown": SAYS("KPI", "fetched") });
+  assert.deepEqual(text('import "shared/kpi"\nKPI()', { imports: { "shared/": "https://h/shared/" }, ...s }).text, ["registered"]);
+  assert.deepEqual(s.asked, []);
+});
+
+test("TC-6: a namespace mapped to a URL asks for the path, then with .mockitdown; nested imports beside it (C6)", () => {
+  const s = stub({
+    "https://h/acme/cards.mockitdown": 'import "rows"\nimport "./rows"\n' + SAYS("Cards", "cards"),
+    "https://h/acme/rows.mockitdown": SAYS("Rows", "rows"),
+  });
+  const r = text('import "acme/cards"\nVStack { Cards(); Rows() }', { imports: { "acme/": "https://h/acme/" }, ...s });
+  assert.deepEqual([r.text, r.diags], [["cards", "rows"], []]);
+  assert.deepEqual(s.asked.slice(0, 2), ["https://h/acme/cards", "https://h/acme/cards.mockitdown"]);
+  assert.deepEqual([...new Set(s.asked.slice(2))], ["https://h/acme/rows", "https://h/acme/rows.mockitdown"]);
+});
+
+test("TC-6: the longest key wins without fallback; list targets in order; exact keys (R-IMP-002.C7, C8)", () => {
+  const s = stub({ "b/x.mockitdown": SAYS("X", "from b"), "root/acme/x.mockitdown": SAYS("X", "from root"),
+    "alt/one.mockitdown": SAYS("One", "one") });
+  const imports = { "acme/": ["a/", "b/"], "": "root", one: "alt/one.mockitdown" };
+  assert.deepEqual(text('import "acme/x"\nX()', { imports, ...s }).text, ["from b"]);
+  assert.deepEqual(text('import "one"\nOne()', { imports, ...s }).text, ["one"]);
+  assert.deepEqual(text('import "acme/none"\nText("x")', { imports, ...s }).diags,
+    ["error [import] 1:1 cannot find import 'acme/none' (tried a/none, a/none.mockitdown, b/none, b/none.mockitdown)"]);
+  assert.deepEqual(text('import "one/x"\nText("x")', { imports, ...s }).diags,
+    ["error [import] 1:1 cannot find import 'one/x' (tried root/one/x, root/one/x.mockitdown)"]);
+  assert.deepEqual(text('import "z"\nText("x")', { imports: { "acme/": "a/" } }).diags,
+    ["error [import] 1:1 cannot find import 'z' (tried nothing: no import map key matches)"]);
+});
+
+test("TC-6: ./ needs an importing file; without map and source path the path is tried as written (C10)", () => {
+  assert.deepEqual(text('import "./pill"\nText("x")', { imports: { "": "." } }).diags,
+    ["error [import] 1:1 cannot find import './pill' (tried nothing: no importing file is known)"]);
+  const s = stub({ "pill.mockitdown": SAYS("Pill", "pill") });
+  assert.deepEqual(text('import "pill"\nPill()', s).text, ["pill"]);
+  assert.deepEqual(s.asked, ["pill", "pill.mockitdown"]);
   assert.deepEqual(text('import "nope"\nText("x")').diags,
-    ["error [import] 1:1 cannot find import 'nope' (searched (no import paths))"]);
+    ["error [import] 1:1 cannot find import 'nope' (tried nope, nope.mockitdown)"]);
+  const beside = stub({ "screens/pill.mockitdown": SAYS("Pill", "beside") });
+  assert.deepEqual(text('import "./pill"\nPill()', { source_path: "screens/a.mockitdown", ...beside }).text, ["beside"]);
 });
 
 test("an import resolver supplies files the registry does not hold", () => {
@@ -82,7 +130,7 @@ test("an import resolver supplies files the registry does not hold", () => {
     asked.push(p);
     return p === "remote/card.mockitdown" ? 'struct RC: View {\n  var body: some View { Text("remote") }\n}' : null;
   };
-  assert.deepEqual(text('import "card"\nRC()', { import_paths: ["remote"], import_resolver }).text, ["remote"]);
+  assert.deepEqual(text('import "card"\nRC()', { imports: { "": "remote" }, import_resolver }).text, ["remote"]);
   assert.deepEqual(asked, ["remote/card", "remote/card.mockitdown"]);
 });
 

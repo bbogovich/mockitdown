@@ -1,0 +1,4 @@
+// R-WEB-002 TC-5: the card the document import map finds under libs/acme/.
+struct Card: View {
+  var body: some View { Text("card from libs/acme") }
+}

@@ -11,7 +11,7 @@ the page used.
     markdown_extensions:
       - mockitdown:
           default_pack: swiftui
-          import_paths: [docs/mockups]
+          imports: {"": docs/mockups, "shared/": docs/mockups/shared/}
       - pymdownx.superfences:
           custom_fences:
             - name: mockitdown
@@ -30,6 +30,9 @@ from markdown.inlinepatterns import InlineProcessor
 from markdown.postprocessors import Postprocessor
 import xml.etree.ElementTree as etree
 
+import json
+
+from .imports import ImportMapError, normalize_map
 from .options import APPEARANCES, RenderOptions
 from .styles import stylesheet
 from .packs import registry
@@ -82,13 +85,20 @@ class _CalloutRefProcessor(InlineProcessor):
         return el, m.start(0), m.end(0)
 
 
+#: The default of the removed option ``import_paths``, which no site writes.
+_UNSET = "\0unset"
+
+
 class MockitdownExtension(Extension):
     def __init__(self, **kwargs: object) -> None:
         self.config = {
             "default_pack": ["base", "Pack used when a block names none"],
             "default_appearance": ["light", "light | dark | auto | both"],
             "default_device": ["", "Device form when a block and its pack name none"],
-            "import_paths": [["docs"], "Directories searched by import \"…\" (relative to the build directory)"],
+            "imports": [{"": "docs"}, "Import map for import \"…\": namespace → path, URL or list of them "
+                                      "(relative paths against the build directory)"],
+            #: Removed (R-MDX-002.C6): kept only to name its replacement when a site still sets it.
+            "import_paths": [_UNSET, "Replaced by imports"],
             "asset_paths": [["docs"], "Directories searched for Image(\"…\") files"],
             "pack_paths": [[], "Directories holding site-defined packs (<dir>/<id>/pack.json)"],
             "embed_assets": [True, "Inline local images as data: URIs"],
@@ -109,11 +119,18 @@ class MockitdownExtension(Extension):
             raise ValueError(f"mockitdown: default_appearance must be one of {', '.join(APPEARANCES)}")
         if c["css"] not in ("inline", "none"):
             raise ValueError("mockitdown: css must be 'inline' or 'none'")
+        if c["import_paths"] != _UNSET:
+            dirs = ", ".join(json.dumps(d) for d in _as_list(c["import_paths"]))
+            raise ValueError(f'mockitdown: import_paths was replaced by imports; write imports: {{"": [{dirs}]}}')
+        try:
+            normalize_map(c["imports"])
+        except ImportMapError:
+            raise ValueError("mockitdown: imports must map each namespace to a path, a URL or a list of them") from None
         opts = RenderOptions(
             default_pack=str(c["default_pack"]),
             default_appearance=appearance,
             default_device=str(c["default_device"]) or None,
-            import_paths=tuple(Path(p) for p in _as_list(c["import_paths"])),
+            imports=c["imports"],
             asset_paths=tuple(Path(p) for p in _as_list(c["asset_paths"])),
             pack_paths=tuple(Path(p) for p in _as_list(c["pack_paths"])),
             embed_assets=bool(c["embed_assets"]),

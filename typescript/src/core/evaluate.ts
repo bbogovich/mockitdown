@@ -7,7 +7,8 @@
  * `unknown` view for anything it cannot resolve.
  */
 
-import { basename, dirname, joinPath, loadComponent, pathStr, readComponent } from "./components.js";
+import { loadComponent } from "./components.js";
+import { locationDir, resolveImport, type ImportMap } from "./imports.js";
 import { Diagnostics, Location, MockitdownError, MockitdownSyntaxError } from "./diagnostics.js";
 import { CallValue, EnumValue, Modifier, Screen, Thunk, View, ViewList, type Value } from "./model.js";
 import type { ImportResolver } from "./options.js";
@@ -62,9 +63,10 @@ export class Env {
   }
 }
 
-/** Where `import "path"` statements are resolved. */
+/** Where `import "path"` statements are resolved (R-IMP-002, `imports.ts`). */
 export interface ImportContext {
-  search_paths: string[];
+  /** The import map. */
+  imports: ImportMap;
   /** Directory of the file holding the block (for relative imports), if known. */
   base_dir: string | null;
   /** Supplies a candidate's text when no registered component holds it. */
@@ -118,7 +120,7 @@ export class Evaluator {
     this.diags = diagnostics;
     this.default_pack = opts.default_pack ?? "base";
     this.pack_override = opts.pack_override ?? null;
-    this.imports = opts.imports ?? { search_paths: [], base_dir: null, resolver: null };
+    this.imports = opts.imports ?? { imports: {}, base_dir: null, resolver: null };
   }
 
   private get p(): Pack {
@@ -198,33 +200,15 @@ export class Evaluator {
     }
   }
 
-  private resolveImport(path: string, baseDir: string | null): [string, string] | null {
-    const candidates: string[] = [];
-    if (path.startsWith("/")) candidates.push(path);
-    else {
-      if (baseDir !== null) candidates.push(joinPath(baseDir, path));
-      for (const d of this.imports.search_paths) candidates.push(joinPath(d, path));
-      if (!candidates.length) candidates.push(joinPath("", path));
-    }
-    for (const c of candidates) {
-      for (const cand of [c, c + ".mockitdown"]) {
-        const text = readComponent(cand, this.imports.resolver);
-        if (text !== null) return [joinPath("", cand), text];
-      }
-    }
-    return null;
-  }
-
   private loadImports(imports: readonly A.Import[], baseDir: string | null, seen: Set<string>): void {
     for (const imp of imports) {
       if (imp.path === null) continue;
-      const resolved = this.resolveImport(imp.path, baseDir);
-      if (resolved === null) {
-        const searched = this.imports.search_paths.map(pathStr).join(", ") || "(no import paths)";
-        this.diags.error(`cannot find import ${strRepr(imp.path)} (searched ${searched})`, imp.loc, "import");
+      const resolved = resolveImport(imp.path, baseDir, this.imports.imports, this.imports.resolver);
+      if ("tried" in resolved) {
+        this.diags.error(`cannot find import ${strRepr(imp.path)} (${resolved.tried})`, imp.loc, "import");
         continue;
       }
-      const [key, text] = resolved;
+      const { location: key, text } = resolved;
       if (seen.has(key)) continue;
       seen.add(key);
       let mod: A.Module;
@@ -237,16 +221,17 @@ export class Evaluator {
         }
         throw e;
       }
-      this.loadImports(mod.imports, dirname(key), seen);
+      this.loadImports(mod.imports, locationDir(key), seen);
+      const name = key.slice(key.lastIndexOf("/") + 1);
       for (const s of mod.structs) {
         const prev = this.structs.get(s.name);
         if (prev && prev.source !== s.source) {
-          this.diags.warning(`struct ${s.name} from ${basename(key)} replaces an earlier definition`, s.loc, "import");
+          this.diags.warning(`struct ${s.name} from ${name} replaces an earlier definition`, s.loc, "import");
         }
         this.structs.set(s.name, s);
       }
       if (mod.statements.length) {
-        this.diags.warning(`${basename(key)}: top-level views in an imported file are ignored`,
+        this.diags.warning(`${name}: top-level views in an imported file are ignored`,
           mod.statements[0].loc, "import");
       }
     }

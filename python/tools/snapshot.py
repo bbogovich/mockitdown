@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from mockitdown import RenderOptions, render, stylesheet  # noqa: E402
+from mockitdown.cli import _import_map  # noqa: E402
 from mockitdown.options import coerce_fence_options  # noqa: E402
 
 FENCE = re.compile(r"^(?P<indent>[ \t]*)```mockitdown(?P<attrs>[^\n]*)\n(?P<body>.*?)^(?P=indent)```", re.M | re.S)
@@ -55,7 +56,8 @@ def main() -> int:
     ap.add_argument("--device")
     ap.add_argument("--width", type=int, default=1100, help="viewport width (CSS px)")
     ap.add_argument("--height", type=int, help="viewport height (CSS px)")
-    ap.add_argument("-I", "--import-path", action="append", default=[])
+    ap.add_argument("-I", "--import", dest="imports", action="append", default=[],
+                    help="import map entry, KEY=TARGET or a bare TARGET for the empty key (as the CLI's -I)")
     ap.add_argument("-o", "--output", required=True)
     a = ap.parse_args()
     path = Path(a.file).resolve()
@@ -64,9 +66,8 @@ def main() -> int:
     if path.suffix == ".md" and not a.all:
         items = [items[a.block or 0]]
     docs_root = next((p for p in path.parents if p.name == "docs"), path.parent)
-    imports = tuple(Path(p) for p in a.import_path) or ((docs_root / "mockups", path.parent)
-                                                        if (docs_root / "mockups").is_dir() else (path.parent,))
-    base = RenderOptions(source_path=path, import_paths=imports, asset_paths=(docs_root,))
+    imports = _import_map(a.imports) or ({"": str(docs_root / "mockups")} if (docs_root / "mockups").is_dir() else {})
+    base = RenderOptions(source_path=path, imports=imports, asset_paths=(docs_root,))
     html_parts, packs = [], []
     for attrs, body in items:
         typed, problems = coerce_fence_options(attrs)
