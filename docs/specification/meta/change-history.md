@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.19.20 | 2026-11-29 | `PACK.1` | lisa system examples and period as built (#111): R-PACK-008 C16, C17 (new), TC-2 step 5, TC-3 |
 | 0.19.19 | 2026-11-29 | `PACK.1` | xerox-star system examples and period as built (#110): R-PACK-008 C14, C15 (new), TC-2 step 4 |
 | 0.19.18 | 2026-11-29 | `PACK.5` | amiga system examples as built (#104): R-PACK-019 C9 amiga-desktop, C11 (new) amiga-running, amiga-paint and amiga-basic, TC-1 steps 6 and 7 |
 | 0.19.17 | 2026-11-29 | `PACK.1`, `WEB.2` | User guide (#79): the example site's first tab is User guide, with an Installation page, a fuller Custom components page and every term defined or linked; corrected as built: R-PACK-012 C5, R-WEB-004 TC-9, R-PACK-030 TC-1, TC-2 |

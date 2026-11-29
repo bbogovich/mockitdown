@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.108
+impl_version: 0.3.109
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -256,6 +256,34 @@ windows (fixed width 636, as the 8010 opened them left of the icons) and the `Ic
 and places a sheet over it with padding. `python/examples/site/docs/retro/xerox-star.md` opens with the first two.
 No logo, so no trademark notice. Tests: IT-75, IT-77.
 
+## Apple Lisa Office System — `shared/packs/lisa/` (R-PACK-008.C16, C17)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. It includes the
+`mac-1bit` partial it shares with `mac-classic` and overrides it in `pack.css` only (the partial is
+unchanged), drawing the Lisa's 1-bit 720 × 364 screen in `ink` and `paper` (black and white, swapped in
+dark) over the `desktop` token, now the 50 % dither of the Office System (`repeating-conic-gradient` in a
+2 × 2 tile, in both token sets).
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Title bars | `DocumentWindow`, `FolderWindow`, `Window` (card) | 19 points with a one-point rule; no close or zoom box; `::before` of the header is the window's small icon (a page for `document`, the disk for `folder`); the active window's title is `ink` with `paper` text, padded 26 points, two 18-point `linear-gradient` stripe runs (lines of 1, 1, 1, 2, 3 and 4 points) at its ends; an inactive title is plain paper |
+| Icons | `DesktopIcon`, `StationeryPad`, `Folder` (label) | the partial's 32-point drawings by `kind`, with the Lisa's own `trash` (a lidless ribbed basket, a rolled sheet rotated 40° as `::after`), `floppy` (the Twiggy: a square, the head window and hub) and the new `clock`; `.state(.open)` makes `::before` and `::after` paper on paper (a white silhouette) |
+| The Apple key | `MenuItem` (shortcut), `Image(systemName: "apple.logo")` | the shortcut's `::before` is a 10 × 9 `currentColor` box masked by an inline SVG data URL of the logo, dithered when the item is disabled; `apple.logo` maps to the glyph `appleLogo`, the same pixels in a 16 × 16 box (taken from the Office System 3.1 screen dump) |
+| Period rules | — | charts, their swatches and a message's reactions through `filter: var(--mkd-imagery)`; framed avatars, tags, events, Gantt bars, banners and bubbles; a segmented control as radio buttons, a toggle as a check box, a centred toast with the 3-point border; an icon-only button whose icon fell back to text as wide as the word; the terminal's window bar hidden; the screen's surround `#000000` in both appearances |
+
+The period: `palette` `["#000000", "#ffffff"]` for both appearances, the core icons `doc`, `doc.text`,
+`folder`, `printer`, `trash`, `doc.on.doc`, `clock`, `gear`, `number`, `checkmark` and `apple.logo` mapped to
+the glyphs (`document`, `folder`, `printer`, `wastebasket`, `clipboard`, `clock`, `preferences`, `calculator`,
+`check`, `appleLogo`; `profile` and `diskette` are declared for components), `text` for the rest and
+`dither-1bit` pictures. No shared example needed a variant or an omission. The gallery examples, all with
+`packs: ["lisa"]`, device `desktop` and chrome `none`, show the Office System 1.0 of 1983:
+`shared/patterns/lisa-desktop.mockitdown` (also the conformance case `lisa-screen`), `lisa-running.mockitdown`
+(LisaWrite over LisaCalc, the status panel's `Image(systemName: "apple.logo")`) and `lisa-draw.mockitdown`
+(LisaDraw); each places its windows and the bottom row of icons in the `Desktop` with `.offset`, the windows
+ending above y 288. `python/examples/site/docs/retro/lisa.md` opens with all three; its component file's
+`DeskIcons` now stands along the bottom. The notice names Apple, the Apple logo, Lisa, LisaWrite, LisaCalc,
+LisaDraw, LisaGraph, LisaList, LisaProject and ProFile. Tests: IT-75, IT-77, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -272,7 +300,7 @@ carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `next
 and `swiftui`, and `newton` (#71); `palm` (ACCESS and TCL, #72); the Microsoft packs `win31`, `win95`, `winxp`, `vista`, `wince` (#73) and `fluent`; `blackberry` (BlackBerry Limited, #74); `amiga`, `gem` (Atari
 and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
 Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
-(#109–#128). Tests: IT-78.
+(#109–#128); `lisa` draws the Apple logo as its Apple key since #111. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -678,3 +706,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.100 | 2026-11-29 | BlackBerry section: the screen and case, the Precision theme repeated in dark, the banner and indicators, the Home screen with the grid and the dock, the title bar, lists, the BlackBerry menu, dialogs, controls, period with nine omitted shared examples, examples and the BlackBerry logo; twenty-four packs with a notice (#74) |
 | 0.3.107 | 2026-11-29 | Amiga section: the system examples amiga-desktop (also amiga-screen), amiga-running, amiga-paint and amiga-basic in the four pens (#104) |
 | 0.3.108 | 2026-11-29 | Xerox Star section: the two-line striped window header, the pictograms with their names inside, ghosts, the period in black and white with dithered charts, the system examples xerox-star-desktop (also xerox-star-screen), xerox-star-running and xerox-star-records (#110) |
+| 0.3.109 | 2026-11-29 | Apple Lisa Office System section: the Office System 1.0 title bars (the small icon, the active title reversed between stripes), the Lisa's Wastebasket, Twiggy and Clock icons, white silhouettes, the Apple key in shortcuts and LisaCalc, the period in black and white, the system examples lisa-desktop (also lisa-screen), lisa-running and lisa-draw; lisa draws a logo (#111) |

@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.19.19
+spec_version: 0.19.20
 status: draft
 updated: 2026-11-29
 page_id: PACK.1
@@ -265,6 +265,17 @@ lines and its commands below. The Star showed no logo on its screen, so the pack
 Charts are dithered, as Star printed them in halftones; the pack's own `ChoiceButtons` keep the Star's
 reverse-video choices while a core segmented picker becomes boxes to tick (R-PACK-031.C5).
 
+**As built (#111).** `lisa` has no requirement of its own either, so its system examples and period are
+named here (C16, C17). The examples show the Office System 1.0 that shipped with the Lisa in 1983 — the
+issue asked for the Profile, the Clipboard and the Wastebasket, which later versions renamed — from the
+Office System 1.0 tour and the 3.1 screen dumps on the Lisa pages the GUI timeline links to (SRC-18): the icons along
+the bottom of a 50 % grey desktop, overlapping windows of which only the front one is active, its title
+reversed between stripes, an opened object left on the desktop as a white silhouette, and no Apple menu.
+The Lisa drew the Apple logo only on its keyboard's command key, so the pack draws it where that key
+appears on screen: before a menu command's shortcut letter and in LisaCalc's status panel. The pixel
+artwork of the logo is taken from the screen dumps and drawn as the pack's own glyph and as SVG in its
+stylesheet (ADR-16.D4); the notice names the Office System's tools as well.
+
 **R-PACK-008.TC-1 — The shipped packs**
 
 Automated. Steps 1 and 6 were written by the test backfill for the pack area (#59); steps 1 and 6 grow with
@@ -319,20 +330,43 @@ Automated, grown by each pack issue that builds a system's examples:
    Defaults) and a dithered chart, the records example Customers above its record with the Filter
    Options sheet. `period.spec.mjs` (R-PACK-031.TC-1 steps 2 and 3) checks the palette, icons, pictures
    and controls of C15 for the pack (C14, C15).
+5. `lisa` (C16, C17): `python/tests/test_retro_packs.py` (`LisaPackTests`): the pack's own examples are,
+   in index order, `lisa-desktop`, `lisa-running` and `lisa-draw`, each with `packs: ["lisa"]`, device
+   `desktop`, chrome `none`, a title starting "Lisa Office System: " (the mimics naming LisaWrite and
+   LisaCalc, and LisaDraw), the parts C16 names, no colour but black and white, no Apple menu, rendering
+   light and dark without a diagnostic; `lisa-running` draws the `lisa:appleLogo` glyph twice; the
+   conformance case `lisa-screen` renders the desktop; the screen is 720 × 364; the period of C17 with
+   its own icons, `Image(systemName: "apple.logo")` drawing `lisa:appleLogo`, the shortcut's Apple key a
+   `mask` of SVG in the stylesheet, `MenuItem`'s sample a shortcut letter, `DesktopIcon` offering `clock`,
+   no token colour but black and white outside the chart series, the charts filtered; the notice of C16;
+   no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops'
+   bodies. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: lisa …"), light and dark: each
+   example's frame is 720 × 364 with the menu bar across its top, File/Print its first menu; the desktop
+   is a repeating conic gradient (the 50 % dither); at least five icons stand within 80 points of the
+   screen's bottom, an opened one paper on paper without a drawing; every window lies inside the screen,
+   below the menu bar and above the icons, its title centred; exactly one is active, its title ink with
+   paper text over a striped gradient, the others' titles paper with ink text; the desktop's menus are
+   File/Print, Edit, View and Disk and its one window Profile; the running example's menus are LisaWrite's,
+   Sales Forecast inactive behind Sales Memo, both icons opened, two Apple logos and a worksheet of at
+   least 40 cells; the drawing's menus end with Arrangement, Lines and Shades, its one window Office Plan
+   with at least nine tools and the canvas, the one shortcut D drawn after an ink Apple key masked from
+   SVG. `period.spec.mjs` checks the palette, icons, pictures and controls of C17 for the pack (C16, C17).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
-shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15).
+shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15); for `lisa`, which has none either,
+the Lisa Office System 1.0 tour and the Office System 3.1 screen dumps on the Lisa pages the GUI
+timeline of SRC-18#refs links to, with the same shared examples (C16, C17).
 
 **R-PACK-008.TC-3 — Trademark notices**
 
 1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
    element, icon or glyph saying `logo` (not `logout`), `AppleMenu`, `StartButton` or `StartOrb`, or whose
    `pack.css` draws the Amiga key, are exactly `amiga`, `beos`, `blackberry`, `gem`, `geos`, `gsos`,
-   `mac-classic`, `macos9`, `newton`, `palm`, `riscos`, `swiftui`, `vista`, `win95`, `wince` and `winxp`; each of
+   `lisa`, `mac-classic`, `macos9`, `newton`, `palm`, `riscos`, `swiftui`, `vista`, `win95`, `wince` and `winxp`; each of
    them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`,
-   `beos`, `blackberry`, `gem`, `geos`, `mac-classic`, `newton`, `palm`, `riscos`, `wince` and `winxp` notices
+   `beos`, `blackberry`, `gem`, `geos`, `lisa`, `mac-classic`, `newton`, `palm`, `riscos`, `wince` and `winxp` notices
    written by hand; `base`,
    `mui`, `bootstrap`, `nls`, `win1` and `lcars` have none (C11, C13). A pack declaring none takes its
    parent's (R-PACK-002.C1).
@@ -363,6 +397,8 @@ shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15).
 | C12 | The operating-system packs MUST be every retro pack of C7 and C8 other than the hidden ones, every handheld pack of C8, and `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma`; their examples follow R-PACK-031. |
 | C14 | The `xerox-star` pack, which has no requirement of its own, MUST show three examples of its own, each a pattern of `shared/patterns/` with `"packs": ["xerox-star"]`, device `desktop` (the 8010's 1024 × 808 display) and chrome `none`: `xerox-star-desktop`, the Star desktop (the message line across the top; the out- and in-baskets, a file drawer, a directory, documents, folders, a record file, the calculator and a printer in columns down the right of the stippled desktop, documents, record files and folders named inside their pictograms and the others below theirs, one icon selected; the Projects folder open in a window at the top left, its icon a ghost); `xerox-star-running`, the document editor (a report with a heading, text and a bar chart in a graphics frame) tiled above a record file shown as a table, both icons ghosts, a paragraph's property sheet over them; and `xerox-star-records`, records processing (a record file's table above one record's form, a filter's option sheet over them). Application windows never overlap one another and lie left of the icons; a window's header is a band of black and white lines with the name in a box at its centre and the commands, `?` first, in a row below it; no waste basket and no logo are drawn, since the original Star showed neither; the pack's example-site page shows the first two, and the conformance corpus holds a case `xerox-star-screen` rendering `xerox-star-desktop`. |
 | C15 | The `xerox-star` pack MUST declare its period (R-PACK-031): black and white in both appearances (the dark one inverts the screen); the core icons `doc`, `folder`, `printer`, `tray`, `tray.full`, `archivebox`, `book`, `number`, `square.grid.3x3`, `chart.bar`, `envelope`, `person` and `checkmark` drawn as its own pictograms and other icons as their words; pictures, charts and a reaction's emoji dithered to black and white; and every shared example of `shared/patterns/` shown in the Star's own forms with no variant or omission (R-PACK-031.C6): a segmented picker other than its own `ChoiceButtons` as boxes to tick, a switch as an on/off box, a toast as a boxed message in the middle of the screen, avatars, tags, calendar events and message bubbles as framed black and white boxes. |
+| C16 | The `lisa` pack, which has no requirement of its own, MUST show three examples of its own showing the Lisa Office System 1.0 as the Lisa shipped it in 1983, each a pattern of `shared/patterns/` with `"packs": ["lisa"]`, device `desktop` (the Lisa's 720 × 364 screen), chrome `none` and a title starting "Lisa Office System: ": `lisa-desktop`, the Desktop Manager (the menus File/Print, Edit, View and Disk with View pulled down; the Profile hard disk open in a window whose information line gives the free blocks, holding folders, the Clock, the Calculator and a stationery pad for each tool; the Twiggy diskette, the Wastebasket, Preferences, the Clipboard and the Profile along the bottom of the 50 % grey desktop, the Profile's icon a white silhouette); `lisa-running`, a LisaWrite document active in front of an inactive LisaCalc worksheet whose status panel shows the Apple logo before its G Cells and M Formula lines, both documents' icons white silhouettes; and `lisa-draw`, LisaDraw with its tool palette and a drawing on the dotted grid, Edit pulled down with a command whose shortcut is the Apple key and a letter. The windows lie inside the screen below the menu bar and above the icons; exactly one window is active, its title reversed in a black box at the centre of its title bar between stripes, the window's small icon at the title bar's left; the menu bar has no Apple menu; the Apple logo is drawn from the pack's own glyph `appleLogo` (R-PACK-031.C8) and, in a menu command's shortcut, from SVG in its stylesheet, with the pack's `trademarks` notice naming Apple, the Apple logo, Lisa, LisaWrite, LisaCalc, LisaDraw, LisaGraph, LisaList, LisaProject and ProFile; the pack's example-site page shows the first two, and the conformance corpus holds a case `lisa-screen` rendering `lisa-desktop`. |
+| C17 | The `lisa` pack MUST declare its period (R-PACK-031): black and white in both appearances (the dark one inverts the screen); the core icons `doc`, `doc.text`, `folder`, `printer`, `trash`, `doc.on.doc`, `clock`, `gear`, `number`, `checkmark` and `apple.logo` drawn as its own 16 × 16 icons and other icons as their words; pictures, charts and a reaction's emoji dithered to black and white; and every shared example of `shared/patterns/` shown in the Lisa's own forms with no variant or omission (R-PACK-031.C6): a segmented control as radio buttons, a switch as a check box, a toast as a message box with the Lisa's thick border in the middle of the screen, avatars, tags, calendar events, banners and message bubbles as framed black and white boxes, and an icon-only button whose icon is written as its word as a button as wide as the word. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -860,6 +896,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.19.20 | 2026-11-29 | as built (#111): C16 (new) the lisa examples lisa-desktop (the Office System 1.0 Desktop Manager), lisa-running (LisaWrite over LisaCalc) and lisa-draw (LisaDraw), icons along the bottom of the grey desktop, the active title reversed between stripes, white silhouettes, no Apple menu, the Apple logo in shortcuts and LisaCalc with the notice, the conformance case lisa-screen; C17 (new) its period, black and white, its own icons, dithered pictures and charts, every shared example in its own forms; TC-2 step 5 and the manual reference; TC-3 lists lisa |
 | 0.19.19 | 2026-11-29 | as built (#110): C14 (new) the xerox-star examples xerox-star-desktop, xerox-star-running (the document editor) and xerox-star-records (records processing), tiled windows left of the icons, the two-line striped header, ghosts, no waste basket and no logo, the conformance case xerox-star-screen; C15 (new) its period, black and white, its own pictograms, dithered pictures and charts, every shared example in its own forms; TC-2 step 4 and the manual reference |
 | 0.19.17 | 2026-11-29 | as built (#79): C5 names the example site's first menu User guide (formerly Demo); as built (#79): TC-1 with the hand-written option and attribute lists, the four import map blocks sharing vendor/acme/ and the first-site configuration as a subset of the site's; TC-2 with the blocks it extracts and the routed reader folder |
 | 0.19.11 | 2026-11-29 | as built (#74): blackberry draws the BlackBerry logo and joins the packs of C13; TC-3 |
@@ -901,6 +938,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.19 | 2026-11-29 | as built (#110): C14 (new) the xerox-star examples xerox-star-desktop, xerox-star-running (the document editor) and xerox-star-records (records processing), tiled windows left of the icons, the two-line striped header, ghosts, no waste basket and no logo, the conformance case xerox-star-screen; C15 (new) its period, black and white, its own pictograms, dithered pictures and charts, every shared example in its own forms; TC-2 step 4 and the manual reference |
 | 0.19.17 | 2026-11-29 | as built (#79): C5 names the example site's first menu User guide (formerly Demo); as built (#79): TC-1 with the hand-written option and attribute lists, the four import map blocks sharing vendor/acme/ and the first-site configuration as a subset of the site's; TC-2 with the blocks it extracts and the routed reader folder |
 | 0.19.11 | 2026-11-29 | as built (#74): blackberry draws the BlackBerry logo and joins the packs of C13; TC-3 |
 | 0.19.10 | 2026-11-29 | as built (#73): wince draws the Windows logo and joins the packs of C13; TC-3 |

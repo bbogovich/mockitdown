@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.19.11
+version: 0.19.20
 date: 2026-11-29
-issue: 110
+issue: 111
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,8 @@ issue: 110
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.19.20 | 2026-11-29 | implemented | #111 | at the corrected version 0.19.20 (#111) | [Packs](../narrative/architecture/packs.md) |
+| 0.19.19 | 2026-11-29 | implemented | #111 | lisa system examples and period (C16, C17): lisa-desktop, lisa-running, lisa-draw, the Apple key, black-and-white period, lisa-screen | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.19.11 | 2026-11-29 | implemented | #110 | xerox-star (#110): xerox-star-desktop, xerox-star-running (the document editor) and xerox-star-records (records processing) as its examples, both desktops on the example-site page, the conformance case xerox-star-screen (C10, C14); its period, black and white, thirteen own pictograms, dithered pictures and charts, every shared example in its own forms (C15); SystemExamplesTests and XeroxStarPackTests cover it | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.19.11 | 2026-11-29 | implemented | #104 | C10 for amiga (#104): a desktop, a desktop with running applications and two application mimics in shared/patterns; SystemExamplesTests (TC-2) for amiga | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.10 | 2026-11-29 | implemented | #74 | C8, C9, C10, C13 for blackberry (#74): the handheld pack shipped last in the Mobile group, a desktop and three application mimics, the BlackBerry logo with its notice; SystemExamplesTests and TrademarkTests | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

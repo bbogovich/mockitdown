@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15]
+verifies: [C10, C12, C14, C15, C16, C17]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -35,8 +35,31 @@ Automated, grown by each pack issue that builds a system's examples:
    Defaults) and a dithered chart, the records example Customers above its record with the Filter
    Options sheet. `period.spec.mjs` (R-PACK-031.TC-1 steps 2 and 3) checks the palette, icons, pictures
    and controls of C15 for the pack (C14, C15).
+5. `lisa` (C16, C17): `python/tests/test_retro_packs.py` (`LisaPackTests`): the pack's own examples are,
+   in index order, `lisa-desktop`, `lisa-running` and `lisa-draw`, each with `packs: ["lisa"]`, device
+   `desktop`, chrome `none`, a title starting "Lisa Office System: " (the mimics naming LisaWrite and
+   LisaCalc, and LisaDraw), the parts C16 names, no colour but black and white, no Apple menu, rendering
+   light and dark without a diagnostic; `lisa-running` draws the `lisa:appleLogo` glyph twice; the
+   conformance case `lisa-screen` renders the desktop; the screen is 720 × 364; the period of C17 with
+   its own icons, `Image(systemName: "apple.logo")` drawing `lisa:appleLogo`, the shortcut's Apple key a
+   `mask` of SVG in the stylesheet, `MenuItem`'s sample a shortcut letter, `DesktopIcon` offering `clock`,
+   no token colour but black and white outside the chart series, the charts filtered; the notice of C16;
+   no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops'
+   bodies. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: lisa …"), light and dark: each
+   example's frame is 720 × 364 with the menu bar across its top, File/Print its first menu; the desktop
+   is a repeating conic gradient (the 50 % dither); at least five icons stand within 80 points of the
+   screen's bottom, an opened one paper on paper without a drawing; every window lies inside the screen,
+   below the menu bar and above the icons, its title centred; exactly one is active, its title ink with
+   paper text over a striped gradient, the others' titles paper with ink text; the desktop's menus are
+   File/Print, Edit, View and Disk and its one window Profile; the running example's menus are LisaWrite's,
+   Sales Forecast inactive behind Sales Memo, both icons opened, two Apple logos and a worksheet of at
+   least 40 cells; the drawing's menus end with Arrangement, Lines and Shades, its one window Office Plan
+   with at least nine tools and the canvas, the one shortcut D drawn after an ink Apple key masked from
+   SVG. `period.spec.mjs` checks the palette, icons, pictures and controls of C17 for the pack (C16, C17).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
-shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15).
+shared calendar, chat and dashboard (R-PACK-031.TC-M1) (C14, C15); for `lisa`, which has none either,
+the Lisa Office System 1.0 tour and the Office System 3.1 screen dumps on the Lisa pages the GUI
+timeline of SRC-18#refs links to, with the same shared examples (C16, C17).

@@ -42,3 +42,14 @@ came later; and a window header two lines deep, its name boxed at the centre of 
 lines and its commands below. The Star showed no logo on its screen, so the pack has no trademark notice.
 Charts are dithered, as Star printed them in halftones; the pack's own `ChoiceButtons` keep the Star's
 reverse-video choices while a core segmented picker becomes boxes to tick (R-PACK-031.C5).
+
+**As built (#111).** `lisa` has no requirement of its own either, so its system examples and period are
+named here (C16, C17). The examples show the Office System 1.0 that shipped with the Lisa in 1983 — the
+issue asked for the Profile, the Clipboard and the Wastebasket, which later versions renamed — from the
+Office System 1.0 tour and the 3.1 screen dumps on the Lisa pages the GUI timeline links to (SRC-18): the icons along
+the bottom of a 50 % grey desktop, overlapping windows of which only the front one is active, its title
+reversed between stripes, an opened object left on the desktop as a white silhouette, and no Apple menu.
+The Lisa drew the Apple logo only on its keyboard's command key, so the pack draws it where that key
+appears on screen: before a menu command's shortcut letter and in LisaCalc's status panel. The pixel
+artwork of the logo is taken from the screen dumps and drawn as the pack's own glyph and as SVG in its
+stylesheet (ADR-16.D4); the notice names the Office System's tools as well.
