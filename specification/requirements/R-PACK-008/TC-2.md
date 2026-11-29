@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -214,6 +214,34 @@ Automated, grown by each pack issue that builds a system's examples:
    gradient, the time slider, at least five round `macos9:` buttons and the movie wider than 300 points.
    `period.spec.mjs` checks the icons, pictures and controls of C29 for the pack (C28, C29).
 
+14. `cde` (C30, C31): `python/tests/test_retro_packs.py` (`CdePackTests`): the pack's own examples are, in index order,
+   `cde-desktop`, `cde-running` and `cde-calendar`, each with `packs: ["cde"]`, device `desktop`, chrome `none`, a title
+   starting "CDE: " (the mimics naming the Text Editor, the Mailer and the Terminal, and the Calendar and the Style
+   Manager), the parts C30 names, no colour written but the pack's own tokens, exactly one active window each, written
+   last, the Front Panel's controls in order with four workspace buttons, rendering light and dark without a
+   diagnostic; the conformance case `cde-screen` renders the desktop; the screen is 1152 × 900; the period of C31 (the
+   light and dark lists, `dither-palette`, text fallback, no magnifier among the period icons) with its own icons,
+   every icon alias naming one of them, every glyph filled only with the static colours, `DtIcon(…, icon: "folder")`
+   drawing `cde:folder`, `FrontPanelControl(…, icon: "Dtmail")` `cde:mailbox` and `Label(…, systemImage:
+   "archivebox")` `cde:homeFolder`; the light colours of C30 and C31; every token of each appearance in its list,
+   every colour written in the stylesheet in both, every colour token of base's defined in both appearances, no
+   `data-appearance` in the stylesheet; `DtWindowIcon`, `IconPath`, `CalendarMonth`, `CalendarDay`, `SolarisLogo`,
+   `FrontPanel` and `WorkspaceSwitch` (four columns) with samples; the logo of C30 (`SolarisLogo()` drawing
+   `cde:solarisLogo`, the stylesheet's `--mkd-solaris-logo` SVG mask tiled 113 × 88 over the workspace) and the notice;
+   no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops' bodies.
+   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: cde …"), light and dark: each example's frame is
+   1152 × 900 and the workspace fills it, its colour the backdrop (`#524a8c`, `#2f3437` in dark) under the logo's shadow
+   and face, both masked from SVG; the Front Panel along the screen's bottom, centred, its ten controls each a `cde:`
+   icon below its arrow, five either side of the switch, whose buttons are One to Four (the workspace buttons' blue with
+   white text in light), One current, with the lock, the busy light and Exit; every window inside the screen above the
+   Front Panel, in light its frame and title maroon when active and slate otherwise, exactly one active and on top;
+   minimised windows `cde:` icons at the screen's left edge; the File Manager's menus, the path's four folders, at least
+   ten `cde:` icons on the select colour, the Terminal and Calculator minimised; Terminal and Mailer - Inbox inactive
+   behind the Text Editor, their menus, at least five messages, the text on the cream text background, the File
+   Manager minimised; the Style Manager inactive behind the Calendar, its menus, a seven-column month of 35 days and
+   nine `cde:` settings. `period.spec.mjs` checks the palette, icons, pictures and controls of C31 for the pack (C30,
+   C31).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -232,4 +260,7 @@ kanban board, sign-in, wizard and mail client (C24, C25); for `win95`, which has
 screenshots (the desktop, the Start menu, Explorer, WordPad, Paint, Minesweeper and the logo) on toastytech's
 Windows 95 pages, with the same shared examples (C26, C27); for `macos9`, which has none either, the
 Mac OS 9.2.2 screenshots (the desktop with About This Computer, the Finder's folders, Sherlock 2 and QuickTime Player)
-on toastytech's Mac OS 9.2.2 page, with the same shared examples (C28, C29).
+on toastytech's Mac OS 9.2.2 page, with the same shared examples (C28, C29); for `cde`, which has none either,
+the Solaris 8 CDE screenshots (the desktop with the Workspace menu and subpanels, the File Manager with the Icon
+Editor, and the Calculator, Calendar and Application Manager) on toastytech's Solaris 8 page, with the same shared
+examples (C30, C31).

@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.119
+impl_version: 0.3.120
 status: draft
 updated: 2026-11-29
 page_id: IMPL.PACKS
@@ -509,6 +509,51 @@ Finder with the Apple menu pulled down; also the conformance case `macos9-screen
 `python/examples/site/docs/retro/macos9.md` opens with all three in place of its former Finder section. Tests: IT-75,
 IT-77, IT-78.
 
+## CDE on Solaris 8 — `shared/packs/cde/` (R-PACK-008.C30, C31)
+
+The pack has no requirement of its own; R-PACK-008 names its examples and period. It draws the Common Desktop
+Environment 1.4 of Solaris 8 on a Sun workstation's 1152 × 900 screen (device `desktop`, 1152 × 864 until #120) in
+256 colours, compared with the Solaris 8 CDE screenshots on toastytech's GUI Gallery. The light tokens are the Solaris
+default palette's colour sets as those screenshots show them (a 15-bit capture, so the values are the ones on the
+screen): window background `#adb5c6` with the shadows `#dedee7` / `#5a636b` and select colour `#9494a5`, the active
+frame `#b54a7b` (`#deadc6` / `#522139`, white title), the text background `#fff7ef`, the workspace buttons
+`#63639c` (`#b5b5d6` / `#29294a`, white labels) and the backdrop `#524a8c` with the logo's face `#5a529c` and shadow
+`#31315a`. The dark set is a Charcoal palette with a teal active frame; both sets define every colour token base
+defines. New tokens: `ws-fg`, `ws-ts`, `ws-bs`, `ws-raised`, `ws-sunken`, `backdrop-3`, `text-fg`, `view-bg`,
+`check`; `ws-1` … `ws-4` are all the workspace buttons' colour, as Solaris gives them one colour set.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The workspace and the Solaris backdrop | `Workspace` (zstack) | the backdrop colour; `::after` paints the logo's face and `::before`, one point lower and to the right, its shadow, both masked by `--mkd-solaris-logo` (an inline SVG of the sun's seven rays and dome, the swoosh and the word SOLARIS) tiled `0 0 / 113px 88px repeat` behind the windows (`isolation`, `z-index: -1`) |
+| The Solaris logo | `SolarisLogo` (icon `solarisLogo`, variant `logo`) | the empty glyph `solarisLogo` given the backdrop colour and the same mask at 113 × 88 |
+| The Front Panel | `FrontPanel`, `FrontPanelControl`, `WorkspaceSwitch` (four columns: `24px minmax(0, 124px) minmax(0, 124px) 28px`, overriding the renderer's equal columns), `WorkspaceButton`, `SwitchControl` | 84 points high with a handle at each end (`::before`, `::after`: a raised grip of lines under the minimise bar or the window-menu dot); each control 58 wide, its label kept for readers only, its 48-point icon below a raised strip with △ (`::before`); the switch's buttons in the workspace buttons' set, sunken when current |
+| Minimised windows | `DtWindowIcon` (label) | a 66 × 76 raised square holding the 40-point icon and the clipped name |
+| The File Manager | `IconPath` (hstack of `DtIcon`), `DtIconGrid`, `DtIcon` | the iconic path's folders joined by 2-point lines (`::before`); the path an etched field on the window background; the icon view sunken on the select colour (`view-bg`), a selected icon outlined in the active colour |
+| The Calendar | `CalendarMonth` (grid, seven columns), `CalendarDay` (card) | the day names over squares ruled in the foreground colour, each day's number in a small raised box, its appointments below; an empty square for another month's day; the selected day outlined in the active colour |
+| Text | `XmScrolledText`, `DtTerm` | the cream text set, spaces kept (`pre-wrap`), a scroll bar down the right side of a scrolled text |
+| Icons | the `icons` aliases (`Dtfile` → `homeFolder` …), `period.icons` | 43 own 16 × 16 pixel glyphs (`crispEdges`) drawn only in CDE's static colours: folder, go up, document, text file, colour pixmap, bitmap, executable, the Front Panel's home folder drawer, text editor, mailbox, calendar, clock, printer, help, trash, lock, Exit, globe, the Style Manager's nine settings, terminal, calculator, application manager, the Motif symbols (error, warning, information, question, working), check and arrows |
+| Period rules | — | Motif radio-box segmented controls with diamonds; a `Toggle` as a bevelled square toggle button filled with the select colour when on (base's switch colour overridden); a plain search field; a toast as a message box framed in the active colour in the middle of the screen; framed avatars, tags, events and bubbles on the text set; square status dots, markers and counts; dithered heat maps and reactions, opaque chart areas; text-fallback icon buttons as wide as the word |
+
+The period: `palette` `{light, dark}`, each the appearance's colour-set colours followed by CDE's sixteen static
+icon colours (`#000000`, `#ffffff`, `#ff1042`, `#39ff31`, `#5252ff`, `#ffff00`, `#00ffff`, `#ff00ff` and the greys
+`#dedede` … `#212121`, as the Icon Editor shows them in the screenshots), `text` fallback and `dither-palette`
+pictures. Decided in #120: CDE on a 256-colour display allocates its eight colour sets (background, foreground, top
+and bottom shadow, select) and its icons' static colours from the colormap, so those lists are what a mockup may
+paint; the semantic and chart colours are static colours. `period.icons` maps `doc`, `doc.text`, `doc.richtext`,
+`note.text`, `folder`, `photo`, `archivebox`, `tray`, `envelope`, `paperplane`, `calendar`, `clock`, `printer`,
+`questionmark.circle`, `book`, `trash`, `lock`, `power`, `globe`, `terminal`, `square.and.pencil`, `pencil`, `gear`,
+`gearshape`, `slider.horizontal.3`, `square.grid.2x2`, `app`, `number`, `checkmark`, `xmark.circle`,
+`exclamationmark.triangle`, `info.circle`, `palette`, `textformat`, `keyboard`, `computermouse`, `speaker`, `display`,
+`desktopcomputer`, `macwindow`, `hourglass`, the chevrons and the arrows; every `icons` alias names a glyph;
+`magnifyingglass` is left unmapped. No shared example needed a variant or an omission. The gallery examples, all with
+`packs: ["cde"]`, device `desktop` and chrome `none`, each a `Workspace` with windows and icons placed with
+`.position`, the active window last, and the `FrontPanel` unpositioned at the bottom:
+`shared/patterns/cde-desktop.mockitdown` (the File Manager on the home folder; also the conformance case
+`cde-screen`), `cde-running.mockitdown` (the Text Editor in front of the Mailer and a Terminal) and
+`cde-calendar.mockitdown` (the Calendar in front of the Style Manager). `python/examples/site/docs/retro/cde.md` opens
+with all three in place of its former desktop section; its component `StandardFrontPanel` uses the four-column switch.
+Tests: IT-75, IT-77, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -520,15 +565,15 @@ A pack that draws a real product's logo or icon declares one sentence naming eac
 `Pack.trademarks` (Python and TypeScript registries) is the pack's own string, else its parent's, else
 `""` (R-PACK-002.C11). `python/tools/gen_reference.py` writes it to `shared/reference/<pack>.json`
 (`trademarks`, `null` without one, R-REPO-003.C6) and ends the pack's Reference page with
-`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty-four packs
-carry one (R-PACK-008.C13): the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
+`## Trademarks` and the notice; the gallery shows it below the facts list (R-WEB-004.C35). Twenty-five packs
+carry one (R-PACK-008.C13): `cde` (Oracle, for Sun's Solaris marks), the Apple packs `lisa`, `mac-classic`, `gsos`, `nextstep`, `macos9`, `aqua`
 and `swiftui`, and `newton` (#71); `palm` (ACCESS and TCL, #72); the Microsoft packs `win31`, `win95`, `winxp`, `vista`, `wince` (#73) and `fluent`; `blackberry` (BlackBerry Limited, #74); `amiga`, `gem` (Atari
 and Digital Research, #67), `geos` (Commodore and Berkeley Softworks, #68), `riscos` (Acorn and RISC OS
 Developments, #69), `beos` (ACCESS, #70), `android`, `gtk` and `kde-plasma`. The logo artwork for most of them comes with their own system-example issues
 (#109–#128); `lisa` draws the Apple logo as its Apple key since #111, `mac-classic` in its Apple
 menu since #112, `nextstep` the NeXT cube on the Dock since #116, `win31` the Windows flag in its About
-boxes since #117, `win95` the Windows flag on its Start button since #118, and `macos9` the six-colour Apple logo on
-its Apple menu since #119. Tests: IT-78.
+boxes since #117, `win95` the Windows flag on its Start button since #118, `macos9` the six-colour Apple logo on
+its Apple menu since #119, and `cde` the Solaris logo on its default backdrop since #120. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -1026,3 +1071,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.117 | 2026-11-29 | SGI IRIX 6.5: the Desks Overview's menu bar, winterm and jot, System Manager's menu bar, bulleted categories, page and status line; the examples irix-running, irix-winterm, irix-jot and irix-system-manager (#134) |
 | 0.3.118 | 2026-11-29 | Windows 95 section: the 800 × 600 screen in the twenty static colours of 256-colour mode, the Windows logo masked from SVG on the Start button, 89 own pixel icons, WordPad's, Minesweeper's and Paint's elements, the period rules, the three examples; the notice paragraph names `win95` (#118) |
 | 0.3.119 | 2026-11-29 | Mac OS 9 section: the 800 × 600 screen in millions of colours, the blue desktop, the six-colour Apple logo masked from SVG on the Apple menu, 50 own icons, proxy icons, AppleWorks's ruler, QuickTime Player's metal window, time bar and round buttons, the period rules; `macos9` in the trademark paragraph (#119) |
+| 0.3.120 | 2026-11-29 | CDE on Solaris 8 section: the 1152 × 900 screen in 256 colours, the Solaris default palette's colour sets and CDE's static icon colours, the embossed Solaris logo backdrop masked from SVG, the Front Panel with handles and a four-column workspace switch, minimised window icons, the File Manager's iconic path, the Calendar's month, 43 own pixel icons, the period rules; `cde` in the trademark paragraph (#120) |
