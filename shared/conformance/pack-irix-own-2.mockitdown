@@ -1,0 +1,49 @@
+// irix own elements: HomeIcon, IconView, IrixDesktop, JotWindow, MenuBar, MenuTitle, MicIcon, MinimizedIcon, OptionMenu, SgiLogo, SystemManager, Thumbwheel
+VStack(alignment: .leading, spacing: 12) {
+  HomeIcon("guest").padding(8).background(.desktop)
+  IconView() {
+  FolderIcon("Desktop").iconSize(32)
+  FileIcon("notes.txt").iconSize(32)
+  FileIcon("sunset.rgb", icon: "image").iconSize(32)
+}
+.frame(width: 300, height: 80)
+  IrixDesktop() {
+  Toolchest {
+    ToolchestMenu("Desktop")
+    ToolchestMenu("Selected")
+    ToolchestMenu("System")
+    ToolchestMenu("Help")
+  }
+  HomeIcon("guest").iconSize(40)
+  DumpsterIcon().iconSize(40)
+}
+.frame(width: 300, height: 220)
+  JotWindow("jot - notes.txt") {
+  MenuBar { MenuTitle("File"); MenuTitle("Edit"); MenuTitle("Search") }
+  Text("Render the fly-through at 640 by 480.")
+}
+.frame(width: 280, height: 120)
+  MenuBar() { MenuTitle("File"); MenuTitle("Edit"); MenuTitle("Help") }.frame(width: 260)
+  MenuTitle("File").highlighted()
+  MicIcon().padding(8).background(.desktop)
+  MinimizedIcon("winterm", icon: "winterm")
+  OptionMenu("Play through", selection: "Default Output") {
+  Text("Default Output")
+  Text("Headphones")
+}
+  SgiLogo()
+  SystemManager("System Manager") {
+  VStack(alignment: .leading) {
+    Text("Overview")
+    Text("Software")
+    Text("Hardware and Devices")
+  }
+  VStack(alignment: .leading) {
+    Text("Software")
+    Text("Install software")
+  }
+}
+.frame(width: 300, height: 150)
+  Thumbwheel("Icon size", value: 64, in: [16, 128], showValue: true).frame(width: 240)
+}
+.padding()

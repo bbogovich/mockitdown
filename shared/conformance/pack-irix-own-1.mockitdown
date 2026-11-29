@@ -1,0 +1,42 @@
+// irix own elements: AboutIrix, Alert, CameraIcon, CdromIcon, ContentViewer, Desk, DeskWindow, DesktopOverview, DirectoryView, DumpsterIcon, FileIcon, FolderIcon
+VStack(alignment: .leading, spacing: 12) {
+  AboutIrix() {
+  LabeledContent("Model", value: "O2")
+  LabeledContent("CPU", value: "MIPS R5000")
+  LabeledContent("Memory", value: "128 MB")
+  LabeledContent("System", value: "IRIX 6.5")
+}
+.frame(width: 300)
+  Alert("The dumpster is empty.", inline: true)
+  CameraIcon().padding(8).background(.desktop)
+  CdromIcon().padding(8).background(.desktop)
+  ContentViewer() {
+  FileIcon("sunset.rgb", icon: "image").iconSize(48)
+}
+.frame(width: 240, height: 90)
+  Desk("Desk 1") { DeskWindow().frame(width: 34, height: 22) }.selected()
+  DeskWindow().frame(width: 40, height: 26)
+  DesktopOverview() {
+  Desk("Desk 1") {
+    DeskWindow().frame(width: 34, height: 22)
+    DeskWindow().frame(width: 20, height: 14)
+  }
+  .selected()
+  Desk("Desk 2") { DeskWindow().frame(width: 40, height: 26) }
+}
+  DirectoryView("/usr/people/guest", subtitle: "3 of total 3 file(s) shown") {
+  MenuBar { MenuTitle("Actions"); MenuTitle("Selected"); MenuTitle("View") }
+  TextField("Path", text: "/usr/people/guest")
+  Thumbwheel(value: 0.4, orientation: .vertical)
+  IconView {
+    FolderIcon("Desktop").iconSize(32)
+    FileIcon("notes.txt").iconSize(32)
+    FileIcon("sunset.rgb", icon: "image").iconSize(32)
+  }
+}
+.frame(width: 300, height: 230)
+  DumpsterIcon().padding(8).background(.desktop)
+  FileIcon("notes.txt").padding(8).background(.desktop)
+  FolderIcon("Desktop").padding(8).background(.desktop)
+}
+.padding()

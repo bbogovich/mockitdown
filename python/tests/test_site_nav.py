@@ -11,7 +11,7 @@ GALLERY = "https://bbogovich.github.io/mockitdown/gallery/"
 DESIGNER = "https://bbogovich.github.io/mockitdown/designer/"
 #: R-PACK-008.C9: the Retro group by the year each system first appeared, and the Mobile group.
 RETRO_ORDER = ["nls", "xerox-star", "lisa", "mac-classic", "gem", "win1", "geos", "win2", "amiga", "gsos", "nextstep",
-               "riscos", "win31", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista"]
+               "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista"]
 MOBILE_ORDER = ["swiftui", "android", "newton", "palm", "wince", "blackberry"]
 TABS = ["User guide", "Designer", "Gallery", "Definition", "Specification", "Implementation", "Reference"]
 

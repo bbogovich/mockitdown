@@ -324,7 +324,7 @@ class CoreVocabularyTests(unittest.TestCase):
 LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
 LOGO_CSS = re.compile(r"Amiga[- ]key", re.I)
 #: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
-DRAWS_A_LOGO = {"amiga", "beos", "blackberry", "gem", "geos", "gsos", "lisa", "mac-classic", "macos9", "newton", "nextstep",
+DRAWS_A_LOGO = {"amiga", "beos", "blackberry", "gem", "geos", "gsos", "irix", "lisa", "mac-classic", "macos9", "newton", "nextstep",
                 "palm", "riscos", "swiftui", "vista", "win31", "win95", "wince", "winxp"}
 #: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
 #: operating-system packs whose logos the follow-up issues draw (#109–#128).
@@ -338,6 +338,8 @@ NOTICES = {
     "geos": "Commodore, the Commodore logo and Commodore 64 are trademarks of Commodore Corporation B.V.; GEOS is a "
             "trademark of Berkeley Softworks.",
     "gsos": "Apple, the Apple logo, Apple IIGS and GS/OS are trademarks of Apple Inc.",
+    "irix": "Silicon Graphics, SGI, IRIX and the SGI cube logo are trademarks of Hewlett Packard Enterprise "
+            "Development LP.",
     "lisa": "Apple, the Apple logo, Lisa, LisaWrite, LisaCalc, LisaDraw, LisaGraph, LisaList, LisaProject and ProFile "
             "are trademarks of Apple Inc.",
     "mac-classic": "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.",

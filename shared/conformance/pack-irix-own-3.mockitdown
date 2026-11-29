@@ -1,0 +1,31 @@
+// irix own elements: Toolchest, ToolchestMenu, WinTerm, Window
+VStack(alignment: .leading, spacing: 12) {
+  Toolchest() {
+  ToolchestMenu("Desktop")
+  ToolchestMenu("Selected")
+  ToolchestMenu("Find")
+  ToolchestMenu("System")
+  ToolchestMenu("Help")
+}
+  ToolchestMenu("System", open: true) {
+  SgiLogo()
+  MenuItem("About This System")
+  MenuItem("System Manager")
+  MenuItem("Software Manager")
+  Divider()
+  MenuItem("Shutdown")
+}
+  WinTerm("winterm") {
+  Text("guest@octane 1% ls")
+  Text("Desktop  notes.txt  sunset.rgb")
+  Text("guest@octane 2%")
+}
+.frame(width: 280, height: 110)
+  Window("jot - notes") {
+  MenuBar { MenuTitle("File"); MenuTitle("Edit"); MenuTitle("Help") }
+  Text("Meeting with the render team at noon.")
+  Spacer()
+}
+.frame(width: 280, height: 130)
+}
+.padding()

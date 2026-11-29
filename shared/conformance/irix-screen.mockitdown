@@ -1,0 +1,53 @@
+// irix: IRIX 6.5: the Interactive Desktop with the Toolchest, the camera, microphone, home folder, dumpster and CD-ROM icons, and the home folder in a Directory View with its Content Viewer (the gallery example irix-desktop)
+// The IRIX 6.5 Interactive Desktop on the 1280 x 1024 screen: the Toolchest at the top left, the camera, the
+// microphone, the home folder, the dumpster and the CD-ROM down the right edge of the blue desktop, and the
+// home folder open in a Directory View with the focus: its menu bar, the path in the pink field beside the
+// drop pocket, the icon-size roller at the left of the teal icon view, and the Content Viewer previewing the
+// selected picture.
+import IRIX
+
+IrixDesktop {
+  Toolchest {
+    ToolchestMenu("Desktop")
+    ToolchestMenu("Selected")
+    ToolchestMenu("Find")
+    ToolchestMenu("System")
+    ToolchestMenu("Demos")
+    ToolchestMenu("Help")
+  }
+  .inactive()
+  CameraIcon()
+  MicIcon()
+  HomeIcon("guest")
+  DumpsterIcon()
+  CdromIcon()
+  DirectoryView("/usr/people/guest", subtitle: "10 of total 10 file(s) shown; last sorted by \"Name\"") {
+    MenuBar {
+      MenuTitle("Actions")
+      MenuTitle("Selected")
+      MenuTitle("Sort")
+      MenuTitle("View")
+      MenuTitle("Options")
+      MenuTitle("Help")
+    }
+    TextField("Path", text: "/usr/people/guest")
+    Thumbwheel(value: 0.3, orientation: .vertical)
+    IconView {
+      FolderIcon("Desktop")
+      FolderIcon("mail")
+      FolderIcon("models")
+      FileIcon("notes.txt")
+      FileIcon("todo", icon: "jot")
+      FileIcon("render.rgb", icon: "image").selected()
+      FileIcon("flythrough.mov", icon: "movie")
+      FileIcon("teapot.iv")
+      FileIcon("Makefile")
+      FileIcon("viewer", icon: "executable")
+    }
+    ContentViewer {
+      FileIcon("render.rgb", icon: "image").iconSize(96)
+    }
+  }
+  .frame(width: 660, height: 700)
+  .position(x: 590, y: 420)
+}

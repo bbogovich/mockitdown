@@ -71,6 +71,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [NeXTSTEP](nextstep.md) | NeXTSTEP 3.x Application Kit / OPENSTEP 4 · Workspace Manager (1989–1997) NeXTSTEP 3.3 | `NeXTSTEP`, `AppKitNeXT`, `OpenStep` | 203 |
 | [RISC OS 3](riscos.md) | Acorn RISC OS 3.11 desktop (1992), the Wimp on the Archimedes in mode 20: 640 × 512 in sixteen colours RISC OS 3.11 | `RISCOS`, `Acorn`, `Archimedes`, `Wimp` | 153 |
 | [Windows 3.1](win31.md) | Windows 3.1 / Windows for Workgroups 3.11 (Win16, Windows Default colour scheme) 3.11 | `Windows31`, `Win31`, `Win16` | 219 |
+| [IRIX 6.5](irix.md) | SGI IRIX 6.5 (1998) with the IRIX Interactive Desktop, the Indigo Magic look: 4Dwm windows, the Toolchest, vector desktop icons and SGI's Motif IRIX 6.5 | `IRIX`, `IndigoMagic`, `SGIMotif`, `SGI` | 161 |
 | [Windows 95](win95.md) | Windows 95 · Win32 shell and common controls (Windows Standard colour scheme) Windows 95 (1995) | `Windows95`, `Win95`, `Win32` | 196 |
 | [BeOS R5](beos.md) | BeOS R5 (2000): the Tracker, the Deskbar and the Interface Kit's controls, in 32-bit colour BeOS R5 | `BeOS`, `BeAPI`, `InterfaceKit`, `Tracker` | 161 |
 | [Mac OS 9 (Platinum)](macos9.md) | Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) Mac OS 9.2 | `MacOS9`, `Platinum`, `MacOS8` | 174 |

@@ -609,6 +609,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-irix",
+      "area": "pack"
+    },
+    {
       "name": "pack-kde-plasma",
       "area": "pack"
     },
@@ -1154,6 +1158,18 @@
     },
     {
       "name": "pack-hologram-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-irix-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-irix-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-irix-own-3",
       "area": "pack"
     },
     {
@@ -1951,6 +1967,10 @@
     {
       "name": "win31-screen",
       "area": "win31"
+    },
+    {
+      "name": "irix-screen",
+      "area": "irix"
     },
     {
       "name": "appearance-light",

@@ -176,7 +176,7 @@ FRAMEWORK_PACKS = {"base", "swiftui", "fluent", "mui", "angular-material", "sapu
 RETRO_PACKS = {"nls", "xerox-star", "lisa", "mac-classic", "win1", "win2", "gsos", "nextstep", "win31", "win95",
                "macos9", "cde", "aqua", "winxp", "vista"}                                          # C7
 EASTER_EGGS = {"lcars", "phosphor", "hologram"}                                                    # C7
-LATER_PACKS = {"gem", "geos", "amiga", "riscos", "beos", "newton", "palm", "wince", "blackberry"}  # C8, one issue each
+LATER_PACKS = {"gem", "geos", "amiga", "riscos", "irix", "beos", "newton", "palm", "wince", "blackberry"}  # C8, one issue each
 
 
 class ShippedPackTests(unittest.TestCase):

@@ -104,6 +104,7 @@ nav:
         - NeXTSTEP (1989): retro/nextstep.md
         - Acorn RISC OS 3 (1991): retro/riscos.md
         - Windows 3.1 (1992): retro/win31.md
+        - SGI IRIX 6.5, Indigo Magic (1993): retro/irix.md
         - Windows 95 (1995): retro/win95.md
         - BeOS R5 (1995–2000): retro/beos.md
         - Mac OS 8–9, Platinum (1997): retro/macos9.md
@@ -162,6 +163,7 @@ nav:
           - NeXTSTEP: reference/nextstep.md
           - RISC OS 3: reference/riscos.md
           - Windows 3.1: reference/win31.md
+          - IRIX 6.5: reference/irix.md
           - Windows 95: reference/win95.md
           - BeOS R5: reference/beos.md
           - Mac OS 9 (Platinum): reference/macos9.md

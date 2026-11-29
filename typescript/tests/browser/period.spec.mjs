@@ -255,3 +255,7 @@ test("TC-1: the shipped packs with a period include nextstep (R-PACK-008.C23)", 
 test("TC-1: the shipped packs with a period include win31 (R-PACK-008.C25)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("win31");
 });
+
+test("TC-1: the shipped packs with a period include irix (R-PACK-033.C10)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("irix");
+});

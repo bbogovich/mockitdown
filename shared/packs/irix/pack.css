@@ -1,0 +1,335 @@
+/* mockitdown pack: irix — SGI IRIX 6.5 (1998) with the IRIX Interactive Desktop, the Indigo Magic look.
+ *
+ * The 1280 × 1024 workstation screen in 24-bit colour: the blue desktop (#4C719E) with the Toolchest at its top
+ * left and the vector desktop icons down its right edge (italic names, white for devices and tools, pale yellow
+ * for folders and files). 4Dwm frames every window with a bevelled border and resize corners, the window-menu
+ * button at the left of the title bar, the italic title, and the minimise and maximise buttons at its right; the
+ * active window's frame and title bar are khaki (#A59F80), the others grey (#808080). Controls are SGI's Motif:
+ * grey (#C1C1C1) with light and dark bevels, check boxes with a red check, radio buttons as diamonds that turn
+ * blue, option menus with their small bar, the ribbed thumbwheel. Colours read from the GUI Gallery's IRIX 6.5
+ * screenshots (SRC-26#refs). IRIX had one look: the dark appearance repeats the light one.
+ */
+
+/* ---------- frame, type and the small drawings ---------- */
+.mkd-pack-irix .mkd-frame {
+  border-radius: 0;
+  font-size: 13px;
+  line-height: 16px;
+  --irix-raised: inset 1px 1px 0 var(--mkd-bevel-light), inset -1px -1px 0 var(--mkd-bevel-dark);
+  --irix-sunken: inset 1px 1px 0 var(--mkd-bevel-dark), inset -1px -1px 0 var(--mkd-bevel-light);
+  --irix-raised-2: inset 2px 2px 0 var(--mkd-bevel-light), inset -2px -2px 0 var(--mkd-bevel-dark);
+  --irix-sunken-2: inset 2px 2px 0 var(--mkd-bevel-dark), inset -2px -2px 0 var(--mkd-bevel-light);
+  /* 4Dwm's title bar buttons: bevels in white and black over the frame colour, so they suit either frame */
+  --irix-wm-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' shape-rendering='crispEdges' fill='none'%3E%3Cpath d='M.5 21.5v-21h21' stroke='%23fff' stroke-opacity='.7'/%3E%3Cpath d='M.5 21.5h21v-21' stroke='%23000' stroke-opacity='.55'/%3E%3Cpath d='M5.5 12.5v-3h11' stroke='%23fff' stroke-opacity='.8'/%3E%3Cpath d='M5.5 12.5h11v-3' stroke='%23000' stroke-opacity='.6'/%3E%3C/svg%3E");
+  --irix-wm-min: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' shape-rendering='crispEdges' fill='none'%3E%3Cpath d='M.5 21.5v-21h21' stroke='%23fff' stroke-opacity='.7'/%3E%3Cpath d='M.5 21.5h21v-21' stroke='%23000' stroke-opacity='.55'/%3E%3Cpath d='M9.5 12.5v-3h3' stroke='%23fff' stroke-opacity='.8'/%3E%3Cpath d='M9.5 12.5h3v-3' stroke='%23000' stroke-opacity='.6'/%3E%3C/svg%3E");
+  --irix-wm-max: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' shape-rendering='crispEdges' fill='none'%3E%3Cpath d='M.5 21.5v-21h21' stroke='%23fff' stroke-opacity='.7'/%3E%3Cpath d='M.5 21.5h21v-21' stroke='%23000' stroke-opacity='.55'/%3E%3Cpath d='M6.5 17.5v-13h9' stroke='%23fff' stroke-opacity='.8'/%3E%3Cpath d='M6.5 17.5h9v-13' stroke='%23000' stroke-opacity='.6'/%3E%3C/svg%3E");
+  --irix-drawer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14' shape-rendering='crispEdges'%3E%3Cpath d='M.5.5h11v13h-11z' fill='%23c1c1c1' stroke='%23272727'/%3E%3Cpath d='M.5 4.5h11' stroke='%23272727'/%3E%3Cpath d='M1.5 13v-8h9' fill='none' stroke='%23e8e8e8'/%3E%3C/svg%3E") 50% 50% / 12px 14px no-repeat;
+  --irix-pocket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23bdbdbd' stroke='%23262626' stroke-width='.5' d='M4 3.2l2.6-1 .9.7 5.2-1.9v9.4l-8.7 3.3z'/%3E%3Cpath fill='%23ededed' stroke='%23262626' stroke-width='.5' d='M2.2 5.6l9.8-3.6.8 9-9.8 3.7z'/%3E%3C/svg%3E") 50% 50% / 26px 26px no-repeat;
+  --irix-cascade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1l7.5 4-7.5 4z' fill='%23aaaaaa' stroke='%23555555'/%3E%3C/svg%3E") 50% 50% / 10px 10px no-repeat;
+  --irix-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.6l2-1.5 2.6 3 6.4-8.6 1.5 1.2-7.9 10.9z' fill='%23dd0000'/%3E%3C/svg%3E") 60% 30% / 15px 15px no-repeat;
+  --irix-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath d='M2.5 7l8.5-5v10z' fill='%23c1c1c1' stroke='%23555555'/%3E%3C/svg%3E");
+  --irix-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath d='M11.5 7l-8.5-5v10z' fill='%23c1c1c1' stroke='%23555555'/%3E%3C/svg%3E");
+  /* the SGI logo of the IRIX 6.5 era (ADR-16.D1, D4): the cube's twelve edges as tubes, two of them passing
+   * under the others; it masks the glyph sgiLogo, painted in the logo tokens */
+  --mkd-sgi-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L56 18M56 18L56 46M56 46L32 60M32 60L8 46M8 46L8 18M8 18L32 4M32 40L8 18M32 40L32 60M32 24L32 4M32 24L56 46M32 24L29.3 26.4M17.2 37.6L8 46M32 40L34.7 37.6M46.8 26.4L56 18' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+/* the whole 1280 x 1024 screen; the monitor's bezel is drawn outside it (R-DEV-001.C4) */
+.mkd-pack-irix .mkd-frame[data-chrome="none"] { border: 0; outline: 12px solid var(--mkd-bezel); }
+.mkd-pack-irix .mkd-frame .mkd-screen { background: var(--mkd-bg); color: var(--mkd-fg); }
+.mkd-pack-irix .mkd-text { color: inherit; }
+
+/* ---------- 4Dwm: the frame and title bar of every window ---------- */
+.mkd-pack-irix .mkd-frame { --irix-f: var(--mkd-title-bg); --irix-fl: var(--mkd-title-light); --irix-fd: var(--mkd-title-dark); --irix-ff: var(--mkd-title-fg); }
+.mkd-pack-irix .mkd-frame [data-variant="inactive"] { --irix-f: var(--mkd-title-inactive-bg); --irix-fl: var(--mkd-title-inactive-light); --irix-fd: var(--mkd-title-inactive-dark); --irix-ff: var(--mkd-title-inactive-fg); }
+/* the window device: the screen inside a 4Dwm frame, its title bar the chrome */
+.mkd-pack-irix .mkd-frame[data-chrome="window"] { padding: 5px; border: 1px solid var(--mkd-frame-line); background: var(--irix-f); box-shadow: inset 1px 1px 0 var(--irix-fl), inset -1px -1px 0 var(--irix-fd); }
+.mkd-pack-irix .mkd-frame[data-chrome="window"] .mkd-screen { border: 1px solid; border-color: var(--irix-fd) var(--irix-fl) var(--irix-fl) var(--irix-fd); }
+.mkd-pack-irix .mkd-chrome--window { height: 22px; padding: 0; gap: 0; border: 0; background: var(--irix-f); color: var(--irix-ff); }
+.mkd-pack-irix .mkd-chrome--window i[data-btn] { display: none; }
+.mkd-pack-irix .mkd-chrome--window i:is([data-btn="menu"], [data-btn="min"], [data-btn="max"]) { display: block; flex: none; width: 22px; height: 22px; }
+.mkd-pack-irix .mkd-chrome--window i[data-btn="menu"] { background: var(--irix-wm-menu); }
+.mkd-pack-irix .mkd-chrome--window i[data-btn="min"] { background: var(--irix-wm-min); }
+.mkd-pack-irix .mkd-chrome--window i[data-btn="max"] { background: var(--irix-wm-max); }
+.mkd-pack-irix .mkd-chrome--window .mkd-chrome__lead, .mkd-pack-irix .mkd-chrome--window .mkd-chrome__trail { gap: 0; height: 100%; }
+.mkd-pack-irix .mkd-chrome--window .mkd-chrome__title { align-self: stretch; justify-content: flex-start; padding: 0 8px; box-shadow: inset 1px 1px 0 var(--irix-fl), inset -1px -1px 0 var(--irix-fd); }
+.mkd-pack-irix .mkd-chrome--window .mkd-chrome__title-text { font: italic 400 15px/22px var(--mkd-font); color: var(--irix-ff); white-space: nowrap; }
+.mkd-pack-irix .mkd-chrome--statusbar { display: none; }
+
+/* a window drawn in a mockup: Window and the windows of the desktop's tools */
+.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) { position: relative; display: flex; flex-direction: column; gap: 0; padding: 5px; border: 1px solid var(--mkd-frame-line); border-radius: 0; color: var(--mkd-fg); overflow: hidden; box-shadow: inset 1px 1px 0 var(--irix-fl), inset -1px -1px 0 var(--irix-fd); }
+/* the frame in the title colour, with the resize corners: a groove across it 24 points from each corner */
+.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) { background: linear-gradient(var(--irix-fd), var(--irix-fd)) 0 24px / 5px 1px no-repeat, linear-gradient(var(--irix-fd), var(--irix-fd)) 0 calc(100% - 24px) / 5px 1px no-repeat, linear-gradient(var(--irix-fd), var(--irix-fd)) 100% 24px / 5px 1px no-repeat, linear-gradient(var(--irix-fd), var(--irix-fd)) 100% calc(100% - 24px) / 5px 1px no-repeat, linear-gradient(var(--irix-fd), var(--irix-fd)) 24px 100% / 1px 5px no-repeat, linear-gradient(var(--irix-fd), var(--irix-fd)) calc(100% - 24px) 100% / 1px 5px no-repeat, var(--irix-f); }
+/* the title bar: the window-menu button, the italic title, the minimise and maximise buttons (placed in the frame,
+ * so the header leaves the window as the reference box of the Directory View's count) */
+.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__header { position: static; flex: none; height: 22px; margin: 0 0 4px; padding: 0 52px 0 30px; gap: 0; border: 0; background: var(--irix-f); color: var(--irix-ff); box-shadow: inset 1px 1px 0 var(--irix-fl), inset -1px -1px 0 var(--irix-fd); }
+.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__header::before { content: ""; position: absolute; left: 5px; top: 5px; width: 22px; height: 22px; background: var(--irix-wm-menu); }
+.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__header::after { content: ""; position: absolute; right: 5px; top: 5px; width: 44px; height: 22px; background: var(--irix-wm-min) 0 0 / 22px 22px no-repeat, var(--irix-wm-max) 22px 0 / 22px 22px no-repeat; }
+.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__header .mkd-card__titles { flex: 0 1 auto; min-width: 0; }
+.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__header .mkd-card__title { color: inherit; font: italic 400 15px/22px var(--mkd-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__header .mkd-card__subtitle { display: none; }
+/* the content sits sunken inside the frame */
+.mkd-pack-irix .mkd-card:is([data-el="Window"], [data-el="DirectoryView"], [data-el="DesktopOverview"], [data-el="WinTerm"], [data-el="JotWindow"], [data-el="SystemManager"], [data-el="AboutIrix"]) > .mkd-card__body { position: relative; flex: 1 1 auto; min-height: 0; gap: 6px; padding: 8px; border: 1px solid; border-color: var(--irix-fd) var(--irix-fl) var(--irix-fl) var(--irix-fd); background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; overflow: hidden; }
+/* a menu bar first in a window spans its top */
+.mkd-pack-irix .mkd-card > .mkd-card__body > .mkd-toolbar[data-el="MenuBar"]:first-child { align-self: stretch; margin: -8px -8px 0; }
+
+/* ---------- the desktop: the Toolchest at the top left, the icons down the right edge ---------- */
+.mkd-pack-irix .mkd-canvas[data-el="IrixDesktop"] { display: flex; flex-direction: column; align-items: flex-end; gap: 30px; min-height: 0; padding: 14px 18px; border: 0; background: var(--mkd-desktop); color: var(--mkd-icon-label-fg); }
+.mkd-pack-irix .mkd-canvas[data-el="IrixDesktop"] > .mkd-card[data-el="Toolchest"]:not([data-positioned]) { position: absolute; left: 10px; top: 10px; z-index: 5; }
+.mkd-pack-irix .mkd-canvas[data-el="IrixDesktop"] > .mkd-label:not([data-positioned]) { flex: none; }
+/* desktop icons: the vector picture over the italic name, white for devices and tools, pale yellow for files */
+.mkd-pack-irix .mkd-label:is([data-el="HomeIcon"], [data-el="FolderIcon"], [data-el="FileIcon"], [data-el="CdromIcon"], [data-el="DumpsterIcon"], [data-el="CameraIcon"], [data-el="MicIcon"]) { --irix-icon: 56px; flex-direction: column; align-items: center; gap: 1px; min-width: 0; color: var(--mkd-icon-label-fg); font: italic 700 14px/17px var(--mkd-font); text-align: center; }
+.mkd-pack-irix .mkd-label[data-kind="file"]:is([data-el="HomeIcon"], [data-el="FolderIcon"], [data-el="FileIcon"], [data-el="DumpsterIcon"]) { color: var(--mkd-icon-label-file); font-weight: 400; }
+.mkd-pack-irix .mkd-label:is([data-el="HomeIcon"], [data-el="FolderIcon"], [data-el="FileIcon"], [data-el="CdromIcon"], [data-el="DumpsterIcon"], [data-el="CameraIcon"], [data-el="MicIcon"]) > .mkd-label__icon { width: var(--irix-icon); height: var(--irix-icon); color: inherit; }
+.mkd-pack-irix .mkd-label:is([data-el="HomeIcon"], [data-el="FolderIcon"], [data-el="FileIcon"], [data-el="CdromIcon"], [data-el="DumpsterIcon"], [data-el="CameraIcon"], [data-el="MicIcon"]) > .mkd-label__icon .mkd-icon { width: var(--irix-icon); height: var(--irix-icon); }
+.mkd-pack-irix .mkd-label:is([data-el="HomeIcon"], [data-el="FolderIcon"], [data-el="FileIcon"], [data-el="CdromIcon"], [data-el="DumpsterIcon"], [data-el="CameraIcon"], [data-el="MicIcon"]) > .mkd-label__title { padding: 0 2px; color: inherit; white-space: nowrap; }
+.mkd-pack-irix .mkd-label:is([data-el="HomeIcon"], [data-el="FolderIcon"], [data-el="FileIcon"], [data-el="CdromIcon"], [data-el="DumpsterIcon"], [data-el="CameraIcon"], [data-el="MicIcon"])[data-selected="true"] > .mkd-label__title { background: var(--mkd-select-bg); color: var(--mkd-fg); }
+/* .iconSize(_:): the vector icons scale to any of these sizes */
+.mkd-pack-irix .mkd-label[data-size="16"] { --irix-icon: 16px; }
+.mkd-pack-irix .mkd-label[data-size="24"] { --irix-icon: 24px; }
+.mkd-pack-irix .mkd-label[data-size="32"] { --irix-icon: 32px; }
+.mkd-pack-irix .mkd-label[data-size="40"] { --irix-icon: 40px; }
+.mkd-pack-irix .mkd-label[data-size="48"] { --irix-icon: 48px; }
+.mkd-pack-irix .mkd-label[data-size="56"] { --irix-icon: 56px; }
+.mkd-pack-irix .mkd-label[data-size="64"] { --irix-icon: 64px; }
+.mkd-pack-irix .mkd-label[data-size="72"] { --irix-icon: 72px; }
+.mkd-pack-irix .mkd-label[data-size="80"] { --irix-icon: 80px; }
+.mkd-pack-irix .mkd-label[data-size="96"] { --irix-icon: 96px; }
+.mkd-pack-irix .mkd-label[data-size="128"] { --irix-icon: 128px; }
+/* a minimised application: a square grey tile holding its picture, its name in a bar below */
+.mkd-pack-irix .mkd-label[data-el="MinimizedIcon"] { flex: none; flex-direction: column; align-items: stretch; gap: 0; width: 96px; padding: 3px; border: 1px solid var(--mkd-frame-line); background: var(--mkd-title-inactive-bg); color: var(--mkd-fg); box-shadow: inset 1px 1px 0 var(--mkd-tile-light), inset -1px -1px 0 var(--mkd-tile-dark); font: 400 13px/18px var(--mkd-font); }
+.mkd-pack-irix .mkd-label[data-el="MinimizedIcon"] > .mkd-label__icon { justify-content: center; align-items: center; height: 72px; box-shadow: inset 1px 1px 0 var(--mkd-tile-dark), inset -1px -1px 0 var(--mkd-tile-light); color: inherit; }
+.mkd-pack-irix .mkd-label[data-el="MinimizedIcon"] > .mkd-label__icon .mkd-icon { width: 56px; height: 56px; }
+.mkd-pack-irix .mkd-label[data-el="MinimizedIcon"] > .mkd-label__title { margin-top: 3px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 1px 1px 0 var(--mkd-tile-dark), inset -1px -1px 0 var(--mkd-tile-light); }
+
+/* ---------- the Toolchest: a title bar over raised Motif buttons, each with its drawer ---------- */
+.mkd-pack-irix .mkd-card[data-el="Toolchest"] { flex: none; gap: 0; min-width: 190px; padding: 0; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: none; overflow: visible; }
+.mkd-pack-irix .mkd-card[data-el="Toolchest"] > .mkd-card__header { height: 22px; margin: 0; padding: 0 10px; border: 0; background: var(--irix-f); color: var(--irix-ff); box-shadow: inset 1px 1px 0 var(--irix-fl), inset -1px -1px 0 var(--irix-fd); }
+.mkd-pack-irix .mkd-card[data-el="Toolchest"] > .mkd-card__header .mkd-card__title { color: inherit; font: italic 400 15px/22px var(--mkd-font); }
+.mkd-pack-irix .mkd-card[data-el="Toolchest"] > .mkd-card__body { gap: 0; padding: 1px; background: var(--mkd-menu-bg); overflow: visible; }
+.mkd-pack-irix .mkd-card[data-el="Toolchest"] > .mkd-card__body > .mkd-menu { align-self: stretch; }
+.mkd-pack-irix .mkd-menu[data-el="ToolchestMenu"] { position: relative; display: flex; flex-direction: row; align-items: flex-start; }
+.mkd-pack-irix .mkd-menu[data-el="ToolchestMenu"] > .mkd-menu__trigger { justify-content: flex-start; gap: 16px; height: 26px; min-width: 0; padding: 0 6px 0 9px; border: 0; border-radius: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: var(--irix-raised-2); font: italic 400 15px/26px var(--mkd-font); }
+.mkd-pack-irix .mkd-menu[data-el="ToolchestMenu"] > .mkd-menu__trigger::after { content: ""; flex: none; width: 12px; height: 14px; margin-left: auto; background: var(--irix-drawer); }
+.mkd-pack-irix .mkd-menu[data-el="ToolchestMenu"][data-open="true"] > .mkd-menu__trigger { box-shadow: var(--irix-sunken-2); }
+/* an open Toolchest menu drops its submenu at its right, level with its title: over the desktop from the Toolchest,
+ * beside the title when the menu stands alone */
+.mkd-pack-irix .mkd-menu[data-el="ToolchestMenu"][data-open="true"] > .mkd-menu__popup { position: relative; top: 0; left: 0; right: auto; z-index: 6; margin: 0 0 0 -2px; }
+.mkd-pack-irix .mkd-card[data-el="Toolchest"] .mkd-menu[data-el="ToolchestMenu"] > .mkd-menu__trigger { flex: 1 1 auto; }
+.mkd-pack-irix .mkd-card[data-el="Toolchest"] .mkd-menu[data-el="ToolchestMenu"][data-open="true"] > .mkd-menu__popup { position: absolute; left: 100%; }
+
+/* ---------- Motif menus: raised grey, italic items, the highlighted one raised, arrows for cascades ---------- */
+.mkd-pack-irix :is(.mkd-menu__popup, .mkd-select__popup) { min-width: 140px; padding: 2px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: var(--irix-raised-2); }
+.mkd-pack-irix .mkd-menuitem { position: relative; min-height: 20px; padding: 0 24px 0 6px; gap: 6px; border-radius: 0; background: transparent; color: var(--mkd-menu-fg); font: italic 400 14px/20px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-irix .mkd-menuitem:where([data-selected="true"], [data-state="hover"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); box-shadow: var(--irix-raised-2); }
+.mkd-pack-irix .mkd-menuitem:where([data-state="disabled"], [data-disabled="true"]) { opacity: 1; color: var(--mkd-menu-fg-3); }
+.mkd-pack-irix .mkd-menuitem__icon .mkd-icon { width: 16px; height: 16px; }
+.mkd-pack-irix .mkd-menuitem__shortcut { margin-left: auto; padding-left: 18px; color: inherit; font: 400 12px/20px var(--mkd-font); }
+.mkd-pack-irix .mkd-menuitem__chevron { display: none; }
+.mkd-pack-irix .mkd-menuitem:is([data-kind="submenu"], :has(> .mkd-menuitem__chevron))::after { content: ""; position: absolute; right: 6px; top: 5px; width: 10px; height: 10px; background: var(--irix-cascade); }
+.mkd-pack-irix .mkd-menu__popup > .mkd-divider { height: 0; margin: 2px 0; border: 0; border-top: 1px solid var(--mkd-bevel-dark); border-bottom: 1px solid var(--mkd-bevel-light); background: none; }
+/* a menu nested in a menu cascades from its own item, a Motif cascade button */
+.mkd-pack-irix .mkd-menu__popup > .mkd-menu { position: relative; display: flex; flex-direction: column; }
+.mkd-pack-irix .mkd-menu__popup > .mkd-menu > .mkd-menu__trigger { position: relative; justify-content: flex-start; height: 20px; min-width: 0; padding: 0 24px 0 6px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-menu-fg); box-shadow: none; font: italic 400 14px/20px var(--mkd-font); }
+.mkd-pack-irix .mkd-menu__popup > .mkd-menu > .mkd-menu__trigger::after { content: ""; position: absolute; right: 6px; top: 5px; width: 10px; height: 10px; background: var(--irix-cascade); }
+.mkd-pack-irix .mkd-menu__popup > .mkd-menu[data-open="true"] > .mkd-menu__trigger { box-shadow: var(--irix-raised-2); }
+.mkd-pack-irix .mkd-menu__popup > .mkd-menu[data-open="true"] > .mkd-menu__popup { position: absolute; top: -3px; left: 100%; z-index: 7; margin: 0 0 0 2px; }
+.mkd-pack-irix .mkd-menu .mkd-button__caret { display: none; }
+/* the System menu opens with the SGI logo */
+.mkd-pack-irix .mkd-menu__popup > .mkd-symbol[data-el="SgiLogo"] { align-self: center; margin: 4px 0 6px; }
+/* a window's menu bar: italic titles with the mnemonic underlined, Help at the right */
+.mkd-pack-irix .mkd-toolbar[data-el="MenuBar"] { flex: none; flex-wrap: nowrap; gap: 0; height: 28px; min-height: 0; padding: 0 3px; border: 0; border-radius: 0; background: var(--mkd-menubar-bg); box-shadow: var(--irix-raised); }
+.mkd-pack-irix .mkd-button[data-variant="menutitle"] { height: 22px; min-width: 0; margin: 0; padding: 0 9px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-menubar-fg); box-shadow: none; font: italic 400 14px/22px var(--mkd-font); }
+.mkd-pack-irix .mkd-button[data-variant="menutitle"] .mkd-button__label::first-letter { text-decoration: underline; }
+.mkd-pack-irix .mkd-toolbar[data-el="MenuBar"] > .mkd-button[data-variant="menutitle"]:last-child:not(:first-child) { margin-left: auto; }
+.mkd-pack-irix .mkd-button[data-variant="menutitle"][data-state="hover"] { box-shadow: var(--irix-raised-2); }
+
+/* ---------- push buttons, check boxes, radio buttons, fields, option menus ---------- */
+.mkd-pack-irix .mkd-button { height: 26px; min-width: 64px; padding: 0 12px; gap: 6px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-button-bg); color: var(--mkd-fg); box-shadow: var(--irix-raised); font: 400 13px/1 var(--mkd-font); }
+.mkd-pack-irix .mkd-button:where([data-variant]):not([data-variant="menutitle"]) { background: var(--mkd-button-bg); color: var(--mkd-fg); border-color: var(--mkd-frame-line); }
+.mkd-pack-irix .mkd-button:is([data-variant="default"], [data-variant="primary"], [data-variant="borderedProminent"]) { box-shadow: var(--irix-raised), 0 0 0 2px var(--mkd-bg), 0 0 0 3px var(--mkd-bevel-dark); }
+.mkd-pack-irix .mkd-button:where([data-selected="true"], [data-pressed="true"], [data-state="pressed"]) { box-shadow: var(--irix-sunken); }
+.mkd-pack-irix .mkd-button:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); }
+.mkd-pack-irix .mkd-button:where([data-icon-only="true"]) { min-width: 0; padding: 0 4px; }
+.mkd-pack-irix .mkd-button .mkd-icon { width: 16px; height: 16px; }
+/* a picture button whose icon IRIX lacked grows to hold the word */
+.mkd-pack-irix .mkd-button:where([data-icon-only="true"]):has(.mkd-icon--text) { width: auto; padding: 0 8px; }
+.mkd-pack-irix .mkd-button .mkd-icon--text { width: auto; height: auto; font: 400 13px/1 var(--mkd-font); }
+.mkd-pack-irix .mkd-button__caret { display: none; }
+.mkd-pack-irix .mkd-link { color: var(--mkd-info); text-decoration: underline; }
+.mkd-pack-irix :is(.mkd-checkbox, .mkd-radio) { gap: 8px; color: var(--mkd-fg); }
+/* a check box: a raised box, the red check standing out of it when on */
+.mkd-pack-irix .mkd-checkbox__box { width: 14px; height: 14px; box-sizing: border-box; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bg); box-shadow: var(--irix-raised); overflow: visible; }
+.mkd-pack-irix .mkd-checkbox__box .mkd-icon { display: none; }
+.mkd-pack-irix .mkd-checkbox:where([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { background: var(--irix-check), var(--mkd-bg); box-shadow: var(--irix-sunken); }
+/* a radio button: a diamond, filled blue when chosen */
+.mkd-pack-irix .mkd-radio__dot { position: relative; width: 11px; height: 11px; margin: 0 2px; box-sizing: border-box; border: 1px solid var(--mkd-bevel-dark); border-radius: 0; rotate: 45deg; background: var(--mkd-bg); box-shadow: inset 1px 1px 0 var(--mkd-bevel-light); }
+.mkd-pack-irix .mkd-radio:where([data-checked="true"]) .mkd-radio__dot { background: var(--mkd-radio-on); box-shadow: inset 1px 1px 0 var(--mkd-bevel-dark); }
+.mkd-pack-irix .mkd-radio:where([data-checked="true"]) .mkd-radio__dot::after { display: none; }
+.mkd-pack-irix :where(.mkd-checkbox, .mkd-radio, .mkd-field):where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); }
+.mkd-pack-irix .mkd-field { gap: 4px; min-width: 60px; }
+.mkd-pack-irix .mkd-field[data-labeled="true"] { flex-direction: row; align-items: center; }
+.mkd-pack-irix :is(.mkd-field__label, .mkd-radiogroup__label) { flex: none; color: var(--mkd-fg); font: 700 13px/16px var(--mkd-font); }
+.mkd-pack-irix .mkd-field__helper { color: var(--mkd-fg); font: 400 12px/16px var(--mkd-font); }
+/* a text field: sunken in the field colour */
+.mkd-pack-irix .mkd-field__control { flex: 1 1 auto; min-height: 26px; padding: 0 6px; border: 0; border-radius: 0; background: var(--mkd-field-bg); color: var(--mkd-fg); box-shadow: var(--irix-sunken-2); font: 400 13px/16px var(--mkd-font); }
+.mkd-pack-irix .mkd-field:where([data-state="focused"]) .mkd-field__control { outline: 1px solid var(--mkd-frame-line); outline-offset: 0; }
+.mkd-pack-irix .mkd-field__input[data-placeholder="true"] { color: var(--mkd-fg-3); }
+.mkd-pack-irix .mkd-field__icon { color: var(--mkd-fg); }
+/* an option menu: a raised button with the choice and the small bar that marks it */
+.mkd-pack-irix .mkd-select .mkd-field__control { position: relative; flex: 0 1 auto; padding: 0 30px 0 10px; border: 1px solid var(--mkd-frame-line); background: var(--mkd-button-bg); box-shadow: var(--irix-raised); font-style: italic; }
+.mkd-pack-irix .mkd-select .mkd-field__control::after { content: ""; position: absolute; right: 8px; top: 50%; width: 12px; height: 5px; margin-top: -3px; background: var(--mkd-button-bg); box-shadow: var(--irix-raised); }
+.mkd-pack-irix .mkd-select .mkd-field__icon--end { display: none; }
+.mkd-pack-irix .mkd-select__option { min-height: 20px; border-radius: 0; color: var(--mkd-menu-fg); font-style: italic; }
+.mkd-pack-irix .mkd-select__option:where([aria-selected="true"], [data-state="hover"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); box-shadow: var(--irix-raised-2); }
+
+/* ---------- sliders, scroll bars and the thumbwheel ---------- */
+.mkd-pack-irix .mkd-slider { gap: 6px; min-width: 100px; color: var(--mkd-fg); }
+.mkd-pack-irix :is(.mkd-slider__label, .mkd-slider__min, .mkd-slider__max, .mkd-slider__value) { color: var(--mkd-fg); }
+.mkd-pack-irix .mkd-slider__track { height: 12px; border: 0; border-radius: 0; background: var(--mkd-trough); box-shadow: var(--irix-sunken); }
+.mkd-pack-irix .mkd-slider__fill { display: none; }
+.mkd-pack-irix .mkd-slider__thumb { width: 30px; height: 16px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bg); box-shadow: var(--irix-raised); }
+.mkd-pack-irix .mkd-slider__ticks { display: none; }
+.mkd-pack-irix .mkd-slider[data-variant="scrollbar"] .mkd-slider__track { height: 18px; background: var(--irix-arrow-left) 2px 50% / 14px 14px no-repeat, var(--irix-arrow-right) calc(100% - 2px) 50% / 14px 14px no-repeat, var(--mkd-trough); }
+.mkd-pack-irix .mkd-slider[data-variant="scrollbar"] .mkd-slider__thumb { top: 2px; width: 50px; height: 14px; margin-left: 18px; translate: 0 0; transform: none; }
+/* the thumbwheel: a ribbed wheel seen edge on, shaded at its ends, beside its home button */
+.mkd-pack-irix .mkd-slider[data-variant="thumbwheel"] .mkd-slider__control { align-items: center; gap: 4px; }
+.mkd-pack-irix .mkd-slider[data-variant="thumbwheel"] .mkd-slider__track { flex: 1 1 auto; height: 18px; min-width: 60px; border: 1px solid var(--mkd-frame-line); background: linear-gradient(90deg, rgb(0 0 0 / .45), rgb(0 0 0 / 0) 30%, rgb(255 255 255 / .2) 50%, rgb(0 0 0 / 0) 70%, rgb(0 0 0 / .45)), repeating-linear-gradient(90deg, var(--mkd-bevel-dark) 0 1px, var(--mkd-bg) 1px 3px, var(--mkd-bevel-light) 3px 4px); box-shadow: none; }
+.mkd-pack-irix .mkd-slider[data-variant="thumbwheel"] .mkd-slider__thumb { display: none; }
+.mkd-pack-irix .mkd-slider[data-variant="thumbwheel"] .mkd-slider__control::after { content: ""; order: 1; flex: none; width: 16px; height: 16px; border: 1px solid var(--mkd-frame-line); background: radial-gradient(circle, var(--mkd-fg) 0 2px, var(--mkd-button-bg) 2.5px); box-shadow: var(--irix-raised); }
+.mkd-pack-irix .mkd-slider[data-variant="thumbwheel"] .mkd-slider__value { order: 2; min-width: 28px; }
+.mkd-pack-irix .mkd-slider[data-variant="thumbwheel"][data-orientation="vertical"] { min-width: 0; width: 24px; }
+.mkd-pack-irix .mkd-slider[data-variant="thumbwheel"][data-orientation="vertical"] .mkd-slider__control { flex-direction: column; }
+.mkd-pack-irix .mkd-slider[data-variant="thumbwheel"][data-orientation="vertical"] .mkd-slider__track { flex: none; width: 18px; height: 120px; min-width: 0; background: linear-gradient(180deg, rgb(0 0 0 / .45), rgb(0 0 0 / 0) 30%, rgb(255 255 255 / .2) 50%, rgb(0 0 0 / 0) 70%, rgb(0 0 0 / .45)), repeating-linear-gradient(180deg, var(--mkd-bevel-dark) 0 1px, var(--mkd-bg) 1px 3px, var(--mkd-bevel-light) 3px 4px); }
+.mkd-pack-irix .mkd-progress__track { height: 12px; border-radius: 0; background: var(--mkd-trough); box-shadow: var(--irix-sunken); }
+.mkd-pack-irix .mkd-progress__bar { border-radius: 0; background: var(--mkd-success); }
+
+/* ---------- the Directory View: path, roller, icons, Content Viewer ---------- */
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body { display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; align-content: stretch; gap: 0 6px; padding: 8px 8px 26px; }
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > * { grid-column: 1 / -1; min-width: 0; }
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-toolbar[data-el="MenuBar"]:first-child { margin: -8px -8px 6px; }
+/* the path field: the drop pocket at its left, the path in the pink field */
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-textfield { position: relative; margin: 0 0 8px; padding-left: 44px; }
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-textfield::before { content: ""; position: absolute; left: 0; top: 50%; width: 36px; height: 36px; margin-top: -18px; box-sizing: border-box; border: 1px solid var(--mkd-frame-line); background: var(--irix-pocket), var(--mkd-pane-bg); box-shadow: var(--irix-raised-2); }
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-textfield .mkd-field__control { background: var(--mkd-path-bg); font-family: var(--mkd-font-mono); }
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-slider[data-el="Thumbwheel"] { grid-column: 1; grid-row: 3; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-slider[data-el="Thumbwheel"] .mkd-slider__control { min-height: 0; }
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-slider[data-el="Thumbwheel"] .mkd-slider__track { flex: 0 1 120px; height: auto; min-height: 24px; }
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-hstack[data-el="IconView"] { grid-column: 2; grid-row: 3; }
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__body > .mkd-vstack[data-el="ContentViewer"] { grid-row: 4; margin-top: 8px; }
+/* the count of files shown, along the bottom of the window */
+.mkd-pack-irix .mkd-card[data-el="DirectoryView"] > .mkd-card__header .mkd-card__subtitle { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 9px; color: var(--mkd-fg); font: 400 12px/16px var(--mkd-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the icon view: icons in rows on the teal ground, names in black */
+.mkd-pack-irix .mkd-hstack[data-el="IconView"] { flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 10px 12px; min-height: 0; padding: 10px; border: 0; background: var(--mkd-view-bg); box-shadow: var(--irix-sunken-2); overflow: hidden; }
+.mkd-pack-irix .mkd-hstack[data-el="IconView"] > .mkd-label { --irix-icon: 32px; width: 76px; color: var(--mkd-fg); font: 400 12px/15px var(--mkd-font); }
+.mkd-pack-irix .mkd-hstack[data-el="IconView"] > .mkd-label > .mkd-label__title { max-width: 76px; overflow: hidden; text-overflow: ellipsis; }
+/* the Content Viewer: a dark grey pane previewing the selected file */
+.mkd-pack-irix .mkd-vstack[data-el="ContentViewer"] { align-items: center; justify-content: center; min-height: 90px; padding: 8px; background: var(--mkd-viewer-bg); box-shadow: var(--irix-sunken-2); color: var(--mkd-icon-label-fg); }
+
+/* ---------- the Desktop Overview: the desks in a row, the current one outlined in yellow ---------- */
+.mkd-pack-irix .mkd-card[data-el="DesktopOverview"] > .mkd-card__body { flex-direction: row; align-items: flex-start; gap: 6px; padding: 6px; background: var(--mkd-list-bg); }
+.mkd-pack-irix .mkd-card[data-el="Desk"] { flex: none; gap: 0; width: 90px; padding: 2px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: var(--irix-raised); }
+.mkd-pack-irix .mkd-card[data-el="Desk"][data-selected="true"] { outline: 2px solid var(--mkd-desk-current); outline-offset: -1px; }
+.mkd-pack-irix .mkd-card[data-el="Desk"] > .mkd-card__header { height: 18px; margin: 0; padding: 0 4px; border: 0; background: transparent; }
+.mkd-pack-irix .mkd-card[data-el="Desk"] > .mkd-card__header .mkd-card__title { color: var(--mkd-fg); font: 400 12px/18px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-irix .mkd-card[data-el="Desk"] > .mkd-card__body { flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 3px; height: 58px; padding: 3px; border: 1px solid var(--mkd-bevel-dark); background: var(--mkd-desktop); overflow: hidden; }
+.mkd-pack-irix .mkd-vstack[data-el="DeskWindow"] { border: 1px solid var(--mkd-frame-line); background: var(--mkd-desk-window); box-shadow: var(--irix-raised); }
+
+/* ---------- winterm, jot, System Manager and About This System ---------- */
+.mkd-pack-irix .mkd-card[data-el="WinTerm"] > .mkd-card__body { gap: 0; padding: 4px 6px; background: var(--mkd-term-bg); color: var(--mkd-term-fg); font: 400 13px/16px var(--mkd-font-mono); }
+.mkd-pack-irix .mkd-card[data-el="WinTerm"] > .mkd-card__body > .mkd-text { color: var(--mkd-term-fg); font: inherit; white-space: pre; }
+.mkd-pack-irix .mkd-card[data-el="JotWindow"] > .mkd-card__body { gap: 0; padding: 0 8px 8px; background: var(--mkd-code-bg); }
+.mkd-pack-irix .mkd-card[data-el="JotWindow"] > .mkd-card__body > .mkd-toolbar[data-el="MenuBar"]:first-child { margin: 0 -8px 6px; }
+.mkd-pack-irix .mkd-card[data-el="JotWindow"] > .mkd-card__body > .mkd-text { font: 400 13px/17px var(--mkd-font-mono); }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0; padding: 0; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1) { gap: 10px; padding: 12px 16px; background: var(--mkd-manager-bg); color: var(--mkd-manager-fg); box-shadow: var(--irix-sunken); }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1) :is(.mkd-text, .mkd-link) { color: inherit; text-decoration: underline; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(1) > :first-child { text-decoration: none; font-size: 15px; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(2) { gap: 6px; padding: 12px 16px; background: var(--mkd-page-bg); color: var(--mkd-fg); box-shadow: var(--irix-sunken); font-family: "Times New Roman", Times, serif; }
+.mkd-pack-irix .mkd-card[data-el="SystemManager"] > .mkd-card__body > :nth-child(2) > :first-child { align-self: center; font-weight: 700; }
+/* About This System: the SGI logo at the top left, the facts beside it */
+.mkd-pack-irix .mkd-card[data-el="AboutIrix"] > .mkd-card__body { gap: 2px; padding: 12px 12px 12px 88px; min-height: 84px; }
+.mkd-pack-irix .mkd-card[data-el="AboutIrix"] > .mkd-card__body::before { content: ""; position: absolute; left: 12px; top: 12px; width: 64px; height: 64px; background: linear-gradient(135deg, var(--mkd-logo-1), var(--mkd-logo-2)); -webkit-mask: var(--mkd-sgi-logo) center / 100% 100% no-repeat; mask: var(--mkd-sgi-logo) center / 100% 100% no-repeat; }
+.mkd-pack-irix .mkd-card[data-el="AboutIrix"] > .mkd-card__body { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-content: start; column-gap: 8px; }
+.mkd-pack-irix .mkd-card[data-el="AboutIrix"] > .mkd-card__body > .mkd-labeled { display: contents; }
+.mkd-pack-irix .mkd-card[data-el="AboutIrix"] > .mkd-card__body > :not(.mkd-labeled) { grid-column: 1 / -1; }
+.mkd-pack-irix .mkd-card[data-el="AboutIrix"] .mkd-labeled__label { color: var(--mkd-fg); font-weight: 700; text-align: right; }
+/* the logo wherever it is drawn: the glyph sgiLogo masked by the cube */
+.mkd-pack-irix .mkd-frame svg[data-icon="irix:sgiLogo"] { flex: none; width: 48px; height: 48px; fill: none; background: linear-gradient(135deg, var(--mkd-logo-1), var(--mkd-logo-2)); -webkit-mask: var(--mkd-sgi-logo) center / 100% 100% no-repeat; mask: var(--mkd-sgi-logo) center / 100% 100% no-repeat; }
+.mkd-pack-irix .mkd-frame .mkd-symbol[data-el="SgiLogo"] { display: inline-flex; flex: none; width: 48px; height: 48px; }
+
+/* ---------- message boxes ---------- */
+.mkd-pack-irix .mkd-scrim { background: transparent; }
+.mkd-pack-irix .mkd-dialog { position: relative; gap: 10px; width: min(380px, 100%); box-sizing: border-box; padding: 34px 14px 12px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: linear-gradient(var(--mkd-bg), var(--mkd-bg)) 5px 27px / calc(100% - 10px) calc(100% - 32px) no-repeat, var(--irix-f); color: var(--mkd-fg); box-shadow: inset 1px 1px 0 var(--irix-fl), inset -1px -1px 0 var(--irix-fd); }
+/* a message box drawn in place (inline: true) keeps a fixed width */
+.mkd-pack-irix :not(.mkd-layer) > .mkd-dialog { width: 300px; }
+.mkd-pack-irix .mkd-dialog__header { position: absolute; left: 5px; right: 5px; top: 5px; height: 22px; margin: 0; padding: 0 30px; box-shadow: inset 1px 1px 0 var(--irix-fl), inset -1px -1px 0 var(--irix-fd); background: var(--irix-wm-menu) 0 0 / 22px 22px no-repeat, var(--irix-f); }
+.mkd-pack-irix .mkd-dialog__title { color: var(--irix-ff); font: italic 400 15px/22px var(--mkd-font); }
+.mkd-pack-irix .mkd-dialog__close { display: none; }
+.mkd-pack-irix :is(.mkd-dialog__message, .mkd-dialog__body) { color: var(--mkd-fg); }
+.mkd-pack-irix .mkd-dialog__actions { justify-content: center; gap: 12px; margin: 2px -9px 0; padding-top: 10px; border-top: 1px solid var(--mkd-bevel-dark); box-shadow: inset 0 1px 0 var(--mkd-bevel-light); }
+.mkd-pack-irix .mkd-dialog[data-variant="alert"] { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+.mkd-pack-irix .mkd-dialog[data-variant="alert"] > .mkd-dialog__icon { grid-column: 1; grid-row: 1; margin: 0; }
+.mkd-pack-irix .mkd-dialog[data-variant="alert"] > .mkd-dialog__icon .mkd-icon { width: 36px; height: 36px; }
+.mkd-pack-irix .mkd-dialog[data-variant="alert"] > .mkd-dialog__message { grid-column: 2; grid-row: 1; text-align: left; }
+.mkd-pack-irix .mkd-dialog[data-variant="alert"] > :is(.mkd-dialog__body, .mkd-dialog__actions) { grid-column: 1 / -1; }
+
+/* ---------- lists, tables, tabs, frames ---------- */
+.mkd-pack-irix :is(.mkd-list, .mkd-tree) { border: 0; border-radius: 0; background: var(--mkd-list-bg); color: var(--mkd-fg); box-shadow: var(--irix-sunken-2); }
+.mkd-pack-irix .mkd-listitem { min-height: 22px; padding: 0 8px; gap: 8px; border-bottom: 0; color: var(--mkd-fg); font: 400 13px/22px var(--mkd-font); }
+.mkd-pack-irix .mkd-listitem:where([data-selected="true"]) { background: var(--mkd-select-bg); color: var(--mkd-fg); }
+.mkd-pack-irix :is(.mkd-listitem__subtitle, .mkd-listitem__trailing, .mkd-leading-icon) { color: inherit; }
+.mkd-pack-irix :is(.mkd-list__header, .mkd-section__header) { color: var(--mkd-fg); font-weight: 700; }
+.mkd-pack-irix .mkd-treeitem__row { min-height: 20px; padding: 0 6px; color: var(--mkd-fg); }
+.mkd-pack-irix .mkd-treeitem__row:where([data-selected="true"]) { background: var(--mkd-select-bg); }
+.mkd-pack-irix .mkd-table-wrap { border: 0; border-radius: 0; background: var(--mkd-list-bg); box-shadow: var(--irix-sunken-2); padding: 2px; }
+.mkd-pack-irix .mkd-table th { border: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: var(--irix-raised); font-weight: 700; text-align: left; }
+.mkd-pack-irix .mkd-table :is(th, td) { padding: 3px 8px; border-bottom: 0; }
+.mkd-pack-irix .mkd-table td { color: var(--mkd-fg); }
+.mkd-pack-irix .mkd-table tr[aria-selected="true"] td { background: var(--mkd-select-bg); }
+.mkd-pack-irix .mkd-tabs__bar { gap: 2px; border-bottom: 0; }
+.mkd-pack-irix .mkd-tabs__tab { padding: 4px 14px; border-radius: 0; color: var(--mkd-fg); font-weight: 400; font-style: italic; box-shadow: var(--irix-raised-2); }
+.mkd-pack-irix .mkd-tabs__tab[aria-selected="true"] { color: var(--mkd-fg); background: var(--mkd-bg); font-weight: 700; }
+.mkd-pack-irix .mkd-tabs__panel { box-shadow: var(--irix-raised-2); }
+.mkd-pack-irix .mkd-card:where(:not([data-el="Window"]):not([data-el="DirectoryView"]):not([data-el="DesktopOverview"]):not([data-el="WinTerm"]):not([data-el="JotWindow"]):not([data-el="SystemManager"]):not([data-el="AboutIrix"]):not([data-el="Toolchest"]):not([data-el="Desk"])) { border: 0; border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: var(--irix-raised-2); }
+.mkd-pack-irix .mkd-divider { height: 0; border: 0; border-top: 1px solid var(--mkd-bevel-dark); border-bottom: 1px solid var(--mkd-bevel-light); background: none; }
+.mkd-pack-irix .mkd-hstack > .mkd-divider { width: 0; height: auto; border: 0; border-left: 1px solid var(--mkd-bevel-dark); border-right: 1px solid var(--mkd-bevel-light); }
+.mkd-pack-irix .mkd-canvas:not([data-el="IrixDesktop"]) { border: 0; background: var(--mkd-view-bg); box-shadow: var(--irix-sunken-2); }
+.mkd-pack-irix .mkd-chip { border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-button-bg); color: var(--mkd-fg); box-shadow: var(--irix-raised); }
+.mkd-pack-irix .mkd-badge { border-radius: 0; background: var(--mkd-danger); color: var(--mkd-on-callout); }
+.mkd-pack-irix .mkd-kbd__key { border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-button-bg); color: var(--mkd-fg); box-shadow: var(--irix-raised); }
+.mkd-pack-irix .mkd-tooltip__bubble { border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-note); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-irix .mkd-code { border: 0; border-radius: 0; background: var(--mkd-code-bg); color: var(--mkd-code-fg); box-shadow: var(--irix-sunken-2); }
+.mkd-pack-irix .mkd-code[data-kind="terminal"] { background: var(--mkd-term-bg); color: var(--mkd-term-fg); }
+.mkd-pack-irix .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }
+.mkd-pack-irix .mkd-alert { border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: var(--irix-raised); }
+.mkd-pack-irix .mkd-labeled__value { color: var(--mkd-fg); }
+
+/* ---------- period rules (R-PACK-031): the controls IRIX had ---------- */
+/* a segmented control is a row of Motif radio buttons: no track, a diamond before each option */
+.mkd-pack-irix .mkd-segmented__items { gap: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-irix .mkd-segmented__item { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; font-weight: 400; }
+.mkd-pack-irix .mkd-segmented__item::before { content: ""; flex: none; width: 11px; height: 11px; margin: 0 2px; box-sizing: border-box; border: 1px solid var(--mkd-bevel-dark); rotate: 45deg; background: var(--mkd-bg); box-shadow: inset 1px 1px 0 var(--mkd-bevel-light); }
+.mkd-pack-irix .mkd-segmented__item[aria-selected="true"] { background: transparent; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-irix .mkd-segmented__item[aria-selected="true"]::before { background: var(--mkd-radio-on); }
+/* a switch is a Motif check box before its label, the red check when on (not base's switch colour) */
+.mkd-pack-irix .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 8px; }
+.mkd-pack-irix .mkd-toggle__track { width: 14px; height: 14px; box-sizing: border-box; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-bg); box-shadow: var(--irix-raised); overflow: visible; }
+.mkd-pack-irix .mkd-toggle:where([data-on="true"]) .mkd-toggle__track { background: var(--irix-check), var(--mkd-bg); box-shadow: var(--irix-sunken); }
+.mkd-pack-irix .mkd-toggle__thumb { display: none; }
+/* a search field is a plain text field */
+.mkd-pack-irix .mkd-field[data-kind="search"] .mkd-field__icon { display: none; }
+/* a toast is a message box in the middle of the screen */
+.mkd-pack-irix .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-irix .mkd-toast { padding: 12px 16px; border: 5px solid var(--mkd-title-bg); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; outline: 1px solid var(--mkd-frame-line); }
+.mkd-pack-irix .mkd-toast__action { padding: 3px 10px; border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-button-bg); color: var(--mkd-fg); font-weight: 400; text-transform: none; }
+.mkd-pack-irix .mkd-toast__description { opacity: 1; }
+/* messages, notes, events and avatars in the system's own boxes */
+.mkd-pack-irix .mkd-message__bubble { border: 1px solid var(--mkd-bevel-dark); border-radius: 0; background: var(--mkd-code-bg); color: var(--mkd-fg); }
+.mkd-pack-irix .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-select-bg); color: var(--mkd-fg); }
+.mkd-pack-irix .mkd-stickynote { border: 1px solid var(--mkd-frame-line); border-radius: 0; background: var(--mkd-note); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-irix .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-select-bg); color: var(--mkd-fg); font-weight: 400; }
+.mkd-pack-irix .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-irix .mkd-calendar__day[aria-selected="true"] { border-radius: 0; background: var(--mkd-title-bg); color: var(--mkd-title-fg); }
+.mkd-pack-irix .mkd-schedule__event { border-radius: 0; }
+.mkd-pack-irix .mkd-gantt__bar { border-radius: 0; }
+.mkd-pack-irix .mkd-avatar { border-radius: 0; }

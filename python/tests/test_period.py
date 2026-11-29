@@ -20,7 +20,7 @@ from mockitdown.packs import PackRegistry
 PACKS = ROOT.parent / "shared" / "packs"
 #: R-PACK-008.C12: the operating-system packs; C1 exempts the modern ones (ADR-25.C2).
 OS_PACKS = ("nls", "xerox-star", "lisa", "mac-classic", "gem", "win1", "geos", "win2", "amiga", "gsos", "nextstep",
-            "riscos", "win31", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm",
+            "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm",
             "wince", "blackberry")
 MODERN = ("swiftui", "android", "fluent", "gtk", "kde-plasma")
 #: Packs whose period is declared by their own issue (#108-#123) or that are not shipped yet (#67-#74).
@@ -105,6 +105,7 @@ class PeriodDeclarationTests(unittest.TestCase):
         self.assertIn("amiga", shipped - PENDING)
         self.assertIn("nextstep", shipped - PENDING)
         self.assertIn("win31", shipped - PENDING)
+        self.assertIn("irix", shipped - PENDING)
 
     def test_every_declared_period_is_well_formed(self):
         errors = []

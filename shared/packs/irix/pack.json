@@ -1,0 +1,753 @@
+{
+  "id": "irix",
+  "name": "IRIX 6.5",
+  "framework": "SGI IRIX 6.5 (1998) with the IRIX Interactive Desktop, the Indigo Magic look: 4Dwm windows, the Toolchest, vector desktop icons and SGI's Motif",
+  "version": "IRIX 6.5",
+  "trademarks": "Silicon Graphics, SGI, IRIX and the SGI cube logo are trademarks of Hewlett Packard Enterprise Development LP.",
+  "modules": [
+    "IRIX",
+    "IndigoMagic",
+    "SGIMotif",
+    "SGI"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "none",
+    "wide": "none",
+    "tablet": "none",
+    "phone": "none",
+    "window": "window"
+  },
+  "sizes": {
+    "desktop": [
+      1280,
+      1024
+    ],
+    "wide": [
+      1280,
+      1024
+    ],
+    "tablet": [
+      1280,
+      1024
+    ],
+    "phone": [
+      1280,
+      1024
+    ],
+    "window": [
+      640,
+      480
+    ]
+  },
+  "tokens": {
+    "light": {
+      "desktop": "#4c719e",
+      "bg": "#c1c1c1",
+      "bevel-light": "#e8e8e8",
+      "bevel-dark": "#707070",
+      "title-bg": "#a59f80",
+      "title-fg": "#000000",
+      "title-light": "#dad7ca",
+      "title-dark": "#5b5746",
+      "title-inactive-bg": "#808080",
+      "title-inactive-fg": "#000000",
+      "title-inactive-light": "#aaaaaa",
+      "title-inactive-dark": "#555555",
+      "menu-bg": "#c1c1c1",
+      "menu-fg": "#000000",
+      "hilite-bg": "#c1c1c1",
+      "hilite-fg": "#000000",
+      "field-bg": "#c1c1c1",
+      "select-bg": "#e8e8e8",
+      "icon-label-fg": "#ffffff",
+      "icon-label-file": "#ffffbf",
+      "button-bg": "#aaaaaa",
+      "path-bg": "#b98e8e",
+      "view-bg": "#729c9c",
+      "list-bg": "#608189",
+      "pane-bg": "#5680ab",
+      "viewer-bg": "#5f5f5f",
+      "trough": "#999999",
+      "check-mark": "#dd0000",
+      "radio-on": "#0000ff",
+      "desk-current": "#ffff00",
+      "manager-bg": "#3d6b7b",
+      "manager-fg": "#ffffff",
+      "page-bg": "#ffffef",
+      "frame-line": "#000000",
+      "bezel": "#2b2b2b",
+      "tile-light": "#c6c6c6",
+      "tile-dark": "#424242",
+      "desk-window": "#bebebe",
+      "logo-1": "#8a7ae0",
+      "logo-2": "#3a2a96",
+      "surface": "#c1c1c1",
+      "surface-2": "#c1c1c1",
+      "surface-3": "#aaaaaa",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#707070",
+      "border": "#707070",
+      "divider": "#707070",
+      "accent": "#a59f80",
+      "on-accent": "#000000",
+      "accent-soft": "#e8e8e8",
+      "danger": "#dd0000",
+      "warning": "#ffd700",
+      "success": "#00a000",
+      "info": "#3c3cff",
+      "field-border": "#707070",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0",
+      "radius-m": "0",
+      "radius-l": "0",
+      "radius-xl": "0",
+      "radius-pill": "0",
+      "font": "Helvetica, \"Helvetica Neue\", Arial, \"Liberation Sans\", sans-serif",
+      "font-mono": "\"Screen\", Courier, \"Courier New\", monospace",
+      "font-size": "13px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "26px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#a59f80",
+      "chrome-fg": "#000000",
+      "fs-display": "26px",
+      "fw-display": "700",
+      "fs-largeTitle": "22px",
+      "fw-largeTitle": "700",
+      "fs-title": "18px",
+      "fw-title": "700",
+      "fs-title2": "16px",
+      "fw-title2": "700",
+      "fs-title3": "14px",
+      "fw-title3": "700",
+      "fs-headline": "13px",
+      "fw-headline": "700",
+      "fs-subheadline": "13px",
+      "fw-subheadline": "400",
+      "fs-body": "13px",
+      "fw-body": "400",
+      "fs-callout": "13px",
+      "fw-callout": "400",
+      "fs-footnote": "12px",
+      "fw-footnote": "400",
+      "fs-caption": "11px",
+      "fw-caption": "400",
+      "fs-caption2": "11px",
+      "fw-caption2": "400",
+      "fs-overline": "11px",
+      "fw-overline": "700",
+      "color-red": "#dd0000",
+      "color-orange": "#ff8c00",
+      "color-yellow": "#ffd700",
+      "color-green": "#00a000",
+      "color-mint": "#3aa5a5",
+      "color-teal": "#2f8585",
+      "color-cyan": "#66ccff",
+      "color-blue": "#3c5fd0",
+      "color-indigo": "#3a2a96",
+      "color-purple": "#8a3a9a",
+      "color-pink": "#ff66cc",
+      "color-brown": "#8b6a4a",
+      "color-gray": "#808080",
+      "chart-1": "#3c5fd0",
+      "chart-2": "#dd0000",
+      "chart-3": "#00a000",
+      "chart-4": "#ffd700",
+      "chart-5": "#2f8585",
+      "chart-6": "#8a3a9a",
+      "callout": "#dd0000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffbf",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#3a2a96",
+      "code-str": "#a00000",
+      "code-num": "#2f8585",
+      "code-comment": "#707070",
+      "code-fn": "#000000",
+      "code-type": "#3c5fd0",
+      "term-bg": "#000000",
+      "term-fg": "#ffffff",
+      "term-prompt": "#ffffff",
+      "grid-line": "#999999",
+      "map-land": "#d8d0b0",
+      "map-water": "#729c9c",
+      "map-park": "#88b878",
+      "map-road": "#ffffff",
+      "menubar-bg": "#c1c1c1",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#c1c1c1",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#707070",
+      "menu-sep": "#707070",
+      "menu-sel": "#c1c1c1",
+      "on-menu-sel": "#000000",
+      "menu-shadow": "none"
+    },
+    "dark": {
+      "desktop": "#4c719e",
+      "bg": "#c1c1c1",
+      "bevel-light": "#e8e8e8",
+      "bevel-dark": "#707070",
+      "title-bg": "#a59f80",
+      "title-fg": "#000000",
+      "title-light": "#dad7ca",
+      "title-dark": "#5b5746",
+      "title-inactive-bg": "#808080",
+      "title-inactive-fg": "#000000",
+      "title-inactive-light": "#aaaaaa",
+      "title-inactive-dark": "#555555",
+      "menu-bg": "#c1c1c1",
+      "menu-fg": "#000000",
+      "hilite-bg": "#c1c1c1",
+      "hilite-fg": "#000000",
+      "field-bg": "#c1c1c1",
+      "select-bg": "#e8e8e8",
+      "icon-label-fg": "#ffffff",
+      "icon-label-file": "#ffffbf",
+      "button-bg": "#aaaaaa",
+      "path-bg": "#b98e8e",
+      "view-bg": "#729c9c",
+      "list-bg": "#608189",
+      "pane-bg": "#5680ab",
+      "viewer-bg": "#5f5f5f",
+      "trough": "#999999",
+      "check-mark": "#dd0000",
+      "radio-on": "#0000ff",
+      "desk-current": "#ffff00",
+      "manager-bg": "#3d6b7b",
+      "manager-fg": "#ffffff",
+      "page-bg": "#ffffef",
+      "frame-line": "#000000",
+      "bezel": "#2b2b2b",
+      "tile-light": "#c6c6c6",
+      "tile-dark": "#424242",
+      "desk-window": "#bebebe",
+      "logo-1": "#8a7ae0",
+      "logo-2": "#3a2a96",
+      "surface": "#c1c1c1",
+      "surface-2": "#c1c1c1",
+      "surface-3": "#aaaaaa",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#707070",
+      "border": "#707070",
+      "divider": "#707070",
+      "accent": "#a59f80",
+      "on-accent": "#000000",
+      "accent-soft": "#e8e8e8",
+      "danger": "#dd0000",
+      "warning": "#ffd700",
+      "success": "#00a000",
+      "info": "#3c3cff",
+      "field-border": "#707070",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0",
+      "radius-m": "0",
+      "radius-l": "0",
+      "radius-xl": "0",
+      "radius-pill": "0",
+      "font": "Helvetica, \"Helvetica Neue\", Arial, \"Liberation Sans\", sans-serif",
+      "font-mono": "\"Screen\", Courier, \"Courier New\", monospace",
+      "font-size": "13px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "26px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#a59f80",
+      "chrome-fg": "#000000",
+      "fs-display": "26px",
+      "fw-display": "700",
+      "fs-largeTitle": "22px",
+      "fw-largeTitle": "700",
+      "fs-title": "18px",
+      "fw-title": "700",
+      "fs-title2": "16px",
+      "fw-title2": "700",
+      "fs-title3": "14px",
+      "fw-title3": "700",
+      "fs-headline": "13px",
+      "fw-headline": "700",
+      "fs-subheadline": "13px",
+      "fw-subheadline": "400",
+      "fs-body": "13px",
+      "fw-body": "400",
+      "fs-callout": "13px",
+      "fw-callout": "400",
+      "fs-footnote": "12px",
+      "fw-footnote": "400",
+      "fs-caption": "11px",
+      "fw-caption": "400",
+      "fs-caption2": "11px",
+      "fw-caption2": "400",
+      "fs-overline": "11px",
+      "fw-overline": "700",
+      "color-red": "#dd0000",
+      "color-orange": "#ff8c00",
+      "color-yellow": "#ffd700",
+      "color-green": "#00a000",
+      "color-mint": "#3aa5a5",
+      "color-teal": "#2f8585",
+      "color-cyan": "#66ccff",
+      "color-blue": "#3c5fd0",
+      "color-indigo": "#3a2a96",
+      "color-purple": "#8a3a9a",
+      "color-pink": "#ff66cc",
+      "color-brown": "#8b6a4a",
+      "color-gray": "#808080",
+      "chart-1": "#3c5fd0",
+      "chart-2": "#dd0000",
+      "chart-3": "#00a000",
+      "chart-4": "#ffd700",
+      "chart-5": "#2f8585",
+      "chart-6": "#8a3a9a",
+      "callout": "#dd0000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffbf",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#3a2a96",
+      "code-str": "#a00000",
+      "code-num": "#2f8585",
+      "code-comment": "#707070",
+      "code-fn": "#000000",
+      "code-type": "#3c5fd0",
+      "term-bg": "#000000",
+      "term-fg": "#ffffff",
+      "term-prompt": "#ffffff",
+      "grid-line": "#999999",
+      "map-land": "#d8d0b0",
+      "map-water": "#729c9c",
+      "map-park": "#88b878",
+      "map-road": "#ffffff",
+      "menubar-bg": "#c1c1c1",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#c1c1c1",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#707070",
+      "menu-sep": "#707070",
+      "menu-sel": "#c1c1c1",
+      "on-menu-sel": "#000000",
+      "menu-shadow": "none"
+    }
+  },
+  "fonts": {
+    "plain": "body",
+    "bold": "headline",
+    "fixed": "body"
+  },
+  "glyphs": {
+    "folder": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M2.5 13.6l7.5 1.9 5-2.6-7.4-1.8z\"/><path fill=\"#bdbdbd\" stroke=\"#262626\" stroke-width=\".5\" d=\"M4 3.2l2.6-1 .9.7 5.2-1.9v9.4l-8.7 3.3z\"/><path fill=\"#ededed\" stroke=\"#262626\" stroke-width=\".5\" d=\"M2.2 5.6l9.8-3.6.8 9-9.8 3.7z\"/>",
+    "home": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M2.5 13.6l7.5 1.9 5-2.6-7.4-1.8z\"/><path fill=\"#bdbdbd\" stroke=\"#262626\" stroke-width=\".5\" d=\"M4 3.2l2.6-1 .9.7 5.2-1.9v9.4l-8.7 3.3z\"/><path fill=\"#ededed\" stroke=\"#262626\" stroke-width=\".5\" d=\"M2.2 5.6l9.8-3.6.8 9-9.8 3.7z\"/><path fill=\"#3c5fa8\" d=\"M5.2 9.6l2.3-2.1 2.2 1.3v2.4l-4.5 1.6z\"/><path fill=\"#c03030\" d=\"M4.6 9.8l2.9-2.7 2.8 1.6-.4.4-2.4-1.4-2.5 2.3z\"/>",
+    "file": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M3.5 13.8l6.5 1.8 4-2.2-6.4-1.6z\"/><path fill=\"#f4f4f4\" stroke=\"#262626\" stroke-width=\".5\" d=\"M4 2.5l6-1.6 2.6 2.4v9l-8.6 2.4z\"/><path fill=\"#c8c8c8\" stroke=\"#262626\" stroke-width=\".5\" d=\"M10 .9l.2 2.7 2.4-.3z\"/><path fill=\"none\" stroke=\"#8a8a8a\" stroke-width=\".5\" d=\"M5.3 5.4l5.8-1.6M5.3 7.4l5.8-1.6M5.3 9.4l5.8-1.6M5.3 11.4l4-1.1\"/>",
+    "image": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M3.5 13.8l6.5 1.8 4-2.2-6.4-1.6z\"/><path fill=\"#f4f4f4\" stroke=\"#262626\" stroke-width=\".5\" d=\"M4 2.5l6-1.6 2.6 2.4v9l-8.6 2.4z\"/><path fill=\"#c8c8c8\" stroke=\"#262626\" stroke-width=\".5\" d=\"M10 .9l.2 2.7 2.4-.3z\"/><path fill=\"#3d8bd0\" d=\"M5.3 5.9l6-1.6v4.2l-6 1.6z\"/><path fill=\"#4aa04a\" d=\"M5.3 10.1l2.2-2.4 1.7 1.2 2.1-2.4v2l-6 1.6z\"/><circle fill=\"#ffe060\" cx=\"9.6\" cy=\"5.6\" r=\".8\"/>",
+    "movie": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M3.5 13.8l6.5 1.8 4-2.2-6.4-1.6z\"/><path fill=\"#f4f4f4\" stroke=\"#262626\" stroke-width=\".5\" d=\"M4 2.5l6-1.6 2.6 2.4v9l-8.6 2.4z\"/><path fill=\"#c8c8c8\" stroke=\"#262626\" stroke-width=\".5\" d=\"M10 .9l.2 2.7 2.4-.3z\"/><path fill=\"#303030\" d=\"M5.3 5.6l6-1.6v6.6l-6 1.6z\"/><path fill=\"#e0e0e0\" d=\"M6 6.2l1-.3v.8l-1 .3zM6 10.7l1-.3v.8l-1 .3zM9.6 5.2l1-.3v.8l-1 .3zM9.6 9.7l1-.3v.8l-1 .3z\"/><path fill=\"#d05050\" d=\"M7.3 7.6l2-.6v2l-2 .6z\"/>",
+    "cdrom": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M2.5 13.6l7.5 1.9 5-2.6-7.4-1.8z\"/><path fill=\"#cfcfcf\" stroke=\"#262626\" stroke-width=\".5\" d=\"M1.5 9l8-2.5 5 1.7v3.6l-8 3-5-2z\"/><path fill=\"#9a9a9a\" stroke=\"#262626\" stroke-width=\".5\" d=\"M6.5 11.3l8-3.1v3.6l-8 3z\"/><ellipse fill=\"#e6e6ff\" stroke=\"#262626\" stroke-width=\".4\" cx=\"8\" cy=\"5.6\" rx=\"4.8\" ry=\"2.5\"/><path fill=\"#ff66cc\" d=\"M8 3.1a4.8 2.5 0 0 1 4.8 2.5h-2.2z\"/><path fill=\"#ffee55\" d=\"M3.2 5.6a4.8 2.5 0 0 1 2.3-2.1l1.6 1.7z\"/><path fill=\"#66ccff\" d=\"M8 8.1a4.8 2.5 0 0 1-4.8-2.5h2.2z\"/><ellipse fill=\"#ffffff\" stroke=\"#262626\" stroke-width=\".3\" cx=\"8\" cy=\"5.6\" rx=\"1\" ry=\".55\"/>",
+    "dumpster": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M2.5 13.6l7.5 1.9 5-2.6-7.4-1.8z\"/><path fill=\"#e4e4e4\" stroke=\"#262626\" stroke-width=\".5\" d=\"M2.5 6.6l7-1.5 4.5 1.5v6l-7 2.2-4.5-1.7z\"/><path fill=\"#b4b4b4\" stroke=\"#262626\" stroke-width=\".5\" d=\"M7 8.3l7-1.7v6l-7 2.2z\"/><path fill=\"#2f8585\" stroke=\"#262626\" stroke-width=\".5\" d=\"M7 8.3l7-1.7-1.3-.6-6.6 1.5z\"/><path fill=\"#3aa5a5\" stroke=\"#262626\" stroke-width=\".5\" d=\"M2.3 6.5l4.5 1.8 1.1-4.5-4.3-1.6z\"/>",
+    "camera": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M2.5 13.6l7.5 1.9 5-2.6-7.4-1.8z\"/><path fill=\"#e8e8e8\" stroke=\"#262626\" stroke-width=\".5\" d=\"M3 6l7-2 3 1.5v6l-7 2-3-1.5z\"/><path fill=\"#b0b0b0\" stroke=\"#262626\" stroke-width=\".5\" d=\"M6 7.5l7-2v6l-7 2z\"/><path fill=\"#d0d0d0\" stroke=\"#262626\" stroke-width=\".5\" d=\"M8 4.3l2-.6v-1.7l-2 .6z\"/><circle fill=\"#3a3a3a\" stroke=\"#262626\" stroke-width=\".5\" cx=\"4.6\" cy=\"9.4\" r=\"2.5\"/><circle fill=\"#6a8fd8\" cx=\"4.6\" cy=\"9.4\" r=\"1.3\"/>",
+    "mic": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M4 14.6l4 1.2 4-1.2-4-1z\"/><path fill=\"none\" stroke=\"#262626\" stroke-width=\"1\" d=\"M8 8.6v5.4M5.5 14.4h5\"/><path fill=\"#555555\" d=\"M7.3 8.2h1.4v1.6h-1.4z\"/><circle fill=\"#7f7fdf\" stroke=\"#262626\" stroke-width=\".5\" cx=\"8\" cy=\"5\" r=\"3.7\"/><path fill=\"#c0c0ff\" d=\"M5.9 3.6a2.1 2.1 0 0 1 2.6-.9l-.8 1.6z\"/>",
+    "winterm": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M2.5 13.6l7.5 1.9 5-2.6-7.4-1.8z\"/><path fill=\"#d4d4d4\" stroke=\"#262626\" stroke-width=\".5\" d=\"M2 2.5h12v8.8h-12z\"/><path fill=\"#000000\" d=\"M3.2 3.7h9.6v6.4h-9.6z\"/><path fill=\"none\" stroke=\"#00e000\" stroke-width=\".8\" d=\"M4 5.2h3M4 6.8h5M4 8.4h1.6\"/><path fill=\"#a8a8a8\" stroke=\"#262626\" stroke-width=\".5\" d=\"M5 11.3h6l1 2.4h-8z\"/>",
+    "jot": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M3.5 14.5h9l1.5 1h-9z\"/><path fill=\"#ffffff\" stroke=\"#262626\" stroke-width=\".5\" d=\"M3 1.5h8l2 2v11h-10z\"/><path fill=\"none\" stroke=\"#7a7a7a\" stroke-width=\".5\" d=\"M4.5 5h6M4.5 7h6M4.5 9h4M4.5 11h3\"/><path fill=\"#f0c020\" stroke=\"#262626\" stroke-width=\".5\" d=\"M8.6 13.3l5.6-7.6 1.3 1-5.6 7.6-1.7.6z\"/>",
+    "sysmgr": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M2.5 13.6l7.5 1.9 5-2.6-7.4-1.8z\"/><path fill=\"#6a6ac8\" stroke=\"#262626\" stroke-width=\".5\" d=\"M3 4.5l5 2v7.5l-5-2.5z\"/><path fill=\"#4848a8\" stroke=\"#262626\" stroke-width=\".5\" d=\"M8 6.5l5-2v7l-5 2.5z\"/><path fill=\"#9a9af0\" stroke=\"#262626\" stroke-width=\".5\" d=\"M3 4.5l5 2 5-2-5-2z\"/><path fill=\"#d0d0d0\" stroke=\"#262626\" stroke-width=\".4\" d=\"M4.1 8l2.8 1.1v1.2l-2.8-1.1z\"/>",
+    "executable": "<path fill=\"#000000\" fill-opacity=\".3\" d=\"M2.5 13.6l7.5 1.9 5-2.6-7.4-1.8z\"/><path fill=\"#5fbfbf\" stroke=\"#262626\" stroke-width=\".5\" d=\"M2.5 5l5.5-2.5 5.5 2.5-5.5 2.5z\"/><path fill=\"#3a9a9a\" stroke=\"#262626\" stroke-width=\".5\" d=\"M2.5 5l5.5 2.5v7l-5.5-2.5z\"/><path fill=\"#287070\" stroke=\"#262626\" stroke-width=\".5\" d=\"M8 7.5l5.5-2.5v7l-5.5 2.5z\"/>",
+    "printer": "<path fill=\"#ffffff\" stroke=\"#262626\" stroke-width=\".5\" d=\"M5 2h6v4h-6z\"/><path fill=\"#c8c8c8\" stroke=\"#262626\" stroke-width=\".5\" d=\"M2 6h12v6h-12z\"/><path fill=\"#ffffff\" stroke=\"#262626\" stroke-width=\".5\" d=\"M4.5 10h7v4h-7z\"/><path fill=\"#00b000\" d=\"M11.5 7.5h1.2v1h-1.2z\"/>",
+    "mail": "<path fill=\"#f4f4f4\" stroke=\"#262626\" stroke-width=\".5\" d=\"M1.5 4h13v8.5h-13z\"/><path fill=\"none\" stroke=\"#262626\" stroke-width=\".5\" d=\"M1.5 4l6.5 5 6.5-5\"/>",
+    "help": "<circle fill=\"#3c5fd0\" stroke=\"#262626\" stroke-width=\".5\" cx=\"8\" cy=\"8\" r=\"6.5\"/><path fill=\"#ffffff\" d=\"M5.6 6.3a2.4 2.4 0 1 1 3.4 2.2c-.5.3-.6.5-.6 1v.6h-1.6v-.8c0-.9.4-1.4 1.1-1.8.5-.3.6-.5.6-.9a.9.9 0 0 0-1.8.1zM7.2 11h1.6v1.6h-1.6z\"/>",
+    "info": "<path fill=\"#3c3cff\" d=\"M8.6 2.2h2.2l-.5 2h-2.2zM7.4 6h2.2l-1.6 6.6h1.4l-.3 1.2h-3.8l.3-1.2h.8l1.3-5.4h-.6z\"/>",
+    "warning": "<path fill=\"#ffd700\" stroke=\"#262626\" stroke-width=\".5\" d=\"M8 1.5l6.8 12.5h-13.6z\"/><path fill=\"#000000\" d=\"M7.3 5.5h1.4l-.3 5h-.8zM7.3 11.4h1.4v1.4h-1.4z\"/>",
+    "error": "<path fill=\"#e02020\" stroke=\"#262626\" stroke-width=\".5\" d=\"M5.3 1.5h5.4l3.8 3.8v5.4l-3.8 3.8h-5.4l-3.8-3.8v-5.4z\"/><path fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.6\" d=\"M5.5 5.5l5 5M10.5 5.5l-5 5\"/>",
+    "check": "<path fill=\"#dd0000\" d=\"M2 8.6l2-1.5 2.6 3 6.4-8.6 1.5 1.2-7.9 10.9z\"/>",
+    "arrowUp": "<path fill=\"#202020\" d=\"M8 4l5 7h-10z\"/>",
+    "arrowDown": "<path fill=\"#202020\" d=\"M8 12l5-7h-10z\"/>",
+    "arrowLeft": "<path fill=\"#202020\" d=\"M4 8l7-5v10z\"/>",
+    "arrowRight": "<path fill=\"#202020\" d=\"M12 8l-7-5v10z\"/>",
+    "sgiLogo": "<path fill=\"none\" d=\"M0 0h16v16h-16z\"/>"
+  },
+  "period": {
+    "palette": "truecolor",
+    "icons": {
+      "doc": "file",
+      "checkmark.circle": "check",
+      "checkmark.circle.fill": "check",
+      "doc.text": "file",
+      "doc.richtext": "file",
+      "note.text": "jot",
+      "folder": "folder",
+      "folder.fill": "folder",
+      "house": "home",
+      "house.fill": "home",
+      "trash": "dumpster",
+      "trash.fill": "dumpster",
+      "opticaldisc": "cdrom",
+      "externaldrive": "cdrom",
+      "internaldrive": "cdrom",
+      "archivebox": "cdrom",
+      "camera": "camera",
+      "video": "camera",
+      "mic": "mic",
+      "terminal": "winterm",
+      "pencil": "jot",
+      "square.and.pencil": "jot",
+      "gear": "sysmgr",
+      "gearshape": "sysmgr",
+      "slider.horizontal.3": "sysmgr",
+      "desktopcomputer": "sysmgr",
+      "cpu": "sysmgr",
+      "app": "executable",
+      "square.grid.2x2": "executable",
+      "printer": "printer",
+      "envelope": "mail",
+      "tray": "mail",
+      "paperplane": "mail",
+      "questionmark.circle": "help",
+      "info.circle": "info",
+      "info": "info",
+      "exclamationmark.triangle": "warning",
+      "exclamationmark.circle": "warning",
+      "xmark.circle": "error",
+      "xmark.octagon": "error",
+      "checkmark": "check",
+      "chevron.up": "arrowUp",
+      "chevron.down": "arrowDown",
+      "chevron.left": "arrowLeft",
+      "chevron.right": "arrowRight",
+      "arrow.up": "arrowUp",
+      "arrow.down": "arrowDown",
+      "arrow.left": "arrowLeft",
+      "arrow.right": "arrowRight",
+      "photo": "image",
+      "film": "movie",
+      "play": "movie",
+      "play.fill": "movie"
+    },
+    "iconFallback": "text",
+    "imagery": "photo"
+  },
+  "modifiers": {
+    "inactive": {
+      "attr": "variant",
+      "value": "inactive"
+    },
+    "iconSize": {
+      "attr": "size"
+    },
+    "submenu": {
+      "attr": "kind",
+      "value": "submenu"
+    },
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    }
+  },
+  "elements": {
+    "IrixDesktop": {
+      "role": "canvas",
+      "doc": "The IRIX Interactive Desktop: the blue background; an unpositioned Toolchest stands at its top left and unpositioned desktop icons line up down its right edge; place windows with .position(x:y:)",
+      "sample": "IrixDesktop() {\n  Toolchest {\n    ToolchestMenu(\"Desktop\")\n    ToolchestMenu(\"Selected\")\n    ToolchestMenu(\"System\")\n    ToolchestMenu(\"Help\")\n  }\n  HomeIcon(\"guest\").iconSize(40)\n  DumpsterIcon().iconSize(40)\n}\n.frame(width: 300, height: 220)"
+    },
+    "Toolchest": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "Toolchest"
+      },
+      "doc": "The Toolchest at the top left of the desktop: a title bar over a vertical menu of ToolchestMenu titles (Desktop, Selected, Find, System, Help and the user's applications), each opening a submenu; .inactive() greys its title bar",
+      "sample": "Toolchest() {\n  ToolchestMenu(\"Desktop\")\n  ToolchestMenu(\"Selected\")\n  ToolchestMenu(\"Find\")\n  ToolchestMenu(\"System\")\n  ToolchestMenu(\"Help\")\n}"
+    },
+    "ToolchestMenu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false
+      },
+      "doc": "One title of the Toolchest, a raised Motif button with the drawer at its right; open: true drops its submenu at its right (MenuItems, .submenu() for one leading on, a nested ToolchestMenu cascading further); the System menu opens with the SGI logo (SgiLogo)",
+      "sample": "ToolchestMenu(\"System\", open: true) {\n  SgiLogo()\n  MenuItem(\"About This System\")\n  MenuItem(\"System Manager\")\n  MenuItem(\"Software Manager\")\n  Divider()\n  MenuItem(\"Shutdown\")\n}"
+    },
+    "Window": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "inactive"
+      ],
+      "doc": "A 4Dwm window: the bevelled frame with its resize corners, the title bar with the window-menu button at its left, the title, and the minimise and maximise buttons at its right; the active window's frame and title bar in the khaki title colour, .inactive() grey; a MenuBar first in its content spans the top",
+      "sample": "Window(\"jot - notes\") {\n  MenuBar { MenuTitle(\"File\"); MenuTitle(\"Edit\"); MenuTitle(\"Help\") }\n  Text(\"Meeting with the render team at noon.\")\n  Spacer()\n}\n.frame(width: 280, height: 130)"
+    },
+    "MinimizedIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "executable",
+        "variant": "minimized"
+      },
+      "doc": "A minimised application on the desktop: a square grey tile holding its picture, its name in a bar below (icon: one of the pack's icons)",
+      "sample": "MinimizedIcon(\"winterm\", icon: \"winterm\")"
+    },
+    "HomeIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "home",
+        "kind": "file"
+      },
+      "doc": "The user's home folder on the desktop, named for the user: the vector folder icon over its name; .iconSize(_:) scales it",
+      "sample": "HomeIcon(\"guest\").padding(8).background(.desktop)"
+    },
+    "FolderIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "folder",
+        "kind": "file"
+      },
+      "doc": "A folder: the vector folder icon over its name, on the desktop or in a Directory View; .iconSize(_:) scales it",
+      "sample": "FolderIcon(\"Desktop\").padding(8).background(.desktop)"
+    },
+    "FileIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "file",
+        "kind": "file"
+      },
+      "doc": "A file: the vector page icon over its name (icon: file, image, movie, jot, winterm, executable); .iconSize(_:) scales it",
+      "sample": "FileIcon(\"notes.txt\").padding(8).background(.desktop)"
+    },
+    "CdromIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "CDROM",
+        "icon": "cdrom",
+        "kind": "device"
+      },
+      "doc": "The CD-ROM drive on the desktop: the drive with its disc over the name; .iconSize(_:) scales it",
+      "sample": "CdromIcon().padding(8).background(.desktop)"
+    },
+    "DumpsterIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "dumpster",
+        "icon": "dumpster",
+        "kind": "file"
+      },
+      "doc": "The dumpster on the desktop, where files are dragged to be removed; .iconSize(_:) scales it",
+      "sample": "DumpsterIcon().padding(8).background(.desktop)"
+    },
+    "CameraIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "camera",
+        "icon": "camera",
+        "kind": "device"
+      },
+      "doc": "The video capture tool on the desktop: the camera over its name; .iconSize(_:) scales it",
+      "sample": "CameraIcon().padding(8).background(.desktop)"
+    },
+    "MicIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "microphone",
+        "icon": "mic",
+        "kind": "device"
+      },
+      "doc": "The audio capture tool on the desktop: the microphone over its name; .iconSize(_:) scales it",
+      "sample": "MicIcon().padding(8).background(.desktop)"
+    },
+    "IconView": {
+      "role": "hstack",
+      "doc": "The icons of a Directory View in rows on its teal ground (FolderIcon, FileIcon)",
+      "sample": "IconView() {\n  FolderIcon(\"Desktop\").iconSize(32)\n  FileIcon(\"notes.txt\").iconSize(32)\n  FileIcon(\"sunset.rgb\", icon: \"image\").iconSize(32)\n}\n.frame(width: 300, height: 80)"
+    },
+    "DirectoryView": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "inactive"
+      ],
+      "doc": "A Directory View, the file manager: a 4Dwm window with its menu bar, the path field with the drop pocket at its left, the icon-size roller (a vertical Thumbwheel) at the left of the IconView, an optional ContentViewer pane at the bottom; subtitle: the count of files shown, along the bottom",
+      "sample": "DirectoryView(\"/usr/people/guest\", subtitle: \"3 of total 3 file(s) shown\") {\n  MenuBar { MenuTitle(\"Actions\"); MenuTitle(\"Selected\"); MenuTitle(\"View\") }\n  TextField(\"Path\", text: \"/usr/people/guest\")\n  Thumbwheel(value: 0.4, orientation: .vertical)\n  IconView {\n    FolderIcon(\"Desktop\").iconSize(32)\n    FileIcon(\"notes.txt\").iconSize(32)\n    FileIcon(\"sunset.rgb\", icon: \"image\").iconSize(32)\n  }\n}\n.frame(width: 300, height: 230)"
+    },
+    "ContentViewer": {
+      "role": "vstack",
+      "doc": "The Content Viewer pane at the bottom of a Directory View: a dark grey pane previewing the selected file",
+      "sample": "ContentViewer() {\n  FileIcon(\"sunset.rgb\", icon: \"image\").iconSize(48)\n}\n.frame(width: 240, height: 90)"
+    },
+    "DesktopOverview": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "Desks Overview"
+      },
+      "doc": "The Desks Overview window: the desks (Desk) as small labelled rectangles in a row, each holding its windows' outlines (DeskWindow), the current desk (.selected()) outlined in yellow",
+      "sample": "DesktopOverview() {\n  Desk(\"Desk 1\") {\n    DeskWindow().frame(width: 34, height: 22)\n    DeskWindow().frame(width: 20, height: 14)\n  }\n  .selected()\n  Desk(\"Desk 2\") { DeskWindow().frame(width: 40, height: 26) }\n}"
+    },
+    "Desk": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "doc": "One desk in the Desktop Overview: its name over a small picture of the desktop; .selected() for the current desk",
+      "sample": "Desk(\"Desk 1\") { DeskWindow().frame(width: 34, height: 22) }.selected()"
+    },
+    "DeskWindow": {
+      "role": "vstack",
+      "doc": "A window's outline inside a Desk; size it with .frame(width:height:)",
+      "sample": "DeskWindow().frame(width: 40, height: 26)"
+    },
+    "Thumbwheel": {
+      "role": "slider",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "thumbwheel",
+        "orientation": "horizontal"
+      },
+      "doc": "SGI's thumbwheel: a ribbed wheel seen edge on, in a sunken slot, with its home button (orientation: horizontal or vertical; showValue: true writes the value beside it)",
+      "sample": "Thumbwheel(\"Icon size\", value: 64, in: [16, 128], showValue: true).frame(width: 240)"
+    },
+    "OptionMenu": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "doc": "A Motif option menu: a raised button holding the choice and the small bar that marks an option menu",
+      "sample": "OptionMenu(\"Play through\", selection: \"Default Output\") {\n  Text(\"Default Output\")\n  Text(\"Headphones\")\n}"
+    },
+    "WinTerm": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "inactive"
+      ],
+      "doc": "A winterm terminal window: a 4Dwm window whose content is the shell's text in the fixed-width font",
+      "sample": "WinTerm(\"winterm\") {\n  Text(\"guest@octane 1% ls\")\n  Text(\"Desktop  notes.txt  sunset.rgb\")\n  Text(\"guest@octane 2%\")\n}\n.frame(width: 280, height: 110)"
+    },
+    "JotWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "inactive"
+      ],
+      "doc": "The window of jot, the IRIX text editor: a 4Dwm window, its menu bar (a MenuBar first: File, Edit, Search, Format, Help) over the white text",
+      "sample": "JotWindow(\"jot - notes.txt\") {\n  MenuBar { MenuTitle(\"File\"); MenuTitle(\"Edit\"); MenuTitle(\"Search\") }\n  Text(\"Render the fly-through at 640 by 480.\")\n}\n.frame(width: 280, height: 120)"
+    },
+    "SystemManager": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "inactive"
+      ],
+      "doc": "The System Manager window: the categories in the dark teal pane at the left (its first child), the tasks of the chosen category at the right (its second)",
+      "sample": "SystemManager(\"System Manager\") {\n  VStack(alignment: .leading) {\n    Text(\"Overview\")\n    Text(\"Software\")\n    Text(\"Hardware and Devices\")\n  }\n  VStack(alignment: .leading) {\n    Text(\"Software\")\n    Text(\"Install software\")\n  }\n}\n.frame(width: 300, height: 150)"
+    },
+    "AboutIrix": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "About This System"
+      },
+      "doc": "The About This System window: the SGI logo at its top left, then the machine, its processor and memory, and the IRIX version",
+      "sample": "AboutIrix() {\n  LabeledContent(\"Model\", value: \"O2\")\n  LabeledContent(\"CPU\", value: \"MIPS R5000\")\n  LabeledContent(\"Memory\", value: \"128 MB\")\n  LabeledContent(\"System\", value: \"IRIX 6.5\")\n}\n.frame(width: 300)"
+    },
+    "SgiLogo": {
+      "role": "icon",
+      "params": [
+        "name"
+      ],
+      "defaults": {
+        "name": "sgiLogo",
+        "variant": "logo"
+      },
+      "doc": "The SGI logo of the IRIX 6.5 era: the cube of interlocking tubes",
+      "sample": "SgiLogo()"
+    },
+    "Alert": {
+      "role": "dialog",
+      "params": [
+        "message"
+      ],
+      "defaults": {
+        "variant": "alert",
+        "icon": "info",
+        "severity": "info",
+        "buttons": [
+          "OK"
+        ],
+        "primary": "OK",
+        "title": "Desktop"
+      },
+      "doc": "A Motif message box in a 4Dwm frame: its icon at the left (icon: info, warning, error, help), the message, the buttons along the bottom; inline: true draws it in place",
+      "sample": "Alert(\"The dumpster is empty.\", inline: true)"
+    },
+    "MenuBar": {
+      "role": "toolbar",
+      "doc": "A window's Motif menu bar: MenuTitle children, Help at the right",
+      "sample": "MenuBar() { MenuTitle(\"File\"); MenuTitle(\"Edit\"); MenuTitle(\"Help\") }.frame(width: 260)"
+    },
+    "MenuTitle": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "menutitle"
+      },
+      "doc": "A menu's title in a window's menu bar, its mnemonic underlined; .highlighted() while its menu is open",
+      "sample": "MenuTitle(\"File\").highlighted()"
+    }
+  }
+}
