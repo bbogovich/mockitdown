@@ -3,11 +3,11 @@ id: R-TOOL-015
 title: New mockups from templates
 status: active
 version: 0.20.0
-rev: 1
+rev: 0
 page: WEB.5
 slot: reqs
 order: 5
-hash: 886870fdbdf9
+hash: c00366688bbc
 source: [SRC-27]
 realizes: [F-20]
 requires: [R-TOOL-012, R-TOOL-013, R-TOOL-003, R-WEB-004]

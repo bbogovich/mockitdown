@@ -1,8 +1,8 @@
 ---
 title: "Features: authoring"
-def_version: 0.21.0
+def_version: 0.22.0
 status: approved
-updated: 2026-11-29
+updated: 2026-12-09
 page_id: FEAT.1
 ---
 
@@ -291,6 +291,7 @@ elements the pack inherits.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.22.0 | 2026-12-09 | SRC-29 (#144, #146, #148): retro packs for the Xerox Alto, the PERQ (POS) and VisiCorp Visi On — C13 and AC8 name them |
 | 0.21.0 | 2026-11-29 | C2 names the Salesforce Lightning Design System 2 and the Atlassian Design System packs (#140, #142; SRC-28) |
 | 0.19.0 | 2026-11-29 | SRC-26 (#133): an SGI IRIX pack — IRIX 6.5 Interactive Desktop (Indigo Magic) in the Retro group after win31, an operating-system pack with its trademark notice (R-PACK-033) |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
@@ -305,6 +306,7 @@ AC9 added for C9 |
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Ant Design has shipped; the roadmap page now names the next packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.21.0 | 2026-11-29 | C2 names the Salesforce Lightning Design System 2 and the Atlassian Design System packs (#140, #142; SRC-28) |
 | 0.19.0 | 2026-11-29 | SRC-26 (#133): an SGI IRIX pack — IRIX 6.5 Interactive Desktop (Indigo Magic) in the Retro group after win31, an operating-system pack with its trademark notice (R-PACK-033) |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.15.0 | 2026-11-28 | SRC-22: C16 and AC12, retro and handheld packs show a full desktop and application mimics |

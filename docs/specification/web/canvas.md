@@ -413,7 +413,7 @@ package does not bundle the patterns.
 
 | Version | Date | Change |
 |---|---|---|
-| 0.20.0 | 2026-11-29 | designer drag selection, the left column's split and new mockups from templates (#136, #137, #138; SRC-27) |
+| 0.20.0 | 2026-11-29 | New R-TOOL-015: New mockups from templates |
 | 0.19.3 | 2026-11-29 | as built (#135): with the appearance both a frame keeps one rendering's width, the light and dark cells side by side in it (C14 new; TC-3 new; prose) |
 | 0.14.5 | 2026-11-28 | as built (#90): the current section through session.currentSection and setCurrentSection (C16, notifying section), following its section and cleared by an undo removing it (C17); designer.run and canvas.editSectionName for New Section without a name (C14); deleting the last section of a document opened without sections removes the key (C15); TC-3 verifies C11-C17 |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |

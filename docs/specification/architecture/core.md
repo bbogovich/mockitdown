@@ -41,10 +41,10 @@ flowchart LR
   A_API_1 -->|"resolve images during rendering"| A_ASSET_1
   A_API_1 -->|"build stylesheets"| A_STYLE_1
   A_API_1 -->|"look up packs"| A_PACK_1
-  A_ASSET_1 -->|"report refused, missing and oversized as"| A_DIAG_1
+  A_ASSET_1 -->|"report refused, missing and oversized…"| A_DIAG_1
   A_CLI_1 -->|"render, check and stylesheet"| A_API_1
   A_CLI_1 -->|"list packs and elements"| A_PACK_1
-  A_EVAL_1 -->|"select the pack and look up elements and"| A_PACK_1
+  A_EVAL_1 -->|"select the pack and look up elements…"| A_PACK_1
   A_EVAL_1 -->|"parse imported component files"| A_SYN_2
   A_EVAL_1 -->|"report semantic problems"| A_DIAG_1
   A_MDX_1 -->|"build the site's render options"| A_OPT_1
@@ -54,7 +54,7 @@ flowchart LR
   A_MDX_2 -->|"coerce fence attributes"| A_OPT_1
   A_PACK_1 -->|"the built-in pack directory"| A_PACK_2
   A_PACK_1 -->|"raise pack loading errors"| A_DIAG_1
-  A_REND_1 -->|"inline styles, data attributes and class"| A_REND_3
+  A_REND_1 -->|"inline styles, data attributes and…"| A_REND_3
   A_REND_1 -->|"image sources"| A_ASSET_1
   A_REND_1 -->|"icon SVG"| A_ASSET_2
   A_REND_1 -->|"report role, icon and asset problems"| A_DIAG_1
@@ -65,14 +65,14 @@ flowchart LR
   A_SYN_1 -->|"raise located syntax errors"| A_DIAG_1
   A_SYN_2 -->|"tokens, and re-lexing of interpolations"| A_SYN_1
   A_SYN_2 -->|"raise located syntax errors"| A_DIAG_1
-  A_WEB_1 -->|"the packs, icons, vocabulary and page st"| A_REPO_1
+  A_WEB_1 -->|"the packs, icons, vocabulary and page…"| A_REPO_1
   A_WEB_2 -->|"render the code and build the stylesheet"| A_WEB_1
   A_WEB_3 -->|"every mockup on a test page"| A_WEB_2
   A_WEB_3 -->|"reference samples and design patterns"| A_REPO_1
-  A_WEB_4 -->|"parse, re-parse, edit and render the moc"| A_WEB_1
-  A_WEB_5 -->|"the session, the document, the history a"| A_WEB_4
-  A_WEB_5 -->|"previews, Preview mode and inactive mock"| A_WEB_2
-  A_WEB_5 -->|"edit-mode rendering, the lexer, role rul"| A_WEB_1
+  A_WEB_4 -->|"parse, re-parse, edit and render the…"| A_WEB_1
+  A_WEB_5 -->|"the session, the document, the history…"| A_WEB_4
+  A_WEB_5 -->|"previews, Preview mode and inactive…"| A_WEB_2
+  A_WEB_5 -->|"edit-mode rendering, the lexer, role…"| A_WEB_1
 ```
 
 #### A-API-1 — Library API

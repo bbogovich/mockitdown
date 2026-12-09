@@ -153,7 +153,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.21.0 r36 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.22.0 r37 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -181,6 +181,9 @@ R-PACK-032 | requirements | active | 0.17.5 r1 | PACK.5 | NLS faithful to the 19
 R-PACK-033 | requirements | active | 0.19.28 r2 | PACK.5 | SGI IRIX pack
 R-PACK-034 | requirements | active | 0.21.0 r0 | PACK.5 | Salesforce Lightning Design System 2 pack
 R-PACK-035 | requirements | active | 0.21.0 r0 | PACK.5 | Atlassian Design System pack
+R-PACK-036 | requirements | active | 0.22.0 r0 | PACK.5 | Xerox Alto pack
+R-PACK-037 | requirements | active | 0.22.0 r0 | PACK.5 | PERQ pack
+R-PACK-038 | requirements | active | 0.22.0 r0 | PACK.5 | Visi On pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup
@@ -213,7 +216,7 @@ R-TOOL-011 | requirements | active | 0.19.3 r6 | WEB.5 | The canvas: mockitdown-
 R-TOOL-012 | requirements | active | 0.13.21 r5 | WEB.5 | Mockup frames: labels, moving, renaming and placement
 R-TOOL-013 | requirements | active | 0.14.0 r6 | WEB.5 | The active mockup and inactive previews
 R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas round trip
-R-TOOL-015 | requirements | active | 0.20.0 r1 | WEB.5 | New mockups from templates
+R-TOOL-015 | requirements | active | 0.20.0 r0 | WEB.5 | New mockups from templates
 R-WEB-001 | requirements | active | 0.19.12 r10 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.19.12 r10 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.12.12 r7 | WEB.2 | Development server
