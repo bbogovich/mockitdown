@@ -1,8 +1,8 @@
 ---
 title: Repository layout and shared assets
-impl_version: 0.3.44
+impl_version: 0.3.149
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: IMPL.REPO
 ---
 
@@ -19,7 +19,8 @@ mockitdown/                    (main branch)
     pyproject.toml, setup.py   package metadata; setup.py is the build hook below
     src/mockitdown/            the library (packs/, page.css, icons.json, vocabulary.json, roles.json are copies)
     tests/                     unittest suite (IT-1 … IT-8); tests/fixtures/partials/ is the R-PACK-018 fixture both suites read
-    tools/                     gen_reference.py, gen_catalogue.py, sync_shared.py, snapshot.py
+    tools/                     gen_reference.py, gen_catalogue.py, sync_shared.py, snapshot.py,
+                               gen_slds_icons.py, pack_colours.py
     examples/site/             the example site (Zensical), also the end-to-end fixture
   typescript/                  the TypeScript variant (npm `mockitdown`), see TypeScript core
     package.json, package-lock.json, tsconfig.json, tsconfig.test.json
@@ -65,7 +66,9 @@ flowchart LR
 
 - `python/tools/sync_shared.py` maps each shared file to its package path (`pairs()`), copies the
   ones that differ (`sync()`), removes package pack folders with no counterpart, and reports
-  differences (`stale()`, `--check`). It also copies the root `LICENSE` beside `pyproject.toml`.
+  differences (`stale()`, `--check`). It also copies the root `LICENSE` beside `pyproject.toml`, and a
+  pack's `icons/LICENSE.md` with the pack, as `copy-shared.mjs` does; the icon files themselves and `SOURCES.json` stay
+  in `shared/` (R-REPO-002.C1, [slds](architecture/slds.md)).
 - `python/setup.py` runs `sync()` whenever `tools/sync_shared.py` and `../shared/` exist, i.e. at
   every build from a checkout. In an unpacked sdist neither exists and the copies it carries are
   used. Nothing in `shared/` is executed: JSON and CSS are read as data (R-REPO-002.C7).
@@ -144,9 +147,11 @@ in both.
 
 | Partial | Included by | Holds |
 |---|---|---|
+| `one-bit.css` | `xerox-alto`, `perq`, `visi-on` | the core elements of a black-and-white screen: frames, inversion, the period rules, halftone charts; for the later 1-bit packs too |
 | `mac-1bit.css` | `lisa`, `mac-classic` | the whole common 1-bit stylesheet: dither patterns, windows, scroll bars, controls, icons, paint tools |
 | `material3.css` | `android`, `angular-material` | the M3 text button and its state layer |
 | `win-button.css` | `winxp`, `vista` | the 75 × 23 px push button |
+| `own-palette.css` | `slds`, `atlassian` | the inks of packs whose colours are their own (ADR-26.D5) |
 | `crt.css` | `nls`, `phosphor` | the layer over the screen that the scan lines and vignette are painted on |
 
 A pack's own `pack.css` keeps its header comment, the include line and only what differs: `lisa`'s
@@ -230,3 +235,9 @@ the groups in menu order and the hidden packs (`hidden()`) sorted by id (R-PACK-
 | 0.3.43 | 2026-11-28 | `src/elements/` holds the designer element too; `pages/designer.html` and its sample `.mkdesign` (#27) |
 | 0.3.44 | 2026-11-28 | `shared/language/roles.json`, copied as `roles.json` into both packages (#28) |
 | 0.3.63 | 2026-11-28 | `pages/` lists the gallery stylesheets, `chrome.css` among them (#86) |
+| 0.3.136 | 2026-12-14 | A pack's `icons/LICENSE.md` is copied with it; `gen_slds_icons.py` (#140) |
+| 0.3.140 | 2026-12-14 | The partial `one-bit.css` (#144) |
+| 0.3.142 | 2026-12-14 | `perq` includes `one-bit.css` (#146) |
+| 0.3.144 | 2026-12-14 | `visi-on` includes `one-bit.css` (#148) |
+| 0.3.148 | 2026-12-14 | `pack_colours.py` (#154) |
+| 0.3.149 | 2026-12-14 | The partial `own-palette.css` (#155) |

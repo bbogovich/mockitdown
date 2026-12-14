@@ -126,6 +126,8 @@ nav:
           - Syntax: implementation/architecture/syntax.md
           - Evaluation: implementation/architecture/evaluate.md
           - Packs: implementation/architecture/packs.md
+          - Salesforce Lightning (slds): implementation/architecture/slds.md
+          - Atlassian (atlassian): implementation/architecture/atlassian.md
           - Rendering: implementation/architecture/render.md
           - Styles and assets: implementation/architecture/styles-assets.md
           - Markdown integration: implementation/architecture/markdown.md

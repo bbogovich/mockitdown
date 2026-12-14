@@ -16,7 +16,13 @@ Built by #146, with the checks every retro pack shares (`RetroPackChecks` in `py
    Retro group directly after `xerox-alto` (R-PACK-008.TC-1 step 6) (C1, C7).
 3. `typescript/tests/browser/retro-perq.spec.mjs` (test "TC-1: perq …"), light and dark, through computed styles
    and element geometry: the `desktop` frame's content is 768 × 1024 (R-DEV-001.TC-2); in `perq-desktop`,
-   the title line a black band across the top with the path, `POS F.1` and the time in white; the log's lines below it; the `Pick a command:` menu framed in black with its title band, twelve commands centred, one inverted, and its scroll bar along the bottom; nothing but black and white painted; in the element samples, a `PerqWindow` framed 2 points black with the resize box at its upper right; the `ButtonLegend` at the bottom left; the `ConfirmBox` with framed Yes and No (C4, C5, C6, C8).
+   the title line a black band across the top with the path, `POS F.1` and the time in white at their
+   columns; the log's lines below it, 13 points apart, the prompt an arrowhead of the 50 % pattern; the `Pick a command:`
+   menu with its title band, fifteen commands centred, none inverted, the list cut off at the black foot with the scroll
+   bar, the scroll cursor on it; nothing but black and white painted; in the element samples, a `PerqWindow` in a
+   10-point border of the 50 % pattern with the close, resize and divided boxes in its corners, the later one on top; the
+   `ButtonLegend`, unframed, at the bottom left and the status lines right of it; the `ConfirmBox` with YES over NO under
+   its band; `OptionBox`, `Pepper` and the Font Editor's grid and table, what is chosen inverted (C4, C5, C6, C7, C8).
 4. `PerqPackTests` checks `perq-desktop`'s index entry (`packs: ["perq"]`, device `desktop`, chrome `none`, title
    starting as C8 says), the parts C8 names, and no colour written in the pattern; no logo glyph or mask in the pack; a `trademarks` notice naming PERQ (C8, C11).
 5. `period.spec.mjs` and `test_period.py` run for `perq`: a shared example shown in the pack paints only black and

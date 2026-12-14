@@ -23,3 +23,14 @@ verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12]
    navigation bar with the current tab underlined in the brand colour, the page header, the Path with its
    current stage, and cards on the Cosmos background; icons are masks of the pack's files; the conformance case
    `slds-record-page` exists and both variants match it (C3, C4, C7, C8, C12).
+6. The same file (the second test "TC-1: slds …"), light and dark: the three own examples come first in the
+   Examples tab; `slds-list-view` shows its switcher, actions, six list controls and twelve sorted rows, two of them
+   selected, each with its row action; `slds-home` shows its five cards with the two charts, the records and the four
+   tasks, and neither page overflows its screen; in `product-page` and `settings` the stars, the named text colours,
+   the breadcrumb, the picture placeholders and the stepper have the colours and shape of C10 (C10).
+7. `SldsPackTests` (with `own_colours.py`): the pack's colours and shadows are those its rule (`tools/pack_colours.py`)
+   gives from its base hues, and its stylesheet holds no other colour but white and the logo's; text on each surface and the
+   outline of each control reach C3's contrast in light and dark; no file of the pack, its examples, its tests or its
+   reference names a styling hook (`--slds-g-`) (C3).
+8. `web-packs.spec.mjs` (the third test "TC-1: slds …"), light and dark: every text of every element and of the fifteen
+   examples, as rendered, has 4.5:1 with the ground behind it, large text 3:1, disabled parts excepted (C3, C10).

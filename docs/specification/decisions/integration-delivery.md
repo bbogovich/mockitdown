@@ -1,8 +1,8 @@
 ---
 title: "Decisions: integration and delivery"
-spec_version: 0.21.0
+spec_version: 0.24.0
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: ADR.2
 ---
 
@@ -430,8 +430,9 @@ could show almost none of the shared patterns, omits them all (R-PACK-032).
 Design systems publish their artwork under their own licences, which differ: SLDS licenses its icons under
 CC BY-ND 4.0, and the Atlassian Design System limits its use to Atlassian add-ons (SRC-28#licences).
 
-**Decision.** Check the licence first and follow it: copy SLDS's icons unchanged with attribution, and draw
-the Atlassian pack's artwork anew. Both packs carry trademark notices.
+**Decision.** Check the licence first and follow it: copy SLDS's icons unchanged with attribution, draw
+the Atlassian pack's artwork anew, and give both packs colours and sizes of their own that approximate the
+originals (the developer's answer of 2026-12-14 to #154 and #155: "approximate"). Both packs carry trademark notices.
 
 **Consequences.** `slds` ships a folder of unmodified icon files and an attribution file that must travel with
 them (also in the Python package's copy of `shared/`). `atlassian`'s icons are the pack's own drawings and are
@@ -442,20 +443,25 @@ checked by eye. The same check precedes any future pack built on a vendor's desi
 | | Statement |
 |---|---|
 | D1 | Before a pack reproduces a design system's icons, logos or token files, the system's licence is checked and cited (URL and date) in the pack's source record and requirement; the pack reproduces artwork only as that licence allows, and otherwise draws its own equivalents in the repository in the system's style (ADR-16.D4 still applies: never fetched at run time). |
-| D2 | `slds` copies the SLDS icons it maps byte for byte from the Salesforce icon set (CC BY-ND 4.0, SRC-28#licences) into `shared/packs/slds/icons/`, unchanged — colour and size are applied by the stylesheet when the icon is drawn, never by editing the file — and ships the licence's attribution (`shared/packs/slds/icons/LICENSE.md`: the work, Salesforce, Inc. as licensor, the licence and its URL, and the statement that the files are unmodified) beside them; its stylesheet takes SLDS 2's published styling-hook values (BSD 3-Clause code) as token values without copying SLDS's CSS files. |
-| D3 | `atlassian` copies no file of the Atlassian Design System — no icon, logo, token or component source — because ADS's licence (https://atlassian.design/license, checked 2026-11-29) limits use to Atlassian add-ons and forbids distribution and derivative works, although its npm packages declare Apache-2.0; the pack's icons and logos are drawn anew in the repository in ADS's visual style, and its token values are the colours, sizes and spacings ADS documents, written as the pack's own tokens. |
+| D2 | `slds` copies the SLDS icons it maps byte for byte from the Salesforce icon set (CC BY-ND 4.0, SRC-28#licences) into `shared/packs/slds/icons/`, unchanged — colour and size are applied by the stylesheet when the icon is drawn, never by editing the file — and ships the licence's attribution (`shared/packs/slds/icons/LICENSE.md`: the work, Salesforce, Inc. as licensor, the licence and its URL, and the statement that the files are unmodified) beside them; its token values are the pack's own approximations (D5), because the packages that publish SLDS 2's styling hooks (`@salesforce-ux/design-system-2` 2.264.2, `@salesforce-ux/design-tokens` 4.1.0, checked 2026-12-14) ship Salesforce's Terms of Use, and BSD 3-Clause covers SLDS 1 only. |
+| D3 | `atlassian` copies no file of the Atlassian Design System — no icon, logo, token or component source — because ADS's licence (https://atlassian.design/license, checked 2026-11-29) limits use to Atlassian add-ons and forbids distribution and derivative works, although its npm packages declare Apache-2.0; the pack's icons and logos are drawn anew in the repository in ADS's visual style, and its token values are the pack's own approximations (D5), because the licence counts the documentation as part of ADS (read again 2026-12-14). |
 | D4 | A mark drawn by either pack (the Salesforce cloud, the Atlassian, Jira and Confluence logos) carries the pack's `trademarks` notice (ADR-16.D3, R-PACK-008.C11); example content stays invented (ADR-16.C2). |
+| D5 | Where a design system's terms do not clearly allow its token values to be redistributed, a pack uses values of its own that approximate the look: a palette built in the repository by a rule of its own (a few hues chosen by eye, shades computed from them), sizes from the pack's own scale, and token names of its own; it names no token of the system and publishes no table that maps its values to the system's. |
 | O1 | rejected: copying ADS's icons because the npm packages say Apache-2.0 — the design system's own licence is the narrower grant and governs its visual assets; the conservative reading avoids a licence dispute in a published package. |
 | O2 | rejected: redrawing SLDS's icons — CC BY-ND permits the unchanged originals, which are more faithful, and a redrawn copy of a licensed icon could itself be a derivative work. |
 | O3 | rejected: adding `@salesforce-ux/design-system` or Atlaskit as a dependency — global dependency rules and the static-file rule (ADR-5). |
+| O4 | rejected: keeping the published SLDS 2 and documented ADS values and recording their terms — the developer chose approximation on 2026-12-14 (#154, #155). |
+| O5 | rejected: SLDS 1's BSD-licensed values for `slds` — the pack would no longer look like SLDS 2. |
 | C1 | An SLDS icon file may never be edited in the repository; a different look needs a different icon or the stylesheet. |
 | C2 | The `atlassian` icons are approximations; their fidelity is reviewed by eye (R-PACK-035.TC-M1). |
+| C3 | `slds` and `atlassian` differ slightly in colour from the products they imitate; R-PACK-034.TC-M1 and R-PACK-035.TC-M1 judge them recognisable, not equal. |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.21.0 | 2026-11-29 | as built (#124): D5 (new): the modern operating-system packs draw their systems' real logos and icons when they show the system itself, no period, their artwork added under names of their own (fluent's Windows 11 desktop, R-PACK-008.C38); New ADR-26: Vendor artwork follows each design system's licence |
+| 0.24.0 | 2026-12-14 | approximate the design system's token values with the pack's own (#154, #155: the developer's answer) |
+| 0.21.0 | 2026-11-29 | as built (#124): D5 (new): the modern operating-system packs draw their systems' real logos and icons when they show the system itself, no period, their artwork added under names of their own (fluent's Windows 11 desktop, R-PACK-008.C38) |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4); New ADR-25: System packs degrade shared examples by period rules, with per-pack variants |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-WEB-001: unaffected (#81); re-checked against R-PACK-008: unaffected (#81); re-checked against R-ASSET-005: unaffected (#81); re-checked against R-IMP-001, R-IMP-003: unaffected (#81); constrains list dropped: R-REPO-001..003 carry constrained_by ADR-17, ending the mutual citation (#81); re-checked against R-WEB-002: unaffected (#81); re-checked against R-ASSET-001, R-ASSET-002: unaffected (#81); re-checked against R-CLI-005, R-MDX-004: unaffected (#81); re-checked against R-MDX-002: unaffected (#81); re-checked against R-API-004: unaffected (#81); re-checked against R-MDX-001: unaffected (#81) |
@@ -469,6 +475,7 @@ checked by eye. The same check precedes any future pack built on a vendor's desi
 | 0.6.7 | 2026-11-25 | reviewed against R-WEB-002@0.6.6 (#7): D1 reads the first script child and ignores other children, as R-WEB-002.C2 was built |
 | 0.4.0 | 2026-11-24 | Ant Design, Tailwind Catalyst, Carbon and Primer shipped in 0.4; no longer proposed next |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.21.0 | 2026-11-29 | as built (#124): D5 (new): the modern operating-system packs draw their systems' real logos and icons when they show the system itself, no period, their artwork added under names of their own (fluent's Windows 11 desktop, R-PACK-008.C38) |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4); New ADR-25: System packs degrade shared examples by period rules, with per-pack variants |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.11 | 2026-11-27 | re-checked against R-WEB-001: unaffected (#81); re-checked against R-PACK-008: unaffected (#81); re-checked against R-ASSET-005: unaffected (#81); re-checked against R-IMP-001, R-IMP-003: unaffected (#81); constrains list dropped: R-REPO-001..003 carry constrained_by ADR-17, ending the mutual citation (#81); re-checked against R-WEB-002: unaffected (#81); re-checked against R-ASSET-001, R-ASSET-002: unaffected (#81); re-checked against R-CLI-005, R-MDX-004: unaffected (#81); re-checked against R-MDX-002: unaffected (#81); re-checked against R-API-004: unaffected (#81); re-checked against R-MDX-001: unaffected (#81) |

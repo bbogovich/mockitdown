@@ -1,8 +1,8 @@
 ---
 title: "Assets and icons"
-spec_version: 0.12.7
+spec_version: 0.23.14
 status: draft
-updated: 2026-11-27
+updated: 2026-12-14
 page_id: ASSET.1
 ---
 
@@ -159,14 +159,17 @@ output in both variants (IT-8, IT-10).
 | C4 | The aliases MUST cover common SF Symbols, Material Symbols, Fluent UI System Icons and SAP icon names. |
 | C5 | If no glyph matches, then the icon resolver MUST render a neutral question-mark glyph and the renderer MUST warn "unknown icon 'x'" with code `icon`. |
 | C6 | The renderer MUST emit icons as inline `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">` whose stroke width packs control through the `icon-stroke` token. |
+| C7 | In a pack without period rules (R-PACK-031), an icon MUST be drawn as the pack's own glyph when the pack has one of that name, of the name its `icons` map gives, or of the built-in glyph the name resolves to (C2), so a pack that redraws a built-in icon shows its drawing under every alias of it; else as the built-in glyph. |
 | V1 | `star.fill`, `Star24Regular`, `sap-icon://favorite` and `favorite` resolve to glyphs; `xyzzy` renders the placeholder glyph with a warning. |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.23.14 | 2026-12-14 | as built (#142): a pack's own glyph of a built-in icon is drawn under every alias of it |
 | 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56) |
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56) |
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |
 | 0.2.0 | 2026-11-24 | Page created |

@@ -16,9 +16,17 @@ Built by #148, with the checks every retro pack shares (`RetroPackChecks` in `py
    Retro group directly after `lisa` (R-PACK-008.TC-1 step 6) (C1, C7).
 3. `typescript/tests/browser/retro-visi-on.spec.mjs` (test "TC-1: visi-on …"), light and dark, through computed styles
    and element geometry: the `desktop` frame's content is 640 × 400 (R-DEV-001.TC-2); in `visi-on-desktop`,
-   the desktop's vertical black and white stripes; the global command line along the bottom with its eight commands, black on white; the Services window's white title bar with the V and its title, its black interior with the applications in white, each after the V, its prompt and command lines below; Archives open; nothing but black and white painted; in the element samples, a `ClosedWindow` stacked in the upper right; a chosen command inverted; Word's status fields and ruler; Calc's lettered and numbered grid with one cell inverted; the V drawn through the `--mkd-visi-logo` mask at least 12 points tall (C4, C5, C6, C8).
+   the desktop's
+   vertical black and white stripes; the global command line along the bottom under its rule, its eight commands black on
+   white at their places; the Services window, inactive, and Archives over it with its frame doubled, both at the picture's places, every command of Archives inside its window, each with a white
+   title bar without the V, a black interior, and the prompt and command lines black on white below; the applications
+   after the V, 16 points apart, then `Archives` after a blank line, without it; Archives' path and its one selected line
+   inverted; nothing but black and white painted; in the element samples, two `ClosedWindow`s stacked in the upper right,
+   sharing a rule; a chosen command inverted; Word's status fields, ruler and text between its margins; Calc's lettered and
+   numbered grid with one cell and its headings inverted; Graph's hatched areas and legend; the V drawn through the
+   `--mkd-visi-logo` mask at least 12 points tall, and nothing fetched (C2, C3, C4, C5, C6, C7, C8, C10).
 4. `VisiOnPackTests` checks `visi-on-desktop`'s index entry (`packs: ["visi-on"]`, device `desktop`, chrome `none`, title
-   starting as C8 says), the parts C8 names, and no colour written in the pattern; the V of C10 drawn from the pack's own SVG mask with no network request, on every title bar, Services item and closed window; a `trademarks` notice naming Visi On, VisiCorp and the V logo (C8, C10).
+   starting as C8 says), the parts C8 names, and no colour written in the pattern; the V of C10 drawn from the pack's own SVG mask with no network request, on an application's title bar, Services item and closed window; a `trademarks` notice naming Visi On, VisiCorp and the V logo (C8, C10).
 5. `period.spec.mjs` and `test_period.py` run for `visi-on`: a shared example shown in the pack paints only black and
    white and shows only the pack's own icons or the fallback words, with no variant or omission (R-PACK-031.TC-1) (C11).
 6. The conformance case `visi-on-screen` exists and both variants match it; `test_no_duplicated_css_runs`

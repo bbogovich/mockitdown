@@ -2,20 +2,20 @@
 id: R-REPO-002
 title: Shared assets are the single source
 status: active
-version: 0.13.7
-rev: 9
+version: 0.23.12
+rev: 10
 page: REPO.1
 slot: reqs
 order: 2
-hash: 0035fc6f5b6e
+hash: 3ad78402008c
 source: [SRC-8, SRC-12, SRC-18]
 realizes: [F-16]
 requires: [R-REPO-001]
 constrained_by: [ADR-17]
-refs: [R-PACK-016, R-PACK-018]
+refs: [R-PACK-016, R-PACK-018, R-PACK-034]
 ---
 
-C1: The built-in packs MUST exist only as `shared/packs/<id>/pack.json`, `shared/packs/<id>/pack.css` and the stylesheet partials `shared/packs/_partials/<name>.css` they include (R-PACK-018).
+C1: The built-in packs MUST exist only as `shared/packs/<id>/pack.json`, `shared/packs/<id>/pack.css` and the stylesheet partials `shared/packs/_partials/<name>.css` they include (R-PACK-018); a pack that copies a vendor's icon files MUST keep them, their source list and their `LICENSE.md` in `shared/packs/<id>/icons/` (R-PACK-034.C7), of which the builds copy only `LICENSE.md`.
 C2: The page stylesheet MUST exist only as `shared/css/page.css`.
 C3: The icon glyphs and icon aliases MUST exist only as `shared/icons/icons.json`, an object with `glyphs` (name → SVG inner markup) and `aliases` (name → glyph name).
 C4: The modifier vocabulary (rendered and ignored modifiers) MUST exist only as `shared/language/vocabulary.json`, with `rendered`, `ignored` and `neutral_modules` name lists, `neutral_modules` being the import names that select no pack.

@@ -2,8 +2,8 @@
 id: R-ASSET-005
 title: Built-in icons
 status: active
-version: 0.12.7
-rev: 1
+version: 0.23.14
+rev: 2
 page: ASSET.1
 slot: reqs
 order: 5
@@ -12,7 +12,8 @@ realizes: [F-5, F-8]
 constrained_by: [A-ASSET-2]
 decisions: [ADR-11]
 reverse_engineered: true
-hash: 8ed6b18ce7b7
+hash: de5fb7f44030
+refs: [R-PACK-031]
 ---
 
 C1: mockitdown MUST ship its own icon set of original 24 × 24 line glyphs, drawn with `currentColor` strokes, and MUST NOT bundle or download a third-party icon font.
@@ -21,4 +22,5 @@ C3: Normalisation MUST strip a `sap-icon://` prefix, split camelCase and letter-
 C4: The aliases MUST cover common SF Symbols, Material Symbols, Fluent UI System Icons and SAP icon names.
 C5: If no glyph matches, then the icon resolver MUST render a neutral question-mark glyph and the renderer MUST warn "unknown icon 'x'" with code `icon`.
 C6: The renderer MUST emit icons as inline `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">` whose stroke width packs control through the `icon-stroke` token.
+C7: In a pack without period rules (R-PACK-031), an icon MUST be drawn as the pack's own glyph when the pack has one of that name, of the name its `icons` map gives, or of the built-in glyph the name resolves to (C2), so a pack that redraws a built-in icon shows its drawing under every alias of it; else as the built-in glyph.
 V1: `star.fill`, `Star24Regular`, `sap-icon://favorite` and `favorite` resolve to glyphs; `xyzzy` renders the placeholder glyph with a warning.

@@ -120,7 +120,7 @@ Automated, in the files named (steps 1, 2, 3 and 5 written with R-PACK-018, #54)
 
 | | Statement |
 |---|---|
-| C1 | The built-in packs MUST exist only as `shared/packs/<id>/pack.json`, `shared/packs/<id>/pack.css` and the stylesheet partials `shared/packs/_partials/<name>.css` they include (R-PACK-018). |
+| C1 | The built-in packs MUST exist only as `shared/packs/<id>/pack.json`, `shared/packs/<id>/pack.css` and the stylesheet partials `shared/packs/_partials/<name>.css` they include (R-PACK-018); a pack that copies a vendor's icon files MUST keep them, their source list and their `LICENSE.md` in `shared/packs/<id>/icons/` (R-PACK-034.C7), of which the builds copy only `LICENSE.md`. |
 | C2 | The page stylesheet MUST exist only as `shared/css/page.css`. |
 | C3 | The icon glyphs and icon aliases MUST exist only as `shared/icons/icons.json`, an object with `glyphs` (name → SVG inner markup) and `aliases` (name → glyph name). |
 | C4 | The modifier vocabulary (rendered and ignored modifiers) MUST exist only as `shared/language/vocabulary.json`, with `rendered`, `ignored` and `neutral_modules` name lists, `neutral_modules` being the import names that select no pack. |

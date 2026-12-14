@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (57)
+## Changes pending (52)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -30,7 +30,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-LANG-007 | Calls, modifier chains and closures | 0.10.0 | 0.13.24 | 2026-11-28 | #45 |
 | R-MDX-002 | Extension options | 0.12.10 | 0.19.12 | 2026-11-29 | #75 |
 | R-MDX-003 | Fence attributes | 0.12.10 | 0.19.15 | 2026-11-29 | #78 |
-| R-PACK-008 | Shipped packs | 0.19.34 | 0.23.1 | 2026-11-29 | #124 |
 | R-PACK-012 | Pack reference gallery and site sections | 0.17.0 | 0.19.17 | 2026-11-29 | #79 |
 | R-PACK-013 | Element samples | 0.8.4 | 0.12.11 | 2026-11-25 | #10 |
 | R-PACK-014 | SwiftUI control styles | 0.8.13 | 0.12.12 | 2026-11-25 | #15 |
@@ -53,9 +52,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-014 | Shape framing | 0.8.3 | 0.10.7 | 2026-11-25 | #9 |
 | R-REPO-001 | Repository layout | 0.6.0 | 0.12.11 | 2026-11-25 | #1 |
 | R-REPO-004 | Conformance corpus | 0.19.14 | 0.19.15 | 2026-11-29 | #78 |
-| R-TOOL-002 | The outline: mockitdown-outline | 0.13.5 | 0.20.0 | 2026-11-28 | #26 |
-| R-TOOL-003 | The composite designer and its test page | 0.19.1 | 0.20.0 | 2026-11-29 | #135 |
-| R-TOOL-005 | Drag and drop onto the outline and the view | 0.13.10 | 0.20.0 | 2026-11-28 | #31 |
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-011 | The canvas: mockitdown-canvas | 0.13.20 | 0.19.3 | 2026-11-29 | #135 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
@@ -64,9 +60,8 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-WEB-003 | Development server | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
 | R-WEB-004 | Pack gallery test page | 0.17.3 | 0.19.17 | 2026-11-28 | #107 |
 | R-WEB-005 | Web test suites | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
-| R-WEB-008 | Designer demo and help pages | 0.19.2 | 0.20.0 | 2026-11-29 | #131 |
 
-## Not started (27)
+## Not started (20)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -86,19 +81,12 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-005 | Pack selection | — | 0.10.8 |  |  |
 | R-PACK-006 | Design tokens | — | 0.10.8 |  |  |
 | R-PACK-007 | Pack stylesheet rules | — | 0.10.8 |  |  |
-| R-PACK-034 | Salesforce Lightning Design System 2 pack | — | 0.21.0 |  |  |
-| R-PACK-035 | Atlassian Design System pack | — | 0.21.0 |  |  |
-| R-PACK-036 | Xerox Alto pack | — | 0.23.1 |  |  |
-| R-PACK-037 | PERQ pack | — | 0.23.1 |  |  |
-| R-PACK-038 | Visi On pack | — | 0.23.1 |  |  |
-| R-PACK-039 | Sun NeWS pack | — | 0.23.1 |  |  |
 | R-REND-004 | Modifier rendering | — | 0.2.0 |  |  |
 | R-REND-005 | Text content and inline Markdown | — | 0.10.7 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.10.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
-| R-TOOL-015 | New mockups from templates | — | 0.20.0 |  |  |
 
-## Implemented (77)
+## Implemented (89)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -113,7 +101,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-ASSET-001 | Classifying image references | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
 | R-ASSET-002 | Finding local images | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
 | R-ASSET-004 | Image-bearing attributes | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
-| R-ASSET-005 | Built-in icons | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
+| R-ASSET-005 | Built-in icons | 0.23.14 | 0.23.14 | 2026-12-14 | #142 |
 | R-CLI-001 | Commands | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-CLI-002 | Rendering options on the command line | 0.12.8 | 0.12.8 | 2026-11-29 | #75 |
 | R-CLI-003 | render | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
@@ -152,12 +140,19 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-002 | pack.json keys | 0.17.3 | 0.17.3 | 2026-11-28 | #107 |
 | R-PACK-003 | Pack inheritance | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
+| R-PACK-008 | Shipped packs | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
 | R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
 | R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
 | R-PACK-031 | Period-faithful examples in system packs | 0.19.25 | 0.19.25 | 2026-11-29 | #123 |
+| R-PACK-034 | Salesforce Lightning Design System 2 pack | 0.24.1 | 0.24.1 | 2026-12-14 | #154 |
+| R-PACK-035 | Atlassian Design System pack | 0.24.2 | 0.24.2 | 2026-12-14 | #155 |
+| R-PACK-036 | Xerox Alto pack | 0.23.17 | 0.23.17 | 2026-12-14 | #145 |
+| R-PACK-037 | PERQ pack | 0.23.19 | 0.23.19 | 2026-12-14 | #147 |
+| R-PACK-038 | Visi On pack | 0.23.21 | 0.23.21 | 2026-12-14 | #149 |
+| R-PACK-039 | Sun NeWS pack | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
@@ -167,15 +162,20 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-011 | Non-standard component roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-012 | Charts | 0.8.3 | 0.8.3 | 2026-11-25 | #9 |
 | R-REND-013 | Rows without overlap | 0.15.2 | 0.15.2 | 2026-11-28 | #102 |
-| R-REPO-002 | Shared assets are the single source | 0.13.7 | 0.13.7 | 2026-11-28 | #28 |
+| R-REPO-002 | Shared assets are the single source | 0.23.12 | 0.23.12 | 2026-12-14 | #140 |
 | R-REPO-003 | The Python variant after the move | 0.17.3 | 0.17.3 | 2026-11-28 | #107 |
 | R-TOOL-001 | The editable view: mockitdown-editor | 0.13.4 | 0.13.4 | 2026-11-28 | #25 |
+| R-TOOL-002 | The outline: mockitdown-outline | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |
+| R-TOOL-003 | The composite designer and its test page | 0.23.10 | 0.23.10 | 2026-12-14 | #138 |
 | R-TOOL-004 | The gallery: mockitdown-gallery | 0.13.10 | 0.13.10 | 2026-11-28 | #31 |
+| R-TOOL-005 | Drag and drop onto the outline and the view | 0.23.9 | 0.23.9 | 2026-12-14 | #136 |
 | R-TOOL-006 | New elements: sample arguments and first-text editing | 0.13.10 | 0.13.10 | 2026-11-28 | #31 |
 | R-TOOL-007 | The inspector: mockitdown-inspector | 0.13.18 | 0.13.18 | 2026-11-28 | #39 |
 | R-TOOL-008 | The code view: mockitdown-code | 0.13.18 | 0.13.18 | 2026-11-28 | #39 |
 | R-TOOL-009 | Two-way editing and Code mode | 0.13.18 | 0.13.18 | 2026-11-28 | #39 |
 | R-TOOL-012 | Mockup frames: labels, moving, renaming and placement | 0.13.21 | 0.13.21 | 2026-11-28 | #42 |
 | R-TOOL-013 | The active mockup and inactive previews | 0.14.0 | 0.14.0 | 2026-11-28 | #88 |
+| R-TOOL-015 | New mockups from templates | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |
 | R-WEB-006 | Gallery home page | 0.12.14 | 0.12.14 | 2026-11-27 | #62 |
 | R-WEB-007 | TypeScript release builds on GitHub | 0.23.3 | 0.23.3 | 2026-12-14 | #63 |
+| R-WEB-008 | Designer demo and help pages | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |

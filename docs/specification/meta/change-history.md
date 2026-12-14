@@ -12,6 +12,21 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.24.2 | 2026-12-14 | `PACK.5` | atlassian as built with its own colours (#155): named colours, stars and accent text take the ink, star and link tokens in both appearances; which outlines need 3:1; TC-1 steps 7 and 8 |
+| 0.24.1 | 2026-12-14 | `PACK.5` | slds as built with its own colours (#154): named colours, stars and accent text take the ink, star and link tokens in both appearances; TC-1 steps 7 and 8 |
+| 0.24.0 | 2026-12-14 | `ADR.2`, `PACK.5` | slds and atlassian approximate their design systems' token values with their own (#154, #155) |
+| 0.23.23 | 2026-12-14 | `PACK.1`, `PACK.5` | R-PACK-039 and R-PACK-008 as built: the news examples (#151) |
+| 0.23.22 | 2026-12-14 | `PACK.5` | R-PACK-039 as built: the news pack corrected to the capture and the manuals (#150) |
+| 0.23.21 | 2026-12-14 | `PACK.1`, `PACK.5` | R-PACK-038 and R-PACK-008 as built: the visi-on examples (#149) |
+| 0.23.20 | 2026-12-14 | `PACK.5` | R-PACK-038 as built: the visi-on pack (#148) |
+| 0.23.19 | 2026-12-14 | `PACK.1`, `PACK.5` | as built (#147): perq's DP, Pepper and Font Editor examples; C9 corrected to the pictures |
+| 0.23.18 | 2026-12-14 | `PACK.5` | R-PACK-037 as built: the perq pack (#146) |
+| 0.23.17 | 2026-12-14 | `PACK.1`, `PACK.5` | as built (#145): xerox-alto's Bravo, Executive and Smalltalk-76 examples; Smalltalk-76 corrected to the reference |
+| 0.23.16 | 2026-12-14 | `PACK.5` | as built (#144): the xerox-alto pack: R-PACK-036 C5, C6, C8, C11, C13 |
+| 0.23.15 | 2026-12-14 | `PACK.5` | R-PACK-035 as built: the Confluence page, the work item, comments and the page table (#143) |
+| 0.23.14 | 2026-12-14 | `ASSET.1`, `PACK.5` | atlassian pack as built: token sources, phone layout, icon strokes; a pack's own glyph under every alias of a built-in icon (#142) |
+| 0.23.13 | 2026-12-14 | `PACK.5` | As built: the slds list view, home page and shared examples (#141) |
+| 0.23.12 | 2026-12-14 | `PACK.5`, `REPO.1` | As built: the slds pack (#140) |
 | 0.23.11 | 2026-12-14 | `WEB.2`, `WEB.4`, `WEB.5` | as built (#138): new mockups from templates, R-TOOL-015 C2, C4 to C6, C8, C9; the Add button, R-TOOL-002 C15, C16; R-WEB-008 TC-1 |
 | 0.23.10 | 2026-12-14 | `WEB.4` | as built (#137): the left column's split, R-TOOL-003 C23, C24 |
 | 0.23.9 | 2026-12-14 | `WEB.4` | as built (#136): a drag selects no page text, also in Safari; R-TOOL-005 C7, C13, TC-3 |

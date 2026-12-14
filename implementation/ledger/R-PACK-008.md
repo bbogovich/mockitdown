@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.23.8
+version: 0.23.23
 date: 2026-12-14
-issue: 128
+issue: 151
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,10 @@ issue: 128
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.23.23 | 2026-12-14 | implemented | #151 | C10: news's running applications and mimics, the last pack of C12 | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
+| 0.23.21 | 2026-12-14 | implemented | #149 | C10: visi-on's running applications and mimics | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
+| 0.23.19 | 2026-12-14 | implemented | #147 | C10: perq's running application and mimics | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
+| 0.23.17 | 2026-12-14 | implemented | #145 | C10: xerox-alto's running applications and mimics | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.23.8 | 2026-12-14 | implemented | #128 | kde-plasma system examples: four gallery patterns (desktop with Kickoff and Dolphin, running applications, Kate, KMail), the partial _partials/plasma-system.css, 36 elements, 90 own glyphs under kde.* aliases and plasma.logo, the Plasma logo on the launcher and the KDE logo on kde.logo; PlasmaSystemTests, SystemExamplesTests with kde-plasma, modern-packs.spec.mjs TC-2 kde-plasma; conformance kde-plasma-screen | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.23.7 | 2026-12-14 | implemented | #127 | gtk system examples: four gallery patterns (Activities overview, running applications, Calendar, Text Editor), the partial _partials/gnome-system.css, 25 elements, own glyphs under gnome.* aliases, the GNOME foot on gnome; GnomeSystemTests, SystemExamplesTests with gtk, modern-packs.spec.mjs TC-2 gtk; conformance gtk-screen | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.23.6 | 2026-12-14 | implemented | #126 | android system examples: five gallery patterns (home screen, Recents overview, Gmail, Google Maps, Messages), the partial _partials/android-system.css, 16 elements, own glyphs under android.* aliases, the Android robot on android, the trademarks notice; AndroidSystemTests, SystemExamplesTests with android, modern-packs.spec.mjs TC-2 android; conformance android-screen | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |

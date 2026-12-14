@@ -18,9 +18,10 @@ Built by #150, with the checks every retro pack shares (`RetroPackChecks` in `py
    element geometry: the `desktop` frame's content is 1152 × 900 (R-DEV-001.TC-2) on `#3f9fbf`; a LiteWindow's
    14-point white border inside and outside 1-point black outlines, its italic title centred at the top, the close
    control at the top left and the stretch control at the bottom right, with no shadow; the Console's two 16-point
-   scroll bars with arrows and a thumb; the root menu's seven centred items ending in `=>`, its 2-point outline and
+   scroll bars with arrows and a trough; the root menu's seven centred items ending in `=>`, its 2-point outline and
    8-point `#7f7f7f` shadow, the chosen item white on black, its open submenus overlapping it and the pointer on the
-   innermost chosen item; the round clock with no window; the icon 64 points square; unpositioned icons along the
+   innermost chosen item; the round clock with no window, its hands at the time given
+   and the mark at twelve; the Backgammon board's 24 points; the toolkit's items; the icon 64 points square; unpositioned icons along the
    bottom edge (C2, C3, C4, C5, C6, C7, C8).
 4. `NewsPackTests` checks `news-desktop`'s index entry (`packs: ["news"]`, device `desktop`, chrome `none`, title
    starting as C9 says), the parts C9 names, and no colour written in the pattern; no Sun logo glyph or mask exists in

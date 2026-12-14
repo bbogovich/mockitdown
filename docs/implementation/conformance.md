@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.132
+impl_version: 0.3.146
 status: draft
 updated: 2026-12-14
 page_id: IMPL.CONF
@@ -165,3 +165,9 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.130 | 2026-12-14 | `android-screen` from `android-desktop`; the `pack-android-own` cases regenerated (787 cases) (#126) |
 | 0.3.131 | 2026-12-14 | `gtk-screen` from `gtk-desktop`; the `pack-gtk-own` cases regenerated (790 cases) (#127) |
 | 0.3.132 | 2026-12-14 | `kde-plasma-screen` from `kde-plasma-desktop`; three more `pack-kde-plasma-own` cases, the others regenerated (794 cases) (#128) |
+| 0.3.136 | 2026-12-14 | `slds-record-page` and the `pack-slds` cases (801 cases) (#140) |
+| 0.3.138 | 2026-12-14 | `atlassian-board` and the `pack-atlassian` cases (807 cases) (#142) |
+| 0.3.140 | 2026-12-14 | `xerox-alto-screen` and the `pack-xerox-alto` cases (811 cases) (#144) |
+| 0.3.142 | 2026-12-14 | `perq-screen` and the `pack-perq` cases (816 cases) (#146) |
+| 0.3.144 | 2026-12-14 | `visi-on-screen` and the `pack-visi-on` cases (820 cases) (#148) |
+| 0.3.146 | 2026-12-14 | `news-screen` and the `pack-news` cases (824 cases) (#150) |

@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.23.8
+spec_version: 0.23.23
 status: draft
 updated: 2026-12-14
 page_id: PACK.1
@@ -430,9 +430,8 @@ Automated, grown by each pack issue that builds a system's examples:
    pack — one whose id ends in `-desktop`, one whose id ends in `-running` (the desktop with
    applications running) — and at least two application mimics among the pack's entries; each file
    exists, imports no module other than the pack's, and renders without an error diagnostic (C10). The
-   test's list of built packs is C12's list without `xerox-alto`, `perq`, `visi-on` and `news`, which are not built
-   yet; each joins it when it is built (C12). A pack whose full desktop is built
-   ahead of its other examples (`DESKTOP_ONLY`; none since #134 built `irix`'s) has its `-desktop` entry, imports only its own
+   test's list of built packs is C12's list (C12). A pack whose full desktop is built
+   ahead of its other examples (`DESKTOP_ONLY`; none since #151 built `news`'s) has its `-desktop` entry, imports only its own
    modules and renders without an error diagnostic (C10).
 2. The pack's example-site page (`python/examples/site/docs/<group>/<pack>.md`) holds a mockup with the
    `-desktop` example's body and one with the `-running` example's body (C10).
@@ -1467,6 +1466,10 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.23.23 | 2026-12-14 | as built (#151): TC-2 lists every pack of C12 as built, news the last |
+| 0.23.21 | 2026-12-14 | as built (#149): TC-2 lists visi-on among the built packs |
+| 0.23.19 | 2026-12-14 | as built (#147): TC-2 lists perq among the built packs |
+| 0.23.17 | 2026-12-14 | as built (#145): TC-2 lists xerox-alto among the built packs |
 | 0.23.8 | 2026-12-14 | as built (#128): the kde-plasma system examples for KDE Plasma 6 (C42), their tests (TC-2 step 22), the notice by hand (TC-3), and the packs of C12 not built yet (TC-2 step 1) |
 | 0.23.7 | 2026-12-14 | as built (#127): gtk's system examples (C41): GNOME 48 and 49 themselves, the Activities overview with the dash, the desktop with running applications, Calendar and Text Editor, the GNOME foot |
 | 0.23.6 | 2026-12-14 | as built (#126): android's system examples — C40 (new: the Android 16 home screen, the Recents overview with Chrome and Google Maps, Gmail, Google Maps and Messages; the drawn wallpaper and street map, the real Android robot on android, own colour icons under android.* aliases, Google's blue scheme in GoogleApp, no period), TC-2 step 20, TC-3 (android's notice by hand) |
@@ -1531,6 +1534,10 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.23.21 | 2026-12-14 | as built (#149): TC-2 lists visi-on among the built packs |
+| 0.23.19 | 2026-12-14 | as built (#147): TC-2 lists perq among the built packs |
+| 0.23.17 | 2026-12-14 | as built (#145): TC-2 lists xerox-alto among the built packs |
+| 0.23.8 | 2026-12-14 | as built (#128): the kde-plasma system examples for KDE Plasma 6 (C42), their tests (TC-2 step 22), the notice by hand (TC-3), and the packs of C12 not built yet (TC-2 step 1) |
 | 0.23.7 | 2026-12-14 | as built (#127): gtk's system examples (C41): GNOME 48 and 49 themselves, the Activities overview with the dash, the desktop with running applications, Calendar and Text Editor, the GNOME foot |
 | 0.23.6 | 2026-12-14 | as built (#126): android's system examples — C40 (new: the Android 16 home screen, the Recents overview with Chrome and Google Maps, Gmail, Google Maps and Messages; the drawn wallpaper and street map, the real Android robot on android, own colour icons under android.* aliases, Google's blue scheme in GoogleApp, no period), TC-2 step 20, TC-3 (android's notice by hand) |
 | 0.23.5 | 2026-12-14 | as built (#125): swiftui's system examples — C39 (new: the macOS 26 desktop with the Finder, with Safari, Mail and the Finder running, and Mail; the iPhone Home Screen, Messages and Safari; the iPad Home Screen; the drawn wallpapers, the real Apple logo on apple.logo, own colour icons under apple.* aliases, no period), TC-2 step 19, TC-3 (swiftui's notice by hand) |

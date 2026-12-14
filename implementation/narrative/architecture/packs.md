@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.132
+impl_version: 0.3.147
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -1277,6 +1277,120 @@ front of the home folder's Directory View) and `irix-system-manager` (Hardware a
 page also shows the running desktop and System Manager. The stylesheet repeats no
 six-line run of another pack's, so it includes no partial (R-PACK-033.C12).
 
+## Xerox Alto — `shared/packs/xerox-alto/` (R-PACK-036)
+
+The Alto's display, 606 × 808 portrait and one bit deep, with the four programs people know it by. Sizes are read from
+the GUI Gallery's SALTO screenshots (SRC-29#refs), one Alto pixel a point. The dark tokens are a copy of the light ones.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The screen | `AltoScreen` (zstack) | `desktop` is white; the program in it is stretched over it |
+| Executive | `Executive` (card: title, subtitle, `detail:` → `status`), `ExecutiveLine` (text; `output`, `command`, `listing`, `prompt`) | 16 lines of 14 points; the banner's two lines end in hyphens cut off at the edge; `>` and the caret are `::before` and `::after`; a listing's columns are `\t` with `tab-size: 120px` |
+| Neptune | `Neptune`, `NeptuneMessage`, `PanelHeader` (vstacks drawn as grids), `NeptuneButton`, `NeptunePanel` (card), `PanelCount` (labeled), `DirectoryPath`, `FileList`, `FileEntry` | the first button is Start; the frames are `--mkd-grey` on the border box under a transparent border; a panel after another mirrors it; `BEGINNING` and `END` are the list's `::before` and `::after`; `scrollCursor: true` is the role's `withHandle`, its cursor a mask left of the list, which clips with `clip-path` so that the cursor shows |
+| Bravo | `Bravo` (card; the command line by default, `status:` → `subtitle`), `BravoWindow`, `BravoHeading`, `BravoParagraph` | windows share the height equally; one given a height keeps it (`flex-basis: auto`) and leaves the rest to the others; a `Text` inside a paragraph runs on in its line |
+| Smalltalk-76 | `SmalltalkScreen` (zstack), `SmalltalkWindow`, `SmalltalkBrowser` (cards), `BrowserPane`, `BrowserItem`, `CodePane`, `PopUpMenu`, `MenuItem` | the card's header is the tab, its body the framed window; the browser is a grid of four panes over the code pane; a pane's wavy rules are its `::before` and `::after`; the chosen item is inverted, or shaded with the token `shade` (a 25 % dither) when a later window makes the browser inactive (`:has(~ …)`), so the order of the windows is all that says which is active |
+
+`fonts` maps `timesroman` to `body`, `helvetica` to `callout` and `gacha` to `caption2`, whose `data-font` takes the family.
+
+**`one-bit.css`.** The core elements of a black-and-white screen without controls of its own are in the partial
+`_partials/one-bit.css`, over the tokens `ink` and `paper` only: framed boxes, what is chosen inverted, the period rules of
+R-PACK-031 (segmented control, switch, toast, icon words) and charts in halftones. The chart tokens stay black; the
+partial gives a chart its shades and draws it through the dither. A later 1-bit pack includes it, sets `ink` and `paper`, and
+styles its own elements after it.
+
+Traps: braces in a `content` string break the stylesheet's rewriting, so write them `\7b` and `\7d`; a string with two `*`
+reads as Markdown emphasis, so write `\\*`, and a line of `~` as strikethrough. Both screens are `position: relative`, so that
+`.position(x:y:)` counts from their own corner in a `fit` frame too.
+
+Compared in Chromium, light and dark, with the references; the differences are on #144 and #145. `python/examples/site/docs/retro/xerox-alto.md`
+shows Neptune, Bravo, a panel and an inactive browser. The gallery shows `xerox-alto-desktop` (also the conformance case
+`xerox-alto-screen`), `xerox-alto-running` (Bravo), `xerox-alto-executive` and `xerox-alto-smalltalk`. Tests: IT-88.
+
+## PERQ — `shared/packs/perq/` (R-PACK-037)
+
+The PERQ's display, 768 × 1024 portrait and one bit deep, under POS F.1. Sizes are read from the GUI Gallery's pictures
+of PERQemu (SRC-29#refs), one pixel a point. The core elements come from `one-bit.css`; the dark tokens are a copy of the
+light ones.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The command screen | `PerqScreen` (zstack), `TitleLine` (card: title, `system:` → `subtitle`, `time:` → `status`), `ShellLog`, `ShellLine` (text; `output`, `command`, `listing`, `prompt`) | with a `TitleLine` in it the zstack becomes two rows and draws the hairline frame as its `::before`; anything else in it is placed with `.offset(x:y:)` from the display's corner; text is 14 points with `.6px` letter spacing, which makes the 9-point advance, on 13-point lines; `\t` is 20 columns; the prompt is `--mkd-grey` under a `clip-path`; `caret: true` is the role's `withHandle` |
+| The menu | `PopUpMenu` (card), `MenuItem` | the wavy rule is the body's `::before`, the foot with the scroll bar the card's own, the scroll cursor its `::after`; the body hides what a given height cuts off |
+| Windows and boxes | `PosWindow`, `OptionBox`, `ConfirmBox` (cards) | a black header over a hairline frame; choices are `MenuItem` at the left |
+| DP | `DrawingPackage` (zstack), `PerqWindow` (card: title, `grid:` → `status`), `CircuitChip`, `PinRow`, `LogicGate`, `CircuitSymbol`, `Wire` (shapes), `SignalName`, `ButtonLegend`, `StatusLine` | a `Wire` is paper under `mix-blend-mode: difference` in the isolated `ZStack` of the window, so it inverts what it crosses; gates and symbols are ink under an SVG mask whose lines keep one point at any size; `variant: .magnified` doubles only what the stylesheet sizes (pin rows, padding), so the drawing itself is a `struct` that multiplies its coordinates by a scale; the window's border is its padding over `--mkd-grey`; the corner boxes are pseudo-elements; the header lies over the lower border; the legend and the last two status lines find their own place at the foot; letters are 10 points |
+| Pepper | `Pepper`, `PepperStatus`, `PepperField`, `PepperFile`, `PepperLine` | the mode's line is the status's `::before`; the braces round a field are drawn by the stylesheet |
+| Font Editor | `FontEditor`, `FontGrid` (zstacks), `FontPixels` (shape), `FontWidthLine`, `ArrowPad` (shapes), `FontLabels` (hstack), `FontTable` (grid of 15; `.large` gives 45-point rows and a serif face), `FontChar` | a run of pixels is one `FontPixels`, sized and offset in multiples of 8; the base line and its handle are the grid's `::after` |
+
+Traps: the stylesheet is minified without reading strings, so a run of spaces in a `content` string becomes one (write
+`\a0`); import names ignore case, so `Perq` beside `PERQ` fails the test for unique modules; a pack element named like a
+core one (`Chip`) takes it over in the shared examples, hence `CircuitChip`; a core `Text` in an hstack has
+`max-width: max-content`, so a fixed column needs `max-width: none`.
+
+Compared in Chromium, light and dark, with the references; the differences are on #146 and #147.
+`python/examples/site/docs/retro/perq.md` shows the command screen and DP. The gallery shows `perq-desktop` (also the
+conformance case `perq-screen`), `perq-running` (DP), `perq-pepper` and `perq-font-editor`. Tests: IT-89.
+
+## Visi On — `shared/packs/visi-on/` (R-PACK-038)
+
+The IBM PC's CGA screen, 640 × 200 and one bit deep, shown 640 × 400: a pixel is one point wide and two tall. Sizes are
+read from the GUI Gallery's pictures (SRC-29#refs), which are scaled the same way. The core elements come from
+`one-bit.css` with the ink white and the paper black; the parts that are black on white (title, prompt and command
+lines, fields, pop-ups) swap the two on themselves, so everything inside follows. The dark tokens are a copy of the light ones.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Letters | all of the pack's own | 13.3 points of the reader's fixed-width font give the 8-point advance; `--mkd-visi-tall` (1.35) stretches a single line by `scaleY`; a paragraph, which must wrap, is set that much larger in a box that much wider and narrowed by `scaleX`. Shared examples are not stretched |
+| The screen | `VisiOnScreen` (zstack), `GlobalCommands` (card, `message:` → title), `ClosedWindow` (card), `Pointer`, `VisiLogo` (shapes) | the stripes are the token `desktop`; without commands of its own the global line shows the eight as `::after`; closed windows find their place by how many stand before them |
+| Windows | `VisiOnWindow` and the application windows (cards: title, `prompt:` → subtitle, `commands:` → actions), `Command` (menuitem) | the border is inset shadows, three rings when active and one under `data-state="inactive"`; the foot is the card's `::before`, the prompt line moved onto it, default commands its `::after`; the V is the header's `::before` through `--mkd-visi-logo` |
+| Services, Archives, Help | `ServiceItem`, `ArchiveItem` (`kind:` → subtitle, `date:` → detail), `HelpTopic` (listitems) | fixed columns of 8-point characters; the path (`path:` → status) lies over the body's first line |
+| Word | `WordWindow`, `WordStatus` (hstack), `Ruler`, `WordParagraph` (text), `WordText` (vstack) | the margins are backgrounds under the text's padding, the paragraph mark each paragraph's `::before` in the right one; a paragraph's right padding keeps its lines to the ruler's 520 points |
+| Calc | `CalcWindow`, `CalcSheet` (spreadsheet; `cell:` → selection, `entry:` → formula) | the core table with its formula line moved to the foot, laid out wider and narrowed; a label overflows when the next cell is empty (`:has(+ :empty)`) and spaces are kept, so `"       Q1"` stands over its figures. `columnWidths:` would be narrowed with the table, so it gives 1/1.35 of the points asked for |
+| Graph | `GraphWindow` | around any core chart: the series colours `--mkd-chart-n` are `url()` fills of an SVG pattern with white as fallback, lines are set back to the ink, the legend's swatches are gradients. On a line chart each `circle` grows to 14 points and is filled with a pattern holding its series' symbol, the swatch shows it as an image. The value axis is made of the core grid: each line keeps a dash of 5 points, and the lowest, 400 points thick with a dash of 1.2 and clipped to the plot, is the upright. In a `GraphWindow` the lines, areas and names are narrowed to 88 % about the middle, clear of the axis |
+
+Traps: a card's `commands:` is drawn only as a closure, a string is ignored; the space after `\a0` in a `content` string
+belongs to the escape, so it is written again for a second one; an `url()` fill works only as a data URL with a fragment;
+the clip of the value axis is in percent of the core plot's 360 × 200, so a `chartHeight:` of its own puts its ends slightly off.
+
+Compared in Chromium, light and dark, with the pictures; the differences are on #148 and #149.
+`python/examples/site/docs/retro/visi-on.md` shows the desktop and the running applications. The gallery shows `visi-on-desktop`
+(also the conformance case `visi-on-screen`), `visi-on-running`, `visi-on-word` and `visi-on-calc`. Tests: IT-90.
+
+## Sun NeWS — `shared/packs/news/` (R-PACK-039)
+
+The 1152 × 900 colour screen of a Sun-3 under NeWS 1.1. Sizes are read from the pixels of the reference capture, the clock
+from the source of `roundclock` and the items from the manual's figures (SRC-30#refs). The pack does not include
+`one-bit.css`, which is for black-and-white screens. The dark tokens are a copy of the light ones; `period.palette` is
+written 25 rows of nine in `pack.json`, one row for each red and blue.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The screen | `NewsDesktop` (canvas), `LiteIcon` (label) | a flex row along the bottom for icons and `.closed()` windows; everything else, and an icon with an `.offset` (its style holds `translate(`), is absolute at the top left corner |
+| Windows | `LiteWindow`, `ScrollWindow`, `Console`, `LoadAverage`, `ColorCube`, `Backgammon` (cards with `kind: window`), `Terminal` (code) | the border is 14 points of padding; the header lies over it, the close control is `::before`, the stretch control `::after`, both SVG backgrounds of the same drawings as the glyphs. A card without children has no body, so the header's `::before` is the client outline. Scroll bars are one `::after` of 22 backgrounds; `data-variant="end"` moves the vertical thumb |
+| Menus | `LiteMenu`, `RootMenu` (menus), `MenuItem` (menuitem) | a menu with a title is an item of its parent (the core trigger restyled) and its pop-up is absolute; an empty `RootMenu` shows its seven items as `::before` |
+| The clock | `RoundClock` (canvas; `hour:` → `level`, `minute:` → `side`) | the two values arrive as `data-level` and `data-side`; a rule per hour and per digit of the minute sets custom properties, from which the hands' `rotate` is computed. Face and rim are radial gradients, the hands `clip-path` polygons |
+| Backgammon | `BackgammonPanel` (hstack), `BackgammonBoard` (card: the players → title, subtitle), `BackgammonPoint` (badge; `size` is the number of pieces) | the title and subtitle hold a player and the score; a zero-height `Divider()` starts the panel's message lines; a grid of fifteen columns of 40 points; each point is a conic gradient, its pieces a repeated radial one as high as their number |
+| The items | `ItemPanel`, `LiteButton`, `CycleItem`, `ArrayItem`, `SliderItem`, `TextItem`, `MessageItem` | core controls restyled; the slider's value is anchored to its thumb (CSS anchor positioning) |
+
+Traps: shared controls have the same look as the toolkit's items, except that a segmented control keeps the radio mark
+R-PACK-031.C5 asks for. A closed window needs `isolation: isolate`, or its picture covers the windows over it. The core dims what a
+terminal prints (`.mkd-code__out`) and indents its lines, so `Terminal` sets both back; after an empty last line, as a program
+leaves it, its cursor stands at the edge. A core `Shape` in a `ZStack` higher than it stands at the top, not in the middle
+(`align-self: stretch` with a height of its own), so `news-terminal` centres its circles between two `Spacer()`s. The period
+filter's dither has the amplitude of the channel with most levels (green, nine), so the five levels of red and blue are
+dithered at half their step; this is the filter's own behaviour for every palette of unequal levels.
+
+Compared in Chromium, light and dark, with the capture and the manuals; the differences are on #150 and #151.
+`python/examples/site/docs/retro/news.md` shows the desktop and the running applications. The gallery shows `news-desktop` (also the
+conformance case `news-screen`), `news-running`, `news-backgammon` and `news-terminal`. Tests: IT-91.
+
+## Salesforce Lightning — `shared/packs/slds/` (R-PACK-034)
+
+The first pack that shows a vendor's own icon files; it has [its own page](slds.md).
+
+## Atlassian — `shared/packs/atlassian/` (R-PACK-035)
+
+Every icon and logo drawn for the pack; it has [its own page](atlassian.md).
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -1342,3 +1456,13 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.130 | 2026-12-14 | Android itself section: the android system examples for Android 16, the Android robot on `android`, the drawn wallpaper and street map, the home screen, the Recents overview and the blue scheme of Google's apps in the partial `android-system.css`, own icons under `android.*` aliases, no period; the trademark paragraph names android's logos (#126) |
 | 0.3.131 | 2026-12-14 | GNOME itself section: the gtk system examples for GNOME 48 and 49, the GNOME foot on `gnome`, the drawn wallpaper, the top bar, the Activities overview with the dash, the windows and the parts of Files, Text Editor and Calendar in the partial `gnome-system.css`, own icons under `gnome.*` aliases, no period; the trademark paragraph names the foot (#127) |
 | 0.3.132 | 2026-12-14 | KDE Plasma itself section: the kde-plasma system examples for Plasma 6, the Plasma and KDE logos, the drawn wallpaper, the floating panel, Kickoff, the Breeze windows and the parts of Dolphin, Kate and KMail in the partial `plasma-system.css`, own icons under `kde.*` aliases, no period; the trademark paragraph names the logos (#128) |
+| 0.3.136 | 2026-12-14 | `slds`, on [its own page](slds.md) (#140) |
+| 0.3.138 | 2026-12-14 | `atlassian`, on [its own page](atlassian.md); a pack's own glyph of a built-in icon is drawn under every alias of it (#142) |
+| 0.3.140 | 2026-12-14 | `xerox-alto` and the partial `one-bit` (#144) |
+| 0.3.141 | 2026-12-14 | `xerox-alto`: the Bravo, Executive and Smalltalk-76 examples; Smalltalk-76 as the reference shows it (#145) |
+| 0.3.142 | 2026-12-14 | `perq`, the command screen and the elements of DP, Pepper and the Font Editor (#146) |
+| 0.3.143 | 2026-12-14 | `perq`: the DP, Pepper and Font Editor examples; wires, gates, the magnified window, the width line and the four arrows (#147) |
+| 0.3.144 | 2026-12-14 | `visi-on`: the desktop, Services and Archives, and the elements of Word, Calc and Graph (#148) |
+| 0.3.145 | 2026-12-14 | `visi-on`: the Word, Graph and Calc examples; the symbols of a line chart, the value axis, Archives at its full width (#149) |
+| 0.3.146 | 2026-12-14 | `news`: the desktop, the Lite toolkit's windows, menus and items, the clock, Backgammon and the Color Cube (#150) |
+| 0.3.147 | 2026-12-14 | `news`: the running applications, Backgammon and psterm examples; the terminal's text from its edge, the panel's message lines (#151) |

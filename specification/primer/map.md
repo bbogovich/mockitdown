@@ -43,7 +43,7 @@ ADR-22 | decisions | active | 0.12.12 r4 | ADR.3 | The edit-mode rendering exist
 ADR-23 | decisions | active | 0.12.12 r1 | ADR.3 | TypeScript releases under their own tags, as GitHub release assets
 ADR-24 | decisions | active | 0.12.12 r2 | ADR.2 | An import map of named libraries replaces import directories
 ADR-25 | decisions | active | 0.16.0 r0 | ADR.2 | System packs degrade shared examples by period rules, with per-pack variants
-ADR-26 | decisions | active | 0.21.0 r0 | ADR.2 | Vendor artwork follows each design system's licence
+ADR-26 | decisions | active | 0.24.0 r1 | ADR.2 | Vendor artwork follows each design system's licence
 ADR-3 | decisions | active | 0.12.11 r2 | ADR.1 | Integrate as a Python-Markdown extension and a superfences fence, without a MkDocs plugin
 ADR-4 | decisions | active | 0.12.11 r3 | ADR.1 | Packs are data mapped onto a fixed set of render roles
 ADR-5 | decisions | active | 0.12.11 r2 | ADR.1 | Static CSS replicas, no framework runtime, no scripts, no network
@@ -80,7 +80,7 @@ R-ASSET-001 | requirements | active | 0.12.7 r1 | ASSET.1 | Classifying image re
 R-ASSET-002 | requirements | active | 0.12.7 r1 | ASSET.1 | Finding local images
 R-ASSET-003 | requirements | active | 0.2.0 r0 | ASSET.1 | Embedding local images
 R-ASSET-004 | requirements | active | 0.12.7 r2 | ASSET.1 | Image-bearing attributes
-R-ASSET-005 | requirements | active | 0.12.7 r1 | ASSET.1 | Built-in icons
+R-ASSET-005 | requirements | active | 0.23.14 r2 | ASSET.1 | Built-in icons
 R-CLI-001 | requirements | active | 0.12.8 r1 | CLI.1 | Commands
 R-CLI-002 | requirements | active | 0.12.8 r4 | CLI.1 | Rendering options on the command line
 R-CLI-003 | requirements | active | 0.12.8 r1 | CLI.1 | render
@@ -153,7 +153,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.23.8 r43 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.23.23 r47 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -179,12 +179,12 @@ R-PACK-030 | requirements | active | 0.19.17 r2 | PACK.1 | User guide: installat
 R-PACK-031 | requirements | active | 0.19.25 r2 | PACK.5 | Period-faithful examples in system packs
 R-PACK-032 | requirements | active | 0.23.1 r2 | PACK.5 | NLS faithful to the 1968 demonstration
 R-PACK-033 | requirements | active | 0.23.1 r3 | PACK.5 | SGI IRIX pack
-R-PACK-034 | requirements | active | 0.21.0 r0 | PACK.5 | Salesforce Lightning Design System 2 pack
-R-PACK-035 | requirements | active | 0.21.0 r0 | PACK.5 | Atlassian Design System pack
-R-PACK-036 | requirements | active | 0.23.1 r1 | PACK.5 | Xerox Alto pack
-R-PACK-037 | requirements | active | 0.23.1 r1 | PACK.5 | PERQ pack
-R-PACK-038 | requirements | active | 0.23.1 r1 | PACK.5 | Visi On pack
-R-PACK-039 | requirements | active | 0.23.1 r1 | PACK.5 | Sun NeWS pack
+R-PACK-034 | requirements | active | 0.24.1 r4 | PACK.5 | Salesforce Lightning Design System 2 pack
+R-PACK-035 | requirements | active | 0.24.2 r4 | PACK.5 | Atlassian Design System pack
+R-PACK-036 | requirements | active | 0.23.17 r3 | PACK.5 | Xerox Alto pack
+R-PACK-037 | requirements | active | 0.23.19 r3 | PACK.5 | PERQ pack
+R-PACK-038 | requirements | active | 0.23.21 r3 | PACK.5 | Visi On pack
+R-PACK-039 | requirements | active | 0.23.23 r3 | PACK.5 | Sun NeWS pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup
@@ -200,7 +200,7 @@ R-REND-012 | requirements | active | 0.8.3 r2 | REND.2 | Charts
 R-REND-013 | requirements | active | 0.15.2 r4 | REND.1 | Rows without overlap
 R-REND-014 | requirements | active | 0.10.7 r2 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.12.11 r3 | REPO.1 | Repository layout
-R-REPO-002 | requirements | active | 0.13.7 r9 | REPO.1 | Shared assets are the single source
+R-REPO-002 | requirements | active | 0.23.12 r10 | REPO.1 | Shared assets are the single source
 R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant after the move
 R-REPO-004 | requirements | active | 0.19.15 r12 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
