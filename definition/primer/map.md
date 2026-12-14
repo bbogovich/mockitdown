@@ -3,7 +3,7 @@
 id | kind | status | version r# | page | title
 ---|---|---|---|---|---
 F-1 | requirements | active | 0.2.0 r0 | FEAT.1 | Mockups in Markdown fenced blocks
-F-10 | requirements | active | 0.6.0 r1 | FEAT.2 | Devices, frames and chrome
+F-10 | requirements | active | 0.24.0 r2 | FEAT.2 | Devices, frames and chrome
 F-11 | requirements | active | 0.11.1 r1 | FEAT.2 | Documentation-site integration
 F-12 | requirements | active | 0.9.0 r1 | FEAT.2 | Diagnostics and strict builds
 F-13 | requirements | active | 0.2.0 r0 | FEAT.2 | Command-line tool
@@ -17,7 +17,7 @@ F-2 | requirements | active | 0.9.0 r1 | FEAT.1 | SwiftUI-syntax notation
 F-20 | requirements | active | 0.23.1 r7 | FEAT.3 | Infinite canvas of named mockups
 F-21 | requirements | active | 0.9.0 r0 | FEAT.3 | Structural editing of mockup source
 F-22 | requirements | active | 0.23.1 r2 | FEAT.3 | Designer demo and help on the published site
-F-3 | requirements | active | 0.23.1 r12 | FEAT.1 | Framework design packs
+F-3 | requirements | active | 0.24.0 r13 | FEAT.1 | Framework design packs
 F-4 | requirements | active | 0.13.0 r3 | FEAT.1 | Custom reusable components
 F-5 | requirements | active | 0.2.0 r0 | FEAT.1 | Embedded external assets
 F-6 | requirements | active | 0.2.0 r0 | FEAT.1 | Element identifiers and the Elements table

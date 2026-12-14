@@ -1,0 +1,8 @@
+**Requirement.** Mac Catalyst pack (F-3.C20, SRC-31).
+
+**Rationale.** A team that ships its iPad app on the Mac must choose between the two idioms, and the choice changes every
+control and size. The pack shows both from one source.
+
+**The scale.** Apple documents 77 % for the iPad idiom (SRC-31#refs).
+
+Built in one issue: most of the drawing is the `swiftui` pack's.

@@ -1,6 +1,6 @@
 ---
 title: "Features: authoring"
-def_version: 0.23.1
+def_version: 0.24.0
 status: approved
 updated: 2026-12-14
 page_id: FEAT.1
@@ -115,6 +115,10 @@ applications on that system, so its examples show the system as people used it: 
 the desktop with applications running (C16), nothing the system could not have drawn (C17, and for
 the 1968 NLS, C18), and the real logos and icons with a trademark notice, as design libraries for
 Figma and Sketch do (C19). This reverses the earlier rule of neutral glyphs (ADR-16).
+
+**The roadmap's packs (SRC-31).** The example site listed the packs that would add the most next; the developer asked for all
+of them. Frameworks with two looks, Ionic and Catalyst, show both from one source (AC16), because choosing between the
+looks is what a mockup of such an app is for.
 
 **F-3.UC-1 — Show the same screen in the target framework**
 
@@ -292,6 +296,7 @@ elements the pack inherits.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.24.0 | 2026-12-14 | the packs of the roadmap page (SRC-31): C20, C21 and AC16 new; C2, C6, C16 and AC5 name them |
 | 0.23.1 | 2026-12-14 | definition audit (#163): F-3 AC4 measurable from test_swiftui_controls, requires F-10; F-20 and F-22 require F-18 (templates and Gallery tab) |
 | 0.23.0 | 2026-12-14 | SRC-30 (#150): a retro pack for Sun NeWS — C13 and AC8 name it; the prose records that Visi On was asked for after all |
 | 0.22.0 | 2026-12-09 | SRC-29 (#144, #146, #148): retro packs for the Xerox Alto, the PERQ (POS) and VisiCorp Visi On — C13 and AC8 name them |
@@ -309,6 +314,7 @@ AC9 added for C9 |
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Ant Design has shipped; the roadmap page now names the next packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.23.1 | 2026-12-14 | definition audit (#163): F-3 AC4 measurable from test_swiftui_controls, requires F-10; F-20 and F-22 require F-18 (templates and Gallery tab) |
 | 0.23.0 | 2026-12-14 | SRC-30 (#150): a retro pack for Sun NeWS — C13 and AC8 name it; the prose records that Visi On was asked for after all |
 | 0.22.0 | 2026-12-09 | SRC-29 (#144, #146, #148): retro packs for the Xerox Alto, the PERQ (POS) and VisiCorp Visi On — C13 and AC8 name them |
 | 0.21.0 | 2026-11-29 | C2 names the Salesforce Lightning Design System 2 and the Atlassian Design System packs (#140, #142; SRC-28) |

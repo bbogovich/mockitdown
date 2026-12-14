@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.24.5
+spec_version: 0.25.0
 status: draft
 updated: 2026-12-14
 page_id: PACK.5
@@ -1530,6 +1530,62 @@ repository, and records only that none is equal (C3).
 
 ---
 
+### R-PACK-040 — Classic AppKit pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-DEV-009
+
+**Requirement.** Classic AppKit pack (F-3.C21, SRC-31).
+
+**Rationale.** Many Mac applications still support macOS 13 to 15, and AppKit has controls SwiftUI has no name for:
+sortable table views, outline views, source lists, token fields, rule editors, the browser. The `swiftui` pack draws
+macOS 26 only.
+
+**Why Sonoma.** It is the middle release of the three; Ventura and Sequoia differ from it in details a mockup seldom
+shows.
+
+Built in two issues: the pack with `appkit-desktop`, then `appkit-running`, the mimics and the shared examples.
+
+**R-PACK-040.TC-1 — The pack, automated**
+
+1. `AppKitClassicPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+   and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
+   WCAG 2.2 AA in light and dark where a clause asks it.
+2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Desktop group directly after `fluent` (R-PACK-008.TC-1), the
+   example site has its page, and the roadmap page no longer lists it.
+3. Browser test, light and dark: `appkit-desktop` shows the parts its clause names, in the pack's tokens, requests nothing from
+   the network and does not overflow; the conformance case `appkit-desktop` exists and both variants match it.
+
+**R-PACK-040.TC-2 — The pack's examples**
+
+The gallery's Examples tab for the pack lists `appkit-desktop`, `appkit-running`, `appkit-mail`, `appkit-xcode` and `appkit-settings` before the shared examples, each rendering without a diagnostic
+and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
+renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+
+**R-PACK-040.TC-M1 — The pack looks like the original**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark) beside screenshots of macOS 14 and the macOS sections of the Human Interface Guidelines, and record any difference on the issue as a finding (fixed in the same issue, or a follow-up bug
+citing the clause).
+
+**Realizes.** F-3 · **Decisions.** ADR-16, ADR-26
+
+| | Statement |
+|---|---|
+| C1 | The pack `appkit-classic` MUST imitate macOS before Liquid Glass, as macOS 14 Sonoma draws it, with `framework` naming "AppKit · macOS 13 to 15", `version` "macOS 14", and the import modules `AppKit`, `Cocoa` and `AppKitClassic`, listed in the Desktop group (R-PACK-012.C5). |
+| C2 | Its default device MUST be `desktop` with chrome `macos`, drawn as macOS 14's window: corners of 10 points, the traffic lights, a unified title bar and toolbar whose items are plain icons without capsules, a hairline below it, and the translucent menu bar (R-DEV-009) when asked for; no Liquid Glass anywhere. |
+| C3 | Its tokens MUST give macOS 14's system colours, its control sizes (a 22-point regular control, 13-point body text in the system font) and its materials (sidebar, menu, popover) in light and dark; the accent colour MUST be the system blue, and a control MUST have a filled, inactive-window form (`.inactive()`). |
+| C4 | The pack MUST offer AppKit's controls under their class names over existing roles, at least: `NSWindow`, `NSToolbar`, `NSToolbarItem`, `NSSplitView`, `NSSourceList`, `NSOutlineView`, `NSOutlineItem`, `NSTableView`, `NSTableColumn`, `NSTableRow`, `NSBox`, `NSTabView`, `NSTabViewItem`, `NSButton` (push, default, help, disclosure, gradient, bevel), `NSSwitch`, `NSPopUpButton`, `NSPullDownButton`, `NSComboBox`, `NSSegmentedControl`, `NSSearchField`, `NSTokenField`, `NSSecureTextField`, `NSTextField`, `NSTextView`, `NSStepper`, `NSSlider` (linear, with ticks, circular), `NSLevelIndicator`, `NSProgressIndicator`, `NSColorWell`, `NSDatePicker`, `NSPathControl`, `NSRuleEditor`, `NSBrowser`, `NSPopover`, `NSAlert`, `NSSheet`, `NSPanel`, `NSInspector`, `NSMenu`, `NSMenuItem`, `NSStatusItem`, `NSImageView`, `NSVisualEffectView`, `NSScroller`. |
+| C5 | `NSTableView` MUST show sortable column headers with the sort indicator on the sorted column, alternating rows when asked for, and the selected rows in the accent colour; `NSOutlineView` MUST show disclosure triangles and indented levels; `NSSourceList` MUST show grey section titles over rows with tinted icons and a rounded selection. |
+| C6 | `NSSheet` MUST hang over its dimmed window from below the title bar with the Sonoma sheet's rounded corners, `NSAlert` MUST be the narrow centred alert with the application's icon, and `NSInspector` MUST be a trailing column separated by a hairline. |
+| C7 | The pack MUST be an operating-system pack (R-PACK-008.C10, C12): its examples, each a pattern with `"packs": ["appkit-classic"]`, MUST be `appkit-desktop` (the Sonoma desktop: menu bar, drawn wallpaper, Dock, a disk and a Finder window in list view), `appkit-running` (the same desktop with a text editor and a music library window, one active), and the application mimics `appkit-mail` (a three-column mail window with its toolbar), `appkit-xcode` (a code editor with navigator, editor and inspector) and `appkit-settings` (System Settings with its sidebar); application content is invented (ADR-16.C2), and its example-site page MUST show the first two. |
+| C8 | Icons of the system and its applications MUST be drawn in the repository (ADR-16.D4, SRC-31#licences), the Apple logo on the Apple menu, and the pack MUST declare a `trademarks` notice naming every mark it draws. |
+| C9 | Rules shared with `swiftui`, `aqua` or another pack MUST come from a stylesheet partial (R-PACK-018.C9). |
+| C10 | Every element of C4 whose generic sample would show nothing of its job MUST have a `sample`, and the conformance corpus MUST hold the case `appkit-desktop`. |
+| V1 | The same mockup in `appkit-classic` and in `swiftui` at `desktop` shows Sonoma's window and controls in the first and macOS 26's in the second. |
+
+---
+
 ### R-PACK-036 — Xerox Alto pack
 
 **Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001
@@ -1620,6 +1676,59 @@ any difference in the issue as a finding (fixed in the same issue, or a follow-u
 | C12 | No logo MUST be drawn, since the Alto's software showed none (ADR-16), and the pack MUST declare the `trademarks` notice "Xerox and Alto are trademarks of Xerox Corporation." (R-PACK-008.C11, C13). |
 | C13 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9; the core elements of a 1-bit screen from `one-bit`), and the conformance corpus MUST hold a case `xerox-alto-screen` rendering `xerox-alto-desktop` with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file. |
 | V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, its examples paint only black and white, and they are faithful to the Alto's Neptune, Bravo, Executive and Smalltalk-76. |
+
+---
+
+### R-PACK-041 — Mac Catalyst pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-003, R-DEV-010
+
+**Requirement.** Mac Catalyst pack (F-3.C20, SRC-31).
+
+**Rationale.** A team that ships its iPad app on the Mac must choose between the two idioms, and the choice changes every
+control and size. The pack shows both from one source.
+
+**The scale.** Apple documents 77 % for the iPad idiom (SRC-31#refs).
+
+Built in one issue: most of the drawing is the `swiftui` pack's.
+
+**R-PACK-041.TC-1 — The pack, automated**
+
+1. `CatalystPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+   and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
+   WCAG 2.2 AA in light and dark where a clause asks it.
+2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Desktop group directly after `appkit-classic` (R-PACK-008.TC-1), the
+   example site has its page, and the roadmap page no longer lists it.
+3. Browser test, light and dark: `catalyst-mac-idiom` shows the parts its clause names, in the pack's tokens, requests nothing from
+   the network and does not overflow; the conformance case `catalyst-mac-idiom` exists and both variants match it.
+4. Browser test: one screen in both idioms has C3's sizes and controls, and C5's toolbar placement with and without
+   `NSToolbar`.
+
+**R-PACK-041.TC-2 — The pack's examples**
+
+The gallery's Examples tab for the pack lists `catalyst-mac-idiom`, `catalyst-ipad-idiom` and `catalyst-settings` before the shared examples, each rendering without a diagnostic
+and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
+renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+
+**R-PACK-041.TC-M1 — The pack looks like the original**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark) beside the *Mac Catalyst* page of the Human Interface Guidelines and its pictures of both idioms, and record any difference on the issue as a finding (fixed in the same issue, or a follow-up bug
+citing the clause).
+
+**Realizes.** F-3 · **Decisions.** ADR-16
+
+| | Statement |
+|---|---|
+| C1 | The pack `catalyst` MUST extend `swiftui` and imitate apps built with Mac Catalyst on macOS 26, with `framework` naming "Mac Catalyst · UIKit on macOS 26", `version` "macOS 26", and the import modules `MacCatalyst`, `Catalyst` and `UIKit`, listed in the Desktop group. |
+| C2 | Its default device MUST be `desktop` with chrome `macos`, and it MUST offer the same source in both idioms: the Mac idiom by default, and the iPad idiom for the element or screen carrying `.userInterfaceIdiom(.pad)`. |
+| C3 | In the iPad idiom the interface MUST be drawn as iPadOS draws it, controls included, scaled to 77 % (17-point body text at 13.09 points); in the Mac idiom it MUST be drawn at 100 % with the Mac's controls: push buttons, pop-up buttons and check boxes in place of capsules, menus and switches, and 13-point body text. |
+| C4 | The pack MUST add UIKit's names over existing roles, at least: `UINavigationController`, `UINavigationBar`, `UISplitViewController`, `UITabBarController`, `UITableView` (plain, grouped, inset grouped), `UITableViewCell`, `UICollectionView`, `UICollectionViewCell`, `UIButton`, `UISwitch`, `UISlider`, `UIStepper`, `UISegmentedControl`, `UIPageControl`, `UITextField`, `UITextView`, `UISearchBar`, `UILabel`, `UIImageView`, `UIStackView`, `UIProgressView`, `UIActivityIndicatorView`, `UIDatePicker`, `UIPickerView`, `UIColorWell`, `UIAlertController` (alert and action sheet), `UIMenu`, `UIToolbar` and `NSToolbar`. |
+| C5 | With `NSToolbar` in the window, the navigation bar's title and items MUST move to the Mac's unified toolbar; without it the navigation bar MUST stay inside the window below the title bar, as a Catalyst app without a toolbar shows it. |
+| C6 | The gallery MUST show the pack's own examples before the shared ones, each a pattern with `"packs": ["catalyst"]`: `catalyst-mac-idiom` (a recipes app with a sidebar, a list and a detail in the Mac idiom), `catalyst-ipad-idiom` (the same app and data in the iPad idiom) and `catalyst-settings` (a Mac preferences window of a Catalyst app); content is invented, and the example-site page MUST show the first two one after the other and say how they differ. |
+| C7 | The pack's rules MUST add to the inherited ones without repeating them (R-PACK-018.C9), it MUST inherit or extend the `trademarks` notice of `swiftui`, every new element whose generic sample would show nothing of its job MUST have a `sample`, and the conformance corpus MUST hold the case `catalyst-mac-idiom`. |
+| V1 | The same screen carrying and not carrying `.userInterfaceIdiom(.pad)` shows a switch at 77 % in the first and a check box at 100 % in the second. |
 
 ---
 
@@ -1737,6 +1846,58 @@ any difference in the issue as a finding (fixed in the same issue, or a follow-u
 
 ---
 
+### R-PACK-042 — Fluent UI React v9 pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018
+
+**Requirement.** Fluent UI React v9 pack (F-3.C20, SRC-31).
+
+**Rationale.** Office add-ins and Teams apps are web pages built with Fluent UI React, whose density, radii and themes
+differ from WinUI's, which the `fluent` pack draws. It extends `base`, not `fluent`: the component names and nearly all rules
+differ.
+
+Built in two issues: the pack with `fluent-web-teams-tab`, then the other examples and the shared ones.
+
+**R-PACK-042.TC-1 — The pack, automated**
+
+1. `FluentWebPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+   and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
+   WCAG 2.2 AA in light and dark where a clause asks it.
+2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after `atlassian` (R-PACK-008.TC-1), the
+   example site has its page, and the roadmap page no longer lists it.
+3. Browser test, light and dark: `fluent-web-teams-tab` shows the parts its clause names, in the pack's tokens, requests nothing from
+   the network and does not overflow; the conformance case `fluent-web-teams-tab` exists and both variants match it.
+
+**R-PACK-042.TC-2 — The pack's examples**
+
+The gallery's Examples tab for the pack lists `fluent-web-teams-tab`, `fluent-web-office-addin` and `fluent-web-admin` before the shared examples, each rendering without a diagnostic
+and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
+renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+
+**R-PACK-042.TC-M1 — The pack looks like the original**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark) beside Fluent UI React's component documentation (https://react.fluentui.dev), and record any difference on the issue as a finding (fixed in the same issue, or a follow-up bug
+citing the clause).
+
+**Realizes.** F-3 · **Decisions.** ADR-16, ADR-26
+
+| | Statement |
+|---|---|
+| C1 | The pack `fluent-web` MUST imitate Microsoft's Fluent UI React v9, the web form of Fluent 2, with `framework` naming it, `version` "9", and the import modules `FluentWeb`, `FluentUIReact` and `FluentReactComponents` (`FluentUI` stays the `fluent` pack's), listed in the Web group. |
+| C2 | Its default device MUST be `desktop` with chrome `browser`; `phone` MUST use chrome `ios`. |
+| C3 | Its tokens MUST be Fluent UI's web light and web dark themes (neutral, brand and status colours, radii of 2, 4, 6 and 8 points, the six shadows, the type ramp with a 14-point body in the Segoe UI stack), taken from `@fluentui/tokens`; the modifier `.theme(.teams)` on the screen MUST switch to the Teams light or dark theme and its brand ramp. A pack-wide contrast of WCAG 2.2 AA (4.5:1 for text, 3:1 for large text) MUST hold in light and dark, except where the kit itself falls short, which the implementation page then records. |
+| C4 | The pack MUST offer the kit's components under their own names over existing roles, at least: `FluentProvider`, `Button` (primary, outline, subtle, transparent; small, medium, large), `CompoundButton`, `SplitButton`, `MenuButton`, `ToggleButton`, `Toolbar`, `ToolbarButton`, `Input`, `SearchBox`, `Textarea`, `Field`, `Combobox`, `Dropdown`, `Option`, `Checkbox`, `RadioGroup`, `Radio`, `Switch`, `Slider`, `SpinButton`, `DatePicker`, `TagPicker`, `Tag`, `InteractionTag`, `Avatar`, `AvatarGroup`, `Persona`, `PresenceBadge`, `Badge`, `CounterBadge`, `Card`, `CardHeader`, `CardFooter`, `DataGrid`, `Table`, `List`, `Tree`, `TreeItem`, `Accordion`, `AccordionItem`, `TabList`, `Tab`, `Nav`, `NavItem`, `NavDrawer`, `Drawer`, `Breadcrumb`, `Dialog`, `Popover`, `TeachingPopover`, `Menu`, `MenuItem`, `MessageBar`, `Toast`, `Tooltip`, `ProgressBar`, `Spinner`, `Skeleton`, `Divider`, `Link`, `Image`, `Rating`, `Carousel`, and the surfaces `TeamsShell` (the Teams application's rail and title bar), `OfficeShell` (an Office application's ribbon and document) and `TaskPane`; each whose generic sample would show nothing of its job MUST have a `sample`. |
+| C5 | The icons the core vocabulary and the pack's examples name MUST be Fluent System Icons (regular and filled), copied unchanged from its package under its licence (MIT, SRC-31#licences) and drawn as masks coloured by the stylesheet; a core name the set has no icon for MUST keep the shared glyph. The copied files MUST keep their licence text beside them, both packages MUST carry it, and nothing MUST be fetched at run time (ADR-16.D4). |
+| C6 | `TeamsShell` and `OfficeShell` MUST draw the application's mark, and the pack MUST declare a `trademarks` notice naming Microsoft, Fluent, Teams, Office and the applications whose marks it draws. |
+| C7 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern with `"packs": ["fluent-web"]`: `fluent-web-teams-tab` (a project tab inside Teams: the rail, the channel header and tabs, a data grid with presence badges), `fluent-web-office-addin` (a task pane add-in beside a document) and `fluent-web-admin` (an administration page with a navigation drawer, a command toolbar, message bars and a data grid); application content is invented (ADR-16.C2), the example-site page MUST show the first two, and every shared example MUST render in the pack without a diagnostic, its controls in the kit's style. |
+| C8 | Rules shared with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
+| C9 | A control MUST keep Fluent's web forms where they differ from WinUI's (`fluent`): the darker bottom stroke of a focused input as a 2-point brand underline, a selected tab's brand underline, a 32-point medium control; and the conformance corpus MUST hold the case `fluent-web-teams-tab`. |
+| V1 | The same `Button`, `Input` and `TabList` in `fluent-web` and their counterparts in `fluent` differ as C9 says. |
+
+---
+
 ### R-PACK-038 — Visi On pack
 
 **Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001
@@ -1849,6 +2010,62 @@ any difference in the issue as a finding (fixed in the same issue, or a follow-u
 | C11 | The pack MUST declare its period (R-PACK-031): `palette` black and white, the same in both appearances; `icons` mapping only the shared icons Visi On drew a counterpart for (the pointer, the help topic's triangle and the arrows) to the pack's own glyphs (`visiLogo`, `pointer`, `triangle`, `arrowRight`, `arrowLeft`, `arrowUp` and `arrowDown`), filled with the current colour; `iconFallback` `"text"`; `imagery` `"dither-1bit"`; charts in white lines and hatching on black, as Visi On Graph drew them: an upright value axis with a short tick at each value and no grid, and each point of a line under its series' symbol, an upright cross for the first and a star for the second, which the legend repeats on a piece of the line; and every shared example of `shared/patterns/` shown in Visi On's forms with no variant or omission (R-PACK-031.C6): a segmented control as a command line of framed words, each after a small square mark (R-PACK-031.C5), with the chosen command inverted, a switch as a framed field inverted when on, a search field as a white field, a toast as a framed message line in the middle of the screen, avatars, tags, chips, calendar events, banners and message bubbles as white-framed boxes (mine inverted), and an icon-only button whose icon is written as its word as a command. |
 | C12 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `visi-on-screen` rendering `visi-on-desktop` with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file. |
 | V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, its examples paint only black and white with the V on every window, and they are faithful to Visi On 1.0. |
+
+---
+
+### R-PACK-043 — Ionic pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-DEV-001
+
+**Requirement.** Ionic pack (F-3.C20, SRC-31).
+
+**Rationale.** An Ionic app ships one source that looks native on both phones. Its two modes are chosen by the platform, so
+the pack lets the device form choose them, and shows both from one block's text.
+
+**Group.** Its default device is a phone, so it is listed with the mobile packs (R-PACK-012.C5), although the roadmap page
+listed it under Web.
+
+Built in two issues: the pack with both `ionic-tabs-*` examples, then `ionic-split-pane` and the shared examples.
+
+**R-PACK-043.TC-1 — The pack, automated**
+
+1. `IonicPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+   and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
+   WCAG 2.2 AA in light and dark where a clause asks it.
+2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Mobile group directly after `android` (R-PACK-008.TC-1), the
+   example site has its page, and the roadmap page no longer lists it.
+3. Browser test, light and dark: `ionic-tabs-ios` shows the parts its clause names, in the pack's tokens, requests nothing from
+   the network and does not overflow; the conformance case `ionic-tabs-ios` exists and both variants match it.
+4. Browser test: one source at `phone` and `phone-android` draws the differences C9 names, and `.mode(_:)` overrides the
+   form.
+
+**R-PACK-043.TC-2 — The pack's examples**
+
+The gallery's Examples tab for the pack lists `ionic-tabs-ios`, `ionic-tabs-md` and `ionic-split-pane` before the shared examples, each rendering without a diagnostic
+and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
+renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+
+**R-PACK-043.TC-M1 — The pack looks like the original**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark) beside Ionic's component documentation in both modes (https://ionicframework.com/docs/components), and record any difference on the issue as a finding (fixed in the same issue, or a follow-up bug
+citing the clause).
+
+**Realizes.** F-3 · **Decisions.** ADR-16, ADR-26
+
+| | Statement |
+|---|---|
+| C1 | The pack `ionic` MUST imitate the Ionic Framework 9 in both its modes, with `framework` naming it, `version` "9", and the import modules `Ionic`, `IonicReact`, `IonicAngular` and `IonicVue`, listed in the Mobile group. |
+| C2 | Its default device MUST be `phone` with chrome `ios`, drawing Ionic's `ios` mode, as `phone-landscape`, `tablet` and `tablet-portrait` (chrome `ipados`) do; the device form `phone-android` (412 × 915, chrome `android`), which the pack's `sizes` adds, and `desktop` and `wide` (chrome `browser`) MUST draw its `md` mode; the modifier `.mode(.ios)` or `.mode(.md)` on the screen MUST override the form's mode. |
+| C3 | Its tokens MUST be Ionic's default palette (primary, secondary, tertiary, success, warning, danger, light, medium, dark with their shades and tints) in light and dark, taken from `@ionic/core`, with each mode's sizes and fonts. A pack-wide contrast of WCAG 2.2 AA (4.5:1 for text, 3:1 for large text) MUST hold in light and dark, except where the kit itself falls short, which the implementation page then records. |
+| C4 | The pack MUST offer the kit's components under their own names over existing roles, at least: `IonApp`, `IonHeader`, `IonToolbar`, `IonTitle` (small, large), `IonButtons`, `IonBackButton`, `IonMenuButton`, `IonContent`, `IonFooter`, `IonTabs`, `IonTabBar`, `IonTabButton`, `IonMenu`, `IonSplitPane`, `IonGrid`, `IonRow`, `IonCol`, `IonList` (inset), `IonListHeader`, `IonItem`, `IonItemDivider`, `IonItemSliding`, `IonItemOption`, `IonLabel`, `IonNote`, `IonCard`, `IonCardHeader`, `IonCardTitle`, `IonCardSubtitle`, `IonCardContent`, `IonButton` (solid, outline, clear), `IonFab`, `IonFabButton`, `IonInput`, `IonTextarea`, `IonSearchbar`, `IonSelect`, `IonCheckbox`, `IonRadioGroup`, `IonRadio`, `IonToggle`, `IonRange`, `IonSegment`, `IonSegmentButton`, `IonDatetime`, `IonChip`, `IonBadge`, `IonAvatar`, `IonThumbnail`, `IonImg`, `IonIcon`, `IonProgressBar`, `IonSpinner`, `IonSkeletonText`, `IonRefresher`, `IonAccordion`, `IonAccordionGroup`, `IonBreadcrumbs`, `IonAlert`, `IonActionSheet`, `IonModal` (card, sheet), `IonPopover`, `IonToast` and `IonLoading`; each whose generic sample would show nothing of its job MUST have a `sample`. |
+| C5 | The icons the core vocabulary and the pack's examples name MUST be Ionicons (outline in `ios` mode, sharp or filled in `md` mode), copied unchanged from its package under its licence (MIT, SRC-31#licences) and drawn as masks coloured by the stylesheet; a core name the set has no icon for MUST keep the shared glyph. The copied files MUST keep their licence text beside them, both packages MUST carry it, and nothing MUST be fetched at run time (ADR-16.D4). |
+| C6 | The pack MUST declare a `trademarks` notice for each mark it draws, and none when it draws none. |
+| C7 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern with `"packs": ["ionic"]`: `ionic-tabs-ios` (a travel app with a large title, a card list and a tab bar, at `phone`), `ionic-tabs-md` (the same source at `phone-android`) and `ionic-split-pane` (a mail app with its menu beside the content, at `tablet`); application content is invented (ADR-16.C2), the example-site page MUST show the first two one after the other, and every shared example MUST render in the pack without a diagnostic, its controls in the kit's style. |
+| C8 | Rules shared with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
+| C9 | Every element of C4 MUST draw both modes where Ionic does (the header's centred title and translucent bar against the left title and shadow, the tab bar, buttons, toggles, inputs, alerts, action sheets, segments), and the conformance corpus MUST hold the cases `ionic-tabs-ios` and `ionic-tabs-md`. |
+| V1 | One source at `phone` and `phone-android` shows a centred title and an iOS switch in the first and a leading title and a Material switch in the second. |
 
 ---
 
@@ -1968,6 +2185,159 @@ or a follow-up bug citing the clause).
 | C13 | The pack MUST NOT draw a Sun logo, since the reference shows none, and MUST declare a `trademarks` notice naming Sun, NeWS and SunView and their holder, Sun Microsystems, Inc., since 2010 part of Oracle (R-PACK-008.C13). |
 | C14 | Rules the pack shares with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9), and the conformance corpus MUST hold a case `news-screen` rendering `news-desktop` with its entry's options (R-REPO-004.C2), generated by `python/tools/gen_conformance.py` from that pattern file. |
 | V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, its examples paint only the palette of C11, and they are faithful to the reference capture of NeWS 1.1. |
+
+---
+
+### R-PACK-044 — Chakra UI v3 pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018
+
+**Requirement.** Chakra UI v3 pack (F-3.C20, SRC-31).
+
+**Rationale.** Product teams that use neither Material UI nor shadcn/ui often use Chakra or Mantine. Version 3 changed the
+component names and the theme's semantic tokens, so the pack follows 3 only.
+
+Built in two issues: the pack with `chakra-dashboard`, then the other examples and the shared ones.
+
+**R-PACK-044.TC-1 — The pack, automated**
+
+1. `ChakraPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+   and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
+   WCAG 2.2 AA in light and dark where a clause asks it.
+2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after `fluent-web` (R-PACK-008.TC-1), the
+   example site has its page, and the roadmap page no longer lists it.
+3. Browser test, light and dark: `chakra-dashboard` shows the parts its clause names, in the pack's tokens, requests nothing from
+   the network and does not overflow; the conformance case `chakra-dashboard` exists and both variants match it.
+
+**R-PACK-044.TC-2 — The pack's examples**
+
+The gallery's Examples tab for the pack lists `chakra-dashboard`, `chakra-checkout` and `chakra-settings` before the shared examples, each rendering without a diagnostic
+and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
+renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+
+**R-PACK-044.TC-M1 — The pack looks like the original**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark) beside Chakra UI's component documentation (https://chakra-ui.com/docs), and record any difference on the issue as a finding (fixed in the same issue, or a follow-up bug
+citing the clause).
+
+**Realizes.** F-3 · **Decisions.** ADR-16, ADR-26
+
+| | Statement |
+|---|---|
+| C1 | The pack `chakra` MUST imitate Chakra UI v3 (React), with `framework` naming it, `version` "3", and the import modules `Chakra`, `ChakraUI` and `ChakraReact`, listed in the Web group. |
+| C2 | Its default device MUST be `desktop` with chrome `browser`; `phone` MUST use chrome `ios`. |
+| C3 | Its tokens MUST be Chakra's default theme, taken from `@chakra-ui/react`: its semantic colours (`bg`, `bg.subtle`, `bg.muted`, `fg`, `fg.muted`, `border`, and each palette's solid, subtle, muted, emphasized and contrast roles), radii, shadows and the Inter font stack (not bundled) in light and dark; the modifier `.colorPalette(_:)` MUST recolour a component, or everything below a container, in one of Chakra's palettes (gray, red, orange, yellow, green, teal, blue, cyan, purple, pink). A pack-wide contrast of WCAG 2.2 AA (4.5:1 for text, 3:1 for large text) MUST hold in light and dark, except where the kit itself falls short, which the implementation page then records. |
+| C4 | The pack MUST offer the kit's components under their own names over existing roles, at least: `Button` (solid, subtle, surface, outline, ghost, plain), `IconButton`, `CloseButton`, `ButtonGroup`, `Input`, `InputGroup`, `Textarea`, `Field`, `Fieldset`, `NumberInput`, `PinInput`, `PasswordInput`, `Select`, `NativeSelect`, `Combobox`, `Checkbox`, `CheckboxCard`, `RadioGroup`, `RadioCard`, `Switch`, `Slider`, `SegmentGroup`, `FileUpload`, `ColorPicker`, `Editable`, `RatingGroup`, `TagsInput`, `Card`, `Table`, `DataList`, `Stat`, `Timeline`, `List`, `Tabs`, `Accordion`, `Collapsible`, `Breadcrumb`, `Pagination`, `Steps`, `TreeView`, `Menu`, `Dialog`, `Drawer`, `Popover`, `HoverCard`, `Tooltip`, `Toast`, `ActionBar`, `Alert`, `EmptyState`, `Progress`, `ProgressCircle`, `Spinner`, `Skeleton`, `Badge`, `Tag`, `Status`, `Avatar`, `AvatarGroup`, `Kbd`, `Code`, `Blockquote`, `Highlight`, `Heading`, `Text`, `Link`, `Separator`, `Stack`, `Grid` and `Container`; each whose generic sample would show nothing of its job MUST have a `sample`. |
+| C5 | The icons the core vocabulary and the pack's examples name MUST be Lucide's, which Chakra's documentation uses, copied unchanged from its package under its licence (ISC, SRC-31#licences) and drawn as masks coloured by the stylesheet; a core name the set has no icon for MUST keep the shared glyph. The copied files MUST keep their licence text beside them, both packages MUST carry it, and nothing MUST be fetched at run time (ADR-16.D4). |
+| C6 | The pack MUST draw no logo of Chakra UI and no other mark in its elements, so it needs no `trademarks` notice; one is added if that changes (R-PACK-008.C11). |
+| C7 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern with `"packs": ["chakra"]`: `chakra-dashboard` (a product team's dashboard: stats, a table with statuses, a timeline), `chakra-checkout` (a checkout with steps, radio cards and an order summary) and `chakra-settings` (a settings page with tabs, fields and an action bar); application content is invented (ADR-16.C2), the example-site page MUST show the first two, and every shared example MUST render in the pack without a diagnostic, its controls in the kit's style. |
+| C8 | Rules shared with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
+| C9 | A component's variants and sizes (`xs` to `2xl` where Chakra has them) MUST be told apart as Chakra does, and the conformance corpus MUST hold the case `chakra-dashboard`. |
+| V1 | `Button("Save").colorPalette(.teal)` is solid teal with Chakra's contrast colour, and `.variant(.outline)` draws its outline form. |
+
+---
+
+### R-PACK-045 — Mantine pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018
+
+**Requirement.** Mantine pack (F-3.C20, SRC-31).
+
+**Rationale.** As for `chakra` (R-PACK-044): a popular kit with its own application shell, palettes and component names. The
+two are separate packs because neither names nor looks agree.
+
+Built in two issues: the pack with `mantine-app-shell`, then the other examples and the shared ones.
+
+**R-PACK-045.TC-1 — The pack, automated**
+
+1. `MantinePackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+   and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
+   WCAG 2.2 AA in light and dark where a clause asks it.
+2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after `chakra` (R-PACK-008.TC-1), the
+   example site has its page, and the roadmap page no longer lists it.
+3. Browser test, light and dark: `mantine-app-shell` shows the parts its clause names, in the pack's tokens, requests nothing from
+   the network and does not overflow; the conformance case `mantine-app-shell` exists and both variants match it.
+
+**R-PACK-045.TC-2 — The pack's examples**
+
+The gallery's Examples tab for the pack lists `mantine-app-shell`, `mantine-spotlight` and `mantine-form` before the shared examples, each rendering without a diagnostic
+and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
+renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+
+**R-PACK-045.TC-M1 — The pack looks like the original**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark) beside Mantine's component documentation (https://mantine.dev), and record any difference on the issue as a finding (fixed in the same issue, or a follow-up bug
+citing the clause).
+
+**Realizes.** F-3 · **Decisions.** ADR-16, ADR-26
+
+| | Statement |
+|---|---|
+| C1 | The pack `mantine` MUST imitate Mantine 9 (React), with `framework` naming it, `version` "9", and the import modules `Mantine`, `MantineCore` and `MantineReact`, listed in the Web group. |
+| C2 | Its default device MUST be `desktop` with chrome `browser`; `phone` MUST use chrome `ios`. |
+| C3 | Its tokens MUST be Mantine's default theme, taken from `@mantine/core`: the fourteen ten-shade palettes, blue as the primary colour with shade 6 in light and 8 in dark, the radii, shadows, spacing and the system font stack; the modifier `.color(_:)` MUST recolour a component in one of the palettes and `.radius(_:)` MUST set its radius from `xs` to `xl`. A pack-wide contrast of WCAG 2.2 AA (4.5:1 for text, 3:1 for large text) MUST hold in light and dark, except where the kit itself falls short, which the implementation page then records. |
+| C4 | The pack MUST offer the kit's components under their own names over existing roles, at least: `AppShell`, `AppShellHeader`, `AppShellNavbar`, `AppShellMain`, `Burger`, `NavLink`, `Button` (filled, light, outline, subtle, default, white, transparent, gradient), `ActionIcon`, `CloseButton`, `CopyButton`, `TextInput`, `PasswordInput`, `NumberInput`, `Textarea`, `JsonInput`, `Select`, `MultiSelect`, `Autocomplete`, `TagsInput`, `PillsInput`, `Checkbox`, `Radio`, `Switch`, `Slider`, `RangeSlider`, `SegmentedControl`, `Rating`, `ColorInput`, `FileInput`, `PinInput`, `Chip`, `Fieldset`, `DatePickerInput`, `Calendar`, `Card`, `Paper`, `Table`, `List`, `Timeline`, `Tabs`, `Accordion`, `Breadcrumbs`, `Pagination`, `Stepper`, `Tree`, `Menu`, `Modal`, `Drawer`, `Popover`, `HoverCard`, `Tooltip`, `Notification`, `Alert`, `Dialog`, `LoadingOverlay`, `Loader`, `Progress`, `RingProgress`, `SemiCircleProgress`, `Skeleton`, `Badge`, `Pill`, `Indicator`, `Avatar`, `ThemeIcon`, `Kbd`, `Code`, `Blockquote`, `Mark`, `Title`, `Text`, `Anchor`, `Divider`, `Spotlight`, `Stack`, `Group`, `SimpleGrid`, `Grid` and `Container`; each whose generic sample would show nothing of its job MUST have a `sample`. |
+| C5 | The icons the core vocabulary and the pack's examples name MUST be Tabler's, which Mantine's documentation uses, copied unchanged from its package under its licence (MIT, SRC-31#licences) and drawn as masks coloured by the stylesheet; a core name the set has no icon for MUST keep the shared glyph. The copied files MUST keep their licence text beside them, both packages MUST carry it, and nothing MUST be fetched at run time (ADR-16.D4). |
+| C6 | The pack MUST draw no logo of Mantine and no other mark in its elements, so it needs no `trademarks` notice; one is added if that changes (R-PACK-008.C11). |
+| C7 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern with `"packs": ["mantine"]`: `mantine-app-shell` (an analytics application in an app shell with nested navigation links, ring progress and a table), `mantine-spotlight` (the same shell with the command palette open over it) and `mantine-form` (an event form with date, tags and switch inputs, one in error); application content is invented (ADR-16.C2), the example-site page MUST show the first two, and every shared example MUST render in the pack without a diagnostic, its controls in the kit's style. |
+| C8 | Rules shared with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
+| C9 | A component's variants, sizes and error state MUST be told apart as Mantine does, and the conformance corpus MUST hold the case `mantine-app-shell`. |
+| V1 | `Button("Save").variant(.light).color(.grape)` has Mantine's light grape ground with grape text. |
+
+---
+
+### R-PACK-046 — Flutter pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-003, R-PACK-018, R-DEV-001
+
+**Requirement.** Flutter pack (F-3.C20, SRC-31).
+
+**Rationale.** Flutter draws Material 3 and Cupertino itself, and the `android` and `swiftui` packs already draw both looks.
+What a Flutter team misses is its own widget names; the pack adds those and little else.
+
+Built in one issue, the last of SRC-31, which also brings the roadmap page up to date.
+
+**R-PACK-046.TC-1 — The pack, automated**
+
+1. `FlutterPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+   and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
+   WCAG 2.2 AA in light and dark where a clause asks it.
+2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
+   every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Mobile group directly after `ionic` (R-PACK-008.TC-1), the
+   example site has its page, and the roadmap page no longer lists it.
+3. Browser test, light and dark: `flutter-cupertino` shows the parts its clause names, in the pack's tokens, requests nothing from
+   the network and does not overflow; the conformance case `flutter-cupertino` exists and both variants match it.
+4. The roadmap page lists no shipped pack and keeps its three hidden links.
+
+**R-PACK-046.TC-2 — The pack's examples**
+
+The gallery's Examples tab for the pack lists `flutter-counter`, `flutter-material` and `flutter-cupertino` before the shared examples, each rendering without a diagnostic
+and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
+renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+
+**R-PACK-046.TC-M1 — The pack looks like the original**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark) beside Flutter's widget catalogue (https://docs.flutter.dev/ui/widgets), and record any difference on the issue as a finding (fixed in the same issue, or a follow-up bug
+citing the clause).
+
+**Realizes.** F-3 · **Decisions.** ADR-16, ADR-26
+
+| | Statement |
+|---|---|
+| C1 | The pack `flutter` MUST extend `android` and imitate Flutter's Material 3 and Cupertino widgets, with `framework` naming "Flutter · Material 3 and Cupertino", and the import modules `Flutter`, `FlutterMaterial` and `FlutterCupertino`, listed in the Mobile group. |
+| C2 | Its default device MUST be `phone` with chrome `android`; the device form `phone-ios` (393 × 852, chrome `ios`), which its `sizes` adds, MUST draw the same Material widgets in an iPhone's frame, as Flutter does: the widget, not the platform, decides the look. |
+| C3 | The pack MUST be thin: it adds Flutter's widget names over the inherited roles and drawing, and its own rules only where Flutter's widget looks different from Compose's; its Material tokens MUST be the inherited ones but for the default seed colour scheme of Flutter. |
+| C4 | The Material widgets it names MUST be at least those whose name differs from the inherited element's: `AppBar`, `SliverAppBar`, `Drawer`, `NavigationDrawer`, `BottomNavigationBar`, `TabBar`, `TabBarView`, `ListView`, `GridView`, `ListTile`, `SwitchListTile`, `CheckboxListTile`, `RadioListTile`, `ExpansionTile`, `FilledButton`, `TextFormField`, `DropdownMenu`, `DropdownButton`, `SegmentedButton`, `ActionChip`, `ChoiceChip`, `CircleAvatar`, `SnackBar`, `MaterialBanner`, `SimpleDialog`, `BottomSheet`, `Stepper`, `DataTable`, `PopupMenuButton`, `SearchAnchor`, `Padding`, `Center`, `SizedBox`, `Expanded`, `Wrap`, `Stack` (layers its children, as Flutter's does) and `Container`. |
+| C5 | The Cupertino widgets MUST be at least `CupertinoPageScaffold`, `CupertinoNavigationBar`, `CupertinoSliverNavigationBar`, `CupertinoTabScaffold`, `CupertinoTabBar`, `CupertinoButton`, `CupertinoTextField`, `CupertinoSearchTextField`, `CupertinoSwitch`, `CupertinoSlider`, `CupertinoSlidingSegmentedControl`, `CupertinoListSection`, `CupertinoListTile`, `CupertinoAlertDialog`, `CupertinoActionSheet`, `CupertinoPicker`, `CupertinoDatePicker`, `CupertinoContextMenu` and `CupertinoActivityIndicator`, drawn as iOS draws them in either device form, their rules shared with `swiftui` through partials (R-PACK-018.C9). |
+| C6 | The gallery MUST show the pack's own examples before the shared ones, each a pattern with `"packs": ["flutter"]`: `flutter-counter` (the counter application every new Flutter project starts as, with its own invented text), `flutter-material` (a podcast app at `phone`) and `flutter-cupertino` (a reminders app of Cupertino widgets at `phone-ios`); the example-site page MUST show the last two. |
+| C7 | The pack MUST declare a `trademarks` notice naming Flutter with the marks it inherits from `android`, every new element whose generic sample would show nothing of its job MUST have a `sample`, and the conformance corpus MUST hold the case `flutter-cupertino`. |
+| C8 | When it ships, the example site's roadmap page MUST list no pack that has shipped; while there is no further candidate it MUST say so and how a site adds a pack of its own, and MUST keep its links to the hidden packs. |
+| V1 | `CupertinoSwitch` and `Switch` beside each other show iOS's and Material 3's switch at both device forms. |
 
 ---
 
@@ -2155,6 +2525,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.0 | 2026-12-14 | New R-PACK-040: Classic AppKit pack; New R-PACK-041: Mac Catalyst pack; New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
@@ -2201,6 +2572,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
 | 0.24.1 | 2026-12-14 | as built (#154): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; TC-1 steps 7 and 8, the rendered contrast |

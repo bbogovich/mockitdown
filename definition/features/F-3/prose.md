@@ -35,3 +35,7 @@ applications on that system, so its examples show the system as people used it: 
 the desktop with applications running (C16), nothing the system could not have drawn (C17, and for
 the 1968 NLS, C18), and the real logos and icons with a trademark notice, as design libraries for
 Figma and Sketch do (C19). This reverses the earlier rule of neutral glyphs (ADR-16).
+
+**The roadmap's packs (SRC-31).** The example site listed the packs that would add the most next; the developer asked for all
+of them. Frameworks with two looks, Ionic and Catalyst, show both from one source (AC16), because choosing between the
+looks is what a mockup of such an app is for.

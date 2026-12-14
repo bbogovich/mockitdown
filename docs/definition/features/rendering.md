@@ -1,8 +1,8 @@
 ---
 title: "Features: rendering and integration"
-def_version: 0.17.0
+def_version: 0.24.0
 status: approved
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: FEAT.2
 ---
 
@@ -63,6 +63,9 @@ drawn from the pack's platform, or forced per block.
 **Desktop and tablet (SRC-9).** SwiftUI targets iPhone, iPad and Mac. On the Mac the global menu
 bar is part of the application's interface — its menu titles and commands are designed text — so a
 desktop mockup can show it, with one menu dropped down.
+
+**Watch, headset and television (SRC-31).** SwiftUI has one vocabulary for all of Apple's platforms, so these are device forms
+of its pack rather than packs of their own.
 
 **F-10.UC-1 — Show a desktop screen in a browser window**
 
@@ -213,6 +216,7 @@ to, including elements inside dialogs and other overlays.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.24.0 | 2026-12-14 | watchOS, visionOS and tvOS device forms of the SwiftUI pack (SRC-31): C7, AC5 |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C5 seven header tabs, Designer second |
 | 0.12.0 | 2026-11-27 | Definition audit (#80): AC9 added for C9 |
 | 0.11.1 | 2026-11-27 | definition audit (#80): missing requires / family and order; definition audit (#80): requires F-3, F-18; AC8 makes C7 observable |
@@ -223,6 +227,7 @@ to, including elements inside dialogs and other overlays.
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Header tabs for Demo, Definition, Specification, Implementation and Reference; per-pack element gallery; retro pages in chronological order |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C5 seven header tabs, Designer second |
 | 0.12.0 | 2026-11-27 | Definition audit (#80): AC9 added for C9 |
 | 0.11.1 | 2026-11-27 | definition audit (#80): missing requires / family and order; definition audit (#80): requires F-3, F-18; AC8 makes C7 observable |
 | 0.11.0 | 2026-11-27 | Demo becomes User guide; Installation page for Python and TypeScript; every term the guide uses is defined (developer prompt 2026-11-27) |

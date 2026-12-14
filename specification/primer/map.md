@@ -99,6 +99,7 @@ R-DEV-007 | requirements | active | 0.12.9 r1 | REND.1 | Additional chrome kinds
 R-DEV-008 | requirements | active | 0.12.11 r3 | REND.2 | Fit frames: natural width and presentations
 R-DEV-009 | requirements | active | 0.12.12 r3 | REND.2 | The macOS menu bar
 R-DEV-010 | requirements | active | 0.12.11 r3 | REND.2 | Multi-platform chrome for SwiftUI
+R-DEV-011 | requirements | active | 0.25.0 r0 | REND.2 | watchOS, visionOS and tvOS forms
 R-DIAG-001 | requirements | active | 0.12.8 r1 | DIAG.1 | Diagnostic content
 R-DIAG-002 | requirements | active | 0.12.8 r1 | DIAG.1 | Collecting diagnostics
 R-DIAG-003 | requirements | active | 0.12.8 r3 | DIAG.1 | Diagnostic codes
@@ -155,7 +156,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.24.6 r49 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.25.1 r51 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -187,6 +188,13 @@ R-PACK-036 | requirements | active | 0.23.17 r3 | PACK.5 | Xerox Alto pack
 R-PACK-037 | requirements | active | 0.23.19 r3 | PACK.5 | PERQ pack
 R-PACK-038 | requirements | active | 0.23.21 r3 | PACK.5 | Visi On pack
 R-PACK-039 | requirements | active | 0.23.23 r3 | PACK.5 | Sun NeWS pack
+R-PACK-040 | requirements | active | 0.25.0 r0 | PACK.5 | Classic AppKit pack
+R-PACK-041 | requirements | active | 0.25.0 r0 | PACK.5 | Mac Catalyst pack
+R-PACK-042 | requirements | active | 0.25.0 r0 | PACK.5 | Fluent UI React v9 pack
+R-PACK-043 | requirements | active | 0.25.0 r0 | PACK.5 | Ionic pack
+R-PACK-044 | requirements | active | 0.25.0 r0 | PACK.5 | Chakra UI v3 pack
+R-PACK-045 | requirements | active | 0.25.0 r0 | PACK.5 | Mantine pack
+R-PACK-046 | requirements | active | 0.25.0 r0 | PACK.5 | Flutter pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup

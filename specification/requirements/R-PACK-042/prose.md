@@ -1,0 +1,7 @@
+**Requirement.** Fluent UI React v9 pack (F-3.C20, SRC-31).
+
+**Rationale.** Office add-ins and Teams apps are web pages built with Fluent UI React, whose density, radii and themes
+differ from WinUI's, which the `fluent` pack draws. It extends `base`, not `fluent`: the component names and nearly all rules
+differ.
+
+Built in two issues: the pack with `fluent-web-teams-tab`, then the other examples and the shared ones.
