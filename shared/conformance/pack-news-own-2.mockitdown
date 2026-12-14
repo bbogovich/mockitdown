@@ -1,0 +1,29 @@
+// news own elements: LiteWindow, LoadAverage, MenuItem, MessageItem, NewsDesktop, RootMenu, RoundClock, ScrollWindow, SliderItem, Terminal, TextItem
+VStack(alignment: .leading, spacing: 12) {
+  LiteWindow("LinesWindow") {
+  SliderItem("Lines:", value: 10, in: [0, 60])
+}
+.frame(width: 260, height: 120)
+  LoadAverage("paper's load average") {
+  Sparkline([0.2, 0.3, 0.2, 0.5, 0.9, 1.1, 0.8, 0.6, 0.4, 0.3])
+}
+  MenuItem("shelltool").highlighted()
+  MessageItem("Message:", "Button Pressed!")
+  NewsDesktop() {
+  LiteWindow("sun terminal emulator") { Text("% ls") }.frame(width: 170, height: 90).offset(x: 144, y: 16)
+  RootMenu().offset(x: 16, y: 40)
+  LiteIcon("paper")
+  LiteIcon("rock")
+}
+.frame(width: 320, height: 270)
+  RootMenu()
+  RoundClock(hour: 6, minute: 37)
+  ScrollWindow("Go") {
+  Text("The black stones are to move.")
+}
+.frame(width: 260, height: 130)
+  SliderItem("Playback Speed", value: 20, in: [0, 60]).frame(width: 240)
+  Terminal("% psh\nexecutive\nWelcome to NeWS Version 1.1", title: "h19 terminal emulator").frame(width: 320, height: 110)
+  TextItem("Record File", text: "/tmp/NeWS.journal").frame(width: 260)
+}
+.padding()

@@ -1,0 +1,12 @@
+// perq own elements: PopUpMenu, PosWindow, ShellLine, ShellLog, SignalName, StatusLine, TitleLine, Wire
+VStack(alignment: .leading, spacing: 12) {
+  PopUpMenu { MenuItem("?"); MenuItem("COMPILE"); MenuItem("COPY").highlighted(); MenuItem("DELETE"); MenuItem("DIRECTORY"); MenuItem("EDIT") }
+  PosWindow("The Maze Solver") { Text("Press any key to start.") }.frame(width: 300, height: 90)
+  ShellLine("bye", variant: .command, caret: true)
+  ShellLog { ShellLine("Mounting disk #       0..."); ShellLine("...done."); ShellLine("directory", variant: .command); ShellLine("budget.pas\tbudget.seg\tbudget.run", variant: .listing); ShellLine("3 files found."); ShellLine(variant: .prompt) }
+  SignalName("LD TONE L")
+  StatusLine("input DP file: latch")
+  TitleLine("sys:User>Guest>", system: "POS F.1  a-boot", time: "14 Sep 84 08:58:11")
+  Wire().frame(width: 60, height: 1)
+}
+.padding()

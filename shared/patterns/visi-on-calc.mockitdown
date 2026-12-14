@@ -1,0 +1,39 @@
+// Visi On Calc (1983) with the year's budget of a boat yard, in thousands of dollars: income, costs and what is left
+// over, by quarter. The total of the second quarter's income is the chosen cell, so it and its column and row
+// are inverted and the entry line at the foot of the sheet shows its formula. Enter has been chosen, whose commands
+// take the place of Calc's own. Word and the Services window are set aside in the corner.
+import VisiOn
+
+VisiOnScreen {
+  ClosedWindow("Word")
+  ClosedWindow("Services", variant: .system)
+  CalcWindow(prompt: "Calc/Enter", commands: {
+    Command("value")
+    Command("label")
+    Command("name")
+    Command("edit")
+    Command("blank")
+    Command("import")
+    Command("replicate")
+    Command("goto")
+  }) {
+    CalcSheet([
+      ["", "", "Harbor Boat Supply  Budget 1984 (K$)", "", "", "", ""],
+      ["", "", "       Q1", "       Q2", "       Q3", "       Q4", "     Year"],
+      ["Boat Sales", "", 180, 210, 245, 225, 860],
+      ["Repairs", "", 24, 31, 35, 30, 120],
+      ["Moorings", "", 18, 21, 24, 22, 85],
+      ["Total Income", "", 222, 262, 304, 277, 1065],
+      [],
+      ["Stock", "", 95, 108, 124, 115, 442],
+      ["Wages", "", 42, 42, 45, 45, 174],
+      ["Rent and Phone", "", 12, 12, 12, 12, 48],
+      ["Advertising", "", 9, 14, 16, 10, 49],
+      ["Left Over", "", 64, 86, 107, 95, 352]
+    ], cell: "D6", entry: "Value:   D3+D4+D5", columnCount: 7)
+  }
+  .frame(width: 544, height: 336)
+  .offset(x: 0, y: 40)
+  Pointer().offset(x: 420, y: 330)
+  GlobalCommands()
+}

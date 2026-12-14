@@ -42,6 +42,8 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [Primer](primer.md) | GitHub Primer · Primer React components and Primer CSS, primitives light/dark default themes Primer React 37 · Primer Primitives 10 | `Primer`, `PrimerReact`, `GitHub` | 256 |
 | [Vuetify](vuetify.md) | Vuetify 3 · Vue 3, default theme (Material Design 2 blueprint) 3.x | `Vuetify`, `Vue` | 275 |
 | [PrimeVue · Aura](prime.md) | PrimeVue 4 / PrimeNG 18+ / PrimeReact (styled mode) · Aura theme preset PrimeVue 4 · @primeuix/themes Aura | `PrimeVue`, `PrimeNG`, `PrimeReact`, `Prime` | 221 |
+| [Salesforce Lightning](slds.md) | Salesforce Lightning Design System 2 · Cosmos theme (approximated) 2 | `SLDS`, `Lightning` | 172 |
+| [Atlassian](atlassian.md) | Atlassian Design System · Atlaskit, visual refresh (approximated) visual refresh | `Atlassian`, `Atlaskit` | 164 |
 
 ## Mobile
 
@@ -59,12 +61,16 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | Pack | Imitates | Selected by | Elements |
 |---|---|---|---|
 | [NLS (oN-Line System)](nls.md) | oN-Line System, SRI Augmentation Research Center — as shown at the Fall Joint Computer Conference, 9 December 1968 NLS on the SDS 940, 1968 | `NLS`, `OnLineSystem`, `ARC` | 164 |
+| [Xerox Alto](xerox-alto.md) | Xerox Alto (1973): the Executive, Neptune, Bravo and Smalltalk-76, 1-bit Alto, Executive/11 | `XeroxAlto`, `Alto`, `Bravo`, `Neptune` | 157 |
+| [PERQ](perq.md) | Three Rivers (ICL) PERQ (1980): the PERQ Operating System, its command screen, DP, Pepper and the Font Editor, 1-bit POS F.1 | `PERQ`, `POS` | 165 |
 | [Xerox Star](xerox-star.md) | Xerox 8010 Information System “Star” (1981), 1-bit bitmapped display ViewPoint precursor, Star 1981 | `XeroxStar`, `Star8010`, `Xerox` | 161 |
 | [Lisa Office System](lisa.md) | Apple Lisa Office System (Lisa 7/7), 1983 – 1985, 1-bit Office System 3.1 | `Lisa`, `LisaOffice` | 164 |
+| [Visi On](visi-on.md) | VisiCorp Visi On (1983) for the IBM PC: the Applications Manager with Services and Archives, Word, Calc and Graph, 1-bit Visi On 1.0 | `VisiOn`, `VisiCorp`, `ApplicationsManager` | 153 |
 | [Macintosh (System 6)](mac-classic.md) | Classic Macintosh system software, System 1 – System 6 (1984 – 1991), 1-bit System 6.0.8 | `MacClassic`, `System6`, `Macintosh` | 174 |
 | [Atari ST GEM](gem.md) | Atari ST GEM Desktop, TOS 1.0–1.04 (1985–1989), medium resolution 640 × 200 in four colours / monochrome high resolution TOS 1.04 | `GEM`, `AtariST`, `TOS`, `GEMDesktop` | 150 |
 | [Windows 1.0](win1.md) | Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours, default colour scheme / CGA monochrome Windows 1.03 | `Windows1`, `Win1`, `Windows101`, `MSDOSExecutive1` | 183 |
 | [GEOS (Commodore 64)](geos.md) | GEOS 64 2.0 on the Commodore 64 (Berkeley Softworks, 1988), the deskTop on the 320 × 200 high-resolution screen GEOS 64 2.0 | `GEOS`, `GEOS64`, `deskTop` | 153 |
+| [NeWS](news.md) | Sun NeWS 1.1 (1988), the Network extensible Window System, on a Sun-3's 1152 × 900 colour screen: the Lite toolkit's windows and pull-right menus NeWS 1.1 | `NeWS`, `SunNeWS`, `LiteToolkit` | 155 |
 | [Windows 2.x](win2.md) | Microsoft Windows 2.0 / 2.1 (1987–88), EGA/VGA 16 colours, default colour scheme Windows 2.11 | `Windows2`, `Win2`, `MSDOSExecutive` | 176 |
 | [Amiga Workbench](amiga.md) | Commodore Amiga Workbench 1.3 (Kickstart 1.3, 1988), 4-colour high-resolution PAL screen Workbench 1.3 | `Amiga`, `Workbench`, `Intuition`, `AmigaOS` | 154 |
 | [GS/OS (Apple IIgs)](gsos.md) | Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993) System 6.0.1 | `GSOS`, `AppleIIgs`, `IIgs` | 183 |

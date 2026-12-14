@@ -1,0 +1,14 @@
+// atlassian own elements: SideNavigation, Spinner, SplitButton, Tabs, Tag, TextArea, Textfield, Toggle, Tooltip, TopNavigation
+VStack(alignment: .leading, spacing: 12) {
+  SideNavigation { NavigationItem("For you", icon: "person.circle"); NavigationItem("Recent", icon: "clock", variant: "flyout"); NavigationSection("Starred") { NavigationItem("Harbour app", icon: "space.blue", expanded: true) { NavigationItem("Ferry board", icon: "board", selected: true); NavigationItem("Pier board", icon: "board") }; NavigationItem("Support", icon: "space.teal") } }
+  Spinner()
+  SplitButton { Button("Link work item"); IconButton("chevron.down") }
+  Tabs(selection: "Comments") { Tab("All") { Text("Everything that happened") }; Tab("Comments") { Text("Two comments") }; Tab("History") { Text("Five changes") } }
+  Tag("checkout", color: "green", removable: true)
+  TextArea("Description", value: "Passengers see the next three departures from their pier.")
+  Textfield("Space name", value: "Harbour app", required: true, helper: "People see it in the side navigation.")
+  Toggle("Allow pull requests", isOn: true)
+  Tooltip("Create a work item") { IconButton("add") }
+  TopNavigation("Jira", product: "jira", search: "Search", notifications: 4, avatar: "Ana Lima") { Button("Create", variant: "primary", icon: "add"); EndItem("help"); EndItem("settings") }
+}
+.padding()

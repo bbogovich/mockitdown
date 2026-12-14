@@ -1,0 +1,58 @@
+// perq: PERQ POS: the command screen after logging in, a directory listed and the Pick a command: menu open over it (the gallery example perq-desktop)
+// The PERQ (1980) running the PERQ Operating System, POS F.1, which has no desktop: the shell owns the whole
+// 768 x 1024 portrait display. Under the black title line with the current path, the system, the boot and the
+// time is the shell's log: the disk mounted, the login, then a directory listed. Over it the shell's one menu is
+// open, cut off where its window ends; the cursor stands on the menu's scroll bar and has become a scroll.
+import PERQ
+
+PerqScreen {
+  TitleLine("sys:User>Guest>", system: "POS F.1  a-boot", time: "14 Sep 84 08:58:11")
+  ShellLog {
+    ShellLine("Mounting disk #       0...")
+    ShellLine("Device # 0  Device name: sys")
+    ShellLine("                 boot: Start =        210 End =      10289 Free =     4716")
+    ShellLine("                 user: Start =      10290 End =      30209 Free =     6120")
+    ShellLine("                extra: Start =      30210 End =      48449 Free =    11874")
+    ShellLine("...done.")
+    ShellLine("FileName prefix set to: sys:boot>")
+    ShellLine(" ")
+    ShellLine("Enter time as HH:MM or full date: [13 Sep 84 17:42] 14 sep 84 8:57")
+    ShellLine("Please enter your name:")
+    ShellLine("Initializing for user: Guest")
+    ShellLine("Reading profile file >Default.Profile")
+    ShellLine(" ")
+    ShellLine("DIRECTORY", variant: .command)
+    ShellLine(" ")
+    ShellLine(" ")
+    ShellLine("Direct V4.5   14 Sep 84 08:58:06   Files matching * :")
+    ShellLine(" ")
+    ShellLine("   --- In sys:User>Guest> ---")
+    ShellLine(" ")
+    ShellLine("budget.pas\tbudget.seg\tbudget.run\tlatch.dp", variant: .listing)
+    ShellLine("memo.mss\tplot.pas\tplot.run\tplot.seg", variant: .listing)
+    ShellLine(" ")
+    ShellLine("8 files found.")
+    ShellLine(" ")
+    ShellLine(" ")
+    ShellLine(variant: .prompt)
+  }
+  PopUpMenu("Pick a command:", scrollCursor: true) {
+    MenuItem("?")
+    MenuItem("COMPILE")
+    MenuItem("FORTRAN")
+    MenuItem("COPY")
+    MenuItem("DELETE")
+    MenuItem("DETAILS")
+    MenuItem("DIRECTORY")
+    MenuItem("HELP")
+    MenuItem("DISMOUNT")
+    MenuItem("EDIT")
+    MenuItem("FLOPPY")
+    MenuItem("LINK")
+    MenuItem("LOGIN")
+    MenuItem("MOUNT")
+    MenuItem("PATH")
+  }
+  .frame(width: 141, height: 300)
+  .offset(x: 172, y: 203)
+}

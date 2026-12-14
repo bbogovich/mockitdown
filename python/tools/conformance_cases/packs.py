@@ -79,11 +79,15 @@ SCREEN_PATTERNS: dict[str, str] = {
     "blackberry-screen": "blackberry-desktop",  # R-PACK-029.C10
     "beos-screen": "beos-desktop",  # R-PACK-025.C10
     "win1-screen": "win1-calendar-cardfile",  # R-PACK-020.C10
+    "news-screen": "news-desktop",  # R-PACK-039.C14
     "win2-screen": "win2-desktop",  # R-PACK-008.C20
     "gsos-screen": "gsos-desktop",  # R-PACK-021.C11
     "nls-screen": "nls-desktop",  # R-PACK-032.C5
+    "xerox-alto-screen": "xerox-alto-desktop",  # R-PACK-036.C13
+    "perq-screen": "perq-desktop",  # R-PACK-037.C12
     "xerox-star-screen": "xerox-star-desktop",  # R-PACK-008.C14
     "lisa-screen": "lisa-desktop",  # R-PACK-008.C16
+    "visi-on-screen": "visi-on-desktop",  # R-PACK-038.C12
     "mac-classic-screen": "mac-classic-desktop",  # R-PACK-008.C18
     "nextstep-screen": "nextstep-desktop",  # R-PACK-008.C22
     "win31-screen": "win31-desktop",  # R-PACK-008.C24
@@ -98,6 +102,8 @@ SCREEN_PATTERNS: dict[str, str] = {
     "android-screen": "android-desktop",  # R-PACK-008.C40
     "gtk-screen": "gtk-desktop",  # R-PACK-008.C41
     "kde-plasma-screen": "kde-plasma-desktop",  # R-PACK-008.C42
+    "slds-record-page": "slds-record-page",  # R-PACK-034.C12
+    "atlassian-board": "atlassian-board",  # R-PACK-035.C12
     "cde-screen": "cde-desktop",  # R-PACK-008.C30
     "irix-screen": "irix-desktop",  # R-PACK-033.C12
 }

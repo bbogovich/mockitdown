@@ -1,0 +1,30 @@
+// Visi On Word (1983) after the command FULL: the window has no frame and no title, and fills the screen above the
+// global command line. The status fields name the mode, the page, the line and the document; the ruler gives the
+// margins L and R and a tab stop every half inch; bold, italic and underlined text is shown as it will print.
+import VisiOn
+
+VisiOnScreen {
+  WordWindow(variant: .full) {
+    WordStatus {
+      Text("Insert")
+      Text("Page 1")
+      Text("Line 13")
+      Text("Text")
+      Text("Document: Spring Prices")
+    }
+    Ruler()
+    WordText {
+      WordParagraph("To all dealers in the Northwest").underline()
+      WordParagraph("")
+      WordParagraph("The spring price list is enclosed. Please note that **all canvas goods go up on March 1**, and that an order we have in hand before that day will still be filled at the old price.")
+      WordParagraph("")
+      WordParagraph("Miss Ortiz would like each store's figures for *January and February* by the tenth. A worksheet from Visi On Calc will do nicely, and so will a page copied from the ledger.")
+      WordParagraph("")
+      WordParagraph("We hope to see you all at the Boat Show in Tacoma.")
+      WordParagraph("")
+      WordParagraph("R. Halvorsen, Harbor Boat Supply", caret: true)
+    }
+  }
+  Pointer().offset(x: 550, y: 6)
+  GlobalCommands()
+}

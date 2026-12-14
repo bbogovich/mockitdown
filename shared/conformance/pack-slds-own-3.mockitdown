@@ -1,0 +1,16 @@
+// slds own elements: Modal, NavigationBar, NavigationItem, NavigationTab, PageBody, PageHeader, Path, Pill, ProgressBar, Radio, RecordField, RecordLayout
+VStack(alignment: .leading, spacing: 12) {
+  Modal("New Contact", footer: { Button("Cancel"); Button("Save", variant: "brand") }) { Input("Last Name", value: "Okafor", required: true); Input("Title", value: "Head of Purchasing") }
+  NavigationBar("Sales") { NavigationTab("Home"); NavigationTab("Opportunities", selected: true, menu: true); NavigationTab("Accounts", menu: true) }
+  NavigationItem("Recent", selected: true)
+  NavigationTab("Opportunities", selected: true, menu: true)
+  PageBody { Card("Details") { RecordField("Owner", "Ana Lima") } }
+  PageHeader("Northwind: 1,200 Widgets", object: "Opportunity", icon: "standard:opportunity", actions: { Button("Follow"); ButtonGroup { Button("Edit"); Button("Clone") } }) { Highlights { RecordField("Close Date", "12/18/2026"); RecordField("Amount", "$84,000.00") } }
+  Path(["Prospecting", "Qualification", "Proposal", "Negotiation", "Closed"], current: 2)
+  Pill("Ben Okafor", icon: "standard:contact")
+  ProgressBar("Data import", value: 0.6, showValue: true)
+  Radio("Decision maker", checked: true)
+  RecordField("Amount", "$84,000.00")
+  RecordLayout(columns: 2) { RecordField("Opportunity Owner", "Ana Lima"); RecordField("Amount", "$84,000.00"); RecordField("Stage", "Proposal"); RecordField("Probability (%)", "50%") }
+}
+.padding()

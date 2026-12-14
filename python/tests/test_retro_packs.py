@@ -16,11 +16,11 @@ class SystemExamplesTests(unittest.TestCase):
 
     Each pack issue of R-PACK-008.C8 adds its pack to PACKS."""
 
-    PACKS = ("nls", "xerox-star", "lisa", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "amiga", "nextstep", "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm", "wince", "blackberry", "fluent", "swiftui", "android", "gtk", "kde-plasma")
+    PACKS = ("nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "news", "amiga", "nextstep", "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm", "wince", "blackberry", "fluent", "swiftui", "android", "gtk", "kde-plasma")
     #: Packs whose full desktop is built ahead of their other examples.
     DESKTOP_ONLY = ()
     #: Packs whose desktop with running applications is built (R-PACK-008.C10).
-    RUNNING = ("nls", "xerox-star", "lisa", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "amiga", "nextstep", "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm", "wince", "blackberry", "fluent", "swiftui", "android", "gtk", "kde-plasma")
+    RUNNING = ("nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "news", "amiga", "nextstep", "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm", "wince", "blackberry", "fluent", "swiftui", "android", "gtk", "kde-plasma")
 
     #: A pack that imitates several systems has a desktop or home screen of each (C39): the prefixes of their ids.
     SYSTEMS = {"swiftui": ("swiftui-mac", "swiftui-iphone", "swiftui-ipad")}

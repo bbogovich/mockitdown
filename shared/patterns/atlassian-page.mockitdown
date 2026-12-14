@@ -1,0 +1,86 @@
+// Confluence: a page of a space. The top navigation, the space's side navigation with its page tree, the breadcrumbs
+// and the page's actions, then the page: title, byline, headings, an info panel, a table and the comments.
+VStack(alignment: .stretch, spacing: 0) {
+  TopNavigation("Confluence", product: "confluence", search: "Search", notifications: 2, avatar: "Ben Okafor") {
+    Button("Create", variant: "primary", icon: "add")
+    EndItem("help")
+    EndItem("settings")
+  }
+  PageLayout {
+    SideNavigation(width: 296) {
+      NavigationItem("For you", icon: "person.circle")
+      NavigationItem("Recent", icon: "clock", variant: "flyout")
+      NavigationItem("Starred", icon: "star", variant: "flyout")
+      NavigationItem("Spaces", icon: "globe", variant: "flyout")
+      NavigationItem("Apps", icon: "apps")
+      VStack(alignment: .stretch) { Divider() }.padding(.vertical, 8)
+      NavigationItem("Harbour handbook", icon: "space.teal")
+      NavigationItem("Shortcuts", icon: "link")
+      NavigationItem("Content", icon: "copy")
+      SearchField("Search by title").padding(8)
+      PageTree {
+        PageTreeItem("Welcome aboard")
+        PageTreeItem("Piers and berths", hasChildren: true, expanded: false)
+        PageTreeItem("Timetables") {
+          PageTreeItem("Summer timetable")
+          PageTreeItem("Winter timetable", selected: true)
+          PageTreeItem("Public holidays")
+        }
+        PageTreeItem("Meeting notes", hasChildren: true, expanded: false)
+        PageTreeItem("Team rituals", hasChildren: true, expanded: false)
+        PageTreeItem("Lost property")
+      }
+    }
+    Main {
+      HStack(spacing: 8) {
+        Breadcrumbs(["Harbour handbook", "Timetables"])
+        Spacer()
+        Text("Updated 2h ago").font("body-small").foregroundStyle(.secondary)
+        Button("Edit", variant: "subtle", icon: "edit")
+        SplitButton {
+          Button("Share", icon: "lock.open")
+          IconButton("link")
+        }
+        IconButton("star", variant: "subtle")
+        IconButton("more", variant: "subtle")
+      }
+      VStack(alignment: .center) {
+        VStack(alignment: .stretch, spacing: 12) {
+          Text("Winter timetable").font("heading-xlarge")
+          HStack(spacing: 8) {
+            Avatar("Ana Lima", size: "small")
+            Text("By Ana Lima")
+            Lozenge("Approved", variant: "success")
+            Label("3 min", systemImage: "book").foregroundStyle(.secondary)
+            Label("41 people viewed", systemImage: "chart.line").foregroundStyle(.secondary)
+          }
+          VStack(alignment: .stretch, spacing: 4) {
+            Text("What changes").font("heading-medium")
+            Text("From 4 January the last boats leave earlier, and the first boat from the Old Pier leaves at 07:00.")
+          }
+          SectionMessage(message: "The pier screens switch by themselves at midnight. Nobody needs to restart them.")
+          VStack(alignment: .stretch, spacing: 4) {
+            Text("Departures").font("heading-medium")
+            DynamicTable(columns: ["Pier", "First boat", "Last boat", "Every", "Status"], variant: "bordered") {
+              TableRow { Text("Old Pier"); Text("07:00"); Text("21:30"); Text("20 min"); Lozenge("Confirmed", variant: "success") }
+              TableRow { Text("North Quay"); Text("06:45"); Text("20:45"); Text("30 min"); Lozenge("Confirmed", variant: "success") }
+              TableRow { Text("Lighthouse"); Text("08:15"); Text("18:15"); Text("60 min"); Lozenge("In review", variant: "inprogress") }
+            }
+          }
+          Text("Comments").font("heading-small")
+          Comment("Can we keep the 22:00 boat on Fridays? The theatre crowd fills it every week.", author: "Chen Wu", time: "Yesterday at 16:20") {
+            ButtonGroup { Button("Reply", variant: "subtle-link"); Button("Like", variant: "subtle-link") }
+            Comment("Good point. I have asked the crew rota.", author: "Ana Lima", time: "Yesterday at 17:05") {
+              ButtonGroup { Button("Reply", variant: "subtle-link"); Button("Edit", variant: "subtle-link"); Button("Like", variant: "subtle-link") }
+            }
+          }
+          HStack(spacing: 8) {
+            Avatar("Ben Okafor")
+            Textfield(placeholder: "Add a comment").frame(maxWidth: .infinity)
+          }
+        }
+        .frame(width: 760)
+      }
+    }
+  }
+}

@@ -53,12 +53,12 @@ JSON_OUT = ROOT.parent / "shared" / "reference"
 # Framework packs in the order of the example site's menus; packs not listed follow alphabetically.
 KITS = ["fluent", "gtk", "qt", "avalonia", "kde-plasma",
         "mui", "angular-material", "sapui5", "bootstrap", "shadcn", "antd", "tailwind", "carbon", "primer",
-        "vuetify", "prime",
+        "vuetify", "prime", "slds", "atlassian",
         "swiftui", "android", "newton", "palm", "wince", "blackberry"]
 WIREFRAME = ["sketch"]  # alternative wireframe looks of the core vocabulary, listed after Core
 KIND_TITLES = {"desktop": "Desktop", "web": "Web", "mobile": "Mobile"}
 # Retro packs in chronological order of the version they imitate (as in the example site's nav).
-RETRO = ["nls", "xerox-star", "lisa", "mac-classic", "gem", "win1", "geos", "win2", "amiga", "gsos", "nextstep", "riscos",
+RETRO = ["nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-classic", "gem", "win1", "geos", "news", "win2", "amiga", "gsos", "nextstep", "riscos",
          "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista"]
 
 STR = {"label": "Label", "title": "Title", "text": "Text", "content": "Content", "name": "Ana Lima",

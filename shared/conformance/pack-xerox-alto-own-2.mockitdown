@@ -1,0 +1,16 @@
+// xerox-alto own elements: FileList, MenuItem, Neptune, NeptuneButton, NeptuneMessage, NeptunePanel, PanelCount, PanelHeader, PopUpMenu, SmalltalkBrowser, SmalltalkScreen, SmalltalkWindow
+VStack(alignment: .leading, spacing: 12) {
+  FileList { FileEntry("Bravo.run").selected(); FileEntry("Laurel.run", scrollCursor: true); FileEntry("Neptune.run") }
+  MenuItem("copy").highlighted()
+  Neptune { NeptuneButton("Start"); NeptuneMessage { Text("Ready:"); Text("Select file names with the mouse"); Text("Red-Copy, Yel-Copy/Rename, Blue-Delete"); Text("Click 'Start' to execute file name commands") }; NeptuneButton("Quit"); NeptuneButton("Clear"); NeptuneButton("Type"); NeptunePanel("BasicDisk -- DP0") { PanelHeader { PanelCount("Pages", 1609); PanelCount("Files listed", 3); PanelCount("Files selected", 1); PanelCount("Delete", 0); PanelCount("Copy/Rename", 0); PanelCount("Copy", 1); NeptuneButton("Log") }; DirectoryPath("DP0:<SysDir.> *.run"); FileList { FileEntry("Bravo.run").selected(); FileEntry("Ftp.run", scrollCursor: true); FileEntry("Neptune.run") } }; NeptunePanel("Letters -- DP1") { PanelHeader { PanelCount("Pages", 2210); PanelCount("Files listed", 1); PanelCount("Files selected", 0); PanelCount("Delete", 0); PanelCount("Copy/Rename", 0); PanelCount("Copy", 0); NeptuneButton("Log") }; DirectoryPath("DP1:<SysDir.> \\*.\\*"); FileList { FileEntry("Memo.bravo") } } }
+  NeptuneButton("Start", variant: .start)
+  NeptuneMessage { Text("Ready:"); Text("Select file names with the mouse") }.frame(width: 284, height: 77)
+  NeptunePanel("BasicDisk -- DP0") { PanelHeader { PanelCount("Pages", 1609); PanelCount("Files listed", 2); PanelCount("Files selected", 1); PanelCount("Delete", 0); PanelCount("Copy/Rename", 0); PanelCount("Copy", 1); NeptuneButton("Log") }; DirectoryPath("DP0:<SysDir.> *.run"); FileList { FileEntry("Bravo.run").selected(); FileEntry("Neptune.run") } }
+  PanelCount("Files listed", 57)
+  PanelHeader { PanelCount("Pages", 1609); PanelCount("Files listed", 57); PanelCount("Files selected", 1); PanelCount("Delete", 0); PanelCount("Copy/Rename", 0); PanelCount("Copy", 1); NeptuneButton("Log") }.frame(width: 196)
+  PopUpMenu { MenuItem("doit"); MenuItem("copy").highlighted(); MenuItem("cut"); MenuItem("paste") }
+  SmalltalkBrowser { BrowserPane { BrowserItem("'Kernel Classes'"); BrowserItem("'Numbers'").selected(); BrowserItem("'Text Objects'") }; BrowserPane { BrowserItem("Date"); BrowserItem("Integer").selected(); BrowserItem("Number"); BrowserItem("Time") }; BrowserPane { BrowserItem("ClassDefinition"); BrowserItem("'Arithmetic'"); BrowserItem("'Divisibility'").selected() }; BrowserPane { BrowserItem("even"); BrowserItem("gcd:").selected(); BrowserItem("lcm:") }; CodePane { Text("**gcd:** n"); Text("    [n = 0 ⇒ [⇑self]"); Text("    ⇑n gcd: self \\ n]") } }.frame(width: 506, height: 200)
+  SmalltalkScreen { SmalltalkWindow("Workspace") { Text("3 + 4"); Text("Float pi sqrt") }.frame(width: 220, height: 110).position(x: 130, y: 75); PopUpMenu { MenuItem("doit").highlighted(); MenuItem("copy"); MenuItem("cut"); MenuItem("paste") }.position(x: 320, y: 150) }
+  SmalltalkWindow("Workspace") { Text("3 + 4"); Text("Float pi sqrt") }.frame(width: 240, height: 100)
+}
+.padding()

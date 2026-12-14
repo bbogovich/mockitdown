@@ -1,0 +1,39 @@
+// news: NeWS: the desktop with the Console, the load average, the fancy clock and a closed terminal, and the root menu open through Applications and Clocks (the gallery example news-desktop)
+// Sun's NeWS 1.1 (1988) on a Sun-3's 1152 x 900 colour screen: the plain blue-green desktop, the Console with its
+// two scroll bars, the load average, the fancy clock, which is a round canvas and has no window, and a closed
+// terminal, its icon named for the host. NeWS had no file manager; its launcher is the menu the right mouse button
+// brings up on the desktop. It is open here through Applications and Clocks, each menu pulled right over the one
+// before it, and the fancy clock is being chosen.
+import NeWS
+
+NewsDesktop {
+  LiteIcon("paper").offset(x: 2, y: 2)
+  LoadAverage("paper's load average").offset(x: 995, y: 4)
+  RoundClock(hour: 10, minute: 9).offset(x: 1011, y: 118)
+  Console {
+    Text("$")
+  }
+  .frame(width: 591, height: 116)
+  .offset(x: 2, y: 779)
+  RootMenu {
+    LiteMenu("Applications", open: true) {
+      MenuItem("Terminals").submenu()
+      LiteMenu("Clocks", open: true) {
+        MenuItem("Plain")
+        MenuItem("Plain (seconds)")
+        MenuItem("Fancy").highlighted()
+        MenuItem("Fancy (seconds)")
+      }
+      MenuItem("Load Average")
+      MenuItem("Calculator")
+      MenuItem("Journal")
+    }
+    MenuItem("Demos").submenu()
+    MenuItem("All Windows").submenu()
+    MenuItem("SunView1").submenu()
+    MenuItem("User Interface").submenu()
+    MenuItem("Repair").submenu()
+    MenuItem("Exit NeWS").submenu()
+  }
+  .offset(x: 440, y: 360)
+}

@@ -1,0 +1,181 @@
+/* perq — the Three Rivers (ICL) PERQ (1980) running the PERQ Operating System, POS F.1, and its programs.
+ * A portrait display of 768 x 1024 points, one bit deep, black on white. POS runs one program at a time, which owns
+ * the whole screen: the shell's log under a black title line with one pop-up menu, DP's overlapping windows, the
+ * Pepper editor and the Font Editor. Sizes are read from the GUI Gallery's pictures of PERQemu, one pixel a point.
+ * The 50 % pattern comes from --mkd-grey; every colour from --mkd-ink and --mkd-paper.
+ */
+
+@import "../_partials/one-bit.css";
+
+/* ---------- type: the system font is 9 x 13 pixels, fixed width; DP letters its drawings in one 6 wide ---------- */
+.mkd-pack-perq .mkd-zstack:is([data-el="PerqScreen"], [data-el="DrawingPackage"], [data-el="FontEditor"]) { position: relative; flex: 1 1 auto; align-self: stretch; min-height: 0; overflow: hidden; background: var(--mkd-desktop); }
+.mkd-pack-perq .mkd-frame[data-fit="true"] .mkd-zstack:is([data-el="PerqScreen"], [data-el="DrawingPackage"], [data-el="FontEditor"]) { width: 768px; max-width: 100%; min-height: 190px; }
+.mkd-pack-perq .mkd-frame[data-fit="true"] .mkd-zstack[data-el="DrawingPackage"] { width: 470px; min-height: 250px; }
+.mkd-pack-perq .mkd-frame[data-fit="true"] .mkd-zstack[data-el="FontEditor"] { width: 440px; }
+.mkd-pack-perq :is([data-el="PerqScreen"], [data-el="TitleLine"], [data-el="ShellLog"], [data-el="ShellLine"], [data-el="PopUpMenu"], [data-el="PosWindow"], [data-el="OptionBox"], [data-el="ConfirmBox"], [data-el="Pepper"], [data-el="PepperStatus"], [data-el="PepperFile"], [data-el="PepperLine"], [data-el="FontEditor"], [data-el="FontChar"]) { font-family: var(--mkd-font-mono); font-size: 14px; line-height: 13px; letter-spacing: .6px; }
+
+.mkd-pack-perq .mkd-stat__value { font-size: 18px; }
+
+/* ---------- the command screen: a hairline frame, the title line, the log ---------- */
+.mkd-pack-perq .mkd-zstack[data-el="PerqScreen"]:has(> [data-el="TitleLine"]) { grid-template: 16px minmax(0, 1fr) / minmax(0, 1fr); padding: 2px 2px 3px; }
+.mkd-pack-perq .mkd-zstack[data-el="PerqScreen"]:has(> [data-el="TitleLine"])::before { content: ""; position: absolute; inset: 2px 2px 3px; border: 1px solid var(--mkd-frame); pointer-events: none; }
+/* what lies over the log is placed from the display's own corner */
+.mkd-pack-perq .mkd-zstack[data-el="PerqScreen"]:has(> [data-el="TitleLine"]) > * { grid-area: 1 / 1 / 3 / 2; margin: -2px 0 0 -2px; }
+.mkd-pack-perq .mkd-zstack[data-el="PerqScreen"] > .mkd-card[data-el="TitleLine"] { grid-area: 1 / 1; place-self: stretch; margin: 0; }
+.mkd-pack-perq .mkd-zstack[data-el="PerqScreen"] > .mkd-vstack[data-el="ShellLog"] { grid-area: 2 / 1; place-self: stretch; margin: 0; }
+.mkd-pack-perq .mkd-zstack[data-el="PerqScreen"] > .mkd-card[data-el="Pepper"] { place-self: stretch; margin: 0; }
+/* the title line's three texts stand at columns 1, 40 and 60 of the 84 */
+.mkd-pack-perq .mkd-card[data-el="TitleLine"] { flex: none; box-sizing: border-box; height: 16px; border: 0; background: var(--mkd-title-bg); color: var(--mkd-title-fg); }
+.mkd-pack-perq .mkd-card[data-el="TitleLine"] > .mkd-card__header { display: grid; grid-template-columns: 351px 180px minmax(0, 1fr); gap: 0; align-items: center; height: 16px; padding: 0 2px; border: 0; }
+.mkd-pack-perq .mkd-card[data-el="TitleLine"] .mkd-card__titles { display: contents; }
+.mkd-pack-perq .mkd-card[data-el="TitleLine"] :is(.mkd-card__title, .mkd-card__subtitle, .mkd-card__status) { overflow: hidden; color: inherit; font: inherit; letter-spacing: inherit; white-space: pre; }
+.mkd-pack-perq .mkd-frame[data-fit="true"] .mkd-screen > .mkd-card[data-el="TitleLine"] { width: 740px; }
+.mkd-pack-perq .mkd-vstack[data-el="ShellLog"] { align-items: stretch; gap: 0; padding: 2px; overflow: hidden; }
+.mkd-pack-perq .mkd-text[data-el="ShellLine"] { flex: none; min-height: 13px; white-space: pre; tab-size: 180px; }
+/* the prompt is an arrowhead of the 50 % pattern */
+.mkd-pack-perq .mkd-text[data-el="ShellLine"]:is([data-variant="command"], [data-variant="prompt"])::before { content: ""; display: inline-block; width: 7px; height: 12px; margin: 0 1px 0 1px; vertical-align: -2px; background: var(--mkd-grey); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.mkd-pack-perq .mkd-text[data-el="ShellLine"][data-withHandle="true"]::after { content: ""; display: inline-block; width: 8px; height: 1px; margin-left: 1px; vertical-align: -2px; background: var(--mkd-cursor); }
+
+/* ---------- boxes with a black title band: program windows, the Font Editor's panels, the confirm box ---------- */
+.mkd-pack-perq .mkd-card:is([data-el="PosWindow"], [data-el="OptionBox"], [data-el="ConfirmBox"], [data-el="PopUpMenu"]) { display: flex; flex-direction: column; box-sizing: border-box; flex: none; align-self: flex-start; border: 1px solid var(--mkd-frame); background: var(--mkd-paper); }
+.mkd-pack-perq .mkd-card:is([data-el="PosWindow"], [data-el="OptionBox"], [data-el="ConfirmBox"], [data-el="PopUpMenu"]) > .mkd-card__header { box-sizing: border-box; flex: none; height: 15px; gap: 12px; padding: 0 1px; border: 0; background: var(--mkd-title-bg); }
+.mkd-pack-perq .mkd-card:is([data-el="PosWindow"], [data-el="OptionBox"], [data-el="ConfirmBox"], [data-el="PopUpMenu"]) > .mkd-card__header :is(.mkd-card__title, .mkd-card__status) { color: var(--mkd-title-fg); font: inherit; letter-spacing: inherit; white-space: pre; }
+.mkd-pack-perq .mkd-card:is([data-el="PosWindow"], [data-el="OptionBox"], [data-el="ConfirmBox"]) > .mkd-card__body { flex: 1 1 auto; min-height: 0; gap: 0; padding: 1px 2px 10px 1px; align-items: stretch; overflow: hidden; }
+.mkd-pack-perq .mkd-card[data-el="PosWindow"] .mkd-text { white-space: pre-wrap; }
+.mkd-pack-perq .mkd-card[data-el="OptionBox"] > .mkd-card__body > .mkd-text { text-align: center; white-space: pre; }
+.mkd-pack-perq .mkd-menuitem { height: auto; min-height: 17px; padding: 0 6px; font-size: 14px; line-height: 13px; }
+.mkd-pack-perq .mkd-card:is([data-el="PosWindow"], [data-el="OptionBox"], [data-el="ConfirmBox"]) .mkd-menuitem { min-height: 13px; padding: 0 1px; white-space: pre; }
+.mkd-pack-perq .mkd-card:is([data-el="PosWindow"], [data-el="OptionBox"], [data-el="ConfirmBox"], [data-el="PopUpMenu"]) .mkd-menuitem__label { font: inherit; letter-spacing: inherit; }
+
+/* ---------- the pop-up menu: centred commands 17 points apart, the scroll bar in the black foot ---------- */
+.mkd-pack-perq .mkd-card[data-el="PopUpMenu"] { position: relative; min-width: 141px; border-width: 0 2px; overflow: visible; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); }
+.mkd-pack-perq .mkd-card[data-el="PopUpMenu"] > .mkd-card__header { order: 1; justify-content: center; height: 17px; padding: 0 1px; }
+.mkd-pack-perq .mkd-card[data-el="PopUpMenu"] .mkd-card__titles { flex: none; }
+.mkd-pack-perq .mkd-card[data-el="PopUpMenu"] > .mkd-card__body { order: 2; flex: 1 1 auto; min-height: 0; gap: 0; padding: 0; align-items: stretch; overflow: hidden; }
+.mkd-pack-perq .mkd-card[data-el="PopUpMenu"] .mkd-menuitem { flex: none; justify-content: center; min-height: 17px; padding: 0; }
+.mkd-pack-perq .mkd-card[data-el="PopUpMenu"] .mkd-menuitem__label { flex: 0 1 auto; text-align: center; white-space: pre; }
+/* the wavy rule where the list begins */
+.mkd-pack-perq .mkd-card[data-el="PopUpMenu"] > .mkd-card__body::before {
+  content: "";
+  flex: none;
+  height: 17px;
+  background: var(--mkd-menu-fg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' shape-rendering='crispEdges'%3E%3Cpath d='M0 1h1v2h-1zM1 3h2v1h-2zM3 1h1v2h-1zM4 0h2v1h-2zM6 1h1v2h-1z'/%3E%3C/svg%3E") 2px 6px / 9px 5px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' shape-rendering='crispEdges'%3E%3Cpath d='M0 1h1v2h-1zM1 3h2v1h-2zM3 1h1v2h-1zM4 0h2v1h-2zM6 1h1v2h-1z'/%3E%3C/svg%3E") 2px 6px / 9px 5px repeat-x;
+}
+/* the scroll bar: between a down and an up arrow the white box with its scale, at the left of the black foot */
+.mkd-pack-perq .mkd-card[data-el="PopUpMenu"]::before { content: ""; order: 3; flex: none; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='37' height='10' shape-rendering='crispEdges'%3E%3Cpath fill='white' d='M2 0h1v7h-1zM0 6h5v1h-5zM1 7h3v1h-3zM2 8h1v1h-1zM6 0h25v9h-25zM34 2h1v7h-1zM32 2h5v1h-5zM33 1h3v1h-3zM34 0h1v1h-1z'/%3E%3Cpath fill='black' d='M7 1h1v7h-1zM29 1h1v7h-1zM8 4h21v1h-21zM13 3h1v3h-1zM18 3h1v3h-1zM23 3h1v3h-1z'/%3E%3C/svg%3E") 0 2px / 37px 10px no-repeat, var(--mkd-title-bg); }
+/* over the bar the cursor is a scroll at the end of a line */
+.mkd-pack-perq .mkd-card[data-el="PopUpMenu"][data-withHandle="true"]::after {
+  content: "";
+  position: absolute;
+  left: 41px;
+  top: calc(100% - 2px);
+  width: 42px;
+  height: 42px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='2' d='M1 1l10 10'/%3E%3Cpath fill='white' stroke='black' d='M20.5 18.5h5l9 5h6v16h-6l-9 -5h-5z'/%3E%3Cpath fill='white' stroke='black' d='M16.5 17.5h5v17h-5zM36.5 22.5h5v17h-5z'/%3E%3Cpath d='M18 14h2v3h-2zM18 35h2v3h-2zM38 19h2v3h-2zM38 40h2v2h-2z'/%3E%3Cpath d='M23 22h3v1h-3zM27 23h3v1h-3zM31 25h3v1h-3zM23 26h3v1h-3zM27 27h3v1h-3zM31 29h3v1h-3zM23 30h3v1h-3zM27 31h3v1h-3zM31 33h3v1h-3z'/%3E%3C/svg%3E") 0 0 / 42px 42px no-repeat;
+}
+
+/* ---------- DP: windows with a border of the 50 % pattern, the buttons' legend, the status lines ---------- */
+.mkd-pack-perq :is(.mkd-zstack[data-el="DrawingPackage"], .mkd-card[data-el="PerqWindow"], .mkd-card[data-el="CircuitChip"], .mkd-vstack[data-el="ButtonLegend"], .mkd-text[data-el="StatusLine"], .mkd-labeled[data-el="PinRow"]) { font-family: var(--mkd-font-mono); font-size: 10px; line-height: 10px; letter-spacing: 0; }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"] { position: relative; display: flex; flex-direction: column; box-sizing: border-box; flex: none; align-self: flex-start; min-width: 120px; min-height: 60px; padding: 10px; border: 0; background: linear-gradient(var(--mkd-paper), var(--mkd-paper)) content-box, var(--mkd-grey); }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"] > .mkd-card__body { flex: 1 1 auto; min-height: 0; gap: 0; padding: 4px; align-items: flex-start; overflow: hidden; background: var(--mkd-paper); }
+/* the corner boxes: close at the upper left, resize (a smaller box in a box) at the upper right, split at the lower left */
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"]::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 10px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' shape-rendering='crispEdges'%3E%3Cpath d='M1 2h1v1h-1zM2 3h1v1h-1zM3 4h1v1h-1zM4 5h1v1h-1zM5 6h1v1h-1zM6 7h1v1h-1zM7 8h1v1h-1zM7 2h1v1h-1zM6 3h1v1h-1zM5 4h1v1h-1zM3 6h1v1h-1zM2 7h1v1h-1zM1 8h1v1h-1z'/%3E%3C/svg%3E") center / 10px 10px no-repeat, var(--mkd-paper); }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"]::after { content: ""; position: absolute; z-index: 1; top: 0; right: 0; width: 10px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' d='M2 0h7v10h-7zM3 1h5v8h-5z'/%3E%3Cpath fill-rule='evenodd' d='M2 4h5v6h-5zM3 5h3v4h-3z'/%3E%3C/svg%3E") center / 10px 10px no-repeat, var(--mkd-paper); }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"] > .mkd-card__header { position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; display: flex; justify-content: space-between; gap: 8px; box-sizing: border-box; height: 10px; padding: 0 24px 0 30px; border: 0; }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"] > .mkd-card__header::before { content: ""; position: absolute; bottom: 0; left: 0; width: 10px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' d='M2 0h6v4h-6zM3 1h4v2h-4zM2 5h6v5h-6zM3 6h4v3h-4z'/%3E%3C/svg%3E") center / 10px 10px no-repeat, var(--mkd-paper); }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"] > .mkd-card__header .mkd-card__titles { flex: 0 1 auto; }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"] > .mkd-card__header :is(.mkd-card__title, .mkd-card__status) { overflow: hidden; padding: 0 3px; background: var(--mkd-paper); color: var(--mkd-ink); font: inherit; white-space: nowrap; }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"] .mkd-card__status::before { content: "grid="; }
+.mkd-pack-perq .mkd-card[data-el="CircuitChip"] { position: relative; box-sizing: border-box; flex: none; align-self: flex-start; min-width: 49px; padding: 5px 2px; border: 1px solid var(--mkd-frame); background: var(--mkd-paper); }
+.mkd-pack-perq .mkd-card[data-el="CircuitChip"]:not([style*="width"]) { min-width: 72px; }
+.mkd-pack-perq .mkd-card[data-el="CircuitChip"] > .mkd-card__header { position: absolute; top: min(25px, 50% - 12px); right: 0; left: 0; display: flex; justify-content: center; padding: 0; border: 0; text-align: center; }
+.mkd-pack-perq .mkd-card[data-el="CircuitChip"] .mkd-card__titles { flex: none; }
+.mkd-pack-perq .mkd-card[data-el="CircuitChip"] :is(.mkd-card__title, .mkd-card__subtitle) { color: inherit; font: inherit; line-height: 12px; }
+.mkd-pack-perq .mkd-card[data-el="CircuitChip"] > .mkd-card__body { gap: 0; padding: 0; align-items: stretch; }
+.mkd-pack-perq .mkd-labeled[data-el="PinRow"] { justify-content: space-between; gap: 30px; min-height: 12px; padding: 0; border: 0; }
+.mkd-pack-perq .mkd-labeled[data-el="PinRow"] :is(.mkd-labeled__label, .mkd-labeled__value) { flex: none; width: auto; color: inherit; font: inherit; line-height: 12px; }
+.mkd-pack-perq .mkd-zstack[data-el="DrawingPackage"] .mkd-text[data-selected="true"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+/* what a circuit is drawn with: wires, names, gates and small signs. DP draws by inverting, so a wire is white in
+ * difference mode: black on the paper, white where it crosses another or meets a frame or a handle */
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"] > .mkd-card__body:has(> .mkd-zstack) { padding: 0; }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"] > .mkd-card__body > .mkd-zstack { isolation: isolate; flex: none; min-width: 100%; min-height: 100%; background: var(--mkd-paper); }
+.mkd-pack-perq .mkd-shape[data-el="Wire"] { flex: none; align-self: flex-start; min-width: 1px; min-height: 1px; border: 0; background: var(--mkd-paper); mix-blend-mode: difference; }
+.mkd-pack-perq .mkd-frame[data-fit="true"] .mkd-screen > .mkd-shape[data-el="Wire"] { background: var(--mkd-ink); mix-blend-mode: normal; }
+.mkd-pack-perq .mkd-text[data-el="SignalName"] { flex: none; font-family: var(--mkd-font-mono); font-size: 10px; line-height: 10px; letter-spacing: 0; white-space: pre; }
+.mkd-pack-perq .mkd-text[data-el="SignalName"][data-selected="true"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-perq .mkd-card[data-el="LogicGate"] { position: relative; box-sizing: border-box; flex: none; align-self: flex-start; min-width: 37px; min-height: 37px; overflow: visible; border: 0; background: none; font-family: var(--mkd-font-mono); }
+.mkd-pack-perq .mkd-card[data-el="LogicGate"]::before { content: ""; position: absolute; inset: 0; background: var(--mkd-ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 37' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 .5H18.5A18 18 0 0 1 18.5 36.5H.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 37' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 .5H18.5A18 18 0 0 1 18.5 36.5H.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.mkd-pack-perq .mkd-card[data-el="LogicGate"]:is([data-variant="or"], [data-variant="nor"])::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 37' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 .5H12.5Q29.5 1.5 36.5 18.5Q29.5 35.5 12.5 36.5H.5Q10.5 18.5 .5 .5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 37' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 .5H12.5Q29.5 1.5 36.5 18.5Q29.5 35.5 12.5 36.5H.5Q10.5 18.5 .5 .5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.mkd-pack-perq .mkd-card[data-el="LogicGate"]:is([data-variant="nand"], [data-variant="nor"])::after { content: ""; position: absolute; top: calc(50% - 3.5px); left: 100%; width: 7px; height: 7px; background: var(--mkd-ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 3.5A3 3 0 0 1 6.5 3.5A3 3 0 0 1 .5 3.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 3.5A3 3 0 0 1 6.5 3.5A3 3 0 0 1 .5 3.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.mkd-pack-perq .mkd-card[data-el="LogicGate"] > .mkd-card__header { position: absolute; inset: 0; padding: 0; border: 0; }
+.mkd-pack-perq .mkd-card[data-el="LogicGate"] .mkd-card__titles { position: static; }
+.mkd-pack-perq .mkd-card[data-el="LogicGate"] :is(.mkd-card__title, .mkd-card__subtitle) { position: absolute; color: inherit; font-size: 10px; font-weight: 400; line-height: 10px; white-space: nowrap; }
+.mkd-pack-perq .mkd-card[data-el="LogicGate"] .mkd-card__title { top: calc(50% - 5px); left: 7px; }
+.mkd-pack-perq .mkd-card[data-el="LogicGate"] .mkd-card__subtitle { top: -5px; left: calc(100% - 2px); margin: 0; }
+.mkd-pack-perq .mkd-shape[data-el="CircuitSymbol"] { flex: none; align-self: flex-start; width: 13px; height: 7px; min-width: 7px; min-height: 7px; border: 0; background: var(--mkd-ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 7' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 .5H12.5L6.5 6.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 7' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 .5H12.5L6.5 6.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.mkd-pack-perq .mkd-shape[data-el="CircuitSymbol"][data-variant="ring"] { width: 7px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 3.5A3 3 0 0 1 6.5 3.5A3 3 0 0 1 .5 3.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 3.5A3 3 0 0 1 6.5 3.5A3 3 0 0 1 .5 3.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.mkd-pack-perq .mkd-shape[data-el="CircuitSymbol"][data-variant="connector"] { width: 37px; height: 13px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 13' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M36.5 .5H5.5L.5 6.5L5.5 12.5H36.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 13' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke' d='M36.5 .5H5.5L.5 6.5L5.5 12.5H36.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.mkd-pack-perq .mkd-shape[data-el="CircuitSymbol"][data-variant="handle"] { width: 7px; -webkit-mask: none; mask: none; }
+/* a window that magnifies: the drawing twice the size, the letters as they are */
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"][data-variant="magnified"] .mkd-card[data-el="CircuitChip"] { min-width: 145px; padding: 11px 5px; }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"][data-variant="magnified"] .mkd-labeled[data-el="PinRow"] { min-height: 24px; }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"][data-variant="magnified"] .mkd-card[data-el="LogicGate"] { min-width: 73px; min-height: 73px; }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"][data-variant="magnified"] .mkd-card[data-el="LogicGate"]::after { top: calc(50% - 7px); width: 14px; height: 14px; }
+.mkd-pack-perq .mkd-card[data-el="PerqWindow"][data-variant="magnified"] .mkd-card[data-el="LogicGate"] .mkd-card__title { left: 18px; }
+/* four actions round a diamond of dots, each joined to its button by a line */
+.mkd-pack-perq .mkd-vstack[data-el="ButtonLegend"] { position: relative; display: grid; grid-template-columns: 78px 78px; column-gap: 46px; row-gap: 0; flex: none; padding: 0; }
+.mkd-pack-perq .mkd-vstack[data-el="ButtonLegend"] > .mkd-text { white-space: nowrap; }
+.mkd-pack-perq .mkd-vstack[data-el="ButtonLegend"] > .mkd-text:nth-child(odd) { justify-self: end; }
+.mkd-pack-perq .mkd-vstack[data-el="ButtonLegend"]::before { content: ""; position: absolute; left: 80px; top: 2px; width: 42px; height: 17px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='17' shape-rendering='crispEdges'%3E%3Cpath d='M16 2h5v1h-5zM17 1h3v3h-3zM18 0h1v5h-1zM10 8h5v1h-5zM11 7h3v3h-3zM12 6h1v5h-1zM22 8h5v1h-5zM23 7h3v3h-3zM24 6h1v5h-1zM16 14h5v1h-5zM17 13h3v3h-3zM18 12h1v5h-1zM1 2h13v1h-13zM23 14h18v1h-18zM30 2h11v1h-11zM29 3h1v1h-1zM28 4h1v1h-1zM27 5h1v1h-1zM1 14h6v1h-6zM7 13h1v1h-1zM8 12h1v1h-1zM9 11h1v1h-1z'/%3E%3C/svg%3E") 0 0 / 42px 17px no-repeat; }
+.mkd-pack-perq .mkd-zstack[data-el="DrawingPackage"] > .mkd-vstack[data-el="ButtonLegend"] { position: absolute; bottom: 3px; left: 1px; }
+.mkd-pack-perq .mkd-text[data-el="StatusLine"] { flex: none; white-space: nowrap; }
+.mkd-pack-perq .mkd-zstack[data-el="DrawingPackage"] > .mkd-text[data-el="StatusLine"] { position: absolute; bottom: 3px; left: 236px; width: 180px; text-align: center; }
+.mkd-pack-perq .mkd-zstack[data-el="DrawingPackage"] > .mkd-text[data-el="StatusLine"]:has(+ [data-el="StatusLine"]) { bottom: 16px; }
+
+/* ---------- Pepper: the mode and the held texts, the band with the file's name, the text ---------- */
+.mkd-pack-perq .mkd-card[data-el="Pepper"] { display: flex; flex-direction: column; box-sizing: border-box; flex: 1 1 auto; align-self: stretch; min-height: 0; margin: 0; border: 2px solid var(--mkd-frame); background: var(--mkd-paper); }
+.mkd-pack-perq .mkd-frame:not([data-fit="true"]) .mkd-screen > .mkd-card[data-el="Pepper"] { margin: 2px; }
+.mkd-pack-perq .mkd-frame[data-fit="true"] .mkd-card[data-el="Pepper"] { width: 640px; }
+.mkd-pack-perq .mkd-card[data-el="Pepper"] > .mkd-card__header { box-sizing: border-box; flex: none; height: 15px; padding: 0 50px 0 0; border: 0; background: var(--mkd-title-bg); }
+.mkd-pack-perq .mkd-card[data-el="Pepper"] > .mkd-card__header :is(.mkd-card__title, .mkd-card__status) { color: var(--mkd-title-fg); font: inherit; letter-spacing: inherit; white-space: pre; }
+.mkd-pack-perq .mkd-card[data-el="Pepper"] > .mkd-card__body { flex: 1 1 auto; min-height: 0; gap: 0; padding: 0; align-items: stretch; }
+.mkd-pack-perq .mkd-vstack[data-el="PepperStatus"] { display: grid; grid-template-columns: 1fr 1fr; gap: 0; flex: none; padding: 1px 4px 6px; line-height: 16px; }
+.mkd-pack-perq .mkd-vstack[data-el="PepperStatus"]::before { content: "Insert Mode:\a0\a0press HELP for Help"; grid-column: 1 / -1; white-space: pre; }
+.mkd-pack-perq .mkd-frame[data-fit="true"] .mkd-screen > .mkd-vstack[data-el="PepperStatus"] { width: 560px; }
+.mkd-pack-perq .mkd-labeled[data-el="PepperField"] { justify-content: flex-start; gap: 0; min-height: 16px; padding: 0; border: 0; font-family: var(--mkd-font-mono); font-size: 14px; letter-spacing: .6px; line-height: 16px; white-space: pre; }
+.mkd-pack-perq .mkd-labeled[data-el="PepperField"] :is(.mkd-labeled__label, .mkd-labeled__value) { flex: none; width: auto; color: inherit; font: inherit; letter-spacing: inherit; }
+.mkd-pack-perq .mkd-labeled[data-el="PepperField"] .mkd-labeled__label { display: inline-flex; justify-content: space-between; min-width: 72px; }
+/* the braces stand after column 8, whether a text is held or not */
+.mkd-pack-perq .mkd-labeled[data-el="PepperField"] .mkd-labeled__label::after { content: "\7b"; }
+.mkd-pack-perq .mkd-labeled[data-el="PepperField"]::after { content: "\7d"; }
+.mkd-pack-perq .mkd-card[data-el="PepperFile"] { display: flex; flex-direction: column; flex: 1 1 auto; align-self: stretch; min-height: 0; border: 0; background: var(--mkd-paper); }
+.mkd-pack-perq .mkd-frame[data-fit="true"] .mkd-screen > .mkd-card[data-el="PepperFile"] { width: 560px; border: 2px solid var(--mkd-frame); }
+.mkd-pack-perq .mkd-card[data-el="PepperFile"] > .mkd-card__header { position: relative; box-sizing: border-box; flex: none; display: flex; justify-content: space-between; align-items: center; gap: 40px; height: 32px; padding: 0 10px 0 24px; border: solid var(--mkd-frame); border-width: 2px 0 1px; background: var(--mkd-grey); }
+.mkd-pack-perq .mkd-card[data-el="PepperFile"] > .mkd-card__header::after { content: ""; flex: none; width: 69%; height: 18px; background: var(--mkd-ink); }
+.mkd-pack-perq .mkd-card[data-el="PepperFile"] > .mkd-card__header::before { content: ""; position: absolute; bottom: 0; left: 35%; width: 9px; height: 5px; background: var(--mkd-ink); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.mkd-pack-perq .mkd-card[data-el="PepperFile"] .mkd-card__titles { flex: none; }
+.mkd-pack-perq .mkd-card[data-el="PepperFile"] > .mkd-card__header .mkd-card__title { padding: 2px 4px 1px; border: 1px solid var(--mkd-frame); background: var(--mkd-paper); font: inherit; letter-spacing: inherit; white-space: pre; }
+.mkd-pack-perq .mkd-card[data-el="PepperFile"] > .mkd-card__body { flex: 1 1 auto; min-height: 0; gap: 0; padding: 4px 4px 4px 28px; align-items: flex-start; overflow: hidden; background: linear-gradient(var(--mkd-ink), var(--mkd-ink)) 21px 0 / 1px 100% no-repeat; }
+.mkd-pack-perq .mkd-text[data-el="PepperLine"] { flex: none; min-height: 13px; white-space: pre; }
+.mkd-pack-perq .mkd-text:is([data-el="PepperLine"], [data-el="FontChar"])[data-selected="true"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-perq .mkd-text[data-el="PepperLine"][data-withHandle="true"]::after { content: ""; display: inline-block; width: 7px; height: 13px; margin-left: 1px; vertical-align: -2px; background: var(--mkd-cursor); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+
+/* ---------- the Font Editor: one character on a grid of 8-point squares, the font's characters 15 to a row ---------- */
+.mkd-pack-perq .mkd-zstack[data-el="FontEditor"] > .mkd-text { white-space: pre; }
+.mkd-pack-perq .mkd-zstack[data-el="FontGrid"] { position: relative; box-sizing: border-box; flex: none; min-width: 81px; min-height: 81px; background: linear-gradient(var(--mkd-ink), var(--mkd-ink)) left top / 1px 100% no-repeat, linear-gradient(90deg, var(--mkd-ink) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(var(--mkd-ink) 1px, transparent 1px) 0 0 / 8px 8px, var(--mkd-paper); }
+/* the base line: a dotted line that a round handle holds at its left end */
+.mkd-pack-perq .mkd-zstack[data-el="FontGrid"]::after { content: ""; position: absolute; bottom: -5px; left: -17px; width: calc(100% + 28px); height: 11px; background: radial-gradient(circle at 5.5px 5.5px, var(--mkd-ink) 5px, transparent 5px) 0 0 / 11px 11px no-repeat, linear-gradient(90deg, var(--mkd-ink) 1px, transparent 1px) 11px 5px / 2px 1px repeat-x; }
+.mkd-pack-perq .mkd-shape[data-el="FontPixels"] { flex: none; min-width: 1px; min-height: 1px; border: 0; border-radius: 0; background: var(--mkd-ink); }
+.mkd-pack-perq .mkd-grid[data-el="FontTable"] { flex: none; gap: 0; width: 768px; }
+.mkd-pack-perq .mkd-frame[data-fit="true"] .mkd-grid[data-el="FontTable"] { width: 430px; }
+.mkd-pack-perq .mkd-text[data-el="FontChar"] { justify-self: start; min-width: 18px; min-height: 13px; padding: 0 2px; white-space: pre; }
+/* ---- the panels' extras ---- */
+.mkd-pack-perq .mkd-card[data-el="OptionBox"] .mkd-divider { flex: none; height: 1px; margin: -1px 0 0; border: 0; background: linear-gradient(90deg, var(--mkd-ink) 1px, transparent 1px) 0 0 / 2px 1px repeat-x; }
+/* the character's width: a dotted line with a round handle at its foot */
+.mkd-pack-perq .mkd-shape[data-el="FontWidthLine"] { flex: none; align-self: flex-start; width: 11px; border: 0; background: radial-gradient(circle at 5.5px 5.5px, var(--mkd-ink) 5px, transparent 5px) 0 100% / 11px 11px no-repeat, linear-gradient(var(--mkd-ink) 1px, transparent 1px) 5px 0 / 1px 2px repeat-y; }
+.mkd-pack-perq .mkd-shape[data-el="ArrowPad"] { flex: none; align-self: flex-start; width: 55px; height: 55px; border: 0; background: var(--mkd-ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M27 0h1v1h-1zM26 1h3v1h-3zM25 2h5v1h-5zM24 3h7v1h-7zM23 4h9v1h-9zM22 5h11v1h-11zM21 6h13v1h-13zM20 7h15v1h-15zM19 8h17v1h-17zM18 9h19v1h-19zM24 10h7v9h-7zM27 54h1v1h-1zM26 53h3v1h-3zM25 52h5v1h-5zM24 51h7v1h-7zM23 50h9v1h-9zM22 49h11v1h-11zM21 48h13v1h-13zM20 47h15v1h-15zM19 46h17v1h-17zM18 45h19v1h-19zM24 36h7v9h-7zM0 27h1v1h-1zM1 26h1v3h-1zM2 25h1v5h-1zM3 24h1v7h-1zM4 23h1v9h-1zM5 22h1v11h-1zM6 21h1v13h-1zM7 20h1v15h-1zM8 19h1v17h-1zM9 18h1v19h-1zM10 24h9v7h-9zM54 27h1v1h-1zM53 26h1v3h-1zM52 25h1v5h-1zM51 24h1v7h-1zM50 23h1v9h-1zM49 22h1v11h-1zM48 21h1v13h-1zM47 20h1v15h-1zM46 19h1v17h-1zM45 18h1v19h-1zM36 24h9v7h-9zM27 26h1v3h-1zM26 27h3v1h-3z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M27 0h1v1h-1zM26 1h3v1h-3zM25 2h5v1h-5zM24 3h7v1h-7zM23 4h9v1h-9zM22 5h11v1h-11zM21 6h13v1h-13zM20 7h15v1h-15zM19 8h17v1h-17zM18 9h19v1h-19zM24 10h7v9h-7zM27 54h1v1h-1zM26 53h3v1h-3zM25 52h5v1h-5zM24 51h7v1h-7zM23 50h9v1h-9zM22 49h11v1h-11zM21 48h13v1h-13zM20 47h15v1h-15zM19 46h17v1h-17zM18 45h19v1h-19zM24 36h7v9h-7zM0 27h1v1h-1zM1 26h1v3h-1zM2 25h1v5h-1zM3 24h1v7h-1zM4 23h1v9h-1zM5 22h1v11h-1zM6 21h1v13h-1zM7 20h1v15h-1zM8 19h1v17h-1zM9 18h1v19h-1zM10 24h9v7h-9zM54 27h1v1h-1zM53 26h1v3h-1zM52 25h1v5h-1zM51 24h1v7h-1zM50 23h1v9h-1zM49 22h1v11h-1zM48 21h1v13h-1zM47 20h1v15h-1zM46 19h1v17h-1zM45 18h1v19h-1zM36 24h9v7h-9zM27 26h1v3h-1zM26 27h3v1h-3z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.mkd-pack-perq .mkd-hstack[data-el="FontLabels"] { flex: none; gap: 0; align-items: flex-start; height: 6px; overflow: hidden; font-family: var(--mkd-font-mono); font-size: 5px; line-height: 6px; letter-spacing: 0; }
+.mkd-pack-perq .mkd-hstack[data-el="FontLabels"] > .mkd-text { flex: none; width: 32px; max-width: none; white-space: pre; }
+.mkd-pack-perq .mkd-grid[data-el="FontTable"][data-variant="large"] .mkd-text[data-el="FontChar"] { justify-self: stretch; box-sizing: border-box; height: 45px; font-family: "TimesRoman", "Times New Roman", "Times", "Liberation Serif", serif; font-size: 48px; line-height: 50px; letter-spacing: 0; }

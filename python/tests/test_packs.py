@@ -171,12 +171,13 @@ class PackTests(unittest.TestCase):
 
 #: R-PACK-008: the shipped packs by clause.
 FRAMEWORK_PACKS = {"base", "swiftui", "fluent", "mui", "angular-material", "sapui5", "bootstrap", "shadcn", "antd",
-                   "tailwind", "carbon", "primer", "vuetify", "prime", "sketch", "android", "gtk", "qt", "avalonia",
+                   "tailwind", "carbon", "primer", "vuetify", "prime", "slds", "atlassian", "sketch", "android", "gtk", "qt", "avalonia",
                    "kde-plasma"}                                                                   # C1
 RETRO_PACKS = {"nls", "xerox-star", "lisa", "mac-classic", "win1", "win2", "gsos", "nextstep", "win31", "win95",
                "macos9", "cde", "aqua", "winxp", "vista"}                                          # C7
 EASTER_EGGS = {"lcars", "phosphor", "hologram"}                                                    # C7
-LATER_PACKS = {"gem", "geos", "amiga", "riscos", "irix", "beos", "newton", "palm", "wince", "blackberry"}  # C8, one issue each
+LATER_PACKS = {"gem", "geos", "amiga", "riscos", "irix", "beos", "newton", "palm", "wince", "blackberry",
+               "xerox-alto", "perq", "visi-on", "news"}  # C8, one issue each
 
 
 class ShippedPackTests(unittest.TestCase):

@@ -1,0 +1,65 @@
+// news own elements: ArrayItem, Backgammon, BackgammonBoard, BackgammonPanel, BackgammonPoint, ColorCube, Console, CycleItem, ItemPanel, LiteButton, LiteIcon, LiteMenu
+VStack(alignment: .leading, spacing: 12) {
+  ArrayItem(["Thin", "Thick", "Grid"], selection: "Thick")
+  Backgammon() {
+  BackgammonPanel {
+    LiteButton("Double")
+    LiteButton("Show Last Move")
+    LiteButton("New Game")
+    Text("Color: Gold")
+    Divider()
+    Text("Move by dragging a piece.")
+  }
+  BackgammonBoard("you 0", "computer 0") {
+    BackgammonPoint(5, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(3, .brown); BackgammonPoint()
+    BackgammonPoint(5, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .gold)
+    BackgammonPoint(5, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(3, .gold); BackgammonPoint()
+    BackgammonPoint(5, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .brown)
+  }
+}
+  BackgammonBoard("bear 1", "computer 0") {
+  BackgammonPoint(5, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(3, .brown); BackgammonPoint()
+  BackgammonPoint(5, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .gold)
+  BackgammonPoint(5, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(3, .gold); BackgammonPoint()
+  BackgammonPoint(5, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .brown)
+}
+  BackgammonPanel() {
+  LiteButton("Double")
+  LiteButton("Accept Double")
+  LiteButton("Quit")
+  Text("Color: Gold")
+  Divider()
+  Text("To begin the game, roll the dice by clicking the left or middle buttons.")
+}
+  BackgammonPoint(3, .gold)
+  ColorCube()
+  Console() {
+  Text("$")
+}
+.frame(width: 320, height: 110)
+  CycleItem("Play Forever", isOn: true)
+  ItemPanel() {
+  HStack { LiteButton("ButtonItem!"); CycleItem("CycleItem", isOn: true) }
+  TextItem("TextItem:", text: "Foo")
+  SliderItem("SliderItem:", value: 50, in: [0, 100])
+  ArrayItem(["One", "Two", "Four"], selection: "One")
+  MessageItem("ItemValue:", "Foo")
+}
+.frame(width: 300)
+  LiteButton("Roll Dice")
+  LiteIcon("paper")
+  LiteMenu() {
+  MenuItem("Terminals").submenu()
+  LiteMenu("Clocks", open: true) {
+    MenuItem("Plain")
+    MenuItem("Plain (seconds)")
+    MenuItem("Fancy").highlighted()
+    MenuItem("Fancy (seconds)")
+  }
+  MenuItem("Load Average")
+  MenuItem("Calculator")
+  MenuItem("Journal")
+}
+.frame(width: 250, height: 180)
+}
+.padding()

@@ -35,7 +35,9 @@
     "carbon",
     "primer",
     "vuetify",
-    "prime"
+    "prime",
+    "slds",
+    "atlassian"
    ]
   },
   {
@@ -53,12 +55,16 @@
    "title": "Retro",
    "packs": [
     "nls",
+    "xerox-alto",
+    "perq",
     "xerox-star",
     "lisa",
+    "visi-on",
     "mac-classic",
     "gem",
     "win1",
     "geos",
+    "news",
     "win2",
     "amiga",
     "gsos",

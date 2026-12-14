@@ -73,11 +73,11 @@ class LisaPackTests(RetroPackChecks, unittest.TestCase):
     def test_clock_icon_kind(self):  # C16: the Clock stands in the Profile's window
         self.assertIn("clock", self.pack["elements"]["DesktopIcon"]["variants"])
 
-    def test_retro_group_place(self):  # R-PACK-008.C9: after xerox-star, before mac-classic
+    def test_retro_group_place(self):  # R-PACK-008.C9: after xerox-star, before visi-on
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")
         self.assertEqual(retro[retro.index("lisa") - 1], "xerox-star")
-        self.assertEqual(retro[retro.index("lisa") + 1], "mac-classic")
+        self.assertEqual(retro[retro.index("lisa") + 1], "visi-on")
 
     #: C16, R-PACK-008.C10: the pack's own examples, in gallery order.
     EXAMPLES = ("lisa-desktop", "lisa-running", "lisa-draw")

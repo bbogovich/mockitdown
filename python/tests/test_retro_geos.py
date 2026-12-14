@@ -133,11 +133,11 @@ class GeosPackTests(RetroPackChecks, unittest.TestCase):
                        '[data-el="PatternPalette"]', ".mkd-menu__popup", "attr(data-kind)", "dotted"):
             self.assertIn(needle, css)
 
-    def test_retro_group_place(self):  # C1: after win1, before win2 (R-PACK-008.C9)
+    def test_retro_group_place(self):  # C1: after win1, before news (R-PACK-008.C9)
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")
         self.assertEqual(retro[retro.index("win1") + 1], "geos")
-        self.assertEqual(retro[retro.index("geos") + 1], "win2")
+        self.assertEqual(retro[retro.index("geos") + 1], "news")
 
     #: C9, R-PACK-008.C10: the pack's own examples, in gallery order.
     EXAMPLES = ("geos-desktop", "geos-running", "geos-paint")

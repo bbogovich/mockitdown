@@ -1,0 +1,563 @@
+{
+  "id": "visi-on",
+  "name": "Visi On",
+  "framework": "VisiCorp Visi On (1983) for the IBM PC: the Applications Manager with Services and Archives, Word, Calc and Graph, 1-bit",
+  "version": "Visi On 1.0",
+  "trademarks": "Visi On, VisiCorp and the VisiCorp V logo were trademarks of VisiCorp, which merged with Paladin Software in 1985; who holds them today is unconfirmed.",
+  "modules": [
+    "VisiOn",
+    "VisiCorp",
+    "ApplicationsManager"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "none",
+    "wide": "none",
+    "tablet": "none",
+    "phone": "none",
+    "window": "none"
+  },
+  "sizes": {
+    "desktop": [640, 400],
+    "wide": [640, 400],
+    "tablet": [640, 400],
+    "phone": [640, 400],
+    "window": [640, 400]
+  },
+  "modifiers": {
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    },
+    "inactive": {
+      "attr": "state",
+      "value": "inactive"
+    }
+  },
+  "tokens": {
+    "light": {
+      "bg": "#000000",
+      "surface": "#000000",
+      "surface-2": "#000000",
+      "surface-3": "#000000",
+      "fg": "#ffffff",
+      "fg-2": "#ffffff",
+      "fg-3": "#ffffff",
+      "border": "#ffffff",
+      "divider": "#ffffff",
+      "accent": "#ffffff",
+      "on-accent": "#000000",
+      "accent-soft": "#000000",
+      "danger": "#ffffff",
+      "warning": "#ffffff",
+      "success": "#ffffff",
+      "info": "#ffffff",
+      "field-bg": "#ffffff",
+      "field-border": "#ffffff",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "\"Menlo\", \"Monaco\", \"DejaVu Sans Mono\", \"Liberation Mono\", \"Consolas\", monospace",
+      "font-mono": "\"Menlo\", \"Monaco\", \"DejaVu Sans Mono\", \"Liberation Mono\", \"Consolas\", monospace",
+      "font-size": "13.3px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "22px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#ffffff",
+      "chrome-fg": "#000000",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "18px",
+      "fw-title": "700",
+      "fs-title2": "16px",
+      "fw-title2": "700",
+      "fs-title3": "15px",
+      "fw-title3": "700",
+      "fs-headline": "13.3px",
+      "fw-headline": "700",
+      "fs-subheadline": "13.3px",
+      "fw-subheadline": "400",
+      "fs-body": "13.3px",
+      "fw-body": "400",
+      "fs-callout": "13.3px",
+      "fw-callout": "400",
+      "fs-footnote": "12px",
+      "fw-footnote": "400",
+      "fs-caption": "11px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "11px",
+      "fw-overline": "700",
+      "color-red": "#ffffff",
+      "color-orange": "#ffffff",
+      "color-yellow": "#ffffff",
+      "color-green": "#ffffff",
+      "color-mint": "#ffffff",
+      "color-teal": "#ffffff",
+      "color-cyan": "#ffffff",
+      "color-blue": "#ffffff",
+      "color-indigo": "#ffffff",
+      "color-purple": "#ffffff",
+      "color-pink": "#ffffff",
+      "color-brown": "#ffffff",
+      "color-gray": "#ffffff",
+      "chart-1": "#ffffff",
+      "chart-2": "#ffffff",
+      "chart-3": "#ffffff",
+      "chart-4": "#ffffff",
+      "chart-5": "#ffffff",
+      "chart-6": "#ffffff",
+      "callout": "#ffffff",
+      "on-callout": "#000000",
+      "marquee": "#ffffff",
+      "note": "#000000",
+      "code-bg": "#000000",
+      "code-fg": "#ffffff",
+      "code-kw": "#ffffff",
+      "code-str": "#ffffff",
+      "code-num": "#ffffff",
+      "code-comment": "#ffffff",
+      "code-fn": "#ffffff",
+      "code-type": "#ffffff",
+      "term-bg": "#000000",
+      "term-fg": "#ffffff",
+      "term-prompt": "#ffffff",
+      "grid-line": "#ffffff",
+      "map-land": "#000000",
+      "map-water": "#000000",
+      "map-park": "#000000",
+      "map-road": "#ffffff",
+      "ink": "#ffffff",
+      "paper": "#000000",
+      "desktop": "repeating-linear-gradient(90deg, var(--mkd-paper) 0 1px, var(--mkd-ink) 1px 2px)",
+      "frame": "#000000",
+      "title-bg": "#ffffff",
+      "title-fg": "#000000",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#ffffff",
+      "button-bg": "#000000",
+      "button-fg": "#ffffff",
+      "cursor": "#ffffff",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#000000",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "none",
+      "menubar-bg": "#ffffff",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000"
+    },
+    "dark": {
+      "bg": "#000000",
+      "surface": "#000000",
+      "surface-2": "#000000",
+      "surface-3": "#000000",
+      "fg": "#ffffff",
+      "fg-2": "#ffffff",
+      "fg-3": "#ffffff",
+      "border": "#ffffff",
+      "divider": "#ffffff",
+      "accent": "#ffffff",
+      "on-accent": "#000000",
+      "accent-soft": "#000000",
+      "danger": "#ffffff",
+      "warning": "#ffffff",
+      "success": "#ffffff",
+      "info": "#ffffff",
+      "field-bg": "#ffffff",
+      "field-border": "#ffffff",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "\"Menlo\", \"Monaco\", \"DejaVu Sans Mono\", \"Liberation Mono\", \"Consolas\", monospace",
+      "font-mono": "\"Menlo\", \"Monaco\", \"DejaVu Sans Mono\", \"Liberation Mono\", \"Consolas\", monospace",
+      "font-size": "13.3px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "22px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#ffffff",
+      "chrome-fg": "#000000",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "18px",
+      "fw-title": "700",
+      "fs-title2": "16px",
+      "fw-title2": "700",
+      "fs-title3": "15px",
+      "fw-title3": "700",
+      "fs-headline": "13.3px",
+      "fw-headline": "700",
+      "fs-subheadline": "13.3px",
+      "fw-subheadline": "400",
+      "fs-body": "13.3px",
+      "fw-body": "400",
+      "fs-callout": "13.3px",
+      "fw-callout": "400",
+      "fs-footnote": "12px",
+      "fw-footnote": "400",
+      "fs-caption": "11px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "11px",
+      "fw-overline": "700",
+      "color-red": "#ffffff",
+      "color-orange": "#ffffff",
+      "color-yellow": "#ffffff",
+      "color-green": "#ffffff",
+      "color-mint": "#ffffff",
+      "color-teal": "#ffffff",
+      "color-cyan": "#ffffff",
+      "color-blue": "#ffffff",
+      "color-indigo": "#ffffff",
+      "color-purple": "#ffffff",
+      "color-pink": "#ffffff",
+      "color-brown": "#ffffff",
+      "color-gray": "#ffffff",
+      "chart-1": "#ffffff",
+      "chart-2": "#ffffff",
+      "chart-3": "#ffffff",
+      "chart-4": "#ffffff",
+      "chart-5": "#ffffff",
+      "chart-6": "#ffffff",
+      "callout": "#ffffff",
+      "on-callout": "#000000",
+      "marquee": "#ffffff",
+      "note": "#000000",
+      "code-bg": "#000000",
+      "code-fg": "#ffffff",
+      "code-kw": "#ffffff",
+      "code-str": "#ffffff",
+      "code-num": "#ffffff",
+      "code-comment": "#ffffff",
+      "code-fn": "#ffffff",
+      "code-type": "#ffffff",
+      "term-bg": "#000000",
+      "term-fg": "#ffffff",
+      "term-prompt": "#ffffff",
+      "grid-line": "#ffffff",
+      "map-land": "#000000",
+      "map-water": "#000000",
+      "map-park": "#000000",
+      "map-road": "#ffffff",
+      "ink": "#ffffff",
+      "paper": "#000000",
+      "desktop": "repeating-linear-gradient(90deg, var(--mkd-paper) 0 1px, var(--mkd-ink) 1px 2px)",
+      "frame": "#000000",
+      "title-bg": "#ffffff",
+      "title-fg": "#000000",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#ffffff",
+      "button-bg": "#000000",
+      "button-fg": "#ffffff",
+      "cursor": "#ffffff",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#000000",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "none",
+      "menubar-bg": "#ffffff",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000"
+    }
+  },
+  "glyphs": {
+    "visiLogo": "<path d=\"M2.1 0H6.6V1.2Q5.2 3 4.6 4.6 3.5 7.3 3.2 10.1L5.9 6.5Q8.8 2.6 11.6 .2L14.9 0Q16 .2 16 1L15.2 2.6Q11.5 5.3 7.2 9.7L4.9 13.4Q3.9 14.2 2.9 13.8L.3 12Q0 11.4 0 10.6L.2 7.3Z\" transform=\"translate(0 1)\"/>",
+    "pointer": "<path d=\"M7 0h1v1h-1zM6 1h3v1h-3zM6 2h3v1h-3zM5 3h5v1h-5zM5 4h5v1h-5zM4 5h7v1h-7zM4 6h7v1h-7zM6 7h3v1h-3zM6 8h3v1h-3zM6 9h3v1h-3zM6 10h3v1h-3zM6 11h3v1h-3zM6 12h3v1h-3zM6 13h3v1h-3z\"/>",
+    "triangle": "<path d=\"M4 2h1v1h-1zM4 3h2v1h-2zM4 4h3v1h-3zM4 5h4v1h-4zM4 6h5v1h-5zM4 7h6v1h-6zM4 8h7v1h-7zM4 9h6v1h-6zM4 10h5v1h-5zM4 11h4v1h-4zM4 12h3v1h-3zM4 13h2v1h-2zM4 14h1v1h-1z\"/>",
+    "arrowRight": "<path d=\"M9 2h1v1h-1zM9 3h2v1h-2zM9 4h3v1h-3zM9 5h4v1h-4zM2 6h12v1h-12zM2 7h13v1h-13zM2 8h13v1h-13zM2 9h12v1h-12zM9 10h4v1h-4zM9 11h3v1h-3zM9 12h2v1h-2zM9 13h1v1h-1z\"/>",
+    "arrowLeft": "<path d=\"M6 2h1v1h-1zM5 3h2v1h-2zM4 4h3v1h-3zM3 5h4v1h-4zM2 6h12v1h-12zM1 7h13v1h-13zM1 8h13v1h-13zM2 9h12v1h-12zM3 10h4v1h-4zM4 11h3v1h-3zM5 12h2v1h-2zM6 13h1v1h-1z\"/>",
+    "arrowUp": "<path d=\"M7 1h2v1h-2zM6 2h4v1h-4zM5 3h6v1h-6zM4 4h8v1h-8zM3 5h10v1h-10zM2 6h12v1h-12zM6 7h4v1h-4zM6 8h4v1h-4zM6 9h4v1h-4zM6 10h4v1h-4zM6 11h4v1h-4zM6 12h4v1h-4zM6 13h4v1h-4z\"/>",
+    "arrowDown": "<path d=\"M6 2h4v1h-4zM6 3h4v1h-4zM6 4h4v1h-4zM6 5h4v1h-4zM6 6h4v1h-4zM6 7h4v1h-4zM6 8h4v1h-4zM2 9h12v1h-12zM3 10h10v1h-10zM4 11h8v1h-8zM5 12h6v1h-6zM6 13h4v1h-4zM7 14h2v1h-2z\"/>"
+  },
+  "period": {
+    "palette": [
+      "#000000",
+      "#ffffff"
+    ],
+    "icons": {
+      "arrow.right": "arrowRight",
+      "arrow.left": "arrowLeft",
+      "arrow.up": "arrowUp",
+      "arrow.down": "arrowDown",
+      "chevron.right": "arrowRight",
+      "play": "triangle",
+      "chevron.left": "arrowLeft",
+      "chevron.up": "arrowUp",
+      "chevron.down": "arrowDown",
+      "cursorarrow": "pointer"
+    },
+    "iconFallback": "text",
+    "imagery": "dither-1bit"
+  },
+  "elements": {
+    "VisiOnScreen": {
+      "role": "zstack",
+      "defaults": {
+        "alignment": "topLeading"
+      },
+      "sample": "VisiOnScreen { ServicesWindow { ServiceItem(\"Tutorial\"); ServiceItem(\"Word\"); ServiceItem(\"Graph\"); ServiceItem(\"Archives\", variant: .system) }.frame(width: 298, height: 190).offset(x: 8, y: 24); ClosedWindow(\"Calc\"); ClosedWindow(\"Budget\", variant: .system); GlobalCommands() }",
+      "doc": "The whole 640 x 400 screen: the striped desktop. Windows are placed on it with .offset(x:y:) from the top-left corner, later ones over earlier ones; GlobalCommands finds its place along the bottom and ClosedWindow boxes stack down the upper right corner"
+    },
+    "GlobalCommands": {
+      "role": "card",
+      "attrs": {
+        "message": "title"
+      },
+      "sample": "GlobalCommands(message: \"Lower right corner of new frame?\")",
+      "doc": "The commands that apply to every window, black on white along the bottom of the screen: HELP, CLOSE, OPEN, FULL, FRAME, OPTIONS, TRANSFER and STOP unless its own Command items are given, as to invert the one picked with .highlighted(). message: adds the line above it in which Visi On asks what to do next"
+    },
+    "Command": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "sample": "Command(\"create\").highlighted()",
+      "doc": "A command of a window or of GlobalCommands; .highlighted() inverts the one under the pointer"
+    },
+    "VisiOnWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "prompt": "subtitle",
+        "commands": "footer"
+      },
+      "variants": [
+        "application",
+        "system",
+        "full"
+      ],
+      "sample": "VisiOnWindow(\"Word\", prompt: \"Word\", commands: { Command(\"create\").highlighted(); Command(\"revise\") }) { VisiLogo().offset(x: 8, y: 8) }.frame(width: 300, height: 170)",
+      "doc": "A window: the V and the name in a white title bar, the black interior, then the prompt line (prompt:) and the command line (commands: { Command(\"create\") }), black on white. .inactive() draws it with the single frame of a window that is not the active one. variant: .system leaves the V out, as Visi On does for its own windows (Services, Archives, Help) and for a window the user named; .full fills the screen without a frame or a title, as FULL does"
+    },
+    "ClosedWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "application",
+        "system"
+      ],
+      "sample": "ClosedWindow(\"Word\")",
+      "doc": "A window set aside by CLOSE: a white box with the V and its name, cut off at the screen's edge. On a VisiOnScreen the boxes stack down the upper right corner. variant: .system leaves the V out"
+    },
+    "ServicesWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "prompt": "subtitle",
+        "commands": "footer"
+      },
+      "defaults": {
+        "title": "Services",
+        "subtitle": "Services"
+      },
+      "sample": "ServicesWindow { ServiceItem(\"Tutorial\"); ServiceItem(\"Word\"); ServiceItem(\"Graph\"); ServiceItem(\"Archives\", variant: .system) }.frame(width: 298, height: 190)",
+      "doc": "The Services window of the Applications Manager: what is installed, as ServiceItem rows, over the prompt Services and the commands start, install, remove, Printing, Drives, messages and exit, as many as fit; commands: gives others"
+    },
+    "ServiceItem": {
+      "role": "listitem",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "application",
+        "system"
+      ],
+      "sample": "ServiceItem(\"Convert to Graph\")",
+      "doc": "A line of the Services window: an application after the V; variant: .system is a service of Visi On itself, such as Archives, without the V and after a blank line. .selected() inverts it"
+    },
+    "Archives": {
+      "role": "card",
+      "params": [
+        "title",
+        "path"
+      ],
+      "attrs": {
+        "prompt": "subtitle",
+        "commands": "footer",
+        "path": "status"
+      },
+      "defaults": {
+        "title": "Archives",
+        "subtitle": "Archives",
+        "status": "[ARCHIVES]/"
+      },
+      "sample": "Archives { ArchiveItem(\"[ NEW ]\"); ArchiveItem(\"wastebasket\", kind: \"Folder\", date: \"01/09/84 10:14:15\").selected(); ArchiveItem(\"Budget 1984\", kind: \"Document\", date: \"01/12/84 16:40:02\") }.frame(width: 588, height: 190)",
+      "doc": "Archives, the file manager: the path in an inverted line, then the folders and documents as ArchiveItem rows, over its prompt and commands"
+    },
+    "ArchiveItem": {
+      "role": "listitem",
+      "params": [
+        "title",
+        "kind",
+        "date"
+      ],
+      "attrs": {
+        "kind": "subtitle",
+        "date": "detail"
+      },
+      "sample": "ArchiveItem(\"Budget 1984\", kind: \"Document\", date: \"01/12/84 16:40:02\").selected()",
+      "doc": "A line of Archives: the name (13 characters), Folder or Document, the date and time; .selected() inverts the line. ArchiveItem(\"[ NEW ]\") is the line that makes a new one"
+    },
+    "HelpTopic": {
+      "role": "listitem",
+      "params": [
+        "title"
+      ],
+      "sample": "VisiOnWindow(\"Help\", prompt: \"Help\", variant: .system, commands: { Command(\"overview\"); Command(\"see\"); Command(\"back\"); Command(\"contents\"); Command(\"quit.\") }) { Text(\"Visi On and its Utilities\"); HelpTopic(\"Visi On\"); HelpTopic(\"Archives\").selected() }.frame(width: 300, height: 140)",
+      "doc": "A subject of the Help window after its triangle; choosing the triangle shows the subject. .selected() inverts the triangle"
+    },
+    "WordWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "prompt": "subtitle",
+        "commands": "footer"
+      },
+      "defaults": {
+        "title": "Word",
+        "subtitle": "Word"
+      },
+      "variants": [
+        "framed",
+        "full"
+      ],
+      "sample": "WordWindow { WordStatus { Text(\"Overtype\"); Text(\"Page 1\"); Text(\"Line 3\"); Text(\"Text\"); Text(\"Document: Letter\") }; Ruler(); WordText { WordParagraph(\"Dear Miss Ortiz,\"); WordParagraph(\"Thank you for the **figures**.\", caret: true) } }.frame(width: 470, height: 220)",
+      "doc": "Visi On Word: WordStatus, Ruler and WordText over the prompt and Word's commands; variant: .full fills the screen"
+    },
+    "WordStatus": {
+      "role": "hstack",
+      "sample": "WordStatus { Text(\"Overtype\"); Text(\"Page 1\"); Text(\"Line 3\"); Text(\"Text\"); Text(\"Document: Letter\") }.frame(width: 470)",
+      "doc": "Word's status fields, white on black in a white line: Overtype or Insert, the page, the line, Text, and the document's name, each a Text"
+    },
+    "Ruler": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "content": "L...+T...1T...+T...2T...+T...3T...+T...4T...+T...5T...+T...6T...R"
+      },
+      "sample": "Ruler()",
+      "doc": "Word's ruler: the left margin L, dots, a plus every half inch, a tab stop T and the inch"
+    },
+    "WordText": {
+      "role": "vstack",
+      "defaults": {
+        "alignment": "leading"
+      },
+      "sample": "WordText { WordParagraph(\"Dear Miss Ortiz,\"); WordParagraph(\"Thank you for the **figures**; the *second quarter* is the best yet.\", caret: true) }.frame(width: 400, height: 130)",
+      "doc": "The text of a Word document, white on black between white margins; its lines are 22 points apart, the right margin marks each paragraph's end and, below the text, the lines that are empty"
+    },
+    "WordParagraph": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "attrs": {
+        "caret": "withHandle"
+      },
+      "sample": "WordParagraph(\"This is *Visi On* Word.\", caret: true)",
+      "doc": "A paragraph of a WordText: **bold**, *italic* text as Word showed it, .underline() for an underlined one; caret: true puts the underline caret after it"
+    },
+    "CalcWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "prompt": "subtitle",
+        "commands": "footer"
+      },
+      "defaults": {
+        "title": "Calc",
+        "subtitle": "Calc"
+      },
+      "variants": [
+        "framed",
+        "full"
+      ],
+      "sample": "CalcWindow { CalcSheet([[\"Jan\", 250, 190], [\"Feb\", 240, 160]], cell: \"B2\", entry: \"Value:  240\", rowCount: 5, columnCount: 4) }.frame(width: 350, height: 210)",
+      "doc": "Visi On Calc: a CalcSheet over the prompt and Calc's commands; variant: .full fills the screen"
+    },
+    "CalcSheet": {
+      "role": "spreadsheet",
+      "params": [
+        "rows"
+      ],
+      "attrs": {
+        "cell": "selection",
+        "entry": "formula"
+      },
+      "sample": "CalcSheet([[\"Jan\", 250, 190], [\"Feb\", 240, 160]], cell: \"B2\", entry: \"Value:  240\", columnCount: 4)",
+      "doc": "The worksheet: lettered columns 72 points wide and numbered rows, black on white, the cells white on black; cell: is the selected one, inverted with its column and row, and entry: what the entry line at the foot shows after its name"
+    },
+    "GraphWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "prompt": "subtitle",
+        "commands": "footer"
+      },
+      "defaults": {
+        "title": "Graph",
+        "subtitle": "Graph"
+      },
+      "variants": [
+        "framed",
+        "full"
+      ],
+      "sample": "GraphWindow { AreaChart(series: [[12, 18, 24, 15, 20], [30, 22, 28, 34, 45], [26, 40, 20, 44, 18]], seriesNames: [\"A1\", \"B2\", \"C3\"], labels: [\"14\", \"15\", \"16\", \"17\", \"18\"]) }.frame(width: 440, height: 250)",
+      "doc": "Visi On Graph: one of the core charts (LineChart, AreaChart, BarChart, PieChart), in white lines and hatching on black with its legend at the right, over the prompt and Graph's commands"
+    },
+    "VisiLogo": {
+      "role": "shape",
+      "sample": "VisiLogo()",
+      "doc": "The VisiCorp V alone, in the colour of the text, 63 x 54 points unless given a frame"
+    },
+    "Pointer": {
+      "role": "shape",
+      "sample": "Pointer()",
+      "doc": "The mouse pointer, an arrow pointing up, white with a black edge; place it with .offset(x:y:)"
+    }
+  }
+}

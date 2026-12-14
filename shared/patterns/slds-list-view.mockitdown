@@ -1,0 +1,53 @@
+// Lightning Experience: the Accounts tab's list view. The global header and the navigation bar, the list view's header
+// with its name, its switcher and its actions, the search and the list's controls, the records with some selected.
+VStack(alignment: .stretch, spacing: 0) {
+  GlobalHeader(search: "Search…", notifications: 3, avatar: "Ana Lima") {
+    HeaderAction("favorite")
+    HeaderAction("add")
+    HeaderAction("help")
+    HeaderAction("setup")
+  }
+  NavigationBar("Sales") {
+    NavigationTab("Home")
+    NavigationTab("Opportunities", menu: true)
+    NavigationTab("Leads", menu: true)
+    NavigationTab("Accounts", selected: true, menu: true)
+    NavigationTab("Contacts", menu: true)
+    NavigationTab("Campaigns", menu: true)
+    NavigationTab("Dashboards", menu: true)
+    NavigationTab("Reports", menu: true)
+  }
+  PageBody {
+    ListView("All Accounts", object: "Accounts", icon: "standard:account", info: "12 items • 2 items selected • Sorted by Account Name • Filtered by All accounts • Updated a few seconds ago", actions: {
+      ButtonGroup {
+        Button("New")
+        Button("Import")
+        Button("Assign Label")
+        ButtonIcon("down")
+      }
+    }) {
+      ListViewFilters(search: "Search this list…") {
+        ButtonIcon("settings")
+        ButtonIcon("table")
+        ButtonIcon("refresh")
+        ButtonIcon("edit")
+        ButtonIcon("chart")
+        ButtonIcon("filterList")
+      }
+      DataTable(columns: ["Account Name", "Type", "Billing City", "Phone", "Last Activity", "Account Owner", ""], selectable: true, selectedRows: [2, 4], sortColumn: "Account Name") {
+        TableRow { Link("Alder Bakery"); Text("Customer"); Text("Lisbon"); Link("(351) 555-0101"); Text("12/11/2026"); Link("Ana Lima"); RowActions() }
+        TableRow { Link("Birch & Barley"); Text("Prospect"); Text("Braga"); Link("(351) 555-0108"); Text("12/9/2026"); Link("Dana Park"); RowActions() }
+        TableRow { Link("Cobalt Catering"); Text("Customer"); Text("Coimbra"); Link("(351) 555-0112"); Text("12/8/2026"); Link("Chen Wu"); RowActions() }
+        TableRow { Link("Dune Street Diner"); Text("Prospect"); Text("Aveiro"); Link("(351) 555-0115"); Text("12/8/2026"); Link("Ana Lima"); RowActions() }
+        TableRow { Link("Fern Hill Farm Shop"); Text("Partner"); Text("Évora"); Link("(351) 555-0119"); Text("12/4/2026"); Link("Ben Okafor"); RowActions() }
+        TableRow { Link("Harbour Hotels"); Text("Customer"); Text("Porto"); Link("(351) 555-0102"); Text("12/3/2026"); Link("Ben Okafor"); RowActions() }
+        TableRow { Link("Juniper Foods"); Text("Customer"); Text("Faro"); Link("(351) 555-0103"); Text("12/2/2026"); Link("Ana Lima"); RowActions() }
+        TableRow { Link("Lantern Books"); Text("Prospect"); Text("Lisbon"); Link("(351) 555-0124"); Text("12/1/2026"); Link("Dana Park"); RowActions() }
+        TableRow { Link("Maple Lane Nursery"); Text("Customer"); Text("Setúbal"); Link("(351) 555-0127"); Text("11/27/2026"); Link("Chen Wu"); RowActions() }
+        TableRow { Link("Quay Coworking"); Text("Partner"); Text("Porto"); Link("(351) 555-0131"); Text("11/25/2026"); Link("Ben Okafor"); RowActions() }
+        TableRow { Link("Saltwater Spa"); Text("Prospect"); Text("Cascais"); Link("(351) 555-0136"); Text("11/20/2026"); Link("Ana Lima"); RowActions() }
+        TableRow { Link("Tidewater Cafés"); Text("Customer"); Text("Porto"); Link("(351) 555-0104"); Text("11/18/2026"); Link("Chen Wu"); RowActions() }
+      }
+    }
+  }
+}

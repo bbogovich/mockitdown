@@ -1,0 +1,16 @@
+// slds own elements: Combobox, DataTable, DatePicker, ExpandableSection, GlobalHeader, HeaderAction, Highlights, Input, Link, ListView, ListViewFilters, MediaObject
+VStack(alignment: .leading, spacing: 12) {
+  Combobox("Stage", value: "Proposal", options: ["Prospecting", "Qualification", "Proposal"], open: true)
+  DataTable(columns: ["Account Name", "City", "Phone", ""], selectable: true, selectedRows: [1], sortColumn: "Account Name") { TableRow { Link("Contoso"); Text("Faro"); Text("(351) 555-0103"); RowActions() }; TableRow { Link("Fabrikam"); Text("Porto"); Text("(351) 555-0102"); RowActions() }; TableRow { Link("Northwind"); Text("Lisbon"); Text("(351) 555-0101"); RowActions() } }
+  DatePicker("Close Date", selection: "2026-12-18")
+  ExpandableSection("Opportunity Information", expanded: true) { RecordField("Stage", "Proposal") }
+  GlobalHeader(search: "Search accounts and more…", notifications: 3, avatar: "Ana Lima") { HeaderAction("favorite"); HeaderAction("help"); HeaderAction("setup") }
+  HeaderAction("setup")
+  Highlights { RecordField("Account Name", Link("Northwind")); RecordField("Close Date", "12/18/2026"); RecordField("Amount", "$84,000.00") }
+  Input("Opportunity Name", value: "Northwind: 1,200 Widgets", required: true)
+  Link("Label")
+  ListView("All Accounts", object: "Accounts", icon: "standard:account", info: "3 items • Sorted by Account Name", actions: { Button("New"); Button("Import") }) { ListViewFilters(search: "Search this list…") { ButtonIcon("settings"); ButtonIcon("filterList") }; DataTable(columns: ["Account Name", "City"], rows: [["Contoso", "Faro"], ["Northwind", "Lisbon"]]) }
+  ListViewFilters(search: "Search this list…") { ButtonIcon("settings"); ButtonIcon("refresh"); ButtonIcon("filterList") }
+  MediaObject("Ben Okafor", subtitle: "Decision Maker", icon: "standard:contact")
+}
+.padding()

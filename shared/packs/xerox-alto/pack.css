@@ -1,0 +1,136 @@
+/* xerox-alto — the Xerox Alto (1973) and its standard software: the Executive, Neptune, Bravo and Smalltalk-76.
+ * A portrait display one bit deep, black on white, on which each program takes the whole screen: no desktop, no
+ * window manager, no icons. Sizes are read from the SALTO screenshots of the GUI Gallery, one Alto pixel a point.
+ * The screen's 50 % patterns come from --mkd-grey; every colour from --mkd-ink and --mkd-paper.
+ */
+
+@import "../_partials/one-bit.css";
+
+/* ---------- type: TimesRoman 10 is the system font, Helvetica Smalltalk's, Gacha the fixed pitch one ---------- */
+.mkd-pack-xerox-alto .mkd-frame { letter-spacing: .3px; }
+.mkd-pack-xerox-alto [data-font="callout"], .mkd-pack-xerox-alto :is([data-el="SmalltalkScreen"], [data-el="SmalltalkWindow"], [data-el="SmalltalkBrowser"], [data-el="BrowserPane"], [data-el="BrowserItem"], [data-el="CodePane"], [data-el="PopUpMenu"]) { font-family: var(--mkd-font-helvetica); letter-spacing: 0; }
+.mkd-pack-xerox-alto [data-font="caption2"] { font-family: var(--mkd-font-mono); letter-spacing: 0; }
+.mkd-pack-xerox-alto .mkd-zstack[data-el="AltoScreen"] { position: relative; flex: 1 1 auto; align-self: stretch; min-height: 0; overflow: hidden; background: var(--mkd-desktop); }
+.mkd-pack-xerox-alto .mkd-zstack[data-el="AltoScreen"] > :is([data-el="Executive"], [data-el="Neptune"], [data-el="Bravo"], [data-el="SmalltalkScreen"]) { place-self: stretch; }
+
+.mkd-pack-xerox-alto .mkd-stat__value { font-size: 18px; }
+
+/* ---------- the Executive: 16 lines of 14 points across the top of the screen ---------- */
+.mkd-pack-xerox-alto .mkd-card[data-el="Executive"] { box-sizing: border-box; flex: none; align-self: stretch; width: 100%; max-width: 606px; height: 240px; padding: 8px; border: 0; overflow: hidden; font-size: 13px; line-height: 14px; }
+.mkd-pack-xerox-alto .mkd-frame[data-fit="true"] .mkd-card[data-el="Executive"] { width: 560px; }
+.mkd-pack-xerox-alto .mkd-zstack > .mkd-card[data-el="Executive"] { align-self: start; }
+.mkd-pack-xerox-alto .mkd-card[data-el="Executive"] > .mkd-card__header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; padding: 0 0 14px; border: 0; }
+.mkd-pack-xerox-alto .mkd-card[data-el="Executive"] > .mkd-card__header > .mkd-card__titles { display: contents; }
+.mkd-pack-xerox-alto .mkd-card[data-el="Executive"] :is(.mkd-card__title, .mkd-card__subtitle, .mkd-card__status) { overflow: hidden; color: inherit; font: inherit; letter-spacing: inherit; white-space: nowrap; }
+.mkd-pack-xerox-alto .mkd-card[data-el="Executive"] .mkd-card__subtitle { grid-column: 1 / -1; grid-row: 2; }
+/* the banner's two lines are filled with hyphens to the window's edge */
+.mkd-pack-xerox-alto .mkd-card[data-el="Executive"] .mkd-card__title::before { content: "-- "; }
+.mkd-pack-xerox-alto .mkd-card[data-el="Executive"] .mkd-card__subtitle::before { content: "--- "; }
+.mkd-pack-xerox-alto .mkd-card[data-el="Executive"] :is(.mkd-card__title, .mkd-card__subtitle)::after { content: " --------------------------------------------------------------------------------------------------------------------------------------------------------"; }
+.mkd-pack-xerox-alto .mkd-card[data-el="Executive"] .mkd-card__status { padding-left: 5px; }
+.mkd-pack-xerox-alto .mkd-card[data-el="Executive"] > .mkd-card__body { gap: 0; padding: 0; align-items: stretch; }
+/* tabs stand every 120 points, as in the Executive's file listings */
+.mkd-pack-xerox-alto .mkd-text[data-el="ExecutiveLine"] { flex: none; min-height: 14px; overflow: hidden; line-height: 14px; white-space: pre; tab-size: 120px; }
+.mkd-pack-xerox-alto .mkd-text[data-el="ExecutiveLine"]:is([data-variant="command"], [data-variant="prompt"])::before { content: ">"; }
+.mkd-pack-xerox-alto .mkd-text[data-el="ExecutiveLine"][data-variant="prompt"]::after { content: ""; display: inline-block; width: 1px; height: 11px; margin-left: 1px; vertical-align: -2px; background: var(--mkd-cursor); }
+
+/* ---------- Neptune: Start, the message box and three buttons over two disk panels ---------- */
+.mkd-pack-xerox-alto .mkd-vstack[data-el="Neptune"] { box-sizing: border-box; flex: 1 1 auto; align-self: stretch; display: grid; grid-template-columns: 77px minmax(0, 1fr) 72px; grid-template-rows: 24px 24px 23px minmax(0, 1fr); gap: 3px 9px; align-items: stretch; padding: 72px 78px 76px 80px; font-size: 13px; line-height: 12px; }
+.mkd-pack-xerox-alto .mkd-frame[data-fit="true"] .mkd-vstack[data-el="Neptune"] { width: 448px; height: 440px; padding: 0; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="Neptune"] > .mkd-button:first-child { grid-area: 1 / 1 / 4 / 2; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="Neptune"] > [data-el="NeptuneMessage"] { grid-area: 1 / 2 / 4 / 3; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="Neptune"] > .mkd-button:not(:first-child) { grid-column: 3; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="Neptune"] > .mkd-card[data-el="NeptunePanel"] { grid-area: 4 / 1 / 5 / 4; justify-self: start; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="Neptune"] > .mkd-card[data-el="NeptunePanel"] ~ .mkd-card[data-el="NeptunePanel"] { justify-self: end; }
+/* a button's frame is a band of the 50 % pattern round its centred label */
+.mkd-pack-xerox-alto .mkd-button[data-el="NeptuneButton"] { box-sizing: border-box; width: 72px; height: 24px; padding: 0; border: 4px solid transparent; background: linear-gradient(var(--mkd-button-bg), var(--mkd-button-bg)) padding-box, var(--mkd-grey) border-box; color: var(--mkd-button-fg); font-size: 13px; line-height: 12px; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="Neptune"] > .mkd-button:first-child, .mkd-pack-xerox-alto .mkd-button[data-el="NeptuneButton"][data-variant="start"] { width: 77px; height: 77px; border-width: 8px; }
+.mkd-pack-xerox-alto .mkd-button[data-el="NeptuneButton"]:is([data-selected="true"], [data-state="pressed"]) { background: linear-gradient(var(--mkd-hilite-bg), var(--mkd-hilite-bg)) padding-box, var(--mkd-grey) border-box; color: var(--mkd-hilite-fg); }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="NeptuneMessage"] { box-sizing: border-box; align-items: flex-start; gap: 0; padding: 6px 0 0 14px; border: 2px solid var(--mkd-frame); background: var(--mkd-paper); line-height: 12px; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="NeptuneMessage"] > .mkd-text { white-space: nowrap; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="NeptuneMessage"] > .mkd-text:first-child { font-weight: 700; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="NeptuneMessage"] > .mkd-text:not(:first-child) { padding-left: 10px; }
+.mkd-pack-xerox-alto .mkd-card[data-el="NeptunePanel"] { display: flex; flex-direction: column; box-sizing: border-box; width: 196px; min-height: 0; border: 0; overflow: visible; font-size: 13px; line-height: 12px; }
+.mkd-pack-xerox-alto .mkd-card[data-el="NeptunePanel"] > .mkd-card__header { justify-content: center; padding: 1px 0; border: 0; }
+.mkd-pack-xerox-alto .mkd-card[data-el="NeptunePanel"] .mkd-card__titles { flex: none; }
+.mkd-pack-xerox-alto .mkd-card[data-el="NeptunePanel"] .mkd-card__title { font-size: 13px; font-weight: 700; line-height: 12px; white-space: nowrap; }
+.mkd-pack-xerox-alto .mkd-card[data-el="NeptunePanel"] > .mkd-card__body { flex: 1 1 auto; min-height: 0; gap: 0; padding: 0; align-items: stretch; overflow: visible; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="PanelHeader"] { position: relative; flex: none; display: grid; grid-template-columns: 122px 1fr; gap: 0; align-self: stretch; padding: 0 3px; border: 2px solid var(--mkd-frame); background: var(--mkd-paper); }
+.mkd-pack-xerox-alto .mkd-labeled[data-el="PanelCount"] { justify-content: flex-start; gap: 3px; min-height: 12px; }
+.mkd-pack-xerox-alto .mkd-labeled[data-el="PanelCount"] :is(.mkd-labeled__label, .mkd-labeled__value) { flex: none; width: auto; color: inherit; font-weight: 400; line-height: 12px; white-space: nowrap; }
+.mkd-pack-xerox-alto .mkd-labeled[data-el="PanelCount"] .mkd-labeled__label::after { content: ":"; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="PanelHeader"] > .mkd-labeled:nth-child(-n + 2) { grid-column: 1 / -1; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="PanelHeader"] > .mkd-button[data-el="NeptuneButton"] { position: absolute; top: 0; right: 0; width: 31px; height: 20px; border-width: 2px; }
+.mkd-pack-xerox-alto .mkd-text[data-el="DirectoryPath"] { flex: none; padding: 3px 2px; overflow: hidden; line-height: 12px; white-space: nowrap; }
+/* the file list: the scroll area is the unmarked strip at its left, the column for the other disk at its inner edge */
+.mkd-pack-xerox-alto .mkd-list[data-el="FileList"] { position: relative; box-sizing: border-box; display: flex; flex-direction: column; flex: 1 1 auto; align-self: stretch; gap: 0; min-width: 196px; min-height: 64px; overflow: visible; clip-path: inset(0 0 0 -30px); padding: 4px 32px 4px 5px; border: 2px solid var(--mkd-frame); background: linear-gradient(to bottom, var(--mkd-ink) 50%, var(--mkd-paper) 50%) right 28px top 0 / 1px 2px repeat-y, var(--mkd-field-bg); font-size: 13px; line-height: 12px; }
+.mkd-pack-xerox-alto .mkd-card[data-el="NeptunePanel"] ~ .mkd-card[data-el="NeptunePanel"] .mkd-list[data-el="FileList"] { padding: 4px 3px 4px 35px; background-position: left 28px top 0, 0 0; }
+.mkd-pack-xerox-alto .mkd-list[data-el="FileList"]::before { content: "~~ BEGINNING ~~"; flex: none; padding-left: 2px; line-height: 12px; }
+.mkd-pack-xerox-alto .mkd-list[data-el="FileList"]::after { content: "~~~~~ END ~~~~~"; flex: none; padding-left: 2px; line-height: 12px; }
+.mkd-pack-xerox-alto .mkd-listitem[data-el="FileEntry"] { position: relative; flex: none; min-height: 12px; gap: 4px; padding: 0; border: 0; background: transparent; color: var(--mkd-ink); }
+.mkd-pack-xerox-alto .mkd-listitem[data-el="FileEntry"] .mkd-listitem__text { align-items: flex-start; overflow: hidden; }
+.mkd-pack-xerox-alto .mkd-listitem[data-el="FileEntry"] .mkd-listitem__title { flex: none; padding: 0 2px; font: inherit; line-height: 12px; white-space: nowrap; }
+.mkd-pack-xerox-alto .mkd-listitem[data-el="FileEntry"][data-selected="true"] { background: transparent; color: var(--mkd-ink); }
+.mkd-pack-xerox-alto .mkd-listitem[data-el="FileEntry"][data-selected="true"] .mkd-listitem__title { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+/* the double-headed scroll cursor, left of the list at the row it stands on */
+.mkd-pack-xerox-alto .mkd-listitem[data-el="FileEntry"][data-withHandle="true"]::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -26px;
+  width: 16px;
+  height: 16px;
+  background: var(--mkd-cursor);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M7 0h1v1h-1zM6 1h3v1h-3zM5 2h5v1h-5zM4 3h7v1h-7zM3 4h9v1h-9zM6 5h3v6h-3zM3 11h9v1h-9zM4 12h7v1h-7zM5 13h5v1h-5zM6 14h3v1h-3zM7 15h1v1h-1z'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M7 0h1v1h-1zM6 1h3v1h-3zM5 2h5v1h-5zM4 3h7v1h-7zM3 4h9v1h-9zM6 5h3v6h-3zM3 11h9v1h-9zM4 12h7v1h-7zM5 13h5v1h-5zM6 14h3v1h-3zM7 15h1v1h-1z'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+
+/* ---------- Bravo: the command and status lines over windows opened by their black name bars ---------- */
+.mkd-pack-xerox-alto .mkd-card[data-el="Bravo"] { display: flex; flex-direction: column; box-sizing: border-box; flex: 1 1 auto; align-self: stretch; min-height: 0; border: 0; overflow: hidden; font-size: 15px; line-height: 16px; letter-spacing: .6px; }
+.mkd-pack-xerox-alto .mkd-frame:not([data-fit="true"]) .mkd-card[data-el="Bravo"] { padding: 24px 0 28px; }
+.mkd-pack-xerox-alto .mkd-card[data-el="Bravo"] > .mkd-card__header { flex: none; display: block; padding: 2px 48px 14px; border-top: 2px solid var(--mkd-frame); }
+.mkd-pack-xerox-alto .mkd-card[data-el="Bravo"] > .mkd-card__header :is(.mkd-card__title, .mkd-card__subtitle) { display: block; color: inherit; font: inherit; letter-spacing: inherit; white-space: nowrap; }
+/* the three pairs of braces hold the text last inserted, deleted and searched for */
+.mkd-pack-xerox-alto .mkd-card[data-el="Bravo"] > .mkd-card__header::after { content: "\7b\7d\9\7b\7d\9\7b\7d"; display: block; padding-left: 12px; white-space: pre; tab-size: 172px; }
+.mkd-pack-xerox-alto .mkd-card[data-el="Bravo"] > .mkd-card__body { flex: 1 1 auto; min-height: 0; gap: 0; padding: 0; align-items: stretch; border-bottom: 2px solid var(--mkd-frame); overflow: hidden; }
+.mkd-pack-xerox-alto .mkd-card[data-el="BravoWindow"] { display: flex; flex-direction: column; box-sizing: border-box; flex: 1 1 0; align-self: stretch; min-height: 0; border: 0; overflow: hidden; font-size: 15px; line-height: 16px; letter-spacing: .6px; }
+/* windows share the screen equally; one given a height keeps it and leaves the rest to the others */
+.mkd-pack-xerox-alto .mkd-card[data-el="BravoWindow"][style*="height:"] { flex-basis: auto; }
+.mkd-pack-xerox-alto .mkd-card[data-el="BravoWindow"] > .mkd-card__header { box-sizing: border-box; flex: none; height: 20px; padding: 0 0 0 47px; background: var(--mkd-title-bg); color: var(--mkd-title-fg); }
+.mkd-pack-xerox-alto .mkd-card[data-el="BravoWindow"] .mkd-card__title { color: var(--mkd-title-fg); font: inherit; letter-spacing: inherit; line-height: 20px; white-space: nowrap; }
+.mkd-pack-xerox-alto .mkd-card[data-el="BravoWindow"] .mkd-card__title::after { content: ""; display: inline-block; width: 0; height: 0; margin-left: 3px; border: solid transparent; border-width: 4px 5px 4px 0; border-right-color: var(--mkd-title-fg); }
+.mkd-pack-xerox-alto .mkd-card[data-el="BravoWindow"] > .mkd-card__body { flex: 1 1 auto; min-height: 0; gap: 12px; padding: 24px 72px 12px 47px; align-items: stretch; overflow: hidden; }
+.mkd-pack-xerox-alto .mkd-text[data-el="BravoHeading"] { flex: none; font-size: 15px; font-weight: 700; line-height: 16px; }
+.mkd-pack-xerox-alto .mkd-text[data-el="BravoParagraph"] { flex: none; font-size: 15px; line-height: 16px; text-align: justify; }
+.mkd-pack-xerox-alto .mkd-text:is([data-el="BravoHeading"], [data-el="BravoParagraph"]) > .mkd-text { display: inline; }
+.mkd-pack-xerox-alto .mkd-card[data-el="BravoWindow"] .mkd-text[data-selected="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.mkd-pack-xerox-alto .mkd-card[data-el="BravoWindow"] .mkd-text[data-state="hover"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+
+/* ---------- Smalltalk-76: overlapping framed windows, their names in tabs, on the grey screen ---------- */
+.mkd-pack-xerox-alto .mkd-zstack[data-el="SmalltalkScreen"] { position: relative; flex: 1 1 auto; align-self: stretch; min-height: 0; overflow: hidden; background: var(--mkd-grey); }
+.mkd-pack-xerox-alto .mkd-frame[data-fit="true"] .mkd-zstack[data-el="SmalltalkScreen"] { width: 440px; min-height: 250px; }
+.mkd-pack-xerox-alto .mkd-card:is([data-el="SmalltalkWindow"], [data-el="SmalltalkBrowser"]) { display: flex; flex-direction: column; box-sizing: border-box; border: 0; background: transparent; font-size: 13px; line-height: 13px; }
+.mkd-pack-xerox-alto .mkd-card:is([data-el="SmalltalkWindow"], [data-el="SmalltalkBrowser"]) > .mkd-card__header { flex: none; padding: 0; border: 0; }
+.mkd-pack-xerox-alto .mkd-card:is([data-el="SmalltalkWindow"], [data-el="SmalltalkBrowser"]) > .mkd-card__header .mkd-card__titles { flex: none; }
+.mkd-pack-xerox-alto .mkd-card:is([data-el="SmalltalkWindow"], [data-el="SmalltalkBrowser"]) > .mkd-card__header .mkd-card__title { display: block; padding: 1px 6px 1px 5px; border: 2px solid var(--mkd-frame); border-bottom: 0; background: var(--mkd-paper); color: var(--mkd-ink); font-size: 13px; font-weight: 700; line-height: 14px; white-space: nowrap; }
+.mkd-pack-xerox-alto .mkd-card:is([data-el="SmalltalkWindow"], [data-el="SmalltalkBrowser"]) > .mkd-card__body { box-sizing: border-box; flex: 1 1 auto; min-height: 0; gap: 0; padding: 4px 5px; border: 2px solid var(--mkd-frame); background: var(--mkd-paper); align-items: flex-start; overflow: hidden; }
+.mkd-pack-xerox-alto :is([data-el="SmalltalkWindow"], [data-el="SmalltalkBrowser"], [data-el="CodePane"]) .mkd-text { flex: none; min-height: 13px; line-height: 13px; white-space: pre-wrap; }
+.mkd-pack-xerox-alto .mkd-card[data-el="SmalltalkWindow"] .mkd-text[data-selected="true"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-xerox-alto .mkd-card[data-el="SmalltalkBrowser"] { width: 100%; min-width: 420px; max-width: 506px; }
+/* four panes as wide as the reference's, 140 and 113 points in turn, over the code pane */
+.mkd-pack-xerox-alto .mkd-card[data-el="SmalltalkBrowser"] > .mkd-card__body { display: grid; grid-template-columns: 1.24fr 1fr 1.24fr 1fr; grid-template-rows: auto minmax(60px, 1fr); padding: 0; align-items: stretch; }
+.mkd-pack-xerox-alto .mkd-list[data-el="BrowserPane"] { display: flex; flex-direction: column; gap: 0; min-width: 0; min-height: 0; padding: 4px 0; border: 0; border-right: 2px solid var(--mkd-frame); background: var(--mkd-paper); overflow: hidden; }
+.mkd-pack-xerox-alto .mkd-list[data-el="BrowserPane"]:nth-child(4) { border-right: 0; }
+/* a short wavy rule closes a pane's list at both ends: seven waves of ten pixels */
+.mkd-pack-xerox-alto .mkd-list[data-el="BrowserPane"]::before, .mkd-pack-xerox-alto .mkd-list[data-el="BrowserPane"]::after { content: ""; flex: none; align-self: flex-start; width: 82px; height: 2px; margin: 5px 4px 6px; background: repeating-linear-gradient(90deg, transparent 0 10px, var(--mkd-paper) 10px 12px), var(--mkd-grey); }
+.mkd-pack-xerox-alto .mkd-listitem[data-el="BrowserItem"] { flex: none; min-height: 13px; margin: 0 2px 0 3px; padding: 0 0 0 1px; border: 0; }
+/* what is chosen in a browser behind another window, so not the active one, is shaded and not inverted */
+.mkd-pack-xerox-alto .mkd-card[data-el="SmalltalkBrowser"]:has(~ :is([data-el="SmalltalkWindow"], [data-el="SmalltalkBrowser"])) .mkd-listitem[data-el="BrowserItem"][data-selected="true"] { background: var(--mkd-shade); color: var(--mkd-ink); }
+.mkd-pack-xerox-alto .mkd-listitem[data-el="BrowserItem"] .mkd-listitem__title { overflow: hidden; text-overflow: clip; font: inherit; line-height: 13px; white-space: nowrap; }
+.mkd-pack-xerox-alto .mkd-vstack[data-el="CodePane"] { grid-area: 2 / 1 / 3 / 5; align-items: flex-start; gap: 0; padding: 4px; border-top: 2px solid var(--mkd-frame); background: var(--mkd-paper); }
+.mkd-pack-xerox-alto .mkd-frame[data-fit="true"] :is(.mkd-screen, .mkd-vstack) > :is([data-el="BrowserPane"], [data-el="CodePane"]) { border: 2px solid var(--mkd-frame); }
+/* the pop-up menu: a framed column of commands, the one under the pointer inverted */
+.mkd-pack-xerox-alto .mkd-menu[data-el="PopUpMenu"] > .mkd-menu__popup { min-width: 60px; border: 2px solid var(--mkd-frame); background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); }
+.mkd-pack-xerox-alto .mkd-menuitem { min-height: 15px; height: auto; padding: 1px 6px; font-size: 13px; line-height: 13px; }
+.mkd-pack-xerox-alto .mkd-menu[data-el="PopUpMenu"] .mkd-menuitem { justify-content: center; min-height: 13px; padding: 0 6px; }
+.mkd-pack-xerox-alto .mkd-menu[data-el="PopUpMenu"] .mkd-menuitem__label { flex: 0 1 auto; padding: 0; text-align: center; }

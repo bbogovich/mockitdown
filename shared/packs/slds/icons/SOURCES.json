@@ -1,0 +1,1255 @@
+{
+  "work": "Salesforce Lightning Design System icons",
+  "package": "@salesforce-ux/icons",
+  "version": "10.18.1",
+  "published": "2026-10-29",
+  "url": "https://registry.npmjs.org/@salesforce-ux/icons/-/icons-10.18.1.tgz",
+  "archiveSha256": "1028628af17fcfe5e8a06b519370b0d0a762c9bc9651dc2c58228428b04289c9",
+  "checked": "2026-12-14",
+  "licence": "CC-BY-ND-4.0",
+  "files": {
+    "standard/account.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/account.svg",
+      "sha256": "efd289ba90874ee320886574720935e03032b7ec8ce082cff9667723f3d45672",
+      "draws": [
+        "slds:standard:account"
+      ]
+    },
+    "standard/call.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/call.svg",
+      "sha256": "3ee0bcde7f96e100e5f1f40cdd71a46d6ee35c861d5d0a4744447e03dd2d2e53",
+      "draws": [
+        "slds:standard:call"
+      ]
+    },
+    "standard/campaign.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/campaign.svg",
+      "sha256": "016aa0b2a0a80f811426cedf74fb09eb70e3f3714c12b7fe0c8bd0c9a75811b1",
+      "draws": [
+        "slds:standard:campaign"
+      ]
+    },
+    "standard/case.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/case.svg",
+      "sha256": "aa2cc2f1fe45c7102eb54a32f87eb0a88afd5afc333d91c6b374694685d80494",
+      "draws": [
+        "slds:standard:case"
+      ]
+    },
+    "standard/contact.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/contact.svg",
+      "sha256": "833c658df7780e84d8a24f3a4e23d5c46a2639777c61473579b095a8f498b824",
+      "draws": [
+        "slds:standard:contact"
+      ]
+    },
+    "standard/contract.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/contract.svg",
+      "sha256": "f263b7849568ba2ca39bc3962b34eda258aabaabad3390be320916a5cf5c94bd",
+      "draws": [
+        "slds:standard:contract"
+      ]
+    },
+    "standard/custom.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/custom.svg",
+      "sha256": "fb18918f990fac4fc786f4432f3d405fda9dac8fdd5ae723846f6d02621cc7b3",
+      "draws": [
+        "slds:standard:custom"
+      ]
+    },
+    "standard/dashboard.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/dashboard.svg",
+      "sha256": "f73d1798a3dd00469513262797f688cb30154cf4896858e36b0abb0a5c8a34f5",
+      "draws": [
+        "slds:standard:dashboard"
+      ]
+    },
+    "standard/email.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/email.svg",
+      "sha256": "d77a005aad32261be3a7f58330f78adcd784cba756ce1e66c2bf87fb656e51c3",
+      "draws": [
+        "slds:standard:email"
+      ]
+    },
+    "standard/event.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/event.svg",
+      "sha256": "c8f830df293f586b4329df2c5b0fb5c8bae5a2ed9338178bedadb71ad0e56af7",
+      "draws": [
+        "slds:standard:event"
+      ]
+    },
+    "standard/feed.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/feed.svg",
+      "sha256": "ea0bf1c64a69d7e82fdbcff52aa756f23ca3367d3ba2ab3f10ed39810dd5b9fc",
+      "draws": [
+        "slds:standard:feed"
+      ]
+    },
+    "standard/file.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/file.svg",
+      "sha256": "84bd43960e1d97d5561c9013f22034e9145db4b246f883ef412072229563a0b9",
+      "draws": [
+        "slds:standard:file"
+      ]
+    },
+    "standard/groups.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/groups.svg",
+      "sha256": "e0f03d4a20bcd57c8aea6076a0b87bdf7aee9d2c301e6bc6b773f6acc6dcaa31",
+      "draws": [
+        "slds:standard:groups"
+      ]
+    },
+    "standard/home.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/home.svg",
+      "sha256": "999838a0a3ac234398ea26b44fd06e0a4525600e600a089b73476d33c954a068",
+      "draws": [
+        "slds:standard:home"
+      ]
+    },
+    "standard/knowledge.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/knowledge.svg",
+      "sha256": "28dbd29ef437a76e6258ddb32497ec47d1d9369f52800db83df6ac1e946841c0",
+      "draws": [
+        "slds:standard:knowledge"
+      ]
+    },
+    "standard/lead.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/lead.svg",
+      "sha256": "7e57b4eac515b9416c6123831743b6377d7fc7a86ef73cbe45f1a3a50f18371f",
+      "draws": [
+        "slds:standard:lead"
+      ]
+    },
+    "standard/log_a_call.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/log_a_call.svg",
+      "sha256": "bfa7c56293682e933dbf70739cfec8b4ebbd53ce1b6979844b0bbb5c50723426",
+      "draws": [
+        "slds:standard:log_a_call"
+      ]
+    },
+    "standard/note.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/note.svg",
+      "sha256": "1ff1273650782cb20a74762f5bb90da2aab560b9db3147e4f5d7931b79d8f0d5",
+      "draws": [
+        "slds:standard:note"
+      ]
+    },
+    "standard/opportunity.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/opportunity.svg",
+      "sha256": "c216ad9cecafac487df405ea812914e831b68f171f91a94198ce6efb31bbe1da",
+      "draws": [
+        "slds:standard:opportunity"
+      ]
+    },
+    "standard/orders.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/orders.svg",
+      "sha256": "28dcc1a8e1badf631664477a69853527f31f6656aa7b6ec59d0c0214675cdb1e",
+      "draws": [
+        "slds:standard:orders"
+      ]
+    },
+    "standard/people.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/people.svg",
+      "sha256": "5efadacb3730b593c1504db6d20c5bc6575edba5c55597747b97baeba932bfc3",
+      "draws": [
+        "slds:standard:people"
+      ]
+    },
+    "standard/product.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/product.svg",
+      "sha256": "a42e55fa932c5679d911e1b8663444a8c83667602bd124b1a8ae21dd1c36e3be",
+      "draws": [
+        "slds:standard:product"
+      ]
+    },
+    "standard/products.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/products.svg",
+      "sha256": "a676e8ab352a50c53c1a3256a7cb705764f504fedf331976459e25b8528068a0",
+      "draws": [
+        "slds:standard:products"
+      ]
+    },
+    "standard/quotes.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/quotes.svg",
+      "sha256": "bd707050f839818e4b2df816762cf0d06d988187dfc5c1c6d244ec1e38b74ce1",
+      "draws": [
+        "slds:standard:quotes"
+      ]
+    },
+    "standard/recent.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/recent.svg",
+      "sha256": "0eff8edb9050925db705a3f38f67fb5c4eb3b3c26910faec02fb831b34d7df98",
+      "draws": [
+        "slds:standard:recent"
+      ]
+    },
+    "standard/related_list.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/related_list.svg",
+      "sha256": "abbdb9a1d816ab8077be8b22b87dec6b1e7db742ae6fdb87595bcff0358e6804",
+      "draws": [
+        "slds:standard:related_list"
+      ]
+    },
+    "standard/report.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/report.svg",
+      "sha256": "cc2a1cedfa6e4b5bac1ab4d2a995d3db782395d1e7031331b396dc4c6035a2bf",
+      "draws": [
+        "slds:standard:report"
+      ]
+    },
+    "standard/service_appointment.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/service_appointment.svg",
+      "sha256": "8ae46ff6086c055d81d2fe29938c5934f909f40cab0a512706087847b09dc200",
+      "draws": [
+        "slds:standard:service_appointment"
+      ]
+    },
+    "standard/task.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/task.svg",
+      "sha256": "cdc543897e187c381ee504d3e002c6461d6197abc7eb849d811b6bcf0cdd8365",
+      "draws": [
+        "slds:standard:task"
+      ]
+    },
+    "standard/user.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/standard/user.svg",
+      "sha256": "5efadacb3730b593c1504db6d20c5bc6575edba5c55597747b97baeba932bfc3",
+      "draws": [
+        "slds:standard:user"
+      ]
+    },
+    "utility/account.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/account.svg",
+      "sha256": "2fc57f1bcc6222298d676386c8b70beb021dbe9f6ae6656d59b1c0616d54ee58",
+      "draws": [
+        "slds:utility:account"
+      ]
+    },
+    "utility/add.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/add.svg",
+      "sha256": "91fa946835bad44f34482d3814d617a376b59e68a9cf76caa918b1fe3e5c400d",
+      "draws": [
+        "plus"
+      ]
+    },
+    "utility/app.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/app.svg",
+      "sha256": "0c6e58a673786cd1995d40622232c59c4b82f2087a306a3fc5892424092941c0",
+      "draws": [
+        "app"
+      ]
+    },
+    "utility/apps.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/apps.svg",
+      "sha256": "8c2164a33e629eb5948266cc1c7c22405664a10b93227172f4dd1824558f4e91",
+      "draws": [
+        "square.grid.2x2",
+        "square.grid.3x3"
+      ]
+    },
+    "utility/archive.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/archive.svg",
+      "sha256": "5e7d292b95c4f82302e196b1f0616f5816db9ec64677e1375b52c2b7710ee77b",
+      "draws": [
+        "archivebox"
+      ]
+    },
+    "utility/arrowdown.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/arrowdown.svg",
+      "sha256": "9ffff50b20c03d3780d2ec1e61827b1d11286160fd62d1bfa8b0ed757737794a",
+      "draws": [
+        "arrow.down"
+      ]
+    },
+    "utility/arrowup.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/arrowup.svg",
+      "sha256": "48b49da09870f648414503e2ef399bfa808bfdbf099f9c852cb80e3c2cc475d3",
+      "draws": [
+        "arrow.up"
+      ]
+    },
+    "utility/attach.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/attach.svg",
+      "sha256": "60b7c2e44467565ec3c0a0418c193eeba4e741278ccae64fba7b2c4afa3346cc",
+      "draws": [
+        "paperclip"
+      ]
+    },
+    "utility/automate.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/automate.svg",
+      "sha256": "a23684d192fc2247e5a427e9118af9542965ecfbc8a24a7a97c2fffd56007bb8",
+      "draws": [
+        "bolt"
+      ]
+    },
+    "utility/back.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/back.svg",
+      "sha256": "599fe0a07a5b845b43532d3fe1388c46e729bfa6fec6f6b4ac97f8bfa18875ce",
+      "draws": [
+        "arrow.left"
+      ]
+    },
+    "utility/ban.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/ban.svg",
+      "sha256": "4988025df93fc9b1f49ec1ff8c3b3f95b8184c81a2af3ce21ffe6fe0296ce4e6",
+      "draws": [
+        "minus.circle"
+      ]
+    },
+    "utility/bookmark.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/bookmark.svg",
+      "sha256": "751c33f6615241ef0be4f9466db557d02096cfddc91379f9be34db9b6fe37d30",
+      "draws": [
+        "bookmark"
+      ]
+    },
+    "utility/call.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/call.svg",
+      "sha256": "cc8eb3c9a5ded2b395663e1a04ec86b4b39ed6bb3bb8a4c43745588c11dfaf96",
+      "draws": [
+        "phone"
+      ]
+    },
+    "utility/campaign.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/campaign.svg",
+      "sha256": "bcc25423d63189b7bf0259ea1b2203faaaf4eec6bafce62b025f11ec9019fa75",
+      "draws": [
+        "slds:utility:campaign"
+      ]
+    },
+    "utility/card_details.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/card_details.svg",
+      "sha256": "116ed80b44c9d332a2c4fdf465d3159fe9339fd4932c17b5b7e300d24dd9ab5b",
+      "draws": [
+        "creditcard"
+      ]
+    },
+    "utility/cart.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/cart.svg",
+      "sha256": "4602d84d72dfe2c9476d32668f4cc2cfd1a22f236d71914b2c31bc8b7bfd2d0e",
+      "draws": [
+        "cart"
+      ]
+    },
+    "utility/case.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/case.svg",
+      "sha256": "47e4d9872fefa358c9ea824fd23f6db7418eed6c4f2027e9da8df924206bdce7",
+      "draws": [
+        "briefcase"
+      ]
+    },
+    "utility/changes.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/changes.svg",
+      "sha256": "62677cb95537fe0eff18c20959336979d34976053a420802e02736d78139cff0",
+      "draws": [
+        "slds:utility:changes"
+      ]
+    },
+    "utility/chart.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/chart.svg",
+      "sha256": "05aebfe7d2ded45d1549562097b5e0a25e43ded4d380f5aa381add314196abea",
+      "draws": [
+        "chart.pie"
+      ]
+    },
+    "utility/chat.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/chat.svg",
+      "sha256": "1c4d254c7cb4f20003f7aa02a42a768fec273550a37294640899a07bcdea34d6",
+      "draws": [
+        "message"
+      ]
+    },
+    "utility/check.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/check.svg",
+      "sha256": "bc96bf9a8dfeb45bc993081569b2e4c816a64f6829e79972c5005a9b23ebbea6",
+      "draws": [
+        "checkmark"
+      ]
+    },
+    "utility/checkin.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/checkin.svg",
+      "sha256": "2d31c29fac0197e3fe652882e83235d1085a9a85b9b25ef19c63028710893d52",
+      "draws": [
+        "mappin"
+      ]
+    },
+    "utility/chevrondown.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/chevrondown.svg",
+      "sha256": "be80920be02300f163e445596b4a39b771bdf278fd267dc8b548b701c378f0e2",
+      "draws": [
+        "chevron.down"
+      ]
+    },
+    "utility/chevronleft.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/chevronleft.svg",
+      "sha256": "ea2f0ac5e0d40daad78248bfeafc822e0b75747274f134fc46ce3a43598873b1",
+      "draws": [
+        "chevron.left"
+      ]
+    },
+    "utility/chevronright.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/chevronright.svg",
+      "sha256": "3542b77d925ea4af6621e0ccc42d7294f9476ad6fef9ab4c8d114f4d7c1de747",
+      "draws": [
+        "chevron.right"
+      ]
+    },
+    "utility/chevronup.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/chevronup.svg",
+      "sha256": "265c0497afd7e5ab3eca090addba279ed07edbdbc1b1952e5566fb11a07a4d74",
+      "draws": [
+        "chevron.up"
+      ]
+    },
+    "utility/circle.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/circle.svg",
+      "sha256": "f8b9ff4ca680431020e458419fc3eb19844389c466febd58c9ec65f4dd68c7d9",
+      "draws": [
+        "circle.fill"
+      ]
+    },
+    "utility/clear.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/clear.svg",
+      "sha256": "517cf01d5ce7cce5a928d3d35b7c94a99b0050ddc81eb80da1488ad8f120a3f9",
+      "draws": [
+        "xmark.circle"
+      ]
+    },
+    "utility/clock.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/clock.svg",
+      "sha256": "f5db6d1f6a265086a07225b45425af9de901e9279fa4dbe29fb479718c3e48b8",
+      "draws": [
+        "clock"
+      ]
+    },
+    "utility/close.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/close.svg",
+      "sha256": "b893c5460f5509eb07d958cb1cf50c86b79ee22eda3a04356ffd840387e56313",
+      "draws": [
+        "xmark"
+      ]
+    },
+    "utility/comments.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/comments.svg",
+      "sha256": "275f53881ad8f4a8ae806a8962f140c797488a849b8b6d2e986c66c139a6c9ed",
+      "draws": [
+        "slds:utility:comments"
+      ]
+    },
+    "utility/company.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/company.svg",
+      "sha256": "32c24828d7dd5c05497a0b2bc287fdf9e84a547b097b35ef2863a4cfa9851f03",
+      "draws": [
+        "building"
+      ]
+    },
+    "utility/contact.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/contact.svg",
+      "sha256": "75c0ed5896f9097ce644046073b5143eb299795f435d25af831cb91266712008",
+      "draws": [
+        "slds:utility:contact"
+      ]
+    },
+    "utility/contract.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/contract.svg",
+      "sha256": "a5c52d4a00ef658fe3e3def24c55794c61de60aad02640ee0b0292b0a6f81a90",
+      "draws": [
+        "slds:utility:contract"
+      ]
+    },
+    "utility/copy.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/copy.svg",
+      "sha256": "f653d6f7cab70065a3ad707ed46103ea40f364444d5b5abe2656f92ce51844d6",
+      "draws": [
+        "doc.on.doc"
+      ]
+    },
+    "utility/currency.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/currency.svg",
+      "sha256": "3732a6fd94ab8d7cc7abde21dbd98ff3cb4e1eacb73b300bd560d3f50c732979",
+      "draws": [
+        "dollarsign"
+      ]
+    },
+    "utility/custom_apps.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/custom_apps.svg",
+      "sha256": "ca65b18b8bf4dd34a74768eeee83a6d49d456a240c96bad3baed317fb699ecaf",
+      "draws": [
+        "wrench"
+      ]
+    },
+    "utility/dash.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/dash.svg",
+      "sha256": "f6a108334edce43630f18933adeaaf2359daa70957f2a62a3b81aff0d595123f",
+      "draws": [
+        "minus"
+      ]
+    },
+    "utility/delete.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/delete.svg",
+      "sha256": "c9e1ddcfe195d1e0cb84328df6f6d575b341e77211e644073c03cab53693fef0",
+      "draws": [
+        "trash"
+      ]
+    },
+    "utility/down.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/down.svg",
+      "sha256": "7c487152b2c6cf08a045df9dff57f96a28c7738e362d40ec47edbe76099fceb3",
+      "draws": [
+        "slds:utility:down"
+      ]
+    },
+    "utility/download.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/download.svg",
+      "sha256": "e776cea4a4b8d4567879d009c23cb83dc0c2aba5374256823e24e41336683f48",
+      "draws": [
+        "arrow.down.to.line"
+      ]
+    },
+    "utility/drag.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/drag.svg",
+      "sha256": "6c8a1a0f9b5408e2c20abdadfce9bfda95e4ab7f038b84f9afcf81a84e05d798",
+      "draws": [
+        "slds:utility:drag"
+      ]
+    },
+    "utility/edit.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/edit.svg",
+      "sha256": "5ee00c4d5476df51a248513df6b2a22c6820f29d4b22aa826c5344c28aa09967",
+      "draws": [
+        "pencil"
+      ]
+    },
+    "utility/edit_form.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/edit_form.svg",
+      "sha256": "0f27f192ef82b63d361f0c279e15ccfc1e348551bd064180114f2a099cb533d4",
+      "draws": [
+        "square.and.pencil"
+      ]
+    },
+    "utility/email.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/email.svg",
+      "sha256": "d30e2f10fcf4075fc4c0b4ba574e4eab49204cdd278f670e6ab58098d003d3fa",
+      "draws": [
+        "envelope"
+      ]
+    },
+    "utility/error.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/error.svg",
+      "sha256": "b74e73a83722ee42b8e3a647dfc528ba91646717bf3fb5567f88ef5b0ecd6732",
+      "draws": [
+        "exclamationmark.circle"
+      ]
+    },
+    "utility/event.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/event.svg",
+      "sha256": "3cf36b698afaa745cadc4fd4f003374881ae50048d61e889751823f61f0ab25e",
+      "draws": [
+        "calendar"
+      ]
+    },
+    "utility/favorite.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/favorite.svg",
+      "sha256": "a1b00aa880495dbc528f5c0a83b61ed4c7f691fe7500e0ec1638346a89ae45c8",
+      "draws": [
+        "star.fill"
+      ]
+    },
+    "utility/favorite_alt.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/favorite_alt.svg",
+      "sha256": "4fd126f78768afb548d0dce9bf8c95ba6e29b9844f9ff393f4031c5a726aa804",
+      "draws": [
+        "star"
+      ]
+    },
+    "utility/file.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/file.svg",
+      "sha256": "f84fbc319161c10f5dcfab91f4cc39631b39b49595757353c75e8ff028b42a43",
+      "draws": [
+        "slds:utility:file"
+      ]
+    },
+    "utility/filter.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/filter.svg",
+      "sha256": "b251487add23d96334de37ad8a516a2f7d47ab516a9c74ae6e13825b7b87eb45",
+      "draws": [
+        "slds:utility:filter"
+      ]
+    },
+    "utility/filterList.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/filterList.svg",
+      "sha256": "26667bf8eca9ba1e01ec2796f640ca9ffbfc746a243b12d5e3bdbd8e38b570d2",
+      "draws": [
+        "line.3.horizontal.decrease"
+      ]
+    },
+    "utility/forward.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/forward.svg",
+      "sha256": "87a6d54dd39d4d7a0be8de0e464f969f24b8505e40e56e8bc58df413d8793f26",
+      "draws": [
+        "arrow.right"
+      ]
+    },
+    "utility/graph.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/graph.svg",
+      "sha256": "3e7e62281b3f20d688d921a58df1c14e693a0c2a235766853cbbfbe3b8d030b0",
+      "draws": [
+        "chart.line"
+      ]
+    },
+    "utility/groups.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/groups.svg",
+      "sha256": "2a3ca9c0512ce9058fd3bd212832ee6ba40fb2fc0ef07ad989903ac67ce56606",
+      "draws": [
+        "slds:utility:groups"
+      ]
+    },
+    "utility/heart.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/heart.svg",
+      "sha256": "785b61bdcdabb3ab74a677c0e7df6f50027faebcab03a99447ed062122c6c604",
+      "draws": [
+        "heart",
+        "heart.fill"
+      ]
+    },
+    "utility/help.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/help.svg",
+      "sha256": "49e97f7585578692cafb00503cde6e12d296e9553ffa875726a3b962c0e6abf0",
+      "draws": [
+        "questionmark.circle"
+      ]
+    },
+    "utility/hide.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/hide.svg",
+      "sha256": "06eb30bd9a2794abd555895511b537805a8a1c57519e243350fd891a52ac666a",
+      "draws": [
+        "eye.slash"
+      ]
+    },
+    "utility/home.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/home.svg",
+      "sha256": "3983b0996a63e80041902fbccecdb31057f27a47e927d85abd0efc34f5cc4158",
+      "draws": [
+        "house"
+      ]
+    },
+    "utility/image.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/image.svg",
+      "sha256": "b612347786ff5cf8d538f41a181efc2197dc70de1ab6a404f53ef2653472c280",
+      "draws": [
+        "photo"
+      ]
+    },
+    "utility/inbox.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/inbox.svg",
+      "sha256": "97cf40c31b0eb0ebe2c7a919c959385ca9768c66571838014b2e047b77839971",
+      "draws": [
+        "tray"
+      ]
+    },
+    "utility/info.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/info.svg",
+      "sha256": "893f9babd116884a90b8a121e0ea8ae27bcdcf76f3d35e9bc942b64c9ad04bba",
+      "draws": [
+        "info.circle"
+      ]
+    },
+    "utility/kanban.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/kanban.svg",
+      "sha256": "2fa3d7e16e6ffc8fbc45d4867bf7bc4e55af1b803bbed198f9f4672422d5ed51",
+      "draws": [
+        "slds:utility:kanban"
+      ]
+    },
+    "utility/key.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/key.svg",
+      "sha256": "95dc3054f83d722a0cfb153681fb44b5b46623bc51ac1553bf72bdc12a81bbd2",
+      "draws": [
+        "key"
+      ]
+    },
+    "utility/knowledge_base.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/knowledge_base.svg",
+      "sha256": "90a11b8b8045d49c73b86a0d9a373bfdc3531cf49e8a0efbab1316bb5525532c",
+      "draws": [
+        "book"
+      ]
+    },
+    "utility/label.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/label.svg",
+      "sha256": "967c42739695ba6b1f1d1b1af99d072a327e1cfa5ca69948f5f92e7cec1df4a3",
+      "draws": [
+        "tag"
+      ]
+    },
+    "utility/lead.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/lead.svg",
+      "sha256": "bfea1c5941b8826efc874d0214ee06f427a19baa6b70dfc669c38f2254f88e7f",
+      "draws": [
+        "slds:utility:lead"
+      ]
+    },
+    "utility/left.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/left.svg",
+      "sha256": "f4c6732b60129b0d4f99570f1192c8249ca24a17b917db70923369d176b0d136",
+      "draws": [
+        "slds:utility:left"
+      ]
+    },
+    "utility/light_bulb.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/light_bulb.svg",
+      "sha256": "cabd38f73a10eaf7b613c3f9a9000c71d96031c571c622ea7c62e1f1bb1aba59",
+      "draws": [
+        "lightbulb"
+      ]
+    },
+    "utility/like.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/like.svg",
+      "sha256": "0906604326980603cf32f272abaa1cf1085063d7700c7d4f845eb99fcdb000df",
+      "draws": [
+        "hand.thumbsup"
+      ]
+    },
+    "utility/link.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/link.svg",
+      "sha256": "6b1f8a3741ec380c8da3f56a63780f8bf901891279e6336b492afeaadc3e311e",
+      "draws": [
+        "link"
+      ]
+    },
+    "utility/list.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/list.svg",
+      "sha256": "c3863233429ce97ebe90d548de905793b384317c87f0b8fc9e9fcb212f4897bb",
+      "draws": [
+        "list.bullet"
+      ]
+    },
+    "utility/location.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/location.svg",
+      "sha256": "cb0a0e35e8018437e7b225e1a1123636bd595891eb1281838d3089a0a5da4630",
+      "draws": [
+        "map"
+      ]
+    },
+    "utility/lock.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/lock.svg",
+      "sha256": "1a7deacf49d913f227b70d38832a9401f83d00f4ce61c01c1f65199d5f76e527",
+      "draws": [
+        "lock"
+      ]
+    },
+    "utility/log_a_call.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/log_a_call.svg",
+      "sha256": "9522c815e920859d1fead6ca3d0ed3082663b4add77ecd5d40321c25a9a0e636",
+      "draws": [
+        "slds:utility:log_a_call"
+      ]
+    },
+    "utility/logout.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/logout.svg",
+      "sha256": "83aed9b983a2cea8a95cc5a41864b8b20ee5c3a346aa2f69fd2c7bc272d6f21c",
+      "draws": [
+        "rectangle.portrait.and.arrow.right"
+      ]
+    },
+    "utility/metrics.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/metrics.svg",
+      "sha256": "1d171a329c5669185f5b432867cb1b04d2bcb33833e695d62de63750ed3ae90b",
+      "draws": [
+        "chart.bar"
+      ]
+    },
+    "utility/more.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/more.svg",
+      "sha256": "231ccaa0ae940f5d0f258a771168cc5b66c1bd007df80b7396859e7b8b41c252",
+      "draws": [
+        "slds:utility:more"
+      ]
+    },
+    "utility/music.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/music.svg",
+      "sha256": "0e389db2e073d7f48d776a8a3a885d90da6f16df9cef9156c81b6853bd99abd8",
+      "draws": [
+        "music.note"
+      ]
+    },
+    "utility/new.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/new.svg",
+      "sha256": "6c876002c01271c5eef70ec3ca2a4c3d05360241f1958bb6a0822e69aaf92356",
+      "draws": [
+        "plus.circle"
+      ]
+    },
+    "utility/new_window.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/new_window.svg",
+      "sha256": "8ad59b8190e15cb7460e8b15fd1adbd2bca5da8aba946bcd6178d3e2839b5cc3",
+      "draws": [
+        "slds:utility:new_window"
+      ]
+    },
+    "utility/note.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/note.svg",
+      "sha256": "c20b6f2ad5965af3307a0d7f064b7124b47c8db2b10330c99bbdd046a9745dda",
+      "draws": [
+        "slds:utility:note"
+      ]
+    },
+    "utility/notification.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/notification.svg",
+      "sha256": "8550a34c57d2f3ee16727ba85301f9f60694a72f2be61cbfb0b2e37b0e66a5a4",
+      "draws": [
+        "bell"
+      ]
+    },
+    "utility/number_input.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/number_input.svg",
+      "sha256": "5482a00acebde9e89bafa343f08ccfa4a72025d275303eca31a019aad5964e41",
+      "draws": [
+        "number"
+      ]
+    },
+    "utility/open_folder.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/open_folder.svg",
+      "sha256": "5b64b1377e68f786655655739d74f9fe752f23154d263164123062ffd353bf27",
+      "draws": [
+        "folder"
+      ]
+    },
+    "utility/opportunity.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/opportunity.svg",
+      "sha256": "ea8f1264cacf52998af14cc8c1f2611b8dda71464efeea408dcb9651d2bcd45d",
+      "draws": [
+        "slds:utility:opportunity"
+      ]
+    },
+    "utility/page.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/page.svg",
+      "sha256": "66cd980e708d8b6e152aa2f8e81a0531d517df0b92d2da836bbb203cd6031c78",
+      "draws": [
+        "doc"
+      ]
+    },
+    "utility/pause.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/pause.svg",
+      "sha256": "c686b64dfe144a64924de6d876d9178ab945979829ab10029a7965f7abd61340",
+      "draws": [
+        "pause"
+      ]
+    },
+    "utility/people.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/people.svg",
+      "sha256": "23df90f3d725c1352c3681bbd9f1971e23369adf661db59d0c823f0d94b9a128",
+      "draws": [
+        "person.2"
+      ]
+    },
+    "utility/photo.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/photo.svg",
+      "sha256": "4b09a28719a0ab6040dab311892ee43e185e517379965415257936f08138c115",
+      "draws": [
+        "camera"
+      ]
+    },
+    "utility/pin.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/pin.svg",
+      "sha256": "90aa7a8a5332f7217c3528854ac57c65587ac4e578579339951badb34aa288f6",
+      "draws": [
+        "slds:utility:pin"
+      ]
+    },
+    "utility/pinned.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/pinned.svg",
+      "sha256": "9c428c77846fb3d426d73c03fe7004533f1e0f9841497088612e1172d9e201a1",
+      "draws": [
+        "slds:utility:pinned"
+      ]
+    },
+    "utility/plane.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/plane.svg",
+      "sha256": "a0f9a81b904c16316c21190060bfa5a15d20487d91269bd01b23333df08ccee4",
+      "draws": [
+        "airplane"
+      ]
+    },
+    "utility/play.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/play.svg",
+      "sha256": "157ed7733525aa062fe3b9e81caa9de737ceb1a9690367fb2479d25241fcc417",
+      "draws": [
+        "play"
+      ]
+    },
+    "utility/power.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/power.svg",
+      "sha256": "eeeee03f6c7b0bd1b6144649587815a03cea1cf85c92a433c3c39fea35d8435e",
+      "draws": [
+        "power"
+      ]
+    },
+    "utility/preview.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/preview.svg",
+      "sha256": "81974699074ead7c0fc0c7624c7a437a423a5a56b53bc28778bbafcfbe6afbc6",
+      "draws": [
+        "eye"
+      ]
+    },
+    "utility/print.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/print.svg",
+      "sha256": "3a3235ea374e8490086578647f545a66d684f47f01120254ed7cf6e794c0428f",
+      "draws": [
+        "printer"
+      ]
+    },
+    "utility/priority.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/priority.svg",
+      "sha256": "95b9085dc867944686e4852f4057f4ebe2de0043467a6bac68f3e1f8c82eb5be",
+      "draws": [
+        "flag"
+      ]
+    },
+    "utility/product.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/product.svg",
+      "sha256": "f8f427f08cff9d65e13894ed73a981347e54394064462e7798bc198feb8b5031",
+      "draws": [
+        "cube"
+      ]
+    },
+    "utility/products.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/products.svg",
+      "sha256": "334cb8076fc8a71b40245a2bb6045114c021d79a0d22c8e5a85a71114df3c52e",
+      "draws": [
+        "slds:utility:products"
+      ]
+    },
+    "utility/question.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/question.svg",
+      "sha256": "49e97f7585578692cafb00503cde6e12d296e9553ffa875726a3b962c0e6abf0",
+      "draws": [
+        "questionmark"
+      ]
+    },
+    "utility/queue.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/queue.svg",
+      "sha256": "f856c4a2abc19e05fa4eaf16f39154c73a8f91507a746e93675162ea7bdcd201",
+      "draws": [
+        "slds:utility:queue"
+      ]
+    },
+    "utility/quote.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/quote.svg",
+      "sha256": "c55ba6ab755dc583740a7764e7381b6daa4ededbb2c0df4b17f5248bfd4f5ae0",
+      "draws": [
+        "slds:utility:quote"
+      ]
+    },
+    "utility/recent.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/recent.svg",
+      "sha256": "a69e75f368167d6263d10ce8189d0fe1fe4c64a461adf55d5503d783a5720758",
+      "draws": [
+        "slds:utility:recent"
+      ]
+    },
+    "utility/record.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/record.svg",
+      "sha256": "0411caf80956aa52547f0d50b73b448b6e08e602259069cc8efe72bb2670fee1",
+      "draws": [
+        "slds:utility:record"
+      ]
+    },
+    "utility/redo.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/redo.svg",
+      "sha256": "3d9de2bffce1543d9300c820505ad13a8fa0ed4e8824d79eecba16d95b69c214",
+      "draws": [
+        "slds:utility:redo"
+      ]
+    },
+    "utility/refresh.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/refresh.svg",
+      "sha256": "e335f43b2841ffbfb218ea9732fb03a11766927272658360ab02353493110f4a",
+      "draws": [
+        "arrow.clockwise"
+      ]
+    },
+    "utility/replace.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/replace.svg",
+      "sha256": "c1fe7ded8529d4e363d427da0a3c62b30fec50f2018463a0081290f97d6a4500",
+      "draws": [
+        "slds:utility:replace"
+      ]
+    },
+    "utility/reply.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/reply.svg",
+      "sha256": "8e72a9e54d2d57e54a12b2991d6bb3ab887b9f35dc927e7c2014f85433d341eb",
+      "draws": [
+        "arrowshape.turn.up.left"
+      ]
+    },
+    "utility/right.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/right.svg",
+      "sha256": "90265621682d9c54418c22f4be1f8a76bc4b73723c39f244d58f0686e7348a67",
+      "draws": [
+        "slds:utility:right"
+      ]
+    },
+    "utility/rows.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/rows.svg",
+      "sha256": "5762d774f4b4c7e667b6b2cff0f9c5ea61d1d7c779b6eaad15349cf473461cbe",
+      "draws": [
+        "line.3.horizontal"
+      ]
+    },
+    "utility/salesforce1.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/salesforce1.svg",
+      "sha256": "ab01a403cd5ad7851ea9f9db751ebbab9cbdd249a422ca37222428aa3281f524",
+      "draws": [
+        "cloud"
+      ]
+    },
+    "utility/search.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/search.svg",
+      "sha256": "4c8dc4b9ce4eea2710332c75a80cc5b7c2db1ac353a79f88af706ce5139f10e5",
+      "draws": [
+        "search"
+      ]
+    },
+    "utility/send.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/send.svg",
+      "sha256": "8b869c18aac07a5d3d1c5118ba9ad9641b2d0f7061b466224898c06a60ef4267",
+      "draws": [
+        "paperplane"
+      ]
+    },
+    "utility/settings.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/settings.svg",
+      "sha256": "99b7ecfe60389ad0f394119c1540baa7fbb4f258759c2bba887b8b1916ddf138",
+      "draws": [
+        "gear"
+      ]
+    },
+    "utility/setup.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/setup.svg",
+      "sha256": "b2cc2b2f8618dce6b72e1e558f85893f3ca50541d622d4b02c353699f09316bd",
+      "draws": [
+        "slds:utility:setup"
+      ]
+    },
+    "utility/share.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/share.svg",
+      "sha256": "4d79a2f1f37973ef608a8069c44de33e79da110b077cb11da37cfe7dc102f337",
+      "draws": [
+        "square.and.arrow.up"
+      ]
+    },
+    "utility/shield.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/shield.svg",
+      "sha256": "626ba87698e467e905aeb2d4875120f1d3c36a544027425e427c63f85a26db72",
+      "draws": [
+        "shield"
+      ]
+    },
+    "utility/shopping_bag.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/shopping_bag.svg",
+      "sha256": "9081bc4afebcc2e0b067b0f0c5f1615e53b63121158c7c97e0e53101e2deded0",
+      "draws": [
+        "bag"
+      ]
+    },
+    "utility/side_list.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/side_list.svg",
+      "sha256": "7bb6cea39f2c3f5cbb7f849239b587c66cdbd16b467621ac6de16bf72fada865",
+      "draws": [
+        "slds:utility:side_list"
+      ]
+    },
+    "utility/skip_back.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/skip_back.svg",
+      "sha256": "5973c29834562b56740d982207f9e892fcf6c828f122b99c1080b83c9cca04e2",
+      "draws": [
+        "backward"
+      ]
+    },
+    "utility/skip_forward.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/skip_forward.svg",
+      "sha256": "721848615ccc3b8d5ae0a96019eda3ae9efcdbab0d346ee976872c2fa6dd9b12",
+      "draws": [
+        "forward"
+      ]
+    },
+    "utility/slider.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/slider.svg",
+      "sha256": "93c7f5038777c33feba8423995fb8da695fce361c8bd4b0c16cdb8983808ecb7",
+      "draws": [
+        "slider.horizontal.3"
+      ]
+    },
+    "utility/sort.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/sort.svg",
+      "sha256": "fe06308229545da8a26736fa03ffc6fe200b4c6dbd4ba34fe7bef30873c5f886",
+      "draws": [
+        "chevron.up.down",
+        "arrow.up.arrow.down"
+      ]
+    },
+    "utility/sparkles.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/sparkles.svg",
+      "sha256": "5f4fc3bd335d832fd4d804b44e7581ebe4dd92d72608b5f2be11cec7392c968b",
+      "draws": [
+        "sparkles"
+      ]
+    },
+    "utility/stop.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/stop.svg",
+      "sha256": "2607d874851c41febca279c9a92d30e14efffd3f96e8e3e2660662eeacbff20b",
+      "draws": [
+        "stop"
+      ]
+    },
+    "utility/success.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/success.svg",
+      "sha256": "f39e147f403e39c1736c13da74c2f027048ff92daf60dbea51046b55a319196d",
+      "draws": [
+        "checkmark.circle"
+      ]
+    },
+    "utility/switch.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/switch.svg",
+      "sha256": "c63625efbb5ddcee04a3220bf3ff02f5c2a266727fd7e1dc1a501ed4f9fbfd06",
+      "draws": [
+        "slds:utility:switch"
+      ]
+    },
+    "utility/table.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/table.svg",
+      "sha256": "2c755d09b7111175882dd906c7e7999870e76504d7c738d23f6b9b6229b7dc42",
+      "draws": [
+        "slds:utility:table"
+      ]
+    },
+    "utility/task.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/task.svg",
+      "sha256": "3b1c695f495c8d486d24fe2262577b77315633fa5c877a67c8df70c7274218ad",
+      "draws": [
+        "slds:utility:task"
+      ]
+    },
+    "utility/threedots.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/threedots.svg",
+      "sha256": "f176880dc6efd4ddb8dbceb160a91b9018e623156d081331a38dfd78e68c4de3",
+      "draws": [
+        "ellipsis"
+      ]
+    },
+    "utility/threedots_vertical.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/threedots_vertical.svg",
+      "sha256": "718205166f07d5e6fbac96c745b1c7b56c94f6c2886cdda2a877b4bdb030ecb6",
+      "draws": [
+        "ellipsis.vertical"
+      ]
+    },
+    "utility/toggle.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/toggle.svg",
+      "sha256": "ec666f0f0d6a032e157b285e84e92f77fb5e7f60629b292b15b24915cb01ac44",
+      "draws": [
+        "switch.2"
+      ]
+    },
+    "utility/toggle_panel_left.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/toggle_panel_left.svg",
+      "sha256": "392b8d6a3c4849b7758ecb6ceb69433db12cb2a2eac56a0a24601a81ee4fb4c6",
+      "draws": [
+        "sidebar.left"
+      ]
+    },
+    "utility/tracker.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/tracker.svg",
+      "sha256": "0c45732ee1899fa3fa4139998236fcc25fe98d66ac8e10cf586e1b3d02721b24",
+      "draws": [
+        "gauge"
+      ]
+    },
+    "utility/truck.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/truck.svg",
+      "sha256": "6763791d6ed6042f4a317e620fe9d01aae3753ba8a2b5192e66db5f6c40ded8c",
+      "draws": [
+        "truck"
+      ]
+    },
+    "utility/undo.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/undo.svg",
+      "sha256": "796c1933bf972431274c9f61d1afc387e65e03c8f47c280c011e4eb2992fe788",
+      "draws": [
+        "slds:utility:undo"
+      ]
+    },
+    "utility/unlock.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/unlock.svg",
+      "sha256": "585110ca760abff3a3e5f079b3e00e56f12929c41e7110b052eceeda033b3133",
+      "draws": [
+        "lock.open"
+      ]
+    },
+    "utility/unmuted.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/unmuted.svg",
+      "sha256": "4a90f239cae9cec88c5644dd40d129199554f6fcb8679970cd038c6477739b26",
+      "draws": [
+        "mic"
+      ]
+    },
+    "utility/up.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/up.svg",
+      "sha256": "76009341bc4d18df1d9ab386616cb6da1ae832cd511fa7afb01c96eda8975d2e",
+      "draws": [
+        "slds:utility:up"
+      ]
+    },
+    "utility/upload.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/upload.svg",
+      "sha256": "5721b4017e4bbbddb4f5605779374a0e7d785ecfc8b757b4f3f7a9b5ad035bba",
+      "draws": [
+        "arrow.up.to.line"
+      ]
+    },
+    "utility/user.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/user.svg",
+      "sha256": "758dd3bc81049723132ef15d423c2f58b89048f2a5a83f2f6154e35afeb22166",
+      "draws": [
+        "person",
+        "person.circle"
+      ]
+    },
+    "utility/video.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/video.svg",
+      "sha256": "faf63f83b0c53dd1348b738336ac8c8f8fb44c14359a9616e4552a9195994c39",
+      "draws": [
+        "video"
+      ]
+    },
+    "utility/volume_high.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/volume_high.svg",
+      "sha256": "90b6d180a618697a54a27a4bfa0434f036d0a95c9a8e3065f7d9df845821e01b",
+      "draws": [
+        "speaker"
+      ]
+    },
+    "utility/warning.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/warning.svg",
+      "sha256": "3e93de2152407dd0d5ac77e007dbc6ec10f622ba868f6b4a12afba4561290e18",
+      "draws": [
+        "exclamationmark.triangle"
+      ]
+    },
+    "utility/wifi.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/wifi.svg",
+      "sha256": "38ccaec082278adb9b202e10754e3273c76c1f6e83bc91c779d640b388015169",
+      "draws": [
+        "wifi"
+      ]
+    },
+    "utility/world.svg": {
+      "source": "package/dist/salesforce-lightning-design-system-icons/utility/world.svg",
+      "sha256": "518faf41cddbddd91b920b55fbbad898713d870ee4ebd6a2835e95f7f9d8b85c",
+      "draws": [
+        "globe"
+      ]
+    }
+  }
+}

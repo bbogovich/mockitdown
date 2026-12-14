@@ -1,0 +1,12 @@
+// visi-on own elements: ServicesWindow, VisiLogo, VisiOnScreen, VisiOnWindow, WordParagraph, WordStatus, WordText, WordWindow
+VStack(alignment: .leading, spacing: 12) {
+  ServicesWindow { ServiceItem("Tutorial"); ServiceItem("Word"); ServiceItem("Graph"); ServiceItem("Archives", variant: .system) }.frame(width: 298, height: 190)
+  VisiLogo()
+  VisiOnScreen { ServicesWindow { ServiceItem("Tutorial"); ServiceItem("Word"); ServiceItem("Graph"); ServiceItem("Archives", variant: .system) }.frame(width: 298, height: 190).offset(x: 8, y: 24); ClosedWindow("Calc"); ClosedWindow("Budget", variant: .system); GlobalCommands() }
+  VisiOnWindow("Word", prompt: "Word", commands: { Command("create").highlighted(); Command("revise") }) { VisiLogo().offset(x: 8, y: 8) }.frame(width: 300, height: 170)
+  WordParagraph("This is *Visi On* Word.", caret: true)
+  WordStatus { Text("Overtype"); Text("Page 1"); Text("Line 3"); Text("Text"); Text("Document: Letter") }.frame(width: 470)
+  WordText { WordParagraph("Dear Miss Ortiz,"); WordParagraph("Thank you for the **figures**; the *second quarter* is the best yet.", caret: true) }.frame(width: 400, height: 130)
+  WordWindow { WordStatus { Text("Overtype"); Text("Page 1"); Text("Line 3"); Text("Text"); Text("Document: Letter") }; Ruler(); WordText { WordParagraph("Dear Miss Ortiz,"); WordParagraph("Thank you for the **figures**.", caret: true) } }.frame(width: 470, height: 220)
+}
+.padding()

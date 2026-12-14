@@ -1,0 +1,16 @@
+// perq own elements: ArrowPad, ButtonLegend, CircuitChip, CircuitSymbol, ConfirmBox, DrawingPackage, FontChar, FontEditor, FontGrid, FontLabels, FontPixels, FontTable
+VStack(alignment: .leading, spacing: 12) {
+  ArrowPad()
+  ButtonLegend { Text("One item"); Text("Selected"); Text("In Rectangle"); Text("One item") }
+  CircuitChip("LS374", part: "U41") { PinRow("D1", "Q1"); PinRow("D2", "Q2"); PinRow("D3", "Q3") }
+  CircuitSymbol(variant: .ground)
+  ConfirmBox { MenuItem("YES").highlighted(); MenuItem("NO") }
+  DrawingPackage { PerqWindow("latch.dp", grid: 3) { CircuitChip("LS374", part: "U41") { PinRow("D1", "Q1"); PinRow("D2", "Q2"); PinRow("D3", "Q3") } }.frame(width: 300, height: 130).offset(x: 4, y: 4); PerqWindow("latch.dp", grid: 3) { CircuitChip("LS374", part: "U41") { PinRow("D1", "Q1"); PinRow("D2", "Q2"); PinRow("D3", "Q3") } }.frame(width: 300, height: 130).offset(x: 130, y: 70); ButtonLegend { Text("One item"); Text("Selected"); Text("In Rectangle"); Text("One item") }; StatusLine("c: COPY"); StatusLine("input DP file: latch") }
+  FontChar("F").selected()
+  FontEditor { Text("FontEditor - V3.4").offset(x: 20, y: 0); FontGrid { FontPixels().frame(width: 16, height: 56).offset(x: 8, y: 8); FontPixels().frame(width: 40, height: 8).offset(x: 24, y: 8); FontPixels().frame(width: 32, height: 8).offset(x: 24, y: 32) }.frame(width: 161, height: 81).offset(x: 20, y: 24); OptionBox("COMMAND") { MenuItem("BOX"); MenuItem("CHAR READ"); MenuItem("QUIT") }.offset(x: 220, y: 0); ConfirmBox { MenuItem("YES"); MenuItem("NO") }.offset(x: 330, y: 0); FontTable { FontChar("A"); FontChar("B"); FontChar("C"); FontChar("D"); FontChar("E"); FontChar("F").selected(); FontChar("G"); FontChar("H") }.offset(x: 0, y: 130) }
+  FontGrid { FontPixels().frame(width: 16, height: 56).offset(x: 8, y: 8); FontPixels().frame(width: 40, height: 8).offset(x: 24, y: 8); FontPixels().frame(width: 32, height: 8).offset(x: 24, y: 32) }.frame(width: 161, height: 81)
+  FontLabels { Text("^A 001"); Text("^B 002"); Text("^C 003") }
+  FontPixels().frame(width: 40, height: 8)
+  FontTable { FontChar("A"); FontChar("B"); FontChar("C"); FontChar("D"); FontChar("E"); FontChar("F").selected(); FontChar("G"); FontChar("H") }
+}
+.padding()

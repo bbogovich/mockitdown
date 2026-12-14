@@ -68,6 +68,14 @@ test("without a period the shared glyph is drawn", () => {
   assert.ok(screen(render('Label("Find", systemImage: "magnifyingglass")', "base")).includes('data-icon="search"'));
 });
 
+test("a pack's own glyph of a core icon is drawn under every name of that icon (R-PACK-035 C7)", () => {
+  core.registerPack(JSON.stringify({ id: "own-glyphs", name: "own-glyphs", extends: "base", glyphs: { search: LENS } }), "");
+  for (const name of ["search", "magnifyingglass"]) {
+    assert.ok(screen(render(`Icon("${name}")`, "own-glyphs")).includes('data-icon="own-glyphs:search"'), name);
+  }
+  assert.ok(screen(render('Icon("pencil")', "own-glyphs")).includes('data-icon="pencil"'));
+});
+
 test("C3: placeholder imagery", () => {
   const html = render(`VStack { Image("${PICTURE}", alt: "Harbour"); Avatar("Ana Lima", image: "${PICTURE}") }`, "period-a");
   assert.ok(html.includes(' data-period="true" data-imagery="placeholder">'));

@@ -224,6 +224,14 @@ test("TC-1: the shipped packs with a period include blackberry (R-PACK-029)", ()
   expect(PERIOD.map(([id]) => id)).toContain("blackberry");
 });
 
+test("TC-1: the shipped packs with a period include xerox-alto (R-PACK-036.C11)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("xerox-alto");
+});
+
+test("TC-1: the shipped packs with a period include perq (R-PACK-037.C10)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("perq");
+});
+
 test("TC-1: the shipped packs with a period include xerox-star (R-PACK-008.C15)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("xerox-star");
 });
@@ -232,8 +240,16 @@ test("TC-1: the shipped packs with a period include lisa (R-PACK-008.C17)", () =
   expect(PERIOD.map(([id]) => id)).toContain("lisa");
 });
 
+test("TC-1: the shipped packs with a period include visi-on (R-PACK-038.C11)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("visi-on");
+});
+
 test("TC-1: the shipped packs with a period include mac-classic (R-PACK-008.C19)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("mac-classic");
+});
+
+test("TC-1: the shipped packs with a period include news (R-PACK-039.C11)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("news");
 });
 
 test("TC-1: the shipped packs with a period include win2 (R-PACK-008.C21)", () => {

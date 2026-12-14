@@ -24,4 +24,5 @@ cd ../typescript && npm install && npm test        # Node 22+
 The definition, specification and implementation documentation are on the `docs` branch (worktree
 `../mockitdown.docs`), published to GitHub Pages.
 
-Licence: MIT.
+Licence: MIT. The Lightning Design System icons in the `slds` pack are © Salesforce, Inc., unmodified, under
+[CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).

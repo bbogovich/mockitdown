@@ -1,0 +1,16 @@
+// slds own elements: Activity, ActivityItem, AppLauncher, AppTile, Avatar, Badge, Button, ButtonGroup, ButtonIcon, ButtonMenu, Card, Checkbox
+VStack(alignment: .leading, spacing: 12) {
+  Activity { ActivityItem("Send the quote", icon: "standard:task", time: "Dec 16", description: "You have an upcoming task"); ActivityItem("Product demo", icon: "standard:event", time: "Dec 12", description: "You had an event with Ben Okafor"); ActivityItem("Re: Pricing", icon: "standard:email", time: "Dec 9", description: "You sent an email to Ben Okafor"); ActivityItem("Follow-up call", icon: "standard:log_a_call", time: "Dec 8", description: "You logged a call") }
+  ActivityItem("Send the quote", icon: "standard:task", time: "Dec 16", description: "You have an upcoming task")
+  AppLauncher { SearchInput("Search apps and items…"); AppTile("Sales", description: "Accounts, leads and opportunities", icon: "standard:opportunity"); AppTile("Service", description: "Cases and knowledge", icon: "standard:case") }
+  AppTile("Sales", description: "Accounts, leads and opportunities", icon: "standard:opportunity")
+  Avatar("Ana Lima")
+  Badge("New", variant: "success")
+  Button("Save", variant: "brand")
+  ButtonGroup { Button("Edit"); Button("Delete"); Button("Clone"); ButtonIcon("down") }
+  ButtonIcon("settings")
+  ButtonMenu("Actions", open: true) { MenuItem("Change Owner"); MenuItem("Printable View") }
+  Card("Contact Roles (3)", icon: "standard:contact", actions: { Button("New") }, footer: { Link("View All") }) { Text("Ben Okafor") }
+  Checkbox("Private", checked: true)
+}
+.padding()

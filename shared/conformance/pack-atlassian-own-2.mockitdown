@@ -1,0 +1,16 @@
+// atlassian own elements: DropdownMenu, DynamicTable, EmptyState, EndItem, Flag, IconButton, InlineMessage, IssueCard, Link, Lozenge, Main, Modal
+VStack(alignment: .leading, spacing: 12) {
+  DropdownMenu("Actions", open: true) { DropdownItem("Edit", icon: "edit"); DropdownItem("Copy link", icon: "link"); DropdownItem("Delete", icon: "delete") }
+  DynamicTable(columns: ["Work item", "Assignee", "Status"], sortColumn: "Work item") { TableRow { Link("HARB-12"); Text("Ana Lima"); Lozenge("Done", variant: "success") }; TableRow { Link("HARB-15"); Text("Ben Okafor"); Lozenge("In review", variant: "inprogress") } }
+  EmptyState("No work items match your filter", description: "Change the filter or create a work item.") { Button("Create", variant: "primary"); Button("Clear filter", variant: "subtle") }
+  EndItem("settings")
+  Flag("HARB-42 was created", description: "It is in the backlog.", severity: "success", icon: "status.success", actions: { Button("View", variant: "link"); Button("Add to sprint", variant: "link") })
+  IconButton("more")
+  InlineMessage("This page may be out of date", message: "Last edited in March")
+  IssueCard("Show the next departures on the pier screens", type: "story", key: "HARB-12", labels: ["timetable"], priority: "high", points: 3, assignee: "Ana Lima")
+  Link("Label")
+  Lozenge("In progress", variant: "inprogress")
+  Main { PageHeader("Release notes", breadcrumbs: { Breadcrumbs(["Spaces", "Harbour app"]) }); Text("What changed in this version.") }
+  Modal("Create work item", footer: { Button("Cancel", variant: "subtle"); Button("Create", variant: "primary") }) { Select("Work type", value: "Story"); Textfield("Summary", value: "Show the next departures", required: true) }
+}
+.padding()

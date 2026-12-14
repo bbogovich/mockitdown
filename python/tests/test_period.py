@@ -19,7 +19,7 @@ from mockitdown.packs import PackRegistry
 
 PACKS = ROOT.parent / "shared" / "packs"
 #: R-PACK-008.C12: the operating-system packs; C1 exempts the modern ones (ADR-25.C2).
-OS_PACKS = ("nls", "xerox-star", "lisa", "mac-classic", "gem", "win1", "geos", "win2", "amiga", "gsos", "nextstep",
+OS_PACKS = ("nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-classic", "gem", "win1", "geos", "news", "win2", "amiga", "gsos", "nextstep",
             "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm",
             "wince", "blackberry")
 MODERN = ("swiftui", "android", "fluent", "gtk", "kde-plasma")
@@ -98,9 +98,13 @@ class PeriodDeclarationTests(unittest.TestCase):
         self.assertIn("palm", shipped - PENDING)
         self.assertIn("wince", shipped - PENDING)
         self.assertIn("blackberry", shipped - PENDING)
+        self.assertIn("xerox-alto", shipped - PENDING)
+        self.assertIn("perq", shipped - PENDING)
         self.assertIn("xerox-star", shipped - PENDING)
         self.assertIn("lisa", shipped - PENDING)
+        self.assertIn("visi-on", shipped - PENDING)
         self.assertIn("mac-classic", shipped - PENDING)
+        self.assertIn("news", shipped - PENDING)
         self.assertIn("win2", shipped - PENDING)
         self.assertIn("amiga", shipped - PENDING)
         self.assertIn("nextstep", shipped - PENDING)

@@ -1,0 +1,628 @@
+{
+  "id": "perq",
+  "name": "PERQ",
+  "framework": "Three Rivers (ICL) PERQ (1980): the PERQ Operating System, its command screen, DP, Pepper and the Font Editor, 1-bit",
+  "version": "POS F.1",
+  "trademarks": "PERQ was a trademark of Three Rivers Computer Corporation, later PERQ Systems Corporation.",
+  "modules": [
+    "PERQ",
+    "POS"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "none",
+    "wide": "none",
+    "tablet": "none",
+    "phone": "none",
+    "window": "none"
+  },
+  "sizes": {
+    "desktop": [768, 1024],
+    "wide": [768, 1024],
+    "tablet": [768, 1024],
+    "phone": [768, 1024],
+    "window": [768, 512]
+  },
+  "modifiers": {
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    }
+  },
+  "tokens": {
+    "light": {
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "surface-2": "#ffffff",
+      "surface-3": "#ffffff",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#000000",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#000000",
+      "on-accent": "#ffffff",
+      "accent-soft": "#ffffff",
+      "danger": "#000000",
+      "warning": "#000000",
+      "success": "#000000",
+      "info": "#000000",
+      "field-bg": "#ffffff",
+      "field-border": "#000000",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "\"Fix13\", \"Monaco\", \"Menlo\", \"DejaVu Sans Mono\", \"Liberation Mono\", \"Consolas\", monospace",
+      "font-mono": "\"Fix13\", \"Monaco\", \"Menlo\", \"DejaVu Sans Mono\", \"Liberation Mono\", \"Consolas\", monospace",
+      "font-size": "14px",
+      "line-height": "1.2",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "20px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#ffffff",
+      "chrome-fg": "#000000",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "18px",
+      "fw-title": "700",
+      "fs-title2": "16px",
+      "fw-title2": "700",
+      "fs-title3": "15px",
+      "fw-title3": "700",
+      "fs-headline": "14px",
+      "fw-headline": "700",
+      "fs-subheadline": "14px",
+      "fw-subheadline": "400",
+      "fs-body": "14px",
+      "fw-body": "400",
+      "fs-callout": "14px",
+      "fw-callout": "400",
+      "fs-footnote": "12px",
+      "fw-footnote": "400",
+      "fs-caption": "11px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "11px",
+      "fw-overline": "700",
+      "color-red": "#000000",
+      "color-orange": "#000000",
+      "color-yellow": "#000000",
+      "color-green": "#000000",
+      "color-mint": "#000000",
+      "color-teal": "#000000",
+      "color-cyan": "#000000",
+      "color-blue": "#000000",
+      "color-indigo": "#000000",
+      "color-purple": "#000000",
+      "color-pink": "#000000",
+      "color-brown": "#000000",
+      "color-gray": "#000000",
+      "chart-1": "#000000",
+      "chart-2": "#000000",
+      "chart-3": "#000000",
+      "chart-4": "#000000",
+      "chart-5": "#000000",
+      "chart-6": "#000000",
+      "callout": "#000000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffff",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#000000",
+      "code-str": "#000000",
+      "code-num": "#000000",
+      "code-comment": "#000000",
+      "code-fn": "#000000",
+      "code-type": "#000000",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#000000",
+      "map-land": "#ffffff",
+      "map-water": "#ffffff",
+      "map-park": "#ffffff",
+      "map-road": "#000000",
+      "ink": "#000000",
+      "paper": "#ffffff",
+      "grey": "repeating-conic-gradient(var(--mkd-ink) 0 25%, var(--mkd-paper) 0 50%) 0 0 / 2px 2px",
+      "shade": "conic-gradient(at 1px 1px, transparent 75%, var(--mkd-ink) 0) 0 0 / 4px 2px, conic-gradient(at 1px 1px, transparent 75%, var(--mkd-ink) 0) 2px 1px / 4px 2px, var(--mkd-paper)",
+      "desktop": "#ffffff",
+      "frame": "#000000",
+      "title-bg": "#000000",
+      "title-fg": "#ffffff",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#ffffff",
+      "button-bg": "#ffffff",
+      "button-fg": "#000000",
+      "cursor": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#000000",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "none",
+      "menubar-bg": "#ffffff",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000"
+    },
+    "dark": {
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "surface-2": "#ffffff",
+      "surface-3": "#ffffff",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#000000",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#000000",
+      "on-accent": "#ffffff",
+      "accent-soft": "#ffffff",
+      "danger": "#000000",
+      "warning": "#000000",
+      "success": "#000000",
+      "info": "#000000",
+      "field-bg": "#ffffff",
+      "field-border": "#000000",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "\"Fix13\", \"Monaco\", \"Menlo\", \"DejaVu Sans Mono\", \"Liberation Mono\", \"Consolas\", monospace",
+      "font-mono": "\"Fix13\", \"Monaco\", \"Menlo\", \"DejaVu Sans Mono\", \"Liberation Mono\", \"Consolas\", monospace",
+      "font-size": "14px",
+      "line-height": "1.2",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "20px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#ffffff",
+      "chrome-fg": "#000000",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "18px",
+      "fw-title": "700",
+      "fs-title2": "16px",
+      "fw-title2": "700",
+      "fs-title3": "15px",
+      "fw-title3": "700",
+      "fs-headline": "14px",
+      "fw-headline": "700",
+      "fs-subheadline": "14px",
+      "fw-subheadline": "400",
+      "fs-body": "14px",
+      "fw-body": "400",
+      "fs-callout": "14px",
+      "fw-callout": "400",
+      "fs-footnote": "12px",
+      "fw-footnote": "400",
+      "fs-caption": "11px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "11px",
+      "fw-overline": "700",
+      "color-red": "#000000",
+      "color-orange": "#000000",
+      "color-yellow": "#000000",
+      "color-green": "#000000",
+      "color-mint": "#000000",
+      "color-teal": "#000000",
+      "color-cyan": "#000000",
+      "color-blue": "#000000",
+      "color-indigo": "#000000",
+      "color-purple": "#000000",
+      "color-pink": "#000000",
+      "color-brown": "#000000",
+      "color-gray": "#000000",
+      "chart-1": "#000000",
+      "chart-2": "#000000",
+      "chart-3": "#000000",
+      "chart-4": "#000000",
+      "chart-5": "#000000",
+      "chart-6": "#000000",
+      "callout": "#000000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffff",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#000000",
+      "code-str": "#000000",
+      "code-num": "#000000",
+      "code-comment": "#000000",
+      "code-fn": "#000000",
+      "code-type": "#000000",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#000000",
+      "map-land": "#ffffff",
+      "map-water": "#ffffff",
+      "map-park": "#ffffff",
+      "map-road": "#000000",
+      "ink": "#000000",
+      "paper": "#ffffff",
+      "grey": "repeating-conic-gradient(var(--mkd-ink) 0 25%, var(--mkd-paper) 0 50%) 0 0 / 2px 2px",
+      "shade": "conic-gradient(at 1px 1px, transparent 75%, var(--mkd-ink) 0) 0 0 / 4px 2px, conic-gradient(at 1px 1px, transparent 75%, var(--mkd-ink) 0) 2px 1px / 4px 2px, var(--mkd-paper)",
+      "desktop": "#ffffff",
+      "frame": "#000000",
+      "title-bg": "#000000",
+      "title-fg": "#ffffff",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#ffffff",
+      "button-bg": "#ffffff",
+      "button-fg": "#000000",
+      "cursor": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#000000",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "none",
+      "menubar-bg": "#ffffff",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000"
+    }
+  },
+  "glyphs": {
+    "pointer": "<path d=\"M0 0h6v1h-6zM0 1h5v1h-5zM0 2h4v1h-4zM0 3h5v1h-5zM0 4h6v1h-6zM0 5h1v1h-1zM3 5h4v1h-4zM4 6h4v1h-4zM5 7h4v1h-4zM6 8h4v1h-4zM7 9h4v1h-4zM8 10h4v1h-4zM9 11h4v1h-4zM10 12h4v1h-4zM11 13h4v1h-4zM12 14h2v1h-2z\"/>",
+    "scrollCursor": "<path d=\"M2 0h2v1h-2zM1 1h4v1h-4zM1 2h1v8h-1zM4 2h3v1h-3zM4 3h1v3h-1zM7 3h2v1h-2zM6 4h1v1h-1zM9 4h4v1h-4zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h1v7h-1zM4 6h2v1h-2zM8 6h2v1h-2zM4 7h1v2h-1zM6 7h1v1h-1zM9 7h1v2h-1zM7 8h1v1h-1zM4 9h3v1h-3zM8 9h2v1h-2zM1 10h4v1h-4zM7 10h3v1h-3zM2 11h2v1h-2zM9 11h1v1h-1zM9 12h4v1h-4zM10 13h2v1h-2z\"/>",
+    "arrowRight": "<path d=\"M8 1h1v1h-1zM8 2h2v1h-2zM8 3h3v1h-3zM8 4h4v1h-4zM1 5h12v1h-12zM1 6h13v1h-13zM1 7h14v2h-14zM1 9h13v1h-13zM1 10h12v1h-12zM8 11h4v1h-4zM8 12h3v1h-3zM8 13h2v1h-2zM8 14h1v1h-1z\"/>",
+    "arrowLeft": "<path d=\"M7 1h1v1h-1zM6 2h2v1h-2zM5 3h3v1h-3zM4 4h4v1h-4zM3 5h12v1h-12zM2 6h13v1h-13zM1 7h14v2h-14zM2 9h13v1h-13zM3 10h12v1h-12zM4 11h4v1h-4zM5 12h3v1h-3zM6 13h2v1h-2zM7 14h1v1h-1z\"/>",
+    "arrowUp": "<path d=\"M7 1h2v1h-2zM6 2h4v1h-4zM5 3h6v1h-6zM4 4h8v1h-8zM3 5h10v1h-10zM2 6h12v1h-12zM1 7h14v1h-14zM5 8h6v7h-6z\"/>",
+    "arrowDown": "<path d=\"M5 1h6v7h-6zM1 8h14v1h-14zM2 9h12v1h-12zM3 10h10v1h-10zM4 11h8v1h-8zM5 12h6v1h-6zM6 13h4v1h-4zM7 14h2v1h-2z\"/>"
+  },
+  "period": {
+    "palette": [
+      "#000000",
+      "#ffffff"
+    ],
+    "icons": {
+      "arrow.right": "arrowRight",
+      "arrow.left": "arrowLeft",
+      "arrow.up": "arrowUp",
+      "arrow.down": "arrowDown",
+      "chevron.right": "arrowRight",
+      "chevron.left": "arrowLeft",
+      "chevron.up": "arrowUp",
+      "chevron.down": "arrowDown",
+      "chevron.up.down": "scrollCursor",
+      "cursorarrow": "pointer"
+    },
+    "iconFallback": "text",
+    "imagery": "dither-1bit"
+  },
+  "elements": {
+    "PerqScreen": {
+      "role": "zstack",
+      "defaults": {
+        "alignment": "topLeading"
+      },
+      "sample": "PerqScreen { TitleLine(time: \"14 Sep 84 08:58:11\"); ShellLog { ShellLine(\"Initializing for user: Guest\"); ShellLine(\"path sys:user>guest>tools>\", variant: .command); ShellLine(variant: .prompt, caret: true) } }",
+      "doc": "The whole 768 x 1024 display, white: a POS program owns it. With a TitleLine and a ShellLog it is the command screen, framed by a hairline; a PopUpMenu, pointer or window is placed over it with .offset(x:y:) from the top-left corner"
+    },
+    "TitleLine": {
+      "role": "card",
+      "params": [
+        "title",
+        "system",
+        "time"
+      ],
+      "attrs": {
+        "system": "subtitle",
+        "time": "status"
+      },
+      "defaults": {
+        "title": "sys:User>Guest>",
+        "subtitle": "POS F.1  a-boot"
+      },
+      "sample": "TitleLine(\"sys:User>Guest>\", system: \"POS F.1  a-boot\", time: \"14 Sep 84 08:58:11\")",
+      "doc": "The black line across the top of the screen: the current path (or the program) at its left, the system and the boot name near its centre, the date and time (or the program running) right of them, in white"
+    },
+    "ShellLog": {
+      "role": "vstack",
+      "defaults": {
+        "alignment": "leading"
+      },
+      "sample": "ShellLog { ShellLine(\"Mounting disk #       0...\"); ShellLine(\"...done.\"); ShellLine(\"directory\", variant: .command); ShellLine(\"budget.pas\\tbudget.seg\\tbudget.run\", variant: .listing); ShellLine(\"3 files found.\"); ShellLine(variant: .prompt) }",
+      "doc": "The shell's log under the title line: its ShellLine rows, 13 points apart; spaces are kept, so tables are set with them"
+    },
+    "ShellLine": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "attrs": {
+        "caret": "withHandle"
+      },
+      "variants": [
+        "output",
+        "command",
+        "listing",
+        "prompt"
+      ],
+      "sample": "ShellLine(\"bye\", variant: .command, caret: true)",
+      "doc": "One line of the log: .output (the default) what a program writes, .command typed after the dithered prompt arrow, .listing file names in columns of 20 characters (\\t moves to the next), .prompt the arrow alone; caret: true puts the underline caret after it"
+    },
+    "PopUpMenu": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "scrollCursor": "withHandle"
+      },
+      "defaults": {
+        "title": "Pick a command:"
+      },
+      "sample": "PopUpMenu { MenuItem(\"?\"); MenuItem(\"COMPILE\"); MenuItem(\"COPY\").highlighted(); MenuItem(\"DELETE\"); MenuItem(\"DIRECTORY\"); MenuItem(\"EDIT\") }",
+      "doc": "The shell's pop-up menu: a black band with the title, a wavy rule where the list begins, the commands centred one per line and the small scroll bar in the black band at its foot. Give it a height and the list is cut off there, to be scrolled; scrollCursor: true hangs the scroll-shaped cursor on the bar"
+    },
+    "MenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "sample": "MenuItem(\"DIRECTORY\").highlighted()",
+      "doc": "A command of a PopUpMenu, centred, or of an OptionBox or ConfirmBox, at the left; .highlighted() inverts the one under the pointer, .selected() the one chosen"
+    },
+    "PosWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "detail": "status"
+      },
+      "sample": "PosWindow(\"The Maze Solver\") { Text(\"Press any key to start.\") }.frame(width: 300, height: 90)",
+      "doc": "The window most POS programs draw: a black band with its title in white over a white rectangle with a hairline frame; detail: is set at the band's right"
+    },
+    "OptionBox": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "sample": "OptionBox(\"MODE\") { MenuItem(\"BLACK\"); MenuItem(\"WHITE\"); MenuItem(\"TOGGLE\").selected() }",
+      "doc": "A box of the Font Editor's panel: the black band with its name over its choices (MenuItem, the one in force .selected()) or its value (Text)"
+    },
+    "ConfirmBox": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "title": "CONFIRM"
+      },
+      "sample": "ConfirmBox { MenuItem(\"YES\").highlighted(); MenuItem(\"NO\") }",
+      "doc": "The box that asks to confirm an action: the black band reading CONFIRM over YES and NO, one per line; the answer picked is .highlighted()"
+    },
+    "PerqWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "grid": "status"
+      },
+      "sample": "PerqWindow(\"latch.dp\", grid: 3) { CircuitChip(\"LS374\", part: \"U41\") { PinRow(\"D1\", \"Q1\"); PinRow(\"D2\", \"Q2\"); PinRow(\"D3\", \"Q3\") } }.frame(width: 300, height: 130)",
+      "doc": "A window of DP: a border of the 50 % pattern round the drawing, the close box (a cross) at its upper left corner, the resize box at its upper right, a split box at its lower left, the file's name and the grid in white gaps of the lower border. variant: .magnified shows the drawing at twice the size, its letters unchanged; a ZStack(alignment: .topLeading) holds a drawing placed with .offset(x:y:). Later windows lie over earlier ones",
+      "variants": [
+        "normal",
+        "magnified"
+      ]
+    },
+    "DrawingPackage": {
+      "role": "zstack",
+      "defaults": {
+        "alignment": "topLeading"
+      },
+      "sample": "DrawingPackage { PerqWindow(\"latch.dp\", grid: 3) { CircuitChip(\"LS374\", part: \"U41\") { PinRow(\"D1\", \"Q1\"); PinRow(\"D2\", \"Q2\"); PinRow(\"D3\", \"Q3\") } }.frame(width: 300, height: 130).offset(x: 4, y: 4); PerqWindow(\"latch.dp\", grid: 3) { CircuitChip(\"LS374\", part: \"U41\") { PinRow(\"D1\", \"Q1\"); PinRow(\"D2\", \"Q2\"); PinRow(\"D3\", \"Q3\") } }.frame(width: 300, height: 130).offset(x: 130, y: 70); ButtonLegend { Text(\"One item\"); Text(\"Selected\"); Text(\"In Rectangle\"); Text(\"One item\") }; StatusLine(\"c: COPY\"); StatusLine(\"input DP file: latch\") }",
+      "doc": "DP, the Drawing Package: its PerqWindow windows placed with .offset(x:y:), the ButtonLegend at the bottom left and the StatusLine rows along the bottom"
+    },
+    "CircuitChip": {
+      "role": "card",
+      "params": [
+        "title",
+        "part"
+      ],
+      "attrs": {
+        "part": "subtitle"
+      },
+      "sample": "CircuitChip(\"LS374\", part: \"U41\") { PinRow(\"D1\", \"Q1\"); PinRow(\"D2\", \"Q2\"); PinRow(\"D3\", \"Q3\") }",
+      "doc": "An integrated circuit of a drawing: a framed box with its type and its part number in the middle and its PinRow down the two sides"
+    },
+    "PinRow": {
+      "role": "labeled",
+      "params": [
+        "label",
+        "value"
+      ],
+      "sample": "PinRow(\"CLR\", \"Q6\").frame(width: 72)",
+      "doc": "Two opposite pins of a CircuitChip: the name at its left side and the one at its right"
+    },
+    "Wire": {
+      "role": "shape",
+      "sample": "Wire().frame(width: 60, height: 1)",
+      "doc": "A wire of a DP drawing, one point thick: .frame(width:height:) with 1 as one of the two, placed with .offset(x:y:). DP draws by inverting, so where two wires cross or meet the point is white"
+    },
+    "SignalName": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "sample": "SignalName(\"LD TONE L\")",
+      "doc": "A word of a DP drawing, such as the signal a wire carries; .selected() inverts it"
+    },
+    "LogicGate": {
+      "role": "card",
+      "params": [
+        "title",
+        "part"
+      ],
+      "attrs": {
+        "part": "subtitle"
+      },
+      "variants": [
+        "and",
+        "nand",
+        "or",
+        "nor"
+      ],
+      "sample": "LogicGate(\"S00\", part: \"U4\", variant: .nand)",
+      "doc": "A gate of a DP drawing with its type inside and its part number at its upper right, 37 points square unless given a frame: .and, .nand, .or or .nor, the inverting ones with a ring at the output"
+    },
+    "CircuitSymbol": {
+      "role": "shape",
+      "variants": [
+        "ground",
+        "ring",
+        "connector",
+        "handle"
+      ],
+      "sample": "CircuitSymbol(variant: .ground)",
+      "doc": "A small sign of a DP drawing: .ground a triangle, .ring the inversion at a pin, .connector a pointed tag for a connector, .handle the black square on a wire that is selected"
+    },
+    "ButtonLegend": {
+      "role": "vstack",
+      "sample": "ButtonLegend { Text(\"One item\"); Text(\"Selected\"); Text(\"In Rectangle\"); Text(\"One item\") }",
+      "doc": "What the four buttons of the tablet's puck do, at the bottom left of the screen: four Text (upper left, upper right, lower left, lower right) joined by lines to a diamond of four dots"
+    },
+    "StatusLine": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "sample": "StatusLine(\"input DP file: latch\")",
+      "doc": "A status line at the foot of a program's screen, such as DP's command and the file it asks for"
+    },
+    "Pepper": {
+      "role": "card",
+      "params": [
+        "title",
+        "time"
+      ],
+      "attrs": {
+        "time": "status"
+      },
+      "defaults": {
+        "title": "Pepper V1.4"
+      },
+      "sample": "Pepper(time: \"14 Sep 84 09:20:36\") { PepperStatus { PepperField(\"Search\", \"WriteLn\"); PepperField(\"Kill\"); PepperField(\"Replace\"); PepperField(\"Select\") }; PepperFile(\"1:  sort.pas\") { PepperLine(\"begin\"); PepperLine(\"  WriteLn('done');\").selected(); PepperLine(\"end.\", caret: true) } }",
+      "doc": "Pepper, the text editor, over the whole screen: the title line, a PepperStatus and a PepperFile"
+    },
+    "PepperStatus": {
+      "role": "vstack",
+      "sample": "PepperStatus { PepperField(\"Search\", \"WriteLn\"); PepperField(\"Kill\"); PepperField(\"Replace\"); PepperField(\"Select\") }",
+      "doc": "Pepper's status: the mode's line, then PepperField rows in two columns"
+    },
+    "PepperField": {
+      "role": "labeled",
+      "params": [
+        "label",
+        "value"
+      ],
+      "sample": "PepperField(\"Search\", \"WriteLn\")",
+      "doc": "A text Pepper holds, in braces: the one to search for, its replacement, what was killed and what is selected"
+    },
+    "PepperFile": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "sample": "PepperFile(\"1:  sort.pas\") { PepperLine(\"program Sort;\"); PepperLine(\"begin\").selected(); PepperLine(\"end.\", caret: true) }",
+      "doc": "The file being edited: its number and name in a white box on a band of the 50 % pattern, with the black bar that stands for the whole file and the mark of the part shown, over the text beside its margin"
+    },
+    "PepperLine": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "attrs": {
+        "caret": "withHandle"
+      },
+      "sample": "PepperLine(\"end.\", caret: true)",
+      "doc": "A line of the text; .selected() inverts what the mouse has selected, caret: true puts the black caret after it"
+    },
+    "FontEditor": {
+      "role": "zstack",
+      "defaults": {
+        "alignment": "topLeading"
+      },
+      "sample": "FontEditor { Text(\"FontEditor - V3.4\").offset(x: 20, y: 0); FontGrid { FontPixels().frame(width: 16, height: 56).offset(x: 8, y: 8); FontPixels().frame(width: 40, height: 8).offset(x: 24, y: 8); FontPixels().frame(width: 32, height: 8).offset(x: 24, y: 32) }.frame(width: 161, height: 81).offset(x: 20, y: 24); OptionBox(\"COMMAND\") { MenuItem(\"BOX\"); MenuItem(\"CHAR READ\"); MenuItem(\"QUIT\") }.offset(x: 220, y: 0); ConfirmBox { MenuItem(\"YES\"); MenuItem(\"NO\") }.offset(x: 330, y: 0); FontTable { FontChar(\"A\"); FontChar(\"B\"); FontChar(\"C\"); FontChar(\"D\"); FontChar(\"E\"); FontChar(\"F\").selected(); FontChar(\"G\"); FontChar(\"H\") }.offset(x: 0, y: 130) }",
+      "doc": "The Font Editor's screen: its name at the top, a FontGrid with one character enlarged and its FontWidthLine, OptionBox, ConfirmBox and PosWindow panels, the ArrowPad, FontLabels and the FontTable; place them with .offset(x:y:)"
+    },
+    "FontGrid": {
+      "role": "zstack",
+      "defaults": {
+        "alignment": "topLeading"
+      },
+      "sample": "FontGrid { FontPixels().frame(width: 16, height: 56).offset(x: 8, y: 8); FontPixels().frame(width: 40, height: 8).offset(x: 24, y: 8); FontPixels().frame(width: 32, height: 8).offset(x: 24, y: 32) }.frame(width: 161, height: 81)",
+      "doc": "One character enlarged: a grid of 8-point squares on its base line; its black pixels are FontPixels"
+    },
+    "FontPixels": {
+      "role": "shape",
+      "sample": "FontPixels().frame(width: 40, height: 8)",
+      "doc": "A run of black pixels of a FontGrid, 8 points a pixel: .frame(width:height:) and .offset(x:y:)"
+    },
+    "FontTable": {
+      "role": "grid",
+      "defaults": {
+        "columns": 15
+      },
+      "sample": "FontTable { FontChar(\"A\"); FontChar(\"B\"); FontChar(\"C\"); FontChar(\"D\"); FontChar(\"E\"); FontChar(\"F\").selected(); FontChar(\"G\"); FontChar(\"H\") }",
+      "doc": "The font's characters, 15 to a row; the one being edited is .selected(). variant: .large sets them as a 45-point font, each in a cell 51 points wide",
+      "variants": [
+        "normal",
+        "large"
+      ]
+    },
+    "FontChar": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "sample": "FontChar(\"F\").selected()",
+      "doc": "A character of the font; .selected() inverts it"
+    },
+    "FontWidthLine": {
+      "role": "shape",
+      "sample": "FontWidthLine().frame(height: 60)",
+      "doc": "The dotted line that marks the character's width on a FontGrid, held by the round handle at its foot"
+    },
+    "FontLabels": {
+      "role": "hstack",
+      "sample": "FontLabels { Text(\"^A 001\"); Text(\"^B 002\"); Text(\"^C 003\") }",
+      "doc": "The strip of small labels above the FontTable, 32 points apart: characters and their codes in octal"
+    },
+    "ArrowPad": {
+      "role": "shape",
+      "sample": "ArrowPad()",
+      "doc": "The four arrows round a dot that move the character in its grid"
+    }
+  }
+}

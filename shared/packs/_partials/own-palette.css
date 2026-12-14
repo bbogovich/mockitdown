@@ -1,0 +1,16 @@
+/* mockitdown stylesheet partial: own-palette — the rules of the packs whose colours are their own (ADR-26.D5,
+ * python/tools/pack_colours.py): what is written in a colour takes an ink of its own, so that it keeps WCAG 2.2 AA's
+ * contrast. Used by slds and atlassian. It needs the tokens ink-*, ink-star, link and tile-fg.
+ */
+
+/* The palette's shades are for areas, unreadable as ink: text in a named colour takes the ink token of its hue, a
+ * rating the star's. */
+.mkd-scope :is(.mkd-text, .mkd-label, .mkd-symbol, .mkd-button, .mkd-rating) {
+  --mkd-color-red: var(--mkd-ink-red); --mkd-color-pink: var(--mkd-ink-pink); --mkd-color-orange: var(--mkd-ink-orange); --mkd-color-yellow: var(--mkd-ink-yellow); --mkd-color-green: var(--mkd-ink-green);
+  --mkd-color-mint: var(--mkd-ink-mint); --mkd-color-teal: var(--mkd-ink-teal); --mkd-color-cyan: var(--mkd-ink-cyan); --mkd-color-blue: var(--mkd-ink-blue);
+}
+.mkd-scope .mkd-rating { --mkd-color-yellow: var(--mkd-ink-star); }
+/* Text in the accent colour takes the link's: the accent fills shapes, and its shade is chosen for that. A colour the
+ * author gave with .tint() stays. */
+.mkd-scope :is(.mkd-text, .mkd-label, .mkd-navbar__back, .mkd-calendar__day[data-today="true"]:not([aria-selected="true"]), .mkd-schedule__dayhead, .mkd-spreadsheet__colhead, .mkd-spreadsheet__rowhead, .mkd-spreadsheet__sheet):not([style*="--mkd-accent:"], [style*="--mkd-accent:"] *) { --mkd-accent: var(--mkd-link); }
+.mkd-scope .mkd-chart__label--on { fill: var(--mkd-tile-fg); }

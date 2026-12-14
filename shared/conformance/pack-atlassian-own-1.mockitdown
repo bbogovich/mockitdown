@@ -1,0 +1,16 @@
+// atlassian own elements: Avatar, AvatarGroup, Badge, Banner, Board, BoardColumn, Breadcrumbs, Button, ButtonGroup, Checkbox, DatePicker, DropdownItem
+VStack(alignment: .leading, spacing: 12) {
+  Avatar("Ana Lima", presence: "online")
+  AvatarGroup { Avatar("Ana Lima"); Avatar("Ben Okafor"); Avatar("Chen Wu"); Badge("+3") }
+  Badge(12, variant: "primary")
+  Banner("Payment details needed. Add them by June 30 to stay on your plan.")
+  Board { BoardColumn("To do") { IssueCard("Show the next departures", type: "story", key: "HARB-12", priority: "high", points: 3, assignee: "Ana Lima") }; BoardColumn("In progress") { IssueCard("Timetable is empty on Sundays", type: "bug", key: "HARB-15", priority: "highest", points: 1, assignee: "Ben Okafor") } }
+  BoardColumn("In progress", addButton: true) { IssueCard("Timetable is empty on Sundays", type: "bug", key: "HARB-15", priority: "highest", points: 1, assignee: "Ben Okafor") }
+  Breadcrumbs(["Spaces", "Harbour app", "Ferry board"])
+  Button("Save", variant: "primary")
+  ButtonGroup { Button("Save", variant: "primary"); Button("Preview"); Button("Cancel", variant: "subtle") }
+  Checkbox("Only my work items", checked: true)
+  DatePicker("Due date", selection: "2026-12-18")
+  DropdownItem("Copy link", icon: "link")
+}
+.padding()

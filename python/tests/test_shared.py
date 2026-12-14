@@ -78,7 +78,9 @@ class PackageCopyTests(unittest.TestCase):
         for pack in (SHARED / "packs").iterdir():
             if (pack / "pack.json").is_file():
                 want |= {f"mockitdown/packs/{pack.name}/pack.json", f"mockitdown/packs/{pack.name}/pack.css"}
+        want.add("mockitdown/packs/slds/icons/LICENSE.md")  # vendor icons travel with their licence (ADR-26)
         self.assertEqual(sorted(want - names), [])
+        self.assertEqual([n for n in names if n.endswith(".svg")], [])
 
 
 @unittest.skipUnless(SHARED.is_dir(), "no shared/ beside python/ (not a repository checkout)")

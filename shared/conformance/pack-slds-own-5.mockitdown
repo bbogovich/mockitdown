@@ -1,0 +1,6 @@
+// slds own elements: VerticalNavigation, VerticalNavigationSection
+VStack(alignment: .leading, spacing: 12) {
+  VerticalNavigation { VerticalNavigationSection("Reports") { NavigationItem("Recent", selected: true); NavigationItem("Created by Me"); NavigationItem("Private Reports") }; VerticalNavigationSection("Folders") { NavigationItem("All Folders") } }
+  VerticalNavigationSection("Reports") { NavigationItem("Recent", selected: true); NavigationItem("Created by Me") }
+}
+.padding()

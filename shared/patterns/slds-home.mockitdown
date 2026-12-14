@@ -1,0 +1,65 @@
+// Lightning Experience: the Sales app's home page. The global header and the navigation bar, then cards: the quarter's
+// performance and the open pipeline as charts, the recent records, today's events and today's tasks.
+VStack(alignment: .stretch, spacing: 0) {
+  GlobalHeader(search: "Search…", notifications: 3, avatar: "Ana Lima") {
+    HeaderAction("favorite")
+    HeaderAction("add")
+    HeaderAction("help")
+    HeaderAction("setup")
+  }
+  NavigationBar("Sales") {
+    NavigationTab("Home", selected: true)
+    NavigationTab("Opportunities", menu: true)
+    NavigationTab("Leads", menu: true)
+    NavigationTab("Accounts", menu: true)
+    NavigationTab("Contacts", menu: true)
+    NavigationTab("Campaigns", menu: true)
+    NavigationTab("Dashboards", menu: true)
+    NavigationTab("Reports", menu: true)
+  }
+  PageBody {
+    PageHeader("Good morning, Ana", object: "Home", icon: "standard:home", variant: "related-list", actions: {
+      Button("New Event")
+      Button("New Opportunity", variant: "brand")
+    })
+    HStack(alignment: .top, spacing: 12) {
+      VStack(alignment: .stretch, spacing: 12) {
+        HStack(alignment: .top, spacing: 12) {
+          Card("Quarterly Performance", icon: "standard:dashboard", actions: { ButtonIcon("refresh") }) {
+            Highlights {
+              RecordField("Closed", "$212,400")
+              RecordField("Open (>70%)", "$96,500")
+              RecordField("Goal", "$320,000")
+            }
+            LineChart(series: [[24, 58, 96, 131, 178, 212], [320, 320, 320, 320, 320, 320]], seriesNames: ["Closed", "Goal"], labels: ["Oct 1", "Oct 15", "Nov 1", "Nov 15", "Dec 1", "Dec 14"])
+          }
+          Card("Open Pipeline", icon: "standard:opportunity", footer: { Link("View Report") }) {
+            BarChart(values: [148, 121, 84, 61], labels: ["Qualification", "Analysis", "Proposal", "Negotiation"])
+          }
+        }
+        Card("Recent Records", icon: "standard:recent", actions: { Link("View All") }) {
+          LazyVGrid(columns: 2, spacing: 0) {
+            MediaObject("Tidewater Cafés: 40 espresso machines", subtitle: "Opportunity • Proposal", icon: "standard:opportunity")
+            MediaObject("Harbour Hotels", subtitle: "Account • Porto", icon: "standard:account")
+            MediaObject("Ben Okafor", subtitle: "Contact • Harbour Hotels", icon: "standard:contact")
+            MediaObject("Grinder leaks after cleaning", subtitle: "Case • Working", icon: "standard:case")
+          }
+        }
+      }
+      .frame(maxWidth: .infinity)
+      VStack(alignment: .stretch, spacing: 12) {
+        Card("Today’s Events", icon: "standard:event", footer: { Link("View Calendar") }) {
+          MediaObject("Tasting at the Porto branch", subtitle: "10:00 AM – 11:30 AM • Tidewater Cafés", icon: "standard:event")
+          MediaObject("Renewal review", subtitle: "2:00 PM – 2:30 PM • Harbour Hotels", icon: "standard:event")
+        }
+        Card("Today’s Tasks", icon: "standard:task", actions: { ButtonIcon("down", size: "small") }, footer: { Link("View All") }) {
+          HStack(spacing: 8) { Checkbox("Send the revised quote"); Spacer(); Text("Dec 14").font(.caption) }
+          HStack(spacing: 8) { Checkbox("Call Chen Wu about delivery"); Spacer(); Text("Dec 14").font(.caption) }
+          HStack(spacing: 8) { Checkbox("Book the demo van"); Spacer(); Text("Dec 14").font(.caption) }
+          HStack(spacing: 8) { Checkbox("Log the Juniper Foods visit", checked: true); Spacer(); Text("Dec 11").font(.caption) }
+        }
+      }
+      .frame(width: 416)
+    }
+  }
+}

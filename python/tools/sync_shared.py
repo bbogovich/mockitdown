@@ -38,6 +38,8 @@ FIXED = {
     "language/roles.json": "roles.json",
 }
 PACK_FILES = ("pack.json", "pack.css")
+#: The licence of vendor artwork a pack.css holds travels with it (ADR-26); the artwork's own files do not.
+PACK_LICENCE = "icons/LICENSE.md"
 #: The repository's LICENSE goes beside pyproject.toml, where setuptools puts it into the dist-info.
 LICENSE = (PYTHON.parent / "LICENSE", PYTHON / "LICENSE")
 
@@ -228,7 +230,7 @@ def pairs() -> list[tuple[Path, Path]]:
     """(source file, package copy) for every file the package publishes."""
     out = [LICENSE] + [(SHARED / s, PKG / d) for s, d in FIXED.items()]
     for pack in sorted((SHARED / "packs").iterdir()):
-        for name in PACK_FILES:
+        for name in (*PACK_FILES, PACK_LICENCE):
             if (pack / name).is_file():
                 out.append((pack / name, PKG / "packs" / pack.name / name))
     return out

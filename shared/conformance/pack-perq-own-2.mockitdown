@@ -1,0 +1,16 @@
+// perq own elements: FontWidthLine, LogicGate, MenuItem, OptionBox, Pepper, PepperField, PepperFile, PepperLine, PepperStatus, PerqScreen, PerqWindow, PinRow
+VStack(alignment: .leading, spacing: 12) {
+  FontWidthLine().frame(height: 60)
+  LogicGate("S00", part: "U4", variant: .nand)
+  MenuItem("DIRECTORY").highlighted()
+  OptionBox("MODE") { MenuItem("BLACK"); MenuItem("WHITE"); MenuItem("TOGGLE").selected() }
+  Pepper(time: "14 Sep 84 09:20:36") { PepperStatus { PepperField("Search", "WriteLn"); PepperField("Kill"); PepperField("Replace"); PepperField("Select") }; PepperFile("1:  sort.pas") { PepperLine("begin"); PepperLine("  WriteLn('done');").selected(); PepperLine("end.", caret: true) } }
+  PepperField("Search", "WriteLn")
+  PepperFile("1:  sort.pas") { PepperLine("program Sort;"); PepperLine("begin").selected(); PepperLine("end.", caret: true) }
+  PepperLine("end.", caret: true)
+  PepperStatus { PepperField("Search", "WriteLn"); PepperField("Kill"); PepperField("Replace"); PepperField("Select") }
+  PerqScreen { TitleLine(time: "14 Sep 84 08:58:11"); ShellLog { ShellLine("Initializing for user: Guest"); ShellLine("path sys:user>guest>tools>", variant: .command); ShellLine(variant: .prompt, caret: true) } }
+  PerqWindow("latch.dp", grid: 3) { CircuitChip("LS374", part: "U41") { PinRow("D1", "Q1"); PinRow("D2", "Q2"); PinRow("D3", "Q3") } }.frame(width: 300, height: 130)
+  PinRow("CLR", "Q6").frame(width: 72)
+}
+.padding()

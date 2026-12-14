@@ -1,0 +1,632 @@
+{
+  "id": "news",
+  "name": "NeWS",
+  "framework": "Sun NeWS 1.1 (1988), the Network extensible Window System, on a Sun-3's 1152 × 900 colour screen: the Lite toolkit's windows and pull-right menus",
+  "version": "NeWS 1.1",
+  "trademarks": "Sun, NeWS and SunView were trademarks of Sun Microsystems, Inc., since 2010 part of Oracle; Sun is a trademark of Oracle and/or its affiliates.",
+  "modules": [
+    "NeWS",
+    "SunNeWS",
+    "LiteToolkit"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "none",
+    "wide": "none",
+    "tablet": "none",
+    "phone": "none",
+    "window": "window"
+  },
+  "sizes": {
+    "desktop": [
+      1152,
+      900
+    ],
+    "wide": [
+      1152,
+      900
+    ],
+    "tablet": [
+      1152,
+      900
+    ],
+    "phone": [
+      1152,
+      900
+    ],
+    "window": [
+      640,
+      480
+    ]
+  },
+  "tokens": {
+    "light": {
+      "desktop": "#3f9fbf",
+      "bg": "#ffffff",
+      "fg": "#000000",
+      "frame": "#000000",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "menu-shadow": "#7f7f7f",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#ffffff",
+      "trough": "#bfbfbf",
+      "caret": "#bfbfbf",
+      "clock-rim": "#bfbfbf",
+      "clock-hand": "#7f9fff",
+      "clock-mark": "#ffff00",
+      "board": "#bf9f7f",
+      "board-point": "#7f3f00",
+      "piece-light": "#bf7f00",
+      "piece-dark": "#3f1f00",
+      "surface": "#ffffff",
+      "surface-2": "#ffffff",
+      "surface-3": "#bfbfbf",
+      "fg-2": "#000000",
+      "fg-3": "#7f7f7f",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#000000",
+      "on-accent": "#ffffff",
+      "accent-soft": "#bfbfbf",
+      "danger": "#bf1f00",
+      "warning": "#ffbf00",
+      "success": "#007f00",
+      "info": "#003fff",
+      "field-bg": "#ffffff",
+      "field-border": "#000000",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0",
+      "radius-m": "0",
+      "radius-l": "0",
+      "radius-xl": "0",
+      "radius-pill": "0",
+      "font": "Times, \"Times New Roman\", \"Nimbus Roman\", \"Liberation Serif\", serif",
+      "font-mono": "Courier, \"Courier New\", \"Nimbus Mono PS\", \"Liberation Mono\", monospace",
+      "font-size": "14px",
+      "line-height": "1.2143",
+      "icon-stroke": "1",
+      "icon-size": "14px",
+      "control-h": "19px",
+      "gap": "7px",
+      "pad": "10px",
+      "chrome-bg": "#ffffff",
+      "chrome-fg": "#000000",
+      "fs-display": "28px",
+      "fw-display": "700",
+      "fs-largeTitle": "24px",
+      "fw-largeTitle": "700",
+      "fs-title": "24px",
+      "fw-title": "700",
+      "fs-title2": "18px",
+      "fw-title2": "700",
+      "fs-title3": "18px",
+      "fw-title3": "700",
+      "fs-headline": "14px",
+      "fw-headline": "700",
+      "fs-subheadline": "14px",
+      "fw-subheadline": "400",
+      "fs-body": "14px",
+      "fw-body": "400",
+      "fs-callout": "14px",
+      "fw-callout": "400",
+      "fs-footnote": "12px",
+      "fw-footnote": "400",
+      "fs-caption": "12px",
+      "fw-caption": "400",
+      "fs-caption2": "12px",
+      "fw-caption2": "400",
+      "fs-overline": "12px",
+      "fw-overline": "700",
+      "color-red": "#ff1f00",
+      "color-orange": "#ff7f00",
+      "color-yellow": "#ffdf00",
+      "color-green": "#00bf00",
+      "color-mint": "#3fdfbf",
+      "color-teal": "#009f7f",
+      "color-cyan": "#3f9fbf",
+      "color-blue": "#003fff",
+      "color-indigo": "#3f3fbf",
+      "color-purple": "#7f3fbf",
+      "color-pink": "#ff7fbf",
+      "color-brown": "#7f3f00",
+      "color-gray": "#7f7f7f",
+      "chart-1": "#3f9fbf",
+      "chart-2": "#bf7f00",
+      "chart-3": "#7f9fff",
+      "chart-4": "#7f3f00",
+      "chart-5": "#00bf7f",
+      "chart-6": "#bf3f7f",
+      "callout": "#ff1f00",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffff",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#000000",
+      "code-str": "#000000",
+      "code-num": "#000000",
+      "code-comment": "#000000",
+      "code-fn": "#000000",
+      "code-type": "#000000",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#bfbfbf",
+      "map-land": "#ffffbf",
+      "map-water": "#7fbfff",
+      "map-park": "#bfdf7f",
+      "map-road": "#ffffff",
+      "menubar-bg": "#ffffff",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#7f7f7f",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff"
+    },
+    "dark": {
+      "desktop": "#3f9fbf",
+      "bg": "#ffffff",
+      "fg": "#000000",
+      "frame": "#000000",
+      "menu-bg": "#ffffff",
+      "menu-fg": "#000000",
+      "menu-shadow": "#7f7f7f",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#ffffff",
+      "trough": "#bfbfbf",
+      "caret": "#bfbfbf",
+      "clock-rim": "#bfbfbf",
+      "clock-hand": "#7f9fff",
+      "clock-mark": "#ffff00",
+      "board": "#bf9f7f",
+      "board-point": "#7f3f00",
+      "piece-light": "#bf7f00",
+      "piece-dark": "#3f1f00",
+      "surface": "#ffffff",
+      "surface-2": "#ffffff",
+      "surface-3": "#bfbfbf",
+      "fg-2": "#000000",
+      "fg-3": "#7f7f7f",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#000000",
+      "on-accent": "#ffffff",
+      "accent-soft": "#bfbfbf",
+      "danger": "#bf1f00",
+      "warning": "#ffbf00",
+      "success": "#007f00",
+      "info": "#003fff",
+      "field-bg": "#ffffff",
+      "field-border": "#000000",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0",
+      "radius-m": "0",
+      "radius-l": "0",
+      "radius-xl": "0",
+      "radius-pill": "0",
+      "font": "Times, \"Times New Roman\", \"Nimbus Roman\", \"Liberation Serif\", serif",
+      "font-mono": "Courier, \"Courier New\", \"Nimbus Mono PS\", \"Liberation Mono\", monospace",
+      "font-size": "14px",
+      "line-height": "1.2143",
+      "icon-stroke": "1",
+      "icon-size": "14px",
+      "control-h": "19px",
+      "gap": "7px",
+      "pad": "10px",
+      "chrome-bg": "#ffffff",
+      "chrome-fg": "#000000",
+      "fs-display": "28px",
+      "fw-display": "700",
+      "fs-largeTitle": "24px",
+      "fw-largeTitle": "700",
+      "fs-title": "24px",
+      "fw-title": "700",
+      "fs-title2": "18px",
+      "fw-title2": "700",
+      "fs-title3": "18px",
+      "fw-title3": "700",
+      "fs-headline": "14px",
+      "fw-headline": "700",
+      "fs-subheadline": "14px",
+      "fw-subheadline": "400",
+      "fs-body": "14px",
+      "fw-body": "400",
+      "fs-callout": "14px",
+      "fw-callout": "400",
+      "fs-footnote": "12px",
+      "fw-footnote": "400",
+      "fs-caption": "12px",
+      "fw-caption": "400",
+      "fs-caption2": "12px",
+      "fw-caption2": "400",
+      "fs-overline": "12px",
+      "fw-overline": "700",
+      "color-red": "#ff1f00",
+      "color-orange": "#ff7f00",
+      "color-yellow": "#ffdf00",
+      "color-green": "#00bf00",
+      "color-mint": "#3fdfbf",
+      "color-teal": "#009f7f",
+      "color-cyan": "#3f9fbf",
+      "color-blue": "#003fff",
+      "color-indigo": "#3f3fbf",
+      "color-purple": "#7f3fbf",
+      "color-pink": "#ff7fbf",
+      "color-brown": "#7f3f00",
+      "color-gray": "#7f7f7f",
+      "chart-1": "#3f9fbf",
+      "chart-2": "#bf7f00",
+      "chart-3": "#7f9fff",
+      "chart-4": "#7f3f00",
+      "chart-5": "#00bf7f",
+      "chart-6": "#bf3f7f",
+      "callout": "#ff1f00",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffff",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#000000",
+      "code-str": "#000000",
+      "code-num": "#000000",
+      "code-comment": "#000000",
+      "code-fn": "#000000",
+      "code-type": "#000000",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#bfbfbf",
+      "map-land": "#ffffbf",
+      "map-water": "#7fbfff",
+      "map-park": "#bfdf7f",
+      "map-road": "#ffffff",
+      "menubar-bg": "#ffffff",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#7f7f7f",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#ffffff"
+    }
+  },
+  "fonts": {
+    "title-italic": "footnote",
+    "fixed": "body"
+  },
+  "glyphs": {
+    "closeControl": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" shape-rendering=\"auto\" d=\"M2.6 7A5.6 5.6 0 0 1 12.6 4.6M13.4 9A5.6 5.6 0 0 1 3.4 11.4\"/><path d=\"M14.8 2v4.8h-4.8zM1.2 14v-4.8h4.8z\"/>",
+    "stretchControl": "<path d=\"M13 4h2v11h-11v-2h9z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-dasharray=\"1 1\" d=\"M10.5 6v5M6 10.5h3\"/>",
+    "workstation": "<g fill=\"#ffffff\" stroke=\"currentColor\" stroke-width=\".25\"><path d=\"M3.6 8.1c-2 .3-2.6 1.2-2.6 2.4q0 1 .9 1.3\" fill=\"none\"/><path d=\"M13.4 3.1l1.1.9v4.4l-1.1 1.4z\"/><rect x=\"3.4\" y=\"2.6\" width=\"10.2\" height=\"6.1\" rx=\".5\"/><rect x=\"4.1\" y=\"3.2\" width=\"8.8\" height=\"4.8\" rx=\".5\"/><path d=\"M3.2 10h11.2l-.4 1.1h-11.2z\" fill=\"currentColor\"/><path d=\"M7.2 8.7h2.6v1.5h-2.6z\"/><path d=\"M2.6 11.7h11.2l-.9 2h-11.2z\"/><path d=\"M5 4h1.6\"/><path d=\"M3.2 12.3h9.6M3 12.7h9.6\" stroke-dasharray=\".25 .25\"/><path d=\"M4.2 13.2h6.6\"/></g>",
+    "pointer": "<path fill=\"#000000\" stroke=\"#ffffff\" stroke-width=\".8\" shape-rendering=\"auto\" d=\"M.4 6h8v-3.6l7 5.6-7 5.6v-3.6h-8z\"/>",
+    "arrowUp": "<path fill=\"#ffffff\" stroke=\"currentColor\" d=\"M8 .5l7.5 7.5h-4.5v6.5h-6v-6.5h-4.5z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M11.5 8v6h-7\"/>",
+    "arrowDown": "<g transform=\"rotate(180 8 8)\"><path fill=\"#ffffff\" stroke=\"currentColor\" d=\"M8 .5l7.5 7.5h-4.5v6.5h-6v-6.5h-4.5z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M11.5 8v6h-7\"/></g>",
+    "arrowLeft": "<g transform=\"rotate(-90 8 8)\"><path fill=\"#ffffff\" stroke=\"currentColor\" d=\"M8 .5l7.5 7.5h-4.5v6.5h-6v-6.5h-4.5z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M11.5 8v6h-7\"/></g>",
+    "arrowRight": "<g transform=\"rotate(90 8 8)\"><path fill=\"#ffffff\" stroke=\"currentColor\" d=\"M8 .5l7.5 7.5h-4.5v6.5h-6v-6.5h-4.5z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M11.5 8v6h-7\"/></g>",
+    "checkOn": "<path fill=\"none\" stroke=\"currentColor\" d=\"M1.5 4.5h10v10h-10z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" shape-rendering=\"auto\" d=\"M3.5 8l3 4 8-10\"/>",
+    "checkOff": "<path fill=\"none\" stroke=\"currentColor\" d=\"M1.5 4.5h10v10h-10z\"/>"
+  },
+  "period": {
+    "palette": [
+      "#000000", "#001f00", "#003f00", "#005f00", "#007f00", "#009f00", "#00bf00", "#00df00", "#00ff00",
+      "#00003f", "#001f3f", "#003f3f", "#005f3f", "#007f3f", "#009f3f", "#00bf3f", "#00df3f", "#00ff3f",
+      "#00007f", "#001f7f", "#003f7f", "#005f7f", "#007f7f", "#009f7f", "#00bf7f", "#00df7f", "#00ff7f",
+      "#0000bf", "#001fbf", "#003fbf", "#005fbf", "#007fbf", "#009fbf", "#00bfbf", "#00dfbf", "#00ffbf",
+      "#0000ff", "#001fff", "#003fff", "#005fff", "#007fff", "#009fff", "#00bfff", "#00dfff", "#00ffff",
+      "#3f0000", "#3f1f00", "#3f3f00", "#3f5f00", "#3f7f00", "#3f9f00", "#3fbf00", "#3fdf00", "#3fff00",
+      "#3f003f", "#3f1f3f", "#3f3f3f", "#3f5f3f", "#3f7f3f", "#3f9f3f", "#3fbf3f", "#3fdf3f", "#3fff3f",
+      "#3f007f", "#3f1f7f", "#3f3f7f", "#3f5f7f", "#3f7f7f", "#3f9f7f", "#3fbf7f", "#3fdf7f", "#3fff7f",
+      "#3f00bf", "#3f1fbf", "#3f3fbf", "#3f5fbf", "#3f7fbf", "#3f9fbf", "#3fbfbf", "#3fdfbf", "#3fffbf",
+      "#3f00ff", "#3f1fff", "#3f3fff", "#3f5fff", "#3f7fff", "#3f9fff", "#3fbfff", "#3fdfff", "#3fffff",
+      "#7f0000", "#7f1f00", "#7f3f00", "#7f5f00", "#7f7f00", "#7f9f00", "#7fbf00", "#7fdf00", "#7fff00",
+      "#7f003f", "#7f1f3f", "#7f3f3f", "#7f5f3f", "#7f7f3f", "#7f9f3f", "#7fbf3f", "#7fdf3f", "#7fff3f",
+      "#7f007f", "#7f1f7f", "#7f3f7f", "#7f5f7f", "#7f7f7f", "#7f9f7f", "#7fbf7f", "#7fdf7f", "#7fff7f",
+      "#7f00bf", "#7f1fbf", "#7f3fbf", "#7f5fbf", "#7f7fbf", "#7f9fbf", "#7fbfbf", "#7fdfbf", "#7fffbf",
+      "#7f00ff", "#7f1fff", "#7f3fff", "#7f5fff", "#7f7fff", "#7f9fff", "#7fbfff", "#7fdfff", "#7fffff",
+      "#bf0000", "#bf1f00", "#bf3f00", "#bf5f00", "#bf7f00", "#bf9f00", "#bfbf00", "#bfdf00", "#bfff00",
+      "#bf003f", "#bf1f3f", "#bf3f3f", "#bf5f3f", "#bf7f3f", "#bf9f3f", "#bfbf3f", "#bfdf3f", "#bfff3f",
+      "#bf007f", "#bf1f7f", "#bf3f7f", "#bf5f7f", "#bf7f7f", "#bf9f7f", "#bfbf7f", "#bfdf7f", "#bfff7f",
+      "#bf00bf", "#bf1fbf", "#bf3fbf", "#bf5fbf", "#bf7fbf", "#bf9fbf", "#bfbfbf", "#bfdfbf", "#bfffbf",
+      "#bf00ff", "#bf1fff", "#bf3fff", "#bf5fff", "#bf7fff", "#bf9fff", "#bfbfff", "#bfdfff", "#bfffff",
+      "#ff0000", "#ff1f00", "#ff3f00", "#ff5f00", "#ff7f00", "#ff9f00", "#ffbf00", "#ffdf00", "#ffff00",
+      "#ff003f", "#ff1f3f", "#ff3f3f", "#ff5f3f", "#ff7f3f", "#ff9f3f", "#ffbf3f", "#ffdf3f", "#ffff3f",
+      "#ff007f", "#ff1f7f", "#ff3f7f", "#ff5f7f", "#ff7f7f", "#ff9f7f", "#ffbf7f", "#ffdf7f", "#ffff7f",
+      "#ff00bf", "#ff1fbf", "#ff3fbf", "#ff5fbf", "#ff7fbf", "#ff9fbf", "#ffbfbf", "#ffdfbf", "#ffffbf",
+      "#ff00ff", "#ff1fff", "#ff3fff", "#ff5fff", "#ff7fff", "#ff9fff", "#ffbfff", "#ffdfff", "#ffffff"
+    ],
+    "icons": {
+      "arrow.right": "arrowRight",
+      "arrow.left": "arrowLeft",
+      "arrow.up": "arrowUp",
+      "arrow.down": "arrowDown",
+      "chevron.right": "arrowRight",
+      "chevron.left": "arrowLeft",
+      "chevron.up": "arrowUp",
+      "chevron.down": "arrowDown",
+      "cursorarrow": "pointer",
+      "desktopcomputer": "workstation",
+      "display": "workstation",
+      "terminal": "workstation",
+      "arrow.clockwise": "closeControl",
+      "arrow.up.left.and.arrow.down.right": "stretchControl",
+      "checkmark.square": "checkOn",
+      "square": "checkOff"
+    },
+    "iconFallback": "text",
+    "imagery": "dither-palette"
+  },
+  "modifiers": {
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    },
+    "submenu": {
+      "attr": "kind",
+      "value": "submenu"
+    },
+    "closed": {
+      "attr": "state",
+      "value": "closed"
+    }
+  },
+  "elements": {
+    "NewsDesktop": {
+      "role": "canvas",
+      "doc": "The workstation's screen: the plain blue-green desktop with the windows, clocks, icons and menus it holds. What is not placed stands at its top left corner, moved from there by .offset(x:y:); .position(x:y:) places a centre. Icons (LiteIcon, a .closed() window) that are not placed line up along the bottom edge from the left, as the root menu's Tidy does",
+      "sample": "NewsDesktop() {\n  LiteWindow(\"sun terminal emulator\") { Text(\"% ls\") }.frame(width: 170, height: 90).offset(x: 144, y: 16)\n  RootMenu().offset(x: 16, y: 40)\n  LiteIcon(\"paper\")\n  LiteIcon(\"rock\")\n}\n.frame(width: 320, height: 270)"
+    },
+    "LiteWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "kind": "window"
+      },
+      "doc": "A window of the Lite toolkit: a white border of 14 points between two thin outlines, the title centred in it in italic, the circular close control at the top left and the stretch control at the bottom right. The window in use is told only by being drawn last; .closed() draws it as its icon",
+      "sample": "LiteWindow(\"LinesWindow\") {\n  SliderItem(\"Lines:\", value: 10, in: [0, 60])\n}\n.frame(width: 260, height: 120)"
+    },
+    "ScrollWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "kind": "window",
+        "variant": "start"
+      },
+      "variants": [
+        "start",
+        "end"
+      ],
+      "doc": "A LiteWindow whose right and bottom borders are scroll bars: a grey trough, an arrow at each end and a white box as the thumb, at the start; variant: .end puts the vertical thumb at the end, as after scrolling to the last line",
+      "sample": "ScrollWindow(\"Go\") {\n  Text(\"The black stones are to move.\")\n}\n.frame(width: 260, height: 130)"
+    },
+    "LiteIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "workstation"
+      },
+      "doc": "A closed window: a white square of 64 points, its picture over its name, which is the host's for a terminal (icon: another of the pack's pictures)",
+      "sample": "LiteIcon(\"paper\")"
+    },
+    "LiteMenu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false
+      },
+      "doc": "A pop-up menu: MenuItem and LiteMenu children, centred. Without a title it is the menu itself, as it pops up under the mouse; with one it is an item of the menu that holds it, followed by =>, and open: true shows it pulled right over its parent",
+      "sample": "LiteMenu() {\n  MenuItem(\"Terminals\").submenu()\n  LiteMenu(\"Clocks\", open: true) {\n    MenuItem(\"Plain\")\n    MenuItem(\"Plain (seconds)\")\n    MenuItem(\"Fancy\").highlighted()\n    MenuItem(\"Fancy (seconds)\")\n  }\n  MenuItem(\"Load Average\")\n  MenuItem(\"Calculator\")\n  MenuItem(\"Journal\")\n}\n.frame(width: 250, height: 180)"
+    },
+    "MenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "An item of a LiteMenu: .submenu() for one that opens a menu, followed by =>; .highlighted() for the chosen one, white on black with the menu's pointer over its left end",
+      "sample": "MenuItem(\"shelltool\").highlighted()"
+    },
+    "RootMenu": {
+      "role": "menu",
+      "defaults": {
+        "caret": false
+      },
+      "doc": "The menu of the desktop, NeWS's launcher. Without items it shows its seven: Applications, Demos, All Windows, SunView1, User Interface, Repair and Exit NeWS, each opening a submenu",
+      "sample": "RootMenu()"
+    },
+    "Terminal": {
+      "role": "code",
+      "params": [
+        "code"
+      ],
+      "defaults": {
+        "variant": "terminal",
+        "title": "sun terminal emulator"
+      },
+      "doc": "psterm, the terminal emulator: a LiteWindow with the session in the fixed-width font and the cursor, a black block, after its last line. The title names the terminal it emulates: sun, h19, vt100",
+      "sample": "Terminal(\"% psh\\nexecutive\\nWelcome to NeWS Version 1.1\", title: \"h19 terminal emulator\").frame(width: 320, height: 110)"
+    },
+    "Console": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "kind": "window",
+        "title": "Console",
+        "variant": "end"
+      },
+      "variants": [
+        "start",
+        "end"
+      ],
+      "doc": "The console: a ScrollWindow with the system's messages, the grey caret after the last of them",
+      "sample": "Console() {\n  Text(\"$\")\n}\n.frame(width: 320, height: 110)"
+    },
+    "RoundClock": {
+      "role": "canvas",
+      "params": [
+        "hour",
+        "minute"
+      ],
+      "defaults": {
+        "variant": "fancy",
+        "level": 6,
+        "side": 37
+      },
+      "variants": [
+        "fancy",
+        "plain"
+      ],
+      "attrs": {
+        "hour": "level",
+        "minute": "side"
+      },
+      "doc": "roundclock, a round canvas directly on the desktop, with no window: RoundClock(hour: 6, minute: 37). The fancy one has a white face in a grey ring, a yellow mark at twelve and two broad blue hands; variant: .plain has twelve ticks and thin hands. Best square",
+      "sample": "RoundClock(hour: 6, minute: 37)"
+    },
+    "LoadAverage": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "kind": "window",
+        "title": "load average"
+      },
+      "doc": "psload: the load over the last ten minutes as a graph in a LiteWindow, over the rule at its middle (a Sparkline of the loads; without one the machine is idle)",
+      "sample": "LoadAverage(\"paper's load average\") {\n  Sparkline([0.2, 0.3, 0.2, 0.5, 0.9, 1.1, 0.8, 0.6, 0.4, 0.3])\n}"
+    },
+    "LiteButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "doc": "A button of the toolkit: its label in a capsule; .highlighted() while it is pressed",
+      "sample": "LiteButton(\"Roll Dice\")"
+    },
+    "Backgammon": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "kind": "window",
+        "title": "Backgammon"
+      },
+      "doc": "Sun's Backgammon: a LiteWindow with the panel of buttons and messages (BackgammonPanel) over the board (BackgammonBoard), each outlined",
+      "sample": "Backgammon() {\n  BackgammonPanel {\n    LiteButton(\"Double\")\n    LiteButton(\"Show Last Move\")\n    LiteButton(\"New Game\")\n    Text(\"Color: Gold\")\n    Divider()\n    Text(\"Move by dragging a piece.\")\n  }\n  BackgammonBoard(\"you 0\", \"computer 0\") {\n    BackgammonPoint(5, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(3, .brown); BackgammonPoint()\n    BackgammonPoint(5, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .gold)\n    BackgammonPoint(5, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(3, .gold); BackgammonPoint()\n    BackgammonPoint(5, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .brown)\n  }\n}"
+    },
+    "BackgammonPanel": {
+      "role": "hstack",
+      "doc": "The panel over the Backgammon board: its LiteButtons in rows, then the messages (Text) on lines of their own after a Divider()",
+      "sample": "BackgammonPanel() {\n  LiteButton(\"Double\")\n  LiteButton(\"Accept Double\")\n  LiteButton(\"Quit\")\n  Text(\"Color: Gold\")\n  Divider()\n  Text(\"To begin the game, roll the dice by clicking the left or middle buttons.\")\n}"
+    },
+    "BackgammonBoard": {
+      "role": "card",
+      "params": [
+        "title",
+        "subtitle"
+      ],
+      "defaults": {
+        "title": "you 0",
+        "subtitle": "computer 0"
+      },
+      "doc": "The Backgammon board, 600 by 400 points: the two players' names, each with its score, down the left edge, and 24 BackgammonPoints in two halves of six either side of the bar, the upper row from the left, then the lower",
+      "sample": "BackgammonBoard(\"bear 1\", \"computer 0\") {\n  BackgammonPoint(5, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(3, .brown); BackgammonPoint()\n  BackgammonPoint(5, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .gold)\n  BackgammonPoint(5, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(3, .gold); BackgammonPoint()\n  BackgammonPoint(5, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .brown)\n}"
+    },
+    "BackgammonPoint": {
+      "role": "badge",
+      "params": [
+        "size",
+        "variant"
+      ],
+      "defaults": {
+        "size": 0,
+        "variant": "gold"
+      },
+      "variants": [
+        "gold",
+        "brown"
+      ],
+      "doc": "A point of the Backgammon board with the pieces on it: BackgammonPoint(3, .gold), one to five of them, .gold or .brown; BackgammonPoint() is empty",
+      "sample": "BackgammonPoint(3, .gold)"
+    },
+    "ColorCube": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "kind": "window",
+        "title": "32 Hues & 10 Saturations at Intensity= 1"
+      },
+      "doc": "The Color Cube demo: 32 hues across and 10 saturations down, as the 225 colours of the screen show them",
+      "sample": "ColorCube()"
+    },
+    "ItemPanel": {
+      "role": "vstack",
+      "doc": "A panel of the toolkit's items: LiteButton, CycleItem, ArrayItem, SliderItem, TextItem and MessageItem, their labels bold",
+      "sample": "ItemPanel() {\n  HStack { LiteButton(\"ButtonItem!\"); CycleItem(\"CycleItem\", isOn: true) }\n  TextItem(\"TextItem:\", text: \"Foo\")\n  SliderItem(\"SliderItem:\", value: 50, in: [0, 100])\n  ArrayItem([\"One\", \"Two\", \"Four\"], selection: \"One\")\n  MessageItem(\"ItemValue:\", \"Foo\")\n}\n.frame(width: 300)"
+    },
+    "CycleItem": {
+      "role": "checkbox",
+      "params": [
+        "label"
+      ],
+      "doc": "A check box of the toolkit, the check standing out of its box: CycleItem(\"Play Forever\", isOn: true)",
+      "sample": "CycleItem(\"Play Forever\", isOn: true)"
+    },
+    "ArrayItem": {
+      "role": "segmented",
+      "params": [
+        "items"
+      ],
+      "doc": "Choices side by side in a frame, the chosen one white on black: ArrayItem([\"Thin\", \"Thick\", \"Grid\"], selection: \"Thick\")",
+      "sample": "ArrayItem([\"Thin\", \"Thick\", \"Grid\"], selection: \"Thick\")"
+    },
+    "SliderItem": {
+      "role": "slider",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "showValue": true
+      },
+      "doc": "A slider of the toolkit: its bold label before a thin line, the value above the mark that hangs from it: SliderItem(\"Lines:\", value: 10, in: [0, 60])",
+      "sample": "SliderItem(\"Playback Speed\", value: 20, in: [0, 60]).frame(width: 240)"
+    },
+    "TextItem": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "doc": "A text field of the toolkit: its bold label before the text, which stands on a rule: TextItem(\"Record File\", text: \"/tmp/NeWS.journal\")",
+      "sample": "TextItem(\"Record File\", text: \"/tmp/NeWS.journal\").frame(width: 260)"
+    },
+    "MessageItem": {
+      "role": "labeled",
+      "params": [
+        "label",
+        "value"
+      ],
+      "doc": "A message of the toolkit: its bold label before its text: MessageItem(\"Message:\", \"Button Pressed!\")",
+      "sample": "MessageItem(\"Message:\", \"Button Pressed!\")"
+    }
+  }
+}

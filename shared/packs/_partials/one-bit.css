@@ -1,0 +1,83 @@
+/* mockitdown stylesheet partial: one-bit — how a black-and-white workstation screen without any controls of its
+ * own draws the core elements (R-PACK-018, R-PACK-031): black frames on white, what is chosen inverted, no
+ * rounding, no shadow, no grey other than a dither. Used by xerox-alto and meant for every later 1-bit system
+ * pack. It takes its colours from the tokens --mkd-ink (black) and --mkd-paper (white) only; a pack that had its
+ * own button, menu or field restyles it after the line that includes this file.
+ */
+
+/* ---------- the frame: the screen is the display, pixels are not smoothed ---------- */
+.mkd-scope .mkd-frame { border: 0; border-radius: 0; box-shadow: none; outline: 1px solid var(--mkd-ink); background: var(--mkd-paper); color: var(--mkd-ink); font-variant-ligatures: none; -webkit-font-smoothing: none; }
+.mkd-scope .mkd-frame[data-fit="true"] .mkd-screen { --mkd-fit-padding: 14px; }
+.mkd-scope .mkd-screen { background: var(--mkd-paper); }
+.mkd-scope :is(.mkd-link, .mkd-label__icon, .mkd-leading-icon) { color: inherit; }
+.mkd-scope .mkd-link { text-decoration: underline; }
+.mkd-scope .mkd-icon--text { font-size: inherit; }
+
+/* ---------- buttons, boxes to tick, fields ---------- */
+.mkd-scope .mkd-button { height: var(--mkd-control-h); padding: 0 10px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); font-weight: 700; box-shadow: none; }
+.mkd-scope .mkd-button:is([data-variant="primary"], [data-variant="borderedProminent"], [data-selected="true"], [data-state="pressed"]) { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-scope .mkd-button:is([data-variant="plain"], [data-variant="borderless"], [data-variant="text"], [data-variant="link"]) { border-color: transparent; background: transparent; color: inherit; }
+.mkd-scope :is(.mkd-button, .mkd-menuitem, .mkd-field, .mkd-checkbox, .mkd-radio, .mkd-toggle, .mkd-listitem)[data-state="disabled"] { opacity: 1; font-style: italic; }
+/* an icon-only button whose icon is written as its word is a framed button as wide as the word */
+.mkd-scope .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 6px; border-color: var(--mkd-ink); border-radius: 0; }
+.mkd-scope .mkd-button[data-icon-only="true"] :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { width: auto; height: auto; white-space: nowrap; }
+.mkd-scope .mkd-button__icon:empty { display: none; }
+.mkd-scope .mkd-button:has(.mkd-icon--text) > .mkd-button__badge { position: static; }
+.mkd-scope :is(.mkd-checkbox__box, .mkd-radio__dot) { width: 11px; height: 11px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+.mkd-scope .mkd-checkbox__box > * { display: none; }
+.mkd-scope .mkd-radio__dot::after { display: none; }
+.mkd-scope :is(.mkd-checkbox[data-checked="true"] .mkd-checkbox__box, .mkd-radio[data-checked="true"] .mkd-radio__dot) { border-color: var(--mkd-ink); background: var(--mkd-ink); }
+/* a switch is the same framed box, inverted when on */
+.mkd-scope .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
+.mkd-scope .mkd-toggle__track { width: 11px; height: 11px; box-sizing: border-box; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-scope .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-ink); }
+.mkd-scope .mkd-toggle__thumb { display: none; }
+.mkd-scope .mkd-field__control { min-height: var(--mkd-control-h); padding: 0 4px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+.mkd-scope .mkd-field__input[data-placeholder="true"] { color: var(--mkd-ink); font-style: italic; }
+/* a segmented control is a row of framed words, each with its mark, the chosen one inverted; no track */
+.mkd-scope .mkd-segmented .mkd-segmented__items { gap: 4px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-scope .mkd-segmented .mkd-segmented__item { display: inline-flex; align-items: center; gap: 5px; padding: 1px 6px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; font-weight: 400; }
+.mkd-scope .mkd-segmented .mkd-segmented__item::before { content: ""; flex: none; width: 5px; height: 5px; box-sizing: border-box; border: 1px solid currentColor; }
+.mkd-scope .mkd-segmented .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-scope .mkd-segmented .mkd-segmented__item[aria-selected="true"]::before { background: currentColor; }
+.mkd-scope .mkd-slider__track { height: 5px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-scope .mkd-slider__fill { border-radius: 0; background: var(--mkd-ink); }
+.mkd-scope .mkd-slider__thumb { width: 7px; height: 13px; margin: -7px 0 0 -4px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); box-shadow: none; }
+.mkd-scope .mkd-progress__track { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-scope .mkd-progress__bar { border-radius: 0; background: var(--mkd-ink); }
+.mkd-scope .mkd-progress__ring .mkd-progress__track { border: 0; }
+
+/* ---------- what is chosen is inverted ---------- */
+.mkd-scope :is(.mkd-listitem[data-selected="true"], .mkd-menuitem[data-selected="true"], .mkd-menuitem[data-state="hover"], .mkd-navitem[data-selected="true"] > .mkd-navitem__row, .mkd-calendar__day[aria-selected="true"], .mkd-table tr[aria-selected="true"] td) { border-radius: 0; background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-scope :is(.mkd-listitem, .mkd-navitem, .mkd-menuitem)[data-selected="true"] :is(.mkd-listitem__subtitle, .mkd-listitem__detail, .mkd-listitem__trailing, .mkd-listitem__leading, .mkd-leading-icon, .mkd-navitem__icon, .mkd-menuitem__shortcut) { color: inherit; }
+.mkd-scope :is(.mkd-navitem__row, .mkd-calendar__day, .mkd-calendar__day[aria-selected="true"], .mkd-steps__marker) { border-radius: 0; }
+.mkd-scope .mkd-calendar__day[data-outside="true"] { opacity: 1; font-size: 11px; font-style: italic; }
+.mkd-scope .mkd-timelineitem__dot { width: 8px; height: 8px; margin-top: 4px; border-radius: 0; box-shadow: none; }
+
+/* ---------- framed white boxes: cards, menus, dialogs, banners, tags, initials, events, messages ---------- */
+.mkd-scope :is(.mkd-card, .mkd-dialog, .mkd-alert, .mkd-menu__popup, .mkd-table-wrap, .mkd-kanbancard, .mkd-stickynote, .mkd-tooltip__bubble, .mkd-placeholder, .mkd-image--placeholder, .mkd-picture) { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+.mkd-scope .mkd-dialog { border-width: 2px; }
+.mkd-scope .mkd-menu__popup { padding: 0; }
+.mkd-scope .mkd-menuitem { border-radius: 0; color: var(--mkd-ink); }
+.mkd-scope .mkd-scrim { background: transparent; }
+.mkd-scope :is(.mkd-alert__icon, .mkd-dialog__icon, .mkd-rating__star) { color: var(--mkd-ink); }
+.mkd-scope :is(.mkd-avatar, .mkd-chip, .mkd-badge, .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue]) { --mkd-avatar-bg: var(--mkd-paper); --mkd-avatar-fg: var(--mkd-ink); border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+.mkd-scope .mkd-chip[data-selected="true"] { background: var(--mkd-ink); color: var(--mkd-paper); }
+.mkd-scope .mkd-schedule__event { padding: 0 3px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); line-height: 1.15; }
+.mkd-scope .mkd-schedule__event > * { flex: none; color: inherit; font-size: 11px; }
+.mkd-scope .mkd-gantt__bar { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); }
+.mkd-scope .mkd-message__bubble { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); }
+.mkd-scope .mkd-message[data-from="me"] .mkd-message__bubble { background: var(--mkd-ink); color: var(--mkd-paper); }
+/* a toast is a framed white box in the middle of the screen */
+.mkd-scope .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-scope .mkd-toast { padding: 10px 16px; border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
+
+/* ---------- pictures and charts: halftones, as everything the display showed ---------- */
+.mkd-scope .mkd-chart { --mkd-chart-1: var(--mkd-ink); --mkd-chart-2: color-mix(in srgb, var(--mkd-ink) 66%, var(--mkd-paper)); --mkd-chart-3: color-mix(in srgb, var(--mkd-ink) 34%, var(--mkd-paper)); --mkd-chart-4: color-mix(in srgb, var(--mkd-ink) 84%, var(--mkd-paper)); --mkd-chart-5: color-mix(in srgb, var(--mkd-ink) 50%, var(--mkd-paper)); --mkd-chart-6: color-mix(in srgb, var(--mkd-ink) 17%, var(--mkd-paper)); }
+.mkd-scope .mkd-chart svg, .mkd-scope .mkd-chart__swatch, .mkd-scope .mkd-message__reactions { filter: var(--mkd-imagery); }
+.mkd-scope :is(.mkd-chart__slice, .mkd-chart rect) { stroke: var(--mkd-ink); stroke-width: 1; }
+.mkd-scope .mkd-chart rect { rx: 0; }
+.mkd-scope .mkd-chart__swatch { border: 1px solid var(--mkd-ink); border-radius: 0; }
+.mkd-scope .mkd-chart__area { opacity: 1; }
+.mkd-scope .mkd-map__me { border: 2px solid var(--mkd-ink); box-shadow: none; }
+.mkd-scope .mkd-code[data-kind="terminal"] .mkd-code__bar { display: none; }

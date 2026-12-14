@@ -64,10 +64,10 @@ class XeroxStarPackTests(RetroPackChecks, unittest.TestCase):
                 self.assertEqual([str(d) for d in res.diagnostics], [])
                 self.assertIn(f'data-icon="xerox-star:{glyph}"', res.html)
 
-    def test_retro_group_place(self):  # R-PACK-008.C9: after nls, before lisa
+    def test_retro_group_place(self):  # R-PACK-008.C9: after perq, before lisa
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")
-        self.assertEqual(retro[retro.index("nls") + 1], "xerox-star")
+        self.assertEqual(retro[retro.index("perq") + 1], "xerox-star")
         self.assertEqual(retro[retro.index("xerox-star") + 1], "lisa")
 
     #: C14, R-PACK-008.C10: the pack's own examples, in gallery order.

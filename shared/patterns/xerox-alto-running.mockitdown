@@ -1,0 +1,26 @@
+// Bravo, the Alto's editor and the first to show a page on the screen as it would be printed, editing a document in
+// two windows. Its command line and status line stand at the top with the three pairs of braces for the text last
+// inserted, deleted and searched for; a black bar the screen's width opens each window with the document's name. The
+// white margin at the left is the line-selection bar. The underlined words are the selection.
+import Bravo
+
+AltoScreen {
+  Bravo(status: "4718 bytes read from Newsletter.bravo") {
+    BravoWindow("Newsletter.bravo") {
+      BravoHeading("The Garden Club in Spring")
+      BravoParagraph {
+        Text("The club met on the first warm evening of the year, and more of us came than there were chairs. Plans were made for the long bed beside the library, which has been bare since the pipes were laid. ")
+        Text("Seedlings are wanted by the end of April.").selected()
+      }
+      BravoParagraph("Ruth has offered her greenhouse for the tomatoes again. Anyone who can water them on a weekend should put a name on the list by the coffee machine; *two people a day* are enough, and the key hangs behind the door.")
+      BravoParagraph("The tool shed is to be painted in May. We have the brushes and most of the paint, but not a ladder that everybody trusts. If you own one, please bring it on the second Saturday, and stay for lunch.")
+    }
+    .frame(height: 404)
+    BravoWindow("Agenda.bravo") {
+      BravoHeading("Meeting of 12 April")
+      BravoParagraph("1. Seedlings: who grows what, and how many of each.")
+      BravoParagraph("2. The long bed. Walter will show his drawing of the paths, and says it can be done without moving the bench.")
+      BravoParagraph("3. Any other business, and cake.")
+    }
+  }
+}

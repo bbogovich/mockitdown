@@ -1,0 +1,57 @@
+// Visi On (1983) with three windows over one another: Visi On Word with a letter, Visi On Graph with the sales it
+// speaks of, a line for each store under its own symbol, its command line scrolled to the end, and, active and in
+// front, the Services window, from which the next application is started. CLOSE has set Calc and its worksheet aside
+// in the upper right corner.
+import VisiOn
+
+VisiOnScreen {
+  ClosedWindow("Calc")
+  ClosedWindow("Budget", variant: .system)
+  WordWindow {
+    WordStatus {
+      Text("Overtype")
+      Text("Page 1")
+      Text("Line 1")
+      Text("Text")
+      Text("Document: Letter")
+    }
+    Ruler()
+    WordText {
+      WordParagraph("Dear Mr. Halvorsen,", caret: true)
+      WordParagraph("")
+      WordParagraph("Here are the figures you asked for. All three stores did well in *June*, and **Tacoma** has had its best month since we opened.")
+    }
+  }
+  .inactive()
+  .frame(width: 408, height: 200)
+  .offset(x: 38, y: 8)
+  GraphWindow(commands: {
+    Command("Annotate")
+    Command("Edit")
+    Command("Print")
+    Command("erase")
+    Command("rescale")
+    Command("file")
+    Command("quit.")
+  }) {
+    LineChart(series: [[42, 48, 61, 74, 90], [60, 55, 68, 66, 78], [20, 31, 28, 45, 52]],
+              seriesNames: ["Tacoma", "Salem", "Astoria"], labels: ["Feb", "Mar", "Apr", "May", "Jun"], fromZero: true)
+      .padding(.leading, 60)
+  }
+  .inactive()
+  .frame(width: 446, height: 260)
+  .offset(x: 170, y: 92)
+  ServicesWindow {
+    ServiceItem("Tutorial")
+    ServiceItem("Word")
+    ServiceItem("Graph")
+    ServiceItem("Convert to Graph")
+    ServiceItem("Calc")
+    ServiceItem("Convert to Calc")
+    ServiceItem("Archives", variant: .system)
+  }
+  .frame(width: 232, height: 240)
+  .offset(x: 0, y: 138)
+  Pointer().offset(x: 81, y: 334)
+  GlobalCommands()
+}

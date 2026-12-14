@@ -322,16 +322,17 @@ class CoreVocabularyTests(unittest.TestCase):
 #: R-PACK-008.TC-3: an element, icon or glyph name that says it draws a logo (``logout`` and Qt's
 #: ``SP_DialogOkButton`` are not one), and the Amiga key in a pack's stylesheet.
 LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
-LOGO_CSS = re.compile(r"Amiga[- ]key", re.I)
+LOGO_CSS = re.compile(r"Amiga[- ]key|--mkd-[a-z-]+-logo\b", re.I)
 #: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
-DRAWS_A_LOGO = {"amiga", "android", "aqua", "beos", "blackberry", "cde", "fluent", "gem", "geos", "gsos", "gtk", "irix", "kde-plasma", "lisa", "mac-classic", "macos9", "newton", "nextstep",
-                "palm", "riscos", "swiftui", "vista", "win31", "win95", "wince", "winxp"}
+DRAWS_A_LOGO = {"amiga", "android", "aqua", "atlassian", "beos", "blackberry", "cde", "fluent", "gem", "geos", "gsos", "gtk", "irix", "kde-plasma", "lisa", "mac-classic", "macos9", "newton", "nextstep",
+                "palm", "riscos", "slds", "swiftui", "visi-on", "vista", "win31", "win95", "wince", "winxp"}
 #: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
 #: operating-system packs whose logos the follow-up issues draw (#109–#128).
 NOTICES = {
     "amiga": "Amiga and the Amiga logo are trademarks of Amiga Corporation.",
     "aqua": "Apple, the Apple logo, Mac OS X, Aqua, Finder, iTunes, Safari, iChat, iPhoto, iCal, QuickTime and Sherlock "
             "are trademarks of Apple Inc.",
+    "atlassian": "Atlassian, Jira, Confluence and their logos are trademarks of Atlassian Pty Ltd.",
     "beos": "Be, BeOS and the BeOS logo are trademarks of ACCESS Co., Ltd.",
     "blackberry": "BlackBerry, BlackBerry Bold, BlackBerry Messenger, BlackBerry App World, BrickBreaker and the "
                   "BlackBerry logo are trademarks of BlackBerry Limited.",
@@ -360,6 +361,8 @@ NOTICES = {
              "the Microsoft group of companies.",
     "fluent": ("Microsoft, Windows, the Windows logo, Windows 11, File Explorer, Microsoft Edge, Outlook, Word, Excel, "
                "PowerPoint, OneNote, OneDrive and Microsoft Store are trademarks of the Microsoft group of companies."),
+    "slds": "Salesforce, the Salesforce logo, Lightning and Salesforce Lightning Design System are trademarks of "
+            "Salesforce, Inc.",
     "swiftui": ("Apple, the Apple logo, App Store, Apple Music, Apple TV, FaceTime, Finder, iMessage, iPad, iPadOS, iPhone, "
                 "Keynote, Mac, macOS, Numbers, Pages, Photos, Safari, Siri and SwiftUI are trademarks of Apple Inc.; IOS is a "
                 "trademark of Cisco, used by Apple under license."),
@@ -370,10 +373,16 @@ NOTICES = {
                    "of Dolphin, Kate, KMail, Discover, Konsole and System Settings are works of the KDE community."),
     "vista": ("Microsoft, Windows, the Windows logo, Windows Vista, Aero, Windows Media, Internet Explorer and Windows "
               "Mail are trademarks of the Microsoft group of companies."),
+    "perq": "PERQ was a trademark of Three Rivers Computer Corporation, later PERQ Systems Corporation.",
+    "visi-on": ("Visi On, VisiCorp and the VisiCorp V logo were trademarks of VisiCorp, which merged with Paladin "
+                "Software in 1985; who holds them today is unconfirmed."),
+    "news": ("Sun, NeWS and SunView were trademarks of Sun Microsystems, Inc., since 2010 part of Oracle; Sun is a "
+             "trademark of Oracle and/or its affiliates."),
+    "xerox-alto": "Xerox and Alto are trademarks of Xerox Corporation.",
     "winxp": ("Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are "
               "trademarks of the Microsoft group of companies."),
 }
-WITH_NOTICE = DRAWS_A_LOGO | {"aqua", "fluent", "android", "gtk", "kde-plasma"}
+WITH_NOTICE = DRAWS_A_LOGO | {"aqua", "fluent", "android", "gtk", "kde-plasma", "xerox-alto", "perq"}
 
 
 class TrademarkTests(PackDirTest):

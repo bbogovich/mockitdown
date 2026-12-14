@@ -1,0 +1,102 @@
+// The Font Editor of the PERQ (1980), under POS F.1. The letter R of a 45-point font of capitals is enlarged on the
+// grid, eight points a pixel, over its base line; the dotted line beside it marks its width. Round it stand the
+// commands and the panels, CONFIRM among them, and the letter at its own size; below, the font's characters, 15 to a
+// row from the code 0, the one being edited inverted. The font has no small letters. The typeface is invented.
+import PERQ
+
+/// The letter, p points to a pixel.
+struct LetterR: View {
+  var p = 8
+  var body: some View {
+    ZStack(alignment: .topLeading) {
+      FontPixels().frame(width: 21 * p, height: p).offset(x: p, y: 13 * p)
+      FontPixels().frame(width: 21 * p, height: p).offset(x: 3 * p, y: 14 * p)
+      FontPixels().frame(width: 6 * p, height: 13 * p).offset(x: 6 * p, y: 15 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 19 * p, y: 15 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 20 * p, y: 16 * p)
+      FontPixels().frame(width: 6 * p, height: p).offset(x: 21 * p, y: 17 * p)
+      FontPixels().frame(width: 6 * p, height: 7 * p).offset(x: 22 * p, y: 18 * p)
+      FontPixels().frame(width: 6 * p, height: p).offset(x: 21 * p, y: 25 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 20 * p, y: 26 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 19 * p, y: 27 * p)
+      FontPixels().frame(width: 18 * p, height: p).offset(x: 6 * p, y: 28 * p)
+      FontPixels().frame(width: 16 * p, height: p).offset(x: 6 * p, y: 29 * p)
+      FontPixels().frame(width: 6 * p, height: 13 * p).offset(x: 6 * p, y: 30 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 16 * p, y: 30 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 17 * p, y: 31 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 18 * p, y: 32 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 19 * p, y: 33 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 20 * p, y: 34 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 21 * p, y: 35 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 22 * p, y: 36 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 23 * p, y: 37 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 24 * p, y: 38 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 25 * p, y: 39 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 26 * p, y: 40 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 27 * p, y: 41 * p)
+      FontPixels().frame(width: 7 * p, height: p).offset(x: 28 * p, y: 42 * p)
+      FontPixels().frame(width: 12 * p, height: p).offset(x: 3 * p, y: 43 * p)
+      FontPixels().frame(width: 8 * p, height: p).offset(x: 28 * p, y: 43 * p)
+      FontPixels().frame(width: 16 * p, height: p).offset(x: p, y: 44 * p)
+      FontPixels().frame(width: 8 * p, height: p).offset(x: 29 * p, y: 44 * p)
+    }
+  }
+}
+
+FontEditor {
+  Text("FontEditor - V3.4").offset(x: 112, y: 4)
+  FontGrid { LetterR() }.frame(width: 409, height: 361).offset(x: 17, y: 54)
+  FontWidthLine().frame(height: 391).offset(x: 308, y: 39)
+  OptionBox("CHAR") { LetterR(p: 1) }.frame(width: 55, height: 70).offset(x: 318, y: 466)
+
+  OptionBox("COMMAND") {
+    MenuItem("ALL BLACK")
+    MenuItem("ALL WHITE")
+    MenuItem("ALL INVERT")
+    MenuItem("BOX")
+    Divider()
+    MenuItem("CHAR READ")
+    MenuItem("GET FONT FILE")
+    MenuItem("INIT")
+    MenuItem("JOIN")
+    MenuItem("LINE")
+    MenuItem("PUT FONT FILE")
+    MenuItem("CIRCLE")
+    MenuItem("CHAR WRITE")
+    MenuItem("QUIT")
+  }.frame(width: 124, height: 192).offset(x: 441, y: 2)
+  OptionBox("MODE") { MenuItem("BLACK"); MenuItem("WHITE"); MenuItem("TOGGLE").selected() }.frame(width: 61, height: 62).offset(x: 571, y: 2)
+  OptionBox("ITALIC") { MenuItem("TRUE"); MenuItem("FALSE").selected() }.frame(width: 61, height: 49).offset(x: 638, y: 2)
+  OptionBox("BOLD") { MenuItem("TRUE"); MenuItem("FALSE").selected() }.frame(width: 52, height: 49).offset(x: 705, y: 2)
+  OptionBox("WIDTH") { Text("37 ") }.frame(width: 52, height: 36).offset(x: 571, y: 70)
+  OptionBox("FUNCTION") { Text("6") }.frame(width: 79, height: 36).offset(x: 638, y: 70)
+  OptionBox("ASC") { Text("R  ") }.frame(width: 52, height: 36).offset(x: 571, y: 112)
+  OptionBox("ORD") { Text("#122") }.frame(width: 43, height: 36).offset(x: 629, y: 112)
+  OptionBox("BASELN") { Text("45") }.frame(width: 61, height: 36).offset(x: 687, y: 112)
+  OptionBox("DIRECTION") { MenuItem("LEFT→RIGHT").selected(); MenuItem("RIGHT→LEFT") }.frame(width: 97, height: 49).offset(x: 571, y: 154)
+  ArrowPad().offset(x: 688, y: 157)
+  OptionBox("FIXED WIDTH") { MenuItem("YES"); MenuItem("NO").selected() }.frame(width: 106, height: 49).offset(x: 441, y: 209)
+  ConfirmBox { MenuItem("YES"); MenuItem("NO") }.frame(width: 70, height: 49).offset(x: 553, y: 209)
+  OptionBox("FONT HT") { Text("45") }.frame(width: 70, height: 36).offset(x: 629, y: 209)
+  PosWindow("FONT FILE NAME") { Text("sys:user>guest>title45.kst") }.frame(width: 324, height: 36).offset(x: 441, y: 264)
+  PosWindow("COMMENT", detail: "| CLEAR ") { Text("Capitals, figures and signs for\nheadings, drawn for the 1984\nannual report. No small letters.\n\nR: leg made longer, 12 Sep 84.") }.frame(width: 324, height: 214).offset(x: 441, y: 306)
+  Image(systemName: "cursorarrow").offset(x: 466, y: 85)
+
+  FontLabels {
+    Text("   000"); Text("^A 001"); Text("^B 002"); Text("^C 003")
+    Text("^D 004"); Text("^E 005"); Text("^F 006"); Text("^G 007")
+    Text("^H 010"); Text("^I 011"); Text("^J 012"); Text("^K 013")
+    Text("^L 014"); Text("^M 015"); Text("^N 016"); Text("^O 017")
+    Text("^P 020"); Text("^Q 021"); Text("^R 022"); Text("^S 023")
+    Text("^T 024"); Text("^U 025"); Text("^V 026"); Text("^W 027")
+  }.offset(x: 1, y: 549)
+  FontTable(variant: .large) {
+    ForEach(0..<33) { code in FontChar(" ") }
+    ForEach([
+      "!", "\"", "#", "$", "%", "&", "'", "(", ")", "\\*", "+", ",", "-", ".", "/", "0",
+      "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "<", "=", ">", "?", "@",
+      "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P",
+      "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "[", "\\", "]", "^", "\\_", "\\`"
+    ]) { c in FontChar(c).selected(c == "R") }
+  }.offset(x: 0, y: 554)
+}

@@ -1,0 +1,16 @@
+// slds own elements: RowActions, ScopedNotification, ScopedTabs, SearchInput, Spinner, StandardIcon, Tabs, Textarea, Toast, Toggle, Tooltip, Tree
+VStack(alignment: .leading, spacing: 12) {
+  RowActions()
+  ScopedNotification("This record has duplicates.", severity: "warning")
+  ScopedTabs(selection: "Details") { Tab("Activity") { Text("Upcoming and overdue") }; Tab("Details") { RecordField("Stage", "Proposal") }; Tab("Chatter") { Text("No posts yet") } }
+  SearchInput("Search this list…")
+  Spinner()
+  StandardIcon("standard:account")
+  Tabs(selection: "Details") { Tab("Activity") { Text("Upcoming and overdue") }; Tab("Details") { RecordField("Stage", "Proposal") }; Tab("Chatter") { Text("No posts yet") } }
+  Textarea("Description", value: "Renewal with 200 extra widgets for the Porto site.")
+  Toast("Opportunity \"Northwind: 1,200 Widgets\" was saved.", variant: "success", icon: "success")
+  Toggle("Email alerts", isOn: true)
+  Tooltip("Create a follow-up task") { ButtonIcon("task") }
+  Tree { TreeItem("EMEA") { TreeItem("Iberia", selected: true); TreeItem("Nordics") }; TreeItem("Americas", hasChildren: true, expanded: false) }
+}
+.padding()

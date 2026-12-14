@@ -557,6 +557,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-atlassian",
+      "area": "pack"
+    },
+    {
       "name": "pack-avalonia",
       "area": "pack"
     },
@@ -637,6 +641,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-news",
+      "area": "pack"
+    },
+    {
       "name": "pack-newton",
       "area": "pack"
     },
@@ -650,6 +658,10 @@
     },
     {
       "name": "pack-palm",
+      "area": "pack"
+    },
+    {
+      "name": "pack-perq",
       "area": "pack"
     },
     {
@@ -685,11 +697,19 @@
       "area": "pack"
     },
     {
+      "name": "pack-slds",
+      "area": "pack"
+    },
+    {
       "name": "pack-swiftui",
       "area": "pack"
     },
     {
       "name": "pack-tailwind",
+      "area": "pack"
+    },
+    {
+      "name": "pack-visi-on",
       "area": "pack"
     },
     {
@@ -722,6 +742,10 @@
     },
     {
       "name": "pack-winxp",
+      "area": "pack"
+    },
+    {
+      "name": "pack-xerox-alto",
       "area": "pack"
     },
     {
@@ -894,6 +918,22 @@
     },
     {
       "name": "pack-aqua-own-7",
+      "area": "pack"
+    },
+    {
+      "name": "pack-atlassian-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-atlassian-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-atlassian-own-3",
+      "area": "pack"
+    },
+    {
+      "name": "pack-atlassian-own-4",
       "area": "pack"
     },
     {
@@ -1361,6 +1401,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-news-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-news-own-2",
+      "area": "pack"
+    },
+    {
       "name": "pack-newton-own-1",
       "area": "pack"
     },
@@ -1414,6 +1462,18 @@
     },
     {
       "name": "pack-palm-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-perq-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-perq-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-perq-own-3",
       "area": "pack"
     },
     {
@@ -1653,6 +1713,26 @@
       "area": "pack"
     },
     {
+      "name": "pack-slds-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-slds-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-slds-own-3",
+      "area": "pack"
+    },
+    {
+      "name": "pack-slds-own-4",
+      "area": "pack"
+    },
+    {
+      "name": "pack-slds-own-5",
+      "area": "pack"
+    },
+    {
       "name": "pack-swiftui-own-1",
       "area": "pack"
     },
@@ -1726,6 +1806,14 @@
     },
     {
       "name": "pack-tailwind-own-9",
+      "area": "pack"
+    },
+    {
+      "name": "pack-visi-on-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-visi-on-own-2",
       "area": "pack"
     },
     {
@@ -1949,6 +2037,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-xerox-alto-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-xerox-alto-own-2",
+      "area": "pack"
+    },
+    {
       "name": "pack-xerox-star-own-1",
       "area": "pack"
     },
@@ -2001,6 +2097,10 @@
       "area": "win1"
     },
     {
+      "name": "news-screen",
+      "area": "news"
+    },
+    {
       "name": "win2-screen",
       "area": "win2"
     },
@@ -2013,12 +2113,24 @@
       "area": "nls"
     },
     {
+      "name": "xerox-alto-screen",
+      "area": "xerox"
+    },
+    {
+      "name": "perq-screen",
+      "area": "perq"
+    },
+    {
       "name": "xerox-star-screen",
       "area": "xerox"
     },
     {
       "name": "lisa-screen",
       "area": "lisa"
+    },
+    {
+      "name": "visi-on-screen",
+      "area": "visi"
     },
     {
       "name": "mac-classic-screen",
@@ -2075,6 +2187,14 @@
     {
       "name": "kde-plasma-screen",
       "area": "kde"
+    },
+    {
+      "name": "slds-record-page",
+      "area": "slds"
+    },
+    {
+      "name": "atlassian-board",
+      "area": "atlassian"
     },
     {
       "name": "cde-screen",

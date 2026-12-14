@@ -74,7 +74,7 @@ class MacClassicPackTests(RetroPackChecks, unittest.TestCase):
     def test_retro_group_place(self):  # R-PACK-008.C9: after lisa, before gem
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")
-        self.assertEqual(retro[retro.index("mac-classic") - 1], "lisa")
+        self.assertEqual(retro[retro.index("mac-classic") - 1], "visi-on")
         self.assertEqual(retro[retro.index("mac-classic") + 1], "gem")
 
     #: C18, R-PACK-008.C10: the pack's own examples, in gallery order.

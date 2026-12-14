@@ -1,0 +1,78 @@
+// Jira: a Scrum board. The top navigation, the project's side navigation with the board selected, the board's header
+// with its tabs, sprint, filters and the team's avatars, and the sprint's work items in four columns.
+VStack(alignment: .stretch, spacing: 0) {
+  TopNavigation("Jira", product: "jira", search: "Search", notifications: 3, avatar: "Ana Lima") {
+    Button("Create", variant: "primary", icon: "add")
+    EndItem("help")
+    EndItem("settings")
+  }
+  PageLayout {
+    SideNavigation(width: 264) {
+      NavigationItem("For you", icon: "person.circle")
+      NavigationItem("Recent", icon: "clock", variant: "flyout")
+      NavigationItem("Starred", icon: "star", variant: "flyout")
+      NavigationItem("Plans", icon: "timeline", variant: "flyout")
+      NavigationSection("Projects") {
+        NavigationItem("Harbour app", icon: "space.blue", expanded: true) {
+          NavigationItem("Ferry board", icon: "board", selected: true)
+          NavigationItem("Pier screens", icon: "board")
+          NavigationItem("Releases", icon: "releases")
+        }
+        NavigationItem("Ticket office", icon: "space.orange")
+        NavigationItem("Crew rota", icon: "space.green")
+      }
+      NavigationItem("Filters", icon: "filter", variant: "flyout")
+      NavigationItem("Dashboards", icon: "reports", variant: "flyout")
+      NavigationItem("Teams", icon: "teams", variant: "external")
+    }
+    Main {
+      PageHeader("Ferry board", breadcrumbs: { Breadcrumbs(["Projects", "Harbour app"]) }, actions: {
+        IconButton("share", variant: "subtle")
+        IconButton("more", variant: "subtle")
+      })
+      Tabs(selection: "Board") {
+        Tab("Summary", icon: "globe")
+        Tab("Timeline", icon: "timeline")
+        Tab("Backlog", icon: "backlog")
+        Tab("Board", icon: "board")
+        Tab("Calendar", icon: "calendar")
+        Tab("Reports", icon: "reports")
+      }
+      HStack(spacing: 8) {
+        SearchField("Search board").frame(width: 180)
+        AvatarGroup {
+          Avatar("Ana Lima")
+          Avatar("Ben Okafor")
+          Avatar("Chen Wu")
+          Avatar("Dana Park")
+        }
+        Button("Epic", dropdown: true)
+        Button("Type", dropdown: true)
+        Spacer()
+        Text("Sprint 14").font(.headline)
+        Lozenge("4 days left", variant: "inprogress")
+        Button("Complete sprint")
+      }
+      Board {
+        BoardColumn("To do", count: 3) {
+          IssueCard("Show the next three departures on the pier screens", type: "story", key: "HARB-118", labels: ["timetable"], priority: "high", points: 5, assignee: "Ana Lima")
+          IssueCard("Translate the boarding notices", type: "task", key: "HARB-121", priority: "low", points: 2, assignee: "Dana Park")
+          IssueCard("Add a spinner while tickets load", type: "subtask", key: "HARB-124", priority: "lowest", points: 1, assignee: "Chen Wu")
+        }
+        BoardColumn("In progress", count: 3) {
+          IssueCard("Timetable is empty on Sundays", type: "bug", key: "HARB-112", labels: ["timetable", "urgent"], priority: "highest", points: 3, assignee: "Ben Okafor")
+          IssueCard("Pay for a return ticket in one step", type: "story", key: "HARB-109", labels: ["checkout"], priority: "medium", points: 8, assignee: "Chen Wu")
+          IssueCard("Offline tickets", type: "epic", key: "HARB-90", priority: "medium", assignee: "Ana Lima")
+        }
+        BoardColumn("In review", count: 2) {
+          IssueCard("Remember the last pier a passenger used", type: "story", key: "HARB-104", priority: "medium", points: 3, assignee: "Dana Park")
+          IssueCard("Wrong fare for bicycles", type: "bug", key: "HARB-110", labels: ["checkout"], priority: "high", points: 2, assignee: "Ben Okafor")
+        }
+        BoardColumn("Done", count: 2) {
+          IssueCard("Move ticket emails to the new template", type: "task", key: "HARB-97", priority: "low", points: 2, assignee: "Ana Lima")
+          IssueCard("Show delays in the departures list", type: "story", key: "HARB-95", labels: ["timetable"], priority: "high", points: 5, assignee: "Chen Wu")
+        }
+      }
+    }
+  }
+}

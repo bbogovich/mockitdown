@@ -1,0 +1,41 @@
+// Backgammon, one of the demos of NeWS 1.1 (1988): Sun's gammontool with every piece a canvas of its own. Over the
+// board the buttons and the line that tells whose turn it is. Gold plays from the top right round to the bottom right, the
+// computer the other way; four rolls each have been played, no piece is on the bar, and Gold is to roll. The
+// numbers beside the names are the score. The player and the game are invented.
+import NeWS
+
+NewsDesktop {
+  LiteIcon("heron").offset(x: 2, y: 2)
+  LoadAverage("heron's load average").offset(x: 995, y: 4)
+  RoundClock(hour: 12, minute: 41).offset(x: 1011, y: 118)
+  Console {
+    Text("$")
+  }
+  .frame(width: 591, height: 116)
+  .offset(x: 2, y: 779)
+  Backgammon {
+    BackgammonPanel {
+      LiteButton("Double")
+      LiteButton("Accept Double")
+      LiteButton("Refuse Double")
+      LiteButton("Show Last Move")
+      LiteButton("Redo Move")
+      LiteButton("Redo Entire Move")
+      LiteButton("Forfeit")
+      LiteButton("Quit")
+      LiteButton("New Game")
+      Text("Color: Gold")
+      Divider()
+      Text("Your turn: roll the dice by clicking the left or middle buttons.")
+    }
+    // Gold: 3-1 8/5 6/5, 6-1 13/7 8/7, 4-2 8/4 6/4, 5-3 13/8/5
+    // the computer: 4-2 8/4 6/4, 5-3 13/8 13/10, 6-4 10/4 8/4, 5-2 13/8/6
+    BackgammonBoard("wren 2", "computer 1") {
+      BackgammonPoint(3, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .brown); BackgammonPoint()
+      BackgammonPoint(5, .brown); BackgammonPoint(); BackgammonPoint(4, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .gold)
+      BackgammonPoint(2, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .gold)
+      BackgammonPoint(3, .gold); BackgammonPoint(3, .gold); BackgammonPoint(2, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .brown)
+    }
+  }
+  .offset(x: 260, y: 170)
+}

@@ -1,0 +1,16 @@
+// visi-on own elements: ArchiveItem, Archives, CalcSheet, CalcWindow, ClosedWindow, Command, GlobalCommands, GraphWindow, HelpTopic, Pointer, Ruler, ServiceItem
+VStack(alignment: .leading, spacing: 12) {
+  ArchiveItem("Budget 1984", kind: "Document", date: "01/12/84 16:40:02").selected()
+  Archives { ArchiveItem("[ NEW ]"); ArchiveItem("wastebasket", kind: "Folder", date: "01/09/84 10:14:15").selected(); ArchiveItem("Budget 1984", kind: "Document", date: "01/12/84 16:40:02") }.frame(width: 588, height: 190)
+  CalcSheet([["Jan", 250, 190], ["Feb", 240, 160]], cell: "B2", entry: "Value:  240", columnCount: 4)
+  CalcWindow { CalcSheet([["Jan", 250, 190], ["Feb", 240, 160]], cell: "B2", entry: "Value:  240", rowCount: 5, columnCount: 4) }.frame(width: 350, height: 210)
+  ClosedWindow("Word")
+  Command("create").highlighted()
+  GlobalCommands(message: "Lower right corner of new frame?")
+  GraphWindow { AreaChart(series: [[12, 18, 24, 15, 20], [30, 22, 28, 34, 45], [26, 40, 20, 44, 18]], seriesNames: ["A1", "B2", "C3"], labels: ["14", "15", "16", "17", "18"]) }.frame(width: 440, height: 250)
+  VisiOnWindow("Help", prompt: "Help", variant: .system, commands: { Command("overview"); Command("see"); Command("back"); Command("contents"); Command("quit.") }) { Text("Visi On and its Utilities"); HelpTopic("Visi On"); HelpTopic("Archives").selected() }.frame(width: 300, height: 140)
+  Pointer()
+  Ruler()
+  ServiceItem("Convert to Graph")
+}
+.padding()

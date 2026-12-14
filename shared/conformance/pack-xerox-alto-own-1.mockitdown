@@ -1,0 +1,16 @@
+// xerox-alto own elements: AltoScreen, Bravo, BravoHeading, BravoParagraph, BravoWindow, BrowserItem, BrowserPane, CodePane, DirectoryPath, Executive, ExecutiveLine, FileEntry
+VStack(alignment: .leading, spacing: 12) {
+  AltoScreen { Executive("XEROX Alto Executive/11", subtitle: "OS Version 18/16 --- Alto #7 --- Guest", detail: "8-Nov-80 14:05 - 951 Pages") { ExecutiveLine(variant: .prompt) } }
+  Bravo(status: "1264 bytes read from Memo.bravo") { BravoWindow("Memo.bravo") { BravoHeading("Meeting"); BravoParagraph("The group meets on Thursday at ten in the commons. Please bring your notes on the new fonts.") } }.frame(width: 606, height: 240)
+  BravoHeading("1. Introduction")
+  BravoParagraph("Text is shown on the screen as it will look on paper.")
+  BravoWindow("Memo.bravo") { BravoHeading("Meeting"); BravoParagraph("The group meets on Thursday at ten in the commons.") }.frame(width: 606, height: 120)
+  BrowserItem("Float").selected()
+  BrowserPane { BrowserItem("Date"); BrowserItem("Float").selected(); BrowserItem("Integer") }.frame(width: 120)
+  CodePane { Text("**double**"); Text("    [⇑self + self]") }
+  DirectoryPath("DP0:<SysDir.> \\*.\\*")
+  Executive("XEROX Alto Executive/11", subtitle: "OS Version 18/16 --- Alto #7 --- Guest --- Basic Disk", detail: "8-Nov-80 14:05 - 951 Pages") { ExecutiveLine("*.run?", variant: .command); ExecutiveLine("Bravo.run\tChat.run\tDraw.run\tExecutive.run\tFtp.run", variant: .listing); ExecutiveLine("Laurel.run\tNeptune.run", variant: .listing); ExecutiveLine(variant: .prompt) }
+  ExecutiveLine("release", variant: .command)
+  FileEntry("Bravo.run").selected()
+}
+.padding()

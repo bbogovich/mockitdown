@@ -1,0 +1,59 @@
+// Sun's NeWS 1.1 (1988) with its applications running, each where a Sun-3's 1152 x 900 screen had room for it:
+// Backgammon early in a game against the computer, the Color Cube, the Console, the load average and the fancy clock,
+// a closed terminal, named for its host, and in front, drawn last, the terminal in use. Its session sends a note to
+// the screen of another workstation, as a NeWS program can run on one machine and draw on another. The hosts, the
+// player and the files are invented.
+import NeWS
+
+NewsDesktop {
+  LiteIcon("heron").offset(x: 2, y: 2)
+  LoadAverage("heron's load average").offset(x: 995, y: 4)
+  RoundClock(hour: 10, minute: 26).offset(x: 1011, y: 118)
+  ColorCube().offset(x: 4, y: 586)
+  Console {
+    Text("$")
+  }
+  .frame(width: 591, height: 116)
+  .offset(x: 2, y: 779)
+  Backgammon {
+    BackgammonPanel {
+      LiteButton("Double")
+      LiteButton("Accept Double")
+      LiteButton("Refuse Double")
+      LiteButton("Show Last Move")
+      LiteButton("Redo Move")
+      LiteButton("Redo Entire Move")
+      LiteButton("Forfeit")
+      LiteButton("Quit")
+      LiteButton("New Game")
+      Text("Color: Gold")
+      Divider()
+      Text("Your turn: roll the dice by clicking the left or middle buttons.")
+    }
+    // after 3-1 for Gold, who made its five point, and 4-2 for the computer
+    BackgammonBoard("wren 1", "computer 0") {
+      BackgammonPoint(5, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .brown); BackgammonPoint()
+      BackgammonPoint(4, .brown); BackgammonPoint(); BackgammonPoint(2, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .gold)
+      BackgammonPoint(5, .brown); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .gold); BackgammonPoint()
+      BackgammonPoint(4, .gold); BackgammonPoint(2, .gold); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(); BackgammonPoint(2, .brown)
+    }
+  }
+  .offset(x: 75, y: 9)
+  Terminal("""
+    heron% date
+    Mon Mar 14 10:24:07 EST 1988
+    heron% df
+    Filesystem            kbytes    used   avail capacity  Mounted on
+    /dev/sd0a               7735    5304    1657    76%    /
+    /dev/sd0g             137279  103920   19631    84%    /usr
+    curlew:/home          245807  187250   33976    85%    /home
+    heron% ls ps
+    flag.ps      letter.ps    rosette.psh  tiles.psh
+    heron% setenv NEWSSERVER `setnewshost curlew`
+    heron% say -bNote -c -w "The drawings are in /home/wren/ps" &
+    [1] 1207
+    heron%
+    """)
+  .frame(width: 592, height: 547)
+  .offset(x: 459, y: 221)
+}

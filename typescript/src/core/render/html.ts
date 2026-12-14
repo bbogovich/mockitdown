@@ -150,8 +150,8 @@ export class Renderer {
   }
 
   /**
-   * An icon: one of the pack's own glyphs, else the shared glyph its name resolves to. In a pack with period
-   * rules (R-PACK-031.C2) a core icon is drawn through `period.icons`, else as `iconFallback`: an own glyph,
+   * An icon: one of the pack's own glyphs (by its name, or the core icon its name resolves to), else the
+   * shared glyph. In a pack with period rules (R-PACK-031.C2) a core icon is drawn through `period.icons`, else as `iconFallback`: an own glyph,
    * or `"text"` — the icon's text (`alt`, the `accessibilityLabel` of `v`, the shared text table's, or its
    * name in words), or nothing when it stands beside a visible label (`labelled`; by default, when `v` has a
    * title, label or text).
@@ -163,7 +163,9 @@ export class Renderer {
     if (pack.glyphs.has(n0)) return glyphSvg(pack.id, n0, pack.glyphs.get(n0), cls);
     const n = pyStr(pack.icons.get(n0, n0));
     if (pack.period === null) {
-      if (pack.glyphs.has(n)) return glyphSvg(pack.id, n, pack.glyphs.get(n), cls);
+      for (const own of [n, resolveIcon(n)]) { // under every name the core icon answers to
+        if (own !== null && pack.glyphs.has(own)) return glyphSvg(pack.id, own, pack.glyphs.get(own), cls);
+      }
       const [markup, found] = iconSvg(n, cls);
       if (!found) this.diags.warning(`unknown icon ${pyRepr(n)}`, v ? v.loc : null, "icon");
       return markup;

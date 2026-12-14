@@ -8,6 +8,7 @@
 //
 // dist/shared/ layout (the same names as in the Python package):
 //   page.css  icons.json  vocabulary.json  roles.json  packs/<id>/pack.json  packs/<id>/pack.css
+//   packs/<id>/icons/LICENSE.md   the licence of vendor icons a pack.css holds, not in the manifest (ADR-26)
 //   reference/index.json  reference/<id>.json   the element reference data (R-WEB-001.C17), which the
 //                   gallery element reads (R-TOOL-004.C2) and loadAssetsFromUrl does not
 //   manifest.json   {"packs": [ids, sorted], "files": [every copied path a loader loads],
@@ -32,6 +33,8 @@ const FIXED = {
   "language/roles.json": "roles.json",
 };
 const PACK_FILES = ["pack.json", "pack.css"];
+/** The licence of vendor artwork a pack.css holds travels with it (ADR-26); no loader reads it. */
+const PACK_LICENCE = "icons/LICENSE.md";
 /** The reference data folder: index.json and one <pack>.json per pack, written by gen_reference.py. */
 const REFERENCE = "reference";
 
@@ -270,7 +273,7 @@ function pairs() {
   const out = [[join(PKG, "..", "LICENSE"), join(PKG, "LICENSE")]];
   for (const [src, dst] of Object.entries(FIXED)) out.push([join(SHARED, src), join(OUT, dst)]);
   for (const id of packIds()) {
-    for (const name of PACK_FILES) {
+    for (const name of [...PACK_FILES, PACK_LICENCE]) {
       const src = join(SHARED, "packs", id, name);
       if (existsSync(src)) out.push([src, join(OUT, "packs", id, name)]);
     }
@@ -301,7 +304,8 @@ export function packIds(packs = join(SHARED, "packs")) {
 function manifest() {
   const reference = referencePairs().map(([, d]) => rel(d));
   const listed = new Set(reference);
-  const files = pairs().filter(([, d]) => d.startsWith(OUT)).map(([, d]) => rel(d)).filter((f) => !listed.has(f));
+  const files = pairs().filter(([, d]) => d.startsWith(OUT)).map(([, d]) => rel(d))
+    .filter((f) => !listed.has(f) && !f.endsWith(PACK_LICENCE));
   return JSON.stringify({ packs: packIds(), files, reference }, null, 2) + "\n";
 }
 

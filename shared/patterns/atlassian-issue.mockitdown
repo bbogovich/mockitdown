@@ -1,0 +1,124 @@
+// Jira: a work item on its own page. The top navigation, the project's side navigation, then the work item: its key,
+// summary, description, child work items and activity beside its status and the panel of its details.
+VStack(alignment: .stretch, spacing: 0) {
+  TopNavigation("Jira", product: "jira", search: "Search", notifications: 3, avatar: "Ana Lima") {
+    Button("Create", variant: "primary", icon: "add")
+    EndItem("help")
+    EndItem("settings")
+  }
+  PageLayout {
+    SideNavigation(width: 264) {
+      NavigationItem("For you", icon: "person.circle")
+      NavigationItem("Recent", icon: "clock", variant: "flyout")
+      NavigationItem("Starred", icon: "star", variant: "flyout")
+      NavigationItem("Plans", icon: "timeline", variant: "flyout")
+      NavigationSection("Projects") {
+        NavigationItem("Harbour app", icon: "space.blue", expanded: true) {
+          NavigationItem("Ferry board", icon: "board", selected: true)
+          NavigationItem("Pier screens", icon: "board")
+          NavigationItem("Releases", icon: "releases")
+        }
+        NavigationItem("Ticket office", icon: "space.orange")
+        NavigationItem("Crew rota", icon: "space.green")
+      }
+      NavigationItem("Filters", icon: "filter", variant: "flyout")
+      NavigationItem("Dashboards", icon: "reports", variant: "flyout")
+      NavigationItem("Teams", icon: "teams", variant: "external")
+    }
+    Main {
+      HStack(spacing: 4) {
+        Breadcrumbs {
+          Text("Projects")
+          Label("Harbour app", systemImage: "space.blue")
+          Label("HARB-90", systemImage: "epic")
+          Label("HARB-118", systemImage: "story")
+        }
+        Spacer()
+        Button("3", variant: "subtle", icon: "watch")
+        IconButton("share", variant: "subtle")
+        IconButton("more", variant: "subtle")
+      }
+      HStack(alignment: .top, spacing: 32) {
+        VStack(alignment: .stretch, spacing: 12) {
+          Text("Show the next three departures on the pier screens").font("heading-large")
+          HStack(spacing: 8) {
+            Button("Attach", icon: "attachment")
+            Button("Add child work item", icon: "subtasks")
+            SplitButton {
+              Button("Link work item", icon: "link")
+              IconButton("chevron.down")
+            }
+          }
+          VStack(alignment: .stretch, spacing: 8) {
+            Text("Description").font("heading-small")
+            Text("Passengers see only the next boat, so they queue for it even when the one after is nearly empty. Show three departures with their time, destination and free seats.")
+          }
+          VStack(alignment: .stretch, spacing: 8) {
+            HStack(spacing: 8) {
+              Text("Child work items").font("heading-small")
+              Spacer()
+              IconButton("more", variant: "subtle", size: "small")
+              IconButton("add", variant: "subtle", size: "small")
+            }
+            HStack(spacing: 12) {
+              ProgressBar(value: 0.5, variant: "success").frame(maxWidth: .infinity)
+              Text("50% done").font("body-small").foregroundStyle(.secondary)
+            }
+            DynamicTable(columns: ["Work", "Priority", "Assignee", "Status"]) {
+              TableRow { HStack(spacing: 8) { Icon("subtask"); Link("HARB-122"); Text("Draw the three rows") }; Icon("priority.medium"); Avatar("Dana Park", size: "small"); Lozenge("Done", variant: "success") }
+              TableRow { HStack(spacing: 8) { Icon("subtask"); Link("HARB-123"); Text("Read the boats’ passenger counts") }; Icon("priority.high"); Avatar("Chen Wu", size: "small"); Lozenge("In progress", variant: "inprogress") }
+            }
+          }
+          VStack(alignment: .stretch, spacing: 8) {
+            Text("Activity").font("heading-small")
+            HStack(spacing: 8) {
+              SegmentedControl(["All", "Comments", "History", "Work log"], selection: "Comments")
+              Spacer()
+              Button("Newest first", variant: "subtle", icon: "arrow.up.arrow.down")
+            }
+            HStack(spacing: 12) {
+              Avatar("Ana Lima")
+              Textfield(placeholder: "Add a comment…")
+            }
+            Comment("The older screens on the North Quay fit two rows only.", author: "Ben Okafor", time: "1 hour ago") {
+              ButtonGroup { Button("Reply", variant: "subtle-link"); Button("Edit", variant: "subtle-link"); Button("Delete", variant: "subtle-link") }
+            }
+            Comment("The design for three rows is in the handbook.", author: "Dana Park", time: "Yesterday at 11:40") {
+              ButtonGroup { Button("Reply", variant: "subtle-link"); Button("Edit", variant: "subtle-link"); Button("Delete", variant: "subtle-link") }
+            }
+          }
+        }
+        .frame(maxWidth: .infinity)
+        VStack(alignment: .stretch, spacing: 12) {
+          HStack(spacing: 8) {
+            Button("In progress", dropdown: true, selected: true)
+            Button("Actions", dropdown: true)
+          }
+          Card("Details", headerAction: { IconButton("chevron.up", variant: "subtle", size: "small") }) {
+            HStack(spacing: 8) { Text("Assignee").frame(width: 112); Avatar("Ana Lima", size: "small"); Text("Ana Lima") }
+            HStack(spacing: 8) { Text("Reporter").frame(width: 112); Avatar("Ben Okafor", size: "small"); Text("Ben Okafor") }
+            HStack(spacing: 8) { Text("Labels").frame(width: 112); Tag("timetable", color: "blue"); Tag("screens", color: "purple") }
+            HStack(spacing: 8) { Text("Priority").frame(width: 112); Icon("priority.high"); Text("High") }
+            HStack(spacing: 8) { Text("Parent").frame(width: 112); Icon("epic"); Link("HARB-90 Offline tickets") }
+            HStack(spacing: 8) { Text("Due date").frame(width: 112); Icon("calendar"); Text("18 Dec 2026") }
+            HStack(spacing: 8) { Text("Sprint").frame(width: 112); Link("Sprint 14") }
+            HStack(spacing: 8) { Text("Story points").frame(width: 112); Badge(5) }
+          }
+          Card("Development", headerAction: { IconButton("chevron.up", variant: "subtle", size: "small") }) {
+            HStack(spacing: 8) { Icon("branch"); Link("2 branches") }
+            HStack(spacing: 8) { Icon("pull-request"); Link("1 pull request"); Spacer(); Lozenge("Open", variant: "inprogress") }
+          }
+          HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 4) {
+              Text("Created 7 December 2026 at 09:42").font("body-small").foregroundStyle(.secondary)
+              Text("Updated 1 hour ago").font("body-small").foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button("Configure", variant: "subtle", icon: "settings")
+          }
+        }
+        .frame(width: 344)
+      }
+    }
+  }
+}

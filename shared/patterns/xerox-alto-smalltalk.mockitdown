@@ -1,0 +1,93 @@
+// Smalltalk-76 on the Alto: overlapping windows on a grey screen, each with its name in a tab at its top-left
+// corner. The system browser is the active window: class categories, classes, message categories and messages in
+// its four panes, the chosen message's method in the code pane below them, and the middle mouse button's pop-up
+// menu open on it, about to compile the change. Behind it stand a workspace and two more windows.
+import XeroxAlto
+
+SmalltalkScreen {
+  SmalltalkWindow("Messages") {
+    Text("Changes are on.")
+    Text("Point: 'Measuring' dist:")
+    Text("914 pages left.")
+  }
+  .frame(width: 224, height: 132)
+  .position(x: 126, y: 92)
+  SmalltalkWindow("Workspace") {
+    Text("\"try the new message\"")
+    Text("a ← 3 ☉ 4.")
+    Text("b ← 9 ☉ 12.")
+    Text("a dist: b")
+    Text("**10.0**")
+    Text(" ")
+    Text("\"the corners of the page\"")
+    Text("page ← Rectangle new origin: 0 ☉ 0")
+    Text("    corner: 606 ☉ 808.")
+    Text("page center")
+  }
+  .frame(width: 300, height: 260)
+  .position(x: 440, y: 170)
+  SmalltalkWindow("To do") {
+    Text("dist: in Point, then nearest: can use it")
+    Text("the turtle demonstration for Thursday")
+    Text("new cursor for the paint brush")
+  }
+  .frame(width: 320, height: 120)
+  .position(x: 190, y: 724)
+  SmalltalkBrowser("Classes") {
+    BrowserPane {
+      BrowserItem("SystemOrganization")
+      BrowserItem("'Kernel Classes'")
+      BrowserItem("'Numbers'")
+      BrowserItem("'Basic Data Structures'")
+      BrowserItem("'Graphical Objects'").selected()
+      BrowserItem("'Text Objects'")
+      BrowserItem("'Windows'")
+      BrowserItem("'Panes and Menus'")
+      BrowserItem("'Files'")
+    }
+    BrowserPane {
+      BrowserItem("BitBlt")
+      BrowserItem("Cursor")
+      BrowserItem("Form")
+      BrowserItem("Point").selected()
+      BrowserItem("Rectangle")
+      BrowserItem("Turtle")
+    }
+    BrowserPane {
+      BrowserItem("ClassDefinition")
+      BrowserItem("ClassOrganization")
+      BrowserItem("'Initialization'")
+      BrowserItem("'Arithmetic'")
+      BrowserItem("'Measuring'").selected()
+      BrowserItem("'Printing'")
+    }
+    BrowserPane {
+      BrowserItem("angle")
+      BrowserItem("dist:").selected()
+      BrowserItem("length")
+      BrowserItem("nearest:")
+    }
+    CodePane {
+      Text("**dist:** other | dx dy")
+      Text("    [dx ← other x - x.")
+      Text("    dy ← other y - y.")
+      Text("    ⇑((dx * dx) + (dy * dy)) sqrt]")
+    }
+  }
+  .frame(width: 506, height: 400)
+  .position(x: 303, y: 440)
+  PopUpMenu {
+    MenuItem("again")
+    MenuItem("copy")
+    MenuItem("cut")
+    MenuItem("paste")
+    MenuItem("doit")
+    MenuItem("compile").highlighted()
+    MenuItem("undo")
+    MenuItem("cancel")
+    MenuItem("align")
+  }
+  .position(x: 400, y: 500)
+  Image(systemName: "cursorarrow")
+    .position(x: 434, y: 518)
+}

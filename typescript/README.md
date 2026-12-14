@@ -711,4 +711,5 @@ are created as they scroll into view; `window.packGallery.renderAll()` renders a
 `node scripts/copy-shared.mjs --check` reports a stale `dist/shared/`. The unit tests (`tests/unit/`,
 `node:test`) run against `dist/`; `conformance.test.ts` walks every case of `shared/conformance/`.
 
-Licence: MIT.
+Licence: MIT. The Lightning Design System icons in the `slds` pack are © Salesforce, Inc., unmodified, under
+[CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).

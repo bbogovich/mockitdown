@@ -1,0 +1,17 @@
+// The Alto Executive, the command interpreter the machine starts in: a window of 16 lines across the top of the
+// screen and nothing below it. "*.run?" typed after the > prompt lists the programs on the disk in columns; a
+// program is started by typing its name. The caret waits after the last prompt.
+import Alto
+
+AltoScreen {
+  Executive("XEROX Alto Executive/11", subtitle: "OS Version 18/16 --- Alto #7 --- Guest --- Basic Disk", detail: "8-Nov-80 14:05 - 951 Pages") {
+    ExecutiveLine("*.run?", variant: .command)
+    ExecutiveLine("Asm.run\tBcpl.run\tBldr.run\tBravo.run\tCalc.run", variant: .listing)
+    ExecutiveLine("Chat.run\tCopyDisk.run\tDDS.run\tDraw.run\tEmpress.run", variant: .listing)
+    ExecutiveLine("Executive.run\tFly.run\tFred.run\tFtp.run\tGalaxian.run", variant: .listing)
+    ExecutiveLine("Gears.run\tLaurel.run\tMarkup.run\tMesa.run\tNeptune.run", variant: .listing)
+    ExecutiveLine("Pinball.run\tPrePress.run\tScavenger.run\tSil.run\tSwat.run", variant: .listing)
+    ExecutiveLine("Trek.run\tType.run", variant: .listing)
+    ExecutiveLine(variant: .prompt)
+  }
+}

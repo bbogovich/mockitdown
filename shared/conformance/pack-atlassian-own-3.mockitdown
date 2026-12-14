@@ -1,0 +1,16 @@
+// atlassian own elements: NavigationItem, NavigationSection, PageHeader, PageLayout, PageTree, PageTreeItem, Popup, ProgressBar, Radio, SearchField, SectionMessage, Select
+VStack(alignment: .leading, spacing: 12) {
+  NavigationItem("Harbour app", icon: "space.blue", expanded: true) { NavigationItem("Ferry board", icon: "board", selected: true); NavigationItem("Pier board", icon: "board") }
+  NavigationSection("Starred") { NavigationItem("Harbour app", icon: "space.blue"); NavigationItem("Support", icon: "space.teal") }
+  PageHeader("Introducing the harbour team", breadcrumbs: { Breadcrumbs(["Teams", "Harbour team"]) }, actions: { Button("Edit page", variant: "primary"); Button("Share"); IconButton("more") }) { HStack(spacing: 8) { Textfield(placeholder: "Filter"); Select(value: "All types") } }
+  PageLayout { SideNavigation { NavigationItem("Board", icon: "board", selected: true); NavigationItem("Backlog", icon: "backlog") }; Main { PageHeader("Board") } }
+  PageTree { PageTreeItem("Harbour handbook") { PageTreeItem("Getting started", selected: true); PageTreeItem("Piers and berths", hasChildren: true, expanded: false) }; PageTreeItem("Meeting notes", hasChildren: true, expanded: false) }
+  PageTreeItem("Harbour handbook") { PageTreeItem("Getting started", selected: true); PageTreeItem("Piers and berths") }
+  Popup("Starred") { SearchField("Search starred items"); NavigationItem("Harbour app", icon: "space.blue"); NavigationItem("Ferry board", icon: "board") }
+  ProgressBar("Sprint progress", value: 0.6)
+  Radio("Team-managed", checked: true)
+  SearchField("Search board")
+  SectionMessage("Editing is restricted", message: "Only the space's admins can change this page.", actions: { Link("Request access"); Link("About permissions") })
+  Select("Priority", value: "High", options: ["Highest", "High", "Medium", "Low", "Lowest"], open: true)
+}
+.padding()

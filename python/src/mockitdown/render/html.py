@@ -139,7 +139,8 @@ class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
 
     def icon(self, name: object, cls: str = "mkd-icon", v: View | None = None, labelled: bool | None = None,
              alt: str = "") -> str:
-        """An icon: one of the pack's own glyphs, else the shared glyph its name resolves to.
+        """An icon: one of the pack's own glyphs (by its name, or the core icon its name resolves to), else the
+        shared glyph.
 
         In a pack with period rules (R-PACK-031.C2) a core icon is drawn through ``period.icons``, else as
         ``iconFallback``: an own glyph, or ``"text"`` — the icon's text (``alt``, the ``accessibilityLabel`` of ``v``,
@@ -154,8 +155,9 @@ class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
             return period_mod.glyph_svg(pack.id, n0, pack.glyphs[n0], cls)
         n = pack.icons.get(n0, n0)
         if pack.period is None:
-            if n in pack.glyphs:
-                return period_mod.glyph_svg(pack.id, n, pack.glyphs[n], cls)
+            for own in (n, icons.resolve(n)):  # under every name the core icon answers to
+                if own in pack.glyphs:
+                    return period_mod.glyph_svg(pack.id, own, pack.glyphs[own], cls)
             markup, found = icons.svg(n, cls)
             if not found:
                 self.diags.warning(f"unknown icon {n!r}", v.loc if v else None, "icon")

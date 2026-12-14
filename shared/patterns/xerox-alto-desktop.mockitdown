@@ -1,0 +1,92 @@
+// The Xerox Alto (1973) running Neptune, its file manager, which stands for the desktop the Alto did not have:
+// every Alto program takes the whole 606 x 808 portrait display. At the top the square Start button, the message
+// box with what the Red, Yellow and Blue mouse buttons do, and Quit, Clear and Type. Below them two directories:
+// the disk's files at the left, two of them selected to be copied, the scroll cursor standing in the scroll
+// area beside the list, and a second directory at the right.
+import XeroxAlto
+
+AltoScreen {
+  Neptune {
+    NeptuneButton("Start")
+    NeptuneMessage {
+      Text("Ready:")
+      Text("Select file names with the mouse")
+      Text("Red-Copy, Yel-Copy/Rename, Blue-Delete")
+      Text("Click 'Start' to execute file name commands")
+    }
+    NeptuneButton("Quit")
+    NeptuneButton("Clear")
+    NeptuneButton("Type")
+    NeptunePanel("Guest -- BasicDisk.BFS") {
+      PanelHeader {
+        PanelCount("Pages", 1609)
+        PanelCount("Files listed", 38)
+        PanelCount("Files selected", 2)
+        PanelCount("Delete", 0)
+        PanelCount("Copy/Rename", 0)
+        PanelCount("Copy", 2)
+        NeptuneButton("Log")
+      }
+      DirectoryPath("DP0:<SysDir.> \\*.\\*")
+      FileList {
+        FileEntry("Arrows10.al")
+        FileEntry("Bravo.error")
+        FileEntry("Bravo.messages")
+        FileEntry("Bravo.run")
+        FileEntry("Bravo.state")
+        FileEntry("Budget80.bravo").selected()
+        FileEntry("Chat.run")
+        FileEntry("Com.cm")
+        FileEntry("Draw.run")
+        FileEntry("Empress.run")
+        FileEntry("Executive.run")
+        FileEntry("Fonts.widths")
+        FileEntry("Form.letter")
+        FileEntry("Form.memo")
+        FileEntry("Form.report")
+        FileEntry("Ftp.log")
+        FileEntry("Ftp.run")
+        FileEntry("Gacha10.al")
+        FileEntry("Gacha12.al")
+        FileEntry("Galley.run")
+        FileEntry("Helvetica8.al")
+        FileEntry("Helvetica10.al")
+        FileEntry("Helvetica12.al")
+        FileEntry("Laurel.profile")
+        FileEntry("Laurel.run")
+        FileEntry("Letters.dm")
+        FileEntry("Logo24.al")
+        FileEntry("Markup.run")
+        FileEntry("Memo.bravo").selected()
+        FileEntry("Neptune.run", scrollCursor: true)
+        FileEntry("Press.run")
+        FileEntry("Rem.cm")
+        FileEntry("SampleDoc.bravo")
+        FileEntry("Sil.run")
+        FileEntry("Sys.boot")
+        FileEntry("SysFont.al")
+        FileEntry("TimesRoman10.al")
+        FileEntry("TimesRoman12.al")
+      }
+    }
+    NeptunePanel("Guest -- BasicDisk.BFS") {
+      PanelHeader {
+        PanelCount("Pages", 1609)
+        PanelCount("Files listed", 5)
+        PanelCount("Files selected", 0)
+        PanelCount("Delete", 0)
+        PanelCount("Copy/Rename", 0)
+        PanelCount("Copy", 0)
+        NeptuneButton("Log")
+      }
+      DirectoryPath("DP0:<Letters> \\*.\\*")
+      FileList {
+        FileEntry("Agenda.bravo")
+        FileEntry("Budget79.bravo")
+        FileEntry("Reply.bravo")
+        FileEntry("Trip.bravo")
+        FileEntry("Visit.bravo")
+      }
+    }
+  }
+}

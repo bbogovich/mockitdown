@@ -83,6 +83,8 @@ nav:
         - GitHub Primer: packs/primer.md
         - Vuetify (Vue): packs/vuetify.md
         - PrimeVue · PrimeNG: packs/prime.md
+        - Salesforce Lightning: packs/slds.md
+        - Atlassian: packs/atlassian.md
     - Mobile:
         - SwiftUI (iOS, iPadOS, macOS): packs/swiftui.md
         - Android (Material 3): packs/android.md
@@ -92,12 +94,16 @@ nav:
         - BlackBerry (BlackBerry OS 5): packs/blackberry.md
     - Retro:
         - NLS, Mother of All Demos (1968): retro/nls.md
+        - Xerox Alto (1973): retro/xerox-alto.md
+        - PERQ, POS F.1 (1980): retro/perq.md
         - Xerox Star (1981): retro/xerox-star.md
         - Lisa Office System (1983): retro/lisa.md
+        - Visi On (1983): retro/visi-on.md
         - Macintosh, System 1–6 (1984): retro/mac-classic.md
         - Atari ST GEM (1985): retro/gem.md
         - Windows 1.0 (1985): retro/win1.md
         - GEOS, Commodore 64 (1986): retro/geos.md
+        - NeWS, Sun (1986): retro/news.md
         - Windows 2.x (1987): retro/win2.md
         - Amiga Workbench 1.3 (1988): retro/amiga.md
         - Apple IIgs GS/OS (1988): retro/gsos.md
@@ -142,6 +148,8 @@ nav:
           - Primer: reference/primer.md
           - Vuetify: reference/vuetify.md
           - PrimeVue · Aura: reference/prime.md
+          - Salesforce Lightning: reference/slds.md
+          - Atlassian: reference/atlassian.md
       - Mobile:
           - SwiftUI: reference/swiftui.md
           - Android · Jetpack Compose: reference/android.md
@@ -151,12 +159,16 @@ nav:
           - BlackBerry: reference/blackberry.md
       - Retro:
           - NLS (oN-Line System): reference/nls.md
+          - Xerox Alto: reference/xerox-alto.md
+          - PERQ: reference/perq.md
           - Xerox Star: reference/xerox-star.md
           - Lisa Office System: reference/lisa.md
+          - Visi On: reference/visi-on.md
           - Macintosh (System 6): reference/mac-classic.md
           - Atari ST GEM: reference/gem.md
           - Windows 1.0: reference/win1.md
           - GEOS (Commodore 64): reference/geos.md
+          - NeWS: reference/news.md
           - Windows 2.x: reference/win2.md
           - Amiga Workbench: reference/amiga.md
           - GS/OS (Apple IIgs): reference/gsos.md

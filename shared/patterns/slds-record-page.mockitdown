@@ -1,0 +1,88 @@
+// Lightning Experience: an opportunity's record page. The global header and the navigation bar, the record's page
+// header with its highlights and actions, the sales path, the details beside the activity timeline, related lists.
+VStack(alignment: .stretch, spacing: 0) {
+  GlobalHeader(search: "Search…", notifications: 3, avatar: "Ana Lima") {
+    HeaderAction("favorite")
+    HeaderAction("add")
+    HeaderAction("help")
+    HeaderAction("setup")
+  }
+  NavigationBar("Sales") {
+    NavigationTab("Home")
+    NavigationTab("Opportunities", selected: true, menu: true)
+    NavigationTab("Leads", menu: true)
+    NavigationTab("Accounts", menu: true)
+    NavigationTab("Contacts", menu: true)
+    NavigationTab("Campaigns", menu: true)
+    NavigationTab("Dashboards", menu: true)
+    NavigationTab("Reports", menu: true)
+  }
+  PageBody {
+    PageHeader("Tidewater Cafés: 40 espresso machines", object: "Opportunity", icon: "standard:opportunity", actions: {
+      Button("Follow", icon: "add")
+      ButtonGroup {
+        Button("Edit")
+        Button("New Case")
+        Button("New Note")
+        ButtonIcon("utility:down")
+      }
+    }) {
+      Highlights {
+        RecordField("Account Name", Link("Tidewater Cafés"))
+        RecordField("Close Date", "12/18/2026")
+        RecordField("Amount", "$84,000.00")
+        RecordField("Opportunity Owner", Link("Ana Lima"))
+      }
+    }
+    HStack(spacing: 24) {
+      Path(["Qualification", "Needs Analysis", "Proposal", "Negotiation", "Closed"], current: 2)
+      Button("Mark Stage as Complete", variant: "brand", icon: "check")
+    }
+    .frame(maxWidth: .infinity)
+    HStack(alignment: .top, spacing: 12) {
+      VStack(alignment: .stretch, spacing: 12) {
+        Card("Details") {
+          RecordLayout(columns: 2) {
+            RecordField("Opportunity Name", "Tidewater Cafés: 40 espresso machines")
+            RecordField("Stage", "Proposal")
+            RecordField("Type", "New Business")
+            RecordField("Probability (%)", "50%")
+            RecordField("Primary Campaign", Link("Autumn Coffee Fair"))
+            RecordField("Next Step", "Send the revised quote")
+          }
+        }
+        HStack(alignment: .top, spacing: 12) {
+          Card("Contact Roles (2)", icon: "standard:contact", footer: { Link("View All") }) {
+            MediaObject("Ben Okafor", subtitle: "Decision Maker", icon: "standard:contact")
+            MediaObject("Chen Wu", subtitle: "Technical Buyer", icon: "standard:contact")
+          }
+          Card("Products (2)", icon: "standard:product", footer: { Link("View All") }) {
+            MediaObject("Espresso machine E40", subtitle: "Quantity: 40", icon: "standard:product")
+            MediaObject("Service plan, 3 years", subtitle: "Quantity: 1", icon: "standard:product")
+          }
+        }
+      }
+      .frame(maxWidth: .infinity)
+      Card {
+        Tabs(selection: "Activity") {
+          Tab("Activity") {
+            HStack(spacing: 8) {
+              ButtonIcon("email")
+              ButtonIcon("log_a_call")
+              ButtonIcon("event")
+              ButtonIcon("task")
+            }
+            Activity {
+              ActivityItem("Send the revised quote", icon: "standard:task", time: "Dec 16", description: "You have an upcoming task")
+              ActivityItem("Tasting at the Porto branch", icon: "standard:event", time: "Dec 11", description: "You had an event with Ben Okafor")
+              ActivityItem("Re: Delivery dates", icon: "standard:email", time: "Dec 9", description: "You sent an email to Chen Wu")
+              ActivityItem("Call about the service plan", icon: "standard:log_a_call", time: "Dec 4", description: "You logged a call")
+            }
+          }
+          Tab("Chatter") { Text("No posts yet") }
+        }
+      }
+      .frame(width: 400)
+    }
+  }
+}

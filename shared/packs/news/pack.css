@@ -1,0 +1,348 @@
+/* mockitdown pack: news — Sun NeWS 1.1 (1988), the Network extensible Window System, with its Lite toolkit.
+ *
+ * The whole 1152 × 900 screen of a Sun-3 in 225 colours: the plain blue-green desktop (#3F9FBF) and on it white
+ * windows with a thin outline, a plain border 14 points wide and a thin outline around what they hold, the title in
+ * italic in the top border, the circular close control at the top left and the stretch control at the bottom right;
+ * nothing marks the window in use but that it is drawn last. Menus are white boxes with a hard grey shadow, their
+ * items centred, " =>" after one that opens a menu. Buttons are capsules, labels bold, a text field its text on a
+ * rule, a slider a thin line with a mark hanging from it. Positions and colours were read from the pixels of a capture of
+ * NeWS 1.1, the clock from roundclock's own source and the items from the manual's figures (SRC-30#refs). NeWS had
+ * one look: the dark appearance repeats the light one.
+ */
+
+/* ---------- frame, type and the small drawings ---------- */
+.mkd-pack-news .mkd-frame {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 14px;
+  line-height: 17px;
+  --news-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' shape-rendering='auto' d='M2.6 7A5.6 5.6 0 0 1 12.6 4.6M13.4 9A5.6 5.6 0 0 1 3.4 11.4'/%3E%3Cpath d='M14.8 2v4.8h-4.8zM1.2 14v-4.8h4.8z'/%3E%3C/svg%3E");
+  --news-stretch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M13 4h2v11h-11v-2h9z'/%3E%3Cpath fill='none' stroke='%23000' stroke-dasharray='1 1' d='M10.5 6v5M6 10.5h3'/%3E%3C/svg%3E");
+  --news-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffffff' stroke='%23000' d='M8 .5l7.5 7.5h-4.5v6.5h-6v-6.5h-4.5z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' d='M11.5 8v6h-7'/%3E%3C/svg%3E");
+  --news-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cg transform='rotate(180 8 8)'%3E%3Cpath fill='%23ffffff' stroke='%23000' d='M8 .5l7.5 7.5h-4.5v6.5h-6v-6.5h-4.5z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' d='M11.5 8v6h-7'/%3E%3C/g%3E%3C/svg%3E");
+  --news-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cg transform='rotate(-90 8 8)'%3E%3Cpath fill='%23ffffff' stroke='%23000' d='M8 .5l7.5 7.5h-4.5v6.5h-6v-6.5h-4.5z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' d='M11.5 8v6h-7'/%3E%3C/g%3E%3C/svg%3E");
+  --news-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cg transform='rotate(90 8 8)'%3E%3Cpath fill='%23ffffff' stroke='%23000' d='M8 .5l7.5 7.5h-4.5v6.5h-6v-6.5h-4.5z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' d='M11.5 8v6h-7'/%3E%3C/g%3E%3C/svg%3E");
+  --news-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' shape-rendering='auto' d='M3.5 8l3 4 8-10'/%3E%3C/svg%3E");
+  --news-workstation: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff' stroke='%23000' stroke-width='.25'%3E%3Cpath d='M3.6 8.1c-2 .3-2.6 1.2-2.6 2.4q0 1 .9 1.3' fill='none'/%3E%3Cpath d='M13.4 3.1l1.1.9v4.4l-1.1 1.4z'/%3E%3Crect x='3.4' y='2.6' width='10.2' height='6.1' rx='.5'/%3E%3Crect x='4.1' y='3.2' width='8.8' height='4.8' rx='.5'/%3E%3Cpath d='M3.2 10h11.2l-.4 1.1h-11.2z' fill='%23000'/%3E%3Cpath d='M7.2 8.7h2.6v1.5h-2.6z'/%3E%3Cpath d='M2.6 11.7h11.2l-.9 2h-11.2z'/%3E%3Cpath d='M5 4h1.6'/%3E%3Cpath d='M3.2 12.3h9.6M3 12.7h9.6' stroke-dasharray='.25 .25'/%3E%3Cpath d='M4.2 13.2h6.6'/%3E%3C/g%3E%3C/svg%3E");
+  --news-menu-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' stroke='%23fff' d='M.5 5.5h9.5v-4l7.5 6.500-7.5 6.5v-4h-9.5z'/%3E%3C/svg%3E");
+  --news-rule: linear-gradient(var(--mkd-frame), var(--mkd-frame));
+  --news-white: linear-gradient(var(--mkd-bg), var(--mkd-bg));
+}
+.mkd-pack-news .mkd-frame .mkd-screen { background: var(--mkd-bg); color: var(--mkd-fg); }
+.mkd-pack-news .mkd-text { color: inherit; }
+.mkd-pack-news .mkd-icon--text { font-size: inherit; }
+
+/* ---------- LiteWindow: two thin outlines 14 points apart, the title and the two controls between them ---------- */
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"]) { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; flex: none; align-self: flex-start; gap: 0; min-width: 64px; padding: 14px; border: 1px solid var(--mkd-frame); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; overflow: hidden; }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"]) > :is(.mkd-card__header, .mkd-code__bar) { position: absolute; inset: 0 0 auto; display: flex; justify-content: center; gap: 0; height: 14px; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"]) > :is(.mkd-card__header, .mkd-code__bar) :is(.mkd-card__titles, .mkd-card__title, .mkd-code__title) { flex: 0 1 auto; max-width: 100%; color: inherit; font: italic 400 12px/14px var(--mkd-font); text-align: center; white-space: nowrap; overflow: hidden; }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"]) > .mkd-code__bar .mkd-chrome__lights { display: none; }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"]) > .mkd-card__header .mkd-card__subtitle { display: none; }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"])::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 15px; height: 14px; background: var(--news-close) -1px -1px / 16px 16px no-repeat, var(--mkd-bg); }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"])::after { content: ""; position: absolute; right: 1px; bottom: 1px; width: 16px; height: 16px; background: var(--news-stretch) 0 0 / 16px 16px no-repeat; pointer-events: none; }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"]) > :is(.mkd-card__body, .mkd-code__body) { position: relative; flex: 1 1 auto; min-height: 0; gap: 6px; padding: 6px 8px; border: 1px solid var(--mkd-frame); background: var(--mkd-bg); color: var(--mkd-fg); overflow: hidden; }
+/* a window told nothing to hold is still one: its client area is drawn by the header */
+.mkd-pack-news .mkd-card[data-kind="window"]:not(:has(> .mkd-card__body)) { min-height: 108px; }
+.mkd-pack-news .mkd-card[data-kind="window"]:not(:has(> .mkd-card__body)) > .mkd-card__header { inset: 0; align-items: flex-start; height: auto; }
+.mkd-pack-news .mkd-card[data-kind="window"]:not(:has(> .mkd-card__body)) > .mkd-card__header::before { content: ""; position: absolute; inset: 14px; box-sizing: border-box; border: 1px solid var(--mkd-frame); }
+
+/* the window device: the screen inside a LiteWindow, its border the chrome */
+.mkd-pack-news .mkd-frame[data-chrome="window"] { position: relative; padding: 0 14px 14px; border: 1px solid var(--mkd-frame); background: var(--mkd-bg); }
+.mkd-pack-news .mkd-frame[data-chrome="window"] .mkd-screen { border: 1px solid var(--mkd-frame); }
+.mkd-pack-news .mkd-frame[data-chrome="window"]::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 15px; height: 14px; background: var(--news-close) -1px -1px / 16px 16px no-repeat; }
+.mkd-pack-news .mkd-frame[data-chrome="window"]::after { content: ""; position: absolute; right: 1px; bottom: 1px; width: 16px; height: 16px; background: var(--news-stretch) 0 0 / 16px 16px no-repeat; }
+.mkd-pack-news .mkd-chrome--window { height: 14px; padding: 0; gap: 0; border: 0; background: var(--mkd-bg); color: var(--mkd-fg); }
+.mkd-pack-news .mkd-chrome--window i[data-btn] { display: none; }
+.mkd-pack-news .mkd-chrome--window .mkd-chrome__title-text { font: italic 400 12px/14px var(--mkd-font); color: var(--mkd-fg); white-space: nowrap; }
+.mkd-pack-news .mkd-chrome--statusbar { display: none; }
+
+/* ---------- ScrollWindow: the right and the bottom border are scroll bars 16 points wide ---------- */
+.mkd-pack-news .mkd-card:is([data-el="ScrollWindow"], [data-el="Console"]) { --news-thumb: right 0 top 32px; --news-thumb-in: right 1px top 33px; padding: 14px 16px 16px 14px; }
+.mkd-pack-news .mkd-card:is([data-el="ScrollWindow"], [data-el="Console"])[data-variant="end"] { --news-thumb: right 0 bottom 34px; --news-thumb-in: right 1px bottom 35px; }
+.mkd-pack-news .mkd-card:is([data-el="ScrollWindow"], [data-el="Console"])::after {
+  inset: 0;
+  width: auto;
+  height: auto;
+  background:
+    var(--news-stretch) right 3px bottom 1px / 16px 16px no-repeat,
+    var(--news-up) right 0 top 15px / 16px 16px no-repeat, var(--news-down) right 0 bottom 17px / 16px 16px no-repeat,
+    var(--news-left) left 15px bottom 0 / 16px 16px no-repeat, var(--news-right) right 17px bottom 0 / 16px 16px no-repeat,
+    var(--news-rule) right 0 top 14px / 16px 1px no-repeat, var(--news-rule) right 0 top 31px / 16px 1px no-repeat,
+    var(--news-rule) right 0 bottom 16px / 16px 1px no-repeat, var(--news-rule) right 0 bottom 33px / 16px 1px no-repeat,
+    var(--news-rule) left 14px bottom 0 / 1px 16px no-repeat, var(--news-rule) left 31px bottom 0 / 1px 16px no-repeat,
+    var(--news-rule) right 16px bottom 0 / 1px 16px no-repeat, var(--news-rule) right 33px bottom 0 / 1px 16px no-repeat,
+    var(--news-white) var(--news-thumb-in) / 14px 16px no-repeat, var(--news-rule) var(--news-thumb) / 16px 18px no-repeat,
+    var(--news-white) left 33px bottom 1px / 16px 14px no-repeat, var(--news-rule) left 32px bottom 0 / 18px 16px no-repeat,
+    var(--news-white) right 0 top 15px / 16px 16px no-repeat, var(--news-white) right 0 bottom 17px / 16px 16px no-repeat,
+    var(--news-white) left 15px bottom 0 / 16px 16px no-repeat, var(--news-white) right 17px bottom 0 / 16px 16px no-repeat,
+    linear-gradient(var(--mkd-trough), var(--mkd-trough)) right 0 top 32px / 16px calc(100% - 66px) no-repeat,
+    linear-gradient(var(--mkd-trough), var(--mkd-trough)) left 32px bottom 0 / calc(100% - 66px) 16px no-repeat;
+}
+.mkd-pack-news .mkd-card[data-kind="window"]:is([data-el="ScrollWindow"], [data-el="Console"]):not(:has(> .mkd-card__body)) > .mkd-card__header::before { inset: 14px 16px 16px 14px; }
+/* the console: the system's messages, and the caret, a thin line on a small triangle, after the last of them */
+.mkd-pack-news .mkd-card[data-el="Console"] > .mkd-card__body { gap: 0; padding: 13px 9px; }
+.mkd-pack-news .mkd-card[data-el="Console"] > .mkd-card__body > .mkd-text { white-space: pre-wrap; }
+.mkd-pack-news .mkd-card[data-el="Console"] > .mkd-card__body > .mkd-text:last-child::after { content: ""; display: inline-block; width: 11px; height: 18px; margin: 0 0 -8px 3px; background: linear-gradient(var(--mkd-caret), var(--mkd-caret)) 5px 0 / 1px 13px no-repeat, conic-gradient(from 132deg at 50% 0, var(--mkd-caret) 96deg, transparent 0) 0 100% / 11px 5px no-repeat; }
+
+/* ---------- psterm: the session in the fixed-width font, 7 by 15 points a character, the cursor a block ---------- */
+.mkd-pack-news .mkd-code[data-el="Terminal"] > .mkd-code__body { padding: 4px 1px; font: 400 11.667px/15px var(--mkd-font-mono); }
+.mkd-pack-news .mkd-code[data-el="Terminal"] .mkd-code__line { min-height: 15px; padding: 0; line-height: 15px; }
+.mkd-pack-news .mkd-code[data-el="Terminal"] .mkd-code__text { padding: 0; font: inherit; white-space: pre; }
+.mkd-pack-news .mkd-code[data-el="Terminal"] .mkd-code__text * { opacity: 1; color: inherit; font: inherit; }
+.mkd-pack-news .mkd-code[data-el="Terminal"] .mkd-code__line:last-child .mkd-code__text::after { content: ""; display: inline-block; width: 7px; height: 13px; margin-left: 7px; vertical-align: -3px; background: var(--mkd-fg); }
+.mkd-pack-news .mkd-code[data-el="Terminal"] .mkd-code__line:last-child .mkd-code__text:not(:has(:not(:empty)))::after { margin-left: 0; }
+
+/* ---------- the desktop: icons along the bottom, everything else from its top left corner ---------- */
+.mkd-pack-news .mkd-canvas[data-el="NewsDesktop"] { display: flex; align-items: flex-end; gap: 2px; min-height: 0; padding: 2px; border: 0; background: var(--mkd-desktop); color: var(--mkd-fg); }
+.mkd-pack-news .mkd-canvas[data-el="NewsDesktop"] > :not([data-positioned], [data-state="closed"]:not([style*="translate("]), [data-el="LiteIcon"]:not([style*="translate("])) { position: absolute; left: 0; top: 0; }
+.mkd-pack-news .mkd-canvas[data-el="NewsDesktop"] > [data-positioned="true"] { z-index: auto; }
+/* a closed window: 64 points square, the picture over a rule, the name below it */
+.mkd-pack-news :is(.mkd-label[data-el="LiteIcon"], .mkd-card[data-kind="window"][data-state="closed"], .mkd-code[data-el="Terminal"][data-state="closed"]) { flex: none; align-self: auto; display: flex; flex-direction: column; align-items: stretch; gap: 0; box-sizing: border-box; width: 64px !important; height: 64px !important; min-width: 0; min-height: 0; padding: 0; border: 1px solid var(--mkd-frame); background: var(--mkd-bg); color: var(--mkd-fg); overflow: hidden; }
+.mkd-pack-news .mkd-label[data-el="LiteIcon"] > .mkd-label__icon { flex: none; display: flex; align-items: center; justify-content: center; height: 47px; box-sizing: border-box; border-bottom: 1px solid var(--mkd-frame); color: inherit; overflow: hidden; }
+.mkd-pack-news .mkd-label[data-el="LiteIcon"] > .mkd-label__icon .mkd-icon { flex: none; width: 64px; height: 64px; }
+.mkd-pack-news .mkd-label[data-el="LiteIcon"] > .mkd-label__icon .mkd-icon--text { display: flex; align-items: center; justify-content: center; font: 400 12px/14px var(--mkd-font); }
+.mkd-pack-news .mkd-label[data-el="LiteIcon"] > .mkd-label__title { font: 400 12px/15px var(--mkd-font); text-align: center; white-space: nowrap; overflow: hidden; }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"])[data-state="closed"]::before { inset: 0 0 auto; width: auto; height: 47px; box-sizing: border-box; border-bottom: 1px solid var(--mkd-frame); background: var(--news-workstation) 50% 50% / 64px 64px no-repeat; }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"])[data-state="closed"]::after, .mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"])[data-state="closed"] > :is(.mkd-card__body, .mkd-code__body), .mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"])[data-state="closed"] > .mkd-card__header::before { display: none; }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"])[data-state="closed"] > :is(.mkd-card__header, .mkd-code__bar) { inset: 47px 0 0; height: auto; }
+.mkd-pack-news :is(.mkd-card[data-kind="window"], .mkd-code[data-el="Terminal"])[data-state="closed"] > :is(.mkd-card__header, .mkd-code__bar) :is(.mkd-card__title, .mkd-code__title) { font: 400 12px/15px var(--mkd-font); }
+
+/* ---------- LiteMenu: a white box outlined two points thick over a hard grey shadow, the items centred ---------- */
+.mkd-pack-news :is(.mkd-menu__popup, .mkd-select__popup) { min-width: 0; padding: 6px; border: 2px solid var(--mkd-frame); border-radius: 0; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); box-shadow: 8px 8px 0 var(--mkd-menu-shadow); }
+.mkd-pack-news .mkd-menu:is([data-el="LiteMenu"], [data-el="RootMenu"]) { align-self: flex-start; }
+.mkd-pack-news .mkd-menu:is([data-el="LiteMenu"], [data-el="RootMenu"]) > .mkd-menu__popup { width: max-content; }
+.mkd-pack-news .mkd-menu[data-el="RootMenu"] > .mkd-menu__popup:empty::before { content: "Applications =>\a Demos =>\a All Windows =>\a SunView1 =>\a User Interface =>\a Repair =>\a Exit NeWS =>"; padding: 0 1px; font: 400 14px/17px var(--mkd-font); text-align: center; white-space: pre; }
+.mkd-pack-news :is(.mkd-menuitem, .mkd-select__option, .mkd-menu__popup > .mkd-menu > .mkd-menu__trigger) { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 17px; min-height: 17px; min-width: 0; padding: 0 1px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-menu-fg); box-shadow: none; font: 400 14px/17px var(--mkd-font); text-align: center; white-space: nowrap; }
+.mkd-pack-news .mkd-menuitem__label { flex: none; }
+.mkd-pack-news .mkd-menuitem__chevron { display: none; }
+.mkd-pack-news .mkd-menuitem__shortcut { margin: 0; padding-left: 14px; color: inherit; font: inherit; }
+.mkd-pack-news .mkd-menuitem:is([data-kind="submenu"], :has(> .mkd-menuitem__chevron)) > .mkd-menuitem__label::after, .mkd-pack-news .mkd-menu__popup > .mkd-menu > .mkd-menu__trigger .mkd-button__label::after { content: "\a0=>"; }
+.mkd-pack-news :is(.mkd-menuitem[data-state="hover"], .mkd-menuitem[data-selected="true"], .mkd-select__option[aria-selected="true"], .mkd-menu__popup > .mkd-menu[data-open="true"] > .mkd-menu__trigger) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-news .mkd-menuitem:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-menu-fg-3); }
+/* the menu's pointer over the left end of the chosen item */
+.mkd-pack-news .mkd-menuitem[data-state="hover"]::before { content: ""; position: absolute; left: -3px; top: 1px; width: 18px; height: 18px; background: var(--news-menu-arrow) 0 0 / 18px 18px no-repeat; }
+.mkd-pack-news .mkd-frame[data-fit="true"] .mkd-screen > .mkd-menuitem { align-self: flex-start; min-width: 98px; }
+.mkd-pack-news .mkd-menu__popup > .mkd-divider { height: 0; margin: 2px 0; border: 0; border-top: 1px solid var(--mkd-menu-sep); background: none; }
+/* a menu pulled right lies over the right end of its parent, its first item level with the one it belongs to */
+.mkd-pack-news .mkd-menu__popup > .mkd-menu { position: relative; display: flex; flex-direction: column; align-items: stretch; align-self: stretch; }
+.mkd-pack-news .mkd-menu__popup > .mkd-menu > .mkd-menu__popup { position: absolute; z-index: 2; left: calc(100% - 22px); right: auto; top: -3px; margin: 0; }
+.mkd-pack-news .mkd-menu .mkd-button__caret { display: none; }
+
+/* ---------- roundclock: a canvas as round as the clock, on a hundred units as its source draws it ---------- */
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"] { --news-hour: 0; --news-tens: 0; --news-ones: 0; --news-minute: calc(var(--news-tens) * 10 + var(--news-ones)); position: relative; flex: none; align-self: flex-start; width: 124px; height: 124px; min-height: 0; border: 0; border-radius: 50%; background: radial-gradient(ellipse 5% 5% at 50% 5%, var(--mkd-clock-mark) 97%, transparent 99%), radial-gradient(ellipse 40% 40% at 50% 50%, var(--mkd-bg) 99%, transparent 100%), var(--mkd-clock-rim); }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]::before, .mkd-pack-news .mkd-canvas[data-el="RoundClock"]::after { content: ""; position: absolute; inset: 0; background: var(--mkd-clock-hand); }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]::before { clip-path: polygon(45% 50%, 45% 30%, 50% 25%, 55% 30%, 55% 50%, 54.6% 51.9%, 53.5% 53.5%, 51.9% 54.6%, 50% 55%, 48.1% 54.6%, 46.5% 53.5%, 45.4% 51.9%); rotate: calc((var(--news-hour) * 30 + var(--news-minute) / 2) * 1deg); }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]::after { clip-path: polygon(45% 50%, 45% 15%, 50% 10%, 55% 15%, 55% 50%, 54.6% 51.9%, 53.5% 53.5%, 51.9% 54.6%, 50% 55%, 48.1% 54.6%, 46.5% 53.5%, 45.4% 51.9%); rotate: calc(var(--news-minute) * 6deg); }
+/* the plain clock: a black rim, a tick at every hour, hands a line thick */
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-variant="plain"] { background: radial-gradient(ellipse 40% 40% at 50% 50%, var(--mkd-bg) 99%, transparent 100%), repeating-conic-gradient(from -.7deg, var(--mkd-frame) 0 1.4deg, transparent 1.4deg 30deg), radial-gradient(ellipse 45% 45% at 50% 50%, var(--mkd-bg) 99%, transparent 100%), var(--mkd-frame); }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-variant="plain"]::before { clip-path: polygon(49.5% 50%, 49.5% 25%, 50.5% 25%, 50.5% 50%); background: var(--mkd-frame); }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-variant="plain"]::after { clip-path: polygon(49.5% 50%, 49.5% 15%, 50.5% 15%, 50.5% 50%); background: var(--mkd-frame); }
+/* the time: the hour, and the minute by its two digits */
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="0"], [data-level="12"]) { --news-hour: 0; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="1"], [data-level="13"]) { --news-hour: 1; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="2"], [data-level="14"]) { --news-hour: 2; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="3"], [data-level="15"]) { --news-hour: 3; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="4"], [data-level="16"]) { --news-hour: 4; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="5"], [data-level="17"]) { --news-hour: 5; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="6"], [data-level="18"]) { --news-hour: 6; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="7"], [data-level="19"]) { --news-hour: 7; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="8"], [data-level="20"]) { --news-hour: 8; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="9"], [data-level="21"]) { --news-hour: 9; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="10"], [data-level="22"]) { --news-hour: 10; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-level="11"], [data-level="23"]) { --news-hour: 11; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side^="1"] { --news-tens: 1; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side^="2"] { --news-tens: 2; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side^="3"] { --news-tens: 3; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side^="4"] { --news-tens: 4; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side^="5"] { --news-tens: 5; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"]:is([data-side="0"], [data-side="1"], [data-side="2"], [data-side="3"], [data-side="4"], [data-side="5"], [data-side="6"], [data-side="7"], [data-side="8"], [data-side="9"]) { --news-tens: 0; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side$="0"] { --news-ones: 0; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side$="1"] { --news-ones: 1; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side$="2"] { --news-ones: 2; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side$="3"] { --news-ones: 3; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side$="4"] { --news-ones: 4; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side$="5"] { --news-ones: 5; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side$="6"] { --news-ones: 6; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side$="7"] { --news-ones: 7; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side$="8"] { --news-ones: 8; }
+.mkd-pack-news .mkd-canvas[data-el="RoundClock"][data-side$="9"] { --news-ones: 9; }
+
+/* ---------- psload: the load in black from the bottom, the rule at the middle ---------- */
+.mkd-pack-news .mkd-card[data-el="LoadAverage"] { width: 152px; height: 108px; }
+.mkd-pack-news .mkd-card[data-el="LoadAverage"] > .mkd-card__body, .mkd-pack-news .mkd-card[data-el="LoadAverage"]:not(:has(> .mkd-card__body)) > .mkd-card__header::before { padding: 0; background: var(--news-rule) 0 50% / 100% 1px no-repeat, var(--mkd-bg); }
+.mkd-pack-news .mkd-card[data-el="LoadAverage"] .mkd-chart { --mkd-chart-1: var(--mkd-frame); position: absolute; inset: 0; width: 100%; height: 100%; }
+.mkd-pack-news .mkd-card[data-el="LoadAverage"] .mkd-chart svg { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transform: scaleY(4); transform-origin: 0 100%; }
+.mkd-pack-news .mkd-card[data-el="LoadAverage"] .mkd-chart__area { opacity: 1; }
+
+/* ---------- Backgammon: the panel and the board, each in its own outline ---------- */
+.mkd-pack-news .mkd-card[data-el="Backgammon"] > .mkd-card__body { gap: 14px; padding: 0; border: 0; }
+.mkd-pack-news .mkd-hstack[data-el="BackgammonPanel"] { flex: none; flex-wrap: wrap; align-items: center; align-self: stretch; align-content: flex-start; gap: 7px 10px; box-sizing: border-box; width: 602px; min-height: 93px; padding: 10px 10px 0; border: 1px solid var(--mkd-frame); font: 400 12px/13px var(--mkd-font); }
+.mkd-pack-news .mkd-hstack[data-el="BackgammonPanel"] > .mkd-divider { flex: 0 0 100%; width: auto; height: 0; min-height: 0; border: 0; background: none; }
+.mkd-pack-news .mkd-hstack[data-el="BackgammonPanel"] > .mkd-text { font: inherit; }
+.mkd-pack-news .mkd-hstack[data-el="BackgammonPanel"] > .mkd-divider ~ .mkd-text { flex: 0 0 calc(100% + 10px); margin: 0 0 -7px -10px; }
+.mkd-pack-news .mkd-hstack[data-el="BackgammonPanel"] > .mkd-divider + .mkd-text { margin-top: -4px; }
+/* fifteen columns of 40 points: the players, six points, the bar, six points, the edge; rules between them */
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] { position: relative; flex: none; align-self: flex-start; box-sizing: border-box; width: 602px; height: 402px; border: 1px solid var(--mkd-frame); border-radius: 0; background: linear-gradient(90deg, var(--mkd-frame) 1px, transparent 0) 40px 0 / 1px 100% no-repeat, linear-gradient(90deg, var(--mkd-frame) 1px, transparent 0) 280px 0 / 1px 100% no-repeat, linear-gradient(90deg, var(--mkd-frame) 1px, transparent 0) 320px 0 / 1px 100% no-repeat, linear-gradient(90deg, var(--mkd-frame) 1px, transparent 0) 560px 0 / 1px 100% no-repeat, var(--news-rule) 0 200px / 40px 1px no-repeat, var(--mkd-board); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__header { position: absolute; inset: 0 auto 0 0; width: 40px; padding: 0; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__header > .mkd-card__titles { height: 100%; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__header :is(.mkd-card__title, .mkd-card__subtitle) { flex: 1 1 0; display: flex; align-items: center; justify-content: center; width: 100%; color: inherit; font: 400 11.667px/13px var(--mkd-font-mono); letter-spacing: 1.333px; writing-mode: vertical-rl; text-orientation: upright; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body { position: absolute; inset: 0; display: grid; grid-template: 160px 1fr 160px / repeat(15, 40px); gap: 0; padding: 0; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge { grid-row: 1; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(n+13) { grid-row: 3; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+1) { grid-column: 2; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+2) { grid-column: 3; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+3) { grid-column: 4; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+4) { grid-column: 5; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+5) { grid-column: 6; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+6) { grid-column: 7; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+7) { grid-column: 9; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+8) { grid-column: 10; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+9) { grid-column: 11; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+10) { grid-column: 12; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+11) { grid-column: 13; }
+.mkd-pack-news .mkd-card[data-el="BackgammonBoard"] > .mkd-card__body > .mkd-badge:nth-child(12n+12) { grid-column: 14; }
+/* a point: a wedge, brown or black in turn, outlined in black, under its pieces */
+.mkd-pack-news .mkd-badge[data-el="BackgammonPoint"] { --news-wedge: var(--mkd-board-point); position: relative; flex: none; display: block; box-sizing: border-box; width: 40px; min-width: 0; height: 160px; padding: 0; border: 0; border-radius: 0; background: conic-gradient(from 172.875deg at 50% 100%, transparent 0) 0 0; font-size: 0; }
+.mkd-pack-news .mkd-badge[data-el="BackgammonPoint"]::before { content: ""; position: absolute; inset: 0; background: conic-gradient(from -7.125deg at 50% 100%, var(--mkd-frame) .350deg, var(--news-wedge) 0 13.9deg, var(--mkd-frame) 0 14.25deg, transparent 0); }
+.mkd-pack-news .mkd-badge[data-el="BackgammonPoint"]::after { content: ""; position: absolute; left: 4px; top: 0; width: 32px; height: calc(var(--news-pieces, 0) * 32px); background: radial-gradient(circle at 50% 50%, var(--mkd-piece-light) 14px, var(--mkd-piece-dark) 14px 16px, transparent 16px) 0 0 / 32px 32px; }
+.mkd-pack-news .mkd-badge[data-el="BackgammonPoint"][data-variant="brown"]::after { background: radial-gradient(circle at 50% 50%, var(--mkd-piece-dark) 14px, var(--mkd-piece-light) 14px 16px, transparent 16px) 0 0 / 32px 32px; }
+.mkd-pack-news .mkd-card__body > .mkd-badge[data-el="BackgammonPoint"]:nth-child(-n+12):nth-child(even), .mkd-pack-news .mkd-card__body > .mkd-badge[data-el="BackgammonPoint"]:nth-child(n+13):nth-child(odd) { --news-wedge: var(--mkd-frame); }
+.mkd-pack-news .mkd-card__body > .mkd-badge[data-el="BackgammonPoint"]:nth-child(n+13)::before { scale: 1 -1; }
+.mkd-pack-news .mkd-card__body > .mkd-badge[data-el="BackgammonPoint"]:nth-child(n+13)::after { top: auto; bottom: 0; }
+.mkd-pack-news .mkd-badge[data-el="BackgammonPoint"][data-size="0"] { --news-pieces: 0; }
+.mkd-pack-news .mkd-badge[data-el="BackgammonPoint"][data-size="1"] { --news-pieces: 1; }
+.mkd-pack-news .mkd-badge[data-el="BackgammonPoint"][data-size="2"] { --news-pieces: 2; }
+.mkd-pack-news .mkd-badge[data-el="BackgammonPoint"][data-size="3"] { --news-pieces: 3; }
+.mkd-pack-news .mkd-badge[data-el="BackgammonPoint"][data-size="4"] { --news-pieces: 4; }
+.mkd-pack-news .mkd-badge[data-el="BackgammonPoint"][data-size="5"] { --news-pieces: 5; }
+
+/* ---------- the Color Cube: 32 hues across, 10 saturations down, as the screen's 225 colours show them ---------- */
+.mkd-pack-news .mkd-card[data-el="ColorCube"] { width: 261px; height: 187px; }
+.mkd-pack-news .mkd-card[data-el="ColorCube"] > :is(.mkd-card__header, .mkd-card__body)::before { content: ""; position: absolute; inset: 14px; background:
+  linear-gradient(90deg, #ff1f00 0 3.125%, #ff5f00 3.125% 6.25%, #ff7f00 6.25% 9.375%, #ffbf00 9.375% 12.5%, #ffff00 12.5% 18.75%, #bfff00 18.75% 21.875%, #7fff00 21.875% 25%, #3fff00 25% 28.125%, #00ff00 28.125% 34.375%, #00ff3f 34.375% 37.5%, #00ff7f 37.5% 40.625%, #00ffbf 40.625% 46.875%, #00ffff 46.875% 50%, #00dfff 50% 53.125%, #009fff 53.125% 56.25%, #005fff 56.25% 59.375%, #003fff 59.375% 62.5%, #0000ff 62.5% 68.75%, #3f00ff 68.75% 71.875%, #7f00ff 71.875% 75%, #bf00ff 75% 78.125%, #ff00ff 78.125% 84.375%, #ff00bf 84.375% 87.5%, #ff007f 87.5% 90.625%, #ff003f 90.625% 93.75%, #ff0000 93.75% 100%) 0 0 / 100% 10.1% no-repeat,
+  linear-gradient(90deg, #ff3f00 0 3.125%, #ff5f00 3.125% 6.25%, #ff9f00 6.25% 9.375%, #ffbf00 9.375% 12.5%, #ffff00 12.5% 18.75%, #bfff00 18.75% 21.875%, #7fff00 21.875% 25%, #3fff00 25% 28.125%, #00ff00 28.125% 34.375%, #00ff3f 34.375% 37.5%, #00ff7f 37.5% 40.625%, #00ffbf 40.625% 43.75%, #00ffff 43.75% 50%, #00dfff 50% 53.125%, #009fff 53.125% 56.25%, #007fff 56.25% 59.375%, #003fff 59.375% 62.5%, #001fff 62.5% 65.625%, #0000ff 65.625% 68.75%, #3f00ff 68.75% 71.875%, #7f00ff 71.875% 75%, #bf00ff 75% 78.125%, #ff00ff 78.125% 84.375%, #ff00bf 84.375% 87.5%, #ff007f 87.5% 93.75%, #ff003f 93.75% 96.875%, #ff0000 96.875% 100%) 0 11.11% / 100% 10.1% no-repeat,
+  linear-gradient(90deg, #ff5f00 0 3.125%, #ff7f00 3.125% 6.25%, #ff9f00 6.25% 9.375%, #ffdf00 9.375% 12.5%, #ffff00 12.5% 18.75%, #bfff00 18.75% 21.875%, #7fff00 21.875% 28.125%, #3fff00 28.125% 31.25%, #00ff3f 31.25% 37.5%, #00ff7f 37.5% 40.625%, #00ffbf 40.625% 43.75%, #00ffff 43.75% 50%, #00dfff 50% 53.125%, #00bfff 53.125% 56.25%, #007fff 56.25% 59.375%, #005fff 59.375% 62.5%, #003fff 62.5% 65.625%, #3f1fff 65.625% 68.75%, #7f1fff 68.75% 75%, #bf1fff 75% 78.125%, #ff1fff 78.125% 84.375%, #ff1fbf 84.375% 90.625%, #ff1f7f 90.625% 93.75%, #ff1f3f 93.75% 96.875%, #ff1f00 96.875% 100%) 0 22.22% / 100% 10.1% no-repeat,
+  linear-gradient(90deg, #ff5f3f 0 3.125%, #ff7f3f 3.125% 6.25%, #ffbf3f 6.25% 9.375%, #ffdf3f 9.375% 12.5%, #ffff3f 12.5% 18.75%, #bfff3f 18.75% 25%, #7fff3f 25% 28.125%, #3fff3f 28.125% 34.375%, #3fff7f 34.375% 40.625%, #3fffbf 40.625% 43.75%, #3fffff 43.75% 50%, #3fdfff 50% 53.125%, #3fbfff 53.125% 56.25%, #3f9fff 56.25% 59.375%, #3f7fff 59.375% 62.5%, #3f5fff 62.5% 65.625%, #3f3fff 65.625% 68.75%, #7f3fff 68.75% 71.875%, #bf3fff 71.875% 78.125%, #ff3fff 78.125% 87.5%, #ff3fbf 87.5% 90.625%, #ff3f7f 90.625% 96.875%, #ff3f3f 96.875% 100%) 0 33.33% / 100% 10.1% no-repeat,
+  linear-gradient(90deg, #ff7f3f 0 3.125%, #ff9f3f 3.125% 6.25%, #ffbf3f 6.25% 9.375%, #ffdf3f 9.375% 12.5%, #ffff3f 12.5% 18.75%, #bfff3f 18.75% 25%, #7fff3f 25% 31.25%, #3fff7f 31.25% 37.5%, #3fffbf 37.5% 43.75%, #3fffff 43.75% 50%, #3fdfff 50% 53.125%, #3fbfff 53.125% 56.25%, #3f9fff 56.25% 59.375%, #3f7fff 59.375% 62.5%, #3f5fff 62.5% 65.625%, #7f5fff 65.625% 71.875%, #bf5fff 71.875% 78.125%, #ff5fff 78.125% 87.5%, #ff5fbf 87.5% 93.75%, #ff5f7f 93.75% 96.875%, #ff5f3f 96.875% 100%) 0 44.44% / 100% 10.1% no-repeat,
+  linear-gradient(90deg, #ff9f7f 0 3.125%, #ffbf7f 3.125% 9.375%, #ffdf7f 9.375% 12.5%, #ffff7f 12.5% 21.875%, #bfff7f 21.875% 28.125%, #7fff7f 28.125% 34.375%, #7fffbf 34.375% 43.75%, #7fffff 43.75% 53.125%, #7fdfff 53.125% 56.25%, #7fbfff 56.25% 59.375%, #7f9fff 59.375% 62.5%, #7f7fff 62.5% 68.75%, #bf7fff 68.75% 75%, #ff7fff 75% 87.5%, #ff7fbf 87.5% 93.75%, #ff7f7f 93.75% 100%) 0 55.56% / 100% 10.1% no-repeat,
+  linear-gradient(90deg, #ff9f7f 0 3.125%, #ffbf7f 3.125% 6.25%, #ffdf7f 6.25% 12.5%, #ffff7f 12.5% 21.875%, #bfff7f 21.875% 31.25%, #7fffbf 31.25% 40.625%, #7fffff 40.625% 53.125%, #7fdfff 53.125% 56.25%, #7fbfff 56.25% 62.5%, #7f9fff 62.5% 65.625%, #bf9fff 65.625% 75%, #ff9fff 75% 90.625%, #ff9fbf 90.625% 96.875%, #ff9f7f 96.875% 100%) 0 66.67% / 100% 10.1% no-repeat,
+  linear-gradient(90deg, #ffbfbf 0 3.125%, #ffdfbf 3.125% 9.375%, #ffffbf 9.375% 25%, #bfffbf 25% 37.5%, #bfffff 37.5% 53.125%, #bfdfff 53.125% 59.375%, #bfbfff 59.375% 71.875%, #ffbfff 71.875% 90.625%, #ffbfbf 90.625% 100%) 0 77.78% / 100% 10.1% no-repeat,
+  linear-gradient(90deg, #ffdfbf 0 6.25%, #ffffbf 6.25% 31.25%, #bfffbf 31.25% 34.375%, #bfffff 34.375% 56.25%, #bfdfff 56.25% 65.625%, #ffdfff 65.625% 96.875%, #ffdfbf 96.875% 100%) 0 88.89% / 100% 10.1% no-repeat,
+  linear-gradient(90deg, #ffffff 0 65.625%, #ffdfff 65.625% 100%) 0 100% / 100% 10.1% no-repeat; }
+.mkd-pack-news .mkd-card[data-el="ColorCube"] > .mkd-card__body::before { inset: 0; }
+
+/* ---------- the toolkit's items: buttons in capsules, bold labels, text on a rule, sliders on a line ---------- */
+.mkd-pack-news .mkd-vstack[data-el="ItemPanel"] { align-items: flex-start; align-self: stretch; gap: 10px; padding: 4px 2px; }
+.mkd-pack-news .mkd-vstack[data-el="ItemPanel"] > .mkd-hstack { gap: 24px; }
+.mkd-pack-news .mkd-button { height: 19px; min-width: 0; padding: 0 10px; gap: 5px; border: 1px solid var(--mkd-frame); border-radius: 10px; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; font: 400 12px/17px var(--mkd-font); }
+.mkd-pack-news .mkd-button:where([data-variant]) { border-color: var(--mkd-frame); background: var(--mkd-bg); color: var(--mkd-fg); }
+/* the button a panel is answered with has the thick outline of the toolkit's ButtonItem */
+.mkd-pack-news .mkd-button:is([data-variant="primary"], [data-variant="borderedProminent"]) { height: 21px; border-width: 2px; border-radius: 11px; font-weight: 700; }
+.mkd-pack-news .mkd-button:is([data-selected="true"], [data-pressed="true"], [data-state="pressed"], [data-state="hover"]) { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-news .mkd-button:where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); }
+.mkd-pack-news .mkd-button:where([data-icon-only="true"]) { width: auto; padding: 0 7px; }
+.mkd-pack-news .mkd-button .mkd-icon { width: 12px; height: 12px; }
+.mkd-pack-news .mkd-button .mkd-icon--text { width: auto; height: auto; font: inherit; white-space: nowrap; }
+.mkd-pack-news .mkd-button__icon:empty, .mkd-pack-news .mkd-button__caret { display: none; }
+.mkd-pack-news .mkd-button__badge { top: -9px; right: -12px; }
+.mkd-pack-news .mkd-link { color: var(--mkd-fg); text-decoration: underline; }
+.mkd-pack-news :is(.mkd-checkbox, .mkd-radio, .mkd-toggle) { gap: 7px; color: var(--mkd-fg); }
+/* a check box, and a switch, which NeWS lacked: a square box, the check standing out of it */
+.mkd-pack-news .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; }
+.mkd-pack-news :is(.mkd-checkbox__box, .mkd-toggle__track) { position: relative; flex: none; width: 11px; height: 11px; box-sizing: border-box; border: 1px solid var(--mkd-frame); border-radius: 0; background: var(--mkd-bg); box-shadow: none; overflow: visible; }
+.mkd-pack-news :is(.mkd-checkbox[data-checked="true"] .mkd-checkbox__box, .mkd-toggle[data-on="true"] .mkd-toggle__track) { border-color: var(--mkd-frame); background: var(--mkd-bg); }
+.mkd-pack-news :is(.mkd-checkbox__box .mkd-icon, .mkd-toggle__thumb) { display: none; }
+.mkd-pack-news :is(.mkd-checkbox[data-checked="true"] .mkd-checkbox__box, .mkd-toggle[data-on="true"] .mkd-toggle__track)::after { content: ""; position: absolute; left: -2px; top: -5px; width: 16px; height: 16px; background: var(--news-check) 0 0 / 16px 16px no-repeat; }
+.mkd-pack-news .mkd-checkbox[data-el="CycleItem"] { font-weight: 700; }
+.mkd-pack-news .mkd-radio__dot { width: 11px; height: 11px; box-sizing: border-box; border: 1px solid var(--mkd-frame); background: var(--mkd-bg); box-shadow: none; }
+.mkd-pack-news .mkd-radio:where([data-checked="true"]) .mkd-radio__dot::after { inset: 2px; background: var(--mkd-frame); }
+/* choices: a row in one outline, the chosen one white on black; a segmented control has a mark before each as well */
+.mkd-pack-news .mkd-segmented__label { color: var(--mkd-fg); font: 700 14px/17px var(--mkd-font); }
+.mkd-pack-news .mkd-segmented__items { gap: 0; width: max-content; padding: 0; border: 1px solid var(--mkd-frame); border-radius: 0; background: transparent; box-shadow: none; }
+.mkd-pack-news .mkd-segmented__item { flex: 1 0 auto; display: inline-flex; align-items: center; gap: 5px; height: 19px; padding: 0 7px; border: 0; border-radius: 0; background: transparent; color: var(--mkd-fg); box-shadow: none; font: 400 14px/19px var(--mkd-font); }
+.mkd-pack-news .mkd-segmented:not([data-el="ArrayItem"]) .mkd-segmented__item::before { content: ""; flex: none; width: 9px; height: 9px; box-sizing: border-box; border: 1px solid currentColor; border-radius: 50%; }
+.mkd-pack-news .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-news .mkd-segmented:not([data-el="ArrayItem"]) .mkd-segmented__item[aria-selected="true"]::before { background: radial-gradient(circle, currentColor 2px, transparent 2.5px); }
+/* a text field: the text on a rule, its bold label before it; only a text of several lines has a box */
+.mkd-pack-news .mkd-field { gap: 5px; min-width: 60px; }
+.mkd-pack-news .mkd-field[data-labeled="true"] { flex-direction: row; align-items: center; }
+.mkd-pack-news :is(.mkd-field__label, .mkd-radiogroup__label, .mkd-labeled__label, .mkd-slider__label) { flex: none; color: var(--mkd-fg); font: 700 14px/17px var(--mkd-font); }
+.mkd-pack-news .mkd-field__helper { color: var(--mkd-fg); font: 400 12px/14px var(--mkd-font); }
+.mkd-pack-news .mkd-field__control { flex: 1 1 auto; min-height: 19px; padding: 0 1px; border: 0; border-bottom: 1px solid var(--mkd-field-border); border-radius: 0; background: var(--mkd-field-bg); color: var(--mkd-fg); box-shadow: none; font: 400 14px/17px var(--mkd-font); }
+.mkd-pack-news .mkd-field[data-el="TextEditor"] .mkd-field__control { padding: 2px 4px; border: 1px solid var(--mkd-field-border); }
+.mkd-pack-news .mkd-field:where([data-state="focused"]) .mkd-field__input::after { content: ""; display: inline-block; width: 1px; height: 14px; margin-left: 1px; vertical-align: -3px; background: var(--mkd-fg); }
+.mkd-pack-news .mkd-field__input[data-placeholder="true"] { color: var(--mkd-fg-3); }
+.mkd-pack-news .mkd-toolbar .mkd-field { align-self: center; }
+.mkd-pack-news .mkd-field__icon { color: var(--mkd-fg); }
+.mkd-pack-news :is(.mkd-field[data-kind="search"], .mkd-field[data-el="SearchField"], .mkd-select) .mkd-field__icon { display: none; }
+/* a choice that opens a menu is a button with the choice in it */
+.mkd-pack-news .mkd-select .mkd-field__control { flex: 0 1 auto; width: max-content; padding: 0 10px; border: 1px solid var(--mkd-frame); border-radius: 10px; font: 400 12px/17px var(--mkd-font); }
+.mkd-pack-news :where(.mkd-checkbox, .mkd-radio, .mkd-toggle, .mkd-field):where([data-state="disabled"]) { opacity: 1; color: var(--mkd-fg-3); }
+/* a slider: a thin line, the mark hanging from it, the value over the mark */
+.mkd-pack-news .mkd-slider { --news-thumb-name: --news-slider-thumb; anchor-scope: --news-slider-thumb; flex-direction: row; align-items: center; gap: 5px; min-width: 100px; min-height: 24px; color: var(--mkd-fg); }
+.mkd-pack-news .mkd-slider__control { position: relative; flex: 1 1 auto; }
+.mkd-pack-news :is(.mkd-slider__min, .mkd-slider__max, .mkd-slider__value) { color: var(--mkd-fg); font: 400 12px/14px var(--mkd-font); }
+.mkd-pack-news .mkd-slider__track { height: 1px; border: 0; border-radius: 0; background: var(--mkd-frame); box-shadow: none; }
+.mkd-pack-news .mkd-slider__fill { display: none; }
+.mkd-pack-news .mkd-slider__thumb { anchor-name: --news-slider-thumb; top: 0; width: 2px; height: 6px; margin: 0 0 0 -1px; border: 0; border-radius: 0; background: var(--mkd-frame); box-shadow: none; }
+.mkd-pack-news .mkd-slider__value { position: absolute; position-anchor: --news-slider-thumb; bottom: anchor(top); left: anchor(center); translate: -50% 0; font-size: 11px; line-height: 12px; }
+.mkd-pack-news .mkd-slider__ticks { display: none; }
+.mkd-pack-news .mkd-stepper__buttons { border: 1px solid var(--mkd-frame); border-radius: 10px; background: var(--mkd-bg); }
+.mkd-pack-news .mkd-stepper__button { width: 24px; height: 17px; }
+.mkd-pack-news .mkd-stepper__divider { height: 17px; background: var(--mkd-frame); }
+
+/* ---------- message boxes and toasts: a LiteWindow in the middle of the screen ---------- */
+.mkd-pack-news .mkd-scrim { background: transparent; }
+.mkd-pack-news :is(.mkd-dialog, .mkd-toast) { position: relative; box-sizing: border-box; border: 1px solid var(--mkd-frame); border-radius: 0; background: var(--news-close) -1px -1px / 16px 16px no-repeat, var(--news-stretch) right 1px bottom 1px / 16px 16px no-repeat, var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; overflow: visible; }
+.mkd-pack-news :is(.mkd-dialog, .mkd-toast)::after { content: ""; position: absolute; inset: 14px; box-sizing: border-box; border: 1px solid var(--mkd-frame); pointer-events: none; }
+.mkd-pack-news .mkd-dialog { gap: 12px; width: min(380px, 100%); padding: 28px 30px; }
+.mkd-pack-news :not(.mkd-layer) > .mkd-dialog { width: 320px; }
+.mkd-pack-news .mkd-dialog__header { position: absolute; inset: 0 0 auto; justify-content: center; height: 14px; margin: 0; padding: 0 20px; border: 0; }
+.mkd-pack-news .mkd-dialog__title { position: absolute; inset: 0 20px auto; text-align: center; color: var(--mkd-fg); font: italic 400 12px/14px var(--mkd-font); white-space: nowrap; }
+.mkd-pack-news :is(.mkd-dialog__close, .mkd-dialog__icon) { display: none; }
+.mkd-pack-news :is(.mkd-dialog__message, .mkd-dialog__body) { color: var(--mkd-fg); font: 400 14px/17px var(--mkd-font); }
+.mkd-pack-news .mkd-dialog__actions { justify-content: center; gap: 10px; padding: 0; border: 0; }
+.mkd-pack-news .mkd-layer[data-kind="toast"] { inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mkd-pack-news .mkd-toast { padding: 26px 32px; }
+.mkd-pack-news .mkd-toast__icon:empty { display: none; }
+.mkd-pack-news .mkd-toast__action { padding: 0 10px; border: 1px solid var(--mkd-frame); border-radius: 10px; background: var(--mkd-bg); color: var(--mkd-fg); font: 400 12px/17px var(--mkd-font); text-transform: none; }
+.mkd-pack-news .mkd-toast__description { opacity: 1; }
+
+/* ---------- what an application draws in its window: white boxes in thin outlines, what is chosen inverted ---------- */
+.mkd-pack-news :is(.mkd-card:not([data-kind="window"]):not([data-el="BackgammonBoard"]), .mkd-list, .mkd-tree, .mkd-table-wrap, .mkd-alert, .mkd-kanbancard, .mkd-stickynote, .mkd-message__bubble, .mkd-schedule__event, .mkd-gantt__bar, .mkd-code:not([data-el="Terminal"]), .mkd-tooltip__bubble, .mkd-placeholder, .mkd-image--placeholder, .mkd-canvas:not([data-el="NewsDesktop"], [data-el="RoundClock"])) { border: 1px solid var(--mkd-frame); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-news :is(.mkd-avatar, .mkd-chip, .mkd-badge:not([data-el="BackgammonPoint"]), .mkd-kanbancard__tag, .mkd-kanbancard__tag[data-hue], .mkd-kbd__key) { --mkd-avatar-bg: var(--mkd-bg); --mkd-avatar-fg: var(--mkd-fg); border: 1px solid var(--mkd-frame); border-radius: 0; background: var(--mkd-bg); color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-news :is(.mkd-listitem[data-selected="true"], .mkd-treeitem__row[data-selected="true"], .mkd-navitem[data-selected="true"] > .mkd-navitem__row, .mkd-calendar__day[aria-selected="true"], .mkd-table tr[aria-selected="true"] td, .mkd-chip[data-selected="true"]) { border-radius: 0; background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-news :is(.mkd-listitem, .mkd-navitem, .mkd-table tr) :is(.mkd-listitem__title, .mkd-listitem__subtitle, .mkd-listitem__detail, .mkd-listitem__trailing, .mkd-listitem__leading, .mkd-leading-icon, .mkd-navitem__icon, .mkd-navitem__label) { color: inherit; }
+.mkd-pack-news .mkd-split > .mkd-split__col:nth-child(n) > .mkd-list { border: 0; }
+.mkd-pack-news .mkd-listitem { min-height: 21px; padding: 2px 6px; gap: 7px; border-bottom: 0; color: var(--mkd-fg); }
+.mkd-pack-news .mkd-navitem__row { min-height: 19px; padding: 0 6px; border-radius: 0; color: var(--mkd-fg); font-weight: 400; }
+.mkd-pack-news .mkd-table :is(th, td) { padding: 2px 8px; border-bottom: 0; background: transparent; color: var(--mkd-fg); }
+.mkd-pack-news .mkd-table th { border-bottom: 1px solid var(--mkd-frame); font-weight: 700; }
+.mkd-pack-news .mkd-tabs__bar { gap: 0; border-bottom: 1px solid var(--mkd-frame); }
+.mkd-pack-news .mkd-tabs__tab { padding: 2px 10px; border-radius: 0; color: var(--mkd-fg); font-weight: 400; }
+.mkd-pack-news .mkd-tabs__tab[aria-selected="true"] { background: var(--mkd-hilite-bg); color: var(--mkd-hilite-fg); }
+.mkd-pack-news .mkd-tabs__tab::after { display: none; }
+.mkd-pack-news .mkd-progress__track { height: 9px; border: 1px solid var(--mkd-frame); border-radius: 0; background: var(--mkd-bg); }
+.mkd-pack-news .mkd-progress__bar { border-radius: 0; background: var(--mkd-frame); }
+.mkd-pack-news .mkd-progress__ring .mkd-progress__track { border: 0; }
+.mkd-pack-news .mkd-divider { background: var(--mkd-divider); }
+.mkd-pack-news .mkd-labeled__value { color: var(--mkd-fg); }
+.mkd-pack-news .mkd-labeled[data-el="MessageItem"] { justify-content: flex-start; gap: 5px; }
+.mkd-pack-news .mkd-schedule__event { padding: 0 3px; line-height: 13px; }
+.mkd-pack-news .mkd-schedule__event > * { flex: none; color: inherit; font-size: 12px; }
+.mkd-pack-news .mkd-calendar__day { border-radius: 0; }
+.mkd-pack-news .mkd-message[data-from="me"] .mkd-message__bubble { border-width: 2px; }
+.mkd-pack-news :is(.mkd-steps__marker, .mkd-timelineitem__dot) { border-radius: 0; box-shadow: none; }
+.mkd-pack-news :is(.mkd-rating__star, .mkd-alert__icon) { color: var(--mkd-fg); }
+.mkd-pack-news .mkd-code:not([data-el="Terminal"]) * { font-family: var(--mkd-font-mono); }
+.mkd-pack-news .mkd-map__me { border: 2px solid var(--mkd-bg); box-shadow: none; }
+
+/* ---------- charts: flat colours of the screen, outlined in black ---------- */
+.mkd-pack-news .mkd-chart rect { rx: 0; }
+.mkd-pack-news .mkd-chart__axis { stroke: var(--mkd-frame); }
+.mkd-pack-news .mkd-chart__label { fill: var(--mkd-fg); }
+.mkd-pack-news .mkd-chart__swatch { border: 1px solid var(--mkd-frame); border-radius: 0; }
+.mkd-pack-news :is(.mkd-chart:is([data-kind="area"], [data-kind="sparkline"]), .mkd-stat__spark) .mkd-chart__area { opacity: 1; }
+/* shades between two colours are dithered to the palette */
+.mkd-pack-news .mkd-chart rect[style*="color-mix"] { filter: var(--mkd-imagery); }
