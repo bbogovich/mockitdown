@@ -1,8 +1,8 @@
 ---
 title: "Role rules and typed parameters"
-spec_version: 0.14.0
+spec_version: 0.23.4
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: PACK.3
 ---
 
@@ -70,7 +70,7 @@ Shared test in both suites (`python/tests/test_roles.py` `RoleTableTests`, `type
 "TC-1: …"): every role of the renderer's role table (the Python `r_<role>` methods, the TypeScript
 `RENDER_ROLES`) has exactly one rule and no rule names a role the renderer lacks; every rule has a title,
 a valid category and the attach mode of its category; every `accepts` entry is a role or `@category`;
-every pack's `rules` is a subset of its role's; SRC-12#s6.3's examples hold (each frame accepted at the
+every pack's `rules` is a subset of its role's apart from the roles its `widens` lists (TC-3); SRC-12#s6.3's examples hold (each frame accepted at the
 root and refused in a stack, a card and a list, a Grid accepting only GridRow, a toolbar only toolbar
 items, buttons, pickers and search fields, the item roles of List, Tree and Board, content leaves, a
 button or link holding its label, overlays and annotations refused in a stack), with the hand-written
@@ -105,6 +105,14 @@ elements in the pack's order. The pack lists `"widens": ["tabs"]`; the shared te
 hand-written message, for a fixture pack whose `rules.accepts` adds `tabs` without listing it in
 `widens` (SRC-21#answers).
 
+As built (#85): the pack's elements are the neutral ones it inherits first (`TabView`, `Tabs`, `Card`, `GroupBox`,
+`Section`), then its own. Another `VStack` of the pack still refuses `AnchorBar`. The shared test of C9 is the function
+`pack_rule_problems` / `packRuleProblems` over every `shared/packs/*/pack.json`, in `python/tests/test_roles.py`
+(`RoleTableTests`, and `ObjectPageTests` for the pack's `rules` and the fixtures) and in `roles.test.ts`; its message is
+`fixture:Page widens vstack by tabs, which its widens does not list`, and a `widens` naming an unknown role fails too. A
+registered fixture pack shows that an element's own rules decide whether it holds anything (C14): a `vstack` with
+`accepts: []` cannot hold other elements, and a `text` widened by `icon` holds an `Icon`.
+
 **Realizes.** F-16
 
 | | Statement |
@@ -122,7 +130,7 @@ hand-written message, for a fixture pack whose `rules.accepts` adds `tabs` witho
 | C11 | The item roles of a collection (list item, table row and column, tree item, timeline item, board column, kanban card, menu item, tab, navigation item) MUST have the category `collection`, and a layout or the root MUST name the collections it holds by role, so that an item role is accepted only by its collection. |
 | C12 | `root.accepts` MUST accept the overlays, so that a mockup may show a dialog, sheet or toast on its own. |
 | C13 | An element name the pack does not define, and an element whose role has no rule, MUST be treated as role `unknown`. |
-| C14 | The reason MUST be `<A parent> cannot hold other elements` when the parent accepts nothing, `<A child> is attached through a presentation modifier (.sheet, .alert, .overlay), not placed inside <a parent>` for an overlay and `<A child> is attached as a modifier, not placed inside <a parent>` for an annotation, `<A child> cannot be placed inside <Element>, which its pack limits to <titles>` when the parent's pack narrows it, and otherwise `<A child> cannot be placed inside <a parent>` (`at the root of a mockup` for the root), the child named by its category when the parent accepts none of that category and by its title otherwise. |
+| C14 | The reason MUST be `<A parent> cannot hold other elements` when the parent accepts nothing by its pack's rules (C5) or else its role's, `<A child> is attached through a presentation modifier (.sheet, .alert, .overlay), not placed inside <a parent>` for an overlay and `<A child> is attached as a modifier, not placed inside <a parent>` for an annotation, `<A child> cannot be placed inside <Element>, which its pack limits to <titles>` (the titles joined as `section, card and tab view`) when the parent's pack gives it rules, and otherwise `<A child> cannot be placed inside <a parent>` (`at the root of a mockup` for the root), the child named by its category when the parent accepts none of that category and by its title otherwise. |
 | C15 | If no role rules are loaded or the pack is unknown, then `canContain` and `allowedChildren` MUST throw a `MockitdownError`. |
 | C16 | The TypeScript core MUST export `holdsChildren(pack, name)`, true when the element's role, or its pack's narrowing (C5), accepts some role, and for an element the pack does not define. |
 | C17 | The sapui5 `ObjectPageLayout` MUST accept the roles `section`, `card` and `tabs` (its sections, its header and its `AnchorBar`), widening its `vstack` rule by `tabs`. |
@@ -216,6 +224,7 @@ Both conformance suites pass with the types loaded. Expected values written by h
 
 | Version | Date | Change |
 |---|---|---|
+| 0.23.4 | 2026-12-14 | as built (#85): C14 answers from the pack's rules first and joins the titles with 'and'; TC-1 and TC-3 name the shared checker, the Python tests and the fixtures |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |
 | 0.13.11 | 2026-11-28 | as built (#32): C1 the table carries reads (top level and per rule); C10 Python reads only the reads lists |
@@ -229,6 +238,7 @@ Both conformance suites pass with the types loaded. Expected values written by h
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |
 | 0.13.11 | 2026-11-28 | as built (#32): C1 the table carries reads (top level and per rule); C10 Python reads only the reads lists |
 | 0.13.9 | 2026-11-28 | as built (#30): holdsChildren(pack, name), the editor's container test (C16) |

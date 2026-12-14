@@ -2,12 +2,12 @@
 id: R-PACK-016
 title: Role rules
 status: active
-version: 0.14.0
-rev: 11
+version: 0.23.4
+rev: 12
 page: PACK.3
 slot: reqs
 order: 1
-hash: 85c15bfff381
+hash: 0f25f6edbe9e
 source: [SRC-12, SRC-21]
 realizes: [F-16]
 requires: [R-PACK-004, R-REPO-002]
@@ -28,7 +28,7 @@ C10: The Python variant MUST package `roles.json`, MUST read only the labels of 
 C11: The item roles of a collection (list item, table row and column, tree item, timeline item, board column, kanban card, menu item, tab, navigation item) MUST have the category `collection`, and a layout or the root MUST name the collections it holds by role, so that an item role is accepted only by its collection.
 C12: `root.accepts` MUST accept the overlays, so that a mockup may show a dialog, sheet or toast on its own.
 C13: An element name the pack does not define, and an element whose role has no rule, MUST be treated as role `unknown`.
-C14: The reason MUST be `<A parent> cannot hold other elements` when the parent accepts nothing, `<A child> is attached through a presentation modifier (.sheet, .alert, .overlay), not placed inside <a parent>` for an overlay and `<A child> is attached as a modifier, not placed inside <a parent>` for an annotation, `<A child> cannot be placed inside <Element>, which its pack limits to <titles>` when the parent's pack narrows it, and otherwise `<A child> cannot be placed inside <a parent>` (`at the root of a mockup` for the root), the child named by its category when the parent accepts none of that category and by its title otherwise.
+C14: The reason MUST be `<A parent> cannot hold other elements` when the parent accepts nothing by its pack's rules (C5) or else its role's, `<A child> is attached through a presentation modifier (.sheet, .alert, .overlay), not placed inside <a parent>` for an overlay and `<A child> is attached as a modifier, not placed inside <a parent>` for an annotation, `<A child> cannot be placed inside <Element>, which its pack limits to <titles>` (the titles joined as `section, card and tab view`) when the parent's pack gives it rules, and otherwise `<A child> cannot be placed inside <a parent>` (`at the root of a mockup` for the root), the child named by its category when the parent accepts none of that category and by its title otherwise.
 C15: If no role rules are loaded or the pack is unknown, then `canContain` and `allowedChildren` MUST throw a `MockitdownError`.
 C16: The TypeScript core MUST export `holdsChildren(pack, name)`, true when the element's role, or its pack's narrowing (C5), accepts some role, and for an element the pack does not define.
 C17: The sapui5 `ObjectPageLayout` MUST accept the roles `section`, `card` and `tabs` (its sections, its header and its `AnchorBar`), widening its `vstack` rule by `tabs`.

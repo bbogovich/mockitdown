@@ -1,8 +1,8 @@
 ---
 title: Pack authoring guide
-impl_version: 0.3.85
+impl_version: 0.3.128
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: IMPL.PACKAUTH
 ---
 
@@ -68,8 +68,10 @@ Then, in this order:
 
     An element inherits its role's [role rules](architecture/roles.md) (which children it may hold, in
     the design tools). To tighten them for one element, add `"rules": {"accepts": [...]}` with role
-    names or `@category` entries; it may only narrow the role's list (a test fails otherwise), as the
-    sapui5 `ObjectPageLayout` does with `["section"]`. Rendering ignores it.
+    names or `@category` entries; it replaces the role's list and may only narrow it, unless the
+    roles beyond it are also listed in `"widens": [...]` (a test fails otherwise). The sapui5
+    `ObjectPageLayout` has `{"accepts": ["section", "card", "tabs"], "widens": ["tabs"]}`: a vertical
+    stack holds no tab view, but an object page holds its `AnchorBar`. Rendering ignores it.
 
     Each argument's type comes from its role too ([types](architecture/types.md)), so an element
     needs none of its own. When one of its parameters differs from its role's, or it takes one its
@@ -167,3 +169,4 @@ element catalogue into the specification's [Pack catalogue](../specification/pac
 | 0.3.83 | 2026-11-28 | A bezel around a chrome-`none` frame is an outline, never a border (R-DEV-001.C4, #105) |
 | 0.3.84 | 2026-11-28 | Step 5: period rules for an operating-system pack (R-PACK-031, #106) |
 | 0.3.85 | 2026-11-28 | Step 6: a trademark notice for a pack drawing real logos (R-PACK-008.C11, #107) |
+| 0.3.128 | 2026-12-14 | Element `rules` may widen the role by the roles `widens` lists (#85) |

@@ -161,7 +161,7 @@ R-PACK-012 | requirements | active | 0.19.17 r7 | PACK.1 | Pack reference galler
 R-PACK-013 | requirements | active | 0.12.11 r5 | PACK.1 | Element samples
 R-PACK-014 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI control styles
 R-PACK-015 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI presentations and navigation
-R-PACK-016 | requirements | active | 0.14.0 r11 | PACK.3 | Role rules
+R-PACK-016 | requirements | active | 0.23.4 r12 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
 R-PACK-018 | requirements | active | 0.12.12 r5 | PACK.4 | Stylesheet partials
 R-PACK-019 | requirements | active | 0.23.1 r9 | PACK.5 | Amiga Workbench pack

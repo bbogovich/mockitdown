@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (58)
+## Changes pending (57)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -35,7 +35,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-013 | Element samples | 0.8.4 | 0.12.11 | 2026-11-25 | #10 |
 | R-PACK-014 | SwiftUI control styles | 0.8.13 | 0.12.12 | 2026-11-25 | #15 |
 | R-PACK-015 | SwiftUI presentations and navigation | 0.8.9 | 0.12.12 | 2026-11-25 | #13 |
-| R-PACK-016 | Role rules | 0.13.12 | 0.14.0 | 2026-11-28 | #33 |
 | R-PACK-018 | Stylesheet partials | 0.12.5 | 0.12.12 | 2026-11-27 | #55 |
 | R-PACK-019 | Amiga Workbench pack | 0.19.18 | 0.23.1 | 2026-11-29 | #115 |
 | R-PACK-020 | Windows 1.0 in its default colours | 0.17.2 | 0.23.1 | 2026-11-29 | #109 |
@@ -99,7 +98,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 | R-TOOL-015 | New mockups from templates | — | 0.20.0 |  |  |
 
-## Implemented (76)
+## Implemented (77)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -156,6 +155,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
+| R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
 | R-PACK-031 | Period-faithful examples in system packs | 0.19.25 | 0.19.25 | 2026-11-29 | #123 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
