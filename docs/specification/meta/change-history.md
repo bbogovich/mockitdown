@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.2 | 2026-12-14 | `ARCH.3` | As built: A-WEB-4 names the command layer's module, session-commands.ts (#164) |
 | 0.25.1 | 2026-12-14 | `PACK.1` | R-PACK-008.TC-1 verifies C43 |
 | 0.25.0 | 2026-12-14 | `PACK.1`, `PACK.5`, `REND.2` | The packs of the roadmap page, and watch, vision and tv forms (SRC-31) |
 | 0.24.6 | 2026-12-14 | `ARCH.1`, `ARCH.3`, `MODEL.1`, `PACK.1`, `PACK.4`, `REPO.1` | Specification audit 2026-12-14 (#163): A-TOOLS-1, M-PACK-4, as-built clarifications, recorded gap on R-PACK-008 |

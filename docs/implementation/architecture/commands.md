@@ -1,8 +1,8 @@
 ---
 title: Commands on the selection
-impl_version: 0.3.89
+impl_version: 0.3.153
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: IMPL.COMMANDS
 ---
 
@@ -33,19 +33,20 @@ flowchart LR
 
 | File | What it holds |
 |---|---|
-| `typescript/src/design/session.ts` | `selectRange`, `toggleSelected`, `copy`, `cut` (`CutResult`), `duplicate`, `paste`, `moveUp`, `moveDown` (planned by `planDuplicate`, `planPaste`, `planMove` in `command-plans.ts`); the private `clicked`, `applyOps` (a command's operations as one step, `OpOf`), and the helpers `usedIdentifiers`, `freshIdentifiers`, `pastedViews`, `notPlaced`, `rangeSelection`, `toggledSelection` (`session-helpers.ts`) |
+| `typescript/src/design/session.ts` | `selectRange`, `toggleSelected`, `copy`, `cut` (`CutResult`), `duplicate`, `paste`, `moveUp`, `moveDown` (planned by `planDuplicate`, `planPaste`, `planMove` in `command-plans.ts`); the private `clicked`, and the helpers `usedIdentifiers`, `freshIdentifiers`, `pastedViews`, `notPlaced`, `rangeSelection`, `toggledSelection` (`session-helpers.ts`) |
 | `typescript/src/core/syntax/edit.ts` | `nodeCode(tree, node)` (a node's code at column 0, as a move carries it) and `identifiersOf(node)` (its `.id` strings), exported from `core/syntax` |
 | `typescript/src/design/index.ts` | exports `CutResult` |
 | `typescript/src/elements/outline.ts` | `#onClick` passes Shift (`range`) or Cmd/Ctrl (`toggle`) to `#choose` |
 | `typescript/src/elements/editor.ts` | `#onClick`: Shift- or Cmd/Ctrl-click on the innermost element under the pointer |
 | `typescript/src/elements/designer-keys.ts` (#98) | `DesignerKeys.onKey` (the command keys, Cmd/Ctrl+G and Shift+Cmd/Ctrl+G with `WRAP_DEFAULT`), `#toClipboard`, `#paste`, `#copied`; `designer.ts` creates it with a `KeysHost` over itself |
-| `typescript/src/design/session.ts` (#37) | `wrap`, `unwrap`, `convert`, `extractComponent`, `commands` (`DesignCommand`, the commands on the selection enabled by `selectionCommands`), `run` (`CommandArgs`, `CommandName`), `WRAP_DEFAULT`; the private `runPlan`, which applies a plan from `command-plans.ts` (or returns `planMove`'s unchanged result); `applyOps` takes a `TextStep` (`{op: "text", edits}`, re-parsed) and a selection function; helpers `holderOf`, `article`, `collectDeclarations`, `freeNames` |
+| `typescript/src/design/session.ts` (#37) | `wrap`, `unwrap`, `convert`, `extractComponent`, `commands` (`DesignCommand`, the commands on the selection enabled by `selectionCommands`), `run` (`CommandArgs`, `CommandName`), `WRAP_DEFAULT`; `commands`, `commandChoices` and `run` delegate to `session-commands.ts`; helpers `holderOf`, `article`, `collectDeclarations`, `freeNames` |
+| `typescript/src/design/session-commands.ts` (#164) | the command layer, through the session's `CommandHost`: `listCommands`, `commandChoices`, `runCommand` (each command through the session's own method), `runPlan`, which applies a plan from `command-plans.ts` (or returns `planMove`'s unchanged result), and the private `applyOps` (a command's operations as one step: each an `OpOf`, or a `TextStep` `{op: "text", edits}`, re-parsed; the selection after it a list, `inserted` or a function); it does not import `session.ts` |
 | `typescript/src/design/command-plans.ts` (#92) | the command planners, pure functions that read the session through `PlanContext` (`selection`, `isContainer`) and return a `CommandPlan` or an `EditRefusal`, changing nothing: `selectedNodes`, `placedSelection`, `rulesFor`, `packElement`, `planWrap`, `planUnwrap`, `planConvert`, `checkExtractSelection`, `planExtract`, `accepts`, `planChoices` (#132); not exported from `mockitdown/design`, and it does not import `session.ts` |
 | `typescript/src/core/roles.ts` (#37) | `labelUnderstood(pack, element, label)` and `ACTION_LABELS`: the value-independent part of R-EVAL-004.C7, which the evaluator's `understood` now calls and convert uses |
 
 ## How it works
 
-- **One step per command.** `applyOps(name, ops, select)` runs each `OpOf` (a function of the tree as
+- **One step per command.** `applyOps(host, name, ops, select)` (`session-commands.ts`) runs each `OpOf` (a function of the tree as
   the earlier operations left it and the views inserted so far) through `edit()` on the session's tree,
   so the untouched nodes, and moved ones, keep their ids. A refusal at any point changes nothing. When
   the code changed, one `begin`/`record`/`settle` makes the step, one `change` carries the single
@@ -175,3 +176,4 @@ and `python/tests/test_clipboard.py` (that text in a fence, F-19.AC10). IT-65:
 | 0.3.71 | 2026-11-28 | `session.ts` split, part 2 of 4: the command planners in `design/command-plans.ts`, called by `DesignSession`, which applies the plans as one step and keeps every editing rule (A-WEB-5.K2); behaviour unchanged (#92) |
 | 0.3.73 | 2026-11-28 | `session.ts` split, part 4 of 4: `planDuplicate`, `planPaste`, `planMove` and `selectionCommands` in `design/command-plans.ts`, `rangeSelection` and `toggledSelection` in `session-helpers.ts`; behaviour unchanged (#94) |
 | 0.3.89 | 2026-11-29 | `commandChoices` (`planChoices`, `CommandChoices`) for the designer's command prompt; IT-65 TC-3 (R-EDIT-009.C13; #132) |
+| 0.3.153 | 2026-12-14 | `commands`, `commandChoices`, `run`, `runPlan` and `applyOps` moved from `session.ts` to `design/session-commands.ts`; behaviour unchanged (#164) |
