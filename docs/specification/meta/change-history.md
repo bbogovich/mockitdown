@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.23.8 | 2026-12-14 | `PACK.1` | as built (#128): kde-plasma's system examples (R-PACK-008.C42): the Plasma desktop with Kickoff and Dolphin, the running applications, Kate and KMail, and the Plasma and KDE logos |
 | 0.23.7 | 2026-12-14 | `PACK.1` | as built (#127): gtk's system examples (R-PACK-008.C41): the GNOME Activities overview, the running applications, Calendar and Text Editor, and the GNOME foot |
 | 0.23.6 | 2026-12-14 | `PACK.1` | as built (#126): android's system examples (R-PACK-008.C40): the Android 16 home screen, the Recents overview, Gmail, Google Maps and Messages with their real logos |
 | 0.23.5 | 2026-12-14 | `PACK.1` | as built (#125): swiftui's system examples (R-PACK-008.C39): macOS 26, iOS 26 and iPadOS 26 with the real Apple logo; REF.2: the label role's badge |

@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -11,7 +11,8 @@ Automated, grown by each pack issue that builds a system's examples:
    pack — one whose id ends in `-desktop`, one whose id ends in `-running` (the desktop with
    applications running) — and at least two application mimics among the pack's entries; each file
    exists, imports no module other than the pack's, and renders without an error diagnostic (C10). The
-   test's list of built packs is C12's list once every pack is built (C12). A pack whose full desktop is built
+   test's list of built packs is C12's list without `xerox-alto`, `perq`, `visi-on` and `news`, which are not built
+   yet; each joins it when it is built (C12). A pack whose full desktop is built
    ahead of its other examples (`DESKTOP_ONLY`; none since #134 built `irix`'s) has its `-desktop` entry, imports only its own
    modules and renders without an error diagnostic (C10).
 2. The pack's example-site page (`python/examples/site/docs/<group>/<pack>.md`) holds a mockup with the
@@ -430,6 +431,25 @@ Automated, grown by each pack issue that builds a system's examples:
    windows' light and dark colours; 42 equal days with today's on Monday the 23rd, and the events inside the window in
    four colours (C10, C41).
 
+22. `kde-plasma` (C42): `python/tests/test_modern_kde_plasma.py` (`PlasmaSystemTests`): the pack's own examples are, in
+   index order, the four of C42, each on the `wide` screen without chrome, a title starting "KDE Plasma: " and naming what
+   it shows, importing no module file, rendering light and dark without a diagnostic; the conformance case
+   `kde-plasma-screen` renders the desktop; no period; the Plasma logo on every example's launcher, the KDE logo for
+   `kde.logo` and `KdeLogo()` and on none of them, and the notice; every own icon has an alias starting `kde.`, or
+   `plasma.logo`, no glyph or alias is named like a shared icon, and `kde`, `plasma`, `folder`, `user-home`,
+   `systemsettings` … are still drawn from the shared set; the wallpaper is an SVG data URL and nothing else is loaded;
+   every rule of the stylesheet partial names one of the system's own elements or an own icon; the eight folders and
+   twelve places of Dolphin, the eleven categories and six actions of Kickoff; Dolphin and KMail inactive behind Kate,
+   and the panel's tasks pinned, running and active; the parts of Kate and of KMail; the example-site page holds the
+   desktop's and the running applications' bodies. `SystemExamplesTests` lists `kde-plasma` (step 1).
+   `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2: kde-plasma …"), light and dark: the panel 44 points high
+   and 8 off the edges with the launcher, the five tasks, the tray, the clock and Show Desktop inside it in that order;
+   each window inside the screen above the panel, its title in the middle and its title bar's colour that of its state;
+   Kickoff 655 × 516 over the panel's left end, its categories inside their list and its applications in four columns;
+   the twelve places with Home selected, eight 58-point folders in three columns and the summary at the window's foot;
+   Kate in front of Dolphin and KMail; Kate's status bar on one line inside the window under the source; KMail's unread
+   messages in blue, the date under the status icon, and the message below the list (C10, C42).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -463,4 +483,5 @@ Wikipedia's articles (the desktop with the menu bar and the Dock, the two home s
 macOS 26 (C39); for `android`, the Android 16, Android 15 and Android 12 (app switcher) screenshots of Wikimedia Commons
 and the Gmail, Google Maps and Google Messages screenshots of Wikipedia's articles (C40); for `gtk`, the GNOME 48 on GNOME OS (desktop, overview, application
 grid), GNOME Shell, GNOME Files, GNOME Text Editor and GNOME Calendar screenshots and the GNOME logo of Wikimedia Commons
-(C41).
+(C41); for `kde-plasma`, the KDE Plasma 6.4.5 (light, dark, application launcher), Dolphin 25.08 and Kate 25.04 and 25.08
+screenshots and the KDE logo of Wikimedia Commons, and the screenshot of KMail on apps.kde.org (C42).

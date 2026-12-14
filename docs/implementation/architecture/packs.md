@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.131
+impl_version: 0.3.132
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -781,6 +781,32 @@ The gallery examples, all with `packs: ["gtk"]`, device `wide` and chrome `none`
 `gtk-screen`), `gtk-running`, `gtk-calendar` and `gtk-text-editor`. `python/examples/site/docs/packs/gtk.md` shows the
 overview and the running applications after its introduction. Tests: IT-75, IT-78.
 
+## KDE Plasma itself — `shared/packs/kde-plasma/` (R-PACK-008.C42, ADR-16.D5)
+
+`kde-plasma` imitates the Breeze widgets for app mockups; since #128 it also draws KDE Plasma 6 itself for its system
+examples. It declares no period (ADR-25.C2). The styles are in the partial `shared/packs/_partials/plasma-system.css`,
+included at the top of `pack.css`; every selector in it names one of the new `data-el` names or
+`svg[data-icon^="kde-plasma:"]`, so the Breeze elements and the shared icons are untouched: a widget of the pack changes
+only inside a `BreezeWindow`. New tokens, each with a light and a dark value: `plasma-*` (the panel and Kickoff),
+`places-sel`, `window-line`, `mail-count` and `wall-*`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The logos | `PlasmaLogo`, `KdeLogo`, `Image(systemName: "plasma.logo")`, `"kde.logo"` | the glyphs `plasmaLogo` (the current colour) and `kdeLogo` (the K and gear on blue); the aliases `kde` and `plasma` stay the shared `sparkles` |
+| Icons | the `icons` aliases `kde.dolphin`, `kde.folder.music`, `kde.trash`, `kde.symbol.home` … | own glyphs: the applications and folders in colour, `kde.symbol.*` in the current colour with Breeze's 1-point lines |
+| The desktop | `PlasmaDesktop`, `DesktopFile` | a canvas; `--mkd-plasma-wallpaper`, an SVG data URL with a transparent sky, over a gradient of `wall-a`, `wall-b` and `wall-c` |
+| The panel | `FloatingPanel`, `KickoffButton`, `TaskButton` (`.pinned`, `.running`, `.active`), `SystemTray`, `PanelClock`, `ShowDesktopButton` | fixed to the canvas's lower edge without a `.position`; translucent with a blur |
+| Kickoff | `Kickoff`, `KickoffHeader`, `KickoffUser`, `KickoffSearch`, `KickoffCategories`, `KickoffCategory`, `KickoffGrid`, `KickoffItem`, `KickoffFooter`, `KickoffAction` | a column of header, list beside grid, and footer |
+| Windows | `BreezeWindow` (`.active`, `.inactive`), `WindowDecoration` | the three buttons are one mask in the title's colour; an inactive window sets `header-bg` to the window's colour |
+| Dolphin | `FolderView`, `FolderItem`, `FolderSummary` | the pack's `ToolBar`, `Breadcrumb` and `PlacesPanel` at the window's measures; the summary is fixed to the window's foot |
+| Kate | `ToolViewBar`, `DocumentPath` | the pack's `TabWidget` and `CodeEditor` fill the window |
+| KMail | `FavoriteFolders`, `FolderListHeader`, `MailFolder`, `QuickSearch`, `MessageRow`, `PlainMessageBar`, `MailSubject`, `MailHeaderRow`, `MailBody` | a message row is a grid: the subject and the sender at the left, the status icon over the date at the right |
+
+The gallery examples, all with `packs: ["kde-plasma"]`, device `wide` and chrome `none`: `kde-plasma-desktop` (also the
+conformance case `kde-plasma-screen`), `kde-plasma-running`, `kde-plasma-kate` and `kde-plasma-kmail`.
+`python/examples/site/docs/packs/kde-plasma.md` shows the desktop and the running applications before its controls.
+Tests: IT-75, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -808,7 +834,8 @@ Explorer and Windows Mail as well, `fluent` the Windows 11 logo on Start since #
 File Explorer, Microsoft Edge, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive and Microsoft Store as well,
 `swiftui` the Apple logo on its Apple menu and `apple.logo` since #125, its notice naming Apple's systems and apps and
 Cisco's IOS, and `android` the Android robot and the Google logo since #126, its notice naming Google's apps;
-`gtk` the GNOME foot on `gnome` and `GnomeLogo` since #127. Tests: IT-78.
+`gtk` the GNOME foot on `gnome` and `GnomeLogo` since #127, and `kde-plasma` the Plasma logo on its launcher and the KDE
+logo on `kde.logo` and `KdeLogo` since #128, its notice naming KDE e.V. and the icons it draws after. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -1314,3 +1341,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.129 | 2026-12-14 | Apple's systems section: the swiftui system examples for macOS 26, iOS 26 and iPadOS 26, the Apple logo on `apple.logo`, the drawn wallpapers, the menu bar, windows, the Dock and the home screens in the partial `apple-system.css`, 50 own icons under `apple.*` aliases, no period; the trademark paragraph names swiftui's logo (#125) |
 | 0.3.130 | 2026-12-14 | Android itself section: the android system examples for Android 16, the Android robot on `android`, the drawn wallpaper and street map, the home screen, the Recents overview and the blue scheme of Google's apps in the partial `android-system.css`, own icons under `android.*` aliases, no period; the trademark paragraph names android's logos (#126) |
 | 0.3.131 | 2026-12-14 | GNOME itself section: the gtk system examples for GNOME 48 and 49, the GNOME foot on `gnome`, the drawn wallpaper, the top bar, the Activities overview with the dash, the windows and the parts of Files, Text Editor and Calendar in the partial `gnome-system.css`, own icons under `gnome.*` aliases, no period; the trademark paragraph names the foot (#127) |
+| 0.3.132 | 2026-12-14 | KDE Plasma itself section: the kde-plasma system examples for Plasma 6, the Plasma and KDE logos, the drawn wallpaper, the floating panel, Kickoff, the Breeze windows and the parts of Dolphin, Kate and KMail in the partial `plasma-system.css`, own icons under `kde.*` aliases, no period; the trademark paragraph names the logos (#128) |

@@ -167,3 +167,13 @@ drawn after the blue default of the newer screenshot, never the picture. The she
 dark style turns the applications and the wallpaper only. GNOME's windows have just the close button by default, as the
 pack's `HeaderBar` draws. Because `gtk` is above all the pack of real app mockups, the shell's parts and icons are
 additions with names of their own. Application content is invented (ADR-16.C2).
+
+**KDE Plasma (C42).** The examples follow Plasma 6.4 with the Breeze style, which the pack's controls imitate. The prompt's
+issue asked for the KDE logo on the launcher; Plasma itself ships Kickoff with the Plasma logo, the three dots and the
+chevron, so the examples show that, and the KDE logo is there as `KdeLogo()` and for
+`KickoffButton(icon: "kde.logo")`, which some distributions and icon themes set. `kde` and `plasma` keep the generic icon
+because existing mockups use them. Home and the Trash stand on the desktop, as Plasma's default desktop folder has the
+Trash and distributions add the home folder. Kickoff takes the focus while it is open, so the windows behind it are
+inactive. The wallpaper is a simplified drawing after Plasma 6.4's default, never the picture. Because `kde-plasma` is
+above all the pack of real app mockups, the system's parts and icons are additions with names of their own. Application
+content is invented (ADR-16.C2).

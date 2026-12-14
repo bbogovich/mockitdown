@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.23.7
+spec_version: 0.23.8
 status: draft
 updated: 2026-12-14
 page_id: PACK.1
@@ -390,6 +390,16 @@ dark style turns the applications and the wallpaper only. GNOME's windows have j
 pack's `HeaderBar` draws. Because `gtk` is above all the pack of real app mockups, the shell's parts and icons are
 additions with names of their own. Application content is invented (ADR-16.C2).
 
+**KDE Plasma (C42).** The examples follow Plasma 6.4 with the Breeze style, which the pack's controls imitate. The prompt's
+issue asked for the KDE logo on the launcher; Plasma itself ships Kickoff with the Plasma logo, the three dots and the
+chevron, so the examples show that, and the KDE logo is there as `KdeLogo()` and for
+`KickoffButton(icon: "kde.logo")`, which some distributions and icon themes set. `kde` and `plasma` keep the generic icon
+because existing mockups use them. Home and the Trash stand on the desktop, as Plasma's default desktop folder has the
+Trash and distributions add the home folder. Kickoff takes the focus while it is open, so the windows behind it are
+inactive. The wallpaper is a simplified drawing after Plasma 6.4's default, never the picture. Because `kde-plasma` is
+above all the pack of real app mockups, the system's parts and icons are additions with names of their own. Application
+content is invented (ADR-16.C2).
+
 **R-PACK-008.TC-1 — The shipped packs**
 
 Automated. Steps 1 and 6 were written by the test backfill for the pack area (#59); steps 1 and 6 grow with
@@ -420,7 +430,8 @@ Automated, grown by each pack issue that builds a system's examples:
    pack — one whose id ends in `-desktop`, one whose id ends in `-running` (the desktop with
    applications running) — and at least two application mimics among the pack's entries; each file
    exists, imports no module other than the pack's, and renders without an error diagnostic (C10). The
-   test's list of built packs is C12's list once every pack is built (C12). A pack whose full desktop is built
+   test's list of built packs is C12's list without `xerox-alto`, `perq`, `visi-on` and `news`, which are not built
+   yet; each joins it when it is built (C12). A pack whose full desktop is built
    ahead of its other examples (`DESKTOP_ONLY`; none since #134 built `irix`'s) has its `-desktop` entry, imports only its own
    modules and renders without an error diagnostic (C10).
 2. The pack's example-site page (`python/examples/site/docs/<group>/<pack>.md`) holds a mockup with the
@@ -839,6 +850,25 @@ Automated, grown by each pack issue that builds a system's examples:
    windows' light and dark colours; 42 equal days with today's on Monday the 23rd, and the events inside the window in
    four colours (C10, C41).
 
+22. `kde-plasma` (C42): `python/tests/test_modern_kde_plasma.py` (`PlasmaSystemTests`): the pack's own examples are, in
+   index order, the four of C42, each on the `wide` screen without chrome, a title starting "KDE Plasma: " and naming what
+   it shows, importing no module file, rendering light and dark without a diagnostic; the conformance case
+   `kde-plasma-screen` renders the desktop; no period; the Plasma logo on every example's launcher, the KDE logo for
+   `kde.logo` and `KdeLogo()` and on none of them, and the notice; every own icon has an alias starting `kde.`, or
+   `plasma.logo`, no glyph or alias is named like a shared icon, and `kde`, `plasma`, `folder`, `user-home`,
+   `systemsettings` … are still drawn from the shared set; the wallpaper is an SVG data URL and nothing else is loaded;
+   every rule of the stylesheet partial names one of the system's own elements or an own icon; the eight folders and
+   twelve places of Dolphin, the eleven categories and six actions of Kickoff; Dolphin and KMail inactive behind Kate,
+   and the panel's tasks pinned, running and active; the parts of Kate and of KMail; the example-site page holds the
+   desktop's and the running applications' bodies. `SystemExamplesTests` lists `kde-plasma` (step 1).
+   `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2: kde-plasma …"), light and dark: the panel 44 points high
+   and 8 off the edges with the launcher, the five tasks, the tray, the clock and Show Desktop inside it in that order;
+   each window inside the screen above the panel, its title in the middle and its title bar's colour that of its state;
+   Kickoff 655 × 516 over the panel's left end, its categories inside their list and its applications in four columns;
+   the twelve places with Home selected, eight 58-point folders in three columns and the summary at the window's foot;
+   Kate in front of Dolphin and KMail; Kate's status bar on one line inside the window under the source; KMail's unread
+   messages in blue, the date under the status icon, and the message below the list (C10, C42).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -872,18 +902,19 @@ Wikipedia's articles (the desktop with the menu bar and the Dock, the two home s
 macOS 26 (C39); for `android`, the Android 16, Android 15 and Android 12 (app switcher) screenshots of Wikimedia Commons
 and the Gmail, Google Maps and Google Messages screenshots of Wikipedia's articles (C40); for `gtk`, the GNOME 48 on GNOME OS (desktop, overview, application
 grid), GNOME Shell, GNOME Files, GNOME Text Editor and GNOME Calendar screenshots and the GNOME logo of Wikimedia Commons
-(C41).
+(C41); for `kde-plasma`, the KDE Plasma 6.4.5 (light, dark, application launcher), Dolphin 25.08 and Kate 25.04 and 25.08
+screenshots and the KDE logo of Wikimedia Commons, and the screenshot of KMail on apps.kde.org (C42).
 
 **R-PACK-008.TC-3 — Trademark notices**
 
 1. `python/tests/test_pack_registry.py` (`TrademarkTests`): the shipped packs whose `pack.json` names an
    element, icon or glyph saying `logo` (not `logout`), `AppleMenu`, `StartButton` or `StartOrb`, or whose
    `pack.css` draws the Amiga key, are exactly `amiga`, `android`, `aqua`, `beos`, `blackberry`, `cde`, `fluent`, `gem`, `geos`, `gsos`, `gtk`,
-   `irix`, `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win31`, `win95`, `wince` and `winxp`; each of
+   `irix`, `kde-plasma`, `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win31`, `win95`, `wince` and `winxp`; each of
    them and each pack of C13 declares a `trademarks` string saying "trademark(s) of" an owner, with the `amiga`, `android`, `aqua`,
-   `beos`, `blackberry`, `cde`, `fluent`, `gem`, `geos`, `gsos`, `gtk`, `irix`, `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win31`, `win95`, `wince`
+   `beos`, `blackberry`, `cde`, `fluent`, `gem`, `geos`, `gsos`, `gtk`, `irix`, `kde-plasma`, `lisa`, `mac-classic`, `macos9`, `newton`, `nextstep`, `palm`, `riscos`, `swiftui`, `vista`, `win31`, `win95`, `wince`
    and `winxp` notices written by hand; `base`,
-   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20, C22, C24, C26, C28, C30, C32, C34, C36, C38, C39, C40, C41). A pack declaring none takes its
+   `mui`, `bootstrap`, `nls`, `win1`, `win2` and `lcars` have none (C11, C13, C20, C22, C24, C26, C28, C30, C32, C34, C36, C38, C39, C40, C41, C42). A pack declaring none takes its
    parent's (R-PACK-002.C1).
 2. `python/tests/test_shared.py` (`ReferenceJsonTests`): `shared/reference/mac-classic.json` and
    `winxp.json` carry their notices in `trademarks`, `base.json` and `lcars.json` null; the gallery shows
@@ -938,6 +969,7 @@ grid), GNOME Shell, GNOME Files, GNOME Text Editor and GNOME Calendar screenshot
 | C39 | The `swiftui` pack MUST show seven examples of its own showing Apple's systems themselves, macOS 26, iOS 26 and iPadOS 26 (the versions the pack imitates), compared with the screenshots of Wikipedia's articles on them, each a pattern of `shared/patterns/` with `"packs": ["swiftui"]`, after the pack's four app examples, which stay as they were. Three on the 1280 × 800 desktop (device `desktop`, chrome `none`, a title starting "macOS: "), each a `Desktop` with the drawn wallpaper, the `MenuBar` (`AppleMenu` with the Apple logo, the front app's bold `AppMenu`, its `MenuBarMenu`s, the `MenuBarExtra`s and the `MenuBarClock` at the right), an external disk at the top right, `Window`s with 22-point corners that lie between the menu bar and the `Dock`, the last one alone active with coloured traffic lights and the others `.variant(.inactive)` with grey ones, and the `Dock` centred above the bottom edge with the macOS 26 default apps, the Downloads folder and the Trash, a dot under each `.running()` app: `swiftui-mac-desktop`, the Finder open on Documents (the sidebar, the `WindowToolbar`, the folders and documents as `FileIcon`s); `swiftui-mac-running`, Safari in front of Mail and the Finder; and `swiftui-mac-mail`, Mail with its mailboxes, the Inbox and the open message. Three on the iPhone (device `phone`, the pack's own status bar, a title starting "iOS: "): `swiftui-iphone-desktop`, the Home Screen (a `HomeScreen` whose wallpaper runs behind the status bar, two `HomeWidget`s, a `HomeGrid` of sixteen `AppIcon`s in four columns, the `HomeSearch` capsule and the `HomeDock` of four); `swiftui-iphone-running`, a conversation in Messages; and `swiftui-iphone-safari`, a web page in Safari with the `AddressField` at the bottom. One on the iPad (device `tablet`, a title starting "iPadOS: "): `swiftui-ipad-desktop`, the Home Screen with four widgets, twelve apps in six columns and the Dock of eight. The wallpapers are SVG drawn in the pack's stylesheet after each system's default, dimmed in dark, never the picture; the icons `apple.logo` and `applelogo`, which named a generic app before, draw the pack's glyph `appleLogo`, as `AppleMenu` and `AppleLogo` do; the pack draws the systems' app icons, folders, documents and Trash in colour as glyphs, each named by an icon alias starting `apple.` that no shared icon uses, so apart from the Apple logo every SwiftUI control and existing mockup looks as before; the pack's `trademarks` notice names Apple, the Apple logo, App Store, Apple Music, Apple TV, FaceTime, Finder, iMessage, iPad, iPadOS, iPhone, Keynote, Mac, macOS, Numbers, Pages, Photos, Safari, Siri, SwiftUI and IOS; the pack declares no period (ADR-25.C2); the pack's example-site page shows the Mac desktop, the Mac's running applications, both home screens and Messages, and the conformance corpus holds the cases `swiftui-screen` and `swiftui-home-screen` rendering `swiftui-mac-desktop` and `swiftui-iphone-desktop`. |
 | C40 | The `android` pack MUST show five examples of its own showing Android 16 itself (the version the pack imitates), the home screen and the overview compared with the screenshots of Wikimedia Commons and the apps with those of Wikipedia's articles, each a pattern of `shared/patterns/` with `"packs": ["android"]`, device `phone`, the pack's own status bar and a title starting "Android: ": `android-desktop`, the home screen (a `HomeScreen` whose drawn wallpaper, after the Android 16 emulator's default, runs behind the white status bar and gesture handle, the `AtAGlance` date at the top left, an `AppGrid` of five `AppIcon`s with their names, the `Hotseat` with Phone, Messages, Play Store, Chrome and Camera without names, every icon a 54-point circle, and the `SearchWidget` with the Google logo, the microphone and Lens above the gesture handle); `android-running`, the Recents `Overview` (a `RecentsRow` with the `RecentsCard` of Chrome on a web page in the middle under its icon and that of Google Maps cut off by the left edge, each card showing its app's screen at 66 %, and the `OverviewActions` Screenshot and Select); `android-gmail`, Gmail's Primary inbox with the search box, the Compose button and the Mail and Meet tabs; `android-maps`, Google Maps (a `StreetMap` drawn by the stylesheet that runs behind the status bar, with `StreetName`s, `MapPlace`s, the blue dot, the search box with the pin, the category chips, the layers, compass and directions buttons, the area's panel and the Explore, You and Contribute tabs); and `android-messages`, the conversations of Messages with the Google logo and Start chat. Google's apps MUST be drawn in their blue colour scheme through the `GoogleApp` element (`.variant(.maps)` with Maps' teal), which changes the colour roles for its own screen only. The pack MUST draw the Android robot for `android` and `android.logo`, and its other own icons in colour, the app icons as they were on Android 15 and 16, under names starting `android.`; it declares no period (ADR-25.C2), and the Compose elements, the other icons and the shared examples MUST look as they did before. In dark the wallpaper is dimmed, the search box and the overview are dark, and the map is recoloured by a filter. |
 | C41 | The `gtk` pack MUST show four examples of its own showing GNOME 48 and 49 themselves (the versions the pack imitates), compared with the GNOME screenshots of Wikimedia Commons, each a pattern of `shared/patterns/` with `"packs": ["gtk"]`, device `wide` (1440 × 900), chrome `none` and a title starting "GNOME: ", each a `Shell` under the 32-point `TopBar` (the `ActivitiesButton` with the workspace dots at the left, the `TopBarClock`'s date and time in the middle, the `SystemStatus` icons at the right; black on the desktop, the overview's grey there): `gtk-desktop`, the Activities `Overview` (the `OverviewSearch` entry; the `Workspaces`, the first in the middle at 74.7 % of its size holding the window of Files on Home under its `PreviewIcon`, the next cut off by the right edge; the `Dash` with Web, Calendar, Files, Software, Text Editor and Calculator, a dot under Files alone, which runs, and the `ShowAppsButton`); `gtk-running`, a `Workspace` that fills the screen under the bar, with Text Editor active in front of Files and Calendar, whose `ShellWindow`s take `.variant(.backdrop)` and dim their header bars, and neither dash nor icons; `gtk-calendar`, GNOME Calendar (the `MiniCalendar` and the next days' events in the sidebar, Today, Week and Month in the header bar, and the `MonthView` of six weeks of `MonthDay`s from Monday with their `MonthEvent`s in four calendars' colours, today's number in an accent circle); and `gtk-text-editor`, Text Editor (the Open menu, a new tab, the document's name over its folder, its properties and the main menu, and the `EditorText` in the monospace font with the cursor). The wallpaper MUST be drawn by the stylesheet, after the blue default of the screenshots. The shell's colours (`#222226`, `#38383b` the dash, `#404045` the entry, `#5e5e61` the pressed button, read from the screenshots) MUST be the same in both appearances; dark turns the windows and dims the wallpaper. The pack MUST draw the GNOME foot for `gnome`, `gnome.logo` and `GnomeLogo` in the current text colour, and none of the four examples shows it, since GNOME Shell shows it on neither the desktop nor the overview; its other own icons (the applications and the folders of Files in colour, the symbolic ones in the text colour) are named `gnome.` and a name of their own. It declares no period (ADR-25.C2), and the GTK and libadwaita elements, the other icons and the shared examples MUST look as they did before; the pack's example-site page shows the overview and the running applications, and the conformance corpus holds a case `gtk-screen` rendering `gtk-desktop`. |
+| C42 | The `kde-plasma` pack MUST show four examples of its own showing KDE Plasma 6 itself (the version the pack imitates), compared with the Plasma 6.4.5, Dolphin and Kate screenshots of Wikimedia Commons and KDE's own screenshot of KMail, each a pattern of `shared/patterns/` with `"packs": ["kde-plasma"]`, device `wide` (1440 × 900), chrome `none` and a title starting "KDE Plasma: ", each a `PlasmaDesktop` with the home folder and the Trash at its top left and the 44-point `FloatingPanel` 8 points off the left, right and bottom edges (the `KickoffButton`; the `TaskButton`s of System Settings, Discover, Dolphin, Kate and KMail, `.running` or `.active` with a line along their top; the `SystemTray`, the `PanelClock` and the `ShowDesktopButton`): `kde-plasma-desktop`, `Kickoff` open over the panel's left end (the user, the search field, eleven categories, the favourites in a grid of four columns, and Applications, Places, Sleep, Hibernate, Restart and Shut Down along its bottom) beside Dolphin on Home, inactive because Kickoff has the focus; `kde-plasma-running`, Kate active in front of Dolphin and KMail; `kde-plasma-kate`, Kate (its menus and tool bar, the tool views' buttons at the left, the documents' tabs, the path, the highlighted source and the status bar); and `kde-plasma-kmail`, KMail (the favourite folders, the folder tree with its unread counts, the search field, the message list and a message with its headers). A `BreezeWindow` with `.variant(.inactive)` MUST have its title and tool bar in the window's colour and its title and buttons grey. The wallpaper MUST be drawn by the stylesheet, after Plasma 6.4's default: a blue spring binding, over red in light and violet in dark. The launcher MUST show the Plasma logo, as Plasma ships it, in the current text colour; the pack MUST also draw the KDE logo, for `kde.logo` and `KdeLogo`, and none of the four examples shows it. Its own icons are named `kde.` and a name of their own, or `plasma.logo`; `kde` and `plasma` keep the shared generic icon. It declares no period (ADR-25.C2), and the Breeze elements, the other icons and the shared examples MUST look as they did before; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `kde-plasma-screen` rendering `kde-plasma-desktop`. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -1435,6 +1467,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.23.8 | 2026-12-14 | as built (#128): the kde-plasma system examples for KDE Plasma 6 (C42), their tests (TC-2 step 22), the notice by hand (TC-3), and the packs of C12 not built yet (TC-2 step 1) |
 | 0.23.7 | 2026-12-14 | as built (#127): gtk's system examples (C41): GNOME 48 and 49 themselves, the Activities overview with the dash, the desktop with running applications, Calendar and Text Editor, the GNOME foot |
 | 0.23.6 | 2026-12-14 | as built (#126): android's system examples — C40 (new: the Android 16 home screen, the Recents overview with Chrome and Google Maps, Gmail, Google Maps and Messages; the drawn wallpaper and street map, the real Android robot on android, own colour icons under android.* aliases, Google's blue scheme in GoogleApp, no period), TC-2 step 20, TC-3 (android's notice by hand) |
 | 0.23.5 | 2026-12-14 | as built (#125): swiftui's system examples — C39 (new: the macOS 26 desktop with the Finder, with Safari, Mail and the Finder running, and Mail; the iPhone Home Screen, Messages and Safari; the iPad Home Screen; the drawn wallpapers, the real Apple logo on apple.logo, own colour icons under apple.* aliases, no period), TC-2 step 19, TC-3 (swiftui's notice by hand) |
@@ -1498,6 +1531,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.23.7 | 2026-12-14 | as built (#127): gtk's system examples (C41): GNOME 48 and 49 themselves, the Activities overview with the dash, the desktop with running applications, Calendar and Text Editor, the GNOME foot |
 | 0.23.6 | 2026-12-14 | as built (#126): android's system examples — C40 (new: the Android 16 home screen, the Recents overview with Chrome and Google Maps, Gmail, Google Maps and Messages; the drawn wallpaper and street map, the real Android robot on android, own colour icons under android.* aliases, Google's blue scheme in GoogleApp, no period), TC-2 step 20, TC-3 (android's notice by hand) |
 | 0.23.5 | 2026-12-14 | as built (#125): swiftui's system examples — C39 (new: the macOS 26 desktop with the Finder, with Safari, Mail and the Finder running, and Mail; the iPhone Home Screen, Messages and Safari; the iPad Home Screen; the drawn wallpapers, the real Apple logo on apple.logo, own colour icons under apple.* aliases, no period), TC-2 step 19, TC-3 (swiftui's notice by hand) |
 | 0.23.1 | 2026-12-14 | test cases name the retro-pack test files split by pack: test_retro_<pack>.py, retro-<pack>.spec.mjs, retro_helpers.py (#152) |
