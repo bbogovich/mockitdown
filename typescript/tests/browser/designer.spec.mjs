@@ -316,10 +316,14 @@ test("R-EDIT-006 TC-2: DOM events — once per action, from the designer; an out
     const outside = document.createElement("mockitdown-outline");
     outside.id = "outside";
     outside.style.height = "12rem";
+    // The page's body is a column of the window's height that is already full: an item that may shrink would get
+    // none of its 12rem where the header's text takes one line more, as with the wider letters of Linux.
+    outside.style.flex = "none";
     document.body.prepend(outside);
     outside.session = document.querySelector("#designer").session;
     await outside.rendered;
   });
+  expect((await page.locator("#outside").boundingBox()).height).toBe(192);
   await page.click('#outside [role="treeitem"] >> text=VStack');
   await expect.poll(async () => (await seen(page)).length).toBe(1);
   const [outsideSelect] = await seen(page);

@@ -3,6 +3,10 @@
 // geometry. A modern pack has no period (ADR-25.C2). Expected values are written by hand from the clauses.
 import { expect, test } from "@playwright/test";
 import { open, renderPack } from "./gallery-helpers.mjs";
+import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
+
+/** The second run of a test that is also made with the letters a Linux reader sees (R-WEB-005.C7). */
+const WIDE = ", in a Linux reader's wider letters";
 
 // fluent: Windows 11 on the 1280 x 800 desktop, as the Windows 11 desktop screenshot of Wikipedia's article shows
 // it (R-PACK-008 C10, C11, C38)
@@ -371,10 +375,12 @@ function readAndroidSystem(ids) {
   }));
 }
 
-test("TC-2: android shows the home screen with the hotseat and the search box, the Recents overview, Gmail, Google Maps and Messages (R-PACK-008 C10, C11, C40)", async ({ page }) => {
+for (const wide of [false, true]) test(`TC-2: android shows the home screen with the hotseat and the search box, the Recents overview, Gmail, Google Maps and Messages (R-PACK-008 C10, C11, C40)${wide ? WIDE : ""}`, async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1400, height: 1100 });
+  if (wide) await wideLetters(page, "Roboto");
   const errors = await open(page, "#pack=android&tab=examples");
+  if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
   const summary = await renderPack(page, "android");
   expect(summary.errors).toEqual([]);
   expect(summary.empty).toEqual([]);
@@ -650,10 +656,12 @@ function readPlasmaSystem(ids) {
   }));
 }
 
-test("TC-2: kde-plasma shows the Plasma desktop with Kickoff and Dolphin, the running applications, Kate and KMail (R-PACK-008 C10, C11, C42)", async ({ page }) => {
+for (const wide of [false, true]) test(`TC-2: kde-plasma shows the Plasma desktop with Kickoff and Dolphin, the running applications, Kate and KMail (R-PACK-008 C10, C11, C42)${wide ? WIDE : ""}`, async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1700, height: 1100 });
+  if (wide) await wideLetters(page, "Noto Sans");
   const errors = await open(page, "#pack=kde-plasma&tab=examples");
+  if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
   const summary = await renderPack(page, "kde-plasma");
   expect(summary.errors).toEqual([]);
   expect(summary.empty).toEqual([]);

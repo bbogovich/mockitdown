@@ -86,7 +86,9 @@
 .mkd-scope .mkd-frame .mkd-vstack[data-el="BreezeWindow"] > .mkd-toolbar[data-el="ToolBar"] > .mkd-divider { align-self: center; height: 32px; min-height: 32px; margin: 0 5px; background: var(--mkd-window-line); }
 .mkd-scope .mkd-frame .mkd-vstack[data-el="BreezeWindow"] > .mkd-toolbar[data-el="StatusBar"] { flex: none; flex-wrap: nowrap; min-height: 30px; padding: 0 8px; gap: 4px; border-top-color: var(--mkd-window-line); }
 .mkd-scope .mkd-frame .mkd-vstack[data-el="BreezeWindow"] > .mkd-toolbar[data-el="StatusBar"] .mkd-button { height: 26px; gap: 7px; padding: 0 6px; }
-.mkd-scope .mkd-frame .mkd-vstack[data-el="BreezeWindow"] > .mkd-toolbar[data-el="StatusBar"] > .mkd-text { flex: none; padding: 0 7px; white-space: nowrap; }
+/* The room beside each text (7 points) gives way before any text is cut, for fonts wider than Noto Sans. */
+.mkd-scope .mkd-frame .mkd-vstack[data-el="BreezeWindow"] > .mkd-toolbar[data-el="StatusBar"] > .mkd-text { display: grid; grid-template-columns: minmax(0, 7px) max-content minmax(0, 7px); flex: 0 1 auto; min-width: min-content; white-space: nowrap; }
+.mkd-scope .mkd-frame .mkd-vstack[data-el="BreezeWindow"] > .mkd-toolbar[data-el="StatusBar"] > .mkd-text::before { content: ""; }
 
 /* ---------- Dolphin ---------- */
 .mkd-scope .mkd-frame .mkd-vstack[data-el="BreezeWindow"] .mkd-breadcrumb { height: 35px; margin: 0 6px 0 0; padding: 0 5px 0 8px; border-color: var(--mkd-window-line); border-radius: 5px; background: var(--mkd-view-alt); }

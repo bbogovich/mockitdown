@@ -6,6 +6,10 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { lowContrastText } from "./contrast-helpers.mjs";
 import { open, renderPack } from "./gallery-helpers.mjs";
+import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
+
+/** The second run of a test that is also made with the letters a Linux reader sees (R-WEB-005.C7). */
+const WIDE = ", in a Linux reader's wider letters";
 
 const ICONS = new URL("../../../shared/packs/slds/icons/", import.meta.url);
 const SOURCES = JSON.parse(readFileSync(new URL("SOURCES.json", ICONS), "utf8")).files;
@@ -354,8 +358,8 @@ function readAtlassianExamples() {
   const root = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`).shadowRoot;
   const texts = (r, s) => [...r.querySelectorAll(s)].map(text);
   const screen = (r) => {
-    const s = r.querySelector(".mkd-screen");
-    return { ...box(s), over: s.scrollHeight - s.clientHeight };
+    const s = r.querySelector(".mkd-screen"), main = r.querySelector('[data-el="Main"]');
+    return { ...box(s), wider: s.scrollWidth - s.clientWidth, cut: s.scrollHeight - s.clientHeight - parseFloat(style(main).paddingBottom) };
   };
   const shell = (r) => ({ product: text(r.querySelector(".mkd-appbar__title")), logo: r.querySelector(".mkd-appbar__logo svg").dataset.icon,
     side: box(r.querySelector('[data-el="SideNavigation"]')), screen: screen(r) });
@@ -399,10 +403,12 @@ function readAtlassianExamples() {
 const ATLASSIAN_EXAMPLES = coloursOf("atlassian", { selected: "selected-fg", selectedBg: "accent-soft", panel: "info-bg", head: "surface-3",
   subtle: "fg-2", epic: "discovery-icon", story: "success-icon" });
 
-test("TC-1: atlassian shows its Confluence page and Jira work item before the shared examples, and those in ADS's style (R-PACK-035 C10)", async ({ page: tab }) => {
+for (const wide of [false, true]) test(`TC-1: atlassian shows its Confluence page and Jira work item before the shared examples, and those in ADS's style (R-PACK-035 C10)${wide ? WIDE : ""}`, async ({ page: tab }) => {
   test.setTimeout(120_000);
   await tab.setViewportSize({ width: 1700, height: 1100 });
+  if (wide) await wideLetters(tab, "Atlassian Sans");
   const errors = await open(tab, "#pack=atlassian&tab=examples");
+  if (wide) test.skip(!await wideLettersLoaded(tab), "neither DejaVu Sans nor Verdana is installed");
   const summary = await renderPack(tab, "atlassian");
   expect(summary.errors).toEqual([]);
   expect(summary.empty).toEqual([]);
@@ -452,7 +458,10 @@ test("TC-1: atlassian shows its Confluence page and Jira work item before the sh
       for (const a of c.actions.slice(1)) expect(a.dot, a.label).toBe('"·"');
     }
     for (const e of [page, issue]) {
-      expect(e.screen.over).toBe(0);
+      // the window shows the page to its last line: where wider letters wrap the summary (Linux), the page is a line
+      // longer, as in a browser, and the window's lower edge cuts off no more than the empty padding below it
+      expect(e.screen.wider).toBe(0);
+      expect(e.screen.cut).toBeLessThanOrEqual(0);
       for (const c of e.comments) expect(c.bottom, c.author).toBeLessThanOrEqual(e.screen.bottom);
     }
     expect(reviews).toEqual(["Ana Lima", "Ben Okafor", "Chen Wu"].map((a) => [a, clear]));
