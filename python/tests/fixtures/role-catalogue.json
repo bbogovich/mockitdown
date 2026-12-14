@@ -563,6 +563,7 @@
     "Label"
    ],
    "parts": [
+    "badge",
     "icon",
     "title"
    ],

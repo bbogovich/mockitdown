@@ -16,11 +16,16 @@ class SystemExamplesTests(unittest.TestCase):
 
     Each pack issue of R-PACK-008.C8 adds its pack to PACKS."""
 
-    PACKS = ("nls", "xerox-star", "lisa", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "amiga", "nextstep", "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm", "wince", "blackberry", "fluent")
+    PACKS = ("nls", "xerox-star", "lisa", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "amiga", "nextstep", "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm", "wince", "blackberry", "fluent", "swiftui")
     #: Packs whose full desktop is built ahead of their other examples.
     DESKTOP_ONLY = ()
     #: Packs whose desktop with running applications is built (R-PACK-008.C10).
-    RUNNING = ("nls", "xerox-star", "lisa", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "amiga", "nextstep", "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm", "wince", "blackberry", "fluent")
+    RUNNING = ("nls", "xerox-star", "lisa", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "amiga", "nextstep", "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm", "wince", "blackberry", "fluent", "swiftui")
+
+    #: A pack that imitates several systems has a desktop or home screen of each (C39): the prefixes of their ids.
+    SYSTEMS = {"swiftui": ("swiftui-mac", "swiftui-iphone", "swiftui-ipad")}
+    #: The iPad's home screen stands alone; the Mac and the iPhone show running applications too (C39).
+    RUNNING_SYSTEMS = {"swiftui": ("swiftui-mac", "swiftui-iphone")}
 
     @classmethod
     def setUpClass(cls):
@@ -35,20 +40,22 @@ class SystemExamplesTests(unittest.TestCase):
                 ids = [p["id"] for p in self._entries(pid)]
                 self.assertGreaterEqual(len(ids), 3, ids)
                 desktops = [i for i in ids if i.endswith("-desktop")]
-                self.assertEqual(len(desktops), 1, ids)
+                self.assertEqual(len(desktops), len(self.SYSTEMS.get(pid, (pid,))), ids)
                 self.assertGreaterEqual(len(ids) - len(desktops), 2, ids)
 
     def test_a_desktop_with_running_applications(self):
         for pid in self.RUNNING:
             with self.subTest(pack=pid):
                 ids = [p["id"] for p in self._entries(pid)]
-                self.assertIn(f"{pid}-desktop", ids)
-                self.assertIn(f"{pid}-running", ids)
+                for system in self.RUNNING_SYSTEMS.get(pid, (pid,)):
+                    self.assertIn(f"{system}-desktop", ids)
+                    self.assertIn(f"{system}-running", ids)
 
     def test_a_full_desktop(self):
         for pid in self.PACKS + self.DESKTOP_ONLY:
             with self.subTest(pack=pid):
-                self.assertIn(f"{pid}-desktop", [p["id"] for p in self._entries(pid)])
+                for system in self.SYSTEMS.get(pid, (pid,)):
+                    self.assertIn(f"{system}-desktop", [p["id"] for p in self._entries(pid)])
 
     def test_files_import_only_the_pack(self):
         for pid in self.PACKS + self.DESKTOP_ONLY:

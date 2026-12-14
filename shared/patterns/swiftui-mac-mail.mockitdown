@@ -1,0 +1,146 @@
+// Mail on macOS 26: the mailboxes in the glass sidebar, the Inbox and the open message side by side, the commands in
+// glass capsules along the top of the window; the menu bar names Mail and the Dock marks it running.
+import SwiftUI
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Mail")
+    MenuBarMenu("File")
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+    MenuBarMenu("Mailbox")
+    MenuBarMenu("Message")
+    MenuBarMenu("Format")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarExtra("apple.siri")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  DesktopIcon("Field Drive", systemImage: "apple.external.disk").position(x: 1216, y: 84)
+  Window("Inbox") {
+    HStack(alignment: .top, spacing: 0) {
+      List(selection: "Inbox") {
+        Section("Favorites") {
+          Label("Inbox", systemImage: "tray").badge(3)
+          Label("VIPs", systemImage: "star")
+          Label("Flagged", systemImage: "flag").badge(2)
+          Label("Drafts", systemImage: "doc")
+          Label("Sent", systemImage: "paperplane")
+        }
+        Section("iCloud") {
+          Label("Archive", systemImage: "archivebox")
+          Label("Junk", systemImage: "xmark.bin")
+          Label("Trash", systemImage: "trash")
+        }
+      }
+      .listStyle(.sidebar)
+      .frame(width: 176)
+      VStack(alignment: .leading, spacing: 0) {
+        WindowToolbar {
+          VStack(alignment: .leading, spacing: 0) {
+            Text("Inbox").font(.headline)
+            Text("6 messages, 3 unread").font(.caption).foregroundStyle(.secondary)
+          }
+          Spacer()
+          ControlGroup {
+            Button("Filter", systemImage: "line.3.horizontal.decrease")
+          }
+        }
+        List {
+          Row("Ana Lima", subtitle: "Porto on Friday", detail: "9:38 AM").selected()
+          Row("Ben Okafor", subtitle: "Build 214 is ready", detail: "9:12 AM")
+          Row("Riverside Library", subtitle: "Two books are due", detail: "8:30 AM")
+          Row("Chen Wu", subtitle: "Notes from the review", detail: "Yesterday")
+          Row("Dana Park", subtitle: "Photos from the hike", detail: "Yesterday")
+          Row("Harbor Cycling Club", subtitle: "Saturday ride", detail: "Sunday")
+        }
+        .listStyle(.plain)
+      }
+      .frame(width: 280)
+      Divider()
+      VStack(alignment: .leading, spacing: 0) {
+        WindowToolbar {
+          ControlGroup {
+            Button("New Message", systemImage: "square.and.pencil")
+          }
+          ControlGroup {
+            Button("Archive", systemImage: "archivebox")
+            Button("Delete", systemImage: "trash")
+          }
+          ControlGroup {
+            Button("Reply", systemImage: "arrowshape.turn.up.left")
+            Button("Forward", systemImage: "arrowshape.turn.up.right")
+            Button("Flag", systemImage: "flag")
+          }
+          Spacer()
+          ControlGroup {
+            Button("Search", systemImage: "magnifyingglass")
+          }
+        }
+        VStack(alignment: .leading, spacing: 14) {
+          HStack(spacing: 10) {
+            Avatar("Ana Lima")
+            VStack(alignment: .leading, spacing: 1) {
+              Text("Ana Lima").bold()
+              Text("Porto on Friday")
+              Text("To: Nathan Lee").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text("9:38 AM").font(.caption).foregroundStyle(.secondary)
+          }
+          Divider()
+          Text("Hi Nathan,")
+          Text("I booked the 8:05 train, coach 4. Shall we meet at the main entrance at a quarter to eight? The hotel is a ten-minute walk from the station, and they will keep our bags until the room is ready.")
+          Text("The plan for the weekend is attached. I left Sunday morning free for the walk along the river.")
+          Text("See you on Friday,")
+          Text("Ana")
+          HStack(spacing: 8) {
+            Image(systemName: "apple.document.pdf").font(.largeTitle)
+            VStack(alignment: .leading, spacing: 1) {
+              Text("Itinerary.pdf").bold()
+              Text("184 KB").font(.caption).foregroundStyle(.secondary)
+            }
+          }
+        }
+        .padding(18)
+        Spacer()
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+  .frame(width: 1060, height: 620)
+  .position(x: 576, y: 386)
+  Dock {
+    DockItem("Finder", systemImage: "apple.finder").running()
+    DockItem("Apps", systemImage: "apple.apps")
+    DockItem("Safari", systemImage: "apple.safari")
+    DockItem("Messages", systemImage: "apple.messages")
+    DockItem("Mail", systemImage: "apple.mail").running()
+    DockItem("Maps", systemImage: "apple.maps")
+    DockItem("Photos", systemImage: "apple.photos")
+    DockItem("FaceTime", systemImage: "apple.facetime")
+    DockItem("Phone", systemImage: "apple.phone")
+    DockItem("Calendar", systemImage: "apple.calendar")
+    DockItem("Contacts", systemImage: "apple.contacts")
+    DockItem("Reminders", systemImage: "apple.reminders")
+    DockItem("Notes", systemImage: "apple.notes")
+    DockItem("TV", systemImage: "apple.tv")
+    DockItem("Music", systemImage: "apple.music")
+    DockItem("Keynote", systemImage: "apple.keynote")
+    DockItem("Numbers", systemImage: "apple.numbers")
+    DockItem("Pages", systemImage: "apple.pages")
+    DockItem("Games", systemImage: "apple.games")
+    DockItem("App Store", systemImage: "apple.app.store")
+    DockItem("iPhone Mirroring", systemImage: "apple.iphone.mirroring")
+    DockItem("System Settings", systemImage: "apple.system.settings")
+    DockSeparator()
+    DockItem("Downloads", systemImage: "apple.folder.downloads")
+    DockItem("Trash", systemImage: "apple.trash")
+  }
+  .position(x: 640, y: 763)
+}

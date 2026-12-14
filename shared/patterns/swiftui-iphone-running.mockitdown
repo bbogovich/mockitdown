@@ -1,0 +1,45 @@
+// Messages on iPhone (iOS 26) under the system's status bar: a conversation with the contact in the middle of the
+// glass bar, the bubbles of both sides, and the iMessage field in a glass capsule above the home indicator.
+import SwiftUI
+
+VStack(spacing: 0) {
+  HStack(alignment: .top) {
+    Button("Back", systemImage: "chevron.left").buttonStyle(.glass).labelStyle(.iconOnly).frame(width: 44, height: 44)
+    Spacer()
+    VStack(spacing: 4) {
+      Avatar("Ana Lima").size(.large)
+      Text("Ana Lima").font(.footnote).bold()
+    }
+    Spacer()
+    Button("FaceTime", systemImage: "video").buttonStyle(.glass).labelStyle(.iconOnly).frame(width: 44, height: 44)
+  }
+  .padding(.horizontal, 16)
+  .padding(.bottom, 8)
+  VStack(spacing: 8) {
+    Text("**Today** 9:24 AM").font(.caption2).foregroundStyle(.secondary)
+    MessageBubble("Morning! Are we still on for Porto on Friday?", from: .them)
+    MessageBubble("Yes! I booked the 8:05 train, coach 4.", from: .me)
+    MessageBubble("Perfect. I'll bring the guide book and the snacks.", from: .them)
+    MessageBubble("Could you print the hotel confirmation too? My printer is out of ink.", from: .me)
+    MessageBubble("Sure, no problem.", from: .them)
+    MessageBubble("Shall we meet at the main entrance at a quarter to eight?", from: .them)
+    MessageBubble("See you there!", from: .me)
+    HStack {
+      Spacer()
+      Text("Delivered").font(.caption2).foregroundStyle(.secondary)
+    }
+  }
+  .padding(.horizontal, 14)
+  Spacer()
+  HStack(spacing: 8) {
+    Button("Add", systemImage: "plus").buttonStyle(.glass).labelStyle(.iconOnly).frame(width: 44, height: 44)
+    AddressField {
+      Text("iMessage").foregroundStyle(.secondary)
+      Spacer()
+      Image(systemName: "mic")
+    }
+    .frame(width: 289, height: 40)
+  }
+  .padding(.horizontal, 16)
+  .padding(.vertical, 8)
+}

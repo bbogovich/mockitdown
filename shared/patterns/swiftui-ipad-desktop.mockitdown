@@ -1,0 +1,137 @@
+// The iPad home screen on iPadOS 26: the battery, Reminders, Calendar and Weather widgets, the system's apps in rows
+// of six, the page dots and the glass Dock over the wallpaper, which runs behind the status bar.
+import SwiftUI
+
+HomeScreen {
+  HStack(alignment: .top, spacing: 32) {
+    VStack(spacing: 14) {
+      HomeWidget("Batteries") {
+        HStack(spacing: 14) {
+          VStack(spacing: 4) {
+            Gauge(value: 0.81, currentValueLabel: { Image(systemName: "apple.symbol.ipad") })
+              .gaugeStyle(.accessoryCircularCapacity)
+              .tint(.green)
+            Text("81%").font(.footnote).bold()
+          }
+          VStack(spacing: 4) {
+            Gauge(value: 1.0, currentValueLabel: { Image(systemName: "apple.symbol.iphone") })
+              .gaugeStyle(.accessoryCircularCapacity)
+              .tint(.green)
+            Text("100%").font(.footnote).bold()
+          }
+          VStack(spacing: 4) {
+            Gauge(value: 0.64, currentValueLabel: { Image(systemName: "pencil") })
+              .gaugeStyle(.accessoryCircularCapacity)
+              .tint(.green)
+            Text("64%").font(.footnote).bold()
+          }
+        }
+      }
+      .variant(.glass)
+      .frame(width: 310, height: 153)
+      HomeWidget("Reminders") {
+        Text("2").font(.title2).bold()
+        Text("Reminders").font(.footnote).bold().foregroundStyle(.orange)
+        Spacer()
+        Text("Pack the guide book").font(.footnote)
+        Text("Return library books").font(.footnote)
+      }
+      .frame(width: 310, height: 153)
+    }
+    HomeWidget("Calendar") {
+      Text("MONDAY").font(.caption).bold().foregroundStyle(.red)
+      Text("23").font(.largeTitle).fontWeight(.regular)
+      Spacer()
+      Text("Design review").font(.subheadline).bold()
+      Text("11:00 – 11:45 AM").font(.footnote).foregroundStyle(.secondary)
+      Divider()
+      Text("Lunch with Ana").font(.subheadline).bold()
+      Text("12:30 – 1:30 PM").font(.footnote).foregroundStyle(.secondary)
+      Divider()
+      Text("Pack for Porto").font(.subheadline).bold()
+      Text("6:00 PM").font(.footnote).foregroundStyle(.secondary)
+    }
+    .frame(width: 310, height: 320)
+    HomeWidget("Weather") {
+      HStack(alignment: .top) {
+        VStack(alignment: .leading, spacing: 0) {
+          Text("Porto").font(.headline)
+          Text("18°").font(.largeTitle).fontWeight(.light)
+        }
+        Spacer()
+        VStack(alignment: .trailing, spacing: 2) {
+          Image(systemName: "apple.weather.partly.cloudy")
+          Text("H:20° L:12°").font(.footnote).bold()
+        }
+      }
+      Spacer()
+      HStack {
+          VStack(spacing: 3) {
+            Text("10AM").font(.caption2)
+            Image(systemName: "apple.weather.sunny")
+            Text("18°").font(.footnote).bold()
+          }
+          Spacer()
+          VStack(spacing: 3) {
+            Text("11AM").font(.caption2)
+            Image(systemName: "apple.weather.sunny")
+            Text("19°").font(.footnote).bold()
+          }
+          Spacer()
+          VStack(spacing: 3) {
+            Text("12PM").font(.caption2)
+            Image(systemName: "apple.weather.partly.cloudy")
+            Text("20°").font(.footnote).bold()
+          }
+          Spacer()
+          VStack(spacing: 3) {
+            Text("1PM").font(.caption2)
+            Image(systemName: "apple.weather.partly.cloudy")
+            Text("20°").font(.footnote).bold()
+          }
+          Spacer()
+          VStack(spacing: 3) {
+            Text("2PM").font(.caption2)
+            Image(systemName: "apple.weather.sunny")
+            Text("19°").font(.footnote).bold()
+          }
+      }
+      Spacer()
+      Text("Partly cloudy until the evening.").font(.footnote)
+    }
+    .variant(.weather)
+    .frame(width: 310, height: 320)
+  }
+  Spacer()
+  HomeGrid {
+    AppIcon("FaceTime", systemImage: "apple.facetime")
+    AppIcon("Files", systemImage: "apple.files")
+    AppIcon("Reminders", systemImage: "apple.reminders").badge(2)
+    AppIcon("Maps", systemImage: "apple.maps")
+    AppIcon("Home", systemImage: "apple.home")
+    AppIcon("Camera", systemImage: "apple.camera")
+    AppIcon("App Store", systemImage: "apple.app.store")
+    AppIcon("Books", systemImage: "apple.books")
+    AppIcon("Podcasts", systemImage: "apple.podcasts")
+    AppIcon("TV", systemImage: "apple.tv")
+    AppIcon("News", systemImage: "apple.news")
+    AppIcon("Settings", systemImage: "apple.system.settings")
+  }
+  Spacer()
+  HStack(spacing: 9) {
+    Circle().fill(.white).frame(width: 7, height: 7)
+    Circle().fill(.white).frame(width: 7, height: 7).opacity(0.4)
+    Circle().fill(.white).frame(width: 7, height: 7).opacity(0.4)
+  }
+  Spacer()
+  HomeDock {
+    AppIcon("Phone", systemImage: "apple.phone")
+    AppIcon("Messages", systemImage: "apple.messages").badge(2)
+    AppIcon("Safari", systemImage: "apple.safari")
+    AppIcon("Music", systemImage: "apple.music")
+    AppIcon("Mail", systemImage: "apple.mail")
+    AppIcon("Calendar", systemImage: "apple.calendar")
+    AppIcon("Notes", systemImage: "apple.notes")
+    AppIcon("Photos", systemImage: "apple.photos")
+  }
+}

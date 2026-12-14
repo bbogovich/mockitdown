@@ -1,16 +1,25 @@
-// swiftui own elements: Popover, ProgressView, RealityView, RenameButton, Row, SceneView, ScrollView, ScrollViewReader, Section, SectorMark, SecureField, SettingsLink
+// swiftui own elements: LabeledContent, LineMark, Link, List, Map, Menu, MenuBar, MenuBarClock, MenuBarExtra, MenuBarMenu, MultiDatePicker, NavigationLink
 VStack(alignment: .leading, spacing: 12) {
-  Popover("Filters") { Toggle("Unread only", isOn: true); Toggle("Flagged", isOn: false) }
-  ProgressView("Label")
-  RealityView("Label").frame(width: 160, height: 96)
-  RenameButton()
-  Row("Title")
-  SceneView("Label").frame(width: 160, height: 96)
-  ScrollView() { Text("Content"); Button("Action") }
-  ScrollViewReader() { Text("Content"); Button("Action") }
-  Section("Title") { Text("First item"); Text("Second item") }
-  SectorMark(values: [3, 5, 2, 6, 4])
-  SecureField("Placeholder")
-  SettingsLink()
+  LabeledContent("Label", "Value") { Text("Content"); Button("Action") }
+  LineMark(values: [3, 5, 2, 6, 4])
+  Link("Label")
+  List(selection: "Inbox") {
+  Section("Favourites") {
+    Label("Inbox", systemImage: "tray")
+    Label("Drafts", systemImage: "doc")
+  }
+  Section("Folders") {
+    Label("Archive", systemImage: "archivebox")
+    Label("Projects", systemImage: "folder")
+  }
+}
+  Map("Label").frame(width: 160, height: 96)
+  Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  MenuBar() { Text("Content"); Button("Action") }
+  MenuBarClock("Content")
+  MenuBarExtra("star")
+  MenuBarMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  MultiDatePicker("Label")
+  NavigationLink("Title")
 }
 .padding()

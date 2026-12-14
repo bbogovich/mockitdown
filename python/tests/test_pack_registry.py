@@ -360,6 +360,9 @@ NOTICES = {
              "the Microsoft group of companies.",
     "fluent": ("Microsoft, Windows, the Windows logo, Windows 11, File Explorer, Microsoft Edge, Outlook, Word, Excel, "
                "PowerPoint, OneNote, OneDrive and Microsoft Store are trademarks of the Microsoft group of companies."),
+    "swiftui": ("Apple, the Apple logo, App Store, Apple Music, Apple TV, FaceTime, Finder, iMessage, iPad, iPadOS, iPhone, "
+                "Keynote, Mac, macOS, Numbers, Pages, Photos, Safari, Siri and SwiftUI are trademarks of Apple Inc.; IOS is a "
+                "trademark of Cisco, used by Apple under license."),
     "vista": ("Microsoft, Windows, the Windows logo, Windows Vista, Aero, Windows Media, Internet Explorer and Windows "
               "Mail are trademarks of the Microsoft group of companies."),
     "winxp": ("Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are "

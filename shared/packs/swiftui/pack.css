@@ -8,6 +8,8 @@
  * Metrics that differ by platform are --sw-* custom properties set on the frame.
  */
 
+@import "../_partials/apple-system.css";
+
 /* ---------- platform metrics ---------- */
 .mkd-pack-swiftui .mkd-frame {
   --sw-row-h: 44px;

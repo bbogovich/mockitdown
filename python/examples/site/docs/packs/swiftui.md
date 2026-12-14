@@ -28,6 +28,650 @@ glass sidebar. The custom components used below (`SettingsRow`, `SettingsToggle`
 `MetricCard`, `MailRow`) live in [`mockups/swiftui/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/swiftui/components.mockitdown) and are [imported](../components.md#importing-a-component-library) with
 `import "swiftui/components"`.
 
+The pack also draws the systems themselves, for mockups of apps where people use them: the **macOS 26** desktop with
+the menu bar and the Apple logo, windows, the Finder and the Dock, and the **iOS 26** and **iPadOS 26** Home Screens
+with their widgets. The wallpapers, the Apple logo (`Image(systemName: "apple.logo")` or `AppleLogo()`) and the icons
+of the apps, folders and documents (`"apple.finder"`, `"apple.safari"`, `"apple.folder"`, `"apple.document.pdf"` …)
+are drawn in the pack's own files, never copied pictures (see the trademarks notice on the
+[reference page](../reference/swiftui.md)); every person, file, message and web page is invented. The SwiftUI
+controls below look as they always have. The gallery also shows Mail on the Mac and Safari on the iPhone.
+
+## The macOS desktop
+
+The Finder is the frontmost app, with Documents open in a window whose glass sidebar holds the traffic lights. An
+external disk is at the top right; the Dock ends with the Downloads folder and the Trash.
+
+```mockitdown source="true" device="desktop" chrome="none" title="macOS desktop" appearance="both"
+// The macOS 26 desktop on the 1280 x 800 screen: the menu bar with the Apple logo over the wallpaper, the Finder
+// frontmost with Documents open in a window whose glass sidebar holds the traffic lights, an external disk at the
+// top right, and the glass Dock with the apps, the Downloads folder and the Trash.
+import SwiftUI
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Finder")
+    MenuBarMenu("File")
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+    MenuBarMenu("Go")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarExtra("apple.siri")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  DesktopIcon("Field Drive", systemImage: "apple.external.disk").position(x: 1216, y: 84)
+  Window("Documents") {
+    HStack(alignment: .top, spacing: 0) {
+      List(selection: "Documents") {
+        Section("Favorites") {
+          Label("Recents", systemImage: "clock")
+          Label("Applications", systemImage: "square.grid.2x2")
+          Label("Desktop", systemImage: "apple.symbol.desktop")
+          Label("Documents", systemImage: "doc")
+          Label("Downloads", systemImage: "arrow.down.circle")
+        }
+        Section("Locations") {
+          Label("iCloud Drive", systemImage: "cloud")
+          Label("Field Drive", systemImage: "apple.symbol.drive")
+        }
+      }
+      .listStyle(.sidebar)
+      .frame(width: 180)
+      VStack(alignment: .leading, spacing: 0) {
+        WindowToolbar {
+          ControlGroup {
+            Button("Back", systemImage: "chevron.left")
+            Button("Forward", systemImage: "chevron.right")
+          }
+          Text("Documents").font(.headline)
+          Spacer()
+          ControlGroup {
+            Button("View", systemImage: "square.grid.2x2")
+            Button("Group", systemImage: "list.bullet")
+          }
+          ControlGroup {
+            Button("Share", systemImage: "square.and.arrow.up")
+            Button("Tags", systemImage: "tag")
+            Button("More", systemImage: "ellipsis.circle")
+          }
+          ControlGroup {
+            Button("Search", systemImage: "magnifyingglass")
+          }
+        }
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .top, spacing: 14) {
+              FileIcon("Field Notes", systemImage: "apple.folder")
+              FileIcon("Invoices", systemImage: "apple.folder")
+              FileIcon("Photos of Porto", systemImage: "apple.folder").selected()
+              FileIcon("Trip Plan", systemImage: "apple.document.pages")
+              FileIcon("Budget 2027", systemImage: "apple.document.numbers")
+            }
+            HStack(alignment: .top, spacing: 14) {
+              FileIcon("Team Offsite", systemImage: "apple.document.keynote")
+              FileIcon("Itinerary.pdf", systemImage: "apple.document.pdf")
+              FileIcon("Douro at Dusk.jpeg", systemImage: "apple.document.picture")
+              FileIcon("Reading List", systemImage: "apple.document.pages")
+              FileIcon("Floor Plan.pdf", systemImage: "apple.document.pdf")
+            }
+        }
+        .padding(16)
+        Spacer()
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+  .frame(width: 800, height: 452)
+  .position(x: 560, y: 366)
+  Dock {
+    DockItem("Finder", systemImage: "apple.finder").running()
+    DockItem("Apps", systemImage: "apple.apps")
+    DockItem("Safari", systemImage: "apple.safari")
+    DockItem("Messages", systemImage: "apple.messages")
+    DockItem("Mail", systemImage: "apple.mail")
+    DockItem("Maps", systemImage: "apple.maps")
+    DockItem("Photos", systemImage: "apple.photos")
+    DockItem("FaceTime", systemImage: "apple.facetime")
+    DockItem("Phone", systemImage: "apple.phone")
+    DockItem("Calendar", systemImage: "apple.calendar")
+    DockItem("Contacts", systemImage: "apple.contacts")
+    DockItem("Reminders", systemImage: "apple.reminders")
+    DockItem("Notes", systemImage: "apple.notes")
+    DockItem("TV", systemImage: "apple.tv")
+    DockItem("Music", systemImage: "apple.music")
+    DockItem("Keynote", systemImage: "apple.keynote")
+    DockItem("Numbers", systemImage: "apple.numbers")
+    DockItem("Pages", systemImage: "apple.pages")
+    DockItem("Games", systemImage: "apple.games")
+    DockItem("App Store", systemImage: "apple.app.store")
+    DockItem("iPhone Mirroring", systemImage: "apple.iphone.mirroring")
+    DockItem("System Settings", systemImage: "apple.system.settings")
+    DockSeparator()
+    DockItem("Downloads", systemImage: "apple.folder.downloads")
+    DockItem("Trash", systemImage: "apple.trash")
+  }
+  .position(x: 640, y: 763)
+}
+```
+
+## Applications running on the Mac
+
+Safari in front of Mail and the Finder. The windows behind have grey traffic lights, the menu bar names Safari, and a
+dot in the Dock marks each running app.
+
+```mockitdown source="true" device="desktop" chrome="none" title="Safari, Mail and the Finder" appearance="both"
+// The macOS 26 desktop with applications running: Safari frontmost with a web page under its glass toolbar and
+// address field, over a Mail window and a Finder window whose traffic lights are grey; the menu bar names Safari
+// and the Dock marks the three running apps with a dot.
+import SwiftUI
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Safari")
+    MenuBarMenu("File")
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+    MenuBarMenu("History")
+    MenuBarMenu("Bookmarks")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarExtra("apple.siri")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  DesktopIcon("Field Drive", systemImage: "apple.external.disk").position(x: 1216, y: 84)
+  Window("Downloads") {
+    HStack(alignment: .top, spacing: 0) {
+      List(selection: "Downloads") {
+        Section("Favorites") {
+          Label("Recents", systemImage: "clock")
+          Label("Applications", systemImage: "square.grid.2x2")
+          Label("Desktop", systemImage: "apple.symbol.desktop")
+          Label("Documents", systemImage: "doc")
+          Label("Downloads", systemImage: "arrow.down.circle")
+        }
+        Section("Locations") {
+          Label("iCloud Drive", systemImage: "cloud")
+          Label("Field Drive", systemImage: "apple.symbol.drive")
+        }
+      }
+      .listStyle(.sidebar)
+      .frame(width: 170)
+      VStack(alignment: .leading, spacing: 0) {
+        WindowToolbar {
+          ControlGroup {
+            Button("Back", systemImage: "chevron.left")
+            Button("Forward", systemImage: "chevron.right")
+          }
+          Text("Downloads").font(.headline)
+          Spacer()
+          ControlGroup {
+            Button("View", systemImage: "square.grid.2x2")
+            Button("Group", systemImage: "list.bullet")
+          }
+          ControlGroup {
+            Button("Share", systemImage: "square.and.arrow.up")
+            Button("Tags", systemImage: "tag")
+            Button("More", systemImage: "ellipsis.circle")
+          }
+          ControlGroup {
+            Button("Search", systemImage: "magnifyingglass")
+          }
+        }
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .top, spacing: 14) {
+              FileIcon("Itinerary.pdf", systemImage: "apple.document.pdf")
+              FileIcon("Floor Plan.pdf", systemImage: "apple.document.pdf")
+              FileIcon("Harbor.jpeg", systemImage: "apple.document.picture")
+              FileIcon("Budget 2027", systemImage: "apple.document.numbers")
+            }
+        }
+        .padding(16)
+        Spacer()
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+  .variant(.inactive)
+  .frame(width: 620, height: 380)
+  .position(x: 340, y: 240)
+  Window("Inbox") {
+    HStack(alignment: .top, spacing: 0) {
+      List(selection: "Inbox") {
+        Section("Favorites") {
+          Label("Inbox", systemImage: "tray").badge(3)
+          Label("VIPs", systemImage: "star")
+          Label("Flagged", systemImage: "flag").badge(2)
+          Label("Drafts", systemImage: "doc")
+          Label("Sent", systemImage: "paperplane")
+        }
+        Section("iCloud") {
+          Label("Archive", systemImage: "archivebox")
+          Label("Junk", systemImage: "xmark.bin")
+          Label("Trash", systemImage: "trash")
+        }
+      }
+      .listStyle(.sidebar)
+      .frame(width: 176)
+      VStack(alignment: .leading, spacing: 0) {
+        WindowToolbar {
+          VStack(alignment: .leading, spacing: 0) {
+            Text("Inbox").font(.headline)
+            Text("5 messages, 3 unread").font(.caption).foregroundStyle(.secondary)
+          }
+          Spacer()
+          ControlGroup {
+            Button("Filter", systemImage: "line.3.horizontal.decrease")
+          }
+        }
+        List {
+          Row("Ana Lima", subtitle: "Porto on Friday", detail: "9:38 AM").selected()
+          Row("Ben Okafor", subtitle: "Build 214 is ready", detail: "9:12 AM")
+          Row("Riverside Library", subtitle: "Two books are due", detail: "8:30 AM")
+          Row("Chen Wu", subtitle: "Notes from the review", detail: "Yesterday")
+          Row("Dana Park", subtitle: "Photos from the hike", detail: "Yesterday")
+        }
+        .listStyle(.plain)
+      }
+      .frame(width: 250)
+      Divider()
+      VStack(alignment: .leading, spacing: 0) {
+        WindowToolbar {
+          ControlGroup {
+            Button("New Message", systemImage: "square.and.pencil")
+          }
+          Spacer()
+          ControlGroup {
+            Button("Search", systemImage: "magnifyingglass")
+          }
+        }
+        VStack(alignment: .leading, spacing: 14) {
+          HStack(spacing: 10) {
+            Avatar("Ana Lima")
+            VStack(alignment: .leading, spacing: 1) {
+              Text("Ana Lima").bold()
+              Text("Porto on Friday")
+              Text("To: Nathan Lee").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text("9:38 AM").font(.caption).foregroundStyle(.secondary)
+          }
+          Divider()
+          Text("Hi Nathan,")
+          Text("I booked the 8:05 train, coach 4. Shall we meet at the main entrance at a quarter to eight? The hotel is a ten-minute walk from the station, and they will keep our bags until the room is ready.")
+          Text("The plan for the weekend is attached. I left Sunday morning free for the walk along the river.")
+          Text("See you on Friday,")
+          Text("Ana")
+          HStack(spacing: 8) {
+            Image(systemName: "apple.document.pdf").font(.largeTitle)
+            VStack(alignment: .leading, spacing: 1) {
+              Text("Itinerary.pdf").bold()
+              Text("184 KB").font(.caption).foregroundStyle(.secondary)
+            }
+          }
+        }
+        .padding(18)
+        Spacer()
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+  .variant(.inactive)
+  .frame(width: 720, height: 420)
+  .position(x: 786, y: 250)
+  Window("Harbor Coffee Roasters") {
+    WindowToolbar {
+      ControlGroup {
+        Button("Sidebar", systemImage: "sidebar.left")
+      }
+      ControlGroup {
+        Button("Back", systemImage: "chevron.left")
+        Button("Forward", systemImage: "chevron.right")
+      }
+      Spacer()
+      AddressField {
+        Image(systemName: "doc.plaintext")
+        Spacer()
+        Image(systemName: "lock.fill")
+        Text("harbor.example")
+        Spacer()
+        Image(systemName: "arrow.clockwise")
+      }
+      .frame(width: 340)
+      Spacer()
+      ControlGroup {
+        Button("Share", systemImage: "square.and.arrow.up")
+        Button("New Tab", systemImage: "plus")
+        Button("Tab Overview", systemImage: "doc.on.doc")
+      }
+    }
+    VStack(alignment: .leading, spacing: 16) {
+      HStack(spacing: 22) {
+        Text("Harbor Coffee Roasters").font(.headline)
+        Spacer()
+        Text("Beans")
+        Text("Brewing guides")
+        Text("Visit")
+        Image(systemName: "cart")
+      }
+      Divider()
+      HStack(alignment: .center, spacing: 24) {
+        VStack(alignment: .leading, spacing: 10) {
+          Text("Roasted this morning, on your table tomorrow.").font(.largeTitle).bold()
+          Text("Small batches from six farms, roasted above the old harbor since 1998.").foregroundStyle(.secondary)
+          Button("Shop the winter roast").buttonStyle(.borderedProminent)
+        }
+        .frame(maxWidth: .infinity)
+        ZStack {
+          RoundedRectangle(cornerRadius: 16).fill(.orange).opacity(0.22).frame(width: 260, height: 170)
+          VStack { Circle().fill(.white).frame(width: 136, height: 136) }
+          VStack { Circle().fill(.secondary).opacity(0.25).frame(width: 97, height: 97) }
+          VStack { Circle().fill(.brown).frame(width: 81, height: 81) }
+        }
+      }
+      HStack(spacing: 12) {
+        GroupBox("Lighthouse") { Text("Cocoa, orange peel · $16").foregroundStyle(.secondary) }.frame(maxWidth: .infinity)
+        GroupBox("North Pier") { Text("Hazelnut, toffee · $15").foregroundStyle(.secondary) }.frame(maxWidth: .infinity)
+        GroupBox("Low Tide") { Text("Decaf, brown sugar · $17").foregroundStyle(.secondary) }.frame(maxWidth: .infinity)
+      }
+    }
+    .padding(.horizontal, 28)
+    .padding(.vertical, 12)
+  }
+  .frame(width: 800, height: 440)
+  .position(x: 776, y: 450)
+  Dock {
+    DockItem("Finder", systemImage: "apple.finder").running()
+    DockItem("Apps", systemImage: "apple.apps")
+    DockItem("Safari", systemImage: "apple.safari").running()
+    DockItem("Messages", systemImage: "apple.messages")
+    DockItem("Mail", systemImage: "apple.mail").running()
+    DockItem("Maps", systemImage: "apple.maps")
+    DockItem("Photos", systemImage: "apple.photos")
+    DockItem("FaceTime", systemImage: "apple.facetime")
+    DockItem("Phone", systemImage: "apple.phone")
+    DockItem("Calendar", systemImage: "apple.calendar")
+    DockItem("Contacts", systemImage: "apple.contacts")
+    DockItem("Reminders", systemImage: "apple.reminders")
+    DockItem("Notes", systemImage: "apple.notes")
+    DockItem("TV", systemImage: "apple.tv")
+    DockItem("Music", systemImage: "apple.music")
+    DockItem("Keynote", systemImage: "apple.keynote")
+    DockItem("Numbers", systemImage: "apple.numbers")
+    DockItem("Pages", systemImage: "apple.pages")
+    DockItem("Games", systemImage: "apple.games")
+    DockItem("App Store", systemImage: "apple.app.store")
+    DockItem("iPhone Mirroring", systemImage: "apple.iphone.mirroring")
+    DockItem("System Settings", systemImage: "apple.system.settings")
+    DockSeparator()
+    DockItem("Downloads", systemImage: "apple.folder.downloads")
+    DockItem("Trash", systemImage: "apple.trash")
+  }
+  .position(x: 640, y: 763)
+}
+```
+
+## The iPhone Home Screen
+
+The wallpaper runs behind the status bar; the Search capsule sits above the glass Dock.
+
+```mockitdown source="true" title="iPhone Home Screen" appearance="both"
+// The iPhone home screen on iOS 26: the Weather and Calendar widgets, the system's apps in rows of four, the Search
+// capsule and the glass Dock over the wallpaper, which runs behind the status bar.
+import SwiftUI
+
+HomeScreen {
+  HStack(spacing: 18) {
+    HomeWidget("Weather") {
+      Text("Porto").font(.subheadline).bold()
+      Text("18°").font(.largeTitle).fontWeight(.light)
+      Spacer()
+      Image(systemName: "apple.weather.partly.cloudy")
+      Text("Partly Cloudy").font(.footnote).bold()
+      Text("H:20° L:12°").font(.footnote).bold()
+    }
+    .variant(.weather)
+    HomeWidget("Calendar") {
+      Text("MONDAY").font(.caption2).bold().foregroundStyle(.red)
+      Text("23").font(.largeTitle).fontWeight(.regular)
+      Spacer()
+      Text("Design review").font(.footnote).bold()
+      Text("11:00 – 11:45 AM").font(.caption).foregroundStyle(.secondary)
+    }
+  }
+  Spacer()
+  HomeGrid {
+    AppIcon("FaceTime", systemImage: "apple.facetime")
+    AppIcon("Calendar", systemImage: "apple.calendar")
+    AppIcon("Photos", systemImage: "apple.photos")
+    AppIcon("Camera", systemImage: "apple.camera")
+    AppIcon("Mail", systemImage: "apple.mail").badge(3)
+    AppIcon("Notes", systemImage: "apple.notes")
+    AppIcon("Reminders", systemImage: "apple.reminders")
+    AppIcon("Clock", systemImage: "apple.clock")
+    AppIcon("News", systemImage: "apple.news")
+    AppIcon("TV", systemImage: "apple.tv")
+    AppIcon("Games", systemImage: "apple.games")
+    AppIcon("App Store", systemImage: "apple.app.store")
+    AppIcon("Maps", systemImage: "apple.maps")
+    AppIcon("Health", systemImage: "apple.health")
+    AppIcon("Wallet", systemImage: "apple.wallet")
+    AppIcon("Settings", systemImage: "apple.system.settings")
+  }
+  Spacer()
+  HomeSearch()
+  Spacer()
+  HomeDock {
+    AppIcon("Phone", systemImage: "apple.phone")
+    AppIcon("Safari", systemImage: "apple.safari")
+    AppIcon("Messages", systemImage: "apple.messages").badge(2)
+    AppIcon("Music", systemImage: "apple.music")
+  }
+}
+```
+
+## An app running on the iPhone
+
+A conversation in Messages under the system's status bar.
+
+```mockitdown source="true" title="Messages" appearance="both"
+// Messages on iPhone (iOS 26) under the system's status bar: a conversation with the contact in the middle of the
+// glass bar, the bubbles of both sides, and the iMessage field in a glass capsule above the home indicator.
+import SwiftUI
+
+VStack(spacing: 0) {
+  HStack(alignment: .top) {
+    Button("Back", systemImage: "chevron.left").buttonStyle(.glass).labelStyle(.iconOnly).frame(width: 44, height: 44)
+    Spacer()
+    VStack(spacing: 4) {
+      Avatar("Ana Lima").size(.large)
+      Text("Ana Lima").font(.footnote).bold()
+    }
+    Spacer()
+    Button("FaceTime", systemImage: "video").buttonStyle(.glass).labelStyle(.iconOnly).frame(width: 44, height: 44)
+  }
+  .padding(.horizontal, 16)
+  .padding(.bottom, 8)
+  VStack(spacing: 8) {
+    Text("**Today** 9:24 AM").font(.caption2).foregroundStyle(.secondary)
+    MessageBubble("Morning! Are we still on for Porto on Friday?", from: .them)
+    MessageBubble("Yes! I booked the 8:05 train, coach 4.", from: .me)
+    MessageBubble("Perfect. I'll bring the guide book and the snacks.", from: .them)
+    MessageBubble("Could you print the hotel confirmation too? My printer is out of ink.", from: .me)
+    MessageBubble("Sure, no problem.", from: .them)
+    MessageBubble("Shall we meet at the main entrance at a quarter to eight?", from: .them)
+    MessageBubble("See you there!", from: .me)
+    HStack {
+      Spacer()
+      Text("Delivered").font(.caption2).foregroundStyle(.secondary)
+    }
+  }
+  .padding(.horizontal, 14)
+  Spacer()
+  HStack(spacing: 8) {
+    Button("Add", systemImage: "plus").buttonStyle(.glass).labelStyle(.iconOnly).frame(width: 44, height: 44)
+    AddressField {
+      Text("iMessage").foregroundStyle(.secondary)
+      Spacer()
+      Image(systemName: "mic")
+    }
+    .frame(width: 289, height: 40)
+  }
+  .padding(.horizontal, 16)
+  .padding(.vertical, 8)
+}
+```
+
+## The iPad Home Screen
+
+```mockitdown source="true" device="tablet" title="iPad Home Screen" appearance="both"
+// The iPad home screen on iPadOS 26: the battery, Reminders, Calendar and Weather widgets, the system's apps in rows
+// of six, the page dots and the glass Dock over the wallpaper, which runs behind the status bar.
+import SwiftUI
+
+HomeScreen {
+  HStack(alignment: .top, spacing: 32) {
+    VStack(spacing: 14) {
+      HomeWidget("Batteries") {
+        HStack(spacing: 14) {
+          VStack(spacing: 4) {
+            Gauge(value: 0.81, currentValueLabel: { Image(systemName: "apple.symbol.ipad") })
+              .gaugeStyle(.accessoryCircularCapacity)
+              .tint(.green)
+            Text("81%").font(.footnote).bold()
+          }
+          VStack(spacing: 4) {
+            Gauge(value: 1.0, currentValueLabel: { Image(systemName: "apple.symbol.iphone") })
+              .gaugeStyle(.accessoryCircularCapacity)
+              .tint(.green)
+            Text("100%").font(.footnote).bold()
+          }
+          VStack(spacing: 4) {
+            Gauge(value: 0.64, currentValueLabel: { Image(systemName: "pencil") })
+              .gaugeStyle(.accessoryCircularCapacity)
+              .tint(.green)
+            Text("64%").font(.footnote).bold()
+          }
+        }
+      }
+      .variant(.glass)
+      .frame(width: 310, height: 153)
+      HomeWidget("Reminders") {
+        Text("2").font(.title2).bold()
+        Text("Reminders").font(.footnote).bold().foregroundStyle(.orange)
+        Spacer()
+        Text("Pack the guide book").font(.footnote)
+        Text("Return library books").font(.footnote)
+      }
+      .frame(width: 310, height: 153)
+    }
+    HomeWidget("Calendar") {
+      Text("MONDAY").font(.caption).bold().foregroundStyle(.red)
+      Text("23").font(.largeTitle).fontWeight(.regular)
+      Spacer()
+      Text("Design review").font(.subheadline).bold()
+      Text("11:00 – 11:45 AM").font(.footnote).foregroundStyle(.secondary)
+      Divider()
+      Text("Lunch with Ana").font(.subheadline).bold()
+      Text("12:30 – 1:30 PM").font(.footnote).foregroundStyle(.secondary)
+      Divider()
+      Text("Pack for Porto").font(.subheadline).bold()
+      Text("6:00 PM").font(.footnote).foregroundStyle(.secondary)
+    }
+    .frame(width: 310, height: 320)
+    HomeWidget("Weather") {
+      HStack(alignment: .top) {
+        VStack(alignment: .leading, spacing: 0) {
+          Text("Porto").font(.headline)
+          Text("18°").font(.largeTitle).fontWeight(.light)
+        }
+        Spacer()
+        VStack(alignment: .trailing, spacing: 2) {
+          Image(systemName: "apple.weather.partly.cloudy")
+          Text("H:20° L:12°").font(.footnote).bold()
+        }
+      }
+      Spacer()
+      HStack {
+          VStack(spacing: 3) {
+            Text("10AM").font(.caption2)
+            Image(systemName: "apple.weather.sunny")
+            Text("18°").font(.footnote).bold()
+          }
+          Spacer()
+          VStack(spacing: 3) {
+            Text("11AM").font(.caption2)
+            Image(systemName: "apple.weather.sunny")
+            Text("19°").font(.footnote).bold()
+          }
+          Spacer()
+          VStack(spacing: 3) {
+            Text("12PM").font(.caption2)
+            Image(systemName: "apple.weather.partly.cloudy")
+            Text("20°").font(.footnote).bold()
+          }
+          Spacer()
+          VStack(spacing: 3) {
+            Text("1PM").font(.caption2)
+            Image(systemName: "apple.weather.partly.cloudy")
+            Text("20°").font(.footnote).bold()
+          }
+          Spacer()
+          VStack(spacing: 3) {
+            Text("2PM").font(.caption2)
+            Image(systemName: "apple.weather.sunny")
+            Text("19°").font(.footnote).bold()
+          }
+      }
+      Spacer()
+      Text("Partly cloudy until the evening.").font(.footnote)
+    }
+    .variant(.weather)
+    .frame(width: 310, height: 320)
+  }
+  Spacer()
+  HomeGrid {
+    AppIcon("FaceTime", systemImage: "apple.facetime")
+    AppIcon("Files", systemImage: "apple.files")
+    AppIcon("Reminders", systemImage: "apple.reminders").badge(2)
+    AppIcon("Maps", systemImage: "apple.maps")
+    AppIcon("Home", systemImage: "apple.home")
+    AppIcon("Camera", systemImage: "apple.camera")
+    AppIcon("App Store", systemImage: "apple.app.store")
+    AppIcon("Books", systemImage: "apple.books")
+    AppIcon("Podcasts", systemImage: "apple.podcasts")
+    AppIcon("TV", systemImage: "apple.tv")
+    AppIcon("News", systemImage: "apple.news")
+    AppIcon("Settings", systemImage: "apple.system.settings")
+  }
+  Spacer()
+  HStack(spacing: 9) {
+    Circle().fill(.white).frame(width: 7, height: 7)
+    Circle().fill(.white).frame(width: 7, height: 7).opacity(0.4)
+    Circle().fill(.white).frame(width: 7, height: 7).opacity(0.4)
+  }
+  Spacer()
+  HomeDock {
+    AppIcon("Phone", systemImage: "apple.phone")
+    AppIcon("Messages", systemImage: "apple.messages").badge(2)
+    AppIcon("Safari", systemImage: "apple.safari")
+    AppIcon("Music", systemImage: "apple.music")
+    AppIcon("Mail", systemImage: "apple.mail")
+    AppIcon("Calendar", systemImage: "apple.calendar")
+    AppIcon("Notes", systemImage: "apple.notes")
+    AppIcon("Photos", systemImage: "apple.photos")
+  }
+}
+```
+
 ## Sign in
 
 A single-screen sign-in with rounded-border fields, a large prominent button and the Sign in with

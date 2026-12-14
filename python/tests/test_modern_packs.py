@@ -255,5 +255,154 @@ class FluentSystemTests(RetroPackChecks, unittest.TestCase):
                 self.assertIn(body, page)
 
 
+class SwiftUISystemTests(RetroPackChecks, unittest.TestCase):
+    """R-PACK-008 TC-2 step 19 (C10, C39) and TC-3 (C11, C13) for Apple's systems, which the swiftui pack imitates: the
+    macOS 26 desktop and the iOS 26 and iPadOS 26 home screens, compared with the screenshots of Wikipedia's articles."""
+
+    PACK = "swiftui"
+    SAMPLED = ("AppleMenu", "AppleLogo", "DesktopIcon", "DockItem", "Window", "AddressField", "FileIcon", "HomeWidget",
+               "AppIcon", "HomeSearch")
+    NOTICE = ("Apple, the Apple logo, App Store, Apple Music, Apple TV, FaceTime, Finder, iMessage, iPad, iPadOS, iPhone, "
+              "Keynote, Mac, macOS, Numbers, Pages, Photos, Safari, Siri and SwiftUI are trademarks of Apple Inc.; IOS is a "
+              "trademark of Cisco, used by Apple under license.")
+    #: The Dock of the macOS 26 screenshot, in order.
+    DOCK = ("Finder", "Apps", "Safari", "Messages", "Mail", "Maps", "Photos", "FaceTime", "Phone", "Calendar", "Contacts",
+            "Reminders", "Notes", "TV", "Music", "Keynote", "Numbers", "Pages", "Games", "App Store", "iPhone Mirroring",
+            "System Settings", "Downloads", "Trash")
+    #: The four examples that were there before the systems' own (C39).
+    APPS = ("swiftui-iphone-list", "swiftui-iphone-detail", "swiftui-ipad", "swiftui-mac")
+    #: The systems' own examples in gallery order: device, chrome, the title's start and the apps it names.
+    EXAMPLES = {
+        "swiftui-mac-desktop": ("desktop", "none", "macOS: ", ("Finder",)),
+        "swiftui-mac-running": ("desktop", "none", "macOS: ", ("Safari", "Mail", "Finder")),
+        "swiftui-mac-mail": ("desktop", "none", "macOS: ", ("Mail",)),
+        "swiftui-iphone-desktop": ("phone", None, "iOS: ", ("iPhone Home Screen",)),
+        "swiftui-iphone-running": ("phone", None, "iOS: ", ("Messages",)),
+        "swiftui-iphone-safari": ("phone", None, "iOS: ", ("Safari",)),
+        "swiftui-ipad-desktop": ("tablet", None, "iPadOS: ", ("iPad Home Screen",)),
+    }
+    #: The windows of the Mac examples from back to front, and the running apps the Dock marks.
+    WINDOWS = {"swiftui-mac-desktop": (["Documents"], ["Finder"]),
+               "swiftui-mac-running": (["Downloads", "Inbox", "Harbor Coffee Roasters"], ["Finder", "Safari", "Mail"]),
+               "swiftui-mac-mail": (["Inbox"], ["Finder", "Mail"])}
+    FRONT = {"swiftui-mac-desktop": "Finder", "swiftui-mac-running": "Safari", "swiftui-mac-mail": "Mail"}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = _pack_json("swiftui")
+        cls.css = (SHARED / "packs" / "_partials" / "apple-system.css").read_text(encoding="utf-8")
+
+    def _source(self, pid):
+        return (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8")
+
+    def _render(self, pid, appearance="light"):
+        device, chrome, _, _ = self.EXAMPLES[pid]
+        options = {"pack": "swiftui", "device": device, "appearance": appearance}
+        return render(self._source(pid), RenderOptions(**options, **({"chrome": chrome} if chrome else {})))
+
+    def test_no_period(self):  # C39, ADR-25.C2
+        self.assertNotIn("period", self.pack)
+        self.assertEqual(self.pack["device"], "phone")
+
+    def test_gallery_example(self):  # C39, R-PACK-008.C10
+        index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
+        entries = [p for p in index if "swiftui" in p.get("packs", [])]
+        self.assertEqual(tuple(p["id"] for p in entries), self.APPS + tuple(self.EXAMPLES))
+        for entry in entries[len(self.APPS):]:
+            device, chrome, start, names = self.EXAMPLES[entry["id"]]
+            with self.subTest(pattern=entry["id"]):
+                self.assertEqual(entry["packs"], ["swiftui"])
+                self.assertEqual(entry["file"], entry["id"] + ".mockitdown")
+                self.assertEqual((entry["device"], entry.get("chrome")), (device, chrome))
+                self.assertTrue(entry["title"].startswith(start), entry["title"])
+                for name in names:
+                    self.assertIn(name, entry["title"])
+                self.assertNotIn('import "', self._source(entry["id"]))
+                for appearance in ("light", "dark"):
+                    self.assertEqual([str(d) for d in self._render(entry["id"], appearance).diagnostics], [], appearance)
+
+    def test_conformance_case(self):  # C39: the desktop and the iPhone home screen are rendered alike by both variants
+        for name, pid, options in (
+                ("swiftui-screen", "swiftui-mac-desktop", {"pack": "swiftui", "device": "desktop", "chrome": "none"}),
+                ("swiftui-home-screen", "swiftui-iphone-desktop", {"pack": "swiftui", "device": "phone"})):
+            with self.subTest(case=name):
+                folder = SHARED / "conformance"
+                self.assertEqual(json.loads((folder / f"{name}.json").read_text(encoding="utf-8")), options)
+                self.assertIn(self._source(pid).strip(), (folder / f"{name}.mockitdown").read_text(encoding="utf-8"))
+
+    def test_apple_logo_and_trademarks(self):  # C39, C11, ADR-16.D1: the Apple logo, no longer the generic app
+        self.assertEqual(self.pack["trademarks"], self.NOTICE)
+        for src in ('Image(systemName: "apple.logo")', 'Image(systemName: "applelogo")', "AppleLogo()", "AppleMenu()"):
+            with self.subTest(source=src):
+                res = render(src, RenderOptions(pack="swiftui", device="fit"))
+                self.assertEqual([str(d) for d in res.diagnostics], [])
+                self.assertIn('data-icon="swiftui:appleLogo"', res.html)
+
+    def test_icons_have_names_of_their_own(self):  # C39: app mockups keep the line icons they had
+        icons = json.loads((SHARED / "icons" / "icons.json").read_text(encoding="utf-8"))
+        core = set(icons["glyphs"]) | set(icons["aliases"])
+        own = {a: g for a, g in self.pack["icons"].items() if g in self.pack["glyphs"]}
+        self.assertEqual(set(own.values()), set(self.pack["glyphs"]))
+        for alias in own:
+            if alias not in ("apple.logo", "applelogo"):
+                self.assertTrue(alias.startswith("apple."), alias)
+                self.assertNotIn(alias, core)
+        for glyph in self.pack["glyphs"]:
+            self.assertNotIn(glyph, core)
+        for name in ("folder", "gear", "envelope", "trash", "photo", "phone", "message", "calendar", "magnifyingglass"):
+            res = render(f'Image(systemName: "{name}")', RenderOptions(pack="swiftui", device="fit"))
+            self.assertNotIn('data-icon="swiftui:', res.html, name)
+
+    def test_nothing_is_fetched(self):  # ADR-16.D4: wallpapers and icons are drawn in the pack's files
+        for name in ("mac", "phone", "pad"):
+            self.assertIn(f'--mkd-{name}-wallpaper: url("data:image/svg+xml,%3Csvg', self.css)
+        self.assertEqual(set(re.findall(r'url\("([a-z]+:[a-z/+]+)', self.css)), {"data:image/svg+xml"})
+        self.assertNotIn("image", "".join(self.pack["glyphs"].values()))
+
+    def test_dark_defines_the_shell(self):  # C39: the dark appearance dims the wallpaper and greys the glass
+        light, dark = self.pack["tokens"]["light"], self.pack["tokens"]["dark"]
+        for key in ("wallpaper-shade", "dock-bg", "dock-edge", "dock-dot", "sidebar-glass", "light-off", "widget-plain",
+                    "widget-sky"):
+            self.assertIn(key, dark, key)
+            self.assertNotEqual(light[key], dark[key], key)
+
+    def test_mac_windows_menu_bar_and_dock(self):  # C39: the front window alone is active, the Dock as macOS 26 has it
+        for pid, (windows, running) in self.WINDOWS.items():
+            with self.subTest(pattern=pid):
+                src, html = self._source(pid), self._render(pid).html
+                self.assertEqual(re.findall(r'^  Window\("([^"]+)"', src, re.M), windows)
+                self.assertEqual(len(re.findall(r"^  \.variant\(\.inactive\)", src, re.M)), len(windows) - 1)
+                self.assertNotIn("inactive", src[src.rindex("  Window("):])
+                items = re.findall(r'DockItem\("([^"]+)", systemImage: "apple\.[a-z.]+"\)(\.running\(\))?', src)
+                self.assertEqual(tuple(n for n, _ in items), self.DOCK)
+                self.assertEqual([n for n, on in items if on], running)
+                bar = re.search(r'data-el="MenuBar".*?data-el="MenuBarClock"', html, re.S).group(0)
+                self.assertLess(bar.index("swiftui:appleLogo"), bar.index('data-el="AppMenu"'))
+                self.assertIn(f'AppMenu("{self.FRONT[pid]}")', src)
+                self.assertIn('DesktopIcon("Field Drive", systemImage: "apple.external.disk")', src)
+
+    def test_home_screens(self):  # C39: the widgets, the apps and the Dock of the iPhone and the iPad
+        for pid, widgets, dock in (("swiftui-iphone-desktop", ["Weather", "Calendar"], ["Phone", "Safari", "Messages", "Music"]),
+                                   ("swiftui-ipad-desktop", ["Batteries", "Reminders", "Calendar", "Weather"],
+                                    ["Phone", "Messages", "Safari", "Music", "Mail", "Calendar", "Notes", "Photos"])):
+            with self.subTest(pattern=pid):
+                src = self._source(pid)
+                self.assertEqual(re.findall(r'HomeWidget\("([^"]+)"', src), widgets)
+                self.assertEqual(re.findall(r'AppIcon\("([^"]+)"', src[src.index("HomeDock {"):]), dock)
+                self.assertGreaterEqual(len(re.findall("AppIcon\\(", src[:src.index("HomeDock {")])), 12)
+        self.assertIn("HomeSearch()", self._source("swiftui-iphone-desktop"))
+
+    def test_running_apps_stand_under_the_status_bar(self):  # C39, C10: the iPhone's own status area
+        for pid in ("swiftui-iphone-running", "swiftui-iphone-safari"):
+            self.assertIn('class="mkd-chrome mkd-chrome--status" data-chrome="ios"', self._render(pid).html)
+
+    def test_example_site_page_shows_the_systems(self):  # R-PACK-008.C10
+        page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui.md").read_text(encoding="utf-8")
+        for pid in ("swiftui-mac-desktop", "swiftui-mac-running", "swiftui-iphone-desktop", "swiftui-iphone-running",
+                    "swiftui-ipad-desktop"):
+            with self.subTest(pattern=pid):
+                self.assertIn(self._source(pid).strip(), page)
+
+
 if __name__ == "__main__":
     unittest.main()

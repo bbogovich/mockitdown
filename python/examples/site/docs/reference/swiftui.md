@@ -4,7 +4,7 @@
 
 **Imitates:** SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass) iOS 26 SDK · **Pack id:** `swiftui` · **Selected by:** `pack="swiftui"`, `import SwiftUI` · **Default device:** phone (ios chrome)
 
-88 own elements, plus 89 core elements in this pack's style.
+110 own elements, plus 89 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -23,6 +23,24 @@ Deprecated action sheet
 
 ```mockitdown pack="swiftui" device="fit" source="true"
 ActionSheet("Title") { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AddressField`
+
+Safari's address field, a glass capsule: AddressField { Image(systemName: "lock.fill") Text("example.com") }
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+AddressField() {
+  Image(systemName: "lock.fill")
+  Text("example.com")
+}
+.frame(width: 260)
 ```
 
 </div>
@@ -51,6 +69,69 @@ Type-erased wrapper
 
 ```mockitdown pack="swiftui" device="fit" source="true"
 AnyView() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AppIcon`
+
+An app on the home screen, its icon over its name: AppIcon("Mail", systemImage: "apple.mail").badge(2)
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+AppIcon("Messages", systemImage: "apple.messages").badge(2)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AppMenu`
+
+The menu named after the frontmost app, in bold: AppMenu("Finder")
+
+<p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+AppMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AppleLogo`
+
+The Apple logo (ADR-16.D1), the pack's glyph appleLogo in the text colour; also Image(systemName: "apple.logo")
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;apple.logo&quot;</code>, <code>variant: &quot;logo&quot;</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+AppleLogo()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AppleMenu`
+
+The Apple menu, the Apple logo at the far left of the menu bar (ADR-16.D1); open: true shows its items
+
+<p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>icon: &quot;apple.logo&quot;</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+AppleMenu(open: true) {
+  Button("About This Mac")
+  Divider()
+  Button("System Settings…")
+  Button("App Store…")
+  Divider()
+  Button("Lock Screen")
+}
 ```
 
 </div>
@@ -306,6 +387,34 @@ HStack(alignment: .top, spacing: 24) {
 
 </div>
 
+<div class="ref-card ref-card--wide" markdown>
+
+### `Desktop`
+
+The macOS desktop over its wallpaper, drawn in the stylesheet (never the picture). MenuBar first, then windows, icons and the Dock placed with .position(x:y:)
+
+<p class="ref-props">role <code>canvas</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `DesktopIcon`
+
+A disk, folder or file on the desktop: DesktopIcon("Field Drive", systemImage: "apple.external.disk")
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+DesktopIcon("Field Drive", systemImage: "apple.external.disk")
+```
+
+</div>
+
 <div class="ref-card" markdown>
 
 ### `DisclosureGroup`
@@ -316,6 +425,48 @@ DisclosureGroup("Advanced", isExpanded: true) { … }
 
 ```mockitdown pack="swiftui" device="fit" source="true"
 DisclosureGroup("Title") { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Dock`
+
+The Dock: DockItem…, a DockSeparator, then folders and the Trash
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+Dock() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `DockItem`
+
+An icon in the Dock: DockItem("Mail", systemImage: "apple.mail"); .running() adds the dot under it
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;dock&quot;</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+DockItem("Finder", systemImage: "apple.finder").running()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `DockSeparator`
+
+The line between the apps and the folders in the Dock
+
+<p class="ref-props">role <code>divider</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+DockSeparator()
 ```
 
 </div>
@@ -344,6 +495,20 @@ Renders nothing
 
 ```mockitdown pack="swiftui" device="fit" source="true"
 EmptyView() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FileIcon`
+
+A file or folder in a Finder window, its icon over its name; .selected()
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+FileIcon("Field Notes", systemImage: "apple.folder")
 ```
 
 </div>
@@ -480,6 +645,105 @@ macOS round help (?) button
 
 ```mockitdown pack="swiftui" device="fit" source="true"
 HelpLink()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `HomeDock`
+
+The glass Dock of the home screen: AppIcon… without their names
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+HomeDock() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `HomeGrid`
+
+The home screen's app icons in rows of four on iPhone and six on iPad
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+HomeGrid() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `HomeScreen`
+
+The iPhone or iPad home screen; the wallpaper runs behind the status bar: HomeScreen { HomeWidget… HomeGrid { AppIcon… } HomeSearch() HomeDock { AppIcon… } }
+
+<p class="ref-props">role <code>vstack</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+HomeScreen() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `HomeSearch`
+
+The Search capsule above the Dock on iPhone
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Search&quot;</code>, <code>systemImage: &quot;magnifyingglass&quot;</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+HomeSearch()
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `HomeWidget`
+
+A widget on the home screen, its app's name below: HomeWidget("Weather") { … }.variant(.weather)
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · variants <code>plain</code>, <code>weather</code>, <code>dark</code>, <code>glass</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { HomeWidget("Weather") {
+      Text("Porto").font(.headline)
+      Text("18°").font(.largeTitle)
+      Spacer()
+      Image(systemName: "apple.weather.sunny")
+    }
+    .variant(.weather).variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { HomeWidget("Weather") {
+      Text("Porto").font(.headline)
+      Text("18°").font(.largeTitle)
+      Spacer()
+      Image(systemName: "apple.weather.sunny")
+    }
+    .variant(.weather).variant("weather"); Text("weather").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { HomeWidget("Weather") {
+      Text("Porto").font(.headline)
+      Text("18°").font(.largeTitle)
+      Spacer()
+      Image(systemName: "apple.weather.sunny")
+    }
+    .variant(.weather).variant("dark"); Text("dark").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { HomeWidget("Weather") {
+      Text("Porto").font(.headline)
+      Text("18°").font(.largeTitle)
+      Spacer()
+      Image(systemName: "apple.weather.sunny")
+    }
+    .variant(.weather).variant("glass"); Text("glass").font(.caption).foregroundStyle(.secondary) }
+}
 ```
 
 </div>
@@ -677,6 +941,62 @@ Menu("Sort", systemImage:) { Button … } · open: true shows the glass menu
 
 ```mockitdown pack="swiftui" device="fit" source="true"
 Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MenuBar`
+
+The macOS menu bar inside a Desktop: AppleMenu(), AppMenu("Finder"), MenuBarMenu("File")…, Spacer(), MenuBarExtra("wifi")…, MenuBarClock("Mon Nov 23 9:41 AM")
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+MenuBar() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MenuBarClock`
+
+The date and time at the right end of the menu bar
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+MenuBarClock("Content")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MenuBarExtra`
+
+A status item at the right of the menu bar: MenuBarExtra("wifi")
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+MenuBarExtra("star")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MenuBarMenu`
+
+A menu of the menu bar: MenuBarMenu("File"); open: true shows its items
+
+<p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+MenuBarMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
 ```
 
 </div>
@@ -1451,6 +1771,29 @@ WebView("Label").frame(width: 160, height: 96)
 
 </div>
 
+<div class="ref-card ref-card--wide" markdown>
+
+### `Window`
+
+A macOS window drawn inside a Desktop, with the traffic lights: Window("Notes") { … } · .variant(.inactive) greys them; a window holding a WindowToolbar shows no title bar of its own, its sidebar a List with .listStyle(.sidebar)
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · variants <code>active</code>, <code>inactive</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { Window("Untitled") {
+      Text("Shopping list").padding()
+    }
+    .frame(width: 280, height: 150).variant("active"); Text("active").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Window("Untitled") {
+      Text("Shopping list").padding()
+    }
+    .frame(width: 280, height: 150).variant("inactive"); Text("inactive").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
 <div class="ref-card" markdown>
 
 ### `WindowGroup`
@@ -1461,6 +1804,20 @@ Scene wrapper, accepted so App code pastes
 
 ```mockitdown pack="swiftui" device="fit" source="true"
 WindowGroup() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `WindowToolbar`
+
+A window's unified toolbar: the title, ControlGroups as glass capsules, an AddressField or a search field
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="swiftui" device="fit" source="true"
+WindowToolbar() { Text("Content"); Button("Action") }
 ```
 
 </div>
@@ -2599,4 +2956,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-Apple, the Apple logo, iPhone, iPad, Mac and SwiftUI are trademarks of Apple Inc.
+Apple, the Apple logo, App Store, Apple Music, Apple TV, FaceTime, Finder, iMessage, iPad, iPadOS, iPhone, Keynote, Mac, macOS, Numbers, Pages, Photos, Safari, Siri and SwiftUI are trademarks of Apple Inc.; IOS is a trademark of Cisco, used by Apple under license.

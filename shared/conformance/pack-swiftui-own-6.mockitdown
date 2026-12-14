@@ -1,27 +1,24 @@
-// swiftui own elements: ShareLink, Sheet, SignInWithAppleButton, Slider, SpriteView, Stepper, Tab, TabSection, TabView, Table, TableColumn, TableRow
+// swiftui own elements: NavigationSplitView, NavigationStack, NavigationView, OutlineGroup, PasteButton, PhotosPicker, Picker, PointMark, Popover, ProgressView, RealityView, RenameButton
 VStack(alignment: .leading, spacing: 12) {
-  ShareLink()
-  Sheet("New event", actions: { Button("Cancel"); Button("Add") }) {
-  TextField("Title", text: "Team lunch")
-  DatePicker("Starts", selection: "2026-11-23")
+  NavigationSplitView {
+  List {
+    Label("Inbox", systemImage: "tray")
+    Label("Sent", systemImage: "paperplane")
+    Label("Archive", systemImage: "archivebox")
+  }.navigationTitle("Mail")
+} detail: {
+  Text("Select a message")
 }
-  SignInWithAppleButton()
-  Slider()
-  SpriteView("Label").frame(width: 160, height: 96)
-  Stepper("Label")
-  TabView {
-  Tab("Home", systemImage: "house") { Text("Welcome home") }
-  Tab("Search", systemImage: "magnifyingglass") { Text("Search the library") }
-  Tab("Profile", systemImage: "person") { Text("Your profile") }
-}
-  TabSection("Title") { Text("First item"); Text("Second item") }
-  TabView {
-  Tab("Home", systemImage: "house") { Text("Welcome home") }
-  Tab("Library", systemImage: "books.vertical") { Text("Your library") }
-  Tab("Search", systemImage: "magnifyingglass") { Text("Search") }
-}
-  Table(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
-  TableColumn("Title")
-  TableRow() { Text("Ana Lima"); Text("Active") }
+  NavigationStack() { Text("Content"); Button("Action") }
+  NavigationView() { Text("Content"); Button("Action") }
+  OutlineGroup("Title") { Text("Content"); Button("Action") }
+  PasteButton()
+  PhotosPicker()
+  Picker("Flavor", selection: "Vanilla") { Text("Chocolate"); Text("Vanilla"); Text("Strawberry") }
+  PointMark(values: [3, 5, 2, 6, 4])
+  Popover("Filters") { Toggle("Unread only", isOn: true); Toggle("Flagged", isOn: false) }
+  ProgressView("Label")
+  RealityView("Label").frame(width: 160, height: 96)
+  RenameButton()
 }
 .padding()

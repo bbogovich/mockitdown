@@ -1,0 +1,52 @@
+// The iPhone home screen on iOS 26: the Weather and Calendar widgets, the system's apps in rows of four, the Search
+// capsule and the glass Dock over the wallpaper, which runs behind the status bar.
+import SwiftUI
+
+HomeScreen {
+  HStack(spacing: 18) {
+    HomeWidget("Weather") {
+      Text("Porto").font(.subheadline).bold()
+      Text("18°").font(.largeTitle).fontWeight(.light)
+      Spacer()
+      Image(systemName: "apple.weather.partly.cloudy")
+      Text("Partly Cloudy").font(.footnote).bold()
+      Text("H:20° L:12°").font(.footnote).bold()
+    }
+    .variant(.weather)
+    HomeWidget("Calendar") {
+      Text("MONDAY").font(.caption2).bold().foregroundStyle(.red)
+      Text("23").font(.largeTitle).fontWeight(.regular)
+      Spacer()
+      Text("Design review").font(.footnote).bold()
+      Text("11:00 – 11:45 AM").font(.caption).foregroundStyle(.secondary)
+    }
+  }
+  Spacer()
+  HomeGrid {
+    AppIcon("FaceTime", systemImage: "apple.facetime")
+    AppIcon("Calendar", systemImage: "apple.calendar")
+    AppIcon("Photos", systemImage: "apple.photos")
+    AppIcon("Camera", systemImage: "apple.camera")
+    AppIcon("Mail", systemImage: "apple.mail").badge(3)
+    AppIcon("Notes", systemImage: "apple.notes")
+    AppIcon("Reminders", systemImage: "apple.reminders")
+    AppIcon("Clock", systemImage: "apple.clock")
+    AppIcon("News", systemImage: "apple.news")
+    AppIcon("TV", systemImage: "apple.tv")
+    AppIcon("Games", systemImage: "apple.games")
+    AppIcon("App Store", systemImage: "apple.app.store")
+    AppIcon("Maps", systemImage: "apple.maps")
+    AppIcon("Health", systemImage: "apple.health")
+    AppIcon("Wallet", systemImage: "apple.wallet")
+    AppIcon("Settings", systemImage: "apple.system.settings")
+  }
+  Spacer()
+  HomeSearch()
+  Spacer()
+  HomeDock {
+    AppIcon("Phone", systemImage: "apple.phone")
+    AppIcon("Safari", systemImage: "apple.safari")
+    AppIcon("Messages", systemImage: "apple.messages").badge(2)
+    AppIcon("Music", systemImage: "apple.music")
+  }
+}

@@ -1,0 +1,19 @@
+// swiftui own elements: TipView, Toggle, Toolbar, ToolbarItem, ToolbarItemGroup, ToolbarSpacer, UnevenRoundedRectangle, VSplitView, VideoPlayer, ViewThatFits, WebView, Window
+VStack(alignment: .leading, spacing: 12) {
+  TipView("Title")
+  Toggle("Wi-Fi", isOn: true)
+  Toolbar() { Button("Save"); Button("Share") }
+  ToolbarItem() { Text("Content"); Button("Action") }
+  ToolbarItemGroup() { Text("Content"); Button("Action") }
+  ToolbarSpacer()
+  UnevenRoundedRectangle().frame(width: 160, height: 96)
+  VSplitView() { Text("Content"); Button("Action") }
+  VideoPlayer("Label").frame(width: 160, height: 96)
+  ViewThatFits() { Text("Content"); Button("Action") }
+  WebView("Label").frame(width: 160, height: 96)
+  Window("Untitled") {
+  Text("Shopping list").padding()
+}
+.frame(width: 280, height: 150)
+}
+.padding()

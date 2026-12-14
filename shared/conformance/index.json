@@ -1657,6 +1657,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-swiftui-own-9",
+      "area": "pack"
+    },
+    {
+      "name": "pack-swiftui-own-10",
+      "area": "pack"
+    },
+    {
       "name": "pack-tailwind-own-1",
       "area": "pack"
     },
@@ -2019,6 +2027,14 @@
     {
       "name": "fluent-screen",
       "area": "fluent"
+    },
+    {
+      "name": "swiftui-screen",
+      "area": "swiftui"
+    },
+    {
+      "name": "swiftui-home-screen",
+      "area": "swiftui"
     },
     {
       "name": "cde-screen",

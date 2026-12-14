@@ -1,0 +1,52 @@
+// Safari on iPhone (iOS 26) under the system's status bar: a web page running behind the glass controls at the
+// bottom, Back, the address field and the More button.
+import SwiftUI
+
+ZStack(alignment: .bottom) {
+  VStack(alignment: .leading, spacing: 16) {
+    HStack {
+      Text("Harbor Coffee Roasters").font(.headline)
+      Spacer()
+      Image(systemName: "line.3.horizontal")
+    }
+    ZStack {
+      RoundedRectangle(cornerRadius: 16).fill(.orange).opacity(0.22).frame(width: 333, height: 190)
+      VStack { Circle().fill(.white).frame(width: 150, height: 150) }
+      VStack { Circle().fill(.secondary).opacity(0.25).frame(width: 108, height: 108) }
+      VStack { Circle().fill(.brown).frame(width: 90, height: 90) }
+    }
+    Text("Roasted this morning, on your table tomorrow.").font(.title).bold()
+    Text("Small batches from six farms, roasted above the old harbor since 1998.").foregroundStyle(.secondary)
+    Button("Shop the winter roast").buttonStyle(.borderedProminent)
+    Divider()
+    Text("This week's beans").font(.title3).bold()
+    HStack(spacing: 12) {
+      GroupBox("Lighthouse") { Text("Cocoa, orange peel").font(.footnote).foregroundStyle(.secondary) }.frame(maxWidth: .infinity)
+      GroupBox("North Pier") { Text("Hazelnut, toffee").font(.footnote).foregroundStyle(.secondary) }.frame(maxWidth: .infinity)
+    }
+    HStack(spacing: 12) {
+      GroupBox("Low Tide") { Text("Decaf, brown sugar").font(.footnote).foregroundStyle(.secondary) }.frame(maxWidth: .infinity)
+      GroupBox("Breakwater") { Text("Dark, smoky, full").font(.footnote).foregroundStyle(.secondary) }.frame(maxWidth: .infinity)
+    }
+    Spacer()
+  }
+  .padding(.horizontal, 20)
+  .padding(.top, 8)
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  HStack(spacing: 10) {
+    Button("Back", systemImage: "chevron.left").buttonStyle(.glass).labelStyle(.iconOnly).frame(width: 44, height: 44)
+    AddressField {
+      Image(systemName: "doc.plaintext")
+      Spacer()
+      Image(systemName: "lock.fill")
+      Text("harbor.example").font(.subheadline)
+      Spacer()
+      Image(systemName: "arrow.clockwise")
+    }
+    .frame(width: 225, height: 44)
+    Button("More", systemImage: "ellipsis").buttonStyle(.glass).labelStyle(.iconOnly).frame(width: 44, height: 44)
+  }
+  .padding(.horizontal, 20)
+  .padding(.bottom, 4)
+}
+.frame(maxWidth: .infinity, maxHeight: .infinity)

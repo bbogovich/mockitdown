@@ -1,0 +1,115 @@
+// swiftui: macOS: the desktop with the Apple logo in the menu bar, the Finder open on Documents, an external disk, and the Dock with the Trash (the gallery example swiftui-mac-desktop)
+// The macOS 26 desktop on the 1280 x 800 screen: the menu bar with the Apple logo over the wallpaper, the Finder
+// frontmost with Documents open in a window whose glass sidebar holds the traffic lights, an external disk at the
+// top right, and the glass Dock with the apps, the Downloads folder and the Trash.
+import SwiftUI
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Finder")
+    MenuBarMenu("File")
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+    MenuBarMenu("Go")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarExtra("apple.siri")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  DesktopIcon("Field Drive", systemImage: "apple.external.disk").position(x: 1216, y: 84)
+  Window("Documents") {
+    HStack(alignment: .top, spacing: 0) {
+      List(selection: "Documents") {
+        Section("Favorites") {
+          Label("Recents", systemImage: "clock")
+          Label("Applications", systemImage: "square.grid.2x2")
+          Label("Desktop", systemImage: "apple.symbol.desktop")
+          Label("Documents", systemImage: "doc")
+          Label("Downloads", systemImage: "arrow.down.circle")
+        }
+        Section("Locations") {
+          Label("iCloud Drive", systemImage: "cloud")
+          Label("Field Drive", systemImage: "apple.symbol.drive")
+        }
+      }
+      .listStyle(.sidebar)
+      .frame(width: 180)
+      VStack(alignment: .leading, spacing: 0) {
+        WindowToolbar {
+          ControlGroup {
+            Button("Back", systemImage: "chevron.left")
+            Button("Forward", systemImage: "chevron.right")
+          }
+          Text("Documents").font(.headline)
+          Spacer()
+          ControlGroup {
+            Button("View", systemImage: "square.grid.2x2")
+            Button("Group", systemImage: "list.bullet")
+          }
+          ControlGroup {
+            Button("Share", systemImage: "square.and.arrow.up")
+            Button("Tags", systemImage: "tag")
+            Button("More", systemImage: "ellipsis.circle")
+          }
+          ControlGroup {
+            Button("Search", systemImage: "magnifyingglass")
+          }
+        }
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .top, spacing: 14) {
+              FileIcon("Field Notes", systemImage: "apple.folder")
+              FileIcon("Invoices", systemImage: "apple.folder")
+              FileIcon("Photos of Porto", systemImage: "apple.folder").selected()
+              FileIcon("Trip Plan", systemImage: "apple.document.pages")
+              FileIcon("Budget 2027", systemImage: "apple.document.numbers")
+            }
+            HStack(alignment: .top, spacing: 14) {
+              FileIcon("Team Offsite", systemImage: "apple.document.keynote")
+              FileIcon("Itinerary.pdf", systemImage: "apple.document.pdf")
+              FileIcon("Douro at Dusk.jpeg", systemImage: "apple.document.picture")
+              FileIcon("Reading List", systemImage: "apple.document.pages")
+              FileIcon("Floor Plan.pdf", systemImage: "apple.document.pdf")
+            }
+        }
+        .padding(16)
+        Spacer()
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+  .frame(width: 800, height: 452)
+  .position(x: 560, y: 366)
+  Dock {
+    DockItem("Finder", systemImage: "apple.finder").running()
+    DockItem("Apps", systemImage: "apple.apps")
+    DockItem("Safari", systemImage: "apple.safari")
+    DockItem("Messages", systemImage: "apple.messages")
+    DockItem("Mail", systemImage: "apple.mail")
+    DockItem("Maps", systemImage: "apple.maps")
+    DockItem("Photos", systemImage: "apple.photos")
+    DockItem("FaceTime", systemImage: "apple.facetime")
+    DockItem("Phone", systemImage: "apple.phone")
+    DockItem("Calendar", systemImage: "apple.calendar")
+    DockItem("Contacts", systemImage: "apple.contacts")
+    DockItem("Reminders", systemImage: "apple.reminders")
+    DockItem("Notes", systemImage: "apple.notes")
+    DockItem("TV", systemImage: "apple.tv")
+    DockItem("Music", systemImage: "apple.music")
+    DockItem("Keynote", systemImage: "apple.keynote")
+    DockItem("Numbers", systemImage: "apple.numbers")
+    DockItem("Pages", systemImage: "apple.pages")
+    DockItem("Games", systemImage: "apple.games")
+    DockItem("App Store", systemImage: "apple.app.store")
+    DockItem("iPhone Mirroring", systemImage: "apple.iphone.mirroring")
+    DockItem("System Settings", systemImage: "apple.system.settings")
+    DockSeparator()
+    DockItem("Downloads", systemImage: "apple.folder.downloads")
+    DockItem("Trash", systemImage: "apple.trash")
+  }
+  .position(x: 640, y: 763)
+}

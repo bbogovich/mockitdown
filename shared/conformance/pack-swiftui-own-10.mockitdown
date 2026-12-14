@@ -1,0 +1,6 @@
+// swiftui own elements: WindowGroup, WindowToolbar
+VStack(alignment: .leading, spacing: 12) {
+  WindowGroup() { Text("Content"); Button("Action") }
+  WindowToolbar() { Text("Content"); Button("Action") }
+}
+.padding()

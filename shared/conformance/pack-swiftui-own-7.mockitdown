@@ -1,16 +1,19 @@
-// swiftui own elements: Text, TextEditor, TextField, TimelineView, TipView, Toggle, Toolbar, ToolbarItem, ToolbarItemGroup, ToolbarSpacer, UnevenRoundedRectangle, VSplitView
+// swiftui own elements: Row, SceneView, ScrollView, ScrollViewReader, Section, SectorMark, SecureField, SettingsLink, ShareLink, Sheet, SignInWithAppleButton, Slider
 VStack(alignment: .leading, spacing: 12) {
-  Text("Content")
-  TextEditor("Text")
-  TextField("Placeholder")
-  TimelineView() { Text("Content"); Button("Action") }
-  TipView("Title")
-  Toggle("Wi-Fi", isOn: true)
-  Toolbar() { Button("Save"); Button("Share") }
-  ToolbarItem() { Text("Content"); Button("Action") }
-  ToolbarItemGroup() { Text("Content"); Button("Action") }
-  ToolbarSpacer()
-  UnevenRoundedRectangle().frame(width: 160, height: 96)
-  VSplitView() { Text("Content"); Button("Action") }
+  Row("Title")
+  SceneView("Label").frame(width: 160, height: 96)
+  ScrollView() { Text("Content"); Button("Action") }
+  ScrollViewReader() { Text("Content"); Button("Action") }
+  Section("Title") { Text("First item"); Text("Second item") }
+  SectorMark(values: [3, 5, 2, 6, 4])
+  SecureField("Placeholder")
+  SettingsLink()
+  ShareLink()
+  Sheet("New event", actions: { Button("Cancel"); Button("Add") }) {
+  TextField("Title", text: "Team lunch")
+  DatePicker("Starts", selection: "2026-11-23")
+}
+  SignInWithAppleButton()
+  Slider()
 }
 .padding()

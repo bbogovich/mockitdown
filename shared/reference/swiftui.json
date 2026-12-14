@@ -9,7 +9,7 @@
  "device": "phone",
  "chrome": "ios",
  "group": "Mobile",
- "trademarks": "Apple, the Apple logo, iPhone, iPad, Mac and SwiftUI are trademarks of Apple Inc.",
+ "trademarks": "Apple, the Apple logo, App Store, Apple Music, Apple TV, FaceTime, Finder, iMessage, iPad, iPadOS, iPhone, Keynote, Mac, macOS, Numbers, Pages, Photos, Safari, Siri and SwiftUI are trademarks of Apple Inc.; IOS is a trademark of Cisco, used by Apple under license.",
  "elements": [
   {
    "name": "ActionSheet",
@@ -24,6 +24,17 @@
    "doc": "Deprecated action sheet",
    "own": true,
    "sample": "ActionSheet(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "AddressField",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Safari's address field, a glass capsule: AddressField { Image(systemName: \"lock.fill\") Text(\"example.com\") }",
+   "own": true,
+   "sample": "AddressField() {\n  Image(systemName: \"lock.fill\")\n  Text(\"example.com\")\n}\n.frame(width: 260)",
    "variants_sample": null
   },
   {
@@ -50,6 +61,64 @@
    "doc": "Type-erased wrapper",
    "own": true,
    "sample": "AnyView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "AppIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An app on the home screen, its icon over its name: AppIcon(\"Mail\", systemImage: \"apple.mail\").badge(2)",
+   "own": true,
+   "sample": "AppIcon(\"Messages\", systemImage: \"apple.messages\").badge(2)",
+   "variants_sample": null
+  },
+  {
+   "name": "AppMenu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "caret": false
+   },
+   "variants": [],
+   "doc": "The menu named after the frontmost app, in bold: AppMenu(\"Finder\")",
+   "own": true,
+   "sample": "AppMenu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "AppleLogo",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "name": "apple.logo",
+    "variant": "logo"
+   },
+   "variants": [],
+   "doc": "The Apple logo (ADR-16.D1), the pack's glyph appleLogo in the text colour; also Image(systemName: \"apple.logo\")",
+   "own": true,
+   "sample": "AppleLogo()",
+   "variants_sample": null
+  },
+  {
+   "name": "AppleMenu",
+   "role": "menu",
+   "params": [],
+   "defaults": {
+    "caret": false,
+    "icon": "apple.logo"
+   },
+   "variants": [],
+   "doc": "The Apple menu, the Apple logo at the far left of the menu bar (ADR-16.D1); open: true shows its items",
+   "own": true,
+   "sample": "AppleMenu(open: true) {\n  Button(\"About This Mac\")\n  Divider()\n  Button(\"System Settings…\")\n  Button(\"App Store…\")\n  Divider()\n  Button(\"Lock Screen\")\n}",
    "variants_sample": null
   },
   {
@@ -298,6 +367,30 @@
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"compact\"); Text(\"compact\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"graphical\"); Text(\"graphical\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"wheel\"); Text(\"wheel\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"field\"); Text(\"field\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"stepperField\"); Text(\"stepperField\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
+   "name": "Desktop",
+   "role": "canvas",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The macOS desktop over its wallpaper, drawn in the stylesheet (never the picture). MenuBar first, then windows, icons and the Dock placed with .position(x:y:)",
+   "own": true,
+   "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "DesktopIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A disk, folder or file on the desktop: DesktopIcon(\"Field Drive\", systemImage: \"apple.external.disk\")",
+   "own": true,
+   "sample": "DesktopIcon(\"Field Drive\", systemImage: \"apple.external.disk\")",
+   "variants_sample": null
+  },
+  {
    "name": "DisclosureGroup",
    "role": "accordion",
    "params": [
@@ -308,6 +401,43 @@
    "doc": "DisclosureGroup(\"Advanced\", isExpanded: true) { … }",
    "own": true,
    "sample": "DisclosureGroup(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Dock",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Dock: DockItem…, a DockSeparator, then folders and the Trash",
+   "own": true,
+   "sample": "Dock() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "DockItem",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "dock"
+   },
+   "variants": [],
+   "doc": "An icon in the Dock: DockItem(\"Mail\", systemImage: \"apple.mail\"); .running() adds the dot under it",
+   "own": true,
+   "sample": "DockItem(\"Finder\", systemImage: \"apple.finder\").running()",
+   "variants_sample": null
+  },
+  {
+   "name": "DockSeparator",
+   "role": "divider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The line between the apps and the folders in the Dock",
+   "own": true,
+   "sample": "DockSeparator()",
    "variants_sample": null
   },
   {
@@ -334,6 +464,19 @@
    "doc": "Renders nothing",
    "own": true,
    "sample": "EmptyView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "FileIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A file or folder in a Finder window, its icon over its name; .selected()",
+   "own": true,
+   "sample": "FileIcon(\"Field Notes\", systemImage: \"apple.folder\")",
    "variants_sample": null
   },
   {
@@ -435,6 +578,73 @@
    "own": true,
    "sample": "HelpLink()",
    "variants_sample": null
+  },
+  {
+   "name": "HomeDock",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The glass Dock of the home screen: AppIcon… without their names",
+   "own": true,
+   "sample": "HomeDock() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "HomeGrid",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The home screen's app icons in rows of four on iPhone and six on iPad",
+   "own": true,
+   "sample": "HomeGrid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "HomeScreen",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The iPhone or iPad home screen; the wallpaper runs behind the status bar: HomeScreen { HomeWidget… HomeGrid { AppIcon… } HomeSearch() HomeDock { AppIcon… } }",
+   "own": true,
+   "sample": "HomeScreen() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "HomeSearch",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "label": "Search",
+    "systemImage": "magnifyingglass"
+   },
+   "variants": [],
+   "doc": "The Search capsule above the Dock on iPhone",
+   "own": true,
+   "sample": "HomeSearch()",
+   "variants_sample": null
+  },
+  {
+   "name": "HomeWidget",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [
+    "plain",
+    "weather",
+    "dark",
+    "glass"
+   ],
+   "doc": "A widget on the home screen, its app's name below: HomeWidget(\"Weather\") { … }.variant(.weather)",
+   "own": true,
+   "sample": "HomeWidget(\"Weather\") {\n  Text(\"Porto\").font(.headline)\n  Text(\"18°\").font(.largeTitle)\n  Spacer()\n  Image(systemName: \"apple.weather.sunny\")\n}\n.variant(.weather)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { HomeWidget(\"Weather\") {\n      Text(\"Porto\").font(.headline)\n      Text(\"18°\").font(.largeTitle)\n      Spacer()\n      Image(systemName: \"apple.weather.sunny\")\n    }\n    .variant(.weather).variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { HomeWidget(\"Weather\") {\n      Text(\"Porto\").font(.headline)\n      Text(\"18°\").font(.largeTitle)\n      Spacer()\n      Image(systemName: \"apple.weather.sunny\")\n    }\n    .variant(.weather).variant(\"weather\"); Text(\"weather\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { HomeWidget(\"Weather\") {\n      Text(\"Porto\").font(.headline)\n      Text(\"18°\").font(.largeTitle)\n      Spacer()\n      Image(systemName: \"apple.weather.sunny\")\n    }\n    .variant(.weather).variant(\"dark\"); Text(\"dark\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { HomeWidget(\"Weather\") {\n      Text(\"Porto\").font(.headline)\n      Text(\"18°\").font(.largeTitle)\n      Spacer()\n      Image(systemName: \"apple.weather.sunny\")\n    }\n    .variant(.weather).variant(\"glass\"); Text(\"glass\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "Image",
@@ -563,6 +773,58 @@
    "doc": "Menu(\"Sort\", systemImage:) { Button … } · open: true shows the glass menu",
    "own": true,
    "sample": "Menu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuBar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The macOS menu bar inside a Desktop: AppleMenu(), AppMenu(\"Finder\"), MenuBarMenu(\"File\")…, Spacer(), MenuBarExtra(\"wifi\")…, MenuBarClock(\"Mon Nov 23 9:41 AM\")",
+   "own": true,
+   "sample": "MenuBar() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuBarClock",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The date and time at the right end of the menu bar",
+   "own": true,
+   "sample": "MenuBarClock(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuBarExtra",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A status item at the right of the menu bar: MenuBarExtra(\"wifi\")",
+   "own": true,
+   "sample": "MenuBarExtra(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuBarMenu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "caret": false
+   },
+   "variants": [],
+   "doc": "A menu of the menu bar: MenuBarMenu(\"File\"); open: true shows its items",
+   "own": true,
+   "sample": "MenuBarMenu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
    "variants_sample": null
   },
   {
@@ -1257,6 +1519,22 @@
    "variants_sample": null
   },
   {
+   "name": "Window",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [
+    "active",
+    "inactive"
+   ],
+   "doc": "A macOS window drawn inside a Desktop, with the traffic lights: Window(\"Notes\") { … } · .variant(.inactive) greys them; a window holding a WindowToolbar shows no title bar of its own, its sidebar a List with .listStyle(.sidebar)",
+   "own": true,
+   "sample": "Window(\"Untitled\") {\n  Text(\"Shopping list\").padding()\n}\n.frame(width: 280, height: 150)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Untitled\") {\n      Text(\"Shopping list\").padding()\n    }\n    .frame(width: 280, height: 150).variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Untitled\") {\n      Text(\"Shopping list\").padding()\n    }\n    .frame(width: 280, height: 150).variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
    "name": "WindowGroup",
    "role": "group",
    "params": [],
@@ -1265,6 +1543,17 @@
    "doc": "Scene wrapper, accepted so App code pastes",
    "own": true,
    "sample": "WindowGroup() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "WindowToolbar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A window's unified toolbar: the title, ControlGroups as glass capsules, an AddressField or a search field",
+   "own": true,
+   "sample": "WindowToolbar() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
   },
   {
