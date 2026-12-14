@@ -157,3 +157,13 @@ below. Google's apps use a blue scheme where the pack's baseline is purple, so `
 screen and leaves every other mockup alone. The Android robot hardly appears on a running phone; it is there for
 mockups that name the system, where `Icon("android")` was the generic app icon before. The present has no period, so
 nothing is degraded (ADR-25.C2); every person, message, place and web page is invented (ADR-16.C2).
+
+**GNOME (C41).** The examples follow GNOME 48 and 49, which the pack's controls imitate. GNOME has no desktop icons and no
+taskbar: a session starts in the Activities overview, so that is the full desktop, with the file manager's window on the
+first workspace and the dash below; outside it only the top bar and the windows are left, which the example with running
+applications shows. The GNOME foot marked the main menu of older GNOME panels; today's shell shows it on neither the
+desktop nor the overview, so the examples do not, and it is there for mockups that name the system. The wallpaper is
+drawn after the blue default of the newer screenshot, never the picture. The shell is dark whatever the appearance: the
+dark style turns the applications and the wallpaper only. GNOME's windows have just the close button by default, as the
+pack's `HeaderBar` draws. Because `gtk` is above all the pack of real app mockups, the shell's parts and icons are
+additions with names of their own. Application content is invented (ADR-16.C2).

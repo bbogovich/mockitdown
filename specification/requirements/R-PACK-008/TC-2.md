@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -411,6 +411,25 @@ Automated, grown by each pack issue that builds a system's examples:
    and the search box inside the screen, the panel over its bottom edge, the three buttons above the panel, directions
    in teal (C10, C40).
 
+21. `gtk` (C41): `python/tests/test_modern_packs.py` (`GnomeSystemTests`): the pack's own examples are, in index order,
+   the four of C41, each on the `wide` screen without chrome, a title starting "GNOME: " and naming what it shows,
+   importing no module file, rendering light and dark without a diagnostic; the conformance case `gtk-screen` renders the
+   overview; no period; `gnome`, `gnome.logo` and `GnomeLogo()` draw `gtk:gnomeFoot`, the sole and four toes in the
+   current colour, and the notice; no example names the foot; every other own icon has an alias starting `gnome.`, no glyph
+   or alias is named like a shared icon, and the freedesktop names (`folder`, `user-home-symbolic`, `user-trash` …) are
+   still drawn from the shared set; the wallpaper is an SVG data URL and nothing else is loaded; every rule of the
+   stylesheet partial names one of the shell's own elements or an own icon; the shell's colours are those of the
+   screenshots in both appearances, and dark defines the windows' and the wallpaper's anew; the dash's six applications,
+   the two workspaces, the eight folders and the ten places of Files; Calendar and Files in the backdrop behind Text
+   Editor; the parts of Calendar, with 42 days, and of Text Editor; the example-site page holds the overview's and the
+   running applications' bodies. `SystemExamplesTests` lists `gtk` (step 1).
+   `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2: gtk …"), light and dark: the 32-point bar with the clock
+   in the middle, black except in the overview, and no foot; the search entry, the first workspace and the dash centred,
+   the next workspace smaller and cut off by the right edge; Files' icon over its window's lower edge and in front of it;
+   six 64-point icons in the dash and one dot; two rows of four folders; Text Editor alone undimmed and in front; the
+   windows' light and dark colours; 42 equal days with today's on Monday the 23rd, and the events inside the window in
+   four colours (C10, C41).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -442,4 +461,6 @@ same shared examples (C36, C37); for `fluent`, the Windows 11 desktop screenshot
 Bloom wallpaper, the Start menu with Pinned, Recent and All, the centred taskbar with Start and search) (C38); for `swiftui`, the macOS Tahoe, iOS 26 and iPadOS 26 screenshots of
 Wikipedia's articles (the desktop with the menu bar and the Dock, the two home screens) and its Safari screenshot on
 macOS 26 (C39); for `android`, the Android 16, Android 15 and Android 12 (app switcher) screenshots of Wikimedia Commons
-and the Gmail, Google Maps and Google Messages screenshots of Wikipedia's articles (C40).
+and the Gmail, Google Maps and Google Messages screenshots of Wikipedia's articles (C40); for `gtk`, the GNOME 48 on GNOME OS (desktop, overview, application
+grid), GNOME Shell, GNOME Files, GNOME Text Editor and GNOME Calendar screenshots and the GNOME logo of Wikimedia Commons
+(C41).

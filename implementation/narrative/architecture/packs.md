@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.130
+impl_version: 0.3.131
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -757,6 +757,30 @@ The gallery examples, all with `packs: ["android"]` and device `phone`: `android
 `python/examples/site/docs/packs/android.md` shows the home screen and the overview after its introduction. Tests: IT-75,
 IT-78.
 
+## GNOME itself — `shared/packs/gtk/` (R-PACK-008.C41, ADR-16.D5)
+
+`gtk` imitates GTK 4 and libadwaita widgets for app mockups; since #127 it also draws GNOME 48 and 49 themselves for its
+system examples. It declares no period (ADR-25.C2). The styles are in the partial
+`shared/packs/_partials/gnome-system.css`, included at the top of `pack.css`; every selector in it names one of the new
+`data-el` names or `svg[data-icon^="gtk:"]`, so the GTK elements and the shared icons are untouched. New tokens:
+`shell-*` (the same in light and dark: the shell is always dark), `wallpaper-shade`, `location-bg`, `backdrop-sidebar`,
+`month-line`, `month-weekend` and `event-*`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The GNOME foot | `GnomeLogo`, `Image(systemName: "gnome")` (also `gnome.logo`) | the glyph `gnomeFoot` in the current colour; no example shows it |
+| Icons | the `icons` aliases `gnome.files`, `gnome.calendar`, `gnome.folder.music`, `gnome.symbol.home` … | own glyphs: the applications and the folders in colour, `gnome.symbol.*` in the current colour with Adwaita's 2-point lines |
+| The shell | `Shell`, `TopBar`, `ActivitiesButton`, `TopBarClock`, `SystemStatus` | the bar is a three-column grid, so the clock stays in the middle; black, and transparent when an `Overview` follows it |
+| The overview | `Overview`, `OverviewSearch`, `Workspaces`, `PreviewIcon`, `Dash`, `DashItem` (`.variant(.running)`), `ShowAppsButton` | a `Workspace` in `Workspaces` is the 1440 × 868 point screen under `zoom: 0.747`, the next one under `0.7`, so a window keeps its own measures |
+| The desktop | `Workspace`, `ShellWindow` (`.variant(.backdrop)`) | `--mkd-gnome-wallpaper`, an SVG data URL under `--mkd-wallpaper-shade`; a window holds a `ToolbarView` or a `NavigationSplitView(columnWidths: [180])` of the pack's own widgets |
+| Files | `LocationBar`, `FolderGrid`, `FolderIcon` | the location with the menu's three dots; 96-point folders |
+| Text Editor | `EditorText` | the monospace font with its line breaks kept and the cursor after the last character |
+| Calendar | `MiniCalendar`, `MonthTitle`, `MonthWeekdays`, `MonthView`, `MonthDay`, `MonthEvent` | a seven-column grid of equal rows; a day's variant is `weekend`, `outside` or `today`, an event's its colour |
+
+The gallery examples, all with `packs: ["gtk"]`, device `wide` and chrome `none`: `gtk-desktop` (also the conformance case
+`gtk-screen`), `gtk-running`, `gtk-calendar` and `gtk-text-editor`. `python/examples/site/docs/packs/gtk.md` shows the
+overview and the running applications after its introduction. Tests: IT-75, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -783,7 +807,8 @@ and Windows Media Player since #122, its notice naming Windows XP, Windows Media
 Explorer and Windows Mail as well, `fluent` the Windows 11 logo on Start since #124, its notice naming Windows 11,
 File Explorer, Microsoft Edge, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive and Microsoft Store as well,
 `swiftui` the Apple logo on its Apple menu and `apple.logo` since #125, its notice naming Apple's systems and apps and
-Cisco's IOS, and `android` the Android robot and the Google logo since #126, its notice naming Google's apps. Tests: IT-78.
+Cisco's IOS, and `android` the Android robot and the Google logo since #126, its notice naming Google's apps;
+`gtk` the GNOME foot on `gnome` and `GnomeLogo` since #127. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -1288,3 +1313,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.124 | 2026-11-29 | Windows 11 section: the fluent system examples on the 1280 × 800 desktop, the Windows 11 logo masked from SVG on Start, the drawn Bloom, the centred taskbar, the Start menu, windows with title-bar tabs and snap layouts, 45 own colour icons under names of their own, no period; the trademark paragraph names fluent's logo (#124) |
 | 0.3.129 | 2026-12-14 | Apple's systems section: the swiftui system examples for macOS 26, iOS 26 and iPadOS 26, the Apple logo on `apple.logo`, the drawn wallpapers, the menu bar, windows, the Dock and the home screens in the partial `apple-system.css`, 50 own icons under `apple.*` aliases, no period; the trademark paragraph names swiftui's logo (#125) |
 | 0.3.130 | 2026-12-14 | Android itself section: the android system examples for Android 16, the Android robot on `android`, the drawn wallpaper and street map, the home screen, the Recents overview and the blue scheme of Google's apps in the partial `android-system.css`, own icons under `android.*` aliases, no period; the trademark paragraph names android's logos (#126) |
+| 0.3.131 | 2026-12-14 | GNOME itself section: the gtk system examples for GNOME 48 and 49, the GNOME foot on `gnome`, the drawn wallpaper, the top bar, the Activities overview with the dash, the windows and the parts of Files, Text Editor and Calendar in the partial `gnome-system.css`, own icons under `gnome.*` aliases, no period; the trademark paragraph names the foot (#127) |
