@@ -1,8 +1,8 @@
 ---
 title: Architecture overview
-impl_version: 0.3.44
+impl_version: 0.3.126
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: IMPL.ARCH
 ---
 
@@ -28,7 +28,11 @@ python/src/mockitdown/
     lexer.py       tokens, strings, interpolation                  A-SYN-1
     parser.py      recursive descent → Module                      A-SYN-2
     ast.py         syntax-tree node types                           A-SYN-2
-  evaluate.py      Evaluator: packs, imports, structs, values      A-EVAL-1
+  evaluate.py      Evaluator: packs, structs, views, values        A-EVAL-1
+  env.py           Env, ImportContext, limits, value text          A-EVAL-1
+  component_loader.py  imported component files, ImportCache       A-EVAL-1
+  struct_cycles.py self-embedding structs                          A-EVAL-1
+  operators.py     binary operators, dotted names                  A-EVAL-1
   vocabulary.py    RENDERED / IGNORED modifiers, neutral modules   A-EVAL-1
   vocabulary.json  (copy) shared/language/vocabulary.json          A-REPO-1
   roles.json       (copy) shared/language/roles.json, read only by the TypeScript design tools ([Role rules](roles.md))
@@ -126,3 +130,4 @@ keyword override (`render(src, source=True)` raised `TypeError`; R-API-001.C2, I
 | 0.3.20 | 2026-11-27 | `render/_util.py` and `render/roles/` in the module map (#48) |
 | 0.3.25 | 2026-11-27 | `render` and `check`: positional-only `source` and `options` (#56) |
 | 0.3.44 | 2026-11-28 | `roles.json` in the package layout (#28) |
+| 0.3.126 | 2026-12-14 | `env.py`, `component_loader.py`, `struct_cycles.py` and `operators.py` in the package layout (#153) |

@@ -1,8 +1,8 @@
 ---
 title: TypeScript core
-impl_version: 0.3.104
+impl_version: 0.3.126
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: IMPL.TS
 ---
 
@@ -28,13 +28,13 @@ module for module, held to the Python output by the conformance corpus.
 | `core/syntax/tree.ts` | — | the editing core's tree: view nodes, spans, ids, `parseTree`, `reparse` ([Editing core](editing.md)) |
 | `core/syntax/edit.ts` | — | the edit API: `edit(source or tree, op)` for insert, remove and move, the argument, modifier, identifier, comment and name operations, `indentUnit` ([Editing core](editing.md#the-edit-api)); its operation types in `edit-types.ts`, the operations on one node in `edit-arguments.ts`, text helpers in `edit-text.ts` |
 | `core/model.ts` | `model.py` | `View`, `Modifier`, `EnumValue`, `CallValue`, `Thunk`, `ViewList`, `Screen`, `walk` |
-| `core/evaluate.ts` | `evaluate.py` | `Evaluator`; re-exports `Env`, `formatValue`, `truthy`, `MAX_DEPTH`, `MAX_ITERATIONS`, `ImportContext` from `env.ts` |
-| `core/env.ts` | `evaluate.py` (`Env`, `format_value`, `truthy`) | the evaluator's scope (`Env`), `ImportContext`, `MAX_DEPTH`, `MAX_ITERATIONS`, `ONCE_MODIFIERS`, `formatValue`, `truthy` |
-| `core/component-loader.ts` | `Evaluator._load_imports`, `_join` | `ComponentLoader`: imported component files loaded once per mockup, their imports depth first, their structs joined to their libraries |
-| `core/struct-cycles.ts` | `Evaluator._struct_uses`, `_cycle` | struct self-embedding (R-EVAL-005.C10): `structKey`, `structUses`, `structCycle` over the `Libraries` |
-| `core/operators.ts` | `Evaluator._binary`, `_dotted` and the subscript and range code | pure value helpers: `binaryOp`, `subscript`, `range`, `dottedName`, `textCall` |
-| `core/components.ts` | `ImportCache` | component files as data: `registerComponents`, `readComponent`, POSIX path helpers, parse cache |
-| `core/imports.ts` | `imports.py`, `Evaluator._resolve_import` | the import map: `importCandidates`, `matchKey`, `joinLocation`, `resolveImport`, `importMapProblem` |
+| `core/evaluate.ts` | `evaluate.py` | `Evaluator`; re-exports `Env`, `formatValue`, `truthy`, `MAX_DEPTH`, `MAX_ITERATIONS`, `ImportContext` from `env.ts`, as `evaluate.py` does from `env.py` |
+| `core/env.ts` | `env.py` | the evaluator's scope (`Env`), `ImportContext`, `MAX_DEPTH`, `MAX_ITERATIONS`, `ONCE_MODIFIERS`, `formatValue`, `truthy` |
+| `core/component-loader.ts` | `component_loader.py` | `ComponentLoader`: imported component files loaded once per mockup, their imports depth first, their structs joined to their libraries |
+| `core/struct-cycles.ts` | `struct_cycles.py` | struct self-embedding (R-EVAL-005.C10): `structKey`, `structUses`, `structCycle` over the `Libraries` |
+| `core/operators.ts` | `operators.py`; `subscript` and `range` are Python itself | pure value helpers: `binaryOp`, `subscript`, `range`, `dottedName`, `textCall` |
+| `core/components.ts` | `component_loader.ImportCache` | component files as data: `registerComponents`, `readComponent`, POSIX path helpers, parse cache |
+| `core/imports.ts` | `imports.py`, `ComponentLoader._resolve_import` | the import map: `importCandidates`, `matchKey`, `joinLocation`, `resolveImport`, `importMapProblem` |
 | `core/slots.ts` | `slots.py` | components as templates: `isSlot`, `trailingSlot`, `isViewArgument` ([Evaluation](evaluate.md#elements-structs-modifiers)) |
 | `core/libraries.ts` | `libraries.py` | libraries of components: `libraryName`, `isIdentifier`, `Libraries` (`resolve`, `qualified`, `known`), the R-IMP-007 messages ([Evaluation](evaluate.md#libraries-librariespy)); `Evaluator.structNames()` feeds `evaluate()`'s `structs` |
 | `core/packs/registry.ts` | `packs/__init__.py` | `PackRegistry`, `Pack`, `ElementDef` (with `rules`, TypeScript only), `registerPack` |
@@ -233,3 +233,4 @@ messages are those of the Python registry; a cycle of `extends` is refused inste
 | 0.3.102 | 2026-11-29 | `core/slots.ts` in the module table (#76) |
 | 0.3.103 | 2026-11-29 | `core/libraries.ts` in the module table (#77) |
 | 0.3.104 | 2026-11-29 | `import "#name"` in `core/imports.ts`, `checkLibrary` and `libraryHtml` (#78) |
+| 0.3.126 | 2026-12-14 | The evaluator's modules matched to `env.py`, `component_loader.py`, `struct_cycles.py` and `operators.py` (#153) |

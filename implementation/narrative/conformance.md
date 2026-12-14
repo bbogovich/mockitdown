@@ -1,8 +1,8 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.124
+impl_version: 0.3.126
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: IMPL.CONF
 ---
 
@@ -81,7 +81,21 @@ cd python
 the generator skips that folder (`EDIT_CORPUS`), so `--check` never calls its files stray and a
 regeneration never removes them (R-REPO-004.C15).
 
-The cases are defined in the generator (`build_cases()`); `role-*` and `pack-*-own-*` follow
+The cases are defined by topic in the package `python/tools/conformance_cases/`, beside the generator:
+
+| Module | Holds |
+|---|---|
+| `__init__.py` | `build_cases()`: every area's function, in the order of `index.json` |
+| `model.py` | `Case`, `OPTION_KEYS`, the corpus and reference paths, `reference(pack)`, `SVG_URI` |
+| `components.py` | `COMPONENTS` (the component files the generator writes), `PAGE_PILL` |
+| `packs.py` | `role-`, `pack-`, `<pack>-screen` (`SCREEN_PATTERNS`) |
+| `frames.py` | `appearance-`, `device-`, `chrome-`, `option-` |
+| `views.py` | `annotate-`, `overlay-`, `chart-`, `shape-`, `control-`, `present-`, `image-`, `period-` |
+| `language.py` | `import-`, `lang-`, `eval-`, `template-`, `edit-`, `diag-` |
+
+`gen_conformance.py` holds the command, the harness and the files; it puts `src/` and `tools/` on the path, so it
+runs as a script and loads from a test alike. A new `<pack>-screen` case is a line of `SCREEN_PATTERNS` in
+`packs.py`; a new area is a function in its topic's module and a term of `build_cases()`. `role-*` and `pack-*-own-*` follow
 `shared/reference/*.json`, so run `tools/gen_reference.py` first after a pack change. The hidden packs
 have reference data too, so their own elements have `pack-<id>-own-<n>` cases (R-PACK-010.C5). The generator
 writes the inputs too, so `--check` also catches a hand-edited source or options file. Regenerate
@@ -146,3 +160,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.122 | 2026-11-29 | `winxp-screen` from `winxp-desktop`; the `pack-winxp` cases regenerated (774 cases) (#122) |
 | 0.3.123 | 2026-11-29 | `vista-screen` from `vista-desktop`; the `pack-vista` cases regenerated (776 cases) (#123) |
 | 0.3.124 | 2026-11-29 | `fluent-screen` from `fluent-desktop`; the `pack-fluent-own` cases regenerated (780 cases) (#124) |
+| 0.3.126 | 2026-12-14 | The case definitions moved from `gen_conformance.py` to `tools/conformance_cases/`, by topic; no corpus file changed (780 cases) (#153) |

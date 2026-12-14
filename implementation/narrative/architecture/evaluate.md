@@ -1,8 +1,8 @@
 ---
 title: Evaluation
-impl_version: 0.3.104
+impl_version: 0.3.126
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: IMPL.EVAL
 ---
 
@@ -13,18 +13,29 @@ Realizes **A-EVAL-1**; requirements R-EVAL-001 – R-EVAL-011, R-PACK-005, R-IMP
 ## `Evaluator` — `evaluate.py`
 
 `Evaluator(registry, diagnostics, default_pack=, pack_override=, imports=ImportContext(...))`
-evaluates one `Module` into a `Screen` (M-VIEW-3):
+evaluates one `Module` into a `Screen` (M-VIEW-3). Its parts are modules of their own, one for one with the
+TypeScript core's, and none of them imports `evaluate.py`:
+
+| Module | TypeScript | What |
+|---|---|---|
+| `env.py` | `core/env.ts` | `Env`, `ImportContext`, `MAX_DEPTH`, `MAX_ITERATIONS`, `ONCE_MODIFIERS`, `format_value`, `truthy` |
+| `component_loader.py` | `core/component-loader.ts` | `ComponentLoader`, `ImportCache`: imported component files into their libraries |
+| `struct_cycles.py` | `core/struct-cycles.ts` | `StructKey`, `struct_uses`, `struct_cycle`: self-embedding structs |
+| `operators.py` | `core/operators.ts` | `binary_op`, `dotted_name`, `text_call`: pure value helpers |
+
+`mockitdown.evaluate` re-exports `Env`, `ImportContext`, `ImportCache`, `StructKey`, `MAX_DEPTH`, `MAX_ITERATIONS`,
+`format_value` and `truthy`, so callers import them from there. The steps of `evaluate(module)`:
 
 1. `_directives` reads `@Screen` arguments into `meta` (R-EVAL-010).
 2. `_select_pack` applies the order fence/option `pack` → first `import <Module>` known to
    `PackRegistry.for_module` → `meta["pack"]` → `default_pack` (R-PACK-005).
-3. `_load_imports(imports, base_dir, importing, block_source)` resolves `import "path"`
+3. `ComponentLoader.load(imports, base_dir, importing, block_source)` resolves `import "path"`
    (`_resolve_import` over the candidates of `imports.candidates`, each as written and with
    `.mockitdown`; below), names its library (`libraries.library_name`, below) and recurses into the
    imported file's imports with that library as `importing`; local files are parsed through the
    module-level `ImportCache` keyed by path and mtime, fetched ones on every load (R-IMP). `_loaded`
    (resolved location → module) is made per mockup, so a file is loaded once per mockup, cycles included
-   (R-IMP-003.C2); imported again under another library name it only joins that library (`_join`, once
+   (R-IMP-003.C2); imported again under another library name it only joins that library (`ComponentLoader._join`, once
    per location and library, R-IMP-007.C9). A component file's directives, module imports and top-level
    views take no effect, the views with one `import` warning (R-IMP-001). Tests: IT-34.
 4. The block's own structs are declared last (`Libraries.declare`); a plain name finds them first
@@ -49,7 +60,7 @@ resolved file's directory (`directory`: its parent, or the URL's directory) is t
 its own imports. `api.evaluate` passes `RenderOptions.imports`, empty by default (C10).
 
 **Library blocks of the page** (R-IMP-008). `ImportContext.libraries` is the render option `libraries`
-(name → source). `_resolve_import` answers `import "#name"` from it alone (`imports.is_page_library`,
+(name → source). `ComponentLoader._resolve_import` answers `import "#name"` from it alone (`imports.is_page_library`,
 `page_library`), its location the path itself (`#cards`), parsed with that as the diagnostics' source; a
 name it lacks is `imports.missing_message`'s "no library block '#cards' earlier on this page" (C3, C4).
 `imports.nested_directory` makes a library block's own imports resolve where the importing block's do
@@ -95,7 +106,7 @@ chain on a view); `_member_value` does not, so a bare `Font.title` in an argumen
 `acme.Card` for a qualified call, the name as written otherwise (C8); `data-component` stays the
 struct's own name (R-EVAL-005.C9). With dotted element names: a loaded library `Badge` makes
 `Badge.Ribbon(…)` its struct `Ribbon` (or C4's error) ahead of the pack's `BadgeRibbon`; without such a
-library `_dotted` is unchanged (R-EVAL-003.C9). Tests: IT-82.
+library `dotted_name` is unchanged (R-EVAL-003.C9). Tests: IT-82.
 
 ## Views versus values
 
@@ -106,10 +117,10 @@ Two mutually recursive entry points:
   A member call whose callee is a qualified name `L.Name` goes to `_call_qualified`, one whose callee
   is a dotted name to `_call_view` (below).
 
-## Dotted element names — `_dotted`
+## Dotted element names — `dotted_name`
 
 `Badge.Ribbon("New")` parses as a call on a member callee (R-LANG-007.C8; the parser needed no change).
-`_dotted(callee, env)` (TypeScript: the module function `dottedName` in `operators.ts`) returns the
+`dotted_name(callee, env)` in `operators.py` (TypeScript: `dottedName` in `operators.ts`) returns the
 dotted name `Badge.Ribbon` when the callee is a chain of members on an identifier, every part begins
 with an uppercase letter (`str.isupper` on the first character; `/^\p{Lu}/u`), the first part is not
 `Color` and not a variable in scope, and the identifier is no `$binding`; otherwise `None`, and the
@@ -125,7 +136,8 @@ new: `syntax/nodes.py` (and `tree.ts`) already made a dotted call one view node.
 joined names. Tests: IT-73.
 - `value(expr, env)` — where a value is expected: literals, collections, enum values, members
   (`_member_value`), calls (`_call_value`: `.constant(x)`, view calls → `ViewList`, unknown callees
-  → `CallValue`), operators (`_binary`), ranges and subscripts. `format_value` writes floats with
+  → `CallValue`), operators (`_binary`: `&&` and `||` itself, the others through
+  `operators.binary_op`, whose error it reports), ranges and subscripts. `format_value` writes floats with
   `%g` (six significant digits) — the TypeScript `formatG` matches it — and a range with a float
   bound is the list of its two bounds (R-EVAL-008.C2, C7).
 
@@ -154,7 +166,7 @@ Closures are captured as `Thunk(closure, env)` and run only where views are expe
 - `_instantiate` first asks `_cycle(key)` whether the struct reaches itself (R-EVAL-005.C10): an
   iterative depth-first search over the struct-use graph, whose nodes are `(library, name)` keys
   (`StructKey`; `None` for the block's own; TypeScript a JSON string of the pair) and whose edges
-  `_struct_uses(key)` collects from the body, computed properties and property defaults (every branch,
+  `struct_uses(libraries, key)` collects from the body, computed properties and property defaults (every branch,
   closures included; a bare name that is one of the struct's own properties is not an edge). Each name
   is resolved as it would be inside that struct (`Libraries.resolve` with the struct's library, a
   qualified `L.Name` through `Libraries.qualified`), so `acme.Loop` calling `acme.Loop()` is a cycle
@@ -163,8 +175,9 @@ Closures are captured as `Thunk(closure, env)` and run only where views are expe
   (`_cycles_reported`) at its first use and yields no views, without binding its arguments. Then it
   guards depth with `MAX_DEPTH = 48` ("struct S nests too deeply", C11, now only reachable by a chain
   of distinct structs), binds struct arguments as in R-EVAL-005, and tags root views with
-  `component`. TypeScript: `structUses` and `structCycle` in `struct-cycles.ts`, pure functions over the `Libraries`;
-  `Evaluator.cycle` memoizes them and `cyclesReported` stays in `evaluate.ts`.
+  `component`. The search is `struct_cycle` in `struct_cycles.py` (TypeScript: `structUses` and `structCycle` in
+  `struct-cycles.ts`), pure functions over the `Libraries`; `Evaluator._cycle` memoizes it and `_cycles_reported`
+  stays in the evaluator.
 - **Components as templates** — `slots.py` (R-IMP-009, R-EVAL-005.C2; TypeScript `core/slots.ts`). A
   struct's slots are its view-typed, stored properties (`is_slot`: `Property.is_view`, not `computed`).
   `trailing_slot(props, bound)` picks the slot the unlabelled trailing closure fills among those no
@@ -177,7 +190,7 @@ Closures are captured as `Thunk(closure, env)` and run only where views are expe
   loop: a default is evaluated in the struct scope after the properties before it, an optional slot
   (`Property.is_optional_view`, a type ending in `?`) is `None` and renders nothing with no
   diagnostic. Self-embedding is unaffected: slot defaults and the struct's own calls are edges of
-  `_struct_uses`, while a slot the caller fills is caller code, evaluated in the caller's scope and
+  `struct_uses`, while a slot the caller fills is caller code, evaluated in the caller's scope and
   bounded by its finite source. `syntax/ast.py` `_bare_type` drops one trailing `?` and enclosing
   parentheses before the view-type test (R-LANG-004.C6; TypeScript `bareType` in `syntax/ast.ts`).
 - `_for_each` normalises the data (count, list, dict items, string), truncates at
@@ -235,3 +248,4 @@ Where they relied on a label being dropped, the fix went where the label belonge
 | 0.3.102 | 2026-11-29 | Components as templates: `slots.py` (`is_slot`, `trailing_slot`, `is_view_argument`), labelled view arguments bound as view expressions, optional view types (R-IMP-009, R-EVAL-005.C2, R-LANG-004.C6); IT-81 (#76) |
 | 0.3.103 | 2026-11-29 | Libraries: `libraries.py` (`library_name`, `Libraries`), qualified `L.Name` before dotted names, unqualified resolution with the struct's library in `Env.library`, the ambiguity error, self-embedding over `(library, name)` keys (R-IMP-007, R-IMP-004, R-EVAL-003.C1, C9, R-EVAL-005.C10); IT-82 (#77) |
 | 0.3.104 | 2026-11-29 | Library blocks of the page: `import "#name"` from `ImportContext.libraries`, `missing_message`, `nested_directory`, `load_library` (R-IMP-008) (#78) |
+| 0.3.126 | 2026-12-14 | `evaluate.py` split into `env.py`, `component_loader.py`, `struct_cycles.py` and `operators.py`, parallel to the TypeScript core; the names importable from `mockitdown.evaluate` unchanged (#153) |

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.23.2 | 2026-12-14 | `ARCH.1` | A-EVAL-1 as built: the Python evaluator split into env, component_loader, struct_cycles and operators modules (#153) |
 | 0.23.1 | 2026-12-14 | `PACK.1`, `PACK.5` | retro-pack tests split by pack: the test cases and IT-75 name test_retro_<pack>.py over retro_helpers.py and retro-<pack>.spec.mjs over retro-helpers.mjs (#152) |
 | 0.23.0 | 2026-12-14 | `PACK.1`, `PACK.5` | R-PACK-039 Sun NeWS pack (new); R-PACK-008 ships and orders it (SRC-30) |
 | 0.22.0 | 2026-12-09 | `PACK.1`, `PACK.5` | R-PACK-036 (xerox-alto), R-PACK-037 (perq) and R-PACK-038 (visi-on), new, each with TC-1, TC-2 and TC-M1; R-PACK-008.C8, C9, C13 ship them in the Retro group with trademark notices (#144 to #149; SRC-29) |
