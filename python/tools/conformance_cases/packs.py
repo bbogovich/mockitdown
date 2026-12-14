@@ -1,0 +1,111 @@
+"""The cases drawn from the packs: role-*, pack-* and <pack>-screen."""
+
+from __future__ import annotations
+
+import json
+import re
+
+from mockitdown.packs import registry
+
+from .model import REFERENCE, SHARED, Case, reference
+
+#: Own elements per pack-<id>-own-<n> case.
+CHUNK = 12
+
+
+def _kebab(name: str) -> str:
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", name).lower()
+
+
+def role_cases() -> list[Case]:
+    """One case per base element, named role-<role>-<element>: the Reference sample, unmodified."""
+    out = []
+    for el in sorted(reference("base")["elements"], key=lambda e: (e["role"], e["name"])):
+        out.append(Case(f"role-{el['role']}-{_kebab(el['name'])}",
+                        f"base element {el['name']} (role {el['role']})", el["sample"], {"device": "fit"}))
+    return out
+
+
+PACK_SCREEN = """\
+@Screen(title: "Settings")
+VStack(alignment: .leading, spacing: 12) {
+  Text("Account").font(.title2)
+  TextField("Name", text: "Ana Lima")
+  Toggle("Notifications", isOn: true)
+  Checkbox("Weekly digest", checked: true)
+  ProgressView("Sync", value: 0.6)
+  HStack {
+    Button("Cancel")
+    Spacer()
+    Button("Save", role: .primary)
+  }
+}
+.padding()
+"""
+
+
+def pack_cases() -> list[Case]:
+    """pack-<id> for every shipped pack (hidden ones included), then pack-<id>-own-<n> chunks."""
+    reg = registry(())
+    out = []
+    for pid in sorted(reg.ids()):
+        out.append(Case(f"pack-{pid}", f"a small settings screen in the {pid} pack", PACK_SCREEN,
+                        {"pack": pid}))
+    for pid in sorted(reg.ids()):
+        ref = REFERENCE / f"{pid}.json"
+        if pid == "base" or not ref.is_file():
+            continue  # base is covered element by element
+        own = [e for e in reference(pid)["elements"] if e["own"]]
+        for i in range(0, len(own), CHUNK):
+            part = own[i:i + CHUNK]
+            names = ", ".join(e["name"] for e in part)
+            body = "VStack(alignment: .leading, spacing: 12) {\n" + "".join(
+                f"  {e['sample']}\n" for e in part) + "}\n.padding()"
+            out.append(Case(f"pack-{pid}-own-{i // CHUNK + 1}", f"{pid} own elements: {names}", body,
+                            {"pack": pid, "device": "fit"}))
+    return out
+
+
+#: <pack>-screen cases: a pack's complete example of its system, the gallery pattern of that name
+#: (`shared/patterns/<pattern>.mockitdown`, rendered with its index entry's device and chrome).
+SCREEN_PATTERNS: dict[str, str] = {
+    "amiga-screen": "amiga-desktop",  # R-PACK-019.C10
+    "gem-screen": "gem-desktop",  # R-PACK-022.C10
+    "geos-screen": "geos-desktop",  # R-PACK-023.C10
+    "riscos-screen": "riscos-desktop",  # R-PACK-024.C10
+    "newton-screen": "newton-desktop",  # R-PACK-026.C10
+    "palm-screen": "palm-desktop",  # R-PACK-027.C10
+    "wince-screen": "wince-desktop",  # R-PACK-028.C10
+    "blackberry-screen": "blackberry-desktop",  # R-PACK-029.C10
+    "beos-screen": "beos-desktop",  # R-PACK-025.C10
+    "win1-screen": "win1-calendar-cardfile",  # R-PACK-020.C10
+    "win2-screen": "win2-desktop",  # R-PACK-008.C20
+    "gsos-screen": "gsos-desktop",  # R-PACK-021.C11
+    "nls-screen": "nls-desktop",  # R-PACK-032.C5
+    "xerox-star-screen": "xerox-star-desktop",  # R-PACK-008.C14
+    "lisa-screen": "lisa-desktop",  # R-PACK-008.C16
+    "mac-classic-screen": "mac-classic-desktop",  # R-PACK-008.C18
+    "nextstep-screen": "nextstep-desktop",  # R-PACK-008.C22
+    "win31-screen": "win31-desktop",  # R-PACK-008.C24
+    "win95-screen": "win95-desktop",  # R-PACK-008.C26
+    "macos9-screen": "macos9-desktop",  # R-PACK-008.C28
+    "aqua-screen": "aqua-desktop",  # R-PACK-008.C32
+    "winxp-screen": "winxp-desktop",  # R-PACK-008.C34
+    "vista-screen": "vista-desktop",  # R-PACK-008.C36
+    "fluent-screen": "fluent-desktop",  # R-PACK-008.C38
+    "cde-screen": "cde-desktop",  # R-PACK-008.C30
+    "irix-screen": "irix-desktop",  # R-PACK-033.C12
+}
+
+
+def screen_cases() -> list[Case]:
+    patterns = SHARED / "patterns"
+    index = {p["id"]: p for p in json.loads((patterns / "index.json").read_text(encoding="utf-8"))["patterns"]}
+    out = []
+    for name, pid in SCREEN_PATTERNS.items():
+        entry = index[pid]
+        options = {"pack": entry["packs"][0]}
+        options.update({k: entry[k] for k in ("device", "chrome") if k in entry})
+        body = (patterns / entry["file"]).read_text(encoding="utf-8")
+        out.append(Case(name, f"{entry['packs'][0]}: {entry['title']} (the gallery example {pid})", body, options))
+    return out

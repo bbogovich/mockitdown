@@ -1,0 +1,163 @@
+"""The cases of what surrounds a mockup: appearance-*, device-*, chrome-* and option-*."""
+
+from __future__ import annotations
+
+from mockitdown.options import DEVICES
+from mockitdown.render.chrome import CHROME_KINDS
+
+from .model import Case, reference
+
+APPEARANCE_BODY = 'VStack(spacing: 8) { Text("Appearance").font(.headline); Button("Continue"); Toggle("On", isOn: true) }'
+
+
+def appearance_cases() -> list[Case]:
+    out = [Case(f"appearance-{a}", f"appearance option {a}", APPEARANCE_BODY, {"appearance": a, "device": "fit"})
+           for a in ("light", "dark", "auto", "both")]
+    out.append(Case("appearance-screen-dark", "appearance from @Screen(appearance: .dark)",
+                    "@Screen(appearance: .dark)\n" + APPEARANCE_BODY, {"device": "fit"}))
+    out.append(Case("appearance-option-overrides-screen", "the appearance option overrides @Screen",
+                    "@Screen(appearance: .dark)\n" + APPEARANCE_BODY, {"appearance": "light", "device": "fit"}))
+    out.append(Case("appearance-default-dark", "default_appearance applies when nothing names one",
+                    APPEARANCE_BODY, {"default_appearance": "dark", "device": "fit"}))
+    out.append(Case("appearance-both-swiftui", "both appearances side by side in a phone frame",
+                    APPEARANCE_BODY, {"appearance": "both", "pack": "swiftui"}))
+    return out
+
+
+DEVICE_BODY = 'VStack { Text("Device"); Spacer(); Button("OK") }'
+
+
+def device_cases() -> list[Case]:
+    out = [Case(f"device-{d}", f"device {d} ({w}×{h})", DEVICE_BODY, {"device": d})
+           for d, (w, h) in DEVICES.items()]
+    out += [
+        Case("device-fit", "device fit: no fixed size (data-fit)", DEVICE_BODY, {"device": "fit"}),
+        Case("device-screen", "device from @Screen(device: .tablet)", "@Screen(device: .tablet)\n" + DEVICE_BODY),
+        Case("device-default", "default_device applies when nothing names one", DEVICE_BODY,
+             {"default_device": "phone"}),
+        Case("device-pack-default", "the pack's default device (swiftui: phone)", DEVICE_BODY, {"pack": "swiftui"}),
+        Case("device-size", "width and height override the device size", DEVICE_BODY,
+             {"device": "phone", "width": 320, "height": 480}),
+        Case("device-width-only", "width alone keeps the device height", DEVICE_BODY,
+             {"device": "desktop", "width": 900}),
+    ]
+    return out
+
+
+def chrome_cases() -> list[Case]:
+    body = 'VStack { Text("Window content"); Button("OK") }'
+    out = [Case(f"chrome-{k}", f"chrome {k}", body, {"chrome": k, "device": "desktop", "title": "Chrome"})
+           for k in CHROME_KINDS]
+    out += [
+        Case("chrome-auto-pack", "chrome auto takes the pack's chrome for the device (fluent: windows)", body,
+             {"pack": "fluent", "title": "Auto"}),
+        Case("chrome-browser-url", "browser chrome shows the url option", body,
+             {"chrome": "browser", "url": "https://example.com/inbox", "title": "Inbox"}),
+        Case("chrome-screen", "chrome from @Screen(chrome:)", '@Screen(chrome: "macos", title: "From source")\n' + body),
+        Case("chrome-window-dialog", "window option emitted as data-window", body,
+             {"pack": "win95", "window": "dialog", "title": "Dialog"}),
+    ]
+    return out + platform_cases()
+
+
+def platform_cases() -> list[Case]:
+    """SwiftUI's chrome per form (R-DEV-010): status bars, home indicators, the macOS title bar meeting the
+    root view, the sidebar toggle, the windowed iPad app, Form automatic."""
+    split = reference("swiftui")["elements"]
+    split = next(e for e in split if e["name"] == "NavigationSplitView")["sample"]
+    stack = ('NavigationStack { List { Text("Groceries"); Text("Errands") }.navigationTitle("Lists")\n'
+             '  .toolbar { Button("Add", systemImage: "plus") {}; Button("Share", systemImage: "square.and.arrow.up") {} } }')
+    plain = ('VStack { Text("Groceries") }.navigationTitle("Notes")\n'
+             '  .toolbar { ToolbarItem(placement: .navigation) { Button("Back", systemImage: "chevron.left") {} }\n'
+             '    Button("New", systemImage: "square.and.pencil") {} }')
+    tabs = ('TabView { Tab("Home", systemImage: "house") { Text("Welcome") }; '
+            'Tab("Search", systemImage: "magnifyingglass") { Text("Find") } }.tabViewStyle(.sidebarAdaptable)')
+    sw = {"pack": "swiftui"}
+    return [
+        Case("chrome-swiftui-phone", "a split view on a phone: iOS status bar, home indicator", split,
+             {**sw, "device": "phone"}),
+        Case("chrome-swiftui-tablet", "a split view on a tablet: iPadOS status bar, home indicator, toggle", split,
+             {**sw, "device": "tablet"}),
+        Case("chrome-swiftui-desktop", "a split view on a desktop: macOS window, unified title bar", split,
+             {**sw, "device": "desktop", "title": "Mail"}),
+        Case("chrome-swiftui-windowed", "windowed: the iPad app window's traffic lights", split,
+             {**sw, "device": "tablet", "windowed": True}),
+        Case("chrome-swiftui-windowed-screen", "windowed from @Screen(windowed:)",
+             "@Screen(windowed: true)\n" + split, {**sw, "device": "tablet"}),
+        Case("chrome-swiftui-windowed-mac", "windowed needs iPadOS chrome: ignored with a warning", split,
+             {**sw, "device": "desktop", "windowed": True}, diagnostics=True),
+        Case("chrome-macos-stack", "a NavigationStack with a title and toolbar: unified title bar", stack,
+             {**sw, "device": "desktop"}),
+        Case("chrome-macos-toolbar", "a plain root's title and toolbar drawn in the title bar", plain,
+             {**sw, "device": "desktop", "title": "App"}),
+        Case("chrome-macos-tabs", "a sidebar-adaptable TabView: unified title bar", tabs, {**sw, "device": "desktop"}),
+        Case("chrome-macos-plain", "a plain root: centred window title", 'VStack { Text("Hello") }',
+             {**sw, "device": "desktop", "title": "Hello"}),
+        Case("chrome-macos-base", "unified title bar in the base pack", stack, {"chrome": "macos", "device": "desktop"}),
+        Case("chrome-split-toolbar", "a split column's title and toolbar in its header",
+             'NavigationSplitView { List { Text("Inbox") }.navigationTitle("Mail") } detail: { Text("Message")'
+             '.navigationTitle("Lunch").toolbar { Button("Reply", systemImage: "arrowshape.turn.up.left") {} } }',
+             {**sw, "device": "desktop"}),
+        Case("chrome-form-automatic", "Form defaults to automatic (columns on a Mac)",
+             next(e for e in reference("swiftui")["elements"] if e["name"] == "Form")["sample"],
+             {**sw, "device": "desktop"}),
+        *menubar_cases(split),
+    ]
+
+
+def menubar_cases(split: str) -> list[Case]:
+    """The macOS menu bar (R-DEV-009): the option's spellings, the standard menus, .commands merged in, the
+    open menu's rows, the warnings."""
+    sw = {"pack": "swiftui", "device": "desktop"}
+    v1 = split + ('\n.commands {\n  CommandMenu("Shapes") {\n'
+                  '    Button("Circle").keyboardShortcut("c", modifiers: [.shift, .command])\n  }\n}')
+    fmt = split + ('\n.commands {\n'
+                   '  CommandGroup(replacing: .newItem) { Button("New Note").keyboardShortcut("n") }\n'
+                   '  CommandGroup(after: .saveItem) { Button("Export as PDF…") {} }\n'
+                   '  CommandMenu("Format") {\n'
+                   '    Button("Bold").keyboardShortcut("b")\n'
+                   '    Button("Copy Style", systemImage: "doc.on.doc").keyboardShortcut("c", modifiers: [.option, .command])\n'
+                   '    Button("Strikethrough").keyboardShortcut("x", modifiers: [.control, .command])\n'
+                   '    Divider()\n'
+                   '    Toggle("Show Ruler", isOn: true)\n'
+                   '    Button("Reset Style") {}.disabled(true)\n'
+                   '    Section("Text") { Button("Larger").keyboardShortcut(.upArrow, modifiers: [.option, .command]) }\n'
+                   '    Menu("Font") { Button("Bigger") {}; Button("Smaller") {} }.open()\n'
+                   '  }\n}')
+    return [
+        Case("chrome-menubar-v1", "R-DEV-009 V1: the bar with Shapes before Window and File open", v1,
+             {**sw, "menubar": "File"}),
+        Case("chrome-menubar-true", "menubar=true: the bar with no menu open; the app name from the title", split,
+             {**sw, "menubar": True, "title": "Mail"}),
+        Case("chrome-menubar-screen", "@Screen(app:, menubar:) with the App menu open",
+             '@Screen(app: "Notes", menubar: "Notes")\n' + split, sw),
+        Case("chrome-menubar-commands", "CommandGroup edits and a CommandMenu with every row kind, opened by a submenu's .open()",
+             fmt, {**sw, "menubar": True, "app": "Notes", "appearance": "dark"}),
+        Case("chrome-menubar-edit", "the Edit menu open over a plain window in the base pack", 'VStack { Text("Hello") }',
+             {"chrome": "macos", "device": "desktop", "menubar": "Edit", "title": "Hello"}),
+        Case("chrome-menubar-phone", "menubar needs macOS chrome: ignored with a warning", split,
+             {"pack": "swiftui", "device": "phone", "menubar": True}, diagnostics=True),
+        Case("chrome-menubar-unknown", "a menubar title naming no menu and an unknown placement warn",
+             split + '\n.commands { CommandGroup(after: .frobnicate) { Button("X") {} } }',
+             {**sw, "menubar": "Frobnicate"}, diagnostics=True),
+    ]
+
+
+def option_cases() -> list[Case]:
+    body = 'VStack(spacing: 8) { Text("Inbox").id("title"); Button("Compose").id("compose").ref("R-MAIL-001") }'
+    return [
+        Case("option-title", "title option: frame title and caption", body, {"device": "fit", "title": "Inbox"}),
+        Case("option-id", "id option: caption shows the id", body, {"device": "fit", "id": "SCR-1"}),
+        Case("option-id-title", "caption is 'id · title'", body, {"device": "fit", "id": "SCR-1", "title": "Inbox"}),
+        Case("option-caption-off", "caption false hides the caption", body,
+             {"device": "fit", "id": "SCR-1", "title": "Inbox", "caption": False}),
+        Case("option-screen-meta", "title and id from @Screen", '@Screen(title: "Mail", id: "SCR-2")\n' + body,
+             {"device": "fit"}),
+        Case("option-elements", "elements true appends the Elements table", body,
+             {"device": "fit", "elements": True}),
+        Case("option-source", "source true appends the block source", body, {"device": "fit", "source": True}),
+        Case("option-pack-overrides-import", "the pack option overrides `import <Module>`",
+             "import SwiftUI\n" + body, {"device": "fit", "pack": "mui"}),
+        Case("option-default-pack", "default_pack applies when nothing names a pack", body,
+             {"device": "fit", "default_pack": "bootstrap"}),
+    ]
