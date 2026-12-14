@@ -1,0 +1,3 @@
+// shapes framed on one axis only
+VStack { Rectangle().frame(height: 12); Capsule().frame(width: 40)
+  HStack { Rectangle().frame(height: 12); Capsule().frame(width: 40) } }.frame(width: 160, height: 96)

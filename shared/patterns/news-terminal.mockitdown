@@ -14,14 +14,12 @@ NewsDesktop {
   .frame(width: 591, height: 116)
   .offset(x: 2, y: 779)
   LiteWindow("Rosette") {
-    Spacer()
     ZStack {
       ForEach(0..<12) { i in
         Circle().stroke(.primary).frame(width: 180, height: 180).offset(x: 90).rotationEffect(.degrees(30 * i))
       }
     }
-    .frame(width: 372, height: 180)
-    Spacer()
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
   .frame(width: 420, height: 420)
   .offset(x: 560, y: 100)

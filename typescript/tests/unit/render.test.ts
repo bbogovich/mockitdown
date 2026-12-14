@@ -155,6 +155,17 @@ describe("shape framing (R-REND-014)", () => {
     assert.doesNotMatch(tag, /;border:|box-shadow/);
   });
 
+  it("a shape framed on one axis leaves the other to the stylesheet (C8, TC-2)", () => {
+    for (const [frame, length] of [[".frame(width: 40)", "width:calc(40 * var(--u))"],
+      [".frame(height: 40)", "height:calc(40 * var(--u))"],
+      [".frame(maxWidth: .infinity, height: 4)", "height:calc(4 * var(--u))"]]) {
+      const tag = shape(`VStack { Rectangle()${frame} }`);
+      assert.ok(tag.includes(`"${length}"`), tag); // the frame's one length is the whole inline style
+    }
+    assert.match(shape("Rectangle().frame(width: 40).frame(height: 40)"), /flex:0 0 auto/);
+    assert.match(core.render('Text("A").frame(width: 40)', { device: "fit" }).html, /width:calc\(40 \* var\(--u\)\);flex:0 0 auto/);
+  });
+
   it("an Ellipse background is a true ellipse, a Capsule's a capsule (C2)", () => {
     assert.match(core.render('Text("A").background(Color.blue, in: Ellipse())', { device: "fit" }).html, /border-radius:50%/);
     assert.match(core.render('Text("A").background(Color.blue, in: Capsule())', { device: "fit" }).html, /border-radius:9999px/);

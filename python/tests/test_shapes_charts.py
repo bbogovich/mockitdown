@@ -62,6 +62,20 @@ class ShapeFramingTests(unittest.TestCase):  # R-REND-014 TC-1
         self.assertIn("border-radius: 9999px", rule('.mkd-frame .mkd-shape:where([data-shape="capsule"])'))
         self.assertNotIn('[data-shape="ellipse"], [data-shape="capsule"]) { border-radius: 9999px', css)
 
+    def test_a_shape_framed_on_one_axis_leaves_the_other_to_the_stylesheet(self):  # C8 (TC-2)
+        for frame, has, lacks in ((".frame(width: 40)", "width:calc(40 * var(--u))", ";height:"),
+                                  (".frame(height: 40)", "height:calc(40 * var(--u))", ";width:"),
+                                  (".frame(maxWidth: .infinity, height: 4)", "height:calc(4 * var(--u))", ";width:")):
+            with self.subTest(frame=frame):
+                tag = self._shape(f"VStack {{ Rectangle(){frame} }}")
+                self.assertIn(has, tag)
+                self.assertNotIn(lacks, tag)
+                self.assertNotIn("flex", tag)
+        # both axes, and any other view, keep the flex of the frame
+        self.assertIn("flex:0 0 auto", self._shape("Rectangle().frame(width: 40).frame(height: 40)"))
+        html = render('Text("A").frame(width: 40)', RenderOptions(device="fit")).html
+        self.assertIn("width:calc(40 * var(--u));flex:0 0 auto", html)
+
     def test_ellipse_in_clip_and_background_shapes_is_a_true_ellipse(self):  # C2
         html = render('Text("A").background(Color.blue, in: Ellipse())', RenderOptions(device="fit")).html
         self.assertIn("border-radius:50%", html)

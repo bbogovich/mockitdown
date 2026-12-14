@@ -239,6 +239,18 @@
 .mkd-frame .mkd-shape:where([data-shape="circle"]) { aspect-ratio: 1; container-type: size; display: grid; place-items: center; background: none; }
 .mkd-frame .mkd-shape:where([data-shape="circle"])::before { content: ""; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); box-sizing: border-box; border-radius: 50%; background: var(--mkd-shape-fill, var(--mkd-fg)); border: var(--mkd-shape-stroke, none); }
 .mkd-frame .mkd-shape:where([data-shape="rounded"]) { border-radius: 10px; }
+/* Where a framed shape stands (R-REND-014.C7, C8). On an axis its frame gives, a shape keeps that length and follows
+   its stack's alignment (centred by default); on an axis without one it fills the room offered. The renderer writes
+   the frame as inline `width:` and `height:`, and no flex for a shape that has only one of them: the stylesheet
+   knows which way the stack runs. The specificity is that of `.mkd-shape`, so a pack element with a size of its own
+   keeps it; only the length of a frame along its stack (the last two rules) holds against a pack. */
+.mkd-frame .mkd-shape:where([style^="width:"], [style*=";width:"]):where([style^="height:"], [style*=";height:"]) { align-self: auto; }
+.mkd-frame .mkd-shape:where([style^="width:"], [style*=";width:"]):where(:not([style^="height:"], [style*=";height:"])), .mkd-frame .mkd-shape:where([style^="height:"], [style*=";height:"]):where(:not([style^="width:"], [style*=";width:"])) { flex: 0 0 auto; }
+.mkd-frame :where(.mkd-hstack, .mkd-toolbar, .mkd-zstack, .mkd-overlay-host__layer, :is(.mkd-hstack, .mkd-toolbar, .mkd-zstack) > .mkd-group) > .mkd-shape:where([style^="height:"], [style*=";height:"]):where(:not([style^="width:"], [style*=";width:"])) { align-self: auto; flex: 1 1 auto; }
+.mkd-frame :where(.mkd-vstack, .mkd-vstack > .mkd-group) > .mkd-shape:where([style^="width:"], [style*=";width:"]):where(:not([style^="height:"], [style*=";height:"])) { align-self: auto; flex: 1 1 auto; }
+.mkd-frame :where(.mkd-zstack, .mkd-zstack > .mkd-group) > .mkd-shape:where(:not([style^="width:"], [style*=";width:"])) { width: 100%; }
+.mkd-frame :is(.mkd-hstack, .mkd-toolbar) > .mkd-shape.mkd-shape:where([style^="width:"], [style*=";width:"]):where(:not([style^="height:"], [style*=";height:"])) { flex: 0 0 auto; min-width: 0; }
+.mkd-frame .mkd-vstack > .mkd-shape.mkd-shape:where([style^="height:"], [style*=";height:"]):where(:not([style^="width:"], [style*=";width:"])) { flex: 0 0 auto; }
 .mkd-frame .mkd-color { align-self: stretch; flex: 1 1 auto; min-height: 8px; }
 .mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-card__body, .mkd-form, .mkd-navstack__content, .mkd-screen) > [data-fill~="x"][data-fill] { align-self: stretch; }
 .mkd-frame :where(.mkd-hstack, .mkd-toolbar) > [data-fill~="x"][data-fill] { flex: 1 1 0; min-width: 0; }

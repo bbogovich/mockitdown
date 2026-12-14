@@ -2773,6 +2773,14 @@
       "area": "shape"
     },
     {
+      "name": "shape-frame-zstack",
+      "area": "shape"
+    },
+    {
+      "name": "shape-frame-one-axis",
+      "area": "shape"
+    },
+    {
       "name": "shape-in-ellipse",
       "area": "shape"
     },

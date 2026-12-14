@@ -151,6 +151,13 @@ def shape_cases() -> list[Case]:
         Case("shape-capsule-frame", "a Capsule in a wide frame", 'Capsule().frame(width: 160, height: 96)', {"device": "fit"}),
         Case("shape-circle-stroke", "a stroked, shadowed Circle",
              'Circle().stroke(Color.red, lineWidth: 2).shadow(radius: 4).frame(width: 80, height: 40)', {"device": "fit"}),
+        Case("shape-frame-zstack", "framed shapes in a taller ZStack, beside one without a frame",
+             'ZStack(alignment: .bottomTrailing) { Rectangle().fill(Color.gray); Circle().frame(width: 40, height: 40) }'
+             '.frame(width: 160, height: 96)', {"device": "fit"}),
+        Case("shape-frame-one-axis", "shapes framed on one axis only",
+             'VStack { Rectangle().frame(height: 12); Capsule().frame(width: 40)\n'
+             '  HStack { Rectangle().frame(height: 12); Capsule().frame(width: 40) } }.frame(width: 160, height: 96)',
+             {"device": "fit"}),
         Case("shape-in-ellipse", "a background in an Ellipse", 'Text("Tag").padding().background(Color.yellow, in: Ellipse())',
              {"device": "fit"}),
     ]

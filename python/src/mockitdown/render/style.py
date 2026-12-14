@@ -145,6 +145,10 @@ class StyleBuilder:
             h = getattr(self, "_m_" + m.name, None)
             if h is not None:
                 h(m, style, data, classes, pad, view)
+        if view.role == "shape" and ("width" in style) != ("height" in style):
+            # R-REND-014.C8: framed on one axis, a shape fills the other; the stylesheet knows which way its stack runs
+            for prop in ("flex", "flex-shrink", "flex-grow"):
+                style.pop(prop, None)
         if pad:
             for side in ("top", "right", "bottom", "left"):
                 if side in pad:

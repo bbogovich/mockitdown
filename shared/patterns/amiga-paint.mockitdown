@@ -45,7 +45,7 @@ WorkbenchScreen() {
       BoolGadget("CLR").frame(minWidth: 28, maxWidth: .infinity)
     }
     Spacer()
-    Rectangle().fill(.wbOrange).frame(width: 40, height: 24).border(.wbWhite, width: 6)
+    HStack { Rectangle().fill(.wbOrange).frame(width: 40, height: 24).border(.wbWhite, width: 6); Spacer() }
     Grid(columns: 2, spacing: 2) {
       Rectangle().fill(.wbBlue).frame(width: 28, height: 22).border(.wbWhite, width: 1)
       Rectangle().fill(.wbWhite).frame(width: 28, height: 22)

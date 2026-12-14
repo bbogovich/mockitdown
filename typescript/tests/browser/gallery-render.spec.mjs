@@ -2,7 +2,7 @@
 // the page's `window.packGallery` hooks to select a pack and to render every mockup of it at once.
 // Geometry of presentations, message bubbles, shapes, charts and SwiftUI containers (R-DEV-008, R-REND-013, R-REND-014, R-PACK-013, R-PACK-015).
 import { expect, test } from "@playwright/test";
-import { inspectMockups, inspectShapes, mountMockups } from "./geometry.mjs";
+import { inspectMockups, inspectPlacedShapes, inspectShapes, mountMockups } from "./geometry.mjs";
 import { open, PACKS, patternsFor, REFERENCES, renderPack } from "./gallery-helpers.mjs";
 
 const PRESENTING = ["Alert", "Dialog", "Sheet", "Popover", "Toast", "Tooltip", "ConfirmationDialog"];
@@ -124,6 +124,61 @@ test("R-REND-014 TC-1: shapes keep their frame; a circle is a centred circle, an
     return out;
   }, PACKS);
   expect(free).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+// R-REND-014 TC-2 (C3, C7, C8): where a shape stands in a stack of 200 × 100. Per axis: a length its frame gives is
+// kept and placed by the stack's alignment, centred by default; an axis without one is filled.
+const STACK = [200, 100];
+const FRAMES = { "no frame": [null, null], "a width": [40, null], "a height": [null, 30], "both": [40, 30] };
+const STACKS = [ // the stack, and where it puts a length on each axis (0 start, 0.5 middle, 1 end; null: along the stack)
+  ["ZStack", 0.5, 0.5], ["ZStack(alignment: .topLeading)", 0, 0], ["ZStack(alignment: .bottomTrailing)", 1, 1],
+  ["ZStack(alignment: .top)", 0.5, 0], ["ZStack(alignment: .bottom)", 0.5, 1],
+  ["HStack", null, 0.5], ["HStack(alignment: .top)", null, 0], ["HStack(alignment: .bottom)", null, 1],
+  ["VStack", 0.5, null], ["VStack(alignment: .leading)", 0, null], ["VStack(alignment: .trailing)", 1, null],
+];
+function placedShapes({ packs, shapes, stacks, frames }) {
+  const items = [];
+  for (const pack of packs) for (const shape of shapes) for (const [stack, ...at] of stacks) for (const frame of frames) {
+    const size = FRAMES[frame];
+    const args = ["width", "height"].flatMap((k, i) => (size[i] === null ? [] : [`${k}: ${size[i]}`])).join(", ");
+    const box = [0, 1].map((i) => (size[i] === null ? 0 : at[i] === null ? "*" : (STACK[i] - size[i]) * at[i]))
+      .concat(size.map((v, i) => v ?? STACK[i]));
+    items.push({ code: `${stack} { ${shape}${args && `.frame(${args})`} }.frame(width: ${STACK[0]}, height: ${STACK[1]})`,
+      label: `${pack}: ${shape} with ${frame} in ${stack}`, attrs: { pack, device: "fit", caption: "false" }, box: box.join(",") });
+  }
+  return items;
+}
+async function misplaced(page, items) {
+  await page.evaluate(mountMockups, { id: "placed", width: 600, mockups: items.map(({ box, ...m }) => m) });
+  await page.$$eval("#placed mockitdown-mockup", (els, [boxes, stack]) => els.forEach((m, i) => {
+    m.dataset.box = boxes[i]; m.dataset.stack = stack; }), [items.map((m) => m.box), STACK.join("×")]);
+  return page.evaluate(inspectPlacedShapes, { selector: "#placed mockitdown-mockup" });
+}
+
+test("R-REND-014 TC-2: a framed shape follows its stack's alignment, an axis without a frame is filled", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page);
+  const shapes = ["Circle()", "Ellipse()", "Capsule()", "Rectangle()", "RoundedRectangle(cornerRadius: 6)"];
+  expect(await misplaced(page, placedShapes({ packs: ["swiftui"], shapes, stacks: STACKS, frames: Object.keys(FRAMES) }))).toEqual([]);
+  // a Group is no container of its own; a frame that is filled on one axis is a frame on the other
+  const of = (code, box) => ({ code: code.replace("}", "}.frame(width: 200, height: 100)"), label: code, box,
+    attrs: { pack: "swiftui", device: "fit", caption: "false" } });
+  expect(await misplaced(page, [
+    of("HStack { Rectangle().frame(maxWidth: .infinity, height: 30) }", "0,35,200,30"),
+    of("ZStack { Rectangle().frame(maxWidth: .infinity, height: 30) }", "0,35,200,30"),
+    of("VStack { Rectangle().frame(maxWidth: .infinity, height: 30) }", "0,0,200,30"),
+    of("ZStack { Circle().frame(width: 40, height: 30).offset(x: 10, y: 5) }", "90,40,40,30"),
+    of('ZStack { Circle().frame(width: 40, height: 30).callout("1") }', "80,35,40,30"),
+  ])).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("R-REND-014 TC-2: a shape stands there in every shipped pack", async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors = await open(page);
+  const stacks = STACKS.filter(([s]) => ["ZStack", "ZStack(alignment: .bottomTrailing)", "HStack", "VStack"].includes(s));
+  expect(await misplaced(page, placedShapes({ packs: PACKS, shapes: ["Circle()", "Rectangle()"], stacks, frames: ["no frame", "a height", "both"] }))).toEqual([]);
   expect(errors).toEqual([]);
 });
 

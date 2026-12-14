@@ -188,3 +188,24 @@ export function inspectShapes({ selector }) {
   }
   return problems;
 }
+
+/**
+ * R-REND-014 (TC-2) over the `mockitdown-mockup` elements matching `selector`: each holds one stack of
+ * `data-stack` points ("w×h") with one shape in it, whose expected box in the stack is in `data-box`
+ * ("x,y,w,h", in points; `*` for a value not checked).
+ */
+export function inspectPlacedShapes({ selector }) {
+  const problems = [];
+  for (const m of document.querySelectorAll(selector)) {
+    const stack = m.shadowRoot?.querySelector(".mkd-zstack, .mkd-hstack, .mkd-vstack")?.getBoundingClientRect();
+    const shape = m.shadowRoot?.querySelector(".mkd-shape")?.getBoundingClientRect();
+    if (!stack || !shape) { problems.push(`${m.dataset.label}: no shape in a stack`); continue; }
+    const unit = stack.width / Number(m.dataset.stack.split("×")[0]); // the frame unit (--u) may differ from 1 px
+    const got = [shape.left - stack.left, shape.top - stack.top, shape.width, shape.height].map((v) => v / unit);
+    const want = m.dataset.box.split(",");
+    if (want.some((v, i) => v !== "*" && Math.abs(got[i] - Number(v)) > 0.6)) {
+      problems.push(`${m.dataset.label}: the shape is at ${got.map((v) => Math.round(v * 10) / 10)}, expected ${want}`);
+    }
+  }
+  return problems;
+}

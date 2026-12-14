@@ -450,6 +450,10 @@ export class StyleBuilder {
     for (const m of view.modifiers) {
       if (Object.prototype.hasOwnProperty.call(HANDLERS, m.name)) HANDLERS[m.name](this, m, style, data, classes, pad, view);
     }
+    if (view.role === "shape" && style.has("width") !== style.has("height")) {
+      // R-REND-014.C8: framed on one axis, a shape fills the other; the stylesheet knows which way its stack runs
+      for (const prop of ["flex", "flex-shrink", "flex-grow"]) style.delete(prop);
+    }
     if (pad.size) {
       for (const side of ["top", "right", "bottom", "left"]) {
         if (pad.has(side)) style.set(`padding-${side}`, pad.get(side)!);
