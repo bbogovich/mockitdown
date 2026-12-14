@@ -1,6 +1,6 @@
 ---
 title: Salesforce Lightning (slds)
-impl_version: 0.3.149
+impl_version: 0.3.152
 status: draft
 updated: 2026-12-14
 page_id: IMPL.SLDS
@@ -98,121 +98,9 @@ then run it, `tools/sync_shared.py` and the tests.
 | `purple` | 300 | 0.21 | `#8747d7` |
 | `indigo` | 277 | 0.19 | `#5a5edd` |
 
-**The tokens**, light / dark; one value where both are the same.
-
-| Token | Step | Value |
-|---|---|---|
-| `bg` | `white` / `neutral-25` | `#ffffff` / `#202226` |
-| `surface` | `white` / `neutral-25` | `#ffffff` / `#202226` |
-| `surface-2` | `neutral-97` / `neutral-20` | `#f5f5f6` / `#14161a` |
-| `surface-3` | `neutral-93` / `neutral-30` | `#e7e8e9` / `#2c2e32` |
-| `page-bg` | `neutral-97` / `neutral-20` | `#f5f5f6` / `#14161a` |
-| `fg` | `neutral-30` / `neutral-93` | `#2c2e32` / `#e7e8e9` |
-| `fg-2` | `neutral-44` / `neutral-80` | `#505357` / `#bcbec1` |
-| `fg-3` | `neutral-50` / `neutral-72` | `#616368` / `#a2a5a9` |
-| `heading` | `navy-25` / `blue-93` | `#011f4b` / `#dbe9fe` |
-| `border` | `neutral-80` / `neutral-36` | `#bcbec1` / `#3b3d41` |
-| `divider` | `neutral-88` / `neutral-36` | `#d6d7da` / `#3b3d41` |
-| `border-strong` | `neutral-50` / `neutral-64` | `#616368` / `#8a8c91` |
-| `accent` | `blue-55` | `#0068ea` |
-| `on-accent` | `white` | `#ffffff` |
-| `accent-soft` | `blue-93` / `blue-25` | `#dbe9fe` / `#001e4e` |
-| `link` | `blue-50` / `blue-72` | `#015bce` / `#6ba4ff` |
-| `btn-fg` | `blue-50` / `blue-72` | `#015bce` / `#6ba4ff` |
-| `nav-active` | `blue-44` / `blue-80` | `#014bae` / `#97bffe` |
-| `link-active` | `blue-50` / `blue-72` | `#015bce` / `#6ba4ff` |
-| `danger` | `rose-50` / `rose-72` | `#b51446` / `#ff6d87` |
-| `danger-bg` | `rose-93` / `rose-30` | `#ffdfe1` / `#5b011d` |
-| `danger-fg` | `rose-44` / `rose-93` | `#9b0238` / `#ffdfe1` |
-| `danger-fill` | `rose-55` | `#c72c53` |
-| `warning` | `amber-50` / `amber-80` | `#835a01` / `#e8b45e` |
-| `warning-bg` | `amber-93` / `amber-30` | `#f8e5c9` / `#3f2901` |
-| `warning-fg` | `amber-44` / `amber-93` | `#6e4b02` / `#f8e5c9` |
-| `success` | `teal-50` / `teal-72` | `#027369` / `#3bbbac` |
-| `success-bg` | `teal-88` / `teal-36` | `#b5e2db` / `#024841` |
-| `success-fg` | `teal-44` / `teal-88` | `#036057` / `#b5e2db` |
-| `success-fill` | `teal-50` | `#027369` |
-| `info` | `blue-44` / `blue-72` | `#014bae` / `#6ba4ff` |
-| `info-bg` | `blue-93` / `blue-36` | `#dbe9fe` / `#003884` |
-| `info-fg` | `blue-44` / `blue-93` | `#014bae` / `#dbe9fe` |
-| `inverse-bg` | `navy-30` / `blue-80` | `#0c2c5a` / `#97bffe` |
-| `inverse-fg` | `white` / `neutral-20` | `#ffffff` / `#14161a` |
-| `neutral-fill` | `neutral-55` / `neutral-64` | `#6f7276` / `#8a8c91` |
-| `disabled-bg` | `neutral-88` / `neutral-36` | `#d6d7da` / `#3b3d41` |
-| `disabled-fg` | `neutral-55` / `neutral-64` | `#6f7276` / `#8a8c91` |
-| `field-bg` | `white` / `neutral-25` | `#ffffff` / `#202226` |
-| `field-border` | `neutral-50` / `neutral-64` | `#616368` / `#8a8c91` |
-| `notify` | `red-55` | `#d40a1f` |
-| `grid-line` | `neutral-88` / `neutral-36` | `#d6d7da` / `#3b3d41` |
-| `marquee` | `blue-55` | `#0068ea` |
-| `code-bg` | `neutral-97` / `neutral-20` | `#f5f5f6` / `#14161a` |
-| `code-fg` | `neutral-30` / `neutral-93` | `#2c2e32` / `#e7e8e9` |
-| `color-red` | `red-55` | `#d40a1f` |
-| `color-orange` | `orange-72` / `orange-44` | `#fa7b2c` / `#853901` |
-| `color-yellow` | `amber-80` / `amber-44` | `#e8b45e` / `#6e4b02` |
-| `color-green` | `green-64` / `green-44` | `#1da758` / `#026430` |
-| `color-mint` | `teal-72` / `teal-36` | `#3bbbac` / `#024841` |
-| `color-teal` | `teal-50` | `#027369` |
-| `color-cyan` | `sky-64` / `sky-44` | `#0598d0` / `#005a7d` |
-| `color-blue` | `blue-55` | `#0068ea` |
-| `color-indigo` | `indigo-55` | `#5a5edd` |
-| `color-purple` | `purple-55` | `#8747d7` |
-| `color-pink` | `rose-64` / `rose-44` | `#e74d6d` / `#9b0238` |
-| `color-brown` | `orange-44` / `orange-64` | `#853901` / `#dd6301` |
-| `color-gray` | `neutral-64` / `neutral-44` | `#8a8c91` / `#505357` |
-| `chart-1` | `blue-55` / `blue-64` | `#0068ea` / `#3a88ff` |
-| `chart-2` | `teal-55` / `teal-72` | `#028478` / `#3bbbac` |
-| `chart-3` | `violet-55` / `violet-64` | `#a632bf` / `#c452dd` |
-| `chart-4` | `orange-55` / `orange-64` | `#b45002` / `#dd6301` |
-| `chart-5` | `indigo-44` / `indigo-72` | `#3f3ab7` / `#8e9aff` |
-| `chart-6` | `rose-55` / `rose-64` | `#c72c53` / `#e74d6d` |
-| `code-kw` | `purple-50` / `purple-72` | `#7935c6` / `#b688ff` |
-| `code-str` | `teal-44` / `teal-72` | `#036057` / `#3bbbac` |
-| `code-num` | `sky-50` / `sky-72` | `#026c95` / `#3bb1e9` |
-| `code-comment` | `neutral-50` / `neutral-64` | `#616368` / `#8a8c91` |
-| `code-fn` | `blue-50` / `blue-72` | `#015bce` / `#6ba4ff` |
-| `code-type` | `orange-44` / `orange-72` | `#853901` / `#fa7b2c` |
-| `tile-fg` | `white` / `black` | `#ffffff` / `#000000` |
-| `tile-indigo` | `indigo-55` / `indigo-64` | `#5a5edd` / `#737afc` |
-| `tile-plum` | `violet-50` / `violet-55` | `#961dae` / `#a632bf` |
-| `tile-orange` | `orange-64` | `#dd6301` |
-| `tile-blue` | `blue-64` | `#3a88ff` |
-| `tile-pink` | `rose-64` | `#e74d6d` |
-| `tile-green` | `green-64` | `#1da758` |
-| `tile-violet` | `violet-64` | `#c452dd` |
-| `tile-steel` | `sky-50` / `sky-55` | `#026c95` / `#007baa` |
-| `tile-gray` | `neutral-64` | `#8a8c91` |
-| `tile-teal` | `teal-64` | `#03a294` |
-| `tile-navy` | `indigo-36` / `indigo-55` | `#2e1d9d` / `#5a5edd` |
-| `tile-purple` | `purple-55` | `#8747d7` |
-| `tile-forest` | `green-44` / `green-55` | `#026430` / `#028844` |
-| `tile-wine` | `rose-44` / `rose-55` | `#9b0238` / `#c72c53` |
-| `tile-ocean` | `sky-36` / `sky-50` | `#01435e` / `#026c95` |
-| `tile-grape` | `purple-36` / `purple-50` | `#50008f` / `#7935c6` |
-| `ink-red` | `red-50` / `red-72` | `#bc0118` / `#ff7269` |
-| `ink-pink` | `rose-50` / `rose-72` | `#b51446` / `#ff6d87` |
-| `ink-orange` | `orange-50` / `orange-72` | `#9e4500` / `#fa7b2c` |
-| `ink-yellow` | `amber-50` / `amber-80` | `#835a01` / `#e8b45e` |
-| `ink-green` | `green-50` / `green-72` | `#02773b` / `#4ebf74` |
-| `ink-mint` | `teal-50` / `teal-72` | `#027369` / `#3bbbac` |
-| `ink-teal` | `teal-44` / `teal-72` | `#036057` / `#3bbbac` |
-| `ink-cyan` | `sky-50` / `sky-72` | `#026c95` / `#3bb1e9` |
-| `ink-blue` | `blue-50` / `blue-72` | `#015bce` / `#6ba4ff` |
-| `ink-star` | `amber-64` / `amber-80` | `#b88002` / `#e8b45e` |
-| `cell-fg` | `black` / `white` | `#000000` / `#ffffff` |
-| `scrim` | `navy-20/70` / `black/70` | `rgba(0, 20, 55, 0.7)` / `rgba(0, 0, 0, 0.7)` |
-| `chrome-bg` | `neutral-93` / `neutral-30` | `#e7e8e9` / `#2c2e32` |
-| `chrome-fg` | `neutral-30` / `neutral-93` | `#2c2e32` / `#e7e8e9` |
-| `callout` | `orange-55` / `orange-64` | `#b45002` / `#dd6301` |
-| `on-callout` | `white` / `black` | `#ffffff` / `#000000` |
-| `note` | `amber-93` / `amber-36` | `#f8e5c9` / `#523700` |
-| `term-bg` | `neutral-20` | `#14161a` |
-| `term-fg` | `neutral-97` / `neutral-93` | `#f5f5f6` / `#e7e8e9` |
-| `term-prompt` | `teal-72` | `#3bbbac` |
-| `map-land` | `neutral-97` / `neutral-30` | `#f5f5f6` / `#2c2e32` |
-| `map-water` | `sky-88` / `sky-36` | `#b4def7` / `#01435e` |
-| `map-park` | `green-88` / `green-36` | `#b9e4c3` / `#014a23` |
-| `map-road` | `white` / `neutral-50` | `#ffffff` / `#616368` |
+**The tokens.** Which hue and step each colour token takes in light and in dark is `RECIPES` in `python/tools/pack_colours.py`, and the
+computed values are in `shared/packs/slds/pack.json`; this page keeps neither as a table that would drift from them. A test (`test_colours_are_the_rules`)
+fails when a value differs from its recipe.
 
 **Contrast.** Text has 4.5:1 and a control's outline or fill, a symbol and a chart's mark 3:1 on the grounds they are drawn on, in
 light and dark, disabled parts excepted. `SldsPackTests` checks the pairs of tokens the stylesheet puts together, and
@@ -263,3 +151,4 @@ Tests: IT-86, IT-78, IT-7.
 | 0.3.148 | 2026-12-14 | Colours and shadows of the pack's own in place of the published ones: the base hues, the rule and the tokens; contrast (#154) |
 | 0.3.137 | 2026-12-14 | The list view and the home page; what looking at the shared examples changed (#141) |
 | 0.3.136 | 2026-12-14 | Page written: the slds pack, its icons, token values and record page (#140) |
+| 0.3.152 | 2026-12-14 | Audit: the token table removed; `RECIPES` and `pack.json` are the record, with the rule and the hues kept |

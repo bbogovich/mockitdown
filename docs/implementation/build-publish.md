@@ -1,8 +1,8 @@
 ---
 title: Build and publish
-impl_version: 0.3.91
+impl_version: 0.3.152
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: IMPL.BUILD
 ---
 
@@ -22,6 +22,15 @@ python3 -m venv .venv                                              # or python3.
 .venv/bin/pip install -e 'python[markdown]'                        # also copies shared/ into the package
 .venv/bin/pip install -r python/examples/site/requirements.txt     # zensical, for the site build
 cd python && ../.venv/bin/python -m unittest discover -s tests -t .
+```
+
+A checkout is also checked for generated files that went stale; each of these exits 1 when one differs, from `python/`:
+
+```sh
+../.venv/bin/python tools/gen_reference.py --check
+../.venv/bin/python tools/gen_conformance.py --check
+../.venv/bin/python tools/pack_colours.py --check      # the colours of slds and atlassian from their recipes
+../.venv/bin/python tools/gen_slds_icons.py --check
 ```
 
 The TypeScript variant (Node ≥ 22) is built and tested in `typescript/` (see
@@ -238,7 +247,7 @@ in `npm test`, so a change that breaks the tag filters, the step order or the ar
 ## Continuous integration
 
 `.github/workflows/ci.yml` (on `main` only; the `docs` branch has no code to test) runs on every push
-and pull request: a `python` job (the suite with the real Zensical build) and a `typescript` job
+and pull request: a `python` job (the role catalogue fixture against the `docs` branch, `gen_role_catalogue.py --check`, then the suite with the real Zensical build) and a `typescript` job
 (Node 22, `npm ci`, Playwright's Chromium, `npm test`) — R-WEB-005.C3, C5. It publishes nothing; see
 [Web development](architecture/web-dev.md#ci).
 
@@ -267,3 +276,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.34 | 2026-11-27 | TypeScript releases: `release-ts.yml`, `ts-v` tags, the `npm pack` archive on a GitHub release (#63) |
 | 0.3.44 | 2026-11-28 | `roles.json` in the package data (#28) |
 | 0.3.91 | 2026-11-29 | Designer demo published at /designer/ and checked before upload; Designer header tab second on both sites (#131) |
+| 0.3.152 | 2026-12-14 | Audit: the build steps followed in a fresh clone (Python 3.14, `npm ci`, `npm test`); the `--check` commands of the generated files; the CI role catalogue step |
