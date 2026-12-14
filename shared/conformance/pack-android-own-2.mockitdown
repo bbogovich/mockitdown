@@ -1,5 +1,9 @@
-// android own elements: Checkbox, CircularProgressIndicator, CircularWavyProgressIndicator, Column, ConnectedButtonGroup, DatePicker, DatePickerDialog, DatePickerField, DateRangePicker, Dialog, DismissibleNavigationDrawer, DockedSearchBar
+// android own elements: ButtonGroup, Card, CarouselItem, CenterAlignedTopAppBar, Checkbox, CircularProgressIndicator, CircularWavyProgressIndicator, Column, ConnectedButtonGroup, DatePicker, DatePickerDialog, DatePickerField
 VStack(alignment: .leading, spacing: 12) {
+  ButtonGroup() { Text("Content"); Button("Action") }
+  Card("Title") { Text("Content"); Button("Action") }
+  CarouselItem() { Text("Content"); Button("Action") }
+  CenterAlignedTopAppBar("Title") { Text("Content"); Button("Action") }
   Checkbox("Label")
   CircularProgressIndicator()
   CircularWavyProgressIndicator()
@@ -8,9 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   DatePicker()
   DatePickerDialog("Title") { Text("Content"); Button("Action") }
   DatePickerField("Label", selection: "2026-11-23")
-  DateRangePicker()
-  Dialog("Title") { Text("Content"); Button("Action") }
-  DismissibleNavigationDrawer() { Text("Content"); Button("Action") }
-  DockedSearchBar("Placeholder")
 }
 .padding()

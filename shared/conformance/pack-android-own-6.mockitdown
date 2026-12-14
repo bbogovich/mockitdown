@@ -1,16 +1,16 @@
-// android own elements: MediumFlexibleTopAppBar, MediumFloatingActionButton, MediumTopAppBar, ModalBottomSheet, ModalDrawerSheet, ModalNavigationDrawer, MultiChoiceSegmentedButtonRow, NavigationBar, NavigationBarItem, NavigationDrawerItem, NavigationRail, NavigationRailItem
+// android own elements: LazyVerticalGrid, LeadingIconTab, LinearProgressIndicator, LinearWavyProgressIndicator, ListDetailPaneScaffold, ListItem, LoadingIndicator, MapPlace, MediumFlexibleTopAppBar, MediumFloatingActionButton, MediumTopAppBar, ModalBottomSheet
 VStack(alignment: .leading, spacing: 12) {
+  LazyVerticalGrid(["Name", "Status"]) { Text("Content"); Button("Action") }
+  TabView { LeadingIconTab("Inbox") { Text("Inbox content") }; LeadingIconTab("Archive") { Text("Archive content") } }
+  LinearProgressIndicator()
+  LinearWavyProgressIndicator()
+  ListDetailPaneScaffold() { Text("Content"); Button("Action") }
+  ListItem("Title")
+  LoadingIndicator()
+  MapPlace("Café Aurora", icon: "android.place.food").variant(.food)
   MediumFlexibleTopAppBar("Title") { Text("Content"); Button("Action") }
   MediumFloatingActionButton("star")
   MediumTopAppBar("Title") { Text("Content"); Button("Action") }
   ModalBottomSheet("Title") { Text("Content"); Button("Action") }
-  ModalDrawerSheet() { Text("Content"); Button("Action") }
-  ModalNavigationDrawer() { Text("Content"); Button("Action") }
-  MultiChoiceSegmentedButtonRow(["One", "Two", "Three"])
-  NavigationBar() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { NavigationBarItem("Inbox") { Text("Inbox content") }; NavigationBarItem("Archive") { Text("Archive content") } }
-  NavigationDrawerItem("Label")
-  NavigationRail() { Text("Content"); Button("Action") }
-  NavigationRailItem("Label")
 }
 .padding()

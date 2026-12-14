@@ -777,6 +777,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-android-own-11",
+      "area": "pack"
+    },
+    {
+      "name": "pack-android-own-12",
+      "area": "pack"
+    },
+    {
       "name": "pack-angular-material-own-1",
       "area": "pack"
     },
@@ -2035,6 +2043,10 @@
     {
       "name": "swiftui-home-screen",
       "area": "swiftui"
+    },
+    {
+      "name": "android-screen",
+      "area": "android"
     },
     {
       "name": "cde-screen",

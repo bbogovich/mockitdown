@@ -1,0 +1,16 @@
+// android own elements: TextButton, TextField, TimeInput, TimePicker, TimePickerDialog, ToggleButton, Tooltip, TooltipBox, TopAppBar, TopSearchBar, TriStateCheckbox, VerticalDivider
+VStack(alignment: .leading, spacing: 12) {
+  TextButton("Label")
+  TextField("Label")
+  TimeInput("Label", selection: "2026-11-23")
+  TimePicker(options: ["Small", "Medium", "Large"], selection: "Medium")
+  TimePickerDialog("Title") { Text("Content"); Button("Action") }
+  ToggleButton("Label")
+  Tooltip("Text") { Text("Content"); Button("Action") }
+  TooltipBox("Text") { Text("Content"); Button("Action") }
+  TopAppBar("Title") { Text("Content"); Button("Action") }
+  TopSearchBar("Placeholder")
+  TriStateCheckbox("Label")
+  VerticalDivider()
+}
+.padding()

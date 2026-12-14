@@ -1,0 +1,6 @@
+// android own elements: VerticalSlider, WideNavigationRail
+VStack(alignment: .leading, spacing: 12) {
+  VerticalSlider()
+  WideNavigationRail() { Text("Content"); Button("Action") }
+}
+.padding()

@@ -12,7 +12,7 @@
  "device": "phone",
  "chrome": "android",
  "group": "Mobile",
- "trademarks": "Android and the Android logo are trademarks of Google LLC.",
+ "trademarks": "Google, the Google logo, Android, the Android robot, Chrome, Gmail, Google Calendar, Google Maps, Google Meet, Google Messages, Google Photos, Google Play and YouTube are trademarks of Google LLC.",
  "elements": [
   {
    "name": "AlertDialog",
@@ -30,6 +30,43 @@
    "variants_sample": null
   },
   {
+   "name": "AndroidLogo",
+   "role": "icon",
+   "params": [],
+   "defaults": {
+    "name": "android.logo"
+   },
+   "variants": [],
+   "doc": "The Android robot's head, drawn in the pack's own files; also Icon(\"android\")",
+   "own": true,
+   "sample": "AndroidLogo()",
+   "variants_sample": null
+  },
+  {
+   "name": "AppGrid",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The home screen's apps with their names, five to a row",
+   "own": true,
+   "sample": "AppGrid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "AppIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An app on the home screen, its round icon over its name: AppIcon(\"Gmail\", icon: \"android.gmail\")",
+   "own": true,
+   "sample": "AppIcon(\"Gmail\", icon: \"android.gmail\")",
+   "variants_sample": null
+  },
+  {
    "name": "AssistChip",
    "role": "chip",
    "params": [
@@ -42,6 +79,19 @@
    "doc": "AssistChip(\"Add to calendar\", leadingIcon: \"event\") — 32dp, 8dp corners",
    "own": true,
    "sample": "AssistChip(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "AtAGlance",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The date and weather at the top of the home screen: AtAGlance(\"Mon, Nov 23\")",
+   "own": true,
+   "sample": "AtAGlance(\"Mon, Nov 23\")",
    "variants_sample": null
   },
   {
@@ -573,6 +623,34 @@
    "variants_sample": null
   },
   {
+   "name": "GoogleApp",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [
+    "standard",
+    "maps"
+   ],
+   "doc": "The screen of one of Google's apps in their blue colour scheme (.variant(.maps): Maps' teal) in place of the baseline purple: GoogleApp { SearchBar(…); LazyColumn { … }; NavigationBar { … } }",
+   "own": true,
+   "sample": "GoogleApp() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { GoogleApp() { Text(\"Content\"); Button(\"Action\") }.variant(\"standard\"); Text(\"standard\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { GoogleApp() { Text(\"Content\"); Button(\"Action\") }.variant(\"maps\"); Text(\"maps\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "HomeScreen",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Android home screen (the launcher); the wallpaper runs behind the status bar: HomeScreen { AtAGlance(…); Spacer(); AppGrid { AppIcon… }; Hotseat { AppIcon… }; SearchWidget { … } }",
+   "own": true,
+   "sample": "HomeScreen() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
    "name": "HorizontalCenteredHeroCarousel",
    "role": "hstack",
    "params": [],
@@ -636,6 +714,17 @@
    "doc": "HorizontalUncontainedCarousel { Image(…) … } — equal-width items",
    "own": true,
    "sample": "HorizontalUncontainedCarousel() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Hotseat",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The dock at the bottom of the home screen: five AppIcon… without their names",
+   "own": true,
+   "sample": "Hotseat() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
   },
   {
@@ -854,6 +943,24 @@
    "own": true,
    "sample": "LoadingIndicator()",
    "variants_sample": null
+  },
+  {
+   "name": "MapPlace",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [
+    "food",
+    "shop",
+    "park",
+    "museum"
+   ],
+   "doc": "A place on a StreetMap with its name: MapPlace(\"Café Aurora\", icon: \"android.place.food\").variant(.food)",
+   "own": true,
+   "sample": "MapPlace(\"Café Aurora\", icon: \"android.place.food\").variant(.food)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { MapPlace(\"Café Aurora\", icon: \"android.place.food\").variant(.food).variant(\"food\"); Text(\"food\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MapPlace(\"Café Aurora\", icon: \"android.place.food\").variant(.food).variant(\"shop\"); Text(\"shop\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MapPlace(\"Café Aurora\", icon: \"android.place.food\").variant(.food).variant(\"park\"); Text(\"park\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MapPlace(\"Café Aurora\", icon: \"android.place.food\").variant(.food).variant(\"museum\"); Text(\"museum\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "MediumFlexibleTopAppBar",
@@ -1123,6 +1230,43 @@
    "variants_sample": null
   },
   {
+   "name": "Overview",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The recent apps, over the dimmed home screen: Overview { RecentsRow { RecentsCard… }; OverviewActions { OverviewAction… } }",
+   "own": true,
+   "sample": "Overview() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "OverviewAction",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "overview"
+   },
+   "variants": [],
+   "doc": "An action under the recent apps: OverviewAction(\"Screenshot\", icon: \"android.symbol.screenshot\")",
+   "own": true,
+   "sample": "OverviewAction(\"Screenshot\", icon: \"android.symbol.screenshot\")",
+   "variants_sample": null
+  },
+  {
+   "name": "OverviewActions",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The row of actions under the recent apps",
+   "own": true,
+   "sample": "OverviewActions() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
    "name": "PermanentDrawerSheet",
    "role": "sidebar",
    "params": [],
@@ -1218,6 +1362,30 @@
    "variants_sample": null
   },
   {
+   "name": "RecentsCard",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A running app in the overview, its icon over its screen at two thirds of its size: RecentsCard(\"Chrome\", icon: \"android.chrome\") { … }",
+   "own": true,
+   "sample": "RecentsCard(\"Chrome\", icon: \"android.chrome\") {\n  Text(\"Harbor Coffee\").font(.headlineSmall).padding()\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "RecentsRow",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The cards of the recent apps from the oldest to the last one, which stands in the middle",
+   "own": true,
+   "sample": "RecentsRow() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
    "name": "RichTooltip",
    "role": "tooltip",
    "params": [
@@ -1276,6 +1444,17 @@
    "doc": "SearchBar(\"Search in mail\", leadingIcon: \"menu\", trailingIcon: \"account_circle\", query:) — 56dp pill",
    "own": true,
    "sample": "SearchBar(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "SearchWidget",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Google search box of the home screen: SearchWidget { Icon(\"android.google\"); Spacer(); Icon(\"android.voice\"); Icon(\"android.lens\") }",
+   "own": true,
+   "sample": "SearchWidget() {\n  Icon(\"android.google\")\n  Spacer()\n  Icon(\"android.voice\")\n  Icon(\"android.lens\")\n}\n.frame(width: 360)",
    "variants_sample": null
   },
   {
@@ -1400,6 +1579,30 @@
    "doc": "Snackbar(\"Message archived\", action: \"Undo\") — inverseSurface; inline: true to place in flow",
    "own": true,
    "sample": "Snackbar(\"Message\")",
+   "variants_sample": null
+  },
+  {
+   "name": "StreetMap",
+   "role": "canvas",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A drawn street map, in dark too; MapPlace…, StreetName… and controls placed with .position(x:y:)",
+   "own": true,
+   "sample": "StreetMap() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "StreetName",
+   "role": "text",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A street's name on a StreetMap: StreetName(\"Harbor Street\").rotationEffect(.degrees(-8))",
+   "own": true,
+   "sample": "StreetName(\"Harbor Street\")",
    "variants_sample": null
   },
   {

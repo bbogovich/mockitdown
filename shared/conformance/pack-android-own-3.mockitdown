@@ -1,5 +1,9 @@
-// android own elements: DropdownMenu, DropdownMenuItem, ElevatedAssistChip, ElevatedButton, ElevatedCard, ElevatedFilterChip, ElevatedSuggestionChip, ExposedDropdownMenuBox, ExtendedFloatingActionButton, FilledIconButton, FilledTonalButton, FilledTonalIconButton
+// android own elements: DateRangePicker, Dialog, DismissibleNavigationDrawer, DockedSearchBar, DropdownMenu, DropdownMenuItem, ElevatedAssistChip, ElevatedButton, ElevatedCard, ElevatedFilterChip, ElevatedSuggestionChip, ExposedDropdownMenuBox
 VStack(alignment: .leading, spacing: 12) {
+  DateRangePicker()
+  Dialog("Title") { Text("Content"); Button("Action") }
+  DismissibleNavigationDrawer() { Text("Content"); Button("Action") }
+  DockedSearchBar("Placeholder")
   DropdownMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
   DropdownMenuItem("Label")
   ElevatedAssistChip("Label")
@@ -8,9 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   ElevatedFilterChip("Label")
   ElevatedSuggestionChip("Label")
   ExposedDropdownMenuBox("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  ExtendedFloatingActionButton("Label")
-  FilledIconButton("star")
-  FilledTonalButton("Label")
-  FilledTonalIconButton("star")
 }
 .padding()

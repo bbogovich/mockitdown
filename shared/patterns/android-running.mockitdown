@@ -1,0 +1,72 @@
+// Android 16 with applications running: the Recents overview, opened by swiping up from a web page in Chrome, whose card
+// stands in the middle under its icon. The app used before it, Maps, shows at the left edge; under the cards are the
+// actions on the card in the middle.
+import Compose
+
+Overview {
+  RecentsRow {
+    RecentsCard("Maps", icon: "android.maps") {
+      GoogleApp {
+        StreetMap {
+          MapPlace("Lighthouse Museum", icon: "android.place.museum").variant(.museum).position(x: 300, y: 190)
+          MapPlace("Café Aurora", icon: "android.place.food").variant(.food).position(x: 330, y: 420)
+          MapPlace("Field Market", icon: "android.place.shop").variant(.shop).position(x: 340, y: 600)
+        }
+      }
+      .variant(.maps)
+    }
+    RecentsCard("Chrome", icon: "android.chrome") {
+      GoogleApp {
+        HStack(spacing: 14) {
+          Icon("home")
+          HStack(spacing: 8) {
+            Icon("lock").frame(width: 16, height: 16)
+            Text("harborcoffee.example").font(.bodyLarge)
+            Spacer()
+          }
+          .padding(.horizontal, 16)
+          .frame(width: 304, height: 46)
+          .background(.surfaceContainerHigh)
+          .cornerRadius(23)
+          Icon("more_vert")
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 48)
+        .padding(.bottom, 10)
+        VStack(alignment: .leading, spacing: 14) {
+          HStack {
+            Text("HARBOR COFFEE").font(.titleLarge).bold()
+            Spacer()
+            Icon("menu")
+          }
+          VStack(alignment: .leading, spacing: 4) {
+            Spacer()
+            Text("Roasted on the quay").font(.headlineLarge)
+            Text("New this spring").font(.bodyLarge)
+          }
+          .padding(20)
+          .frame(width: 372, height: 190, alignment: .leading)
+          .background(.primaryContainer)
+          .foregroundStyle(.onPrimaryContainer)
+          .cornerRadius(20)
+          Text("Small batches every Tuesday and Friday. Order by noon and pick up your beans at the counter the same day.")
+            .font(.bodyLarge).foregroundStyle(.secondary)
+          HStack(spacing: 10) {
+            Button("Order beans")
+            OutlinedButton("Opening hours")
+          }
+          Text("This week").font(.titleLarge)
+          ListItem(headlineContent: "Harbor Blend", supportingContent: "Cocoa, hazelnut, orange peel", trailingContent: { Text("€9.50") })
+          ListItem(headlineContent: "Lighthouse Espresso", supportingContent: "Dark chocolate, cherry", trailingContent: { Text("€11.00") })
+          ListItem(headlineContent: "Low Tide Decaf", supportingContent: "Caramel, almond", trailingContent: { Text("€10.00") })
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+      }
+    }
+  }
+  OverviewActions {
+    OverviewAction("Screenshot", icon: "android.symbol.screenshot")
+    OverviewAction("Select", icon: "android.symbol.select")
+  }
+}

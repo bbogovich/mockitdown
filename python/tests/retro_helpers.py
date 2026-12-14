@@ -51,8 +51,8 @@ class RetroPackChecks:
         for needle in self.EXAMPLE_NEEDLES:
             self.assertIn(needle, src)
         for appearance in ("light", "dark"):
-            res = render(src, RenderOptions(pack=self.PACK, device=example.get("device"), chrome=example.get("chrome"),
-                                            appearance=appearance))
+            res = render(src, RenderOptions(pack=self.PACK, appearance=appearance,
+                                            **{k: example[k] for k in ("device", "chrome") if k in example}))
             self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
 
     def test_conformance_case(self):

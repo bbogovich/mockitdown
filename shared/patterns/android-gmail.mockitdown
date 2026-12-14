@@ -1,0 +1,55 @@
+// Gmail on Android: the search box with the menu and the account, the Primary inbox with unread messages in bold,
+// the Compose button, and the Mail and Meet tabs.
+import Compose
+
+struct MailRow: View {
+  var sender: String
+  var subject: String
+  var preview: String
+  var time: String
+  var unread: Bool = false
+  var starred: Bool = false
+
+  var body: some View {
+    HStack(alignment: .top, spacing: 16) {
+      Avatar(sender).frame(width: 40, height: 40)
+      VStack(alignment: .leading, spacing: 0) {
+        Text(unread ? "**\(sender)**" : sender).font(.bodyLarge)
+        Text(unread ? "**\(subject)**" : subject).font(.bodyMedium).lineLimit(1)
+        Text(preview).font(.bodyMedium).foregroundStyle(.secondary).lineLimit(1)
+      }
+      Spacer()
+      VStack(alignment: .trailing, spacing: 14) {
+        Text(unread ? "**\(time)**" : time).font(.bodySmall)
+        Icon(starred ? "star.fill" : "star_outline").foregroundStyle(starred ? .yellow : .secondary)
+      }
+    }
+    .padding(.horizontal, 16)
+    .padding(.vertical, 10)
+  }
+}
+
+GoogleApp {
+  SearchWidget {
+    Icon("menu")
+    Text("Search in mail")
+    Spacer()
+    Avatar("Rosa Maier").frame(width: 32, height: 32)
+  }
+  LazyColumn {
+    Text("Primary").font(.labelMedium).foregroundStyle(.secondary).padding(.horizontal, 16).padding(.vertical, 8)
+    MailRow(sender: "Ana Lima", subject: "Field trip photos", preview: "I picked the best ones from Thursday, have a look", time: "9:12 AM", unread: true)
+    MailRow(sender: "Harbor Coffee", subject: "Your beans are ready", preview: "Pick them up at the counter until six", time: "8:40 AM", unread: true)
+    MailRow(sender: "Ben Okafor", subject: "Re: Sprint review", preview: "Works for me, let's keep the demo short", time: "8:02 AM", starred: true)
+    MailRow(sender: "Chen Wei", subject: "Lunch on Friday?", preview: "There is a new ramen place near the office", time: "Nov 22")
+    MailRow(sender: "Dana Ruiz", subject: "Contract draft, third version", preview: "Attached with the changes we talked about", time: "Nov 21")
+    MailRow(sender: "Eli Novak", subject: "Photos from the hike", preview: "Shared an album with you", time: "Nov 20", starred: true)
+    MailRow(sender: "City Library", subject: "Two books are due", preview: "Renew them online or bring them back", time: "Nov 19")
+    MailRow(sender: "Farah Haddad", subject: "Band practice", preview: "Moved to Wednesday, same room", time: "Nov 18")
+  }
+  ExtendedFloatingActionButton("Compose", icon: "edit")
+  NavigationBar {
+    NavigationBarItem("Mail", icon: "envelope.fill", selected: true, badge: 2)
+    NavigationBarItem("Meet", icon: "videocam")
+  }
+}

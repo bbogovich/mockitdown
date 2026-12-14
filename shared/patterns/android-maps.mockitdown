@@ -1,0 +1,53 @@
+// Google Maps on Android: the map behind the status bar, the search box with the pin, the category chips, places and
+// the blue dot, the buttons for layers, the compass and directions, the area's panel, and the three tabs.
+import Compose
+
+GoogleApp {
+  StreetMap {
+    StreetName("Harbor Street").rotationEffect(.degrees(-8)).position(x: 76, y: 293)
+    StreetName("Mill Road").rotationEffect(.degrees(-8)).position(x: 118, y: 440)
+    StreetName("Garden Avenue").rotationEffect(.degrees(82)).position(x: 281, y: 504)
+    StreetName("Quay Lane").rotationEffect(.degrees(-8)).position(x: 318, y: 381)
+    MapPlace("Lighthouse Museum", icon: "android.place.museum").variant(.museum).position(x: 92, y: 206)
+    MapPlace("Orchard Park", icon: "android.place.park").variant(.park).position(x: 318, y: 176)
+    MapPlace("Café Aurora", icon: "android.place.food").variant(.food).position(x: 176, y: 244)
+    MapPlace("Harbor Coffee", icon: "android.place.food").variant(.food).position(x: 92, y: 372)
+    MapPlace("Field Market", icon: "android.place.shop").variant(.shop).position(x: 190, y: 474)
+    Icon("android.my.location").position(x: 238, y: 296)
+    SearchWidget {
+      Icon("android.maps.pin")
+      Text("Search here")
+      Spacer()
+      Icon("mic")
+      Icon("android.symbol.lens")
+      Avatar("Rosa Maier").frame(width: 32, height: 32)
+    }
+    .frame(width: 368)
+    .position(x: 198, y: 32)
+    HStack(spacing: 8) {
+      AssistChip("Restaurants", leadingIcon: "android.symbol.restaurant")
+      AssistChip("Shopping", leadingIcon: "shopping_bag")
+      AssistChip("Hotels", leadingIcon: "android.symbol.hotel")
+      AssistChip("Groceries", leadingIcon: "shopping_cart")
+    }
+    .frame(width: 520)
+    .position(x: 274, y: 88)
+    SmallFloatingActionButton("android.symbol.layers", inline: true).position(x: 360, y: 140)
+    FloatingActionButton("android.symbol.compass", inline: true).position(x: 352, y: 436)
+    FloatingActionButton("android.symbol.directions", inline: true).variant(.primary).position(x: 352, y: 504)
+    Text("Google Maps").font(.titleMedium).position(x: 66, y: 546)
+  }
+  Surface {
+    HStack {
+      Text("Old Harbor").font(.titleLarge)
+      Spacer()
+      Label("18°", icon: "android.weather.partly.sunny")
+    }
+  }
+  NavigationBar {
+    NavigationBarItem("Explore", icon: "location.fill", selected: true)
+    NavigationBarItem("You", icon: "bookmark")
+    NavigationBarItem("Contribute", icon: "android.symbol.contribute")
+  }
+}
+.variant(.maps)

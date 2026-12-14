@@ -7,6 +7,7 @@
  */
 
 @import "../_partials/material3.css";
+@import "../_partials/android-system.css";
 
 /* ---------- frame, chrome and type ---------- */
 .mkd-pack-android .mkd-frame { letter-spacing: .031em; --mkd-notch-bg: var(--mkd-surface); }

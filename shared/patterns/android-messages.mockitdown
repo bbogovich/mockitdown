@@ -1,0 +1,54 @@
+// Messages on Android: the Google logo and the name in the top bar, the conversations with the unread ones in bold,
+// and the Start chat button.
+import Compose
+
+struct ChatRow: View {
+  var name: String
+  var text: String
+  var time: String
+  var unread: Int = 0
+
+  var body: some View {
+    HStack(spacing: 16) {
+      Avatar(name).frame(width: 48, height: 48)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(unread > 0 ? "**\(name)**" : name).font(.bodyLarge)
+        Text(unread > 0 ? "**\(text)**" : text).font(.bodyMedium).lineLimit(1)
+          .foregroundStyle(unread > 0 ? .primary : .secondary)
+      }
+      Spacer()
+      VStack(alignment: .trailing, spacing: 6) {
+        Text(unread > 0 ? "**\(time)**" : time).font(.bodySmall).foregroundStyle(unread > 0 ? .primary : .secondary)
+        if unread > 0 {
+          Badge("\(unread)").color(.primary)
+        }
+      }
+    }
+    .padding(.horizontal, 16)
+    .padding(.vertical, 10)
+  }
+}
+
+GoogleApp {
+  HStack(spacing: 16) {
+    Icon("android.google")
+    Text("Messages").font(.titleLarge)
+    Spacer()
+    Icon("search")
+    Avatar("Rosa Maier").frame(width: 32, height: 32)
+  }
+  .padding(.horizontal, 20)
+  .frame(height: 64)
+  LazyColumn {
+    ChatRow(name: "Ana Lima", text: "Are we still on for Saturday?", time: "9:24 AM", unread: 2)
+    ChatRow(name: "Harbor Rowing Club", text: "Ben: The boats are out of the workshop", time: "9:03 AM", unread: 5)
+    ChatRow(name: "Ben Okafor", text: "You: See you at the station", time: "8:41 AM")
+    ChatRow(name: "Chen Wei", text: "Thanks, the parcel is here", time: "Sun")
+    ChatRow(name: "Dana Ruiz", text: "You: I'll bring the drill tomorrow", time: "Sun")
+    ChatRow(name: "Dr. Hale's practice", text: "Reminder: your appointment is on Thursday", time: "Sat")
+    ChatRow(name: "Eli Novak", text: "That view was worth the climb!", time: "Fri")
+    ChatRow(name: "Farah Haddad", text: "You: Wednesday works for me", time: "Fri")
+    ChatRow(name: "City Library", text: "Two books are due on Friday", time: "Thu")
+  }
+  ExtendedFloatingActionButton("Start chat", icon: "chat").color(.primary)
+}

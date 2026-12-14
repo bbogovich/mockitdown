@@ -1,16 +1,24 @@
-// android own elements: Slider, SmallFloatingActionButton, Snackbar, SuggestionChip, Surface, Switch, Tab, TabRow, TextButton, TextField, TimeInput, TimePicker
+// android own elements: RangeSlider, RecentsCard, RecentsRow, RichTooltip, Scaffold, ScrollableTabRow, SearchBar, SearchWidget, SecondaryTabRow, SecureTextField, SegmentedButton, ShortNavigationBar
 VStack(alignment: .leading, spacing: 12) {
-  Slider()
-  SmallFloatingActionButton("star")
-  Snackbar("Message")
-  SuggestionChip("Label")
-  Surface() { Text("Content"); Button("Action") }
-  Switch("Label")
-  TabView { Tab("Inbox") { Text("Inbox content") }; Tab("Archive") { Text("Archive content") } }
-  TabRow(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TextButton("Label")
-  TextField("Label")
-  TimeInput("Label", selection: "2026-11-23")
-  TimePicker(options: ["Small", "Medium", "Large"], selection: "Medium")
+  RangeSlider()
+  RecentsCard("Chrome", icon: "android.chrome") {
+  Text("Harbor Coffee").font(.headlineSmall).padding()
+}
+  RecentsRow() { Text("Content"); Button("Action") }
+  RichTooltip("Text") { Text("Content"); Button("Action") }
+  Scaffold() { Text("Content"); Button("Action") }
+  ScrollableTabRow(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  SearchBar("Placeholder")
+  SearchWidget() {
+  Icon("android.google")
+  Spacer()
+  Icon("android.voice")
+  Icon("android.lens")
+}
+.frame(width: 360)
+  SecondaryTabRow(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  SecureTextField("Label")
+  SegmentedButton("Label")
+  ShortNavigationBar() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
 }
 .padding()

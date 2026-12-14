@@ -4,7 +4,7 @@
 
 **Imitates:** Jetpack Compose · Material 3 Expressive (baseline scheme) Compose Material 3 1.4 · Android 16 · **Pack id:** `android` · **Selected by:** `pack="android"`, `import Android`, `import JetpackCompose`, `import Compose`, `import Material3` · **Default device:** phone (android chrome)
 
-118 own elements, plus 119 core elements in this pack's style.
+134 own elements, plus 119 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -29,6 +29,48 @@ AlertDialog("Title") { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `AndroidLogo`
+
+The Android robot's head, drawn in the pack's own files; also Icon("android")
+
+<p class="ref-props">role <code>icon</code> · defaults <code>name: &quot;android.logo&quot;</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+AndroidLogo()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AppGrid`
+
+The home screen's apps with their names, five to a row
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+AppGrid() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AppIcon`
+
+An app on the home screen, its round icon over its name: AppIcon("Gmail", icon: "android.gmail")
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+AppIcon("Gmail", icon: "android.gmail")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `AssistChip`
 
 AssistChip("Add to calendar", leadingIcon: "event") — 32dp, 8dp corners
@@ -37,6 +79,20 @@ AssistChip("Add to calendar", leadingIcon: "event") — 32dp, 8dp corners
 
 ```mockitdown pack="android" device="fit" source="true"
 AssistChip("Label")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AtAGlance`
+
+The date and weather at the top of the home screen: AtAGlance("Mon, Nov 23")
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+AtAGlance("Mon, Nov 23")
 ```
 
 </div>
@@ -569,6 +625,37 @@ FlowRow() { Text("Content"); Button("Action") }
 
 </div>
 
+<div class="ref-card ref-card--wide" markdown>
+
+### `GoogleApp`
+
+The screen of one of Google's apps in their blue colour scheme (.variant(.maps): Maps' teal) in place of the baseline purple: GoogleApp { SearchBar(…); LazyColumn { … }; NavigationBar { … } }
+
+<p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 0</code> · variants <code>standard</code>, <code>maps</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { GoogleApp() { Text("Content"); Button("Action") }.variant("standard"); Text("standard").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { GoogleApp() { Text("Content"); Button("Action") }.variant("maps"); Text("maps").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `HomeScreen`
+
+The Android home screen (the launcher); the wallpaper runs behind the status bar: HomeScreen { AtAGlance(…); Spacer(); AppGrid { AppIcon… }; Hotseat { AppIcon… }; SearchWidget { … } }
+
+<p class="ref-props">role <code>vstack</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+HomeScreen() { Text("Content"); Button("Action") }
+```
+
+</div>
+
 <div class="ref-card" markdown>
 
 ### `HorizontalCenteredHeroCarousel`
@@ -635,6 +722,20 @@ HorizontalUncontainedCarousel { Image(…) … } — equal-width items
 
 ```mockitdown pack="android" device="fit" source="true"
 HorizontalUncontainedCarousel() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Hotseat`
+
+The dock at the bottom of the home screen: five AppIcon… without their names
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+Hotseat() { Text("Content"); Button("Action") }
 ```
 
 </div>
@@ -859,6 +960,25 @@ M3 Expressive LoadingIndicator (shown as a spinner)
 
 ```mockitdown pack="android" device="fit" source="true"
 LoadingIndicator()
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `MapPlace`
+
+A place on a StreetMap with its name: MapPlace("Café Aurora", icon: "android.place.food").variant(.food)
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · variants <code>food</code>, <code>shop</code>, <code>park</code>, <code>museum</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { MapPlace("Café Aurora", icon: "android.place.food").variant(.food).variant("food"); Text("food").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MapPlace("Café Aurora", icon: "android.place.food").variant(.food).variant("shop"); Text("shop").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MapPlace("Café Aurora", icon: "android.place.food").variant(.food).variant("park"); Text("park").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MapPlace("Café Aurora", icon: "android.place.food").variant(.food).variant("museum"); Text("museum").font(.caption).foregroundStyle(.secondary) }
+}
 ```
 
 </div>
@@ -1129,6 +1249,48 @@ OutlinedTextField("Label")
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `Overview`
+
+The recent apps, over the dimmed home screen: Overview { RecentsRow { RecentsCard… }; OverviewActions { OverviewAction… } }
+
+<p class="ref-props">role <code>vstack</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+Overview() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `OverviewAction`
+
+An action under the recent apps: OverviewAction("Screenshot", icon: "android.symbol.screenshot")
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;overview&quot;</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+OverviewAction("Screenshot", icon: "android.symbol.screenshot")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `OverviewActions`
+
+The row of actions under the recent apps
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+OverviewActions() { Text("Content"); Button("Action") }
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `PermanentDrawerSheet`
@@ -1229,6 +1391,36 @@ RangeSlider()
 
 <div class="ref-card" markdown>
 
+### `RecentsCard`
+
+A running app in the overview, its icon over its screen at two thirds of its size: RecentsCard("Chrome", icon: "android.chrome") { … }
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+RecentsCard("Chrome", icon: "android.chrome") {
+  Text("Harbor Coffee").font(.headlineSmall).padding()
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `RecentsRow`
+
+The cards of the recent apps from the oldest to the last one, which stands in the middle
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+RecentsRow() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `RichTooltip`
 
 RichTooltip("Title", message: "…", actions: { TextButton("Learn more") }) { anchor }
@@ -1279,6 +1471,26 @@ SearchBar("Search in mail", leadingIcon: "menu", trailingIcon: "account_circle",
 
 ```mockitdown pack="android" device="fit" source="true"
 SearchBar("Placeholder")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `SearchWidget`
+
+The Google search box of the home screen: SearchWidget { Icon("android.google"); Spacer(); Icon("android.voice"); Icon("android.lens") }
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+SearchWidget() {
+  Icon("android.google")
+  Spacer()
+  Icon("android.voice")
+  Icon("android.lens")
+}
+.frame(width: 360)
 ```
 
 </div>
@@ -1405,6 +1617,34 @@ Snackbar("Message archived", action: "Undo") — inverseSurface; inline: true to
 
 ```mockitdown pack="android" device="fit" source="true"
 Snackbar("Message")
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `StreetMap`
+
+A drawn street map, in dark too; MapPlace…, StreetName… and controls placed with .position(x:y:)
+
+<p class="ref-props">role <code>canvas</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+StreetMap() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `StreetName`
+
+A street's name on a StreetMap: StreetName("Harbor Street").rotationEffect(.degrees(-8))
+
+<p class="ref-props">role <code>text</code> · arguments <code>text</code></p>
+
+```mockitdown pack="android" device="fit" source="true"
+StreetName("Harbor Street")
 ```
 
 </div>
@@ -3219,4 +3459,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-Android and the Android logo are trademarks of Google LLC.
+Google, the Google logo, Android, the Android robot, Chrome, Gmail, Google Calendar, Google Maps, Google Meet, Google Messages, Google Photos, Google Play and YouTube are trademarks of Google LLC.

@@ -1,14 +1,16 @@
-// android own elements: TimePickerDialog, ToggleButton, Tooltip, TooltipBox, TopAppBar, TopSearchBar, TriStateCheckbox, VerticalDivider, VerticalSlider, WideNavigationRail
+// android own elements: ShortNavigationBarItem, SingleChoiceSegmentedButtonRow, Slider, SmallFloatingActionButton, Snackbar, StreetMap, StreetName, SuggestionChip, Surface, Switch, Tab, TabRow
 VStack(alignment: .leading, spacing: 12) {
-  TimePickerDialog("Title") { Text("Content"); Button("Action") }
-  ToggleButton("Label")
-  Tooltip("Text") { Text("Content"); Button("Action") }
-  TooltipBox("Text") { Text("Content"); Button("Action") }
-  TopAppBar("Title") { Text("Content"); Button("Action") }
-  TopSearchBar("Placeholder")
-  TriStateCheckbox("Label")
-  VerticalDivider()
-  VerticalSlider()
-  WideNavigationRail() { Text("Content"); Button("Action") }
+  TabView { ShortNavigationBarItem("Inbox") { Text("Inbox content") }; ShortNavigationBarItem("Archive") { Text("Archive content") } }
+  SingleChoiceSegmentedButtonRow(["One", "Two", "Three"])
+  Slider()
+  SmallFloatingActionButton("star")
+  Snackbar("Message")
+  StreetMap() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+  StreetName("Harbor Street")
+  SuggestionChip("Label")
+  Surface() { Text("Content"); Button("Action") }
+  Switch("Label")
+  TabView { Tab("Inbox") { Text("Inbox content") }; Tab("Archive") { Text("Archive content") } }
+  TabRow(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
 }
 .padding()

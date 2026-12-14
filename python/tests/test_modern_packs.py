@@ -404,5 +404,140 @@ class SwiftUISystemTests(RetroPackChecks, unittest.TestCase):
                 self.assertIn(self._source(pid).strip(), page)
 
 
+class AndroidSystemTests(RetroPackChecks, unittest.TestCase):
+    """R-PACK-008 TC-2 step 20 (C10, C40) and TC-3 (C11, C13) for Android 16, which the android pack imitates: the home
+    screen and the Recents overview, compared with the screenshots of Wikimedia Commons, and Gmail, Google Maps and
+    Messages, compared with the screenshots of Wikipedia's articles."""
+
+    PACK = "android"
+    SAMPLED = ("AndroidLogo", "AppIcon", "AtAGlance", "SearchWidget", "RecentsCard", "OverviewAction", "MapPlace",
+               "StreetName")
+    EXAMPLE_NEEDLES = ("HomeScreen {", 'AtAGlance("Mon, Nov 23")', "AppGrid {", "Hotseat {", "SearchWidget {",
+                       'Icon("android.google")', 'Icon("android.voice")', 'Icon("android.lens")')
+    NOTICE = ("Google, the Google logo, Android, the Android robot, Chrome, Gmail, Google Calendar, Google Maps, "
+              "Google Meet, Google Messages, Google Photos, Google Play and YouTube are trademarks of Google LLC.")
+    #: The row above the search box, as in the Android 15 and 16 screenshots, in the colours of the former.
+    HOTSEAT = ("Phone", "Messages", "Play Store", "Chrome", "Camera")
+    #: The pack's own examples in gallery order and the app each names.
+    EXAMPLES = {"android-desktop": "home screen", "android-running": "Chrome", "android-gmail": "Gmail",
+                "android-maps": "Google Maps", "android-messages": "Messages"}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = _pack_json("android")
+        cls.css = (SHARED / "packs" / "_partials" / "android-system.css").read_text(encoding="utf-8")
+
+    def _source(self, pid):
+        return (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8")
+
+    def _render(self, pid, appearance="light"):
+        return render(self._source(pid), RenderOptions(pack="android", device="phone", appearance=appearance))
+
+    def test_no_period(self):  # C40, ADR-25.C2
+        self.assertNotIn("period", self.pack)
+        self.assertEqual(self.pack["device"], "phone")
+
+    def test_gallery_entries(self):  # C40, R-PACK-008.C10
+        index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
+        entries = [p for p in index if "android" in p.get("packs", [])]
+        self.assertEqual([p["id"] for p in entries], list(self.EXAMPLES))
+        for entry in entries:
+            with self.subTest(pattern=entry["id"]):
+                self.assertEqual((entry["packs"], entry["file"]), (["android"], entry["id"] + ".mockitdown"))
+                self.assertEqual((entry["device"], entry.get("chrome")), ("phone", None))
+                self.assertTrue(entry["title"].startswith("Android: "), entry["title"])
+                self.assertIn(self.EXAMPLES[entry["id"]], entry["title"])
+                self.assertNotIn('import "', self._source(entry["id"]))
+                for appearance in ("light", "dark"):
+                    res = self._render(entry["id"], appearance)
+                    self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
+                    self.assertIn('class="mkd-chrome mkd-chrome--status" data-chrome="android"', res.html)
+
+    def test_android_robot_and_trademarks(self):  # C40, C11, ADR-16.D1: the robot, no longer the generic app
+        self.assertEqual(self.pack["trademarks"], self.NOTICE)
+        for src in ('Icon("android")', 'Icon("android.logo")', "AndroidLogo()"):
+            with self.subTest(source=src):
+                res = render(src, RenderOptions(pack="android", device="fit"))
+                self.assertEqual([str(d) for d in res.diagnostics], [])
+                self.assertIn('data-icon="android:androidRobot"', res.html)
+        self.assertIn("#3ddc84", self.pack["glyphs"]["androidRobot"])
+
+    def test_icons_have_names_of_their_own(self):  # C40, ADR-16.D5: app mockups keep the line icons they had
+        icons = json.loads((SHARED / "icons" / "icons.json").read_text(encoding="utf-8"))
+        core = set(icons["glyphs"]) | set(icons["aliases"])
+        own = {a: g for a, g in self.pack["icons"].items() if g in self.pack["glyphs"]}
+        self.assertEqual(set(own.values()), set(self.pack["glyphs"]))
+        for alias in own:
+            if alias != "android":
+                self.assertTrue(alias.startswith("android."), alias)
+                self.assertNotIn(alias, core)
+        for glyph in self.pack["glyphs"]:
+            self.assertNotIn(glyph, core)
+        for name in ("mail", "phone", "message", "chat", "photo_camera", "settings", "search", "mic", "map", "place",
+                     "restaurant", "folder"):
+            res = render(f'Icon("{name}")', RenderOptions(pack="android", device="fit"))
+            self.assertNotIn('data-icon="android:', res.html, name)
+
+    def test_nothing_is_fetched(self):  # ADR-16.D4: the wallpaper, the map and the icons are drawn in the pack's files
+        for name in ("home-wallpaper", "street-map"):
+            self.assertIn(f'--mkd-{name}: url("data:image/svg+xml,%3Csvg', self.css)
+        self.assertEqual(set(re.findall(r'url\("([a-z]+:[a-z/+]+)', self.css)), {"data:image/svg+xml"})
+        self.assertNotIn("image", "".join(self.pack["glyphs"].values()))
+
+    def test_only_new_elements_are_styled(self):  # C40: every rule of the partial names one of the shell's own parts
+        body = re.sub(r"/\*.*?\*/", "", self.css, flags=re.S)
+        shell = {n for n, e in self.pack["elements"].items() if f'data-el="{n}"' in body}
+        shell.remove("Surface")  # only the panel that follows a StreetMap
+        self.assertEqual(shell, {"HomeScreen", "AtAGlance", "AppGrid", "AppIcon", "Hotseat", "SearchWidget", "Overview",
+                                 "RecentsRow", "RecentsCard", "OverviewActions", "OverviewAction", "GoogleApp",
+                                 "StreetMap", "MapPlace", "StreetName", "AndroidLogo"})
+        for rule in re.findall(r"([^{}]+)\{", body):
+            for selector in re.split(r",\s*(?=\.mkd-scope)", rule.strip()):
+                if selector != ".mkd-scope":
+                    self.assertRegex(selector, r'\[data-el="(%s)"\]|svg\[data-icon\^="android:"\]' % "|".join(shell))
+
+    def test_dark_defines_the_shell(self):  # C40: dark dims the wallpaper and darkens the search box and the overview
+        light, dark = self.pack["tokens"]["light"], self.pack["tokens"]["dark"]
+        for key in ("wallpaper-shade", "widget-bg", "widget-fg", "overview-bg", "overview-fg", "map-filter", "g-primary",
+                    "g-surface", "g-surface-container", "g-secondary-container", "g-on-surface"):
+            self.assertIn(key, dark, key)
+            self.assertNotEqual(light[key], dark[key], key)
+
+    def test_home_screen(self):  # C40: the apps over the hotseat of five and the search box
+        src = self._source("android-desktop")
+        grid, hotseat = src.split("Hotseat {")
+        apps = re.findall(r'AppIcon\("([^"]+)", icon: "android\.[a-z.]+"\)', grid)
+        self.assertEqual(apps, ["Gmail", "Maps", "Photos", "YouTube", "Calendar"])
+        self.assertEqual(tuple(re.findall(r'AppIcon\("([^"]+)"', hotseat)), self.HOTSEAT)
+        self.assertLess(src.index("Hotseat {"), src.index("SearchWidget {"))
+
+    def test_recents_overview(self):  # C40: the last app in the middle, the one before at its left, the actions below
+        src = self._source("android-running")
+        self.assertEqual(re.findall(r'RecentsCard\("([^"]+)", icon: "(android\.[a-z]+)"\)', src),
+                         [("Maps", "android.maps"), ("Chrome", "android.chrome")])
+        self.assertEqual(re.findall(r'OverviewAction\("([^"]+)"', src), ["Screenshot", "Select"])
+
+    def test_the_apps(self):  # C40, C10: the parts of the reference screenshots
+        for pid, needles in {
+                "android-gmail": ('Text("Search in mail")', 'Text("Primary")', 'ExtendedFloatingActionButton("Compose"',
+                                  'NavigationBarItem("Mail"', 'NavigationBarItem("Meet"'),
+                "android-maps": ('Icon("android.maps.pin")', 'Text("Search here")', 'AssistChip("Restaurants"',
+                                 'StreetMap {', 'Text("Google Maps")', 'NavigationBarItem("Explore"',
+                                 'NavigationBarItem("You"', 'NavigationBarItem("Contribute"'),
+                "android-messages": ('Icon("android.google")', 'Text("Messages")',
+                                     'ExtendedFloatingActionButton("Start chat"')}.items():
+            with self.subTest(pattern=pid):
+                src = self._source(pid)
+                self.assertIn("GoogleApp {", src)
+                for needle in needles:
+                    self.assertIn(needle, src)
+
+    def test_example_site_page_shows_the_system(self):  # R-PACK-008.C10
+        page = (ROOT / "examples" / "site" / "docs" / "packs" / "android.md").read_text(encoding="utf-8")
+        for pid in ("android-desktop", "android-running"):
+            with self.subTest(pattern=pid):
+                self.assertIn(self._source(pid).strip(), page)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,6 +32,130 @@ The custom components below — `MailRow`, `SettingRow`, `GoalRing`, `TimeDispla
 ordinary structs in [`mockups/android/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/android/components.mockitdown), [imported](../components.md#importing-a-component-library) with
 `import "android/components"`.
 
+The pack also draws the system itself, for mockups of apps where people use them: the **Android 16** home screen with
+the hotseat and the Google search box, the Recents overview, and the screens of Google's apps in their blue colour
+scheme (`GoogleApp`, with `StreetMap` for Google Maps). The wallpaper, the map, the Android robot (`Icon("android")` or
+`AndroidLogo()`) and the icons of the apps (`"android.gmail"`, `"android.maps"`, `"android.chrome"` …) are drawn in the
+pack's own files, never copied pictures (see the trademarks notice on the [reference page](../reference/android.md));
+every person, message, place and web page is invented. The Compose elements look as they always have. The gallery also
+shows Gmail, Google Maps and Messages.
+
+## The home screen
+
+The wallpaper runs behind the status bar and the gesture handle. The hotseat keeps five apps at hand above the Google
+search box; the row over it shows apps with their names.
+
+```mockitdown source="true" device="phone" title="Android home screen" appearance="both"
+// The Android 16 home screen on a phone: the date at the top left, a row of apps with their names, the hotseat with the
+// five apps at hand and the Google search box above the gesture handle. The wallpaper runs behind the status bar.
+import Compose
+
+HomeScreen {
+  AtAGlance("Mon, Nov 23")
+  Spacer()
+  AppGrid {
+    AppIcon("Gmail", icon: "android.gmail")
+    AppIcon("Maps", icon: "android.maps")
+    AppIcon("Photos", icon: "android.photos")
+    AppIcon("YouTube", icon: "android.youtube")
+    AppIcon("Calendar", icon: "android.calendar")
+  }
+  Hotseat {
+    AppIcon("Phone", icon: "android.phone")
+    AppIcon("Messages", icon: "android.messages")
+    AppIcon("Play Store", icon: "android.play")
+    AppIcon("Chrome", icon: "android.chrome")
+    AppIcon("Camera", icon: "android.camera")
+  }
+  SearchWidget {
+    Icon("android.google")
+    Spacer()
+    Icon("android.voice")
+    Icon("android.lens")
+  }
+}
+```
+
+## Running applications
+
+The Recents overview: a web page in Chrome in the middle, under its icon, and Google Maps, used before it, at the left
+edge. A `RecentsCard` holds an app's screen and shows it at two thirds of its size.
+
+```mockitdown source="true" device="phone" title="Android recent apps" appearance="both"
+// Android 16 with applications running: the Recents overview, opened by swiping up from a web page in Chrome, whose card
+// stands in the middle under its icon. The app used before it, Maps, shows at the left edge; under the cards are the
+// actions on the card in the middle.
+import Compose
+
+Overview {
+  RecentsRow {
+    RecentsCard("Maps", icon: "android.maps") {
+      GoogleApp {
+        StreetMap {
+          MapPlace("Lighthouse Museum", icon: "android.place.museum").variant(.museum).position(x: 300, y: 190)
+          MapPlace("Café Aurora", icon: "android.place.food").variant(.food).position(x: 330, y: 420)
+          MapPlace("Field Market", icon: "android.place.shop").variant(.shop).position(x: 340, y: 600)
+        }
+      }
+      .variant(.maps)
+    }
+    RecentsCard("Chrome", icon: "android.chrome") {
+      GoogleApp {
+        HStack(spacing: 14) {
+          Icon("home")
+          HStack(spacing: 8) {
+            Icon("lock").frame(width: 16, height: 16)
+            Text("harborcoffee.example").font(.bodyLarge)
+            Spacer()
+          }
+          .padding(.horizontal, 16)
+          .frame(width: 304, height: 46)
+          .background(.surfaceContainerHigh)
+          .cornerRadius(23)
+          Icon("more_vert")
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 48)
+        .padding(.bottom, 10)
+        VStack(alignment: .leading, spacing: 14) {
+          HStack {
+            Text("HARBOR COFFEE").font(.titleLarge).bold()
+            Spacer()
+            Icon("menu")
+          }
+          VStack(alignment: .leading, spacing: 4) {
+            Spacer()
+            Text("Roasted on the quay").font(.headlineLarge)
+            Text("New this spring").font(.bodyLarge)
+          }
+          .padding(20)
+          .frame(width: 372, height: 190, alignment: .leading)
+          .background(.primaryContainer)
+          .foregroundStyle(.onPrimaryContainer)
+          .cornerRadius(20)
+          Text("Small batches every Tuesday and Friday. Order by noon and pick up your beans at the counter the same day.")
+            .font(.bodyLarge).foregroundStyle(.secondary)
+          HStack(spacing: 10) {
+            Button("Order beans")
+            OutlinedButton("Opening hours")
+          }
+          Text("This week").font(.titleLarge)
+          ListItem(headlineContent: "Harbor Blend", supportingContent: "Cocoa, hazelnut, orange peel", trailingContent: { Text("€9.50") })
+          ListItem(headlineContent: "Lighthouse Espresso", supportingContent: "Dark chocolate, cherry", trailingContent: { Text("€11.00") })
+          ListItem(headlineContent: "Low Tide Decaf", supportingContent: "Caramel, almond", trailingContent: { Text("€10.00") })
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+      }
+    }
+  }
+  OverviewActions {
+    OverviewAction("Screenshot", icon: "android.symbol.screenshot")
+    OverviewAction("Select", icon: "android.symbol.select")
+  }
+}
+```
+
 ## Inbox
 
 A Gmail-style inbox: a `SearchBar` in place of the top app bar, the imported `MailRow` (a `ListItem` with an

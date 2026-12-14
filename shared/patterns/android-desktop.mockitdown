@@ -1,0 +1,28 @@
+// The Android 16 home screen on a phone: the date at the top left, a row of apps with their names, the hotseat with the
+// five apps at hand and the Google search box above the gesture handle. The wallpaper runs behind the status bar.
+import Compose
+
+HomeScreen {
+  AtAGlance("Mon, Nov 23")
+  Spacer()
+  AppGrid {
+    AppIcon("Gmail", icon: "android.gmail")
+    AppIcon("Maps", icon: "android.maps")
+    AppIcon("Photos", icon: "android.photos")
+    AppIcon("YouTube", icon: "android.youtube")
+    AppIcon("Calendar", icon: "android.calendar")
+  }
+  Hotseat {
+    AppIcon("Phone", icon: "android.phone")
+    AppIcon("Messages", icon: "android.messages")
+    AppIcon("Play Store", icon: "android.play")
+    AppIcon("Chrome", icon: "android.chrome")
+    AppIcon("Camera", icon: "android.camera")
+  }
+  SearchWidget {
+    Icon("android.google")
+    Spacer()
+    Icon("android.voice")
+    Icon("android.lens")
+  }
+}
