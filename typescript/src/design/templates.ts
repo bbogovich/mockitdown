@@ -1,0 +1,125 @@
+/**
+ * The templates a new mockup starts from (R-TOOL-015): which entries of a patterns index
+ * (`shared/patterns/index.json`) a pack is offered, and from which file (R-WEB-004.C14, C33, C34;
+ * R-PACK-031.C6), the picker's pack and list with Blank first, and the options a chosen template gives its
+ * mockup. The gallery page (`pages/patterns.js`) and the designer's picker share these rules. No DOM and no
+ * fetching (A-WEB-4.K1): the caller reads the index and the files.
+ */
+
+import { mockupPack, type DesignDocument } from "./document.js";
+import { NEW_MOCKUP_CODE } from "./frames.js";
+
+/** An entry of a patterns index; keys not named here are kept. */
+export interface TemplateEntry {
+  id: string;
+  title?: string;
+  /** The `.mockitdown` source, relative to the index. */
+  file: string;
+  /** The packs the entry is for; without it the entry is shared by every pack. */
+  packs?: string[];
+  /** The packs a shared entry is not shown for. */
+  omit?: string[];
+  /** Pack id → the file shown for that pack instead of `file`. */
+  variants?: Record<string, string>;
+  [key: string]: unknown;
+}
+
+/** A template as the picker offers it: its code, or the file to read it from, and the render options it needs. */
+export interface DesignTemplate {
+  id: string;
+  title: string;
+  code?: string;
+  file?: string;
+  options?: Record<string, unknown>;
+}
+
+/** The first template of every list (C3): an empty stack. */
+export const BLANK_TEMPLATE: DesignTemplate = { id: "blank", title: "Blank", code: NEW_MOCKUP_CODE, options: {} };
+
+/** The keys of an entry that are render options of its mockup (R-WEB-004.C14). */
+const OPTION_KEYS = ["device", "chrome", "menubar", "app", "windowed"] as const;
+
+/** Whether `entry` is shown for `pack`: named by its `packs` (or it has none), and not omitted. */
+export function templateShown(entry: TemplateEntry, pack: string): boolean {
+  if (Array.isArray(entry.omit) && entry.omit.includes(pack)) return false;
+  return !Array.isArray(entry.packs) || entry.packs.includes(pack);
+}
+
+/** The file `entry` is shown from in `pack`: its variant for that pack, else its own file. */
+export function templateSource(entry: TemplateEntry, pack: string): string {
+  const variant = entry.variants && typeof entry.variants === "object" ? entry.variants[pack] : undefined;
+  return typeof variant === "string" ? variant : entry.file;
+}
+
+/**
+ * The entries shown for `pack` (C1), each a copy whose `file` is the one shown ({@link templateSource}):
+ * those naming the pack in `packs` first, then the shared ones, each group in index order.
+ */
+export function templatesFor<T extends TemplateEntry>(entries: readonly T[], pack: string): T[] {
+  const shown = entries.filter((e) => templateShown(e, pack)).map((e) => ({ ...e, file: templateSource(e, pack) }));
+  return [...shown.filter((e) => Array.isArray(e.packs)), ...shown.filter((e) => !Array.isArray(e.packs))];
+}
+
+/**
+ * The entries of a patterns index's text, those without an `id`, a `title` and a `file` left out; an
+ * `Error` whose message says why when the text is not an index (C2).
+ */
+export function readTemplateIndex(text: string): TemplateEntry[] {
+  let value: unknown;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    throw new Error("it is not JSON");
+  }
+  const patterns = (value as { patterns?: unknown } | null)?.patterns;
+  if (!Array.isArray(patterns)) throw new Error('it has no "patterns" list');
+  return patterns.filter((e): e is TemplateEntry => !!e && typeof e === "object"
+    && ["id", "title", "file"].every((key) => typeof (e as Record<string, unknown>)[key] === "string"));
+}
+
+/** The document's default pack, `base` without one. */
+function defaultPack(document: DesignDocument): string {
+  const pack = document.defaults?.pack;
+  return typeof pack === "string" ? pack : "base";
+}
+
+/** The pack the templates are offered in (C3): the active mockup's, else the document's default, else `base`. */
+export function templatePack(document: DesignDocument, active: string | null): string {
+  return (active === null ? null : mockupPack(document, active)) ?? defaultPack(document);
+}
+
+/** The picker's list for an index's entries in `pack` (C3): Blank, then what {@link templatesFor} gives. */
+export function pickerTemplates(entries: readonly TemplateEntry[], pack: string): DesignTemplate[] {
+  return [BLANK_TEMPLATE, ...templatesFor(entries, pack).map((e) => ({
+    id: e.id, title: e.title ?? e.id, file: e.file,
+    options: Object.fromEntries(OPTION_KEYS.filter((key) => e[key] !== undefined).map((key) => [key, e[key]])),
+  }))];
+}
+
+/**
+ * The options of a mockup made from `template` (C6): the template's own and, when `pack` is not the
+ * document's default pack, `pack` (a pack the template names itself wins); undefined for none.
+ */
+export function newMockupOptions(document: DesignDocument, pack: string, template: DesignTemplate): Record<string, unknown> | undefined {
+  const options = { ...(pack === defaultPack(document) ? {} : { pack }), ...(template.options ?? {}) };
+  return Object.keys(options).length ? options : undefined;
+}
+
+/**
+ * The index of the title that typed characters find (C5), searching from `from` and wrapping: the first
+ * that starts with them, else the first with a word that does; -1 for none. Case is ignored.
+ */
+export function findTemplate(titles: readonly string[], typed: string, from: number): number {
+  const text = typed.toLowerCase();
+  const order = titles.map((_, k) => (from + k) % titles.length);
+  const lower = titles.map((t) => t.toLowerCase());
+  const starts = order.find((k) => lower[k]!.startsWith(text));
+  if (starts !== undefined) return starts;
+  const word = (title: string): boolean => {
+    for (let at = title.indexOf(text); at >= 0; at = title.indexOf(text, at + 1)) {
+      if (at === 0 || !/[\p{L}\p{N}]/u.test(title[at - 1]!)) return true;
+    }
+    return false;
+  };
+  return order.find((k) => word(lower[k]!)) ?? -1;
+}

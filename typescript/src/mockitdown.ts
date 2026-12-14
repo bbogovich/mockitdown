@@ -20,7 +20,7 @@ export {
   PANEL_MAX, PANEL_MIN, PREVIEW_APPEARANCES,
   type DesignerLayout, type DesignerLayoutUpdate, type DesignerMode, type PreviewAppearance,
 } from "./elements/designer.js";
-export { OUTLINE_ATTRIBUTES, OUTLINE_INDENT, OUTLINE_TAG, OutlineElement, type OutlineRow } from "./elements/outline.js";
+export { NEW_MOCKUP_EVENT, OUTLINE_ATTRIBUTES, OUTLINE_INDENT, OUTLINE_TAG, OutlineElement, type OutlineRow } from "./elements/outline.js";
 export {
   CATEGORY_TITLES, GALLERY_ATTRIBUTES, GALLERY_TAG, GalleryElement, galleryState, insertCode, loadReference, matchesFilter,
   PREVIEW_MARGIN, referenceUrl, type GalleryCard, type GalleryState, type ReferenceData, type ReferenceElement,

@@ -121,6 +121,8 @@ export interface CommandArgs {
   text?: string;
   mockup?: string;
   section?: number;
+  code?: string;
+  options?: Record<string, unknown>;
 }
 
 /**

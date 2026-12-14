@@ -55,7 +55,10 @@
  * toolbar's Commands button (part `commands`), a right-click, Shift+F10 or the ContextMenu key in the
  * canvas or the outline open the commands menu (part `command-menu`) of every `session.commands` entry,
  * Wrap in Stack, Convert To… and Extract Component… asking for their name in an inline prompt (part
- * `command-prompt`) filled from `session.commandChoices` (C19-C22, designer-commands.ts). The
+ * `command-prompt`) filled from `session.commandChoices` (C19-C22, designer-commands.ts). New Mockup
+ * there, the Add button of the outline's Mockups tab and `run("newMockup")` open the template picker
+ * (part `template-picker`, R-TOOL-015, designer-templates.ts), which offers Blank and the templates of
+ * the host's `templates` property or of the patterns index `templates-href` names. The
  * designer holds no editing rule of its own (A-WEB-5.K2).
  */
 
@@ -63,25 +66,27 @@ import { readDesign, newDesign, type DesignDocument, type DesignError } from "..
 import { CodeSync } from "../design/code-sync.js";
 import { DESIGN_EVENTS, DesignSession, type CommandArgs, type DesignNotification } from "../design/session.js";
 import { newSectionName } from "../design/sections.js";
+import type { DesignTemplate } from "../design/templates.js";
 import { REVEAL_EVENT } from "../design/diagnostics.js";
 import { CANVAS_TAG, VIEW_EVENT, type CanvasElement } from "./canvas.js";
 import { CODE_TAG, type CodeElement } from "./code.js";
 import { designerHtml } from "./designer-css.js";
 import { DesignerCommands } from "./designer-commands.js";
 import { DesignerKeys } from "./designer-keys.js";
+import { DesignerTemplates } from "./designer-templates.js";
 import { copyLayout, DEFAULT_LAYOUT, drawLayout, drawSplitValue, makeResizable, makeSplitResizable, updateLayout, type DesignerLayout, type DesignerLayoutUpdate } from "./designer-layout.js";
 import { drawAppearance, drawHelp, drawHistory, drawPreviewList, drawStatus, drawZoom, markPreview } from "./designer-toolbar.js";
 import { DIAGNOSTICS_TAG } from "./diagnostics.js";
 import { EDITOR_TAG } from "./editor.js";
 import { GALLERY_TAG } from "./gallery.js";
 import { EDIT_IN_CODE_EVENT, INSPECTOR_TAG } from "./inspector.js";
-import { OUTLINE_TAG } from "./outline.js";
+import { NEW_MOCKUP_EVENT, OUTLINE_TAG } from "./outline.js";
 
 export { DEFAULT_LAYOUT, PANEL_MAX, PANEL_MIN, type DesignerLayout, type DesignerLayoutUpdate } from "./designer-layout.js";
 
 export const DESIGNER_TAG = "mockitdown-designer";
-/** The attributes the designer observes: `mode`, `docked`, the two base URLs it passes to its components and `help-href` (C18). */
-export const DESIGNER_ATTRIBUTES: readonly string[] = ["mode", "docked", "import-base", "asset-base", "help-href"];
+/** The attributes the designer observes: `mode`, `docked`, the two base URLs it passes to its components, `help-href` (C18) and `templates-href` (R-TOOL-015.C2). */
+export const DESIGNER_ATTRIBUTES: readonly string[] = ["mode", "docked", "import-base", "asset-base", "help-href", "templates-href"];
 /** The designer's modes (C8); any other value of `mode` means `design`. */
 export const DESIGNER_MODES = ["design", "preview", "code"] as const;
 export type DesignerMode = (typeof DESIGNER_MODES)[number];
@@ -130,6 +135,8 @@ export class DesignerElement extends Base {
   #keys: DesignerKeys;
   /** The commands menu and its inline prompt (C19-C22). */
   #commands: DesignerCommands;
+  /** The template picker of a new mockup (R-TOOL-015). */
+  #templates: DesignerTemplates;
   #el: {
     main: HTMLElement; left: HTMLElement; right: HTMLElement; leftEdge: HTMLElement; rightEdge: HTMLElement; splitEdge: HTMLElement;
     view: HTMLElement; code: HTMLElement; previewList: HTMLElement; canvas: HTMLElement; zoom: HTMLSelectElement;
@@ -181,6 +188,20 @@ export class DesignerElement extends Base {
       cut: () => this.#keys.cut(),
       paste: () => void this.#keys.pasteLast(),
     }, this.#el.commands, this.#el.menu);
+    this.#templates = new DesignerTemplates({
+      element: () => this,
+      root: () => this.#root,
+      centre: () => q(".mkd-designer__center"),
+      canvas: () => this.#el.canvas,
+      session: () => this.#session,
+      previewing: () => this.mode === "preview",
+    });
+    // R-TOOL-002.C16: the Mockups tab's Add button opens the picker instead of adding a blank mockup.
+    this.addEventListener(NEW_MOCKUP_EVENT, (e) => {
+      if (e.defaultPrevented) return;
+      e.preventDefault();
+      this.#templates.open();
+    });
     this.#subscribe();
     for (const b of this.#root.querySelectorAll<HTMLElement>(".mkd-designer__modes [role=radio]")) {
       b.addEventListener("click", () => {
@@ -259,9 +280,11 @@ export class DesignerElement extends Base {
    * Run one of the session's commands by its name for a host's menu (R-EDIT-009.C8), as `session.run`
    * does, except New Section without a name (R-TOOL-014.C14): the section is added as `Section <n>`
    * ({@link newSectionName}) and the canvas's inline field opens over its label to name it, an empty or
-   * cancelled name keeping `Section <n>`.
+   * cancelled name keeping `Section <n>`; and New Mockup without a `code` (R-TOOL-015.C4), which opens the
+   * template picker and returns `{picker: true}`, or an `error` in Preview mode.
    */
-  run(command: string, args: CommandArgs = {}): ReturnType<DesignSession["run"]> {
+  run(command: string, args: CommandArgs = {}): ReturnType<DesignSession["run"]> | { picker: true } {
+    if (command === "newMockup" && typeof args?.code !== "string") return this.#templates.open();
     if (command !== "newSection" || (args && typeof args.name === "string")) return this.#session.run(command, args);
     const result = this.#session.newSection(newSectionName(this.#session.sections));
     if (!("error" in result)) this.canvas?.editSectionName(result.section);
@@ -296,6 +319,18 @@ export class DesignerElement extends Base {
 
   set helpHref(value: string) {
     this.setAttribute("help-href", value == null ? "" : String(value));
+  }
+
+  /**
+   * The templates the picker offers below Blank (R-TOOL-015.C2), each `{id, title, code, options}`, in
+   * place of those of the index `templates-href` names; null (the default) offers the index's.
+   */
+  get templates(): DesignTemplate[] | null {
+    return this.#templates.templates;
+  }
+
+  set templates(value: readonly DesignTemplate[] | null) {
+    this.#templates.templates = value;
   }
 
   /** Whether Design mode shows the code view below the view (R-TOOL-009.C8): the `docked` attribute. */
@@ -397,6 +432,7 @@ export class DesignerElement extends Base {
     if (old === value) return;
     if (name === "mode" || name === "docked") this.#drawMode();
     else if (name === "help-href") this.#drawHelp();
+    else if (name === "templates-href") this.#templates.forget();
     else this.#passBases();
   }
 
@@ -407,6 +443,7 @@ export class DesignerElement extends Base {
     const read = readDesign(text);
     if ("errors" in read) throw new DesignOpenError(read.errors);
     this.#unsubscribe?.();
+    this.#templates.close(true);
     this.#session = new DesignSession(read.document);
     this.#subscribe();
     this.#rejoin();
@@ -545,6 +582,7 @@ export class DesignerElement extends Base {
     // C19, C21: the Commands button outside Preview mode; a mode change closes the menu.
     this.#el.commands.hidden = mode === "preview";
     this.#commands?.close(true);
+    this.#templates?.close(true);
     this.#el.dock.setAttribute("aria-pressed", String(this.docked));
     this.#el.previewList.hidden = mode !== "preview";
     this.#el.appearance.hidden = mode !== "preview";

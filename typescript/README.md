@@ -321,7 +321,9 @@ it renders the mockup in edit mode and turns clicks and hovers into the session'
 
 `<mockitdown-outline>` shows the element tree of a design session's active mockup, with two tabs:
 Elements (the tree) and Mockups (the document's mockups, the active one marked; a click, or Enter or
-Space, on a row makes its mockup the active one). It joins a session as
+Space, on a row makes its mockup the active one) below an Add button (part `add-mockup`), which
+dispatches a cancelable `mockitdown-new-mockup` event and, unless a listener cancels it, adds a blank
+mockup; in the designer it opens the template picker. It joins a session as
 the editor does; to share an editor's, set it: `outline.session = editor.session`.
 
 - One row per view of the mockup's edit-mode evaluation, nested as the views are: the element name,
@@ -375,6 +377,15 @@ status bar (diagnostic count and a breadcrumb whose crumbs select their node).
   80 px high. `d.layout` is `{left: {size, collapsed, split}, right: {size, collapsed}}`, `split` the
   outline's share from 0 to 1 (0.5 by default), and may be set in part
   (`d.layout = {right: {collapsed: true}}`).
+- New mockups start from a template: the Mockups tab's Add button, New Mockup in the Commands menu and
+  `d.run("newMockup")` open a picker (part `template-picker`) listing Blank and the templates of the active
+  mockup's pack, the focused one previewed. They come from the patterns index the `templates-href`
+  attribute names (`{"patterns": [{id, title, file, packs?, omit?, variants?, device?, chrome?, …}]}`,
+  each `file` relative to it; the gallery's is `shared/patterns/index.json`), read when the picker first
+  opens, or from `d.templates = [{id, title, code, options}]`. Without either the picker offers Blank.
+  `d.run("newMockup", {code, options})` adds a mockup at once. The rules (`templatesFor`,
+  `pickerTemplates`, `newMockupOptions`, …) are in `mockitdown/design`. Parts `template-backdrop`,
+  `template-list`, `template`, `template-preview`, `template-error`, `template-cancel`, `template-create`.
 - Slots `toolbar`, `outline`, `gallery`, `view`, `inspector` and `status` replace a panel; the slotted
   element is given the session (`el.session = d.session`). The gallery panel holds
   `mockitdown-gallery`, the properties panel `mockitdown-inspector`. The test page is

@@ -10,6 +10,7 @@ import { ZOOM_STEPS } from "../design/canvas.js";
 import { CANVAS_TAG } from "./canvas.js";
 import { CODE_TAG } from "./code.js";
 import { EDGE, PANE_MIN } from "./designer-layout.js";
+import { TEMPLATES_CSS, TEMPLATES_HTML } from "./designer-templates.js";
 import { zoomLabel } from "./designer-toolbar.js";
 import { DIAGNOSTICS_TAG } from "./diagnostics.js";
 
@@ -81,7 +82,8 @@ export const DESIGNER_CSS = `:host{display:block;position:relative;height:32rem;
 .mkd-designer__prompt{display:flex;flex-direction:column;gap:4px;padding:8px;width:16rem}
 .mkd-designer__prompt label{display:flex;flex-direction:column;gap:2px;font-size:12px}
 .mkd-designer__prompt input{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--mkd-designer-border,#d0d0d7);border-radius:4px}
-.mkd-designer__prompt-error{color:var(--mkd-designer-error-color,#d12f2f);font-size:12px}`;
+.mkd-designer__prompt-error{color:var(--mkd-designer-error-color,#d12f2f);font-size:12px}
+${TEMPLATES_CSS}`;
 
 /** The designer's shadow-root markup: the style sheet, a radio per mode and a toggle per preview appearance. */
 export function designerHtml(modes: readonly string[], appearances: readonly string[]): string {
@@ -130,5 +132,6 @@ export function designerHtml(modes: readonly string[], appearances: readonly str
     + `</slot></div>`
     + `<div class="mkd-designer__menu" id="mkd-designer-commands" part="command-menu" role="menu" aria-label="Commands" tabindex="-1" hidden></div>`
     + `<div class="mkd-designer__problems" id="mkd-designer-problems" part="problems" role="dialog" aria-label="Diagnostics" hidden><${DIAGNOSTICS_TAG}></${DIAGNOSTICS_TAG}></div>`
+    + TEMPLATES_HTML
     + `</div>`;
 }

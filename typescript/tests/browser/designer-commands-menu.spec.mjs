@@ -195,6 +195,10 @@ test("TC-4: mockup and section commands from the menu, each one undo step; New S
   await menu();
   await choose(page, "newMockup");
   await expect(page.locator(MENU)).toBeHidden();
+  // New Mockup opens the template picker on Blank (C22, R-TOOL-015.C4; templates.spec.mjs): Enter takes it.
+  await expect(page.locator(`${D} [part="template-picker"]`)).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(`${D} [part="template-picker"]`)).toBeHidden();
   expect(await mockups(page)).toEqual({ names: ["Sign in", "Inbox", "Mockup 1"], active: "Mockup 1" });
   await menu();
   await choose(page, "duplicateMockup");

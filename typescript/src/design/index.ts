@@ -42,3 +42,7 @@ export {
   setField, setOption, STATE_LABELS,
   type FieldResult, type FieldTarget, type FieldValue, type Inspection, type InspectorControl, type InspectorField, type InspectorModifier, type ValueForm,
 } from "./inspect.js";
+export {
+  BLANK_TEMPLATE, findTemplate, newMockupOptions, pickerTemplates, readTemplateIndex, templateSource, templatePack, templateShown, templatesFor,
+  type DesignTemplate, type TemplateEntry,
+} from "./templates.js";

@@ -82,6 +82,7 @@ import { CanvasMinimap } from "./canvas-minimap.js";
 import { CanvasRename } from "./canvas-rename.js";
 import { CanvasSections, MOVE_THRESHOLD } from "./canvas-sections.js";
 import { MOCKUP_TAG } from "./mockup.js";
+import { naturalWidth, optionAttributes } from "./rendering.js";
 import { SessionLink } from "./session-link.js";
 
 export const CANVAS_TAG = "mockitdown-canvas";
@@ -440,11 +441,7 @@ export class CanvasElement extends Base {
 
   /** A read-only mockup's attributes: the fence options among the mockup's options, the canvas's appearance and bases. */
   #mockupAttributes(el: HTMLElement, options: Record<string, unknown>): void {
-    const want = new Map<string, string>();
-    for (const [key, value] of Object.entries(options)) {
-      if (!FENCE_OPTIONS.has(key) || value === null || value === undefined) continue;
-      want.set(key, typeof value === "string" ? value : String(value));
-    }
+    const want = optionAttributes(options);
     const appearance = this.getAttribute("appearance");
     if (appearance) want.set("appearance", appearance);
     for (const base of BASES) {
@@ -733,35 +730,6 @@ export class CanvasElement extends Base {
       this.#suppressClick = false;
     }, 0);
   }
-}
-
-/**
- * The natural width of a rendering in a shadow root, in its own CSS pixels: the width of one of its
- * cells' frames, the widest (the device width `--mkd-w`, or a fit frame's own width); null when it shows
- * no frame. With the appearance `both` the rendering has two cells, which the page stylesheet lays out
- * side by side within that width, each shrinking its frame to half of it (R-APP-003.C2), so a frame
- * keeps the footprint of a single rendering and covers no neighbour (#135). A fit frame is
- * `max-content` wide whatever its cell's width, so a frame narrowed to one cell measures the same again.
- */
-function naturalWidth(root: ShadowRoot | null): number | null {
-  const stage = root?.querySelector(".mkd-stage");
-  if (!stage) return null;
-  let widest: number | null = null;
-  for (const frame of stage.querySelectorAll<HTMLElement>(":scope > .mkd-cell > .mkd-frame")) {
-    const device = Number.parseFloat(frame.style.getPropertyValue("--mkd-w"));
-    const w = frame.dataset.fit === "true" || !Number.isFinite(device) ? fitWidth(frame) : device;
-    if (widest === null || w > widest) widest = w;
-  }
-  return widest;
-}
-
-/**
- * A fit frame's own width in layout pixels, unconstrained: the frame is `max-content` wide (page.css)
- * whatever its cell leaves it, so narrowing the canvas frame to one cell does not halve it on the next
- * measure; `offsetWidth` ignores the canvas's transform.
- */
-function fitWidth(frame: HTMLElement): number {
-  return frame.offsetWidth;
 }
 
 declare global {

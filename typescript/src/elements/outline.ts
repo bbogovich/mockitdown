@@ -27,7 +27,9 @@
  * `aria-current`, a default name `Mockup <n>` with `data-default-name` and a warning icon of part
  * `name-warning` whose title says that SpecItOut tools import mockups by name, R-TOOL-012.C9; a click on
  * a row, or Enter or Space on it, makes its mockup the active one through `session.setActive`,
- * R-TOOL-013.C1). The session is joined as the editor joins one (R-EDIT-006.C11): the nearest
+ * R-TOOL-013.C1) below an Add button (part `add-mockup`, C16), which dispatches a cancelable
+ * `mockitdown-new-mockup` and, unless a listener cancels it (the designer does, opening its template
+ * picker), adds a blank mockup. The session is joined as the editor joins one (R-EDIT-006.C11): the nearest
  * `mockitdown-designer`'s, else the host's `session` property, else one of its own over an empty
  * document, whose notifications it dispatches as DOM events (R-EDIT-006.C7, C8). The outline holds no
  * editing rule (A-WEB-5.K2).
@@ -61,6 +63,8 @@ export const OUTLINE_TAG = "mockitdown-outline";
 /** The attributes the outline observes: the base URL its mockups' imports resolve against. */
 export const OUTLINE_ATTRIBUTES: readonly string[] = ["import-base"];
 export { OUTLINE_INDENT, type OutlineRow } from "./outline-rows.js";
+/** The Add button's cancelable event (C16): not cancelled, the outline adds a blank mockup. */
+export const NEW_MOCKUP_EVENT = "mockitdown-new-mockup";
 /** Typed characters within this many milliseconds of each other form one search (C5). */
 const TYPEAHEAD_MS = 600;
 
@@ -124,6 +128,7 @@ export class OutlineElement extends Base {
       + `<p class="mkd-outline__readonly" part="readonly" role="status" hidden>${READ_ONLY_NOTE}</p>`
       + `<div class="mkd-outline__tree" role="tree" part="tree" aria-label="Elements" tabindex="0"></div></div>`
       + `<div class="mkd-outline__panel" role="tabpanel" id="panel-mockups" aria-labelledby="tab-mockups" part="mockups" hidden>`
+      + `<button type="button" class="mkd-outline__add" part="add-mockup" aria-label="Add mockup" title="Add a mockup"><span aria-hidden="true">+</span> Add</button>`
       + `<ul class="mkd-outline__mockups" role="list"></ul></div>`;
     this.#tree = this.#root.querySelector(".mkd-outline__tree");
     this.#treePanel = this.#root.querySelector("#panel-elements");
@@ -133,6 +138,7 @@ export class OutlineElement extends Base {
       tab.addEventListener("click", () => this.#showTab(tab.dataset.tab as "elements" | "mockups"));
       tab.addEventListener("keydown", (e) => this.#onTabKey(e));
     }
+    this.#mockupsPanel?.querySelector(".mkd-outline__add")?.addEventListener("click", (e) => this.#addMockup(e));
     const mockupList = this.#mockupsPanel?.querySelector("ul");
     mockupList?.addEventListener("click", (e) => this.#activateRow(e));
     mockupList?.addEventListener("keydown", (e) => {
@@ -210,6 +216,7 @@ export class OutlineElement extends Base {
         this.#current = null;
         this.#scheduler.schedule();
         this.#drawMockups();
+        this.#mockupsPanel?.querySelector('[aria-current="true"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
         break;
       case "rename":
         this.#drawMockups();
@@ -369,6 +376,13 @@ export class OutlineElement extends Base {
     // The list is redrawn on `active`: keep the focus on the row of the mockup made active.
     const again = this.#mockupsPanel?.querySelector<HTMLElement>(`[data-mockup="${CSS.escape(name)}"]`);
     if (e.type === "keydown") again?.focus();
+  }
+
+  /** C16: ask the host (the designer opens its template picker), else add a blank mockup. */
+  #addMockup(e: Event): void {
+    // Safari does not focus a clicked button: the focus the picker gives back when it closes.
+    (e.currentTarget as HTMLElement).focus({ preventScroll: true });
+    if (this.dispatchEvent(new CustomEvent(NEW_MOCKUP_EVENT, { bubbles: true, composed: true, cancelable: true }))) this.session.run("newMockup");
   }
 
   #showTab(tab: "elements" | "mockups"): void {

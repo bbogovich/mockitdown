@@ -6,8 +6,8 @@
  * (part `command-prompt`) that asks Wrap in Stack, Convert To… and Extract Component… for their name,
  * filled from `session.commandChoices`. The menu and the prompt hold no editing rule (A-WEB-5.K2): the
  * entries, their state and the choices come from the session, and every run goes to `session.run`, to
- * the designer's own paste, copy and cut, or to `designer.run` for New Section. Imports nothing from
- * designer.ts.
+ * the designer's own paste, copy and cut, or to `designer.run` for New Section and New Mockup (which opens
+ * the template picker, designer-templates.ts). Imports nothing from designer.ts.
  *
  *   ┌ Commands ─────────────┐
  *   │ Delete         Delete │   selection commands
@@ -69,7 +69,7 @@ export interface CommandsHost {
   session(): DesignSession;
   /** Whether the designer is in Preview mode. */
   previewing(): boolean;
-  /** Run a command as `designer.run` does (New Section opens the inline name field). */
+  /** Run a command as `designer.run` does (New Section opens the inline name field, New Mockup the template picker). */
   run(command: string, args?: CommandArgs): object;
   /** The designer's own copy, cut and paste, with its last copy and the clipboard (R-EDIT-008.C3, C14). */
   copy(): void;
@@ -437,7 +437,7 @@ export class DesignerCommands {
 }
 
 /** The element that has the focus, inside the shadow roots it is in. */
-function deepActive(): HTMLElement | null {
+export function deepActive(): HTMLElement | null {
   let a: Element | null = typeof document === "undefined" ? null : document.activeElement;
   while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement;
   return a instanceof HTMLElement ? a : null;

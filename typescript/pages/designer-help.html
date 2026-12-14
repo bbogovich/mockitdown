@@ -173,14 +173,33 @@
             of other frames; hold <kbd>Alt</kbd> to place it freely.</li>
           <li><strong>Rename a mockup</strong> by double-clicking its name: type, then <kbd>Enter</kbd>
             (<kbd>Esc</kbd> cancels). Names must be unique; the field says so when one is taken.</li>
-          <li><strong>New Mockup</strong> (in the Commands menu) adds an empty mockup called
-            <em>Mockup 1</em> (or the next free number) to the right of the active one and makes it active.
-            Rename it: the Mockups tab marks every <em>Mockup n</em> name with a warning, because other tools
-            find mockups by their name.</li>
+          <li><strong>Add a mockup</strong> with the <span class="ui">+ Add</span> button above the list in the
+            outline's <span class="ui">Mockups</span> tab, or with <strong>New Mockup</strong> in the Commands
+            menu. Both ask what to start from (see <em>Starting from a template</em> below).</li>
+          <li>A new mockup is called <em>Mockup 1</em> (or the next free number), stands to the right of the
+            active one and becomes active. Rename it: the Mockups tab marks every <em>Mockup n</em> name with a
+            warning, because other tools find mockups by their name.</li>
           <li><strong>Duplicate Mockup</strong> copies the active mockup, with all its settings, beside it as
             <em>name-copy</em>.</li>
           <li><strong>Delete Mockup</strong> removes the active mockup at once; the next one becomes active.
             Undo brings it back.</li>
+        </ul>
+        <h3>Starting from a template</h3>
+        <p>The <span class="ui">New mockup</span> window lists <strong>Blank</strong>, an empty stack, and then
+          ready-made layouts in the pack of the active mockup: first the pack's own screens, if it has any (make
+          a mockup of the <em>Phone app</em> active to see the iPhone, iPad and Mac ones), then the common ones,
+          such as a sign-in form, settings, a dashboard, a data table, a mail client or a calendar.</p>
+        <figure>
+          <img src="help/template-picker.png" width="860" height="600"
+            alt="The New mockup window: the list of templates with Dashboard with charts chosen, a preview of it beside the list, and the buttons Cancel and Create.">
+          <figcaption>The templates for the Dashboard's pack, with a preview of the chosen one.</figcaption>
+        </figure>
+        <ul>
+          <li>Click a template, or move with <kbd>↑</kbd> and <kbd>↓</kbd>, to see it beside the list; type the
+            start of its name to jump to it.</li>
+          <li><span class="ui">Create</span>, <kbd>Enter</kbd> or a double-click adds it as a mockup of your own:
+            change anything in it. One Undo removes it.</li>
+          <li><span class="ui">Cancel</span>, <kbd>Esc</kbd> or a click outside the window adds nothing.</li>
         </ul>
         <p>With nothing selected, the properties panel shows the active mockup's own settings: its pack, device,
           width, height, appearance, title, caption and Elements table.</p>
@@ -350,7 +369,7 @@
             <tr data-command="unwrap"><td>Unwrap</td><td><kbd>Mod+Shift+G</kbd></td><td>Replaces the selected container by its children.</td></tr>
             <tr data-command="convert"><td>Convert To…</td><td>—</td><td>Turns the element into another of the same kind.</td></tr>
             <tr data-command="extractComponent"><td>Extract Component…</td><td>—</td><td>Makes the selection a reusable component.</td></tr>
-            <tr data-command="newMockup" class="group-start"><td>New Mockup</td><td>—</td><td>Adds an empty mockup beside the active one.</td></tr>
+            <tr data-command="newMockup" class="group-start"><td>New Mockup</td><td>—</td><td>Adds a mockup beside the active one, blank or from a <a href="#mockups">template</a>.</td></tr>
             <tr data-command="duplicateMockup"><td>Duplicate Mockup</td><td>—</td><td>Copies the active mockup.</td></tr>
             <tr data-command="deleteMockup"><td>Delete Mockup</td><td>—</td><td>Removes the active mockup.</td></tr>
             <tr data-command="newSection" class="group-start"><td>New Section</td><td>—</td><td>Adds a section around the active mockup and asks for its name.</td></tr>

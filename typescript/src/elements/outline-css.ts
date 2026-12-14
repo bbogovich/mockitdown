@@ -42,7 +42,10 @@ export const OUTLINE_CSS = `:host([hidden]){display:none}
 .mkd-outline__row--drop-refused{--mkd-drop-color:var(--mkd-drop-refused-color,#d93025)}
 .mkd-outline__tree--drop-end{box-shadow:inset 0 -2px 0 var(--mkd-drop-color,#2f80ed)}
 .mkd-outline__tree--drop-end.mkd-outline__tree--drop-refused{--mkd-drop-color:var(--mkd-drop-refused-color,#d93025)}
-.mkd-outline__mockups{list-style:none;margin:0;padding:4px;overflow:auto}
+.mkd-outline__add{flex:none;align-self:flex-start;margin:4px 4px 0;font:inherit;color:inherit;background:none;border:1px solid var(--mkd-outline-border,#d0d0d7);border-radius:5px;padding:1px 10px;cursor:pointer}
+.mkd-outline__add:hover{background:var(--mkd-outline-hover-background,rgba(47,128,237,.12))}
+.mkd-outline__add:focus-visible{outline:2px solid var(--mkd-selection-color,#ff8a00);outline-offset:1px}
+.mkd-outline__mockups{flex:1 1 auto;min-height:0;list-style:none;margin:0;padding:4px;overflow:auto}
 .mkd-outline__mockup{padding:2px 8px;border-radius:5px;cursor:pointer}
 .mkd-outline__mockup:focus-visible{outline:2px solid var(--mkd-selection-color,#ff8a00);outline-offset:-2px}
 .mkd-outline__mockup[data-default-name]{display:flex;align-items:center;gap:6px}

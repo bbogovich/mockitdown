@@ -483,7 +483,7 @@ export class DesignSession {
   /**
    * Run a command by its name (C8) with its arguments: `{name}` for wrap (default {@link WRAP_DEFAULT}),
    * convert and extractComponent, `{text}` for paste, `{mockup}` for duplicateMockup and deleteMockup
-   * (newMockup takes none: a `VStack`), `{name}` for newSection and `{section}` for deleteSection
+   * (newMockup: `{code, options}`, else a `VStack`), `{name}` for newSection and `{section}` for deleteSection
    * (R-TOOL-014.C13). Returns what the command's method returns; copy returns
    * `{text}`. An unknown name is refused.
    */
@@ -501,7 +501,7 @@ export class DesignSession {
       case "unwrap": return this.unwrap();
       case "convert": return this.convert(a.name as string);
       case "extractComponent": return this.extractComponent(a.name as string);
-      case "newMockup": return this.newMockup();
+      case "newMockup": return this.newMockup(a.code, a.options);
       case "duplicateMockup": return this.duplicateMockup(a.mockup);
       case "deleteMockup": return this.deleteMockup(a.mockup);
       case "newSection": return this.newSection(a.name as string);
