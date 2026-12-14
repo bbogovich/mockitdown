@@ -42,24 +42,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 
 from mockitdown import RenderOptions, render  # noqa: E402
 from mockitdown.packs import registry  # noqa: E402
+from pack_groups import KITS, RETRO, WIREFRAME  # noqa: E402
 
 OUT = ROOT / "examples" / "site" / "docs" / "reference"
 JSON_OUT = ROOT.parent / "shared" / "reference"
 
-# Framework packs in the order of the example site's menus; packs not listed follow alphabetically.
-KITS = ["fluent", "gtk", "qt", "avalonia", "kde-plasma",
-        "mui", "angular-material", "sapui5", "bootstrap", "shadcn", "antd", "tailwind", "carbon", "primer",
-        "vuetify", "prime", "slds", "atlassian",
-        "swiftui", "android", "newton", "palm", "wince", "blackberry"]
-WIREFRAME = ["sketch"]  # alternative wireframe looks of the core vocabulary, listed after Core
 KIND_TITLES = {"desktop": "Desktop", "web": "Web", "mobile": "Mobile"}
-# Retro packs in chronological order of the version they imitate (as in the example site's nav).
-RETRO = ["nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-classic", "gem", "win1", "geos", "news", "win2", "amiga", "gsos", "nextstep", "riscos",
-         "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista"]
 
 STR = {"label": "Label", "title": "Title", "text": "Text", "content": "Content", "name": "Ana Lima",
        "message": "Message", "placeholder": "Placeholder", "header": "Header", "subtitle": "Subtitle",
@@ -344,6 +336,7 @@ def groups() -> list[tuple[str, list[str]]]:
     retro = [i for i in RETRO if i in ids]
     wire = [i for i in WIREFRAME if i in ids]
     rest = [i for i in ids if i not in retro and i not in wire and i != "base"]
+    # A pack no group of pack_groups.py lists yet follows alphabetically.
     kits = [i for i in KITS if i in rest] + sorted(i for i in rest if i not in KITS)
     out = [("Core", ["base"])] + ([("Wireframe", wire)] if wire else [])
     out += [(t, [i for i in kits if kind(reg.get(i)) == k]) for k, t in KIND_TITLES.items()]

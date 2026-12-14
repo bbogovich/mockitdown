@@ -9,18 +9,21 @@ import unittest
 from tests.helpers import ROOT  # noqa: F401  (puts src on sys.path)
 from tests.retro_helpers import SHARED, _pack_json
 from mockitdown import RenderOptions, render
+from pack_groups import SYSTEM_PACKS
+
+#: Packs whose full desktop is built ahead of their other examples.
+DESKTOP_ONLY = ()
+#: Packs whose desktop with running applications (R-PACK-008.C10) is not built yet.
+NOT_RUNNING = ()
 
 
 class SystemExamplesTests(unittest.TestCase):
     """R-PACK-008 TC-2 step 1 (C10): a full desktop and at least two application mimics per system pack.
 
-    Each pack issue of R-PACK-008.C8 adds its pack to PACKS."""
+    The packs are the operating systems of tools/pack_groups.py; one not finished yet is named as an exception."""
 
-    PACKS = ("nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "news", "amiga", "nextstep", "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm", "wince", "blackberry", "fluent", "swiftui", "android", "gtk", "kde-plasma")
-    #: Packs whose full desktop is built ahead of their other examples.
-    DESKTOP_ONLY = ()
-    #: Packs whose desktop with running applications is built (R-PACK-008.C10).
-    RUNNING = ("nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-classic", "gsos", "win1", "win2", "gem", "geos", "news", "amiga", "nextstep", "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm", "wince", "blackberry", "fluent", "swiftui", "android", "gtk", "kde-plasma")
+    PACKS = tuple(p for p in SYSTEM_PACKS if p not in DESKTOP_ONLY)
+    RUNNING = tuple(p for p in SYSTEM_PACKS if p not in DESKTOP_ONLY + NOT_RUNNING)
 
     #: A pack that imitates several systems has a desktop or home screen of each (C39): the prefixes of their ids.
     SYSTEMS = {"swiftui": ("swiftui-mac", "swiftui-iphone", "swiftui-ipad")}
@@ -52,13 +55,13 @@ class SystemExamplesTests(unittest.TestCase):
                     self.assertIn(f"{system}-running", ids)
 
     def test_a_full_desktop(self):
-        for pid in self.PACKS + self.DESKTOP_ONLY:
+        for pid in SYSTEM_PACKS:
             with self.subTest(pack=pid):
                 for system in self.SYSTEMS.get(pid, (pid,)):
                     self.assertIn(f"{system}-desktop", [p["id"] for p in self._entries(pid)])
 
     def test_files_import_only_the_pack(self):
-        for pid in self.PACKS + self.DESKTOP_ONLY:
+        for pid in SYSTEM_PACKS:
             modules = set(_pack_json(pid)["modules"])
             for entry in self._entries(pid):
                 with self.subTest(pattern=entry["id"]):
@@ -67,7 +70,7 @@ class SystemExamplesTests(unittest.TestCase):
                     self.assertLessEqual(set(imported), modules)
 
     def test_render_without_errors(self):
-        for pid in self.PACKS + self.DESKTOP_ONLY:
+        for pid in SYSTEM_PACKS:
             for entry in self._entries(pid):
                 with self.subTest(pattern=entry["id"]):
                     src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")

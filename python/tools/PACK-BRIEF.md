@@ -66,6 +66,10 @@ Read these first (they are the contract):
    (`struct X: View { … }`) imported by your page with `import "<id>/<file>"` (import root is
    `docs/mockups`). Show the extension mechanism off: a custom row, card or toolbar used several times.
 
+The lead lists the pack: its id once in `python/tools/pack_groups.py`, at its place in RETRO, DESKTOP, WEB or
+MOBILE (in DESKTOP and MOBILE with what it imitates: a toolkit, a modern system or a period system), and its page
+in `mkdocs.yml`. The Reference menus and the tests take their pack lists from that module.
+
 Do NOT edit anything else: not the core (`python/src/mockitdown/*.py`, `render/`, `syntax/`, base pack,
 page.css), not tests, not mkdocs.yml, not other packs. Other agents work in the same tree right now.
 If the core blocks you (a role lacks an attribute, a bug, a missing role), work around it in your

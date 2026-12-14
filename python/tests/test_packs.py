@@ -9,6 +9,7 @@ from tests.helpers import render  # noqa: F401  (puts src on sys.path)
 from mockitdown.packs import BUILTIN_DIR, PackRegistry
 from mockitdown.render.html import Renderer
 from mockitdown import stylesheet
+from pack_groups import LISTED
 
 SHARED_PACKS = Path(__file__).resolve().parents[2] / "shared" / "packs"
 #: R-PACK-018.C9: the length of a duplicated run of stylesheet lines.
@@ -169,15 +170,9 @@ class PackTests(unittest.TestCase):
         self.assertGreater(len(css), 1000)
 
 
-#: R-PACK-008: the shipped packs by clause.
-FRAMEWORK_PACKS = {"base", "swiftui", "fluent", "mui", "angular-material", "sapui5", "bootstrap", "shadcn", "antd",
-                   "tailwind", "carbon", "primer", "vuetify", "prime", "slds", "atlassian", "sketch", "android", "gtk", "qt", "avalonia",
-                   "kde-plasma"}                                                                   # C1
-RETRO_PACKS = {"nls", "xerox-star", "lisa", "mac-classic", "win1", "win2", "gsos", "nextstep", "win31", "win95",
-               "macos9", "cde", "aqua", "winxp", "vista"}                                          # C7
+#: R-PACK-008: the listed packs (C1, C7, C8) are those of tools/pack_groups.py; the hidden ones are named here.
+LISTED_PACKS = set(LISTED)
 EASTER_EGGS = {"lcars", "phosphor", "hologram"}                                                    # C7
-LATER_PACKS = {"gem", "geos", "amiga", "riscos", "irix", "beos", "newton", "palm", "wince", "blackberry",
-               "xerox-alto", "perq", "visi-on", "news"}  # C8, one issue each
 
 
 class ShippedPackTests(unittest.TestCase):
@@ -195,10 +190,9 @@ class ShippedPackTests(unittest.TestCase):
 
     def test_shipped_packs(self):  # TC-1 step 1 (C1, C6, C7, C8)
         built = set(PackRegistry().ids())
-        self.assertLessEqual(built, FRAMEWORK_PACKS | RETRO_PACKS | EASTER_EGGS | LATER_PACKS, "a pack no clause names")
-        self.assertLessEqual(FRAMEWORK_PACKS | RETRO_PACKS | EASTER_EGGS, built)
+        self.assertEqual(built, LISTED_PACKS | EASTER_EGGS, "a pack not listed, or a listed pack not built")
         listed = self.packs()
-        self.assertEqual({r["id"] for r in listed}, FRAMEWORK_PACKS | RETRO_PACKS | (LATER_PACKS & built))
+        self.assertEqual({r["id"] for r in listed}, LISTED_PACKS)
         everything = self.packs("--all")
         self.assertEqual({r["id"] for r in everything} - {r["id"] for r in listed}, EASTER_EGGS)
         for row in everything:

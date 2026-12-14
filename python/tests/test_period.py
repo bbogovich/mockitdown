@@ -16,13 +16,9 @@ from pathlib import Path
 from tests.helpers import ROOT, render  # noqa: F401  (puts src on sys.path)
 from mockitdown import RenderOptions
 from mockitdown.packs import PackRegistry
+from pack_groups import MODERN, PERIOD
 
 PACKS = ROOT.parent / "shared" / "packs"
-#: R-PACK-008.C12: the operating-system packs; C1 exempts the modern ones (ADR-25.C2).
-OS_PACKS = ("nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-classic", "gem", "win1", "geos", "news", "win2", "amiga", "gsos", "nextstep",
-            "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista", "newton", "palm",
-            "wince", "blackberry")
-MODERN = ("swiftui", "android", "fluent", "gtk", "kde-plasma")
 #: Packs whose period is declared by their own issue (#108-#123) or that are not shipped yet (#67-#74).
 PENDING: set[str] = set()
 IMAGERY = {"dither-1bit", "dither-palette", "placeholder", "photo"}
@@ -83,48 +79,23 @@ class PeriodDeclarationTests(unittest.TestCase):
 
     def test_os_packs_declare_a_well_formed_period(self):
         shipped = set(PackRegistry().ids())
+        due = [pid for pid in PERIOD if pid not in PENDING]
+        self.assertEqual([pid for pid in due if pid not in shipped], [])
         errors = []
-        for pid in OS_PACKS:
-            if pid not in shipped or pid in PENDING:
-                continue
+        for pid in due:
             errors += check_period(pid, json.loads((PACKS / pid / "pack.json").read_text(encoding="utf-8")))
         self.assertEqual(errors, [])
-        self.assertIn("win1", shipped - PENDING)
-        self.assertIn("gem", shipped - PENDING)
-        self.assertIn("geos", shipped - PENDING)
-        self.assertIn("riscos", shipped - PENDING)
-        self.assertIn("beos", shipped - PENDING)
-        self.assertIn("newton", shipped - PENDING)
-        self.assertIn("palm", shipped - PENDING)
-        self.assertIn("wince", shipped - PENDING)
-        self.assertIn("blackberry", shipped - PENDING)
-        self.assertIn("xerox-alto", shipped - PENDING)
-        self.assertIn("perq", shipped - PENDING)
-        self.assertIn("xerox-star", shipped - PENDING)
-        self.assertIn("lisa", shipped - PENDING)
-        self.assertIn("visi-on", shipped - PENDING)
-        self.assertIn("mac-classic", shipped - PENDING)
-        self.assertIn("news", shipped - PENDING)
-        self.assertIn("win2", shipped - PENDING)
-        self.assertIn("amiga", shipped - PENDING)
-        self.assertIn("nextstep", shipped - PENDING)
-        self.assertIn("win31", shipped - PENDING)
-        self.assertIn("irix", shipped - PENDING)
-        self.assertIn("win95", shipped - PENDING)
-        self.assertIn("macos9", shipped - PENDING)
-        self.assertIn("cde", shipped - PENDING)
-        self.assertIn("aqua", shipped - PENDING)
-        self.assertIn("winxp", shipped - PENDING)
-        self.assertIn("vista", shipped - PENDING)
 
     def test_every_declared_period_is_well_formed(self):
-        errors = []
+        errors, declared = [], set()
         for d in sorted(PACKS.iterdir()):
             if (d / "pack.json").is_file():
                 raw = json.loads((d / "pack.json").read_text(encoding="utf-8"))
                 if "period" in raw:
+                    declared.add(d.name)
                     errors += check_period(d.name, raw)
         self.assertEqual(errors, [])
+        self.assertLessEqual(declared, set(PERIOD), "listed in pack_groups.py as no period system")
 
     def test_modern_packs_have_no_period(self):  # ADR-25.C2
         for pid in MODERN:

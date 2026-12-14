@@ -5,14 +5,11 @@ import re
 import unittest
 
 from tests.helpers import ROOT
+from pack_groups import DESKTOP, MOBILE, RETRO, WEB
 
 MKDOCS = ROOT / "examples" / "site" / "mkdocs.yml"
 GALLERY = "https://bbogovich.github.io/mockitdown/gallery/"
 DESIGNER = "https://bbogovich.github.io/mockitdown/designer/"
-#: R-PACK-008.C9: the Retro group by the year each system first appeared, and the Mobile group.
-RETRO_ORDER = ["nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-classic", "gem", "win1", "geos", "news", "win2", "amiga", "gsos", "nextstep",
-               "riscos", "win31", "irix", "win95", "beos", "macos9", "cde", "aqua", "winxp", "vista"]
-MOBILE_ORDER = ["swiftui", "android", "newton", "palm", "wince", "blackberry"]
 TABS = ["User guide", "Designer", "Gallery", "Definition", "Specification", "Implementation", "Reference"]
 
 
@@ -54,7 +51,7 @@ class TestSiteNav(unittest.TestCase):
         index = json.loads((ROOT.parent / "shared" / "reference" / "index.json").read_text(encoding="utf-8"))
         groups = {g["title"]: g["packs"] for g in index["groups"]}
         ref = self.text.split("  - Reference:\n", 1)[1]
-        for title, order in (("Retro", RETRO_ORDER), ("Mobile", MOBILE_ORDER)):
+        for title, order in (("Retro", RETRO), ("Mobile", MOBILE)):
             with self.subTest(group=title):
                 expected = [p for p in order if p in built]
                 self.assertEqual(groups[title], expected)
@@ -62,6 +59,12 @@ class TestSiteNav(unittest.TestCase):
                 section = section[:re.search(r"^      - |^  #|\Z", section, re.M).start()]
                 pages = re.findall(r"reference/([\w-]+)\.md", section)
                 self.assertEqual(pages, expected)
+        # The pages of the User guide, whose entries are written by hand, stand in the same order.
+        guide = self.text.split("  - User guide:\n", 1)[1].split("\n  - ", 1)[0]
+        for title, order in (("Desktop", DESKTOP), ("Web", WEB), ("Mobile", MOBILE), ("Retro", RETRO)):
+            with self.subTest(guide=title):
+                section = re.split(r"^    - ", guide.split(f"    - {title}:\n", 1)[1], maxsplit=1, flags=re.M)[0]
+                self.assertEqual(re.findall(r"(?:packs|retro)/([\w-]+)\.md", section), [p for p in order if p in built])
 
     def test_tabs_are_enabled_and_sticky(self):
         features = re.findall(r"^    - (\S+)$", self.text.split("palette:")[0], re.M)
