@@ -4,8 +4,8 @@ title: A tagged release
 verifies: [C1, C2, C3, C5, C6, C7]
 ---
 
-Run by the issue that adds the workflow, after merging, with the release flow of the project's
-instructions:
+Steps 1 and 2 run in `npm test`. Steps 3 and 4 run at the first TypeScript release, with the release
+procedure of `typescript/README.md`:
 
 1. `.github/workflows/release-ts.yml` triggers on `push: tags: ["ts-v*"]` only, and `release.yml`'s
    `v*` does not match `ts-v0.1.0` (checked by reading both files; a unit test in

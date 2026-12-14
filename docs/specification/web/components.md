@@ -1,8 +1,8 @@
 ---
 title: "Web components"
-spec_version: 0.19.12
+spec_version: 0.23.3
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: WEB.1
 ---
 
@@ -238,8 +238,8 @@ repository's other commits (the Python variant, its tools and site) do not chang
 
 **R-WEB-007.TC-1 — A tagged release**
 
-Run by the issue that adds the workflow, after merging, with the release flow of the project's
-instructions:
+Steps 1 and 2 run in `npm test`. Steps 3 and 4 run at the first TypeScript release, with the release
+procedure of `typescript/README.md`:
 
 1. `.github/workflows/release-ts.yml` triggers on `push: tags: ["ts-v*"]` only, and `release.yml`'s
    `v*` does not match `ts-v0.1.0` (checked by reading both files; a unit test in
@@ -279,6 +279,7 @@ file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/
 
 | Version | Date | Change |
 |---|---|---|
+| 0.23.3 | 2026-12-14 | as built (#63): TC-1 steps 3 and 4 run at the first TypeScript release, with the README's release procedure |
 | 0.19.12 | 2026-11-29 | as built (#75): C15 the invalid-map error comes before the render's diagnostics, in an error box above the rendering; TC-5 served by a Playwright route, the attribute case added; as built (#75): C6 the registered components are looked up first for a path not beginning with ./ or ../, each candidate read from them and then import_resolver; TC-6 automated in evaluate.test.ts; prose on the import map |
 | 0.13.8 | 2026-11-28 | as built (#29): TC-5 names reference.test.ts |
 | 0.12.15 | 2026-11-27 | as built (#63): C6 release notes list the commits since the previous ts-v tag that change typescript/ or shared/ |
@@ -294,6 +295,7 @@ file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/
 | 0.6.6 | 2026-11-25 | as built (#6): C2 drops the script's first and last blank lines before dedenting; C3 adds window; C6 bubbling composed event with detail.diagnostics; C8 rendered resolves at once when up to date and never rejects; C10 empty boolean attribute is true; C11 fence errors for invalid attributes, other attributes ignored; C12 error box of code element when the element cannot render; TCs name mockup.spec.mjs; reviewed against R-WEB-001@0.6.4 |
 | 0.6.4 | 2026-11-25 | as built (#4): C14 asset_base option joins local image paths; C15 no asset base reports the Python not-found warning and the placeholder; C16 RenderResult (html, diagnostics, packs, screen) and check; TC-4 |
 | 0.6.3 | 2026-11-25 | as built (#3): C8 includes <name>.diag.json (R-REPO-004.C7, 0.6.2 reviewed); C10 imports with no paths try the path as written; C11 imported diagnostics name the normalised path; C12 Python option names; C13 dist/shared/manifest.json |
+| 0.19.12 | 2026-11-29 | as built (#75): C15 the invalid-map error comes before the render's diagnostics, in an error box above the rendering; TC-5 served by a Playwright route, the attribute case added; as built (#75): C6 the registered components are looked up first for a path not beginning with ./ or ../, each candidate read from them and then import_resolver; TC-6 automated in evaluate.test.ts; prose on the import map |
 | 0.13.8 | 2026-11-28 | as built (#29): TC-5 names reference.test.ts |
 | 0.12.15 | 2026-11-27 | as built (#63): C6 release notes list the commits since the previous ts-v tag that change typescript/ or shared/ |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
