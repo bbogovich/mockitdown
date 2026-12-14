@@ -1,8 +1,8 @@
 ---
 title: "Model"
-spec_version: 0.14.0
+spec_version: 0.24.6
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: MODEL.1
 ---
 
@@ -111,6 +111,11 @@ erDiagram
     dict params
     str title
   }
+  ColourRecipe {
+    dict hues
+    dict colours
+    dict shadows
+  }
   Module {
     str source
     list imports
@@ -154,6 +159,7 @@ erDiagram
   DesignDocument ||--o{ DesignMockup : "mockups"
   Pack ||--|o Pack : "parent"
   Pack ||--o{ ElementDef : "elements"
+  ColourRecipe ||--|o Pack : "pack"
   View ||--|o ElementDef : "definition"
   View ||--o{ Modifier : "modifiers"
   Screen ||--o{ View : "views"
@@ -429,6 +435,23 @@ A `.mkdesign` file (R-EDIT-005). The fields are listed in the order the module w
 
 ---
 
+#### M-PACK-4 — ColourRecipe
+
+A pack whose colours are its own approximations of a design system's (ADR-26.D5) does not hold colours chosen one by one: a few base hues are chosen by eye, and every token is a hue at a step of one lightness ladder, so no token is tuned on its own. `python/tools/pack_colours.py` computes the tokens from the recipe and writes them into the pack's `pack.json`; its `--check` lists the tokens that differ. Contrast is tested, not computed: the pack tests call `contrast()`. Two packs have a recipe, `slds` and `atlassian`.
+
+**Level.** entity
+
+| | Statement |
+|---|---|
+| F1 | hues: dict · the base hues — name → (OKLCH hue angle in degrees, chroma) |
+| F2 | colours: dict — token name → (light colour, dark colour), each `white`, `black` or `<hue>-<step>`, with `/<opacity in percent>` when not opaque |
+| F3 | shadows: dict — `light` and `dark` → (base colour, low opacity, ring opacity), from which `shadow-1` to `shadow-4` are `0 n 3n` over `0 0 n` (pixels, n = 1 to 4) |
+| R1 | pack: → M-PACK-1 (0..1) — the recipe is held in `RECIPES` of `python/tools/pack_colours.py` under the pack's id and writes the matching tokens of that pack (F9) |
+| I1 | Every step MUST be one of the ladder `STEPS` (20, 25, 30, 36, 44, 50, 55, 64, 72, 80, 88, 93, 97, in percent of OKLCH lightness). |
+| I2 | A shade's chroma MUST be the hue's own up to 70 % lightness and fall in a straight line to none at white, reduced where sRGB cannot show it. |
+
+---
+
 #### M-EDIT-2 — DesignMockup
 
 One named mockup of a design document (R-EDIT-005, R-TOOL-012).
@@ -464,6 +487,7 @@ A minimal change to a mockup's code, returned by the edit API (R-EDIT-002) and c
 
 | Version | Date | Change |
 |---|---|---|
+| 0.24.6 | 2026-12-14 | New M-PACK-4: ColourRecipe |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |
 | 0.13.11 | 2026-11-28 | as built (#32): F7 reads |
@@ -472,6 +496,7 @@ A minimal change to a mockup's code, returned by the edit API (R-EDIT-002) and c
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.0 | 2026-11-26 | New M-EDIT-3: TextEdit; New M-EDIT-2: DesignMockup; element rules and types overrides: F7, F8 (ING-1); New M-EDIT-1: DesignDocument; node and derived ordinals: F11, F12 (ING-1); render option edit: F22 (ING-1) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |
 | 0.13.11 | 2026-11-28 | as built (#32): F7 reads |
 | 0.13.7 | 2026-11-28 | as built (#28): F6 title, the role's name in a refusal; the root entry holds only accepts |

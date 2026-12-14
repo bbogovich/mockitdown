@@ -13,6 +13,7 @@ constrained_by: [A-SYN-1]
 decisions: [ADR-2]
 reverse_engineered: true
 hash: cbe8b18acc6b
+pins: [specification@0.24.6]
 ---
 
 C1: The lexer MUST accept mockitdown source as Unicode text and report positions as 1-based line and column numbers.

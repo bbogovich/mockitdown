@@ -13,6 +13,7 @@ constrained_by: [A-REND-3]
 decisions: [ADR-7]
 reverse_engineered: true
 hash: e9398d2a09fc
+pins: [specification@0.24.6]
 ---
 
 C1: The style builder MUST translate the rendered layout modifiers into inline styles: `padding` (default 16 points, with edge sets such as `.horizontal`), `frame` (width, height, min/max sizes, `.infinity`, alignment), `offset` and `zIndex`.

@@ -13,6 +13,7 @@ constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
 hash: 4f1dd75ac94a
 refs: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
+pins: [specification@0.24.6]
 ---
 
 C1: The pack `win1` (R-PACK-008.C7) MUST keep its identity, modules, elements and tiled-window layout, and MUST change its light appearance to the Windows 1.0 default EGA colour scheme of SRC-18#image1; its `framework` key MUST say "EGA 16 colours, default colour scheme".

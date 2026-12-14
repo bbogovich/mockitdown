@@ -13,6 +13,7 @@ constrained_by: [A-REND-1, A-REND-2]
 decisions: [ADR-5]
 reverse_engineered: true
 hash: 11095a6d95d9
+pins: [specification@0.24.6]
 ---
 
 C1: Rendered mockups MUST be static: controls MUST be non-interactive elements carrying ARIA roles (`button`, `switch`, `checkbox`, `radio`, `textbox`, `link`, …) and MUST NOT require JavaScript.

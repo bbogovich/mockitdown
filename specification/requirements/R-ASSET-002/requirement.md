@@ -13,6 +13,7 @@ constrained_by: [A-ASSET-1]
 decisions: [ADR-9]
 reverse_engineered: true
 hash: 8a33bf00a3d8
+pins: [specification@0.24.6]
 ---
 
 C1: The asset resolver MUST search a local reference, with any `?query` or `#fragment` removed, relative to the directory of the file the block came from (when known), then relative to each configured asset directory (`asset_paths`) in order, and MUST use the first existing file.

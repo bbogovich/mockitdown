@@ -1,8 +1,8 @@
 ---
 title: "Shared stylesheet rules"
-spec_version: 0.12.12
+spec_version: 0.24.6
 status: draft
-updated: 2026-11-27
+updated: 2026-12-14
 page_id: PACK.4
 ---
 
@@ -64,6 +64,8 @@ as its step 3 says); every capture was identical.
 
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
+
+**As built (audit 2026-12-14).** Besides the platform partials (`android-system`, `apple-system`, `gnome-system`, `plasma-system`, `material3`, `mac-1bit`, `one-bit`, `crt`, `win-button`), `shared/packs/_partials/` holds `own-palette.css`, which `slds` and `atlassian` include (#154, #155): the rules by which text in a named colour takes the ink token of its hue, a rating the star's, and text in the accent colour the link token, so that the packs whose colours are their own (ADR-26.D5, M-PACK-4) keep their contrast; R-PACK-034.C10 and the matching clause of R-PACK-035 state the obligation. `slds-icons.css` is written by `python/tools/gen_slds_icons.py` (A-TOOLS-1).
 
 **R-PACK-018.TC-1 — Partials resolved by both builds**
 
@@ -142,11 +144,13 @@ Run once by the issue that moves rules, and again by any later issue that moves 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.24.6 | 2026-12-14 | as built (audit 2026-12-14): the own-palette partial; audit 2026-12-14: wording |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.5 | 2026-11-27 | as built: TC-2 names the measure's own test, TC-3 its configuration, MIGRATION_PACKS and the capture of packs the gallery does not list; prose names the partials #55 wrote (#55); prose: the as-built paragraph counts the four partials (#55) |
 | 0.12.4 | 2026-11-27 | prose names the as-built C6 and C8 details; re-checked against ADR-17 (#54) |
 | 0.12.2 | 2026-11-27 | as built (#54): C6 also fails an @import that shares its line; C8 refuses an @import outside comments only; TC-1 names the tests, the fixture's expected copies and dist/shared/packs/ for step 4 |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.12.5 | 2026-11-27 | as built: TC-2 names the measure's own test, TC-3 its configuration, MIGRATION_PACKS and the capture of packs the gallery does not list; prose names the partials #55 wrote (#55); prose: the as-built paragraph counts the four partials (#55) |
 | 0.12.4 | 2026-11-27 | prose names the as-built C6 and C8 details; re-checked against ADR-17 (#54) |
 | 0.12.2 | 2026-11-27 | as built (#54): C6 also fails an @import that shares its line; C8 refuses an @import outside comments only; TC-1 names the tests, the fixture's expected copies and dist/shared/packs/ for step 4 |

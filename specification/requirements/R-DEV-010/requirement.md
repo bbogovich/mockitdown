@@ -12,6 +12,7 @@ realizes: [F-10]
 constrained_by: [A-REND-2]
 requires: [R-DEV-001]
 hash: 8503d2d02373
+pins: [specification@0.24.6]
 ---
 
 C1: The `swiftui` pack MUST draw `phone` forms in iOS 26 chrome (status bar with time, Dynamic Island, cellular, Wi-Fi and battery; home indicator), `tablet` forms in iPadOS 26 chrome (status bar with time and date, Wi-Fi, battery percentage; home indicator) and `desktop` and `wide` forms in macOS 26 chrome.

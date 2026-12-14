@@ -13,6 +13,7 @@ realizes: [F-20]
 requires: [R-TOOL-012, R-TOOL-002]
 constrained_by: [A-WEB-5]
 refs: [F-20, R-EDIT-006, R-EDIT-009, R-TOOL-012]
+pins: [specification@0.24.6]
 ---
 
 C1: A click on a frame, or a click, Enter or Space on a row of the Mockups list, MUST make its mockup the active one through `session.setActive`, clear the selection and notify `active` (R-EDIT-006.C5).

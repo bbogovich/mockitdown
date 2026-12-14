@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.24.6 | 2026-12-14 | `ARCH.1`, `ARCH.3`, `MODEL.1`, `PACK.1`, `PACK.4`, `REPO.1` | Specification audit 2026-12-14 (#163): A-TOOLS-1, M-PACK-4, as-built clarifications, recorded gap on R-PACK-008 |
 | 0.24.5 | 2026-12-14 | `PACK.5` | Each colour channel of a dithered picture has its own step (#156) |
 | 0.24.4 | 2026-12-14 | `REND.1` | Where a framed shape stands in its stack (#157) |
 | 0.24.3 | 2026-12-14 | `PACK.1`, `PACK.5`, `WEB.2`, `WEB.3` | as built (#158): the examples of android, kde-plasma and atlassian hold in a Linux reader's wider letters, and are measured in them |

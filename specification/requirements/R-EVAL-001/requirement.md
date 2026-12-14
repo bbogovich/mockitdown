@@ -12,6 +12,7 @@ realizes: [F-2, F-12]
 constrained_by: [A-EVAL-1, A-DIAG-1]
 reverse_engineered: true
 hash: 360b9029e107
+pins: [specification@0.24.6]
 ---
 
 C1: The evaluator MUST turn a parsed module into a screen — the list of top-level views, the selected pack, the directive metadata and the names of the components used — and MUST NOT raise for any semantic problem.

@@ -13,6 +13,7 @@ realizes: [F-21]
 requires: [R-EDIT-002]
 constrained_by: [A-WEB-1, ADR-21]
 refs: [R-EDIT-001, R-EDIT-002]
+pins: [specification@0.24.6]
 ---
 
 C1: The operation `setArgument` MUST take a view node, a label (or `null` and a position for a positional argument) and the code of a value, or `null` to remove the argument, and add, replace or remove that argument of the node's call.

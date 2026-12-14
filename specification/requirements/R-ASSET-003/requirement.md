@@ -13,6 +13,7 @@ constrained_by: [A-ASSET-1]
 decisions: [ADR-9]
 reverse_engineered: true
 hash: 96e48adcb3b6
+pins: [specification@0.24.6]
 ---
 
 C1: While embedding is on (`embed_assets`, default on), the asset resolver MUST return a found local image as a `data:<mime>;base64,…` URI.

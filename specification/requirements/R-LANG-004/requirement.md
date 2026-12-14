@@ -13,6 +13,7 @@ constrained_by: [A-SYN-2]
 decisions: [ADR-2, ADR-10]
 reverse_engineered: true
 hash: 6635d6616b5a
+pins: [specification@0.24.6]
 ---
 
 C1: The parser MUST parse `struct Name [: Proto, …] { … }`, optionally preceded by attributes (`@Attr`, `@Attr(…)`) and access or `static` modifiers, as a struct declaration; the conformance list MUST be recorded and otherwise ignored.

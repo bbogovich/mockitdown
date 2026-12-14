@@ -13,6 +13,7 @@ constrained_by: [A-PACK-1]
 decisions: [ADR-4]
 reverse_engineered: true
 hash: ce520762daa0
+pins: [specification@0.24.6]
 ---
 
 C1: A pack MUST be a directory named by its identifier holding `pack.json` (UTF-8 JSON) and, optionally, `pack.css`.

@@ -13,6 +13,7 @@ constrained_by: [A-API-1]
 decisions: [ADR-12]
 reverse_engineered: true
 hash: abbe874c95dd
+pins: [specification@0.24.6]
 ---
 
 C1: The core package (language, evaluation, packs, rendering, stylesheets, assets, icons, CLI) MUST have no runtime dependencies outside the Python standard library.

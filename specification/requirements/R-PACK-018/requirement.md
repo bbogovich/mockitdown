@@ -2,8 +2,8 @@
 id: R-PACK-018
 title: Stylesheet partials
 status: active
-version: 0.12.12
-rev: 5
+version: 0.24.6
+rev: 7
 page: PACK.4
 slot: reqs
 order: 1
@@ -11,7 +11,7 @@ source: [SRC-18]
 realizes: [F-3, F-16]
 constrained_by: [A-REPO-1, ADR-17]
 requires: [R-PACK-007, R-REPO-002]
-hash: f4260c0f6c49
+hash: 6728126a6be7
 refs: [R-PACK-007, R-REPO-004]
 ---
 

@@ -13,6 +13,7 @@ realizes: [F-19, F-20, F-22]
 requires: [R-TOOL-001, R-TOOL-002]
 constrained_by: [A-WEB-5]
 refs: [R-EDIT-005, R-EDIT-006, R-EDIT-009, R-TOOL-004, R-TOOL-008, R-TOOL-009, R-TOOL-010, R-TOOL-011, R-TOOL-014, R-TOOL-015]
+pins: [specification@0.24.6]
 ---
 
 C1: The package MUST define the custom element `mockitdown-designer`, which owns a design session (its `session` property) that its components join (R-EDIT-006.C11).

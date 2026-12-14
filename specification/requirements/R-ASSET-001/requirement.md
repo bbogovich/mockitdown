@@ -13,6 +13,7 @@ constrained_by: [A-ASSET-1]
 decisions: [ADR-9]
 reverse_engineered: true
 hash: fc070b6b7ba3
+pins: [specification@0.24.6]
 ---
 
 C1: The asset resolver MUST pass through unchanged a reference starting with `http://`, `https://` or `//` (case-insensitive).

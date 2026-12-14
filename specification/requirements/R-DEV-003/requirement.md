@@ -14,6 +14,7 @@ decisions: [ADR-7]
 reverse_engineered: true
 hash: 17d1138e28dd
 refs: [R-DEV-008]
+pins: [specification@0.24.6]
 ---
 
 C1: The page stylesheet MUST define, on every frame with a device size, the frame unit `--u: min(1px, calc(100cqw / var(--mkd-w)))`, where `100cqw` is the width of the frame's cell, and MUST size the frame `var(--mkd-w) × var(--u)` wide and `var(--mkd-h) × var(--u)` tall.

@@ -13,6 +13,7 @@ constrained_by: [A-REND-1, A-EVAL-1]
 reverse_engineered: true
 hash: 29889d3d3581
 refs: [R-PACK-004]
+pins: [specification@0.24.6]
 ---
 
 C1: The renderer MUST render an `unknown` view as `div.mkd-unknown[data-el=<name>]` containing `span.mkd-unknown__name` with the name, followed by the view's children.

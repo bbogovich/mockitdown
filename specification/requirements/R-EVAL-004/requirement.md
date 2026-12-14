@@ -13,6 +13,7 @@ constrained_by: [A-EVAL-1, M-PACK-2, M-VIEW-1]
 reverse_engineered: true
 hash: 6c5e39247c82
 refs: [R-PACK-011, R-PACK-017]
+pins: [specification@0.24.6]
 ---
 
 C1: When an element is called, the evaluator MUST start the view's attributes from the element definition's defaults, then set one attribute per labelled argument, named by its label.

@@ -13,6 +13,7 @@ constrained_by: [A-REND-2]
 decisions: [ADR-1]
 reverse_engineered: true
 hash: ec9da96ece2f
+pins: [specification@0.24.6]
 ---
 
 C1: The figure assembler MUST render a mockup as one `div.mkd-figure.mkd-pack-<id>` with `role="figure"`, an `aria-label` (the title, else the id, else "<pack name> mockup"), and `data-pack`, `data-device` and `data-appearance` attributes.

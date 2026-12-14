@@ -13,6 +13,7 @@ constrained_by: [A-CLI-1, A-STYLE-1]
 decisions: [ADR-8]
 reverse_engineered: true
 hash: 25e9fa5516eb
+pins: [specification@0.24.6]
 ---
 
 C1: `mockitdown css` MUST write the stylesheet for the packs given by repeatable `--pack` options, or for every known pack when none is given, including site packs from `-P/--pack-path`.

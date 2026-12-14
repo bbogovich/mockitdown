@@ -13,6 +13,7 @@ realizes: [F-19]
 requires: [R-EDIT-006]
 constrained_by: [A-WEB-5]
 refs: [F-19, R-EDIT-004, R-EDIT-006, R-TOOL-012, R-TOOL-015]
+pins: [specification@0.24.6]
 ---
 
 C1: The package MUST define the custom element `mockitdown-outline`, which shows the element tree of the session's active mockup as an ARIA tree (`role="tree"`, rows `role="treeitem"` with `aria-level`, `aria-expanded` and `aria-selected`).

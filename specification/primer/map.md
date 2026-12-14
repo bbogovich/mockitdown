@@ -12,7 +12,7 @@ A-MDX-1 | architecture | active | 0.2.0 r0 | ARCH.2 | Markdown extension
 A-MDX-2 | architecture | active | 0.2.0 r0 | ARCH.2 | Superfences fence
 A-OPT-1 | architecture | active | 0.2.0 r0 | ARCH.1 | Render options
 A-PACK-1 | architecture | active | 0.2.0 r0 | ARCH.1 | Pack registry
-A-PACK-2 | architecture | active | 0.11.0 r1 | ARCH.1 | Built-in packs
+A-PACK-2 | architecture | active | 0.24.6 r3 | ARCH.1 | Built-in packs
 A-REND-1 | architecture | active | 0.10.5 r2 | ARCH.2 | HTML renderer
 A-REND-2 | architecture | active | 0.2.0 r0 | ARCH.2 | Figure assembly and chrome
 A-REND-3 | architecture | active | 0.2.0 r0 | ARCH.2 | Style builder
@@ -20,6 +20,7 @@ A-REPO-1 | architecture | active | 0.11.0 r2 | ARCH.3 | Shared asset tree
 A-STYLE-1 | architecture | active | 0.2.0 r0 | ARCH.2 | Stylesheet assembly
 A-SYN-1 | architecture | active | 0.2.0 r0 | ARCH.1 | Lexer
 A-SYN-2 | architecture | active | 0.2.0 r0 | ARCH.1 | Parser and syntax tree
+A-TOOLS-1 | architecture | active | 0.24.6 r0 | ARCH.3 | Generation and check tools
 A-WEB-1 | architecture | active | 0.10.5 r4 | ARCH.3 | TypeScript core
 A-WEB-2 | architecture | active | 0.6.6 r2 | ARCH.3 | Mockup element
 A-WEB-3 | architecture | active | 0.14.1 r1 | ARCH.3 | Development server and test pages
@@ -60,6 +61,7 @@ M-OPT-1 | model | active | 0.12.7 r3 | MODEL.1 | RenderOptions
 M-PACK-1 | model | active | 0.2.0 r0 | MODEL.1 | Pack
 M-PACK-2 | model | active | 0.14.0 r2 | MODEL.1 | ElementDef
 M-PACK-3 | model | active | 0.13.12 r3 | MODEL.1 | RoleRule
+M-PACK-4 | model | active | 0.24.6 r0 | MODEL.1 | ColourRecipe
 M-SYN-1 | model | active | 0.2.0 r0 | MODEL.1 | Module
 M-VIEW-1 | model | active | 0.10.0 r1 | MODEL.1 | View
 M-VIEW-2 | model | active | 0.2.0 r0 | MODEL.1 | Modifier
@@ -153,7 +155,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.24.3 r48 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.24.6 r49 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -163,7 +165,7 @@ R-PACK-014 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI control style
 R-PACK-015 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI presentations and navigation
 R-PACK-016 | requirements | active | 0.23.4 r12 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
-R-PACK-018 | requirements | active | 0.12.12 r5 | PACK.4 | Stylesheet partials
+R-PACK-018 | requirements | active | 0.24.6 r7 | PACK.4 | Stylesheet partials
 R-PACK-019 | requirements | active | 0.23.1 r9 | PACK.5 | Amiga Workbench pack
 R-PACK-020 | requirements | active | 0.23.1 r9 | PACK.5 | Windows 1.0 in its default colours
 R-PACK-021 | requirements | active | 0.23.1 r10 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
@@ -202,7 +204,7 @@ R-REND-014 | requirements | active | 0.24.4 r3 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.12.11 r3 | REPO.1 | Repository layout
 R-REPO-002 | requirements | active | 0.23.12 r10 | REPO.1 | Shared assets are the single source
 R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant after the move
-R-REPO-004 | requirements | active | 0.19.15 r12 | REPO.1 | Conformance corpus
+R-REPO-004 | requirements | active | 0.24.6 r13 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.23.11 r7 | WEB.4 | The outline: mockitdown-outline
 R-TOOL-003 | requirements | active | 0.23.10 r15 | WEB.4 | The composite designer and its test page

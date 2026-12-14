@@ -14,6 +14,7 @@ decisions: [ADR-6]
 reverse_engineered: true
 hash: 2d7708e9158c
 refs: [R-APP-002]
+pins: [specification@0.24.6]
 ---
 
 C1: Every pack MUST define light tokens for at least every light token name of `base`, and MUST define at least one dark token.

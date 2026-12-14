@@ -13,6 +13,7 @@ realizes: [F-19]
 requires: [R-EDIT-001]
 constrained_by: [A-WEB-5, ADR-20]
 refs: [R-EDIT-002]
+pins: [specification@0.24.6]
 ---
 
 C1: The package MUST define the custom element `mockitdown-code`, a plain text area with the properties `value` and `diagnostics` and the method `reveal(range)`, which scrolls to the range `{start, end}` (offsets) and selects it.

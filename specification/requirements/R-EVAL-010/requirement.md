@@ -13,6 +13,7 @@ constrained_by: [A-EVAL-1]
 decisions: [ADR-2]
 reverse_engineered: true
 hash: 1c39a1e8b318
+pins: [specification@0.24.6]
 ---
 
 C1: The evaluator MUST read `@Screen(…)` arguments into the screen's metadata: a labelled argument under its label, the first unlabelled argument as `title`, later unlabelled arguments under `_<position>`; enum values MUST be stored by name.

@@ -14,6 +14,7 @@ decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
 hash: c63c2a3c14c0
 refs: [ADR-16, ADR-26, R-PACK-008, R-PACK-012, R-PACK-013, R-PACK-018, R-REPO-004, R-WEB-004]
+pins: [specification@0.24.6]
 ---
 
 C1: The pack `atlassian` MUST imitate the Atlassian Design System (ADS) in its current visual refresh — its design tokens, its Atlaskit React components and the refreshed typography and iconography — as Jira and Confluence Cloud show it, with `framework` naming "Atlassian Design System · Atlaskit, visual refresh (approximated)", `version` naming the refresh, the import modules `Atlassian` and `Atlaskit`, and MUST be listed in the Web group after `slds` (R-PACK-008.C1, C9).

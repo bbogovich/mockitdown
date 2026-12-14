@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.24.3
+spec_version: 0.24.6
 status: draft
 updated: 2026-12-14
 page_id: PACK.1
@@ -399,6 +399,8 @@ Trash and distributions add the home folder. Kickoff takes the focus while it is
 inactive. The wallpaper is a simplified drawing after Plasma 6.4's default, never the picture. Because `kde-plasma` is
 above all the pack of real app mockups, the system's parts and icons are additions with names of their own. Application
 content is invented (ADR-16.C2).
+
+**Recorded gap (audit 2026-12-14).** C14 to C42 are clauses about one pack each (its examples and, for the retro packs, its declared period): `xerox-star`, `lisa`, `mac-classic`, `win2`, `nextstep`, `win31`, `win95`, `macos9`, `cde`, `aqua`, `winxp`, `vista`, `fluent`, `swiftui`, `android`, `gtk` and `kde-plasma`, with C10 the rule they instance. The newer packs (R-PACK-033 to R-PACK-039) hold such clauses in a requirement of their own. Moving these seventeen packs' clauses into requirements of their own, with a test case each (their tests are already one file per pack, `python/tests/test_retro_<pack>.py`, #152), changes no obligation but is a rewrite of one item into seventeen; it was not done in this audit. Until it is, R-PACK-008 stays the single place for those packs and its 48 change records are the cost; a later change to one of those packs SHOULD start the move for that pack, leaving C1 to C13 here.
 
 **R-PACK-008.TC-1 — The shipped packs**
 
@@ -1468,6 +1470,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.24.6 | 2026-12-14 | recorded gap (audit 2026-12-14): per-pack clauses C14 to C42 |
 | 0.24.3 | 2026-12-14 | as built (#158): an AppIcon's name never moves its icon and the room beside the status bar's texts gives way, for fonts wider than the imitated one (C40, C42) |
 | 0.23.23 | 2026-12-14 | as built (#151): TC-2 lists every pack of C12 as built, news the last |
 | 0.23.21 | 2026-12-14 | as built (#149): TC-2 lists visi-on among the built packs |
@@ -1537,6 +1540,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.24.3 | 2026-12-14 | as built (#158): an AppIcon's name never moves its icon and the room beside the status bar's texts gives way, for fonts wider than the imitated one (C40, C42) |
 | 0.23.23 | 2026-12-14 | as built (#151): TC-2 lists every pack of C12 as built, news the last |
 | 0.23.21 | 2026-12-14 | as built (#149): TC-2 lists visi-on among the built packs |
 | 0.23.19 | 2026-12-14 | as built (#147): TC-2 lists perq among the built packs |

@@ -13,6 +13,7 @@ realizes: [F-19]
 requires: [R-TOOL-004, R-TOOL-001, R-TOOL-002]
 constrained_by: [A-WEB-5]
 refs: [A-WEB-5, F-19, R-EDIT-002, R-EDIT-007, R-PACK-016, R-TOOL-006]
+pins: [specification@0.24.6]
 ---
 
 C1: A gallery card MUST be draggable onto the outline and onto the editor, and an outline row of a view that is not derived MUST be draggable within the outline, carrying every selected node when the row is one of several selected rows.

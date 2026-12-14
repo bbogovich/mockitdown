@@ -13,6 +13,7 @@ constrained_by: [A-STYLE-1, A-REND-3]
 decisions: [ADR-7]
 reverse_engineered: true
 hash: bc30dd314c81
+pins: [specification@0.24.6]
 ---
 
 C1: When assembling the stylesheet, the stylesheet assembler MUST rewrite every `px` length in pack CSS and in token values whose absolute value exceeds 1 to `calc(N * var(--u))`, keeping N as written.

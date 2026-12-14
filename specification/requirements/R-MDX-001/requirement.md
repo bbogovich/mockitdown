@@ -13,6 +13,7 @@ constrained_by: [A-MDX-1, A-MDX-2]
 decisions: [ADR-3]
 reverse_engineered: true
 hash: e459afa33bb4
+pins: [specification@0.24.6]
 ---
 
 C1: mockitdown MUST integrate with documentation sites as a Python-Markdown extension named `mockitdown` (loadable as `markdown_extensions: [mockitdown]`) together with a `pymdownx.superfences` custom fence.

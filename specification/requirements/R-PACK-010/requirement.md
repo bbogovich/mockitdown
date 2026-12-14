@@ -11,6 +11,7 @@ source: [SRC-4, SRC-5, SRC-18]
 reverse_engineered: true
 hash: 29e20608073f
 refs: [R-REPO-003]
+pins: [specification@0.24.6]
 ---
 
 C1: A pack MAY declare `"hidden": true`; a hidden pack MUST work wherever it is named (fence `pack=`, `import`) and MUST be left out of `mockitdown packs` (unless `--all`) and of the generated catalogue.

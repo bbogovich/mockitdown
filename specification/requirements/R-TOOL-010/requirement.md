@@ -13,6 +13,7 @@ realizes: [F-19]
 requires: [R-TOOL-009]
 constrained_by: [A-WEB-5]
 refs: [A-WEB-5, F-19, R-TOOL-008, R-TOOL-009]
+pins: [specification@0.24.6]
 ---
 
 C1: The package MUST define the custom element `mockitdown-diagnostics`, which lists the active mockup's diagnostics in the session's order, each as a button (part `entry`, with `data-severity`) holding its severity, message and `line:col` (parts `severity`, `message`, `location`), and shows "No problems" (part `empty`) when there are none.

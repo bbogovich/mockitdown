@@ -12,6 +12,7 @@ realizes: [F-4, F-12]
 constrained_by: [A-EVAL-1, A-DIAG-1]
 reverse_engineered: true
 hash: a4e3df6e8549
+pins: [specification@0.24.6]
 ---
 
 C1: If a component file cannot be read, then the evaluator MUST report "cannot read import 'x': <reason>" with code `import` and continue.

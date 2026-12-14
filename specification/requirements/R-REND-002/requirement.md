@@ -13,6 +13,7 @@ constrained_by: [A-REND-1]
 decisions: [ADR-4]
 reverse_engineered: true
 hash: 56521e8e4623
+pins: [specification@0.24.6]
 ---
 
 C1: The renderer MUST render every view through its element's render role, and every role MUST produce a root element with the class `mkd-<role>`, except the roles the role catalogue gives another root (`icon`, `table`, `tab` outside a `TabView`, `tablerow`, `toolbaritem`) and `tablecolumn`, which draws nothing of its own.

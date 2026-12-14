@@ -12,6 +12,7 @@ source: [SRC-8]
 realizes: [F-18]
 requires: [R-WEB-001]
 constrained_by: [ADR-20]
+pins: [specification@0.24.6]
 ---
 
 C1: `npm run serve` MUST build the package and start a static file server built on `node:http`, serving `pages/`, `dist/` and `shared/` on `http://127.0.0.1:8173/` (port overridable by `PORT`).

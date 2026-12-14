@@ -14,6 +14,7 @@ decisions: [ADR-10]
 reverse_engineered: true
 hash: 4c9d4c7c60e1
 refs: [R-EVAL-003, R-IMP-007]
+pins: [specification@0.24.6]
 ---
 
 C1: When several loaded files of the same library (R-IMP-007.C1) declare a struct of the same name, the later declaration in load order MUST replace the earlier one, and the evaluator MUST warn "struct S from <file> replaces an earlier definition" with code `import`.

@@ -12,6 +12,7 @@ realizes: [F-2]
 constrained_by: [A-EVAL-1, M-VIEW-4]
 reverse_engineered: true
 hash: d193dd784bcb
+pins: [specification@0.24.6]
 ---
 
 C1: The evaluator MUST evaluate literals to strings, integers, floating-point numbers, booleans and `nil`; arrays to lists; dictionaries to mappings; unlabelled tuples to tuples and labelled tuples to mappings keyed by label (or position for unlabelled members).

@@ -13,6 +13,7 @@ constrained_by: [A-PACK-1, M-PACK-2]
 decisions: [ADR-4]
 reverse_engineered: true
 hash: 71d6e3d6ec40
+pins: [specification@0.24.6]
 ---
 
 C1: An element definition MUST name its render `role`; if `role` is missing, then the pack registry MUST raise "element 'X' has no 'role'".

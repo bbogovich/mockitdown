@@ -14,6 +14,7 @@ decisions: [ADR-10]
 reverse_engineered: true
 hash: 3f94106a19ae
 refs: [R-IMP-007]
+pins: [specification@0.24.6]
 ---
 
 C1: When a struct is instantiated, the evaluator MUST bind labelled arguments to properties of the same name; if a label names no property, then it MUST warn "struct S has no property 'x'" with code `argument`.

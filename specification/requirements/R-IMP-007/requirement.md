@@ -14,6 +14,7 @@ requires: [R-IMP-002]
 constrained_by: [A-EVAL-1]
 decisions: [ADR-24]
 refs: [R-EVAL-003, R-EVAL-005, R-IMP-003, R-IMP-004, R-IMP-008, R-LANG-003]
+pins: [specification@0.24.6]
 ---
 
 C1: Every file import MUST belong to a library, named by the first rule that applies: the alias given with `as` (R-LANG-003.C8); for `import "#name"`, `name` (R-IMP-008); for a path beginning with `./` or `../`, the library of the importing component file, or for a block the importing file's base name without extension; otherwise the first non-empty segment of the path as written, without a leading `@`, and without `.mockitdown` when it is the only segment (`acme/cards` and `@acme/cards` → `acme`, `kpi` and `kpi.mockitdown` → `kpi`, `/abs/lib/x` → `abs`).

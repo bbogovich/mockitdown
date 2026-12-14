@@ -13,6 +13,7 @@ constrained_by: [A-PACK-2]
 requires: [R-PACK-012]
 hash: 89c9b47f5ffb
 refs: [R-DEV-008, R-PACK-014, R-PACK-015]
+pins: [specification@0.24.6]
 ---
 
 C1: An element definition in `pack.json` MAY declare `sample`: mockitdown source of one call in the pack's vocabulary, showing the element doing its job.

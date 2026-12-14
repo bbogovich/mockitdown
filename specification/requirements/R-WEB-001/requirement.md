@@ -13,6 +13,7 @@ realizes: [F-16, F-17]
 requires: [R-REPO-004]
 constrained_by: [ADR-18, ADR-20]
 refs: [ADR-20, R-API-001, R-API-002, R-ASSET-001, R-IMP-002, R-REPO-004, R-WEB-002]
+pins: [specification@0.24.6]
 ---
 
 C1: `typescript/` MUST be an NPM package named `mockitdown`, licensed MIT, of type `module`, with no runtime dependencies and only the development dependencies of ADR-20.

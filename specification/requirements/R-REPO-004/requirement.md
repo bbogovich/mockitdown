@@ -2,12 +2,12 @@
 id: R-REPO-004
 title: Conformance corpus
 status: active
-version: 0.19.15
-rev: 12
+version: 0.24.6
+rev: 13
 page: REPO.1
 slot: reqs
 order: 4
-hash: f5a05e0bb365
+hash: 2a8839ee3f2e
 source: [SRC-8, SRC-12]
 realizes: [F-16]
 requires: [R-REPO-003]

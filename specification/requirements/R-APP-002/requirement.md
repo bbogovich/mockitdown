@@ -13,6 +13,7 @@ constrained_by: [A-STYLE-1]
 decisions: [ADR-6]
 reverse_engineered: true
 hash: 97471928f814
+pins: [specification@0.24.6]
 ---
 
 C1: The stylesheet assembler MUST declare a pack's light tokens, and `color-scheme: light`, on `.mkd-pack-<id> .mkd-frame`.

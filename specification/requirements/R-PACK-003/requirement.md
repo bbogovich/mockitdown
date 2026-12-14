@@ -13,6 +13,7 @@ constrained_by: [A-PACK-1]
 decisions: [ADR-4]
 reverse_engineered: true
 hash: 6a58c8608b1a
+pins: [specification@0.24.6]
 ---
 
 C1: A pack MUST extend the pack named by `extends`; when `extends` is absent, every pack other than `base` MUST extend `base`, and `base` MUST extend nothing.

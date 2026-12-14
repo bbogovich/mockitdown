@@ -13,6 +13,7 @@ constrained_by: [A-EVAL-1]
 decisions: [ADR-10]
 reverse_engineered: true
 hash: 1827891d697a
+pins: [specification@0.24.6]
 ---
 
 C1: When a block contains `import "path"`, the evaluator MUST load the struct declarations of the named component file before evaluating the block's own declarations and views.

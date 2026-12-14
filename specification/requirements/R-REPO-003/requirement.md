@@ -13,6 +13,7 @@ realizes: [F-16]
 requires: [R-REPO-002]
 constrained_by: [ADR-17]
 refs: [R-PACK-008, R-REPO-002, R-WEB-004]
+pins: [specification@0.24.6]
 ---
 
 C1: The Python package built from `python/` MUST keep its PyPI name `mockitdown`, its import name, its public API, its command line and its Markdown extension and fence names.

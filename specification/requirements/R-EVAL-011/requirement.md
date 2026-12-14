@@ -14,6 +14,7 @@ decisions: [ADR-2]
 reverse_engineered: true
 hash: b79647cd4e14
 refs: [R-EVAL-004]
+pins: [specification@0.24.6]
 ---
 
 C1: The evaluator MUST ignore property attributes (`@State`, `@Binding`, `@Environment(…)`, `@ObservedObject`, …) other than `@ViewBuilder`, which marks a view property.

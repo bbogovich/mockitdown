@@ -1,6 +1,6 @@
 ---
 title: "Architecture: core modules"
-spec_version: 0.23.2
+spec_version: 0.24.6
 status: draft
 updated: 2026-12-14
 page_id: ARCH.1
@@ -30,6 +30,7 @@ flowchart LR
   A_STYLE_1["Stylesheet assembly<br/><small>A-STYLE-1 · module</small>"]
   A_SYN_1["Lexer<br/><small>A-SYN-1 · module</small>"]
   A_SYN_2["Parser and syntax tree<br/><small>A-SYN-2 · module</small>"]
+  A_TOOLS_1["Generation and check tools<br/><small>A-TOOLS-1 · module</small>"]
   A_WEB_1["TypeScript core<br/><small>A-WEB-1 · module</small>"]
   A_WEB_2["Mockup element<br/><small>A-WEB-2 · module</small>"]
   A_WEB_3["Development server and test pages<br/><small>A-WEB-3 · module</small>"]
@@ -65,6 +66,9 @@ flowchart LR
   A_SYN_1 -->|"raise located syntax errors"| A_DIAG_1
   A_SYN_2 -->|"tokens, and re-lexing of interpolations"| A_SYN_1
   A_SYN_2 -->|"raise located syntax errors"| A_DIAG_1
+  A_TOOLS_1 -->|"read and write the shared asset tree"| A_REPO_1
+  A_TOOLS_1 -->|"the built-in packs whose files they…"| A_PACK_2
+  A_TOOLS_1 -->|"render the corpus and the gallery"| A_API_1
   A_WEB_1 -->|"the packs, icons, vocabulary and page…"| A_REPO_1
   A_WEB_2 -->|"render the code and build the stylesheet"| A_WEB_1
   A_WEB_3 -->|"every mockup on a test page"| A_WEB_2
@@ -196,21 +200,25 @@ The framework knowledge of mockitdown, as data. Realizes R-PACK-008 and R-PACK-0
 
 **At 0.11.0 (SRC-18#answers, question 1).** P1 no longer lists the first eight packs only: it provides every shipped pack.
 
+**As built (audit 2026-12-14).** The directory holds 54 packs, 51 listed and 3 hidden (`hologram`, `lcars`, `phosphor`) (R-PACK-010); the packs of #140 to #151, R-PACK-033 to R-PACK-039, are among them. `pack.css` copies resolve partials, among them `own-palette.css` (R-PACK-018).
+
 **Level.** data
 
 | | Statement |
 |---|---|
-| P1 | provides: one directory per shipped pack (R-PACK-008, R-PACK-019 to R-PACK-029), each with `pack.json` and `pack.css` (`mockitdown/packs/<id>/`), the `pack.css` copies resolved from the stylesheet partials they include (R-PACK-018) |
+| P1 | provides: one directory per shipped pack (R-PACK-008, R-PACK-019 to R-PACK-039), each with `pack.json` and `pack.css` (`mockitdown/packs/<id>/`), the `pack.css` copies resolved from the stylesheet partials they include (R-PACK-018) |
 | K1 | Built-in packs MUST satisfy the pack contract tests (R-PACK-004, R-PACK-006, R-PACK-007). |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.24.6 | 2026-12-14 | as built (audit 2026-12-14): packs up to R-PACK-039; audit 2026-12-14: hidden packs counted |
 | 0.23.2 | 2026-12-14 | as built (#153): the Python evaluator split into env.py, component_loader.py, struct_cycles.py and operators.py behind evaluate.py, parallel to the TypeScript modules |
 | 0.19.16 | 2026-11-29 | as built (#101): the TypeScript evaluator split into core/env.ts, core/component-loader.ts, core/struct-cycles.ts and core/operators.ts behind core/evaluate.ts |
 | 0.11.0 | 2026-11-27 | SRC-18: provides every shipped pack, not the first eight; pack.css copies resolved from partials |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.23.2 | 2026-12-14 | as built (#153): the Python evaluator split into env.py, component_loader.py, struct_cycles.py and operators.py behind evaluate.py, parallel to the TypeScript modules |
 | 0.19.16 | 2026-11-29 | as built (#101): the TypeScript evaluator split into core/env.ts, core/component-loader.ts, core/struct-cycles.ts and core/operators.ts behind core/evaluate.ts |
 | 0.11.0 | 2026-11-27 | SRC-18: provides every shipped pack, not the first eight; pack.css copies resolved from partials |
 | 0.2.0 | 2026-11-24 | Page created |

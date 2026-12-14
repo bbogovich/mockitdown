@@ -13,6 +13,7 @@ constrained_by: [A-REND-2]
 decisions: [ADR-6]
 reverse_engineered: true
 hash: 09b87ad2b17e
+pins: [specification@0.24.6]
 ---
 
 C1: The appearance MUST be one of `light`, `dark`, `auto` and `both`.

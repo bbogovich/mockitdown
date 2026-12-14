@@ -13,6 +13,7 @@ constrained_by: [A-EVAL-1, A-PACK-1, M-VIEW-2]
 decisions: [ADR-4]
 reverse_engineered: true
 hash: 9bca08846df3
+pins: [specification@0.24.6]
 ---
 
 C1: When a modifier call `.name(…)` is applied to views, the evaluator MUST evaluate the base expression first and apply the modifier to every view the base produced.

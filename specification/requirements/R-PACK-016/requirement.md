@@ -13,6 +13,7 @@ realizes: [F-16]
 requires: [R-PACK-004, R-REPO-002]
 constrained_by: [A-REPO-1, M-PACK-2, M-PACK-3]
 refs: [M-PACK-2, M-PACK-3, R-EVAL-004, R-PACK-017]
+pins: [specification@0.24.6]
 ---
 
 C1: `shared/language/roles.json` MUST hold one rule (M-PACK-3) for every render role, as `{"params": {…}, "root": {"accepts": […]}, "roles": {"<role>": {"title", "category", "accepts", "attach", "params"}, …}}`, the category being one of `frame`, `bar`, `layout`, `collection`, `content`, `overlay` and `annotation`, the title the role's name in a refusal sentence, and the `params` maps those of R-PACK-017.C1, whose labels are the ones of R-EVAL-004.C8.

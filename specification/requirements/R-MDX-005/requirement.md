@@ -13,6 +13,7 @@ constrained_by: [A-MDX-2]
 reverse_engineered: true
 hash: 092fafca61cf
 refs: [R-DIAG-004]
+pins: [specification@0.24.6]
 ---
 
 C1: The fence MUST log every diagnostic of a block to the logger `mkdocs.extensions.mockitdown` — errors at ERROR level, warnings at WARNING level — as "mockitdown block <label>: <diagnostic>", where the label is the block's title or its first non-empty line cut to 48 characters, quoted as a Python string literal (`'Inbox'`).

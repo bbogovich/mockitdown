@@ -12,6 +12,7 @@ realizes: [F-8, F-10]
 constrained_by: [A-REND-2]
 requires: [R-DEV-001]
 hash: e51df4586828
+pins: [specification@0.24.6]
 ---
 
 C1: At device `fit`, the frame MUST take the max-content width and height of its content and MUST NOT be squeezed or scaled by a narrower host; the figure cell MUST then scroll horizontally (`overflow-x: auto`).

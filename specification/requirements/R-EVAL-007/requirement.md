@@ -12,6 +12,7 @@ realizes: [F-2]
 constrained_by: [A-EVAL-1]
 reverse_engineered: true
 hash: 1ceba07d0426
+pins: [specification@0.24.6]
 ---
 
 C1: The evaluator MUST evaluate `if` by the truthiness of its condition and render only the chosen branch's views; `else if` chains MUST be evaluated in order.

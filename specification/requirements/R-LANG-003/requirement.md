@@ -13,6 +13,7 @@ constrained_by: [A-SYN-2]
 decisions: [ADR-2]
 reverse_engineered: true
 hash: 0c4ed733d1ab
+pins: [specification@0.24.6]
 ---
 
 C1: The parser MUST parse a block's source as a module: a sequence of imports, directives, struct declarations, `#Preview` blocks and statements, in any order, separated by line feeds or `;`.
