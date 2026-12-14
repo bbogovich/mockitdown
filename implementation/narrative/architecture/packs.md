@@ -1,8 +1,8 @@
 ---
 title: Packs
-impl_version: 0.3.124
+impl_version: 0.3.129
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: IMPL.PACKS
 ---
 
@@ -708,6 +708,32 @@ Start menu over File Explorer on Home; also the conformance case `fluent-screen`
 `fluent-edge.mockitdown` and `fluent-outlook.mockitdown`. `python/examples/site/docs/packs/fluent.md` shows the
 desktop and the running applications after its introduction. Tests: IT-75, IT-78.
 
+## Apple's systems — `shared/packs/swiftui/` (R-PACK-008.C39, ADR-16.D5)
+
+`swiftui` imitates SwiftUI controls for app mockups; since #125 it also draws macOS 26, iOS 26 and iPadOS 26 themselves
+for its system examples. It declares no period (ADR-25.C2). The styles are in a partial of their own,
+`shared/packs/_partials/apple-system.css`, included at the top of `pack.css` (which is long already); every selector in
+it names one of the new `data-el` names or `svg[data-icon^="swiftui:"]`, so the SwiftUI elements and the shared icons
+are untouched. New tokens, light and dark: `wallpaper-shade` (transparent; a translucent navy in dark, laid over the
+same wallpaper), `dock-bg`, `dock-edge`, `dock-dot`, `sidebar-glass`, `light-close`, `light-min`, `light-max`,
+`light-off`, `widget-plain` and `widget-sky`. A pack modifier `.running()` sets `data-state="running"`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The Apple logo | `AppleMenu`, `AppleLogo`, `Image(systemName: "apple.logo")` (also `applelogo`) | the glyph `appleLogo`, in the current colour; both names meant the generic `app` before #125 |
+| Wallpapers | `Desktop`, `HomeScreen` | `--mkd-mac-wallpaper`, `--mkd-phone-wallpaper` and `--mkd-pad-wallpaper`, SVG data URLs after each system's default; a home screen's is painted on the frame (`:has(> .mkd-screen > [data-el="HomeScreen"])`), so it runs behind the status bar, whose text turns white, and the home indicator is hidden |
+| Icons | the `icons` aliases `apple.finder`, `apple.safari`, `apple.folder`, `apple.document.pdf`, `apple.trash`, `apple.siri` … | 50 own glyphs in colour and the logo: the app icons (names ending `App`, whose `svg` gets the rounded square), folders, documents, the Trash, an external disk, the Siri orb, the weather and four line symbols (`apple.symbol.*`) |
+| The menu bar | `MenuBar`, `AppleMenu`, `AppMenu`, `MenuBarMenu`, `MenuBarExtra`, `MenuBarClock` | over the wallpaper, white; the menus are `menu` roles, so one can be open; `chrome="none"`, because the frame's own macOS menu bar belongs to a single app window |
+| Windows | `Window(…)` (`.variant(.inactive)`), `WindowToolbar`, `AddressField`, `FileIcon` | a 22-point corner; the traffic lights are the window's `::before`, grey when inactive; a window holding a `WindowToolbar` hides its card header; a `List` with `.listStyle(.sidebar)` is the floating glass sidebar; `ControlGroup`s in a toolbar are glass capsules |
+| The Dock | `Dock`, `DockItem` (`.running()`), `DockSeparator` | glass, centred; 40-point icons with hidden names; the running dot is `::after`; `DockItem` defaults to the variant `dock`, which keeps the pack's macOS rules for plain buttons off it |
+| Home screens | `HomeScreen`, `HomeWidget` (variants `plain`, `weather`, `dark`, `glass`), `HomeGrid`, `AppIcon` (`.badge(n)`), `HomeSearch`, `HomeDock` | the iPhone's sizes by default, the iPad's under `[data-device^="tablet"]`; a widget's title stands below it; the docked icons hide their names |
+
+The gallery examples, all with `packs: ["swiftui"]`, follow the four app examples: `swiftui-mac-desktop` (also the
+conformance case `swiftui-screen`), `swiftui-mac-running` and `swiftui-mac-mail` (device `desktop`, chrome `none`),
+`swiftui-iphone-desktop` (also the case `swiftui-home-screen`), `swiftui-iphone-running` and `swiftui-iphone-safari`
+(device `phone`), and `swiftui-ipad-desktop` (device `tablet`). `python/examples/site/docs/packs/swiftui.md` shows five
+of them after its introduction. Tests: IT-75, IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -731,9 +757,10 @@ its Apple menu since #119, `cde` the Solaris logo on its default backdrop since 
 logo on its Apple menu since #121, `winxp` the XP flag on its start button, All Programs menu, Explorer's throbber
 and Windows Media Player since #122, its notice naming Windows XP, Windows Media, Internet Explorer and Outlook as well,
 `vista` the Windows flag on its Start orb since #123, its notice naming Windows Vista, Aero, Windows Media, Internet
-Explorer and Windows Mail as well, and `fluent` the Windows 11 logo on Start since #124, its notice naming Windows 11,
-File Explorer, Microsoft Edge, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive and Microsoft Store as well. Tests:
-IT-78.
+Explorer and Windows Mail as well, `fluent` the Windows 11 logo on Start since #124, its notice naming Windows 11,
+File Explorer, Microsoft Edge, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive and Microsoft Store as well, and
+`swiftui` the Apple logo on its Apple menu and `apple.logo` since #125, its notice naming Apple's systems and apps and
+Cisco's IOS. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -1236,3 +1263,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.122 | 2026-11-29 | Windows XP section: the 800 × 600 screen in 32-bit colour, the XP flag masked from SVG on start, All Programs, Explorer's throbber and Windows Media Player, the drawn Bliss-like hill and sky, 85 own icons in colour, the Start menu's columns and All Programs cascade, Explorer's group headers, Outlook Express's folder bar and preview, Windows Media Player 8's skin, Paint, the period rules, Luna Noir's full colour set; `winxp` in the trademark paragraph (#122) |
 | 0.3.123 | 2026-11-29 | Windows Vista section: the 1024 × 768 screen in 32-bit colour, the Windows flag masked from SVG on the Start orb, the drawn aurora, 103 own icons in colour, the Start menu with the user's picture, Explorer's glass top, drive tiles, drawn thumbnails, the Sidebar's gadgets, Windows Media Player 11, Windows Photo Gallery, Windows Mail, the period rules, the graphite set's full colours; `vista` in the trademark paragraph (#123) |
 | 0.3.124 | 2026-11-29 | Windows 11 section: the fluent system examples on the 1280 × 800 desktop, the Windows 11 logo masked from SVG on Start, the drawn Bloom, the centred taskbar, the Start menu, windows with title-bar tabs and snap layouts, 45 own colour icons under names of their own, no period; the trademark paragraph names fluent's logo (#124) |
+| 0.3.129 | 2026-12-14 | Apple's systems section: the swiftui system examples for macOS 26, iOS 26 and iPadOS 26, the Apple logo on `apple.logo`, the drawn wallpapers, the menu bar, windows, the Dock and the home screens in the partial `apple-system.css`, 50 own icons under `apple.*` aliases, no period; the trademark paragraph names swiftui's logo (#125) |

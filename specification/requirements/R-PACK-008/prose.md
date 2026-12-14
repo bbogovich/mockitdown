@@ -138,3 +138,12 @@ All in category view, the account and power at its foot. The mimics are Windows 
 Edge and Outlook, and the desktop with running applications shows them in a snap layout. Because `fluent` is also
 the pack of real WinUI and web mockups, the shell's elements and icons are additions with names of their own: a
 mockup that does not use them looks as it did before.
+
+**macOS, iOS and iPadOS (C39).** One pack imitates three systems, so it shows a desktop or home screen of each, with
+ids of their own (`swiftui-mac-…`, `swiftui-iphone-…`, `swiftui-ipad-…`). They follow version 26, which the pack's
+controls imitate, not the later 27, whose desktop and home screens differ mostly in the wallpaper and a few icons.
+The present has no period, so nothing is degraded (ADR-25.C2). A current Mac shows no hard disk on the desktop until a
+setting asks for it, so the examples show an external disk, which it does show. The pack is above all the pack of
+real app mockups: everything the systems need is an addition with a name of its own, and the one visible change for an
+existing mockup is the real Apple logo in place of the generic app icon. The wallpapers, icons and logo are drawn
+anew; every person, file, message and web page is invented (ADR-16.C2).

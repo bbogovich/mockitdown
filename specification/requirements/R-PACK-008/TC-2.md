@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -370,6 +370,28 @@ Automated, grown by each pack issue that builds a system's examples:
    icons and the drives; Microsoft Edge with at least three tabs, the first selected, and the address; Outlook's app
    bar of own icons with Mail chosen and at least five messages (C10, C38).
 
+19. `swiftui` (C39): `python/tests/test_modern_packs.py` (`SwiftUISystemTests`): the pack's own examples are, in index
+   order, the four app examples and then the seven of C39, each with its device, chrome, the title's start and the
+   names of the apps it shows, importing no module file, rendering light and dark without a diagnostic; the conformance
+   cases `swiftui-screen` and `swiftui-home-screen` render the Mac desktop and the iPhone Home Screen; no period;
+   `Image(systemName: "apple.logo")`, `Image(systemName: "applelogo")`, `AppleLogo()` and `AppleMenu()` draw
+   `swiftui:appleLogo`, and the notice; every other own icon has an alias starting `apple.`, no glyph or alias is named
+   like a shared icon, and the shared icons (`folder`, `gear`, `envelope` …) are still drawn from the shared set; the
+   three wallpapers are SVG data URLs and nothing else is loaded; the dark appearance defines the shell's colours
+   anew; the Mac examples' windows from back to front with only the last active, the Dock's twenty-four items in the
+   order of the macOS 26 screenshot with the running apps marked, the Apple logo before the front app's name, the
+   external disk; the home screens' widgets, apps and Docks; the iPhone apps under the status bar; the example-site
+   page holds the five bodies. `SystemExamplesTests` lists `swiftui` (step 1) with a desktop or home screen of each of
+   its systems (`swiftui-mac`, `swiftui-iphone`, `swiftui-ipad`) and running applications on the Mac and the iPhone.
+   `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2: swiftui …"), light and dark: the wallpaper an SVG
+   over the whole screen; the menu bar across the top with the Apple logo at the left at least 12 points high, the
+   front app's name in bold and the clock at the right; every window between the menu bar and the Dock with corners of
+   at least 16 points, the last one alone active and on top; the Dock centred less than 20 points above the bottom
+   edge, its twenty-four own icons on one line from the Finder to the Trash; the home screens' wallpaper behind the
+   status bar, the widgets inside it, square app icons in four columns on the iPhone and six on the iPad, the docked
+   ones in the Dock, the red counts on the icons' top right corners, Search above the iPhone's Dock; the Messages and
+   Safari fields inside the screen at its bottom (C10, C39).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -398,4 +420,6 @@ default desktop with the Start menu, My Computer with its task pane, Windows Med
 pages, with the same shared examples (C34, C35); for `vista`, which has none either, the Windows Vista screenshots (the
 desktop with the Sidebar, the Start menu, Explorer on a folder, Flip 3D) on toastytech's Windows Vista pages, with the
 same shared examples (C36, C37); for `fluent`, the Windows 11 desktop screenshot of Wikipedia's Windows 11 article (the
-Bloom wallpaper, the Start menu with Pinned, Recent and All, the centred taskbar with Start and search) (C38).
+Bloom wallpaper, the Start menu with Pinned, Recent and All, the centred taskbar with Start and search) (C38); for `swiftui`, the macOS Tahoe, iOS 26 and iPadOS 26 screenshots of
+Wikipedia's articles (the desktop with the menu bar and the Dock, the two home screens) and its Safari screenshot on
+macOS 26 (C39).

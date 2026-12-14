@@ -2,7 +2,7 @@
 title: Role catalogue
 spec_version: 0.1.0
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: REF.2
 ---
 
@@ -90,7 +90,7 @@ search field in an app bar). The table is generated from the renderer.
 | `image` | `AsyncImage`, `Image` | `accessibilityLabel`, `alt`, `decorative`, `icon`, `label`, `name`, `source`, `src`, `symbol`, `systemName`, `url` | `label` | — |
 | `kanbancard` | `KanbanCard` | `assignee`, `assignees`, `attachments`, `comments`, `cover`, `description`, `due`, `image`, `labels`, `priority`, `subtitle`, `tags`, `title` | `avatar`, `avatars`, `cover`, `desc`, `footer`, `meta`, `metas`, `tag`, `tags`, `title` | `hue`, `priority` |
 | `kbd` | `Kbd` | `key`, `keys`, `shortcut`, `text` | `key` | — |
-| `label` | `Label` | `icon`, `image`, `labelStyle`, `systemImage`, `title` | `icon`, `title` | — |
+| `label` | `Label` | `badge`, `icon`, `image`, `labelStyle`, `systemImage`, `title` | `badge`, `icon`, `title` | — |
 | `labeled` | `LabeledContent` | `content`, `key`, `label`, `text`, `title`, `value` | `label`, `value` | — |
 | `link` | `Link` | `icon`, `label`, `systemImage`, `text`, `title` | `icon` | — |
 | `list` | `List` | `header`, `title` | `header` | `sections` |
@@ -179,3 +179,4 @@ timelineitem, gantt, schedule, kbd, skeleton, swatches, canvas, media, emptystat
 | 0.13.25 | 2026-11-28 | As built (#46): `data-deco` on a marked `dialog`, `fab` and `toast` root — an overlay keeps its marks (R-ANN-001.C6), first exercised by the conformance case annotate-overlay-callouts |
 | 0.19.22 | 2026-11-29 | As built (#113): the `icon` role also reads `accessibilityLabel`, `label`, `text` and `title`, for the text an icon falls back to in a period pack (R-PACK-031.C9), first exercised by the `win2` conformance cases |
 | 0.19.25 | 2026-11-29 | As built (#116): the `button` role also reads `accessibilityLabel`, the text an icon-only button's icon falls back to in a period pack (R-PACK-031.C9), first exercised by the `nextstep` conformance cases |
+| 0.23.5 | 2026-12-14 | As built (#125): the `label` role also reads `badge` and draws the part `badge`, as it always has; first exercised in the corpus by the home screen case swiftui-home-screen |
