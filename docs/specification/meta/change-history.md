@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.24.5 | 2026-12-14 | `PACK.5` | Each colour channel of a dithered picture has its own step (#156) |
 | 0.24.4 | 2026-12-14 | `REND.1` | Where a framed shape stands in its stack (#157) |
 | 0.24.3 | 2026-12-14 | `PACK.1`, `PACK.5`, `WEB.2`, `WEB.3` | as built (#158): the examples of android, kde-plasma and atlassian hold in a Linux reader's wider letters, and are measured in them |
 | 0.24.2 | 2026-12-14 | `PACK.5` | atlassian as built with its own colours (#155): named colours, stars and accent text take the ink, star and link tokens in both appearances; which outlines need 3:1; TC-1 steps 7 and 8 |

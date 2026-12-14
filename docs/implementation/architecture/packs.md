@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.151
+impl_version: 0.3.152
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -187,7 +187,8 @@ pack, shared patterns included:
 sixteen EGA colours (dark uses four of them), twelve pixel glyphs (the message-box `hand`,
 `exclamation`, `question` and `asterisk`; `calendar`, `clock`, `calculator`, `paint`; Paint's `pencil`,
 `rectangle` and `oval`; the MS-DOS Executive's iconic window, `executive`, #109) that also replace its old `icons` aliases, the text fallback and a palette dither. The filter (`render/period.py`
-`filter_svg`, `period.ts` `filterSvg`) reduces each channel to the palette's levels; for `dither-1bit`, and
+`filter_svg`, `period.ts` `filterSvg`) reduces each channel to the palette's levels, dithered by the channel's own step ([Rendering](render.md), #156);
+for `dither-1bit`, and
 for a palette whose colours are all greys (`nextstep`, #116), it first takes the picture's grey through an
 `feColorMatrix`, so a grey screen never shows a coloured pixel.
 
@@ -1476,3 +1477,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.147 | 2026-12-14 | `news`: the running applications, Backgammon and psterm examples; the terminal's text from its edge, the panel's message lines (#151) |
 | 0.3.150 | 2026-12-14 | `android`: a name wider than its icon no longer moves it; `kde-plasma`: the room beside a status bar's texts gives way in a wider font (#158) |
 | 0.3.151 | 2026-12-14 | `news-terminal` without its two `Spacer()`s; `amiga-paint` keeps its current colour at the leading edge of the palette (#157) |
+| 0.3.152 | 2026-12-14 | Pictures in `amiga`, `cde`, `gsos`, `news`, `riscos` and `win95` dithered by each channel's own step (#156) |

@@ -15,6 +15,14 @@ figure carries (C10), the same markup in both renderers; the filter's levels com
 palette is grey only, to the grey of each pixel in its four greys. The gallery and the
 index tests read `variants` and `omit` through one pure module, `typescript/pages/patterns.js` (C6).
 
+**As built (#156).** Each channel is dithered by its own step (C12). Until then all three were dithered by the
+step of the channel with the most levels, so in `news` (5 red, 9 green and 5 blue levels) red and blue got half
+the pattern they needed and their gradients showed bands; `amiga`, `cde`, `gsos`, `riscos` and `win95` were
+affected too. The step treats a channel's levels as evenly spaced: where they are not (`win95`'s 0, 128, 160, 166,
+192, 255), the mix is even but the tone is not exact. Each channel is reduced by itself, so a picture can show a
+mix of channel levels that is not itself one of the palette's colours, unless the palette holds every
+combination, as `news`'s does.
+
 **Rationale.** SRC-23 asks that calendars, chats and the other shared examples be "degraded" to the
 system, and that all examples be faithful to the original. ADR-25 chose pack-level period rules over a
 copy of every pattern per pack. The modern systems need no degrading.

@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.151
+impl_version: 0.3.152
 status: draft
 updated: 2026-12-14
 page_id: IMPL.CONF
@@ -172,3 +172,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.144 | 2026-12-14 | `visi-on-screen` and the `pack-visi-on` cases (820 cases) (#148) |
 | 0.3.146 | 2026-12-14 | `news-screen` and the `pack-news` cases (824 cases) (#150) |
 | 0.3.151 | 2026-12-14 | `shape-frame-zstack`, `shape-frame-one-axis`; `pack-perq-own-2` regenerated, its wire without inline `flex` (826 cases) (#157) |
+| 0.3.152 | 2026-12-14 | 36 cases of `amiga`, `cde`, `gsos`, `news`, `riscos` and `win95` regenerated, their picture filters dithering each channel by its own step (826 cases) (#156) |

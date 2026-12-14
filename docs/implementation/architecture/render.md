@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.151
+impl_version: 0.3.152
 status: draft
 updated: 2026-12-14
 page_id: IMPL.REND
@@ -326,10 +326,18 @@ and the base stylesheet draws `.mkd-frame img` of such a figure with `filter: va
 
 A filter is an ordered dither: a 4 × 4 Bayer tile (`feImage` of a data-URI SVG, `feTile`) added to the
 picture with weight `1 / (n − 1)` and offset `−1 / (2(n − 1))` (`feComposite arithmetic`), then each
-channel reduced by a `discrete` transfer to the palette's levels (`n` the most levels of any channel;
-`dither-1bit` first greys the picture and uses the darkest and lightest palette colours), then cut to
+channel reduced by a `discrete` transfer to the palette's levels (`dither-1bit` first greys the picture and uses the darkest and lightest palette colours), then cut to
 the picture's own alpha. `win1`'s levels are `0 0.3333 0.6667 1` on each channel. Numbers are written with
-at most four decimals, the same in both variants.
+at most four decimals, rounded half away from zero, the same in both variants.
+
+`n` is the number of levels of a channel. The sum has one weight for all three, so where the channels'
+numbers differ (`amiga`, `cde`, `gsos`, `news`, `riscos`, `win95`) it takes that of the channel with the fewest
+levels above one, the largest step, and `_steps` (`stepsOf`) first scales the tile per channel with one
+`feColorMatrix` (`result="steps"`): `r × tile + (1 − r) / 2`, `r` the channel's step over the largest. The middle
+grey stays where it is, so the sum's offset is right for every channel; the values stay within 0 to 1 and the
+tile is opaque, so nothing is clamped between the primitives and no premultiplied alpha comes in. In `news`, `r`
+is `1 0.5 1` and the weight `0.25`. A channel with one level shows it whatever is added and is not scaled. With
+the same number of levels in every channel there is no such matrix.
 
 ## Style builder — `render/style.py`
 
@@ -372,3 +380,4 @@ at most four decimals, the same in both variants.
 | 0.3.81 | 2026-11-28 | Crowded rows: HStacks and toolbars wrap, row text and plain VStacks break the line at their longest word (#102) |
 | 0.3.84 | 2026-11-28 | Period rules: `render/period.py`, `Renderer.icon` (own glyphs, the period map, the text fallback), `Renderer.picture` and the figure's picture filters (R-PACK-031, #106) |
 | 0.3.151 | 2026-12-14 | Shapes stand where their stack's alignment puts them and fill an axis without a frame (R-REND-014.C7, C8, #157) |
+| 0.3.152 | 2026-12-14 | Picture filters dither each channel by its own step: `_steps`, `stepsOf` (R-PACK-031.C12, #156) |

@@ -144,7 +144,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
 | R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
-| R-PACK-031 | Period-faithful examples in system packs | 0.19.25 | 0.19.25 | 2026-11-29 | #123 |
+| R-PACK-031 | Period-faithful examples in system packs | 0.24.5 | 0.24.5 | 2026-12-14 | #156 |
 | R-PACK-034 | Salesforce Lightning Design System 2 pack | 0.24.1 | 0.24.1 | 2026-12-14 | #154 |
 | R-PACK-035 | Atlassian Design System pack | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
 | R-PACK-036 | Xerox Alto pack | 0.23.17 | 0.23.17 | 2026-12-14 | #145 |

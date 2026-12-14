@@ -2,9 +2,9 @@
 requirement: R-PACK-031
 title: Period-faithful examples in system packs
 status: implemented
-version: 0.19.25
-date: 2026-11-29
-issue: 123
+version: 0.24.5
+date: 2026-12-14
+issue: 156
 ---
 
 # R-PACK-031 — Period-faithful examples in system packs
@@ -13,6 +13,7 @@ issue: 123
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.24.5 | 2026-12-14 | implemented | #156 | C12 (#156): filter_svg/filterSvg scale the Bayer tile per channel with one feColorMatrix where the palette's channels have different numbers of levels (amiga, cde, gsos, news, riscos, win95); other filters unchanged | [Rendering](../narrative/architecture/render.md), [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.19.25 | 2026-11-29 | implemented | #123 | vista declares its period (#123): truecolor, own icons for the core icons it maps, text fallback, photo; option-button segmented controls, an Aero check-box switch, a plain shared search field (the shell's search boxes keep their magnifier) and a centred notification-balloon toast, framed messages and avatars; every shared example shown without variant or omission; no operating-system pack is pending any longer | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.25 | 2026-11-29 | implemented | #122 | winxp declares its period (#122): truecolor, own icons for the core icons it maps, text fallback, photo; option-button segmented controls, a Luna check-box switch, a plain search field and a centred notification-balloon toast, framed messages and avatars; every shared example shown without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.25 | 2026-11-29 | implemented | #121 | aqua declares its period (#121): truecolor, own icons for the core icons it maps, text fallback, photo; Aqua radio-button segmented controls (toolbars keep gel segments), a check-box switch, a plain rounded search field and a centred pinstriped toast; every shared example shown without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

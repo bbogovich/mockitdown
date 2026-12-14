@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: Period palette, icons and imagery
-verifies: [C1, C2, C3, C4, C5, C8, C9, C10, C11]
+verifies: [C1, C2, C3, C4, C5, C8, C9, C10, C11, C12]
 ---
 
 Automated, written by the issue that builds the mechanism (#106) and grown by each pack issue:
@@ -21,7 +21,13 @@ Automated, written by the issue that builds the mechanism (#106) and grown by ea
    pack token `--mkd-imagery` names the filter (C3, C10, C11). The same assertions in
    `typescript/tests/unit/period.test.ts`, with the same expected values; the conformance cases
    `period-win1-icons`, `period-win1-imagery` and `period-win1-controls` hold the markup both renderers
-   produce.
+   produce. What the filter adds to each channel, read from its markup (`DitherAmplitudeTests`, and the same in
+   the unit tests): for a palette of 2 red, 4 green and 3 blue levels the Bayer tile scaled by 1, 1/3 and 1/2
+   about its middle, with weight 1 and offset −1/2; for every shipped dithering pack, light and dark, `1 / (n − 1)`
+   per channel, its middle at 0, with the scaling only in `amiga`, `cde`, `gsos`, `news`, `riscos` and `win95`;
+   for the same number of levels in every channel, for greys and for `dither-1bit` the whole filter as it was with
+   one weight for all; for a channel of one level no scaling of its own (C12). It failed before #156 for those six
+   packs.
 2. `typescript/tests/browser/period.spec.mjs`: for every pack declaring a period with a list palette, each
    example its Examples tab shows and every element sample, rendered light and dark: every computed
    `color` (of an element holding text), `background-color`, gradient stop, `border-*-color`,
@@ -34,3 +40,7 @@ Automated, written by the issue that builds the mechanism (#106) and grown by ea
    before each option; the toggle's track square and bordered, its knob not shown; the search field's
    icon not shown, with neither a glyph nor text; the toast with no shadow, a border on every side and
    its centre within 2 points of the screen's (C5).
+4. The same browser test, in `news` (5, 9, 5 levels), `amiga` (2, 4, 3) and `win1` (4, 4, 4): a picture of flat
+   patches, 64 values of each channel, screenshot; the pixels show exactly the channel's levels, and in every
+   channel more than three quarters of the values are drawn as a mix of two levels (C12). Before #156 it was 45 %
+   of `news`'s reds and 31 % of `amiga`'s.

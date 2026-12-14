@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.24.3
+spec_version: 0.24.5
 status: draft
 updated: 2026-12-14
 page_id: PACK.5
@@ -1992,6 +1992,14 @@ figure carries (C10), the same markup in both renderers; the filter's levels com
 palette is grey only, to the grey of each pixel in its four greys. The gallery and the
 index tests read `variants` and `omit` through one pure module, `typescript/pages/patterns.js` (C6).
 
+**As built (#156).** Each channel is dithered by its own step (C12). Until then all three were dithered by the
+step of the channel with the most levels, so in `news` (5 red, 9 green and 5 blue levels) red and blue got half
+the pattern they needed and their gradients showed bands; `amiga`, `cde`, `gsos`, `riscos` and `win95` were
+affected too. The step treats a channel's levels as evenly spaced: where they are not (`win95`'s 0, 128, 160, 166,
+192, 255), the mix is even but the tone is not exact. Each channel is reduced by itself, so a picture can show a
+mix of channel levels that is not itself one of the palette's colours, unless the palette holds every
+combination, as `news`'s does.
+
 **Rationale.** SRC-23 asks that calendars, chats and the other shared examples be "degraded" to the
 system, and that all examples be faithful to the original. ADR-25 chose pack-level period rules over a
 copy of every pattern per pack. The modern systems need no degrading.
@@ -2018,7 +2026,13 @@ Automated, written by the issue that builds the mechanism (#106) and grown by ea
    pack token `--mkd-imagery` names the filter (C3, C10, C11). The same assertions in
    `typescript/tests/unit/period.test.ts`, with the same expected values; the conformance cases
    `period-win1-icons`, `period-win1-imagery` and `period-win1-controls` hold the markup both renderers
-   produce.
+   produce. What the filter adds to each channel, read from its markup (`DitherAmplitudeTests`, and the same in
+   the unit tests): for a palette of 2 red, 4 green and 3 blue levels the Bayer tile scaled by 1, 1/3 and 1/2
+   about its middle, with weight 1 and offset −1/2; for every shipped dithering pack, light and dark, `1 / (n − 1)`
+   per channel, its middle at 0, with the scaling only in `amiga`, `cde`, `gsos`, `news`, `riscos` and `win95`;
+   for the same number of levels in every channel, for greys and for `dither-1bit` the whole filter as it was with
+   one weight for all; for a channel of one level no scaling of its own (C12). It failed before #156 for those six
+   packs.
 2. `typescript/tests/browser/period.spec.mjs`: for every pack declaring a period with a list palette, each
    example its Examples tab shows and every element sample, rendered light and dark: every computed
    `color` (of an element holding text), `background-color`, gradient stop, `border-*-color`,
@@ -2031,6 +2045,10 @@ Automated, written by the issue that builds the mechanism (#106) and grown by ea
    before each option; the toggle's track square and bordered, its knob not shown; the search field's
    icon not shown, with neither a glyph nor text; the toast with no shadow, a border on every side and
    its centre within 2 points of the screen's (C5).
+4. The same browser test, in `news` (5, 9, 5 levels), `amiga` (2, 4, 3) and `win1` (4, 4, 4): a picture of flat
+   patches, 64 values of each channel, screenshot; the pixels show exactly the channel's levels, and in every
+   channel more than three quarters of the values are drawn as a mix of two levels (C12). Before #156 it was 45 %
+   of `news`'s reds and 31 % of `amiga`'s.
 
 **R-PACK-031.TC-2 — Pattern variants and omissions**
 
@@ -2065,6 +2083,7 @@ shown (C7).
 | C9 | Where `iconFallback` is `"text"`, the renderer MUST leave out an icon that stands beside a visible label (the title of a Label or Button, a field's icons, a tab's or an option's label) and MUST draw any other icon as a `span.mkd-icon--text` holding its text: the label of an icon-only Button or Label, else the element's `accessibilityLabel`, else the text the shared icon table's `text` map gives the icon's glyph, else the glyph's name in words. |
 | C10 | The renderer MUST mark the figure of a pack with a `period` with `data-period="true"` and `data-imagery`, and for a dither MUST place in the figure an SVG filter for each appearance it renders (`mkd-imagery-<pack>-<appearance>`: an ordered 4 × 4 dither reducing each colour channel to the levels of that appearance's palette; for `dither-1bit`, the grey picture reduced to the palette's darkest and lightest colours; for a palette of greys only, the grey picture reduced to its greys), named by the pack token `--mkd-imagery`, through which the base stylesheet draws every picture of the frame. |
 | C11 | With `imagery: "placeholder"` the renderer MUST draw a picture as a `span.mkd-picture` holding a `span.mkd-picture__label` (the image's alt text, else its name) and an avatar's picture as the avatar's initials. |
+| C12 | The picture filter of C10 MUST dither each colour channel by the step between that channel's own levels, `1 / (n − 1)` of the full range for a channel of `n` levels, centred on the picture's value, so that a channel with few levels is mixed as fully as one with many; the levels, evenly spaced or not, each take an equal share of the channel's range, and a channel of one level shows that level. |
 
 ---
 
@@ -2136,6 +2155,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
 | 0.24.1 | 2026-12-14 | as built (#154): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; TC-1 steps 7 and 8, the rendered contrast |
@@ -2181,6 +2201,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
 | 0.24.1 | 2026-12-14 | as built (#154): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; TC-1 steps 7 and 8, the rendered contrast |
 | 0.24.0 | 2026-12-14 | approximate the design system's token values with the pack's own (#154, #155: the developer's answer) |
