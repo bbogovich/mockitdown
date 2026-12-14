@@ -10,7 +10,7 @@ import re
 import unittest
 
 from tests.helpers import ROOT  # noqa: F401  (puts src on sys.path)
-from tests.test_retro_packs import SHARED, RetroPackChecks, _pack_json
+from tests.retro_helpers import SHARED, RetroPackChecks, _pack_json
 from mockitdown import RenderOptions, render
 
 
