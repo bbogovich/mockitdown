@@ -412,8 +412,8 @@ reusable component, data-driven lists and a form. The visitor's work stays in th
 (`localStorage`, never a server), with Open, Save and Reset in the top bar. The help page walks through
 every part of the tools; its command table is checked against the session's own command list, so it
 cannot fall behind the commands. It is written for someone who has never used the tools, opens
-with an annotated screenshot of the designer's parts, and shows the Commands menu, its inline prompt and a
-gallery drag as screenshots of the demo. The Pages workflow assembles both pages at `/designer/` exactly as it
+with an annotated screenshot of the designer's parts, and shows the Commands menu, its inline prompt, the template
+picker and a gallery drag as screenshots of the demo. The Pages workflow assembles both pages at `/designer/` exactly as it
 assembles the gallery at `/gallery/`.
 
 The sample, "Trailhead", has two sections: "Phone app" holds a sign-in form ("Sign in") and a list of
@@ -440,6 +440,8 @@ Browser tests (`typescript/tests/browser/designer-demo.spec.mjs`, "TC-1 steps 1,
    file restores the edited document and stores it; Open with a file of invalid JSON shows the file's
    name and the reason in the `alert` and keeps the document, and a file that opens clears it (C3, C4).
 6. The designer's `help-href` is `designer-help.html` (C5).
+7. New Mockup offers Blank and the twelve shared patterns of `shared/patterns/index.json`, read from the
+   served folder (C12; `typescript/tests/browser/templates.spec.mjs`, "TC-1 step 2").
 
 **R-WEB-008.TC-2 — The help page and its command table**
 

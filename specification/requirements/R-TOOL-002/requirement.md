@@ -2,12 +2,12 @@
 id: R-TOOL-002
 title: "The outline: mockitdown-outline"
 status: active
-version: 0.20.0
-rev: 6
+version: 0.23.11
+rev: 7
 page: WEB.4
 slot: reqs
 order: 2
-hash: 682593a57835
+hash: ad2857bf8e5e
 source: [SRC-12, SRC-13]
 realizes: [F-19]
 requires: [R-EDIT-006]
@@ -29,6 +29,6 @@ C11: Right on an expanded row MUST select its first child and Left on a collapse
 C12: Every row whose node is selected MUST carry `aria-selected="true"`, so that all the rows of a `ForEach` are selected with it, and the tree MUST keep the keyboard focus on itself and name the current row by `aria-activedescendant`.
 C13: The outline MUST join a session as R-EDIT-006.C11 says, making a session of its own over an empty document when none is given, and MUST dispatch the notifications of a session of its own as the DOM events of R-EDIT-006.C7 and MUST NOT dispatch those of a session it joined.
 C14: The outline MUST rebuild its rows after every `change` of the active mockup other than a move and after an `active` notification, and MUST keep its last rows when the mockup does not evaluate.
-C15: The outline MUST expose the properties `rows` (every row in document order) and `rendered` (a promise that resolves once the rows are up to date), the shadow parts `tabs`, `tab`, `tree`, `row`, `twisty`, `link`, `name`, `label`, `chip`, `mockups` and `mockup`, and the custom properties `--mkd-outline-selected-background` and `--mkd-outline-hover-background` for the row colours.
+C15: The outline MUST expose the properties `rows` (every row in document order) and `rendered` (a promise that resolves once the rows are up to date), the shadow parts `tabs`, `tab`, `tree`, `row`, `twisty`, `link`, `name`, `label`, `chip`, `mockups`, `mockup` and `add-mockup`, and the custom properties `--mkd-outline-selected-background` and `--mkd-outline-hover-background` for the row colours.
 V1: On `pages/editor.html`, selecting the nested button in the editor expands the list and the card in the outline and selects and shows the button's row (F-19.AC3).
-C16: Outside Preview mode the Mockups tab MUST show an Add button (`part="add-mockup"`, accessible name "Add mockup", a `+` and the text Add) above the list; activating it MUST dispatch a cancelable `mockitdown-new-mockup` event (bubbling, composed) and, when no listener cancels it, run `session.run('newMockup')`, adding a blank mockup (R-TOOL-012.C11); the designer cancels it and opens its template picker instead (R-TOOL-015.C4).
+C16: Outside Preview mode the Mockups tab MUST show an Add button (`part="add-mockup"`, accessible name "Add mockup", a `+` and the text Add) above the list, staying in view while the list scrolls; activating it MUST dispatch a cancelable `mockitdown-new-mockup` event (bubbling, composed) and, when no listener cancels it, run `session.run('newMockup')`, adding a blank mockup (R-TOOL-012.C11); the designer cancels it and opens its template picker instead (R-TOOL-015.C4).

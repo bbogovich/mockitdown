@@ -21,3 +21,8 @@ the usual tree pattern: Right on an open row goes to its first child, Left on a 
 parent, and the selection follows the current row, so a selection made anywhere — a click in the
 editor, a key here — shows in both. The first level starts open; deeper rows open as the selection
 reaches them.
+
+**As built (#138).** The Mockups tab begins with an Add button. The outline only announces the wish to add
+(`mockitdown-new-mockup`): alone it adds a blank mockup, in the designer the template picker opens
+(R-TOOL-015). The button stays above the list, which scrolls by itself, and a mockup that becomes active is
+scrolled into view in it, so that a new one at the end of a long list is seen.

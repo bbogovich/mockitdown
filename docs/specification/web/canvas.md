@@ -1,8 +1,8 @@
 ---
 title: "Canvas of named mockups"
-spec_version: 0.20.0
+spec_version: 0.23.11
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: WEB.5
 ---
 
@@ -379,6 +379,15 @@ package does not bundle the patterns.
 **Verification.** TC-1: unit tests of `templatesFor` against a hand-written index (order, `packs`, `omit`,
 `variants`) and browser tests of the picker on `pages/designer-demo.html`.
 
+**As built (#138).** The rules are in `design/templates.ts`, which the gallery page's `patterns.js` re-exports
+under its own names. A template keeps every rendering option the gallery passes from its entry, not only
+`device` and `chrome`: the Mac app of `swiftui` shows its menu bar only with `menubar` and `app`. Blank is
+added in the picker's pack too, since the picker is the active mockup's. A failed index is tried again at the
+next opening, so a lost connection does not cost the templates until a reload. The titles of the system
+examples run to several lines (the longest has 190 characters); they wrap rather than being cut, and the
+full-screen examples are scaled into the preview, which is drawn once the focus has rested on a template
+for 90 ms, so that a held arrow key stays quick.
+
 **R-TOOL-015.TC-1 — Templates and the picker**
 
 1. Unit test: `templatesFor` on a hand-written index of five entries — two shared, one omitting `nls`,
@@ -392,20 +401,35 @@ package does not bundle the patterns.
 3. The Commands menu's New Mockup and `designer.run('newMockup')` open the same picker; Esc closes it and
    adds nothing; `designer.run('newMockup', {code: "Text(\"x\")"})` adds at once.
 4. With `templates-href` naming a missing file the picker offers only Blank and shows the reason; choosing
-   Blank adds `VStack {}`.
+   Blank adds `VStack {}`. With the index back and a template's file missing, choosing that template keeps
+   the picker open with the reason and adds nothing.
 5. Without a listener a standalone outline's Add button adds a blank mockup (R-TOOL-002.C16).
+
+6. The keys: Up from Blank wraps to the last template, Home and End go to the ends, `kan` finds Kanban
+   board, Tab goes round Cancel, Create and the focused template, and Create and a double-click add the
+   focused one; Cancel, a click beside the picker, a click outside the designer and Preview mode close it
+   with nothing added, and Cmd/Ctrl+Z and Delete pressed in it change nothing.
+7. With a `swiftui` mockup active the pack's own examples come before the shared ones, in a list that
+   scrolls inside the designer's box; the Mac app's template gives its mockup the options `pack`, `device`,
+   `menubar` and `app`; the index is requested once for two openings. A host's `templates` replace the
+   index, which is then not requested.
+
+Tests: `typescript/tests/unit/templates.test.ts` (step 1, the options, the index's problems, the title
+search) and `typescript/tests/browser/templates.spec.mjs` (steps 2 to 7, Chromium).
 
 **Realizes.** F-20
 
 | | Statement |
 |---|---|
 | C1 | `mockitdown/design` MUST offer `templatesFor(entries, pack)`, using no DOM, that gives the entries of a patterns index (`shared/patterns/index.json`'s `patterns`) shown for `pack` as R-WEB-004.C14, C33 and C34 give them: the entries naming `pack` in `packs` first, then the shared ones without `packs`, each group in index order, those whose `omit` names `pack` left out, and each one's `file` its variant for `pack` when `variants` names one; the gallery page's `pages/patterns.js` MUST use it rather than a copy of the rule. |
-| C2 | The designer MUST take the attribute `templates-href`, the address of a patterns index whose `file` entries are resolved against it, and the property `templates`, an array of `{id, title, code, options}` that, when set, MUST be offered instead of the index; the index MUST be fetched once, when the picker first opens, and a failed fetch or an unreadable index MUST leave only Blank offered, with the reason shown in the picker (`part="template-error"`). |
+| C2 | The designer MUST take the attribute `templates-href`, the address of a patterns index whose `file` entries are resolved against it, and the property `templates`, an array of `{id, title, code, options}` that, when set, MUST be offered instead of the index; Blank staying first; the index MUST be fetched once, when the picker first opens, and again only after `templates-href` changed or at the next opening after a failure; a failed fetch or an unreadable index MUST leave only Blank offered, with the reason shown in the picker (`part="template-error"`); without both the picker MUST offer only Blank and show no reason. |
 | C3 | The picker's pack MUST be the active mockup's `pack` option, else the document's default pack, else `base`; its templates MUST be Blank (`VStack {}`, no options) first, then the entries `templatesFor(entries, pack)` gives, each showing its `title`. |
-| C4 | The Add button of the Mockups list (R-TOOL-002.C16), the Commands menu's New Mockup (R-TOOL-003.C22) and `designer.run('newMockup')` without a `code` argument MUST open the template picker (`part="template-picker"`, `role="dialog"`, `aria-modal="true"`, labelled "New mockup"), centred over the view, outside Preview mode; `designer.run('newMockup', {code})` and `session.run('newMockup')` MUST still add a mockup at once without the picker. |
-| C5 | The picker MUST list its templates as a `listbox` (`part="template-list"`, each `option` with `part="template"` and `data-template` its `id`, Blank's id `blank`) and show the focused template rendered read-only beside the list (`part="template-preview"`, a `mockitdown-mockup` in the picker's pack with the template's options); it MUST open with Blank focused, Up and Down moving the focus (wrapping), Home and End to the first and last, typed characters searching the titles, Enter or a double-click choosing the focused template, a Create button (`part="template-create"`) choosing it too, and Esc, a Cancel button or a click outside the picker closing it with nothing added, the focus returned to where it was. |
-| C6 | Choosing a template MUST read its file (relative to `templates-href`) and add it through `session.newMockup(code, options)` (R-TOOL-012.C11) as one undo step, named and placed as R-TOOL-012.C8 says and made active, its options the entry's `device` and `chrome` and, when the picker's pack is not the document's default pack, `pack`; a file that cannot be read MUST keep the picker open with the reason shown in `template-error` and add nothing. |
+| C4 | The Add button of the Mockups list (R-TOOL-002.C16), the Commands menu's New Mockup (R-TOOL-003.C22) and `designer.run('newMockup')` without a `code` argument MUST open the template picker (`part="template-picker"`, `role="dialog"`, `aria-modal="true"`, labelled "New mockup"), centred over the view, outside Preview mode; `designer.run('newMockup', {code, options})` and `session.run('newMockup')`, with or without `{code, options}`, MUST still add a mockup at once without the picker; `designer.run('newMockup')` MUST return `{picker: true}`, or an `error` in Preview mode, and a change of mode, of the document or of the templates MUST close an open picker. |
+| C5 | The picker MUST list its templates as a `listbox` (`part="template-list"`, each `option` with `part="template"` and `data-template` its `id`, Blank's id `blank`) and show the focused template rendered read-only beside the list (`part="template-preview"`, a `mockitdown-mockup` in the picker's pack with the template's options); it MUST open with Blank focused, Up and Down moving the focus (wrapping), Home and End to the first and last, typed characters searching the titles (one that starts with them, else one with a word that does, case ignored), Enter or a double-click choosing the focused template, a Create button (`part="template-create"`) choosing it too, and Esc, a Cancel button or a click outside the picker closing it with nothing added, the focus returned to where it was. |
+| C6 | Choosing a template MUST read its file (relative to `templates-href`) and add it through `session.newMockup(code, options)` (R-TOOL-012.C11) as one undo step, named and placed as R-TOOL-012.C8 says and made active, its options the entry's `device`, `chrome`, `menubar`, `app` and `windowed` (R-WEB-004.C14), or a host template's `options`, and, when the picker's pack is not the document's default pack, `pack`, Blank included; a file that cannot be read MUST keep the picker open with the reason shown in `template-error` and add nothing. |
 | C7 | The picker's markup and behaviour MUST be held in a module of the designer's elements (`designer-templates.ts`) that does not import the designer element, the rules of C1 and C3 in `mockitdown/design` (A-WEB-5.K2). |
+| C8 | The open picker MUST keep the keyboard: Tab and Shift+Tab MUST move only between the focused template, Cancel and Create, and no key pressed in it MUST reach the designer's shortcuts (R-EDIT-007.C10, R-EDIT-008). |
+| C9 | The picker MUST lie inside the designer's box, its list scrolling on its own and showing each title whole, the list above the preview when the picker is narrower than 560 CSS pixels, and the preview MUST be scaled down to show the whole mockup. |
 | V1 | Choosing the Sign-in form template from the Add button adds a mockup whose code is the sign-in pattern's, in the active mockup's pack, and makes it active; one undo removes it (F-20.AC10). |
 | V2 | A pack that omits a shared pattern (nls) is not offered it, and a pack with a variant of it is offered the variant's file. |
 
@@ -413,7 +437,7 @@ package does not bundle the patterns.
 
 | Version | Date | Change |
 |---|---|---|
-| 0.20.0 | 2026-11-29 | New R-TOOL-015: New mockups from templates |
+| 0.23.11 | 2026-12-14 | as built (#138): a template keeps all its entry's rendering options, Blank takes the picker's pack, a failed index is tried again; the picker's keys and size (C8, C9) |
 | 0.19.3 | 2026-11-29 | as built (#135): with the appearance both a frame keeps one rendering's width, the light and dark cells side by side in it (C14 new; TC-3 new; prose) |
 | 0.14.5 | 2026-11-28 | as built (#90): the current section through session.currentSection and setCurrentSection (C16, notifying section), following its section and cleared by an undo removing it (C17); designer.run and canvas.editSectionName for New Section without a name (C14); deleting the last section of a document opened without sections removes the key (C15); TC-3 verifies C11-C17 |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |

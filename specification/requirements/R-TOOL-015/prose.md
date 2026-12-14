@@ -14,3 +14,12 @@ package does not bundle the patterns.
 
 **Verification.** TC-1: unit tests of `templatesFor` against a hand-written index (order, `packs`, `omit`,
 `variants`) and browser tests of the picker on `pages/designer-demo.html`.
+
+**As built (#138).** The rules are in `design/templates.ts`, which the gallery page's `patterns.js` re-exports
+under its own names. A template keeps every rendering option the gallery passes from its entry, not only
+`device` and `chrome`: the Mac app of `swiftui` shows its menu bar only with `menubar` and `app`. Blank is
+added in the picker's pack too, since the picker is the active mockup's. A failed index is tried again at the
+next opening, so a lost connection does not cost the templates until a reload. The titles of the system
+examples run to several lines (the longest has 190 characters); they wrap rather than being cut, and the
+full-screen examples are scaled into the preview, which is drawn once the focus has rested on a template
+for 90 ms, so that a held arrow key stays quick.

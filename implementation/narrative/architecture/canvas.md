@@ -1,8 +1,8 @@
 ---
 title: The canvas
-impl_version: 0.3.92
+impl_version: 0.3.135
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: IMPL.CANVAS
 ---
 
@@ -139,3 +139,4 @@ IT-55's Preview check reads the previews from the canvas's frames. See [Testing]
 | 0.3.74 | 2026-11-28 | `elements/canvas.ts` split: the style sheet into `canvas-css.ts`, the minimap into `canvas-minimap.ts`, the sections into `canvas-sections.ts`, the rename field into `canvas-rename.ts`; canvas.ts 763 lines (was 1085), behaviour unchanged (#95) |
 | 0.3.75 | 2026-11-28 | The editor's scale computed by `scaleOf` in `editor-geometry.ts` (#96) |
 | 0.3.92 | 2026-11-29 | A frame takes one cell's width (`naturalWidth`), so with the appearance Both the light and dark cells share it and no frame covers its neighbour (R-TOOL-011.C14) (#135) |
+| 0.3.135 | 2026-12-14 | `naturalWidth` and the options' attributes moved to `elements/rendering.ts`, shared with the template picker; behaviour unchanged (#138) |

@@ -1,8 +1,8 @@
 ---
 title: The outline element
-impl_version: 0.3.76
+impl_version: 0.3.135
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: IMPL.OUTLINE
 ---
 
@@ -26,6 +26,7 @@ Drag and drop (R-TOOL-005, #30): rows that are not derived drag their nodes, and
 | `src/elements/outline.ts` | `OutlineElement`, `OUTLINE_TAG`, `OUTLINE_ATTRIBUTES` (`import-base`), and, re-exported from `outline-rows.ts`, `OUTLINE_INDENT` (14) and the `OutlineRow` type; the session, `#build`, drawing, the tabs, pointer and keys |
 | `src/elements/outline-css.ts` (#97) | `OUTLINE_CSS`, the outline's shadow-root style sheet, specific to the outline, and `LINK_SVG`, a derived row's link icon |
 | `src/elements/outline-rows.ts` (#97) | `OutlineRow`, `OUTLINE_INDENT`, `RowState`; `rowsFrom(session, mockup, views, pack)` (with the private `childViews`, `mainLabel`, `viewId`), `allRows`, `visibleRows(roots, expanded)`, `rowElement(doc, row, index, state)`: pure functions that change nothing |
+| `src/elements/outline.ts` (#138) | the Add button above the Mockups list (part `add-mockup`): `NEW_MOCKUP_EVENT` (`mockitdown-new-mockup`, cancelable), not cancelled a blank mockup; see [New mockups from templates](templates.md) |
 | `src/elements/outline-drag.ts` (#97) | `OutlineDrag`, the drag from a row and the drop target, through `OutlineDragHost` (see [Drag and drop](drag-drop.md)) |
 | `src/elements/mockup.ts` | `evaluateWithImports(code, options, importBase, stale)`, beside `renderWithImports`; both run the same import loop (`withImports`) over the shared import cache |
 | `src/elements/define.ts` | `ELEMENT_TAGS` and `defineElements()` now include `mockitdown-outline` |
@@ -125,3 +126,4 @@ flowchart TD
 | 0.3.64 | 2026-11-28 | Rebuilds scheduled by the shared `RenderScheduler` (`scheduler.ts`, see [The mockup element](elements.md)) (#87) |
 | 0.3.65 | 2026-11-28 | The session found and subscribed to through the shared `SessionLink` (`session-link.ts`) (#89) |
 | 0.3.76 | 2026-11-28 | `elements/outline.ts` split: the style sheet into `outline-css.ts`, the row building and the row element into `outline-rows.ts`, the drag and drop into `outline-drag.ts`; outline.ts 504 lines (was 781), behaviour unchanged (#97) |
+| 0.3.135 | 2026-12-14 | The Mockups tab's Add button (R-TOOL-002.C16); the active mockup's row scrolled into view (#138) |

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.23.11 | 2026-12-14 | `WEB.2`, `WEB.4`, `WEB.5` | as built (#138): new mockups from templates, R-TOOL-015 C2, C4 to C6, C8, C9; the Add button, R-TOOL-002 C15, C16; R-WEB-008 TC-1 |
 | 0.23.10 | 2026-12-14 | `WEB.4` | as built (#137): the left column's split, R-TOOL-003 C23, C24 |
 | 0.23.9 | 2026-12-14 | `WEB.4` | as built (#136): a drag selects no page text, also in Safari; R-TOOL-005 C7, C13, TC-3 |
 | 0.23.8 | 2026-12-14 | `PACK.1` | as built (#128): kde-plasma's system examples (R-PACK-008.C42): the Plasma desktop with Kickoff and Dolphin, the running applications, Kate and KMail, and the Plasma and KDE logos |

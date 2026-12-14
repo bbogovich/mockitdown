@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The demo page on the development server
-verifies: [C1, C2, C3, C4, C5, C8]
+verifies: [C1, C2, C3, C4, C5, C8, C12]
 ---
 
 Browser tests (`typescript/tests/browser/designer-demo.spec.mjs`, "TC-1 steps 1, 2, 6", "TC-1 step 3",
@@ -20,3 +20,5 @@ Browser tests (`typescript/tests/browser/designer-demo.spec.mjs`, "TC-1 steps 1,
    file restores the edited document and stores it; Open with a file of invalid JSON shows the file's
    name and the reason in the `alert` and keeps the document, and a file that opens clears it (C3, C4).
 6. The designer's `help-href` is `designer-help.html` (C5).
+7. New Mockup offers Blank and the twelve shared patterns of `shared/patterns/index.json`, read from the
+   served folder (C12; `typescript/tests/browser/templates.spec.mjs`, "TC-1 step 2").

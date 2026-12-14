@@ -1,8 +1,8 @@
 ---
 title: The pack gallery
-impl_version: 0.3.85
+impl_version: 0.3.135
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: IMPL.GALLERY
 ---
 
@@ -187,7 +187,7 @@ right edge, as a real application at that resolution would be.
 
 An entry with `packs` (R-WEB-004.C14) is an example application for those packs only: it may
 `import` their module and use their own elements. `pages/patterns.js`, a pure module the page and the
-tests share, keeps it out of every other pack (`patternShown`) and lists a pack's own examples before
+tests share (since #138 the rules of `mockitdown/design`, `design/templates.ts`, under its own names), keeps it out of every other pack (`patternShown`) and lists a pack's own examples before
 the shared ones, each group in index order (`patternsFor`, R-WEB-004.C33), in the tab, its index,
 `renderAll()` and `source()` alike. Any entry may also carry `variants` (pack id → a pattern file shown
 for that pack in place of `file`, `patternFile`) and `omit` (pack ids it is not shown for) (C34,
@@ -333,3 +333,4 @@ checks the gallery in Chromium. See [Build and publish](../build-publish.md#the-
 | 0.3.82 | 2026-11-28 | A pack's own examples first (`patternsShown`, R-WEB-004.C33); the four GS/OS examples (#103) |
 | 0.3.84 | 2026-11-28 | `pages/patterns.js`: an entry's `variants` and `omit` (R-WEB-004.C34, #106) |
 | 0.3.85 | 2026-11-28 | The pack's trademark notice below its facts (R-WEB-004.C35, #107) |
+| 0.3.135 | 2026-12-14 | `pages/patterns.js` re-exports the rules of `design/templates.ts`, shared with the designer's [template picker](templates.md) (#138) |

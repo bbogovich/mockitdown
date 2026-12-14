@@ -2,12 +2,12 @@
 id: R-WEB-008
 title: Designer demo and help pages
 status: active
-version: 0.20.0
-rev: 4
+version: 0.23.11
+rev: 5
 page: WEB.2
 slot: reqs
 order: 5
-hash: ad9b4caed030
+hash: 26961a08fbb4
 source: [SRC-24, SRC-25]
 realizes: [F-22]
 requires: [R-TOOL-003, R-WEB-003, R-WEB-004]

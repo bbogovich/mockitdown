@@ -1,6 +1,6 @@
 ---
 title: "Design-tool components"
-spec_version: 0.23.10
+spec_version: 0.23.11
 status: draft
 updated: 2026-12-14
 page_id: WEB.4
@@ -138,6 +138,11 @@ parent, and the selection follows the current row, so a selection made anywhere 
 editor, a key here — shows in both. The first level starts open; deeper rows open as the selection
 reaches them.
 
+**As built (#138).** The Mockups tab begins with an Add button. The outline only announces the wish to add
+(`mockitdown-new-mockup`): alone it adds a blank mockup, in the designer the template picker opens
+(R-TOOL-015). The button stays above the list, which scrolls by itself, and a mockup that becomes active is
+scrolled into view in it, so that a new one at the end of a long list is seen.
+
 **R-TOOL-002.TC-1 — Tree and selection sync**
 
 Browser test (Chromium, `typescript/tests/browser/outline.spec.mjs`, "TC-1: tree and selection sync")
@@ -162,6 +167,18 @@ button in the editor highlights exactly the button's row. The tabs read Elements
 Mockups tab hides the tree and lists `Mockup`, marked current. An outline given a host session over
 mockups A and B with B active lists both, B marked, and shows B's rows `VStack` and `Text "second" #t2`.
 
+**R-TOOL-002.TC-3 — The Mockups tab's Add button**
+
+Browser tests (Chromium, `typescript/tests/browser/templates.spec.mjs`, "R-TOOL-002.C16: the Add button stays
+in view …" and "TC-1 step 5: a standalone outline's Add …"):
+
+1. On `pages/designer-demo.html` with twenty more mockups and the outline at its lowest (80 CSS pixels),
+   the Mockups tab shows the Add button inside the pane above a list that scrolls, before and after the
+   list is scrolled to its end.
+2. A standalone outline over an empty document: Add dispatches `mockitdown-new-mockup`, bubbling, composed
+   and cancelable, from the outline, and adds `Mockup 1` with the code `VStack {}`; when a listener cancels
+   the event it adds nothing.
+
 **Realizes.** F-19
 
 | | Statement |
@@ -180,9 +197,9 @@ mockups A and B with B active lists both, B marked, and shows B's rows `VStack` 
 | C12 | Every row whose node is selected MUST carry `aria-selected="true"`, so that all the rows of a `ForEach` are selected with it, and the tree MUST keep the keyboard focus on itself and name the current row by `aria-activedescendant`. |
 | C13 | The outline MUST join a session as R-EDIT-006.C11 says, making a session of its own over an empty document when none is given, and MUST dispatch the notifications of a session of its own as the DOM events of R-EDIT-006.C7 and MUST NOT dispatch those of a session it joined. |
 | C14 | The outline MUST rebuild its rows after every `change` of the active mockup other than a move and after an `active` notification, and MUST keep its last rows when the mockup does not evaluate. |
-| C15 | The outline MUST expose the properties `rows` (every row in document order) and `rendered` (a promise that resolves once the rows are up to date), the shadow parts `tabs`, `tab`, `tree`, `row`, `twisty`, `link`, `name`, `label`, `chip`, `mockups` and `mockup`, and the custom properties `--mkd-outline-selected-background` and `--mkd-outline-hover-background` for the row colours. |
+| C15 | The outline MUST expose the properties `rows` (every row in document order) and `rendered` (a promise that resolves once the rows are up to date), the shadow parts `tabs`, `tab`, `tree`, `row`, `twisty`, `link`, `name`, `label`, `chip`, `mockups`, `mockup` and `add-mockup`, and the custom properties `--mkd-outline-selected-background` and `--mkd-outline-hover-background` for the row colours. |
 | V1 | On `pages/editor.html`, selecting the nested button in the editor expands the list and the card in the outline and selects and shows the button's row (F-19.AC3). |
-| C16 | Outside Preview mode the Mockups tab MUST show an Add button (`part="add-mockup"`, accessible name "Add mockup", a `+` and the text Add) above the list; activating it MUST dispatch a cancelable `mockitdown-new-mockup` event (bubbling, composed) and, when no listener cancels it, run `session.run('newMockup')`, adding a blank mockup (R-TOOL-012.C11); the designer cancels it and opens its template picker instead (R-TOOL-015.C4). |
+| C16 | Outside Preview mode the Mockups tab MUST show an Add button (`part="add-mockup"`, accessible name "Add mockup", a `+` and the text Add) above the list, staying in view while the list scrolls; activating it MUST dispatch a cancelable `mockitdown-new-mockup` event (bubbling, composed) and, when no listener cancels it, run `session.run('newMockup')`, adding a blank mockup (R-TOOL-012.C11); the designer cancels it and opens its template picker instead (R-TOOL-015.C4). |
 
 ---
 
@@ -985,6 +1002,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.23.11 | 2026-12-14 | as built (#138): the Add button stays in view above the list, its part add-mockup, and its test case TC-3 (C15, C16) |
 | 0.23.10 | 2026-12-14 | as built (#137): the split is a share of the height the panes have together, clamped when set and kept as asked for when the column gets lower; half and half without room for both (C23, C24, TC-5) |
 | 0.23.9 | 2026-12-14 | as built (#136): C7 ends a drag on a lost focus or release; C13 names the prefixed property, the shadow roots and what stays after Esc; TC-3's tests |
 | 0.20.0 | 2026-11-29 | designer drag selection, the left column's split and new mockups from templates (#136, #137, #138; SRC-27) |
@@ -1008,6 +1026,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.23.10 | 2026-12-14 | as built (#137): the split is a share of the height the panes have together, clamped when set and kept as asked for when the column gets lower; half and half without room for both (C23, C24, TC-5) |
 | 0.23.9 | 2026-12-14 | as built (#136): C7 ends a drag on a lost focus or release; C13 names the prefixed property, the shadow roots and what stays after Esc; TC-3's tests |
 | 0.20.0 | 2026-11-29 | designer drag selection, the left column's split and new mockups from templates (#136, #137, #138; SRC-27) |
 | 0.19.1 | 2026-11-29 | as built (#132): C19 (parts, groups, arrows), C20 (another frame made active, menu kept in the window), C21 (click, Tab, a disabled entry, focus leaving), C22 (session.commandChoices, copy and cut, paste order), V2 (Component1, as Row is a base element), TC-4 |

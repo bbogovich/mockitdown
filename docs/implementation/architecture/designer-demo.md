@@ -1,8 +1,8 @@
 ---
 title: The designer demo
-impl_version: 0.3.91
+impl_version: 0.3.135
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: IMPL.DESIGNERDEMO
 ---
 
@@ -94,7 +94,7 @@ this order, each with an `h2`:
 |---|---|
 | `parts` | the designer's parts: `help/designer-parts.png` with eight numbered marks (`.annotated .mark`, positioned in % of the image) and their legend |
 | `canvas` | panning, zooming, the minimap |
-| `mockups` | the active mockup; move, rename; New, Duplicate and Delete Mockup; the mockup's options |
+| `mockups` | the active mockup; move, rename; the Add button, New, Duplicate and Delete Mockup; starting from a template, `help/template-picker.png`; the mockup's options |
 | `sections` | New Section and its name field, move, resize, rename, the current section, Delete Section |
 | `selecting` | click, parent and child, Alt-click, Shift- and Cmd/Ctrl-click, the outline's keys, the breadcrumb, derived rows |
 | `inspector` | editing: arguments, variant and state, modifiers, identity, invalid values, Edit in code |
@@ -155,3 +155,4 @@ failed request and none outside `/designer/` (C10). Both sites' nav has
 | 0.3.86 | 2026-11-28 | Page written: `pages/designer-demo.html`, the sample `designer-demo.mkdesign`, storage, Open, Save and Reset, IT-79 (#129) |
 | 0.3.90 | 2026-11-29 | The help page: `pages/designer-help.html`, its sections, the command table and the screenshots in `pages/help/`; IT-79 TC-2 (#130) |
 | 0.3.91 | 2026-11-29 | Published at /designer/: `assembleDesigner`, `pages.yml`, the published check (IT-26, R-WEB-008.TC-3); the Designer header tab (#131) |
+| 0.3.135 | 2026-12-14 | `templates-href` names `../shared/patterns/index.json`; the help explains Add and the templates (R-WEB-008.C6, C12; #138) |
