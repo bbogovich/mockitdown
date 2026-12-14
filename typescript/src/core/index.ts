@@ -22,7 +22,7 @@ export {
   APPEARANCES, coerceFenceOptions, DEFAULT_OPTIONS, DEVICES, FENCE_OPTIONS, parseBool, renderOptions,
   type ImportResolver, type RenderOptions,
 } from "./options.js";
-export { ElementDef, Pack, PackRegistry, registerPack, registry, type PackData } from "./packs/registry.js";
+export { ElementDef, Pack, PackRegistry, registerPack, registry, type ElementRules, type PackData } from "./packs/registry.js";
 export { buildStylesheet, minifyCss, packCss, scalePx, tokenCss } from "./styles.js";
 export * as ast from "./syntax/ast.js";
 export { highlight, Interpolation, Lexer, Token, tokenize, type Comment, type Highlight, type HighlightKind } from "./syntax/lexer.js";

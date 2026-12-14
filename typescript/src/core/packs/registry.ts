@@ -29,6 +29,15 @@ export interface PackData {
   css?: string;
 }
 
+/**
+ * An element's own role rule (R-PACK-016.C5): the `accepts` replacing its role's, a subset of it apart
+ * from the roles `widens` lists (empty when it lists none).
+ */
+export interface ElementRules {
+  readonly accepts: readonly string[];
+  readonly widens: readonly string[];
+}
+
 export class ElementDef {
   readonly name: string;
   readonly role: string;
@@ -41,8 +50,8 @@ export class ElementDef {
   readonly doc: string;
   /** Argument label → attribute name for this element only (e.g. SAP `type:` → `variant`), sorted. */
   readonly attrs: readonly (readonly [string, string])[];
-  /** `rules` of its `pack.json` entry: the `accepts` narrowing its role's for this element (R-PACK-016.C5), or null. */
-  readonly rules: { readonly accepts: readonly string[] } | null;
+  /** `rules` of its `pack.json` entry (R-PACK-016.C5), or null. */
+  readonly rules: ElementRules | null;
   /**
    * `types` of its `pack.json` entry: parameter name → type, adding to or overriding its role's `params`
    * for this element (R-PACK-017.C3, M-PACK-2.F8); empty when it has none.
@@ -51,7 +60,7 @@ export class ElementDef {
 
   constructor(name: string, role: string, params: readonly string[] = [], defaults: readonly (readonly [string, Value])[] = [],
     variants: readonly string[] = [], doc = "", attrs: readonly (readonly [string, string])[] = [],
-    rules: { readonly accepts: readonly string[] } | null = null, types: ReadonlyMap<string, TypeSpec> = new Map()) {
+    rules: ElementRules | null = null, types: ReadonlyMap<string, TypeSpec> = new Map()) {
     this.name = name;
     this.role = role;
     this.params = params;
@@ -176,10 +185,11 @@ function makeElement(name: string, raw: unknown, where: string): ElementDef {
   );
 }
 
-/** An element's `rules` (R-PACK-016.C5): `{accepts}` with the role and `@category` names, or null. */
-function elementRules(raw: unknown): { readonly accepts: readonly string[] } | null {
+/** An element's `rules` (R-PACK-016.C5): `{accepts, widens}` with the role and `@category` names, or null. */
+function elementRules(raw: unknown): ElementRules | null {
   if (!(raw instanceof PyDict) || !raw.has("accepts")) return null;
-  return Object.freeze({ accepts: Object.freeze(list(raw.get("accepts")).map((x) => pyStr(x))) });
+  const names = (key: string) => Object.freeze(list(raw.get(key, [])).map((x) => pyStr(x)));
+  return Object.freeze({ accepts: names("accepts"), widens: names("widens") });
 }
 
 function toDict(json: PackData["json"], where: string): PyDict<Value> {

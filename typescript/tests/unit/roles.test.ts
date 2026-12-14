@@ -1,9 +1,9 @@
-// IT-56 · R-PACK-016 TC-1 (C1 to C4, C9) and TC-2 (C5 to C8, C16): the role rule table shared/language/roles.json,
+// IT-56 · R-PACK-016 TC-1 (C1 to C4, C9), TC-2 (C5 to C8, C16) and TC-3 (C5, C9, C14, C17): the role rule table shared/language/roles.json,
 // loaded with the shared assets, and canContain / allowedChildren. python/tests/test_roles.py checks the
 // same table against the Python renderer. Expected answers and reasons are written by hand from the
 // rules of SRC-12#s6.3 (R-PACK-016.C4) and the reason sentence of C6.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { PKG, REPO, setup } from "./helpers.js";
@@ -76,15 +76,35 @@ test("TC-1: the examples of SRC-12#s6.3 hold (C4)", () => {
   assert.deepEqual(core.canContain("base", null, "TreeItem"), { ok: false, reason: "A tree item cannot be placed at the root of a mockup" });
 });
 
-test("TC-1: a pack's rules only narrow its role's (C5, C9)", () => {
-  let narrowed = 0;
-  for (const id of core.registry.ids()) {
-    for (const el of core.registry.get(id).elements.values()) {
-      if (el.rules === null) continue;
-      narrowed++;
-      const role = expand(table.roles[el.role].accepts);
-      for (const r of expand(el.rules.accepts)) assert.ok(role.has(r), `${id}:${el.name} widens ${el.role} with ${r}`);
+/** What is wrong with the `rules` of a pack's elements (C5, C9): an unknown key or name, or a role beyond its role's that its `widens` does not list. */
+function packRuleProblems(pack: string, elements: Record<string, { role: string; rules?: { accepts: string[]; widens?: string[] } }>): string[] {
+  const out: string[] = [];
+  for (const [name, { role, rules }] of Object.entries(elements)) {
+    if (!rules) continue;
+    const keys = Object.keys(rules).sort();
+    if (!keys.includes("accepts") || keys.some((k) => k !== "accepts" && k !== "widens")) {
+      out.push(`${pack}:${name}'s rules hold ${keys.join(", ")}, not accepts and widens`);
+      continue;
     }
+    const widens = rules.widens ?? [];
+    const unknown = [...rules.accepts, ...widens].filter((e) => !(e.startsWith("@") ? CATEGORIES.includes(e.slice(1)) : e in table.roles));
+    if (unknown.length) out.push(`${pack}:${name}'s rules name unknown roles ${unknown.join(", ")}`);
+    const own = new Set([...expand(table.roles[role].accepts), ...expand(widens)]);
+    for (const r of expand(rules.accepts)) {
+      if (r in table.roles && !own.has(r)) out.push(`${pack}:${name} widens ${role} by ${r}, which its widens does not list`);
+    }
+  }
+  return out;
+}
+
+test("TC-1: a pack's rules only narrow its role's, but for the roles its widens lists (C5, C9)", () => {
+  let narrowed = 0;
+  for (const id of readdirSync(join(REPO, "shared/packs"))) {
+    const file = join(REPO, "shared/packs", id, "pack.json");
+    if (!existsSync(file)) continue;
+    const { elements = {} } = JSON.parse(readFileSync(file, "utf8")) as { elements?: Parameters<typeof packRuleProblems>[1] };
+    narrowed += Object.values(elements).filter((e) => e.rules).length;
+    assert.deepEqual(packRuleProblems(id, elements), []);
   }
   assert.ok(narrowed > 0);
 });
@@ -93,16 +113,51 @@ test("TC-2: the cases of V1 (C5, C6)", () => {
   assert.deepEqual(core.canContain("base", "HStack", "NavigationSplitView"), { ok: false, reason: "A frame cannot be placed inside a horizontal stack" });
   assert.deepEqual(core.canContain("vuetify", "VCard", "VBtn"), { ok: true });
   assert.deepEqual(core.canContain("vuetify", "VCard", "VBtn"), core.canContain("base", "Card", "Button"));
-  // A Fiori object page narrows its role (vstack) to sections.
-  assert.deepEqual(core.canContain("sapui5", "ObjectPageLayout", "ObjectPageSection"), { ok: true });
-  assert.deepEqual(core.canContain("sapui5", "ObjectPageLayout", "Text"),
-    { ok: false, reason: "A text cannot be placed inside ObjectPageLayout, which its pack limits to section" });
   assert.deepEqual(core.canContain("sapui5", "VStack", "Text"), { ok: true }, "elements without rules follow their role");
-  const allowed = core.allowedChildren("sapui5", "ObjectPageLayout").allowed;
-  assert.ok(allowed.length > 0);
-  for (const name of allowed) assert.equal(core.registry.get("sapui5").element(name)!.role, "section", name);
   // a pack given as a Pack object
   assert.deepEqual(core.canContain(core.registry.get("base"), "HStack", "Text"), { ok: true });
+});
+
+test("TC-3: the sapui5 object page holds its sections, its header and its anchor bar (C5, C14, C17)", () => {
+  for (const name of ["ObjectPageSection", "ObjectPageHeader", "ObjectPageDynamicHeaderTitle", "AnchorBar"]) {
+    assert.deepEqual(core.canContain("sapui5", "ObjectPageLayout", name), { ok: true }, name);
+  }
+  assert.deepEqual(core.canContain("sapui5", "ObjectPageLayout", "Text"),
+    { ok: false, reason: "A text cannot be placed inside ObjectPageLayout, which its pack limits to section, card and tab view" });
+  assert.deepEqual(core.canContain("sapui5", "ObjectPageLayout", "Button"),
+    { ok: false, reason: "A button cannot be placed inside ObjectPageLayout, which its pack limits to section, card and tab view" });
+  assert.deepEqual(core.allowedChildren("sapui5", "ObjectPageLayout").allowed, [
+    "TabView", "Tabs", "Card", "GroupBox", "Section", // the neutral elements the pack inherits
+    "ObjectHeader", "DynamicPageTitle", "ObjectPageHeader", "ObjectPageDynamicHeaderTitle", "AnchorBar", "ObjectPageSection",
+    "ObjectPageSubSection", "IconTabBar", "TabContainer", "Wizard", "GenericTile", "TileContent", "FormContainer",
+  ]);
+  assert.deepEqual(core.registry.get("sapui5").element("ObjectPageLayout")!.rules, { accepts: ["section", "card", "tabs"], widens: ["tabs"] });
+  // Only the object page is widened: another vertical stack of the pack still refuses the tab view.
+  assert.deepEqual(core.canContain("sapui5", "VStack", "AnchorBar"), { ok: false, reason: "A frame cannot be placed inside a vertical stack" });
+});
+
+test("TC-3: a pack widening its role must list it in widens (C5, C9)", () => {
+  const problems = (rules: { accepts: string[]; widens?: string[] }) => packRuleProblems("fixture", { Page: { role: "vstack", rules } });
+  assert.deepEqual(problems({ accepts: ["section", "tabs"], widens: ["tabs"] }), []);
+  assert.deepEqual(problems({ accepts: ["section", "tabs"] }), ["fixture:Page widens vstack by tabs, which its widens does not list"]);
+  assert.deepEqual(problems({ accepts: ["section", "tabs"], widens: ["split"] }), ["fixture:Page widens vstack by tabs, which its widens does not list"]);
+  assert.deepEqual(problems({ accepts: ["section"], widens: ["nosuch"] }), ["fixture:Page's rules name unknown roles nosuch"]);
+});
+
+test("TC-3: an element's own rules decide whether it holds anything (C5, C14)", () => {
+  const id = core.registerPack(JSON.stringify({
+    id: "roles-fixture", elements: {
+      Leaf: { role: "vstack", rules: { accepts: [] } },
+      Chip: { role: "text", rules: { accepts: ["icon"], widens: ["icon"] } },
+      Pair: { role: "vstack", rules: { accepts: ["text", "icon"] } },
+    },
+  }), "");
+  assert.deepEqual(core.canContain(id, "Leaf", "Text"), { ok: false, reason: "A vertical stack cannot hold other elements" });
+  assert.equal(core.holdsChildren(id, "Leaf"), false);
+  assert.deepEqual(core.canContain(id, "Chip", "Icon"), { ok: true });
+  assert.equal(core.holdsChildren(id, "Chip"), true);
+  assert.deepEqual(core.canContain(id, "Chip", "Button"), { ok: false, reason: "A button cannot be placed inside Chip, which its pack limits to icon" });
+  assert.deepEqual(core.canContain(id, "Pair", "Button"), { ok: false, reason: "A button cannot be placed inside Pair, which its pack limits to text and icon" });
 });
 
 test("TC-2: allowedChildren lists the allowed elements and groups the others by reason (C7)", () => {

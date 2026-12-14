@@ -160,7 +160,8 @@ tree.byOrdinal("n3");                                 // the ViewNode, with its 
 
 Which elements may go where is decided by render role, from `shared/language/roles.json` (copied to
 `dist/shared/roles.json` and loaded with the other assets). A pack element inherits its role's rule
-(`VBtn` behaves as a button); `rules: {"accepts": [...]}` in its `pack.json` entry can only narrow it.
+(`VBtn` behaves as a button); `rules: {"accepts": [...]}` in its `pack.json` entry narrows it,
+and may accept a role beyond it only by naming that role in `"widens": [...]` too.
 Rendering never reads the table; design tools ask:
 
 ```js

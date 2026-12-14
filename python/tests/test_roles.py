@@ -1,4 +1,4 @@
-"""The role rule table shared/language/roles.json (R-PACK-016 TC-1, TC-2; R-REPO-002 TC-3).
+"""The role rule table shared/language/roles.json (R-PACK-016 TC-1, TC-2, TC-3; R-REPO-002 TC-3).
 
 Python reads only the labels of the table's `params` (R-PACK-017.C1), in the evaluator (R-EVAL-004.C8, tests/test_unknown_labels.py);
 rendering never consults it (R-PACK-016.C10). These tests check the table itself against the Python
@@ -39,6 +39,27 @@ def expand(rules, accepts):
 def accepts(t, parent_role, child_role):
     rule = t["root"] if parent_role is None else t["roles"][parent_role]
     return child_role in expand(t["roles"], rule["accepts"])
+
+
+def pack_rule_problems(roles, pack, elements):
+    """What is wrong with the `rules` of a pack's elements (C5, C9): an unknown key or name, or a role beyond its role's
+    that its `widens` does not list."""
+    out = []
+    for name, el in elements.items():
+        if "rules" not in el:
+            continue
+        rules = el["rules"]
+        if "accepts" not in rules or not set(rules) <= {"accepts", "widens"}:
+            out.append(f"{pack}:{name}'s rules hold {sorted(rules)}, not accepts and widens")
+            continue
+        known = set(roles) | {f"@{c}" for c in CATEGORIES}
+        unknown = [e for e in rules["accepts"] + rules.get("widens", []) if e not in known]
+        if unknown:
+            out.append(f"{pack}:{name}'s rules name unknown roles {', '.join(unknown)}")
+        own = expand(roles, roles[el["role"]]["accepts"]) | expand(roles, rules.get("widens", []))
+        for role in sorted(expand(roles, rules["accepts"]) & set(roles) - own):
+            out.append(f"{pack}:{name} widens {el['role']} by {role}, which its widens does not list")
+    return out
 
 
 class RoleTableTests(unittest.TestCase):
@@ -100,18 +121,38 @@ class RoleTableTests(unittest.TestCase):
         roles = self.t["roles"]
         narrowed = 0
         for f in sorted((SHARED / "packs").glob("*/pack.json")):
-            for name, el in json.loads(f.read_text(encoding="utf-8")).get("elements", {}).items():
-                if "rules" not in el:
-                    continue
-                narrowed += 1
-                with self.subTest(pack=f.parent.name, element=name):
-                    self.assertEqual(set(el["rules"]), {"accepts"})
-                    mine = expand(roles, el["rules"]["accepts"])
-                    self.assertTrue(mine <= expand(roles, roles[el["role"]]["accepts"]),
-                                    f"{name}'s rules widen its role {el['role']}'s")
+            elements = json.loads(f.read_text(encoding="utf-8")).get("elements", {})
+            narrowed += sum("rules" in el for el in elements.values())
+            with self.subTest(pack=f.parent.name):
+                self.assertEqual(pack_rule_problems(roles, f.parent.name, elements), [])
         self.assertGreater(narrowed, 0)
+
+
+class ObjectPageTests(unittest.TestCase):
+    """R-PACK-016 TC-3 (C5, C9, C17): the sapui5 object page holds its header and anchor bar."""
+
+    def setUp(self):
+        self.roles = table()["roles"]
+
+    def test_the_object_page_accepts_sections_header_and_anchor_bar(self):  # C17
         fiori = json.loads((SHARED / "packs/sapui5/pack.json").read_text(encoding="utf-8"))["elements"]
-        self.assertEqual(expand(roles, fiori["ObjectPageLayout"]["rules"]["accepts"]), {"section"})
+        self.assertEqual(fiori["ObjectPageLayout"]["rules"], {"accepts": ["section", "card", "tabs"], "widens": ["tabs"]})
+        held = {name: fiori[name]["role"] for name in
+                ("ObjectPageSection", "ObjectPageHeader", "ObjectPageDynamicHeaderTitle", "AnchorBar")}
+        self.assertEqual(held, {"ObjectPageSection": "section", "ObjectPageHeader": "card",
+                                "ObjectPageDynamicHeaderTitle": "card", "AnchorBar": "tabs"})
+
+    def test_a_widening_must_be_listed(self):  # C5, C9
+        def problems(rules):
+            return pack_rule_problems(self.roles, "fixture", {"Page": {"role": "vstack", "rules": rules}})
+
+        self.assertEqual(problems({"accepts": ["section", "tabs"], "widens": ["tabs"]}), [])
+        self.assertEqual(problems({"accepts": ["section", "tabs"]}),
+                         ["fixture:Page widens vstack by tabs, which its widens does not list"])
+        self.assertEqual(problems({"accepts": ["section", "tabs"], "widens": ["split"]}),
+                         ["fixture:Page widens vstack by tabs, which its widens does not list"])
+        self.assertEqual(problems({"accepts": ["section"], "widens": ["nosuch"]}),
+                         ["fixture:Page's rules name unknown roles nosuch"])
 
 
 class PackagedTableTests(unittest.TestCase):

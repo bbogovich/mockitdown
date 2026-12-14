@@ -10,8 +10,10 @@
  *   {"params": {...}, "root": {"accepts": [...]},
  *    "roles": {"<role>": {"title", "category", "accepts", "attach", "params"}, ...}}
  *
- * An `accepts` entry is a role or a category written `@<category>`. A pack element may narrow its
- * role's `accepts` with `rules: {"accepts": [...]}` in `pack.json` (C5, {@link ElementDef.rules}).
+ * An `accepts` entry is a role or a category written `@<category>`. A pack element may replace its
+ * role's `accepts` with `rules: {"accepts": [...], "widens": [...]}` in `pack.json` (C5,
+ * {@link ElementDef.rules}): a subset of its role's, apart from the roles `widens` names (the shared
+ * role tests of both variants refuse any other).
  * A parent of role `unknown` accepts every child, and a child of role `unknown` (an element the pack
  * does not define, a struct) is accepted by every parent that accepts children (C8).
  *
@@ -186,7 +188,7 @@ export function allowedChildren(pack: string | Pack, parent: string | null): All
 }
 
 /**
- * Whether an element of `pack` holds children at all: its role (or its pack's narrowing, C5) accepts
+ * Whether an element of `pack` holds children at all: its role (or its pack's own rules, C5) accepts
  * some role; an element the pack does not define (role `unknown`, a struct) does. The editor takes the
  * elements that do as the containers a drop goes into (R-TOOL-005.C3).
  */
@@ -229,7 +231,7 @@ function check(pack: Pack, parent: string | null, child: string): ContainResult 
       narrowedBy = parent;
     } else accepts = p.accepts;
     place = `inside ${article(p.title)}`;
-    if (!expandAccepts(p.accepts).size) return { ok: false, reason: `${cap(article(p.title))} cannot hold other elements` };
+    if (!expandAccepts(accepts).size) return { ok: false, reason: `${cap(article(p.title))} cannot hold other elements` };
   }
   const allowed = expandAccepts(accepts);
   if (c.role === "unknown" && (allowed.size || parent === null)) return { ok: true };
@@ -239,7 +241,7 @@ function check(pack: Pack, parent: string | null, child: string): ContainResult 
   if (c.category === "annotation") return { ok: false, reason: `${subject} is attached as a modifier, not placed ${place}` };
   if (narrowedBy !== null) {
     const names = accepts.map((e) => (e.startsWith("@") ? CATEGORY_NOUN[e.slice(1) as RoleCategory] ?? e : rules.get(e)?.title ?? e));
-    return { ok: false, reason: `${subject} cannot be placed inside ${narrowedBy}, which its pack limits to ${names.join(", ")}` };
+    return { ok: false, reason: `${subject} cannot be placed inside ${narrowedBy}, which its pack limits to ${series(names)}` };
   }
   const someOfCategory = [...allowed].some((r) => rules.get(r)?.category === c.category);
   const what = someOfCategory ? subject : cap(article(CATEGORY_NOUN[c.category]));
@@ -256,6 +258,11 @@ function strings(v: unknown): string[] {
 
 function article(noun: string): string {
   return `${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun}`;
+}
+
+/** `a`, `a and b`, `a, b and c`. */
+function series(names: readonly string[]): string {
+  return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
 function cap(s: string): string {

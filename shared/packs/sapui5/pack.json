@@ -1060,7 +1060,12 @@
       "doc": "sap.uxap.ObjectPageLayout { ObjectPageHeader; AnchorBar; ObjectPageSection … }",
       "rules": {
         "accepts": [
-          "section"
+          "section",
+          "card",
+          "tabs"
+        ],
+        "widens": [
+          "tabs"
         ]
       }
     },
