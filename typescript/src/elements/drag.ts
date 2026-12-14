@@ -10,7 +10,11 @@
  * shows what is dragged and, over a refused position, the reason. Under the pointer the deepest element
  * is found through open shadow roots, and the nearest registered target above it is asked for its
  * answer ({@link registerDropTarget}). Releasing the pointer drops on an allowed position; Esc, a
- * cancelled pointer or a release anywhere else ends the drag with nothing changed (C6).
+ * cancelled pointer, the window losing the focus or a release anywhere else ends the drag with nothing
+ * changed (C6, C7).
+ *
+ * From the press until the drag or the press ends, no text of the page becomes selected (C13,
+ * {@link guardSelection}). The pointerdown's default is left alone: it focuses the source.
  */
 
 import type { DesignSession, DragSource } from "../design/session.js";
@@ -58,6 +62,8 @@ interface Running extends Drag {
 }
 
 let running: Running | null = null;
+/** Ends the press being followed, if any: its listeners and its selection guard go. */
+let endPress: (() => void) | null = null;
 
 /** Whether a drag is running. */
 export function dragging(): boolean {
@@ -70,18 +76,23 @@ export function dragging(): boolean {
  */
 export function armDrag(down: PointerEvent, start: () => Drag | null): void {
   if (down.button !== 0 || running) return;
+  endPress?.(); // a press whose release never came, or a second finger's
   const win = (down.view ?? window) as Window;
   const x0 = down.clientX;
   const y0 = down.clientY;
   const pointer = down.pointerId;
   let armed = true;
+  const guard = guardSelection(win.document, down);
   const move = (e: PointerEvent): void => {
     if (e.pointerId !== pointer) return;
+    // No button is pressed any more: the release went elsewhere (a context menu, another window).
+    if (down.buttons !== 0 && e.buttons === 0) return abort();
     if (armed) {
       if (Math.hypot(e.clientX - x0, e.clientY - y0) < DRAG_THRESHOLD) return;
       armed = false;
       const drag = start();
       if (!drag) return stop();
+      win.document.getSelection()?.removeAllRanges(); // C13: what was selected before the drag
       begin(win.document, drag);
     }
     if (running) {
@@ -97,33 +108,82 @@ export function armDrag(down: PointerEvent, start: () => Drag | null): void {
       track(e.clientX, e.clientY);
       const target = r.target;
       const answer = r.answer;
-      if (target && answer?.allowed) target.drop(r);
-      finish();
-    }
-    stop();
+      try {
+        if (target && answer?.allowed) target.drop(r);
+      } finally {
+        abort(); // also when the drop throws, so that the page is left as it was
+      }
+    } else stop();
   };
   const cancel = (e: PointerEvent): void => {
-    if (e.pointerId !== pointer) return;
-    finish();
-    stop();
+    if (e.pointerId === pointer) abort();
+  };
+  const blur = (e: FocusEvent): void => {
+    if (e.target === win) abort();
   };
   const key = (e: KeyboardEvent): void => {
     if (e.key !== "Escape" || !running) return;
     e.preventDefault();
     e.stopPropagation();
     finish();
-    stop();
+    guard.restore(); // the button is still down: `selectstart` stays cancelled until its release
   };
+  function abort(): void {
+    finish();
+    stop();
+  }
   function stop(): void {
+    endPress = null;
+    guard.release();
     win.removeEventListener("pointermove", move, true);
     win.removeEventListener("pointerup", up, true);
     win.removeEventListener("pointercancel", cancel, true);
     win.removeEventListener("keydown", key, true);
+    win.removeEventListener("blur", blur);
   }
   win.addEventListener("pointermove", move, true);
   win.addEventListener("pointerup", up, true);
   win.addEventListener("pointercancel", cancel, true);
   win.addEventListener("keydown", key, true);
+  win.addEventListener("blur", blur);
+  endPress = stop;
+}
+
+/** What keeps the page's text from being selected while a source is pressed or dragged. */
+interface SelectionGuard {
+  /** Give the root element its own `user-select` back. */
+  restore(): void;
+  /** End the guard: `restore`, and `selectstart` is left alone again. */
+  release(): void;
+}
+
+/**
+ * Keep the page's text from being selected from a press on (C13): the root element's `user-select` is
+ * `none` (Safari knows only the prefixed property) and `selectstart` is cancelled, in the document and,
+ * as the event does not leave a shadow root, in those around the source.
+ */
+function guardSelection(doc: Document, down: PointerEvent): SelectionGuard {
+  const root = doc.documentElement;
+  const styled = root.hasAttribute("style");
+  let before = ["-webkit-user-select", "user-select"].map((name) => [name, root.style.getPropertyValue(name), root.style.getPropertyPriority(name)] as const);
+  for (const [name] of before) root.style.setProperty(name, "none", "important");
+  const scopes: EventTarget[] = [doc, ...down.composedPath().filter((t) => t instanceof ShadowRoot)];
+  const prevent = (e: Event): void => e.preventDefault();
+  for (const s of scopes) s.addEventListener("selectstart", prevent, true);
+  const restore = (): void => {
+    if (!before.length) return;
+    for (const [name, value, priority] of before) root.style.setProperty(name, value, priority);
+    before = [];
+    // Read the attribute, not `style.length`: Chromium writes it lazily, and removed unread it comes back empty.
+    if (!styled && root.getAttribute("style") === "") root.removeAttribute("style");
+  };
+  return {
+    restore,
+    release() {
+      restore();
+      for (const s of scopes) s.removeEventListener("selectstart", prevent, true);
+    },
+  };
 }
 
 function begin(doc: Document, drag: Drag): void {

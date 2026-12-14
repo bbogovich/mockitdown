@@ -183,7 +183,7 @@ const GALLERY_CSS = `:host([hidden]){display:none}
 .mkd-gallery__list{flex:1 1 auto;min-height:0;overflow:auto;padding:0 6px 8px}
 .mkd-gallery__group>h3{font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin:10px 2px 4px;opacity:.7;font-weight:600}
 .mkd-gallery__cards{display:flex;flex-direction:column;gap:6px}
-.mkd-gallery__card{border:1px solid var(--mkd-gallery-border,#d0d0d7);border-radius:6px;background:var(--mkd-gallery-card-background,#fff);outline:none;cursor:grab;user-select:none;touch-action:none}
+.mkd-gallery__card{border:1px solid var(--mkd-gallery-border,#d0d0d7);border-radius:6px;background:var(--mkd-gallery-card-background,#fff);outline:none;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 .mkd-gallery__card:focus-visible{box-shadow:0 0 0 2px var(--mkd-selection-color,#ff8a00)}
 .mkd-gallery__head{display:flex;align-items:center;gap:6px;padding:3px 4px 3px 8px}
 .mkd-gallery__name{flex:1 1 auto;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

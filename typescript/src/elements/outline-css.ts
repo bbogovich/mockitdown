@@ -22,7 +22,7 @@ export const OUTLINE_CSS = `:host([hidden]){display:none}
 .mkd-outline__readonly{margin:4px 8px 0;font-size:12px;color:var(--mkd-readonly-color,#9a5b00)}
 .mkd-outline__readonly[hidden]{display:none}
 .mkd-outline__tree:focus-visible{box-shadow:inset 0 0 0 2px var(--mkd-selection-color,#ff8a00)}
-.mkd-outline__row{display:flex;align-items:center;gap:4px;white-space:nowrap;padding:1px 6px 1px 0;border-radius:5px;cursor:default;user-select:none}
+.mkd-outline__row{display:flex;align-items:center;gap:4px;white-space:nowrap;padding:1px 6px 1px 0;border-radius:5px;cursor:default;user-select:none;-webkit-user-select:none}
 .mkd-outline__row--hover{background:var(--mkd-outline-hover-background,rgba(47,128,237,.12))}
 .mkd-outline__row[aria-selected="true"]{background:var(--mkd-outline-selected-background,rgba(255,138,0,.22))}
 .mkd-outline__tree:focus .mkd-outline__row--current{box-shadow:inset 0 0 0 1px var(--mkd-selection-color,#ff8a00)}
