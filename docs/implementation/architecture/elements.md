@@ -1,8 +1,8 @@
 ---
 title: The mockup element
-impl_version: 0.3.104
+impl_version: 0.3.155
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: IMPL.ELEMENTS
 ---
 
@@ -18,7 +18,7 @@ element that renders one mockup in a web page, over the TypeScript core (A-WEB-1
 | File (`typescript/`) | What |
 |---|---|
 | `src/elements/mockup.ts` | `MockupElement`, `MOCKUP_TAG`, `MOCKUP_ATTRIBUTES`, `SCRIPT_TYPE`, `DIAGNOSTICS_EVENT`, `scriptCode(text)`, `shadowCss(css)`, `clearImportCache()`, and the helpers the editor and the outline share: `baseUrls(el)`, `renderWithImports(…)`, `evaluateWithImports(…)`, `showInShadow(…)` |
-| `src/elements/library.ts` | `LibraryElement`, `LIBRARY_ATTRIBUTES` (`name`, `source`, `import-base`, `imports`); `LIBRARY_TAG` and `LIBRARY_EVENT` come from `mockup.ts`, which also has `pageLibraries(el)`, `scriptChild(el)`, `libraryChangeConcerns(e, el)` and `checkLibraryWithImports(…)` (R-IMP-008.C8, C10, C11) |
+| `src/elements/library.ts` | `LibraryElement`, `LIBRARY_ATTRIBUTES` (`name`, `source`, `import-base`, `imports`); `LIBRARY_TAG` and `LIBRARY_EVENT` come from `mockup.ts`, which also has `pageLibraries(el)`, `scriptChild(el)`, the accessors both elements call (`codeOf(el)`, `setCodeOf(el, value, observer, scheduler)`, `renderedOf(observer, scheduler)`), `libraryChangeConcerns(e, el)` and `checkLibraryWithImports(…)` (R-IMP-008.C8, C10, C11) |
 | `src/elements/scheduler.ts` | `RenderScheduler` (`schedule()`, `stale(generation)`, `done()`, `rendered`, `generation`), the render coalescing shared by the mockup, the editor, the outline and the gallery, and `renderFailure(e)`, the `cannot render: …` diagnostic and its error box (mockup and editor) |
 | `src/elements/session-link.ts` | `findDesignerSession(node)` (the session of the nearest `mockitdown-designer` around a node, walking parents and out of shadow roots) and `SessionLink` (`attach()`, `give(value)`, `current`, `own`, `isOwn`, `forward(n)`; options `own`, `notified`, `leaving`, `joined`): the session choice, the subscription and the own-session events shared by the canvas, the editor, the outline, the gallery, the inspector and the diagnostics list |
 | `src/elements/define.ts` | `defineElements()` and `ELEMENT_TAGS` for every element (see [The editor element](editor.md), [The outline element](outline.md), [The designer element](designer.md)) |
@@ -82,7 +82,10 @@ flowchart TD
   common indentation is removed character by character and blank lines are emptied, as
   `textwrap.dedent`. The result is the body a Markdown fence with the same lines would hand the
   renderer — no trailing line feed — so the figure's anchor prefix matches the fence's. Other children
-  are ignored and, with no `<slot>` in the shadow root, never shown.
+  are ignored and, with no `<slot>` in the shadow root, never shown. The `code` property of the mockup and
+  of the library element is `codeOf` and `setCodeOf`: the setter writes the script child (created when
+  there is none), drops the mutation records of its own write (`takeRecords`) and then schedules, so one
+  assignment makes one render.
 - **Attributes**: the keys of `FENCE_OPTIONS` (the fence's twelve plus `window`) and `import-base`,
   `asset-base` are observed. An empty boolean attribute is `"true"`; then `coerceFenceOptions` types
   them, and its problems become `fence` errors after the render's diagnostics, with their own error box
@@ -118,7 +121,7 @@ flowchart TD
 - **Failures** (R-WEB-002.C12): an asset load failure or an exception during rendering becomes one
   error of code `element` (`cannot render: …`) in an error box (`renderFailure`, shared with the editor). Every element renders in its own
   async chain, so nothing one element throws reaches another (C7).
-- **`rendered`** (C8): pending observer records are taken first; then it resolves at once when the
+- **`rendered`** (C8; `renderedOf`, shared with the library element): pending observer records are taken first; then it resolves at once when the
   element is connected, rendered and not dirty, else when the pump ends clean. It never rejects. A
   render overtaken by a newer change (the generation moved while awaiting assets or imports) is
   discarded without touching the shadow root. The coalescing, the generation and the waiters are a
@@ -165,3 +168,4 @@ announces nothing, so the chain ends.
 | 0.3.64 | 2026-11-28 | The render scheduling and the render-failure diagnostic factored into `scheduler.ts` (`RenderScheduler`, `renderFailure`), shared with the editor, the outline and the gallery (#87) |
 | 0.3.65 | 2026-11-28 | `session-link.ts`: `findDesignerSession` and `SessionLink`, the session lookup and subscription the six design-tool elements each carried (#89) |
 | 0.3.104 | 2026-11-29 | The library element `mockitdown-library`: `pageLibraries`, `checkLibraryWithImports`, `mockitdown-library-change` (R-IMP-008.C8, C10, C11); IT-83 (#78) |
+| 0.3.155 | 2026-12-14 | `codeOf`, `setCodeOf` and `renderedOf` in `mockup.ts`, called by the mockup and the library element, which carried a copy each; behaviour and the package entry's exports unchanged (#166) |
