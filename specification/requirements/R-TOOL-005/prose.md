@@ -21,3 +21,12 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
+
+**No text is selected by a drag (C13, #136).** As built, the reported selection came from Safari's engine:
+WebKit knows only `-webkit-user-select`, so the cards' and rows' `user-select: none` had no effect there,
+and the browser's own text selection, which starts with the press, ran along with the drag. Chromium
+honours the unprefixed property and started no selection on a card or a row, but it left text that was
+already selected highlighted during the drag. The `pointerdown` itself is not prevented, as its default
+gives the source the focus. After Esc the root element gets its style back at once, while the button is
+still down; WebKit would then start a selection from the row, which is why `selectstart` stays cancelled
+until the release.

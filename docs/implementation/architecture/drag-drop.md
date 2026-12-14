@@ -1,8 +1,8 @@
 ---
 title: Drag and drop
-impl_version: 0.3.76
+impl_version: 0.3.133
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: IMPL.DRAGDROP
 ---
 
@@ -21,7 +21,7 @@ drop are the design session's (R-TOOL-005.C8 to C10, R-EDIT-006.C20, C21), which
 
 | File (`typescript/`) | What |
 |---|---|
-| `src/elements/drag.ts` | the pointer drag: `armDrag(pointerdown, start)`, `registerDropTarget(host, {over, leave, drop})`, `dragging()`, `DRAG_THRESHOLD` (4 px); the shield (`data-mkd-drag-shield`, the cursor) and the ghost (`data-mkd-drag-ghost`, `data-mkd-drag-label`, `data-mkd-drag-reason`) |
+| `src/elements/drag.ts` | the pointer drag: `armDrag(pointerdown, start)`, `registerDropTarget(host, {over, leave, drop})`, `dragging()`, `DRAG_THRESHOLD` (4 px); the shield (`data-mkd-drag-shield`, the cursor) and the ghost (`data-mkd-drag-ghost`, `data-mkd-drag-label`, `data-mkd-drag-reason`); `guardSelection`, which keeps the page's text from being selected (#136) |
 | `src/elements/gallery.ts` | `pointerdown` on a card (not its Add button) arms a drag of `{kind: "element", name, code: insertCode(name, sample)}`, the element's sample call (R-TOOL-006.C1, [New elements](new-elements.md)) |
 | `src/elements/outline-drag.ts` (#97) | the outline's drag and drop, `OutlineDrag` through `OutlineDragHost`: `press` (`pointerdown` on a row that is not derived arms a drag of `{kind: "nodes", mockup, nodes}`, the selection when the row is one of several selected rows), `over` (row thirds, the tree's end), `show`, `mark` (`data-drop`, `.mkd-outline__row--drop-*`, called again after every draw), `drop` |
 | `src/elements/outline.ts` | registers the outline as a drop target forwarding to its `OutlineDrag`; `#pack` from the evaluation |
@@ -55,7 +55,7 @@ sequenceDiagram
   alt pointerup on an allowed position
     D->>T: drop(drag)
     T->>X: drop(source, position, pack) → insert | move (one change)
-  else Esc, pointercancel, release elsewhere
+  else Esc, pointercancel, window blur, release elsewhere
     D->>T: leave()
   end
 ```
@@ -66,6 +66,20 @@ sequenceDiagram
   stopped there so that the editor does not also climb). Once the drag starts a full-page transparent
   shield takes the pointer, which keeps the components' hover handlers quiet and carries the cursor,
   and the click after the release lands on no card or row.
+- **No text selection** (C13, #136): `armDrag` does not prevent the `pointerdown`, whose default focuses
+  the source, so the browser's own text selection has to be stopped otherwise. `guardSelection`, from the
+  press on, sets `user-select` and `-webkit-user-select` to `none !important` on the root element and
+  cancels `selectstart` on the document and on the shadow roots of the press's path (the event is not
+  composed, so a document listener alone never sees one that starts in a card or a row). `begin` is
+  preceded by `removeAllRanges()`, for text that was selected before. The properties are restored one by
+  one, so that a host's other changes of the root's style during the drag are kept. WebKit has no
+  unprefixed `user-select`: any new drag source or chrome that must not select needs both properties in
+  its style sheet.
+- **How a press ends**: `endPress` ends the one press followed (a new press ends a stale one). The release,
+  `pointercancel`, the window's `blur` and a move with `buttons` 0 after a press that had a button (its
+  release went to a context menu or another window) end it with its guard; the last is skipped when the
+  press itself reported no button, as synthesised events in a web view do. Esc ends the drag and restores
+  the root's style, but keeps following the press, `selectstart` still cancelled, until the release.
 - **Finding the target**: `document.elementsFromPoint` (the shield skipped), then into each hit's open
   shadow root while the hit has one, gives the deepest element; its nearest ancestor (across shadow
   hosts) registered with `registerDropTarget` is the target. A target answers null where it has no
@@ -98,6 +112,9 @@ sequenceDiagram
 
 - `npm run serve`, open `http://127.0.0.1:8173/pages/designer.html`, drag a card. A ghost that never
   appears: the pointer did not move 4 px with the button down, or a drag was already running.
+- Text highlights while dragging: `getComputedStyle(document.documentElement).webkitUserSelect` should be
+  `none` from the press to the release; a pack or page rule with `user-select: text` on the source can
+  only be caught by `selectstart`. Check in Safari too: Chromium hides a missing `-webkit-` prefix.
 - No indicator over a component: it is not on the drag's session (a host-given session differs from
   the designer's), its mockup is not the active one, or the outline's Mockups tab is shown.
 - A refused position: the reason is in the ghost; `designer.session.checkDrop(source, position, pack)`
@@ -112,3 +129,4 @@ sequenceDiagram
 | 0.3.73 | 2026-11-28 | `session.ts` split, part 4 of 4: the drop checks in `design/drop-checks.ts` (`childrenIn`, `containerIn`, `dropPositionIn`, `checkDropIn`); behaviour unchanged (#94) |
 | 0.3.75 | 2026-11-28 | The editor's drop target moved from `editor.ts` to `editor-drop.ts` (`EditorDrop`), its geometry to `editor-geometry.ts`; behaviour unchanged (#96) |
 | 0.3.76 | 2026-11-28 | The outline's drag and drop moved from `outline.ts` to `outline-drag.ts` (`OutlineDrag`); behaviour unchanged (#97) |
+| 0.3.133 | 2026-12-14 | No page text is selected while a source is pressed or dragged (`guardSelection`), `-webkit-user-select` on cards and rows; a lost focus or release ends the drag (#136) |

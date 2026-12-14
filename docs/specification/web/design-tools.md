@@ -1,8 +1,8 @@
 ---
 title: "Design-tool components"
-spec_version: 0.20.0
+spec_version: 0.23.9
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: WEB.4
 ---
 
@@ -468,6 +468,15 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
 
+**No text is selected by a drag (C13, #136).** As built, the reported selection came from Safari's engine:
+WebKit knows only `-webkit-user-select`, so the cards' and rows' `user-select: none` had no effect there,
+and the browser's own text selection, which starts with the press, ran along with the drag. Chromium
+honours the unprefixed property and started no selection on a card or a row, but it left text that was
+already selected highlighted during the drag. The `pointerdown` itself is not prevented, as its default
+gives the source the focus. After Esc the root element gets its style back at once, while the button is
+still down; WebKit would then start a selection from the row, which is why `selectstart` stays cancelled
+until the release.
+
 **R-TOOL-005.TC-1 — Drop into the view**
 
 Browser test on `pages/designer.html`: drag the `Text` card onto the gap between a `VStack`'s first and
@@ -514,6 +523,24 @@ row dragged onto another row, and for a drag cancelled with Esc. A press on a ca
 moving still selects the card's add behaviour of R-TOOL-004 (a click), and after the drag a double-click
 in the inspector's text field selects its word.
 
+As built (#136): three tests "TC-3: …" in `typescript/tests/browser/drag-drop.spec.mjs`, in Chromium. As
+Chromium starts no selection on an element with the unprefixed `user-select: none`, the first two take
+that rule away from the cards and rows, which gives Chromium Safari's behaviour, and select the page's
+paragraph before the drag; without the fix both drags leave text selected. (1) The `Divider` card and the
+`Second` outline row are pressed, moved 1 px at a time over the threshold and across the outline, the
+toolbar and the paragraph, and dropped: nothing is selected at any step, the root's `user-select` is
+`none` from the press and its style attribute as before after the drop, the code is the hand-written one,
+and then the paragraph selects by the pointer, a double-click selects the word in the inspector's field
+and in the code view. (`Divider`, because a dropped `Text` opens its inline field with its text selected.)
+(2) Esc, a cancelled pointer, the window's `blur` and a move with no button pressed each end a drag of
+both sources, and all but Esc a press, with the style restored, nothing selected while the button is still
+down and nothing changed. (3) A press without moving focuses the card and the outline's tree, a click
+selects the row, and a double-click on the card inserts it.
+
+In WebKit it was checked by hand, not by the suite: the same page in a `WKWebView` of macOS 27 with
+synthesised mouse events selected 165 characters when a card was dragged before the fix, and nothing
+after it, for cards and rows, also after Esc. Firefox is untested.
+
 **Realizes.** F-19
 
 | | Statement |
@@ -525,13 +552,13 @@ in the inspector's text field selects its word.
 | C5 | Dropping a gallery card MUST insert the element as R-TOOL-006.C1 writes it (its sample's call, else `<Name>()`) at the indicated position (R-EDIT-002.C4) and select it; dropping outline rows MUST move their nodes there (R-EDIT-002.C8), keeping their node ids and selecting them. |
 | C6 | Each drop MUST be one edit operation of the session, notifying one `change` (one undo step once the history of R-EDIT-007 exists), and Esc MUST cancel a drag, changing nothing. |
 | V1 | Dragging `Text` from the gallery into a `VStack` in the view inserts `Text(…)` at the position of the insertion bar (F-19.AC1). |
-| C7 | A drag MUST be a pointer drag that starts once the pointer has moved 4 CSS pixels from where it was pressed and shows, next to the pointer, the name of what is dragged; releasing the pointer where no component shows a position, or a cancelled pointer, MUST end the drag with nothing changed. |
+| C7 | A drag MUST be a pointer drag that starts once the pointer has moved 4 CSS pixels from where it was pressed and shows, next to the pointer, the name of what is dragged; releasing the pointer where no component shows a position, a cancelled pointer, the window losing the focus, or a move with no button pressed after a press that had one (a release that went elsewhere) MUST end the drag with nothing changed. |
 | C8 | The components MUST take the drop position, its check and the drop from the design session (A-WEB-5.K2): `session.dropPosition(node, zone)` gives the position before, inside (as last child) or after a node of the active mockup and is refused for a node that stands where no statement goes beside it; `session.checkDrop(source, position, pack)` gives `{ok: true}` or `{ok: false, reason}`; `session.drop(source, position, pack)` checks and then inserts or moves. |
 | C9 | The role rules of C4 MUST be those of the pack of the target component's last evaluation of the mockup, and a `ForEach` or an `if` MUST defer them to the element above it. |
 | C10 | `session.isContainer(node, pack)` MUST be true for an element call other than a `ForEach` that already has statement children or whose element holds children in the pack (R-PACK-016.C16), and `session.childrenOf(parent)` MUST give the statement children a position's index counts (null: the top level). |
 | C11 | Only the editor showing the session's active mockup MUST take drops, and only a drag of the component's own session MUST be shown or dropped. |
 | C12 | The outline MUST mark the row of the position with `data-drop` (`before`, `inside` or `after`, followed by ` refused` when refused), and the editor MUST draw the outlined container and the bar as the shadow parts `drop-target` and `drop-bar`, the bar carrying `data-orientation`; allowed positions MUST be coloured by `--mkd-drop-color` (default `#2f80ed`) and refused ones by `--mkd-drop-refused-color` (default `#d93025`). |
-| C13 | While a drag of C7 is armed (pressed, not yet moved 4 CSS pixels) or running, no text of the document MUST become selected: the drag module MUST cancel `selectstart` in the document, MUST clear the document's selection when the drag begins, and MUST set `user-select: none` on the document's root element until the drag ends, restoring its previous value; pressing a drag source MUST still focus it, a press released without moving MUST still act as a click, and outside a drag text fields and the code view MUST select text as before. |
+| C13 | While a drag of C7 is armed (pressed, not yet moved 4 CSS pixels) or running, no text of the document MUST become selected: the drag module MUST cancel `selectstart` in the document and in the shadow roots around the source, MUST clear the document's selection when the drag begins, and MUST set `user-select: none` and `-webkit-user-select: none` on the document's root element until the drag or the press ends, restoring their previous values; after Esc, with the button still down, `selectstart` MUST stay cancelled until the button is released; gallery cards and outline rows MUST carry both properties themselves; pressing a drag source MUST still focus it, a press released without moving MUST still act as a click, and outside a drag text fields and the code view MUST select text as before. |
 
 ---
 
@@ -936,6 +963,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.23.9 | 2026-12-14 | as built (#136): C7 ends a drag on a lost focus or release; C13 names the prefixed property, the shadow roots and what stays after Esc; TC-3's tests |
 | 0.20.0 | 2026-11-29 | designer drag selection, the left column's split and new mockups from templates (#136, #137, #138; SRC-27) |
 | 0.19.1 | 2026-11-29 | as built (#132): C19 (parts, groups, arrows), C20 (another frame made active, menu kept in the window), C21 (click, Tab, a disabled entry, focus leaving), C22 (session.commandChoices, copy and cut, paste order), V2 (Component1, as Row is a base element), TC-4 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
@@ -957,6 +985,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.20.0 | 2026-11-29 | designer drag selection, the left column's split and new mockups from templates (#136, #137, #138; SRC-27) |
 | 0.19.1 | 2026-11-29 | as built (#132): C19 (parts, groups, arrows), C20 (another frame made active, menu kept in the window), C21 (click, Tab, a disabled entry, focus leaving), C22 (session.commandChoices, copy and cut, paste order), V2 (Component1, as Row is a base element), TC-4 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C18 the help-href attribute and the toolbar's Help link, TC-3 |
