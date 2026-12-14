@@ -2,8 +2,8 @@
 id: R-PACK-036
 title: Xerox Alto pack
 status: active
-version: 0.22.0
-rev: 0
+version: 0.23.1
+rev: 1
 page: PACK.5
 slot: reqs
 order: 15
@@ -12,7 +12,8 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-25]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001]
-hash: 30bcceba4926
+hash: 473f422a062b
+refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 
 C1: The pack `xerox-alto` MUST imitate the Xerox Alto (1973) and its standard software as the Alto disks preserve it — the Executive, the Neptune file manager, the Bravo editor and Smalltalk-76 (SRC-29#versions) — with `framework` naming it, `version` "Alto, Executive/11", and the import modules `XeroxAlto`, `Alto`, `Bravo` and `Neptune` (`Xerox` is already the `xerox-star` pack's module), listed in the Retro group after `nls` (R-PACK-008.C9).

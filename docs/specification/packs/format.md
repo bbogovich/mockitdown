@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.23.0
+spec_version: 0.23.1
 status: draft
 updated: 2026-12-14
 page_id: PACK.1
@@ -397,7 +397,7 @@ Automated, grown by each pack issue that builds a system's examples:
 2. The pack's example-site page (`python/examples/site/docs/<group>/<pack>.md`) holds a mockup with the
    `-desktop` example's body and one with the `-running` example's body (C10).
 3. The gallery's every-pack test (R-WEB-004.TC-1) renders them for the pack (C10).
-4. `xerox-star` (C14, C15): `python/tests/test_retro_packs.py` (`XeroxStarPackTests`): the pack's own
+4. `xerox-star` (C14, C15): `python/tests/test_retro_xerox_star.py` (`XeroxStarPackTests`): the pack's own
    examples are, in index order, `xerox-star-desktop`, `xerox-star-running` and `xerox-star-records`, each
    with `packs: ["xerox-star"]`, device `desktop`, chrome `none`, a title starting "Xerox Star: " (the
    mimics naming the document editor and records processing), the parts C14 names, no colour but black
@@ -405,7 +405,7 @@ Automated, grown by each pack issue that builds a system's examples:
    `xerox-star-screen` renders the desktop; the period of C15, its pictograms drawn by `DesktopIcon`, no
    token colour but black and white outside the chart series, the charts filtered; no shared pattern
    omits the pack or gives it a variant; no `trademarks` and no logo glyph; the example-site page holds
-   both desktops' bodies. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: xerox-star …"),
+   both desktops' bodies. `typescript/tests/browser/retro-xerox-star.spec.mjs` (test "TC-2: xerox-star …"),
    light and dark: each example's frame is 1024 × 808 with the message line across its top; the
    application windows lie inside the screen, below the message line and left of every icon, and never
    overlap one another; every window and sheet header is a repeating line gradient of black and white,
@@ -417,7 +417,7 @@ Automated, grown by each pack issue that builds a system's examples:
    Defaults) and a dithered chart, the records example Customers above its record with the Filter
    Options sheet. `period.spec.mjs` (R-PACK-031.TC-1 steps 2 and 3) checks the palette, icons, pictures
    and controls of C15 for the pack (C14, C15).
-5. `lisa` (C16, C17): `python/tests/test_retro_packs.py` (`LisaPackTests`): the pack's own examples are,
+5. `lisa` (C16, C17): `python/tests/test_retro_lisa.py` (`LisaPackTests`): the pack's own examples are,
    in index order, `lisa-desktop`, `lisa-running` and `lisa-draw`, each with `packs: ["lisa"]`, device
    `desktop`, chrome `none`, a title starting "Lisa Office System: " (the mimics naming LisaWrite and
    LisaCalc, and LisaDraw), the parts C16 names, no colour but black and white, no Apple menu, rendering
@@ -427,7 +427,7 @@ Automated, grown by each pack issue that builds a system's examples:
    `mask` of SVG in the stylesheet, `MenuItem`'s sample a shortcut letter, `DesktopIcon` offering `clock`,
    no token colour but black and white outside the chart series, the charts filtered; the notice of C16;
    no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops'
-   bodies. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: lisa …"), light and dark: each
+   bodies. `typescript/tests/browser/retro-lisa.spec.mjs` (test "TC-2: lisa …"), light and dark: each
    example's frame is 720 × 364 with the menu bar across its top, File/Print its first menu; the desktop
    is a repeating conic gradient (the 50 % dither); at least five icons stand within 80 points of the
    screen's bottom, an opened one paper on paper without a drawing; every window lies inside the screen,
@@ -438,7 +438,7 @@ Automated, grown by each pack issue that builds a system's examples:
    least 40 cells; the drawing's menus end with Arrangement, Lines and Shades, its one window Office Plan
    with at least nine tools and the canvas, the one shortcut D drawn after an ink Apple key masked from
    SVG. `period.spec.mjs` checks the palette, icons, pictures and controls of C17 for the pack (C16, C17).
-6. `mac-classic` (C18, C19): `python/tests/test_retro_packs.py` (`MacClassicPackTests`): the pack's own
+6. `mac-classic` (C18, C19): `python/tests/test_retro_mac_classic.py` (`MacClassicPackTests`): the pack's own
    examples are, in index order, `mac-classic-desktop`, `mac-classic-running`, `mac-classic-paint` and
    `mac-classic-hypercard`, each with `packs: ["mac-classic"]`, device `desktop`, chrome `none`, a title
    starting "Macintosh System 6: " (the mimics naming MacWrite and MacPaint, MacPaint, and HyperCard), the
@@ -450,7 +450,7 @@ Automated, grown by each pack issue that builds a system's examples:
    `DesktopIcon` offering `stack`, no token colour but black and white outside the chart series, the dark
    `desktop` token the 50 % dither, the charts filtered; the notice of C18; no shared pattern omits the pack
    or gives it a variant; the example-site page holds both desktops' bodies.
-   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: mac-classic …"), light and dark: each
+   `typescript/tests/browser/retro-mac-classic.spec.mjs` (test "TC-2: mac-classic …"), light and dark: each
    example's frame is 512 × 342 with the menu bar across its top, File its first menu after the Apple menu,
    whose title at the left is an ink (paper when pulled down) box at least 11 × 13 masked by SVG; every
    window lies inside the screen below the menu bar; the desktop and running examples are a repeating conic
@@ -464,7 +464,7 @@ Automated, grown by each pack issue that builds a system's examples:
    Home, at least eight stacks and two arrows. `period.spec.mjs` checks the palette, icons, pictures and
    controls of C19 for the pack (C18, C19).
 
-7. `win2` (C20, C21): `python/tests/test_retro_packs.py` (`Win2PackTests`): the pack's own examples are, in
+7. `win2` (C20, C21): `python/tests/test_retro_win2.py` (`Win2PackTests`): the pack's own examples are, in
    index order, `win2-desktop`, `win2-running` and `win2-pagemaker`, each with `packs: ["win2"]`, device
    `desktop`, chrome `none`, a title starting "Windows 2: " (the mimics naming Microsoft Excel and Write, and
    PageMaker), the parts C20 names, no colour but the sixteen EGA colours, exactly one active window,
@@ -473,7 +473,7 @@ Automated, grown by each pack issue that builds a system's examples:
    aliases left, `DialogIcon("exclamation")` drawing `win2:exclamation`, every token colour of both
    appearances one of the sixteen, the dark desktop and map colours its own; `ClockFace`, `SizeBox` and
    `Worksheet` with samples; no `trademarks` and no logo glyph; no shared pattern omits the pack or gives it
-   a variant; the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-packs.spec.mjs`
+   a variant; the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-win2.spec.mjs`
    (test "TC-2: win2 …"), light and dark: each example's frame is 640 × 480; the desktop light cyan (black
    in dark); every window lies inside the screen with a dithered frame (a repeating conic gradient), its
    title in a black (white in dark) box with white (black) text and its arrow boxes masked from SVG, the
@@ -492,7 +492,7 @@ Automated, grown by each pack issue that builds a system's examples:
    (R-PACK-021.C16), the Apple logo it draws and its notice (C10, C11, C12).
 9. `amiga`, which has its own requirement: R-PACK-019.TC-1 and TC-2 check its examples (R-PACK-019.C9, C11),
    period (R-PACK-019.C12), its own icons and the Amiga key it draws, and its notice (C10, C11, C12).
-10. `nextstep` (C22, C23): `python/tests/test_retro_packs.py` (`NextstepPackTests`): the pack's own examples are,
+10. `nextstep` (C22, C23): `python/tests/test_retro_nextstep.py` (`NextstepPackTests`): the pack's own examples are,
    in index order, `nextstep-desktop`, `nextstep-running` and `nextstep-improv`, each with `packs: ["nextstep"]`,
    device `screen`, chrome `none`, a title starting "NeXTSTEP 3.3: " (the mimics naming Mail and Edit, and Lotus
    Improv), the parts C22 names, no colour but the four greys, exactly one key window, rendering light and dark
@@ -502,7 +502,7 @@ Automated, grown by each pack issue that builds a system's examples:
    the dark desktop black and its map, menu and callout colours its own; `CategoryTile` (role `chip`, variant
    `category`) with a sample; the logo of C22 (`DockTile(icon: "Workspace")` drawing `nextstep:nextLogo`, the
    stylesheet's `--mkd-next-logo` SVG mask and logo token) and the notice; no shared pattern omits the pack or gives
-   it a variant; the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-packs.spec.mjs`
+   it a variant; the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-nextstep.spec.mjs`
    (test "TC-2: nextstep …"), light and dark: each example's frame is 1120 × 832, the workspace dark grey (black in
    dark); the main menu's top-left corner at the screen's, its last items Hide and Quit (Log Out in the Workspace);
    the Dock's top and right edges at the screen's, its first tile the NeXT logo masked from SVG in black at least 48
@@ -516,7 +516,7 @@ Automated, grown by each pack issue that builds a system's examples:
    tiles Product, Year and Quarter, at least five rows and a chart. `period.spec.mjs` checks the palette, icons,
    pictures and controls of C23 for the pack (C22, C23).
 
-11. `win31` (C24, C25): `python/tests/test_retro_packs.py` (`Win31PackTests`): the pack's own examples are, in
+11. `win31` (C24, C25): `python/tests/test_retro_win31.py` (`Win31PackTests`): the pack's own examples are, in
    index order, `win31-desktop`, `win31-running` and `win31-write`, each with `packs: ["win31"]`, device `desktop`,
    chrome `none`, a title starting "Windows 3.1: " (the mimics naming File Manager, Paintbrush and Solitaire, and
    Write), the parts C24 names, no colour but the sixteen of C25, exactly one active window, rendering light and dark
@@ -528,7 +528,7 @@ Automated, grown by each pack issue that builds a system's examples:
    `PaintToolbox`, `PaintTool`, `LineSizeBox`, `PaintPalette`, `PlayingCard` and `WindowsLogo` with samples; the logo
    of C24 (`WindowsLogo()` drawing `win31:windowsLogo`, the stylesheet's `--mkd-windows-logo` SVG mask) and the
    notice; no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops' bodies.
-   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: win31 …"), light and dark: each example's frame is
+   `typescript/tests/browser/retro-win31.spec.mjs` (test "TC-2: win31 …"), light and dark: each example's frame is
    800 × 600, the desktop light grey (black in dark); every window inside the screen, exactly one active and on top,
    in light its caption navy with white text and the others' white with black text; every minimised application's
    icon a `win31:` icon inside the screen; Program Manager's menus, its one open group Main with its eight programs
@@ -539,7 +539,7 @@ Automated, grown by each pack issue that builds a system's examples:
    32 points wide, painted red, green, blue and yellow. `period.spec.mjs` checks the palette, icons, pictures and
    controls of C25 for the pack (C24, C25).
 
-12. `win95` (C26, C27): `python/tests/test_retro_packs.py` (`Win95PackTests`): the pack's own examples are, in index
+12. `win95` (C26, C27): `python/tests/test_retro_win95.py` (`Win95PackTests`): the pack's own examples are, in index
    order, `win95-desktop`, `win95-running` and `win95-paint`, each with `packs: ["win95"]`, device `desktop`, chrome
    `none`, a title starting "Windows 95: " (the mimics naming Explorer, WordPad and Minesweeper, and Paint), the parts
    C26 names, no colour but the twenty of C27, no window active on the desktop and exactly one in the others, a
@@ -553,7 +553,7 @@ Automated, grown by each pack issue that builds a system's examples:
    `WindowsLogo`, `RichEdit` and `Workspace` with samples; the logo of C26 (`StartButton()` and `WindowsLogo()`
    drawing `win95:windowsLogo`, the stylesheet's `--mkd-windows-logo` SVG mask, the Start menu's banner Windows 95) and
    the notice; no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops'
-   bodies and no longer speaks of a neutral glyph. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: win95
+   bodies and no longer speaks of a neutral glyph. `typescript/tests/browser/retro-win95.spec.mjs` (test "TC-2: win95
    …"), light and dark: each example's frame is 800 × 600, the desktop teal (black in dark), the taskbar 28 points
    high along the screen's whole bottom, face grey (black), with a clock; the Start button first, labelled Start, its
    logo 16 points wide masked from SVG and painted red, green, blue and yellow; every window inside the desktop above
@@ -567,7 +567,7 @@ Automated, grown by each pack issue that builds a system's examples:
    `win95:` tools, 28 colours and the grey (black) workspace. `period.spec.mjs` checks the palette, icons, pictures
    and controls of C27 for the pack (C26, C27).
 
-13. `macos9` (C28, C29): `python/tests/test_retro_packs.py` (`MacOS9PackTests`): the pack's own examples are, in
+13. `macos9` (C28, C29): `python/tests/test_retro_macos9.py` (`MacOS9PackTests`): the pack's own examples are, in
    index order, `macos9-desktop`, `macos9-running` and `macos9-quicktime`, each with `packs: ["macos9"]`, device
    `screen`, chrome `none`, a title starting "Mac OS 9: " (the mimics naming AppleWorks and SimpleText, and QuickTime
    Player), the parts C28 names, no colour written but the pack's own tokens, exactly one active window each, the Apple
@@ -582,7 +582,7 @@ Automated, grown by each pack issue that builds a system's examples:
    "apple.logo")` drawing `macos9:appleLogo`, the stylesheet's `--mkd-apple-logo` SVG mask painted with the six logo
    tokens, no neutral glyph) and the notice; no shared pattern omits the pack or gives it a variant; the example-site
    page holds both desktops' bodies and no longer speaks of a neutral glyph.
-   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: macos9 …"), light and dark: each example's frame is
+   `typescript/tests/browser/retro-macos9.spec.mjs` (test "TC-2: macos9 …"), light and dark: each example's frame is
    800 × 600, the desktop `#31427b` (`#1c274a` in dark), the menu bar 20 points high across the screen's top, Platinum
    grey in light; the Apple menu first, its logo at least 12 points wide masked from SVG and painted in the six
    stripes; the Application menu last at the right end, naming the frontmost application with a `macos9:` icon; every
@@ -594,7 +594,7 @@ Automated, grown by each pack issue that builds a system's examples:
    gradient, the time slider, at least five round `macos9:` buttons and the movie wider than 300 points.
    `period.spec.mjs` checks the icons, pictures and controls of C29 for the pack (C28, C29).
 
-14. `cde` (C30, C31): `python/tests/test_retro_packs.py` (`CdePackTests`): the pack's own examples are, in index order,
+14. `cde` (C30, C31): `python/tests/test_retro_cde.py` (`CdePackTests`): the pack's own examples are, in index order,
    `cde-desktop`, `cde-running` and `cde-calendar`, each with `packs: ["cde"]`, device `desktop`, chrome `none`, a title
    starting "CDE: " (the mimics naming the Text Editor, the Mailer and the Terminal, and the Calendar and the Style
    Manager), the parts C30 names, no colour written but the pack's own tokens, exactly one active window each, written
@@ -609,7 +609,7 @@ Automated, grown by each pack issue that builds a system's examples:
    `FrontPanel` and `WorkspaceSwitch` (four columns) with samples; the logo of C30 (`SolarisLogo()` drawing
    `cde:solarisLogo`, the stylesheet's `--mkd-solaris-logo` SVG mask tiled 113 × 88 over the workspace) and the notice;
    no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops' bodies.
-   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: cde …"), light and dark: each example's frame is
+   `typescript/tests/browser/retro-cde.spec.mjs` (test "TC-2: cde …"), light and dark: each example's frame is
    1152 × 900 and the workspace fills it, its colour the backdrop (`#524a8c`, `#2f3437` in dark) under the logo's shadow
    and face, both masked from SVG; the Front Panel along the screen's bottom, centred, its ten controls each a `cde:`
    icon below its arrow, five either side of the switch, whose buttons are One to Four (the workspace buttons' blue with
@@ -623,7 +623,7 @@ Automated, grown by each pack issue that builds a system's examples:
    C31).
 
 
-15. `aqua` (C32, C33): `python/tests/test_retro_packs.py` (`AquaPackTests`): the pack's own examples are, in index order,
+15. `aqua` (C32, C33): `python/tests/test_retro_aqua.py` (`AquaPackTests`): the pack's own examples are, in index order,
    `aqua-desktop`, `aqua-running`, `aqua-itunes` and `aqua-safari`, each with `packs: ["aqua"]`, device `screen`,
    chrome `none`, a title starting "Mac OS X: " (the mimics naming Mail, Safari and iTunes, iTunes, and Safari), the
    parts C32 names, no colour written but the pack's own tokens, exactly one active window each, the Apple menu first
@@ -637,7 +637,7 @@ Automated, grown by each pack issue that builds a system's examples:
    samples; the logo of C32 (`AppleMenu()`, `SystemMenu()` and `Image(systemName: "apple.logo")` drawing
    `aqua:appleLogo`, the stylesheet's `--mkd-apple-logo` SVG mask painted with the logo tokens, no neutral orb) and the
    notice; no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops' bodies
-   and no longer speaks of a neutral bead. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: aqua …"),
+   and no longer speaks of a neutral bead. `typescript/tests/browser/retro-aqua.spec.mjs` (test "TC-2: aqua …"),
    light and dark: each example's frame is 1024 × 768, the desktop a gradient, the menu bar 22 points high across the
    screen's top; the Apple menu first, its logo at least 13 points wide masked from SVG, painted in the blue gel in light
    and not in dark, white while pulled down; the application menu second, in bold, naming the frontmost application;
@@ -651,7 +651,7 @@ Automated, grown by each pack issue that builds a system's examples:
    inactive Untitled TextEdit window behind its active metal window and at least four bookmarks. `period.spec.mjs`
    checks the icons, pictures and controls of C33 for the pack (C32, C33).
 
-16. `winxp` (C34, C35): `python/tests/test_retro_packs.py` (`WinXPPackTests`): the pack's own examples are, in index order,
+16. `winxp` (C34, C35): `python/tests/test_retro_winxp.py` (`WinXPPackTests`): the pack's own examples are, in index order,
    `winxp-desktop`, `winxp-running`, `winxp-media-player`, `winxp-outlook-express` and `winxp-paint`, each with
    `packs: ["winxp"]`, device `desktop`, chrome `none`, a title starting "Windows XP: " (the mimics naming My Computer,
    Windows Media Player and Outlook Express, Windows Media Player, Outlook Express, and Paint), the parts C34 names, no
@@ -669,7 +669,7 @@ Automated, grown by each pack issue that builds a system's examples:
    `winxp:windowsLogo`, the stylesheet's `--mkd-windows-logo` SVG mask painted with the four logo tokens, no neutral
    glyph) and the notice; the desktop's Start menu with both columns, its All Programs cascade drawing the flag at least
    twice and the start button the flag; no shared pattern omits the pack or gives it a variant; the example-site page
-   holds both desktops' bodies and no longer speaks of a neutral glyph. `typescript/tests/browser/retro-packs.spec.mjs`
+   holds both desktops' bodies and no longer speaks of a neutral glyph. `typescript/tests/browser/retro-winxp.spec.mjs`
    (test "TC-2: winxp …"), light and dark: each example's frame is 800 × 600, the desktop a gradient holding the sky and
    hill colours in light and not in dark, the taskbar 30 points high across the screen's bottom with a gradient, the
    clock and the notification area at the right edge; the start button first at the left edge labelled start, its flag
@@ -686,7 +686,7 @@ Automated, grown by each pack issue that builds a system's examples:
    Paint's six menus, sixteen own tools and 28 colours. `period.spec.mjs` checks the icons, pictures and controls of C35
    for the pack (C34, C35).
 
-17. `vista` (C36, C37): `python/tests/test_retro_packs.py` (`VistaPackTests`): the pack's own examples are, in index order,
+17. `vista` (C36, C37): `python/tests/test_retro_vista.py` (`VistaPackTests`): the pack's own examples are, in index order,
    `vista-desktop`, `vista-running`, `vista-media-player`, `vista-photo-gallery` and `vista-mail`, each with
    `packs: ["vista"]`, device `desktop`, chrome `none`, a title starting "Windows Vista: " (the mimics naming Windows
    Explorer, Windows Media Player and Windows Photo Gallery, Windows Media Player 11, Windows Photo Gallery, and Windows
@@ -705,7 +705,7 @@ Automated, grown by each pack issue that builds a system's examples:
    SVG mask painted with the four logo tokens, no neutral glyph) and the notice; the desktop's Start menu with both
    panes and the user's picture, the orb the flag; no shared pattern omits the pack or gives it a variant; the
    example-site page holds both desktops' bodies and no longer speaks of a neutral glyph.
-   `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: vista …"), light and dark: each example's frame is
+   `typescript/tests/browser/retro-vista.spec.mjs` (test "TC-2: vista …"), light and dark: each example's frame is
    1024 × 768, the desktop a gradient holding the aurora's base and glow in light and not in dark, the taskbar 30 points
    high across the screen's bottom with a gradient, Quick Launch's own icons, the clock and the notification area at the
    right edge; the round orb first at the left edge, its flag at least 18 points wide masked from SVG and painted in the
@@ -1338,6 +1338,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.23.1 | 2026-12-14 | test cases name the retro-pack test files split by pack: test_retro_<pack>.py, retro-<pack>.spec.mjs, retro_helpers.py (#152) |
 | 0.23.0 | 2026-12-14 | SRC-30 (#150): ships news (R-PACK-039) in the Retro group after geos, with a trademarks notice: C8, C9, C13 |
 | 0.22.0 | 2026-12-09 | SRC-29 (#144, #146, #148): ships xerox-alto (R-PACK-036), perq (R-PACK-037) and visi-on (R-PACK-038) in the Retro group after nls, after xerox-alto and after lisa, each with a trademarks notice: C8, C9, C13 |
 | 0.21.0 | 2026-11-29 | as built (#124): fluent's system examples — C38 (new: fluent-desktop, fluent-running, fluent-file-explorer, fluent-edge, fluent-outlook on the 1280 x 800 desktop, the drawn Bloom, the centred taskbar, the Start menu, the Windows 11 logo on Start, own colour icons under aliases of their own, no period), TC-2 step 18, TC-3 (fluent draws a logo, its notice by hand); ships slds (Salesforce Lightning Design System 2) and atlassian (Atlassian Design System) in the Web group, both with trademark notices: C1, C13 (#140, #142; SRC-28) |
@@ -1397,6 +1398,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.23.0 | 2026-12-14 | SRC-30 (#150): ships news (R-PACK-039) in the Retro group after geos, with a trademarks notice: C8, C9, C13 |
 | 0.22.0 | 2026-12-09 | SRC-29 (#144, #146, #148): ships xerox-alto (R-PACK-036), perq (R-PACK-037) and visi-on (R-PACK-038) in the Retro group after nls, after xerox-alto and after lisa, each with a trademarks notice: C8, C9, C13 |
 | 0.21.0 | 2026-11-29 | as built (#124): fluent's system examples — C38 (new: fluent-desktop, fluent-running, fluent-file-explorer, fluent-edge, fluent-outlook on the 1280 x 800 desktop, the drawn Bloom, the centred taskbar, the Start menu, the Windows 11 logo on Start, own colour icons under aliases of their own, no period), TC-2 step 18, TC-3 (fluent draws a logo, its notice by hand); ships slds (Salesforce Lightning Design System 2) and atlassian (Atlassian Design System) in the Web group, both with trademark notices: C1, C13 (#140, #142; SRC-28) |
 | 0.19.34 | 2026-11-29 | as built (#123): vista's examples and period — C36 (new: vista-desktop, vista-running, vista-media-player, vista-photo-gallery, vista-mail on the 1024 x 768 screen, the drawn aurora, the Sidebar, the Windows flag on the Start orb), C37 (new: 32-bit colour, the graphite dark set, own icons in colour), TC-2 step 17, TC-3 |

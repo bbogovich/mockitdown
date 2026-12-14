@@ -2,8 +2,8 @@
 id: R-PACK-025
 title: BeOS pack
 status: active
-version: 0.19.7
-rev: 6
+version: 0.23.1
+rev: 7
 page: PACK.5
 slot: reqs
 order: 7
@@ -11,7 +11,7 @@ source: [SRC-18]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 3d28d7abeb01
+hash: 2ae8df179776
 refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 

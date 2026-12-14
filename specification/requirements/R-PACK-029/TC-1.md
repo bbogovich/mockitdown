@@ -6,7 +6,7 @@ verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13]
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `BlackberryPackTests`): `blackberry`'s
+1. `python/tests/test_retro_blackberry.py` (`BlackberryPackTests`): `blackberry`'s
    `pack.json` has the `framework`, `version` and import modules of C1, the default device, sizes and chrome of
    C2 (480 × 360 for every form, chrome `none`), the light tokens of C3 (`bg` white, `fg` black, `dark-1`,
    `dark-2`, `on-dark`, `hl-1`, `hl-2`, `on-hl`, `sel`, `on-sel`, `accent`, `divider`, `title-1`, `title-2`,
@@ -25,7 +25,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: blackberry shows the Home screen, the banner,
+3. `typescript/tests/browser/retro-blackberry.spec.mjs` (test "TC-1: blackberry shows the Home screen, the banner,
    lists, the menu and dialogs …") renders the pack's gallery examples and its element samples and asserts,
    through computed styles and element geometry: the pack's four examples first, in order; the screen's client
    size is 480 × 360 inside an outline; the banner at the top of every example, as wide as the screen, a
@@ -44,7 +44,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["blackberry"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`BlackberryPackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_blackberry.py` (`BlackberryPackTests`): the pack's own examples are, in index order,
    `blackberry-desktop`, `blackberry-running`, `blackberry-messenger` and `blackberry-calendar`, each with
    `packs: ["blackberry"]`, device `phone`, chrome `none` and a title starting "BlackBerry OS 5: " (the mimics
    naming Messages, BlackBerry Messenger and Calendar), holding the parts C9 and C11 name and rendering light and
@@ -54,7 +54,7 @@ New tests, written by the issue that builds the pack:
    notice of C13; the example-site page holds both desktops' bodies. `SystemExamplesTests` lists `blackberry` in
    its built and running packs (R-PACK-008.TC-2); `test_period.py` no longer counts `blackberry` pending;
    `TrademarkTests` finds `blackberry` drawing a logo with its notice (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: blackberry shows applications running …"):
+7. `typescript/tests/browser/retro-blackberry.spec.mjs` (test "TC-1: blackberry shows applications running …"):
    BlackBerry Messenger's title bar lies directly under the banner, its five conversation lines below it, each
    sender's name bold, the contact's `rgb(26, 79, 139)`, and the edit field at the bottom of the screen;
    Calendar's table holds at least sixteen cells and its reminder dialog is centred in the screen with its three

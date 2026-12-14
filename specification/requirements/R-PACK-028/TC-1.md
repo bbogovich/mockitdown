@@ -6,7 +6,7 @@ verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13]
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `WincePackTests`): `wince`'s `pack.json` has
+1. `python/tests/test_retro_wince.py` (`WincePackTests`): `wince`'s `pack.json` has
    the `framework`, `version` and import modules of C1, the default device, sizes and chrome of C2 (480 × 640
    for every form, chrome `none`), the light tokens of C3 (`bg` white, `fg` black, `nav-1`, `nav-2`, `nav-fg`,
    `cmd-bg`, `cmd-fg`, `sel`, `on-sel`, `accent`, the menu and field colours, `face`, `shadow`, `case`
@@ -26,7 +26,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: wince shows the Today screen, the Start menu, the
+3. `typescript/tests/browser/retro-wince.spec.mjs` (test "TC-1: wince shows the Today screen, the Start menu, the
    navigation and command bars …") renders the pack's gallery examples and its element samples and asserts,
    through computed styles and element geometry: the screen's client size is 480 × 640 inside an outline, its
    background white; the `NavigationBar` 52 points tall at the top, its background a gradient from
@@ -44,7 +44,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["wince"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`WincePackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_wince.py` (`WincePackTests`): the pack's own examples are, in index order,
    `wince-desktop`, `wince-running` and `wince-calendar`, each with `packs: ["wince"]`, device `phone`, chrome
    `none` and a title starting "Pocket PC 2002: " (the mimics naming Pocket Word and Calendar), holding the
    parts C9 and C11 name and rendering light and dark without a diagnostic; each has one navigation bar before
@@ -53,7 +53,7 @@ New tests, written by the issue that builds the pack:
    C13; the example-site page holds both examples' bodies. `SystemExamplesTests` lists `wince` in its built and
    running packs (R-PACK-008.TC-2); `test_period.py` no longer counts `wince` pending; `TrademarkTests` finds
    `wince` drawing a logo (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: wince shows applications running …"): Pocket
+7. `typescript/tests/browser/retro-wince.spec.mjs` (test "TC-1: wince shows applications running …"): Pocket
    Word's white document area lies between the navigation bar and the input panel, the panel 160 points tall
    directly above the command bar with 60 keys in five rows on `rgb(214, 211, 206)`; Calendar's day strip lies
    directly under the navigation bar with the selected day `rgb(10, 36, 106)`, at least sixteen table cells, a

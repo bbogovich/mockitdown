@@ -2,8 +2,8 @@
 id: R-PACK-020
 title: Windows 1.0 in its default colours
 status: active
-version: 0.18.1
-rev: 8
+version: 0.23.1
+rev: 9
 page: PACK.5
 slot: reqs
 order: 2
@@ -11,7 +11,7 @@ source: [SRC-18]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 0f0f61fadba2
+hash: 4f1dd75ac94a
 refs: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 

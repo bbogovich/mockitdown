@@ -2,8 +2,8 @@
 id: R-PACK-038
 title: Visi On pack
 status: active
-version: 0.22.0
-rev: 0
+version: 0.23.1
+rev: 1
 page: PACK.5
 slot: reqs
 order: 17
@@ -12,7 +12,8 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-25]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001]
-hash: ce51616de1a1
+hash: 066e0fab420a
+refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 
 C1: The pack `visi-on` MUST imitate VisiCorp Visi On 1.0 (1983) with its Applications Manager (SRC-29#versions), with `framework` naming it, `version` "Visi On 1.0", and the import modules `VisiOn`, `VisiCorp` and `ApplicationsManager`, listed in the Retro group after `lisa` (R-PACK-008.C9).

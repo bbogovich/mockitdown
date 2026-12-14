@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.23.1 | 2026-12-14 | `PACK.1`, `PACK.5` | retro-pack tests split by pack: the test cases and IT-75 name test_retro_<pack>.py over retro_helpers.py and retro-<pack>.spec.mjs over retro-helpers.mjs (#152) |
 | 0.23.0 | 2026-12-14 | `PACK.1`, `PACK.5` | R-PACK-039 Sun NeWS pack (new); R-PACK-008 ships and orders it (SRC-30) |
 | 0.22.0 | 2026-12-09 | `PACK.1`, `PACK.5` | R-PACK-036 (xerox-alto), R-PACK-037 (perq) and R-PACK-038 (visi-on), new, each with TC-1, TC-2 and TC-M1; R-PACK-008.C8, C9, C13 ship them in the Retro group with trademark notices (#144 to #149; SRC-29) |
 | 0.21.0 | 2026-11-29 | `ADR.2`, `PACK.1`, `PACK.5` | New packs slds (Salesforce Lightning Design System 2, R-PACK-034) and atlassian (Atlassian Design System, R-PACK-035), ADR-26 (vendor artwork follows each design system's licence: SLDS icons copied unchanged under CC BY-ND 4.0, no ADS file copied), R-PACK-008 C1 and C13 (#140-#143; SRC-28); with #124's as-built fluent records R-PACK-008.CR-35 and ADR-16.CR-5 |

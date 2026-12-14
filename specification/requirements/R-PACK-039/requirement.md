@@ -2,8 +2,8 @@
 id: R-PACK-039
 title: Sun NeWS pack
 status: active
-version: 0.23.0
-rev: 0
+version: 0.23.1
+rev: 1
 page: PACK.5
 slot: reqs
 order: 18
@@ -12,7 +12,8 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-25]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001]
-hash: 9b3c8895249e
+hash: 5512dab5c1f1
+refs: [R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 
 C1: The pack `news` MUST imitate Sun's NeWS 1.1 (1988) with the Lite toolkit (SRC-30#version), with `framework` naming it, `version` "NeWS 1.1", and the import modules `NeWS`, `SunNeWS` and `LiteToolkit`, listed in the Retro group after `geos` (R-PACK-008.C9).

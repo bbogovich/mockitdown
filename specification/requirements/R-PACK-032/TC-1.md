@@ -4,7 +4,7 @@ title: NLS shows only the 1968 system
 verifies: [C1, C2, C3, C4, C5, C6, C7]
 ---
 
-1. `python/tests/test_retro_packs.py` (`NlsPackTests`, expected values written by hand): `test_period` —
+1. `python/tests/test_retro_nls.py` (`NlsPackTests`, expected values written by hand): `test_period` —
    the `nls` period has the palette light `#1d201e`, `#d3d7cf`, `#eef1ea` and dark `#060706`, `#f1f4ee`,
    `#ffffff`, no icon mapped (`icons` empty, no `glyphs`), `iconFallback` `"text"` and `imagery`
    `placeholder` (C2); `test_tokens_are_one_colour_at_its_levels` — every colour token of the core

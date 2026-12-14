@@ -4,10 +4,10 @@ title: The irix pack, automated
 verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12]
 ---
 
-With the checks every retro pack shares (`RetroPackChecks` in `python/tests/test_retro_packs.py`, and
-`SystemExamplesTests` for R-PACK-008.TC-2):
+With the checks every retro pack shares (`RetroPackChecks` in `python/tests/retro_helpers.py`, and
+`SystemExamplesTests` in `python/tests/test_retro_packs.py` for R-PACK-008.TC-2):
 
-1. `python/tests/test_retro_packs.py` (`IrixPackTests`): `irix`'s `pack.json` has the `framework`, `version` and import modules
+1. `python/tests/test_retro_irix.py` (`IrixPackTests`): `irix`'s `pack.json` has the `framework`, `version` and import modules
    of C1, the default device, sizes and chrome of C2, the light tokens C3 names (the dark ones the same) and
    the Helvetica font, every element and modifier C8 names with its role, the Toolchest's menu titles (C5),
    the `period` keys of C10 and the `trademarks` notice naming Silicon Graphics, SGI, IRIX and the cube logo
@@ -15,7 +15,7 @@ With the checks every retro pack shares (`RetroPackChecks` in `python/tests/test
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in the
    Retro group directly after `win31` (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: irix …") renders the pack's examples and element samples and asserts,
+3. `typescript/tests/browser/retro-irix.spec.mjs` (test "TC-1: irix …") renders the pack's examples and element samples and asserts,
    through computed styles and element geometry: the `desktop` frame's content is 1280 × 1024 (R-DEV-001.TC-2);
    the active 4Dwm title bar has `title-bg` and an inactive one `title-inactive-bg`, with the window-menu button
    at its left and the minimise and maximise buttons at its right; the Toolchest sits at the desktop's top left;
@@ -28,7 +28,7 @@ With the checks every retro pack shares (`RetroPackChecks` in `python/tests/test
    index entry (title starting "IRIX 6.5: " and naming the application it mimics), the parts it must show, no
    colour written in the pattern, exactly one active window per desktop, winterm drawn over jot with a minimised
    application and two desks in `irix-running`, and the System Manager's chosen category and colours (C7, C8, C9).
-   `retro-packs.spec.mjs` (test "TC-1: irix shows winterm in front of jot …"), light and dark: each example's frame
+   `retro-irix.spec.mjs` (test "TC-1: irix shows winterm in front of jot …"), light and dark: each example's frame
    is 1280 × 1024 on the blue desktop with the Toolchest at its top left; every window lies inside the screen; exactly
    one is active, khaki and on top, the others grey; the Desks Overview's menu bar and two desks, the current one
    outlined in yellow; the minimised icon down the right edge; winterm white on black in the fixed-width font with the

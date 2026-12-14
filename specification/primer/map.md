@@ -153,7 +153,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.23.0 r38 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.23.1 r39 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -164,27 +164,27 @@ R-PACK-015 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI presentations
 R-PACK-016 | requirements | active | 0.14.0 r11 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
 R-PACK-018 | requirements | active | 0.12.12 r5 | PACK.4 | Stylesheet partials
-R-PACK-019 | requirements | active | 0.19.24 r8 | PACK.5 | Amiga Workbench pack
-R-PACK-020 | requirements | active | 0.18.1 r8 | PACK.5 | Windows 1.0 in its default colours
-R-PACK-021 | requirements | active | 0.19.23 r9 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
-R-PACK-022 | requirements | active | 0.19.4 r6 | PACK.5 | Atari ST GEM pack
-R-PACK-023 | requirements | active | 0.19.5 r6 | PACK.5 | GEOS pack
-R-PACK-024 | requirements | active | 0.19.6 r6 | PACK.5 | RISC OS pack
-R-PACK-025 | requirements | active | 0.19.7 r6 | PACK.5 | BeOS pack
-R-PACK-026 | requirements | active | 0.19.8 r6 | PACK.5 | Apple Newton pack
-R-PACK-027 | requirements | active | 0.19.9 r6 | PACK.5 | Palm OS pack
-R-PACK-028 | requirements | active | 0.19.10 r6 | PACK.5 | Windows CE (Pocket PC) pack
-R-PACK-029 | requirements | active | 0.19.11 r6 | PACK.5 | BlackBerry pack
+R-PACK-019 | requirements | active | 0.23.1 r9 | PACK.5 | Amiga Workbench pack
+R-PACK-020 | requirements | active | 0.23.1 r9 | PACK.5 | Windows 1.0 in its default colours
+R-PACK-021 | requirements | active | 0.23.1 r10 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
+R-PACK-022 | requirements | active | 0.23.1 r7 | PACK.5 | Atari ST GEM pack
+R-PACK-023 | requirements | active | 0.23.1 r7 | PACK.5 | GEOS pack
+R-PACK-024 | requirements | active | 0.23.1 r7 | PACK.5 | RISC OS pack
+R-PACK-025 | requirements | active | 0.23.1 r7 | PACK.5 | BeOS pack
+R-PACK-026 | requirements | active | 0.23.1 r7 | PACK.5 | Apple Newton pack
+R-PACK-027 | requirements | active | 0.23.1 r7 | PACK.5 | Palm OS pack
+R-PACK-028 | requirements | active | 0.23.1 r7 | PACK.5 | Windows CE (Pocket PC) pack
+R-PACK-029 | requirements | active | 0.23.1 r7 | PACK.5 | BlackBerry pack
 R-PACK-030 | requirements | active | 0.19.17 r2 | PACK.1 | User guide: installation and defined terms
 R-PACK-031 | requirements | active | 0.19.25 r2 | PACK.5 | Period-faithful examples in system packs
-R-PACK-032 | requirements | active | 0.17.5 r1 | PACK.5 | NLS faithful to the 1968 demonstration
-R-PACK-033 | requirements | active | 0.19.28 r2 | PACK.5 | SGI IRIX pack
+R-PACK-032 | requirements | active | 0.23.1 r2 | PACK.5 | NLS faithful to the 1968 demonstration
+R-PACK-033 | requirements | active | 0.23.1 r3 | PACK.5 | SGI IRIX pack
 R-PACK-034 | requirements | active | 0.21.0 r0 | PACK.5 | Salesforce Lightning Design System 2 pack
 R-PACK-035 | requirements | active | 0.21.0 r0 | PACK.5 | Atlassian Design System pack
-R-PACK-036 | requirements | active | 0.22.0 r0 | PACK.5 | Xerox Alto pack
-R-PACK-037 | requirements | active | 0.22.0 r0 | PACK.5 | PERQ pack
-R-PACK-038 | requirements | active | 0.22.0 r0 | PACK.5 | Visi On pack
-R-PACK-039 | requirements | active | 0.23.0 r0 | PACK.5 | Sun NeWS pack
+R-PACK-036 | requirements | active | 0.23.1 r1 | PACK.5 | Xerox Alto pack
+R-PACK-037 | requirements | active | 0.23.1 r1 | PACK.5 | PERQ pack
+R-PACK-038 | requirements | active | 0.23.1 r1 | PACK.5 | Visi On pack
+R-PACK-039 | requirements | active | 0.23.1 r1 | PACK.5 | Sun NeWS pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup

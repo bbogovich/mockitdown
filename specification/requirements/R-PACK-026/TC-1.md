@@ -6,7 +6,7 @@ verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13]
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `NewtonPackTests`): `newton`'s `pack.json`
+1. `python/tests/test_retro_newton.py` (`NewtonPackTests`): `newton`'s `pack.json`
    has the `framework`, `version` and import modules of C1, the default device, sizes and chrome of C2 (320 × 480
    for `phone`, 480 × 320 for `tablet`, `desktop` and `wide`, chrome `none`), the light tokens of C3 (`paper`
    and `bg` `#c8ccbe`, `ink` and `fg` `#1a1a1a`, `lcd-1` to `lcd-4`, `case` `#1a1a1a`), the font `Espy Sans`
@@ -20,7 +20,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: newton shows the MessagePad's screen, the button
+3. `typescript/tests/browser/retro-newton.spec.mjs` (test "TC-1: newton shows the MessagePad's screen, the button
    bar, the Extras drawer and its slips …") renders the pack's gallery examples and its element samples and
    asserts, through computed styles and element geometry: the screen's client size is 320 × 480 inside an
    outline; the `MessagePad` background is `rgb(200, 204, 190)` with ink `rgb(26, 26, 26)`; the button bar is
@@ -36,7 +36,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["newton"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`NewtonPackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_newton.py` (`NewtonPackTests`): the pack's own examples are, in index order,
    `newton-desktop`, `newton-running` and `newton-dates`, each with `packs: ["newton"]`, device `phone`, chrome
    `none` and a title starting "Newton OS 2.1: " (the mimics naming the Notepad and Dates), holding the parts C9
    and C11 name and rendering light and dark without a diagnostic; each ends in the button bar's six items; the
@@ -45,7 +45,7 @@ New tests, written by the issue that builds the pack:
    example-site page holds both examples' bodies. `SystemExamplesTests` lists `newton` in its built and running
    packs (R-PACK-008.TC-2); `test_period.py` no longer counts `newton` pending; `TrademarkTests` finds `newton`
    drawing a logo (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: newton shows applications running …"): the
+7. `typescript/tests/browser/retro-newton.spec.mjs` (test "TC-1: newton shows applications running …"): the
    Notepad fills the 320 × 480 screen above the button bar with the folder tab at the top right, at least two
    note rules the first "11/23", ink in another font than the typed text, the keyboard slip's at least 40
    framed keys above the button bar; Dates' header at the top and its slip's border at least 3 points.

@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.23.0
+spec_version: 0.23.1
 status: draft
 updated: 2026-12-14
 page_id: PACK.5
@@ -61,7 +61,7 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 Built by #66 as `AmigaPackTests` (with the checks every retro pack shares in `RetroPackChecks`) and the browser
 test "TC-1: amiga shows the Workbench 1.3 screen in its four colours":
 
-1. `python/tests/test_retro_packs.py` (one test class per pack): `amiga`'s `pack.json` has the
+1. `python/tests/test_retro_amiga.py` (`AmigaPackTests`): `amiga`'s `pack.json` has the
    `framework`, `version` and import modules of C1, the default device, size and chrome of C2, the
    light and dark tokens of C3 (every window part in the palette, the dark tokens the same), the Topaz font, every
    element C8 names with its role, the screen title bar's default title, the requester's Retry and Cancel, the
@@ -69,7 +69,7 @@ test "TC-1: amiga shows the Workbench 1.3 screen in its four colours":
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` renders the pack's gallery example and its element
+3. `typescript/tests/browser/retro-amiga.spec.mjs` renders the pack's gallery example and its element
    samples and asserts, through computed styles and element geometry: the Workbench screen's background is `rgb(0, 85, 170)`; the screen title bar is white with blue text; the active
    window's frame and title bar are white, an inactive one's title bar blue, window interiors blue; the proportional
    gadget's knob is white in a blue well; the active window's title is blue; menu items are blue on white and the highlighted one
@@ -78,7 +78,7 @@ test "TC-1: amiga shows the Workbench 1.3 screen in its four colours":
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["amiga"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`AmigaPackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_amiga.py` (`AmigaPackTests`): the pack's own examples are, in index order,
    `amiga-desktop`, `amiga-running`, `amiga-paint` and `amiga-basic`, each with `packs: ["amiga"]`, device
    `desktop`, chrome `none` and a title starting "Amiga Workbench 1.3: " (the mimics naming Notepad, Deluxe Paint
    and AmigaBASIC), holding the parts C9 and C11 name and rendering light and dark without a diagnostic; they
@@ -86,7 +86,7 @@ test "TC-1: amiga shows the Workbench 1.3 screen in its four colours":
    and the running screen leave their two disks and the RAM disk unpositioned; the example-site page holds both
    desktops' bodies. `SystemExamplesTests` lists `amiga` in its built and running packs (R-PACK-008.TC-2)
    (C4, C9, C11).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: amiga shows the desktop, applications running, a
+7. `typescript/tests/browser/retro-amiga.spec.mjs` (test "TC-1: amiga shows the desktop, applications running, a
    paint program and a BASIC interpreter …"): each of the four examples fills the 640 × 512 screen, blue under
    the white screen title bar at its top, every window inside it, and every background, text and border colour
    painted on it is `rgb(0, 85, 170)`, white, black or `rgb(255, 136, 0)`; on the desktop the three disk icons
@@ -103,7 +103,7 @@ test "TC-1: amiga shows the Workbench 1.3 screen in its four colours":
 
 Automated, written by #115 (values by hand):
 
-1. `python/tests/test_retro_packs.py` (`AmigaPackTests`): the window-part tokens of C3 with the title and menu items
+1. `python/tests/test_retro_amiga.py` (`AmigaPackTests`): the window-part tokens of C3 with the title and menu items
    `#0055aa` and the highlight `#ff8800` on `#000000`, in both appearances; `test_period`: the palette is the four
    pens and `#ff0000`, `iconFallback` `"text"`, `imagery` `"dither-palette"`, the core icons of C12 mapped to the
    pack's icons and `magnifyingglass` not mapped, the glyphs of C13 in that order, no `icons` aliases;
@@ -119,7 +119,7 @@ Automated, written by #115 (values by hand):
    left; `test_calculator_keys` (C11); `test_one_active_window` on the desktop, the running screen and the BASIC
    interpreter (C5, C11); `test_no_shared_example_is_left_out` (C12). `test_period.py` no longer lists `amiga` as
    pending (C3, C5, C6, C11, C12, C13).
-2. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: amiga …"), light and dark: both desktops are the
+2. `typescript/tests/browser/retro-amiga.spec.mjs` (test "TC-2: amiga …"), light and dark: both desktops are the
    whole 640 × 512 screen; every icon draws a shown `amiga:` glyph at least 32 points wide, the disks, RAM disk,
    drawers, Trashcan and the Clock, Notepad, Calculator and Shell their own, and no icon is written as words;
    exactly one window is active and drawn on top, its title bar white with a blue title and blue lines, the others
@@ -201,26 +201,26 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `Win1PackTests`): `win1`'s `pack.json` has the
+1. `python/tests/test_retro_win1.py` (`Win1PackTests`): `win1`'s `pack.json` has the
    `framework`, `version` and import modules of C1, the default device, size and chrome of C2, the
    light and dark tokens of C3, and every element C8 names (C1, C2, C3, C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: win1 …") renders the pack's gallery example and its element
+3. `typescript/tests/browser/retro-win1.spec.mjs` (test "TC-1: win1 …") renders the pack's gallery example and its element
    samples and asserts, through computed styles and element geometry: a `MenuBar` background is `rgb(255, 255, 85)`; a window caption background colour is `rgb(85, 85, 255)`; the `VScrollBar` track is `rgb(255, 85, 85)`; the `Desktop` background image alternates `rgb(85, 85, 255)` and `rgb(85, 255, 255)`; the `IconArea` background image alternates `rgb(85, 255, 255)` and `rgb(85, 255, 85)` (C4, C5, C6, C7).
 4. The conformance case `win1-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["win1"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`Win1PackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_win1.py` (`Win1PackTests`): the pack's own examples are, in index order,
    `win1-calendar-cardfile`, `win1-desktop` and `win1-running`, the two new ones with `packs: ["win1"]`,
    device `desktop`, chrome `none` and a title starting "Windows 1.0: ", holding the parts C11 names and
    rendering light and dark without a diagnostic; the running example names no colour but black, white
    and the two greys; no shared pattern omits `win1` or gives it a variant; the stylesheet holds the
    rules of C12; the example-site page holds both examples' bodies. `SystemExamplesTests` lists `win1`
    in its built and running packs (R-PACK-008.TC-2) (C11, C12).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: win1 shows the MS-DOS Executive desktop
+7. `typescript/tests/browser/retro-win1.spec.mjs` (test "TC-1: win1 shows the MS-DOS Executive desktop
    …"): in the gallery, the desktop has the one active MS-DOS Executive window across the screen, the
    selected drive black, at least 12 file names and no icon in the icon area below it; the running
    example has Write (active) and Paint (inactive) side by side without overlap, tops level, the icons
@@ -306,13 +306,13 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `GsosPackTests`): `gsos`'s `pack.json` has the
+1. `python/tests/test_retro_gsos.py` (`GsosPackTests`): `gsos`'s `pack.json` has the
    `framework`, `version` and import modules of C1, the default device, size and chrome of C2, the
    light and dark tokens of C3, and every element C9 names (C1, C2, C3, C9).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C10).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: gsos …") renders the pack's gallery example and its element
+3. `typescript/tests/browser/retro-gsos.spec.mjs` (test "TC-1: gsos …") renders the pack's gallery example and its element
    samples and asserts, through computed styles and element geometry: the `Desktop` sample's volume icons are in its right-hand column; an `AliasIcon` label has `font-style: italic`; an icon with `.iconColor(.red)` is drawn red (`rgb(221, 0, 51)`); the Apple menu's logo stripes are the six `logo-` colours, light green to blue (C3, C4, C5, C6, C7, C8).
 4. The conformance case `gsos-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C11).
@@ -321,11 +321,11 @@ New tests, written by the issue that builds the pack:
 6. `shared/patterns/index.json` lists `gsos-word-processor`, `gsos-card-stack` and `gsos-paint` with
    `packs: ["gsos"]`, device `screen` and chrome `none`, each rendering without a diagnostic in the Examples
    tab; the browser test finds two Finder windows in `gsos-desktop` (formerly `gsos-finder-desktop`), the front one with a list
-   header of three columns (its hidden sort mark not read); R-PACK-008.TC-2 passes for `gsos` (C12). In `test_retro_packs.py`
+   header of three columns (its hidden sort mark not read); R-PACK-008.TC-2 passes for `gsos` (C12). In `test_retro_gsos.py`
    (`GsosPackTests.test_application_mimics`, `test_desktop_has_a_list_window_over_the_first`,
    `test_paint_palette_bar`) each mimic holds its parts and renders without a diagnostic in both
    appearances, and the paint program's palette bar holds the sixteen colours of C3 in the Color menu's
-   order; in `retro-packs.spec.mjs` ("TC-1: gsos shows the Finder with a list window and three application
+   order; in `retro-gsos.spec.mjs` ("TC-1: gsos shows the Finder with a list window and three application
    mimics") the front Finder window is the topmost element where the two overlap, the ruler's tab stops lie
    on the ruler above the letter, the letter shows bold, italic and underlined text, the Tools and
    Navigation palettes lie on the screen, the tool column is right of the canvas and the sixteen swatches
@@ -339,7 +339,7 @@ New tests, written by the issue that builds the pack:
 
 Automated, written by #114 (values by hand):
 
-1. `python/tests/test_retro_packs.py` (`GsosPackTests`): the logo tokens are `#11dd00`, `#ffff00`, `#ff6600`,
+1. `python/tests/test_retro_gsos.py` (`GsosPackTests`): the logo tokens are `#11dd00`, `#ffff00`, `#ff6600`,
    `#dd0033`, `#dd22dd` and `#2222ff` (C3); `test_period`: the palette is the sixteen colours of C3, `iconFallback`
    `"text"`, `imagery` `"dither-palette"`, the core icons of C16 mapped to the pack's icons, `magnifyingglass` and
    `search` not mapped, every icon C16 names among the `glyphs`, no `icons` aliases; `test_tokens_are_color_menu_colours`:
@@ -356,7 +356,7 @@ Automated, written by #114 (values by hand):
    pack's icons, no shared pattern omitting the pack or giving it a variant, both desktops' bodies on
    `python/examples/site/docs/retro/gsos.md` (C10, C15, C16). `SystemExamplesTests` lists `gsos` among the packs
    with a `-running` example (R-PACK-008.TC-2 step 1); `test_period.py` no longer lists `gsos` as pending.
-2. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: gsos …"), light and dark: both desktops are the
+2. `typescript/tests/browser/retro-gsos.spec.mjs` (test "TC-2: gsos …"), light and dark: both desktops are the
    whole 640 × 400 screen with the dithered desktop and the menu bar across its top, the Apple menu first, its
    title at least 12 × 14 painted with the six logo colours through an SVG mask; every window lies inside the
    screen below the menu bar and exactly one is active and drawn on top; the Finder's menus are those of C15 with
@@ -439,7 +439,7 @@ them to the four colours, the pack's icons and its controls, and pictures are di
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `GemPackTests`): `gem`'s `pack.json` has the
+1. `python/tests/test_retro_gem.py` (`GemPackTests`): `gem`'s `pack.json` has the
    `framework`, `version` and import modules of C1, the default device, size and chrome of C2, the
    light and dark tokens of C3 (light colours only the four, dark only black and white), and every element C8
    names with its role; `DriveIcon("A")` renders its letter, "FLOPPY DISK" and the glyph `gem:drive`,
@@ -449,7 +449,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: gem shows the GEM Desktop …") renders the
+3. `typescript/tests/browser/retro-gem.spec.mjs` (test "TC-1: gem shows the GEM Desktop …") renders the
    pack's gallery examples and its element samples and asserts, through computed styles and element
    geometry: the `Desktop` background is `rgb(0, 224, 0)`, the drives A and B labelled FLOPPY DISK lie down
    the left under the menu bar and the trash can at the bottom left; the menu bar is white with Desk, File,
@@ -463,7 +463,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["gem"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`GemPackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_gem.py` (`GemPackTests`): the pack's own examples are, in index order,
    `gem-desktop`, `gem-running` and `gem-basic`, each with `packs: ["gem"]`, device `desktop`, chrome `none`
    and a title starting "GEM (Atari ST): " (the mimics naming 1st Word Plus and GFA BASIC), holding the
    parts C9 and C11 name and rendering light and dark without a diagnostic; they name no colour but the four;
@@ -471,7 +471,7 @@ New tests, written by the issue that builds the pack:
    `DesktopInfo` drawing it and the notice of C13; the example-site page holds both desktops' bodies.
    `SystemExamplesTests` lists `gem` in its built and running packs (R-PACK-008.TC-2); `test_period.py` no
    longer counts `gem` pending; `TrademarkTests` finds `gem` drawing a logo (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: gem shows applications running …"): the
+7. `typescript/tests/browser/retro-gem.spec.mjs` (test "TC-1: gem shows applications running …"): the
    running example's desktop is green, its menu bar holds Desk, File, Block and Style, no drive is shown, the
    letter's window `A:\LETTER.DOC` is inactive and the Control Panel active, every window inside the screen
    under the menu bar; the BASIC editor has at least ten buttons. `period.spec.mjs` checks `gem` light and
@@ -544,7 +544,7 @@ to black and white, the pack's icons and its controls, and pictures are dithered
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `GeosPackTests`): `geos`'s `pack.json` has the
+1. `python/tests/test_retro_geos.py` (`GeosPackTests`): `geos`'s `pack.json` has the
    `framework`, `version` and import modules of C1, the default device, size and chrome of C2, the
    light and dark tokens of C3 (black, white and `#7869c4` only, the dark screen inverted and the border kept),
    and every element C8 names with its role; `DriveIcon("GEOS V2.0", kind: "A")` renders its letter, its name and
@@ -555,7 +555,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: geos shows the GEOS 64 deskTop …") renders the
+3. `typescript/tests/browser/retro-geos.spec.mjs` (test "TC-1: geos shows the GEOS 64 deskTop …") renders the
    pack's gallery examples and its element samples and asserts, through computed styles and element geometry:
    the screen's client size is 640 × 400 inside an outline of `rgb(120, 105, 196)` at least 16 points wide; the
    deskTop's background is a dither of black and white; the menu bar is a white, black-bordered box at the top
@@ -571,7 +571,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["geos"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`GeosPackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_geos.py` (`GeosPackTests`): the pack's own examples are, in index order,
    `geos-desktop`, `geos-running` and `geos-paint`, each with `packs: ["geos"]`, device `desktop`, chrome `none`
    and a title starting "GEOS (C64): " (the mimics naming geoWrite and geoPaint), holding the parts C9 and C11
    name and rendering light and dark without a diagnostic; `geos-desktop` has eight files; they name no colour
@@ -580,7 +580,7 @@ New tests, written by the issue that builds the pack:
    "Berkeley Softworks", and the notice of C13; the example-site page holds both desktops' bodies.
    `SystemExamplesTests` lists `geos` in its built and running packs (R-PACK-008.TC-2); `test_period.py` no
    longer counts `geos` pending; `TrademarkTests` finds `geos` drawing a logo (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: geos shows applications running …"): geoWrite's
+7. `typescript/tests/browser/retro-geos.spec.mjs` (test "TC-1: geos shows applications running …"): geoWrite's
    screen is white, its menu bar holds geos, file, edit, font and style, the document's title stands at the top
    right of the screen right of the menu bar, and the Calculator desk accessory lies under the menu bar inside
    the screen with a black drop shadow; geoPaint shows at least 14 tool buttons, 8 patterns and its title.
@@ -653,7 +653,7 @@ and no omission: the period rules reduce them to the sixteen colours, the pack's
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `RiscosPackTests`): `riscos`'s `pack.json` has
+1. `python/tests/test_retro_riscos.py` (`RiscosPackTests`): `riscos`'s `pack.json` has
    the `framework`, `version` and import modules of C1, the default device, sizes and chrome of C2 (640 × 512 for
    `desktop`, `wide`, `tablet` and `phone`, 480 × 300 with chrome `window` for `window`), the light tokens of C3
    (`desktop` `#777777`, `workarea` and `iconbar` `#dddddd`, `title-focus` `#eeeebb`, `title-bg` and `furniture`
@@ -667,7 +667,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: riscos shows the RISC OS 3.11 desktop …") renders
+3. `typescript/tests/browser/retro-riscos.spec.mjs` (test "TC-1: riscos shows the RISC OS 3.11 desktop …") renders
    the pack's gallery examples and its element samples and asserts, through computed styles and element geometry:
    the screen's client size is 640 × 512 inside an outline; the desktop is `rgb(119, 119, 119)`; the icon bar lies
    along the bottom of the screen across its width, `rgb(221, 221, 221)` under a black rule, with at least two
@@ -687,7 +687,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["riscos"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`RiscosPackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_riscos.py` (`RiscosPackTests`): the pack's own examples are, in index order,
    `riscos-desktop`, `riscos-running` and `riscos-draw`, each with `packs: ["riscos"]`, device `desktop`, chrome
    `none` and a title starting "RISC OS 3: " (the mimics naming Edit and Draw), holding the parts C9 and C11 name and
    rendering light and dark without a diagnostic; each icon bar lists its discs before the applications and the
@@ -697,7 +697,7 @@ New tests, written by the issue that builds the pack:
    page holds both desktops' bodies. `SystemExamplesTests` lists `riscos` in its built and running packs
    (R-PACK-008.TC-2); `test_period.py` no longer counts `riscos` pending; `TrademarkTests` finds `riscos` drawing a
    logo (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: riscos shows applications running …"): Edit's
+7. `typescript/tests/browser/retro-riscos.spec.mjs` (test "TC-1: riscos shows applications running …"): Edit's
    document window has the input focus, its title bar `rgb(238, 238, 187)` over a white work area; its menu's title
    is light grey and its highlighted item black; the Task Manager's window shows at least three bars, each
    `rgb(221, 0, 0)`; at least three applications stand on the icon bar, the `TaskManagerIcon` last; Draw shows at
@@ -757,7 +757,7 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `BeosPackTests`): `beos`'s `pack.json` has
+1. `python/tests/test_retro_beos.py` (`BeosPackTests`): `beos`'s `pack.json` has
    the `framework`, `version` and import modules of C1, the default device, sizes and chrome of C2 (1024 × 768 for
    `desktop`, `wide`, `tablet` and `phone` with chrome `none`, 480 × 300 with chrome `window` for `window`), the
    light tokens of C3 (`desktop` `#336698`, `tab-focus` `#ffcb00`, `tab-bg` `#e8e8e8`, `panel` `#d8d8d8`,
@@ -772,7 +772,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: beos shows the BeOS R5 desktop, the Deskbar and
+3. `typescript/tests/browser/retro-beos.spec.mjs` (test "TC-1: beos shows the BeOS R5 desktop, the Deskbar and
    the yellow tab …", in a viewport 1600 wide) renders the pack's gallery examples and its element samples and
    asserts, through computed styles and element geometry: the screen's client size is 1024 × 768 inside an
    outline; the `Desktop` background is `rgb(51, 102, 152)`; the `Deskbar` is at the top right, at most 160 wide,
@@ -792,7 +792,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["beos"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`BeosPackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_beos.py` (`BeosPackTests`): the pack's own examples are, in index order,
    `beos-desktop`, `beos-running` and `beos-mediaplayer`, each with `packs: ["beos"]`, device `desktop`, chrome
    `none` and a title starting "BeOS R5: " (the mimics naming NetPositive and MediaPlayer), holding the parts C9 and
    C11 name and rendering light and dark without a diagnostic; each Deskbar lists the Be menu, the tray and then the
@@ -800,7 +800,7 @@ New tests, written by the issue that builds the pack:
    `beos-logo` glyph, `BeMenu` drawing it, and the notice of C13; the example-site page holds both desktops' bodies.
    `SystemExamplesTests` lists `beos` in its built and running packs (R-PACK-008.TC-2); `test_period.py` no longer
    counts `beos` pending; `TrademarkTests` finds `beos` drawing a logo (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: beos shows applications running …"): NetPositive's
+7. `typescript/tests/browser/retro-beos.spec.mjs` (test "TC-1: beos shows applications running …"): NetPositive's
    window has the focus and the yellow tab, StyledEdit's tab is grey; the open Be menu lies left of the Deskbar on
    the menu grey; the Deskbar lists Tracker, NetPositive and StyledEdit; MediaPlayer's window is focused beside
    Pulse with at least two status bars, and the Deskbar lists MediaPlayer. `period.spec.mjs` checks `beos` light and
@@ -859,7 +859,7 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `NewtonPackTests`): `newton`'s `pack.json`
+1. `python/tests/test_retro_newton.py` (`NewtonPackTests`): `newton`'s `pack.json`
    has the `framework`, `version` and import modules of C1, the default device, sizes and chrome of C2 (320 × 480
    for `phone`, 480 × 320 for `tablet`, `desktop` and `wide`, chrome `none`), the light tokens of C3 (`paper`
    and `bg` `#c8ccbe`, `ink` and `fg` `#1a1a1a`, `lcd-1` to `lcd-4`, `case` `#1a1a1a`), the font `Espy Sans`
@@ -873,7 +873,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: newton shows the MessagePad's screen, the button
+3. `typescript/tests/browser/retro-newton.spec.mjs` (test "TC-1: newton shows the MessagePad's screen, the button
    bar, the Extras drawer and its slips …") renders the pack's gallery examples and its element samples and
    asserts, through computed styles and element geometry: the screen's client size is 320 × 480 inside an
    outline; the `MessagePad` background is `rgb(200, 204, 190)` with ink `rgb(26, 26, 26)`; the button bar is
@@ -889,7 +889,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["newton"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`NewtonPackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_newton.py` (`NewtonPackTests`): the pack's own examples are, in index order,
    `newton-desktop`, `newton-running` and `newton-dates`, each with `packs: ["newton"]`, device `phone`, chrome
    `none` and a title starting "Newton OS 2.1: " (the mimics naming the Notepad and Dates), holding the parts C9
    and C11 name and rendering light and dark without a diagnostic; each ends in the button bar's six items; the
@@ -898,7 +898,7 @@ New tests, written by the issue that builds the pack:
    example-site page holds both examples' bodies. `SystemExamplesTests` lists `newton` in its built and running
    packs (R-PACK-008.TC-2); `test_period.py` no longer counts `newton` pending; `TrademarkTests` finds `newton`
    drawing a logo (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: newton shows applications running …"): the
+7. `typescript/tests/browser/retro-newton.spec.mjs` (test "TC-1: newton shows applications running …"): the
    Notepad fills the 320 × 480 screen above the button bar with the folder tab at the top right, at least two
    note rules the first "11/23", ink in another font than the typed text, the keyboard slip's at least 40
    framed keys above the button bar; Dates' header at the top and its slip's border at least 3 points.
@@ -956,7 +956,7 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `PalmPackTests`): `palm`'s `pack.json` has
+1. `python/tests/test_retro_palm.py` (`PalmPackTests`): `palm`'s `pack.json` has
    the `framework`, `version` and import modules of C1, the default device, sizes and chrome of C2 (320 × 440
    for every form, chrome `none`), the light tokens of C3 (`paper` and `bg` `#b8c4a8`, `ink` and `fg` `#101010`,
    `lcd-1`, `lcd-2`, `case` `#a4a6a4`, `silk`, `silk-ink`), a font ending in `sans-serif`, the dark tokens of C3,
@@ -971,7 +971,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: palm shows the Palm V's screen, the form title
+3. `typescript/tests/browser/retro-palm.spec.mjs` (test "TC-1: palm shows the Palm V's screen, the form title
    tab, the Launcher and the silkscreen …") renders the pack's gallery examples and its element samples and
    asserts, through computed styles and element geometry: the face's client size is 320 × 440 inside an
    outline; the `PalmScreen` background is `rgb(184, 196, 168)` with ink `rgb(16, 16, 16)`; the Launcher is
@@ -987,7 +987,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["palm"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`PalmPackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_palm.py` (`PalmPackTests`): the pack's own examples are, in index order,
    `palm-desktop`, `palm-running` and `palm-datebook`, each with `packs: ["palm"]`, device `phone`, chrome
    `none` and a title starting "Palm OS 3.5: " (the mimics naming Memo Pad and Date Book), holding the parts C9
    and C11 name and rendering light and dark without a diagnostic; each has one silkscreen after its form's
@@ -996,7 +996,7 @@ New tests, written by the issue that builds the pack:
    notice of C13; the example-site page holds both examples' bodies. `SystemExamplesTests` lists `palm` in its
    built and running packs (R-PACK-008.TC-2); `test_period.py` no longer counts `palm` pending;
    `TrademarkTests` finds `palm` drawing a logo (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: palm shows applications running …"): Memo Pad
+7. `typescript/tests/browser/retro-palm.spec.mjs` (test "TC-1: palm shows applications running …"): Memo Pad
    fills the 320 × 320 screen; the menu bar sits at the top left of the screen, the open title inverted, the
    menu below the bar with the shortcut at its right; the memo's lines drawn by a gradient, the scroll bar
    upright, the buttons at the bottom of the form; Date Book holds at least sixteen table cells, a selected
@@ -1054,7 +1054,7 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `WincePackTests`): `wince`'s `pack.json` has
+1. `python/tests/test_retro_wince.py` (`WincePackTests`): `wince`'s `pack.json` has
    the `framework`, `version` and import modules of C1, the default device, sizes and chrome of C2 (480 × 640
    for every form, chrome `none`), the light tokens of C3 (`bg` white, `fg` black, `nav-1`, `nav-2`, `nav-fg`,
    `cmd-bg`, `cmd-fg`, `sel`, `on-sel`, `accent`, the menu and field colours, `face`, `shadow`, `case`
@@ -1074,7 +1074,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: wince shows the Today screen, the Start menu, the
+3. `typescript/tests/browser/retro-wince.spec.mjs` (test "TC-1: wince shows the Today screen, the Start menu, the
    navigation and command bars …") renders the pack's gallery examples and its element samples and asserts,
    through computed styles and element geometry: the screen's client size is 480 × 640 inside an outline, its
    background white; the `NavigationBar` 52 points tall at the top, its background a gradient from
@@ -1092,7 +1092,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["wince"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`WincePackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_wince.py` (`WincePackTests`): the pack's own examples are, in index order,
    `wince-desktop`, `wince-running` and `wince-calendar`, each with `packs: ["wince"]`, device `phone`, chrome
    `none` and a title starting "Pocket PC 2002: " (the mimics naming Pocket Word and Calendar), holding the
    parts C9 and C11 name and rendering light and dark without a diagnostic; each has one navigation bar before
@@ -1101,7 +1101,7 @@ New tests, written by the issue that builds the pack:
    C13; the example-site page holds both examples' bodies. `SystemExamplesTests` lists `wince` in its built and
    running packs (R-PACK-008.TC-2); `test_period.py` no longer counts `wince` pending; `TrademarkTests` finds
    `wince` drawing a logo (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: wince shows applications running …"): Pocket
+7. `typescript/tests/browser/retro-wince.spec.mjs` (test "TC-1: wince shows applications running …"): Pocket
    Word's white document area lies between the navigation bar and the input panel, the panel 160 points tall
    directly above the command bar with 60 keys in five rows on `rgb(214, 211, 206)`; Calendar's day strip lies
    directly under the navigation bar with the selected day `rgb(10, 36, 106)`, at least sixteen table cells, a
@@ -1160,7 +1160,7 @@ Re-checked after R-PACK-018 was recorded as built (#54: an include sharing its l
 
 New tests, written by the issue that builds the pack:
 
-1. `python/tests/test_retro_packs.py` (one test class per pack, here `BlackberryPackTests`): `blackberry`'s
+1. `python/tests/test_retro_blackberry.py` (`BlackberryPackTests`): `blackberry`'s
    `pack.json` has the `framework`, `version` and import modules of C1, the default device, sizes and chrome of
    C2 (480 × 360 for every form, chrome `none`), the light tokens of C3 (`bg` white, `fg` black, `dark-1`,
    `dark-2`, `on-dark`, `hl-1`, `hl-2`, `on-hl`, `sel`, `on-sel`, `accent`, `divider`, `title-1`, `title-2`,
@@ -1179,7 +1179,7 @@ New tests, written by the issue that builds the pack:
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: blackberry shows the Home screen, the banner,
+3. `typescript/tests/browser/retro-blackberry.spec.mjs` (test "TC-1: blackberry shows the Home screen, the banner,
    lists, the menu and dialogs …") renders the pack's gallery examples and its element samples and asserts,
    through computed styles and element geometry: the pack's four examples first, in order; the screen's client
    size is 480 × 360 inside an outline; the banner at the top of every example, as wide as the screen, a
@@ -1198,7 +1198,7 @@ New tests, written by the issue that builds the pack:
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C10).
 5. The gallery example for the pack is listed in `shared/patterns/index.json` with `packs: ["blackberry"]`
    and renders in the Examples tab without a diagnostic (C9).
-6. `python/tests/test_retro_packs.py` (`BlackberryPackTests`): the pack's own examples are, in index order,
+6. `python/tests/test_retro_blackberry.py` (`BlackberryPackTests`): the pack's own examples are, in index order,
    `blackberry-desktop`, `blackberry-running`, `blackberry-messenger` and `blackberry-calendar`, each with
    `packs: ["blackberry"]`, device `phone`, chrome `none` and a title starting "BlackBerry OS 5: " (the mimics
    naming Messages, BlackBerry Messenger and Calendar), holding the parts C9 and C11 name and rendering light and
@@ -1208,7 +1208,7 @@ New tests, written by the issue that builds the pack:
    notice of C13; the example-site page holds both desktops' bodies. `SystemExamplesTests` lists `blackberry` in
    its built and running packs (R-PACK-008.TC-2); `test_period.py` no longer counts `blackberry` pending;
    `TrademarkTests` finds `blackberry` drawing a logo with its notice (R-PACK-008.TC-3) (C11–C13).
-7. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: blackberry shows applications running …"):
+7. `typescript/tests/browser/retro-blackberry.spec.mjs` (test "TC-1: blackberry shows applications running …"):
    BlackBerry Messenger's title bar lies directly under the banner, its five conversation lines below it, each
    sender's name bold, the contact's `rgb(26, 79, 139)`, and the edit field at the bottom of the screen;
    Calendar's table holds at least sixteen cells and its reminder dialog is centred in the screen with its three
@@ -1280,10 +1280,10 @@ system).
 
 **R-PACK-033.TC-1 — The irix pack, automated**
 
-With the checks every retro pack shares (`RetroPackChecks` in `python/tests/test_retro_packs.py`, and
-`SystemExamplesTests` for R-PACK-008.TC-2):
+With the checks every retro pack shares (`RetroPackChecks` in `python/tests/retro_helpers.py`, and
+`SystemExamplesTests` in `python/tests/test_retro_packs.py` for R-PACK-008.TC-2):
 
-1. `python/tests/test_retro_packs.py` (`IrixPackTests`): `irix`'s `pack.json` has the `framework`, `version` and import modules
+1. `python/tests/test_retro_irix.py` (`IrixPackTests`): `irix`'s `pack.json` has the `framework`, `version` and import modules
    of C1, the default device, sizes and chrome of C2, the light tokens C3 names (the dark ones the same) and
    the Helvetica font, every element and modifier C8 names with its role, the Toolchest's menu titles (C5),
    the `period` keys of C10 and the `trademarks` notice naming Silicon Graphics, SGI, IRIX and the cube logo
@@ -1291,7 +1291,7 @@ With the checks every retro pack shares (`RetroPackChecks` in `python/tests/test
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in the
    Retro group directly after `win31` (R-PACK-008.TC-1 step 6) (C1, C9).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: irix …") renders the pack's examples and element samples and asserts,
+3. `typescript/tests/browser/retro-irix.spec.mjs` (test "TC-1: irix …") renders the pack's examples and element samples and asserts,
    through computed styles and element geometry: the `desktop` frame's content is 1280 × 1024 (R-DEV-001.TC-2);
    the active 4Dwm title bar has `title-bg` and an inactive one `title-inactive-bg`, with the window-menu button
    at its left and the minimise and maximise buttons at its right; the Toolchest sits at the desktop's top left;
@@ -1304,7 +1304,7 @@ With the checks every retro pack shares (`RetroPackChecks` in `python/tests/test
    index entry (title starting "IRIX 6.5: " and naming the application it mimics), the parts it must show, no
    colour written in the pattern, exactly one active window per desktop, winterm drawn over jot with a minimised
    application and two desks in `irix-running`, and the System Manager's chosen category and colours (C7, C8, C9).
-   `retro-packs.spec.mjs` (test "TC-1: irix shows winterm in front of jot …"), light and dark: each example's frame
+   `retro-irix.spec.mjs` (test "TC-1: irix shows winterm in front of jot …"), light and dark: each example's frame
    is 1280 × 1024 on the blue desktop with the Toolchest at its top left; every window lies inside the screen; exactly
    one is active, khaki and on top, the others grey; the Desks Overview's menu bar and two desks, the current one
    outlined in yellow; the minimised icon down the right edge; winterm white on black in the fixed-width font with the
@@ -1512,17 +1512,17 @@ period's manner.
 
 **R-PACK-036.TC-1 — The xerox-alto pack and its desktop, automated**
 
-Built by #144, with the checks every retro pack shares (`RetroPackChecks` in `python/tests/test_retro_packs.py`, and
-`SystemExamplesTests` for R-PACK-008.TC-2):
+Built by #144, with the checks every retro pack shares (`RetroPackChecks` in `python/tests/retro_helpers.py`, and
+`SystemExamplesTests` in `python/tests/test_retro_packs.py` for R-PACK-008.TC-2):
 
-1. `python/tests/test_retro_packs.py` (`XeroxAltoPackTests`): `xerox-alto`'s `pack.json` has the `framework`, `version` and import
+1. `python/tests/test_retro_xerox_alto.py` (`XeroxAltoPackTests`): `xerox-alto`'s `pack.json` has the `framework`, `version` and import
    modules of C1, the default device, sizes and chrome of C2, the light tokens of C3 (every colour token black or
    white, every colour token base sets set, the dark ones the same) and the fonts, every element and modifier C8
    names, the `period` keys of C11 with its glyphs, and the notice of C12 (C1, C2, C3, C8, C11, C12).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in the
    Retro group directly after `nls` (R-PACK-008.TC-1 step 6) (C1, C8).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: xerox-alto …"), light and dark, through computed styles
+3. `typescript/tests/browser/retro-xerox-alto.spec.mjs` (test "TC-1: xerox-alto …"), light and dark, through computed styles
    and element geometry: the `desktop` frame's content is 606 × 808 (R-DEV-001.TC-2); in `xerox-alto-desktop`,
    Neptune's Start, Quit, Clear and Type buttons framed in black, two panels with their header lines, the selected files inverted (white on black), nothing but black and white painted; in the element samples, the Executive sample's lines in the top 16 lines of the screen; a `BravoWindow`'s name bar black the full width with white text; a Smalltalk window's name in a black tab above its top-left corner on the 50 % grey screen; the pop-up menu's highlighted item inverted (C4, C5, C6, C7, C9).
 4. `XeroxAltoPackTests` checks `xerox-alto-desktop`'s index entry (`packs: ["xerox-alto"]`, device `desktop`, chrome `none`, title
@@ -1536,12 +1536,12 @@ Built by #144, with the checks every retro pack shares (`RetroPackChecks` in `py
 
 Built by #145:
 
-1. `python/tests/test_retro_packs.py` (`XeroxAltoPackTests`): the pack's own examples are, in index order, those C9 and
+1. `python/tests/test_retro_xerox_alto.py` (`XeroxAltoPackTests`): the pack's own examples are, in index order, those C9 and
    C10 name, each with `packs: ["xerox-alto"]`, device `desktop`, chrome `none` and its title, holding the parts C10
    names, rendering light and dark without a diagnostic and writing no colour; the example site's page for the pack
    holds the bodies of the desktop and the running example; `SystemExamplesTests` lists `xerox-alto` in its built and
    running packs (R-PACK-008.TC-2) (C10).
-2. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: xerox-alto …"), light and dark: each example fills the
+2. `typescript/tests/browser/retro-xerox-alto.spec.mjs` (test "TC-2: xerox-alto …"), light and dark: each example fills the
    606 × 808 screen and paints only black and white; `xerox-alto-running` shows the command and status lines at the top and two Bravo windows, each under a black name bar, the first holding a bold heading and three paragraphs; `xerox-alto-executive` shows the `>` prompt and the `*.run` listing inside the top 16 lines with nothing below; `xerox-alto-smalltalk` shows the browser's five panes over the code pane, one item inverted in each, over a workspace window, and the pop-up menu open; every icon is a pack glyph or its words
    (C10, C11).
 
@@ -1596,17 +1596,17 @@ period's manner.
 
 **R-PACK-037.TC-1 — The perq pack and its desktop, automated**
 
-Built by #146, with the checks every retro pack shares (`RetroPackChecks` in `python/tests/test_retro_packs.py`, and
-`SystemExamplesTests` for R-PACK-008.TC-2):
+Built by #146, with the checks every retro pack shares (`RetroPackChecks` in `python/tests/retro_helpers.py`, and
+`SystemExamplesTests` in `python/tests/test_retro_packs.py` for R-PACK-008.TC-2):
 
-1. `python/tests/test_retro_packs.py` (`PerqPackTests`): `perq`'s `pack.json` has the `framework`, `version` and import
+1. `python/tests/test_retro_perq.py` (`PerqPackTests`): `perq`'s `pack.json` has the `framework`, `version` and import
    modules of C1, the default device, sizes and chrome of C2, the light tokens of C3 (every colour token black or
    white, every colour token base sets set, the dark ones the same) and the fonts, every element and modifier C7
    names, the `period` keys of C10 with its glyphs, and the notice of C11 (C1, C2, C3, C7, C10, C11).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in the
    Retro group directly after `xerox-alto` (R-PACK-008.TC-1 step 6) (C1, C7).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: perq …"), light and dark, through computed styles
+3. `typescript/tests/browser/retro-perq.spec.mjs` (test "TC-1: perq …"), light and dark, through computed styles
    and element geometry: the `desktop` frame's content is 768 × 1024 (R-DEV-001.TC-2); in `perq-desktop`,
    the title line a black band across the top with the path, `POS F.1` and the time in white; the log's lines below it; the `Pick a command:` menu framed in black with its title band, twelve commands centred, one inverted, and its scroll bar along the bottom; nothing but black and white painted; in the element samples, a `PerqWindow` framed 2 points black with the resize box at its upper right; the `ButtonLegend` at the bottom left; the `ConfirmBox` with framed Yes and No (C4, C5, C6, C8).
 4. `PerqPackTests` checks `perq-desktop`'s index entry (`packs: ["perq"]`, device `desktop`, chrome `none`, title
@@ -1620,12 +1620,12 @@ Built by #146, with the checks every retro pack shares (`RetroPackChecks` in `py
 
 Built by #147:
 
-1. `python/tests/test_retro_packs.py` (`PerqPackTests`): the pack's own examples are, in index order, those C8 and
+1. `python/tests/test_retro_perq.py` (`PerqPackTests`): the pack's own examples are, in index order, those C8 and
    C9 name, each with `packs: ["perq"]`, device `desktop`, chrome `none` and its title, holding the parts C9
    names, rendering light and dark without a diagnostic and writing no colour; the example site's page for the pack
    holds the bodies of the desktop and the running example; `SystemExamplesTests` lists `perq` in its built and
    running packs (R-PACK-008.TC-2) (C9).
-2. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: perq …"), light and dark: each example fills the
+2. `typescript/tests/browser/retro-perq.spec.mjs` (test "TC-2: perq …"), light and dark: each example fills the
    768 × 1024 screen and paints only black and white; `perq-running` shows two overlapping DP windows on a circuit (chips as boxes with pin names, wires), the front one zoomed in, each with its resize box, the button legend at the bottom left and the status lines; `perq-pepper` shows a Pascal program with an inverted selection and Pepper's status line; `perq-font-editor` shows one letter enlarged on a grid, the font's characters in a row, the command menu and the confirm box over them; every icon is a pack glyph or its words
    (C9, C10).
 
@@ -1680,17 +1680,17 @@ period's manner.
 
 **R-PACK-038.TC-1 — The visi-on pack and its desktop, automated**
 
-Built by #148, with the checks every retro pack shares (`RetroPackChecks` in `python/tests/test_retro_packs.py`, and
-`SystemExamplesTests` for R-PACK-008.TC-2):
+Built by #148, with the checks every retro pack shares (`RetroPackChecks` in `python/tests/retro_helpers.py`, and
+`SystemExamplesTests` in `python/tests/test_retro_packs.py` for R-PACK-008.TC-2):
 
-1. `python/tests/test_retro_packs.py` (`VisiOnPackTests`): `visi-on`'s `pack.json` has the `framework`, `version` and import
+1. `python/tests/test_retro_visi_on.py` (`VisiOnPackTests`): `visi-on`'s `pack.json` has the `framework`, `version` and import
    modules of C1, the default device, sizes and chrome of C2, the light tokens of C3 (every colour token black or
    white, every colour token base sets set, the dark ones the same) and the fonts, every element and modifier C7
    names, the `period` keys of C11 with its glyphs, and the notice of C10 (C1, C2, C3, C7, C11, C10).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in the
    Retro group directly after `lisa` (R-PACK-008.TC-1 step 6) (C1, C7).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: visi-on …"), light and dark, through computed styles
+3. `typescript/tests/browser/retro-visi-on.spec.mjs` (test "TC-1: visi-on …"), light and dark, through computed styles
    and element geometry: the `desktop` frame's content is 640 × 400 (R-DEV-001.TC-2); in `visi-on-desktop`,
    the desktop's vertical black and white stripes; the global command line along the bottom with its eight commands, black on white; the Services window's white title bar with the V and its title, its black interior with the applications in white, each after the V, its prompt and command lines below; Archives open; nothing but black and white painted; in the element samples, a `ClosedWindow` stacked in the upper right; a chosen command inverted; Word's status fields and ruler; Calc's lettered and numbered grid with one cell inverted; the V drawn through the `--mkd-visi-logo` mask at least 12 points tall (C4, C5, C6, C8).
 4. `VisiOnPackTests` checks `visi-on-desktop`'s index entry (`packs: ["visi-on"]`, device `desktop`, chrome `none`, title
@@ -1704,12 +1704,12 @@ Built by #148, with the checks every retro pack shares (`RetroPackChecks` in `py
 
 Built by #149:
 
-1. `python/tests/test_retro_packs.py` (`VisiOnPackTests`): the pack's own examples are, in index order, those C8 and
+1. `python/tests/test_retro_visi_on.py` (`VisiOnPackTests`): the pack's own examples are, in index order, those C8 and
    C9 name, each with `packs: ["visi-on"]`, device `desktop`, chrome `none` and its title, holding the parts C9
    names, rendering light and dark without a diagnostic and writing no colour; the example site's page for the pack
    holds the bodies of the desktop and the running example; `SystemExamplesTests` lists `visi-on` in its built and
    running packs (R-PACK-008.TC-2) (C9).
-2. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: visi-on …"), light and dark: each example fills the
+2. `typescript/tests/browser/retro-visi-on.spec.mjs` (test "TC-2: visi-on …"), light and dark: each example fills the
    640 × 400 screen and paints only black and white; `visi-on-running` shows Word, Graph (three series and a legend) and Services overlapping with Services active and drawn last, Calc closed in the upper right; `visi-on-word` shows a document with its status fields and ruler filling the screen above the global command line; `visi-on-calc` shows a budget with one cell selected and its formula on the entry line; in each, every window lies inside the screen above the global command line; every icon is a pack glyph or its words
    (C9, C11).
 
@@ -1764,17 +1764,17 @@ and the scanned photograph in the reference is not reproduced.
 
 **R-PACK-039.TC-1 — The news pack and its desktop, automated**
 
-Built by #150, with the checks every retro pack shares (`RetroPackChecks` in `python/tests/test_retro_packs.py`, and
-`SystemExamplesTests` for R-PACK-008.TC-2):
+Built by #150, with the checks every retro pack shares (`RetroPackChecks` in `python/tests/retro_helpers.py`, and
+`SystemExamplesTests` in `python/tests/test_retro_packs.py` for R-PACK-008.TC-2):
 
-1. `python/tests/test_retro_packs.py` (`NewsPackTests`): `news`'s `pack.json` has the `framework`, `version` and import
+1. `python/tests/test_retro_news.py` (`NewsPackTests`): `news`'s `pack.json` has the `framework`, `version` and import
    modules of C1, the default device, sizes and chrome of C2, the light tokens of C3 (every colour token base sets
    set, the dark ones the same) and the fonts, every element and modifier C8 names, the `period` keys of C11 with
    its glyphs and exactly the 225 colours, and the notice of C13 (C1, C2, C3, C8, C11, C13).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in the
    Retro group directly after `geos` (R-PACK-008.TC-1 step 6) (C1, C8).
-3. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-1: news …"), light and dark, through computed styles and
+3. `typescript/tests/browser/retro-news.spec.mjs` (test "TC-1: news …"), light and dark, through computed styles and
    element geometry: the `desktop` frame's content is 1152 × 900 (R-DEV-001.TC-2) on `#3f9fbf`; a LiteWindow's
    14-point white border inside and outside 1-point black outlines, its italic title centred at the top, the close
    control at the top left and the stretch control at the bottom right, with no shadow; the Console's two 16-point
@@ -1795,12 +1795,12 @@ Built by #150, with the checks every retro pack shares (`RetroPackChecks` in `py
 
 Built by #151:
 
-1. `python/tests/test_retro_packs.py` (`NewsPackTests`): the pack's own examples are, in index order, those C9 and C10
+1. `python/tests/test_retro_news.py` (`NewsPackTests`): the pack's own examples are, in index order, those C9 and C10
    name, each with `packs: ["news"]`, device `desktop`, chrome `none` and its title, holding the parts C10 names,
    rendering light and dark without a diagnostic and writing no colour; the example site's page for the pack holds
    the bodies of the desktop and the running example; `SystemExamplesTests` lists `news` in its built and running
    packs (R-PACK-008.TC-2) (C10).
-2. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: news …"), light and dark: each example fills the
+2. `typescript/tests/browser/retro-news.spec.mjs` (test "TC-2: news …"), light and dark: each example fills the
    1152 × 900 screen and paints only the palette; `news-running` shows the terminal overlapping Backgammon and drawn
    after it, with the Color Cube, the Console, the load average and the clock; `news-backgammon` shows at least eight
    capsule buttons, 24 points, the bar and the pieces of both sides, at most 15 each; `news-terminal` shows the `psh`
@@ -1959,7 +1959,7 @@ should be included (as in the main docs)".
 
 **R-PACK-032.TC-1 — NLS shows only the 1968 system**
 
-1. `python/tests/test_retro_packs.py` (`NlsPackTests`, expected values written by hand): `test_period` —
+1. `python/tests/test_retro_nls.py` (`NlsPackTests`, expected values written by hand): `test_period` —
    the `nls` period has the palette light `#1d201e`, `#d3d7cf`, `#eef1ea` and dark `#060706`, `#f1f4ee`,
    `#ffffff`, no icon mapped (`icons` empty, no `glyphs`), `iconFallback` `"text"` and `imagery`
    `placeholder` (C2); `test_tokens_are_one_colour_at_its_levels` — every colour token of the core
@@ -2003,8 +2003,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
-| 0.23.0 | 2026-12-14 | New R-PACK-039: Sun NeWS pack |
-| 0.22.0 | 2026-12-09 | New R-PACK-037: PERQ pack; New R-PACK-036: Xerox Alto pack; New R-PACK-038: Visi On pack |
+| 0.23.1 | 2026-12-14 | test cases name the retro-pack test files split by pack: test_retro_<pack>.py, retro-<pack>.spec.mjs, retro_helpers.py (#152) |
 | 0.21.0 | 2026-11-29 | New R-PACK-034: Salesforce Lightning Design System 2 pack; New R-PACK-035: Atlassian Design System pack |
 | 0.19.28 | 2026-11-29 | as built (#134): the Desks Overview's menu bar across its top; System Manager's menu bar, bulleted categories on #3e7188 (the chosen one's bullet #00aa55), its page on #ffffe7 and its status line; the examples irix-running, irix-winterm, irix-jot and irix-system-manager as drawn, the example site also showing System Manager; TC-1 step 4 checks them |
 | 0.19.27 | 2026-11-29 | as built (#133): modules IRIX, IndigoMagic, SGIMotif, SGI (Motif is cde's); the default scheme's colours recorded; 4Dwm title at the left after the window-menu button, resize-corner grooves; icon sizes and label colours; Motif controls; Directory View and Desks Overview parts; elements IconView, Desk, DeskWindow, SgiLogo, MenuBar, MenuTitle and modifiers submenu, highlighted; period truecolor/text/photo; the cube as an SVG mask, notice owned by Hewlett Packard Enterprise; no partial needed |
@@ -2034,7 +2033,6 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
-| 0.22.0 | 2026-12-09 | New R-PACK-037: PERQ pack; New R-PACK-036: Xerox Alto pack; New R-PACK-038: Visi On pack |
 | 0.21.0 | 2026-11-29 | New R-PACK-034: Salesforce Lightning Design System 2 pack; New R-PACK-035: Atlassian Design System pack |
 | 0.19.28 | 2026-11-29 | as built (#134): the Desks Overview's menu bar across its top; System Manager's menu bar, bulleted categories on #3e7188 (the chosen one's bullet #00aa55), its page on #ffffe7 and its status line; the examples irix-running, irix-winterm, irix-jot and irix-system-manager as drawn, the example site also showing System Manager; TC-1 step 4 checks them |
 | 0.19.27 | 2026-11-29 | as built (#133): modules IRIX, IndigoMagic, SGIMotif, SGI (Motif is cde's); the default scheme's colours recorded; 4Dwm title at the left after the window-menu button, resize-corner grooves; icon sizes and label colours; Motif controls; Directory View and Desks Overview parts; elements IconView, Desk, DeskWindow, SgiLogo, MenuBar, MenuTitle and modifiers submenu, highlighted; period truecolor/text/photo; the cube as an SVG mask, notice owned by Hewlett Packard Enterprise; no partial needed |

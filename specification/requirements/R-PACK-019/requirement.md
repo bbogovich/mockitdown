@@ -2,8 +2,8 @@
 id: R-PACK-019
 title: Amiga Workbench pack
 status: active
-version: 0.19.24
-rev: 8
+version: 0.23.1
+rev: 9
 page: PACK.5
 slot: reqs
 order: 1
@@ -11,7 +11,7 @@ source: [SRC-18]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: af0a67b01f1f
+hash: 25b6e7b74d1f
 refs: [ADR-16, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 

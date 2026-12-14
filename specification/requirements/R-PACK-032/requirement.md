@@ -2,8 +2,8 @@
 id: R-PACK-032
 title: NLS faithful to the 1968 demonstration
 status: active
-version: 0.17.5
-rev: 1
+version: 0.23.1
+rev: 2
 page: PACK.5
 slot: reqs
 order: 999
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-25]
 requires: [R-PACK-031]
-hash: 1cbffa6bb465
+hash: e2e9235d96a3
 refs: [R-PACK-008, R-PACK-031]
 ---
 

@@ -2,8 +2,8 @@
 id: R-PACK-021
 title: Apple IIgs GS/OS beyond the Finder window
 status: active
-version: 0.19.23
-rev: 9
+version: 0.23.1
+rev: 10
 page: PACK.5
 slot: reqs
 order: 3
@@ -11,7 +11,7 @@ source: [SRC-18, SRC-22]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 73172ac4cd45
+hash: ce4a51ea4afd
 refs: [ADR-16, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 

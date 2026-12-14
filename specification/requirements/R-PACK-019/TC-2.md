@@ -6,7 +6,7 @@ verifies: [C3, C5, C6, C11, C12, C13]
 
 Automated, written by #115 (values by hand):
 
-1. `python/tests/test_retro_packs.py` (`AmigaPackTests`): the window-part tokens of C3 with the title and menu items
+1. `python/tests/test_retro_amiga.py` (`AmigaPackTests`): the window-part tokens of C3 with the title and menu items
    `#0055aa` and the highlight `#ff8800` on `#000000`, in both appearances; `test_period`: the palette is the four
    pens and `#ff0000`, `iconFallback` `"text"`, `imagery` `"dither-palette"`, the core icons of C12 mapped to the
    pack's icons and `magnifyingglass` not mapped, the glyphs of C13 in that order, no `icons` aliases;
@@ -22,7 +22,7 @@ Automated, written by #115 (values by hand):
    left; `test_calculator_keys` (C11); `test_one_active_window` on the desktop, the running screen and the BASIC
    interpreter (C5, C11); `test_no_shared_example_is_left_out` (C12). `test_period.py` no longer lists `amiga` as
    pending (C3, C5, C6, C11, C12, C13).
-2. `typescript/tests/browser/retro-packs.spec.mjs` (test "TC-2: amiga …"), light and dark: both desktops are the
+2. `typescript/tests/browser/retro-amiga.spec.mjs` (test "TC-2: amiga …"), light and dark: both desktops are the
    whole 640 × 512 screen; every icon draws a shown `amiga:` glyph at least 32 points wide, the disks, RAM disk,
    drawers, Trashcan and the Clock, Notepad, Calculator and Shell their own, and no icon is written as words;
    exactly one window is active and drawn on top, its title bar white with a blue title and blue lines, the others

@@ -2,8 +2,8 @@
 id: R-PACK-037
 title: PERQ pack
 status: active
-version: 0.22.0
-rev: 0
+version: 0.23.1
+rev: 1
 page: PACK.5
 slot: reqs
 order: 16
@@ -12,7 +12,8 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-25]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001]
-hash: 90ec17f48826
+hash: c2e927b8b29e
+refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 
 C1: The pack `perq` MUST imitate the Three Rivers (ICL) PERQ (1980) running the PERQ Operating System, POS F.1, as the reference shows it under PERQemu (SRC-29#versions), with `framework` naming it, `version` "POS F.1", and the import modules `PERQ`, `Perq` and `POS`, listed in the Retro group after `xerox-alto` and before `xerox-star` (R-PACK-008.C9).

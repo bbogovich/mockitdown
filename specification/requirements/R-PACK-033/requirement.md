@@ -2,8 +2,8 @@
 id: R-PACK-033
 title: SGI IRIX pack
 status: active
-version: 0.19.28
-rev: 2
+version: 0.23.1
+rev: 3
 page: PACK.5
 slot: reqs
 order: 12
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-25]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001]
-hash: ba2803aabdec
+hash: 878eafd6302f
 refs: [ADR-16, ADR-25, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 ---
 
