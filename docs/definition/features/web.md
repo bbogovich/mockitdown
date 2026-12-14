@@ -213,7 +213,7 @@ other part of the document, including keys the designer does not know, is unchan
 
 ### F-20 — Infinite canvas of named mockups
 
-**Requires:** F-19
+**Requires:** F-18, F-19
 
 **Problem.** One page of a design often holds several mockups, and tools that build design and specification projects (SpecItOut) must place each one where it belongs (SRC-8).
 
@@ -271,7 +271,7 @@ other call keeps its node identity.
 
 ### F-22 — Designer demo and help on the published site
 
-**Requires:** F-14, F-19, F-20
+**Requires:** F-14, F-18, F-19, F-20
 
 **Problem.** The design tools exist only as web components and a test page; nobody can try them
 without cloning the repository, and nothing explains how to use them.

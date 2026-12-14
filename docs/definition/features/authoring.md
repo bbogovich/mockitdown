@@ -1,6 +1,6 @@
 ---
 title: "Features: authoring"
-def_version: 0.23.0
+def_version: 0.23.1
 status: approved
 updated: 2026-12-14
 page_id: FEAT.1
@@ -76,7 +76,7 @@ located error and drawn as labelled placeholders.
 
 ### F-3 — Framework design packs
 
-**Requires:** F-2
+**Requires:** F-2, F-10
 
 **Problem.** A wireframe does not show what the user will see; one hand-made style per project
 does not scale to the frameworks teams actually use.
@@ -292,6 +292,7 @@ elements the pack inherits.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.23.1 | 2026-12-14 | definition audit (#163): F-3 AC4 measurable from test_swiftui_controls, requires F-10; F-20 and F-22 require F-18 (templates and Gallery tab) |
 | 0.23.0 | 2026-12-14 | SRC-30 (#150): a retro pack for Sun NeWS — C13 and AC8 name it; the prose records that Visi On was asked for after all |
 | 0.22.0 | 2026-12-09 | SRC-29 (#144, #146, #148): retro packs for the Xerox Alto, the PERQ (POS) and VisiCorp Visi On — C13 and AC8 name them |
 | 0.21.0 | 2026-11-29 | C2 names the Salesforce Lightning Design System 2 and the Atlassian Design System packs (#140, #142; SRC-28) |
@@ -308,6 +309,7 @@ AC9 added for C9 |
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Ant Design has shipped; the roadmap page now names the next packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.23.0 | 2026-12-14 | SRC-30 (#150): a retro pack for Sun NeWS — C13 and AC8 name it; the prose records that Visi On was asked for after all |
 | 0.22.0 | 2026-12-09 | SRC-29 (#144, #146, #148): retro packs for the Xerox Alto, the PERQ (POS) and VisiCorp Visi On — C13 and AC8 name them |
 | 0.21.0 | 2026-11-29 | C2 names the Salesforce Lightning Design System 2 and the Atlassian Design System packs (#140, #142; SRC-28) |
 | 0.19.0 | 2026-11-29 | SRC-26 (#133): an SGI IRIX pack — IRIX 6.5 Interactive Desktop (Indigo Magic) in the Retro group after win31, an operating-system pack with its trademark notice (R-PACK-033) |

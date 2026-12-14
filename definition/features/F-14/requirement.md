@@ -12,6 +12,7 @@ source: [SRC-2, SRC-6, SRC-24]
 hash: cbea1259dcd0
 refs: [F-18, F-22, F-3, UC-2]
 requires: [F-3, F-18]
+pins: [definition@0.23.1]
 ---
 
 G1: Users need a working demonstration of every supported framework, and the project needs an end-to-end test that exercises the real documentation toolchain.

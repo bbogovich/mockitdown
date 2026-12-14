@@ -2,15 +2,15 @@
 id: F-3
 title: Framework design packs
 status: active
-version: 0.23.0
-rev: 11
+version: 0.23.1
+rev: 12
 page: FEAT.1
 slot: features
 order: 3
 family: authoring
 source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23, SRC-26, SRC-28, SRC-29, SRC-30]
-hash: 8c294b5ef8cc
-requires: [F-2]
+hash: d7b71976a022
+requires: [F-2, F-10]
 refs: [R-PACK-009, R-PACK-018]
 ---
 
@@ -28,7 +28,7 @@ AC11: In every shipped pack's Reference page (`shared/reference/<pack>.json`) al
 N2: The rule that stylesheet rules shared by packs are written once is a specification matter (R-PACK-018.C9 and C10), not part of the definition.
 N1: "Packs" were called "kits" in the prototype (base, swift, fiori).
 C7: The SwiftUI pack follows Apple's current platform design (iOS 26, iPadOS 26, macOS 26) for each style it offers, so that each `.…Style(…)` variant looks like the native style rather than a relabelled default.
-AC4: Every variant of the SwiftUI pack's ControlGroup, DatePicker, Form, Gauge, List, Picker, TabView and Toggle, and its Alert, ConfirmationDialog, NavigationSplitView, Popover, Sheet and Tab, renders recognisably as the native SwiftUI style it names.
+AC4: Every variant of the SwiftUI pack's ControlGroup, DatePicker, Form, Gauge, List, Picker, TabView and Toggle, and its Alert, ConfirmationDialog, NavigationSplitView, Popover, Sheet and Tab, renders with the structure of the native SwiftUI style it names, as the pack's tests check it (for example a graphical DatePicker shows a month calendar, a wheel Picker its columns and selection band, a ring Gauge its ring, a grouped Form its inset sections) and differently from the same element in its default style.
 C8: Retro packs are shipped for the historic graphical interfaces, ordered by the year they appeared: Engelbart's NLS, Xerox Star, Apple Lisa, the black-and-white Macintosh, Windows 1.0, Windows 2.x, the Apple IIgs GS/OS Finder, NeXTSTEP, Windows 3.1.1, Windows 95, Mac OS 9, Solaris CDE, Mac OS X Aqua, Windows XP and Windows Vista.
 C9: Science-fiction interfaces (a Star Trek LCARS console, a green-screen phosphor terminal, a hologram display) are shipped as easter-egg packs: they work wherever they are named but are left out of every pack list, so a reader finds them only through the documentation's hidden pages and the gallery's home page.
 C10: A retro pack for the Commodore Amiga Workbench is shipped in the Retro group.

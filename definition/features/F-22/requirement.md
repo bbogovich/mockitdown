@@ -2,15 +2,15 @@
 id: F-22
 title: Designer demo and help on the published site
 status: active
-version: 0.18.0
-rev: 1
+version: 0.23.1
+rev: 2
 page: FEAT.3
 slot: features
 order: 7
-hash: 481f4dcc2bbf
+hash: 36b7a5c50bbb
 family: design-tools
 source: [SRC-24, SRC-25]
-requires: [F-14, F-19, F-20]
+requires: [F-14, F-18, F-19, F-20]
 ---
 
 G1: People deciding whether to use the design tools need to try them without installing anything, and need to learn how to use them.

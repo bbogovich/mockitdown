@@ -2,15 +2,15 @@
 id: F-20
 title: Infinite canvas of named mockups
 status: active
-version: 0.20.0
-rev: 6
+version: 0.23.1
+rev: 7
 page: FEAT.3
 slot: features
 order: 5
-hash: 237e4fb7290b
+hash: 110b31f87dc3
 family: design-tools
 source: [SRC-8, SRC-12, SRC-15, SRC-18, SRC-21]
-requires: [F-19]
+requires: [F-18, F-19]
 refs: [F-19]
 ---
 
