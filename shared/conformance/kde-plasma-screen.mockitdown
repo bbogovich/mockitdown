@@ -1,0 +1,124 @@
+// kde-plasma: KDE Plasma: the desktop with Dolphin, Kickoff open and the panel (the gallery example kde-plasma-desktop)
+// KDE Plasma 6 as a session starts: the wallpaper drawn in the stylesheet, the home folder and the Trash on the desktop,
+// Dolphin open on Home, and Kickoff open over the floating panel. Kickoff has the focus, so Dolphin is inactive and its
+// task is not the active one. The panel's launcher shows the Plasma logo, as Plasma ships it.
+import Plasma
+
+PlasmaDesktop {
+  DesktopFile("Home", icon: "kde.folder.home").position(x: 54, y: 50)
+  DesktopFile("Trash", icon: "kde.trash").position(x: 54, y: 140)
+  BreezeWindow {
+    WindowDecoration("Home — Dolphin", icon: "kde.dolphin")
+    ToolBar {
+      ToolButton(icon: "kde.symbol.back").disabled()
+      ToolButton(icon: "kde.symbol.forward").disabled()
+      ToolButton(icon: "kde.symbol.icons.view")
+      ToolButton(icon: "kde.symbol.down")
+      Spacer().frame(width: 92)
+      Breadcrumb(["Home"])
+      ToolButton("Split", icon: "kde.symbol.split")
+      ToolButton(icon: "kde.symbol.search")
+      ToolButton(icon: "kde.symbol.menu")
+    }
+    HStack(spacing: 0) {
+      PlacesPanel {
+        Section("Places") {
+          PlacesItem("Home", icon: "kde.symbol.home").selected()
+          PlacesItem("Desktop", icon: "kde.symbol.desktop")
+          PlacesItem("Documents", icon: "kde.symbol.documents")
+          PlacesItem("Downloads", icon: "kde.symbol.downloads")
+          PlacesItem("Music", icon: "kde.symbol.music")
+          PlacesItem("Pictures", icon: "kde.symbol.pictures")
+          PlacesItem("Videos", icon: "kde.symbol.videos")
+          PlacesItem("Trash", icon: "kde.symbol.trash")
+        }
+        Section("Remote") {
+          PlacesItem("Network", icon: "kde.symbol.network")
+        }
+        Section("Recent") {
+          PlacesItem("Recent Files", icon: "kde.symbol.recent.files")
+          PlacesItem("Recent Locations", icon: "kde.symbol.recent.locations")
+        }
+        Section("Devices") {
+          PlacesItem("Internal Drive", icon: "kde.symbol.drive")
+        }
+      }
+      FolderView(columns: 3) {
+        FolderItem("Desktop", icon: "kde.folder.desktop")
+        FolderItem("Documents", icon: "kde.folder.documents")
+        FolderItem("Downloads", icon: "kde.folder.downloads")
+        FolderItem("Music", icon: "kde.folder.music")
+        FolderItem("Pictures", icon: "kde.folder.pictures")
+        FolderItem("Public", icon: "kde.folder.public")
+        FolderItem("Templates", icon: "kde.folder.templates")
+        FolderItem("Videos", icon: "kde.folder.videos")
+      }
+    }
+    FolderSummary("8 folders")
+  }
+  .variant(.inactive)
+  .frame(width: 752, height: 560)
+  .position(x: 1050, y: 326)
+  Kickoff {
+    KickoffHeader {
+      KickoffUser("Nathan")
+      KickoffSearch()
+      Image(systemName: "kde.symbol.configure")
+      Image(systemName: "kde.symbol.pin")
+    }
+    HStack(spacing: 0) {
+      KickoffCategories {
+        KickoffCategory("Favorites", icon: "kde.symbol.favorites").selected()
+        KickoffCategory("All Applications", icon: "kde.symbol.all.applications")
+        Separator()
+        KickoffCategory("Development", icon: "kde.symbol.development")
+        KickoffCategory("Games", icon: "kde.symbol.games")
+        KickoffCategory("Graphics", icon: "kde.symbol.graphics")
+        KickoffCategory("Help", icon: "kde.symbol.help")
+        KickoffCategory("Internet", icon: "kde.symbol.internet")
+        KickoffCategory("Multimedia", icon: "kde.symbol.multimedia")
+        KickoffCategory("Office", icon: "kde.symbol.office")
+        KickoffCategory("System", icon: "kde.symbol.system")
+        KickoffCategory("Utilities", icon: "kde.symbol.utilities")
+      }
+      KickoffGrid(columns: 4) {
+        KickoffItem("Discover", icon: "kde.discover").selected()
+        KickoffItem("Dolphin", icon: "kde.dolphin")
+        KickoffItem("System Settings", icon: "kde.system.settings")
+        KickoffItem("Kate", icon: "kde.kate")
+        KickoffItem("KMail", icon: "kde.kmail")
+        KickoffItem("Konsole", icon: "kde.konsole")
+      }
+    }
+    KickoffFooter {
+      KickoffAction("Applications", icon: "kde.symbol.all.applications").selected()
+      KickoffAction("Places", icon: "kde.symbol.places")
+      Spacer()
+      KickoffAction("Sleep", icon: "kde.symbol.sleep")
+      KickoffAction("Hibernate", icon: "kde.symbol.hibernate")
+      KickoffAction("Restart", icon: "kde.symbol.restart")
+      KickoffAction("Shut Down", icon: "kde.symbol.shut.down")
+      Image(systemName: "kde.symbol.leave")
+    }
+  }
+  .frame(width: 655, height: 516)
+  .position(x: 335, y: 582)
+  FloatingPanel {
+    KickoffButton().selected()
+    TaskButton("System Settings", icon: "kde.system.settings")
+    TaskButton("Discover", icon: "kde.discover")
+    TaskButton("Dolphin", icon: "kde.dolphin").variant(.running)
+    TaskButton("Kate", icon: "kde.kate")
+    TaskButton("KMail", icon: "kde.kmail")
+    Spacer()
+    SystemTray {
+      Image(systemName: "kde.symbol.volume")
+      Image(systemName: "kde.symbol.bluetooth")
+      Image(systemName: "kde.symbol.brightness")
+      Image(systemName: "kde.symbol.wired")
+      Image(systemName: "kde.symbol.up")
+    }
+    PanelClock("17:30", "23 Nov 2026")
+    ShowDesktopButton()
+  }
+}

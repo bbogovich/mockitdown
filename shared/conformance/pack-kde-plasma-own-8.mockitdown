@@ -1,16 +1,16 @@
-// kde-plasma own elements: RowLayout, ScrollView, ScrollablePage, SearchField, SelectableLabel, Separator, Slider, SpinBox, SplitView, Splitter, StatusBar, SubtitleDelegate
+// kde-plasma own elements: MenuBar, MenuBarItem, MenuDialog, MenuItem, MenuSeparator, MessageBox, MessageRow, NavigationTabBar, NavigationTabButton, Notification, OverlayDrawer, OverlaySheet
 VStack(alignment: .leading, spacing: 12) {
-  RowLayout() { Text("Content"); Button("Action") }
-  ScrollView() { Text("Content"); Button("Action") }
-  ScrollablePage("Title") { Text("Content"); Button("Action") }
-  SearchField()
-  SelectableLabel("Content")
-  Separator()
-  Slider("Label")
-  SpinBox("Value")
-  SplitView() { Text("Content"); Button("Action") }
-  Splitter() { Text("Content"); Button("Action") }
-  StatusBar() { Button("Save"); Button("Share") }
-  SubtitleDelegate("Title")
+  MenuBar() { Button("Save"); Button("Share") }
+  MenuBarItem("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  MenuDialog("Title") { Text("Content"); Button("Action") }
+  MenuItem("Label")
+  MenuSeparator()
+  MessageBox("Title") { Text("Content"); Button("Action") }
+  MessageRow("Ridge hike", "Amara Osei <amara@example.org>", "Today 17:12").frame(width: 420)
+  NavigationTabBar() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TabView { NavigationTabButton("Inbox") { Text("Inbox content") }; NavigationTabButton("Archive") { Text("Archive content") } }
+  Notification("Message")
+  OverlayDrawer("Title") { Text("Content"); Button("Action") }
+  OverlaySheet("Title") { Text("Content"); Button("Action") }
 }
 .padding()

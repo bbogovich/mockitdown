@@ -1,16 +1,16 @@
-// kde-plasma own elements: MenuBarItem, MenuDialog, MenuItem, MenuSeparator, MessageBox, NavigationTabBar, NavigationTabButton, Notification, OverlayDrawer, OverlaySheet, Page, PageRow
+// kde-plasma own elements: KMessageWidget, KdeLogo, Kickoff, KickoffAction, KickoffButton, KickoffCategories, KickoffCategory, KickoffFooter, KickoffGrid, KickoffHeader, KickoffItem, KickoffSearch
 VStack(alignment: .leading, spacing: 12) {
-  MenuBarItem("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
-  MenuDialog("Title") { Text("Content"); Button("Action") }
-  MenuItem("Label")
-  MenuSeparator()
-  MessageBox("Title") { Text("Content"); Button("Action") }
-  NavigationTabBar() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { NavigationTabButton("Inbox") { Text("Inbox content") }; NavigationTabButton("Archive") { Text("Archive content") } }
-  Notification("Message")
-  OverlayDrawer("Title") { Text("Content"); Button("Action") }
-  OverlaySheet("Title") { Text("Content"); Button("Action") }
-  Page("Title") { Text("Content"); Button("Action") }
-  PageRow() { Text("Content"); Button("Action") }
+  KMessageWidget("Text")
+  KdeLogo()
+  Kickoff() { Text("Content"); Button("Action") }
+  KickoffAction("Shut Down", icon: "kde.symbol.shut.down")
+  KickoffButton()
+  KickoffCategories() { Text("Content"); Button("Action") }
+  KickoffCategory("Favorites", icon: "kde.symbol.favorites").selected()
+  KickoffFooter() { Text("Content"); Button("Action") }
+  KickoffGrid() { Text("Content"); Button("Action") }
+  KickoffHeader() { Text("Content"); Button("Action") }
+  KickoffItem("Dolphin", icon: "kde.dolphin")
+  KickoffSearch()
 }
 .padding()

@@ -1,0 +1,16 @@
+// kde-plasma own elements: Separator, ShowDesktopButton, Slider, SpinBox, SplitView, Splitter, StatusBar, SubtitleDelegate, SwipeListItem, Switch, SwitchDelegate, SystemMonitorSensor
+VStack(alignment: .leading, spacing: 12) {
+  Separator()
+  ShowDesktopButton()
+  Slider("Label")
+  SpinBox("Value")
+  SplitView() { Text("Content"); Button("Action") }
+  Splitter() { Text("Content"); Button("Action") }
+  StatusBar() { Button("Save"); Button("Share") }
+  SubtitleDelegate("Title")
+  SwipeListItem("Title")
+  Switch("Label")
+  SwitchDelegate("Label")
+  SystemMonitorSensor("Label", 60)
+}
+.padding()

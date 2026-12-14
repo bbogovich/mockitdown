@@ -1,16 +1,16 @@
-// kde-plasma own elements: PasswordField, PlaceholderMessage, PlacesItem, PlacesPanel, PlasmaPanel, Plasmoid, ProgressBar, PromptDialog, RadioButton, RadioDelegate, RangeSlider, RoundButton
+// kde-plasma own elements: KickoffUser, LinkButton, ListItem, ListSectionHeader, ListView, LoadingPlaceholder, MailBody, MailFolder, MailHeaderRow, MailSubject, MainWindow, Menu
 VStack(alignment: .leading, spacing: 12) {
-  PasswordField("Placeholder")
-  PlaceholderMessage("Title")
-  PlacesItem("Label")
-  PlacesPanel("Title") { Text("Content"); Button("Action") }
-  PlasmaPanel() { Button("Save"); Button("Share") }
-  Plasmoid("Title") { Text("Content"); Button("Action") }
-  ProgressBar("Label")
-  PromptDialog("Title") { Text("Content"); Button("Action") }
-  RadioButton("Label")
-  RadioDelegate("Label")
-  RangeSlider("Label")
-  RoundButton("star")
+  KickoffUser("Nathan")
+  LinkButton("Label")
+  ListItem("Title")
+  ListSectionHeader("Title") { Text("First item"); Text("Second item") }
+  ListView() { Text("First item"); Text("Second item") }
+  LoadingPlaceholder().frame(width: 160, height: 96)
+  MailBody("See you on Friday.")
+  MailFolder("Inbox", detail: "(3)").variant(.unread)
+  MailHeaderRow("From:", "Amara Osei <amara@example.org>")
+  MailSubject("Ridge hike")
+  MainWindow() { Text("Content"); Button("Action") }
+  Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
 }
 .padding()

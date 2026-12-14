@@ -1,0 +1,23 @@
+// kde-plasma own elements: SystemTray, TabBar, TabButton, TabWidget, TableView, TaskButton, TextArea, TextField, ToolBar, ToolButton, ToolTip, ToolViewBar
+VStack(alignment: .leading, spacing: 12) {
+  SystemTray() {
+  Image(systemName: "kde.symbol.volume")
+  Image(systemName: "kde.symbol.wired")
+  Image(systemName: "kde.symbol.up")
+}
+  TabBar() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TabView { TabButton("Inbox") { Text("Inbox content") }; TabButton("Archive") { Text("Archive content") } }
+  TabWidget() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TableView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
+  TaskButton("Dolphin", icon: "kde.dolphin").variant(.running)
+  TextArea("Text")
+  TextField("Placeholder")
+  ToolBar() { Button("Save"); Button("Share") }
+  ToolButton("Label")
+  ToolTip("Text") { Text("Content"); Button("Action") }
+  ToolViewBar() {
+  Image(systemName: "kde.symbol.documents")
+  Image(systemName: "kde.symbol.project")
+}
+}
+.padding()

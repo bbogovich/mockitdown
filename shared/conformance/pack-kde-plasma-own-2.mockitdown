@@ -1,5 +1,6 @@
-// kde-plasma own elements: CardsLayout, CheckBox, CheckDelegate, Chip, ColumnLayout, ComboBox, ContextDrawer, ContextualHelpButton, DetailsView, Dial, Dialog, DockWidget
+// kde-plasma own elements: Card, CardsLayout, CheckBox, CheckDelegate, Chip, ColumnLayout, ComboBox, ContextDrawer, ContextualHelpButton, DesktopFile, DetailsView, Dial
 VStack(alignment: .leading, spacing: 12) {
+  Card("Title") { Text("Content"); Button("Action") }
   CardsLayout() { Text("Content"); Button("Action") }
   CheckBox("Label")
   CheckDelegate("Title")
@@ -8,9 +9,8 @@ VStack(alignment: .leading, spacing: 12) {
   ComboBox("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   ContextDrawer("Title") { Text("Content"); Button("Action") }
   ContextualHelpButton("Label")
+  DesktopFile("Trash", icon: "kde.trash")
   DetailsView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
   Dial(60)
-  Dialog("Title") { Text("Content"); Button("Action") }
-  DockWidget("Title") { Text("Content"); Button("Action") }
 }
 .padding()

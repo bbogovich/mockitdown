@@ -10,6 +10,8 @@
  * All colours come from tokens in pack.json, so light and dark switch by tokens alone.
  */
 
+@import "../_partials/plasma-system.css";
+
 /* ---------- frame and Breeze window decoration ---------- */
 .mkd-pack-kde-plasma .mkd-frame { border-color: var(--mkd-header-border); }
 .mkd-pack-kde-plasma .mkd-frame[data-chrome="kde"] { border-radius: 6px 6px 2px 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / .10), 0 4px 10px rgb(0 0 0 / .14), 0 16px 40px rgb(0 0 0 / .20); }

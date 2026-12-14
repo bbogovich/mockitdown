@@ -1,0 +1,9 @@
+// kde-plasma own elements: TreeView, TreeViewItem, UrlButton, UrlNavigator, WindowDecoration
+VStack(alignment: .leading, spacing: 12) {
+  TreeView() { TreeItem("Folder") { TreeItem("File") } }
+  TreeViewItem("Label")
+  UrlButton("Label")
+  UrlNavigator(["One", "Two", "Three"])
+  WindowDecoration("Home — Dolphin", icon: "kde.dolphin").frame(width: 420)
+}
+.padding()

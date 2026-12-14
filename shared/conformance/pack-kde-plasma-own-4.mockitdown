@@ -1,16 +1,16 @@
-// kde-plasma own elements: FormSwitchDelegate, FormTextDelegate, FormTextFieldDelegate, Frame, GlobalDrawer, GridLayout, GroupBox, HamburgerMenu, Heading, IconView, InlineMessage, ItemDelegate
+// kde-plasma own elements: FormCard, FormCardPage, FormCheckDelegate, FormComboBoxDelegate, FormDelegateSeparator, FormHeader, FormLayout, FormRow, FormSection, FormSwitchDelegate, FormTextDelegate, FormTextFieldDelegate
 VStack(alignment: .leading, spacing: 12) {
+  FormCard("Title") { Text("Content"); Button("Action") }
+  FormCardPage("Title") { Text("Content"); Button("Action") }
+  FormCheckDelegate("Label")
+  FormComboBoxDelegate("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
+  FormDelegateSeparator()
+  FormHeader("Content")
+  FormLayout() { TextField("Name"); Toggle("Notifications", isOn: true) }
+  FormRow("Label") { Text("Content"); Button("Action") }
+  FormSection("Title") { Text("First item"); Text("Second item") }
   FormSwitchDelegate("Label")
   FormTextDelegate("Title")
   FormTextFieldDelegate("Label")
-  Frame("Title") { Text("Content"); Button("Action") }
-  GlobalDrawer("Title") { Text("Content"); Button("Action") }
-  GridLayout() { Text("Content"); Button("Action") }
-  GroupBox("Title") { Text("Content"); Button("Action") }
-  HamburgerMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
-  Heading("Content")
-  IconView() { Text("Content"); Button("Action") }
-  InlineMessage("Text")
-  ItemDelegate("Title")
 }
 .padding()

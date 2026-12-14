@@ -1,9 +1,16 @@
-// kde-plasma own elements: ToolTip, TreeView, TreeViewItem, UrlButton, UrlNavigator
+// kde-plasma own elements: ProgressBar, PromptDialog, QuickSearch, RadioButton, RadioDelegate, RangeSlider, RoundButton, RowLayout, ScrollView, ScrollablePage, SearchField, SelectableLabel
 VStack(alignment: .leading, spacing: 12) {
-  ToolTip("Text") { Text("Content"); Button("Action") }
-  TreeView() { TreeItem("Folder") { TreeItem("File") } }
-  TreeViewItem("Label")
-  UrlButton("Label")
-  UrlNavigator(["One", "Two", "Three"])
+  ProgressBar("Label")
+  PromptDialog("Title") { Text("Content"); Button("Action") }
+  QuickSearch().frame(width: 360)
+  RadioButton("Label")
+  RadioDelegate("Label")
+  RangeSlider("Label")
+  RoundButton("star")
+  RowLayout() { Text("Content"); Button("Action") }
+  ScrollView() { Text("Content"); Button("Action") }
+  ScrollablePage("Title") { Text("Content"); Button("Action") }
+  SearchField()
+  SelectableLabel("Content")
 }
 .padding()

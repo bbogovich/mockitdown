@@ -324,7 +324,7 @@ class CoreVocabularyTests(unittest.TestCase):
 LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
 LOGO_CSS = re.compile(r"Amiga[- ]key", re.I)
 #: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
-DRAWS_A_LOGO = {"amiga", "android", "aqua", "beos", "blackberry", "cde", "fluent", "gem", "geos", "gsos", "gtk", "irix", "lisa", "mac-classic", "macos9", "newton", "nextstep",
+DRAWS_A_LOGO = {"amiga", "android", "aqua", "beos", "blackberry", "cde", "fluent", "gem", "geos", "gsos", "gtk", "irix", "kde-plasma", "lisa", "mac-classic", "macos9", "newton", "nextstep",
                 "palm", "riscos", "swiftui", "vista", "win31", "win95", "wince", "winxp"}
 #: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
 #: operating-system packs whose logos the follow-up issues draw (#109–#128).
@@ -366,6 +366,8 @@ NOTICES = {
     "android": ("Google, the Google logo, Android, the Android robot, Chrome, Gmail, Google Calendar, Google Maps, "
                 "Google Meet, Google Messages, Google Photos, Google Play and YouTube are trademarks of Google LLC."),
     "gtk": "GNOME and the GNOME logo are trademarks of the GNOME Foundation.",
+    "kde-plasma": ("KDE and the K Desktop Environment logo are registered trademarks of KDE e.V.; the Plasma logo and the icons "
+                   "of Dolphin, Kate, KMail, Discover, Konsole and System Settings are works of the KDE community."),
     "vista": ("Microsoft, Windows, the Windows logo, Windows Vista, Aero, Windows Media, Internet Explorer and Windows "
               "Mail are trademarks of the Microsoft group of companies."),
     "winxp": ("Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are "

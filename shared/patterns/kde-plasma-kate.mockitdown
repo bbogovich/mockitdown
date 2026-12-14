@@ -1,0 +1,105 @@
+// Kate, the advanced text editor, on the Plasma desktop: the menu and tool bars, the tool views' buttons at the left, two
+// documents in tabs, the path, the highlighted source and the status bar with the tool views at the bottom.
+import Plasma
+
+PlasmaDesktop {
+  DesktopFile("Home", icon: "kde.folder.home").position(x: 54, y: 50)
+  DesktopFile("Trash", icon: "kde.trash").position(x: 54, y: 140)
+  BreezeWindow {
+    WindowDecoration("ridge_hike.py — Kate", icon: "kde.kate")
+    MenuBar {
+      MenuBarItem("File")
+      MenuBarItem("Edit")
+      MenuBarItem("Selection")
+      MenuBarItem("View")
+      MenuBarItem("Go")
+      MenuBarItem("Projects")
+      MenuBarItem("LSP Client")
+      MenuBarItem("Sessions")
+      MenuBarItem("Tools")
+      MenuBarItem("Settings")
+      MenuBarItem("Help")
+    }
+    ToolBar {
+      ToolButton("New", icon: "kde.symbol.new")
+      ToolButton("Open…", icon: "kde.symbol.open")
+      Separator()
+      ToolButton("Save", icon: "kde.symbol.save")
+      ToolButton("Save As…", icon: "kde.symbol.save.as")
+      Separator()
+      ToolButton("Undo", icon: "kde.symbol.undo")
+      ToolButton("Redo", icon: "kde.symbol.redo").disabled()
+    }
+    HStack(spacing: 0) {
+      ToolViewBar {
+        Image(systemName: "kde.symbol.documents")
+        Image(systemName: "kde.symbol.project")
+        Image(systemName: "kde.symbol.git")
+        Image(systemName: "kde.symbol.lsp")
+      }
+      TabWidget(selection: "ridge_hike.py") {
+        TabButton("ridge_hike.py") {
+          DocumentPath("trips/ridge_hike.py")
+          CodeEditor(language: "python", highlight: [18], code: """
+# Totals of the ridge hike, read from the day log.
+from csv import DictReader
+from pathlib import Path
+
+LOG = Path("trips/ridge_hike.csv")
+
+
+def read_days(path):
+    with path.open(newline="") as log:
+        return list(DictReader(log))
+
+
+def total(days, key):
+    # An empty cell counts as nothing.
+    return sum(float(day[key] or 0) for day in days)
+
+
+days = read_days(LOG)
+print(f"{len(days)} days")
+print(f"{total(days, 'km'):.1f} km")
+print(f"{total(days, 'climb'):.0f} m up")
+""")
+        }
+        TabButton("notes.md")
+      }
+    }
+    StatusBar {
+      ToolButton("Output", icon: "kde.symbol.output")
+      ToolButton("Diagnostics", icon: "kde.symbol.warning")
+      ToolButton("Search", icon: "kde.symbol.search")
+      ToolButton("Project", icon: "kde.symbol.project")
+      ToolButton("Terminal", icon: "kde.symbol.terminal")
+      Spacer()
+      Text("18:1")
+      Text("INSERT")
+      Text("en_US")
+      Text("Soft Tabs: 4")
+      Text("UTF-8")
+      Text("Python")
+    }
+  }
+  .frame(width: 1000, height: 640)
+  .position(x: 740, y: 400)
+  FloatingPanel {
+    KickoffButton()
+    TaskButton("System Settings", icon: "kde.system.settings")
+    TaskButton("Discover", icon: "kde.discover")
+    TaskButton("Dolphin", icon: "kde.dolphin")
+    TaskButton("Kate", icon: "kde.kate").variant(.active)
+    TaskButton("KMail", icon: "kde.kmail")
+    Spacer()
+    SystemTray {
+      Image(systemName: "kde.symbol.volume")
+      Image(systemName: "kde.symbol.bluetooth")
+      Image(systemName: "kde.symbol.brightness")
+      Image(systemName: "kde.symbol.wired")
+      Image(systemName: "kde.symbol.up")
+    }
+    PanelClock("17:30", "23 Nov 2026")
+    ShowDesktopButton()
+  }
+}

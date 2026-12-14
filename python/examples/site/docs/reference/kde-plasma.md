@@ -4,7 +4,7 @@
 
 **Imitates:** KDE Plasma 6 apps · Kirigami (KF6) and Qt Widgets · Breeze style, Breeze Light / Breeze Dark colours Plasma 6.2 · KDE Frameworks 6 · **Pack id:** `kde-plasma` · **Selected by:** `pack="kde-plasma"`, `import KDE`, `import Plasma`, `import Breeze`, `import Kirigami`, `import KF6` · **Default device:** desktop (kde chrome)
 
-113 own elements, plus 119 core elements in this pack's style.
+149 own elements, plus 119 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -121,6 +121,23 @@ Dolphin's location bar (KUrlNavigator) in breadcrumb mode: Breadcrumb(["Home", "
 
 ```mockitdown pack="kde-plasma" device="fit" source="true"
 Breadcrumb(["One", "Two", "Three"])
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `BreezeWindow`
+
+An application's window on a PlasmaDesktop: BreezeWindow { WindowDecoration(…); ToolBar { … }; … }.frame(width:height:).position(x:y:) · .variant(.inactive) for a window without the focus
+
+<p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 0</code> · variants <code>active</code>, <code>inactive</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { BreezeWindow() { Text("Content"); Button("Action") }.variant("active"); Text("active").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { BreezeWindow() { Text("Content"); Button("Action") }.variant("inactive"); Text("inactive").font(.caption).foregroundStyle(.secondary) }
+}
 ```
 
 </div>
@@ -298,6 +315,20 @@ ContextualHelpButton("Label")
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `DesktopFile`
+
+An icon on the desktop with its name: DesktopFile("Trash", icon: "kde.trash").position(x:y:)
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;kde.folder&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+DesktopFile("Trash", icon: "kde.trash")
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `DetailsView`
@@ -356,6 +387,20 @@ DockWidget("Title") { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `DocumentPath`
+
+The path over Kate's text: DocumentPath("trips/ridge_hike.py")
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+DocumentPath("trips/ridge_hike.py")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `DrawerAction`
 
 An action in a GlobalDrawer: DrawerAction("Inbox", icon:, badge:) · .selected()
@@ -370,6 +415,20 @@ DrawerAction("Label")
 
 <div class="ref-card" markdown>
 
+### `FavoriteFolders`
+
+KMail's empty box of favourite folders
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>content: &quot;Drop your favorite folders here…&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+FavoriteFolders()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `FlexColumn`
 
 Kirigami.FlexColumn — a centred column of limited width
@@ -378,6 +437,82 @@ Kirigami.FlexColumn — a centred column of limited width
 
 ```mockitdown pack="kde-plasma" device="fit" source="true"
 FlexColumn() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FloatingPanel`
+
+Plasma 6's floating panel along the bottom of a PlasmaDesktop: FloatingPanel { KickoffButton(); TaskButton…; Spacer(); SystemTray { … }; PanelClock(…); ShowDesktopButton() }
+
+<p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 0</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+FloatingPanel() {
+  KickoffButton()
+  TaskButton("Dolphin", icon: "kde.dolphin").variant(.running)
+  Spacer()
+  PanelClock("17:30", "23 Nov 2026")
+}
+.frame(width: 480)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FolderItem`
+
+A folder or file of Dolphin, its icon over its name: FolderItem("Music", icon: "kde.folder.music")
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;kde.folder&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+FolderItem("Music", icon: "kde.folder.music")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FolderListHeader`
+
+The heading of KMail's folder tree: FolderListHeader("Name")
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>title: &quot;Name&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+FolderListHeader()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FolderSummary`
+
+Dolphin's small status bar in the lower left corner of the view: FolderSummary("8 folders")
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+FolderSummary("8 folders")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FolderView`
+
+Dolphin's icons view: FolderView(columns: 3) { FolderItem… }
+
+<p class="ref-props">role <code>grid</code> · defaults <code>columns: 3</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+FolderView() { Text("Content"); Button("Action") }
 ```
 
 </div>
@@ -748,6 +883,174 @@ KMessageWidget("Text")
 
 <div class="ref-card" markdown>
 
+### `KdeLogo`
+
+The KDE logo, drawn in the pack's own files; also Image(systemName: "kde.logo")
+
+<p class="ref-props">role <code>icon</code> · defaults <code>name: &quot;kde.logo&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KdeLogo()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Kickoff`
+
+The application launcher: Kickoff { KickoffHeader { … }; HStack { KickoffCategories { … }; KickoffGrid { … } }; KickoffFooter { … } }.frame(width: 655, height: 516).position(x:y:)
+
+<p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 0</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+Kickoff() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KickoffAction`
+
+A tab or a session action at the foot of Kickoff: KickoffAction("Shut Down", icon: "kde.symbol.shut.down")
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;action&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KickoffAction("Shut Down", icon: "kde.symbol.shut.down")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KickoffButton`
+
+The application launcher's button with the Plasma logo, as Plasma ships it: KickoffButton() · .selected() while Kickoff is open · icon: "kde.logo" for the KDE logo
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>icon: &quot;plasma.logo&quot;</code>, <code>label: &quot;Application Launcher&quot;</code>, <code>variant: &quot;kickoff&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KickoffButton()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KickoffCategories`
+
+The list at the left of Kickoff: KickoffCategories { KickoffCategory…; Separator(); KickoffCategory… }
+
+<p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 0</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KickoffCategories() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KickoffCategory`
+
+A category of applications: KickoffCategory("Office", icon: "kde.symbol.office") · .selected()
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;category&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KickoffCategory("Favorites", icon: "kde.symbol.favorites").selected()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KickoffFooter`
+
+The foot of Kickoff: KickoffFooter { KickoffAction("Applications", …).selected(); …; Spacer(); KickoffAction("Sleep", …) … }
+
+<p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 0</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KickoffFooter() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KickoffGrid`
+
+The applications of a category: KickoffGrid(columns: 4) { KickoffItem… }
+
+<p class="ref-props">role <code>grid</code> · defaults <code>columns: 4</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KickoffGrid() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KickoffHeader`
+
+The top of Kickoff: KickoffHeader { KickoffUser("Nathan"); KickoffSearch(); Image… }
+
+<p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 0</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KickoffHeader() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KickoffItem`
+
+An application in Kickoff, its icon over its name: KickoffItem("Dolphin", icon: "kde.dolphin") · .selected()
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;app&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KickoffItem("Dolphin", icon: "kde.dolphin")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KickoffSearch`
+
+Kickoff's search field
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;kde.symbol.search&quot;</code>, <code>title: &quot;Search…&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KickoffSearch()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `KickoffUser`
+
+The user's picture and name in Kickoff
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;kde.user&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+KickoffUser("Nathan")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `LinkButton`
 
 Kirigami.LinkButton("Learn more")
@@ -812,6 +1115,68 @@ Kirigami.LoadingPlaceholder
 
 ```mockitdown pack="kde-plasma" device="fit" source="true"
 LoadingPlaceholder().frame(width: 160, height: 96)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MailBody`
+
+The text of the message, its line breaks kept
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+MailBody("See you on Friday.")
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `MailFolder`
+
+A folder of KMail in a TreeView, its unread messages in blue: MailFolder("Inbox", detail: "(3)").variant(.unread)
+
+<p class="ref-props">role <code>treeitem</code> · arguments <code>label</code> · defaults <code>icon: &quot;kde.symbol.folder&quot;</code> · variants <code>read</code>, <code>unread</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { MailFolder("Inbox", detail: "(3)").variant(.unread).variant("read"); Text("read").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MailFolder("Inbox", detail: "(3)").variant(.unread).variant("unread"); Text("unread").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `MailHeaderRow`
+
+A header of the message: MailHeaderRow("From:", "Amara Osei <amara@example.org>") · .variant(.plain) without the link's blue
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code>, <code>detail</code> · defaults <code>variant: &quot;address&quot;</code> · variants <code>address</code>, <code>plain</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { MailHeaderRow("From:", "Amara Osei <amara@example.org>").variant("address"); Text("address").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MailHeaderRow("From:", "Amara Osei <amara@example.org>").variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MailSubject`
+
+The subject over the message KMail shows: MailSubject("Ridge hike")
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+MailSubject("Ridge hike")
 ```
 
 </div>
@@ -930,6 +1295,23 @@ MessageBox("Title") { Text("Content"); Button("Action") }
 
 <div class="ref-card ref-card--wide" markdown>
 
+### `MessageRow`
+
+A message of KMail's list: MessageRow("Subject", "Sender <address>", "Monday 17:12") · .variant(.unread) · .selected()
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code>, <code>subtitle</code>, <code>detail</code> · defaults <code>icon: &quot;kde.symbol.mail.read&quot;</code> · variants <code>read</code>, <code>unread</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { MessageRow("Ridge hike", "Amara Osei <amara@example.org>", "Today 17:12").frame(width: 420).variant("read"); Text("read").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MessageRow("Ridge hike", "Amara Osei <amara@example.org>", "Today 17:12").frame(width: 420).variant("unread"); Text("unread").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
 ### `NavigationTabBar`
 
 Kirigami.NavigationTabBar { NavigationTabButton("Home", icon:) … } — the Plasma Mobile bottom bar
@@ -1028,6 +1410,20 @@ PageRow() { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `PanelClock`
+
+The Digital Clock of the panel, the time over the date: PanelClock("17:30", "23 Nov 2026")
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code>, <code>subtitle</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+PanelClock("17:30", "23 Nov 2026")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `PasswordField`
 
 Kirigami.PasswordField(text: "secret")
@@ -1084,6 +1480,48 @@ PlacesPanel("Title") { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `PlainMessageBar`
+
+The bar down the left of a plain-text message in KMail
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code> · defaults <code>content: &quot;Plain Message&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+PlainMessageBar()
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `PlasmaDesktop`
+
+The Plasma desktop with its wallpaper: PlasmaDesktop { DesktopFile…; BreezeWindow…; Kickoff { … }; FloatingPanel { … } }, all but the panel placed with .position(x:y:)
+
+<p class="ref-props">role <code>canvas</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+PlasmaDesktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PlasmaLogo`
+
+The Plasma logo in the current text colour, three dots and a chevron; also Image(systemName: "plasma.logo")
+
+<p class="ref-props">role <code>icon</code> · defaults <code>name: &quot;plasma.logo&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+PlasmaLogo()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `PlasmaPanel`
 
 The Plasma panel (task manager, system tray, clock) — place at the bottom of a desktop mockup
@@ -1134,6 +1572,20 @@ Kirigami.PromptDialog("Delete file?", subtitle: "…", buttons: ["Delete", "Canc
 
 ```mockitdown pack="kde-plasma" device="fit" source="true"
 PromptDialog("Title") { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `QuickSearch`
+
+KMail's search field over the message list
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;kde.symbol.filter&quot;</code>, <code>title: &quot;Search… &lt;Alt+Q&gt;&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+QuickSearch().frame(width: 360)
 ```
 
 </div>
@@ -1280,6 +1732,20 @@ Separator()
 
 <div class="ref-card" markdown>
 
+### `ShowDesktopButton`
+
+The Peek at Desktop button at the end of the panel
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>icon: &quot;kde.symbol.desktop&quot;</code>, <code>label: &quot;Peek at Desktop&quot;</code>, <code>variant: &quot;peek&quot;</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+ShowDesktopButton()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `Slider`
 
 Slider(value: 40, from: 0, to: 100, ticks: 10)
@@ -1418,6 +1884,24 @@ SystemMonitorSensor("Label", 60)
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `SystemTray`
+
+The status icons of the panel: SystemTray { Image(systemName: "kde.symbol.volume") … }
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+SystemTray() {
+  Image(systemName: "kde.symbol.volume")
+  Image(systemName: "kde.symbol.wired")
+  Image(systemName: "kde.symbol.up")
+}
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `TabBar`
@@ -1470,6 +1954,24 @@ QTableView / TableView(columns: [...], rows: [[...]], selection: [1])
 
 ```mockitdown pack="kde-plasma" device="fit" source="true"
 TableView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `TaskButton`
+
+An application in the panel's Icons-Only Task Manager: TaskButton("Dolphin", icon: "kde.dolphin") · .variant(.running) · .variant(.active) for the window with the focus
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;pinned&quot;</code> · variants <code>pinned</code>, <code>running</code>, <code>active</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { TaskButton("Dolphin", icon: "kde.dolphin").variant(.running).variant("pinned"); Text("pinned").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { TaskButton("Dolphin", icon: "kde.dolphin").variant(.running).variant("running"); Text("running").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { TaskButton("Dolphin", icon: "kde.dolphin").variant(.running).variant("active"); Text("active").font(.caption).foregroundStyle(.secondary) }
+}
 ```
 
 </div>
@@ -1546,6 +2048,23 @@ ToolTip("Text") { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `ToolViewBar`
+
+The buttons of Kate's tool views down the left edge: ToolViewBar { Image(systemName: "kde.symbol.documents") … }
+
+<p class="ref-props">role <code>vstack</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+ToolViewBar() {
+  Image(systemName: "kde.symbol.documents")
+  Image(systemName: "kde.symbol.project")
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `TreeView`
 
 QTreeView / TreeView { TreeViewItem("src", folder: true) { … } }
@@ -1596,6 +2115,20 @@ KUrlNavigator — same as Breadcrumb
 
 ```mockitdown pack="kde-plasma" device="fit" source="true"
 UrlNavigator(["One", "Two", "Three"])
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `WindowDecoration`
+
+The title bar of a BreezeWindow with its icon, title and the minimize, maximize and close buttons: WindowDecoration("Home — Dolphin", icon: "kde.dolphin")
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
+
+```mockitdown pack="kde-plasma" device="fit" source="true"
+WindowDecoration("Home — Dolphin", icon: "kde.dolphin").frame(width: 420)
 ```
 
 </div>
@@ -3149,4 +3682,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-KDE and the K Desktop Environment logo are registered trademarks of KDE e.V.
+KDE and the K Desktop Environment logo are registered trademarks of KDE e.V.; the Plasma logo and the icons of Dolphin, Kate, KMail, Discover, Konsole and System Settings are works of the KDE community.

@@ -1,0 +1,255 @@
+// The Plasma desktop with applications running: Kate, the active window, in front of Dolphin and KMail. A window without
+// the focus has its title and tool bar in the window's colour; the panel marks the running tasks and the active one.
+import Plasma
+
+PlasmaDesktop {
+  DesktopFile("Home", icon: "kde.folder.home").position(x: 54, y: 50)
+  DesktopFile("Trash", icon: "kde.trash").position(x: 54, y: 140)
+  BreezeWindow {
+    WindowDecoration("Personal/Inbox — KMail", icon: "kde.kmail")
+    MenuBar {
+      MenuBarItem("File")
+      MenuBarItem("Edit")
+      MenuBarItem("View")
+      MenuBarItem("Go")
+      MenuBarItem("Folder")
+      MenuBarItem("Message")
+      MenuBarItem("Tools")
+      MenuBarItem("Settings")
+      MenuBarItem("Help")
+    }
+    ToolBar {
+      ToolButton("New", icon: "kde.symbol.mail.new")
+      ToolButton("Print…", icon: "kde.symbol.print")
+      Separator()
+      ToolButton("Check Mail", icon: "kde.symbol.mail.check")
+      Separator()
+      ToolButton("Reply", icon: "kde.symbol.mail.reply")
+      ToolButton("Forward", icon: "kde.symbol.mail.forward")
+      Separator()
+      ToolButton("Move to Trash", icon: "kde.symbol.mail.trash")
+      Separator()
+      ToolButton("Create To-do", icon: "kde.symbol.todo")
+    }
+    Splitter(columnWidths: [230]) {
+      VStack(alignment: .stretch, spacing: 0) {
+        FavoriteFolders()
+        FolderListHeader("Name")
+        TreeView {
+          MailFolder("Local Folders", expanded: false, hasChildren: true)
+          MailFolder("Personal", icon: "kde.symbol.account", expanded: true) {
+            MailFolder("Inbox", detail: "(2)").variant(.unread).selected()
+            MailFolder("Drafts")
+            MailFolder("Sent")
+            MailFolder("Templates")
+            MailFolder("Trash")
+            MailFolder("Trips", detail: "(4)", expanded: true) {
+              MailFolder("Ridge hike", detail: "(4)").variant(.unread)
+              MailFolder("Harbour week")
+            }
+            .variant(.unread)
+          }
+          MailFolder("Garden committee", icon: "kde.symbol.account", detail: "(11)", expanded: false, hasChildren: true).variant(.unread)
+        }
+      }
+      .frame(maxHeight: .infinity)
+      VStack(alignment: .stretch, spacing: 0) {
+        QuickSearch()
+        VStack(alignment: .stretch, spacing: 0) {
+          MessageRow("Ridge hike: the train on Friday", "Amara Osei <amara@example.org>", "Today 17:12").selected()
+          MessageRow("Minutes of the garden committee", "Lena Brandt <lena@example.org>", "Today 15:40", icon: "kde.symbol.mail.unread").variant(.unread)
+          MessageRow("Re: Photos from the old town", "Jonas Weber <jonas@example.org>", "Today 11:05")
+          MessageRow("Your library books are due on Monday", "Elmsford Library <loans@example.org>", "Yesterday 18:20", icon: "kde.symbol.mail.unread").variant(.unread)
+        }
+        Separator()
+        HStack(alignment: .top, spacing: 0) {
+          PlainMessageBar()
+          VStack(alignment: .stretch, spacing: 6) {
+            MailSubject("Ridge hike: the train on Friday")
+            HStack(alignment: .top, spacing: 16) {
+              Image(systemName: "kde.symbol.contact").font(.largeTitle).foregroundStyle(.secondary)
+              VStack(alignment: .stretch, spacing: 0) {
+                MailHeaderRow("From:", "Amara Osei <amara@example.org>")
+                MailHeaderRow("To:", "Nathan Lee <nathan@example.org>")
+                MailHeaderRow("Date:", "23/11/2026 17:12").variant(.plain)
+              }
+              .frame(maxWidth: .infinity)
+            }
+            Separator()
+            MailBody("""
+Hi Nathan,
+
+I have the tickets for all of us: the train to Elmsford leaves on Friday at 8:15 from platform 4. The hut
+at the lake keeps our beds until 18:00, so we have time for the long way round the north side.
+
+Can you bring the map and the thermos?
+
+See you on Friday
+Amara
+""")
+          }
+          .padding(12)
+          .frame(maxWidth: .infinity)
+        }
+        .frame(maxHeight: .infinity)
+        .background(.surface)
+      }
+      .frame(maxHeight: .infinity)
+    }
+    StatusBar {
+      Text("Ready")
+    }
+  }
+  .variant(.inactive)
+  .frame(width: 890, height: 600)
+  .position(x: 562, y: 328)
+  BreezeWindow {
+    WindowDecoration("Home — Dolphin", icon: "kde.dolphin")
+    ToolBar {
+      ToolButton(icon: "kde.symbol.back").disabled()
+      ToolButton(icon: "kde.symbol.forward").disabled()
+      ToolButton(icon: "kde.symbol.icons.view")
+      ToolButton(icon: "kde.symbol.down")
+      Spacer().frame(width: 92)
+      Breadcrumb(["Home"])
+      ToolButton("Split", icon: "kde.symbol.split")
+      ToolButton(icon: "kde.symbol.search")
+      ToolButton(icon: "kde.symbol.menu")
+    }
+    HStack(spacing: 0) {
+      PlacesPanel {
+        Section("Places") {
+          PlacesItem("Home", icon: "kde.symbol.home").selected()
+          PlacesItem("Desktop", icon: "kde.symbol.desktop")
+          PlacesItem("Documents", icon: "kde.symbol.documents")
+          PlacesItem("Downloads", icon: "kde.symbol.downloads")
+          PlacesItem("Music", icon: "kde.symbol.music")
+          PlacesItem("Pictures", icon: "kde.symbol.pictures")
+          PlacesItem("Videos", icon: "kde.symbol.videos")
+          PlacesItem("Trash", icon: "kde.symbol.trash")
+        }
+        Section("Remote") {
+          PlacesItem("Network", icon: "kde.symbol.network")
+        }
+        Section("Recent") {
+          PlacesItem("Recent Files", icon: "kde.symbol.recent.files")
+          PlacesItem("Recent Locations", icon: "kde.symbol.recent.locations")
+        }
+        Section("Devices") {
+          PlacesItem("Internal Drive", icon: "kde.symbol.drive")
+        }
+      }
+      FolderView(columns: 3) {
+        FolderItem("Desktop", icon: "kde.folder.desktop")
+        FolderItem("Documents", icon: "kde.folder.documents")
+        FolderItem("Downloads", icon: "kde.folder.downloads")
+        FolderItem("Music", icon: "kde.folder.music")
+        FolderItem("Pictures", icon: "kde.folder.pictures")
+        FolderItem("Public", icon: "kde.folder.public")
+        FolderItem("Templates", icon: "kde.folder.templates")
+        FolderItem("Videos", icon: "kde.folder.videos")
+      }
+    }
+    FolderSummary("8 folders")
+  }
+  .variant(.inactive)
+  .frame(width: 660, height: 500)
+  .position(x: 1096, y: 292)
+  BreezeWindow {
+    WindowDecoration("ridge_hike.py — Kate", icon: "kde.kate")
+    MenuBar {
+      MenuBarItem("File")
+      MenuBarItem("Edit")
+      MenuBarItem("Selection")
+      MenuBarItem("View")
+      MenuBarItem("Go")
+      MenuBarItem("Projects")
+      MenuBarItem("LSP Client")
+      MenuBarItem("Sessions")
+      MenuBarItem("Tools")
+      MenuBarItem("Settings")
+      MenuBarItem("Help")
+    }
+    ToolBar {
+      ToolButton("New", icon: "kde.symbol.new")
+      ToolButton("Open…", icon: "kde.symbol.open")
+      Separator()
+      ToolButton("Save", icon: "kde.symbol.save")
+      ToolButton("Save As…", icon: "kde.symbol.save.as")
+      Separator()
+      ToolButton("Undo", icon: "kde.symbol.undo")
+      ToolButton("Redo", icon: "kde.symbol.redo").disabled()
+    }
+    HStack(spacing: 0) {
+      ToolViewBar {
+        Image(systemName: "kde.symbol.documents")
+        Image(systemName: "kde.symbol.project")
+        Image(systemName: "kde.symbol.git")
+        Image(systemName: "kde.symbol.lsp")
+      }
+      TabWidget(selection: "ridge_hike.py") {
+        TabButton("ridge_hike.py") {
+          DocumentPath("trips/ridge_hike.py")
+          CodeEditor(language: "python", highlight: [10], code: """
+# Totals of the ridge hike, read from the day log.
+from csv import DictReader
+from pathlib import Path
+
+LOG = Path("trips/ridge_hike.csv")
+
+
+def read_days(path):
+    with path.open(newline="") as log:
+        return list(DictReader(log))
+
+
+def total(days, key):
+    # An empty cell counts as nothing.
+    return sum(float(day[key] or 0) for day in days)
+
+
+days = read_days(LOG)
+print(f"{len(days)} days")
+print(f"{total(days, 'km'):.1f} km")
+print(f"{total(days, 'climb'):.0f} m up")
+""")
+        }
+        TabButton("notes.md")
+      }
+    }
+    StatusBar {
+      ToolButton("Output", icon: "kde.symbol.output")
+      ToolButton("Diagnostics", icon: "kde.symbol.warning")
+      ToolButton("Search", icon: "kde.symbol.search")
+      ToolButton("Project", icon: "kde.symbol.project")
+      ToolButton("Terminal", icon: "kde.symbol.terminal")
+      Spacer()
+      Text("10:1")
+      Text("INSERT")
+      Text("en_US")
+      Text("Soft Tabs: 4")
+      Text("UTF-8")
+      Text("Python")
+    }
+  }
+  .frame(width: 860, height: 500)
+  .position(x: 850, y: 580)
+  FloatingPanel {
+    KickoffButton()
+    TaskButton("System Settings", icon: "kde.system.settings")
+    TaskButton("Discover", icon: "kde.discover")
+    TaskButton("Dolphin", icon: "kde.dolphin").variant(.running)
+    TaskButton("Kate", icon: "kde.kate").variant(.active)
+    TaskButton("KMail", icon: "kde.kmail").variant(.running)
+    Spacer()
+    SystemTray {
+      Image(systemName: "kde.symbol.volume")
+      Image(systemName: "kde.symbol.bluetooth")
+      Image(systemName: "kde.symbol.brightness")
+      Image(systemName: "kde.symbol.wired")
+      Image(systemName: "kde.symbol.up")
+    }
+    PanelClock("17:30", "23 Nov 2026")
+    ShowDesktopButton()
+  }
+}

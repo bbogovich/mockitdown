@@ -1,4 +1,4 @@
-// kde-plasma own elements: AbstractCard, Action, ActionButton, ActionTextField, ActionToolBar, ApplicationWindow, Avatar, Breadcrumb, BusyIndicator, Button, ButtonGroup, Card
+// kde-plasma own elements: AbstractCard, Action, ActionButton, ActionTextField, ActionToolBar, ApplicationWindow, Avatar, Breadcrumb, BreezeWindow, BusyIndicator, Button, ButtonGroup
 VStack(alignment: .leading, spacing: 12) {
   AbstractCard("Title") { Text("Content"); Button("Action") }
   Action("Label")
@@ -8,9 +8,9 @@ VStack(alignment: .leading, spacing: 12) {
   ApplicationWindow() { Text("Content"); Button("Action") }
   Avatar("Ana Lima")
   Breadcrumb(["One", "Two", "Three"])
+  BreezeWindow() { Text("Content"); Button("Action") }
   BusyIndicator("Label")
   Button("Label")
   ButtonGroup("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  Card("Title") { Text("Content"); Button("Action") }
 }
 .padding()

@@ -13,7 +13,7 @@
  "device": "desktop",
  "chrome": "kde",
  "group": "Desktop",
- "trademarks": "KDE and the K Desktop Environment logo are registered trademarks of KDE e.V.",
+ "trademarks": "KDE and the K Desktop Environment logo are registered trademarks of KDE e.V.; the Plasma logo and the icons of Dolphin, Kate, KMail, Discover, Konsole and System Settings are works of the KDE community.",
  "elements": [
   {
    "name": "AbstractCard",
@@ -122,6 +122,23 @@
    "own": true,
    "sample": "Breadcrumb([\"One\", \"Two\", \"Three\"])",
    "variants_sample": null
+  },
+  {
+   "name": "BreezeWindow",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [
+    "active",
+    "inactive"
+   ],
+   "doc": "An application's window on a PlasmaDesktop: BreezeWindow { WindowDecoration(…); ToolBar { … }; … }.frame(width:height:).position(x:y:) · .variant(.inactive) for a window without the focus",
+   "own": true,
+   "sample": "BreezeWindow() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { BreezeWindow() { Text(\"Content\"); Button(\"Action\") }.variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { BreezeWindow() { Text(\"Content\"); Button(\"Action\") }.variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "BusyIndicator",
@@ -299,6 +316,21 @@
    "variants_sample": null
   },
   {
+   "name": "DesktopFile",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "kde.folder"
+   },
+   "variants": [],
+   "doc": "An icon on the desktop with its name: DesktopFile(\"Trash\", icon: \"kde.trash\").position(x:y:)",
+   "own": true,
+   "sample": "DesktopFile(\"Trash\", icon: \"kde.trash\")",
+   "variants_sample": null
+  },
+  {
    "name": "DetailsView",
    "role": "table",
    "params": [],
@@ -357,6 +389,19 @@
    "variants_sample": null
   },
   {
+   "name": "DocumentPath",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The path over Kate's text: DocumentPath(\"trips/ridge_hike.py\")",
+   "own": true,
+   "sample": "DocumentPath(\"trips/ridge_hike.py\")",
+   "variants_sample": null
+  },
+  {
    "name": "DrawerAction",
    "role": "navitem",
    "params": [
@@ -370,6 +415,21 @@
    "variants_sample": null
   },
   {
+   "name": "FavoriteFolders",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "content": "Drop your favorite folders here…"
+   },
+   "variants": [],
+   "doc": "KMail's empty box of favourite folders",
+   "own": true,
+   "sample": "FavoriteFolders()",
+   "variants_sample": null
+  },
+  {
    "name": "FlexColumn",
    "role": "vstack",
    "params": [],
@@ -380,6 +440,75 @@
    "doc": "Kirigami.FlexColumn — a centred column of limited width",
    "own": true,
    "sample": "FlexColumn() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "FloatingPanel",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "Plasma 6's floating panel along the bottom of a PlasmaDesktop: FloatingPanel { KickoffButton(); TaskButton…; Spacer(); SystemTray { … }; PanelClock(…); ShowDesktopButton() }",
+   "own": true,
+   "sample": "FloatingPanel() {\n  KickoffButton()\n  TaskButton(\"Dolphin\", icon: \"kde.dolphin\").variant(.running)\n  Spacer()\n  PanelClock(\"17:30\", \"23 Nov 2026\")\n}\n.frame(width: 480)",
+   "variants_sample": null
+  },
+  {
+   "name": "FolderItem",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "kde.folder"
+   },
+   "variants": [],
+   "doc": "A folder or file of Dolphin, its icon over its name: FolderItem(\"Music\", icon: \"kde.folder.music\")",
+   "own": true,
+   "sample": "FolderItem(\"Music\", icon: \"kde.folder.music\")",
+   "variants_sample": null
+  },
+  {
+   "name": "FolderListHeader",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "title": "Name"
+   },
+   "variants": [],
+   "doc": "The heading of KMail's folder tree: FolderListHeader(\"Name\")",
+   "own": true,
+   "sample": "FolderListHeader()",
+   "variants_sample": null
+  },
+  {
+   "name": "FolderSummary",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Dolphin's small status bar in the lower left corner of the view: FolderSummary(\"8 folders\")",
+   "own": true,
+   "sample": "FolderSummary(\"8 folders\")",
+   "variants_sample": null
+  },
+  {
+   "name": "FolderView",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "columns": 3
+   },
+   "variants": [],
+   "doc": "Dolphin's icons view: FolderView(columns: 3) { FolderItem… }",
+   "own": true,
+   "sample": "FolderView() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
   },
   {
@@ -740,6 +869,179 @@
    "variants_sample": null
   },
   {
+   "name": "KdeLogo",
+   "role": "icon",
+   "params": [],
+   "defaults": {
+    "name": "kde.logo"
+   },
+   "variants": [],
+   "doc": "The KDE logo, drawn in the pack's own files; also Image(systemName: \"kde.logo\")",
+   "own": true,
+   "sample": "KdeLogo()",
+   "variants_sample": null
+  },
+  {
+   "name": "Kickoff",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The application launcher: Kickoff { KickoffHeader { … }; HStack { KickoffCategories { … }; KickoffGrid { … } }; KickoffFooter { … } }.frame(width: 655, height: 516).position(x:y:)",
+   "own": true,
+   "sample": "Kickoff() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "KickoffAction",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "action"
+   },
+   "variants": [],
+   "doc": "A tab or a session action at the foot of Kickoff: KickoffAction(\"Shut Down\", icon: \"kde.symbol.shut.down\")",
+   "own": true,
+   "sample": "KickoffAction(\"Shut Down\", icon: \"kde.symbol.shut.down\")",
+   "variants_sample": null
+  },
+  {
+   "name": "KickoffButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "icon": "plasma.logo",
+    "label": "Application Launcher",
+    "variant": "kickoff"
+   },
+   "variants": [],
+   "doc": "The application launcher's button with the Plasma logo, as Plasma ships it: KickoffButton() · .selected() while Kickoff is open · icon: \"kde.logo\" for the KDE logo",
+   "own": true,
+   "sample": "KickoffButton()",
+   "variants_sample": null
+  },
+  {
+   "name": "KickoffCategories",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The list at the left of Kickoff: KickoffCategories { KickoffCategory…; Separator(); KickoffCategory… }",
+   "own": true,
+   "sample": "KickoffCategories() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "KickoffCategory",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "category"
+   },
+   "variants": [],
+   "doc": "A category of applications: KickoffCategory(\"Office\", icon: \"kde.symbol.office\") · .selected()",
+   "own": true,
+   "sample": "KickoffCategory(\"Favorites\", icon: \"kde.symbol.favorites\").selected()",
+   "variants_sample": null
+  },
+  {
+   "name": "KickoffFooter",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The foot of Kickoff: KickoffFooter { KickoffAction(\"Applications\", …).selected(); …; Spacer(); KickoffAction(\"Sleep\", …) … }",
+   "own": true,
+   "sample": "KickoffFooter() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "KickoffGrid",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "columns": 4
+   },
+   "variants": [],
+   "doc": "The applications of a category: KickoffGrid(columns: 4) { KickoffItem… }",
+   "own": true,
+   "sample": "KickoffGrid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "KickoffHeader",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The top of Kickoff: KickoffHeader { KickoffUser(\"Nathan\"); KickoffSearch(); Image… }",
+   "own": true,
+   "sample": "KickoffHeader() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "KickoffItem",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "app"
+   },
+   "variants": [],
+   "doc": "An application in Kickoff, its icon over its name: KickoffItem(\"Dolphin\", icon: \"kde.dolphin\") · .selected()",
+   "own": true,
+   "sample": "KickoffItem(\"Dolphin\", icon: \"kde.dolphin\")",
+   "variants_sample": null
+  },
+  {
+   "name": "KickoffSearch",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "kde.symbol.search",
+    "title": "Search…"
+   },
+   "variants": [],
+   "doc": "Kickoff's search field",
+   "own": true,
+   "sample": "KickoffSearch()",
+   "variants_sample": null
+  },
+  {
+   "name": "KickoffUser",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "kde.user"
+   },
+   "variants": [],
+   "doc": "The user's picture and name in Kickoff",
+   "own": true,
+   "sample": "KickoffUser(\"Nathan\")",
+   "variants_sample": null
+  },
+  {
    "name": "LinkButton",
    "role": "link",
    "params": [
@@ -799,6 +1101,69 @@
    "doc": "Kirigami.LoadingPlaceholder",
    "own": true,
    "sample": "LoadingPlaceholder().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "MailBody",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The text of the message, its line breaks kept",
+   "own": true,
+   "sample": "MailBody(\"See you on Friday.\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MailFolder",
+   "role": "treeitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "icon": "kde.symbol.folder"
+   },
+   "variants": [
+    "read",
+    "unread"
+   ],
+   "doc": "A folder of KMail in a TreeView, its unread messages in blue: MailFolder(\"Inbox\", detail: \"(3)\").variant(.unread)",
+   "own": true,
+   "sample": "MailFolder(\"Inbox\", detail: \"(3)\").variant(.unread)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { MailFolder(\"Inbox\", detail: \"(3)\").variant(.unread).variant(\"read\"); Text(\"read\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MailFolder(\"Inbox\", detail: \"(3)\").variant(.unread).variant(\"unread\"); Text(\"unread\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "MailHeaderRow",
+   "role": "listitem",
+   "params": [
+    "title",
+    "detail"
+   ],
+   "defaults": {
+    "variant": "address"
+   },
+   "variants": [
+    "address",
+    "plain"
+   ],
+   "doc": "A header of the message: MailHeaderRow(\"From:\", \"Amara Osei <amara@example.org>\") · .variant(.plain) without the link's blue",
+   "own": true,
+   "sample": "MailHeaderRow(\"From:\", \"Amara Osei <amara@example.org>\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { MailHeaderRow(\"From:\", \"Amara Osei <amara@example.org>\").variant(\"address\"); Text(\"address\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MailHeaderRow(\"From:\", \"Amara Osei <amara@example.org>\").variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "MailSubject",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The subject over the message KMail shows: MailSubject(\"Ridge hike\")",
+   "own": true,
+   "sample": "MailSubject(\"Ridge hike\")",
    "variants_sample": null
   },
   {
@@ -911,6 +1276,26 @@
    "variants_sample": null
   },
   {
+   "name": "MessageRow",
+   "role": "listitem",
+   "params": [
+    "title",
+    "subtitle",
+    "detail"
+   ],
+   "defaults": {
+    "icon": "kde.symbol.mail.read"
+   },
+   "variants": [
+    "read",
+    "unread"
+   ],
+   "doc": "A message of KMail's list: MessageRow(\"Subject\", \"Sender <address>\", \"Monday 17:12\") · .variant(.unread) · .selected()",
+   "own": true,
+   "sample": "MessageRow(\"Ridge hike\", \"Amara Osei <amara@example.org>\", \"Today 17:12\").frame(width: 420)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { MessageRow(\"Ridge hike\", \"Amara Osei <amara@example.org>\", \"Today 17:12\").frame(width: 420).variant(\"read\"); Text(\"read\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MessageRow(\"Ridge hike\", \"Amara Osei <amara@example.org>\", \"Today 17:12\").frame(width: 420).variant(\"unread\"); Text(\"unread\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
    "name": "NavigationTabBar",
    "role": "tabs",
    "params": [],
@@ -1010,6 +1395,20 @@
    "variants_sample": null
   },
   {
+   "name": "PanelClock",
+   "role": "listitem",
+   "params": [
+    "title",
+    "subtitle"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Digital Clock of the panel, the time over the date: PanelClock(\"17:30\", \"23 Nov 2026\")",
+   "own": true,
+   "sample": "PanelClock(\"17:30\", \"23 Nov 2026\")",
+   "variants_sample": null
+  },
+  {
    "name": "PasswordField",
    "role": "textfield",
    "params": [
@@ -1069,6 +1468,45 @@
    "variants_sample": null
   },
   {
+   "name": "PlainMessageBar",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "content": "Plain Message"
+   },
+   "variants": [],
+   "doc": "The bar down the left of a plain-text message in KMail",
+   "own": true,
+   "sample": "PlainMessageBar()",
+   "variants_sample": null
+  },
+  {
+   "name": "PlasmaDesktop",
+   "role": "canvas",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Plasma desktop with its wallpaper: PlasmaDesktop { DesktopFile…; BreezeWindow…; Kickoff { … }; FloatingPanel { … } }, all but the panel placed with .position(x:y:)",
+   "own": true,
+   "sample": "PlasmaDesktop() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "PlasmaLogo",
+   "role": "icon",
+   "params": [],
+   "defaults": {
+    "name": "plasma.logo"
+   },
+   "variants": [],
+   "doc": "The Plasma logo in the current text colour, three dots and a chevron; also Image(systemName: \"plasma.logo\")",
+   "own": true,
+   "sample": "PlasmaLogo()",
+   "variants_sample": null
+  },
+  {
    "name": "PlasmaPanel",
    "role": "toolbar",
    "params": [],
@@ -1120,6 +1558,22 @@
    "doc": "Kirigami.PromptDialog(\"Delete file?\", subtitle: \"…\", buttons: [\"Delete\", \"Cancel\"], destructive: \"Delete\")",
    "own": true,
    "sample": "PromptDialog(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "QuickSearch",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "kde.symbol.filter",
+    "title": "Search… <Alt+Q>"
+   },
+   "variants": [],
+   "doc": "KMail's search field over the message list",
+   "own": true,
+   "sample": "QuickSearch().frame(width: 360)",
    "variants_sample": null
   },
   {
@@ -1257,6 +1711,23 @@
    "variants_sample": null
   },
   {
+   "name": "ShowDesktopButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "icon": "kde.symbol.desktop",
+    "label": "Peek at Desktop",
+    "variant": "peek"
+   },
+   "variants": [],
+   "doc": "The Peek at Desktop button at the end of the panel",
+   "own": true,
+   "sample": "ShowDesktopButton()",
+   "variants_sample": null
+  },
+  {
    "name": "Slider",
    "role": "slider",
    "params": [
@@ -1387,6 +1858,17 @@
    "variants_sample": null
   },
   {
+   "name": "SystemTray",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The status icons of the panel: SystemTray { Image(systemName: \"kde.symbol.volume\") … }",
+   "own": true,
+   "sample": "SystemTray() {\n  Image(systemName: \"kde.symbol.volume\")\n  Image(systemName: \"kde.symbol.wired\")\n  Image(systemName: \"kde.symbol.up\")\n}",
+   "variants_sample": null
+  },
+  {
    "name": "TabBar",
    "role": "tabs",
    "params": [],
@@ -1436,6 +1918,25 @@
    "own": true,
    "sample": "TableView(columns: [\"Name\", \"Status\"], rows: [[\"Ana Lima\", \"Active\"], [\"Ben Okafor\", \"Away\"]])",
    "variants_sample": null
+  },
+  {
+   "name": "TaskButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "pinned"
+   },
+   "variants": [
+    "pinned",
+    "running",
+    "active"
+   ],
+   "doc": "An application in the panel's Icons-Only Task Manager: TaskButton(\"Dolphin\", icon: \"kde.dolphin\") · .variant(.running) · .variant(.active) for the window with the focus",
+   "own": true,
+   "sample": "TaskButton(\"Dolphin\", icon: \"kde.dolphin\").variant(.running)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TaskButton(\"Dolphin\", icon: \"kde.dolphin\").variant(.running).variant(\"pinned\"); Text(\"pinned\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TaskButton(\"Dolphin\", icon: \"kde.dolphin\").variant(.running).variant(\"running\"); Text(\"running\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TaskButton(\"Dolphin\", icon: \"kde.dolphin\").variant(.running).variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "TextArea",
@@ -1505,6 +2006,17 @@
    "variants_sample": null
   },
   {
+   "name": "ToolViewBar",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The buttons of Kate's tool views down the left edge: ToolViewBar { Image(systemName: \"kde.symbol.documents\") … }",
+   "own": true,
+   "sample": "ToolViewBar() {\n  Image(systemName: \"kde.symbol.documents\")\n  Image(systemName: \"kde.symbol.project\")\n}",
+   "variants_sample": null
+  },
+  {
    "name": "TreeView",
    "role": "tree",
    "params": [],
@@ -1553,6 +2065,19 @@
    "doc": "KUrlNavigator — same as Breadcrumb",
    "own": true,
    "sample": "UrlNavigator([\"One\", \"Two\", \"Three\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "WindowDecoration",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The title bar of a BreezeWindow with its icon, title and the minimize, maximize and close buttons: WindowDecoration(\"Home — Dolphin\", icon: \"kde.dolphin\")",
+   "own": true,
+   "sample": "WindowDecoration(\"Home — Dolphin\", icon: \"kde.dolphin\").frame(width: 420)",
    "variants_sample": null
   },
   {

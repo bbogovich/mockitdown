@@ -1,16 +1,16 @@
-// kde-plasma own elements: SwipeListItem, Switch, SwitchDelegate, SystemMonitorSensor, TabBar, TabButton, TabWidget, TableView, TextArea, TextField, ToolBar, ToolButton
+// kde-plasma own elements: Page, PageRow, PanelClock, PasswordField, PlaceholderMessage, PlacesItem, PlacesPanel, PlainMessageBar, PlasmaDesktop, PlasmaLogo, PlasmaPanel, Plasmoid
 VStack(alignment: .leading, spacing: 12) {
-  SwipeListItem("Title")
-  Switch("Label")
-  SwitchDelegate("Label")
-  SystemMonitorSensor("Label", 60)
-  TabBar() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { TabButton("Inbox") { Text("Inbox content") }; TabButton("Archive") { Text("Archive content") } }
-  TabWidget() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TableView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
-  TextArea("Text")
-  TextField("Placeholder")
-  ToolBar() { Button("Save"); Button("Share") }
-  ToolButton("Label")
+  Page("Title") { Text("Content"); Button("Action") }
+  PageRow() { Text("Content"); Button("Action") }
+  PanelClock("17:30", "23 Nov 2026")
+  PasswordField("Placeholder")
+  PlaceholderMessage("Title")
+  PlacesItem("Label")
+  PlacesPanel("Title") { Text("Content"); Button("Action") }
+  PlainMessageBar()
+  PlasmaDesktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+  PlasmaLogo()
+  PlasmaPanel() { Button("Save"); Button("Share") }
+  Plasmoid("Title") { Text("Content"); Button("Action") }
 }
 .padding()

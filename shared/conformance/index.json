@@ -1241,6 +1241,18 @@
       "area": "pack"
     },
     {
+      "name": "pack-kde-plasma-own-11",
+      "area": "pack"
+    },
+    {
+      "name": "pack-kde-plasma-own-12",
+      "area": "pack"
+    },
+    {
+      "name": "pack-kde-plasma-own-13",
+      "area": "pack"
+    },
+    {
       "name": "pack-lcars-own-1",
       "area": "pack"
     },
@@ -2059,6 +2071,10 @@
     {
       "name": "gtk-screen",
       "area": "gtk"
+    },
+    {
+      "name": "kde-plasma-screen",
+      "area": "kde"
     },
     {
       "name": "cde-screen",

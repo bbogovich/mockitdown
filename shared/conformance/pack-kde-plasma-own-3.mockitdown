@@ -1,16 +1,22 @@
-// kde-plasma own elements: DrawerAction, FlexColumn, FormButtonDelegate, FormCard, FormCardPage, FormCheckDelegate, FormComboBoxDelegate, FormDelegateSeparator, FormHeader, FormLayout, FormRow, FormSection
+// kde-plasma own elements: Dialog, DockWidget, DocumentPath, DrawerAction, FavoriteFolders, FlexColumn, FloatingPanel, FolderItem, FolderListHeader, FolderSummary, FolderView, FormButtonDelegate
 VStack(alignment: .leading, spacing: 12) {
+  Dialog("Title") { Text("Content"); Button("Action") }
+  DockWidget("Title") { Text("Content"); Button("Action") }
+  DocumentPath("trips/ridge_hike.py")
   DrawerAction("Label")
+  FavoriteFolders()
   FlexColumn() { Text("Content"); Button("Action") }
+  FloatingPanel() {
+  KickoffButton()
+  TaskButton("Dolphin", icon: "kde.dolphin").variant(.running)
+  Spacer()
+  PanelClock("17:30", "23 Nov 2026")
+}
+.frame(width: 480)
+  FolderItem("Music", icon: "kde.folder.music")
+  FolderListHeader()
+  FolderSummary("8 folders")
+  FolderView() { Text("Content"); Button("Action") }
   FormButtonDelegate("Title")
-  FormCard("Title") { Text("Content"); Button("Action") }
-  FormCardPage("Title") { Text("Content"); Button("Action") }
-  FormCheckDelegate("Label")
-  FormComboBoxDelegate("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  FormDelegateSeparator()
-  FormHeader("Content")
-  FormLayout() { TextField("Name"); Toggle("Notifications", isOn: true) }
-  FormRow("Label") { Text("Content"); Button("Action") }
-  FormSection("Title") { Text("First item"); Text("Second item") }
 }
 .padding()
