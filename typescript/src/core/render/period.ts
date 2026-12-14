@@ -9,7 +9,8 @@
  * Pictures: `dither-1bit` and `dither-palette` keep the `<img>` and filter it through an SVG filter the
  * figure carries (an ordered 4 × 4 Bayer dither, then each channel reduced to the palette's levels: the
  * darkest and lightest palette colours for 1-bit, the palette's distinct channel values otherwise; a 1-bit
- * dither, or a palette of greys only, dithers the picture's grey);
+ * dither, or a palette of greys only, dithers the picture's grey). Each channel is dithered by the step between
+ * its own levels, as if they were evenly spaced, so a channel with few levels gets a stronger pattern (#156);
  * `placeholder` replaces the picture by an outlined frame holding its label; `photo` changes nothing.
  */
 
@@ -71,11 +72,31 @@ function levels(palette: string[], kind: string): number[][] {
   return [0, 1, 2].map((i) => [...new Set(rgb.map((c) => c[i]!))].sort((a, b) => a - b).map((v) => v / 255));
 }
 
+/**
+ * The primitive scaling the Bayer tile per channel ("" where all channels share a step), and the largest step.
+ *
+ * The sum adds one amplitude to all channels, so it adds the largest step, and the tile's channels with more
+ * levels are first drawn in towards the middle grey, which the sum leaves alone: `r × tile + (1 - r) / 2`
+ * stays within 0 to 1, and the opaque tile has no premultiplied alpha to mind. A channel with one level shows
+ * that level whatever is added, so it takes the largest step as it is.
+ */
+function stepsOf(lv: number[][]): [string, number] {
+  const counts = lv.map((l) => l.length);
+  const several = counts.filter((n) => n > 1);
+  const fewest = several.length ? Math.min(...several) : 2;
+  const step = 1 / (fewest - 1);
+  if (counts.every((n) => n === 1 || n === fewest)) return ["", step];
+  const rows = counts.map((n, i) => {
+    const scale = n > 1 ? (fewest - 1) / (n - 1) : 1;
+    return [...[0, 1, 2, 3].map((j) => (j === i ? num(scale) : "0")), num((1 - scale) / 2)].join(" ");
+  });
+  return [`<feColorMatrix in="tile" type="matrix" values="${[...rows, "0 0 0 1 0"].join(" ")}" result="steps"/>`, step];
+}
+
 /** The `<filter>` drawing a picture as `kind` says with the colours of `palette`. */
 export function filterSvg(fid: string, palette: string[] | null, kind: string): string {
   const lv = levels(palette ?? [], kind);
-  const n = Math.max(2, ...lv.map((l) => l.length));
-  const step = 1 / (n - 1);
+  const [steps, step] = stepsOf(lv);
   const greysOnly = !!palette?.length && palette.every((c) => new Set(channels(c)).size === 1);
   const greyM = kind === "dither-1bit" || greysOnly
     ? '<feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 '
@@ -85,8 +106,8 @@ export function filterSvg(fid: string, palette: string[] | null, kind: string): 
   const funcs = ["R", "G", "B"].map((ch, i) => `<feFunc${ch} type="discrete" tableValues="${lv[i]!.map(num).join(" ")}"/>`).join("");
   return `<filter id="${esc(fid)}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
     + `<feImage href="${BAYER_URI}" x="0" y="0" width="4" height="4" result="bayer"/>`
-    + `<feTile in="bayer" result="tile"/>${greyM}`
-    + `<feComposite in="${src}" in2="tile" operator="arithmetic" k1="0" k2="1" k3="${num(step)}" `
+    + `<feTile in="bayer" result="tile"/>${steps}${greyM}`
+    + `<feComposite in="${src}" in2="${steps ? "steps" : "tile"}" operator="arithmetic" k1="0" k2="1" k3="${num(step)}" `
     + `k4="${num(-step / 2)}" result="sum"/>`
     + `<feComponentTransfer in="sum" result="reduced">${funcs}</feComponentTransfer>`
     + '<feComposite in="reduced" in2="SourceGraphic" operator="in"/></filter>';

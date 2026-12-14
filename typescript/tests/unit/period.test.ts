@@ -3,9 +3,10 @@
 // own-icon fallback and a 1-bit dither; a text fallback and photographs) and win1, the first shipped
 // pack with a period (EGA palette, its own icons, a palette dither).
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { filterSvg, num } from "../../dist/core/render/period.js";
 import { REPO, setup } from "./helpers.js";
 
 const core = setup();
@@ -134,4 +135,69 @@ test("the pack's stylesheet names the picture filter of each appearance", () => 
   assert.ok(css.includes("--mkd-imagery:url(#mkd-imagery-win1-light);"));
   assert.ok(css.includes("--mkd-imagery:url(#mkd-imagery-win1-dark);"));
   assert.ok(!core.tokenCss(core.registry.get("base")).includes("--mkd-imagery"));
+});
+
+// Each channel is dithered by the step between its own levels (C10, #156): DitherAmplitudeTests of test_period.py.
+const steps = (svg: string): string | null => /<feColorMatrix in="tile" type="matrix" values="([^"]+)" result="steps"\/>/.exec(svg)?.[1] ?? null;
+const sum = (svg: string): string => /<feComposite (in="\S+" in2="\S+") operator="arithmetic" k1="0" k2="1" (k3="\S+" k4="\S+")/.exec(svg)!.slice(1).join(" ");
+
+test("C10: a palette with uneven numbers of levels scales the tile per channel", () => {
+  const svg = filterSvg("f", ["#000000", "#ff5580", "#ffaaff", "#00ff80"], "dither-palette"); // 2, 4 and 3 levels
+  assert.equal(steps(svg), "1 0 0 0 0 0 0.3333 0 0 0.3333 0 0 0.5 0 0.25 0 0 0 1 0");
+  assert.equal(sum(svg), 'in="SourceGraphic" in2="steps" k3="1" k4="-0.5"');
+  assert.equal(svg.split("feColorMatrix").length, 2);
+});
+
+test("C10: every shipped dither adds each channel's own step, centred on the picture's value", () => {
+  const packs = join(REPO, "shared", "packs");
+  const uneven = new Set<string>();
+  for (const id of readdirSync(packs).sort()) {
+    const file = join(packs, id, "pack.json");
+    if (!existsSync(file)) continue;
+    const { period } = JSON.parse(readFileSync(file, "utf8"));
+    if (!period || !period.imagery.startsWith("dither")) continue;
+    for (const mode of ["light", "dark"]) {
+      const palette = Array.isArray(period.palette) ? period.palette : period.palette[mode];
+      const svg = filterSvg("f", palette.map((c: string) => c.toLowerCase()), period.imagery);
+      const counts = [...svg.matchAll(/tableValues="([^"]+)"/g)].map((m) => m[1]!.split(" ").length);
+      const m = steps(svg);
+      const v = m ? m.split(" ").map(Number) : [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
+      const [k3, k4] = /k3="(\S+)" k4="(\S+)"/.exec(svg)!.slice(1).map(Number) as [number, number];
+      counts.forEach((n, i) => {
+        const r = v[6 * i]!;
+        assert.ok(Math.abs(k3 * r - 1 / (n - 1)) < 2e-4, `${id} ${mode} ${"RGB"[i]} amplitude`);
+        assert.ok(Math.abs(k3 * (r / 2 + v[5 * i + 4]!) + k4) < 2e-4, `${id} ${mode} ${"RGB"[i]} middle`);
+      });
+      assert.equal(m !== null, new Set(counts).size > 1, `${id} ${mode}`);
+      if (m) uneven.add(id);
+    }
+  }
+  assert.deepEqual([...uneven], ["amiga", "cde", "gsos", "news", "riscos", "win95"]);
+});
+
+test("C10: the same number of levels in every channel, greys and 1-bit keep one amplitude", () => {
+  for (const [palette, kind, expected] of [
+    [["#000000", "#808080", "#ffff00", "#0000ff"], "dither-palette", 'in="SourceGraphic" in2="tile" k3="0.5" k4="-0.25"'],
+    [["#000000", "#555555", "#aaaaaa", "#ffffff"], "dither-palette", 'in="src" in2="tile" k3="0.3333" k4="-0.1667"'],
+    [["#000000", "#ff5580", "#ffaaff", "#ffffff"], "dither-1bit", 'in="src" in2="tile" k3="1" k4="-0.5"'],
+  ] as [string[], string, string][]) {
+    const svg = filterSvg("f", palette, kind);
+    assert.equal(steps(svg), null);
+    assert.equal(sum(svg), expected);
+  }
+});
+
+test("C10: a channel with one level shows it whatever is added", () => {
+  const svg = filterSvg("f", ["#400000", "#4080ff", "#40ff80"], "dither-palette");
+  assert.equal(steps(svg), null);
+  assert.equal(sum(svg), 'in="SourceGraphic" in2="tile" k3="0.5" k4="-0.25"');
+  assert.ok(svg.includes('<feFuncR type="discrete" tableValues="0.251"/>'));
+  assert.equal(sum(filterSvg("f", ["#336699"], "dither-palette")), 'in="SourceGraphic" in2="tile" k3="1" k4="-0.5"');
+  assert.equal(steps(filterSvg("f", ["#400000", "#4080ff", "#40ffff"], "dither-palette")),
+    "1 0 0 0 0 0 0.5 0 0 0.25 0 0 1 0 0 0 0 0 1 0");
+});
+
+test("the filter's numbers round half away from zero", () => {
+  assert.deepEqual([0.03125, -0.03125, 0.09375, 1 / 3, 0.5, -0.00001, 1].map(num),
+    ["0.0313", "-0.0313", "0.0938", "0.3333", "0.5", "0", "1"]);
 });

@@ -10,13 +10,15 @@ both produce the same markup (the conformance corpus holds cases of every rule).
 Pictures: ``dither-1bit`` and ``dither-palette`` keep the ``<img>`` and filter it through an SVG filter the
 figure carries (an ordered 4 × 4 Bayer dither, then each channel reduced to the palette's levels: the
 darkest and lightest palette colours for 1-bit, the palette's distinct channel values otherwise; a 1-bit
-dither, or a palette of greys only, dithers the picture's grey);
+dither, or a palette of greys only, dithers the picture's grey). Each channel is dithered by the step between
+its own levels, as if they were evenly spaced, so a channel with few levels gets a stronger pattern (#156);
 ``placeholder`` replaces the picture by an outlined frame holding its label; ``photo`` changes nothing.
 """
 
 from __future__ import annotations
 
 import re
+from decimal import ROUND_HALF_UP, Decimal
 
 from .. import icons
 from ._util import esc
@@ -43,8 +45,9 @@ BAYER_URI = _bayer_uri()
 
 
 def num(x: float) -> str:
-    """A number for the filter's attributes: at most four decimals, no trailing zeros."""
-    text = f"{x:.4f}".rstrip("0").rstrip(".")
+    """A number for the filter's attributes: at most four decimals, half away from zero as JavaScript's
+    ``toFixed`` rounds, no trailing zeros."""
+    text = str(Decimal(x).quantize(Decimal("0.0001"), ROUND_HALF_UP)).rstrip("0").rstrip(".")
     return "0" if text in ("", "-0") else text
 
 
@@ -86,21 +89,40 @@ def _levels(palette: list[str], kind: str) -> list[list[float]]:
     return [[v / 255 for v in sorted({c[i] for c in rgb})] for i in range(3)]
 
 
+def _steps(levels: list[list[float]]) -> tuple[str, float]:
+    """The primitive scaling the Bayer tile per channel ("" where all channels share a step), and the largest step.
+
+    The sum adds one amplitude to all channels, so it adds the largest step, and the tile's channels with more
+    levels are first drawn in towards the middle grey, which the sum leaves alone: ``r × tile + (1 - r) / 2``
+    stays within 0 to 1, and the opaque tile has no premultiplied alpha to mind. A channel with one level shows
+    that level whatever is added, so it takes the largest step as it is.
+    """
+    counts = [len(lv) for lv in levels]
+    fewest = min((n for n in counts if n > 1), default=2)
+    if all(n in (1, fewest) for n in counts):
+        return "", 1 / (fewest - 1)
+    rows = []
+    for i, n in enumerate(counts):
+        scale = (fewest - 1) / (n - 1) if n > 1 else 1
+        rows.append([num(scale) if j == i else "0" for j in range(4)] + [num((1 - scale) / 2)])
+    values = " ".join(" ".join(row) for row in [*rows, ["0", "0", "0", "1", "0"]])
+    return f'<feColorMatrix in="tile" type="matrix" values="{values}" result="steps"/>', 1 / (fewest - 1)
+
+
 def filter_svg(fid: str, palette: list[str] | None, kind: str) -> str:
     """The ``<filter>`` drawing a picture as ``kind`` says with the colours of ``palette``."""
     levels = _levels(palette or [], kind)
-    n = max(2, max(len(lv) for lv in levels))
-    step = 1 / (n - 1)
+    steps, step = _steps(levels)
     greys_only = bool(palette) and all(len(set(_channels(c))) == 1 for c in palette)
     grey = ('<feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 '
             '0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>') if kind == "dither-1bit" or greys_only else ""
-    src = "src" if grey else "SourceGraphic"
+    src, tile = "src" if grey else "SourceGraphic", "steps" if steps else "tile"
     funcs = "".join(f'<feFunc{ch} type="discrete" tableValues="{" ".join(num(x) for x in lv)}"/>'
                     for ch, lv in zip("RGB", levels))
     return (f'<filter id="{esc(fid)}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">'
             f'<feImage href="{BAYER_URI}" x="0" y="0" width="4" height="4" result="bayer"/>'
-            f'<feTile in="bayer" result="tile"/>{grey}'
-            f'<feComposite in="{src}" in2="tile" operator="arithmetic" k1="0" k2="1" k3="{num(step)}" '
+            f'<feTile in="bayer" result="tile"/>{steps}{grey}'
+            f'<feComposite in="{src}" in2="{tile}" operator="arithmetic" k1="0" k2="1" k3="{num(step)}" '
             f'k4="{num(-step / 2)}" result="sum"/>'
             f'<feComponentTransfer in="sum" result="reduced">{funcs}</feComponentTransfer>'
             f'<feComposite in="reduced" in2="SourceGraphic" operator="in"/></filter>')

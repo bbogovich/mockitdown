@@ -254,5 +254,89 @@ class PeriodRenderingTests(unittest.TestCase):
         self.assertNotIn("--mkd-imagery", token_css(registry().get("base")))
 
 
+class DitherAmplitudeTests(unittest.TestCase):
+    """C10: each channel is dithered by the step between its own levels (#156)."""
+
+    GREY = ('<feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 '
+            '0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>')
+
+    @staticmethod
+    def filter(palette, kind="dither-palette"):
+        from mockitdown.render.period import filter_svg
+        return filter_svg("f", palette, kind)
+
+    @staticmethod
+    def one_step(src: str, k3: str, k4: str, levels: str, grey: str = "") -> str:
+        """The filter adding one amplitude to all channels, every channel with the same levels."""
+        from mockitdown.render.period import BAYER_URI
+        funcs = "".join(f'<feFunc{ch} type="discrete" tableValues="{levels}"/>' for ch in "RGB")
+        return ('<filter id="f" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">'
+                f'<feImage href="{BAYER_URI}" x="0" y="0" width="4" height="4" result="bayer"/>'
+                f'<feTile in="bayer" result="tile"/>{grey}'
+                f'<feComposite in="{src}" in2="tile" operator="arithmetic" k1="0" k2="1" k3="{k3}" k4="{k4}" '
+                f'result="sum"/><feComponentTransfer in="sum" result="reduced">{funcs}</feComponentTransfer>'
+                '<feComposite in="reduced" in2="SourceGraphic" operator="in"/></filter>')
+
+    @staticmethod
+    def added(svg: str) -> list[tuple[float, float]]:
+        """Per channel, what the filter adds to the picture: the amplitude, and the sum at the tile's middle."""
+        k3, k4 = (float(x) for x in re.search(r'k3="([^"]+)" k4="([^"]+)"', svg).groups())
+        m = re.search(r'<feColorMatrix in="tile" type="matrix" values="([^"]+)"', svg)
+        v = [float(x) for x in m.group(1).split()] if m else [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]
+        return [(k3 * v[6 * i], k3 * (v[6 * i] / 2 + v[5 * i + 4]) + k4) for i in range(3)]
+
+    def test_uneven_palette(self):
+        red2_green4_blue3 = ["#000000", "#ff5580", "#ffaaff", "#00ff80"]
+        svg = self.filter(red2_green4_blue3)
+        self.assertIn('<feTile in="bayer" result="tile"/><feColorMatrix in="tile" type="matrix" '
+                      'values="1 0 0 0 0 0 0.3333 0 0 0.3333 0 0 0.5 0 0.25 0 0 0 1 0" result="steps"/>'
+                      '<feComposite in="SourceGraphic" in2="steps" operator="arithmetic" k1="0" k2="1" k3="1" k4="-0.5"',
+                      svg)
+        self.assertEqual(svg.count("feColorMatrix"), 1)
+
+    def test_every_shipped_dither(self):
+        from mockitdown.render.period import filter_svg, imagery, palette_for
+        uneven = set()
+        for f in sorted(PACKS.glob("*/pack.json")):
+            period = json.loads(f.read_text(encoding="utf-8")).get("period")
+            kind = imagery(period)
+            if not kind.startswith("dither"):
+                continue
+            for mode in ("light", "dark"):
+                with self.subTest(pack=f.parent.name, mode=mode):
+                    svg = filter_svg("f", palette_for(period, mode), kind)
+                    counts = [len(t.split()) for t in re.findall(r'tableValues="([^"]+)"', svg)]
+                    for n, (amplitude, middle) in zip(counts, self.added(svg), strict=True):
+                        self.assertAlmostEqual(amplitude, 1 / (n - 1), delta=2e-4)
+                        self.assertAlmostEqual(middle, 0, delta=2e-4)
+                    self.assertEqual(len(set(counts)) > 1, 'result="steps"' in svg)
+                    if len(set(counts)) > 1:
+                        uneven.add(f.parent.name)
+        self.assertEqual(uneven, {"amiga", "cde", "gsos", "news", "riscos", "win95"})
+
+    def test_even_palettes_keep_one_amplitude(self):
+        self.assertEqual(self.filter(["#000000", "#808080", "#ffff00", "#0000ff"]),
+                         self.one_step("SourceGraphic", "0.5", "-0.25", "0 0.502 1"))
+        self.assertEqual(self.filter(["#000000", "#555555", "#aaaaaa", "#ffffff"]),
+                         self.one_step("src", "0.3333", "-0.1667", "0 0.3333 0.6667 1", self.GREY))
+        # a 1-bit dither has two levels per channel, however many the palette has
+        self.assertEqual(self.filter(["#000000", "#ff5580", "#ffaaff", "#ffffff"], "dither-1bit"),
+                         self.one_step("src", "1", "-0.5", "0 1", self.GREY))
+
+    def test_one_level_in_a_channel(self):  # it shows that level whatever is added to it
+        svg = self.filter(["#400000", "#4080ff", "#40ff80"])
+        self.assertNotIn("feColorMatrix", svg)
+        self.assertIn('k3="0.5" k4="-0.25"', svg)
+        self.assertIn('<feFuncR type="discrete" tableValues="0.251"/>', svg)
+        self.assertIn('k3="1" k4="-0.5"', self.filter(["#336699"]))
+        mixed = self.filter(["#400000", "#4080ff", "#40ffff"])  # 1, 3 and 2 levels
+        self.assertIn('values="1 0 0 0 0 0 0.5 0 0 0.25 0 0 1 0 0 0 0 0 1 0"', mixed)
+
+    def test_numbers_round_as_in_typescript(self):  # half away from zero, as Number.prototype.toFixed
+        from mockitdown.render.period import num
+        self.assertEqual([num(x) for x in (0.03125, -0.03125, 0.09375, 1 / 3, 0.5, -0.00001, 1)],
+                         ["0.0313", "-0.0313", "0.0938", "0.3333", "0.5", "0", "1"])
+
+
 if __name__ == "__main__":
     unittest.main()

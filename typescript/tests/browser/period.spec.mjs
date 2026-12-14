@@ -6,6 +6,7 @@
 // is shown unfiltered unless `imagery` is `photo` (C3). Step 3: a segmented picker, a toggle, a search
 // field and a toast render as the pack's nearest controls (C5): radio buttons with no track, a check box
 // with no knob, a field with no magnifier, and a message box centred in the screen rather than floating.
+// Step 4: the dither of a picture, counted in the pixels, channel by channel (C10).
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { open, renderPack } from "./gallery-helpers.mjs";
@@ -184,6 +185,59 @@ for (const [pack, period] of PERIOD) {
     for (const w of found.toast.border) expect(w).toBeGreaterThan(0);
     expect(found.toast.dx).toBeLessThan(2);
     expect(found.toast.dy).toBeLessThan(2);
+    expect(errors).toEqual([]);
+  });
+}
+
+// Step 4 (C10, #156): what the filter draws, counted in the pixels. A picture of flat patches, one value of one
+// channel each, is shown in the pack: between two levels a patch is a mix of both, in every channel alike.
+for (const [pack, counts] of [["news", [5, 9, 5]], ["amiga", [2, 4, 3]], ["win1", [4, 4, 4]]]) {
+  test(`TC-1 step 4: ${pack} dithers each colour channel by its own step (C10)`, async ({ page }) => {
+    const errors = await open(page, `#pack=${pack}`);
+    const N = 64;
+    const box = await page.evaluate(async ([id, n]) => {
+      const rects = [0, 1, 2].flatMap((ch) => Array.from({ length: n }, (_, i) => {
+        const rgb = [0, 1, 2].map((c) => (c === ch ? Math.round((i + 0.5) * 255 / n) : 0));
+        return `<rect x="${i * 8}" y="${ch * 8}" width="8" height="8" fill="rgb(${rgb})"/>`;
+      })).join("");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n * 8}" height="24" shape-rendering="crispEdges">${rects}</svg>`;
+      const m = document.createElement("mockitdown-mockup");
+      m.setAttribute("pack", id);
+      m.setAttribute("device", "fit");
+      const script = document.createElement("script");
+      script.type = "text/mockitdown";
+      script.textContent = `Image("data:image/svg+xml;base64,${btoa(svg)}", alt: "Patches").frame(width: ${n * 8}, height: 24)`;
+      m.append(script);
+      m.style.cssText = "position:absolute;left:0;top:0;width:800px";
+      document.body.replaceChildren(m); // nothing else of the page is needed
+      await m.rendered;
+      const img = m.shadowRoot.querySelector("img");
+      await img.decode();
+      const r = img.getBoundingClientRect();
+      m.style.left = `${100 - r.x}px`; // the patches on whole pixels
+      m.style.top = `${100 - r.y}px`;
+      const at = img.getBoundingClientRect();
+      return { x: Math.round(at.x), y: Math.round(at.y), width: at.width, height: at.height };
+    }, [pack, N]);
+    expect([box.width, box.height]).toEqual([N * 8, 24]);
+    const png = (await page.screenshot({ clip: box })).toString("base64");
+    const patches = await page.evaluate(async ([data, n]) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${data}`;
+      await img.decode();
+      const canvas = Object.assign(document.createElement("canvas"), { width: img.width, height: img.height });
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      return [0, 1, 2].map((ch) => Array.from({ length: n }, (_, i) => {
+        const d = ctx.getImageData(i * 8, ch * 8, 8, 8).data;
+        return [...new Set(Array.from({ length: 64 }, (_v, k) => d[k * 4 + ch]))];
+      }));
+    }, [png, N]);
+    patches.forEach((values, ch) => {
+      expect(new Set(values.flat()).size, `${"RGB"[ch]} levels`).toBe(counts[ch]);
+      const mixed = values.filter((v) => v.length > 1).length / N;
+      expect(mixed, `${"RGB"[ch]}: the share of values drawn as a mix`).toBeGreaterThan(0.75);
+    });
     expect(errors).toEqual([]);
   });
 }
