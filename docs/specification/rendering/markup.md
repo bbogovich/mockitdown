@@ -1,8 +1,8 @@
 ---
 title: "Rendering: markup"
-spec_version: 0.15.2
+spec_version: 0.24.4
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: REND.1
 ---
 
@@ -393,11 +393,17 @@ SwiftUI fits a circle into its frame and draws an ellipse as an ellipse; neither
 
 As built, the circle's frame is laid out at its full size and the circle itself is drawn inside it, centred, at the shorter side; a stroke or shadow on a circle therefore follows the circle (C5), and the pencil-drawn Sketch pack draws its stroke and hatching on that circle instead of wobbling the outline. A `Capsule` keeps a very large corner radius, which the browser reduces to exactly half the shorter side. `.clipShape(Circle())` on content that is not square still clips to a capsule; R-REND-014 does not cover it.
 
+A shape stands where SwiftUI puts it (C7, C8). Before #157 the base stylesheet stretched every shape across its stack, which for a shape with a length of its own means the start: a framed circle in a taller `ZStack` or `HStack` stood at the top, and one in a wider `VStack` at the leading edge. In a `ZStack` a shape without a width was 8 points wide instead of as wide as the stack, and a shape framed on one axis did not grow along its stack. A largest size (`maxHeight: 40`) is not a length of C7: the shape fills up to it and stands at the start of the rest.
+
 **Re-checked at specification 0.10.6.** A-REND-1 and A-WEB-1 were revised as built by the behaviour-preserving renderer split (#48, #49), and the gallery test cases only renamed their files (#50); no obligation here changed.
 
 **R-REND-014.TC-1 — Circle in a wide frame**
 
 Python and TypeScript render tests plus a browser box check: V1 in every shipped pack (computed `border-radius` of the ellipse is 50%, the circle's box square), and the ellipse, capsule and rounded rectangle cases; a stroked circle keeps its stroke on the circle (C5), and an ellipse given to `.background(_, in:)` has 50% radii (C6).
+
+**R-REND-014.TC-2 — A framed shape in a larger stack**
+
+In a browser, in a stack of 200 × 100 points: each of `Circle`, `Ellipse`, `Capsule`, `Rectangle` and `RoundedRectangle`, without a frame, with a width, with a height and with both, in a `ZStack` (default, top leading, top, bottom, bottom trailing), an `HStack` (default, top, bottom) and a `VStack` (default, leading, trailing). On each axis the shape's box has the frame's length at the place the alignment gives, or the stack's whole length; also with `maxWidth: .infinity` and a height, an `.offset` and a callout. In every shipped pack the same for a `Circle` and a `Rectangle` in the default stacks and a bottom trailing `ZStack`. Python and TypeScript unit: a shape framed on one axis has that length and no `flex` inline.
 
 **Realizes.** F-8
 
@@ -409,6 +415,8 @@ Python and TypeScript render tests plus a browser box check: V1 in every shipped
 | C4 | Packs MUST NOT override the geometry of C1–C3; a pack MAY restyle only fill, stroke and shadow. |
 | C5 | A `Circle`'s `.stroke()` and `.shadow()` MUST be drawn on the circle of C1, not on its frame. |
 | C6 | A shape given to `.background(_, in:)` or `.clipShape()` MUST follow C2: `Ellipse` with radii half the width and half the height, `Capsule` with radius half the shorter side. |
+| C7 | On an axis its frame gives a length for (`width:` or `height:`), a shape MUST keep that length and, across an `HStack` or `VStack` and on both axes of a `ZStack`, stand where the stack's alignment puts it, centred by default. |
+| C8 | On an axis its frame gives no length for, a shape MUST fill the room its `HStack`, `VStack` or `ZStack` offers it, along the stack as well as across it; a pack element that has a size of its own keeps it. |
 | V1 | In every shipped pack, `Circle().frame(width: 160, height: 96)` renders a 96 × 96 circle centred in a 160 × 96 box, and `Ellipse().frame(width: 160, height: 96)` has border radii of 80 × 48 points (no straight edge). |
 
 ## Annotated example
@@ -452,6 +460,7 @@ shortened):
 
 | Version | Date | Change |
 |---|---|---|
+| 0.24.4 | 2026-12-14 | as built (#157): a framed shape follows its stack's alignment, centred by default, and fills an axis without a frame (C7, C8, TC-2) |
 | 0.15.2 | 2026-11-28 | as built (#102): C7 says how a row decides to wrap — text and a VStack without a Spacer or filler at their longest word, other children at their natural width, the Spacer after the text; a row with a frame height may keep one line; TC-3 names rows.spec.mjs |
 | 0.15.0 | 2026-11-28 | SRC-22: C6, C7 and TC-3: row text keeps its longest word, a crowded row wraps (gsos calendar title stacked one character per line) |
 | 0.12.10 | 2026-11-27 | as built: C1 names the roles with another root (icon, table, tab, tablerow, toolbaritem) and tablecolumn; TC-1 verifies C1-C5 against the role catalogue (#59); as built: C1 copies side, withHandle, direction, labelPlacement, rowsPerPage and not appearance; TC-1 verifies C1-C5 (#59); test cases backfilled (#59) |
@@ -461,6 +470,7 @@ shortened):
 | 0.8.3 | 2026-11-25 | as built (#9): a Circle's stroke and shadow follow the circle (C5); shapes in .background(_, in:) and .clipShape() follow C2 (C6) |
 | 0.8.1 | 2026-11-25 | as built (#8): a deliberate overlap by negative leading margin (joined group segments, stacked avatars) is not a forbidden overlap (C5) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.15.2 | 2026-11-28 | as built (#102): C7 says how a row decides to wrap — text and a VStack without a Spacer or filler at their longest word, other children at their natural width, the Spacer after the text; a row with a frame height may keep one line; TC-3 names rows.spec.mjs |
 | 0.15.0 | 2026-11-28 | SRC-22: C6, C7 and TC-3: row text keeps its longest word, a crowded row wraps (gsos calendar title stacked one character per line) |
 | 0.12.10 | 2026-11-27 | as built: C1 names the roles with another root (icon, table, tab, tablerow, toolbaritem) and tablecolumn; TC-1 verifies C1-C5 against the role catalogue (#59); as built: C1 copies side, withHandle, direction, labelPlacement, rowsPerPage and not appearance; TC-1 verifies C1-C5 (#59); test cases backfilled (#59) |
 | 0.12.9 | 2026-11-27 | C1 names the chrome kinds of R-DEV-005, not R-DEV-004 (length rewriting); TC-1 verifies C1-C2 (#58) |

@@ -1,8 +1,8 @@
 ---
 title: Rendering
-impl_version: 0.3.84
+impl_version: 0.3.151
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: IMPL.REND
 ---
 
@@ -214,11 +214,24 @@ R-REND-014. `r_shape` emits one `.mkd-shape` with `data-shape` (`rectangle`, `ro
 - **Ellipse and capsule (C2, C6).** Ellipse `border-radius: 50%`; capsule `9999px` (the browser
   scales overlapping radii down to half the shorter side). `_shape_radius` / `_enum_radius` give
   `.background(_, in: Ellipse())` and `.clipShape(Ellipse())` 50 %.
+- **Place in a stack (C7, C8).** `.mkd-shape` has `align-self: stretch; flex: 1 1 auto`, so a shape without a
+  frame fills its stack. The rules after it read the frame from the inline style (`[style^="width:"]`,
+  `[style*=";width:"]`, the same for `height`, so `max-width` does not match): with both lengths
+  `align-self: auto`, the stack's alignment; with one of them, `auto` where that length lies across the stack
+  and `flex: 1 1 auto` where the missing one lies along it (`HStack`, toolbar, `ZStack` and overlay layer for a
+  height, `VStack` for a width). In a `ZStack` a shape without a width has `width: 100%`, not
+  `justify-self: stretch`, which would put a pack element with a width of its own at the leading edge. Python's
+  `StyleBuilder.build` and `build` in `style.ts` leave out the inline `flex`, `flex-shrink` and `flex-grow` of a
+  shape with only one length, since the renderer does not know which way the stack runs. The rules have the
+  specificity of `.mkd-shape`, below a pack's `.mkd-shape[data-el]`; only a length along the stack is held
+  against a pack's `flex` (the `lcars` `Bar`). In any other parent a shape with one length is stretched as before.
 - **Packs (C4).** No pack sets geometry on circle, ellipse or capsule. Sketch keeps its pencil look by
   setting `--mkd-shape-stroke` and hatching the circle's `::before`.
 
 Debugging: `inspectShapes` in `typescript/tests/browser/geometry.mjs` reads the `::before` size of
-each circle (`getComputedStyle(shape, "::before")`) and the radii of the other shapes.
+each circle (`getComputedStyle(shape, "::before")`) and the radii of the other shapes; `inspectPlacedShapes`
+compares a shape's box with the place expected in its stack. `.mkd-shape` is at least 8 × 8 points, so a frame
+of 4 points draws 8.
 
 ## Charts — `render/charts.py`
 
@@ -358,3 +371,4 @@ at most four decimals, the same in both variants.
 | 0.3.62 | 2026-11-28 | Overlay layers keep their marks: `_marks` and `present` (`marks`, `present` in TypeScript); the anchored marks of a presentation's contents follow its layer (#46) |
 | 0.3.81 | 2026-11-28 | Crowded rows: HStacks and toolbars wrap, row text and plain VStacks break the line at their longest word (#102) |
 | 0.3.84 | 2026-11-28 | Period rules: `render/period.py`, `Renderer.icon` (own glyphs, the period map, the text fallback), `Renderer.picture` and the figure's picture filters (R-PACK-031, #106) |
+| 0.3.151 | 2026-12-14 | Shapes stand where their stack's alignment puts them and fill an axis without a frame (R-REND-014.C7, C8, #157) |

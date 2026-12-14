@@ -2,15 +2,15 @@
 id: R-REND-014
 title: Shape framing
 status: active
-version: 0.10.7
-rev: 2
+version: 0.24.4
+rev: 3
 page: REND.1
 slot: reqs
 order: 999
 source: [SRC-9]
 realizes: [F-8]
 constrained_by: [A-REND-1]
-hash: 0793372eb8b8
+hash: f260b5c98e3b
 ---
 
 C1: A `Circle` given a frame of w × h MUST be drawn as a circle of diameter min(w, h) centred in that frame; the frame MUST keep w × h for layout.
@@ -19,4 +19,6 @@ C3: A `Circle` without a frame MUST fill the shorter side of the space offered, 
 C4: Packs MUST NOT override the geometry of C1–C3; a pack MAY restyle only fill, stroke and shadow.
 C5: A `Circle`'s `.stroke()` and `.shadow()` MUST be drawn on the circle of C1, not on its frame.
 C6: A shape given to `.background(_, in:)` or `.clipShape()` MUST follow C2: `Ellipse` with radii half the width and half the height, `Capsule` with radius half the shorter side.
+C7: On an axis its frame gives a length for (`width:` or `height:`), a shape MUST keep that length and, across an `HStack` or `VStack` and on both axes of a `ZStack`, stand where the stack's alignment puts it, centred by default.
+C8: On an axis its frame gives no length for, a shape MUST fill the room its `HStack`, `VStack` or `ZStack` offers it, along the stack as well as across it; a pack element that has a size of its own keeps it.
 V1: In every shipped pack, `Circle().frame(width: 160, height: 96)` renders a 96 × 96 circle centred in a 160 × 96 box, and `Ellipse().frame(width: 160, height: 96)` has border radii of 80 × 48 points (no straight edge).

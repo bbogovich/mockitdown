@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (50)
+## Changes pending (49)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -48,7 +48,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-030 | User guide: installation and defined terms | 0.12.12 | 0.19.17 | 2026-11-29 | #79 |
 | R-PACK-032 | NLS faithful to the 1968 demonstration | 0.16.0 | 0.23.1 | 2026-11-28 | #108 |
 | R-PACK-033 | SGI IRIX pack | 0.19.27 | 0.23.1 | 2026-11-29 | #134 |
-| R-REND-014 | Shape framing | 0.8.3 | 0.10.7 | 2026-11-25 | #9 |
 | R-REPO-001 | Repository layout | 0.6.0 | 0.12.11 | 2026-11-25 | #1 |
 | R-REPO-004 | Conformance corpus | 0.19.14 | 0.19.15 | 2026-11-29 | #78 |
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
@@ -84,7 +83,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.10.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 
-## Implemented (91)
+## Implemented (92)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -161,6 +160,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-011 | Non-standard component roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-012 | Charts | 0.8.3 | 0.8.3 | 2026-11-25 | #9 |
 | R-REND-013 | Rows without overlap | 0.15.2 | 0.15.2 | 2026-11-28 | #102 |
+| R-REND-014 | Shape framing | 0.24.4 | 0.24.4 | 2026-12-14 | #157 |
 | R-REPO-002 | Shared assets are the single source | 0.23.12 | 0.23.12 | 2026-12-14 | #140 |
 | R-REPO-003 | The Python variant after the move | 0.17.3 | 0.17.3 | 2026-11-28 | #107 |
 | R-TOOL-001 | The editable view: mockitdown-editor | 0.13.4 | 0.13.4 | 2026-11-28 | #25 |

@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.150
+impl_version: 0.3.151
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -1383,8 +1383,7 @@ written 25 rows of nine in `pack.json`, one row for each red and blue.
 Traps: shared controls have the same look as the toolkit's items, except that a segmented control keeps the radio mark
 R-PACK-031.C5 asks for. A closed window needs `isolation: isolate`, or its picture covers the windows over it. The core dims what a
 terminal prints (`.mkd-code__out`) and indents its lines, so `Terminal` sets both back; after an empty last line, as a program
-leaves it, its cursor stands at the edge. A core `Shape` in a `ZStack` higher than it stands at the top, not in the middle
-(`align-self: stretch` with a height of its own), so `news-terminal` centres its circles between two `Spacer()`s. The period
+leaves it, its cursor stands at the edge. The circles of `news-terminal` stand in the middle of a `ZStack` that fills the window. The period
 filter's dither has the amplitude of the channel with most levels (green, nine), so the five levels of red and blue are
 dithered at half their step; this is the filter's own behaviour for every palette of unequal levels.
 
@@ -1476,3 +1475,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.146 | 2026-12-14 | `news`: the desktop, the Lite toolkit's windows, menus and items, the clock, Backgammon and the Color Cube (#150) |
 | 0.3.147 | 2026-12-14 | `news`: the running applications, Backgammon and psterm examples; the terminal's text from its edge, the panel's message lines (#151) |
 | 0.3.150 | 2026-12-14 | `android`: a name wider than its icon no longer moves it; `kde-plasma`: the room beside a status bar's texts gives way in a wider font (#158) |
+| 0.3.151 | 2026-12-14 | `news-terminal` without its two `Spacer()`s; `amiga-paint` keeps its current colour at the leading edge of the palette (#157) |

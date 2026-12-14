@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.146
+impl_version: 0.3.151
 status: draft
 updated: 2026-12-14
 page_id: IMPL.CONF
@@ -58,7 +58,7 @@ repository path.
 | `annotate-` | 23 | callouts, pointers, marquee, highlight, tap, free marks, position, in dialog, on overlays (`annotate-overlay-callouts`), inside a `Dialog` (`annotate-dialog-contents`) |
 | `overlay-` | 9 | alert, sheet, confirmation dialog, overlay, badge, toast, dialog, FAB, navigation |
 | `chart-` | 30 | every chart kind and data form, `Chart {}` marks, a dark pack, candlesticks from values, bubble and heatmap from `series:`, charts without data (with the `chart` warning) |
-| `shape-` | 5 | circle, ellipse and capsule in a 160 × 96 frame; a stroked, shadowed circle; a background in an ellipse |
+| `shape-` | 7 | circle, ellipse and capsule in a 160 × 96 frame; a stroked, shadowed circle; a background in an ellipse; framed shapes in a taller `ZStack`; shapes framed on one axis |
 | `control-` | 48 | every variant of the SwiftUI ControlGroup, DatePicker, Form, Gauge, List, Picker and Toggle from its declared sample; glass buttons; a labelled menu group; date picker defaults, components and wheels; first and tagged picker options; pickers without options; a macOS columns form; a bordered list selection |
 | `present-` | 22 | the SwiftUI Alert, ConfirmationDialog, Popover, Sheet, Tab, TabView and NavigationSplitView from their declared samples and every TabView and NavigationSplitView variant; Button children as alert and confirmation actions; a confirmation dialog on a tablet; a lone Tab; unlabelled two- and three-column split views; a content closure on a tablet; the `.popover` arrow |
 | `image-` | 9 | data URI, remote, protocol-relative, placeholder, icons, avatar, modifiers |
@@ -171,3 +171,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.142 | 2026-12-14 | `perq-screen` and the `pack-perq` cases (816 cases) (#146) |
 | 0.3.144 | 2026-12-14 | `visi-on-screen` and the `pack-visi-on` cases (820 cases) (#148) |
 | 0.3.146 | 2026-12-14 | `news-screen` and the `pack-news` cases (824 cases) (#150) |
+| 0.3.151 | 2026-12-14 | `shape-frame-zstack`, `shape-frame-one-axis`; `pack-perq-own-2` regenerated, its wire without inline `flex` (826 cases) (#157) |

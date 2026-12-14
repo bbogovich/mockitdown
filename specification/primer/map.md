@@ -198,7 +198,7 @@ R-REND-010 | requirements | active | 0.2.0 r0 | REND.1 | Elements table and sour
 R-REND-011 | requirements | active | 0.12.10 r1 | REND.2 | Non-standard component roles
 R-REND-012 | requirements | active | 0.8.3 r2 | REND.2 | Charts
 R-REND-013 | requirements | active | 0.15.2 r4 | REND.1 | Rows without overlap
-R-REND-014 | requirements | active | 0.10.7 r2 | REND.1 | Shape framing
+R-REND-014 | requirements | active | 0.24.4 r3 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.12.11 r3 | REPO.1 | Repository layout
 R-REPO-002 | requirements | active | 0.23.12 r10 | REPO.1 | Shared assets are the single source
 R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant after the move
