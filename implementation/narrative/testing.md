@@ -1,6 +1,6 @@
 ---
 title: Testing
-impl_version: 0.3.154
+impl_version: 0.3.156
 status: draft
 updated: 2026-12-14
 page_id: IMPL.TEST
@@ -29,12 +29,12 @@ The browser tests (`tests/browser/*.spec.mjs`) start the development server them
 [Web development](architecture/web-dev.md).
 
 **Fonts: what passes on a Mac and fails on Linux.** The packs bundle no font. On GitHub's runner the examples of
-`android`, `kde-plasma` and `atlassian` measure as they do in DejaVu Sans, which Chromium takes there for `system-ui`,
+`android`, `kde-plasma`, `swiftui`, `wince`, `win95` and `atlassian` measure as they do in DejaVu Sans, which Chromium takes there for `system-ui`,
 about a tenth wider than the system font of macOS. A test whose title ends "in a Linux reader's wider letters" shows this
 on any machine (R-WEB-005.C7): before the page opens, `wideLetters(page, family)` of `tests/browser/wide-fonts.mjs`
 declares the family the pack names first as a `FontFace` from the local DejaVu Sans, else Verdana, regular and bold;
 nothing is installed, bundled or intercepted. `wideLettersLoaded(page)` waits for it and is false where neither is
-installed, which skips the run. To give another test the second run, wrap it as those three are.
+installed, which skips the run. To give another test the second run, wrap it as those are.
 
 Where the layout loses or moves something, the layout is corrected; where it only wraps or grows as the imitated system
 would, the test's expectation is. An element a test adds to a page whose body is a flex column needs `flex: none` to keep
@@ -301,3 +301,4 @@ test suite then covers it without new test code.
 | 0.3.152 | 2026-12-14 | IT-77: the step each channel of a picture is dithered by, in the markup and in the pixels (R-PACK-031.C12, #156) |
 | 0.3.152 | 2026-12-14 | Audit: IT-10 without a case count; `gen_conformance.py` under `tools/` |
 | 0.3.154 | 2026-12-14 | IT-39, IT-75: the pack lists come from `tools/pack_groups.py`; the User guide nav checked against them (#165) |
+| 0.3.156 | 2026-12-14 | IT-75: the examples of `win95`, the running applications of `wince` with the shared `sign-in`, and the new test "TC-1: swiftui keeps the stepper …", each also in a Linux reader's wider letters (#159) |

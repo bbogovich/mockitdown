@@ -180,12 +180,14 @@ Automated, grown by each pack issue that builds a system's examples:
    the taskbar with a `win95:` caption icon, in light its caption navy when active and grey otherwise, the active one
    on top; the taskbar's buttons are the windows' titles in order, each with a `win95:` icon, the active window's
    pressed; the desktop's five icons in order down the left edge drawn as `win95:` icons, My Computer inactive with its
-   menus and five `win95:` file icons, the Start button pressed, the banner Windows 95, the seven Start menu items with
+   menus and five `win95:` file icons, every desktop icon's name centred below it and at most 3 points wider at each side,
+   the Start button pressed, the banner Windows 95, the seven Start menu items with
    their own icons, the menu at the screen's left above the taskbar and Programs' menu beside it; Exploring - (C:),
    Letter - WordPad and Minesweeper in that order, only Minesweeper active, their menus, the ruler, 81 cells, two
    three-digit counters red on black and the `win95:smiley` face; Paint's one active window with its menus, sixteen
    `win95:` tools, 28 colours and the grey (black) workspace. `period.spec.mjs` checks the palette, icons, pictures
-   and controls of C27 for the pack (C26, C27).
+   and controls of C27 for the pack. The test runs a second time in a Linux reader's wider letters (R-WEB-005.C7), with the
+   same result (C26, C27).
 
 13. `macos9` (C28, C29): `python/tests/test_retro_macos9.py` (`MacOS9PackTests`): the pack's own examples are, in
    index order, `macos9-desktop`, `macos9-running` and `macos9-quicktime`, each with `packs: ["macos9"]`, device

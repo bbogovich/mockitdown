@@ -156,13 +156,13 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.25.1 r51 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.25.5 r52 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
 R-PACK-012 | requirements | active | 0.19.17 r7 | PACK.1 | Pack reference gallery and site sections
 R-PACK-013 | requirements | active | 0.12.11 r5 | PACK.1 | Element samples
-R-PACK-014 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI control styles
+R-PACK-014 | requirements | active | 0.25.5 r10 | PACK.1 | SwiftUI control styles
 R-PACK-015 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI presentations and navigation
 R-PACK-016 | requirements | active | 0.23.4 r12 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
@@ -176,7 +176,7 @@ R-PACK-024 | requirements | active | 0.23.1 r7 | PACK.5 | RISC OS pack
 R-PACK-025 | requirements | active | 0.23.1 r7 | PACK.5 | BeOS pack
 R-PACK-026 | requirements | active | 0.23.1 r7 | PACK.5 | Apple Newton pack
 R-PACK-027 | requirements | active | 0.23.1 r7 | PACK.5 | Palm OS pack
-R-PACK-028 | requirements | active | 0.23.1 r7 | PACK.5 | Windows CE (Pocket PC) pack
+R-PACK-028 | requirements | active | 0.25.5 r8 | PACK.5 | Windows CE (Pocket PC) pack
 R-PACK-029 | requirements | active | 0.23.1 r7 | PACK.5 | BlackBerry pack
 R-PACK-030 | requirements | active | 0.19.17 r2 | PACK.1 | User guide: installation and defined terms
 R-PACK-031 | requirements | active | 0.25.4 r4 | PACK.5 | Period-faithful examples in system packs
@@ -232,7 +232,7 @@ R-WEB-001 | requirements | active | 0.19.12 r10 | WEB.1 | TypeScript package and
 R-WEB-002 | requirements | active | 0.19.12 r10 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.12.12 r7 | WEB.2 | Development server
 R-WEB-004 | requirements | active | 0.19.17 r20 | WEB.2 | Pack gallery test page
-R-WEB-005 | requirements | active | 0.24.3 r7 | WEB.2 | Web test suites
+R-WEB-005 | requirements | active | 0.25.5 r8 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.23.3 r4 | WEB.1 | TypeScript release builds on GitHub
 R-WEB-008 | requirements | active | 0.23.11 r5 | WEB.2 | Designer demo and help pages

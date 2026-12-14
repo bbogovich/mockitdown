@@ -57,5 +57,8 @@ New tests, written by the issue that builds the pack:
    Word's white document area lies between the navigation bar and the input panel, the panel 160 points tall
    directly above the command bar with 60 keys in five rows on `rgb(214, 211, 206)`; Calendar's day strip lies
    directly under the navigation bar with the selected day `rgb(10, 36, 106)`, at least sixteen table cells, a
-   pressed view button, and the reminder between the navigation and command bars. `period.spec.mjs` checks
-   `wince` light and dark like every pack with a period (R-PACK-031.TC-1) (C7, C11, C12).
+   pressed view button, and the reminder between the navigation and command bars; in both command bars every item
+   starts where the one before it ends and the input-panel button lies whole inside the bar; the buttons of the shared
+   `sign-in` form lie inside their card's padding, their labels set to end in an ellipsis. The test runs a second time in a
+   Linux reader's wider letters (R-WEB-005.C7), with the same result. `period.spec.mjs` checks
+   `wince` light and dark like every pack with a period (R-PACK-031.TC-1) (C7, C8, C11, C12).

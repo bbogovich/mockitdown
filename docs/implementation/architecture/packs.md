@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.154
+impl_version: 0.3.156
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -61,6 +61,15 @@ marker, the date picker stepper, the control group menu button) so the markup re
 | List | grouped hairlines; inset on `surface-2`; plain separators; sidebar source list (accent selection, macOS translucent with tinted selection); bordered box with alternating rows | `data-selected` on the selected row's wrapper |
 | Picker | label leading and accent value with up-down chevron; inline rows with checkmark; macOS radio group; palette highlight | `.mkd-wheel` (role `wheel`), palette through `r_segmented`, first option by default, tagged options |
 | Toggle, Button | 51 × 31 switch, tinted button, checkbox; translucent glass capsules with a light edge | — |
+
+**A card too narrow for its control or title** (C15, C16). `--sw-card-spill`, set on `.mkd-card` (14 points, 10 on
+`desktop` and `wide`, the card's padding less 2), is how far a `Stepper` in the card's body and the card's title may
+reach into the padding: both are `width: min-content; min-width: 100%; max-width: calc(100% + var(--sw-card-spill))`, so
+only a word that does not fit the column makes them wider than it, and a label or title of several words wraps first.
+Past that the title ends in an ellipsis, and the stepper's two spaces shrink from 10 points to 3: they are `::before`
+and `::after` (with `order`), since a flex `gap` cannot shrink, and the label's `flex-shrink: 10000` makes it wrap before
+they do. In macOS's letters the iPad example's Servings stepper already reaches 14 points into the padding; in DejaVu
+Sans (Linux) its spaces are about 6 points.
 
 ## SwiftUI presentations and navigation — `shared/packs/swiftui/pack.css` (R-PACK-015)
 
@@ -454,6 +463,9 @@ Contrast Black, defines `callout`, `color-orange` and `menu-sel` rather than tak
 | Minesweeper | `MineCounter` (text, variant `led`), `FaceButton` (button, variant `face`, the glyph `smiley`), `MineField` (grid, variant `minefield`), `MineCell` (label, variant `minecell`, kinds `hidden`, `flag`, `open`, `n1` … `n8`, `mine`, `exploded`) | red digits on black; the sunken panel holding the counters and the face (`:has`); 16-point cells, raised when hidden, the count in its colour token, the flag and mine drawn by gradients |
 | Paint | `PaintToolBox` (grid, variant `painttools`), `PaintTool` (button, variant `painttool`), `Workspace` (zstack, variant `paint`), `ColorBox` (swatches, variant `paint`) | sixteen raised 25-point tools in two columns above the sunken options box (`::after`), the chosen one pressed and dithered; the grey workspace round the white canvas; the current colours (`::before`) beside 14 × 2 sunken swatches |
 | Period rules | — | as `win31`'s, in this pack's tokens: dithered heat maps and reactions, opaque chart areas, framed avatars, tags, events, Gantt bars and bubbles; option-button segmented controls; a `Toggle` as a check box ticked when on; a toast as a message box with a raised border in the middle of the screen; square chips and reactions; a plain search field (its icon hidden); text-fallback icon buttons as wide as the word |
+
+A `DesktopIcon` is 74 points wide and centres its name, so a wider word, as Neighborhood in DejaVu Sans (78 points), hangs
+over both sides by 2 points; nothing is cut, and the name stays whole.
 
 A screen with chrome `none` has no border, so its content is exactly the device's 800 × 600; the root `VStack`
 holding the `Taskbar` fills it and the `Desktop` takes what the taskbar leaves.
@@ -1184,9 +1196,9 @@ bar's grey (`cmd-bg`, `cmd-fg`), the selection (`sel`, `on-sel`), button faces w
 | Navigation bar | `NavigationBar` (appbar, `logo: "windows-logo"`), `OkButton` (button, `variant: ok`) | 52 points of the left-to-right gradient; the appbar's logo icon is the 36-point Windows flag before the white bold 24-point title; the children (icons, the time, ok) in the actions at the right; ok a 40-point circle with a white border, `kind: "close"` its X through `--wc-x` |
 | Start menu | `StartMenu` (menu, `open: true`), `RecentPrograms` (hstack) | the standalone popup 300 points wide, framed with a 4-point grey shadow; the recent row of icon-only menu items on a rule; items 34 points tall with 32-point glyphs, the divider a grey rule |
 | Today | `TodayScreen` (vstack), `TodayItem` (listitem) | rows of a 32-point icon beside a bold title and a plain subtitle, a light rule under each; `kind: "date"` centres the date row and draws its rule in the dark blue |
-| Command bar | `CommandBar` (toolbar), `NewMenu` and `CommandBarMenu` (menu), `CommandBarButton` and `InputPanelButton` (button) | 52 points of grey with a grey and a white line at the top, no wrapping; menus open upwards (`bottom: 100%`), an open name inverted; New's arrow and the input-panel button's arrow are `--wc-up` masks (`::after`); buttons sunken when selected; the input-panel button pushed to the right (`margin-left: auto`); outside a bar a command-bar menu stacks its popup above its name (`column-reverse`) |
+| Command bar | `CommandBar` (toolbar), `NewMenu` and `CommandBarMenu` (menu), `CommandBarButton` and `InputPanelButton` (button) | 52 points of grey with a grey and a white line at the top, no wrapping; menus open upwards (`bottom: 100%`), an open name inverted; New's arrow and the input-panel button's arrow are `--wc-up` masks (`::after`); buttons sunken when selected; the input-panel button pushed to the right (`margin-left: auto`); the 8 points beside New and each menu name are the outer columns `minmax(0, 8px)` of a grid, so in a font wider than Tahoma they give way before a button is cut; outside a bar a command-bar menu stacks its popup above its name (`column-reverse`) |
 | Input panel | `InputPanel` (kbd) | the default `keys` (60) on a 30-column grid of 32-point rows, 160 points tall: white keys with grey right and bottom rules on grey, the wide keys (123, ←, Tab, ], CAP, ', Shift, ↵, Ctl, áü and the space bar) spanning more, the modifier keys grey |
-| Controls | `Button`, `CheckBox`, `RadioButton`, `Edit` (textfield), `ComboBox` (select), `DateTimePicker` (datepicker) | a button's word on `face` in a 2-point black frame, inverted while pressed; square and round 26-point marks; fields white in a 2-point black frame; `.variant("document")` a borderless document area filling its parent; the end icon of a combo box or date picker a raised 32-point button (the date picker's glyph replaced by the `--wc-down` arrow) |
+| Controls | `Button`, `CheckBox`, `RadioButton`, `Edit` (textfield), `ComboBox` (select), `DateTimePicker` (datepicker) | a button's word on `face` in a 2-point black frame, inverted while pressed, in a `VStack` or a card no wider than it (`max-width: 100%`), its label then ending in an ellipsis; square and round 26-point marks; fields white in a 2-point black frame; `.variant("document")` a borderless document area filling its parent; the end icon of a combo box or date picker a raised 32-point button (the date picker's glyph replaced by the `--wc-down` arrow) |
 | Lists, trees, tables | `ListView` (list), `TreeView` (tree), `DayStrip` (hstack) | rows 32 points tall, the selection the dark blue; tree branches a framed box with a minus or plus drawn by gradients, children on a dotted rule; table cells on light rules, the first column grey and right-aligned (Calendar's hours); the day strip's letters 24 points wide (`max-width: none`, as `base` caps a text in a row at its content), the selected one in the dark blue |
 | Tabs | `TabControl` (tabs, `placement: bottom`) | the bar after the panel under a black rule, tabs framed without a top edge, the selected one white and 2 points taller to cover the rule, the others grey |
 | Scroll bars | `ScrollBar` (slider, `variant: scrollbar`, `orientation: vertical`) | as in `palm`: a 22-point size container whose control is rotated upright, the frame unit restored from its width (`--u: calc(100cqw / 22)`); the arrow buttons framed boxes, the thumb a framed grey box on a light track |
@@ -1479,3 +1491,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.151 | 2026-12-14 | `news-terminal` without its two `Spacer()`s; `amiga-paint` keeps its current colour at the leading edge of the palette (#157) |
 | 0.3.152 | 2026-12-14 | Pictures in `amiga`, `cde`, `gsos`, `news`, `riscos` and `win95` dithered by each channel's own step (#156) |
 | 0.3.154 | 2026-12-14 | A pack's place in the menus is listed in `tools/pack_groups.py` (#165) |
+| 0.3.156 | 2026-12-14 | `swiftui`: a stepper and a title too wide for their card stay inside it; `wince`: the room beside the command bar's names gives way and a button ends in an ellipsis; `win95`: a desktop icon's wider name (#159) |

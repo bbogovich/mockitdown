@@ -324,12 +324,15 @@ source with a syntax error reports it, and a corrected one renders in the MUI pa
 
 **R-WEB-005.TC-2 — The examples in a Linux reader's letters**
 
-Automated by the tests "TC-2: android …" and "TC-2: kde-plasma …" of `typescript/tests/browser/modern-packs.spec.mjs` and
-the second "TC-1: atlassian …" of `web-packs.spec.mjs`, each run twice: as it is, and, with its title ending "in a Linux
-reader's wider letters", with the pack's first family (`Roboto`, `Noto Sans`, `Atlassian Sans`) declared by
+Automated by the tests "TC-2: android …", "TC-2: kde-plasma …" and "TC-1: swiftui keeps the stepper …" of
+`typescript/tests/browser/modern-packs.spec.mjs`, the second "TC-1: atlassian …" of `web-packs.spec.mjs`, "TC-2: win95 …" of
+`retro-win95.spec.mjs` and "TC-1: wince shows applications running …" of `retro-wince.spec.mjs`, each run twice: as it is, and, with its title ending "in a Linux
+reader's wider letters", with the pack's first family (`Roboto`, `Noto Sans`, `-apple-system`, `Atlassian Sans`, `MS Sans Serif`, `Tahoma`) declared by
 `tests/browser/wide-fonts.mjs` as a `FontFace` from the local DejaVu Sans or Verdana, regular and bold. Every check of the
 first run holds in the second. Without the rules of R-PACK-008.C40 and C42 on wider fonts the second run fails on macOS:
-Calendar's icon lies 1.9 pixels right of the hotseat's, and the last text of Kate's status bar ends 24 pixels past its window.
+Calendar's icon lies 1.9 pixels right of the hotseat's, and the last text of Kate's status bar ends 24 pixels past its window. Without those of
+R-PACK-014.C15 and R-PACK-028.C7 and C8 the buttons of the iPad's Servings stepper end 6 pixels past their card's edge, the
+input-panel button of Pocket Word 15 pixels past the command bar, and the second button of `sign-in` 25 pixels past its column.
 
 **R-WEB-005.TC-M1 — CI runs both suites**
 
@@ -345,7 +348,7 @@ Manual: a push shows the Python and the TypeScript jobs in the CI workflow run.
 | C4 | `npm test` MUST run the browser tests in the `chromium` project only, so that it needs no other browser installed. |
 | C5 | The CI workflow MUST run the TypeScript suite on Node 22 with the Chromium of Playwright, and the Python suite with Zensical installed so that the example site's real build runs. |
 | C6 | The browser tests MUST include a smoke test that loads a test page, loads the shared assets as a browser host does, renders a mockup through the core and fails on any failed request, page error or error diagnostic. |
-| C7 | The browser tests that measure the pack's own examples of `android`, `kde-plasma` and `atlassian` (R-PACK-008.C40, C42, R-PACK-035.C10) MUST also run in wider letters, which show on any machine what a Linux reader sees: the family the pack names first drawn in DejaVu Sans, which Chromium takes for `system-ui` on the CI runner, or in Verdana, nearly as wide, where DejaVu Sans is not installed. The run MUST be skipped, not passed, where neither font is installed. |
+| C7 | The browser tests that measure the pack's own examples of `android`, `kde-plasma`, `win95` and `atlassian` (R-PACK-008.C26, C40, C42, R-PACK-035.C10), the running applications of `wince` with the shared `sign-in` (R-PACK-028.C7, C8, C11) and the cards of `swiftui`'s iPad and iPhone examples (R-PACK-014.C15, C16) MUST also run in wider letters, which show on any machine what a Linux reader sees: the family the pack names first drawn in DejaVu Sans, which Chromium takes for `system-ui` on the CI runner, or in Verdana, nearly as wide, where DejaVu Sans is not installed. The run MUST be skipped, not passed, where neither font is installed. |
 | V1 | `npm test` from a clean checkout after `npm ci` and `npx playwright install chromium` passes. |
 
 ---

@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (49)
+## Changes pending (48)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -31,9 +31,8 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-003 | Fence attributes | 0.12.10 | 0.19.15 | 2026-11-29 | #78 |
 | R-PACK-012 | Pack reference gallery and site sections | 0.17.0 | 0.19.17 | 2026-11-29 | #79 |
 | R-PACK-013 | Element samples | 0.8.4 | 0.12.11 | 2026-11-25 | #10 |
-| R-PACK-014 | SwiftUI control styles | 0.8.13 | 0.12.12 | 2026-11-25 | #15 |
 | R-PACK-015 | SwiftUI presentations and navigation | 0.8.9 | 0.12.12 | 2026-11-25 | #13 |
-| R-PACK-018 | Stylesheet partials | 0.12.5 | 0.12.12 | 2026-11-27 | #55 |
+| R-PACK-018 | Stylesheet partials | 0.12.5 | 0.24.6 | 2026-11-27 | #55 |
 | R-PACK-019 | Amiga Workbench pack | 0.19.18 | 0.23.1 | 2026-11-29 | #115 |
 | R-PACK-020 | Windows 1.0 in its default colours | 0.17.2 | 0.23.1 | 2026-11-29 | #109 |
 | R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.19.23 | 0.23.1 | 2026-11-29 | #114 |
@@ -43,13 +42,13 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-025 | BeOS pack | 0.12.12 | 0.23.1 | 2026-11-29 | #70 |
 | R-PACK-026 | Apple Newton pack | 0.12.12 | 0.23.1 | 2026-11-29 | #71 |
 | R-PACK-027 | Palm OS pack | 0.12.12 | 0.23.1 | 2026-11-29 | #72 |
-| R-PACK-028 | Windows CE (Pocket PC) pack | 0.12.12 | 0.23.1 | 2026-11-29 | #73 |
 | R-PACK-029 | BlackBerry pack | 0.12.12 | 0.23.1 | 2026-11-29 | #74 |
 | R-PACK-030 | User guide: installation and defined terms | 0.12.12 | 0.19.17 | 2026-11-29 | #79 |
+| R-PACK-031 | Period-faithful examples in system packs | 0.24.5 | 0.25.4 | 2026-12-14 | #156 |
 | R-PACK-032 | NLS faithful to the 1968 demonstration | 0.16.0 | 0.23.1 | 2026-11-28 | #108 |
 | R-PACK-033 | SGI IRIX pack | 0.19.27 | 0.23.1 | 2026-11-29 | #134 |
 | R-REPO-001 | Repository layout | 0.6.0 | 0.12.11 | 2026-11-25 | #1 |
-| R-REPO-004 | Conformance corpus | 0.19.14 | 0.19.15 | 2026-11-29 | #78 |
+| R-REPO-004 | Conformance corpus | 0.19.14 | 0.24.6 | 2026-11-29 | #78 |
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-011 | The canvas: mockitdown-canvas | 0.13.20 | 0.19.3 | 2026-11-29 | #135 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
@@ -58,12 +57,13 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-WEB-003 | Development server | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
 | R-WEB-004 | Pack gallery test page | 0.17.3 | 0.19.17 | 2026-11-28 | #107 |
 
-## Not started (20)
+## Not started (28)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
 | R-ASSET-003 | Embedding local images | — | 0.2.0 |  |  |
 | R-DEV-004 | Length rewriting | — | 0.2.0 |  |  |
+| R-DEV-011 | watchOS, visionOS and tvOS forms | — | 0.25.0 |  |  |
 | R-DIAG-005 | Syntax errors and partial rendering | — | 0.2.0 |  |  |
 | R-EVAL-006 | ForEach | — | 0.2.0 |  |  |
 | R-EVAL-007 | Conditionals and local bindings | — | 0.2.0 |  |  |
@@ -78,12 +78,19 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-005 | Pack selection | — | 0.10.8 |  |  |
 | R-PACK-006 | Design tokens | — | 0.10.8 |  |  |
 | R-PACK-007 | Pack stylesheet rules | — | 0.10.8 |  |  |
+| R-PACK-040 | Classic AppKit pack | — | 0.25.0 |  |  |
+| R-PACK-041 | Mac Catalyst pack | — | 0.25.0 |  |  |
+| R-PACK-042 | Fluent UI React v9 pack | — | 0.25.0 |  |  |
+| R-PACK-043 | Ionic pack | — | 0.25.0 |  |  |
+| R-PACK-044 | Chakra UI v3 pack | — | 0.25.0 |  |  |
+| R-PACK-045 | Mantine pack | — | 0.25.0 |  |  |
+| R-PACK-046 | Flutter pack | — | 0.25.0 |  |  |
 | R-REND-004 | Modifier rendering | — | 0.2.0 |  |  |
 | R-REND-005 | Text content and inline Markdown | — | 0.10.7 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.10.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 
-## Implemented (92)
+## Implemented (93)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -138,13 +145,14 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-002 | pack.json keys | 0.17.3 | 0.17.3 | 2026-11-28 | #107 |
 | R-PACK-003 | Pack inheritance | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
-| R-PACK-008 | Shipped packs | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
+| R-PACK-008 | Shipped packs | 0.25.5 | 0.25.5 | 2026-12-14 | #159 |
 | R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
+| R-PACK-014 | SwiftUI control styles | 0.25.5 | 0.25.5 | 2026-12-14 | #159 |
 | R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
-| R-PACK-031 | Period-faithful examples in system packs | 0.24.5 | 0.24.5 | 2026-12-14 | #156 |
+| R-PACK-028 | Windows CE (Pocket PC) pack | 0.25.5 | 0.25.5 | 2026-12-14 | #159 |
 | R-PACK-034 | Salesforce Lightning Design System 2 pack | 0.24.1 | 0.24.1 | 2026-12-14 | #154 |
 | R-PACK-035 | Atlassian Design System pack | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
 | R-PACK-036 | Xerox Alto pack | 0.23.17 | 0.23.17 | 2026-12-14 | #145 |
@@ -175,7 +183,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-012 | Mockup frames: labels, moving, renaming and placement | 0.13.21 | 0.13.21 | 2026-11-28 | #42 |
 | R-TOOL-013 | The active mockup and inactive previews | 0.14.0 | 0.14.0 | 2026-11-28 | #88 |
 | R-TOOL-015 | New mockups from templates | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |
-| R-WEB-005 | Web test suites | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
+| R-WEB-005 | Web test suites | 0.25.5 | 0.25.5 | 2026-12-14 | #159 |
 | R-WEB-006 | Gallery home page | 0.12.14 | 0.12.14 | 2026-11-27 | #62 |
 | R-WEB-007 | TypeScript release builds on GitHub | 0.23.3 | 0.23.3 | 2026-12-14 | #63 |
 | R-WEB-008 | Designer demo and help pages | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |
