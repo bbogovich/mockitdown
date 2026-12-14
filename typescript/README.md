@@ -370,8 +370,10 @@ status bar (diagnostic count and a breadcrumb whose crumbs select their node).
   (the active mockup's code, editable, with the outline, gallery and inspector live). An unknown value
   means `design`. In Design mode the toolbar's Dock code toggle (part `dock`; the `docked` attribute and
   property) shows the same code view below the view; `d.codeView` is that `mockitdown-code`.
-- Drag a side panel's inner edge (or use ← → on it) to resize it; `d.layout` is
-  `{left: {size, collapsed}, right: {size, collapsed}}` and may be set in part
+- Drag a side panel's inner edge (or use ← → on it) to resize it, and the line between the outline and
+  the gallery (part `split-resizer`; ↑ ↓ on it) to share the left column between them, each at least
+  80 px high. `d.layout` is `{left: {size, collapsed, split}, right: {size, collapsed}}`, `split` the
+  outline's share from 0 to 1 (0.5 by default), and may be set in part
   (`d.layout = {right: {collapsed: true}}`).
 - Slots `toolbar`, `outline`, `gallery`, `view`, `inspector` and `status` replace a panel; the slotted
   element is given the session (`el.session = d.session`). The gallery panel holds

@@ -157,7 +157,7 @@ test("TC-2: layout, slots, toolbar, status bar and modes (C2-C4, C8-C10, C12)", 
   expect(view.x + view.width).toBeLessThanOrEqual(right.x + 0.5);
   expect(status.y).toBeGreaterThanOrEqual(view.y + view.height - 0.5);
   expect(await page.evaluate(() => document.querySelector("#designer").layout)).toEqual({
-    left: { size: 240, collapsed: false }, right: { size: 260, collapsed: false },
+    left: { size: 240, collapsed: false, split: 0.5 }, right: { size: 260, collapsed: false },
   });
 
   // C3: dragging the left panel's inner edge resizes it, and `layout` says so; a host can set it.
@@ -167,11 +167,11 @@ test("TC-2: layout, slots, toolbar, status bar and modes (C2-C4, C8-C10, C12)", 
   await page.mouse.move(edge.x + edge.width / 2 + 60, edge.y + 40, { steps: 4 });
   await page.mouse.up();
   expect(Math.round((await box(".mkd-designer__left")).width)).toBe(300);
-  expect((await page.evaluate(() => document.querySelector("#designer").layout)).left).toEqual({ size: 300, collapsed: false });
+  expect((await page.evaluate(() => document.querySelector("#designer").layout)).left).toEqual({ size: 300, collapsed: false, split: 0.5 });
   await page.evaluate(() => { document.querySelector("#designer").layout = { right: { collapsed: true } }; });
   await expect(page.locator(`${D} .mkd-designer__right`)).toBeHidden();
   expect(await page.evaluate(() => document.querySelector("#designer").layout)).toEqual({
-    left: { size: 300, collapsed: false }, right: { size: 260, collapsed: true },
+    left: { size: 300, collapsed: false, split: 0.5 }, right: { size: 260, collapsed: true },
   });
   // The toolbar's panel toggle shows it again.
   await page.click(`${D} .mkd-designer__toggle[data-panel="right"]`);

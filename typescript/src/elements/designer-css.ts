@@ -9,6 +9,7 @@
 import { ZOOM_STEPS } from "../design/canvas.js";
 import { CANVAS_TAG } from "./canvas.js";
 import { CODE_TAG } from "./code.js";
+import { EDGE, PANE_MIN } from "./designer-layout.js";
 import { zoomLabel } from "./designer-toolbar.js";
 import { DIAGNOSTICS_TAG } from "./diagnostics.js";
 
@@ -33,14 +34,16 @@ export const DESIGNER_CSS = `:host{display:block;position:relative;height:32rem;
 .mkd-designer__main{display:grid;min-height:0;min-width:0}
 .mkd-designer__left,.mkd-designer__right{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;box-sizing:border-box}
 .mkd-designer__left[hidden],.mkd-designer__right[hidden],.mkd-designer__resizer[hidden]{display:none}
-.mkd-designer__outline{flex:3 1 0;min-height:0;display:flex;flex-direction:column}
-.mkd-designer__gallery{flex:2 1 0;min-height:0;border-top:1px solid var(--mkd-designer-border,#d0d0d7);display:flex;flex-direction:column;overflow:hidden}
+.mkd-designer__outline,.mkd-designer__gallery{min-height:min(${PANE_MIN}px,(100% - ${EDGE}px) / 2)}
+.mkd-designer__outline{flex:var(--mkd-designer-split,.5) 1 0px;overflow:hidden;display:flex;flex-direction:column}
+.mkd-designer__gallery{flex:calc(1 - var(--mkd-designer-split,.5)) 1 0px;display:flex;flex-direction:column;overflow:hidden}
 .mkd-designer__gallery>slot{display:contents}
 .mkd-designer__gallery ::slotted(*),.mkd-designer__gallery>slot>mockitdown-gallery{flex:1 1 auto;min-height:0}
 .mkd-designer__outline ::slotted(*),.mkd-designer__outline>slot>mockitdown-outline{flex:1 1 auto;min-height:0}
 .mkd-designer__outline>slot{display:contents}
 .mkd-designer__right{overflow:auto}
 .mkd-designer__resizer{background:var(--mkd-designer-border,#d0d0d7);background-clip:content-box;padding:0 2px;cursor:col-resize;touch-action:none;outline:none}
+.mkd-designer__resizer--split{flex:0 0 ${EDGE}px;box-sizing:border-box;padding:2px 0;cursor:row-resize}
 .mkd-designer__resizer:hover,.mkd-designer__resizer:focus-visible,.mkd-designer__resizer--dragging{background-color:var(--mkd-selection-color,#ff8a00)}
 .mkd-designer__center{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--mkd-designer-canvas-background,#f0f1f4)}
 .mkd-designer__view{flex:1 1 auto;min-height:0;display:flex;overflow:clip}
@@ -108,6 +111,7 @@ export function designerHtml(modes: readonly string[], appearances: readonly str
     + `<div class="mkd-designer__main" part="main">`
     + `<div class="mkd-designer__left" part="left">`
     + `<div class="mkd-designer__outline"><slot name="outline"><mockitdown-outline part="outline"></mockitdown-outline></slot></div>`
+    + `<div class="mkd-designer__resizer mkd-designer__resizer--split" part="split-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize the outline and the gallery" tabindex="0"></div>`
     + `<div class="mkd-designer__gallery" part="gallery"><slot name="gallery"><mockitdown-gallery></mockitdown-gallery></slot></div>`
     + `</div>`
     + `<div class="mkd-designer__resizer mkd-designer__resizer--left" part="resizer" role="separator" aria-orientation="vertical" aria-label="Resize the outline" tabindex="0" data-panel="left"></div>`

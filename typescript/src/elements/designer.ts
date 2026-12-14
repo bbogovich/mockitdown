@@ -69,7 +69,7 @@ import { CODE_TAG, type CodeElement } from "./code.js";
 import { designerHtml } from "./designer-css.js";
 import { DesignerCommands } from "./designer-commands.js";
 import { DesignerKeys } from "./designer-keys.js";
-import { copyLayout, DEFAULT_LAYOUT, drawLayout, makeResizable, updateLayout, type DesignerLayout, type DesignerLayoutUpdate } from "./designer-layout.js";
+import { copyLayout, DEFAULT_LAYOUT, drawLayout, drawSplitValue, makeResizable, makeSplitResizable, updateLayout, type DesignerLayout, type DesignerLayoutUpdate } from "./designer-layout.js";
 import { drawAppearance, drawHelp, drawHistory, drawPreviewList, drawStatus, drawZoom, markPreview } from "./designer-toolbar.js";
 import { DIAGNOSTICS_TAG } from "./diagnostics.js";
 import { EDITOR_TAG } from "./editor.js";
@@ -131,7 +131,7 @@ export class DesignerElement extends Base {
   /** The commands menu and its inline prompt (C19-C22). */
   #commands: DesignerCommands;
   #el: {
-    main: HTMLElement; left: HTMLElement; right: HTMLElement; leftEdge: HTMLElement; rightEdge: HTMLElement;
+    main: HTMLElement; left: HTMLElement; right: HTMLElement; leftEdge: HTMLElement; rightEdge: HTMLElement; splitEdge: HTMLElement;
     view: HTMLElement; code: HTMLElement; previewList: HTMLElement; canvas: HTMLElement; zoom: HTMLSelectElement;
     appearance: HTMLElement; name: HTMLElement; pack: HTMLElement; device: HTMLElement;
     undo: HTMLButtonElement; redo: HTMLButtonElement; commands: HTMLButtonElement; menu: HTMLElement;
@@ -148,6 +148,7 @@ export class DesignerElement extends Base {
     this.#el = {
       main: q(".mkd-designer__main"), left: q(".mkd-designer__left"), right: q(".mkd-designer__right"),
       leftEdge: q(".mkd-designer__resizer--left"), rightEdge: q(".mkd-designer__resizer--right"),
+      splitEdge: q(".mkd-designer__resizer--split"),
       view: q(".mkd-designer__view"), code: q(".mkd-designer__code"), canvas: q(CANVAS_TAG), zoom: q(".mkd-designer__zoom"),
       previewList: q(".mkd-designer__preview-list"),
       appearance: q(".mkd-designer__appearance"), name: q(".mkd-designer__name"), pack: q(".mkd-designer__pack"),
@@ -219,8 +220,13 @@ export class DesignerElement extends Base {
     });
     this.#el.undo.addEventListener("click", () => this.#history("undo"));
     this.#el.redo.addEventListener("click", () => this.#history("redo"));
-    const resize = { layout: () => this.#layout, update: (v: DesignerLayoutUpdate) => (this.layout = v), draw: () => this.#drawLayout() };
+    const resize = { layout: () => this.#layout, update: (v: DesignerLayoutUpdate) => (this.layout = v) };
     for (const edge of [this.#el.leftEdge, this.#el.rightEdge]) makeResizable(edge, resize);
+    makeSplitResizable(this.#el.splitEdge, this.#el.left, resize);
+    // C23: the split's values in percent follow the column's height; its panes do in the style sheet.
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(() => drawSplitValue(this.#el.splitEdge, this.#el.left, this.#layout.left.split)).observe(this.#el.left);
+    }
     for (const slot of this.#root.querySelectorAll("slot")) slot.addEventListener("slotchange", () => this.#giveSlotted(slot));
     this.addEventListener("keydown", (e) => {
       if (!this.#commands.onKey(e)) this.#keys.onKey(e);
@@ -333,13 +339,16 @@ export class DesignerElement extends Base {
     return this.#el.code as unknown as CodeElement;
   }
 
-  /** The side panels' sizes and collapsed states (C3); setting it changes the parts it names. */
+  /**
+   * The side panels' sizes and collapsed states (C3) and `left.split`, the outline's share of the left
+   * column's height (C23); setting it changes the parts it names.
+   */
   get layout(): DesignerLayout {
     return copyLayout(this.#layout);
   }
 
   set layout(value: DesignerLayoutUpdate) {
-    updateLayout(this.#layout, value);
+    updateLayout(this.#layout, value, this.#el.left);
     this.#drawLayout();
   }
 
