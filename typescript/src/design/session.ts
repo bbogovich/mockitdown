@@ -17,33 +17,34 @@
  * `session-helpers.ts` (pure helpers), `command-plans.ts` (the commands' planners, reading the session
  * through `PlanContext`), `drop-checks.ts` (drag and drop), `history.ts` (the undo history, restoring
  * through `HistoryHost`), `mockup-ops.ts` (each mockup's state and the mockup operations, through
- * `MockupHost`) and `section-ops.ts` (the sections, through `SectionHost`). Only the session calls them,
- * so it stays the single owner of every editing rule (A-WEB-5.K2); this module re-exports the public names.
+ * `MockupHost`), `section-ops.ts` (the sections, through `SectionHost`) and `session-commands.ts` (the
+ * command list, running a command and applying its plan, through `CommandHost`). Only the session calls
+ * them, so it stays the single owner of every editing rule (A-WEB-5.K2); this module re-exports the
+ * public names.
  */
 
 import type { Diagnostic } from "../core/diagnostics.js";
 import { edit, nodeCode, stringLiteral, type EditIndex, type EditOp, type EditRefusal, type EditResult } from "../core/syntax/edit.js";
 import { firstText } from "../core/syntax/sample.js";
-import { reparse, type SyntaxTree, type TextEdit, type ViewNode } from "../core/syntax/tree.js";
+import type { SyntaxTree, TextEdit, ViewNode } from "../core/syntax/tree.js";
 import {
-  planChoices, planConvert, planDuplicate, planExtract, planMove, planPaste, planUnwrap, planWrap, selectedNodes, selectionCommands,
+  planConvert, planDuplicate, planExtract, planMove, planPaste, planUnwrap, planWrap, selectedNodes,
 } from "./command-plans.js";
 import { checkDropIn, childrenIn, containerIn, dropPositionIn } from "./drop-checks.js";
 import { History } from "./history.js";
-import { findMockup, mockupOptions, mockupPack, type DesignDocument, type DesignMockup, type DesignSection, type DesignView } from "./document.js";
+import { findMockup, mockupOptions, type DesignDocument, type DesignMockup, type DesignSection, type DesignView } from "./document.js";
 import { NEW_MOCKUP_CODE } from "./frames.js";
 import type { CanvasBox, CanvasView } from "./canvas.js";
 import * as mockupOps from "./mockup-ops.js";
 import { MockupStates, type MockupHost } from "./mockup-ops.js";
 import { saveView, Sections } from "./section-ops.js";
+import { commandChoices, listCommands, runCommand, runPlan, type CommandHost, type CommandResult } from "./session-commands.js";
+import { afterDelete, insertedNode, rangeSelection, sameList, siblingGroup, toggledSelection } from "./session-helpers.js";
 import {
-  afterDelete, diff, insertedNode, rangeSelection, sameList, siblingGroup, toggledSelection,
-} from "./session-helpers.js";
-import {
-  COMMANDS, HISTORY_LIMIT, WRAP_DEFAULT,
-  type CommandArgs, type CommandChoices, type CommandName, type CommandPlan, type CutResult, type DesignCommand, type DesignListener, type DesignNotification,
+  HISTORY_LIMIT, WRAP_DEFAULT,
+  type CommandArgs, type CommandChoices, type CutResult, type DesignCommand, type DesignListener, type DesignNotification,
   type DesignSessionOptions, type DragSource, type DropCheck, type DropPosition, type DropZone, type FrameMeasure, type HistoryOptions,
-  type MockupState, type OpOf, type Place, type Refused, type SelectAfter,
+  type MockupState, type Place, type Refused,
 } from "./session-types.js";
 
 export {
@@ -75,6 +76,8 @@ export class DesignSession {
   private readonly host: MockupHost;
   /** The sections and the current section (R-TOOL-014.C11; `section-ops.ts`). */
   private readonly sectionOps: Sections;
+  /** What the command layer (`session-commands.ts`) reads and calls of this session. */
+  private readonly commandHost: CommandHost;
 
   /**
    * A session over `document`. The active mockup is the one the document's `view.active` names, else
@@ -113,6 +116,11 @@ export class DesignSession {
       document, history: this.history, box, notify, place,
       activeMockup: () => (this.activeName === null ? null : this.mockup(this.activeName)),
     });
+    this.commandHost = {
+      session: this, notify,
+      editable: (name) => this.editable(name),
+      commit: (...change) => this.commit(...change),
+    };
     const viewActive = document.view?.active;
     this.activeName = typeof viewActive === "string" && findMockup(document, viewActive)
       ? viewActive
@@ -397,7 +405,7 @@ export class DesignSession {
 
   /** Insert a copy of each selected node directly after it (C1, C2: `.id("x")` becoming `x-copy`), as one step, and select the copies. */
   duplicate(): EditResult | EditRefusal {
-    return this.runPlan((tree) => planDuplicate(this, tree));
+    return runPlan(this.commandHost, (tree) => planDuplicate(this, tree));
   }
 
   /**
@@ -406,39 +414,39 @@ export class DesignSession {
    * level. Text that does not parse or holds anything but views is refused, recording no step (C6).
    */
   paste(text: string): EditResult | EditRefusal {
-    return this.runPlan((tree, pack) => planPaste(this, tree, pack, text));
+    return runPlan(this.commandHost, (tree, pack) => planPaste(this, tree, pack, text));
   }
 
   /** Move the selected nodes one position up among their siblings (C7); at the first position nothing, and no step. */
   moveUp(): EditResult | EditRefusal {
-    return this.runPlan((tree) => planMove(this, tree, -1));
+    return runPlan(this.commandHost, (tree) => planMove(this, tree, -1));
   }
 
   /** Move the selected nodes one position down among their siblings (C7); at the last position nothing, and no step. */
   moveDown(): EditResult | EditRefusal {
-    return this.runPlan((tree) => planMove(this, tree, 1));
+    return runPlan(this.commandHost, (tree) => planMove(this, tree, 1));
   }
 
   // --- restructuring commands (R-EDIT-009) --------------------------------------------------------
 
   /** Wrap the selected siblings in one new call `<name> { … }` (C1, C2; {@link planWrap}) as one step, and select it. */
   wrap(name: string): EditResult | EditRefusal {
-    return this.runPlan((tree, pack) => planWrap(this, tree, pack, name));
+    return runPlan(this.commandHost, (tree, pack) => planWrap(this, tree, pack, name));
   }
 
   /** Replace the one selected node by its statement children (C3, C11; {@link planUnwrap}) as one step, and select them. */
   unwrap(): EditResult | EditRefusal {
-    return this.runPlan((tree, pack) => planUnwrap(this, tree, pack));
+    return runPlan(this.commandHost, (tree, pack) => planUnwrap(this, tree, pack));
   }
 
   /** Replace the one selected node's element name by `name` (C4, C5; {@link planConvert}) as one step, and select it. */
   convert(name: string): EditResult | EditRefusal {
-    return this.runPlan((tree, pack) => planConvert(this, tree, pack, name));
+    return runPlan(this.commandHost, (tree, pack) => planConvert(this, tree, pack, name));
   }
 
   /** Declare `struct <name>: View` holding the selected nodes and call it in their place (C6, C7; {@link planExtract}), as one step. */
   extractComponent(name: string): EditResult | EditRefusal {
-    return this.runPlan((tree, pack) => planExtract(this, tree, pack, name));
+    return runPlan(this.commandHost, (tree, pack) => planExtract(this, tree, pack, name));
   }
 
   /**
@@ -450,20 +458,7 @@ export class DesignSession {
    * whenever there is an active mockup and deleteSection whenever a section is current (R-TOOL-014.C13).
    */
   get commands(): DesignCommand[] {
-    const name = this.activeName;
-    const state = name === null ? null : this.state(name);
-    const tree = state && state.tree && state.tree.source === state.code ? state.tree : null;
-    const pack = name === null ? "base" : mockupPack(this.document, name) ?? "base";
-    const onSelection = tree ? selectionCommands(this, tree, pack) : () => false;
-    const enabled = (c: CommandName): boolean => {
-      if (c === "undo") return this.canUndo;
-      if (c === "redo") return this.canRedo;
-      if (c === "newMockup") return true;
-      if (c === "duplicateMockup" || c === "deleteMockup" || c === "newSection") return name !== null;
-      if (c === "deleteSection") return this.currentSection !== null;
-      return onSelection(c);
-    };
-    return COMMANDS.map((c) => ({ ...c, enabled: enabled(c.name) }));
+    return listCommands(this.commandHost);
   }
 
   /**
@@ -473,11 +468,7 @@ export class DesignSession {
    * for any other command. The designer's commands menu fills its inline prompt from it.
    */
   commandChoices(command: string): CommandChoices {
-    const name = this.activeName;
-    const state = name === null ? null : this.state(name);
-    const tree = state && state.tree && state.tree.source === state.code ? state.tree : null;
-    const pack = name === null ? "base" : mockupPack(this.document, name) ?? "base";
-    return planChoices(this, tree, pack, command);
+    return commandChoices(this.commandHost, command);
   }
 
   /**
@@ -487,39 +478,8 @@ export class DesignSession {
    * (R-TOOL-014.C13). Returns what the command's method returns; copy returns
    * `{text}`. An unknown name is refused.
    */
-  run(command: string, args: CommandArgs = {}): EditResult | EditRefusal | CutResult | { text: string } | { mockup: string } | { mockup: string; edits: TextEdit[] } | { section: number } | Refused {
-    const a = args ?? {};
-    switch (command) {
-      case "delete": return this.delete();
-      case "duplicate": return this.duplicate();
-      case "cut": return this.cut();
-      case "copy": return { text: this.copy() };
-      case "paste": return this.paste(a.text as string);
-      case "moveUp": return this.moveUp();
-      case "moveDown": return this.moveDown();
-      case "wrap": return this.wrap(a.name as string);
-      case "unwrap": return this.unwrap();
-      case "convert": return this.convert(a.name as string);
-      case "extractComponent": return this.extractComponent(a.name as string);
-      case "newMockup": return this.newMockup(a.code, a.options);
-      case "duplicateMockup": return this.duplicateMockup(a.mockup);
-      case "deleteMockup": return this.deleteMockup(a.mockup);
-      case "newSection": return this.newSection(a.name as string);
-      case "deleteSection": return this.deleteSection(a.section);
-      case "undo": return this.undo();
-      case "redo": return this.redo();
-    }
-    return { error: `unknown command ${JSON.stringify(command)}: expected ${COMMANDS.map((c) => c.name).join(", ")}` };
-  }
-
-  /** Plan a command on the active mockup's tree with its pack, and apply the plan as one step. */
-  private runPlan(plan: (tree: SyntaxTree, pack: string) => CommandPlan | EditRefusal | EditResult): EditResult | EditRefusal {
-    const name = this.activeName;
-    const tree = name === null ? null : this.tree(name);
-    if (name === null || !tree) return { error: "there is no active mockup", diagnostics: [] };
-    const p = plan(tree, mockupPack(this.document, name) ?? "base");
-    if ("error" in p || "edits" in p) return p;
-    return this.applyOps(name, p.ops, p.select);
+  run(command: string, args: CommandArgs = {}): CommandResult {
+    return runCommand(this.commandHost, command, args);
   }
 
   /** The node of the active mockup a click names, and its tree. */
@@ -530,46 +490,6 @@ export class DesignSession {
     const target = tree?.byId(node);
     if (!tree || !target) return { error: `${JSON.stringify(node)} is not a node of mockup ${JSON.stringify(name)}` };
     return { tree, target };
-  }
-
-  /**
-   * Apply a command's operations one after the other to the active mockup as one change and one step
-   * (C10): one `change` whose single edit turns the code before into the code after, an `insert` per
-   * inserted view, then the selection (`inserted`: the inserted views in source order). Nothing
-   * changes when any operation is refused.
-   */
-  private applyOps(name: string, ops: readonly OpOf[], select: SelectAfter): EditResult | EditRefusal {
-    const state = this.editable(name);
-    if ("error" in state) return state;
-    const start = state.tree!;
-    let tree = start;
-    const inserted: string[] = [];
-    for (const make of ops) {
-      const op = make(tree, inserted);
-      if ("error" in op) return op;
-      if (op.op === "text") {
-        const t = reparse(tree, op.edits);
-        if (!t.tree) return { error: "the edited source does not parse", diagnostics: t.diagnostics };
-        tree = t.tree;
-        continue;
-      }
-      const r = edit(tree, op);
-      if ("error" in r) return r;
-      if (op.op === "insert") {
-        const n = insertedNode(tree, r.tree);
-        if (n) inserted.push(n.id);
-      }
-      tree = r.tree;
-    }
-    if (tree.source === start.source) return { edits: [], source: start.source, tree: start };
-    const edits = diff(start.source, tree.source);
-    const final = tree;
-    this.commit(name, state, final.source, final, edits, {}, () => {
-      const added = inserted.map((id) => final.byId(id)).filter((n): n is ViewNode => !!n).sort((a, b) => a.first - b.first);
-      for (const n of added) this.notify({ kind: "insert", detail: { mockup: name, node: n.id, element: n.name } });
-      return select === "inserted" ? added.map((n) => n.id) : typeof select === "function" ? select(final, inserted) : select;
-    });
-    return { edits, source: final.source, tree: final };
   }
 
   /** A mockup's state when its code parses, else the refusal of an edit to it. */
