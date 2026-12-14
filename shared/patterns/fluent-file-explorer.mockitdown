@@ -1,0 +1,117 @@
+// Windows 11: File Explorer on This PC, its tab in the title bar, the address bar and search box, the command bar,
+// the navigation pane and the drives with their capacity bars. File Explorer is the active window.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 44)
+    DesktopIcon("Microsoft Edge", systemImage: "edge").position(x: 40, y: 134)
+    Window("This PC - File Explorer", systemImage: "file.explorer") {
+      WindowTabs {
+        WindowTab("This PC", systemImage: "this.pc").selected()
+        WindowTab("Projects", systemImage: "file.folder")
+        NewTabButton()
+      }
+      HStack(spacing: 4) {
+        Button(icon: "Back").buttonStyle(.subtle)
+        Button(icon: "Forward").buttonStyle(.subtle)
+        Button(icon: "arrow.up").buttonStyle(.subtle)
+        Button(icon: "Refresh").buttonStyle(.subtle)
+        AddressBar {
+          Image(systemName: "this.pc")
+          BreadcrumbBar(["This PC"])
+        }
+        AutoSuggestBox("Search This PC").frame(width: 240)
+      }
+      .padding(.horizontal, 8)
+      .padding(.vertical, 6)
+      CommandBar {
+        AppBarButton("New", icon: "Add")
+        AppBarSeparator()
+        AppBarButton(icon: "Cut")
+        AppBarButton(icon: "Copy")
+        AppBarButton(icon: "Paste")
+        AppBarButton(icon: "Rename")
+        AppBarButton(icon: "Share")
+        AppBarButton(icon: "Delete")
+        AppBarSeparator()
+        AppBarButton("Sort", icon: "Sort")
+        AppBarButton("View", icon: "View")
+        AppBarButton(icon: "More")
+        Spacer()
+        AppBarButton("Details", icon: "info.circle")
+      }
+      .padding(.horizontal, 4)
+      HStack(alignment: .top, spacing: 0) {
+        TreeView {
+          TreeViewItem("Home", icon: "explorer.home")
+          TreeViewItem("Gallery", icon: "explorer.gallery")
+          TreeViewItem("OneDrive - Personal", icon: "onedrive")
+          TreeViewItem("Desktop", icon: "user.desktop")
+          TreeViewItem("Downloads", icon: "user.downloads")
+          TreeViewItem("Documents", icon: "user.documents")
+          TreeViewItem("Pictures", icon: "user.pictures")
+          TreeViewItem("Music", icon: "user.music")
+          TreeViewItem("Videos", icon: "user.videos")
+          TreeViewItem("This PC", icon: "this.pc", expanded: true) {
+            TreeViewItem("Local Disk (C:)", icon: "local.disk")
+            TreeViewItem("Data (D:)", icon: "local.disk")
+          }
+          .selected()
+          TreeViewItem("Network", icon: "windows.network")
+        }
+        .frame(width: 220, maxHeight: .infinity)
+        VStack(alignment: .leading, spacing: 0) {
+          GroupHeader("Folders")
+          HStack(spacing: 4) {
+            FolderTile("Desktop", subtitle: "Stored locally", systemImage: "user.desktop")
+            FolderTile("Documents", subtitle: "Stored locally", systemImage: "user.documents")
+            FolderTile("Downloads", subtitle: "Stored locally", systemImage: "user.downloads")
+          }
+          HStack(spacing: 4) {
+            FolderTile("Music", subtitle: "Stored locally", systemImage: "user.music")
+            FolderTile("Pictures", subtitle: "Stored locally", systemImage: "user.pictures")
+            FolderTile("Videos", subtitle: "Stored locally", systemImage: "user.videos")
+          }
+          GroupHeader("Devices and drives")
+          HStack(spacing: 4) {
+            FolderTile("Local Disk (C:)", subtitle: "212 GB free of 476 GB", systemImage: "local.disk") {
+              ProgressBar(value: 0.55)
+            }
+            FolderTile("Data (D:)", subtitle: "731 GB free of 931 GB", systemImage: "local.disk") {
+              ProgressBar(value: 0.21)
+            }
+          }
+          Spacer()
+        }
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.layerBg)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      StatusBar {
+        TextBlock("8 items")
+      }
+    }
+    .frame(width: 1040, height: 640)
+    .position(x: 650, y: 360)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather")
+    TaskbarApps {
+      StartButton()
+      TaskbarSearch()
+      TaskbarPin("Task View", systemImage: "taskview")
+      TaskbarButton("This PC - File Explorer", systemImage: "file.explorer").selected()
+      TaskbarPin("Microsoft Edge", systemImage: "edge")
+      TaskbarPin("Microsoft Store", systemImage: "store")
+      TaskbarPin("Outlook", systemImage: "outlook")
+    }
+    NotificationArea {
+      TrayIcon("chevron.up")
+      TrayIcon("wifi")
+      TrayIcon("speaker.wave.2")
+      TrayIcon("battery.100")
+      Clock("3:12 PM", subtitle: "11/29/2026")
+    }
+  }
+}

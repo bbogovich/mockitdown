@@ -1,0 +1,113 @@
+// Windows 11: Outlook for Windows, its app bar of Mail, Calendar, People and To Do, the Home ribbon, the folder pane,
+// the Focused Inbox and the reading pane. Outlook is the active window.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 44)
+    DesktopIcon("Microsoft Edge", systemImage: "edge").position(x: 40, y: 134)
+    Window("Inbox - Nathan Lee - Outlook", systemImage: "outlook") {
+      HStack(alignment: .top, spacing: 0) {
+        AppRail {
+          AppRailItem("Mail", systemImage: "outlook.mail").selected()
+          AppRailItem("Calendar", systemImage: "outlook.calendar")
+          AppRailItem("People", systemImage: "outlook.people")
+          AppRailItem("To Do", systemImage: "outlook.todo")
+          AppRailItem("OneDrive", systemImage: "onedrive")
+          AppRailItem("Word", systemImage: "word")
+          AppRailItem("Excel", systemImage: "excel")
+        }
+        VStack(alignment: .leading, spacing: 0) {
+          SelectorBar(selection: "Home") {
+            SelectorBarItem("Home")
+            SelectorBarItem("View")
+            SelectorBarItem("Help")
+          }
+          CommandBar {
+            Button("New mail", icon: "Mail").buttonStyle(.accent)
+            AppBarSeparator()
+            AppBarButton("Delete", icon: "Delete")
+            AppBarButton("Archive", icon: "Archive")
+            AppBarButton("Report", icon: "Important")
+            AppBarSeparator()
+            AppBarButton("Reply", icon: "Reply")
+            AppBarButton("Reply all", icon: "ReplyAll")
+            AppBarButton("Forward", icon: "Forward")
+            AppBarSeparator()
+            AppBarButton("Read / Unread", icon: "Read")
+            AppBarToggleButton("Flag", icon: "Flag")
+            AppBarButton(icon: "More")
+          }
+          HStack(alignment: .top, spacing: 0) {
+            TreeView {
+              TreeViewItem("Favorites", expanded: true) {
+                TreeViewItem("Inbox", icon: "Inbox", badge: 3).selected()
+                TreeViewItem("Sent Items", icon: "SentItems")
+                TreeViewItem("Drafts", icon: "Drafts")
+              }
+              TreeViewItem("nathan.lee@contoso.com", expanded: true) {
+                TreeViewItem("Junk Email", icon: "Junk")
+                TreeViewItem("Archive", icon: "Archive")
+                TreeViewItem("Deleted Items", icon: "Delete")
+              }
+            }
+            .frame(width: 210, maxHeight: .infinity)
+            VStack(alignment: .leading, spacing: 0) {
+              SelectorBar(selection: "Focused") {
+                SelectorBarItem("Focused")
+                SelectorBarItem("Other")
+              }
+              ListView {
+                ListViewItem("Kenji Sato", subtitle: "Q4 roadmap review", detail: "10:42 AM", icon: "person.circle").selected()
+                ListViewItem("Lena Fischer", subtitle: "Re: Offsite logistics", detail: "9:17 AM", icon: "person.circle")
+                ListViewItem("Contoso Travel", subtitle: "Your trip to Seattle", detail: "Mon", icon: "person.circle")
+                ListViewItem("Priya Nair", subtitle: "Design tokens v3", detail: "Mon", icon: "person.circle")
+                ListViewItem("Marco Rossi", subtitle: "Lunch on Friday?", detail: "Sun", icon: "person.circle")
+                ListViewItem("Contoso Outdoor", subtitle: "Your order has shipped", detail: "Sat", icon: "person.circle")
+              }
+            }
+            .frame(width: 320, maxHeight: .infinity)
+            VStack(alignment: .leading, spacing: 14) {
+              TextBlock("Q4 roadmap review", style: .subtitle)
+              HStack(spacing: 12) {
+                PersonPicture("Kenji Sato")
+                VStack(alignment: .leading, spacing: 0) {
+                  TextBlock("Kenji Sato", style: .bodyStrong)
+                  TextBlock("To: Design team · Today 10:42 AM", style: .caption)
+                }
+              }
+              TextBlock("Hi all,\n\nHere are the slides for tomorrow's review. Please add your team's top three priorities to slide 6 before 5 pm.\n\nThanks,\nKenji")
+              Spacer()
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(.layerBg)
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .frame(width: 1120, height: 680)
+    .position(x: 650, y: 370)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather")
+    TaskbarApps {
+      StartButton()
+      TaskbarSearch()
+      TaskbarPin("Task View", systemImage: "taskview")
+      TaskbarPin("File Explorer", systemImage: "file.explorer")
+      TaskbarPin("Microsoft Edge", systemImage: "edge")
+      TaskbarPin("Microsoft Store", systemImage: "store")
+      TaskbarButton("Inbox - Nathan Lee - Outlook", systemImage: "outlook").selected()
+    }
+    NotificationArea {
+      TrayIcon("chevron.up")
+      TrayIcon("wifi")
+      TrayIcon("speaker.wave.2")
+      TrayIcon("battery.100")
+      Clock("3:26 PM", subtitle: "11/29/2026")
+    }
+  }
+}

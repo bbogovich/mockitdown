@@ -1,16 +1,16 @@
-// fluent own elements: ToggleSplitButton, ToggleSwitch, TokenizingTextBox, ToolTip, TreeView, TreeViewItem, TreeViewNode, TwoPaneView, UniformGrid, Viewbox, WebView2, WrapPanel
+// fluent own elements: Slider, SplitButton, SplitView, StackPanel, StartButton, StartMenu, StartMenuFooter, StartSearch, StartSection, StatusBar, SymbolIcon, TabView
 VStack(alignment: .leading, spacing: 12) {
-  ToggleSplitButton("Label")
-  ToggleSwitch("Label")
-  TokenizingTextBox("Header")
-  ToolTip("Text") { Text("Content"); Button("Action") }
-  TreeView() { Text("First item"); Text("Second item") }
-  TreeViewItem("Label")
-  TreeViewNode("Label")
-  TwoPaneView() { Text("Content"); Button("Action") }
-  UniformGrid() { Text("Content"); Button("Action") }
-  Viewbox() { Text("Content"); Button("Action") }
-  WebView2("Label").frame(width: 160, height: 96)
-  WrapPanel() { Text("Content"); Button("Action") }
+  Slider("Label")
+  SplitButton("Label")
+  SplitView() { Text("Content"); Button("Action") }
+  StackPanel() { Text("Content"); Button("Action") }
+  StartButton()
+  StartMenu() { Text("Content"); Button("Action") }
+  StartMenuFooter() { Text("Content"); Button("Action") }
+  StartSearch()
+  StartSection("Title") { Text("Content"); Button("Action") }
+  StatusBar() { Text("Content"); Button("Action") }
+  SymbolIcon("star")
+  TabView() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
 }
 .padding()

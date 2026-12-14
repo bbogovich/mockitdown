@@ -1,16 +1,16 @@
-// fluent own elements: Canvas, CheckBox, ColorPicker, ComboBox, ComboBoxItem, CommandBar, CommandBarFlyout, ContentDialog, DataGrid, DataGridTemplateColumn, DataGridTextColumn, DatePicker
+// fluent own elements: BreadcrumbBar, Button, CalendarDatePicker, CalendarView, Canvas, CheckBox, Clock, ColorPicker, ComboBox, ComboBoxItem, CommandBar, CommandBarFlyout
 VStack(alignment: .leading, spacing: 12) {
+  BreadcrumbBar(["One", "Two", "Three"])
+  Button("Label")
+  CalendarDatePicker("Header", selection: "2026-11-23")
+  CalendarView()
   Canvas() { Text("Content"); Button("Action") }
   CheckBox("Label")
+  Clock("3:05 PM", subtitle: "11/29/2026")
   ColorPicker("Label").frame(width: 160, height: 96)
   ComboBox("Header", options: ["Small", "Medium", "Large"], selection: "Medium")
   ComboBoxItem("Content")
   CommandBar() { Button("Save"); Button("Share") }
   CommandBarFlyout("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
-  ContentDialog("Title") { Text("Content"); Button("Action") }
-  DataGrid(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
-  DataGridTemplateColumn("Title")
-  DataGridTextColumn("Title")
-  DatePicker("Header", selection: "2026-11-23")
 }
 .padding()

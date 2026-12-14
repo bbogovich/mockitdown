@@ -1,16 +1,16 @@
-// fluent own elements: DockPanel, DropDownButton, Expander, FlipView, Flyout, FontIcon, Frame, Grid, GridView, GridViewItem, HeaderedContentControl, Hyperlink
+// fluent own elements: ContentDialog, DataGrid, DataGridTemplateColumn, DataGridTextColumn, DatePicker, Desktop, DesktopIcon, DockPanel, DropDownButton, Expander, FlipView, Flyout
 VStack(alignment: .leading, spacing: 12) {
+  ContentDialog("Title") { Text("Content"); Button("Action") }
+  DataGrid(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
+  DataGridTemplateColumn("Title")
+  DataGridTextColumn("Title")
+  DatePicker("Header", selection: "2026-11-23")
+  Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+  DesktopIcon("Recycle Bin", systemImage: "recycle.bin")
   DockPanel() { Text("Content"); Button("Action") }
   DropDownButton("Label")
   Expander("Header") { Text("Content"); Button("Action") }
   FlipView("Label").frame(width: 160, height: 96)
   Flyout("Title") { Text("Content"); Button("Action") }
-  FontIcon("star")
-  Frame() { Text("Content"); Button("Action") }
-  Grid() { Text("Content"); Button("Action") }
-  GridView() { Text("Content"); Button("Action") }
-  GridViewItem() { Text("Content"); Button("Action") }
-  HeaderedContentControl("Header") { Text("First item"); Text("Second item") }
-  Hyperlink("Label")
 }
 .padding()

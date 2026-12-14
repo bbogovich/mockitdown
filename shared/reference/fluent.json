@@ -13,8 +13,19 @@
  "device": "desktop",
  "chrome": "windows",
  "group": "Desktop",
- "trademarks": "Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.",
+ "trademarks": "Microsoft, Windows, the Windows logo, Windows 11, File Explorer, Microsoft Edge, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive and Microsoft Store are trademarks of the Microsoft group of companies.",
  "elements": [
+  {
+   "name": "AddressBar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "An address field: File Explorer's breadcrumbs, Microsoft Edge's address: AddressBar { Image(systemName: \"explorer.home\") BreadcrumbBar([\"Home\"]) }",
+   "own": true,
+   "sample": "AddressBar() {\n  Image(systemName: \"this.pc\")\n  BreadcrumbBar([\"This PC\"])\n}\n.frame(width: 280)",
+   "variants_sample": null
+  },
   {
    "name": "AnimatedVisualPlayer",
    "role": "placeholder",
@@ -80,6 +91,43 @@
    "doc": "selected: true = IsChecked",
    "own": true,
    "sample": "AppBarToggleButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "AppCategory",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A category of All in category view, four app icons over its name: AppCategory(\"Productivity\") { Image(systemName: \"word\") … }",
+   "own": true,
+   "sample": "AppCategory(\"Productivity\") {\n  Image(systemName: \"word\")\n  Image(systemName: \"excel\")\n  Image(systemName: \"powerpoint\")\n  Image(systemName: \"onenote\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "AppRail",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Outlook's app bar down the left edge: AppRailItem…",
+   "own": true,
+   "sample": "AppRail() {\n  AppRailItem(\"Mail\", systemImage: \"outlook.mail\").selected()\n  AppRailItem(\"Calendar\", systemImage: \"outlook.calendar\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "AppRailItem",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An app of Outlook's app bar, its colour icon over its name; .selected()",
+   "own": true,
+   "sample": "AppRailItem(\"People\", systemImage: \"outlook.people\")",
    "variants_sample": null
   },
   {
@@ -205,6 +253,19 @@
    "doc": "CheckBox(\"Remember me\", checked: true | .indeterminate)",
    "own": true,
    "sample": "CheckBox(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Clock",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The time over the date at the taskbar's right: Clock(\"3:05 PM\", subtitle: \"11/29/2026\")",
+   "own": true,
+   "sample": "Clock(\"3:05 PM\", subtitle: \"11/29/2026\")",
    "variants_sample": null
   },
   {
@@ -347,6 +408,30 @@
    "variants_sample": null
   },
   {
+   "name": "Desktop",
+   "role": "canvas",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Windows 11 desktop with the Bloom wallpaper drawn in the stylesheet (never the picture); place windows, icons and the Start menu with .position(x:y:)",
+   "own": true,
+   "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "DesktopIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "DesktopIcon(\"Recycle Bin\", systemImage: \"recycle.bin\") — a 32 px icon over a white label; .selected()",
+   "own": true,
+   "sample": "DesktopIcon(\"Recycle Bin\", systemImage: \"recycle.bin\")",
+   "variants_sample": null
+  },
+  {
    "name": "DockPanel",
    "role": "vstack",
    "params": [],
@@ -419,6 +504,19 @@
    "variants_sample": null
   },
   {
+   "name": "FolderTile",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A folder or drive tile of File Explorer: FolderTile(\"Desktop\", subtitle: \"Stored locally\", systemImage: \"user.desktop\"); a drive's capacity bar as its child",
+   "own": true,
+   "sample": "FolderTile(\"Local Disk (C:)\", subtitle: \"212 GB free of 476 GB\", systemImage: \"local.disk\") {\n  ProgressBar(value: 0.55)\n}\n.frame(width: 260)",
+   "variants_sample": null
+  },
+  {
    "name": "FontIcon",
    "role": "icon",
    "params": [
@@ -477,6 +575,19 @@
    "doc": "",
    "own": true,
    "sample": "GridViewItem() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "GroupHeader",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A section heading of File Explorer's views: GroupHeader(\"Quick access\")",
+   "own": true,
+   "sample": "GroupHeader(\"Content\")",
    "variants_sample": null
   },
   {
@@ -800,6 +911,32 @@
    "variants_sample": null
   },
   {
+   "name": "NewTabButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "systemImage": "plus"
+   },
+   "variants": [],
+   "doc": "The + after the title-bar tabs",
+   "own": true,
+   "sample": "NewTabButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NotificationArea",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The tray at the taskbar's right: TrayIcon… Clock",
+   "own": true,
+   "sample": "NotificationArea() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
    "name": "NumberBox",
    "role": "textfield",
    "params": [
@@ -862,6 +999,19 @@
    "variants_sample": null
   },
   {
+   "name": "PinnedApp",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A pinned app, its icon over its name: PinnedApp(\"Edge\", systemImage: \"edge\")",
+   "own": true,
+   "sample": "PinnedApp(\"File Explorer\", systemImage: \"file.explorer\")",
+   "variants_sample": null
+  },
+  {
    "name": "PipsPager",
    "role": "pagination",
    "params": [],
@@ -899,6 +1049,21 @@
    "doc": "",
    "own": true,
    "sample": "TabView { PivotItem(\"Inbox\") { Text(\"Inbox content\") }; PivotItem(\"Archive\") { Text(\"Archive content\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "PowerButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "systemImage": "power"
+   },
+   "variants": [],
+   "doc": "Power at the Start menu's foot",
+   "own": true,
+   "sample": "PowerButton(\"Label\")",
    "variants_sample": null
   },
   {
@@ -994,6 +1159,19 @@
    "doc": "RatingControl(3.5, max: 5, label:)",
    "own": true,
    "sample": "RatingControl(60)",
+   "variants_sample": null
+  },
+  {
+   "name": "RecommendedItem",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A recommended file or app: RecommendedItem(\"Budget 2027.xlsx\", subtitle: \"Yesterday at 6:40 PM\", systemImage: \"excel.file\")",
+   "own": true,
+   "sample": "RecommendedItem(\"Budget 2027.xlsx\", subtitle: \"Yesterday at 6:40 PM\", systemImage: \"excel.file\").frame(width: 260)",
    "variants_sample": null
   },
   {
@@ -1196,6 +1374,84 @@
    "variants_sample": null
   },
   {
+   "name": "StartButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "label": "Start",
+    "systemImage": "start"
+   },
+   "variants": [],
+   "doc": "Start with the Windows 11 logo (ADR-16.D1); .selected() while the Start menu is open",
+   "own": true,
+   "sample": "StartButton()",
+   "variants_sample": null
+  },
+  {
+   "name": "StartMenu",
+   "role": "card",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Start menu: StartMenu { StartSearch() StartSection(\"Pinned\") { PinnedApp… } StartSection(\"Recommended\") { RecommendedItem… } StartMenuFooter { UserButton PowerButton } }",
+   "own": true,
+   "sample": "StartMenu() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "StartMenuFooter",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Start menu's foot: UserButton, Spacer(), PowerButton()",
+   "own": true,
+   "sample": "StartMenuFooter() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "StartSearch",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "search",
+    "placeholder": "Search for apps, settings, and documents"
+   },
+   "variants": [],
+   "doc": "The Start menu's search box",
+   "own": true,
+   "sample": "StartSearch()",
+   "variants_sample": null
+  },
+  {
+   "name": "StartSection",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A section of the Start menu, its title above its apps or files",
+   "own": true,
+   "sample": "StartSection(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "StatusBar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A window's status line: StatusBar { TextBlock(\"6 items\") }",
+   "own": true,
+   "sample": "StatusBar() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
    "name": "SymbolIcon",
    "role": "icon",
    "params": [
@@ -1233,6 +1489,70 @@
    "doc": "",
    "own": true,
    "sample": "TabView { TabViewItem(\"Inbox\") { Text(\"Inbox content\") }; TabViewItem(\"Archive\") { Text(\"Archive content\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "Taskbar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The 48 px taskbar: WidgetsButton at the left, TaskbarApps centred, NotificationArea at the right",
+   "own": true,
+   "sample": "Taskbar() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "TaskbarApps",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The centred group: StartButton, TaskbarSearch, TaskbarPin… TaskbarButton…",
+   "own": true,
+   "sample": "TaskbarApps() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "TaskbarButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A running app's taskbar button, its icon over the indicator; the label is the window's title; .selected() for the active window (the longer accent indicator)",
+   "own": true,
+   "sample": "TaskbarButton(\"Home - File Explorer\", systemImage: \"file.explorer\").selected()",
+   "variants_sample": null
+  },
+  {
+   "name": "TaskbarPin",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A pinned app with no window open: its icon only",
+   "own": true,
+   "sample": "TaskbarPin(\"Microsoft Store\", systemImage: \"store\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TaskbarSearch",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "search",
+    "placeholder": "Search"
+   },
+   "variants": [],
+   "doc": "The taskbar's search box",
+   "own": true,
+   "sample": "TaskbarSearch()",
    "variants_sample": null
   },
   {
@@ -1394,6 +1714,19 @@
    "variants_sample": null
   },
   {
+   "name": "TrayIcon",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A tray icon: TrayIcon(\"wifi\")",
+   "own": true,
+   "sample": "TrayIcon(\"star\")",
+   "variants_sample": null
+  },
+  {
    "name": "TreeView",
    "role": "list",
    "params": [],
@@ -1455,6 +1788,19 @@
    "variants_sample": null
   },
   {
+   "name": "UserButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The account at the Start menu's foot: UserButton(\"Nathan Lee\", systemImage: \"user.picture\")",
+   "own": true,
+   "sample": "UserButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
    "name": "Viewbox",
    "role": "zstack",
    "params": [],
@@ -1478,6 +1824,75 @@
    "doc": "",
    "own": true,
    "sample": "WebView2(\"Label\").frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "WidgetsButton",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The weather at the taskbar's left: WidgetsButton(\"72°F\", subtitle: \"Sunny\", systemImage: \"weather\")",
+   "own": true,
+   "sample": "WidgetsButton(\"72°F\", subtitle: \"Sunny\", systemImage: \"weather\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Window",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [
+    "active",
+    "inactive"
+   ],
+   "doc": "A Windows 11 window drawn inside a Desktop, Mica with an 8 px corner and the minimize, maximize and close buttons: Window(\"Notepad\", systemImage: \"windows.notepad\") { … } · .variant(.inactive); a window whose first child is WindowTabs holds the tabs in its title bar; .snapped() for a window in a snap layout, without the round corners",
+   "own": true,
+   "sample": "Window(\"Untitled - Notepad\", systemImage: \"windows.notepad\") {\n  TextBlock(\"Shopping list\")\n}\n.frame(width: 280, height: 150)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Untitled - Notepad\", systemImage: \"windows.notepad\") {\n      TextBlock(\"Shopping list\")\n    }\n    .frame(width: 280, height: 150).variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Untitled - Notepad\", systemImage: \"windows.notepad\") {\n      TextBlock(\"Shopping list\")\n    }\n    .frame(width: 280, height: 150).variant(\"inactive\"); Text(\"inactive\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "WindowTab",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A title-bar tab with its icon and close button; .selected() for the current one",
+   "own": true,
+   "sample": "WindowTab(\"Documents\", systemImage: \"user.documents\").selected()",
+   "variants_sample": null
+  },
+  {
+   "name": "WindowTabs",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The tabs in a window's title bar (File Explorer, Microsoft Edge): WindowTabs { WindowTab(\"Home\", systemImage: \"explorer.home\").selected() NewTabButton() }",
+   "own": true,
+   "sample": "WindowTabs() {\n  WindowTab(\"Home\", systemImage: \"explorer.home\").selected()\n  NewTabButton()\n}\n.frame(width: 280)",
+   "variants_sample": null
+  },
+  {
+   "name": "WindowsLogo",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "name": "windowsLogo",
+    "variant": "logo"
+   },
+   "variants": [],
+   "doc": "The Windows 11 logo (ADR-16.D1): four squares in the logo's blues, masked from SVG in the pack stylesheet",
+   "own": true,
+   "sample": "WindowsLogo()",
    "variants_sample": null
   },
   {

@@ -1,16 +1,28 @@
-// fluent own elements: AnimatedVisualPlayer, AppBarButton, AppBarElementContainer, AppBarSeparator, AppBarToggleButton, AutoSuggestBox, BitmapIcon, Border, BreadcrumbBar, Button, CalendarDatePicker, CalendarView
+// fluent own elements: AddressBar, AnimatedVisualPlayer, AppBarButton, AppBarElementContainer, AppBarSeparator, AppBarToggleButton, AppCategory, AppRail, AppRailItem, AutoSuggestBox, BitmapIcon, Border
 VStack(alignment: .leading, spacing: 12) {
+  AddressBar() {
+  Image(systemName: "this.pc")
+  BreadcrumbBar(["This PC"])
+}
+.frame(width: 280)
   AnimatedVisualPlayer("Label").frame(width: 160, height: 96)
   AppBarButton("Label")
   AppBarElementContainer() { Text("Content"); Button("Action") }
   AppBarSeparator()
   AppBarToggleButton("Label")
+  AppCategory("Productivity") {
+  Image(systemName: "word")
+  Image(systemName: "excel")
+  Image(systemName: "powerpoint")
+  Image(systemName: "onenote")
+}
+  AppRail() {
+  AppRailItem("Mail", systemImage: "outlook.mail").selected()
+  AppRailItem("Calendar", systemImage: "outlook.calendar")
+}
+  AppRailItem("People", systemImage: "outlook.people")
   AutoSuggestBox("Placeholder")
   BitmapIcon("star")
   Border() { Text("Content"); Button("Action") }
-  BreadcrumbBar(["One", "Two", "Three"])
-  Button("Label")
-  CalendarDatePicker("Header", selection: "2026-11-23")
-  CalendarView()
 }
 .padding()

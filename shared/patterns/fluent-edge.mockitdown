@@ -1,0 +1,103 @@
+// Windows 11: Microsoft Edge with three tabs in its title bar, the toolbar with the address bar, and an invented
+// outdoor shop's page. Microsoft Edge is the active window.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 44)
+    DesktopIcon("Microsoft Edge", systemImage: "edge").position(x: 40, y: 134)
+    Window("Contoso Outdoor - Microsoft Edge", systemImage: "edge") {
+      WindowTabs {
+        WindowTab("Contoso Outdoor", systemImage: "globe").selected()
+        WindowTab("Trail maps - Contoso", systemImage: "map")
+        WindowTab("Weekend weather", systemImage: "cloud.sun")
+        NewTabButton()
+      }
+      HStack(spacing: 4) {
+        Button(icon: "Back").buttonStyle(.subtle)
+        Button(icon: "Forward").buttonStyle(.subtle)
+        Button(icon: "Refresh").buttonStyle(.subtle)
+        AddressBar {
+          Image(systemName: "lock")
+          Text("https://www.contoso.com/outdoor")
+          Spacer()
+          Image(systemName: "star")
+        }
+        Button(icon: "Favorite").buttonStyle(.subtle)
+        Button(icon: "square.on.square").buttonStyle(.subtle)
+        Button(icon: "More").buttonStyle(.subtle)
+      }
+      .padding(.horizontal, 8)
+      .padding(.vertical, 6)
+      VStack(alignment: .leading, spacing: 16) {
+        HStack(spacing: 24) {
+          TextBlock("Contoso Outdoor", style: .subtitle)
+          TextBlock("Tents")
+          TextBlock("Packs")
+          TextBlock("Footwear")
+          TextBlock("Trail maps")
+          Spacer()
+          Button("Sign in")
+        }
+        HStack(alignment: .top, spacing: 24) {
+          Image().frame(width: 520, height: 300)
+          VStack(alignment: .leading, spacing: 12) {
+            TextBlock("Autumn on the ridge", style: .title)
+            TextBlock("Lightweight shelters and layers for the season's first cold nights, tested on the Contoso ridge trail.")
+            HStack {
+              Button("Shop the collection").buttonStyle(.accent)
+              Button("Trail guide")
+            }
+          }
+          .frame(maxWidth: .infinity)
+        }
+        HStack(spacing: 16) {
+          VStack(alignment: .leading, spacing: 6) {
+            Image().frame(width: 220, height: 120)
+            TextBlock("Summit 2 tent", style: .bodyStrong)
+            TextBlock("$249.00")
+          }
+          VStack(alignment: .leading, spacing: 6) {
+            Image().frame(width: 220, height: 120)
+            TextBlock("Ridge 40 L pack", style: .bodyStrong)
+            TextBlock("$139.00")
+          }
+          VStack(alignment: .leading, spacing: 6) {
+            Image().frame(width: 220, height: 120)
+            TextBlock("Trail runner GTX", style: .bodyStrong)
+            TextBlock("$119.00")
+          }
+          VStack(alignment: .leading, spacing: 6) {
+            Image().frame(width: 220, height: 120)
+            TextBlock("Down hooded jacket", style: .bodyStrong)
+            TextBlock("$189.00")
+          }
+        }
+        Spacer()
+      }
+      .padding(24)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .background(.layerBg)
+    }
+    .frame(width: 1080, height: 680)
+    .position(x: 640, y: 370)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather")
+    TaskbarApps {
+      StartButton()
+      TaskbarSearch()
+      TaskbarPin("Task View", systemImage: "taskview")
+      TaskbarPin("File Explorer", systemImage: "file.explorer")
+      TaskbarButton("Contoso Outdoor - Microsoft Edge", systemImage: "edge").selected()
+      TaskbarPin("Microsoft Store", systemImage: "store")
+      TaskbarPin("Outlook", systemImage: "outlook")
+    }
+    NotificationArea {
+      TrayIcon("chevron.up")
+      TrayIcon("wifi")
+      TrayIcon("speaker.wave.2")
+      TrayIcon("battery.100")
+      Clock("3:20 PM", subtitle: "11/29/2026")
+    }
+  }
+}

@@ -1081,6 +1081,18 @@
       "area": "pack"
     },
     {
+      "name": "pack-fluent-own-10",
+      "area": "pack"
+    },
+    {
+      "name": "pack-fluent-own-11",
+      "area": "pack"
+    },
+    {
+      "name": "pack-fluent-own-12",
+      "area": "pack"
+    },
+    {
       "name": "pack-gem-own-1",
       "area": "pack"
     },
@@ -2003,6 +2015,10 @@
     {
       "name": "vista-screen",
       "area": "vista"
+    },
+    {
+      "name": "fluent-screen",
+      "area": "fluent"
     },
     {
       "name": "cde-screen",

@@ -1,0 +1,16 @@
+// fluent own elements: TabViewItem, Taskbar, TaskbarApps, TaskbarButton, TaskbarPin, TaskbarSearch, TeachingTip, TextBlock, TextBox, TimePicker, TitleBar, ToggleButton
+VStack(alignment: .leading, spacing: 12) {
+  TabView { TabViewItem("Inbox") { Text("Inbox content") }; TabViewItem("Archive") { Text("Archive content") } }
+  Taskbar() { Text("Content"); Button("Action") }
+  TaskbarApps() { Text("Content"); Button("Action") }
+  TaskbarButton("Home - File Explorer", systemImage: "file.explorer").selected()
+  TaskbarPin("Microsoft Store", systemImage: "store")
+  TaskbarSearch()
+  TeachingTip("Title") { Text("Content"); Button("Action") }
+  TextBlock("Content")
+  TextBox("Header")
+  TimePicker("Header", selection: "2026-11-23")
+  TitleBar("Title") { Text("Content"); Button("Action") }
+  ToggleButton("Label")
+}
+.padding()

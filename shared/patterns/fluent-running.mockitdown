@@ -1,0 +1,142 @@
+// Windows 11 with applications running in a snap layout: Microsoft Edge snapped to the left half, File Explorer and
+// Outlook to the right quarters, without their round corners. Microsoft Edge is the active window; each window has
+// its button on the centred taskbar, among the pinned apps.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 44)
+    Window("Projects - File Explorer", systemImage: "file.explorer") {
+      WindowTabs {
+        WindowTab("Projects", systemImage: "file.folder").selected()
+        NewTabButton()
+      }
+      HStack(spacing: 4) {
+        Button(icon: "Back").buttonStyle(.subtle)
+        Button(icon: "arrow.up").buttonStyle(.subtle)
+        AddressBar {
+          Image(systemName: "file.folder")
+          BreadcrumbBar(["Documents", "Projects"])
+        }
+        AutoSuggestBox("Search Projects").frame(width: 150)
+      }
+      .padding(.horizontal, 8)
+      .padding(.vertical, 4)
+      CommandBar {
+        AppBarButton("New", icon: "Add")
+        AppBarSeparator()
+        AppBarButton(icon: "Cut")
+        AppBarButton(icon: "Copy")
+        AppBarButton(icon: "Delete")
+        AppBarSeparator()
+        AppBarButton("Sort", icon: "Sort")
+        AppBarButton("View", icon: "View")
+      }
+      .padding(.horizontal, 4)
+      ListView {
+        ListViewItem("Brand refresh", detail: "11/20/2026 4:12 PM", icon: "file.folder")
+        ListViewItem("Budget 2027.xlsx", detail: "11/22/2026 6:40 PM", icon: "excel.file")
+        ListViewItem("Kickoff notes.docx", detail: "11/21/2026 11:15 AM", icon: "word.file")
+        ListViewItem("Roadmap.pptx", detail: "11/23/2026 10:42 AM", icon: "powerpoint.file").selected()
+        ListViewItem("Trail map.pdf", detail: "11/19/2026 8:03 AM", icon: "pdf.file")
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .background(.layerBg)
+    }
+    .snapped()
+    .variant(.inactive)
+    .frame(width: 640, height: 376)
+    .position(x: 960, y: 188)
+    Window("Contoso Outdoor - Microsoft Edge", systemImage: "edge") {
+      WindowTabs {
+        WindowTab("Contoso Outdoor", systemImage: "globe").selected()
+        WindowTab("Trail maps - Contoso", systemImage: "map")
+        NewTabButton()
+      }
+      HStack(spacing: 4) {
+        Button(icon: "Back").buttonStyle(.subtle)
+        Button(icon: "Refresh").buttonStyle(.subtle)
+        AddressBar {
+          Image(systemName: "lock")
+          Text("https://www.contoso.com/outdoor")
+          Spacer()
+          Image(systemName: "star")
+        }
+        Button(icon: "Favorite").buttonStyle(.subtle)
+        Button(icon: "More").buttonStyle(.subtle)
+      }
+      .padding(.horizontal, 8)
+      .padding(.vertical, 6)
+      VStack(alignment: .leading, spacing: 14) {
+        HStack(spacing: 18) {
+          TextBlock("Contoso Outdoor", style: .subtitle)
+          TextBlock("Tents")
+          TextBlock("Packs")
+          TextBlock("Footwear")
+          Spacer()
+        }
+        Image().frame(width: 590, height: 260)
+        TextBlock("Autumn on the ridge", style: .title)
+        TextBlock("Lightweight shelters and layers for the season's first cold nights.")
+        HStack {
+          Button("Shop the collection").buttonStyle(.accent)
+          Button("Trail guide")
+        }
+        Spacer()
+      }
+      .padding(20)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .background(.layerBg)
+    }
+    .snapped()
+    .frame(width: 640, height: 752)
+    .position(x: 320, y: 376)
+    Window("Inbox - Nathan Lee - Outlook", systemImage: "outlook") {
+      HStack(alignment: .top, spacing: 0) {
+        AppRail {
+          AppRailItem("Mail", systemImage: "outlook.mail").selected()
+          AppRailItem("Calendar", systemImage: "outlook.calendar")
+          AppRailItem("People", systemImage: "outlook.people")
+          AppRailItem("To Do", systemImage: "outlook.todo")
+        }
+        VStack(alignment: .leading, spacing: 0) {
+          SelectorBar(selection: "Focused") {
+            SelectorBarItem("Focused")
+            SelectorBarItem("Other")
+          }
+          ListView {
+            ListViewItem("Kenji Sato", subtitle: "Q4 roadmap review", detail: "10:42 AM", icon: "person.circle").selected()
+            ListViewItem("Lena Fischer", subtitle: "Re: Offsite logistics", detail: "9:17 AM", icon: "person.circle")
+            ListViewItem("Contoso Travel", subtitle: "Your trip to Seattle", detail: "Mon", icon: "person.circle")
+            ListViewItem("Priya Nair", subtitle: "Design tokens v3", detail: "Mon", icon: "person.circle")
+          }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.layerBg)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .snapped()
+    .variant(.inactive)
+    .frame(width: 640, height: 376)
+    .position(x: 960, y: 564)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather")
+    TaskbarApps {
+      StartButton()
+      TaskbarSearch()
+      TaskbarPin("Task View", systemImage: "taskview")
+      TaskbarButton("Projects - File Explorer", systemImage: "file.explorer")
+      TaskbarButton("Contoso Outdoor - Microsoft Edge", systemImage: "edge").selected()
+      TaskbarPin("Microsoft Store", systemImage: "store")
+      TaskbarButton("Inbox - Nathan Lee - Outlook", systemImage: "outlook")
+    }
+    NotificationArea {
+      TrayIcon("chevron.up")
+      TrayIcon("wifi")
+      TrayIcon("speaker.wave.2")
+      TrayIcon("battery.100")
+      Clock("3:31 PM", subtitle: "11/29/2026")
+    }
+  }
+}

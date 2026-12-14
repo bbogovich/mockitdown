@@ -4,7 +4,7 @@
 
 **Imitates:** Fluent 2 · WinUI 3 (Windows 11 desktop apps) Windows App SDK 1.8 · **Pack id:** `fluent` · **Selected by:** `pack="fluent"`, `import WinUI`, `import FluentUI`, `import Fluent`, `import WindowsAppSDK`, `import Microsoft.UI.Xaml` · **Default device:** desktop (windows chrome)
 
-108 own elements, plus 125 core elements in this pack's style.
+140 own elements, plus 125 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -12,6 +12,24 @@ defaults and variants.
 ## Pack elements
 
 <div class="ref-grid" markdown>
+
+<div class="ref-card" markdown>
+
+### `AddressBar`
+
+An address field: File Explorer's breadcrumbs, Microsoft Edge's address: AddressBar { Image(systemName: "explorer.home") BreadcrumbBar(["Home"]) }
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+AddressBar() {
+  Image(systemName: "this.pc")
+  BreadcrumbBar(["This PC"])
+}
+.frame(width: 280)
+```
+
+</div>
 
 <div class="ref-card" markdown>
 
@@ -73,6 +91,56 @@ selected: true = IsChecked
 
 ```mockitdown pack="fluent" device="fit" source="true"
 AppBarToggleButton("Label")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AppCategory`
+
+A category of All in category view, four app icons over its name: AppCategory("Productivity") { Image(systemName: "word") … }
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+AppCategory("Productivity") {
+  Image(systemName: "word")
+  Image(systemName: "excel")
+  Image(systemName: "powerpoint")
+  Image(systemName: "onenote")
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AppRail`
+
+Outlook's app bar down the left edge: AppRailItem…
+
+<p class="ref-props">role <code>vstack</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+AppRail() {
+  AppRailItem("Mail", systemImage: "outlook.mail").selected()
+  AppRailItem("Calendar", systemImage: "outlook.calendar")
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `AppRailItem`
+
+An app of Outlook's app bar, its colour icon over its name; .selected()
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+AppRailItem("People", systemImage: "outlook.people")
 ```
 
 </div>
@@ -205,6 +273,20 @@ CheckBox("Remember me", checked: true \| .indeterminate)
 
 ```mockitdown pack="fluent" device="fit" source="true"
 CheckBox("Label")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Clock`
+
+The time over the date at the taskbar's right: Clock("3:05 PM", subtitle: "11/29/2026")
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+Clock("3:05 PM", subtitle: "11/29/2026")
 ```
 
 </div>
@@ -345,6 +427,34 @@ DatePicker("Header", selection: "2026-11-23")
 
 </div>
 
+<div class="ref-card ref-card--wide" markdown>
+
+### `Desktop`
+
+The Windows 11 desktop with the Bloom wallpaper drawn in the stylesheet (never the picture); place windows, icons and the Start menu with .position(x:y:)
+
+<p class="ref-props">role <code>canvas</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `DesktopIcon`
+
+DesktopIcon("Recycle Bin", systemImage: "recycle.bin") — a 32 px icon over a white label; .selected()
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+DesktopIcon("Recycle Bin", systemImage: "recycle.bin")
+```
+
+</div>
+
 <div class="ref-card" markdown>
 
 ### `DockPanel`
@@ -413,6 +523,23 @@ Flyout("Title") { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `FolderTile`
+
+A folder or drive tile of File Explorer: FolderTile("Desktop", subtitle: "Stored locally", systemImage: "user.desktop"); a drive's capacity bar as its child
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+FolderTile("Local Disk (C:)", subtitle: "212 GB free of 476 GB", systemImage: "local.disk") {
+  ProgressBar(value: 0.55)
+}
+.frame(width: 260)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `FontIcon`
 
 FontIcon("Mail") — Fluent / Segoe Fluent Icons name
@@ -475,6 +602,20 @@ GridView() { Text("Content"); Button("Action") }
 
 ```mockitdown pack="fluent" device="fit" source="true"
 GridViewItem() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `GroupHeader`
+
+A section heading of File Explorer's views: GroupHeader("Quick access")
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+GroupHeader("Content")
 ```
 
 </div>
@@ -793,6 +934,34 @@ NavigationViewItemSeparator()
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `NewTabButton`
+
+The + after the title-bar tabs
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;plus&quot;</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+NewTabButton("Label")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `NotificationArea`
+
+The tray at the taskbar's right: TrayIcon… Clock
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+NotificationArea() { Text("Content"); Button("Action") }
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `NumberBox`
@@ -853,6 +1022,20 @@ PersonPicture("Ana Lima")
 
 <div class="ref-card" markdown>
 
+### `PinnedApp`
+
+A pinned app, its icon over its name: PinnedApp("Edge", systemImage: "edge")
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+PinnedApp("File Explorer", systemImage: "file.explorer")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `PipsPager`
 
 PipsPager(count: 5, page: 2)
@@ -887,6 +1070,20 @@ Pivot() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem 
 
 ```mockitdown pack="fluent" device="fit" source="true"
 TabView { PivotItem("Inbox") { Text("Inbox content") }; PivotItem("Archive") { Text("Archive content") } }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `PowerButton`
+
+Power at the Start menu's foot
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;power&quot;</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+PowerButton("Label")
 ```
 
 </div>
@@ -985,6 +1182,20 @@ RatingControl(3.5, max: 5, label:)
 
 ```mockitdown pack="fluent" device="fit" source="true"
 RatingControl(60)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `RecommendedItem`
+
+A recommended file or app: RecommendedItem("Budget 2027.xlsx", subtitle: "Yesterday at 6:40 PM", systemImage: "excel.file")
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+RecommendedItem("Budget 2027.xlsx", subtitle: "Yesterday at 6:40 PM", systemImage: "excel.file").frame(width: 260)
 ```
 
 </div>
@@ -1193,6 +1404,90 @@ StackPanel() { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `StartButton`
+
+Start with the Windows 11 logo (ADR-16.D1); .selected() while the Start menu is open
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Start&quot;</code>, <code>systemImage: &quot;start&quot;</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+StartButton()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `StartMenu`
+
+The Start menu: StartMenu { StartSearch() StartSection("Pinned") { PinnedApp… } StartSection("Recommended") { RecommendedItem… } StartMenuFooter { UserButton PowerButton } }
+
+<p class="ref-props">role <code>card</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+StartMenu() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `StartMenuFooter`
+
+The Start menu's foot: UserButton, Spacer(), PowerButton()
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+StartMenuFooter() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `StartSearch`
+
+The Start menu's search box
+
+<p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;search&quot;</code>, <code>placeholder: &quot;Search for apps, settings, and documents&quot;</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+StartSearch()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `StartSection`
+
+A section of the Start menu, its title above its apps or files
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+StartSection("Title") { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `StatusBar`
+
+A window's status line: StatusBar { TextBlock("6 items") }
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+StatusBar() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `SymbolIcon`
 
 SymbolIcon("Accept") — Symbol enum name
@@ -1227,6 +1522,76 @@ TabView() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabIte
 
 ```mockitdown pack="fluent" device="fit" source="true"
 TabView { TabViewItem("Inbox") { Text("Inbox content") }; TabViewItem("Archive") { Text("Archive content") } }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Taskbar`
+
+The 48 px taskbar: WidgetsButton at the left, TaskbarApps centred, NotificationArea at the right
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+Taskbar() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `TaskbarApps`
+
+The centred group: StartButton, TaskbarSearch, TaskbarPin… TaskbarButton…
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+TaskbarApps() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `TaskbarButton`
+
+A running app's taskbar button, its icon over the indicator; the label is the window's title; .selected() for the active window (the longer accent indicator)
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+TaskbarButton("Home - File Explorer", systemImage: "file.explorer").selected()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `TaskbarPin`
+
+A pinned app with no window open: its icon only
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+TaskbarPin("Microsoft Store", systemImage: "store")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `TaskbarSearch`
+
+The taskbar's search box
+
+<p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;search&quot;</code>, <code>placeholder: &quot;Search&quot;</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+TaskbarSearch()
 ```
 
 </div>
@@ -1385,6 +1750,20 @@ ToolTip("Text") { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `TrayIcon`
+
+A tray icon: TrayIcon("wifi")
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+TrayIcon("star")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `TreeView`
 
 TreeView { TreeViewItem("Docs", icon:, expanded: true) { … } }
@@ -1451,6 +1830,20 @@ UniformGrid() { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `UserButton`
+
+The account at the Start menu's foot: UserButton("Nathan Lee", systemImage: "user.picture")
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+UserButton("Label")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `Viewbox`
 
 <p class="ref-props">role <code>zstack</code></p>
@@ -1469,6 +1862,89 @@ Viewbox() { Text("Content"); Button("Action") }
 
 ```mockitdown pack="fluent" device="fit" source="true"
 WebView2("Label").frame(width: 160, height: 96)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `WidgetsButton`
+
+The weather at the taskbar's left: WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather")
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather")
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `Window`
+
+A Windows 11 window drawn inside a Desktop, Mica with an 8 px corner and the minimize, maximize and close buttons: Window("Notepad", systemImage: "windows.notepad") { … } · .variant(.inactive); a window whose first child is WindowTabs holds the tabs in its title bar; .snapped() for a window in a snap layout, without the round corners
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · variants <code>active</code>, <code>inactive</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { Window("Untitled - Notepad", systemImage: "windows.notepad") {
+      TextBlock("Shopping list")
+    }
+    .frame(width: 280, height: 150).variant("active"); Text("active").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Window("Untitled - Notepad", systemImage: "windows.notepad") {
+      TextBlock("Shopping list")
+    }
+    .frame(width: 280, height: 150).variant("inactive"); Text("inactive").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `WindowTab`
+
+A title-bar tab with its icon and close button; .selected() for the current one
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+WindowTab("Documents", systemImage: "user.documents").selected()
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `WindowTabs`
+
+The tabs in a window's title bar (File Explorer, Microsoft Edge): WindowTabs { WindowTab("Home", systemImage: "explorer.home").selected() NewTabButton() }
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+WindowTabs() {
+  WindowTab("Home", systemImage: "explorer.home").selected()
+  NewTabButton()
+}
+.frame(width: 280)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `WindowsLogo`
+
+The Windows 11 logo (ADR-16.D1): four squares in the logo's blues, masked from SVG in the pack stylesheet
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;windowsLogo&quot;</code>, <code>variant: &quot;logo&quot;</code></p>
+
+```mockitdown pack="fluent" device="fit" source="true"
+WindowsLogo()
 ```
 
 </div>
@@ -3102,4 +3578,4 @@ ZStack() { Text("Content"); Button("Action") }
 
 ## Trademarks
 
-Microsoft, Windows and the Windows logo are trademarks of the Microsoft group of companies.
+Microsoft, Windows, the Windows logo, Windows 11, File Explorer, Microsoft Edge, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive and Microsoft Store are trademarks of the Microsoft group of companies.

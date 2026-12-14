@@ -1,16 +1,16 @@
-// fluent own elements: PersonPicture, PipsPager, Pivot, PivotItem, ProgressBar, ProgressRing, RadioButton, RadioButtons, RadioMenuFlyoutItem, RangeSelector, RatingControl, RelativePanel
+// fluent own elements: MenuFlyoutSeparator, MenuFlyoutSubItem, NavigationView, NavigationViewItem, NavigationViewItemHeader, NavigationViewItemSeparator, NewTabButton, NotificationArea, NumberBox, PasswordBox, PathIcon, PersonPicture
 VStack(alignment: .leading, spacing: 12) {
+  MenuFlyoutSeparator()
+  MenuFlyoutSubItem("Label")
+  NavigationView() { Text("Content"); Button("Action") }
+  NavigationViewItem("Label")
+  NavigationViewItemHeader("Content")
+  NavigationViewItemSeparator()
+  NewTabButton("Label")
+  NotificationArea() { Text("Content"); Button("Action") }
+  NumberBox("Header")
+  PasswordBox("Header")
+  PathIcon("star")
   PersonPicture("Ana Lima")
-  PipsPager()
-  Pivot() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { PivotItem("Inbox") { Text("Inbox content") }; PivotItem("Archive") { Text("Archive content") } }
-  ProgressBar("Label")
-  ProgressRing("Label")
-  RadioButton("Label")
-  RadioButtons("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
-  RadioMenuFlyoutItem("Label")
-  RangeSelector("Label")
-  RatingControl(60)
-  RelativePanel() { Text("Content"); Button("Action") }
 }
 .padding()

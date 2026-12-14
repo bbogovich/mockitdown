@@ -1,16 +1,19 @@
-// fluent own elements: HyperlinkButton, ImageIcon, InfoBadge, InfoBar, ItemsRepeater, ItemsView, ListView, ListViewHeaderItem, ListViewItem, MapControl, MediaPlayerElement, MenuBar
+// fluent own elements: FolderTile, FontIcon, Frame, Grid, GridView, GridViewItem, GroupHeader, HeaderedContentControl, Hyperlink, HyperlinkButton, ImageIcon, InfoBadge
 VStack(alignment: .leading, spacing: 12) {
+  FolderTile("Local Disk (C:)", subtitle: "212 GB free of 476 GB", systemImage: "local.disk") {
+  ProgressBar(value: 0.55)
+}
+.frame(width: 260)
+  FontIcon("star")
+  Frame() { Text("Content"); Button("Action") }
+  Grid() { Text("Content"); Button("Action") }
+  GridView() { Text("Content"); Button("Action") }
+  GridViewItem() { Text("Content"); Button("Action") }
+  GroupHeader("Content")
+  HeaderedContentControl("Header") { Text("First item"); Text("Second item") }
+  Hyperlink("Label")
   HyperlinkButton("Label")
   ImageIcon("star")
   InfoBadge("Value")
-  InfoBar("Title")
-  ItemsRepeater() { Text("Content"); Button("Action") }
-  ItemsView() { Text("Content"); Button("Action") }
-  ListView() { Text("First item"); Text("Second item") }
-  ListViewHeaderItem("Content")
-  ListViewItem("Title")
-  MapControl("Label").frame(width: 160, height: 96)
-  MediaPlayerElement("Label").frame(width: 160, height: 96)
-  MenuBar() { Button("Save"); Button("Share") }
 }
 .padding()

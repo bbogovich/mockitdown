@@ -1,0 +1,16 @@
+// fluent own elements: ToggleMenuFlyoutItem, ToggleSplitButton, ToggleSwitch, TokenizingTextBox, ToolTip, TrayIcon, TreeView, TreeViewItem, TreeViewNode, TwoPaneView, UniformGrid, UserButton
+VStack(alignment: .leading, spacing: 12) {
+  ToggleMenuFlyoutItem("Label")
+  ToggleSplitButton("Label")
+  ToggleSwitch("Label")
+  TokenizingTextBox("Header")
+  ToolTip("Text") { Text("Content"); Button("Action") }
+  TrayIcon("star")
+  TreeView() { Text("First item"); Text("Second item") }
+  TreeViewItem("Label")
+  TreeViewNode("Label")
+  TwoPaneView() { Text("Content"); Button("Action") }
+  UniformGrid() { Text("Content"); Button("Action") }
+  UserButton("Label")
+}
+.padding()

@@ -1,0 +1,19 @@
+// fluent own elements: Viewbox, WebView2, WidgetsButton, Window, WindowTab, WindowTabs, WindowsLogo, WrapPanel
+VStack(alignment: .leading, spacing: 12) {
+  Viewbox() { Text("Content"); Button("Action") }
+  WebView2("Label").frame(width: 160, height: 96)
+  WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather")
+  Window("Untitled - Notepad", systemImage: "windows.notepad") {
+  TextBlock("Shopping list")
+}
+.frame(width: 280, height: 150)
+  WindowTab("Documents", systemImage: "user.documents").selected()
+  WindowTabs() {
+  WindowTab("Home", systemImage: "explorer.home").selected()
+  NewTabButton()
+}
+.frame(width: 280)
+  WindowsLogo()
+  WrapPanel() { Text("Content"); Button("Action") }
+}
+.padding()

@@ -1,16 +1,16 @@
-// fluent own elements: MenuBarItem, MenuFlyout, MenuFlyoutItem, MenuFlyoutSeparator, MenuFlyoutSubItem, NavigationView, NavigationViewItem, NavigationViewItemHeader, NavigationViewItemSeparator, NumberBox, PasswordBox, PathIcon
+// fluent own elements: InfoBar, ItemsRepeater, ItemsView, ListView, ListViewHeaderItem, ListViewItem, MapControl, MediaPlayerElement, MenuBar, MenuBarItem, MenuFlyout, MenuFlyoutItem
 VStack(alignment: .leading, spacing: 12) {
+  InfoBar("Title")
+  ItemsRepeater() { Text("Content"); Button("Action") }
+  ItemsView() { Text("Content"); Button("Action") }
+  ListView() { Text("First item"); Text("Second item") }
+  ListViewHeaderItem("Content")
+  ListViewItem("Title")
+  MapControl("Label").frame(width: 160, height: 96)
+  MediaPlayerElement("Label").frame(width: 160, height: 96)
+  MenuBar() { Button("Save"); Button("Share") }
   MenuBarItem("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
   MenuFlyout("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
   MenuFlyoutItem("Label")
-  MenuFlyoutSeparator()
-  MenuFlyoutSubItem("Label")
-  NavigationView() { Text("Content"); Button("Action") }
-  NavigationViewItem("Label")
-  NavigationViewItemHeader("Content")
-  NavigationViewItemSeparator()
-  NumberBox("Header")
-  PasswordBox("Header")
-  PathIcon("star")
 }
 .padding()

@@ -1,16 +1,16 @@
-// fluent own elements: RepeatButton, RichEditBox, RichTextBlock, ScrollView, ScrollViewer, Segmented, SelectorBar, SelectorBarItem, SettingsCard, SettingsExpander, Slider, SplitButton
+// fluent own elements: PinnedApp, PipsPager, Pivot, PivotItem, PowerButton, ProgressBar, ProgressRing, RadioButton, RadioButtons, RadioMenuFlyoutItem, RangeSelector, RatingControl
 VStack(alignment: .leading, spacing: 12) {
-  RepeatButton("Label")
-  RichEditBox("Header")
-  RichTextBlock("Content")
-  ScrollView() { Text("Content"); Button("Action") }
-  ScrollViewer() { Text("Content"); Button("Action") }
-  Segmented(["One", "Two", "Three"])
-  SelectorBar() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { SelectorBarItem("Inbox") { Text("Inbox content") }; SelectorBarItem("Archive") { Text("Archive content") } }
-  SettingsCard("Title")
-  SettingsExpander("Header") { Text("Content"); Button("Action") }
-  Slider("Label")
-  SplitButton("Label")
+  PinnedApp("File Explorer", systemImage: "file.explorer")
+  PipsPager()
+  Pivot() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TabView { PivotItem("Inbox") { Text("Inbox content") }; PivotItem("Archive") { Text("Archive content") } }
+  PowerButton("Label")
+  ProgressBar("Label")
+  ProgressRing("Label")
+  RadioButton("Label")
+  RadioButtons("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
+  RadioMenuFlyoutItem("Label")
+  RangeSelector("Label")
+  RatingControl(60)
 }
 .padding()

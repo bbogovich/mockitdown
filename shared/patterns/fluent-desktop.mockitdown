@@ -1,0 +1,169 @@
+// Windows 11 on the 1280 x 800 desktop: the Bloom wallpaper drawn in the stylesheet, the Recycle Bin and Microsoft
+// Edge at the top left, File Explorer open on Home, and the Start menu open above the centred taskbar: the search
+// box, the pinned apps, the recommended files and apps, All in category view, the account and power at its foot.
+// Start has the focus, so File Explorer is inactive and its taskbar button is not pressed.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 44)
+    DesktopIcon("Microsoft Edge", systemImage: "edge").position(x: 40, y: 134)
+    Window("Home - File Explorer", systemImage: "file.explorer") {
+      WindowTabs {
+        WindowTab("Home", systemImage: "explorer.home").selected()
+        NewTabButton()
+      }
+      HStack(spacing: 4) {
+        Button(icon: "Back").buttonStyle(.subtle)
+        Button(icon: "Forward").buttonStyle(.subtle)
+        Button(icon: "arrow.up").buttonStyle(.subtle)
+        Button(icon: "Refresh").buttonStyle(.subtle)
+        AddressBar {
+          Image(systemName: "explorer.home")
+          BreadcrumbBar(["Home"])
+        }
+        AutoSuggestBox("Search Home").frame(width: 220)
+      }
+      .padding(.horizontal, 8)
+      .padding(.vertical, 6)
+      CommandBar {
+        AppBarButton("New", icon: "Add")
+        AppBarSeparator()
+        AppBarButton(icon: "Cut")
+        AppBarButton(icon: "Copy")
+        AppBarButton(icon: "Paste")
+        AppBarButton(icon: "Rename")
+        AppBarButton(icon: "Share")
+        AppBarButton(icon: "Delete")
+        AppBarSeparator()
+        AppBarButton("Sort", icon: "Sort")
+        AppBarButton("View", icon: "View")
+        Spacer()
+        AppBarButton("Details", icon: "info.circle")
+      }
+      .padding(.horizontal, 4)
+      HStack(alignment: .top, spacing: 0) {
+        TreeView {
+          TreeViewItem("Home", icon: "explorer.home").selected()
+          TreeViewItem("Gallery", icon: "explorer.gallery")
+          TreeViewItem("OneDrive - Personal", icon: "onedrive")
+          TreeViewItem("Desktop", icon: "user.desktop")
+          TreeViewItem("Downloads", icon: "user.downloads")
+          TreeViewItem("Documents", icon: "user.documents")
+          TreeViewItem("Pictures", icon: "user.pictures")
+          TreeViewItem("This PC", icon: "this.pc")
+          TreeViewItem("Network", icon: "windows.network")
+        }
+        .frame(width: 200, maxHeight: .infinity)
+        VStack(alignment: .leading, spacing: 0) {
+          GroupHeader("Quick access")
+          HStack(spacing: 4) {
+            FolderTile("Desktop", subtitle: "Stored locally", systemImage: "user.desktop")
+            FolderTile("Downloads", subtitle: "Stored locally", systemImage: "user.downloads")
+            FolderTile("Documents", subtitle: "Stored locally", systemImage: "user.documents")
+          }
+          HStack(spacing: 4) {
+            FolderTile("Pictures", subtitle: "Stored locally", systemImage: "user.pictures")
+            FolderTile("Music", subtitle: "Stored locally", systemImage: "user.music")
+            FolderTile("Videos", subtitle: "Stored locally", systemImage: "user.videos")
+          }
+          GroupHeader("Recent")
+          ListView {
+            ListViewItem("Budget 2027.xlsx", subtitle: "Documents", detail: "11/22/2026 6:40 PM", icon: "excel.file")
+            ListViewItem("Kickoff notes.docx", subtitle: "Documents", detail: "11/21/2026 11:15 AM", icon: "word.file")
+            ListViewItem("Roadmap.pptx", subtitle: "Documents > Projects", detail: "11/23/2026 10:42 AM", icon: "powerpoint.file")
+          }
+          Spacer()
+        }
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.layerBg)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      StatusBar {
+        TextBlock("9 items")
+      }
+    }
+    .variant(.inactive)
+    .frame(width: 940, height: 560)
+    .position(x: 600, y: 300)
+    StartMenu {
+      StartSearch()
+      StartSection("Pinned") {
+        PinnedApp("Edge", systemImage: "edge")
+        PinnedApp("Word", systemImage: "word")
+        PinnedApp("Excel", systemImage: "excel")
+        PinnedApp("PowerPoint", systemImage: "powerpoint")
+        PinnedApp("Outlook", systemImage: "outlook")
+        PinnedApp("OneNote", systemImage: "onenote")
+        PinnedApp("Microsoft Store", systemImage: "store")
+        PinnedApp("File Explorer", systemImage: "file.explorer")
+        PinnedApp("Settings", systemImage: "windows.settings")
+        PinnedApp("Photos", systemImage: "photos")
+        PinnedApp("Snipping Tool", systemImage: "snipping.tool")
+        PinnedApp("Clock", systemImage: "windows.clock")
+        PinnedApp("Paint", systemImage: "windows.paint")
+        PinnedApp("Calculator", systemImage: "windows.calculator")
+        PinnedApp("Notepad", systemImage: "windows.notepad")
+        PinnedApp("Terminal", systemImage: "windows.terminal")
+      }
+      StartSection("Recommended") {
+        RecommendedItem("Get Started", subtitle: "Welcome to Windows", systemImage: "get.started")
+        RecommendedItem("Budget 2027.xlsx", subtitle: "Yesterday at 6:40 PM", systemImage: "excel.file")
+        RecommendedItem("Roadmap.pptx", subtitle: "Recently opened", systemImage: "powerpoint.file")
+        RecommendedItem("Trail map.jpg", subtitle: "Nov 20", systemImage: "jpeg.file")
+      }
+      StartSection("All") {
+        AppCategory("Productivity") {
+          Image(systemName: "word")
+          Image(systemName: "excel")
+          Image(systemName: "outlook")
+          Image(systemName: "onenote")
+        }
+        AppCategory("Utilities & Tools") {
+          Image(systemName: "windows.settings")
+          Image(systemName: "file.explorer")
+          Image(systemName: "windows.terminal")
+          Image(systemName: "snipping.tool")
+        }
+        AppCategory("Creativity") {
+          Image(systemName: "photos")
+          Image(systemName: "windows.paint")
+          Image(systemName: "windows.clock")
+          Image(systemName: "windows.notepad")
+        }
+        AppCategory("Other") {
+          Image(systemName: "store")
+          Image(systemName: "edge")
+          Image(systemName: "windows.calculator")
+          Image(systemName: "get.started")
+        }
+      }
+      StartMenuFooter {
+        UserButton("Nathan Lee", systemImage: "user.picture")
+        Spacer()
+        PowerButton()
+      }
+    }
+    .frame(width: 760, height: 660)
+    .position(x: 640, y: 410)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather")
+    TaskbarApps {
+      StartButton().selected()
+      TaskbarSearch()
+      TaskbarPin("Task View", systemImage: "taskview")
+      TaskbarButton("Home - File Explorer", systemImage: "file.explorer")
+      TaskbarPin("Microsoft Edge", systemImage: "edge")
+      TaskbarPin("Microsoft Store", systemImage: "store")
+      TaskbarPin("Outlook", systemImage: "outlook")
+    }
+    NotificationArea {
+      TrayIcon("chevron.up")
+      TrayIcon("wifi")
+      TrayIcon("speaker.wave.2")
+      TrayIcon("battery.100")
+      Clock("3:05 PM", subtitle: "11/29/2026")
+    }
+  }
+}

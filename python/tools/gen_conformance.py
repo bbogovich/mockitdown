@@ -290,6 +290,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "aqua-screen": "aqua-desktop",  # R-PACK-008.C32
     "winxp-screen": "winxp-desktop",  # R-PACK-008.C34
     "vista-screen": "vista-desktop",  # R-PACK-008.C36
+    "fluent-screen": "fluent-desktop",  # R-PACK-008.C38
     "cde-screen": "cde-desktop",  # R-PACK-008.C30
     "irix-screen": "irix-desktop",  # R-PACK-033.C12
 }

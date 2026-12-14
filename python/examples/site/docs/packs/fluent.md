@@ -17,6 +17,344 @@ TitleLarge 40 · Display 68).
 `.font(.subtitle)`) uses the Fluent type ramp. Icons accept Fluent / Segoe Fluent Icons names such as
 `"Home"`, `"Mail"`, `"Settings"` or `"Accept"`.
 
+The pack also draws **Windows 11** itself, for mockups of apps on the real desktop: the Bloom wallpaper drawn in
+the stylesheet (never the picture), the centred taskbar with **Start** and the real Windows 11 logo, the Start menu,
+windows with their tabs in the title bar and snap layouts, and Windows 11's own colour icons for the apps, folders,
+drives and files (`"file.explorer"`, `"edge"`, `"outlook"`, `"user.documents"`, `"local.disk"`, `"excel.file"` …).
+The logo and icons are drawn in the pack's own files (see the trademarks notice on the
+[reference page](../reference/fluent.md)); every person, file, message and web page is invented. Its present is the
+present, so nothing is degraded: the elements below look as they always have. The gallery also shows File Explorer
+on This PC, Microsoft Edge and Outlook on their own.
+
+## The Windows 11 desktop
+
+The desktop with the Start menu open above the centred taskbar: the search box, the pinned apps, the recommended
+files and apps, **All** in category view, the account and power at its foot. File Explorer is open on **Home**
+behind it, inactive while Start has the focus; the Recycle Bin and Microsoft Edge are at the top left.
+
+```mockitdown pack="fluent" source="true" chrome="none" title="Windows 11 desktop" appearance="both" height="800"
+// Windows 11 on the 1280 x 800 desktop: the Bloom wallpaper drawn in the stylesheet, the Recycle Bin and Microsoft
+// Edge at the top left, File Explorer open on Home, and the Start menu open above the centred taskbar: the search
+// box, the pinned apps, the recommended files and apps, All in category view, the account and power at its foot.
+// Start has the focus, so File Explorer is inactive and its taskbar button is not pressed.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 44)
+    DesktopIcon("Microsoft Edge", systemImage: "edge").position(x: 40, y: 134)
+    Window("Home - File Explorer", systemImage: "file.explorer") {
+      WindowTabs {
+        WindowTab("Home", systemImage: "explorer.home").selected()
+        NewTabButton()
+      }
+      HStack(spacing: 4) {
+        Button(icon: "Back").buttonStyle(.subtle)
+        Button(icon: "Forward").buttonStyle(.subtle)
+        Button(icon: "arrow.up").buttonStyle(.subtle)
+        Button(icon: "Refresh").buttonStyle(.subtle)
+        AddressBar {
+          Image(systemName: "explorer.home")
+          BreadcrumbBar(["Home"])
+        }
+        AutoSuggestBox("Search Home").frame(width: 220)
+      }
+      .padding(.horizontal, 8)
+      .padding(.vertical, 6)
+      CommandBar {
+        AppBarButton("New", icon: "Add")
+        AppBarSeparator()
+        AppBarButton(icon: "Cut")
+        AppBarButton(icon: "Copy")
+        AppBarButton(icon: "Paste")
+        AppBarButton(icon: "Rename")
+        AppBarButton(icon: "Share")
+        AppBarButton(icon: "Delete")
+        AppBarSeparator()
+        AppBarButton("Sort", icon: "Sort")
+        AppBarButton("View", icon: "View")
+        Spacer()
+        AppBarButton("Details", icon: "info.circle")
+      }
+      .padding(.horizontal, 4)
+      HStack(alignment: .top, spacing: 0) {
+        TreeView {
+          TreeViewItem("Home", icon: "explorer.home").selected()
+          TreeViewItem("Gallery", icon: "explorer.gallery")
+          TreeViewItem("OneDrive - Personal", icon: "onedrive")
+          TreeViewItem("Desktop", icon: "user.desktop")
+          TreeViewItem("Downloads", icon: "user.downloads")
+          TreeViewItem("Documents", icon: "user.documents")
+          TreeViewItem("Pictures", icon: "user.pictures")
+          TreeViewItem("This PC", icon: "this.pc")
+          TreeViewItem("Network", icon: "windows.network")
+        }
+        .frame(width: 200, maxHeight: .infinity)
+        VStack(alignment: .leading, spacing: 0) {
+          GroupHeader("Quick access")
+          HStack(spacing: 4) {
+            FolderTile("Desktop", subtitle: "Stored locally", systemImage: "user.desktop")
+            FolderTile("Downloads", subtitle: "Stored locally", systemImage: "user.downloads")
+            FolderTile("Documents", subtitle: "Stored locally", systemImage: "user.documents")
+          }
+          HStack(spacing: 4) {
+            FolderTile("Pictures", subtitle: "Stored locally", systemImage: "user.pictures")
+            FolderTile("Music", subtitle: "Stored locally", systemImage: "user.music")
+            FolderTile("Videos", subtitle: "Stored locally", systemImage: "user.videos")
+          }
+          GroupHeader("Recent")
+          ListView {
+            ListViewItem("Budget 2027.xlsx", subtitle: "Documents", detail: "11/22/2026 6:40 PM", icon: "excel.file")
+            ListViewItem("Kickoff notes.docx", subtitle: "Documents", detail: "11/21/2026 11:15 AM", icon: "word.file")
+            ListViewItem("Roadmap.pptx", subtitle: "Documents > Projects", detail: "11/23/2026 10:42 AM", icon: "powerpoint.file")
+          }
+          Spacer()
+        }
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.layerBg)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      StatusBar {
+        TextBlock("9 items")
+      }
+    }
+    .variant(.inactive)
+    .frame(width: 940, height: 560)
+    .position(x: 600, y: 300)
+    StartMenu {
+      StartSearch()
+      StartSection("Pinned") {
+        PinnedApp("Edge", systemImage: "edge")
+        PinnedApp("Word", systemImage: "word")
+        PinnedApp("Excel", systemImage: "excel")
+        PinnedApp("PowerPoint", systemImage: "powerpoint")
+        PinnedApp("Outlook", systemImage: "outlook")
+        PinnedApp("OneNote", systemImage: "onenote")
+        PinnedApp("Microsoft Store", systemImage: "store")
+        PinnedApp("File Explorer", systemImage: "file.explorer")
+        PinnedApp("Settings", systemImage: "windows.settings")
+        PinnedApp("Photos", systemImage: "photos")
+        PinnedApp("Snipping Tool", systemImage: "snipping.tool")
+        PinnedApp("Clock", systemImage: "windows.clock")
+        PinnedApp("Paint", systemImage: "windows.paint")
+        PinnedApp("Calculator", systemImage: "windows.calculator")
+        PinnedApp("Notepad", systemImage: "windows.notepad")
+        PinnedApp("Terminal", systemImage: "windows.terminal")
+      }
+      StartSection("Recommended") {
+        RecommendedItem("Get Started", subtitle: "Welcome to Windows", systemImage: "get.started")
+        RecommendedItem("Budget 2027.xlsx", subtitle: "Yesterday at 6:40 PM", systemImage: "excel.file")
+        RecommendedItem("Roadmap.pptx", subtitle: "Recently opened", systemImage: "powerpoint.file")
+        RecommendedItem("Trail map.jpg", subtitle: "Nov 20", systemImage: "jpeg.file")
+      }
+      StartSection("All") {
+        AppCategory("Productivity") {
+          Image(systemName: "word")
+          Image(systemName: "excel")
+          Image(systemName: "outlook")
+          Image(systemName: "onenote")
+        }
+        AppCategory("Utilities & Tools") {
+          Image(systemName: "windows.settings")
+          Image(systemName: "file.explorer")
+          Image(systemName: "windows.terminal")
+          Image(systemName: "snipping.tool")
+        }
+        AppCategory("Creativity") {
+          Image(systemName: "photos")
+          Image(systemName: "windows.paint")
+          Image(systemName: "windows.clock")
+          Image(systemName: "windows.notepad")
+        }
+        AppCategory("Other") {
+          Image(systemName: "store")
+          Image(systemName: "edge")
+          Image(systemName: "windows.calculator")
+          Image(systemName: "get.started")
+        }
+      }
+      StartMenuFooter {
+        UserButton("Nathan Lee", systemImage: "user.picture")
+        Spacer()
+        PowerButton()
+      }
+    }
+    .frame(width: 760, height: 660)
+    .position(x: 640, y: 410)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather")
+    TaskbarApps {
+      StartButton().selected()
+      TaskbarSearch()
+      TaskbarPin("Task View", systemImage: "taskview")
+      TaskbarButton("Home - File Explorer", systemImage: "file.explorer")
+      TaskbarPin("Microsoft Edge", systemImage: "edge")
+      TaskbarPin("Microsoft Store", systemImage: "store")
+      TaskbarPin("Outlook", systemImage: "outlook")
+    }
+    NotificationArea {
+      TrayIcon("chevron.up")
+      TrayIcon("wifi")
+      TrayIcon("speaker.wave.2")
+      TrayIcon("battery.100")
+      Clock("3:05 PM", subtitle: "11/29/2026")
+    }
+  }
+}
+```
+
+## Applications running
+
+Microsoft Edge, File Explorer and Outlook in a snap layout: Edge snapped to the left half and active, the other two
+in the right quarters. Snapped windows lose their round corners; each window has its button on the taskbar, the
+active one's with the longer accent indicator.
+
+```mockitdown pack="fluent" source="true" chrome="none" title="Microsoft Edge, File Explorer and Outlook" appearance="both" height="800"
+// Windows 11 with applications running in a snap layout: Microsoft Edge snapped to the left half, File Explorer and
+// Outlook to the right quarters, without their round corners. Microsoft Edge is the active window; each window has
+// its button on the centred taskbar, among the pinned apps.
+VStack(spacing: 0) {
+  Desktop {
+    DesktopIcon("Recycle Bin", systemImage: "recycle.bin").position(x: 40, y: 44)
+    Window("Projects - File Explorer", systemImage: "file.explorer") {
+      WindowTabs {
+        WindowTab("Projects", systemImage: "file.folder").selected()
+        NewTabButton()
+      }
+      HStack(spacing: 4) {
+        Button(icon: "Back").buttonStyle(.subtle)
+        Button(icon: "arrow.up").buttonStyle(.subtle)
+        AddressBar {
+          Image(systemName: "file.folder")
+          BreadcrumbBar(["Documents", "Projects"])
+        }
+        AutoSuggestBox("Search Projects").frame(width: 150)
+      }
+      .padding(.horizontal, 8)
+      .padding(.vertical, 4)
+      CommandBar {
+        AppBarButton("New", icon: "Add")
+        AppBarSeparator()
+        AppBarButton(icon: "Cut")
+        AppBarButton(icon: "Copy")
+        AppBarButton(icon: "Delete")
+        AppBarSeparator()
+        AppBarButton("Sort", icon: "Sort")
+        AppBarButton("View", icon: "View")
+      }
+      .padding(.horizontal, 4)
+      ListView {
+        ListViewItem("Brand refresh", detail: "11/20/2026 4:12 PM", icon: "file.folder")
+        ListViewItem("Budget 2027.xlsx", detail: "11/22/2026 6:40 PM", icon: "excel.file")
+        ListViewItem("Kickoff notes.docx", detail: "11/21/2026 11:15 AM", icon: "word.file")
+        ListViewItem("Roadmap.pptx", detail: "11/23/2026 10:42 AM", icon: "powerpoint.file").selected()
+        ListViewItem("Trail map.pdf", detail: "11/19/2026 8:03 AM", icon: "pdf.file")
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .background(.layerBg)
+    }
+    .snapped()
+    .variant(.inactive)
+    .frame(width: 640, height: 376)
+    .position(x: 960, y: 188)
+    Window("Contoso Outdoor - Microsoft Edge", systemImage: "edge") {
+      WindowTabs {
+        WindowTab("Contoso Outdoor", systemImage: "globe").selected()
+        WindowTab("Trail maps - Contoso", systemImage: "map")
+        NewTabButton()
+      }
+      HStack(spacing: 4) {
+        Button(icon: "Back").buttonStyle(.subtle)
+        Button(icon: "Refresh").buttonStyle(.subtle)
+        AddressBar {
+          Image(systemName: "lock")
+          Text("https://www.contoso.com/outdoor")
+          Spacer()
+          Image(systemName: "star")
+        }
+        Button(icon: "Favorite").buttonStyle(.subtle)
+        Button(icon: "More").buttonStyle(.subtle)
+      }
+      .padding(.horizontal, 8)
+      .padding(.vertical, 6)
+      VStack(alignment: .leading, spacing: 14) {
+        HStack(spacing: 18) {
+          TextBlock("Contoso Outdoor", style: .subtitle)
+          TextBlock("Tents")
+          TextBlock("Packs")
+          TextBlock("Footwear")
+          Spacer()
+        }
+        Image().frame(width: 590, height: 260)
+        TextBlock("Autumn on the ridge", style: .title)
+        TextBlock("Lightweight shelters and layers for the season's first cold nights.")
+        HStack {
+          Button("Shop the collection").buttonStyle(.accent)
+          Button("Trail guide")
+        }
+        Spacer()
+      }
+      .padding(20)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .background(.layerBg)
+    }
+    .snapped()
+    .frame(width: 640, height: 752)
+    .position(x: 320, y: 376)
+    Window("Inbox - Nathan Lee - Outlook", systemImage: "outlook") {
+      HStack(alignment: .top, spacing: 0) {
+        AppRail {
+          AppRailItem("Mail", systemImage: "outlook.mail").selected()
+          AppRailItem("Calendar", systemImage: "outlook.calendar")
+          AppRailItem("People", systemImage: "outlook.people")
+          AppRailItem("To Do", systemImage: "outlook.todo")
+        }
+        VStack(alignment: .leading, spacing: 0) {
+          SelectorBar(selection: "Focused") {
+            SelectorBarItem("Focused")
+            SelectorBarItem("Other")
+          }
+          ListView {
+            ListViewItem("Kenji Sato", subtitle: "Q4 roadmap review", detail: "10:42 AM", icon: "person.circle").selected()
+            ListViewItem("Lena Fischer", subtitle: "Re: Offsite logistics", detail: "9:17 AM", icon: "person.circle")
+            ListViewItem("Contoso Travel", subtitle: "Your trip to Seattle", detail: "Mon", icon: "person.circle")
+            ListViewItem("Priya Nair", subtitle: "Design tokens v3", detail: "Mon", icon: "person.circle")
+          }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.layerBg)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .snapped()
+    .variant(.inactive)
+    .frame(width: 640, height: 376)
+    .position(x: 960, y: 564)
+  }
+  .frame(maxWidth: .infinity, maxHeight: .infinity)
+  Taskbar {
+    WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather")
+    TaskbarApps {
+      StartButton()
+      TaskbarSearch()
+      TaskbarPin("Task View", systemImage: "taskview")
+      TaskbarButton("Projects - File Explorer", systemImage: "file.explorer")
+      TaskbarButton("Contoso Outdoor - Microsoft Edge", systemImage: "edge").selected()
+      TaskbarPin("Microsoft Store", systemImage: "store")
+      TaskbarButton("Inbox - Nathan Lee - Outlook", systemImage: "outlook")
+    }
+    NotificationArea {
+      TrayIcon("chevron.up")
+      TrayIcon("wifi")
+      TrayIcon("speaker.wave.2")
+      TrayIcon("battery.100")
+      Clock("3:31 PM", subtitle: "11/29/2026")
+    }
+  }
+}
+```
+
 ## Controls
 
 The basic input controls in their rest, checked and focused states.
