@@ -95,6 +95,35 @@ export function scriptChild(el: Element): HTMLScriptElement | null {
   return null;
 }
 
+/** The `code` of a mockup or library element: the dedented text of its script child ({@link scriptCode}); "" without one. */
+export function codeOf(el: Element): string {
+  const script = scriptChild(el);
+  return script ? scriptCode(script.textContent ?? "") : "";
+}
+
+/**
+ * Set the `code` of a mockup or library element: replace its script child's text (creating the child when
+ * there is none) and schedule one render. The records of this write are taken from the element's
+ * `observer` first, so that it does not schedule a second one.
+ */
+export function setCodeOf(el: Element, value: string, observer: MutationObserver | null, scheduler: RenderScheduler): void {
+  let script = scriptChild(el);
+  if (!script) {
+    script = document.createElement("script");
+    script.type = SCRIPT_TYPE;
+    el.append(script);
+  }
+  script.textContent = String(value);
+  observer?.takeRecords();
+  scheduler.schedule();
+}
+
+/** The `rendered` promise of a mockup or library element, counting a change its `observer` has not reported yet. */
+export function renderedOf(observer: MutationObserver | null, scheduler: RenderScheduler): Promise<void> {
+  if (observer?.takeRecords().length) scheduler.schedule();
+  return scheduler.rendered;
+}
+
 /**
  * The library elements before `el` in document order (R-IMP-008.C8), as the render option `libraries`:
  * name → code, a later element of a name replacing an earlier one (C5). Elements whose name is not an
@@ -105,8 +134,7 @@ export function pageLibraries(el: Element): Record<string, string> {
   for (const lib of Array.from(el.ownerDocument.querySelectorAll(LIBRARY_TAG))) {
     if (lib === el || !(lib.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
     const name = lib.getAttribute("name") ?? "";
-    const script = scriptChild(lib);
-    if (isIdentifier(name)) out[name] = script ? scriptCode(script.textContent ?? "") : "";
+    if (isIdentifier(name)) out[name] = codeOf(lib);
   }
   return out;
 }
@@ -321,21 +349,12 @@ export class MockupElement extends Base {
 
   /** The code: the dedented text of the script child (see {@link scriptCode}); "" without one. */
   get code(): string {
-    const script = this.#script();
-    return script ? scriptCode(script.textContent ?? "") : "";
+    return codeOf(this);
   }
 
   /** Replace the script child's text (creating the child when there is none) and re-render. */
   set code(value: string) {
-    let script = this.#script();
-    if (!script) {
-      script = document.createElement("script");
-      script.type = SCRIPT_TYPE;
-      this.append(script);
-    }
-    script.textContent = String(value);
-    this.#observer?.takeRecords();
-    this.#scheduler.schedule();
+    setCodeOf(this, value, this.#observer, this.#scheduler);
   }
 
   /** The last render's diagnostics (the render's, then the attribute problems). */
@@ -348,8 +367,7 @@ export class MockupElement extends Base {
    * at once when the element is connected, rendered and up to date. It never rejects.
    */
   get rendered(): Promise<void> {
-    if (this.#observer && this.#observer.takeRecords().length) this.#scheduler.schedule();
-    return this.#scheduler.rendered;
+    return renderedOf(this.#observer, this.#scheduler);
   }
 
   #libraryDocument: Document | null = null;
@@ -375,10 +393,6 @@ export class MockupElement extends Base {
 
   attributeChangedCallback(_name: string, old: string | null, value: string | null): void {
     if (old !== value) this.#scheduler.schedule();
-  }
-
-  #script(): HTMLScriptElement | null {
-    return scriptChild(this);
   }
 
   /** One render; abandoned (without touching the shadow root) when a newer change arrived meanwhile. */

@@ -29,8 +29,8 @@
 import { assetsLoaded, Diagnostic, isIdentifier, libraryHtml, Location, parseBool, values } from "../core/index.js";
 import { loadAssetsFromUrl } from "./assets.js";
 import {
-  baseUrls, checkLibraryWithImports, DIAGNOSTICS_EVENT, LIBRARY_EVENT, LIBRARY_TAG, libraryChangeConcerns, pageLibraries,
-  SCRIPT_TYPE, scriptChild, scriptCode,
+  baseUrls, checkLibraryWithImports, codeOf, DIAGNOSTICS_EVENT, LIBRARY_EVENT, LIBRARY_TAG, libraryChangeConcerns, pageLibraries,
+  renderedOf, setCodeOf,
 } from "./mockup.js";
 import { RenderScheduler, renderFailure } from "./scheduler.js";
 
@@ -68,21 +68,12 @@ export class LibraryElement extends Base {
 
   /** The code: the dedented text of the script child; "" without one. */
   get code(): string {
-    const script = scriptChild(this);
-    return script ? scriptCode(script.textContent ?? "") : "";
+    return codeOf(this);
   }
 
   /** Replace the script child's text (creating the child when there is none) and re-render. */
   set code(value: string) {
-    let script = scriptChild(this);
-    if (!script) {
-      script = document.createElement("script");
-      script.type = SCRIPT_TYPE;
-      this.append(script);
-    }
-    script.textContent = String(value);
-    this.#observer?.takeRecords();
-    this.#scheduler.schedule();
+    setCodeOf(this, value, this.#observer, this.#scheduler);
   }
 
   /** The last check's diagnostics. */
@@ -92,8 +83,7 @@ export class LibraryElement extends Base {
 
   /** A promise that resolves after the next render, or at once when rendered and up to date. */
   get rendered(): Promise<void> {
-    if (this.#observer && this.#observer.takeRecords().length) this.#scheduler.schedule();
-    return this.#scheduler.rendered;
+    return renderedOf(this.#observer, this.#scheduler);
   }
 
   connectedCallback(): void {
