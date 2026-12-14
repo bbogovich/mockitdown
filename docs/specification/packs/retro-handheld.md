@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.0
+spec_version: 0.25.4
 status: draft
 updated: 2026-12-14
 page_id: PACK.5
@@ -2441,7 +2441,7 @@ shown (C7).
 
 | | Statement |
 |---|---|
-| C1 | Every operating-system pack of R-PACK-008.C12 other than `swiftui`, `android`, `fluent`, `gtk` and `kde-plasma` MUST declare in its `pack.json` a `period` object with `palette` (the list of colours the system could show in the mode the pack imitates, as `#rrggbb`, or an object of `light` and `dark` lists when the pack's dark appearance uses other colours, or `"truecolor"` for a system with thousands of colours or more), `icons` (core icon name, as written or as the shared glyph it resolves to → the name of one of the pack's own icons, its `glyphs` of C8) with `iconFallback` (the pack icon, or `"text"`, used for a core icon the map does not name) and `imagery` (`"dither-1bit"`, `"dither-palette"`, `"placeholder"` or `"photo"`). |
+| C1 | Every operating-system pack of R-PACK-008.C12 other than `swiftui`, `appkit-classic`, `android`, `fluent`, `gtk` and `kde-plasma` MUST declare in its `pack.json` a `period` object with `palette` (the list of colours the system could show in the mode the pack imitates, as `#rrggbb`, or an object of `light` and `dark` lists when the pack's dark appearance uses other colours, or `"truecolor"` for a system with thousands of colours or more), `icons` (core icon name, as written or as the shared glyph it resolves to → the name of one of the pack's own icons, its `glyphs` of C8) with `iconFallback` (the pack icon, or `"text"`, used for a core icon the map does not name) and `imagery` (`"dither-1bit"`, `"dither-palette"`, `"placeholder"` or `"photo"`). |
 | C2 | In a pack with a `period`, the renderer MUST draw a core icon through the pack's `period.icons`, else as `iconFallback` (the icon's accessible name as text when it is `"text"`, C9), never as the shared icon set's glyph. |
 | C3 | In a pack with a `period`, an image or avatar picture MUST be drawn as `imagery` says: dithered to black and white (`dither-1bit`), reduced to the period palette (`dither-palette`), replaced by an outlined frame holding the image's label (`placeholder`), or unchanged (`photo`). |
 | C4 | In a pack whose `period.palette` is a list, every colour the pack's stylesheet paints for text, backgrounds, borders, outlines, shadows, gradient stops and shape fills and strokes in a rendered mockup MUST be one of the palette's colours for that appearance, a colour that is not fully opaque, or a dither pattern of palette colours (an element drawn through the pack's picture filter of C10). |
@@ -2525,6 +2525,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
 | 0.25.0 | 2026-12-14 | New R-PACK-040: Classic AppKit pack; New R-PACK-041: Mac Catalyst pack; New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
@@ -2572,6 +2573,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.0 | 2026-12-14 | New R-PACK-040: Classic AppKit pack; New R-PACK-041: Mac Catalyst pack; New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
