@@ -205,7 +205,7 @@ R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant aft
 R-REPO-004 | requirements | active | 0.19.15 r12 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.20.0 r6 | WEB.4 | The outline: mockitdown-outline
-R-TOOL-003 | requirements | active | 0.20.0 r14 | WEB.4 | The composite designer and its test page
+R-TOOL-003 | requirements | active | 0.23.10 r15 | WEB.4 | The composite designer and its test page
 R-TOOL-004 | requirements | active | 0.13.10 r7 | WEB.4 | The gallery: mockitdown-gallery
 R-TOOL-005 | requirements | active | 0.23.9 r8 | WEB.4 | Drag and drop onto the outline and the view
 R-TOOL-006 | requirements | active | 0.13.10 r5 | WEB.4 | New elements: sample arguments and first-text editing

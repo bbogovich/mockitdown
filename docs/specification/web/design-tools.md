@@ -1,6 +1,6 @@
 ---
 title: "Design-tool components"
-spec_version: 0.23.9
+spec_version: 0.23.10
 status: draft
 updated: 2026-12-14
 page_id: WEB.4
@@ -254,6 +254,19 @@ Paste from the menu takes the text the designer copied last before the clipboard
 without the browser's clipboard permission. The sample's Inbox is in the base pack, where `Row` is an
 element, so V2 extracts into the prefilled `Component1`.
 
+## The left column's split (C23, C24)
+
+```js
+d.layout = { left: { split: 0.25 } };   // the outline a quarter, the gallery the rest
+d.layout.left.split;                    // 0.25, or the nearest share that leaves both 80 px
+```
+
+**As built (#137).** The line between the outline and the gallery is a third resizer beside those of the
+side panels. The split is what was asked for, not what fits at the moment: in a window made lower
+the panes stop at 80 pixels, and at the old height the old split is back, so a host that saves `layout`
+does not lose it to a small window. A layout saved before the split existed has no `split` and leaves it
+as it is. A split of 2 set on a hidden column reads 1 until it is moved or set again.
+
 **R-TOOL-003.TC-1 — Open, select, delete, toJSON**
 
 Browser test (`typescript/tests/browser/designer.spec.mjs`, "TC-1") on `pages/designer.html`, which opens
@@ -325,13 +338,21 @@ Browser test (`typescript/tests/browser/designer-commands-menu.spec.mjs`, "TC-4"
 
 **R-TOOL-003.TC-5 — The left column's split**
 
-Browser test on `pages/designer.html` in a 1280 × 800 window: the split resizer sits between the
+Browser tests (`typescript/tests/browser/designer-split.spec.mjs`, the four named "TC-5") on `pages/designer.html` in a 1280 × 800 window: the split resizer sits between the
 outline and the gallery at half the left column's height, and `layout.left.split` is 0.5. Dragging it
 up by 100 CSS pixels shrinks the outline and grows the gallery by 100 pixels and changes
 `layout.left.split` accordingly; Down on the focused resizer moves the boundary 16 pixels down; dragging
 it to the column's top or bottom stops with 80 pixels left to the outline or the gallery. Setting
 `designer.layout = {left: {split: 0.25}}` places the boundary at a quarter of the column, a split of 2
-is clamped, and collapsing and expanding the left column keeps the split.
+is clamped, and collapsing and expanding the left column keeps the split. The aria values
+state the share shown and its limits throughout.
+
+A `layout` without `split`, as saved before it existed, keeps the split; one set while the column is
+collapsed or before the designer is in the page is kept, and the panes have 80 pixels once shown. In a
+lower designer a split of 0.2 shows the outline at 80 pixels and stays 0.2; without room for 80 pixels
+each, the panes are equally high and neither a drag nor a key changes the split; at the first height
+again the split asked for is shown. A drag selects no text, follows the pointer back from beyond the
+limits without an offset and ends with the press, and the right button drags nothing.
 
 **Realizes.** F-19, F-20, F-22
 
@@ -361,7 +382,8 @@ is clamped, and collapsing and expanding the left column keeps the split.
 | C22 | Wrap in Stack, Convert To… and Extract Component… MUST ask for their `{name}` in an inline prompt (`part="command-prompt"`) shown in place of the menu: a text field (`part="command-field"`) prefilled with the `value` of `session.commandChoices` (R-EDIT-009.C13) and suggesting its `choices` (a `datalist`), Enter running the command with the trimmed text, a refusal shown beside the field (`part="command-error"`) keeping the prompt open, and Esc cancelling; Copy and Cut MUST run as the designer's own copy and cut do, writing the clipboard; Paste MUST paste the text the designer copied or cut last, else the clipboard's; New Section MUST run as `designer.run('newSection')` does (R-TOOL-014.C14), opening the inline name field; New Mockup MUST run as `designer.run('newMockup')` does, opening the template picker (R-TOOL-015.C4). |
 | V1 | On `pages/designer.html`, deleting the selected button fires one `mockitdown-change` with its text edits, and `toJSON()` returns the sample document with only that button's lines removed. |
 | V2 | On `pages/designer.html`, right-clicking a frame's element, choosing Extract Component… and accepting the prefilled `Component1` adds `struct Component1` to the mockup and replaces the element with `Component1()`, and one Undo restores the code. |
-| C23 | The boundary between the outline and the gallery MUST be a resizer (`part="split-resizer"`, `role="separator"`, `aria-orientation="horizontal"`, focusable, `aria-valuenow` the outline's share in percent): dragging it MUST move the boundary with the pointer, and Up and Down on it MUST move it by 16 CSS pixels; the outline's share of the column's height (`layout.left.split`, a number from 0 to 1, 0.5 by default) MUST be clamped so that the outline and the gallery each keep at least 80 CSS pixels, MUST be kept when the column is resized or collapsed and expanded, and MUST be set by a host through `layout` as C3 says, a value out of range clamped. |
+| C23 | The boundary between the outline and the gallery MUST be a resizer (`part="split-resizer"`, `role="separator"`, `aria-orientation="horizontal"`, focusable, `aria-valuenow` the outline's share in percent): dragging it MUST move the boundary with the pointer, and Up and Down on it MUST move it by 16 CSS pixels; the outline's share of the height it and the gallery have together, the column's less the resizer's 5 CSS pixels (`layout.left.split`, a number from 0 to 1, 0.5 by default) MUST be clamped so that the outline and the gallery each keep at least 80 CSS pixels, MUST be kept when the column is resized or collapsed and expanded, and MUST be set by a host through `layout` as C3 says, a value out of range clamped (C24). |
+| C24 | A split that is set MUST be clamped to the column's height at that moment, or only to 0 to 1 while the column is hidden, not laid out or too low for 80 CSS pixels each; a height that changes later MUST NOT change `layout.left.split`, the panes still being shown at no less than 80 CSS pixels, and a column too low for that MUST show both at the same height, the resizer not moving; `aria-valuenow`, `aria-valuemin` and `aria-valuemax` MUST state the share shown and the least and greatest share the height allows, and a drag and the keys MUST start from the share shown. |
 
 ---
 
@@ -963,6 +985,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.23.10 | 2026-12-14 | as built (#137): the split is a share of the height the panes have together, clamped when set and kept as asked for when the column gets lower; half and half without room for both (C23, C24, TC-5) |
 | 0.23.9 | 2026-12-14 | as built (#136): C7 ends a drag on a lost focus or release; C13 names the prefixed property, the shadow roots and what stays after Esc; TC-3's tests |
 | 0.20.0 | 2026-11-29 | designer drag selection, the left column's split and new mockups from templates (#136, #137, #138; SRC-27) |
 | 0.19.1 | 2026-11-29 | as built (#132): C19 (parts, groups, arrows), C20 (another frame made active, menu kept in the window), C21 (click, Tab, a disabled entry, focus leaving), C22 (session.commandChoices, copy and cut, paste order), V2 (Component1, as Row is a base element), TC-4 |
@@ -985,6 +1008,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.23.9 | 2026-12-14 | as built (#136): C7 ends a drag on a lost focus or release; C13 names the prefixed property, the shadow roots and what stays after Esc; TC-3's tests |
 | 0.20.0 | 2026-11-29 | designer drag selection, the left column's split and new mockups from templates (#136, #137, #138; SRC-27) |
 | 0.19.1 | 2026-11-29 | as built (#132): C19 (parts, groups, arrows), C20 (another frame made active, menu kept in the window), C21 (click, Tab, a disabled entry, focus leaving), C22 (session.commandChoices, copy and cut, paste order), V2 (Component1, as Row is a base element), TC-4 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |

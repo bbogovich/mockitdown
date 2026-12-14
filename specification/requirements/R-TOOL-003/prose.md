@@ -61,3 +61,16 @@ The prompt is prefilled and filled with suggestions from `session.commandChoices
 Paste from the menu takes the text the designer copied last before the clipboard, so that it works
 without the browser's clipboard permission. The sample's Inbox is in the base pack, where `Row` is an
 element, so V2 extracts into the prefilled `Component1`.
+
+## The left column's split (C23, C24)
+
+```js
+d.layout = { left: { split: 0.25 } };   // the outline a quarter, the gallery the rest
+d.layout.left.split;                    // 0.25, or the nearest share that leaves both 80 px
+```
+
+**As built (#137).** The line between the outline and the gallery is a third resizer beside those of the
+side panels. The split is what was asked for, not what fits at the moment: in a window made lower
+the panes stop at 80 pixels, and at the old height the old split is back, so a host that saves `layout`
+does not lose it to a small window. A layout saved before the split existed has no `split` and leaves it
+as it is. A split of 2 set on a hidden column reads 1 until it is moved or set again.

@@ -1,8 +1,8 @@
 ---
 title: The designer element
-impl_version: 0.3.89
+impl_version: 0.3.134
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: IMPL.DESIGNER
 ---
 
@@ -21,7 +21,7 @@ dispatch, and components joining a designer's session) and adds the session's `d
 |---|---|
 | `src/elements/designer.ts` | `DesignerElement`, `DESIGNER_TAG`, `DESIGNER_ATTRIBUTES` (`mode`, `docked`, `import-base`, `asset-base`, `help-href`), `DESIGNER_MODES`, `DESIGNER_SLOTS`, `PREVIEW_APPEARANCES`, `designerMode(value)`, `DesignOpenError`, and, re-exported from `designer-layout.ts`, `DEFAULT_LAYOUT`, `PANEL_MIN` (120), `PANEL_MAX` (640) and the `DesignerLayout` types; the session, `open`, `run`, the slots, the modes and the event dispatch |
 | `src/elements/designer-css.ts` (#98) | `DESIGNER_CSS`, the designer's shadow-root style sheet, specific to the designer, and `designerHtml(modes, appearances)`, its shadow-root markup |
-| `src/elements/designer-layout.ts` (#98) | `DesignerLayout`, `DesignerLayoutUpdate`, `DEFAULT_LAYOUT`, `PANEL_MIN`, `PANEL_MAX`, `clampPanel`, `copyLayout`, `updateLayout(layout, value)`, `makeResizable(edge, host)` through `ResizeHost` (`layout`, `update`, `draw`), `drawLayout(parts, root, layout, preview)` |
+| `src/elements/designer-layout.ts` (#98) | `DesignerLayout`, `DesignerLayoutUpdate`, `DEFAULT_LAYOUT`, `PANEL_MIN`, `PANEL_MAX`, `clampPanel`, `copyLayout`, `updateLayout(layout, value, column)`, `makeResizable(edge, host)` through `ResizeHost` (`layout`, `update`), `drawLayout(parts, root, layout, preview)`; the left column's split (#137): `PANE_MIN` (80), `EDGE` (5), `clampSplit(split, height)`, `shownSplit(split, height)`, `makeSplitResizable(edge, column, host)`, `drawSplitValue(edge, column, split)`; the private `dragEdge(edge, begin)` both resizers share |
 | `src/elements/designer-keys.ts` (#98) | `DesignerKeys`: `onKey(e)` forwarding the keys to the session; `copy()`, `cut()` and `pasteLast()` for the commands menu (#132); the private `#toClipboard`, `#paste` and `#copied`, through `KeysHost` (`session`, `previewing`, `diagnosticsOpen`, `problems`, `closeDiagnostics`, `history`) |
 | `src/elements/designer-commands.ts` (#132) | `DesignerCommands`, the commands menu and its inline prompt, through `CommandsHost` (`element`, `root`, `session`, `previewing`, `run`, `copy`, `cut`, `paste`): `open(x, y, returnFocus)`, `close(refocus)`, `isOpen`, `onContextMenu(e)`, `onKey(e)`; `PROMPTED_COMMANDS`, `shortcutText(shortcut, mac)`, `isMac()` |
 | `src/elements/designer-toolbar.ts` (#98) | the toolbar and the status bar drawn as functions of the parts and the session, changing nothing: `zoomLabel`, `drawStatus` (with the private `breadcrumb`), `drawHistory`, `drawZoom`, `drawPreviewList`, `markPreview`, `drawAppearance`, `drawHelp` (#129) |
@@ -32,6 +32,7 @@ dispatch, and components joining a designer's session) and adds the session's `d
 | `pages/designer.html`, `pages/designer-sample.mkdesign` | "Designer element": the sample document (Sign in on mui/phone, Inbox on base/fit with a comment, a `let`, a `ForEach` and the button in a card in a list; unknown keys at the document and mockup levels) and an event log |
 | `tests/browser/designer.spec.mjs`, `tests/browser/fixtures/designer-deleted.mkdesign` | IT-55 (Playwright); the hand-written document after the delete |
 | `tests/browser/designer-commands-menu.spec.mjs` (#132) | IT-80 (Playwright): R-TOOL-003.TC-4 |
+| `tests/browser/designer-split.spec.mjs` (#137) | IT-55 (Playwright): R-TOOL-003.TC-5 |
 
 ## Use
 
@@ -84,6 +85,16 @@ flowchart TD
 - **Layout** (C3, `designer-layout.ts`): pointer capture on a resizer; the size is clamped to 120–640 px. Left and Right on a
   focused resizer move it by 16 px. The toolbar's Outline and Properties buttons (`aria-pressed`) toggle
   `collapsed`. `layout` returns a copy; setting it merges the parts given.
+- **The left column's split** (C23, C24, #137, `designer-layout.ts`): the column is a flex column of the
+  outline, the resizer (part `split-resizer`, 5 px, its middle pixel drawn) and the gallery.
+  `drawLayout` writes `layout.left.split` to the column's `--mkd-designer-split`, and the style sheet
+  gives the outline that `flex-grow` and the gallery the rest, each with a `min-height` of 80 px or, in
+  a column too low for both, half of it; so the panes follow the column's height without a script and
+  the split stays as it was asked for. `updateLayout` clamps a split that is set to the height measured
+  then (`clampSplit`), only to 0 to 1 while there is none or too little. A drag and Up and Down start
+  from `shownSplit`, the share the style sheet shows, and do nothing without room for both panes. A
+  `ResizeObserver` on the column redraws only the `aria-value*` percentages (`drawSplitValue`). The
+  pointer is captured and the press's default prevented, so no text is selected.
 - **Modes** (C8-C10, C15): `mode` reads the attribute through `designerMode` (unknown → `design`) and the
   setter writes the normalised value. Design and Preview show the canvas (R-TOOL-011.C9, #41); Preview
   hides the side panels, the resizers and the toggles, sets the canvas's `preview` attribute (every
@@ -139,7 +150,9 @@ flowchart TD
   upgraded before the designer existed and not re-joined); `designer.shadowRoot.querySelector("mockitdown-editor").session === designer.session`.
 - Delete does nothing: the focus is not in the outline or the view, nothing is selected, the mode is
   Preview, or the mockup's code does not parse (`session.delete()` returns the refusal).
-- Panel sizes look wrong: read `designer.layout` and the main grid's `gridTemplateColumns`.
+- Panel sizes look wrong: read `designer.layout` and the main grid's `gridTemplateColumns`; for the
+  split, `--mkd-designer-split` on `.mkd-designer__left` and the column's height (below 165 px the panes
+  are equally high whatever the split).
 - The commands menu does not open on a right-click: the target is not in a canvas, editor or outline on
   the designer's session, it is a text field, or the mode is Preview. An entry is greyed out: read
   `designer.session.commands` for its `enabled`; a prompt offers nothing: `session.commandChoices(name)`.
@@ -164,3 +177,4 @@ flowchart TD
 | 0.3.77 | 2026-11-28 | `elements/designer.ts` split: the style sheet and the markup into `designer-css.ts`, the layout and the resizers into `designer-layout.ts`, the keys and the clipboard into `designer-keys.ts`, the toolbar and the status bar into `designer-toolbar.ts`; designer.ts 563 lines (was 911), behaviour unchanged (#98) |
 | 0.3.86 | 2026-11-28 | The Help link: `help-href`, `helpHref`, `drawHelp`, part `help` (R-TOOL-003.C18); see [The designer demo](designer-demo.md) (#129) |
 | 0.3.89 | 2026-11-29 | The commands menu: `designer-commands.ts` (`DesignerCommands`), the Commands button (part `commands`), the right-click, Shift+F10 and ContextMenu menu on the canvas and the outline, the inline prompt (parts `command-menu`, `command-prompt`, `command-error`), `DesignerKeys.copy`, `cut`, `pasteLast`, IT-80 (R-TOOL-003.C19-C22; #132) |
+| 0.3.134 | 2026-12-14 | The resizable split between the outline and the gallery: part `split-resizer`, `layout.left.split`, half by default instead of three fifths (R-TOOL-003.C2, C3, C23, C24; #137) |

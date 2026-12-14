@@ -2,12 +2,12 @@
 id: R-TOOL-003
 title: The composite designer and its test page
 status: active
-version: 0.20.0
-rev: 14
+version: 0.23.10
+rev: 15
 page: WEB.4
 slot: reqs
 order: 3
-hash: f095e3e639a3
+hash: 4cb9a8f82f23
 source: [SRC-12, SRC-13, SRC-16, SRC-24, SRC-25]
 realizes: [F-19, F-20, F-22]
 requires: [R-TOOL-001, R-TOOL-002]
@@ -39,4 +39,5 @@ C21: The open menu MUST take the focus on its first enabled entry; Up and Down M
 C22: Wrap in Stack, Convert To… and Extract Component… MUST ask for their `{name}` in an inline prompt (`part="command-prompt"`) shown in place of the menu: a text field (`part="command-field"`) prefilled with the `value` of `session.commandChoices` (R-EDIT-009.C13) and suggesting its `choices` (a `datalist`), Enter running the command with the trimmed text, a refusal shown beside the field (`part="command-error"`) keeping the prompt open, and Esc cancelling; Copy and Cut MUST run as the designer's own copy and cut do, writing the clipboard; Paste MUST paste the text the designer copied or cut last, else the clipboard's; New Section MUST run as `designer.run('newSection')` does (R-TOOL-014.C14), opening the inline name field; New Mockup MUST run as `designer.run('newMockup')` does, opening the template picker (R-TOOL-015.C4).
 V1: On `pages/designer.html`, deleting the selected button fires one `mockitdown-change` with its text edits, and `toJSON()` returns the sample document with only that button's lines removed.
 V2: On `pages/designer.html`, right-clicking a frame's element, choosing Extract Component… and accepting the prefilled `Component1` adds `struct Component1` to the mockup and replaces the element with `Component1()`, and one Undo restores the code.
-C23: The boundary between the outline and the gallery MUST be a resizer (`part="split-resizer"`, `role="separator"`, `aria-orientation="horizontal"`, focusable, `aria-valuenow` the outline's share in percent): dragging it MUST move the boundary with the pointer, and Up and Down on it MUST move it by 16 CSS pixels; the outline's share of the column's height (`layout.left.split`, a number from 0 to 1, 0.5 by default) MUST be clamped so that the outline and the gallery each keep at least 80 CSS pixels, MUST be kept when the column is resized or collapsed and expanded, and MUST be set by a host through `layout` as C3 says, a value out of range clamped.
+C23: The boundary between the outline and the gallery MUST be a resizer (`part="split-resizer"`, `role="separator"`, `aria-orientation="horizontal"`, focusable, `aria-valuenow` the outline's share in percent): dragging it MUST move the boundary with the pointer, and Up and Down on it MUST move it by 16 CSS pixels; the outline's share of the height it and the gallery have together, the column's less the resizer's 5 CSS pixels (`layout.left.split`, a number from 0 to 1, 0.5 by default) MUST be clamped so that the outline and the gallery each keep at least 80 CSS pixels, MUST be kept when the column is resized or collapsed and expanded, and MUST be set by a host through `layout` as C3 says, a value out of range clamped (C24).
+C24: A split that is set MUST be clamped to the column's height at that moment, or only to 0 to 1 while the column is hidden, not laid out or too low for 80 CSS pixels each; a height that changes later MUST NOT change `layout.left.split`, the panes still being shown at no less than 80 CSS pixels, and a column too low for that MUST show both at the same height, the resizer not moving; `aria-valuenow`, `aria-valuemin` and `aria-valuemax` MUST state the share shown and the least and greatest share the height allows, and a drag and the keys MUST start from the share shown.
