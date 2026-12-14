@@ -3,6 +3,10 @@
 // geometry. Expected colours are written by hand from the requirement's clauses.
 import { expect, test } from "@playwright/test";
 import { open, renderPack } from "./gallery-helpers.mjs";
+import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
+
+/** The second run of a test that is also made with the letters a Linux reader sees (R-WEB-005.C7). */
+const WIDE = ", in a Linux reader's wider letters";
 
 // win95: Windows 95 in the Windows Standard colour scheme on an 800 x 600 Super VGA screen in 256 colours, as
 // toastytech's Windows 95 screenshots show it (R-PACK-008 C10, C11, C26, C27)
@@ -75,10 +79,12 @@ function readWin95System() {
   return { desktop: screen(host("win95-desktop")), running: screen(host("win95-running")), paint: screen(host("win95-paint")) };
 }
 
-test("TC-2: win95 shows the desktop with the Start menu, Explorer, WordPad and Minesweeper running, and Paint, under the Windows logo (R-PACK-008 C10, C11, C26, C27)", async ({ page }) => {
+for (const wide of [false, true]) test(`TC-2: win95 shows the desktop with the Start menu, Explorer, WordPad and Minesweeper running, and Paint, under the Windows logo (R-PACK-008 C10, C11, C26, C27)${wide ? WIDE : ""}`, async ({ page }) => {
   test.setTimeout(120_000);
+  if (wide) await wideLetters(page, "MS Sans Serif");
   await page.setViewportSize({ width: 1400, height: 1000 });
   const errors = await open(page, "#pack=win95&tab=examples");
+  if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
   const summary = await renderPack(page, "win95");
   expect(summary.errors).toEqual([]);
   expect(summary.empty).toEqual([]);
@@ -130,6 +136,24 @@ test("TC-2: win95 shows the desktop with the Start menu, Explorer, WordPad and M
       ["Network Neighborhood", "win95:network"], ["Inbox", "win95:inbox"], ["Recycle Bin", "win95:recycleBin"],
       ["My Briefcase", "win95:briefcase"]]);
     for (const i of d.icons) expect(i.left).toBeLessThan(d.screen.left + 80);
+    // each name whole and centred below its icon: a word wider than the icon's 74 points, as Neighborhood in DejaVu Sans,
+    // hangs over both sides by two or, with whole-pixel letter widths, three
+    const names = await page.evaluate(() => ["win95-desktop", "win95-running", "win95-paint"].flatMap((id) => {
+      const r = document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`).shadowRoot;
+      const screen = r.querySelector(".mkd-screen").getBoundingClientRect();
+      return [...r.querySelectorAll('[data-el="DesktopIcon"]')].map((i) => {
+        const range = document.createRange();
+        range.selectNodeContents(i.querySelector(".mkd-label__title"));
+        const t = range.getBoundingClientRect(), b = i.getBoundingClientRect();
+        return { name: `${id} ${i.textContent.trim()}`, edge: t.left - screen.left, left: b.left - t.left, right: t.right - b.right };
+      });
+    }));
+    expect(names.length).toBeGreaterThanOrEqual(5);
+    for (const n of names) {
+      expect(n.edge, n.name).toBeGreaterThanOrEqual(-2);
+      expect(Math.max(n.left, n.right), n.name).toBeLessThanOrEqual(3);
+      expect(Math.abs(n.left - n.right), n.name).toBeLessThanOrEqual(1);
+    }
     expect(d.windows.map((w) => [w.title, w.caption === active])).toEqual([["My Computer", false]]);
     expect(d.windows[0].menus).toEqual(["File", "Edit", "View", "Help"]);
     expect(d.files).toEqual(["win95:floppy", "win95:drive", "win95:cdrom", "win95:controlPanel", "win95:printer"]);

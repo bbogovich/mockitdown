@@ -3,6 +3,10 @@
 // geometry. Expected colours are written by hand from the requirement's clauses.
 import { expect, test } from "@playwright/test";
 import { open, renderPack } from "./gallery-helpers.mjs";
+import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
+
+/** The second run of a test that is also made with the letters a Linux reader sees (R-WEB-005.C7). */
+const WIDE = ", in a Linux reader's wider letters";
 
 // wince: Pocket PC 2002 on Windows CE 3.0 (R-PACK-028.C3): the default theme's blues, the command bar's grey
 const WC_NAV = "rgb(10, 36, 106)";
@@ -183,9 +187,11 @@ test("TC-1: wince shows the Today screen, the Start menu, the navigation and com
   expect(errors).toEqual([]);
 });
 
-test("TC-1: wince shows applications running: Pocket Word with the input panel and Calendar's day (R-PACK-028 C7, C11, R-PACK-008 C10)", async ({ page }) => {
+for (const wide of [false, true]) test(`TC-1: wince shows applications running: Pocket Word with the input panel and Calendar's day (R-PACK-028 C7, C11, R-PACK-008 C10)${wide ? WIDE : ""}`, async ({ page }) => {
   test.setTimeout(120_000);
+  if (wide) await wideLetters(page, "Tahoma");
   const errors = await open(page, "#pack=wince&tab=examples");
+  if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
   const summary = await renderPack(page, "wince");
   expect(summary.errors).toEqual([]);
   await page.evaluate(() => window.packGallery.tab("examples"));
@@ -202,6 +208,11 @@ test("TC-1: wince shows applications running: Pocket Word with the input panel a
   // the keys in five rows on the panel's grey
   expect(new Set(r.keys.map((k) => Math.round(k.top))).size).toBe(5);
   expect(r.panel.bg).toBe(WC_GREY);
+  // C7: nothing of the command bar is cut off: its items side by side, the input-panel button whole at its right
+  for (const bar of [r.cmd, s.calendar.cmd]) {
+    bar.items.forEach((i, n) => { if (n) expect(i.left).toBeGreaterThanOrEqual(bar.items[n - 1].right - 0.5); });
+    expect(bar.sip.right).toBeLessThanOrEqual(bar.right + 0.5);
+  }
   // Calendar: the day strip under the bar with today selected, the hours in a table, a view button pressed,
   // and the reminder below the navigation bar
   const c = s.calendar;
@@ -211,5 +222,19 @@ test("TC-1: wince shows applications running: Pocket Word with the input panel a
   expect(c.pressed).not.toBeNull();
   expect(c.notice.top).toBeGreaterThanOrEqual(c.nav.bottom - 1);
   expect(c.notice.bottom).toBeLessThan(c.cmd.top);
+  // the shared sign-in form: each button inside its card's padding (2 + 16 points); a text too long for it ends in an ellipsis
+  const form = await page.evaluate(() => {
+    const card = document.querySelector('.pattern[data-pattern="sign-in"] mockitdown-mockup').shadowRoot.querySelector(".mkd-card");
+    return { right: card.getBoundingClientRect().right, over: card.scrollWidth - card.clientWidth,
+      buttons: [...card.querySelectorAll(".mkd-button")].map((b) => { const l = b.querySelector(".mkd-button__label"); return {
+        text: l.textContent, right: b.getBoundingClientRect().right, label: l.getBoundingClientRect().right, cut: getComputedStyle(l).textOverflow }; }) };
+  });
+  expect(form.over).toBe(0);
+  expect(form.buttons.map((b) => b.text)).toEqual(["Sign in", "Continue with single sign-on"]);
+  for (const b of form.buttons) {
+    expect(b.right, b.text).toBeLessThanOrEqual(form.right - 17.5);
+    expect(b.label, b.text).toBeLessThanOrEqual(b.right - 13.5);
+    expect(b.cut, b.text).toBe("ellipsis");
+  }
   expect(errors).toEqual([]);
 });

@@ -296,6 +296,16 @@
 .mkd-pack-swiftui .mkd-stepper__button { width: 47px; height: 32px; color: var(--mkd-fg); }
 .mkd-pack-swiftui .mkd-stepper__button .mkd-icon { width: 18px; height: 18px; stroke-width: 2.2; }
 .mkd-pack-swiftui .mkd-stepper__divider { height: 18px; background: var(--mkd-separator); }
+/* In a card too narrow for it, a stepper reaches into the card's padding, all but 2 points of it; then the 10 points beside its
+   value give way, down to 3, before the card cuts its buttons (fonts wider than San Francisco). The two spaces are
+   pseudo-elements, as a gap cannot shrink; the label wraps before they do. */
+.mkd-pack-swiftui .mkd-card__body > .mkd-stepper { gap: 0; box-sizing: border-box; width: min-content; min-width: 100%; max-width: calc(100% + var(--sw-card-spill)); }
+.mkd-pack-swiftui .mkd-card__body > .mkd-stepper > .mkd-stepper__label { flex-shrink: 10000; }
+.mkd-pack-swiftui .mkd-card__body > .mkd-stepper::before,
+.mkd-pack-swiftui .mkd-card__body > .mkd-stepper:has(> .mkd-stepper__value)::after { content: ""; order: 1; flex: 0 1 auto; width: 10px; min-width: 3px; }
+.mkd-pack-swiftui .mkd-card__body > .mkd-stepper > .mkd-stepper__value { order: 2; flex: none; }
+.mkd-pack-swiftui .mkd-card__body > .mkd-stepper:has(> .mkd-stepper__value)::after { order: 3; }
+.mkd-pack-swiftui .mkd-card__body > .mkd-stepper > .mkd-stepper__buttons { order: 4; flex: none; }
 
 /* ---------- progress, gauge, spinner ---------- */
 .mkd-pack-swiftui .mkd-progress__label { font-size: var(--mkd-fs-body); }
@@ -836,9 +846,11 @@
 .mkd-pack-swiftui .mkd-tabs[data-placement="top"] .mkd-tabs__tab[aria-selected="true"] { color: var(--mkd-accent); }
 
 /* ---------- containers ---------- */
-.mkd-pack-swiftui .mkd-card { border: 0; border-radius: 22px; background: var(--sw-card-bg, var(--mkd-surface-2)); }
+.mkd-pack-swiftui .mkd-card { --sw-card-spill: 14px; border: 0; border-radius: 22px; background: var(--sw-card-bg, var(--mkd-surface-2)); }
 .mkd-pack-swiftui .mkd-card__header { padding: 16px 16px 0; }
 .mkd-pack-swiftui .mkd-card__title { font-size: var(--mkd-fs-headline); font-weight: 600; }
+/* A word of the title wider than the card's column runs into its padding, all but 2 points of it, then ends in an ellipsis. */
+.mkd-pack-swiftui .mkd-card__titles:last-child > .mkd-card__title { width: min-content; min-width: 100%; max-width: calc(100% + var(--sw-card-spill)); overflow-x: clip; text-overflow: ellipsis; }
 .mkd-pack-swiftui .mkd-card__subtitle,
 .mkd-pack-swiftui .mkd-card__status { font-size: 15px; color: var(--mkd-fg-2); }
 .mkd-pack-swiftui .mkd-card__body { padding: 12px 16px 16px; gap: 10px; }
@@ -1409,7 +1421,7 @@
 
 /* macOS cards / GroupBox */
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"]) .mkd-card,
-.mkd-pack-swiftui .mkd-frame:is([data-device="wide"]) .mkd-card { border-radius: 12px; background: var(--sw-card-bg, var(--mkd-fill-4)); box-shadow: inset 0 0 0 1px var(--mkd-mac-control-line); }
+.mkd-pack-swiftui .mkd-frame:is([data-device="wide"]) .mkd-card { --sw-card-spill: 10px; border-radius: 12px; background: var(--sw-card-bg, var(--mkd-fill-4)); box-shadow: inset 0 0 0 1px var(--mkd-mac-control-line); }
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"]) .mkd-card__header,
 .mkd-pack-swiftui .mkd-frame:is([data-device="wide"]) .mkd-card__header { padding: 10px 12px 0; }
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"]) .mkd-card__body,

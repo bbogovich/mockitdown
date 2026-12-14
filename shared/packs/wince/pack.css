@@ -115,6 +115,11 @@
 }
 .mkd-pack-wince .mkd-toolbar[data-el="CommandBar"] .mkd-menu__popup { position: absolute; top: auto; bottom: 100%; left: 0; margin: 0 0 4px; }
 .mkd-pack-wince .mkd-toolbar[data-el="CommandBar"] > .mkd-menu > .mkd-menu__trigger { height: 46px; padding: 0 8px; color: var(--mkd-cmd-fg); }
+/* the room beside the names (8 points) gives way before a button is cut, for fonts wider than Tahoma */
+.mkd-pack-wince .mkd-toolbar[data-el="CommandBar"] > .mkd-menu:is([data-el="CommandBarMenu"], [data-kind="new"]) { flex: 0 1 auto; }
+.mkd-pack-wince .mkd-toolbar[data-el="CommandBar"] > .mkd-menu:is([data-el="CommandBarMenu"], [data-kind="new"]) > .mkd-menu__trigger { display: grid; grid-template-columns: minmax(0, 8px) max-content max-content minmax(0, 8px); gap: 0; padding: 0; }
+.mkd-pack-wince .mkd-toolbar[data-el="CommandBar"] > .mkd-menu:is([data-el="CommandBarMenu"], [data-kind="new"]) > .mkd-menu__trigger::before { content: ""; }
+.mkd-pack-wince .mkd-toolbar[data-el="CommandBar"] > .mkd-menu[data-kind="new"] > .mkd-menu__trigger::after { margin-left: 6px; }
 .mkd-pack-wince .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-sel); color: var(--mkd-on-sel); }
 /* a command bar menu outside the bar: its items above its name */
 .mkd-pack-wince .mkd-menu[data-el="CommandBarMenu"] { flex-direction: column-reverse; align-items: flex-start; }
@@ -150,6 +155,9 @@
 .mkd-pack-wince .mkd-button:where([data-icon-only="true"]):not([data-el="CommandBarButton"]) { padding: 0 4px; }
 .mkd-pack-wince .mkd-button .mkd-icon--text { width: auto; height: auto; font: 400 20px/1 var(--mkd-font); }
 .mkd-pack-wince .mkd-button__caret { display: none; }
+/* a button is no wider than the column it stands in: a longer text ends in an ellipsis */
+.mkd-pack-wince :where(.mkd-vstack, .mkd-card__body) > .mkd-button { max-width: 100%; box-sizing: border-box; }
+.mkd-pack-wince .mkd-button__label { min-width: 0; overflow-x: clip; text-overflow: ellipsis; }
 .mkd-pack-wince .mkd-link { color: var(--mkd-nav-1); text-decoration: underline; }
 
 /* ---------- check boxes and radio buttons ---------- */

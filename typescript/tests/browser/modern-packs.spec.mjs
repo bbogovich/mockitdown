@@ -240,6 +240,44 @@ function readAppleSystems(ids) {
   }));
 }
 
+for (const wide of [false, true]) test(`TC-1: swiftui keeps the stepper and the titles of the iPad and iPhone examples inside their cards (R-PACK-014 C15, C16)${wide ? WIDE : ""}`, async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1700, height: 1100 });
+  if (wide) await wideLetters(page, "-apple-system");
+  const errors = await open(page, "#pack=swiftui&tab=examples");
+  if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
+  const summary = await renderPack(page, "swiftui");
+  expect(summary.errors).toEqual([]);
+  await page.evaluate(() => window.packGallery.tab("examples"));
+  const cards = await page.evaluate(() => ["swiftui-ipad", "swiftui-iphone-detail"].flatMap((id) => {
+    const r = document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`).shadowRoot;
+    const box = (e) => e && (({ left, right, width }) => ({ left, right, width }))(e.getBoundingClientRect());
+    const word = (e) => { const range = document.createRange(); range.selectNodeContents(e); return box(range); };
+    return [...r.querySelectorAll('[data-el="GroupBox"]')].map((c) => {
+      const title = c.querySelector(".mkd-card__title"), s = c.querySelector(".mkd-stepper");
+      return { ...box(c), title: title.textContent, text: word(title), room: box(title),
+        stepper: s && { label: word(s.querySelector(".mkd-stepper__label")), value: word(s.querySelector(".mkd-stepper__value")),
+          buttons: box(s.querySelector(".mkd-stepper__buttons")) } };
+    });
+  }));
+  expect(cards.map((c) => c.title)).toEqual(["Prep", "Cook", "Calories", "Rating", "Ingredients", "Nutrition", "Method",
+    "Distance", "Gain", "Time", "Elevation"]);
+  for (const c of cards) {
+    // the title whole, over the padding at its right at most
+    expect(c.text.right, c.title).toBeLessThanOrEqual(c.room.right + 0.5);
+    expect(c.text.right, c.title).toBeLessThanOrEqual(c.right - 1.5);
+  }
+  // the stepper: its label, its value and its buttons beside each other, the buttons at their full size inside the card
+  const { stepper, right } = cards.find((c) => c.stepper);
+  expect(stepper.buttons.width).toBeCloseTo(95, 0);
+  expect(stepper.buttons.right).toBeLessThanOrEqual(right - 1.5);
+  for (const [a, b] of [[stepper.label, stepper.value], [stepper.value, stepper.buttons]]) {
+    expect(b.left - a.right).toBeGreaterThanOrEqual(2.5);
+    expect(b.left - a.right).toBeLessThanOrEqual(10.5);
+  }
+  expect(errors).toEqual([]);
+});
+
 test("TC-2: swiftui shows the macOS desktop with the Apple logo, the Finder, Safari, Mail and the Dock, and the iPhone and iPad home screens (R-PACK-008 C10, C11, C39)", async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1700, height: 1100 });
