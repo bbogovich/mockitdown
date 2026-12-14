@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -392,6 +392,25 @@ Automated, grown by each pack issue that builds a system's examples:
    ones in the Dock, the red counts on the icons' top right corners, Search above the iPhone's Dock; the Messages and
    Safari fields inside the screen at its bottom (C10, C39).
 
+20. `android` (C40): `python/tests/test_modern_packs.py` (`AndroidSystemTests`): the pack's own examples are, in index
+   order, the five of C40, each on the phone with the pack's own chrome, a title starting "Android: " and naming what it
+   shows, importing no module file, rendering light and dark without a diagnostic under the Android status bar; the
+   conformance case `android-screen` renders the home screen; no period; `Icon("android")`, `Icon("android.logo")` and
+   `AndroidLogo()` draw `android:androidRobot` in `#3ddc84`, and the notice; every other own icon has an alias starting
+   `android.`, no glyph or alias is named like a shared icon, and the Material names (`mail`, `phone`, `settings`,
+   `restaurant` …) are still drawn from the shared set; the wallpaper and the street map are SVG data URLs and nothing
+   else is loaded; every rule of the stylesheet partial names one of the shell's own elements or an own icon; the dark
+   appearance defines the shell's and the blue scheme's colours anew; the home screen's five apps, the hotseat's five and
+   the search box after them; the overview's cards, Maps before Chrome, and its two actions; the parts of Gmail, Google
+   Maps and Messages; the example-site page holds the home screen's and the overview's bodies. `SystemExamplesTests`
+   lists `android` (step 1). `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2: android …"), light and dark:
+   the wallpaper an SVG on the whole frame under a white status bar; two rows of five round 54-point icons in the same
+   columns, only the upper row named; the search box a centred pill below them and above the gesture handle; Chrome's
+   card 272 points wide in the middle under its icon, Maps' cut off by the left edge, the actions below; the blue
+   scheme's surface, Compose, Start chat and selected tab colours; the map an SVG that only dark filters, its five places
+   and the search box inside the screen, the panel over its bottom edge, the three buttons above the panel, directions
+   in teal (C10, C40).
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -422,4 +441,5 @@ desktop with the Sidebar, the Start menu, Explorer on a folder, Flip 3D) on toas
 same shared examples (C36, C37); for `fluent`, the Windows 11 desktop screenshot of Wikipedia's Windows 11 article (the
 Bloom wallpaper, the Start menu with Pinned, Recent and All, the centred taskbar with Start and search) (C38); for `swiftui`, the macOS Tahoe, iOS 26 and iPadOS 26 screenshots of
 Wikipedia's articles (the desktop with the menu bar and the Dock, the two home screens) and its Safari screenshot on
-macOS 26 (C39).
+macOS 26 (C39); for `android`, the Android 16, Android 15 and Android 12 (app switcher) screenshots of Wikimedia Commons
+and the Gmail, Google Maps and Google Messages screenshots of Wikipedia's articles (C40).

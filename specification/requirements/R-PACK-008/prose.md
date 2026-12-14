@@ -147,3 +147,13 @@ setting asks for it, so the examples show an external disk, which it does show. 
 real app mockups: everything the systems need is an addition with a name of its own, and the one visible change for an
 existing mockup is the real Apple logo in place of the generic app icon. The wallpapers, icons and logo are drawn
 anew; every person, file, message and web page is invented (ADR-16.C2).
+
+**Android (C40).** The examples follow Android 16, which the pack's controls imitate, as a phone with Google's apps
+shows it: the Pixel-style launcher of the emulator's screenshots, with its default wallpaper redrawn. The default icons
+in colour come from the Android 15 screenshot, because the Android 16 one has themed icons switched on. Google redrew
+several of its app icons with gradients during 2026; the pack keeps the flat ones of Android 15 and 16. The overview is
+laid out as in an Android 12 screenshot, the only clean one at hand: a card in the middle under its icon, the actions
+below. Google's apps use a blue scheme where the pack's baseline is purple, so `GoogleApp` carries that scheme for one
+screen and leaves every other mockup alone. The Android robot hardly appears on a running phone; it is there for
+mockups that name the system, where `Icon("android")` was the generic app icon before. The present has no period, so
+nothing is degraded (ADR-25.C2); every person, message, place and web page is invented (ADR-16.C2).

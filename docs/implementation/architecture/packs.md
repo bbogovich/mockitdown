@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.129
+impl_version: 0.3.130
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -734,6 +734,29 @@ conformance case `swiftui-screen`), `swiftui-mac-running` and `swiftui-mac-mail`
 (device `phone`), and `swiftui-ipad-desktop` (device `tablet`). `python/examples/site/docs/packs/swiftui.md` shows five
 of them after its introduction. Tests: IT-75, IT-78.
 
+## Android itself — `shared/packs/android/` (R-PACK-008.C40, ADR-16.D5)
+
+`android` imitates Compose Material 3 controls for app mockups; since #126 it also draws Android 16 itself for its system
+examples. It declares no period (ADR-25.C2). The styles are in the partial `shared/packs/_partials/android-system.css`,
+included at the top of `pack.css`; every selector in it names one of the new `data-el` names or
+`svg[data-icon^="android:"]`, so the Compose elements and the shared icons are untouched. New tokens, light and dark:
+`wallpaper-shade`, `widget-bg`, `widget-fg`, `overview-bg`, `overview-fg`, `map-filter`, `place-*` and the blue scheme
+`g-*`.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| The Android robot | `AndroidLogo`, `Icon("android")` (also `android.logo`) | the glyph `androidRobot`; `android` meant the generic `app` before #126 |
+| Icons | the `icons` aliases `android.google`, `android.gmail`, `android.maps`, `android.chrome`, `android.voice`, `android.place.food` … | own glyphs in colour; the app icons (names ending `App`) are cut to a circle; `android.symbol.*` are line symbols in the current colour |
+| The home screen | `HomeScreen`, `AtAGlance`, `AppGrid`, `AppIcon`, `Hotseat`, `SearchWidget` | `--mkd-home-wallpaper`, an SVG data URL, painted on the frame (`:has(> .mkd-screen > [data-el="HomeScreen"])`) so it runs behind the status bar and the gesture handle, which turn white |
+| The overview | `Overview`, `RecentsRow`, `RecentsCard`, `OverviewActions`, `OverviewAction` | a card's body is a 412-point screen under `zoom: 0.66`, so an app's own layout can be put in it as it is; the row ends in the middle of the screen, and older cards run out at the left |
+| Google's apps | `GoogleApp` (`.variant(.maps)`) | sets the pack's colour roles (`--mkd-primary`, `--mkd-surface` …) from the `g-*` tokens on itself and, when it fills the screen, on the frame, so the status bar and a floating button take them too |
+| Google Maps | `StreetMap`, `MapPlace`, `StreetName` | `--mkd-street-map`, an SVG data URL on `::before`, 44 points taller than the canvas to run behind the status bar; dark applies `--mkd-map-filter`; a `Surface` after the map is the panel over its bottom edge |
+
+The gallery examples, all with `packs: ["android"]` and device `phone`: `android-desktop` (also the conformance case
+`android-screen`), `android-running`, `android-gmail`, `android-maps` and `android-messages`.
+`python/examples/site/docs/packs/android.md` shows the home screen and the overview after its introduction. Tests: IT-75,
+IT-78.
+
 ## Trademark notices — `trademarks` in `pack.json` (R-PACK-008.C11, ADR-16)
 
 A pack that draws a real product's logo or icon declares one sentence naming each mark and its owner:
@@ -758,9 +781,9 @@ logo on its Apple menu since #121, `winxp` the XP flag on its start button, All 
 and Windows Media Player since #122, its notice naming Windows XP, Windows Media, Internet Explorer and Outlook as well,
 `vista` the Windows flag on its Start orb since #123, its notice naming Windows Vista, Aero, Windows Media, Internet
 Explorer and Windows Mail as well, `fluent` the Windows 11 logo on Start since #124, its notice naming Windows 11,
-File Explorer, Microsoft Edge, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive and Microsoft Store as well, and
+File Explorer, Microsoft Edge, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive and Microsoft Store as well,
 `swiftui` the Apple logo on its Apple menu and `apple.logo` since #125, its notice naming Apple's systems and apps and
-Cisco's IOS. Tests: IT-78.
+Cisco's IOS, and `android` the Android robot and the Google logo since #126, its notice naming Google's apps. Tests: IT-78.
 
 ## GS/OS beyond the Finder window — `shared/packs/gsos/` (R-PACK-021)
 
@@ -1264,3 +1287,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.123 | 2026-11-29 | Windows Vista section: the 1024 × 768 screen in 32-bit colour, the Windows flag masked from SVG on the Start orb, the drawn aurora, 103 own icons in colour, the Start menu with the user's picture, Explorer's glass top, drive tiles, drawn thumbnails, the Sidebar's gadgets, Windows Media Player 11, Windows Photo Gallery, Windows Mail, the period rules, the graphite set's full colours; `vista` in the trademark paragraph (#123) |
 | 0.3.124 | 2026-11-29 | Windows 11 section: the fluent system examples on the 1280 × 800 desktop, the Windows 11 logo masked from SVG on Start, the drawn Bloom, the centred taskbar, the Start menu, windows with title-bar tabs and snap layouts, 45 own colour icons under names of their own, no period; the trademark paragraph names fluent's logo (#124) |
 | 0.3.129 | 2026-12-14 | Apple's systems section: the swiftui system examples for macOS 26, iOS 26 and iPadOS 26, the Apple logo on `apple.logo`, the drawn wallpapers, the menu bar, windows, the Dock and the home screens in the partial `apple-system.css`, 50 own icons under `apple.*` aliases, no period; the trademark paragraph names swiftui's logo (#125) |
+| 0.3.130 | 2026-12-14 | Android itself section: the android system examples for Android 16, the Android robot on `android`, the drawn wallpaper and street map, the home screen, the Recents overview and the blue scheme of Google's apps in the partial `android-system.css`, own icons under `android.*` aliases, no period; the trademark paragraph names android's logos (#126) |

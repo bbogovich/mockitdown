@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.23.6 | 2026-12-14 | `PACK.1` | as built (#126): android's system examples (R-PACK-008.C40): the Android 16 home screen, the Recents overview, Gmail, Google Maps and Messages with their real logos |
 | 0.23.5 | 2026-12-14 | `PACK.1` | as built (#125): swiftui's system examples (R-PACK-008.C39): macOS 26, iOS 26 and iPadOS 26 with the real Apple logo; REF.2: the label role's badge |
 | 0.23.4 | 2026-12-14 | `PACK.3` | R-PACK-016 as built: the sapui5 ObjectPageLayout holds its header and AnchorBar through widens (#85) |
 | 0.23.3 | 2026-12-14 | `WEB.1` | R-WEB-007 as built (#63): TC-1 steps 3 and 4 run at the first TypeScript release |

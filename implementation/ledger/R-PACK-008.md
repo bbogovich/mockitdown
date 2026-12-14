@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.23.5
+version: 0.23.6
 date: 2026-12-14
-issue: 125
+issue: 126
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 125
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.23.6 | 2026-12-14 | implemented | #126 | android system examples: five gallery patterns (home screen, Recents overview, Gmail, Google Maps, Messages), the partial _partials/android-system.css, 16 elements, own glyphs under android.* aliases, the Android robot on android, the trademarks notice; AndroidSystemTests, SystemExamplesTests with android, modern-packs.spec.mjs TC-2 android; conformance android-screen | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.23.5 | 2026-12-14 | implemented | #125 | swiftui system examples: seven gallery patterns (macOS desktop, running, Mail; iPhone home screen, Messages, Safari; iPad home screen), the partial _partials/apple-system.css, 22 elements, 51 own glyphs under apple.* aliases, the Apple logo on apple.logo, the trademarks notice; FluentSystemTests' sibling SwiftUISystemTests, SystemExamplesTests over several systems, modern-packs.spec.mjs TC-2 swiftui; conformance swiftui-screen and swiftui-home-screen | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.19.34 | 2026-11-29 | implemented | #124 | fluent: Windows 11 system examples (C10, C38): fluent-desktop, fluent-running, fluent-file-explorer, fluent-edge, fluent-outlook; the Windows 11 logo masked from SVG on Start, the drawn Bloom, the centred taskbar and Start menu, 45 own colour icons under aliases of their own, no period; FluentSystemTests, modern-packs.spec.mjs; the notice by hand (TC-3) | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
 | 0.19.33 | 2026-11-29 | implemented | #123 | vista system examples (#123): vista-desktop, vista-running, vista-media-player, vista-photo-gallery, vista-mail on the 1024 x 768 screen (C10, C36), the Windows flag masked from SVG on the Start orb with the trademarks notice naming Windows Vista, Aero, Windows Media, Internet Explorer and Windows Mail (C11, C13), the drawn aurora and the Sidebar, its period in 32-bit colour with 103 own icons (C37) | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |
