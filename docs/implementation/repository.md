@@ -1,6 +1,6 @@
 ---
 title: Repository layout and shared assets
-impl_version: 0.3.152
+impl_version: 0.3.154
 status: draft
 updated: 2026-12-14
 page_id: IMPL.REPO
@@ -23,7 +23,7 @@ mockitdown/                    (main branch)
                                tests/fixtures/partials/ is the R-PACK-018 fixture both suites read
     tools/                     gen_reference.py, gen_catalogue.py, gen_role_catalogue.py, gen_conformance.py with its
                                conformance_cases/ (one module per topic), sync_shared.py, snapshot.py,
-                               gen_slds_icons.py, pack_colours.py
+                               gen_slds_icons.py, pack_colours.py, pack_groups.py (the listed packs by group)
     examples/site/             the example site (Zensical), also the end-to-end fixture
   typescript/                  the TypeScript variant (npm `mockitdown`), see TypeScript core
     package.json, package-lock.json, tsconfig.json, tsconfig.test.json
@@ -248,3 +248,4 @@ the groups in menu order and the hidden packs (`hidden()`) sorted by id (R-PACK-
 | 0.3.148 | 2026-12-14 | `pack_colours.py` (#154) |
 | 0.3.149 | 2026-12-14 | The partial `own-palette.css` (#155) |
 | 0.3.152 | 2026-12-14 | Audit: tests, tools and helper modules in the layout; the partials table complete (slds-icons and the four system shells) |
+| 0.3.154 | 2026-12-14 | `pack_groups.py` in the layout (#165) |

@@ -1,6 +1,6 @@
 ---
 title: Pack authoring guide
-impl_version: 0.3.128
+impl_version: 0.3.154
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKAUTH
@@ -144,6 +144,15 @@ navigation and at least one complete screen following the framework's common pat
 dark (`appearance="both"`), and add it to the example site's navigation. Then generate the pack's
 element catalogue into the specification's [Pack catalogue](../specification/packs/catalogue.md).
 
+List a built-in pack once in `python/tools/pack_groups.py`, at its place in its group: `RETRO` (every one a period
+system), `WEB` (every one a toolkit), or `_DESKTOP` or `_MOBILE`, where the id is followed by what the pack imitates —
+`TOOLKIT`, `MODERN_SYSTEM` (today's, no `period`) or `PERIOD_SYSTEM` (a `period` is due). Everything else is
+derived: `gen_reference.py` orders the Reference menus by it, and the tests take from it which packs must be
+shipped, owe a `period`, owe a desktop and application examples, and the order of both navigations. Until a
+system pack's examples are complete, name it in `DESKTOP_ONLY` or `NOT_RUNNING` of `test_retro_packs.py`.
+
+The trademark lists of `test_pack_registry.py` are separate on purpose: each logo and notice is reviewed by hand.
+
 ## Fidelity checklist
 
 - Typography: font stack, base size, the type ramp, weights.
@@ -170,3 +179,4 @@ element catalogue into the specification's [Pack catalogue](../specification/pac
 | 0.3.84 | 2026-11-28 | Step 5: period rules for an operating-system pack (R-PACK-031, #106) |
 | 0.3.85 | 2026-11-28 | Step 6: a trademark notice for a pack drawing real logos (R-PACK-008.C11, #107) |
 | 0.3.128 | 2026-12-14 | Element `rules` may widen the role by the roles `widens` lists (#85) |
+| 0.3.154 | 2026-12-14 | Where a built-in pack is listed: `tools/pack_groups.py` (#165) |

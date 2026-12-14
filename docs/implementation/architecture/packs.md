@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.152
+impl_version: 0.3.154
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -1093,7 +1093,7 @@ BeOS logo, so the pack declares its trademark notice. A pattern paints a picture
 ## Apple Newton — `shared/packs/newton/` (R-PACK-026)
 
 The first handheld pack: a pack of its own over existing roles, with no renderer change and no stylesheet
-partial, in the Mobile group after `android` (`KITS` in `gen_reference.py`; its default device `phone` files it
+partial, in the Mobile group after `android` (`tools/pack_groups.py`; its default device `phone` files it
 there). `phone` is the MessagePad's upright 320 × 480 screen and `tablet`, `desktop` and `wide` the same screen on
 its side (480 × 320), all with chrome `none` and the case a 12px `outline` (`case`) outside the screen. The tokens
 are the LCD's tones (`paper`, `lcd-1` to `lcd-4`, `ink`; every colour token of `base` set to one of them), the
@@ -1130,7 +1130,7 @@ a line break would emit a `<br>`, which the frame does not reset. Tests: IT-75, 
 ## Palm OS — `shared/packs/palm/` (R-PACK-027)
 
 The second handheld pack, over existing roles with no renderer change and no stylesheet partial, in the Mobile
-group after `newton` (`KITS` in `gen_reference.py`). Every device form is the Palm V's face, 320 × 440 points:
+group after `newton` (`tools/pack_groups.py`). Every device form is the Palm V's face, 320 × 440 points:
 the 160 × 160 screen at two points a pixel (320 × 320) above the 120-point silkscreen, chrome `none` and the
 aluminium case a 12px `outline` (`case`) outside the face. Every one-pixel rule is 2px. The tokens are the LCD's
 four greys (`paper`, `lcd-1`, `lcd-2`, `ink`; every colour token of `base` set to one of them), swapped in dark
@@ -1168,7 +1168,7 @@ IT-75, IT-77, IT-78.
 ## Windows CE (Pocket PC) — `shared/packs/wince/` (R-PACK-028)
 
 The third handheld pack, over existing roles with no renderer change and no stylesheet partial, in the Mobile
-group after `palm` (`KITS` in `gen_reference.py`). Every device form is the 240 × 320 colour screen at two
+group after `palm` (`tools/pack_groups.py`). Every device form is the 240 × 320 colour screen at two
 points a pixel, 480 × 640 points, chrome `none` and the device's case a 12px `outline` (`case`) outside it.
 Every one-pixel rule is 2px; text is Tahoma at 22 points on a 28-point line. The tokens are the Pocket PC 2002
 default theme: the navigation bar's gradient (`nav-1` `#0a246a` to `nav-2` `#3a6ea5`, `nav-fg`), the command
@@ -1210,7 +1210,7 @@ IT-78.
 ## BlackBerry — `shared/packs/blackberry/` (R-PACK-029)
 
 The fourth handheld pack, over existing roles with no renderer change and no stylesheet partial, last in the
-Mobile group after `wince` (`KITS` in `gen_reference.py`). Every device form is the BlackBerry Bold 9700's
+Mobile group after `wince` (`tools/pack_groups.py`). Every device form is the BlackBerry Bold 9700's
 480 × 360 landscape screen at one point a pixel, chrome `none` and the device's case a 12px `outline` (`case`
 `#1c1c1c`) outside it. Text is BBAlpha Sans (with sans-serif fallbacks) at 20 points on a 24-point line; rules
 are 1px. The tokens are the Precision theme: the banner's and the Home screen's dark gradient (`dark-2`
@@ -1478,3 +1478,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.150 | 2026-12-14 | `android`: a name wider than its icon no longer moves it; `kde-plasma`: the room beside a status bar's texts gives way in a wider font (#158) |
 | 0.3.151 | 2026-12-14 | `news-terminal` without its two `Spacer()`s; `amiga-paint` keeps its current colour at the leading edge of the palette (#157) |
 | 0.3.152 | 2026-12-14 | Pictures in `amiga`, `cde`, `gsos`, `news`, `riscos` and `win95` dithered by each channel's own step (#156) |
+| 0.3.154 | 2026-12-14 | A pack's place in the menus is listed in `tools/pack_groups.py` (#165) |
