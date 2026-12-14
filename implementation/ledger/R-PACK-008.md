@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.23.23
+version: 0.24.3
 date: 2026-12-14
-issue: 151
+issue: 158
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 151
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.24.3 | 2026-12-14 | implemented | #158 | android-system.css: AppIcon with min-width 0 and a name clipped to 72 points with an ellipsis, so a wide name never moves its icon (C40); plasma-system.css: each text of a window's status bar a grid whose 7-point sides shrink first (C42); the browser tests of both also in a Linux reader's wider letters | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.23.23 | 2026-12-14 | implemented | #151 | C10: news's running applications and mimics, the last pack of C12 | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.23.21 | 2026-12-14 | implemented | #149 | C10: visi-on's running applications and mimics | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.23.19 | 2026-12-14 | implemented | #147 | C10: perq's running application and mimics | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

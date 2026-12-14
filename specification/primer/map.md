@@ -107,7 +107,7 @@ R-EDIT-002 | requirements | active | 0.13.9 r8 | WEB.3 | Edit API: insert, remov
 R-EDIT-003 | requirements | active | 0.12.18 r6 | WEB.3 | Edit API: arguments, modifiers and identifiers
 R-EDIT-004 | requirements | active | 0.13.2 r7 | WEB.3 | Edit-mode rendering
 R-EDIT-005 | requirements | active | 0.13.3 r6 | WEB.3 | The design document module
-R-EDIT-006 | requirements | active | 0.14.5 r10 | WEB.3 | The design session and its events
+R-EDIT-006 | requirements | active | 0.24.3 r11 | WEB.3 | The design session and its events
 R-EDIT-007 | requirements | active | 0.13.21 r6 | WEB.3 | Undo and redo history
 R-EDIT-008 | requirements | active | 0.14.4 r7 | WEB.3 | Commands: duplicate, clipboard, move and multi-select
 R-EDIT-009 | requirements | active | 0.19.1 r10 | WEB.3 | Commands: wrap, unwrap, convert and extract component
@@ -153,7 +153,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.23.23 r47 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.24.3 r48 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -180,7 +180,7 @@ R-PACK-031 | requirements | active | 0.19.25 r2 | PACK.5 | Period-faithful examp
 R-PACK-032 | requirements | active | 0.23.1 r2 | PACK.5 | NLS faithful to the 1968 demonstration
 R-PACK-033 | requirements | active | 0.23.1 r3 | PACK.5 | SGI IRIX pack
 R-PACK-034 | requirements | active | 0.24.1 r4 | PACK.5 | Salesforce Lightning Design System 2 pack
-R-PACK-035 | requirements | active | 0.24.2 r4 | PACK.5 | Atlassian Design System pack
+R-PACK-035 | requirements | active | 0.24.3 r5 | PACK.5 | Atlassian Design System pack
 R-PACK-036 | requirements | active | 0.23.17 r3 | PACK.5 | Xerox Alto pack
 R-PACK-037 | requirements | active | 0.23.19 r3 | PACK.5 | PERQ pack
 R-PACK-038 | requirements | active | 0.23.21 r3 | PACK.5 | Visi On pack
@@ -222,7 +222,7 @@ R-WEB-001 | requirements | active | 0.19.12 r10 | WEB.1 | TypeScript package and
 R-WEB-002 | requirements | active | 0.19.12 r10 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.12.12 r7 | WEB.2 | Development server
 R-WEB-004 | requirements | active | 0.19.17 r20 | WEB.2 | Pack gallery test page
-R-WEB-005 | requirements | active | 0.12.12 r6 | WEB.2 | Web test suites
+R-WEB-005 | requirements | active | 0.24.3 r7 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.23.3 r4 | WEB.1 | TypeScript release builds on GitHub
 R-WEB-008 | requirements | active | 0.23.11 r5 | WEB.2 | Designer demo and help pages

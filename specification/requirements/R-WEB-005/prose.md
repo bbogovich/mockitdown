@@ -5,6 +5,10 @@ The browser tests live in `typescript/tests/browser/*.spec.mjs` and the configur
 workflow is `.github/workflows/ci.yml`, with one job per variant; it publishes nothing, so it does not
 overlap `pages.yml` and `release.yml`.
 
+No pack bundles its font, so a mockup is drawn in the reader's own. On the CI runner, as on many Linux systems, that is
+DejaVu Sans, about a tenth wider than the fonts of macOS and Windows; four tests that passed on a Mac failed there
+(#158). C7's second run finds such a fault before it is pushed.
+
 Re-checked at 0.10.3 together with the items it cites or is cited by (specification audit, #51): the citations are still accurate and no obligation changed.
 
 **Re-checked at specification 0.10.7.** Its prerequisites were re-checked after the renderer split (#48, #49) and the gallery spec split (#50) without any change to an obligation; neither is this item changed.

@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.147
+impl_version: 0.3.150
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -752,6 +752,11 @@ included at the top of `pack.css`; every selector in it names one of the new `da
 | Google's apps | `GoogleApp` (`.variant(.maps)`) | sets the pack's colour roles (`--mkd-primary`, `--mkd-surface` …) from the `g-*` tokens on itself and, when it fills the screen, on the frame, so the status bar and a floating button take them too |
 | Google Maps | `StreetMap`, `MapPlace`, `StreetName` | `--mkd-street-map`, an SVG data URL on `::before`, 44 points taller than the canvas to run behind the status bar; dark applies `--mkd-map-filter`; a `Surface` after the map is the panel over its bottom edge |
 
+Roboto is not bundled, so a reader without it sees another font. An `AppIcon` is 54 points wide with `min-width: 0`
+(base gives the children of a row `min-content`), so a wider name, as Calendar in DejaVu Sans, hangs over both sides
+instead of widening the cell and pushing its icon off the hotseat's column; past 72 points, 3 of them padding at each
+side, `overflow-x: clip` and an ellipsis end it before the next name.
+
 The gallery examples, all with `packs: ["android"]` and device `phone`: `android-desktop` (also the conformance case
 `android-screen`), `android-running`, `android-gmail`, `android-maps` and `android-messages`.
 `python/examples/site/docs/packs/android.md` shows the home screen and the overview after its introduction. Tests: IT-75,
@@ -801,6 +806,10 @@ only inside a `BreezeWindow`. New tokens, each with a light and a dark value: `p
 | Dolphin | `FolderView`, `FolderItem`, `FolderSummary` | the pack's `ToolBar`, `Breadcrumb` and `PlacesPanel` at the window's measures; the summary is fixed to the window's foot |
 | Kate | `ToolViewBar`, `DocumentPath` | the pack's `TabWidget` and `CodeEditor` fill the window |
 | KMail | `FavoriteFolders`, `FolderListHeader`, `MailFolder`, `QuickSearch`, `MessageRow`, `PlainMessageBar`, `MailSubject`, `MailHeaderRow`, `MailBody` | a message row is a grid: the subject and the sender at the left, the status icon over the date at the right |
+
+The `StatusBar` of a `BreezeWindow` stays on one line in a font wider than Noto Sans: each `Text` in it is a grid of
+`minmax(0, 7px) max-content minmax(0, 7px)`, whose outer columns shrink with the item and whose text does not, so Kate's
+six texts can give up 84 points before anything is cut at the window's edge (DejaVu Sans needs 13).
 
 The gallery examples, all with `packs: ["kde-plasma"]`, device `wide` and chrome `none`: `kde-plasma-desktop` (also the
 conformance case `kde-plasma-screen`), `kde-plasma-running`, `kde-plasma-kate` and `kde-plasma-kmail`.
@@ -1466,3 +1475,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.145 | 2026-12-14 | `visi-on`: the Word, Graph and Calc examples; the symbols of a line chart, the value axis, Archives at its full width (#149) |
 | 0.3.146 | 2026-12-14 | `news`: the desktop, the Lite toolkit's windows, menus and items, the clock, Backgammon and the Color Cube (#150) |
 | 0.3.147 | 2026-12-14 | `news`: the running applications, Backgammon and psterm examples; the terminal's text from its edge, the panel's message lines (#151) |
+| 0.3.150 | 2026-12-14 | `android`: a name wider than its icon no longer moves it; `kde-plasma`: the room beside a status bar's texts gives way in a wider font (#158) |

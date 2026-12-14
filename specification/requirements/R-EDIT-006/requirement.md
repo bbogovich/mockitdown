@@ -2,12 +2,12 @@
 id: R-EDIT-006
 title: The design session and its events
 status: active
-version: 0.14.5
-rev: 10
+version: 0.24.3
+rev: 11
 page: WEB.3
 slot: reqs
 order: 6
-hash: 23e8283a5acc
+hash: c7a0a7a9089a
 source: [SRC-12]
 realizes: [F-19, F-20]
 requires: [R-EDIT-005, R-EDIT-002]

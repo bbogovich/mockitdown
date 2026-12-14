@@ -1,6 +1,6 @@
 ---
 title: Atlassian (atlassian)
-impl_version: 0.3.149
+impl_version: 0.3.150
 status: draft
 updated: 2026-12-14
 page_id: IMPL.ATL
@@ -270,7 +270,10 @@ them: a `Label`'s icon takes the text's colour instead of the accent's, unless i
 items of a `SegmentedControl` are as wide as their text before they share what is left; the reviews of `product-page` are
 drawn as comments.
 
-Both examples end within the screen's 754 px; the browser test fails when one overflows.
+In the fonts of macOS both examples end within the screen's 754 px. In DejaVu Sans (Linux) the summary of
+`atlassian-issue` takes a second line and the page is 9 px longer, as a page in a browser may be; what the window then
+cuts off is part of the empty padding below the last comment. The browser test fails when more than that padding is cut
+or the page is wider than the screen.
 
 ## Compared with
 
@@ -310,3 +313,4 @@ Tests: IT-87, IT-78.
 | 0.3.138 | 2026-12-14 | Page written: the atlassian pack, its icons, logos, token values and Scrum board (#142) |
 | 0.3.139 | 2026-12-14 | The Confluence page and the work item; comments and page tables; the shared examples again (#143) |
 | 0.3.149 | 2026-12-14 | Colours and shadows of the pack's own in place of the documented ones: the base hues, the rule and the tokens; contrast; the partial shared with slds (#155) |
+| 0.3.150 | 2026-12-14 | What the browser test asks of the two examples' height in a wider font (#158) |

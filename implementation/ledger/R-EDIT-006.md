@@ -2,9 +2,9 @@
 requirement: R-EDIT-006
 title: The design session and its events
 status: implemented
-version: 0.13.23
-date: 2026-11-28
-issue: 90
+version: 0.24.3
+date: 2026-12-14
+issue: 158
 ---
 
 # R-EDIT-006 — The design session and its events
@@ -13,6 +13,7 @@ issue: 90
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.24.3 | 2026-12-14 | implemented | #158 | designer.spec.mjs: the outside outline has flex none, so the page's full column leaves it its 12rem (TC-2); no change in the code | [Testing](../narrative/testing.md) |
 | 0.13.23 | 2026-11-28 | implemented | #90 | the notification kind section {section} (C4, C5) | [Sections and the saved view](../narrative/architecture/sections.md) |
 | 0.13.9 | 2026-11-28 | implemented | #44 | change notifications of kind sections (empty mockup and code) for the section commands and their undo and redo. | [Sections and the saved view](../narrative/architecture/sections.md), [Design documents and the design session](../narrative/architecture/design.md) |
 | 0.13.9 | 2026-11-28 | implemented | #30 | session.insert(code, parent, index) (C20) and session.move(nodes, parent, index) (C21); drop API childrenOf, isContainer, dropPosition, checkDrop, drop | [Design documents and the design session](../narrative/architecture/design.md), [Drag and drop](../narrative/architecture/drag-drop.md) |

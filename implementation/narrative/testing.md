@@ -1,6 +1,6 @@
 ---
 title: Testing
-impl_version: 0.3.149
+impl_version: 0.3.150
 status: draft
 updated: 2026-12-14
 page_id: IMPL.TEST
@@ -27,6 +27,18 @@ npm test      # build, compile tests/ to test-build/, node --test test-build/uni
 
 The browser tests (`tests/browser/*.spec.mjs`) start the development server themselves; see
 [Web development](architecture/web-dev.md).
+
+**Fonts: what passes on a Mac and fails on Linux.** The packs bundle no font. On GitHub's runner the examples of
+`android`, `kde-plasma` and `atlassian` measure as they do in DejaVu Sans, which Chromium takes there for `system-ui`,
+about a tenth wider than the system font of macOS. A test whose title ends "in a Linux reader's wider letters" shows this
+on any machine (R-WEB-005.C7): before the page opens, `wideLetters(page, family)` of `tests/browser/wide-fonts.mjs`
+declares the family the pack names first as a `FontFace` from the local DejaVu Sans, else Verdana, regular and bold;
+nothing is installed, bundled or intercepted. `wideLettersLoaded(page)` waits for it and is false where neither is
+installed, which skips the run. To give another test the second run, wrap it as those three are.
+
+Where the layout loses or moves something, the layout is corrected; where it only wraps or grows as the imitated system
+would, the test's expectation is. An element a test adds to a page whose body is a flex column needs `flex: none` to keep
+the height it is given.
 
 `tests/types/node-shim.d.ts` declares the few Node APIs the tests use (ADR-20 allows no `@types/node`).
 Module paths below are relative to `python/` for IT-1 … IT-8. `tests/helpers.py` puts `src/` on `sys.path` and provides `html(src, **options)` (asserts no
@@ -284,3 +296,4 @@ test suite then covers it without new test code.
 | 0.3.147 | 2026-12-14 | IT-91: `news-running`, `news-backgammon`, `news-terminal`; IT-75: every system pack in `PACKS` and `RUNNING` (#151) |
 | 0.3.148 | 2026-12-14 | IT-86: `slds`'s colours by rule and contrast, with `own_colours.py` and `contrast-helpers.mjs` (#154) |
 | 0.3.149 | 2026-12-14 | IT-87: `atlassian`'s colours by rule and contrast; glyphs hold no colour of their own (#155) |
+| 0.3.150 | 2026-12-14 | IT-75, IT-87: the system examples of `android` and `kde-plasma` and the examples of `atlassian` also in a Linux reader's wider letters, `wide-fonts.mjs`; IT-55: the outside outline keeps its height (#158) |

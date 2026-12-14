@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.24.2
+spec_version: 0.24.3
 status: draft
 updated: 2026-12-14
 page_id: PACK.5
@@ -1486,8 +1486,11 @@ at again in light and dark (the rest of C10).
    Examples tab; `atlassian-page` shows Confluence's logo, the page selected in the page tree, and the title, headings,
    panel, ruled table and comments below one another in a column beside the side navigation; `atlassian-issue` shows its
    key with the story's mark, its summary, child work items and activity left of the status button and the details panel,
-   whose values line up; neither overflows its screen; every comment, those of `product-page` too, has no bubble, and the
-   examples' comments have C13's avatar, line of author and time, and dotted actions (C10, C13).
+   whose values line up; neither is wider than its screen, and the
+   screen's lower edge cuts off no more than the empty padding below the content, as where a wider font wraps the summary;
+   every comment, those of `product-page` too, has no bubble, and the
+   examples' comments have C13's avatar, line of author and time, and dotted actions. The test runs a second time in a Linux reader's wider
+   letters (R-WEB-005.C7), with the same result (C10, C13).
 7. `AtlassianPackTests` (with `own_colours.py`): the pack's colours and shadows are those its rule (`tools/pack_colours.py`)
    gives from its base hues, and its stylesheet and glyphs hold no other colour but white and the logos'; text on each
    surface, the outline of each field and box and each status icon reach C3's contrast in light and dark; no file of the
@@ -2133,6 +2136,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
 | 0.24.1 | 2026-12-14 | as built (#154): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; TC-1 steps 7 and 8, the rendered contrast |
 | 0.24.0 | 2026-12-14 | approximate the design system's token values with the pack's own (#154, #155: the developer's answer) |
@@ -2177,6 +2181,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
 | 0.24.1 | 2026-12-14 | as built (#154): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; TC-1 steps 7 and 8, the rendered contrast |
 | 0.24.0 | 2026-12-14 | approximate the design system's token values with the pack's own (#154, #155: the developer's answer) |
 | 0.23.23 | 2026-12-14 | as built (#151): psterm's text black and from the edge, 80 by 34; the numbers on the Backgammon board are the score, over it two message lines; news-backgammon between two rolls, both positions legal; news-terminal's window as its program makes it |

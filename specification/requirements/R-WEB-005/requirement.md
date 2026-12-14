@@ -2,16 +2,17 @@
 id: R-WEB-005
 title: Web test suites
 status: active
-version: 0.12.12
-rev: 6
+version: 0.24.3
+rev: 7
 page: WEB.2
 slot: reqs
 order: 3
-hash: 76e626f4dcd3
+hash: d844c219848f
 source: [SRC-8]
 realizes: [F-18]
 requires: [R-WEB-003]
 constrained_by: [ADR-20]
+refs: [R-PACK-008, R-PACK-035]
 ---
 
 C1: `npm test` MUST build the package, run the unit tests with `node --test` and the browser tests with Playwright.
@@ -20,4 +21,5 @@ C3: The repository's CI workflow MUST run the Python and the TypeScript test sui
 C4: `npm test` MUST run the browser tests in the `chromium` project only, so that it needs no other browser installed.
 C5: The CI workflow MUST run the TypeScript suite on Node 22 with the Chromium of Playwright, and the Python suite with Zensical installed so that the example site's real build runs.
 C6: The browser tests MUST include a smoke test that loads a test page, loads the shared assets as a browser host does, renders a mockup through the core and fails on any failed request, page error or error diagnostic.
+C7: The browser tests that measure the pack's own examples of `android`, `kde-plasma` and `atlassian` (R-PACK-008.C40, C42, R-PACK-035.C10) MUST also run in wider letters, which show on any machine what a Linux reader sees: the family the pack names first drawn in DejaVu Sans, which Chromium takes for `system-ui` on the CI runner, or in Verdana, nearly as wide, where DejaVu Sans is not installed. The run MUST be skipped, not passed, where neither font is installed.
 V1: `npm test` from a clean checkout after `npm ci` and `npx playwright install chromium` passes.

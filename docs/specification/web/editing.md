@@ -1,8 +1,8 @@
 ---
 title: "Editing core"
-spec_version: 0.19.1
+spec_version: 0.24.3
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: WEB.3
 ---
 
@@ -609,7 +609,7 @@ Browser test (Chromium, `typescript/tests/browser/designer.spec.mjs`, "R-EDIT-00
 `pages/designer.html`: a listener on `document` receives one `mockitdown-select` for a row chosen in the
 designer's outline, then one `mockitdown-change` and one `mockitdown-insert` for an insert applied to the
 designer's session, each from the designer element with the notification's detail; a
-`mockitdown-outline` placed outside the designer with its `session` set to the designer's joins that
+`mockitdown-outline` placed outside the designer, 192 pixels high whatever the page's font, with its `session` set to the designer's joins that
 session, and a selection made in it reaches the listener once, from the designer, the outline itself
 dispatching nothing. The test of R-TOOL-003.TC-2 adds a `mockitdown-outline` in the designer's `outline`
 slot, which joins the designer's session (C11).
@@ -901,6 +901,7 @@ accepts.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.24.3 | 2026-12-14 | as built (#158): the outside outline keeps its height whatever the page's font (TC-2) |
 | 0.19.1 | 2026-11-29 | as built (#132): C13 session.commandChoices for the designer's command prompt, TC-3 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
 | 0.14.5 | 2026-11-28 | as built (#90): the notification kind section {section} (C4, C5), the current section of R-TOOL-014.C16 |
@@ -927,6 +928,7 @@ accepts.
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.19.1 | 2026-11-29 | as built (#132): C13 session.commandChoices for the designer's command prompt, TC-3 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
 | 0.14.5 | 2026-11-28 | as built (#90): the notification kind section {section} (C4, C5), the current section of R-TOOL-014.C16 |
 | 0.14.4 | 2026-11-28 | as built (#88): TC-2's Cmd/Ctrl+D duplicate of the card names the button's copy open-copy (C2), not open-2 |

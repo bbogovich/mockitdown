@@ -2,8 +2,8 @@
 id: R-PACK-035
 title: Atlassian Design System pack
 status: active
-version: 0.24.2
-rev: 4
+version: 0.24.3
+rev: 5
 page: PACK.5
 slot: reqs
 order: 14
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: f114b61c969b
+hash: c63c2a3c14c0
 refs: [ADR-16, ADR-26, R-PACK-008, R-PACK-012, R-PACK-013, R-PACK-018, R-REPO-004, R-WEB-004]
 ---
 

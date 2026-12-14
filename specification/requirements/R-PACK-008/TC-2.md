@@ -409,7 +409,8 @@ Automated, grown by each pack issue that builds a system's examples:
    card 272 points wide in the middle under its icon, Maps' cut off by the left edge, the actions below; the blue
    scheme's surface, Compose, Start chat and selected tab colours; the map an SVG that only dark filters, its five places
    and the search box inside the screen, the panel over its bottom edge, the three buttons above the panel, directions
-   in teal (C10, C40).
+   in teal. The test runs
+   a second time in a Linux reader's wider letters (R-WEB-005.C7), with the same result (C10, C40).
 
 21. `gtk` (C41): `python/tests/test_modern_packs.py` (`GnomeSystemTests`): the pack's own examples are, in index order,
    the four of C41, each on the `wide` screen without chrome, a title starting "GNOME: " and naming what it shows,
@@ -447,7 +448,8 @@ Automated, grown by each pack issue that builds a system's examples:
    Kickoff 655 × 516 over the panel's left end, its categories inside their list and its applications in four columns;
    the twelve places with Home selected, eight 58-point folders in three columns and the summary at the window's foot;
    Kate in front of Dolphin and KMail; Kate's status bar on one line inside the window under the source; KMail's unread
-   messages in blue, the date under the status icon, and the message below the list (C10, C42).
+   messages in blue, the date under the status icon, and the message below the list. The test runs
+   a second time in a Linux reader's wider letters (R-WEB-005.C7), with the same result (C10, C42).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and

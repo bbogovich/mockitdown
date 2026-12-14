@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (52)
+## Changes pending (50)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -17,7 +17,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-DEV-010 | Multi-platform chrome for SwiftUI | 0.8.9 | 0.12.11 | 2026-11-25 | #13 |
 | R-EDIT-001 | Source spans and node identities | 0.12.12 | 0.12.16 | 2026-11-27 | #20 |
 | R-EDIT-004 | Edit-mode rendering | 0.12.12 | 0.13.2 | 2026-11-28 | #23 |
-| R-EDIT-006 | The design session and its events | 0.13.23 | 0.14.5 | 2026-11-28 | #90 |
 | R-EDIT-009 | Commands: wrap, unwrap, convert and extract component | 0.18.0 | 0.19.1 | 2026-11-29 | #132 |
 | R-EVAL-003 | Name resolution for views | 0.13.24 | 0.19.14 | 2026-11-29 | #77 |
 | R-EVAL-005 | Instantiating struct components | 0.13.1 | 0.19.14 | 2026-11-29 | #77 |
@@ -59,7 +58,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-WEB-002 | The mockitdown-mockup element | 0.12.12 | 0.19.12 | 2026-11-29 | #75 |
 | R-WEB-003 | Development server | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
 | R-WEB-004 | Pack gallery test page | 0.17.3 | 0.19.17 | 2026-11-28 | #107 |
-| R-WEB-005 | Web test suites | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
 
 ## Not started (20)
 
@@ -86,7 +84,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.10.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 
-## Implemented (89)
+## Implemented (91)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -120,6 +118,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-EDIT-002 | Edit API: insert, remove and move | 0.13.9 | 0.13.9 | 2026-11-28 | #30 |
 | R-EDIT-003 | Edit API: arguments, modifiers and identifiers | 0.12.18 | 0.12.18 | 2026-11-27 | #22 |
 | R-EDIT-005 | The design document module | 0.13.3 | 0.13.3 | 2026-11-28 | #24 |
+| R-EDIT-006 | The design session and its events | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
 | R-EDIT-007 | Undo and redo history | 0.13.21 | 0.13.21 | 2026-11-28 | #42 |
 | R-EDIT-008 | Commands: duplicate, clipboard, move and multi-select | 0.14.4 | 0.14.4 | 2026-11-28 | #88 |
 | R-EVAL-001 | Evaluation always completes | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
@@ -140,7 +139,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-002 | pack.json keys | 0.17.3 | 0.17.3 | 2026-11-28 | #107 |
 | R-PACK-003 | Pack inheritance | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
-| R-PACK-008 | Shipped packs | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
+| R-PACK-008 | Shipped packs | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
 | R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
@@ -148,7 +147,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
 | R-PACK-031 | Period-faithful examples in system packs | 0.19.25 | 0.19.25 | 2026-11-29 | #123 |
 | R-PACK-034 | Salesforce Lightning Design System 2 pack | 0.24.1 | 0.24.1 | 2026-12-14 | #154 |
-| R-PACK-035 | Atlassian Design System pack | 0.24.2 | 0.24.2 | 2026-12-14 | #155 |
+| R-PACK-035 | Atlassian Design System pack | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
 | R-PACK-036 | Xerox Alto pack | 0.23.17 | 0.23.17 | 2026-12-14 | #145 |
 | R-PACK-037 | PERQ pack | 0.23.19 | 0.23.19 | 2026-12-14 | #147 |
 | R-PACK-038 | Visi On pack | 0.23.21 | 0.23.21 | 2026-12-14 | #149 |
@@ -176,6 +175,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-012 | Mockup frames: labels, moving, renaming and placement | 0.13.21 | 0.13.21 | 2026-11-28 | #42 |
 | R-TOOL-013 | The active mockup and inactive previews | 0.14.0 | 0.14.0 | 2026-11-28 | #88 |
 | R-TOOL-015 | New mockups from templates | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |
+| R-WEB-005 | Web test suites | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
 | R-WEB-006 | Gallery home page | 0.12.14 | 0.12.14 | 2026-11-27 | #62 |
 | R-WEB-007 | TypeScript release builds on GitHub | 0.23.3 | 0.23.3 | 2026-12-14 | #63 |
 | R-WEB-008 | Designer demo and help pages | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |
