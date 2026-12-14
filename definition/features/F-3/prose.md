@@ -21,7 +21,8 @@ a much fuller GS/OS pack (from the screens of SRC-18#refs), and four systems fro
 look nobody confuses with another: Atari ST GEM (green desktop, 1985), GEOS on the Commodore 64 (1986),
 Acorn RISC OS (the icon bar, 1987/1992) and BeOS (yellow title tabs, 1995). OS/2 Warp 4, DeskMate and
 Visi On were considered and left for later: OS/2 and DeskMate resemble the Windows packs already shipped,
-and Visi On is mostly text. The handhelds — Newton, Palm OS, Windows CE and BlackBerry — join the Mobile
+and Visi On is mostly text. Visi On was asked for later, with the Xerox Alto and the PERQ (SRC-29), and then
+Sun's NeWS (SRC-30). The handhelds — Newton, Palm OS, Windows CE and BlackBerry — join the Mobile
 group because they are phones and PDAs, not desktops.
 
 **Shared rules written once (SRC-18#health).** Packs that imitate related systems (the Lisa and the

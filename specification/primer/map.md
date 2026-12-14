@@ -153,7 +153,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.22.0 r37 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.23.0 r38 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -184,6 +184,7 @@ R-PACK-035 | requirements | active | 0.21.0 r0 | PACK.5 | Atlassian Design Syste
 R-PACK-036 | requirements | active | 0.22.0 r0 | PACK.5 | Xerox Alto pack
 R-PACK-037 | requirements | active | 0.22.0 r0 | PACK.5 | PERQ pack
 R-PACK-038 | requirements | active | 0.22.0 r0 | PACK.5 | Visi On pack
+R-PACK-039 | requirements | active | 0.23.0 r0 | PACK.5 | Sun NeWS pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup
