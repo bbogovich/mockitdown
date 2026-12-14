@@ -1,0 +1,16 @@
+// gtk own elements: TreeListView, ViewStack, ViewStackPage, ViewSwitcher, ViewSwitcherBar, ViewSwitcherItem, Viewport, Window, WindowTitle, Workspace, Workspaces, WrapBox
+VStack(alignment: .leading, spacing: 12) {
+  TreeListView() { TreeItem("Folder") { TreeItem("File") } }
+  ViewStack() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TabView { ViewStackPage("Inbox") { Text("Inbox content") }; ViewStackPage("Archive") { Text("Archive content") } }
+  ViewSwitcher() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  ViewSwitcherBar() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TabView { ViewSwitcherItem("Inbox") { Text("Inbox content") }; ViewSwitcherItem("Archive") { Text("Archive content") } }
+  Viewport() { Text("Content"); Button("Action") }
+  Window() { Text("Content"); Button("Action") }
+  WindowTitle("Title", "Subtitle")
+  Workspace() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+  Workspaces() { Text("Content"); Button("Action") }
+  WrapBox() { Text("Content"); Button("Action") }
+}
+.padding()

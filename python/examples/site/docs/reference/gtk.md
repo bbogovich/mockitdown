@@ -4,7 +4,7 @@
 
 **Imitates:** GTK 4 with libadwaita and the Adwaita stylesheet (GNOME 48/49) GTK 4.18 · libadwaita 1.7/1.8 · **Pack id:** `gtk` · **Selected by:** `pack="gtk"`, `import Gtk`, `import Adwaita`, `import Libadwaita`, `import GNOME` · **Default device:** desktop (gnome chrome)
 
-107 own elements, plus 122 core elements in this pack's style.
+132 own elements, plus 122 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -51,6 +51,20 @@ ActionRow("Title", subtitle:, icon:, chevron: true) { suffix widgets }
 
 ```mockitdown pack="gtk" device="fit" source="true"
 ActionRow("Title")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `ActivitiesButton`
+
+The workspace dots at the left of the TopBar, the current workspace's as a pill; .selected() in the overview
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Activities&quot;</code>, <code>variant: &quot;activities&quot;</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+ActivitiesButton()
 ```
 
 </div>
@@ -386,6 +400,41 @@ ComboRow("Title")
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `Dash`
+
+The dash at the bottom of the overview: Dash { DashItem…; ShowAppsButton() }
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+Dash() {
+  DashItem("Files", icon: "gnome.files").variant(.running)
+  DashItem("Text Editor", icon: "gnome.text.editor")
+  ShowAppsButton()
+}
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `DashItem`
+
+An application in the Dash, its icon alone: DashItem("Files", icon: "gnome.files") · .variant(.running) adds the dot
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;pinned&quot;</code> · variants <code>pinned</code>, <code>running</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { DashItem("Files", icon: "gnome.files").variant("pinned"); Text("pinned").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { DashItem("Files", icon: "gnome.files").variant("running"); Text("running").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Dialog`
@@ -422,6 +471,20 @@ DropDown("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
 
 ```mockitdown pack="gtk" device="fit" source="true"
 EditableLabel("Text")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `EditorText`
+
+The text of Text Editor in the monospace font, its line breaks kept, the cursor at its end
+
+<p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+EditorText("Pack the tent")
 ```
 
 </div>
@@ -496,6 +559,34 @@ FlowBoxChild() { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `FolderGrid`
+
+The icon view of Files: FolderGrid(columns: 4) { FolderIcon… }
+
+<p class="ref-props">role <code>grid</code> · defaults <code>columns: 4</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+FolderGrid() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `FolderIcon`
+
+A folder of Files, its icon over its name: FolderIcon("Music", icon: "gnome.folder.music")
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;gnome.folder&quot;</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+FolderIcon("Music", icon: "gnome.folder.music")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `FontDialogButton`
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>variant: &quot;font&quot;</code></p>
@@ -516,6 +607,20 @@ Gtk.Frame — a bordered box
 
 ```mockitdown pack="gtk" device="fit" source="true"
 Frame("Title") { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `GnomeLogo`
+
+The GNOME foot, drawn in the pack's own files; also Image(systemName: "gnome"). Today's GNOME Shell shows it on neither the desktop nor the overview
+
+<p class="ref-props">role <code>icon</code> · defaults <code>name: &quot;gnome.logo&quot;</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+GnomeLogo()
 ```
 
 </div>
@@ -655,6 +760,20 @@ HStack(alignment: .top, spacing: 24) {
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `LocationBar`
+
+The location in the header bar of Files 48, with its menu's three dots: LocationBar("Home")
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;gnome.symbol.home&quot;</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+LocationBar("Home").frame(width: 260)
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `MenuButton`
@@ -695,6 +814,112 @@ MenuItem("Label")
 
 ```mockitdown pack="gtk" device="fit" source="true"
 MessageDialog("Title") { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `MiniCalendar`
+
+The month in the sidebar of GNOME Calendar: MiniCalendar(selection: "2026-11-23", firstWeekday: 1)
+
+<p class="ref-props">role <code>calendar</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+MiniCalendar(selection: "2026-11-23", firstWeekday: 1)
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `MonthDay`
+
+A day of a MonthView with its MonthEvent…: MonthDay("23").variant(.today)
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · variants <code>day</code>, <code>weekend</code>, <code>outside</code>, <code>today</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { MonthDay("23") {
+      MonthEvent("Design review", "14:20")
+    }
+    .frame(width: 140, height: 90).variant("day"); Text("day").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MonthDay("23") {
+      MonthEvent("Design review", "14:20")
+    }
+    .frame(width: 140, height: 90).variant("weekend"); Text("weekend").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MonthDay("23") {
+      MonthEvent("Design review", "14:20")
+    }
+    .frame(width: 140, height: 90).variant("outside"); Text("outside").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MonthDay("23") {
+      MonthEvent("Design review", "14:20")
+    }
+    .frame(width: 140, height: 90).variant("today"); Text("today").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `MonthEvent`
+
+An event in its calendar's colour: MonthEvent("Design review", "14:20").variant(.green)
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code>, <code>detail</code> · defaults <code>variant: &quot;blue&quot;</code> · variants <code>blue</code>, <code>green</code>, <code>orange</code>, <code>purple</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { MonthEvent("Design review", "14:20").variant("blue"); Text("blue").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MonthEvent("Design review", "14:20").variant("green"); Text("green").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MonthEvent("Design review", "14:20").variant("orange"); Text("orange").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { MonthEvent("Design review", "14:20").variant("purple"); Text("purple").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MonthTitle`
+
+The month and, at the right, the year over a MonthView: MonthTitle("November", "2026")
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code>, <code>detail</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+MonthTitle("Title", "Detail")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MonthView`
+
+The month view of GNOME Calendar: MonthView { MonthDay("1") { MonthEvent… } … }
+
+<p class="ref-props">role <code>grid</code> · defaults <code>columns: 7</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+MonthView() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `MonthWeekdays`
+
+The weekdays' names over a MonthView
+
+<p class="ref-props">role <code>hstack</code> · defaults <code>spacing: 0</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+MonthWeekdays() { Text("Content"); Button("Action") }
 ```
 
 </div>
@@ -777,6 +1002,34 @@ OverlaySplitView { sidebar } content: { … }
 
 ```mockitdown pack="gtk" device="fit" source="true"
 OverlaySplitView() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Overview`
+
+The Activities overview: Overview { OverviewSearch(); Workspaces { Workspace { … }; Workspace() }; Dash { … } }
+
+<p class="ref-props">role <code>vstack</code> · defaults <code>spacing: 0</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+Overview() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `OverviewSearch`
+
+The search entry at the top of the overview
+
+<p class="ref-props">role <code>label</code> · arguments <code>title</code> · defaults <code>icon: &quot;gnome.symbol.search&quot;</code>, <code>title: &quot;Type to search&quot;</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+OverviewSearch()
 ```
 
 </div>
@@ -931,6 +1184,20 @@ PreferencesWindow() { Text("Content"); Button("Action") }
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `PreviewIcon`
+
+The application's icon over the lower edge of its window in the overview: PreviewIcon("gnome.files").position(x:y:)
+
+<p class="ref-props">role <code>icon</code> · arguments <code>name</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+PreviewIcon("gnome.files")
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `ProgressBar`
@@ -1043,6 +1310,37 @@ Separator()
 
 <div class="ref-card" markdown>
 
+### `Shell`
+
+The GNOME Shell screen: Shell { TopBar { … }; Workspace { ShellWindow… } } for the desktop, Shell { TopBar { … }; Overview { … } } for the Activities overview
+
+<p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 0</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+Shell() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `ShellWindow`
+
+An application's window on a Workspace: ShellWindow { ToolbarView { HeaderBar… } }.frame(width:height:).position(x:y:) · .variant(.backdrop) for a window without the focus
+
+<p class="ref-props">role <code>vstack</code> · defaults <code>alignment: &quot;stretch&quot;</code>, <code>spacing: 0</code> · variants <code>active</code>, <code>backdrop</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+HStack(alignment: .top, spacing: 24) {
+  VStack(alignment: .leading, spacing: 4) { ShellWindow() { Text("Content"); Button("Action") }.variant("active"); Text("active").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { ShellWindow() { Text("Content"); Button("Action") }.variant("backdrop"); Text("backdrop").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `ShortcutLabel`
 
 ShortcutLabel(["Ctrl", "S"])
@@ -1051,6 +1349,20 @@ ShortcutLabel(["Ctrl", "S"])
 
 ```mockitdown pack="gtk" device="fit" source="true"
 ShortcutLabel(["⌘", "K"])
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `ShowAppsButton`
+
+The nine dots at the end of the Dash
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>icon: &quot;gnome.symbol.apps&quot;</code>, <code>label: &quot;Show Apps&quot;</code>, <code>variant: &quot;apps&quot;</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+ShowAppsButton()
 ```
 
 </div>
@@ -1233,6 +1545,24 @@ SwitchRow("Title")
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `SystemStatus`
+
+The status icons at the right of the TopBar: SystemStatus { Image(systemName: "gnome.symbol.volume") … }
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+SystemStatus() {
+  Image(systemName: "gnome.symbol.wired")
+  Image(systemName: "gnome.symbol.volume")
+  Image(systemName: "gnome.symbol.power")
+}
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `TabBar`
@@ -1368,6 +1698,42 @@ HStack(alignment: .top, spacing: 24) {
 
 <div class="ref-card" markdown>
 
+### `TopBar`
+
+The black bar along the top of the screen, part of the overview's background there: TopBar { ActivitiesButton(); TopBarClock(…); SystemStatus { … } }
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+TopBar() {
+  ActivitiesButton()
+  TopBarClock("Nov 23", "5:30 PM")
+  SystemStatus() {
+    Image(systemName: "gnome.symbol.volume")
+    Image(systemName: "gnome.symbol.power")
+  }
+}
+.frame(width: 480)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `TopBarClock`
+
+The date and time in the middle of the TopBar: TopBarClock("Nov 23", "5:30 PM")
+
+<p class="ref-props">role <code>listitem</code> · arguments <code>title</code>, <code>detail</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+TopBarClock("Nov 23", "5:30 PM")
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `TreeExpander`
 
 <p class="ref-props">role <code>treeitem</code> · arguments <code>label</code></p>
@@ -1494,6 +1860,34 @@ WindowTitle("Document", "~/Notes") — title + subtitle for a HeaderBar titleWid
 
 ```mockitdown pack="gtk" device="fit" source="true"
 WindowTitle("Title", "Subtitle")
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `Workspace`
+
+A workspace with the wallpaper; ShellWindow… and PreviewIcon… placed with .position(x:y:). In a Shell it fills the screen under the TopBar
+
+<p class="ref-props">role <code>canvas</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+Workspace() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `Workspaces`
+
+The workspaces of the overview: the first in the middle at three quarters of its size, the next at the right edge
+
+<p class="ref-props">role <code>hstack</code></p>
+
+```mockitdown pack="gtk" device="fit" source="true"
+Workspaces() { Text("Content"); Button("Action") }
 ```
 
 </div>

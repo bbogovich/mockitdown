@@ -1,16 +1,16 @@
-// gtk own elements: GridView, HeaderBar, InlineViewSwitcher, Label, LevelBar, LinkButton, ListBox, ListBoxRow, ListView, MenuButton, MenuItem, MessageDialog
+// gtk own elements: FlowBox, FlowBoxChild, FolderGrid, FolderIcon, FontDialogButton, Frame, GnomeLogo, GridView, HeaderBar, InlineViewSwitcher, Label, LevelBar
 VStack(alignment: .leading, spacing: 12) {
+  FlowBox() { Text("Content"); Button("Action") }
+  FlowBoxChild() { Text("Content"); Button("Action") }
+  FolderGrid() { Text("Content"); Button("Action") }
+  FolderIcon("Music", icon: "gnome.folder.music")
+  FontDialogButton("Label")
+  Frame("Title") { Text("Content"); Button("Action") }
+  GnomeLogo()
   GridView() { Text("Content"); Button("Action") }
   HeaderBar("Title") { Text("Content"); Button("Action") }
   InlineViewSwitcher(["One", "Two", "Three"])
   Label("Content")
   LevelBar("Label")
-  LinkButton("Label")
-  ListBox() { Text("First item"); Text("Second item") }
-  ListBoxRow("Title")
-  ListView() { Text("First item"); Text("Second item") }
-  MenuButton("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
-  MenuItem("Label")
-  MessageDialog("Title") { Text("Content"); Button("Action") }
 }
 .padding()

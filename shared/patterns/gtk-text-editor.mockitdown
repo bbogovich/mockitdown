@@ -1,0 +1,49 @@
+// GNOME Text Editor on the desktop: the Open menu, a new tab, the document's name over its folder, its properties and the
+// main menu in the header bar, and the text in the monospace font.
+import Adwaita
+
+Shell {
+  TopBar {
+    ActivitiesButton()
+    TopBarClock("Nov 23", "5:30 PM")
+    SystemStatus {
+      Image(systemName: "gnome.symbol.wired")
+      Image(systemName: "gnome.symbol.volume")
+      Image(systemName: "gnome.symbol.power")
+    }
+  }
+  Workspace {
+    ShellWindow {
+      ToolbarView {
+        HeaderBar(start: {
+          MenuButton("Open")
+          Button(icon: "gnome.symbol.new.tab")
+        }, titleWidget: {
+          WindowTitle("reading-circle.md", "~/Documents")
+        }) {
+          Button(icon: "gnome.symbol.properties")
+          Button(icon: "gnome.symbol.menu")
+        }
+        EditorText("""
+# Reading circle
+
+Next meeting: Wednesday, 2 December, 19:00, in the library's small room.
+
+We are halfway through the book. Please read to the end of chapter twelve and bring one passage you would like to read aloud.
+
+Questions for the evening
+
+1. Why does the lighthouse keeper stay after the storm?
+2. Which of the letters do you believe?
+3. What would the story lose without the sister?
+
+For January there are three suggestions so far. Add yours to the list by Friday, then everyone has the weekend to vote.
+
+Tea and cake: Jonas. Chairs: whoever comes first.
+""")
+      }
+    }
+    .frame(width: 840, height: 690)
+    .position(x: 720, y: 434)
+  }
+}

@@ -1,8 +1,9 @@
-// gtk own elements: AboutDialog, ActionBar, ActionRow, AlertDialog, ApplicationWindow, Avatar, Banner, Bin, BottomSheet, Box, BoxedList, BreakpointBin
+// gtk own elements: AboutDialog, ActionBar, ActionRow, ActivitiesButton, AlertDialog, ApplicationWindow, Avatar, Banner, Bin, BottomSheet, Box, BoxedList
 VStack(alignment: .leading, spacing: 12) {
   AboutDialog("Title") { Text("Content"); Button("Action") }
   ActionBar() { Button("Save"); Button("Share") }
   ActionRow("Title")
+  ActivitiesButton()
   AlertDialog("Title") { Text("Content"); Button("Action") }
   ApplicationWindow() { Text("Content"); Button("Action") }
   Avatar("Ana Lima")
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   BottomSheet("Title") { Text("Content"); Button("Action") }
   Box() { Text("Content"); Button("Action") }
   BoxedList() { Text("First item"); Text("Second item") }
-  BreakpointBin() { Text("Content"); Button("Action") }
 }
 .padding()

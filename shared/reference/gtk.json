@@ -56,6 +56,22 @@
    "variants_sample": null
   },
   {
+   "name": "ActivitiesButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "label": "Activities",
+    "variant": "activities"
+   },
+   "variants": [],
+   "doc": "The workspace dots at the left of the TopBar, the current workspace's as a pill; .selected() in the overview",
+   "own": true,
+   "sample": "ActivitiesButton()",
+   "variants_sample": null
+  },
+  {
    "name": "AlertDialog",
    "role": "dialog",
    "params": [
@@ -370,6 +386,35 @@
    "variants_sample": null
   },
   {
+   "name": "Dash",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The dash at the bottom of the overview: Dash { DashItem…; ShowAppsButton() }",
+   "own": true,
+   "sample": "Dash() {\n  DashItem(\"Files\", icon: \"gnome.files\").variant(.running)\n  DashItem(\"Text Editor\", icon: \"gnome.text.editor\")\n  ShowAppsButton()\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "DashItem",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "pinned"
+   },
+   "variants": [
+    "pinned",
+    "running"
+   ],
+   "doc": "An application in the Dash, its icon alone: DashItem(\"Files\", icon: \"gnome.files\") · .variant(.running) adds the dot",
+   "own": true,
+   "sample": "DashItem(\"Files\", icon: \"gnome.files\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DashItem(\"Files\", icon: \"gnome.files\").variant(\"pinned\"); Text(\"pinned\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DashItem(\"Files\", icon: \"gnome.files\").variant(\"running\"); Text(\"running\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
    "name": "Dialog",
    "role": "dialog",
    "params": [
@@ -406,6 +451,19 @@
    "doc": "",
    "own": true,
    "sample": "EditableLabel(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "EditorText",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The text of Text Editor in the monospace font, its line breaks kept, the cursor at its end",
+   "own": true,
+   "sample": "EditorText(\"Pack the tent\")",
    "variants_sample": null
   },
   {
@@ -472,6 +530,34 @@
    "variants_sample": null
   },
   {
+   "name": "FolderGrid",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "columns": 4
+   },
+   "variants": [],
+   "doc": "The icon view of Files: FolderGrid(columns: 4) { FolderIcon… }",
+   "own": true,
+   "sample": "FolderGrid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "FolderIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "gnome.folder"
+   },
+   "variants": [],
+   "doc": "A folder of Files, its icon over its name: FolderIcon(\"Music\", icon: \"gnome.folder.music\")",
+   "own": true,
+   "sample": "FolderIcon(\"Music\", icon: \"gnome.folder.music\")",
+   "variants_sample": null
+  },
+  {
    "name": "FontDialogButton",
    "role": "button",
    "params": [
@@ -497,6 +583,19 @@
    "doc": "Gtk.Frame — a bordered box",
    "own": true,
    "sample": "Frame(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "GnomeLogo",
+   "role": "icon",
+   "params": [],
+   "defaults": {
+    "name": "gnome.logo"
+   },
+   "variants": [],
+   "doc": "The GNOME foot, drawn in the pack's own files; also Image(systemName: \"gnome\"). Today's GNOME Shell shows it on neither the desktop nor the overview",
+   "own": true,
+   "sample": "GnomeLogo()",
    "variants_sample": null
   },
   {
@@ -631,6 +730,21 @@
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { ListView() { Text(\"First item\"); Text(\"Second item\") }.variant(\"richList\"); Text(\"richList\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ListView() { Text(\"First item\"); Text(\"Second item\") }.variant(\"navigationSidebar\"); Text(\"navigationSidebar\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ListView() { Text(\"First item\"); Text(\"Second item\") }.variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
+   "name": "LocationBar",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "gnome.symbol.home"
+   },
+   "variants": [],
+   "doc": "The location in the header bar of Files 48, with its menu's three dots: LocationBar(\"Home\")",
+   "own": true,
+   "sample": "LocationBar(\"Home\").frame(width: 260)",
+   "variants_sample": null
+  },
+  {
    "name": "MenuButton",
    "role": "menu",
    "params": [
@@ -673,6 +787,96 @@
    "doc": "",
    "own": true,
    "sample": "MessageDialog(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "MiniCalendar",
+   "role": "calendar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The month in the sidebar of GNOME Calendar: MiniCalendar(selection: \"2026-11-23\", firstWeekday: 1)",
+   "own": true,
+   "sample": "MiniCalendar(selection: \"2026-11-23\", firstWeekday: 1)",
+   "variants_sample": null
+  },
+  {
+   "name": "MonthDay",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [
+    "day",
+    "weekend",
+    "outside",
+    "today"
+   ],
+   "doc": "A day of a MonthView with its MonthEvent…: MonthDay(\"23\").variant(.today)",
+   "own": true,
+   "sample": "MonthDay(\"23\") {\n  MonthEvent(\"Design review\", \"14:20\")\n}\n.frame(width: 140, height: 90)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { MonthDay(\"23\") {\n      MonthEvent(\"Design review\", \"14:20\")\n    }\n    .frame(width: 140, height: 90).variant(\"day\"); Text(\"day\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MonthDay(\"23\") {\n      MonthEvent(\"Design review\", \"14:20\")\n    }\n    .frame(width: 140, height: 90).variant(\"weekend\"); Text(\"weekend\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MonthDay(\"23\") {\n      MonthEvent(\"Design review\", \"14:20\")\n    }\n    .frame(width: 140, height: 90).variant(\"outside\"); Text(\"outside\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MonthDay(\"23\") {\n      MonthEvent(\"Design review\", \"14:20\")\n    }\n    .frame(width: 140, height: 90).variant(\"today\"); Text(\"today\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "MonthEvent",
+   "role": "listitem",
+   "params": [
+    "title",
+    "detail"
+   ],
+   "defaults": {
+    "variant": "blue"
+   },
+   "variants": [
+    "blue",
+    "green",
+    "orange",
+    "purple"
+   ],
+   "doc": "An event in its calendar's colour: MonthEvent(\"Design review\", \"14:20\").variant(.green)",
+   "own": true,
+   "sample": "MonthEvent(\"Design review\", \"14:20\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { MonthEvent(\"Design review\", \"14:20\").variant(\"blue\"); Text(\"blue\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MonthEvent(\"Design review\", \"14:20\").variant(\"green\"); Text(\"green\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MonthEvent(\"Design review\", \"14:20\").variant(\"orange\"); Text(\"orange\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MonthEvent(\"Design review\", \"14:20\").variant(\"purple\"); Text(\"purple\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "MonthTitle",
+   "role": "listitem",
+   "params": [
+    "title",
+    "detail"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The month and, at the right, the year over a MonthView: MonthTitle(\"November\", \"2026\")",
+   "own": true,
+   "sample": "MonthTitle(\"Title\", \"Detail\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MonthView",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "columns": 7
+   },
+   "variants": [],
+   "doc": "The month view of GNOME Calendar: MonthView { MonthDay(\"1\") { MonthEvent… } … }",
+   "own": true,
+   "sample": "MonthView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "MonthWeekdays",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The weekdays' names over a MonthView",
+   "own": true,
+   "sample": "MonthWeekdays() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
   },
   {
@@ -749,6 +953,35 @@
    "doc": "OverlaySplitView { sidebar } content: { … }",
    "own": true,
    "sample": "OverlaySplitView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Overview",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The Activities overview: Overview { OverviewSearch(); Workspaces { Workspace { … }; Workspace() }; Dash { … } }",
+   "own": true,
+   "sample": "Overview() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "OverviewSearch",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "gnome.symbol.search",
+    "title": "Type to search"
+   },
+   "variants": [],
+   "doc": "The search entry at the top of the overview",
+   "own": true,
+   "sample": "OverviewSearch()",
    "variants_sample": null
   },
   {
@@ -904,6 +1137,19 @@
    "variants_sample": null
   },
   {
+   "name": "PreviewIcon",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The application's icon over the lower edge of its window in the overview: PreviewIcon(\"gnome.files\").position(x:y:)",
+   "own": true,
+   "sample": "PreviewIcon(\"gnome.files\")",
+   "variants_sample": null
+  },
+  {
    "name": "ProgressBar",
    "role": "progress",
    "params": [
@@ -1008,6 +1254,37 @@
    "variants_sample": null
   },
   {
+   "name": "Shell",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The GNOME Shell screen: Shell { TopBar { … }; Workspace { ShellWindow… } } for the desktop, Shell { TopBar { … }; Overview { … } } for the Activities overview",
+   "own": true,
+   "sample": "Shell() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ShellWindow",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [
+    "active",
+    "backdrop"
+   ],
+   "doc": "An application's window on a Workspace: ShellWindow { ToolbarView { HeaderBar… } }.frame(width:height:).position(x:y:) · .variant(.backdrop) for a window without the focus",
+   "own": true,
+   "sample": "ShellWindow() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { ShellWindow() { Text(\"Content\"); Button(\"Action\") }.variant(\"active\"); Text(\"active\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ShellWindow() { Text(\"Content\"); Button(\"Action\") }.variant(\"backdrop\"); Text(\"backdrop\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
    "name": "ShortcutLabel",
    "role": "kbd",
    "params": [
@@ -1018,6 +1295,23 @@
    "doc": "ShortcutLabel([\"Ctrl\", \"S\"])",
    "own": true,
    "sample": "ShortcutLabel([\"⌘\", \"K\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "ShowAppsButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "icon": "gnome.symbol.apps",
+    "label": "Show Apps",
+    "variant": "apps"
+   },
+   "variants": [],
+   "doc": "The nine dots at the end of the Dash",
+   "own": true,
+   "sample": "ShowAppsButton()",
    "variants_sample": null
   },
   {
@@ -1192,6 +1486,17 @@
    "variants_sample": null
   },
   {
+   "name": "SystemStatus",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The status icons at the right of the TopBar: SystemStatus { Image(systemName: \"gnome.symbol.volume\") … }",
+   "own": true,
+   "sample": "SystemStatus() {\n  Image(systemName: \"gnome.symbol.wired\")\n  Image(systemName: \"gnome.symbol.volume\")\n  Image(systemName: \"gnome.symbol.power\")\n}",
+   "variants_sample": null
+  },
+  {
    "name": "TabBar",
    "role": "tabs",
    "params": [
@@ -1321,6 +1626,31 @@
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { ToolbarView() { Text(\"Content\"); Button(\"Action\") }.variant(\"flat\"); Text(\"flat\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ToolbarView() { Text(\"Content\"); Button(\"Action\") }.variant(\"raised\"); Text(\"raised\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ToolbarView() { Text(\"Content\"); Button(\"Action\") }.variant(\"raisedBorder\"); Text(\"raisedBorder\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
+   "name": "TopBar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The black bar along the top of the screen, part of the overview's background there: TopBar { ActivitiesButton(); TopBarClock(…); SystemStatus { … } }",
+   "own": true,
+   "sample": "TopBar() {\n  ActivitiesButton()\n  TopBarClock(\"Nov 23\", \"5:30 PM\")\n  SystemStatus() {\n    Image(systemName: \"gnome.symbol.volume\")\n    Image(systemName: \"gnome.symbol.power\")\n  }\n}\n.frame(width: 480)",
+   "variants_sample": null
+  },
+  {
+   "name": "TopBarClock",
+   "role": "listitem",
+   "params": [
+    "title",
+    "detail"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The date and time in the middle of the TopBar: TopBarClock(\"Nov 23\", \"5:30 PM\")",
+   "own": true,
+   "sample": "TopBarClock(\"Nov 23\", \"5:30 PM\")",
+   "variants_sample": null
+  },
+  {
    "name": "TreeExpander",
    "role": "treeitem",
    "params": [
@@ -1448,6 +1778,28 @@
    "doc": "WindowTitle(\"Document\", \"~/Notes\") — title + subtitle for a HeaderBar titleWidget",
    "own": true,
    "sample": "WindowTitle(\"Title\", \"Subtitle\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Workspace",
+   "role": "canvas",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A workspace with the wallpaper; ShellWindow… and PreviewIcon… placed with .position(x:y:). In a Shell it fills the screen under the TopBar",
+   "own": true,
+   "sample": "Workspace() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Workspaces",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The workspaces of the overview: the first in the middle at three quarters of its size, the next at the right edge",
+   "own": true,
+   "sample": "Workspaces() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
   },
   {

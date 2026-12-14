@@ -1,0 +1,24 @@
+// gtk own elements: TabBar, TabPage, TabView, TextView, Toast, ToastOverlay, ToggleButton, ToggleGroup, ToolbarView, TopBar, TopBarClock, TreeExpander
+VStack(alignment: .leading, spacing: 12) {
+  TabBar(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TabView { TabPage("Inbox") { Text("Inbox content") }; TabPage("Archive") { Text("Archive content") } }
+  TabView() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TextView("Text")
+  Toast("Title")
+  ToastOverlay() { Text("Content"); Button("Action") }
+  ToggleButton("Label")
+  ToggleGroup(["One", "Two", "Three"])
+  ToolbarView() { Text("Content"); Button("Action") }
+  TopBar() {
+  ActivitiesButton()
+  TopBarClock("Nov 23", "5:30 PM")
+  SystemStatus() {
+    Image(systemName: "gnome.symbol.volume")
+    Image(systemName: "gnome.symbol.power")
+  }
+}
+.frame(width: 480)
+  TopBarClock("Nov 23", "5:30 PM")
+  TreeExpander("Label")
+}
+.padding()

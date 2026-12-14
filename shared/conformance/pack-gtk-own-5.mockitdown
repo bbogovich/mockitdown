@@ -1,16 +1,19 @@
-// gtk own elements: NavigationPage, NavigationSidebar, NavigationSplitView, NavigationView, Overlay, OverlaySplitView, Paned, PasswordEntry, PasswordEntryRow, PathBar, Picture, Popover
+// gtk own elements: LinkButton, ListBox, ListBoxRow, ListView, LocationBar, MenuButton, MenuItem, MessageDialog, MiniCalendar, MonthDay, MonthEvent, MonthTitle
 VStack(alignment: .leading, spacing: 12) {
-  NavigationPage("Title") { Text("Content"); Button("Action") }
-  NavigationSidebar("Title") { Text("Content"); Button("Action") }
-  NavigationSplitView() { Text("Content"); Button("Action") }
-  NavigationView() { Text("Content"); Button("Action") }
-  Overlay() { Text("Content"); Button("Action") }
-  OverlaySplitView() { Text("Content"); Button("Action") }
-  Paned() { Text("Content"); Button("Action") }
-  PasswordEntry("Placeholder")
-  PasswordEntryRow("Title")
-  PathBar(["One", "Two", "Three"])
-  Picture().frame(width: 160, height: 96)
-  Popover("Title") { Text("Content"); Button("Action") }
+  LinkButton("Label")
+  ListBox() { Text("First item"); Text("Second item") }
+  ListBoxRow("Title")
+  ListView() { Text("First item"); Text("Second item") }
+  LocationBar("Home").frame(width: 260)
+  MenuButton("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  MenuItem("Label")
+  MessageDialog("Title") { Text("Content"); Button("Action") }
+  MiniCalendar(selection: "2026-11-23", firstWeekday: 1)
+  MonthDay("23") {
+  MonthEvent("Design review", "14:20")
+}
+.frame(width: 140, height: 90)
+  MonthEvent("Design review", "14:20")
+  MonthTitle("Title", "Detail")
 }
 .padding()

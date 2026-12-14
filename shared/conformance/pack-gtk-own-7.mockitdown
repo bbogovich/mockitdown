@@ -1,16 +1,16 @@
-// gtk own elements: Separator, ShortcutLabel, SidebarItem, SourceView, SpinButton, SpinRow, Spinner, SplitButton, Stack, StackPage, StackSwitcher, StatusPage
+// gtk own elements: PasswordEntryRow, PathBar, Picture, Popover, PopoverMenu, PreferencesDialog, PreferencesGroup, PreferencesPage, PreferencesWindow, PreviewIcon, ProgressBar, RadioButton
 VStack(alignment: .leading, spacing: 12) {
-  Separator()
-  ShortcutLabel(["⌘", "K"])
-  SidebarItem("Label")
-  SourceView("let total = items.count")
-  SpinButton("Label")
-  SpinRow("Title")
-  Spinner()
-  SplitButton("Label")
-  Stack() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { StackPage("Inbox") { Text("Inbox content") }; StackPage("Archive") { Text("Archive content") } }
-  StackSwitcher(["One", "Two", "Three"])
-  StatusPage("Title")
+  PasswordEntryRow("Title")
+  PathBar(["One", "Two", "Three"])
+  Picture().frame(width: 160, height: 96)
+  Popover("Title") { Text("Content"); Button("Action") }
+  PopoverMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  PreferencesDialog("Title") { Text("Content"); Button("Action") }
+  PreferencesGroup("Title") { Text("First item"); Text("Second item") }
+  PreferencesPage("Title") { TextField("Name"); Toggle("Notifications", isOn: true) }
+  PreferencesWindow() { Text("Content"); Button("Action") }
+  PreviewIcon("gnome.files")
+  ProgressBar("Label")
+  RadioButton("Label")
 }
 .padding()

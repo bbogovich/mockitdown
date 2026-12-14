@@ -28,6 +28,315 @@ Icons accept freedesktop symbolic names such as `"open-menu-symbolic"`, `"system
 The custom rows used below — `PanelItem`, `NavRow`, `FileItem`, `ResourceRow`, `AlarmRow` and
 `UpdateRow` — live in [`mockups/gtk/widgets.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/gtk/widgets.mockitdown) and are [imported](../components.md#importing-a-component-library) with `import "gtk/widgets"`.
 
+## The Activities overview
+
+GNOME itself, as a session starts: the top bar with the workspace dots, the clock and the system status; the search
+entry; the workspace with the window of Files and its icon, and the next workspace at the right edge; and the dash. The
+icons, the wallpaper and the window parts are drawn in the pack's own files. The GNOME foot is there for mockups that
+name the system, as `GnomeLogo()` or `Image(systemName: "gnome")`; today's GNOME Shell shows it on neither the desktop
+nor the overview.
+
+```mockitdown source="true" device="wide" chrome="none" appearance="both" title="The Activities overview"
+// GNOME's desktop, where a session starts: the Activities overview. The top bar has the workspace dots, the clock and the
+// system status; below are the search entry, the workspace with the window of Files and its icon, the next workspace at
+// the right edge, and the dash with the pinned applications. Files is running, so it has a dot.
+import Adwaita
+
+Shell {
+  TopBar {
+    ActivitiesButton().selected()
+    TopBarClock("Nov 23", "5:30 PM")
+    SystemStatus {
+      Image(systemName: "gnome.symbol.wired")
+      Image(systemName: "gnome.symbol.volume")
+      Image(systemName: "gnome.symbol.power")
+    }
+  }
+  Overview {
+    OverviewSearch()
+    Workspaces {
+      Workspace {
+        ShellWindow {
+          NavigationSplitView(columnWidths: [180]) {
+            ToolbarView {
+              HeaderBar("Files", start: {
+                Button(icon: "gnome.symbol.search")
+              }, showEndTitleButtons: false) {
+                Button(icon: "gnome.symbol.menu")
+              }
+              NavigationSidebar {
+                SidebarItem("Home", icon: "gnome.symbol.home").selected()
+                SidebarItem("Recent", icon: "gnome.symbol.recent")
+                SidebarItem("Starred", icon: "gnome.symbol.starred")
+                SidebarItem("Network", icon: "gnome.symbol.network")
+                SidebarItem("Trash", icon: "gnome.symbol.trash")
+                Separator()
+                SidebarItem("Documents", icon: "gnome.symbol.documents")
+                SidebarItem("Music", icon: "gnome.symbol.music")
+                SidebarItem("Pictures", icon: "gnome.symbol.pictures")
+                SidebarItem("Videos", icon: "gnome.symbol.videos")
+                SidebarItem("Downloads", icon: "gnome.symbol.downloads")
+              }
+            }
+          } content: {
+            ToolbarView {
+              HeaderBar(start: {
+                Button(icon: "gnome.symbol.back").disabled()
+                Button(icon: "gnome.symbol.forward").disabled()
+              }, titleWidget: {
+                LocationBar("Home")
+              }) {
+                Button(icon: "gnome.symbol.folder.search")
+                SplitButton(icon: "gnome.symbol.list.view")
+              }
+              FolderGrid(columns: 4) {
+                FolderIcon("Desktop", icon: "gnome.folder.desktop")
+                FolderIcon("Documents", icon: "gnome.folder.documents")
+                FolderIcon("Downloads", icon: "gnome.folder.downloads")
+                FolderIcon("Music", icon: "gnome.folder.music")
+                FolderIcon("Pictures", icon: "gnome.folder.pictures")
+                FolderIcon("Public", icon: "gnome.folder.public")
+                FolderIcon("Templates", icon: "gnome.folder.templates")
+                FolderIcon("Videos", icon: "gnome.folder.videos")
+              }
+            }
+          }
+        }
+        .frame(width: 890, height: 550)
+        .position(x: 720, y: 434)
+        PreviewIcon("gnome.files").position(x: 720, y: 696)
+      }
+      Workspace()
+    }
+    Dash {
+      DashItem("Web", icon: "gnome.web")
+      DashItem("Calendar", icon: "gnome.calendar")
+      DashItem("Files", icon: "gnome.files").variant(.running)
+      DashItem("Software", icon: "gnome.software")
+      DashItem("Text Editor", icon: "gnome.text.editor")
+      DashItem("Calculator", icon: "gnome.calculator")
+      ShowAppsButton()
+    }
+  }
+}
+```
+
+## Running applications
+
+The desktop outside the overview shows only the top bar and the windows: Text Editor, active, in front of Files and
+Calendar. A `ShellWindow` without the focus takes `.variant(.backdrop)`, which dims its header bar.
+
+```mockitdown source="true" device="wide" chrome="none" appearance="both" title="Running applications"
+// The GNOME desktop with applications running: Text Editor, the active window, in front of Files and Calendar. A window
+// without the focus has its header bar dimmed. The shell shows no dash and no icons here, only the top bar.
+import Adwaita
+
+Shell {
+  TopBar {
+    ActivitiesButton()
+    TopBarClock("Nov 23", "5:30 PM")
+    SystemStatus {
+      Image(systemName: "gnome.symbol.wired")
+      Image(systemName: "gnome.symbol.volume")
+      Image(systemName: "gnome.symbol.power")
+    }
+  }
+  Workspace {
+    ShellWindow {
+      NavigationSplitView(columnWidths: [240]) {
+        ToolbarView {
+          HeaderBar(showEndTitleButtons: false, titleWidget: {
+            MenuButton("Calendars")
+          }) {
+            Button(icon: "gnome.symbol.menu")
+          }
+          VStack(alignment: .leading, spacing: 0) {
+            MiniCalendar(selection: "2026-11-23", firstWeekday: 1, marked: ["2026-11-24", "2026-11-27"])
+            Spacer()
+          }
+        }
+      } content: {
+        ToolbarView {
+          HeaderBar(start: {
+            Button("Today", icon: "gnome.symbol.today")
+          }, titleWidget: {
+            ViewSwitcher(selection: "Month") {
+              ViewSwitcherItem("Week", icon: "gnome.symbol.week")
+              ViewSwitcherItem("Month", icon: "gnome.symbol.month")
+            }
+          }) {
+            Button(icon: "gnome.symbol.search")
+            Button(icon: "gnome.symbol.add")
+          }
+          VStack(spacing: 0) {
+            MonthTitle("November", "2026")
+            MonthWeekdays {
+              Label("Mon")
+              Label("Tue")
+              Label("Wed")
+              Label("Thu")
+              Label("Fri")
+              Label("Sat")
+              Label("Sun")
+            }
+            MonthView {
+              MonthDay("26").variant(.outside)
+              MonthDay("27").variant(.outside)
+              MonthDay("28").variant(.outside)
+              MonthDay("29").variant(.outside)
+              MonthDay("30").variant(.outside)
+              MonthDay("31").variant(.outside)
+              MonthDay("1 Nov").variant(.weekend)
+              MonthDay("2") {
+                MonthEvent("Rent").variant(.orange)
+              }
+              MonthDay("3")
+              MonthDay("4")
+              MonthDay("5") {
+                MonthEvent("Team lunch", "12:30")
+              }
+              MonthDay("6")
+              MonthDay("7").variant(.weekend)
+              MonthDay("8").variant(.weekend)
+              MonthDay("9")
+              MonthDay("10") {
+                MonthEvent("Dentist", "9:00").variant(.green)
+              }
+              MonthDay("11")
+              MonthDay("12") {
+                MonthEvent("Sprint review", "14:00")
+              }
+              MonthDay("13")
+              MonthDay("14").variant(.weekend)
+              MonthDay("15").variant(.weekend)
+              MonthDay("16")
+              MonthDay("17") {
+                MonthEvent("Choir practice", "19:00").variant(.purple)
+              }
+              MonthDay("18")
+              MonthDay("19") {
+                MonthEvent("Budget call", "10:30")
+              }
+              MonthDay("20")
+              MonthDay("21") {
+                MonthEvent("Autumn fair").variant(.green)
+              }
+              .variant(.weekend)
+              MonthDay("22").variant(.weekend)
+              MonthDay("23") {
+                MonthEvent("Design review", "14:20")
+                MonthEvent("Pack for trip", "18:00").variant(.green)
+              }
+              .variant(.today)
+              MonthDay("24") {
+                MonthEvent("Dinner with Amara", "19:30").variant(.purple)
+              }
+              MonthDay("25")
+              MonthDay("26")
+              MonthDay("27") {
+                MonthEvent("Train to Elmsford", "8:15").variant(.green)
+              }
+              MonthDay("28") {
+                MonthEvent("Ridge hike").variant(.green)
+              }
+              .variant(.weekend)
+              MonthDay("29").variant(.weekend)
+              MonthDay("30")
+              MonthDay("1 Dec").variant(.outside)
+              MonthDay("2").variant(.outside)
+              MonthDay("3").variant(.outside)
+              MonthDay("4").variant(.outside)
+              MonthDay("5").variant(.outside)
+              MonthDay("6").variant(.outside)
+            }
+          }
+        }
+      }
+    }
+    .variant(.backdrop)
+    .frame(width: 930, height: 600)
+    .position(x: 505, y: 330)
+    ShellWindow {
+      NavigationSplitView(columnWidths: [180]) {
+        ToolbarView {
+          HeaderBar("Files", start: {
+            Button(icon: "gnome.symbol.search")
+          }, showEndTitleButtons: false) {
+            Button(icon: "gnome.symbol.menu")
+          }
+          NavigationSidebar {
+            SidebarItem("Home", icon: "gnome.symbol.home").selected()
+            SidebarItem("Recent", icon: "gnome.symbol.recent")
+            SidebarItem("Starred", icon: "gnome.symbol.starred")
+            SidebarItem("Network", icon: "gnome.symbol.network")
+            SidebarItem("Trash", icon: "gnome.symbol.trash")
+            Separator()
+            SidebarItem("Documents", icon: "gnome.symbol.documents")
+            SidebarItem("Music", icon: "gnome.symbol.music")
+            SidebarItem("Pictures", icon: "gnome.symbol.pictures")
+            SidebarItem("Videos", icon: "gnome.symbol.videos")
+            SidebarItem("Downloads", icon: "gnome.symbol.downloads")
+          }
+        }
+      } content: {
+        ToolbarView {
+          HeaderBar(start: {
+            Button(icon: "gnome.symbol.back").disabled()
+            Button(icon: "gnome.symbol.forward").disabled()
+          }, titleWidget: {
+            LocationBar("Home")
+          }) {
+            Button(icon: "gnome.symbol.folder.search")
+            SplitButton(icon: "gnome.symbol.list.view")
+          }
+          FolderGrid(columns: 4) {
+            FolderIcon("Desktop", icon: "gnome.folder.desktop")
+            FolderIcon("Documents", icon: "gnome.folder.documents")
+            FolderIcon("Downloads", icon: "gnome.folder.downloads")
+            FolderIcon("Music", icon: "gnome.folder.music")
+            FolderIcon("Pictures", icon: "gnome.folder.pictures")
+            FolderIcon("Public", icon: "gnome.folder.public")
+            FolderIcon("Templates", icon: "gnome.folder.templates")
+            FolderIcon("Videos", icon: "gnome.folder.videos")
+          }
+        }
+      }
+    }
+    .variant(.backdrop)
+    .frame(width: 800, height: 510)
+    .position(x: 490, y: 592)
+    ShellWindow {
+      ToolbarView {
+        HeaderBar(start: {
+          MenuButton("Open")
+          Button(icon: "gnome.symbol.new.tab")
+        }, titleWidget: {
+          WindowTitle("• Ridge hike", "Draft")
+        }) {
+          Button(icon: "gnome.symbol.properties")
+          Button(icon: "gnome.symbol.menu")
+        }
+        EditorText("""
+Ridge hike, 27 to 29 November
+
+Fri  8:15 train to Elmsford, Amara brings the tickets
+Sat  Ridge trail, 14 km, hut at the lake
+Sun  Market in the old town, train at 16:40
+
+To pack
+- rain jacket, warm layer
+- head torch and spare batteries
+- map of the north side
+- thermos
+""")
+      }
+    }
+    .frame(width: 600, height: 470)
+    .position(x: 1085, y: 560)
+  }
+}
+```
+
 ## Widgets
 
 The basic controls: button styles, a linked box, toggles, entries, a drop-down, a scale, progress

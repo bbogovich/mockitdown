@@ -1,15 +1,20 @@
-// gtk own elements: TreeExpander, TreeListView, ViewStack, ViewStackPage, ViewSwitcher, ViewSwitcherBar, ViewSwitcherItem, Viewport, Window, WindowTitle, WrapBox
+// gtk own elements: SpinButton, SpinRow, Spinner, SplitButton, Stack, StackPage, StackSwitcher, StatusPage, Statusbar, Switch, SwitchRow, SystemStatus
 VStack(alignment: .leading, spacing: 12) {
-  TreeExpander("Label")
-  TreeListView() { TreeItem("Folder") { TreeItem("File") } }
-  ViewStack() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { ViewStackPage("Inbox") { Text("Inbox content") }; ViewStackPage("Archive") { Text("Archive content") } }
-  ViewSwitcher() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  ViewSwitcherBar() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { ViewSwitcherItem("Inbox") { Text("Inbox content") }; ViewSwitcherItem("Archive") { Text("Archive content") } }
-  Viewport() { Text("Content"); Button("Action") }
-  Window() { Text("Content"); Button("Action") }
-  WindowTitle("Title", "Subtitle")
-  WrapBox() { Text("Content"); Button("Action") }
+  SpinButton("Label")
+  SpinRow("Title")
+  Spinner()
+  SplitButton("Label")
+  Stack() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+  TabView { StackPage("Inbox") { Text("Inbox content") }; StackPage("Archive") { Text("Archive content") } }
+  StackSwitcher(["One", "Two", "Three"])
+  StatusPage("Title")
+  Statusbar() { Button("Save"); Button("Share") }
+  Switch("Label")
+  SwitchRow("Title")
+  SystemStatus() {
+  Image(systemName: "gnome.symbol.wired")
+  Image(systemName: "gnome.symbol.volume")
+  Image(systemName: "gnome.symbol.power")
+}
 }
 .padding()

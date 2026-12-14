@@ -96,6 +96,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "swiftui-screen": "swiftui-mac-desktop",  # R-PACK-008.C39
     "swiftui-home-screen": "swiftui-iphone-desktop",  # R-PACK-008.C39
     "android-screen": "android-desktop",  # R-PACK-008.C40
+    "gtk-screen": "gtk-desktop",  # R-PACK-008.C41
     "cde-screen": "cde-desktop",  # R-PACK-008.C30
     "irix-screen": "irix-desktop",  # R-PACK-033.C12
 }

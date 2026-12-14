@@ -1173,6 +1173,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-gtk-own-10",
+      "area": "pack"
+    },
+    {
+      "name": "pack-gtk-own-11",
+      "area": "pack"
+    },
+    {
       "name": "pack-hologram-own-1",
       "area": "pack"
     },
@@ -2047,6 +2055,10 @@
     {
       "name": "android-screen",
       "area": "android"
+    },
+    {
+      "name": "gtk-screen",
+      "area": "gtk"
     },
     {
       "name": "cde-screen",

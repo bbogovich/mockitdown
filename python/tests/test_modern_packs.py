@@ -539,5 +539,152 @@ class AndroidSystemTests(RetroPackChecks, unittest.TestCase):
                 self.assertIn(self._source(pid).strip(), page)
 
 
+class GnomeSystemTests(RetroPackChecks, unittest.TestCase):
+    """R-PACK-008 TC-2 step 21 (C10, C41) and TC-3 (C11, C13) for GNOME, which the gtk pack imitates: the Activities
+    overview and the desktop of GNOME 48 and 49 with Files, Text Editor and Calendar, compared with the screenshots of
+    Wikimedia Commons."""
+
+    PACK = "gtk"
+    SAMPLED = ("GnomeLogo", "TopBar", "ActivitiesButton", "TopBarClock", "SystemStatus", "OverviewSearch", "PreviewIcon",
+               "Dash", "DashItem", "ShowAppsButton", "LocationBar", "FolderIcon", "EditorText", "MiniCalendar", "MonthDay",
+               "MonthEvent")
+    EXAMPLE_NEEDLES = ("Shell {", "TopBar {", "ActivitiesButton().selected()", 'TopBarClock("Nov 23", "5:30 PM")',
+                       "SystemStatus {", "Overview {", "OverviewSearch()", "Workspaces {", "ShellWindow {",
+                       'PreviewIcon("gnome.files")', "Dash {", 'DashItem("Files", icon: "gnome.files").variant(.running)',
+                       "ShowAppsButton()")
+    NOTICE = "GNOME and the GNOME logo are trademarks of the GNOME Foundation."
+    #: The pack's own examples in gallery order and what each names.
+    EXAMPLES = {"gtk-desktop": "Activities overview", "gtk-running": "Text Editor", "gtk-calendar": "Calendar",
+                "gtk-text-editor": "Text Editor"}
+    #: The dash as in the GNOME 48 screenshot.
+    DASH = ("Web", "Calendar", "Files", "Software", "Text Editor", "Calculator")
+    SHELL = {"GnomeLogo", "Shell", "TopBar", "ActivitiesButton", "TopBarClock", "SystemStatus", "Overview", "OverviewSearch",
+             "Workspaces", "Workspace", "ShellWindow", "PreviewIcon", "Dash", "DashItem", "ShowAppsButton", "LocationBar",
+             "FolderGrid", "FolderIcon", "EditorText", "MiniCalendar", "MonthTitle", "MonthWeekdays", "MonthView", "MonthDay",
+             "MonthEvent"}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = _pack_json("gtk")
+        cls.css = (SHARED / "packs" / "_partials" / "gnome-system.css").read_text(encoding="utf-8")
+
+    def _source(self, pid):
+        return (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8")
+
+    def _fit(self, src):
+        res = render(src, RenderOptions(pack="gtk", device="fit"))
+        self.assertEqual([str(d) for d in res.diagnostics], [], src)
+        return res.html
+
+    def test_no_period(self):  # C41, ADR-25.C2
+        self.assertNotIn("period", self.pack)
+        self.assertEqual((self.pack["device"], self.pack["chrome"]["desktop"]), ("desktop", "gnome"))
+
+    def test_gallery_entries(self):  # C41, R-PACK-008.C10
+        index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
+        entries = [p for p in index if "gtk" in p.get("packs", [])]
+        self.assertEqual([p["id"] for p in entries], list(self.EXAMPLES))
+        for entry in entries:
+            with self.subTest(pattern=entry["id"]):
+                self.assertEqual((entry["packs"], entry["file"]), (["gtk"], entry["id"] + ".mockitdown"))
+                self.assertEqual((entry["device"], entry["chrome"]), ("wide", "none"))
+                self.assertTrue(entry["title"].startswith("GNOME: "), entry["title"])
+                self.assertIn(self.EXAMPLES[entry["id"]], entry["title"])
+                src = self._source(entry["id"])
+                self.assertNotIn('import "', src)
+                for appearance in ("light", "dark"):
+                    res = render(src, RenderOptions(pack="gtk", device="wide", chrome="none", appearance=appearance))
+                    self.assertEqual([str(d) for d in res.diagnostics], [], appearance)
+
+    def test_gnome_logo_and_trademarks(self):  # C41, C11, ADR-16.D1
+        self.assertEqual(self.pack["trademarks"], self.NOTICE)
+        for src in ('Image(systemName: "gnome")', 'Image(systemName: "gnome.logo")', "GnomeLogo()"):
+            self.assertIn('data-icon="gtk:gnomeFoot"', self._fit(src), src)
+        self.assertEqual(self.pack["glyphs"]["gnomeFoot"].count("M"), 5)  # the sole and four toes
+        self.assertIn('fill="currentColor"', self.pack["glyphs"]["gnomeFoot"])
+
+    def test_the_shell_shows_no_foot(self):  # C41: today's GNOME Shell shows it on neither the desktop nor the overview
+        for pid in self.EXAMPLES:
+            src = self._source(pid)
+            self.assertNotIn("GnomeLogo", src)
+            self.assertNotRegex(src, r'"gnome(\.logo)?"')
+
+    def test_icons_have_names_of_their_own(self):  # C41, ADR-16.D5: app mockups keep the line icons they had
+        icons = json.loads((SHARED / "icons" / "icons.json").read_text(encoding="utf-8"))
+        core = set(icons["glyphs"]) | set(icons["aliases"])
+        own = {a: g for a, g in self.pack["icons"].items() if g in self.pack["glyphs"]}
+        self.assertEqual(set(own.values()), set(self.pack["glyphs"]))
+        for alias in own:
+            self.assertRegex(alias, r"^gnome(\.|$)")
+            self.assertNotIn(alias, core)
+        for glyph in self.pack["glyphs"]:
+            self.assertNotIn(glyph, core)
+        for name in ("folder", "folder-symbolic", "user-home-symbolic", "user-trash", "x-office-calendar", "open-menu-symbolic",
+                     "accessories-text-editor", "system-shutdown-symbolic", "calendar", "doc", "search"):
+            self.assertNotIn('data-icon="gtk:', self._fit(f'Image(systemName: "{name}")'), name)
+
+    def test_nothing_is_fetched(self):  # ADR-16.D4: the wallpaper and the icons are drawn in the pack's files
+        self.assertIn('--mkd-gnome-wallpaper: url("data:image/svg+xml,%3Csvg', self.css)
+        self.assertEqual(set(re.findall(r'url\("([a-z]+:[a-z/+]+)', self.css)), {"data:image/svg+xml"})
+        self.assertNotIn("<image", "".join(self.pack["glyphs"].values()))
+
+    def test_only_new_elements_are_styled(self):  # C41: every selector names one of the shell's own parts
+        self.assertLessEqual(self.SHELL, set(self.pack["elements"]))
+        body = re.sub(r"/\*.*?\*/", "", self.css, flags=re.S)
+        for rule in re.findall(r"([^{}]+)\{", body):
+            for selector in re.split(r",\s*(?=\.mkd-scope)", rule.strip()):
+                if selector != ".mkd-scope":
+                    self.assertRegex(selector, r'\[data-el="(%s)"\]|svg\[data-icon\^="gtk:"\]' % "|".join(self.SHELL))
+
+    def test_dark_defines_the_windows(self):  # C41: the shell is dark in both appearances; the windows and wallpaper turn
+        light, dark = self.pack["tokens"]["light"], self.pack["tokens"]["dark"]
+        for key in ("wallpaper-shade", "location-bg", "backdrop-sidebar", "month-line", "month-weekend", "event-blue",
+                    "event-green", "event-orange", "event-purple"):
+            self.assertNotEqual(light[key], dark[key], key)
+        self.assertEqual((light["shell-bg"], light["shell-dash"], light["shell-entry"], light["shell-pill"]),
+                         ("#222226", "#38383b", "#404045", "#5e5e61"))  # read from the screenshots
+        for key in ("shell-bg", "shell-dash", "shell-entry", "shell-pill"):
+            self.assertEqual(dark.get(key, light[key]), light[key], key)
+
+    def test_overview(self):  # C41: Files on the first workspace, the dash in the screenshot's order
+        src = self._source("gtk-desktop")
+        self.assertEqual(tuple(re.findall(r'DashItem\("([^"]+)"', src)), self.DASH)
+        self.assertEqual(re.findall(r"Workspace( \{|\(\))", src), [" {", "()"])
+        self.assertEqual(re.findall(r'FolderIcon\("([^"]+)"', src),
+                         ["Desktop", "Documents", "Downloads", "Music", "Pictures", "Public", "Templates", "Videos"])
+        self.assertEqual(re.findall(r'SidebarItem\("([^"]+)"', src),
+                         ["Home", "Recent", "Starred", "Network", "Trash", "Documents", "Music", "Pictures", "Videos", "Downloads"])
+        self.assertLess(src.index("OverviewSearch()"), src.index("Workspaces {"))
+        self.assertLess(src.index("Workspaces {"), src.index("Dash {"))
+
+    def test_running_applications(self):  # C41: Calendar and Files behind the active Text Editor, no dash
+        src = self._source("gtk-running")
+        self.assertEqual(src.count("ShellWindow {"), 3)
+        self.assertEqual(src.count(".variant(.backdrop)"), 2)
+        self.assertLess(src.rindex(".variant(.backdrop)"), src.index("EditorText("))
+        self.assertLess(src.index("MonthView {"), src.index("FolderGrid("))
+        self.assertNotIn("Dash {", src)
+        self.assertNotIn("Overview", src)
+
+    def test_the_apps(self):  # C41, C10: the parts of the reference screenshots
+        for pid, needles in {
+                "gtk-calendar": ('Label("Today"', 'ViewSwitcherItem("Week"', 'ViewSwitcherItem("Month"', "MiniCalendar(",
+                                 'MonthTitle("November", "2026")', "MonthWeekdays {", 'MenuButton("Calendars"'),
+                "gtk-text-editor": ('MenuButton("Open"', 'Button(icon: "gnome.symbol.new.tab")', "WindowTitle(",
+                                    "EditorText(")}.items():
+            with self.subTest(pattern=pid):
+                src = self._source(pid)
+                self.assertEqual(src.count("ShellWindow {"), 1)
+                for needle in needles:
+                    self.assertIn(needle, src)
+        self.assertEqual(self._source("gtk-calendar").count("MonthDay("), 42)
+
+    def test_example_site_page_shows_the_system(self):  # R-PACK-008.C10
+        page = (ROOT / "examples" / "site" / "docs" / "packs" / "gtk.md").read_text(encoding="utf-8")
+        for pid in ("gtk-desktop", "gtk-running"):
+            with self.subTest(pattern=pid):
+                self.assertIn(self._source(pid).strip(), page)
+
+
 if __name__ == "__main__":
     unittest.main()

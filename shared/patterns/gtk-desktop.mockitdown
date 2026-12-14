@@ -1,0 +1,82 @@
+// GNOME's desktop, where a session starts: the Activities overview. The top bar has the workspace dots, the clock and the
+// system status; below are the search entry, the workspace with the window of Files and its icon, the next workspace at
+// the right edge, and the dash with the pinned applications. Files is running, so it has a dot.
+import Adwaita
+
+Shell {
+  TopBar {
+    ActivitiesButton().selected()
+    TopBarClock("Nov 23", "5:30 PM")
+    SystemStatus {
+      Image(systemName: "gnome.symbol.wired")
+      Image(systemName: "gnome.symbol.volume")
+      Image(systemName: "gnome.symbol.power")
+    }
+  }
+  Overview {
+    OverviewSearch()
+    Workspaces {
+      Workspace {
+        ShellWindow {
+          NavigationSplitView(columnWidths: [180]) {
+            ToolbarView {
+              HeaderBar("Files", start: {
+                Button(icon: "gnome.symbol.search")
+              }, showEndTitleButtons: false) {
+                Button(icon: "gnome.symbol.menu")
+              }
+              NavigationSidebar {
+                SidebarItem("Home", icon: "gnome.symbol.home").selected()
+                SidebarItem("Recent", icon: "gnome.symbol.recent")
+                SidebarItem("Starred", icon: "gnome.symbol.starred")
+                SidebarItem("Network", icon: "gnome.symbol.network")
+                SidebarItem("Trash", icon: "gnome.symbol.trash")
+                Separator()
+                SidebarItem("Documents", icon: "gnome.symbol.documents")
+                SidebarItem("Music", icon: "gnome.symbol.music")
+                SidebarItem("Pictures", icon: "gnome.symbol.pictures")
+                SidebarItem("Videos", icon: "gnome.symbol.videos")
+                SidebarItem("Downloads", icon: "gnome.symbol.downloads")
+              }
+            }
+          } content: {
+            ToolbarView {
+              HeaderBar(start: {
+                Button(icon: "gnome.symbol.back").disabled()
+                Button(icon: "gnome.symbol.forward").disabled()
+              }, titleWidget: {
+                LocationBar("Home")
+              }) {
+                Button(icon: "gnome.symbol.folder.search")
+                SplitButton(icon: "gnome.symbol.list.view")
+              }
+              FolderGrid(columns: 4) {
+                FolderIcon("Desktop", icon: "gnome.folder.desktop")
+                FolderIcon("Documents", icon: "gnome.folder.documents")
+                FolderIcon("Downloads", icon: "gnome.folder.downloads")
+                FolderIcon("Music", icon: "gnome.folder.music")
+                FolderIcon("Pictures", icon: "gnome.folder.pictures")
+                FolderIcon("Public", icon: "gnome.folder.public")
+                FolderIcon("Templates", icon: "gnome.folder.templates")
+                FolderIcon("Videos", icon: "gnome.folder.videos")
+              }
+            }
+          }
+        }
+        .frame(width: 890, height: 550)
+        .position(x: 720, y: 434)
+        PreviewIcon("gnome.files").position(x: 720, y: 696)
+      }
+      Workspace()
+    }
+    Dash {
+      DashItem("Web", icon: "gnome.web")
+      DashItem("Calendar", icon: "gnome.calendar")
+      DashItem("Files", icon: "gnome.files").variant(.running)
+      DashItem("Software", icon: "gnome.software")
+      DashItem("Text Editor", icon: "gnome.text.editor")
+      DashItem("Calculator", icon: "gnome.calculator")
+      ShowAppsButton()
+    }
+  }
+}

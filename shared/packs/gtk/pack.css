@@ -7,6 +7,8 @@
  * Every colour comes from a token (pack.json) so light and dark switch by tokens alone.
  */
 
+@import "../_partials/gnome-system.css";
+
 /* ---------- frame ---------- */
 .mkd-pack-gtk .mkd-frame { border-color: var(--mkd-border); }
 .mkd-pack-gtk .mkd-frame[data-chrome="gnome"] { border-radius: 15px; border-color: rgb(0 0 6 / .23); box-shadow: 0 2px 8px 2px rgb(0 0 6 / .1), 0 12px 32px rgb(0 0 6 / .16); }

@@ -1,16 +1,16 @@
-// gtk own elements: Statusbar, Switch, SwitchRow, TabBar, TabPage, TabView, TextView, Toast, ToastOverlay, ToggleButton, ToggleGroup, ToolbarView
+// gtk own elements: Revealer, Scale, ScrolledWindow, SearchBar, SearchEntry, Separator, Shell, ShellWindow, ShortcutLabel, ShowAppsButton, SidebarItem, SourceView
 VStack(alignment: .leading, spacing: 12) {
-  Statusbar() { Button("Save"); Button("Share") }
-  Switch("Label")
-  SwitchRow("Title")
-  TabBar(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TabView { TabPage("Inbox") { Text("Inbox content") }; TabPage("Archive") { Text("Archive content") } }
-  TabView() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
-  TextView("Text")
-  Toast("Title")
-  ToastOverlay() { Text("Content"); Button("Action") }
-  ToggleButton("Label")
-  ToggleGroup(["One", "Two", "Three"])
-  ToolbarView() { Text("Content"); Button("Action") }
+  Revealer() { Text("Content"); Button("Action") }
+  Scale("Label")
+  ScrolledWindow() { Text("Content"); Button("Action") }
+  SearchBar() { Button("Save"); Button("Share") }
+  SearchEntry("Placeholder")
+  Separator()
+  Shell() { Text("Content"); Button("Action") }
+  ShellWindow() { Text("Content"); Button("Action") }
+  ShortcutLabel(["⌘", "K"])
+  ShowAppsButton()
+  SidebarItem("Label")
+  SourceView("let total = items.count")
 }
 .padding()

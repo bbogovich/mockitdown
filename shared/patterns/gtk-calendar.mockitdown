@@ -1,0 +1,145 @@
+// GNOME Calendar on the desktop: the month view with the events in their calendars' colours, and the sidebar with the
+// small calendar and the events of today and tomorrow.
+import Adwaita
+
+Shell {
+  TopBar {
+    ActivitiesButton()
+    TopBarClock("Nov 23", "5:30 PM")
+    SystemStatus {
+      Image(systemName: "gnome.symbol.wired")
+      Image(systemName: "gnome.symbol.volume")
+      Image(systemName: "gnome.symbol.power")
+    }
+  }
+  Workspace {
+    ShellWindow {
+      NavigationSplitView(columnWidths: [240]) {
+        ToolbarView {
+          HeaderBar(showEndTitleButtons: false, titleWidget: {
+            MenuButton("Calendars")
+          }) {
+            Button(icon: "gnome.symbol.menu")
+          }
+          VStack(alignment: .leading, spacing: 0) {
+            MiniCalendar(selection: "2026-11-23", firstWeekday: 1, marked: ["2026-11-24", "2026-11-27"])
+            Label("Today", style: .heading).padding(.horizontal, 14).padding(.top, 8)
+            VStack(alignment: .leading, spacing: 4) {
+              MonthEvent("Design review", "14:20")
+              MonthEvent("Pack for trip", "18:00").variant(.green)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            Label("Tomorrow", style: .heading).padding(.horizontal, 14).padding(.top, 8)
+            VStack(alignment: .leading, spacing: 4) {
+              MonthEvent("Dinner with Amara", "19:30").variant(.purple)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            Spacer()
+          }
+        }
+      } content: {
+        ToolbarView {
+          HeaderBar(start: {
+            Button("Today", icon: "gnome.symbol.today")
+          }, titleWidget: {
+            ViewSwitcher(selection: "Month") {
+              ViewSwitcherItem("Week", icon: "gnome.symbol.week")
+              ViewSwitcherItem("Month", icon: "gnome.symbol.month")
+            }
+          }) {
+            Button(icon: "gnome.symbol.search")
+            Button(icon: "gnome.symbol.add")
+          }
+          VStack(spacing: 0) {
+            MonthTitle("November", "2026")
+            MonthWeekdays {
+              Label("Mon")
+              Label("Tue")
+              Label("Wed")
+              Label("Thu")
+              Label("Fri")
+              Label("Sat")
+              Label("Sun")
+            }
+            MonthView {
+              MonthDay("26").variant(.outside)
+              MonthDay("27").variant(.outside)
+              MonthDay("28").variant(.outside)
+              MonthDay("29").variant(.outside)
+              MonthDay("30").variant(.outside)
+              MonthDay("31").variant(.outside)
+              MonthDay("1 Nov").variant(.weekend)
+              MonthDay("2") {
+                MonthEvent("Rent").variant(.orange)
+              }
+              MonthDay("3")
+              MonthDay("4")
+              MonthDay("5") {
+                MonthEvent("Team lunch", "12:30")
+              }
+              MonthDay("6")
+              MonthDay("7").variant(.weekend)
+              MonthDay("8").variant(.weekend)
+              MonthDay("9")
+              MonthDay("10") {
+                MonthEvent("Dentist", "9:00").variant(.green)
+              }
+              MonthDay("11")
+              MonthDay("12") {
+                MonthEvent("Sprint review", "14:00")
+              }
+              MonthDay("13")
+              MonthDay("14").variant(.weekend)
+              MonthDay("15").variant(.weekend)
+              MonthDay("16")
+              MonthDay("17") {
+                MonthEvent("Choir practice", "19:00").variant(.purple)
+              }
+              MonthDay("18")
+              MonthDay("19") {
+                MonthEvent("Budget call", "10:30")
+              }
+              MonthDay("20")
+              MonthDay("21") {
+                MonthEvent("Autumn fair").variant(.green)
+              }
+              .variant(.weekend)
+              MonthDay("22").variant(.weekend)
+              MonthDay("23") {
+                MonthEvent("Design review", "14:20")
+                MonthEvent("Pack for trip", "18:00").variant(.green)
+              }
+              .variant(.today)
+              MonthDay("24") {
+                MonthEvent("Dinner with Amara", "19:30").variant(.purple)
+              }
+              MonthDay("25")
+              MonthDay("26")
+              MonthDay("27") {
+                MonthEvent("Train to Elmsford", "8:15").variant(.green)
+              }
+              MonthDay("28") {
+                MonthEvent("Ridge hike").variant(.green)
+              }
+              .variant(.weekend)
+              MonthDay("29").variant(.weekend)
+              MonthDay("30")
+              MonthDay("1 Dec").variant(.outside)
+              MonthDay("2").variant(.outside)
+              MonthDay("3").variant(.outside)
+              MonthDay("4").variant(.outside)
+              MonthDay("5").variant(.outside)
+              MonthDay("6").variant(.outside)
+            }
+          }
+        }
+      }
+    }
+    .frame(width: 1180, height: 760)
+    .position(x: 720, y: 434)
+  }
+}

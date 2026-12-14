@@ -1,5 +1,6 @@
-// gtk own elements: Button, ButtonRow, Calendar, Carousel, CarouselIndicatorDots, CarouselIndicatorLines, CenterBox, CheckButton, Clamp, ClampScrollable, ColorDialogButton, ColumnView
+// gtk own elements: BreakpointBin, Button, ButtonRow, Calendar, Carousel, CarouselIndicatorDots, CarouselIndicatorLines, CenterBox, CheckButton, Clamp, ClampScrollable, ColorDialogButton
 VStack(alignment: .leading, spacing: 12) {
+  BreakpointBin() { Text("Content"); Button("Action") }
   Button("Label")
   ButtonRow("Title")
   Calendar()
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   Clamp() { Text("Content"); Button("Action") }
   ClampScrollable() { Text("Content"); Button("Action") }
   ColorDialogButton()
-  ColumnView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
 }
 .padding()

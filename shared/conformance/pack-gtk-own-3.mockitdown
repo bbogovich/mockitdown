@@ -1,16 +1,20 @@
-// gtk own elements: ColumnViewColumn, ComboRow, Dialog, DropDown, EditableLabel, Entry, EntryRow, ExpanderRow, FlowBox, FlowBoxChild, FontDialogButton, Frame
+// gtk own elements: ColumnView, ColumnViewColumn, ComboRow, Dash, DashItem, Dialog, DropDown, EditableLabel, EditorText, Entry, EntryRow, ExpanderRow
 VStack(alignment: .leading, spacing: 12) {
+  ColumnView(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
   ColumnViewColumn("Title")
   ComboRow("Title")
+  Dash() {
+  DashItem("Files", icon: "gnome.files").variant(.running)
+  DashItem("Text Editor", icon: "gnome.text.editor")
+  ShowAppsButton()
+}
+  DashItem("Files", icon: "gnome.files")
   Dialog("Title") { Text("Content"); Button("Action") }
   DropDown("Label", options: ["Small", "Medium", "Large"], selection: "Medium")
   EditableLabel("Text")
+  EditorText("Pack the tent")
   Entry("Placeholder")
   EntryRow("Title")
   ExpanderRow("Title") { Text("Content"); Button("Action") }
-  FlowBox() { Text("Content"); Button("Action") }
-  FlowBoxChild() { Text("Content"); Button("Action") }
-  FontDialogButton("Label")
-  Frame("Title") { Text("Content"); Button("Action") }
 }
 .padding()
