@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.164
+impl_version: 0.3.165
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -1529,12 +1529,18 @@ its SwiftUI names, so a SwiftUI mockup shows Sonoma's controls here.
 | Controls | `NSButton` (push, default, help, disclosure, gradient, bevel, inline, recessed), `NSSwitch`, check boxes and radios, `NSPopUpButton`, `NSPullDownButton`, `NSComboBox`, `NSSegmentedControl`, the fields, `NSStepper`, `NSSlider` (ticks, circular), `NSLevelIndicator`, `NSProgressIndicator`, `NSScroller`, `NSColorWell`, `NSDatePicker`, `NSPathControl`, `NSRuleEditor` | the white bezel with its hairline shadow; the default button's blue gradient; a non-switch `Toggle` drawn as a check box; the pop-up's blue cap with the double arrow; the level indicator's solid green segments (a mask) |
 | Presentations | `NSSheet`, `NSAlert`, `NSPopover`, `NSPanel`, `NSInspector`, `NSMenu`, `NSMenuItem`, `NSVisualEffectView` | the sheet hangs 6 points below the title bar with 10-point corners and no grabber, which it keeps alone at `fit` (R-DEV-008.C4); the alert 260 points wide with the app icon and equal buttons; the inspector a trailing column with a hairline; menus 6-point corners on a blurred material |
 | The desktop | `Desktop`, `DesktopIcon`, `MenuBar`, `AppleMenu`, `AppMenu`, `MenuBarMenu`, `MenuBarExtra`, `MenuBarClock`, `AppleLogo`, `Dock`, `DockItem` (`.running()`), `DockSeparator`, `FileIcon` | the layout from `_partials/mac-desktop.css`, shared with `swiftui` (R-PACK-018.C9); this pack sets the 24-point frosted menu bar, the Dock's 18-point corners and frosted material |
-| Icons | `apple.logo`, `appkit.finder`, `appkit.safari`, `appkit.folder`, `appkit.drive.internal`, `appkit.document.pdf`, `appkit.trash` … | 31 own glyphs drawn anew: the Apple logo, the apps of the Dock, folders, disks, documents, the Finder sidebar's symbols, Control Center and the battery; the notice in `trademarks` |
+| Icons | `apple.logo`, `appkit.finder`, `appkit.safari`, `appkit.folder`, `appkit.drive.internal`, `appkit.document.pdf`, `appkit.trash`, `appkit.settings.wifi` … | 51 own glyphs drawn anew: the Apple logo, the apps of the Dock, folders, disks, documents, the Finder sidebar's symbols, Control Center, the battery and System Settings' twenty pane icons (`appkit.settings.*`, coloured rounded squares, the black ones rimmed so they show in dark); the notice in `trademarks` |
+| Forms and rows | `Form` `.formStyle(.grouped)`, a labelled `NSPopUpButton` in a row, `.labelsHidden()`, a struct row of a `List` | System Settings' panes: each section a rounded box (`box-bg`, `box-line`) of rows divided by hairlines, the label leading and the control trailing; a source list's untitled sections 10 points apart; a pop-up's label before it and the pop-up as wide as its choice; a check box beside its label; `.selected()` on a struct row selects the row (`.mkd-listitem--wrap:has(> [data-selected="true"])`) |
+| Readable text | tokens `fg-3`, `sidebar-head`, `success` | 45 % black (42 % white in dark), 48 % black and #248a3d, so that every example's text keeps 3:1 (R-PACK-040.C15) |
 
 The example `shared/patterns/appkit-desktop.mockitdown` (`packs: ["appkit-classic"]`, device `desktop`, chrome
 `none`; also the conformance case `appkit-desktop`) is the Finder on Documents in list view, Macintosh HD and the Dock.
-`python/examples/site/docs/packs/appkit-classic.md` shows it and six app mockups. `appkit-running` and the mimics
-follow in #172 (`DESKTOP_ONLY` in `test_retro_packs.py` until then). Tests: IT-93, IT-75, IT-78.
+`appkit-running` (TextEdit in front of Music's library and a Finder window), `appkit-mail` (three columns, a struct
+`MailRow` per message), `appkit-xcode` (navigator, `CodeEditor` with tabs, the File inspector) and `appkit-settings`
+(System Settings on Desktop & Dock) follow it, each a `Desktop` with the menu bar naming the app and its Dock item
+running. `python/examples/site/docs/packs/appkit-classic.md` shows the desktop, the running applications and six app
+mockups. The menu bar clock keeps its two spaces (`white-space: pre` in `mac-desktop.css`, for `swiftui` too).
+Tests: IT-93, IT-75, IT-78.
 
 ## Salesforce Lightning — `shared/packs/slds/` (R-PACK-034)
 
@@ -1630,3 +1636,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.162 | 2026-12-14 | `swiftui`: the visionOS form, its chrome (the room, the window bar), glass controls, the tab bar and bottom toolbar as ornaments, `Ornament`, `VolumeView` and the Home View (R-DEV-011, #169) |
 | 0.3.163 | 2026-12-14 | `swiftui`: the tvOS form, its chrome (the full screen in its safe area, the bezel outside), the tab bar at the top, focus, capsules and rows, `.focused()`, `Shelf`, `PosterCard`, `TopShelf` and the Apple TV Home Screen (R-DEV-011, #170) |
 | 0.3.164 | 2026-12-14 | Classic AppKit, macOS 14 Sonoma: the `appkit-classic` pack, its glyphs and notice, `appkit-desktop`; the macOS desktop moved into `_partials/mac-desktop.css` for both Apple packs; `import AppKit` selects the pack (R-PACK-040, R-EVAL-011, #171) |
+| 0.3.165 | 2026-12-14 | `appkit-classic`: `appkit-running`, `appkit-mail`, `appkit-xcode`, `appkit-settings`; grouped forms as System Settings, the pane icons, labelled pop-ups, `.labelsHidden()`, check boxes, struct rows, readable tertiary text; the clock's two spaces kept (R-PACK-040, #172) |

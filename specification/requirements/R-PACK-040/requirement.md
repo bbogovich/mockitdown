@@ -2,8 +2,8 @@
 id: R-PACK-040
 title: Classic AppKit pack
 status: active
-version: 0.25.13
-rev: 1
+version: 0.25.14
+rev: 2
 page: PACK.5
 slot: reqs
 order: 14
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-DEV-009]
-hash: 74e211ec33c9
+hash: 2752f0b25205
 refs: [ADR-16, R-DEV-008, R-DEV-009, R-EVAL-011, R-PACK-008, R-PACK-012, R-PACK-018]
 ---
 
@@ -28,4 +28,7 @@ C9: Rules shared with `swiftui`, `aqua` or another pack MUST come from a stylesh
 C10: Every element of C4 and C11 whose generic sample would show nothing of its job MUST have a `sample`, and the conformance corpus MUST hold the case `appkit-desktop`.
 C11: The pack MUST offer the elements of the macOS desktop under the names `swiftui` gives them: `Desktop`, `DesktopIcon`, `MenuBar`, `AppleMenu`, `AppMenu`, `MenuBarMenu`, `MenuBarExtra`, `MenuBarClock`, `AppleLogo`, `Dock`, `DockItem` (`.running()`), `DockSeparator`, `FileIcon` and `Window`, `WindowToolbar`; and `NSBrowserColumn` and `NSBrowserCell` for the columns of an `NSBrowser`.
 C12: `import AppKit`, `import Cocoa` and `import AppKitClassic` MUST select the pack (the first import that names a pack wins, R-EVAL-011.C3).
+C13: In the pack a `Form` with `.formStyle(.grouped)` MUST be drawn as a System Settings pane: each section a rounded box on the window background under its title, its rows divided by hairlines, each row's label leading and its control (switch, slider, pop-up button, stepper) trailing; a source list's sections without a title MUST stand apart by a gap.
+C14: In the pack a labelled pop-up button in a row MUST show its label before it, sized to its choice unless given a width; `.labelsHidden()` MUST hide a pop-up button's, date picker's, text field's or toggle's label; a check box MUST stand beside its label; and a row of a `List` that is a view of its own (a struct) MUST show the selection when `.selected()` is given to it.
+C15: Text in the pack's examples MUST keep at least 3:1 contrast against its ground in light and dark, except placeholders, the greyed title and toolbar of a window behind and text the mockup colours itself; to that end the tertiary text is 45 % black (42 % white in dark), a source list's section titles 48 % black, and the success colour light #248a3d (Apple's increased-contrast green).
 V1: The same mockup in `appkit-classic` and in `swiftui` at `desktop` shows Sonoma's window and controls in the first and macOS 26's in the second.

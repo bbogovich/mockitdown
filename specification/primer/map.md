@@ -188,7 +188,7 @@ R-PACK-036 | requirements | active | 0.23.17 r3 | PACK.5 | Xerox Alto pack
 R-PACK-037 | requirements | active | 0.23.19 r3 | PACK.5 | PERQ pack
 R-PACK-038 | requirements | active | 0.23.21 r3 | PACK.5 | Visi On pack
 R-PACK-039 | requirements | active | 0.23.23 r3 | PACK.5 | Sun NeWS pack
-R-PACK-040 | requirements | active | 0.25.13 r1 | PACK.5 | Classic AppKit pack
+R-PACK-040 | requirements | active | 0.25.14 r2 | PACK.5 | Classic AppKit pack
 R-PACK-041 | requirements | active | 0.25.0 r0 | PACK.5 | Mac Catalyst pack
 R-PACK-042 | requirements | active | 0.25.0 r0 | PACK.5 | Fluent UI React v9 pack
 R-PACK-043 | requirements | active | 0.25.0 r0 | PACK.5 | Ionic pack
