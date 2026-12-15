@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.23
+spec_version: 0.25.24
 status: draft
 updated: 2026-12-15
 page_id: PACK.5
@@ -2379,15 +2379,16 @@ Built in one issue, the last of SRC-31, which also brings the roadmap page up to
 
 **R-PACK-046.TC-1 — The pack, automated**
 
-1. `FlutterPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+1. `FlutterPackTests` (`python/tests/test_flutter.py`): the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
    and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
-   WCAG 2.2 AA in light and dark where a clause asks it.
+   WCAG 2.2 AA in light and dark where a clause asks it; the colours Flutter's
+   Cupertino widgets set short of it are left out by name. A `Switch` beside a `CupertinoSwitch` keeps its own drawing (V1).
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
    every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Mobile group directly after `ionic` (R-PACK-008.TC-1), the
    example site has its page, and the roadmap page no longer lists it.
-3. Browser test, light and dark: `flutter-cupertino` shows the parts its clause names, in the pack's tokens, requests nothing from
+3. Browser test (`flutter.spec.mjs`), light and dark: `flutter-cupertino` shows the parts its clause names, in the pack's tokens, requests nothing from
    the network and does not overflow; the conformance case `flutter-cupertino` exists and both variants match it.
-4. The roadmap page lists no shipped pack and keeps its three hidden links.
+4. `RoadmapPageTests`: the roadmap page says there is no candidate and how a site adds a pack of its own, lists no shipped pack and keeps its three hidden links.
 
 **R-PACK-046.TC-2 — The pack's examples**
 
@@ -2406,10 +2407,10 @@ citing the clause).
 | | Statement |
 |---|---|
 | C1 | The pack `flutter` MUST extend `android` and imitate Flutter's Material 3 and Cupertino widgets, with `framework` naming "Flutter · Material 3 and Cupertino", and the import modules `Flutter`, `FlutterMaterial` and `FlutterCupertino`, listed in the Mobile group. |
-| C2 | Its default device MUST be `phone` with chrome `android`; the device form `phone-ios` (393 × 852, chrome `ios`), which its `sizes` adds, MUST draw the same Material widgets in an iPhone's frame, as Flutter does: the widget, not the platform, decides the look. |
-| C3 | The pack MUST be thin: it adds Flutter's widget names over the inherited roles and drawing, and its own rules only where Flutter's widget looks different from Compose's; its Material tokens MUST be the inherited ones but for the default seed colour scheme of Flutter. |
-| C4 | The Material widgets it names MUST be at least those whose name differs from the inherited element's: `AppBar`, `SliverAppBar`, `Drawer`, `NavigationDrawer`, `BottomNavigationBar`, `TabBar`, `TabBarView`, `ListView`, `GridView`, `ListTile`, `SwitchListTile`, `CheckboxListTile`, `RadioListTile`, `ExpansionTile`, `FilledButton`, `TextFormField`, `DropdownMenu`, `DropdownButton`, `SegmentedButton`, `ActionChip`, `ChoiceChip`, `CircleAvatar`, `SnackBar`, `MaterialBanner`, `SimpleDialog`, `BottomSheet`, `Stepper`, `DataTable`, `PopupMenuButton`, `SearchAnchor`, `Padding`, `Center`, `SizedBox`, `Expanded`, `Wrap`, `Stack` (layers its children, as Flutter's does) and `Container`. |
-| C5 | The Cupertino widgets MUST be at least `CupertinoPageScaffold`, `CupertinoNavigationBar`, `CupertinoSliverNavigationBar`, `CupertinoTabScaffold`, `CupertinoTabBar`, `CupertinoButton`, `CupertinoTextField`, `CupertinoSearchTextField`, `CupertinoSwitch`, `CupertinoSlider`, `CupertinoSlidingSegmentedControl`, `CupertinoListSection`, `CupertinoListTile`, `CupertinoAlertDialog`, `CupertinoActionSheet`, `CupertinoPicker`, `CupertinoDatePicker`, `CupertinoContextMenu` and `CupertinoActivityIndicator`, drawn as iOS draws them in either device form, their rules shared with `swiftui` through partials (R-PACK-018.C9). |
+| C2 | Its default device MUST be `phone` with chrome `android`; the device form `phone-ios` (393 × 852, chrome `ios`), which its `sizes` adds, MUST draw the same Material widgets in an iPhone's frame, as Flutter does: the widget, not the platform, decides the look; only the `AppBar`'s title is centred there beside fewer than two actions, and `centerTitle:` places it on either form. |
+| C3 | The pack MUST be thin: it adds Flutter's widget names over the inherited roles and drawing, and its own rules only where Flutter's widget looks different from Compose's; its Material tokens MUST be the inherited ones but for the default seed colour scheme of Flutter (`Colors.deepPurple`) and the tertiary and green text, a step darker in light for WCAG 2.2 AA; the Cupertino widgets read iOS's system colours from tokens of their own. |
+| C4 | The Material widgets it names MUST be at least those whose name differs from the inherited element's: `AppBar`, `SliverAppBar`, `Drawer`, `NavigationDrawer`, `BottomNavigationBar`, `TabBar`, `TabBarView`, `ListView`, `GridView`, `ListTile`, `SwitchListTile`, `CheckboxListTile`, `RadioListTile`, `ExpansionTile`, `FilledButton`, `TextFormField`, `DropdownMenu`, `DropdownButton`, `SegmentedButton`, `ActionChip`, `ChoiceChip`, `CircleAvatar`, `SnackBar`, `MaterialBanner`, `SimpleDialog`, `BottomSheet`, `Stepper`, `DataTable`, `PopupMenuButton`, `SearchAnchor`, `Padding`, `Center`, `SizedBox`, `Expanded`, `Wrap`, `Stack` (layers its children, as Flutter's does) and `Container`; a `Stepper` given a value and no steps stays the core's number stepper (R-EVAL-004.C13). |
+| C5 | The Cupertino widgets MUST be at least `CupertinoPageScaffold`, `CupertinoNavigationBar`, `CupertinoSliverNavigationBar`, `CupertinoTabScaffold`, `CupertinoTabBar`, `CupertinoButton`, `CupertinoTextField`, `CupertinoSearchTextField`, `CupertinoSwitch`, `CupertinoSlider`, `CupertinoSlidingSegmentedControl`, `CupertinoListSection`, `CupertinoListTile`, `CupertinoAlertDialog`, `CupertinoActionSheet`, `CupertinoPicker`, `CupertinoDatePicker`, `CupertinoContextMenu` and `CupertinoActivityIndicator`, drawn as iOS draws them in either device form, their rules shared with `swiftui` through partials (R-PACK-018.C9), which in this pack draw only the elements named `Cupertino…`. |
 | C6 | The gallery MUST show the pack's own examples before the shared ones, each a pattern with `"packs": ["flutter"]`: `flutter-counter` (the counter application every new Flutter project starts as, with its own invented text), `flutter-material` (a podcast app at `phone`) and `flutter-cupertino` (a reminders app of Cupertino widgets at `phone-ios`); the example-site page MUST show the last two. |
 | C7 | The pack MUST declare a `trademarks` notice naming Flutter with the marks it inherits from `android`, every new element whose generic sample would show nothing of its job MUST have a `sample`, and the conformance corpus MUST hold the case `flutter-cupertino`. |
 | C8 | When it ships, the example site's roadmap page MUST list no pack that has shipped; while there is no further candidate it MUST say so and how a site adds a pack of its own, and MUST keep its links to the hidden packs. |
@@ -2621,6 +2622,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.24 | 2026-12-15 | as built (#182): the AppBar's title centred on iOS, the tertiary and green text a step darker, the number stepper kept, the partial's reach; the tests named |
 | 0.25.23 | 2026-12-15 | as built (#181): C7 names the form's parts and the core controls drawn as Mantine's, C4 DatePicker and weeks from Monday; TC-2 names its tests |
 | 0.25.22 | 2026-12-15 | as built (#180): TC-1 names its tests, Mantine's own contrast shortfalls, the palettes, radii, sizes and the error state it checks, and V1 |
 | 0.25.21 | 2026-12-15 | as built (#179): C7 names the checkout's and the settings page's parts and the core controls drawn as Chakra's; TC-2 names its tests |
@@ -2635,7 +2637,6 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.25.8 | 2026-12-14 | as built (#162): the dither keeps the picture's tone, its levels evenly spaced or not, and draws a level unmixed |
 | 0.25.5 | 2026-12-14 | as built (#159): the room beside the command bar's names gives way, and a button too wide for its column ends in an ellipsis (C7, C8) |
 | 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
-| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
@@ -2682,6 +2683,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.23 | 2026-12-15 | as built (#181): C7 names the form's parts and the core controls drawn as Mantine's, C4 DatePicker and weeks from Monday; TC-2 names its tests |
 | 0.25.22 | 2026-12-15 | as built (#180): TC-1 names its tests, Mantine's own contrast shortfalls, the palettes, radii, sizes and the error state it checks, and V1 |
 | 0.25.21 | 2026-12-15 | as built (#179): C7 names the checkout's and the settings page's parts and the core controls drawn as Chakra's; TC-2 names its tests |
 | 0.25.20 | 2026-12-15 | as built (#178): TC-1 names its tests, the shortfalls it names and the checks of palettes, variants and sizes; it verifies V1 too |
@@ -2695,7 +2697,6 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.25.8 | 2026-12-14 | as built (#162): the dither keeps the picture's tone, its levels evenly spaced or not, and draws a level unmixed |
 | 0.25.5 | 2026-12-14 | as built (#159): the room beside the command bar's names gives way, and a button too wide for its column ends in an ellipsis (C7, C8) |
 | 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
-| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |

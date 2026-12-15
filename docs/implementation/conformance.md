@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.174
+impl_version: 0.3.175
 status: draft
 updated: 2026-12-15
 page_id: IMPL.CONF
@@ -177,3 +177,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.152 | 2026-12-14 | Audit: the areas without a case count (`gen_conformance.py --list` counts them); the `period-` area; `OPTION_KEYS` in `conformance_cases/model.py` |
 | 0.3.159 | 2026-12-14 | 118 cases of every dithering pack regenerated, their picture filters keeping the picture's tone (826 cases) (#162) |
 | 0.3.174 | 2026-12-15 | `eval-number-stepper`; `pack-mantine-own-*` regenerated with `DatePicker` (898 cases) (#181) |
+| 0.3.175 | 2026-12-15 | `pack-flutter`, `pack-flutter-own-1` to `-7`, `flutter-cupertino` (907 cases) (#182) |

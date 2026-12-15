@@ -30,7 +30,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-LANG-007 | Calls, modifier chains and closures | 0.10.0 | 0.13.24 | 2026-11-28 | #45 |
 | R-MDX-002 | Extension options | 0.12.10 | 0.19.12 | 2026-11-29 | #75 |
 | R-MDX-003 | Fence attributes | 0.12.10 | 0.19.15 | 2026-11-29 | #78 |
-| R-PACK-002 | pack.json keys | 0.17.3 | 0.25.10 | 2026-12-14 | #168 |
+| R-PACK-002 | pack.json keys | 0.25.15 | 0.25.18 | 2026-12-15 | #176 |
 | R-PACK-012 | Pack reference gallery and site sections | 0.17.0 | 0.19.17 | 2026-11-29 | #79 |
 | R-PACK-013 | Element samples | 0.8.4 | 0.12.11 | 2026-11-25 | #10 |
 | R-PACK-015 | SwiftUI presentations and navigation | 0.8.9 | 0.12.12 | 2026-11-25 | #13 |
@@ -58,7 +58,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-WEB-003 | Development server | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
 | R-WEB-004 | Pack gallery test page | 0.17.3 | 0.19.17 | 2026-11-28 | #107 |
 
-## Not started (27)
+## Not started (20)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -78,19 +78,12 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-005 | Pack selection | — | 0.10.8 |  |  |
 | R-PACK-006 | Design tokens | — | 0.10.8 |  |  |
 | R-PACK-007 | Pack stylesheet rules | — | 0.10.8 |  |  |
-| R-PACK-040 | Classic AppKit pack | — | 0.25.0 |  |  |
-| R-PACK-041 | Mac Catalyst pack | — | 0.25.0 |  |  |
-| R-PACK-042 | Fluent UI React v9 pack | — | 0.25.0 |  |  |
-| R-PACK-043 | Ionic pack | — | 0.25.0 |  |  |
-| R-PACK-044 | Chakra UI v3 pack | — | 0.25.0 |  |  |
-| R-PACK-045 | Mantine pack | — | 0.25.0 |  |  |
-| R-PACK-046 | Flutter pack | — | 0.25.0 |  |  |
 | R-REND-004 | Modifier rendering | — | 0.2.0 |  |  |
 | R-REND-005 | Text content and inline Markdown | — | 0.10.7 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.10.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 
-## Implemented (93)
+## Implemented (100)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -129,9 +122,9 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-EDIT-008 | Commands: duplicate, clipboard, move and multi-select | 0.14.4 | 0.14.4 | 2026-11-28 | #88 |
 | R-EVAL-001 | Evaluation always completes | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-EVAL-002 | What a block renders | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
-| R-EVAL-004 | Binding element arguments | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
+| R-EVAL-004 | Binding element arguments | 0.25.23 | 0.25.23 | 2026-12-15 | #181 |
 | R-EVAL-008 | Values and operators | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
-| R-EVAL-011 | Tolerance for pasted SwiftUI | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
+| R-EVAL-011 | Tolerance for pasted SwiftUI | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
 | R-IMP-001 | File imports load components | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-IMP-006 | Module imports are not file imports | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-LANG-003 | Module structure | 0.12.0 | 0.12.0 | 2026-11-29 | #77 |
@@ -143,7 +136,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-005 | Build log and strict mode | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
-| R-PACK-003 | Pack inheritance | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
+| R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
 | R-PACK-008 | Shipped packs | 0.25.5 | 0.25.5 | 2026-12-14 | #159 |
 | R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
@@ -159,6 +152,13 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-037 | PERQ pack | 0.23.19 | 0.23.19 | 2026-12-14 | #147 |
 | R-PACK-038 | Visi On pack | 0.23.21 | 0.23.21 | 2026-12-14 | #149 |
 | R-PACK-039 | Sun NeWS pack | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
+| R-PACK-040 | Classic AppKit pack | 0.25.14 | 0.25.14 | 2026-12-14 | #172 |
+| R-PACK-041 | Mac Catalyst pack | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
+| R-PACK-042 | Fluent UI React v9 pack | 0.25.17 | 0.25.17 | 2026-12-14 | #175 |
+| R-PACK-043 | Ionic pack | 0.25.19 | 0.25.19 | 2026-12-15 | #177 |
+| R-PACK-044 | Chakra UI v3 pack | 0.25.21 | 0.25.21 | 2026-12-15 | #179 |
+| R-PACK-045 | Mantine pack | 0.25.23 | 0.25.23 | 2026-12-15 | #181 |
+| R-PACK-046 | Flutter pack | 0.25.24 | 0.25.24 | 2026-12-15 | #182 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
@@ -168,7 +168,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-011 | Non-standard component roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-012 | Charts | 0.8.3 | 0.8.3 | 2026-11-25 | #9 |
 | R-REND-013 | Rows without overlap | 0.15.2 | 0.15.2 | 2026-11-28 | #102 |
-| R-REND-014 | Shape framing | 0.25.7 | 0.25.7 | 2026-12-14 | #161 |
+| R-REND-014 | Shape framing | 0.25.22 | 0.25.22 | 2026-12-15 | #180 |
 | R-REPO-002 | Shared assets are the single source | 0.23.12 | 0.23.12 | 2026-12-14 | #140 |
 | R-REPO-003 | The Python variant after the move | 0.17.3 | 0.17.3 | 2026-11-28 | #107 |
 | R-TOOL-001 | The editable view: mockitdown-editor | 0.13.4 | 0.13.4 | 2026-11-28 | #25 |

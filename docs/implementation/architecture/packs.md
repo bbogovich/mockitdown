@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.173
+impl_version: 0.3.175
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -1600,6 +1600,11 @@ another pack can import; it has [its own page](chakra.md).
 Mantine 9's default theme with its fourteen ten-shade palettes; Tabler icons copied unchanged under the MIT licence, in a
 partial another pack can import; it has [its own page](mantine.md).
 
+## Flutter — `shared/packs/flutter/` (R-PACK-046)
+
+Flutter's widget names over `android`, with the Cupertino widgets drawn through the partial `cupertino.css` it shares with
+`swiftui`; it has [its own page](flutter.md).
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -1692,3 +1697,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.169 | 2026-12-15 | Ionic: the `ionic` pack in its two modes, on [its own page](ionic.md); `formIdioms` and an idiom drawn at the device's own form (R-PACK-043, R-PACK-002, #176) |
 | 0.3.171 | 2026-12-15 | Chakra UI: the `chakra` pack, on [its own page](chakra.md) (R-PACK-044, #178) |
 | 0.3.173 | 2026-12-15 | Mantine: the `mantine` pack, on [its own page](mantine.md) (R-PACK-045, #180) |
+| 0.3.175 | 2026-12-15 | Flutter: the `flutter` pack, on [its own page](flutter.md); the iOS controls of `swiftui` moved into the partial `cupertino.css` (R-PACK-046, #182) |
