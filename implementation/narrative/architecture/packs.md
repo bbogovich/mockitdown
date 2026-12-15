@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.179
+impl_version: 0.3.180
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -910,6 +910,23 @@ In `pack.css` and `pack.json` of `android`, inherited by `flutter`:
 
 Still below AA, as they were: orange, yellow, mint, cyan, blue and gray as text on a light surface. Tests: IT-100.
 
+## The shared examples in every pack (R-PACK-008.C45, #188)
+
+In `shared/packs/base/pack.css`, so every pack inherits it:
+
+| Part | How |
+|---|---|
+| A plot's growth | `max-height` of 1.3 times `--mkd-plot-h` ([Rendering](render.md), R-REND-012.C5) |
+| `.mkd-schedule__event[data-short="true"]` | a wrapping row whose 40-point row gap pushes a time that does not fit out of the box; `safe center` keeps the title's top in. Its selector outweighs the packs' event padding |
+| `.mkd-split[data-columns="3"]` on a phone | only the first column, at full width, unless a column has an inline width. The figure's `data-device` is asked too, since a frame in an idiom's own form (Mac Catalyst) does not name the phone |
+| `.mkd-steps`, horizontal | a step shrinks to its longest word and wraps its title under the marker; connectors at least 8 points |
+| A part with an inline `max-width` in a core `VStack` | `width: 100%` and automatic margins by `data-align`; all in `:where`, so a pack's rule wins. A stretched box at its limit would otherwise stay at the leading edge |
+
+`ionic`, `carbon`, `slds`, `mantine`, `chakra`, `vuetify`, `angular-material`, `mui` and `prime` place their own step
+markers for both forms; an `IonCard` has `width: auto`. The examples themselves changed too: `dashboard` has its three
+charts in an adaptive `LazyVGrid` (at least 310 points a card), `admin-console` a chart drawn 540 wide. A pack that
+styles one of these parts is checked by IT-101 in all the examples.
+
 ## GNOME itself — `shared/packs/gtk/` (R-PACK-008.C41, ADR-16.D5)
 
 `gtk` imitates GTK 4 and libadwaita widgets for app mockups; since #127 it also draws GNOME 48 and 49 themselves for its
@@ -1726,3 +1743,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.176 | 2026-12-15 | `swiftui` at `watch` closer to watchOS 26: prominent buttons in the tint, the back button and toolbar items as glass circles, `.containerBackground`, the page indicator's track, the collapsed split view, gauges in complications and `WatchFace` `.infograph` (R-DEV-011, #184) |
 | 0.3.177 | 2026-12-15 | `catalyst`: `UIDatePicker` as the date field in the Mac idiom, `UIButton` `.gray` and `.tinted` with fills of their own; `formVariants` for date pickers (R-PACK-041, #185) |
 | 0.3.179 | 2026-12-15 | `android`: readable coloured and destructive buttons, darker `fg-3` and green, a sheet's content 24 points from its sides (R-PACK-008.C44, #187) |
+| 0.3.180 | 2026-12-15 | The shared examples in every pack: the limit on a plot's growth, short events, one column of three on a phone, wrapping steps, limited parts placed by their stack (R-PACK-008.C45, #188) |

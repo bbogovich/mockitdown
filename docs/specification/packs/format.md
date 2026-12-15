@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.25.28
+spec_version: 0.26.1
 status: draft
 updated: 2026-12-15
 page_id: PACK.1
@@ -397,6 +397,12 @@ nothing is degraded (ADR-25.C2); every person, message, place and web page is in
 Material draws such an action outlined, and the pack does so when the author colours the label. A sheet's title stands
 24 points from its sides and its content follows it; list rows have insets of their own and reach the sides, so that
 their pressed state and their dividers do.
+
+**The shared examples (C45).** Every pack draws these six, so they are put right in the base pack and in the examples
+themselves. A plot is drawn in one logical size and scaled, text included, so a wide card made its labels huge; 1.3 is
+as far as they still look like labels. Half an hour is too low for two lines. Three columns do not fit a phone, whose
+own systems show the first; an author who gives the columns widths has decided otherwise. A `maxWidth` narrows a part
+that fills its stack, and the stack's alignment then says where it stands, as in SwiftUI.
 
 **GNOME (C41).** The examples follow GNOME 48 and 49, which the pack's controls imitate. GNOME has no desktop icons and no
 taskbar: a session starts in the Activities overview, so that is the full desktop, with the file manager's window on the
@@ -900,6 +906,16 @@ Automated, grown by each pack issue that builds a system's examples:
    switch, slider, check box and full-width button are 24 points from its sides, its divider and list rows 0, the switch 8 below the field, also for a
    stack given to `.sheet(isPresented:)`, where the author's own padding stays, also in wider letters (C44).
 
+24. The shared examples (C45): `SharedExampleMarkupTests` (`python/tests/test_shapes_charts.py`) and "plots and short
+   events" (`typescript/tests/unit/render.test.ts`): a chart's plot names its height, and an event under an hour, but
+   not one of a whole hour in a day of ten or twelve, is marked short. `typescript/tests/browser/shared-examples.spec.mjs`
+   in every pack showing the example: no chart of `dashboard` and `admin-console` is drawn above 1.3 or below 0.45 times
+   its size, and the charts of `dashboard` fill one row of a screen wider than 1100 points; no event of `calendar`
+   draws its time over its title or cuts the title's height; at `phone`, `list-detail` shows one column and, like
+   `wizard`, neither reaches past the screen nor cuts its content, all four step titles shown; the card of `sign-in`
+   stands in the middle at its own device, `desktop` and `phone`. `calendar` and `wizard` also in wider letters.
+   In `base`, a limited card follows a leading, trailing or default stack, and a chart with a frame height fills it.
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -1003,6 +1019,7 @@ screenshots and the KDE logo of Wikimedia Commons, and the screenshot of KMail o
 | C42 | The `kde-plasma` pack MUST show four examples of its own showing KDE Plasma 6 itself (the version the pack imitates), compared with the Plasma 6.4.5, Dolphin and Kate screenshots of Wikimedia Commons and KDE's own screenshot of KMail, each a pattern of `shared/patterns/` with `"packs": ["kde-plasma"]`, device `wide` (1440 × 900), chrome `none` and a title starting "KDE Plasma: ", each a `PlasmaDesktop` with the home folder and the Trash at its top left and the 44-point `FloatingPanel` 8 points off the left, right and bottom edges (the `KickoffButton`; the `TaskButton`s of System Settings, Discover, Dolphin, Kate and KMail, `.running` or `.active` with a line along their top; the `SystemTray`, the `PanelClock` and the `ShowDesktopButton`): `kde-plasma-desktop`, `Kickoff` open over the panel's left end (the user, the search field, eleven categories, the favourites in a grid of four columns, and Applications, Places, Sleep, Hibernate, Restart and Shut Down along its bottom) beside Dolphin on Home, inactive because Kickoff has the focus; `kde-plasma-running`, Kate active in front of Dolphin and KMail; `kde-plasma-kate`, Kate (its menus and tool bar, the tool views' buttons at the left, the documents' tabs, the path, the highlighted source and the status bar); and `kde-plasma-kmail`, KMail (the favourite folders, the folder tree with its unread counts, the search field, the message list and a message with its headers). A `BreezeWindow` with `.variant(.inactive)` MUST have its title and tool bar in the window's colour and its title and buttons grey. The wallpaper MUST be drawn by the stylesheet, after Plasma 6.4's default: a blue spring binding, over red in light and violet in dark. The launcher MUST show the Plasma logo, as Plasma ships it, in the current text colour; the pack MUST also draw the KDE logo, for `kde.logo` and `KdeLogo`, and none of the four examples shows it. Its own icons are named `kde.` and a name of their own, or `plasma.logo`; `kde` and `plasma` keep the shared generic icon. It declares no period (ADR-25.C2), and the Breeze elements, the other icons and the shared examples MUST look as they did before; the pack's example-site page shows the desktop and the running applications, and the conformance corpus holds a case `kde-plasma-screen` rendering `kde-plasma-desktop`. In a `BreezeWindow`'s `StatusBar` the 7 points beside each `Text` MUST give way before any of its text is cut, so that a wider font than Noto Sans leaves every item of Kate's status bar inside its window. |
 | C43 | mockitdown MUST also ship the packs `appkit-classic` (R-PACK-040), `catalyst` (R-PACK-041), `fluent-web` (R-PACK-042), `ionic` (R-PACK-043), `chakra` (R-PACK-044), `mantine` (R-PACK-045) and `flutter` (R-PACK-046), each as its own requirement says; the Desktop group MUST list `appkit-classic` and `catalyst` directly after `fluent`, and the Web group `fluent-web`, `chakra` and `mantine` directly after `atlassian`. |
 | C44 | The `android` pack MUST keep its text readable and its sheets spaced, light and dark: every text of its gallery examples at WCAG 2.2 AA, and its third text colour and green, as text, at 4.5:1 or more on every light Material surface; an enabled filled button whose text is given a named colour of its own MUST be drawn outlined on a clear ground, except where that colour is white or the button has a background of its own; a destructive filled or tonal button in a dialog's actions MUST keep its own text colour on its ground; the content of a bottom sheet MUST keep 24 points from the sheet's sides, 8 points between two parts of its body that are not rows, while list rows, lists, dividers, tabs and accordions reach the sides; a stack presented as a sheet with padding of its own keeps that. `flutter` inherits all of it, but draws an alert's buttons as text buttons. |
+| C45 | In every shipped pack that shows them, light and dark, the shared examples `dashboard`, `admin-console`, `calendar`, `list-detail`, `wizard` and `sign-in` MUST stay readable and on their screen: a chart without an author's height, other than a sparkline, MUST be drawn at most 1.3 times its logical size, in the middle of a wider card; a `Schedule` event shorter than an hour MUST draw its title and time on one line, the title whole in height, and drop the time when the line has no room for it; on a `phone`, a split view of three columns without widths of the author's MUST show its first column alone, at full width; horizontal `Steps` too wide for their place MUST draw their titles under the markers instead of reaching past the screen; and a card, field, list or other filling part that `.frame(maxWidth:)` limits MUST stand in a core `VStack` where the stack's alignment puts it, in the middle unless it is leading or trailing. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -1508,6 +1525,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.28 | 2026-12-15 | as built (#187): android's readable text, coloured and destructive buttons and the sides of a sheet's content (C44, TC-2) |
 | 0.25.18 | 2026-12-15 | as built (#176): C1 and C12 the key formIdioms, an idiom drawn at the device's own form (null); TC-1 names its test |
 | 0.25.15 | 2026-12-14 | as built (#173): C1 and C12 to C14 the keys idioms, idiom, variantNames and windowToolbar; C9 a size null drops the parent's form; TC-1 names their test; as built (#173): C7 a figure carries the class of every pack in its lineage below the root, so a child's figures take its parent's scoped rules; TC-1 names the test |
@@ -1585,6 +1603,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.28 | 2026-12-15 | as built (#187): android's readable text, coloured and destructive buttons and the sides of a sheet's content (C44, TC-2) |
 | 0.25.18 | 2026-12-15 | as built (#176): C1 and C12 the key formIdioms, an idiom drawn at the device's own form (null); TC-1 names its test |
 | 0.25.15 | 2026-12-14 | as built (#173): C1 and C12 to C14 the keys idioms, idiom, variantNames and windowToolbar; C9 a size null drops the parent's form; TC-1 names their test; as built (#173): C7 a figure carries the class of every pack in its lineage below the root, so a child's figures take its parent's scoped rules; TC-1 names the test |
 | 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |

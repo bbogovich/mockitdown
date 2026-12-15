@@ -2,7 +2,7 @@
 title: Role catalogue
 spec_version: 0.1.0
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: REF.2
 ---
 
@@ -110,7 +110,7 @@ search field in an app bar). The table is generated from the renderer.
 | `radio` | `RadioButton` | `checked`, `isOn`, `label`, `selected`, `title`, `value` | `dot`, `label` | `checked` |
 | `radiogroup` | `RadioGroup` | `active`, `choices`, `content`, `current`, `items`, `label`, `options`, `segments`, `selected`, `selection`, `text`, `title`, `value` | `dot`, `items`, `label` | `checked`, `el` |
 | `rating` | `Rating` | `count`, `label`, `max`, `maxValue`, `rating`, `value` | `label`, `star` | `fill` |
-| `schedule` | `Schedule` | `columns`, `days`, `endHour`, `events`, `now`, `startHour`, `today` | `day`, `dayhead`, `days`, `event`, `event-time`, `event-title`, `hourlist`, `hours`, `now`, `slots` | — |
+| `schedule` | `Schedule` | `columns`, `days`, `endHour`, `events`, `now`, `startHour`, `today` | `day`, `dayhead`, `days`, `event`, `event-time`, `event-title`, `hourlist`, `hours`, `now`, `slots` | `short` |
 | `scroll` | `ScrollView` | `axes`, `axis` | — | `axis` |
 | `section` | `Section` | `actions`, `description`, `footer`, `header`, `label`, `title`, `trailing` | `actions`, `body`, `footer`, `header`, `title` | `context` |
 | `segmented` | `SegmentedControl` | `active`, `choices`, `content`, `current`, `items`, `label`, `options`, `segments`, `selected`, `selection`, `text`, `title`, `value` | `item`, `items`, `label` | — |
@@ -181,3 +181,4 @@ timelineitem, gantt, schedule, kbd, skeleton, swatches, canvas, media, emptystat
 | 0.19.25 | 2026-11-29 | As built (#116): the `button` role also reads `accessibilityLabel`, the text an icon-only button's icon falls back to in a period pack (R-PACK-031.C9), first exercised by the `nextstep` conformance cases |
 | 0.23.5 | 2026-12-14 | As built (#125): the `label` role also reads `badge` and draws the part `badge`, as it always has; first exercised in the corpus by the home screen case swiftui-home-screen |
 | 0.25.16 | 2026-12-14 | As built (#174): the `listitem` role writes `data-status` from `status` or `highlight`, as it always has; first exercised in the corpus by the `fluent-web` Persona (`presence:` → `status`) |
+| 0.26.1 | 2026-12-15 | As built (#188): the `schedule` role writes `data-short` on an event shorter than an hour (R-PACK-008.C45); a chart's `svg` part names its logical height in `--mkd-plot-h` |

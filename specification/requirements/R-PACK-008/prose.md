@@ -163,6 +163,12 @@ Material draws such an action outlined, and the pack does so when the author col
 24 points from its sides and its content follows it; list rows have insets of their own and reach the sides, so that
 their pressed state and their dividers do.
 
+**The shared examples (C45).** Every pack draws these six, so they are put right in the base pack and in the examples
+themselves. A plot is drawn in one logical size and scaled, text included, so a wide card made its labels huge; 1.3 is
+as far as they still look like labels. Half an hour is too low for two lines. Three columns do not fit a phone, whose
+own systems show the first; an author who gives the columns widths has decided otherwise. A `maxWidth` narrows a part
+that fills its stack, and the stack's alignment then says where it stands, as in SwiftUI.
+
 **GNOME (C41).** The examples follow GNOME 48 and 49, which the pack's controls imitate. GNOME has no desktop icons and no
 taskbar: a session starts in the Activities overview, so that is the full desktop, with the file manager's window on the
 first workspace and the dash below; outside it only the top bar and the windows are left, which the example with running

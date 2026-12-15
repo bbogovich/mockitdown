@@ -156,7 +156,7 @@ R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.10.8 r1 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.10.8 r1 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.25.28 r53 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.26.1 r54 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.8.1 r1 | PACK.1 | Argument aliases
@@ -168,7 +168,7 @@ R-PACK-016 | requirements | active | 0.23.4 r12 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
 R-PACK-018 | requirements | active | 0.24.6 r7 | PACK.4 | Stylesheet partials
 R-PACK-019 | requirements | active | 0.23.1 r9 | PACK.5 | Amiga Workbench pack
-R-PACK-020 | requirements | active | 0.23.1 r9 | PACK.5 | Windows 1.0 in its default colours
+R-PACK-020 | requirements | active | 0.26.1 r10 | PACK.5 | Windows 1.0 in its default colours
 R-PACK-021 | requirements | active | 0.23.1 r10 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
 R-PACK-022 | requirements | active | 0.23.1 r7 | PACK.5 | Atari ST GEM pack
 R-PACK-023 | requirements | active | 0.23.1 r7 | PACK.5 | GEOS pack
@@ -208,7 +208,7 @@ R-REND-008 | requirements | active | 0.12.10 r2 | REND.1 | Unknown elements and 
 R-REND-009 | requirements | active | 0.10.7 r1 | REND.1 | Presentations and navigation composition
 R-REND-010 | requirements | active | 0.2.0 r0 | REND.1 | Elements table and source disclosure
 R-REND-011 | requirements | active | 0.12.10 r1 | REND.2 | Non-standard component roles
-R-REND-012 | requirements | active | 0.8.3 r2 | REND.2 | Charts
+R-REND-012 | requirements | active | 0.26.1 r3 | REND.2 | Charts
 R-REND-013 | requirements | active | 0.15.2 r4 | REND.1 | Rows without overlap
 R-REND-014 | requirements | active | 0.25.22 r6 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.12.11 r3 | REPO.1 | Repository layout

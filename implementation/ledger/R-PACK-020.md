@@ -2,9 +2,9 @@
 requirement: R-PACK-020
 title: Windows 1.0 in its default colours
 status: implemented
-version: 0.17.2
-date: 2026-11-29
-issue: 109
+version: 0.26.1
+date: 2026-12-15
+issue: 188
 ---
 
 # R-PACK-020 — Windows 1.0 in its default colours
@@ -13,6 +13,7 @@ issue: 109
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.1 | 2026-12-15 | implemented | #188 | C12: an event shorter than an hour on one line, from the base pack; no change to the pack (#188) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.17.2 | 2026-11-29 | implemented | #109 | win1-desktop (the MS-DOS Executive) and win1-running (Write and Paint, Executive and Notepad iconised) examples on the gallery and the example site; the shared examples in Windows 1.0 forms: wrapping menu bars, an inverted selected NavItem, unsqueezed calendar events, solid chart areas, Stat figures inside their boxes; the executive glyph (C11, C12) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.14.6 | 2026-11-28 | implemented | #106 | win1's colours at the standard EGA levels (#ffff55, #5555ff, #ffffff, #ff5555, #55ffff, #55ff55) | [Packs](../narrative/architecture/packs.md) |
 | 0.14.6 | 2026-11-28 | implemented | #64 | as built at 0.14.6: the correction of #64 (C5 frame window chrome, C9 the example named, C10 win1-screen generated) describes the code | [Packs](../narrative/architecture/packs.md), [Conformance corpus](../narrative/conformance.md), [Testing](../narrative/testing.md) |

@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44, C45]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -460,6 +460,16 @@ Automated, grown by each pack issue that builds a system's examples:
    of those buttons and of an alert with destructive filled, text and tonal buttons are at AA; a sheet's text, field,
    switch, slider, check box and full-width button are 24 points from its sides, its divider and list rows 0, the switch 8 below the field, also for a
    stack given to `.sheet(isPresented:)`, where the author's own padding stays, also in wider letters (C44).
+
+24. The shared examples (C45): `SharedExampleMarkupTests` (`python/tests/test_shapes_charts.py`) and "plots and short
+   events" (`typescript/tests/unit/render.test.ts`): a chart's plot names its height, and an event under an hour, but
+   not one of a whole hour in a day of ten or twelve, is marked short. `typescript/tests/browser/shared-examples.spec.mjs`
+   in every pack showing the example: no chart of `dashboard` and `admin-console` is drawn above 1.3 or below 0.45 times
+   its size, and the charts of `dashboard` fill one row of a screen wider than 1100 points; no event of `calendar`
+   draws its time over its title or cuts the title's height; at `phone`, `list-detail` shows one column and, like
+   `wizard`, neither reaches past the screen nor cuts its content, all four step titles shown; the card of `sign-in`
+   stands in the middle at its own device, `desktop` and `phone`. `calendar` and `wizard` also in wider letters.
+   In `base`, a limited card follows a leading, trailing or default stack, and a chart with a frame height fills it.
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and

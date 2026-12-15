@@ -1,8 +1,8 @@
 ---
 title: Rendering
-impl_version: 0.3.159
+impl_version: 0.3.180
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: IMPL.REND
 ---
 
@@ -267,6 +267,10 @@ axes or grid with no data. `r_chart` warns `"<Element> has no data"` with code `
 `has_data` is false. A bubble's radius is `17 * sqrt(size / max size)`, so areas are proportional
 (C10). Candle bodies carry `class="mkd-chart__candle"`.
 
+The svg names its logical height, `style="--mkd-plot-h:200"`, and `base`'s `pack.css` limits it to 1.3 times that
+(`max-height`, C5): a wider card keeps the plot in its middle and the labels near their own size. Not for a sparkline,
+nor for a chart with an inline height, which fills that height.
+
 ## SwiftUI control markup — `r_select`, `r_datepicker`, `r_progress`, `r_toolbar`, `r_list` (R-PACK-014)
 
 Both renderers (`render/roles/*.py`, `typescript/src/core/render/roles/*.ts`) add markup keyed on the
@@ -402,3 +406,4 @@ rounds gives back the byte. Until #162 the levels were written to four decimals 
 | 0.3.157 | 2026-12-14 | A shape is drawn at its frame's length below the 8-point minimum (R-REND-014.C9, #160) |
 | 0.3.158 | 2026-12-14 | The children of a `Group` stand as the stack's own, layered in a `ZStack` (R-REND-014.C10, #161) |
 | 0.3.159 | 2026-12-14 | Picture filters keep the picture's tone: the spread table (`_spread`, `spread`), per-channel tile thresholds and levels written to read back exactly; `_steps`, `stepsOf`, `num` and `BAYER_URI` gone (R-PACK-031.C12, C13, #162) |
+| 0.3.180 | 2026-12-15 | Charts: the svg names its height in `--mkd-plot-h`, by which the base pack limits its growth (R-REND-012.C5); `r_schedule` marks an event under an hour `data-short` (R-PACK-008.C45, #188) |
