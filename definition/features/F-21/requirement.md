@@ -11,6 +11,7 @@ hash: 43496a58b2df
 family: design-tools
 source: [SRC-12]
 requires: [F-16]
+pins: [definition@0.25.1]
 ---
 
 G1: A visual editor must change a mockup without rewriting it, so that the author's formatting, comments and data-driven constructs survive every edit and the code stays a reviewable, diffable text.

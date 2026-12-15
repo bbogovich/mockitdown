@@ -1,8 +1,8 @@
 ---
 title: "Features: rendering and integration"
-def_version: 0.24.0
+def_version: 0.25.1
 status: approved
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: FEAT.2
 ---
 
@@ -111,6 +111,8 @@ extension added to the pages that need it.
 
 ### F-12 — Diagnostics and strict builds
 
+**Requires:** F-2, F-16
+
 **Problem.** A mockup that silently renders wrongly is worse than none.
 
 **Change.** One bad element never hides the rest: every stage collects located diagnostics. The
@@ -216,6 +218,7 @@ to, including elements inside dialogs and other overlays.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.1 | 2026-12-15 | definition audit (#199): F-3 element range now 142 to 322 (flutter) and SwiftUI platforms listed; F-10 C7 names the other packs' own device forms; missing requires added to F-5, F-6, F-12, F-16 |
 | 0.24.0 | 2026-12-14 | watchOS, visionOS and tvOS device forms of the SwiftUI pack (SRC-31): C7, AC5 |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C5 seven header tabs, Designer second |
 | 0.12.0 | 2026-11-27 | Definition audit (#80): AC9 added for C9 |
@@ -227,6 +230,7 @@ to, including elements inside dialogs and other overlays.
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Header tabs for Demo, Definition, Specification, Implementation and Reference; per-pack element gallery; retro pages in chronological order |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.24.0 | 2026-12-14 | watchOS, visionOS and tvOS device forms of the SwiftUI pack (SRC-31): C7, AC5 |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C5 seven header tabs, Designer second |
 | 0.12.0 | 2026-11-27 | Definition audit (#80): AC9 added for C9 |
 | 0.11.1 | 2026-11-27 | definition audit (#80): missing requires / family and order; definition audit (#80): requires F-3, F-18; AC8 makes C7 observable |

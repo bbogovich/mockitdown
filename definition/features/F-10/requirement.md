@@ -2,14 +2,14 @@
 id: F-10
 title: Devices, frames and chrome
 status: active
-version: 0.24.0
-rev: 2
+version: 0.25.1
+rev: 3
 page: FEAT.2
 slot: features
 order: 3
 family: rendering
 source: [SRC-2, SRC-3, SRC-9, SRC-31]
-hash: 657e54940d29
+hash: 80791592854c
 ---
 
 G1: A mockup must show the screen at the size and in the window or device frame the user will see.
@@ -24,5 +24,5 @@ C5: A desktop mockup in a pack whose platform has a global menu bar (SwiftUI on 
 C6: Packs for frameworks that span phone, tablet and desktop (SwiftUI) draw each form in its platform's chrome: iOS status bar and home indicator on a phone, the iPadOS status bar (and, for a windowed app, the window controls) on a tablet, and a macOS window with its toolbar on a desktop.
 AC3: A SwiftUI mockup at `device="desktop"` with the menu bar turned on shows the Apple menu, the application name in bold, the application's menus and the clock; a menu marked open shows its items with keyboard shortcuts, separators, submenu arrows and disabled items.
 AC4: The same SwiftUI source renders at `phone`, `tablet` and `desktop` in iOS, iPadOS and macOS chrome respectively.
-C7: A pack can add device forms of its own; the SwiftUI pack adds an Apple Watch, a visionOS window and an Apple TV screen, each in its platform's chrome, with the same elements drawn as that platform draws them (platters, glass and ornaments, the focused item).
+C7: A pack can add device forms of its own (Ionic adds `phone-android`, Flutter `phone-ios`, and the retro packs their `window`, `dialog` or `screen` forms); the SwiftUI pack adds an Apple Watch, a visionOS window and an Apple TV screen, each in its platform's chrome, with the same elements drawn as that platform draws them (platters, glass and ornaments, the focused item).
 AC5: The same SwiftUI source renders at `watch`, `vision` and `tv` in watchOS, visionOS and tvOS form, and those three are offered only for packs that define them.

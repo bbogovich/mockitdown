@@ -2,14 +2,15 @@
 id: F-12
 title: Diagnostics and strict builds
 status: active
-version: 0.9.0
-rev: 1
+version: 0.25.1
+rev: 2
 page: FEAT.2
 slot: features
 order: 5
 family: rendering
 source: [SRC-3, SRC-12]
-hash: 2dc6c0fccd67
+requires: [F-2, F-16]
+hash: 7fe932a3888b
 ---
 
 G1: Authors must learn quickly and precisely what is wrong with a mockup, and continuous integration must be able to refuse a broken one.

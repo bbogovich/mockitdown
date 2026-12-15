@@ -11,7 +11,7 @@ family: rendering
 source: [SRC-2]
 hash: 991ff34a505c
 requires: [F-3]
-pins: [definition@0.23.1]
+pins: [definition@0.25.1]
 ---
 
 G1: Applications ship light and dark modes, and documentation sites have their own light/dark toggle; mockups must show both and fit the page.

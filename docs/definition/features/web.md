@@ -16,7 +16,7 @@ repository's shared assets (SRC-8). Authoring and documentation-site rendering a
 
 ### F-16 — Shared language and packs for the Python and web variants
 
-**Requires:** F-10
+**Requires:** F-3, F-10
 
 **Problem.** The web components were to be a separate project, but they need the same CSS and the same packs as the Python library; two copies would drift apart (SRC-8).
 

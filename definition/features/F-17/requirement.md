@@ -11,6 +11,7 @@ hash: 656547104525
 family: web
 source: [SRC-8, SRC-18]
 requires: [F-16]
+pins: [definition@0.25.1]
 ---
 
 G1: Web applications need to show mockitdown mockups inside their own pages without a documentation build.

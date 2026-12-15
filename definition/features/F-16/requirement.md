@@ -2,15 +2,15 @@
 id: F-16
 title: Shared language and packs for the Python and web variants
 status: active
-version: 0.9.0
-rev: 1
+version: 0.25.1
+rev: 2
 page: FEAT.3
 slot: features
 order: 1
-hash: eae30e23ae52
+hash: 81f79d03f82b
 family: platform
 source: [SRC-8, SRC-12]
-requires: [F-10]
+requires: [F-3, F-10]
 ---
 
 G1: Mockups must look and mean the same whether a Markdown site or a web application renders them, so the language and the packs are maintained once for both.

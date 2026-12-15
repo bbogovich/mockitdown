@@ -2,14 +2,14 @@
 id: F-3
 title: Framework design packs
 status: active
-version: 0.25.0
-rev: 14
+version: 0.25.1
+rev: 15
 page: FEAT.1
 slot: features
 order: 3
 family: authoring
 source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23, SRC-26, SRC-28, SRC-29, SRC-30, SRC-31, SRC-32]
-hash: 637689708439
+hash: c83e17705453
 requires: [F-2, F-10]
 refs: [R-PACK-009, R-PACK-018]
 ---
@@ -18,7 +18,7 @@ G1: A mockup must look like the framework the final application is built with, s
 C1: A design pack provides the element vocabulary, design tokens, device chrome and stylesheet of one UI framework.
 C2: Packs are shipped for a neutral wireframe, a hand-drawn wireframe sketch, SwiftUI, Jetpack Compose (Android, Material 3), Windows with Fluent design (WinUI 3), GTK 4 (libadwaita), Qt 6 Widgets, Avalonia UI, KDE Plasma, Material UI (current major version), Angular Material, SAPUI5 (Fiori), Bootstrap, shadcn/ui, Ant Design, Tailwind Catalyst, IBM Carbon, GitHub Primer, Vuetify, PrimeVue / PrimeNG, the Salesforce Lightning Design System 2 and the Atlassian Design System; C20 and C21 name those added later.
 C3: Each framework pack offers the framework's native component names (for example Fluent's `InfoBar`) in addition to the portable core vocabulary shared by all packs.
-C4: Every pack offers the whole core vocabulary of the `base` pack (134 elements, R-PACK-009), each element drawn in the pack's own style or, where the pack defines none, inherited from `base`; a pack also declares its own elements, its framework's native components and variants, so that a framework pack offers between 142 and 275 elements in all, of which 8 (the sketch pack) to 154 are its own. Packs are grouped as the example site and the gallery list them: Core, Wireframe, Desktop, Web, Mobile and Retro.
+C4: Every pack offers the whole core vocabulary of the `base` pack (134 elements, R-PACK-009), each element drawn in the pack's own style or, where the pack defines none, inherited from `base`; a pack also declares its own elements, its framework's native components and variants, so that a framework pack offers between 142 and 322 elements in all, of which 8 (the sketch pack) to 154 are its own. Packs are grouped as the example site and the gallery list them: Core, Wireframe, Desktop, Web, Mobile and Retro.
 C5: The pack is chosen per mockup by a fence attribute, by an `import <Module>` line in the block, by the `@Screen(pack:)` directive, or by the site's default.
 C6: Further frameworks can be added as packs without changing the notation; the example site's roadmap page lists the recommended next ones while there are any, and never one that has shipped.
 AC1: The same block written with core elements renders in every shipped pack, each time in that framework's visual style.
@@ -27,7 +27,7 @@ AC3: `import SwiftUI` at the top of a block selects the SwiftUI pack.
 AC11: In every shipped pack's Reference page (`shared/reference/<pack>.json`) all 134 `base` elements are listed and render without a diagnostic, and the elements the pack declares itself are marked as its own; the pack's total and own element counts are shown on that page.
 N2: The rule that stylesheet rules shared by packs are written once is a specification matter (R-PACK-018.C9 and C10), not part of the definition.
 N1: "Packs" were called "kits" in the prototype (base, swift, fiori).
-C7: The SwiftUI pack follows Apple's current platform design (iOS 26, iPadOS 26, macOS 26) for each style it offers, so that each `.…Style(…)` variant looks like the native style rather than a relabelled default.
+C7: The SwiftUI pack follows Apple's current platform design (iOS 26, iPadOS 26, macOS 26, watchOS 26, visionOS 26, tvOS 26) for each style it offers, so that each `.…Style(…)` variant looks like the native style rather than a relabelled default.
 AC4: Every variant of the SwiftUI pack's ControlGroup, DatePicker, Form, Gauge, List, Picker, TabView and Toggle, and its Alert, ConfirmationDialog, NavigationSplitView, Popover, Sheet and Tab, renders with the structure of the native SwiftUI style it names, as the pack's tests check it (for example a graphical DatePicker shows a month calendar, a wheel Picker its columns and selection band, a ring Gauge its ring, a grouped Form its inset sections) and differently from the same element in its default style.
 C8: Retro packs are shipped for the historic graphical interfaces, ordered by the year they appeared: Engelbart's NLS, Xerox Star, Apple Lisa, the black-and-white Macintosh, Windows 1.0, Windows 2.x, the Apple IIgs GS/OS Finder, NeXTSTEP, Windows 3.1.1, Windows 95, Mac OS 9, Solaris CDE, Mac OS X Aqua, Windows XP and Windows Vista.
 C9: Science-fiction interfaces (a Star Trek LCARS console, a green-screen phosphor terminal, a hologram display) are shipped as easter-egg packs: they work wherever they are named but are left out of every pack list, so a reader finds them only through the documentation's hidden pages and the gallery's home page.

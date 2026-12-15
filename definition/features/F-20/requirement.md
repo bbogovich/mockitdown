@@ -12,6 +12,7 @@ family: design-tools
 source: [SRC-8, SRC-12, SRC-15, SRC-18, SRC-21]
 requires: [F-18, F-19]
 refs: [F-19]
+pins: [definition@0.25.0]
 ---
 
 G1: A design usually needs several screens side by side, and each must be identifiable when design and specification tools import it.

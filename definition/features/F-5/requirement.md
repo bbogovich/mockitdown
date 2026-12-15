@@ -2,14 +2,16 @@
 id: F-5
 title: Embedded external assets
 status: active
-version: 0.2.0
-rev: 0
+version: 0.25.1
+rev: 1
 page: FEAT.1
 slot: features
 order: 5
 family: authoring
 source: [SRC-2]
-hash: 1805962b1059
+requires: [F-2]
+hash: b2197dc18365
+pins: [definition@0.25.0]
 ---
 
 G1: Mockups need real imagery — photos, logos, avatars, maps — referenced from the site's files or the web.
