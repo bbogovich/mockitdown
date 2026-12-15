@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.177
+impl_version: 0.3.179
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -897,6 +897,19 @@ The gallery examples, all with `packs: ["android"]` and device `phone`: `android
 `python/examples/site/docs/packs/android.md` shows the home screen and the overview after its introduction. Tests: IT-75,
 IT-78.
 
+### Readable text and sheets (R-PACK-008.C44, #187)
+
+In `pack.css` and `pack.json` of `android`, inherited by `flutter`:
+
+| Part | How |
+|---|---|
+| Tokens, light | `fg-3` `#67626c` and `color-green` `#137333`, at AA on every surface up to `surface-container-highest` and on `surface-variant` |
+| A filled button with a colour of its own | matched by its inline `--mkd-current:var(--mkd-…)`, so a literal (`.white`, a hex value) never matches; clear ground and an `outline` line. Not when disabled, with a `background` or named `Cupertino…` |
+| An alert's destructive button | the error text colour is for text, outlined and `primary` / `secondary` buttons; a filled or tonal one keeps the text colour of its ground |
+| A sheet's content | 24 points of side padding on `.mkd-dialog__body` and on a stack in `.mkd-presented` without padding of its own; list rows, lists, forms, dividers, tabs, accordions and a scroll of rows take it back with a margin of -24, also inside one nested stack. Padding, not margins, so that a full-width button keeps its width |
+
+Still below AA, as they were: orange, yellow, mint, cyan, blue and gray as text on a light surface. Tests: IT-100.
+
 ## GNOME itself — `shared/packs/gtk/` (R-PACK-008.C41, ADR-16.D5)
 
 `gtk` imitates GTK 4 and libadwaita widgets for app mockups; since #127 it also draws GNOME 48 and 49 themselves for its
@@ -1712,3 +1725,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.175 | 2026-12-15 | Flutter: the `flutter` pack, on [its own page](flutter.md); the iOS controls of `swiftui` moved into the partial `cupertino.css` (R-PACK-046, #182) |
 | 0.3.176 | 2026-12-15 | `swiftui` at `watch` closer to watchOS 26: prominent buttons in the tint, the back button and toolbar items as glass circles, `.containerBackground`, the page indicator's track, the collapsed split view, gauges in complications and `WatchFace` `.infograph` (R-DEV-011, #184) |
 | 0.3.177 | 2026-12-15 | `catalyst`: `UIDatePicker` as the date field in the Mac idiom, `UIButton` `.gray` and `.tinted` with fills of their own; `formVariants` for date pickers (R-PACK-041, #185) |
+| 0.3.179 | 2026-12-15 | `android`: readable coloured and destructive buttons, darker `fg-3` and green, a sheet's content 24 points from its sides (R-PACK-008.C44, #187) |

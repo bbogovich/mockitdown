@@ -137,7 +137,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
-| R-PACK-008 | Shipped packs | 0.25.5 | 0.25.5 | 2026-12-14 | #159 |
+| R-PACK-008 | Shipped packs | 0.25.28 | 0.25.28 | 2026-12-15 | #187 |
 | R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
@@ -158,7 +158,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-043 | Ionic pack | 0.25.27 | 0.25.27 | 2026-12-15 | #186 |
 | R-PACK-044 | Chakra UI v3 pack | 0.25.21 | 0.25.21 | 2026-12-15 | #179 |
 | R-PACK-045 | Mantine pack | 0.25.23 | 0.25.23 | 2026-12-15 | #181 |
-| R-PACK-046 | Flutter pack | 0.25.24 | 0.25.24 | 2026-12-15 | #182 |
+| R-PACK-046 | Flutter pack | 0.25.28 | 0.25.28 | 2026-12-15 | #187 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |

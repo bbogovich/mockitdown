@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.27
+spec_version: 0.25.28
 status: draft
 updated: 2026-12-15
 page_id: PACK.5
@@ -2417,7 +2417,7 @@ citing the clause).
 |---|---|
 | C1 | The pack `flutter` MUST extend `android` and imitate Flutter's Material 3 and Cupertino widgets, with `framework` naming "Flutter · Material 3 and Cupertino", and the import modules `Flutter`, `FlutterMaterial` and `FlutterCupertino`, listed in the Mobile group. |
 | C2 | Its default device MUST be `phone` with chrome `android`; the device form `phone-ios` (393 × 852, chrome `ios`), which its `sizes` adds, MUST draw the same Material widgets in an iPhone's frame, as Flutter does: the widget, not the platform, decides the look; only the `AppBar`'s title is centred there beside fewer than two actions, and `centerTitle:` places it on either form. |
-| C3 | The pack MUST be thin: it adds Flutter's widget names over the inherited roles and drawing, and its own rules only where Flutter's widget looks different from Compose's; its Material tokens MUST be the inherited ones but for the default seed colour scheme of Flutter (`Colors.deepPurple`) and the tertiary and green text, a step darker in light for WCAG 2.2 AA; the Cupertino widgets read iOS's system colours from tokens of their own. |
+| C3 | The pack MUST be thin: it adds Flutter's widget names over the inherited roles and drawing, and its own rules only where Flutter's widget looks different from Compose's; its Material tokens MUST be the inherited ones but for the default seed colour scheme of Flutter (`Colors.deepPurple`); the Cupertino widgets read iOS's system colours from tokens of their own. |
 | C4 | The Material widgets it names MUST be at least those whose name differs from the inherited element's: `AppBar`, `SliverAppBar`, `Drawer`, `NavigationDrawer`, `BottomNavigationBar`, `TabBar`, `TabBarView`, `ListView`, `GridView`, `ListTile`, `SwitchListTile`, `CheckboxListTile`, `RadioListTile`, `ExpansionTile`, `FilledButton`, `TextFormField`, `DropdownMenu`, `DropdownButton`, `SegmentedButton`, `ActionChip`, `ChoiceChip`, `CircleAvatar`, `SnackBar`, `MaterialBanner`, `SimpleDialog`, `BottomSheet`, `Stepper`, `DataTable`, `PopupMenuButton`, `SearchAnchor`, `Padding`, `Center`, `SizedBox`, `Expanded`, `Wrap`, `Stack` (layers its children, as Flutter's does) and `Container`; a `Stepper` given a value and no steps stays the core's number stepper (R-EVAL-004.C13). |
 | C5 | The Cupertino widgets MUST be at least `CupertinoPageScaffold`, `CupertinoNavigationBar`, `CupertinoSliverNavigationBar`, `CupertinoTabScaffold`, `CupertinoTabBar`, `CupertinoButton`, `CupertinoTextField`, `CupertinoSearchTextField`, `CupertinoSwitch`, `CupertinoSlider`, `CupertinoSlidingSegmentedControl`, `CupertinoListSection`, `CupertinoListTile`, `CupertinoAlertDialog`, `CupertinoActionSheet`, `CupertinoPicker`, `CupertinoDatePicker`, `CupertinoContextMenu` and `CupertinoActivityIndicator`, drawn as iOS draws them in either device form, their rules shared with `swiftui` through partials (R-PACK-018.C9), which in this pack draw only the elements named `Cupertino…`. |
 | C6 | The gallery MUST show the pack's own examples before the shared ones, each a pattern with `"packs": ["flutter"]`: `flutter-counter` (the counter application every new Flutter project starts as, with its own invented text), `flutter-material` (a podcast app at `phone`) and `flutter-cupertino` (a reminders app of Cupertino widgets at `phone-ios`); the example-site page MUST show the last two. |
@@ -2631,6 +2631,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.28 | 2026-12-15 | as built (#187): the tertiary and green text are android's now, at AA there (C3) |
 | 0.25.27 | 2026-12-15 | as built (#186): the core's text fields, pickers, cards and lists drawn as Ionic's; text in a named colour has a readable ink |
 | 0.25.26 | 2026-12-15 | as built (#185): C3 a UIDatePicker of style .compact or .wheels is the Mac's date field in the Mac idiom; C4 UIButton .gray and .tinted keep their own fills instead of being drawn as .bordered; TC-1 steps 5 and 6 |
 | 0.25.24 | 2026-12-15 | as built (#182): the AppBar's title centred on iOS, the tertiary and green text a step darker, the number stepper kept, the partial's reach; the tests named |
@@ -2694,6 +2695,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.27 | 2026-12-15 | as built (#186): the core's text fields, pickers, cards and lists drawn as Ionic's; text in a named colour has a readable ink |
 | 0.25.26 | 2026-12-15 | as built (#185): C3 a UIDatePicker of style .compact or .wheels is the Mac's date field in the Mac idiom; C4 UIButton .gray and .tinted keep their own fills instead of being drawn as .bordered; TC-1 steps 5 and 6 |
 | 0.25.24 | 2026-12-15 | as built (#182): the AppBar's title centred on iOS, the tertiary and green text a step darker, the number stepper kept, the partial's reach; the tests named |
 | 0.25.23 | 2026-12-15 | as built (#181): C7 names the form's parts and the core controls drawn as Mantine's, C4 DatePicker and weeks from Monday; TC-2 names its tests |

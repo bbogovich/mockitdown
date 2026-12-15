@@ -1,6 +1,6 @@
 ---
 title: Flutter (flutter)
-impl_version: 0.3.175
+impl_version: 0.3.179
 status: draft
 updated: 2026-12-15
 page_id: IMPL.FLUTTER
@@ -51,7 +51,6 @@ Where a Cupertino rule must outweigh one of android's, its selector starts `.mkd
 | Tokens | Value |
 |---|---|
 | `primary` … `outline-variant`, `surface*`, `inverse-*` and the core tokens over them | the scheme `ColorScheme.fromSeed(seedColor: Colors.deepPurple)` gives, light and dark; a token equal to android's is not repeated |
-| `fg-3`, `color-green` (light) | `#6f6a74`, `#187a34`: a step darker than android's, for AA |
 | `switch-on`, `switch-off`, `fill-3`, `segment-sel` | iOS's values, for the partial |
 | `ios-*` | `CupertinoColors` and the Cupertino widgets' own colours, light and dark; an element named `Cupertino…` puts them in place of `fg`, `fg-2`, `fg-3` and the named colours |
 
@@ -76,8 +75,8 @@ a context menu.
 | `SnackBar`, `MaterialBanner`, `SimpleDialog`, `Drawer` | full width at the foot unless floating; a low surface with its actions below; rows without buttons; 304 points |
 
 **Kept apart from Flutter on purpose**: a coming step's circle is drawn in the on-surface variant, since Flutter's 38 %
-is unreadable. A filled `Button` whose text has a colour of its own is outlined so that the colour reads, an alert's
-buttons are text buttons, and the controls in a sheet have 24-point margins, which the shared examples do not write. A `BottomSheet` always
+is unreadable. An alert's buttons are text buttons. The outlined button for a label with a colour of its own and the
+24-point sides of a sheet come from `android` ([Packs](packs.md), R-PACK-008.C44). A `BottomSheet` always
 shows its drag handle (Flutter's only with `showDragHandle: true`), since the gallery's tests ask every sheet for one.
 
 **Names the core has too** (`Stepper`, `Card`, `Row`, `TextField`, `AppBar`): the shared examples write them the core's
@@ -98,3 +97,4 @@ IT-99 (`python/tests/test_flutter.py`, `typescript/tests/browser/flutter.spec.mj
 | Version | Date | Change |
 |---|---|---|
 | 0.3.175 | 2026-12-15 | Page written: the flutter pack, its two forms, the shared Cupertino partial, tokens, differences from Compose, the roadmap page (#182) |
+| 0.3.179 | 2026-12-15 | The outlined coloured button, the sheet's sides, `fg-3` and green now come from `android` (#187) |

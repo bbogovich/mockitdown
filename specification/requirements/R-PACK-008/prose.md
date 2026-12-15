@@ -158,6 +158,11 @@ screen and leaves every other mockup alone. The Android robot hardly appears on 
 mockups that name the system, where `Icon("android")` was the generic app icon before. The present has no period, so
 nothing is degraded (ADR-25.C2); every person, message, place and web page is invented (ADR-16.C2).
 
+**Android's text and sheets (C44).** A filled button is drawn in the primary colour, so a red label on it cannot be read;
+Material draws such an action outlined, and the pack does so when the author colours the label. A sheet's title stands
+24 points from its sides and its content follows it; list rows have insets of their own and reach the sides, so that
+their pressed state and their dividers do.
+
 **GNOME (C41).** The examples follow GNOME 48 and 49, which the pack's controls imitate. GNOME has no desktop icons and no
 taskbar: a session starts in the Activities overview, so that is the full desktop, with the file manager's window on the
 first workspace and the dash below; outside it only the top bar and the windows are left, which the example with running

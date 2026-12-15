@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -452,6 +452,14 @@ Automated, grown by each pack issue that builds a system's examples:
    Kate in front of Dolphin and KMail; Kate's status bar on one line inside the window under the source; KMail's unread
    messages in blue, the date under the status icon, and the message below the list. The test runs
    a second time in a Linux reader's wider letters (R-WEB-005.C7), with the same result (C10, C42).
+
+23. `android` (C44): `AndroidSystemTests.test_readable_text_colours`: the third text colour and green at 4.5:1 or more on
+   every light surface. `typescript/tests/browser/android.spec.mjs`, light and dark: every text of every gallery example
+   at AA; in `android` and `flutter`, a filled button with `.foregroundStyle(.red)`, `.accentColor` or `.secondary` is
+   outlined on a clear ground, one in white, with a background, disabled or destructive keeps its ground, and the texts
+   of those buttons and of an alert with destructive filled, text and tonal buttons are at AA; a sheet's text, field,
+   switch, slider, check box and full-width button are 24 points from its sides, its divider and list rows 0, the switch 8 below the field, also for a
+   stack given to `.sheet(isPresented:)`, where the author's own padding stays, also in wider letters (C44).
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
