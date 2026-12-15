@@ -49,6 +49,17 @@
 .mkd-pack-ionic .mkd-frame:has(> .mkd-screen .mkd-tabs[data-placement="bottom"]) > .mkd-chrome--home { background: var(--mkd-tabbar-bg); }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] { letter-spacing: .01em; }
 .mkd-pack-ionic .mkd-link { color: var(--mkd-ion-primary); }
+/* Text an author colours with one of the core's names (.foregroundStyle(.green), which writes --mkd-current) is not an
+   Ionic component: it takes the hue's readable ink. Shapes, stars and fills keep the colour itself, Ionic's where it has
+   one, as does text on a fill in a named colour. */
+.mkd-pack-ionic [style*="--mkd-current:var(--mkd-"]:not(.mkd-shape, .mkd-rating, [style*="background:var(--mkd-color-"]) {
+  --mkd-color-red: var(--mkd-ink-red); --mkd-color-orange: var(--mkd-ink-orange); --mkd-color-yellow: var(--mkd-ink-yellow); --mkd-color-green: var(--mkd-ink-green);
+  --mkd-color-mint: var(--mkd-ink-mint); --mkd-color-teal: var(--mkd-ink-teal); --mkd-color-cyan: var(--mkd-ink-cyan); --mkd-color-blue: var(--mkd-ink-blue);
+  --mkd-color-indigo: var(--mkd-ink-indigo); --mkd-color-purple: var(--mkd-ink-purple); --mkd-color-pink: var(--mkd-ink-pink); --mkd-color-brown: var(--mkd-ink-brown);
+  --mkd-color-gray: var(--mkd-ink-gray); --mkd-success: var(--mkd-ink-green); --mkd-warning: var(--mkd-ink-yellow);
+}
+/* the change of a key figure, which the core colours itself */
+.mkd-pack-ionic .mkd-stat__change { --mkd-success: var(--mkd-ink-green); }
 
 /* ---------- app, page and content ---------- */
 .mkd-pack-ionic .mkd-screen > .mkd-vstack[data-el="IonApp"] { flex: 1 1 auto; min-height: 0; }
@@ -127,37 +138,52 @@
 /* ---------- lists and items: 44-point rows with an inset hairline (iOS), 48 points and a 1-point line (Material) ---------- */
 .mkd-pack-ionic .mkd-list[data-el="IonList"] { gap: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: var(--mkd-item-bg); box-shadow: none; }
 .mkd-pack-ionic .mkd-list[data-el="IonList"][data-emphasis="true"] { margin: 16px; border-radius: 10px; overflow: hidden; }
-.mkd-pack-ionic .mkd-listitem[data-el="IonItem"] { position: relative; min-height: 44px; gap: 16px; padding: 0 16px; border: 0; background: var(--mkd-item-bg); color: var(--mkd-fg); font-size: 16px; }
-.mkd-pack-ionic .mkd-listitem[data-el="IonItem"]::after { content: ""; position: absolute; left: 16px; right: 0; bottom: 0; height: 0.55px; background: var(--mkd-item-border); }
+.mkd-pack-ionic .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *) { position: relative; min-height: 44px; gap: 16px; padding: 0 16px; border: 0; background: var(--mkd-item-bg); color: var(--mkd-fg); font-size: 16px; }
+.mkd-pack-ionic .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *)::after { content: ""; position: absolute; left: 16px; right: 0; bottom: 0; height: 1px; background: var(--mkd-item-border); transform: scaleY(.55); transform-origin: bottom; }  /* scaled, not 0.55 high: that rounds to nothing on a 1x display */
 .mkd-pack-ionic .mkd-list[data-el="IonList"] > .mkd-listitem[data-el="IonItem"]:last-child::after,
 .mkd-pack-ionic .mkd-list[data-el="IonList"][data-kind="none"] .mkd-listitem[data-el="IonItem"]::after,
 .mkd-pack-ionic .mkd-listitem[data-el="IonItem"][data-kind="none"]::after { display: none; }
 .mkd-pack-ionic .mkd-list[data-el="IonList"]:not([data-emphasis="true"]):not([data-kind="none"]) > .mkd-listitem[data-el="IonItem"]:last-child::after,
 .mkd-pack-ionic .mkd-list[data-el="IonList"][data-kind="full"] .mkd-listitem[data-el="IonItem"]::after,
 .mkd-pack-ionic .mkd-listitem[data-el="IonItem"][data-kind="full"]::after { display: block; left: 0; }
-.mkd-pack-ionic .mkd-listitem[data-el="IonItem"] .mkd-listitem__title { font-size: 16px; }
-.mkd-pack-ionic .mkd-listitem[data-el="IonItem"] .mkd-listitem__subtitle { color: var(--mkd-fg-2); font-size: 14px; }
-.mkd-pack-ionic .mkd-listitem[data-el="IonItem"][data-lines="2"] { padding-top: 10px; padding-bottom: 10px; }
+.mkd-pack-ionic .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *) .mkd-listitem__title { font-size: 16px; }
+.mkd-pack-ionic .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *) .mkd-listitem__subtitle { color: var(--mkd-fg-2); font-size: 14px; }
+.mkd-pack-ionic .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *)[data-lines="2"] { padding-top: 10px; padding-bottom: 10px; }
 .mkd-pack-ionic .mkd-listitem[data-el="IonItem"] .mkd-listitem__detail { color: var(--mkd-note); font-size: 16px; }
-.mkd-pack-ionic .mkd-listitem[data-el="IonItem"] .mkd-listitem__chevron { color: var(--mkd-fg); opacity: .25; }
-.mkd-pack-ionic .mkd-listitem[data-el="IonItem"] .mkd-listitem__chevron .mkd-icon { width: 20px; height: 20px; }
-.mkd-pack-ionic .mkd-listitem[data-el="IonItem"] .mkd-listitem__leading .mkd-icon { width: 24px; height: 24px; color: var(--mkd-fg-2); }
+.mkd-pack-ionic .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *) .mkd-listitem__chevron { color: var(--mkd-fg); opacity: .25; }
+.mkd-pack-ionic .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *) .mkd-listitem__chevron .mkd-icon { width: 20px; height: 20px; }
+.mkd-pack-ionic .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *) .mkd-listitem__leading .mkd-icon { width: 24px; height: 24px; color: var(--mkd-fg-2); }
 .mkd-pack-ionic .mkd-listitem[data-el="IonItem"] .mkd-listitem__leading .mkd-symbol[data-color] .mkd-icon { color: var(--mkd-ion-c); }
-.mkd-pack-ionic .mkd-listitem[data-el="IonItem"][data-selected="true"] { background: color-mix(in srgb, var(--mkd-ion-primary) 12%, var(--mkd-item-bg)); }
+.mkd-pack-ionic .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *)[data-selected="true"] { background: color-mix(in srgb, var(--mkd-ion-primary) 12%, var(--mkd-item-bg)); }
 .mkd-pack-ionic .mkd-listitem[data-el="IonItem"][data-color] { background: var(--mkd-ion-c); color: var(--mkd-ion-c-on); }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-list[data-el="IonList"] { padding: 8px 0; }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-list[data-el="IonList"][data-emphasis="true"] { margin: 16px; padding: 8px 0; border-radius: 2px; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem[data-el="IonItem"] { min-height: 48px; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem[data-el="IonItem"]::after { height: 1px; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem[data-el="IonItem"]:has(> .mkd-listitem__leading) { gap: 32px; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem[data-el="IonItem"] .mkd-listitem__detail { font-size: 14px; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem[data-el="IonItem"][data-selected="true"] { background: color-mix(in srgb, var(--mkd-ion-primary) 14%, var(--mkd-item-bg)); color: var(--mkd-ion-primary); }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem[data-el="IonItem"][data-selected="true"] .mkd-listitem__leading .mkd-icon { color: var(--mkd-ion-primary); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *) { min-height: 48px; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *)::after { transform: none; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *):has(> .mkd-listitem__leading) { gap: 32px; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *) .mkd-listitem__detail { font-size: 14px; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *)[data-selected="true"] { background: color-mix(in srgb, var(--mkd-ion-primary) 14%, var(--mkd-item-bg)); color: var(--mkd-ion-primary); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *)[data-selected="true"] .mkd-listitem__leading .mkd-icon { color: var(--mkd-ion-primary); }
+/* the core's lists: Ionic's items in its list. The detail at a row's end stays readable (Ionic's own note is fainter than
+   AA in iOS); the last line runs the whole width; a view of one's own keeps some air; a heading is Ionic's item divider */
+.mkd-pack-ionic .mkd-list[data-el="List"] { background: var(--mkd-item-bg); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-list[data-el="List"] { padding: 8px 0; }
+.mkd-pack-ionic .mkd-list[data-el="List"] .mkd-listitem:last-child::after { left: 0; }
+.mkd-pack-ionic .mkd-list[data-el="List"] .mkd-listitem--wrap { padding-top: 6px; padding-bottom: 6px; }
+.mkd-pack-ionic .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *) .mkd-listitem__detail { font-size: 16px; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *) .mkd-listitem__detail { font-size: 14px; }
+.mkd-pack-ionic .mkd-list[data-el="List"] .mkd-listitem > .mkd-label { gap: 16px; }
+.mkd-pack-ionic .mkd-list[data-el="List"] .mkd-listitem > .mkd-label .mkd-label__icon .mkd-icon { width: 24px; height: 24px; color: var(--mkd-fg-2); }
+.mkd-pack-ionic .mkd-list[data-el="List"] .mkd-listitem > .mkd-label .mkd-label__badge { margin-left: auto; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-list[data-el="List"] .mkd-listitem > .mkd-label { gap: 32px; }
+.mkd-pack-ionic .mkd-frame[data-idiom] .mkd-listitem:is([data-el="ListItem"], [data-el="List"] *):has(> .mkd-listitem__leading > .mkd-avatar) { gap: 12px; }
+.mkd-pack-ionic .mkd-list[data-el="List"] .mkd-labeled { min-height: 44px; padding: 0 16px; border: 0; box-shadow: inset 0 -0.55px 0 var(--mkd-item-border); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-list[data-el="List"] .mkd-labeled { min-height: 48px; box-shadow: inset 0 -1px 0 var(--mkd-item-border); }
 
 .mkd-pack-ionic .mkd-text[data-el="IonListHeader"] { display: flex; align-items: flex-end; min-height: 40px; padding: 0 16px; color: var(--mkd-list-header); font-size: 22px; font-weight: 700; }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-text[data-el="IonListHeader"] { align-items: center; min-height: 45px; font-size: 14px; font-weight: 400; }
-.mkd-pack-ionic .mkd-text[data-el="IonItemDivider"] { display: flex; align-items: center; min-height: 28px; padding: 0 8px 0 16px; background: var(--mkd-surface-2); color: var(--mkd-fg); font-size: 17px; font-weight: 600; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-text[data-el="IonItemDivider"] { min-height: 30px; background: var(--mkd-bg); box-shadow: inset 0 -1px 0 var(--mkd-item-border); color: var(--mkd-fg-2); font-size: 14px; font-weight: 400; }
+.mkd-pack-ionic :is(.mkd-text[data-el="IonItemDivider"], .mkd-list[data-el="List"] .mkd-section__header) { display: flex; align-items: center; min-height: 28px; padding: 0 8px 0 16px; background: var(--mkd-surface-2); color: var(--mkd-fg); font-size: 17px; font-weight: 600; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] :is(.mkd-text[data-el="IonItemDivider"], .mkd-list[data-el="List"] .mkd-section__header) { min-height: 30px; background: var(--mkd-bg); box-shadow: inset 0 -1px 0 var(--mkd-item-border); color: var(--mkd-fg-2); font-size: 14px; font-weight: 400; }
 .mkd-pack-ionic .mkd-text[data-el="IonNote"] { color: var(--mkd-note); font-size: 14px; }
 .mkd-pack-ionic .mkd-text[data-el="IonLabel"] { font-size: 16px; }
 /* the shared calendar's event times: Ionic's secondary grey reads too faintly on an event's tint, so a step darker */
@@ -173,27 +199,43 @@
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-button[data-el="IonItemOption"] { min-height: 48px; font-size: 14px; font-weight: 500; text-transform: uppercase; }
 
 /* ---------- cards: 8-point corners and a soft shadow in iOS, 4 points and a raised edge in Material ---------- */
-.mkd-pack-ionic .mkd-card[data-el="IonCard"] { flex: none; gap: 0; margin: 24px 16px; padding: 0; border: 0; border-radius: 8px; background: var(--mkd-card-bg); color: var(--mkd-card-fg); box-shadow: 0 4px 16px rgb(0 0 0 / .12); font-size: 14px; overflow: hidden; }
+.mkd-pack-ionic .mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]), .mkd-pack-ionic .mkd-stat { padding: 0; border: 0; border-radius: 8px; background: var(--mkd-card-bg); color: var(--mkd-card-fg); box-shadow: 0 4px 16px rgb(0 0 0 / .12); }
+.mkd-pack-ionic .mkd-card[data-el="IonCard"] { flex: none; gap: 0; margin: 24px 16px; font-size: 14px; overflow: hidden; }
 .mkd-pack-ionic .mkd-card[data-el="IonCard"] > .mkd-card__header { flex-direction: column-reverse; align-items: flex-start; padding: 20px 20px 16px; }
-.mkd-pack-ionic .mkd-card[data-el="IonCard"] .mkd-card__title { color: var(--mkd-card-title); font-size: 28px; font-weight: 700; line-height: 1.2; }
-.mkd-pack-ionic .mkd-card[data-el="IonCard"] .mkd-card__subtitle { margin-bottom: 4px; color: var(--mkd-card-fg); font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
-.mkd-pack-ionic .mkd-card[data-el="IonCard"] .mkd-card__titles { display: flex; flex-direction: column-reverse; }
+.mkd-pack-ionic .mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]) .mkd-card__title { color: var(--mkd-card-title); font-size: 28px; font-weight: 700; line-height: 1.2; }
+.mkd-pack-ionic .mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]) .mkd-card__subtitle { margin-bottom: 4px; color: var(--mkd-card-fg); font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+.mkd-pack-ionic .mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]) .mkd-card__titles { display: flex; flex-direction: column-reverse; }
 .mkd-pack-ionic .mkd-card[data-el="IonCard"] > .mkd-card__body { gap: 0; padding: 0; }
-.mkd-pack-ionic .mkd-card[data-el="IonCard"] .mkd-card__media { border-radius: 0; }
+.mkd-pack-ionic .mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]) .mkd-card__media { border-radius: 0; }
 .mkd-pack-ionic .mkd-card[data-el="IonCard"] .mkd-listitem[data-el="IonItem"] { background: transparent; color: var(--mkd-card-title); }
 .mkd-pack-ionic .mkd-vstack[data-el="IonCardHeader"] { flex-direction: column-reverse; gap: 0; align-self: stretch; padding: 20px 20px 16px; }
 .mkd-pack-ionic .mkd-text[data-el="IonCardTitle"] { color: var(--mkd-card-title); font-size: 28px; font-weight: 700; line-height: 1.2; }
 .mkd-pack-ionic .mkd-text[data-el="IonCardSubtitle"] { margin-bottom: 4px; color: var(--mkd-card-fg); font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
 .mkd-pack-ionic .mkd-vstack[data-el="IonCardContent"] { align-self: stretch; padding: 20px; color: var(--mkd-card-fg); font-size: 16px; line-height: 1.4; }
 .mkd-pack-ionic .mkd-vstack[data-el="IonCardHeader"] + .mkd-vstack[data-el="IonCardContent"] { padding-top: 0; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-card[data-el="IonCard"] { margin: 10px; border-radius: 4px; box-shadow: 0 3px 1px -2px rgb(0 0 0 / .2), 0 2px 2px 0 rgb(0 0 0 / .14), 0 1px 5px 0 rgb(0 0 0 / .12); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] :is(.mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]), .mkd-stat, .mkd-kanbancard) { border-radius: 4px; box-shadow: 0 3px 1px -2px rgb(0 0 0 / .2), 0 2px 2px 0 rgb(0 0 0 / .14), 0 1px 5px 0 rgb(0 0 0 / .12); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-card[data-el="IonCard"] { margin: 10px; }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-card[data-el="IonCard"] > .mkd-card__header,
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-vstack[data-el="IonCardHeader"] { flex-direction: column; padding: 16px; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-card[data-el="IonCard"] .mkd-card__titles { flex-direction: column; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] :is(.mkd-card[data-el="IonCard"] .mkd-card__title, .mkd-text[data-el="IonCardTitle"]) { font-size: 20px; font-weight: 500; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] :is(.mkd-card[data-el="IonCard"] .mkd-card__subtitle, .mkd-text[data-el="IonCardSubtitle"]) { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]) .mkd-card__titles { flex-direction: column; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] :is(.mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]) .mkd-card__title, .mkd-text[data-el="IonCardTitle"]) { font-size: 20px; font-weight: 500; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] :is(.mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]) .mkd-card__subtitle, .mkd-text[data-el="IonCardSubtitle"]) { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-vstack[data-el="IonCardContent"] { padding: 13px 16px; font-size: 14px; }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-vstack[data-el="IonCardHeader"] + .mkd-vstack[data-el="IonCardContent"] { padding-top: 0; }
+/* the core's cards: the kit's surface, title and 20 points of padding (16 in Material), placed by the stack around them;
+   a card sharing its row with others has the width for a smaller title only */
+.mkd-pack-ionic .mkd-card:is([data-el="Card"], [data-el="GroupBox"]) > .mkd-card__header { padding: 20px 20px 16px; }
+.mkd-pack-ionic .mkd-card:is([data-el="Card"], [data-el="GroupBox"]) > .mkd-card__body { padding: 20px; }
+.mkd-pack-ionic .mkd-card:is([data-el="Card"], [data-el="GroupBox"]) > .mkd-card__header + .mkd-card__body { padding-top: 0; }
+.mkd-pack-ionic :is(.mkd-hstack, .mkd-grid) > .mkd-card:is([data-el="Card"], [data-el="GroupBox"]) .mkd-card__title { font-size: 20px; }
+.mkd-pack-ionic .mkd-card:is([data-el="Card"], [data-el="GroupBox"]) .mkd-list[data-el="List"], .mkd-pack-ionic .mkd-card:is([data-el="Card"], [data-el="GroupBox"]) .mkd-listitem:is([data-el="IonItem"], [data-el="ListItem"], [data-el="List"] *):not([data-selected="true"]) { background: transparent; color: var(--mkd-card-title); }
+.mkd-pack-ionic .mkd-card:is([data-el="Card"], [data-el="GroupBox"]) .mkd-timelineitem__title { color: var(--mkd-card-title); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-card:is([data-el="Card"], [data-el="GroupBox"]) > .mkd-card__header { padding: 16px; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-card:is([data-el="Card"], [data-el="GroupBox"]) > .mkd-card__body { padding: 16px; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-card:is([data-el="Card"], [data-el="GroupBox"]) > .mkd-card__header + .mkd-card__body { padding-top: 0; }
+.mkd-pack-ionic .mkd-stat { padding: 16px; }
+.mkd-pack-ionic .mkd-stat__value { color: var(--mkd-card-title); }
+.mkd-pack-ionic .mkd-kanbancard { border: 0; background: var(--mkd-bg); border-radius: 8px; box-shadow: 0 4px 16px rgb(0 0 0 / .12); }
 
 /* ---------- buttons: 14-point corners in iOS; Material's 4-point corners, capitals and raised fill ---------- */
 .mkd-pack-ionic .mkd-button[data-el="IonButton"] { gap: 6px; min-height: 49.6px; height: auto; margin: 4px 2px; padding: 13px 16px; border: 0; border-radius: 14px; background: var(--mkd-ion-c, var(--mkd-ion-primary)); color: var(--mkd-ion-c-on, var(--mkd-ion-primary-contrast)); box-shadow: none; font-size: 16px; font-weight: 500; letter-spacing: 0; }
@@ -224,6 +266,10 @@
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-button:is([data-el="Button"], [data-el="IconButton"], [data-el="MenuButton"]):is(:not([data-variant]), [data-variant="bordered"], [data-variant="borderedProminent"]):not(:is(.mkd-appbar, .mkd-navbar, .mkd-toolbar, .mkd-bottombar, .mkd-split__header) *) { border-radius: 4px; box-shadow: inset 0 0 0 2px currentColor; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-button:is([data-el="Button"], [data-el="IconButton"], [data-el="MenuButton"]):is(:not([data-variant]), [data-variant="bordered"], [data-variant="borderedProminent"]):not(:is(.mkd-appbar, .mkd-navbar, .mkd-toolbar, .mkd-bottombar, .mkd-split__header) *)[data-variant="borderedProminent"] { box-shadow: 0 3px 1px -2px rgb(0 0 0 / .2), 0 2px 2px 0 rgb(0 0 0 / .14), 0 1px 5px 0 rgb(0 0 0 / .12); }
 
+/* a menu's button in a bar is clear, as Ionic's buttons in a toolbar are */
+.mkd-pack-ionic .mkd-toolbar .mkd-button.mkd-menu__trigger { border-color: transparent; background: transparent; box-shadow: none; color: var(--mkd-ion-primary); font-weight: 500; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-toolbar .mkd-button.mkd-menu__trigger { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+
 /* ---------- floating action button: a 56-point primary circle ---------- */
 .mkd-pack-ionic .mkd-vstack[data-el="IonFab"] { position: absolute; z-index: 5; margin: 0; }
 .mkd-pack-ionic .mkd-vstack[data-el="IonFab"][data-position="bottom"] { bottom: 10px; }
@@ -238,35 +284,47 @@
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-fab:is([data-el="IonFabButton"], [data-el="FloatingActionButton"]) { box-shadow: 0 3px 5px -1px rgb(0 0 0 / .2), 0 6px 10px 0 rgb(0 0 0 / .14), 0 1px 18px 0 rgb(0 0 0 / .12); }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-fab:is([data-el="IonFabButton"], [data-el="FloatingActionButton"]) .mkd-icon { width: 24px; height: 24px; }
 
-/* ---------- inputs: the item's line under the text, a stacked label above it ---------- */
+/* ---------- inputs: the item's line under the text, a stacked label above it. The core's fields share the rules, but
+   start where the text around them does: Ionic's 16 points at the sides are the item's ---------- */
 .mkd-pack-ionic .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"]) { gap: 0; padding: 0 16px; background: var(--mkd-item-bg); }
-.mkd-pack-ionic .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"]) .mkd-field__label { color: var(--mkd-fg); font-size: 16px; }
-.mkd-pack-ionic .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"])[data-labelplacement="stacked"] .mkd-field__label { padding-top: 10px; font-size: 12px; }
-.mkd-pack-ionic .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"]) .mkd-field__control { min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: inset 0 -0.55px 0 var(--mkd-item-border); }
-.mkd-pack-ionic .mkd-field[data-el="IonTextarea"] .mkd-field__control { min-height: 88px; align-items: flex-start; padding-top: 10px; }
-.mkd-pack-ionic .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"]) .mkd-field__input { color: var(--mkd-fg); font-size: 16px; }
+.mkd-pack-ionic .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"], [data-el="TextField"], [data-el="SecureField"], [data-el="TextEditor"]) .mkd-field__label { color: var(--mkd-fg); font-size: 16px; }
+.mkd-pack-ionic .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"], [data-el="TextField"], [data-el="SecureField"], [data-el="TextEditor"])[data-labelplacement="stacked"] .mkd-field__label { padding-top: 10px; font-size: 12px; }
+.mkd-pack-ionic .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"], [data-el="TextField"], [data-el="SecureField"], [data-el="TextEditor"]) .mkd-field__control { min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: inset 0 -0.55px 0 var(--mkd-item-border); }
+.mkd-pack-ionic .mkd-field:is([data-el="IonTextarea"], [data-el="TextEditor"]) .mkd-field__control { min-height: 88px; align-items: flex-start; padding-top: 10px; }
+.mkd-pack-ionic .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"], [data-el="TextField"], [data-el="SecureField"], [data-el="TextEditor"]) .mkd-field__input { color: var(--mkd-fg); font-size: 16px; }
 .mkd-pack-ionic .mkd-field .mkd-field__input[data-placeholder="true"] { color: var(--mkd-fg); opacity: .6; }
 .mkd-pack-ionic .mkd-field .mkd-field__helper { color: var(--mkd-fg-2); font-size: 12px; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"]) .mkd-field__control { min-height: 56px; box-shadow: inset 0 -1px 0 var(--mkd-item-border); }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"])[data-state="focused"] .mkd-field__control { box-shadow: inset 0 -2px 0 var(--mkd-ion-primary); }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"])[data-state="focused"] .mkd-field__label { color: var(--mkd-ion-primary); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"], [data-el="TextField"], [data-el="SecureField"], [data-el="TextEditor"]) .mkd-field__control { min-height: 56px; box-shadow: inset 0 -1px 0 var(--mkd-item-border); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"], [data-el="TextField"], [data-el="SecureField"], [data-el="TextEditor"])[data-state="focused"] .mkd-field__control { box-shadow: inset 0 -2px 0 var(--mkd-ion-primary); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"], [data-el="TextField"], [data-el="SecureField"], [data-el="TextEditor"])[data-state="focused"] .mkd-field__label { color: var(--mkd-ion-primary); }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"])[data-variant="outline"] .mkd-field__control { padding: 0 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--mkd-md-checkbox-border); }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonInput"], [data-el="IonTextarea"])[data-variant="solid"] .mkd-field__control { padding: 0 16px; border-radius: 4px 4px 0 0; background: var(--mkd-surface-2); }
 
 /* the search bar: a grey rounded field in iOS, a raised white one in Material */
 .mkd-pack-ionic .mkd-field[data-el="IonSearchbar"] { align-self: stretch; padding: 12px; background: transparent; }
-.mkd-pack-ionic .mkd-field[data-el="IonSearchbar"] .mkd-field__control { min-height: 36px; padding: 0 8px 0 6px; gap: 4px; border: 0; border-radius: 10px; background: var(--mkd-searchbar-bg); box-shadow: none; }
-.mkd-pack-ionic .mkd-field[data-el="IonSearchbar"] .mkd-field__icon { color: var(--mkd-fg-2); }
-.mkd-pack-ionic .mkd-field[data-el="IonSearchbar"] .mkd-field__icon .mkd-icon { width: 21px; height: 21px; }
-.mkd-pack-ionic .mkd-field[data-el="IonSearchbar"] .mkd-field__input { font-size: 17px; }
+.mkd-pack-ionic .mkd-field:is([data-el="IonSearchbar"], [data-el="SearchField"]) .mkd-field__control { min-height: 36px; padding: 0 8px 0 6px; gap: 4px; border: 0; border-radius: 10px; background: var(--mkd-searchbar-bg); box-shadow: none; }
+.mkd-pack-ionic .mkd-field:is([data-el="IonSearchbar"], [data-el="SearchField"]) .mkd-field__icon { color: var(--mkd-fg-2); }
+.mkd-pack-ionic .mkd-field:is([data-el="IonSearchbar"], [data-el="SearchField"]) .mkd-field__icon .mkd-icon { width: 21px; height: 21px; }
+.mkd-pack-ionic .mkd-field:is([data-el="IonSearchbar"], [data-el="SearchField"]) .mkd-field__input { font-size: 17px; }
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field[data-el="IonSearchbar"] { padding: 8px; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field[data-el="IonSearchbar"] .mkd-field__control { min-height: 46px; padding: 0 13px; gap: 16px; border-radius: 2px; box-shadow: 0 2px 2px 0 rgb(0 0 0 / .14), 0 3px 1px -2px rgb(0 0 0 / .2), 0 1px 5px 0 rgb(0 0 0 / .12); }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field[data-el="IonSearchbar"] .mkd-field__input { font-size: 16px; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonSearchbar"], [data-el="SearchField"]) .mkd-field__control { min-height: 46px; padding: 0 13px; gap: 16px; border-radius: 2px; box-shadow: 0 2px 2px 0 rgb(0 0 0 / .14), 0 3px 1px -2px rgb(0 0 0 / .2), 0 1px 5px 0 rgb(0 0 0 / .12); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonSearchbar"], [data-el="SearchField"]) .mkd-field__input { font-size: 16px; }
 
-/* the select: its label, then the value and a chevron */
+/* outside a toolbar the Material bar needs the item's ground to stand out from a dark page */
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field[data-el="SearchField"] .mkd-field__control { background: var(--mkd-item-bg); }
+
+/* the select: its label, then the value and a chevron; a date field is one with a calendar's icon */
 .mkd-pack-ionic .mkd-select[data-el="IonSelect"] { align-self: stretch; padding: 0 16px; background: var(--mkd-item-bg); }
-.mkd-pack-ionic .mkd-select[data-el="IonSelect"] .mkd-field__control { min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: inset 0 -0.55px 0 var(--mkd-item-border); }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-select[data-el="IonSelect"] .mkd-field__control { min-height: 56px; box-shadow: inset 0 -1px 0 var(--mkd-item-border); }
+.mkd-pack-ionic .mkd-field:is([data-el="IonSelect"], [data-el="Picker"], [data-el="DatePicker"]) { gap: 0; }
+.mkd-pack-ionic .mkd-field:is([data-el="IonSelect"], [data-el="Picker"], [data-el="DatePicker"]) .mkd-field__label { color: var(--mkd-fg); font-size: 12px; font-weight: 400; }
+.mkd-pack-ionic .mkd-field:is([data-el="IonSelect"], [data-el="Picker"], [data-el="DatePicker"]) .mkd-field__control { min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: inset 0 -0.55px 0 var(--mkd-item-border); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-field:is([data-el="IonSelect"], [data-el="Picker"], [data-el="DatePicker"]) .mkd-field__control { min-height: 56px; box-shadow: inset 0 -1px 0 var(--mkd-item-border); }
+/* a compact date picker is Ionic's datetime button: the date and the time each on a grey ground, no line */
+.mkd-pack-ionic .mkd-frame .mkd-field[data-el="DatePicker"][data-variant="compact"] .mkd-field__control { box-shadow: none; }
+.mkd-pack-ionic .mkd-field[data-el="DatePicker"][data-variant="compact"] :is(.mkd-datepicker__date, .mkd-datepicker__time) { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--mkd-surface-3); }
+/* an error: the line and the text under it in the danger colour */
+.mkd-pack-ionic .mkd-frame[data-idiom] .mkd-field[data-state="error"] .mkd-field__control { box-shadow: inset 0 -1px 0 var(--mkd-ion-danger); }
+.mkd-pack-ionic .mkd-field[data-state="error"] .mkd-field__helper { color: var(--mkd-ion-danger); }
 
 /* ---------- check boxes, radios, toggles: iOS's round check and switch; Material's square box and thumb on a track ---------- */
 .mkd-pack-ionic .mkd-checkbox:is([data-el="IonCheckbox"], [data-el="Checkbox"]) { gap: 16px; font-size: 16px; }
@@ -316,17 +374,17 @@
 .mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-scroll[data-el="IonContent"] > .mkd-segmented:is([data-el="IonSegment"], [data-el="SegmentedControl"]) { margin: 0; }
 
 /* ---------- datetime: the month's grid, the selected day a primary disc ---------- */
-.mkd-pack-ionic .mkd-calendar[data-el="IonDatetime"] { padding: 8px 16px; border-radius: 8px; background: var(--mkd-item-bg); }
-.mkd-pack-ionic .mkd-calendar[data-el="IonDatetime"] .mkd-calendar__title { color: var(--mkd-fg); font-size: 17px; font-weight: 600; }
-.mkd-pack-ionic .mkd-calendar[data-el="IonDatetime"] .mkd-calendar__nav { color: var(--mkd-ion-primary); }
-.mkd-pack-ionic .mkd-calendar[data-el="IonDatetime"] .mkd-calendar__weekday { color: var(--mkd-fg-2); font-size: 13px; font-weight: 600; text-transform: uppercase; }
-.mkd-pack-ionic .mkd-calendar[data-el="IonDatetime"] .mkd-calendar__day { font-size: 20px; }
-.mkd-pack-ionic .mkd-calendar[data-el="IonDatetime"] .mkd-calendar__day[aria-selected="true"] { background: color-mix(in srgb, var(--mkd-ion-primary) 15%, transparent); color: var(--mkd-ion-primary); font-weight: 600; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-calendar[data-el="IonDatetime"] { padding: 0; border-radius: 4px; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-calendar[data-el="IonDatetime"] .mkd-calendar__header { padding: 20px 20px 16px; background: var(--mkd-ion-primary); color: var(--mkd-ion-primary-contrast); }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-calendar[data-el="IonDatetime"] :is(.mkd-calendar__title, .mkd-calendar__nav) { color: inherit; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-calendar[data-el="IonDatetime"] .mkd-calendar__day { font-size: 14px; }
-.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-calendar[data-el="IonDatetime"] .mkd-calendar__day[aria-selected="true"] { background: var(--mkd-ion-primary); color: var(--mkd-ion-primary-contrast); }
+.mkd-pack-ionic .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) { padding: 8px 16px; border-radius: 8px; background: var(--mkd-item-bg); }
+.mkd-pack-ionic .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) .mkd-calendar__title { color: var(--mkd-fg); font-size: 17px; font-weight: 600; }
+.mkd-pack-ionic .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) .mkd-calendar__nav { color: var(--mkd-ion-primary); }
+.mkd-pack-ionic .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) .mkd-calendar__weekday { color: var(--mkd-fg-2); font-size: 13px; font-weight: 600; text-transform: uppercase; }
+.mkd-pack-ionic .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) .mkd-calendar__day { font-size: 20px; }
+.mkd-pack-ionic .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) .mkd-calendar__day[aria-selected="true"] { background: color-mix(in srgb, var(--mkd-ion-primary) 15%, transparent); color: var(--mkd-ion-primary); font-weight: 600; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) { padding: 0; border-radius: 4px; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) .mkd-calendar__header { padding: 20px 20px 16px; background: var(--mkd-ion-primary); color: var(--mkd-ion-primary-contrast); }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) :is(.mkd-calendar__title, .mkd-calendar__nav) { color: inherit; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) .mkd-calendar__day { font-size: 14px; }
+.mkd-pack-ionic .mkd-frame[data-idiom="md"] .mkd-calendar:is([data-el="IonDatetime"], [data-el="DatePicker"], [data-el="Calendar"]) .mkd-calendar__day[aria-selected="true"] { background: var(--mkd-ion-primary); color: var(--mkd-ion-primary-contrast); }
 
 /* ---------- chips, badges, avatars, thumbnails ---------- */
 .mkd-pack-ionic .mkd-chip:is([data-el="IonChip"], [data-el="Chip"], [data-el="Tag"]) { min-height: 32px; margin: 4px; padding: 6px 12px; gap: 6px; border: 0; border-radius: 16px; background: var(--mkd-chip-bg); color: var(--mkd-chip-fg); font-size: 14px; }

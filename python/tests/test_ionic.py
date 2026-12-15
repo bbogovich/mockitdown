@@ -40,6 +40,9 @@ ROLES = {
     "IonPopover": "dialog", "IonToast": "toast", "IonLoading": "dialog",
 }
 
+#: The core's named colours (.foregroundStyle(.green)), each with a readable ink for text (C3, #186).
+HUES = ("red", "orange", "yellow", "green", "mint", "teal", "cyan", "blue", "indigo", "purple", "pink", "brown", "gray")
+
 #: C3: what is written on what in each mode. Text 4.5:1.
 TEXT_PAIRS = (
     ("fg", "bg"), ("fg", "surface-2"), ("fg-2", "bg"), ("fg-2", "surface-2"), ("fg", "toolbar-bg"), ("fg", "item-bg"),
@@ -48,7 +51,8 @@ TEXT_PAIRS = (
     ("list-header", "bg"), ("toast-fg", "toast-bg"), ("ion-primary", "toast-bg"), ("fg", "overlay-bg"),
     ("ion-primary", "overlay-bg"), ("ion-danger", "overlay-bg"), ("on-accent", "accent"), ("danger", "bg"),
     ("success", "bg"), ("warning", "bg"),
-    ("color-red", "bg"), ("color-red", "md-bg"), ("color-red", "md-item-bg"), ("color-green", "bg"),
+    *((f"ink-{hue}", ground) for hue in HUES
+      for ground in ("bg", "surface-2", "card-bg", "md-bg", "md-item-bg", "md-toolbar-bg")),
     ("md-fg-2", "md-bg"), ("md-fg-2", "md-item-bg"), ("fg", "md-bg"), ("fg", "md-item-bg"), ("fg", "md-toolbar-bg"),
     ("md-note", "md-item-bg"), ("md-card-fg", "md-card-bg"), ("md-card-title", "md-card-bg"),
     ("md-tabbar-fg", "md-tabbar-bg"), ("ion-primary", "md-tabbar-bg"), ("ion-primary", "md-bg"),
@@ -58,9 +62,9 @@ TEXT_PAIRS = (
 )
 #: C3: where Ionic itself falls short of AA, recorded on the implementation page: the iOS mode's item note (#a6a6a6 on
 #: white, #595959 on black), the success and warning colours as text on the light page, and the Material toast's
-#: button in the primary colour on its dark (light: #333333) or light (dark: #d0d0d0) box. The core's named red and green
-#: are Ionic's danger and success (TC-2: the shared examples' "Delete account" and "In stock"), so the green is short too.
-KIT_SHORTFALLS = {("light", "note", "item-bg"), ("dark", "note", "item-bg"), ("light", "success", "bg"), ("light", "color-green", "bg"),
+#: button in the primary colour on its dark (light: #333333) or light (dark: #d0d0d0) box. The core's named colours are
+#: not Ionic components: as text they take the ink-* tokens, which are never short (#186).
+KIT_SHORTFALLS = {("light", "note", "item-bg"), ("dark", "note", "item-bg"), ("light", "success", "bg"),
                   ("light", "warning", "bg"), ("light", "ion-primary", "md-toast-bg"), ("dark", "ion-primary", "md-toast-bg")}
 
 
@@ -265,7 +269,8 @@ class IonicPackTests(RetroPackChecks, unittest.TestCase):
     def test_core_controls_in_the_kits_style(self):  # C7, TC-2: the shared examples' controls drawn as Ionic's
         for ion, core in (("IonToggle", "Toggle"), ("IonCheckbox", "Checkbox"), ("IonRange", "Slider"),
                           ("IonSegment", "SegmentedControl"), ("IonChip", "Chip"), ("IonFabButton", "FloatingActionButton"),
-                          ("IonBreadcrumbs", "Breadcrumb"), ("IonAccordion", "DisclosureGroup"), ("IonRadio", "RadioButton")):
+                          ("IonBreadcrumbs", "Breadcrumb"), ("IonAccordion", "DisclosureGroup"), ("IonRadio", "RadioButton"),
+                          ("IonDatetime", "DatePicker")):
             with self.subTest(element=ion):
                 self.assertNotRegex(self.css, rf'\[data-el="{ion}"\](?!, )')  # every rule of the element ...
                 self.assertIn(f'[data-el="{core}"]', self.css)  # ... also draws the core element
@@ -274,6 +279,24 @@ class IonicPackTests(RetroPackChecks, unittest.TestCase):
         self.assertEqual((light["color-red"], dark["color-red"]), (light["ion-danger"], dark["ion-danger"]))
         self.assertEqual((light["color-green"], dark["color-green"]), (light["ion-success"], dark["ion-success"]))
         self.assertIn(".mkd-schedule__event-time { color: color-mix(in srgb, var(--mkd-fg) 25%, var(--mkd-fg-2)); }", self.css)
+
+    def test_core_fields_cards_and_lists_in_the_kits_style(self):  # C7, TC-2 (#186)
+        for ion, core in (('"IonInput"', '"TextField"'), ('"IonInput"', '"SecureField"'), ('"IonTextarea"', '"TextEditor"'),
+                          ('"IonSearchbar"', '"SearchField"'), ('"IonSelect"', '"Picker"'), ('"IonSelect"', '"DatePicker"'),
+                          ('"IonCard"', '"Card"'), ('"IonCard"', '"GroupBox"'), ('"IonItem"', '"ListItem"'), ('"IonItem"', '"List"')):
+            with self.subTest(ion=ion, core=core):  # one rule draws both
+                self.assertRegex(self.css, rf':is\([^{{]*\[data-el={ion}\][^{{]*\[data-el={core}\]')
+
+    def test_named_colours_as_text(self):  # C3 (#186): text takes the hue's ink, fills keep the colour
+        rule = re.search(r'\.mkd-pack-ionic \[style\*="--mkd-current:var\(--mkd-"\]([^{]*)\{([^}]*)\}', self.css)
+        self.assertIsNotNone(rule)
+        self.assertIn('[style*="background:var(--mkd-color-"]', rule[1])  # a fill in a named colour is left alone
+        for hue in HUES:
+            self.assertIn(f"--mkd-color-{hue}: var(--mkd-ink-{hue});", rule[2])
+        self.assertIn("--mkd-success: var(--mkd-ink-green);", rule[2])
+        self.assertIn("--mkd-warning: var(--mkd-ink-yellow);", rule[2])
+        html = _clean('Label("In stock", systemImage: "star").foregroundStyle(.green)', device="fit")[1]
+        self.assertIn("color:var(--mkd-color-green);--mkd-current:var(--mkd-color-green)", html)  # what the rule selects
 
     def test_conformance_case(self):  # C9: ionic-tabs-ios and ionic-tabs-md
         index = json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))

@@ -110,7 +110,7 @@ test("TC-1: ionic keeps the contrast of its text on its elements and its example
       // button fall short, as the implementation page records
       await page.evaluate(() => { for (const p of document.querySelectorAll('.pattern:not([data-pattern^="ionic-"])')) p.style.display = "none"; });
       const { measured, found } = await page.evaluate(lowContrastText, {
-        skip: '.mkd-frame:not([data-idiom="md"]) :is(.mkd-listitem__detail, [data-el="IonNote"]), .mkd-frame[data-idiom="md"] .mkd-toast__action',
+        skip: '.mkd-frame:not([data-idiom="md"]) :is([data-el="IonItem"] .mkd-listitem__detail, [data-el="IonNote"]), .mkd-frame[data-idiom="md"] .mkd-toast__action',
       });
       expect(measured, `${appearance} ${tab}`).toBeGreaterThan(20);
       expect(found, `${appearance} ${tab}`).toEqual({});
@@ -158,11 +158,8 @@ test("V1: one source shows a centred title and an iOS switch at phone, a leading
 const WIDE = ", in a Linux reader's wider letters";
 /** C7: the pack's own examples, first in the gallery. */
 const OWN = ["ionic-tabs-ios", "ionic-tabs-md", "ionic-split-pane"];
-/** Text Ionic itself draws short of AA (TC-1's skip, and its success green as text on the light page; the implementation
- * page records both). */
-const KIT_SHORT = '.mkd-frame:not([data-idiom="md"]) :is(.mkd-listitem__detail, [data-el="IonNote"]), .mkd-frame[data-idiom="md"] .mkd-toast__action';
-const shortOfAA = (found, appearance) => Object.fromEntries(Object.entries(found)
-  .filter(([key]) => !(appearance === "light" && key.includes(`${tokens.light["ion-success"]} on #ffffff`))));
+/** Text Ionic itself draws short of AA, in its own elements only (TC-1's skip; the implementation page records it). */
+const KIT_SHORT = '.mkd-frame:not([data-idiom="md"]) :is([data-el="IonItem"] .mkd-listitem__detail, [data-el="IonNote"]), .mkd-frame[data-idiom="md"] .mkd-toast__action';
 
 /** Every example's diagnostics, mode, overflow and switches, and the split pane's parts. */
 function readExamples(own) {
@@ -271,7 +268,7 @@ for (const wide of [false, true]) test(`TC-2: ionic shows its travel app in both
       // every example's text readable in this appearance and mode (C3, C7), but where Ionic itself falls short
       const { measured, found } = await page.evaluate(lowContrastText, { skip: KIT_SHORT });
       expect(measured, at).toBeGreaterThan(500);
-      expect(shortOfAA(found, appearance), at).toEqual({});
+      expect(found, at).toEqual({});
     }
   }
   expect(external).toEqual([]);  // nothing fetched at run time (C5)
@@ -317,6 +314,90 @@ test("TC-2: the split pane's menu in the Material mode: the selected mailbox in 
     }, [`${source}\n.mode(.md)`, appearance]);
     expect(s, appearance).toMatchObject({ diagnostics: [], idiom: "md", colour: PRIMARY[appearance], icon: PRIMARY[appearance], tinted: true });
     expect(s.otherIcon, appearance).not.toBe(PRIMARY[appearance]);
+  }
+  expect(errors).toEqual([]);
+});
+
+/** Renders `code` in the ionic pack and reads, in the page, the styles `parts` names: {name: [selector, property, pseudo]}. */
+const styles = (page, code, appearance, parts) => page.evaluate(async ([src, look, want]) => {
+  const m = document.createElement("mockitdown-mockup");
+  for (const [k, v] of Object.entries({ pack: "ionic", device: "phone", appearance: look })) m.setAttribute(k, v);
+  const script = document.createElement("script");
+  script.type = "text/mockitdown";
+  script.textContent = src;
+  m.append(script);
+  document.body.replaceChildren(m);
+  await m.rendered;
+  return { diagnostics: m.diagnostics.map(String), ...Object.fromEntries(Object.entries(want).map(([name, [selector, property, pseudo]]) =>
+    [name, getComputedStyle(m.shadowRoot.querySelector(selector), pseudo)[property]])) };
+}, [code, appearance, parts]);
+
+test("TC-2 of #186: the core's fields, pickers, cards and lists have the form of Ionic's, in light and dark and in both modes (R-PACK-043 C7)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page, "#pack=ionic");
+  const control = [".mkd-field__control", ["borderTopWidth", "borderTopLeftRadius", "backgroundColor", "minHeight", "boxShadow"]];
+  const card = [".mkd-card", ["borderTopWidth", "borderTopLeftRadius", "backgroundColor", "boxShadow", "color"]];
+  const title = [".mkd-card__title", ["fontSize", "fontWeight", "color"]];
+  const item = [".mkd-listitem", ["minHeight", "backgroundColor", "borderBottomWidth", "fontSize"]];
+  const line = [".mkd-listitem", ["left", "height", "transform", "backgroundColor"], "::after"];
+  const pairs = [
+    ['IonInput("Name", text: "Ana")', 'TextField("Name", text: "Ana")', [control]],
+    ['IonInput("Name", text: "Ana")', 'SecureField("Password")', [control]],
+    ['IonTextarea("Notes", text: "Ana")', 'TextEditor(text: "Ana")', [control]],
+    ['IonSelect("Size", options: ["S", "M"], value: "S")', 'Picker("Size", selection: "S") { Text("S"); Text("M") }', [control, [".mkd-field__label", ["fontSize", "color"]]]],
+    ['IonSelect("Size", options: ["S", "M"], value: "S")', 'DatePicker("Start")', [control]],
+    ['IonCard("Lisbon") { Text("Hills") }', 'Card("Lisbon") { Text("Hills") }', [card, title]],
+    ['IonCard("Lisbon") { Text("Hills") }', 'GroupBox("Lisbon") { Text("Hills") }', [card, title]],
+    ['IonList { IonItem("Lisbon"); IonItem("Porto") }', 'List { ListItem("Lisbon"); ListItem("Porto") }', [item, line]],
+    ['IonDatetime(value: "2026-05-14")', 'DatePicker("Day").datePickerStyle(.graphical)', [[".mkd-calendar__day", ["fontSize"]], [".mkd-calendar__header", ["backgroundColor", "paddingTop"]]]],
+  ];
+  for (const mode of ["ios", "md"]) for (const appearance of ["light", "dark"]) {
+    for (const [ion, core, checks] of pairs) {
+      const parts = Object.fromEntries(checks.flatMap(([selector, properties, pseudo]) => properties.map((p) => [`${selector}${pseudo ?? ""} ${p}`, [selector, p, pseudo]])));
+      const want = await styles(page, `${ion}\n.mode(.${mode})`, appearance, parts);
+      expect(want.diagnostics, ion).toEqual([]);
+      expect(await styles(page, `${core}\n.mode(.${mode})`, appearance, parts), `${core} ${mode} ${appearance}`).toEqual(want);
+    }
+    const at = `${mode} ${appearance}`;
+    // the form itself, by hand: no box around a field, the item's line under it; the search field's own ground
+    const field = await styles(page, `TextField("Name", text: "Ana")\n.mode(.${mode})`, appearance, { border: [".mkd-field__control", "borderTopWidth"], ground: [".mkd-field__control", "backgroundColor"], height: [".mkd-field__control", "minHeight"] });
+    expect(field, at).toMatchObject({ border: "0px", ground: "rgba(0, 0, 0, 0)" });
+    expect(parseFloat(field.height), at).toBeGreaterThan(20);
+    const search = await styles(page, `SearchField("Search")\n.mode(.${mode})`, appearance, { border: [".mkd-field__control", "borderTopWidth"], shadow: [".mkd-field__control", "boxShadow"], ground: [".mkd-field__control", "backgroundColor"] });
+    expect(search.border, at).toBe("0px");
+    expect(search.shadow === "none", at).toBe(mode === "ios");
+    expect(search.ground, at).not.toBe("rgba(0, 0, 0, 0)");
+    // a list inside a card lies on the card's ground
+    const inCard = await styles(page, `Card("Team") { List { ListItem("Ana") } }\n.mode(.${mode})`, appearance, { list: [".mkd-list", "backgroundColor"], item: [".mkd-listitem", "backgroundColor"] });
+    expect(inCard, at).toEqual({ diagnostics: [], list: "rgba(0, 0, 0, 0)", item: "rgba(0, 0, 0, 0)" });
+    // an error is told by the danger colour, under Ionic's inputs and the core's
+    for (const el of ["IonInput", "TextField"]) {
+      const bad = await styles(page, `${el}("Name", text: "Ana", error: "Too short")\n.mode(.${mode})`, appearance, { line: [".mkd-field__control", "boxShadow"], text: [".mkd-field__helper", "color"] });
+      expect(bad.text, `${el} ${at}`).toBe(rgb(tokens[appearance]["ion-danger"]));
+      expect(bad.line, `${el} ${at}`).toContain(rgb(tokens[appearance]["ion-danger"]));
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test("TC-2 of #186: text in each of the core's named colours is readable in light and dark and in both modes; fills keep the colour (R-PACK-043 C3)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page, "#pack=ionic");
+  const HUES = ["red", "orange", "yellow", "green", "mint", "teal", "cyan", "blue", "indigo", "purple", "pink", "brown", "gray", "success", "warning", "danger"];
+  const texts = HUES.map((h) => `Text("${h}").foregroundStyle(.${h})`).join("\n");
+  const source = `VStack {\n${texts}\nCard { VStack {\n${texts}\n} }\nList { Label("In stock", systemImage: "star").foregroundStyle(.green) }\nVStack { Text("Late") }.foregroundStyle(.orange)\nStat("Orders", "12", change: "+4%")\n}`;
+  for (const mode of ["ios", "md"]) for (const appearance of ["light", "dark"]) {
+    const at = `${mode} ${appearance}`;
+    const green = await styles(page, `${source}\n.mode(.${mode})`, appearance, { change: [".mkd-stat__change", "color"] });
+    expect(green, at).toEqual({ diagnostics: [], change: rgb(tokens[appearance]["ink-green"]) });
+    const { measured, found } = await page.evaluate(lowContrastText, {});
+    expect(measured, at).toBeGreaterThan(HUES.length * 2);
+    expect(found, at).toEqual({});
+    // Ionic's success stays the colour of a fill and of Ionic's own components
+    const success = rgb(tokens[appearance]["ion-success"]);
+    expect(await styles(page, `VStack { Text("New").foregroundStyle(.white).background(.green); Circle().fill(.green).frame(width: 20, height: 20); IonBadge("4", color: .success) }\n.mode(.${mode})`, appearance,
+      { ground: [".mkd-text", "backgroundColor"], badge: [".mkd-badge", "backgroundColor"], shape: [".mkd-shape", "backgroundColor", "::before"] }), at)
+      .toEqual({ diagnostics: [], ground: success, badge: success, shape: success });
   }
   expect(errors).toEqual([]);
 });
