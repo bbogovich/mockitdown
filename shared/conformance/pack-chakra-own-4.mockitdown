@@ -1,0 +1,16 @@
+// chakra own elements: Grid, HStack, Heading, Highlight, HoverCard, IconButton, Input, InputGroup, Kbd, Link, List, ListItem
+VStack(alignment: .leading, spacing: 12) {
+  Grid() { Text("Content"); Button("Action") }
+  HStack() { Text("Content"); Button("Action") }
+  Heading("Harbour guide", size: "2xl")
+  Highlight("Offline maps ship in **January** for every region", colorPalette: .teal)
+  HoverCard("Ana Lima", description: "Product lead · Lisbon", avatar: "Ana Lima") { Text("Owns offline maps and the release calendar.") }
+  IconButton("search", variant: .outline)
+  Input(placeholder: "Project name")
+  InputGroup(placeholder: "yourteam", startAddon: "https://", endAddon: ".example.com")
+  Kbd(["⌘", "K"])
+  Link("Open the roadmap", variant: .underline)
+  List(variant: .marker) { ListItem("Offline maps for every region"); ListItem("Shared lists with comments"); ListItem("Faster search") }
+  ListItem("Title")
+}
+.padding()

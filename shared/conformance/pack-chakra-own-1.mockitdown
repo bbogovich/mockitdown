@@ -1,0 +1,16 @@
+// chakra own elements: Accordion, AccordionItem, ActionBar, ActionBarSelection, Alert, Avatar, AvatarGroup, Badge, Blockquote, Box, Breadcrumb, Button
+VStack(alignment: .leading, spacing: 12) {
+  Accordion { AccordionItem("What is in the beta?", expanded: true) { Text("Offline maps and shared lists.") }; AccordionItem("Who can join?"); AccordionItem("How do I leave?") }
+  AccordionItem("What is in the beta?", expanded: true) { Text("Offline maps and shared lists.") }
+  ActionBar { ActionBarSelection("3 selected"); Separator(orientation: .vertical); Button("Archive", variant: .outline, size: "sm", icon: "archive"); Button("Share", variant: .outline, size: "sm", icon: "share") }
+  ActionBarSelection("3 selected")
+  Alert("The beta closes on Friday", description: "Send your last changes before 17:00.", status: .warning)
+  Avatar("Ana Lima", colorPalette: .teal)
+  AvatarGroup { Avatar("Ana Lima"); Avatar("Ben Okafor"); Avatar("Chen Wu"); Avatar("+3") }
+  Badge("Beta", colorPalette: .purple)
+  Blockquote("We plan in weeks and promise in months.", cite: "Ana Lima, product lead")
+  Box() { Text("Content"); Button("Action") }
+  Breadcrumb(["Projects", "Harbour guide", "Releases"])
+  Button("Save")
+}
+.padding()

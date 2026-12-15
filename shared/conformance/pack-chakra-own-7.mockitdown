@@ -1,0 +1,16 @@
+// chakra own elements: Spinner, Stack, Stat, Status, Steps, Switch, Tab, Table, Tabs, Tag, TagsInput, TagsInputField
+VStack(alignment: .leading, spacing: 12) {
+  Spinner(size: "lg")
+  Stack() { Text("Content"); Button("Action") }
+  Stat("Weekly teams", "1,204", change: "+12%", helpText: "since last week")
+  Status("On track", colorPalette: .green)
+  Steps(["Basket", "Delivery", "Payment"], step: 1)
+  Switch("Deploy previews", checked: true)
+  TabView { Tab("Inbox") { Text("Inbox content") }; Tab("Archive") { Text("Archive content") } }
+  Table(columns: ["Feature", "Owner", "Due"], rows: [["Offline maps", "Ana Lima", "12 Jan"], ["Shared lists", "Ben Okafor", "19 Jan"], ["Dark mode", "Chen Wu", "2 Feb"]])
+  Tabs(value: "Roadmap") { Tab("Roadmap") { Text("Offline maps ship in January.") }; Tab("Releases"); Tab("Team") }
+  Tag("mobile", closable: true)
+  TagsInput("Labels") { Tag("release", closable: true); Tag("mobile", closable: true); TagsInputField("Add a label") }
+  TagsInputField("Content")
+}
+.padding()

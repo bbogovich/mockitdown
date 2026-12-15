@@ -1,0 +1,12 @@
+// chakra own elements: Text, Textarea, Timeline, TimelineItem, Toast, Tooltip, TreeView, VStack
+VStack(alignment: .leading, spacing: 12) {
+  Text("Content")
+  Textarea(placeholder: "What changed in this release?")
+  Timeline { TimelineItem("Version 2.4 released", description: "13 December", icon: "rocket"); TimelineItem("Translations merged", description: "12 December", icon: "languages"); TimelineItem("Beta opened", description: "4 December", icon: "flag") }
+  TimelineItem("Version 2.4 released", description: "13 December", icon: "rocket")
+  Toast("Version 2.4 is live", description: "The store listing updates within the hour.", type: .success, icon: "circle-check", action: "View")
+  Tooltip("Copy the link") { Button("Share", variant: .outline) }
+  TreeView { TreeItem("src", icon: "folder", expanded: true) { TreeItem("app.tsx", icon: "file-text", selected: true); TreeItem("theme.ts", icon: "file-text") }; TreeItem("package.json", icon: "file-text") }
+  VStack() { Text("Content"); Button("Action") }
+}
+.padding()

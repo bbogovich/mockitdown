@@ -88,6 +88,7 @@ nav:
         - Salesforce Lightning: packs/slds.md
         - Atlassian: packs/atlassian.md
         - Fluent UI React: packs/fluent-web.md
+        - Chakra UI: packs/chakra.md
     - Mobile:
         - SwiftUI (iOS, iPadOS, macOS): packs/swiftui.md
         - Android (Material 3): packs/android.md
@@ -157,6 +158,7 @@ nav:
           - Salesforce Lightning: reference/slds.md
           - Atlassian: reference/atlassian.md
           - Fluent UI React: reference/fluent-web.md
+          - Chakra UI: reference/chakra.md
       - Mobile:
           - SwiftUI: reference/swiftui.md
           - Android · Jetpack Compose: reference/android.md

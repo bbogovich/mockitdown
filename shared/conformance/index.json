@@ -597,6 +597,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-chakra",
+      "area": "pack"
+    },
+    {
       "name": "pack-fluent",
       "area": "pack"
     },
@@ -1142,6 +1146,38 @@
     },
     {
       "name": "pack-cde-own-5",
+      "area": "pack"
+    },
+    {
+      "name": "pack-chakra-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-chakra-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-chakra-own-3",
+      "area": "pack"
+    },
+    {
+      "name": "pack-chakra-own-4",
+      "area": "pack"
+    },
+    {
+      "name": "pack-chakra-own-5",
+      "area": "pack"
+    },
+    {
+      "name": "pack-chakra-own-6",
+      "area": "pack"
+    },
+    {
+      "name": "pack-chakra-own-7",
+      "area": "pack"
+    },
+    {
+      "name": "pack-chakra-own-8",
       "area": "pack"
     },
     {
@@ -2307,6 +2343,10 @@
     {
       "name": "fluent-web-teams-tab",
       "area": "fluent"
+    },
+    {
+      "name": "chakra-dashboard",
+      "area": "chakra"
     },
     {
       "name": "cde-screen",

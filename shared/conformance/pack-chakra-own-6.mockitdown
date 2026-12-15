@@ -1,0 +1,16 @@
+// chakra own elements: ProgressCircle, Radio, RadioCard, RadioCardGroup, RadioGroup, RatingGroup, SegmentGroup, Select, Separator, SimpleGrid, Skeleton, Slider
+VStack(alignment: .leading, spacing: 12) {
+  ProgressCircle(value: 62, showValue: true, size: "xl")
+  Radio("Stable", checked: true)
+  RadioCard("Courier", description: "2 to 3 working days", checked: true)
+  RadioCardGroup("Delivery") { RadioCard("Courier", description: "2 to 3 days", checked: true); RadioCard("Pick-up", description: "From tomorrow") }
+  RadioGroup("Channel", value: "Stable") { Radio("Stable"); Radio("Beta"); Radio("Nightly") }
+  RatingGroup(value: 4)
+  SegmentGroup(["List", "Board", "Timeline"], value: "Board")
+  Select("Framework", value: "Vue", open: true) { Option("React"); Option("Vue"); Option("Solid") }
+  Separator("or").frame(width: 240)
+  SimpleGrid(columns: 3) { Card("Plan"); Card("Build"); Card("Ship") }
+  Skeleton(lines: 3, avatar: true).frame(width: 280)
+  Slider("Rollout", value: 40, min: 0, max: 100)
+}
+.padding()

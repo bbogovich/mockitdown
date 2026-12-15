@@ -1,0 +1,16 @@
+// chakra own elements: ButtonGroup, Card, Center, ChakraProvider, Checkbox, CheckboxCard, CheckboxGroup, CloseButton, Code, Collapsible, ColorPicker, Combobox
+VStack(alignment: .leading, spacing: 12) {
+  ButtonGroup(attached: true) { Button("Day", variant: .outline); Button("Week", variant: .outline); Button("Month", variant: .outline) }
+  Card("Invite your team", description: "Everyone sees the same board.", actions: { Button("Later", variant: .outline); Button("Invite") }) { Input(placeholder: "name@example.com") }
+  Center() { Text("Content"); Button("Action") }
+  ChakraProvider(colorPalette: .purple) { Button("Save"); Progress(value: 60) }
+  Checkbox("Send release notes", checked: true)
+  CheckboxCard("Nightly builds", description: "Publish a build of main every night", checked: true)
+  CheckboxGroup("Notify") { Checkbox("Design", checked: true); Checkbox("Support") }
+  CloseButton()
+  Code("npm run build")
+  Collapsible("Release details", open: true) { Text("Build 2041, signed on 13 December.") }
+  ColorPicker("Accent colour", value: "#0d9488", swatches: ["#0d9488", "#2563eb", "#9333ea", "#db2777", "#ea580c"])
+  Combobox("Framework", placeholder: "Type to search", open: true, value: "Solid") { Option("React"); Option("Vue"); Option("Solid") }
+}
+.padding()

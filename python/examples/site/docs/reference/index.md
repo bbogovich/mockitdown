@@ -47,6 +47,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [Salesforce Lightning](slds.md) | Salesforce Lightning Design System 2 · Cosmos theme (approximated) 2 | `SLDS`, `Lightning` | 172 |
 | [Atlassian](atlassian.md) | Atlassian Design System · Atlaskit, visual refresh (approximated) visual refresh | `Atlassian`, `Atlaskit` | 164 |
 | [Fluent UI React](fluent-web.md) | Fluent UI React v9 · Fluent 2 for the web 9 | `FluentWeb`, `FluentUIReact`, `FluentReactComponents` | 197 |
+| [Chakra UI](chakra.md) | Chakra UI v3 · React 3 | `Chakra`, `ChakraUI`, `ChakraReact` | 191 |
 
 ## Mobile
 

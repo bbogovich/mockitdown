@@ -81,6 +81,7 @@ class PackageCopyTests(unittest.TestCase):
         want.add("mockitdown/packs/slds/icons/LICENSE.md")  # vendor icons travel with their licence (ADR-26)
         want.add("mockitdown/packs/fluent-web/icons/LICENSE.md")  # R-PACK-042.C5
         want.add("mockitdown/packs/ionic/icons/LICENSE.md")  # R-PACK-043.C5
+        want.add("mockitdown/packs/chakra/icons/LICENSE.md")  # R-PACK-044.C5
         self.assertEqual(sorted(want - names), [])
         self.assertEqual([n for n in names if n.endswith(".svg")], [])
 

@@ -1,0 +1,16 @@
+// chakra own elements: Menu, MenuItem, MenuItemGroup, MenuSeparator, NativeSelect, NumberInput, Option, Pagination, PasswordInput, PinInput, Popover, Progress
+VStack(alignment: .leading, spacing: 12) {
+  Menu("Actions", open: true) { MenuItem("Duplicate", icon: "copy", command: "⌘D"); MenuItem("Archive", icon: "archive"); MenuSeparator(); MenuItem("Delete…", icon: "trash-2") }
+  MenuItem("Duplicate", icon: "copy", command: "⌘D")
+  MenuItemGroup("Title") { Text("First item"); Text("Second item") }
+  MenuSeparator()
+  NativeSelect(value: "React") { Option("React"); Option("Vue"); Option("Solid") }
+  NumberInput("Seats", value: 12)
+  Option("Content")
+  Pagination(count: 8, page: 3)
+  PasswordInput(text: "harbour-light")
+  PinInput(["4", "8", "2", ""])
+  Popover("Naming a release") { Text("Use the month and a number, such as January 1.") }
+  Progress("Rollout", value: 62, showValue: true)
+}
+.padding()

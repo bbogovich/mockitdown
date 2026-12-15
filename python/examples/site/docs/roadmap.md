@@ -10,7 +10,7 @@ on this site; a site can add its own the same way through the extension option
 
 | Pack | Why |
 |---|---|
-| **Chakra UI v3 / Mantine** | Popular React kits for product teams that do not use MUI or shadcn. |
+| **Mantine** | A popular React kit for product teams that do not use MUI or shadcn. |
 | **Salesforce Lightning (SLDS 2), Atlassian Design System** | Platform-specific kits for teams building on those ecosystems. |
 
 ## Beyond kits

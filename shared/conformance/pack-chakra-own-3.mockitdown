@@ -1,0 +1,16 @@
+// chakra own elements: Container, DataList, DataListItem, Dialog, Drawer, Editable, EmptyState, Field, Fieldset, FileUpload, FileUploadItem, Flex
+VStack(alignment: .leading, spacing: 12) {
+  Container { Heading("Releases"); Text("Everything that shipped this quarter.") }
+  DataList(orientation: .horizontal) { DataListItem("Status", "In review"); DataListItem("Owner", "Ana Lima"); DataListItem("Due", "12 January") }
+  DataListItem("Owner", "Ana Lima")
+  Dialog("Publish version 2.4?", description: "Everyone on the stable channel gets it today.", actions: { Button("Cancel", variant: .outline); Button("Publish") })
+  Drawer("Filters", actions: { Button("Reset", variant: .outline); Button("Apply") }) { Checkbox("At risk", checked: true); Checkbox("Shipped") }
+  Editable("Harbour guide 2.4")
+  EmptyState("No releases yet", description: "Plan the first one to see it here.", indicator: "rocket", actions: { Button("Plan a release") })
+  Field("Email", helperText: "We only write about your releases") { Input(placeholder: "you@example.com") }
+  Fieldset("Contact details", helperText: "Shown on the release notes") { Field("Name") { Input(value: "Ana Lima") }; Field("Email") { Input(value: "ana@example.com") } }
+  FileUpload("Drag and drop files here", hint: ".png, .jpg up to 5MB") { FileUploadItem("cover.png", subtitle: "312 kB") }
+  FileUploadItem("release-notes.pdf", subtitle: "184 kB")
+  Flex() { Text("Content"); Button("Action") }
+}
+.padding()
