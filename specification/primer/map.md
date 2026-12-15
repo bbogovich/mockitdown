@@ -191,7 +191,7 @@ R-PACK-039 | requirements | active | 0.23.23 r3 | PACK.5 | Sun NeWS pack
 R-PACK-040 | requirements | active | 0.25.14 r2 | PACK.5 | Classic AppKit pack
 R-PACK-041 | requirements | active | 0.25.15 r1 | PACK.5 | Mac Catalyst pack
 R-PACK-042 | requirements | active | 0.25.17 r2 | PACK.5 | Fluent UI React v9 pack
-R-PACK-043 | requirements | active | 0.25.18 r1 | PACK.5 | Ionic pack
+R-PACK-043 | requirements | active | 0.25.19 r2 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.25.0 r0 | PACK.5 | Chakra UI v3 pack
 R-PACK-045 | requirements | active | 0.25.0 r0 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.0 r0 | PACK.5 | Flutter pack

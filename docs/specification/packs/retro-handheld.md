@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.18
+spec_version: 0.25.19
 status: draft
 updated: 2026-12-15
 page_id: PACK.5
@@ -2092,9 +2092,14 @@ Built in two issues: the pack with both `ionic-tabs-*` examples, then `ionic-spl
 
 **R-PACK-043.TC-2 — The pack's examples**
 
-The gallery's Examples tab for the pack lists `ionic-tabs-ios`, `ionic-tabs-md` and `ionic-split-pane` before the shared examples, each rendering without a diagnostic
-and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
-renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+1. `python/tests/test_ionic.py` `IonicPackTests`: the three own examples in order with their devices, the split pane's
+   parts and menu rules, the core's controls sharing every rule of Ionic's own, the named red and green, and the
+   accordion's chevron (down when closed, up when open).
+2. Browser test `typescript/tests/browser/ionic.spec.mjs`: the gallery's Examples tab for the pack lists `ionic-tabs-ios`,
+   `ionic-tabs-md` and `ionic-split-pane` before the shared examples, each rendering without a diagnostic and without
+   overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); the split pane shows the parts C7
+   names; every shared example renders in the pack without a diagnostic in its form's mode and, with `.mode(_:)`, in the
+   other one, its switches in the mode's form and its text at WCAG 2.2 AA but for Ionic's own shortfalls (C3).
 
 **R-PACK-043.TC-M1 — The pack looks like the original**
 
@@ -2112,7 +2117,7 @@ citing the clause).
 | C4 | The pack MUST offer the kit's components under their own names over existing roles, at least: `IonApp`, `IonHeader`, `IonToolbar`, `IonTitle` (small, large), `IonButtons`, `IonBackButton`, `IonMenuButton`, `IonContent`, `IonFooter`, `IonTabs`, `IonTabBar`, `IonTabButton`, `IonMenu`, `IonSplitPane`, `IonGrid`, `IonRow`, `IonCol`, `IonList` (inset), `IonListHeader`, `IonItem`, `IonItemDivider`, `IonItemSliding`, `IonItemOption`, `IonLabel`, `IonNote`, `IonCard`, `IonCardHeader`, `IonCardTitle`, `IonCardSubtitle`, `IonCardContent`, `IonButton` (solid, outline, clear), `IonFab`, `IonFabButton`, `IonInput`, `IonTextarea`, `IonSearchbar`, `IonSelect`, `IonCheckbox`, `IonRadioGroup`, `IonRadio`, `IonToggle`, `IonRange`, `IonSegment`, `IonSegmentButton`, `IonDatetime`, `IonChip`, `IonBadge`, `IonAvatar`, `IonThumbnail`, `IonImg`, `IonIcon`, `IonProgressBar`, `IonSpinner`, `IonSkeletonText`, `IonRefresher`, `IonAccordion`, `IonAccordionGroup`, `IonBreadcrumbs`, `IonAlert`, `IonActionSheet`, `IonModal` (card, sheet), `IonPopover`, `IonToast` and `IonLoading`; each whose generic sample would show nothing of its job MUST have a `sample`. |
 | C5 | The icons the core vocabulary and the pack's examples name MUST be Ionicons (outline in `ios` mode, sharp or filled in `md` mode), copied unchanged from its package under its licence (MIT, SRC-31#licences) and drawn as masks coloured by the stylesheet; a core name the set has no icon for MUST keep the shared glyph. The copied files MUST keep their licence text beside them, both packages MUST carry it, and nothing MUST be fetched at run time (ADR-16.D4). |
 | C6 | The pack MUST declare a `trademarks` notice for each mark it draws, and none when it draws none. |
-| C7 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern with `"packs": ["ionic"]`: `ionic-tabs-ios` (a travel app with a large title, a card list and a tab bar, at `phone`), `ionic-tabs-md` (the same source at `phone-android`) and `ionic-split-pane` (a mail app with its menu beside the content, at `tablet`); application content is invented (ADR-16.C2), the example-site page MUST show the first two one after the other, and every shared example MUST render in the pack without a diagnostic, its controls in the kit's style. |
+| C7 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern with `"packs": ["ionic"]`: `ionic-tabs-ios` (a travel app with a large title, a card list and a tab bar, at `phone`), `ionic-tabs-md` (the same source at `phone-android`) and `ionic-split-pane` (a mail app at `tablet` in the iOS mode: the menu with its account, mailboxes and labels at 28 % of the width, at least 270 points, beside the inbox and its toolbar, the selected mailbox in the primary colour, unread messages marked by a dot and no menu button); application content is invented (ADR-16.C2), the example-site page MUST show the first two one after the other, and every shared example MUST render in the pack without a diagnostic in either mode, its controls in the kit's style: the core's buttons, switches, check boxes, radio buttons, sliders, segmented controls, chips, breadcrumbs, accordions and floating buttons drawn as Ionic's, and the named red and green as its danger and success colours. |
 | C8 | Rules shared with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
 | C9 | Every element of C4 MUST draw both modes where Ionic does (the header's centred title and translucent bar against the left title and shadow, the tab bar, buttons, toggles, inputs, alerts, action sheets, segments), and the conformance corpus MUST hold the cases `ionic-tabs-ios` and `ionic-tabs-md`. |
 | V1 | One source at `phone` and `phone-android` shows a centred title and an iOS switch in the first and a leading title and a Material switch in the second. |
@@ -2595,6 +2600,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.19 | 2026-12-15 | as built (#177): C7 names the split pane's parts, both modes and the core controls drawn as Ionic's; TC-2 names its tests |
 | 0.25.18 | 2026-12-15 | as built (#176): TC-1 names its tests, the icon checks, the Material example and both conformance cases |
 | 0.25.17 | 2026-12-14 | as built (#175): C3 the shared calendar's selected day and a stat's fall chosen for AA (brand text colour, palette red); TC-2 names its tests |
 | 0.25.16 | 2026-12-14 | as built (#174): C3 FluentProvider(theme:) too, the teams-* tokens, the kit's shortfalls named, own colours chosen for AA; C4 more of the kit's names, RailItem, ChannelHeader, Page, a Persona's avatar of its own name; C5 the generated partial and SOURCES.json, Fluent's names, presence icons; C6 the marks drawn anew; TC-1 names its tests and V1 |
@@ -2651,6 +2657,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.18 | 2026-12-15 | as built (#176): TC-1 names its tests, the icon checks, the Material example and both conformance cases |
 | 0.25.17 | 2026-12-14 | as built (#175): C3 the shared calendar's selected day and a stat's fall chosen for AA (brand text colour, palette red); TC-2 names its tests |
 | 0.25.16 | 2026-12-14 | as built (#174): C3 FluentProvider(theme:) too, the teams-* tokens, the kit's shortfalls named, own colours chosen for AA; C4 more of the kit's names, RailItem, ChannelHeader, Page, a Persona's avatar of its own name; C5 the generated partial and SOURCES.json, Fluent's names, presence icons; C6 the marks drawn anew; TC-1 names its tests and V1 |
 | 0.25.15 | 2026-12-14 | as built (#173): C1 UIKit selects catalyst only alone, listed after appkit-classic as a toolkit; C2 idioms drawn as swiftui's desktop and tablet forms inside the device's frame, data-idiom, an unknown idiom warns, no watch/vision/tv; C3 iPad column titles at 15 points, toggles as check boxes, UIPickerView a pop-up, fit draws the Mac idiom; C4 UIBarButtonItem, UIAction and UIKit's style names; C5 NSToolbar written first, consumed, warns with content; C7 lineage classes, notice extended, catalyst-ipad-idiom case, 3:1 text; TC-1 and TC-2 name their tests |
