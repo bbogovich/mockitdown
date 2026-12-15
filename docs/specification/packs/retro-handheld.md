@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.19
+spec_version: 0.25.20
 status: draft
 updated: 2026-12-15
 page_id: PACK.5
@@ -2256,14 +2256,17 @@ Built in two issues: the pack with `chakra-dashboard`, then the other examples a
 
 **R-PACK-044.TC-1 — The pack, automated**
 
-1. `ChakraPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
-   and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
-   WCAG 2.2 AA in light and dark where a clause asks it.
+1. `python/tests/test_chakra.py` `ChakraPackTests` and `ChakraIconTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+   and samples its clauses name, and no notice; each palette's rule and `colorPalette` as an argument, a modifier and on a
+   container; text on each surface has the contrast of WCAG 2.2 AA in light and dark, Chakra's own shortfalls named and
+   still short; the Lucide icons are the package's files byte for byte (SHA-256), with their licence.
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
    every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Web group directly after `fluent-web` (R-PACK-008.TC-1), the
    example site has its page, and the roadmap page no longer lists it.
-3. Browser test, light and dark: `chakra-dashboard` shows the parts its clause names, in the pack's tokens, requests nothing from
-   the network and does not overflow; the conformance case `chakra-dashboard` exists and both variants match it.
+3. Browser test `typescript/tests/browser/chakra.spec.mjs`, light and dark: `chakra-dashboard` shows the parts its clause names, in the pack's tokens, requests nothing from
+   the network and does not overflow; the text of the elements and of the dashboard keeps its contrast; V1 and the other
+   button variants on a container's palette; the sizes `2xs` to `2xl` of a button, an input and an avatar; the conformance
+   case `chakra-dashboard` exists and both variants match it.
 
 **R-PACK-044.TC-2 — The pack's examples**
 
@@ -2600,6 +2603,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.20 | 2026-12-15 | as built (#178): TC-1 names its tests, the shortfalls it names and the checks of palettes, variants and sizes; it verifies V1 too |
 | 0.25.19 | 2026-12-15 | as built (#177): C7 names the split pane's parts, both modes and the core controls drawn as Ionic's; TC-2 names its tests |
 | 0.25.18 | 2026-12-15 | as built (#176): TC-1 names its tests, the icon checks, the Material example and both conformance cases |
 | 0.25.17 | 2026-12-14 | as built (#175): C3 the shared calendar's selected day and a stat's fall chosen for AA (brand text colour, palette red); TC-2 names its tests |
@@ -2610,7 +2614,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.25.8 | 2026-12-14 | as built (#162): the dither keeps the picture's tone, its levels evenly spaced or not, and draws a level unmixed |
 | 0.25.5 | 2026-12-14 | as built (#159): the room beside the command bar's names gives way, and a button too wide for its column ends in an ellipsis (C7, C8) |
 | 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
-| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack |
+| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack; New R-PACK-045: Mantine pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
@@ -2657,6 +2661,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.19 | 2026-12-15 | as built (#177): C7 names the split pane's parts, both modes and the core controls drawn as Ionic's; TC-2 names its tests |
 | 0.25.18 | 2026-12-15 | as built (#176): TC-1 names its tests, the icon checks, the Material example and both conformance cases |
 | 0.25.17 | 2026-12-14 | as built (#175): C3 the shared calendar's selected day and a stat's fall chosen for AA (brand text colour, palette red); TC-2 names its tests |
 | 0.25.16 | 2026-12-14 | as built (#174): C3 FluentProvider(theme:) too, the teams-* tokens, the kit's shortfalls named, own colours chosen for AA; C4 more of the kit's names, RailItem, ChannelHeader, Page, a Persona's avatar of its own name; C5 the generated partial and SOURCES.json, Fluent's names, presence icons; C6 the marks drawn anew; TC-1 names its tests and V1 |
@@ -2666,7 +2671,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.25.8 | 2026-12-14 | as built (#162): the dither keeps the picture's tone, its levels evenly spaced or not, and draws a level unmixed |
 | 0.25.5 | 2026-12-14 | as built (#159): the room beside the command bar's names gives way, and a button too wide for its column ends in an ellipsis (C7, C8) |
 | 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
-| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack |
+| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack; New R-PACK-045: Mantine pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |

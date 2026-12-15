@@ -2,8 +2,8 @@
 id: R-PACK-044
 title: Chakra UI v3 pack
 status: active
-version: 0.25.0
-rev: 0
+version: 0.25.20
+rev: 1
 page: PACK.5
 slot: reqs
 order: 18
@@ -12,7 +12,8 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 0e377bcf99c6
+hash: 80ee0a05f022
+refs: [ADR-16, R-PACK-008, R-PACK-018, R-WEB-004]
 ---
 
 C1: The pack `chakra` MUST imitate Chakra UI v3 (React), with `framework` naming it, `version` "3", and the import modules `Chakra`, `ChakraUI` and `ChakraReact`, listed in the Web group.
