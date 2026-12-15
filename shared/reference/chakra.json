@@ -362,7 +362,7 @@
     "subtle",
     "solid"
    ],
-   "doc": "Checkbox card: a card with label, description: and icon:, its check box at the end; checked: true; variant .outline (default), .surface, .subtle or .solid",
+   "doc": "Checkbox card: a card with icon:, label and description:, its check box at the end and addon: (text) in a band below; checked: true; variant .outline (default), .surface, .subtle or .solid",
    "own": true,
    "sample": "CheckboxCard(\"Nightly builds\", description: \"Publish a build of main every night\", checked: true)",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { CheckboxCard(\"Nightly builds\", description: \"Publish a build of main every night\", checked: true).variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CheckboxCard(\"Nightly builds\", description: \"Publish a build of main every night\", checked: true).variant(\"surface\"); Text(\"surface\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CheckboxCard(\"Nightly builds\", description: \"Publish a build of main every night\", checked: true).variant(\"subtle\"); Text(\"subtle\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CheckboxCard(\"Nightly builds\", description: \"Publish a build of main every night\", checked: true).variant(\"solid\"); Text(\"solid\").font(.caption).foregroundStyle(.secondary) }\n}"
@@ -1085,7 +1085,7 @@
     "subtle",
     "solid"
    ],
-   "doc": "Radio card: one choice as a card with label, description: and icon:, its radio mark at the end; checked: true; variant .outline (default), .surface, .subtle or .solid",
+   "doc": "Radio card: one choice as a card with icon:, label and description:, its radio mark at the end and addon: (text) in a band below; checked: true; variant .outline (default), .surface, .subtle or .solid",
    "own": true,
    "sample": "RadioCard(\"Courier\", description: \"2 to 3 working days\", checked: true)",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { RadioCard(\"Courier\", description: \"2 to 3 working days\", checked: true).variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { RadioCard(\"Courier\", description: \"2 to 3 working days\", checked: true).variant(\"surface\"); Text(\"surface\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { RadioCard(\"Courier\", description: \"2 to 3 working days\", checked: true).variant(\"subtle\"); Text(\"subtle\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { RadioCard(\"Courier\", description: \"2 to 3 working days\", checked: true).variant(\"solid\"); Text(\"solid\").font(.caption).foregroundStyle(.secondary) }\n}"
@@ -1437,7 +1437,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "Text: textStyle: \"2xs\" to \"7xl\", \"label\" or .font(.title3); color: \"fg.muted\", \"fg.subtle\", \"fg.error\" …, fontWeight:",
+   "doc": "Text: textStyle: \"2xs\" to \"7xl\", \"label\" or .font(.title3); color: \"fg.muted\", \"fg.subtle\", \"fg.error\" …, fontWeight: .normal, .medium, .semibold or .bold",
    "own": true,
    "sample": "Text(\"Content\")",
    "variants_sample": null

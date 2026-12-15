@@ -1,4 +1,4 @@
-"""The `chakra` pack, Chakra UI v3 for React (R-PACK-044 TC-1 steps 1 and 2). Expected values are written by hand from
+"""The `chakra` pack, Chakra UI v3 for React (R-PACK-044 TC-1 steps 1 and 2, TC-2). Expected values are written by hand from
 the clauses and from Chakra's published default theme (`@chakra-ui/react` 3, SRC-31); the icons are checked against the
 files they were copied from.
 """
@@ -204,6 +204,39 @@ class ChakraPackTests(RetroPackChecks, unittest.TestCase):
         body = (SHARED / "patterns" / "chakra-dashboard.mockitdown").read_text(encoding="utf-8").strip()
         self.assertIn(body, (SHARED / "conformance" / "chakra-dashboard.mockitdown").read_text(encoding="utf-8"))
 
+    def test_own_examples(self):  # C7, TC-2: the pack's own examples, the dashboard first
+        self.assertEqual([(e["id"], e["packs"], e["device"], e["chrome"]) for e in _patterns_for(PACK)],
+                         [(f"chakra-{name}", [PACK], "desktop", "browser") for name in ("dashboard", "checkout", "settings")])
+        for name, needles in {
+            "checkout": ("Steps([", "RadioCardGroup(", "RadioCard(", "addon: ", 'Card("Order summary"', "required: true"),
+            "settings": ("Tabs(", "Tab(", "Fieldset(", "Field(", "Switch(", "RadioGroup(", "TagsInput(", "ActionBar {"),
+        }.items():
+            src = (SHARED / "patterns" / f"chakra-{name}.mockitdown").read_text(encoding="utf-8")
+            for needle in needles:
+                self.assertIn(needle, src)
+            for appearance in ("light", "dark"):
+                html = self._render(src, appearance=appearance, device="desktop", chrome="browser")
+                self.assertNotIn("http", html.replace("https://app.example.com", ""))  # nothing fetched
+
+    def test_required_addon_and_weight(self):  # C4, C9: arguments the elements' doc lines name reach the drawing
+        self.assertIn('data-emphasis="true"', self._render('Field("Email", required: true) { Input() }'))
+        self.assertRegex(self.css, r'\[data-el="Field"\]\[data-emphasis="true"\] > \.mkd-section__header::after \{ content: "\*";')
+        for card in ("RadioCard", "CheckboxCard"):
+            self.assertIn('<span class="mkd-listitem__detail">Free</span>', self._render(f'{card}("Standard", addon: "Free")'))
+        for weight in ("normal", "medium", "semibold", "bold"):
+            self.assertIn(f'data-emphasis="{weight}"', self._render(f'Text("Total", fontWeight: .{weight})'))
+            self.assertIn(f'.mkd-text[data-el="Text"][data-emphasis="{weight}"]', self.css)
+
+    def test_shared_examples(self):  # C7, TC-2: every shared example renders without a diagnostic
+        index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))
+        shared = [p for p in index["patterns"] if not p.get("packs") and PACK not in p.get("omit", ())]
+        self.assertGreaterEqual(len(shared), 12)
+        for entry in shared:
+            src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+            for appearance in ("light", "dark"):
+                with self.subTest(example=entry["id"], appearance=appearance):
+                    self._render(src, appearance=appearance, device=entry.get("device", "desktop"))
+
     def test_own_example(self):  # C7: the dashboard first, the pack's own
         entry = _patterns_for(PACK)[0]
         self.assertEqual((entry["id"], entry["packs"], entry["device"], entry["chrome"]),
@@ -216,7 +249,8 @@ class ChakraPackTests(RetroPackChecks, unittest.TestCase):
     def test_site_page_and_roadmap(self):  # step 2
         site = ROOT / "examples" / "site"
         page = (site / "docs" / "packs" / "chakra.md").read_text(encoding="utf-8")
-        self.assertIn((SHARED / "patterns" / "chakra-dashboard.mockitdown").read_text(encoding="utf-8").strip(), page)
+        for name in ("dashboard", "checkout"):  # C7: the first two
+            self.assertIn((SHARED / "patterns" / f"chakra-{name}.mockitdown").read_text(encoding="utf-8").strip(), page)
         nav = (site / "mkdocs.yml").read_text(encoding="utf-8")
         self.assertRegex(nav, r"packs/fluent-web\.md\n\s+- Chakra UI: packs/chakra\.md\n")
         self.assertRegex(nav, r"reference/fluent-web\.md\n\s+- Chakra UI: reference/chakra\.md\n")

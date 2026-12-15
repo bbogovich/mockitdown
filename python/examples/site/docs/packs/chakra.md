@@ -127,3 +127,88 @@ HStack(spacing: 0, alignment: .top) {
 }
 .frame(maxHeight: .infinity)
 ```
+
+## Checkout
+
+The delivery step of a shop's checkout: `Steps` across the page, a `Fieldset` of required `Field`s, the delivery
+options as a `RadioCardGroup` whose cards carry an icon and their price as `addon:`, and the order in a `Card`.
+
+```mockitdown source="true" appearance="both" device="desktop" chrome="browser" title="Saltmarsh Pottery"
+import Chakra
+
+Stack(gap: 0) {
+  HStack(gap: 10) {
+    Avatar("Saltmarsh", icon: "package", variant: .solid, shape: .rounded, size: "xs")
+    Heading("Saltmarsh Pottery", size: "md")
+    Spacer()
+    Icon("lock").foregroundStyle(.secondary)
+    Text("Secure checkout", textStyle: "sm", color: "fg.muted")
+  }
+  .padding(.horizontal, 32)
+  .padding(.vertical, 14)
+  Separator()
+  Container {
+    Steps(["Basket", "Delivery", "Payment", "Review"], step: 1, size: "sm")
+      .padding(.vertical, 20)
+    HStack(alignment: .top, gap: 40) {
+      Stack(gap: 24) {
+        Fieldset("Delivery address", helperText: "We send the tracking link to your email address.") {
+          SimpleGrid(columns: 2, gap: 16) {
+            Field("Full name", required: true) { Input(value: "Ines Duarte") }
+            Field("Email", required: true) { Input(value: "ines@example.com") }
+            Field("Street and number", required: true) { Input(value: "14 Quayside Lane") }
+            Field("Town", required: true) { Input(value: "Porthaven") }
+          }
+        }
+        RadioCardGroup("Delivery method") {
+          RadioCard("Standard", description: "3 to 5 working days", icon: "truck", addon: "Free", checked: true)
+          RadioCard("Express", description: "Tomorrow before noon", icon: "zap", addon: "€9")
+          RadioCard("Collect", description: "From the workshop", icon: "store", addon: "Free")
+        }
+        Checkbox("Bill to the same address", checked: true)
+        HStack(gap: 12) {
+          Button("Back to basket", variant: .ghost, icon: "arrow-left")
+          Spacer()
+          Button("Continue to payment", trailingIcon: "arrow-right", size: "lg")
+        }
+      }
+      .frame(maxWidth: .infinity)
+      Card("Order summary", description: "Three pieces, wrapped by hand") {
+        HStack(gap: 12) {
+          Avatar("Tide mug", icon: "package", shape: .rounded, size: "lg")
+          Stack(gap: 0) {
+            Text("Tide mug", textStyle: "label")
+            Text("Sea green · 2", textStyle: "sm", color: "fg.muted")
+          }
+          Spacer()
+          Text("€44", textStyle: "label")
+        }
+        HStack(gap: 12) {
+          Avatar("Dune bowl", icon: "package", shape: .rounded, size: "lg")
+          Stack(gap: 0) {
+            Text("Dune bowl", textStyle: "label")
+            Text("Sand, large · 1", textStyle: "sm", color: "fg.muted")
+          }
+          Spacer()
+          Text("€38", textStyle: "label")
+        }
+        HStack(gap: 8) {
+          Input(placeholder: "Gift card or code", size: "sm")
+          Button("Apply", variant: .outline, size: "sm")
+        }
+        Separator()
+        HStack { Text("Subtotal", textStyle: "sm", color: "fg.muted"); Spacer(); Text("€82", textStyle: "sm") }
+        HStack { Text("Delivery", textStyle: "sm", color: "fg.muted"); Spacer(); Text("Free", textStyle: "sm") }
+        Separator()
+        HStack { Text("Total", fontWeight: .semibold); Spacer(); Text("€82", fontWeight: .semibold) }
+        Text("Includes €15.33 VAT at 23 %", textStyle: "xs", color: "fg.muted")
+        Alert("Free returns for 30 days", status: .info, size: "sm")
+      }
+      .frame(width: 380)
+    }
+  }
+}
+```
+
+The gallery also shows `chakra-settings`, a workspace's settings with `Tabs`, fields, switches and an `ActionBar` for
+the unsaved changes.

@@ -42,6 +42,10 @@
 .mkd-pack-chakra .mkd-text:is([data-el="Heading"], [data-el="Text"])[data-size="5xl"] { font-size: 48px; line-height: 60px; letter-spacing: -.025em; }
 .mkd-pack-chakra .mkd-text:is([data-el="Heading"], [data-el="Text"])[data-size="6xl"] { font-size: 60px; line-height: 72px; letter-spacing: -.025em; }
 .mkd-pack-chakra .mkd-text:is([data-el="Heading"], [data-el="Text"])[data-size="7xl"] { font-size: 72px; line-height: 92px; letter-spacing: -.025em; }
+.mkd-pack-chakra .mkd-text[data-el="Text"][data-emphasis="normal"] { font-weight: 400; }
+.mkd-pack-chakra .mkd-text[data-el="Text"][data-emphasis="medium"] { font-weight: 500; }
+.mkd-pack-chakra .mkd-text[data-el="Text"][data-emphasis="semibold"] { font-weight: 600; }
+.mkd-pack-chakra .mkd-text[data-el="Text"][data-emphasis="bold"] { font-weight: 700; }
 .mkd-pack-chakra .mkd-text[data-color="fg"] { color: var(--mkd-fg); }
 .mkd-pack-chakra .mkd-text[data-color="fg.muted"] { color: var(--mkd-fg-muted); }
 .mkd-pack-chakra .mkd-text[data-color="fg.subtle"] { color: var(--mkd-fg-subtle); }
@@ -189,6 +193,8 @@
 .mkd-pack-chakra .mkd-section:is([data-el="Field"], [data-el="Fieldset"], [data-el="TagsInput"], [data-el="CheckboxGroup"], [data-el="RadioCardGroup"]) > .mkd-section__body { gap: 6px; padding: 0; border: 0; background: transparent; box-shadow: none; }
 .mkd-pack-chakra .mkd-section:is([data-el="Field"], [data-el="Fieldset"], [data-el="TagsInput"], [data-el="CheckboxGroup"], [data-el="RadioCardGroup"]) > .mkd-section__footer { padding: 0; color: var(--mkd-fg-muted); font-size: 12px; line-height: 16px; }
 .mkd-pack-chakra .mkd-section[data-severity="true"] > .mkd-section__footer { color: var(--mkd-fg-error); font-weight: 500; }
+.mkd-pack-chakra .mkd-section[data-el="Field"][data-emphasis="true"] > .mkd-section__header::after { content: "*"; color: var(--mkd-fg-error); }
+.mkd-pack-chakra .mkd-section[data-el="Field"][data-emphasis="true"] > .mkd-section__header { justify-content: flex-start; gap: 4px; }
 .mkd-pack-chakra .mkd-section[data-el="Field"][data-orientation="horizontal"] { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 6px 16px; }
 .mkd-pack-chakra .mkd-section[data-el="Field"][data-orientation="horizontal"] > .mkd-section__footer { grid-column: 2; }
 .mkd-pack-chakra .mkd-section[data-el="Fieldset"] { position: relative; gap: 16px; }
@@ -258,7 +264,13 @@
 .mkd-pack-chakra .mkd-toggle:is([data-size="lg"], [data-size="large"]):not([data-variant="raised"]) .mkd-toggle__thumb { width: 20px; height: 20px; }
 /* CheckboxCard and RadioCard: the label and description, the mark at the end. */
 .mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]) { align-self: stretch; align-items: flex-start; gap: 10px; min-height: 0; padding: 16px; border: 1px solid var(--mkd-border); border-radius: 4px; background: transparent; }
-.mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]) > .mkd-listitem__leading:has(.mkd-checkbox) { order: 3; }
+.mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]) > .mkd-listitem__leading:has(.mkd-checkbox) { display: contents; }
+.mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]) > .mkd-listitem__leading > .mkd-checkbox { order: 3; }
+/* The addon: a band across the foot of the card, behind a line. */
+.mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]):has(> .mkd-listitem__trailing > .mkd-listitem__detail) { flex-wrap: wrap; }
+.mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]) > .mkd-listitem__trailing:has(> .mkd-listitem__detail) { order: 4; flex: 0 0 calc(100% + 30px); justify-content: flex-start; margin: 6px -15px -15px; padding: 8px 15px; border-top: 1px solid var(--mkd-border); color: inherit; }
+.mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]) > .mkd-listitem__trailing > .mkd-listitem__detail { color: inherit; }
+.mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]) > .mkd-listitem__text { gap: 4px; }
 .mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]) .mkd-listitem__title { font-size: 14px; font-weight: 500; line-height: 20px; white-space: normal; }
 .mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]) .mkd-listitem__subtitle { color: inherit; font-size: 14px; line-height: 20px; opacity: .72; }
 .mkd-pack-chakra .mkd-listitem:is([data-el="CheckboxCard"], [data-el="RadioCard"]):has(> .mkd-listitem__leading .mkd-checkbox[data-checked="true"]) { border-color: var(--mkd-accent); box-shadow: inset 0 0 0 1px var(--mkd-accent); }
@@ -289,6 +301,7 @@
 .mkd-pack-chakra .mkd-segmented[data-size="xs"] .mkd-segmented__item { height: 24px; padding: 0 12px; gap: 4px; font-size: 12px; line-height: 16px; }
 .mkd-pack-chakra .mkd-segmented:is([data-size="sm"], [data-size="small"]) .mkd-segmented__item { height: 32px; }
 .mkd-pack-chakra .mkd-segmented:is([data-size="lg"], [data-size="large"]) .mkd-segmented__item { height: 44px; padding: 0 18px; font-size: 16px; }
+.mkd-pack-chakra :is(.mkd-stepper__label, .mkd-stepper__value) { font-size: 14px; line-height: 20px; }
 .mkd-pack-chakra .mkd-stepper__buttons { border: 1px solid var(--mkd-border); border-radius: 4px; background: transparent; }
 .mkd-pack-chakra .mkd-stepper__button { width: 40px; height: 34px; }
 .mkd-pack-chakra .mkd-stepper__button .mkd-icon { width: 16px; height: 16px; }

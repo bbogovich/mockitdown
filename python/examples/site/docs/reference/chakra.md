@@ -299,7 +299,7 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `CheckboxCard`
 
-Checkbox card: a card with label, description: and icon:, its check box at the end; checked: true; variant .outline (default), .surface, .subtle or .solid
+Checkbox card: a card with icon:, label and description:, its check box at the end and addon: (text) in a band below; checked: true; variant .outline (default), .surface, .subtle or .solid
 
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code> · defaults <code>checked: False</code>, <code>variant: &quot;outline&quot;</code> · variants <code>outline</code>, <code>surface</code>, <code>subtle</code>, <code>solid</code></p>
 
@@ -1015,7 +1015,7 @@ Radio("Stable", checked: true)
 
 ### `RadioCard`
 
-Radio card: one choice as a card with label, description: and icon:, its radio mark at the end; checked: true; variant .outline (default), .surface, .subtle or .solid
+Radio card: one choice as a card with icon:, label and description:, its radio mark at the end and addon: (text) in a band below; checked: true; variant .outline (default), .surface, .subtle or .solid
 
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code> · defaults <code>checked: False</code>, <code>variant: &quot;outline&quot;</code> · variants <code>outline</code>, <code>surface</code>, <code>subtle</code>, <code>solid</code></p>
 
@@ -1370,7 +1370,7 @@ TagsInputField("Content")
 
 ### `Text`
 
-Text: textStyle: "2xs" to "7xl", "label" or .font(.title3); color: "fg.muted", "fg.subtle", "fg.error" …, fontWeight:
+Text: textStyle: "2xs" to "7xl", "label" or .font(.title3); color: "fg.muted", "fg.subtle", "fg.error" …, fontWeight: .normal, .medium, .semibold or .bold
 
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 

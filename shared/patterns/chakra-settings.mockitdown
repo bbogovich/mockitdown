@@ -1,0 +1,63 @@
+import Chakra
+
+Stack(gap: 0) {
+  HStack(gap: 10) {
+    Avatar("Fernboard", icon: "leaf", variant: .solid, shape: .rounded, size: "xs", colorPalette: .teal)
+    Breadcrumb(["Fernboard", "Workspace", "Settings"])
+    Spacer()
+    IconButton("bell", variant: .ghost, size: "sm")
+    Avatar("Ana Lima", size: "sm")
+  }
+  .padding(.horizontal, 32)
+  .padding(.vertical, 12)
+  Separator()
+  Container {
+    Stack(gap: 2) {
+      Heading("Workspace settings", size: "2xl")
+      Text("These apply to everyone in Fernboard", textStyle: "sm", color: "fg.muted")
+    }
+    .padding(.vertical, 20)
+    Tabs(value: "General") {
+      Tab("General", icon: "settings") {
+        HStack(alignment: .top, gap: 48) {
+          Fieldset("Workspace", helperText: "Shown on invitations and on the public roadmap.") {
+            Field("Name", required: true) { Input(value: "Fernboard Studio", state: .focused) }
+            Field("Address", helperText: "Old links keep working for 90 days.") { InputGroup(value: "fernboard-studio", endAddon: ".example.com") }
+            SimpleGrid(columns: 2, gap: 16) {
+              Field("Language") { NativeSelect(value: "English") { Option("English"); Option("Português"); Option("Deutsch") } }
+              Field("Week starts on") { NativeSelect(value: "Monday") { Option("Monday"); Option("Sunday") } }
+            }
+            Field("About") { Textarea(value: "We plan, build and ship small tools for gardeners.", rows: 3) }
+          }
+          .frame(maxWidth: .infinity)
+          Stack(gap: 28) {
+            Fieldset("Releases", helperText: "What happens when a release goes out.") {
+              Switch("Write to the people who follow it", checked: true)
+              Switch("Publish a preview of every branch", checked: true)
+              Switch("Ask a second person to approve")
+            }
+            Fieldset("New members") {
+              RadioGroup("They join as", value: "Editor", orientation: .horizontal) { Radio("Viewer"); Radio("Editor"); Radio("Admin") }
+              TagsInput("Allowed email domains") { Tag("fernboard.example", closable: true); Tag("studio.example", closable: true); TagsInputField("Add a domain") }
+            }
+          }
+          .frame(maxWidth: .infinity)
+        }
+      }
+      Tab("Members", icon: "users")
+      Tab("Notifications", icon: "bell")
+      Tab("Billing", icon: "credit-card")
+    }
+  }
+  Spacer()
+  Stack {
+    ActionBar {
+      ActionBarSelection("3 unsaved changes")
+      Separator(orientation: .vertical)
+      Button("Discard", variant: .outline, size: "sm")
+      Button("Save changes", size: "sm", icon: "check")
+    }
+  }
+  .padding(.bottom, 16)
+}
+.frame(maxHeight: .infinity)
