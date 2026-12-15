@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.175
+impl_version: 0.3.176
 status: draft
 updated: 2026-12-15
 page_id: IMPL.CONF
@@ -178,3 +178,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.159 | 2026-12-14 | 118 cases of every dithering pack regenerated, their picture filters keeping the picture's tone (826 cases) (#162) |
 | 0.3.174 | 2026-12-15 | `eval-number-stepper`; `pack-mantine-own-*` regenerated with `DatePicker` (898 cases) (#181) |
 | 0.3.175 | 2026-12-15 | `pack-flutter`, `pack-flutter-own-1` to `-7`, `flutter-cupertino` (907 cases) (#182) |
+| 0.3.176 | 2026-12-15 | `chrome-swiftui-watch-split`, `chrome-swiftui-watch-selected-tab`, `chrome-swiftui-watch-gauges` (910 cases) (#184) |

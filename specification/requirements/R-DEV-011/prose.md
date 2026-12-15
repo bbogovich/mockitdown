@@ -58,3 +58,19 @@ its tint colour, never a photograph (C23), and its title moves down with the enl
 Screen is written with `HomeScreen`, a `TopShelf` (full bleed, fading into the wallpaper, C20), a `HomeDock` (the top
 row on its glass shelf, C21) and a `HomeGrid` of five columns; an app's tile is 5:3 and its square artwork is cropped
 to it, and only the focused app is named (C22).
+
+As built (#184): the watch brought closer to the HIG's watchOS 26 pictures (buttons, toolbars, split views, page controls,
+pickers and complications; they are 364 pixels wide for the display's 208 points). The toolbar's circles are 35 points,
+as the pictures measure. The time and the title are 17 points, 15 from the trailing side, and the content starts 60
+points down under them. A stack without padding of its own stands 15 points from the sides, where the pictures' buttons
+stand. Green is the prominent default because the pictures fill the primary button with it, while the title keeps the
+accent. Apple writes the display's tint with `.containerBackground(.blue.gradient, for: .navigation)`; black stays the
+default, as in most of the pictures, and the title is white on a tint. The HIG says a split view shows its list or a
+detail full screen; a mockup shows the list, and a detail is written as a `NavigationStack(back: true)` of its own.
+The root `TabView`'s selected page gives the title and the tint. The pictures show no long title, so the ellipsis is
+drawn from knowledge of watchOS, not from a picture.
+
+The renderer gives a gauge its value and its gradient's colours as custom properties at `watch` alone, so every other form
+keeps its markup; a `WatchFace` or `Complication` drawn in another form looks as before. CSS cannot bend text: the
+corner's text is straight, turned to the dial. A `.primaryAction` item is a circle in the trailing corner, where watchOS
+hides it above the scrolling content.

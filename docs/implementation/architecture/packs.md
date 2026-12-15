@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.175
+impl_version: 0.3.176
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -128,26 +128,38 @@ of style `.menu`/`.automatic` at `watch` is drawn as the wheel, with `data-varia
 `.mkd-wheel__label` holding its label; an unmapped wheel's markup is unchanged.
 
 Chrome (`render/chrome`, `watchos`): `.mkd-chrome--status` holds `.mkd-chrome__title` (the navigation title,
-`watch_title`/`watchTitle`: the root `NavigationStack`'s, or the first tab's) and `.mkd-chrome__time` (10:09); then
+`watch_title`/`watchTitle`: that of the page shown, which `watch_page`/`watchPage` finds: a root `TabView`'s selected
+page, a `NavigationSplitView`'s sidebar) and `.mkd-chrome__time` (10:09); then
 `.mkd-chrome--case` (`aria-hidden`) holds `.mkd-chrome__crown` and `.mkd-chrome__button`. Base `pack.css` draws
 the frame black with 46-pixel corners and the case as a `box-shadow`, the crown and button absolute beyond the
 frame's right edge, its margins (22/36/22/28 px) and `--u` (from the width plus 64) keeping them inside the cell;
 the status corner is absolute over the screen (time trailing, the title under it in the accent colour) and the
-screen's top padding is 34 points, 52 with a title.
+screen's top padding is 38 points, 60 with a title. With chrome `watchos`, `watch_background`/`watchBackground` reads the
+`containerBackground` attribute (the pack's modifier, a parameter of every role in `roles.json`) of the page shown and
+writes its colour on the frame as `--mkd-container-bg`; `.blue.gradient` names the colour `blue` in a pack modifier.
 
 `swiftui/pack.css`, the "watchOS" block at the end, scoped `.mkd-frame[data-device="watch"]` (with
 `:not(#mkd-watch)` to outweigh the iOS rules' `:is()` chains): the SF Compact stack and the HIG's watchOS type
 sizes at the 46 mm default (xLarge); list and form rows as separate 22-point platters on `#222223`, 6 points apart,
-no separators; a full-width 50-point capsule Button; a Toggle platter with its 42 × 26 switch, green when on; the
+no separators; a full-width 50-point capsule Button, a prominent one 53 points in `--sw-prominent` (green, or the
+`--mkd-accent` a `.tint` wrote inline on it or around it), its text black or white by the tint's oklch lightness; a Toggle platter with its 42 × 26 switch, green when on; the
 wheel framed in green (88 points) with its label as a green tag on the frame's top edge, the row around it
 without a platter; `TabView` `.verticalPage` (a new variant) as pages with the dot indicator at the trailing edge
-beside the crown, the selected dot a 5 × 12 capsule.
+beside the crown, the selected dot white, or a 6 × 21 track with a white thumb (`::before`) when the panel holds a list,
+form or scroll view. The navigation bar's row (`.mkd-navbar__bar`), a split column's header and the bottom bar are
+absolute against the display, the containers between static: their items are 35-point glass circles, and `:has()` on the
+frame moves the status corner's padding beside them. A split view shows its sidebar column alone. With
+`--mkd-container-bg` the screen is a gradient of that colour and `--mkd-bg` transparent.
 
 `_partials/apple-system.css` draws the watch's own elements (`swiftui`, `pack.json`): `WatchFace` (a 208 × 248
 black face; at the watch's root it fills the screen and hides the status corner, its time at the top trailing
 corner), `Complication` (`circular` 54-point discs, `rectangular` full-width, `corner` placed in the face's
 corners by `:nth-child(n of [data-variant="corner"])`, `inline` at the top leading corner) in the face's accent
-`--mkd-face-accent`, and `SmartStack` (platters stacked). Examples: `shared/patterns/swiftui-watch-face` and
+`--mkd-face-accent`, and `SmartStack` (platters stacked). At `watch` alone, `progress` writes `--mkd-gauge` (0 to 1) and, for
+a `.tint(Gradient(colors:))`, `--mkd-accent` (the first colour) and `--mkd-gauge-stops` (each colour at a share of `--mkd-gs`
+from `--mkd-g0`), and `card` writes an infograph `WatchFace`'s `--mkd-hour` and `--mkd-minute`. The partial draws from them:
+an open gauge as a conic gradient masked by the arc's SVG path with its marker turned to the value, a ring, a bar, a
+corner's arc masked by an SVG path and mirrored for the lower corners, and the infograph's dial, hands and places. Examples: `shared/patterns/swiftui-watch-face` and
 `swiftui-watch-workout`.
 
 ## The Apple Vision Pro form — `shared/packs/{base,swiftui,_partials}` (R-DEV-011)
@@ -1698,3 +1710,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.171 | 2026-12-15 | Chakra UI: the `chakra` pack, on [its own page](chakra.md) (R-PACK-044, #178) |
 | 0.3.173 | 2026-12-15 | Mantine: the `mantine` pack, on [its own page](mantine.md) (R-PACK-045, #180) |
 | 0.3.175 | 2026-12-15 | Flutter: the `flutter` pack, on [its own page](flutter.md); the iOS controls of `swiftui` moved into the partial `cupertino.css` (R-PACK-046, #182) |
+| 0.3.176 | 2026-12-15 | `swiftui` at `watch` closer to watchOS 26: prominent buttons in the tint, the back button and toolbar items as glass circles, `.containerBackground`, the page indicator's track, the collapsed split view, gauges in complications and `WatchFace` `.infograph` (R-DEV-011, #184) |

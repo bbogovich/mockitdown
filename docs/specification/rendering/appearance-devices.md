@@ -1,8 +1,8 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.25.12
+spec_version: 0.25.25
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: REND.2
 ---
 
@@ -535,6 +535,22 @@ Screen is written with `HomeScreen`, a `TopShelf` (full bleed, fading into the w
 row on its glass shelf, C21) and a `HomeGrid` of five columns; an app's tile is 5:3 and its square artwork is cropped
 to it, and only the focused app is named (C22).
 
+As built (#184): the watch brought closer to the HIG's watchOS 26 pictures (buttons, toolbars, split views, page controls,
+pickers and complications; they are 364 pixels wide for the display's 208 points). The toolbar's circles are 35 points,
+as the pictures measure. The time and the title are 17 points, 15 from the trailing side, and the content starts 60
+points down under them. A stack without padding of its own stands 15 points from the sides, where the pictures' buttons
+stand. Green is the prominent default because the pictures fill the primary button with it, while the title keeps the
+accent. Apple writes the display's tint with `.containerBackground(.blue.gradient, for: .navigation)`; black stays the
+default, as in most of the pictures, and the title is white on a tint. The HIG says a split view shows its list or a
+detail full screen; a mockup shows the list, and a detail is written as a `NavigationStack(back: true)` of its own.
+The root `TabView`'s selected page gives the title and the tint. The pictures show no long title, so the ellipsis is
+drawn from knowledge of watchOS, not from a picture.
+
+The renderer gives a gauge its value and its gradient's colours as custom properties at `watch` alone, so every other form
+keeps its markup; a `WatchFace` or `Complication` drawn in another form looks as before. CSS cannot bend text: the
+corner's text is straight, turned to the dial. A `.primaryAction` item is a circle in the trailing corner, where watchOS
+hides it above the scrolling content.
+
 **R-DEV-011.TC-1 — The three forms, automated**
 
 1. Python and TypeScript unit tests: `swiftui` resolves `watch`, `vision` and `tv` to the sizes of C1 and the chrome kinds
@@ -554,6 +570,12 @@ markup, the labelled wheel and the dark watch rule of C12 to C14) and `typescrip
 and dark; vertical pages beside the Digital Crown). Conformance cases `device-swiftui-watch`,
 `chrome-swiftui-watch-tabs`, `chrome-swiftui-watch-face`, `chrome-watchos`, `diag-unknown-device-pack`,
 `present-tabview-verticalpage`.
+
+The watch closer to watchOS 26 (#184): `typescript/tests/browser/forms.spec.mjs` (TC-1.4, one test each: the prominent
+Button, C24; the back button and the toolbar's circles, C25; the container background, C26; the page indicator, C27; the
+collapsed split view, C28; gauges in complications and the two faces, C29; a long title, C2) and the markup in both
+variants' unit tests (`test_the_title_and_background_of_the_page_shown`, `test_gauges_and_hands_only_at_watch`).
+Conformance cases `chrome-swiftui-watch-split`, `chrome-swiftui-watch-selected-tab`, `chrome-swiftui-watch-gauges`.
 
 visionOS (#169): `python/tests/test_swiftui_forms.py` (`VisionElements`: Ornament and VolumeView with their samples in
 every form, step 3; `VisionForm`: the room before the screen and the window bar after it, `.bottomOrnament` in the
@@ -616,7 +638,7 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | | Statement |
 |---|---|
 | C1 | The `swiftui` pack MUST define the device forms `watch` (208 × 248 points, the 46 mm Apple Watch), `vision` (1280 × 720, visionOS's default window) and `tv` (1920 × 1080) through its `sizes` (R-DEV-001.C2), and map them in its `chrome` to the chrome kinds `watchos`, `visionos` and `tvos`, which the figure assembler MUST know besides those of R-DEV-005.C1 and R-DEV-007.C1. |
-| C2 | `watchos` chrome MUST draw, on the black ground of the display with its rounded corners, the time at the top trailing corner and the navigation title under it in the accent colour, as watchOS 26 draws them, inside the `watch` size; the case and the Digital Crown MUST lie outside that size (R-DEV-001.C4). |
+| C2 | `watchos` chrome MUST draw, on the black ground of the display with its rounded corners, the time at the top trailing corner and the navigation title of the page shown under it in the accent colour, as watchOS 26 draws them, inside the `watch` size, a title too long for the row ending in an ellipsis; the case and the Digital Crown MUST lie outside that size (R-DEV-001.C4). |
 | C3 | `visionos` chrome MUST draw the window as a glass panel with large rounded corners and, below it, the window bar and the close button, over a drawn room (never a fetched photograph); the window itself MUST have the `vision` size, and what lies around it MUST be part of the figure without being clipped. |
 | C4 | `tvos` chrome MUST draw the full screen without a window or status bar, its content inset by the safe area of 60 points at the top and bottom and 80 points at the sides (`--mkd-safe-y`, `--mkd-safe-x`); the TV's bezel MUST lie outside the `tv` size (R-DEV-001.C4). |
 | C5 | At `watch`, the shared SwiftUI elements MUST take watchOS's forms: a `List`'s rows as separate rounded platters, a `TabView` as pages with a vertical page indicator beside the Digital Crown, a `Button` as a full-width capsule, a `Toggle` as a platter with the switch trailing, a `Picker` as a wheel, text in watchOS's type sizes, on black in both appearances. |
@@ -638,6 +660,12 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | C21 | At `tv`, a `HomeDock` MUST be drawn as the Home Screen's top row of apps on a glass shelf. |
 | C22 | At `tv`, an `AppIcon` MUST be a 5:3 tile with rounded corners whose name is shown only when it is focused. |
 | C23 | `PosterCard` MUST have the variants `poster` (2:3, the default) and `landscape` (16:9), its artwork drawn from its content over a gradient in its tint colour, its title and subtitle under it. |
+| C24 | At `watch`, a `Button` of style `.borderedProminent` or `.glassProminent` MUST be a capsule filled with its tint, the pack's green when no `.tint(…)` applies, its text black on a light tint and white on a dark one; in a `List` it MUST stand without a platter; with the role `.destructive` it MUST be filled with the danger colour. |
+| C25 | At `watch`, the back button and the items of the toolbar MUST be drawn as Liquid Glass circles 35 points in diameter, 15 points from the display's side and 18 from its top, in the leading and trailing corners, an item with an icon showing only its icon; items of the bottom bar MUST stand in the bottom corners, the middle one of three 46 points; the time and title MUST stand trailing beside a leading circle and centred when there is a trailing one. |
+| C26 | At `watch`, `.containerBackground(_:for:)` on the page shown MUST tint the whole display behind the content with its colour as a gradient darkening downwards, platters and buttons translucent over it; without it the display MUST stay black. In the other forms the modifier MUST be accepted and drawn as nothing. |
+| C27 | At `watch`, the page indicator's dots MUST be 6 points, the selected one white; when the page shown scrolls (a `List`, `Form` or `ScrollView`), the selected one MUST be a track 21 points tall in the other dots' grey with a white thumb at its top. |
+| C28 | At `watch`, a `NavigationSplitView` MUST be drawn as its sidebar alone in a navigation stack, the sidebar's title in the status row and its rows as platters. |
+| C29 | At `watch`, a `Gauge` in a `Complication` MUST be drawn without the family's disc: `.accessoryCircular` as an open arc with a marker at the value, `.accessoryCircularCapacity` as a ring over a darker track, a linear style as a bar, and in a `.corner` complication of an infograph face as an arc along the dial; its colours MUST be its `.tint(…)`, a `Gradient(colors:)` running along the arc. `WatchFace` MUST have the variants `modular` (the large time, drawn when none is given) and `infograph` (an analogue dial with hands at the face's time, up to four circular complications on it and four in the corners). |
 | V1 | The same `NavigationStack` with a `List` renders as platters on a watch, as glass in a visionOS window and as focusable rows on a TV, and unchanged on a phone. |
 
 ---
@@ -710,6 +738,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.25 | 2026-12-15 | as built (#184): the watch form closer to Apple's watchOS 26 pictures: the page shown gives the title (C2), prominent buttons (C24), glass circles for back and toolbar (C25), the container background (C26), the page indicator's track (C27), the collapsed split view (C28), gauges and the infograph face (C29) |
 | 0.25.12 | 2026-12-14 | as built (#170): the tvOS form — C4 and C7 as built (no chrome markup, the bezel outside, the safe area, the tab bar's size and place, capsules, rows, tvOS's type styles, focus a tenth larger and white); C17–C23 discovered: .focused() as state focused, the Toggle reading On or Off, the form following the appearance, the Home Screen's Top Shelf, top row and tiles, PosterCard's variants; TC-1, TC-2 |
 | 0.25.11 | 2026-12-14 | as built (#169): the visionOS form — a root TabView and the bottom toolbar (.bottomBar too) as ornaments (C6), swiftui's darkForms lists vision (C12), .bottomOrnament drawn as .bottomBar in every form (C15), the Home View at vision (C16); TC-1, TC-2 and TC-M1 name the vision tests and clauses |
 | 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |
@@ -731,6 +760,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.12 | 2026-12-14 | as built (#170): the tvOS form — C4 and C7 as built (no chrome markup, the bezel outside, the safe area, the tab bar's size and place, capsules, rows, tvOS's type styles, focus a tenth larger and white); C17–C23 discovered: .focused() as state focused, the Toggle reading On or Off, the form following the appearance, the Home Screen's Top Shelf, top row and tiles, PosterCard's variants; TC-1, TC-2 |
 | 0.25.11 | 2026-12-14 | as built (#169): the visionOS form — a root TabView and the bottom toolbar (.bottomBar too) as ornaments (C6), swiftui's darkForms lists vision (C12), .bottomOrnament drawn as .bottomBar in every form (C15), the Home View at vision (C16); TC-1, TC-2 and TC-M1 name the vision tests and clauses |
 | 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |
 | 0.17.1 | 2026-11-28 | as built (#105): TC-2 is a test in devices.spec.mjs, adds base phone and the measured failures; prose says how packs draw the border outside |

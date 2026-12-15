@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.25 | 2026-12-15 | `REND.2` | R-DEV-011 as built: the watch form closer to watchOS 26 (#184) |
 | 0.25.24 | 2026-12-15 | `PACK.5` | R-PACK-046 as built: the flutter pack (#182) |
 | 0.25.23 | 2026-12-15 | `LANG.2`, `PACK.5` | R-EVAL-004.C13: the core's number stepper where a pack's Stepper is a row of steps; R-PACK-045 as built: the form's parts, core controls and weeks from Monday; TC-2 names its tests (#181) |
 | 0.25.22 | 2026-12-15 | `PACK.5`, `REND.1` | As built (#180): the mantine pack's test case names its tests and the kit's shortfalls (R-PACK-045 TC-1); a Group is the vocabulary's unless a pack has its own (R-REND-014 C10, TC-3) |
