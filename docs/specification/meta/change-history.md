@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.6 | 2026-12-15 | `REND.2` | The watch's long title tested in any letters (#192): R-DEV-011 TC-1, as built |
 | 0.26.5 | 2026-12-15 | `REND.2` | as built (#191): the TV closer to Apple's pictures (R-DEV-011.C7, C18, C22, C23, C30) |
 | 0.26.4 | 2026-12-15 | `WEB.5` | a fit made while a canvas frame is being measured is made again on the measured box (#190) |
 | 0.26.3 | 2026-12-15 | `PACK.1` | a button in a Form is sized to its title on the Mac, in swiftui and catalyst (#189) |

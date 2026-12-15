@@ -109,7 +109,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-DEV-005 | Device chrome | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-006 | Isolation from the host page | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-007 | Additional chrome kinds | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
-| R-DEV-011 | watchOS, visionOS and tvOS forms | 0.26.5 | 0.26.5 | 2026-12-15 | #191 |
+| R-DEV-011 | watchOS, visionOS and tvOS forms | 0.26.6 | 0.26.6 | 2026-12-15 | #192 |
 | R-DIAG-001 | Diagnostic content | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DIAG-002 | Collecting diagnostics | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DIAG-003 | Diagnostic codes | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |

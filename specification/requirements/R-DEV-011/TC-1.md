@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The three forms, automated
-verifies: [C1, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15, C17, C18, C19, C22, C23, C24, C25, C26, C27, C28, C29, C30]
+verifies: [C1, C2, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15, C17, C18, C19, C22, C23, C24, C25, C26, C27, C28, C29, C30]
 ---
 
 1. Python and TypeScript unit tests: `swiftui` resolves `watch`, `vision` and `tv` to the sizes of C1 and the chrome kinds
@@ -24,8 +24,10 @@ and dark; vertical pages beside the Digital Crown). Conformance cases `device-sw
 
 The watch closer to watchOS 26 (#184): `typescript/tests/browser/forms.spec.mjs` (TC-1.4, one test each: the prominent
 Button, C24; the back button and the toolbar's circles, C25; the container background, C26; the page indicator, C27; the
-collapsed split view, C28; gauges in complications and the two faces, C29; a long title, C2) and the markup in both
-variants' unit tests (`test_the_title_and_background_of_the_page_shown`, `test_gauges_and_hands_only_at_watch`).
+collapsed split view, C28; gauges in complications and the two faces, C29; a long title, C2, in two runs, the second in a Linux reader's wider
+letters: one too long ends in an ellipsis in the whole row without a back button and in the rest of it beside one, and
+titles cut by their measured width show that the same title can be whole in the first and cut in the second, and a
+shorter one whole beside the button) and the markup in both variants' unit tests (`test_the_title_and_background_of_the_page_shown`, `test_gauges_and_hands_only_at_watch`).
 Conformance cases `chrome-swiftui-watch-split`, `chrome-swiftui-watch-selected-tab`, `chrome-swiftui-watch-gauges`.
 
 visionOS (#169): `python/tests/test_swiftui_forms.py` (`VisionElements`: Ornament and VolumeView with their samples in

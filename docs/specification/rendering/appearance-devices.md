@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.5
+spec_version: 0.26.6
 status: draft
 updated: 2026-12-15
 page_id: REND.2
@@ -582,8 +582,10 @@ and dark; vertical pages beside the Digital Crown). Conformance cases `device-sw
 
 The watch closer to watchOS 26 (#184): `typescript/tests/browser/forms.spec.mjs` (TC-1.4, one test each: the prominent
 Button, C24; the back button and the toolbar's circles, C25; the container background, C26; the page indicator, C27; the
-collapsed split view, C28; gauges in complications and the two faces, C29; a long title, C2) and the markup in both
-variants' unit tests (`test_the_title_and_background_of_the_page_shown`, `test_gauges_and_hands_only_at_watch`).
+collapsed split view, C28; gauges in complications and the two faces, C29; a long title, C2, in two runs, the second in a Linux reader's wider
+letters: one too long ends in an ellipsis in the whole row without a back button and in the rest of it beside one, and
+titles cut by their measured width show that the same title can be whole in the first and cut in the second, and a
+shorter one whole beside the button) and the markup in both variants' unit tests (`test_the_title_and_background_of_the_page_shown`, `test_gauges_and_hands_only_at_watch`).
 Conformance cases `chrome-swiftui-watch-split`, `chrome-swiftui-watch-selected-tab`, `chrome-swiftui-watch-gauges`.
 
 visionOS (#169): `python/tests/test_swiftui_forms.py` (`VisionElements`: Ornament and VolumeView with their samples in
@@ -754,6 +756,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.6 | 2026-12-15 | as built (#192): TC-1 verifies C2's long title by titles cut to the letters' measured width, also in a Linux reader's wider letters |
 | 0.26.5 | 2026-12-15 | as built (#191): the TV closer to Apple's pictures: a tab's symbol (C7), a Toggle's own words (C18), wide app artwork (C22), a poster's title always shown (C23), the Home Screen in both appearances and the light on the focused artwork (C30) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.25 | 2026-12-15 | as built (#184): the watch form closer to Apple's watchOS 26 pictures: the page shown gives the title (C2), prominent buttons (C24), glass circles for back and toolbar (C25), the container background (C26), the page indicator's track (C27), the collapsed split view (C28), gauges and the infograph face (C29) |
@@ -778,6 +781,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.5 | 2026-12-15 | as built (#191): the TV closer to Apple's pictures: a tab's symbol (C7), a Toggle's own words (C18), wide app artwork (C22), a poster's title always shown (C23), the Home Screen in both appearances and the light on the focused artwork (C30) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.25 | 2026-12-15 | as built (#184): the watch form closer to Apple's watchOS 26 pictures: the page shown gives the title (C2), prominent buttons (C24), glass circles for back and toolbar (C25), the container background (C26), the page indicator's track (C27), the collapsed split view (C28), gauges and the infograph face (C29) |
 | 0.25.12 | 2026-12-14 | as built (#170): the tvOS form — C4 and C7 as built (no chrome markup, the bezel outside, the safe area, the tab bar's size and place, capsules, rows, tvOS's type styles, focus a tenth larger and white); C17–C23 discovered: .focused() as state focused, the Toggle reading On or Off, the form following the appearance, the Home Screen's Top Shelf, top row and tiles, PosterCard's variants; TC-1, TC-2 |
