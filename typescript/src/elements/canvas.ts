@@ -427,9 +427,17 @@ export class CanvasElement extends Base {
       await Promise.all(this.#contents().map((c) => c.rendered));
       // Not laid out (hidden): nothing to measure; the resize observer measures once it is shown.
       if (ticket !== this.#measuring || !this.#viewport.clientWidth) return;
-      for (const c of this.#contents()) {
-        const f = this.#frames.get(c.name);
-        const w = naturalWidth(c.el.shadowRoot);
+      // Measured as laid out at 100 %: above 200 % a frame is laid out again at the zoom (C8), where its
+      // text measures up to a pixel narrower or wider, so a width taken there would change the frame's
+      // box with the zoom it happened to be measured at, and move a fitted view off centre.
+      const zoomed = [...this.#frames.values()].filter((f) => f.el.style.zoom !== "");
+      const layout = zoomed.map((f) => f.el.style.zoom);
+      for (const f of zoomed) f.el.style.zoom = "";
+      const widths = this.#contents().map((c) => ({ f: this.#frames.get(c.name), w: naturalWidth(c.el.shadowRoot) }));
+      zoomed.forEach((f, k) => {
+        f.el.style.zoom = layout[k];
+      });
+      for (const { f, w } of widths) {
         if (f && w !== null && w > 0) {
           const width = `${Math.ceil(w)}px`;
           if (f.el.style.width !== width) f.el.style.width = width;

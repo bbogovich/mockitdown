@@ -53,6 +53,21 @@ const state = (page) => page.evaluate(() => {
   return { view: c.view, vp: { x: r.left, y: r.top, w: r.width, h: r.height }, frames: c.frames };
 });
 
+/**
+ * The state once the canvas has settled: its renderings done and its frames measured, after the
+ * rendering step in which a resize it caused is observed (#167: a fit check read at once could see the
+ * frames before their last measuring).
+ */
+const settled = async (page) => {
+  await page.evaluate(async () => {
+    const c = document.querySelector("#designer").canvas;
+    await c.rendered;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await c.rendered;
+  });
+  return state(page);
+};
+
 const setView = (page, view) => page.evaluate((v) => {
   document.querySelector("#designer").canvas.view = v;
 }, view);
@@ -175,16 +190,16 @@ test("TC-1: frames, zoom control, keys, wheel zoom about the pointer, fit, revea
   // C4: Cmd/Ctrl+0 and the control's Fit fit every frame with 40 px margins.
   await setView(page, { zoom: 3, x: 900, y: 900 });
   await page.keyboard.press("Control+Digit0");
-  s = await state(page);
+  s = await settled(page);
   expectFitted(s, s.frames);
   await setView(page, { zoom: 3, x: 900, y: 900 });
   await zoom.selectOption("fit");
-  const fitted = await state(page);
+  const fitted = await settled(page);
   expect(fitted.view).toEqual(s.view);
 
   // C5: reveal centres and fits; an unknown name throws.
   await page.evaluate(() => document.querySelector("#designer").canvas.reveal("Inbox"));
-  s = await state(page);
+  s = await settled(page);
   const inbox = s.frames.find((f) => f.name === "Inbox");
   expectFitted(s, [inbox]);
   const box = onScreen(s, inbox);
@@ -207,7 +222,7 @@ test("TC-1: frames, zoom control, keys, wheel zoom about the pointer, fit, revea
   });
   await canvas.focus();
   await page.keyboard.press("Shift+Digit2");
-  s = await state(page);
+  s = await settled(page);
   const button = await page.evaluate(() => {
     const d = document.querySelector("#designer");
     const vp = d.canvas.shadowRoot.querySelector(".mkd-canvas").getBoundingClientRect();
@@ -224,7 +239,7 @@ test("TC-1: frames, zoom control, keys, wheel zoom about the pointer, fit, revea
   near((button.top + button.bottom) / 2, s.vp.h / 2, 2);
   await page.evaluate(() => document.querySelector("#designer").session.select([]));
   await page.keyboard.press("Shift+Digit2");
-  s = await state(page);
+  s = await settled(page);
   expectFitted(s, [s.frames.find((f) => f.name === "Inbox")]);
 
   // F-20.C5: a click on an inactive frame makes its mockup the active one; the editor moves there.
@@ -239,11 +254,43 @@ test("TC-1: frames, zoom control, keys, wheel zoom about the pointer, fit, revea
   await expect(canvas).toHaveAttribute("preview", "");
   expect(await page.evaluate(() => document.querySelector("#designer").canvas.shadowRoot.querySelectorAll("[part=frame] mockitdown-mockup").length)).toBe(3);
   await page.click(`${D} .mkd-designer__preview-list button >> text=Inbox`);
-  s = await state(page);
+  s = await settled(page);
   expectFitted(s, [s.frames.find((f) => f.name === "Inbox")]);
   await page.click(`${D} .mkd-designer__modes [role="radio"] >> text=Code`);
   await expect(canvas).toBeHidden();
   await expect(zoom).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+// #167: a frame's width is the rendering's natural width at one canvas unit per CSS pixel (C1), whatever
+// the zoom when it is measured. Above 200 % the frames are laid out again at the zoom (C8), where the
+// text of Inbox's fit frame measures 97 px instead of the 97.5 it has at 100 %; measured there, the frame
+// came out a unit narrower and a view fitted before (2.78 × 1 unit) was 2.7 px off centre.
+test("TC-1: a frame's size and a fitted view do not depend on the zoom the frames are measured at (C1, C4, C8)", async ({ page }) => {
+  const errors = await open(page);
+  const remeasure = () => page.evaluate(async () => {
+    // A canvas attribute redraws the frames, and the canvas measures them again.
+    const c = document.querySelector("#designer").canvas;
+    c.setAttribute("appearance", c.getAttribute("appearance") === "light" ? "dark" : "light");
+    await c.rendered;
+  });
+  await setView(page, { zoom: 1, x: 0, y: 0 });
+  await remeasure();
+  const at100 = (await settled(page)).frames;
+  for (const zoom of [3, 4]) {
+    await setView(page, { zoom, x: 0, y: 0 });
+    await remeasure();
+    expect((await settled(page)).frames, `measured at ${zoom * 100} %`).toEqual(at100);
+  }
+  // A view fitted to Inbox stays fitted when the frames are measured at its zoom (above 200 %).
+  await page.evaluate(() => document.querySelector("#designer").canvas.reveal("Inbox"));
+  const fitted = await settled(page);
+  expect(fitted.view.zoom).toBeGreaterThan(2);
+  await remeasure();
+  const s = await settled(page);
+  expect(s.view).toEqual(fitted.view);
+  expect(s.frames).toEqual(at100);
+  expectFitted(s, [s.frames.find((f) => f.name === "Inbox")]);
   expect(errors).toEqual([]);
 });
 
