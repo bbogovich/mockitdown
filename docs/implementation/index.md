@@ -1,8 +1,8 @@
 ---
 title: mockitdown Implementation
-impl_version: 0.1.0
+impl_version: 0.3.185
 status: draft
-updated: 2026-11-26
+updated: 2026-12-15
 page_id: HOME
 ---
 
@@ -17,6 +17,7 @@ realize.
 |---|---|
 | [Architecture overview](architecture/index.md) | Package layout, data flow of one block, module map, known debt |
 | [TypeScript core](architecture/typescript.md) · [Web development](architecture/web-dev.md) · [The mockup element](architecture/elements.md) · [The pack gallery](architecture/gallery.md) | The TypeScript variant, its development server and tests, the web component, the pack gallery |
+| [Salesforce Lightning](architecture/slds.md) · [Atlassian](architecture/atlassian.md) · [Fluent UI React](architecture/fluent-web.md) · [Ionic](architecture/ionic.md) · [Flutter](architecture/flutter.md) · [Chakra UI](architecture/chakra.md) · [Mantine](architecture/mantine.md) | The web and mobile toolkit packs: tokens, icons, examples, tests; the other packs, `appkit-classic` and `catalyst` are in [Packs](architecture/packs.md) |
 | [Conformance corpus](conformance.md) · [Requirements status](requirements-status.md) | The cases both variants must render alike; the implementation ledger per requirement |
 | [Syntax](architecture/syntax.md) · [Evaluation](architecture/evaluate.md) · [Packs](architecture/packs.md) · [Rendering](architecture/render.md) · [Styles and assets](architecture/styles-assets.md) · [Markdown integration](architecture/markdown.md) · [Command line](architecture/cli.md) | One page per module group |
 | [Repository layout and shared assets](repository.md) | `python/`, `typescript/`, `shared/`; how the Python build copies the shared assets; the element reference JSON |
@@ -44,3 +45,4 @@ realize.
 | 0.1.0 | 2026-11-24 | Implementation documentation written for the production code |
 | 0.3.2 | 2026-11-25 | Package path python/ (#1) |
 | 0.3.20 | 2026-11-26 | Audit: pages of the TypeScript variant, conformance and status linked; TypeScript build and test, gallery |
+| 0.3.185 | 2026-12-15 | Audit: the toolkit pack pages linked; version and date brought up to date |

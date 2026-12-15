@@ -1,8 +1,8 @@
 ---
 title: Build and publish
-impl_version: 0.3.152
+impl_version: 0.3.185
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: IMPL.BUILD
 ---
 
@@ -31,6 +31,7 @@ A checkout is also checked for generated files that went stale; each of these ex
 ../.venv/bin/python tools/gen_conformance.py --check
 ../.venv/bin/python tools/pack_colours.py --check      # the colours of slds and atlassian from their recipes
 ../.venv/bin/python tools/gen_slds_icons.py --check
+../.venv/bin/python tools/gen_fluent_web_icons.py --check      # likewise gen_ionic_icons, gen_lucide_icons, gen_tabler_icons
 ```
 
 The TypeScript variant (Node ≥ 22) is built and tested in `typescript/` (see
@@ -277,3 +278,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.44 | 2026-11-28 | `roles.json` in the package data (#28) |
 | 0.3.91 | 2026-11-29 | Designer demo published at /designer/ and checked before upload; Designer header tab second on both sites (#131) |
 | 0.3.152 | 2026-12-14 | Audit: the build steps followed in a fresh clone (Python 3.14, `npm ci`, `npm test`); the `--check` commands of the generated files; the CI role catalogue step |
+| 0.3.185 | 2026-12-15 | Audit: the build-and-run steps followed again in a fresh clone (Python 3.14, 1538 tests with only the known role catalogue failure, `npm test` 441 passed, example site built); the icon generators' `--check` |
