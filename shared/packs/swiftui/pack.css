@@ -1318,6 +1318,8 @@
 .mkd-pack-swiftui .mkd-frame:is([data-device="wide"]) .mkd-button[data-size="large"]:is([data-variant="borderedProminent"]) { height: 30px; font-size: 13px; }
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"]) .mkd-button[data-variant="borderless"],
 .mkd-pack-swiftui .mkd-frame:is([data-device="wide"]) .mkd-button[data-variant="borderless"] { color: var(--mkd-fg-2); }
+/* a push button is as wide as its title in a Form too (R-PACK-014.C17); .frame(maxWidth: .infinity) fills the row */
+.mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form__row > .mkd-button:not([data-fill~="x"]) { align-self: flex-start; justify-self: start; }
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"]) .mkd-toggle__track,
 .mkd-pack-swiftui .mkd-frame:is([data-device="wide"]) .mkd-toggle__track { width: 38px; height: 22px; border-radius: 11px; }
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"]) .mkd-toggle__thumb,
@@ -1597,10 +1599,12 @@
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]):has(> .mkd-screen > .mkd-form[data-variant="automatic"]),
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-navstack:has(> .mkd-navstack__content > .mkd-form[data-variant="automatic"]) { --mkd-bg: var(--mkd-mac-window); }
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) { padding: 20px 24px; }
-.mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) > .mkd-section > .mkd-section__body { box-shadow: none; background: none; }
+.mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) > .mkd-section > .mkd-section__body { box-shadow: none; background: none; column-gap: 8px; }
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row { min-height: 0; padding: 3px 0; }
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row > .mkd-textfield .mkd-field__control { min-width: 180px; min-height: 22px; border-radius: 5px; }
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row > .mkd-select .mkd-field__control { min-height: 22px; border-radius: 5px; }
+/* a button stands in the controls column, as a check box does */
+.mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row > .mkd-button { grid-column: 2; }
 
 /* ---------- Gauge ---------- */
 /* linear styles: label and current value above, the bounds either side of the track */

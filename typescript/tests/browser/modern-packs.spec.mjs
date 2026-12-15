@@ -298,6 +298,77 @@ for (const wide of [false, true]) test(`TC-1: swiftui keeps the stepper and the 
   expect(errors).toEqual([]);
 });
 
+/** The buttons of a form with and without a section, and the row and the text field's control each is measured against. */
+async function readFormButtons(page, { pack, device, style = "", idiom = "" }) {
+  const button = pack === "catalyst" ? "UIButton" : "Button";
+  const code = `Form {
+  TextField("Name", text: "Ada")
+  ${button}("Reset All Defaults")
+  ${button}("Delete", role: .destructive)
+  ${button}("Save").variant(.borderedProminent)
+  ${button}("Filled").frame(maxWidth: .infinity)
+  ${button}("Fixed").frame(width: 120)
+  Section("Backup") { ${button}("Back Up Now") }
+}${style}${idiom}`;
+  return page.evaluate(async ([code, pack, device]) => {
+    const m = document.createElement("mockitdown-mockup");
+    m.setAttribute("pack", pack);
+    m.setAttribute("device", device);
+    m.code = code;
+    m.style.cssText = "display:block;width:1600px";
+    document.body.replaceChildren(m);
+    await m.rendered;
+    const r = m.shadowRoot;
+    const box = (e) => (({ left, right, width }) => ({ left, right, width }))(e.getBoundingClientRect());
+    return { diagnostics: m.diagnostics.map(String), field: box(r.querySelector(".mkd-textfield .mkd-field__control")),
+      buttons: Object.fromEntries([...r.querySelectorAll(".mkd-form__row > .mkd-button")].map((b) => {
+        const range = document.createRange(), row = b.parentElement, css = getComputedStyle(row);
+        range.selectNodeContents(b);
+        const { left, right } = box(row);
+        return [b.textContent.trim(), { ...box(b), text: box(range).width,
+          row: { left: left + parseFloat(css.paddingLeft), right: right - parseFloat(css.paddingRight) } }];
+      })) };
+  }, [code, pack, device]);
+}
+
+for (const wide of [false, true]) test(`TC-1: a Button in a Form is sized to its title on the Mac, in swiftui and catalyst, and spans its row on a phone and a tablet (R-PACK-014 C8, C17)${wide ? WIDE : ""}`, async ({ page }) => {
+  await page.setViewportSize({ width: 1700, height: 1100 });
+  if (wide) await wideLetters(page, "-apple-system");
+  const errors = await open(page, "#pack=swiftui");
+  if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
+  const SIZED = ["Reset All Defaults", "Delete", "Save", "Back Up Now"];
+  for (const pack of ["swiftui", "catalyst"]) for (const device of ["desktop", "wide"]) for (const style of ["", ".formStyle(.columns)", ".formStyle(.grouped)"]) {
+    const at = `${pack} ${device} ${style}`;
+    const { diagnostics, field, buttons } = await readFormButtons(page, { pack, device, style });
+    expect(diagnostics, at).toEqual([]);
+    const columns = style !== ".formStyle(.grouped)";
+    for (const title of SIZED) {
+      const b = buttons[title];
+      // the title and the push button's 12 points at each side of it
+      expect(Math.abs(b.width - b.text - 24), `${at} ${title}`).toBeLessThanOrEqual(1);
+    }
+    for (const [title, b] of Object.entries(buttons)) {
+      // in the controls column, under the text field, or at the start of the grouped row
+      expect(Math.abs(b.left - (columns ? field.left : b.row.left)), `${at} ${title}`).toBeLessThanOrEqual(1);
+    }
+    // a width of its own is kept, and .frame(maxWidth: .infinity) still fills the controls column or the row
+    expect(buttons.Fixed.width, at).toBeCloseTo(120, 0);
+    expect(Math.abs(buttons.Filled.right - buttons.Filled.row.right), at).toBeLessThanOrEqual(1);
+  }
+  // iOS and iPadOS, and Mac Catalyst's iPad idiom: the button is the whole row, as before
+  for (const at of [{ pack: "swiftui", device: "phone" }, { pack: "swiftui", device: "tablet" },
+    { pack: "catalyst", device: "desktop", idiom: "\n.userInterfaceIdiom(.pad)" }]) {
+    const { diagnostics, buttons } = await readFormButtons(page, at);
+    expect(diagnostics).toEqual([]);
+    for (const title of SIZED) {
+      const b = buttons[title];
+      expect(Math.abs(b.left - b.row.left), `${at.pack} ${at.device} ${title}`).toBeLessThanOrEqual(6);
+      expect(Math.abs(b.right - b.row.right), `${at.pack} ${at.device} ${title}`).toBeLessThanOrEqual(6);
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
 test("TC-2: swiftui shows the macOS desktop with the Apple logo, the Finder, Safari, Mail and the Dock, and the iPhone and iPad home screens (R-PACK-008 C10, C11, C39)", async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1700, height: 1100 });
