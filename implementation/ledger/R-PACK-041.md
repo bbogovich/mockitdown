@@ -1,0 +1,16 @@
+---
+requirement: R-PACK-041
+title: Mac Catalyst pack
+status: implemented
+version: 0.25.15
+date: 2026-12-14
+issue: 173
+---
+
+# R-PACK-041 — Mac Catalyst pack
+
+<!-- written by `vio-docs ledger record`; never edit -->
+
+| Version | Date | Status | Issue | Change in the code | Pages |
+|---|---|---|---|---|---|
+| 0.25.15 | 2026-12-14 | implemented | #173 | The catalyst pack (C1–C7): shared/packs/catalyst (pack.json: identity, modules, the Desktop group after appkit-classic, idioms mac/pad, windowToolbar NSToolbar, 31 UIKit elements with samples, variantNames, formVariants, tokens fg-3 and success, five glyphs drawn anew, the extended notice; pack.css: the iPad idiom at 77 %, UIPageControl, UICollectionViewCell, UITextView, UIColorWell, NSToolbar alone); swiftui's check boxes in the Mac idiom; catalyst-mac-idiom, catalyst-ipad-idiom and catalyst-settings, their conformance cases, the example site page and User guide entry, the roadmap without the row; IT-94 | [Packs](../narrative/architecture/packs.md), [Pack authoring guide](../narrative/pack-authoring.md), [Testing](../narrative/testing.md) |

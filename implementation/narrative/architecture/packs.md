@@ -1542,6 +1542,37 @@ running. `python/examples/site/docs/packs/appkit-classic.md` shows the desktop, 
 mockups. The menu bar clock keeps its two spaces (`white-space: pre` in `mac-desktop.css`, for `swiftui` too).
 Tests: IT-93, IT-75, IT-78.
 
+## Mac Catalyst — `shared/packs/catalyst/` (R-PACK-041)
+
+`catalyst` extends `swiftui` and draws iPad apps brought to the Mac with Mac Catalyst on macOS 26. It stands in the
+Desktop group after `appkit-classic` as a toolkit (`python/tools/pack_groups.py`). `import MacCatalyst` and
+`import Catalyst` select it; `UIKit` stays in `neutral_modules`, and `_select_pack` / `selectPack` take a neutral
+module's pack only as a fallback, when no other import and no `@Screen(pack:)` names one, so a pasted SwiftUI view
+importing UIKit stays `swiftui` (R-EVAL-011.C3).
+
+Four `pack.json` keys, read by both registries and inherited (R-PACK-002.C12 to C14):
+
+| Key | Catalyst's value | Read by |
+|---|---|---|
+| `idioms`, `idiom` | `{"mac": "desktop", "pad": "tablet"}`, `"mac"` | `screen_idiom` / `screenIdiom` (`render/__init__`, `render/index`) reads the root view's `idiom` attribute (the pack modifier `.userInterfaceIdiom(.pad)`; `idiom` is a common parameter in `roles.json`), an unknown one warns (code `modifier`) and gives the default; `render_screen` sets `renderer.device` to the idiom's form, writes `data-idiom` on the window and `data-device` (the form drawn) on the frame, while size and chrome stay the device's |
+| `variantNames` | UIKit's style names → swiftui's (`filled` → `borderedProminent`, `gray`/`tinted` → `bordered`, `roundedRect` → `roundedBorder`, `inline` → `graphical`, `wheels` → `wheel`, `actionSheet` → `action-sheet`) | `Renderer.view` renames `attrs["variant"]` before the role handler |
+| `windowToolbar` | `"NSToolbar"` | `window_views` / `windowViews`: when the first of several views is that element it is consumed and the title bar may unify (`titlebar_mode`); otherwise no toolbar row, and the navigation bar stays inside the window; content inside it warns (code `chrome`) |
+
+`sizes` drops swiftui's `watch`, `vision` and `tv` with `null`. Its figures carry `mkd-pack-swiftui mkd-pack-catalyst`
+(every lineage class below `base`, R-PACK-003.C7), so swiftui's scoped rules apply and `pack.css` only adds.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Mac idiom | every element, at `desktop` | swiftui's macOS 26 controls at 100 % and 13 points; `.mkd-frame[data-idiom="mac"]` joins swiftui's check box rules (in `swiftui/pack.css`, which now also sizes text under the menu bar), so every toggle is a check box before its label; `formVariants` draws a `UIPickerView` wheel as the pop-up button at `desktop` |
+| iPad idiom | every element, at `tablet` | swiftui's iPadOS form under `zoom: 0.77` on the screen (17-point text at 13.09); the split view's column titles at 19.5 points so they stay at 15 inside the zoom |
+| UIKit names | 31 elements, `UINavigationController` … `UIToolbar`, and `NSToolbar` | over existing roles with samples (`UITableViewCell` `detailText` → subtitle, `UIPageControl` `numberOfPages`/`currentPage`, `UIAlertController` `preferredStyle`) |
+| Own rules | `UIPageControl`, `UICollectionViewCell`, `UITextView`, `UIColorWell`, `NSToolbar` alone | page dots, a tile, a bordered text view, the colour well's ring (a conic gradient), a bar; the fit form's tab bar back in place |
+| Tokens and icons | `fg-3`, `success`; `fork.knife`, `leaf`, `cup.and.saucer`, `birthday.cake`, `flame` | readable tertiary text (45 % black, 42 % white) and the increased-contrast green; five glyphs drawn anew; the notice extends swiftui's with Mac Catalyst and UIKit |
+
+The examples `catalyst-mac-idiom` and `catalyst-ipad-idiom` (also conformance cases) are the same recipes app, the
+second with `.userInterfaceIdiom(.pad)`; `catalyst-settings` is its settings window at `fit`.
+`python/examples/site/docs/packs/catalyst.md` shows the two idioms one after the other. Tests: IT-94.
+
 ## Salesforce Lightning — `shared/packs/slds/` (R-PACK-034)
 
 The first pack that shows a vendor's own icon files; it has [its own page](slds.md).
@@ -1637,3 +1668,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.163 | 2026-12-14 | `swiftui`: the tvOS form, its chrome (the full screen in its safe area, the bezel outside), the tab bar at the top, focus, capsules and rows, `.focused()`, `Shelf`, `PosterCard`, `TopShelf` and the Apple TV Home Screen (R-DEV-011, #170) |
 | 0.3.164 | 2026-12-14 | Classic AppKit, macOS 14 Sonoma: the `appkit-classic` pack, its glyphs and notice, `appkit-desktop`; the macOS desktop moved into `_partials/mac-desktop.css` for both Apple packs; `import AppKit` selects the pack (R-PACK-040, R-EVAL-011, #171) |
 | 0.3.165 | 2026-12-14 | `appkit-classic`: `appkit-running`, `appkit-mail`, `appkit-xcode`, `appkit-settings`; grouped forms as System Settings, the pane icons, labelled pop-ups, `.labelsHidden()`, check boxes, struct rows, readable tertiary text; the clock's two spaces kept (R-PACK-040, #172) |
+| 0.3.166 | 2026-12-14 | Mac Catalyst: the `catalyst` pack in the Mac and the iPad idiom, `idioms`, `idiom`, `variantNames`, `windowToolbar`, `sizes` `null`, lineage classes on the figure, `import UIKit` as a fallback; swiftui's text under the menu bar (R-PACK-041, R-PACK-002, R-PACK-003, R-EVAL-011, #173) |

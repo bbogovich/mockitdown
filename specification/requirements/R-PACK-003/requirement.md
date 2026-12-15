@@ -2,8 +2,8 @@
 id: R-PACK-003
 title: Pack inheritance
 status: active
-version: 0.12.10
-rev: 2
+version: 0.25.15
+rev: 3
 page: PACK.1
 slot: reqs
 order: 3
@@ -12,7 +12,7 @@ realizes: [F-3, F-7]
 constrained_by: [A-PACK-1]
 decisions: [ADR-4]
 reverse_engineered: true
-hash: 6a58c8608b1a
+hash: 1831d833feb9
 pins: [specification@0.24.6]
 ---
 
@@ -22,5 +22,5 @@ C3: The pack registry MUST merge `elements`, `modifiers`, `chrome`, `sizes`, `ic
 C4: The pack registry MUST merge `tokens` per mode over the parent's tokens of that mode.
 C5: Font aliases MUST be resolved from the pack itself up through its ancestors, the nearest definition winning; an unmapped name MUST resolve to itself.
 C6: The pack registry MUST record which element names the pack defines itself, as distinct from inherited ones.
-C7: The pack's lineage MUST be the chain from the root pack to the pack, and the stylesheet for a pack MUST include every pack in its lineage, root first.
+C7: The pack's lineage MUST be the chain from the root pack to the pack, the stylesheet for a pack MUST include every pack in its lineage, root first, and a figure MUST carry the class `mkd-pack-<id>` of every pack in its lineage below the root, root first (only its own for a pack extending the root), so that each one's scoped rules apply.
 V1: A pack extending `fluent` that redefines `Button` and adds one token keeps every other Fluent element and token, and its stylesheet contains base, then fluent, then its own CSS.

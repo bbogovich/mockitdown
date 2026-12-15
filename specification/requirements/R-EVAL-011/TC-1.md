@@ -12,5 +12,5 @@ and its texts with no diagnostics (C1-C5, V1). `@ViewBuilder` marks view propert
 while another attribute leaves an ordinary property (C1); access and `static` modifiers, conformance
 lists, `return`, optional types, force unwraps and key paths are accepted silently (C2); the nine neutral
 modules select no pack and draw no warning, alongside `import SwiftUI` too, `import AppKit` selects
-`appkit-classic`, while an unknown module warns (C3); `$name` and `.constant(x)` read the value (C4); action closures and behaviour-only modifiers'
+`appkit-classic`, `import UIKit` selects `catalyst` alone but beside `import SwiftUI` (in either order) or `@Screen(pack:)` leaves theirs, silently (also `typescript/tests/unit/evaluate.test.ts`), while an unknown module warns (C3); `$name` and `.constant(x)` read the value (C4); action closures and behaviour-only modifiers'
 closures produce no views and no diagnostics (C5).

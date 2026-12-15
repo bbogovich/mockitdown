@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.14
+spec_version: 0.25.15
 status: draft
 updated: 2026-12-14
 page_id: PACK.5
@@ -1731,13 +1731,13 @@ Built in one issue: most of the drawing is the `swiftui` pack's.
 
 **R-PACK-041.TC-1 — The pack, automated**
 
-1. `CatalystPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+1. `CatalystPackTests` (`python/tests/test_catalyst.py`): the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
    and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
    WCAG 2.2 AA in light and dark where a clause asks it.
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
    every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Desktop group directly after `appkit-classic` (R-PACK-008.TC-1), the
    example site has its page, and the roadmap page no longer lists it.
-3. Browser test, light and dark: `catalyst-mac-idiom` shows the parts its clause names, in the pack's tokens, requests nothing from
+3. Browser test (`typescript/tests/browser/catalyst.spec.mjs`), light and dark, also in wider letters: `catalyst-mac-idiom` shows the parts its clause names, in the pack's tokens, requests nothing from
    the network and does not overflow; the conformance case `catalyst-mac-idiom` exists and both variants match it.
 4. Browser test: one screen in both idioms has C3's sizes and controls, and C5's toolbar placement with and without
    `NSToolbar`.
@@ -1746,7 +1746,7 @@ Built in one issue: most of the drawing is the `swiftui` pack's.
 
 The gallery's Examples tab for the pack lists `catalyst-mac-idiom`, `catalyst-ipad-idiom` and `catalyst-settings` before the shared examples, each rendering without a diagnostic
 and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
-renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+renders in the pack without a diagnostic, with its controls in the pack's style and its text readable (at least 3:1, C7). Tested in `typescript/tests/browser/catalyst.spec.mjs` and `test_own_examples` of `python/tests/test_catalyst.py`.
 
 **R-PACK-041.TC-M1 — The pack looks like the original**
 
@@ -1758,13 +1758,13 @@ citing the clause).
 
 | | Statement |
 |---|---|
-| C1 | The pack `catalyst` MUST extend `swiftui` and imitate apps built with Mac Catalyst on macOS 26, with `framework` naming "Mac Catalyst · UIKit on macOS 26", `version` "macOS 26", and the import modules `MacCatalyst`, `Catalyst` and `UIKit`, listed in the Desktop group. |
-| C2 | Its default device MUST be `desktop` with chrome `macos`, and it MUST offer the same source in both idioms: the Mac idiom by default, and the iPad idiom for the element or screen carrying `.userInterfaceIdiom(.pad)`. |
-| C3 | In the iPad idiom the interface MUST be drawn as iPadOS draws it, controls included, scaled to 77 % (17-point body text at 13.09 points); in the Mac idiom it MUST be drawn at 100 % with the Mac's controls: push buttons, pop-up buttons and check boxes in place of capsules, menus and switches, and 13-point body text. |
-| C4 | The pack MUST add UIKit's names over existing roles, at least: `UINavigationController`, `UINavigationBar`, `UISplitViewController`, `UITabBarController`, `UITableView` (plain, grouped, inset grouped), `UITableViewCell`, `UICollectionView`, `UICollectionViewCell`, `UIButton`, `UISwitch`, `UISlider`, `UIStepper`, `UISegmentedControl`, `UIPageControl`, `UITextField`, `UITextView`, `UISearchBar`, `UILabel`, `UIImageView`, `UIStackView`, `UIProgressView`, `UIActivityIndicatorView`, `UIDatePicker`, `UIPickerView`, `UIColorWell`, `UIAlertController` (alert and action sheet), `UIMenu`, `UIToolbar` and `NSToolbar`. |
-| C5 | With `NSToolbar` in the window, the navigation bar's title and items MUST move to the Mac's unified toolbar; without it the navigation bar MUST stay inside the window below the title bar, as a Catalyst app without a toolbar shows it. |
+| C1 | The pack `catalyst` MUST extend `swiftui` and imitate apps built with Mac Catalyst on macOS 26, with `framework` naming "Mac Catalyst · UIKit on macOS 26", `version` "macOS 26", and the import modules `MacCatalyst`, `Catalyst` and `UIKit` (`UIKit` selecting it only when no other import or directive selects a pack, R-EVAL-011.C3), listed in the Desktop group directly after `appkit-classic` as a toolkit, not an operating system (R-PACK-008.C12). |
+| C2 | Its default device MUST be `desktop` with chrome `macos`, offering the forms `phone` to `wide` but not swiftui's `watch`, `vision` and `tv`, and it MUST offer the same source in both idioms (`pack.json` `idioms` and `idiom`, R-PACK-002.C12): the Mac idiom by default, drawn as swiftui's `desktop` form, and the iPad idiom for the screen whose root view carries `.userInterfaceIdiom(.pad)`, drawn as its `tablet` form; either is drawn inside the device's own frame, size and chrome, the frame carrying `data-idiom` (`mac` or `pad`), and an unknown idiom MUST warn (code `modifier`) and draw the Mac idiom. |
+| C3 | In the iPad idiom the interface MUST be drawn as iPadOS draws it, controls included, scaled to 77 % (17-point body text at 13.09 points), the column titles of the unified toolbar kept at the Mac's 15 points; in the Mac idiom it MUST be drawn at 100 % with the Mac's controls: push buttons, pop-up buttons and check boxes in place of capsules, menus and switches (every toggle a check box before its label, a `UIPickerView` a pop-up button), and 13-point body text; `fit` (the Reference) MUST draw the Mac idiom. |
+| C4 | The pack MUST add UIKit's names over existing roles (with `UIBarButtonItem` and `UIAction` besides), UIKit's names of a style mapped onto those swiftui draws (`pack.json` `variantNames`, R-PACK-002.C13: `.filled` as `.borderedProminent`, `.gray` and `.tinted` as `.bordered`, `.roundedRect` as `.roundedBorder`, `.inline` as `.graphical`, `.wheels` as `.wheel`, `.actionSheet` as `action-sheet`), at least: `UINavigationController`, `UINavigationBar`, `UISplitViewController`, `UITabBarController`, `UITableView` (plain, grouped, inset grouped), `UITableViewCell`, `UICollectionView`, `UICollectionViewCell`, `UIButton`, `UISwitch`, `UISlider`, `UIStepper`, `UISegmentedControl`, `UIPageControl`, `UITextField`, `UITextView`, `UISearchBar`, `UILabel`, `UIImageView`, `UIStackView`, `UIProgressView`, `UIActivityIndicatorView`, `UIDatePicker`, `UIPickerView`, `UIColorWell`, `UIAlertController` (alert and action sheet), `UIMenu`, `UIToolbar` and `NSToolbar`. |
+| C5 | With `NSToolbar` in the window — `NSToolbar()` written first in the screen, before the root view (`pack.json` `windowToolbar`, R-PACK-002.C14), which the title bar consumes — the navigation bar's title and items MUST move to the Mac's unified toolbar; without it the navigation bar MUST stay inside the window below the title bar, as a Catalyst app without a toolbar shows it; an `NSToolbar` there with content MUST warn (code `chrome`) that its items come from the navigation bar; on its own `NSToolbar` MUST be drawn as a bar. |
 | C6 | The gallery MUST show the pack's own examples before the shared ones, each a pattern with `"packs": ["catalyst"]`: `catalyst-mac-idiom` (a recipes app with a sidebar, a list and a detail in the Mac idiom), `catalyst-ipad-idiom` (the same app and data in the iPad idiom) and `catalyst-settings` (a Mac preferences window of a Catalyst app); content is invented, and the example-site page MUST show the first two one after the other and say how they differ. |
-| C7 | The pack's rules MUST add to the inherited ones without repeating them (R-PACK-018.C9), it MUST inherit or extend the `trademarks` notice of `swiftui`, every new element whose generic sample would show nothing of its job MUST have a `sample`, and the conformance corpus MUST hold the case `catalyst-mac-idiom`. |
+| C7 | The pack's rules MUST add to the inherited ones without repeating them (R-PACK-018.C9; its figures carry swiftui's class, R-PACK-003.C7, and swiftui's check box rules name the Mac idiom), it MUST extend the `trademarks` notice of `swiftui` with Mac Catalyst and UIKit, every new element whose generic sample would show nothing of its job MUST have a `sample`, the conformance corpus MUST hold the cases `catalyst-mac-idiom` and `catalyst-ipad-idiom`, and text in its examples MUST keep at least 3:1 contrast against its ground in light and dark (the tertiary text 45 % black, 42 % white in dark, the success colour light #248a3d). |
 | V1 | The same screen carrying and not carrying `.userInterfaceIdiom(.pad)` shows a switch at 77 % in the first and a check box at 100 % in the second. |
 
 ---
@@ -2582,12 +2582,13 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.15 | 2026-12-14 | as built (#173): C1 UIKit selects catalyst only alone, listed after appkit-classic as a toolkit; C2 idioms drawn as swiftui's desktop and tablet forms inside the device's frame, data-idiom, an unknown idiom warns, no watch/vision/tv; C3 iPad column titles at 15 points, toggles as check boxes, UIPickerView a pop-up, fit draws the Mac idiom; C4 UIBarButtonItem, UIAction and UIKit's style names; C5 NSToolbar written first, consumed, warns with content; C7 lineage classes, notice extended, catalyst-ipad-idiom case, 3:1 text; TC-1 and TC-2 name their tests |
 | 0.25.14 | 2026-12-14 | as built (#172): the running desktop and the mimics; C13 grouped forms as System Settings, C14 labelled pop-ups, labelsHidden, check boxes and struct rows, C15 readable text; TC-2 names its tests |
 | 0.25.13 | 2026-12-14 | as built (#171): the pack with appkit-desktop — C2, C3, C5, C6, C9, C10 as built (title bar 28 and unified 52 points, the selected toolbar item's fill, the 24-point menu bar, the accent and selection blues, sortColumn:, selectedRows:, .alternatingRows(), the sheet's grabber only at fit, the 260-point alert, the mac-desktop.css partial shared with swiftui); C11 and C12 discovered: the desktop's elements under swiftui's names with Window, WindowToolbar, NSBrowserColumn, NSBrowserCell, and the three imports selecting the pack; TC-1 |
 | 0.25.8 | 2026-12-14 | as built (#162): the dither keeps the picture's tone, its levels evenly spaced or not, and draws a level unmixed |
 | 0.25.5 | 2026-12-14 | as built (#159): the room beside the command bar's names gives way, and a button too wide for its column ends in an ellipsis (C7, C8) |
 | 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
-| 0.25.0 | 2026-12-14 | New R-PACK-041: Mac Catalyst pack; New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
+| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
@@ -2634,11 +2635,12 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.14 | 2026-12-14 | as built (#172): the running desktop and the mimics; C13 grouped forms as System Settings, C14 labelled pop-ups, labelsHidden, check boxes and struct rows, C15 readable text; TC-2 names its tests |
 | 0.25.13 | 2026-12-14 | as built (#171): the pack with appkit-desktop — C2, C3, C5, C6, C9, C10 as built (title bar 28 and unified 52 points, the selected toolbar item's fill, the 24-point menu bar, the accent and selection blues, sortColumn:, selectedRows:, .alternatingRows(), the sheet's grabber only at fit, the 260-point alert, the mac-desktop.css partial shared with swiftui); C11 and C12 discovered: the desktop's elements under swiftui's names with Window, WindowToolbar, NSBrowserColumn, NSBrowserCell, and the three imports selecting the pack; TC-1 |
 | 0.25.8 | 2026-12-14 | as built (#162): the dither keeps the picture's tone, its levels evenly spaced or not, and draws a level unmixed |
 | 0.25.5 | 2026-12-14 | as built (#159): the room beside the command bar's names gives way, and a button too wide for its column ends in an ellipsis (C7, C8) |
 | 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
-| 0.25.0 | 2026-12-14 | New R-PACK-041: Mac Catalyst pack; New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
+| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |

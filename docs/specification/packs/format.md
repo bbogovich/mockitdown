@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.25.10
+spec_version: 0.25.15
 status: draft
 updated: 2026-12-14
 page_id: PACK.1
@@ -58,6 +58,11 @@ chrome `none` (C4); light and dark tokens (C5); an element definition's role, pa
 a modifier with and without a fixed value sets its attribute (C7); a font alias (C8), a size (C9) and an icon (C10)
 map as given; `{"id": "acme", "extends": "mui"}` has the Material UI pack's elements, tokens, modifiers, chrome and
 sizes (V1).
+`PackJsonKeyTests.test_idioms_variant_names_and_window_toolbar`: a size `null` drops the parent's form (C9); `idioms`,
+`idiom` and `windowToolbar` are inherited, a screen is drawn in the idiom its root's modifier names (`data-idiom`,
+`data-device` the form drawn) and an unknown idiom warns and draws the default (C12); a child's `variantNames` entry
+replaces its parent's and renames the written variant (C13); the title bar unifies only when the screen begins with
+the `windowToolbar` element (C14). Catalyst's own use: `python/tests/test_catalyst.py`.
 `TrademarkTests.test_the_key_is_read_and_inherited` (and `typescript/tests/unit/packs.test.ts`, "the trademarks
 notice is read …"): a pack's own `trademarks` is read, a child declaring none takes its parent's, a child declaring
 one keeps its own, and `base` has none (C1, C11).
@@ -66,7 +71,7 @@ one keeps its own, and `base` has none (C1, C11).
 
 | | Statement |
 |---|---|
-| C1 | The pack registry MUST read these `pack.json` keys, all optional except as stated: `id` (default: the directory name), `name` (default: the id), `framework`, `version`, `extends`, `modules`, `device`, `chrome`, `tokens`, `elements`, `modifiers`, `fonts`, `sizes`, `icons`, `hidden` (R-PACK-010), `attrs` (R-PACK-011), `glyphs` and `period` (R-PACK-031), `trademarks` (R-PACK-008.C11), `darkForms` and `formVariants` (R-DEV-011.C12, C13); other keys MUST be ignored. |
+| C1 | The pack registry MUST read these `pack.json` keys, all optional except as stated: `id` (default: the directory name), `name` (default: the id), `framework`, `version`, `extends`, `modules`, `device`, `chrome`, `tokens`, `elements`, `modifiers`, `fonts`, `sizes`, `icons`, `hidden` (R-PACK-010), `attrs` (R-PACK-011), `glyphs` and `period` (R-PACK-031), `trademarks` (R-PACK-008.C11), `darkForms` and `formVariants` (R-DEV-011.C12, C13), `idioms`, `idiom`, `variantNames` and `windowToolbar` (C12 to C14); other keys MUST be ignored. |
 | C11 | A pack that declares no `trademarks` notice MUST take its parent's, and a root pack without one MUST have none. |
 | C2 | `modules` MUST be a list of module names that `import <Module>` accepts to select the pack. |
 | C3 | `device` MUST be the pack's default device form (default: the parent's, and `desktop` for a root pack). |
@@ -75,8 +80,11 @@ one keeps its own, and `base` has none (C1, C11).
 | C6 | `elements` MUST map element names to element definitions (R-PACK-004). |
 | C7 | `modifiers` MUST map modifier names to `{ "attr": <attribute>, "value": <optional fixed value> }` (R-EVAL-009.C2). |
 | C8 | `fonts` MUST map font style names written in the source (`.font(.h4)`) to canonical font styles. |
-| C9 | `sizes` MUST map device forms to `[width, height]` in logical points, overriding the default device sizes. |
+| C9 | `sizes` MUST map device forms to `[width, height]` in logical points, overriding the default device sizes; `null` MUST drop a form the parent offers as its own. |
 | C10 | `icons` MUST map icon names to built-in glyph names, consulted before the global icon aliases. |
+| C12 | `idioms` MUST map an idiom to the device form a screen in it is drawn as, inside the device's own frame, size and chrome, and `idiom` MUST name the default one; the screen MUST be drawn in the idiom its root view's `idiom` attribute names (set by a pack modifier), the frame's `data-device` naming the form drawn and `data-idiom` the idiom; both MUST be inherited. |
+| C13 | `variantNames` MUST map an element name to `{written variant: drawn variant}`, renaming the element's variant before it is drawn; a child's entry for an element MUST replace the parent's entry for it. |
+| C14 | `windowToolbar` MUST name an element with which the macOS title bar unifies with the root's toolbar row only when the screen's first view is that element, the title bar consuming it; a screen of such a pack that does not begin with it MUST get no toolbar row in its title bar, while a pack without `windowToolbar` lets the root decide (R-DEV-010.C2); it MUST be inherited. |
 | V1 | A minimal `{"id": "acme", "extends": "mui"}` loads with the Material UI pack's elements, tokens, modifiers, chrome and sizes. |
 
 ---
@@ -97,7 +105,9 @@ extending `fluent` that redefines `Button`, adds an element and overrides one mo
 argument map keeps every other Fluent entry (C3, V1); one light token is replaced and the dark tokens are Fluent's (C4,
 V1); a font alias resolves from the nearest pack, then its ancestors, and an unmapped name to itself (C5);
 `own_elements` holds only the pack's own definitions (C6); the lineage is base, fluent, the pack, and its stylesheet
-holds base, then Fluent, then its own CSS before its own token rules (C7, V1).
+holds base, then Fluent, then its own CSS before its own token rules (C7, V1). `python/tests/test_catalyst.py` `test_inherits_swiftui`: a `catalyst`
+figure carries `mkd-pack-swiftui mkd-pack-catalyst`, and the conformance corpus holds every other pack's figure with
+its own class only (C7).
 
 **Realizes.** F-3, F-7 · **Decisions.** ADR-4
 
@@ -109,7 +119,7 @@ holds base, then Fluent, then its own CSS before its own token rules (C7, V1).
 | C4 | The pack registry MUST merge `tokens` per mode over the parent's tokens of that mode. |
 | C5 | Font aliases MUST be resolved from the pack itself up through its ancestors, the nearest definition winning; an unmapped name MUST resolve to itself. |
 | C6 | The pack registry MUST record which element names the pack defines itself, as distinct from inherited ones. |
-| C7 | The pack's lineage MUST be the chain from the root pack to the pack, and the stylesheet for a pack MUST include every pack in its lineage, root first. |
+| C7 | The pack's lineage MUST be the chain from the root pack to the pack, the stylesheet for a pack MUST include every pack in its lineage, root first, and a figure MUST carry the class `mkd-pack-<id>` of every pack in its lineage below the root, root first (only its own for a pack extending the root), so that each one's scoped rules apply. |
 | V1 | A pack extending `fluent` that redefines `Button` and adds one token keeps every other Fluent element and token, and its stylesheet contains base, then fluent, then its own CSS. |
 
 ---
@@ -1481,6 +1491,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.15 | 2026-12-14 | as built (#173): C1 and C12 to C14 the keys idioms, idiom, variantNames and windowToolbar; C9 a size null drops the parent's form; TC-1 names their test; as built (#173): C7 a figure carries the class of every pack in its lineage below the root, so a child's figures take its parent's scoped rules; TC-1 names the test |
 | 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |
 | 0.25.5 | 2026-12-14 | as built (#159): a stepper and a title too wide for their card stay inside it, in fonts wider than San Francisco (C15, C16); as built (#159): a desktop icon's name wider than its icon hangs over both sides (C26) |
 | 0.25.1 | 2026-12-14 | TC-1 verifies C43 (SRC-31) |
@@ -1555,6 +1566,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |
 | 0.25.5 | 2026-12-14 | as built (#159): a stepper and a title too wide for their card stay inside it, in fonts wider than San Francisco (C15, C16); as built (#159): a desktop icon's name wider than its icon hangs over both sides (C26) |
 | 0.25.1 | 2026-12-14 | TC-1 verifies C43 (SRC-31) |
 | 0.25.0 | 2026-12-14 | the packs of the roadmap page (SRC-31): C43 new ships and places them; C9, C12 and C13 name them |
