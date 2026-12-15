@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: Unknown labelled arguments
-verifies: [C7, C8, C9, C10, C11, C12]
+verifies: [C7, C8, C9, C10, C11, C12, C13]
 ---
 
 Conformance case `diag-unknown-label` in pack antd (a misspelt label on a core element, `VStack(spacng:)`,
@@ -16,3 +16,8 @@ samples render without the warning; the Python suite also renders the whole corp
 label each role looks up and fails on one the table omits (C12). `test_examples.py` (example site and
 its component files) and the pattern tests (R-WEB-004.TC-7) fail on any diagnostic, `gen_reference.py
 --check` on a declared sample with one (C10, F-12.AC5).
+
+C13: conformance case `eval-number-stepper` (pack mantine, both suites) and, in both hand-written suites, eleven calls of
+`Stepper` in `mantine`, `mui` and `prime`: a text, a variable holding one, a `value:` or a `label:` draws the number stepper; a
+list, a number, `steps:`, `active:`, children and an empty call draw the row of steps, which still warns about `value:` in
+`mantine`; antd's `Steps("Plan")`, with no inherited number stepper, stays a row of steps.

@@ -2,8 +2,8 @@
 id: R-EVAL-004
 title: Binding element arguments
 status: active
-version: 0.13.12
-rev: 3
+version: 0.25.23
+rev: 4
 page: LANG.2
 slot: reqs
 order: 4
@@ -11,7 +11,7 @@ source: [SRC-2, SRC-12]
 realizes: [F-2, F-3, F-12]
 constrained_by: [A-EVAL-1, M-PACK-2, M-VIEW-1]
 reverse_engineered: true
-hash: 6c5e39247c82
+hash: a3c56c3c993a
 refs: [R-PACK-011, R-PACK-017]
 pins: [specification@0.24.6]
 ---
@@ -29,4 +29,6 @@ C9: If a labelled argument of an element call is not understood (C7) and its val
 C10: The shipped design patterns, the reference samples and the example site MUST render without a warning of C9.
 C11: When a role's rule has no `params`, or the TypeScript core has no role rules loaded, the evaluator MUST NOT report the warning of C9 for that role's elements.
 C12: The Python test suite MUST fail when rendering the conformance corpus looks up a label on a view that neither the common `params` nor its role's name.
+C13: Where a pack makes the name of an inherited element of role `stepper` an element of role `steps` (Mantine's, MUI's and PrimeVue's `Stepper`), and a call of it has no trailing closure, none of the labels `steps`, `items`, `active`, `activeStep`, `current`, `selection` and `errors`, and either a first positional argument that is a text or, without positional arguments, a `label` or `value` label, the evaluator MUST bind the call to the inherited element, so that it draws the number stepper; any other call stays the pack's row of steps.
 V2: `Text("Hi", colour: .red)` warns "'colour' is not understood by Text in pack 'base'" at line 1, column 12 and still renders `Hi`; `Toggle("Wi-Fi", unheard: $on)`, `Button("Go", action: { … })`, `Button("Save", type: "primary")` in antd and `Card(cover: Image("photo.png"))` warn nothing.
+V3: In `mantine`, `Stepper("Guests", value: 2)` is the number stepper with the label Guests and the value 2, without a warning; `Stepper(["Cart", "Pay"], active: 1)` is a row of two steps, the second current.

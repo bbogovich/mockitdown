@@ -4,3 +4,5 @@
 two are separate packs because neither names nor looks agree.
 
 Built in two issues: the pack with `mantine-app-shell`, then the other examples and the shared ones.
+
+Mantine's `Stepper` is a row of steps; the vocabulary's number stepper keeps its drawing in the pack by R-EVAL-004.C13.

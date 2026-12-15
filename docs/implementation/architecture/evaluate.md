@@ -1,8 +1,8 @@
 ---
 title: Evaluation
-impl_version: 0.3.126
+impl_version: 0.3.174
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: IMPL.EVAL
 ---
 
@@ -151,6 +151,11 @@ Closures are captured as `Thunk(closure, env)` and run only where views are expe
   arguments (slots); action closures are dropped (R-EVAL-004). Labels and the parameter name of a
   positional argument go through the same `attrs` maps, element first, then pack (R-PACK-011.C1,
   C3; `labelFor` in `evaluate.ts`).
+- First `_number_stepper(el, call, values)` (TypeScript `numberStepper`) may swap the element definition: where the
+  pack's element has role `steps` and the lineage holds one of the same name with role `stepper`, a call with a text, or
+  with only `label:` or `value:`, is bound to that one (R-EVAL-004.C13). The argument values are therefore evaluated
+  before any is bound, once each. The view's `element` is the inherited definition; the design tools, which look an
+  element up by name, still describe it as a row of steps (the inspector shows `value:` without a type).
 - Before binding a labelled argument, `_understood(el, arg, val)` decides whether anything reads it
   (R-EVAL-004.C7, #32): the element's `params` or `defaults`, an alias of the element (`el.attrs`) or of
   its pack (`pack.attrs`), a name the element's `types` gives a type (`ElementDef.typed`, R-PACK-017.C3,
@@ -224,7 +229,7 @@ Where they relied on a label being dropped, the fix went where the label belonge
 |---|---|---|
 | carbon, mui, sapui5 `Link`; tailwind `Link` | `destination:` (the core `Link`'s second param) | element alias to `href` (tailwind: `url`) |
 | swiftui `ShareLink` | `item:` | element alias to `url` |
-| mui `Stepper` (role `steps`) | `value:` (the core `Stepper`'s) | element alias to `activeStep`, as prime's `value` → `current` |
+| mui `Stepper` (role `steps`) | `value:` (the core `Stepper`'s) | element alias to `activeStep`, as prime's `value` → `current`; without steps the call is the core's number stepper since #181 (C13) |
 | patterns chat, list-detail, mail-client, wizard | `Row(…, subtitle:, detail:, avatar:)` | `ListItem(…)`: antd's and bootstrap's `Row` is a grid row, prime's a table row |
 | example site (prime, swiftui, vuetify pages, vuetify components) | `badge:` on a menu item, `selection:` on ColorPicker, `fluid:`, `chips:`, `lines:` on VList, `destructive:` on VListItem, `hideDetails:` on VSwitch | removed (they never had an effect); `VDivider(inset: true)` became `variant: "inset"` |
 | conformance `lang-colors` | `Color(red:green:blue:)` | kept: the case now expects the three warnings (the RGB form is not rendered) |
@@ -249,3 +254,4 @@ Where they relied on a label being dropped, the fix went where the label belonge
 | 0.3.103 | 2026-11-29 | Libraries: `libraries.py` (`library_name`, `Libraries`), qualified `L.Name` before dotted names, unqualified resolution with the struct's library in `Env.library`, the ambiguity error, self-embedding over `(library, name)` keys (R-IMP-007, R-IMP-004, R-EVAL-003.C1, C9, R-EVAL-005.C10); IT-82 (#77) |
 | 0.3.104 | 2026-11-29 | Library blocks of the page: `import "#name"` from `ImportContext.libraries`, `missing_message`, `nested_directory`, `load_library` (R-IMP-008) (#78) |
 | 0.3.126 | 2026-12-14 | `evaluate.py` split into `env.py`, `component_loader.py`, `struct_cycles.py` and `operators.py`, parallel to the TypeScript core; the names importable from `mockitdown.evaluate` unchanged (#153) |
+| 0.3.174 | 2026-12-15 | `_number_stepper`, `numberStepper`: the core's number stepper where a pack's `Stepper` is a row of steps (R-EVAL-004.C13, #181) |

@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.22
+spec_version: 0.25.23
 status: draft
 updated: 2026-12-15
 page_id: PACK.5
@@ -2314,6 +2314,8 @@ two are separate packs because neither names nor looks agree.
 
 Built in two issues: the pack with `mantine-app-shell`, then the other examples and the shared ones.
 
+Mantine's `Stepper` is a row of steps; the vocabulary's number stepper keeps its drawing in the pack by R-EVAL-004.C13.
+
 **R-PACK-045.TC-1 — The pack, automated**
 
 1. `python/tests/test_mantine.py` `MantinePackTests` and `MantineIconTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
@@ -2330,9 +2332,16 @@ Built in two issues: the pack with `mantine-app-shell`, then the other examples 
 
 **R-PACK-045.TC-2 — The pack's examples**
 
-The gallery's Examples tab for the pack lists `mantine-app-shell`, `mantine-spotlight` and `mantine-form` before the shared examples, each rendering without a diagnostic
-and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
-renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+1. `python/tests/test_mantine.py` `MantinePackTests`: the three own examples in order with their device, chrome and parts,
+   the command palette's shell the app shell's own, nothing fetched; every shared example without a diagnostic, light and
+   dark, each `Stepper` in them a number stepper; a month's weeks from Monday; the example site's page holds the first two.
+2. Browser test `typescript/tests/browser/mantine.spec.mjs`, light and dark, also in a Linux reader's wider fonts
+   (`wide-fonts.mjs`): the Examples tab lists `mantine-app-shell`, `mantine-spotlight` and `mantine-form` before the
+   shared examples, each without a diagnostic and without overflow; the command palette centred over the veiled shell
+   with its groups, the chosen action filled, its shortcuts and foot; the form's dates in a row, the end date alone in
+   error with its message below, its tags and switches; every shared example without a diagnostic, its buttons, fields,
+   switches, check boxes, number steppers, steps and cards in the kit's sizes and corners, "Delete account" red on the
+   default ground; all text of all examples at WCAG 2.2 AA but for the kit's own shortfalls.
 
 **R-PACK-045.TC-M1 — The pack looks like the original**
 
@@ -2347,10 +2356,10 @@ citing the clause).
 | C1 | The pack `mantine` MUST imitate Mantine 9 (React), with `framework` naming it, `version` "9", and the import modules `Mantine`, `MantineCore` and `MantineReact`, listed in the Web group. |
 | C2 | Its default device MUST be `desktop` with chrome `browser`; `phone` MUST use chrome `ios`. |
 | C3 | Its tokens MUST be Mantine's default theme, taken from `@mantine/core`: the fourteen ten-shade palettes, blue as the primary colour with shade 6 in light and 8 in dark, the radii, shadows, spacing and the system font stack; the modifier `.color(_:)` MUST recolour a component in one of the palettes and `.radius(_:)` MUST set its radius from `xs` to `xl`. A pack-wide contrast of WCAG 2.2 AA (4.5:1 for text, 3:1 for large text) MUST hold in light and dark, except where the kit itself falls short, which the implementation page then records. |
-| C4 | The pack MUST offer the kit's components under their own names over existing roles, at least: `AppShell`, `AppShellHeader`, `AppShellNavbar`, `AppShellMain`, `Burger`, `NavLink`, `Button` (filled, light, outline, subtle, default, white, transparent, gradient), `ActionIcon`, `CloseButton`, `CopyButton`, `TextInput`, `PasswordInput`, `NumberInput`, `Textarea`, `JsonInput`, `Select`, `MultiSelect`, `Autocomplete`, `TagsInput`, `PillsInput`, `Checkbox`, `Radio`, `Switch`, `Slider`, `RangeSlider`, `SegmentedControl`, `Rating`, `ColorInput`, `FileInput`, `PinInput`, `Chip`, `Fieldset`, `DatePickerInput`, `Calendar`, `Card`, `Paper`, `Table`, `List`, `Timeline`, `Tabs`, `Accordion`, `Breadcrumbs`, `Pagination`, `Stepper`, `Tree`, `Menu`, `Modal`, `Drawer`, `Popover`, `HoverCard`, `Tooltip`, `Notification`, `Alert`, `Dialog`, `LoadingOverlay`, `Loader`, `Progress`, `RingProgress`, `SemiCircleProgress`, `Skeleton`, `Badge`, `Pill`, `Indicator`, `Avatar`, `ThemeIcon`, `Kbd`, `Code`, `Blockquote`, `Mark`, `Title`, `Text`, `Anchor`, `Divider`, `Spotlight`, `Stack`, `Group`, `SimpleGrid`, `Grid` and `Container`; each whose generic sample would show nothing of its job MUST have a `sample`. |
+| C4 | The pack MUST offer the kit's components under their own names over existing roles, at least: `AppShell`, `AppShellHeader`, `AppShellNavbar`, `AppShellMain`, `Burger`, `NavLink`, `Button` (filled, light, outline, subtle, default, white, transparent, gradient), `ActionIcon`, `CloseButton`, `CopyButton`, `TextInput`, `PasswordInput`, `NumberInput`, `Textarea`, `JsonInput`, `Select`, `MultiSelect`, `Autocomplete`, `TagsInput`, `PillsInput`, `Checkbox`, `Radio`, `Switch`, `Slider`, `RangeSlider`, `SegmentedControl`, `Rating`, `ColorInput`, `FileInput`, `PinInput`, `Chip`, `Fieldset`, `DatePickerInput`, `DatePicker`, `Calendar` (a month's weeks from Monday), `Card`, `Paper`, `Table`, `List`, `Timeline`, `Tabs`, `Accordion`, `Breadcrumbs`, `Pagination`, `Stepper`, `Tree`, `Menu`, `Modal`, `Drawer`, `Popover`, `HoverCard`, `Tooltip`, `Notification`, `Alert`, `Dialog`, `LoadingOverlay`, `Loader`, `Progress`, `RingProgress`, `SemiCircleProgress`, `Skeleton`, `Badge`, `Pill`, `Indicator`, `Avatar`, `ThemeIcon`, `Kbd`, `Code`, `Blockquote`, `Mark`, `Title`, `Text`, `Anchor`, `Divider`, `Spotlight`, `Stack`, `Group`, `SimpleGrid`, `Grid` and `Container`; each whose generic sample would show nothing of its job MUST have a `sample`. |
 | C5 | The icons the core vocabulary and the pack's examples name MUST be Tabler's, which Mantine's documentation uses, copied unchanged from its package under its licence (MIT, SRC-31#licences) and drawn as masks coloured by the stylesheet; a core name the set has no icon for MUST keep the shared glyph. The copied files MUST keep their licence text beside them, both packages MUST carry it, and nothing MUST be fetched at run time (ADR-16.D4). |
 | C6 | The pack MUST draw no logo of Mantine and no other mark in its elements, so it needs no `trademarks` notice; one is added if that changes (R-PACK-008.C11). |
-| C7 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern with `"packs": ["mantine"]`: `mantine-app-shell` (an analytics application in an app shell with nested navigation links, ring progress and a table), `mantine-spotlight` (the same shell with the command palette open over it) and `mantine-form` (an event form with date, tags and switch inputs, one in error); application content is invented (ADR-16.C2), the example-site page MUST show the first two, and every shared example MUST render in the pack without a diagnostic, its controls in the kit's style. |
+| C7 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern with `"packs": ["mantine"]`: `mantine-app-shell` (an analytics application in an app shell with nested navigation links, ring progress and a table), `mantine-spotlight` (the same shell with the command palette open over it) and `mantine-form` (an event form with date, time, tags and switch inputs, the end date in error); application content is invented (ADR-16.C2), the example-site page MUST show the first two, and every shared example MUST render in the pack without a diagnostic, its controls in the kit's style: the core's buttons, fields and number steppers (R-EVAL-004.C13) 36 points high, its switches, check boxes, steps and cards drawn as Mantine's. |
 | C8 | Rules shared with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
 | C9 | A component's variants, sizes and error state MUST be told apart as Mantine does, and the conformance corpus MUST hold the case `mantine-app-shell`. |
 | V1 | `Button("Save").variant(.light).color(.grape)` has Mantine's light grape ground with grape text. |
@@ -2612,6 +2621,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.23 | 2026-12-15 | as built (#181): C7 names the form's parts and the core controls drawn as Mantine's, C4 DatePicker and weeks from Monday; TC-2 names its tests |
 | 0.25.22 | 2026-12-15 | as built (#180): TC-1 names its tests, Mantine's own contrast shortfalls, the palettes, radii, sizes and the error state it checks, and V1 |
 | 0.25.21 | 2026-12-15 | as built (#179): C7 names the checkout's and the settings page's parts and the core controls drawn as Chakra's; TC-2 names its tests |
 | 0.25.20 | 2026-12-15 | as built (#178): TC-1 names its tests, the shortfalls it names and the checks of palettes, variants and sizes; it verifies V1 too |
@@ -2672,6 +2682,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.22 | 2026-12-15 | as built (#180): TC-1 names its tests, Mantine's own contrast shortfalls, the palettes, radii, sizes and the error state it checks, and V1 |
 | 0.25.21 | 2026-12-15 | as built (#179): C7 names the checkout's and the settings page's parts and the core controls drawn as Chakra's; TC-2 names its tests |
 | 0.25.20 | 2026-12-15 | as built (#178): TC-1 names its tests, the shortfalls it names and the checks of palettes, variants and sizes; it verifies V1 too |
 | 0.25.19 | 2026-12-15 | as built (#177): C7 names the split pane's parts, both modes and the core controls drawn as Ionic's; TC-2 names its tests |

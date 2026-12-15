@@ -1,8 +1,8 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.159
+impl_version: 0.3.174
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: IMPL.CONF
 ---
 
@@ -63,7 +63,7 @@ repository path.
 | `present-` | the SwiftUI Alert, ConfirmationDialog, Popover, Sheet, Tab, TabView and NavigationSplitView from their declared samples and every TabView and NavigationSplitView variant; Button children as alert and confirmation actions; a confirmation dialog on a tablet; a lone Tab; unlabelled two- and three-column split views; a content closure on a tablet; the `.popover` arrow |
 | `image-` | data URI, remote, protocol-relative, placeholder, icons, avatar, modifiers |
 | `lang-` | let/if, ForEach, inline Markdown, fonts, layout modifiers, colours, escaping; operators, a ternary over three lines and the text of values (`lang-expressions`, R-LANG-006, R-EVAL-008) |
-| `eval-` | name resolution (R-EVAL-003.TC-2, pack `antd`): `eval-dotted-names` (`Badge.Ribbon` beside `BadgeRibbon`, `Color.red`), `-unknown` (`Nope.Thing` under its dotted name), `-variable` (a `let Badge` makes a member access) |
+| `eval-` | name resolution (R-EVAL-003.TC-2, pack `antd`): `eval-dotted-names` (`Badge.Ribbon` beside `BadgeRibbon`, `Color.red`), `-unknown` (`Nope.Thing` under its dotted name), `-variable` (a `let Badge` makes a member access); `eval-number-stepper` (R-EVAL-004.C13, pack `mantine`): `Stepper` as the number stepper and as a row of steps |
 | `template-` | components as templates (R-IMP-009.C5): `template-slots`, `AppShell` with a `content` slot, a defaulted `sidebar`, an optional `toolbar` and a defaulted `title`, called once filling all of them and once filling only `content` (`template_cases()`, `APP_SHELL`) |
 | `edit-` | edit-mode rendering (`edit: true`, R-EDIT-004.C9): nested stacks and a bare identifier, a list of cards, modifier chains with a view in an overlay, labelled closures and a view-valued argument, an alert and a sheet, `ForEach` (with an `if` inside), `if`/`else` and `else if`, a struct with passed content, a string literal and variables, an imported component, marks with the Elements table and the source |
 | `period-` | a pack's period rules (R-PACK-031, ADR-25), in `win1`: icons through its map, its own glyphs, pictures drawn through its palette dither, light and dark |
@@ -176,3 +176,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.152 | 2026-12-14 | 36 cases of `amiga`, `cde`, `gsos`, `news`, `riscos` and `win95` regenerated, their picture filters dithering each channel by its own step (826 cases) (#156) |
 | 0.3.152 | 2026-12-14 | Audit: the areas without a case count (`gen_conformance.py --list` counts them); the `period-` area; `OPTION_KEYS` in `conformance_cases/model.py` |
 | 0.3.159 | 2026-12-14 | 118 cases of every dithering pack regenerated, their picture filters keeping the picture's tone (826 cases) (#162) |
+| 0.3.174 | 2026-12-15 | `eval-number-stepper`; `pack-mantine-own-*` regenerated with `DatePicker` (898 cases) (#181) |

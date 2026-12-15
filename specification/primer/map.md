@@ -117,7 +117,7 @@ R-EDIT-009 | requirements | active | 0.19.1 r10 | WEB.3 | Commands: wrap, unwrap
 R-EVAL-001 | requirements | active | 0.12.9 r1 | LANG.2 | Evaluation always completes
 R-EVAL-002 | requirements | active | 0.12.9 r1 | LANG.2 | What a block renders
 R-EVAL-003 | requirements | active | 0.19.14 r4 | LANG.2 | Name resolution for views
-R-EVAL-004 | requirements | active | 0.13.12 r3 | LANG.2 | Binding element arguments
+R-EVAL-004 | requirements | active | 0.25.23 r4 | LANG.2 | Binding element arguments
 R-EVAL-005 | requirements | active | 0.19.14 r4 | LANG.2 | Instantiating struct components
 R-EVAL-006 | requirements | active | 0.2.0 r0 | LANG.2 | ForEach
 R-EVAL-007 | requirements | active | 0.2.0 r0 | LANG.2 | Conditionals and local bindings
@@ -193,7 +193,7 @@ R-PACK-041 | requirements | active | 0.25.15 r1 | PACK.5 | Mac Catalyst pack
 R-PACK-042 | requirements | active | 0.25.17 r2 | PACK.5 | Fluent UI React v9 pack
 R-PACK-043 | requirements | active | 0.25.19 r2 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.25.21 r2 | PACK.5 | Chakra UI v3 pack
-R-PACK-045 | requirements | active | 0.25.22 r1 | PACK.5 | Mantine pack
+R-PACK-045 | requirements | active | 0.25.23 r2 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.0 r0 | PACK.5 | Flutter pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
