@@ -12,7 +12,7 @@ from mockitdown import RenderOptions, render
 from pack_groups import SYSTEM_PACKS
 
 #: Packs whose full desktop is built ahead of their other examples.
-DESKTOP_ONLY = ("appkit-classic",)  # its running desktop and mimics: #172
+DESKTOP_ONLY = ()
 #: Packs whose desktop with running applications (R-PACK-008.C10) is not built yet.
 NOT_RUNNING = ()
 
@@ -28,7 +28,7 @@ class SystemExamplesTests(unittest.TestCase):
     #: A pack that imitates several systems has a desktop or home screen of each (C39): the prefixes of their ids.
     SYSTEMS = {"swiftui": ("swiftui-mac", "swiftui-iphone", "swiftui-ipad"), "appkit-classic": ("appkit",)}
     #: The iPad's home screen stands alone; the Mac and the iPhone show running applications too (C39).
-    RUNNING_SYSTEMS = {"swiftui": ("swiftui-mac", "swiftui-iphone")}
+    RUNNING_SYSTEMS = {"swiftui": ("swiftui-mac", "swiftui-iphone"), "appkit-classic": ("appkit",)}
 
     @classmethod
     def setUpClass(cls):

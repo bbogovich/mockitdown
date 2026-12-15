@@ -130,6 +130,177 @@ Desktop {
 }
 ```
 
+## Applications running
+
+TextEdit in front with a letter under its format bar, over Music's library and a Finder window: the windows behind
+keep their content but grey their traffic lights, the menu bar names the frontmost application, and the Dock marks
+every running application with a dot.
+
+```mockitdown pack="appkit-classic" source="true" chrome="none" title="macOS 14 with applications running" appearance="both" height="800"
+// The macOS 14 Sonoma desktop with applications running: TextEdit frontmost with a letter under its format bar, over
+// Music's library (its sidebar, playback controls and songs) and a Finder window, both behind with grey traffic
+// lights; the menu bar names TextEdit and the Dock marks the three running apps with a dot.
+import AppKit
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("TextEdit")
+    MenuBarMenu("File")
+    MenuBarMenu("Edit")
+    MenuBarMenu("Format")
+    MenuBarMenu("View")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("battery")
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  DesktopIcon("Macintosh HD", systemImage: "appkit.drive.internal").position(x: 1212, y: 80)
+  Window("Downloads") {
+    HStack(alignment: .top, spacing: 0) {
+      NSSourceList(selection: "Downloads") {
+        Section("Favorites") {
+          Label("Recents", systemImage: "clock")
+          Label("Applications", systemImage: "appkit.applications")
+          Label("Desktop", systemImage: "appkit.desktop")
+          Label("Documents", systemImage: "appkit.document")
+          Label("Downloads", systemImage: "appkit.downloads")
+        }
+        Section("Locations") {
+          Label("Macintosh HD", systemImage: "appkit.drive")
+        }
+      }
+      .frame(width: 160)
+      VStack(alignment: .leading, spacing: 0) {
+        NSToolbar {
+          NSToolbarItem("Back", systemImage: "chevron.left")
+          NSToolbarItem("Forward", systemImage: "chevron.right")
+          Text("Downloads")
+          Spacer()
+          NSToolbarItem("as Icons", systemImage: "square.grid.2x2").selected()
+          NSToolbarItem("Share", systemImage: "square.and.arrow.up")
+          NSToolbarItem("Search", systemImage: "magnifyingglass")
+        }
+        HStack(alignment: .top, spacing: 18) {
+          FileIcon("Itinerary.pdf", systemImage: "appkit.document.pdf")
+          FileIcon("Floor Plan.pdf", systemImage: "appkit.document.pdf")
+          FileIcon("Harbour.jpeg", systemImage: "appkit.document.image")
+          FileIcon("Field Notes", systemImage: "appkit.folder")
+        }
+        .padding(18)
+        Spacer()
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+  .inactive()
+  .frame(width: 600, height: 330)
+  .position(x: 330, y: 215)
+  Window("Music") {
+    HStack(alignment: .top, spacing: 0) {
+      NSSourceList(selection: "Songs") {
+        Section("Apple Music") {
+          Label("Listen Now", systemImage: "play")
+          Label("Browse", systemImage: "square.grid.2x2")
+          Label("Radio", systemImage: "wifi")
+        }
+        Section("Library") {
+          Label("Recently Added", systemImage: "clock")
+          Label("Artists", systemImage: "mic")
+          Label("Albums", systemImage: "square")
+          Label("Songs", systemImage: "music.note")
+        }
+        Section("Playlists") {
+          Label("Long Drives", systemImage: "list.bullet")
+          Label("Quiet Mornings", systemImage: "list.bullet")
+        }
+      }
+      .frame(width: 170)
+      VStack(alignment: .leading, spacing: 0) {
+        NSToolbar {
+          NSToolbarItem("Previous", systemImage: "backward")
+          NSToolbarItem("Pause", systemImage: "pause")
+          NSToolbarItem("Next", systemImage: "forward")
+          Spacer()
+          VStack(spacing: 1) {
+            Text("Low Tide Waltz").font(.caption).bold()
+            Text("The Harbour Lights — Saltwater Songs").font(.caption).foregroundStyle(.secondary)
+          }
+          Spacer()
+          NSToolbarItem("Queue", systemImage: "list.bullet")
+        }
+        NSTableView(sortColumn: "Title", selectedRows: [1]) {
+          NSTableColumn("Title")
+          NSTableColumn("Time")
+          NSTableColumn("Artist")
+          NSTableColumn("Album")
+          NSTableRow { Text("Cobblestone Rain"); Text("3:42"); Text("The Harbour Lights"); Text("Saltwater Songs") }
+          NSTableRow { Text("Low Tide Waltz"); Text("4:05"); Text("The Harbour Lights"); Text("Saltwater Songs") }
+          NSTableRow { Text("Northbound"); Text("3:18"); Text("Mara Quill"); Text("Paper Maps") }
+          NSTableRow { Text("Orchard Lane"); Text("2:57"); Text("Mara Quill"); Text("Paper Maps") }
+          NSTableRow { Text("Signal Fires"); Text("5:11"); Text("Tin Lantern"); Text("Night Ferry") }
+          NSTableRow { Text("Slow Ferry Home"); Text("4:26"); Text("Tin Lantern"); Text("Night Ferry") }
+          NSTableRow { Text("Window Seat"); Text("3:34"); Text("Juniper Row"); Text("Window Seat") }
+        }
+        .variant(.alternating)
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+  .inactive()
+  .frame(width: 760, height: 420)
+  .position(x: 820, y: 360)
+  Window("Packing List — Edited") {
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(spacing: 6) {
+        NSPopUpButton("Style", selection: "Body") { Text("Body"); Text("Title") }.frame(width: 70).labelsHidden()
+        NSPopUpButton("Font", selection: "Helvetica") { Text("Helvetica"); Text("Menlo") }.frame(width: 104).labelsHidden()
+        NSPopUpButton("Typeface", selection: "Regular") { Text("Regular"); Text("Bold") }.frame(width: 86).labelsHidden()
+        NSPopUpButton("Size", selection: "12") { Text("12"); Text("14") }.frame(width: 50).labelsHidden()
+        NSSegmentedControl(selection: "") {
+          Text("B").bold()
+          Text("I").italic()
+          Text("U").underline()
+        }
+        NSPopUpButton("Spacing", selection: "1.0") { Text("1.0") }.frame(width: 54).labelsHidden()
+        Spacer()
+      }
+      .padding(.horizontal, 10)
+      .padding(.vertical, 6)
+      Divider()
+      NSTextView(text: "Weekend in Porto\n\nTrain: Friday 8:05, coach 4, seats 41 and 42\nHotel: Rua das Flores, ten minutes from the station\n\nTo pack:\n•  Rain jacket and the small umbrella\n•  Walking shoes for Sunday's river path\n•  Camera, charger and the spare card\n•  Guidebook and the printed itinerary\n\nAsk Ana about dinner on Saturday.")
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+  }
+  .frame(width: 600, height: 430)
+  .position(x: 470, y: 450)
+  Dock {
+    DockItem("Finder", systemImage: "appkit.finder").running()
+    DockItem("Launchpad", systemImage: "appkit.launchpad")
+    DockItem("Safari", systemImage: "appkit.safari")
+    DockItem("Messages", systemImage: "appkit.messages")
+    DockItem("Mail", systemImage: "appkit.mail")
+    DockItem("Photos", systemImage: "appkit.photos")
+    DockItem("Calendar", systemImage: "appkit.calendar")
+    DockItem("Notes", systemImage: "appkit.notes")
+    DockItem("Music", systemImage: "appkit.music").running()
+    DockItem("TextEdit", systemImage: "appkit.textedit").running()
+    DockItem("Xcode", systemImage: "appkit.xcode")
+    DockItem("App Store", systemImage: "appkit.app.store")
+    DockItem("System Settings", systemImage: "appkit.system.settings")
+    DockSeparator()
+    DockItem("Downloads", systemImage: "appkit.folder.downloads")
+    DockItem("Trash", systemImage: "appkit.trash")
+  }
+  .position(x: 640, y: 760)
+}
+```
+
 ## A library window
 
 An `NSSplitView` of a source list, a sortable table and an inspector, under a unified toolbar with a segmented

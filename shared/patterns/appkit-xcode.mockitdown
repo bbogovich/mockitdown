@@ -1,0 +1,130 @@
+// Xcode on macOS 14 Sonoma: the project navigator's outline in the sidebar under the traffic lights, the unified
+// toolbar with Run, Stop, the scheme and the activity view, a Swift file open in the editor under its tab and jump
+// bar, and the File inspector at the trailing edge; the menu bar names Xcode and the Dock marks it running.
+import AppKit
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Xcode")
+    MenuBarMenu("File")
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+    MenuBarMenu("Find")
+    MenuBarMenu("Navigate")
+    MenuBarMenu("Editor")
+    MenuBarMenu("Product")
+    MenuBarMenu("Debug")
+    MenuBarMenu("Integrate")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("battery")
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  Window("Harbour") {
+    HStack(alignment: .top, spacing: 0) {
+      VStack(alignment: .leading, spacing: 0) {
+        HStack(spacing: 10) {
+          Image(systemName: "folder").foregroundStyle(.tint)
+          Image(systemName: "square.grid.2x2").foregroundStyle(.secondary)
+          Image(systemName: "list.bullet").foregroundStyle(.secondary)
+          Image(systemName: "search").foregroundStyle(.secondary)
+          Image(systemName: "exclamationmark.triangle").foregroundStyle(.secondary)
+          Image(systemName: "checkmark.circle").foregroundStyle(.secondary)
+          Image(systemName: "tag").foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 40)
+        .padding(.bottom, 6)
+        Divider()
+        NSOutlineView {
+          NSOutlineItem("Harbour", systemImage: "appkit.xcode") {
+            NSOutlineItem("Harbour", systemImage: "folder") {
+              NSOutlineItem("HarbourApp.swift", systemImage: "doc")
+              NSOutlineItem("ContentView.swift", systemImage: "doc")
+              NSOutlineItem("TideTable.swift", systemImage: "doc").selected()
+              NSOutlineItem("TideRow.swift", systemImage: "doc")
+              NSOutlineItem("Assets.xcassets", systemImage: "folder")
+            }
+            NSOutlineItem("HarbourTests", systemImage: "folder") {
+              NSOutlineItem("TideTableTests.swift", systemImage: "doc")
+            }
+            NSOutlineItem("Products", systemImage: "folder")
+          }
+        }
+        Spacer()
+        NSSearchField("Filter").padding(8)
+      }
+      .background(.ultraThinMaterial)
+      .frame(width: 230)
+      Divider()
+      VStack(alignment: .leading, spacing: 0) {
+        NSToolbar {
+          NSToolbarItem("Run", systemImage: "play")
+          NSToolbarItem("Stop", systemImage: "stop")
+          Text("Harbour  ›  My Mac").font(.caption)
+          Spacer()
+          Text("Harbour: Build Succeeded | Today at 9:40 AM").font(.caption).foregroundStyle(.secondary)
+          Spacer()
+          NSToolbarItem("Library", systemImage: "plus")
+          NSToolbarItem("Inspectors", systemImage: "sidebar.left")
+        }
+        HStack(alignment: .top, spacing: 0) {
+          VStack(alignment: .leading, spacing: 0) {
+            NSPathControl(["Harbour", "Harbour", "TideTable.swift", "TideTable"])
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            Divider()
+            CodeEditor("import Foundation\n\n/// The tides of one harbour for one day, read from the almanac.\nstruct TideTable {\n    let harbour: String\n    var entries: [Tide]\n\n    /// The next high water after `date`, if the table has one.\n    func nextHigh(after date: Date) -> Tide? {\n        entries\n            .filter { $0.kind == .high && $0.time > date }\n            .min { $0.time < $1.time }\n    }\n\n    var range: Double {\n        let heights = entries.map(\\.height)\n        return (heights.max() ?? 0) - (heights.min() ?? 0)\n    }\n}\n\nstruct Tide: Identifiable {\n    enum Kind { case high, low }\n    let id = UUID()\n    let kind: Kind\n    let time: Date\n    let height: Double\n}", language: "swift", highlight: [9], tabs: ["ContentView.swift", "TideTable.swift"], selectedTab: "TideTable.swift")
+              .frame(maxWidth: .infinity, maxHeight: .infinity)
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          NSInspector("Identity and Type") {
+            NSTextField("Name", text: "TideTable.swift")
+            NSPopUpButton("Type", selection: "Default - Swift Source") { Text("Default - Swift Source") }
+            NSPopUpButton("Location", selection: "Relative to Group") { Text("Relative to Group") }
+            Text("Full Path").font(.caption).foregroundStyle(.secondary)
+            Text("~/Developer/Harbour/Harbour/TideTable.swift").font(.caption)
+            Divider()
+            Text("Target Membership").bold()
+            Checkbox("Harbour", isOn: true)
+            Checkbox("HarbourTests", isOn: false)
+            Divider()
+            Text("Text Settings").bold()
+            NSPopUpButton("Indent Using", selection: "Spaces") { Text("Spaces"); Text("Tabs") }
+            NSStepper("Widths  4")
+            Spacer()
+          }
+          .frame(width: 250)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+  }
+  .frame(width: 1200, height: 650)
+  .position(x: 640, y: 372)
+  Dock {
+    DockItem("Finder", systemImage: "appkit.finder").running()
+    DockItem("Launchpad", systemImage: "appkit.launchpad")
+    DockItem("Safari", systemImage: "appkit.safari")
+    DockItem("Messages", systemImage: "appkit.messages")
+    DockItem("Mail", systemImage: "appkit.mail")
+    DockItem("Photos", systemImage: "appkit.photos")
+    DockItem("Calendar", systemImage: "appkit.calendar")
+    DockItem("Notes", systemImage: "appkit.notes")
+    DockItem("Music", systemImage: "appkit.music")
+    DockItem("TextEdit", systemImage: "appkit.textedit")
+    DockItem("Xcode", systemImage: "appkit.xcode").running()
+    DockItem("App Store", systemImage: "appkit.app.store")
+    DockItem("System Settings", systemImage: "appkit.system.settings")
+    DockSeparator()
+    DockItem("Downloads", systemImage: "appkit.folder.downloads")
+    DockItem("Trash", systemImage: "appkit.trash")
+  }
+  .position(x: 640, y: 760)
+}

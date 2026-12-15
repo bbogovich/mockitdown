@@ -2,8 +2,9 @@
 
 /** Runs in the page: every text of every rendered mockup whose contrast with the ground behind it is below WCAG 2.2 AA
  * (4.5:1, large text 3:1). The ground is the backgrounds of the text's ancestors laid over each other. Left out, with
- * the standard: disabled parts, text nobody sees, and text over a picture or a gradient. */
-export function lowContrastText() {
+ * the standard: disabled parts, text nobody sees, and text over a picture or a gradient. `options` may lower the bar
+ * (`normal`, `large`: the ratios asked of normal and large text) and leave out the text inside `skip` (a selector). */
+export function lowContrastText({ normal = 4.5, large: largeMin = 3, skip = "" } = {}) {
   const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   const seen = new Map();
   const rgba = (css) => {
@@ -30,6 +31,7 @@ export function lowContrastText() {
       const text = node.data.trim();
       const el = node.parentElement;
       if (!text || !el || el.closest("style, :disabled, [data-state='disabled'], [aria-disabled='true']")) continue;
+      if (skip && el.closest(skip)) continue;
       if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
       const frame = el.closest(".mkd-frame");
       if (!frame) continue;
@@ -56,7 +58,7 @@ export function lowContrastText() {
       const size = parseFloat(chain[0].fontSize);
       const large = size >= 24 || (size >= 18.66 && Number(chain[0].fontWeight) >= 700);
       measured += 1;
-      if (ratio < (large ? 3 : 4.5)) {
+      if (ratio < (large ? largeMin : normal)) {
         const hex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
         found[`${el.getAttribute("class")} ${hex(ink)} on ${hex(ground)}: ${ratio.toFixed(2)}`] ??= text.slice(0, 40);
       }

@@ -1,0 +1,116 @@
+// System Settings on macOS 14 Sonoma: the sidebar under the traffic lights (the search field, the account, then the
+// panes in their groups, each icon a coloured rounded square) and Desktop & Dock open beside it, its settings in
+// grouped boxes of rows with sliders, pop-up buttons and switches; the menu bar names System Settings.
+import AppKit
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("System Settings")
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("battery")
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  DesktopIcon("Macintosh HD", systemImage: "appkit.drive.internal").position(x: 1212, y: 80)
+  Window("Desktop & Dock") {
+    HStack(alignment: .top, spacing: 0) {
+      NSSourceList(selection: "Desktop & Dock") {
+        NSSearchField("Search")
+        HStack(spacing: 8) {
+          Avatar("Dana Reyes").frame(width: 30, height: 30)
+          VStack(alignment: .leading, spacing: 0) {
+            Text("Dana Reyes").bold()
+            Text("Apple ID").font(.caption).foregroundStyle(.secondary)
+          }
+          Spacer()
+        }
+        .padding(.vertical, 4)
+        Section {
+          Label("Wi-Fi", systemImage: "appkit.settings.wifi")
+          Label("Bluetooth", systemImage: "appkit.settings.bluetooth")
+          Label("Network", systemImage: "appkit.settings.network")
+        }
+        Section {
+          Label("Notifications", systemImage: "appkit.settings.notifications")
+          Label("Sound", systemImage: "appkit.settings.sound")
+          Label("Focus", systemImage: "appkit.settings.focus")
+        }
+        Section {
+          Label("General", systemImage: "appkit.settings.general")
+          Label("Appearance", systemImage: "appkit.settings.appearance")
+          Label("Accessibility", systemImage: "appkit.settings.accessibility")
+          Label("Siri & Spotlight", systemImage: "appkit.settings.siri")
+          Label("Privacy & Security", systemImage: "appkit.settings.privacy")
+        }
+        Section {
+          Label("Desktop & Dock", systemImage: "appkit.settings.desktop.dock")
+          Label("Displays", systemImage: "appkit.settings.displays")
+          Label("Wallpaper", systemImage: "appkit.settings.wallpaper")
+          Label("Battery", systemImage: "appkit.settings.battery")
+        }
+        Section {
+          Label("Lock Screen", systemImage: "appkit.settings.lock.screen")
+          Label("Users & Groups", systemImage: "appkit.settings.users")
+        }
+      }
+      .frame(width: 220)
+      Divider()
+      VStack(alignment: .leading, spacing: 0) {
+        NSToolbar {
+          NSToolbarItem("Back", systemImage: "chevron.left")
+          NSToolbarItem("Forward", systemImage: "chevron.right")
+          Text("Desktop & Dock")
+          Spacer()
+        }
+        Form {
+          Section("Dock") {
+            NSSlider("Size", value: 0.4)
+            NSSlider("Magnification", value: 0.2)
+            NSPopUpButton("Position on screen", selection: "Bottom") { Text("Left"); Text("Bottom"); Text("Right") }
+            NSPopUpButton("Minimise windows using", selection: "Genie Effect") { Text("Genie Effect"); Text("Scale Effect") }
+            NSSwitch("Automatically hide and show the Dock", isOn: false)
+            NSSwitch("Animate opening applications", isOn: true)
+            NSSwitch("Show indicators for open applications", isOn: true)
+            NSSwitch("Show suggested and recent apps in Dock", isOn: false)
+          }
+          Section("Desktop & Stage Manager") {
+            NSPopUpButton("Click wallpaper to reveal desktop", selection: "Only in Stage Manager") { Text("Always"); Text("Only in Stage Manager") }
+            NSSwitch("Show Items on Desktop", isOn: true)
+            NSSwitch("Stage Manager", isOn: false)
+          }
+        }
+        .formStyle(.grouped)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+  }
+  .frame(width: 760, height: 640)
+  .position(x: 560, y: 372)
+  Dock {
+    DockItem("Finder", systemImage: "appkit.finder").running()
+    DockItem("Launchpad", systemImage: "appkit.launchpad")
+    DockItem("Safari", systemImage: "appkit.safari")
+    DockItem("Messages", systemImage: "appkit.messages")
+    DockItem("Mail", systemImage: "appkit.mail")
+    DockItem("Photos", systemImage: "appkit.photos")
+    DockItem("Calendar", systemImage: "appkit.calendar")
+    DockItem("Notes", systemImage: "appkit.notes")
+    DockItem("Music", systemImage: "appkit.music")
+    DockItem("TextEdit", systemImage: "appkit.textedit")
+    DockItem("Xcode", systemImage: "appkit.xcode")
+    DockItem("App Store", systemImage: "appkit.app.store")
+    DockItem("System Settings", systemImage: "appkit.system.settings").running()
+    DockSeparator()
+    DockItem("Downloads", systemImage: "appkit.folder.downloads")
+    DockItem("Trash", systemImage: "appkit.trash")
+  }
+  .position(x: 640, y: 760)
+}

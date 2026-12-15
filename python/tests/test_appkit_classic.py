@@ -1,5 +1,5 @@
 """The appkit-classic pack: AppKit as macOS 14 Sonoma draws it, before Liquid Glass (R-PACK-040 TC-1 steps 1 and 2, and
-its desktop example of TC-2). Expected values are written by hand from the clauses; the browser half of TC-1 step 3
+TC-2's examples). Expected values are written by hand from the clauses; the browser half of TC-1 step 3
 is typescript/tests/browser/appkit-classic.spec.mjs."""
 
 import json
@@ -151,7 +151,7 @@ class AppKitClassicPackTests(RetroPackChecks, unittest.TestCase):
         self.assertIn('data-variant="sidebar"', html)
         self.assertEqual(html.count("mkd-section__header"), 2)
         self.assertRegex(self.css, r"\.mkd-section__header \{[^}]*color: var\(--mkd-sidebar-head\)")
-        self.assertRegex(self.css, r"\.mkd-listitem\[data-selected=\"true\"\] \{ background: var\(--mkd-sidebar-sel\)")
+        self.assertRegex(self.css, r"\.mkd-listitem\[data-selected=\"true\"\][^{]*\{ background: var\(--mkd-sidebar-sel\)")
 
     def test_sheet_alert_inspector(self):  # C6
         html = _fit(self.pack["elements"]["NSSheet"]["sample"])
@@ -207,11 +207,73 @@ class AppKitClassicPackTests(RetroPackChecks, unittest.TestCase):
             self.assertIn(f'data-icon="appkit-classic:{glyph}"', html, glyph)
         self.assertEqual(html.count('data-el="Window"'), 1)
 
+    #: C7: the pack's own examples, in the gallery's order, and what each must hold.
+    OWN = ("appkit-desktop", "appkit-running", "appkit-mail", "appkit-xcode", "appkit-settings")
+
+    def _own(self):
+        entries = _patterns_for(PACK)
+        self.assertEqual([e["id"] for e in entries], list(self.OWN))
+        out = {}
+        for e in entries:
+            self.assertEqual((e["file"], e["device"], e["chrome"]), (f"{e['id']}.mockitdown", "desktop", "none"))
+            self.assertTrue(e["title"].startswith("macOS 14 Sonoma: "), e["title"])
+            src = (SHARED / "patterns" / e["file"]).read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r"^import (\w+)$", src, re.M), ["AppKit"], e["id"])
+            for appearance in ("light", "dark"):
+                res = render(src, RenderOptions(pack=PACK, device="desktop", chrome="none", appearance=appearance))
+                self.assertEqual([str(d) for d in res.diagnostics], [], e["id"])
+            out[e["id"]] = (src, res.html)
+        return out
+
+    @staticmethod
+    def _windows(html):
+        """Each Window's state, "inactive" or None for the active one, in document order."""
+        tags = re.findall(r'<div class="mkd-card[^"]*"[^>]*data-el="Window"[^>]*>', html)
+        return ["inactive" if re.search(r'data-(state|variant)="inactive"', t) else None for t in tags]
+
+    def test_own_examples(self):  # C7, TC-2: five examples, every one a Sonoma desktop with exactly one active window
+        for pid, (src, html) in self._own().items():
+            with self.subTest(example=pid):
+                for part in ("MenuBar", "AppleMenu", "AppMenu", "MenuBarClock", "Dock"):
+                    self.assertIn(f'data-el="{part}"', html, part)
+                self.assertIn('data-icon="appkit-classic:appleLogo"', html)
+                self.assertIn('data-icon="appkit-classic:trashCan"', html)
+                windows = self._windows(html)
+                self.assertGreaterEqual(len(windows), 1)
+                self.assertEqual([v for v in windows if v != "inactive"], [None], windows)
+                self.assertTrue(re.search(r'DockItem\("Finder", systemImage: "appkit.finder"\)\.running\(\)', src))
+                self.assertNotRegex(src, r"https?://|@[a-z0-9-]+\.(com|org|net)\b")  # invented content, nothing fetched
+
+    def test_running_example(self):  # C7: the same desktop with a text editor and a music library, one active
+        src, html = self._own()["appkit-running"]
+        self.assertIn('DesktopIcon("Macintosh HD"', src)
+        self.assertGreaterEqual(len(self._windows(html)), 2)
+        for app in ("TextEdit", "Music"):
+            self.assertRegex(src, rf'DockItem\("{app}", systemImage: "[^"]+"\)\.running\(\)', app)
+        self.assertIn('data-el="NSTextView"', html)  # the text editor's document
+        self.assertIn('data-el="NSTableView"', html)  # the music library's songs
+
+    def test_application_mimics(self):  # C7: Mail's three columns, Xcode's navigator, editor and inspector, System Settings' sidebar
+        own = self._own()
+        src, html = own["appkit-mail"]
+        self.assertIn('AppMenu("Mail")', src)
+        self.assertIn('data-el="NSToolbar"', html)
+        self.assertIn('data-el="NSSourceList"', html)
+        self.assertGreaterEqual(html.count('data-el="NSToolbar"'), 1)
+        src, html = own["appkit-xcode"]
+        self.assertIn('AppMenu("Xcode")', src)
+        for part in ("NSOutlineView", "NSInspector", "NSToolbar"):
+            self.assertIn(f'data-el="{part}"', html, part)
+        src, html = own["appkit-settings"]
+        self.assertIn('AppMenu("System Settings")', src)
+        self.assertIn('data-el="NSSourceList"', html)
+
     def test_site_page_nav_and_roadmap(self):  # TC-1 step 2
         site = ROOT / "examples" / "site"
         page = (site / "docs" / "packs" / f"{PACK}.md").read_text(encoding="utf-8")
-        desktop = (SHARED / "patterns" / "appkit-desktop.mockitdown").read_text(encoding="utf-8").strip()
-        self.assertIn(desktop, page)
+        for pid in ("appkit-desktop", "appkit-running"):  # C7: the page shows the first two
+            body = (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8").strip()
+            self.assertIn(body, page, pid)
         nav = (site / "mkdocs.yml").read_text(encoding="utf-8")
         self.assertIn("        - Fluent (WinUI 3): packs/fluent.md\n        - AppKit (macOS 14): packs/appkit-classic.md\n", nav)
         self.assertNotIn("appkit-classic", (site / "docs" / "roadmap.md").read_text(encoding="utf-8"))

@@ -1,0 +1,154 @@
+// Mail on macOS 14 Sonoma: one window in three columns under the unified toolbar — the mailboxes in the translucent
+// source list, the Inbox's messages (the selected one in the accent colour, unread ones marked with a dot) and the
+// open message with its attachment; the menu bar names Mail and the Dock marks it running.
+import AppKit
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Mail")
+    MenuBarMenu("File")
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+    MenuBarMenu("Mailbox")
+    MenuBarMenu("Message")
+    MenuBarMenu("Format")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("battery")
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  DesktopIcon("Macintosh HD", systemImage: "appkit.drive.internal").position(x: 1212, y: 80)
+  Window("Inbox") {
+    HStack(alignment: .top, spacing: 0) {
+      NSSourceList(selection: "Inbox") {
+        Section("Favorites") {
+          Label("Inbox", systemImage: "tray").badge(3)
+          Label("VIPs", systemImage: "star")
+          Label("Flagged", systemImage: "flag").badge(2)
+          Label("Drafts", systemImage: "doc")
+          Label("Sent", systemImage: "paperplane")
+        }
+        Section("Mailboxes") {
+          Label("Archive", systemImage: "archivebox")
+          Label("Junk", systemImage: "xmark.circle")
+          Label("Trash", systemImage: "trash")
+          Label("Receipts", systemImage: "folder")
+          Label("Travel", systemImage: "folder")
+        }
+      }
+      .frame(width: 190)
+      VStack(alignment: .leading, spacing: 0) {
+        NSToolbar {
+          VStack(alignment: .leading, spacing: 0) {
+            Text("Inbox").bold()
+            Text("14 messages, 3 unread").font(.caption).foregroundStyle(.secondary)
+          }
+          NSToolbarItem("Filter", systemImage: "line.3.horizontal.decrease")
+          Spacer()
+          NSToolbarItem("New Message", systemImage: "square.and.pencil")
+          NSToolbarItem("Archive", systemImage: "archivebox")
+          NSToolbarItem("Delete", systemImage: "trash")
+          NSToolbarItem("Junk", systemImage: "xmark.circle")
+          NSToolbarItem("Reply", systemImage: "arrowshape.turn.up.left")
+          NSToolbarItem("Forward", systemImage: "forward")
+          NSToolbarItem("Flag", systemImage: "flag")
+          NSToolbarItem("Search", systemImage: "magnifyingglass")
+        }
+        HStack(alignment: .top, spacing: 0) {
+          List {
+            MailRow("Ana Lima", subject: "Porto on Friday", preview: "I booked the 8:05 train, coach 4. Shall we meet at the main entrance?", time: "9:38 AM").selected()
+            MailRow("Riverside Library", subject: "Two books are due on Thursday", preview: "The Lighthouse Keeper and Maps of the Coast can be renewed online.", time: "9:12 AM", unread: true)
+            MailRow("Ben Okafor", subject: "Build 214 is ready", preview: "The test build is on the shared drive with the release notes.", time: "8:30 AM", unread: true)
+            MailRow("Chen Wu", subject: "Notes from the review", preview: "Thanks for walking us through the floor plan. Three small points.", time: "Yesterday")
+            MailRow("Harbour Gym", subject: "Your class on Saturday", preview: "Morning stretch at 9:00 with Jo. Bring water and a towel.", time: "Yesterday", unread: true)
+            MailRow("Dana Park", subject: "Photos from the hike", preview: "Here are the ones from the ridge, the light was perfect.", time: "Saturday")
+          }
+          .listStyle(.inset)
+          .frame(width: 300)
+          Divider()
+          VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top, spacing: 10) {
+              Avatar("Ana Lima")
+              VStack(alignment: .leading, spacing: 1) {
+                Text("Ana Lima").bold()
+                Text("Porto on Friday")
+                Text("To: Nathan Lee").font(.caption).foregroundStyle(.secondary)
+              }
+              Spacer()
+              Text("9:38 AM").font(.caption).foregroundStyle(.secondary)
+            }
+            Divider()
+            Text("Hi Nathan,")
+            Text("I booked the 8:05 train, coach 4. Shall we meet at the main entrance at a quarter to eight? The hotel is a ten-minute walk from the station, and they will keep our bags until the room is ready.")
+            Text("The plan for the weekend is attached. I left Sunday morning free for the walk along the river.")
+            Text("See you on Friday,")
+            Text("Ana")
+            HStack(spacing: 8) {
+              Image(systemName: "appkit.document.pdf").font(.largeTitle)
+              VStack(alignment: .leading, spacing: 1) {
+                Text("Itinerary.pdf").bold()
+                Text("486 KB").font(.caption).foregroundStyle(.secondary)
+              }
+            }
+            Spacer()
+          }
+          .padding(16)
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          .background(.background)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+  }
+  .frame(width: 1080, height: 640)
+  .position(x: 600, y: 375)
+  Dock {
+    DockItem("Finder", systemImage: "appkit.finder").running()
+    DockItem("Launchpad", systemImage: "appkit.launchpad")
+    DockItem("Safari", systemImage: "appkit.safari")
+    DockItem("Messages", systemImage: "appkit.messages")
+    DockItem("Mail", systemImage: "appkit.mail").running()
+    DockItem("Photos", systemImage: "appkit.photos")
+    DockItem("Calendar", systemImage: "appkit.calendar")
+    DockItem("Notes", systemImage: "appkit.notes")
+    DockItem("Music", systemImage: "appkit.music")
+    DockItem("TextEdit", systemImage: "appkit.textedit")
+    DockItem("Xcode", systemImage: "appkit.xcode")
+    DockItem("App Store", systemImage: "appkit.app.store")
+    DockItem("System Settings", systemImage: "appkit.system.settings")
+    DockSeparator()
+    DockItem("Downloads", systemImage: "appkit.folder.downloads")
+    DockItem("Trash", systemImage: "appkit.trash")
+  }
+  .position(x: 640, y: 760)
+}
+
+struct MailRow: View {
+  var title: String
+  var subject: String
+  var preview: String
+  var time: String
+  var unread: Bool = false
+  var body: some View {
+    HStack(alignment: .top, spacing: 6) {
+      Circle().fill(unread ? .accentColor : .clear).frame(width: 8, height: 8).offset(y: 5)
+      VStack(alignment: .leading, spacing: 1) {
+        HStack {
+          Text(title).bold()
+          Spacer()
+          Text(time).font(.caption).foregroundStyle(.secondary)
+        }
+        Text(subject)
+        Text(preview).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+      }
+      .frame(maxWidth: .infinity)
+    }
+    .padding(.vertical, 4)
+  }
+}

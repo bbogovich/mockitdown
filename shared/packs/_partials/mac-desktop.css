@@ -56,7 +56,8 @@
 .mkd-scope .mkd-hstack[data-el="MenuBar"] .mkd-menu__popup { color: var(--mkd-fg); text-shadow: none; }
 .mkd-scope .mkd-symbol[data-el="MenuBarExtra"] { padding: 0 7px; }
 .mkd-scope .mkd-symbol[data-el="MenuBarExtra"] > .mkd-icon { width: 16px; height: 16px; stroke-width: 2.2; }
-.mkd-scope .mkd-text[data-el="MenuBarClock"] { padding-left: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+/* pre: the wider gap between the date and the time, written as two spaces, stays. */
+.mkd-scope .mkd-text[data-el="MenuBarClock"] { padding-left: 8px; font-size: 13px; font-weight: 500; white-space: pre; }
 
 /* ---------- the Dock: a glass shelf, a dot under each running app ---------- */
 .mkd-scope .mkd-hstack[data-el="Dock"] {
