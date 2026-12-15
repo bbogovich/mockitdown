@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.26.1
+version: 0.26.2
 date: 2026-12-15
-issue: 188
+issue: 183
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 188
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.2 | 2026-12-15 | implemented | #183 | C46: a stat's value in title 2's size on a swiftui phone and at 20 pixels in win95; IT-101 (#183) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.26.1 | 2026-12-15 | implemented | #188 | C45: the base pack's plot limit, short events, three columns on a phone, wrapping steps and limited parts placed by their stack; nine packs' step rules; dashboard and admin-console; IT-101 (#188) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [Testing](../narrative/testing.md) |
 | 0.25.28 | 2026-12-15 | implemented | #187 | C44: android tokens fg-3 and color-green, outlined coloured button, destructive alert button, sheet sides; IT-100 (#187) | [Packs](../narrative/architecture/packs.md), [Flutter — `shared/packs/flutter/`](../narrative/architecture/flutter.md), [Testing](../narrative/testing.md) |
 | 0.25.5 | 2026-12-14 | implemented | #159 | win95: the desktop icons' names measured, also in wider letters; no change to the pack (C26) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

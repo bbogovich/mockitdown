@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.26.1
+spec_version: 0.26.2
 status: draft
 updated: 2026-12-15
 page_id: PACK.1
@@ -403,6 +403,10 @@ themselves. A plot is drawn in one logical size and scaled, text included, so a 
 as far as they still look like labels. Half an hour is too low for two lines. Three columns do not fit a phone, whose
 own systems show the first; an author who gives the columns widths has decided otherwise. A `maxWidth` narrows a part
 that fills its stack, and the stack's alignment then says where it stands, as in SwiftUI.
+
+**The figures of `swiftui` and `win95` (C46).** Three cards beside each other on an iPhone leave 73 points for a value,
+less than "1,284" takes in title size; four on the admin console's screen leave 99 pixels in Windows 95, less than
+"$128.4k" takes at the base pack's 26 pixels in a reader's fallback font.
 
 **GNOME (C41).** The examples follow GNOME 48 and 49, which the pack's controls imitate. GNOME has no desktop icons and no
 taskbar: a session starts in the Activities overview, so that is the full desktop, with the file manager's window on the
@@ -916,6 +920,11 @@ Automated, grown by each pack issue that builds a system's examples:
    stands in the middle at its own device, `desktop` and `phone`. `calendar` and `wizard` also in wider letters.
    In `base`, a limited card follows a leading, trailing or default stack, and a chart with a frame height fills it.
 
+25. The figures of `swiftui` and `win95` (C46): the test "keeps the figures of dashboard and admin-console inside their
+   cards …" of `typescript/tests/browser/shared-examples.spec.mjs`, once for each of the two packs as it is and once in
+   wider letters: no label, value or change of a `Stat` in `dashboard` (3 cards) and `admin-console` (4 cards) reaches
+   into its card's padding, and neither they nor `wizard` reach past the screen or cut their content.
+
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
 the photograph of its screen on the Xerox Star pages the GUI timeline of SRC-18#refs links to, with the
@@ -1020,6 +1029,7 @@ screenshots and the KDE logo of Wikimedia Commons, and the screenshot of KMail o
 | C43 | mockitdown MUST also ship the packs `appkit-classic` (R-PACK-040), `catalyst` (R-PACK-041), `fluent-web` (R-PACK-042), `ionic` (R-PACK-043), `chakra` (R-PACK-044), `mantine` (R-PACK-045) and `flutter` (R-PACK-046), each as its own requirement says; the Desktop group MUST list `appkit-classic` and `catalyst` directly after `fluent`, and the Web group `fluent-web`, `chakra` and `mantine` directly after `atlassian`. |
 | C44 | The `android` pack MUST keep its text readable and its sheets spaced, light and dark: every text of its gallery examples at WCAG 2.2 AA, and its third text colour and green, as text, at 4.5:1 or more on every light Material surface; an enabled filled button whose text is given a named colour of its own MUST be drawn outlined on a clear ground, except where that colour is white or the button has a background of its own; a destructive filled or tonal button in a dialog's actions MUST keep its own text colour on its ground; the content of a bottom sheet MUST keep 24 points from the sheet's sides, 8 points between two parts of its body that are not rows, while list rows, lists, dividers, tabs and accordions reach the sides; a stack presented as a sheet with padding of its own keeps that. `flutter` inherits all of it, but draws an alert's buttons as text buttons. |
 | C45 | In every shipped pack that shows them, light and dark, the shared examples `dashboard`, `admin-console`, `calendar`, `list-detail`, `wizard` and `sign-in` MUST stay readable and on their screen: a chart without an author's height, other than a sparkline, MUST be drawn at most 1.3 times its logical size, in the middle of a wider card; a `Schedule` event shorter than an hour MUST draw its title and time on one line, the title whole in height, and drop the time when the line has no room for it; on a `phone`, a split view of three columns without widths of the author's MUST show its first column alone, at full width; horizontal `Steps` too wide for their place MUST draw their titles under the markers instead of reaching past the screen; and a card, field, list or other filling part that `.frame(maxWidth:)` limits MUST stand in a core `VStack` where the stack's alignment puts it, in the middle unless it is leading or trailing. |
+| C46 | `swiftui` and `win95` MUST keep the figures of the shared examples `dashboard` and `admin-console` (the label, value and change of each `Stat`) inside their card's padding, also in a Linux reader's wider letters (R-WEB-005.C7): in `swiftui` a `Stat`'s value on a `phone` MUST be in title 2's size (22 points), and in `win95` a `Stat`'s value MUST be 20 pixels. |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -1242,10 +1252,11 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 Python and TypeScript render tests (conformance cases) per element and variant asserting the listed parts (e.g. graphical DatePicker has 7 weekday cells and one selected day; Picker .segmented has one segment per option; Gauge default is a linear track). Implemented as IT-19 (`python/tests/test_swiftui_controls.py` and the `control-*` conformance cases).
 
 C15 and C16 are measured by `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-1: swiftui keeps the stepper and the
-titles …") in the examples `swiftui-ipad` and `swiftui-iphone-detail`, once as they are and once in a Linux reader's wider
-letters (R-WEB-005.C7): every `GroupBox` title whole within its box and at least 2 points inside its card; the Servings
-stepper's buttons 95 points wide and at least 2 points inside the card, the label, the value and the buttons 3 to 10 points
-apart.
+titles …"), once as the pack is and once in a Linux reader's wider letters (R-WEB-005.C7). In the examples `swiftui-ipad`
+and `swiftui-iphone-detail`, every `GroupBox` title whole within its box and at least 2 points inside its card. In
+`swiftui-ipad`, whose card has room for it, the Servings stepper's buttons 95 points wide and clear of the card's 16-point
+padding, the label, the value and the buttons at least 10 points apart. In a card 210 points wide, too narrow for the same
+stepper, its buttons 95 points wide, in the padding and at least 2 points inside the card, the parts 3 to 10 points apart.
 
 **R-PACK-014.TC-M1 — Visual comparison with SwiftUI**
 
@@ -1525,6 +1536,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.2 | 2026-12-15 | as built (#183): the figures of the shared examples inside their cards in swiftui and win95 (R-PACK-008.C46, TC-2); C15 of R-PACK-014 tested in a narrow card of its own, the iPad example's stepper clear of the padding (TC-1) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.28 | 2026-12-15 | as built (#187): android's readable text, coloured and destructive buttons and the sides of a sheet's content (C44, TC-2) |
 | 0.25.18 | 2026-12-15 | as built (#176): C1 and C12 the key formIdioms, an idiom drawn at the device's own form (null); TC-1 names its test |
@@ -1603,6 +1615,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.28 | 2026-12-15 | as built (#187): android's readable text, coloured and destructive buttons and the sides of a sheet's content (C44, TC-2) |
 | 0.25.18 | 2026-12-15 | as built (#176): C1 and C12 the key formIdioms, an idiom drawn at the device's own form (null); TC-1 names its test |
 | 0.25.15 | 2026-12-14 | as built (#173): C1 and C12 to C14 the keys idioms, idiom, variantNames and windowToolbar; C9 a size null drops the parent's form; TC-1 names their test; as built (#173): C7 a figure carries the class of every pack in its lineage below the root, so a child's figures take its parent's scoped rules; TC-1 names the test |

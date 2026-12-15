@@ -2,8 +2,8 @@
 id: R-PACK-014
 title: SwiftUI control styles
 status: active
-version: 0.25.5
-rev: 10
+version: 0.26.2
+rev: 11
 page: PACK.1
 slot: reqs
 order: 999
@@ -11,7 +11,7 @@ source: [SRC-9]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-REND-013, R-PACK-013]
-hash: d7bcab02d564
+hash: 0ead3edc54d1
 refs: [R-DEV-010, R-PACK-013, R-REND-013]
 pins: [specification@0.24.6]
 ---

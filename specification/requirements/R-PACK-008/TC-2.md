@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44, C45]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44, C45, C46]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -470,6 +470,11 @@ Automated, grown by each pack issue that builds a system's examples:
    `wizard`, neither reaches past the screen nor cuts its content, all four step titles shown; the card of `sign-in`
    stands in the middle at its own device, `desktop` and `phone`. `calendar` and `wizard` also in wider letters.
    In `base`, a limited card follows a leading, trailing or default stack, and a chart with a frame height fills it.
+
+25. The figures of `swiftui` and `win95` (C46): the test "keeps the figures of dashboard and admin-console inside their
+   cards …" of `typescript/tests/browser/shared-examples.spec.mjs`, once for each of the two packs as it is and once in
+   wider letters: no label, value or change of a `Stat` in `dashboard` (3 cards) and `admin-console` (4 cards) reaches
+   into its card's padding, and neither they nor `wizard` reach past the screen or cut their content.
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and

@@ -2,8 +2,8 @@
 id: R-PACK-008
 title: Shipped packs
 status: active
-version: 0.26.1
-rev: 54
+version: 0.26.2
+rev: 55
 page: PACK.1
 slot: reqs
 order: 8
@@ -11,8 +11,8 @@ source: [SRC-2, SRC-4, SRC-5, SRC-6, SRC-7, SRC-18, SRC-22, SRC-23, SRC-26, SRC-
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-13, ADR-16, ADR-25, ADR-26]
-hash: f56d4890ed00
-refs: [ADR-16, ADR-25, F-14, R-PACK-010, R-PACK-019, R-PACK-022, R-PACK-023, R-PACK-024, R-PACK-025, R-PACK-026, R-PACK-027, R-PACK-028, R-PACK-029, R-PACK-031, R-PACK-032, R-PACK-033, R-PACK-036, R-PACK-037, R-PACK-038, R-PACK-039, R-PACK-040, R-PACK-041, R-PACK-042, R-PACK-043, R-PACK-044, R-PACK-045, R-PACK-046, R-WEB-004]
+hash: 31604eb56da8
+refs: [ADR-16, ADR-25, F-14, R-PACK-010, R-PACK-019, R-PACK-022, R-PACK-023, R-PACK-024, R-PACK-025, R-PACK-026, R-PACK-027, R-PACK-028, R-PACK-029, R-PACK-031, R-PACK-032, R-PACK-033, R-PACK-036, R-PACK-037, R-PACK-038, R-PACK-039, R-PACK-040, R-PACK-041, R-PACK-042, R-PACK-043, R-PACK-044, R-PACK-045, R-PACK-046, R-WEB-004, R-WEB-005]
 ---
 
 C1: mockitdown MUST ship these packs: `base` (neutral wireframe, the core vocabulary), `swiftui` (SwiftUI on iOS, iPadOS and macOS), `fluent` (Fluent 2 · WinUI 3), `mui` (Material UI v9, React), `angular-material` (Angular Material), `sapui5` (SAPUI5 with the Fiori Horizon theme), `bootstrap` (Bootstrap 5.3), `shadcn` (shadcn/ui), `antd` (Ant Design 5, React), `tailwind` (Tailwind Catalyst, Tailwind Plus), `carbon` (IBM Carbon 11), `primer` (GitHub Primer), `vuetify` (Vuetify 3, Vue), `prime` (PrimeVue 4 / PrimeNG with the Aura theme), `slds` (Salesforce Lightning Design System 2, Cosmos theme), `atlassian` (Atlassian Design System, visual refresh), `sketch` (hand-drawn wireframe), `android` (Jetpack Compose Material 3), `gtk` (GTK 4 with libadwaita), `qt` (Qt 6 Widgets, Fusion), `avalonia` (Avalonia UI 11, Fluent theme) and `kde-plasma` (KDE Plasma 6, Breeze).
@@ -60,4 +60,5 @@ C42: The `kde-plasma` pack MUST show four examples of its own showing KDE Plasma
 C43: mockitdown MUST also ship the packs `appkit-classic` (R-PACK-040), `catalyst` (R-PACK-041), `fluent-web` (R-PACK-042), `ionic` (R-PACK-043), `chakra` (R-PACK-044), `mantine` (R-PACK-045) and `flutter` (R-PACK-046), each as its own requirement says; the Desktop group MUST list `appkit-classic` and `catalyst` directly after `fluent`, and the Web group `fluent-web`, `chakra` and `mantine` directly after `atlassian`.
 C44: The `android` pack MUST keep its text readable and its sheets spaced, light and dark: every text of its gallery examples at WCAG 2.2 AA, and its third text colour and green, as text, at 4.5:1 or more on every light Material surface; an enabled filled button whose text is given a named colour of its own MUST be drawn outlined on a clear ground, except where that colour is white or the button has a background of its own; a destructive filled or tonal button in a dialog's actions MUST keep its own text colour on its ground; the content of a bottom sheet MUST keep 24 points from the sheet's sides, 8 points between two parts of its body that are not rows, while list rows, lists, dividers, tabs and accordions reach the sides; a stack presented as a sheet with padding of its own keeps that. `flutter` inherits all of it, but draws an alert's buttons as text buttons.
 C45: In every shipped pack that shows them, light and dark, the shared examples `dashboard`, `admin-console`, `calendar`, `list-detail`, `wizard` and `sign-in` MUST stay readable and on their screen: a chart without an author's height, other than a sparkline, MUST be drawn at most 1.3 times its logical size, in the middle of a wider card; a `Schedule` event shorter than an hour MUST draw its title and time on one line, the title whole in height, and drop the time when the line has no room for it; on a `phone`, a split view of three columns without widths of the author's MUST show its first column alone, at full width; horizontal `Steps` too wide for their place MUST draw their titles under the markers instead of reaching past the screen; and a card, field, list or other filling part that `.frame(maxWidth:)` limits MUST stand in a core `VStack` where the stack's alignment puts it, in the middle unless it is leading or trailing.
+C46: `swiftui` and `win95` MUST keep the figures of the shared examples `dashboard` and `admin-console` (the label, value and change of each `Stat`) inside their card's padding, also in a Linux reader's wider letters (R-WEB-005.C7): in `swiftui` a `Stat`'s value on a `phone` MUST be in title 2's size (22 points), and in `win95` a `Stat`'s value MUST be 20 pixels.
 V1: `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14).

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.2 | 2026-12-15 | `PACK.1` | as built: the figures of the shared examples inside their cards in swiftui and win95, the stepper's test in a card of its own (#183) |
 | 0.26.1 | 2026-12-15 | `PACK.1`, `PACK.5`, `REND.2` | the shared examples in every pack, as built (#188) |
 | 0.26.0 | 2026-12-15 | `PACK.5` | Platforms of a pack, and SwiftUI by platform: one pack, one entry per platform (SRC-32) |
 | 0.25.28 | 2026-12-15 | `PACK.1`, `PACK.5` | android: readable buttons and text, spaced sheets, as built (#187) |

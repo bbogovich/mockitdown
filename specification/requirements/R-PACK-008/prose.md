@@ -169,6 +169,10 @@ as far as they still look like labels. Half an hour is too low for two lines. Th
 own systems show the first; an author who gives the columns widths has decided otherwise. A `maxWidth` narrows a part
 that fills its stack, and the stack's alignment then says where it stands, as in SwiftUI.
 
+**The figures of `swiftui` and `win95` (C46).** Three cards beside each other on an iPhone leave 73 points for a value,
+less than "1,284" takes in title size; four on the admin console's screen leave 99 pixels in Windows 95, less than
+"$128.4k" takes at the base pack's 26 pixels in a reader's fallback font.
+
 **GNOME (C41).** The examples follow GNOME 48 and 49, which the pack's controls imitate. GNOME has no desktop icons and no
 taskbar: a session starts in the Activities overview, so that is the full desktop, with the file manager's window on the
 first workspace and the dash below; outside it only the top bar and the windows are left, which the example with running

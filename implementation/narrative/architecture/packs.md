@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.180
+impl_version: 0.3.181
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -68,8 +68,8 @@ reach into the padding: both are `width: min-content; min-width: 100%; max-width
 only a word that does not fit the column makes them wider than it, and a label or title of several words wraps first.
 Past that the title ends in an ellipsis, and the stepper's two spaces shrink from 10 points to 3: they are `::before`
 and `::after` (with `order`), since a flex `gap` cannot shrink, and the label's `flex-shrink: 10000` makes it wrap before
-they do. In macOS's letters the iPad example's Servings stepper already reaches 14 points into the padding; in DejaVu
-Sans (Linux) its spaces are about 6 points.
+they do. The iPad example no longer needs any of this: its Nutrition card is 180 points wide, so that the Ingredients
+card beside it has room for the Servings stepper (#183); the browser test draws the stepper in a 210-point card instead.
 
 ## SwiftUI presentations and navigation — `shared/packs/swiftui/pack.css` (R-PACK-015)
 
@@ -927,6 +927,10 @@ markers for both forms; an `IonCard` has `width: auto`. The examples themselves 
 charts in an adaptive `LazyVGrid` (at least 310 points a card), `admin-console` a chart drawn 540 wide. A pack that
 styles one of these parts is checked by IT-101 in all the examples.
 
+A stat's value is the widest word of a narrow card and cannot wrap, so two packs size it down (R-PACK-008.C46, #183):
+`swiftui` to `--mkd-fs-title2` where the frame's `data-device` is `phone` (three cards of `dashboard` leave 73 points),
+`win95` to 20 pixels everywhere (four cards of `admin-console` leave 99). `catalyst` inherits the first.
+
 ## GNOME itself — `shared/packs/gtk/` (R-PACK-008.C41, ADR-16.D5)
 
 `gtk` imitates GTK 4 and libadwaita widgets for app mockups; since #127 it also draws GNOME 48 and 49 themselves for its
@@ -1744,3 +1748,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.177 | 2026-12-15 | `catalyst`: `UIDatePicker` as the date field in the Mac idiom, `UIButton` `.gray` and `.tinted` with fills of their own; `formVariants` for date pickers (R-PACK-041, #185) |
 | 0.3.179 | 2026-12-15 | `android`: readable coloured and destructive buttons, darker `fg-3` and green, a sheet's content 24 points from its sides (R-PACK-008.C44, #187) |
 | 0.3.180 | 2026-12-15 | The shared examples in every pack: the limit on a plot's growth, short events, one column of three on a phone, wrapping steps, limited parts placed by their stack (R-PACK-008.C45, #188) |
+| 0.3.181 | 2026-12-15 | `swiftui`: a stat's value in title 2's size on a phone, the iPad example's Nutrition card 180 wide; `win95`: a stat's value at 20 pixels (R-PACK-008.C46, #183) |

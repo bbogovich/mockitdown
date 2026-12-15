@@ -2,9 +2,9 @@
 requirement: R-PACK-014
 title: SwiftUI control styles
 status: implemented
-version: 0.25.5
-date: 2026-12-14
-issue: 159
+version: 0.26.2
+date: 2026-12-15
+issue: 183
 ---
 
 # R-PACK-014 — SwiftUI control styles
@@ -13,6 +13,7 @@ issue: 159
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.2 | 2026-12-15 | implemented | #183 | C15: the iPad example's stepper clear of its card's padding (Nutrition card 180 wide), the stepper in a narrow card tested on its own; the stepper's rules unchanged (#183) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.25.5 | 2026-12-14 | implemented | #159 | swiftui pack.css: a stepper in a card and a card's title reach up to --sw-card-spill into the padding, then the spaces beside the stepper's value give way and the title ends in an ellipsis; browser test in both fonts (C15, C16) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.8.13 | 2026-11-25 | implemented | #15 | C14: swiftui pack.css desktop/wide selected-row rule scoped under tbody so it outranks the zebra stripe (shared CSS, both variants); checked in IT-23 | [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.8.9 | 2026-11-25 | implemented | #13 | Form defaults to .automatic: grouped on phone, tablet and fit, the columns rules on desktop and wide | [Packs](../narrative/architecture/packs.md) |
