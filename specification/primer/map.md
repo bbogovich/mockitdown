@@ -124,7 +124,7 @@ R-EVAL-007 | requirements | active | 0.2.0 r0 | LANG.2 | Conditionals and local 
 R-EVAL-008 | requirements | active | 0.12.9 r1 | LANG.2 | Values and operators
 R-EVAL-009 | requirements | active | 0.10.8 r1 | LANG.2 | Modifiers
 R-EVAL-010 | requirements | active | 0.2.0 r0 | LANG.2 | The @Screen directive
-R-EVAL-011 | requirements | active | 0.12.9 r2 | LANG.2 | Tolerance for pasted SwiftUI
+R-EVAL-011 | requirements | active | 0.25.13 r3 | LANG.2 | Tolerance for pasted SwiftUI
 R-IMP-001 | requirements | active | 0.12.8 r1 | IMP.1 | File imports load components
 R-IMP-002 | requirements | active | 0.19.12 r2 | IMP.1 | Resolving import paths
 R-IMP-003 | requirements | active | 0.19.14 r2 | IMP.1 | Nested imports and cycles
@@ -188,7 +188,7 @@ R-PACK-036 | requirements | active | 0.23.17 r3 | PACK.5 | Xerox Alto pack
 R-PACK-037 | requirements | active | 0.23.19 r3 | PACK.5 | PERQ pack
 R-PACK-038 | requirements | active | 0.23.21 r3 | PACK.5 | Visi On pack
 R-PACK-039 | requirements | active | 0.23.23 r3 | PACK.5 | Sun NeWS pack
-R-PACK-040 | requirements | active | 0.25.0 r0 | PACK.5 | Classic AppKit pack
+R-PACK-040 | requirements | active | 0.25.13 r1 | PACK.5 | Classic AppKit pack
 R-PACK-041 | requirements | active | 0.25.0 r0 | PACK.5 | Mac Catalyst pack
 R-PACK-042 | requirements | active | 0.25.0 r0 | PACK.5 | Fluent UI React v9 pack
 R-PACK-043 | requirements | active | 0.25.0 r0 | PACK.5 | Ionic pack
