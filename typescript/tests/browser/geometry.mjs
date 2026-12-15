@@ -209,3 +209,36 @@ export function inspectPlacedShapes({ selector }) {
   }
   return problems;
 }
+
+/**
+ * R-REND-014 (TC-3) over pairs of `mockitdown-mockup` elements matching `selector`, in order: the first of a pair
+ * holds a stack with its children, the second the same stack with some of them in a `Group`. Through the groups,
+ * every child MUST have the same box in its stack as in the first, and the stacks the same size.
+ */
+export function inspectGroupedStacks({ selector }) {
+  const problems = [];
+  const all = [...document.querySelectorAll(selector)];
+  const boxes = (m) => {
+    const stack = m.shadowRoot?.querySelector(".mkd-zstack, .mkd-hstack, .mkd-vstack");
+    if (!stack) return null;
+    const s = stack.getBoundingClientRect();
+    const flat = (el) => [...el.children].flatMap((c) => (c.classList.contains("mkd-group") ? flat(c) : [c]));
+    return [[0, 0, s.width, s.height], ...flat(stack).map((c) => {
+      const r = c.getBoundingClientRect();
+      return [r.left - s.left, r.top - s.top, r.width, r.height];
+    })];
+  };
+  const fmt = (b) => b.map((v) => Math.round(v * 10) / 10).join(",");
+  for (let i = 0; i + 1 < all.length; i += 2) {
+    const [want, got] = [boxes(all[i]), boxes(all[i + 1])];
+    const label = all[i + 1].dataset.label;
+    if (!want || !got) { problems.push(`${label}: no stack`); continue; }
+    if (want.length !== got.length) { problems.push(`${label}: ${got.length - 1} children, expected ${want.length - 1}`); continue; }
+    want.forEach((w, k) => {
+      if (w.some((v, j) => Math.abs(v - got[k][j]) > 0.6)) {
+        problems.push(`${label}: ${k ? `child ${k}` : "the stack"} at ${fmt(got[k])}, expected ${fmt(w)}`);
+      }
+    });
+  }
+  return problems;
+}

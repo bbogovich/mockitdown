@@ -2,7 +2,7 @@
 // the page's `window.packGallery` hooks to select a pack and to render every mockup of it at once.
 // Geometry of presentations, message bubbles, shapes, charts and SwiftUI containers (R-DEV-008, R-REND-013, R-REND-014, R-PACK-013, R-PACK-015).
 import { expect, test } from "@playwright/test";
-import { inspectMockups, inspectPlacedShapes, inspectShapes, mountMockups } from "./geometry.mjs";
+import { inspectGroupedStacks, inspectMockups, inspectPlacedShapes, inspectShapes, mountMockups } from "./geometry.mjs";
 import { open, PACKS, patternsFor, REFERENCES, renderPack } from "./gallery-helpers.mjs";
 
 const PRESENTING = ["Alert", "Dialog", "Sheet", "Popover", "Toast", "Tooltip", "ConfirmationDialog"];
@@ -195,6 +195,51 @@ test("R-REND-014 TC-2: a shape stands there in every shipped pack", async ({ pag
   const errors = await open(page);
   const stacks = STACKS.filter(([s]) => ["ZStack", "ZStack(alignment: .bottomTrailing)", "HStack", "VStack"].includes(s));
   expect(await misplaced(page, placedShapes({ packs: PACKS, shapes: ["Circle()", "Rectangle()"], stacks, frames: ["no frame", "a height", "both"] }))).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+// R-REND-014 TC-3 (C10): a Group has no layout of its own. Each stack is drawn with its children, then with them in a
+// Group, with the first outside one, and in a Group in a Group; every child keeps its box, and in a ZStack they are layered.
+const GROUPED = [
+  ["Rectangle().frame(width: 40, height: 30)", "Circle().frame(width: 20, height: 20)"],
+  ['Text("One")', 'Text("Two words")'],
+  ["Color.blue", 'Text("On top")'],
+  ["Rectangle().frame(height: 4)", "Rectangle().frame(width: 4)"],
+  ["Rectangle()", "Circle()"],
+  ['Text("A")', "Spacer()", 'Text("B")'],
+  ['Text("A").frame(maxWidth: .infinity)', 'Button("Go")'],
+];
+const GROUPINGS = {
+  "all in a Group": (c) => `Group { ${c.join("; ")} }`,
+  "the first outside the Group": (c) => `${c[0]}; Group { ${c.slice(1).join("; ")} }`,
+  "a Group in a Group": (c) => `Group { ${c[0]}; Group { ${c.slice(1).join("; ")} } }`,
+};
+function groupedPairs(packs, stacks, contents = GROUPED) {
+  const items = [];
+  for (const pack of packs) for (const stack of stacks) for (const children of contents) for (const [how, group] of Object.entries(GROUPINGS)) {
+    const of = (body, label) => ({ code: `${stack} { ${body} }.frame(width: ${STACK[0]}, height: ${STACK[1]})`, label,
+      attrs: { pack, device: "fit", caption: "false" } });
+    items.push(of(children.join("; "), "direct"), of(group(children), `${pack}: ${children.join("; ")} in ${stack}, ${how}`));
+  }
+  return items;
+}
+async function regrouped(page, items) {
+  await page.evaluate(mountMockups, { id: "grouped", width: 600, mockups: items });
+  return page.evaluate(inspectGroupedStacks, { selector: "#grouped mockitdown-mockup" });
+}
+
+test("R-REND-014 TC-3: the children of a Group stand as the stack's own children", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page);
+  const stacks = STACKS.map(([s]) => s).filter((s) => !s.includes(".top)") && !s.includes(".bottom)"));
+  expect(await regrouped(page, groupedPairs(["swiftui"], stacks))).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("R-REND-014 TC-3: the children of a Group stand so in every shipped pack", async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors = await open(page);
+  expect(await regrouped(page, groupedPairs(PACKS, ["ZStack", "HStack", "VStack"], GROUPED.slice(0, 2)))).toEqual([]);
   expect(errors).toEqual([]);
 });
 

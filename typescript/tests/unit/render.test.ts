@@ -173,6 +173,11 @@ describe("shape framing (R-REND-014)", () => {
     }
   });
 
+  it("a Group in a stack is an element of no layout around the stack's children (C10, TC-3)", () => {
+    const html = core.render("ZStack { Group { Rectangle().frame(width: 40, height: 30); Group { Circle() } } }", { device: "fit" }).html;
+    assert.match(html, /<div class="mkd-zstack"[^>]*><div class="mkd-group"[^>]*><div class="mkd-shape"[^>]*><\/div><div class="mkd-group"[^>]*><div class="mkd-shape"/);
+  });
+
   it("an Ellipse background is a true ellipse, a Capsule's a capsule (C2)", () => {
     assert.match(core.render('Text("A").background(Color.blue, in: Ellipse())', { device: "fit" }).html, /border-radius:50%/);
     assert.match(core.render('Text("A").background(Color.blue, in: Capsule())', { device: "fit" }).html, /border-radius:9999px/);

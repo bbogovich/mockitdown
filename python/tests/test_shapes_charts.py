@@ -89,6 +89,20 @@ class ShapeFramingTests(unittest.TestCase):  # R-REND-014 TC-1
                               % (axis, axis, axis), css)
                 self.assertIsNotNone(m, f"no rule lifts the minimum {axis} of a shape with a {axis} of its frame")
 
+    def test_a_group_lays_out_nothing_of_its_own(self):  # C10 (TC-3)
+        html = render('ZStack { Group { Rectangle().frame(width: 40, height: 30); Group { Circle() } } }',
+                      RenderOptions(device="fit")).html
+        self.assertRegex(html, r'<div class="mkd-zstack"[^>]*><div class="mkd-group"[^>]*><div class="mkd-shape"[^>]*>'
+                               r'</div><div class="mkd-group"[^>]*><div class="mkd-shape"')
+        css = BASE_CSS.read_text(encoding="utf-8")
+        self.assertIn(".mkd-frame .mkd-group, .mkd-frame .mkd-gridrow { display: contents; }", css)
+        # the stack's rules for its children reach them through a Group and a Group in a Group
+        for stack in ("hstack", "vstack", "zstack"):
+            with self.subTest(stack=stack):
+                self.assertIn(f".mkd-group:where(.mkd-{stack} > *, .mkd-{stack} > .mkd-group > *)", css)
+        self.assertIn(":is(.mkd-zstack, .mkd-group:where(.mkd-zstack > *, .mkd-zstack > .mkd-group > *)) > * "
+                      "{ grid-area: 1 / 1;", css)
+
     def test_ellipse_in_clip_and_background_shapes_is_a_true_ellipse(self):  # C2
         html = render('Text("A").background(Color.blue, in: Ellipse())', RenderOptions(device="fit")).html
         self.assertIn("border-radius:50%", html)

@@ -162,7 +162,7 @@
 .mkd-frame :where([data-scale="small"]) .mkd-icon { width: 14px; height: 14px; }
 .mkd-frame :where([data-scale="large"]) .mkd-icon { width: 24px; height: 24px; }
 .mkd-frame .mkd-text { display: block; min-width: 0; overflow-wrap: break-word; }
-.mkd-frame .mkd-hstack > .mkd-text { display: inline-block; }
+.mkd-frame :is(.mkd-hstack, .mkd-group:where(.mkd-hstack > *, .mkd-hstack > .mkd-group > *)) > .mkd-text { display: inline-block; }
 .mkd-frame :where([data-font="display"]) { font-size: var(--mkd-fs-display); font-weight: var(--mkd-fw-display); line-height: 1.12; }
 .mkd-frame :where([data-font="largeTitle"]) { font-size: var(--mkd-fs-largeTitle); font-weight: var(--mkd-fw-largeTitle); line-height: 1.15; }
 .mkd-frame :where([data-font="title"]) { font-size: var(--mkd-fs-title); font-weight: var(--mkd-fw-title); line-height: 1.2; }
@@ -194,21 +194,24 @@
 .mkd-frame .mkd-hstack:where([data-align="firstTextBaseline"], [data-align="lastTextBaseline"]) { align-items: baseline; }
 .mkd-frame .mkd-hstack:where([data-wrap="true"]) { flex-wrap: wrap; }
 .mkd-frame .mkd-zstack { display: grid; place-items: center; }
-.mkd-frame .mkd-zstack > * { grid-area: 1 / 1; position: relative; }
-.mkd-frame .mkd-zstack > [data-fill~="x"][data-fill] { justify-self: stretch; }
-.mkd-frame .mkd-zstack > [data-fill~="y"][data-fill] { align-self: stretch; }
+.mkd-frame :is(.mkd-zstack, .mkd-group:where(.mkd-zstack > *, .mkd-zstack > .mkd-group > *)) > * { grid-area: 1 / 1; position: relative; }
+.mkd-frame :is(.mkd-zstack, .mkd-group:where(.mkd-zstack > *, .mkd-zstack > .mkd-group > *)) > [data-fill~="x"][data-fill] { justify-self: stretch; }
+.mkd-frame :is(.mkd-zstack, .mkd-group:where(.mkd-zstack > *, .mkd-zstack > .mkd-group > *)) > [data-fill~="y"][data-fill] { align-self: stretch; }
 .mkd-frame .mkd-zstack:where([data-align="topLeading"]) { place-items: start; }
 .mkd-frame .mkd-zstack:where([data-align="bottomLeading"]) { place-items: end start; }
 .mkd-frame .mkd-zstack:where([data-align="bottom"]) { place-items: end center; }
 .mkd-frame .mkd-zstack:where([data-align="top"]) { place-items: start center; }
 .mkd-frame .mkd-zstack:where([data-align="topTrailing"]) { place-items: start end; }
 .mkd-frame .mkd-zstack:where([data-align="bottomTrailing"]) { place-items: end; }
+/* A Group has no layout of its own (R-REND-014.C10): its children are the stack's. The stack rules for their children
+   reach them through a Group and a Group in a Group, `.mkd-group:where(.mkd-<stack> > *, .mkd-<stack> > .mkd-group > *)`
+   beside the stack in `:is()` (same specificity) or the two group paths in `:where()`. */
 .mkd-frame .mkd-group, .mkd-frame .mkd-gridrow { display: contents; }
 /* SwiftUI: a stack holding a Spacer takes all the room its parent offers along that axis. */
-.mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-card__body, .mkd-form__row, .mkd-navstack__content, .mkd-dialog__body, .mkd-screen) > .mkd-hstack:where(:has(> .mkd-spacer, > [data-fill~="x"])) { align-self: stretch; }
-.mkd-frame :where(.mkd-hstack, .mkd-toolbar) > .mkd-hstack:where(:has(> .mkd-spacer, > [data-fill~="x"])) { flex: 1 1 auto; }
-.mkd-frame :where(.mkd-hstack) > .mkd-vstack:where(:has(> .mkd-spacer)) { align-self: stretch; }
-.mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-navstack__content, .mkd-screen, .mkd-split__col, .mkd-tabs__panel) > .mkd-vstack:where(:has(> .mkd-spacer)) { flex: 1 1 auto; }
+.mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-card__body, .mkd-form__row, .mkd-navstack__content, .mkd-dialog__body, .mkd-screen, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > .mkd-hstack:where(:has(> .mkd-spacer, > .mkd-group > .mkd-spacer, > .mkd-group > .mkd-group > .mkd-spacer, > [data-fill~="x"], > .mkd-group > [data-fill~="x"], > .mkd-group > .mkd-group > [data-fill~="x"])) { align-self: stretch; }
+.mkd-frame :where(.mkd-hstack, .mkd-toolbar, .mkd-hstack > .mkd-group, .mkd-hstack > .mkd-group > .mkd-group) > .mkd-hstack:where(:has(> .mkd-spacer, > .mkd-group > .mkd-spacer, > .mkd-group > .mkd-group > .mkd-spacer, > [data-fill~="x"], > .mkd-group > [data-fill~="x"], > .mkd-group > .mkd-group > [data-fill~="x"])) { flex: 1 1 auto; }
+.mkd-frame :where(.mkd-hstack, .mkd-hstack > .mkd-group, .mkd-hstack > .mkd-group > .mkd-group) > .mkd-vstack:where(:has(> .mkd-spacer, > .mkd-group > .mkd-spacer, > .mkd-group > .mkd-group > .mkd-spacer)) { align-self: stretch; }
+.mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-navstack__content, .mkd-screen, .mkd-split__col, .mkd-tabs__panel, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > .mkd-vstack:where(:has(> .mkd-spacer, > .mkd-group > .mkd-spacer, > .mkd-group > .mkd-group > .mkd-spacer)) { flex: 1 1 auto; }
 .mkd-frame .mkd-grid { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .mkd-frame .mkd-scroll { display: flex; flex-direction: column; gap: 8px; overflow: hidden; min-height: 0; align-items: stretch; }
 .mkd-frame .mkd-scroll:where([data-axis="horizontal"]) { flex-direction: row; flex: none; }
@@ -216,7 +219,7 @@
 .mkd-frame .mkd-spacer { flex: 1 1 0; min-width: 0; min-height: 0; }
 /* Rows without overlap (R-REND-013.C1, C3): in a row, a child that is not text, a spacer or a filler is never
    laid out narrower than its min-content width; text wraps (or truncates with .lineLimit(1)) in its own box. */
-.mkd-frame :is(.mkd-hstack, .mkd-toolbar, .mkd-labeled) > :not(.mkd-text, .mkd-spacer, [data-fill~="x"]) { min-width: min-content; }
+.mkd-frame :is(.mkd-hstack, .mkd-toolbar, .mkd-labeled, .mkd-group:where(.mkd-hstack > *, .mkd-hstack > .mkd-group > *)) > :not(.mkd-text, .mkd-spacer, [data-fill~="x"]) { min-width: min-content; }
 .mkd-frame :is(.mkd-toggle__text, .mkd-labeled > .mkd-text, .mkd-checkbox, .mkd-radio) { overflow-wrap: break-word; }
 /* Row text keeps its words, crowded rows wrap (R-REND-013.C6, C7). An HStack or toolbar without a frame height
    wraps (a fixed-height row keeps one line, which stretches its children to that height). Text in a row, and a
@@ -226,9 +229,9 @@
    its longest word only alone on a line narrower than that word, where overflow-wrap breaks the word. A child
    with a frame width or a filler keeps its own sizing, and pack rules override these (lowest specificity). */
 .mkd-frame :where(.mkd-hstack, .mkd-toolbar):where(:not([style*="height"])) { flex-wrap: wrap; }
-.mkd-frame :where(.mkd-hstack, .mkd-toolbar) > :where(.mkd-text, .mkd-vstack:not(:has(.mkd-spacer, [data-fill~="x"]))):where(:not([data-fill~="x"], [style*="width"])) { flex: 10000 1 min-content; max-width: max-content; }
+.mkd-frame :where(.mkd-hstack, .mkd-toolbar, .mkd-hstack > .mkd-group, .mkd-hstack > .mkd-group > .mkd-group) > :where(.mkd-text, .mkd-vstack:not(:has(.mkd-spacer, [data-fill~="x"]))):where(:not([data-fill~="x"], [style*="width"])) { flex: 10000 1 min-content; max-width: max-content; }
 .mkd-frame .mkd-divider { flex: none; align-self: stretch; height: 1px; background: var(--mkd-divider); display: flex; align-items: center; justify-content: center; }
-.mkd-frame .mkd-hstack > .mkd-divider, .mkd-frame .mkd-toolbar > .mkd-divider, .mkd-frame .mkd-appbar__actions > .mkd-divider { width: 1px; height: auto; min-height: 20px; }
+.mkd-frame :is(.mkd-hstack, .mkd-group:where(.mkd-hstack > *, .mkd-hstack > .mkd-group > *)) > .mkd-divider, .mkd-frame .mkd-toolbar > .mkd-divider, .mkd-frame .mkd-appbar__actions > .mkd-divider { width: 1px; height: auto; min-height: 20px; }
 .mkd-frame .mkd-divider__label { padding: 0 10px; background: var(--mkd-bg); color: var(--mkd-fg-3); font-size: 12px; }
 .mkd-frame .mkd-shape { background: var(--mkd-shape-fill, var(--mkd-fg)); min-width: 8px; min-height: 8px; align-self: stretch; flex: 1 1 auto; }
 /* Shape framing (R-REND-014): a Capsule's radius is half its shorter side, an Ellipse a true ellipse filling its
@@ -246,22 +249,22 @@
    keeps it; only the length of a frame along its stack (the last two rules) holds against a pack. */
 .mkd-frame .mkd-shape:where([style^="width:"], [style*=";width:"]):where([style^="height:"], [style*=";height:"]) { align-self: auto; }
 .mkd-frame .mkd-shape:where([style^="width:"], [style*=";width:"]):where(:not([style^="height:"], [style*=";height:"])), .mkd-frame .mkd-shape:where([style^="height:"], [style*=";height:"]):where(:not([style^="width:"], [style*=";width:"])) { flex: 0 0 auto; }
-.mkd-frame :where(.mkd-hstack, .mkd-toolbar, .mkd-zstack, .mkd-overlay-host__layer, :is(.mkd-hstack, .mkd-toolbar, .mkd-zstack) > .mkd-group) > .mkd-shape:where([style^="height:"], [style*=";height:"]):where(:not([style^="width:"], [style*=";width:"])) { align-self: auto; flex: 1 1 auto; }
-.mkd-frame :where(.mkd-vstack, .mkd-vstack > .mkd-group) > .mkd-shape:where([style^="width:"], [style*=";width:"]):where(:not([style^="height:"], [style*=";height:"])) { align-self: auto; flex: 1 1 auto; }
-.mkd-frame :where(.mkd-zstack, .mkd-zstack > .mkd-group) > .mkd-shape:where(:not([style^="width:"], [style*=";width:"])) { width: 100%; }
-.mkd-frame :is(.mkd-hstack, .mkd-toolbar) > .mkd-shape.mkd-shape:where([style^="width:"], [style*=";width:"]):where(:not([style^="height:"], [style*=";height:"])) { flex: 0 0 auto; min-width: 0; }
-.mkd-frame .mkd-vstack > .mkd-shape.mkd-shape:where([style^="height:"], [style*=";height:"]):where(:not([style^="width:"], [style*=";width:"])) { flex: 0 0 auto; }
+.mkd-frame :where(.mkd-hstack, .mkd-toolbar, .mkd-zstack, .mkd-overlay-host__layer, :is(.mkd-hstack, .mkd-toolbar, .mkd-zstack) > .mkd-group, :is(.mkd-hstack, .mkd-toolbar, .mkd-zstack) > .mkd-group > .mkd-group) > .mkd-shape:where([style^="height:"], [style*=";height:"]):where(:not([style^="width:"], [style*=";width:"])) { align-self: auto; flex: 1 1 auto; }
+.mkd-frame :where(.mkd-vstack, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > .mkd-shape:where([style^="width:"], [style*=";width:"]):where(:not([style^="height:"], [style*=";height:"])) { align-self: auto; flex: 1 1 auto; }
+.mkd-frame :where(.mkd-zstack, .mkd-zstack > .mkd-group, .mkd-zstack > .mkd-group > .mkd-group) > .mkd-shape:where(:not([style^="width:"], [style*=";width:"])) { width: 100%; }
+.mkd-frame :is(.mkd-hstack, .mkd-toolbar, .mkd-group:where(.mkd-hstack > *, .mkd-hstack > .mkd-group > *)) > .mkd-shape.mkd-shape:where([style^="width:"], [style*=";width:"]):where(:not([style^="height:"], [style*=";height:"])) { flex: 0 0 auto; min-width: 0; }
+.mkd-frame :is(.mkd-vstack, .mkd-group:where(.mkd-vstack > *, .mkd-vstack > .mkd-group > *)) > .mkd-shape.mkd-shape:where([style^="height:"], [style*=";height:"]):where(:not([style^="width:"], [style*=";width:"])) { flex: 0 0 auto; }
 /* A length the frame gives is the length drawn, also below the 8-point minimum of a shape without one (R-REND-014.C9):
    the minimum goes on that axis only. Above a pack's `.mkd-shape[data-el]`, as the frame's inline length is. */
 .mkd-frame .mkd-shape.mkd-shape.mkd-shape:where([style^="width:"], [style*=";width:"]) { min-width: 0; }
 .mkd-frame .mkd-shape.mkd-shape.mkd-shape:where([style^="height:"], [style*=";height:"]) { min-height: 0; }
 .mkd-frame .mkd-color { align-self: stretch; flex: 1 1 auto; min-height: 8px; }
-.mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-card__body, .mkd-form, .mkd-navstack__content, .mkd-screen) > [data-fill~="x"][data-fill] { align-self: stretch; }
-.mkd-frame :where(.mkd-hstack, .mkd-toolbar) > [data-fill~="x"][data-fill] { flex: 1 1 0; min-width: 0; }
-.mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-navstack__content, .mkd-split__col, .mkd-tabs__panel) > [data-fill~="y"][data-fill] { flex: 1 1 0; min-height: 0; }
-.mkd-frame :where(.mkd-hstack) > [data-fill~="y"][data-fill] { align-self: stretch; }
+.mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-card__body, .mkd-form, .mkd-navstack__content, .mkd-screen, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > [data-fill~="x"][data-fill] { align-self: stretch; }
+.mkd-frame :where(.mkd-hstack, .mkd-toolbar, .mkd-hstack > .mkd-group, .mkd-hstack > .mkd-group > .mkd-group) > [data-fill~="x"][data-fill] { flex: 1 1 0; min-width: 0; }
+.mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-navstack__content, .mkd-split__col, .mkd-tabs__panel, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > [data-fill~="y"][data-fill] { flex: 1 1 0; min-height: 0; }
+.mkd-frame :where(.mkd-hstack, .mkd-hstack > .mkd-group, .mkd-hstack > .mkd-group > .mkd-group) > [data-fill~="y"][data-fill] { align-self: stretch; }
 /* A stack holding a child that fills vertically fills its own parent too (else the child has no room). */
-.mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-navstack__content, .mkd-screen, .mkd-split__col, .mkd-tabs__panel, .mkd-presented) > .mkd-vstack:where(:has(> [data-fill~="y"])) { flex: 1 1 auto; min-height: 0; align-self: stretch; }
+.mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-navstack__content, .mkd-screen, .mkd-split__col, .mkd-tabs__panel, .mkd-presented, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > .mkd-vstack:where(:has(> [data-fill~="y"], > .mkd-group > [data-fill~="y"], > .mkd-group > .mkd-group > [data-fill~="y"])) { flex: 1 1 auto; min-height: 0; align-self: stretch; }
 .mkd-frame :where([data-frame-align="leading"]) { justify-content: flex-start; }
 .mkd-frame :where([data-frame-align="trailing"]) { justify-content: flex-end; }
 .mkd-frame :where([data-frame-align="center"]) { justify-content: center; }
@@ -417,14 +420,14 @@
 .mkd-frame .mkd-button__caret .mkd-icon { width: 14px; height: 14px; }
 .mkd-frame .mkd-button__badge { position: absolute; top: -6px; right: -6px; }
 .mkd-frame .mkd-button__spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
-.mkd-frame :where(.mkd-vstack, .mkd-form, .mkd-card__body, .mkd-dialog__body) > .mkd-button:where([data-fill~="x"]) { width: 100%; }
+.mkd-frame :where(.mkd-vstack, .mkd-form, .mkd-card__body, .mkd-dialog__body, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > .mkd-button:where([data-fill~="x"]) { width: 100%; }
 .mkd-frame .mkd-fab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 56px; height: 56px; border-radius: 16px; background: var(--mkd-accent); color: var(--mkd-on-accent); box-shadow: var(--mkd-shadow-2); }
 .mkd-frame .mkd-fab:where([data-extended="true"]) { width: auto; padding: 0 20px 0 16px; font-weight: 600; }
 .mkd-frame .mkd-fab .mkd-icon { width: 24px; height: 24px; }
 
 /* ---------- selection controls ---------- */
 .mkd-frame .mkd-toggle { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
-.mkd-frame :where(.mkd-listitem--wrap, .mkd-form__row, .mkd-vstack, .mkd-card__body) > .mkd-toggle { display: flex; align-self: stretch; justify-content: space-between; }
+.mkd-frame :where(.mkd-listitem--wrap, .mkd-form__row, .mkd-vstack, .mkd-card__body, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > .mkd-toggle { display: flex; align-self: stretch; justify-content: space-between; }
 .mkd-frame .mkd-toggle__text { display: flex; flex-direction: column; min-width: 0; }
 .mkd-frame .mkd-toggle__description { font-size: 12px; color: var(--mkd-fg-2); }
 .mkd-frame .mkd-toggle__track { position: relative; flex: none; width: 40px; height: 22px; border-radius: 11px; background: var(--mkd-surface-3); transition: none; }
@@ -451,8 +454,8 @@
 .mkd-frame .mkd-segmented__item { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 4px 14px; border-radius: calc(var(--mkd-radius-m) - 2px); font-size: 13px; font-weight: 500; white-space: nowrap; }
 .mkd-frame .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-surface); box-shadow: var(--mkd-shadow-1); }
 .mkd-frame .mkd-segmented__item .mkd-icon { width: 16px; height: 16px; }
-.mkd-frame :where(.mkd-vstack, .mkd-navstack__content, .mkd-card__body, .mkd-form__row) > .mkd-segmented { align-self: stretch; }
-.mkd-frame :where(.mkd-vstack, .mkd-navstack__content, .mkd-card__body, .mkd-form__row) > .mkd-segmented .mkd-segmented__items { display: flex; }
+.mkd-frame :where(.mkd-vstack, .mkd-navstack__content, .mkd-card__body, .mkd-form__row, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > .mkd-segmented { align-self: stretch; }
+.mkd-frame :where(.mkd-vstack, .mkd-navstack__content, .mkd-card__body, .mkd-form__row, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > .mkd-segmented .mkd-segmented__items { display: flex; }
 .mkd-frame .mkd-slider { display: flex; flex-direction: column; gap: 6px; align-self: stretch; min-width: 120px; }
 .mkd-frame .mkd-slider__label { font-size: 13px; }
 .mkd-frame .mkd-slider__control { display: flex; align-items: center; gap: 10px; }
@@ -471,7 +474,7 @@
 
 /* ---------- fields ---------- */
 .mkd-frame .mkd-field { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 160px; align-self: stretch; }
-.mkd-frame .mkd-hstack > .mkd-field { align-self: auto; flex: 1 1 160px; }
+.mkd-frame :is(.mkd-hstack, .mkd-group:where(.mkd-hstack > *, .mkd-hstack > .mkd-group > *)) > .mkd-field { align-self: auto; flex: 1 1 160px; }
 .mkd-frame .mkd-field__label { font-size: 13px; font-weight: 500; color: var(--mkd-fg); }
 .mkd-frame .mkd-field__required { color: var(--mkd-danger); margin-left: 2px; }
 .mkd-frame .mkd-field__control { display: flex; align-items: center; gap: 8px; min-height: var(--mkd-control-h); padding: 0 10px; border: 1px solid var(--mkd-field-border); border-radius: var(--mkd-radius-m); background: var(--mkd-field-bg); color: var(--mkd-fg); }
@@ -647,7 +650,7 @@
 
 /* ---------- containers ---------- */
 .mkd-frame .mkd-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--mkd-border); border-radius: var(--mkd-radius-l); background: var(--mkd-surface); overflow: hidden; align-self: stretch; }
-.mkd-frame .mkd-hstack > .mkd-card, .mkd-frame .mkd-grid > .mkd-card { align-self: stretch; flex: 1 1 0; }
+.mkd-frame :is(.mkd-hstack, .mkd-group:where(.mkd-hstack > *, .mkd-hstack > .mkd-group > *)) > .mkd-card, .mkd-frame .mkd-grid > .mkd-card { align-self: stretch; flex: 1 1 0; }
 .mkd-frame .mkd-card__media { display: block; width: 100%; height: 140px; object-fit: cover; }
 .mkd-frame .mkd-card__media--missing { display: flex; align-items: center; justify-content: center; background: var(--mkd-surface-2); color: var(--mkd-fg-3); }
 .mkd-frame .mkd-card__band { padding: 10px 16px; border-bottom: 1px solid var(--mkd-divider); background: var(--mkd-surface-2); }
@@ -1137,7 +1140,7 @@
 .mkd-frame .mkd-deco__tap[data-align="center"] { left: 50%; top: 50%; }
 .mkd-frame .mkd-deco__tap[data-align="leading"] { left: 15%; top: 50%; }
 .mkd-frame .mkd-deco__tap[data-align="trailing"] { left: 85%; top: 50%; }
-.mkd-frame :where(.mkd-hstack) > :where(.mkd-media, .mkd-map, .mkd-chart, .mkd-code, .mkd-spreadsheet, .mkd-stat) { flex: 1 1 0; min-width: 0; }
+.mkd-frame :where(.mkd-hstack, .mkd-hstack > .mkd-group, .mkd-hstack > .mkd-group > .mkd-group) > :where(.mkd-media, .mkd-map, .mkd-chart, .mkd-code, .mkd-spreadsheet, .mkd-stat) { flex: 1 1 0; min-width: 0; }
 
 /* additional chrome kinds (packs restyle them) */
 .mkd-frame:where([data-chrome="gnome"]) { border-radius: 12px; }
@@ -1158,7 +1161,7 @@
 .mkd-frame .mkd-chrome--window .mkd-chrome__title { flex: 1 1 auto; display: flex; justify-content: center; min-width: 0; font-weight: 600; }
 .mkd-frame .mkd-chrome--window i { display: none; width: 14px; height: 14px; }
 .mkd-frame .mkd-chrome--statusbar { display: none; }
-.mkd-frame :where(.mkd-vstack) > :where(.mkd-listitem, .mkd-labeled, .mkd-accordion, .mkd-section) { align-self: stretch; }
+.mkd-frame :where(.mkd-vstack, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > :where(.mkd-listitem, .mkd-labeled, .mkd-accordion, .mkd-section) { align-self: stretch; }
 .mkd-frame :where(.mkd-card__body, .mkd-form, .mkd-dialog__body, .mkd-presented) > [data-fill~="y"][data-fill] { flex: 1 1 0; min-height: 0; }
 .mkd-frame .mkd-field:where([data-fill~="y"]) > .mkd-field__control { flex: 1 1 auto; }
 .mkd-frame :where(.mkd-canvas, .mkd-zstack, .mkd-card, .mkd-presented) { isolation: isolate; }
