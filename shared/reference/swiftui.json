@@ -1,7 +1,7 @@
 {
  "id": "swiftui",
  "name": "SwiftUI",
- "framework": "SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass), watchOS 26, visionOS 26",
+ "framework": "SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass), watchOS 26, visionOS 26, tvOS 26",
  "version": "iOS 26 SDK",
  "modules": [
   "SwiftUI"
@@ -1103,6 +1103,24 @@
    "variants_sample": null
   },
   {
+   "name": "PosterCard",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "poster"
+   },
+   "variants": [
+    "poster",
+    "landscape"
+   ],
+   "doc": "A tvOS poster lockup: drawn artwork (the content, layered over a gradient in the tint colour; never a photograph) with its title and subtitle under it; .poster (default) is 2:3, .landscape 16:9; .focused() raises and enlarges it with its shadow on the TV: PosterCard(\"Harbour Lights\", subtitle: \"2026\") { Image(systemName: \"moon\") }.tint(.indigo)",
+   "own": true,
+   "sample": "PosterCard(\"Harbour Lights\", subtitle: \"Drama · 2026\") {\n  Image(systemName: \"moon\")\n}\n.tint(.indigo)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { PosterCard(\"Harbour Lights\", subtitle: \"Drama · 2026\") {\n      Image(systemName: \"moon\")\n    }\n    .tint(.indigo).variant(\"poster\"); Text(\"poster\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { PosterCard(\"Harbour Lights\", subtitle: \"Drama · 2026\") {\n      Image(systemName: \"moon\")\n    }\n    .tint(.indigo).variant(\"landscape\"); Text(\"landscape\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
    "name": "ProgressView",
    "role": "progress",
    "params": [
@@ -1291,6 +1309,19 @@
    "doc": "Bottom sheet; prefer .sheet(isPresented:) { … }",
    "own": true,
    "sample": "Sheet(\"New event\", actions: { Button(\"Cancel\"); Button(\"Add\") }) {\n  TextField(\"Title\", text: \"Team lunch\")\n  DatePicker(\"Starts\", selection: \"2026-11-23\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "Shelf",
+   "role": "section",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A tvOS shelf: its title over one row of cards (PosterCard… or any view) that runs on past the screen's trailing edge, as ScrollView(.horizontal) does on the TV; the card marked .focused() is raised and enlarged: Shelf(\"Up Next\") { PosterCard(…)… }",
+   "own": true,
+   "sample": "Shelf(\"Up Next\") {\n  PosterCard(\"Harbour Lights\") { Image(systemName: \"moon\") }.tint(.indigo)\n  PosterCard(\"The Long Field\") { Image(systemName: \"sun.max\") }.tint(.green).focused()\n  PosterCard(\"Night Train\") { Image(systemName: \"sparkles\") }.tint(.orange)\n}",
    "variants_sample": null
   },
   {
@@ -1575,6 +1606,19 @@
    "doc": "iOS 26: separates toolbar glass groups (.fixed / .flexible)",
    "own": true,
    "sample": "ToolbarSpacer()",
+   "variants_sample": null
+  },
+  {
+   "name": "TopShelf",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Top Shelf of the Apple TV Home Screen: drawn artwork (the content, over a gradient in the tint colour) across the top of the screen with the title and subtitle at its bottom leading corner and the page dots; on the TV it runs to the screen's edges, elsewhere it is a wide banner: TopShelf(\"Harbour Lights\", subtitle: \"New episodes Fridays\") { … }",
+   "own": true,
+   "sample": "TopShelf(\"Harbour Lights\", subtitle: \"New episodes every Friday\") {\n  Image(systemName: \"sparkles\")\n}\n.tint(.indigo)",
    "variants_sample": null
   },
   {

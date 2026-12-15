@@ -1,6 +1,6 @@
 # SwiftUI
 
-The `swiftui` pack imitates **SwiftUI on iOS 26, iPadOS 26 and macOS 26** (and watchOS 26, [below](#apple-watch)) — the Liquid Glass
+The `swiftui` pack imitates **SwiftUI on iOS 26, iPadOS 26 and macOS 26** (and watchOS 26, visionOS 26 and tvOS 26: [Apple Watch](#apple-watch), [Apple Vision Pro](#apple-vision-pro), [Apple TV](#apple-tv)) — the Liquid Glass
 generation: the SF Pro type stack with the Dynamic Type sizes (Large Title 34 · Title 28 · Title 2 22 ·
 Title 3 20 · Headline 17 semibold · Body 17 · Callout 16 · Subheadline 15 · Footnote 13 · Caption 12 ·
 Caption 2 11), the system colours (`systemBlue` `#007AFF` / `#0A84FF`, `systemGroupedBackground`
@@ -24,7 +24,7 @@ the Settings app.
 
 The device decides the platform: `phone` (the default) renders iOS, `tablet` renders iPadOS with a
 floating sidebar and a top tab bar, `desktop` renders macOS with 13 pt type, compact controls and a
-glass sidebar, `watch` renders watchOS. The custom components used below (`SettingsRow`, `SettingsToggle`, `TripRow`,
+glass sidebar, `watch` renders watchOS, `vision` visionOS and `tv` tvOS. The custom components used below (`SettingsRow`, `SettingsToggle`, `TripRow`,
 `MetricCard`, `MailRow`) live in [`mockups/swiftui/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/swiftui/components.mockitdown) and are [imported](../components.md#importing-a-component-library) with
 `import "swiftui/components"`.
 
@@ -777,6 +777,64 @@ TabView {
   }
   Tab("Collections", systemImage: "rectangle.stack") { Text("Collections") }
   Tab("Spatial", systemImage: "cube") { Text("Spatial") }
+  Tab("Search", systemImage: "magnifyingglass") { Text("Search") }
+}
+```
+
+## Apple TV
+
+The device form `tv` (1920 × 1080 points) draws tvOS 26's full screen, without a window or status bar, its content
+inset by the safe area (60 points at the top and bottom, 80 at the sides), in the mockup's appearance. Every control
+is focusable: buttons are capsules and a list's rows separate rounded rows on a translucent fill, a `Toggle` a row
+reading On or Off, and the one view carrying `.focused()` is drawn focused, raised, enlarged and white with its
+shadow. A `TabView` is the tab bar at the top centre, a horizontal `ScrollView` a shelf running on past the screen's
+trailing edge, and text takes tvOS's sizes (Title 1 76 · Title 2 57 · Title 3 48 · Headline 38 · Body 29 · Caption
+25). `Shelf`, `PosterCard` (`.poster`, `.landscape`) and `TopShelf` are tvOS's own; with `HomeScreen`, `HomeDock` and
+`HomeGrid` the screen becomes the Home Screen, which the gallery shows.
+
+```mockitdown source="true" device="tv" title="Films"
+// A film library on Apple TV (tvOS 26): the tab bar at the top centre, a shelf of films to continue and a shelf of
+// posters with one focused, raised and enlarged with its shadow, its title moving down with it. The posters are drawn
+// shapes; the films are invented.
+import SwiftUI
+
+TabView {
+  Tab("Home", systemImage: "house") {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 0) {
+        Shelf("Continue Watching") {
+          PosterCard("Harbour Lights", subtitle: "S2, E4 · 18 min left") {
+            Circle().fill(.orange).frame(width: 120, height: 120)
+          }
+          .variant(.landscape).tint(.indigo)
+          PosterCard("The Long Field", subtitle: "1 h 12 min left") {
+            Image(systemName: "sun.max")
+          }
+          .variant(.landscape).tint(.green)
+          PosterCard("Night Train", subtitle: "S1, E7 · 32 min left") {
+            Image(systemName: "moon")
+          }
+          .variant(.landscape).tint(.purple)
+          PosterCard("Paper Kites", subtitle: "Start watching") {
+            Image(systemName: "paperplane")
+          }
+          .variant(.landscape).tint(.teal)
+        }
+        Shelf("Films") {
+          PosterCard("Northern Lights") { Image(systemName: "sparkles") }.tint(.teal)
+          PosterCard("The Quiet Summit", subtitle: "Drama · 2026") { Image(systemName: "star.fill") }.tint(.orange).focused()
+          PosterCard("Salt and Iron") { Image(systemName: "bolt") }.tint(.red)
+          PosterCard("Weather Station") { Image(systemName: "cloud") }.tint(.blue)
+          PosterCard("A Year of Rain") { Image(systemName: "globe") }.tint(.indigo)
+          PosterCard("Lighthouse") { Image(systemName: "lightbulb") }.tint(.yellow)
+          PosterCard("Long Way Home") { Image(systemName: "map") }.tint(.brown)
+        }
+      }
+    }
+  }
+  Tab("Films", systemImage: "video") { Text("Films") }
+  Tab("TV Shows", systemImage: "play") { Text("TV Shows") }
+  Tab("Library", systemImage: "square.grid.2x2") { Text("Library") }
   Tab("Search", systemImage: "magnifyingglass") { Text("Search") }
 }
 ```

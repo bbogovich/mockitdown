@@ -1,0 +1,25 @@
+// The Apple TV Home Screen (tvOS 26): the Top Shelf across the top of the screen showing what the focused app
+// offers, the top row of apps on its glass shelf with the TV app focused, raised and named, and the next row of
+// apps below. The artwork is drawn shapes; the show is invented.
+import SwiftUI
+
+HomeScreen {
+  TopShelf("Harbour Lights", subtitle: "Season 2 · New episodes every Friday") {
+    Circle().fill(.orange).frame(width: 240, height: 240)
+  }
+  .tint(.indigo)
+  HomeDock {
+    AppIcon("TV", systemImage: "apple.tv").focused()
+    AppIcon("Music", systemImage: "apple.music")
+    AppIcon("Photos", systemImage: "apple.photos")
+    AppIcon("App Store", systemImage: "apple.app.store")
+    AppIcon("Settings", systemImage: "apple.system.settings")
+  }
+  HomeGrid {
+    AppIcon("Podcasts", systemImage: "apple.podcasts")
+    AppIcon("Arcade", systemImage: "apple.games")
+    AppIcon("FaceTime", systemImage: "apple.facetime")
+    AppIcon("Fitness", systemImage: "apple.health")
+    AppIcon("Search", systemImage: "search")
+  }
+}

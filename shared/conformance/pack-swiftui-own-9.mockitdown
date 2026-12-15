@@ -1,5 +1,7 @@
-// swiftui own elements: TextEditor, TextField, TimelineView, TipView, Toggle, Toolbar, ToolbarItem, ToolbarItemGroup, ToolbarSpacer, UnevenRoundedRectangle, VSplitView, VideoPlayer
+// swiftui own elements: TableRow, Text, TextEditor, TextField, TimelineView, TipView, Toggle, Toolbar, ToolbarItem, ToolbarItemGroup, ToolbarSpacer, TopShelf
 VStack(alignment: .leading, spacing: 12) {
+  TableRow() { Text("Ana Lima"); Text("Active") }
+  Text("Content")
   TextEditor("Text")
   TextField("Placeholder")
   TimelineView() { Text("Content"); Button("Action") }
@@ -9,8 +11,9 @@ VStack(alignment: .leading, spacing: 12) {
   ToolbarItem() { Text("Content"); Button("Action") }
   ToolbarItemGroup() { Text("Content"); Button("Action") }
   ToolbarSpacer()
-  UnevenRoundedRectangle().frame(width: 160, height: 96)
-  VSplitView() { Text("Content"); Button("Action") }
-  VideoPlayer("Label").frame(width: 160, height: 96)
+  TopShelf("Harbour Lights", subtitle: "New episodes every Friday") {
+  Image(systemName: "sparkles")
+}
+.tint(.indigo)
 }
 .padding()

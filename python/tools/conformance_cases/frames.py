@@ -104,6 +104,30 @@ def platform_cases() -> list[Case]:
         *menubar_cases(split),
         *watch_cases(),
         *vision_cases(),
+        *tv_cases(),
+    ]
+
+
+def tv_cases() -> list[Case]:
+    """SwiftUI's tv form (R-DEV-011.C4, C7, C8): the full screen inside its safe area, the tab bar at the top centre,
+    focusable rows and capsules, a shelf with the focused poster, the Home Screen with the Top Shelf."""
+    tv = {"pack": "swiftui", "device": "tv"}
+    tabs = ('TabView {\n  Tab("Settings", systemImage: "gear") {\n    NavigationStack {\n      List {\n'
+            '        Toggle("Subtitles", isOn: true).focused()\n        Picker("Audio", selection: "English") { Text("English"); Text("French") }\n'
+            '        Button("Sign Out") {}\n      }\n      .navigationTitle("Settings")\n    }\n  }\n'
+            '  Tab("Search", systemImage: "magnifyingglass") { Text("Search") }\n}')
+    shelf = ('ScrollView {\n  VStack(alignment: .leading) {\n    Shelf("Films") {\n'
+             '      PosterCard("Northern Lights") { Image(systemName: "sparkles") }.tint(.teal)\n'
+             '      PosterCard("The Quiet Summit", subtitle: "2026") { Image(systemName: "star.fill") }.tint(.orange).focused()\n'
+             '      PosterCard("Salt and Iron") { Image(systemName: "bolt") }.tint(.red)\n    }\n'
+             '    HStack(spacing: 40) { Button("Play", systemImage: "play.fill") {}.focused(); Button("Trailer") {} }\n  }\n}')
+    home = ('HomeScreen {\n  TopShelf("Harbour Lights", subtitle: "New episodes") { Circle().fill(.orange).frame(width: 200, height: 200) }\n'
+            '  HomeDock {\n    AppIcon("TV", systemImage: "apple.tv").focused()\n    AppIcon("Music", systemImage: "apple.music")\n  }\n}')
+    return [
+        Case("device-swiftui-tv", "the tv form: the tab bar at the top centre, focusable rows, the focused row",
+             tabs, {**tv, "appearance": "both"}),
+        Case("chrome-swiftui-tv-shelf", "a shelf of posters on the TV, one focused; a focused button", shelf, tv),
+        Case("chrome-swiftui-tv-home", "the Apple TV Home Screen: the Top Shelf and the apps", home, tv),
     ]
 
 

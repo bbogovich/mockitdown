@@ -1,0 +1,8 @@
+// the Apple TV Home Screen: the Top Shelf and the apps
+HomeScreen {
+  TopShelf("Harbour Lights", subtitle: "New episodes") { Circle().fill(.orange).frame(width: 200, height: 200) }
+  HomeDock {
+    AppIcon("TV", systemImage: "apple.tv").focused()
+    AppIcon("Music", systemImage: "apple.music")
+  }
+}

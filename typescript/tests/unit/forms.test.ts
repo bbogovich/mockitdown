@@ -116,3 +116,36 @@ test("TC-1.4 (markup): visionOS chrome draws the room behind the window and the 
   const css = core.stylesheet(["swiftui"], { minify: false });
   assert.match(css, /\.mkd-pack-swiftui \.mkd-frame\[data-device="vision"\]\{color-scheme:dark;[^}]*--mkd-fg:#ffffff;/);
 });
+
+const TV = 'TabView {\n  Tab("Watch Now", systemImage: "play") {\n    VStack {\n      HStack(spacing: 40) {\n'
+  + '        PosterCard("One") { Image(systemName: "moon") }\n'
+  + '        PosterCard("Two") { Image(systemName: "star") }.focused()\n'
+  + '        PosterCard("Three") { Image(systemName: "sun.max") }\n      }\n'
+  + '      List { Toggle("Subtitles", isOn: true); Button("Sign In") {} }\n    }\n  }\n'
+  + '  Tab("Search", systemImage: "magnifyingglass") { Text("Search") }\n}';
+
+test("TC-1.3: Shelf, PosterCard and TopShelf render their samples in every form (C8)", () => {
+  const pack = core.registry.get("swiftui");
+  const raw = JSON.parse(readFileSync(`${REPO}shared/packs/swiftui/pack.json`, "utf8")) as { elements: Record<string, { sample?: string }> };
+  for (const name of ["Shelf", "PosterCard", "TopShelf"]) {
+    const sample = raw.elements[name]!.sample!;
+    assert.ok(sample, name);
+    assert.ok(pack.element(name), name);
+    for (const form of [...pack.forms(), "fit"]) {
+      assert.deepEqual(messages(core.render(`import SwiftUI\n${sample}`, { device: form })), [], `${name} at ${form}`);
+    }
+  }
+  assert.deepEqual([...pack.element("PosterCard")!.variants], ["poster", "landscape"]);
+});
+
+test("TC-1.4 (markup): tvOS chrome draws no window or status bar; .focused() marks exactly its view; the TV follows the appearance (C4, C7)", () => {
+  const html = core.render(TV, { pack: "swiftui", device: "tv" }).html;
+  assert.ok(!html.includes("mkd-chrome"));
+  assert.match(frameTag(html), /data-device="tv" data-chrome="tvos"/);
+  assert.equal(html.split('data-state="focused"').length - 1, 1);
+  assert.match(html, /data-el="PosterCard" data-variant="poster" data-state="focused"/);
+  assert.ok(!html.includes("http"));
+  const css = core.stylesheet(["swiftui"], { minify: false });
+  assert.ok(!css.includes('[data-device="tv"]{color-scheme'));
+  assert.match(css, /\[data-chrome="tvos"\]\) > \.mkd-screen\s*\{\s*padding:\s*var\(--mkd-safe-y\) var\(--mkd-safe-x\)/);
+});

@@ -1,7 +1,7 @@
 """watchOS, visionOS and tvOS forms of the swiftui pack (R-DEV-011): TC-1 and TC-2 in the Python variant.
 
 Built in three issues, one per platform; this module holds what all three share (C1, C9, C11), the watch
-(C2, C5, C8 and C10 for `watch`) and visionOS (C3, C6, C8 and C10 for `vision`). The geometry (the content box, the case outside it, platters and the
+(C2, C5, C8 and C10 for `watch`), visionOS (C3, C6, C8 and C10 for `vision`) and tvOS (C4, C7, C8 and C10 for `tv`). The geometry (the content box, the case outside it, platters and the
 capsule measured, no overflow) is checked by the browser tests (typescript/tests/browser/devices.spec.mjs),
 the look by TC-M1.
 """
@@ -23,6 +23,7 @@ PACK = json.loads((SHARED / "packs" / "swiftui" / "pack.json").read_text(encodin
 FORMS = {"watch": ((208, 248), "watchos"), "vision": ((1280, 720), "visionos"), "tv": ((1920, 1080), "tvos")}
 WATCH_ELEMENTS = ("WatchFace", "Complication", "SmartStack")
 VISION_ELEMENTS = ("Ornament", "VolumeView")
+TV_ELEMENTS = ("Shelf", "PosterCard", "TopShelf")
 PROBE = ('NavigationStack {\n  List {\n    Toggle("Wi-Fi", isOn: true)\n'
          '    Picker("Size", selection: "M") { Text("S"); Text("M"); Text("L") }\n'
          '    Button("Start") {}\n    Text("Plain row")\n  }\n  .navigationTitle("Timer")\n}')
@@ -317,6 +318,116 @@ class VisionExamples(unittest.TestCase):
         page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui.md").read_text(encoding="utf-8")
         self.assertRegex(page, r'```mockitdown[^\n]*device="vision"')
         self.assertIn("## Apple Vision Pro", page)
+
+
+class TvElements(unittest.TestCase):
+    """TC-1.3, C8: tvOS's own elements, each with a sample rendering without a diagnostic in every form."""
+
+    def test_listed_with_a_sample(self):
+        for name in TV_ELEMENTS:
+            with self.subTest(element=name):
+                self.assertIn(name, PACK["elements"])
+                self.assertTrue(PACK["elements"][name]["sample"])
+        self.assertEqual(PACK["elements"]["PosterCard"]["variants"], ["poster", "landscape"])
+
+    def test_samples_render_in_every_form(self):
+        pack = registry().get("swiftui")
+        for name in TV_ELEMENTS:
+            for form in [*pack.forms(), "fit"]:
+                with self.subTest(element=name, form=form):
+                    self.assertEqual(diags("import SwiftUI\n" + PACK["elements"][name]["sample"], device=form), [])
+        out = html('PosterCard("Dune") { Image(systemName: "moon") }', pack="swiftui", device="tv")
+        self.assertIn('<div class="mkd-card" data-el="PosterCard" data-variant="poster">', out)
+
+
+TV_PROBE = ('TabView {\n  Tab("Watch Now", systemImage: "play") {\n    VStack {\n      HStack(spacing: 40) {\n'
+            '        PosterCard("One") { Image(systemName: "moon") }\n'
+            '        PosterCard("Two") { Image(systemName: "star") }.focused()\n'
+            '        PosterCard("Three") { Image(systemName: "sun.max") }\n      }\n'
+            '      List { Toggle("Subtitles", isOn: true); Button("Sign In") {} }\n    }\n  }\n'
+            '  Tab("Search", systemImage: "magnifyingglass") { Text("Search") }\n}')
+
+
+class TvForm(unittest.TestCase):
+    """TC-1.4 (markup and styles), C4, C7: tvOS chrome is the full screen in its safe area; .focused() marks
+    exactly the view carrying it."""
+
+    def test_chrome_draws_no_window_or_status_bar(self):
+        out = html(TV_PROBE, pack="swiftui", device="tv")
+        self.assertNotIn("mkd-chrome", out)
+        self.assertIn('data-device="tv" data-chrome="tvos"', out)
+        self.assertNotIn("http", out)
+
+    def test_focused_marks_exactly_its_view(self):
+        out = html(TV_PROBE, pack="swiftui", device="tv")
+        self.assertEqual(out.count('data-state="focused"'), 1)
+        self.assertIn('data-el="PosterCard" data-variant="poster" data-state="focused"', out)
+        self.assertEqual(PACK["modifiers"]["focused"], {"attr": "state", "value": "focused"})
+        # the same markup on a phone: the state is the view's, the look the form's
+        self.assertIn('data-state="focused"', html(TV_PROBE, pack="swiftui", device="phone"))
+
+    def test_the_tv_follows_the_appearance(self):
+        self.assertNotIn("tv", registry().get("swiftui").dark_forms)
+        css = stylesheet(["swiftui"], minify=False)
+        self.assertNotRegex(css, r'\[data-device="tv"\]\{color-scheme:dark')
+
+    def test_tv_styles(self):
+        css = (SHARED / "packs" / "swiftui" / "pack.css").read_text(encoding="utf-8")
+        block = css[css.index("tvOS: the tv form (R-DEV-011.C7)"):]
+        for needle in ("--mkd-fs-body: 29px", "--mkd-fs-title: 76px", "--mkd-fs-title2: 57px", "--mkd-fs-title3: 48px",
+                       "--mkd-fs-headline: 38px", '[data-state="focused"]', "transform: scale(var(--tv-scale))",
+                       "box-shadow: var(--tv-focus-shadow)", ".mkd-tabs__bar", "top: calc(46px - var(--mkd-safe-y))",
+                       "height: 68px", '.mkd-scroll[data-axis="horizontal"]'):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, block)
+        base = (SHARED / "packs" / "base" / "pack.css").read_text(encoding="utf-8")
+        self.assertIn('.mkd-frame:where([data-chrome="tvos"])', base)
+        self.assertIn("--mkd-safe-y: 60px; --mkd-safe-x: 80px;", base)
+        self.assertIn('.mkd-frame:where([data-chrome="tvos"]) > .mkd-screen { padding: var(--mkd-safe-y) var(--mkd-safe-x); }', base)
+        system = (SHARED / "packs" / "_partials" / "apple-system.css").read_text(encoding="utf-8")
+        for name in TV_ELEMENTS:
+            with self.subTest(element=name):
+                self.assertIn(f'[data-el="{name}"]', system)
+        self.assertNotIn("url(http", system)
+
+
+class TvExamples(unittest.TestCase):
+    """TC-2.2, C10: the gallery's tvOS examples after the visionOS ones; the example site shows one; the roadmap's
+    row for the forms is gone."""
+
+    def test_gallery_examples(self):
+        index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
+        ids = [p["id"] for p in index if "swiftui" in p.get("packs", [])]
+        at = ids.index("swiftui-tv-home")
+        self.assertEqual(ids[at:at + 2], ["swiftui-tv-home", "swiftui-tv-player-library"])
+        self.assertLess(ids.index("swiftui-vision-home"), at)
+        for entry in index:
+            if entry["id"] in ids[at:at + 2]:
+                with self.subTest(example=entry["id"]):
+                    self.assertEqual((entry["packs"], entry["device"]), (["swiftui"], "tv"))
+                    src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+                    self.assertEqual(src.count(".focused()"), 1)
+                    for appearance in ("light", "dark"):
+                        r = render(src, RenderOptions(pack="swiftui", device="tv", appearance=appearance))
+                        self.assertEqual([str(d) for d in r.diagnostics], [])
+        home = (SHARED / "patterns" / "swiftui-tv-home.mockitdown").read_text(encoding="utf-8")
+        self.assertIn("TopShelf", home)
+        self.assertIn("HomeGrid", home)
+        library = (SHARED / "patterns" / "swiftui-tv-player-library.mockitdown").read_text(encoding="utf-8")
+        self.assertIn("Shelf(", library)
+        self.assertIn("PosterCard", library)
+
+    def test_corpus_cases(self):
+        cases = {c["name"] for c in json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))["cases"]}
+        self.assertLessEqual({"device-swiftui-tv", "chrome-swiftui-tv-shelf", "chrome-swiftui-tv-home"}, cases)
+
+    def test_example_site_page_and_roadmap(self):
+        page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui.md").read_text(encoding="utf-8")
+        self.assertRegex(page, r'```mockitdown[^\n]*device="tv"')
+        self.assertIn("## Apple TV", page)
+        roadmap = (ROOT / "examples" / "site" / "docs" / "roadmap.md").read_text(encoding="utf-8")
+        self.assertNotIn("tvOS", roadmap)
+        self.assertNotIn("visionOS", roadmap)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-// swiftui own elements: NavigationLink, NavigationSplitView, NavigationStack, NavigationView, Ornament, OutlineGroup, PasteButton, PhotosPicker, Picker, PointMark, Popover, ProgressView
+// swiftui own elements: NavigationLink, NavigationSplitView, NavigationStack, NavigationView, Ornament, OutlineGroup, PasteButton, PhotosPicker, Picker, PointMark, Popover, PosterCard
 VStack(alignment: .leading, spacing: 12) {
   NavigationLink("Title")
   NavigationSplitView {
@@ -23,6 +23,9 @@ VStack(alignment: .leading, spacing: 12) {
   Picker("Flavor", selection: "Vanilla") { Text("Chocolate"); Text("Vanilla"); Text("Strawberry") }
   PointMark(values: [3, 5, 2, 6, 4])
   Popover("Filters") { Toggle("Unread only", isOn: true); Toggle("Flagged", isOn: false) }
-  ProgressView("Label")
+  PosterCard("Harbour Lights", subtitle: "Drama · 2026") {
+  Image(systemName: "moon")
+}
+.tint(.indigo)
 }
 .padding()

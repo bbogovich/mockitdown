@@ -1,5 +1,14 @@
-// swiftui own elements: SignInWithAppleButton, Slider, SmartStack, SpriteView, Stepper, Tab, TabSection, TabView, Table, TableColumn, TableRow, Text
+// swiftui own elements: Sheet, Shelf, SignInWithAppleButton, Slider, SmartStack, SpriteView, Stepper, Tab, TabSection, TabView, Table, TableColumn
 VStack(alignment: .leading, spacing: 12) {
+  Sheet("New event", actions: { Button("Cancel"); Button("Add") }) {
+  TextField("Title", text: "Team lunch")
+  DatePicker("Starts", selection: "2026-11-23")
+}
+  Shelf("Up Next") {
+  PosterCard("Harbour Lights") { Image(systemName: "moon") }.tint(.indigo)
+  PosterCard("The Long Field") { Image(systemName: "sun.max") }.tint(.green).focused()
+  PosterCard("Night Train") { Image(systemName: "sparkles") }.tint(.orange)
+}
   SignInWithAppleButton()
   Slider()
   SmartStack {
@@ -23,7 +32,5 @@ VStack(alignment: .leading, spacing: 12) {
 }
   Table(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
   TableColumn("Title")
-  TableRow() { Text("Ana Lima"); Text("Active") }
-  Text("Content")
 }
 .padding()

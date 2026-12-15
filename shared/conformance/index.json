@@ -2465,6 +2465,18 @@
       "area": "chrome"
     },
     {
+      "name": "device-swiftui-tv",
+      "area": "device"
+    },
+    {
+      "name": "chrome-swiftui-tv-shelf",
+      "area": "chrome"
+    },
+    {
+      "name": "chrome-swiftui-tv-home",
+      "area": "chrome"
+    },
+    {
       "name": "option-title",
       "area": "option"
     },

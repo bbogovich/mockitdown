@@ -286,6 +286,9 @@ class SwiftUISystemTests(RetroPackChecks, unittest.TestCase):
         # The vision form's (R-DEV-011.C10).
         "swiftui-vision-browser": ("vision", None, "visionOS: ", ("photo library", "ornament")),
         "swiftui-vision-home": ("vision", None, "visionOS: ", ("Home View",)),
+        # The tv form's (R-DEV-011.C10).
+        "swiftui-tv-home": ("tv", None, "tvOS: ", ("Apple TV Home Screen", "Top Shelf")),
+        "swiftui-tv-player-library": ("tv", None, "tvOS: ", ("film library", "poster")),
     }
     #: The windows of the Mac examples from back to front, and the running apps the Dock marks.
     WINDOWS = {"swiftui-mac-desktop": (["Documents"], ["Finder"]),

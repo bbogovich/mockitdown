@@ -1,0 +1,11 @@
+// a shelf of posters on the TV, one focused; a focused button
+ScrollView {
+  VStack(alignment: .leading) {
+    Shelf("Films") {
+      PosterCard("Northern Lights") { Image(systemName: "sparkles") }.tint(.teal)
+      PosterCard("The Quiet Summit", subtitle: "2026") { Image(systemName: "star.fill") }.tint(.orange).focused()
+      PosterCard("Salt and Iron") { Image(systemName: "bolt") }.tint(.red)
+    }
+    HStack(spacing: 40) { Button("Play", systemImage: "play.fill") {}.focused(); Button("Trailer") {} }
+  }
+}

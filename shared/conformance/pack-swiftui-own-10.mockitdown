@@ -1,5 +1,8 @@
-// swiftui own elements: ViewThatFits, VolumeView, WatchFace, WebView, Window, WindowGroup, WindowToolbar
+// swiftui own elements: UnevenRoundedRectangle, VSplitView, VideoPlayer, ViewThatFits, VolumeView, WatchFace, WebView, Window, WindowGroup, WindowToolbar
 VStack(alignment: .leading, spacing: 12) {
+  UnevenRoundedRectangle().frame(width: 160, height: 96)
+  VSplitView() { Text("Content"); Button("Action") }
+  VideoPlayer("Label").frame(width: 160, height: 96)
   ViewThatFits() { Text("Content"); Button("Action") }
   VolumeView("Globe") {
   Image(systemName: "globe.americas.fill")

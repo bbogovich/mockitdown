@@ -1,0 +1,14 @@
+// the tv form: the tab bar at the top centre, focusable rows, the focused row
+TabView {
+  Tab("Settings", systemImage: "gear") {
+    NavigationStack {
+      List {
+        Toggle("Subtitles", isOn: true).focused()
+        Picker("Audio", selection: "English") { Text("English"); Text("French") }
+        Button("Sign Out") {}
+      }
+      .navigationTitle("Settings")
+    }
+  }
+  Tab("Search", systemImage: "magnifyingglass") { Text("Search") }
+}

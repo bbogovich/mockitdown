@@ -156,6 +156,18 @@
   width: 140px; height: 10px; border-radius: 5px; background: rgb(255 255 255 / .78); box-shadow: 0 1px 4px rgb(0 0 0 / .18);
 }
 
+/* tvOS (R-DEV-011.C4): the full screen, no window and no status bar; the TV's thin bezel is drawn outside the tv
+   size (a box-shadow, R-DEV-001.C4), the frame unit and margin leaving room for it. The content is inset by the
+   safe area, 60 points at the top and bottom and 80 at the sides (--mkd-safe-y, --mkd-safe-x, which a pack's
+   full-bleed elements read to reach the screen's edges). */
+.mkd-frame:where([data-chrome="tvos"]) {
+  --u: min(1px, calc(100cqw / (var(--mkd-w, 1920) + 36)));
+  --mkd-safe-y: 60px; --mkd-safe-x: 80px;
+  margin: 18px; border: 0; border-radius: 0;
+  box-shadow: 0 0 0 14px #0b0b0c, 0 0 0 15px #3a3a3e, 0 18px 40px 15px rgb(0 0 0 / .18);
+}
+.mkd-frame:where([data-chrome="tvos"]) > .mkd-screen { padding: var(--mkd-safe-y) var(--mkd-safe-x); }
+
 /* macOS title bar meeting the root view (R-DEV-010.C2). unified: the root draws the toolbar row (a navigation
    bar, a split view, a sidebar) and the traffic lights float over its leading end; toolbar: the title bar is
    the toolbar row, the root's title leading after the lights and its items trailing. */
