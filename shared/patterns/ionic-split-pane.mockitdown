@@ -1,0 +1,45 @@
+// A mail app built with Ionic's split pane: on a tablet the side menu stays beside the content, its mailboxes and
+// labels under the account, the selected one in the primary colour; beside it the inbox with its toolbar, unread
+// messages marked by a dot. The menu button hides itself while the split pane shows the menu. Content is invented.
+import Ionic
+@Screen(title: "Harbour Mail")
+
+IonApp {
+  IonSplitPane {
+    IonMenu {
+      IonContent {
+        IonList {
+          IonListHeader("Inbox")
+          IonNote("mira@harbour.example")
+          IonItem("Inbox", start: { IonIcon("mail") }, end: { IonNote("12") }, lines: .none).selected()
+          IonItem("Outbox", start: { IonIcon("paper-plane") }, lines: .none)
+          IonItem("Favorites", start: { IonIcon("heart-outline") }, lines: .none)
+          IonItem("Archived", start: { IonIcon("archive") }, lines: .none)
+          IonItem("Trash", start: { IonIcon("trash") }, lines: .none)
+          IonItem("Spam", start: { IonIcon("warning") }, lines: .none)
+        }
+        IonList {
+          IonListHeader("Labels")
+          IonItem("Family", start: { IonIcon("bookmark") }, lines: .none)
+          IonItem("Friends", start: { IonIcon("bookmark") }, lines: .none)
+          IonItem("Work", start: { IonIcon("bookmark") }, lines: .none)
+          IonItem("Travel", start: { IonIcon("bookmark") }, lines: .none)
+        }
+      }
+    }
+  } content: {
+    IonHeader {
+      IonToolbar("Inbox", end: { IonButtons { IonButton(icon: "search"); IonButton(icon: "create") } })
+    }
+    IonContent {
+      IonList {
+        IonItem("Jonas Berg", subtitle: "Ferry times for the long weekend", note: "09:41", start: { Circle().fill(Color.accentColor).frame(width: 10, height: 10) }, detail: true)
+        IonItem("Priya Raman", subtitle: "Minutes from Tuesday's harbour board", note: "08:12", start: { Circle().fill(Color.accentColor).frame(width: 10, height: 10) }, detail: true)
+        IonItem("Lena Hoffmann", subtitle: "Photos from the regatta", note: "Yesterday", start: { Color.clear.frame(width: 10, height: 10) }, detail: true)
+        IonItem("Tomás Reyes", subtitle: "Re: Mooring fees for next season", note: "Yesterday", start: { Color.clear.frame(width: 10, height: 10) }, detail: true)
+        IonItem("Aiko Tanaka", subtitle: "Lighthouse tour, Saturday at ten", note: "Monday", start: { Color.clear.frame(width: 10, height: 10) }, detail: true)
+        IonItem("Harbour Office", subtitle: "Your berth renewal is due", note: "Sunday", start: { Color.clear.frame(width: 10, height: 10) }, detail: true)
+      }
+    }
+  }
+}

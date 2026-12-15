@@ -48,6 +48,7 @@ TEXT_PAIRS = (
     ("list-header", "bg"), ("toast-fg", "toast-bg"), ("ion-primary", "toast-bg"), ("fg", "overlay-bg"),
     ("ion-primary", "overlay-bg"), ("ion-danger", "overlay-bg"), ("on-accent", "accent"), ("danger", "bg"),
     ("success", "bg"), ("warning", "bg"),
+    ("color-red", "bg"), ("color-red", "md-bg"), ("color-red", "md-item-bg"), ("color-green", "bg"),
     ("md-fg-2", "md-bg"), ("md-fg-2", "md-item-bg"), ("fg", "md-bg"), ("fg", "md-item-bg"), ("fg", "md-toolbar-bg"),
     ("md-note", "md-item-bg"), ("md-card-fg", "md-card-bg"), ("md-card-title", "md-card-bg"),
     ("md-tabbar-fg", "md-tabbar-bg"), ("ion-primary", "md-tabbar-bg"), ("ion-primary", "md-bg"),
@@ -57,8 +58,9 @@ TEXT_PAIRS = (
 )
 #: C3: where Ionic itself falls short of AA, recorded on the implementation page: the iOS mode's item note (#a6a6a6 on
 #: white, #595959 on black), the success and warning colours as text on the light page, and the Material toast's
-#: button in the primary colour on its dark (light: #333333) or light (dark: #d0d0d0) box.
-KIT_SHORTFALLS = {("light", "note", "item-bg"), ("dark", "note", "item-bg"), ("light", "success", "bg"),
+#: button in the primary colour on its dark (light: #333333) or light (dark: #d0d0d0) box. The core's named red and green
+#: are Ionic's danger and success (TC-2: the shared examples' "Delete account" and "In stock"), so the green is short too.
+KIT_SHORTFALLS = {("light", "note", "item-bg"), ("dark", "note", "item-bg"), ("light", "success", "bg"), ("light", "color-green", "bg"),
                   ("light", "warning", "bg"), ("light", "ion-primary", "md-toast-bg"), ("dark", "ion-primary", "md-toast-bg")}
 
 
@@ -191,13 +193,13 @@ class IonicPackTests(RetroPackChecks, unittest.TestCase):
             '.mkd-vstack[data-el="IonHeader"][data-emphasis="true"] > .mkd-appbar[data-el="IonToolbar"] { background: color-mix(',
             '.mkd-tabs[data-placement="bottom"] > .mkd-tabs__bar { order: 2;',
             f'{md} .mkd-tabs[data-placement="bottom"] > .mkd-tabs__bar {{ min-height: 56px;',
-            '.mkd-toggle[data-el="IonToggle"] .mkd-toggle__track { width: 51px; height: 31px;',
-            f'{md} .mkd-toggle[data-el="IonToggle"] .mkd-toggle__track {{ width: 36px; height: 14px;',
+            '.mkd-toggle:is([data-el="IonToggle"], [data-el="Toggle"]) .mkd-toggle__track { width: 51px; height: 31px;',
+            f'{md} .mkd-toggle:is([data-el="IonToggle"], [data-el="Toggle"]) .mkd-toggle__track {{ width: 36px; height: 14px;',
             f'{md} .mkd-button[data-el="IonButton"] {{ min-height: 36px;', f'{md} .mkd-field:is([data-el="IonInput"]',
             '.mkd-dialog[data-el="IonAlert"] { width: 270px;', f'{md} .mkd-dialog[data-el="IonAlert"] {{ width: 280px;',
             '.mkd-dialog[data-el="IonActionSheet"] .mkd-dialog__actions .mkd-button:last-child { margin-top: 8px;',
             f'{md} .mkd-dialog[data-el="IonActionSheet"] {{',
-            f'{md} .mkd-segmented[data-el="IonSegment"] .mkd-segmented__item[aria-selected="true"]',
+            f'{md} .mkd-segmented:is([data-el="IonSegment"], [data-el="SegmentedControl"]) .mkd-segmented__item[aria-selected="true"]',
         ):
             with self.subTest(needle=needle):
                 self.assertIn(needle, self.css)
@@ -221,14 +223,57 @@ class IonicPackTests(RetroPackChecks, unittest.TestCase):
                 self.assertEqual(diags, [], f"{entry['id']} {appearance}")
                 self.assertNotIn("http", html.replace("http://www.w3.org/2000/svg", ""), entry["id"])  # nothing fetched
 
-    def test_own_examples(self):  # C7: the iOS and the Material example, one source
+    def test_own_examples(self):  # C7: the iOS and the Material example, one source, then the split pane
         entries = _patterns_for(PACK)
-        self.assertEqual([(e["id"], e["packs"], e["device"]) for e in entries[:2]],
-                         [("ionic-tabs-ios", [PACK], "phone"), ("ionic-tabs-md", [PACK], "phone-android")])
+        self.assertEqual([(e["id"], e["packs"], e["device"]) for e in entries],
+                         [("ionic-tabs-ios", [PACK], "phone"), ("ionic-tabs-md", [PACK], "phone-android"),
+                          ("ionic-split-pane", [PACK], "tablet")])
         ios, md = ((SHARED / "patterns" / e["file"]).read_text(encoding="utf-8") for e in entries[:2])
         self.assertEqual(ios, md)
         for needle in self.EXAMPLE_NEEDLES:
             self.assertIn(needle, ios)
+
+    def test_split_pane_example(self):  # C7, TC-2: a mail app with its menu beside the content, at tablet
+        src = (SHARED / "patterns" / "ionic-split-pane.mockitdown").read_text(encoding="utf-8")
+        for needle in ("import Ionic", "IonSplitPane {", "IonMenu {", "IonListHeader(\"Inbox\")", "IonNote(",
+                       ".selected()", "IonListHeader(\"Labels\")", "} content: {", "IonToolbar(\"Inbox\"", "IonContent {"):
+            self.assertIn(needle, src)
+        self.assertNotIn("IonMenuButton", src)  # the menu button hides itself while the split pane shows the menu
+        for appearance in ("light", "dark"):
+            diags, html = _clean(src, appearance=appearance, device="tablet")
+            self.assertEqual(diags, [], appearance)
+            self.assertIn('data-idiom="ios"', html)
+            self.assertRegex(html, r'data-el="IonSplitPane"[^>]*><div class="mkd-split__col" data-col="sidebar"><nav class="mkd-sidebar" data-el="IonMenu"')
+            self.assertIn('<div class="mkd-split__col" data-col="content">', html)
+
+    def test_split_pane_menu(self):  # C4, C9: the menu at 28 % beside the content, the selected page in the primary colour
+        menu = '.mkd-sidebar[data-el="IonMenu"]'
+        for needle in (
+            '.mkd-split[data-el="IonSplitPane"] > .mkd-split__col:first-child:has(> .mkd-sidebar[data-el="IonMenu"]) { flex: 0 0 28%; min-width: 270px; }',
+            f'{menu} .mkd-listitem[data-el="IonItem"][data-selected="true"] {{ background: var(--mkd-item-bg); color: var(--mkd-ion-primary); }}',
+            f'.mkd-frame[data-idiom="md"] {menu} .mkd-listitem[data-el="IonItem"][data-selected="true"] {{ background: color-mix(in srgb, var(--mkd-ion-primary) 14%, var(--mkd-item-bg)); }}',
+            '.mkd-list[data-el="IonList"] > .mkd-listitem--wrap:has(> .mkd-text:is([data-el="IonListHeader"], [data-el="IonNote"])) { min-height: 0; padding: 0; border: 0;',
+        ):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self.css)
+
+    def test_accordion_chevron(self):  # C9, TC-M1 of #176: closed, the chevron points down; open, up
+        acc = '.mkd-accordion:is([data-el="IonAccordion"], [data-el="Accordion"], [data-el="DisclosureGroup"])'
+        self.assertIn(f'{acc} .mkd-accordion__chevron .mkd-icon {{ transform: rotate(90deg); }}', self.css)
+        self.assertIn(f'{acc}[data-expanded="true"] .mkd-accordion__chevron .mkd-icon {{ transform: rotate(180deg); }}', self.css)
+
+    def test_core_controls_in_the_kits_style(self):  # C7, TC-2: the shared examples' controls drawn as Ionic's
+        for ion, core in (("IonToggle", "Toggle"), ("IonCheckbox", "Checkbox"), ("IonRange", "Slider"),
+                          ("IonSegment", "SegmentedControl"), ("IonChip", "Chip"), ("IonFabButton", "FloatingActionButton"),
+                          ("IonBreadcrumbs", "Breadcrumb"), ("IonAccordion", "DisclosureGroup"), ("IonRadio", "RadioButton")):
+            with self.subTest(element=ion):
+                self.assertNotRegex(self.css, rf'\[data-el="{ion}"\](?!, )')  # every rule of the element ...
+                self.assertIn(f'[data-el="{core}"]', self.css)  # ... also draws the core element
+        self.assertRegex(self.css, r'\.mkd-button:is\(\[data-el="Button"\], \[data-el="IconButton"\], \[data-el="MenuButton"\]\)[^{]*\[data-variant="borderedProminent"\] \{ background: var\(--mkd-ion-primary\);')
+        light, dark = (t for _, t in _themes())
+        self.assertEqual((light["color-red"], dark["color-red"]), (light["ion-danger"], dark["ion-danger"]))
+        self.assertEqual((light["color-green"], dark["color-green"]), (light["ion-success"], dark["ion-success"]))
+        self.assertIn(".mkd-schedule__event-time { color: color-mix(in srgb, var(--mkd-fg) 25%, var(--mkd-fg-2)); }", self.css)
 
     def test_conformance_case(self):  # C9: ionic-tabs-ios and ionic-tabs-md
         index = json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))

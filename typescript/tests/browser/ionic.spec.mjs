@@ -1,10 +1,12 @@
-// The ionic pack in a browser (R-PACK-043 TC-1, V1): the travel app rendered through the gallery page (pages/packs.html)
-// in both appearances and both modes, checked through computed styles and geometry, and one source drawn at an iPhone
-// and an Android phone. Expected values are written by hand from the clauses: Ionic's iOS and Material modes.
+// The ionic pack in a browser (R-PACK-043 TC-1, V1 and TC-2): the travel app rendered through the gallery page
+// (pages/packs.html) in both appearances and both modes, checked through computed styles and geometry, one source drawn
+// at an iPhone and an Android phone, and the mail app's split pane with every shared example, in both modes, also in a
+// Linux reader's wider letters. Expected values are written by hand from the clauses: Ionic's iOS and Material modes.
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { lowContrastText } from "./contrast-helpers.mjs";
-import { open, renderPack } from "./gallery-helpers.mjs";
+import { open, patternsFor, renderPack } from "./gallery-helpers.mjs";
+import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
 
 const { tokens } = JSON.parse(readFileSync(new URL("../../../shared/packs/ionic/pack.json", import.meta.url), "utf8"));
 const rgb = (hex) => `rgb(${hex.match(/[0-9a-f]{2}/g).map((h) => parseInt(h, 16)).join(", ")})`;
@@ -150,5 +152,171 @@ test("V1: one source shows a centred title and an iOS switch at phone, a leading
   expect(md.track).toEqual([36, 14]);  // the Material track
   expect(forced.idiom).toBe("md");
   expect(forced.track).toEqual([36, 14]);
+  expect(errors).toEqual([]);
+});
+
+const WIDE = ", in a Linux reader's wider letters";
+/** C7: the pack's own examples, first in the gallery. */
+const OWN = ["ionic-tabs-ios", "ionic-tabs-md", "ionic-split-pane"];
+/** Text Ionic itself draws short of AA (TC-1's skip, and its success green as text on the light page; the implementation
+ * page records both). */
+const KIT_SHORT = '.mkd-frame:not([data-idiom="md"]) :is(.mkd-listitem__detail, [data-el="IonNote"]), .mkd-frame[data-idiom="md"] .mkd-toast__action';
+const shortOfAA = (found, appearance) => Object.fromEntries(Object.entries(found)
+  .filter(([key]) => !(appearance === "light" && key.includes(`${tokens.light["ion-success"]} on #ffffff`))));
+
+/** Every example's diagnostics, mode, overflow and switches, and the split pane's parts. */
+function readExamples(own) {
+  const box = (e) => e && (({ left, right, top, bottom, width, height }) => ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
+  const css = (e, p) => getComputedStyle(e, p);
+  const out = { diagnostics: [], packClass: [], idioms: {}, overflow: {}, toggles: [] };
+  for (const p of document.querySelectorAll(".pattern")) {
+    const m = p.querySelector("mockitdown-mockup");
+    for (const d of m?.diagnostics ?? []) out.diagnostics.push(`${p.dataset.pattern}: ${String(d)}`);
+    const frame = m?.shadowRoot?.querySelector(".mkd-frame");
+    if (!frame?.closest(".mkd-pack-ionic")) out.packClass.push(p.dataset.pattern);
+    out.idioms[p.dataset.pattern] = frame?.dataset.idiom;
+    // every switch, the core's Toggle too, is Ionic's in its frame's mode (C7: the kit's style)
+    for (const t of frame?.querySelectorAll(".mkd-toggle__track") ?? []) {
+      const r = t.getBoundingClientRect();
+      out.toggles.push(`${frame.dataset.idiom} ${Math.round(r.width)}x${Math.round(r.height)}`);
+    }
+    if (!own.includes(p.dataset.pattern) || !frame) continue;
+    const screen = frame.querySelector(".mkd-screen");
+    const cut = [...frame.querySelectorAll(".mkd-text, .mkd-listitem__title, .mkd-listitem__subtitle, .mkd-listitem__detail, .mkd-button, .mkd-appbar__title, .mkd-card__title, .mkd-tabs__label")]
+      .filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1 && css(e).textOverflow !== "ellipsis").map((e) => e.textContent.trim().slice(0, 30));
+    if (screen.scrollWidth > screen.clientWidth + 1) cut.push(`screen wider by ${screen.scrollWidth - screen.clientWidth}`);
+    if (screen.scrollHeight > screen.clientHeight + 1) cut.push(`screen taller by ${screen.scrollHeight - screen.clientHeight}`);
+    out.overflow[p.dataset.pattern] = cut;
+  }
+  const root = document.querySelector('.pattern[data-pattern="ionic-split-pane"] mockitdown-mockup').shadowRoot;
+  const menu = root.querySelector('[data-el="IonMenu"]');
+  const content = root.querySelector('.mkd-split__col[data-col="content"]');
+  const selected = menu.querySelector('[data-el="IonItem"][data-selected="true"]');
+  const toolbar = content.querySelector('[data-el="IonToolbar"]');
+  const title = toolbar.querySelector(".mkd-appbar__title");
+  out.split = {
+    device: root.querySelector(".mkd-frame").dataset.device, screen: box(root.querySelector(".mkd-screen")), menu: box(menu), content: box(content),
+    hairline: css(menu).boxShadow,
+    headers: [...menu.querySelectorAll('[data-el="IonListHeader"]')].map((h) => h.textContent.trim()),
+    note: menu.querySelector('.mkd-listitem--wrap > [data-el="IonNote"]').textContent.trim(),
+    items: menu.querySelectorAll('[data-el="IonItem"]').length,
+    selected: { label: selected.querySelector(".mkd-listitem__title").textContent.trim(), colour: css(selected).color,
+      icon: css(selected.querySelector(".mkd-icon")).color, bg: css(selected).backgroundColor, menuBg: css(menu.querySelector('[data-el="IonContent"]')).backgroundColor },
+    title: { text: title.textContent.trim(), offset: (box(title).left + box(title).width / 2) - (box(toolbar).left + box(toolbar).width / 2) },
+    menuButton: root.querySelectorAll('[data-el="IonMenuButton"]').length,
+    messages: content.querySelectorAll('[data-el="IonItem"]').length,
+    unread: [...content.querySelectorAll('[data-el="IonItem"] .mkd-listitem__leading .mkd-shape')].filter((s) => css(s).backgroundColor !== "rgba(0, 0, 0, 0)" || css(s).fill !== "none").length,
+  };
+  return out;
+}
+
+for (const wide of [false, true]) test(`TC-2: ionic shows its travel app in both modes and its mail app's split pane first, then every shared example in light and dark and in both modes (R-PACK-043 C3, C4, C7, C9)${wide ? WIDE : ""}`, async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 1700, height: 1100 });
+  const origin = "http://127.0.0.1";
+  const external = [];
+  page.on("request", (r) => { const u = r.url(); if (!u.startsWith(origin) && !u.startsWith("data:") && !u.startsWith("blob:")) external.push(u); });
+  if (wide) { await wideLetters(page, "Roboto"); await wideLetters(page, "-apple-system"); }
+  const errors = await open(page, "#pack=ionic&tab=examples");
+  if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
+  const summary = await renderPack(page, "ionic");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  expect(summary.patterns.slice(0, OWN.length)).toEqual(OWN);  // the pack's own first (C7)
+  expect(summary.patterns).toEqual(patternsFor("ionic").map((p) => p.id));
+  expect(summary.patterns.length).toBeGreaterThan(OWN.length + 5);
+  await page.evaluate(() => window.packGallery.tab("examples"));
+  const shared = summary.patterns.filter((id) => !OWN.includes(id));
+  let drawnIn = null;  // each shared example's mode as the gallery draws it
+  for (const flipped of [false, true]) {
+    if (flipped) {
+      // every shared example again in the other mode: .mode(_:) on its screen (C2)
+      await page.evaluate(async () => {
+        for (const p of document.querySelectorAll('.pattern:not([data-pattern^="ionic-"])')) {
+          const m = p.querySelector("mockitdown-mockup");
+          m.code = `${m.code}\n.mode(.${m.shadowRoot.querySelector(".mkd-frame").dataset.idiom === "md" ? "ios" : "md"})`;
+        }
+      });
+    }
+    for (const appearance of ["light", "dark"]) {
+      const at = `${appearance}${flipped ? ", other mode" : ""}`;
+      await page.selectOption("#appearance", appearance);
+      await page.evaluate(() => Promise.all([...document.querySelectorAll("mockitdown-mockup")].map((m) => m.rendered)));
+      const s = await page.evaluate(readExamples, OWN);
+      expect(s.diagnostics, at).toEqual([]);
+      expect(s.packClass, at).toEqual([]);
+      for (const id of OWN) expect(s.overflow[id], `${at} ${id}`).toEqual([]);
+      drawnIn ??= s.idioms;
+      for (const id of shared) expect(s.idioms[id] === drawnIn[id], `${at} ${id}`).toBe(!flipped);
+      const modes = new Set(shared.map((id) => s.idioms[id]));
+      expect([...modes].sort(), at).toEqual(["ios", "md"]);  // phone examples in one mode, desktop ones in the other
+      expect(s.toggles.length, at).toBeGreaterThanOrEqual(2);
+      for (const t of s.toggles) expect(["ios 51x31", "md 36x14"], at).toContain(t);
+      // the split pane: the menu at the left at 28 % of the width, a hairline beside it, the content filling the rest;
+      // the list headers and the account, the selected mailbox in the primary colour on the menu's own ground (iOS),
+      // the inbox's centred title and its six messages, two of them unread; no menu button while the menu shows
+      const sp = s.split;
+      expect(sp.device, at).toBe("tablet");
+      expect(Math.round(sp.menu.left), at).toBe(Math.round(sp.screen.left));
+      expect(sp.menu.width, at).toBeGreaterThanOrEqual(270);
+      expect(Math.abs(sp.menu.width - 0.28 * sp.screen.width), at).toBeLessThan(2);
+      expect(sp.hairline, at).toContain("inset");
+      expect(Math.round(sp.content.left), at).toBe(Math.round(sp.menu.right));
+      expect(Math.round(sp.content.right), at).toBe(Math.round(sp.screen.right));
+      expect([sp.headers, sp.note, sp.items], at).toEqual([["Inbox", "Labels"], "mira@harbour.example", 10]);
+      expect(sp.selected, at).toEqual({ label: "Inbox", colour: PRIMARY[appearance], icon: PRIMARY[appearance], bg: sp.selected.menuBg, menuBg: sp.selected.menuBg });
+      expect(sp.title.text, at).toBe("Inbox");
+      expect(Math.abs(sp.title.offset), at).toBeLessThan(2);
+      expect([sp.menuButton, sp.messages, sp.unread], at).toEqual([0, 6, 2]);
+      // every example's text readable in this appearance and mode (C3, C7), but where Ionic itself falls short
+      const { measured, found } = await page.evaluate(lowContrastText, { skip: KIT_SHORT });
+      expect(measured, at).toBeGreaterThan(500);
+      expect(shortOfAA(found, appearance), at).toEqual({});
+    }
+  }
+  expect(external).toEqual([]);  // nothing fetched at run time (C5)
+  expect(errors).toEqual([]);
+});
+
+test("TC-M1 of #176: a closed IonAccordion's chevron points down, an open one's up (R-PACK-043 C9)", async ({ page }) => {
+  const errors = await open(page, "#pack=ionic");
+  const angles = await page.evaluate(async () => {
+    const m = document.createElement("mockitdown-mockup");
+    m.setAttribute("pack", "ionic");
+    const script = document.createElement("script");
+    script.type = "text/mockitdown";
+    script.textContent = 'IonAccordionGroup {\n  IonAccordion("Baggage", expanded: true) { Text("One cabin bag.") }\n  IonAccordion("Seats") { Text("At check-in.") }\n  DisclosureGroup("Meals") { Text("On board.") }\n}';
+    m.append(script);
+    document.body.replaceChildren(m);
+    await m.rendered;
+    return [...m.shadowRoot.querySelectorAll(".mkd-accordion")].map((a) => [a.dataset.expanded, getComputedStyle(a.querySelector(".mkd-accordion__chevron .mkd-icon")).transform]);
+  });
+  // rotate(180deg) on the open one's chevron.down: up; rotate(90deg) on a closed one's chevron.right: down
+  expect(angles).toEqual([["true", "matrix(-1, 0, 0, -1, 0, 0)"], ["false", "matrix(0, 1, -1, 0, 0, 0)"], ["false", "matrix(0, 1, -1, 0, 0, 0)"]]);
+  expect(errors).toEqual([]);
+});
+
+test("TC-2: the split pane's menu in the Material mode: the selected mailbox in primary on a tint, its icon too (R-PACK-043 C7, C9)", async ({ page }) => {
+  const errors = await open(page, "#pack=ionic");
+  const source = readFileSync(new URL("../../../shared/patterns/ionic-split-pane.mockitdown", import.meta.url), "utf8");
+  for (const appearance of ["light", "dark"]) {
+    const s = await page.evaluate(async ([src, look]) => {
+      const m = document.createElement("mockitdown-mockup");
+      for (const [k, v] of Object.entries({ pack: "ionic", device: "tablet", appearance: look })) m.setAttribute(k, v);
+      const script = document.createElement("script");
+      script.type = "text/mockitdown";
+      script.textContent = src;
+      m.append(script);
+      document.body.replaceChildren(m);
+      await m.rendered;
+      const [selected, other] = m.shadowRoot.querySelectorAll('[data-el="IonMenu"] [data-el="IonItem"]');
+      const css = (e) => getComputedStyle(e);
+      return { diagnostics: m.diagnostics.map(String), idiom: m.shadowRoot.querySelector(".mkd-frame").dataset.idiom,
+        colour: css(selected).color, icon: css(selected.querySelector(".mkd-icon")).color,
+        tinted: css(selected).backgroundColor !== css(other).backgroundColor, otherIcon: css(other.querySelector(".mkd-icon")).color };
+    }, [`${source}\n.mode(.md)`, appearance]);
+    expect(s, appearance).toMatchObject({ diagnostics: [], idiom: "md", colour: PRIMARY[appearance], icon: PRIMARY[appearance], tinted: true });
+    expect(s.otherIcon, appearance).not.toBe(PRIMARY[appearance]);
+  }
   expect(errors).toEqual([]);
 });
