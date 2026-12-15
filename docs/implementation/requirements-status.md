@@ -153,7 +153,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-038 | Visi On pack | 0.23.21 | 0.23.21 | 2026-12-14 | #149 |
 | R-PACK-039 | Sun NeWS pack | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
 | R-PACK-040 | Classic AppKit pack | 0.25.14 | 0.25.14 | 2026-12-14 | #172 |
-| R-PACK-041 | Mac Catalyst pack | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
+| R-PACK-041 | Mac Catalyst pack | 0.25.26 | 0.25.26 | 2026-12-15 | #185 |
 | R-PACK-042 | Fluent UI React v9 pack | 0.25.17 | 0.25.17 | 2026-12-14 | #175 |
 | R-PACK-043 | Ionic pack | 0.25.19 | 0.25.19 | 2026-12-15 | #177 |
 | R-PACK-044 | Chakra UI v3 pack | 0.25.21 | 0.25.21 | 2026-12-15 | #179 |

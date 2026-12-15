@@ -14,3 +14,7 @@ verifies: [C1, C2, C3, C4, C5, C7]
    the network and does not overflow; the conformance case `catalyst-mac-idiom` exists and both variants match it.
 4. Browser test: one screen in both idioms has C3's sizes and controls, and C5's toolbar placement with and without
    `NSToolbar`.
+5. Browser test, light and dark: `UIDatePicker` `.wheels` and `.compact` are the date field (22 points high, 13-point
+   text) in the Mac idiom; in the iPad idiom the first is the wheels and the second the date and time capsules (C3).
+6. Browser test, light and dark: `UIButton` `.gray` and `.tinted` have a grey and a tinted fill, each different from the
+   plain and the `.filled` button's, in both idioms (C4).

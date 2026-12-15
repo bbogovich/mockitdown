@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.26 | 2026-12-15 | `PACK.5` | catalyst: the Mac idiom's date field and the gray and tinted buttons (R-PACK-041, #185) |
 | 0.25.25 | 2026-12-15 | `REND.2` | R-DEV-011 as built: the watch form closer to watchOS 26 (#184) |
 | 0.25.24 | 2026-12-15 | `PACK.5` | R-PACK-046 as built: the flutter pack (#182) |
 | 0.25.23 | 2026-12-15 | `LANG.2`, `PACK.5` | R-EVAL-004.C13: the core's number stepper where a pack's Stepper is a row of steps; R-PACK-045 as built: the form's parts, core controls and weeks from Monday; TC-2 names its tests (#181) |

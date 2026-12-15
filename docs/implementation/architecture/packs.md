@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.176
+impl_version: 0.3.177
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -1567,7 +1567,7 @@ Four `pack.json` keys, read by both registries and inherited (R-PACK-002.C12 to 
 | Key | Catalyst's value | Read by |
 |---|---|---|
 | `idioms`, `idiom`, `formIdioms` | `{"mac": "desktop", "pad": "tablet"}`, `"mac"`; Ionic's `{"ios": null, "md": null}`, `"ios"`, `{"phone-android": "md", "desktop": "md", "wide": "md"}` | `screen_idiom` / `screenIdiom` (`render/__init__`, `render/index`) reads the root view's `idiom` attribute, else the default `formIdioms` names for the device, else `idiom` (the pack modifier `.userInterfaceIdiom(.pad)`; `idiom` is a common parameter in `roles.json`), an unknown one warns (code `modifier`) and gives the default; `render_screen` sets `renderer.device` to the idiom's form, writes `data-idiom` on the window and `data-device` (the form drawn) on the frame, while size and chrome stay the device's; an idiom mapped to `null` (read as `""`) draws at the device's own form; a child's `formIdioms` adds to its parent's (#176) |
-| `variantNames` | UIKit's style names → swiftui's (`filled` → `borderedProminent`, `gray`/`tinted` → `bordered`, `roundedRect` → `roundedBorder`, `inline` → `graphical`, `wheels` → `wheel`, `actionSheet` → `action-sheet`) | `Renderer.view` renames `attrs["variant"]` before the role handler |
+| `variantNames` | UIKit's style names → swiftui's (`filled` → `borderedProminent`, `roundedRect` → `roundedBorder`, `inline` → `graphical`, `wheels` → `wheel`, `actionSheet` → `action-sheet`) | `Renderer.view` renames `attrs["variant"]` before the role handler |
 | `windowToolbar` | `"NSToolbar"` | `window_views` / `windowViews`: when the first of several views is that element it is consumed and the title bar may unify (`titlebar_mode`); otherwise no toolbar row, and the navigation bar stays inside the window; content inside it warns (code `chrome`) |
 
 `sizes` drops swiftui's `watch`, `vision` and `tv` with `null`. Its figures carry `mkd-pack-swiftui mkd-pack-catalyst`
@@ -1575,10 +1575,10 @@ Four `pack.json` keys, read by both registries and inherited (R-PACK-002.C12 to 
 
 | Part | Elements | How it is drawn |
 |---|---|---|
-| Mac idiom | every element, at `desktop` | swiftui's macOS 26 controls at 100 % and 13 points; `.mkd-frame[data-idiom="mac"]` joins swiftui's check box rules (in `swiftui/pack.css`, which now also sizes text under the menu bar), so every toggle is a check box before its label; `formVariants` draws a `UIPickerView` wheel as the pop-up button at `desktop` |
+| Mac idiom | every element, at `desktop` | swiftui's macOS 26 controls at 100 % and 13 points; `.mkd-frame[data-idiom="mac"]` joins swiftui's check box rules (in `swiftui/pack.css`, which now also sizes text under the menu bar), so every toggle is a check box before its label; `formVariants` draws a `UIPickerView` wheel as the pop-up button at `desktop`, and a `UIDatePicker`'s `compact`, `automatic` and `wheel` as swiftui's `field` (`r_datepicker` / `datepicker` in `render/roles/controls` asks the pack, as the select does) (#185) |
 | iPad idiom | every element, at `tablet` | swiftui's iPadOS form under `zoom: 0.77` on the screen (17-point text at 13.09); the split view's column titles at 19.5 points so they stay at 15 inside the zoom |
 | UIKit names | 31 elements, `UINavigationController` … `UIToolbar`, and `NSToolbar` | over existing roles with samples (`UITableViewCell` `detailText` → subtitle, `UIPageControl` `numberOfPages`/`currentPage`, `UIAlertController` `preferredStyle`) |
-| Own rules | `UIPageControl`, `UICollectionViewCell`, `UITextView`, `UIColorWell`, `NSToolbar` alone | page dots, a tile, a bordered text view, the colour well's ring (a conic gradient), a bar; the fit form's tab bar back in place |
+| Own rules | `UIButton` `.gray` and `.tinted`, `UIPageControl`, `UICollectionViewCell`, `UITextView`, `UIColorWell`, `NSToolbar` alone | the two button configurations keep their names (`data-variant` `gray`, `tinted`), filled with `fill-3` or the tint at 15 %, in the iPad idiom at the bordered button's sizes and in the Mac idiom at the push button's (#185); page dots, a tile, a bordered text view, the colour well's ring (a conic gradient), a bar; the fit form's tab bar back in place |
 | Tokens and icons | `fg-3`, `success`; `fork.knife`, `leaf`, `cup.and.saucer`, `birthday.cake`, `flame` | readable tertiary text (45 % black, 42 % white) and the increased-contrast green; five glyphs drawn anew; the notice extends swiftui's with Mac Catalyst and UIKit |
 
 The examples `catalyst-mac-idiom` and `catalyst-ipad-idiom` (also conformance cases) are the same recipes app, the
@@ -1711,3 +1711,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.173 | 2026-12-15 | Mantine: the `mantine` pack, on [its own page](mantine.md) (R-PACK-045, #180) |
 | 0.3.175 | 2026-12-15 | Flutter: the `flutter` pack, on [its own page](flutter.md); the iOS controls of `swiftui` moved into the partial `cupertino.css` (R-PACK-046, #182) |
 | 0.3.176 | 2026-12-15 | `swiftui` at `watch` closer to watchOS 26: prominent buttons in the tint, the back button and toolbar items as glass circles, `.containerBackground`, the page indicator's track, the collapsed split view, gauges in complications and `WatchFace` `.infograph` (R-DEV-011, #184) |
+| 0.3.177 | 2026-12-15 | `catalyst`: `UIDatePicker` as the date field in the Mac idiom, `UIButton` `.gray` and `.tinted` with fills of their own; `formVariants` for date pickers (R-PACK-041, #185) |
