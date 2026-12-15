@@ -3125,7 +3125,7 @@ Toast("Message sent", description: "Your reply reached 3 people.", action: "Undo
 
 ### `Toggle`
 
-Toggle("Wi-Fi", isOn: true) — 51×31 green switch; .toggleStyle(.button\|.checkbox)
+Toggle("Wi-Fi", isOn: true) — 51×31 green switch; .toggleStyle(.button\|.checkbox); on the TV a row reading On or Off, or the words of onText: and offText:
 
 <p class="ref-props">role <code>toggle</code> · arguments <code>label</code> · variants <code>automatic</code>, <code>switch</code>, <code>button</code>, <code>checkbox</code></p>
 

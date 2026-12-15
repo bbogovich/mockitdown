@@ -79,7 +79,9 @@
       "widget-plain": "#ffffff", "widget-sky": "linear-gradient(180deg, #2c5a94, #6390c4)",
       "tv-bg": "#f2f2f4", "tv-fill": "rgb(0 0 0 / 0.06)", "tv-fill-2": "rgb(0 0 0 / 0.1)", "tv-glass": "rgb(250 250 252 / 0.72)",
       "tv-glass-edge": "rgb(255 255 255 / 0.6)", "tv-tab-sel": "#ffffff",
-      "tv-focus-shadow": "0 26px 46px rgb(0 0 0 / 0.26), 0 8px 16px rgb(0 0 0 / 0.12)"
+      "tv-focus-shadow": "0 26px 46px rgb(0 0 0 / 0.26), 0 8px 16px rgb(0 0 0 / 0.12)",
+      "tv-wallpaper": "radial-gradient(90% 70% at 70% 10%, #c9cdf6, rgb(201 205 246 / 0) 70%), linear-gradient(180deg, #dce2f6, #f1f1f7)",
+      "tv-home-fg": "#1d1d1f", "tv-home-dock": "rgb(255 255 255 / 0.46)", "tv-home-edge": "rgb(255 255 255 / 0.6)", "tv-home-shadow": "none"
     },
     "dark": {
       "bg": "#000000", "surface": "#1c1c1e", "surface-2": "#1c1c1e", "surface-3": "#3a3a3c",
@@ -125,7 +127,9 @@
       "widget-plain": "#1c1c1e", "widget-sky": "linear-gradient(180deg, #0e1a33, #27406b)",
       "tv-bg": "#101012", "tv-fill": "rgb(255 255 255 / 0.08)", "tv-fill-2": "rgb(255 255 255 / 0.14)", "tv-glass": "rgb(58 58 64 / 0.72)",
       "tv-glass-edge": "rgb(255 255 255 / 0.12)", "tv-tab-sel": "rgb(255 255 255 / 0.22)",
-      "tv-focus-shadow": "0 26px 46px rgb(0 0 0 / 0.6), 0 8px 16px rgb(0 0 0 / 0.36)"
+      "tv-focus-shadow": "0 26px 46px rgb(0 0 0 / 0.6), 0 8px 16px rgb(0 0 0 / 0.36)",
+      "tv-wallpaper": "radial-gradient(90% 70% at 70% 10%, #3b3a7a, rgb(59 58 122 / 0) 70%), linear-gradient(180deg, #1d2040, #0b0c16)",
+      "tv-home-fg": "#ffffff", "tv-home-dock": "rgb(255 255 255 / 0.16)", "tv-home-edge": "rgb(255 255 255 / 0.22)", "tv-home-shadow": "0 1px 6px rgb(0 0 0 / 0.5)"
     }
   },
   "fonts": {
@@ -293,7 +297,7 @@
     "RenameButton": {"role": "button", "params": ["label"], "defaults": {"label": "Rename", "systemImage": "pencil"}, "doc": "Triggers a rename action"},
     "SignInWithAppleButton": {"role": "button", "params": ["label"], "defaults": {"label": "Sign in with Apple", "variant": "signInWithApple"}, "doc": "AuthenticationServices button — black capsule (white in dark)"},
     "PhotosPicker": {"role": "button", "params": ["label"], "defaults": {"label": "Select Photos", "systemImage": "photo"}, "doc": "PhotosPicker(\"Select Photos\", selection:) — opens the photo picker"},
-    "Toggle": {"role": "toggle", "params": ["label"], "variants": ["automatic", "switch", "button", "checkbox"], "doc": "Toggle(\"Wi-Fi\", isOn: true) — 51×31 green switch; .toggleStyle(.button|.checkbox)", "sample": "Toggle(\"Wi-Fi\", isOn: true)"},
+    "Toggle": {"role": "toggle", "params": ["label"], "variants": ["automatic", "switch", "button", "checkbox"], "doc": "Toggle(\"Wi-Fi\", isOn: true) — 51×31 green switch; .toggleStyle(.button|.checkbox); on the TV a row reading On or Off, or the words of onText: and offText:", "sample": "Toggle(\"Wi-Fi\", isOn: true)"},
     "Picker": {"role": "select", "params": ["label"], "defaults": {"variant": "menu"}, "variants": ["automatic", "menu", "segmented", "inline", "radioGroup", "wheel", "navigationLink", "palette"], "doc": "Picker(\"Sort\", selection: \"Date\") { Text(\"Date\") … } · .pickerStyle(.segmented|.inline|.navigationLink)", "sample": "Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }"},
     "TextField": {"role": "textfield", "params": ["placeholder"], "variants": ["automatic", "plain", "roundedBorder"], "doc": "TextField(\"Email\", text: $email); plain in a Form, .textFieldStyle(.roundedBorder) elsewhere; axis: .vertical"},
     "SecureField": {"role": "textfield", "params": ["placeholder"], "defaults": {"kind": "password"}, "variants": ["automatic", "plain", "roundedBorder"], "doc": "SecureField(\"Password\", text: $password)"},

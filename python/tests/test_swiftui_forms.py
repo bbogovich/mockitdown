@@ -406,9 +406,16 @@ class TvForm(unittest.TestCase):
         for needle in ("--mkd-fs-body: 29px", "--mkd-fs-title: 76px", "--mkd-fs-title2: 57px", "--mkd-fs-title3: 48px",
                        "--mkd-fs-headline: 38px", '[data-state="focused"]', "transform: scale(var(--tv-scale))",
                        "box-shadow: var(--tv-focus-shadow)", ".mkd-tabs__bar", "top: calc(46px - var(--mkd-safe-y))",
-                       "height: 68px", '.mkd-scroll[data-axis="horizontal"]'):
+                       "height: 68px", '.mkd-scroll[data-axis="horizontal"]',
+                       # as Apple's pictures show it (#191): the words of a Toggle from the source, the focus's light
+                       ".mkd-toggle:has(> .mkd-toggle__state)::after { display: none; }", "--tv-focus-light: linear-gradient("):
             with self.subTest(needle=needle):
                 self.assertIn(needle, block)
+        self.assertNotIn(".mkd-tabs__icon { display: none; }", block)
+        light, dark = PACK["tokens"]["light"], PACK["tokens"]["dark"]
+        for token in ("tv-wallpaper", "tv-home-fg", "tv-home-dock", "tv-home-edge", "tv-home-shadow"):   # C30
+            with self.subTest(token=token):
+                self.assertNotEqual(light[token], dark[token])
         base = (SHARED / "packs" / "base" / "pack.css").read_text(encoding="utf-8")
         self.assertIn('.mkd-frame:where([data-chrome="tvos"])', base)
         self.assertIn("--mkd-safe-y: 60px; --mkd-safe-x: 80px;", base)

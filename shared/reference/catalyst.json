@@ -3012,7 +3012,7 @@
     "button",
     "checkbox"
    ],
-   "doc": "Toggle(\"Wi-Fi\", isOn: true) — 51×31 green switch; .toggleStyle(.button|.checkbox)",
+   "doc": "Toggle(\"Wi-Fi\", isOn: true) — 51×31 green switch; .toggleStyle(.button|.checkbox); on the TV a row reading On or Off, or the words of onText: and offText:",
    "own": false,
    "sample": "Toggle(\"Wi-Fi\", isOn: true)",
    "variants_sample": null

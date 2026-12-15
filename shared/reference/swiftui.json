@@ -1559,7 +1559,7 @@
     "button",
     "checkbox"
    ],
-   "doc": "Toggle(\"Wi-Fi\", isOn: true) — 51×31 green switch; .toggleStyle(.button|.checkbox)",
+   "doc": "Toggle(\"Wi-Fi\", isOn: true) — 51×31 green switch; .toggleStyle(.button|.checkbox); on the TV a row reading On or Off, or the words of onText: and offText:",
    "own": true,
    "sample": "Toggle(\"Wi-Fi\", isOn: true)",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Wi-Fi\", isOn: true).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Wi-Fi\", isOn: true).variant(\"switch\"); Text(\"switch\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Wi-Fi\", isOn: true).variant(\"button\"); Text(\"button\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Wi-Fi\", isOn: true).variant(\"checkbox\"); Text(\"checkbox\").font(.caption).foregroundStyle(.secondary) }\n}"

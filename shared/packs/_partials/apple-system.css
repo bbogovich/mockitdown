@@ -481,30 +481,39 @@
   background: radial-gradient(circle at 7px 7px, #ffffff 5px, transparent 6px) 0 0 / 14px 14px no-repeat,
     radial-gradient(circle at 7px 7px, rgb(255 255 255 / 0.45) 5px, transparent 6px) 26px 0 / 26px 14px repeat-x; }
 .mkd-scope .mkd-frame[data-device="tv"] :is(.mkd-screen, .mkd-vstack[data-el="HomeScreen"]) > .mkd-card[data-el="TopShelf"]::after { bottom: 160px; right: var(--mkd-safe-x, 80px); }
+/* the light that falls on the focused artwork, from above (R-DEV-011.C30) */
+.mkd-scope .mkd-frame[data-device="tv"] .mkd-card[data-el="PosterCard"][data-state="focused"] > .mkd-card__body::after {
+  content: ""; grid-area: 1 / 1; place-self: stretch; z-index: 1; background: var(--tv-focus-light, none); pointer-events: none;
+}
 /* the Home Screen: the Top Shelf across the top, the top row of apps on a glass shelf, the other apps in rows of five;
-   an app's name shows only when it is focused */
+   an app's name shows only when it is focused. The wallpaper, the glass and the name follow the appearance
+   (R-DEV-011.C30). An app's artwork is wide (C22): the pack's square glyph is drawn whole at the tile's height, and
+   its ground, the rectangle as wide as the glyph, is stretched to the tile's sides. */
 .mkd-scope .mkd-frame[data-device="tv"]:has(> .mkd-screen > [data-el="HomeScreen"]) {
-  background: radial-gradient(90% 70% at 70% 10%, #3b3a7a, rgb(59 58 122 / 0) 70%), linear-gradient(180deg, #1d2040, #0b0c16);
+  background: var(--mkd-tv-wallpaper);
 }
 .mkd-scope .mkd-frame[data-device="tv"]:has(> .mkd-screen > [data-el="HomeScreen"]) > .mkd-screen { background: none; }
-.mkd-scope .mkd-frame[data-device="tv"] .mkd-vstack[data-el="HomeScreen"] { align-items: stretch; justify-content: flex-start; gap: 0; padding: 0; color: #ffffff; }
+.mkd-scope .mkd-frame[data-device="tv"] .mkd-vstack[data-el="HomeScreen"] { align-items: stretch; justify-content: flex-start; gap: 0; padding: 0; color: var(--mkd-tv-home-fg); }
 .mkd-scope .mkd-frame[data-device="tv"] .mkd-hstack[data-el="HomeDock"] {
   align-self: stretch; justify-content: flex-start; height: auto; gap: 40px; margin: -116px -28px 0; padding: 24px 28px;
-  border-radius: 44px; background: rgb(255 255 255 / 0.16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22), 0 18px 40px rgb(0 0 0 / 0.2);
+  border-radius: 44px; background: var(--mkd-tv-home-dock); box-shadow: inset 0 0 0 1px var(--mkd-tv-home-edge), 0 18px 40px rgb(0 0 0 / 0.2);
   backdrop-filter: blur(30px) saturate(1.5); z-index: 1;
 }
 .mkd-scope .mkd-frame[data-device="tv"] .mkd-hstack[data-el="HomeGrid"] { grid-template-columns: repeat(5, 1fr); gap: 70px 40px; padding: 46px 0 0; justify-items: stretch; align-self: stretch; }
-.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] { width: auto; flex: 1 1 0; min-width: 0; gap: 14px; font-size: var(--mkd-fs-caption); font-weight: 500; text-shadow: 0 1px 6px rgb(0 0 0 / 0.5); }
+.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] { width: auto; flex: 1 1 0; min-width: 0; gap: 14px; color: var(--mkd-tv-home-fg); font-size: var(--mkd-fs-caption); font-weight: 500; text-shadow: var(--mkd-tv-home-shadow); }
 .mkd-scope .mkd-frame[data-device="tv"] .mkd-hstack[data-el="HomeDock"] > .mkd-label[data-el="AppIcon"] { width: auto; }
 .mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] > .mkd-label__icon {
   align-items: center; justify-content: center; width: 100%; aspect-ratio: 5 / 3; border-radius: 24px; overflow: hidden;
-  background: #2c2c30; box-shadow: 0 6px 16px rgb(0 0 0 / 0.22);
+  background: #2c2c30; color: #ffffff; box-shadow: 0 6px 16px rgb(0 0 0 / 0.22);
 }
-.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] > .mkd-label__icon .mkd-icon { width: 34%; height: auto; aspect-ratio: 1; }
-.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] > .mkd-label__icon .mkd-icon[data-icon$="App"] { flex: none; width: 100%; border-radius: 0; box-shadow: none; }
-.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] > .mkd-label__icon::after { border-radius: 24px; }
+.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] > .mkd-label__icon:has(> svg[data-icon$="App"]) { background: none; }
+.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] > .mkd-label__icon .mkd-icon { flex: none; width: 48%; height: auto; aspect-ratio: 1; }
+.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] > .mkd-label__icon .mkd-icon[data-icon$="App"] { width: 60%; border-radius: 0; box-shadow: none; overflow: visible; }
+.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] > .mkd-label__icon .mkd-icon[data-icon$="App"] > rect[width="16"] { transform-box: view-box; transform-origin: 50% 50%; transform: scaleX(1.7); }
+.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] > .mkd-label__icon::after { border-radius: 24px; background: none; }
 .mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"] > .mkd-label__title { visibility: hidden; }
 .mkd-scope .mkd-frame[data-device="tv"] .mkd-hstack[data-el="HomeDock"] > .mkd-label[data-el="AppIcon"] > .mkd-label__title { display: block; }
 .mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"][data-state="focused"] { z-index: 4; }
-.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"][data-state="focused"] > .mkd-label__icon { transform: scale(var(--tv-scale, 1.1)); box-shadow: 0 26px 46px rgb(0 0 0 / 0.5); }
+.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"][data-state="focused"] > .mkd-label__icon { transform: scale(var(--tv-scale, 1.1)); box-shadow: var(--tv-focus-shadow, 0 26px 46px rgb(0 0 0 / 0.26)); }
+.mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"][data-state="focused"] > .mkd-label__icon::after { content: ""; position: absolute; inset: 0; background: var(--tv-focus-light, none); }
 .mkd-scope .mkd-frame[data-device="tv"] .mkd-label[data-el="AppIcon"][data-state="focused"] > .mkd-label__title { visibility: visible; transform: translateY(10px); }

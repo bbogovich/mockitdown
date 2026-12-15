@@ -842,11 +842,13 @@ TabView {
 The device form `tv` (1920 × 1080 points) draws tvOS 26's full screen, without a window or status bar, its content
 inset by the safe area (60 points at the top and bottom, 80 at the sides), in the mockup's appearance. Every control
 is focusable: buttons are capsules and a list's rows separate rounded rows on a translucent fill, a `Toggle` a row
-reading On or Off, and the one view carrying `.focused()` is drawn focused, raised, enlarged and white with its
-shadow. A `TabView` is the tab bar at the top centre, a horizontal `ScrollView` a shelf running on past the screen's
+reading On or Off (or the words of `onText:` and `offText:`), and the one view carrying `.focused()` is drawn focused,
+raised, enlarged and white with its shadow; a focused poster or app tile keeps its artwork and catches a light from
+above. A `TabView` is the tab bar at the top centre, a tab's symbol beside its title, a horizontal `ScrollView` a shelf running on past the screen's
 trailing edge, and text takes tvOS's sizes (Title 1 76 · Title 2 57 · Title 3 48 · Headline 38 · Body 29 · Caption
 25). `Shelf`, `PosterCard` (`.poster`, `.landscape`) and `TopShelf` are tvOS's own; with `HomeScreen`, `HomeDock` and
-`HomeGrid` the screen becomes the Home Screen, which the gallery shows.
+`HomeGrid` the screen becomes the Home Screen, its wallpaper light or dark with the appearance and the apps' artwork as
+wide tiles, which the gallery shows.
 
 ```mockitdown source="true" device="tv" title="Films"
 // A film library on Apple TV (tvOS 26): the tab bar at the top centre, a shelf of films to continue and a shelf of
