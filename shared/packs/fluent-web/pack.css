@@ -138,7 +138,7 @@
 .mkd-pack-fluent-web .mkd-radio[data-checked="true"] .mkd-radio__dot::after { inset: 3px; background: var(--mkd-compound-bg); }
 .mkd-pack-fluent-web .mkd-radiogroup__items { gap: 0; }
 .mkd-pack-fluent-web .mkd-radiogroup__items > .mkd-radio { min-height: 32px; }
-.mkd-pack-fluent-web .mkd-toggle { gap: 8px; }
+.mkd-pack-fluent-web .mkd-toggle { gap: 8px; justify-content: flex-start; }  /* the label right after the switch, also in a form */
 .mkd-pack-fluent-web .mkd-toggle__text { order: 2; }
 .mkd-pack-fluent-web .mkd-toggle__track { position: relative; width: 40px; height: 20px; border: 1px solid var(--mkd-stroke-accessible); border-radius: 10px; background: transparent; box-shadow: none; }
 .mkd-pack-fluent-web .mkd-toggle__thumb { top: 2px; left: 2px; width: 14px; height: 14px; background: var(--mkd-fg-3); box-shadow: none; }
@@ -296,6 +296,12 @@
 .mkd-pack-fluent-web .mkd-table-wrap[data-size="small"] .mkd-table td { height: 34px; }
 .mkd-pack-fluent-web .mkd-table td > :is(.mkd-badge, .mkd-avatar, .mkd-listitem) { vertical-align: middle; }
 
+/* The shared views the kit has no component for, in its colours: the selected day's heading in the brand's text colour
+   (the accent fill reads 2.2:1 on the dark surface), a stat's fall in the palette's red text (Fluent's danger text reads
+   4.2:1 on it). */
+.mkd-pack-fluent-web .mkd-schedule__day[aria-selected="true"] .mkd-schedule__dayhead { color: var(--mkd-brand-fg); }
+.mkd-pack-fluent-web .mkd-stat__change[data-positive="false"] { color: var(--mkd-color-red); }
+
 /* ---------- message bar, toast, dialog, popovers, menus, tooltip ---------- */
 .mkd-pack-fluent-web .mkd-alert { align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--mkd-border); border-radius: var(--mkd-radius-m); background: var(--mkd-info-bg); color: var(--mkd-fg); font-size: 14px; }
 .mkd-pack-fluent-web .mkd-alert__icon { color: var(--mkd-info); }
@@ -421,8 +427,11 @@
 .mkd-pack-fluent-web .mkd-card:is([data-variant="word"], [data-variant="excel"], [data-variant="powerpoint"]) > .mkd-card__band { grid-row: 2; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0 8px 4px; border-bottom: 1px solid var(--mkd-divider); background: var(--mkd-surface); }
 .mkd-pack-fluent-web .mkd-card:is([data-variant="word"], [data-variant="excel"], [data-variant="powerpoint"]) > .mkd-card__band .mkd-tabs__tab { min-height: 36px; padding: 8px 10px; }
 .mkd-pack-fluent-web .mkd-card:is([data-variant="word"], [data-variant="excel"], [data-variant="powerpoint"]) > .mkd-card__band .mkd-toolbar { margin: 0 4px; padding: 4px 8px; border-radius: var(--mkd-radius-xl); background: var(--mkd-surface-2); box-shadow: var(--mkd-shadow-1); }
-.mkd-pack-fluent-web .mkd-card:is([data-variant="word"], [data-variant="excel"], [data-variant="powerpoint"]) > .mkd-card__body { grid-row: 3; flex-direction: row; align-items: stretch; gap: 0; min-height: 0; padding: 0; overflow: hidden; }
-.mkd-pack-fluent-web .mkd-vstack[data-el="Page"] { flex: 0 1 816px; align-self: flex-start; gap: 12px; margin: 24px auto; padding: 72px 96px; background: var(--mkd-page); color: var(--mkd-on-page); box-shadow: var(--mkd-shadow-2); }
+.mkd-pack-fluent-web .mkd-card:is([data-variant="word"], [data-variant="excel"], [data-variant="powerpoint"]) > .mkd-card__body { grid-row: 3; flex-direction: row; align-items: stretch; gap: 0; min-height: 0; padding: 24px 24px 0; overflow: hidden; }
+/* The page on the grey canvas, 24 points of it above and beside the sheet, the sheet running on below the window; a
+   task pane beside it reaches the ribbon, the window's edge and its foot. */
+.mkd-pack-fluent-web .mkd-vstack[data-el="Page"] { flex: 0 1 816px; align-self: stretch; gap: 12px; min-width: 0; margin: 0 auto; padding: 72px 96px; background: var(--mkd-page); color: var(--mkd-on-page); box-shadow: var(--mkd-shadow-2); }
+.mkd-pack-fluent-web .mkd-card:is([data-variant="word"], [data-variant="excel"], [data-variant="powerpoint"]) > .mkd-card__body > .mkd-card[data-variant="taskpane"] { margin: -24px -24px 0 24px; }
 
 /* ---------- phone: the shells give way to the content ---------- */
 .mkd-pack-fluent-web [data-device^="phone"] .mkd-card[data-variant="teams"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 48px minmax(0, 1fr) auto; }

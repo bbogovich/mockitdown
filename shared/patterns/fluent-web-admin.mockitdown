@@ -1,0 +1,65 @@
+// An administration page in the style of a Microsoft 365 admin centre: the header bar with the app launcher, search and
+// the signed-in administrator; the navigation drawer; the page's breadcrumb and title, two message bars, the command
+// toolbar and a data grid of users, one of them selected.
+VStack(alignment: .stretch, spacing: 0) {
+  HStack(spacing: 12) {
+    ToolbarButton("App launcher", icon: "grid_dots")
+    Subtitle2("Harbour Ferries admin centre")
+    Spacer()
+    SearchBox(placeholder: "Search users, groups and settings").frame(width: 360)
+    Spacer()
+    ToolbarButton("Settings", icon: "settings")
+    ToolbarButton("Help", icon: "question_circle")
+    Avatar("Ana Lima", size: 32)
+  }
+  .padding(.horizontal, 12)
+  .frame(height: 48)
+  .background(.surface)
+  Divider()
+  HStack(alignment: .stretch, spacing: 0) {
+    NavDrawer(selectedValue: "Active users") {
+      NavItem("Home", icon: "home")
+      NavCategory("Users", icon: "person", expanded: true) {
+        NavItem("Active users", selected: true)
+        NavItem("Guest users")
+        NavItem("Deleted users")
+      }
+      NavItem("Teams & groups", icon: "people_team")
+      NavItem("Billing", icon: "payment")
+      NavItem("Devices", icon: "phone_laptop")
+      NavSectionHeader("Admin centres")
+      NavItem("Security", icon: "shield")
+      NavItem("Reports", icon: "data_bar_vertical")
+      NavItem("Settings", icon: "settings")
+    }
+    .frame(width: 260)
+    VStack(alignment: .stretch, spacing: 16) {
+      Breadcrumb(["Home", "Users", "Active users"])
+      Title3("Active users")
+      MessageBar("Licences are running low", message: "4 of 50 Ferry Crew licences are left.", intent: .warning, actions: { Button("Buy licences") })
+      MessageBar("Multifactor authentication is on for every crew member", intent: .success)
+      Toolbar {
+        ToolbarButton("Add a user", icon: "person_add", iconOnly: false)
+        ToolbarButton("Add multiple users", icon: "people_add", iconOnly: false)
+        ToolbarButton("Delete user", icon: "delete", iconOnly: false)
+        ToolbarDivider()
+        ToolbarButton("Export users", icon: "arrow_download")
+        ToolbarButton("Refresh", icon: "arrow_clockwise")
+        Spacer()
+        Caption1("1 selected")
+        SearchBox(placeholder: "Search active users").frame(width: 220)
+      }
+      DataGrid(columns: ["Display name", "Username", "Licences", "Role", "Status"], selectionMode: .multiselect, selectedRows: [2], sortColumn: "Display name") {
+        TableRow { Persona("Ana Lima", presence: .available); Text("ana.lima@harbour.example"); Text("Office, Ferry Crew"); Text("Global administrator"); Badge("Active", appearance: .tint, color: .success) }
+        TableRow { Persona("Ben Okafor", presence: .busy); Text("ben.okafor@harbour.example"); Text("Ferry Crew"); Text("User"); Badge("Active", appearance: .tint, color: .success) }
+        TableRow { Persona("Chen Wu", presence: .away); Text("chen.wu@harbour.example"); Text("Ferry Crew"); Text("User"); Badge("Password expires", appearance: .tint, color: .warning) }
+        TableRow { Persona("Dana Park", presence: .offline); Text("dana.park@harbour.example"); Text("Unlicensed"); Text("User"); Badge("Blocked", appearance: .tint, color: .danger) }
+        TableRow { Persona("Eli Costa", presence: .outOfOffice); Text("eli.costa@harbour.example"); Text("Office"); Text("Billing administrator"); Badge("Active", appearance: .tint, color: .success) }
+      }
+    }
+    .padding(24)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    .background(.surface)
+  }
+  .frame(maxHeight: .infinity)
+}

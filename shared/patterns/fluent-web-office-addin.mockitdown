@@ -1,0 +1,55 @@
+// An Office add-in: Word for the web with a task pane add-in beside the document. The title bar in Word's colour with
+// its mark, the ribbon (its tabs and the Home tab's commands, the add-in's own button at the end), the page on its
+// canvas, and the add-in's pane: a route and a date to pick, options, the crossings found and the command that inserts
+// them into the document.
+OfficeShell("Winter timetable 2026.docx", app: .word, ribbon: {
+  TabList(selectedValue: "Home") {
+    Tab("File")
+    Tab("Home")
+    Tab("Insert")
+    Tab("Layout")
+    Tab("References")
+    Tab("Review")
+    Tab("View")
+  }
+  Toolbar {
+    ToolbarButton("Undo", icon: "arrow_undo")
+    ToolbarButton("Paste", icon: "clipboard_paste")
+    ToolbarDivider()
+    Dropdown(value: "Aptos").frame(width: 120)
+    SpinButton(value: 11).frame(width: 72)
+    ToolbarDivider()
+    ToolbarToggleButton("Bold", icon: "text_bold", checked: true)
+    ToolbarButton("Italic", icon: "text_italic")
+    ToolbarButton("Underline", icon: "text_underline")
+    ToolbarDivider()
+    ToolbarButton("Bullets", icon: "text_bullet_list_ltr")
+    ToolbarButton("Align left", icon: "text_align_left")
+    ToolbarButton("Centre", icon: "text_align_center")
+    Spacer()
+    ToolbarButton("Crossings", icon: "vehicle_ship", iconOnly: false)
+  }
+}) {
+  Page {
+    Title2("Winter timetable 2026")
+    Body1("From 1 December to 28 February the Harbour Ferries sail the three island routes every day, the first boat at 06:30 and the last at 21:15. Crossings may wait for the tide; the boards at the piers show the times on the day.")
+    Subtitle1("Ilha Verde, Saturday 19 December")
+    Table(columns: ["Departs", "Vessel", "Pier", "Arrives"], rows: [["07:40", "Tern", "2", "08:15"], ["09:30", "Puffin", "3", "10:05"], ["11:45", "Gannet", "2", "12:20"]])
+    Body1("Tickets are sold at the pier and on board; a season ticket covers every route.")
+  }
+  TaskPane("Crossing tracker", icon: "vehicle_ship") {
+    Body1("Insert a route's crossings into the document as a table.")
+    Dropdown("Route", value: "Ilha Verde") { Option("Ilha Verde"); Option("Ponta Sul"); Option("Farol") }
+    DatePicker("Sailing date", value: "2026-12-19")
+    RadioGroup("Show", value: "Departures") { Radio("Departures"); Radio("Departures and arrivals") }
+    Checkbox("Include the vessel", checked: true)
+    Checkbox("Include cancelled crossings")
+    MessageBar("Table inserted", message: "3 crossings on Ilha Verde.", intent: .success)
+    HStack {
+      Button("Insert table", icon: "table", appearance: .primary)
+      Button("Refresh", icon: "arrow_clockwise")
+    }
+    Spacer()
+    Caption1("Harbour Ferries · signed in as Ana Lima")
+  }
+}

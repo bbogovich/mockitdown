@@ -19,6 +19,15 @@ PACK = "fluent-web"
 FOLDER = SHARED / "packs" / PACK
 ICONS = FOLDER / "icons"
 OWN_PREFIX = "fluent-web:"
+#: C7: the pack's own examples in the gallery's order, and what each must show.
+OWN_EXAMPLES = {
+    "fluent-web-teams-tab": ("TeamsShell(", "ChannelHeader(", "TabList(", "DataGrid(", "Persona(", ".theme(.teams)"),
+    "fluent-web-office-addin": ("OfficeShell(", "app: .word", "ribbon:", "TabList(", "Toolbar {", "Page {", "TaskPane(",
+                                "Dropdown(", "DatePicker(", "Checkbox(", "MessageBar(", "appearance: .primary"),
+    "fluent-web-admin": ("NavDrawer(", "NavCategory(", "Breadcrumb(", "MessageBar(", "intent: .warning",
+                         "intent: .success", "Toolbar {", "ToolbarButton(", "DataGrid(", "selectionMode: .multiselect",
+                         "Persona(", "Badge("),
+}
 
 #: C4's components and the role each stands on.
 ROLES = {
@@ -50,6 +59,7 @@ TEXT_PAIRS = (
     ("on-accent", "danger-fill"), ("on-static", "warning-fill"), ("on-accent", "success-fill"),
     ("on-accent", "severe-fill"), ("important-fg", "important-fill"), ("fg-2", "surface-5"),
     ("warning", "surface"), ("success", "surface"), ("danger", "surface"),
+    *(("color-red", ground) for ground in ("surface", "surface-2", "surface-3")),
     ("on-page", "page"), *(("on-app", app) for app in ("word", "excel", "powerpoint")),
     *((f"avatar-{n}-fg", f"avatar-{n}-bg") for n in range(1, 9)),
     ("on-callout", "callout"), *(("on-chart", f"chart-{n}") for n in range(1, 7)),
@@ -205,10 +215,36 @@ class FluentWebPackTests(RetroPackChecks, unittest.TestCase):
         self.assertEqual((entry["id"], entry["packs"], entry["device"], entry["chrome"]),
                          ("fluent-web-teams-tab", [PACK], "desktop", "browser"))
 
+    def test_own_examples(self):  # C7, TC-2: the Teams tab, the Office add-in and the administration page, in that order
+        entries = _patterns_for(PACK)
+        self.assertEqual([e["id"] for e in entries], list(OWN_EXAMPLES))
+        for entry in entries:
+            self.assertEqual((entry["packs"], entry["device"], entry["chrome"]), ([PACK], "desktop", "browser"), entry["id"])
+            src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+            for needle in OWN_EXAMPLES[entry["id"]]:
+                self.assertIn(needle, src, entry["id"])
+            for appearance in ("light", "dark"):
+                res = render(src, RenderOptions(pack=PACK, appearance=appearance, device="desktop", chrome="browser"))
+                self.assertEqual([str(d) for d in res.diagnostics], [], f"{entry['id']} {appearance}")
+                self.assertNotIn("http", res.html.replace("https://app.example.com", ""), entry["id"])  # nothing fetched
+
+    def test_office_page_on_its_canvas(self):  # C4: the page on the canvas, a task pane beside it reaching the ribbon
+        self.assertRegex(self.css, r'\[data-variant="powerpoint"\]\) > \.mkd-card__body \{[^}]*padding: 24px 24px 0;')
+        self.assertRegex(self.css, r'\.mkd-vstack\[data-el="Page"\] \{[^}]*min-width: 0; margin: 0 auto;')
+        self.assertRegex(self.css, r'> \.mkd-card__body > \.mkd-card\[data-variant="taskpane"\] \{ margin: -24px -24px 0 24px; \}')
+
+    def test_shared_views_readable_in_dark(self):  # C3, TC-2: the calendar's selected day and a stat's fall
+        self.assertIn('.mkd-schedule__day[aria-selected="true"] .mkd-schedule__dayhead { color: var(--mkd-brand-fg); }', self.css)
+        self.assertIn('.mkd-stat__change[data-positive="false"] { color: var(--mkd-color-red); }', self.css)
+        # both inks are in TEXT_PAIRS on the three surfaces, which test_contrast holds to 4.5:1
+        self.assertTrue({("brand-fg", g) for g in ("surface", "surface-2", "surface-3")} <= set(TEXT_PAIRS))
+        self.assertTrue({("color-red", g) for g in ("surface", "surface-2", "surface-3")} <= set(TEXT_PAIRS))
+
     def test_site_page_and_roadmap(self):  # step 2
         site = ROOT / "examples" / "site"
         page = (site / "docs" / "packs" / "fluent-web.md").read_text(encoding="utf-8")
-        self.assertIn((SHARED / "patterns" / "fluent-web-teams-tab.mockitdown").read_text(encoding="utf-8").strip(), page)
+        for example in ("fluent-web-teams-tab", "fluent-web-office-addin"):  # C7: the first two
+            self.assertIn((SHARED / "patterns" / f"{example}.mockitdown").read_text(encoding="utf-8").strip(), page)
         self.assertIn(self.pack["trademarks"], " ".join(page.split()))
         nav = (site / "mkdocs.yml").read_text(encoding="utf-8")
         self.assertRegex(nav, r"packs/atlassian\.md\n\s+- Fluent UI React: packs/fluent-web\.md\n")
