@@ -131,6 +131,7 @@ nav:
           - Fluent UI React (fluent-web): implementation/architecture/fluent-web.md
           - Ionic (ionic): implementation/architecture/ionic.md
           - Chakra UI (chakra): implementation/architecture/chakra.md
+          - Mantine (mantine): implementation/architecture/mantine.md
           - Rendering: implementation/architecture/render.md
           - Styles and assets: implementation/architecture/styles-assets.md
           - Markdown integration: implementation/architecture/markdown.md

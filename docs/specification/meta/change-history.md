@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.22 | 2026-12-15 | `PACK.5`, `REND.1` | As built (#180): the mantine pack's test case names its tests and the kit's shortfalls (R-PACK-045 TC-1); a Group is the vocabulary's unless a pack has its own (R-REND-014 C10, TC-3) |
 | 0.25.21 | 2026-12-15 | `PACK.5` | R-PACK-044 as built: C7's checkout, settings page and core controls; TC-2 names its tests (#179) |
 | 0.25.20 | 2026-12-15 | `PACK.5` | R-PACK-044 as built: TC-1 names its tests and verifies V1 (#178) |
 | 0.25.19 | 2026-12-15 | `PACK.5` | R-PACK-043 as built: the split pane, the core's controls in Ionic's style, TC-2 (#177) |

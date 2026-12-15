@@ -1,8 +1,8 @@
 ---
 title: "Rendering: markup"
-spec_version: 0.25.7
+spec_version: 0.25.22
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: REND.1
 ---
 
@@ -411,7 +411,7 @@ In a browser, in a stack of 200 × 100 points: each of `Circle`, `Ellipse`, `Cap
 
 **R-REND-014.TC-3 — The children of a Group in a stack**
 
-In a browser, in a stack of 200 × 100 points: a `ZStack` (default, top leading, bottom trailing), an `HStack` (default, top, bottom) and a `VStack` (default, leading, trailing), each holding two framed shapes, two texts, a colour and a text, a 4-point line each way, two unframed shapes, a text and a `Spacer` between two texts, and a text filling the width beside a button. Each is drawn with its children in the stack, all in a `Group`, the first outside the `Group`, and in a `Group` in a `Group`; every child has the same box in the stack each time, and the stack the same size. In every shipped pack the same for the two framed shapes and the two texts in the default stacks. Python and TypeScript unit: a `Group` and a `Group` in it are written as elements around the stack's children, and the base stylesheet makes a `Group` `display: contents` and its stack rules reach through a `Group` and a `Group` in a `Group`.
+In a browser, in a stack of 200 × 100 points: a `ZStack` (default, top leading, bottom trailing), an `HStack` (default, top, bottom) and a `VStack` (default, leading, trailing), each holding two framed shapes, two texts, a colour and a text, a 4-point line each way, two unframed shapes, a text and a `Spacer` between two texts, and a text filling the width beside a button. Each is drawn with its children in the stack, all in a `Group`, the first outside the `Group`, and in a `Group` in a `Group`; every child has the same box in the stack each time, and the stack the same size. In every shipped pack whose `Group` is the vocabulary's (all but `mantine`) the same for the two framed shapes and the two texts in the default stacks. Python and TypeScript unit: a `Group` and a `Group` in it are written as elements around the stack's children, and the base stylesheet makes a `Group` `display: contents` and its stack rules reach through a `Group` and a `Group` in a `Group`.
 
 **Realizes.** F-8
 
@@ -426,7 +426,7 @@ In a browser, in a stack of 200 × 100 points: a `ZStack` (default, top leading,
 | C7 | On an axis its frame gives a length for (`width:` or `height:`), a shape MUST keep that length and, across an `HStack` or `VStack` and on both axes of a `ZStack`, stand where the stack's alignment puts it, centred by default. |
 | C8 | On an axis its frame gives no length for, a shape MUST fill the room its `HStack`, `VStack` or `ZStack` offers it, along the stack as well as across it; a pack element that has a size of its own keeps it. |
 | C9 | A length its frame gives (`width:` or `height:`) MUST be drawn at that length also below the 8 points a shape without one has at least, in a pack element as in a plain shape; only borders a pack draws on the shape (the 2-point pencil stroke of `sketch`) MAY make it thicker. |
-| C10 | A `Group` in an `HStack`, `VStack` or `ZStack` MUST NOT lay out its children itself: each MUST stand where it would stand as a child of the stack, through a `Group` in a `Group` too, so that in a `ZStack` they lie on one another in its alignment. |
+| C10 | A `Group` in an `HStack`, `VStack` or `ZStack` MUST NOT lay out its children itself: each MUST stand where it would stand as a child of the stack, through a `Group` in a `Group` too, so that in a `ZStack` they lie on one another in its alignment. This is the vocabulary's `Group`: an element of that name a pack defines for its kit's own component (Mantine's `Group`, R-PACK-045.C4) lays out its children as that component does. |
 | V1 | In every shipped pack, `Circle().frame(width: 160, height: 96)` renders a 96 × 96 circle centred in a 160 × 96 box, and `Ellipse().frame(width: 160, height: 96)` has border radii of 80 × 48 points (no straight edge). |
 
 ## Annotated example
@@ -470,6 +470,7 @@ shortened):
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.22 | 2026-12-15 | as built (#180): C10 and TC-3 speak of the vocabulary's Group; a pack's element of that name for its kit's own component (Mantine's Group, R-PACK-045.C4) lays out its children as that component does |
 | 0.25.7 | 2026-12-14 | as built (#161): the children of a Group stand as the stack's own children, layered in a ZStack (C10, TC-3) |
 | 0.25.6 | 2026-12-14 | as built (#160): a length its frame gives is drawn at that length below the 8-point minimum too (C9, TC-2) |
 | 0.24.4 | 2026-12-14 | as built (#157): a framed shape follows its stack's alignment, centred by default, and fills an axis without a frame (C7, C8, TC-2) |
@@ -482,6 +483,7 @@ shortened):
 | 0.8.3 | 2026-11-25 | as built (#9): a Circle's stroke and shadow follow the circle (C5); shapes in .background(_, in:) and .clipShape() follow C2 (C6) |
 | 0.8.1 | 2026-11-25 | as built (#8): a deliberate overlap by negative leading margin (joined group segments, stacked avatars) is not a forbidden overlap (C5) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.7 | 2026-12-14 | as built (#161): the children of a Group stand as the stack's own children, layered in a ZStack (C10, TC-3) |
 | 0.25.6 | 2026-12-14 | as built (#160): a length its frame gives is drawn at that length below the 8-point minimum too (C9, TC-2) |
 | 0.24.4 | 2026-12-14 | as built (#157): a framed shape follows its stack's alignment, centred by default, and fills an axis without a frame (C7, C8, TC-2) |
 | 0.15.2 | 2026-11-28 | as built (#102): C7 says how a row decides to wrap — text and a VStack without a Spacer or filler at their longest word, other children at their natural width, the Spacer after the text; a row with a frame height may keep one line; TC-3 names rows.spec.mjs |

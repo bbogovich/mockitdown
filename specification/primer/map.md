@@ -193,7 +193,7 @@ R-PACK-041 | requirements | active | 0.25.15 r1 | PACK.5 | Mac Catalyst pack
 R-PACK-042 | requirements | active | 0.25.17 r2 | PACK.5 | Fluent UI React v9 pack
 R-PACK-043 | requirements | active | 0.25.19 r2 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.25.21 r2 | PACK.5 | Chakra UI v3 pack
-R-PACK-045 | requirements | active | 0.25.0 r0 | PACK.5 | Mantine pack
+R-PACK-045 | requirements | active | 0.25.22 r1 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.0 r0 | PACK.5 | Flutter pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
@@ -208,7 +208,7 @@ R-REND-010 | requirements | active | 0.2.0 r0 | REND.1 | Elements table and sour
 R-REND-011 | requirements | active | 0.12.10 r1 | REND.2 | Non-standard component roles
 R-REND-012 | requirements | active | 0.8.3 r2 | REND.2 | Charts
 R-REND-013 | requirements | active | 0.15.2 r4 | REND.1 | Rows without overlap
-R-REND-014 | requirements | active | 0.25.7 r5 | REND.1 | Shape framing
+R-REND-014 | requirements | active | 0.25.22 r6 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.12.11 r3 | REPO.1 | Repository layout
 R-REPO-002 | requirements | active | 0.23.12 r10 | REPO.1 | Shared assets are the single source
 R-REPO-003 | requirements | active | 0.17.3 r9 | REPO.1 | The Python variant after the move

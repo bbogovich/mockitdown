@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.171
+impl_version: 0.3.173
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -1595,6 +1595,11 @@ under MIT; it has [its own page](ionic.md).
 Chakra UI v3's default theme with its ten colour palettes; Lucide icons copied unchanged under the ISC licence, in a partial
 another pack can import; it has [its own page](chakra.md).
 
+## Mantine — `shared/packs/mantine/` (R-PACK-045)
+
+Mantine 9's default theme with its fourteen ten-shade palettes; Tabler icons copied unchanged under the MIT licence, in a
+partial another pack can import; it has [its own page](mantine.md).
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -1686,3 +1691,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.167 | 2026-12-14 | Fluent UI React: the `fluent-web` pack, on [its own page](fluent-web.md) (R-PACK-042, #174) |
 | 0.3.169 | 2026-12-15 | Ionic: the `ionic` pack in its two modes, on [its own page](ionic.md); `formIdioms` and an idiom drawn at the device's own form (R-PACK-043, R-PACK-002, #176) |
 | 0.3.171 | 2026-12-15 | Chakra UI: the `chakra` pack, on [its own page](chakra.md) (R-PACK-044, #178) |
+| 0.3.173 | 2026-12-15 | Mantine: the `mantine` pack, on [its own page](mantine.md) (R-PACK-045, #180) |

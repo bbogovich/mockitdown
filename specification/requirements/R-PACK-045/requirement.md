@@ -2,8 +2,8 @@
 id: R-PACK-045
 title: Mantine pack
 status: active
-version: 0.25.0
-rev: 0
+version: 0.25.22
+rev: 1
 page: PACK.5
 slot: reqs
 order: 19
@@ -12,7 +12,8 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 9a49491e3e70
+hash: 64fcd5dde226
+refs: [ADR-16, R-PACK-008, R-PACK-018, R-WEB-004]
 ---
 
 C1: The pack `mantine` MUST imitate Mantine 9 (React), with `framework` naming it, `version` "9", and the import modules `Mantine`, `MantineCore` and `MantineReact`, listed in the Web group.
