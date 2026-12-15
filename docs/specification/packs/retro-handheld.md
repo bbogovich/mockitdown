@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.28
+spec_version: 0.26.0
 status: draft
 updated: 2026-12-15
 page_id: PACK.5
@@ -2427,6 +2427,102 @@ citing the clause).
 
 ---
 
+### R-PACK-047 — Platforms of a pack
+
+**Requires:** R-PACK-002, R-PACK-008, R-PACK-012, R-WEB-004, R-DEV-001
+
+**Requirement.** Platforms of a pack (F-3.C22, F-18.C16, SRC-32).
+
+**Rationale.** A pack was listed once, in one group, and its element samples were drawn at `fit`, which for SwiftUI means as
+on an iPhone. A framework that spans a Mac, a phone and a watch needs to be found under each and to show each one's controls.
+
+**One pack, not several.** The author's code has one import on every platform, and the device form already decides the look.
+Platforms therefore change only how a pack is presented (C3), and the renderer needs only a way to draw a `fit` sample as
+another form (C4), which idioms already do for a whole screen (R-PACK-002.C12).
+
+**R-PACK-047.TC-1 — The mechanism and the reference, automated**
+
+1. Pack loading in Python and TypeScript: platforms in order, the default one, availability of elements and variants, a child
+   pack without its parent's platforms, a pack without platforms unchanged.
+2. A `fit` figure with `platform="macos"` has the structure and computed style of the `desktop` form's controls and no frame;
+   without the attribute its markup is what it was; an unknown platform warns with the known ones; an element outside its
+   platforms renders without a diagnostic.
+3. A `platform` without a `device` takes the platform's default device; with a `device` it keeps that device's form.
+4. `gen_reference.py --check` passes; `index.json` and the Reference menu list one entry per platform in its group; each page
+   lists exactly the elements available there, in the order of C6, and links to the others.
+5. `mockitdown packs` lists the pack once with its platforms. The conformance corpus holds cases for C4 and both variants match.
+
+**R-PACK-047.TC-2 — The gallery and the designer, automated**
+
+1. Browser test: the side panel lists each platform's entry in its group; selecting one shows only its elements, drawn in its
+   form, and only its examples; every entry of every pack renders without a diagnostic (R-WEB-004.TC-1).
+2. The fragment selects pack and platform and survives a reload; `#pack=<id>` alone selects the default platform.
+3. Designer: choosing a platform sets the pack and the default device, and the gallery of elements lists that platform's.
+
+**Realizes.** F-3, F-18
+
+| | Statement |
+|---|---|
+| C1 | A `pack.json` MAY name the pack's platforms in `platforms`, an ordered object from a platform's id to its `name`, its `group` (the title of the group it is listed in) and its `devices` (device forms of the pack, the platform's default first); the first platform is the pack's default. A pack without `platforms` MUST be presented as before, and a child pack MUST NOT inherit its parent's. |
+| C2 | An element, and a variant of an element, MAY name the platforms it is available on; one that names none is available on all of them. A platform MAY name inherited elements it leaves out. |
+| C3 | Availability MUST only decide what a platform's entry presents: an element used on a platform it is not available on MUST render as before, without a diagnostic. |
+| C4 | The figure attribute `platform` (in a fence, and on `mockitdown-mockup`) MUST give the mockup the platform's default device when `device` is absent, and MUST draw a `fit` figure as the platform's default form is drawn, without its frame, size or chrome; another `device` written beside it keeps its own form. An id the pack does not name MUST warn, naming the known ones, and be ignored. A mockup without the attribute MUST render exactly as before. |
+| C5 | `shared/reference/<pack>.json` MUST carry the pack's platforms and each element's and variant's availability, and `shared/reference/index.json` MUST list, beside each group's `packs`, its entries in display order, each naming its pack and, for a pack with platforms, its platform and name. `mockitdown packs` MUST go on listing the pack once, its platforms named in the text and the JSON output. |
+| C6 | The Reference section MUST have one page and one menu entry per platform, in the platform's group, the page listing the elements available on that platform, those available on no other platform first, with its devices, and every mockup drawn with that `platform`; the default platform's page keeps the address `reference/<pack>.md`, another's is `reference/<pack>-<platform>.md`. Each page MUST link to the pack's other platforms and say that all share one import. |
+| C7 | The gallery's side panel MUST list one entry per platform in the platform's group, and selecting one MUST show that platform's name and devices, the elements available on it in the order of C6, drawn with that `platform`, and the pack's own examples whose device is one of the platform's, then the shared examples on its default device. A platform MAY say that the shared examples are not offered for it. |
+| C8 | The selected platform MUST be reflected in the fragment as `platform=<id>` beside `pack=<id>`; a fragment without it, or with one the pack does not name, MUST select the pack's default platform. `window.packGallery.select` MUST accept a platform beside the pack, and `renderAll()` MUST render the selected platform's entry. |
+| C9 | Where the designer lets its user choose the pack, it MUST offer one choice per platform in the groups of C5, choosing one setting the pack and the platform's default device; its gallery of elements (R-TOOL-004) MUST list the elements available on the platform of the mockup's device, drawn with that `platform`. |
+| C10 | Both renderers MUST give the same result for C1 to C4, in the conformance corpus. |
+| V1 | One mockup of a button, a toggle and a picker at `fit` shows iOS controls without `platform` and macOS controls with `platform="macos"`. |
+
+---
+
+### R-PACK-048 — SwiftUI by platform
+
+**Requires:** R-PACK-047, R-PACK-014, R-DEV-010, R-DEV-011
+
+**Requirement.** SwiftUI by platform (F-3.C23, F-18.C16, SRC-32).
+
+**Rationale.** The pack held the controls of five systems behind one entry under Mobile. Each platform now has an entry that
+shows what it offers and nothing it does not (C2), and macOS and watchOS gain the components they lacked (C3, C4).
+
+**Why the shared examples stop at iOS and macOS (C6).** A kanban board or an admin console does not fit a watch, and on a TV
+or a headset it would show a layout nobody builds there.
+
+**R-PACK-048.TC-1 — The platforms of swiftui, automated**
+
+1. `pack.json` names the five platforms with their names, groups and devices; every element the pack declares is available on at
+   least one; a table in the test, taken from Apple's documentation with its date, fixes the availability of the SwiftUI views.
+2. Every element of every entry renders from its sample with its `platform` without a diagnostic, and shows its job.
+3. The elements and variants of C3 and C4 have the parts their clause names, at their platform's form, light and dark.
+4. The entries' examples are those of C6 and render without a diagnostic or an overflow, also in a Linux reader's wider letters.
+5. The markup of every existing swiftui and catalyst conformance case without `platform` is unchanged, but for C4's controls.
+
+**R-PACK-048.TC-2 — The example site's pages, automated**
+
+1. The site builds strictly; each platform's page is in its group; the old anchors of `packs/swiftui.md` exist and link on.
+
+**R-PACK-048.TC-M1 — Compared with the platforms**
+
+1. Open the macOS and watchOS entries beside Apple's Human Interface Guidelines pictures or a device: the new components have
+   their shape, sizes and colours; note each difference on the issue.
+
+**Realizes.** F-3, F-18 · **Decisions.** ADR-16
+
+| | Statement |
+|---|---|
+| C1 | The `swiftui` pack MUST name five platforms: `ios`, "SwiftUI for iOS and iPadOS", in the Mobile group (its default; `phone`, `tablet` and their variants); `macos`, "SwiftUI for macOS", in the Desktop group (`desktop`, `wide`); and `watchos`, "SwiftUI for watchOS" (`watch`), `visionos`, "SwiftUI for visionOS" (`vision`), and `tvos`, "SwiftUI for tvOS" (`tv`), in the group "Watch, TV and headset", listed after Mobile. |
+| C2 | The availability of its elements and variants MUST follow the platforms Apple's documentation lists for the SwiftUI view or style each one draws; an element that draws a part of a system (the Dock, the menu bar, the Home Screen, a watch face) MUST be available on the platforms that have it. An inherited core element with no counterpart on a platform MUST be left out there. |
+| C3 | For macOS the pack MUST add the elements and variants a Mac app needs and the pack lacks, at least: `Settings` (the settings window with its toolbar of panes), `UtilityWindow`, `OpenPanel` and `SavePanel` (what `.fileImporter` and `.fileExporter` present), `DisclosureTableRow`, a `Table` whose column headers show the sort order, and the button styles `.link`, `.accessoryBar` and `.accessoryBarAction`; each drawn as macOS 26 draws it and available on macOS, and on another platform only where Apple documents it. |
+| C4 | For watchOS the pack MUST add the elements and variants a watch app needs and the pack lacks, at least: `TextFieldLink`, the `List` styles `.carousel` and `.elliptical`, `NowPlayingView`, a notification in its short and long look, and the app's `Stepper`, `Slider` and `DatePicker` in the watch's own form at `watch`; each drawn as watchOS 26 draws it. |
+| C5 | Every element presented by a platform's entry MUST have a sample that shows it as that platform uses it; where one sample cannot serve them all, an element MAY have a sample per platform. |
+| C6 | The macOS entry MUST show at least five examples of its own, the desktop, running applications, a split-view app with its menu bar, a settings window and a document or table app among them; the watchOS entry at least four, a watch face, a workout, a list app and a notification or now-playing screen among them. The shared examples MUST be offered for iOS and macOS and MUST NOT be offered for watchOS, visionOS and tvOS. |
+| C7 | The example site's User guide MUST have one page per platform in the platform's group, the macOS page starting with the Mac; `packs/swiftui.md` stays the iOS and iPadOS page and keeps the anchors it had for the sections that move, each pointing to the new page. The pages MUST say that the platforms share one import and how to choose one. |
+| C8 | Figures without the `platform` attribute MUST stay as they were, except where C4 changes a control at `watch`. |
+| V1 | The Desktop group lists SwiftUI for macOS, and its Toggle, Picker and Button cards show the Mac's check box, pop-up button and push button. |
+
+---
+
 ### R-PACK-031 — Period-faithful examples in system packs
 
 **Requires:** R-PACK-008, R-WEB-004
@@ -2631,6 +2727,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.0 | 2026-12-15 | New R-PACK-047: Platforms of a pack; New R-PACK-048: SwiftUI by platform |
 | 0.25.28 | 2026-12-15 | as built (#187): the tertiary and green text are android's now, at AA there (C3) |
 | 0.25.27 | 2026-12-15 | as built (#186): the core's text fields, pickers, cards and lists drawn as Ionic's; text in a named colour has a readable ink |
 | 0.25.26 | 2026-12-15 | as built (#185): C3 a UIDatePicker of style .compact or .wheels is the Mac's date field in the Mac idiom; C4 UIButton .gray and .tinted keep their own fills instead of being drawn as .bordered; TC-1 steps 5 and 6 |
@@ -2695,6 +2792,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.28 | 2026-12-15 | as built (#187): the tertiary and green text are android's now, at AA there (C3) |
 | 0.25.27 | 2026-12-15 | as built (#186): the core's text fields, pickers, cards and lists drawn as Ionic's; text in a named colour has a readable ink |
 | 0.25.26 | 2026-12-15 | as built (#185): C3 a UIDatePicker of style .compact or .wheels is the Mac's date field in the Mac idiom; C4 UIButton .gray and .tinted keep their own fills instead of being drawn as .bordered; TC-1 steps 5 and 6 |
 | 0.25.24 | 2026-12-15 | as built (#182): the AppBar's title centred on iOS, the tertiary and green text a step darker, the number stepper kept, the partial's reach; the tests named |

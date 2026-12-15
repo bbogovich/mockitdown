@@ -39,3 +39,7 @@ Figma and Sketch do (C19). This reverses the earlier rule of neutral glyphs (ADR
 **The roadmap's packs (SRC-31).** The example site listed the packs that would add the most next; the developer asked for all
 of them. Frameworks with two looks, Ionic and Catalyst, show both from one source (AC16), because choosing between the
 looks is what a mockup of such an app is for.
+
+**One framework, several platforms (SRC-32).** SwiftUI stood under Mobile alone, where nobody looking for a Mac app would
+look, and its page mixed the controls of five systems. It stays one pack, because real SwiftUI code has one import, but
+it is shown once per platform (C22, C23).

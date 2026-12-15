@@ -2,14 +2,14 @@
 id: F-18
 title: Web pack gallery test page
 status: active
-version: 0.17.0
-rev: 10
+version: 0.25.0
+rev: 11
 page: FEAT.3
 slot: features
 order: 3
-hash: b4f10fd7e01c
+hash: 3ae64af12366
 family: web
-source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18, SRC-24]
+source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18, SRC-24, SRC-32]
 requires: [F-17, F-3]
 refs: [F-14, F-17, F-22, F-3, UC-5]
 pins: [definition@0.23.1]
@@ -45,3 +45,5 @@ N1: C4 and AC4 deliberately name Node's own HTTP module: they keep an implemente
 AC11: Opening the published gallery's address shows the home page, which states what the gallery is for, that every mockup in it is rendered in the browser by the TypeScript renderer, how to use the TypeScript library in a project, and a link to its release builds; one link opens the pack gallery and one link per easter-egg pack opens that pack's elements.
 AC12: No easter-egg pack appears in the side panel, and opening the gallery at an easter-egg pack's address shows that pack's elements and examples without a diagnostic.
 AC13: A reader who opens the gallery's home page and scrolls to its easter-egg section finds one link per easter-egg pack, labelled with the pack's name; following one opens the gallery on that pack's elements and examples, while no pack list names it. (UC-5)
+C16: The side panel lists a pack that names its platforms (F-3.C22) once per platform, in the group the platform belongs to, and each entry shows that platform's elements and examples only.
+AC14: A link can open the gallery on one platform of a pack, and links to the pack made before it named its platforms still open it.

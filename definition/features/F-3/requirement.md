@@ -2,14 +2,14 @@
 id: F-3
 title: Framework design packs
 status: active
-version: 0.24.0
-rev: 13
+version: 0.25.0
+rev: 14
 page: FEAT.1
 slot: features
 order: 3
 family: authoring
-source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23, SRC-26, SRC-28, SRC-29, SRC-30, SRC-31]
-hash: abd8e81327d6
+source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23, SRC-26, SRC-28, SRC-29, SRC-30, SRC-31, SRC-32]
+hash: 637689708439
 requires: [F-2, F-10]
 refs: [R-PACK-009, R-PACK-018]
 ---
@@ -52,3 +52,8 @@ AC15: The Apple menu of `mac-classic`, `macos9`, `aqua` and `gsos` shows the App
 C20: Further packs are shipped for Mac Catalyst (in both its idioms), Fluent UI React v9, Ionic (in its iOS and Material modes), Chakra UI v3, Mantine and Flutter (its Material and Cupertino widgets).
 C21: A pack is shipped for AppKit on macOS before Liquid Glass (macOS 13 to 15, drawn as macOS 14), with the controls SwiftUI has no name for, such as sortable table views, outline views, source lists and token fields.
 AC16: One mockup's text renders in both looks of a framework that has two, chosen by the device form or by one modifier: Ionic as iOS and as Material, and Mac Catalyst in its iPad and its Mac idiom.
+C22: A pack whose framework spans several platforms with different controls can name them, and is then presented once per platform wherever packs are listed, each time with that platform's controls, look and examples, while it stays one pack with one import.
+C23: The SwiftUI pack is presented for macOS among the desktop packs, for iOS and iPadOS among the mobile packs, and for watchOS, visionOS and tvOS each as an entry of its own; each entry offers the components available on that platform, and macOS and watchOS have components of their own that the others lack.
+AC17: A reader looking under Desktop, in the gallery, the Reference section or the User guide, finds SwiftUI for macOS there, and everything it shows is drawn as macOS draws it.
+AC18: The watchOS entry of SwiftUI lists no component watchOS does not have, and lists the watch's own components first.
+AC19: A mockup written before the pack named its platforms renders as it did, with the same import.

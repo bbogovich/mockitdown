@@ -11,13 +11,13 @@ F-14 | requirements | active | 0.17.0 r6 | FEAT.2 | Example site as user guide a
 F-15 | requirements | active | 0.11.1 r3 | FEAT.2 | Annotations and overlays
 F-16 | requirements | active | 0.9.0 r1 | FEAT.3 | Shared language and packs for the Python and web variants
 F-17 | requirements | active | 0.10.0 r2 | FEAT.3 | Mockups embedded in web pages
-F-18 | requirements | active | 0.17.0 r10 | FEAT.3 | Web pack gallery test page
+F-18 | requirements | active | 0.25.0 r11 | FEAT.3 | Web pack gallery test page
 F-19 | requirements | active | 0.20.0 r7 | FEAT.3 | Visual mockup editing components
 F-2 | requirements | active | 0.9.0 r1 | FEAT.1 | SwiftUI-syntax notation
 F-20 | requirements | active | 0.23.1 r7 | FEAT.3 | Infinite canvas of named mockups
 F-21 | requirements | active | 0.9.0 r0 | FEAT.3 | Structural editing of mockup source
 F-22 | requirements | active | 0.23.1 r2 | FEAT.3 | Designer demo and help on the published site
-F-3 | requirements | active | 0.24.0 r13 | FEAT.1 | Framework design packs
+F-3 | requirements | active | 0.25.0 r14 | FEAT.1 | Framework design packs
 F-4 | requirements | active | 0.13.0 r3 | FEAT.1 | Custom reusable components
 F-5 | requirements | active | 0.2.0 r0 | FEAT.1 | Embedded external assets
 F-6 | requirements | active | 0.2.0 r0 | FEAT.1 | Element identifiers and the Elements table

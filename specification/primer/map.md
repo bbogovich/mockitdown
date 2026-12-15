@@ -195,6 +195,8 @@ R-PACK-043 | requirements | active | 0.25.27 r3 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.25.21 r2 | PACK.5 | Chakra UI v3 pack
 R-PACK-045 | requirements | active | 0.25.23 r2 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.28 r2 | PACK.5 | Flutter pack
+R-PACK-047 | requirements | active | 0.26.0 r0 | PACK.5 | Platforms of a pack
+R-PACK-048 | requirements | active | 0.26.0 r0 | PACK.5 | SwiftUI by platform
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup

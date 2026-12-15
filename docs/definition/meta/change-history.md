@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.0 | 2026-12-15 | `FEAT.1`, `FEAT.3` | SwiftUI by platform: a pack that names its platforms is presented once per platform (SRC-32) |
 | 0.24.0 | 2026-12-14 | `FEAT.1`, `FEAT.2` | The packs of the roadmap page, and watch, vision and tv forms (SRC-31) |
 | 0.23.1 | 2026-12-14 | `FEAT.1`, `FEAT.3` | definition audit (#163): F-3 AC4 measurable, requires F-10/F-18 |
 | 0.23.0 | 2026-12-14 | `FEAT.1` | Retro pack for Sun NeWS (F-3.C13, AC8; SRC-30) |
