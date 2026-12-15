@@ -9,9 +9,10 @@
  * Pictures: `dither-1bit` and `dither-palette` keep the `<img>` and filter it through an SVG filter the
  * figure carries (an ordered 4 × 4 Bayer dither, then each channel reduced to the palette's levels: the
  * darkest and lightest palette colours for 1-bit, the palette's distinct channel values otherwise; a 1-bit
- * dither, or a palette of greys only, dithers the picture's grey). Each channel is dithered by the step between
- * its own levels, as if they were evenly spaced, so a channel with few levels gets a stronger pattern (#156);
- * `placeholder` replaces the picture by an outlined frame holding its label; `photo` changes nothing.
+ * dither, or a palette of greys only, dithers the picture's grey). Each channel's tone is first spread so that
+ * its levels lie at the starts of equal parts of the byte range, and the dither mixes the two levels around a
+ * tone in the proportion that keeps the tone, evenly spaced or not; a tone that is a level is drawn unmixed
+ * (#156, #162); `placeholder` replaces the picture by an outlined frame holding its label; `photo` changes nothing.
  */
 
 import { iconText, normalize } from "../icons.js";
@@ -20,21 +21,36 @@ import { esc } from "./util.js";
 
 export const IMAGERY = ["dither-1bit", "dither-palette", "placeholder", "photo"] as const;
 
-/** The 4 × 4 Bayer matrix as a tile of grey levels (level (v + 0.5) / 16), the dither's threshold map. */
+/** The 4 × 4 Bayer matrix: the threshold of each pixel of the dither's tile, in sixteenths. */
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
-function grey(v: number): string {
-  return Math.trunc((v + 0.5) * 16).toString(16).padStart(2, "0").repeat(3);
+/** The spacings, in bytes, of the spread's table (#162), coarsest first: the divisors of 255. */
+const GRIDS = [255, 85, 51, 17, 15, 5, 3, 1];
+
+/**
+ * The dither's 4 × 4 tile: per channel, the threshold of each pixel as a part of that channel's `width` (its
+ * levels' share of the byte range), `floor(width × (v + ½) / 16)`, so it never reaches the next level.
+ */
+export function tileUri(widths: number[]): string {
+  const colour = (v: number): string => widths.map((w) => Math.floor((w * (2 * v + 1)) / 32).toString(16).padStart(2, "0")).join("");
+  return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E"
+    + BAYER.map((v, i) => `%3Crect x='${i % 4}' y='${Math.trunc(i / 4)}' width='1' height='1' fill='%23${colour(v)}'/%3E`).join("")
+    + "%3C/svg%3E";
 }
 
-export const BAYER_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E"
-  + BAYER.map((v, i) => `%3Crect x='${i % 4}' y='${Math.trunc(i / 4)}' width='1' height='1' fill='%23${grey(v)}'/%3E`).join("")
-  + "%3C/svg%3E";
+/**
+ * The byte value `num / den` as thousandths of the full range, just above it, so that a browser's byte table,
+ * which truncates (Chromium) or rounds, gives back that byte: 0 and 255 exactly, else `floor(1000 × x / 255) + 1`.
+ */
+export function milli(num: number, den = 1): number {
+  if (num <= 0) return 0;
+  if (num >= 255 * den) return 1000;
+  return Math.floor((1000 * num) / (255 * den)) + 1;
+}
 
-/** A number for the filter's attributes: at most four decimals, no trailing zeros. */
-export function num(x: number): string {
-  const text = x.toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
-  return text === "" || text === "-0" ? "0" : text;
+/** Thousandths as the filter writes them: `0`, `1`, else `0.` and up to three digits. */
+function fraction(m: number): string {
+  return m >= 1000 ? "1" : m <= 0 ? "0" : `0.${String(m).padStart(3, "0")}`.replace(/0+$/, "");
 }
 
 /** The period palette of appearance `mode` as lower-case `#rrggbb`, or null (truecolor, none). */
@@ -59,7 +75,7 @@ function channels(colour: string): [number, number, number] {
   return [parseInt(colour.slice(1, 3), 16), parseInt(colour.slice(3, 5), 16), parseInt(colour.slice(5, 7), 16)];
 }
 
-/** Per channel (R, G, B), the output levels of the discrete transfer, as fractions of 255. */
+/** Per channel (R, G, B), the levels the picture is reduced to, as bytes. */
 function levels(palette: string[], kind: string): number[][] {
   const rgb = palette.length ? palette.map(channels) : [[0, 0, 0], [255, 255, 255]] as [number, number, number][];
   if (kind === "dither-1bit") {
@@ -67,48 +83,80 @@ function levels(palette: string[], kind: string): number[][] {
     const sorted = [...rgb].sort((a, b) => lum(a) - lum(b) || a[0]! - b[0]! || a[1]! - b[1]! || a[2]! - b[2]!);
     const dark = sorted[0]!;
     const light = sorted[sorted.length - 1]!;
-    return [0, 1, 2].map((i) => [dark[i]! / 255, light[i]! / 255]);
+    return [0, 1, 2].map((i) => [dark[i]!, light[i]!]);
   }
-  return [0, 1, 2].map((i) => [...new Set(rgb.map((c) => c[i]!))].sort((a, b) => a - b).map((v) => v / 255));
+  return [0, 1, 2].map((i) => [...new Set(rgb.map((c) => c[i]!))].sort((a, b) => a - b));
 }
 
 /**
- * The primitive scaling the Bayer tile per channel ("" where all channels share a step), and the largest step.
+ * The spread of one channel (#162): the byte positions of its levels in the picture's tone, `points`, placed at
+ * the starts of the discrete transfer's equal parts (part `k` of `n` starts at byte `ceil(255 k / n)`), and the
+ * table drawing the tone between them in a straight line, so that the dither, one part wide, mixes the two
+ * levels around a tone in the proportion that keeps the tone, and a tone that is a level lies at the start of
+ * its part and is drawn unmixed.
  *
- * The sum adds one amplitude to all channels, so it adds the largest step, and the tile's channels with more
- * levels are first drawn in towards the middle grey, which the sum leaves alone: `r × tile + (1 - r) / 2`
- * stays within 0 to 1, and the opaque tile has no premultiplied alpha to mind. A channel with one level shows
- * that level whatever is added, so it takes the largest step as it is.
+ * The table is the coarsest of `GRIDS` that a browser's byte table (linear between its entries, then truncated)
+ * reads back at every byte to within 1 of the exact spread, and to the byte at the levels; a level off the grid
+ * between two unequal gaps usually needs every byte. Returns the table's entries, in thousandths.
  */
-function stepsOf(lv: number[][]): [string, number] {
-  const counts = lv.map((l) => l.length);
-  const several = counts.filter((n) => n > 1);
-  const fewest = several.length ? Math.min(...several) : 2;
-  const step = 1 / (fewest - 1);
-  if (counts.every((n) => n === 1 || n === fewest)) return ["", step];
-  const rows = counts.map((n, i) => {
-    const scale = n > 1 ? (fewest - 1) / (n - 1) : 1;
-    return [...[0, 1, 2, 3].map((j) => (j === i ? num(scale) : "0")), num((1 - scale) / 2)].join(" ");
-  });
-  return [`<feColorMatrix in="tile" type="matrix" values="${[...rows, "0 0 0 1 0"].join(" ")}" result="steps"/>`, step];
+function spread(points: number[]): number[] {
+  const n = points.length;
+  const starts = points.map((_p, k) => Math.floor((255 * k + n - 1) / n));
+  const exact = (x: number): [number, number] => { // the spread at byte x, as a fraction
+    if (n === 1 || x <= points[0]!) return [starts[0]!, 1];
+    if (x >= points[n - 1]!) return [starts[n - 1]!, 1];
+    let k = 0;
+    while (k < n - 2 && points[k + 1]! <= x) k++;
+    const gap = points[k + 1]! - points[k]!;
+    return [starts[k]! * gap + (x - points[k]!) * (starts[k + 1]! - starts[k]!), gap];
+  };
+  for (const g of GRIDS) {
+    const entries = Array.from({ length: 255 / g + 1 }, (_v, j) => milli(...exact(j * g)));
+    let fits = true;
+    for (let i = 0; i < 256 && fits; i++) {
+      const [num, den] = exact(i);
+      const got = readTable(entries, g, i);
+      fits = points.includes(i) ? got * den === num : Math.abs(got * den - num) <= den;
+    }
+    if (fits) return entries;
+  }
+  throw new Error("a table of every byte is exact");
 }
 
-/** The `<filter>` drawing a picture as `kind` says with the colours of `palette`. */
+/** What a browser's byte table makes of byte `i`: linear between the entries `g` bytes apart, truncated. */
+function readTable(entries: number[], g: number, i: number): number {
+  const j = Math.floor(i / g);
+  const r = i % g;
+  if (j === entries.length - 1) return Math.floor((255 * entries[j]!) / 1000);
+  return Math.floor((255 * (g * entries[j]! + r * (entries[j + 1]! - entries[j]!))) / (1000 * g));
+}
+
+/**
+ * The `<filter>` drawing a picture as `kind` says with the colours of `palette` (C10, C12).
+ *
+ * Per channel of `n` levels: the picture's tone is spread over the byte range (`spread`), the tile adds a
+ * threshold below one part's width, `floor(255 / n)`, and the discrete transfer draws the level of the part the
+ * sum falls in. A 1-bit dither spreads the picture's grey from black to white over its two levels; a palette of
+ * greys only, the grey over its greys.
+ */
 export function filterSvg(fid: string, palette: string[] | null, kind: string): string {
   const lv = levels(palette ?? [], kind);
-  const [steps, step] = stepsOf(lv);
   const greysOnly = !!palette?.length && palette.every((c) => new Set(channels(c)).size === 1);
   const greyM = kind === "dither-1bit" || greysOnly
     ? '<feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 '
       + '0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>'
     : "";
   const src = greyM ? "src" : "SourceGraphic";
-  const funcs = ["R", "G", "B"].map((ch, i) => `<feFunc${ch} type="discrete" tableValues="${lv[i]!.map(num).join(" ")}"/>`).join("");
+  const tables = ["R", "G", "B"].map((ch, i) => {
+    const entries = spread(kind === "dither-1bit" ? [0, 255] : lv[i]!);
+    return `<feFunc${ch} type="table" tableValues="${entries.map(fraction).join(" ")}"/>`;
+  }).join("");
+  const funcs = ["R", "G", "B"].map((ch, i) => `<feFunc${ch} type="discrete" tableValues="${lv[i]!.map((v) => fraction(milli(v))).join(" ")}"/>`).join("");
   return `<filter id="${esc(fid)}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
-    + `<feImage href="${BAYER_URI}" x="0" y="0" width="4" height="4" result="bayer"/>`
-    + `<feTile in="bayer" result="tile"/>${steps}${greyM}`
-    + `<feComposite in="${src}" in2="${steps ? "steps" : "tile"}" operator="arithmetic" k1="0" k2="1" k3="${num(step)}" `
-    + `k4="${num(-step / 2)}" result="sum"/>`
+    + `<feImage href="${tileUri(lv.map((l) => Math.floor(255 / l.length)))}" x="0" y="0" width="4" height="4" result="bayer"/>`
+    + `<feTile in="bayer" result="tile"/>${greyM}`
+    + `<feComponentTransfer in="${src}" result="spread">${tables}</feComponentTransfer>`
+    + '<feComposite in="spread" in2="tile" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="sum"/>'
     + `<feComponentTransfer in="sum" result="reduced">${funcs}</feComponentTransfer>`
     + '<feComposite in="reduced" in2="SourceGraphic" operator="in"/></filter>';
 }

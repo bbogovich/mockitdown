@@ -6,7 +6,8 @@
 // is shown unfiltered unless `imagery` is `photo` (C3). Step 3: a segmented picker, a toggle, a search
 // field and a toast render as the pack's nearest controls (C5): radio buttons with no track, a check box
 // with no knob, a field with no magnifier, and a message box centred in the screen rather than floating.
-// Step 4: the dither of a picture, counted in the pixels, channel by channel (C10).
+// Step 4: the dither of a picture, counted in the pixels, channel by channel (C10). Step 5: the mean of a flat
+// patch keeps the picture's tone (C12).
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { open, renderPack } from "./gallery-helpers.mjs";
@@ -189,55 +190,98 @@ for (const [pack, period] of PERIOD) {
   });
 }
 
+/**
+ * Renders a picture of flat patches in `pack` and returns its pixels: `rows` of `columns` patches of 8 × 8
+ * pixels, `fill(column, row)` the colour of each, read back from a screenshot (the patches on whole pixels).
+ */
+async function patches(page, pack, columns, rows, fill) {
+  const fills = Array.from({ length: rows }, (_r, y) => Array.from({ length: columns }, (_c, x) => fill(x, y)));
+  const box = await page.evaluate(async ([id, cells]) => {
+    const rects = cells.flatMap((row, y) => row.map((rgb, x) =>
+      `<rect x="${x * 8}" y="${y * 8}" width="8" height="8" fill="rgb(${rgb})"/>`)).join("");
+    const w = cells[0].length * 8;
+    const h = cells.length * 8;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" shape-rendering="crispEdges">${rects}</svg>`;
+    const m = document.createElement("mockitdown-mockup");
+    m.setAttribute("pack", id);
+    m.setAttribute("device", "fit");
+    const script = document.createElement("script");
+    script.type = "text/mockitdown";
+    script.textContent = `Image("data:image/svg+xml;base64,${btoa(svg)}", alt: "Patches").frame(width: ${w}, height: ${h})`;
+    m.append(script);
+    m.style.cssText = "position:absolute;left:0;top:0;width:800px";
+    document.body.replaceChildren(m); // nothing else of the page is needed
+    await m.rendered;
+    const img = m.shadowRoot.querySelector("img");
+    await img.decode();
+    const r = img.getBoundingClientRect();
+    m.style.left = `${100 - r.x}px`; // the patches on whole pixels
+    m.style.top = `${100 - r.y}px`;
+    const at = img.getBoundingClientRect();
+    return { x: Math.round(at.x), y: Math.round(at.y), width: at.width, height: at.height };
+  }, [pack, fills]);
+  expect([box.width, box.height]).toEqual([columns * 8, rows * 8]);
+  const png = (await page.screenshot({ clip: box })).toString("base64");
+  /** Per patch, per channel, its 64 values. */
+  return page.evaluate(async ([data, columns, rows]) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${data}`;
+    await img.decode();
+    const canvas = Object.assign(document.createElement("canvas"), { width: img.width, height: img.height });
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    return Array.from({ length: rows }, (_r, y) => Array.from({ length: columns }, (_c, x) => {
+      const d = ctx.getImageData(x * 8, y * 8, 8, 8).data;
+      return [0, 1, 2].map((ch) => Array.from({ length: 64 }, (_v, k) => d[k * 4 + ch]));
+    }));
+  }, [png, columns, rows]);
+}
+
 // Step 4 (C10, #156): what the filter draws, counted in the pixels. A picture of flat patches, one value of one
 // channel each, is shown in the pack: between two levels a patch is a mix of both, in every channel alike.
 for (const [pack, counts] of [["news", [5, 9, 5]], ["amiga", [2, 4, 3]], ["win1", [4, 4, 4]]]) {
   test(`TC-1 step 4: ${pack} dithers each colour channel by its own step (C10)`, async ({ page }) => {
     const errors = await open(page, `#pack=${pack}`);
     const N = 64;
-    const box = await page.evaluate(async ([id, n]) => {
-      const rects = [0, 1, 2].flatMap((ch) => Array.from({ length: n }, (_, i) => {
-        const rgb = [0, 1, 2].map((c) => (c === ch ? Math.round((i + 0.5) * 255 / n) : 0));
-        return `<rect x="${i * 8}" y="${ch * 8}" width="8" height="8" fill="rgb(${rgb})"/>`;
-      })).join("");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n * 8}" height="24" shape-rendering="crispEdges">${rects}</svg>`;
-      const m = document.createElement("mockitdown-mockup");
-      m.setAttribute("pack", id);
-      m.setAttribute("device", "fit");
-      const script = document.createElement("script");
-      script.type = "text/mockitdown";
-      script.textContent = `Image("data:image/svg+xml;base64,${btoa(svg)}", alt: "Patches").frame(width: ${n * 8}, height: 24)`;
-      m.append(script);
-      m.style.cssText = "position:absolute;left:0;top:0;width:800px";
-      document.body.replaceChildren(m); // nothing else of the page is needed
-      await m.rendered;
-      const img = m.shadowRoot.querySelector("img");
-      await img.decode();
-      const r = img.getBoundingClientRect();
-      m.style.left = `${100 - r.x}px`; // the patches on whole pixels
-      m.style.top = `${100 - r.y}px`;
-      const at = img.getBoundingClientRect();
-      return { x: Math.round(at.x), y: Math.round(at.y), width: at.width, height: at.height };
-    }, [pack, N]);
-    expect([box.width, box.height]).toEqual([N * 8, 24]);
-    const png = (await page.screenshot({ clip: box })).toString("base64");
-    const patches = await page.evaluate(async ([data, n]) => {
-      const img = new Image();
-      img.src = `data:image/png;base64,${data}`;
-      await img.decode();
-      const canvas = Object.assign(document.createElement("canvas"), { width: img.width, height: img.height });
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0);
-      return [0, 1, 2].map((ch) => Array.from({ length: n }, (_, i) => {
-        const d = ctx.getImageData(i * 8, ch * 8, 8, 8).data;
-        return [...new Set(Array.from({ length: 64 }, (_v, k) => d[k * 4 + ch]))];
-      }));
-    }, [png, N]);
-    patches.forEach((values, ch) => {
+    const cells = await patches(page, pack, N, 3, (i, ch) => [0, 1, 2].map((c) => (c === ch ? Math.round((i + 0.5) * 255 / N) : 0)));
+    cells.forEach((row, ch) => {
+      const values = row.map((cell) => [...new Set(cell[ch])]);
       expect(new Set(values.flat()).size, `${"RGB"[ch]} levels`).toBe(counts[ch]);
       const mixed = values.filter((v) => v.length > 1).length / N;
       expect(mixed, `${"RGB"[ch]}: the share of values drawn as a mix`).toBeGreaterThan(0.75);
     });
+    expect(errors).toEqual([]);
+  });
+}
+
+// Step 5 (C12, #162): the mean of a flat patch keeps the picture's tone. Every tone of each channel, 0 to 255, is
+// a patch (the other channels 0); its 64 pixels hold every threshold of the tile four times. The mean is within a
+// sixteenth of the gap between the two levels around the tone, plus 2 (of 255), and a tone that is a level is
+// drawn as that level alone, evenly spaced (win1), unevenly (win95) or nearly (news).
+for (const pack of ["win1", "win95", "news"]) {
+  test(`TC-1 step 5: ${pack} keeps the mean tone of each channel (C12)`, async ({ page }) => {
+    const errors = await open(page, `#pack=${pack}`);
+    const { period } = JSON.parse(readFileSync(new URL(`${pack}/pack.json`, PACKS_DIR), "utf8"));
+    const palette = (Array.isArray(period.palette) ? period.palette : period.palette.light).map((c) => c.toLowerCase());
+    const levels = [0, 1, 2].map((ch) => [...new Set(palette.map((c) => parseInt(c.slice(1 + 2 * ch, 3 + 2 * ch), 16)))]
+      .sort((a, b) => a - b));
+    const cells = await patches(page, pack, 32, 24, (x, y) => {
+      const ch = Math.floor(y / 8);
+      const tone = (y % 8) * 32 + x;
+      return [0, 1, 2].map((c) => (c === ch ? tone : 0));
+    });
+    cells.forEach((row, y) => row.forEach((cell, x) => {
+      const ch = Math.floor(y / 8);
+      const tone = (y % 8) * 32 + x;
+      const lv = levels[ch];
+      const values = cell[ch];
+      expect(values.every((v) => lv.includes(v)), `${"RGB"[ch]} ${tone}: only the channel's levels`).toBe(true);
+      if (lv.includes(tone)) expect(new Set(values), `${"RGB"[ch]} ${tone}: a level unmixed`).toEqual(new Set([tone]));
+      const lo = Math.max(...lv.filter((v) => v <= tone));
+      const hi = Math.min(...lv.filter((v) => v >= tone));
+      const mean = values.reduce((a, b) => a + b, 0) / 64;
+      expect(Math.abs(mean - tone), `${"RGB"[ch]} ${tone}: the mean ${mean}`).toBeLessThanOrEqual((hi - lo) / 16 + 2);
+    }));
     expect(errors).toEqual([]);
   });
 }

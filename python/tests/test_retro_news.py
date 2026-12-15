@@ -122,8 +122,8 @@ class NewsPackTests(RetroPackChecks, unittest.TestCase):
     def test_pictures_are_reduced_to_the_palette(self):  # C11, R-PACK-031.C10: the levels of each channel
         html = self._html('Image("data:image/gif;base64,R0lGODlhAQABAAAAACw=", alt: "Harbour")')
         self.assertIn('data-imagery="dither-palette">', html)
-        five = " ".join(("0", "0.2471", "0.498", "0.749", "1"))
-        nine = " ".join(("0", "0.1216", "0.2471", "0.3725", "0.498", "0.6235", "0.749", "0.8745", "1"))
+        five = " ".join(("0", "0.248", "0.499", "0.75", "1"))
+        nine = " ".join(("0", "0.122", "0.248", "0.373", "0.499", "0.624", "0.75", "0.875", "1"))
         for channel, levels in (("R", five), ("G", nine), ("B", five)):
             self.assertIn(f'<feFunc{channel} type="discrete" tableValues="{levels}"/>', html)
 

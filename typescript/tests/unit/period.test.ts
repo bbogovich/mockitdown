@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { filterSvg, num } from "../../dist/core/render/period.js";
+import { filterSvg, milli } from "../../dist/core/render/period.js";
 import { REPO, setup } from "./helpers.js";
 
 const core = setup();
@@ -92,8 +92,10 @@ test("C3: 1-bit dither imagery", () => {
   assert.ok(html.includes(' data-period="true" data-imagery="dither-1bit"><svg class="mkd-imagery" aria-hidden="true" '
     + 'focusable="false" width="0" height="0"><filter id="mkd-imagery-period-b-light"'));
   assert.ok(html.includes('<feColorMatrix in="SourceGraphic" type="matrix"'));
-  assert.ok(html.includes('k3="1" k4="-0.5"'));
-  for (const ch of "RGB") assert.ok(html.includes(`<feFunc${ch} type="discrete" tableValues="0 1"/>`), ch);
+  for (const ch of "RGB") {
+    assert.ok(html.includes(`<feFunc${ch} type="table" tableValues="0 0.502"/>`), ch);
+    assert.ok(html.includes(`<feFunc${ch} type="discrete" tableValues="0 1"/>`), ch);
+  }
   assert.ok(screen(html).includes('<img class="mkd-image" data-el="Image"'));
 });
 
@@ -102,8 +104,8 @@ test("C3: palette dither imagery in win1", () => {
   assert.ok(html.includes('data-imagery="dither-palette">'));
   assert.ok(html.includes('<filter id="mkd-imagery-win1-light"'));
   assert.ok(html.includes('<filter id="mkd-imagery-win1-dark"'));
-  assert.ok(html.includes('k3="0.3333" k4="-0.1667"'));
-  assert.ok(html.includes('<feFuncG type="discrete" tableValues="0 0.3333 0.6667 1"/>'));
+  assert.ok(html.includes('<feFuncG type="table" tableValues="0 0.753"/>'));
+  assert.ok(html.includes('<feFuncG type="discrete" tableValues="0 0.334 0.667 1"/>'));
   assert.ok(!html.includes("feColorMatrix"));
 });
 
@@ -112,8 +114,8 @@ test("C3, C10: a palette of greys only dithers the grey picture", () => {
   assert.ok(html.includes('data-imagery="dither-palette">'));
   assert.ok(html.includes('<feTile in="bayer" result="tile"/><feColorMatrix in="SourceGraphic" type="matrix" values="0.299 '
     + '0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>'
-    + '<feComposite in="src" in2="tile" operator="arithmetic" k1="0" k2="1" k3="0.3333" k4="-0.1667"'));
-  for (const ch of "RGB") assert.ok(html.includes(`<feFunc${ch} type="discrete" tableValues="0 0.3333 0.6667 1"/>`), ch);
+    + '<feComponentTransfer in="src" result="spread">'));
+  for (const ch of "RGB") assert.ok(html.includes(`<feFunc${ch} type="discrete" tableValues="0 0.334 0.667 1"/>`), ch);
 });
 
 test("C3: photo imagery", () => {
@@ -137,67 +139,122 @@ test("the pack's stylesheet names the picture filter of each appearance", () => 
   assert.ok(!core.tokenCss(core.registry.get("base")).includes("--mkd-imagery"));
 });
 
-// Each channel is dithered by the step between its own levels (C10, #156): DitherAmplitudeTests of test_period.py.
-const steps = (svg: string): string | null => /<feColorMatrix in="tile" type="matrix" values="([^"]+)" result="steps"\/>/.exec(svg)?.[1] ?? null;
-const sum = (svg: string): string => /<feComposite (in="\S+" in2="\S+") operator="arithmetic" k1="0" k2="1" (k3="\S+" k4="\S+")/.exec(svg)!.slice(1).join(" ");
+// The dither keeps the picture's tone, its levels evenly spaced or not (C10, C12, #156, #162): DitherToneTests of
+// test_period.py. The markup is read back as Chromium draws it: the spread table linear between its entries and
+// truncated to a byte, the tile's thresholds added, the discrete part floor(byte × n / 255) and its level truncated.
+type Channel = [number[], (i: number) => number[]];
+function draw(svg: string): Channel[] {
+  const list = (re: RegExp): number[][] => [...svg.matchAll(re)].map((m) => m[1]!.split(" ").map(Number));
+  const tables = list(/type="table" tableValues="([^"]+)"/g);
+  const levels = list(/type="discrete" tableValues="([^"]+)"/g);
+  const fills = [...svg.matchAll(/fill='%23([0-9a-f]{6})'/g)].map((m) => m[1]!);
+  assert.equal(tables.length, 3);
+  assert.equal(fills.length, 16);
+  return [0, 1, 2].map((ch) => {
+    const table = tables[ch]!;
+    const lv = levels[ch]!;
+    const tile = fills.map((f) => parseInt(f.slice(2 * ch, 2 * ch + 2), 16));
+    const spread = (i: number): number => {
+      const m = table.length;
+      const c = i / 255;
+      const k = Math.min(Math.trunc(c * (m - 1)), m - 1);
+      const v1 = table[k]!;
+      const v2 = table[Math.min(k + 1, m - 1)]!;
+      return Math.max(0, Math.min(255, Math.trunc(255 * (v1 + (c * (m - 1) - k) * (v2 - v1)))));
+    };
+    return [lv.map((v) => Math.trunc(255 * v)), (i: number) => tile.map((t) =>
+      Math.trunc(255 * lv[Math.min(Math.floor((Math.min(255, spread(i) + t) * lv.length) / 255), lv.length - 1)]!))];
+  });
+}
 
-test("C10: a palette with uneven numbers of levels scales the tile per channel", () => {
-  const svg = filterSvg("f", ["#000000", "#ff5580", "#ffaaff", "#00ff80"], "dither-palette"); // 2, 4 and 3 levels
-  assert.equal(steps(svg), "1 0 0 0 0 0 0.3333 0 0 0.3333 0 0 0.5 0 0.25 0 0 0 1 0");
-  assert.equal(sum(svg), 'in="SourceGraphic" in2="steps" k3="1" k4="-0.5"');
-  assert.equal(svg.split("feColorMatrix").length, 2);
-});
+/** Every level drawn unmixed; every tone's mean within gap / part + slack of the tone. */
+function assertToneKept(svg: string, slack: number, part: number, oneBit = false, label = ""): void {
+  draw(svg).forEach(([lv, values], ch) => {
+    for (let i = 0; i < 256; i++) {
+      const v = values(i);
+      assert.ok(v.every((x) => lv.includes(x)), `${label} ${"RGB"[ch]} ${i}: only levels`);
+      const mean = v.reduce((a, b) => a + b, 0) / 16;
+      let lo: number, hi: number, tone: number;
+      if (oneBit) {
+        [lo, hi] = [lv[0]!, lv[lv.length - 1]!];
+        tone = lo + (i / 255) * (hi - lo);
+      } else {
+        tone = Math.min(Math.max(i, lv[0]!), lv[lv.length - 1]!);
+        lo = Math.max(...lv.filter((x) => x <= tone));
+        hi = Math.min(...lv.filter((x) => x >= tone));
+        if (lv.includes(i)) assert.deepEqual(new Set(v), new Set([i]), `${label} ${"RGB"[ch]} level ${i} unmixed`);
+      }
+      assert.ok(Math.abs(mean - tone) <= (hi - lo) / part + slack, `${label} ${"RGB"[ch]} tone ${i}: ${mean}`);
+    }
+  });
+}
 
-test("C10: every shipped dither adds each channel's own step, centred on the picture's value", () => {
+test("C12: every shipped dither keeps the picture's tone", () => {
   const packs = join(REPO, "shared", "packs");
-  const uneven = new Set<string>();
+  const seen = new Set<string>();
   for (const id of readdirSync(packs).sort()) {
     const file = join(packs, id, "pack.json");
     if (!existsSync(file)) continue;
     const { period } = JSON.parse(readFileSync(file, "utf8"));
     if (!period || !period.imagery.startsWith("dither")) continue;
+    seen.add(id);
     for (const mode of ["light", "dark"]) {
       const palette = Array.isArray(period.palette) ? period.palette : period.palette[mode];
       const svg = filterSvg("f", palette.map((c: string) => c.toLowerCase()), period.imagery);
-      const counts = [...svg.matchAll(/tableValues="([^"]+)"/g)].map((m) => m[1]!.split(" ").length);
-      const m = steps(svg);
-      const v = m ? m.split(" ").map(Number) : [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
-      const [k3, k4] = /k3="(\S+)" k4="(\S+)"/.exec(svg)!.slice(1).map(Number) as [number, number];
-      counts.forEach((n, i) => {
-        const r = v[6 * i]!;
-        assert.ok(Math.abs(k3 * r - 1 / (n - 1)) < 2e-4, `${id} ${mode} ${"RGB"[i]} amplitude`);
-        assert.ok(Math.abs(k3 * (r / 2 + v[5 * i + 4]!) + k4) < 2e-4, `${id} ${mode} ${"RGB"[i]} middle`);
-      });
-      assert.equal(m !== null, new Set(counts).size > 1, `${id} ${mode}`);
-      if (m) uneven.add(id);
+      assertToneKept(svg, 2, ["win1", "win95", "news"].includes(id) ? 16 : 8, period.imagery === "dither-1bit", `${id} ${mode}`);
     }
   }
-  assert.deepEqual([...uneven], ["amiga", "cde", "gsos", "news", "riscos", "win95"]);
+  for (const id of ["win1", "win95", "news", "cde", "amiga", "mac-classic", "nextstep"]) assert.ok(seen.has(id), id);
 });
 
-test("C10: the same number of levels in every channel, greys and 1-bit keep one amplitude", () => {
-  for (const [palette, kind, expected] of [
-    [["#000000", "#808080", "#ffff00", "#0000ff"], "dither-palette", 'in="SourceGraphic" in2="tile" k3="0.5" k4="-0.25"'],
-    [["#000000", "#555555", "#aaaaaa", "#ffffff"], "dither-palette", 'in="src" in2="tile" k3="0.3333" k4="-0.1667"'],
-    [["#000000", "#ff5580", "#ffaaff", "#ffffff"], "dither-1bit", 'in="src" in2="tile" k3="1" k4="-0.5"'],
-  ] as [string[], string, string][]) {
-    const svg = filterSvg("f", palette, kind);
-    assert.equal(steps(svg), null);
-    assert.equal(sum(svg), expected);
+test("C12: uneven levels mix the two around a tone", () => {
+  const svg = filterSvg("f", ["#000000", "#800000", "#a00000", "#a60000", "#c00000", "#ff0000"], "dither-palette");
+  assertToneKept(svg, 1, 16);
+  const [lv, values] = draw(svg)[0]!;
+  assert.deepEqual(lv, [0, 128, 160, 166, 192, 255]);
+  const sorted = (i: number): number[] => values(i).sort((a, b) => a - b);
+  assert.deepEqual(sorted(144), [...Array(8).fill(128), ...Array(8).fill(160)]);
+  assert.deepEqual(sorted(163), [...Array(8).fill(160), ...Array(8).fill(166)]);
+  assert.deepEqual(sorted(64), [...Array(8).fill(0), ...Array(8).fill(128)]);
+});
+
+test("C12: even levels spread in one straight line", () => {
+  const svg = filterSvg("f", ["#000000", "#555555", "#aaaaaa", "#ffffff", "#550000"], "dither-palette");
+  for (const ch of "RGB") {
+    assert.ok(svg.includes(`<feFunc${ch} type="table" tableValues="0 0.753"/>`), ch);
+    assert.ok(svg.includes(`<feFunc${ch} type="discrete" tableValues="0 0.334 0.667 1"/>`), ch);
   }
+  assert.ok(svg.includes('<feComponentTransfer in="SourceGraphic" result="spread">'));
+  assert.ok(svg.includes('<feComposite in="spread" in2="tile" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="sum"/>'));
+  assertToneKept(svg, 1, 16);
 });
 
-test("C10: a channel with one level shows it whatever is added", () => {
-  const svg = filterSvg("f", ["#400000", "#4080ff", "#40ff80"], "dither-palette");
-  assert.equal(steps(svg), null);
-  assert.equal(sum(svg), 'in="SourceGraphic" in2="tile" k3="0.5" k4="-0.25"');
+test("C12: a 1-bit dither, and a channel of one level", () => {
+  let svg = filterSvg("f", ["#000000", "#ff5580", "#ffaaff", "#ffffff"], "dither-1bit");
+  for (const ch of "RGB") {
+    assert.ok(svg.includes(`<feFunc${ch} type="table" tableValues="0 0.502"/>`), ch);
+    assert.ok(svg.includes(`<feFunc${ch} type="discrete" tableValues="0 1"/>`), ch);
+  }
+  assertToneKept(svg, 2, 16, true);
+  svg = filterSvg("f", ["#400000", "#4080ff", "#40ff80"], "dither-palette");
   assert.ok(svg.includes('<feFuncR type="discrete" tableValues="0.251"/>'));
-  assert.equal(sum(filterSvg("f", ["#336699"], "dither-palette")), 'in="SourceGraphic" in2="tile" k3="1" k4="-0.5"');
-  assert.equal(steps(filterSvg("f", ["#400000", "#4080ff", "#40ffff"], "dither-palette")),
-    "1 0 0 0 0 0 0.5 0 0 0.25 0 0 1 0 0 0 0 0 1 0");
+  const [, values] = draw(svg)[0]!;
+  assert.deepEqual(new Set(Array.from({ length: 256 }, (_v, i) => values(i)).flat()), new Set([64]));
 });
 
-test("the filter's numbers round half away from zero", () => {
-  assert.deepEqual([0.03125, -0.03125, 0.09375, 1 / 3, 0.5, -0.00001, 1].map(num),
-    ["0.0313", "-0.0313", "0.0938", "0.3333", "0.5", "0", "1"]);
+test("C12: the spread's table is as coarse as it can be", () => {
+  const sizes = (palette: string[]): number[] =>
+    [...filterSvg("f", palette, "dither-palette").matchAll(/type="table" tableValues="([^"]+)"/g)].map((m) => m[1]!.split(" ").length);
+  assert.deepEqual(sizes(["#000000", "#555555", "#aaaaaa", "#ffffff"]), [2, 2, 2]);
+  assert.deepEqual(sizes(["#000000", "#118855", "#22ffaa", "#33ffff"]), [6, 16, 2]);
+  assert.deepEqual(sizes(["#000000", "#80a0a6", "#c0c0c0", "#ffffff"]), [52, 256, 256]);
+});
+
+test("C12: levels are written to read back exactly, truncated or rounded", () => {
+  for (let v = 0; v < 256; v++) {
+    const x = Number(filterSvg("f", [`#${v.toString(16).padStart(2, "0")}0000`], "dither-palette")
+      .match(/<feFuncR type="discrete" tableValues="([^"]+)"/)![1]);
+    assert.deepEqual([Math.trunc(255 * x), Math.round(255 * x)], [v, v]);
+  }
+  assert.deepEqual([0, 1, 85, 128, 192, 255].map((v) => milli(v)), [0, 4, 334, 502, 753, 1000]);
 });

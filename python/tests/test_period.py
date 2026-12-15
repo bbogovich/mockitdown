@@ -179,8 +179,8 @@ class PeriodRenderingTests(unittest.TestCase):
         self.assertIn(' data-period="true" data-imagery="dither-1bit"><svg class="mkd-imagery" aria-hidden="true" '
                       'focusable="false" width="0" height="0"><filter id="mkd-imagery-period-b-light"', html)
         self.assertIn('<feColorMatrix in="SourceGraphic" type="matrix"', html)
-        self.assertIn('k3="1" k4="-0.5"', html)
         for ch in "RGB":
+            self.assertIn(f'<feFunc{ch} type="table" tableValues="0 0.502"/>', html)
             self.assertIn(f'<feFunc{ch} type="discrete" tableValues="0 1"/>', html)
         self.assertIn('<img class="mkd-image" data-el="Image"', screen(html))
 
@@ -189,8 +189,8 @@ class PeriodRenderingTests(unittest.TestCase):
         self.assertIn('data-imagery="dither-palette">', html)
         self.assertIn('<filter id="mkd-imagery-win1-light"', html)
         self.assertIn('<filter id="mkd-imagery-win1-dark"', html)
-        self.assertIn('k3="0.3333" k4="-0.1667"', html)
-        self.assertIn('<feFuncG type="discrete" tableValues="0 0.3333 0.6667 1"/>', html)
+        self.assertIn('<feFuncG type="table" tableValues="0 0.753"/>', html)
+        self.assertIn('<feFuncG type="discrete" tableValues="0 0.334 0.667 1"/>', html)
         self.assertNotIn("feColorMatrix", html)
 
     def test_grey_palette_dithers_the_grey_picture(self):  # C3, C10: a palette of greys only shows no colour
@@ -198,10 +198,9 @@ class PeriodRenderingTests(unittest.TestCase):
         self.assertIn('data-imagery="dither-palette">', html)
         self.assertIn('<feTile in="bayer" result="tile"/><feColorMatrix in="SourceGraphic" type="matrix" values="0.299 '
                       '0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>'
-                      '<feComposite in="src" in2="tile" operator="arithmetic" k1="0" k2="1" k3="0.3333" k4="-0.1667"',
-                      html)
+                      '<feComponentTransfer in="src" result="spread">', html)
         for ch in "RGB":
-            self.assertIn(f'<feFunc{ch} type="discrete" tableValues="0 0.3333 0.6667 1"/>', html)
+            self.assertIn(f'<feFunc{ch} type="discrete" tableValues="0 0.334 0.667 1"/>', html)
 
     def test_photo_imagery(self):  # C3
         html = self.render(f'Image("{PICTURE}", alt: "Harbour")', "period-c")
@@ -225,11 +224,13 @@ class PeriodRenderingTests(unittest.TestCase):
         self.assertNotIn("--mkd-imagery", token_css(registry().get("base")))
 
 
-class DitherAmplitudeTests(unittest.TestCase):
-    """C10: each channel is dithered by the step between its own levels (#156)."""
+class DitherToneTests(unittest.TestCase):
+    """C10, C12: the dither keeps the picture's tone, its levels evenly spaced or not (#156, #162).
 
-    GREY = ('<feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 '
-            '0.299 0.587 0.114 0 0 0 0 0 1 0" result="src"/>')
+    The filter's markup is read back as Chromium draws it: the spread table linear between its entries and
+    truncated to a byte, the tile's thresholds added, the discrete transfer's part ``floor(byte × n / 255)`` and
+    its level truncated to a byte. A flat tone is the mean of the 16 pixels of the tile.
+    """
 
     @staticmethod
     def filter(palette, kind="dither-palette"):
@@ -237,76 +238,104 @@ class DitherAmplitudeTests(unittest.TestCase):
         return filter_svg("f", palette, kind)
 
     @staticmethod
-    def one_step(src: str, k3: str, k4: str, levels: str, grey: str = "") -> str:
-        """The filter adding one amplitude to all channels, every channel with the same levels."""
-        from mockitdown.render.period import BAYER_URI
-        funcs = "".join(f'<feFunc{ch} type="discrete" tableValues="{levels}"/>' for ch in "RGB")
-        return ('<filter id="f" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">'
-                f'<feImage href="{BAYER_URI}" x="0" y="0" width="4" height="4" result="bayer"/>'
-                f'<feTile in="bayer" result="tile"/>{grey}'
-                f'<feComposite in="{src}" in2="tile" operator="arithmetic" k1="0" k2="1" k3="{k3}" k4="{k4}" '
-                f'result="sum"/><feComponentTransfer in="sum" result="reduced">{funcs}</feComponentTransfer>'
-                '<feComposite in="reduced" in2="SourceGraphic" operator="in"/></filter>')
+    def draw(svg: str) -> list:
+        """Per channel: the levels, and a function from a tone (0-255) to the 16 values the tile draws for it."""
+        tables = [[float(x) for x in t.split()] for t in re.findall(r'type="table" tableValues="([^"]+)"', svg)]
+        levels = [[float(x) for x in t.split()] for t in re.findall(r'type="discrete" tableValues="([^"]+)"', svg)]
+        tile = [[int(c[2 * i:2 * i + 2], 16) for c in re.findall(r"fill='%23([0-9a-f]{6})'", svg)] for i in range(3)]
+        assert len(tables) == len(levels) == 3 and all(len(t) == 16 for t in tile)
 
-    @staticmethod
-    def added(svg: str) -> list[tuple[float, float]]:
-        """Per channel, what the filter adds to the picture: the amplitude, and the sum at the tile's middle."""
-        k3, k4 = (float(x) for x in re.search(r'k3="([^"]+)" k4="([^"]+)"', svg).groups())
-        m = re.search(r'<feColorMatrix in="tile" type="matrix" values="([^"]+)"', svg)
-        v = [float(x) for x in m.group(1).split()] if m else [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]
-        return [(k3 * v[6 * i], k3 * (v[6 * i] / 2 + v[5 * i + 4]) + k4) for i in range(3)]
+        def channel(table, lv, thresholds):
+            def spread(i: int) -> int:
+                m, c = len(table), i / 255
+                k = min(int(c * (m - 1)), m - 1)
+                v1, v2 = table[k], table[min(k + 1, m - 1)]
+                return max(0, min(255, int(255 * (v1 + (c * (m - 1) - k) * (v2 - v1)))))
+            return [int(255 * v) for v in lv], lambda i: [
+                int(255 * lv[min(min(255, spread(i) + t) * len(lv) // 255, len(lv) - 1)]) for t in thresholds]
+        return [channel(*parts) for parts in zip(tables, levels, tile, strict=True)]
 
-    def test_uneven_palette(self):
-        red2_green4_blue3 = ["#000000", "#ff5580", "#ffaaff", "#00ff80"]
-        svg = self.filter(red2_green4_blue3)
-        self.assertIn('<feTile in="bayer" result="tile"/><feColorMatrix in="tile" type="matrix" '
-                      'values="1 0 0 0 0 0 0.3333 0 0 0.3333 0 0 0.5 0 0.25 0 0 0 1 0" result="steps"/>'
-                      '<feComposite in="SourceGraphic" in2="steps" operator="arithmetic" k1="0" k2="1" k3="1" k4="-0.5"',
-                      svg)
-        self.assertEqual(svg.count("feColorMatrix"), 1)
+    def assert_tone_kept(self, svg: str, slack: float, part: int, one_bit: bool = False) -> None:
+        """Every level drawn unmixed; every tone's mean within ``gap / part + slack`` of the tone, ``gap`` the
+        distance between the two levels around it (a 1-bit dither spreads 0-255 over its two levels)."""
+        for ch, (lv, draw) in enumerate(self.draw(svg)):
+            for i in range(256):
+                values = draw(i)
+                self.assertLessEqual(set(values), set(lv))
+                mean = sum(values) / 16
+                if one_bit:
+                    lo, hi = lv[0], lv[-1]
+                    tone = lo + i / 255 * (hi - lo)
+                else:
+                    tone = min(max(i, lv[0]), lv[-1])
+                    lo, hi = max(v for v in lv if v <= tone), min(v for v in lv if v >= tone)
+                    if i in lv:
+                        self.assertEqual(set(values), {i}, f"{'RGB'[ch]} level {i} drawn unmixed")
+                self.assertLessEqual(abs(mean - tone), (hi - lo) / part + slack, f"{'RGB'[ch]} tone {i}")
 
-    def test_every_shipped_dither(self):
+    def test_every_shipped_dither_keeps_the_tone(self):
         from mockitdown.render.period import filter_svg, imagery, palette_for
-        uneven = set()
+        packs = set()
         for f in sorted(PACKS.glob("*/pack.json")):
             period = json.loads(f.read_text(encoding="utf-8")).get("period")
             kind = imagery(period)
             if not kind.startswith("dither"):
                 continue
+            packs.add(f.parent.name)
+            close = f.parent.name in ("win1", "win95", "news")
             for mode in ("light", "dark"):
                 with self.subTest(pack=f.parent.name, mode=mode):
                     svg = filter_svg("f", palette_for(period, mode), kind)
-                    counts = [len(t.split()) for t in re.findall(r'tableValues="([^"]+)"', svg)]
-                    for n, (amplitude, middle) in zip(counts, self.added(svg), strict=True):
-                        self.assertAlmostEqual(amplitude, 1 / (n - 1), delta=2e-4)
-                        self.assertAlmostEqual(middle, 0, delta=2e-4)
-                    self.assertEqual(len(set(counts)) > 1, 'result="steps"' in svg)
-                    if len(set(counts)) > 1:
-                        uneven.add(f.parent.name)
-        self.assertEqual(uneven, {"amiga", "cde", "gsos", "news", "riscos", "win95"})
+                    # the issue's three within a sixteenth of the gap; all, cde's narrow parts too, within an eighth
+                    self.assert_tone_kept(svg, 2, 16 if close else 8, kind == "dither-1bit")
+        self.assertLessEqual({"win1", "win95", "news", "cde", "amiga", "mac-classic", "nextstep"}, packs)
 
-    def test_even_palettes_keep_one_amplitude(self):
-        self.assertEqual(self.filter(["#000000", "#808080", "#ffff00", "#0000ff"]),
-                         self.one_step("SourceGraphic", "0.5", "-0.25", "0 0.502 1"))
-        self.assertEqual(self.filter(["#000000", "#555555", "#aaaaaa", "#ffffff"]),
-                         self.one_step("src", "0.3333", "-0.1667", "0 0.3333 0.6667 1", self.GREY))
-        # a 1-bit dither has two levels per channel, however many the palette has
-        self.assertEqual(self.filter(["#000000", "#ff5580", "#ffaaff", "#ffffff"], "dither-1bit"),
-                         self.one_step("src", "1", "-0.5", "0 1", self.GREY))
+    def test_uneven_levels(self):  # win95's reds: 0, 128, 160, 166, 192, 255; a tone between two is a mix of both
+        red = ["#000000", "#800000", "#a00000", "#a60000", "#c00000", "#ff0000"]
+        svg = self.filter(red)
+        self.assert_tone_kept(svg, 1, 16)
+        (lv, draw), *_ = self.draw(svg)
+        self.assertEqual(lv, [0, 128, 160, 166, 192, 255])
+        self.assertEqual(sorted(draw(144)), [128] * 8 + [160] * 8)
+        self.assertEqual(sorted(draw(163)), [160] * 8 + [166] * 8)
+        self.assertEqual(sorted(draw(64)), [0] * 8 + [128] * 8)
 
-    def test_one_level_in_a_channel(self):  # it shows that level whatever is added to it
-        svg = self.filter(["#400000", "#4080ff", "#40ff80"])
-        self.assertNotIn("feColorMatrix", svg)
-        self.assertIn('k3="0.5" k4="-0.25"', svg)
+    def test_even_levels(self):  # win1's 0, 85, 170, 255: the spread is one straight line, two entries
+        svg = self.filter(["#000000", "#555555", "#aaaaaa", "#ffffff", "#550000"])
+        for ch in "RGB":
+            self.assertIn(f'<feFunc{ch} type="table" tableValues="0 0.753"/>', svg)
+            self.assertIn(f'<feFunc{ch} type="discrete" tableValues="0 0.334 0.667 1"/>', svg)
+        self.assertIn('<feComponentTransfer in="SourceGraphic" result="spread">', svg)
+        self.assertIn('<feComposite in="spread" in2="tile" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" '
+                      'result="sum"/>', svg)
+        self.assert_tone_kept(svg, 1, 16)
+
+    def test_one_bit_and_one_level(self):
+        svg = self.filter(["#000000", "#ff5580", "#ffaaff", "#ffffff"], "dither-1bit")
+        for ch in "RGB":
+            self.assertIn(f'<feFunc{ch} type="table" tableValues="0 0.502"/>', svg)
+            self.assertIn(f'<feFunc{ch} type="discrete" tableValues="0 1"/>', svg)
+        self.assert_tone_kept(svg, 2, 16, one_bit=True)
+        svg = self.filter(["#400000", "#4080ff", "#40ff80"])  # one red level: it is drawn whatever the tone
         self.assertIn('<feFuncR type="discrete" tableValues="0.251"/>', svg)
-        self.assertIn('k3="1" k4="-0.5"', self.filter(["#336699"]))
-        mixed = self.filter(["#400000", "#4080ff", "#40ffff"])  # 1, 3 and 2 levels
-        self.assertIn('values="1 0 0 0 0 0 0.5 0 0 0.25 0 0 1 0 0 0 0 0 1 0"', mixed)
+        (lv, draw), *_ = self.draw(svg)
+        self.assertEqual({v for i in range(256) for v in draw(i)}, {64})
 
-    def test_numbers_round_as_in_typescript(self):  # half away from zero, as Number.prototype.toFixed
-        from mockitdown.render.period import num
-        self.assertEqual([num(x) for x in (0.03125, -0.03125, 0.09375, 1 / 3, 0.5, -0.00001, 1)],
-                         ["0.0313", "-0.0313", "0.0938", "0.3333", "0.5", "0", "1"])
+    def test_the_table_is_as_coarse_as_it_can_be(self):  # a level off the grid between unequal gaps needs every byte
+        def sizes(palette):
+            return [len(t.split()) for t in re.findall(r'type="table" tableValues="([^"]+)"', self.filter(palette))]
+        self.assertEqual(sizes(["#000000", "#555555", "#aaaaaa", "#ffffff"]), [2, 2, 2])
+        self.assertEqual(sizes(["#000000", "#118855", "#22ffaa", "#33ffff"]), [6, 16, 2])
+        # win31's reds (0, 128, 192, 255), then levels a few bytes apart (160, 166; 160, 166, 192)
+        self.assertEqual(sizes(["#000000", "#80a0a6", "#c0c0c0", "#ffffff"]), [52, 256, 256])
+
+    def test_levels_are_written_to_read_back_exactly(self):  # a byte table truncates (Chromium) or rounds
+        from mockitdown.render.period import _fraction, milli
+        for v in range(256):
+            x = float(_fraction(milli(v)))
+            self.assertEqual((int(255 * x), round(255 * x)), (v, v))
+        self.assertEqual([_fraction(milli(v)) for v in (0, 1, 85, 128, 192, 255)],
+                         ["0", "0.004", "0.334", "0.502", "0.753", "1"])
 
 
 if __name__ == "__main__":
