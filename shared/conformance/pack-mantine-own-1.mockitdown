@@ -1,0 +1,16 @@
+// mantine own elements: Accordion, AccordionItem, ActionIcon, ActionIconGroup, Alert, Anchor, AppShell, AppShellAside, AppShellFooter, AppShellHeader, AppShellMain, AppShellNavbar
+VStack(alignment: .leading, spacing: 12) {
+  Accordion(variant: .separated) { AccordionItem("What is included?", expanded: true) { Text("The boat, life jackets and lunch.", size: "sm") }; AccordionItem("Can I bring a dog?") }
+  AccordionItem("What is included?", expanded: true) { Text("The boat, life jackets and lunch.", size: "sm") }
+  ActionIcon("adjustments-horizontal", variant: .light)
+  ActionIconGroup { ActionIcon("photo", variant: .default); ActionIcon("settings", variant: .default); ActionIcon("heart", variant: .default) }
+  Alert("Gale warning", message: "Starts are moved to Sunday.", icon: "info-circle")
+  Anchor("Read the sailing notes")
+  AppShell { AppShellHeader { Burger(); Title("Meridian", order: 4) }; AppShellNavbar { NavLink("Dashboard", icon: "gauge", selected: true); NavLink("Reports", icon: "report-analytics") }; AppShellMain { Text("Page content") } }.frame(width: 560, height: 240)
+  AppShellAside { Title("Details", order: 5); Text("Nothing selected", size: "sm", c: "dimmed") }
+  AppShellFooter { Text("Data until 9 December", size: "sm", c: "dimmed"); Spacer(); Anchor("Status page", size: "sm") }.frame(width: 440)
+  AppShellHeader { Burger(); Title("Meridian", order: 4); Spacer(); ActionIcon("bell", variant: .default) }.frame(width: 440)
+  AppShellMain { Title("Reports", order: 2); Text("Everything measured this week.") }.frame(width: 320)
+  AppShellNavbar(footer: { NavLink("Sign out", icon: "logout") }) { NavLink("Dashboard", icon: "gauge", selected: true); NavLink("Reports", icon: "report-analytics") }.frame(height: 220)
+}
+.padding()

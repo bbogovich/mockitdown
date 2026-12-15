@@ -1,0 +1,16 @@
+// mantine own elements: Fieldset, FileButton, FileInput, Flex, Grid, Group, Highlight, HoverCard, Image, Indicator, InputField, JsonInput
+VStack(alignment: .leading, spacing: 12) {
+  Fieldset("Contact") { TextInput("Name", value: "Ana Lima"); TextInput("Email", value: "ana@example.com") }
+  FileButton("Upload image", icon: "upload")
+  FileInput("Programme", placeholder: "Choose a PDF", leftSection: "file-text")
+  Flex() { Text("Content"); Button("Action") }
+  Grid() { Text("Content"); Button("Action") }
+  Group() { Text("Content"); Button("Action") }
+  Highlight("The start moves to **10:30** on Sunday")
+  HoverCard("Ana Lima", subtitle: "Skipper, Blue Heron", avatar: "Ana Lima") { Text("Four regattas this season.", size: "sm") }
+  Image().frame(width: 160, height: 96)
+  Indicator(color: .red) { Avatar("Ana Lima") }
+  InputField("Content")
+  JsonInput("Settings", value: "{ \"units\": \"knots\" }", rows: 3)
+}
+.padding()

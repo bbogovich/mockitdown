@@ -108,4 +108,5 @@ Licence: MIT. The Lightning Design System icons in the `slds` pack are © Salesf
 [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). The Fluent System Icons in the `fluent-web` pack are
 © Microsoft Corporation, unmodified, under the MIT License. The Ionicons in the `ionic` pack are © Ionic,
 unmodified, under the MIT License. The Lucide icons in the `chakra` pack are © Lucide Icons and Contributors, unmodified,
-under the ISC License (those from Feather © Cole Bemis, under the MIT License).
+under the ISC License (those from Feather © Cole Bemis, under the MIT License). The Tabler Icons in the
+`mantine` pack are © 2020-2026 Paweł Kuna, unmodified, under the MIT License.

@@ -1,0 +1,16 @@
+// mantine own elements: CardSection, Center, Checkbox, CheckboxCard, CheckboxGroup, Chip, ChipGroup, CloseButton, Code, CodeHighlight, Collapse, ColorInput
+VStack(alignment: .leading, spacing: 12) {
+  CardSection() { Text("Content"); Button("Action") }
+  Center() { Text("Content"); Button("Action") }
+  Checkbox("Send the programme by mail", checked: true)
+  CheckboxCard("Race alerts", description: "When a start is moved", checked: true)
+  CheckboxGroup("Notify") { Checkbox("Skippers", checked: true); Checkbox("Volunteers") }
+  Chip("Beginners", checked: true)
+  ChipGroup { Chip("Beginners", checked: true); Chip("Families"); Chip("Night") }
+  CloseButton()
+  Code("npm run build")
+  CodeHighlight("const knots = speed * 1.944;", language: "js")
+  Collapse("Race details", opened: true) { Text("Start at 10:00, course B.", size: "sm") }
+  ColorInput("Accent", value: "#be4bdb", color: .grape)
+}
+.padding()

@@ -256,7 +256,6 @@ class ChakraPackTests(RetroPackChecks, unittest.TestCase):
         self.assertRegex(nav, r"reference/fluent-web\.md\n\s+- Chakra UI: reference/chakra\.md\n")
         roadmap = (site / "docs" / "roadmap.md").read_text(encoding="utf-8")
         self.assertNotIn("Chakra", roadmap)
-        self.assertIn("**Mantine**", roadmap)  # its row stays
 
 
 class ChakraIconTests(unittest.TestCase):

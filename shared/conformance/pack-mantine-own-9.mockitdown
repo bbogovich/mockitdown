@@ -1,0 +1,16 @@
+// mantine own elements: SimpleGrid, Skeleton, Slider, Spoiler, Spotlight, SpotlightAction, SpotlightFooter, SpotlightGroup, SpotlightSearch, Stack, Stat, Stepper
+VStack(alignment: .leading, spacing: 12) {
+  SimpleGrid(cols: 3) { Paper(withBorder: true) { Text("Plan") }; Paper(withBorder: true) { Text("Rig") }; Paper(withBorder: true) { Text("Sail") } }
+  Skeleton(lines: 3, avatar: true).frame(width: 280)
+  Slider(value: 40, min: 0, max: 100).frame(width: 240)
+  Spoiler { Text("The course runs north past the lighthouse, turns at the red buoy …", size: "sm"); Anchor("Show more", size: "sm") }.frame(width: 260)
+  Spotlight { SpotlightSearch("Search…"); SpotlightGroup("Pages") { SpotlightAction("Dashboard", description: "Today at a glance", icon: "gauge", selected: true); SpotlightAction("Reports", description: "Everything measured", icon: "report-analytics") } }
+  SpotlightAction("Title")
+  SpotlightFooter() { Text("Content"); Button("Action") }
+  SpotlightGroup("Title") { Text("First item"); Text("Second item") }
+  SpotlightSearch("Placeholder")
+  Stack() { Text("Content"); Button("Action") }
+  Stat("Entries", "248", change: "18%", caption: "Compared to last week", icon: "receipt")
+  Stepper([["title": "Account", "description": "Create it"], ["title": "Verify", "description": "By mail"], ["title": "Access", "description": "Get in"]], active: 1)
+}
+.padding()

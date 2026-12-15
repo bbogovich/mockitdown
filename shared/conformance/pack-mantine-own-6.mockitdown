@@ -1,0 +1,16 @@
+// mantine own elements: Kbd, List, ListItem, Loader, LoadingOverlay, MantineProvider, Mark, Menu, MenuDivider, MenuItem, MenuLabel, Modal
+VStack(alignment: .leading, spacing: 12) {
+  Kbd(["⌘", "K"])
+  List(type: .unordered) { ListItem("Check the forecast"); ListItem("Rig the boat"); ListItem("Sign the log") }
+  ListItem("Title")
+  Loader()
+  LoadingOverlay { VStack { TextInput("Name", value: "Ana Lima"); Button("Save") } }.frame(width: 260)
+  MantineProvider(primaryColor: .grape) { Button("Save"); Progress(value: 60) }
+  Mark("offline maps")
+  Menu("Actions", opened: true) { MenuLabel("Application"); MenuItem("Settings", icon: "settings"); MenuItem("Search", icon: "search", rightSection: "⌘K"); MenuDivider(); MenuItem("Delete…", icon: "trash", color: .red) }
+  MenuDivider()
+  MenuItem("Settings", icon: "settings")
+  MenuLabel("Content")
+  Modal("Cancel the booking?", actions: { Button("Keep it", variant: .default); Button("Cancel booking", color: .red) }) { Text("The place goes to the next person on the list.", size: "sm") }
+}
+.padding()

@@ -1,0 +1,7 @@
+// mantine own elements: Title, Tooltip, Tree
+VStack(alignment: .leading, spacing: 12) {
+  Title("Harbour programme", order: 2)
+  Tooltip("Copy the link") { Button("Share", variant: .outline) }
+  Tree { TreeItem("src", icon: "folder", expanded: true) { TreeItem("app.tsx", icon: "file-code", selected: true); TreeItem("theme.ts", icon: "file-code") }; TreeItem("package.json", icon: "file-text") }
+}
+.padding()

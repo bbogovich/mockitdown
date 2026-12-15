@@ -1,0 +1,1262 @@
+{
+  "work": "Tabler Icons",
+  "package": "@tabler/icons",
+  "version": "3.59.0",
+  "url": "https://registry.npmjs.org/@tabler/icons/-/icons-3.59.0.tgz",
+  "archiveSha256": "040d31c8f0ac051ac70973ce76e2c643b73aba5a19d94949ae8182a662c23164",
+  "repository": "https://github.com/tabler/tabler-icons",
+  "checked": "2026-12-15",
+  "licence": "MIT",
+  "files": {
+    "activity.svg": {
+      "source": "package/icons/outline/activity.svg",
+      "sha256": "73df47b691a55224346158f5b4c791fa699de2fd91ff225508a0db27a6b63010",
+      "draws": [
+        "mantine:activity"
+      ]
+    },
+    "adjustments-horizontal.svg": {
+      "source": "package/icons/outline/adjustments-horizontal.svg",
+      "sha256": "c07711c7f515e7707b97e32d9a18fed49bb200f1fcf0d1a987422f44e8ec8479",
+      "draws": [
+        "slider.horizontal.3"
+      ]
+    },
+    "alert-circle.svg": {
+      "source": "package/icons/outline/alert-circle.svg",
+      "sha256": "0b35966a6d3a3e0602836f5d75cc4e94027a8a8e89ee2a2275c9a9e62d543ee6",
+      "draws": [
+        "exclamationmark.circle"
+      ]
+    },
+    "alert-triangle.svg": {
+      "source": "package/icons/outline/alert-triangle.svg",
+      "sha256": "92a951d8e90c1b1d986449e74a8b2e1c52982dc3dbe09b141ac11990420408f4",
+      "draws": [
+        "exclamationmark.triangle"
+      ]
+    },
+    "anchor.svg": {
+      "source": "package/icons/outline/anchor.svg",
+      "sha256": "f293ad220eb030d830702de59ab99c615cd68d8cd5a1ae9472ebdb3b6f0b6830",
+      "draws": [
+        "mantine:anchor"
+      ]
+    },
+    "antenna-bars-5.svg": {
+      "source": "package/icons/outline/antenna-bars-5.svg",
+      "sha256": "14b305fd26e9fe1318bf116d25dac5ac7bcf60d9656b7cd10d7de5dc94c674ed",
+      "draws": [
+        "cellularbars"
+      ]
+    },
+    "app-window.svg": {
+      "source": "package/icons/outline/app-window.svg",
+      "sha256": "68921641e0e8f2c039ce4b01c471ac49dc6eee0e4a261e6b87ed311e229844ae",
+      "draws": [
+        "app"
+      ]
+    },
+    "archive.svg": {
+      "source": "package/icons/outline/archive.svg",
+      "sha256": "8bd6a431962eb07de47da89bc27ae962981b12c32c5c81cb9557703aa5359f0a",
+      "draws": [
+        "archivebox"
+      ]
+    },
+    "arrow-back-up.svg": {
+      "source": "package/icons/outline/arrow-back-up.svg",
+      "sha256": "f50453256d271a311cd614d98d8168a5a9f3dd4ee54e3e14e5592c72d59d13a0",
+      "draws": [
+        "arrowshape.turn.up.left"
+      ]
+    },
+    "arrow-down-right.svg": {
+      "source": "package/icons/outline/arrow-down-right.svg",
+      "sha256": "f48caed33f20e9e0d98e59f773abb7b6f60a733049707f2fb5518d1255ee1d32",
+      "draws": [
+        "--mkd-tabler-arrow-down"
+      ]
+    },
+    "arrow-down.svg": {
+      "source": "package/icons/outline/arrow-down.svg",
+      "sha256": "d93ab1438f948f861b952e833662d14a34d940baff647fef1131e2f61c9babb7",
+      "draws": [
+        "arrow.down"
+      ]
+    },
+    "arrow-left.svg": {
+      "source": "package/icons/outline/arrow-left.svg",
+      "sha256": "cca229008bada786cf2f052b5374047478562cb3de0ca1fe7b2a3db61882a2c0",
+      "draws": [
+        "arrow.left"
+      ]
+    },
+    "arrow-right.svg": {
+      "source": "package/icons/outline/arrow-right.svg",
+      "sha256": "fbd84a5780a8b2c6d4efc5f3376675e999d11eb43fadf7b9cbf2848b3120a7da",
+      "draws": [
+        "arrow.right"
+      ]
+    },
+    "arrow-up-right.svg": {
+      "source": "package/icons/outline/arrow-up-right.svg",
+      "sha256": "450ff3ea98d6ccad96032d09e89c8d91b0b332e1dcc05e437ae8093916d5e005",
+      "draws": [
+        "--mkd-tabler-arrow-up"
+      ]
+    },
+    "arrow-up.svg": {
+      "source": "package/icons/outline/arrow-up.svg",
+      "sha256": "8df94a0c56f27d53a5126c78a4c46e87c58bf1709c8db2ab03f70660c763bb53",
+      "draws": [
+        "arrow.up"
+      ]
+    },
+    "arrows-sort.svg": {
+      "source": "package/icons/outline/arrows-sort.svg",
+      "sha256": "7a2f34451812e9a2e3c207f31193eadbef4da5ef99dadf234bbd62a1965a7470",
+      "draws": [
+        "arrow.up.arrow.down"
+      ]
+    },
+    "at.svg": {
+      "source": "package/icons/outline/at.svg",
+      "sha256": "08fab0a511eee773e02fb528a43343f9141b823ccc186253ad663bdad94bbe71",
+      "draws": [
+        "mantine:at"
+      ]
+    },
+    "battery-4.svg": {
+      "source": "package/icons/outline/battery-4.svg",
+      "sha256": "03a7544fced16aed7ab2bb2d927425aefdfd8b02154e99ca8343346e57bd603b",
+      "draws": [
+        "battery"
+      ]
+    },
+    "bell.svg": {
+      "source": "package/icons/outline/bell.svg",
+      "sha256": "789a6c831d146674d2cd6c75623988bc57ff0f3af85e718cb01b6b963ff01c58",
+      "draws": [
+        "bell"
+      ]
+    },
+    "bolt.svg": {
+      "source": "package/icons/outline/bolt.svg",
+      "sha256": "01406965f01ce9076cda12228f13fd6a52bbc0dd36485303122da38e7b120bf6",
+      "draws": [
+        "bolt"
+      ]
+    },
+    "book.svg": {
+      "source": "package/icons/outline/book.svg",
+      "sha256": "4dabc6cd2e625790912e4e77d39488fdb9a13a7bd18f87e0b50c45f4f5d10dd5",
+      "draws": [
+        "book"
+      ]
+    },
+    "bookmark.svg": {
+      "source": "package/icons/outline/bookmark.svg",
+      "sha256": "fc2b4785d0ecac0c8c45988e558d4a4fffcf051dc36f606de4d103f2a6d42152",
+      "draws": [
+        "bookmark"
+      ]
+    },
+    "briefcase.svg": {
+      "source": "package/icons/outline/briefcase.svg",
+      "sha256": "8a19072f902ab86d006c58fa89b7a7e2b4a0c14b10f43da293065e543241b024",
+      "draws": [
+        "briefcase"
+      ]
+    },
+    "bug.svg": {
+      "source": "package/icons/outline/bug.svg",
+      "sha256": "d6a8da3de05b03dca5f9f9022afc0b6090c8ffe268156295357b108b411ccc63",
+      "draws": [
+        "mantine:bug"
+      ]
+    },
+    "building-store.svg": {
+      "source": "package/icons/outline/building-store.svg",
+      "sha256": "cd71cf844dcdf0ba2ce6f9df82d2619dc45e2225c84fa9bb70b6fb79aba0e112",
+      "draws": [
+        "mantine:building-store"
+      ]
+    },
+    "building.svg": {
+      "source": "package/icons/outline/building.svg",
+      "sha256": "0cda9851c753d44bfe5b2da46e2dfda74c471239438a2cbd515ccbb91cee9d14",
+      "draws": [
+        "building"
+      ]
+    },
+    "bulb.svg": {
+      "source": "package/icons/outline/bulb.svg",
+      "sha256": "ecbb1219b1f096468aaeaf5095e71dadc75e37f23c5f91fb535c9cd2aa74095a",
+      "draws": [
+        "lightbulb"
+      ]
+    },
+    "calendar-event.svg": {
+      "source": "package/icons/outline/calendar-event.svg",
+      "sha256": "6c850db40540ec777a7b7b02903926a54d8edfaba08386c11f258a58f1472f7d",
+      "draws": [
+        "mantine:calendar-event"
+      ]
+    },
+    "calendar-stats.svg": {
+      "source": "package/icons/outline/calendar-stats.svg",
+      "sha256": "b67d91a7bdcc426d59dda4f8daa18c71907db553fb791c6ba1adf0319b0a4e43",
+      "draws": [
+        "mantine:calendar-stats"
+      ]
+    },
+    "calendar.svg": {
+      "source": "package/icons/outline/calendar.svg",
+      "sha256": "15f82786ddd7df6dcf1a5ea83934a67d477f7a1f36783113d4de3767c4c1ec9f",
+      "draws": [
+        "calendar"
+      ]
+    },
+    "camera.svg": {
+      "source": "package/icons/outline/camera.svg",
+      "sha256": "e2d695f97f075ccab08d13595aeb3e86c351d3736372cb88e69153cbaf233984",
+      "draws": [
+        "camera"
+      ]
+    },
+    "category.svg": {
+      "source": "package/icons/outline/category.svg",
+      "sha256": "23e96a76ff94067dbb91ed41d86fec126009579b52d03b09c525de1f408e8d4a",
+      "draws": [
+        "mantine:category"
+      ]
+    },
+    "certificate.svg": {
+      "source": "package/icons/outline/certificate.svg",
+      "sha256": "2165d80e3433a00df743688ec6c8c9052f2237b8be29020ca300db3dcc81c8dd",
+      "draws": [
+        "mantine:certificate"
+      ]
+    },
+    "chart-bar.svg": {
+      "source": "package/icons/outline/chart-bar.svg",
+      "sha256": "a1d87c710350f12cbf7b31de29074bb719ea9ebbd308ee842067cf62c1eb4fae",
+      "draws": [
+        "chart.bar"
+      ]
+    },
+    "chart-line.svg": {
+      "source": "package/icons/outline/chart-line.svg",
+      "sha256": "55d02e68e62f3fc5e2346fc7aef8a61da37e4022c2066e0f48dce028b3b8df7e",
+      "draws": [
+        "chart.line"
+      ]
+    },
+    "chart-pie.svg": {
+      "source": "package/icons/outline/chart-pie.svg",
+      "sha256": "a244b5e6605e8815d91b9ef19f917378bec480708b0e942fef924e887833a356",
+      "draws": [
+        "chart.pie"
+      ]
+    },
+    "check.svg": {
+      "source": "package/icons/outline/check.svg",
+      "sha256": "012d69548a769f4287e0af4c535b2cdf6e40457651de8078c4e588f0488952d6",
+      "draws": [
+        "checkmark",
+        "--mkd-tabler-check"
+      ]
+    },
+    "chevron-down.svg": {
+      "source": "package/icons/outline/chevron-down.svg",
+      "sha256": "a3a801faaeeb084e8a96897a5e2f355870b861e9606a1b50a89011b2718cc322",
+      "draws": [
+        "chevron.down",
+        "--mkd-tabler-chevron-down"
+      ]
+    },
+    "chevron-left.svg": {
+      "source": "package/icons/outline/chevron-left.svg",
+      "sha256": "55836d95fec17c6eaafa376b1c203c79fd04baf32fe1cd528a6df6884e16e866",
+      "draws": [
+        "chevron.left"
+      ]
+    },
+    "chevron-right.svg": {
+      "source": "package/icons/outline/chevron-right.svg",
+      "sha256": "0142561fc2fd1b6a18b2cb0c08959b6037643aecf6adc6612aefe16ec4f39f0f",
+      "draws": [
+        "chevron.right"
+      ]
+    },
+    "chevron-up.svg": {
+      "source": "package/icons/outline/chevron-up.svg",
+      "sha256": "b832f0550c1d0ea213538fb55d1849e080a0c5e9c86063913b061d81b41fe31c",
+      "draws": [
+        "chevron.up",
+        "--mkd-tabler-chevron-up"
+      ]
+    },
+    "circle-check.svg": {
+      "source": "package/icons/outline/circle-check.svg",
+      "sha256": "321fb0a26939c8bb1674e8a62c90d0538db23cbb9c46d4c1cce25e0ea313d5bd",
+      "draws": [
+        "checkmark.circle"
+      ]
+    },
+    "circle-dot.svg": {
+      "source": "package/icons/outline/circle-dot.svg",
+      "sha256": "44b5b6f22bd53a7422198ae011439d8121ec764f5ddf58f501c3f364dc638230",
+      "draws": [
+        "mantine:circle-dot"
+      ]
+    },
+    "circle-filled.svg": {
+      "source": "package/icons/filled/circle.svg",
+      "sha256": "d495257fcece45f82b533069660ed64bb30f6d8b14a3fbfc79621505e87f7779",
+      "draws": [
+        "circle.fill"
+      ]
+    },
+    "circle-minus.svg": {
+      "source": "package/icons/outline/circle-minus.svg",
+      "sha256": "11985a79d2d26f817fcb29c178c8b6b5a8baefbcd7083a993a41f3479268562f",
+      "draws": [
+        "minus.circle"
+      ]
+    },
+    "circle-plus.svg": {
+      "source": "package/icons/outline/circle-plus.svg",
+      "sha256": "bf151d32ac93431c0ff28257bda4c97fcb1b1e36f31288b1f11c0e5b84b6f4c3",
+      "draws": [
+        "plus.circle"
+      ]
+    },
+    "circle-x.svg": {
+      "source": "package/icons/outline/circle-x.svg",
+      "sha256": "b335229a55cd1029a3f6b320a24f40005985c912b5924e4330107fdec3d504a4",
+      "draws": [
+        "xmark.circle"
+      ]
+    },
+    "circle.svg": {
+      "source": "package/icons/outline/circle.svg",
+      "sha256": "8f234c3a3e1b07ea1ba4da99e87896245125fdc5e784fb95417e9fe51b4a490e",
+      "draws": [
+        "circle"
+      ]
+    },
+    "clipboard.svg": {
+      "source": "package/icons/outline/clipboard.svg",
+      "sha256": "1d5e10b6e69c84cebb883b7263bf2b4cc3ae19cfd07ff5d136a5a6f269c6d2f8",
+      "draws": [
+        "mantine:clipboard"
+      ]
+    },
+    "clock.svg": {
+      "source": "package/icons/outline/clock.svg",
+      "sha256": "bb93c8284b6da432fafa0c9d210df3d43e4cc3b537aaf85cb4a2351933cd43b1",
+      "draws": [
+        "clock"
+      ]
+    },
+    "cloud.svg": {
+      "source": "package/icons/outline/cloud.svg",
+      "sha256": "c4f9da1cdfa1ffe874580fce24905f42df1079fcaa56366911bde7d108a9e57e",
+      "draws": [
+        "cloud"
+      ]
+    },
+    "code.svg": {
+      "source": "package/icons/outline/code.svg",
+      "sha256": "5346a2b3e357ae031abe7b4c256869099dfb63dcfc7866114fa2805c8a45deb3",
+      "draws": [
+        "mantine:code"
+      ]
+    },
+    "color-picker.svg": {
+      "source": "package/icons/outline/color-picker.svg",
+      "sha256": "854dc49964f90582d7e2fbe6a9853528eef51652c056c766c8e6d3eaecc4f799",
+      "draws": [
+        "mantine:color-picker"
+      ]
+    },
+    "cookie.svg": {
+      "source": "package/icons/outline/cookie.svg",
+      "sha256": "1dcae49ce2a2cf8b221a339439e423f593414bdfde15033135e6c8f168dcb794",
+      "draws": [
+        "mantine:cookie"
+      ]
+    },
+    "copy.svg": {
+      "source": "package/icons/outline/copy.svg",
+      "sha256": "01da13d33d6163f37ee81f397e567832068d836af0307118156370716357be07",
+      "draws": [
+        "doc.on.doc"
+      ]
+    },
+    "credit-card.svg": {
+      "source": "package/icons/outline/credit-card.svg",
+      "sha256": "31ec3ee91099a3d2d0930f8127079714e0efb5e51676ca9f7f9ef073ddf23b8f",
+      "draws": [
+        "creditcard"
+      ]
+    },
+    "cube.svg": {
+      "source": "package/icons/outline/cube.svg",
+      "sha256": "bd03caa3dbae10588bdca14acc94e430de30d54b9a3eed59be6dc14e4350093d",
+      "draws": [
+        "cube"
+      ]
+    },
+    "currency-dollar.svg": {
+      "source": "package/icons/outline/currency-dollar.svg",
+      "sha256": "e4c041e2ccf29279c7bf1467af7a3cf0f4a4520a087cb2e8068c33bcd8e9d17c",
+      "draws": [
+        "dollarsign"
+      ]
+    },
+    "database.svg": {
+      "source": "package/icons/outline/database.svg",
+      "sha256": "9e551f1fcd0ce935e07076576acb50b8197697525f23d5e354ed64402f054d1c",
+      "draws": [
+        "mantine:database"
+      ]
+    },
+    "device-desktop-analytics.svg": {
+      "source": "package/icons/outline/device-desktop-analytics.svg",
+      "sha256": "8f7edd0e2b3e7f8acac5b851bb4852f7319c8b404ec4bd70daecc562301f90f7",
+      "draws": [
+        "mantine:device-desktop-analytics"
+      ]
+    },
+    "device-floppy.svg": {
+      "source": "package/icons/outline/device-floppy.svg",
+      "sha256": "d58998beb9fff85444691e8ff7e5324bafbbdfc789257133d31ff5f18a44df65",
+      "draws": [
+        "mantine:device-floppy"
+      ]
+    },
+    "device-laptop.svg": {
+      "source": "package/icons/outline/device-laptop.svg",
+      "sha256": "ee2e8cb5bd3037acb91ddcafdf4eb1b75a229ed247d77b14afa0f1f9d74728e9",
+      "draws": [
+        "mantine:device-laptop"
+      ]
+    },
+    "device-mobile.svg": {
+      "source": "package/icons/outline/device-mobile.svg",
+      "sha256": "a8157b4a51e1e85f5e082ff649787273f63cd6cab58c37b97c15a5adc80c585a",
+      "draws": [
+        "mantine:device-mobile"
+      ]
+    },
+    "discount-2.svg": {
+      "source": "package/icons/outline/discount-2.svg",
+      "sha256": "01e543645671f72cc841ac8b077fac21c5ba909ceff77f0d7e378387ac213631",
+      "draws": [
+        "mantine:discount-2"
+      ]
+    },
+    "dots-vertical.svg": {
+      "source": "package/icons/outline/dots-vertical.svg",
+      "sha256": "0ec27a8df5787555f828e03823b6957aa91d33d4477f47d159c52c80469fd992",
+      "draws": [
+        "ellipsis.vertical"
+      ]
+    },
+    "dots.svg": {
+      "source": "package/icons/outline/dots.svg",
+      "sha256": "3364a42cfd29d5c4d85da5850b9cb5d22afcf2a000dd543ca8d61faba1019107",
+      "draws": [
+        "ellipsis"
+      ]
+    },
+    "download.svg": {
+      "source": "package/icons/outline/download.svg",
+      "sha256": "cbd1714bda2ebd0fa70ab725a6845be0853ba908b2c05a7cadf2ba4fef41cbdf",
+      "draws": [
+        "arrow.down.to.line"
+      ]
+    },
+    "edit.svg": {
+      "source": "package/icons/outline/edit.svg",
+      "sha256": "0fd1284d4717637a5f3c5f3540377962bdf6079d275a848f51ce7f1abaf82ce6",
+      "draws": [
+        "square.and.pencil"
+      ]
+    },
+    "external-link.svg": {
+      "source": "package/icons/outline/external-link.svg",
+      "sha256": "21623891fb11b028b31ad59e8f864592ea1fcb3900607e70366f9157dc107b7a",
+      "draws": [
+        "mantine:external-link"
+      ]
+    },
+    "eye-off.svg": {
+      "source": "package/icons/outline/eye-off.svg",
+      "sha256": "0b761c8c6d812f3e40068454614b49e372df1546d74f718988365b423ff9adac",
+      "draws": [
+        "eye.slash"
+      ]
+    },
+    "eye.svg": {
+      "source": "package/icons/outline/eye.svg",
+      "sha256": "d74739aaa5c3e99e9b6519cd70089e550593b9495d39ac586de601c49ceaa9a6",
+      "draws": [
+        "eye"
+      ]
+    },
+    "file-analytics.svg": {
+      "source": "package/icons/outline/file-analytics.svg",
+      "sha256": "fc52ef7b0c072336422b48effb73134da9e4fe25e94681960e852a23cc7fa5ae",
+      "draws": [
+        "mantine:file-analytics"
+      ]
+    },
+    "file-code.svg": {
+      "source": "package/icons/outline/file-code.svg",
+      "sha256": "021fe09791f12745e442e613a8a0d960e63e3be7269cfb3a33d69d1d6039ded7",
+      "draws": [
+        "mantine:file-code"
+      ]
+    },
+    "file-text.svg": {
+      "source": "package/icons/outline/file-text.svg",
+      "sha256": "12e8c1a05fe3c14fb9f44e98145afa96c14ee0d9dddfdd69b75c53c31486cae8",
+      "draws": [
+        "doc"
+      ]
+    },
+    "filter.svg": {
+      "source": "package/icons/outline/filter.svg",
+      "sha256": "eb4cf4b099901c28fab2e13a70c52e3318cee10e918bd99c39373c2b19085deb",
+      "draws": [
+        "line.3.horizontal.decrease"
+      ]
+    },
+    "fingerprint.svg": {
+      "source": "package/icons/outline/fingerprint.svg",
+      "sha256": "bd49966e4cabcdf5b421f170527e3792a02fa0d51cd3c683dda0e66030951397",
+      "draws": [
+        "mantine:fingerprint"
+      ]
+    },
+    "flag.svg": {
+      "source": "package/icons/outline/flag.svg",
+      "sha256": "eafc36e1306bc87d9ae65fd6a75c5aff61d0ceb5ff852dbf94a03fa2068a2f89",
+      "draws": [
+        "flag"
+      ]
+    },
+    "folder.svg": {
+      "source": "package/icons/outline/folder.svg",
+      "sha256": "5b833a4f1806d54fcf41cb4324c31830c9045e495e6de50ff01c06035e33cf76",
+      "draws": [
+        "folder"
+      ]
+    },
+    "gauge.svg": {
+      "source": "package/icons/outline/gauge.svg",
+      "sha256": "37a907803ec36ca8e085352d12aa1155686a2fb51388bb57062417affd6844ee",
+      "draws": [
+        "gauge"
+      ]
+    },
+    "git-branch.svg": {
+      "source": "package/icons/outline/git-branch.svg",
+      "sha256": "cb17b8a34e35eb76fffe1bccfa3066e055bb21cbe6624d481cecf153f8c02115",
+      "draws": [
+        "mantine:git-branch"
+      ]
+    },
+    "git-merge.svg": {
+      "source": "package/icons/outline/git-merge.svg",
+      "sha256": "2e0632885274c2e2b00feac217256ed7eafd09b23b698ca0c06a1cfa8b821b9d",
+      "draws": [
+        "mantine:git-merge"
+      ]
+    },
+    "git-pull-request.svg": {
+      "source": "package/icons/outline/git-pull-request.svg",
+      "sha256": "a72bba78e0d8df365fdf51a3a8c4bd41ed8e7d03666272d4ce2e139f72796253",
+      "draws": [
+        "mantine:git-pull-request"
+      ]
+    },
+    "grid-dots.svg": {
+      "source": "package/icons/outline/grid-dots.svg",
+      "sha256": "fabe2cbf9b0fa6b57642ee91639026cc4d39e4cb3e9e9968e217caca0facd81f",
+      "draws": [
+        "square.grid.3x3"
+      ]
+    },
+    "grip-vertical.svg": {
+      "source": "package/icons/outline/grip-vertical.svg",
+      "sha256": "76b6dcfa66f4fbe284f6625174bbfbac6da0daf84bf5d40959a1fd103373c72f",
+      "draws": [
+        "mantine:grip-vertical"
+      ]
+    },
+    "hash.svg": {
+      "source": "package/icons/outline/hash.svg",
+      "sha256": "8b5909882cf21f3afaef268ed9fd349c996388459c8aa05cf970f79ef6ee7a67",
+      "draws": [
+        "number"
+      ]
+    },
+    "heart-filled.svg": {
+      "source": "package/icons/filled/heart.svg",
+      "sha256": "fda560a840160ff3a16adef70619cb0a627b41fd772f6dfbd2fa6ff3098f0876",
+      "draws": [
+        "heart.fill"
+      ]
+    },
+    "heart.svg": {
+      "source": "package/icons/outline/heart.svg",
+      "sha256": "792ee4a8e053991aba1552bbefae32a25cf60804f61e9cff7b575d34ab8682ce",
+      "draws": [
+        "heart"
+      ]
+    },
+    "help-circle.svg": {
+      "source": "package/icons/outline/help-circle.svg",
+      "sha256": "74ae26c8029b6aa824a688207a5c3cd54e08b611dc35e3faa593165cab48517b",
+      "draws": [
+        "questionmark.circle"
+      ]
+    },
+    "home.svg": {
+      "source": "package/icons/outline/home.svg",
+      "sha256": "cb742a3b1aa0007ec0c3f26f898e5833c6e67476e136b8eae3c52e2f2c751b5c",
+      "draws": [
+        "house"
+      ]
+    },
+    "inbox.svg": {
+      "source": "package/icons/outline/inbox.svg",
+      "sha256": "a10a87ce0c47a8f3eca284fa371b8340a880ee10602bc15ede0162bb518ad5a5",
+      "draws": [
+        "tray"
+      ]
+    },
+    "info-circle.svg": {
+      "source": "package/icons/outline/info-circle.svg",
+      "sha256": "bf4377dff0aaaddf1676a4bb7292f90f1102f19daaca7021331ba6a191317c1c",
+      "draws": [
+        "info.circle"
+      ]
+    },
+    "key.svg": {
+      "source": "package/icons/outline/key.svg",
+      "sha256": "c9717fe4286187ca9a0e8f81ba966d1d4daa08cf8da95623d215fec8afe60906",
+      "draws": [
+        "key"
+      ]
+    },
+    "language.svg": {
+      "source": "package/icons/outline/language.svg",
+      "sha256": "4b7a401da9d36a30d780c257be2c21f18bc7ab3c4644372847d7eb64ac39eb87",
+      "draws": [
+        "mantine:language"
+      ]
+    },
+    "layout-dashboard.svg": {
+      "source": "package/icons/outline/layout-dashboard.svg",
+      "sha256": "8be5a8c5feb592d921b87a1bd17024e65f57b6de78fe83c5a1af93eaeafa403d",
+      "draws": [
+        "mantine:layout-dashboard"
+      ]
+    },
+    "layout-grid.svg": {
+      "source": "package/icons/outline/layout-grid.svg",
+      "sha256": "eedad40587cfc6420b3c4dd734fa591b552b2c1eb7348e415471c694e6d7dabe",
+      "draws": [
+        "square.grid.2x2"
+      ]
+    },
+    "layout-kanban.svg": {
+      "source": "package/icons/outline/layout-kanban.svg",
+      "sha256": "ffabc869a80f1b239131ec091bbfe62446f90c965257bf3bfd35c64465008bc3",
+      "draws": [
+        "mantine:layout-kanban"
+      ]
+    },
+    "layout-sidebar.svg": {
+      "source": "package/icons/outline/layout-sidebar.svg",
+      "sha256": "a29ff3a6d8e054913f7ea12464f357b09ba5cc0c72549a328cb97b9c3e1b09cc",
+      "draws": [
+        "sidebar.left"
+      ]
+    },
+    "leaf.svg": {
+      "source": "package/icons/outline/leaf.svg",
+      "sha256": "9c9eba21f9df39d3d24e821e99f131445e3ec569a85d9de25743e990e4fd1780",
+      "draws": [
+        "mantine:leaf"
+      ]
+    },
+    "lifebuoy.svg": {
+      "source": "package/icons/outline/lifebuoy.svg",
+      "sha256": "7f88c7360b0786dfb1a0f2e2d3093763c0e9d186bb93b5d05ff20075849aa2b1",
+      "draws": [
+        "mantine:lifebuoy"
+      ]
+    },
+    "link.svg": {
+      "source": "package/icons/outline/link.svg",
+      "sha256": "63c88f996a6c8c3a1687b92f75ef11cab9a549a1408f9ed85d7baf78c7cad12d",
+      "draws": [
+        "link"
+      ]
+    },
+    "list.svg": {
+      "source": "package/icons/outline/list.svg",
+      "sha256": "c1565949477ea4fbc1d7ca9c5839720584f25f5a080cc3a20958314a38ddcccf",
+      "draws": [
+        "list.bullet"
+      ]
+    },
+    "loader-2.svg": {
+      "source": "package/icons/outline/loader-2.svg",
+      "sha256": "334442673d4063d87ff80316a97fcf49c578600c0ac9213c84267e0a9bda9a15",
+      "draws": [
+        "mantine:loader-2"
+      ]
+    },
+    "lock-open.svg": {
+      "source": "package/icons/outline/lock-open.svg",
+      "sha256": "681702f968770541c584a4002f800de73b74c625d91442f13b17cb053816d917",
+      "draws": [
+        "lock.open"
+      ]
+    },
+    "lock.svg": {
+      "source": "package/icons/outline/lock.svg",
+      "sha256": "748ef36a7e3b7a4dc2b44a16576dc60123968a6c8184155015f85cfa442ce7d7",
+      "draws": [
+        "lock"
+      ]
+    },
+    "login.svg": {
+      "source": "package/icons/outline/login.svg",
+      "sha256": "514aa3507360ec312d49fcb6a97e6e0136a3195adc3e5ad81c3c0f237d219e36",
+      "draws": [
+        "mantine:login"
+      ]
+    },
+    "logout.svg": {
+      "source": "package/icons/outline/logout.svg",
+      "sha256": "8ecb5c05b9b0c7b21e43cac7a449c6c03c7c3834338944759186b6f8b79892c6",
+      "draws": [
+        "rectangle.portrait.and.arrow.right"
+      ]
+    },
+    "mail.svg": {
+      "source": "package/icons/outline/mail.svg",
+      "sha256": "9a4b0aa0ebf5959b9b097a9290412c53e6327bfc953ba49a515cf31b664a48ab",
+      "draws": [
+        "envelope"
+      ]
+    },
+    "map-pin.svg": {
+      "source": "package/icons/outline/map-pin.svg",
+      "sha256": "4ca0c252b79ea1dd51d6ad73e4187427a32db8b5d8b5225b40c3b5e132c4824c",
+      "draws": [
+        "mappin"
+      ]
+    },
+    "map.svg": {
+      "source": "package/icons/outline/map.svg",
+      "sha256": "9906d1550ddd40ec75d282869966c0c5dfa5776f5f17bd99ef486a2f6b2f7329",
+      "draws": [
+        "map"
+      ]
+    },
+    "menu-2.svg": {
+      "source": "package/icons/outline/menu-2.svg",
+      "sha256": "a7630e8fc37c090e8d665c8739ea838566db4bcf79c7710a554ace3bf4733e04",
+      "draws": [
+        "line.3.horizontal"
+      ]
+    },
+    "message.svg": {
+      "source": "package/icons/outline/message.svg",
+      "sha256": "de96c172cfdd0bf7b7e83759f54dd30acec8b4dd85bd6794c5f917fe91d77143",
+      "draws": [
+        "message"
+      ]
+    },
+    "microphone.svg": {
+      "source": "package/icons/outline/microphone.svg",
+      "sha256": "10c4a7750bd313376a3fe4edbd2e5e4d7d4a8b65cd4fee64eced54a951ac9d8c",
+      "draws": [
+        "mic"
+      ]
+    },
+    "minus.svg": {
+      "source": "package/icons/outline/minus.svg",
+      "sha256": "cf4f0524ab16cd0a8db04fa9f35a2e419fb4a41808d739938848b6e77ce39026",
+      "draws": [
+        "minus"
+      ]
+    },
+    "moon.svg": {
+      "source": "package/icons/outline/moon.svg",
+      "sha256": "57372c0f83966692ec9c8dfea4c28503df2d5a260825d24a230fab86bcbb3bdb",
+      "draws": [
+        "moon"
+      ]
+    },
+    "music.svg": {
+      "source": "package/icons/outline/music.svg",
+      "sha256": "223cd6fb311bb378b525a88126b1f6620aecbceba6c0139b4cc06c7e072ad2d5",
+      "draws": [
+        "music.note"
+      ]
+    },
+    "notes.svg": {
+      "source": "package/icons/outline/notes.svg",
+      "sha256": "6b9fbb63e9b9083710398a14a359027e9c54486be7c57501a2afbb7d61820247",
+      "draws": [
+        "mantine:notes"
+      ]
+    },
+    "package.svg": {
+      "source": "package/icons/outline/package.svg",
+      "sha256": "2db62a21e2e2b3b016d0c7375c3d1dcef043d7b5db31087eae07d56173d85673",
+      "draws": [
+        "mantine:package"
+      ]
+    },
+    "palette.svg": {
+      "source": "package/icons/outline/palette.svg",
+      "sha256": "0b462801eadbeeb017eb323aee44880c13336ea8b4ac2182afac81d79d58d45e",
+      "draws": [
+        "mantine:palette"
+      ]
+    },
+    "paperclip.svg": {
+      "source": "package/icons/outline/paperclip.svg",
+      "sha256": "2095683ad0162da2e51b703d42170892d37f437698c94a5afd01cf60d8e754bc",
+      "draws": [
+        "paperclip"
+      ]
+    },
+    "pencil.svg": {
+      "source": "package/icons/outline/pencil.svg",
+      "sha256": "61c3c827745d917f5fb153bd052209210f190af5f446284326421e5421cdbb25",
+      "draws": [
+        "pencil"
+      ]
+    },
+    "phone.svg": {
+      "source": "package/icons/outline/phone.svg",
+      "sha256": "e8e01c914ec201647affe477f597ac827e63d07b3a22b59043bd4adbdd48158b",
+      "draws": [
+        "phone"
+      ]
+    },
+    "photo.svg": {
+      "source": "package/icons/outline/photo.svg",
+      "sha256": "9aa0bd44bef46e1b80445220ea04499ca145fb3339005e13f1da1b17ad8ac159",
+      "draws": [
+        "photo"
+      ]
+    },
+    "plane.svg": {
+      "source": "package/icons/outline/plane.svg",
+      "sha256": "af432676f0c0d005b470ac07434f5a58401afa78b6350d508685798450c03f3d",
+      "draws": [
+        "airplane"
+      ]
+    },
+    "player-pause.svg": {
+      "source": "package/icons/outline/player-pause.svg",
+      "sha256": "a797446af04bd77bfbf008bab59eaa51c3a45c879247b58299f8a97efc5c137c",
+      "draws": [
+        "pause"
+      ]
+    },
+    "player-play.svg": {
+      "source": "package/icons/outline/player-play.svg",
+      "sha256": "9726d5358929fbfe4a4cbd08131a5f1b4246ca01125f5108e7221b9c73e101ff",
+      "draws": [
+        "play"
+      ]
+    },
+    "player-skip-back.svg": {
+      "source": "package/icons/outline/player-skip-back.svg",
+      "sha256": "dd63594158e9abb94f580e7b7d9f7eb55a4290806cdbb86fccfa0dff4a8b7321",
+      "draws": [
+        "backward"
+      ]
+    },
+    "player-skip-forward.svg": {
+      "source": "package/icons/outline/player-skip-forward.svg",
+      "sha256": "0e0f85b871a6dcd651d0abace427c0e24e8c4855028294fb91288a5ed757a7e3",
+      "draws": [
+        "forward"
+      ]
+    },
+    "player-stop.svg": {
+      "source": "package/icons/outline/player-stop.svg",
+      "sha256": "75f1904477cb0250c54ec6b47f361f66dc2c7162f25715546cf65cdc2dc891dc",
+      "draws": [
+        "stop"
+      ]
+    },
+    "plus.svg": {
+      "source": "package/icons/outline/plus.svg",
+      "sha256": "c273c746b4db19bebe87aaad5142f649c8e60cecfeb63d457ad4633d9907d17d",
+      "draws": [
+        "plus"
+      ]
+    },
+    "power.svg": {
+      "source": "package/icons/outline/power.svg",
+      "sha256": "9e6bb893d364a920c9a253b811898b44ea4e195308b87f22fe3da03db36bc795",
+      "draws": [
+        "power"
+      ]
+    },
+    "presentation-analytics.svg": {
+      "source": "package/icons/outline/presentation-analytics.svg",
+      "sha256": "a429c2396de8a7297f8e656450ca83eb97476ffbfbb0a883c421239954f130e6",
+      "draws": [
+        "mantine:presentation-analytics"
+      ]
+    },
+    "printer.svg": {
+      "source": "package/icons/outline/printer.svg",
+      "sha256": "22a181440be67971be015d4b81a37db513c95668dc4164cc3e834e44adc364e4",
+      "draws": [
+        "printer"
+      ]
+    },
+    "question-mark.svg": {
+      "source": "package/icons/outline/question-mark.svg",
+      "sha256": "5c7e8783641882e83ae36fc23dbd16add35bf2f7e3fcd4650f293054a9d3eb61",
+      "draws": [
+        "questionmark"
+      ]
+    },
+    "quote.svg": {
+      "source": "package/icons/outline/quote.svg",
+      "sha256": "556588828cc273bd558e9a295aba2a434ecb456ae0a0de4df29bde428bb55a21",
+      "draws": [
+        "mantine:quote"
+      ]
+    },
+    "receipt.svg": {
+      "source": "package/icons/outline/receipt.svg",
+      "sha256": "75b8f85d748ccde4a24ad6e550e3da61517e6d351582db9e29965623fd2ca960",
+      "draws": [
+        "mantine:receipt"
+      ]
+    },
+    "refresh.svg": {
+      "source": "package/icons/outline/refresh.svg",
+      "sha256": "9fc98696bf2fbdd64e4f258c615aec25462761c673a66ca88e9ce4f0184cab42",
+      "draws": [
+        "arrow.clockwise"
+      ]
+    },
+    "report-analytics.svg": {
+      "source": "package/icons/outline/report-analytics.svg",
+      "sha256": "474d966b7c42f620eb487c577af0b32fae66255400171f576f8ff53c4fe8eac9",
+      "draws": [
+        "mantine:report-analytics"
+      ]
+    },
+    "rocket.svg": {
+      "source": "package/icons/outline/rocket.svg",
+      "sha256": "fc760a34bb274135f13f698f2c5fa07becda6715194230fd38e978589e62d859",
+      "draws": [
+        "mantine:rocket"
+      ]
+    },
+    "route.svg": {
+      "source": "package/icons/outline/route.svg",
+      "sha256": "f3221c089a05868154d9fed0251899ca39aaaf7fc5a200f318d1791b6e0e107a",
+      "draws": [
+        "mantine:route"
+      ]
+    },
+    "sailboat.svg": {
+      "source": "package/icons/outline/sailboat.svg",
+      "sha256": "abed894f680b6dbff2a483caeaa5c7eb3dad3cc70b28fbde59e7da3ee3c93125",
+      "draws": [
+        "mantine:sailboat"
+      ]
+    },
+    "search.svg": {
+      "source": "package/icons/outline/search.svg",
+      "sha256": "57e054b6c1508be40d5eba1ea434b702f5ff55dca04e28e5e3f22472c2f6176d",
+      "draws": [
+        "search"
+      ]
+    },
+    "selector.svg": {
+      "source": "package/icons/outline/selector.svg",
+      "sha256": "baf3342677bf210930a5b3877a35bfefe9cdd1e2bad5b6c9ffb80ff65e8b2318",
+      "draws": [
+        "chevron.up.down",
+        "--mkd-tabler-selector"
+      ]
+    },
+    "send.svg": {
+      "source": "package/icons/outline/send.svg",
+      "sha256": "f113c08fed00aa7363586bb680216c88893b8782a3aa16a366b0009427c8a0bf",
+      "draws": [
+        "paperplane"
+      ]
+    },
+    "settings.svg": {
+      "source": "package/icons/outline/settings.svg",
+      "sha256": "f885061801bae8e3d0bcead9ee473f7831d8a5dfe78506a17f8202f7a1949505",
+      "draws": [
+        "gear"
+      ]
+    },
+    "share.svg": {
+      "source": "package/icons/outline/share.svg",
+      "sha256": "73577e440cd98afe46e07ec7eeec3068b42ada44cf1fc1c462147881e928df8b",
+      "draws": [
+        "square.and.arrow.up"
+      ]
+    },
+    "shield.svg": {
+      "source": "package/icons/outline/shield.svg",
+      "sha256": "8f144d67b902fd2084d4a8dc2f8fd1f6264180ed65fa5d1537b0b6a0019ccbb8",
+      "draws": [
+        "shield"
+      ]
+    },
+    "shopping-bag.svg": {
+      "source": "package/icons/outline/shopping-bag.svg",
+      "sha256": "fcbed81fd45b9b9516378f280833867cde96c064730425011b7c79775122362a",
+      "draws": [
+        "bag"
+      ]
+    },
+    "shopping-cart.svg": {
+      "source": "package/icons/outline/shopping-cart.svg",
+      "sha256": "26d8fc190a20d614e1beafb2c2738bcb56ccc918ea8acf346a2490c97085934f",
+      "draws": [
+        "cart"
+      ]
+    },
+    "sparkles.svg": {
+      "source": "package/icons/outline/sparkles.svg",
+      "sha256": "ffafcb1ef22c839851ebcda13a9c73c62b36615acc458faa2f158254edadf3b6",
+      "draws": [
+        "sparkles"
+      ]
+    },
+    "speakerphone.svg": {
+      "source": "package/icons/outline/speakerphone.svg",
+      "sha256": "458fe5da5a3f2beec0ad249ec667ac3e0261b5cf85f5431c1bd4a65f12303963",
+      "draws": [
+        "mantine:speakerphone"
+      ]
+    },
+    "square.svg": {
+      "source": "package/icons/outline/square.svg",
+      "sha256": "5b470dfa3b1fd4896af6c23fccb18c07fde0245078003abc31bc2593f1933851",
+      "draws": [
+        "square"
+      ]
+    },
+    "stack-2.svg": {
+      "source": "package/icons/outline/stack-2.svg",
+      "sha256": "729d3e264f4e2e9670cd86f4531141baa78eb94e975198228a8167c8a1eb0572",
+      "draws": [
+        "mantine:stack-2"
+      ]
+    },
+    "star-filled.svg": {
+      "source": "package/icons/filled/star.svg",
+      "sha256": "50ade4fd4b67aff7eca0a9f2ad0e8c52ef4cea659be4a1fff8f03a1a9647aec7",
+      "draws": [
+        "star.fill"
+      ]
+    },
+    "star.svg": {
+      "source": "package/icons/outline/star.svg",
+      "sha256": "9903f4359966f48225710d78088db8fdfbc30eb82596a4bb28bc49b56399465d",
+      "draws": [
+        "star"
+      ]
+    },
+    "sun.svg": {
+      "source": "package/icons/outline/sun.svg",
+      "sha256": "1753d34d4c09f4a0e32afbb417defeded055a88f8ac33963556570a53a76dfa9",
+      "draws": [
+        "sun"
+      ]
+    },
+    "table.svg": {
+      "source": "package/icons/outline/table.svg",
+      "sha256": "84e391f68fd2f93762366a6ee9cde7670abcea02736d0e46150fef8047c88a94",
+      "draws": [
+        "mantine:table"
+      ]
+    },
+    "tag.svg": {
+      "source": "package/icons/outline/tag.svg",
+      "sha256": "4309c8b8115bfd5bebb59e18cd45df5b385a43c65176ab0952445a050a630ff4",
+      "draws": [
+        "tag"
+      ]
+    },
+    "target.svg": {
+      "source": "package/icons/outline/target.svg",
+      "sha256": "e7912f33b58fbc46a661fc92adc4a785772e026847b749139c47b453a62417e7",
+      "draws": [
+        "mantine:target"
+      ]
+    },
+    "terminal-2.svg": {
+      "source": "package/icons/outline/terminal-2.svg",
+      "sha256": "355ab62eb9ab035d468444b02b9170600b7b7c424aee20dc90e42b839761d387",
+      "draws": [
+        "mantine:terminal-2"
+      ]
+    },
+    "thumb-up.svg": {
+      "source": "package/icons/outline/thumb-up.svg",
+      "sha256": "80f74cd0cf0e3e13d23158091a82b9d1a2143a5c59cbb4e1dfe5119f640921de",
+      "draws": [
+        "hand.thumbsup"
+      ]
+    },
+    "ticket.svg": {
+      "source": "package/icons/outline/ticket.svg",
+      "sha256": "3c21a0d2b54410655a32575cbc242f626c82ac3ac95cc04ef6e5771469b9c763",
+      "draws": [
+        "mantine:ticket"
+      ]
+    },
+    "toggle-left.svg": {
+      "source": "package/icons/outline/toggle-left.svg",
+      "sha256": "b2b6fb29fa80ab63ddea66020b5c4e6be0517f70cdede763bf9d9967d85d6a85",
+      "draws": [
+        "switch.2"
+      ]
+    },
+    "tool.svg": {
+      "source": "package/icons/outline/tool.svg",
+      "sha256": "1f7ac05376f788c16ac9d2569e232e8bebc2603a5d53a90f0d411cdaf9a166bc",
+      "draws": [
+        "wrench"
+      ]
+    },
+    "trash.svg": {
+      "source": "package/icons/outline/trash.svg",
+      "sha256": "94176fd47075e845088ac13745104d722daae7fa8be94ae9665c143f8e2705a7",
+      "draws": [
+        "trash"
+      ]
+    },
+    "trending-down.svg": {
+      "source": "package/icons/outline/trending-down.svg",
+      "sha256": "d71334c45294ca9026b7fc561c5917847a8b54a1365b215de060eb7ab091168e",
+      "draws": [
+        "mantine:trending-down"
+      ]
+    },
+    "trending-up.svg": {
+      "source": "package/icons/outline/trending-up.svg",
+      "sha256": "0ed25ee7f2fd35b3af937f3ab150257269dd7730f8fc39cfe11241410203487a",
+      "draws": [
+        "mantine:trending-up"
+      ]
+    },
+    "truck.svg": {
+      "source": "package/icons/outline/truck.svg",
+      "sha256": "e00548eaa071c83635175ba38510b352834672364ef62c00fd5c1de2ec21d81e",
+      "draws": [
+        "truck"
+      ]
+    },
+    "upload.svg": {
+      "source": "package/icons/outline/upload.svg",
+      "sha256": "7f0524e0eb36c694dda24352199d1b2b4609b98a0096d10cf1eb0f82cf8084d8",
+      "draws": [
+        "arrow.up.to.line"
+      ]
+    },
+    "user-circle.svg": {
+      "source": "package/icons/outline/user-circle.svg",
+      "sha256": "5fe81e0a0cdf02535e033615774eedf975aa0b8aedf7c47302bff1e42d95fa1c",
+      "draws": [
+        "person.circle"
+      ]
+    },
+    "user-plus.svg": {
+      "source": "package/icons/outline/user-plus.svg",
+      "sha256": "9a7b6ca2f2f9d6c99b60d4f4d36106305a019cacd44b49f2d83d9e7c5dcbe951",
+      "draws": [
+        "mantine:user-plus"
+      ]
+    },
+    "user.svg": {
+      "source": "package/icons/outline/user.svg",
+      "sha256": "89eb991dd629ba6ad556608bf70528de1e1ca7801a3c9d5566d4f1506e4404c6",
+      "draws": [
+        "person"
+      ]
+    },
+    "users.svg": {
+      "source": "package/icons/outline/users.svg",
+      "sha256": "d101892f8e25d628d32a9011f75a7582878d917892c0a055ea1c80ffbf4b4340",
+      "draws": [
+        "person.2"
+      ]
+    },
+    "video.svg": {
+      "source": "package/icons/outline/video.svg",
+      "sha256": "205bc8d225cc07925d86f653d07b22c265ecabab18251a72f001d73232a9d9aa",
+      "draws": [
+        "video"
+      ]
+    },
+    "volume.svg": {
+      "source": "package/icons/outline/volume.svg",
+      "sha256": "22d085446863a81202f4ee88b5ad86462ad63ff3fe48c678f2f67dcb048a491c",
+      "draws": [
+        "speaker"
+      ]
+    },
+    "wallet.svg": {
+      "source": "package/icons/outline/wallet.svg",
+      "sha256": "de5c729db96bd38c4b37ad65c4f0e8ed7bf4f45b70352736d0d544ac54b6d71e",
+      "draws": [
+        "mantine:wallet"
+      ]
+    },
+    "wifi.svg": {
+      "source": "package/icons/outline/wifi.svg",
+      "sha256": "59f72a06513591963e7c2898eeded0717c3053f91d086560b59defa24da23a93",
+      "draws": [
+        "wifi"
+      ]
+    },
+    "world.svg": {
+      "source": "package/icons/outline/world.svg",
+      "sha256": "25fd225860a3fefe84a028c0dc88b9335c9fca1d8e4b72f5f441f2e9c81c4a68",
+      "draws": [
+        "globe"
+      ]
+    },
+    "x.svg": {
+      "source": "package/icons/outline/x.svg",
+      "sha256": "445e1b53563ad7e089f94dee923c2ef3444c63d45294a733687471a76a3c3b8d",
+      "draws": [
+        "xmark"
+      ]
+    }
+  }
+}

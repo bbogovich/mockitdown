@@ -239,7 +239,10 @@ test("R-REND-014 TC-3: the children of a Group stand as the stack's own children
 test("R-REND-014 TC-3: the children of a Group stand so in every shipped pack", async ({ page }) => {
   test.setTimeout(180_000);
   const errors = await open(page);
-  expect(await regrouped(page, groupedPairs(PACKS, ["ZStack", "HStack", "VStack"], GROUPED.slice(0, 2)))).toEqual([]);
+  // but where Group is the pack's own element: Mantine's Group is a row (R-PACK-045.C4)
+  const own = PACKS.filter((id) => REFERENCES[id].elements.some((e) => e.name === "Group" && e.role !== "group"));
+  expect(own).toEqual(["mantine"]);
+  expect(await regrouped(page, groupedPairs(PACKS.filter((id) => !own.includes(id)), ["ZStack", "HStack", "VStack"], GROUPED.slice(0, 2)))).toEqual([]);
   expect(errors).toEqual([]);
 });
 

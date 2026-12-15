@@ -1,0 +1,87 @@
+// mantine: Mantine: an analytics application in an app shell with nested navigation links, ring progress and a table (the gallery example mantine-app-shell)
+import Mantine
+
+AppShell {
+  AppShellHeader {
+    Burger(size: "sm")
+    Group(gap: 8) {
+      ThemeIcon("sailboat", size: "md", variant: .gradient)
+      Title("Meridian", order: 4)
+    }
+    Spacer()
+    TextInput(placeholder: "Search reports", leftSection: "search", size: "xs").frame(width: 220)
+    ActionIcon("bell", variant: .default, size: "lg")
+    Avatar("Ana Lima", color: .cyan, size: "md")
+  }
+  AppShellNavbar(footer: {
+    NavLink("Help", icon: "lifebuoy")
+    NavLink("Sign out", icon: "logout")
+  }) {
+    NavLink("Dashboard", icon: "gauge")
+    NavLink("Analytics", icon: "presentation-analytics", expanded: true) {
+      NavLink("Audience", selected: true)
+      NavLink("Acquisition")
+      NavLink("Retention")
+    }
+    NavLink("Reports", icon: "report-analytics", badge: 3)
+    NavLink("Campaigns", icon: "speakerphone", expanded: false) {
+      NavLink("Newsletters")
+    }
+    NavLink("Releases", icon: "calendar-stats")
+    NavLink("Settings", icon: "settings")
+  }
+  AppShellMain {
+    Group {
+      Stack(gap: 0) {
+        Title("Audience", order: 2)
+        Text("Visits to the harbour guide, 9 to 15 December", size: "sm", c: "dimmed")
+      }
+      Spacer()
+      SegmentedControl(["Day", "Week", "Month"], value: "Week")
+      Button("Export", leftSection: "download", variant: .default)
+    }
+    SimpleGrid(cols: 4) {
+      Stat("Visitors", "18,204", change: "12%", caption: "since last week", icon: "users")
+      Stat("Sessions", "31,960", change: "8%", caption: "since last week", icon: "activity")
+      Stat("Bounce rate", "34%", change: "3%", positive: false, caption: "since last week", icon: "trending-down")
+      Stat("Time on page", "2:41", change: "5%", caption: "since last week", icon: "clock")
+    }
+    HStack(alignment: .top, spacing: 16) {
+      Card("Goals", subtitle: "Reached this quarter", withBorder: true) {
+        Group(gap: 8) {
+          RingProgress(value: 72, showValue: true, color: .teal).frame(width: 96)
+          Stack(gap: 2) {
+            Text("Newsletter sign-ups", size: "sm", fw: 600)
+            Text("2,160 of 3,000", size: "xs", c: "dimmed")
+          }
+        }
+        Group(gap: 8) {
+          RingProgress(value: 45, showValue: true, color: .grape).frame(width: 96)
+          Stack(gap: 2) {
+            Text("Berths booked", size: "sm", fw: 600)
+            Text("540 of 1,200", size: "xs", c: "dimmed")
+          }
+        }
+        Group(gap: 8) {
+          RingProgress(value: 88, showValue: true).frame(width: 96)
+          Stack(gap: 2) {
+            Text("Guides downloaded", size: "sm", fw: 600)
+            Text("8,800 of 10,000", size: "xs", c: "dimmed")
+          }
+        }
+      }
+      .frame(width: 280)
+      Card("Top pages", subtitle: "By visitors", withBorder: true) {
+        Table(columns: ["Page", "Visitors", "Trend", "Source", "Status"], striped: true) {
+          TableRow { Text("Tide tables", size: "sm", fw: 600); Text("6,120", size: "sm"); Progress(value: 82, size: "sm"); Text("Search", size: "sm"); Badge("Growing", color: .teal, variant: .light) }
+          TableRow { Text("Berth prices", size: "sm", fw: 600); Text("3,874", size: "sm"); Progress(value: 64, size: "sm"); Text("Direct", size: "sm"); Badge("Steady", color: .blue, variant: .light) }
+          TableRow { Text("Race calendar", size: "sm", fw: 600); Text("2,951", size: "sm"); Progress(value: 48, size: "sm"); Text("Newsletter", size: "sm"); Badge("Growing", color: .teal, variant: .light) }
+          TableRow { Text("Harbour map", size: "sm", fw: 600); Text("2,240", size: "sm"); Progress(value: 37, size: "sm"); Text("Search", size: "sm"); Badge("Falling", color: .red, variant: .light) }
+          TableRow { Text("Sailing school", size: "sm", fw: 600); Text("1,498", size: "sm"); Progress(value: 24, size: "sm"); Text("Social", size: "sm"); Badge("New", color: .grape, variant: .light) }
+          TableRow { Text("Weather notes", size: "sm", fw: 600); Text("1,106", size: "sm"); Progress(value: 18, size: "sm"); Text("Direct", size: "sm"); Badge("Steady", color: .blue, variant: .light) }
+        }
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+}

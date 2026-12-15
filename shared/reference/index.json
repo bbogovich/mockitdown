@@ -41,7 +41,8 @@
     "slds",
     "atlassian",
     "fluent-web",
-    "chakra"
+    "chakra",
+    "mantine"
    ]
   },
   {

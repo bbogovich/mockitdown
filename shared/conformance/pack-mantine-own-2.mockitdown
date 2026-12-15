@@ -1,0 +1,16 @@
+// mantine own elements: Autocomplete, Avatar, AvatarGroup, Badge, Blockquote, Box, Breadcrumbs, Burger, Button, ButtonGroup, Calendar, Card
+VStack(alignment: .leading, spacing: 12) {
+  Autocomplete("Port", placeholder: "Start typing", open: true, data: ["Lisbon", "Limerick", "Livorno"])
+  Avatar("Ana Lima", color: .cyan)
+  AvatarGroup { Avatar("Ana Lima"); Avatar("Ben Okafor"); Avatar("Chen Wu"); Avatar("+3") }
+  Badge("New", color: .teal)
+  Blockquote("The sea finds out everything you did wrong.", cite: "A harbour master")
+  Box() { Text("Content"); Button("Action") }
+  Breadcrumbs(["Regattas", "Autumn", "Results"])
+  Burger()
+  Button("Save")
+  ButtonGroup { Button("Day", variant: .default); Button("Week", variant: .default); Button("Month", variant: .default) }
+  Calendar(value: "2026-12-15").frame(width: 268)
+  Card("Harbour day", subtitle: "Saturday, 10:00", actions: { Button("Book", variant: .light) }, withBorder: true) { Text("Boats, food stalls and a swim to the buoy.", size: "sm", c: "dimmed") }
+}
+.padding()

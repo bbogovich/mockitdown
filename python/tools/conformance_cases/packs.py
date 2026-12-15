@@ -106,6 +106,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "atlassian-board": "atlassian-board",  # R-PACK-035.C12
     "fluent-web-teams-tab": "fluent-web-teams-tab",  # R-PACK-042.C9
     "chakra-dashboard": "chakra-dashboard",  # R-PACK-044.C9
+    "mantine-app-shell": "mantine-app-shell",  # R-PACK-045.C9
     "cde-screen": "cde-desktop",  # R-PACK-008.C30
     "irix-screen": "irix-desktop",  # R-PACK-033.C12
     "appkit-desktop": "appkit-desktop",  # R-PACK-040.C10

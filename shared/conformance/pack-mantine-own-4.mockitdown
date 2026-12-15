@@ -1,0 +1,16 @@
+// mantine own elements: ColorPicker, Container, CopyButton, DataList, DataListItem, DateInput, DatePickerInput, Dialog, Divider, Drawer, Dropzone, EmptyState
+VStack(alignment: .leading, spacing: 12) {
+  ColorPicker(value: "#228be6", swatches: ["#fa5252", "#be4bdb", "#228be6", "#12b886", "#fab005"])
+  Container { Title("Results", order: 2); Text("Everything that was raced this season.") }
+  CopyButton("Copy link", icon: "copy")
+  DataList { DataListItem("Skipper", "Ana Lima"); DataListItem("Boat", "Blue Heron") }
+  DataListItem("Boat", "Blue Heron")
+  DateInput("Closes", value: "2026-12-18")
+  DatePickerInput("Starts", value: "2026-12-15")
+  Dialog("Subscribe to the newsletter") { TextInput(placeholder: "you@example.com"); Button("Subscribe") }
+  Divider(label: "Or continue with mail").frame(width: 280)
+  Drawer("Filters", actions: { Button("Apply") }) { Checkbox("Open for entry", checked: true); Checkbox("Finished") }
+  Dropzone("Drag images here or click to select files", hint: "Up to five files, 5 MB each", icon: "photo")
+  EmptyState("No boats yet", description: "Add the first one to plan a race.", icon: "sailboat") { Button("Add a boat") }
+}
+.padding()

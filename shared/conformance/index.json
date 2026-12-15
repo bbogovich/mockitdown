@@ -657,6 +657,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-mantine",
+      "area": "pack"
+    },
+    {
       "name": "pack-mui",
       "area": "pack"
     },
@@ -1505,6 +1509,50 @@
       "area": "pack"
     },
     {
+      "name": "pack-mantine-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-mantine-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-mantine-own-3",
+      "area": "pack"
+    },
+    {
+      "name": "pack-mantine-own-4",
+      "area": "pack"
+    },
+    {
+      "name": "pack-mantine-own-5",
+      "area": "pack"
+    },
+    {
+      "name": "pack-mantine-own-6",
+      "area": "pack"
+    },
+    {
+      "name": "pack-mantine-own-7",
+      "area": "pack"
+    },
+    {
+      "name": "pack-mantine-own-8",
+      "area": "pack"
+    },
+    {
+      "name": "pack-mantine-own-9",
+      "area": "pack"
+    },
+    {
+      "name": "pack-mantine-own-10",
+      "area": "pack"
+    },
+    {
+      "name": "pack-mantine-own-11",
+      "area": "pack"
+    },
+    {
       "name": "pack-mui-own-1",
       "area": "pack"
     },
@@ -2347,6 +2395,10 @@
     {
       "name": "chakra-dashboard",
       "area": "chakra"
+    },
+    {
+      "name": "mantine-app-shell",
+      "area": "mantine"
     },
     {
       "name": "cde-screen",

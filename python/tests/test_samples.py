@@ -116,7 +116,7 @@ class DeclaredSampleTests(unittest.TestCase):
                     bad.append(f"{f.stem}:{e['name']}")
                 elif role == "tab" and "{" not in s:
                     bad.append(f"{f.stem}:{e['name']}")
-                elif role == "datepicker" and not re.search(r"\d{4}-\d\d-\d\d", s):
+                elif role == "datepicker" and not re.search(r"\d{4}-\d\d-\d\d|\d\d:\d\d", s):
                     bad.append(f"{f.stem}:{e['name']}")
                 elif role == "chart" and not re.search(r"(values?|points|matrix|series):|\[", s):
                     bad.append(f"{f.stem}:{e['name']}")

@@ -1,0 +1,16 @@
+// mantine own elements: MultiSelect, NativeSelect, NavLink, Notification, NumberInput, Option, Pagination, Paper, PasswordInput, Pill, PillGroup, PillsInput
+VStack(alignment: .leading, spacing: 12) {
+  MultiSelect("Stacks", value: ["React", "Svelte"]) { Option("React"); Option("Vue"); Option("Svelte") }
+  NativeSelect("Units", value: "Knots") { Option("Knots"); Option("Metres per second") }
+  NavLink("Reports", icon: "report-analytics", expanded: true) { NavLink("Traffic", selected: true); NavLink("Revenue") }.frame(width: 240)
+  Notification("Entries are open", message: "248 boats have signed up so far.", color: .teal, icon: "checkmark")
+  NumberInput("Places", value: 24)
+  Option("Content")
+  Pagination(total: 10, value: 3)
+  Paper(withBorder: true, shadow: .sm) { Text("Any content on its own ground") }
+  PasswordInput("Password", value: "harbour-light")
+  Pill("sailing", withRemoveButton: true)
+  PillGroup { Pill("sailing"); Pill("weather") }
+  PillsInput("Crew") { Pill("Ana Lima", withRemoveButton: true); InputField("Search people") }
+}
+.padding()

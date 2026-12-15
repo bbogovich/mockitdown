@@ -1,0 +1,3204 @@
+{
+ "id": "mantine",
+ "name": "Mantine",
+ "framework": "Mantine 9 · React",
+ "version": "9",
+ "modules": [
+  "Mantine",
+  "MantineCore",
+  "MantineReact"
+ ],
+ "device": "desktop",
+ "chrome": "browser",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    393,
+    852
+   ],
+   "chrome": "ios"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "ios"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1180,
+    820
+   ],
+   "chrome": "browser"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "browser"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    1280,
+    800
+   ],
+   "chrome": "browser"
+  },
+  {
+   "name": "wide",
+   "size": [
+    1440,
+    900
+   ],
+   "chrome": "browser"
+  }
+ ],
+ "group": "Web",
+ "trademarks": null,
+ "elements": [
+  {
+   "name": "Accordion",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0,
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "contained",
+    "filled",
+    "separated"
+   ],
+   "doc": "Accordion: AccordionItem children; variant .default, .contained, .filled or .separated; radius:",
+   "own": true,
+   "sample": "Accordion(variant: .separated) { AccordionItem(\"What is included?\", expanded: true) { Text(\"The boat, life jackets and lunch.\", size: \"sm\") }; AccordionItem(\"Can I bring a dog?\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Accordion(variant: .separated) { AccordionItem(\"What is included?\", expanded: true) { Text(\"The boat, life jackets and lunch.\", size: \"sm\") }; AccordionItem(\"Can I bring a dog?\") }.variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Accordion(variant: .separated) { AccordionItem(\"What is included?\", expanded: true) { Text(\"The boat, life jackets and lunch.\", size: \"sm\") }; AccordionItem(\"Can I bring a dog?\") }.variant(\"contained\"); Text(\"contained\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Accordion(variant: .separated) { AccordionItem(\"What is included?\", expanded: true) { Text(\"The boat, life jackets and lunch.\", size: \"sm\") }; AccordionItem(\"Can I bring a dog?\") }.variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Accordion(variant: .separated) { AccordionItem(\"What is included?\", expanded: true) { Text(\"The boat, life jackets and lunch.\", size: \"sm\") }; AccordionItem(\"Can I bring a dog?\") }.variant(\"separated\"); Text(\"separated\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "AccordionItem",
+   "role": "accordion",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Accordion item: its control (title, icon:) and, with expanded: true, its panel",
+   "own": true,
+   "sample": "AccordionItem(\"What is included?\", expanded: true) { Text(\"The boat, life jackets and lunch.\", size: \"sm\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ActionIcon",
+   "role": "button",
+   "params": [
+    "icon"
+   ],
+   "defaults": {
+    "iconOnly": true,
+    "variant": "filled"
+   },
+   "variants": [
+    "filled",
+    "light",
+    "outline",
+    "subtle",
+    "default",
+    "white",
+    "transparent",
+    "gradient"
+   ],
+   "doc": "Action icon: a square button holding an icon; variants as Button; size \"xs\" (18), \"sm\" (22), \"md\" (28, the default), \"lg\" (34) or \"xl\" (44); color:, radius:",
+   "own": true,
+   "sample": "ActionIcon(\"adjustments-horizontal\", variant: .light)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { ActionIcon(\"adjustments-horizontal\", variant: .light).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ActionIcon(\"adjustments-horizontal\", variant: .light).variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ActionIcon(\"adjustments-horizontal\", variant: .light).variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ActionIcon(\"adjustments-horizontal\", variant: .light).variant(\"subtle\"); Text(\"subtle\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ActionIcon(\"adjustments-horizontal\", variant: .light).variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ActionIcon(\"adjustments-horizontal\", variant: .light).variant(\"white\"); Text(\"white\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ActionIcon(\"adjustments-horizontal\", variant: .light).variant(\"transparent\"); Text(\"transparent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ActionIcon(\"adjustments-horizontal\", variant: .light).variant(\"gradient\"); Text(\"gradient\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "ActionIconGroup",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {
+    "variant": "buttongroup"
+   },
+   "variants": [],
+   "doc": "Action icon group: ActionIcon children joined in a row",
+   "own": true,
+   "sample": "ActionIconGroup { ActionIcon(\"photo\", variant: .default); ActionIcon(\"settings\", variant: .default); ActionIcon(\"heart\", variant: .default) }",
+   "variants_sample": null
+  },
+  {
+   "name": "Alert",
+   "role": "alert",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "light"
+   },
+   "variants": [
+    "light",
+    "filled",
+    "outline",
+    "default",
+    "transparent",
+    "white"
+   ],
+   "doc": "Alert: title, message: (or content), icon:; variant .light (default), .filled, .outline, .default, .transparent or .white; color:, radius:, withCloseButton: true",
+   "own": true,
+   "sample": "Alert(\"Gale warning\", message: \"Starts are moved to Sunday.\", icon: \"info-circle\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Gale warning\", message: \"Starts are moved to Sunday.\", icon: \"info-circle\").variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Gale warning\", message: \"Starts are moved to Sunday.\", icon: \"info-circle\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Gale warning\", message: \"Starts are moved to Sunday.\", icon: \"info-circle\").variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Gale warning\", message: \"Starts are moved to Sunday.\", icon: \"info-circle\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Gale warning\", message: \"Starts are moved to Sunday.\", icon: \"info-circle\").variant(\"transparent\"); Text(\"transparent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Alert(\"Gale warning\", message: \"Starts are moved to Sunday.\", icon: \"info-circle\").variant(\"white\"); Text(\"white\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Anchor",
+   "role": "link",
+   "params": [
+    "label",
+    "href"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Anchor: a link in the primary colour; size: as Text, c: a palette, underline: .always",
+   "own": true,
+   "sample": "Anchor(\"Read the sailing notes\")",
+   "variants_sample": null
+  },
+  {
+   "name": "AppShell",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "App shell: AppShellHeader across the top, AppShellNavbar, AppShellMain and AppShellAside side by side, AppShellFooter across the foot; fills the screen",
+   "own": true,
+   "sample": "AppShell { AppShellHeader { Burger(); Title(\"Meridian\", order: 4) }; AppShellNavbar { NavLink(\"Dashboard\", icon: \"gauge\", selected: true); NavLink(\"Reports\", icon: \"report-analytics\") }; AppShellMain { Text(\"Page content\") } }.frame(width: 560, height: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "AppShellAside",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 12
+   },
+   "variants": [],
+   "doc": "Aside of an AppShell: a column at its end behind a line, 280 points wide",
+   "own": true,
+   "sample": "AppShellAside { Title(\"Details\", order: 5); Text(\"Nothing selected\", size: \"sm\", c: \"dimmed\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "AppShellFooter",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "spacing": 16
+   },
+   "variants": [],
+   "doc": "Footer of an AppShell: one row across its foot behind a line",
+   "own": true,
+   "sample": "AppShellFooter { Text(\"Data until 9 December\", size: \"sm\", c: \"dimmed\"); Spacer(); Anchor(\"Status page\", size: \"sm\") }.frame(width: 440)",
+   "variants_sample": null
+  },
+  {
+   "name": "AppShellHeader",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "spacing": 16
+   },
+   "variants": [],
+   "doc": "Header of an AppShell: one row across its top, 60 points high, behind a line",
+   "own": true,
+   "sample": "AppShellHeader { Burger(); Title(\"Meridian\", order: 4); Spacer(); ActionIcon(\"bell\", variant: .default) }.frame(width: 440)",
+   "variants_sample": null
+  },
+  {
+   "name": "AppShellMain",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 16
+   },
+   "variants": [],
+   "doc": "Main area of an AppShell: the page's content, 16 points inside",
+   "own": true,
+   "sample": "AppShellMain { Title(\"Reports\", order: 2); Text(\"Everything measured this week.\") }.frame(width: 320)",
+   "variants_sample": null
+  },
+  {
+   "name": "AppShellNavbar",
+   "role": "sidebar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Navigation bar of an AppShell: NavLink children; title:, header: and footer:, width: (260)",
+   "own": true,
+   "sample": "AppShellNavbar(footer: { NavLink(\"Sign out\", icon: \"logout\") }) { NavLink(\"Dashboard\", icon: \"gauge\", selected: true); NavLink(\"Reports\", icon: \"report-analytics\") }.frame(height: 220)",
+   "variants_sample": null
+  },
+  {
+   "name": "Autocomplete",
+   "role": "select",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Autocomplete: a text input with suggestions, open: true; arguments as Select",
+   "own": true,
+   "sample": "Autocomplete(\"Port\", placeholder: \"Start typing\", open: true, data: [\"Lisbon\", \"Limerick\", \"Livorno\"])",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Autocomplete(\"Port\", placeholder: \"Start typing\", open: true, data: [\"Lisbon\", \"Limerick\", \"Livorno\"]).variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Autocomplete(\"Port\", placeholder: \"Start typing\", open: true, data: [\"Lisbon\", \"Limerick\", \"Livorno\"]).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Autocomplete(\"Port\", placeholder: \"Start typing\", open: true, data: [\"Lisbon\", \"Limerick\", \"Livorno\"]).variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Avatar",
+   "role": "avatar",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "variant": "light"
+   },
+   "variants": [
+    "light",
+    "filled",
+    "outline",
+    "default",
+    "transparent",
+    "white",
+    "gradient"
+   ],
+   "doc": "Avatar: name gives the initials, src:, icon:; variant .light (default), .filled, .outline, .default, .transparent or .white; size \"xs\" (16), \"sm\" (26), \"md\" (38, the default), \"lg\" (56) or \"xl\" (84); color:, radius:",
+   "own": true,
+   "sample": "Avatar(\"Ana Lima\", color: .cyan)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Avatar(\"Ana Lima\", color: .cyan).variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Avatar(\"Ana Lima\", color: .cyan).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Avatar(\"Ana Lima\", color: .cyan).variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Avatar(\"Ana Lima\", color: .cyan).variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Avatar(\"Ana Lima\", color: .cyan).variant(\"transparent\"); Text(\"transparent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Avatar(\"Ana Lima\", color: .cyan).variant(\"white\"); Text(\"white\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Avatar(\"Ana Lima\", color: .cyan).variant(\"gradient\"); Text(\"gradient\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "AvatarGroup",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {
+    "variant": "avatars"
+   },
+   "variants": [],
+   "doc": "Avatar group: overlapping Avatar children, each ringed in the page colour",
+   "own": true,
+   "sample": "AvatarGroup { Avatar(\"Ana Lima\"); Avatar(\"Ben Okafor\"); Avatar(\"Chen Wu\"); Avatar(\"+3\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Badge",
+   "role": "badge",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "variant": "filled"
+   },
+   "variants": [
+    "filled",
+    "light",
+    "outline",
+    "dot",
+    "default",
+    "white",
+    "transparent",
+    "gradient"
+   ],
+   "doc": "Badge: capitals on a pill; variant .filled (default), .light, .outline, .dot, .default, .white, .transparent or .gradient; size \"xs\" to \"xl\"; color:, radius:, icon:",
+   "own": true,
+   "sample": "Badge(\"New\", color: .teal)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Badge(\"New\", color: .teal).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Badge(\"New\", color: .teal).variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Badge(\"New\", color: .teal).variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Badge(\"New\", color: .teal).variant(\"dot\"); Text(\"dot\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Badge(\"New\", color: .teal).variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Badge(\"New\", color: .teal).variant(\"white\"); Text(\"white\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Badge(\"New\", color: .teal).variant(\"transparent\"); Text(\"transparent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Badge(\"New\", color: .teal).variant(\"gradient\"); Text(\"gradient\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Blockquote",
+   "role": "labeled",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Blockquote: the quotation on its palette's light ground beside its bar, cite: below; color:, icon: is not drawn",
+   "own": true,
+   "sample": "Blockquote(\"The sea finds out everything you did wrong.\", cite: \"A harbour master\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Box",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "Box: a plain block; padding, background and border by modifiers",
+   "own": true,
+   "sample": "Box() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Breadcrumbs",
+   "role": "breadcrumb",
+   "params": [
+    "items"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Breadcrumbs: the path, the last item the current page",
+   "own": true,
+   "sample": "Breadcrumbs([\"Regattas\", \"Autumn\", \"Results\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Burger",
+   "role": "button",
+   "params": [],
+   "defaults": {
+    "icon": "line.3.horizontal",
+    "iconOnly": true,
+    "variant": "burger"
+   },
+   "variants": [],
+   "doc": "Burger: the menu button's three lines; opened: true draws the cross; size \"xs\" to \"xl\"",
+   "own": true,
+   "sample": "Burger()",
+   "variants_sample": null
+  },
+  {
+   "name": "Button",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "filled"
+   },
+   "variants": [
+    "filled",
+    "light",
+    "outline",
+    "subtle",
+    "default",
+    "white",
+    "transparent",
+    "gradient"
+   ],
+   "doc": "Button: variant .filled (default), .light, .outline, .subtle, .default, .white, .transparent or .gradient; size \"xs\" (30), \"sm\" (36, the default), \"md\" (42), \"lg\" (50), \"xl\" (60) or \"compact-xs\" to \"compact-xl\"; color:, radius:, leftSection: and rightSection: (icons), loading:",
+   "own": true,
+   "sample": "Button(\"Save\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Button(\"Save\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Save\").variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Save\").variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Save\").variant(\"subtle\"); Text(\"subtle\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Save\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Save\").variant(\"white\"); Text(\"white\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Save\").variant(\"transparent\"); Text(\"transparent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Save\").variant(\"gradient\"); Text(\"gradient\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "ButtonGroup",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {
+    "variant": "buttongroup"
+   },
+   "variants": [],
+   "doc": "Button group: buttons joined in a row; orientation .vertical stacks them",
+   "own": true,
+   "sample": "ButtonGroup { Button(\"Day\", variant: .default); Button(\"Week\", variant: .default); Button(\"Month\", variant: .default) }",
+   "variants_sample": null
+  },
+  {
+   "name": "Calendar",
+   "role": "calendar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Calendar: one month; value: the day chosen; DatePicker is the same with a choice",
+   "own": true,
+   "sample": "Calendar(value: \"2026-12-15\").frame(width: 268)",
+   "variants_sample": null
+  },
+  {
+   "name": "Card",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Card: title, subtitle:, image:, content and actions:; withBorder: true, shadow: .xs to .xl, padding of 16; radius:",
+   "own": true,
+   "sample": "Card(\"Harbour day\", subtitle: \"Saturday, 10:00\", actions: { Button(\"Book\", variant: .light) }, withBorder: true) { Text(\"Boats, food stalls and a swim to the buoy.\", size: \"sm\", c: \"dimmed\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "CardSection",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 8
+   },
+   "variants": [],
+   "doc": "Card section: content that reaches the Card's edges; withBorder: true draws its line",
+   "own": true,
+   "sample": "CardSection() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Center",
+   "role": "zstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Center: its content in the middle of it",
+   "own": true,
+   "sample": "Center() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Checkbox",
+   "role": "checkbox",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "filled"
+   },
+   "variants": [
+    "filled",
+    "outline",
+    "light"
+   ],
+   "doc": "Checkbox: label, checked: true or .indeterminate; variant .filled (default), .outline or .light; size \"xs\" to \"xl\"; color:, radius:, error: true",
+   "own": true,
+   "sample": "Checkbox(\"Send the programme by mail\", checked: true)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Checkbox(\"Send the programme by mail\", checked: true).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Checkbox(\"Send the programme by mail\", checked: true).variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Checkbox(\"Send the programme by mail\", checked: true).variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "CheckboxCard",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "checked": false
+   },
+   "variants": [],
+   "doc": "Checkbox card: a bordered card to choose, its check box before title and description:; checked: true",
+   "own": true,
+   "sample": "CheckboxCard(\"Race alerts\", description: \"When a start is moved\", checked: true)",
+   "variants_sample": null
+  },
+  {
+   "name": "CheckboxGroup",
+   "role": "section",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Checkbox group: Checkbox children below each other under a label; description:",
+   "own": true,
+   "sample": "CheckboxGroup(\"Notify\") { Checkbox(\"Skippers\", checked: true); Checkbox(\"Volunteers\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Chip",
+   "role": "chip",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "outline"
+   },
+   "variants": [
+    "outline",
+    "light",
+    "filled"
+   ],
+   "doc": "Chip: a choice as a pill, checked: true with its tick; variant .outline (default), .light or .filled; size \"xs\" to \"xl\"; color:, radius:",
+   "own": true,
+   "sample": "Chip(\"Beginners\", checked: true)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Chip(\"Beginners\", checked: true).variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chip(\"Beginners\", checked: true).variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chip(\"Beginners\", checked: true).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "ChipGroup",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {
+    "variant": "plain"
+   },
+   "variants": [],
+   "doc": "Chip group: Chip children in a row",
+   "own": true,
+   "sample": "ChipGroup { Chip(\"Beginners\", checked: true); Chip(\"Families\"); Chip(\"Night\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "CloseButton",
+   "role": "button",
+   "params": [],
+   "defaults": {
+    "icon": "xmark",
+    "iconOnly": true,
+    "variant": "close"
+   },
+   "variants": [],
+   "doc": "Close button: the cross alone; size as ActionIcon",
+   "own": true,
+   "sample": "CloseButton()",
+   "variants_sample": null
+  },
+  {
+   "name": "Code",
+   "role": "badge",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "variant": "code"
+   },
+   "variants": [],
+   "doc": "Inline code; color: gives it a palette's ground (a block of code is a CodeBlock)",
+   "own": true,
+   "sample": "Code(\"npm run build\")",
+   "variants_sample": null
+  },
+  {
+   "name": "CodeHighlight",
+   "role": "code",
+   "params": [
+    "code"
+   ],
+   "defaults": {
+    "lineNumbers": false
+   },
+   "variants": [],
+   "doc": "Code highlight: code, language:",
+   "own": true,
+   "sample": "CodeHighlight(\"const knots = speed * 1.944;\", language: \"js\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Collapse",
+   "role": "accordion",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "collapse"
+   },
+   "variants": [],
+   "doc": "Collapse: a control and the content it shows, opened: true",
+   "own": true,
+   "sample": "Collapse(\"Race details\", opened: true) { Text(\"Start at 10:00, course B.\", size: \"sm\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ColorInput",
+   "role": "textfield",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "icon": "circle.fill",
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Color input: a colour's value beside its swatch, drawn in the palette of color:; arguments as TextInput",
+   "own": true,
+   "sample": "ColorInput(\"Accent\", value: \"#be4bdb\", color: .grape)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { ColorInput(\"Accent\", value: \"#be4bdb\", color: .grape).variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ColorInput(\"Accent\", value: \"#be4bdb\", color: .grape).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ColorInput(\"Accent\", value: \"#be4bdb\", color: .grape).variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "ColorPicker",
+   "role": "swatches",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Color picker: the swatches: a colour is chosen from, value: the one chosen",
+   "own": true,
+   "sample": "ColorPicker(value: \"#228be6\", swatches: [\"#fa5252\", \"#be4bdb\", \"#228be6\", \"#12b886\", \"#fab005\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Container",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 16
+   },
+   "variants": [],
+   "doc": "Container: the page column, centred, 960 points wide at most (size \"xs\" 540, \"sm\" 720, \"lg\" 1140, \"xl\" 1320)",
+   "own": true,
+   "sample": "Container { Title(\"Results\", order: 2); Text(\"Everything that was raced this season.\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "CopyButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "filled"
+   },
+   "variants": [
+    "filled",
+    "light",
+    "outline",
+    "subtle",
+    "default",
+    "white",
+    "transparent",
+    "gradient"
+   ],
+   "doc": "Copy button: copies a value; copied: true shows it done, in teal, as the documentation's example does",
+   "own": true,
+   "sample": "CopyButton(\"Copy link\", icon: \"copy\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { CopyButton(\"Copy link\", icon: \"copy\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CopyButton(\"Copy link\", icon: \"copy\").variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CopyButton(\"Copy link\", icon: \"copy\").variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CopyButton(\"Copy link\", icon: \"copy\").variant(\"subtle\"); Text(\"subtle\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CopyButton(\"Copy link\", icon: \"copy\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CopyButton(\"Copy link\", icon: \"copy\").variant(\"white\"); Text(\"white\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CopyButton(\"Copy link\", icon: \"copy\").variant(\"transparent\"); Text(\"transparent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { CopyButton(\"Copy link\", icon: \"copy\").variant(\"gradient\"); Text(\"gradient\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "DataList",
+   "role": "list",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Data list: DataListItem children, label beside value",
+   "own": true,
+   "sample": "DataList { DataListItem(\"Skipper\", \"Ana Lima\"); DataListItem(\"Boat\", \"Blue Heron\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "DataListItem",
+   "role": "labeled",
+   "params": [
+    "label",
+    "value"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Data list item: label and value",
+   "own": true,
+   "sample": "DataListItem(\"Boat\", \"Blue Heron\")",
+   "variants_sample": null
+  },
+  {
+   "name": "DateInput",
+   "role": "datepicker",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Date input: a date typed or chosen; arguments as DatePickerInput",
+   "own": true,
+   "sample": "DateInput(\"Closes\", value: \"2026-12-18\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DateInput(\"Closes\", value: \"2026-12-18\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DateInput(\"Closes\", value: \"2026-12-18\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DateInput(\"Closes\", value: \"2026-12-18\").variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "DatePickerInput",
+   "role": "datepicker",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Date picker input: label, value: (2026-12-15), placeholder:; arguments as TextInput",
+   "own": true,
+   "sample": "DatePickerInput(\"Starts\", value: \"2026-12-15\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DatePickerInput(\"Starts\", value: \"2026-12-15\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePickerInput(\"Starts\", value: \"2026-12-15\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePickerInput(\"Starts\", value: \"2026-12-15\").variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Dialog",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "closable": true,
+    "variant": "corner"
+   },
+   "variants": [],
+   "doc": "Dialog: a small panel at the corner of the page, which stays usable: title, message:, content and actions:",
+   "own": true,
+   "sample": "Dialog(\"Subscribe to the newsletter\") { TextInput(placeholder: \"you@example.com\"); Button(\"Subscribe\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Divider",
+   "role": "divider",
+   "params": [],
+   "defaults": {
+    "variant": "solid"
+   },
+   "variants": [
+    "solid",
+    "dashed",
+    "dotted"
+   ],
+   "doc": "Divider: label:, orientation .vertical, variant .solid (default), .dashed or .dotted, size \"xs\" to \"xl\"",
+   "own": true,
+   "sample": "Divider(label: \"Or continue with mail\").frame(width: 280)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Divider(label: \"Or continue with mail\").frame(width: 280).variant(\"solid\"); Text(\"solid\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Divider(label: \"Or continue with mail\").frame(width: 280).variant(\"dashed\"); Text(\"dashed\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Divider(label: \"Or continue with mail\").frame(width: 280).variant(\"dotted\"); Text(\"dotted\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Drawer",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "closable": true,
+    "position": "left",
+    "variant": "drawer"
+   },
+   "variants": [],
+   "doc": "Drawer: a panel at the side of the dimmed page, position: .right (or .left, the default); size as Modal",
+   "own": true,
+   "sample": "Drawer(\"Filters\", actions: { Button(\"Apply\") }) { Checkbox(\"Open for entry\", checked: true); Checkbox(\"Finished\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Dropzone",
+   "role": "dropzone",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Dropzone: where files are dropped: label, hint:, icon:",
+   "own": true,
+   "sample": "Dropzone(\"Drag images here or click to select files\", hint: \"Up to five files, 5 MB each\", icon: \"photo\")",
+   "variants_sample": null
+  },
+  {
+   "name": "EmptyState",
+   "role": "emptystate",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Empty state: icon:, title, description: and actions",
+   "own": true,
+   "sample": "EmptyState(\"No boats yet\", description: \"Add the first one to plan a race.\", icon: \"sailboat\") { Button(\"Add a boat\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Fieldset",
+   "role": "section",
+   "params": [
+    "legend"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Fieldset: a legend in the border around its inputs; variant .default, .filled or .unstyled",
+   "own": true,
+   "sample": "Fieldset(\"Contact\") { TextInput(\"Name\", value: \"Ana Lima\"); TextInput(\"Email\", value: \"ana@example.com\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Fieldset(\"Contact\") { TextInput(\"Name\", value: \"Ana Lima\"); TextInput(\"Email\", value: \"ana@example.com\") }.variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Fieldset(\"Contact\") { TextInput(\"Name\", value: \"Ana Lima\"); TextInput(\"Email\", value: \"ana@example.com\") }.variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Fieldset(\"Contact\") { TextInput(\"Name\", value: \"Ana Lima\"); TextInput(\"Email\", value: \"ana@example.com\") }.variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "FileButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "filled"
+   },
+   "variants": [
+    "filled",
+    "light",
+    "outline",
+    "subtle",
+    "default",
+    "white",
+    "transparent",
+    "gradient"
+   ],
+   "doc": "File button: a button that opens the file chooser; arguments as Button",
+   "own": true,
+   "sample": "FileButton(\"Upload image\", icon: \"upload\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { FileButton(\"Upload image\", icon: \"upload\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileButton(\"Upload image\", icon: \"upload\").variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileButton(\"Upload image\", icon: \"upload\").variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileButton(\"Upload image\", icon: \"upload\").variant(\"subtle\"); Text(\"subtle\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileButton(\"Upload image\", icon: \"upload\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileButton(\"Upload image\", icon: \"upload\").variant(\"white\"); Text(\"white\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileButton(\"Upload image\", icon: \"upload\").variant(\"transparent\"); Text(\"transparent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileButton(\"Upload image\", icon: \"upload\").variant(\"gradient\"); Text(\"gradient\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "FileInput",
+   "role": "textfield",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "File input: the file's name or a placeholder; arguments as TextInput",
+   "own": true,
+   "sample": "FileInput(\"Programme\", placeholder: \"Choose a PDF\", leftSection: \"file-text\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { FileInput(\"Programme\", placeholder: \"Choose a PDF\", leftSection: \"file-text\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileInput(\"Programme\", placeholder: \"Choose a PDF\", leftSection: \"file-text\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { FileInput(\"Programme\", placeholder: \"Choose a PDF\", leftSection: \"file-text\").variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Flex",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "Flex: children in a row without a gap; gap:, align:",
+   "own": true,
+   "sample": "Flex() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Grid",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "spacing": 16
+   },
+   "variants": [],
+   "doc": "Grid: GridRow children or columns: n; gutter: 16",
+   "own": true,
+   "sample": "Grid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Group",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "spacing": 16
+   },
+   "variants": [],
+   "doc": "Group: children in a row, gap: 16 without it; justify by a Spacer()",
+   "own": true,
+   "sample": "Group() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Highlight",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Highlight: text whose words between ** are marked; color:",
+   "own": true,
+   "sample": "Highlight(\"The start moves to **10:30** on Sunday\")",
+   "variants_sample": null
+  },
+  {
+   "name": "HoverCard",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "hovercard"
+   },
+   "variants": [],
+   "doc": "Hover card: what a target shows on hover, on the same panel",
+   "own": true,
+   "sample": "HoverCard(\"Ana Lima\", subtitle: \"Skipper, Blue Heron\", avatar: \"Ana Lima\") { Text(\"Four regattas this season.\", size: \"sm\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Image",
+   "role": "image",
+   "params": [
+    "src"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Image: src, radius:, fit by .resizable().scaledToFill()",
+   "own": true,
+   "sample": "Image().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Indicator",
+   "role": "zstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Indicator: a dot (or label: by a Badge) at the corner of its content; color:, size of 10 points; processing: true",
+   "own": true,
+   "sample": "Indicator(color: .red) { Avatar(\"Ana Lima\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "InputField",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "variant": "placeholder"
+   },
+   "variants": [],
+   "doc": "The text field inside a TagsInput or PillsInput, showing its placeholder",
+   "own": true,
+   "sample": "InputField(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "JsonInput",
+   "role": "textfield",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "kind": "multiline",
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "JSON input: a Textarea for JSON in the monospaced font; error: when it does not parse",
+   "own": true,
+   "sample": "JsonInput(\"Settings\", value: \"{ \\\"units\\\": \\\"knots\\\" }\", rows: 3)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { JsonInput(\"Settings\", value: \"{ \\\"units\\\": \\\"knots\\\" }\", rows: 3).variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { JsonInput(\"Settings\", value: \"{ \\\"units\\\": \\\"knots\\\" }\", rows: 3).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { JsonInput(\"Settings\", value: \"{ \\\"units\\\": \\\"knots\\\" }\", rows: 3).variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Kbd",
+   "role": "kbd",
+   "params": [
+    "keys"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Keyboard key: a key or a list of keys; size \"xs\" to \"xl\"",
+   "own": true,
+   "sample": "Kbd([\"⌘\", \"K\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "List",
+   "role": "list",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "List: ListItem children; type .unordered draws bullets and .ordered numbers, without it rows; size \"xs\" to \"xl\"",
+   "own": true,
+   "sample": "List(type: .unordered) { ListItem(\"Check the forecast\"); ListItem(\"Rig the boat\"); ListItem(\"Sign the log\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ListItem",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "List item: title, subtitle:, icon: in the bullet's place, trailing:",
+   "own": true,
+   "sample": "ListItem(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Loader",
+   "role": "progress",
+   "params": [],
+   "defaults": {
+    "kind": "spinner",
+    "variant": "oval"
+   },
+   "variants": [
+    "oval",
+    "bars",
+    "dots"
+   ],
+   "doc": "Loader: type .oval (default), .bars or .dots; size \"xs\" (18), \"sm\" (22), \"md\" (36), \"lg\" (44) or \"xl\" (58); color:",
+   "own": true,
+   "sample": "Loader()",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Loader().variant(\"oval\"); Text(\"oval\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Loader().variant(\"bars\"); Text(\"bars\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Loader().variant(\"dots\"); Text(\"dots\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "LoadingOverlay",
+   "role": "zstack",
+   "params": [],
+   "defaults": {
+    "emphasis": true
+   },
+   "variants": [],
+   "doc": "Loading overlay: a loader over its dimmed content; visible: false takes it away",
+   "own": true,
+   "sample": "LoadingOverlay { VStack { TextInput(\"Name\", value: \"Ana Lima\"); Button(\"Save\") } }.frame(width: 260)",
+   "variants_sample": null
+  },
+  {
+   "name": "MantineProvider",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch"
+   },
+   "variants": [],
+   "doc": "The provider around an application: draws nothing of its own; primaryColor: (or color:) sets the palette of everything in it",
+   "own": true,
+   "sample": "MantineProvider(primaryColor: .grape) { Button(\"Save\"); Progress(value: 60) }",
+   "variants_sample": null
+  },
+  {
+   "name": "Mark",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Mark: highlighted text; color: one of the palettes, yellow without it",
+   "own": true,
+   "sample": "Mark(\"offline maps\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Menu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "filled",
+    "light",
+    "outline",
+    "subtle",
+    "default",
+    "white",
+    "transparent",
+    "gradient"
+   ],
+   "doc": "Menu: its target button and, with opened: true, its MenuLabel, MenuItem and MenuDivider children; variant of the target",
+   "own": true,
+   "sample": "Menu(\"Actions\", opened: true) { MenuLabel(\"Application\"); MenuItem(\"Settings\", icon: \"settings\"); MenuItem(\"Search\", icon: \"search\", rightSection: \"⌘K\"); MenuDivider(); MenuItem(\"Delete…\", icon: \"trash\", color: .red) }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Menu(\"Actions\", opened: true) { MenuLabel(\"Application\"); MenuItem(\"Settings\", icon: \"settings\"); MenuItem(\"Search\", icon: \"search\", rightSection: \"⌘K\"); MenuDivider(); MenuItem(\"Delete…\", icon: \"trash\", color: .red) }.variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Menu(\"Actions\", opened: true) { MenuLabel(\"Application\"); MenuItem(\"Settings\", icon: \"settings\"); MenuItem(\"Search\", icon: \"search\", rightSection: \"⌘K\"); MenuDivider(); MenuItem(\"Delete…\", icon: \"trash\", color: .red) }.variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Menu(\"Actions\", opened: true) { MenuLabel(\"Application\"); MenuItem(\"Settings\", icon: \"settings\"); MenuItem(\"Search\", icon: \"search\", rightSection: \"⌘K\"); MenuDivider(); MenuItem(\"Delete…\", icon: \"trash\", color: .red) }.variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Menu(\"Actions\", opened: true) { MenuLabel(\"Application\"); MenuItem(\"Settings\", icon: \"settings\"); MenuItem(\"Search\", icon: \"search\", rightSection: \"⌘K\"); MenuDivider(); MenuItem(\"Delete…\", icon: \"trash\", color: .red) }.variant(\"subtle\"); Text(\"subtle\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Menu(\"Actions\", opened: true) { MenuLabel(\"Application\"); MenuItem(\"Settings\", icon: \"settings\"); MenuItem(\"Search\", icon: \"search\", rightSection: \"⌘K\"); MenuDivider(); MenuItem(\"Delete…\", icon: \"trash\", color: .red) }.variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Menu(\"Actions\", opened: true) { MenuLabel(\"Application\"); MenuItem(\"Settings\", icon: \"settings\"); MenuItem(\"Search\", icon: \"search\", rightSection: \"⌘K\"); MenuDivider(); MenuItem(\"Delete…\", icon: \"trash\", color: .red) }.variant(\"white\"); Text(\"white\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Menu(\"Actions\", opened: true) { MenuLabel(\"Application\"); MenuItem(\"Settings\", icon: \"settings\"); MenuItem(\"Search\", icon: \"search\", rightSection: \"⌘K\"); MenuDivider(); MenuItem(\"Delete…\", icon: \"trash\", color: .red) }.variant(\"transparent\"); Text(\"transparent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Menu(\"Actions\", opened: true) { MenuLabel(\"Application\"); MenuItem(\"Settings\", icon: \"settings\"); MenuItem(\"Search\", icon: \"search\", rightSection: \"⌘K\"); MenuDivider(); MenuItem(\"Delete…\", icon: \"trash\", color: .red) }.variant(\"gradient\"); Text(\"gradient\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "MenuDivider",
+   "role": "divider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Line between MenuItem children",
+   "own": true,
+   "sample": "MenuDivider()",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuItem",
+   "role": "menuitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Menu item: label, icon:, rightSection: (its shortcut), color: .red for a dangerous one, disabled: true",
+   "own": true,
+   "sample": "MenuItem(\"Settings\", icon: \"settings\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuLabel",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "variant": "menulabel"
+   },
+   "variants": [],
+   "doc": "Label above some MenuItem children",
+   "own": true,
+   "sample": "MenuLabel(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Modal",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "closable": true,
+    "variant": "dialog"
+   },
+   "variants": [],
+   "doc": "Modal: title, content and actions: over the dimmed page; size \"xs\" (320), \"sm\" (380), \"md\" (440, the default), \"lg\" (620) or \"xl\" (780); radius:",
+   "own": true,
+   "sample": "Modal(\"Cancel the booking?\", actions: { Button(\"Keep it\", variant: .default); Button(\"Cancel booking\", color: .red) }) { Text(\"The place goes to the next person on the list.\", size: \"sm\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "MultiSelect",
+   "role": "select",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Multi select: value: a list, each drawn as a Pill in the input; other arguments as Select",
+   "own": true,
+   "sample": "MultiSelect(\"Stacks\", value: [\"React\", \"Svelte\"]) { Option(\"React\"); Option(\"Vue\"); Option(\"Svelte\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { MultiSelect(\"Stacks\", value: [\"React\", \"Svelte\"]) { Option(\"React\"); Option(\"Vue\"); Option(\"Svelte\") }.variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MultiSelect(\"Stacks\", value: [\"React\", \"Svelte\"]) { Option(\"React\"); Option(\"Vue\"); Option(\"Svelte\") }.variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { MultiSelect(\"Stacks\", value: [\"React\", \"Svelte\"]) { Option(\"React\"); Option(\"Vue\"); Option(\"Svelte\") }.variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "NativeSelect",
+   "role": "select",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Native select: the browser's own select in Mantine's input; arguments as Select",
+   "own": true,
+   "sample": "NativeSelect(\"Units\", value: \"Knots\") { Option(\"Knots\"); Option(\"Metres per second\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NativeSelect(\"Units\", value: \"Knots\") { Option(\"Knots\"); Option(\"Metres per second\") }.variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NativeSelect(\"Units\", value: \"Knots\") { Option(\"Knots\"); Option(\"Metres per second\") }.variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NativeSelect(\"Units\", value: \"Knots\") { Option(\"Knots\"); Option(\"Metres per second\") }.variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "NavLink",
+   "role": "navitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "light"
+   },
+   "variants": [
+    "light",
+    "filled",
+    "subtle"
+   ],
+   "doc": "Nav link: label, icon:, badge:, selected: true (or active:), nested NavLink children with expanded: true (or opened:); variant .light (default), .filled or .subtle; color:",
+   "own": true,
+   "sample": "NavLink(\"Reports\", icon: \"report-analytics\", expanded: true) { NavLink(\"Traffic\", selected: true); NavLink(\"Revenue\") }.frame(width: 240)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NavLink(\"Reports\", icon: \"report-analytics\", expanded: true) { NavLink(\"Traffic\", selected: true); NavLink(\"Revenue\") }.frame(width: 240).variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NavLink(\"Reports\", icon: \"report-analytics\", expanded: true) { NavLink(\"Traffic\", selected: true); NavLink(\"Revenue\") }.frame(width: 240).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NavLink(\"Reports\", icon: \"report-analytics\", expanded: true) { NavLink(\"Traffic\", selected: true); NavLink(\"Revenue\") }.frame(width: 240).variant(\"subtle\"); Text(\"subtle\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Notification",
+   "role": "toast",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "closable": true,
+    "position": "bottomTrailing"
+   },
+   "variants": [],
+   "doc": "Notification: title, message:, icon: in a round of the palette or else a bar at its side, color:, with its close button",
+   "own": true,
+   "sample": "Notification(\"Entries are open\", message: \"248 boats have signed up so far.\", color: .teal, icon: \"checkmark\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NumberInput",
+   "role": "textfield",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "kind": "number",
+    "trailingIcon": "selector",
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Number input: a number with the two steps inside its end; prefix:, suffix:; arguments as TextInput",
+   "own": true,
+   "sample": "NumberInput(\"Places\", value: 24)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NumberInput(\"Places\", value: 24).variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NumberInput(\"Places\", value: 24).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NumberInput(\"Places\", value: 24).variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Option",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Option of a Select, MultiSelect, Autocomplete or NativeSelect",
+   "own": true,
+   "sample": "Option(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Pagination",
+   "role": "pagination",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Pagination: total: pages, value: the current one; size \"xs\" (22) to \"xl\" (44), \"md\" (32) the default; color:, radius:",
+   "own": true,
+   "sample": "Pagination(total: 10, value: 3)",
+   "variants_sample": null
+  },
+  {
+   "name": "Paper",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "paper"
+   },
+   "variants": [],
+   "doc": "Paper: a ground for anything; withBorder: true, shadow: .xs to .xl, radius:",
+   "own": true,
+   "sample": "Paper(withBorder: true, shadow: .sm) { Text(\"Any content on its own ground\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "PasswordInput",
+   "role": "textfield",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "kind": "password",
+    "trailingIcon": "eye",
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Password input: hidden characters and the button that shows them; arguments as TextInput",
+   "own": true,
+   "sample": "PasswordInput(\"Password\", value: \"harbour-light\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { PasswordInput(\"Password\", value: \"harbour-light\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { PasswordInput(\"Password\", value: \"harbour-light\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { PasswordInput(\"Password\", value: \"harbour-light\").variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Pill",
+   "role": "chip",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "pill"
+   },
+   "variants": [],
+   "doc": "Pill: a value in a gray pill, withRemoveButton: true; size \"xs\" to \"xl\"",
+   "own": true,
+   "sample": "Pill(\"sailing\", withRemoveButton: true)",
+   "variants_sample": null
+  },
+  {
+   "name": "PillGroup",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {
+    "variant": "plain"
+   },
+   "variants": [],
+   "doc": "Pill group: Pill children in a row",
+   "own": true,
+   "sample": "PillGroup { Pill(\"sailing\"); Pill(\"weather\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "PillsInput",
+   "role": "section",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Pills input: the input TagsInput and MultiSelect are made of: Pill children and an InputField",
+   "own": true,
+   "sample": "PillsInput(\"Crew\") { Pill(\"Ana Lima\", withRemoveButton: true); InputField(\"Search people\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { PillsInput(\"Crew\") { Pill(\"Ana Lima\", withRemoveButton: true); InputField(\"Search people\") }.variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { PillsInput(\"Crew\") { Pill(\"Ana Lima\", withRemoveButton: true); InputField(\"Search people\") }.variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { PillsInput(\"Crew\") { Pill(\"Ana Lima\", withRemoveButton: true); InputField(\"Search people\") }.variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "PinInput",
+   "role": "kbd",
+   "params": [
+    "keys"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Pin input: a box for each character of keys, \"\" for an empty one; size as TextInput; error: true",
+   "own": true,
+   "sample": "PinInput([\"4\", \"8\", \"2\", \"\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Popover",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "popover"
+   },
+   "variants": [],
+   "doc": "Popover: content on a bordered panel with the arrow that points at its target",
+   "own": true,
+   "sample": "Popover { Text(\"Use the month and a number, such as January 1.\", size: \"xs\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Progress",
+   "role": "progress",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Progress: value: 0 to 100; size \"xs\" (3) to \"xl\" (16), \"md\" (8) the default; color:, radius:, striped: true, label:, showValue: true",
+   "own": true,
+   "sample": "Progress(value: 62).frame(width: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "Radio",
+   "role": "radio",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "filled"
+   },
+   "variants": [
+    "filled",
+    "outline",
+    "light"
+   ],
+   "doc": "Radio: label, checked: true; size \"xs\" to \"xl\"; color:",
+   "own": true,
+   "sample": "Radio(\"Short course\", checked: true)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Radio(\"Short course\", checked: true).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Radio(\"Short course\", checked: true).variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Radio(\"Short course\", checked: true).variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "RadioCard",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "checked": false
+   },
+   "variants": [],
+   "doc": "Radio card: a bordered card to choose, its radio before title and description:; checked: true",
+   "own": true,
+   "sample": "RadioCard(\"Coastal\", description: \"Two days, 34 miles\", checked: true)",
+   "variants_sample": null
+  },
+  {
+   "name": "RadioGroup",
+   "role": "radiogroup",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "filled"
+   },
+   "variants": [
+    "filled",
+    "outline",
+    "light"
+   ],
+   "doc": "Radio group: Radio children or options:, value:; orientation .horizontal; variant .filled (default), .outline or .light; size \"xs\" to \"xl\"",
+   "own": true,
+   "sample": "RadioGroup(\"Course\", value: \"Short\") { Radio(\"Short\"); Radio(\"Long\"); Radio(\"Coastal\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { RadioGroup(\"Course\", value: \"Short\") { Radio(\"Short\"); Radio(\"Long\"); Radio(\"Coastal\") }.variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { RadioGroup(\"Course\", value: \"Short\") { Radio(\"Short\"); Radio(\"Long\"); Radio(\"Coastal\") }.variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { RadioGroup(\"Course\", value: \"Short\") { Radio(\"Short\"); Radio(\"Long\"); Radio(\"Coastal\") }.variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "RangeSlider",
+   "role": "slider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Range slider: value: [from, to], min:, max:; size \"xs\" to \"xl\"; color:",
+   "own": true,
+   "sample": "RangeSlider(value: [20, 70], min: 0, max: 100).frame(width: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "Rating",
+   "role": "rating",
+   "params": [
+    "value"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Rating: value: of count: (5); size \"xs\" to \"xl\"; color:",
+   "own": true,
+   "sample": "Rating(value: 4)",
+   "variants_sample": null
+  },
+  {
+   "name": "RingProgress",
+   "role": "progress",
+   "params": [],
+   "defaults": {
+    "kind": "circular"
+   },
+   "variants": [],
+   "doc": "Ring progress: value: 0 to 100, label: or showValue: true in its centre; 120 points wide, .frame(width:) for another size; color:",
+   "own": true,
+   "sample": "RingProgress(value: 62, showValue: true)",
+   "variants_sample": null
+  },
+  {
+   "name": "SegmentedControl",
+   "role": "segmented",
+   "params": [
+    "items"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Segmented control: data, value:; size \"xs\" to \"xl\"; color: fills the chosen segment; fullWidth by .frame(maxWidth: .infinity)",
+   "own": true,
+   "sample": "SegmentedControl([\"Day\", \"Week\", \"Month\"], value: \"Week\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Select",
+   "role": "select",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Select: label, value:, placeholder:, Option children or data:, open: true shows the options with the chosen one ticked; arguments as TextInput",
+   "own": true,
+   "sample": "Select(\"Framework\", value: \"Vue\", open: true) { Option(\"React\"); Option(\"Vue\"); Option(\"Svelte\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Select(\"Framework\", value: \"Vue\", open: true) { Option(\"React\"); Option(\"Vue\"); Option(\"Svelte\") }.variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Select(\"Framework\", value: \"Vue\", open: true) { Option(\"React\"); Option(\"Vue\"); Option(\"Svelte\") }.variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Select(\"Framework\", value: \"Vue\", open: true) { Option(\"React\"); Option(\"Vue\"); Option(\"Svelte\") }.variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "SemiCircleProgress",
+   "role": "progress",
+   "params": [],
+   "defaults": {
+    "variant": "accessoryCircular"
+   },
+   "variants": [],
+   "doc": "Semicircle progress: value: 0 to 100, label: or showValue: true at its foot; 200 points wide, .frame(width:) for another size; color:",
+   "own": true,
+   "sample": "SemiCircleProgress(value: 62, showValue: true)",
+   "variants_sample": null
+  },
+  {
+   "name": "SimpleGrid",
+   "role": "grid",
+   "params": [],
+   "defaults": {
+    "columns": 2,
+    "spacing": 16
+   },
+   "variants": [],
+   "doc": "Simple grid: cols: n equal columns, 16 points apart (spacing:)",
+   "own": true,
+   "sample": "SimpleGrid(cols: 3) { Paper(withBorder: true) { Text(\"Plan\") }; Paper(withBorder: true) { Text(\"Rig\") }; Paper(withBorder: true) { Text(\"Sail\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "Skeleton",
+   "role": "skeleton",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Skeleton: lines:, avatar: true, image: true, or shape: .circle or .rectangle",
+   "own": true,
+   "sample": "Skeleton(lines: 3, avatar: true).frame(width: 280)",
+   "variants_sample": null
+  },
+  {
+   "name": "Slider",
+   "role": "slider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Slider: value:, min:, max:, label:; size \"xs\" to \"xl\"; color:",
+   "own": true,
+   "sample": "Slider(value: 40, min: 0, max: 100).frame(width: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "Spoiler",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "leading",
+    "spacing": 4
+   },
+   "variants": [],
+   "doc": "Spoiler: long content cut, with the link that shows the rest written as an Anchor below",
+   "own": true,
+   "sample": "Spoiler { Text(\"The course runs north past the lighthouse, turns at the red buoy …\", size: \"sm\"); Anchor(\"Show more\", size: \"sm\") }.frame(width: 260)",
+   "variants_sample": null
+  },
+  {
+   "name": "Spotlight",
+   "role": "dialog",
+   "params": [],
+   "defaults": {
+    "variant": "spotlight"
+   },
+   "variants": [],
+   "doc": "Spotlight: the command palette over the page: a SpotlightSearch, SpotlightAction children, SpotlightGroup around some of them and SpotlightFooter",
+   "own": true,
+   "sample": "Spotlight { SpotlightSearch(\"Search…\"); SpotlightGroup(\"Pages\") { SpotlightAction(\"Dashboard\", description: \"Today at a glance\", icon: \"gauge\", selected: true); SpotlightAction(\"Reports\", description: \"Everything measured\", icon: \"report-analytics\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "SpotlightAction",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Action of a Spotlight: title, description:, icon:, selected: true, trailing:",
+   "own": true,
+   "sample": "SpotlightAction(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "SpotlightFooter",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "spacing": 16
+   },
+   "variants": [],
+   "doc": "Foot of a Spotlight, dimmed behind a line",
+   "own": true,
+   "sample": "SpotlightFooter() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "SpotlightGroup",
+   "role": "section",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Actions of a Spotlight under a small label",
+   "own": true,
+   "sample": "SpotlightGroup(\"Title\") { Text(\"First item\"); Text(\"Second item\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "SpotlightSearch",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "search",
+    "variant": "unstyled"
+   },
+   "variants": [],
+   "doc": "The search field at the top of a Spotlight: placeholder:, value:",
+   "own": true,
+   "sample": "SpotlightSearch(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Stack",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 16
+   },
+   "variants": [],
+   "doc": "Stack: children below each other, gap: 16 without it; align:",
+   "own": true,
+   "sample": "Stack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Stat",
+   "role": "stat",
+   "params": [
+    "label",
+    "value"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Stat: label, value, change: with its arrow, caption:, icon:",
+   "own": true,
+   "sample": "Stat(\"Entries\", \"248\", change: \"18%\", caption: \"Compared to last week\", icon: \"receipt\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Stepper",
+   "role": "steps",
+   "params": [
+    "steps"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Stepper: titles or [title:, description:], active: (counted from 0); size \"xs\" to \"xl\"; orientation .vertical, color:",
+   "own": true,
+   "sample": "Stepper([[\"title\": \"Account\", \"description\": \"Create it\"], [\"title\": \"Verify\", \"description\": \"By mail\"], [\"title\": \"Access\", \"description\": \"Get in\"]], active: 1)",
+   "variants_sample": null
+  },
+  {
+   "name": "Switch",
+   "role": "toggle",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "switch"
+   },
+   "variants": [],
+   "doc": "Switch: label, checked: true, description:; size \"xs\" to \"xl\"; color:, radius:",
+   "own": true,
+   "sample": "Switch(\"Publish results\", checked: true)",
+   "variants_sample": null
+  },
+  {
+   "name": "Table",
+   "role": "table",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Table: columns:, rows: or TableRow children; striped: true, withTableBorder: true, withColumnBorders: true, highlightOnHover; selectable: true with selectedRows:",
+   "own": true,
+   "sample": "Table(columns: [\"Port\", \"Boats\", \"Tide\"], rows: [[\"Lisbon\", \"42\", \"09:12\"], [\"Porto\", \"28\", \"09:40\"], [\"Faro\", \"17\", \"08:55\"]], striped: true)",
+   "variants_sample": null
+  },
+  {
+   "name": "Tabs",
+   "role": "tabs",
+   "params": [
+    "items"
+   ],
+   "defaults": {
+    "placement": "top",
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "outline",
+    "pills"
+   ],
+   "doc": "Tabs: TabsTab (or Tab) children or items, value:; variant .default (a line), .outline or .pills; orientation .vertical; color:, radius:",
+   "own": true,
+   "sample": "Tabs(value: \"Gallery\") { TabsTab(\"Gallery\", icon: \"photo\") { Text(\"Forty pictures of the regatta.\") }; TabsTab(\"Messages\", icon: \"message\"); TabsTab(\"Settings\", icon: \"settings\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Tabs(value: \"Gallery\") { TabsTab(\"Gallery\", icon: \"photo\") { Text(\"Forty pictures of the regatta.\") }; TabsTab(\"Messages\", icon: \"message\"); TabsTab(\"Settings\", icon: \"settings\") }.variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Tabs(value: \"Gallery\") { TabsTab(\"Gallery\", icon: \"photo\") { Text(\"Forty pictures of the regatta.\") }; TabsTab(\"Messages\", icon: \"message\"); TabsTab(\"Settings\", icon: \"settings\") }.variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Tabs(value: \"Gallery\") { TabsTab(\"Gallery\", icon: \"photo\") { Text(\"Forty pictures of the regatta.\") }; TabsTab(\"Messages\", icon: \"message\"); TabsTab(\"Settings\", icon: \"settings\") }.variant(\"pills\"); Text(\"pills\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "TabsTab",
+   "role": "tab",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Tab of Tabs: its label, icon: and the panel's content",
+   "own": true,
+   "sample": "TabView { TabsTab(\"Inbox\") { Text(\"Inbox content\") }; TabsTab(\"Archive\") { Text(\"Archive content\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "TagsInput",
+   "role": "section",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Tags input: label and description: above an input holding a Pill for each value and an InputField for the next; error: true",
+   "own": true,
+   "sample": "TagsInput(\"Topics\") { Pill(\"sailing\", withRemoveButton: true); Pill(\"weather\", withRemoveButton: true); InputField(\"Add a topic\") }",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TagsInput(\"Topics\") { Pill(\"sailing\", withRemoveButton: true); Pill(\"weather\", withRemoveButton: true); InputField(\"Add a topic\") }.variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TagsInput(\"Topics\") { Pill(\"sailing\", withRemoveButton: true); Pill(\"weather\", withRemoveButton: true); InputField(\"Add a topic\") }.variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TagsInput(\"Topics\") { Pill(\"sailing\", withRemoveButton: true); Pill(\"weather\", withRemoveButton: true); InputField(\"Add a topic\") }.variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Text",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Text: size: \"xs\" (12) to \"xl\" (20), \"md\" (16) the default; fw: 400 to 900, c: \"dimmed\", \"bright\" or a palette, tt: .uppercase",
+   "own": true,
+   "sample": "Text(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TextInput",
+   "role": "textfield",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Text input: label, description: (above the input), placeholder:, value:, error: (its text in red below), required: (or withAsterisk:); variant .default, .filled or .unstyled; size \"xs\" (30) to \"xl\" (60), \"sm\" (36) the default; leftSection:, rightSection:",
+   "own": true,
+   "sample": "TextInput(\"Event name\", description: \"Shown in the programme\", placeholder: \"Autumn regatta\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TextInput(\"Event name\", description: \"Shown in the programme\", placeholder: \"Autumn regatta\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TextInput(\"Event name\", description: \"Shown in the programme\", placeholder: \"Autumn regatta\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TextInput(\"Event name\", description: \"Shown in the programme\", placeholder: \"Autumn regatta\").variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Textarea",
+   "role": "textfield",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "kind": "multiline",
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Textarea: several lines of text (rows:); arguments as TextInput",
+   "own": true,
+   "sample": "Textarea(\"Notes\", placeholder: \"Bring oilskins and a warm hat\", rows: 3)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Textarea(\"Notes\", placeholder: \"Bring oilskins and a warm hat\", rows: 3).variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Textarea(\"Notes\", placeholder: \"Bring oilskins and a warm hat\", rows: 3).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Textarea(\"Notes\", placeholder: \"Bring oilskins and a warm hat\", rows: 3).variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "ThemeIcon",
+   "role": "button",
+   "params": [
+    "icon"
+   ],
+   "defaults": {
+    "iconOnly": true,
+    "variant": "filled"
+   },
+   "variants": [
+    "filled",
+    "light",
+    "outline",
+    "subtle",
+    "default",
+    "white",
+    "transparent",
+    "gradient"
+   ],
+   "doc": "Theme icon: an icon on a coloured ground, not a button; variants as Button; size as ActionIcon; color:, radius:",
+   "own": true,
+   "sample": "ThemeIcon(\"anchor\", variant: .light)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { ThemeIcon(\"anchor\", variant: .light).variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ThemeIcon(\"anchor\", variant: .light).variant(\"light\"); Text(\"light\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ThemeIcon(\"anchor\", variant: .light).variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ThemeIcon(\"anchor\", variant: .light).variant(\"subtle\"); Text(\"subtle\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ThemeIcon(\"anchor\", variant: .light).variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ThemeIcon(\"anchor\", variant: .light).variant(\"white\"); Text(\"white\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ThemeIcon(\"anchor\", variant: .light).variant(\"transparent\"); Text(\"transparent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ThemeIcon(\"anchor\", variant: .light).variant(\"gradient\"); Text(\"gradient\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "TimeInput",
+   "role": "datepicker",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "kind": "time",
+    "variant": "default"
+   },
+   "variants": [
+    "default",
+    "filled",
+    "unstyled"
+   ],
+   "doc": "Time input: label, value: (\"09:30\"); arguments as TextInput",
+   "own": true,
+   "sample": "TimeInput(\"From\", value: \"09:30\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TimeInput(\"From\", value: \"09:30\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TimeInput(\"From\", value: \"09:30\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TimeInput(\"From\", value: \"09:30\").variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Timeline",
+   "role": "timeline",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Timeline: TimelineItem children, active: true on those reached, whose bullets and lines are filled; color:",
+   "own": true,
+   "sample": "Timeline { TimelineItem(\"Entries opened\", description: \"1 December\", icon: \"flag\", active: true); TimelineItem(\"Programme sent\", description: \"9 December\", icon: \"send\", active: true); TimelineItem(\"First start\", description: \"15 December\", icon: \"sailboat\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "TimelineItem",
+   "role": "timelineitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Timeline item: title, description:, icon: in its bullet, active: true, time:, color:; content below",
+   "own": true,
+   "sample": "TimelineItem(\"Programme sent\", description: \"9 December\", icon: \"send\", active: true)",
+   "variants_sample": null
+  },
+  {
+   "name": "Title",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "level": 1
+   },
+   "variants": [],
+   "doc": "Title: order: 1 (34 points, the default) to 6 (14), or size:; c: a palette",
+   "own": true,
+   "sample": "Title(\"Harbour programme\", order: 2)",
+   "variants_sample": null
+  },
+  {
+   "name": "Tooltip",
+   "role": "tooltip",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Tooltip: label over its target; position: .top (default), .bottom, .left or .right; color:",
+   "own": true,
+   "sample": "Tooltip(\"Copy the link\") { Button(\"Share\", variant: .outline) }",
+   "variants_sample": null
+  },
+  {
+   "name": "Tree",
+   "role": "tree",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Tree: TreeItem children, nested ones a branch",
+   "own": true,
+   "sample": "Tree { TreeItem(\"src\", icon: \"folder\", expanded: true) { TreeItem(\"app.tsx\", icon: \"file-code\", selected: true); TreeItem(\"theme.ts\", icon: \"file-code\") }; TreeItem(\"package.json\", icon: \"file-text\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "AppBar",
+   "role": "appbar",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "AppBar(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "AreaChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "area"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "AreaChart(values: [12, 18, 15, 24, 21, 30], labels: [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"], title: \"Active users\")",
+   "variants_sample": null
+  },
+  {
+   "name": "AsyncImage",
+   "role": "image",
+   "params": [
+    "url"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "AsyncImage().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Banner",
+   "role": "alert",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Banner(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "BarChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "bar"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "BarChart(values: [42, 58, 35, 64], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"], title: \"Orders\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Board",
+   "role": "board",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Kanban board of BoardColumn children",
+   "own": false,
+   "sample": "Board() { BoardColumn(\"To do\") { KanbanCard(\"Write copy\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "BoardColumn",
+   "role": "boardcolumn",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "BoardColumn(\"To do\", count:, color:) { KanbanCard(…) }",
+   "own": false,
+   "sample": "BoardColumn(\"Title\") { KanbanCard(\"Write copy\"); KanbanCard(\"Review\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Breadcrumb",
+   "role": "breadcrumb",
+   "params": [
+    "items"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Breadcrumb([\"One\", \"Two\", \"Three\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "BubbleChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "bubble"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "BubbleChart(points: [[1, 3, 4], [2, 6, 9], [4, 4, 2], [5, 8, 6], [6, 5, 3]], xLabel: \"Price\", yLabel: \"Rating\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Callout",
+   "role": "callout",
+   "params": [
+    "number",
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "a numbered annotation; place with .position(x:y:)",
+   "own": false,
+   "sample": "Callout(1, \"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "CandlestickChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "candlestick"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "CandlestickChart(points: [[20, 26, 18, 24], [24, 28, 22, 23], [23, 25, 19, 21], [21, 27, 20, 26], [26, 30, 25, 29]], labels: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Canvas",
+   "role": "canvas",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "free-form area; place children with .position(x:y:); grid: .dots|.lines",
+   "own": false,
+   "sample": "Canvas() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Capsule",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "capsule"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Capsule().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Chart",
+   "role": "chart",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "kind: .bar|.line|.area|.pie|.donut|.scatter|.bubble|.radar|.heatmap|.funnel|.treemap|.gauge|.candlestick|.combo|.sparkline; values:/series:/labels:/points:/matrix:",
+   "own": false,
+   "sample": "Chart(values: [42, 58, 35, 64], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Circle",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "circle"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Circle().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "CodeBlock",
+   "role": "code",
+   "params": [
+    "code"
+   ],
+   "defaults": {
+    "lineNumbers": false
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "CodeBlock(\"let total = items.count\")",
+   "variants_sample": null
+  },
+  {
+   "name": "CodeEditor",
+   "role": "code",
+   "params": [
+    "code"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "CodeEditor(\"…\", language: \"swift\", lineNumbers:, highlight: [3], tabs: [..])",
+   "own": false,
+   "sample": "CodeEditor(\"let total = items.count\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Color",
+   "role": "color",
+   "params": [
+    "color"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Color(.blue).frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "ColorSwatches",
+   "role": "swatches",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "colors: [.red, \"#0af\", …], selection:",
+   "own": false,
+   "sample": "ColorSwatches()",
+   "variants_sample": null
+  },
+  {
+   "name": "ComboChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "combo"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ComboChart(values: [[40, 52, 48, 61], [45, 50, 55, 60]], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"], seriesNames: [\"Revenue\", \"Target\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Comment",
+   "role": "message",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "variant": "comment"
+   },
+   "variants": [],
+   "doc": "author:, time:, avatar:",
+   "own": false,
+   "sample": "Comment(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "ControlGroup",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {
+    "variant": "group"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ControlGroup() { Button(\"Save\"); Button(\"Share\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "DatePicker",
+   "role": "datepicker",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "selection: \"2026-11-23\"; .datePickerStyle(.graphical)",
+   "own": false,
+   "sample": "DatePicker(\"Starts\", selection: \"2026-11-23\")",
+   "variants_sample": null
+  },
+  {
+   "name": "DisclosureGroup",
+   "role": "accordion",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "DisclosureGroup(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "DonutChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "donut"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "DonutChart(values: [45, 30, 25], labels: [\"Direct\", \"Search\", \"Social\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Ellipse",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "ellipse"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Ellipse().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "FloatingActionButton",
+   "role": "fab",
+   "params": [
+    "icon"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "FloatingActionButton(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Form",
+   "role": "form",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Form() { TextField(\"Name\"); Toggle(\"Notifications\", isOn: true) }",
+   "variants_sample": null
+  },
+  {
+   "name": "FunnelChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "funnel"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "FunnelChart(values: [1200, 640, 310, 120], labels: [\"Visits\", \"Sign-ups\", \"Trials\", \"Purchases\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Gantt",
+   "role": "gantt",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "scale: [\"W1\",…], tasks: [(\"Design\", 0, 2, 0.6), …], today:",
+   "own": false,
+   "sample": "Gantt(tasks: [(\"Design\", 0, 3), (\"Build\", 2, 5)])",
+   "variants_sample": null
+  },
+  {
+   "name": "Gauge",
+   "role": "progress",
+   "params": [
+    "value"
+   ],
+   "defaults": {
+    "variant": "gauge"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Gauge(60)",
+   "variants_sample": null
+  },
+  {
+   "name": "GaugeChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "gauge"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "GaugeChart(value: 72, unit: \"%\")",
+   "variants_sample": null
+  },
+  {
+   "name": "GridRow",
+   "role": "gridrow",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "GridRow() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "GroupBox",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "GroupBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "HStack",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Horizontal stack. spacing:, alignment: .top|.center|.bottom",
+   "own": false,
+   "sample": "HStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Heatmap",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "heatmap"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Heatmap(matrix: [[1, 4, 2, 5, 3], [3, 6, 4, 2, 5], [5, 2, 7, 3, 1]], labels: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], yLabels: [\"Morning\", \"Noon\", \"Evening\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Histogram",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "histogram"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Histogram(values: [2, 6, 11, 14, 9, 4], labels: [\"0\", \"10\", \"20\", \"30\", \"40\", \"50\"], xLabel: \"Minutes\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Icon",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Icon(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IconButton",
+   "role": "button",
+   "params": [
+    "icon"
+   ],
+   "defaults": {
+    "iconOnly": true
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "IconButton(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "KanbanCard",
+   "role": "kanbancard",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "title, description:, tags: [..], assignees: [..], due:, comments:, priority:",
+   "own": false,
+   "sample": "KanbanCard(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Label",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Label(\"Inbox\", systemImage: \"tray\")",
+   "own": false,
+   "sample": "Label(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "LabeledContent",
+   "role": "labeled",
+   "params": [
+    "label",
+    "value"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LabeledContent(\"Label\", \"Value\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyHGrid",
+   "role": "grid",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LazyHGrid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyHStack",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LazyHStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyVGrid",
+   "role": "grid",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "columns: [GridItem(.flexible()), …] or a count",
+   "own": false,
+   "sample": "LazyVGrid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyVStack",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LazyVStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LineChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "line"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LineChart(values: [18, 22, 19, 27, 25, 31], labels: [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"], title: \"Revenue\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Link",
+   "role": "link",
+   "params": [
+    "label",
+    "destination"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Link(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Map",
+   "role": "map",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "pins: [(x%, y%, \"label\")], route:, showsUserLocation:, height:",
+   "own": false,
+   "sample": "Map().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "MessageBubble",
+   "role": "message",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "MessageBubble(\"Hi\", from: .me|.them, author:, time:, status:, reactions: [..])",
+   "own": false,
+   "sample": "MessageBubble(\"Running ten minutes late because the train stopped outside the station, so please start the meeting without me.\", author: \"Ana Lima\", time: \"09:41\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NavItem",
+   "role": "navitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "NavItem(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationLink",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "chevron": true
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "NavigationLink(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationSplitView",
+   "role": "split",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "{ sidebar } content: { … } detail: { … }",
+   "own": false,
+   "sample": "NavigationSplitView {\n  List {\n    Label(\"Inbox\", systemImage: \"tray\")\n    Label(\"Sent\", systemImage: \"paperplane\")\n    Label(\"Archive\", systemImage: \"archivebox\")\n  }.navigationTitle(\"Mail\")\n} detail: {\n  Text(\"Select a message\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationStack",
+   "role": "navstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Content's .navigationTitle / .toolbar form the bar",
+   "own": false,
+   "sample": "NavigationStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationView",
+   "role": "navstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "NavigationView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Picker",
+   "role": "select",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Picker(\"Size\", selection: \"M\") { Text(\"S\") … }",
+   "own": false,
+   "sample": "Picker(\"Size\", selection: \"Medium\") { Text(\"Small\"); Text(\"Medium\"); Text(\"Large\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "PieChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "pie"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "PieChart(values: [55, 25, 20], labels: [\"Desktop\", \"Mobile\", \"Tablet\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Placeholder",
+   "role": "placeholder",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A labelled box for maps, charts, media",
+   "own": false,
+   "sample": "Placeholder(\"Label\").frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Pointer",
+   "role": "pointer",
+   "params": [
+    "kind"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Pointer(.arrow|.hand|.ibeam|.grab|.crosshair|.touch); place with .position",
+   "own": false,
+   "sample": "Pointer(.arrow)",
+   "variants_sample": null
+  },
+  {
+   "name": "ProgressView",
+   "role": "progress",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "value: 0…1 (or total:); none = indeterminate",
+   "own": false,
+   "sample": "ProgressView(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "RadarChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "radar"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RadarChart(values: [4, 3, 5, 2, 4], labels: [\"Speed\", \"Power\", \"Range\", \"Cost\", \"Comfort\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "RadioButton",
+   "role": "radio",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RadioButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Rectangle",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "rectangle"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Rectangle().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "RoundedRectangle",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "rounded"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RoundedRectangle().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Row",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "title, subtitle:, detail:, systemImage:, chevron:",
+   "own": false,
+   "sample": "Row(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "ScatterChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "scatter"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ScatterChart(points: [[1, 3], [2, 5], [3, 4], [4, 7], [5, 6], [6, 9], [7, 8]], xLabel: \"Hours\", yLabel: \"Score\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Schedule",
+   "role": "schedule",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "days: [..], startHour:, endHour:, events: [(\"Standup\", \"Mon\", 9, 9.5, .blue)], now:",
+   "own": false,
+   "sample": "Schedule()",
+   "variants_sample": null
+  },
+  {
+   "name": "ScrollView",
+   "role": "scroll",
+   "params": [
+    "axes"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ScrollView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "SearchField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "search"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "SearchField(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Section",
+   "role": "section",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Section(\"Header\") { … } footer: { … }",
+   "own": false,
+   "sample": "Section(\"Title\") { Text(\"First item\"); Text(\"Second item\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "SecureField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "password"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "SecureField(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "SelectionRect",
+   "role": "marquee",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "a drag-selection rectangle; size with .frame, place with .position",
+   "own": false,
+   "sample": "SelectionRect()",
+   "variants_sample": null
+  },
+  {
+   "name": "Sheet",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "sheet"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Sheet(\"New reminder\", message: \"It is added to your Today list.\", actions: { Button(\"Cancel\"); Button(\"Add\") }) {\n  TextField(\"Title\", text: \"Call the dentist\")\n  Toggle(\"Remind me on a day\", isOn: true)\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "Sidebar",
+   "role": "sidebar",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Sidebar(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Spacer",
+   "role": "spacer",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Spacer()",
+   "variants_sample": null
+  },
+  {
+   "name": "Sparkline",
+   "role": "chart",
+   "params": [
+    "values"
+   ],
+   "defaults": {
+    "kind": "sparkline"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Sparkline([3, 5, 4, 6, 5, 8, 7, 9])",
+   "variants_sample": null
+  },
+  {
+   "name": "Spreadsheet",
+   "role": "spreadsheet",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "rows: [[…]], selection: \"B2:C4\", active:, formula:, sheets: [..], highlight: [\"B3\": .yellow]",
+   "own": false,
+   "sample": "Spreadsheet(columns: [\"A\", \"B\"], rows: [[1, 2], [3, 4]])",
+   "variants_sample": null
+  },
+  {
+   "name": "Steps",
+   "role": "steps",
+   "params": [
+    "steps"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Steps([\"Cart\", \"Shipping\", \"Payment\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "StickyNote",
+   "role": "stickynote",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "StickyNote(\"Call Ana\", color: .yellow, rotation: -2, author:)",
+   "own": false,
+   "sample": "StickyNote(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Tab",
+   "role": "tab",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Tab(\"Home\", systemImage: \"house\") { … }",
+   "own": false,
+   "sample": "TabView {\n  Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n  Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search the library\") }\n  Tab(\"Profile\", systemImage: \"person\") { Text(\"Your profile\") }\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "TabView",
+   "role": "tabs",
+   "params": [],
+   "defaults": {
+    "placement": "bottom"
+   },
+   "variants": [],
+   "doc": "Children with .tabItem { Label } or Tab(…)",
+   "own": false,
+   "sample": "TabView() { Text(\"First tab\").tabItem { Text(\"One\") }; Text(\"Second tab\").tabItem { Text(\"Two\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "TableColumn",
+   "role": "tablecolumn",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "TableColumn(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TableRow",
+   "role": "tablerow",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "TableRow() { Text(\"Ana Lima\"); Text(\"Active\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Tag",
+   "role": "chip",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Tag(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Terminal",
+   "role": "code",
+   "params": [
+    "code"
+   ],
+   "defaults": {
+    "variant": "terminal"
+   },
+   "variants": [],
+   "doc": "lines starting with \"$ \" are commands",
+   "own": false,
+   "sample": "Terminal(\"let total = items.count\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TextEditor",
+   "role": "textfield",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "kind": "multiline"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "TextEditor(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TextField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "TextField(\"Placeholder\", text: \"value\")",
+   "own": false,
+   "sample": "TextField(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Toast",
+   "role": "toast",
+   "params": [
+    "message"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Toast(\"Message sent\", description: \"Your reply reached 3 people.\", action: \"Undo\", systemImage: \"checkmark.circle\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Toggle",
+   "role": "toggle",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Toggle(\"Wi-Fi\", isOn: true)",
+   "own": false,
+   "sample": "Toggle(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Toolbar",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Toolbar() { Button(\"Save\"); Button(\"Share\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ToolbarItem",
+   "role": "toolbaritem",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "ToolbarItem(placement: .topBarTrailing) { … }",
+   "own": false,
+   "sample": "ToolbarItem() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ToolbarItemGroup",
+   "role": "toolbaritem",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ToolbarItemGroup() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "TreeItem",
+   "role": "treeitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "label, systemImage:, folder:, expanded:, selected:, detail:",
+   "own": false,
+   "sample": "TreeItem(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Treemap",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "treemap"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Treemap(values: [48, 26, 14, 8, 4], labels: [\"Photos\", \"Video\", \"Mail\", \"Apps\", \"Other\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "VStack",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Vertical stack. spacing:, alignment: .leading|.center|.trailing",
+   "own": false,
+   "sample": "VStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "VideoPlayer",
+   "role": "media",
+   "params": [
+    "image"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "poster image, progress: 0…1, time:, duration:, playing:",
+   "own": false,
+   "sample": "VideoPlayer().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Whiteboard",
+   "role": "canvas",
+   "params": [],
+   "defaults": {
+    "grid": "dots"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Whiteboard() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "ZStack",
+   "role": "zstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Overlapping layers. alignment:",
+   "own": false,
+   "sample": "ZStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  }
+ ]
+}

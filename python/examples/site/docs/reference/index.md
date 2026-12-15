@@ -48,6 +48,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [Atlassian](atlassian.md) | Atlassian Design System · Atlaskit, visual refresh (approximated) visual refresh | `Atlassian`, `Atlaskit` | 164 |
 | [Fluent UI React](fluent-web.md) | Fluent UI React v9 · Fluent 2 for the web 9 | `FluentWeb`, `FluentUIReact`, `FluentReactComponents` | 197 |
 | [Chakra UI](chakra.md) | Chakra UI v3 · React 3 | `Chakra`, `ChakraUI`, `ChakraReact` | 191 |
+| [Mantine](mantine.md) | Mantine 9 · React 9 | `Mantine`, `MantineCore`, `MantineReact` | 221 |
 
 ## Mobile
 

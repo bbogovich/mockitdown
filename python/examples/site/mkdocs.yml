@@ -89,6 +89,7 @@ nav:
         - Atlassian: packs/atlassian.md
         - Fluent UI React: packs/fluent-web.md
         - Chakra UI: packs/chakra.md
+        - Mantine: packs/mantine.md
     - Mobile:
         - SwiftUI (iOS, iPadOS, macOS): packs/swiftui.md
         - Android (Material 3): packs/android.md
@@ -159,6 +160,7 @@ nav:
           - Atlassian: reference/atlassian.md
           - Fluent UI React: reference/fluent-web.md
           - Chakra UI: reference/chakra.md
+          - Mantine: reference/mantine.md
       - Mobile:
           - SwiftUI: reference/swiftui.md
           - Android · Jetpack Compose: reference/android.md
