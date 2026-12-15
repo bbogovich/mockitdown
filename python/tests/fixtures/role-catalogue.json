@@ -696,7 +696,9 @@
     "label",
     "shortcut"
    ],
-   "data": []
+   "data": [
+    "role"
+   ]
   },
   "message": {
    "elements": [
