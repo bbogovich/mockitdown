@@ -97,7 +97,8 @@ def _legend(spec: ChartSpec, names: list[str]) -> str:
 
 
 def _svg(spec: ChartSpec, body: str) -> str:
-    return (f'<svg class="mkd-chart__svg" viewBox="0 0 {spec.width:g} {spec.height:g}" role="img" '
+    return (f'<svg class="mkd-chart__svg" style="--mkd-plot-h:{spec.height:g}" '
+            f'viewBox="0 0 {spec.width:g} {spec.height:g}" role="img" '
             f'aria-hidden="true" preserveAspectRatio="xMidYMid meet">{body}</svg>')
 
 

@@ -33,9 +33,9 @@ HStack(alignment: .top, spacing: 0) {
     }
     HStack(alignment: .top, spacing: 12) {
       Card("Revenue, last 12 months") {
-        Chart(kind: .area, values: [42, 48, 45, 52, 58, 55, 63, 70, 68, 76, 82, 90])
+        Chart(kind: .area, values: [42, 48, 45, 52, 58, 55, 63, 70, 68, 76, 82, 90], chartWidth: 540)
       }
-      .frame(maxWidth: .infinity)
+      .frame(minWidth: 260, maxWidth: .infinity)
       Card("Sales by channel") {
         Chart(kind: .donut, values: [48, 27, 15, 10])
       }

@@ -308,7 +308,9 @@ class ComponentRoles:
                 top = ((_num(s, h0) or h0) - h0) / span * 100
                 hgt = ((_num(en, h0 + 1) or h0 + 1) - (_num(s, h0) or h0)) / span * 100
                 c = css_color(col) or f"var(--mkd-chart-{i % 6 + 1})"
-                evs.append(f'<span class="mkd-schedule__event" style="top:{top:.2f}%;height:{hgt:.2f}%;--mkd-ev:{esc(c)}">'
+                # Below an hour (99.9: a whole one may round down) the time has no room under the title: the base pack draws the two on one line.
+                short = ' data-short="true"' if hgt * span < 99.9 else ""
+                evs.append(f'<span class="mkd-schedule__event"{short} style="top:{top:.2f}%;height:{hgt:.2f}%;--mkd-ev:{esc(c)}">'
                            f'<span class="mkd-schedule__event-title">{esc(_fmt(title))}</span>'
                            f'<span class="mkd-schedule__event-time">{_hour(s)}–{_hour(en)}</span></span>')
             sel = ' aria-selected="true"' if _fmt(v.attr("today") or "") == d else ""

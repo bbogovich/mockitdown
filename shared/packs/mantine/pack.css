@@ -452,6 +452,9 @@
 .mkd-pack-mantine .mkd-steps__description { margin-top: 4px; color: var(--mkd-dimmed); font-size: 14px; line-height: 1; }
 .mkd-pack-mantine .mkd-steps__connector { height: 2px; margin-top: 0; background: var(--mkd-track-ground); }
 .mkd-pack-mantine .mkd-steps__connector[data-done="true"] { background: var(--mkd-accent); }
+/* the line at the markers' middle, also where a title stands under its marker */
+.mkd-pack-mantine .mkd-steps[data-orientation="horizontal"]:not([data-variant="steps"], [data-design="true"], :has(.mkd-steps__description)) { align-items: flex-start; }
+.mkd-pack-mantine .mkd-steps[data-orientation="horizontal"]:not([data-variant="steps"], [data-design="true"], :has(.mkd-steps__description)) > .mkd-steps__connector { margin-top: calc(var(--mkd-step) / 2 - 1px); }
 .mkd-pack-mantine .mkd-steps[data-orientation="vertical"] { align-items: flex-start; gap: 0; }
 .mkd-pack-mantine .mkd-steps[data-orientation="vertical"] .mkd-steps__connector { width: 2px; height: auto; min-height: 24px; margin: 6px 0 6px calc(var(--mkd-step) / 2 - 1px); }
 .mkd-pack-mantine .mkd-appbar { min-height: 60px; border-color: var(--mkd-border); background: var(--mkd-bg); }

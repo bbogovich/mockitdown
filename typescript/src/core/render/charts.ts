@@ -114,7 +114,7 @@ function legend(spec: ChartSpec, names: string[]): string {
 }
 
 function svg(spec: ChartSpec, body: string): string {
-  return `<svg class="mkd-chart__svg" viewBox="0 0 ${pyFormatG(spec.width)} ${pyFormatG(spec.height)}" role="img" `
+  return `<svg class="mkd-chart__svg" style="--mkd-plot-h:${pyFormatG(spec.height)}" viewBox="0 0 ${pyFormatG(spec.width)} ${pyFormatG(spec.height)}" role="img" `
     + `aria-hidden="true" preserveAspectRatio="xMidYMid meet">${body}</svg>`;
 }
 

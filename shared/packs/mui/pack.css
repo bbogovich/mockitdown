@@ -635,6 +635,9 @@
 .mkd-pack-mui .mkd-steps__description { font-size: 12px; color: var(--mkd-fg-2); }
 .mkd-pack-mui .mkd-steps__connector { min-width: 16px; height: 1px; margin: 0; background: var(--mkd-step-line); }
 .mkd-pack-mui .mkd-steps__connector[data-done="true"] { background: var(--mkd-step-line); }
+/* the line at the markers' middle, also where a title stands under its marker */
+.mkd-pack-mui .mkd-steps[data-orientation="horizontal"]:not([data-variant="steps"], [data-design="true"], :has(.mkd-steps__description)) { align-items: flex-start; }
+.mkd-pack-mui .mkd-steps[data-orientation="horizontal"]:not([data-variant="steps"], [data-design="true"], :has(.mkd-steps__description)) > .mkd-steps__connector { margin-top: 11.5px; }
 .mkd-pack-mui .mkd-steps[data-orientation="vertical"] { align-items: flex-start; }
 .mkd-pack-mui .mkd-steps[data-orientation="vertical"] .mkd-steps__step { padding: 0; }
 .mkd-pack-mui .mkd-steps[data-orientation="vertical"] .mkd-steps__connector { width: 1px; min-height: 24px; margin: 8px 0 8px 12px; }

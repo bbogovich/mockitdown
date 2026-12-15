@@ -394,6 +394,9 @@
 .mkd-pack-chakra .mkd-steps__description { color: var(--mkd-fg-muted); font-size: 14px; }
 .mkd-pack-chakra .mkd-steps__connector { height: 2px; margin-top: 0; background: var(--mkd-border); }
 .mkd-pack-chakra .mkd-steps__connector[data-done="true"] { background: var(--mkd-accent); }
+/* the line at the markers' middle, also where a title stands under its marker */
+.mkd-pack-chakra .mkd-steps[data-orientation="horizontal"]:not([data-variant="steps"], [data-design="true"], :has(.mkd-steps__description)) { align-items: flex-start; }
+.mkd-pack-chakra .mkd-steps[data-orientation="horizontal"]:not([data-variant="steps"], [data-design="true"], :has(.mkd-steps__description)) > .mkd-steps__connector { margin-top: calc(var(--mkd-step) / 2 - 1px); }
 .mkd-pack-chakra .mkd-steps[data-orientation="vertical"] { align-items: flex-start; gap: 8px; }
 .mkd-pack-chakra .mkd-steps[data-orientation="vertical"] .mkd-steps__connector { width: 2px; height: auto; min-height: 24px; margin: 0 0 0 calc(var(--mkd-step) / 2 - 1px); }
 .mkd-pack-chakra .mkd-appbar { background: var(--mkd-bg-panel); border-color: var(--mkd-border); }

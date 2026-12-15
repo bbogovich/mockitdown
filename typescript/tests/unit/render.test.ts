@@ -184,6 +184,24 @@ describe("shape framing (R-REND-014)", () => {
   });
 });
 
+// R-PACK-008 TC-2: what the base pack's rules for plots and short events hang on.
+describe("plots and short events (R-PACK-008.C45)", () => {
+  it("a plot names its height", () => {
+    const { html } = core.render("LineChart(values: [1, 2, 3], height: 200)\nSparkline(values: [1, 2])", { device: "fit" });
+    const plots = [...html.matchAll(/class="mkd-chart__svg" style="--mkd-plot-h:(\d+)" viewBox="0 0 \d+ (\d+)"/g)];
+    assert.equal(plots.length, 2, html);
+    for (const [, named, drawn] of plots) assert.equal(named, drawn);
+  });
+
+  it("an event under an hour is marked short, a whole hour is not", () => {
+    for (const end of [18, 20]) {
+      const { html } = core.render(`Schedule(days: ["Mon"], startHour: 8, endHour: ${end}, events: [("Standup", "Mon", 9, 9.5), ("Review", "Mon", 11, 12)])`, { device: "fit" });
+      const events = [...html.matchAll(/class="mkd-schedule__event"([^>]*)><span class="mkd-schedule__event-title">([^<]*)</g)];
+      assert.deepEqual(events.map(([, attrs, title]) => [attrs!.includes("data-short"), title]), [[true, "Standup"], [false, "Review"]], html);
+    }
+  });
+});
+
 // R-REND-012 TC-3: every kind draws marks from values; a chart without data warns.
 describe("charts from values (R-REND-012.C6, C7)", () => {
   const KINDS: Record<string, string> = {

@@ -304,7 +304,9 @@ export const ComponentRoles: Record<string, RoleFn> = {
         const top = (or0(num(s, h0), h0) - h0) / span * 100;
         const hgt = (or0(num(en, h0 + 1), h0 + 1) - or0(num(s, h0), h0)) / span * 100;
         const c = cssColor(col) || `var(--mkd-chart-${(i % 6) + 1})`;
-        evs.push(`<span class="mkd-schedule__event" style="top:${fx(top, 2)}%;height:${fx(hgt, 2)}%;--mkd-ev:${esc(c)}">`
+        // Below an hour (99.9: a whole one may round down) the time has no room under the title: the base pack draws the two on one line.
+        const short = hgt * span < 99.9 ? ' data-short="true"' : "";
+        evs.push(`<span class="mkd-schedule__event"${short} style="top:${fx(top, 2)}%;height:${fx(hgt, 2)}%;--mkd-ev:${esc(c)}">`
           + `<span class="mkd-schedule__event-title">${esc(fmt(title))}</span>`
           + `<span class="mkd-schedule__event-time">${hour(s)}–${hour(en)}</span></span>`);
       });

@@ -28,6 +28,22 @@ def _svg(html: str) -> str:
     return m.group(0) if m else ""
 
 
+class SharedExampleMarkupTests(unittest.TestCase):  # R-PACK-008 TC-2
+    def test_a_plot_names_its_height(self):  # C45
+        html = render("LineChart(values: [1, 2, 3], height: 200)\nSparkline(values: [1, 2])", RenderOptions(device="fit")).html
+        plots = re.findall(r'class="mkd-chart__svg" style="--mkd-plot-h:(\d+)" viewBox="0 0 \d+ (\d+)"', html)
+        self.assertEqual(len(plots), 2, html)
+        for named, drawn in plots:
+            self.assertEqual(named, drawn)
+
+    def test_an_event_under_an_hour_is_marked_short(self):  # C45
+        for end in (18, 20):  # over ten hours, and over twelve, where a whole hour's share rounds below itself
+            html = render(f'Schedule(days: ["Mon"], startHour: 8, endHour: {end}, '
+                          'events: [("Standup", "Mon", 9, 9.5), ("Review", "Mon", 11, 12)])', RenderOptions(device="fit")).html
+            events = re.findall(r'class="mkd-schedule__event"([^>]*)><span class="mkd-schedule__event-title">([^<]*)<', html)
+            self.assertEqual([("data-short" in attrs, title) for attrs, title in events], [(True, "Standup"), (False, "Review")], html)
+
+
 class ShapeFramingTests(unittest.TestCase):  # R-REND-014 TC-1
     def _shape(self, src: str) -> str:
         r = render(src, RenderOptions(device="fit"))

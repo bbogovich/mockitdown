@@ -200,7 +200,7 @@
 
 /* ---------- cards: 8-point corners and a soft shadow in iOS, 4 points and a raised edge in Material ---------- */
 .mkd-pack-ionic .mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]), .mkd-pack-ionic .mkd-stat { padding: 0; border: 0; border-radius: 8px; background: var(--mkd-card-bg); color: var(--mkd-card-fg); box-shadow: 0 4px 16px rgb(0 0 0 / .12); }
-.mkd-pack-ionic .mkd-card[data-el="IonCard"] { flex: none; gap: 0; margin: 24px 16px; font-size: 14px; overflow: hidden; }
+.mkd-pack-ionic .mkd-card[data-el="IonCard"] { flex: none; gap: 0; width: auto; margin: 24px 16px; font-size: 14px; overflow: hidden; }
 .mkd-pack-ionic .mkd-card[data-el="IonCard"] > .mkd-card__header { flex-direction: column-reverse; align-items: flex-start; padding: 20px 20px 16px; }
 .mkd-pack-ionic .mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]) .mkd-card__title { color: var(--mkd-card-title); font-size: 28px; font-weight: 700; line-height: 1.2; }
 .mkd-pack-ionic .mkd-card:is([data-el="IonCard"], [data-el="Card"], [data-el="GroupBox"]) .mkd-card__subtitle { margin-bottom: 4px; color: var(--mkd-card-fg); font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }

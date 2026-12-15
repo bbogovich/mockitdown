@@ -172,7 +172,7 @@
 /* ---------- path ---------- */
 .mkd-pack-slds .mkd-steps[data-el="Path"] { flex: 1 1 auto; align-items: stretch; gap: 0; min-width: 0; }
 .mkd-pack-slds .mkd-steps[data-el="Path"] .mkd-steps__connector { display: none; }
-.mkd-pack-slds .mkd-steps[data-el="Path"] .mkd-steps__step { flex: 1 1 0; justify-content: center; min-width: 0; height: 32px; margin-left: -4px; padding: 0 12px; background: var(--mkd-surface-3); color: var(--mkd-fg); clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
+.mkd-pack-slds .mkd-steps[data-el="Path"] .mkd-steps__step { flex: 1 1 0; flex-wrap: nowrap; justify-content: center; min-width: 0; height: 32px; margin-left: -4px; padding: 0 12px; background: var(--mkd-surface-3); color: var(--mkd-fg); clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
 .mkd-pack-slds .mkd-steps[data-el="Path"] .mkd-steps__step:first-child { margin-left: 0; border-radius: 16px 0 0 16px; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
 .mkd-pack-slds .mkd-steps[data-el="Path"] .mkd-steps__step:last-child { border-radius: 0 16px 16px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 9px 50%); }
 .mkd-pack-slds .mkd-steps[data-el="Path"] .mkd-steps__step:only-child { border-radius: 16px; clip-path: none; }

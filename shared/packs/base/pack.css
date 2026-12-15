@@ -349,6 +349,10 @@
    the minimum goes on that axis only. Above a pack's `.mkd-shape[data-el]`, as the frame's inline length is. */
 .mkd-frame .mkd-shape.mkd-shape.mkd-shape:where([style^="width:"], [style*=";width:"]) { min-width: 0; }
 .mkd-frame .mkd-shape.mkd-shape.mkd-shape:where([style^="height:"], [style*=";height:"]) { min-height: 0; }
+/* A part that fills its VStack but is limited by a frame's maxWidth stands where the stack's alignment puts it: in the
+   middle by default, at the trailing edge of a trailing one (a stretched box at its limit would stay at the leading edge). */
+.mkd-frame :where(.mkd-vstack[data-el="VStack"]:not([data-align]), .mkd-vstack[data-el="VStack"]:is([data-align="center"], [data-align="trailing"])) > :where(.mkd-card, .mkd-field, .mkd-list, .mkd-form, .mkd-section, .mkd-table-wrap, .mkd-chart, .mkd-progress, .mkd-slider, .mkd-alert, .mkd-schedule, .mkd-calendar, .mkd-code, .mkd-dropzone, .mkd-placeholder, .mkd-timeline, .mkd-tree, .mkd-media, .mkd-emptystate):where([style*="max-width:"]):where(:not([style^="width:"], [style*=";width:"])) { width: 100%; margin-left: auto; }
+.mkd-frame :where(.mkd-vstack[data-el="VStack"]:not([data-align="trailing"], [data-align="leading"], [data-align="stretch"], [data-align="fill"])) > :where(.mkd-card, .mkd-field, .mkd-list, .mkd-form, .mkd-section, .mkd-table-wrap, .mkd-chart, .mkd-progress, .mkd-slider, .mkd-alert, .mkd-schedule, .mkd-calendar, .mkd-code, .mkd-dropzone, .mkd-placeholder, .mkd-timeline, .mkd-tree, .mkd-media, .mkd-emptystate):where([style*="max-width:"]):where(:not([style^="width:"], [style*=";width:"])) { margin-right: auto; }
 .mkd-frame .mkd-color { align-self: stretch; flex: 1 1 auto; min-height: 8px; }
 .mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-card__body, .mkd-form, .mkd-navstack__content, .mkd-screen, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > [data-fill~="x"][data-fill] { align-self: stretch; }
 .mkd-frame :where(.mkd-hstack, .mkd-toolbar, .mkd-hstack > .mkd-group, .mkd-hstack > .mkd-group > .mkd-group) > [data-fill~="x"][data-fill] { flex: 1 1 0; min-width: 0; }
@@ -459,7 +463,10 @@
 .mkd-frame .mkd-chart__title { font-weight: 600; font-size: 14px; }
 .mkd-frame .mkd-chart__subtitle { font-size: 12px; color: var(--mkd-fg-2); }
 .mkd-frame .mkd-chart__svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
-.mkd-frame .mkd-chart[style*="height"] .mkd-chart__svg { flex: 1 1 auto; min-height: 0; height: 100%; }
+/* A plot grows with its card until its labels are 1.3 times their size, then stands in the middle of the room it has;
+   a sparkline has no labels, and a chart with a frame height fills that height. */
+.mkd-frame .mkd-chart:where(:not([data-kind="sparkline"])) .mkd-chart__svg { max-height: calc(var(--mkd-plot-h) * 1.3px); }
+.mkd-frame .mkd-chart[style*="height"] .mkd-chart__svg { flex: 1 1 auto; min-height: 0; height: 100%; max-height: none; }
 .mkd-frame .mkd-chart__label { fill: var(--mkd-fg-2); }
 .mkd-frame .mkd-chart__label--on { fill: #fff; font-weight: 600; }
 .mkd-frame .mkd-chart__center { fill: var(--mkd-fg); font-weight: 700; }
@@ -652,6 +659,10 @@
 .mkd-frame .mkd-split__col + .mkd-split__col { border-left: 1px solid var(--mkd-divider); }
 .mkd-frame .mkd-split__col:where([data-col="sidebar"]) { flex: 0 0 260px; background: var(--mkd-surface-2); }
 .mkd-frame .mkd-split[data-columns="3"] > .mkd-split__col:where([data-col="content"]) { flex: 0 0 320px; }
+/* Three columns do not fit a phone, which shows the first alone, as the platforms' own do; columns with widths of the
+   author's stay as they are. The figure names the phone where the frame names an idiom's own form (Mac Catalyst). */
+:is(.mkd-frame, .mkd-figure)[data-device="phone"] .mkd-split[data-columns="3"]:not(:has(> .mkd-split__col[style])) > .mkd-split__col:not(:first-child) { display: none; }
+:is(.mkd-frame, .mkd-figure)[data-device="phone"] .mkd-split[data-columns="3"]:not(:has(> .mkd-split__col[style])) > .mkd-split__col:first-child { flex: 1 1 auto; width: auto; }
 .mkd-frame .mkd-split__toggle { display: none; }
 .mkd-frame .mkd-split__header { display: flex; align-items: center; gap: 8px; }
 .mkd-frame .mkd-split__toolbar { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -734,8 +745,10 @@
 .mkd-frame .mkd-steps__title { font-size: 13px; font-weight: 500; white-space: nowrap; }
 .mkd-frame .mkd-steps__step:where([data-status="todo"]) .mkd-steps__title { color: var(--mkd-fg-2); }
 .mkd-frame .mkd-steps__description { font-size: 11px; color: var(--mkd-fg-2); }
-.mkd-frame .mkd-steps__connector { flex: 1 1 auto; min-width: 16px; height: 1px; margin-top: 13px; background: var(--mkd-border); }
+.mkd-frame .mkd-steps__connector { flex: 1 1 auto; min-width: 8px; height: 1px; margin-top: 13px; background: var(--mkd-border); }
 .mkd-frame .mkd-steps__connector[data-done="true"] { background: var(--mkd-accent); }
+/* Steps that do not fit side by side draw their titles under the markers. */
+.mkd-frame :where(.mkd-steps[data-orientation="horizontal"]) > .mkd-steps__step { flex: 0 1 auto; flex-wrap: wrap; justify-content: center; min-width: min-content; }
 .mkd-frame .mkd-steps:where([data-orientation="vertical"]) { flex-direction: column; }
 .mkd-frame .mkd-steps:where([data-orientation="vertical"]) .mkd-steps__connector { width: 1px; min-height: 16px; margin: 0 0 0 13px; flex: none; }
 
@@ -1118,8 +1131,12 @@
 .mkd-frame .mkd-schedule__slots { position: relative; flex: 1 1 auto; display: grid; grid-template-rows: repeat(var(--mkd-hours), minmax(36px, 1fr)); }
 .mkd-frame .mkd-schedule__slots i { border-top: 1px solid var(--mkd-divider); }
 .mkd-frame .mkd-schedule__event { position: absolute; left: 3px; right: 3px; display: flex; flex-direction: column; padding: 3px 6px; border-radius: 5px; border-left: 3px solid var(--mkd-ev); background: color-mix(in srgb, var(--mkd-ev) 18%, var(--mkd-surface)); overflow: hidden; }
-.mkd-frame .mkd-schedule__event-title { font-weight: 600; color: var(--mkd-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mkd-frame .mkd-schedule__event-title { flex: none; font-weight: 600; color: var(--mkd-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mkd-frame .mkd-schedule__event-time { color: var(--mkd-fg-2); }
+/* An event shorter than an hour: its title, then its time where the line has room for it, else not at all (the row gap
+   keeps the wrapped time out of the box). Above the events of the packs, which set the padding of a taller one. */
+.mkd-frame .mkd-schedule__event[data-short="true"] { flex-flow: row wrap; align-content: flex-start; align-content: safe center; align-items: center; gap: 40px 6px; min-height: 16px; padding-top: 0; padding-bottom: 0; line-height: 14px; }
+.mkd-frame .mkd-schedule__event[data-short="true"] > * { flex: none; max-width: 100%; white-space: nowrap; }
 .mkd-frame .mkd-schedule__now { position: absolute; left: 0; right: 0; height: 2px; margin-top: 32px; background: var(--mkd-danger); }
 
 .mkd-frame .mkd-kbd { display: inline-flex; gap: 3px; flex: none; }
