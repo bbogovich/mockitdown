@@ -1,0 +1,57 @@
+// flutter own elements: DataColumn, DataRow, DataTable, Drawer, DropdownButton, DropdownMenu, DropdownMenuEntry, DropdownMenuItem, Expanded, ExpansionTile, FilledButton, GridView
+VStack(alignment: .leading, spacing: 12) {
+  DataTable(rows: [["Ropes and knots", "36 min"]]) {
+  DataColumn("Episode")
+  DataColumn("Length")
+}
+  DataTable(columns: ["Episode", "Length"]) {
+  DataRow { Text("Ropes and knots"); Text("36 min") }
+  DataRow { Text("Low tide"); Text("28 min") }
+}
+  DataTable(columns: ["Episode", "Length", "Plays"], rows: [["The harbour at dawn", "41 min", "1,204"], ["Ropes and knots", "36 min", "987"]])
+  Drawer("Podcasts") {
+  ListTile("Inbox", leading: { Icon(Icons.inbox) })
+  ListTile("Downloads", leading: { Icon(Icons.download) })
+  ListTile("Settings", leading: { Icon(Icons.settings) })
+}
+  DropdownButton(value: "Newest") {
+  DropdownMenuItem("Newest")
+  DropdownMenuItem("Oldest")
+}
+.frame(width: 160)
+  DropdownMenu("Speed", value: "1.2×") {
+  DropdownMenuEntry("1×")
+  DropdownMenuEntry("1.2×")
+  DropdownMenuEntry("1.5×")
+}
+.frame(width: 220)
+  DropdownMenu("Speed", value: "1.5×", open: true) {
+  DropdownMenuEntry("1×")
+  DropdownMenuEntry("1.5×")
+}
+.frame(width: 220)
+  DropdownButton(value: "Oldest", open: true) {
+  DropdownMenuItem("Newest")
+  DropdownMenuItem("Oldest")
+}
+.frame(width: 160)
+  Row {
+  Expanded { Text("Takes the rest") }
+  Icon(Icons.chevron_right)
+}
+.frame(width: 240)
+  ExpansionTile("Season 2", subtitle: "8 episodes", initiallyExpanded: true) {
+  ListTile("The harbour at dawn")
+  ListTile("Ropes and knots")
+}
+.frame(width: 340)
+  FilledButton("Subscribe", icon: Icons.add)
+  GridView(crossAxisCount: 2, mainAxisSpacing: 8) {
+  Card("Salt Roads", subtitle: "12 episodes")
+  Card("Night Garden", subtitle: "4 episodes")
+  Card("Low Tide", subtitle: "31 episodes")
+  Card("Field Notes", subtitle: "8 episodes")
+}
+.frame(width: 320)
+}
+.padding()

@@ -1,0 +1,28 @@
+// A reminders app built with Flutter's Cupertino widgets on an iPhone: a large title over a search field, the lists and
+// the settings as inset grouped sections, and the tab bar. The content is invented.
+import Flutter
+@Screen(title: "Nudge")
+
+CupertinoTabScaffold {
+  CupertinoPageScaffold {
+    CupertinoSliverNavigationBar("Reminders", trailing: { CupertinoButton("Edit") })
+    ListView {
+      CupertinoSearchTextField().padding(.horizontal, 20)
+      CupertinoListSection("My lists", variant: .insetGrouped) {
+        CupertinoListTile("Today", icon: CupertinoIcons.calendar, iconColor: .blue, additionalInfo: "3", chevron: true)
+        CupertinoListTile("Garden", icon: CupertinoIcons.sun, iconColor: .green, additionalInfo: "4", chevron: true)
+        CupertinoListTile("Errands", icon: CupertinoIcons.cart, iconColor: .orange, additionalInfo: "2", chevron: true)
+        CupertinoListTile("Reading", icon: CupertinoIcons.book, iconColor: .purple, additionalInfo: "7", chevron: true)
+      }
+      CupertinoListSection("Today", footer: "Repeats every day at the same time.", variant: .insetGrouped) {
+        CupertinoListTile("Water the tomatoes", subtitle: "Garden · 7:30", trailing: { CupertinoSwitch(value: true) })
+        CupertinoListTile("Collect the parcel", subtitle: "Errands · 17:00", trailing: { CupertinoSwitch(value: false) })
+      }
+    }
+  }
+  CupertinoTabBar(currentIndex: 0) {
+    BottomNavigationBarItem("Lists", icon: CupertinoIcons.list_bullet)
+    BottomNavigationBarItem("Calendar", icon: CupertinoIcons.calendar)
+    BottomNavigationBarItem("Settings", icon: CupertinoIcons.settings)
+  }
+}

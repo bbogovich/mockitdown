@@ -1,0 +1,38 @@
+// A podcast app built with Flutter's Material 3 widgets: the library's episodes under a medium app bar, with filter
+// chips, the show to continue on a card and the NavigationBar. The shows are invented.
+import Flutter
+@Screen(title: "Earshot")
+
+Scaffold {
+  SliverAppBar("Your library", variant: .medium, leading: { IconButton(Icons.menu) }, actions: { IconButton(Icons.search); IconButton(Icons.more_vert) })
+  ListView {
+    Wrap {
+      ChoiceChip("All").selected()
+      ChoiceChip("Unplayed")
+      ChoiceChip("Downloaded")
+    }
+    .padding(.horizontal, 16)
+    .padding(.bottom, 12)
+    Padding {
+      Card("Salt Roads", subtitle: "Episode 12 · 23 min left", variant: .filled) {
+        Text("How a harbour town kept its salt works going for four centuries.")
+        LinearProgressIndicator(progress: 0.44)
+        Row(mainAxisAlignment: .end, spacing: 8) {
+          TextButton("Notes")
+          FilledButton("Resume", icon: Icons.play_arrow)
+        }
+      }
+    }
+    .padding(.horizontal, 16)
+    ListTile("The long night shift", subtitle: "Night Garden · 48 min", leading: { CircleAvatar("Night Garden") }, trailing: { IconButton(Icons.download) })
+    ListTile("What the tide brought in", subtitle: "Low Tide · 31 min", leading: { CircleAvatar("Low Tide") }, trailing: { IconButton(Icons.download) })
+    ListTile("A field guide to fog", subtitle: "Weather Eye · 27 min", leading: { CircleAvatar("Weather Eye") }, trailing: { IconButton(Icons.check_circle) })
+    ListTile("Letters from the lighthouse", subtitle: "Low Tide · 35 min", leading: { CircleAvatar("Low Tide") }, trailing: { IconButton(Icons.download) })
+  }
+  NavigationBar(selectedIndex: 2) {
+    NavigationDestination("Home", icon: Icons.home)
+    NavigationDestination("Search", icon: Icons.search)
+    NavigationDestination("Library", icon: Icons.bookmark)
+    NavigationDestination("Profile", icon: Icons.person)
+  }
+}

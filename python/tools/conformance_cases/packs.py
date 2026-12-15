@@ -114,6 +114,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "catalyst-ipad-idiom": "catalyst-ipad-idiom",  # R-PACK-041.C2
     "ionic-tabs-ios": "ionic-tabs-ios",  # R-PACK-043.C9
     "ionic-tabs-md": "ionic-tabs-md",  # R-PACK-043.C9
+    "flutter-cupertino": "flutter-cupertino",  # R-PACK-046.C7
 }
 
 

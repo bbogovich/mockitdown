@@ -1,0 +1,47 @@
+/* mockitdown stylesheet partial: cupertino — the iOS controls that look the same in the swiftui pack (and catalyst,
+ * which extends it) and as Flutter's Cupertino widgets in the flutter pack (R-PACK-018.C9, R-PACK-046.C5): the switch,
+ * the segmented control, the activity indicator and the wheel. Each pack includes it at the top of its pack.css; the
+ * builds scope its rules to that pack.
+ *
+ * Every rule holds back in a Material figure (one of the android pack's lineage, which flutter's are): there it draws
+ * only the elements named Cupertino…, so that a Switch beside a CupertinoSwitch stays Material's. The test is in
+ * :where(), so it adds no weight. Colours are the tokens switch-on, switch-off, fill-3, segment-sel, fg, fg-2 and fg-3.
+ */
+
+/* ---------- toggle: 51×31, green when on ---------- */
+.mkd-scope .mkd-toggle:where(:not(.mkd-pack-android *), [data-el^="Cupertino"]) { gap: 12px; font-size: var(--mkd-fs-body); }
+.mkd-scope :where(.mkd-toggle:not(.mkd-pack-android *), .mkd-toggle[data-el^="Cupertino"]) .mkd-toggle__track { width: 51px; height: 31px; border-radius: 16px; background: var(--mkd-switch-off); }
+.mkd-scope :where(.mkd-toggle:not(.mkd-pack-android *), .mkd-toggle[data-el^="Cupertino"]) .mkd-toggle__thumb { top: 2px; left: 2px; width: 27px; height: 27px; background: #fff; box-shadow: 0 3px 8px rgb(0 0 0 / 0.15), 0 3px 1px rgb(0 0 0 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.04); }
+.mkd-scope .mkd-toggle:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-on="true"] .mkd-toggle__track { background: var(--mkd-switch-on); }
+.mkd-scope .mkd-toggle:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-on="true"] .mkd-toggle__thumb { left: auto; right: 2px; }
+.mkd-scope :where(.mkd-toggle:not(.mkd-pack-android *), .mkd-toggle[data-el^="Cupertino"]) .mkd-toggle__description { font-size: 13px; color: var(--mkd-fg-2); }
+
+/* ---------- segmented control: a capsule (iOS 26) unless the pack sets its radii (iOS 13 to 18) ---------- */
+.mkd-scope :where(.mkd-segmented:not(.mkd-pack-android *), .mkd-segmented[data-el^="Cupertino"]) .mkd-segmented__items { height: 32px; padding: 2px; border-radius: var(--ios-segment-radius, 999px); background: var(--mkd-fill-3); }
+.mkd-scope :where(.mkd-segmented:not(.mkd-pack-android *), .mkd-segmented[data-el^="Cupertino"]) .mkd-segmented__item { padding: 0 12px; border-radius: var(--ios-segment-thumb-radius, 999px); font-size: 13px; font-weight: 500; color: var(--mkd-fg); }
+.mkd-scope :where(.mkd-segmented:not(.mkd-pack-android *), .mkd-segmented[data-el^="Cupertino"]) .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-segment-sel); font-weight: 600; box-shadow: 0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04), 0 0 0 0.5px rgb(0 0 0 / 0.04); }
+.mkd-scope :where(.mkd-segmented:not(.mkd-pack-android *), .mkd-segmented[data-el^="Cupertino"]) .mkd-segmented__label { font-size: 13px; color: var(--mkd-fg-2); }
+
+/* indeterminate ProgressView(): the eight-spoke activity indicator */
+.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"]:not([data-el="Gauge"]) { align-self: center; align-items: center; min-width: 0; gap: 8px; }
+.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"]:not([data-el="Gauge"]) .mkd-progress__label { order: 2; font-size: 15px; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"]:not([data-el="Gauge"]) .mkd-progress__track {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: conic-gradient(from 22deg, color-mix(in srgb, var(--mkd-fg-2) 20%, transparent), var(--mkd-fg-2));
+  -webkit-mask: radial-gradient(circle, transparent 0 42%, #000 43%), repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 18deg 45deg);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle, transparent 0 42%, #000 43%) intersect, repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 18deg 45deg);
+}
+.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"]:not([data-el="Gauge"]) .mkd-progress__bar { display: none; }
+.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"][data-kind="circular"]:not([data-el="Gauge"]) .mkd-progress__ring { display: none; }
+
+/* .wheel: columns on a grey selection band */
+.mkd-scope .mkd-wheel:where(:not(.mkd-pack-android *), [data-el^="Cupertino"]) { gap: 0; padding: 0 12px; font-size: 21px; }
+.mkd-scope :where(.mkd-wheel:not(.mkd-pack-android *), .mkd-wheel[data-el^="Cupertino"]) .mkd-wheel__band { left: 8px; right: 8px; top: 68px; height: 34px; border-radius: 9px; background: var(--mkd-fill-3); }
+.mkd-scope :where(.mkd-wheel:not(.mkd-pack-android *), .mkd-wheel[data-el^="Cupertino"]) .mkd-wheel__column { grid-template-rows: repeat(5, 34px); padding: 0 10px; }
+.mkd-scope :where(.mkd-wheel:not(.mkd-pack-android *), .mkd-wheel[data-el^="Cupertino"]) .mkd-wheel__item { color: var(--mkd-fg-2); font-variant-numeric: tabular-nums; }
+.mkd-scope :where(.mkd-wheel:not(.mkd-pack-android *), .mkd-wheel[data-el^="Cupertino"]) .mkd-wheel__item:is([data-offset="-2"], [data-offset="2"]) { color: var(--mkd-fg-3); font-size: 17px; transform: scaleY(0.8); }
+.mkd-scope :where(.mkd-wheel:not(.mkd-pack-android *), .mkd-wheel[data-el^="Cupertino"]) .mkd-wheel__item:is([data-offset="-1"], [data-offset="1"]) { font-size: 19px; }
+.mkd-scope :where(.mkd-wheel:not(.mkd-pack-android *), .mkd-wheel[data-el^="Cupertino"]) .mkd-wheel__item[aria-selected="true"] { color: var(--mkd-fg); }

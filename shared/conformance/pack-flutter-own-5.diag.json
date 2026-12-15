@@ -1,0 +1,8 @@
+{
+  "packs": [
+    "base",
+    "android",
+    "flutter"
+  ],
+  "diagnostics": []
+}

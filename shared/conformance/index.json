@@ -609,6 +609,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-flutter",
+      "area": "pack"
+    },
+    {
       "name": "pack-gem",
       "area": "pack"
     },
@@ -1262,6 +1266,34 @@
     },
     {
       "name": "pack-fluent-web-own-8",
+      "area": "pack"
+    },
+    {
+      "name": "pack-flutter-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-flutter-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-flutter-own-3",
+      "area": "pack"
+    },
+    {
+      "name": "pack-flutter-own-4",
+      "area": "pack"
+    },
+    {
+      "name": "pack-flutter-own-5",
+      "area": "pack"
+    },
+    {
+      "name": "pack-flutter-own-6",
+      "area": "pack"
+    },
+    {
+      "name": "pack-flutter-own-7",
       "area": "pack"
     },
     {
@@ -2427,6 +2459,10 @@
     {
       "name": "ionic-tabs-md",
       "area": "ionic"
+    },
+    {
+      "name": "flutter-cupertino",
+      "area": "flutter"
     },
     {
       "name": "appearance-light",

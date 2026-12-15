@@ -1,0 +1,44 @@
+// flutter own elements: CupertinoNavigationBar, CupertinoNavigationBarBackButton, CupertinoPageScaffold, CupertinoPicker, CupertinoSearchTextField, CupertinoSlider, CupertinoSlidingSegmentedControl, CupertinoSliverNavigationBar, CupertinoSwitch, CupertinoTabBar, CupertinoTabScaffold, CupertinoTextField
+VStack(alignment: .leading, spacing: 12) {
+  CupertinoNavigationBar("Garden", leading: { CupertinoNavigationBarBackButton("Lists") }, trailing: { CupertinoButton("Done") })
+.frame(width: 340)
+  CupertinoNavigationBarBackButton("Lists")
+  CupertinoPageScaffold {
+  CupertinoNavigationBar("Lists")
+  CupertinoListSection(variant: .insetGrouped) {
+    CupertinoListTile("Garden", chevron: true)
+    CupertinoListTile("Errands", chevron: true)
+  }
+}
+.frame(width: 320)
+  CupertinoPicker(options: ["5 minutes", "10 minutes", "15 minutes", "30 minutes", "1 hour"], selection: "15 minutes")
+  CupertinoSearchTextField()
+.frame(width: 300)
+  CupertinoSlider(value: 40, min: 0, max: 100)
+.frame(width: 240)
+  CupertinoSlidingSegmentedControl(["Day", "Week", "Month"], groupValue: "Day")
+.frame(width: 300)
+  CupertinoSliverNavigationBar("Reminders", trailing: { CupertinoButton("Edit") })
+.frame(width: 340)
+  HStack(spacing: 16) {
+  CupertinoSwitch(value: true)
+  CupertinoSwitch(value: false)
+}
+  CupertinoTabBar(currentIndex: 0) {
+  BottomNavigationBarItem("Lists", icon: CupertinoIcons.list_bullet)
+  BottomNavigationBarItem("Today", icon: CupertinoIcons.calendar)
+  BottomNavigationBarItem("Settings", icon: CupertinoIcons.settings)
+}
+.frame(width: 340)
+  CupertinoTabScaffold {
+  CupertinoPageScaffold { CupertinoNavigationBar("Lists") }
+  CupertinoTabBar {
+    BottomNavigationBarItem("Lists", icon: CupertinoIcons.list_bullet)
+    BottomNavigationBarItem("Search", icon: CupertinoIcons.search)
+  }
+}
+.frame(width: 320, height: 160)
+  CupertinoTextField("Title", text: "Repot the ferns")
+.frame(width: 280)
+}
+.padding()

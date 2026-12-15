@@ -1,0 +1,34 @@
+// flutter own elements: Container, CupertinoActionSheet, CupertinoActionSheetAction, CupertinoActivityIndicator, CupertinoAlertDialog, CupertinoButton, CupertinoContextMenu, CupertinoContextMenuAction, CupertinoDatePicker, CupertinoDialogAction, CupertinoListSection, CupertinoListTile
+VStack(alignment: .leading, spacing: 12) {
+  Container(color: .secondaryContainer) { Text("Salt Roads") }
+.padding(16)
+.cornerRadius(12)
+  CupertinoActionSheet("Garden", message: "4 reminders") {
+  CupertinoActionSheetAction("Share list")
+  CupertinoActionSheetAction("Delete list", isDestructiveAction: true)
+  CupertinoActionSheetAction("Cancel", role: .cancel)
+}
+  CupertinoActionSheetAction("Share list")
+  CupertinoActivityIndicator()
+  CupertinoAlertDialog("Delete “Garden”?", content: "Its four reminders are deleted too.") {
+  CupertinoDialogAction("Cancel", isDefaultAction: true)
+  CupertinoDialogAction("Delete", isDestructiveAction: true)
+}
+  CupertinoButton("Add reminder", variant: .filled)
+  CupertinoContextMenu(open: true, child: { Text("Repot the ferns") }) {
+  CupertinoContextMenuAction("Share", trailingIcon: CupertinoIcons.share)
+  CupertinoContextMenuAction("Flag", trailingIcon: CupertinoIcons.flag)
+  CupertinoContextMenuAction("Delete", trailingIcon: CupertinoIcons.trash, isDestructiveAction: true)
+}
+  CupertinoContextMenuAction("Share", trailingIcon: CupertinoIcons.share).frame(width: 250)
+  CupertinoDatePicker(initialDateTime: "2026-05-14", displayedComponents: .date)
+  CupertinoDialogAction("Delete", isDestructiveAction: true)
+  CupertinoListSection("My lists", footer: "Shared lists show who added what.", variant: .insetGrouped) {
+  CupertinoListTile("Garden", additionalInfo: "4", chevron: true)
+  CupertinoListTile("Errands", additionalInfo: "2", chevron: true)
+}
+.frame(width: 340)
+  CupertinoListTile("Garden", icon: CupertinoIcons.sun, iconColor: .green, additionalInfo: "4", chevron: true)
+.frame(width: 320)
+}
+.padding()

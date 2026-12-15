@@ -1,0 +1,48 @@
+// flutter own elements: ListTile, ListView, MaterialBanner, NavigationBar, NavigationDestination, NavigationDrawer, NavigationDrawerDestination, NavigationRailDestination, Padding, PopupMenuButton, PopupMenuItem, Radio
+VStack(alignment: .leading, spacing: 12) {
+  ListTile("Salt Roads", subtitle: "Episode 12 · 41 min", leading: { CircleAvatar("Salt Roads") }, trailing: { Icon(Icons.more_vert) })
+.frame(width: 340)
+  ListView {
+  ListTile("Salt Roads", subtitle: "Episode 12")
+  ListTile("The Night Garden", subtitle: "Episode 4")
+}
+.frame(width: 320)
+  MaterialBanner("You are offline. Downloads still play.", icon: Icons.cloud_off, actions: { TextButton("Dismiss"); TextButton("Try again") })
+.frame(width: 360)
+  NavigationBar(selectedIndex: 0) {
+  NavigationDestination("Home", icon: Icons.home)
+  NavigationDestination("Search", icon: Icons.search)
+  NavigationDestination("Library", icon: Icons.bookmark)
+}
+.frame(width: 360)
+  NavigationBar {
+  NavigationDestination("Inbox", icon: Icons.inbox, badge: 3)
+  NavigationDestination("Sent", icon: Icons.send)
+}
+.frame(width: 280)
+  NavigationDrawer("Podcasts") {
+  NavigationDrawerDestination("Inbox", icon: Icons.inbox).selected()
+  NavigationDrawerDestination("Downloads", icon: Icons.download)
+  NavigationDrawerDestination("Settings", icon: Icons.settings)
+}
+  NavigationDrawerDestination("Downloads", icon: Icons.download, badge: 12).selected()
+.frame(width: 280)
+  Row {
+  NavigationRail {
+    NavigationRailDestination("Home", icon: Icons.home).selected()
+    NavigationRailDestination("Search", icon: Icons.search)
+  }
+}
+  Padding { Text("Eight points on every side") }
+  PopupMenuButton(open: true) {
+  PopupMenuItem("Download")
+  PopupMenuItem("Mark as played")
+  PopupMenuItem("Share")
+}
+  PopupMenuItem("Mark as played", icon: Icons.check).frame(width: 220)
+  HStack {
+  Radio(selected: true)
+  Radio()
+}
+}
+.padding()

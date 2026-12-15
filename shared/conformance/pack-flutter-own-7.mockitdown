@@ -1,0 +1,30 @@
+// flutter own elements: Stepper, SwitchListTile, TabBar, TabBarView, TextField, TextFormField, Wrap
+VStack(alignment: .leading, spacing: 12) {
+  Stepper(currentStep: 1) {
+  Step("Choose a cover", subtitle: "Done")
+  Step("Describe the show")
+  Step("Publish")
+}
+.frame(width: 280)
+  SwitchListTile("Wi-Fi only", subtitle: "Download episodes on Wi-Fi", value: true)
+.frame(width: 340)
+  TabBar(["For you", "Following", "New"], selection: "For you")
+.frame(width: 360)
+  TabBarView {
+  ListTile("Salt Roads", subtitle: "New episode today")
+  ListTile("The Night Garden", subtitle: "Yesterday")
+}
+.frame(width: 320)
+  TextField("Show name", text: "Salt Roads", helperText: "As listeners see it")
+.frame(width: 280)
+  TextFormField("Feed address", text: "saltroads", errorText: "Enter a full address")
+.frame(width: 280)
+  Wrap {
+  ActionChip("History")
+  ActionChip("Science")
+  ActionChip("Design")
+  ActionChip("Food")
+}
+.frame(width: 220)
+}
+.padding()

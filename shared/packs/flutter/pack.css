@@ -1,0 +1,291 @@
+/* mockitdown pack: flutter — Flutter 3.50's Material 3 and Cupertino widgets (R-PACK-046). It extends android (Jetpack
+ * Compose, the same Material 3), so only what Flutter draws differently stands here: first its Material widgets, then
+ * the Cupertino ones. The iOS controls it shares with the swiftui pack come from _partials/cupertino.css, which in this
+ * pack draws only the elements named Cupertino…. Every colour is a token.
+ */
+
+@import "../_partials/cupertino.css";
+
+/* ---------- frame: an iPhone at phone-ios, the same Material widgets in it ---------- */
+.mkd-pack-flutter .mkd-chrome[data-chrome="ios"] { background: var(--mkd-surface); color: var(--mkd-on-surface); }
+.mkd-pack-flutter .mkd-frame[data-chrome="ios"]:has(.mkd-screen > .mkd-vstack > .mkd-tabs[data-el$="NavigationBar"]:last-child) .mkd-chrome--home { background: var(--mkd-surface-container); }
+
+/* ---------- layout ---------- */
+.mkd-pack-flutter .mkd-vstack[data-el="Scaffold"] > :where(.mkd-vstack:is([data-el="TabBarView"], [data-el="Column"], [data-el="Center"], [data-el="Padding"], [data-el="Container"], [data-el="Expanded"]), .mkd-zstack[data-el="Stack"]) { flex: 1 1 auto; align-self: stretch; min-height: 0; }
+.mkd-pack-flutter :where(.mkd-vstack, .mkd-hstack) > .mkd-vstack[data-el="Expanded"] { flex: 1 1 0; min-width: 0; max-width: none; }
+.mkd-pack-flutter .mkd-vstack[data-el="Center"] { flex: 1 1 auto; align-self: stretch; align-items: center; justify-content: center; }
+.mkd-pack-flutter .mkd-vstack[data-el="Padding"] { padding: 8px; }
+.mkd-pack-flutter .mkd-vstack[data-el="SizedBox"] { flex: none; }
+.mkd-pack-flutter .mkd-vstack[data-el="TabBarView"] { background: var(--mkd-surface); }
+.mkd-pack-flutter .mkd-scroll:is([data-el="ListView"], [data-el="SingleChildScrollView"]) { gap: 0; }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Column"], .mkd-hstack[data-el="Row"])[data-placement="start"] { justify-content: flex-start; }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Column"], .mkd-hstack[data-el="Row"])[data-placement="center"] { justify-content: center; }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Column"], .mkd-hstack[data-el="Row"])[data-placement="end"] { justify-content: flex-end; }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Column"], .mkd-hstack[data-el="Row"])[data-placement="spaceBetween"] { justify-content: space-between; }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Column"], .mkd-hstack[data-el="Row"])[data-placement="spaceAround"] { justify-content: space-around; }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Column"], .mkd-hstack[data-el="Row"])[data-placement="spaceEvenly"] { justify-content: space-evenly; }
+.mkd-pack-flutter .mkd-hstack[data-el="Row"]:is([data-placement], :has(> .mkd-vstack[data-el="Expanded"])) { align-self: stretch; }
+.mkd-pack-flutter .mkd-hstack[data-el="Row"][data-align="start"] { align-items: flex-start; }
+.mkd-pack-flutter .mkd-hstack[data-el="Row"][data-align="end"] { align-items: flex-end; }
+.mkd-pack-flutter .mkd-hstack[data-el="Row"][data-align="stretch"] { align-items: stretch; }
+/* Alignment.topLeft, .centerRight, … */
+.mkd-pack-flutter .mkd-zstack[data-el="Stack"][data-align="topLeft"] { place-items: start; }
+.mkd-pack-flutter .mkd-zstack[data-el="Stack"][data-align="topCenter"] { place-items: start center; }
+.mkd-pack-flutter .mkd-zstack[data-el="Stack"][data-align="topRight"] { place-items: start end; }
+.mkd-pack-flutter .mkd-zstack[data-el="Stack"][data-align="centerLeft"] { place-items: center start; }
+.mkd-pack-flutter .mkd-zstack[data-el="Stack"][data-align="centerRight"] { place-items: center end; }
+.mkd-pack-flutter .mkd-zstack[data-el="Stack"][data-align="bottomLeft"] { place-items: end start; }
+.mkd-pack-flutter .mkd-zstack[data-el="Stack"][data-align="bottomCenter"] { place-items: end center; }
+.mkd-pack-flutter .mkd-zstack[data-el="Stack"][data-align="bottomRight"] { place-items: end; }
+/* a colour role of the scheme as the ground, its on-colour for the text */
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Container"], .mkd-appbar)[data-color="primary"] { background: var(--mkd-primary); color: var(--mkd-on-primary); }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Container"], .mkd-appbar)[data-color="primaryContainer"] { background: var(--mkd-primary-container); color: var(--mkd-on-primary-container); }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Container"], .mkd-appbar)[data-color="secondaryContainer"] { background: var(--mkd-secondary-container); color: var(--mkd-on-secondary-container); }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Container"], .mkd-appbar)[data-color="tertiaryContainer"] { background: var(--mkd-tertiary-container); color: var(--mkd-on-tertiary-container); }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Container"], .mkd-appbar)[data-color="inversePrimary"] { background: var(--mkd-inverse-primary); color: var(--mkd-on-surface); }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Container"], .mkd-appbar)[data-color="surfaceContainer"] { background: var(--mkd-surface-container); }
+.mkd-pack-flutter :is(.mkd-vstack[data-el="Container"], .mkd-appbar)[data-color="surfaceContainerHighest"] { background: var(--mkd-surface-container-highest); }
+.mkd-pack-flutter .mkd-frame:has(.mkd-screen > .mkd-vstack > .mkd-appbar[data-color="inversePrimary"]:first-child) .mkd-chrome--status { background: var(--mkd-inverse-primary); }
+.mkd-pack-flutter .mkd-frame:has(.mkd-screen > .mkd-vstack > .mkd-appbar[data-color="primaryContainer"]:first-child) .mkd-chrome--status { background: var(--mkd-primary-container); color: var(--mkd-on-primary-container); }
+
+/* ---------- app bars: 56 points (kToolbarHeight); the title centred on iOS beside fewer than two actions ---------- */
+.mkd-pack-flutter .mkd-appbar { min-height: 56px; }
+.mkd-pack-flutter .mkd-appbar:not(:has(> .mkd-appbar__leading:not(:empty))) .mkd-appbar__titles { padding-left: 12px; }
+.mkd-pack-flutter .mkd-appbar:is([data-variant="medium"], [data-variant="large"]) { padding-top: 4px; }
+.mkd-pack-flutter .mkd-frame .mkd-appbar[data-placement="true"] > .mkd-appbar__titles,
+.mkd-pack-flutter .mkd-frame[data-chrome="ios"] .mkd-appbar:where([data-el="AppBar"], [data-el="TopAppBar"]):not([data-placement="false"], [data-variant="medium"], [data-variant="large"], :has(> .mkd-appbar__actions > :nth-child(2))) .mkd-appbar__titles { position: absolute; left: 50%; transform: translateX(-50%); align-items: center; padding: 0; }
+
+/* ---------- bottom bars and tabs ---------- */
+.mkd-pack-flutter .mkd-tabs[data-el="BottomNavigationBar"] > .mkd-tabs__bar { min-height: 56px; padding: 0; background: var(--mkd-surface); box-shadow: var(--mkd-shadow-2); }
+.mkd-pack-flutter .mkd-tabs[data-el="BottomNavigationBar"] .mkd-tabs__tab { gap: 0; letter-spacing: 0; }
+.mkd-pack-flutter .mkd-tabs[data-el="BottomNavigationBar"] .mkd-tabs__icon { width: 48px; height: 24px; }
+.mkd-pack-flutter .mkd-tabs[data-el="BottomNavigationBar"] .mkd-tabs__tab[aria-selected="true"] { color: var(--mkd-primary); font-size: 14px; }
+.mkd-pack-flutter .mkd-tabs[data-el="BottomNavigationBar"] .mkd-tabs__tab[aria-selected="true"] .mkd-tabs__icon { background: transparent; color: inherit; }
+.mkd-pack-flutter .mkd-frame[data-chrome]:has(.mkd-screen > .mkd-vstack > .mkd-tabs[data-el="BottomNavigationBar"]:last-child) .mkd-chrome--home { background: var(--mkd-surface); }
+.mkd-pack-flutter .mkd-screen:has(.mkd-tabs[data-el="BottomNavigationBar"]) > .mkd-layer[data-kind="fab"] { padding-bottom: 72px; }
+.mkd-pack-flutter .mkd-tabs[data-placement="top"] > .mkd-tabs__bar { border-bottom-color: var(--mkd-outline-variant); }
+
+/* ---------- lists ---------- */
+.mkd-pack-flutter :is(.mkd-toggle[data-el="SwitchListTile"], .mkd-checkbox[data-el="CheckboxListTile"], .mkd-radio[data-el="RadioListTile"]) { align-self: stretch; min-height: 56px; padding: 8px 16px; font-size: 16px; }
+.mkd-pack-flutter .mkd-toggle[data-el="SwitchListTile"] { justify-content: space-between; }
+.mkd-pack-flutter .mkd-toggle[data-el="SwitchListTile"]:has(.mkd-toggle__description) { min-height: 72px; }
+.mkd-pack-flutter .mkd-checkbox[data-el="CheckboxListTile"] { flex-direction: row-reverse; justify-content: space-between; }
+.mkd-pack-flutter .mkd-radio[data-el="RadioListTile"] { gap: 16px; }
+.mkd-pack-flutter .mkd-accordion[data-el="ExpansionTile"]:not([data-expanded="true"]) { border-bottom-color: transparent; }
+.mkd-pack-flutter .mkd-accordion[data-el="ExpansionTile"] { border-top: 1px solid transparent; }
+.mkd-pack-flutter .mkd-accordion[data-el="ExpansionTile"][data-expanded="true"] { border-top-color: var(--mkd-outline-variant); }
+.mkd-pack-flutter .mkd-accordion[data-el="ExpansionTile"][data-expanded="true"] .mkd-accordion__header :is(.mkd-accordion__title, .mkd-accordion__chevron .mkd-icon) { color: var(--mkd-primary); }
+.mkd-pack-flutter .mkd-accordion[data-el="ExpansionTile"] .mkd-accordion__body { padding: 0; gap: 0; }
+
+/* ---------- DataTable: no frame, a 56-point heading row, 48-point rows between hairlines ---------- */
+.mkd-pack-flutter .mkd-table-wrap { border: 0; border-radius: 0; background: transparent; }
+.mkd-pack-flutter .mkd-table :is(th, td) { height: 48px; padding: 0 16px; border-color: var(--mkd-outline-variant); background: transparent; font-size: 14px; }
+.mkd-pack-flutter .mkd-table-wrap[data-el="DataTable"] :is(th, td):first-child { padding-left: 24px; }
+.mkd-pack-flutter .mkd-table-wrap[data-el="DataTable"] :is(th, td):last-child { padding-right: 24px; }
+.mkd-pack-flutter .mkd-table th { height: 56px; color: var(--mkd-on-surface); font-weight: 500; }
+
+/* ---------- controls: the switch's thumb without an icon, the slider and progress bar without gaps or stops ---------- */
+.mkd-pack-flutter .mkd-toggle[data-on="true"] .mkd-toggle__thumb::before { display: none; }
+.mkd-pack-flutter .mkd-slider__control { min-height: 48px; }
+.mkd-pack-flutter .mkd-slider__track { height: 4px; border-radius: 2px; background: var(--mkd-surface-container-highest); }
+.mkd-pack-flutter .mkd-slider .mkd-slider__track::after,
+.mkd-pack-flutter .mkd-slider .mkd-slider__track::before { display: none; }
+.mkd-pack-flutter .mkd-slider__fill { border-radius: 2px; }
+.mkd-pack-flutter .mkd-slider__thumb { width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; box-shadow: var(--mkd-shadow-1); }
+.mkd-pack-flutter .mkd-slider__ticks i { width: 2px; height: 2px; }
+.mkd-pack-flutter .mkd-progress:not([data-kind="circular"]) .mkd-progress__track { border-radius: 0; }
+.mkd-pack-flutter .mkd-progress:not([data-kind="circular"]) .mkd-progress__track::after { display: none; }
+.mkd-pack-flutter .mkd-progress:is([data-kind], [data-indeterminate]) .mkd-progress__bar { border-radius: 0; box-shadow: none; }
+.mkd-pack-flutter .mkd-progress__ring { width: 36px; height: 36px; }
+.mkd-pack-flutter .mkd-progress__ring .mkd-progress__track { stroke: transparent; }
+
+/* a filled button whose text is given a colour of its own (.foregroundStyle(.red)) is outlined, so that the colour reads */
+.mkd-pack-flutter .mkd-button[data-el="Button"][data-variant="filled"][style*="--mkd-current:var(--mkd-color-"]:not([style*="color-white"], [style*="background"]) { background: transparent; box-shadow: inset 0 0 0 1px var(--mkd-outline); }
+
+/* ---------- text fields: an underline without a fill, the label above the line's start ---------- */
+.mkd-pack-flutter .mkd-field:is([data-variant="underline"], :not([data-variant])):not([data-kind="search"]) .mkd-field__control { padding-left: 0; padding-right: 0; border-radius: 0; background: transparent; }
+.mkd-pack-flutter .mkd-field:is([data-variant="underline"], :not([data-variant])):not([data-kind="search"]):not(:has(.mkd-field__control > .mkd-field__icon:first-child)) .mkd-field__label { left: 0; max-width: 100%; }
+.mkd-pack-flutter .mkd-field:is([data-variant="underline"], :not([data-variant])):not([data-kind="search"]):has(.mkd-field__control > .mkd-field__icon:first-child) .mkd-field__label { left: 40px; }
+.mkd-pack-flutter .mkd-field:is([data-variant="underline"], :not([data-variant])):not([data-kind="search"]) .mkd-field__helper { padding-left: 0; padding-right: 0; }
+.mkd-pack-flutter .mkd-field[data-el="DropdownButton"]:not([data-kind="search"]) .mkd-field__control { min-height: 48px; box-shadow: inset 0 -1px 0 var(--mkd-outline-variant); }
+/* SearchBar: raised, elevation 6 */
+.mkd-pack-flutter .mkd-field[data-variant="searchbar"] .mkd-field__control { min-height: 56px; box-shadow: var(--mkd-shadow-3); }
+
+/* ---------- steps: 24-point circles ---------- */
+.mkd-pack-flutter .mkd-steps { gap: 0; }
+.mkd-pack-flutter .mkd-steps__step { gap: 12px; }
+.mkd-pack-flutter .mkd-steps__marker { width: 24px; height: 24px; border: 0; background: var(--mkd-on-surface-variant); color: var(--mkd-surface); font-weight: 400; letter-spacing: 0; }
+.mkd-pack-flutter .mkd-steps__title { font-size: 14px; letter-spacing: .007em; }
+.mkd-pack-flutter .mkd-steps__step[data-status="current"] .mkd-steps__title { font-size: 16px; }
+.mkd-pack-flutter .mkd-steps__description { font-size: 12px; color: var(--mkd-on-surface-variant); }
+.mkd-pack-flutter .mkd-steps__connector { margin: 12px 8px 0; background: var(--mkd-outline-variant); }
+.mkd-pack-flutter .mkd-steps[data-orientation="vertical"] { padding: 12px 24px; }
+.mkd-pack-flutter .mkd-steps[data-orientation="vertical"] .mkd-steps__connector { width: 1px; min-width: 0; min-height: 24px; margin: 8px 0 8px 12px; }
+
+/* ---------- messages, dialogs and menus ---------- */
+.mkd-pack-flutter .mkd-layer[data-kind="toast"]:not(:has(> .mkd-toast[data-variant="floating"])) { padding: 0; }
+.mkd-pack-flutter .mkd-screen:has(.mkd-tabs[data-placement="bottom"]) > .mkd-layer[data-kind="toast"]:not(:has(> .mkd-toast[data-variant="floating"])) { padding-bottom: 80px; }
+.mkd-pack-flutter .mkd-screen:has(.mkd-tabs[data-el="BottomNavigationBar"]) > .mkd-layer[data-kind="toast"]:not(:has(> .mkd-toast[data-variant="floating"])) { padding-bottom: 56px; }
+.mkd-pack-flutter .mkd-toast:not([data-variant="floating"]) { max-width: none; padding: 0 8px 0 16px; border-radius: 0; }
+.mkd-pack-flutter .mkd-alert[data-el="MaterialBanner"] { flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 8px 4px 16px; border-radius: 0; border-bottom: 1px solid var(--mkd-outline-variant); background: var(--mkd-surface-container-low); color: var(--mkd-on-surface); font-size: 14px; align-self: stretch; }
+.mkd-pack-flutter .mkd-alert[data-el="MaterialBanner"] .mkd-alert__icon .mkd-icon { width: 24px; height: 24px; color: var(--mkd-primary); }
+.mkd-pack-flutter .mkd-alert[data-el="MaterialBanner"] .mkd-alert__actions { flex: 1 0 100%; justify-content: flex-end; }
+/* an alert's buttons are text buttons */
+.mkd-pack-flutter .mkd-dialog[data-variant="alert"] > .mkd-dialog__actions > .mkd-button[data-el="Button"][data-variant="filled"] { padding: 0 12px; background: transparent; color: var(--mkd-primary); }
+.mkd-pack-flutter .mkd-dialog[data-variant="alert"] > .mkd-dialog__actions > .mkd-button[data-el="Button"][data-variant="filled"][data-role="destructive"] { color: var(--mkd-error); }
+.mkd-pack-flutter .mkd-dialog[data-variant="simple"] { gap: 0; width: min(312px, 100%); padding: 24px 0 16px; }
+.mkd-pack-flutter .mkd-dialog[data-variant="simple"] .mkd-dialog__header { padding: 0 24px 12px; }
+.mkd-pack-flutter .mkd-dialog[data-variant="simple"] .mkd-dialog__body { gap: 0; color: var(--mkd-on-surface); }
+.mkd-pack-flutter .mkd-listitem[data-el="SimpleDialogOption"] { min-height: 40px; padding: 8px 24px; }
+.mkd-pack-flutter .mkd-listitem[data-el="SimpleDialogOption"] .mkd-listitem__title { font-size: 16px; line-height: 24px; }
+.mkd-pack-flutter .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body > :is(.mkd-text, .mkd-field, .mkd-button, .mkd-toggle:not([data-el="SwitchListTile"])) { margin-left: 24px; margin-right: 24px; }
+.mkd-pack-flutter .mkd-dialog[data-variant="drawer"] { width: 304px; }
+.mkd-pack-flutter .mkd-dialog[data-el="Drawer"] { padding: 12px 0; }
+
+/* ======================================== Cupertino ========================================
+ * The element takes iOS's colours and typeface; a Material child keeps Material's, whose rules read their own tokens. */
+.mkd-pack-flutter [data-el^="Cupertino"] {
+  --mkd-fg: var(--mkd-ios-fg);
+  --mkd-fg-2: var(--mkd-ios-fg-2);
+  --mkd-fg-3: var(--mkd-ios-fg-3);
+  --mkd-color-red: var(--mkd-ios-danger);
+  --mkd-color-orange: var(--mkd-ios-orange);
+  --mkd-color-yellow: var(--mkd-ios-yellow);
+  --mkd-color-green: var(--mkd-switch-on);
+  --mkd-color-blue: var(--mkd-ios-accent);
+  --mkd-color-purple: var(--mkd-ios-purple);
+  --mkd-color-gray: var(--mkd-ios-gray);
+  --ios-segment-radius: 9px;
+  --ios-segment-thumb-radius: 7px;
+  font-family: var(--mkd-ios-font);
+  letter-spacing: 0;
+}
+
+/* ---------- pages; the system bars take the colour of what they touch ---------- */
+.mkd-pack-flutter .mkd-vstack:is([data-el="CupertinoPageScaffold"], [data-el="CupertinoTabScaffold"]) { --ios-page: var(--mkd-ios-bg); flex: 1 1 auto; align-self: stretch; min-height: 0; background: var(--ios-page); color: var(--mkd-ios-fg); font-size: 17px; }
+.mkd-pack-flutter .mkd-vstack:is([data-el="CupertinoPageScaffold"], [data-el="CupertinoTabScaffold"]):has(.mkd-section[data-el="CupertinoListSection"]) { --ios-page: var(--mkd-ios-grouped-bg); }
+.mkd-pack-flutter .mkd-vstack[data-el="CupertinoPageScaffold"] > .mkd-scroll { flex: 1 1 auto; min-height: 0; }
+.mkd-pack-flutter .mkd-frame:has(.mkd-screen > .mkd-vstack[data-el^="Cupertino"]) .mkd-chrome { background: var(--mkd-ios-bg); color: var(--mkd-ios-fg); font-family: var(--mkd-ios-font); }
+.mkd-pack-flutter .mkd-frame:has(.mkd-screen > .mkd-vstack[data-el^="Cupertino"]):has(.mkd-section[data-el="CupertinoListSection"]) .mkd-chrome { background: var(--mkd-ios-grouped-bg); }
+.mkd-pack-flutter .mkd-frame:has(.mkd-screen > .mkd-vstack[data-el="CupertinoTabScaffold"]):has(.mkd-tabs[data-el="CupertinoTabBar"]) .mkd-chrome--home { background: var(--mkd-ios-bar); }
+
+/* ---------- navigation bars: 44 points, then 52 for a large title ---------- */
+.mkd-pack-flutter .mkd-appbar[data-el^="Cupertino"] { flex: none; min-height: 44px; padding: 0 16px; background: transparent; color: var(--mkd-ios-fg); }
+.mkd-pack-flutter .mkd-appbar[data-el^="Cupertino"][data-state="scrolled"] { background: var(--mkd-ios-bar); box-shadow: inset 0 -.5px 0 var(--mkd-ios-bar-line); }
+.mkd-pack-flutter .mkd-appbar[data-el^="Cupertino"] .mkd-appbar__title { font-size: 17px; font-weight: 600; line-height: 22px; letter-spacing: -.024em; }
+.mkd-pack-flutter .mkd-frame .mkd-appbar[data-el="CupertinoNavigationBar"] > .mkd-appbar__titles { position: absolute; left: 50%; transform: translateX(-50%); align-items: center; padding: 0; }
+.mkd-pack-flutter .mkd-appbar[data-el^="Cupertino"] .mkd-appbar__actions { gap: 16px; }
+.mkd-pack-flutter .mkd-appbar[data-el="CupertinoSliverNavigationBar"] { flex-wrap: wrap; align-content: flex-start; }
+.mkd-pack-flutter .mkd-appbar[data-el="CupertinoSliverNavigationBar"] > :is(.mkd-appbar__leading, .mkd-appbar__center, .mkd-appbar__actions) { display: flex; min-height: 44px; }
+.mkd-pack-flutter .mkd-frame .mkd-appbar[data-el="CupertinoSliverNavigationBar"] > .mkd-appbar__titles { order: 9; flex: 1 0 100%; justify-content: center; min-height: 52px; padding: 0; }
+.mkd-pack-flutter .mkd-appbar[data-el="CupertinoSliverNavigationBar"] .mkd-appbar__title { font-size: 34px; font-weight: 700; line-height: 41px; letter-spacing: .011em; }
+
+/* ---------- tab bar ---------- */
+.mkd-pack-flutter .mkd-tabs[data-el="CupertinoTabBar"] { flex: none; }
+.mkd-pack-flutter .mkd-tabs[data-el="CupertinoTabBar"] > .mkd-tabs__bar { gap: 0; min-height: 50px; padding: 0; background: var(--mkd-ios-bar); box-shadow: inset 0 .5px 0 var(--mkd-ios-bar-line); }
+.mkd-pack-flutter .mkd-tabs[data-el="CupertinoTabBar"] .mkd-tabs__tab { gap: 0; justify-content: flex-end; padding-bottom: 4px; color: var(--mkd-ios-inactive); font-size: 10px; font-weight: 500; line-height: 12px; letter-spacing: -.024em; }
+.mkd-pack-flutter .mkd-tabs[data-el="CupertinoTabBar"] .mkd-tabs__icon { width: 48px; height: 30px; }
+.mkd-pack-flutter .mkd-tabs[data-el="CupertinoTabBar"] .mkd-tabs__tab .mkd-icon { width: 28px; height: 28px; }
+.mkd-pack-flutter .mkd-tabs[data-el="CupertinoTabBar"] .mkd-tabs__tab[aria-selected="true"] { color: var(--mkd-ios-accent); }
+.mkd-pack-flutter .mkd-tabs[data-el="CupertinoTabBar"] .mkd-tabs__tab[aria-selected="true"] .mkd-tabs__icon { background: transparent; color: inherit; }
+.mkd-pack-flutter .mkd-tabs[data-el="CupertinoTabBar"] .mkd-tabs__badge { --mkd-badge-c: var(--mkd-ios-danger); --mkd-badge-on: var(--mkd-ios-on-accent); }
+
+/* ---------- buttons ---------- */
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el^="Cupertino"] { height: auto; min-height: 44px; min-width: 44px; padding: 10px 20px; border-radius: 12px; background: transparent; color: var(--mkd-ios-accent); font-size: 17px; font-weight: 400; line-height: 22px; letter-spacing: -.024em; }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoButton"][data-variant]:has(> .mkd-button__icon:first-child) { padding-left: 20px; padding-right: 20px; }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoButton"]:is([data-variant="filled"], [data-variant="tinted"]) { font-weight: 600; }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoButton"][data-variant="filled"] { background: var(--mkd-ios-accent); color: var(--mkd-ios-on-accent); }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoButton"][data-variant="tinted"] { background: var(--mkd-ios-tint); }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoButton"][data-size="small"] { min-height: 28px; min-width: 28px; padding: 3px 12px; border-radius: 40px; font-size: 15px; line-height: 20px; }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoButton"][data-size="medium"] { min-height: 32px; min-width: 32px; padding: 5px 15px; border-radius: 40px; font-size: 15px; line-height: 20px; }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoButton"][data-state="disabled"] { color: var(--mkd-ios-fg-3); }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoButton"][data-state="disabled"]:is([data-variant="filled"], [data-variant="tinted"]) { background: var(--mkd-fill-3); }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoNavigationBarBackButton"] { gap: 4px; }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoNavigationBarBackButton"] .mkd-icon { width: 24px; height: 24px; margin-left: -8px; stroke-width: 2.4; }
+
+/* in a navigation bar: no padding of its own, so that it lines up with the bar's 16 points */
+.mkd-pack-flutter .mkd-frame .mkd-appbar[data-el^="Cupertino"] .mkd-button[data-el^="Cupertino"][data-variant] { min-width: 0; padding: 0; }
+
+/* ---------- fields ---------- */
+.mkd-pack-flutter .mkd-frame .mkd-field[data-el^="Cupertino"] .mkd-field__control { min-height: 36px; gap: 8px; padding: 7px; border-radius: 5px; background: var(--mkd-ios-field); box-shadow: inset 0 0 0 .5px var(--mkd-ios-field-line); color: var(--mkd-ios-fg); font-size: 17px; letter-spacing: -.024em; }
+.mkd-pack-flutter .mkd-field[data-el^="Cupertino"] .mkd-field__input[data-placeholder="true"] { color: var(--mkd-ios-fg-2); }
+.mkd-pack-flutter .mkd-frame .mkd-field[data-el="CupertinoSearchTextField"] .mkd-field__control { gap: 6px; padding: 7px 8px; border-radius: 9px; background: var(--mkd-fill-3); box-shadow: none; }
+.mkd-pack-flutter .mkd-frame .mkd-field[data-el^="Cupertino"] .mkd-field__icon { color: var(--mkd-ios-fg-2); }
+.mkd-pack-flutter .mkd-field[data-el^="Cupertino"] .mkd-field__icon .mkd-icon { width: 20px; height: 20px; }
+
+/* ---------- controls: the partial's shapes, without Material's outline, state layer and check mark ---------- */
+.mkd-pack-flutter .mkd-toggle[data-el="CupertinoSwitch"] .mkd-toggle__track { box-shadow: none; }
+.mkd-pack-flutter .mkd-toggle[data-el="CupertinoSwitch"][data-on="true"] .mkd-toggle__thumb { top: 2px; width: 27px; height: 27px; background: var(--mkd-ios-thumb); }
+.mkd-pack-flutter .mkd-slider[data-el="CupertinoSlider"] .mkd-slider__track { height: 2px; border-radius: 1px; background: var(--mkd-ios-track); }
+.mkd-pack-flutter .mkd-slider[data-el="CupertinoSlider"] .mkd-slider__fill { border-radius: 1px; background: var(--mkd-ios-accent); }
+.mkd-pack-flutter .mkd-slider[data-el="CupertinoSlider"] .mkd-slider__thumb { width: 28px; height: 28px; margin: -14px 0 0 -14px; background: var(--mkd-ios-thumb); box-shadow: var(--mkd-ios-thumb-shadow); }
+.mkd-pack-flutter .mkd-segmented[data-el^="Cupertino"] .mkd-segmented__items { box-shadow: none; overflow: visible; }
+.mkd-pack-flutter .mkd-segmented[data-el^="Cupertino"] .mkd-segmented__item { flex: 1 1 0; letter-spacing: -.006em; }
+.mkd-pack-flutter .mkd-segmented[data-el^="Cupertino"] .mkd-segmented__item + .mkd-segmented__item { border-left: 0; }
+.mkd-pack-flutter .mkd-segmented[data-el^="Cupertino"] .mkd-segmented__item + .mkd-segmented__item:not([aria-selected="true"]):not([aria-selected="true"] + *) { box-shadow: inset .5px 0 0 var(--mkd-ios-fg-3); border-radius: 0; }
+.mkd-pack-flutter .mkd-segmented[data-el^="Cupertino"] .mkd-segmented__item[aria-selected="true"] { color: var(--mkd-ios-fg); }
+.mkd-pack-flutter .mkd-segmented[data-el^="Cupertino"] .mkd-segmented__item[aria-selected="true"]::before { display: none; }
+
+/* ---------- list sections and tiles ---------- */
+.mkd-pack-flutter .mkd-section[data-el="CupertinoListSection"] { padding-top: 22px; background: var(--mkd-ios-grouped-bg); color: var(--mkd-ios-fg); }
+.mkd-pack-flutter .mkd-section[data-el="CupertinoListSection"] > .mkd-section__header { padding: 0 20px 6px; color: var(--mkd-ios-header); font-size: 13px; font-weight: 400; letter-spacing: -.006em; text-transform: uppercase; }
+.mkd-pack-flutter .mkd-section[data-el="CupertinoListSection"] > .mkd-section__body { gap: 0; background: var(--mkd-ios-cell-bg); box-shadow: inset 0 .5px 0 var(--mkd-ios-separator), inset 0 -.5px 0 var(--mkd-ios-separator); }
+.mkd-pack-flutter .mkd-section[data-el="CupertinoListSection"] > .mkd-section__footer { padding: 6px 20px 10px; color: var(--mkd-ios-header); font-size: 13px; line-height: 18px; letter-spacing: -.006em; }
+.mkd-pack-flutter .mkd-section[data-el="CupertinoListSection"][data-variant="insetGrouped"] > .mkd-section__header { padding: 0 20px 10px; color: var(--mkd-ios-fg); font-size: 20px; font-weight: 600; line-height: 25px; text-transform: none; }
+.mkd-pack-flutter .mkd-section[data-el="CupertinoListSection"][data-variant="insetGrouped"] > .mkd-section__body { margin: 0 20px; border-radius: 10px; box-shadow: none; overflow: hidden; }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"] { position: relative; gap: 16px; min-height: 44px; padding: 4px 14px 4px 20px; background: transparent; color: var(--mkd-ios-fg); }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"][data-lines="2"] { min-height: 60px; }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"][data-selected="true"] { background: var(--mkd-ios-cell-pressed); }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"] .mkd-listitem__title { font-size: 17px; line-height: 22px; letter-spacing: -.024em; }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"] .mkd-listitem__subtitle { color: var(--mkd-ios-fg-2); font-size: 12px; line-height: 16px; letter-spacing: 0; }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"] .mkd-listitem__leading { color: var(--mkd-ios-accent); }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"] .mkd-listitem__leading .mkd-icon { width: 28px; height: 28px; }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"] .mkd-leading-icon[data-tinted="true"] .mkd-icon { width: 20px; height: 20px; }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"] .mkd-listitem__trailing { color: var(--mkd-ios-fg-2); letter-spacing: 0; }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"] .mkd-listitem__detail { font-size: 17px; letter-spacing: -.024em; }
+.mkd-pack-flutter .mkd-listitem[data-el="CupertinoListTile"] .mkd-listitem__chevron .mkd-icon { width: 18px; height: 18px; color: var(--mkd-ios-chevron); stroke-width: 2.4; }
+.mkd-pack-flutter .mkd-section[data-el="CupertinoListSection"] > .mkd-section__body > .mkd-listitem:not(:last-child)::after { content: ""; position: absolute; left: 20px; right: 0; bottom: 0; height: .5px; background: var(--mkd-ios-separator); }
+.mkd-pack-flutter .mkd-section[data-el="CupertinoListSection"] > .mkd-section__body > .mkd-listitem:not(:last-child):has(> .mkd-listitem__leading)::after { left: 64px; }
+.mkd-pack-flutter :is(.mkd-section[data-variant="insetGrouped"] > .mkd-section__body > .mkd-listitem[data-el="CupertinoListTile"], .mkd-listitem[data-el="CupertinoListTile"][data-variant="notched"]) { gap: 12px; padding: 5px 14px; }
+.mkd-pack-flutter .mkd-section[data-variant="insetGrouped"] > .mkd-section__body > .mkd-listitem[data-el="CupertinoListTile"]:not(:last-child)::after { left: 14px; }
+.mkd-pack-flutter .mkd-section[data-variant="insetGrouped"] > .mkd-section__body > .mkd-listitem[data-el="CupertinoListTile"]:not(:last-child):has(> .mkd-listitem__leading)::after { left: 54px; }
+
+/* ---------- alert and action sheet ---------- */
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoAlertDialog"] { width: 270px; min-width: 0; gap: 0; padding: 0; border-radius: 14px; background: var(--mkd-ios-dialog); color: var(--mkd-ios-fg); box-shadow: none; overflow: hidden; text-align: center; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoAlertDialog"] > .mkd-dialog__header { justify-content: center; padding: 20px 16px 2px; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoAlertDialog"] .mkd-dialog__title { font-size: 17px; font-weight: 600; line-height: 22px; letter-spacing: -.028em; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoAlertDialog"] > .mkd-dialog__message { padding: 0 16px 20px; color: var(--mkd-ios-fg); font-size: 13px; line-height: 18px; letter-spacing: -.019em; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoAlertDialog"] > .mkd-dialog__header:nth-last-child(2) { padding-bottom: 20px; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoAlertDialog"] > .mkd-dialog__body { padding: 0 16px 16px; color: var(--mkd-ios-fg); }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoAlertDialog"] > .mkd-dialog__actions { gap: 0; justify-content: stretch; padding: 0; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoAlertDialog"] > .mkd-dialog__actions:has(> :nth-child(3)) { flex-direction: column; }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoDialogAction"] { flex: 1 1 0; min-height: 45px; padding: 10px 8px; border-radius: 0; font-size: 17px; }
+.mkd-pack-flutter .mkd-frame .mkd-dialog__actions > .mkd-button[data-el="CupertinoDialogAction"] { box-shadow: inset 0 .5px 0 var(--mkd-ios-separator); }
+.mkd-pack-flutter .mkd-frame .mkd-dialog__actions:not(:has(> :nth-child(3))) > .mkd-button[data-el="CupertinoDialogAction"] + .mkd-button { box-shadow: inset .5px .5px 0 var(--mkd-ios-separator); }
+.mkd-pack-flutter .mkd-frame .mkd-button:is([data-el="CupertinoDialogAction"], [data-el="CupertinoActionSheetAction"])[data-emphasis="true"] { font-weight: 600; }
+.mkd-pack-flutter .mkd-frame .mkd-button:is([data-el="CupertinoDialogAction"], [data-el="CupertinoActionSheetAction"]):is([data-severity="true"], [data-role="destructive"]) { color: var(--mkd-ios-danger); }
+
+.mkd-pack-flutter .mkd-layer[data-kind="action-sheet"] { padding: 0 8px 8px; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoActionSheet"] { width: 100%; max-width: 420px; min-width: 0; gap: 0; padding: 0; border-radius: 0; background: none; color: var(--mkd-ios-sheet-fg); box-shadow: none; overflow: visible; text-align: center; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoActionSheet"] > :is(.mkd-dialog__header, .mkd-dialog__message) { justify-content: center; padding: 14px 16px 2px; background: var(--mkd-ios-sheet); color: var(--mkd-ios-sheet-fg); font-size: 13px; line-height: 18px; letter-spacing: -.006em; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoActionSheet"] > .mkd-dialog__message { padding: 0 16px 14px; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoActionSheet"] > .mkd-dialog__header:not(:has(+ .mkd-dialog__message)) { padding-bottom: 14px; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoActionSheet"] > :first-child { border-radius: 13px 13px 0 0; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoActionSheet"] .mkd-dialog__title { font-size: 13px; font-weight: 600; line-height: 18px; }
+.mkd-pack-flutter .mkd-dialog[data-el="CupertinoActionSheet"] > .mkd-dialog__actions { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoActionSheetAction"] { min-height: 57px; border-radius: 0; background: var(--mkd-ios-sheet); box-shadow: inset 0 .5px 0 var(--mkd-ios-sheet-line); font-size: 20px; line-height: 25px; }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoActionSheetAction"]:not([data-role="cancel"]):is(:last-child, :has(+ [data-role="cancel"])) { border-radius: 0 0 13px 13px; }
+.mkd-pack-flutter .mkd-frame .mkd-button[data-el="CupertinoActionSheetAction"][data-role="cancel"] { margin-top: 8px; border-radius: 13px; background: var(--mkd-ios-sheet-cancel); box-shadow: none; font-weight: 600; }
+
+/* ---------- wheels and the context menu ---------- */
+.mkd-pack-flutter .mkd-field:has(> .mkd-wheel[data-el^="Cupertino"]) { min-width: 0; }
+.mkd-pack-flutter .mkd-wheel[data-el^="Cupertino"] { color: var(--mkd-ios-fg); letter-spacing: -.02em; }
+.mkd-pack-flutter .mkd-menu[data-el="CupertinoContextMenu"] { gap: 14px; }
+.mkd-pack-flutter .mkd-menu[data-el="CupertinoContextMenu"] > .mkd-menu__trigger { align-self: flex-start; height: auto; min-height: 48px; padding: 12px 16px; border-radius: 12px; background: var(--mkd-ios-cell-bg); color: var(--mkd-ios-fg); box-shadow: var(--mkd-shadow-3); font-size: 17px; font-weight: 400; letter-spacing: -.024em; }
+.mkd-pack-flutter .mkd-menu[data-el="CupertinoContextMenu"] > .mkd-menu__popup { position: static; width: 250px; margin: 0; padding: 0; border-radius: 13px; background: var(--mkd-ios-menu); box-shadow: none; overflow: hidden; }
+.mkd-pack-flutter .mkd-menuitem[data-el="CupertinoContextMenuAction"] { flex-direction: row-reverse; justify-content: space-between; min-height: 43px; padding: 8px 17px 8px 16px; background: var(--mkd-ios-menu); color: var(--mkd-ios-fg); font-size: 16px; font-weight: 400; letter-spacing: -.02em; }
+.mkd-pack-flutter .mkd-menuitem[data-el="CupertinoContextMenuAction"] + .mkd-menuitem { box-shadow: inset 0 .5px 0 var(--mkd-ios-menu-line); }
+.mkd-pack-flutter .mkd-menuitem[data-el="CupertinoContextMenuAction"] .mkd-menuitem__icon { color: inherit; }
+.mkd-pack-flutter .mkd-menuitem[data-el="CupertinoContextMenuAction"] .mkd-menuitem__icon .mkd-icon { width: 21px; height: 21px; }
+.mkd-pack-flutter .mkd-menuitem[data-el="CupertinoContextMenuAction"][data-emphasis="true"] { font-weight: 600; }
+.mkd-pack-flutter .mkd-menuitem[data-el="CupertinoContextMenuAction"][data-severity="true"] { color: var(--mkd-ios-danger); }

@@ -1,0 +1,45 @@
+// flutter own elements: RadioListTile, Row, SearchAnchor, SegmentedButton, SimpleDialog, SimpleDialogOption, SingleChildScrollView, SizedBox, SliverAppBar, SnackBar, Stack, Step
+VStack(alignment: .leading, spacing: 12) {
+  VStack(spacing: 0) {
+  RadioListTile("Newest first", selected: true)
+  RadioListTile("Oldest first")
+}
+.frame(width: 340)
+  Row(mainAxisAlignment: .spaceBetween) {
+  Text("Playback speed")
+  Text("1.2×")
+}
+.frame(width: 260)
+  SearchAnchor("Search shows and episodes")
+.frame(width: 340)
+  SegmentedButton(["Day", "Week", "Month"], selected: "Week")
+  SimpleDialog("Sleep timer") {
+  SimpleDialogOption("15 minutes")
+  SimpleDialogOption("30 minutes")
+  SimpleDialogOption("End of episode")
+}
+  SimpleDialogOption("30 minutes").frame(width: 240)
+  SingleChildScrollView {
+  Text("Long text that scrolls when the screen is too short for it.")
+}
+.frame(width: 280)
+  Row {
+  Text("Left")
+  SizedBox().frame(width: 48)
+  Text("Right")
+}
+  SliverAppBar("Your library", leading: { IconButton(Icons.arrow_back) }, actions: { IconButton(Icons.more_vert) })
+.frame(width: 360)
+  SnackBar("Episode downloaded", action: "Play")
+  Stack(alignment: .bottomRight) {
+  Container(color: .primaryContainer) { Text("Cover") }.frame(width: 120, height: 80)
+  Badge("New").padding(8)
+}
+  Stepper(currentStep: 0, type: .horizontal) {
+  Step("Cover")
+  Step("Details")
+  Step("Publish")
+}
+.frame(width: 360)
+}
+.padding()

@@ -1,21 +1,21 @@
 # Recommended next packs
 
-mockitdown's primary targets are **macOS and iOS apps**, with a heavy emphasis on **web
-development**. These are the packs that would add the most value next, in priority order. Each is a
-`pack.json` (its elements and defaults) + `pack.css` (its look) extending the base pack, like the packs
-on this site; a site can add its own the same way through the extension option
-[`pack_paths`](installation.md#extension-options).
+There is no candidate at the moment: every pack this page once recommended now ships, and the
+[reference](reference/index.md) lists them all. The primary targets stay **macOS and iOS apps**, with a heavy
+emphasis on **web development**.
 
-## Web
+## Adding a pack of your own
 
-| Pack | Why |
-|---|---|
-| **Salesforce Lightning (SLDS 2), Atlassian Design System** | Platform-specific kits for teams building on those ecosystems. |
+A kit that is missing does not have to wait for a release. A pack is a folder with two files, like the packs on this
+site:
 
-## Beyond kits
+- `pack.json` names the pack, the pack it `extends`, its colours and other tokens, and its elements: each one a name on
+  a drawing role the renderer knows, with its arguments, defaults and a sample;
+- `pack.css` draws those elements the kit's way.
 
-- **Flutter** — Material 3 and Cupertino are already covered by the `android` and `swiftui` packs;
-  a thin `flutter` pack would only add Flutter's own names.
+Put the folder in your site, name the directory that holds it in the extension option
+[`pack_paths`](installation.md#extension-options) (`-P` on the command line), and select the pack by its id. A pack that
+extends one close to it needs only what differs.
 
 ---
 

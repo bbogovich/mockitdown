@@ -1,0 +1,623 @@
+{
+  "id": "flutter",
+  "name": "Flutter",
+  "extends": "android",
+  "framework": "Flutter · Material 3 and Cupertino",
+  "version": "Flutter 3.50",
+  "trademarks": "Flutter and the Flutter logo are trademarks of Google LLC. Google, the Google logo, Android, the Android robot, Chrome, Gmail, Google Calendar, Google Maps, Google Meet, Google Messages, Google Photos, Google Play and YouTube are trademarks of Google LLC.",
+  "modules": ["Flutter", "FlutterMaterial", "FlutterCupertino"],
+  "device": "phone",
+  "chrome": {"phone-ios": "ios"},
+  "sizes": {"phone-ios": [393, 852]},
+  "tokens": {
+    "light": {
+      "surface-2": "#f2ecf4", "surface-3": "#e7e0e8", "fg-2": "#49454e", "fg-3": "#6f6a74", "border": "#cbc4cf",
+      "divider": "#cbc4cf", "accent": "#68548e", "accent-soft": "#e9def8", "info": "#68548e", "field-bg": "#e7e0e8",
+      "field-border": "#7a757f", "color-purple": "#68548e", "chart-1": "#68548e", "grid-line": "#e7e0e8", "code-bg": "#f2ecf4",
+      "avatar-bg-1": "#ebddff", "avatar-fg-1": "#4f3d74", "color-green": "#187a34", "primary": "#68548e",
+      "primary-container": "#ebddff", "on-primary-container": "#4f3d74", "secondary": "#635b70",
+      "secondary-container": "#e9def8", "on-secondary-container": "#4b4358", "tertiary": "#7e525d",
+      "tertiary-container": "#ffd9e1", "on-tertiary-container": "#643b46", "surface-dim": "#ded8e0",
+      "surface-container-low": "#f8f1fa", "surface-container": "#f2ecf4", "surface-container-high": "#ede6ee",
+      "surface-container-highest": "#e7e0e8", "surface-variant": "#e7e0eb", "on-surface-variant": "#49454e",
+      "outline": "#7a757f", "outline-variant": "#cbc4cf", "inverse-primary": "#d3bcfd", "switch-on": "#34c759",
+      "switch-off": "rgb(120 120 128 / 0.16)", "fill-3": "rgb(118 118 128 / 0.12)", "segment-sel": "#ffffff",
+      "ios-fg": "#000000", "ios-fg-2": "rgb(60 60 67 / 0.6)", "ios-fg-3": "rgb(60 60 67 / 0.3)", "ios-accent": "#007aff",
+      "ios-tint": "rgb(0 122 255 / 0.12)", "ios-danger": "#ff3b30", "ios-on-accent": "#ffffff", "ios-bg": "#ffffff",
+      "ios-grouped-bg": "#f2f2f7", "ios-cell-bg": "#ffffff", "ios-cell-pressed": "#d1d1d6",
+      "ios-separator": "rgb(60 60 67 / 0.29)", "ios-chevron": "#aeaeb2", "ios-header": "#6d6d72", "ios-inactive": "#999999",
+      "ios-bar": "#f9f9f9", "ios-bar-line": "rgb(0 0 0 / 0.3)", "ios-track": "rgb(120 120 128 / 0.2)", "ios-field": "#ffffff",
+      "ios-field-line": "rgb(0 0 0 / 0.2)", "ios-dialog": "rgb(242 242 242 / 0.94)", "ios-sheet": "rgb(252 252 252 / 0.9)",
+      "ios-sheet-cancel": "#ffffff", "ios-sheet-fg": "rgb(29 29 29 / 0.52)", "ios-sheet-line": "rgb(201 201 201 / 0.83)",
+      "ios-menu": "#f1f1f1", "ios-menu-line": "#a9a9af", "ios-orange": "#ff9500", "ios-yellow": "#ffcc00",
+      "ios-purple": "#af52de", "ios-gray": "#8e8e93", "ios-thumb": "#ffffff",
+      "ios-thumb-shadow": "0 3px 8px rgb(0 0 0 / 0.15), 0 1px 1px rgb(0 0 0 / 0.16), 0 3px 1px rgb(0 0 0 / 0.1)",
+      "ios-font": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"SF Pro\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "dark": {
+      "bg": "#151218", "surface": "#151218", "surface-2": "#211f24", "surface-3": "#36343a", "fg": "#e7e0e8",
+      "fg-2": "#cbc4cf", "fg-3": "#948f99", "border": "#49454e", "divider": "#49454e", "accent": "#d3bcfd",
+      "on-accent": "#38265c", "accent-soft": "#4b4358", "info": "#d3bcfd", "field-bg": "#36343a", "field-border": "#948f99",
+      "chrome-bg": "#151218", "chrome-fg": "#e7e0e8", "color-purple": "#d3bcfd", "chart-1": "#d3bcfd", "grid-line": "#36343a",
+      "code-bg": "#211f24", "code-fg": "#e7e0e8", "avatar-bg-1": "#4f3d74", "avatar-fg-1": "#ebddff", "primary": "#d3bcfd",
+      "on-primary": "#38265c", "primary-container": "#4f3d74", "on-primary-container": "#ebddff", "secondary": "#cdc2db",
+      "on-secondary": "#342d40", "secondary-container": "#4b4358", "on-secondary-container": "#e9def8", "tertiary": "#f0b7c5",
+      "on-tertiary": "#4a2530", "tertiary-container": "#643b46", "on-tertiary-container": "#ffd9e1", "surface-dim": "#151218",
+      "surface-container": "#211f24", "surface-container-high": "#2c292f", "surface-container-highest": "#36343a",
+      "surface-variant": "#49454e", "on-surface": "#e7e0e8", "on-surface-variant": "#cbc4cf", "outline": "#948f99",
+      "outline-variant": "#49454e", "inverse-surface": "#e7e0e8", "inverse-primary": "#68548e", "switch-on": "#30d158",
+      "switch-off": "rgb(120 120 128 / 0.32)", "fill-3": "rgb(118 118 128 / 0.24)", "segment-sel": "#636366",
+      "ios-fg": "#ffffff", "ios-fg-2": "rgb(235 235 245 / 0.6)", "ios-fg-3": "rgb(235 235 245 / 0.3)", "ios-accent": "#0a84ff",
+      "ios-tint": "rgb(10 132 255 / 0.26)", "ios-danger": "#ff453a", "ios-bg": "#000000", "ios-grouped-bg": "#000000",
+      "ios-cell-bg": "#1c1c1e", "ios-cell-pressed": "#3a3a3c", "ios-separator": "rgb(84 84 88 / 0.6)",
+      "ios-chevron": "#636366", "ios-header": "#8e8e92", "ios-inactive": "#757575", "ios-bar": "#1d1d1d",
+      "ios-bar-line": "rgb(255 255 255 / 0.16)", "ios-track": "rgb(120 120 128 / 0.36)", "ios-field": "#000000",
+      "ios-field-line": "rgb(255 255 255 / 0.2)", "ios-dialog": "rgb(45 45 45 / 0.94)", "ios-sheet": "rgb(41 41 41 / 0.9)",
+      "ios-sheet-cancel": "#2c2c2c", "ios-sheet-fg": "rgb(241 241 241 / 0.59)", "ios-sheet-line": "rgb(125 125 125 / 0.6)",
+      "ios-menu": "#212122", "ios-menu-line": "#57585a", "ios-orange": "#ff9f0a", "ios-yellow": "#ffd60a",
+      "ios-purple": "#bf5af2"
+    }
+  },
+  "icons": {
+    "cloud_off": "cloud",
+    "speed": "gauge",
+    "podcasts": "mic",
+    "library_music": "music.note",
+    "playlist_play": "list.bullet",
+    "replay_10": "arrow.counterclockwise",
+    "forward_30": "arrow.clockwise",
+    "back": "chevron.left",
+    "ellipsis_circle": "ellipsis.circle",
+    "list_bullet": "list.bullet",
+    "plus_circle_fill": "plus.circle",
+    "square_arrow_up": "square.and.arrow.up",
+    "chevron_back": "chevron.left",
+    "chevron_forward": "chevron.right",
+    "person_crop_circle": "person.circle",
+    "heart_fill": "heart.fill",
+    "star_fill": "star.fill",
+    "house_fill": "house",
+    "gear_alt": "gear",
+    "bell_fill": "bell",
+    "cart_fill": "cart",
+    "calendar_today": "calendar",
+    "checkmark_circle": "checkmark.circle",
+    "line_horizontal_3": "line.3.horizontal",
+    "slider_horizontal_3": "slider.horizontal.3",
+    "folder_fill": "folder",
+    "trash_fill": "trash"
+  },
+  "elements": {
+    "AppBar": {
+      "role": "appbar",
+      "params": ["title"],
+      "attrs": {"centerTitle": "placement"},
+      "defaults": {"variant": "small"},
+      "doc": "A 56-point app bar: leading:, the title at its start (centerTitle: true in the middle), actions:. At phone-ios the title is centred beside fewer than two actions, as Flutter does on iOS; color: .inversePrimary is the new project's bar",
+      "sample": "AppBar(\"Episodes\", leading: { IconButton(Icons.menu) }, actions: { IconButton(Icons.search); IconButton(Icons.more_vert) })\n.frame(width: 360)"
+    },
+    "SliverAppBar": {
+      "role": "appbar",
+      "params": ["title"],
+      "defaults": {"variant": "large"},
+      "variants": ["small", "medium", "large"],
+      "doc": "An app bar that collapses as the page scrolls, expanded: .variant(.medium), .large (the default) or .small",
+      "sample": "SliverAppBar(\"Your library\", leading: { IconButton(Icons.arrow_back) }, actions: { IconButton(Icons.more_vert) })\n.frame(width: 360)"
+    },
+    "NavigationBar": {
+      "role": "tabs",
+      "attrs": {"selectedIndex": "selection"},
+      "defaults": {"placement": "bottom"},
+      "doc": "The Material 3 navigation bar at the foot of a Scaffold: NavigationDestination children, selectedIndex:",
+      "sample": "NavigationBar(selectedIndex: 0) {\n  NavigationDestination(\"Home\", icon: Icons.home)\n  NavigationDestination(\"Search\", icon: Icons.search)\n  NavigationDestination(\"Library\", icon: Icons.bookmark)\n}\n.frame(width: 360)"
+    },
+    "NavigationDestination": {
+      "role": "tab",
+      "params": ["label"],
+      "doc": "One destination of a NavigationBar: its label, icon: and badge:",
+      "sample": "NavigationBar {\n  NavigationDestination(\"Inbox\", icon: Icons.inbox, badge: 3)\n  NavigationDestination(\"Sent\", icon: Icons.send)\n}\n.frame(width: 280)"
+    },
+    "BottomNavigationBar": {
+      "role": "tabs",
+      "attrs": {"currentIndex": "selection"},
+      "defaults": {"placement": "bottom"},
+      "doc": "The older bottom bar: 56 points high, the selected item in the primary colour without a pill; BottomNavigationBarItem children, currentIndex:",
+      "sample": "BottomNavigationBar(currentIndex: 1) {\n  BottomNavigationBarItem(\"Home\", icon: Icons.home)\n  BottomNavigationBarItem(\"Search\", icon: Icons.search)\n  BottomNavigationBarItem(\"Library\", icon: Icons.bookmark)\n}\n.frame(width: 360)"
+    },
+    "BottomNavigationBarItem": {
+      "role": "tab",
+      "params": ["label"],
+      "doc": "One item of a BottomNavigationBar or a CupertinoTabBar: its label, icon: and badge:",
+      "sample": "BottomNavigationBar {\n  BottomNavigationBarItem(\"Home\", icon: Icons.home)\n  BottomNavigationBarItem(\"Inbox\", icon: Icons.inbox, badge: 2)\n}\n.frame(width: 280)"
+    },
+    "TabBar": {
+      "role": "tabs",
+      "params": ["items"],
+      "defaults": {"placement": "top", "variant": "primary"},
+      "variants": ["primary", "secondary", "scrollable"],
+      "doc": "The tabs below an AppBar: .variant(.primary) (the default), .secondary or .scrollable; Tab children or a list of labels, selection:",
+      "sample": "TabBar([\"For you\", \"Following\", \"New\"], selection: \"For you\")\n.frame(width: 360)"
+    },
+    "TabBarView": {
+      "role": "vstack",
+      "defaults": {"alignment": "stretch", "spacing": 0},
+      "doc": "The page of the selected tab, filling the Scaffold below its TabBar",
+      "sample": "TabBarView {\n  ListTile(\"Salt Roads\", subtitle: \"New episode today\")\n  ListTile(\"The Night Garden\", subtitle: \"Yesterday\")\n}\n.frame(width: 320)"
+    },
+    "Drawer": {
+      "role": "dialog",
+      "params": ["title"],
+      "defaults": {"variant": "drawer"},
+      "doc": "A drawer over the page, from its start: ListTile children",
+      "sample": "Drawer(\"Podcasts\") {\n  ListTile(\"Inbox\", leading: { Icon(Icons.inbox) })\n  ListTile(\"Downloads\", leading: { Icon(Icons.download) })\n  ListTile(\"Settings\", leading: { Icon(Icons.settings) })\n}"
+    },
+    "NavigationDrawer": {
+      "role": "dialog",
+      "params": ["title"],
+      "defaults": {"variant": "drawer"},
+      "doc": "The Material 3 drawer: NavigationDrawerDestination children, the chosen one .selected()",
+      "sample": "NavigationDrawer(\"Podcasts\") {\n  NavigationDrawerDestination(\"Inbox\", icon: Icons.inbox).selected()\n  NavigationDrawerDestination(\"Downloads\", icon: Icons.download)\n  NavigationDrawerDestination(\"Settings\", icon: Icons.settings)\n}"
+    },
+    "NavigationDrawerDestination": {
+      "role": "navitem",
+      "params": ["label"],
+      "doc": "One destination of a NavigationDrawer",
+      "sample": "NavigationDrawerDestination(\"Downloads\", icon: Icons.download, badge: 12).selected()\n.frame(width: 280)"
+    },
+    "NavigationRailDestination": {
+      "role": "navitem",
+      "params": ["label"],
+      "doc": "One destination of a NavigationRail",
+      "sample": "Row {\n  NavigationRail {\n    NavigationRailDestination(\"Home\", icon: Icons.home).selected()\n    NavigationRailDestination(\"Search\", icon: Icons.search)\n  }\n}"
+    },
+    "ListView": {
+      "role": "scroll",
+      "attrs": {"scrollDirection": "axes"},
+      "doc": "A scrolling list: ListTile and other children; scrollDirection: .horizontal for a row",
+      "sample": "ListView {\n  ListTile(\"Salt Roads\", subtitle: \"Episode 12\")\n  ListTile(\"The Night Garden\", subtitle: \"Episode 4\")\n}\n.frame(width: 320)"
+    },
+    "SingleChildScrollView": {
+      "role": "scroll",
+      "attrs": {"scrollDirection": "axes"},
+      "doc": "A page that scrolls when it is taller than the screen",
+      "sample": "SingleChildScrollView {\n  Text(\"Long text that scrolls when the screen is too short for it.\")\n}\n.frame(width: 280)"
+    },
+    "GridView": {
+      "role": "grid",
+      "attrs": {"crossAxisCount": "columns", "mainAxisSpacing": "spacing"},
+      "doc": "A grid: crossAxisCount: columns, mainAxisSpacing: between the cells",
+      "sample": "GridView(crossAxisCount: 2, mainAxisSpacing: 8) {\n  Card(\"Salt Roads\", subtitle: \"12 episodes\")\n  Card(\"Night Garden\", subtitle: \"4 episodes\")\n  Card(\"Low Tide\", subtitle: \"31 episodes\")\n  Card(\"Field Notes\", subtitle: \"8 episodes\")\n}\n.frame(width: 320)"
+    },
+    "ListTile": {
+      "role": "listitem",
+      "params": ["title"],
+      "doc": "A list row: leading:, title, subtitle:, trailing:",
+      "sample": "ListTile(\"Salt Roads\", subtitle: \"Episode 12 · 41 min\", leading: { CircleAvatar(\"Salt Roads\") }, trailing: { Icon(Icons.more_vert) })\n.frame(width: 340)"
+    },
+    "SwitchListTile": {
+      "role": "toggle",
+      "params": ["title"],
+      "doc": "A list row with a Switch at its end: title, subtitle:, value:",
+      "sample": "SwitchListTile(\"Wi-Fi only\", subtitle: \"Download episodes on Wi-Fi\", value: true)\n.frame(width: 340)"
+    },
+    "CheckboxListTile": {
+      "role": "checkbox",
+      "params": ["title"],
+      "doc": "A list row with a Checkbox at its end: title, value:",
+      "sample": "CheckboxListTile(\"Skip silence\", value: true)\n.frame(width: 340)"
+    },
+    "RadioListTile": {
+      "role": "radio",
+      "params": ["title"],
+      "doc": "A list row with a Radio before its title: selected: true for the chosen one",
+      "sample": "VStack(spacing: 0) {\n  RadioListTile(\"Newest first\", selected: true)\n  RadioListTile(\"Oldest first\")\n}\n.frame(width: 340)"
+    },
+    "ExpansionTile": {
+      "role": "accordion",
+      "params": ["title"],
+      "attrs": {"initiallyExpanded": "expanded"},
+      "doc": "A list row that opens to show its children: initiallyExpanded:",
+      "sample": "ExpansionTile(\"Season 2\", subtitle: \"8 episodes\", initiallyExpanded: true) {\n  ListTile(\"The harbour at dawn\")\n  ListTile(\"Ropes and knots\")\n}\n.frame(width: 340)"
+    },
+    "FilledButton": {
+      "role": "button",
+      "params": ["label"],
+      "defaults": {"variant": "filled"},
+      "variants": ["filled", "tonal"],
+      "doc": "The button for the main action: .variant(.tonal) as FilledButton.tonal, icon:",
+      "sample": "FilledButton(\"Subscribe\", icon: Icons.add)"
+    },
+    "SegmentedButton": {
+      "role": "segmented",
+      "params": ["items"],
+      "attrs": {"selected": "selection"},
+      "doc": "Two to five joined segments, the selected one checked: ButtonSegment children or a list of labels, selected:",
+      "sample": "SegmentedButton([\"Day\", \"Week\", \"Month\"], selected: \"Week\")"
+    },
+    "ButtonSegment": {
+      "role": "label",
+      "params": ["title"],
+      "doc": "One segment of a SegmentedButton, with an icon:",
+      "sample": "SegmentedButton(selected: \"List\") {\n  ButtonSegment(\"List\", icon: Icons.view_list)\n  ButtonSegment(\"Grid\", icon: Icons.grid_view)\n}"
+    },
+    "Radio": {
+      "role": "radio", "doc": "A radio button alone: selected: true when chosen",
+      "sample": "HStack {\n  Radio(selected: true)\n  Radio()\n}"
+    },
+    "ActionChip": {
+      "role": "chip",
+      "params": ["label"],
+      "defaults": {"variant": "assist"},
+      "doc": "A chip that does something: icon:",
+      "sample": "ActionChip(\"Add to queue\", icon: Icons.add)"
+    },
+    "ChoiceChip": {
+      "role": "chip",
+      "params": ["label"],
+      "defaults": {"variant": "filter"},
+      "doc": "One chip of a set with one choice, checked when .selected()",
+      "sample": "Wrap {\n  ChoiceChip(\"All\").selected()\n  ChoiceChip(\"Unplayed\")\n  ChoiceChip(\"Downloaded\")\n}"
+    },
+    "TextField": {
+      "role": "textfield",
+      "params": ["label"],
+      "attrs": {"labelText": "label", "hintText": "placeholder", "errorText": "error", "prefixIcon": "icon", "suffixIcon": "trailingIcon"},
+      "defaults": {"variant": "underline"},
+      "variants": ["underline", "outlined", "filled"],
+      "doc": "A text field, Flutter's default an underline without a fill: .variant(.outlined) for an OutlineInputBorder, .filled for filled: true; labelText:, hintText:, helperText:, errorText:, prefixIcon:, suffixIcon:",
+      "sample": "TextField(\"Show name\", text: \"Salt Roads\", helperText: \"As listeners see it\")\n.frame(width: 280)"
+    },
+    "TextFormField": {
+      "role": "textfield",
+      "params": ["label"],
+      "attrs": {"labelText": "label", "hintText": "placeholder", "errorText": "error", "prefixIcon": "icon", "suffixIcon": "trailingIcon"},
+      "defaults": {"variant": "underline"},
+      "variants": ["underline", "outlined", "filled"],
+      "doc": "A TextField that validates in a Form; the same arguments",
+      "sample": "TextFormField(\"Feed address\", text: \"saltroads\", errorText: \"Enter a full address\")\n.frame(width: 280)"
+    },
+    "DropdownMenu": {
+      "role": "select",
+      "params": ["label"],
+      "attrs": {"value": "selection"},
+      "defaults": {"variant": "outlined"},
+      "variants": ["outlined", "filled"],
+      "doc": "An outlined field that opens a menu of DropdownMenuEntry children: value:, open: true shows the menu",
+      "sample": "DropdownMenu(\"Speed\", value: \"1.2×\") {\n  DropdownMenuEntry(\"1×\")\n  DropdownMenuEntry(\"1.2×\")\n  DropdownMenuEntry(\"1.5×\")\n}\n.frame(width: 220)"
+    },
+    "DropdownMenuEntry": {
+      "role": "label",
+      "params": ["title"],
+      "attrs": {"leadingIcon": "icon"},
+      "doc": "One choice of a DropdownMenu",
+      "sample": "DropdownMenu(\"Speed\", value: \"1.5×\", open: true) {\n  DropdownMenuEntry(\"1×\")\n  DropdownMenuEntry(\"1.5×\")\n}\n.frame(width: 220)"
+    },
+    "DropdownMenuItem": {
+      "role": "label",
+      "params": ["title"],
+      "doc": "One choice of a DropdownButton",
+      "sample": "DropdownButton(value: \"Oldest\", open: true) {\n  DropdownMenuItem(\"Newest\")\n  DropdownMenuItem(\"Oldest\")\n}\n.frame(width: 160)"
+    },
+    "DropdownButton": {
+      "role": "select",
+      "params": ["label"],
+      "attrs": {"value": "selection", "hint": "placeholder"},
+      "defaults": {"variant": "underline"},
+      "doc": "The older dropdown: the value over a thin line with an arrow; DropdownMenuItem children, value:",
+      "sample": "DropdownButton(value: \"Newest\") {\n  DropdownMenuItem(\"Newest\")\n  DropdownMenuItem(\"Oldest\")\n}\n.frame(width: 160)"
+    },
+    "SearchAnchor": {
+      "role": "textfield",
+      "params": ["placeholder"],
+      "attrs": {"barHintText": "placeholder"},
+      "defaults": {"kind": "search", "variant": "searchbar"},
+      "doc": "A search bar that opens a view of suggestions (SearchAnchor.bar): its hint, text:",
+      "sample": "SearchAnchor(\"Search shows and episodes\")\n.frame(width: 340)"
+    },
+    "Card": {
+      "role": "card",
+      "params": ["title"],
+      "defaults": {"variant": "elevated"},
+      "variants": ["elevated", "filled", "outlined"],
+      "doc": "A card, elevated by default: .variant(.filled) as Card.filled, .outlined as Card.outlined",
+      "sample": "Card(\"Salt Roads\", subtitle: \"Episode 12 · 41 min\") {\n  Text(\"How a harbour town kept its salt works going for four centuries.\")\n}\n.frame(width: 300)"
+    },
+    "CircleAvatar": {
+      "role": "avatar",
+      "params": ["name"],
+      "doc": "A 40-point circle with initials, an icon: or an image:",
+      "sample": "HStack {\n  CircleAvatar(\"Ida Moreau\")\n  CircleAvatar(icon: Icons.person)\n}"
+    },
+    "DataTable": {
+      "role": "table", "doc": "A table: columns: and rows:, or DataColumn and DataRow children",
+      "sample": "DataTable(columns: [\"Episode\", \"Length\", \"Plays\"], rows: [[\"The harbour at dawn\", \"41 min\", \"1,204\"], [\"Ropes and knots\", \"36 min\", \"987\"]])"
+    },
+    "DataColumn": {
+      "role": "tablecolumn",
+      "params": ["title"],
+      "doc": "A column of a DataTable",
+      "sample": "DataTable(rows: [[\"Ropes and knots\", \"36 min\"]]) {\n  DataColumn(\"Episode\")\n  DataColumn(\"Length\")\n}"
+    },
+    "DataRow": {
+      "role": "tablerow", "doc": "A row of a DataTable: its cells",
+      "sample": "DataTable(columns: [\"Episode\", \"Length\"]) {\n  DataRow { Text(\"Ropes and knots\"); Text(\"36 min\") }\n  DataRow { Text(\"Low tide\"); Text(\"28 min\") }\n}"
+    },
+    "Stepper": {
+      "role": "steps",
+      "params": ["steps"],
+      "attrs": {"currentStep": "current", "type": "orientation"},
+      "defaults": {"orientation": "vertical"},
+      "doc": "The steps of a process, one below the other: Step children or a list of titles, currentStep: (from 0); type: .horizontal in a row. Given a label and a value it is the core's number stepper",
+      "sample": "Stepper(currentStep: 1) {\n  Step(\"Choose a cover\", subtitle: \"Done\")\n  Step(\"Describe the show\")\n  Step(\"Publish\")\n}\n.frame(width: 280)"
+    },
+    "Step": {
+      "role": "listitem",
+      "params": ["title"],
+      "doc": "One step of a Stepper: its title and subtitle:",
+      "sample": "Stepper(currentStep: 0, type: .horizontal) {\n  Step(\"Cover\")\n  Step(\"Details\")\n  Step(\"Publish\")\n}\n.frame(width: 360)"
+    },
+    "SnackBar": {
+      "role": "toast",
+      "params": ["message"],
+      "attrs": {"content": "message"},
+      "defaults": {"variant": "fixed"},
+      "variants": ["fixed", "floating"],
+      "doc": "A message across the foot of the screen, above the navigation bar: action: its button; .variant(.floating) inset with rounded corners",
+      "sample": "SnackBar(\"Episode downloaded\", action: \"Play\")"
+    },
+    "MaterialBanner": {
+      "role": "alert",
+      "params": ["message"],
+      "attrs": {"content": "message"},
+      "doc": "A message across the top of the page with its actions: below",
+      "sample": "MaterialBanner(\"You are offline. Downloads still play.\", icon: Icons.cloud_off, actions: { TextButton(\"Dismiss\"); TextButton(\"Try again\") })\n.frame(width: 360)"
+    },
+    "SimpleDialog": {
+      "role": "dialog",
+      "params": ["title"],
+      "defaults": {"variant": "simple"},
+      "doc": "A dialog offering a choice: SimpleDialogOption children",
+      "sample": "SimpleDialog(\"Sleep timer\") {\n  SimpleDialogOption(\"15 minutes\")\n  SimpleDialogOption(\"30 minutes\")\n  SimpleDialogOption(\"End of episode\")\n}"
+    },
+    "SimpleDialogOption": {
+      "role": "listitem",
+      "params": ["title"],
+      "doc": "One choice of a SimpleDialog",
+      "sample": "SimpleDialogOption(\"30 minutes\").frame(width: 240)"
+    },
+    "BottomSheet": {
+      "role": "dialog",
+      "params": ["title"],
+      "defaults": {"variant": "sheet"},
+      "doc": "A sheet from the foot of the screen with rounded top corners and its drag handle",
+      "sample": "BottomSheet(\"Episode\") {\n  ListTile(\"Play next\", leading: { Icon(Icons.play_arrow) })\n  ListTile(\"Download\", leading: { Icon(Icons.download) })\n  ListTile(\"Share\", leading: { Icon(Icons.share) })\n}"
+    },
+    "PopupMenuButton": {
+      "role": "menu",
+      "params": ["label"],
+      "defaults": {"icon": "more_vert", "caret": false},
+      "doc": "The three-dot button and its menu: PopupMenuItem children, open: true shows them",
+      "sample": "PopupMenuButton(open: true) {\n  PopupMenuItem(\"Download\")\n  PopupMenuItem(\"Mark as played\")\n  PopupMenuItem(\"Share\")\n}"
+    },
+    "PopupMenuItem": {
+      "role": "menuitem",
+      "params": ["label"],
+      "doc": "One command of a PopupMenuButton",
+      "sample": "PopupMenuItem(\"Mark as played\", icon: Icons.check).frame(width: 220)"
+    },
+    "Row": {
+      "role": "hstack",
+      "attrs": {"mainAxisAlignment": "placement", "crossAxisAlignment": "alignment"},
+      "defaults": {"spacing": 0},
+      "doc": "Children side by side: mainAxisAlignment: .start, .center, .end, .spaceBetween, .spaceAround or .spaceEvenly, crossAxisAlignment:, spacing:. In this pack Row is Flutter's, not the core's list row (ListTile)",
+      "sample": "Row(mainAxisAlignment: .spaceBetween) {\n  Text(\"Playback speed\")\n  Text(\"1.2×\")\n}\n.frame(width: 260)"
+    },
+    "Column": {
+      "role": "vstack",
+      "attrs": {"mainAxisAlignment": "placement", "crossAxisAlignment": "alignment"},
+      "defaults": {"alignment": "center", "spacing": 0},
+      "doc": "Children one below the other, centred: mainAxisAlignment:, crossAxisAlignment: .start, .center, .end or .stretch, spacing:",
+      "sample": "Column(crossAxisAlignment: .start, spacing: 4) {\n  Text(\"Salt Roads\")\n  Text(\"Episode 12\")\n}"
+    },
+    "Stack": {
+      "role": "zstack",
+      "defaults": {"alignment": "topLeft"},
+      "doc": "Children drawn over one another from the top left; alignment: .center, .bottomRight, … places them",
+      "sample": "Stack(alignment: .bottomRight) {\n  Container(color: .primaryContainer) { Text(\"Cover\") }.frame(width: 120, height: 80)\n  Badge(\"New\").padding(8)\n}"
+    },
+    "Container": {
+      "role": "vstack",
+      "defaults": {"alignment": "stretch", "spacing": 0},
+      "doc": "A box around its child: color: paints it with a colour role (.primaryContainer, .surfaceContainer, …); .padding, .frame and .cornerRadius for the rest",
+      "sample": "Container(color: .secondaryContainer) { Text(\"Salt Roads\") }\n.padding(16)\n.cornerRadius(12)"
+    },
+    "Padding": {
+      "role": "vstack",
+      "defaults": {"alignment": "stretch", "spacing": 0},
+      "doc": "Eight points of space around its child; .padding(…) for another amount",
+      "sample": "Padding { Text(\"Eight points on every side\") }"
+    },
+    "Center": {
+      "role": "vstack",
+      "defaults": {"alignment": "center", "spacing": 0},
+      "doc": "Its child in the middle of the space it fills",
+      "sample": "Center { Text(\"In the middle\") }\n.frame(width: 220, height: 80)"
+    },
+    "SizedBox": {
+      "role": "vstack",
+      "defaults": {"alignment": "stretch", "spacing": 0},
+      "doc": "A box of a given size, with .frame(width:height:); empty, a gap between its neighbours",
+      "sample": "Row {\n  Text(\"Left\")\n  SizedBox().frame(width: 48)\n  Text(\"Right\")\n}"
+    },
+    "Expanded": {
+      "role": "vstack",
+      "defaults": {"alignment": "stretch", "spacing": 0},
+      "doc": "Its child over the space a Row or a Column has left",
+      "sample": "Row {\n  Expanded { Text(\"Takes the rest\") }\n  Icon(Icons.chevron_right)\n}\n.frame(width: 240)"
+    },
+    "Wrap": {
+      "role": "hstack",
+      "defaults": {"wrap": true, "spacing": 8},
+      "doc": "Children in a row that breaks into lines: spacing: between them",
+      "sample": "Wrap {\n  ActionChip(\"History\")\n  ActionChip(\"Science\")\n  ActionChip(\"Design\")\n  ActionChip(\"Food\")\n}\n.frame(width: 220)"
+    },
+    "CupertinoPageScaffold": {
+      "role": "vstack",
+      "defaults": {"alignment": "stretch", "spacing": 0},
+      "doc": "An iOS page: a navigation bar, then the content; grouped grey behind a CupertinoListSection",
+      "sample": "CupertinoPageScaffold {\n  CupertinoNavigationBar(\"Lists\")\n  CupertinoListSection(variant: .insetGrouped) {\n    CupertinoListTile(\"Garden\", chevron: true)\n    CupertinoListTile(\"Errands\", chevron: true)\n  }\n}\n.frame(width: 320)"
+    },
+    "CupertinoTabScaffold": {
+      "role": "vstack",
+      "defaults": {"alignment": "stretch", "spacing": 0},
+      "doc": "An iOS app with tabs: the selected tab's page, then a CupertinoTabBar",
+      "sample": "CupertinoTabScaffold {\n  CupertinoPageScaffold { CupertinoNavigationBar(\"Lists\") }\n  CupertinoTabBar {\n    BottomNavigationBarItem(\"Lists\", icon: CupertinoIcons.list_bullet)\n    BottomNavigationBarItem(\"Search\", icon: CupertinoIcons.search)\n  }\n}\n.frame(width: 320, height: 160)"
+    },
+    "CupertinoNavigationBar": {
+      "role": "appbar",
+      "params": ["title"],
+      "attrs": {"middle": "title"},
+      "doc": "A 44-point bar with its middle: title centred, leading: and trailing:; .state(.scrolled) with the bar's ground and hairline, once content is under it",
+      "sample": "CupertinoNavigationBar(\"Garden\", leading: { CupertinoNavigationBarBackButton(\"Lists\") }, trailing: { CupertinoButton(\"Done\") })\n.frame(width: 340)"
+    },
+    "CupertinoSliverNavigationBar": {
+      "role": "appbar",
+      "params": ["title"],
+      "attrs": {"largeTitle": "title"},
+      "defaults": {"variant": "largeTitle"},
+      "doc": "A bar with a large title below its buttons, until the page scrolls: largeTitle:, leading:, trailing:",
+      "sample": "CupertinoSliverNavigationBar(\"Reminders\", trailing: { CupertinoButton(\"Edit\") })\n.frame(width: 340)"
+    },
+    "CupertinoNavigationBarBackButton": {
+      "role": "button",
+      "params": ["label"],
+      "attrs": {"previousPageTitle": "label"},
+      "defaults": {"icon": "chevron.left", "variant": "back"},
+      "doc": "The back button: a chevron and the previous page's title",
+      "sample": "CupertinoNavigationBarBackButton(\"Lists\")"
+    },
+    "CupertinoTabBar": {
+      "role": "tabs",
+      "attrs": {"currentIndex": "selection"},
+      "defaults": {"placement": "bottom"},
+      "doc": "The 50-point tab bar: BottomNavigationBarItem children, currentIndex:",
+      "sample": "CupertinoTabBar(currentIndex: 0) {\n  BottomNavigationBarItem(\"Lists\", icon: CupertinoIcons.list_bullet)\n  BottomNavigationBarItem(\"Today\", icon: CupertinoIcons.calendar)\n  BottomNavigationBarItem(\"Settings\", icon: CupertinoIcons.settings)\n}\n.frame(width: 340)"
+    },
+    "CupertinoButton": {
+      "role": "button",
+      "params": ["label"],
+      "attrs": {"sizeStyle": "size"},
+      "defaults": {"variant": "plain", "size": "large"},
+      "variants": ["plain", "tinted", "filled"],
+      "doc": "An iOS button: text (.plain, the default), .tinted or .filled; sizeStyle: .small, .medium or .large (the default)",
+      "sample": "CupertinoButton(\"Add reminder\", variant: .filled)"
+    },
+    "CupertinoTextField": {
+      "role": "textfield",
+      "params": ["placeholder"],
+      "attrs": {"prefixIcon": "icon", "suffixIcon": "trailingIcon"},
+      "doc": "A bordered text field: its placeholder:, text:, prefixIcon:, suffixIcon:",
+      "sample": "CupertinoTextField(\"Title\", text: \"Repot the ferns\")\n.frame(width: 280)"
+    },
+    "CupertinoSearchTextField": {
+      "role": "textfield",
+      "params": ["placeholder"],
+      "defaults": {"kind": "search", "placeholder": "Search", "icon": "magnifyingglass"},
+      "doc": "The grey search field with its magnifying glass: text:",
+      "sample": "CupertinoSearchTextField()\n.frame(width: 300)"
+    },
+    "CupertinoSwitch": {
+      "role": "toggle",
+      "params": ["label"],
+      "doc": "The iOS switch, green when on: value:",
+      "sample": "HStack(spacing: 16) {\n  CupertinoSwitch(value: true)\n  CupertinoSwitch(value: false)\n}"
+    },
+    "CupertinoSlider": {
+      "role": "slider", "doc": "The iOS slider: value:, min: and max:",
+      "sample": "CupertinoSlider(value: 40, min: 0, max: 100)\n.frame(width: 240)"
+    },
+    "CupertinoSlidingSegmentedControl": {
+      "role": "segmented",
+      "params": ["items"],
+      "attrs": {"groupValue": "selection"},
+      "doc": "The iOS segmented control, its selection a raised white segment: a list of labels, groupValue:",
+      "sample": "CupertinoSlidingSegmentedControl([\"Day\", \"Week\", \"Month\"], groupValue: \"Day\")\n.frame(width: 300)"
+    },
+    "CupertinoListSection": {
+      "role": "section",
+      "params": ["header"],
+      "defaults": {"variant": "base"},
+      "variants": ["base", "insetGrouped"],
+      "doc": "Rows on white between hairlines under a small header; .variant(.insetGrouped) inset with rounded corners under a bold header; footer:",
+      "sample": "CupertinoListSection(\"My lists\", footer: \"Shared lists show who added what.\", variant: .insetGrouped) {\n  CupertinoListTile(\"Garden\", additionalInfo: \"4\", chevron: true)\n  CupertinoListTile(\"Errands\", additionalInfo: \"2\", chevron: true)\n}\n.frame(width: 340)"
+    },
+    "CupertinoListTile": {
+      "role": "listitem",
+      "params": ["title"],
+      "attrs": {"additionalInfo": "detail"},
+      "defaults": {"variant": "base"},
+      "variants": ["base", "notched"],
+      "doc": "An iOS row: icon: (iconColor: for a coloured tile) or leading:, title, subtitle:, additionalInfo:, trailing: or chevron: true; .variant(.notched) as CupertinoListTile.notched",
+      "sample": "CupertinoListTile(\"Garden\", icon: CupertinoIcons.sun, iconColor: .green, additionalInfo: \"4\", chevron: true)\n.frame(width: 320)"
+    },
+    "CupertinoAlertDialog": {
+      "role": "dialog",
+      "params": ["title"],
+      "attrs": {"content": "message"},
+      "defaults": {"variant": "alert"},
+      "doc": "The iOS alert: title, content:, CupertinoDialogAction children side by side, stacked from three",
+      "sample": "CupertinoAlertDialog(\"Delete “Garden”?\", content: \"Its four reminders are deleted too.\") {\n  CupertinoDialogAction(\"Cancel\", isDefaultAction: true)\n  CupertinoDialogAction(\"Delete\", isDestructiveAction: true)\n}"
+    },
+    "CupertinoDialogAction": {
+      "role": "button",
+      "params": ["label"],
+      "attrs": {"isDefaultAction": "emphasis", "isDestructiveAction": "severity"},
+      "doc": "A button of a CupertinoAlertDialog: isDefaultAction: bold, isDestructiveAction: red",
+      "sample": "CupertinoDialogAction(\"Delete\", isDestructiveAction: true)"
+    },
+    "CupertinoActionSheet": {
+      "role": "dialog",
+      "params": ["title"],
+      "defaults": {"variant": "action-sheet"},
+      "doc": "The iOS action sheet: title, message:, CupertinoActionSheetAction children, the one with role: .cancel apart below",
+      "sample": "CupertinoActionSheet(\"Garden\", message: \"4 reminders\") {\n  CupertinoActionSheetAction(\"Share list\")\n  CupertinoActionSheetAction(\"Delete list\", isDestructiveAction: true)\n  CupertinoActionSheetAction(\"Cancel\", role: .cancel)\n}"
+    },
+    "CupertinoActionSheetAction": {
+      "role": "button",
+      "params": ["label"],
+      "attrs": {"isDefaultAction": "emphasis", "isDestructiveAction": "severity"},
+      "doc": "A button of a CupertinoActionSheet: isDefaultAction:, isDestructiveAction:, role: .cancel for the one apart",
+      "sample": "CupertinoActionSheetAction(\"Share list\")"
+    },
+    "CupertinoPicker": {
+      "role": "select",
+      "defaults": {"variant": "wheel"},
+      "doc": "The iOS wheel: Text children or options:, selection:",
+      "sample": "CupertinoPicker(options: [\"5 minutes\", \"10 minutes\", \"15 minutes\", \"30 minutes\", \"1 hour\"], selection: \"15 minutes\")"
+    },
+    "CupertinoDatePicker": {
+      "role": "datepicker",
+      "attrs": {"initialDateTime": "selection"},
+      "defaults": {"variant": "wheel"},
+      "doc": "The iOS date wheels: initialDateTime:, displayedComponents: .date or .hourAndMinute for one of the two",
+      "sample": "CupertinoDatePicker(initialDateTime: \"2026-05-14\", displayedComponents: .date)"
+    },
+    "CupertinoContextMenu": {
+      "role": "menu",
+      "attrs": {"child": "trigger"},
+      "defaults": {"caret": false},
+      "doc": "A preview (child:) lifted off the page over its CupertinoContextMenuAction children",
+      "sample": "CupertinoContextMenu(open: true, child: { Text(\"Repot the ferns\") }) {\n  CupertinoContextMenuAction(\"Share\", trailingIcon: CupertinoIcons.share)\n  CupertinoContextMenuAction(\"Flag\", trailingIcon: CupertinoIcons.flag)\n  CupertinoContextMenuAction(\"Delete\", trailingIcon: CupertinoIcons.trash, isDestructiveAction: true)\n}"
+    },
+    "CupertinoContextMenuAction": {
+      "role": "menuitem",
+      "params": ["label"],
+      "attrs": {"trailingIcon": "icon", "isDefaultAction": "emphasis", "isDestructiveAction": "severity"},
+      "doc": "One command of a CupertinoContextMenu: trailingIcon:, isDestructiveAction:",
+      "sample": "CupertinoContextMenuAction(\"Share\", trailingIcon: CupertinoIcons.share).frame(width: 250)"
+    },
+    "CupertinoActivityIndicator": {
+      "role": "progress", "doc": "The iOS spinner", "sample": "CupertinoActivityIndicator()"
+    }
+  }
+}

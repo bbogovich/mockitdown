@@ -1,0 +1,48 @@
+// flutter own elements: ActionChip, AppBar, BottomNavigationBar, BottomNavigationBarItem, BottomSheet, ButtonSegment, Card, Center, CheckboxListTile, ChoiceChip, CircleAvatar, Column
+VStack(alignment: .leading, spacing: 12) {
+  ActionChip("Add to queue", icon: Icons.add)
+  AppBar("Episodes", leading: { IconButton(Icons.menu) }, actions: { IconButton(Icons.search); IconButton(Icons.more_vert) })
+.frame(width: 360)
+  BottomNavigationBar(currentIndex: 1) {
+  BottomNavigationBarItem("Home", icon: Icons.home)
+  BottomNavigationBarItem("Search", icon: Icons.search)
+  BottomNavigationBarItem("Library", icon: Icons.bookmark)
+}
+.frame(width: 360)
+  BottomNavigationBar {
+  BottomNavigationBarItem("Home", icon: Icons.home)
+  BottomNavigationBarItem("Inbox", icon: Icons.inbox, badge: 2)
+}
+.frame(width: 280)
+  BottomSheet("Episode") {
+  ListTile("Play next", leading: { Icon(Icons.play_arrow) })
+  ListTile("Download", leading: { Icon(Icons.download) })
+  ListTile("Share", leading: { Icon(Icons.share) })
+}
+  SegmentedButton(selected: "List") {
+  ButtonSegment("List", icon: Icons.view_list)
+  ButtonSegment("Grid", icon: Icons.grid_view)
+}
+  Card("Salt Roads", subtitle: "Episode 12 · 41 min") {
+  Text("How a harbour town kept its salt works going for four centuries.")
+}
+.frame(width: 300)
+  Center { Text("In the middle") }
+.frame(width: 220, height: 80)
+  CheckboxListTile("Skip silence", value: true)
+.frame(width: 340)
+  Wrap {
+  ChoiceChip("All").selected()
+  ChoiceChip("Unplayed")
+  ChoiceChip("Downloaded")
+}
+  HStack {
+  CircleAvatar("Ida Moreau")
+  CircleAvatar(icon: Icons.person)
+}
+  Column(crossAxisAlignment: .start, spacing: 4) {
+  Text("Salt Roads")
+  Text("Episode 12")
+}
+}
+.padding()

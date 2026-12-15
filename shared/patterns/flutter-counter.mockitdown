@@ -1,0 +1,13 @@
+// The app a new Flutter project starts with, in words of its own: an AppBar in the scheme's inversePrimary, a number in
+// the middle of the page and a FloatingActionButton that adds one.
+import Flutter
+@Screen(title: "Lap counter")
+
+Scaffold {
+  AppBar("Lap counter", color: .inversePrimary)
+  Column(mainAxisAlignment: .center, spacing: 4) {
+    Text("Laps swum this morning").font(.bodyMedium)
+    Text("12").font(.headlineMedium)
+  }
+  FloatingActionButton(icon: Icons.add)
+}
