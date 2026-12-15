@@ -1,6 +1,6 @@
 ---
 title: Ionic (ionic)
-impl_version: 0.3.170
+impl_version: 0.3.178
 status: draft
 updated: 2026-12-15
 page_id: IMPL.IONIC
@@ -8,7 +8,7 @@ page_id: IMPL.IONIC
 
 # Ionic — `shared/packs/ionic/`
 
-Implements **R-PACK-043** (#176, #177) over [the packs](packs.md) (A-PACK-2): the Ionic Framework 9, which draws one source in
+Implements **R-PACK-043** (#176, #177, #186) over [the packs](packs.md) (A-PACK-2): the Ionic Framework 9, which draws one source in
 two modes, `ios` (close to UIKit) and `md` (Ionic's Material Design). It extends `base`, not `swiftui` or `android`:
 Ionic's own components, sizes and colours differ from both, and its Material mode is Ionic's (capitals on 4-point
 buttons, a 36-point switch track), not Material 3. Its own examples are `ionic-tabs-ios` and `ionic-tabs-md` (#176)
@@ -59,7 +59,8 @@ gained no dependency.
 |---|---|
 | `ion-<colour>`, `-shade`, `-tint`, `-contrast` | the nine palette colours `--ion-color-primary` … `dark` with their shade, tint and contrast, light and dark (`#0054e9` / `#4d8dff` primary) |
 | `accent`, `on-accent`, `danger`, `warning`, `success` | primary and its contrast, the palette's danger, warning, success |
-| `color-red`, `color-green` | the core's named colours as danger and success (`.foregroundStyle(.red)`) |
+| `color-red`, `color-green` | the core's named red and green as danger and success, where they fill |
+| `ink-<hue>` | the pack's own: the thirteen named colours as text (`.foregroundStyle(.green)`). Red and blue are danger and primary; the others are the fill's colour, darkened for the light surfaces and lightened for the dark ones until it reads at 4.5:1 |
 | `bg`, `fg`, `fg-2`, `surface-2`, `surface-3` | `--ion-background-color`, `--ion-text-color` and the iOS steps (`#666666` / `#999999` secondary text) |
 | `toolbar-bg`, `toolbar-border`, `tabbar-bg`, `tabbar-fg` | the iOS toolbar's `#f7f7f7` / `#0d0d0d`, its hairline, the tab bar and its unselected label |
 | `item-bg`, `item-border`, `note`, `list-header` | an item's background, its inset line (`#c8c7cc` / `#404040`), `ion-note`'s colour |
@@ -78,8 +79,15 @@ tertiary, danger, medium and dark in light with white labels, the dark palette w
 |---|---|
 | `note` (`#a6a6a6`) on `item-bg` (white), light: an iOS item's note | 2.43:1 |
 | `note` (`#595959`) on `item-bg` (black), dark | 3.00:1 |
-| `success` and `color-green` (`#2dd55b`: a stat's rise, "In stock") and `warning` (`#ffc409`) as text on the light page | 1.95:1, 1.60:1 |
+| `success` (`#2dd55b`) and `warning` (`#ffc409`) as an Ionic component's text on the light page | 1.95:1, 1.60:1 |
 | the Material toast's button (`ion-primary`) on its box (`#333333` light, `#d0d0d0` dark) | 2.07:1 |
+
+**Named colours as text** (C3, #186). The renderer writes `color:var(--mkd-color-green);--mkd-current:var(--mkd-color-green)`
+for `.foregroundStyle(.green)`, and a fill names the same variable. One rule, on `[style*="--mkd-current:var(--mkd-"]`, sets
+every `--mkd-color-*` (and `--mkd-success`, `--mkd-warning`) to its `ink-*` on the element the text colour was given to, so
+the text and what it holds read while fills elsewhere keep Ionic's colour. Shapes, rating stars and text on a ground in a
+named colour are left out. slds and atlassian solve this in the partial `own-palette.css` by kind of element, which would
+also change a label's green ground; the rule is therefore the pack's own. `.mkd-stat__change` takes `ink-green` too.
 
 ## Icons (C5, ADR-16.D4)
 
@@ -125,9 +133,24 @@ an `IonList` loses the row the core wraps around it. An item with a subtitle has
 `IonSegment`, `IonChip`, `IonFabButton`, `IonBreadcrumbs` and `IonAccordion` names the core element beside it
 (`:is([data-el="IonToggle"], [data-el="Toggle"])`, the same specificity). `Button`, `IconButton` and `MenuButton` outside
 bars have rules of their own: `.borderedProminent` is solid, the rest outlined in their text's colour (14-point corners;
-4 points and capitals in the Material mode). Text fields, pickers, cards and lists keep the base form with the pack's
-tokens, since Ionic's are made for an item's row. An accordion's chevron points down when closed and up when open. The
+4 points and capitals in the Material mode); a menu's button in a toolbar is clear. An accordion's chevron points down when closed and up when open. The
 calendar's event times are a step darker than `fg-2`, which reads 4.49:1 on an event's tint.
+
+**The core's fields, pickers, cards and lists** (C7, #186) share the rules of Ionic's the same way, less what belongs to an
+Ionic page's layout:
+
+| Core | Drawn as | Differs |
+|---|---|---|
+| `TextField`, `SecureField`, `TextEditor` | `IonInput`, `IonTextarea` | no 16 points at the sides (the item's), so the text starts where the text around it does |
+| `SearchField` | `IonSearchbar` | no margin around it; in the Material mode on the item's ground, which stands out from a dark page |
+| `Picker`, `DatePicker` | `IonSelect`, its label 12 points above | a compact date picker is Ionic's datetime button: the date and the time on grey grounds |
+| `DatePicker` (graphical), `Calendar` | `IonDatetime` | its label above |
+| `Card`, `GroupBox` | `IonCard` | the stack places it, so no margin; the title is 20 points where the card shares a row (28 otherwise, 20 in the Material mode) |
+| `Stat`, `KanbanCard` | the card's corners and shadow | their own text sizes; a board's card lies on the page's ground |
+| `List`, `ListItem` and any row of a `List` | `IonList`, `IonItem` | the detail at a row's end in `fg-2`, not the fainter `note`; 12 points beside an avatar; a section's header is `IonItemDivider`; a list in a card shows the card's ground |
+
+An item's iOS line is 1 point high scaled to 0.55, since a 0.55-point box rounds to nothing on a 1x display. A field in
+the `error` state, Ionic's too, has its line and helper text in `ion-danger`.
 
 `color:` on any element sets `--mkd-ion-c`, `-c-on` and `-c-shade` for that element only: a rule on `:not([data-color])`
 resets them, so a coloured `IonContent` does not colour the toggles inside it. `IonSegmentButton` stands on the role
@@ -145,7 +168,8 @@ app in each mode (the large title against the leading title, the tab bar at the 
 no overflow, nothing fetched), the elements' and examples' text at AA, and V1 (centred title and 51 × 31 switch at
 `phone`, leading title and 36 × 14 track at `phone-android` and with `.mode(.md)`). TC-2 (#177): the split pane's parts, the
 core's controls sharing Ionic's rules, the accordion's chevron, and every example in light and dark, the shared ones in
-both modes, without a diagnostic and at AA, also in wide letters.
+both modes, without a diagnostic and at AA, also in wide letters; each core field, picker, card and list with the computed
+form of Ionic's, and text in every named colour at AA while fills keep Ionic's colour (#186).
 
 ## Revision history
 
@@ -153,3 +177,4 @@ both modes, without a diagnostic and at AA, also in wide letters.
 |---|---|---|
 | 0.3.169 | 2026-12-15 | Page written: the ionic pack, its two modes and `formIdioms`, its tokens, the kit's shortfalls, Ionicons, controls and the travel app (#176) |
 | 0.3.170 | 2026-12-15 | The split pane and its menu, the core's controls in Ionic's style, the named red and green, the accordion's chevron (#177) |
+| 0.3.178 | 2026-12-15 | The core's fields, pickers, cards and lists in Ionic's form, an ink for text in each named colour (#186) |

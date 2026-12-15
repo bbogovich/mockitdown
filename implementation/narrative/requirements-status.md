@@ -155,7 +155,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-040 | Classic AppKit pack | 0.25.14 | 0.25.14 | 2026-12-14 | #172 |
 | R-PACK-041 | Mac Catalyst pack | 0.25.26 | 0.25.26 | 2026-12-15 | #185 |
 | R-PACK-042 | Fluent UI React v9 pack | 0.25.17 | 0.25.17 | 2026-12-14 | #175 |
-| R-PACK-043 | Ionic pack | 0.25.19 | 0.25.19 | 2026-12-15 | #177 |
+| R-PACK-043 | Ionic pack | 0.25.27 | 0.25.27 | 2026-12-15 | #186 |
 | R-PACK-044 | Chakra UI v3 pack | 0.25.21 | 0.25.21 | 2026-12-15 | #179 |
 | R-PACK-045 | Mantine pack | 0.25.23 | 0.25.23 | 2026-12-15 | #181 |
 | R-PACK-046 | Flutter pack | 0.25.24 | 0.25.24 | 2026-12-15 | #182 |

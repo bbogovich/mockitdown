@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.27 | 2026-12-15 | `PACK.5` | ionic: the core's fields, pickers, cards and lists in Ionic's form; readable inks for named text colours (#186) |
 | 0.25.26 | 2026-12-15 | `PACK.5` | catalyst: the Mac idiom's date field and the gray and tinted buttons (R-PACK-041, #185) |
 | 0.25.25 | 2026-12-15 | `REND.2` | R-DEV-011 as built: the watch form closer to watchOS 26 (#184) |
 | 0.25.24 | 2026-12-15 | `PACK.5` | R-PACK-046 as built: the flutter pack (#182) |
