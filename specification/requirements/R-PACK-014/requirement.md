@@ -2,8 +2,8 @@
 id: R-PACK-014
 title: SwiftUI control styles
 status: active
-version: 0.26.2
-rev: 11
+version: 0.26.3
+rev: 12
 page: PACK.1
 slot: reqs
 order: 999
@@ -11,7 +11,7 @@ source: [SRC-9]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-REND-013, R-PACK-013]
-hash: 0ead3edc54d1
+hash: 4b72dae25973
 refs: [R-DEV-010, R-PACK-013, R-REND-013]
 pins: [specification@0.24.6]
 ---
@@ -32,4 +32,5 @@ C13: In `Form` `.columns`, a filled `TextField` MUST be labelled by its title (t
 C14: A `Table` row marked `.selected()` MUST be drawn with the accent background and white text on every form, also where it falls on an alternating (striped) row of a `desktop` or `wide` form.
 C15: A `Stepper` in a card MUST keep its buttons at their full size inside the card: one wider than the card's column (a label word, the value and the buttons, 10 points apart) reaches into the padding at its right up to 2 points from the card's edge, and then the 10 points at each side of the value give way, down to 3.
 C16: A word of a card's title wider than the card's column MUST reach into the padding at its right up to 2 points from the card's edge and end there in an ellipsis; a title followed by a status or actions in its header is not affected.
+C17: On `desktop` and `wide` forms a `Button` in a `Form`, in a `Section` of it or not, MUST be as wide as its title and its padding, at the start of its row in `.grouped` and of the controls column in `.columns`; only one with `.frame(maxWidth: .infinity)` fills that row or column, and a width of its own is kept. On `phone` and `tablet` forms it MUST span its row.
 V1: Each variant of each element above, built from its declared sample (R-PACK-013.C4), renders at `fit` with its listed parts present (checked by markup assertions) and, in the gallery, without overlapping boxes.

@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.181
+impl_version: 0.3.182
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -61,6 +61,13 @@ marker, the date picker stepper, the control group menu button) so the markup re
 | List | grouped hairlines; inset on `surface-2`; plain separators; sidebar source list (accent selection, macOS translucent with tinted selection); bordered box with alternating rows | `data-selected` on the selected row's wrapper |
 | Picker | label leading and accent value with up-down chevron; inline rows with checkmark; macOS radio group; palette highlight | `.mkd-wheel` (role `wheel`), palette through `r_segmented`, first option by default, tagged options |
 | Toggle, Button | 51 × 31 switch, tinted button, checkbox; translucent glass capsules with a light edge | — |
+
+**A button in a form** (C17). The rows of a form stretch their `Button`, which is right on iOS and iPadOS. For the
+`desktop` and `wide` frames one rule beside the macOS controls sets `align-self: flex-start; justify-self: start` on it
+(a grouped row is a flex column, a columns row a subgrid), except on a filled one (`data-fill` with `x`), and one in the
+columns block puts it in column 2, the controls column. A section's body there has the form's `column-gap` of 8 points:
+with the 0 of other forms the subgrid began its second column 4 points early, for check boxes too. `catalyst` takes all
+of this in its Mac idiom, whose frame is always `desktop`.
 
 **A card too narrow for its control or title** (C15, C16). `--sw-card-spill`, set on `.mkd-card` (14 points, 10 on
 `desktop` and `wide`, the card's padding less 2), is how far a `Stepper` in the card's body and the card's title may
@@ -1749,3 +1756,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.179 | 2026-12-15 | `android`: readable coloured and destructive buttons, darker `fg-3` and green, a sheet's content 24 points from its sides (R-PACK-008.C44, #187) |
 | 0.3.180 | 2026-12-15 | The shared examples in every pack: the limit on a plot's growth, short events, one column of three on a phone, wrapping steps, limited parts placed by their stack (R-PACK-008.C45, #188) |
 | 0.3.181 | 2026-12-15 | `swiftui`: a stat's value in title 2's size on a phone, the iPad example's Nutrition card 180 wide; `win95`: a stat's value at 20 pixels (R-PACK-008.C46, #183) |
+| 0.3.182 | 2026-12-15 | `swiftui`, `catalyst`: a button in a form is sized to its title on the Mac and stands in the controls column (R-PACK-014.C17, #189) |

@@ -21,3 +21,7 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
+
+A button is a whole row of a form on iOS and iPadOS, but a push button on the Mac, which sizes it to its title (C17, as built
+in #189). `catalyst` inherits both: its Mac idiom, drawn as the `desktop` form on every device, sizes the button, and its iPad
+idiom, drawn as the `tablet` form, keeps the row.

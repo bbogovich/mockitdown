@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.26.2
+spec_version: 0.26.3
 status: draft
 updated: 2026-12-15
 page_id: PACK.1
@@ -1247,6 +1247,10 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
 
+A button is a whole row of a form on iOS and iPadOS, but a push button on the Mac, which sizes it to its title (C17, as built
+in #189). `catalyst` inherits both: its Mac idiom, drawn as the `desktop` form on every device, sizes the button, and its iPad
+idiom, drawn as the `tablet` form, keeps the row.
+
 **R-PACK-014.TC-1 — SwiftUI control variants**
 
 Python and TypeScript render tests (conformance cases) per element and variant asserting the listed parts (e.g. graphical DatePicker has 7 weekday cells and one selected day; Picker .segmented has one segment per option; Gauge default is a linear track). Implemented as IT-19 (`python/tests/test_swiftui_controls.py` and the `control-*` conformance cases).
@@ -1257,6 +1261,12 @@ and `swiftui-iphone-detail`, every `GroupBox` title whole within its box and at 
 `swiftui-ipad`, whose card has room for it, the Servings stepper's buttons 95 points wide and clear of the card's 16-point
 padding, the label, the value and the buttons at least 10 points apart. In a card 210 points wide, too narrow for the same
 stepper, its buttons 95 points wide, in the padding and at least 2 points inside the card, the parts 3 to 10 points apart.
+
+C8 and C17 are measured by the test "TC-1: a Button in a Form is sized to its title …" of the same file, also in both letters.
+In `swiftui` and in `catalyst`'s Mac idiom, at `desktop` and `wide`, in each of the form's styles: buttons outside and inside a
+section are their title's width and 24 points, all at the left edge of the text field's control (`.columns`, `.automatic`) or
+of their row (`.grouped`); a button 120 points wide stays so, and one with `.frame(maxWidth: .infinity)` reaches the row's
+right end. On a `swiftui` phone and tablet and in `catalyst`'s iPad idiom every button spans its row.
 
 **R-PACK-014.TC-M1 — Visual comparison with SwiftUI**
 
@@ -1282,6 +1292,7 @@ TC-M: open the gallery at `#pack=swiftui`, compare each card with the same contr
 | C14 | A `Table` row marked `.selected()` MUST be drawn with the accent background and white text on every form, also where it falls on an alternating (striped) row of a `desktop` or `wide` form. |
 | C15 | A `Stepper` in a card MUST keep its buttons at their full size inside the card: one wider than the card's column (a label word, the value and the buttons, 10 points apart) reaches into the padding at its right up to 2 points from the card's edge, and then the 10 points at each side of the value give way, down to 3. |
 | C16 | A word of a card's title wider than the card's column MUST reach into the padding at its right up to 2 points from the card's edge and end there in an ellipsis; a title followed by a status or actions in its header is not affected. |
+| C17 | On `desktop` and `wide` forms a `Button` in a `Form`, in a `Section` of it or not, MUST be as wide as its title and its padding, at the start of its row in `.grouped` and of the controls column in `.columns`; only one with `.frame(maxWidth: .infinity)` fills that row or column, and a width of its own is kept. On `phone` and `tablet` forms it MUST span its row. |
 | V1 | Each variant of each element above, built from its declared sample (R-PACK-013.C4), renders at `fit` with its listed parts present (checked by markup assertions) and, in the gallery, without overlapping boxes. |
 
 ---
@@ -1536,6 +1547,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.3 | 2026-12-15 | as built (#189): a button in a Form is sized to its title on the Mac and stands in the controls column (C17, TC-1) |
 | 0.26.2 | 2026-12-15 | as built (#183): the figures of the shared examples inside their cards in swiftui and win95 (R-PACK-008.C46, TC-2); C15 of R-PACK-014 tested in a narrow card of its own, the iPad example's stepper clear of the padding (TC-1) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.28 | 2026-12-15 | as built (#187): android's readable text, coloured and destructive buttons and the sides of a sheet's content (C44, TC-2) |
@@ -1615,6 +1627,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.2 | 2026-12-15 | as built (#183): the figures of the shared examples inside their cards in swiftui and win95 (R-PACK-008.C46, TC-2); C15 of R-PACK-014 tested in a narrow card of its own, the iPad example's stepper clear of the padding (TC-1) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.28 | 2026-12-15 | as built (#187): android's readable text, coloured and destructive buttons and the sides of a sheet's content (C44, TC-2) |
 | 0.25.18 | 2026-12-15 | as built (#176): C1 and C12 the key formIdioms, an idiom drawn at the device's own form (null); TC-1 names its test |
