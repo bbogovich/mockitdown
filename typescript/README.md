@@ -600,6 +600,10 @@ canvas.view;                       // {zoom, x, y}: the canvas point at the view
 canvas.addEventListener("mockitdown-view", (e) => show(e.detail.zoom));
 ```
 
+- A fit (`fit()`, `reveal()`, `fitSelection()` and their keys) made while a frame is still being measured,
+  for example right after its code changed, or while the canvas is hidden, is made again once the frames
+  are measured, with a second `mockitdown-view` when the view differs; a view set, panned or zoomed
+  since is kept.
 - Zoom: Cmd/Ctrl with the wheel or a pinch, about the pointer; Cmd/Ctrl+plus and minus step through
   10, 25, 50, 75, 100, 150, 200, 300 and 400 %; Cmd/Ctrl+0 fits all, Cmd/Ctrl+1 is 100 %, Shift+2 fits
   the selected element, else the active mockup (`fitSelection()`). The designer's toolbar has the

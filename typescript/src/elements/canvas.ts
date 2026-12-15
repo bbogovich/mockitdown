@@ -26,7 +26,8 @@
  * through 10, 25, 50, 75, 100, 150, 200, 300 and 400 % about the viewport's centre (C3); `fit()` and
  * Cmd/Ctrl+0 fit every frame with 40 px margins, Cmd/Ctrl+1 sets 100 %, Shift+2 fits the selected
  * element, else the active mockup (`fitSelection()`) (C4); `reveal(name)` centres and fits a mockup
- * and throws for a name the document does not hold (C5). The wheel or trackpad scroll pans (Shift turns
+ * and throws for a name the document does not hold (C5); a fit made while the frames are being measured
+ * is made again on their measured boxes, unless the view changed since (C16). The wheel or trackpad scroll pans (Shift turns
  * a vertical wheel horizontal), and so does a drag with the space bar held or with the middle button
  * (C6). The minimap (part `minimap`, bottom right) shows every frame (part `minimap-frame`) and the
  * viewport's rectangle (part `minimap-viewport`); a click there centres the viewport on that point
@@ -131,6 +132,7 @@ export class CanvasElement extends Base {
     joined: (session) => {
       session.measure = this.#measure;
       this.#view = documentView(session.document.view);
+      this.#refit = null;
       for (const f of this.#frames.values()) f.el.remove();
       this.#frames.clear();
       this.#sections.clear();
@@ -146,6 +148,10 @@ export class CanvasElement extends Base {
   /** The latest measuring of the frames' widths, which waits for their renderings. */
   #measured: Promise<void> = Promise.resolve();
   #measuring = 0;
+  /** Whether a measuring is pending: the frames' boxes may be those of their previous content. */
+  #unmeasured = false;
+  /** The box of a fit made meanwhile, read again once the frames are measured (C16). */
+  #refit: (() => CanvasBox | null) | null = null;
   /** The frame being moved by its label (R-TOOL-012.C1, C2). */
   #move: { id: number; name: string; sx: number; sy: number; x: number; y: number; w: number; h: number; others: CanvasBox[]; at: { x: number; y: number } | null } | null = null;
   /** The rename field open on a mockup's label (R-TOOL-012.C3, C5) or a section's (R-TOOL-014.C3). */
@@ -283,23 +289,21 @@ export class CanvasElement extends Base {
 
   /** Fit every frame in the viewport with a margin of 40 CSS pixels (C4); nothing without frames. */
   fit(): void {
-    const all = unionBox([...this.#boxes().values()]);
-    if (all) this.#fitBox(all);
+    this.#fitTo(() => unionBox([...this.#boxes().values()]));
   }
 
   /** Centre and fit the named mockup (C5); throws for a name the document does not hold. */
   reveal(name: string): void {
-    const box = this.#boxes().get(name);
-    if (!box) throw new Error(`there is no mockup named ${JSON.stringify(name)}`);
-    this.#fitBox(box);
+    if (!this.#boxes().has(name)) throw new Error(`there is no mockup named ${JSON.stringify(name)}`);
+    this.#fitTo(this.#frameBox(name));
   }
 
   /** Fit the selected element (its rendered elements), else the active mockup (C4, Shift+2). */
   fitSelection(): void {
-    const box = this.#selectionBox();
-    if (box) return this.#fitBox(box);
-    const active = this.session.active;
-    if (active !== null && this.#boxes().has(active)) this.reveal(active);
+    const { active, selection } = this.session;
+    const ids = [...selection];
+    const frame = active === null ? () => null : this.#frameBox(active);
+    this.#fitTo(() => this.#selectionBox(ids) ?? frame());
   }
 
   // --- lifecycle ----------------------------------------------------------------------------------
@@ -423,6 +427,7 @@ export class CanvasElement extends Base {
    */
   #remeasure(): void {
     const ticket = ++this.#measuring;
+    this.#unmeasured = true;
     this.#measured = Promise.resolve().then(async () => {
       await Promise.all(this.#contents().map((c) => c.rendered));
       // Not laid out (hidden): nothing to measure; the resize observer measures once it is shown.
@@ -444,6 +449,12 @@ export class CanvasElement extends Base {
         }
       }
       this.#minimap.draw();
+      this.#unmeasured = false;
+      const refit = this.#refit;
+      this.#refit = null;
+      // Not under a drag or a pinch, which goes on from the view it started at.
+      const held = this.#pan || this.#move || this.#gesture !== null || this.#minimap.dragging || this.#sections.dragging;
+      if (refit && !held) this.#fitTo(refit);
     });
   }
 
@@ -485,18 +496,24 @@ export class CanvasElement extends Base {
     return out;
   }
 
-  /** The box of the selected nodes' elements in the active frame, in canvas units, or null. */
-  #selectionBox(): CanvasBox | null {
+  /** Reads the box of a mockup's frame, under the name it has by then; null once it is gone. */
+  #frameBox(name: string): () => CanvasBox | null {
+    const el = this.#frames.get(name)?.el;
+    return () => this.#boxes().get(el?.dataset.mockup ?? name) ?? null;
+  }
+
+  /** The box of the elements of the nodes `ids` in the active frame, in canvas units, or null. */
+  #selectionBox(ids: readonly string[]): CanvasBox | null {
     const session = this.session;
     const name = session.active;
     const tree = name === null ? null : session.tree(name);
     const shown = this.#slot.assignedElements()[0];
     const root = shown?.shadowRoot;
-    if (!tree || !root || !this.#slot.isConnected || !session.selection.length) return null;
+    if (!tree || !root || !this.#slot.isConnected || !ids.length) return null;
     const vp = this.#viewport.getBoundingClientRect();
     const z = this.#view.zoom;
     const boxes: CanvasBox[] = [];
-    for (const id of session.selection) {
+    for (const id of ids) {
       const node = tree.byId(id);
       if (!node) continue;
       for (const el of root.querySelectorAll(`[data-mkd-node="${node.ordinal}"],[data-mkd-derived="${node.ordinal}"]`)) {
@@ -602,12 +619,21 @@ export class CanvasElement extends Base {
     return [this.#viewport.clientWidth || this.clientWidth, this.#viewport.clientHeight || this.clientHeight];
   }
 
-  #fitBox(box: CanvasBox): void {
-    const [w, h] = this.#size();
-    this.#setView(fitView(box, w, h));
+  /**
+   * Fit the box `read` gives. While the frames wait to be measured, or the canvas is hidden, that box may
+   * be out of date, so it is read and fitted again after the measuring (C16), unless the view changed since.
+   */
+  #fitTo(read: () => CanvasBox | null): void {
+    const box = read();
+    if (box) {
+      const [w, h] = this.#size();
+      this.#setView(fitView(box, w, h));
+    }
+    if (this.#unmeasured || !this.#viewport.clientWidth) this.#refit = read;
   }
 
   #setView(v: CanvasView): void {
+    this.#refit = null;
     const next = { zoom: clampZoom(v.zoom), x: v.x, y: v.y };
     if (!Number.isFinite(next.x) || !Number.isFinite(next.y)) return;
     const old = this.#view;

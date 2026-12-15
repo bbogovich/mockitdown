@@ -294,6 +294,114 @@ test("TC-1: a frame's size and a fitted view do not depend on the zoom the frame
   expect(errors).toEqual([]);
 });
 
+// #190: a fit made while a frame's measuring is pending. The order is forced, not timed: the change, which
+// starts the measuring, and the fit run in one task, and a measuring waits for a microtask at least, so
+// the fit always sees the box the frame had before the change (checked: `during` equals `before`).
+// LONG's text is many times as wide as "Inbox" in any font, so the two boxes always differ.
+const LONG = 'VStack {\n  Text("Inbox with a title long enough to make its frame much wider")\n  Button("Open every message of the inbox") {}\n}\n';
+
+/** In one task: give `name` the code `code`, then do `act` to the canvas; its box before and right after. */
+const changeAnd = (page, name, code, act) => page.evaluate(([name, code, act]) => {
+  const d = document.querySelector("#designer");
+  const c = d.canvas;
+  const box = () => c.frames.find((f) => f.name === name);
+  const before = box();
+  d.session.setCode(name, code);
+  new Function("c", "d", act)(c, d);
+  return { before, during: box(), view: c.view };
+}, [name, code, act]);
+
+test("TC-1: a fit made while a frame is being measured is redone on its measured box (C4, C5, C16)", async ({ page }) => {
+  const errors = await open(page);
+  const short = THREE.mockups[1].code;
+  const check = async (name, act, fitted) => {
+    await page.evaluate(([n, code]) => document.querySelector("#designer").session.setCode(n, code), [name, short]);
+    await settled(page);
+    await setView(page, { zoom: 1, x: 0, y: 0 });
+    const r = await changeAnd(page, name, LONG, act);
+    expect(r.during, `${act}: the measuring is pending`).toEqual(r.before);
+    const s = await settled(page);
+    const after = s.frames.find((f) => f.name === name);
+    expect(after.w, act).toBeGreaterThan(r.before.w * 1.5);
+    expect(s.view, act).not.toEqual(r.view);
+    expectFitted(s, fitted(s));
+  };
+  const only = (name) => (s) => [s.frames.find((f) => f.name === name)];
+  // The active mockup's frame (the editor), then an inactive one (a read-only mockup).
+  await check("Inbox", 'c.reveal("Inbox")', only("Inbox"));
+  await check("Settings", 'c.reveal("Settings")', only("Settings"));
+  await check("Inbox", "c.fit()", (s) => s.frames);
+  await check("Inbox", "c.fitSelection()", only("Inbox"));
+  // Another measuring takes the pending one's place; a rename keeps the fit on its mockup.
+  await check("Inbox", 'c.reveal("Inbox"); c.setAttribute("appearance", "light")', only("Inbox"));
+  await check("Settings", 'c.reveal("Settings"); d.session.renameMockup("Settings", "Options"); d.session.renameMockup("Options", "Settings")', only("Settings"));
+
+  // An element selected but not rendered yet: the fit ends on the element, not on its mockup.
+  await page.evaluate((code) => document.querySelector("#designer").session.setCode("Inbox", code), short);
+  await settled(page);
+  await changeAnd(page, "Inbox", LONG, 'd.session.select([d.session.tree("Inbox").nodes.find((n) => n.name === "Button").id]); c.fitSelection()');
+  let s = await settled(page);
+  const button = await page.evaluate(() => {
+    const d = document.querySelector("#designer");
+    const vp = d.canvas.shadowRoot.querySelector(".mkd-canvas").getBoundingClientRect();
+    const r = d.shadowRoot.querySelector("mockitdown-editor").shadowRoot.querySelector('[data-el="Button"]').getBoundingClientRect();
+    return { x: (r.left + r.right) / 2 - vp.left, y: (r.top + r.bottom) / 2 - vp.top };
+  });
+  near(button.x, s.vp.w / 2, 2);
+  near(button.y, s.vp.h / 2, 2);
+  await page.evaluate(() => document.querySelector("#designer").session.select([]));
+
+  // Hidden (Code mode), no frame can be measured: the fit is made once the canvas is shown again.
+  await page.evaluate(() => {
+    const d = document.querySelector("#designer");
+    d.mode = "code";
+    d.canvas.reveal("Inbox");
+  });
+  await expect(page.locator(`${D} mockitdown-canvas`)).toBeHidden();
+  await page.evaluate(() => {
+    document.querySelector("#designer").mode = "design";
+  });
+  s = await settled(page);
+  expectFitted(s, only("Inbox")(s));
+  expect(errors).toEqual([]);
+});
+
+test("TC-1: a view set after a fit is kept when the frames are measured (C16)", async ({ page }) => {
+  const errors = await open(page);
+  const short = THREE.mockups[1].code;
+  const view = { zoom: 0.75, x: 30, y: 20 };
+  for (const [act, want] of [
+    [`c.reveal("Inbox"); c.view = ${JSON.stringify(view)}`, () => view],
+    // Set to what the fit gave: still the user's view, not the fit's.
+    ['c.reveal("Inbox"); c.view = c.view', (r) => r.view],
+    // The fitted mockup is gone before it is measured.
+    ['c.reveal("Inbox"); d.session.deleteMockup("Inbox")', (r) => r.view],
+  ]) {
+    await page.evaluate((code) => document.querySelector("#designer").session.setCode("Inbox", code), short);
+    await settled(page);
+    const r = await changeAnd(page, "Inbox", LONG, act);
+    expect((await settled(page)).view, act).toEqual(want(r));
+  }
+  // Nor is the view moved under a drag (the middle button held) that the fit was made in.
+  await page.evaluate((code) => document.querySelector("#designer").session.setCode("Settings", code), short);
+  let s = await settled(page);
+  const p = at(s, 0.5, 0.5);
+  await page.mouse.move(p.x, p.y);
+  await page.mouse.down({ button: "middle" });
+  const held = await changeAnd(page, "Settings", LONG, 'c.reveal("Settings")');
+  s = await settled(page);
+  expect(s.frames.find((f) => f.name === "Settings").w).toBeGreaterThan(held.before.w);
+  expect(s.view).toEqual(held.view);
+  await page.mouse.up({ button: "middle" });
+  // Without a fit a measuring leaves the view alone.
+  await page.evaluate((code) => document.querySelector("#designer").session.setCode("Settings", code), short);
+  await settled(page);
+  await setView(page, view);
+  await changeAnd(page, "Settings", LONG, "");
+  expect((await settled(page)).view).toEqual(view);
+  expect(errors).toEqual([]);
+});
+
 test("TC-1: scroll, space-drag, middle-drag and the minimap pan in all four directions (C6, C7)", async ({ page }) => {
   const errors = await open(page);
   const canvas = page.locator(`${D} mockitdown-canvas`);

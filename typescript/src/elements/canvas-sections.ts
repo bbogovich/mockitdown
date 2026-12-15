@@ -180,6 +180,11 @@ export class CanvasSections {
     }
   }
 
+  /** Whether a section is being moved or resized. */
+  get dragging(): boolean {
+    return this.#drag !== null;
+  }
+
   /** The drag ends: one `moveSection` or `resizeSection`, one undo step; a cancelled drag puts everything back. */
   #onUp(e: PointerEvent, cancelled: boolean): void {
     const d = this.#drag;
