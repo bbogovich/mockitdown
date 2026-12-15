@@ -179,7 +179,7 @@ R-PACK-027 | requirements | active | 0.23.1 r7 | PACK.5 | Palm OS pack
 R-PACK-028 | requirements | active | 0.25.5 r8 | PACK.5 | Windows CE (Pocket PC) pack
 R-PACK-029 | requirements | active | 0.23.1 r7 | PACK.5 | BlackBerry pack
 R-PACK-030 | requirements | active | 0.19.17 r2 | PACK.1 | User guide: installation and defined terms
-R-PACK-031 | requirements | active | 0.25.4 r4 | PACK.5 | Period-faithful examples in system packs
+R-PACK-031 | requirements | active | 0.25.8 r5 | PACK.5 | Period-faithful examples in system packs
 R-PACK-032 | requirements | active | 0.23.1 r2 | PACK.5 | NLS faithful to the 1968 demonstration
 R-PACK-033 | requirements | active | 0.23.1 r3 | PACK.5 | SGI IRIX pack
 R-PACK-034 | requirements | active | 0.24.1 r4 | PACK.5 | Salesforce Lightning Design System 2 pack
