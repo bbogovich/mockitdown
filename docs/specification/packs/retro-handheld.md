@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.16
+spec_version: 0.25.17
 status: draft
 updated: 2026-12-14
 page_id: PACK.5
@@ -1893,7 +1893,7 @@ any difference in the issue as a finding (fixed in the same issue, or a follow-u
 differ from WinUI's, which the `fluent` pack draws. It extends `base`, not `fluent`: the component names and nearly all rules
 differ.
 
-Built in two issues: the pack with `fluent-web-teams-tab`, then the other examples and the shared ones.
+Built in two issues: the pack with `fluent-web-teams-tab` (#174), then the Office add-in, the administration page and the shared examples looked at in light, dark and wide letters (#175).
 
 **R-PACK-042.TC-1 — The pack, automated**
 
@@ -1912,6 +1912,16 @@ The gallery's Examples tab for the pack lists `fluent-web-teams-tab`, `fluent-we
 and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
 renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
 
+Automated in `typescript/tests/browser/fluent-web.spec.mjs` ("TC-2", twice: the fonts of the machine and wide letters):
+the order, no diagnostic, every figure in the pack and its primary buttons in the brand fill, no text cut and no
+scrolling in the three own examples, the Office add-in's Word title bar and mark, ribbon, the sheet 24 points below the
+ribbon on the canvas and the task pane from the ribbon to the window's foot and edge, the administration page's drawer,
+breadcrumb, two message bars, toolbar and five users with their presence, every example's text at AA (the contrast
+helper, nothing skipped) and nothing fetched; and in `python/tests/test_fluent_web.py` (`test_own_examples`,
+`test_office_page_on_its_canvas`, `test_shared_views_readable_in_dark`, `test_site_page_and_roadmap`): each own
+example's parts and clean render in both appearances, the rules behind them, and the example site page with the first
+two.
+
 **R-PACK-042.TC-M1 — The pack looks like the original**
 
 Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
@@ -1924,7 +1934,7 @@ citing the clause).
 |---|---|
 | C1 | The pack `fluent-web` MUST imitate Microsoft's Fluent UI React v9, the web form of Fluent 2, with `framework` naming it, `version` "9", and the import modules `FluentWeb`, `FluentUIReact` and `FluentReactComponents` (`FluentUI` stays the `fluent` pack's), listed in the Web group. |
 | C2 | Its default device MUST be `desktop` with chrome `browser`; `phone` MUST use chrome `ios`. |
-| C3 | Its tokens MUST be Fluent UI's web light and web dark themes (neutral, brand and status colours, radii of 2, 4, 6 and 8 points, the six shadows, the type ramp with a 14-point body in the Segoe UI stack), taken from `@fluentui/tokens`; the modifier `.theme(.teams)` on the screen (or `FluentProvider(theme: .teams)`) MUST switch to the Teams light or dark theme, its brand ramp and its neutrals, as tokens `teams-*` the stylesheet puts in place of the web ones. A pack-wide contrast of WCAG 2.2 AA (4.5:1 for text, 3:1 for large text) MUST hold in light and dark, except where the kit itself falls short, which the implementation page then records (Fluent's dark red text on the dark surface, 4.2:1; the away presence's yellow in light and the busy presence's red in dark, below 3:1 though told apart by their icons' shapes); the colours the kit does not set (annotation callouts, a chart's text on its slices, the Office applications' colours) MUST be chosen to keep AA. |
+| C3 | Its tokens MUST be Fluent UI's web light and web dark themes (neutral, brand and status colours, radii of 2, 4, 6 and 8 points, the six shadows, the type ramp with a 14-point body in the Segoe UI stack), taken from `@fluentui/tokens`; the modifier `.theme(.teams)` on the screen (or `FluentProvider(theme: .teams)`) MUST switch to the Teams light or dark theme, its brand ramp and its neutrals, as tokens `teams-*` the stylesheet puts in place of the web ones. A pack-wide contrast of WCAG 2.2 AA (4.5:1 for text, 3:1 for large text) MUST hold in light and dark, except where the kit itself falls short, which the implementation page then records (Fluent's dark red text on the dark surface, 4.2:1; the away presence's yellow in light and the busy presence's red in dark, below 3:1 though told apart by their icons' shapes); the colours the kit does not set (annotation callouts, a chart's text on its slices, the Office applications' colours, and in the shared views the kit has no component for, a calendar's selected day heading and a stat's fall, drawn in the brand's text colour and the palette's red text) MUST be chosen to keep AA. |
 | C4 | The pack MUST offer the kit's components under their own names over existing roles, at least: `FluentProvider`, `Button` (primary, outline, subtle, transparent; small, medium, large), `CompoundButton`, `SplitButton`, `MenuButton`, `ToggleButton`, `Toolbar`, `ToolbarButton`, `Input`, `SearchBox`, `Textarea`, `Field`, `Combobox`, `Dropdown`, `Option`, `Checkbox`, `RadioGroup`, `Radio`, `Switch`, `Slider`, `SpinButton`, `DatePicker`, `TagPicker`, `Tag`, `InteractionTag`, `Avatar`, `AvatarGroup`, `Persona`, `PresenceBadge`, `Badge`, `CounterBadge`, `Card`, `CardHeader`, `CardFooter`, `DataGrid`, `Table`, `List`, `Tree`, `TreeItem`, `Accordion`, `AccordionItem`, `TabList`, `Tab`, `Nav`, `NavItem`, `NavDrawer`, `Drawer`, `Breadcrumb`, `Dialog`, `Popover`, `TeachingPopover`, `Menu`, `MenuItem`, `MessageBar`, `Toast`, `Tooltip`, `ProgressBar`, `Spinner`, `Skeleton`, `Divider`, `Link`, `Image`, `Rating`, `Carousel`, and the surfaces `TeamsShell` (the Teams application's rail and title bar), `OfficeShell` (an Office application's ribbon and document) and `TaskPane`; each whose generic sample would show nothing of its job MUST have a `sample`; it MAY add more of the kit's names (`ToolbarDivider`, `TagPickerInput`, `CardPreview`, `NavCategory`, `NavSectionHeader`, `MenuDivider`, `MenuGroupHeader`, `CarouselSlide`, the typography presets `Display` to `Caption2`) and, for the hosts, `RailItem`, `ChannelHeader` and `Page` (the document inside `OfficeShell`); a `Persona` MUST show an avatar of its own name with its `presence:` (the list item role draws `avatar: true` as the initials of the item's title). |
 | C5 | The icons the core vocabulary and the pack's examples name MUST be Fluent System Icons (regular and filled), copied unchanged from its package under its licence (MIT, SRC-31#licences) and drawn as masks coloured by the stylesheet, through a partial generated from the files and a record of each file's path in the package and SHA-256; the pack's own names (Fluent's, such as `people_team` or `chat_filled`) MUST resolve to the same files, and a person's presence MUST be drawn by Fluent's presence icons; a core name the set has no icon for MUST keep the shared glyph. The copied files MUST keep their licence text beside them, both packages MUST carry it, and nothing MUST be fetched at run time (ADR-16.D4). |
 | C6 | `TeamsShell` and `OfficeShell` MUST draw the application's mark (Teams; Word, Excel or PowerPoint), drawn anew in the pack's stylesheet, and the pack MUST declare a `trademarks` notice naming Microsoft, Fluent, Teams, Office and the applications whose marks it draws. |
@@ -2582,6 +2592,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.17 | 2026-12-14 | as built (#175): C3 the shared calendar's selected day and a stat's fall chosen for AA (brand text colour, palette red); TC-2 names its tests |
 | 0.25.16 | 2026-12-14 | as built (#174): C3 FluentProvider(theme:) too, the teams-* tokens, the kit's shortfalls named, own colours chosen for AA; C4 more of the kit's names, RailItem, ChannelHeader, Page, a Persona's avatar of its own name; C5 the generated partial and SOURCES.json, Fluent's names, presence icons; C6 the marks drawn anew; TC-1 names its tests and V1 |
 | 0.25.15 | 2026-12-14 | as built (#173): C1 UIKit selects catalyst only alone, listed after appkit-classic as a toolkit; C2 idioms drawn as swiftui's desktop and tablet forms inside the device's frame, data-idiom, an unknown idiom warns, no watch/vision/tv; C3 iPad column titles at 15 points, toggles as check boxes, UIPickerView a pop-up, fit draws the Mac idiom; C4 UIBarButtonItem, UIAction and UIKit's style names; C5 NSToolbar written first, consumed, warns with content; C7 lineage classes, notice extended, catalyst-ipad-idiom case, 3:1 text; TC-1 and TC-2 name their tests |
 | 0.25.14 | 2026-12-14 | as built (#172): the running desktop and the mimics; C13 grouped forms as System Settings, C14 labelled pop-ups, labelsHidden, check boxes and struct rows, C15 readable text; TC-2 names its tests |
@@ -2636,6 +2647,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.16 | 2026-12-14 | as built (#174): C3 FluentProvider(theme:) too, the teams-* tokens, the kit's shortfalls named, own colours chosen for AA; C4 more of the kit's names, RailItem, ChannelHeader, Page, a Persona's avatar of its own name; C5 the generated partial and SOURCES.json, Fluent's names, presence icons; C6 the marks drawn anew; TC-1 names its tests and V1 |
 | 0.25.15 | 2026-12-14 | as built (#173): C1 UIKit selects catalyst only alone, listed after appkit-classic as a toolkit; C2 idioms drawn as swiftui's desktop and tablet forms inside the device's frame, data-idiom, an unknown idiom warns, no watch/vision/tv; C3 iPad column titles at 15 points, toggles as check boxes, UIPickerView a pop-up, fit draws the Mac idiom; C4 UIBarButtonItem, UIAction and UIKit's style names; C5 NSToolbar written first, consumed, warns with content; C7 lineage classes, notice extended, catalyst-ipad-idiom case, 3:1 text; TC-1 and TC-2 name their tests |
 | 0.25.14 | 2026-12-14 | as built (#172): the running desktop and the mimics; C13 grouped forms as System Settings, C14 labelled pop-ups, labelsHidden, check boxes and struct rows, C15 readable text; TC-2 names its tests |
 | 0.25.13 | 2026-12-14 | as built (#171): the pack with appkit-desktop — C2, C3, C5, C6, C9, C10 as built (title bar 28 and unified 52 points, the selected toolbar item's fill, the 24-point menu bar, the accent and selection blues, sortColumn:, selectedRows:, .alternatingRows(), the sheet's grabber only at fit, the 260-point alert, the mac-desktop.css partial shared with swiftui); C11 and C12 discovered: the desktop's elements under swiftui's names with Window, WindowToolbar, NSBrowserColumn, NSBrowserCell, and the three imports selecting the pack; TC-1 |
