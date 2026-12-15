@@ -1,8 +1,8 @@
 ---
 title: Packs
-impl_version: 0.3.167
+impl_version: 0.3.169
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: IMPL.PACKS
 ---
 
@@ -1554,7 +1554,7 @@ Four `pack.json` keys, read by both registries and inherited (R-PACK-002.C12 to 
 
 | Key | Catalyst's value | Read by |
 |---|---|---|
-| `idioms`, `idiom` | `{"mac": "desktop", "pad": "tablet"}`, `"mac"` | `screen_idiom` / `screenIdiom` (`render/__init__`, `render/index`) reads the root view's `idiom` attribute (the pack modifier `.userInterfaceIdiom(.pad)`; `idiom` is a common parameter in `roles.json`), an unknown one warns (code `modifier`) and gives the default; `render_screen` sets `renderer.device` to the idiom's form, writes `data-idiom` on the window and `data-device` (the form drawn) on the frame, while size and chrome stay the device's |
+| `idioms`, `idiom`, `formIdioms` | `{"mac": "desktop", "pad": "tablet"}`, `"mac"`; Ionic's `{"ios": null, "md": null}`, `"ios"`, `{"phone-android": "md", "desktop": "md", "wide": "md"}` | `screen_idiom` / `screenIdiom` (`render/__init__`, `render/index`) reads the root view's `idiom` attribute, else the default `formIdioms` names for the device, else `idiom` (the pack modifier `.userInterfaceIdiom(.pad)`; `idiom` is a common parameter in `roles.json`), an unknown one warns (code `modifier`) and gives the default; `render_screen` sets `renderer.device` to the idiom's form, writes `data-idiom` on the window and `data-device` (the form drawn) on the frame, while size and chrome stay the device's; an idiom mapped to `null` (read as `""`) draws at the device's own form; a child's `formIdioms` adds to its parent's (#176) |
 | `variantNames` | UIKit's style names → swiftui's (`filled` → `borderedProminent`, `gray`/`tinted` → `bordered`, `roundedRect` → `roundedBorder`, `inline` → `graphical`, `wheels` → `wheel`, `actionSheet` → `action-sheet`) | `Renderer.view` renames `attrs["variant"]` before the role handler |
 | `windowToolbar` | `"NSToolbar"` | `window_views` / `windowViews`: when the first of several views is that element it is consumed and the title bar may unify (`titlebar_mode`); otherwise no toolbar row, and the navigation bar stays inside the window; content inside it warns (code `chrome`) |
 
@@ -1584,6 +1584,11 @@ Every icon and logo drawn for the pack; it has [its own page](atlassian.md).
 ## Fluent UI React — `shared/packs/fluent-web/` (R-PACK-042)
 
 Fluent UI's own tokens and Fluent System Icons, copied unchanged under MIT; it has [its own page](fluent-web.md).
+
+## Ionic — `shared/packs/ionic/` (R-PACK-043)
+
+One source in Ionic's iOS and Material modes, chosen by the device form through `formIdioms`; Ionicons copied unchanged
+under MIT; it has [its own page](ionic.md).
 
 ## The contract tests — `tests/test_packs.py`
 
@@ -1674,3 +1679,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.165 | 2026-12-14 | `appkit-classic`: `appkit-running`, `appkit-mail`, `appkit-xcode`, `appkit-settings`; grouped forms as System Settings, the pane icons, labelled pop-ups, `.labelsHidden()`, check boxes, struct rows, readable tertiary text; the clock's two spaces kept (R-PACK-040, #172) |
 | 0.3.166 | 2026-12-14 | Mac Catalyst: the `catalyst` pack in the Mac and the iPad idiom, `idioms`, `idiom`, `variantNames`, `windowToolbar`, `sizes` `null`, lineage classes on the figure, `import UIKit` as a fallback; swiftui's text under the menu bar (R-PACK-041, R-PACK-002, R-PACK-003, R-EVAL-011, #173) |
 | 0.3.167 | 2026-12-14 | Fluent UI React: the `fluent-web` pack, on [its own page](fluent-web.md) (R-PACK-042, #174) |
+| 0.3.169 | 2026-12-15 | Ionic: the `ionic` pack in its two modes, on [its own page](ionic.md); `formIdioms` and an idiom drawn at the device's own form (R-PACK-043, R-PACK-002, #176) |

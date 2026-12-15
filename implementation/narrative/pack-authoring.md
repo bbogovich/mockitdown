@@ -1,8 +1,8 @@
 ---
 title: Pack authoring guide
-impl_version: 0.3.161
+impl_version: 0.3.169
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: IMPL.PACKAUTH
 ---
 
@@ -42,7 +42,8 @@ set to `null` drops a form the parent offers.
 
 A pack whose screens may be drawn as another form inside the same frame (Mac Catalyst's Mac and iPad idioms)
 names them in `idioms` (`{"mac": "desktop", "pad": "tablet"}`) with the default in `idiom`, and a modifier setting
-the attribute `idiom` on the root view; `variantNames` renames the variants its element names are written with
+the attribute `idiom` on the root view (an idiom mapped to `null` draws at the device's own form, and `formIdioms`
+chooses an idiom per device form, as Ionic's `{"phone-android": "md"}` does); `variantNames` renames the variants its element names are written with
 (`{"UIButton": {"filled": "borderedProminent"}}`); `windowToolbar` names the element which, written first,
 unifies the macOS title bar with the toolbar (R-PACK-002.C12 to C14). A child's figures carry its parent's class
 too, so its `pack.css` holds only what it adds (R-PACK-003.C7).
@@ -194,3 +195,4 @@ The trademark lists of `test_pack_registry.py` are separate on purpose: each log
 | 0.3.154 | 2026-12-14 | Where a built-in pack is listed: `tools/pack_groups.py` (#165) |
 | 0.3.161 | 2026-12-14 | A pack's own device forms, `darkForms` and `formVariants` (R-DEV-011, #168) |
 | 0.3.166 | 2026-12-14 | `idioms`, `idiom`, `variantNames`, `windowToolbar`, a size `null`; the figure's lineage classes (#173) |
+| 0.3.169 | 2026-12-15 | `formIdioms` and an idiom drawn at the device's own form (#176) |

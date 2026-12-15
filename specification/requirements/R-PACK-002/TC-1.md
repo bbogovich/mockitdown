@@ -16,6 +16,9 @@ sizes (V1).
 `data-device` the form drawn) and an unknown idiom warns and draws the default (C12); a child's `variantNames` entry
 replaces its parent's and renames the written variant (C13); the title bar unifies only when the screen begins with
 the `windowToolbar` element (C14). Catalyst's own use: `python/tests/test_catalyst.py`.
+`PackJsonKeyTests.test_form_idioms`: an idiom mapped to `null` draws at the device's own form, `formIdioms` chooses
+the idiom per form and is inherited and extended, and the root's modifier still overrides it (C12). Ionic's own use:
+`python/tests/test_ionic.py`.
 `TrademarkTests.test_the_key_is_read_and_inherited` (and `typescript/tests/unit/packs.test.ts`, "the trademarks
 notice is read …"): a pack's own `trademarks` is read, a child declaring none takes its parent's, a child declaring
 one keeps its own, and `base` has none (C1, C11).

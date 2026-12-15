@@ -2,8 +2,8 @@
 id: R-PACK-043
 title: Ionic pack
 status: active
-version: 0.25.0
-rev: 0
+version: 0.25.18
+rev: 1
 page: PACK.5
 slot: reqs
 order: 17
@@ -12,7 +12,8 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-DEV-001]
-hash: a8b3c11039ac
+hash: b4dd4db6baeb
+refs: [ADR-16, R-PACK-018, R-WEB-004]
 ---
 
 C1: The pack `ionic` MUST imitate the Ionic Framework 9 in both its modes, with `framework` naming it, `version` "9", and the import modules `Ionic`, `IonicReact`, `IonicAngular` and `IonicVue`, listed in the Mobile group.

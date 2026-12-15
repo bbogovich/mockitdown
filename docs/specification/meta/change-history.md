@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.18 | 2026-12-15 | `PACK.1`, `PACK.5` | as built (#176): R-PACK-002 formIdioms and an idiom drawn at the device's own form; R-PACK-043 TC-1 names its tests |
 | 0.25.17 | 2026-12-14 | `PACK.5` | R-PACK-042 as built (#175): C3 the shared calendar's selected day and a stat's fall chosen for AA; TC-2 names its tests |
 | 0.25.16 | 2026-12-14 | `PACK.5` | As built (#174): the fluent-web pack's Teams theme, the kit's contrast shortfalls, its further names and hosts, a Persona's avatar, the icon partial and the marks (R-PACK-042); the list item's status in the role catalogue (REF.2) |
 | 0.25.15 | 2026-12-14 | `LANG.2`, `PACK.1`, `PACK.5` | As built (#173): the catalyst pack's idioms, UIKit names, NSToolbar and examples (R-PACK-041); the pack.json keys idioms, idiom, variantNames, windowToolbar and a null size (R-PACK-002); a figure's lineage classes (R-PACK-003); import UIKit as a fallback (R-EVAL-011) |

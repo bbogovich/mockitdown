@@ -1,8 +1,8 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.17
+spec_version: 0.25.18
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: PACK.5
 ---
 
@@ -2076,14 +2076,17 @@ Built in two issues: the pack with both `ionic-tabs-*` examples, then `ionic-spl
 
 **R-PACK-043.TC-1 — The pack, automated**
 
-1. `IonicPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
-   and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
-   WCAG 2.2 AA in light and dark where a clause asks it.
+1. `python/tests/test_ionic.py` `IonicPackTests` and `IonicIconTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+   and samples, and the notice its clauses name; text on each surface has the contrast of
+   WCAG 2.2 AA in light and dark where a clause asks it, Ionic's own shortfalls named and still short; the Ionicons are the
+   package's files byte for byte (SHA-256), outline in the iOS mode and sharp in the Material mode, with their licence.
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
    every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Mobile group directly after `android` (R-PACK-008.TC-1), the
    example site has its page, and the roadmap page no longer lists it.
-3. Browser test, light and dark: `ionic-tabs-ios` shows the parts its clause names, in the pack's tokens, requests nothing from
-   the network and does not overflow; the conformance case `ionic-tabs-ios` exists and both variants match it.
+3. Browser test `typescript/tests/browser/ionic.spec.mjs`, light and dark: `ionic-tabs-ios` shows the parts its clause names, in the pack's tokens, requests nothing from
+   the network and does not overflow, and so does `ionic-tabs-md` in the Material mode; the text of the elements and of
+   both examples keeps its contrast; the conformance cases `ionic-tabs-ios` and `ionic-tabs-md` exist and both variants
+   match them.
 4. Browser test: one source at `phone` and `phone-android` draws the differences C9 names, and `.mode(_:)` overrides the
    form.
 
@@ -2592,6 +2595,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.18 | 2026-12-15 | as built (#176): TC-1 names its tests, the icon checks, the Material example and both conformance cases |
 | 0.25.17 | 2026-12-14 | as built (#175): C3 the shared calendar's selected day and a stat's fall chosen for AA (brand text colour, palette red); TC-2 names its tests |
 | 0.25.16 | 2026-12-14 | as built (#174): C3 FluentProvider(theme:) too, the teams-* tokens, the kit's shortfalls named, own colours chosen for AA; C4 more of the kit's names, RailItem, ChannelHeader, Page, a Persona's avatar of its own name; C5 the generated partial and SOURCES.json, Fluent's names, presence icons; C6 the marks drawn anew; TC-1 names its tests and V1 |
 | 0.25.15 | 2026-12-14 | as built (#173): C1 UIKit selects catalyst only alone, listed after appkit-classic as a toolkit; C2 idioms drawn as swiftui's desktop and tablet forms inside the device's frame, data-idiom, an unknown idiom warns, no watch/vision/tv; C3 iPad column titles at 15 points, toggles as check boxes, UIPickerView a pop-up, fit draws the Mac idiom; C4 UIBarButtonItem, UIAction and UIKit's style names; C5 NSToolbar written first, consumed, warns with content; C7 lineage classes, notice extended, catalyst-ipad-idiom case, 3:1 text; TC-1 and TC-2 name their tests |
@@ -2600,7 +2604,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.25.8 | 2026-12-14 | as built (#162): the dither keeps the picture's tone, its levels evenly spaced or not, and draws a level unmixed |
 | 0.25.5 | 2026-12-14 | as built (#159): the room beside the command bar's names gives way, and a button too wide for its column ends in an ellipsis (C7, C8) |
 | 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
-| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack |
+| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
@@ -2647,6 +2651,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.17 | 2026-12-14 | as built (#175): C3 the shared calendar's selected day and a stat's fall chosen for AA (brand text colour, palette red); TC-2 names its tests |
 | 0.25.16 | 2026-12-14 | as built (#174): C3 FluentProvider(theme:) too, the teams-* tokens, the kit's shortfalls named, own colours chosen for AA; C4 more of the kit's names, RailItem, ChannelHeader, Page, a Persona's avatar of its own name; C5 the generated partial and SOURCES.json, Fluent's names, presence icons; C6 the marks drawn anew; TC-1 names its tests and V1 |
 | 0.25.15 | 2026-12-14 | as built (#173): C1 UIKit selects catalyst only alone, listed after appkit-classic as a toolkit; C2 idioms drawn as swiftui's desktop and tablet forms inside the device's frame, data-idiom, an unknown idiom warns, no watch/vision/tv; C3 iPad column titles at 15 points, toggles as check boxes, UIPickerView a pop-up, fit draws the Mac idiom; C4 UIBarButtonItem, UIAction and UIKit's style names; C5 NSToolbar written first, consumed, warns with content; C7 lineage classes, notice extended, catalyst-ipad-idiom case, 3:1 text; TC-1 and TC-2 name their tests |
 | 0.25.14 | 2026-12-14 | as built (#172): the running desktop and the mimics; C13 grouped forms as System Settings, C14 labelled pop-ups, labelsHidden, check boxes and struct rows, C15 readable text; TC-2 names its tests |
@@ -2654,7 +2659,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.25.8 | 2026-12-14 | as built (#162): the dither keeps the picture's tone, its levels evenly spaced or not, and draws a level unmixed |
 | 0.25.5 | 2026-12-14 | as built (#159): the room beside the command bar's names gives way, and a button too wide for its column ends in an ellipsis (C7, C8) |
 | 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
-| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack |
+| 0.25.0 | 2026-12-14 | New R-PACK-046: Flutter pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |

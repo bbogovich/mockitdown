@@ -150,7 +150,7 @@ R-MDX-004 | requirements | active | 0.12.10 r2 | MDX.1 | Per-page CSS delivery
 R-MDX-005 | requirements | active | 0.12.10 r1 | MDX.1 | Build log and strict mode
 R-MDX-006 | requirements | active | 0.12.10 r3 | MDX.1 | Compatibility with instant navigation
 R-PACK-001 | requirements | active | 0.12.10 r2 | PACK.1 | Pack directory layout and lookup
-R-PACK-002 | requirements | active | 0.25.15 r5 | PACK.1 | pack.json keys
+R-PACK-002 | requirements | active | 0.25.18 r6 | PACK.1 | pack.json keys
 R-PACK-003 | requirements | active | 0.25.15 r3 | PACK.1 | Pack inheritance
 R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection
@@ -191,7 +191,7 @@ R-PACK-039 | requirements | active | 0.23.23 r3 | PACK.5 | Sun NeWS pack
 R-PACK-040 | requirements | active | 0.25.14 r2 | PACK.5 | Classic AppKit pack
 R-PACK-041 | requirements | active | 0.25.15 r1 | PACK.5 | Mac Catalyst pack
 R-PACK-042 | requirements | active | 0.25.17 r2 | PACK.5 | Fluent UI React v9 pack
-R-PACK-043 | requirements | active | 0.25.0 r0 | PACK.5 | Ionic pack
+R-PACK-043 | requirements | active | 0.25.18 r1 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.25.0 r0 | PACK.5 | Chakra UI v3 pack
 R-PACK-045 | requirements | active | 0.25.0 r0 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.0 r0 | PACK.5 | Flutter pack
