@@ -96,9 +96,9 @@ Alert("Delete the album?", message: "This cannot be undone.", actions: {
 
   for (const wide of [false, true]) {
     test(`TC-2: a sheet's content in ${pack} keeps 24 from its edges, its list rows reach them${wide ? ", in wider letters" : ""} (R-PACK-008 C44)`, async ({ page }) => {
-      if (wide) await wideLetters(page);
+      if (wide) await wideLetters(page, "Roboto");
       await open(page, `#pack=${pack}`);
-      if (wide) await wideLettersLoaded(page);
+      if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
       const IN = [24, 24], EDGE = [0, 0];
       await draw(page, pack, "light", `Text("Screen")
 Sheet("New task", message: "It is added to Today.", actions: { Button("Add") }) {

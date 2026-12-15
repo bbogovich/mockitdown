@@ -7,6 +7,7 @@ import { expect, test } from "@playwright/test";
 import { loadSharedAssets, render, stylesheet } from "../../dist/node.js";
 import { inspectMockups } from "./geometry.mjs";
 import { open, PATTERNS, renderPack } from "./gallery-helpers.mjs";
+import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
 
 loadSharedAssets();
 
@@ -277,18 +278,48 @@ test("TC-1.4: at watch, WatchFace has two layouts, the large time and the infogr
   }
 });
 
-test("TC-1.4: at watch, a long title takes the row under the time and ends in an ellipsis beside the back button only when it must (C2)", async ({ page }) => {
-  const src = (title, back) => `NavigationStack${back ? "(back: true)" : ""} {\n  List { Text("Item") }.navigationTitle("${title}")\n}`;
-  const read = async (s) => { await show(page, [fig(s)]); return watchParts(page, { title: ".mkd-chrome__title", back: ".mkd-navbar__back", time: ".mkd-chrome__time" }); };
-  let g = await read(src("Evening ferry times", false));
-  expect(g.title[0].overflows).toBe(false);                              // the whole row is the title's
-  expect(g.title[0].w).toBeGreaterThan(126);
-  g = await read(src("Evening ferry times from the old harbour", true));
-  expect(g.title[0].overflows).toBe(true);
-  expect(g.title[0].left).toBeGreaterThanOrEqual(g.back[0].right + 4);
-  expect(g.title[0].top).toBeGreaterThanOrEqual(g.time[0].bottom - 1);
-  expect(Math.abs(g.title[0].right - g.time[0].right)).toBeLessThan(1);
-});
+// The titles are cut from one long title by the width its letters have on this machine, so each case is the one it says in
+// any font (#192); the second run draws them in a Linux reader's letters (R-WEB-005.C7).
+for (const wide of [false, true]) {
+  test(`TC-1.4: at watch, a long title takes the row under the time and ends in an ellipsis beside the back button only when it must${wide ? ", in a Linux reader's wider letters" : ""} (C2)`, async ({ page }) => {
+    const LONG = "Evening ferry times from the old harbour to the outer islands";
+    const read = async (title, back) => {
+      await show(page, [fig(`NavigationStack${back ? "(back: true)" : ""} {\n  List { Text("Item") }.navigationTitle("${title}")\n}`)]);
+      const g = await watchParts(page, { title: ".mkd-chrome__title", back: ".mkd-navbar__back", time: ".mkd-chrome__time" });
+      const text = await page.locator(".mkd-chrome__title").evaluate((e) => {
+        const range = document.createRange();
+        const width = (n) => { range.setStart(e.firstChild, 0); range.setEnd(e.firstChild, n); return range.getBoundingClientRect().width; };
+        const cs = getComputedStyle(e);
+        return { widths: [...e.textContent].map((_, i) => width(i + 1)), cut: [cs.overflowX, cs.textOverflow, cs.whiteSpace] };
+      });
+      return { title: g.title[0], back: g.back[0], time: g.time[0], ...text };
+    };
+    if (wide) await wideLetters(page, "SF Compact Rounded");              // the family the watch's status row names first
+    await page.goto("about:blank");                                       // setContent alone opens no page, which the letters need
+    if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
+
+    const alone = await read(LONG, false);
+    const beside = await read(LONG, true);
+    for (const g of [alone, beside]) {
+      expect(g.title.overflows).toBe(true);                              // too long for either row: an ellipsis
+      expect(g.cut).toEqual(["hidden", "ellipsis", "nowrap"]);
+      expect(g.title.top).toBeGreaterThanOrEqual(g.time.bottom - 1);
+      expect(Math.abs(g.title.right - g.time.right)).toBeLessThan(1);
+    }
+    expect(alone.title.w).toBeGreaterThan(170);                          // the whole row is the title's
+    expect(beside.title.left).toBeGreaterThanOrEqual(beside.back.right + 4);
+    expect(beside.title.w).toBeGreaterThan(130);                         // and all of it beside the button
+
+    /** The longest start of the title whose letters take at most `room` points. */
+    const within = (room) => LONG.slice(0, alone.widths.filter((w) => w <= room).length).trim();
+    const fitsAlone = within(alone.title.w - 2);
+    const fitsBeside = within(beside.title.w - 2);
+    expect(fitsAlone.length).toBeGreaterThan(fitsBeside.length);
+    expect((await read(fitsAlone, false)).title.overflows, fitsAlone).toBe(false);
+    expect((await read(fitsAlone, true)).title.overflows, fitsAlone).toBe(true);
+    expect((await read(fitsBeside, true)).title.overflows, fitsBeside).toBe(false);
+  });
+}
 
 test("TC-2.1: watchOS chrome draws the time and the title under it inside the 208 × 248 box, the case and crown outside it, nothing fetched (C2)", async ({ page }) => {
   for (const width of [700, 240]) {
