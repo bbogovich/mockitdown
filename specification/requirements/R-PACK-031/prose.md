@@ -15,13 +15,24 @@ figure carries (C10), the same markup in both renderers; the filter's levels com
 palette is grey only, to the grey of each pixel in its four greys. The gallery and the
 index tests read `variants` and `omit` through one pure module, `typescript/pages/patterns.js` (C6).
 
-**As built (#156).** Each channel is dithered by its own step (C12). Until then all three were dithered by the
+**As built (#156).** Each channel is dithered by its own step. Until then all three were dithered by the
 step of the channel with the most levels, so in `news` (5 red, 9 green and 5 blue levels) red and blue got half
 the pattern they needed and their gradients showed bands; `amiga`, `cde`, `gsos`, `riscos` and `win95` were
-affected too. The step treats a channel's levels as evenly spaced: where they are not (`win95`'s 0, 128, 160, 166,
-192, 255), the mix is even but the tone is not exact. Each channel is reduced by itself, so a picture can show a
-mix of channel levels that is not itself one of the palette's colours, unless the palette holds every
-combination, as `news`'s does.
+affected too. Each channel is reduced by itself, so a picture can show a mix of channel levels that is not itself
+one of the palette's colours, unless the palette holds every combination, as `news`'s does.
+
+**As built (#162).** The dither keeps the picture's tone (C12). Until then the step between `n` levels,
+`1 / (n − 1)`, was added to a range split into `n` equal parts, and uneven levels were treated as even, so the mean
+of a flat area was off by up to 24 of 255 in `win1` and 83 in `win95`'s green, and a tone between `win95`'s 166
+and 192 could be drawn with 128. Now each channel's tone is spread first, so that its levels lie at the starts of
+equal parts, in a straight line between two levels: 144 in `win95`'s reds is half 128 and half 160, 163 half 160
+and half 166. The spread is a table of the tone (C13): two entries for evenly spaced levels (`win1`), 16 for
+levels on multiples of 17 (`gsos`, `riscos`), and one per byte where a level lies between two unequal gaps off any
+coarser grid (`win95`, `cde`), which makes those packs' filters about 3 KB longer. The levels themselves were
+written to four decimals and truncated by Chromium, so `win95`'s silver `#c0c0c0` came out as `#bfbfbf`; they are
+now written to read back exactly. The 4 × 4 tile has 16 thresholds, so a mix is one of 17 proportions and the
+mean lies within half a sixteenth of the gap; where a channel has more than 16 levels (`cde`) a part is narrower
+than 16 bytes and the proportions coarser.
 
 **Rationale.** SRC-23 asks that calendars, chats and the other shared examples be "degraded" to the
 system, and that all examples be faithful to the original. ADR-25 chose pack-level period rules over a

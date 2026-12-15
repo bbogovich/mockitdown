@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: Period palette, icons and imagery
-verifies: [C1, C2, C3, C4, C5, C8, C9, C10, C11, C12]
+verifies: [C1, C2, C3, C4, C5, C8, C9, C10, C11, C12, C13]
 ---
 
 Automated, written by the issue that builds the mechanism (#106) and grown by each pack issue:
@@ -16,18 +16,21 @@ Automated, written by the issue that builds the mechanism (#106) and grown by ea
    `Image(systemName: "gear")` alone renders the text "Settings"; an icon-only Button renders its label
    as text (C2, C8, C9). A picture renders as a `span.mkd-picture` and an avatar picture as its initials
    (`placeholder`), through a 1-bit filter with levels `0 1` (`dither-1bit`), through `win1`'s filter with
-   levels `0 0.3333 0.6667 1` in both appearances (`dither-palette`), through a filter that first takes the
+   levels `0 0.334 0.667 1` and the spread `0 0.753` in both appearances (`dither-palette`), through a filter that first takes the
    picture's grey for a palette of the four greys (`period-d`, `dither-palette`), or unchanged (`photo`), and the
    pack token `--mkd-imagery` names the filter (C3, C10, C11). The same assertions in
    `typescript/tests/unit/period.test.ts`, with the same expected values; the conformance cases
    `period-win1-icons`, `period-win1-imagery` and `period-win1-controls` hold the markup both renderers
-   produce. What the filter adds to each channel, read from its markup (`DitherAmplitudeTests`, and the same in
-   the unit tests): for a palette of 2 red, 4 green and 3 blue levels the Bayer tile scaled by 1, 1/3 and 1/2
-   about its middle, with weight 1 and offset −1/2; for every shipped dithering pack, light and dark, `1 / (n − 1)`
-   per channel, its middle at 0, with the scaling only in `amiga`, `cde`, `gsos`, `news`, `riscos` and `win95`;
-   for the same number of levels in every channel, for greys and for `dither-1bit` the whole filter as it was with
-   one weight for all; for a channel of one level no scaling of its own (C12). It failed before #156 for those six
-   packs.
+   produce. The dither read back from its markup as Chromium draws it
+   (`DitherToneTests`, and the same in the unit tests): the spread table linear between its entries and truncated,
+   the tile's thresholds added, the discrete part and its level truncated. For every shipped dithering pack, light
+   and dark, every level is drawn unmixed and the mean of every tone's 16 pixels is within a sixteenth of the gap
+   between the two levels around it plus 2 for `win1`, `win95` and `news`, an eighth plus 2 for the others; for
+   `win95`'s reds 144 is half 128 and half 160 and 163 half 160 and half 166; for even levels the spread is two
+   entries; for a 1-bit dither the grey is spread from black to white over the two levels; a channel of one level
+   always shows it (C12); the table has 2 entries for even levels, 52 for 0, 128, 192, 255 and 256 for levels a few
+   bytes apart, and every byte written as a level reads back as itself, truncated or rounded (C13). It failed before
+   #162: the functions did not exist, and the old filter's means were off by up to 24 (`win1`) and 83 (`win95`).
 2. `typescript/tests/browser/period.spec.mjs`: for every pack declaring a period with a list palette, each
    example its Examples tab shows and every element sample, rendered light and dark: every computed
    `color` (of an element holding text), `background-color`, gradient stop, `border-*-color`,
@@ -44,3 +47,8 @@ Automated, written by the issue that builds the mechanism (#106) and grown by ea
    patches, 64 values of each channel, screenshot; the pixels show exactly the channel's levels, and in every
    channel more than three quarters of the values are drawn as a mix of two levels (C12). Before #156 it was 45 %
    of `news`'s reds and 31 % of `amiga`'s.
+5. The same browser test, in `win1` (even levels), `win95` (uneven) and `news` (nearly even): a picture of every
+   tone of each channel, 0 to 255, as 8 × 8 patches (the other channels 0), screenshot; every pixel is one of the
+   channel's levels, a tone that is a level is drawn as that level alone, and every patch's mean is within a
+   sixteenth of the gap between the two levels around its tone plus 2 (C12). It failed before #162 in all three: the
+   means were off by up to 24 of 255 in `win1`, 83 in `win95` and 21 in `news`.

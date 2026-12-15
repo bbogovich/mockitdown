@@ -2,8 +2,8 @@
 id: R-PACK-031
 title: Period-faithful examples in system packs
 status: active
-version: 0.25.4
-rev: 4
+version: 0.25.8
+rev: 5
 page: PACK.5
 slot: reqs
 order: 999
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-25, ADR-16]
 requires: [R-PACK-008, R-WEB-004]
-hash: 6fca46398a7b
+hash: 90eb2c7ef390
 refs: [ADR-16, ADR-25, R-PACK-008]
 pins: [specification@0.24.6]
 ---
@@ -29,4 +29,5 @@ C8: A pack's `pack.json` MAY declare `glyphs`, its own icons (name → SVG marku
 C9: Where `iconFallback` is `"text"`, the renderer MUST leave out an icon that stands beside a visible label (the title of a Label or Button, a field's icons, a tab's or an option's label) and MUST draw any other icon as a `span.mkd-icon--text` holding its text: the label of an icon-only Button or Label, else the element's `accessibilityLabel`, else the text the shared icon table's `text` map gives the icon's glyph, else the glyph's name in words.
 C10: The renderer MUST mark the figure of a pack with a `period` with `data-period="true"` and `data-imagery`, and for a dither MUST place in the figure an SVG filter for each appearance it renders (`mkd-imagery-<pack>-<appearance>`: an ordered 4 × 4 dither reducing each colour channel to the levels of that appearance's palette; for `dither-1bit`, the grey picture reduced to the palette's darkest and lightest colours; for a palette of greys only, the grey picture reduced to its greys), named by the pack token `--mkd-imagery`, through which the base stylesheet draws every picture of the frame.
 C11: With `imagery: "placeholder"` the renderer MUST draw a picture as a `span.mkd-picture` holding a `span.mkd-picture__label` (the image's alt text, else its name) and an avatar's picture as the avatar's initials.
-C12: The picture filter of C10 MUST dither each colour channel by the step between that channel's own levels, `1 / (n − 1)` of the full range for a channel of `n` levels, centred on the picture's value, so that a channel with few levels is mixed as fully as one with many; the levels, evenly spaced or not, each take an equal share of the channel's range, and a channel of one level shows that level.
+C12: The picture filter of C10 MUST keep the picture's tone in each colour channel, its levels evenly spaced or not: the channel's tone is first spread so that its `n` levels lie at the starts of `n` equal parts of the byte range, in a straight line between two levels; the 4 × 4 Bayer threshold, below one part's width (`floor(255 / n)` of 255), is added; and the level of the part the sum falls in is drawn. A flat tone between two levels is thus a mix of those two whose mean lies within a sixteenth of the gap between them plus 2 (of 255), within an eighth plus 2 for a channel of more than 16 levels; a tone that is itself a level is drawn as that level alone; a 1-bit dither spreads the picture's grey from black to white over its two levels; and a channel of one level shows that level.
+C13: The picture filter of C10 MUST write the spread of C12 as a table of the coarsest of the byte spacings 255, 85, 51, 17, 15, 5, 3 and 1 that a browser's byte table, linear between its entries and truncated, reads back within 1 of the straight line at every byte and exactly at every level, and MUST write each value, a level or a table entry, as thousandths just above the byte it stands for (0 and 255 exactly), so that a byte table that truncates (Chromium) or rounds gives back that byte.

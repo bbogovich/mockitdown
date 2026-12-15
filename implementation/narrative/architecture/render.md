@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.158
+impl_version: 0.3.159
 status: draft
 updated: 2026-12-14
 page_id: IMPL.REND
@@ -337,20 +337,25 @@ the figure and, for a dither, an `svg.mkd-imagery` holding `filter#mkd-imagery-<
 each appearance rendered (`auto` both); `token_css` adds the token `--mkd-imagery: url(#…)` per appearance,
 and the base stylesheet draws `.mkd-frame img` of such a figure with `filter: var(--mkd-imagery)`.
 
-A filter is an ordered dither: a 4 × 4 Bayer tile (`feImage` of a data-URI SVG, `feTile`) added to the
-picture with weight `1 / (n − 1)` and offset `−1 / (2(n − 1))` (`feComposite arithmetic`), then each
-channel reduced by a `discrete` transfer to the palette's levels (`dither-1bit` first greys the picture and uses the darkest and lightest palette colours), then cut to
-the picture's own alpha. `win1`'s levels are `0 0.3333 0.6667 1` on each channel. Numbers are written with
-at most four decimals, rounded half away from zero, the same in both variants.
+A filter is an ordered dither that keeps the picture's tone (R-PACK-031.C12, C13, #162). For each channel of `n`
+levels: a `table` transfer (`result="spread"`) spreads the picture's tone so that the levels lie at the starts of
+`n` equal parts of the byte range, part `k` at `ceil(255 k / n)`, in a straight line between two levels; a 4 × 4
+Bayer tile (`feImage` of a data-URI SVG, `feTile`) holds per channel the thresholds `floor(w × (v + ½) / 16)`, `w =
+floor(255 / n)` one part's width, and is added to the spread (`feComposite arithmetic`, `k2 = k3 = 1`, exact on
+bytes); a `discrete` transfer draws the level of the part the sum falls in; the result is cut to the picture's own
+alpha. A tone that is a level lies at the start of its part and is drawn alone; a tone between two levels is a mix
+of both in the proportion that keeps it. `dither-1bit` first greys the picture and spreads it from 0 to 255 over
+the darkest and lightest palette colours; a palette of greys only greys it and spreads it over its greys.
 
-`n` is the number of levels of a channel. The sum has one weight for all three, so where the channels'
-numbers differ (`amiga`, `cde`, `gsos`, `news`, `riscos`, `win95`) it takes that of the channel with the fewest
-levels above one, the largest step, and `_steps` (`stepsOf`) first scales the tile per channel with one
-`feColorMatrix` (`result="steps"`): `r × tile + (1 − r) / 2`, `r` the channel's step over the largest. The middle
-grey stays where it is, so the sum's offset is right for every channel; the values stay within 0 to 1 and the
-tile is opaque, so nothing is clamped between the primitives and no premultiplied alpha comes in. In `news`, `r`
-is `1 0.5 1` and the weight `0.25`. A channel with one level shows it whatever is added and is not scaled. With
-the same number of levels in every channel there is no such matrix.
+`_spread` (`spread`) chooses the table: the coarsest of the byte spacings `GRIDS` (255, 85, 51, 17, 15, 5, 3, 1)
+whose entries, read back as Chromium reads a byte table (linear between entries, `255 × value` truncated;
+`_read`, `readTable`), fall within 1 of the straight line at every byte and on the byte at every level. Even
+levels take 2 entries (`win1`'s `0 0.753`), levels on multiples of 17 take 16 (`gsos`, `riscos`), `win31`'s 0,
+128, 192, 255 take 52, and levels a few bytes apart between unequal gaps (`win95`'s 160 and 166, `cde`) take 256,
+about 3 KB more per filter. Every value is written by `milli` and `_fraction` as thousandths just above the byte it
+stands for (0 and 1 exactly): `win1`'s levels are `0 0.334 0.667 1`, and a byte table that truncates (Chromium) or
+rounds gives back the byte. Until #162 the levels were written to four decimals and `0.7529` came back as 191, not
+192. All of it is integer arithmetic, so both variants write the same filter.
 
 ## Style builder — `render/style.py`
 
@@ -396,3 +401,4 @@ the same number of levels in every channel there is no such matrix.
 | 0.3.152 | 2026-12-14 | Picture filters dither each channel by its own step: `_steps`, `stepsOf` (R-PACK-031.C12, #156) |
 | 0.3.157 | 2026-12-14 | A shape is drawn at its frame's length below the 8-point minimum (R-REND-014.C9, #160) |
 | 0.3.158 | 2026-12-14 | The children of a `Group` stand as the stack's own, layered in a `ZStack` (R-REND-014.C10, #161) |
+| 0.3.159 | 2026-12-14 | Picture filters keep the picture's tone: the spread table (`_spread`, `spread`), per-channel tile thresholds and levels written to read back exactly; `_steps`, `stepsOf`, `num` and `BAYER_URI` gone (R-PACK-031.C12, C13, #162) |

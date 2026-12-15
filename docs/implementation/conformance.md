@@ -1,6 +1,6 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.152
+impl_version: 0.3.159
 status: draft
 updated: 2026-12-14
 page_id: IMPL.CONF
@@ -175,3 +175,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.151 | 2026-12-14 | `shape-frame-zstack`, `shape-frame-one-axis`; `pack-perq-own-2` regenerated, its wire without inline `flex` (826 cases) (#157) |
 | 0.3.152 | 2026-12-14 | 36 cases of `amiga`, `cde`, `gsos`, `news`, `riscos` and `win95` regenerated, their picture filters dithering each channel by its own step (826 cases) (#156) |
 | 0.3.152 | 2026-12-14 | Audit: the areas without a case count (`gen_conformance.py --list` counts them); the `period-` area; `OPTION_KEYS` in `conformance_cases/model.py` |
+| 0.3.159 | 2026-12-14 | 118 cases of every dithering pack regenerated, their picture filters keeping the picture's tone (826 cases) (#162) |

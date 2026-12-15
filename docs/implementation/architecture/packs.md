@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.157
+impl_version: 0.3.159
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -196,7 +196,7 @@ pack, shared patterns included:
 sixteen EGA colours (dark uses four of them), twelve pixel glyphs (the message-box `hand`,
 `exclamation`, `question` and `asterisk`; `calendar`, `clock`, `calculator`, `paint`; Paint's `pencil`,
 `rectangle` and `oval`; the MS-DOS Executive's iconic window, `executive`, #109) that also replace its old `icons` aliases, the text fallback and a palette dither. The filter (`render/period.py`
-`filter_svg`, `period.ts` `filterSvg`) reduces each channel to the palette's levels, dithered by the channel's own step ([Rendering](render.md), #156);
+`filter_svg`, `period.ts` `filterSvg`) reduces each channel to the palette's levels, its tone kept whether the levels are evenly spaced or not ([Rendering](render.md), #156, #162);
 for `dither-1bit`, and
 for a palette whose colours are all greys (`nextstep`, #116), it first takes the picture's grey through an
 `feColorMatrix`, so a grey screen never shows a coloured pixel.
@@ -1397,8 +1397,7 @@ Traps: shared controls have the same look as the toolkit's items, except that a 
 R-PACK-031.C5 asks for. A closed window needs `isolation: isolate`, or its picture covers the windows over it. The core dims what a
 terminal prints (`.mkd-code__out`) and indents its lines, so `Terminal` sets both back; after an empty last line, as a program
 leaves it, its cursor stands at the edge. The circles of `news-terminal` stand in the middle of a `ZStack` that fills the window. The period
-filter's dither has the amplitude of the channel with most levels (green, nine), so the five levels of red and blue are
-dithered at half their step; this is the filter's own behaviour for every palette of unequal levels.
+filter dithers each channel by its own levels (five red, nine green, five blue; #156, #162).
 
 Compared in Chromium, light and dark, with the capture and the manuals; the differences are on #150 and #151.
 `python/examples/site/docs/retro/news.md` shows the desktop and the running applications. The gallery shows `news-desktop` (also the
@@ -1493,3 +1492,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.154 | 2026-12-14 | A pack's place in the menus is listed in `tools/pack_groups.py` (#165) |
 | 0.3.156 | 2026-12-14 | `swiftui`: a stepper and a title too wide for their card stay inside it; `wince`: the room beside the command bar's names gives way and a button ends in an ellipsis; `win95`: a desktop icon's wider name (#159) |
 | 0.3.157 | 2026-12-14 | Thin lines drawn as their code says (R-REND-014.C9): the paint pictures of `mac-classic`, `geos`, `gsos`, `amiga`, `win31`, `win95`, `winxp` and the `macos9` movie; the page dots of `swiftui-ipad-desktop` 7 points instead of 8 (#160) |
+| 0.3.159 | 2026-12-14 | Pictures in every dithering pack keep their tone, evenly spaced levels or not; `win95`'s silver drawn as `#c0c0c0` (#162) |

@@ -2,9 +2,9 @@
 requirement: R-PACK-031
 title: Period-faithful examples in system packs
 status: implemented
-version: 0.24.5
+version: 0.25.8
 date: 2026-12-14
-issue: 156
+issue: 162
 ---
 
 # R-PACK-031 — Period-faithful examples in system packs
@@ -13,6 +13,7 @@ issue: 156
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.25.8 | 2026-12-14 | implemented | #162 | C12, C13 (#162): filter_svg/filterSvg spread each channel's tone with a table transfer (the coarsest grid of _spread/spread that reads back within 1, and exactly at the levels) so that its levels start equal parts, add per-channel tile thresholds below one part's width, and write levels and entries as thousandths just above their byte; the mean tone is kept for even and uneven levels and a level is drawn unmixed; the conformance cases of every dithering pack regenerated | [Rendering](../narrative/architecture/render.md), [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.24.5 | 2026-12-14 | implemented | #156 | C12 (#156): filter_svg/filterSvg scale the Bayer tile per channel with one feColorMatrix where the palette's channels have different numbers of levels (amiga, cde, gsos, news, riscos, win95); other filters unchanged | [Rendering](../narrative/architecture/render.md), [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.19.25 | 2026-11-29 | implemented | #123 | vista declares its period (#123): truecolor, own icons for the core icons it maps, text fallback, photo; option-button segmented controls, an Aero check-box switch, a plain shared search field (the shell's search boxes keep their magnifier) and a centred notification-balloon toast, framed messages and avatars; every shared example shown without variant or omission; no operating-system pack is pending any longer | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.19.25 | 2026-11-29 | implemented | #122 | winxp declares its period (#122): truecolor, own icons for the core icons it maps, text fallback, photo; option-button segmented controls, a Luna check-box switch, a plain search field and a centred notification-balloon toast, framed messages and avatars; every shared example shown without variant or omission | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
