@@ -1,0 +1,16 @@
+// fluent-web own elements: Accordion, AccordionItem, Avatar, AvatarGroup, Badge, Body1, Body1Strong, Body2, Breadcrumb, Button, Caption1, Caption2
+VStack(alignment: .leading, spacing: 12) {
+  Accordion { AccordionItem("Timetable", expanded: true) { Text("Departures every 35 minutes.") }; AccordionItem("Fares") { Text("Single, return and season tickets.") } }
+  AccordionItem("Timetable", expanded: true) { Text("Departures every 35 minutes.") }
+  Avatar("Ana Lima", presence: .available)
+  AvatarGroup(overflow: 3) { Avatar("Ana Lima"); Avatar("Ben Okafor"); Avatar("Chen Wu") }
+  Badge("New", appearance: .tint, color: .success)
+  Body1("Content")
+  Body1Strong("Content")
+  Body2("Content")
+  Breadcrumb(["Harbour Ops", "Ferry tracker", "Crossings"])
+  Button("Save", appearance: .primary)
+  Caption1("Content")
+  Caption2("Content")
+}
+.padding()

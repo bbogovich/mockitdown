@@ -1,0 +1,16 @@
+// fluent-web own elements: NavItem, NavSectionHeader, OfficeShell, Option, Page, Persona, Popover, PresenceBadge, ProgressBar, Radio, RadioGroup, RailItem
+VStack(alignment: .leading, spacing: 12) {
+  NavItem("Label")
+  NavSectionHeader("Content")
+  OfficeShell("Ferry timetable.docx", app: .word, ribbon: { TabList(selectedValue: "Home") { Tab("File"); Tab("Home"); Tab("Insert"); Tab("Layout") }; Toolbar { ToolbarButton("Paste", icon: "clipboard_paste"); ToolbarDivider(); ToolbarButton("Bold", icon: "text_bold"); ToolbarButton("Italic", icon: "text_italic") } }) { Page { Text("Winter timetable").font(.title2); Text("Crossings leave every 35 minutes from 06:30.") } }.frame(width: 640, height: 340)
+  Option("Content")
+  Page { Text("Winter timetable").font(.title2); Text("Crossings leave every 35 minutes from 06:30.") }
+  Persona("Ana Lima", secondaryText: "Captain · Available", presence: .available)
+  Popover { Text("Pier 2 closes at 22:00").font(.subtitle2); Text("Late crossings leave from pier 1.") }
+  PresenceBadge(status: .available)
+  ProgressBar(value: 0.6)
+  Radio("Label")
+  RadioGroup("Ticket", value: "Return") { Radio("Single"); Radio("Return"); Radio("Season") }
+  RailItem("Chat", icon: "chat_filled", selected: true)
+}
+.padding()

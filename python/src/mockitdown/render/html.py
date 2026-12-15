@@ -255,6 +255,8 @@ class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
                 return self.picture(src, img, "mkd-thumb")
             return f'<span class="mkd-thumb mkd-thumb--missing">{self.icon("photo")}</span>'
         av = v.attr("avatar")
+        if av is True:  # an avatar of the item's own name (a Persona, R-PACK-042.C4)
+            av = v.attr("title", "label", "text", "primary") or ""
         if av:
             return self.avatar_html(_fmt(av) if not isinstance(av, ViewList) else "", None, v)
         return ""

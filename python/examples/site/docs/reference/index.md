@@ -46,6 +46,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 | [PrimeVue · Aura](prime.md) | PrimeVue 4 / PrimeNG 18+ / PrimeReact (styled mode) · Aura theme preset PrimeVue 4 · @primeuix/themes Aura | `PrimeVue`, `PrimeNG`, `PrimeReact`, `Prime` | 221 |
 | [Salesforce Lightning](slds.md) | Salesforce Lightning Design System 2 · Cosmos theme (approximated) 2 | `SLDS`, `Lightning` | 172 |
 | [Atlassian](atlassian.md) | Atlassian Design System · Atlaskit, visual refresh (approximated) visual refresh | `Atlassian`, `Atlaskit` | 164 |
+| [Fluent UI React](fluent-web.md) | Fluent UI React v9 · Fluent 2 for the web 9 | `FluentWeb`, `FluentUIReact`, `FluentReactComponents` | 197 |
 
 ## Mobile
 

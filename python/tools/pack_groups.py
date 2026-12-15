@@ -17,7 +17,7 @@ _DESKTOP = {"fluent": MODERN_SYSTEM, "appkit-classic": MODERN_SYSTEM, "catalyst"
 
 #: UI toolkits and design systems of the web.
 WEB = ("mui", "angular-material", "sapui5", "bootstrap", "shadcn", "antd", "tailwind", "carbon", "primer", "vuetify",
-       "prime", "slds", "atlassian")
+       "prime", "slds", "atlassian", "fluent-web")
 
 _MOBILE = {"swiftui": MODERN_SYSTEM, "android": MODERN_SYSTEM, "newton": PERIOD_SYSTEM, "palm": PERIOD_SYSTEM,
            "wince": PERIOD_SYSTEM, "blackberry": PERIOD_SYSTEM}

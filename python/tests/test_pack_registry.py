@@ -353,7 +353,7 @@ class CoreVocabularyTests(unittest.TestCase):
 LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
 LOGO_CSS = re.compile(r"Amiga[- ]key|--mkd-[a-z-]+-logo\b", re.I)
 #: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
-DRAWS_A_LOGO = {"amiga", "android", "appkit-classic", "aqua", "atlassian", "beos", "blackberry", "cde", "fluent", "gem", "geos", "gsos", "gtk", "irix", "kde-plasma", "lisa", "mac-classic", "macos9", "newton", "nextstep",
+DRAWS_A_LOGO = {"amiga", "android", "appkit-classic", "aqua", "atlassian", "beos", "blackberry", "cde", "fluent", "fluent-web", "gem", "geos", "gsos", "gtk", "irix", "kde-plasma", "lisa", "mac-classic", "macos9", "newton", "nextstep",
                 "palm", "riscos", "slds", "swiftui", "visi-on", "vista", "win31", "win95", "wince", "winxp"}
 #: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
 #: operating-system packs whose logos the follow-up issues draw (#109–#128).
@@ -393,6 +393,8 @@ NOTICES = {
              "the Microsoft group of companies.",
     "fluent": ("Microsoft, Windows, the Windows logo, Windows 11, File Explorer, Microsoft Edge, Outlook, Word, Excel, "
                "PowerPoint, OneNote, OneDrive and Microsoft Store are trademarks of the Microsoft group of companies."),
+    "fluent-web": ("Microsoft, Fluent, Microsoft Teams, Microsoft 365, Office, Word, Excel, PowerPoint and their logos are "
+                   "trademarks of the Microsoft group of companies."),
     "slds": "Salesforce, the Salesforce logo, Lightning and Salesforce Lightning Design System are trademarks of "
             "Salesforce, Inc.",
     "swiftui": ("Apple, the Apple logo, App Store, Apple Music, Apple TV, FaceTime, Finder, iMessage, iPad, iPadOS, iPhone, "

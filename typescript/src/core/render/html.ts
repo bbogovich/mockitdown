@@ -261,7 +261,8 @@ export class Renderer {
       if (src) return this.picture(src, img, "mkd-thumb");
       return `<span class="mkd-thumb mkd-thumb--missing">${this.icon("photo")}</span>`;
     }
-    const av = at(v, "avatar");
+    let av = at(v, "avatar");
+    if (av === true) av = at(v, "title", "label", "text", "primary") ?? ""; // an avatar of the item's own name (a Persona, R-PACK-042.C4)
     if (pyBool(av)) return this.avatarHtml(!(av instanceof ViewList) ? fmt(av) : "", null, v);
     return "";
   }

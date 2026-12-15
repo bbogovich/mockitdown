@@ -1,0 +1,16 @@
+// fluent-web own elements: Link, List, ListItem, Menu, MenuButton, MenuDivider, MenuGroupHeader, MenuItem, MessageBar, Nav, NavCategory, NavDrawer
+VStack(alignment: .leading, spacing: 12) {
+  Link("Open the timetable")
+  List { ListItem("Tern", subtitle: "220 seats"); ListItem("Gannet", subtitle: "180 seats"); ListItem("Puffin", subtitle: "96 seats") }
+  ListItem("Title")
+  Menu("Sort by", open: true) { MenuItem("Departure", icon: "clock"); MenuItem("Vessel", icon: "vehicle_ship"); MenuDivider(); MenuItem("Delete", icon: "delete") }
+  MenuButton("Sort by", icon: "arrow_sort")
+  MenuDivider()
+  MenuGroupHeader("Content")
+  MenuItem("New crossing", icon: "add", secondaryContent: "Ctrl+N")
+  MessageBar("Delays", message: "Two crossings leave late this morning.", intent: .warning, actions: { Button("View") })
+  Nav { NavItem("Dashboard", icon: "board", selected: true); NavItem("Crossings", icon: "vehicle_ship"); NavSectionHeader("Settings"); NavItem("Piers", icon: "location") }
+  NavCategory("Reports", icon: "data_bar_vertical", expanded: true) { NavItem("Daily"); NavItem("Monthly") }
+  NavDrawer { NavItem("Home", icon: "home", selected: true); NavItem("Crossings", icon: "vehicle_ship"); NavItem("Reports", icon: "data_bar_vertical") }
+}
+.padding()

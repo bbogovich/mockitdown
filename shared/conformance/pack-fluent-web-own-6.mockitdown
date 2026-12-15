@@ -1,0 +1,16 @@
+// fluent-web own elements: Rating, SearchBox, Skeleton, Slider, SpinButton, Spinner, SplitButton, Subtitle1, Subtitle2, Switch, Tab, TabList
+VStack(alignment: .leading, spacing: 12) {
+  Rating(value: 4)
+  SearchBox(placeholder: "Search crossings")
+  Skeleton(lines: 3, avatar: true)
+  Slider(value: 40, min: 0, max: 100)
+  SpinButton("Passengers", value: 120)
+  Spinner(label: "Loading crossings")
+  SplitButton("Reply", appearance: .primary, icon: "arrow_reply")
+  Subtitle1("Content")
+  Subtitle2("Content")
+  Switch("Show cancelled crossings", checked: true)
+  TabView { Tab("Inbox") { Text("Inbox content") }; Tab("Archive") { Text("Archive content") } }
+  TabList(selectedValue: "Files") { Tab("Posts"); Tab("Files"); Tab("Ferry tracker") }
+}
+.padding()

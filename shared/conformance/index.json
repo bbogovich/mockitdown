@@ -601,6 +601,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-fluent-web",
+      "area": "pack"
+    },
+    {
       "name": "pack-gem",
       "area": "pack"
     },
@@ -1182,6 +1186,38 @@
     },
     {
       "name": "pack-fluent-own-12",
+      "area": "pack"
+    },
+    {
+      "name": "pack-fluent-web-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-fluent-web-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-fluent-web-own-3",
+      "area": "pack"
+    },
+    {
+      "name": "pack-fluent-web-own-4",
+      "area": "pack"
+    },
+    {
+      "name": "pack-fluent-web-own-5",
+      "area": "pack"
+    },
+    {
+      "name": "pack-fluent-web-own-6",
+      "area": "pack"
+    },
+    {
+      "name": "pack-fluent-web-own-7",
+      "area": "pack"
+    },
+    {
+      "name": "pack-fluent-web-own-8",
       "area": "pack"
     },
     {
@@ -2239,6 +2275,10 @@
     {
       "name": "atlassian-board",
       "area": "atlassian"
+    },
+    {
+      "name": "fluent-web-teams-tab",
+      "area": "fluent"
     },
     {
       "name": "cde-screen",

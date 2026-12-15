@@ -1,0 +1,75 @@
+// Microsoft Teams: a project tab in a channel. The title bar and the app bar (Teams selected), the team's channels, the
+// channel's header with its tabs, and the tab's app: a toolbar, a message bar and a data grid of crossings whose captains
+// show their presence.
+TeamsShell(search: "Search", avatar: "Ana Lima", rail: {
+  RailItem("Activity", icon: "alert", badge: 3)
+  RailItem("Chat", icon: "chat", badge: 1)
+  RailItem("Teams", icon: "people_team_filled", selected: true)
+  RailItem("Calendar", icon: "calendar")
+  RailItem("Calls", icon: "call")
+  RailItem("OneDrive", icon: "cloud")
+  RailItem("Apps", icon: "apps")
+}) {
+  HStack(alignment: .stretch, spacing: 0) {
+    VStack(alignment: .stretch, spacing: 4) {
+      HStack {
+        Subtitle1("Teams")
+        Spacer()
+        ToolbarButton("Filter", icon: "filter")
+        ToolbarButton("More", icon: "more_horizontal")
+      }
+      Tree {
+        TreeItem("Harbour Ops", expanded: true) {
+          TreeItem("General")
+          TreeItem("Crossings", selected: true)
+          TreeItem("Pier maintenance")
+        }
+        TreeItem("Ticket office", expanded: true) {
+          TreeItem("General")
+          TreeItem("Fares")
+        }
+        TreeItem("Crew rota")
+      }
+      Spacer()
+    }
+    .padding(12)
+    .frame(width: 260)
+    VStack(alignment: .stretch, spacing: 0) {
+      ChannelHeader("Crossings", team: "Harbour Ops", actions: {
+        Button("Meet", icon: "video", appearance: .outline, size: .small)
+        ToolbarButton("Channel info", icon: "info")
+        ToolbarButton("More", icon: "more_horizontal")
+      }) {
+        TabList(selectedValue: "Crossing tracker") {
+          Tab("Posts")
+          Tab("Files")
+          Tab("Crossing tracker")
+        }
+        ToolbarButton("Add a tab", icon: "add")
+      }
+      VStack(alignment: .stretch, spacing: 12) {
+        Toolbar {
+          Button("New crossing", icon: "add", appearance: .primary)
+          ToolbarButton("Export", icon: "arrow_export", iconOnly: false)
+          ToolbarButton("Filter", icon: "filter")
+          Spacer()
+          SearchBox(placeholder: "Search crossings").frame(width: 220)
+        }
+        MessageBar("Two crossings leave late this morning", message: "The 08:15 and the 09:30 wait for the tide.", intent: .warning, actions: { Button("Notify passengers") })
+        DataGrid(columns: ["Crossing", "Vessel", "Captain", "Departs", "Status"], selectionMode: .multiselect, selectedRows: [1], sortColumn: "Departs") {
+          TableRow { Text("Ilha Verde"); Text("Tern"); Persona("Ana Lima", presence: .available); Text("07:40"); Badge("On time", appearance: .tint, color: .success) }
+          TableRow { Text("Cais Novo"); Text("Gannet"); Persona("Ben Okafor", presence: .busy); Text("08:15"); Badge("Delayed", appearance: .tint, color: .warning) }
+          TableRow { Text("Ponta Sul"); Text("Puffin"); Persona("Chen Wu", presence: .away); Text("09:30"); Badge("Delayed", appearance: .tint, color: .warning) }
+          TableRow { Text("Ilha Verde"); Text("Tern"); Persona("Dana Park", presence: .doNotDisturb); Text("10:15"); Badge("Boarding", appearance: .tint, color: .brand) }
+          TableRow { Text("Farol"); Text("Shearwater"); Persona("Eli Costa", presence: .offline); Text("11:00"); Badge("Cancelled", appearance: .tint, color: .danger) }
+          TableRow { Text("Cais Novo"); Text("Gannet"); Persona("Ana Lima", presence: .available); Text("11:45"); Badge("On time", appearance: .tint, color: .success) }
+        }
+      }
+      .padding(20)
+      Spacer()
+    }
+    .frame(maxWidth: .infinity)
+    .background(.surface)
+  }
+}
+.theme(.teams)

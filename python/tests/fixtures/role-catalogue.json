@@ -621,7 +621,8 @@
     "checked",
     "child",
     "el",
-    "lines"
+    "lines",
+    "status"
    ]
   },
   "map": {

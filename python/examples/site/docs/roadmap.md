@@ -10,7 +10,6 @@ on this site; a site can add its own the same way through the extension option
 
 | Pack | Why |
 |---|---|
-| **Fluent UI React v9 (`fluent-web`)** | Microsoft's *web* Fluent 2 differs from WinUI (density, radii, Teams/Office patterns); needed for Office add-ins and Teams apps. |
 | **Ionic (`ionic`)** | Hybrid mobile apps; its iOS and Material modes map neatly onto device forms. |
 | **Chakra UI v3 / Mantine** | Popular React kits for product teams that do not use MUI or shadcn. |
 | **Salesforce Lightning (SLDS 2), Atlassian Design System** | Platform-specific kits for teams building on those ecosystems. |

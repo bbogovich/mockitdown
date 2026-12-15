@@ -1,0 +1,16 @@
+// fluent-web own elements: DatePicker, Dialog, Display, Divider, Drawer, Dropdown, Field, FluentProvider, Image, Input, InteractionTag, LargeTitle
+VStack(alignment: .leading, spacing: 12) {
+  DatePicker("Sailing date", value: "2026-12-18")
+  Dialog("Cancel the 08:15 crossing?", message: "Passengers with tickets get a refund.", actions: { Button("Keep it"); Button("Cancel crossing", appearance: .primary) })
+  Display("Content")
+  Divider("Today")
+  Drawer("Filters") { Checkbox("Delayed only", checked: true); Checkbox("Show cancelled") }
+  Dropdown("Pier", value: "Pier 2") { Option("Pier 1"); Option("Pier 2"); Option("Pier 3") }
+  Field("Vessel", hint: "As it appears on the timetable") { Input(placeholder: "e.g. Tern") }
+  FluentProvider(theme: .teams) { Button("Join", appearance: .primary) }
+  Image().frame(width: 160, height: 96)
+  Input(placeholder: "Vessel name", contentBefore: "vehicle_ship")
+  InteractionTag("Pier 2", icon: "location", dismissible: true)
+  LargeTitle("Content")
+}
+.padding()

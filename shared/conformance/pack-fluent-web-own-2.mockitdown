@@ -1,0 +1,16 @@
+// fluent-web own elements: Card, CardFooter, CardHeader, CardPreview, Carousel, CarouselSlide, ChannelHeader, Checkbox, Combobox, CompoundButton, CounterBadge, DataGrid
+VStack(alignment: .leading, spacing: 12) {
+  Card { CardHeader("Morning crossings", description: "12 sailings · 2 delayed", image: "vehicle_ship"); Text("The 07:40 to Ilha Verde leaves from pier 2."); CardFooter { Button("Open", icon: "open"); Button("Share", icon: "share") } }
+  CardFooter { Button("Reply", icon: "arrow_reply"); Button("Share", icon: "share") }
+  CardHeader("Ferry tracker", description: "Updated 5 minutes ago", image: "board")
+  CardPreview().frame(width: 160, height: 96)
+  Carousel(selection: "2") { CarouselSlide("1") { Text("Summer timetable").font(.subtitle1) }; CarouselSlide("2") { VStack(alignment: .leading) { Text("Winter timetable").font(.subtitle1); Text("Crossings every 35 minutes from 06:30") }.padding() }; CarouselSlide("3") { Text("Fares").font(.subtitle1) } }
+  TabView { CarouselSlide("Inbox") { Text("Inbox content") }; CarouselSlide("Archive") { Text("Archive content") } }
+  ChannelHeader("Ferry tracker", team: "Harbour Ops") { TabList(selectedValue: "Crossings") { Tab("Posts"); Tab("Files"); Tab("Crossings") } }
+  Checkbox("Notify the crew", checked: true)
+  Combobox("Vessel", value: "Tern") { Option("Tern"); Option("Gannet"); Option("Puffin") }
+  CompoundButton("Join meeting", secondaryContent: "Starts in 5 minutes", icon: "video")
+  CounterBadge(count: 5)
+  DataGrid(columns: ["Crossing", "Captain", "Status"], sortColumn: "Crossing") { TableRow { Text("07:40 Ilha Verde"); Persona("Ana Lima", presence: .available); Badge("On time", appearance: .tint, color: .success) }; TableRow { Text("08:15 Cais Novo"); Persona("Ben Okafor", presence: .busy); Badge("Delayed", appearance: .tint, color: .warning) } }
+}
+.padding()

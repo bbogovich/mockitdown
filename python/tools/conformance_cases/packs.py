@@ -104,6 +104,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "kde-plasma-screen": "kde-plasma-desktop",  # R-PACK-008.C42
     "slds-record-page": "slds-record-page",  # R-PACK-034.C12
     "atlassian-board": "atlassian-board",  # R-PACK-035.C12
+    "fluent-web-teams-tab": "fluent-web-teams-tab",  # R-PACK-042.C9
     "cde-screen": "cde-desktop",  # R-PACK-008.C30
     "irix-screen": "irix-desktop",  # R-PACK-033.C12
     "appkit-desktop": "appkit-desktop",  # R-PACK-040.C10

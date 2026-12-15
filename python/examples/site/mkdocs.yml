@@ -87,6 +87,7 @@ nav:
         - PrimeVue · PrimeNG: packs/prime.md
         - Salesforce Lightning: packs/slds.md
         - Atlassian: packs/atlassian.md
+        - Fluent UI React: packs/fluent-web.md
     - Mobile:
         - SwiftUI (iOS, iPadOS, macOS): packs/swiftui.md
         - Android (Material 3): packs/android.md
@@ -154,6 +155,7 @@ nav:
           - PrimeVue · Aura: reference/prime.md
           - Salesforce Lightning: reference/slds.md
           - Atlassian: reference/atlassian.md
+          - Fluent UI React: reference/fluent-web.md
       - Mobile:
           - SwiftUI: reference/swiftui.md
           - Android · Jetpack Compose: reference/android.md

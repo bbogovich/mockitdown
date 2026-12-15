@@ -1,0 +1,16 @@
+// fluent-web own elements: Table, Tag, TagPicker, TagPickerInput, TaskPane, TeachingPopover, TeamsShell, Text, Textarea, Title1, Title2, Title3
+VStack(alignment: .leading, spacing: 12) {
+  Table(columns: ["Vessel", "Seats", "Pier"], rows: [["Tern", "220", "1"], ["Gannet", "180", "2"], ["Puffin", "96", "3"]])
+  Tag("Harbour", dismissible: true)
+  TagPicker("Crew") { Tag("Ana Lima", avatar: "Ana Lima", dismissible: true); Tag("Ben Okafor", avatar: "Ben Okafor", dismissible: true); TagPickerInput("Add a person") }
+  TagPickerInput("Content")
+  TaskPane("Crossings", icon: "vehicle_ship") { Text("Insert a crossing into the document.") ; Button("Insert", appearance: .primary) }
+  TeachingPopover("Track every crossing") { Text("Pin the tracker to see delays as they happen.") }
+  TeamsShell(search: "Search", avatar: "Ana Lima", rail: { RailItem("Activity", icon: "alert", badge: 2); RailItem("Chat", icon: "chat"); RailItem("Teams", icon: "people_team_filled", selected: true); RailItem("Calendar", icon: "calendar"); RailItem("Apps", icon: "apps") }) { Text("General").font(.subtitle1).padding() }.frame(width: 640, height: 340)
+  Text("Content")
+  Textarea(placeholder: "Add a note for the crew")
+  Title1("Content")
+  Title2("Content")
+  Title3("Content")
+}
+.padding()

@@ -39,7 +39,8 @@
     "vuetify",
     "prime",
     "slds",
-    "atlassian"
+    "atlassian",
+    "fluent-web"
    ]
   },
   {
