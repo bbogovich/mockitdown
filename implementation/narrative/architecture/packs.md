@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.163
+impl_version: 0.3.164
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -834,7 +834,8 @@ desktop and the running applications after its introduction. Tests: IT-75, IT-78
 
 `swiftui` imitates SwiftUI controls for app mockups; since #125 it also draws macOS 26, iOS 26 and iPadOS 26 themselves
 for its system examples. It declares no period (ADR-25.C2). The styles are in a partial of their own,
-`shared/packs/_partials/apple-system.css`, included at the top of `pack.css` (which is long already); every selector in
+`shared/packs/_partials/apple-system.css`, included at the top of `pack.css` (which is long already), and since #171
+the desktop's canvas, menu bar, Dock and file icons in `_partials/mac-desktop.css`, which `appkit-classic` imports too; every selector in
 it names one of the new `data-el` names or `svg[data-icon^="swiftui:"]`, so the SwiftUI elements and the shared icons
 are untouched. New tokens, light and dark: `wallpaper-shade` (transparent; a translucent navy in dark, laid over the
 same wallpaper), `dock-bg`, `dock-edge`, `dock-dot`, `sidebar-glass`, `light-close`, `light-min`, `light-max`,
@@ -1512,6 +1513,29 @@ Compared in Chromium, light and dark, with the capture and the manuals; the diff
 `python/examples/site/docs/retro/news.md` shows the desktop and the running applications. The gallery shows `news-desktop` (also the
 conformance case `news-screen`), `news-running`, `news-backgammon` and `news-terminal`. Tests: IT-91.
 
+## Classic AppKit, macOS 14 Sonoma — `shared/packs/appkit-classic/` (R-PACK-040)
+
+`appkit-classic` draws Mac applications built with AppKit as macOS 14 Sonoma draws them, before Liquid Glass (macOS 13
+to 15 differ from it in details only); `swiftui` draws macOS 26. It declares no period (R-PACK-031.C1) and stands in
+the Desktop group after `fluent` (`python/tools/pack_groups.py`). `import AppKit`, `Cocoa` and `AppKitClassic` select
+it; `AppKit` left `neutral_modules` in `shared/language/vocabulary.json` (R-EVAL-011.C3). The core vocabulary keeps
+its SwiftUI names, so a SwiftUI mockup shows Sonoma's controls here.
+
+| Part | Elements | How it is drawn |
+|---|---|---|
+| Tokens | — | macOS 14's system colours, light and dark with the same keys: the accent `#007aff` / `#0a84ff`, the selection `#0063e1` / `#0059d1`, content `#ffffff` / `#1e1e1e`, windows `#ececec` / `#323232`; `control-h` 22, `font-size` 13, Sonoma's text styles (Large Title 26 … Body 13); translucent `sidebar-bg`, `menu-bg`, `popover-bg`, `hud-bg`, `menubar-*`, `dock-*`; `--mkd-mac-wallpaper`, rolling hills drawn as SVG (an evening blue in dark) |
+| The window | `macos` chrome, `NSWindow`, `Window` (`.inactive()` → state `inactive`), `NSToolbar`, `WindowToolbar`, `NSToolbarItem` | a 28-point title bar with the title centred (also under the R-DEV-009 menu bar); a first `NSToolbar` unifies with it into one 52-point bar (`[data-titlebar]`), the lights over a leading source list; toolbar items plain icons, the selected one a faint rounded fill; a hairline below; 10-point corners and the large shadow |
+| Lists | `NSSourceList`, `NSOutlineView`, `NSOutlineItem`, `NSTableView` (`sortColumn:`, `selectedRows:`, `.variant(.alternating)` / `.alternatingRows()`), `NSTableColumn`, `NSTableRow`, `NSBrowser`, `NSBrowserColumn`, `NSBrowserCell` | the source list on the sidebar material with grey section titles, accent-tinted icons and a rounded grey selection; the outline's chevrons and 16-point levels; the table's rules select `th`/`td` so they outweigh base's; 24-point rows, the sort chevron the header's `::before`, the selection blue with white text and rounded ends; a table in a window fills its pane on the content background |
+| Controls | `NSButton` (push, default, help, disclosure, gradient, bevel, inline, recessed), `NSSwitch`, check boxes and radios, `NSPopUpButton`, `NSPullDownButton`, `NSComboBox`, `NSSegmentedControl`, the fields, `NSStepper`, `NSSlider` (ticks, circular), `NSLevelIndicator`, `NSProgressIndicator`, `NSScroller`, `NSColorWell`, `NSDatePicker`, `NSPathControl`, `NSRuleEditor` | the white bezel with its hairline shadow; the default button's blue gradient; a non-switch `Toggle` drawn as a check box; the pop-up's blue cap with the double arrow; the level indicator's solid green segments (a mask) |
+| Presentations | `NSSheet`, `NSAlert`, `NSPopover`, `NSPanel`, `NSInspector`, `NSMenu`, `NSMenuItem`, `NSVisualEffectView` | the sheet hangs 6 points below the title bar with 10-point corners and no grabber, which it keeps alone at `fit` (R-DEV-008.C4); the alert 260 points wide with the app icon and equal buttons; the inspector a trailing column with a hairline; menus 6-point corners on a blurred material |
+| The desktop | `Desktop`, `DesktopIcon`, `MenuBar`, `AppleMenu`, `AppMenu`, `MenuBarMenu`, `MenuBarExtra`, `MenuBarClock`, `AppleLogo`, `Dock`, `DockItem` (`.running()`), `DockSeparator`, `FileIcon` | the layout from `_partials/mac-desktop.css`, shared with `swiftui` (R-PACK-018.C9); this pack sets the 24-point frosted menu bar, the Dock's 18-point corners and frosted material |
+| Icons | `apple.logo`, `appkit.finder`, `appkit.safari`, `appkit.folder`, `appkit.drive.internal`, `appkit.document.pdf`, `appkit.trash` … | 31 own glyphs drawn anew: the Apple logo, the apps of the Dock, folders, disks, documents, the Finder sidebar's symbols, Control Center and the battery; the notice in `trademarks` |
+
+The example `shared/patterns/appkit-desktop.mockitdown` (`packs: ["appkit-classic"]`, device `desktop`, chrome
+`none`; also the conformance case `appkit-desktop`) is the Finder on Documents in list view, Macintosh HD and the Dock.
+`python/examples/site/docs/packs/appkit-classic.md` shows it and six app mockups. `appkit-running` and the mimics
+follow in #172 (`DESKTOP_ONLY` in `test_retro_packs.py` until then). Tests: IT-93, IT-75, IT-78.
+
 ## Salesforce Lightning — `shared/packs/slds/` (R-PACK-034)
 
 The first pack that shows a vendor's own icon files; it has [its own page](slds.md).
@@ -1605,3 +1629,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.161 | 2026-12-14 | `swiftui`: the `watch`, `vision` and `tv` sizes and chrome kinds; the watch form, its chrome, `WatchFace`, `Complication`, `SmartStack`, `darkForms` and `formVariants` (R-DEV-011, #168) |
 | 0.3.162 | 2026-12-14 | `swiftui`: the visionOS form, its chrome (the room, the window bar), glass controls, the tab bar and bottom toolbar as ornaments, `Ornament`, `VolumeView` and the Home View (R-DEV-011, #169) |
 | 0.3.163 | 2026-12-14 | `swiftui`: the tvOS form, its chrome (the full screen in its safe area, the bezel outside), the tab bar at the top, focus, capsules and rows, `.focused()`, `Shelf`, `PosterCard`, `TopShelf` and the Apple TV Home Screen (R-DEV-011, #170) |
+| 0.3.164 | 2026-12-14 | Classic AppKit, macOS 14 Sonoma: the `appkit-classic` pack, its glyphs and notice, `appkit-desktop`; the macOS desktop moved into `_partials/mac-desktop.css` for both Apple packs; `import AppKit` selects the pack (R-PACK-040, R-EVAL-011, #171) |

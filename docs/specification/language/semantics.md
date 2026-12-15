@@ -1,8 +1,8 @@
 ---
 title: "Language: semantics"
-spec_version: 0.19.14
+spec_version: 0.25.13
 status: draft
-updated: 2026-11-29
+updated: 2026-12-14
 page_id: LANG.2
 ---
 
@@ -389,9 +389,9 @@ Python unit tests `python/tests/test_evaluate.py` `PastedSwiftUITests`: a pasted
 `.onAppear` closures calling unknown functions and an `action:`/`perform:` closure renders an on toggle
 and its texts with no diagnostics (C1-C5, V1). `@ViewBuilder` marks view properties, computed and slot,
 while another attribute leaves an ordinary property (C1); access and `static` modifiers, conformance
-lists, `return`, optional types, force unwraps and key paths are accepted silently (C2); the ten neutral
-modules select no pack and draw no warning, alongside `import SwiftUI` too, while an unknown module warns
-(C3); `$name` and `.constant(x)` read the value (C4); action closures and behaviour-only modifiers'
+lists, `return`, optional types, force unwraps and key paths are accepted silently (C2); the nine neutral
+modules select no pack and draw no warning, alongside `import SwiftUI` too, `import AppKit` selects
+`appkit-classic`, while an unknown module warns (C3); `$name` and `.constant(x)` read the value (C4); action closures and behaviour-only modifiers'
 closures produce no views and no diagnostics (C5).
 
 **Realizes.** F-2 · **Decisions.** ADR-2
@@ -400,7 +400,7 @@ closures produce no views and no diagnostics (C5).
 |---|---|
 | C1 | The evaluator MUST ignore property attributes (`@State`, `@Binding`, `@Environment(…)`, `@ObservedObject`, …) other than `@ViewBuilder`, which marks a view property. |
 | C2 | The evaluator MUST ignore access and `static` modifiers, conformance lists, `return`, `some`, type annotations, key paths and force unwraps. |
-| C3 | When `import` names one of the modules `Foundation`, `Combine`, `Observation`, `UIKit`, `AppKit`, `SwiftData`, `Charts`, `MapKit`, `PhotosUI` or `WebKit`, the evaluator MUST accept it without selecting a pack and without a warning. |
+| C3 | When `import` names one of the modules `Foundation`, `Combine`, `Observation`, `UIKit`, `SwiftData`, `Charts`, `MapKit`, `PhotosUI` or `WebKit`, the evaluator MUST accept it without selecting a pack and without a warning; `AppKit` selects the `appkit-classic` pack (R-PACK-040.C12). |
 | C4 | The evaluator MUST evaluate `$binding` as the bound value and `.constant(x)` as `x`, so `Toggle("Wi-Fi", isOn: $wifi)` reads `wifi`. |
 | C5 | The evaluator MUST NOT evaluate closures passed as action arguments (R-EVAL-004.C5) nor the trailing closures of behaviour-only modifiers (`.onTapGesture { … }`, `.onAppear { … }`), so their contents produce no views and no diagnostics. |
 | V1 | A pasted view with `@State private var wifi = true`, `import Combine`, `Toggle("Wi-Fi", isOn: $wifi)` and `.onTapGesture { wifi.toggle() }` renders an on toggle with no diagnostics. |
@@ -409,6 +409,7 @@ closures produce no views and no diagnostics (C5).
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.13 | 2026-12-14 | as built (#171): C3 — AppKit is no longer a neutral module; it selects the appkit-classic pack (R-PACK-040.C12); TC-1 |
 | 0.19.14 | 2026-11-29 | as built (#77): C10 names resolved as inside the struct (qualified names count, another library's struct of the same name is no cycle); TC-3 the library cases; as built (#77): C9 a loaded library is not a dotted name's first part; TC-3 the dotted and library cases, as tested |
 | 0.13.24 | 2026-11-28 | as built (#45): C10 names the element and unknown views of a dotted call (a struct gives its own views); TC-2 names the eval-dotted-names cases and the unit tests |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |
@@ -421,6 +422,7 @@ closures produce no views and no diagnostics (C5).
 | 0.10.0 | 2026-11-26 | dotted element names resolve to the joined name (F-2.C7): C9, C10, TC-2 (ING-1); unknown labelled arguments are warned (F-12.C6): C7-C10, TC-1 (ING-1) |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.14 | 2026-11-29 | as built (#77): C10 names resolved as inside the struct (qualified names count, another library's struct of the same name is no cycle); TC-3 the library cases; as built (#77): C9 a loaded library is not a dotted name's first part; TC-3 the dotted and library cases, as tested |
 | 0.13.24 | 2026-11-28 | as built (#45): C10 names the element and unknown views of a dotted call (a struct gives its own views); TC-2 names the eval-dotted-names cases and the unit tests |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |
 | 0.13.11 | 2026-11-28 | as built (#32): C7 element aliases and closure or view values; C8 the reads lists of shared/language/roles.json; C11 no rule, no warning; C12 the Python guard over the corpus; V2; TC-1 names the tests |

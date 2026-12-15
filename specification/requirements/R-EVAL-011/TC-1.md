@@ -10,7 +10,7 @@ Python unit tests `python/tests/test_evaluate.py` `PastedSwiftUITests`: a pasted
 `.onAppear` closures calling unknown functions and an `action:`/`perform:` closure renders an on toggle
 and its texts with no diagnostics (C1-C5, V1). `@ViewBuilder` marks view properties, computed and slot,
 while another attribute leaves an ordinary property (C1); access and `static` modifiers, conformance
-lists, `return`, optional types, force unwraps and key paths are accepted silently (C2); the ten neutral
-modules select no pack and draw no warning, alongside `import SwiftUI` too, while an unknown module warns
-(C3); `$name` and `.constant(x)` read the value (C4); action closures and behaviour-only modifiers'
+lists, `return`, optional types, force unwraps and key paths are accepted silently (C2); the nine neutral
+modules select no pack and draw no warning, alongside `import SwiftUI` too, `import AppKit` selects
+`appkit-classic`, while an unknown module warns (C3); `$name` and `.constant(x)` read the value (C4); action closures and behaviour-only modifiers'
 closures produce no views and no diagnostics (C5).

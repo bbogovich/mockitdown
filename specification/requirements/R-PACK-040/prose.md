@@ -8,3 +8,10 @@ macOS 26 only.
 shows.
 
 Built in two issues: the pack with `appkit-desktop`, then `appkit-running`, the mimics and the shared examples.
+
+**As built.** The window's title bar is 28 points; a window whose first child is an `NSToolbar` unifies them into one
+52-point bar, the traffic lights over a source list where one leads. The desktop's canvas, menu bar, Dock and file
+icons are one partial, `mac-desktop.css`, that `swiftui` (macOS 26) imports too; each pack's own stylesheet then sets
+what differs between the releases (the menu bar's height and colours, the Dock's corners). The desktop picture is
+drawn as SVG hills, green by day and blue in the evening for dark appearance. `import AppKit` selected no pack
+before; it now selects this one (R-EVAL-011.C3).

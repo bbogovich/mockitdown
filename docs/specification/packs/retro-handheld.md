@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.8
+spec_version: 0.25.13
 status: draft
 updated: 2026-12-14
 page_id: PACK.5
@@ -1548,15 +1548,23 @@ shows.
 
 Built in two issues: the pack with `appkit-desktop`, then `appkit-running`, the mimics and the shared examples.
 
+**As built.** The window's title bar is 28 points; a window whose first child is an `NSToolbar` unifies them into one
+52-point bar, the traffic lights over a source list where one leads. The desktop's canvas, menu bar, Dock and file
+icons are one partial, `mac-desktop.css`, that `swiftui` (macOS 26) imports too; each pack's own stylesheet then sets
+what differs between the releases (the menu bar's height and colours, the Dock's corners). The desktop picture is
+drawn as SVG hills, green by day and blue in the evening for dark appearance. `import AppKit` selected no pack
+before; it now selects this one (R-EVAL-011.C3).
+
 **R-PACK-040.TC-1 — The pack, automated**
 
-1. `AppKitClassicPackTests`: the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
+1. `AppKitClassicPackTests` (`python/tests/test_appkit_classic.py`): the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
    and samples, and the notice its clauses name; text on each surface and each control's outline have the contrast of
-   WCAG 2.2 AA in light and dark where a clause asks it.
+   WCAG 2.2 AA in light and dark where a clause asks it; `import AppKit`, `Cocoa` and `AppKitClassic` select the
+   pack; the desktop's rules come from `mac-desktop.css`, imported by `swiftui` too.
 2. `test_packs.py` (every element renders), `gen_reference.py --check`, `test_no_duplicated_css_runs` and the gallery's
    every-pack test (R-WEB-004.TC-1) pass with the pack; it is listed in the Desktop group directly after `fluent` (R-PACK-008.TC-1), the
    example site has its page, and the roadmap page no longer lists it.
-3. Browser test, light and dark: `appkit-desktop` shows the parts its clause names, in the pack's tokens, requests nothing from
+3. Browser test (`typescript/tests/browser/appkit-classic.spec.mjs`, also in a Linux reader's wider letters), light and dark: `appkit-desktop` shows the parts its clause names, in the pack's tokens, requests nothing from
    the network and does not overflow; the conformance case `appkit-desktop` exists and both variants match it.
 
 **R-PACK-040.TC-2 — The pack's examples**
@@ -1576,15 +1584,17 @@ citing the clause).
 | | Statement |
 |---|---|
 | C1 | The pack `appkit-classic` MUST imitate macOS before Liquid Glass, as macOS 14 Sonoma draws it, with `framework` naming "AppKit · macOS 13 to 15", `version` "macOS 14", and the import modules `AppKit`, `Cocoa` and `AppKitClassic`, listed in the Desktop group (R-PACK-012.C5). |
-| C2 | Its default device MUST be `desktop` with chrome `macos`, drawn as macOS 14's window: corners of 10 points, the traffic lights, a unified title bar and toolbar whose items are plain icons without capsules, a hairline below it, and the translucent menu bar (R-DEV-009) when asked for; no Liquid Glass anywhere. |
-| C3 | Its tokens MUST give macOS 14's system colours, its control sizes (a 22-point regular control, 13-point body text in the system font) and its materials (sidebar, menu, popover) in light and dark; the accent colour MUST be the system blue, and a control MUST have a filled, inactive-window form (`.inactive()`). |
+| C2 | Its default device MUST be `desktop` with chrome `macos`, drawn as macOS 14's window: corners of 10 points, the traffic lights, a title bar 28 points tall with the title centred, unified with a first `NSToolbar` into one 52-point bar whose items are plain icons without capsules (the selected one on a faint rounded fill), a hairline below it, and the translucent 24-point menu bar (R-DEV-009) when asked for; no Liquid Glass anywhere. |
+| C3 | Its tokens MUST give macOS 14's system colours, its control sizes (a 22-point regular control, 13-point body text in the system font) and its materials (sidebar, menu, popover) in light and dark; the accent colour MUST be the system blue (#007aff light, #0a84ff dark) and the selection blue #0063e1 light, #0059d1 dark, and a control MUST have a filled, inactive-window form (`.inactive()`, state `inactive`). |
 | C4 | The pack MUST offer AppKit's controls under their class names over existing roles, at least: `NSWindow`, `NSToolbar`, `NSToolbarItem`, `NSSplitView`, `NSSourceList`, `NSOutlineView`, `NSOutlineItem`, `NSTableView`, `NSTableColumn`, `NSTableRow`, `NSBox`, `NSTabView`, `NSTabViewItem`, `NSButton` (push, default, help, disclosure, gradient, bevel), `NSSwitch`, `NSPopUpButton`, `NSPullDownButton`, `NSComboBox`, `NSSegmentedControl`, `NSSearchField`, `NSTokenField`, `NSSecureTextField`, `NSTextField`, `NSTextView`, `NSStepper`, `NSSlider` (linear, with ticks, circular), `NSLevelIndicator`, `NSProgressIndicator`, `NSColorWell`, `NSDatePicker`, `NSPathControl`, `NSRuleEditor`, `NSBrowser`, `NSPopover`, `NSAlert`, `NSSheet`, `NSPanel`, `NSInspector`, `NSMenu`, `NSMenuItem`, `NSStatusItem`, `NSImageView`, `NSVisualEffectView`, `NSScroller`. |
-| C5 | `NSTableView` MUST show sortable column headers with the sort indicator on the sorted column, alternating rows when asked for, and the selected rows in the accent colour; `NSOutlineView` MUST show disclosure triangles and indented levels; `NSSourceList` MUST show grey section titles over rows with tinted icons and a rounded selection. |
-| C6 | `NSSheet` MUST hang over its dimmed window from below the title bar with the Sonoma sheet's rounded corners, `NSAlert` MUST be the narrow centred alert with the application's icon, and `NSInspector` MUST be a trailing column separated by a hairline. |
+| C5 | `NSTableView` MUST show sortable column headers with the sort indicator on the column `sortColumn:` names, alternating rows when asked for (`.variant(.alternating)` or `.alternatingRows()`), and the rows `selectedRows:` names in the selection blue with white text; `NSOutlineView` MUST show disclosure triangles and indented levels; `NSSourceList` MUST show grey section titles over rows with tinted icons and a rounded selection. |
+| C6 | `NSSheet` MUST hang over its dimmed window from below the title bar with the Sonoma sheet's 10-point corners and no grabber (alone at `fit` it keeps one, R-DEV-008.C4), `NSAlert` MUST be the narrow centred alert, 260 points wide, with the application's icon, and `NSInspector` MUST be a trailing column separated by a hairline. |
 | C7 | The pack MUST be an operating-system pack (R-PACK-008.C10, C12): its examples, each a pattern with `"packs": ["appkit-classic"]`, MUST be `appkit-desktop` (the Sonoma desktop: menu bar, drawn wallpaper, Dock, a disk and a Finder window in list view), `appkit-running` (the same desktop with a text editor and a music library window, one active), and the application mimics `appkit-mail` (a three-column mail window with its toolbar), `appkit-xcode` (a code editor with navigator, editor and inspector) and `appkit-settings` (System Settings with its sidebar); application content is invented (ADR-16.C2), and its example-site page MUST show the first two. |
 | C8 | Icons of the system and its applications MUST be drawn in the repository (ADR-16.D4, SRC-31#licences), the Apple logo on the Apple menu, and the pack MUST declare a `trademarks` notice naming every mark it draws. |
-| C9 | Rules shared with `swiftui`, `aqua` or another pack MUST come from a stylesheet partial (R-PACK-018.C9). |
-| C10 | Every element of C4 whose generic sample would show nothing of its job MUST have a `sample`, and the conformance corpus MUST hold the case `appkit-desktop`. |
+| C9 | Rules shared with `swiftui`, `aqua` or another pack MUST come from a stylesheet partial (R-PACK-018.C9); the macOS desktop (its canvas, icons, menu bar, Dock and file icons) MUST come from the partial `mac-desktop.css` that `swiftui` imports too. |
+| C10 | Every element of C4 and C11 whose generic sample would show nothing of its job MUST have a `sample`, and the conformance corpus MUST hold the case `appkit-desktop`. |
+| C11 | The pack MUST offer the elements of the macOS desktop under the names `swiftui` gives them: `Desktop`, `DesktopIcon`, `MenuBar`, `AppleMenu`, `AppMenu`, `MenuBarMenu`, `MenuBarExtra`, `MenuBarClock`, `AppleLogo`, `Dock`, `DockItem` (`.running()`), `DockSeparator`, `FileIcon` and `Window`, `WindowToolbar`; and `NSBrowserColumn` and `NSBrowserCell` for the columns of an `NSBrowser`. |
+| C12 | `import AppKit`, `import Cocoa` and `import AppKitClassic` MUST select the pack (the first import that names a pack wins, R-EVAL-011.C3). |
 | V1 | The same mockup in `appkit-classic` and in `swiftui` at `desktop` shows Sonoma's window and controls in the first and macOS 26's in the second. |
 
 ---
@@ -2548,10 +2558,11 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.13 | 2026-12-14 | as built (#171): the pack with appkit-desktop — C2, C3, C5, C6, C9, C10 as built (title bar 28 and unified 52 points, the selected toolbar item's fill, the 24-point menu bar, the accent and selection blues, sortColumn:, selectedRows:, .alternatingRows(), the sheet's grabber only at fit, the 260-point alert, the mac-desktop.css partial shared with swiftui); C11 and C12 discovered: the desktop's elements under swiftui's names with Window, WindowToolbar, NSBrowserColumn, NSBrowserCell, and the three imports selecting the pack; TC-1 |
 | 0.25.8 | 2026-12-14 | as built (#162): the dither keeps the picture's tone, its levels evenly spaced or not, and draws a level unmixed |
 | 0.25.5 | 2026-12-14 | as built (#159): the room beside the command bar's names gives way, and a button too wide for its column ends in an ellipsis (C7, C8) |
 | 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
-| 0.25.0 | 2026-12-14 | New R-PACK-040: Classic AppKit pack; New R-PACK-041: Mac Catalyst pack; New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
+| 0.25.0 | 2026-12-14 | New R-PACK-041: Mac Catalyst pack; New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
@@ -2598,9 +2609,10 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.8 | 2026-12-14 | as built (#162): the dither keeps the picture's tone, its levels evenly spaced or not, and draws a level unmixed |
 | 0.25.5 | 2026-12-14 | as built (#159): the room beside the command bar's names gives way, and a button too wide for its column ends in an ellipsis (C7, C8) |
 | 0.25.4 | 2026-12-14 | appkit-classic imitates a current system and declares no period (#171) |
-| 0.25.0 | 2026-12-14 | New R-PACK-040: Classic AppKit pack; New R-PACK-041: Mac Catalyst pack; New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
+| 0.25.0 | 2026-12-14 | New R-PACK-041: Mac Catalyst pack; New R-PACK-046: Flutter pack; New R-PACK-043: Ionic pack; New R-PACK-044: Chakra UI v3 pack; New R-PACK-045: Mantine pack; New R-PACK-042: Fluent UI React v9 pack |
 | 0.24.5 | 2026-12-14 | as built (#156): each colour channel of a picture is dithered by the step between its own levels |
 | 0.24.3 | 2026-12-14 | as built (#158): the screen may cut the empty padding below the work item where a wider font wraps its summary (TC-1) |
 | 0.24.2 | 2026-12-14 | as built (#155): named colours take the ink tokens in both appearances, a rating the star token, accent text the link token; the outline of a button, a segmented control or a stepper may be faint; TC-1 steps 7 and 8, the rendered contrast |
