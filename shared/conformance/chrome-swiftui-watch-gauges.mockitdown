@@ -1,0 +1,13 @@
+// the infograph face on the watch: the hands' angles, a gauge's value and the colours of its Gradient
+WatchFace("3:40") {
+  Complication("AQI") {
+    Gauge(value: 0.25, label: "AQI", currentValueLabel: "42")
+      .gaugeStyle(.accessoryCircular).tint(Gradient(colors: [.green, .yellow, .red]))
+  }
+  Complication("Timer") {
+    Gauge(value: 14, total: 60, label: "", currentValueLabel: "14:59")
+      .gaugeStyle(.accessoryLinearCapacity).tint(Gradient(colors: [.orange]))
+  }
+  .variant(.corner)
+}
+.variant(.infograph)

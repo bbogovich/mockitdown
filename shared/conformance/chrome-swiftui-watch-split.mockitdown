@@ -1,0 +1,7 @@
+// a NavigationSplitView on the watch: its sidebar's title in the status row, the page's container background on the frame
+NavigationSplitView {
+  List { Text("Heron") }.navigationTitle("Fleet")
+    .containerBackground(.blue.gradient, for: .navigation)
+} detail: {
+  Text("Detail").navigationTitle("Heron")
+}

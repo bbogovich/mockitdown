@@ -89,11 +89,11 @@
   background: #000; color: #fff;
   box-shadow: 0 0 0 7px #000, 0 0 0 17px #2e2e31, 0 0 0 18px #505055, 0 16px 36px 18px rgb(0 0 0 / .2);
 }
-.mkd-frame:where([data-chrome="watchos"]) > .mkd-screen { border-radius: 46px; padding-top: 34px; }
-.mkd-frame:where([data-chrome="watchos"]):has(> .mkd-chrome--status .mkd-chrome__title:not(:empty)) > .mkd-screen { padding-top: 52px; }
+.mkd-frame:where([data-chrome="watchos"]) > .mkd-screen { border-radius: 46px; padding-top: 38px; }
+.mkd-frame:where([data-chrome="watchos"]):has(> .mkd-chrome--status .mkd-chrome__title:not(:empty)) > .mkd-screen { padding-top: 60px; }
 .mkd-frame .mkd-chrome--status:where([data-chrome="watchos"]) {
   position: absolute; z-index: 20; top: 0; left: 0; right: 0; height: auto; flex-direction: column-reverse; align-items: flex-end;
-  justify-content: flex-end; padding: 10px 22px 0 60px; gap: 0; background: none; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.15;
+  justify-content: flex-end; padding: 16px 15px 0; gap: 1px; background: none; color: #fff; font-size: 17px; font-weight: 600; line-height: 1.15; pointer-events: none;
 }
 .mkd-frame .mkd-chrome--status:where([data-chrome="watchos"]) .mkd-chrome__title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mkd-accent); }
 .mkd-frame .mkd-chrome--status:where([data-chrome="watchos"]) .mkd-chrome__title:empty { display: none; }

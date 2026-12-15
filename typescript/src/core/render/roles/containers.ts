@@ -9,7 +9,7 @@
 import { CallValue, View, ViewList } from "../../model.js";
 import { isList, isSeq, pyBool, PyDict } from "../../values.js";
 import { u } from "../style.js";
-import { at, bool, esc, fmt, has, int, isNum, isNumOrBool, iter, name, num, numValue, or, textHtml } from "../util.js";
+import { at, bool, esc, fmt, fx, has, int, isNum, isNumOrBool, iter, name, num, numValue, or, textHtml } from "../util.js";
 import type { RoleFn } from "../html.js";
 
 /** The anchor of a tooltip written without content (R-DEV-008.C5). */
@@ -51,7 +51,15 @@ export const ContainerRoles: Record<string, RoleFn> = {
     if (v.children.length) parts.push(`<div class="mkd-card__body">${this.views(v.children)}</div>`);
     const actions = this.slot(v, "actions", "footer");
     if (actions) parts.push(`<div class="mkd-card__actions">${actions}</div>`);
-    return this.open(v, "card") + parts.join("") + "</div>";
+    const style: Record<string, string> = {};
+    if (this.device === "watch" && v.name === "WatchFace" && name(at(v, "variant")) === "infograph") {
+      // the hands of the analogue dial, at the face's own time (R-DEV-011.C29)
+      const clock = /([0-9]{1,2}):([0-9]{2})/.exec(fmt(at(v, "title", "label") ?? ""));
+      const [hour, minute] = clock ? [Number(clock[1]), Number(clock[2])] : [10, 9];
+      style["--mkd-hour"] = `${fx((hour % 12) * 30 + minute / 2, 1)}deg`;
+      style["--mkd-minute"] = `${minute * 6}deg`;
+    }
+    return this.open(v, "card", "div", { style }) + parts.join("") + "</div>";
   },
   section(v) {
     const wrap = this.rowWrap;

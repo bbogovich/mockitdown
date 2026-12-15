@@ -355,7 +355,7 @@
     "corner",
     "inline"
    ],
-   "doc": "A complication of a WatchFace or a widget of a SmartStack, in its family: .circular (default; the title small under the content), .rectangular (the title in the accent colour over the content), .corner, .inline (one line of text): Complication(\"UV\") { Text(\"3\") }",
+   "doc": "A complication of a WatchFace or a widget of a SmartStack, in its family: .circular (default; the title small under the content), .rectangular (the title in the accent colour over the content), .corner, .inline (one line of text); on the watch, a Gauge in it is drawn as watchOS draws it: .gaugeStyle(.accessoryCircular) an open arc with a marker, .accessoryCircularCapacity a closed ring, .accessoryLinearCapacity a bar (in a .corner one, an arc along the dial), in its .tint(…) or .tint(Gradient(colors: […])): Complication(\"UV\") { Text(\"3\") }",
    "own": true,
    "sample": "Complication(\"Rowing\") {\n  Text(\"42 min · 6.1 km\")\n}\n.variant(.rectangular)",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Complication(\"Rowing\") {\n      Text(\"42 min · 6.1 km\")\n    }\n    .variant(.rectangular).variant(\"circular\"); Text(\"circular\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Complication(\"Rowing\") {\n      Text(\"42 min · 6.1 km\")\n    }\n    .variant(.rectangular).variant(\"rectangular\"); Text(\"rectangular\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Complication(\"Rowing\") {\n      Text(\"42 min · 6.1 km\")\n    }\n    .variant(.rectangular).variant(\"corner\"); Text(\"corner\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Complication(\"Rowing\") {\n      Text(\"42 min · 6.1 km\")\n    }\n    .variant(.rectangular).variant(\"inline\"); Text(\"inline\").font(.caption).foregroundStyle(.secondary) }\n}"
@@ -1691,11 +1691,14 @@
     "title"
    ],
    "defaults": {},
-   "variants": [],
-   "doc": "An Apple Watch face (watchOS): the time large at the top trailing corner, an inline Complication at the top leading corner, rectangular ones below, circular ones in a row at the bottom and corner ones in the corners; black in both appearances: WatchFace(\"10:09\") { Complication(…)… }",
+   "variants": [
+    "modular",
+    "infograph"
+   ],
+   "doc": "An Apple Watch face (watchOS): the time large at the top trailing corner, an inline Complication at the top leading corner, rectangular ones below, circular ones in a row at the bottom and corner ones in the corners; black in both appearances; on the watch, .variant(.infograph) draws an analogue dial instead, its hands at the time, with up to four circular complications on the dial and four in the corners: WatchFace(\"10:09\") { Complication(…)… }",
    "own": true,
    "sample": "WatchFace(\"10:09\") {\n  Complication(\"FRI 23\").variant(.inline)\n  Complication(\"Rowing\") {\n    Text(\"42 min · 6.1 km\")\n  }\n  .variant(.rectangular)\n  Complication(\"UV\") { Text(\"3\") }\n  Complication(\"Steps\") { Image(systemName: \"figure.walk\") }\n  Complication(\"BPM\") { Text(\"64\") }\n}",
-   "variants_sample": null
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { WatchFace(\"10:09\") {\n      Complication(\"FRI 23\").variant(.inline)\n      Complication(\"Rowing\") {\n        Text(\"42 min · 6.1 km\")\n      }\n      .variant(.rectangular)\n      Complication(\"UV\") { Text(\"3\") }\n      Complication(\"Steps\") { Image(systemName: \"figure.walk\") }\n      Complication(\"BPM\") { Text(\"64\") }\n    }.variant(\"modular\"); Text(\"modular\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { WatchFace(\"10:09\") {\n      Complication(\"FRI 23\").variant(.inline)\n      Complication(\"Rowing\") {\n        Text(\"42 min · 6.1 km\")\n      }\n      .variant(.rectangular)\n      Complication(\"UV\") { Text(\"3\") }\n      Complication(\"Steps\") { Image(systemName: \"figure.walk\") }\n      Complication(\"BPM\") { Text(\"64\") }\n    }.variant(\"infograph\"); Text(\"infograph\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
    "name": "WebView",

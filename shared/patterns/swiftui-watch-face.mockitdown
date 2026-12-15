@@ -1,5 +1,6 @@
 // An Apple Watch face (watchOS 26): the time large at the top trailing corner, the date as an inline
-// complication beside it, a rectangular complication with the next event, and three circular ones in a row.
+// complication beside it, a rectangular complication with the hours of a class and a bar for how far the week's
+// courses are, and three circular ones in a row: the air quality on an open gauge, the battery as a ring, the UV index.
 // The face hides the status row: its own time stands there.
 import SwiftUI
 
@@ -7,10 +8,18 @@ WatchFace("10:09") {
   Complication("FRI 23").variant(.inline)
   Complication("Pottery class") {
     Text("4:30 PM · Studio 2")
-    Text("Bring the glazes").foregroundStyle(.secondary)
+    Gauge(value: 0.6, label: "").gaugeStyle(.accessoryLinearCapacity).tint(.orange)
   }
   .variant(.rectangular)
+  Complication("Air quality") {
+    Gauge(value: 0.28, label: "AQI", currentValueLabel: "42")
+      .gaugeStyle(.accessoryCircular)
+      .tint(Gradient(colors: [.green, .yellow, .orange, .red, .purple]))
+  }
+  Complication("Battery") {
+    Gauge(value: 0.8, label: "Battery", currentValueLabel: "80")
+      .gaugeStyle(.accessoryCircularCapacity)
+      .tint(.green)
+  }
   Complication("UV") { Text("3") }
-  Complication("Rings") { Image(systemName: "figure.walk") }
-  Complication("°C") { Text("18") }
 }

@@ -73,6 +73,24 @@ test("TC-1.3: WatchFace, Complication and SmartStack render their samples in eve
   assert.deepEqual([...pack.element("Complication")!.variants], ["circular", "rectangular", "corner", "inline"]);
 });
 
+test("TC-1.4 (markup): the page a watch shows gives the title and the background; gauges and hands at watch alone (C2, C26, C28, C29)", () => {
+  const split = 'NavigationSplitView { List { Text("Heron") }.navigationTitle("Fleet").containerBackground(.blue.gradient, for: .navigation) } '
+    + 'detail: { Text("x").navigationTitle("Heron") }';
+  const r = core.render(split, { pack: "swiftui", device: "watch" });
+  assert.deepEqual(messages(r), []);
+  assert.match(r.html, /<span class="mkd-chrome__title">Fleet<\/span>/);
+  assert.match(r.html, /style="--mkd-w:208;--mkd-h:248;--mkd-container-bg:var\(--mkd-color-blue\)"/);
+  const face = 'WatchFace("3:40") { Complication("AQI") { Gauge(value: 0.25, label: "AQI").gaugeStyle(.accessoryCircular)'
+    + '.tint(Gradient(colors: [.green, .red])) } }.variant(.infograph)';
+  const watch = core.render(face, { pack: "swiftui", device: "watch" }).html;
+  assert.match(watch, /--mkd-hour:110\.0deg;--mkd-minute:240deg/);
+  assert.match(watch, /--mkd-gauge:0\.2500;--mkd-accent:var\(--mkd-color-green\);--mkd-gauge-stops:/);
+  for (const device of ["phone", "tablet", "desktop", "vision", "tv"]) {
+    assert.doesNotMatch(core.render(face, { pack: "swiftui", device }).html + core.render(split, { pack: "swiftui", device }).html,
+      /--mkd-(gauge|hour|container-bg)/);
+  }
+});
+
 test("TC-1.4 (markup): the watch's chrome, the Picker as a wheel, the watch dark in both appearances (C2, C5)", () => {
   const watch = core.render(PROBE, { pack: "swiftui", device: "watch" }).html;
   assert.match(watch, /<span class="mkd-chrome__title">Timer<\/span><span class="mkd-chrome__time">10:09<\/span>/);

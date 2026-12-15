@@ -545,7 +545,9 @@ class Evaluator:
                 else:
                     value = True
                 if isinstance(value, EnumValue):
-                    value = value.name
+                    # .blue.gradient names its colour (.containerBackground(.blue.gradient, for: .navigation))
+                    value = value.namespace.rpartition(".")[2] if value.name == "gradient" and value.namespace \
+                        else value.name
                 v.attrs[attr] = value
             else:
                 v.modifiers.append(Modifier(name, list(args), dict(kwargs), content, slots, member.loc))

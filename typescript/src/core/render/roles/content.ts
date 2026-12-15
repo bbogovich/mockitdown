@@ -6,11 +6,11 @@
  * `slot`, `icon`, …); `ROLES` in `../html.ts` assembles the families and dispatches by role.
  */
 
-import { EnumValue, Thunk, ViewList } from "../../model.js";
+import { CallValue, EnumValue, Thunk, ViewList } from "../../model.js";
 import { pyMax, pyMin } from "../../pyformat.js";
 import { intStr, isList, isSeq, isTuple, pyBool, PyDict, pyStr } from "../../values.js";
 import { chartHasData, chartSpec, renderChart } from "../charts.js";
-import { fontStyle, u } from "../style.js";
+import { cssColor, fontStyle, u } from "../style.js";
 import {
   at, bool, esc, fmt, fx, has, initials, int, isNumOrBool, iter, LEADING_WS, name, num, or, or0, ordSum, pyRound,
   stripTags, textHtml,
@@ -160,7 +160,21 @@ export const ContentRoles: Record<string, RoleFn> = {
     if (low) parts.push(`<span class="mkd-progress__min">${low}</span>`);
     if (high) parts.push(`<span class="mkd-progress__max">${high}</span>`);
     if (current) parts.push(`<span class="mkd-progress__value">${current}</span>`);
-    return this.open(v, "progress", "div", { data, attrs: { role: "progressbar" } }) + parts.join("") + "</div>";
+    const style: Record<string, string> = {};
+    if (this.device === "watch") { // its stylesheet draws arcs, a marker and gradients from these (R-DEV-011.C29)
+      style["--mkd-gauge"] = fx(frac !== null ? frac : 0.3, 4);
+      const stops = v.mod("tint")?.arg() ?? null;
+      const colors = stops instanceof CallValue && stops.name === "Gradient" ? stops.kw("colors") : null;
+      if (isList(colors)) {
+        const list = [...iter(colors)].map((c) => cssColor(c)).filter((c): c is string => c !== null && c !== "");
+        if (list.length) {
+          style["--mkd-accent"] = list[0];
+          style["--mkd-gauge-stops"] = list
+            .map((c, i) => `${c} calc(var(--mkd-g0) + ${fx(i / Math.max(1, list.length - 1), 4)} * var(--mkd-gs))`).join(", ");
+        }
+      }
+    }
+    return this.open(v, "progress", "div", { data, style, attrs: { role: "progressbar" } }) + parts.join("") + "</div>";
   },
   rating(v) {
     const value = or0(num(at(v, "value", "rating"), 0), 0);

@@ -600,7 +600,10 @@ export class Evaluator {
         else if (args.length) value = args[0];
         else if (kwargs.size) value = kwargs.values()[0];
         else value = true;
-        if (value instanceof EnumValue) value = value.name;
+        if (value instanceof EnumValue) {
+          // .blue.gradient names its colour (.containerBackground(.blue.gradient, for: .navigation))
+          value = value.name === "gradient" && value.namespace ? value.namespace.slice(value.namespace.lastIndexOf(".") + 1) : value.name;
+        }
         v.attrs.set(attr, value);
       } else {
         v.modifiers.push(new Modifier(name, [...args], kwargs.copy(), content, slots, member.loc));

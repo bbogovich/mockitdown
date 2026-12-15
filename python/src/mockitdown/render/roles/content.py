@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import re
 
-from ...model import EnumValue, Thunk, View, ViewList
+from ...model import CallValue, EnumValue, Thunk, View, ViewList
 from .._util import _bool, _fmt, _name, _num, esc, initials, text_html
-from ..style import u
+from ..style import css_color, u
 
 
 #: The open 240-degree arc of an accessoryCircular gauge (centre 12,12, radius 9, gap at the bottom).
@@ -178,7 +178,19 @@ class ContentRoles:
             parts.append(f'<span class="mkd-progress__max">{high}</span>')
         if current:
             parts.append(f'<span class="mkd-progress__value">{current}</span>')
-        return self.open(v, "progress", data=data, attrs={"role": "progressbar"}) + "".join(parts) + "</div>"
+        style = {}
+        if self.device == "watch":  # its stylesheet draws arcs, a marker and gradients from these (R-DEV-011.C29)
+            style["--mkd-gauge"] = f"{frac if frac is not None else 0.3:.4f}"
+            tint = v.mod("tint")
+            stops = tint.arg() if tint else None
+            if isinstance(stops, CallValue) and stops.name == "Gradient" and isinstance(stops.kw("colors"), list):
+                colours = [c for c in map(css_color, stops.kw("colors")) if c]
+                if colours:
+                    style["--mkd-accent"] = colours[0]
+                    style["--mkd-gauge-stops"] = ", ".join(
+                        f"{c} calc(var(--mkd-g0) + {i / max(1, len(colours) - 1):.4f} * var(--mkd-gs))"
+                        for i, c in enumerate(colours))
+        return self.open(v, "progress", data=data, style=style, attrs={"role": "progressbar"}) + "".join(parts) + "</div>"
 
     def r_rating(self, v: View) -> str:
         value = _num(v.attr("value", "rating"), 0) or 0

@@ -188,6 +188,35 @@ class WatchForm(unittest.TestCase):
         self.assertIn("watch", registry().get("swiftui").dark_forms)
         self.assertNotIn('[data-device="watch"]{color-scheme', stylesheet(["mui"], minify=False))
 
+    def test_the_title_and_background_of_the_page_shown(self):
+        """C2, C26, C28: a NavigationSplitView shows its sidebar, a TabView its selected page."""
+        split = ('NavigationSplitView { List { Text("Heron") }.navigationTitle("Fleet")'
+                 '.containerBackground(.blue.gradient, for: .navigation) } detail: { Text("x").navigationTitle("Heron") }')
+        out = html(split, pack="swiftui", device="watch")
+        self.assertIn('<span class="mkd-chrome__title">Fleet</span>', out)
+        self.assertIn('style="--mkd-w:208;--mkd-h:248;--mkd-container-bg:var(--mkd-color-blue)"', frame_tag(out))
+        self.assertEqual(diags(split, pack="swiftui", device="watch"), [])
+        self.assertNotIn("--mkd-container-bg", html(split, pack="swiftui", device="phone"))
+        tabs = ('TabView(selection: "B") { Tab("A", systemImage: "heart") { NavigationStack { Text("a").navigationTitle("One") } }\n'
+                '  Tab("B", systemImage: "heart") { NavigationStack { Text("b").navigationTitle("Two") } } }')
+        self.assertIn('<span class="mkd-chrome__title">Two</span>', html(tabs, pack="swiftui", device="watch"))
+        self.assertNotIn("--mkd-container-bg", html(tabs, pack="swiftui", device="watch"))
+
+    def test_gauges_and_hands_only_at_watch(self):
+        """C29: a gauge's value, its Gradient's colours and the infograph's hands reach the watch's stylesheet alone."""
+        src = ('WatchFace("3:40") { Complication("AQI") { Gauge(value: 0.25, label: "AQI").gaugeStyle(.accessoryCircular)'
+               '.tint(Gradient(colors: [.green, .red])) } }.variant(.infograph)')
+        out = html(src, pack="swiftui", device="watch")
+        self.assertIn("--mkd-hour:110.0deg;--mkd-minute:240deg", out)
+        self.assertIn("--mkd-gauge:0.2500;--mkd-accent:var(--mkd-color-green);--mkd-gauge-stops:"
+                      "var(--mkd-color-green) calc(var(--mkd-g0) + 0.0000 * var(--mkd-gs)), "
+                      "var(--mkd-color-red) calc(var(--mkd-g0) + 1.0000 * var(--mkd-gs))", out)
+        self.assertEqual(PACK["elements"]["WatchFace"]["variants"], ["modular", "infograph"])
+        for form in ("phone", "tablet", "desktop", "vision", "tv"):
+            other = html(src, pack="swiftui", device=form)
+            self.assertNotIn("--mkd-gauge", other)
+            self.assertNotIn("--mkd-hour", other)
+
     def test_watch_styles(self):
         css = (SHARED / "packs" / "swiftui" / "pack.css").read_text(encoding="utf-8")
         block = css[css.index("watchOS: the watch form (R-DEV-011.C5)"):]

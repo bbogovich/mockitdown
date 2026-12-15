@@ -1,0 +1,5 @@
+// a root TabView on the watch: the selected page's title and background
+TabView(selection: "Week") {
+  Tab("Now", systemImage: "heart") { NavigationStack { Text("72").navigationTitle("Heart") } }
+  Tab("Week", systemImage: "calendar") { NavigationStack { Text("x").navigationTitle("Week").containerBackground(.pink, for: .tabView) } }
+}.tabViewStyle(.verticalPage)

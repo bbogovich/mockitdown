@@ -176,6 +176,22 @@ def watch_cases() -> list[Case]:
              tabs, {**sw, "appearance": "both"}),
         Case("chrome-swiftui-watch-face", "a WatchFace on the watch", next(
             e for e in reference("swiftui")["elements"] if e["name"] == "WatchFace")["sample"], sw),
+        Case("chrome-swiftui-watch-split", "a NavigationSplitView on the watch: its sidebar's title in the status row, "
+             "the page's container background on the frame",
+             'NavigationSplitView {\n  List { Text("Heron") }.navigationTitle("Fleet")\n'
+             '    .containerBackground(.blue.gradient, for: .navigation)\n} detail: {\n'
+             '  Text("Detail").navigationTitle("Heron")\n}', sw),
+        Case("chrome-swiftui-watch-selected-tab", "a root TabView on the watch: the selected page's title and background",
+             'TabView(selection: "Week") {\n  Tab("Now", systemImage: "heart") { NavigationStack { Text("72").navigationTitle("Heart") } }\n'
+             '  Tab("Week", systemImage: "calendar") { NavigationStack { Text("x").navigationTitle("Week")'
+             '.containerBackground(.pink, for: .tabView) } }\n}.tabViewStyle(.verticalPage)', sw),
+        Case("chrome-swiftui-watch-gauges", "the infograph face on the watch: the hands' angles, a gauge's value and the "
+             "colours of its Gradient",
+             'WatchFace("3:40") {\n  Complication("AQI") {\n    Gauge(value: 0.25, label: "AQI", currentValueLabel: "42")\n'
+             '      .gaugeStyle(.accessoryCircular).tint(Gradient(colors: [.green, .yellow, .red]))\n  }\n'
+             '  Complication("Timer") {\n    Gauge(value: 14, total: 60, label: "", currentValueLabel: "14:59")\n'
+             '      .gaugeStyle(.accessoryLinearCapacity).tint(Gradient(colors: [.orange]))\n  }\n  .variant(.corner)\n}\n'
+             '.variant(.infograph)', sw),
     ]
 
 

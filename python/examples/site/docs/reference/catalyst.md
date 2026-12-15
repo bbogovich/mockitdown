@@ -1157,7 +1157,7 @@ Comment("Text")
 
 ### `Complication`
 
-A complication of a WatchFace or a widget of a SmartStack, in its family: .circular (default; the title small under the content), .rectangular (the title in the accent colour over the content), .corner, .inline (one line of text): Complication("UV") { Text("3") }
+A complication of a WatchFace or a widget of a SmartStack, in its family: .circular (default; the title small under the content), .rectangular (the title in the accent colour over the content), .corner, .inline (one line of text); on the watch, a Gauge in it is drawn as watchOS draws it: .gaugeStyle(.accessoryCircular) an open arc with a marker, .accessoryCircularCapacity a closed ring, .accessoryLinearCapacity a bar (in a .corner one, an arc along the dial), in its .tint(…) or .tint(Gradient(colors: […])): Complication("UV") { Text("3") }
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>variant: &quot;circular&quot;</code> · variants <code>circular</code>, <code>rectangular</code>, <code>corner</code>, <code>inline</code></p>
 
@@ -3348,9 +3348,9 @@ VolumeView("Globe") {
 
 ### `WatchFace`
 
-An Apple Watch face (watchOS): the time large at the top trailing corner, an inline Complication at the top leading corner, rectangular ones below, circular ones in a row at the bottom and corner ones in the corners; black in both appearances: WatchFace("10:09") { Complication(…)… }
+An Apple Watch face (watchOS): the time large at the top trailing corner, an inline Complication at the top leading corner, rectangular ones below, circular ones in a row at the bottom and corner ones in the corners; black in both appearances; on the watch, .variant(.infograph) draws an analogue dial instead, its hands at the time, with up to four circular complications on the dial and four in the corners: WatchFace("10:09") { Complication(…)… }
 
-<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · variants <code>modular</code>, <code>infograph</code></p>
 
 ```mockitdown pack="catalyst" device="fit" source="true"
 WatchFace("10:09") {

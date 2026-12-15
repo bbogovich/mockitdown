@@ -2709,6 +2709,18 @@
       "area": "chrome"
     },
     {
+      "name": "chrome-swiftui-watch-split",
+      "area": "chrome"
+    },
+    {
+      "name": "chrome-swiftui-watch-selected-tab",
+      "area": "chrome"
+    },
+    {
+      "name": "chrome-swiftui-watch-gauges",
+      "area": "chrome"
+    },
+    {
       "name": "device-swiftui-vision",
       "area": "device"
     },

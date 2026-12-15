@@ -25,13 +25,15 @@ import hashlib
 
 from ..diagnostics import Diagnostics
 from ..model import Screen, walk
-from ..model import View
+from ..model import EnumValue, View
 from ..packs import Pack
 from ..options import DEVICES, RenderOptions, parse_bool
 from . import chrome as chrome_mod
 from . import menubar as menubar_mod
 from . import period as period_mod
 from .html import Renderer, _bool, _name, esc
+from ._util import _fmt
+from .style import css_color
 
 __all__ = ["render_screen", "Renderer"]
 
@@ -114,14 +116,49 @@ def screen_idiom(views: list[View], pack: Pack, diags: Diagnostics, device: str 
     return default
 
 
+def watch_page(views: list[View]) -> list[View]:
+    """The root view of a watch screen and what it shows, outermost first (R-DEV-011.C2, C28): the selected page of
+    a TabView, the sidebar of a NavigationSplitView, which the watch draws alone; the last one is the page itself."""
+    path: list[View] = []
+    v = views[0] if views else None
+    while v is not None:
+        path.append(v)
+        kids = v.children
+        if v.role == "tabs" and kids:
+            sel = v.attr("selection", "selected", "value", "active")
+            index = int(sel) if isinstance(sel, (int, float)) and not isinstance(sel, bool) else 0
+            for i, c in enumerate(kids):
+                if isinstance(sel, (str, EnumValue)) and _fmt(c.attr("label", "title", "text")) == _fmt(sel):
+                    index = i
+            for i, c in enumerate(kids):
+                if _bool(c.attr("selected")):
+                    index = i
+            v = kids[index] if 0 <= index < len(kids) else None
+        elif v.role in ("tabs", "tab", "split"):
+            v = kids[0] if kids else None
+        else:
+            break
+    return path
+
+
+def watch_background(views: list[View]) -> str:
+    """The colour ``.containerBackground(_:for:)`` gives the page a watch shows (R-DEV-011.C26), as CSS; "" for none."""
+    def find(v: View) -> str:
+        return css_color(v.attrs.get("containerBackground")) or next((c for k in v.children if (c := find(k))), "")
+
+    path = watch_page(views)
+    return next((c for v in path[:-1] if (c := css_color(v.attrs.get("containerBackground")))),
+                find(path[-1]) if path else "")
+
+
 def watch_title(views: list[View], renderer: Renderer) -> str:
     """The navigation title watchOS chrome draws under the time (R-DEV-011.C2): the root
-    NavigationStack's, or that of the first page of a root TabView; "" when there is none."""
-    v = views[0] if views else None
-    while v is not None and v.role in ("tabs", "tab"):
-        v = v.children[0] if v.children else None
-    if v is None:
+    NavigationStack's, that of the page a root TabView shows or of a NavigationSplitView's sidebar; "" when there
+    is none."""
+    path = watch_page(views)
+    if not path or path[-1].role in ("tabs", "tab", "split"):
         return ""
+    v = path[-1]
     if v.role == "navstack":
         holder = renderer._find_mod(v.children, "navigationTitle")
         if holder is None:
@@ -218,10 +255,11 @@ def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags
         titlebar = f' data-titlebar="{mode}"' if mode else ""
         frame_inner = f'{bar}<div class="mkd-window"{titlebar}>{frame_inner}</div>'
 
+    tint = watch_background(views) if chrome == "watchos" else ""
     if size is None:
         dims = ' data-fit="true"'
     else:
-        dims = f' style="--mkd-w:{int(size[0])};--mkd-h:{int(size[1])}"'
+        dims = f' style="--mkd-w:{int(size[0])};--mkd-h:{int(size[1])}{f";--mkd-container-bg:{esc(tint)}" if tint else ""}"'
     modes = ["light", "dark"] if appearance == "both" else [appearance]
     cells = []
     for mode in modes:

@@ -18,7 +18,7 @@
  */
 
 import type { Diagnostics } from "../diagnostics.js";
-import { walk, type Screen, type View } from "../model.js";
+import { EnumValue, walk, type Screen, type View } from "../model.js";
 import { DEVICES, parseBool, type RenderOptions } from "../options.js";
 import type { Pack } from "../packs/registry.js";
 import { sha1Hex } from "../sha1.js";
@@ -27,7 +27,8 @@ import * as chromeMod from "./chrome.js";
 import * as menubarMod from "./menubar.js";
 import { figureParts } from "./period.js";
 import { Renderer, RENDER_ROLES } from "./html.js";
-import { bool, esc, name } from "./util.js";
+import { cssColor } from "./style.js";
+import { at, bool, esc, fmt, int, isNum, name, numValue } from "./util.js";
 
 export { Renderer, RENDER_ROLES };
 
@@ -120,10 +121,51 @@ export function screenIdiom(views: readonly View[], pack: Pack, diags: Diagnosti
   return fallback;
 }
 
+/**
+ * The root view of a watch screen and what it shows, outermost first (R-DEV-011.C2, C28): the selected page of a
+ * TabView, the sidebar of a NavigationSplitView, which the watch draws alone; the last one is the page itself.
+ */
+export function watchPage(views: readonly View[]): View[] {
+  const path: View[] = [];
+  let v: View | undefined = views[0];
+  while (v !== undefined) {
+    path.push(v);
+    const kids: readonly View[] = v.children;
+    if (v.role === "tabs" && kids.length) {
+      const sel = at(v, "selection", "selected", "value", "active");
+      let index = isNum(sel) ? int(numValue(sel)) : 0;
+      kids.forEach((c, i) => {
+        if ((typeof sel === "string" || sel instanceof EnumValue) && fmt(at(c, "label", "title", "text")) === fmt(sel)) index = i;
+      });
+      kids.forEach((c, i) => { if (bool(at(c, "selected"))) index = i; });
+      v = kids[index];
+    } else if (v.role === "tabs" || v.role === "tab" || v.role === "split") v = kids[0];
+    else break;
+  }
+  return path;
+}
+
+/** The colour `.containerBackground(_:for:)` gives the page a watch shows (R-DEV-011.C26), as CSS; "" for none. */
+export function watchBackground(views: readonly View[]): string {
+  const own = (v: View): string => cssColor(v.attrs.get("containerBackground")) ?? "";
+  const find = (v: View): string => {
+    let c = own(v);
+    for (const k of v.children) c = c || find(k);
+    return c;
+  };
+  const path = watchPage(views);
+  for (const v of path.slice(0, -1)) if (own(v)) return own(v);
+  return path.length ? find(path[path.length - 1]) : "";
+}
+
+/**
+ * The navigation title watchOS chrome draws under the time (R-DEV-011.C2): the root NavigationStack's, that of the
+ * page a root TabView shows or of a NavigationSplitView's sidebar; "" when there is none.
+ */
 export function watchTitle(views: readonly View[], renderer: Renderer): string {
-  let v: View | null = views.length ? views[0] : null;
-  while (v !== null && (v.role === "tabs" || v.role === "tab")) v = v.children.length ? v.children[0] : null;
-  if (v === null) return "";
+  const path = watchPage(views);
+  const v = path[path.length - 1];
+  if (v === undefined || ["tabs", "tab", "split"].includes(v.role)) return "";
   let holder: View | null;
   if (v.role === "navstack") {
     holder = renderer.findMod(v.children, "navigationTitle");
@@ -219,7 +261,9 @@ export function renderScreen(screen: Screen, renderer: Renderer, opts: RenderOpt
     frameInner = `${bar}<div class="mkd-window"${titlebar}>${frameInner}</div>`;
   }
 
-  const dims = size === null ? ' data-fit="true"' : ` style="--mkd-w:${intStr(Math.trunc(size[0]))};--mkd-h:${intStr(Math.trunc(size[1]))}"`;
+  const tint = chromeKind === "watchos" ? watchBackground(views) : "";
+  const dims = size === null ? ' data-fit="true"' : ` style="--mkd-w:${intStr(Math.trunc(size[0]))};--mkd-h:${intStr(Math.trunc(size[1]))}`
+    + `${tint ? `;--mkd-container-bg:${esc(tint)}` : ""}"`;
   const modes = appearance === "both" ? ["light", "dark"] : [appearance];
   const cells = modes.map((mode) => {
     const label = appearance === "both" ? `<div class="mkd-cell__label">${strTitle(mode)}</div>` : "";

@@ -679,8 +679,18 @@ both appearances, the case and the Digital Crown around it: the navigation title
 a `List`'s rows are separate platters, a `Button` is a full-width capsule, a `Toggle` a platter with its switch, a
 `Picker` a wheel, a `TabView` vertical pages with their indicator beside the Digital Crown, and the text takes
 watchOS's sizes (Large Title 40 · Title 38 · Title 2 30 · Title 3 20 · Headline 17 semibold · Body 17 · Caption 16 ·
-Caption 2 15 · Footnote 14). `WatchFace`, `Complication` (`.circular`, `.rectangular`, `.corner`, `.inline`) and
-`SmartStack` draw the system's own screens; the gallery shows a watch face too.
+Caption 2 15 · Footnote 14).
+
+A `.borderedProminent` button is filled with the tint, watchOS's green unless `.tint(…)` sets another. The back button
+(`NavigationStack(back: true)`) and the toolbar's items are glass circles in the display's corners
+(`.topBarLeading`, `.topBarTrailing`, `.bottomBar`), and the time and title make room for them. A
+`NavigationSplitView` shows its sidebar alone. `.containerBackground(.blue.gradient, for: .navigation)` tints the display
+behind the content.
+
+`WatchFace`, `Complication` (`.circular`, `.rectangular`, `.corner`, `.inline`) and `SmartStack` draw the system's own
+screens. A `Gauge` in a complication is drawn as watchOS draws it: `.accessoryCircular` an open arc with a marker,
+`.accessoryCircularCapacity` a closed ring, `.accessoryLinearCapacity` a bar, in the colours of `.tint(…)` or
+`.tint(Gradient(colors: […]))`. `WatchFace(…).variant(.infograph)` is an analogue dial with its hands at the face's time.
 
 ```mockitdown source="true" device="watch" title="Outdoor Run" appearance="both"
 // A workout app on Apple Watch (watchOS 26): the elapsed time large in yellow, then the heart rate, the energy,
@@ -720,6 +730,52 @@ TabView {
   Tab("Now Playing", systemImage: "music.note") { Text("Now Playing") }
 }
 .tabViewStyle(.verticalPage)
+```
+
+```mockitdown source="true" device="watch" title="Ferry"
+// A question pushed from a list: the close button in the top leading corner, the display tinted, the primary
+// action filled with watchOS's green.
+import SwiftUI
+
+NavigationStack {
+  VStack(spacing: 6) {
+    Text("18:40 to Heron Island").font(.headline)
+    Text("2 seats left")
+    Button("Book") {}.buttonStyle(.borderedProminent)
+    Button("Later sailing") {}
+  }
+  .toolbar {
+    ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") {} }
+  }
+  .containerBackground(.indigo.gradient, for: .navigation)
+}
+```
+
+```mockitdown source="true" device="watch" title="Infograph face"
+// The analogue face: gauges on the dial and along its corners.
+import SwiftUI
+
+WatchFace("10:09") {
+  Complication("Air quality") {
+    Gauge(value: 0.28, label: "AQI", currentValueLabel: "42")
+      .gaugeStyle(.accessoryCircular)
+      .tint(Gradient(colors: [.green, .yellow, .orange, .red, .purple]))
+  }
+  Complication("Battery") {
+    Gauge(value: 0.8, label: "Battery", currentValueLabel: "80").gaugeStyle(.accessoryCircularCapacity).tint(.green)
+  }
+  Complication("UV") { Text("3") }
+  Complication("Timer") {
+    Gauge(value: 0.5, label: "", currentValueLabel: "14:59").gaugeStyle(.accessoryLinearCapacity).tint(.orange)
+  }
+  .variant(.corner)
+  Complication("Temperature") {
+    Text("18°")
+    Gauge(value: 0.7, label: "").gaugeStyle(.accessoryLinearCapacity).tint(Gradient(colors: [.green, .yellow, .orange]))
+  }
+  .variant(.corner)
+}
+.variant(.infograph)
 ```
 
 ## Apple Vision Pro

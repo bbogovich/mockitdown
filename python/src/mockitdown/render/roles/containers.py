@@ -7,6 +7,8 @@ A mixin of :class:`mockitdown.render.html.Renderer`: the methods rely on its inf
 
 from __future__ import annotations
 
+import re
+
 from ...model import CallValue, View, ViewList
 from .._util import _bool, _fmt, _name, _num, esc, text_html
 from ..style import u
@@ -57,7 +59,13 @@ class ContainerRoles:
         actions = self.slot(v, "actions", "footer")
         if actions:
             parts.append(f'<div class="mkd-card__actions">{actions}</div>')
-        return self.open(v, "card") + "".join(parts) + "</div>"
+        style = {}
+        if self.device == "watch" and v.name == "WatchFace" and _name(v.attr("variant")) == "infograph":
+            # the hands of the analogue dial, at the face's own time (R-DEV-011.C29)
+            clock = re.search(r"([0-9]{1,2}):([0-9]{2})", _fmt(v.attr("title", "label") or ""))
+            hour, minute = (int(clock[1]), int(clock[2])) if clock else (10, 9)
+            style = {"--mkd-hour": f"{hour % 12 * 30 + minute / 2:.1f}deg", "--mkd-minute": f"{minute * 6}deg"}
+        return self.open(v, "card", style=style) + "".join(parts) + "</div>"
 
     def _rows(self, views: list[View], wrap: str) -> str:
         out = []

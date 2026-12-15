@@ -245,6 +245,107 @@
 .mkd-scope .mkd-frame[data-device] .mkd-vstack[data-el="SmartStack"] > * { flex: none; min-height: 70px; padding: 10px 12px; border-radius: 22px; background: #222223; }
 .mkd-scope .mkd-frame[data-device] .mkd-vstack[data-el="SmartStack"] > .mkd-card[data-el="Complication"][data-variant="rectangular"] { background: #222223; }
 
+/* ---------- gauges and the infograph face at watch (R-DEV-011.C29), as the HIG's complication pictures draw them ----------
+   The renderer gives a gauge there its value (--mkd-gauge, 0 to 1) and the colours of a .tint(Gradient(colors: …))
+   as stops from --mkd-g0 over --mkd-gs. An open gauge (.accessoryCircular) is the whole 240-degree arc in those
+   colours with its marker cut out at the value; a closed one a ring over its own darker track. */
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-progress { --mkd-gauge-size: 60px; --mkd-g0: 60deg; --mkd-gs: 240deg; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-progress[data-kind="circular"] .mkd-progress__ring { position: relative; width: var(--mkd-gauge-size); height: var(--mkd-gauge-size); }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-progress[data-kind="circular"] .mkd-progress__ring > svg :is(.mkd-progress__track, .mkd-progress__bar)[class] { stroke-width: 2.3; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-progress[data-kind="circular"] .mkd-progress__ring > svg .mkd-progress__track[class] { stroke: color-mix(in srgb, var(--mkd-accent) 32%, #000000); }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-progress[data-kind="circular"] .mkd-progress__ring > svg .mkd-progress__bar[class] { stroke: var(--mkd-accent); }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-progress[data-kind="circular"] .mkd-progress__ring[data-open="true"] > svg { visibility: hidden; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-progress[data-kind="circular"] .mkd-progress__ring[data-open="true"]::before {
+  content: ""; position: absolute; inset: 0; background: conic-gradient(from 180deg, var(--mkd-gauge-stops, var(--mkd-accent), var(--mkd-accent))); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.21 16.5A9 9 0 1 1 19.79 16.5' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.21 16.5A9 9 0 1 1 19.79 16.5' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-progress[data-kind="circular"] .mkd-progress__ring[data-open="true"]::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--mkd-gauge-size) * 0.096); height: calc(var(--mkd-gauge-size) * 0.096); margin: calc(var(--mkd-gauge-size) * -0.048); border-radius: 50%;
+  box-shadow: 0 0 0 2px #000000; transform: rotate(calc(-120deg + var(--mkd-gauge) * 240deg)) translateY(calc(var(--mkd-gauge-size) * -0.375));
+}
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-progress[data-kind="linear"] { --mkd-g0: 0%; --mkd-gs: 100%; min-width: 0; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-progress[data-kind="linear"][data-el="Gauge"] { grid-template-columns: auto minmax(0, 1fr) auto; align-self: stretch; }
+
+/* a complication holding a gauge: no disc; the gauge fills it, its value inside, its label in the open arc's gap */
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"]:is([data-variant="circular"], [data-variant="corner"], :not([data-variant])):has(> .mkd-card__body > .mkd-progress[data-kind="circular"]) { background: none; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"]:is([data-variant="circular"], [data-variant="corner"], :not([data-variant])):has(> .mkd-card__body > .mkd-progress) > .mkd-card__header { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="circular"] { position: relative; display: grid; grid-template-areas: "ring"; place-items: center; gap: 0; width: 54px; height: 54px; --mkd-gauge-size: 63px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="circular"] .mkd-progress__ring { grid-area: ring; margin: -10px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="circular"] > .mkd-progress__value { grid-area: ring; display: inline-flex; font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: #ffffff; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="circular"] > .mkd-progress__label { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="circular"]:has(> .mkd-progress__ring[data-open="true"]) > .mkd-progress__label {
+  position: absolute; display: block; bottom: 1px; left: 0; right: 0; text-align: center; font-size: 9px; font-weight: 700; line-height: 1; color: var(--mkd-accent);
+}
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="circular"]:has(> .mkd-progress__min):has(> .mkd-progress__ring[data-open="true"]) > .mkd-progress__label { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="circular"] > :is(.mkd-progress__min, .mkd-progress__max) { position: absolute; bottom: 1px; margin: 0; font-size: 10px; font-weight: 700; line-height: 1; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="circular"] > .mkd-progress__min { right: 52%; left: auto; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="circular"] > .mkd-progress__max { left: 52%; right: auto; }
+/* rectangular on a face: its lines on the face itself, without a platter; a linear gauge is a bar over its darker track */
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"] .mkd-card[data-el="Complication"][data-variant="rectangular"] { min-height: 58px; padding: 2px 4px; border-radius: 0; background: none; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"][style*="--mkd-accent:"] { --mkd-face-accent: var(--mkd-accent); }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="linear"] { gap: 2px 0; margin-top: 3px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="linear"] > .mkd-progress__track { height: 9px; border-radius: 5px; background: color-mix(in srgb, var(--mkd-accent) 32%, #000000); }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="linear"]:not([data-variant="accessoryLinear"]) > .mkd-progress__track > .mkd-progress__bar { border-radius: 5px; background: linear-gradient(90deg, var(--mkd-gauge-stops, var(--mkd-accent), var(--mkd-accent))); }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="linear"][data-variant="accessoryLinear"] > .mkd-progress__track { height: 6px; background: linear-gradient(90deg, var(--mkd-gauge-stops, var(--mkd-accent), var(--mkd-accent))); }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="Complication"] .mkd-progress[data-kind="linear"][data-variant="accessoryLinear"] .mkd-progress__marker { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: none; box-shadow: 0 0 0 2px #000000; }
+
+/* WatchFace .infograph: an analogue dial, 88 points in radius, its hands at the face's time (--mkd-hour, --mkd-minute); circular
+   complications on the dial (left, right, bottom, top), corner ones outside it, a gauge there an arc along the dial */
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] { padding: 0; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] > .mkd-card__header { position: absolute; z-index: 3; inset: 0; display: block; pointer-events: none; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] > .mkd-card__header .mkd-card__title { position: absolute; opacity: 0; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] > .mkd-card__header::before {
+  content: ""; position: absolute; left: 16px; top: 36px; width: 176px; height: 176px; border-radius: 50%;
+  background: repeating-conic-gradient(from -0.9deg, #ffffff 0 1.8deg, transparent 1.8deg 30deg), repeating-conic-gradient(from -0.4deg, rgb(255 255 255 / 0.45) 0 0.8deg, transparent 0.8deg 6deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 8px), #000000 calc(100% - 7.5px)); mask: radial-gradient(closest-side, transparent calc(100% - 8px), #000000 calc(100% - 7.5px));
+}
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] > .mkd-card__header::after {
+  content: ""; position: absolute; left: 99px; top: 119px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle, #000000 0 1.5px, var(--mkd-face-accent) 2px);
+}
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"]::before, .mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"]::after {
+  content: ""; position: absolute; z-index: 2; left: 100.5px; width: 7px; border-radius: 4px; background: #ffffff; box-shadow: 0 0 2px 1px rgb(0 0 0 / 0.55);
+  transform-origin: 50% 100%;
+}
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"]::before { top: 78px; height: 46px; transform: rotate(var(--mkd-hour, 304.5deg)); }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"]::after { top: 50px; height: 74px; transform: rotate(var(--mkd-minute, 54deg)); }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] > .mkd-card__body { position: absolute; inset: 0; display: block; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:not([data-variant="corner"]) { position: absolute; left: 82px; top: 102px; width: 44px; height: 44px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:not([data-variant="corner"]) .mkd-progress[data-kind="circular"] { width: 44px; height: 44px; --mkd-gauge-size: 52px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:not([data-variant="corner"]) .mkd-progress[data-kind="circular"] > .mkd-progress__value { font-size: 15px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:not([data-variant="corner"]) .mkd-progress[data-kind="circular"] > :is(.mkd-progress__label, .mkd-progress__min, .mkd-progress__max) { bottom: 0; font-size: 8px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(1 of :not([data-variant="corner"])) { left: 32px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(2 of :not([data-variant="corner"])) { left: 132px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(3 of :not([data-variant="corner"])) { top: 153px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(4 of :not([data-variant="corner"])) { top: 51px; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(n + 5 of :not([data-variant="corner"])) { display: none; }
+/* a corner: the card covers the face; --cx, --cy and --ca are its text's centre and angle, --cf where its arc starts,
+   --cm the arc's shape (mirrored by --cs for the lower corners) */
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(odd of [data-variant="corner"]) { --cf: -62deg; --cm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 196 196'%3E%3Cpath d='M14.1 53.4A95 95 0 0 1 68.6 7.7' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(even of [data-variant="corner"]) { --cf: 18deg; --cm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 196 196'%3E%3Cpath d='M127.4 7.7A95 95 0 0 1 181.9 53.4' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"][data-variant="corner"][class] { position: absolute; inset: 0; width: auto; height: auto; border-radius: 0; background: none; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(1 of [data-variant="corner"]) { --cx: 30px; --cy: 33px; --ca: -40deg; --cs: 1; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(2 of [data-variant="corner"]) { --cx: 178px; --cy: 33px; --ca: 40deg; --cs: 1; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(3 of [data-variant="corner"]) { --cx: 30px; --cy: 215px; --ca: 40deg; --cs: -1; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(4 of [data-variant="corner"]) { --cx: 178px; --cy: 215px; --ca: -40deg; --cs: -1; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] .mkd-card[data-el="Complication"]:nth-child(n + 5 of [data-variant="corner"]) { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"] > .mkd-card__body:not(:has(> .mkd-progress)), .mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"] > .mkd-card__body > :not(.mkd-progress):first-child,
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"] > .mkd-card__body:not(:has(> :not(.mkd-progress))) > .mkd-progress > .mkd-progress__value {
+  position: absolute; left: var(--cx); top: var(--cy); display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -50%) rotate(var(--ca));
+  font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; color: #ffffff;
+}
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"][class] > .mkd-card__header .mkd-card__title {
+  position: absolute; left: var(--cx); top: var(--cy); transform: translate(-50%, -50%) rotate(var(--ca)) translateY(calc(var(--cs) * 14px)); width: max-content; min-width: 0; max-width: none; overflow: visible; line-height: 1; white-space: nowrap; color: var(--mkd-face-accent);
+}
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"] > .mkd-card__body:not(:has(> .mkd-progress)) > :first-child { position: static; transform: none; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"] > .mkd-card__body:has(> .mkd-progress) > :not(.mkd-progress):not(:first-child), .mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"] .mkd-progress > :is(.mkd-progress__label, .mkd-progress__min, .mkd-progress__max),
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"] > .mkd-card__body:has(> :not(.mkd-progress)) > .mkd-progress > .mkd-progress__value { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"] .mkd-progress[data-kind] { position: static; display: block; width: auto; height: auto; margin: 0; --mkd-g0: 90deg; --mkd-gs: 44deg; }
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"] .mkd-progress__track {
+  position: absolute; left: 6px; top: 26px; width: 196px; height: 196px; border-radius: 50%; overflow: hidden; transform: scaleY(var(--cs));
+  background: conic-gradient(from calc(var(--cf) - 90deg), transparent 0 calc(90deg + var(--mkd-gauge) * 44deg), rgb(0 0 0 / 0.68) 0), conic-gradient(from calc(var(--cf) - 90deg), var(--mkd-gauge-stops, var(--mkd-accent), var(--mkd-accent)));
+  -webkit-mask: var(--cm); mask: var(--cm);
+}
+.mkd-scope .mkd-frame[data-device="watch"] .mkd-card[data-el="WatchFace"][data-variant="infograph"] [data-variant="corner"] .mkd-progress__track > * { display: none; }
+
 /* ---------- visionOS (R-DEV-011.C8): Ornament, VolumeView and the Home View ----------
    An Ornament is a glass capsule of controls: in the flow outside a visionOS window; at vision, positioned against
    the window (the containers between are static, swiftui pack) at its edge: .bottom and .top overlapping that
