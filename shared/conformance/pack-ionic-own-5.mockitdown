@@ -1,0 +1,42 @@
+// ionic own elements: IonSearchbar, IonSegment, IonSegmentButton, IonSelect, IonSkeletonText, IonSpinner, IonSplitPane, IonTabBar, IonTabButton, IonTabs, IonTextarea, IonThumbnail
+VStack(alignment: .leading, spacing: 12) {
+  IonSearchbar("Search destinations")
+.frame(width: 340)
+  IonSegment(value: "Upcoming") {
+  IonSegmentButton("Upcoming")
+  IonSegmentButton("Past")
+}
+.frame(width: 300)
+  IonSegmentButton("Content")
+  IonSelect("Cabin", options: ["Economy", "Premium", "Business"], value: "Economy")
+.frame(width: 300)
+  IonSkeletonText(animated: true)
+.frame(width: 240)
+  IonSpinner()
+  IonSplitPane {
+  IonMenu("Mail") {
+    IonItem("Inbox", start: { IonIcon("mail") }).selected()
+    IonItem("Sent", start: { IonIcon("paper-plane") })
+  }
+  IonContent { Text("Inbox") }
+}
+.frame(width: 560, height: 220)
+  IonTabBar(selection: "Trips") {
+  IonTabButton("Explore", icon: "compass")
+  IonTabButton("Trips", icon: "airplane")
+  IonTabButton("Profile", icon: "person")
+}
+.frame(width: 360)
+  TabView { IonTabButton("Inbox") { Text("Inbox content") }; IonTabButton("Archive") { Text("Archive content") } }
+  IonTabs(selection: "Explore") {
+  IonTabButton("Explore", icon: "compass") { IonContent { Text("Places to go") } }
+  IonTabButton("Trips", icon: "airplane")
+  IonTabButton("Saved", icon: "bookmark", badge: 2)
+  IonTabButton("Profile", icon: "person")
+}
+.frame(width: 360, height: 200)
+  IonTextarea("Notes", placeholder: "Anything we should know?", labelPlacement: .stacked)
+.frame(width: 300)
+  IonThumbnail().frame(width: 160, height: 96)
+}
+.padding()

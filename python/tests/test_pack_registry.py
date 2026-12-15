@@ -204,6 +204,24 @@ class PackJsonKeyTests(PackDirTest):
         self.assertIn('data-idiom="mac"', odd.html)
         self.assertTrue(any(d.code == "modifier" and "unknown idiom 'car'" in d.message for d in odd.diagnostics))
 
+    def test_form_idioms(self):  # TC-1 (C12): an idiom drawn at the device's own form, chosen by the form
+        self.pack("modal", {"idioms": {"ios": None, "md": None}, "idiom": "ios",
+                            "formIdioms": {"desktop": "md"}, "modifiers": {"mode": {"attr": "idiom"}}})
+        self.pack("modal-kid", {"extends": "modal", "formIdioms": {"wide": "md"}})
+        reg = PackRegistry((self.dir,))
+        self.assertEqual(reg.get("modal").idioms, {"ios": "", "md": ""})                     # null: the form itself
+        self.assertEqual(reg.get("modal-kid").form_idioms, {"desktop": "md", "wide": "md"})  # inherited, extended
+        screen = 'Text("x")'
+        for device, mode, override in (("phone", "ios", "md"), ("desktop", "md", "ios"), ("tablet", "ios", "md")):
+            with self.subTest(device=device):
+                opts = RenderOptions(pack="modal", pack_paths=(self.dir,), device=device)
+                plain, forced = render(screen, opts), render(screen + f"\n.mode(.{override})", opts)
+                self.assertEqual([str(d) for d in plain.diagnostics + forced.diagnostics], [])
+                self.assertIn(f'data-idiom="{mode}"', plain.html)
+                self.assertIn(f'data-idiom="{override}"', forced.html)
+                for html in (plain.html, forced.html):
+                    self.assertIn(f'data-device="{device}"', html)                          # never another form
+
     def test_modules_select_the_pack(self):  # TC-1 (C2)
         self.pack("acme", {"modules": ["AcmeKit"]})
         r = render('import AcmeKit\nText("x")', RenderOptions(pack_paths=(self.dir,)))

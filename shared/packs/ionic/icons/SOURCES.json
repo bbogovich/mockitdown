@@ -1,0 +1,2897 @@
+{
+  "work": "Ionicons",
+  "package": "ionicons",
+  "version": "8.1.1",
+  "url": "https://registry.npmjs.org/ionicons/-/ionicons-8.1.1.tgz",
+  "archiveSha256": "24ff9502dc2ebd1596330d384a1a526360955f4fb14ad24710d571bbc423d370",
+  "repository": "https://github.com/ionic-team/ionicons",
+  "checked": "2026-12-14",
+  "licence": "MIT",
+  "files": {
+    "add-circle-outline.svg": {
+      "source": "package/dist/svg/add-circle-outline.svg",
+      "sha256": "3395e3b3e59869983c8af1e92eaf3ba94e54f2ff733f21df78dec0c7b515d6b5",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "plus.circle"
+      ]
+    },
+    "add-circle-sharp.svg": {
+      "source": "package/dist/svg/add-circle-sharp.svg",
+      "sha256": "3c120a19fe0742f026317b0ef5ab2ff1b050da6ee7b9b3ac39ac4b7e051588c5",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "plus.circle"
+      ]
+    },
+    "add-outline.svg": {
+      "source": "package/dist/svg/add-outline.svg",
+      "sha256": "5e05bdb07ed6923a6c01cd673aec885953af8b01b9c6526006fbe7ccbf772ddc",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "plus"
+      ]
+    },
+    "add-sharp.svg": {
+      "source": "package/dist/svg/add-sharp.svg",
+      "sha256": "eb5a26d48fee643e392a16556d4c5328639fc64742f4fca92ef092196bd4810a",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "plus"
+      ]
+    },
+    "airplane-outline.svg": {
+      "source": "package/dist/svg/airplane-outline.svg",
+      "sha256": "9f9c597fc917842a6fa48c301dbf8407420a69fd857ef486a482c02ad995c8fa",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "airplane"
+      ]
+    },
+    "airplane-sharp.svg": {
+      "source": "package/dist/svg/airplane-sharp.svg",
+      "sha256": "f7a1fe7c15479a31bce283ca4e0fb6c03c99f0bdd9a7a93587e81905747393ff",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "airplane"
+      ]
+    },
+    "albums-outline.svg": {
+      "source": "package/dist/svg/albums-outline.svg",
+      "sha256": "8d0716e5ad120318e12b90a50904d04158e414f9a405acdfb8cc40c8b12e4694",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:albums"
+      ]
+    },
+    "albums-sharp.svg": {
+      "source": "package/dist/svg/albums-sharp.svg",
+      "sha256": "f33af3c35ce351e1d886af70b8cd19f9702476b152371fc09be271f6530af025",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:albums"
+      ]
+    },
+    "alert-circle-outline.svg": {
+      "source": "package/dist/svg/alert-circle-outline.svg",
+      "sha256": "38dd7f799e5a937dadcb77b34a49cae251417f161992ddb78dc9053e9ccf2f1e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "exclamationmark.circle"
+      ]
+    },
+    "alert-circle-sharp.svg": {
+      "source": "package/dist/svg/alert-circle-sharp.svg",
+      "sha256": "713f6389828ef3c589dc2053323552753459c81458ad20aeac645cfa4cec066e",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "exclamationmark.circle"
+      ]
+    },
+    "analytics-outline.svg": {
+      "source": "package/dist/svg/analytics-outline.svg",
+      "sha256": "84ddbf1223a5f38807410858f5d4452e2b87b5a5c458b4ce4e647083ee402f1b",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "chart.line"
+      ]
+    },
+    "analytics-sharp.svg": {
+      "source": "package/dist/svg/analytics-sharp.svg",
+      "sha256": "c7a633a5bd10eef4b3e897806b81c48c47c7ecd7c4ada3e3c2bbddb0b688f22c",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "chart.line"
+      ]
+    },
+    "apps-outline.svg": {
+      "source": "package/dist/svg/apps-outline.svg",
+      "sha256": "7c1bbad7bb39b86f45ab3c78c0192c4e3e843c584462875d19f6f72943eb0758",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "square.grid.3x3"
+      ]
+    },
+    "apps-sharp.svg": {
+      "source": "package/dist/svg/apps-sharp.svg",
+      "sha256": "b75e50f3012f049441e61dbe2e933427bb71cd9e1590983c5f65754b9c0ff5c7",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "square.grid.3x3"
+      ]
+    },
+    "archive-outline.svg": {
+      "source": "package/dist/svg/archive-outline.svg",
+      "sha256": "bc9cc4771099f7c626cbb4c97b131e2883d2e01082ac3b861fb54fa0ae4b2660",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "archivebox"
+      ]
+    },
+    "archive-sharp.svg": {
+      "source": "package/dist/svg/archive-sharp.svg",
+      "sha256": "437fcffc1a3195f15d10ff4f16a833192e95b2880916351ffd4a557b8789eade",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "archivebox"
+      ]
+    },
+    "arrow-back-outline.svg": {
+      "source": "package/dist/svg/arrow-back-outline.svg",
+      "sha256": "eb295314a17f850e9c2bd8d0ddb982bce2caab829fd8e252e87f17fafc2bf890",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "arrow.left"
+      ]
+    },
+    "arrow-back-sharp.svg": {
+      "source": "package/dist/svg/arrow-back-sharp.svg",
+      "sha256": "6395b22f5f182cb1300da091e643d88ce6d5c41ca7a60ec9dc2d21192d05702b",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "arrow.left",
+        "--mkd-ionic-md-back"
+      ]
+    },
+    "arrow-down-outline.svg": {
+      "source": "package/dist/svg/arrow-down-outline.svg",
+      "sha256": "a6217b7115f2cdefa5feca999e66d7ed39d4fb480fb99fcbc092615279743fa1",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "arrow.down"
+      ]
+    },
+    "arrow-down-sharp.svg": {
+      "source": "package/dist/svg/arrow-down-sharp.svg",
+      "sha256": "a60e0518da04c2f1dc5163f6b1d06e543a200936cda991d5660fe07b18157d5c",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "arrow.down"
+      ]
+    },
+    "arrow-forward-outline.svg": {
+      "source": "package/dist/svg/arrow-forward-outline.svg",
+      "sha256": "853f82076b549ffe78dd67d951b1b16dc9f6c7bea71fbe465e3c7833074aead3",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "arrow.right"
+      ]
+    },
+    "arrow-forward-sharp.svg": {
+      "source": "package/dist/svg/arrow-forward-sharp.svg",
+      "sha256": "55c5db4f911f788f058d8191f1efd5d86e42a675e2ec06917078091ca8485191",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "arrow.right"
+      ]
+    },
+    "arrow-undo-outline.svg": {
+      "source": "package/dist/svg/arrow-undo-outline.svg",
+      "sha256": "19585189362892b2617b94a259e5935d3b0d9ba1641f6a856e183b4d8211a9b6",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "arrowshape.turn.up.left"
+      ]
+    },
+    "arrow-undo-sharp.svg": {
+      "source": "package/dist/svg/arrow-undo-sharp.svg",
+      "sha256": "d01d00d6f1fc92b7cb8fb5e34da4184b93b0f8fcb513ea94b125a8921014dfd5",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "arrowshape.turn.up.left"
+      ]
+    },
+    "arrow-up-outline.svg": {
+      "source": "package/dist/svg/arrow-up-outline.svg",
+      "sha256": "77d1ad11e5b0a8fdd559cbd120959557188f59e1078991c337229bba00070352",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "arrow.up"
+      ]
+    },
+    "arrow-up-sharp.svg": {
+      "source": "package/dist/svg/arrow-up-sharp.svg",
+      "sha256": "90b2df695399a404b3412725fc792596dfd3be1d8ac2c1e58e8b1710ab384db6",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "arrow.up"
+      ]
+    },
+    "attach-outline.svg": {
+      "source": "package/dist/svg/attach-outline.svg",
+      "sha256": "4ad3fa123d1fac0ca4881074744ee85a8fbd2bc9fbe573504c31d62c9724b8c0",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "paperclip"
+      ]
+    },
+    "attach-sharp.svg": {
+      "source": "package/dist/svg/attach-sharp.svg",
+      "sha256": "565307f220f7d655e7af654d9d1491b6b0b9cb396a0cff012daecb51a5bc6100",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "paperclip"
+      ]
+    },
+    "bag-outline.svg": {
+      "source": "package/dist/svg/bag-outline.svg",
+      "sha256": "20812e1252dc32a3dd70a4135bad2787d4e48e7dc9d9cd8fd497111b1dc5a1be",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "bag"
+      ]
+    },
+    "bag-sharp.svg": {
+      "source": "package/dist/svg/bag-sharp.svg",
+      "sha256": "547297052f2dcfb07b8c998c0f9eef0daae3203ff5c195899fec551fd6101b56",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "bag"
+      ]
+    },
+    "bar-chart-outline.svg": {
+      "source": "package/dist/svg/bar-chart-outline.svg",
+      "sha256": "1c7bc05c9e7586d1643afbc957c134e38a4e1600365d287f1f3dfc5e4e9f10ac",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "chart.bar"
+      ]
+    },
+    "bar-chart-sharp.svg": {
+      "source": "package/dist/svg/bar-chart-sharp.svg",
+      "sha256": "5b555eaf7987133542c7d1bf7ed55a61c2b7b4ba795548909ec19803e9da291d",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "chart.bar"
+      ]
+    },
+    "battery-full-outline.svg": {
+      "source": "package/dist/svg/battery-full-outline.svg",
+      "sha256": "ade9b09f89a784df407ece2f819eb10a29e4e84e0d975631cb933faff9a67562",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "battery"
+      ]
+    },
+    "battery-full-sharp.svg": {
+      "source": "package/dist/svg/battery-full-sharp.svg",
+      "sha256": "e48a41c951792b68d312bbe710f078084f826bcee73c138cd643969ae0345c9c",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "battery"
+      ]
+    },
+    "bed-outline.svg": {
+      "source": "package/dist/svg/bed-outline.svg",
+      "sha256": "28aabeccae0542c342be3898e86fe84bd3cecc6ac93b27634a9f8b503825e066",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:bed"
+      ]
+    },
+    "bed-sharp.svg": {
+      "source": "package/dist/svg/bed-sharp.svg",
+      "sha256": "85ee17e2529846967d62ba7021876c4cc1d2617a103757b383e80ac78da744e4",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:bed"
+      ]
+    },
+    "boat-outline.svg": {
+      "source": "package/dist/svg/boat-outline.svg",
+      "sha256": "d532e498be4d18121281a48c48fc52afd557ec2f17e44aa8748181c301ce9466",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:boat"
+      ]
+    },
+    "boat-sharp.svg": {
+      "source": "package/dist/svg/boat-sharp.svg",
+      "sha256": "ecabb1d6aef592957b56d52ea26ec3f5c7be88d3571875bd41d0ce6f42b2c2c1",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:boat"
+      ]
+    },
+    "book-outline.svg": {
+      "source": "package/dist/svg/book-outline.svg",
+      "sha256": "4a683e4aa244e6db32d403d46b9e8877486c3fdefe4ca60a3abdc62ea488fe5f",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "book"
+      ]
+    },
+    "book-sharp.svg": {
+      "source": "package/dist/svg/book-sharp.svg",
+      "sha256": "9c4197560ea93c645e749b691c6f8bb253af32008a8c66e657f1d785d68e5346",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "book"
+      ]
+    },
+    "bookmark-outline.svg": {
+      "source": "package/dist/svg/bookmark-outline.svg",
+      "sha256": "35eb43ad95411d6ecb1324cb93f61d2dc5220ec83689b7ad9e423e2cf8ec5f1a",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "bookmark"
+      ]
+    },
+    "bookmark-sharp.svg": {
+      "source": "package/dist/svg/bookmark-sharp.svg",
+      "sha256": "db23ad36074204c6dbaaee05e61b4347d947ea24fa9430abefaa1617868a93e4",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "bookmark"
+      ]
+    },
+    "briefcase-outline.svg": {
+      "source": "package/dist/svg/briefcase-outline.svg",
+      "sha256": "4225557779a719a804eee71117ff808501931a8138ee35a916d793849e43cdca",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "briefcase"
+      ]
+    },
+    "briefcase-sharp.svg": {
+      "source": "package/dist/svg/briefcase-sharp.svg",
+      "sha256": "7a0a7f6d10113aa672e49951c93dc6e26820bbdd7da51cf0c42ec8629e41853a",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "briefcase"
+      ]
+    },
+    "build-outline.svg": {
+      "source": "package/dist/svg/build-outline.svg",
+      "sha256": "3518d14c641bf46cfe199e4cd6a7954114511b9074c31efa0400f6f3aadf6efe",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "wrench"
+      ]
+    },
+    "build-sharp.svg": {
+      "source": "package/dist/svg/build-sharp.svg",
+      "sha256": "9122654116061f11a19ea73df0d032ae27af52a74c5e144ece2f2929bf9d38f3",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "wrench"
+      ]
+    },
+    "bulb-outline.svg": {
+      "source": "package/dist/svg/bulb-outline.svg",
+      "sha256": "56c2d10676eb948b10d706f1bcca0feec756bd7ba89dcc7189d5f192a32fa1df",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "lightbulb"
+      ]
+    },
+    "bulb-sharp.svg": {
+      "source": "package/dist/svg/bulb-sharp.svg",
+      "sha256": "b03d39d1cbe1f1f6ca9657bcffdc32f83e2dade3d64cc3ab3432194b71b3b056",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "lightbulb"
+      ]
+    },
+    "bus-outline.svg": {
+      "source": "package/dist/svg/bus-outline.svg",
+      "sha256": "e0041c51f649455cb1511133ef1cc0fdc80e0b56b41d9f1b0d56d8e93d1df849",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:bus"
+      ]
+    },
+    "bus-sharp.svg": {
+      "source": "package/dist/svg/bus-sharp.svg",
+      "sha256": "fbc8746726a2ebbd70868f00233f7f1d8930d8925996c0b275fa7ca666d0c52c",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:bus"
+      ]
+    },
+    "business-outline.svg": {
+      "source": "package/dist/svg/business-outline.svg",
+      "sha256": "0bd4f614e924cc8b20e84f6de9bec080fd5fe72e8e41d4e66bc790d30edb9ae5",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "building"
+      ]
+    },
+    "business-sharp.svg": {
+      "source": "package/dist/svg/business-sharp.svg",
+      "sha256": "f68466bef2cdcde5367f71e976bce3fe936df6f0799498feeb3c28cf77b211a5",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "building"
+      ]
+    },
+    "cafe-outline.svg": {
+      "source": "package/dist/svg/cafe-outline.svg",
+      "sha256": "112b3243b9b0e5b59a655bfac20ce775487ea3ea67260655ed6347019b9343c2",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:cafe"
+      ]
+    },
+    "cafe-sharp.svg": {
+      "source": "package/dist/svg/cafe-sharp.svg",
+      "sha256": "32a233f060d878a27a27c987869da2d9af3ebebd9a584f1978b9a7a10a5bc505",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:cafe"
+      ]
+    },
+    "calendar-outline.svg": {
+      "source": "package/dist/svg/calendar-outline.svg",
+      "sha256": "08b9fc137e76bdcfb6cccb1daf4a81256ce51d956290baa74d367ad5a421170b",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "calendar"
+      ]
+    },
+    "calendar-sharp.svg": {
+      "source": "package/dist/svg/calendar-sharp.svg",
+      "sha256": "79c8187fb8af4ca75bde37350e59c5185d9da513880e5abf3c6a07bb8f3d2827",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "calendar"
+      ]
+    },
+    "call-outline.svg": {
+      "source": "package/dist/svg/call-outline.svg",
+      "sha256": "a5e4c3b0866ac5c7fe0b5c9dc05a52fa1d84afe11e7dd6866dbb1cc1a5c0e7d5",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "phone"
+      ]
+    },
+    "call-sharp.svg": {
+      "source": "package/dist/svg/call-sharp.svg",
+      "sha256": "567806a40e86cec55247d19a05fac633a23476e2473039520e1871da9fe35271",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "phone"
+      ]
+    },
+    "camera-outline.svg": {
+      "source": "package/dist/svg/camera-outline.svg",
+      "sha256": "0bb45cc6ef5b5aa059286bd10d5da987631187b4811fd688c972d8190ce344b4",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "camera"
+      ]
+    },
+    "camera-reverse-outline.svg": {
+      "source": "package/dist/svg/camera-reverse-outline.svg",
+      "sha256": "542d8782afa0ca6e13891a80cd720496f0d139357a8e09c0bf252913a55c4810",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:camera-reverse"
+      ]
+    },
+    "camera-reverse-sharp.svg": {
+      "source": "package/dist/svg/camera-reverse-sharp.svg",
+      "sha256": "51b4b5f1261d352f052121c12597cb15584065e389a4ac7504cb8e32453f6431",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:camera-reverse"
+      ]
+    },
+    "camera-sharp.svg": {
+      "source": "package/dist/svg/camera-sharp.svg",
+      "sha256": "88ce3c2aa40c017518238bb0074ef270428e6432518c536303ef3009151e7129",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "camera"
+      ]
+    },
+    "car-outline.svg": {
+      "source": "package/dist/svg/car-outline.svg",
+      "sha256": "5b3435ee9ceddf29587a17e77521fb9f54bae705585be34d0e47b64a263a4e9e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:car"
+      ]
+    },
+    "car-sharp.svg": {
+      "source": "package/dist/svg/car-sharp.svg",
+      "sha256": "e4a9dc06b5f0ae0aab31ddb8ee7746d4ed5df7e6047a32be4a8ca325e235abae",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:car"
+      ]
+    },
+    "card-outline.svg": {
+      "source": "package/dist/svg/card-outline.svg",
+      "sha256": "7dd7e6617ec57766568727c15ad40b226bf07efb9d54645e71496e6ea378d309",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "creditcard"
+      ]
+    },
+    "card-sharp.svg": {
+      "source": "package/dist/svg/card-sharp.svg",
+      "sha256": "28d45dc3bc9c07def63470a6c8eff030020bd66a005d85f23d61c79c1e6c187e",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "creditcard"
+      ]
+    },
+    "cart-outline.svg": {
+      "source": "package/dist/svg/cart-outline.svg",
+      "sha256": "657f2385e8f426fed1aed928d6bae4fcff096ad311eeef783eb64b8acaa11cc7",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "cart"
+      ]
+    },
+    "cart-sharp.svg": {
+      "source": "package/dist/svg/cart-sharp.svg",
+      "sha256": "4a1422a554b3d188888d8f781083951c327db5a61fe75759ad663fadfd979430",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "cart"
+      ]
+    },
+    "cash-outline.svg": {
+      "source": "package/dist/svg/cash-outline.svg",
+      "sha256": "3e994ea9cfab51a7de0da62064635dedd549dc3b69a67d56413fcf765860cfd7",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "dollarsign"
+      ]
+    },
+    "cash-sharp.svg": {
+      "source": "package/dist/svg/cash-sharp.svg",
+      "sha256": "7cba947cfe63d03e984ded5e7386cbfed38c6d5bc854afe69aa3fa231dd47a57",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "dollarsign"
+      ]
+    },
+    "cellular-outline.svg": {
+      "source": "package/dist/svg/cellular-outline.svg",
+      "sha256": "47baa1b857117a4b9302aa74e8b34df08839d52102871c756dc4a02a4b30980f",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "cellularbars"
+      ]
+    },
+    "cellular-sharp.svg": {
+      "source": "package/dist/svg/cellular-sharp.svg",
+      "sha256": "06e79cd626673247c60e5f0fa2e9be138ac87e6cf6d535314a64b5cf81694277",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "cellularbars"
+      ]
+    },
+    "chatbubble-outline.svg": {
+      "source": "package/dist/svg/chatbubble-outline.svg",
+      "sha256": "17ebce5928c046c3f1f5d1d1a34e04a695df20bb52fb06806323ed7e9a1592ff",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "message"
+      ]
+    },
+    "chatbubble-sharp.svg": {
+      "source": "package/dist/svg/chatbubble-sharp.svg",
+      "sha256": "a28b96d8d72977699f901422be2553127beadaed712d9d13702d126da3473e71",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "message"
+      ]
+    },
+    "chatbubbles-outline.svg": {
+      "source": "package/dist/svg/chatbubbles-outline.svg",
+      "sha256": "92286399878da8fa9d26a1e98d8266a835943c19b4c69b49b7d26384c29c706e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:chatbubbles"
+      ]
+    },
+    "chatbubbles-sharp.svg": {
+      "source": "package/dist/svg/chatbubbles-sharp.svg",
+      "sha256": "4617ca3ec63d268e89796667c1c7b19914dba785e315324070aaaa199237cf56",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:chatbubbles"
+      ]
+    },
+    "checkmark-circle-outline.svg": {
+      "source": "package/dist/svg/checkmark-circle-outline.svg",
+      "sha256": "097d39e73465ab4920a07865c8b4163c049ab0aeafa35f44a12401446ba85e92",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "checkmark.circle"
+      ]
+    },
+    "checkmark-circle-sharp.svg": {
+      "source": "package/dist/svg/checkmark-circle-sharp.svg",
+      "sha256": "0a299e4360aaa28f5327b7b0c7e8b9e48d6bb08c0bf0144c9db7707cbdd22050",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "checkmark.circle"
+      ]
+    },
+    "checkmark-outline.svg": {
+      "source": "package/dist/svg/checkmark-outline.svg",
+      "sha256": "5f0c5f5c5e48b59dbe11466a320c819794eaf7f7ebb406e8410a6dc17b53127f",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "checkmark"
+      ]
+    },
+    "checkmark-sharp.svg": {
+      "source": "package/dist/svg/checkmark-sharp.svg",
+      "sha256": "f69ee324176613a41bec49187158a3a80160fe738a2f97691b3e70cee7e8aedf",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "checkmark"
+      ]
+    },
+    "chevron-back-outline.svg": {
+      "source": "package/dist/svg/chevron-back-outline.svg",
+      "sha256": "4fe5652d636c4f425e169bc5fad63a2a41802e1703168f2fa446e91ba3d8fd09",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "chevron.left"
+      ]
+    },
+    "chevron-back-sharp.svg": {
+      "source": "package/dist/svg/chevron-back-sharp.svg",
+      "sha256": "1c384d3f970935aae6a00b04f29a0890ea8cb9101f09ecd8d8973f757a329268",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "chevron.left"
+      ]
+    },
+    "chevron-down-outline.svg": {
+      "source": "package/dist/svg/chevron-down-outline.svg",
+      "sha256": "e7c93986e0e1acef4f8c87f75407a06aad69a4231457c956983f06889304d56e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "chevron.down"
+      ]
+    },
+    "chevron-down-sharp.svg": {
+      "source": "package/dist/svg/chevron-down-sharp.svg",
+      "sha256": "1e23cd35e6366d6eff7343519539204362311de1f4b077222338fdf9f7d2d946",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "chevron.down"
+      ]
+    },
+    "chevron-expand-outline.svg": {
+      "source": "package/dist/svg/chevron-expand-outline.svg",
+      "sha256": "8f9e2d43199730a463aa422a1fd44f714b5b22b4cf7a707aece15773e81cd940",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "chevron.up.down"
+      ]
+    },
+    "chevron-expand-sharp.svg": {
+      "source": "package/dist/svg/chevron-expand-sharp.svg",
+      "sha256": "5c027a3f4a678ac47114d6fddbb7f73de7f4176005846bf9d4c5b8cf36b4730a",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "chevron.up.down"
+      ]
+    },
+    "chevron-forward-outline.svg": {
+      "source": "package/dist/svg/chevron-forward-outline.svg",
+      "sha256": "859c42a34507364fa3a3689dec2e940f75ac35f0bfe1856437a743408ddbfeb9",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "chevron.right"
+      ]
+    },
+    "chevron-forward-sharp.svg": {
+      "source": "package/dist/svg/chevron-forward-sharp.svg",
+      "sha256": "38394ce38f7ada2c44e7de07b4a19f88c6cd8a33ee2d9a2bdc1312f20e95bfe0",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "chevron.right"
+      ]
+    },
+    "chevron-up-outline.svg": {
+      "source": "package/dist/svg/chevron-up-outline.svg",
+      "sha256": "c9d145245834a54db3391a6581242b91d56994ee53364486c1f47e5addf35978",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "chevron.up"
+      ]
+    },
+    "chevron-up-sharp.svg": {
+      "source": "package/dist/svg/chevron-up-sharp.svg",
+      "sha256": "a016cada79f2834e16905a3d96c52fe770011ad039ff7a3da18cc40945871074",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "chevron.up"
+      ]
+    },
+    "close-circle-outline.svg": {
+      "source": "package/dist/svg/close-circle-outline.svg",
+      "sha256": "ef414e5e2c1ff5a97c436fbd1af341fa24114cdded2a233c3ee6435b46912f23",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "xmark.circle"
+      ]
+    },
+    "close-circle-sharp.svg": {
+      "source": "package/dist/svg/close-circle-sharp.svg",
+      "sha256": "cd413c3f6cb0a365db9f4d1886b41bc5fef31a062821c88caaa071b9dee35ade",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "xmark.circle"
+      ]
+    },
+    "close-outline.svg": {
+      "source": "package/dist/svg/close-outline.svg",
+      "sha256": "9b0157f1a27d431e6d933de10ac86d556251416d879536d8e246627407299a79",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "xmark"
+      ]
+    },
+    "close-sharp.svg": {
+      "source": "package/dist/svg/close-sharp.svg",
+      "sha256": "b460295eb7f6650faf697636c2489dc0609b77aa616fcbbd7563da8e7559fd65",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "xmark"
+      ]
+    },
+    "cloud-outline.svg": {
+      "source": "package/dist/svg/cloud-outline.svg",
+      "sha256": "86cda54fe16906edbcec216c7249827aa60bfce2838923e6cfb7a62b594d40e9",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "cloud"
+      ]
+    },
+    "cloud-sharp.svg": {
+      "source": "package/dist/svg/cloud-sharp.svg",
+      "sha256": "f5147c39aefd7971f0bdd0a0ec32e3525c28306f997a5f8a7659ab3d96a62f15",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "cloud"
+      ]
+    },
+    "compass-outline.svg": {
+      "source": "package/dist/svg/compass-outline.svg",
+      "sha256": "1cb533632664bac680ba31c7f2b7972e4ed54646322c96c10bc099d7e78794a0",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:compass"
+      ]
+    },
+    "compass-sharp.svg": {
+      "source": "package/dist/svg/compass-sharp.svg",
+      "sha256": "1b4de7a52b2d59fd5e41bd055db313f8737ee16fe177d49f389a1e05f2db165c",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:compass"
+      ]
+    },
+    "copy-outline.svg": {
+      "source": "package/dist/svg/copy-outline.svg",
+      "sha256": "5b9d98ff57639d5d10d9d9d96aee6eb523e9cefc64c1840f3591596a7f0c6022",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "doc.on.doc"
+      ]
+    },
+    "copy-sharp.svg": {
+      "source": "package/dist/svg/copy-sharp.svg",
+      "sha256": "613d8c4b00bebaa4ac945f30c5f6ca720a703a0fb628d496bc21b28c0f201692",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "doc.on.doc"
+      ]
+    },
+    "create-outline.svg": {
+      "source": "package/dist/svg/create-outline.svg",
+      "sha256": "223ca34b3b5a5bde914dc6db0a8427a4e6d249ae3f001130267f9aff9bb6d156",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "square.and.pencil"
+      ]
+    },
+    "create-sharp.svg": {
+      "source": "package/dist/svg/create-sharp.svg",
+      "sha256": "f5e0dd0c31881e90fd9ce0cb65f74f64343b2a5d937dc0f716af468b486b3869",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "square.and.pencil"
+      ]
+    },
+    "cube-outline.svg": {
+      "source": "package/dist/svg/cube-outline.svg",
+      "sha256": "4bbee45c1c077a95a2498e933292fd08a6091b4faf3a82fad7e1a1734bf3c744",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "cube"
+      ]
+    },
+    "cube-sharp.svg": {
+      "source": "package/dist/svg/cube-sharp.svg",
+      "sha256": "cd9358659689ee626e80631d90e90f9bb2668fcf99fb1fc366f4bff21cd406d4",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "cube"
+      ]
+    },
+    "document-outline.svg": {
+      "source": "package/dist/svg/document-outline.svg",
+      "sha256": "2139cb11f0bec33a42b2fe91311d20b4a6bd1c8a434d5322ff92c611c27ad9ec",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "doc"
+      ]
+    },
+    "document-sharp.svg": {
+      "source": "package/dist/svg/document-sharp.svg",
+      "sha256": "39a8a4ca5b02a88fd32d8d3d5665027b295d026623476cb9b934947d9c9ac5ea",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "doc"
+      ]
+    },
+    "download-outline.svg": {
+      "source": "package/dist/svg/download-outline.svg",
+      "sha256": "5574649a91bc062deeb7f5c87e40875350a9e56ffefb339b8b82d91d7aa5d887",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "arrow.down.to.line"
+      ]
+    },
+    "download-sharp.svg": {
+      "source": "package/dist/svg/download-sharp.svg",
+      "sha256": "6f402b86af20af23ea26dc0ae9f76fc28be3e3b8b1f8581e7892bdf4051cb381",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "arrow.down.to.line"
+      ]
+    },
+    "earth-outline.svg": {
+      "source": "package/dist/svg/earth-outline.svg",
+      "sha256": "56e745e254e4752da277b8f8bae029871687ee1c5951a5f0cb8927b7b5f11e0e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:earth"
+      ]
+    },
+    "earth-sharp.svg": {
+      "source": "package/dist/svg/earth-sharp.svg",
+      "sha256": "79614ad17770220278738dd696c3f89d245202c7fbef4f03f19207ec62992154",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:earth"
+      ]
+    },
+    "ellipse-outline.svg": {
+      "source": "package/dist/svg/ellipse-outline.svg",
+      "sha256": "05a2af413798ef7082de991c9f8907b6f01aad1d1e67276bc36f22d7009fcb2f",
+      "modes": [
+        "ios",
+        "md"
+      ],
+      "draws": [
+        "circle"
+      ]
+    },
+    "ellipse-sharp.svg": {
+      "source": "package/dist/svg/ellipse-sharp.svg",
+      "sha256": "c6eb4c48f539eb53705b1b5a9fa337760f7dead325429c4524806c529c28fca7",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "circle.fill"
+      ]
+    },
+    "ellipse.svg": {
+      "source": "package/dist/svg/ellipse.svg",
+      "sha256": "c6eb4c48f539eb53705b1b5a9fa337760f7dead325429c4524806c529c28fca7",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "circle.fill"
+      ]
+    },
+    "ellipsis-horizontal-outline.svg": {
+      "source": "package/dist/svg/ellipsis-horizontal-outline.svg",
+      "sha256": "0bf8fbae847df5429394c32d9e040de3872ff88603b657a963ef8bb2db5811ff",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ellipsis"
+      ]
+    },
+    "ellipsis-horizontal-sharp.svg": {
+      "source": "package/dist/svg/ellipsis-horizontal-sharp.svg",
+      "sha256": "7ddc671783b452c8586441de6b78bd3f284266df3c646977054d59bf3eadcdd7",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ellipsis"
+      ]
+    },
+    "ellipsis-vertical-outline.svg": {
+      "source": "package/dist/svg/ellipsis-vertical-outline.svg",
+      "sha256": "941b16fdbf912d61cea1c7a1b88aef3c380941adc838a4ec489d7e6dc65293e9",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ellipsis.vertical"
+      ]
+    },
+    "ellipsis-vertical-sharp.svg": {
+      "source": "package/dist/svg/ellipsis-vertical-sharp.svg",
+      "sha256": "f523592c100a14d9968bdc74c12f8e7cb63fb1a343d919884165e23e620c5441",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ellipsis.vertical"
+      ]
+    },
+    "eye-off-outline.svg": {
+      "source": "package/dist/svg/eye-off-outline.svg",
+      "sha256": "b01d6304ca6e702736d6d72f1ed9d7ba87031c24fa65f3240ffbc16464a5d6d6",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "eye.slash"
+      ]
+    },
+    "eye-off-sharp.svg": {
+      "source": "package/dist/svg/eye-off-sharp.svg",
+      "sha256": "58ce6f47051a0fa67e3d9c9ebb8c2de48d3eb41b4b3524d328bc2abbb9fd2ebf",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "eye.slash"
+      ]
+    },
+    "eye-outline.svg": {
+      "source": "package/dist/svg/eye-outline.svg",
+      "sha256": "9f23ed91fa2859f7cf2b87f45d860d22922a20453a993e70233504e40fb39faa",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "eye"
+      ]
+    },
+    "eye-sharp.svg": {
+      "source": "package/dist/svg/eye-sharp.svg",
+      "sha256": "ae61763680c5e64a9e1d9912f7d4a8a45ddf458b229b312e8fbba151d87ea02c",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "eye"
+      ]
+    },
+    "file-tray-outline.svg": {
+      "source": "package/dist/svg/file-tray-outline.svg",
+      "sha256": "e6e114e09104694e39627f79acb3c2e1263b53901deeb5584c6426e76ba46d61",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "tray"
+      ]
+    },
+    "file-tray-sharp.svg": {
+      "source": "package/dist/svg/file-tray-sharp.svg",
+      "sha256": "5b6742900bce27662151b0a203af7e06c7c1bfeffca7100be2d3c966109fab8d",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "tray"
+      ]
+    },
+    "filter-outline.svg": {
+      "source": "package/dist/svg/filter-outline.svg",
+      "sha256": "9ce98806602761ce2b587cbb60465e1d53983d9b034fbc85ebd39d939638262c",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "line.3.horizontal.decrease"
+      ]
+    },
+    "filter-sharp.svg": {
+      "source": "package/dist/svg/filter-sharp.svg",
+      "sha256": "9a0e24f1cabd3d340148a0274d81f579e215d1e061825ba4069f411bcf8bf1d1",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "line.3.horizontal.decrease"
+      ]
+    },
+    "flag-outline.svg": {
+      "source": "package/dist/svg/flag-outline.svg",
+      "sha256": "4567efc303d20e2335e9e3c6ea6f40a050cdcca410255ee627563eaa82c3eb95",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "flag"
+      ]
+    },
+    "flag-sharp.svg": {
+      "source": "package/dist/svg/flag-sharp.svg",
+      "sha256": "6aa1c21deb1cd03d7e80c688d0fe1477cb6568d3b0f804d71e9346bc43dc5608",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "flag"
+      ]
+    },
+    "flame-outline.svg": {
+      "source": "package/dist/svg/flame-outline.svg",
+      "sha256": "23cc232ad56e42d2a6fc299058fd3e14f0fd28bc26beed8ff0f1d68858c45141",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:flame"
+      ]
+    },
+    "flame-sharp.svg": {
+      "source": "package/dist/svg/flame-sharp.svg",
+      "sha256": "d7b3a563a305e1196435ee9639753275337f0f8ebd5c2df666db89b56a2f37ce",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:flame"
+      ]
+    },
+    "flash-outline.svg": {
+      "source": "package/dist/svg/flash-outline.svg",
+      "sha256": "a3d7303fef44daecec1917f6609af9e2f2d49b276f24fbad91a3da728320a66e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "bolt"
+      ]
+    },
+    "flash-sharp.svg": {
+      "source": "package/dist/svg/flash-sharp.svg",
+      "sha256": "171db9a2ab6dbb098670387cf5ee81e13ca6b8f02c79e5e11a3467df08e13e3b",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "bolt"
+      ]
+    },
+    "folder-outline.svg": {
+      "source": "package/dist/svg/folder-outline.svg",
+      "sha256": "4f1e9451d2d527599df59498e15ce6f2dab44f5eb6745155de4a76e4f0a53501",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "folder"
+      ]
+    },
+    "folder-sharp.svg": {
+      "source": "package/dist/svg/folder-sharp.svg",
+      "sha256": "d5dfb67eb6c8486b492c3b5eb66dced1f9a750ba201296cd07327b2b6869582c",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "folder"
+      ]
+    },
+    "globe-outline.svg": {
+      "source": "package/dist/svg/globe-outline.svg",
+      "sha256": "26c7b1386840b046255f18be9fbf156be39ade5c05da9918e756a7ea5e0a1f7e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "globe"
+      ]
+    },
+    "globe-sharp.svg": {
+      "source": "package/dist/svg/globe-sharp.svg",
+      "sha256": "3a3be4edbdf18a528ff0dfdde941c9c647a6eb125d4de43598659ef8a3efaf89",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "globe"
+      ]
+    },
+    "grid-outline.svg": {
+      "source": "package/dist/svg/grid-outline.svg",
+      "sha256": "cf7c7c607b52bf4f1f1bb9b707e4c18d35b85a6be891b9210188f32b758aaa7a",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "square.grid.2x2"
+      ]
+    },
+    "grid-sharp.svg": {
+      "source": "package/dist/svg/grid-sharp.svg",
+      "sha256": "33738b863cde1ced7022f14095c8cde3b322be0cafa61622eb7d88241161db5f",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "square.grid.2x2"
+      ]
+    },
+    "heart-outline.svg": {
+      "source": "package/dist/svg/heart-outline.svg",
+      "sha256": "8cf17b8374b201b832129c9f6c25c7f4c56ea4fc3f16409b6f7d0c974bddd36a",
+      "modes": [
+        "ios",
+        "md"
+      ],
+      "draws": [
+        "heart"
+      ]
+    },
+    "heart-sharp.svg": {
+      "source": "package/dist/svg/heart-sharp.svg",
+      "sha256": "258f641fb8101ba802be9583d75d7e1383970d851599c3ed757b107499f1d5a3",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "heart.fill"
+      ]
+    },
+    "heart.svg": {
+      "source": "package/dist/svg/heart.svg",
+      "sha256": "af3385cd8318f3e86f73b32273131f95d94076efb2ee02d21f399e9d793cfa63",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "heart.fill"
+      ]
+    },
+    "help-circle-outline.svg": {
+      "source": "package/dist/svg/help-circle-outline.svg",
+      "sha256": "a40df2ca57bae396a843bd94048686dfc88b460933fe261418bca2c3d0bd3837",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "questionmark.circle"
+      ]
+    },
+    "help-circle-sharp.svg": {
+      "source": "package/dist/svg/help-circle-sharp.svg",
+      "sha256": "4be9df9ad032a7da36861bbe392edcad9dd60104a2e27b42894456d6bb62debb",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "questionmark.circle"
+      ]
+    },
+    "help-outline.svg": {
+      "source": "package/dist/svg/help-outline.svg",
+      "sha256": "8ba4be1e6470abc18a11a24b212eccdc1cf81d345b45e535713ca016fafce56b",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "questionmark"
+      ]
+    },
+    "help-sharp.svg": {
+      "source": "package/dist/svg/help-sharp.svg",
+      "sha256": "80f35ffcb00089f22ad2f478b4c4e1079ffb5526f7c7f0636375d9c9037068b7",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "questionmark"
+      ]
+    },
+    "home-outline.svg": {
+      "source": "package/dist/svg/home-outline.svg",
+      "sha256": "0f291d59a83e28167c9889e571124355b6a0f00642390e7b490b553aea417686",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "house"
+      ]
+    },
+    "home-sharp.svg": {
+      "source": "package/dist/svg/home-sharp.svg",
+      "sha256": "05d67285efe91317094e06e0a5c724d32807facce6d8b2a6aee6df752dfdae7b",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "house"
+      ]
+    },
+    "image-outline.svg": {
+      "source": "package/dist/svg/image-outline.svg",
+      "sha256": "1bc87f5ec511d77fdf43ec71a84511768b6fb1d036e63cb2546d34f4e5fba68e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "photo"
+      ]
+    },
+    "image-sharp.svg": {
+      "source": "package/dist/svg/image-sharp.svg",
+      "sha256": "0fa4d6ff2ae980b6be88cba1b042bdf9941adb3b6320eadcf022a60b288dc3d3",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "photo"
+      ]
+    },
+    "images-outline.svg": {
+      "source": "package/dist/svg/images-outline.svg",
+      "sha256": "268afe9614acbc0f5e404124e3b3b985740491f8ef4417a2f01db2fe85caa1a1",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:images"
+      ]
+    },
+    "images-sharp.svg": {
+      "source": "package/dist/svg/images-sharp.svg",
+      "sha256": "2a805ad0a2156b36e440a812fe1c245ae9f106c9e01e167d341e8ef2bca46386",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:images"
+      ]
+    },
+    "information-circle-outline.svg": {
+      "source": "package/dist/svg/information-circle-outline.svg",
+      "sha256": "c4a5bbaaaa1e9155f5bafba8870f7547499458235a3e051c980aa3ffc524c185",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "info.circle"
+      ]
+    },
+    "information-circle-sharp.svg": {
+      "source": "package/dist/svg/information-circle-sharp.svg",
+      "sha256": "98681dc8ac1850e1b551e2aae9e6f18c9fc6ed643a699a7549080ac5093e6bf2",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "info.circle"
+      ]
+    },
+    "key-outline.svg": {
+      "source": "package/dist/svg/key-outline.svg",
+      "sha256": "e514a7dae8cc221048601f7693ad46849edd8ddb4a25e4d32a731eeaf3b029a7",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "key"
+      ]
+    },
+    "key-sharp.svg": {
+      "source": "package/dist/svg/key-sharp.svg",
+      "sha256": "9969f96a94b29e87aef6237eaf85cadfb82e47cb63bef51a62f0d487908df05a",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "key"
+      ]
+    },
+    "leaf-outline.svg": {
+      "source": "package/dist/svg/leaf-outline.svg",
+      "sha256": "2d5b6b32fc237f76c83b1560694511f60a83cc236d54fb23dfc7fd0c3616bc67",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:leaf"
+      ]
+    },
+    "leaf-sharp.svg": {
+      "source": "package/dist/svg/leaf-sharp.svg",
+      "sha256": "01b79cae4e9b327ba6f56ae50e89e6c9d7a7271e9fae9bd050e1418121363d91",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:leaf"
+      ]
+    },
+    "link-outline.svg": {
+      "source": "package/dist/svg/link-outline.svg",
+      "sha256": "d49895d217b15e90e5fdf2ee9a466ccd8d2375956ea30d20b00dc209ca15a5bd",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "link"
+      ]
+    },
+    "link-sharp.svg": {
+      "source": "package/dist/svg/link-sharp.svg",
+      "sha256": "ff2953651d2eef62785af1d9754fefef1ad09019185fbf770f68d1683fd5485a",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "link"
+      ]
+    },
+    "list-outline.svg": {
+      "source": "package/dist/svg/list-outline.svg",
+      "sha256": "c36cbcb6bd94cd4f32c0b6da83286b14e74ade44f9ddafcb40c82255fa167da3",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "list.bullet"
+      ]
+    },
+    "list-sharp.svg": {
+      "source": "package/dist/svg/list-sharp.svg",
+      "sha256": "b2de6f02b62c01291530204fe31088cb834f63d58c49db0b6e7d9fe670642825",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "list.bullet"
+      ]
+    },
+    "location-outline.svg": {
+      "source": "package/dist/svg/location-outline.svg",
+      "sha256": "5a2a4f0c80a22757d5f211f5a72bc984203d518913bfe2fcc9e73c8462d6c8d8",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "mappin"
+      ]
+    },
+    "location-sharp.svg": {
+      "source": "package/dist/svg/location-sharp.svg",
+      "sha256": "1c1ba2e5c10787d5732b00589dda9164d82cdc9b2fb805c895579e302b2a44e4",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "mappin"
+      ]
+    },
+    "lock-closed-outline.svg": {
+      "source": "package/dist/svg/lock-closed-outline.svg",
+      "sha256": "050344afe6849b40dce8d8ea311bea3038519527e7e2bdea8060dd86db7c09bb",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "lock"
+      ]
+    },
+    "lock-closed-sharp.svg": {
+      "source": "package/dist/svg/lock-closed-sharp.svg",
+      "sha256": "b18d963ea72269fb4cb28485a8a17298e10e0c5a7764ddb52515706cacec1d6a",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "lock"
+      ]
+    },
+    "lock-open-outline.svg": {
+      "source": "package/dist/svg/lock-open-outline.svg",
+      "sha256": "2ee6ac762c2bef8699e19f2ad17c8e4ec05dfa881854a04814df6ac09d910f1e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "lock.open"
+      ]
+    },
+    "lock-open-sharp.svg": {
+      "source": "package/dist/svg/lock-open-sharp.svg",
+      "sha256": "3005763a3d14bcb417b084f1bf3f2e0175d5cb331d8a21102b909262468335ed",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "lock.open"
+      ]
+    },
+    "log-in-outline.svg": {
+      "source": "package/dist/svg/log-in-outline.svg",
+      "sha256": "801c182ad5322b71acba5ddbdc0b87788927b8102225bb9cc3f3adf014251c4e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:log-in"
+      ]
+    },
+    "log-in-sharp.svg": {
+      "source": "package/dist/svg/log-in-sharp.svg",
+      "sha256": "d22c889d00131ae3aa17d822f46a82c5742658f8eab3a2c44f2c9021a9575545",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:log-in"
+      ]
+    },
+    "log-out-outline.svg": {
+      "source": "package/dist/svg/log-out-outline.svg",
+      "sha256": "6ea76a97b2e193cca8edb8963a15324755751b2adc0f223beb28f18ce51bfb5a",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "rectangle.portrait.and.arrow.right"
+      ]
+    },
+    "log-out-sharp.svg": {
+      "source": "package/dist/svg/log-out-sharp.svg",
+      "sha256": "9653e8c89f14699fee17054466d3ad7d1d8b0cb1f984d69488e79b5605825b3d",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "rectangle.portrait.and.arrow.right"
+      ]
+    },
+    "mail-open-outline.svg": {
+      "source": "package/dist/svg/mail-open-outline.svg",
+      "sha256": "d3fbfcb10662705cfdd9eeba9af623092804b5363804f670be63e188186aa6b4",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:mail-open"
+      ]
+    },
+    "mail-open-sharp.svg": {
+      "source": "package/dist/svg/mail-open-sharp.svg",
+      "sha256": "f9e5c3bd2bca7fb9995cff31b3ccd10a68d3a7d7392ef8b20a32bb85f04ef97b",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:mail-open"
+      ]
+    },
+    "mail-outline.svg": {
+      "source": "package/dist/svg/mail-outline.svg",
+      "sha256": "9f5aaed3276d76298d5667c6e3341dda2ff562fcff5cfbf3931b2f01b2940ef9",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "envelope"
+      ]
+    },
+    "mail-sharp.svg": {
+      "source": "package/dist/svg/mail-sharp.svg",
+      "sha256": "00d26e763e390fb0d1b6884003b0623472ac225dd41e479fc397e6c5c0a5ff16",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "envelope"
+      ]
+    },
+    "mail-unread-outline.svg": {
+      "source": "package/dist/svg/mail-unread-outline.svg",
+      "sha256": "2db7e70401b5c9d47a08d6f478851b45635ff13649ab97e39f8ccd2c84895f71",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:mail-unread"
+      ]
+    },
+    "mail-unread-sharp.svg": {
+      "source": "package/dist/svg/mail-unread-sharp.svg",
+      "sha256": "11003f4a98e0f40feb5a1797173fd258a51092e257fff7bf2798d107dde4a1f7",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:mail-unread"
+      ]
+    },
+    "map-outline.svg": {
+      "source": "package/dist/svg/map-outline.svg",
+      "sha256": "a89481cefdf55c9678d7358513cc66ec5b80ebd28fd49d7a925d66428cf5bd50",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "map"
+      ]
+    },
+    "map-sharp.svg": {
+      "source": "package/dist/svg/map-sharp.svg",
+      "sha256": "cfaa95b3275f1c1be7f47cdef5030295a8694d202f8149731209c3100cbd1048",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "map"
+      ]
+    },
+    "menu-outline.svg": {
+      "source": "package/dist/svg/menu-outline.svg",
+      "sha256": "0fba5e52e60b4706d78c27db76dd2cd405fcf29f369e82a301fba34a077f44cc",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "line.3.horizontal"
+      ]
+    },
+    "menu-sharp.svg": {
+      "source": "package/dist/svg/menu-sharp.svg",
+      "sha256": "ec099534ea481d045d6f7fd97930418e96561222bc3f23bfd4d37910f05e8cce",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "line.3.horizontal"
+      ]
+    },
+    "mic-outline.svg": {
+      "source": "package/dist/svg/mic-outline.svg",
+      "sha256": "61236ac9d52dabdda087af918afc84bfea91b879c5524db963940a8d6d81e398",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "mic"
+      ]
+    },
+    "mic-sharp.svg": {
+      "source": "package/dist/svg/mic-sharp.svg",
+      "sha256": "9a203a2a3d65bcd19e73343336c7e5ea85b1a92a3ddc40b17d26bfdf7bd5a243",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "mic"
+      ]
+    },
+    "moon-outline.svg": {
+      "source": "package/dist/svg/moon-outline.svg",
+      "sha256": "b319d10bb77b6492766a3ac97d6816e44e7d22c85e591acc3246916b84763b5a",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "moon"
+      ]
+    },
+    "moon-sharp.svg": {
+      "source": "package/dist/svg/moon-sharp.svg",
+      "sha256": "2ab49fb2363e5619261733fc88d8b6e832af004ef0cdb2f003aad861c7da42c8",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "moon"
+      ]
+    },
+    "musical-note-outline.svg": {
+      "source": "package/dist/svg/musical-note-outline.svg",
+      "sha256": "fd264ed54fbea628b05401f9bd6239b6e5d4f292fb117c9b5f3099973c1157c8",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "music.note"
+      ]
+    },
+    "musical-note-sharp.svg": {
+      "source": "package/dist/svg/musical-note-sharp.svg",
+      "sha256": "afd357832ef02dfdbaa9bf9610f3b464fc0191252e0eb3a04f2cfa218ac1fa7b",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "music.note"
+      ]
+    },
+    "navigate-outline.svg": {
+      "source": "package/dist/svg/navigate-outline.svg",
+      "sha256": "07622e7430746c964c45c490d8f843119af79e16533444f2c27ef26e33c6d995",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:navigate"
+      ]
+    },
+    "navigate-sharp.svg": {
+      "source": "package/dist/svg/navigate-sharp.svg",
+      "sha256": "a3a6be930104a19ac8e114661ce5bc2dbe40987a2492115fb9633508cd752697",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:navigate"
+      ]
+    },
+    "notifications-outline.svg": {
+      "source": "package/dist/svg/notifications-outline.svg",
+      "sha256": "a27902fe3f2fa6a2eae35af713942d15671d9cff04dbc17ee8d3589941b38b6e",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "bell"
+      ]
+    },
+    "notifications-sharp.svg": {
+      "source": "package/dist/svg/notifications-sharp.svg",
+      "sha256": "126bb7881a2a524194dacf37362a86425583c27a70ed2550e386185ec6643e9a",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "bell"
+      ]
+    },
+    "options-outline.svg": {
+      "source": "package/dist/svg/options-outline.svg",
+      "sha256": "84b4ba57a93e14560e11e5b6d4d9161e2026834ac49564052837d0db61c6caf0",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "slider.horizontal.3"
+      ]
+    },
+    "options-sharp.svg": {
+      "source": "package/dist/svg/options-sharp.svg",
+      "sha256": "479566d14416b43fe77ac2acb88ec3cf20c768ff36a6620d60796bd799881a10",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "slider.horizontal.3"
+      ]
+    },
+    "paper-plane-outline.svg": {
+      "source": "package/dist/svg/paper-plane-outline.svg",
+      "sha256": "f6bd9d285614114b270f47d1d2e59f1ae482bf5eaa1462dbcc2a183a8fcfd35d",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "paperplane"
+      ]
+    },
+    "paper-plane-sharp.svg": {
+      "source": "package/dist/svg/paper-plane-sharp.svg",
+      "sha256": "21506e0610cad5c0e86fb0d47f920f851267c4ee54684f661b3402f7d9a26fe9",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "paperplane"
+      ]
+    },
+    "partly-sunny-outline.svg": {
+      "source": "package/dist/svg/partly-sunny-outline.svg",
+      "sha256": "4723c9a3b31fcb3b4aa0f88783ed16b84eb0497b85092df1a4073b9fdc1a58bb",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:partly-sunny"
+      ]
+    },
+    "partly-sunny-sharp.svg": {
+      "source": "package/dist/svg/partly-sunny-sharp.svg",
+      "sha256": "09f5d0378739cd2b7fc606b1a224e43e10990c78eeebc091ab253351340e8a1e",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:partly-sunny"
+      ]
+    },
+    "pause-outline.svg": {
+      "source": "package/dist/svg/pause-outline.svg",
+      "sha256": "5881817e220f03ea4a64e4cece594e7598acb009ae719ab2d7c0452ce114ec0d",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "pause"
+      ]
+    },
+    "pause-sharp.svg": {
+      "source": "package/dist/svg/pause-sharp.svg",
+      "sha256": "6221acf68ad09bb67c00726a25f6b33852d9d7fceef9ee800f7ad7084a513ed9",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "pause"
+      ]
+    },
+    "pencil-outline.svg": {
+      "source": "package/dist/svg/pencil-outline.svg",
+      "sha256": "596fe11220f65480248766919c47e1c1878e210131e93ae16476025e86bec102",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "pencil"
+      ]
+    },
+    "pencil-sharp.svg": {
+      "source": "package/dist/svg/pencil-sharp.svg",
+      "sha256": "96c60145ec4dc154bbe8429a751dd1d9c09f6d5794e6de4303a7d09c9a571527",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "pencil"
+      ]
+    },
+    "people-outline.svg": {
+      "source": "package/dist/svg/people-outline.svg",
+      "sha256": "308df0c8e26d230316352cbaf83095cd314beaf0475e41d1549e04fcd05e50e1",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "person.2"
+      ]
+    },
+    "people-sharp.svg": {
+      "source": "package/dist/svg/people-sharp.svg",
+      "sha256": "f820dd6615e4c95b9095552359d518a61b8eabeecd77aea7c94af276af31d1bb",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "person.2"
+      ]
+    },
+    "person-circle-outline.svg": {
+      "source": "package/dist/svg/person-circle-outline.svg",
+      "sha256": "f3bf3a0bb4e1996f3ca8ad6b1f3d3bc047733ed97b022aadd821f492693ec7c7",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "person.circle"
+      ]
+    },
+    "person-circle-sharp.svg": {
+      "source": "package/dist/svg/person-circle-sharp.svg",
+      "sha256": "575f0672a008b3c64f861e1f56a0afe54ca59c5f82ce22b207da34849b36eb88",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "person.circle"
+      ]
+    },
+    "person-outline.svg": {
+      "source": "package/dist/svg/person-outline.svg",
+      "sha256": "85d06b4885023ba99aea6f9782c385da380a51dffdddde65654afacee956dd4c",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "person"
+      ]
+    },
+    "person-sharp.svg": {
+      "source": "package/dist/svg/person-sharp.svg",
+      "sha256": "c0549029e832185e9b47eec2f22feda4ad2f5cb78fc1b65de4e8da4804cf7689",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "person"
+      ]
+    },
+    "pie-chart-outline.svg": {
+      "source": "package/dist/svg/pie-chart-outline.svg",
+      "sha256": "97c340a862314055de4eb7e53a2ac4816ebced9ad0b26b9f39a43f10d66b2c00",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "chart.pie"
+      ]
+    },
+    "pie-chart-sharp.svg": {
+      "source": "package/dist/svg/pie-chart-sharp.svg",
+      "sha256": "91eaac94ec183ff90b29d5a13e49f149d4d47993370eb0816816456b62084808",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "chart.pie"
+      ]
+    },
+    "play-back-outline.svg": {
+      "source": "package/dist/svg/play-back-outline.svg",
+      "sha256": "c491169e48100155e1e315cbdb160d53374a92d90e712aa5d8a16955470858d1",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "backward"
+      ]
+    },
+    "play-back-sharp.svg": {
+      "source": "package/dist/svg/play-back-sharp.svg",
+      "sha256": "7cb36bdf99e3ac78cd84031c526bc58c9c388331a8d5a3a8fb1412f830275d35",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "backward"
+      ]
+    },
+    "play-forward-outline.svg": {
+      "source": "package/dist/svg/play-forward-outline.svg",
+      "sha256": "611d98d9bc4b0d0415e79c1fc1ea7b2385d65bf261dcc03a05d270277814e324",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "forward"
+      ]
+    },
+    "play-forward-sharp.svg": {
+      "source": "package/dist/svg/play-forward-sharp.svg",
+      "sha256": "f9fccd37082dab4beed984677b8ee5ed8dec0aed62b0df96f6085f00fcefed43",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "forward"
+      ]
+    },
+    "play-outline.svg": {
+      "source": "package/dist/svg/play-outline.svg",
+      "sha256": "0ea7807aa7d19648dc531833cf12129016f842e4991d7643e22b34b0d0240744",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "play"
+      ]
+    },
+    "play-sharp.svg": {
+      "source": "package/dist/svg/play-sharp.svg",
+      "sha256": "7ec32c3ca68533073bbc3d237a25c5dbeeccfe934311ebeaee46866a7b4b5d48",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "play"
+      ]
+    },
+    "power-outline.svg": {
+      "source": "package/dist/svg/power-outline.svg",
+      "sha256": "e4bf067382c4d945914c713f65ebc528a50356b123ff8a043d6deb63a4589d74",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "power"
+      ]
+    },
+    "power-sharp.svg": {
+      "source": "package/dist/svg/power-sharp.svg",
+      "sha256": "20a87d13e4a1ed3311d763bdfdc0affb81835b380d14a5bad6142cd5fff69709",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "power"
+      ]
+    },
+    "pricetag-outline.svg": {
+      "source": "package/dist/svg/pricetag-outline.svg",
+      "sha256": "e87052c16cf1ed059195c7c5e41f561f2e840edd204db5cd2952a0267ddb3b56",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "tag"
+      ]
+    },
+    "pricetag-sharp.svg": {
+      "source": "package/dist/svg/pricetag-sharp.svg",
+      "sha256": "d5e050201b2f6e1cc28fe8fd9c8b7cee364578b9183960d6c141c15f516a1114",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "tag"
+      ]
+    },
+    "print-outline.svg": {
+      "source": "package/dist/svg/print-outline.svg",
+      "sha256": "df36c5fc7ede24936e42cb9406dcf7ac23c7162faa64f9040bc022e415cbb39b",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "printer"
+      ]
+    },
+    "print-sharp.svg": {
+      "source": "package/dist/svg/print-sharp.svg",
+      "sha256": "454e573ea480cdb5b3ce1451e7fc7b3175d29dd7d8239f3e6b53a3c2c46aaf69",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "printer"
+      ]
+    },
+    "push-outline.svg": {
+      "source": "package/dist/svg/push-outline.svg",
+      "sha256": "48e16921b9f828d513e8531365469e35ecc8f189aad4b8e131e1a52561ce8884",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "arrow.up.to.line"
+      ]
+    },
+    "push-sharp.svg": {
+      "source": "package/dist/svg/push-sharp.svg",
+      "sha256": "26de4ec458c6b1703beb006daa42507434035eb1ef90421372ea4b2945d6f60b",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "arrow.up.to.line"
+      ]
+    },
+    "refresh-outline.svg": {
+      "source": "package/dist/svg/refresh-outline.svg",
+      "sha256": "3a6f3361d5445aa5daaf0f3f0892e0505c8b96ecdc27b9c60b72f3c56c16cca2",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "arrow.clockwise"
+      ]
+    },
+    "refresh-sharp.svg": {
+      "source": "package/dist/svg/refresh-sharp.svg",
+      "sha256": "0f52086ec42fe9818b2520ad4f2f1446afce9fd6e7bbb5089afce93d1036cd9b",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "arrow.clockwise"
+      ]
+    },
+    "remove-circle-outline.svg": {
+      "source": "package/dist/svg/remove-circle-outline.svg",
+      "sha256": "6b5226585152bcb43c6a53e5147eeb1e404c405f21ccd970df2129786af8c61a",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "minus.circle"
+      ]
+    },
+    "remove-circle-sharp.svg": {
+      "source": "package/dist/svg/remove-circle-sharp.svg",
+      "sha256": "98251ca3e73c80e1c501872aaa249727fc0eba07c11e1f65e7e66717a4fda691",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "minus.circle"
+      ]
+    },
+    "remove-outline.svg": {
+      "source": "package/dist/svg/remove-outline.svg",
+      "sha256": "59154552b1864951718c3182fe2ca95462761f72a13020c18133ddf7c6a78ef7",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "minus"
+      ]
+    },
+    "remove-sharp.svg": {
+      "source": "package/dist/svg/remove-sharp.svg",
+      "sha256": "6d66762a98b117c48f2e541a8f44e56d8acfa8b59c2e312cd69e8279be0fb919",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "minus"
+      ]
+    },
+    "reorder-three-outline.svg": {
+      "source": "package/dist/svg/reorder-three-outline.svg",
+      "sha256": "0ade6248e2c7224aeca414cdebaf8782248d8d6a71e0eb29db587d7474662d24",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:reorder-three"
+      ]
+    },
+    "reorder-three-sharp.svg": {
+      "source": "package/dist/svg/reorder-three-sharp.svg",
+      "sha256": "746d2c997f41b33c75b5b62ff377d9bc56c0e0b3396a77d963aa51692a80f17e",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:reorder-three"
+      ]
+    },
+    "restaurant-outline.svg": {
+      "source": "package/dist/svg/restaurant-outline.svg",
+      "sha256": "5b039cca299e4132a7da8f237564255cbb13c71e334bfe3b6c2298fe8e6220c1",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:restaurant"
+      ]
+    },
+    "restaurant-sharp.svg": {
+      "source": "package/dist/svg/restaurant-sharp.svg",
+      "sha256": "f8c3e757d7c1efcd52fe65042a1d0e1c2e6ace20300c0e208e25fd6e7547112d",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:restaurant"
+      ]
+    },
+    "search-outline.svg": {
+      "source": "package/dist/svg/search-outline.svg",
+      "sha256": "eeb8d961170c6c4c6133c2249ad8f203b2ee1716fd8f965d771d06d9724ac060",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "search"
+      ]
+    },
+    "search-sharp.svg": {
+      "source": "package/dist/svg/search-sharp.svg",
+      "sha256": "9e364ddf824191fada6da6836a48d8458eeeb524b3d3ee8f47660fd80fde54a9",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "search"
+      ]
+    },
+    "send-outline.svg": {
+      "source": "package/dist/svg/send-outline.svg",
+      "sha256": "a827f5d9c0a2b257bb2fe65cc1fea8dff291ab70f425d1b07c8b5b275e796d30",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:send"
+      ]
+    },
+    "send-sharp.svg": {
+      "source": "package/dist/svg/send-sharp.svg",
+      "sha256": "3893355329e35610b3f0cc7ac5a87402aa74eb705e521a0bb13b97062a4b5ccb",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:send"
+      ]
+    },
+    "settings-outline.svg": {
+      "source": "package/dist/svg/settings-outline.svg",
+      "sha256": "3d133d253f3182bce6656c130c5d8f5771ff4550241db4f371f9aaa169692ea8",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "gear"
+      ]
+    },
+    "settings-sharp.svg": {
+      "source": "package/dist/svg/settings-sharp.svg",
+      "sha256": "e5625d04b320b37be0e7eb8cf2345ac00ddca65e2236818a2db5a2822929c135",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "gear"
+      ]
+    },
+    "share-outline.svg": {
+      "source": "package/dist/svg/share-outline.svg",
+      "sha256": "42f9478e362deed94e3d154eb8858b688a76cf8c7f0d9f2fd45bc4fa4549a454",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "square.and.arrow.up"
+      ]
+    },
+    "share-sharp.svg": {
+      "source": "package/dist/svg/share-sharp.svg",
+      "sha256": "b01ccfad7f78ce30de3eaa376b9c904baff90a49fa098d33d6ae3c7b84b3cffa",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "square.and.arrow.up"
+      ]
+    },
+    "share-social-outline.svg": {
+      "source": "package/dist/svg/share-social-outline.svg",
+      "sha256": "57fc2da1d63f4702095fbc6413026ae8a8d4cab2a565ed14a347f494e71ed722",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:share-social"
+      ]
+    },
+    "share-social-sharp.svg": {
+      "source": "package/dist/svg/share-social-sharp.svg",
+      "sha256": "62d279e590574c366f884072a40673abfa88d785fef956ba82e225a3e59c3d7d",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:share-social"
+      ]
+    },
+    "shield-outline.svg": {
+      "source": "package/dist/svg/shield-outline.svg",
+      "sha256": "65bcd40ad52b68a623b68238dc92b012c43042b629afa71b9bc5cc97e18d1682",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "shield"
+      ]
+    },
+    "shield-sharp.svg": {
+      "source": "package/dist/svg/shield-sharp.svg",
+      "sha256": "09fd4c1ae6238f1ef71f18bb2ee5b11c2b2587b5320f321ca29478144e369ba4",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "shield"
+      ]
+    },
+    "snow-outline.svg": {
+      "source": "package/dist/svg/snow-outline.svg",
+      "sha256": "0f618bc8b8c3913ae46bf257fdd4e6a66d849612aebeae52afffec9e39cfed6c",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:snow"
+      ]
+    },
+    "snow-sharp.svg": {
+      "source": "package/dist/svg/snow-sharp.svg",
+      "sha256": "bdac0f5cb93a7e30e40273fd609e07b646bf91ca857ab39ff4b69104f4f76fff",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:snow"
+      ]
+    },
+    "sparkles-outline.svg": {
+      "source": "package/dist/svg/sparkles-outline.svg",
+      "sha256": "3f5fb700bb5b930d02d381a4bd5d9270f7d7d670a10cc4a5c27aecd4ea13ab75",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "sparkles"
+      ]
+    },
+    "sparkles-sharp.svg": {
+      "source": "package/dist/svg/sparkles-sharp.svg",
+      "sha256": "2ee8579762a5e5d1444a7d77f838e4e87c0442abd79b4c2f2b7bab1ca29be2c1",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "sparkles"
+      ]
+    },
+    "speedometer-outline.svg": {
+      "source": "package/dist/svg/speedometer-outline.svg",
+      "sha256": "686b7d43c204a508e1ce8e02266ef3f6fbe909a788507fc546103c645759ee42",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "gauge"
+      ]
+    },
+    "speedometer-sharp.svg": {
+      "source": "package/dist/svg/speedometer-sharp.svg",
+      "sha256": "38bc0fb8701dadc634af4def1ab7028bd0c91c509071961b74b88b11fd0cbf4b",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "gauge"
+      ]
+    },
+    "square-outline.svg": {
+      "source": "package/dist/svg/square-outline.svg",
+      "sha256": "086c3d6e58f6a489638d76ab40a4cfb5a24300f1dcf12ff03a86c79bc98fa548",
+      "modes": [
+        "ios",
+        "md"
+      ],
+      "draws": [
+        "square"
+      ]
+    },
+    "star-outline.svg": {
+      "source": "package/dist/svg/star-outline.svg",
+      "sha256": "b8dda321d8267b82a6ff3002cee4d672740e2e89ff15ac5f8d5e80923b42c3fc",
+      "modes": [
+        "ios",
+        "md"
+      ],
+      "draws": [
+        "star"
+      ]
+    },
+    "star-sharp.svg": {
+      "source": "package/dist/svg/star-sharp.svg",
+      "sha256": "477c3f310fb0721432db751fc4eef3faa0d06b7b64dabb08aeb49fae52b5547d",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "star.fill"
+      ]
+    },
+    "star.svg": {
+      "source": "package/dist/svg/star.svg",
+      "sha256": "77e670f5963dddfb13211abbed3162aabfcac2fe3a54a0796a679a8ab04f75df",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "star.fill"
+      ]
+    },
+    "stop-outline.svg": {
+      "source": "package/dist/svg/stop-outline.svg",
+      "sha256": "7eefc11dfa810acd8f77d13128cfd498e1e0e1abae6db3860172166e00244647",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "stop"
+      ]
+    },
+    "stop-sharp.svg": {
+      "source": "package/dist/svg/stop-sharp.svg",
+      "sha256": "80c334a9be650317f1e5c4229c2e1c26eca5484859397f0534515afc80a61f64",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "stop"
+      ]
+    },
+    "sunny-outline.svg": {
+      "source": "package/dist/svg/sunny-outline.svg",
+      "sha256": "48f8b11b694ea9b98486f8f5e5b3158b489e7a5940617a37fd68589b38adfbb5",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "sun"
+      ]
+    },
+    "sunny-sharp.svg": {
+      "source": "package/dist/svg/sunny-sharp.svg",
+      "sha256": "dfe08f0ae7432b61c0df262e31ce228c2f8a1bddcd2aad73f8e0f483956bcea6",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "sun"
+      ]
+    },
+    "swap-vertical-outline.svg": {
+      "source": "package/dist/svg/swap-vertical-outline.svg",
+      "sha256": "3e2f999218fe8f354e390474bdd3fd4400bd4ed9253f1c4f07d68c9dc55769f0",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "arrow.up.arrow.down"
+      ]
+    },
+    "swap-vertical-sharp.svg": {
+      "source": "package/dist/svg/swap-vertical-sharp.svg",
+      "sha256": "9b9d754fb263f26eb16a8e30996089f06a6f94a31fbafde638bab1402857f173",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "arrow.up.arrow.down"
+      ]
+    },
+    "thumbs-up-outline.svg": {
+      "source": "package/dist/svg/thumbs-up-outline.svg",
+      "sha256": "400e1e5545f9a67b7fb88f0151d38c70e3aa42a20ddbb52453558af0c6a68e50",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "hand.thumbsup"
+      ]
+    },
+    "thumbs-up-sharp.svg": {
+      "source": "package/dist/svg/thumbs-up-sharp.svg",
+      "sha256": "0ddf4d539fac376d6a762ced207939693f4758c92e925b7755a27038135283a0",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "hand.thumbsup"
+      ]
+    },
+    "ticket-outline.svg": {
+      "source": "package/dist/svg/ticket-outline.svg",
+      "sha256": "e78e3b7b5d466d77621b55b2866e8047ffbadff3969b25f4ed7583b2b4ebaf3b",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:ticket"
+      ]
+    },
+    "ticket-sharp.svg": {
+      "source": "package/dist/svg/ticket-sharp.svg",
+      "sha256": "261a86dcf18eac1c5f29195a71c1d53b689dd42e20b864e729a3ad2754ec2368",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:ticket"
+      ]
+    },
+    "time-outline.svg": {
+      "source": "package/dist/svg/time-outline.svg",
+      "sha256": "c0241ff434117b8c944365c87c2fbc6f70b485cf47a5caa657a99e7a3868d5fa",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "clock"
+      ]
+    },
+    "time-sharp.svg": {
+      "source": "package/dist/svg/time-sharp.svg",
+      "sha256": "2e5fc61b2634cd843f843509a37a349cb1321de88cf68e7820df062658452008",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "clock"
+      ]
+    },
+    "toggle-outline.svg": {
+      "source": "package/dist/svg/toggle-outline.svg",
+      "sha256": "47cafaa455f73e4fed0b37c8726bc4c7b022fce2b20fd1faf18834b2a5d36a56",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "switch.2"
+      ]
+    },
+    "toggle-sharp.svg": {
+      "source": "package/dist/svg/toggle-sharp.svg",
+      "sha256": "7995bcf94a8fcbc7b2d15731c847dbabdaad991bb88d89fae81d1bb15a283dc9",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "switch.2"
+      ]
+    },
+    "train-outline.svg": {
+      "source": "package/dist/svg/train-outline.svg",
+      "sha256": "0f5c949747e71b015d65b9aeb2f7f01892e5f34afed16242a36a004d032494d9",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:train"
+      ]
+    },
+    "train-sharp.svg": {
+      "source": "package/dist/svg/train-sharp.svg",
+      "sha256": "a363b306f127a6eb1b29970bcd76f25cc0e58e3aff727fbe707887473ffd0a13",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:train"
+      ]
+    },
+    "trash-outline.svg": {
+      "source": "package/dist/svg/trash-outline.svg",
+      "sha256": "62dec2201df370414bdeb31280ca6b194120d864263853e5a745d6e5a1cbf9d3",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "trash"
+      ]
+    },
+    "trash-sharp.svg": {
+      "source": "package/dist/svg/trash-sharp.svg",
+      "sha256": "582ccbb7bd72c89b83bbc540fec9ec69b846fb7a624f639e6b41e2631048db44",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "trash"
+      ]
+    },
+    "trending-up-outline.svg": {
+      "source": "package/dist/svg/trending-up-outline.svg",
+      "sha256": "2dd5f08a733342d95597d729518e9ca95fd42ddbcd54cc89545c772ba01d1a6a",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:trending-up"
+      ]
+    },
+    "trending-up-sharp.svg": {
+      "source": "package/dist/svg/trending-up-sharp.svg",
+      "sha256": "feef61cda21633f250e56a4af37de6b6f7f659b4db1e095c908ddbddf3dc7b59",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:trending-up"
+      ]
+    },
+    "umbrella-outline.svg": {
+      "source": "package/dist/svg/umbrella-outline.svg",
+      "sha256": "1371fca44a3b728940f579fd9a31a7f4d9758c6680749f31a6f3949dafb0cb94",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:umbrella"
+      ]
+    },
+    "umbrella-sharp.svg": {
+      "source": "package/dist/svg/umbrella-sharp.svg",
+      "sha256": "e85cc55f0bbfc1983e70e4c7922d0f2babb35a789f0c70d7e432653be633c692",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:umbrella"
+      ]
+    },
+    "videocam-outline.svg": {
+      "source": "package/dist/svg/videocam-outline.svg",
+      "sha256": "9d7f82abc8ef1066dfa5ef44400e24a3c3c1b2a8e433bec5c470857b574f08d1",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "video"
+      ]
+    },
+    "videocam-sharp.svg": {
+      "source": "package/dist/svg/videocam-sharp.svg",
+      "sha256": "17620c85d6390b021df9fb2df2fd191d834f4a15e68b437d8836346ee521c957",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "video"
+      ]
+    },
+    "volume-high-outline.svg": {
+      "source": "package/dist/svg/volume-high-outline.svg",
+      "sha256": "4c8b4d619fcc9f2350796e8a6a5bf379322e183249f0fbedfe0e980b2c6f3eaa",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "speaker"
+      ]
+    },
+    "volume-high-sharp.svg": {
+      "source": "package/dist/svg/volume-high-sharp.svg",
+      "sha256": "6e39fd14eedf259c3fee34b02b3495581f2e4c308d0e3fd4e913c0e783a93815",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "speaker"
+      ]
+    },
+    "walk-outline.svg": {
+      "source": "package/dist/svg/walk-outline.svg",
+      "sha256": "d1b593446d49690aa1397720bb745664b29e82a462ee314d74b73e0fcc8abe3d",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:walk"
+      ]
+    },
+    "walk-sharp.svg": {
+      "source": "package/dist/svg/walk-sharp.svg",
+      "sha256": "edf15f492f3e52d37adcae8fa559cfa2e9b6f2f3f3b6773a4b64c33f254dd02c",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:walk"
+      ]
+    },
+    "wallet-outline.svg": {
+      "source": "package/dist/svg/wallet-outline.svg",
+      "sha256": "b2e19fa895cf2573b28efa1694e5a4cdcc2912b5eecb52c2e5f8fe64c9c97f2b",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "ionic:wallet"
+      ]
+    },
+    "wallet-sharp.svg": {
+      "source": "package/dist/svg/wallet-sharp.svg",
+      "sha256": "587a9b235e0b034ff05a923cf9d3c9e51e75d99d36d2a019e7abde83c6e09973",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "ionic:wallet"
+      ]
+    },
+    "warning-outline.svg": {
+      "source": "package/dist/svg/warning-outline.svg",
+      "sha256": "d3d763f8955897d076c3e6b590335575f706698bfca67b35e1c05d6b3bbeb7b0",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "exclamationmark.triangle"
+      ]
+    },
+    "warning-sharp.svg": {
+      "source": "package/dist/svg/warning-sharp.svg",
+      "sha256": "6750986ba7dcb329486cc3124a65c275ee6174ec1e24cf2b5b01a5a9c36aef09",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "exclamationmark.triangle"
+      ]
+    },
+    "wifi-outline.svg": {
+      "source": "package/dist/svg/wifi-outline.svg",
+      "sha256": "d1fe5a9664e4c074199dafdb2c52759524ab1302242ea0fc2db232b4db64e4d4",
+      "modes": [
+        "ios"
+      ],
+      "draws": [
+        "wifi"
+      ]
+    },
+    "wifi-sharp.svg": {
+      "source": "package/dist/svg/wifi-sharp.svg",
+      "sha256": "c96c63c8ebec23d6de0d2e6d5610df9beee3e1956bda4b53ae25cbaf8482413e",
+      "modes": [
+        "md"
+      ],
+      "draws": [
+        "wifi"
+      ]
+    }
+  }
+}

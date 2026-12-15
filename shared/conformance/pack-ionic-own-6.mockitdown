@@ -1,0 +1,9 @@
+// ionic own elements: IonTitle, IonToast, IonToggle, IonToolbar
+VStack(alignment: .leading, spacing: 12) {
+  IonTitle("Content")
+  IonToast("Trip saved", action: "Undo", inline: true)
+  IonToggle("Label")
+  IonToolbar("Settings", start: { IonBackButton() }, end: { IonButton("Done") })
+.frame(width: 340)
+}
+.padding()

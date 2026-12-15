@@ -1,0 +1,51 @@
+// ionic: Ionic, Material mode: the same source on an Android phone, with the 56-point toolbar, the underlined segment, Material cards and the tab bar (the gallery example ionic-tabs-md)
+// A travel app built with Ionic: the Explore tab with a large title that condenses into the toolbar, a search bar,
+// a segment, a card per trip and the tab bar. The same source draws the iOS mode on an iPhone (ionic-tabs-ios) and
+// the Material mode on an Android phone (ionic-tabs-md). Content is invented.
+import Ionic
+@Screen(title: "Wayfarer")
+
+IonApp {
+  IonTabs(selection: "Explore") {
+    IonTabButton("Explore", icon: "compass") {
+      IonHeader(translucent: true) {
+        IonToolbar("Explore", end: { IonButton(icon: "notifications-outline") })
+      }
+      IonContent(fullscreen: true) {
+        IonHeader(collapse: .condense) {
+          IonToolbar { IonTitle("Explore", size: .large) }
+        }
+        IonSearchbar("Cities, stays, trains")
+        IonSegment(value: "Upcoming") {
+          IonSegmentButton("Upcoming")
+          IonSegmentButton("Ideas")
+          IonSegmentButton("Past")
+        }
+        IonCard {
+          IonCardHeader {
+            IonCardSubtitle("12 – 16 May · 4 nights")
+            IonCardTitle("Lisbon")
+          }
+          IonCardContent {
+            Text("Seven hills, tiled streets and the river at the end of every one.")
+          }
+          IonItem("Hotel Azulejo", start: { IonIcon("bed") }, note: "Confirmed", lines: .none)
+          IonItem("TP 1351 · 08:40", start: { IonIcon("airplane") }, detail: true, lines: .none)
+        }
+        IonCard {
+          IonCardHeader {
+            IonCardSubtitle("2 – 9 June · 7 nights")
+            IonCardTitle("Kyoto")
+          }
+          IonCardContent {
+            Text("Temples at dawn, a ryokan by the river and the bullet train to Osaka.")
+          }
+          IonItem("Shinkansen pass", start: { IonIcon("train") }, note: "To book", lines: .none)
+        }
+      }
+    }
+    IonTabButton("Trips", icon: "airplane")
+    IonTabButton("Saved", icon: "bookmark", badge: 3)
+    IonTabButton("Profile", icon: "person")
+  }
+}

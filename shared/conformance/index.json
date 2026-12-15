@@ -625,6 +625,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-ionic",
+      "area": "pack"
+    },
+    {
       "name": "pack-irix",
       "area": "pack"
     },
@@ -1306,6 +1310,30 @@
     },
     {
       "name": "pack-hologram-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-ionic-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-ionic-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-ionic-own-3",
+      "area": "pack"
+    },
+    {
+      "name": "pack-ionic-own-4",
+      "area": "pack"
+    },
+    {
+      "name": "pack-ionic-own-5",
+      "area": "pack"
+    },
+    {
+      "name": "pack-ionic-own-6",
       "area": "pack"
     },
     {
@@ -2299,6 +2327,14 @@
     {
       "name": "catalyst-ipad-idiom",
       "area": "catalyst"
+    },
+    {
+      "name": "ionic-tabs-ios",
+      "area": "ionic"
+    },
+    {
+      "name": "ionic-tabs-md",
+      "area": "ionic"
     },
     {
       "name": "appearance-light",

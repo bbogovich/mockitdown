@@ -1,0 +1,40 @@
+// ionic own elements: IonAccordion, IonAccordionGroup, IonActionSheet, IonAlert, IonApp, IonAvatar, IonBackButton, IonBadge, IonBreadcrumbs, IonButton, IonButtons, IonCard
+VStack(alignment: .leading, spacing: 12) {
+  IonAccordion("Baggage", expanded: true) { Text("One cabin bag up to 8 kg.") }
+.frame(width: 320)
+  IonAccordionGroup {
+  IonAccordion("Baggage", expanded: true) { Text("One cabin bag up to 8 kg.") }
+  IonAccordion("Seats") { Text("Choose a seat at check-in.") }
+}
+.frame(width: 320)
+  IonActionSheet(header: "Share trip", buttons: ["Copy link", "Send by email", "Cancel"])
+  IonAlert(header: "Cancel booking?", message: "Your seats will be released.", buttons: ["Keep", "Cancel booking"])
+  IonApp {
+  IonHeader { IonToolbar("Inbox") }
+  IonContent {
+    IonList {
+      IonItem("Welcome aboard")
+      IonItem("Your trip to Lisbon")
+    }
+  }
+}
+.frame(width: 320, height: 220)
+  IonAvatar("Ana Lima")
+  IonBackButton()
+  IonBadge("Text")
+  IonBreadcrumbs(["Home", "Trips", "Lisbon"])
+  IonButton("Book now")
+  IonButtons {
+  IonButton(icon: "search")
+  IonButton(icon: "ellipsis-vertical")
+}
+  IonCard {
+  IonCardHeader {
+    IonCardSubtitle("Portugal")
+    IonCardTitle("Lisbon")
+  }
+  IonCardContent { Text("Seven hills, tiled streets and the river at the end of every one.") }
+}
+.frame(width: 340)
+}
+.padding()

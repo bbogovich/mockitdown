@@ -96,20 +96,22 @@ def window_views(screen: Screen, chrome: str, diags: Diagnostics) -> tuple[list[
     return views, False
 
 
-def screen_idiom(views: list[View], pack: Pack, diags: Diagnostics) -> str:
-    """The idiom the screen is drawn in (R-PACK-041.C2): the root view's ``idiom`` attribute when the pack draws
-    that idiom, else the pack's default; "" for a pack without idioms."""
+def screen_idiom(views: list[View], pack: Pack, diags: Diagnostics, device: str = "") -> str:
+    """The idiom the screen is drawn in (R-PACK-041.C2, R-PACK-043.C2): the root view's ``idiom`` attribute when the
+    pack draws that idiom, else the device form's (``formIdioms``), else the pack's default; "" for a pack without
+    idioms."""
     if not pack.idioms:
         return ""
+    default = pack.form_idioms.get(device, pack.idiom)
     value = views[0].attrs.get("idiom") if views else None
     if value is None:
-        return pack.idiom
+        return default
     name = _name(value)
     if name in pack.idioms:
         return name
-    diags.warning(f"unknown idiom {name!r} (known: {', '.join(pack.idioms)}); using {pack.idiom}", views[0].loc,
+    diags.warning(f"unknown idiom {name!r} (known: {', '.join(pack.idioms)}); using {default}", views[0].loc,
                   "modifier")
-    return pack.idiom
+    return default
 
 
 def watch_title(views: list[View], renderer: Renderer) -> str:
@@ -185,9 +187,10 @@ def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags
 
     renderer.anchor_prefix = anchor_prefix(pack.id, source)
     views, unified = window_views(screen, chrome, diags)
-    idiom = screen_idiom(views, pack, diags)
-    # A screen is drawn as its idiom's form inside the device's frame (R-PACK-041.C2).
-    drawn = pack.idioms.get(idiom, device) if idiom else device
+    idiom = screen_idiom(views, pack, diags, device)
+    # A screen is drawn as its idiom's form inside the device's frame (R-PACK-041.C2); an idiom without a form of its
+    # own at the device's form (R-PACK-043.C2).
+    drawn = (pack.idioms.get(idiom) or device) if idiom else device
     renderer.device = drawn
     mode = titlebar_mode(views, renderer) if chrome == "macos" and unified else ""
     if idiom:

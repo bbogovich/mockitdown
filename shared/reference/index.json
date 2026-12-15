@@ -48,6 +48,7 @@
    "packs": [
     "swiftui",
     "android",
+    "ionic",
     "newton",
     "palm",
     "wince",

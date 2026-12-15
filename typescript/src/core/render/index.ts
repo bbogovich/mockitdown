@@ -105,18 +105,19 @@ export function windowViews(screen: Screen, chrome: string, diags: Diagnostics):
 }
 
 /**
- * The idiom the screen is drawn in (R-PACK-041.C2): the root view's `idiom` attribute when the pack draws that
- * idiom, else the pack's default; "" for a pack without idioms.
+ * The idiom the screen is drawn in (R-PACK-041.C2, R-PACK-043.C2): the root view's `idiom` attribute when the pack
+ * draws that idiom, else the device form's (`formIdioms`), else the pack's default; "" for a pack without idioms.
  */
-export function screenIdiom(views: readonly View[], pack: Pack, diags: Diagnostics): string {
+export function screenIdiom(views: readonly View[], pack: Pack, diags: Diagnostics, device = ""): string {
   if (!pack.idioms.size) return "";
+  const fallback = pack.form_idioms.get(device) ?? pack.idiom;
   const value = views.length ? views[0].attrs.get("idiom", null) : null;
-  if (value === null || value === undefined) return pack.idiom;
+  if (value === null || value === undefined) return fallback;
   const idiom = name(value);
   if (pack.idioms.has(idiom)) return idiom;
-  diags.warning(`unknown idiom ${strRepr(idiom)} (known: ${[...pack.idioms.keys()].join(", ")}); using ${pack.idiom}`,
+  diags.warning(`unknown idiom ${strRepr(idiom)} (known: ${[...pack.idioms.keys()].join(", ")}); using ${fallback}`,
     views[0].loc, "modifier");
-  return pack.idiom;
+  return fallback;
 }
 
 export function watchTitle(views: readonly View[], renderer: Renderer): string {
@@ -189,9 +190,10 @@ export function renderScreen(screen: Screen, renderer: Renderer, opts: RenderOpt
 
   renderer.anchorPrefix = anchorPrefix(pack.id, source);
   const [views, unified] = windowViews(screen, chromeKind, diags);
-  const idiom = screenIdiom(views, pack, diags);
-  // A screen is drawn as its idiom's form inside the device's frame (R-PACK-041.C2).
-  const drawn = idiom ? pack.idioms.get(idiom) ?? device : device;
+  const idiom = screenIdiom(views, pack, diags, device);
+  // A screen is drawn as its idiom's form inside the device's frame (R-PACK-041.C2); an idiom without a form of its
+  // own at the device's form (R-PACK-043.C2).
+  const drawn = idiom ? pack.idioms.get(idiom) || device : device;
   renderer.device = drawn;
   const mode = chromeKind === "macos" && unified ? titlebarMode(views, renderer) : "";
   if (idiom) windowAttr += ` data-idiom="${esc(idiom)}"`;

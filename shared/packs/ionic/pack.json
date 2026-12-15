@@ -1,0 +1,1172 @@
+{
+  "id": "ionic",
+  "name": "Ionic",
+  "framework": "Ionic Framework 9 · iOS and Material modes",
+  "version": "9",
+  "modules": [
+    "Ionic",
+    "IonicReact",
+    "IonicAngular",
+    "IonicVue"
+  ],
+  "device": "phone",
+  "chrome": {
+    "phone": "ios",
+    "phone-landscape": "ios",
+    "tablet": "ipados",
+    "tablet-portrait": "ipados",
+    "phone-android": "android",
+    "desktop": "browser",
+    "wide": "browser"
+  },
+  "sizes": {
+    "phone-android": [
+      412,
+      915
+    ]
+  },
+  "idioms": {
+    "ios": null,
+    "md": null
+  },
+  "idiom": "ios",
+  "formIdioms": {
+    "phone-android": "md",
+    "desktop": "md",
+    "wide": "md"
+  },
+  "tokens": {
+    "light": {
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "surface-2": "#f4f5f8",
+      "surface-3": "#e9eaee",
+      "fg": "#000000",
+      "fg-2": "#666666",
+      "fg-3": "#666666",
+      "border": "#c8c7cc",
+      "divider": "#c8c7cc",
+      "accent": "#0054e9",
+      "accent-hover": "#1a65eb",
+      "accent-pressed": "#004acd",
+      "on-accent": "#ffffff",
+      "accent-soft": "rgb(0 84 233 / 0.1)",
+      "danger": "#c5000f",
+      "warning": "#ffc409",
+      "success": "#2dd55b",
+      "info": "#0054e9",
+      "field-bg": "#ffffff",
+      "field-border": "#c8c7cc",
+      "scrim": "rgb(0 0 0 / 0.32)",
+      "shadow-1": "0 1px 3px rgb(0 0 0 / 0.12)",
+      "shadow-2": "0 4px 16px rgb(0 0 0 / 0.12)",
+      "shadow-3": "0 28px 48px rgb(0 0 0 / 0.4)",
+      "radius-s": "4px",
+      "radius-m": "8px",
+      "radius-l": "10px",
+      "radius-xl": "14px",
+      "font": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Roboto\", sans-serif",
+      "font-size": "16px",
+      "line-height": "1.3",
+      "icon-size": "20px",
+      "control-h": "44px",
+      "chrome-bg": "#f7f7f7",
+      "chrome-fg": "#000000",
+      "fs-display": "40px",
+      "fw-display": "700",
+      "fs-largeTitle": "34px",
+      "fw-largeTitle": "700",
+      "fs-title": "28px",
+      "fw-title": "700",
+      "fs-title2": "22px",
+      "fw-title2": "700",
+      "fs-title3": "20px",
+      "fw-title3": "600",
+      "fs-headline": "17px",
+      "fw-headline": "600",
+      "fs-subheadline": "15px",
+      "fw-subheadline": "400",
+      "fs-body": "16px",
+      "fw-body": "400",
+      "fs-callout": "16px",
+      "fw-callout": "400",
+      "fs-footnote": "13px",
+      "fw-footnote": "400",
+      "fs-caption": "12px",
+      "fw-caption": "400",
+      "fs-caption2": "11px",
+      "fw-caption2": "400",
+      "chart-1": "#0054e9",
+      "chart-2": "#0163aa",
+      "chart-3": "#6030ff",
+      "chart-4": "#c5000f",
+      "chart-5": "#636469",
+      "chart-6": "#222428",
+      "on-chart": "#ffffff",
+      "grid-line": "#e0e0e0",
+      "callout": "#c5000f",
+      "on-callout": "#ffffff",
+      "toolbar-bg": "#f7f7f7",
+      "toolbar-border": "rgb(0 0 0 / 0.2)",
+      "tabbar-bg": "#f7f7f7",
+      "tabbar-fg": "#666666",
+      "item-bg": "#ffffff",
+      "item-border": "#c8c7cc",
+      "note": "#a6a6a6",
+      "card-bg": "#ffffff",
+      "card-fg": "#666666",
+      "card-title": "#000000",
+      "list-header": "#000000",
+      "control-track": "rgb(0 0 0 / 0.088)",
+      "segment-bg": "rgb(0 0 0 / 0.065)",
+      "segment-indicator": "#ffffff",
+      "searchbar-bg": "rgb(0 0 0 / 0.07)",
+      "chip-bg": "rgb(0 0 0 / 0.12)",
+      "chip-fg": "rgb(0 0 0 / 0.87)",
+      "checkbox-border": "rgb(0 0 0 / 0.23)",
+      "overlay-bg": "#f9f9f9",
+      "overlay-line": "rgb(0 0 0 / 0.2)",
+      "toast-bg": "#f2f2f2",
+      "toast-fg": "#262626",
+      "skeleton": "rgb(0 0 0 / 0.065)",
+      "handle": "#ffffff",
+      "md-bg": "#ffffff",
+      "md-toolbar-bg": "#ffffff",
+      "md-tabbar-bg": "#ffffff",
+      "md-tabbar-fg": "#595959",
+      "md-item-bg": "#ffffff",
+      "md-item-border": "rgb(0 0 0 / 0.13)",
+      "md-note": "#666666",
+      "md-card-bg": "#ffffff",
+      "md-card-fg": "#737373",
+      "md-card-title": "#262626",
+      "md-fg-2": "#666666",
+      "md-control-track": "rgb(0 0 0 / 0.39)",
+      "md-checkbox-border": "rgb(0 0 0 / 0.6)",
+      "md-overlay-bg": "#ffffff",
+      "md-toast-bg": "#333333",
+      "md-toast-fg": "#f2f2f2",
+      "md-chip-bg": "rgb(0 0 0 / 0.12)",
+      "md-list-header": "#000000",
+      "md-searchbar-bg": "#ffffff",
+      "md-font": "\"Roboto\", \"Helvetica Neue\", sans-serif",
+      "ion-primary": "#0054e9",
+      "ion-primary-shade": "#004acd",
+      "ion-primary-tint": "#1a65eb",
+      "ion-primary-contrast": "#ffffff",
+      "ion-secondary": "#0163aa",
+      "ion-secondary-shade": "#015796",
+      "ion-secondary-tint": "#1a73b3",
+      "ion-secondary-contrast": "#ffffff",
+      "ion-tertiary": "#6030ff",
+      "ion-tertiary-shade": "#542ae0",
+      "ion-tertiary-tint": "#7045ff",
+      "ion-tertiary-contrast": "#ffffff",
+      "ion-success": "#2dd55b",
+      "ion-success-shade": "#28bb50",
+      "ion-success-tint": "#42d96b",
+      "ion-success-contrast": "#000000",
+      "ion-warning": "#ffc409",
+      "ion-warning-shade": "#e0ac08",
+      "ion-warning-tint": "#ffca22",
+      "ion-warning-contrast": "#000000",
+      "ion-danger": "#c5000f",
+      "ion-danger-shade": "#ad000d",
+      "ion-danger-tint": "#cb1a27",
+      "ion-danger-contrast": "#ffffff",
+      "ion-light": "#f4f5f8",
+      "ion-light-shade": "#d7d8da",
+      "ion-light-tint": "#f5f6f9",
+      "ion-light-contrast": "#000000",
+      "ion-medium": "#636469",
+      "ion-medium-shade": "#57585c",
+      "ion-medium-tint": "#737478",
+      "ion-medium-contrast": "#ffffff",
+      "ion-dark": "#222428",
+      "ion-dark-shade": "#1e2023",
+      "ion-dark-tint": "#383a3e",
+      "ion-dark-contrast": "#ffffff"
+    },
+    "dark": {
+      "bg": "#000000",
+      "surface": "#000000",
+      "surface-2": "#1c1c1d",
+      "surface-3": "#2a2a2c",
+      "fg": "#ffffff",
+      "fg-2": "#999999",
+      "fg-3": "#999999",
+      "border": "#404040",
+      "divider": "#404040",
+      "accent": "#4d8dff",
+      "accent-hover": "#5f98ff",
+      "accent-pressed": "#447ce0",
+      "on-accent": "#000000",
+      "accent-soft": "rgb(77 141 255 / 0.16)",
+      "danger": "#f24c58",
+      "warning": "#ffce31",
+      "success": "#2dd55b",
+      "info": "#4d8dff",
+      "field-bg": "#000000",
+      "field-border": "#404040",
+      "scrim": "rgb(0 0 0 / 0.5)",
+      "shadow-1": "0 1px 3px rgb(0 0 0 / 0.5)",
+      "shadow-2": "0 4px 16px rgb(0 0 0 / 0.5)",
+      "shadow-3": "0 28px 48px rgb(0 0 0 / 0.6)",
+      "chrome-bg": "#0d0d0d",
+      "chrome-fg": "#ffffff",
+      "chart-1": "#4d8dff",
+      "chart-2": "#46b1ff",
+      "chart-3": "#8482fb",
+      "chart-4": "#2dd55b",
+      "chart-5": "#ffce31",
+      "chart-6": "#f24c58",
+      "on-chart": "#000000",
+      "grid-line": "#333333",
+      "callout": "#f24c58",
+      "on-callout": "#000000",
+      "toolbar-bg": "#0d0d0d",
+      "toolbar-border": "#262626",
+      "tabbar-bg": "#0d0d0d",
+      "tabbar-fg": "#999999",
+      "item-bg": "#000000",
+      "item-border": "#404040",
+      "note": "#595959",
+      "card-bg": "#1c1c1d",
+      "card-fg": "#999999",
+      "card-title": "#ffffff",
+      "list-header": "#ffffff",
+      "control-track": "rgb(255 255 255 / 0.088)",
+      "segment-bg": "rgb(255 255 255 / 0.065)",
+      "segment-indicator": "#595959",
+      "searchbar-bg": "rgb(255 255 255 / 0.07)",
+      "chip-bg": "rgb(255 255 255 / 0.12)",
+      "chip-fg": "rgb(255 255 255 / 0.87)",
+      "checkbox-border": "rgb(255 255 255 / 0.23)",
+      "overlay-bg": "#1c1c1c",
+      "overlay-line": "#333333",
+      "toast-bg": "#0d0d0d",
+      "toast-fg": "#d9d9d9",
+      "skeleton": "rgb(255 255 255 / 0.065)",
+      "md-bg": "#121212",
+      "md-toolbar-bg": "#1f1f1f",
+      "md-tabbar-bg": "#1f1f1f",
+      "md-tabbar-fg": "#acacac",
+      "md-item-bg": "#1e1e1e",
+      "md-item-border": "#363636",
+      "md-note": "#a0a0a0",
+      "md-card-bg": "#1e1e1e",
+      "md-card-fg": "#949494",
+      "md-card-title": "#dbdbdb",
+      "md-fg-2": "#a0a0a0",
+      "md-control-track": "rgb(255 255 255 / 0.39)",
+      "md-checkbox-border": "rgb(255 255 255 / 0.6)",
+      "md-overlay-bg": "#1e1e1e",
+      "md-toast-bg": "#d0d0d0",
+      "md-toast-fg": "#1e1e1e",
+      "md-chip-bg": "rgb(255 255 255 / 0.12)",
+      "md-list-header": "#ffffff",
+      "md-searchbar-bg": "#121212",
+      "ion-primary": "#4d8dff",
+      "ion-primary-shade": "#447ce0",
+      "ion-primary-tint": "#5f98ff",
+      "ion-primary-contrast": "#000000",
+      "ion-secondary": "#46b1ff",
+      "ion-secondary-shade": "#3e9ce0",
+      "ion-secondary-tint": "#59b9ff",
+      "ion-secondary-contrast": "#000000",
+      "ion-tertiary": "#8482fb",
+      "ion-tertiary-shade": "#7472dd",
+      "ion-tertiary-tint": "#908ffb",
+      "ion-tertiary-contrast": "#000000",
+      "ion-success": "#2dd55b",
+      "ion-success-shade": "#28bb50",
+      "ion-success-tint": "#42d96b",
+      "ion-success-contrast": "#000000",
+      "ion-warning": "#ffce31",
+      "ion-warning-shade": "#e0b52b",
+      "ion-warning-tint": "#ffd346",
+      "ion-warning-contrast": "#000000",
+      "ion-danger": "#f24c58",
+      "ion-danger-shade": "#d5434d",
+      "ion-danger-tint": "#f35e69",
+      "ion-danger-contrast": "#000000",
+      "ion-light": "#222428",
+      "ion-light-shade": "#1e2023",
+      "ion-light-tint": "#383a3e",
+      "ion-light-contrast": "#ffffff",
+      "ion-medium": "#989aa2",
+      "ion-medium-shade": "#86888f",
+      "ion-medium-tint": "#a2a4ab",
+      "ion-medium-contrast": "#000000",
+      "ion-dark": "#f4f5f8",
+      "ion-dark-shade": "#d7d8da",
+      "ion-dark-tint": "#f5f6f9",
+      "ion-dark-contrast": "#000000"
+    }
+  },
+  "icons": {
+    "home": "house",
+    "settings": "gear",
+    "person-circle": "person.circle",
+    "people": "person.2",
+    "add": "plus",
+    "remove": "minus",
+    "close": "xmark",
+    "chevron-forward": "chevron.right",
+    "chevron-back": "chevron.left",
+    "chevron-up": "chevron.up",
+    "chevron-down": "chevron.down",
+    "chevron-expand": "chevron.up.down",
+    "arrow-back": "arrow.left",
+    "arrow-forward": "arrow.right",
+    "arrow-up": "arrow.up",
+    "arrow-down": "arrow.down",
+    "refresh": "arrow.clockwise",
+    "swap-vertical": "arrow.up.arrow.down",
+    "download": "arrow.down.to.line",
+    "push": "arrow.up.to.line",
+    "arrow-undo": "arrowshape.turn.up.left",
+    "ellipsis-horizontal": "ellipsis",
+    "ellipsis-vertical": "ellipsis.vertical",
+    "menu": "line.3.horizontal",
+    "filter": "line.3.horizontal.decrease",
+    "list": "list.bullet",
+    "grid": "square.grid.2x2",
+    "apps": "square.grid.3x3",
+    "create": "square.and.pencil",
+    "share": "square.and.arrow.up",
+    "notifications": "bell",
+    "mail": "envelope",
+    "file-tray": "tray",
+    "paper-plane": "paperplane",
+    "archive": "archivebox",
+    "time": "clock",
+    "star": "star.fill",
+    "heart": "heart.fill",
+    "document": "doc",
+    "copy": "doc.on.doc",
+    "image": "photo",
+    "videocam": "video",
+    "call": "phone",
+    "chatbubble": "message",
+    "location": "mappin",
+    "lock-closed": "lock",
+    "lock-open": "lock.open",
+    "card": "creditcard",
+    "cash": "dollarsign",
+    "business": "building",
+    "play-forward": "forward",
+    "play-back": "backward",
+    "volume-high": "speaker",
+    "musical-note": "music.note",
+    "battery-full": "battery",
+    "cellular": "cellularbars",
+    "information-circle": "info.circle",
+    "warning": "exclamationmark.triangle",
+    "alert-circle": "exclamationmark.circle",
+    "close-circle": "xmark.circle",
+    "checkmark-circle": "checkmark.circle",
+    "add-circle": "plus.circle",
+    "remove-circle": "minus.circle",
+    "help-circle": "questionmark.circle",
+    "ellipse": "circle",
+    "attach": "paperclip",
+    "pricetag": "tag",
+    "eye-off": "eye.slash",
+    "bar-chart": "chart.bar",
+    "analytics": "chart.line",
+    "pie-chart": "chart.pie",
+    "speedometer": "gauge",
+    "flash": "bolt",
+    "sunny": "sun",
+    "bulb": "lightbulb",
+    "print": "printer",
+    "options": "slider.horizontal.3",
+    "log-out": "rectangle.portrait.and.arrow.right",
+    "thumbs-up": "hand.thumbsup",
+    "build": "wrench",
+    "help": "questionmark",
+    "toggle": "switch.2"
+  },
+  "glyphs": {
+    "compass": "<g/>",
+    "bed": "<g/>",
+    "restaurant": "<g/>",
+    "ticket": "<g/>",
+    "navigate": "<g/>",
+    "car": "<g/>",
+    "boat": "<g/>",
+    "train": "<g/>",
+    "bus": "<g/>",
+    "walk": "<g/>",
+    "wallet": "<g/>",
+    "earth": "<g/>",
+    "cafe": "<g/>",
+    "umbrella": "<g/>",
+    "partly-sunny": "<g/>",
+    "chatbubbles": "<g/>",
+    "mail-open": "<g/>",
+    "mail-unread": "<g/>",
+    "send": "<g/>",
+    "albums": "<g/>",
+    "trending-up": "<g/>",
+    "share-social": "<g/>",
+    "reorder-three": "<g/>",
+    "log-in": "<g/>",
+    "camera-reverse": "<g/>",
+    "images": "<g/>",
+    "flame": "<g/>",
+    "leaf": "<g/>",
+    "snow": "<g/>"
+  },
+  "modifiers": {
+    "mode": {
+      "attr": "idiom"
+    }
+  },
+  "elements": {
+    "IonApp": {
+      "role": "vstack",
+      "params": [],
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0
+      },
+      "doc": "The app's root: fills the device and holds the tabs, the split pane or a page",
+      "sample": "IonApp {\n  IonHeader { IonToolbar(\"Inbox\") }\n  IonContent {\n    IonList {\n      IonItem(\"Welcome aboard\")\n      IonItem(\"Your trip to Lisbon\")\n    }\n  }\n}\n.frame(width: 320, height: 220)"
+    },
+    "IonHeader": {
+      "role": "vstack",
+      "params": [],
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0
+      },
+      "attrs": {
+        "collapse": "variant",
+        "translucent": "emphasis"
+      },
+      "doc": "The page's header, holding its toolbars; collapse: .condense makes it the iOS mode's large title inside IonContent, which the Material mode hides; translucent: true blurs the content under the iOS bar",
+      "sample": "IonHeader(translucent: true) {\n  IonToolbar(\"Trips\", start: { IonMenuButton() }, end: { IonButton(icon: \"add\") })\n}\n.frame(width: 340)"
+    },
+    "IonToolbar": {
+      "role": "appbar",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "primary": "actions",
+        "secondary": "leading"
+      },
+      "doc": "A toolbar: the title centred in the iOS mode and leading in the Material mode, buttons in start: and end: (primary:, secondary:), a color: background",
+      "sample": "IonToolbar(\"Settings\", start: { IonBackButton() }, end: { IonButton(\"Done\") })\n.frame(width: 340)"
+    },
+    "IonTitle": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "font": "headline"
+      },
+      "doc": "A toolbar's title; size: .large is the iOS mode's large title (34 points, bold)"
+    },
+    "IonButtons": {
+      "role": "hstack",
+      "params": [],
+      "defaults": {
+        "spacing": 0
+      },
+      "doc": "A group of toolbar buttons (slot start, end, primary or secondary)",
+      "sample": "IonButtons {\n  IonButton(icon: \"search\")\n  IonButton(icon: \"ellipsis-vertical\")\n}"
+    },
+    "IonBackButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "label": "Back",
+        "systemImage": "chevron.left",
+        "variant": "clear",
+        "kind": "back"
+      },
+      "attrs": {
+        "text": "label",
+        "defaultHref": "destination"
+      },
+      "doc": "The back button: the chevron and the previous page's title in the iOS mode, the arrow alone in the Material mode"
+    },
+    "IonMenuButton": {
+      "role": "button",
+      "params": [],
+      "defaults": {
+        "systemImage": "line.3.horizontal",
+        "iconOnly": true,
+        "variant": "clear",
+        "kind": "menu"
+      },
+      "doc": "The menu button: three lines that open the side menu"
+    },
+    "IonContent": {
+      "role": "scroll",
+      "params": [],
+      "attrs": {
+        "fullscreen": "emphasis"
+      },
+      "doc": "The page's scrolling content; color: .light gives the grouped background inset lists sit on",
+      "sample": "IonContent(color: .light) {\n  IonList(inset: true) {\n    IonItem(\"Wi-Fi\", detail: true)\n    IonItem(\"Bluetooth\", detail: true)\n  }\n}\n.frame(width: 320, height: 160)"
+    },
+    "IonFooter": {
+      "role": "vstack",
+      "params": [],
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0
+      },
+      "doc": "The page's footer, holding a toolbar",
+      "sample": "IonFooter {\n  IonToolbar(\"3 selected\", end: { IonButton(\"Share\") })\n}\n.frame(width: 340)"
+    },
+    "IonTabs": {
+      "role": "tabs",
+      "params": [],
+      "defaults": {
+        "placement": "bottom"
+      },
+      "attrs": {
+        "selectedTab": "selection"
+      },
+      "doc": "Tabs with the tab bar at the bottom: each IonTabButton holds its page; selection: names the selected tab",
+      "sample": "IonTabs(selection: \"Explore\") {\n  IonTabButton(\"Explore\", icon: \"compass\") { IonContent { Text(\"Places to go\") } }\n  IonTabButton(\"Trips\", icon: \"airplane\")\n  IonTabButton(\"Saved\", icon: \"bookmark\", badge: 2)\n  IonTabButton(\"Profile\", icon: \"person\")\n}\n.frame(width: 360, height: 200)"
+    },
+    "IonTabBar": {
+      "role": "tabs",
+      "params": [],
+      "defaults": {
+        "placement": "bottom"
+      },
+      "attrs": {
+        "selectedTab": "selection"
+      },
+      "doc": "A tab bar on its own: its IonTabButtons, icon above label",
+      "sample": "IonTabBar(selection: \"Trips\") {\n  IonTabButton(\"Explore\", icon: \"compass\")\n  IonTabButton(\"Trips\", icon: \"airplane\")\n  IonTabButton(\"Profile\", icon: \"person\")\n}\n.frame(width: 360)"
+    },
+    "IonTabButton": {
+      "role": "tab",
+      "params": [
+        "label"
+      ],
+      "attrs": {
+        "tab": "label"
+      },
+      "doc": "A tab: its icon above its label (icon:, badge:), holding the tab's page"
+    },
+    "IonMenu": {
+      "role": "sidebar",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "menu"
+      },
+      "attrs": {
+        "contentId": "destination",
+        "side": "placement"
+      },
+      "doc": "The side menu: its header and list of pages, beside the content in an IonSplitPane",
+      "sample": "IonMenu(\"Mail\") {\n  IonItem(\"Inbox\", start: { IonIcon(\"mail\") }, end: { IonNote(\"12\") })\n  IonItem(\"Outbox\", start: { IonIcon(\"paper-plane\") })\n  IonItem(\"Archived\", start: { IonIcon(\"archive\") })\n}\n.frame(width: 280, height: 220)"
+    },
+    "IonSplitPane": {
+      "role": "split",
+      "params": [],
+      "attrs": {
+        "when": "kind"
+      },
+      "doc": "The split pane: the menu beside the content on a wide screen",
+      "sample": "IonSplitPane {\n  IonMenu(\"Mail\") {\n    IonItem(\"Inbox\", start: { IonIcon(\"mail\") }).selected()\n    IonItem(\"Sent\", start: { IonIcon(\"paper-plane\") })\n  }\n  IonContent { Text(\"Inbox\") }\n}\n.frame(width: 560, height: 220)"
+    },
+    "IonGrid": {
+      "role": "vstack",
+      "params": [],
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0
+      },
+      "attrs": {
+        "fixed": "emphasis"
+      },
+      "doc": "The grid: rows of columns on a 12-column layout (fixed: true caps its width)",
+      "sample": "IonGrid {\n  IonRow {\n    IonCol(size: 4) { Text(\"size 4\") }\n    IonCol(size: 8) { Text(\"size 8\") }\n  }\n  IonRow {\n    IonCol { Text(\"auto\") }\n    IonCol { Text(\"auto\") }\n    IonCol { Text(\"auto\") }\n  }\n}\n.frame(width: 340)"
+    },
+    "IonRow": {
+      "role": "hstack",
+      "params": [],
+      "defaults": {
+        "spacing": 0,
+        "alignment": "top"
+      },
+      "doc": "A grid row",
+      "sample": "IonRow {\n  IonCol { Text(\"One\") }\n  IonCol { Text(\"Two\") }\n}\n.frame(width: 300)"
+    },
+    "IonCol": {
+      "role": "vstack",
+      "params": [],
+      "defaults": {
+        "alignment": "leading"
+      },
+      "doc": "A grid column: size: 1 to 12 of the row's 12 columns, else an equal share"
+    },
+    "IonList": {
+      "role": "list",
+      "params": [],
+      "attrs": {
+        "inset": "emphasis",
+        "lines": "kind"
+      },
+      "doc": "A list of items; inset: true rounds it and sets it in from the edges, lines: .none, .inset or .full draws the item lines",
+      "sample": "IonList(inset: true) {\n  IonItem(\"Airplane mode\", end: { IonToggle() })\n  IonItem(\"Wi-Fi\", detail: true, note: \"Home\")\n  IonItem(\"Bluetooth\", detail: true, note: \"On\")\n}\n.frame(width: 340)"
+    },
+    "IonListHeader": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "variant": "listheader"
+      },
+      "doc": "A list's header: bold in the iOS mode, its button: at the end"
+    },
+    "IonItem": {
+      "role": "listitem",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "detail": "chevron",
+        "note": "detail",
+        "start": "leading",
+        "end": "trailing",
+        "label": "title",
+        "lines": "kind"
+      },
+      "doc": "An item: its label, start: and end: content, note:, detail: true for the chevron, button: true for a tappable row",
+      "sample": "IonItem(\"Notifications\", detail: true, note: \"On\")\n.frame(width: 320)"
+    },
+    "IonItemDivider": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "variant": "divider"
+      },
+      "doc": "A divider between groups of items: its label on a shaded band"
+    },
+    "IonItemSliding": {
+      "role": "hstack",
+      "params": [],
+      "defaults": {
+        "spacing": 0,
+        "alignment": "center"
+      },
+      "doc": "A sliding item shown slid open: the item, then its options",
+      "sample": "IonItemSliding {\n  IonItem(\"Lisbon weekend\", note: \"Draft\")\n  IonItemOption(\"Archive\", color: .medium)\n  IonItemOption(\"Delete\", color: .danger)\n}\n.frame(width: 340)"
+    },
+    "IonItemOption": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "option",
+        "color": "primary"
+      },
+      "attrs": {
+        "expandable": "emphasis"
+      },
+      "doc": "An option behind a sliding item: a coloured button the item's height"
+    },
+    "IonLabel": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "doc": "An item's label"
+    },
+    "IonNote": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "variant": "note"
+      },
+      "doc": "A note: grey secondary text, at an item's end"
+    },
+    "IonCard": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "button": "emphasis"
+      },
+      "doc": "A card: an image:, then IonCardHeader and IonCardContent; title: and subtitle: as a shorthand",
+      "sample": "IonCard {\n  IonCardHeader {\n    IonCardSubtitle(\"Portugal\")\n    IonCardTitle(\"Lisbon\")\n  }\n  IonCardContent { Text(\"Seven hills, tiled streets and the river at the end of every one.\") }\n}\n.frame(width: 340)"
+    },
+    "IonCardHeader": {
+      "role": "vstack",
+      "params": [],
+      "defaults": {
+        "alignment": "leading",
+        "spacing": 4
+      },
+      "doc": "A card's header: its subtitle and title",
+      "sample": "IonCardHeader {\n  IonCardSubtitle(\"Day trip\")\n  IonCardTitle(\"Sintra\")\n}\n.frame(width: 300)"
+    },
+    "IonCardTitle": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "variant": "cardtitle"
+      },
+      "doc": "A card's title"
+    },
+    "IonCardSubtitle": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "variant": "cardsubtitle"
+      },
+      "doc": "A card's subtitle: small capitals in the iOS mode"
+    },
+    "IonCardContent": {
+      "role": "vstack",
+      "params": [],
+      "defaults": {
+        "alignment": "leading",
+        "spacing": 8
+      },
+      "doc": "A card's content",
+      "sample": "IonCardContent {\n  Text(\"Trains leave Rossio every 20 minutes.\")\n}\n.frame(width: 300)"
+    },
+    "IonButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "solid"
+      },
+      "variants": [
+        "solid",
+        "outline",
+        "clear",
+        "default"
+      ],
+      "attrs": {
+        "fill": "variant",
+        "expand": "kind",
+        "icon": "systemImage",
+        "href": "destination"
+      },
+      "doc": "A button: fill: .solid, .outline or .clear, expand: .block or .full, shape: .round, size: .small or .large, color:; icon: alone for an icon button",
+      "sample": "IonButton(\"Book now\")"
+    },
+    "IonFab": {
+      "role": "vstack",
+      "params": [],
+      "defaults": {
+        "alignment": "center",
+        "spacing": 8,
+        "position": "bottom",
+        "side": "end"
+      },
+      "attrs": {
+        "vertical": "position",
+        "horizontal": "side"
+      },
+      "doc": "A floating action button's container: vertical: .bottom or .top, horizontal: .end, .start or .center",
+      "sample": "ZStack {\n  Color.clear\n  IonFab(vertical: .bottom, horizontal: .end) { IonFabButton(\"add\") }\n}\n.frame(width: 300, height: 140)"
+    },
+    "IonFabButton": {
+      "role": "fab",
+      "params": [
+        "icon"
+      ],
+      "defaults": {
+        "inline": true
+      },
+      "doc": "A floating action button: its icon on a primary circle; size: .small"
+    },
+    "IonInput": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "attrs": {
+        "fill": "variant",
+        "type": "kind",
+        "helperText": "description",
+        "errorText": "error"
+      },
+      "doc": "A text input: label: and placeholder:, labelPlacement: .floating, .stacked or .fixed, fill: .outline or .solid in the Material mode",
+      "sample": "IonInput(\"Email\", placeholder: \"name@example.com\", labelPlacement: .stacked)\n.frame(width: 300)"
+    },
+    "IonTextarea": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "kind": "multiline"
+      },
+      "attrs": {
+        "fill": "variant",
+        "autoGrow": "emphasis"
+      },
+      "doc": "A multi-line text input",
+      "sample": "IonTextarea(\"Notes\", placeholder: \"Anything we should know?\", labelPlacement: .stacked)\n.frame(width: 300)"
+    },
+    "IonSearchbar": {
+      "role": "textfield",
+      "params": [
+        "placeholder"
+      ],
+      "defaults": {
+        "kind": "search",
+        "placeholder": "Search"
+      },
+      "attrs": {
+        "showCancelButton": "emphasis"
+      },
+      "doc": "A search bar: grey and rounded in the iOS mode, a raised field in the Material mode; showCancelButton: .always",
+      "sample": "IonSearchbar(\"Search destinations\")\n.frame(width: 340)"
+    },
+    "IonSelect": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "attrs": {
+        "interface": "kind",
+        "fill": "variant"
+      },
+      "doc": "A select: its label and value, the chevron after them; interface: .alert, .actionSheet or .popover",
+      "sample": "IonSelect(\"Cabin\", options: [\"Economy\", \"Premium\", \"Business\"], value: \"Economy\")\n.frame(width: 300)"
+    },
+    "IonCheckbox": {
+      "role": "checkbox",
+      "params": [
+        "label"
+      ],
+      "attrs": {
+        "labelPlacement": "labelPlacement"
+      },
+      "doc": "A check box: round in the iOS mode, square in the Material mode"
+    },
+    "IonRadioGroup": {
+      "role": "radiogroup",
+      "params": [
+        "label"
+      ],
+      "attrs": {
+        "value": "selection"
+      },
+      "doc": "A group of radios; value: names the checked one",
+      "sample": "IonRadioGroup(value: \"Window\") {\n  IonRadio(\"Window\")\n  IonRadio(\"Aisle\")\n}\n.frame(width: 240)"
+    },
+    "IonRadio": {
+      "role": "radio",
+      "params": [
+        "label"
+      ],
+      "attrs": {
+        "labelPlacement": "labelPlacement"
+      },
+      "doc": "A radio: a check mark in the iOS mode, a circle in the Material mode"
+    },
+    "IonToggle": {
+      "role": "toggle",
+      "params": [
+        "label"
+      ],
+      "attrs": {
+        "enableOnOffLabels": "emphasis"
+      },
+      "doc": "A toggle: the iOS switch in the iOS mode, the Material switch in the Material mode"
+    },
+    "IonRange": {
+      "role": "slider",
+      "params": [
+        "label"
+      ],
+      "attrs": {
+        "pin": "showValue",
+        "snaps": "emphasis"
+      },
+      "doc": "A range: the track and the knob, pin: true for the value, ticks: true with snaps:"
+    },
+    "IonSegment": {
+      "role": "segmented",
+      "params": [],
+      "attrs": {
+        "value": "selection"
+      },
+      "doc": "A segment: a grey bar with a raised selection in the iOS mode, tabs with an underline in the Material mode; value: names the selected one",
+      "sample": "IonSegment(value: \"Upcoming\") {\n  IonSegmentButton(\"Upcoming\")\n  IonSegmentButton(\"Past\")\n}\n.frame(width: 300)"
+    },
+    "IonSegmentButton": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "attrs": {
+        "value": "tag"
+      },
+      "doc": "A segment's button: its label, value: when it differs"
+    },
+    "IonDatetime": {
+      "role": "calendar",
+      "params": [],
+      "attrs": {
+        "value": "selection",
+        "presentation": "kind"
+      },
+      "doc": "A date and time picker shown inline: the month and its days; value: the chosen date",
+      "sample": "IonDatetime(value: \"2026-05-14\")"
+    },
+    "IonChip": {
+      "role": "chip",
+      "params": [
+        "label"
+      ],
+      "attrs": {
+        "outline": "emphasis"
+      },
+      "doc": "A chip: grey, outline: true for an outlined one, color:, icon:"
+    },
+    "IonBadge": {
+      "role": "badge",
+      "params": [
+        "text"
+      ],
+      "defaults": {
+        "color": "primary"
+      },
+      "doc": "A badge: its text on a coloured ground; color:"
+    },
+    "IonAvatar": {
+      "role": "avatar",
+      "params": [
+        "name"
+      ],
+      "attrs": {
+        "src": "image"
+      },
+      "doc": "An avatar: a round picture (src:) or the initials of name:"
+    },
+    "IonThumbnail": {
+      "role": "image",
+      "params": [
+        "name"
+      ],
+      "defaults": {
+        "variant": "thumbnail"
+      },
+      "attrs": {
+        "src": "name"
+      },
+      "doc": "A thumbnail: a square picture, 56 points in an item"
+    },
+    "IonImg": {
+      "role": "image",
+      "params": [
+        "name"
+      ],
+      "attrs": {
+        "src": "name"
+      },
+      "doc": "An image (src:, alt:)"
+    },
+    "IonIcon": {
+      "role": "icon",
+      "params": [
+        "name"
+      ],
+      "attrs": {
+        "icon": "name"
+      },
+      "doc": "An Ionicon: its outline form in the iOS mode, its sharp form in the Material mode"
+    },
+    "IonProgressBar": {
+      "role": "progress",
+      "params": [],
+      "attrs": {
+        "type": "kind",
+        "buffer": "showValue"
+      },
+      "doc": "A progress bar: value: 0 to 1, type: .indeterminate"
+    },
+    "IonSpinner": {
+      "role": "progress",
+      "params": [],
+      "defaults": {
+        "kind": "spinner"
+      },
+      "attrs": {
+        "name": "variant"
+      },
+      "doc": "A spinner: the iOS mode's lines, the Material mode's circle; name: .lines, .circular, .dots, .crescent"
+    },
+    "IonSkeletonText": {
+      "role": "skeleton",
+      "params": [],
+      "defaults": {
+        "lines": 1
+      },
+      "attrs": {
+        "animated": "emphasis"
+      },
+      "doc": "A skeleton line standing in for loading text; animated: true",
+      "sample": "IonSkeletonText(animated: true)\n.frame(width: 240)"
+    },
+    "IonRefresher": {
+      "role": "progress",
+      "params": [],
+      "defaults": {
+        "kind": "spinner"
+      },
+      "attrs": {
+        "pullingText": "label",
+        "refreshingText": "label"
+      },
+      "doc": "The refresher pulled down above the content: its spinner while it refreshes",
+      "sample": "IonRefresher(refreshingText: \"Refreshing…\")\n.frame(width: 300)"
+    },
+    "IonAccordionGroup": {
+      "role": "vstack",
+      "params": [],
+      "defaults": {
+        "alignment": "stretch",
+        "spacing": 0,
+        "variant": "accordiongroup"
+      },
+      "attrs": {
+        "expand": "kind"
+      },
+      "doc": "A group of accordions; value: names the open one",
+      "sample": "IonAccordionGroup {\n  IonAccordion(\"Baggage\", expanded: true) { Text(\"One cabin bag up to 8 kg.\") }\n  IonAccordion(\"Seats\") { Text(\"Choose a seat at check-in.\") }\n}\n.frame(width: 320)"
+    },
+    "IonAccordion": {
+      "role": "accordion",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "header": "title",
+        "value": "title"
+      },
+      "doc": "An accordion: its header item and, when open (expanded: true), its content",
+      "sample": "IonAccordion(\"Baggage\", expanded: true) { Text(\"One cabin bag up to 8 kg.\") }\n.frame(width: 320)"
+    },
+    "IonBreadcrumbs": {
+      "role": "breadcrumb",
+      "params": [
+        "items"
+      ],
+      "doc": "Breadcrumbs: the path's items with separators, the last one current",
+      "sample": "IonBreadcrumbs([\"Home\", \"Trips\", \"Lisbon\"])"
+    },
+    "IonAlert": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "alert"
+      },
+      "attrs": {
+        "header": "title",
+        "subHeader": "subtitle"
+      },
+      "doc": "An alert: header:, subHeader:, message: and buttons:, centred over a scrim",
+      "sample": "IonAlert(header: \"Cancel booking?\", message: \"Your seats will be released.\", buttons: [\"Keep\", \"Cancel booking\"])"
+    },
+    "IonActionSheet": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "action-sheet"
+      },
+      "attrs": {
+        "header": "title",
+        "subHeader": "message"
+      },
+      "doc": "An action sheet: header: and buttons: rising from the bottom, the cancel button apart in the iOS mode",
+      "sample": "IonActionSheet(header: \"Share trip\", buttons: [\"Copy link\", \"Send by email\", \"Cancel\"])"
+    },
+    "IonModal": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "sheet"
+      },
+      "variants": [
+        "sheet",
+        "card"
+      ],
+      "attrs": {
+        "breakpoint": "size"
+      },
+      "doc": "A modal: a card stacked over the page in the iOS mode (variant card), or a sheet from the bottom (variant sheet)",
+      "sample": "IonModal(\"New trip\") {\n  IonList {\n    IonInput(\"Destination\", placeholder: \"City\")\n    IonInput(\"Dates\", placeholder: \"Pick dates\")\n  }\n}"
+    },
+    "IonPopover": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "popover"
+      },
+      "doc": "A popover: a small menu pointing at its trigger",
+      "sample": "IonPopover {\n  IonList {\n    IonItem(\"Rename\")\n    IonItem(\"Duplicate\")\n    IonItem(\"Delete\")\n  }\n}"
+    },
+    "IonToast": {
+      "role": "toast",
+      "params": [
+        "message"
+      ],
+      "attrs": {
+        "header": "description",
+        "duration": "kind"
+      },
+      "doc": "A toast: a short message with an optional button, at the bottom (position: .top, .middle)",
+      "sample": "IonToast(\"Trip saved\", action: \"Undo\", inline: true)"
+    },
+    "IonLoading": {
+      "role": "dialog",
+      "params": [
+        "message"
+      ],
+      "defaults": {
+        "variant": "loading"
+      },
+      "attrs": {
+        "message": "title",
+        "spinner": "kind"
+      },
+      "doc": "A loading indicator: its spinner and message in a box over the page",
+      "sample": "IonLoading(\"Loading trips…\")"
+    }
+  }
+}

@@ -112,6 +112,8 @@ export class Pack {
   idioms: Map<string, string> = new Map();
   /** The idiom a screen is drawn in unless its root view names another; "" for a pack without idioms. */
   idiom = "";
+  /** Device form → the idiom drawn at that form unless the root view names another (R-PACK-043.C2). */
+  form_idioms: Map<string, string> = new Map();
   /** The element that, first in a screen, gives the window a unified toolbar (R-PACK-041.C5); "" for none. */
   window_toolbar = "";
   /** Icon name → built-in glyph name, consulted before the global aliases. */
@@ -363,9 +365,13 @@ export class PackRegistry {
       pack.variant_names.set(String(e), new Map(dict(m).items().map(([a, b]) => [String(a), String(b)] as [string, string])));
     }
     pack.idioms = new Map(parent ? parent.idioms : []);
-    for (const [k, v] of dict(raw.get("idioms", new PyDict())).items()) pack.idioms.set(String(k), String(v));
+    for (const [k, v] of dict(raw.get("idioms", new PyDict())).items()) {
+      pack.idioms.set(String(k), v === null || v === undefined ? "" : String(v));
+    }
     const idiom = raw.get("idiom", "");
     pack.idiom = idiom ? String(idiom) : (parent ? parent.idiom : "");
+    pack.form_idioms = new Map(parent ? parent.form_idioms : []);
+    for (const [k, v] of dict(raw.get("formIdioms", new PyDict())).items()) pack.form_idioms.set(String(k), String(v));
     const windowToolbar = raw.get("windowToolbar", "");
     pack.window_toolbar = windowToolbar ? String(windowToolbar) : (parent ? parent.window_toolbar : "");
     pack.icons = merge(parent?.icons, "icons");

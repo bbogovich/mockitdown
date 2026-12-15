@@ -152,7 +152,7 @@ class NewtonPackTests(RetroPackChecks, unittest.TestCase):
     def test_mobile_group_place(self):  # C1: after android (R-PACK-008.C9)
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         mobile = next(g["packs"] for g in index["groups"] if g["title"] == "Mobile")
-        self.assertEqual(mobile[mobile.index("android") + 1], "newton")
+        self.assertEqual(mobile[mobile.index("android") + 1:mobile.index("android") + 3], ["ionic", "newton"])  # R-PACK-043.C1
 
     #: C9, R-PACK-008.C10: the pack's own examples, in gallery order.
     EXAMPLES = ("newton-desktop", "newton-running", "newton-dates")

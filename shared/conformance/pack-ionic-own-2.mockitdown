@@ -1,0 +1,36 @@
+// ionic own elements: IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonCheckbox, IonChip, IonCol, IonContent, IonDatetime, IonFab, IonFabButton, IonFooter
+VStack(alignment: .leading, spacing: 12) {
+  IonCardContent {
+  Text("Trains leave Rossio every 20 minutes.")
+}
+.frame(width: 300)
+  IonCardHeader {
+  IonCardSubtitle("Day trip")
+  IonCardTitle("Sintra")
+}
+.frame(width: 300)
+  IonCardSubtitle("Content")
+  IonCardTitle("Content")
+  IonCheckbox("Label")
+  IonChip("Label")
+  IonCol() { Text("Content"); Button("Action") }
+  IonContent(color: .light) {
+  IonList(inset: true) {
+    IonItem("Wi-Fi", detail: true)
+    IonItem("Bluetooth", detail: true)
+  }
+}
+.frame(width: 320, height: 160)
+  IonDatetime(value: "2026-05-14")
+  ZStack {
+  Color.clear
+  IonFab(vertical: .bottom, horizontal: .end) { IonFabButton("add") }
+}
+.frame(width: 300, height: 140)
+  IonFabButton("star")
+  IonFooter {
+  IonToolbar("3 selected", end: { IonButton("Share") })
+}
+.frame(width: 340)
+}
+.padding()

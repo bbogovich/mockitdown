@@ -29,8 +29,11 @@ element names, maps them onto roles with default attributes, and restyles the ro
                         parent pack draws under other names (UIKit's .actionSheet is SwiftUI's action-sheet)
     idioms              idiom → the device form it is drawn as, inside the device's frame, size and chrome: a screen
                         is drawn in the idiom its root view names (attribute ``idiom``, set by a pack modifier),
-                        else in ``idiom`` (Mac Catalyst: {"mac": "desktop", "pad": "tablet"}, R-PACK-041.C2)
+                        else in ``idiom`` (Mac Catalyst: {"mac": "desktop", "pad": "tablet"}, R-PACK-041.C2); null
+                        draws the idiom at the device's own form (Ionic's modes: {"ios": null, "md": null}, R-PACK-043.C2)
     idiom               the default idiom, one of ``idioms``
+    formIdioms          device form → the idiom a screen at that form is drawn in unless its root view names another
+                        (Ionic: {"phone-android": "md", "desktop": "md"}, R-PACK-043.C2); other forms take ``idiom``
     windowToolbar       an element name: with it, the macOS title bar is unified with the root's toolbar row only
                         when the screen's first view is that element, which the title bar consumes; without it the
                         navigation bar stays inside the window (Mac Catalyst's NSToolbar, R-PACK-041.C5)
@@ -110,6 +113,8 @@ class Pack:
     idioms: dict[str, str] = field(default_factory=dict)
     #: The idiom a screen is drawn in unless its root view names another; "" for a pack without idioms.
     idiom: str = ""
+    #: Device form → the idiom drawn at that form unless the root view names another (R-PACK-043.C2).
+    form_idioms: dict[str, str] = field(default_factory=dict)
     #: The element that, first in a screen, gives the window a unified toolbar (R-PACK-041.C5); "" for none.
     window_toolbar: str = ""
     #: Icon name → built-in glyph name, consulted before the global aliases.
@@ -262,8 +267,11 @@ class PackRegistry:
             variant_names={**(parent.variant_names if parent else {}),
                            **{str(e): {str(a): str(b) for a, b in m.items()}
                               for e, m in raw.get("variantNames", {}).items()}},
-            idioms={**(parent.idioms if parent else {}), **{str(k): str(v) for k, v in raw.get("idioms", {}).items()}},
+            idioms={**(parent.idioms if parent else {}),
+                    **{str(k): "" if v is None else str(v) for k, v in raw.get("idioms", {}).items()}},
             idiom=str(raw.get("idiom") or (parent.idiom if parent else "")),
+            form_idioms={**(parent.form_idioms if parent else {}),
+                         **{str(k): str(v) for k, v in raw.get("formIdioms", {}).items()}},
             window_toolbar=str(raw.get("windowToolbar") or (parent.window_toolbar if parent else "")),
             icons={**(parent.icons if parent else {}), **raw.get("icons", {})},
             attrs={**(parent.attrs if parent else {}), **raw.get("attrs", {})},

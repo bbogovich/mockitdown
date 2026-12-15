@@ -110,6 +110,8 @@ SCREEN_PATTERNS: dict[str, str] = {
     "appkit-desktop": "appkit-desktop",  # R-PACK-040.C10
     "catalyst-mac-idiom": "catalyst-mac-idiom",  # R-PACK-041.C7
     "catalyst-ipad-idiom": "catalyst-ipad-idiom",  # R-PACK-041.C2
+    "ionic-tabs-ios": "ionic-tabs-ios",  # R-PACK-043.C9
+    "ionic-tabs-md": "ionic-tabs-md",  # R-PACK-043.C9
 }
 
 

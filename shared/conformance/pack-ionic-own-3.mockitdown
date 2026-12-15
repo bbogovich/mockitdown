@@ -1,0 +1,42 @@
+// ionic own elements: IonGrid, IonHeader, IonIcon, IonImg, IonInput, IonItem, IonItemDivider, IonItemOption, IonItemSliding, IonLabel, IonList, IonListHeader
+VStack(alignment: .leading, spacing: 12) {
+  IonGrid {
+  IonRow {
+    IonCol(size: 4) { Text("size 4") }
+    IonCol(size: 8) { Text("size 8") }
+  }
+  IonRow {
+    IonCol { Text("auto") }
+    IonCol { Text("auto") }
+    IonCol { Text("auto") }
+  }
+}
+.frame(width: 340)
+  IonHeader(translucent: true) {
+  IonToolbar("Trips", start: { IonMenuButton() }, end: { IonButton(icon: "add") })
+}
+.frame(width: 340)
+  IonIcon("star")
+  IonImg().frame(width: 160, height: 96)
+  IonInput("Email", placeholder: "name@example.com", labelPlacement: .stacked)
+.frame(width: 300)
+  IonItem("Notifications", detail: true, note: "On")
+.frame(width: 320)
+  IonItemDivider("Content")
+  IonItemOption("Label")
+  IonItemSliding {
+  IonItem("Lisbon weekend", note: "Draft")
+  IonItemOption("Archive", color: .medium)
+  IonItemOption("Delete", color: .danger)
+}
+.frame(width: 340)
+  IonLabel("Content")
+  IonList(inset: true) {
+  IonItem("Airplane mode", end: { IonToggle() })
+  IonItem("Wi-Fi", detail: true, note: "Home")
+  IonItem("Bluetooth", detail: true, note: "On")
+}
+.frame(width: 340)
+  IonListHeader("Content")
+}
+.padding()

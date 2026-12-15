@@ -1,0 +1,41 @@
+// ionic own elements: IonLoading, IonMenu, IonMenuButton, IonModal, IonNote, IonPopover, IonProgressBar, IonRadio, IonRadioGroup, IonRange, IonRefresher, IonRow
+VStack(alignment: .leading, spacing: 12) {
+  IonLoading("Loading trips…")
+  IonMenu("Mail") {
+  IonItem("Inbox", start: { IonIcon("mail") }, end: { IonNote("12") })
+  IonItem("Outbox", start: { IonIcon("paper-plane") })
+  IonItem("Archived", start: { IonIcon("archive") })
+}
+.frame(width: 280, height: 220)
+  IonMenuButton()
+  IonModal("New trip") {
+  IonList {
+    IonInput("Destination", placeholder: "City")
+    IonInput("Dates", placeholder: "Pick dates")
+  }
+}
+  IonNote("Content")
+  IonPopover {
+  IonList {
+    IonItem("Rename")
+    IonItem("Duplicate")
+    IonItem("Delete")
+  }
+}
+  IonProgressBar()
+  IonRadio("Label")
+  IonRadioGroup(value: "Window") {
+  IonRadio("Window")
+  IonRadio("Aisle")
+}
+.frame(width: 240)
+  IonRange("Label")
+  IonRefresher(refreshingText: "Refreshing…")
+.frame(width: 300)
+  IonRow {
+  IonCol { Text("One") }
+  IonCol { Text("Two") }
+}
+.frame(width: 300)
+}
+.padding()

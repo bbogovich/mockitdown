@@ -91,6 +91,7 @@ nav:
     - Mobile:
         - SwiftUI (iOS, iPadOS, macOS): packs/swiftui.md
         - Android (Material 3): packs/android.md
+        - Ionic (iOS and Material): packs/ionic.md
         - Apple Newton (Newton OS 2.1): packs/newton.md
         - Palm OS (Palm OS 3.5): packs/palm.md
         - Windows CE (Pocket PC 2002): packs/wince.md
@@ -159,6 +160,7 @@ nav:
       - Mobile:
           - SwiftUI: reference/swiftui.md
           - Android · Jetpack Compose: reference/android.md
+          - Ionic: reference/ionic.md
           - Apple Newton: reference/newton.md
           - Palm OS: reference/palm.md
           - Windows CE (Pocket PC): reference/wince.md

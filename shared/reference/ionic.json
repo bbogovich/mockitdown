@@ -1,0 +1,2663 @@
+{
+ "id": "ionic",
+ "name": "Ionic",
+ "framework": "Ionic Framework 9 · iOS and Material modes",
+ "version": "9",
+ "modules": [
+  "Ionic",
+  "IonicReact",
+  "IonicAngular",
+  "IonicVue"
+ ],
+ "device": "phone",
+ "chrome": "ios",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    393,
+    852
+   ],
+   "chrome": "ios"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "ios"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1180,
+    820
+   ],
+   "chrome": "ipados"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "ipados"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    1280,
+    800
+   ],
+   "chrome": "browser"
+  },
+  {
+   "name": "wide",
+   "size": [
+    1440,
+    900
+   ],
+   "chrome": "browser"
+  },
+  {
+   "name": "phone-android",
+   "size": [
+    412,
+    915
+   ],
+   "chrome": "android"
+  }
+ ],
+ "group": "Mobile",
+ "trademarks": null,
+ "elements": [
+  {
+   "name": "IonAccordion",
+   "role": "accordion",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An accordion: its header item and, when open (expanded: true), its content",
+   "own": true,
+   "sample": "IonAccordion(\"Baggage\", expanded: true) { Text(\"One cabin bag up to 8 kg.\") }\n.frame(width: 320)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonAccordionGroup",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0,
+    "variant": "accordiongroup"
+   },
+   "variants": [],
+   "doc": "A group of accordions; value: names the open one",
+   "own": true,
+   "sample": "IonAccordionGroup {\n  IonAccordion(\"Baggage\", expanded: true) { Text(\"One cabin bag up to 8 kg.\") }\n  IonAccordion(\"Seats\") { Text(\"Choose a seat at check-in.\") }\n}\n.frame(width: 320)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonActionSheet",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "action-sheet"
+   },
+   "variants": [],
+   "doc": "An action sheet: header: and buttons: rising from the bottom, the cancel button apart in the iOS mode",
+   "own": true,
+   "sample": "IonActionSheet(header: \"Share trip\", buttons: [\"Copy link\", \"Send by email\", \"Cancel\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "IonAlert",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "alert"
+   },
+   "variants": [],
+   "doc": "An alert: header:, subHeader:, message: and buttons:, centred over a scrim",
+   "own": true,
+   "sample": "IonAlert(header: \"Cancel booking?\", message: \"Your seats will be released.\", buttons: [\"Keep\", \"Cancel booking\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "IonApp",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The app's root: fills the device and holds the tabs, the split pane or a page",
+   "own": true,
+   "sample": "IonApp {\n  IonHeader { IonToolbar(\"Inbox\") }\n  IonContent {\n    IonList {\n      IonItem(\"Welcome aboard\")\n      IonItem(\"Your trip to Lisbon\")\n    }\n  }\n}\n.frame(width: 320, height: 220)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonAvatar",
+   "role": "avatar",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An avatar: a round picture (src:) or the initials of name:",
+   "own": true,
+   "sample": "IonAvatar(\"Ana Lima\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonBackButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "kind": "back",
+    "label": "Back",
+    "systemImage": "chevron.left",
+    "variant": "clear"
+   },
+   "variants": [],
+   "doc": "The back button: the chevron and the previous page's title in the iOS mode, the arrow alone in the Material mode",
+   "own": true,
+   "sample": "IonBackButton()",
+   "variants_sample": null
+  },
+  {
+   "name": "IonBadge",
+   "role": "badge",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "color": "primary"
+   },
+   "variants": [],
+   "doc": "A badge: its text on a coloured ground; color:",
+   "own": true,
+   "sample": "IonBadge(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonBreadcrumbs",
+   "role": "breadcrumb",
+   "params": [
+    "items"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Breadcrumbs: the path's items with separators, the last one current",
+   "own": true,
+   "sample": "IonBreadcrumbs([\"Home\", \"Trips\", \"Lisbon\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "IonButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "solid"
+   },
+   "variants": [
+    "solid",
+    "outline",
+    "clear",
+    "default"
+   ],
+   "doc": "A button: fill: .solid, .outline or .clear, expand: .block or .full, shape: .round, size: .small or .large, color:; icon: alone for an icon button",
+   "own": true,
+   "sample": "IonButton(\"Book now\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { IonButton(\"Book now\").variant(\"solid\"); Text(\"solid\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { IonButton(\"Book now\").variant(\"outline\"); Text(\"outline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { IonButton(\"Book now\").variant(\"clear\"); Text(\"clear\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { IonButton(\"Book now\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "IonButtons",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "A group of toolbar buttons (slot start, end, primary or secondary)",
+   "own": true,
+   "sample": "IonButtons {\n  IonButton(icon: \"search\")\n  IonButton(icon: \"ellipsis-vertical\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "IonCard",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A card: an image:, then IonCardHeader and IonCardContent; title: and subtitle: as a shorthand",
+   "own": true,
+   "sample": "IonCard {\n  IonCardHeader {\n    IonCardSubtitle(\"Portugal\")\n    IonCardTitle(\"Lisbon\")\n  }\n  IonCardContent { Text(\"Seven hills, tiled streets and the river at the end of every one.\") }\n}\n.frame(width: 340)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonCardContent",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "leading",
+    "spacing": 8
+   },
+   "variants": [],
+   "doc": "A card's content",
+   "own": true,
+   "sample": "IonCardContent {\n  Text(\"Trains leave Rossio every 20 minutes.\")\n}\n.frame(width: 300)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonCardHeader",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "leading",
+    "spacing": 4
+   },
+   "variants": [],
+   "doc": "A card's header: its subtitle and title",
+   "own": true,
+   "sample": "IonCardHeader {\n  IonCardSubtitle(\"Day trip\")\n  IonCardTitle(\"Sintra\")\n}\n.frame(width: 300)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonCardSubtitle",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "variant": "cardsubtitle"
+   },
+   "variants": [],
+   "doc": "A card's subtitle: small capitals in the iOS mode",
+   "own": true,
+   "sample": "IonCardSubtitle(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonCardTitle",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "variant": "cardtitle"
+   },
+   "variants": [],
+   "doc": "A card's title",
+   "own": true,
+   "sample": "IonCardTitle(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonCheckbox",
+   "role": "checkbox",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A check box: round in the iOS mode, square in the Material mode",
+   "own": true,
+   "sample": "IonCheckbox(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonChip",
+   "role": "chip",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A chip: grey, outline: true for an outlined one, color:, icon:",
+   "own": true,
+   "sample": "IonChip(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonCol",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "leading"
+   },
+   "variants": [],
+   "doc": "A grid column: size: 1 to 12 of the row's 12 columns, else an equal share",
+   "own": true,
+   "sample": "IonCol() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "IonContent",
+   "role": "scroll",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The page's scrolling content; color: .light gives the grouped background inset lists sit on",
+   "own": true,
+   "sample": "IonContent(color: .light) {\n  IonList(inset: true) {\n    IonItem(\"Wi-Fi\", detail: true)\n    IonItem(\"Bluetooth\", detail: true)\n  }\n}\n.frame(width: 320, height: 160)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonDatetime",
+   "role": "calendar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A date and time picker shown inline: the month and its days; value: the chosen date",
+   "own": true,
+   "sample": "IonDatetime(value: \"2026-05-14\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonFab",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "center",
+    "position": "bottom",
+    "side": "end",
+    "spacing": 8
+   },
+   "variants": [],
+   "doc": "A floating action button's container: vertical: .bottom or .top, horizontal: .end, .start or .center",
+   "own": true,
+   "sample": "ZStack {\n  Color.clear\n  IonFab(vertical: .bottom, horizontal: .end) { IonFabButton(\"add\") }\n}\n.frame(width: 300, height: 140)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonFabButton",
+   "role": "fab",
+   "params": [
+    "icon"
+   ],
+   "defaults": {
+    "inline": true
+   },
+   "variants": [],
+   "doc": "A floating action button: its icon on a primary circle; size: .small",
+   "own": true,
+   "sample": "IonFabButton(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonFooter",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The page's footer, holding a toolbar",
+   "own": true,
+   "sample": "IonFooter {\n  IonToolbar(\"3 selected\", end: { IonButton(\"Share\") })\n}\n.frame(width: 340)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonGrid",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The grid: rows of columns on a 12-column layout (fixed: true caps its width)",
+   "own": true,
+   "sample": "IonGrid {\n  IonRow {\n    IonCol(size: 4) { Text(\"size 4\") }\n    IonCol(size: 8) { Text(\"size 8\") }\n  }\n  IonRow {\n    IonCol { Text(\"auto\") }\n    IonCol { Text(\"auto\") }\n    IonCol { Text(\"auto\") }\n  }\n}\n.frame(width: 340)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonHeader",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "alignment": "stretch",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "The page's header, holding its toolbars; collapse: .condense makes it the iOS mode's large title inside IonContent, which the Material mode hides; translucent: true blurs the content under the iOS bar",
+   "own": true,
+   "sample": "IonHeader(translucent: true) {\n  IonToolbar(\"Trips\", start: { IonMenuButton() }, end: { IonButton(icon: \"add\") })\n}\n.frame(width: 340)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonIcon",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An Ionicon: its outline form in the iOS mode, its sharp form in the Material mode",
+   "own": true,
+   "sample": "IonIcon(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonImg",
+   "role": "image",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An image (src:, alt:)",
+   "own": true,
+   "sample": "IonImg().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonInput",
+   "role": "textfield",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A text input: label: and placeholder:, labelPlacement: .floating, .stacked or .fixed, fill: .outline or .solid in the Material mode",
+   "own": true,
+   "sample": "IonInput(\"Email\", placeholder: \"name@example.com\", labelPlacement: .stacked)\n.frame(width: 300)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonItem",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An item: its label, start: and end: content, note:, detail: true for the chevron, button: true for a tappable row",
+   "own": true,
+   "sample": "IonItem(\"Notifications\", detail: true, note: \"On\")\n.frame(width: 320)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonItemDivider",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "variant": "divider"
+   },
+   "variants": [],
+   "doc": "A divider between groups of items: its label on a shaded band",
+   "own": true,
+   "sample": "IonItemDivider(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonItemOption",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "color": "primary",
+    "variant": "option"
+   },
+   "variants": [],
+   "doc": "An option behind a sliding item: a coloured button the item's height",
+   "own": true,
+   "sample": "IonItemOption(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonItemSliding",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "alignment": "center",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "A sliding item shown slid open: the item, then its options",
+   "own": true,
+   "sample": "IonItemSliding {\n  IonItem(\"Lisbon weekend\", note: \"Draft\")\n  IonItemOption(\"Archive\", color: .medium)\n  IonItemOption(\"Delete\", color: .danger)\n}\n.frame(width: 340)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonLabel",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An item's label",
+   "own": true,
+   "sample": "IonLabel(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonList",
+   "role": "list",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A list of items; inset: true rounds it and sets it in from the edges, lines: .none, .inset or .full draws the item lines",
+   "own": true,
+   "sample": "IonList(inset: true) {\n  IonItem(\"Airplane mode\", end: { IonToggle() })\n  IonItem(\"Wi-Fi\", detail: true, note: \"Home\")\n  IonItem(\"Bluetooth\", detail: true, note: \"On\")\n}\n.frame(width: 340)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonListHeader",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "variant": "listheader"
+   },
+   "variants": [],
+   "doc": "A list's header: bold in the iOS mode, its button: at the end",
+   "own": true,
+   "sample": "IonListHeader(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonLoading",
+   "role": "dialog",
+   "params": [
+    "message"
+   ],
+   "defaults": {
+    "variant": "loading"
+   },
+   "variants": [],
+   "doc": "A loading indicator: its spinner and message in a box over the page",
+   "own": true,
+   "sample": "IonLoading(\"Loading trips…\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonMenu",
+   "role": "sidebar",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "menu"
+   },
+   "variants": [],
+   "doc": "The side menu: its header and list of pages, beside the content in an IonSplitPane",
+   "own": true,
+   "sample": "IonMenu(\"Mail\") {\n  IonItem(\"Inbox\", start: { IonIcon(\"mail\") }, end: { IonNote(\"12\") })\n  IonItem(\"Outbox\", start: { IonIcon(\"paper-plane\") })\n  IonItem(\"Archived\", start: { IonIcon(\"archive\") })\n}\n.frame(width: 280, height: 220)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonMenuButton",
+   "role": "button",
+   "params": [],
+   "defaults": {
+    "iconOnly": true,
+    "kind": "menu",
+    "systemImage": "line.3.horizontal",
+    "variant": "clear"
+   },
+   "variants": [],
+   "doc": "The menu button: three lines that open the side menu",
+   "own": true,
+   "sample": "IonMenuButton()",
+   "variants_sample": null
+  },
+  {
+   "name": "IonModal",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "sheet"
+   },
+   "variants": [
+    "sheet",
+    "card"
+   ],
+   "doc": "A modal: a card stacked over the page in the iOS mode (variant card), or a sheet from the bottom (variant sheet)",
+   "own": true,
+   "sample": "IonModal(\"New trip\") {\n  IonList {\n    IonInput(\"Destination\", placeholder: \"City\")\n    IonInput(\"Dates\", placeholder: \"Pick dates\")\n  }\n}",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { IonModal(\"New trip\") {\n      IonList {\n        IonInput(\"Destination\", placeholder: \"City\")\n        IonInput(\"Dates\", placeholder: \"Pick dates\")\n      }\n    }.variant(\"sheet\"); Text(\"sheet\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { IonModal(\"New trip\") {\n      IonList {\n        IonInput(\"Destination\", placeholder: \"City\")\n        IonInput(\"Dates\", placeholder: \"Pick dates\")\n      }\n    }.variant(\"card\"); Text(\"card\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "IonNote",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "variant": "note"
+   },
+   "variants": [],
+   "doc": "A note: grey secondary text, at an item's end",
+   "own": true,
+   "sample": "IonNote(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonPopover",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "popover"
+   },
+   "variants": [],
+   "doc": "A popover: a small menu pointing at its trigger",
+   "own": true,
+   "sample": "IonPopover {\n  IonList {\n    IonItem(\"Rename\")\n    IonItem(\"Duplicate\")\n    IonItem(\"Delete\")\n  }\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "IonProgressBar",
+   "role": "progress",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A progress bar: value: 0 to 1, type: .indeterminate",
+   "own": true,
+   "sample": "IonProgressBar()",
+   "variants_sample": null
+  },
+  {
+   "name": "IonRadio",
+   "role": "radio",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A radio: a check mark in the iOS mode, a circle in the Material mode",
+   "own": true,
+   "sample": "IonRadio(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonRadioGroup",
+   "role": "radiogroup",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A group of radios; value: names the checked one",
+   "own": true,
+   "sample": "IonRadioGroup(value: \"Window\") {\n  IonRadio(\"Window\")\n  IonRadio(\"Aisle\")\n}\n.frame(width: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonRange",
+   "role": "slider",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A range: the track and the knob, pin: true for the value, ticks: true with snaps:",
+   "own": true,
+   "sample": "IonRange(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonRefresher",
+   "role": "progress",
+   "params": [],
+   "defaults": {
+    "kind": "spinner"
+   },
+   "variants": [],
+   "doc": "The refresher pulled down above the content: its spinner while it refreshes",
+   "own": true,
+   "sample": "IonRefresher(refreshingText: \"Refreshing…\")\n.frame(width: 300)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonRow",
+   "role": "hstack",
+   "params": [],
+   "defaults": {
+    "alignment": "top",
+    "spacing": 0
+   },
+   "variants": [],
+   "doc": "A grid row",
+   "own": true,
+   "sample": "IonRow {\n  IonCol { Text(\"One\") }\n  IonCol { Text(\"Two\") }\n}\n.frame(width: 300)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonSearchbar",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "search",
+    "placeholder": "Search"
+   },
+   "variants": [],
+   "doc": "A search bar: grey and rounded in the iOS mode, a raised field in the Material mode; showCancelButton: .always",
+   "own": true,
+   "sample": "IonSearchbar(\"Search destinations\")\n.frame(width: 340)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonSegment",
+   "role": "segmented",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A segment: a grey bar with a raised selection in the iOS mode, tabs with an underline in the Material mode; value: names the selected one",
+   "own": true,
+   "sample": "IonSegment(value: \"Upcoming\") {\n  IonSegmentButton(\"Upcoming\")\n  IonSegmentButton(\"Past\")\n}\n.frame(width: 300)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonSegmentButton",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A segment's button: its label, value: when it differs",
+   "own": true,
+   "sample": "IonSegmentButton(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonSelect",
+   "role": "select",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A select: its label and value, the chevron after them; interface: .alert, .actionSheet or .popover",
+   "own": true,
+   "sample": "IonSelect(\"Cabin\", options: [\"Economy\", \"Premium\", \"Business\"], value: \"Economy\")\n.frame(width: 300)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonSkeletonText",
+   "role": "skeleton",
+   "params": [],
+   "defaults": {
+    "lines": 1
+   },
+   "variants": [],
+   "doc": "A skeleton line standing in for loading text; animated: true",
+   "own": true,
+   "sample": "IonSkeletonText(animated: true)\n.frame(width: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonSpinner",
+   "role": "progress",
+   "params": [],
+   "defaults": {
+    "kind": "spinner"
+   },
+   "variants": [],
+   "doc": "A spinner: the iOS mode's lines, the Material mode's circle; name: .lines, .circular, .dots, .crescent",
+   "own": true,
+   "sample": "IonSpinner()",
+   "variants_sample": null
+  },
+  {
+   "name": "IonSplitPane",
+   "role": "split",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The split pane: the menu beside the content on a wide screen",
+   "own": true,
+   "sample": "IonSplitPane {\n  IonMenu(\"Mail\") {\n    IonItem(\"Inbox\", start: { IonIcon(\"mail\") }).selected()\n    IonItem(\"Sent\", start: { IonIcon(\"paper-plane\") })\n  }\n  IonContent { Text(\"Inbox\") }\n}\n.frame(width: 560, height: 220)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonTabBar",
+   "role": "tabs",
+   "params": [],
+   "defaults": {
+    "placement": "bottom"
+   },
+   "variants": [],
+   "doc": "A tab bar on its own: its IonTabButtons, icon above label",
+   "own": true,
+   "sample": "IonTabBar(selection: \"Trips\") {\n  IonTabButton(\"Explore\", icon: \"compass\")\n  IonTabButton(\"Trips\", icon: \"airplane\")\n  IonTabButton(\"Profile\", icon: \"person\")\n}\n.frame(width: 360)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonTabButton",
+   "role": "tab",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A tab: its icon above its label (icon:, badge:), holding the tab's page",
+   "own": true,
+   "sample": "TabView { IonTabButton(\"Inbox\") { Text(\"Inbox content\") }; IonTabButton(\"Archive\") { Text(\"Archive content\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "IonTabs",
+   "role": "tabs",
+   "params": [],
+   "defaults": {
+    "placement": "bottom"
+   },
+   "variants": [],
+   "doc": "Tabs with the tab bar at the bottom: each IonTabButton holds its page; selection: names the selected tab",
+   "own": true,
+   "sample": "IonTabs(selection: \"Explore\") {\n  IonTabButton(\"Explore\", icon: \"compass\") { IonContent { Text(\"Places to go\") } }\n  IonTabButton(\"Trips\", icon: \"airplane\")\n  IonTabButton(\"Saved\", icon: \"bookmark\", badge: 2)\n  IonTabButton(\"Profile\", icon: \"person\")\n}\n.frame(width: 360, height: 200)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonTextarea",
+   "role": "textfield",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "kind": "multiline"
+   },
+   "variants": [],
+   "doc": "A multi-line text input",
+   "own": true,
+   "sample": "IonTextarea(\"Notes\", placeholder: \"Anything we should know?\", labelPlacement: .stacked)\n.frame(width: 300)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonThumbnail",
+   "role": "image",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "variant": "thumbnail"
+   },
+   "variants": [],
+   "doc": "A thumbnail: a square picture, 56 points in an item",
+   "own": true,
+   "sample": "IonThumbnail().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonTitle",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {
+    "font": "headline"
+   },
+   "variants": [],
+   "doc": "A toolbar's title; size: .large is the iOS mode's large title (34 points, bold)",
+   "own": true,
+   "sample": "IonTitle(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonToast",
+   "role": "toast",
+   "params": [
+    "message"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A toast: a short message with an optional button, at the bottom (position: .top, .middle)",
+   "own": true,
+   "sample": "IonToast(\"Trip saved\", action: \"Undo\", inline: true)",
+   "variants_sample": null
+  },
+  {
+   "name": "IonToggle",
+   "role": "toggle",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A toggle: the iOS switch in the iOS mode, the Material switch in the Material mode",
+   "own": true,
+   "sample": "IonToggle(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IonToolbar",
+   "role": "appbar",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A toolbar: the title centred in the iOS mode and leading in the Material mode, buttons in start: and end: (primary:, secondary:), a color: background",
+   "own": true,
+   "sample": "IonToolbar(\"Settings\", start: { IonBackButton() }, end: { IonButton(\"Done\") })\n.frame(width: 340)",
+   "variants_sample": null
+  },
+  {
+   "name": "Accordion",
+   "role": "accordion",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Accordion(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Alert",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "alert"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Alert(\"Delete this draft?\", message: \"The draft and its attachments will be removed permanently.\", actions: { Button(\"Cancel\", role: .cancel); Button(\"Delete\", role: .destructive) })",
+   "variants_sample": null
+  },
+  {
+   "name": "AppBar",
+   "role": "appbar",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "AppBar(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "AreaChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "area"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "AreaChart(values: [12, 18, 15, 24, 21, 30], labels: [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"], title: \"Active users\")",
+   "variants_sample": null
+  },
+  {
+   "name": "AsyncImage",
+   "role": "image",
+   "params": [
+    "url"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "AsyncImage().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Avatar",
+   "role": "avatar",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Avatar(\"Ana Lima\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Badge",
+   "role": "badge",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Badge(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Banner",
+   "role": "alert",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Banner(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "BarChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "bar"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "BarChart(values: [42, 58, 35, 64], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"], title: \"Orders\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Board",
+   "role": "board",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Kanban board of BoardColumn children",
+   "own": false,
+   "sample": "Board() { BoardColumn(\"To do\") { KanbanCard(\"Write copy\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "BoardColumn",
+   "role": "boardcolumn",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "BoardColumn(\"To do\", count:, color:) { KanbanCard(…) }",
+   "own": false,
+   "sample": "BoardColumn(\"Title\") { KanbanCard(\"Write copy\"); KanbanCard(\"Review\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Breadcrumb",
+   "role": "breadcrumb",
+   "params": [
+    "items"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Breadcrumb([\"One\", \"Two\", \"Three\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "BubbleChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "bubble"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "BubbleChart(points: [[1, 3, 4], [2, 6, 9], [4, 4, 2], [5, 8, 6], [6, 5, 3]], xLabel: \"Price\", yLabel: \"Rating\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Button",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Button(\"Save\", systemImage:) · .buttonStyle(…)",
+   "own": false,
+   "sample": "Button(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Calendar",
+   "role": "calendar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Calendar()",
+   "variants_sample": null
+  },
+  {
+   "name": "Callout",
+   "role": "callout",
+   "params": [
+    "number",
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "a numbered annotation; place with .position(x:y:)",
+   "own": false,
+   "sample": "Callout(1, \"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "CandlestickChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "candlestick"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "CandlestickChart(points: [[20, 26, 18, 24], [24, 28, 22, 23], [23, 25, 19, 21], [21, 27, 20, 26], [26, 30, 25, 29]], labels: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Canvas",
+   "role": "canvas",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "free-form area; place children with .position(x:y:); grid: .dots|.lines",
+   "own": false,
+   "sample": "Canvas() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Capsule",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "capsule"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Capsule().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Card",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Card(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Chart",
+   "role": "chart",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "kind: .bar|.line|.area|.pie|.donut|.scatter|.bubble|.radar|.heatmap|.funnel|.treemap|.gauge|.candlestick|.combo|.sparkline; values:/series:/labels:/points:/matrix:",
+   "own": false,
+   "sample": "Chart(values: [42, 58, 35, 64], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Checkbox",
+   "role": "checkbox",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Checkbox(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Chip",
+   "role": "chip",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Chip(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Circle",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "circle"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Circle().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "CodeBlock",
+   "role": "code",
+   "params": [
+    "code"
+   ],
+   "defaults": {
+    "lineNumbers": false
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "CodeBlock(\"let total = items.count\")",
+   "variants_sample": null
+  },
+  {
+   "name": "CodeEditor",
+   "role": "code",
+   "params": [
+    "code"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "CodeEditor(\"…\", language: \"swift\", lineNumbers:, highlight: [3], tabs: [..])",
+   "own": false,
+   "sample": "CodeEditor(\"let total = items.count\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Color",
+   "role": "color",
+   "params": [
+    "color"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Color(.blue).frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "ColorSwatches",
+   "role": "swatches",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "colors: [.red, \"#0af\", …], selection:",
+   "own": false,
+   "sample": "ColorSwatches()",
+   "variants_sample": null
+  },
+  {
+   "name": "ComboChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "combo"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ComboChart(values: [[40, 52, 48, 61], [45, 50, 55, 60]], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"], seriesNames: [\"Revenue\", \"Target\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Comment",
+   "role": "message",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "variant": "comment"
+   },
+   "variants": [],
+   "doc": "author:, time:, avatar:",
+   "own": false,
+   "sample": "Comment(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "ControlGroup",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {
+    "variant": "group"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ControlGroup() { Button(\"Save\"); Button(\"Share\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "DatePicker",
+   "role": "datepicker",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "selection: \"2026-11-23\"; .datePickerStyle(.graphical)",
+   "own": false,
+   "sample": "DatePicker(\"Starts\", selection: \"2026-11-23\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Dialog",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Dialog(\"Rename file\", message: \"Enter a new name for the report.\", actions: { Button(\"Cancel\"); Button(\"Rename\") }) { TextField(\"Name\", text: \"Quarterly report\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "DisclosureGroup",
+   "role": "accordion",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "DisclosureGroup(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Divider",
+   "role": "divider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Divider()",
+   "variants_sample": null
+  },
+  {
+   "name": "DonutChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "donut"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "DonutChart(values: [45, 30, 25], labels: [\"Direct\", \"Search\", \"Social\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Dropzone",
+   "role": "dropzone",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Dropzone(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Ellipse",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "ellipse"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Ellipse().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "EmptyState",
+   "role": "emptystate",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "title, systemImage:, description: { actions }",
+   "own": false,
+   "sample": "EmptyState(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "FloatingActionButton",
+   "role": "fab",
+   "params": [
+    "icon"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "FloatingActionButton(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Form",
+   "role": "form",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Form() { TextField(\"Name\"); Toggle(\"Notifications\", isOn: true) }",
+   "variants_sample": null
+  },
+  {
+   "name": "FunnelChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "funnel"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "FunnelChart(values: [1200, 640, 310, 120], labels: [\"Visits\", \"Sign-ups\", \"Trials\", \"Purchases\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Gantt",
+   "role": "gantt",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "scale: [\"W1\",…], tasks: [(\"Design\", 0, 2, 0.6), …], today:",
+   "own": false,
+   "sample": "Gantt(tasks: [(\"Design\", 0, 3), (\"Build\", 2, 5)])",
+   "variants_sample": null
+  },
+  {
+   "name": "Gauge",
+   "role": "progress",
+   "params": [
+    "value"
+   ],
+   "defaults": {
+    "variant": "gauge"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Gauge(60)",
+   "variants_sample": null
+  },
+  {
+   "name": "GaugeChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "gauge"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "GaugeChart(value: 72, unit: \"%\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Grid",
+   "role": "grid",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Grid of GridRow children, or columns: n",
+   "own": false,
+   "sample": "Grid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "GridRow",
+   "role": "gridrow",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "GridRow() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Group",
+   "role": "group",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Group() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "GroupBox",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "GroupBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "HStack",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Horizontal stack. spacing:, alignment: .top|.center|.bottom",
+   "own": false,
+   "sample": "HStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Heatmap",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "heatmap"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Heatmap(matrix: [[1, 4, 2, 5, 3], [3, 6, 4, 2, 5], [5, 2, 7, 3, 1]], labels: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], yLabels: [\"Morning\", \"Noon\", \"Evening\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Histogram",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "histogram"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Histogram(values: [2, 6, 11, 14, 9, 4], labels: [\"0\", \"10\", \"20\", \"30\", \"40\", \"50\"], xLabel: \"Minutes\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Icon",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Icon(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IconButton",
+   "role": "button",
+   "params": [
+    "icon"
+   ],
+   "defaults": {
+    "iconOnly": true
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "IconButton(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Image",
+   "role": "image",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Image(\"path.png\") or Image(systemName: \"star\")",
+   "own": false,
+   "sample": "Image().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "KanbanCard",
+   "role": "kanbancard",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "title, description:, tags: [..], assignees: [..], due:, comments:, priority:",
+   "own": false,
+   "sample": "KanbanCard(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Kbd",
+   "role": "kbd",
+   "params": [
+    "keys"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Kbd([\"⌘\", \"K\"]) or Kbd(\"Esc\")",
+   "own": false,
+   "sample": "Kbd([\"⌘\", \"K\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Label",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Label(\"Inbox\", systemImage: \"tray\")",
+   "own": false,
+   "sample": "Label(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "LabeledContent",
+   "role": "labeled",
+   "params": [
+    "label",
+    "value"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LabeledContent(\"Label\", \"Value\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyHGrid",
+   "role": "grid",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LazyHGrid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyHStack",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LazyHStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyVGrid",
+   "role": "grid",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "columns: [GridItem(.flexible()), …] or a count",
+   "own": false,
+   "sample": "LazyVGrid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyVStack",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LazyVStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LineChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "line"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LineChart(values: [18, 22, 19, 27, 25, 31], labels: [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"], title: \"Revenue\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Link",
+   "role": "link",
+   "params": [
+    "label",
+    "destination"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Link(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "List",
+   "role": "list",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": ".listStyle(.insetGrouped|.plain|.sidebar|…)",
+   "own": false,
+   "sample": "List() { Text(\"First item\"); Text(\"Second item\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ListItem",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ListItem(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Map",
+   "role": "map",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "pins: [(x%, y%, \"label\")], route:, showsUserLocation:, height:",
+   "own": false,
+   "sample": "Map().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Menu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Menu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuItem",
+   "role": "menuitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "MenuItem(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MessageBubble",
+   "role": "message",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "MessageBubble(\"Hi\", from: .me|.them, author:, time:, status:, reactions: [..])",
+   "own": false,
+   "sample": "MessageBubble(\"Running ten minutes late because the train stopped outside the station, so please start the meeting without me.\", author: \"Ana Lima\", time: \"09:41\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NavItem",
+   "role": "navitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "NavItem(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationLink",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "chevron": true
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "NavigationLink(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationSplitView",
+   "role": "split",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "{ sidebar } content: { … } detail: { … }",
+   "own": false,
+   "sample": "NavigationSplitView {\n  List {\n    Label(\"Inbox\", systemImage: \"tray\")\n    Label(\"Sent\", systemImage: \"paperplane\")\n    Label(\"Archive\", systemImage: \"archivebox\")\n  }.navigationTitle(\"Mail\")\n} detail: {\n  Text(\"Select a message\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationStack",
+   "role": "navstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Content's .navigationTitle / .toolbar form the bar",
+   "own": false,
+   "sample": "NavigationStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationView",
+   "role": "navstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "NavigationView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Pagination",
+   "role": "pagination",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Pagination()",
+   "variants_sample": null
+  },
+  {
+   "name": "Picker",
+   "role": "select",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Picker(\"Size\", selection: \"M\") { Text(\"S\") … }",
+   "own": false,
+   "sample": "Picker(\"Size\", selection: \"Medium\") { Text(\"Small\"); Text(\"Medium\"); Text(\"Large\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "PieChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "pie"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "PieChart(values: [55, 25, 20], labels: [\"Desktop\", \"Mobile\", \"Tablet\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Placeholder",
+   "role": "placeholder",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A labelled box for maps, charts, media",
+   "own": false,
+   "sample": "Placeholder(\"Label\").frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Pointer",
+   "role": "pointer",
+   "params": [
+    "kind"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Pointer(.arrow|.hand|.ibeam|.grab|.crosshair|.touch); place with .position",
+   "own": false,
+   "sample": "Pointer(.arrow)",
+   "variants_sample": null
+  },
+  {
+   "name": "ProgressView",
+   "role": "progress",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "value: 0…1 (or total:); none = indeterminate",
+   "own": false,
+   "sample": "ProgressView(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "RadarChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "radar"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RadarChart(values: [4, 3, 5, 2, 4], labels: [\"Speed\", \"Power\", \"Range\", \"Cost\", \"Comfort\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "RadioButton",
+   "role": "radio",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RadioButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "RadioGroup",
+   "role": "radiogroup",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RadioGroup(\"Label\", options: [\"Small\", \"Medium\", \"Large\"], selection: \"Medium\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Rating",
+   "role": "rating",
+   "params": [
+    "value"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Rating(60)",
+   "variants_sample": null
+  },
+  {
+   "name": "Rectangle",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "rectangle"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Rectangle().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "RoundedRectangle",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "rounded"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RoundedRectangle().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Row",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "title, subtitle:, detail:, systemImage:, chevron:",
+   "own": false,
+   "sample": "Row(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "ScatterChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "scatter"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ScatterChart(points: [[1, 3], [2, 5], [3, 4], [4, 7], [5, 6], [6, 9], [7, 8]], xLabel: \"Hours\", yLabel: \"Score\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Schedule",
+   "role": "schedule",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "days: [..], startHour:, endHour:, events: [(\"Standup\", \"Mon\", 9, 9.5, .blue)], now:",
+   "own": false,
+   "sample": "Schedule()",
+   "variants_sample": null
+  },
+  {
+   "name": "ScrollView",
+   "role": "scroll",
+   "params": [
+    "axes"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ScrollView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "SearchField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "search"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "SearchField(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Section",
+   "role": "section",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Section(\"Header\") { … } footer: { … }",
+   "own": false,
+   "sample": "Section(\"Title\") { Text(\"First item\"); Text(\"Second item\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "SecureField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "password"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "SecureField(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "SegmentedControl",
+   "role": "segmented",
+   "params": [
+    "items"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "SegmentedControl([\"One\", \"Two\", \"Three\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "SelectionRect",
+   "role": "marquee",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "a drag-selection rectangle; size with .frame, place with .position",
+   "own": false,
+   "sample": "SelectionRect()",
+   "variants_sample": null
+  },
+  {
+   "name": "Sheet",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "sheet"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Sheet(\"New reminder\", message: \"It is added to your Today list.\", actions: { Button(\"Cancel\"); Button(\"Add\") }) {\n  TextField(\"Title\", text: \"Call the dentist\")\n  Toggle(\"Remind me on a day\", isOn: true)\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "Sidebar",
+   "role": "sidebar",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Sidebar(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Skeleton",
+   "role": "skeleton",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "lines:, avatar:, image:, shape: .circle|.rectangle|.text",
+   "own": false,
+   "sample": "Skeleton().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Slider",
+   "role": "slider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Slider(value: 0.4) or Slider(value: 30, in: 0...100)",
+   "own": false,
+   "sample": "Slider()",
+   "variants_sample": null
+  },
+  {
+   "name": "Spacer",
+   "role": "spacer",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Spacer()",
+   "variants_sample": null
+  },
+  {
+   "name": "Sparkline",
+   "role": "chart",
+   "params": [
+    "values"
+   ],
+   "defaults": {
+    "kind": "sparkline"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Sparkline([3, 5, 4, 6, 5, 8, 7, 9])",
+   "variants_sample": null
+  },
+  {
+   "name": "Spreadsheet",
+   "role": "spreadsheet",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "rows: [[…]], selection: \"B2:C4\", active:, formula:, sheets: [..], highlight: [\"B3\": .yellow]",
+   "own": false,
+   "sample": "Spreadsheet(columns: [\"A\", \"B\"], rows: [[1, 2], [3, 4]])",
+   "variants_sample": null
+  },
+  {
+   "name": "Stat",
+   "role": "stat",
+   "params": [
+    "label",
+    "value"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Stat(\"Revenue\", \"$48k\", change: \"+12%\", trend: [..], systemImage:)",
+   "own": false,
+   "sample": "Stat(\"Label\", 60)",
+   "variants_sample": null
+  },
+  {
+   "name": "Stepper",
+   "role": "stepper",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Stepper(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Steps",
+   "role": "steps",
+   "params": [
+    "steps"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Steps([\"Cart\", \"Shipping\", \"Payment\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "StickyNote",
+   "role": "stickynote",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "StickyNote(\"Call Ana\", color: .yellow, rotation: -2, author:)",
+   "own": false,
+   "sample": "StickyNote(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Tab",
+   "role": "tab",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Tab(\"Home\", systemImage: \"house\") { … }",
+   "own": false,
+   "sample": "TabView {\n  Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n  Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search the library\") }\n  Tab(\"Profile\", systemImage: \"person\") { Text(\"Your profile\") }\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "TabView",
+   "role": "tabs",
+   "params": [],
+   "defaults": {
+    "placement": "bottom"
+   },
+   "variants": [],
+   "doc": "Children with .tabItem { Label } or Tab(…)",
+   "own": false,
+   "sample": "TabView() { Text(\"First tab\").tabItem { Text(\"One\") }; Text(\"Second tab\").tabItem { Text(\"Two\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "Table",
+   "role": "table",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "columns: [\"Name\", …], rows: [[…], …] or TableRow children",
+   "own": false,
+   "sample": "Table(columns: [\"Name\", \"Status\"], rows: [[\"Ana Lima\", \"Active\"], [\"Ben Okafor\", \"Away\"]])",
+   "variants_sample": null
+  },
+  {
+   "name": "TableColumn",
+   "role": "tablecolumn",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "TableColumn(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TableRow",
+   "role": "tablerow",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "TableRow() { Text(\"Ana Lima\"); Text(\"Active\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Tabs",
+   "role": "tabs",
+   "params": [
+    "items"
+   ],
+   "defaults": {
+    "placement": "top"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Tabs([\"One\", \"Two\", \"Three\"]) { Text(\"First tab\").tabItem { Text(\"One\") }; Text(\"Second tab\").tabItem { Text(\"Two\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "Tag",
+   "role": "chip",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Tag(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Terminal",
+   "role": "code",
+   "params": [
+    "code"
+   ],
+   "defaults": {
+    "variant": "terminal"
+   },
+   "variants": [],
+   "doc": "lines starting with \"$ \" are commands",
+   "own": false,
+   "sample": "Terminal(\"let total = items.count\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Text",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Text with **bold**, *italic*, `code` Markdown",
+   "own": false,
+   "sample": "Text(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TextEditor",
+   "role": "textfield",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "kind": "multiline"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "TextEditor(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TextField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "TextField(\"Placeholder\", text: \"value\")",
+   "own": false,
+   "sample": "TextField(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Timeline",
+   "role": "timeline",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Timeline() { TimelineItem(\"Created\"); TimelineItem(\"Shipped\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "TimelineItem",
+   "role": "timelineitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "title, time:, description:, systemImage:, status:",
+   "own": false,
+   "sample": "TimelineItem(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Toast",
+   "role": "toast",
+   "params": [
+    "message"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Toast(\"Message sent\", description: \"Your reply reached 3 people.\", action: \"Undo\", systemImage: \"checkmark.circle\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Toggle",
+   "role": "toggle",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Toggle(\"Wi-Fi\", isOn: true)",
+   "own": false,
+   "sample": "Toggle(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Toolbar",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Toolbar() { Button(\"Save\"); Button(\"Share\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ToolbarItem",
+   "role": "toolbaritem",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "ToolbarItem(placement: .topBarTrailing) { … }",
+   "own": false,
+   "sample": "ToolbarItem() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ToolbarItemGroup",
+   "role": "toolbaritem",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ToolbarItemGroup() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Tooltip",
+   "role": "tooltip",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Tooltip(\"Share a link to this page\") { Button(\"Share\", systemImage: \"square.and.arrow.up\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Tree",
+   "role": "tree",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Tree { TreeItem(\"src\") { TreeItem(\"main.swift\") } }",
+   "own": false,
+   "sample": "Tree() { TreeItem(\"Folder\") { TreeItem(\"File\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "TreeItem",
+   "role": "treeitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "label, systemImage:, folder:, expanded:, selected:, detail:",
+   "own": false,
+   "sample": "TreeItem(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Treemap",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "treemap"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Treemap(values: [48, 26, 14, 8, 4], labels: [\"Photos\", \"Video\", \"Mail\", \"Apps\", \"Other\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "VStack",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Vertical stack. spacing:, alignment: .leading|.center|.trailing",
+   "own": false,
+   "sample": "VStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "VideoPlayer",
+   "role": "media",
+   "params": [
+    "image"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "poster image, progress: 0…1, time:, duration:, playing:",
+   "own": false,
+   "sample": "VideoPlayer().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Whiteboard",
+   "role": "canvas",
+   "params": [],
+   "defaults": {
+    "grid": "dots"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Whiteboard() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "ZStack",
+   "role": "zstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Overlapping layers. alignment:",
+   "own": false,
+   "sample": "ZStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  }
+ ]
+}

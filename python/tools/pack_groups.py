@@ -19,7 +19,7 @@ _DESKTOP = {"fluent": MODERN_SYSTEM, "appkit-classic": MODERN_SYSTEM, "catalyst"
 WEB = ("mui", "angular-material", "sapui5", "bootstrap", "shadcn", "antd", "tailwind", "carbon", "primer", "vuetify",
        "prime", "slds", "atlassian", "fluent-web")
 
-_MOBILE = {"swiftui": MODERN_SYSTEM, "android": MODERN_SYSTEM, "newton": PERIOD_SYSTEM, "palm": PERIOD_SYSTEM,
+_MOBILE = {"swiftui": MODERN_SYSTEM, "android": MODERN_SYSTEM, "ionic": TOOLKIT, "newton": PERIOD_SYSTEM, "palm": PERIOD_SYSTEM,
            "wince": PERIOD_SYSTEM, "blackberry": PERIOD_SYSTEM}
 
 #: Operating systems of the past, by the year each first appeared; all of them period systems.

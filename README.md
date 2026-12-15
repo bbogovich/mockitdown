@@ -26,4 +26,5 @@ The definition, specification and implementation documentation are on the `docs`
 
 Licence: MIT. The Lightning Design System icons in the `slds` pack are © Salesforce, Inc., unmodified, under
 [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). The Fluent System Icons in the `fluent-web` pack are
-© Microsoft Corporation, unmodified, under the MIT License.
+© Microsoft Corporation, unmodified, under the MIT License. The Ionicons in the `ionic` pack are © Ionic,
+unmodified, under the MIT License.
