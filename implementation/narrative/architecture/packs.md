@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.161
+impl_version: 0.3.162
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -10,7 +10,7 @@ page_id: IMPL.PACKS
 
 Realizes **A-PACK-1** (registry) and **A-PACK-2** (built-in packs); requirements R-PACK-001 –
 R-PACK-009, R-PACK-014, R-PACK-015, R-PACK-018 (C8 here, the rest in the builds), R-PACK-031 (the pack
-data and stylesheets; the renderer's part is in [Rendering](render.md)), R-DEV-009, R-DEV-010 and R-DEV-011 (the watch form).
+data and stylesheets; the renderer's part is in [Rendering](render.md)), R-DEV-009, R-DEV-010 and R-DEV-011 (the watch and visionOS forms).
 
 ## `PackRegistry` — `packs/__init__.py`
 
@@ -114,8 +114,8 @@ to `.automatic`: on `desktop` and `wide` frames the `.columns` rules apply to it
 ## The Apple Watch form — `shared/packs/{base,swiftui,_partials}` (R-DEV-011)
 
 `swiftui`'s `sizes` adds `watch` (208 × 248), `vision` (1280 × 720) and `tv` (1920 × 1080), its `chrome` maps them
-to `watchos`, `visionos` and `tvos`; only the watch is drawn so far, the other two render without chrome in the iOS
-style until #169 and #170. `Pack.forms()` (both variants) gives the default forms, then the pack's own `sizes`
+to `watchos`, `visionos` and `tvos`; the watch and the visionOS window are drawn (below), `tv` renders without
+chrome in the iOS style until #170. `Pack.forms()` (both variants) gives the default forms, then the pack's own `sizes`
 keys; the unknown-device warning, `--device`'s help, `packs --json`, the Reference pages and JSON
 (`tools/gen_reference.py`: a "Device forms" line, a `devices` array), the gallery's facts and the inspector's
 Device choices all read it.
@@ -150,6 +150,42 @@ corner), `Complication` (`circular` 54-point discs, `rectangular` full-width, `c
 corners by `:nth-child(n of [data-variant="corner"])`, `inline` at the top leading corner) in the face's accent
 `--mkd-face-accent`, and `SmartStack` (platters stacked). Examples: `shared/patterns/swiftui-watch-face` and
 `swiftui-watch-workout`.
+
+## The Apple Vision Pro form — `shared/packs/{base,swiftui,_partials}` (R-DEV-011)
+
+Chrome (`render/chrome`, `visionos`): `top()` writes `.mkd-chrome--room` (`aria-hidden`) before the screen and
+`bottom()` writes `.mkd-chrome--windowbar` after it, holding `.mkd-chrome__close` and `.mkd-chrome__grabber`.
+Base `pack.css` makes the frame the window: no border or background, 46-pixel corners, `overflow: visible`, its
+glass the frame's `::after` (`z-index: -1`, a translucent warm grey with `backdrop-filter: blur(24px)`, slightly
+darker in dark appearance), the screen `position: static`; `--u` is taken from the width plus 270 and the frame's
+margins (70/120/140/150 px) keep the room inside the cell. The room is absolute at `z-index: -1` with negative
+insets of the same sizes, painted with `--mkd-vision-room` (a plain gradient room when the pack sets none) and dimmed
+by a dark overlay in dark appearance; the window bar is a three-column grid centred 16 points below the window (62
+below a bottom ornament, `swiftui`'s rule), the 26-point close button leading the 140 × 10 grabber.
+
+`swiftui/pack.json`: `darkForms` adds `vision` (white text in both appearances); `Ornament` (hstack, variant
+`bottom` by default, `top`, `leading`, `trailing`) and `VolumeView` (card). The toolbar placement `bottomOrnament`
+maps to the bottom group in `_PLACEMENT`/`PLACEMENT` (`roles/navigation`, `render/html.ts`), so it is drawn as
+`.mkd-bottombar` in every form (R-DEV-011.C15).
+
+`swiftui/pack.css`, the "visionOS" block at the end, scoped `.mkd-frame[data-device="vision"]` with
+`:not(#mkd-vision)`: the panes clear (`--mkd-bg: transparent`), `--vo-raised` (white 16 %: buttons, the selected
+row, toolbar circles) and `--vo-recessed` (black 14 % with an inner shadow: text and search fields, a list's rows,
+the segmented track), the sidebar on `--vo-thick`, the HIG's visionOS type sizes; a large title is drawn in the
+navigation bar's row, leading, with its buttons trailing; a toolbar button with a symbol shows the symbol alone.
+The ornaments are absolute against the frame: every container holding one (`:has(.mkd-tabs__bar, .mkd-bottombar,
+[data-el="Ornament"])`) is made `position: static`, so the overflow clipping of the screen, tab panel and navigation
+stack does not apply to them. A root TabView's bar is the 68-point vertical capsule 24 points outside the window's
+leading edge, vertically centred, symbols only; `.mkd-bottombar` a 64-point capsule centred on the window,
+overlapping its bottom edge by 18 points, its buttons borderless.
+
+`_partials/apple-system.css`: `--mkd-vision-room` (a living room drawn as SVG: walls, ceiling, wooden floor, the
+window with its curtains, two pictures, a shelf, a sofa, a table with a plant); `Ornament` (a glass capsule in the
+flow; at vision absolute at its edge, vertical at the sides); `VolumeView` (a 280 × 300 glass box, its baseplate an
+ellipse with a glow, the content's symbol large in it, the title on the plate); the Home View (a `HomeScreen` at
+vision hides the frame's glass and the window bar; `HomeGrid` is a 12-column grid, each icon two columns, every
+eleventh from the seventh starting at the second column, so rows of six and five alternate; `AppIcon`s round, 96
+points). Examples: `shared/patterns/swiftui-vision-browser` and `swiftui-vision-home`.
 
 ## The macOS menu bar — `shared/packs/base/pack.css` (R-DEV-009)
 
@@ -1534,3 +1570,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.157 | 2026-12-14 | Thin lines drawn as their code says (R-REND-014.C9): the paint pictures of `mac-classic`, `geos`, `gsos`, `amiga`, `win31`, `win95`, `winxp` and the `macos9` movie; the page dots of `swiftui-ipad-desktop` 7 points instead of 8 (#160) |
 | 0.3.159 | 2026-12-14 | Pictures in every dithering pack keep their tone, evenly spaced levels or not; `win95`'s silver drawn as `#c0c0c0` (#162) |
 | 0.3.161 | 2026-12-14 | `swiftui`: the `watch`, `vision` and `tv` sizes and chrome kinds; the watch form, its chrome, `WatchFace`, `Complication`, `SmartStack`, `darkForms` and `formVariants` (R-DEV-011, #168) |
+| 0.3.162 | 2026-12-14 | `swiftui`: the visionOS form, its chrome (the room, the window bar), glass controls, the tab bar and bottom toolbar as ornaments, `Ornament`, `VolumeView` and the Home View (R-DEV-011, #169) |

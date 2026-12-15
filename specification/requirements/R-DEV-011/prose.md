@@ -21,3 +21,22 @@ dark in both appearances through the pack's new `darkForms` key (C12), and the P
 picture does. The vertical pages of a TabView are written `.tabViewStyle(.verticalPage)`, as in SwiftUI (C14). The
 examples' ids carry the `swiftui-` prefix, as every pack's own examples do (`swiftui-ipad-desktop`), so C10 names
 them so. A form not built yet (`vision`, `tv`) is offered and draws without chrome in the iOS style until its issue.
+
+As built (#169): the visionOS form. The frame is the window: its content box has the vision size and its glass, a
+translucent warm grey blurring what is behind it, is the frame's `::after`; the room is a chrome part,
+`mkd-chrome--room`, drawn behind the glass and around it (150 points at the leading side for the tab bar, 120 at the
+trailing side, 70 above, 140 below for the bottom ornament and the window bar), and the close button and the window
+bar are a part below the window, `mkd-chrome--windowbar`, moved down below a bottom ornament. The `swiftui` pack draws
+the room as a living room in its stylesheet (`--mkd-vision-room`, an SVG drawn anew); another pack using `visionos`
+chrome gets a plain room of gradients. Dark appearance is the same room in the evening and slightly darker glass. The
+window is in `darkForms` (C12), so its text is white in both appearances. Raised glass is white at 16 % (buttons,
+the selected row, toolbar circles), recessed glass black at 14 % with an inner shadow (text and search fields, a
+list's rows, the segmented control's track); a toolbar button with a symbol shows the symbol alone, as visionOS
+toolbars do. Text takes visionOS's sizes at the default size (Large Title 29 bold, Title 26, Title 2 22, Title 3 19,
+Body and Headline 17, Callout 16, Subheadline 15, Footnote 13, Caption 12, Caption 2 11). The ornaments are positioned
+against the window and the containers between are static, so the window's clipping does not cut them. visionOS
+draws `.bottomBar` items as a bottom ornament too, so both placements are drawn alike (C6, C15); on other forms
+`.bottomOrnament` is a bottom bar. `Ornament` takes the edge as its variant (`.bottom`, the default, `.top`,
+`.leading`, `.trailing`) and is a glass capsule in the flow outside a visionOS window; `VolumeView` is the framed
+placeholder this requirement allows: a glass box on a glowing baseplate with its title. The Home View (C16) is
+written with `HomeScreen` and `HomeGrid`, as the iPhone's and iPad's are.

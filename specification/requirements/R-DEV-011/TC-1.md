@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The three forms, automated
-verifies: [C1, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14]
+verifies: [C1, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15]
 ---
 
 1. Python and TypeScript unit tests: `swiftui` resolves `watch`, `vision` and `tv` to the sizes of C1 and the chrome kinds
@@ -21,3 +21,12 @@ markup, the labelled wheel and the dark watch rule of C12 to C14) and `typescrip
 and dark; vertical pages beside the Digital Crown). Conformance cases `device-swiftui-watch`,
 `chrome-swiftui-watch-tabs`, `chrome-swiftui-watch-face`, `chrome-watchos`, `diag-unknown-device-pack`,
 `present-tabview-verticalpage`.
+
+visionOS (#169): `python/tests/test_swiftui_forms.py` (`VisionElements`: Ornament and VolumeView with their samples in
+every form, step 3; `VisionForm`: the room before the screen and the window bar after it, `.bottomOrnament` in the
+bottom toolbar (C15), the vision frame dark in both appearances (C12)) and `typescript/tests/unit/forms.test.ts` (the
+same in the TypeScript variant); step 4 for visionOS in `typescript/tests/browser/forms.spec.mjs` (TC-1.4: the glass
+window and white text in light and dark, a Button raised glass, a TextField and a list's rows recessed glass, the
+tab bar ornament outside the leading edge, the bottom ornament overlapping the bottom edge and not clipped, the
+split view's sidebar darker than its detail). Conformance cases `device-swiftui-vision`,
+`chrome-swiftui-vision-split`, `chrome-swiftui-vision-home`, `chrome-swiftui-vision-ornaments`.

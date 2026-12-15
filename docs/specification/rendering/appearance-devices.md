@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.25.10
+spec_version: 0.25.11
 status: draft
 updated: 2026-12-14
 page_id: REND.2
@@ -498,6 +498,25 @@ picture does. The vertical pages of a TabView are written `.tabViewStyle(.vertic
 examples' ids carry the `swiftui-` prefix, as every pack's own examples do (`swiftui-ipad-desktop`), so C10 names
 them so. A form not built yet (`vision`, `tv`) is offered and draws without chrome in the iOS style until its issue.
 
+As built (#169): the visionOS form. The frame is the window: its content box has the vision size and its glass, a
+translucent warm grey blurring what is behind it, is the frame's `::after`; the room is a chrome part,
+`mkd-chrome--room`, drawn behind the glass and around it (150 points at the leading side for the tab bar, 120 at the
+trailing side, 70 above, 140 below for the bottom ornament and the window bar), and the close button and the window
+bar are a part below the window, `mkd-chrome--windowbar`, moved down below a bottom ornament. The `swiftui` pack draws
+the room as a living room in its stylesheet (`--mkd-vision-room`, an SVG drawn anew); another pack using `visionos`
+chrome gets a plain room of gradients. Dark appearance is the same room in the evening and slightly darker glass. The
+window is in `darkForms` (C12), so its text is white in both appearances. Raised glass is white at 16 % (buttons,
+the selected row, toolbar circles), recessed glass black at 14 % with an inner shadow (text and search fields, a
+list's rows, the segmented control's track); a toolbar button with a symbol shows the symbol alone, as visionOS
+toolbars do. Text takes visionOS's sizes at the default size (Large Title 29 bold, Title 26, Title 2 22, Title 3 19,
+Body and Headline 17, Callout 16, Subheadline 15, Footnote 13, Caption 12, Caption 2 11). The ornaments are positioned
+against the window and the containers between are static, so the window's clipping does not cut them. visionOS
+draws `.bottomBar` items as a bottom ornament too, so both placements are drawn alike (C6, C15); on other forms
+`.bottomOrnament` is a bottom bar. `Ornament` takes the edge as its variant (`.bottom`, the default, `.top`,
+`.leading`, `.trailing`) and is a glass capsule in the flow outside a visionOS window; `VolumeView` is the framed
+placeholder this requirement allows: a glass box on a glowing baseplate with its title. The Home View (C16) is
+written with `HomeScreen` and `HomeGrid`, as the iPhone's and iPad's are.
+
 **R-DEV-011.TC-1 — The three forms, automated**
 
 1. Python and TypeScript unit tests: `swiftui` resolves `watch`, `vision` and `tv` to the sizes of C1 and the chrome kinds
@@ -518,6 +537,15 @@ and dark; vertical pages beside the Digital Crown). Conformance cases `device-sw
 `chrome-swiftui-watch-tabs`, `chrome-swiftui-watch-face`, `chrome-watchos`, `diag-unknown-device-pack`,
 `present-tabview-verticalpage`.
 
+visionOS (#169): `python/tests/test_swiftui_forms.py` (`VisionElements`: Ornament and VolumeView with their samples in
+every form, step 3; `VisionForm`: the room before the screen and the window bar after it, `.bottomOrnament` in the
+bottom toolbar (C15), the vision frame dark in both appearances (C12)) and `typescript/tests/unit/forms.test.ts` (the
+same in the TypeScript variant); step 4 for visionOS in `typescript/tests/browser/forms.spec.mjs` (TC-1.4: the glass
+window and white text in light and dark, a Button raised glass, a TextField and a list's rows recessed glass, the
+tab bar ornament outside the leading edge, the bottom ornament overlapping the bottom edge and not clipped, the
+split view's sidebar darker than its detail). Conformance cases `device-swiftui-vision`,
+`chrome-swiftui-vision-split`, `chrome-swiftui-vision-home`, `chrome-swiftui-vision-ornaments`.
+
 **R-DEV-011.TC-2 — Chrome and examples of the three forms**
 
 1. Browser test: each chrome of C2 and C3 draws its parts; the content box has exactly the form's size, the case, the
@@ -530,6 +558,13 @@ The watch (#168): `typescript/tests/browser/forms.spec.mjs` (TC-2.1: the time an
 208 × 248 content box, the case and crown outside it, no request; TC-2.2: the two watch examples after the present
 ones, without a diagnostic, overflow or view outside the screen in light and dark) and
 `python/tests/test_swiftui_forms.py` (the example site's Apple Watch section; the corpus's watch cases).
+
+visionOS (#169): `typescript/tests/browser/forms.spec.mjs` (TC-2.1: the 1280 × 720 content box at full size and
+scaled down in a narrow column, the large corner radius, the drawn room around the window on every side and not cut
+by the column, the window bar centred below the window with the close button leading it, no request; TC-2.2: the two
+visionOS examples after the watch's, without a diagnostic, overflow or view outside the window but for the
+ornaments, in light and dark; the Home View without glass or window bar, its icons round in staggered rows, C16) and
+`python/tests/test_swiftui_forms.py` (the example site's Apple Vision Pro section; the corpus's vision cases).
 
 **R-DEV-011.TC-M1 — The three forms look like Apple's platforms**
 
@@ -545,15 +580,17 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | C3 | `visionos` chrome MUST draw the window as a glass panel with large rounded corners and, below it, the window bar and the close button, over a drawn room (never a fetched photograph); the window itself MUST have the `vision` size, and what lies around it MUST be part of the figure without being clipped. |
 | C4 | `tvos` chrome MUST draw the full screen without a window, its content inset by the safe area of 60 points at the top and bottom and 80 points at the sides. |
 | C5 | At `watch`, the shared SwiftUI elements MUST take watchOS's forms: a `List`'s rows as separate rounded platters, a `TabView` as pages with a vertical page indicator beside the Digital Crown, a `Button` as a full-width capsule, a `Toggle` as a platter with the switch trailing, a `Picker` as a wheel, text in watchOS's type sizes, on black in both appearances. |
-| C6 | At `vision`, they MUST take visionOS's forms: controls as recessed or raised glass with white vibrant text in both appearances, a `TabView` as the vertical tab bar ornament outside the window's leading edge, a `.toolbar(placement: .bottomOrnament)` item as an ornament overlapping the window's bottom edge, and a `NavigationSplitView` with its sidebar on darker glass. |
+| C6 | At `vision`, they MUST take visionOS's forms: controls as recessed or raised glass with white vibrant text in both appearances, a root `TabView` as the vertical tab bar ornament outside the window's leading edge, the bottom toolbar (`.toolbar` items of placement `.bottomOrnament` or `.bottomBar`) as an ornament overlapping the window's bottom edge, and a `NavigationSplitView` with its sidebar on darker glass. |
 | C7 | At `tv`, they MUST take tvOS's forms: a `TabView` as the tab bar at the top centre, shelves of cards (`ScrollView(.horizontal)`), and large type; exactly the element carrying the new modifier `.focused()` MUST be drawn focused, raised and enlarged with its shadow, and an unfocused one flat. |
 | C8 | The pack MUST offer the elements that belong to one of these forms alone, at least `WatchFace`, `Complication` (circular, rectangular, corner and inline families) and `SmartStack` for the watch, `Ornament` and `VolumeView` for visionOS, and `Shelf`, `PosterCard` and `TopShelf` for the TV, each with a `sample`, rendering without a diagnostic in every device form. |
 | C9 | Frames of the existing forms (`phone`, `tablet`, `desktop`, `wide` and their variants) MUST stay as they were; the conformance corpus's existing cases MUST NOT change except where they list the known devices, chrome kinds or elements. |
 | C10 | The gallery MUST show for `swiftui`, after its present examples, two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form. |
 | C11 | Every place that lists the device forms of a pack (the command line's help, `mockitdown packs --json`'s `devices`, the attribute's documentation, each pack's Reference page and `shared/reference/<pack>.json`, the gallery's facts and the designer's Device choices) MUST take the forms from the pack — the default forms, then the pack's own `sizes` keys, then `fit` — so `watch`, `vision` and `tv` are offered for `swiftui` and not for a pack that does not define them. |
-| C12 | A pack's `darkForms` MUST list the device forms drawn dark in both appearances: the stylesheet MUST give a frame of such a form, in that pack's scope, `color-scheme: dark` and the pack's dark tokens whatever its `appearance`; `swiftui` lists `watch`. A pack without `darkForms` MUST take its parent's. |
+| C12 | A pack's `darkForms` MUST list the device forms drawn dark in both appearances: the stylesheet MUST give a frame of such a form, in that pack's scope, `color-scheme: dark` and the pack's dark tokens whatever its `appearance`; `swiftui` lists `watch` and `vision`. A pack without `darkForms` MUST take its parent's. |
 | C13 | A pack's `formVariants` MUST map a device form to elements and, for each, a written variant to the variant drawn at that form; `swiftui` draws a `Picker` of style `.menu` or `.automatic` as `.wheel` at `watch`, and a wheel drawn so carries its label. A child's `formVariants` MUST be merged over its parent's per form. |
 | C14 | `.tabViewStyle(.verticalPage)` MUST be a variant of `TabView` in `swiftui`, drawn as pages with the vertical page indicator of C5 at `watch`. |
+| C15 | The toolbar placement `.bottomOrnament` MUST be drawn as `.bottomBar` is, in every device form. |
+| C16 | At `vision`, a `HomeScreen` MUST be drawn as visionOS's Home View: without the glass window and the window bar, its `AppIcon`s round, in rows each offset from the one before. |
 | V1 | The same `NavigationStack` with a `List` renders as platters on a watch, as glass in a visionOS window and as focusable rows on a TV, and unchanged on a phone. |
 
 ---
@@ -626,6 +663,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.11 | 2026-12-14 | as built (#169): the visionOS form — a root TabView and the bottom toolbar (.bottomBar too) as ornaments (C6), swiftui's darkForms lists vision (C12), .bottomOrnament drawn as .bottomBar in every form (C15), the Home View at vision (C16); TC-1, TC-2 and TC-M1 name the vision tests and clauses |
 | 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |
 | 0.17.1 | 2026-11-28 | as built (#105): TC-2 is a test in devices.spec.mjs, adds base phone and the measured failures; prose says how packs draw the border outside |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
@@ -645,6 +683,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |
 | 0.17.1 | 2026-11-28 | as built (#105): TC-2 is a test in devices.spec.mjs, adds base phone and the measured failures; prose says how packs draw the border outside |
 | 0.16.0 | 2026-11-28 | SRC-23 (#105): faithful operating-system examples — full desktop and running applications, degrading by pack period rules (ADR-25, R-PACK-031), NLS limited to the 1968 system (R-PACK-032), real logos with trademark notices (ADR-16 revised), whole-screen frames keep the device size (R-DEV-001.C4) |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
