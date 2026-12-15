@@ -32,3 +32,9 @@ out again at the zoom, where text measures slightly differently (Inbox's fit fra
 narrower or wider depending on when it was measured; a view fitted just before a measuring at that zoom
 was left off centre (2.7 px at 278 %). The canvas lifts the frames' CSS `zoom` while it reads their
 widths and puts it back before the next rendering step.
+
+As built (#190): a fit is made at once on the boxes the frames have, so the view answers the key or the
+call without a wait, and is made again when the frames are measured if a measuring was pending: after a
+change of code a frame keeps its old width until its new content is rendered, and the view stayed fitted
+to that. The second fit dispatches its own `mockitdown-view`, and only when the view differs. A person
+who moved the view in between keeps it.

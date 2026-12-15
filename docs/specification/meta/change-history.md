@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.4 | 2026-12-15 | `WEB.5` | a fit made while a canvas frame is being measured is made again on the measured box (#190) |
 | 0.26.3 | 2026-12-15 | `PACK.1` | a button in a Form is sized to its title on the Mac, in swiftui and catalyst (#189) |
 | 0.26.2 | 2026-12-15 | `PACK.1` | as built: the figures of the shared examples inside their cards in swiftui and win95, the stepper's test in a card of its own (#183) |
 | 0.26.1 | 2026-12-15 | `PACK.1`, `PACK.5`, `REND.2` | the shared examples in every pack, as built (#188) |

@@ -1,8 +1,8 @@
 ---
 title: "Canvas of named mockups"
-spec_version: 0.25.9
+spec_version: 0.26.4
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: WEB.5
 ---
 
@@ -53,6 +53,12 @@ narrower or wider depending on when it was measured; a view fitted just before a
 was left off centre (2.7 px at 278 %). The canvas lifts the frames' CSS `zoom` while it reads their
 widths and puts it back before the next rendering step.
 
+As built (#190): a fit is made at once on the boxes the frames have, so the view answers the key or the
+call without a wait, and is made again when the frames are measured if a measuring was pending: after a
+change of code a frame keeps its old width until its new content is rendered, and the view stayed fitted
+to that. The second fit dispatches its own `mockitdown-view`, and only when the view differs. A person
+who moved the view in between keeps it.
+
 **R-TOOL-011.TC-1 — Zoom and pan**
 
 Browser test (`canvas.spec.mjs`, IT-69) on `pages/designer.html` with a document of three fit mockups
@@ -77,6 +83,16 @@ again at 300 % and at 400 % (a change of the canvas's `appearance` redraws and m
 boxes they have when measured at 100 % (Inbox's fit frame lays out 97.5 px wide at 100 % and 97 px at
 300 %); a view fitted to Inbox at 278 % keeps its zoom and position when the frames are measured there,
 and Inbox stays fitted and centred.
+
+A fourth and a fifth test (C16, #190) run a code change and a fit in one task, so the fit always comes
+while the measuring is pending, whatever the machine's speed; the fourth checks this by the frame's box,
+still the one from before the change. The new code's texts are many times as wide as the old ones in any
+font. Fourth: `reveal` of the active and of an inactive mockup, `fit()`, `fitSelection()` with nothing
+selected, a second measuring (the canvas's `appearance` changed) and a rename after the fit, each leave
+the settled view fitted to the measured boxes; `fitSelection()` on a button not rendered yet ends centred
+on the button; `reveal` while Code mode hides the canvas is fitted once Design mode shows it. Fifth: a
+view set after the fit, also to the same values, the fitted mockup deleted, or the middle button held
+keep the view as it was; without a fit a measuring does not change the view.
 
 `node:test` (`canvas.test.ts`, IT-69): `clampZoom`, `stepZoom` up and down through every step,
 `zoomAt` about a point, `centreAt`, `fitView` (200 %, clamped to 10 %, an empty box at 100 %),
@@ -119,6 +135,7 @@ again gives back the Light widths, and Both after Dark the same Both widths.
 | C13 | The editor's selection and hover outlines, inline text field and drop marks MUST stay on their elements in a scaled or zoomed canvas. |
 | C14 | When the canvas's `appearance` is `both`, the canvas MUST give each frame the width of one rendering (C1), the light and dark cells sharing it side by side as R-APP-003.C2 lays them out, so that a frame covers no more of the canvas than with one appearance; a fit rendering's width MUST be its frame's own width, unaffected by the frame's narrowing. |
 | C15 | The canvas MUST measure a frame's width (C1) as the frame lays out at 100 %, whatever the zoom when it measures, so that a frame's box, and a view fitted to it (C4, C5), do not change with the zoom at which the frames were last measured. |
+| C16 | A fit (C4, C5) made while a frame waits to be measured, or while the canvas is hidden, MUST be made again once the frames are measured, on the box the fitted frames or element have then, unless the view was set, panned or zoomed since the fit or a pointer drag or pinch is under way on the canvas. |
 | V1 | A canvas holding three mockups zooms from 10 % to 400 % and pans in every direction, and the mockups' text stays sharp (F-20.AC1). |
 
 ---
@@ -452,6 +469,7 @@ search) and `typescript/tests/browser/templates.spec.mjs` (steps 2 to 7, Chromiu
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.4 | 2026-12-15 | as built (#190): a fit made while a frame waits to be measured is made again on the measured box, unless the view changed since (C16 new; TC-1: two tests; prose) |
 | 0.25.9 | 2026-12-14 | as built (#167): a frame's width is measured as laid out at 100 %, whatever the zoom, so a fitted view stays fitted (C15 new; TC-1: a third test and settled fit checks; prose) |
 | 0.23.11 | 2026-12-14 | as built (#138): a template keeps all its entry's rendering options, Blank takes the picker's pack, a failed index is tried again; the picker's keys and size (C8, C9) |
 | 0.19.3 | 2026-11-29 | as built (#135): with the appearance both a frame keeps one rendering's width, the light and dark cells side by side in it (C14 new; TC-3 new; prose) |
@@ -466,6 +484,7 @@ search) and `typescript/tests/browser/templates.spec.mjs` (steps 2 to 7, Chromiu
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.25.9 | 2026-12-14 | as built (#167): a frame's width is measured as laid out at 100 %, whatever the zoom, so a fitted view stays fitted (C15 new; TC-1: a third test and settled fit checks; prose) |
 | 0.23.11 | 2026-12-14 | as built (#138): a template keeps all its entry's rendering options, Blank takes the picker's pack, a failed index is tried again; the picker's keys and size (C8, C9) |
 | 0.19.3 | 2026-11-29 | as built (#135): with the appearance both a frame keeps one rendering's width, the light and dark cells side by side in it (C14 new; TC-3 new; prose) |
 | 0.14.5 | 2026-11-28 | as built (#90): the current section through session.currentSection and setCurrentSection (C16, notifying section), following its section and cleared by an undo removing it (C17); designer.run and canvas.editSectionName for New Section without a name (C14); deleting the last section of a document opened without sections removes the key (C15); TC-3 verifies C11-C17 |

@@ -1,8 +1,8 @@
 ---
 title: The canvas
-impl_version: 0.3.160
+impl_version: 0.3.183
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: IMPL.CANVAS
 ---
 
@@ -93,6 +93,14 @@ flowchart LR
   selected nodes' elements in the slotted editor's shadow root (`data-mkd-node`, `data-mkd-derived`),
   converted from client to canvas coordinates, else the active frame. `fitView` clamps, so a small
   element ends at 400 %, centred.
+- **A fit while a measuring is pending** (C16, #190): the three go through `#fitTo(read)`, where `read`
+  gives the box. It fits at once and, while `#unmeasured` is set (from `#remeasure`'s call until its
+  latest run has set the widths) or the viewport has no width, keeps `read` as `#refit`; the end of
+  `#remeasure` calls `#fitTo` with it again, before `canvas.rendered` resolves. `read` finds a frame by
+  its element, so a rename in between does not matter, and an element by the node ids selected at the
+  fit. `#setView` clears `#refit`, so any later view (set, panned, zoomed) wins, and so does joining
+  another session; it is dropped too when a pan, a label, section or minimap drag or a pinch is under
+  way, which goes on from the view it started at.
 - **The minimap** (C7): 160 × 110 px in the bottom right corner; `minimapMapping` scales the union of
   the frames and the viewport's box into it. A press outside the viewport rectangle centres the view
   there; a press anywhere then drags, the mapping frozen until release, panning by the distance over the
@@ -122,7 +130,8 @@ canvas.addEventListener("mockitdown-view", (e) => status(e.detail.zoom));
 IT-69: `typescript/tests/unit/canvas.test.ts` (the arithmetic with hand-computed values) and
 `typescript/tests/browser/canvas.spec.mjs` (TC-1 and TC-2 on `pages/designer.html` with three mockups).
 TC-1's fit checks read the canvas once it has settled (`rendered`, two animation frames, `rendered`),
-and a third TC-1 test measures the frames at 300 % and 400 % against 100 % (#167). IT-55's Preview
+and a third TC-1 test measures the frames at 300 % and 400 % against 100 % (#167). Two more run a code change and a fit in one task, so the measuring is always
+pending at the fit (#190). IT-55's Preview
 check reads the previews from the canvas's frames. See [Testing](../testing.md).
 
 ## Debugging
@@ -132,6 +141,8 @@ check reads the previews from the canvas's frames. See [Testing](../testing.md).
 - A fitted view drifts off centre by about a unit times the zoom after a redraw: a frame's width was
   read at a layout zoom other than 100 % (see Widths); `canvas.frames` before and after
   `await canvas.rendered` shows the box that changed.
+- `mockitdown-view` comes twice after one fit: the first is on the boxes before the pending measuring, the
+  second on the measured ones (C16).
 - Outlines are offset from their elements: the editor's `#scale` reads its overlay; a host stylesheet
   changing the overlay's box breaks the ratio.
 - Ctrl+plus zooms the page instead: the focus is outside the canvas (the keys are the canvas's own;
@@ -151,3 +162,4 @@ check reads the previews from the canvas's frames. See [Testing](../testing.md).
 | 0.3.92 | 2026-11-29 | A frame takes one cell's width (`naturalWidth`), so with the appearance Both the light and dark cells share it and no frame covers its neighbour (R-TOOL-011.C14) (#135) |
 | 0.3.135 | 2026-12-14 | `naturalWidth` and the options' attributes moved to `elements/rendering.ts`, shared with the template picker; behaviour unchanged (#138) |
 | 0.3.160 | 2026-12-14 | Frame widths are read at 100 %: `#remeasure` lifts the frames' CSS `zoom` while it measures, so a frame's box and a fitted view no longer change with the zoom of the last measuring (R-TOOL-011.C15); TC-1's fit checks wait for the settled canvas (#167) |
+| 0.3.183 | 2026-12-15 | A fit made while a frame's measuring is pending, or while the canvas is hidden, is made again on the measured boxes, unless the view changed since: `#fitTo`, `#refit` (R-TOOL-011.C16) (#190) |

@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: Zoom and pan
-verifies: [C1, C2, C3, C4, C5, C6, C7, C9, C10, C11, C12, C13, C15]
+verifies: [C1, C2, C3, C4, C5, C6, C7, C9, C10, C11, C12, C13, C15, C16]
 ---
 
 Browser test (`canvas.spec.mjs`, IT-69) on `pages/designer.html` with a document of three fit mockups
@@ -26,6 +26,16 @@ again at 300 % and at 400 % (a change of the canvas's `appearance` redraws and m
 boxes they have when measured at 100 % (Inbox's fit frame lays out 97.5 px wide at 100 % and 97 px at
 300 %); a view fitted to Inbox at 278 % keeps its zoom and position when the frames are measured there,
 and Inbox stays fitted and centred.
+
+A fourth and a fifth test (C16, #190) run a code change and a fit in one task, so the fit always comes
+while the measuring is pending, whatever the machine's speed; the fourth checks this by the frame's box,
+still the one from before the change. The new code's texts are many times as wide as the old ones in any
+font. Fourth: `reveal` of the active and of an inactive mockup, `fit()`, `fitSelection()` with nothing
+selected, a second measuring (the canvas's `appearance` changed) and a rename after the fit, each leave
+the settled view fitted to the measured boxes; `fitSelection()` on a button not rendered yet ends centred
+on the button; `reveal` while Code mode hides the canvas is fitted once Design mode shows it. Fifth: a
+view set after the fit, also to the same values, the fitted mockup deleted, or the middle button held
+keep the view as it was; without a fit a measuring does not change the view.
 
 `node:test` (`canvas.test.ts`, IT-69): `clampZoom`, `stepZoom` up and down through every step,
 `zoomAt` about a point, `centreAt`, `fitView` (200 %, clamped to 10 %, an empty box at 100 %),
