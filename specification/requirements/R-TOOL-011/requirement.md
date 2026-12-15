@@ -2,12 +2,12 @@
 id: R-TOOL-011
 title: "The canvas: mockitdown-canvas"
 status: active
-version: 0.19.3
-rev: 6
+version: 0.25.9
+rev: 7
 page: WEB.5
 slot: reqs
 order: 1
-hash: 6f33cd8bb9fd
+hash: da0a91d396fd
 source: [SRC-12, SRC-15]
 realizes: [F-20]
 requires: [R-TOOL-003]
@@ -30,4 +30,5 @@ C11: The canvas's `view` (`{zoom, x, y}`, the canvas point at the viewport's top
 C12: The arithmetic of C2 to C8 MUST be held by `mockitdown/design` (`clampZoom`, `stepZoom`, `zoomAt`, `fitView`, `zoomRendering`, `minimapMapping`), which uses no DOM.
 C13: The editor's selection and hover outlines, inline text field and drop marks MUST stay on their elements in a scaled or zoomed canvas.
 C14: When the canvas's `appearance` is `both`, the canvas MUST give each frame the width of one rendering (C1), the light and dark cells sharing it side by side as R-APP-003.C2 lays them out, so that a frame covers no more of the canvas than with one appearance; a fit rendering's width MUST be its frame's own width, unaffected by the frame's narrowing.
+C15: The canvas MUST measure a frame's width (C1) as the frame lays out at 100 %, whatever the zoom when it measures, so that a frame's box, and a view fitted to it (C4, C5), do not change with the zoom at which the frames were last measured.
 V1: A canvas holding three mockups zooms from 10 % to 400 % and pans in every direction, and the mockups' text stays sharp (F-20.AC1).

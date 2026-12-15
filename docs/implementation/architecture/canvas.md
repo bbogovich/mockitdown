@@ -1,6 +1,6 @@
 ---
 title: The canvas
-impl_version: 0.3.135
+impl_version: 0.3.160
 status: draft
 updated: 2026-12-14
 page_id: IMPL.CANVAS
@@ -68,7 +68,12 @@ flowchart LR
   that width side by side, each at about half size (R-APP-003.C2), and two fit cells wrap one below the
   other; summing the cells and the gap, as before #135, made the frame twice as wide at the same `x`, so
   it covered its neighbour and left its section. A hidden canvas is not measured; the resize observer
-  measures again when it is shown.
+  measures again when it is shown. The widths are read at 100 % (C15, #167): above 200 % `#remeasure`
+  clears every frame's CSS `zoom`, reads all the widths in one forced layout and puts the zoom back
+  before the next rendering step, so nothing is drawn unzoomed and no resize is observed. Read at the
+  zoom, text lays out slightly differently (the canvas test's Inbox is 97.5 px wide at 100 %, 97 px at
+  300 %), so a frame's box changed with the zoom of its last measuring and a view fitted before it was
+  left off centre.
 - **Drawing the zoom** (C8): `zoomRendering(z)` gives `{transform: z, layout: 1}` up to 200 % and
   `{transform: 1, layout: z}` above it. The world gets `translate(-x·z, -y·z) scale(transform)`; each
   frame gets the CSS `zoom` `layout`, which lays it out again at that size (a frame's `left`/`top` are
@@ -116,12 +121,17 @@ canvas.addEventListener("mockitdown-view", (e) => status(e.detail.zoom));
 
 IT-69: `typescript/tests/unit/canvas.test.ts` (the arithmetic with hand-computed values) and
 `typescript/tests/browser/canvas.spec.mjs` (TC-1 and TC-2 on `pages/designer.html` with three mockups).
-IT-55's Preview check reads the previews from the canvas's frames. See [Testing](../testing.md).
+TC-1's fit checks read the canvas once it has settled (`rendered`, two animation frames, `rendered`),
+and a third TC-1 test measures the frames at 300 % and 400 % against 100 % (#167). IT-55's Preview
+check reads the previews from the canvas's frames. See [Testing](../testing.md).
 
 ## Debugging
 
 - A frame is 0 px wide or clipped: `#remeasure` found no laid-out rendering (the canvas hidden, or the
   rendering not done); `canvas.frames` shows the boxes, `await canvas.rendered` waits for the measuring.
+- A fitted view drifts off centre by about a unit times the zoom after a redraw: a frame's width was
+  read at a layout zoom other than 100 % (see Widths); `canvas.frames` before and after
+  `await canvas.rendered` shows the box that changed.
 - Outlines are offset from their elements: the editor's `#scale` reads its overlay; a host stylesheet
   changing the overlay's box breaks the ratio.
 - Ctrl+plus zooms the page instead: the focus is outside the canvas (the keys are the canvas's own;
@@ -140,3 +150,4 @@ IT-55's Preview check reads the previews from the canvas's frames. See [Testing]
 | 0.3.75 | 2026-11-28 | The editor's scale computed by `scaleOf` in `editor-geometry.ts` (#96) |
 | 0.3.92 | 2026-11-29 | A frame takes one cell's width (`naturalWidth`), so with the appearance Both the light and dark cells share it and no frame covers its neighbour (R-TOOL-011.C14) (#135) |
 | 0.3.135 | 2026-12-14 | `naturalWidth` and the options' attributes moved to `elements/rendering.ts`, shared with the template picker; behaviour unchanged (#138) |
+| 0.3.160 | 2026-12-14 | Frame widths are read at 100 %: `#remeasure` lifts the frames' CSS `zoom` while it measures, so a frame's box and a fitted view no longer change with the zoom of the last measuring (R-TOOL-011.C15); TC-1's fit checks wait for the settled canvas (#167) |

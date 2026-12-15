@@ -1,6 +1,6 @@
 ---
 title: "Canvas of named mockups"
-spec_version: 0.23.11
+spec_version: 0.25.9
 status: draft
 updated: 2026-12-14
 page_id: WEB.5
@@ -46,6 +46,13 @@ laid out again with the CSS `zoom` property, which lays text out and draws it at
 view the user pans and zooms to is the canvas's own; saving it in the document is left to the work on
 canvas documents.
 
+As built (#167): a frame's width is measured as it lays out at 100 %. Above 200 % the frames are laid
+out again at the zoom, where text measures slightly differently (Inbox's fit frame of the canvas test is
+97.5 px wide at 100 % and 97 px at 300 %), so a width taken at the zoom of the moment made a frame a unit
+narrower or wider depending on when it was measured; a view fitted just before a measuring at that zoom
+was left off centre (2.7 px at 278 %). The canvas lifts the frames' CSS `zoom` while it reads their
+widths and puts it back before the next rendering step.
+
 **R-TOOL-011.TC-1 — Zoom and pan**
 
 Browser test (`canvas.spec.mjs`, IT-69) on `pages/designer.html` with a document of three fit mockups
@@ -63,6 +70,13 @@ it. A second test: a wheel of ±100 px at 200 % pans ±50 units each way, space-
 60 and 40 px pan 30 and 20 units each way without selecting, the minimap shows three frames in the
 bottom right corner, dragging its viewport rectangle pans by the distance over its scale each way, and
 a click on the Settings mark centres the viewport on that frame.
+
+Every fit check reads the canvas once it has settled: `rendered` awaited, two animation frames (so a
+resize it caused is observed), `rendered` again (#167). A third test (C15, #167): the frames measured
+again at 300 % and at 400 % (a change of the canvas's `appearance` redraws and measures them) have the
+boxes they have when measured at 100 % (Inbox's fit frame lays out 97.5 px wide at 100 % and 97 px at
+300 %); a view fitted to Inbox at 278 % keeps its zoom and position when the frames are measured there,
+and Inbox stays fitted and centred.
 
 `node:test` (`canvas.test.ts`, IT-69): `clampZoom`, `stepZoom` up and down through every step,
 `zoomAt` about a point, `centreAt`, `fitView` (200 %, clamped to 10 %, an empty box at 100 %),
@@ -104,6 +118,7 @@ again gives back the Light widths, and Both after Dark the same Both widths.
 | C12 | The arithmetic of C2 to C8 MUST be held by `mockitdown/design` (`clampZoom`, `stepZoom`, `zoomAt`, `fitView`, `zoomRendering`, `minimapMapping`), which uses no DOM. |
 | C13 | The editor's selection and hover outlines, inline text field and drop marks MUST stay on their elements in a scaled or zoomed canvas. |
 | C14 | When the canvas's `appearance` is `both`, the canvas MUST give each frame the width of one rendering (C1), the light and dark cells sharing it side by side as R-APP-003.C2 lays them out, so that a frame covers no more of the canvas than with one appearance; a fit rendering's width MUST be its frame's own width, unaffected by the frame's narrowing. |
+| C15 | The canvas MUST measure a frame's width (C1) as the frame lays out at 100 %, whatever the zoom when it measures, so that a frame's box, and a view fitted to it (C4, C5), do not change with the zoom at which the frames were last measured. |
 | V1 | A canvas holding three mockups zooms from 10 % to 400 % and pans in every direction, and the mockups' text stays sharp (F-20.AC1). |
 
 ---
@@ -437,6 +452,7 @@ search) and `typescript/tests/browser/templates.spec.mjs` (steps 2 to 7, Chromiu
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.9 | 2026-12-14 | as built (#167): a frame's width is measured as laid out at 100 %, whatever the zoom, so a fitted view stays fitted (C15 new; TC-1: a third test and settled fit checks; prose) |
 | 0.23.11 | 2026-12-14 | as built (#138): a template keeps all its entry's rendering options, Blank takes the picker's pack, a failed index is tried again; the picker's keys and size (C8, C9) |
 | 0.19.3 | 2026-11-29 | as built (#135): with the appearance both a frame keeps one rendering's width, the light and dark cells side by side in it (C14 new; TC-3 new; prose) |
 | 0.14.5 | 2026-11-28 | as built (#90): the current section through session.currentSection and setCurrentSection (C16, notifying section), following its section and cleared by an undo removing it (C17); designer.run and canvas.editSectionName for New Section without a name (C14); deleting the last section of a document opened without sections removes the key (C15); TC-3 verifies C11-C17 |
@@ -450,6 +466,7 @@ search) and `typescript/tests/browser/templates.spec.mjs` (steps 2 to 7, Chromiu
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.23.11 | 2026-12-14 | as built (#138): a template keeps all its entry's rendering options, Blank takes the picker's pack, a failed index is tried again; the picker's keys and size (C8, C9) |
 | 0.19.3 | 2026-11-29 | as built (#135): with the appearance both a frame keeps one rendering's width, the light and dark cells side by side in it (C14 new; TC-3 new; prose) |
 | 0.14.5 | 2026-11-28 | as built (#90): the current section through session.currentSection and setCurrentSection (C16, notifying section), following its section and cleared by an undo removing it (C17); designer.run and canvas.editSectionName for New Section without a name (C14); deleting the last section of a document opened without sections removes the key (C15); TC-3 verifies C11-C17 |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |

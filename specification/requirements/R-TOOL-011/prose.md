@@ -25,3 +25,10 @@ other. Above 200 % the frames are
 laid out again with the CSS `zoom` property, which lays text out and draws it at the zoomed size. The
 view the user pans and zooms to is the canvas's own; saving it in the document is left to the work on
 canvas documents.
+
+As built (#167): a frame's width is measured as it lays out at 100 %. Above 200 % the frames are laid
+out again at the zoom, where text measures slightly differently (Inbox's fit frame of the canvas test is
+97.5 px wide at 100 % and 97 px at 300 %), so a width taken at the zoom of the moment made a frame a unit
+narrower or wider depending on when it was measured; a view fitted just before a measuring at that zoom
+was left off centre (2.7 px at 278 %). The canvas lifts the frames' CSS `zoom` while it reads their
+widths and puts it back before the next rendering step.

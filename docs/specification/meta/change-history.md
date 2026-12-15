@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.9 | 2026-12-14 | `WEB.5` | As built (#167): R-TOOL-011 C15 added — the canvas measures a frame's width as laid out at 100 %, whatever the zoom, so a fitted view stays fitted |
 | 0.25.8 | 2026-12-14 | `PACK.5` | As built (#162): R-PACK-031 C12 rewritten, C13 added — the picture filter keeps the tone for evenly and unevenly spaced levels and draws a level unmixed |
 | 0.25.7 | 2026-12-14 | `REND.1` | The children of a Group stand as the stack's own children (#161) |
 | 0.25.6 | 2026-12-14 | `REND.1` | as built (#160): a shape is drawn at its frame's length below the 8-point minimum (R-REND-014.C9) |
