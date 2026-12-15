@@ -2,8 +2,8 @@
 id: R-DEV-011
 title: watchOS, visionOS and tvOS forms
 status: active
-version: 0.25.11
-rev: 2
+version: 0.25.12
+rev: 3
 page: REND.2
 slot: reqs
 order: 999
@@ -11,17 +11,17 @@ source: [SRC-31]
 realizes: [F-10, F-3]
 constrained_by: [A-REND-2]
 requires: [R-DEV-001, R-DEV-005, R-DEV-010]
-hash: 449c9ce5fe61
+hash: b4f16b13dcf1
 refs: [ADR-16, R-DEV-001, R-DEV-005, R-DEV-007]
 ---
 
 C1: The `swiftui` pack MUST define the device forms `watch` (208 × 248 points, the 46 mm Apple Watch), `vision` (1280 × 720, visionOS's default window) and `tv` (1920 × 1080) through its `sizes` (R-DEV-001.C2), and map them in its `chrome` to the chrome kinds `watchos`, `visionos` and `tvos`, which the figure assembler MUST know besides those of R-DEV-005.C1 and R-DEV-007.C1.
 C2: `watchos` chrome MUST draw, on the black ground of the display with its rounded corners, the time at the top trailing corner and the navigation title under it in the accent colour, as watchOS 26 draws them, inside the `watch` size; the case and the Digital Crown MUST lie outside that size (R-DEV-001.C4).
 C3: `visionos` chrome MUST draw the window as a glass panel with large rounded corners and, below it, the window bar and the close button, over a drawn room (never a fetched photograph); the window itself MUST have the `vision` size, and what lies around it MUST be part of the figure without being clipped.
-C4: `tvos` chrome MUST draw the full screen without a window, its content inset by the safe area of 60 points at the top and bottom and 80 points at the sides.
+C4: `tvos` chrome MUST draw the full screen without a window or status bar, its content inset by the safe area of 60 points at the top and bottom and 80 points at the sides (`--mkd-safe-y`, `--mkd-safe-x`); the TV's bezel MUST lie outside the `tv` size (R-DEV-001.C4).
 C5: At `watch`, the shared SwiftUI elements MUST take watchOS's forms: a `List`'s rows as separate rounded platters, a `TabView` as pages with a vertical page indicator beside the Digital Crown, a `Button` as a full-width capsule, a `Toggle` as a platter with the switch trailing, a `Picker` as a wheel, text in watchOS's type sizes, on black in both appearances.
 C6: At `vision`, they MUST take visionOS's forms: controls as recessed or raised glass with white vibrant text in both appearances, a root `TabView` as the vertical tab bar ornament outside the window's leading edge, the bottom toolbar (`.toolbar` items of placement `.bottomOrnament` or `.bottomBar`) as an ornament overlapping the window's bottom edge, and a `NavigationSplitView` with its sidebar on darker glass.
-C7: At `tv`, they MUST take tvOS's forms: a `TabView` as the tab bar at the top centre, shelves of cards (`ScrollView(.horizontal)`), and large type; exactly the element carrying the new modifier `.focused()` MUST be drawn focused, raised and enlarged with its shadow, and an unfocused one flat.
+C7: At `tv`, they MUST take tvOS's forms: a `TabView` as the tab bar at the top centre, 68 points tall with its top edge 46 points from the screen's, text only; a horizontal `ScrollView` as a shelf of cards running on past the screen's trailing edge; a `Button` as a capsule and a `List`'s rows as separate rounded rows on a translucent fill; text in tvOS's type styles (Title 1 76, Title 2 57, Title 3 48, Headline 38, Body 29, Caption 1 25 points); exactly the element carrying the new modifier `.focused()` MUST be drawn focused, raised and enlarged by a tenth, white with dark text where it is a control, with its shadow, and an unfocused one flat.
 C8: The pack MUST offer the elements that belong to one of these forms alone, at least `WatchFace`, `Complication` (circular, rectangular, corner and inline families) and `SmartStack` for the watch, `Ornament` and `VolumeView` for visionOS, and `Shelf`, `PosterCard` and `TopShelf` for the TV, each with a `sample`, rendering without a diagnostic in every device form.
 C9: Frames of the existing forms (`phone`, `tablet`, `desktop`, `wide` and their variants) MUST stay as they were; the conformance corpus's existing cases MUST NOT change except where they list the known devices, chrome kinds or elements.
 C10: The gallery MUST show for `swiftui`, after its present examples, two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form.
@@ -31,4 +31,11 @@ C13: A pack's `formVariants` MUST map a device form to elements and, for each, a
 C14: `.tabViewStyle(.verticalPage)` MUST be a variant of `TabView` in `swiftui`, drawn as pages with the vertical page indicator of C5 at `watch`.
 C15: The toolbar placement `.bottomOrnament` MUST be drawn as `.bottomBar` is, in every device form.
 C16: At `vision`, a `HomeScreen` MUST be drawn as visionOS's Home View: without the glass window and the window bar, its `AppIcon`s round, in rows each offset from the one before.
+C17: In `swiftui`, `.focused()` MUST set the view's state to `focused`, as `.state(.focused)` does, in every device form.
+C18: At `tv`, a `Toggle` MUST be drawn without a switch, its row reading On or Off.
+C19: The `tv` form MUST follow the mockup's appearance: `swiftui` does not list it in `darkForms`.
+C20: At `tv`, a `TopShelf` that is a child of a `HomeScreen` or of the screen MUST run to the screen's top, leading and trailing edges.
+C21: At `tv`, a `HomeDock` MUST be drawn as the Home Screen's top row of apps on a glass shelf.
+C22: At `tv`, an `AppIcon` MUST be a 5:3 tile with rounded corners whose name is shown only when it is focused.
+C23: `PosterCard` MUST have the variants `poster` (2:3, the default) and `landscape` (16:9), its artwork drawn from its content over a gradient in its tint colour, its title and subtitle under it.
 V1: The same `NavigationStack` with a `List` renders as platters on a watch, as glass in a visionOS window and as focusable rows on a TV, and unchanged on a phone.

@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The three forms, automated
-verifies: [C1, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15]
+verifies: [C1, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15, C17, C18, C19, C23]
 ---
 
 1. Python and TypeScript unit tests: `swiftui` resolves `watch`, `vision` and `tv` to the sizes of C1 and the chrome kinds
@@ -30,3 +30,15 @@ window and white text in light and dark, a Button raised glass, a TextField and 
 tab bar ornament outside the leading edge, the bottom ornament overlapping the bottom edge and not clipped, the
 split view's sidebar darker than its detail). Conformance cases `device-swiftui-vision`,
 `chrome-swiftui-vision-split`, `chrome-swiftui-vision-home`, `chrome-swiftui-vision-ornaments`.
+
+tvOS (#170): `python/tests/test_swiftui_forms.py` (`TvElements`: Shelf, PosterCard and TopShelf with their samples in
+every form and PosterCard's variants, step 3, C23; `TvForm`: no chrome markup at `tv`, `.focused()` marking exactly
+its view as state `focused` at `tv` and on a phone (C17), the TV following the appearance (C19), the tv styles) and
+`typescript/tests/unit/forms.test.ts` (the same in the TypeScript variant, the safe-area padding of the `tvos`
+chrome); step 4 for the TV in `typescript/tests/browser/forms.spec.mjs` (TC-1.4: in light and dark the TV's ground,
+Body 29 and the title in Title 3, a list's rows separate rounded rows on a fill without separators, the Toggle
+reading On without a switch (C18); three posters and three buttons with `.focused()` on the second of each, the
+focused poster's artwork and the focused button a tenth larger, shadowed, the button white with dark text, the
+others flat; the tab bar 68 points tall, 46 points from the top, centred, text only, and every text inside the safe
+area, exactly at its inset at the corners). Conformance cases `device-swiftui-tv`, `chrome-swiftui-tv-shelf`,
+`chrome-swiftui-tv-home`, `chrome-tvos`.

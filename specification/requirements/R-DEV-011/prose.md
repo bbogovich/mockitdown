@@ -40,3 +40,21 @@ draws `.bottomBar` items as a bottom ornament too, so both placements are drawn 
 `.leading`, `.trailing`) and is a glass capsule in the flow outside a visionOS window; `VolumeView` is the framed
 placeholder this requirement allows: a glass box on a glowing baseplate with its title. The Home View (C16) is
 written with `HomeScreen` and `HomeGrid`, as the iPhone's and iPad's are.
+
+As built (#170): the tvOS form. `tvos` chrome draws no markup: the frame is the whole screen, without corners or a
+border, the TV's thin bezel a box-shadow outside the tv size, and the screen is padded by the safe area, which the
+chrome sets as `--mkd-safe-y` and `--mkd-safe-x` so that full-bleed parts (the Top Shelf, a shelf's trailing end)
+can reach the screen's edges. The form follows the mockup's appearance, as tvOS does (C19): a light grey ground in
+light, near black in dark, both from the pack's `tv-*` tokens. The tab bar's height and place are the HIG's (68
+points, 46 from the top); its tabs are text only, the selected one opaque. The type sizes are the HIG's tvOS text
+styles (C7); there is no Large Title on tvOS, so `.largeTitle` takes Title 1 and a navigation title is drawn centred
+in Title 3. Every control is focusable, so unfocused ones are drawn on a translucent fill, flat; the one view
+carrying `.focused()` is enlarged by a tenth with its shadow, and a focused control turns white with dark text, as
+the HIG's focus pictures show. `.focused()` is the state `focused` (C17), the same as `.state(.focused)`, so a focused
+text field on a phone shows its caret; its look on the TV comes from the form. tvOS has no switch: a `Toggle` row
+reads On or Off (C18). A `Shelf` is a title over a row of cards that, like a horizontal `ScrollView`, runs on past
+the screen's trailing edge; a `PosterCard`'s artwork is its content (shapes, symbols, text) layered over a gradient in
+its tint colour, never a photograph (C23), and its title moves down with the enlarged artwork when focused. The Home
+Screen is written with `HomeScreen`, a `TopShelf` (full bleed, fading into the wallpaper, C20), a `HomeDock` (the top
+row on its glass shelf, C21) and a `HomeGrid` of five columns; an app's tile is 5:3 and its square artwork is cropped
+to it, and only the focused app is named (C22).

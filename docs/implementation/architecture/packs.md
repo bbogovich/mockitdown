@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.162
+impl_version: 0.3.163
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -10,7 +10,7 @@ page_id: IMPL.PACKS
 
 Realizes **A-PACK-1** (registry) and **A-PACK-2** (built-in packs); requirements R-PACK-001 –
 R-PACK-009, R-PACK-014, R-PACK-015, R-PACK-018 (C8 here, the rest in the builds), R-PACK-031 (the pack
-data and stylesheets; the renderer's part is in [Rendering](render.md)), R-DEV-009, R-DEV-010 and R-DEV-011 (the watch and visionOS forms).
+data and stylesheets; the renderer's part is in [Rendering](render.md)), R-DEV-009, R-DEV-010 and R-DEV-011 (the watch, visionOS and tvOS forms).
 
 ## `PackRegistry` — `packs/__init__.py`
 
@@ -114,8 +114,7 @@ to `.automatic`: on `desktop` and `wide` frames the `.columns` rules apply to it
 ## The Apple Watch form — `shared/packs/{base,swiftui,_partials}` (R-DEV-011)
 
 `swiftui`'s `sizes` adds `watch` (208 × 248), `vision` (1280 × 720) and `tv` (1920 × 1080), its `chrome` maps them
-to `watchos`, `visionos` and `tvos`; the watch and the visionOS window are drawn (below), `tv` renders without
-chrome in the iOS style until #170. `Pack.forms()` (both variants) gives the default forms, then the pack's own `sizes`
+to `watchos`, `visionos` and `tvos`; each is drawn in its platform's form (below). `Pack.forms()` (both variants) gives the default forms, then the pack's own `sizes`
 keys; the unknown-device warning, `--device`'s help, `packs --json`, the Reference pages and JSON
 (`tools/gen_reference.py`: a "Device forms" line, a `devices` array), the gallery's facts and the inspector's
 Device choices all read it.
@@ -186,6 +185,40 @@ ellipse with a glow, the content's symbol large in it, the title on the plate); 
 vision hides the frame's glass and the window bar; `HomeGrid` is a 12-column grid, each icon two columns, every
 eleventh from the seventh starting at the second column, so rows of six and five alternate; `AppIcon`s round, 96
 points). Examples: `shared/patterns/swiftui-vision-browser` and `swiftui-vision-home`.
+
+## The Apple TV form — `shared/packs/{base,swiftui,_partials}` (R-DEV-011)
+
+Chrome (`tvos`): no markup (`render/chrome` writes nothing for it). Base `pack.css` draws the frame as the whole
+screen, no border or corners, the bezel a two-ring `box-shadow` (14 px black, 1 px grey) outside the tv size, `--u`
+taken from the width plus 36 and an 18-pixel margin keeping the bezel in the cell; it sets `--mkd-safe-y: 60px` and
+`--mkd-safe-x: 80px` on the frame and pads the screen by them.
+
+`swiftui/pack.json`: the modifier `focused` sets `state` to `focused` (as `beos` does), so `.focused()` is
+`data-state="focused"` in every form; the tokens `tv-bg`, `tv-fill`, `tv-fill-2`, `tv-glass`, `tv-glass-edge`,
+`tv-tab-sel` and `tv-focus-shadow` (light and dark; packs never branch on the appearance); the elements `Shelf`
+(section), `PosterCard` (card, variants `poster` by default and `landscape`) and `TopShelf` (card), each with a
+sample. `tv` is not in `darkForms`.
+
+`swiftui/pack.css`, the "tvOS" block at the end, scoped `.mkd-frame[data-device="tv"]` with `:not(#mkd-tv)`: the
+`--tv-*` working variables from the tokens, the ground (`--mkd-bg`), the HIG's tvOS text styles as the `--mkd-fs-*`
+sizes (Body 29 medium); any `[data-state="focused"]` view (but a row's control, a `PosterCard` or an `AppIcon`, which
+are drawn their own way) is `scale(var(--tv-scale))` (1.1) with `--tv-focus-shadow` and `z-index: 4`; the tab bar of
+a `TabView` (placement bottom) absolute at `calc(46px - var(--mkd-safe-y))`, 68 px tall, centred, a translucent
+capsule, its tabs text only (icons hidden), the selected one `--tv-tab-sel`; the panel padded below it; the
+navigation title centred in Title 3, the large title hidden; buttons 66-pixel capsules on `--tv-fill-2`, white with
+dark text when focused; a list's or form's rows separate 16-pixel rounded rows on `--tv-fill`, 12 px apart, without
+separators, the row holding the focused control white, scaled 1.03; a `Toggle`'s track hidden and `::after` reading
+"On" or "Off"; a horizontal `ScrollView` `overflow: visible` with a negative trailing margin of the safe area.
+
+`_partials/apple-system.css`: `Shelf` (its body a no-wrap row; at tv 40 px apart, running past the trailing edge,
+padded for the focused card), `PosterCard` (`--poster-w`, 120/200 px and at tv 220/410 px; the body first, a grid
+stacking the content over a radial highlight and a gradient in `--mkd-accent`, i.e. the tint; at tv the focused one's
+body scaled with its shadow and its header moved down by `--poster-h × 0.05`), `TopShelf` (a 16:5 banner, the title
+at the bottom leading corner over a shade, page dots as `::after`; at tv in a `HomeScreen` or the screen 620 px tall
+with negative margins of the safe area and a mask fading its foot), and the Home Screen at tv (a drawn dusk
+gradient, `HomeDock` the glass top row overlapping the Top Shelf, `HomeGrid` five columns, an `AppIcon` a 5:3 tile
+whose square artwork is cropped to it, its name hidden unless focused). Examples: `shared/patterns/swiftui-tv-home`
+and `swiftui-tv-player-library`.
 
 ## The macOS menu bar — `shared/packs/base/pack.css` (R-DEV-009)
 
@@ -1571,3 +1604,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.159 | 2026-12-14 | Pictures in every dithering pack keep their tone, evenly spaced levels or not; `win95`'s silver drawn as `#c0c0c0` (#162) |
 | 0.3.161 | 2026-12-14 | `swiftui`: the `watch`, `vision` and `tv` sizes and chrome kinds; the watch form, its chrome, `WatchFace`, `Complication`, `SmartStack`, `darkForms` and `formVariants` (R-DEV-011, #168) |
 | 0.3.162 | 2026-12-14 | `swiftui`: the visionOS form, its chrome (the room, the window bar), glass controls, the tab bar and bottom toolbar as ornaments, `Ornament`, `VolumeView` and the Home View (R-DEV-011, #169) |
+| 0.3.163 | 2026-12-14 | `swiftui`: the tvOS form, its chrome (the full screen in its safe area, the bezel outside), the tab bar at the top, focus, capsules and rows, `.focused()`, `Shelf`, `PosterCard`, `TopShelf` and the Apple TV Home Screen (R-DEV-011, #170) |

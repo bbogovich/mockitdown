@@ -99,7 +99,7 @@ R-DEV-007 | requirements | active | 0.12.9 r1 | REND.1 | Additional chrome kinds
 R-DEV-008 | requirements | active | 0.12.11 r3 | REND.2 | Fit frames: natural width and presentations
 R-DEV-009 | requirements | active | 0.12.12 r3 | REND.2 | The macOS menu bar
 R-DEV-010 | requirements | active | 0.12.11 r3 | REND.2 | Multi-platform chrome for SwiftUI
-R-DEV-011 | requirements | active | 0.25.11 r2 | REND.2 | watchOS, visionOS and tvOS forms
+R-DEV-011 | requirements | active | 0.25.12 r3 | REND.2 | watchOS, visionOS and tvOS forms
 R-DIAG-001 | requirements | active | 0.12.8 r1 | DIAG.1 | Diagnostic content
 R-DIAG-002 | requirements | active | 0.12.8 r1 | DIAG.1 | Collecting diagnostics
 R-DIAG-003 | requirements | active | 0.12.8 r3 | DIAG.1 | Diagnostic codes
