@@ -166,6 +166,13 @@ describe("shape framing (R-REND-014)", () => {
     assert.match(core.render('Text("A").frame(width: 40)', { device: "fit" }).html, /width:calc\(40 \* var\(--u\)\);flex:0 0 auto/);
   });
 
+  it("a length the frame gives is written whole, below the stylesheet's minimum too (C9, TC-2)", () => {
+    for (const n of [1, 4]) {
+      assert.ok(shape(`VStack { Rectangle().frame(height: ${n}) }`).includes(`"height:calc(${n} * var(--u))"`));
+      assert.ok(shape(`HStack { Rectangle().frame(width: ${n}) }`).includes(`"width:calc(${n} * var(--u))"`));
+    }
+  });
+
   it("an Ellipse background is a true ellipse, a Capsule's a capsule (C2)", () => {
     assert.match(core.render('Text("A").background(Color.blue, in: Ellipse())', { device: "fit" }).html, /border-radius:50%/);
     assert.match(core.render('Text("A").background(Color.blue, in: Capsule())', { device: "fit" }).html, /border-radius:9999px/);

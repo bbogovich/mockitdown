@@ -137,10 +137,10 @@ const STACKS = [ // the stack, and where it puts a length on each axis (0 start,
   ["HStack", null, 0.5], ["HStack(alignment: .top)", null, 0], ["HStack(alignment: .bottom)", null, 1],
   ["VStack", 0.5, null], ["VStack(alignment: .leading)", 0, null], ["VStack(alignment: .trailing)", 1, null],
 ];
-function placedShapes({ packs, shapes, stacks, frames }) {
+function placedShapes({ packs, shapes, stacks, frames, sizes = FRAMES }) {
   const items = [];
   for (const pack of packs) for (const shape of shapes) for (const [stack, ...at] of stacks) for (const frame of frames) {
-    const size = FRAMES[frame];
+    const size = sizes[frame];
     const args = ["width", "height"].flatMap((k, i) => (size[i] === null ? [] : [`${k}: ${size[i]}`])).join(", ");
     const box = [0, 1].map((i) => (size[i] === null ? 0 : at[i] === null ? "*" : (STACK[i] - size[i]) * at[i]))
       .concat(size.map((v, i) => v ?? STACK[i]));
@@ -171,6 +171,22 @@ test("R-REND-014 TC-2: a framed shape follows its stack's alignment, an axis wit
     of("ZStack { Circle().frame(width: 40, height: 30).offset(x: 10, y: 5) }", "90,40,40,30"),
     of('ZStack { Circle().frame(width: 40, height: 30).callout("1") }', "80,35,40,30"),
   ])).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+// R-REND-014 TC-2 (C9): a line thinner than the 8-point minimum of a shape without a frame, on each axis.
+const LINES = { "1 high": [null, 1], "4 high": [null, 4], "1 wide": [1, null], "4 wide": [4, null], "4 × 1": [4, 1] };
+const lines = (packs, shapes, stacks, frames = Object.keys(LINES)) => placedShapes({ packs, shapes, stacks, frames, sizes: LINES });
+
+test("R-REND-014 TC-2: a 1-point and a 4-point line are drawn as thin as their frame", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page);
+  const shapes = ["Rectangle()", "Capsule()", "Ellipse()", "RoundedRectangle(cornerRadius: 6)"];
+  expect(await misplaced(page, lines(["swiftui"], shapes, STACKS))).toEqual([]);
+  const stacks = STACKS.filter(([s]) => ["ZStack", "HStack", "VStack"].includes(s));
+  // sketch draws its pencil stroke as a 2-point border, so a shape there is at least 4 points thick
+  expect(await misplaced(page, lines(PACKS.filter((p) => p !== "sketch"), ["Rectangle()"], stacks))).toEqual([]);
+  expect(await misplaced(page, lines(["sketch"], ["Rectangle()"], stacks, ["4 high", "4 wide"]))).toEqual([]);
   expect(errors).toEqual([]);
 });
 

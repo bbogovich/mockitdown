@@ -251,6 +251,10 @@
 .mkd-frame :where(.mkd-zstack, .mkd-zstack > .mkd-group) > .mkd-shape:where(:not([style^="width:"], [style*=";width:"])) { width: 100%; }
 .mkd-frame :is(.mkd-hstack, .mkd-toolbar) > .mkd-shape.mkd-shape:where([style^="width:"], [style*=";width:"]):where(:not([style^="height:"], [style*=";height:"])) { flex: 0 0 auto; min-width: 0; }
 .mkd-frame .mkd-vstack > .mkd-shape.mkd-shape:where([style^="height:"], [style*=";height:"]):where(:not([style^="width:"], [style*=";width:"])) { flex: 0 0 auto; }
+/* A length the frame gives is the length drawn, also below the 8-point minimum of a shape without one (R-REND-014.C9):
+   the minimum goes on that axis only. Above a pack's `.mkd-shape[data-el]`, as the frame's inline length is. */
+.mkd-frame .mkd-shape.mkd-shape.mkd-shape:where([style^="width:"], [style*=";width:"]) { min-width: 0; }
+.mkd-frame .mkd-shape.mkd-shape.mkd-shape:where([style^="height:"], [style*=";height:"]) { min-height: 0; }
 .mkd-frame .mkd-color { align-self: stretch; flex: 1 1 auto; min-height: 8px; }
 .mkd-frame :where(.mkd-vstack, .mkd-scroll, .mkd-card__body, .mkd-form, .mkd-navstack__content, .mkd-screen) > [data-fill~="x"][data-fill] { align-self: stretch; }
 .mkd-frame :where(.mkd-hstack, .mkd-toolbar) > [data-fill~="x"][data-fill] { flex: 1 1 0; min-width: 0; }

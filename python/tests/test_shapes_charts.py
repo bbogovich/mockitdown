@@ -76,6 +76,19 @@ class ShapeFramingTests(unittest.TestCase):  # R-REND-014 TC-1
         html = render('Text("A").frame(width: 40)', RenderOptions(device="fit")).html
         self.assertIn("width:calc(40 * var(--u));flex:0 0 auto", html)
 
+    def test_a_length_the_frame_gives_is_drawn_below_the_minimum(self):  # C9 (TC-2)
+        for frame, length in ((".frame(height: 1)", "height:calc(1 * var(--u))"), (".frame(height: 4)", "height:calc(4 * var(--u))"),
+                              (".frame(width: 1)", "width:calc(1 * var(--u))"), (".frame(width: 4, height: 1)", "width:calc(4 * var(--u))")):
+            with self.subTest(frame=frame):
+                self.assertIn(length, self._shape(f"VStack {{ Rectangle(){frame} }}"))
+        css = BASE_CSS.read_text(encoding="utf-8")
+        self.assertIn("min-width: 8px; min-height: 8px", css)  # an axis without a length keeps the minimum
+        for axis in ("width", "height"):
+            with self.subTest(axis=axis):
+                m = re.search(r'\.mkd-frame \.mkd-shape\.mkd-shape\.mkd-shape:where\(\[style\^="%s:"\], \[style\*=";%s:"\]\) \{ min-%s: 0; \}'
+                              % (axis, axis, axis), css)
+                self.assertIsNotNone(m, f"no rule lifts the minimum {axis} of a shape with a {axis} of its frame")
+
     def test_ellipse_in_clip_and_background_shapes_is_a_true_ellipse(self):  # C2
         html = render('Text("A").background(Color.blue, in: Ellipse())', RenderOptions(device="fit")).html
         self.assertIn("border-radius:50%", html)
