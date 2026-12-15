@@ -871,7 +871,9 @@
     "now",
     "slots"
    ],
-   "data": []
+   "data": [
+    "short"
+   ]
   },
   "scroll": {
    "elements": [

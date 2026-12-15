@@ -937,6 +937,7 @@
 .mkd-pack-win95 .mkd-kbd__key { border-radius: 0; border: 0; background: var(--mkd-face); box-shadow: var(--mkd-bevel-raised); font-size: 10px; }
 .mkd-pack-win95 .mkd-spreadsheet { border-radius: 0; }
 .mkd-pack-win95 .mkd-stat { border-radius: 0; box-shadow: var(--mkd-bevel-sunken); border: 0; }
+.mkd-pack-win95 .mkd-stat__value { font-size: 20px; }
 
 /* ---------- the whole screen (R-PACK-008.C26): with chrome none, exactly the device's 800 x 600 ---------- */
 .mkd-pack-win95 .mkd-frame[data-chrome="none"] { border: 0; }

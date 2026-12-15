@@ -67,7 +67,7 @@ NavigationSplitView {
             LabeledContent("Protein", value: "38 g")
             LabeledContent("Carbs", value: "42 g")
             LabeledContent("Fat", value: "20 g")
-          }.frame(maxWidth: .infinity)
+          }.frame(width: 180)
         }
         GroupBox("Method") {
           Text("1. Heat the oven to 220 °C.")

@@ -267,13 +267,33 @@ for (const wide of [false, true]) test(`TC-1: swiftui keeps the stepper and the 
     expect(c.text.right, c.title).toBeLessThanOrEqual(c.room.right + 0.5);
     expect(c.text.right, c.title).toBeLessThanOrEqual(c.right - 1.5);
   }
-  // the stepper: its label, its value and its buttons beside each other, the buttons at their full size inside the card
+  // the example's stepper stands in its card's column, clear of the 16-point padding
+  const beside = ({ label, value, buttons }) => [value.left - label.right, buttons.left - value.right];
   const { stepper, right } = cards.find((c) => c.stepper);
   expect(stepper.buttons.width).toBeCloseTo(95, 0);
-  expect(stepper.buttons.right).toBeLessThanOrEqual(right - 1.5);
-  for (const [a, b] of [[stepper.label, stepper.value], [stepper.value, stepper.buttons]]) {
-    expect(b.left - a.right).toBeGreaterThanOrEqual(2.5);
-    expect(b.left - a.right).toBeLessThanOrEqual(10.5);
+  expect(stepper.buttons.right).toBeLessThanOrEqual(right - 15.5);
+  for (const gap of beside(stepper)) expect(gap).toBeGreaterThanOrEqual(9.5);
+  // in a card too narrow for it, the buttons keep their full size and reach into the padding, then the gaps give way
+  const narrow = await page.evaluate(async () => {
+    const m = document.createElement("mockitdown-mockup");
+    m.setAttribute("pack", "swiftui");
+    m.setAttribute("device", "tablet");
+    m.code = 'GroupBox("Ingredients") { Stepper("Servings", value: 4) }.frame(width: 210)';
+    m.style.cssText = "display:block;width:1400px";
+    document.body.replaceChildren(m);
+    await m.rendered;
+    const r = m.shadowRoot;
+    const box = (e) => (({ left, right, width }) => ({ left, right, width }))(e.getBoundingClientRect());
+    const word = (e) => { const range = document.createRange(); range.selectNodeContents(e); return box(range); };
+    return { right: box(r.querySelector('[data-el="GroupBox"]')).right, label: word(r.querySelector(".mkd-stepper__label")),
+      value: word(r.querySelector(".mkd-stepper__value")), buttons: box(r.querySelector(".mkd-stepper__buttons")) };
+  });
+  expect(narrow.buttons.width).toBeCloseTo(95, 0);
+  expect(narrow.buttons.right).toBeLessThanOrEqual(narrow.right - 1.5);
+  expect(narrow.buttons.right).toBeGreaterThan(narrow.right - 15.5);
+  for (const gap of beside(narrow)) {
+    expect(gap).toBeGreaterThanOrEqual(2.5);
+    expect(gap).toBeLessThanOrEqual(10.5);
   }
   expect(errors).toEqual([]);
 });

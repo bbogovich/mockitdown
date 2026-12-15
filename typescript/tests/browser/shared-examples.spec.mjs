@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { CHUNKS, open, PACKS, PATTERNS } from "./gallery-helpers.mjs";
+import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
 
 const IDS = ["dashboard", "admin-console", "calendar", "list-detail", "wizard", "sign-in"];
 const SHARED = Object.fromEntries(PATTERNS.filter((p) => IDS.includes(p.id) && !p.packs).map((p) => [p.id, p]));
@@ -155,3 +156,30 @@ test("TC-2: a plot's own height sets how far it grows, an author's frame height 
   expect(await scale(", chartHeight: 100")).toBeCloseTo(1.3, 1);
   expect(await scale("", ".frame(height: 400)")).toBeGreaterThan(1.5);
 });
+
+// The figures and steps of the examples of swiftui and win95 (R-PACK-008 C46), in this machine's letters and in a Linux
+// reader's (R-WEB-005.C7): the family each pack names first is the one drawn in wide letters.
+for (const [pack, family] of [["swiftui", "-apple-system"], ["win95", "MS Sans Serif"]]) {
+  for (const wide of [false, true]) {
+    test(`TC-2: ${pack} keeps the figures of dashboard and admin-console inside their cards and wizard on its screen${wide ? ", in a Linux reader's wider letters" : ""} (R-PACK-008 C46)`, async ({ page }) => {
+      if (wide) await wideLetters(page, family);
+      await open(page);
+      if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
+      for (const [id, figures] of [["dashboard", 3], ["admin-console", 4], ["wizard", 0]]) {
+        const drawn = await draw(page, pack, SHARED[id].device, source(SHARED[id], pack));
+        expect([drawn.diagnostics, drawn.past, drawn.cut], id).toEqual([[], 0, []]);
+        const stats = await page.evaluate(() => [...document.querySelector("mockitdown-mockup").shadowRoot.querySelectorAll(".mkd-stat")].map((card) => {
+          const unit = card.getBoundingClientRect().width / card.offsetWidth;
+          const inner = card.getBoundingClientRect().right / unit - parseFloat(getComputedStyle(card).paddingRight);
+          return [...card.querySelectorAll(".mkd-stat__label, .mkd-stat__value, .mkd-stat__change")].map((part) => {
+            const text = document.createRange();
+            text.selectNodeContents(part);
+            return [part.textContent, text.getBoundingClientRect().right / unit - inner];
+          });
+        }));
+        expect(stats.length, id).toBe(figures);
+        for (const [text, over] of stats.flat()) expect(over, `${id}: ${text}`).toBeLessThanOrEqual(0.5);
+      }
+    });
+  }
+}

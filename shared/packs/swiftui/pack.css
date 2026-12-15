@@ -835,6 +835,8 @@
 .mkd-pack-swiftui .mkd-card__header + .mkd-card__body { padding-top: 10px; }
 .mkd-pack-swiftui .mkd-card__body:only-child { padding-top: 16px; }
 .mkd-pack-swiftui .mkd-card__media { height: 160px; }
+/* Three figures beside each other on an iPhone leave 73 points for a value: title 2's size, so "1,284" stays inside. */
+.mkd-pack-swiftui .mkd-frame[data-device="phone"] .mkd-stat__value { font-size: var(--mkd-fs-title2); }
 .mkd-pack-swiftui .mkd-card__actions { justify-content: flex-start; padding: 0 16px 16px; }
 
 /* ControlGroup: one capsule of joined buttons */
