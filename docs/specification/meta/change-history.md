@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.7 | 2026-12-14 | `REND.1` | The children of a Group stand as the stack's own children (#161) |
 | 0.25.6 | 2026-12-14 | `REND.1` | as built (#160): a shape is drawn at its frame's length below the 8-point minimum (R-REND-014.C9) |
 | 0.25.5 | 2026-12-14 | `PACK.1`, `PACK.5`, `WEB.2` | as built (#159): swiftui's cards, wince's command bar and buttons and win95's desktop icons hold in a Linux reader's wider letters, and are measured in them |
 | 0.25.4 | 2026-12-14 | `PACK.5` | appkit-classic declares no period |

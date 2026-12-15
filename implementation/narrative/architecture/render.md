@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.157
+impl_version: 0.3.158
 status: draft
 updated: 2026-12-14
 page_id: IMPL.REND
@@ -231,6 +231,14 @@ R-REND-014. `r_shape` emits one `.mkd-shape` with `data-shape` (`rectangle`, `ro
   hold against a pack's `.mkd-shape[data-el]` as the inline length does. A pack's border still adds to the box: in
   `sketch` (2-point pencil border) a shape is at least 4 points thick. A largest size (`maxHeight: 4`) leaves the
   minimum in place.
+- **Through a `Group` (C10).** `r_group` writes `div.mkd-group`, which the base stylesheet makes `display: contents`,
+  so its children are laid out by the stack. The stack's rules for its children reach them through a `Group` and a
+  `Group` in a `Group`: beside the stack in `:is()` as `.mkd-group:where(.mkd-<stack> > *, .mkd-<stack> > .mkd-group > *)`,
+  which keeps the specificity of the stack's class (the `ZStack`'s `grid-area: 1 / 1` that layers its children, the
+  fill and shape rules, the rules for text, dividers, fields and cards in a row), or as the two group paths in a
+  `:where()` list; a `:has(> .mkd-spacer)` looks through them too. Before #161 the children of a `Group` in a
+  `ZStack` were placed in rows of an implicit grid, one below another. A pack's own rules for a stack's children
+  (`.mkd-hstack > …`) do not reach through a `Group`.
 - **Packs (C4).** No pack sets geometry on circle, ellipse or capsule. Sketch keeps its pencil look by
   setting `--mkd-shape-stroke` and hatching the circle's `::before`.
 
@@ -387,3 +395,4 @@ the same number of levels in every channel there is no such matrix.
 | 0.3.151 | 2026-12-14 | Shapes stand where their stack's alignment puts them and fill an axis without a frame (R-REND-014.C7, C8, #157) |
 | 0.3.152 | 2026-12-14 | Picture filters dither each channel by its own step: `_steps`, `stepsOf` (R-PACK-031.C12, #156) |
 | 0.3.157 | 2026-12-14 | A shape is drawn at its frame's length below the 8-point minimum (R-REND-014.C9, #160) |
+| 0.3.158 | 2026-12-14 | The children of a `Group` stand as the stack's own, layered in a `ZStack` (R-REND-014.C10, #161) |
