@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.16 | 2026-12-14 | `PACK.5` | As built (#174): the fluent-web pack's Teams theme, the kit's contrast shortfalls, its further names and hosts, a Persona's avatar, the icon partial and the marks (R-PACK-042); the list item's status in the role catalogue (REF.2) |
 | 0.25.15 | 2026-12-14 | `LANG.2`, `PACK.1`, `PACK.5` | As built (#173): the catalyst pack's idioms, UIKit names, NSToolbar and examples (R-PACK-041); the pack.json keys idioms, idiom, variantNames, windowToolbar and a null size (R-PACK-002); a figure's lineage classes (R-PACK-003); import UIKit as a fallback (R-EVAL-011) |
 | 0.25.14 | 2026-12-14 | `PACK.5` | R-PACK-040 as built for #172: the running desktop and the mimics, C13–C15 |
 | 0.25.13 | 2026-12-14 | `LANG.2`, `PACK.5` | As built (#171): R-PACK-040 the appkit-classic pack with appkit-desktop (C2, C3, C5, C6, C9, C10 as built; C11, C12 discovered; TC-1); R-EVAL-011.C3 AppKit selects appkit-classic |

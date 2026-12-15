@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.165
+impl_version: 0.3.167
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -1581,6 +1581,10 @@ The first pack that shows a vendor's own icon files; it has [its own page](slds.
 
 Every icon and logo drawn for the pack; it has [its own page](atlassian.md).
 
+## Fluent UI React — `shared/packs/fluent-web/` (R-PACK-042)
+
+Fluent UI's own tokens and Fluent System Icons, copied unchanged under MIT; it has [its own page](fluent-web.md).
+
 ## The contract tests — `tests/test_packs.py`
 
 | Test | Checks |
@@ -1669,3 +1673,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.164 | 2026-12-14 | Classic AppKit, macOS 14 Sonoma: the `appkit-classic` pack, its glyphs and notice, `appkit-desktop`; the macOS desktop moved into `_partials/mac-desktop.css` for both Apple packs; `import AppKit` selects the pack (R-PACK-040, R-EVAL-011, #171) |
 | 0.3.165 | 2026-12-14 | `appkit-classic`: `appkit-running`, `appkit-mail`, `appkit-xcode`, `appkit-settings`; grouped forms as System Settings, the pane icons, labelled pop-ups, `.labelsHidden()`, check boxes, struct rows, readable tertiary text; the clock's two spaces kept (R-PACK-040, #172) |
 | 0.3.166 | 2026-12-14 | Mac Catalyst: the `catalyst` pack in the Mac and the iPad idiom, `idioms`, `idiom`, `variantNames`, `windowToolbar`, `sizes` `null`, lineage classes on the figure, `import UIKit` as a fallback; swiftui's text under the menu bar (R-PACK-041, R-PACK-002, R-PACK-003, R-EVAL-011, #173) |
+| 0.3.167 | 2026-12-14 | Fluent UI React: the `fluent-web` pack, on [its own page](fluent-web.md) (R-PACK-042, #174) |
