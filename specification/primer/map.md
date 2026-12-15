@@ -88,7 +88,7 @@ R-CLI-002 | requirements | active | 0.12.8 r4 | CLI.1 | Rendering options on the
 R-CLI-003 | requirements | active | 0.12.8 r1 | CLI.1 | render
 R-CLI-004 | requirements | active | 0.12.8 r1 | CLI.1 | check
 R-CLI-005 | requirements | active | 0.12.8 r1 | CLI.1 | css
-R-CLI-006 | requirements | active | 0.12.8 r1 | CLI.1 | packs and elements
+R-CLI-006 | requirements | active | 0.25.10 r2 | CLI.1 | packs and elements
 R-DEV-001 | requirements | active | 0.17.1 r3 | REND.2 | Device forms and sizes
 R-DEV-002 | requirements | active | 0.12.9 r2 | REND.2 | Device selection
 R-DEV-003 | requirements | active | 0.12.9 r1 | REND.2 | Frame unit scaling
@@ -99,7 +99,7 @@ R-DEV-007 | requirements | active | 0.12.9 r1 | REND.1 | Additional chrome kinds
 R-DEV-008 | requirements | active | 0.12.11 r3 | REND.2 | Fit frames: natural width and presentations
 R-DEV-009 | requirements | active | 0.12.12 r3 | REND.2 | The macOS menu bar
 R-DEV-010 | requirements | active | 0.12.11 r3 | REND.2 | Multi-platform chrome for SwiftUI
-R-DEV-011 | requirements | active | 0.25.0 r0 | REND.2 | watchOS, visionOS and tvOS forms
+R-DEV-011 | requirements | active | 0.25.10 r1 | REND.2 | watchOS, visionOS and tvOS forms
 R-DIAG-001 | requirements | active | 0.12.8 r1 | DIAG.1 | Diagnostic content
 R-DIAG-002 | requirements | active | 0.12.8 r1 | DIAG.1 | Collecting diagnostics
 R-DIAG-003 | requirements | active | 0.12.8 r3 | DIAG.1 | Diagnostic codes
@@ -150,7 +150,7 @@ R-MDX-004 | requirements | active | 0.12.10 r2 | MDX.1 | Per-page CSS delivery
 R-MDX-005 | requirements | active | 0.12.10 r1 | MDX.1 | Build log and strict mode
 R-MDX-006 | requirements | active | 0.12.10 r3 | MDX.1 | Compatibility with instant navigation
 R-PACK-001 | requirements | active | 0.12.10 r2 | PACK.1 | Pack directory layout and lookup
-R-PACK-002 | requirements | active | 0.17.3 r3 | PACK.1 | pack.json keys
+R-PACK-002 | requirements | active | 0.25.10 r4 | PACK.1 | pack.json keys
 R-PACK-003 | requirements | active | 0.12.10 r2 | PACK.1 | Pack inheritance
 R-PACK-004 | requirements | active | 0.10.8 r2 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.10.8 r1 | PACK.1 | Pack selection

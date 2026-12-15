@@ -1,6 +1,6 @@
 ---
 title: Pack authoring guide
-impl_version: 0.3.154
+impl_version: 0.3.161
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKAUTH
@@ -34,6 +34,10 @@ Start from identity, inheritance and platform:
   "device": "desktop", "chrome": {"desktop": "browser", "phone": "ios"}
 }
 ```
+
+A pack for a platform with forms of its own (a watch, a television) adds them to `sizes` and `chrome`; a form
+drawn dark in both appearances is listed in `darkForms`, and an element drawn otherwise at a form (a Picker as a
+wheel on a watch) in `formVariants`: `{"watch": {"Picker": {"menu": "wheel"}}}` (R-DEV-011.C12, C13).
 
 Then, in this order:
 
@@ -180,3 +184,4 @@ The trademark lists of `test_pack_registry.py` are separate on purpose: each log
 | 0.3.85 | 2026-11-28 | Step 6: a trademark notice for a pack drawing real logos (R-PACK-008.C11, #107) |
 | 0.3.128 | 2026-12-14 | Element `rules` may widen the role by the roles `widens` lists (#85) |
 | 0.3.154 | 2026-12-14 | Where a built-in pack is listed: `tools/pack_groups.py` (#165) |
+| 0.3.161 | 2026-12-14 | A pack's own device forms, `darkForms` and `formVariants` (R-DEV-011, #168) |

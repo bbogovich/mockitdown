@@ -1,8 +1,8 @@
 ---
 title: "Command line"
-spec_version: 0.12.8
+spec_version: 0.25.10
 status: draft
-updated: 2026-11-27
+updated: 2026-12-14
 page_id: CLI.1
 ---
 
@@ -163,7 +163,7 @@ its notes' `|` printed as `/` (C3, C4).
 
 | | Statement |
 |---|---|
-| C1 | `mockitdown packs` MUST list every known pack except the hidden ones (R-PACK-010.C1), one line each with its id, name, element count and import modules; with `--json`, an array of objects with `id`, `name`, `framework`, `version`, `modules`, `device`, `elements` (count) and `own_elements` (names). |
+| C1 | `mockitdown packs` MUST list every known pack except the hidden ones (R-PACK-010.C1), one line each with its id, name, element count and import modules; with `--json`, an array of objects with `id`, `name`, `framework`, `version`, `modules`, `device`, `elements` (count), `own_elements` (names) and `devices` (the device forms the pack offers, R-DEV-011.C11). |
 | C2 | `mockitdown elements PACK` MUST list the pack's elements sorted by name with role and positional parameters. |
 | C3 | With `--markdown`, `elements` MUST print a Markdown table with the columns Element, Role, Arguments, Defaults and Notes, marking inherited core elements `*(core)*` in packs other than `base` and replacing each vertical bar in notes with `/`. |
 | C4 | Both commands MUST include site packs given with `-P/--pack-path`. |
@@ -197,11 +197,13 @@ mockitdown elements sapui5 --markdown > sapui5-elements.md
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |
 | 0.12.8 | 2026-11-27 | as built: packs leaves hidden packs out (R-PACK-010.C1), C5 elements --own; TC-1 verifies C1-C5 (#57); test cases backfilled: every C clause verified by a TC naming its tests (#57); as built: C1 names --menubar [MENU] and --app; TC-2 verifies the rendering flags and source_path (#57) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.2 | 2026-11-26 | checked against the changed item it cites; no obligation changes (audit #51) |
 | 0.8.9 | 2026-11-25 | as built: --windowed (R-DEV-010.C4) (#13) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.12.8 | 2026-11-27 | as built: packs leaves hidden packs out (R-PACK-010.C1), C5 elements --own; TC-1 verifies C1-C5 (#57); test cases backfilled: every C clause verified by a TC naming its tests (#57); as built: C1 names --menubar [MENU] and --app; TC-2 verifies the rendering flags and source_path (#57) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.2 | 2026-11-26 | checked against the changed item it cites; no obligation changes (audit #51) |
 | 0.8.9 | 2026-11-25 | as built: --windowed (R-DEV-010.C4) (#13) |

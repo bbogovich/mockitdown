@@ -1,8 +1,8 @@
 ---
 title: The inspector element
-impl_version: 0.3.55
+impl_version: 0.3.161
 status: draft
-updated: 2026-11-28
+updated: 2026-12-14
 page_id: IMPL.INSPECTOR
 ---
 
@@ -119,3 +119,4 @@ tab on the hand-written `tests/browser/fixtures/inspector-sample.mkdesign`). See
 | 0.3.55 | 2026-11-28 | Edit in code (R-TOOL-007.C11): `Inspection.editInCode` (the span of an `if`, a `ForEach`, a struct's call or a node with a code field), the `edit-in-code` button dispatching `mockitdown-edit-in-code`; see [Two-way editing](two-way-editing.md) (#39) |
 | 0.3.65 | 2026-11-28 | The session found and subscribed to through the shared `SessionLink` (`session-link.ts`); `leaving` flushes pending values (#89) |
 | 0.3.66 | 2026-11-28 | The model split: its value internals in `inspect-values.ts`, its edit internals in `inspect-edits.ts`; `inspect.ts` keeps the public model and exports, unchanged (#99) |
+| 0.3.161 | 2026-12-14 | The Mockup tab's Device choices are the mockup's pack's forms (`Pack.forms()`, then `fit`; the default forms without a pack), and `setOption(session, "device", value, pack?)` checks against them (R-DEV-011.C11, #168) |

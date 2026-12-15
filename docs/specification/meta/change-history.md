@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.10 | 2026-12-14 | `CLI.1`, `PACK.1`, `REND.2` | As built (#168): R-DEV-011 C2 (the watch's title under the time), C10 (the examples' ids with the swiftui- prefix), C11 (the places named), C12 darkForms, C13 formVariants, C14 .verticalPage, TC-1 and TC-2 name the watch's tests; R-PACK-002.C1 reads darkForms and formVariants; R-CLI-006.C1 packs --json gives devices |
 | 0.25.9 | 2026-12-14 | `WEB.5` | As built (#167): R-TOOL-011 C15 added — the canvas measures a frame's width as laid out at 100 %, whatever the zoom, so a fitted view stays fitted |
 | 0.25.8 | 2026-12-14 | `PACK.5` | As built (#162): R-PACK-031 C12 rewritten, C13 added — the picture filter keeps the tone for evenly and unevenly spaced levels and draws a level unmixed |
 | 0.25.7 | 2026-12-14 | `REND.1` | The children of a Group stand as the stack's own children (#161) |

@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.159
+impl_version: 0.3.161
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -10,7 +10,7 @@ page_id: IMPL.PACKS
 
 Realizes **A-PACK-1** (registry) and **A-PACK-2** (built-in packs); requirements R-PACK-001 –
 R-PACK-009, R-PACK-014, R-PACK-015, R-PACK-018 (C8 here, the rest in the builds), R-PACK-031 (the pack
-data and stylesheets; the renderer's part is in [Rendering](render.md)), R-DEV-009 and R-DEV-010.
+data and stylesheets; the renderer's part is in [Rendering](render.md)), R-DEV-009, R-DEV-010 and R-DEV-011 (the watch form).
 
 ## `PackRegistry` — `packs/__init__.py`
 
@@ -110,6 +110,46 @@ the sidebar. `TabView(.sidebarAdaptable)` floats its sidebar the same way. Toolb
 one glass capsule, icon-only buttons (the label hidden when the button has an icon). `Form` defaults
 to `.automatic`: on `desktop` and `wide` frames the `.columns` rules apply to it (the selectors read
 `:is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"])`).
+
+## The Apple Watch form — `shared/packs/{base,swiftui,_partials}` (R-DEV-011)
+
+`swiftui`'s `sizes` adds `watch` (208 × 248), `vision` (1280 × 720) and `tv` (1920 × 1080), its `chrome` maps them
+to `watchos`, `visionos` and `tvos`; only the watch is drawn so far, the other two render without chrome in the iOS
+style until #169 and #170. `Pack.forms()` (both variants) gives the default forms, then the pack's own `sizes`
+keys; the unknown-device warning, `--device`'s help, `packs --json`, the Reference pages and JSON
+(`tools/gen_reference.py`: a "Device forms" line, a `devices` array), the gallery's facts and the inspector's
+Device choices all read it.
+
+Two `pack.json` keys, read by both registries: `darkForms` (a list; a child without it takes its parent's) makes
+`token_css`/`tokenCss` write `.mkd-pack-<id> .mkd-frame[data-device="<form>"]{color-scheme:dark; <dark tokens>}`
+after the dark rule, so the frame is dark in either appearance; `formVariants` (`{form: {element: {written:
+drawn}}}`, merged per form over the parent's) is read by `Pack.form_variant(device, element, variant)`, which the
+renderer calls with `renderer.device` (set by the figure assembler). `select` in `roles/controls` uses it: a Picker
+of style `.menu`/`.automatic` at `watch` is drawn as the wheel, with `data-variant="wheel"` and a
+`.mkd-wheel__label` holding its label; an unmapped wheel's markup is unchanged.
+
+Chrome (`render/chrome`, `watchos`): `.mkd-chrome--status` holds `.mkd-chrome__title` (the navigation title,
+`watch_title`/`watchTitle`: the root `NavigationStack`'s, or the first tab's) and `.mkd-chrome__time` (10:09); then
+`.mkd-chrome--case` (`aria-hidden`) holds `.mkd-chrome__crown` and `.mkd-chrome__button`. Base `pack.css` draws
+the frame black with 46-pixel corners and the case as a `box-shadow`, the crown and button absolute beyond the
+frame's right edge, its margins (22/36/22/28 px) and `--u` (from the width plus 64) keeping them inside the cell;
+the status corner is absolute over the screen (time trailing, the title under it in the accent colour) and the
+screen's top padding is 34 points, 52 with a title.
+
+`swiftui/pack.css`, the "watchOS" block at the end, scoped `.mkd-frame[data-device="watch"]` (with
+`:not(#mkd-watch)` to outweigh the iOS rules' `:is()` chains): the SF Compact stack and the HIG's watchOS type
+sizes at the 46 mm default (xLarge); list and form rows as separate 22-point platters on `#222223`, 6 points apart,
+no separators; a full-width 50-point capsule Button; a Toggle platter with its 42 × 26 switch, green when on; the
+wheel framed in green (88 points) with its label as a green tag on the frame's top edge, the row around it
+without a platter; `TabView` `.verticalPage` (a new variant) as pages with the dot indicator at the trailing edge
+beside the crown, the selected dot a 5 × 12 capsule.
+
+`_partials/apple-system.css` draws the watch's own elements (`swiftui`, `pack.json`): `WatchFace` (a 208 × 248
+black face; at the watch's root it fills the screen and hides the status corner, its time at the top trailing
+corner), `Complication` (`circular` 54-point discs, `rectangular` full-width, `corner` placed in the face's
+corners by `:nth-child(n of [data-variant="corner"])`, `inline` at the top leading corner) in the face's accent
+`--mkd-face-accent`, and `SmartStack` (platters stacked). Examples: `shared/patterns/swiftui-watch-face` and
+`swiftui-watch-workout`.
 
 ## The macOS menu bar — `shared/packs/base/pack.css` (R-DEV-009)
 
@@ -1493,3 +1533,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.156 | 2026-12-14 | `swiftui`: a stepper and a title too wide for their card stay inside it; `wince`: the room beside the command bar's names gives way and a button ends in an ellipsis; `win95`: a desktop icon's wider name (#159) |
 | 0.3.157 | 2026-12-14 | Thin lines drawn as their code says (R-REND-014.C9): the paint pictures of `mac-classic`, `geos`, `gsos`, `amiga`, `win31`, `win95`, `winxp` and the `macos9` movie; the page dots of `swiftui-ipad-desktop` 7 points instead of 8 (#160) |
 | 0.3.159 | 2026-12-14 | Pictures in every dithering pack keep their tone, evenly spaced levels or not; `win95`'s silver drawn as `#c0c0c0` (#162) |
+| 0.3.161 | 2026-12-14 | `swiftui`: the `watch`, `vision` and `tv` sizes and chrome kinds; the watch form, its chrome, `WatchFace`, `Complication`, `SmartStack`, `darkForms` and `formVariants` (R-DEV-011, #168) |

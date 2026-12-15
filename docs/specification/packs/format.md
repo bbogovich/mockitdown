@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.25.5
+spec_version: 0.25.10
 status: draft
 updated: 2026-12-14
 page_id: PACK.1
@@ -66,7 +66,7 @@ one keeps its own, and `base` has none (C1, C11).
 
 | | Statement |
 |---|---|
-| C1 | The pack registry MUST read these `pack.json` keys, all optional except as stated: `id` (default: the directory name), `name` (default: the id), `framework`, `version`, `extends`, `modules`, `device`, `chrome`, `tokens`, `elements`, `modifiers`, `fonts`, `sizes`, `icons`, `hidden` (R-PACK-010), `attrs` (R-PACK-011), `glyphs` and `period` (R-PACK-031), `trademarks` (R-PACK-008.C11); other keys MUST be ignored. |
+| C1 | The pack registry MUST read these `pack.json` keys, all optional except as stated: `id` (default: the directory name), `name` (default: the id), `framework`, `version`, `extends`, `modules`, `device`, `chrome`, `tokens`, `elements`, `modifiers`, `fonts`, `sizes`, `icons`, `hidden` (R-PACK-010), `attrs` (R-PACK-011), `glyphs` and `period` (R-PACK-031), `trademarks` (R-PACK-008.C11), `darkForms` and `formVariants` (R-DEV-011.C12, C13); other keys MUST be ignored. |
 | C11 | A pack that declares no `trademarks` notice MUST take its parent's, and a root pack without one MUST have none. |
 | C2 | `modules` MUST be a list of module names that `import <Module>` accepts to select the pack. |
 | C3 | `device` MUST be the pack's default device form (default: the parent's, and `desktop` for a root pack). |
@@ -1481,6 +1481,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |
 | 0.25.5 | 2026-12-14 | as built (#159): a stepper and a title too wide for their card stay inside it, in fonts wider than San Francisco (C15, C16); as built (#159): a desktop icon's name wider than its icon hangs over both sides (C26) |
 | 0.25.1 | 2026-12-14 | TC-1 verifies C43 (SRC-31) |
 | 0.25.0 | 2026-12-14 | the packs of the roadmap page (SRC-31): C43 new ships and places them; C9, C12 and C13 name them |
@@ -1554,6 +1555,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.5 | 2026-12-14 | as built (#159): a stepper and a title too wide for their card stay inside it, in fonts wider than San Francisco (C15, C16); as built (#159): a desktop icon's name wider than its icon hangs over both sides (C26) |
 | 0.25.1 | 2026-12-14 | TC-1 verifies C43 (SRC-31) |
 | 0.25.0 | 2026-12-14 | the packs of the roadmap page (SRC-31): C43 new ships and places them; C9, C12 and C13 name them |
 | 0.24.6 | 2026-12-14 | recorded gap (audit 2026-12-14): per-pack clauses C14 to C42 |
