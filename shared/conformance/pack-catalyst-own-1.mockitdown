@@ -1,0 +1,32 @@
+// catalyst own elements: NSToolbar, UIAction, UIActivityIndicatorView, UIAlertController, UIBarButtonItem, UIButton, UICollectionView, UICollectionViewCell, UIColorWell, UIDatePicker, UIImageView, UILabel
+VStack(alignment: .leading, spacing: 12) {
+  NSToolbar {
+  UIBarButtonItem("Sidebar", systemImage: "sidebar.left")
+  UILabel("Recipes").bold()
+  Spacer()
+  UIBarButtonItem("Add", systemImage: "plus")
+}
+.frame(width: 360)
+  UIMenu("Edit", open: true) {
+  UIAction("Duplicate", systemImage: "plus.square.on.square", shortcut: "⌘D")
+}
+  UIActivityIndicatorView()
+  UIAlertController("Delete this recipe?", message: "It will be removed from all your devices.") {
+  Button("Cancel", role: .cancel)
+  Button("Delete", role: .destructive)
+}
+  UIBarButtonItem("Share", systemImage: "square.and.arrow.up")
+  UIButton("Save")
+  UICollectionView(columns: 3) {
+  UICollectionViewCell("Breads", systemImage: "birthday.cake")
+  UICollectionViewCell("Soups", systemImage: "cup.and.saucer")
+  UICollectionViewCell("Salads", systemImage: "leaf")
+}
+.frame(width: 360)
+  UICollectionViewCell("Salads", systemImage: "leaf").frame(width: 120)
+  UIColorWell(.orange)
+  UIDatePicker("Cook on", selection: "2026-12-18")
+  UIImageView(systemName: "fork.knife").font(.largeTitle)
+  UILabel("Serves four")
+}
+.padding()

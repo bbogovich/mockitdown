@@ -50,6 +50,13 @@ test("pack selection by import, by @Screen and by option, with diagnostics", () 
     "warning [pack] 2:1 import FluentUI selects pack 'fluent', but 'swiftui' is already selected; the first import wins",
     "warning [pack] 3:1 import Nope names no known pack",
   ]);
+  // UIKit is neutral beside a pack's import and selects catalyst alone (R-EVAL-011.C3, R-PACK-041.C1)
+  for (const src of ["import UIKit\nimport SwiftUI\nText(\"x\")", "import SwiftUI\nimport UIKit\nText(\"x\")"]) {
+    assert.equal(core.evaluate(src).screen!.pack.id, "swiftui");
+    assert.deepEqual(text(src).diags, []);
+  }
+  assert.equal(core.evaluate("import Foundation\nimport UIKit\nText(\"x\")").screen!.pack.id, "catalyst");
+  assert.equal(core.evaluate('import UIKit\n@Screen(pack: "swiftui")\nText("x")').screen!.pack.id, "swiftui");
   const r = core.evaluate('Text("x")', { pack: "no-such" });
   assert.equal(r.screen!.pack.id, "base");
   assert.match(r.diagnostics.items[0].message, /^unknown pack 'no-such'; known packs: amiga, android, /);

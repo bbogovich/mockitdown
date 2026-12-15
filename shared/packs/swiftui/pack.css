@@ -43,8 +43,10 @@
    (which re-declare every token per appearance) do not override it. */
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"]) > :is(.mkd-screen),
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"]) > :is(.mkd-chrome),
+.mkd-pack-swiftui .mkd-frame:is([data-device="desktop"]) > .mkd-window > :is(.mkd-screen, .mkd-chrome),
 .mkd-pack-swiftui .mkd-frame:is([data-device="wide"]) > :is(.mkd-screen),
-.mkd-pack-swiftui .mkd-frame:is([data-device="wide"]) > :is(.mkd-chrome) {
+.mkd-pack-swiftui .mkd-frame:is([data-device="wide"]) > :is(.mkd-chrome),
+.mkd-pack-swiftui .mkd-frame:is([data-device="wide"]) > .mkd-window > :is(.mkd-screen, .mkd-chrome) {
   --mkd-bg: var(--mkd-mac-window);
   --mkd-font-size: 13px;
   --mkd-line-height: 1.25;
@@ -1614,12 +1616,13 @@
 .mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > .mkd-stepper > .mkd-stepper__value { grid-column: 2; grid-row: 1; justify-self: start; width: 48px; height: 26px; padding: 0 7px; border-radius: 6px; line-height: 26px; color: var(--mkd-fg); background: var(--mkd-field-bg); box-shadow: inset 0 0 0 1px var(--mkd-field-border); }
 .mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > .mkd-stepper > .mkd-stepper__buttons { grid-column: 2; grid-row: 1; justify-self: start; margin-left: 54px; }
 .mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > .mkd-stepper:not(:has(> .mkd-stepper__value)) > .mkd-stepper__buttons { margin-left: 0; }
-/* a toggle in the columns form is a checkbox followed by its label, in the controls column */
+/* a toggle in the columns form is a checkbox followed by its label, in the controls column; in Mac Catalyst's Mac
+   idiom (data-idiom="mac", R-PACK-041.C3) every toggle is a check box */
 .mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > .mkd-toggle { grid-column: 2; flex-direction: row-reverse; justify-content: flex-end; gap: 7px; }
-.mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-toggle__track { width: 16px; height: 16px; border-radius: 4px; background: var(--mkd-mac-control); box-shadow: inset 0 0 0 1px var(--mkd-field-border); }
-.mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-toggle__thumb { display: none; }
-.mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-accent); box-shadow: none; }
-.mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-toggle[data-on="true"] .mkd-toggle__track::after { content: ""; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"], .mkd-frame[data-idiom="mac"]) .mkd-toggle__track { width: 16px; height: 16px; border-radius: 4px; background: var(--mkd-mac-control); box-shadow: inset 0 0 0 1px var(--mkd-field-border); }
+.mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"], .mkd-frame[data-idiom="mac"]) .mkd-toggle__thumb { display: none; }
+.mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"], .mkd-frame[data-idiom="mac"]) .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-accent); box-shadow: none; }
+.mkd-pack-swiftui :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"], .mkd-frame[data-idiom="mac"]) .mkd-toggle[data-on="true"] .mkd-toggle__track::after { content: ""; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .mkd-pack-swiftui .mkd-frame:has(> .mkd-screen > .mkd-form[data-variant="columns"]),
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]):has(> .mkd-screen > .mkd-form[data-variant="automatic"]),
 .mkd-pack-swiftui .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-navstack:has(> .mkd-navstack__content > .mkd-form[data-variant="automatic"]) { --mkd-bg: var(--mkd-mac-window); }

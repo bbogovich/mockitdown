@@ -1,0 +1,56 @@
+// catalyst: Mac Catalyst, Mac idiom: a recipes app with its sidebar, the desserts and a recipe at 100 % with the Mac's controls and the unified toolbar (the gallery example catalyst-mac-idiom)
+// A recipes app built with Mac Catalyst in the Mac idiom (Optimize Interface for Mac): the sidebar, the list of
+// desserts and the recipe at 100 %, with the Mac's controls — a stepper, a pop-up button, check boxes and a push
+// button — and the navigation bars' titles and items in the unified toolbar (NSToolbar). Content is invented.
+import UIKit
+@Screen(title: "Pantry")
+
+NSToolbar()
+UISplitViewController {
+  UITableView(selection: "Desserts") {
+    Section("Library") {
+      Label("All Recipes", systemImage: "book")
+      Label("Favourites", systemImage: "star")
+      Label("Recently Cooked", systemImage: "clock")
+    }
+    Section("Courses") {
+      Label("Breads", systemImage: "birthday.cake")
+      Label("Soups", systemImage: "cup.and.saucer")
+      Label("Salads", systemImage: "leaf")
+      Label("Desserts", systemImage: "fork.knife")
+    }
+  }
+  .variant(.sidebar)
+  .navigationTitle("Pantry")
+} content: {
+  UITableView(selection: "Lemon Tart") {
+    UITableViewCell("Lemon Tart", detailText: "1 h 20 min · serves 8")
+    UITableViewCell("Plum Galette", detailText: "1 h · serves 6")
+    UITableViewCell("Hazelnut Cake", detailText: "1 h 10 min · serves 10")
+    UITableViewCell("Rice Pudding", detailText: "45 min · serves 4")
+    UITableViewCell("Baked Apples", detailText: "40 min · serves 4")
+  }
+  .navigationTitle("Desserts")
+} detail: {
+  Form {
+    Section("Lemon Tart") {
+      UILabel("A crisp shortcrust filled with a set lemon custard, baked low and slow.")
+      UIStepper("Servings", value: 8)
+      UIPickerView("Oven", selection: "Fan 160 °C") {
+        Text("Fan 160 °C")
+        Text("Conventional 180 °C")
+      }
+      UISwitch("Show nutrition facts", isOn: true)
+      UISwitch("Remind me to chill the dough", isOn: false)
+    }
+    Section("Ingredients") {
+      UILabel("250 g flour · 125 g butter · 4 lemons · 4 eggs · 150 g sugar")
+    }
+    UIButton("Add to Shopping List")
+  }
+  .navigationTitle("Lemon Tart")
+  .toolbar {
+    UIBarButtonItem("Favourite", systemImage: "star")
+    UIBarButtonItem("Share", systemImage: "square.and.arrow.up")
+  }
+}

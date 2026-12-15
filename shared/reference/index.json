@@ -17,6 +17,7 @@
    "packs": [
     "fluent",
     "appkit-classic",
+    "catalyst",
     "gtk",
     "qt",
     "avalonia",

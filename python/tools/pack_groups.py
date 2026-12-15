@@ -12,7 +12,7 @@ TOOLKIT, MODERN_SYSTEM, PERIOD_SYSTEM = "toolkit", "modern system", "period syst
 #: Alternative wireframe looks of the core vocabulary, listed after Core.
 WIREFRAME = ("sketch",)
 
-_DESKTOP = {"fluent": MODERN_SYSTEM, "appkit-classic": MODERN_SYSTEM, "gtk": MODERN_SYSTEM, "qt": TOOLKIT, "avalonia": TOOLKIT,
+_DESKTOP = {"fluent": MODERN_SYSTEM, "appkit-classic": MODERN_SYSTEM, "catalyst": TOOLKIT, "gtk": MODERN_SYSTEM, "qt": TOOLKIT, "avalonia": TOOLKIT,
             "kde-plasma": MODERN_SYSTEM}
 
 #: UI toolkits and design systems of the web.

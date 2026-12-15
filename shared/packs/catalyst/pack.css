@@ -1,0 +1,45 @@
+/* mockitdown pack: Mac Catalyst, UIKit apps on macOS 26 (R-PACK-041).
+ *
+ * The pack extends swiftui, whose stylesheet is loaded first and applies to its figures too (they carry both
+ * classes): the window, the macOS 26 chrome, the Mac controls of the desktop form and the iPad controls of the tablet
+ * form are all swiftui's. A screen is drawn in an idiom (data-idiom on the frame): the Mac idiom as swiftui's desktop
+ * form (data-device="desktop"), where swiftui's check box rules also take every toggle; the iPad idiom as its tablet
+ * form (data-device="tablet") scaled to 77 %, as Apple scales an iPad app on the Mac. This file adds only what
+ * neither form draws: the scale, the Mac idiom's toggle order and UIKit's own controls.
+ */
+
+/* ---------- the iPad idiom: the window's content at 77 % (17-point body text at 13.09 points) ---------- */
+.mkd-pack-catalyst .mkd-frame[data-idiom="pad"] > .mkd-screen,
+.mkd-pack-catalyst .mkd-frame[data-idiom="pad"] > .mkd-window > .mkd-screen { zoom: 0.77; }
+/* the titles the unified toolbar draws stay at the Mac's 15 points once scaled */
+.mkd-pack-catalyst .mkd-frame[data-idiom="pad"] .mkd-split > .mkd-split__col > .mkd-split__header .mkd-split__title { font-size: 19.5px; }
+
+/* a tab bar controller's bar drawn in the content at fit, centred on the top edge in either idiom */
+.mkd-pack-catalyst .mkd-frame[data-fit="true"] .mkd-tabs[data-placement="bottom"] > .mkd-tabs__bar { order: 0; align-self: center; transform: none; }
+
+/* ---------- the Mac idiom: a check box before its label (UISwitch, Toggle) ---------- */
+.mkd-pack-catalyst .mkd-frame[data-idiom="mac"] .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 7px; }
+.mkd-pack-catalyst .mkd-frame[data-idiom="mac"] .mkd-toggle__track { flex: none; }
+
+/* ---------- UIPageControl: a dot per page, the current one filled ---------- */
+.mkd-pack-catalyst .mkd-pagination[data-el="UIPageControl"] { gap: 9px; padding: 6px 10px; }
+.mkd-pack-catalyst .mkd-pagination[data-el="UIPageControl"] .mkd-pagination__item { min-width: 0; width: 7px; height: 7px; padding: 0; border-radius: 50%; background: var(--mkd-fg-3); font-size: 0; }
+.mkd-pack-catalyst .mkd-pagination[data-el="UIPageControl"] .mkd-pagination__item[aria-current="page"] { background: var(--mkd-fg); }
+.mkd-pack-catalyst .mkd-pagination[data-el="UIPageControl"] .mkd-pagination__item[data-nav] { display: none; }
+
+/* ---------- UICollectionViewCell: a rounded tile, its symbol above its title ---------- */
+.mkd-pack-catalyst .mkd-card[data-el="UICollectionViewCell"] { min-height: 92px; border: 0; border-radius: 12px; background: var(--mkd-surface-2); box-shadow: none; }
+.mkd-pack-catalyst .mkd-card[data-el="UICollectionViewCell"] > .mkd-card__header { flex-direction: column; align-items: flex-start; gap: 18px; padding: 12px; }
+.mkd-pack-catalyst .mkd-card[data-el="UICollectionViewCell"] .mkd-card__icon { color: var(--mkd-accent); }
+.mkd-pack-catalyst .mkd-card[data-el="UICollectionViewCell"] .mkd-card__icon .mkd-icon { width: 24px; height: 24px; }
+.mkd-pack-catalyst .mkd-card[data-el="UICollectionViewCell"] .mkd-card__title { font-weight: 600; }
+
+/* ---------- UITextView: the text in a bordered box ---------- */
+.mkd-pack-catalyst .mkd-textfield[data-el="UITextView"] { align-items: flex-start; padding: 6px 8px; border-radius: 6px; background: var(--mkd-field-bg); box-shadow: inset 0 0 0 1px var(--mkd-field-border); }
+
+/* ---------- UIColorWell: the colour in a disc inside the colour ring ---------- */
+.mkd-pack-catalyst .mkd-color[data-el="UIColorWell"] { position: relative; z-index: 0; flex: none; width: 22px; height: 22px; margin: 5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--mkd-bg); }
+.mkd-pack-catalyst .mkd-color[data-el="UIColorWell"]::before { content: ""; position: absolute; inset: -5px; z-index: -1; border-radius: 50%; background: conic-gradient(#ff3b30, #ffcc00, #34c759, #5ac8fa, #007aff, #af52de, #ff3b30); }
+
+/* ---------- NSToolbar on its own: the unified toolbar's row of plain items ---------- */
+.mkd-pack-catalyst .mkd-hstack[data-el="NSToolbar"] { align-items: center; gap: 10px; min-height: 52px; padding: 0 12px; border-bottom: 1px solid var(--mkd-divider); }

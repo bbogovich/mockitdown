@@ -106,6 +106,11 @@ export class Renderer {
       this.diags.error(`pack ${pyRepr(this.pack.id)}: element ${pyRepr(v.name)} has unknown role ${pyRepr(v.role)}`, v.loc, "role");
       handler = ROLES.unknown;
     }
+    const names = this.pack.variant_names.get(v.name);
+    if (names) { // the framework's name of a style the parent pack draws under another (R-PACK-041.C4)
+      const written = name(v.attrs.get("variant", null));
+      if (names.has(written)) v.attrs.set("variant", names.get(written)!);
+    }
     const savedMenu = this.inMenu;
     let out = handler.call(this, v);
     this.inMenu = savedMenu;

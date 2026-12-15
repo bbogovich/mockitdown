@@ -94,11 +94,16 @@ class Evaluator:
 
     def _select_pack(self, module: A.Module, meta: dict) -> Pack:
         chosen: str | None = None
+        fallback: str | None = None
         for imp in module.imports:
             if imp.module is None:
                 continue
             pid = self.registry.for_module(imp.module)
-            if pid:
+            if pid and imp.module in vocabulary.NEUTRAL_MODULES:
+                # A neutral module a pack declares (UIKit: catalyst) selects it only when no other import or
+                # directive selects a pack, and never warns (R-EVAL-011.C3).
+                fallback = fallback or pid
+            elif pid:
                 if chosen and chosen != pid:
                     self.diags.warning(f"import {imp.module} selects pack {pid!r}, but {chosen!r} is already "
                                        "selected; the first import wins", imp.loc, "pack")
@@ -108,6 +113,7 @@ class Evaluator:
                 self.diags.warning(f"import {imp.module} names no known pack", imp.loc, "pack")
         if not chosen and isinstance(meta.get("pack"), str):
             chosen = str(meta["pack"])
+        chosen = chosen or fallback
         pid = self.pack_override or chosen or self.default_pack
         try:
             return self.registry.get(pid)

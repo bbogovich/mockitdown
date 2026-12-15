@@ -83,6 +83,11 @@ class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
         if handler is None:
             self.diags.error(f"pack {self.pack.id!r}: element {v.name!r} has unknown role {v.role!r}", v.loc, "role")
             handler = self.r_unknown
+        names = self.pack.variant_names.get(v.name)
+        if names:  # the framework's name of a style the parent pack draws under another (R-PACK-041.C4)
+            written = _name(v.attrs.get("variant"))
+            if written in names:
+                v.attrs["variant"] = names[written]
         saved_menu = self.in_menu
         out = handler(v)
         self.in_menu = saved_menu

@@ -106,6 +106,14 @@ export class Pack {
   dark_forms: readonly string[] = [];
   /** Device form → element name → variant → the variant drawn at that form (R-DEV-011.C5). */
   form_variants: Map<string, Map<string, Map<string, string>>> = new Map();
+  /** Element name → variant as written → variant drawn (R-PACK-041.C4). */
+  variant_names: Map<string, Map<string, string>> = new Map();
+  /** Idiom → the device form a screen in that idiom is drawn as (R-PACK-041.C2). */
+  idioms: Map<string, string> = new Map();
+  /** The idiom a screen is drawn in unless its root view names another; "" for a pack without idioms. */
+  idiom = "";
+  /** The element that, first in a screen, gives the window a unified toolbar (R-PACK-041.C5); "" for none. */
+  window_toolbar = "";
   /** Icon name → built-in glyph name, consulted before the global aliases. */
   icons: PyDict<Value> = new PyDict();
   /** Argument label → canonical attribute name, applied to every element's labelled arguments. */
@@ -333,6 +341,10 @@ export class PackRegistry {
     pack.fonts = dict(raw.get("fonts", new PyDict()));
     pack.sizes = new Map(parent ? parent.sizes : []);
     for (const [k, v] of dict(raw.get("sizes", new PyDict())).items()) {
+      if (v === null) {
+        pack.sizes.delete(String(k)); // null drops a form the parent offers as its own
+        continue;
+      }
       const pair = list(v);
       pack.sizes.set(String(k), [pyInt(pair[0]), pyInt(pair[1])]);
     }
@@ -346,6 +358,16 @@ export class PackRegistry {
       }
       pack.form_variants.set(String(f), byElement);
     }
+    pack.variant_names = new Map(parent ? parent.variant_names : []);
+    for (const [e, m] of dict(raw.get("variantNames", new PyDict())).items()) {
+      pack.variant_names.set(String(e), new Map(dict(m).items().map(([a, b]) => [String(a), String(b)] as [string, string])));
+    }
+    pack.idioms = new Map(parent ? parent.idioms : []);
+    for (const [k, v] of dict(raw.get("idioms", new PyDict())).items()) pack.idioms.set(String(k), String(v));
+    const idiom = raw.get("idiom", "");
+    pack.idiom = idiom ? String(idiom) : (parent ? parent.idiom : "");
+    const windowToolbar = raw.get("windowToolbar", "");
+    pack.window_toolbar = windowToolbar ? String(windowToolbar) : (parent ? parent.window_toolbar : "");
     pack.icons = merge(parent?.icons, "icons");
     pack.attrs = merge(parent?.attrs, "attrs");
     pack.glyphs = merge(parent?.glyphs, "glyphs");

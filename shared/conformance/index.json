@@ -589,6 +589,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-catalyst",
+      "area": "pack"
+    },
+    {
       "name": "pack-cde",
       "area": "pack"
     },
@@ -1098,6 +1102,18 @@
     },
     {
       "name": "pack-carbon-own-13",
+      "area": "pack"
+    },
+    {
+      "name": "pack-catalyst-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-catalyst-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-catalyst-own-3",
       "area": "pack"
     },
     {
@@ -2235,6 +2251,14 @@
     {
       "name": "appkit-desktop",
       "area": "appkit"
+    },
+    {
+      "name": "catalyst-mac-idiom",
+      "area": "catalyst"
+    },
+    {
+      "name": "catalyst-ipad-idiom",
+      "area": "catalyst"
     },
     {
       "name": "appearance-light",

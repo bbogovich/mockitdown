@@ -175,6 +175,35 @@ class PackJsonKeyTests(PackDirTest):
         self.assertEqual(reg.get("base").device, "desktop")                                 # a root pack
         self.assertEqual(reg.get("child2").device, "phone")                                 # the parent's
 
+    def test_idioms_variant_names_and_window_toolbar(self):  # TC-1 (C9, C12, C13, C14)
+        self.pack("mid", {"extends": "swiftui", "sizes": {"watch": None}, "idioms": {"mac": "desktop", "pad": "tablet"},
+                          "idiom": "mac", "windowToolbar": "Bar", "modifiers": {"idiomIs": {"attr": "idiom"}},
+                          "variantNames": {"Btn": {"filled": "borderedProminent"}},
+                          "elements": {"Btn": {"role": "button", "params": ["title"]}, "Bar": {"role": "hstack"}}})
+        self.pack("kid", {"extends": "mid", "variantNames": {"Btn": {"gray": "bordered"}}})
+        reg = PackRegistry((self.dir,))
+        mid, kid = reg.get("mid"), reg.get("kid")
+        self.assertNotIn("watch", mid.sizes)                                                # C9: null drops a form
+        self.assertIn("vision", mid.sizes)
+        self.assertEqual((kid.idioms, kid.idiom, kid.window_toolbar),
+                         ({"mac": "desktop", "pad": "tablet"}, "mac", "Bar"))               # C12, C14 inherited
+        self.assertEqual(kid.variant_names["Btn"], {"gray": "bordered"})                     # C13: replaced per element
+        self.assertEqual(mid.variant_names["Btn"], {"filled": "borderedProminent"})
+        opts = RenderOptions(pack="kid", pack_paths=(self.dir,), device="desktop")
+        btn = render('Btn("Go").buttonStyle(.filled)', RenderOptions(pack="mid", pack_paths=(self.dir,))).html
+        self.assertIn('data-variant="borderedProminent"', btn)                              # C13
+        screen = 'NavigationStack { Text("x").navigationTitle("T") }'
+        mac, pad = render(screen, opts).html, render(screen + "\n.idiomIs(.pad)", opts).html
+        self.assertIn('data-idiom="mac"', mac)                                              # C12
+        self.assertIn('data-device="desktop"', mac)
+        self.assertIn('data-idiom="pad"', pad)
+        self.assertIn('data-device="tablet"', pad)
+        self.assertNotIn("data-titlebar", mac)                                              # C14: without Bar
+        self.assertIn('data-titlebar="unified"', render("Bar()\n" + screen, opts).html)    # C14: with it
+        odd = render(screen + "\n.idiomIs(.car)", opts)
+        self.assertIn('data-idiom="mac"', odd.html)
+        self.assertTrue(any(d.code == "modifier" and "unknown idiom 'car'" in d.message for d in odd.diagnostics))
+
     def test_modules_select_the_pack(self):  # TC-1 (C2)
         self.pack("acme", {"modules": ["AcmeKit"]})
         r = render('import AcmeKit\nText("x")', RenderOptions(pack_paths=(self.dir,)))

@@ -20,6 +20,7 @@
 import type { Diagnostics } from "../diagnostics.js";
 import { walk, type Screen, type View } from "../model.js";
 import { DEVICES, parseBool, type RenderOptions } from "../options.js";
+import type { Pack } from "../packs/registry.js";
 import { sha1Hex } from "../sha1.js";
 import { intStr, pyBool, pyRepr, pyStr, strRepr, strTitle } from "../values.js";
 import * as chromeMod from "./chrome.js";
@@ -82,6 +83,42 @@ export function titlebarMode(views: readonly View[], renderer: Renderer): string
  * The navigation title watchOS chrome draws under the time (R-DEV-011.C2): the root NavigationStack's,
  * or that of the first page of a root TabView; "" when there is none.
  */
+/**
+ * The views drawn in the window, and whether the macOS title bar may unify with the root's toolbar row.
+ *
+ * A pack naming a `windowToolbar` element (R-PACK-041.C5) unifies the title bar only when the screen's first view
+ * is that element, which the title bar consumes; the views after it are the window's. Every other pack draws every
+ * view and lets the root decide (R-DEV-010.C2).
+ */
+export function windowViews(screen: Screen, chrome: string, diags: Diagnostics): [View[], boolean] {
+  const views = [...screen.views];
+  const toolbarName = screen.pack.window_toolbar;
+  if (!toolbarName || chrome !== "macos") return [views, true];
+  if (views.length > 1 && views[0].name === toolbarName) {
+    if (views[0].children.length) {
+      diags.warning(`${toolbarName} takes its items from the navigation bar's .toolbar; its content is ignored`,
+        views[0].loc, "chrome");
+    }
+    return [views.slice(1), true];
+  }
+  return [views, false];
+}
+
+/**
+ * The idiom the screen is drawn in (R-PACK-041.C2): the root view's `idiom` attribute when the pack draws that
+ * idiom, else the pack's default; "" for a pack without idioms.
+ */
+export function screenIdiom(views: readonly View[], pack: Pack, diags: Diagnostics): string {
+  if (!pack.idioms.size) return "";
+  const value = views.length ? views[0].attrs.get("idiom", null) : null;
+  if (value === null || value === undefined) return pack.idiom;
+  const idiom = name(value);
+  if (pack.idioms.has(idiom)) return idiom;
+  diags.warning(`unknown idiom ${strRepr(idiom)} (known: ${[...pack.idioms.keys()].join(", ")}); using ${pack.idiom}`,
+    views[0].loc, "modifier");
+  return pack.idiom;
+}
+
 export function watchTitle(views: readonly View[], renderer: Renderer): string {
   let v: View | null = views.length ? views[0] : null;
   while (v !== null && (v.role === "tabs" || v.role === "tab")) v = v.children.length ? v.children[0] : null;
@@ -151,8 +188,13 @@ export function renderScreen(screen: Screen, renderer: Renderer, opts: RenderOpt
   }
 
   renderer.anchorPrefix = anchorPrefix(pack.id, source);
-  renderer.device = device;
-  const mode = chromeKind === "macos" ? titlebarMode(screen.views, renderer) : "";
+  const [views, unified] = windowViews(screen, chromeKind, diags);
+  const idiom = screenIdiom(views, pack, diags);
+  // A screen is drawn as its idiom's form inside the device's frame (R-PACK-041.C2).
+  const drawn = idiom ? pack.idioms.get(idiom) ?? device : device;
+  renderer.device = drawn;
+  const mode = chromeKind === "macos" && unified ? titlebarMode(views, renderer) : "";
+  if (idiom) windowAttr += ` data-idiom="${esc(idiom)}"`;
   if (mode) windowAttr += ` data-titlebar="${mode}"`;
   if (menubar) windowAttr += ' data-menubar="true"';
   // The menu bar, then the title bar's toolbar are rendered before the body, in document order (anchors
@@ -161,11 +203,11 @@ export function renderScreen(screen: Screen, renderer: Renderer, opts: RenderOpt
   if (menubar) {
     const appMeta = screen.meta.get("app", null);
     const app = opts.app || (pyBool(appMeta) ? metaText(appMeta) : "") || title || "App";
-    bar = menubarMod.render(screen.views, renderer, app, menuTitle, diags);
+    bar = menubarMod.render(views, renderer, app, menuTitle, diags);
   }
-  let toolbar: readonly [string, string, string] | null = mode === "toolbar" ? titleToolbar(screen.views, renderer) : null;
-  if (chromeKind === "watchos") toolbar = [watchTitle(screen.views, renderer), "", ""];
-  const body = renderer.views(screen.views);
+  let toolbar: readonly [string, string, string] | null = mode === "toolbar" ? titleToolbar(views, renderer) : null;
+  if (chromeKind === "watchos") toolbar = [watchTitle(views, renderer), "", ""];
+  const body = renderer.views(views);
   const overlays = renderer.overlays.join("");
   const screenHtml = `<div class="mkd-screen">${body}${overlays}</div>`;
   let frameInner = chromeMod.top(chromeKind, title, url, { windowed, toolbar }) + screenHtml + chromeMod.bottom(chromeKind);
@@ -180,14 +222,17 @@ export function renderScreen(screen: Screen, renderer: Renderer, opts: RenderOpt
   const cells = modes.map((mode) => {
     const label = appearance === "both" ? `<div class="mkd-cell__label">${strTitle(mode)}</div>` : "";
     return `<div class="mkd-cell"><div class="mkd-frame" data-appearance="${mode}" `
-      + `data-device="${esc(device)}" data-chrome="${esc(chromeKind)}"${windowAttr}${dims}>${frameInner}</div>${label}</div>`;
+      + `data-device="${esc(drawn)}" data-chrome="${esc(chromeKind)}"${windowAttr}${dims}>${frameInner}</div>${label}</div>`;
   });
   let caption = "";
   if (opts.caption && (title || sid)) caption = `<div class="mkd-caption">${esc([sid, title].filter((x) => x).join(" · "))}</div>`;
   const table = opts.elements ? elementsTable(screen) : "";
   const aria = ` aria-label="${esc(title || sid || pack.name + " mockup")}"`;
   const [periodAttrs, filters] = figureParts(pack.id, pack.period, modes);
-  return `<div class="mkd-figure mkd-pack-${esc(pack.id)}" role="figure"${aria} data-pack="${esc(pack.id)}" `
+  // The class of every pack in the lineage below base, root first, so each one's stylesheet applies (R-PACK-003.C7).
+  const lineage = pack.lineage();
+  const scopes = (lineage.length > 1 ? lineage.slice(1) : [pack]).map((p) => `mkd-pack-${esc(p.id)}`).join(" ");
+  return `<div class="mkd-figure ${scopes}" role="figure"${aria} data-pack="${esc(pack.id)}" `
     + `data-device="${esc(device)}" data-appearance="${esc(appearance)}"${periodAttrs}>${filters}`
     + `<div class="mkd-stage" data-count="${cells.length}">${cells.join("")}</div>${caption}${table}</div>`;
 }

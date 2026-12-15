@@ -1,0 +1,50 @@
+// The settings window of a Mac Catalyst app in the Mac idiom: the panes as toolbar items with their symbols and
+// names, General selected, and the settings in Mac rows — check boxes, pop-up buttons, and a push button.
+// Content is invented.
+import UIKit
+@Screen(title: "General")
+
+Window("General") {
+  VStack(spacing: 0) {
+    HStack(spacing: 4) {
+      Spacer()
+      VStack(spacing: 2) { UIImageView(systemName: "gearshape"); UILabel("General").font(.caption) }
+        .padding(.horizontal, 10).padding(.vertical, 4).background(.quaternary).cornerRadius(6)
+      VStack(spacing: 2) { UIImageView(systemName: "book"); UILabel("Recipes").font(.caption) }
+        .padding(.horizontal, 10).padding(.vertical, 4)
+      VStack(spacing: 2) { UIImageView(systemName: "cart"); UILabel("Shopping").font(.caption) }
+        .padding(.horizontal, 10).padding(.vertical, 4)
+      VStack(spacing: 2) { UIImageView(systemName: "icloud"); UILabel("Sync").font(.caption) }
+        .padding(.horizontal, 10).padding(.vertical, 4)
+      Spacer()
+    }
+    .padding(.vertical, 8)
+    Divider()
+    Form {
+      UIPickerView("Units", selection: "Metric") {
+        Text("Metric")
+        Text("US customary")
+      }
+      UIPickerView("Default servings", selection: "4") {
+        Text("2")
+        Text("4")
+        Text("6")
+      }
+      UISwitch("Show cooking times in the list", isOn: true)
+      UISwitch("Keep the screen awake while cooking", isOn: true)
+      UISwitch("Suggest recipes from the pantry", isOn: false)
+      UIPickerView("Timer sound", selection: "Kitchen Bell") {
+        Text("Kitchen Bell")
+        Text("Chime")
+      }
+    }
+    .variant(.columns)
+    .padding(.top, 16)
+    HStack {
+      Spacer()
+      UIButton("Reset Shopping List…")
+    }
+    .padding(16)
+  }
+}
+.frame(width: 560)

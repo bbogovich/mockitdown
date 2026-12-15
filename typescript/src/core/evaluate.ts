@@ -122,10 +122,15 @@ export class Evaluator {
 
   private selectPack(module: A.Module, meta: PyDict<Value>): Pack {
     let chosen: string | null = null;
+    let fallback: string | null = null;
     for (const imp of module.imports) {
       if (imp.module === null) continue;
       const pid = this.registry.forModule(imp.module);
-      if (pid) {
+      if (pid && NEUTRAL_MODULES.has(imp.module)) {
+        // A neutral module a pack declares (UIKit: catalyst) selects it only when no other import or directive
+        // selects a pack, and never warns (R-EVAL-011.C3).
+        fallback = fallback || pid;
+      } else if (pid) {
         if (chosen && chosen !== pid) {
           this.diags.warning(`import ${imp.module} selects pack ${strRepr(pid)}, but ${strRepr(chosen)} is already `
             + "selected; the first import wins", imp.loc, "pack");
@@ -137,6 +142,7 @@ export class Evaluator {
       }
     }
     if (!chosen && typeof meta.get("pack") === "string") chosen = meta.get("pack") as string;
+    chosen = chosen || fallback;
     const pid = this.pack_override || chosen || this.default_pack;
     try {
       return this.registry.get(pid);

@@ -107,6 +107,8 @@ SCREEN_PATTERNS: dict[str, str] = {
     "cde-screen": "cde-desktop",  # R-PACK-008.C30
     "irix-screen": "irix-desktop",  # R-PACK-033.C12
     "appkit-desktop": "appkit-desktop",  # R-PACK-040.C10
+    "catalyst-mac-idiom": "catalyst-mac-idiom",  # R-PACK-041.C7
+    "catalyst-ipad-idiom": "catalyst-ipad-idiom",  # R-PACK-041.C2
 }
 
 

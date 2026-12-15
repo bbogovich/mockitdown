@@ -19,11 +19,21 @@ element names, maps them onto roles with default attributes, and restyles the ro
     modifiers           modifier name → {"attr": attribute it sets, "value": optional fixed value}
     fonts               font style aliases → canonical font style (e.g. "h4": "title2")
     sizes               device form → [width, height] in CSS points; a form not among the default sizes is
-                        one of the pack's own (R-DEV-001.C2), offered only for this pack (R-DEV-011.C11)
+                        one of the pack's own (R-DEV-001.C2), offered only for this pack (R-DEV-011.C11); null
+                        drops a form the parent offers as its own
     darkForms           device forms drawn with the dark tokens in either appearance (a watch's display is
                         black, R-DEV-011.C5)
     formVariants        device form → {element name → {variant → variant drawn at that form}}: how an element
                         takes its platform's form there (a SwiftUI Picker is a wheel on the watch, R-DEV-011.C5)
+    variantNames        element name → {variant as written → variant drawn}: the framework's own names of styles the
+                        parent pack draws under other names (UIKit's .actionSheet is SwiftUI's action-sheet)
+    idioms              idiom → the device form it is drawn as, inside the device's frame, size and chrome: a screen
+                        is drawn in the idiom its root view names (attribute ``idiom``, set by a pack modifier),
+                        else in ``idiom`` (Mac Catalyst: {"mac": "desktop", "pad": "tablet"}, R-PACK-041.C2)
+    idiom               the default idiom, one of ``idioms``
+    windowToolbar       an element name: with it, the macOS title bar is unified with the root's toolbar row only
+                        when the screen's first view is that element, which the title bar consumes; without it the
+                        navigation bar stays inside the window (Mac Catalyst's NSToolbar, R-PACK-041.C5)
     icons               icon name → built-in glyph name (pack-specific meaning of a name)
     glyphs              the pack's own icons: name → SVG markup drawn in a 16 × 16 box, filled with the
                         current colour (R-PACK-031.C2)
@@ -94,6 +104,14 @@ class Pack:
     dark_forms: tuple[str, ...] = ()
     #: Device form → element name → variant → the variant drawn at that form (R-DEV-011.C5).
     form_variants: dict[str, dict[str, dict[str, str]]] = field(default_factory=dict)
+    #: Element name → variant as written → variant drawn (R-PACK-041.C4).
+    variant_names: dict[str, dict[str, str]] = field(default_factory=dict)
+    #: Idiom → the device form a screen in that idiom is drawn as (R-PACK-041.C2).
+    idioms: dict[str, str] = field(default_factory=dict)
+    #: The idiom a screen is drawn in unless its root view names another; "" for a pack without idioms.
+    idiom: str = ""
+    #: The element that, first in a screen, gives the window a unified toolbar (R-PACK-041.C5); "" for none.
+    window_toolbar: str = ""
     #: Icon name → built-in glyph name, consulted before the global aliases.
     icons: dict[str, str] = field(default_factory=dict)
     #: Argument label → canonical attribute name, applied to every element's labelled arguments.
@@ -233,13 +251,20 @@ class PackRegistry:
             elements={**(parent.elements if parent else {}), **own},
             modifiers={**(parent.modifiers if parent else {}), **raw.get("modifiers", {})},
             fonts=raw.get("fonts", {}),
-            sizes={**(parent.sizes if parent else {}),
-                   **{k: (int(v[0]), int(v[1])) for k, v in raw.get("sizes", {}).items()}},
+            sizes={k: v for k, v in {**(parent.sizes if parent else {}),
+                   **{k: (int(v[0]), int(v[1])) if v is not None else None
+                      for k, v in raw.get("sizes", {}).items()}}.items() if v is not None},
             dark_forms=tuple(str(f) for f in raw["darkForms"]) if isinstance(raw.get("darkForms"), list)
             else (parent.dark_forms if parent else ()),
             form_variants={**(parent.form_variants if parent else {}),
                            **{str(f): {str(e): {str(a): str(b) for a, b in m.items()} for e, m in els.items()}
                               for f, els in raw.get("formVariants", {}).items()}},
+            variant_names={**(parent.variant_names if parent else {}),
+                           **{str(e): {str(a): str(b) for a, b in m.items()}
+                              for e, m in raw.get("variantNames", {}).items()}},
+            idioms={**(parent.idioms if parent else {}), **{str(k): str(v) for k, v in raw.get("idioms", {}).items()}},
+            idiom=str(raw.get("idiom") or (parent.idiom if parent else "")),
+            window_toolbar=str(raw.get("windowToolbar") or (parent.window_toolbar if parent else "")),
             icons={**(parent.icons if parent else {}), **raw.get("icons", {})},
             attrs={**(parent.attrs if parent else {}), **raw.get("attrs", {})},
             glyphs={**(parent.glyphs if parent else {}), **raw.get("glyphs", {})},

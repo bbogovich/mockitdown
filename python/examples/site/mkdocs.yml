@@ -68,6 +68,7 @@ nav:
     - Desktop:
         - Fluent (WinUI 3): packs/fluent.md
         - AppKit (macOS 14): packs/appkit-classic.md
+        - Mac Catalyst: packs/catalyst.md
         - GTK 4 (libadwaita): packs/gtk.md
         - Qt 6 (Fusion): packs/qt.md
         - Avalonia UI (.NET): packs/avalonia.md
@@ -134,6 +135,7 @@ nav:
       - Desktop:
           - Fluent (WinUI 3): reference/fluent.md
           - AppKit (macOS 14): reference/appkit-classic.md
+          - Mac Catalyst: reference/catalyst.md
           - GTK 4 · libadwaita: reference/gtk.md
           - Qt Widgets (Fusion): reference/qt.md
           - Avalonia UI: reference/avalonia.md

@@ -26,6 +26,7 @@ import hashlib
 from ..diagnostics import Diagnostics
 from ..model import Screen, walk
 from ..model import View
+from ..packs import Pack
 from ..options import DEVICES, RenderOptions, parse_bool
 from . import chrome as chrome_mod
 from . import menubar as menubar_mod
@@ -75,6 +76,40 @@ def titlebar_mode(views: list[View], renderer: Renderer) -> str:
     if renderer._find_mod([root], "navigationTitle") is not None or renderer._find_mod([root], "toolbar") is not None:
         return "toolbar"
     return ""
+
+
+def window_views(screen: Screen, chrome: str, diags: Diagnostics) -> tuple[list[View], bool]:
+    """The views drawn in the window, and whether the macOS title bar may unify with the root's toolbar row.
+
+    A pack naming a ``windowToolbar`` element (R-PACK-041.C5) unifies the title bar only when the screen's first
+    view is that element, which the title bar consumes; the views after it are the window's. Every other pack
+    draws every view and lets the root decide (R-DEV-010.C2)."""
+    views = list(screen.views)
+    name = screen.pack.window_toolbar
+    if not name or chrome != "macos":
+        return views, True
+    if len(views) > 1 and views[0].name == name:
+        if views[0].children:
+            diags.warning(f"{name} takes its items from the navigation bar's .toolbar; its content is ignored",
+                          views[0].loc, "chrome")
+        return views[1:], True
+    return views, False
+
+
+def screen_idiom(views: list[View], pack: Pack, diags: Diagnostics) -> str:
+    """The idiom the screen is drawn in (R-PACK-041.C2): the root view's ``idiom`` attribute when the pack draws
+    that idiom, else the pack's default; "" for a pack without idioms."""
+    if not pack.idioms:
+        return ""
+    value = views[0].attrs.get("idiom") if views else None
+    if value is None:
+        return pack.idiom
+    name = _name(value)
+    if name in pack.idioms:
+        return name
+    diags.warning(f"unknown idiom {name!r} (known: {', '.join(pack.idioms)}); using {pack.idiom}", views[0].loc,
+                  "modifier")
+    return pack.idiom
 
 
 def watch_title(views: list[View], renderer: Renderer) -> str:
@@ -149,8 +184,14 @@ def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags
         menubar = False
 
     renderer.anchor_prefix = anchor_prefix(pack.id, source)
-    renderer.device = device
-    mode = titlebar_mode(screen.views, renderer) if chrome == "macos" else ""
+    views, unified = window_views(screen, chrome, diags)
+    idiom = screen_idiom(views, pack, diags)
+    # A screen is drawn as its idiom's form inside the device's frame (R-PACK-041.C2).
+    drawn = pack.idioms.get(idiom, device) if idiom else device
+    renderer.device = drawn
+    mode = titlebar_mode(views, renderer) if chrome == "macos" and unified else ""
+    if idiom:
+        window_attr += f' data-idiom="{esc(idiom)}"'
     if mode:
         window_attr += f' data-titlebar="{mode}"'
     if menubar:
@@ -160,11 +201,11 @@ def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags
     bar = ""
     if menubar:
         app = opts.app or (_text(screen.meta.get("app")) if screen.meta.get("app") else "") or title or "App"
-        bar = menubar_mod.render(screen.views, renderer, app, menu_title, diags)
-    toolbar = _title_toolbar(screen.views, renderer) if mode == "toolbar" else None
+        bar = menubar_mod.render(views, renderer, app, menu_title, diags)
+    toolbar = _title_toolbar(views, renderer) if mode == "toolbar" else None
     if chrome == "watchos":
-        toolbar = (watch_title(screen.views, renderer), "", "")
-    body = renderer.views(screen.views)
+        toolbar = (watch_title(views, renderer), "", "")
+    body = renderer.views(views)
     overlays = "".join(renderer.overlays)
     screen_html = f'<div class="mkd-screen">{body}{overlays}</div>'
     frame_inner = chrome_mod.top(chrome, title, url, windowed=windowed, toolbar=toolbar) + screen_html \
@@ -183,14 +224,16 @@ def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags
     for mode in modes:
         label = f'<div class="mkd-cell__label">{mode.title()}</div>' if appearance == "both" else ""
         cells.append(f'<div class="mkd-cell"><div class="mkd-frame" data-appearance="{mode}" '
-                     f'data-device="{esc(device)}" data-chrome="{esc(chrome)}"{window_attr}{dims}>{frame_inner}</div>{label}</div>')
+                     f'data-device="{esc(drawn)}" data-chrome="{esc(chrome)}"{window_attr}{dims}>{frame_inner}</div>{label}</div>')
     caption = ""
     if opts.caption and (title or sid):
         caption = f'<div class="mkd-caption">{esc(" · ".join(x for x in (sid, title) if x))}</div>'
     table = elements_table(screen) if opts.elements else ""
     aria = f' aria-label="{esc(title or sid or pack.name + " mockup")}"'
     period_attrs, filters = period_mod.figure_parts(pack.id, pack.period, modes)
-    return (f'<div class="mkd-figure mkd-pack-{esc(pack.id)}" role="figure"{aria} data-pack="{esc(pack.id)}" '
+    # The class of every pack in the lineage below base, root first, so each one's stylesheet applies (R-PACK-003.C7).
+    scopes = " ".join(f"mkd-pack-{esc(p.id)}" for p in (pack.lineage()[1:] or [pack]))
+    return (f'<div class="mkd-figure {scopes}" role="figure"{aria} data-pack="{esc(pack.id)}" '
             f'data-device="{esc(device)}" data-appearance="{esc(appearance)}"{period_attrs}>{filters}'
             f'<div class="mkd-stage" data-count="{len(cells)}">{"".join(cells)}</div>{caption}{table}</div>')
 

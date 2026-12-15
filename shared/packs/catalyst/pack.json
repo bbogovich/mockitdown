@@ -1,0 +1,378 @@
+{
+  "id": "catalyst",
+  "name": "Mac Catalyst",
+  "extends": "swiftui",
+  "framework": "Mac Catalyst · UIKit on macOS 26",
+  "version": "macOS 26",
+  "trademarks": "Apple, the Apple logo, App Store, Apple Music, Apple TV, FaceTime, Finder, iMessage, iPad, iPadOS, iPhone, Keynote, Mac, Mac Catalyst, macOS, Numbers, Pages, Photos, Safari, Siri, SwiftUI and UIKit are trademarks of Apple Inc.; IOS is a trademark of Cisco, used by Apple under license.",
+  "modules": [
+    "MacCatalyst",
+    "Catalyst",
+    "UIKit"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "phone": "none",
+    "phone-landscape": "none",
+    "tablet": "macos",
+    "tablet-portrait": "macos",
+    "desktop": "macos",
+    "wide": "macos"
+  },
+  "sizes": {
+    "watch": null,
+    "vision": null,
+    "tv": null
+  },
+  "idioms": {
+    "mac": "desktop",
+    "pad": "tablet"
+  },
+  "idiom": "mac",
+  "windowToolbar": "NSToolbar",
+  "tokens": {
+    "light": {
+      "fg-3": "rgb(0 0 0 / 0.45)",
+      "success": "#248a3d"
+    },
+    "dark": {
+      "fg-3": "rgb(255 255 255 / 0.42)",
+      "success": "#30d158"
+    }
+  },
+  "modifiers": {
+    "userInterfaceIdiom": {
+      "attr": "idiom"
+    }
+  },
+  "elements": {
+    "UINavigationController": {
+      "role": "navstack",
+      "doc": "A navigation controller: its view controller's title and bar button items in the navigation bar, inside the window below the title bar; with NSToolbar first in the screen, in the unified toolbar (R-PACK-041.C5)",
+      "sample": "UINavigationController {\n  UITableView {\n    UITableViewCell(\"Starters\")\n    UITableViewCell(\"Mains\")\n    UITableViewCell(\"Desserts\")\n  }\n  .variant(.insetGrouped)\n  .navigationTitle(\"Courses\")\n}\n.frame(width: 320, height: 220)"
+    },
+    "UINavigationBar": {
+      "role": "appbar",
+      "params": [
+        "title"
+      ],
+      "doc": "A navigation bar on its own: the title centred, bar button items at either end (leading:, trailing:)",
+      "sample": "UINavigationBar(\"Recipes\", trailing: { UIBarButtonItem(\"Add\", systemImage: \"plus\") })\n.frame(width: 320)"
+    },
+    "UISplitViewController": {
+      "role": "split",
+      "variants": [
+        "automatic",
+        "balanced",
+        "prominentDetail"
+      ],
+      "doc": "A split view controller: the sidebar (primary), the supplementary and the secondary columns; in the Mac idiom the sidebar floats as macOS draws it",
+      "sample": "UISplitViewController {\n  UITableView(selection: \"Breads\") {\n    Label(\"Breads\", systemImage: \"list.bullet\")\n    Label(\"Soups\", systemImage: \"list.bullet\")\n  }\n  .variant(.sidebar)\n} detail: {\n  UILabel(\"Sourdough loaf\")\n}\n.frame(width: 440, height: 160)"
+    },
+    "UITabBarController": {
+      "role": "tabs",
+      "defaults": {
+        "placement": "bottom"
+      },
+      "doc": "A tab bar controller: in the iPad idiom the floating tab bar; in the Mac idiom a segmented control at the top of the window",
+      "sample": "UITabBarController {\n  Tab(\"Recipes\", systemImage: \"book\") { UILabel(\"Recipes\") }\n  Tab(\"Planner\", systemImage: \"calendar\") { UILabel(\"Planner\") }\n  Tab(\"Shopping\", systemImage: \"cart\") { UILabel(\"Shopping list\") }\n}\n.frame(width: 360, height: 200)"
+    },
+    "UITableView": {
+      "role": "list",
+      "defaults": {
+        "variant": "plain"
+      },
+      "variants": [
+        "plain",
+        "grouped",
+        "insetGrouped",
+        "sidebar"
+      ],
+      "doc": "A table view: .variant(.plain) (the default), .grouped or .insetGrouped; .sidebar for a split view's sidebar",
+      "sample": "UITableView {\n  Section(\"Today\") {\n    UITableViewCell(\"Porridge with pears\")\n    UITableViewCell(\"Lentil soup\")\n  }\n}\n.variant(.insetGrouped)\n.frame(width: 300)"
+    },
+    "UITableViewCell": {
+      "role": "listitem",
+      "params": [
+        "title"
+      ],
+      "attrs": {
+        "detailText": "subtitle"
+      },
+      "doc": "A table view cell: its text, detailText: as the secondary text, an image (systemImage:) and the disclosure indicator (chevron: true)",
+      "sample": "UITableViewCell(\"Lentil soup\", detailText: \"35 min\", systemImage: \"fork.knife\", chevron: true)\n.frame(width: 300)"
+    },
+    "UICollectionView": {
+      "role": "grid",
+      "doc": "A collection view in a grid: columns: the number of columns, UICollectionViewCell items",
+      "sample": "UICollectionView(columns: 3) {\n  UICollectionViewCell(\"Breads\", systemImage: \"birthday.cake\")\n  UICollectionViewCell(\"Soups\", systemImage: \"cup.and.saucer\")\n  UICollectionViewCell(\"Salads\", systemImage: \"leaf\")\n}\n.frame(width: 360)"
+    },
+    "UICollectionViewCell": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "doc": "A collection view cell: a rounded tile with its image (systemImage:) and its title",
+      "sample": "UICollectionViewCell(\"Salads\", systemImage: \"leaf\").frame(width: 120)"
+    },
+    "UIButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "variants": [
+        "automatic",
+        "plain",
+        "gray",
+        "tinted",
+        "filled",
+        "borderless"
+      ],
+      "doc": "A button: in the Mac idiom a push button; in the iPad idiom its configuration's look — .variant(.plain), .gray, .tinted, .filled, .borderless",
+      "sample": "UIButton(\"Save\")"
+    },
+    "UIBarButtonItem": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "doc": "A bar button item: its symbol alone in a navigation bar or a toolbar",
+      "sample": "UIBarButtonItem(\"Share\", systemImage: \"square.and.arrow.up\")",
+      "defaults": {
+        "variant": "borderless",
+        "iconOnly": true
+      }
+    },
+    "UISwitch": {
+      "role": "toggle",
+      "params": [
+        "label"
+      ],
+      "doc": "A switch: a check box beside its label in the Mac idiom, the green switch in the iPad idiom",
+      "sample": "UISwitch(\"Show nutrition facts\", isOn: true)"
+    },
+    "UISlider": {
+      "role": "slider",
+      "doc": "A slider: the track with the knob; in the Mac idiom the Mac's thin track and round knob",
+      "sample": "UISlider(value: 0.4).frame(width: 220)"
+    },
+    "UIStepper": {
+      "role": "stepper",
+      "params": [
+        "label"
+      ],
+      "doc": "A stepper: in the Mac idiom the small up and down arrows beside the value",
+      "sample": "UIStepper(\"Servings: 4\", value: 4)"
+    },
+    "UISegmentedControl": {
+      "role": "segmented",
+      "params": [
+        "items"
+      ],
+      "doc": "A segmented control: the selected segment raised on a grey track",
+      "sample": "UISegmentedControl([\"Day\", \"Week\", \"Month\"], selection: \"Week\")"
+    },
+    "UIPageControl": {
+      "role": "pagination",
+      "attrs": {
+        "numberOfPages": "count",
+        "currentPage": "page"
+      },
+      "doc": "A page control: one dot per page (numberOfPages:), the current page (currentPage:, from 1) filled",
+      "sample": "UIPageControl(numberOfPages: 5, currentPage: 2)"
+    },
+    "UITextField": {
+      "role": "textfield",
+      "params": [
+        "placeholder"
+      ],
+      "variants": [
+        "roundedRect",
+        "line",
+        "bezel",
+        "none"
+      ],
+      "doc": "A text field: .variant(.roundedRect) (the default) or .line, .bezel, .none",
+      "sample": "UITextField(\"Recipe name\", text: \"Sourdough loaf\").frame(width: 220)",
+      "defaults": {
+        "variant": "roundedRect"
+      }
+    },
+    "UITextView": {
+      "role": "textfield",
+      "params": [
+        "text"
+      ],
+      "defaults": {
+        "kind": "multiline"
+      },
+      "doc": "A text view: several lines of editable text",
+      "sample": "UITextView(\"Mix the flour and the water, then rest for an hour.\").frame(width: 240, height: 80)"
+    },
+    "UISearchBar": {
+      "role": "textfield",
+      "params": [
+        "placeholder"
+      ],
+      "defaults": {
+        "kind": "search"
+      },
+      "doc": "A search bar: the magnifying glass and the placeholder in a rounded field",
+      "sample": "UISearchBar(\"Search recipes\").frame(width: 240)"
+    },
+    "UILabel": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "doc": "A label: its text in the body style",
+      "sample": "UILabel(\"Serves four\")"
+    },
+    "UIImageView": {
+      "role": "image",
+      "params": [
+        "name"
+      ],
+      "doc": "An image view: a symbol (systemImage:) or a picture",
+      "sample": "UIImageView(systemName: \"fork.knife\").font(.largeTitle)"
+    },
+    "UIStackView": {
+      "role": "vstack",
+      "doc": "A stack view of arranged subviews, one above the other; HStack for a horizontal one",
+      "sample": "UIStackView(spacing: 6) {\n  UILabel(\"Sourdough loaf\").bold()\n  UILabel(\"Ready in 24 hours\")\n}"
+    },
+    "UIProgressView": {
+      "role": "progress",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "linear"
+      },
+      "doc": "A progress view: the thin bar filled up to its progress (value:)",
+      "sample": "UIProgressView(value: 0.6).frame(width: 220)"
+    },
+    "UIActivityIndicatorView": {
+      "role": "progress",
+      "params": [
+        "label"
+      ],
+      "doc": "An activity indicator: the spinning spokes",
+      "sample": "UIActivityIndicatorView()"
+    },
+    "UIDatePicker": {
+      "role": "datepicker",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "compact"
+      },
+      "variants": [
+        "automatic",
+        "compact",
+        "inline",
+        "wheels"
+      ],
+      "doc": "A date picker: .variant(.compact) (the default), .inline for the calendar, .wheels for the wheels",
+      "sample": "UIDatePicker(\"Cook on\", selection: \"2026-12-18\")"
+    },
+    "UIPickerView": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "wheel"
+      },
+      "doc": "A picker view: the spinning wheel in the iPad idiom; the Mac idiom has none, so it is drawn as a pop-up button",
+      "sample": "UIPickerView(\"Course\", selection: \"Mains\") {\n  Text(\"Starters\")\n  Text(\"Mains\")\n  Text(\"Desserts\")\n}"
+    },
+    "UIColorWell": {
+      "role": "color",
+      "params": [
+        "color"
+      ],
+      "doc": "A colour well: the colour in a ring that opens the colour picker",
+      "sample": "UIColorWell(.orange)"
+    },
+    "UIAlertController": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "alert"
+      },
+      "attrs": {
+        "preferredStyle": "variant"
+      },
+      "variants": [
+        "alert",
+        "actionSheet"
+      ],
+      "doc": "An alert controller: preferredStyle: .alert (the default) or .actionSheet; UIAlertAction buttons (Button with role:)",
+      "sample": "UIAlertController(\"Delete this recipe?\", message: \"It will be removed from all your devices.\") {\n  Button(\"Cancel\", role: .cancel)\n  Button(\"Delete\", role: .destructive)\n}"
+    },
+    "UIMenu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu: its title and UIAction items, drawn open with open: true",
+      "sample": "UIMenu(\"Sort By\", systemImage: \"arrow.up.arrow.down\", open: true) {\n  UIAction(\"Name\")\n  UIAction(\"Cooking Time\")\n  UIAction(\"Date Added\")\n}"
+    },
+    "UIAction": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu item: its title, a symbol (systemImage:) and its shortcut (shortcut:)",
+      "sample": "UIMenu(\"Edit\", open: true) {\n  UIAction(\"Duplicate\", systemImage: \"plus.square.on.square\", shortcut: \"⌘D\")\n}"
+    },
+    "UIToolbar": {
+      "role": "toolbar",
+      "doc": "A toolbar: bar button items in a row along the bottom of a view",
+      "sample": "UIToolbar {\n  UIBarButtonItem(\"Share\", systemImage: \"square.and.arrow.up\")\n  Spacer()\n  UIBarButtonItem(\"Delete\", systemImage: \"trash\")\n}\n.frame(width: 300)"
+    },
+    "NSToolbar": {
+      "role": "hstack",
+      "doc": "The window's toolbar (UITitlebar's NSToolbar): written first in the screen, before the root view, it moves the navigation bar's title and items into the unified toolbar; on its own it is drawn as a bar",
+      "sample": "NSToolbar {\n  UIBarButtonItem(\"Sidebar\", systemImage: \"sidebar.left\")\n  UILabel(\"Recipes\").bold()\n  Spacer()\n  UIBarButtonItem(\"Add\", systemImage: \"plus\")\n}\n.frame(width: 360)"
+    }
+  },
+  "variantNames": {
+    "UIButton": {
+      "gray": "bordered",
+      "tinted": "bordered",
+      "filled": "borderedProminent"
+    },
+    "UITextField": {
+      "roundedRect": "roundedBorder",
+      "line": "roundedBorder",
+      "bezel": "roundedBorder",
+      "none": "plain"
+    },
+    "UIDatePicker": {
+      "inline": "graphical",
+      "wheels": "wheel"
+    },
+    "UIAlertController": {
+      "actionSheet": "action-sheet"
+    }
+  },
+  "formVariants": {
+    "desktop": {
+      "UIPickerView": {
+        "wheel": "menu"
+      }
+    }
+  },
+  "glyphs": {
+    "fork.knife": "<path d=\"M3 1h1v4h.8V1h1v4h.8V1h1v4.6c0 1-.6 1.7-1.5 1.9V15H5V7.5C4 7.3 3 6.6 3 5.6z\"/><path d=\"M11.4 1C13 1.6 13.4 4 13.4 6.5c0 1.3-.5 2.2-1.4 2.5V15h-1.4V1z\"/>",
+    "leaf": "<path d=\"M14 2C7.5 2 3 4.6 3 9.4c0 1.3.4 2.4 1 3.2L2.3 14.3l.9.9 1.7-1.7c.8.6 1.8.9 3 .9C12 14.4 14 10 14 2zM5.4 12.3C7 9.6 9 7.4 11.6 5.6 9.7 7.6 8 9.8 6.5 12.6z\"/>",
+    "cup.and.saucer": "<path d=\"M2.5 4h9v4.2c0 2.2-1.6 3.8-3.8 3.8H6.3C4.1 12 2.5 10.4 2.5 8.2z\"/><path d=\"M11.5 5.2h.8a2 2 0 0 1 0 4h-.9V8h.9a.8.8 0 0 0 0-1.6h-.8z\"/><rect x=\"1\" y=\"13\" width=\"12\" height=\"1.4\" rx=\".7\"/>",
+    "birthday.cake": "<path d=\"M7.4 1.2c.6.7 1 1.3 1 1.9a.9.9 0 0 1-1.8 0c0-.6.4-1.2.8-1.9z\"/><rect x=\"7\" y=\"4\" width=\".9\" height=\"3\"/><path d=\"M2.5 7.5h10a1 1 0 0 1 1 1V11c-.8 0-1.2-.7-2-.7s-1.2.7-2 .7-1.2-.7-2-.7-1.2.7-2 .7-1.2-.7-2-.7-1.2.7-2 .7V8.5a1 1 0 0 1 1-1z\"/><path d=\"M1.5 12.2c.8 0 1.2-.6 2-.6s1.2.6 2 .6 1.2-.6 2-.6 1.2.6 2 .6 1.2-.6 2-.6 1.2.6 2 .6V14.5h-12z\"/>",
+    "flame": "<path d=\"M8 1c.5 2.3 4.5 4.2 4.5 8.4A4.5 4.5 0 0 1 3.5 9.6c0-1.6.7-2.9 1.6-3.8 0 1.3.6 2.3 1.5 2.6C6.2 5.8 7.4 3.4 8 1z\"/>"
+  }
+}

@@ -23,6 +23,7 @@ onto, its arguments, defaults and variants. **Core** is the vocabulary every pac
 |---|---|---|---|
 | [Fluent (WinUI 3)](fluent.md) | Fluent 2 · WinUI 3 (Windows 11 desktop apps) Windows App SDK 1.8 | `WinUI`, `FluentUI`, `Fluent`, `WindowsAppSDK`, `Microsoft.UI.Xaml` | 265 |
 | [AppKit (macOS 14)](appkit-classic.md) | AppKit · macOS 13 to 15 macOS 14 | `AppKit`, `Cocoa`, `AppKitClassic` | 195 |
+| [Mac Catalyst](catalyst.md) | Mac Catalyst · UIKit on macOS 26 macOS 26 | `MacCatalyst`, `Catalyst`, `UIKit` | 238 |
 | [GTK 4 · libadwaita](gtk.md) | GTK 4 with libadwaita and the Adwaita stylesheet (GNOME 48/49) GTK 4.18 · libadwaita 1.7/1.8 | `Gtk`, `Adwaita`, `Libadwaita`, `GNOME` | 254 |
 | [Qt Widgets (Fusion)](qt.md) | Qt 6 Widgets · Fusion style (cross-platform default palette) Qt 6.8 | `Qt`, `QtWidgets`, `Qt6`, `PySide`, `PyQt` | 204 |
 | [Avalonia UI](avalonia.md) | Avalonia UI 11 · FluentTheme (cross-platform .NET desktop apps) Avalonia 11.3 | `Avalonia`, `AvaloniaUI`, `Avalonia.Controls`, `Avalonia.Themes.Fluent` | 214 |

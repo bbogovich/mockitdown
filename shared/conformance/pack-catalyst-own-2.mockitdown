@@ -1,0 +1,46 @@
+// catalyst own elements: UIMenu, UINavigationBar, UINavigationController, UIPageControl, UIPickerView, UIProgressView, UISearchBar, UISegmentedControl, UISlider, UISplitViewController, UIStackView, UIStepper
+VStack(alignment: .leading, spacing: 12) {
+  UIMenu("Sort By", systemImage: "arrow.up.arrow.down", open: true) {
+  UIAction("Name")
+  UIAction("Cooking Time")
+  UIAction("Date Added")
+}
+  UINavigationBar("Recipes", trailing: { UIBarButtonItem("Add", systemImage: "plus") })
+.frame(width: 320)
+  UINavigationController {
+  UITableView {
+    UITableViewCell("Starters")
+    UITableViewCell("Mains")
+    UITableViewCell("Desserts")
+  }
+  .variant(.insetGrouped)
+  .navigationTitle("Courses")
+}
+.frame(width: 320, height: 220)
+  UIPageControl(numberOfPages: 5, currentPage: 2)
+  UIPickerView("Course", selection: "Mains") {
+  Text("Starters")
+  Text("Mains")
+  Text("Desserts")
+}
+  UIProgressView(value: 0.6).frame(width: 220)
+  UISearchBar("Search recipes").frame(width: 240)
+  UISegmentedControl(["Day", "Week", "Month"], selection: "Week")
+  UISlider(value: 0.4).frame(width: 220)
+  UISplitViewController {
+  UITableView(selection: "Breads") {
+    Label("Breads", systemImage: "list.bullet")
+    Label("Soups", systemImage: "list.bullet")
+  }
+  .variant(.sidebar)
+} detail: {
+  UILabel("Sourdough loaf")
+}
+.frame(width: 440, height: 160)
+  UIStackView(spacing: 6) {
+  UILabel("Sourdough loaf").bold()
+  UILabel("Ready in 24 hours")
+}
+  UIStepper("Servings: 4", value: 4)
+}
+.padding()

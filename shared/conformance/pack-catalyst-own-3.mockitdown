@@ -1,0 +1,29 @@
+// catalyst own elements: UISwitch, UITabBarController, UITableView, UITableViewCell, UITextField, UITextView, UIToolbar
+VStack(alignment: .leading, spacing: 12) {
+  UISwitch("Show nutrition facts", isOn: true)
+  UITabBarController {
+  Tab("Recipes", systemImage: "book") { UILabel("Recipes") }
+  Tab("Planner", systemImage: "calendar") { UILabel("Planner") }
+  Tab("Shopping", systemImage: "cart") { UILabel("Shopping list") }
+}
+.frame(width: 360, height: 200)
+  UITableView {
+  Section("Today") {
+    UITableViewCell("Porridge with pears")
+    UITableViewCell("Lentil soup")
+  }
+}
+.variant(.insetGrouped)
+.frame(width: 300)
+  UITableViewCell("Lentil soup", detailText: "35 min", systemImage: "fork.knife", chevron: true)
+.frame(width: 300)
+  UITextField("Recipe name", text: "Sourdough loaf").frame(width: 220)
+  UITextView("Mix the flour and the water, then rest for an hour.").frame(width: 240, height: 80)
+  UIToolbar {
+  UIBarButtonItem("Share", systemImage: "square.and.arrow.up")
+  Spacer()
+  UIBarButtonItem("Delete", systemImage: "trash")
+}
+.frame(width: 300)
+}
+.padding()

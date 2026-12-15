@@ -6,12 +6,6 @@ development**. These are the packs that would add the most value next, in priori
 on this site; a site can add its own the same way through the extension option
 [`pack_paths`](installation.md#extension-options).
 
-## Apple platforms
-
-| Pack | Why |
-|---|---|
-| **`catalyst`** | Mac Catalyst idioms — iPad apps scaled for the Mac — for teams shipping one codebase to both. |
-
 ## Web
 
 | Pack | Why |
