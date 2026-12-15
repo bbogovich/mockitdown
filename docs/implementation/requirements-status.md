@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (49)
+## Changes pending (47)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -36,7 +36,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-015 | SwiftUI presentations and navigation | 0.8.9 | 0.12.12 | 2026-11-25 | #13 |
 | R-PACK-018 | Stylesheet partials | 0.12.5 | 0.24.6 | 2026-11-27 | #55 |
 | R-PACK-019 | Amiga Workbench pack | 0.19.18 | 0.23.1 | 2026-11-29 | #115 |
-| R-PACK-020 | Windows 1.0 in its default colours | 0.17.2 | 0.23.1 | 2026-11-29 | #109 |
 | R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.19.23 | 0.23.1 | 2026-11-29 | #114 |
 | R-PACK-022 | Atari ST GEM pack | 0.12.12 | 0.23.1 | 2026-11-29 | #67 |
 | R-PACK-023 | GEOS pack | 0.12.12 | 0.23.1 | 2026-11-29 | #68 |
@@ -51,14 +50,13 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REPO-001 | Repository layout | 0.6.0 | 0.12.11 | 2026-11-25 | #1 |
 | R-REPO-004 | Conformance corpus | 0.19.14 | 0.24.6 | 2026-11-29 | #78 |
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
-| R-TOOL-011 | The canvas: mockitdown-canvas | 0.19.3 | 0.25.9 | 2026-12-14 | #167 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
 | R-WEB-001 | TypeScript package and core | 0.13.8 | 0.19.12 | 2026-11-29 | #75 |
 | R-WEB-002 | The mockitdown-mockup element | 0.12.12 | 0.19.12 | 2026-11-29 | #75 |
 | R-WEB-003 | Development server | 0.6.5 | 0.12.12 | 2026-11-25 | #5 |
 | R-WEB-004 | Pack gallery test page | 0.17.3 | 0.19.17 | 2026-11-28 | #107 |
 
-## Not started (20)
+## Not started (22)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -78,12 +76,14 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-005 | Pack selection | — | 0.10.8 |  |  |
 | R-PACK-006 | Design tokens | — | 0.10.8 |  |  |
 | R-PACK-007 | Pack stylesheet rules | — | 0.10.8 |  |  |
+| R-PACK-047 | Platforms of a pack | — | 0.26.0 |  |  |
+| R-PACK-048 | SwiftUI by platform | — | 0.26.0 |  |  |
 | R-REND-004 | Modifier rendering | — | 0.2.0 |  |  |
 | R-REND-005 | Text content and inline Markdown | — | 0.10.7 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.10.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.2.0 |  |  |
 
-## Implemented (100)
+## Implemented (102)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -109,7 +109,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-DEV-005 | Device chrome | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-006 | Isolation from the host page | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-007 | Additional chrome kinds | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
-| R-DEV-011 | watchOS, visionOS and tvOS forms | 0.25.25 | 0.25.25 | 2026-12-15 | #184 |
+| R-DEV-011 | watchOS, visionOS and tvOS forms | 0.26.5 | 0.26.5 | 2026-12-15 | #191 |
 | R-DIAG-001 | Diagnostic content | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DIAG-002 | Collecting diagnostics | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DIAG-003 | Diagnostic codes | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
@@ -137,13 +137,14 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
-| R-PACK-008 | Shipped packs | 0.25.28 | 0.25.28 | 2026-12-15 | #187 |
+| R-PACK-008 | Shipped packs | 0.26.2 | 0.26.2 | 2026-12-15 | #183 |
 | R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.8.1 | 2026-11-25 | #8 |
-| R-PACK-014 | SwiftUI control styles | 0.25.5 | 0.25.5 | 2026-12-14 | #159 |
+| R-PACK-014 | SwiftUI control styles | 0.26.3 | 0.26.3 | 2026-12-15 | #189 |
 | R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
+| R-PACK-020 | Windows 1.0 in its default colours | 0.26.1 | 0.26.1 | 2026-12-15 | #188 |
 | R-PACK-028 | Windows CE (Pocket PC) pack | 0.25.5 | 0.25.5 | 2026-12-14 | #159 |
 | R-PACK-031 | Period-faithful examples in system packs | 0.25.8 | 0.25.8 | 2026-12-14 | #162 |
 | R-PACK-034 | Salesforce Lightning Design System 2 pack | 0.24.1 | 0.24.1 | 2026-12-14 | #154 |
@@ -166,7 +167,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-007 | Static, deterministic output | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-008 | Unknown elements and roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-011 | Non-standard component roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
-| R-REND-012 | Charts | 0.8.3 | 0.8.3 | 2026-11-25 | #9 |
+| R-REND-012 | Charts | 0.26.1 | 0.26.1 | 2026-12-15 | #188 |
 | R-REND-013 | Rows without overlap | 0.15.2 | 0.15.2 | 2026-11-28 | #102 |
 | R-REND-014 | Shape framing | 0.25.22 | 0.25.22 | 2026-12-15 | #180 |
 | R-REPO-002 | Shared assets are the single source | 0.23.12 | 0.23.12 | 2026-12-14 | #140 |
@@ -180,6 +181,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-007 | The inspector: mockitdown-inspector | 0.13.18 | 0.13.18 | 2026-11-28 | #39 |
 | R-TOOL-008 | The code view: mockitdown-code | 0.13.18 | 0.13.18 | 2026-11-28 | #39 |
 | R-TOOL-009 | Two-way editing and Code mode | 0.13.18 | 0.13.18 | 2026-11-28 | #39 |
+| R-TOOL-011 | The canvas: mockitdown-canvas | 0.26.4 | 0.26.4 | 2026-12-15 | #190 |
 | R-TOOL-012 | Mockup frames: labels, moving, renaming and placement | 0.13.21 | 0.13.21 | 2026-11-28 | #42 |
 | R-TOOL-013 | The active mockup and inactive previews | 0.14.0 | 0.14.0 | 2026-11-28 | #88 |
 | R-TOOL-015 | New mockups from templates | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |

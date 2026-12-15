@@ -214,7 +214,8 @@ taken from the width plus 36 and an 18-pixel margin keeping the bezel in the cel
 
 `swiftui/pack.json`: the modifier `focused` sets `state` to `focused` (as `beos` does), so `.focused()` is
 `data-state="focused"` in every form; the tokens `tv-bg`, `tv-fill`, `tv-fill-2`, `tv-glass`, `tv-glass-edge`,
-`tv-tab-sel` and `tv-focus-shadow` (light and dark; packs never branch on the appearance); the elements `Shelf`
+`tv-tab-sel`, `tv-focus-shadow` and, for the Home Screen, `tv-wallpaper`, `tv-home-fg`, `tv-home-dock`, `tv-home-edge` and
+`tv-home-shadow` (light and dark; packs never branch on the appearance); the elements `Shelf`
 (section), `PosterCard` (card, variants `poster` by default and `landscape`) and `TopShelf` (card), each with a
 sample. `tv` is not in `darkForms`.
 
@@ -223,20 +224,22 @@ sample. `tv` is not in `darkForms`.
 sizes (Body 29 medium); any `[data-state="focused"]` view (but a row's control, a `PosterCard` or an `AppIcon`, which
 are drawn their own way) is `scale(var(--tv-scale))` (1.1) with `--tv-focus-shadow` and `z-index: 4`; the tab bar of
 a `TabView` (placement bottom) absolute at `calc(46px - var(--mkd-safe-y))`, 68 px tall, centred, a translucent
-capsule, its tabs text only (icons hidden), the selected one `--tv-tab-sel`; the panel padded below it; the
+capsule, a tab's 30-pixel symbol beside its title, the selected one `--tv-tab-sel`; the panel padded below it; the
 navigation title centred in Title 3, the large title hidden; buttons 66-pixel capsules on `--tv-fill-2`, white with
 dark text when focused; a list's or form's rows separate 16-pixel rounded rows on `--tv-fill`, 12 px apart, without
 separators, the row holding the focused control white, scaled 1.03; a `Toggle`'s track hidden and `::after` reading
-"On" or "Off"; a horizontal `ScrollView` `overflow: visible` with a negative trailing margin of the safe area.
+"On" or "Off", or the row's `.mkd-toggle__state` (from `onText` and `offText`) in its place; a horizontal `ScrollView` `overflow: visible` with a negative trailing margin of the safe area.
 
 `_partials/apple-system.css`: `Shelf` (its body a no-wrap row; at tv 40 px apart, running past the trailing edge,
 padded for the focused card), `PosterCard` (`--poster-w`, 120/200 px and at tv 220/410 px; the body first, a grid
 stacking the content over a radial highlight and a gradient in `--mkd-accent`, i.e. the tint; at tv the focused one's
-body scaled with its shadow and its header moved down by `--poster-h × 0.05`), `TopShelf` (a 16:5 banner, the title
+body scaled with its shadow and its header moved down by `--poster-h × 0.05`, `--tv-focus-light` over it as the body's
+`::after`, a variable only the tv form sets), `TopShelf` (a 16:5 banner, the title
 at the bottom leading corner over a shade, page dots as `::after`; at tv in a `HomeScreen` or the screen 620 px tall
-with negative margins of the safe area and a mask fading its foot), and the Home Screen at tv (a drawn dusk
-gradient, `HomeDock` the glass top row overlapping the Top Shelf, `HomeGrid` five columns, an `AppIcon` a 5:3 tile
-whose square artwork is cropped to it, its name hidden unless focused). Examples: `shared/patterns/swiftui-tv-home`
+with negative margins of the safe area and a mask fading its foot), and the Home Screen at tv (`tv-wallpaper`, a drawn
+gradient for each appearance, `HomeDock` the glass top row overlapping the Top Shelf, `HomeGrid` five columns, an `AppIcon` a 5:3 tile,
+its name hidden unless focused; an `*App` glyph is as tall as the tile with its 16-unit ground `rect` stretched to the
+tile's width, any other symbol 48% of the width; the focused tile's `::after` carries the light). Examples: `shared/patterns/swiftui-tv-home`
 and `swiftui-tv-player-library`.
 
 ## The macOS menu bar — `shared/packs/base/pack.css` (R-DEV-009)
@@ -1757,3 +1760,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.180 | 2026-12-15 | The shared examples in every pack: the limit on a plot's growth, short events, one column of three on a phone, wrapping steps, limited parts placed by their stack (R-PACK-008.C45, #188) |
 | 0.3.181 | 2026-12-15 | `swiftui`: a stat's value in title 2's size on a phone, the iPad example's Nutrition card 180 wide; `win95`: a stat's value at 20 pixels (R-PACK-008.C46, #183) |
 | 0.3.182 | 2026-12-15 | `swiftui`, `catalyst`: a button in a form is sized to its title on the Mac and stands in the controls column (R-PACK-014.C17, #189) |
+| 0.3.184 | 2026-12-15 | `swiftui` at `tv`: wide app artwork, a tab's symbol, a Toggle's own words, the Home Screen in both appearances, the light on the focused artwork (R-DEV-011.C30, #191) |

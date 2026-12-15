@@ -46,7 +46,7 @@ border, the TV's thin bezel a box-shadow outside the tv size, and the screen is 
 chrome sets as `--mkd-safe-y` and `--mkd-safe-x` so that full-bleed parts (the Top Shelf, a shelf's trailing end)
 can reach the screen's edges. The form follows the mockup's appearance, as tvOS does (C19): a light grey ground in
 light, near black in dark, both from the pack's `tv-*` tokens. The tab bar's height and place are the HIG's (68
-points, 46 from the top); its tabs are text only, the selected one opaque. The type sizes are the HIG's tvOS text
+points, 46 from the top); the selected tab is opaque. The type sizes are the HIG's tvOS text
 styles (C7); there is no Large Title on tvOS, so `.largeTitle` takes Title 1 and a navigation title is drawn centred
 in Title 3. Every control is focusable, so unfocused ones are drawn on a translucent fill, flat; the one view
 carrying `.focused()` is enlarged by a tenth with its shadow, and a focused control turns white with dark text, as
@@ -56,8 +56,7 @@ reads On or Off (C18). A `Shelf` is a title over a row of cards that, like a hor
 the screen's trailing edge; a `PosterCard`'s artwork is its content (shapes, symbols, text) layered over a gradient in
 its tint colour, never a photograph (C23), and its title moves down with the enlarged artwork when focused. The Home
 Screen is written with `HomeScreen`, a `TopShelf` (full bleed, fading into the wallpaper, C20), a `HomeDock` (the top
-row on its glass shelf, C21) and a `HomeGrid` of five columns; an app's tile is 5:3 and its square artwork is cropped
-to it, and only the focused app is named (C22).
+row on its glass shelf, C21) and a `HomeGrid` of five columns; an app's tile is 5:3, and only the focused app is named (C22).
 
 As built (#184): the watch brought closer to the HIG's watchOS 26 pictures (buttons, toolbars, split views, page controls,
 pickers and complications; they are 364 pixels wide for the display's 208 points). The toolbar's circles are 35 points,
@@ -74,3 +73,13 @@ The renderer gives a gauge its value and its gradient's colours as custom proper
 keeps its markup; a `WatchFace` or `Complication` drawn in another form looks as before. CSS cannot bend text: the
 corner's text is straight, turned to the dial. A `.primaryAction` item is a circle in the trailing corner, where watchOS
 hides it above the scrolling content.
+
+As built (#191): the TV compared with the HIG's tvOS pictures (checked 2026-12-15). An app's artwork is wide, as in the
+pictures of the app icons page: the ground fills the tile and the glyph is not cropped (C22). tvOS's layers, which move
+apart on focus, are not drawn: a mockup stands still. A tab's symbol stands beside its title, as the HIG's search tab
+shows it; its other tab bars are text only, which a tab without `systemImage` stays (C7). A poster's title always shows
+(C23): the HIG's text on lockups says a title may wait for the focus, but its picture of posters shows one under each.
+The HIG describes the focus as elevation and illumination; its pictures show the focused artwork lighter, and the exact
+gradient is drawn anew (C30). No picture of the Home Screen's wallpaper was found: the light and the dark one are drawn
+anew, because the HIG says that tvOS has both appearances. No picture of a toggle was found either: On and Off stay the
+words, and a mockup in another language gives its own (C18).

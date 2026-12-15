@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.1
+spec_version: 0.26.5
 status: draft
 updated: 2026-12-15
 page_id: REND.2
@@ -522,7 +522,7 @@ border, the TV's thin bezel a box-shadow outside the tv size, and the screen is 
 chrome sets as `--mkd-safe-y` and `--mkd-safe-x` so that full-bleed parts (the Top Shelf, a shelf's trailing end)
 can reach the screen's edges. The form follows the mockup's appearance, as tvOS does (C19): a light grey ground in
 light, near black in dark, both from the pack's `tv-*` tokens. The tab bar's height and place are the HIG's (68
-points, 46 from the top); its tabs are text only, the selected one opaque. The type sizes are the HIG's tvOS text
+points, 46 from the top); the selected tab is opaque. The type sizes are the HIG's tvOS text
 styles (C7); there is no Large Title on tvOS, so `.largeTitle` takes Title 1 and a navigation title is drawn centred
 in Title 3. Every control is focusable, so unfocused ones are drawn on a translucent fill, flat; the one view
 carrying `.focused()` is enlarged by a tenth with its shadow, and a focused control turns white with dark text, as
@@ -532,8 +532,7 @@ reads On or Off (C18). A `Shelf` is a title over a row of cards that, like a hor
 the screen's trailing edge; a `PosterCard`'s artwork is its content (shapes, symbols, text) layered over a gradient in
 its tint colour, never a photograph (C23), and its title moves down with the enlarged artwork when focused. The Home
 Screen is written with `HomeScreen`, a `TopShelf` (full bleed, fading into the wallpaper, C20), a `HomeDock` (the top
-row on its glass shelf, C21) and a `HomeGrid` of five columns; an app's tile is 5:3 and its square artwork is cropped
-to it, and only the focused app is named (C22).
+row on its glass shelf, C21) and a `HomeGrid` of five columns; an app's tile is 5:3, and only the focused app is named (C22).
 
 As built (#184): the watch brought closer to the HIG's watchOS 26 pictures (buttons, toolbars, split views, page controls,
 pickers and complications; they are 364 pixels wide for the display's 208 points). The toolbar's circles are 35 points,
@@ -550,6 +549,16 @@ The renderer gives a gauge its value and its gradient's colours as custom proper
 keeps its markup; a `WatchFace` or `Complication` drawn in another form looks as before. CSS cannot bend text: the
 corner's text is straight, turned to the dial. A `.primaryAction` item is a circle in the trailing corner, where watchOS
 hides it above the scrolling content.
+
+As built (#191): the TV compared with the HIG's tvOS pictures (checked 2026-12-15). An app's artwork is wide, as in the
+pictures of the app icons page: the ground fills the tile and the glyph is not cropped (C22). tvOS's layers, which move
+apart on focus, are not drawn: a mockup stands still. A tab's symbol stands beside its title, as the HIG's search tab
+shows it; its other tab bars are text only, which a tab without `systemImage` stays (C7). A poster's title always shows
+(C23): the HIG's text on lockups says a title may wait for the focus, but its picture of posters shows one under each.
+The HIG describes the focus as elevation and illumination; its pictures show the focused artwork lighter, and the exact
+gradient is drawn anew (C30). No picture of the Home Screen's wallpaper was found: the light and the dark one are drawn
+anew, because the HIG says that tvOS has both appearances. No picture of a toggle was found either: On and Off stay the
+words, and a mockup in another language gives its own (C18).
 
 **R-DEV-011.TC-1 — The three forms, automated**
 
@@ -594,9 +603,15 @@ chrome); step 4 for the TV in `typescript/tests/browser/forms.spec.mjs` (TC-1.4:
 Body 29 and the title in Title 3, a list's rows separate rounded rows on a fill without separators, the Toggle
 reading On without a switch (C18); three posters and three buttons with `.focused()` on the second of each, the
 focused poster's artwork and the focused button a tenth larger, shadowed, the button white with dark text, the
-others flat; the tab bar 68 points tall, 46 points from the top, centred, text only, and every text inside the safe
+others flat; the tab bar 68 points tall, 46 points from the top, centred, a symbol beside a tab's title only where the source gives one, and every text inside the safe
 area, exactly at its inset at the corners). Conformance cases `device-swiftui-tv`, `chrome-swiftui-tv-shelf`,
 `chrome-swiftui-tv-home`, `chrome-tvos`.
+
+The TV against Apple's pictures (#191): `typescript/tests/browser/forms.spec.mjs` (TC-1.4, one test each: an app's wide
+artwork, its ground from edge to edge and its glyph whole, C22; the wallpaper, the top row and the focused app's name in
+both appearances, the name at 4.5:1 or more on every part of the wallpaper, C30; the light on the focused poster and app
+alone, and none on a phone, with every poster's title shown, C23, C30; a Toggle's words, C18) and
+`python/tests/test_swiftui_forms.py` (`test_tv_styles`).
 
 **R-DEV-011.TC-2 — Chrome and examples of the three forms**
 
@@ -643,7 +658,7 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | C4 | `tvos` chrome MUST draw the full screen without a window or status bar, its content inset by the safe area of 60 points at the top and bottom and 80 points at the sides (`--mkd-safe-y`, `--mkd-safe-x`); the TV's bezel MUST lie outside the `tv` size (R-DEV-001.C4). |
 | C5 | At `watch`, the shared SwiftUI elements MUST take watchOS's forms: a `List`'s rows as separate rounded platters, a `TabView` as pages with a vertical page indicator beside the Digital Crown, a `Button` as a full-width capsule, a `Toggle` as a platter with the switch trailing, a `Picker` as a wheel, text in watchOS's type sizes, on black in both appearances. |
 | C6 | At `vision`, they MUST take visionOS's forms: controls as recessed or raised glass with white vibrant text in both appearances, a root `TabView` as the vertical tab bar ornament outside the window's leading edge, the bottom toolbar (`.toolbar` items of placement `.bottomOrnament` or `.bottomBar`) as an ornament overlapping the window's bottom edge, and a `NavigationSplitView` with its sidebar on darker glass. |
-| C7 | At `tv`, they MUST take tvOS's forms: a `TabView` as the tab bar at the top centre, 68 points tall with its top edge 46 points from the screen's, text only; a horizontal `ScrollView` as a shelf of cards running on past the screen's trailing edge; a `Button` as a capsule and a `List`'s rows as separate rounded rows on a translucent fill; text in tvOS's type styles (Title 1 76, Title 2 57, Title 3 48, Headline 38, Body 29, Caption 1 25 points); exactly the element carrying the new modifier `.focused()` MUST be drawn focused, raised and enlarged by a tenth, white with dark text where it is a control, with its shadow, and an unfocused one flat. |
+| C7 | At `tv`, they MUST take tvOS's forms: a `TabView` as the tab bar at the top centre, 68 points tall with its top edge 46 points from the screen's, a tab's symbol, when the source gives one, beside its title; a horizontal `ScrollView` as a shelf of cards running on past the screen's trailing edge; a `Button` as a capsule and a `List`'s rows as separate rounded rows on a translucent fill; text in tvOS's type styles (Title 1 76, Title 2 57, Title 3 48, Headline 38, Body 29, Caption 1 25 points); exactly the element carrying the new modifier `.focused()` MUST be drawn focused, raised and enlarged by a tenth, white with dark text where it is a control, with its shadow, and an unfocused one flat. |
 | C8 | The pack MUST offer the elements that belong to one of these forms alone, at least `WatchFace`, `Complication` (circular, rectangular, corner and inline families) and `SmartStack` for the watch, `Ornament` and `VolumeView` for visionOS, and `Shelf`, `PosterCard` and `TopShelf` for the TV, each with a `sample`, rendering without a diagnostic in every device form. |
 | C9 | Frames of the existing forms (`phone`, `tablet`, `desktop`, `wide` and their variants) MUST stay as they were; the conformance corpus's existing cases MUST NOT change except where they list the known devices, chrome kinds or elements. |
 | C10 | The gallery MUST show for `swiftui`, after its present examples, two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form. |
@@ -654,18 +669,19 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | C15 | The toolbar placement `.bottomOrnament` MUST be drawn as `.bottomBar` is, in every device form. |
 | C16 | At `vision`, a `HomeScreen` MUST be drawn as visionOS's Home View: without the glass window and the window bar, its `AppIcon`s round, in rows each offset from the one before. |
 | C17 | In `swiftui`, `.focused()` MUST set the view's state to `focused`, as `.state(.focused)` does, in every device form. |
-| C18 | At `tv`, a `Toggle` MUST be drawn without a switch, its row reading On or Off. |
+| C18 | At `tv`, a `Toggle` MUST be drawn without a switch, its row reading On or Off, or the text of its `onText` or `offText` when the source gives them. |
 | C19 | The `tv` form MUST follow the mockup's appearance: `swiftui` does not list it in `darkForms`. |
 | C20 | At `tv`, a `TopShelf` that is a child of a `HomeScreen` or of the screen MUST run to the screen's top, leading and trailing edges. |
 | C21 | At `tv`, a `HomeDock` MUST be drawn as the Home Screen's top row of apps on a glass shelf. |
-| C22 | At `tv`, an `AppIcon` MUST be a 5:3 tile with rounded corners whose name is shown only when it is focused. |
-| C23 | `PosterCard` MUST have the variants `poster` (2:3, the default) and `landscape` (16:9), its artwork drawn from its content over a gradient in its tint colour, its title and subtitle under it. |
+| C22 | At `tv`, an `AppIcon` MUST be a 5:3 tile with rounded corners whose name is shown only when it is focused, its artwork's ground running from edge to edge and its glyph whole in the middle; a symbol without artwork of its own MUST be drawn white, four fifths of the tile's height. |
+| C23 | `PosterCard` MUST have the variants `poster` (2:3, the default) and `landscape` (16:9), its artwork drawn from its content over a gradient in its tint colour, its title and subtitle always shown under it. |
 | C24 | At `watch`, a `Button` of style `.borderedProminent` or `.glassProminent` MUST be a capsule filled with its tint, the pack's green when no `.tint(…)` applies, its text black on a light tint and white on a dark one; in a `List` it MUST stand without a platter; with the role `.destructive` it MUST be filled with the danger colour. |
 | C25 | At `watch`, the back button and the items of the toolbar MUST be drawn as Liquid Glass circles 35 points in diameter, 15 points from the display's side and 18 from its top, in the leading and trailing corners, an item with an icon showing only its icon; items of the bottom bar MUST stand in the bottom corners, the middle one of three 46 points; the time and title MUST stand trailing beside a leading circle and centred when there is a trailing one. |
 | C26 | At `watch`, `.containerBackground(_:for:)` on the page shown MUST tint the whole display behind the content with its colour as a gradient darkening downwards, platters and buttons translucent over it; without it the display MUST stay black. In the other forms the modifier MUST be accepted and drawn as nothing. |
 | C27 | At `watch`, the page indicator's dots MUST be 6 points, the selected one white; when the page shown scrolls (a `List`, `Form` or `ScrollView`), the selected one MUST be a track 21 points tall in the other dots' grey with a white thumb at its top. |
 | C28 | At `watch`, a `NavigationSplitView` MUST be drawn as its sidebar alone in a navigation stack, the sidebar's title in the status row and its rows as platters. |
 | C29 | At `watch`, a `Gauge` in a `Complication` MUST be drawn without the family's disc: `.accessoryCircular` as an open arc with a marker at the value, `.accessoryCircularCapacity` as a ring over a darker track, a linear style as a bar, and in a `.corner` complication of an infograph face as an arc along the dial; its colours MUST be its `.tint(…)`, a `Gradient(colors:)` running along the arc. `WatchFace` MUST have the variants `modular` (the large time, drawn when none is given) and `infograph` (an analogue dial with hands at the face's time, up to four circular complications on it and four in the corners). |
+| C30 | At `tv`, the Home Screen's wallpaper, its `HomeDock` and the focused app's name MUST follow the mockup's appearance, and the artwork of a focused `PosterCard` or `AppIcon` MUST be lit from above, an unfocused one not. |
 | V1 | The same `NavigationStack` with a `List` renders as platters on a watch, as glass in a visionOS window and as focusable rows on a TV, and unchanged on a phone. |
 
 ---
@@ -738,6 +754,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.5 | 2026-12-15 | as built (#191): the TV closer to Apple's pictures: a tab's symbol (C7), a Toggle's own words (C18), wide app artwork (C22), a poster's title always shown (C23), the Home Screen in both appearances and the light on the focused artwork (C30) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.25 | 2026-12-15 | as built (#184): the watch form closer to Apple's watchOS 26 pictures: the page shown gives the title (C2), prominent buttons (C24), glass circles for back and toolbar (C25), the container background (C26), the page indicator's track (C27), the collapsed split view (C28), gauges and the infograph face (C29) |
 | 0.25.12 | 2026-12-14 | as built (#170): the tvOS form — C4 and C7 as built (no chrome markup, the bezel outside, the safe area, the tab bar's size and place, capsules, rows, tvOS's type styles, focus a tenth larger and white); C17–C23 discovered: .focused() as state focused, the Toggle reading On or Off, the form following the appearance, the Home Screen's Top Shelf, top row and tiles, PosterCard's variants; TC-1, TC-2 |
@@ -761,6 +778,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.25 | 2026-12-15 | as built (#184): the watch form closer to Apple's watchOS 26 pictures: the page shown gives the title (C2), prominent buttons (C24), glass circles for back and toolbar (C25), the container background (C26), the page indicator's track (C27), the collapsed split view (C28), gauges and the infograph face (C29) |
 | 0.25.12 | 2026-12-14 | as built (#170): the tvOS form — C4 and C7 as built (no chrome markup, the bezel outside, the safe area, the tab bar's size and place, capsules, rows, tvOS's type styles, focus a tenth larger and white); C17–C23 discovered: .focused() as state focused, the Toggle reading On or Off, the form following the appearance, the Home Screen's Top Shelf, top row and tiles, PosterCard's variants; TC-1, TC-2 |
 | 0.25.11 | 2026-12-14 | as built (#169): the visionOS form — a root TabView and the bottom toolbar (.bottomBar too) as ornaments (C6), swiftui's darkForms lists vision (C12), .bottomOrnament drawn as .bottomBar in every form (C15), the Home View at vision (C16); TC-1, TC-2 and TC-M1 name the vision tests and clauses |

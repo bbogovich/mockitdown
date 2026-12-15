@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The three forms, automated
-verifies: [C1, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15, C17, C18, C19, C23, C24, C25, C26, C27, C28, C29]
+verifies: [C1, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15, C17, C18, C19, C22, C23, C24, C25, C26, C27, C28, C29, C30]
 ---
 
 1. Python and TypeScript unit tests: `swiftui` resolves `watch`, `vision` and `tv` to the sizes of C1 and the chrome kinds
@@ -45,6 +45,12 @@ chrome); step 4 for the TV in `typescript/tests/browser/forms.spec.mjs` (TC-1.4:
 Body 29 and the title in Title 3, a list's rows separate rounded rows on a fill without separators, the Toggle
 reading On without a switch (C18); three posters and three buttons with `.focused()` on the second of each, the
 focused poster's artwork and the focused button a tenth larger, shadowed, the button white with dark text, the
-others flat; the tab bar 68 points tall, 46 points from the top, centred, text only, and every text inside the safe
+others flat; the tab bar 68 points tall, 46 points from the top, centred, a symbol beside a tab's title only where the source gives one, and every text inside the safe
 area, exactly at its inset at the corners). Conformance cases `device-swiftui-tv`, `chrome-swiftui-tv-shelf`,
 `chrome-swiftui-tv-home`, `chrome-tvos`.
+
+The TV against Apple's pictures (#191): `typescript/tests/browser/forms.spec.mjs` (TC-1.4, one test each: an app's wide
+artwork, its ground from edge to edge and its glyph whole, C22; the wallpaper, the top row and the focused app's name in
+both appearances, the name at 4.5:1 or more on every part of the wallpaper, C30; the light on the focused poster and app
+alone, and none on a phone, with every poster's title shown, C23, C30; a Toggle's words, C18) and
+`python/tests/test_swiftui_forms.py` (`test_tv_styles`).
