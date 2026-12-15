@@ -369,7 +369,8 @@ class ControlRoles:
             + val_html + btns + "</div>"
 
     def r_datepicker(self, v: View) -> str:
-        variant = _name(v.attr("variant", "style"))
+        # The style the pack draws at this device form (UIKit's wheels are a date field on the Mac, R-PACK-041.C3).
+        variant = self.pack.form_variant(self.device, v.name, _name(v.attr("variant", "style")))
         if variant in DATE_STYLES:
             return self._date_style(v, variant)
         value = v.attr("selection", "date", "value", "text")

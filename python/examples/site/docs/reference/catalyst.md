@@ -106,7 +106,7 @@ UIBarButtonItem("Share", systemImage: "square.and.arrow.up")
 
 ### `UIButton`
 
-A button: in the Mac idiom a push button; in the iPad idiom its configuration's look — .variant(.plain), .gray, .tinted, .filled, .borderless
+A button: in the Mac idiom a push button, in the iPad idiom its configuration's look; .variant(.gray) is filled with grey, .tinted with a light tint, .filled with the full tint, .plain and .borderless have no fill
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · variants <code>automatic</code>, <code>plain</code>, <code>gray</code>, <code>tinted</code>, <code>filled</code>, <code>borderless</code></p>
 
@@ -174,7 +174,7 @@ UIColorWell(.orange)
 
 ### `UIDatePicker`
 
-A date picker: .variant(.compact) (the default), .inline for the calendar, .wheels for the wheels
+A date picker: .variant(.compact) (the default), .inline for the calendar, .wheels for the wheels; the Mac idiom has no wheels, so .compact and .wheels are its date field
 
 <p class="ref-props">role <code>datepicker</code> · arguments <code>label</code> · defaults <code>variant: &quot;compact&quot;</code> · variants <code>automatic</code>, <code>compact</code>, <code>inline</code>, <code>wheels</code></p>
 

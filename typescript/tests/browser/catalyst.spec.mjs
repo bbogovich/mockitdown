@@ -104,6 +104,91 @@ const SCREEN = `UINavigationController {
   .toolbar { UIBarButtonItem("Share", systemImage: "square.and.arrow.up") }
 }`;
 
+/** Renders a source in the pack and reads what `pick` returns from its frame. */
+async function readFrame(page, code, appearance, pick) {
+  await page.evaluate(async ([src, look]) => {
+    const m = document.createElement("mockitdown-mockup");
+    m.setAttribute("pack", "catalyst");
+    m.setAttribute("appearance", look);
+    const script = document.createElement("script");
+    script.type = "text/mockitdown";
+    script.textContent = src;
+    m.append(script);
+    m.style.cssText = "position:absolute;left:0;top:0;width:1280px";
+    document.body.replaceChildren(m);
+    await m.rendered;
+  }, [code, appearance]);
+  expect(await page.evaluate(() => document.querySelector("mockitdown-mockup").diagnostics.map(String))).toEqual([]);
+  return page.locator("mockitdown-mockup .mkd-frame").evaluate(pick);
+}
+const PAD = "\n.userInterfaceIdiom(.pad)";
+
+const DATES = `VStack(alignment: .leading) {
+  UIDatePicker("Cook on", selection: "2026-12-18").variant(.wheels)
+  UIDatePicker("Serve on", selection: "2026-12-18").variant(.compact)
+}`;
+
+test("TC-1 step 5: UIDatePicker's wheels are the compact date field in the Mac idiom, wheels in the iPad idiom (R-PACK-041 C3)", async ({ page }) => {
+  const errors = await open(page, "#pack=catalyst");
+  for (const appearance of ["light", "dark"]) {
+    const pick = (frame) => [...frame.querySelectorAll('[data-el="UIDatePicker"]')].map((e) => {
+      const control = e.querySelector(".mkd-field__control"), css = control && getComputedStyle(control);
+      return {
+        wheel: e.classList.contains("mkd-wheel"), columns: e.querySelectorAll(".mkd-wheel__column").length,
+        text: control?.textContent.trim(), label: e.querySelector(".mkd-field__label")?.textContent.trim(),
+        height: control?.offsetHeight, font: css && parseFloat(css.fontSize), radius: css?.borderRadius,
+        outlined: !!css && css.boxShadow !== "none",
+      };
+    });
+    const mac = await readFrame(page, DATES, appearance, pick);
+    // the Mac's date field, as high as its text fields, at 13 points; both styles alike
+    const field = { wheel: false, columns: 0, text: "12/18/2026, 9:41 AM", height: 22, font: 13, radius: "6px", outlined: true };
+    expect(mac, appearance).toEqual([{ ...field, label: "Cook on" }, { ...field, label: "Serve on" }]);
+    const [wheels, compact] = await readFrame(page, DATES + PAD, appearance, pick);
+    expect([wheels.wheel, wheels.columns], appearance).toEqual([true, 4]);  // the day, the hour, the minute, AM/PM
+    expect([compact.wheel, compact.text, compact.outlined], appearance).toEqual([false, "Dec 18, 20269:41 AM", false]);
+  }
+  expect(errors).toEqual([]);
+});
+
+const BUTTONS = `HStack {
+  UIButton("Edit")
+  UIButton("Edit").variant(.gray)
+  UIButton("Edit").variant(.tinted)
+  UIButton("Edit").variant(.filled)
+  UIButton("Edit", role: .destructive).variant(.tinted)
+}`;
+
+test("TC-1 step 6: UIButton .gray and .tinted have a grey and a tinted fill of their own in both idioms (R-PACK-041 C4)", async ({ page }) => {
+  const errors = await open(page, "#pack=catalyst");
+  for (const appearance of ["light", "dark"]) {
+    const accent = appearance === "dark" ? [10, 132, 255] : [0, 122, 255];
+    const grey = `rgba(118, 118, 128, ${appearance === "dark" ? 0.24 : 0.12})`;
+    const label = appearance === "dark" ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)";
+    const tint = `rgb(${accent.join(", ")})`;
+    const pick = (frame) => [...frame.querySelectorAll('[data-el="UIButton"]')].map((e) => {
+      const css = getComputedStyle(e);
+      return { fill: css.backgroundColor, color: css.color, height: e.offsetHeight, font: parseFloat(css.fontSize) };
+    });
+    /** A colour as [r, g, b, alpha], each channel from 0 to 255. */
+    const channels = (c) => {
+      const n = c.match(/-?[\d.]+(?=[ ,)/])/g).map(Number);
+      return c.startsWith("color(srgb") ? [...n.slice(0, 3).map((x) => Math.round(x * 255)), n[3] ?? 1] : [...n.slice(0, 3), n[3] ?? 1];
+    };
+    for (const [idiom, src, height, font] of [["mac", BUTTONS, 24, 13], ["pad", BUTTONS + PAD, 34, 17]]) {
+      const at = `${appearance} ${idiom}`;
+      const [plain, gray, tinted, filled, destructive] = await readFrame(page, src, appearance, pick);
+      expect(gray.fill, at).toBe(grey);
+      expect(channels(tinted.fill), at).toEqual([...accent, 0.15]);
+      expect(filled.fill, at).toBe(tint);
+      expect(new Set([plain, gray, tinted, filled, destructive].map((b) => b.fill)).size, at).toBe(5);
+      expect([gray.color, tinted.color], at).toEqual([idiom === "mac" ? label : tint, tint]);
+      for (const b of [gray, tinted]) expect([b.height, b.font], at).toEqual([height, font]);
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
 test("TC-1 step 4: one screen in both idioms, with and without NSToolbar (R-PACK-041 C2, C3, C5, V1)", async ({ page }) => {
   const errors = await open(page, "#pack=catalyst");
   const read = (src) => page.evaluate(async (code) => {

@@ -21,6 +21,20 @@
 .mkd-pack-catalyst .mkd-frame[data-idiom="mac"] .mkd-toggle { flex-direction: row-reverse; justify-content: flex-end; gap: 7px; }
 .mkd-pack-catalyst .mkd-frame[data-idiom="mac"] .mkd-toggle__track { flex: none; }
 
+/* ---------- UIButton .gray and .tinted: a capsule filled with grey or with a light tint, its title in the tint ---------- */
+.mkd-pack-catalyst .mkd-button:is([data-variant="gray"], [data-variant="tinted"]) { --uk-fill: var(--mkd-fill-3); height: var(--mkd-control-h); padding: 0 14px; background: var(--uk-fill); }
+.mkd-pack-catalyst .mkd-button[data-variant="tinted"] { --uk-fill: color-mix(in srgb, var(--mkd-accent) 15%, transparent); }
+.mkd-pack-catalyst .mkd-button[data-variant="tinted"][data-role="destructive"] { --uk-fill: color-mix(in srgb, var(--mkd-danger) 15%, transparent); }
+.mkd-pack-catalyst .mkd-button:is([data-variant="gray"], [data-variant="tinted"])[data-size="small"] { height: 28px; padding: 0 10px; font-size: 15px; }
+.mkd-pack-catalyst .mkd-button:is([data-variant="gray"], [data-variant="tinted"])[data-size="mini"] { height: 22px; padding: 0 8px; font-size: 13px; }
+.mkd-pack-catalyst .mkd-button:is([data-variant="gray"], [data-variant="tinted"]):is([data-size="large"], [data-size="extraLarge"]) { height: 50px; padding: 0 20px; font-weight: 600; }
+.mkd-pack-catalyst .mkd-button:is([data-variant="gray"], [data-variant="tinted"])[data-icon-only="true"] { width: var(--mkd-control-h); padding: 0; }
+/* the Mac idiom: the push button's size, the grey one's title in the label colour */
+.mkd-pack-catalyst .mkd-frame[data-idiom="mac"] .mkd-button:is([data-variant="gray"], [data-variant="tinted"]) { height: 24px; padding: 0 12px; font-size: 13px; font-weight: 400; }
+.mkd-pack-catalyst .mkd-frame[data-idiom="mac"] .mkd-button:is([data-variant="gray"], [data-variant="tinted"]):is([data-size="large"], [data-size="extraLarge"]) { height: 30px; }
+.mkd-pack-catalyst .mkd-frame[data-idiom="mac"] .mkd-button:is([data-variant="gray"], [data-variant="tinted"])[data-icon-only="true"] { padding: 0; }
+.mkd-pack-catalyst .mkd-frame[data-idiom="mac"] .mkd-button[data-variant="gray"] { color: var(--mkd-fg); }
+
 /* ---------- UIPageControl: a dot per page, the current one filled ---------- */
 .mkd-pack-catalyst .mkd-pagination[data-el="UIPageControl"] { gap: 9px; padding: 6px 10px; }
 .mkd-pack-catalyst .mkd-pagination[data-el="UIPageControl"] .mkd-pagination__item { min-width: 0; width: 7px; height: 7px; padding: 0; border-radius: 50%; background: var(--mkd-fg-3); font-size: 0; }

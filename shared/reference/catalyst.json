@@ -149,7 +149,7 @@
     "filled",
     "borderless"
    ],
-   "doc": "A button: in the Mac idiom a push button; in the iPad idiom its configuration's look — .variant(.plain), .gray, .tinted, .filled, .borderless",
+   "doc": "A button: in the Mac idiom a push button, in the iPad idiom its configuration's look; .variant(.gray) is filled with grey, .tinted with a light tint, .filled with the full tint, .plain and .borderless have no fill",
    "own": true,
    "sample": "UIButton(\"Save\")",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { UIButton(\"Save\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { UIButton(\"Save\").variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { UIButton(\"Save\").variant(\"gray\"); Text(\"gray\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { UIButton(\"Save\").variant(\"tinted\"); Text(\"tinted\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { UIButton(\"Save\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { UIButton(\"Save\").variant(\"borderless\"); Text(\"borderless\").font(.caption).foregroundStyle(.secondary) }\n}"
@@ -206,7 +206,7 @@
     "inline",
     "wheels"
    ],
-   "doc": "A date picker: .variant(.compact) (the default), .inline for the calendar, .wheels for the wheels",
+   "doc": "A date picker: .variant(.compact) (the default), .inline for the calendar, .wheels for the wheels; the Mac idiom has no wheels, so .compact and .wheels are its date field",
    "own": true,
    "sample": "UIDatePicker(\"Cook on\", selection: \"2026-12-18\")",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { UIDatePicker(\"Cook on\", selection: \"2026-12-18\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { UIDatePicker(\"Cook on\", selection: \"2026-12-18\").variant(\"compact\"); Text(\"compact\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { UIDatePicker(\"Cook on\", selection: \"2026-12-18\").variant(\"inline\"); Text(\"inline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { UIDatePicker(\"Cook on\", selection: \"2026-12-18\").variant(\"wheels\"); Text(\"wheels\").font(.caption).foregroundStyle(.secondary) }\n}"

@@ -5,7 +5,8 @@ Catalyst app chooses one of two idioms, and the choice changes every control and
 same source in both:
 
 - the **Mac idiom** (*Optimize Interface for Mac*), the default: the interface at 100 % with the Mac's controls —
-  push buttons, pop-up buttons and check boxes in place of capsules, menus and switches — and 13-point body text;
+  push buttons, pop-up buttons and check boxes in place of capsules, menus and switches, and a date field for a
+  `UIDatePicker`, with `.wheels` too — and 13-point body text;
 - the **iPad idiom** (*Scale Interface to Match iPad*), for the screen whose root view carries
   `.userInterfaceIdiom(.pad)`: iPadOS draws the interface, its controls included, and the Mac scales it to 77 %, so
   17-point body text is shown at 13.09 points.

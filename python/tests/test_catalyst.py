@@ -118,6 +118,28 @@ class CatalystPackTests(unittest.TestCase):
         self.assertNotIn("mkd-wheel", mac)
         self.assertIn("mkd-wheel", _render(picker + "\n.userInterfaceIdiom(.pad)", device="fit"))
 
+    def test_date_picker_per_idiom(self):  # C3: the Mac idiom has no wheels, its compact style is a date field
+        for style in ("compact", "wheels", "automatic"):
+            with self.subTest(style=style):
+                mac = _render(f'UIDatePicker("Cook on", selection: "2026-12-18").variant(.{style})', device="fit")
+                self.assertIn('data-kind="field"', mac)
+                self.assertIn("12/18/2026, 9:41 AM", mac)
+                self.assertNotIn("mkd-wheel", mac)
+        pad = {s: _render(f'UIDatePicker("Cook on", selection: "2026-12-18").variant(.{s})\n.userInterfaceIdiom(.pad)',
+                          device="fit") for s in ("compact", "wheels")}
+        self.assertIn('data-kind="compact"', pad["compact"])
+        self.assertIn('class="mkd-wheel"', pad["wheels"])
+        self.assertIn("mkd-calendar", _render('UIDatePicker("Cook on").variant(.inline)', device="fit"))
+        # SwiftUI's own name keeps swiftui's drawing in either pack
+        self.assertIn("mkd-wheel", _render('DatePicker("Cook on").datePickerStyle(.wheel)', device="desktop"))
+
+    def test_button_configurations(self):  # C4: .gray and .tinted keep their names, so each has its own fill
+        for style, drawn in (("gray", "gray"), ("tinted", "tinted"), ("filled", "borderedProminent")):
+            for idiom in ("", "\n.userInterfaceIdiom(.pad)"):
+                with self.subTest(style=style, idiom=idiom):
+                    self.assertIn(f'data-variant="{drawn}"',
+                                  _render(f'UIButton("Save").variant(.{style}){idiom}', device="fit"))
+
     def test_samples(self):  # C7
         for name in SAMPLED:
             self.assertRegex(self.pack["elements"][name].get("sample", ""), rf"^{name}( \{{|\()", name)

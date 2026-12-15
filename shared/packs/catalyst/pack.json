@@ -128,7 +128,7 @@
         "filled",
         "borderless"
       ],
-      "doc": "A button: in the Mac idiom a push button; in the iPad idiom its configuration's look — .variant(.plain), .gray, .tinted, .filled, .borderless",
+      "doc": "A button: in the Mac idiom a push button, in the iPad idiom its configuration's look; .variant(.gray) is filled with grey, .tinted with a light tint, .filled with the full tint, .plain and .borderless have no fill",
       "sample": "UIButton(\"Save\")"
     },
     "UIBarButtonItem": {
@@ -274,7 +274,7 @@
         "inline",
         "wheels"
       ],
-      "doc": "A date picker: .variant(.compact) (the default), .inline for the calendar, .wheels for the wheels",
+      "doc": "A date picker: .variant(.compact) (the default), .inline for the calendar, .wheels for the wheels; the Mac idiom has no wheels, so .compact and .wheels are its date field",
       "sample": "UIDatePicker(\"Cook on\", selection: \"2026-12-18\")"
     },
     "UIPickerView": {
@@ -343,8 +343,6 @@
   },
   "variantNames": {
     "UIButton": {
-      "gray": "bordered",
-      "tinted": "bordered",
       "filled": "borderedProminent"
     },
     "UITextField": {
@@ -365,6 +363,11 @@
     "desktop": {
       "UIPickerView": {
         "wheel": "menu"
+      },
+      "UIDatePicker": {
+        "automatic": "field",
+        "compact": "field",
+        "wheel": "field"
       }
     }
   },

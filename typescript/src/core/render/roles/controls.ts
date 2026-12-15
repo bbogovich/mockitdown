@@ -244,7 +244,8 @@ export const ControlRoles: Record<string, RoleFn> = {
     return this.open(v, "stepper") + (label ? `<span class="mkd-stepper__label">${label}</span>` : "") + valHtml + btns + "</div>";
   },
   datepicker(v) {
-    const variant = name(at(v, "variant", "style"));
+    // The style the pack draws at this device form (UIKit's wheels are a date field on the Mac, R-PACK-041.C3).
+    const variant = this.pack.formVariant(this.device, v.name, name(at(v, "variant", "style")));
     if (DATE_STYLES.includes(variant)) return this.dateStyle(v, variant);
     const value = at(v, "selection", "date", "value", "text");
     const shown = pyBool(value) ? formatDate(value, name(at(v, "format")) || "medium") : "";
