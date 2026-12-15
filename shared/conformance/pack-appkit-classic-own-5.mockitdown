@@ -1,0 +1,47 @@
+// appkit-classic own elements: NSTabViewItem, NSTableColumn, NSTableRow, NSTableView, NSTextField, NSTextView, NSTokenField, NSToolbar, NSToolbarItem, NSVisualEffectView, NSWindow, Window
+VStack(alignment: .leading, spacing: 12) {
+  TabView { NSTabViewItem("Inbox") { Text("Inbox content") }; NSTabViewItem("Archive") { Text("Archive content") } }
+  NSTableColumn("Title")
+  NSTableRow() { Text("Ana Lima"); Text("Active") }
+  NSTableView(sortColumn: "Name", selectedRows: [1]) {
+  NSTableColumn("Name")
+  NSTableColumn("Kind")
+  NSTableColumn("Size")
+  NSTableRow { Label("Field Notes", systemImage: "folder"); Text("Folder"); Text("--") }
+  NSTableRow { Label("Budget.numbers", systemImage: "doc"); Text("Numbers"); Text("312 KB") }
+  NSTableRow { Label("Itinerary.pdf", systemImage: "doc"); Text("PDF"); Text("1.2 MB") }
+}
+.variant(.alternating)
+.frame(width: 380)
+  NSTextField("Name")
+  NSTextView(text: "Dear Sam, the drawings for the north wing are ready for your review.").frame(width: 260, height: 90)
+  NSTokenField {
+  Tag("Dana Reyes")
+  Tag("Omar Haddad")
+  Tag("Studio")
+}
+.frame(width: 300)
+  NSToolbar {
+  NSToolbarItem("Back", systemImage: "chevron.left")
+  NSToolbarItem("Forward", systemImage: "chevron.right")
+  Text("Documents").bold()
+  Spacer()
+  NSToolbarItem("View", systemImage: "square.grid.2x2")
+  NSToolbarItem("Share", systemImage: "square.and.arrow.up")
+  NSSearchField("Search").frame(width: 140)
+}
+.frame(width: 520)
+  NSToolbarItem("Share", systemImage: "square.and.arrow.up")
+  NSVisualEffectView {
+  Text("On the sidebar material").padding()
+}
+  NSWindow("Untitled") {
+  Text("Shopping list").padding()
+}
+.frame(width: 280, height: 150)
+  Window("Untitled") {
+  Text("Shopping list").padding()
+}
+.frame(width: 280, height: 150)
+}
+.padding()

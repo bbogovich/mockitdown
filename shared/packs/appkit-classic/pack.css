@@ -1,0 +1,606 @@
+/* mockitdown pack: AppKit as macOS 14 Sonoma draws it, before Liquid Glass (R-PACK-040).
+ *
+ * Every selector is scoped to .mkd-pack-appkit-classic. Colours, materials and the desktop picture are tokens
+ * (pack.json), so light and dark switch by tokens alone. The desktop's canvas, menu bar and Dock are laid out by the
+ * partial shared with swiftui (mac-desktop.css); this file gives them Sonoma's materials and draws the windows and
+ * controls: 10-point window corners, the unified title bar and toolbar with plain icons over a hairline, 22-point
+ * controls and 13-point text. Nothing here is glass: no specular edges, no floating capsules.
+ */
+
+@import "../_partials/mac-desktop.css";
+
+/* ---------- type and the window background ---------- */
+.mkd-pack-appkit-classic .mkd-frame { font-size: 13px; line-height: 16px; -webkit-font-smoothing: antialiased; }
+.mkd-pack-appkit-classic .mkd-frame .mkd-screen { background: var(--mkd-window-bg); }
+.mkd-pack-appkit-classic .mkd-frame[data-fit="true"] .mkd-screen { background: var(--mkd-window-bg); }
+.mkd-pack-appkit-classic .mkd-text { line-height: 1.25; }
+.mkd-pack-appkit-classic .mkd-icon { stroke-width: var(--mkd-icon-stroke); }
+
+/* ---------- the window chrome: 10-point corners, the traffic lights, a title bar on the window's grey ---------- */
+.mkd-pack-appkit-classic .mkd-frame[data-chrome="macos"] { border: 0; border-radius: var(--mkd-window-radius); box-shadow: var(--mkd-window-shadow); }
+.mkd-pack-appkit-classic .mkd-frame[data-chrome="macos"] .mkd-window { border-radius: var(--mkd-window-radius); box-shadow: var(--mkd-window-shadow); }
+.mkd-pack-appkit-classic .mkd-chrome--titlebar[data-chrome="macos"] {
+  height: 28px;
+  gap: 8px;
+  padding: 0 8px;
+  background: var(--mkd-chrome-bg);
+  border-bottom: 1px solid var(--mkd-titlebar-line);
+  color: var(--mkd-chrome-fg);
+}
+.mkd-pack-appkit-classic .mkd-chrome--titlebar[data-chrome="macos"] .mkd-chrome__lights { gap: 8px; padding-left: 5px; }
+.mkd-pack-appkit-classic :is(.mkd-chrome__lights i, .mkd-chrome--lights i) { width: 12px; height: 12px; box-shadow: inset 0 0 0 0.5px var(--mkd-light-line); }
+.mkd-pack-appkit-classic .mkd-chrome__lights i { background: var(--mkd-light-close); }
+.mkd-pack-appkit-classic .mkd-chrome__lights i[data-light="min"] { background: var(--mkd-light-min); }
+.mkd-pack-appkit-classic .mkd-chrome__lights i[data-light="max"] { background: var(--mkd-light-max); }
+.mkd-pack-appkit-classic .mkd-chrome--titlebar[data-chrome="macos"] { position: relative; }
+.mkd-pack-appkit-classic .mkd-chrome--titlebar[data-chrome="macos"] .mkd-chrome__title { position: absolute; left: 80px; right: 80px; margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--mkd-chrome-fg); }
+/* unified title bar and toolbar: 52 points, the title at the leading side after the lights, the items plain */
+.mkd-pack-appkit-classic :is(.mkd-frame, .mkd-window)[data-titlebar] > .mkd-chrome--titlebar[data-chrome="macos"] { height: 52px; padding: 0 12px 0 20px; gap: 14px; }
+.mkd-pack-appkit-classic :is(.mkd-frame, .mkd-window)[data-titlebar] > .mkd-chrome--titlebar[data-chrome="macos"] .mkd-chrome__lights { padding: 0 6px 0 0; }
+.mkd-pack-appkit-classic :is(.mkd-frame, .mkd-window)[data-titlebar] > .mkd-chrome--titlebar[data-chrome="macos"] .mkd-chrome__title { position: static; flex: none; margin: 0; text-align: left; font-size: 15px; }
+.mkd-pack-appkit-classic .mkd-chrome__toolbar { display: flex; align-items: center; gap: 6px; }
+.mkd-pack-appkit-classic .mkd-chrome__spacer { flex: 1 1 auto; }
+
+/* toolbar items: icons alone, with no bezel; a pressed one on a faint rounded fill */
+.mkd-pack-appkit-classic :is(.mkd-chrome__toolbar, .mkd-split__toolbar, .mkd-navbar__leading, .mkd-navbar__trailing, .mkd-toolbar) > .mkd-button:not([data-variant="default"], [data-variant="borderedProminent"], [data-variant="primary"]),
+.mkd-pack-appkit-classic .mkd-button[data-el="NSToolbarItem"] {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  box-shadow: none;
+  color: var(--mkd-chrome-fg-2);
+}
+.mkd-pack-appkit-classic :is(.mkd-chrome__toolbar, .mkd-split__toolbar, .mkd-navbar__leading, .mkd-navbar__trailing) > .mkd-button:has(> .mkd-button__icon) > .mkd-button__label,
+.mkd-pack-appkit-classic .mkd-button[data-el="NSToolbarItem"]:has(> .mkd-button__icon) > .mkd-button__label { display: none; }
+.mkd-pack-appkit-classic :is(.mkd-chrome__toolbar, .mkd-split__toolbar, .mkd-navbar__leading, .mkd-navbar__trailing, .mkd-toolbar) > .mkd-button .mkd-icon,
+.mkd-pack-appkit-classic .mkd-button[data-el="NSToolbarItem"] .mkd-icon { width: 17px; height: 17px; stroke-width: 1.6; }
+.mkd-pack-appkit-classic :is(.mkd-chrome__toolbar, .mkd-toolbar) > .mkd-button[data-selected="true"],
+.mkd-pack-appkit-classic .mkd-button[data-el="NSToolbarItem"][data-selected="true"] { background: var(--mkd-fill-2); color: var(--mkd-chrome-fg); }
+
+/* ---------- windows drawn inside a mockup: NSWindow, and Window on the Desktop ---------- */
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]),
+.mkd-pack-appkit-classic .mkd-frame[data-device] .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--mkd-window-radius);
+  background: var(--mkd-window-bg);
+  box-shadow: var(--mkd-window-shadow);
+  color: var(--mkd-fg);
+}
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"])::before,
+.mkd-pack-appkit-classic .mkd-frame[data-device] .mkd-card:is([data-el="NSWindow"], [data-el="Window"])::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  left: 13px;
+  width: 52px;
+  height: 12px;
+  background:
+    radial-gradient(circle at 6px 6px, var(--mkd-light-close) 5.6px, var(--mkd-light-line) 5.7px, transparent 6.1px),
+    radial-gradient(circle at 26px 6px, var(--mkd-light-min) 5.6px, var(--mkd-light-line) 5.7px, transparent 6.1px),
+    radial-gradient(circle at 46px 6px, var(--mkd-light-max) 5.6px, var(--mkd-light-line) 5.7px, transparent 6.1px);
+}
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]):is([data-state="inactive"], [data-variant="inactive"]),
+.mkd-pack-appkit-classic .mkd-frame[data-device] .mkd-card:is([data-el="NSWindow"], [data-el="Window"]):is([data-state="inactive"], [data-variant="inactive"]) {
+  --mkd-light-close: var(--mkd-light-off); --mkd-light-min: var(--mkd-light-off); --mkd-light-max: var(--mkd-light-off);
+  --mkd-light-line: var(--mkd-light-off-line); --mkd-chrome-fg: var(--mkd-fg-3);
+  box-shadow: var(--mkd-window-shadow-inactive);
+}
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) > .mkd-card__header,
+.mkd-pack-appkit-classic .mkd-frame[data-device] .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) > .mkd-card__header {
+  flex: none;
+  justify-content: center;
+  height: 28px;
+  padding: 0 70px;
+  background: var(--mkd-chrome-bg);
+  border-bottom: 1px solid var(--mkd-titlebar-line);
+}
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) > .mkd-card__header .mkd-card__icon { display: none; }
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) > .mkd-card__header .mkd-card__titles { flex: 0 1 auto; align-items: center; }
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) > .mkd-card__header .mkd-card__title,
+.mkd-pack-appkit-classic .mkd-frame[data-device] .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) > .mkd-card__header .mkd-card__title { font-size: 13px; font-weight: 700; color: var(--mkd-chrome-fg); }
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) > .mkd-card__body,
+.mkd-pack-appkit-classic .mkd-frame[data-device] .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) > .mkd-card__body { flex: 1 1 auto; min-height: 0; padding: 0; gap: 0; }
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) > .mkd-card__body > .mkd-hstack:first-child:not([data-el="NSToolbar"], [data-el="WindowToolbar"]) { flex: 1 1 auto; align-self: stretch; min-height: 0; }
+/* a window holding its own toolbar has no title bar of its own: the toolbar is the title bar */
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]):has([data-el="NSToolbar"], [data-el="WindowToolbar"]) > .mkd-card__header,
+.mkd-pack-appkit-classic .mkd-frame[data-device] .mkd-card:is([data-el="NSWindow"], [data-el="Window"]):has([data-el="NSToolbar"], [data-el="WindowToolbar"]) > .mkd-card__header { display: none; }
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]):has([data-el="NSToolbar"], [data-el="WindowToolbar"])::before { top: 20px; left: 20px; }
+/* a utility panel: a smaller title bar */
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"], [data-el="NSPanel"])[data-variant="panel"] > .mkd-card__header { height: 22px; }
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"], [data-el="NSPanel"])[data-variant="panel"] > .mkd-card__header .mkd-card__title { font-size: 11px; }
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"])[data-variant="hud"] { --mkd-window-bg: var(--mkd-hud-bg); --mkd-chrome-bg: transparent; --mkd-fg: #ffffff; --mkd-chrome-fg: #ffffff; }
+
+/* the toolbar: 52 points under the traffic lights' row, the title bold at the leading side, items plain */
+.mkd-pack-appkit-classic .mkd-hstack:is([data-el="NSToolbar"], [data-el="WindowToolbar"]) {
+  flex: none;
+  flex-wrap: nowrap;
+  align-self: stretch;
+  align-items: center;
+  height: 52px;
+  gap: 8px;
+  padding: 0 12px;
+  background: var(--mkd-chrome-bg);
+  border-bottom: 1px solid var(--mkd-titlebar-line);
+  color: var(--mkd-chrome-fg);
+}
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) > .mkd-card__body > .mkd-hstack:is([data-el="NSToolbar"], [data-el="WindowToolbar"]):first-child { padding-left: 92px; }
+.mkd-pack-appkit-classic .mkd-hstack:is([data-el="NSToolbar"], [data-el="WindowToolbar"]) > .mkd-text { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.mkd-pack-appkit-classic .mkd-hstack:is([data-el="NSToolbar"], [data-el="WindowToolbar"]) > .mkd-button:not([data-el="NSToolbarItem"], [data-variant="default"]) {
+  min-width: 28px; height: 28px; padding: 0 6px; border: 0; border-radius: 6px; background: none; box-shadow: none; color: var(--mkd-chrome-fg-2);
+}
+.mkd-pack-appkit-classic .mkd-hstack:is([data-el="NSToolbar"], [data-el="WindowToolbar"]) .mkd-segmented__items { padding: 0; gap: 2px; background: none; box-shadow: none; }
+.mkd-pack-appkit-classic .mkd-hstack:is([data-el="NSToolbar"], [data-el="WindowToolbar"]) .mkd-segmented__item { height: 28px; padding: 0 7px; color: var(--mkd-chrome-fg-2); background: none; box-shadow: none; }
+.mkd-pack-appkit-classic .mkd-hstack:is([data-el="NSToolbar"], [data-el="WindowToolbar"]) .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-fill-2); color: var(--mkd-chrome-fg); }
+.mkd-pack-appkit-classic .mkd-hstack:is([data-el="NSToolbar"], [data-el="WindowToolbar"]) .mkd-segmented__item .mkd-icon { width: 17px; height: 17px; }
+.mkd-pack-appkit-classic .mkd-hstack:is([data-el="NSToolbar"], [data-el="WindowToolbar"]) .mkd-toolbar { gap: 2px; padding: 0; background: none; border: 0; box-shadow: none; }
+
+/* ---------- the source list: grey section titles, accent-tinted icons, a rounded selection ---------- */
+.mkd-pack-appkit-classic .mkd-list[data-variant="sidebar"] {
+  flex: none;
+  align-self: stretch;
+  gap: 0;
+  padding: 10px 10px 12px;
+  background: var(--mkd-sidebar-bg);
+  border-right: 1px solid var(--mkd-divider);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) .mkd-list[data-variant="sidebar"] { padding-top: 40px; }
+.mkd-pack-appkit-classic .mkd-split > .mkd-split__col[data-col="sidebar"] { flex: 0 0 220px; background: var(--mkd-sidebar-bg); border-right: 1px solid var(--mkd-divider); }
+.mkd-pack-appkit-classic .mkd-split > .mkd-split__col[data-col="sidebar"] + .mkd-split__col { border-left: 0; }
+.mkd-pack-appkit-classic .mkd-split__col[data-col="sidebar"] .mkd-list { background: transparent; }
+.mkd-pack-appkit-classic .mkd-split__col[data-col="sidebar"] .mkd-list[data-variant="sidebar"] { background: none; border-right: 0; backdrop-filter: none; }
+.mkd-pack-appkit-classic :is(.mkd-list[data-variant="sidebar"], .mkd-split__col[data-col="sidebar"] .mkd-list) .mkd-section__header {
+  padding: 10px 8px 3px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--mkd-sidebar-head);
+}
+.mkd-pack-appkit-classic :is(.mkd-list[data-variant="sidebar"], .mkd-split__col[data-col="sidebar"] .mkd-list) .mkd-section:first-child > .mkd-section__header { padding-top: 2px; }
+.mkd-pack-appkit-classic :is(.mkd-list[data-variant="sidebar"], .mkd-split__col[data-col="sidebar"] .mkd-list) .mkd-listitem {
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-size: 13px;
+}
+.mkd-pack-appkit-classic :is(.mkd-list[data-variant="sidebar"], .mkd-split__col[data-col="sidebar"] .mkd-list) .mkd-listitem[data-selected="true"] { background: var(--mkd-sidebar-sel); color: var(--mkd-fg); }
+.mkd-pack-appkit-classic :is(.mkd-list[data-variant="sidebar"], .mkd-split__col[data-col="sidebar"] .mkd-list) :is(.mkd-label__icon, .mkd-listitem__leading) { color: var(--mkd-accent); }
+.mkd-pack-appkit-classic :is(.mkd-list[data-variant="sidebar"], .mkd-split__col[data-col="sidebar"] .mkd-list) :is(.mkd-label__icon, .mkd-listitem__leading) .mkd-icon { width: 16px; height: 16px; }
+.mkd-pack-appkit-classic :is(.mkd-list[data-variant="sidebar"], .mkd-split__col[data-col="sidebar"] .mkd-list) .mkd-label { gap: 7px; }
+.mkd-pack-appkit-classic :is(.mkd-list[data-variant="sidebar"], .mkd-split__col[data-col="sidebar"] .mkd-list) .mkd-badge { margin-left: auto; padding: 0; background: none; color: var(--mkd-fg-2); font-size: 12px; font-weight: 400; }
+
+/* ---------- lists, the column browser ---------- */
+.mkd-pack-appkit-classic .mkd-list { background: var(--mkd-bg); }
+.mkd-pack-appkit-classic .mkd-listitem { min-height: 24px; padding: 3px 10px; gap: 8px; border-bottom: 0; }
+.mkd-pack-appkit-classic .mkd-list[data-variant="inset"] .mkd-listitem, .mkd-pack-appkit-classic .mkd-list[data-variant="plain"] .mkd-listitem { border-radius: 5px; margin: 0 8px; }
+.mkd-pack-appkit-classic .mkd-listitem[data-selected="true"] { background: var(--mkd-sel-bg); color: var(--mkd-on-sel); --mkd-fg-2: rgb(255 255 255 / 0.8); --mkd-accent: #ffffff; }
+.mkd-pack-appkit-classic .mkd-listitem[data-selected="true"] .mkd-listitem__title { color: var(--mkd-on-sel); }
+.mkd-pack-appkit-classic .mkd-hstack[data-el="NSBrowser"] { align-items: stretch; gap: 0; background: var(--mkd-bg); border: 1px solid var(--mkd-divider); }
+.mkd-pack-appkit-classic .mkd-hstack[data-el="NSBrowser"] > .mkd-list { flex: 1 1 0; padding: 4px 0; border-right: 1px solid var(--mkd-divider); }
+.mkd-pack-appkit-classic .mkd-hstack[data-el="NSBrowser"] > .mkd-list:last-child { border-right: 0; }
+.mkd-pack-appkit-classic .mkd-list[data-el="NSBrowserColumn"] .mkd-listitem { margin: 0 6px; border-radius: 4px; }
+.mkd-pack-appkit-classic .mkd-listitem[data-el="NSBrowserCell"] .mkd-listitem__leading { color: var(--mkd-accent); }
+.mkd-pack-appkit-classic .mkd-listitem[data-el="NSBrowserCell"] .mkd-listitem__chevron .mkd-icon { width: 10px; height: 10px; stroke-width: 2.4; }
+
+/* ---------- table view: headers with the sort chevron, alternating rows, the selection in the accent colour ---------- */
+.mkd-pack-appkit-classic .mkd-table-wrap { border: 0; border-radius: 0; background: var(--mkd-bg); }
+.mkd-pack-appkit-classic .mkd-table { border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.mkd-pack-appkit-classic .mkd-table th {
+  position: relative;
+  height: 28px;
+  padding: 0 8px;
+  background: var(--mkd-header-bg);
+  border-bottom: 1px solid var(--mkd-header-line);
+  font-weight: 400;
+  color: var(--mkd-fg-2);
+}
+.mkd-pack-appkit-classic .mkd-table th + th::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 1px; background: var(--mkd-header-line); }
+.mkd-pack-appkit-classic .mkd-table th:has(.mkd-table__sort) { color: var(--mkd-fg); font-weight: 700; }
+.mkd-pack-appkit-classic .mkd-table__sort { display: inline-flex; float: right; margin: 2px -2px 0 6px; }
+.mkd-pack-appkit-classic .mkd-table__sort .mkd-icon { display: none; }
+.mkd-pack-appkit-classic .mkd-table__sort::before { content: ""; width: 7px; height: 7px; margin-top: 3px; border: solid var(--mkd-fg-2); border-width: 1.6px 0 0 1.6px; rotate: 45deg; }
+.mkd-pack-appkit-classic .mkd-table td { height: 24px; padding: 0 8px; border-bottom: 0; }
+.mkd-pack-appkit-classic .mkd-table-wrap[data-variant="alternating"] tbody tr:nth-child(even) td { background: var(--mkd-row-alt); }
+.mkd-pack-appkit-classic .mkd-table tr[aria-selected="true"] td,
+.mkd-pack-appkit-classic .mkd-table-wrap[data-variant="alternating"] tbody tr[aria-selected="true"]:nth-child(even) td { background: var(--mkd-sel-bg); color: var(--mkd-on-sel); --mkd-fg: #ffffff; --mkd-fg-2: rgb(255 255 255 / 0.8); --mkd-accent: #ffffff; }
+.mkd-pack-appkit-classic .mkd-table tr[aria-selected="true"] td:first-child { border-radius: 5px 0 0 5px; }
+.mkd-pack-appkit-classic .mkd-table tr[aria-selected="true"] td:last-child { border-radius: 0 5px 5px 0; }
+.mkd-pack-appkit-classic .mkd-table-wrap[data-variant="bordered"] { border: 1px solid var(--mkd-divider); }
+.mkd-pack-appkit-classic .mkd-table td .mkd-label { gap: 6px; }
+.mkd-pack-appkit-classic .mkd-table td .mkd-label__icon { color: var(--mkd-accent); }
+.mkd-pack-appkit-classic .mkd-table td .mkd-label__icon .mkd-icon { width: 16px; height: 16px; }
+
+/* in a window the table fills its pane on the content background, as the Finder's list view does */
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) .mkd-vstack:has(> .mkd-table-wrap) { align-self: stretch; background: var(--mkd-bg); }
+.mkd-pack-appkit-classic .mkd-card:is([data-el="NSWindow"], [data-el="Window"]) .mkd-vstack > .mkd-table-wrap { flex: 1 1 auto; align-self: stretch; }
+
+/* ---------- outline view: disclosure triangles, indented levels ---------- */
+.mkd-pack-appkit-classic .mkd-tree { gap: 0; background: var(--mkd-bg); font-size: 13px; }
+.mkd-pack-appkit-classic .mkd-treeitem__row { min-height: 24px; gap: 4px; padding: 0 8px 0 4px; border-radius: 5px; }
+.mkd-pack-appkit-classic .mkd-treeitem[data-selected="true"] > .mkd-treeitem__row { background: var(--mkd-sel-bg); color: var(--mkd-on-sel); --mkd-accent: #ffffff; }
+.mkd-pack-appkit-classic .mkd-treeitem__chevron { width: 14px; color: var(--mkd-fg-2); }
+.mkd-pack-appkit-classic .mkd-treeitem__chevron .mkd-icon { width: 10px; height: 10px; stroke-width: 2.6; }
+.mkd-pack-appkit-classic .mkd-treeitem__icon { color: var(--mkd-accent); }
+.mkd-pack-appkit-classic .mkd-treeitem__icon .mkd-icon { width: 16px; height: 16px; }
+.mkd-pack-appkit-classic .mkd-treeitem__children { padding-left: 16px; }
+
+/* ---------- push buttons: 22 points, white with a hairline and a shadow, 5-point corners ---------- */
+.mkd-pack-appkit-classic .mkd-button {
+  height: var(--mkd-control-h);
+  min-width: 0;
+  gap: 5px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--mkd-control-bg);
+  box-shadow: 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow);
+  color: var(--mkd-fg);
+  font-size: 13px;
+  font-weight: 400;
+}
+.mkd-pack-appkit-classic .mkd-button .mkd-icon { width: 15px; height: 15px; }
+.mkd-pack-appkit-classic .mkd-button[data-pressed="true"], .mkd-pack-appkit-classic .mkd-button[data-selected="true"] { background: var(--mkd-control-pressed); color: var(--mkd-fg); }
+.mkd-pack-appkit-classic .mkd-button:is([data-variant="default"], [data-variant="primary"], [data-variant="borderedProminent"], [data-variant="filled"]) {
+  background: linear-gradient(180deg, var(--mkd-default-top), var(--mkd-default-bottom));
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 0.5px 1px rgb(0 0 0 / 0.2);
+  color: #ffffff;
+}
+.mkd-pack-appkit-classic .mkd-button:is([data-state="inactive"], [data-variant="default"][data-state="inactive"]) { background: var(--mkd-control-inactive); color: var(--mkd-fg); box-shadow: 0 0 0 0.5px var(--mkd-control-line); }
+.mkd-pack-appkit-classic .mkd-button:is([data-variant="plain"], [data-variant="borderless"], [data-variant="link"], [data-variant="text"]) { background: none; box-shadow: none; padding: 0 4px; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="link"] { color: var(--mkd-accent); }
+.mkd-pack-appkit-classic .mkd-button[data-role="destructive"]:not([data-variant="default"]) { color: var(--mkd-danger); }
+.mkd-pack-appkit-classic .mkd-button[data-variant="help"] { width: 21px; height: 21px; padding: 0; border-radius: 50%; justify-content: center; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="help"]::before { content: "?"; font-size: 14px; font-weight: 600; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="help"] > :is(.mkd-button__label, .mkd-button__icon) { display: none; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="disclosure"] { width: 21px; padding: 0; justify-content: center; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="disclosure"]::before { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid var(--mkd-fg-2); border-width: 0 1.6px 1.6px 0; rotate: 45deg; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="disclosure"] > :is(.mkd-button__label, .mkd-button__icon) { display: none; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="gradient"] { width: 24px; height: 22px; padding: 0; border-radius: 0; justify-content: center; box-shadow: 0 0 0 0.5px var(--mkd-control-line); }
+.mkd-pack-appkit-classic .mkd-button[data-variant="gradient"] > .mkd-button__label { display: none; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="bevel"] { height: 48px; min-width: 48px; padding: 6px 10px; flex-direction: column; gap: 3px; border-radius: 8px; font-size: 11px; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="bevel"] .mkd-icon { width: 22px; height: 22px; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="inline"] { height: 18px; min-width: 18px; padding: 0 3px; border-radius: 9px; background: var(--mkd-track); box-shadow: none; font-size: 11px; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="inline"] .mkd-icon { width: 11px; height: 11px; stroke-width: 2.4; }
+.mkd-pack-appkit-classic .mkd-button[data-variant="recessed"] { height: 20px; background: none; box-shadow: none; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--mkd-fg-2); }
+.mkd-pack-appkit-classic .mkd-button[data-variant="recessed"][data-selected="true"] { background: var(--mkd-fill-2); color: var(--mkd-fg); }
+.mkd-pack-appkit-classic .mkd-button[data-icon-only="true"]:not([data-variant="help"], [data-variant="gradient"], [data-variant="inline"]) { width: auto; min-width: 28px; padding: 0 6px; }
+
+/* ---------- check boxes, radio buttons and the switch ---------- */
+.mkd-pack-appkit-classic .mkd-checkbox, .mkd-pack-appkit-classic .mkd-radio { gap: 6px; font-size: 13px; }
+.mkd-pack-appkit-classic .mkd-checkbox__box {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 3.5px;
+  background: var(--mkd-control-bg);
+  box-shadow: 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow);
+}
+.mkd-pack-appkit-classic .mkd-checkbox:is([data-checked="true"], [data-checked="mixed"]) .mkd-checkbox__box { background: var(--mkd-accent); box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12); color: #ffffff; }
+.mkd-pack-appkit-classic .mkd-checkbox__box .mkd-icon { width: 11px; height: 11px; stroke-width: 3; }
+.mkd-pack-appkit-classic .mkd-radio__dot { width: 14px; height: 14px; border: 0; background: var(--mkd-control-bg); box-shadow: 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow); }
+.mkd-pack-appkit-classic .mkd-radio[data-checked="true"] .mkd-radio__dot { background: var(--mkd-accent); box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12); }
+.mkd-pack-appkit-classic .mkd-radio[data-checked="true"] .mkd-radio__dot::after { inset: 4.5px; background: #ffffff; }
+.mkd-pack-appkit-classic .mkd-toggle { gap: 8px; font-size: 13px; }
+.mkd-pack-appkit-classic .mkd-toggle__track { width: 38px; height: 22px; border-radius: 11px; background: var(--mkd-switch-off); box-shadow: inset 0 0 0 0.5px var(--mkd-track-line); }
+.mkd-pack-appkit-classic .mkd-toggle__thumb { top: 1px; left: 1px; width: 20px; height: 20px; background: var(--mkd-knob); box-shadow: 0 0 0 0.5px var(--mkd-knob-line), 0 1px 2px rgb(0 0 0 / 0.2); }
+.mkd-pack-appkit-classic .mkd-toggle[data-on="true"] .mkd-toggle__thumb { right: 1px; background: #ffffff; }
+.mkd-pack-appkit-classic .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-accent); }
+.mkd-pack-appkit-classic .mkd-toggle[data-state="inactive"][data-on="true"] .mkd-toggle__track { background: var(--mkd-fg-3); }
+/* a SwiftUI Toggle on the Mac is a check box unless it asks for the switch */
+.mkd-pack-appkit-classic .mkd-toggle:not([data-variant="switch"], [data-el="NSSwitch"]) .mkd-toggle__track { width: 14px; height: 14px; border-radius: 3.5px; background: var(--mkd-control-bg); box-shadow: 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow); order: -1; }
+.mkd-pack-appkit-classic .mkd-toggle:not([data-variant="switch"], [data-el="NSSwitch"]) .mkd-toggle__thumb { display: none; }
+.mkd-pack-appkit-classic .mkd-toggle:not([data-variant="switch"], [data-el="NSSwitch"])[data-on="true"] .mkd-toggle__track { background: var(--mkd-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.4 7.2 6 9.7l4.6-5.4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.mkd-pack-appkit-classic .mkd-toggle:not([data-variant="switch"], [data-el="NSSwitch"]) { flex-direction: row; }
+
+/* ---------- text fields, search field, token field, combo box, pop-up button ---------- */
+.mkd-pack-appkit-classic .mkd-field { gap: 4px; min-width: 120px; }
+.mkd-pack-appkit-classic .mkd-field__label { font-size: 13px; font-weight: 400; color: var(--mkd-fg); }
+.mkd-pack-appkit-classic .mkd-field__control {
+  min-height: var(--mkd-control-h);
+  padding: 0 6px;
+  gap: 4px;
+  border: 0;
+  border-radius: 0;
+  background: var(--mkd-field-bg);
+  box-shadow: 0 0 0 0.5px var(--mkd-field-border), inset 0 0.5px 0 var(--mkd-field-border);
+  font-size: 13px;
+}
+.mkd-pack-appkit-classic .mkd-field[data-variant="rounded"] .mkd-field__control, .mkd-pack-appkit-classic .mkd-field[data-variant="roundedBorder"] .mkd-field__control { border-radius: 6px; }
+.mkd-pack-appkit-classic .mkd-field[data-state="focused"] .mkd-field__control { box-shadow: 0 0 0 3.5px var(--mkd-focus-ring), 0 0 0 0.5px var(--mkd-accent); }
+.mkd-pack-appkit-classic .mkd-field[data-kind="search"] .mkd-field__control { border-radius: 6px; padding: 0 7px 0 5px; background: var(--mkd-field-bg); box-shadow: 0 0 0 0.5px var(--mkd-field-border); }
+.mkd-pack-appkit-classic .mkd-field[data-kind="search"] .mkd-field__icon .mkd-icon { width: 13px; height: 13px; stroke-width: 2.2; }
+.mkd-pack-appkit-classic .mkd-field[data-kind="multiline"] .mkd-field__control { border-radius: 0; padding: 4px 6px; background: var(--mkd-bg); }
+.mkd-pack-appkit-classic .mkd-textfield[data-variant="label"] .mkd-field__control { padding: 0; background: none; box-shadow: none; }
+.mkd-pack-appkit-classic .mkd-hstack[data-el="NSTokenField"] {
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: var(--mkd-control-h);
+  gap: 3px;
+  padding: 2px 4px;
+  background: var(--mkd-field-bg);
+  box-shadow: 0 0 0 0.5px var(--mkd-field-border), inset 0 0.5px 0 var(--mkd-field-border);
+}
+.mkd-pack-appkit-classic .mkd-hstack[data-el="NSTokenField"] > .mkd-chip { height: 17px; padding: 0 7px; border: 0; border-radius: 9px; background: var(--mkd-token-bg); box-shadow: inset 0 0 0 0.5px var(--mkd-token-line); color: var(--mkd-fg); font-size: 12px; }
+/* a pop-up button: the push button's bezel, the double arrows in the accent cap at its end */
+.mkd-pack-appkit-classic .mkd-select:not([data-variant="segmented"], [data-variant="radioGroup"], [data-variant="inline"]) .mkd-field__control {
+  height: var(--mkd-control-h);
+  padding: 0 2px 0 9px;
+  border-radius: 5px;
+  background: var(--mkd-control-bg);
+  box-shadow: 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow);
+}
+.mkd-pack-appkit-classic .mkd-select:not([data-variant="segmented"], [data-variant="radioGroup"], [data-variant="inline"]) .mkd-field__icon--end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--mkd-accent);
+  color: #ffffff;
+}
+.mkd-pack-appkit-classic .mkd-select:not([data-variant="segmented"], [data-variant="radioGroup"], [data-variant="inline"]) .mkd-field__icon--end .mkd-icon { display: none; }
+.mkd-pack-appkit-classic .mkd-select:not([data-variant="segmented"], [data-variant="radioGroup"], [data-variant="inline"]) .mkd-field__icon--end::before {
+  content: "";
+  width: 9px;
+  height: 11px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'%3E%3Cpath d='M2 4 4.5 1.6 7 4M2 7l2.5 2.4L7 7' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mkd-pack-appkit-classic .mkd-select[data-kind="combo"] .mkd-field__control { padding-left: 6px; border-radius: 5px; background: var(--mkd-field-bg); box-shadow: 0 0 0 0.5px var(--mkd-field-border); }
+.mkd-pack-appkit-classic .mkd-select[data-kind="combo"] .mkd-field__icon--end { border-radius: 0 4px 4px 0; width: 18px; height: 20px; }
+.mkd-pack-appkit-classic .mkd-select__popup, .mkd-pack-appkit-classic .mkd-menu__popup {
+  padding: 5px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--mkd-menu-bg);
+  box-shadow: var(--mkd-menu-shadow);
+  backdrop-filter: blur(30px) saturate(1.6);
+  color: var(--mkd-menu-fg);
+}
+.mkd-pack-appkit-classic .mkd-select__option { height: 22px; padding: 0 10px; border-radius: 4px; font-size: 13px; }
+.mkd-pack-appkit-classic .mkd-select__option[aria-selected="true"] { background: var(--mkd-menu-sel); color: var(--mkd-on-menu-sel); }
+
+/* ---------- segmented control: the selected segment raised on a grey track ---------- */
+.mkd-pack-appkit-classic .mkd-segmented__items { padding: 1px; gap: 0; border-radius: 6px; background: var(--mkd-track); box-shadow: inset 0 0 0 0.5px var(--mkd-track-line); }
+.mkd-pack-appkit-classic .mkd-segmented__item { height: 20px; padding: 0 10px; border-radius: 5px; font-size: 13px; color: var(--mkd-fg); }
+.mkd-pack-appkit-classic .mkd-segmented__item + .mkd-segmented__item:not([aria-selected="true"]) { box-shadow: -1px 0 0 -4px var(--mkd-divider); }
+.mkd-pack-appkit-classic .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-segment-sel); box-shadow: 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow); }
+.mkd-pack-appkit-classic .mkd-segmented__label { font-size: 13px; }
+
+/* ---------- slider, stepper, progress, level indicator, scroller ---------- */
+.mkd-pack-appkit-classic .mkd-slider__track { height: 4px; border-radius: 2px; background: var(--mkd-track); box-shadow: inset 0 0 0 0.5px var(--mkd-track-line); }
+.mkd-pack-appkit-classic .mkd-slider__thumb { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--mkd-knob); box-shadow: 0 0 0 0.5px var(--mkd-knob-line), 0 1px 2px rgb(0 0 0 / 0.22); }
+.mkd-pack-appkit-classic .mkd-slider:has(.mkd-slider__ticks) .mkd-slider__thumb { width: 12px; height: 20px; margin: -10px 0 0 -6px; border-radius: 3px 3px 6px 6px; }
+.mkd-pack-appkit-classic .mkd-slider__ticks { inset: 10px 0 auto; }
+.mkd-pack-appkit-classic .mkd-slider__ticks i { width: 1px; height: 5px; background: var(--mkd-fg-2); opacity: 1; }
+.mkd-pack-appkit-classic .mkd-slider[data-variant="circular"] { min-width: 0; align-self: flex-start; }
+.mkd-pack-appkit-classic .mkd-slider[data-variant="circular"] .mkd-slider__control { width: 28px; height: 28px; border-radius: 50%; background: var(--mkd-control-bg); box-shadow: 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow); }
+.mkd-pack-appkit-classic .mkd-slider[data-variant="circular"] .mkd-slider__track { position: absolute; inset: 6px 13px auto; width: 2px; height: 6px; padding: 0; background: var(--mkd-fg-2); box-shadow: none; }
+.mkd-pack-appkit-classic .mkd-slider[data-variant="circular"] :is(.mkd-slider__fill, .mkd-slider__thumb, .mkd-slider__ticks) { display: none; }
+.mkd-pack-appkit-classic .mkd-slider[data-variant="circular"] .mkd-slider__control { position: relative; }
+.mkd-pack-appkit-classic .mkd-stepper { gap: 6px; }
+.mkd-pack-appkit-classic .mkd-stepper__buttons { flex-direction: column; width: 13px; height: 22px; border-radius: 5px; background: var(--mkd-control-bg); box-shadow: 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow); }
+.mkd-pack-appkit-classic .mkd-stepper__button { width: 13px; height: 11px; }
+.mkd-pack-appkit-classic .mkd-stepper__button .mkd-icon { display: none; }
+.mkd-pack-appkit-classic .mkd-stepper__button::before { content: ""; width: 4px; height: 4px; border: solid var(--mkd-fg); border-width: 1.3px 0 0 1.3px; rotate: 45deg; margin-top: 2px; }
+.mkd-pack-appkit-classic .mkd-stepper__button[data-step="down"] { order: 2; }
+.mkd-pack-appkit-classic .mkd-stepper__button[data-step="down"]::before { rotate: 225deg; margin-top: -3px; }
+.mkd-pack-appkit-classic .mkd-stepper__divider { display: none; }
+.mkd-pack-appkit-classic .mkd-progress__track { height: 6px; border-radius: 3px; background: var(--mkd-track); box-shadow: inset 0 0 0 0.5px var(--mkd-track-line); }
+.mkd-pack-appkit-classic .mkd-progress[data-variant="level"] .mkd-progress__track {
+  height: 14px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), var(--mkd-window-bg) calc(10% - 2px) 10%), var(--mkd-track);
+}
+.mkd-pack-appkit-classic .mkd-progress[data-variant="level"] .mkd-progress__bar {
+  border-radius: 0;
+  background: var(--mkd-level-ok);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);
+}
+.mkd-pack-appkit-classic .mkd-progress[data-el="NSScroller"] { min-width: 0; }
+.mkd-pack-appkit-classic .mkd-progress[data-el="NSScroller"] .mkd-progress__track { height: 11px; padding: 2px; border-radius: 0; background: none; box-shadow: none; }
+.mkd-pack-appkit-classic .mkd-progress[data-el="NSScroller"] .mkd-progress__bar { border-radius: 4px; background: var(--mkd-scroller); }
+.mkd-pack-appkit-classic .mkd-progress[data-el="NSScroller"][data-variant="vertical"] { align-self: stretch; width: 11px; min-height: 60px; }
+.mkd-pack-appkit-classic .mkd-progress[data-el="NSScroller"][data-variant="vertical"] .mkd-progress__track { flex: 1 1 auto; width: 11px; height: auto; writing-mode: vertical-lr; }
+.mkd-pack-appkit-classic .mkd-progress[data-el="NSScroller"][data-variant="vertical"] .mkd-progress__bar { width: 7px; height: auto; }
+
+/* ---------- colour well, date picker, path control ---------- */
+.mkd-pack-appkit-classic .mkd-color[data-el="NSColorWell"] {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 3px var(--mkd-control-bg), inset 0 0 0 3.5px var(--mkd-control-line), 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow);
+}
+.mkd-pack-appkit-classic .mkd-datepicker .mkd-field__control { border-radius: 0; }
+.mkd-pack-appkit-classic .mkd-datepicker .mkd-field__icon--end { display: none; }
+.mkd-pack-appkit-classic .mkd-datepicker .mkd-field__control::after {
+  content: "";
+  flex: none;
+  width: 13px;
+  height: 20px;
+  margin-right: -4px;
+  border-radius: 4px;
+  background: var(--mkd-control-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 20'%3E%3Cpath d='M4.3 8.2 6.5 6l2.2 2.2M4.3 11.8l2.2 2.2 2.2-2.2' fill='none' stroke='gray' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  box-shadow: 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow);
+}
+.mkd-pack-appkit-classic .mkd-datepicker .mkd-field__control { margin-right: 18px; }
+.mkd-pack-appkit-classic .mkd-breadcrumb { gap: 3px; font-size: 12px; color: var(--mkd-fg); }
+.mkd-pack-appkit-classic .mkd-breadcrumb__item, .mkd-pack-appkit-classic .mkd-breadcrumb__item[aria-current="page"] { color: var(--mkd-fg); }
+.mkd-pack-appkit-classic .mkd-breadcrumb[data-el="NSPathControl"] .mkd-breadcrumb__item::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 12px;
+  margin: 0 4px -2px 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M1 2.4c0-.6.4-1 1-1h3.5l1.2 1.3H14c.6 0 1 .4 1 1V4H1z' fill='%233fa1e6'/%3E%3Crect x='1' y='3.6' width='14' height='9' rx='1' fill='%2362bdf4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mkd-pack-appkit-classic .mkd-breadcrumb__sep .mkd-icon { width: 9px; height: 9px; stroke-width: 2.4; color: var(--mkd-fg-3); }
+
+/* ---------- box, tab view, split view, inspector, visual effect view ---------- */
+.mkd-pack-appkit-classic .mkd-card { border: 0; border-radius: 7px; background: var(--mkd-box-bg); box-shadow: inset 0 0 0 0.5px var(--mkd-box-line); }
+.mkd-pack-appkit-classic .mkd-card > .mkd-card__header { padding: 0 0 4px 2px; }
+.mkd-pack-appkit-classic .mkd-card:is([data-variant="box"], [data-el="GroupBox"]) { background: none; box-shadow: none; }
+.mkd-pack-appkit-classic .mkd-card:is([data-variant="box"], [data-el="GroupBox"]) > .mkd-card__header .mkd-card__title { font-size: 13px; font-weight: 400; color: var(--mkd-fg); }
+.mkd-pack-appkit-classic .mkd-card:is([data-variant="box"], [data-el="GroupBox"]) > .mkd-card__body { padding: 10px 12px; border-radius: 7px; background: var(--mkd-box-bg); box-shadow: inset 0 0 0 0.5px var(--mkd-box-line); }
+.mkd-pack-appkit-classic .mkd-card__title { font-size: 13px; font-weight: 700; }
+.mkd-pack-appkit-classic .mkd-card__body { padding: 10px 12px; gap: 8px; }
+.mkd-pack-appkit-classic .mkd-tabs[data-placement="top"] > .mkd-tabs__bar {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  margin-bottom: -11px;
+  padding: 1px;
+  gap: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--mkd-track);
+  box-shadow: inset 0 0 0 0.5px var(--mkd-track-line);
+  backdrop-filter: blur(8px);
+}
+.mkd-pack-appkit-classic .mkd-tabs[data-placement="top"] .mkd-tabs__tab { height: 20px; padding: 0 12px; border-radius: 5px; font-size: 13px; color: var(--mkd-fg); box-shadow: none; }
+.mkd-pack-appkit-classic .mkd-tabs[data-placement="top"] .mkd-tabs__tab[aria-selected="true"] { background: var(--mkd-segment-sel); color: var(--mkd-fg); box-shadow: 0 0 0 0.5px var(--mkd-control-line), var(--mkd-control-shadow); }
+.mkd-pack-appkit-classic .mkd-tabs[data-placement="top"] > .mkd-tabs__panel { padding-top: 14px; border-radius: 7px; background: var(--mkd-box-bg); box-shadow: inset 0 0 0 0.5px var(--mkd-box-line); }
+.mkd-pack-appkit-classic .mkd-hstack[data-el="NSSplitView"] { gap: 0; align-items: stretch; }
+.mkd-pack-appkit-classic .mkd-hstack[data-el="NSSplitView"] > * + * { border-left: 1px solid var(--mkd-divider); }
+.mkd-pack-appkit-classic .mkd-split__col + .mkd-split__col { border-left: 1px solid var(--mkd-divider); }
+.mkd-pack-appkit-classic .mkd-card[data-variant="inspector"] {
+  align-self: stretch;
+  border-radius: 0;
+  background: var(--mkd-window-bg);
+  box-shadow: inset 1px 0 0 var(--mkd-divider);
+}
+.mkd-pack-appkit-classic .mkd-card[data-variant="inspector"] > .mkd-card__header { padding: 10px 14px 2px; }
+.mkd-pack-appkit-classic .mkd-card[data-variant="inspector"] > .mkd-card__body { padding: 8px 14px 14px; gap: 10px; }
+.mkd-pack-appkit-classic .mkd-layer[data-kind="inspector"] > .mkd-dialog { border-radius: 0; border-left: 1px solid var(--mkd-divider); box-shadow: none; background: var(--mkd-window-bg); }
+.mkd-pack-appkit-classic .mkd-vstack[data-el="NSVisualEffectView"] { border-radius: 7px; background: var(--mkd-sidebar-bg); backdrop-filter: blur(20px) saturate(1.6); }
+.mkd-pack-appkit-classic .mkd-vstack[data-el="NSVisualEffectView"][data-variant="menu"] { background: var(--mkd-menu-bg); }
+.mkd-pack-appkit-classic .mkd-vstack[data-el="NSVisualEffectView"][data-variant="popover"] { background: var(--mkd-popover-bg); }
+.mkd-pack-appkit-classic .mkd-vstack[data-el="NSVisualEffectView"][data-variant="hudWindow"] { background: var(--mkd-hud-bg); color: #ffffff; }
+.mkd-pack-appkit-classic .mkd-vstack[data-el="NSVisualEffectView"][data-variant="titlebar"] { background: var(--mkd-chrome-bg); }
+.mkd-pack-appkit-classic .mkd-vstack[data-el="NSVisualEffectView"][data-variant="windowBackground"] { background: var(--mkd-window-bg); }
+.mkd-pack-appkit-classic .mkd-vstack[data-el="NSRuleEditor"] { gap: 0; background: var(--mkd-bg); box-shadow: 0 0 0 0.5px var(--mkd-field-border); }
+.mkd-pack-appkit-classic .mkd-vstack[data-el="NSRuleEditor"] > * { min-height: 30px; padding: 0 8px; gap: 6px; }
+.mkd-pack-appkit-classic .mkd-vstack[data-el="NSRuleEditor"] > * + * { border-top: 1px solid var(--mkd-divider); }
+.mkd-pack-appkit-classic .mkd-vstack[data-el="NSRuleEditor"] > :nth-child(even) { background: var(--mkd-row-alt); }
+
+/* ---------- menus ---------- */
+.mkd-pack-appkit-classic .mkd-menuitem { min-height: 22px; padding: 0 10px; gap: 6px; border-radius: 4px; font-size: 13px; }
+.mkd-pack-appkit-classic .mkd-menuitem[data-selected="true"], .mkd-pack-appkit-classic .mkd-menuitem[data-state="hover"] { background: var(--mkd-menu-sel); color: var(--mkd-on-menu-sel); --mkd-menu-fg-2: rgb(255 255 255 / 0.8); }
+.mkd-pack-appkit-classic .mkd-menuitem__shortcut { margin-left: auto; padding-left: 24px; color: var(--mkd-menu-fg-2); letter-spacing: 0.04em; }
+.mkd-pack-appkit-classic .mkd-menuitem__check { width: 12px; }
+.mkd-pack-appkit-classic .mkd-menuitem__check .mkd-icon { width: 11px; height: 11px; stroke-width: 2.6; }
+.mkd-pack-appkit-classic .mkd-menuitem__chevron .mkd-icon { width: 10px; height: 10px; stroke-width: 2.4; }
+.mkd-pack-appkit-classic :is(.mkd-menu__popup, .mkd-select__popup) .mkd-divider { margin: 5px 10px; background: var(--mkd-menu-sep); }
+.mkd-pack-appkit-classic .mkd-menu[data-standalone="true"] > .mkd-menu__popup { position: static; min-width: 200px; margin: 0; }
+.mkd-pack-appkit-classic .mkd-menu[data-variant="pulldown"] > .mkd-menu__trigger .mkd-button__caret .mkd-icon,
+.mkd-pack-appkit-classic .mkd-menu__trigger .mkd-button__caret .mkd-icon { width: 9px; height: 9px; stroke-width: 2.4; }
+
+/* ---------- alert, sheet, popover ---------- */
+.mkd-pack-appkit-classic .mkd-scrim { background: var(--mkd-scrim); }
+.mkd-pack-appkit-classic .mkd-dialog {
+  gap: 10px;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--mkd-sheet-bg);
+  box-shadow: var(--mkd-shadow-3);
+  color: var(--mkd-fg);
+  font-size: 13px;
+}
+.mkd-pack-appkit-classic .mkd-dialog__title { font-size: 13px; font-weight: 700; }
+.mkd-pack-appkit-classic .mkd-dialog__message { color: var(--mkd-fg); font-size: 11px; line-height: 14px; }
+.mkd-pack-appkit-classic .mkd-dialog__actions { gap: 8px; padding-top: 6px; }
+.mkd-pack-appkit-classic .mkd-dialog__actions > .mkd-button[data-variant="primary"]:not([data-role="destructive"]) { background: linear-gradient(180deg, var(--mkd-default-top), var(--mkd-default-bottom)); color: #ffffff; }
+/* the alert: 260 points wide, centred, the application's icon above the bold message, full-width buttons */
+.mkd-pack-appkit-classic :is(.mkd-dialog[data-variant="alert"], .mkd-alert[data-el="NSAlert"]) {
+  align-items: center;
+  width: 260px;
+  padding: 20px 16px 16px;
+  border-radius: 12px;
+  background: var(--mkd-alert-bg);
+  backdrop-filter: blur(30px) saturate(1.6);
+  text-align: center;
+}
+.mkd-pack-appkit-classic .mkd-dialog[data-variant="alert"] .mkd-dialog__icon .mkd-icon { width: 64px; height: 64px; }
+.mkd-pack-appkit-classic .mkd-dialog[data-variant="alert"] .mkd-dialog__header { justify-content: center; }
+.mkd-pack-appkit-classic .mkd-dialog[data-variant="alert"] .mkd-dialog__actions { align-self: stretch; flex-direction: column-reverse; gap: 8px; padding-top: 10px; }
+.mkd-pack-appkit-classic .mkd-dialog[data-variant="alert"] .mkd-dialog__actions:has(> :nth-child(2):last-child) { flex-direction: row; }
+.mkd-pack-appkit-classic .mkd-dialog[data-variant="alert"] .mkd-dialog__actions > * { flex: 1 1 0; justify-content: center; height: 28px; border-radius: 6px; }
+.mkd-pack-appkit-classic .mkd-dialog[data-variant="alert"] .mkd-dialog__actions > :last-child:not([data-role="cancel"]),
+.mkd-pack-appkit-classic .mkd-dialog[data-variant="alert"] .mkd-dialog__actions > [data-variant="primary"] {
+  background: linear-gradient(180deg, var(--mkd-default-top), var(--mkd-default-bottom)); color: #ffffff;
+}
+.mkd-pack-appkit-classic .mkd-dialog[data-variant="alert"] .mkd-dialog__actions > .mkd-button[data-role="destructive"]:is(:last-child, [data-variant]) { color: var(--mkd-danger); background: var(--mkd-control-bg); }
+.mkd-pack-appkit-classic .mkd-dialog[data-variant="alert"] .mkd-dialog__actions > [data-role="cancel"] { order: -1; }
+/* the sheet: hangs from below the title bar, inset from the window's edges, its own corners rounded */
+.mkd-pack-appkit-classic .mkd-layer[data-kind="sheet"] { align-items: flex-start; padding: 0 16px; }
+.mkd-pack-appkit-classic .mkd-layer[data-kind="sheet"] > .mkd-dialog {
+  width: auto;
+  min-width: 320px;
+  max-width: calc(100% - 32px);
+  margin-top: 0;
+  padding: 18px 20px 20px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: var(--mkd-sheet-bg);
+  box-shadow: 0 0 0 0.5px var(--mkd-control-line), 0 12px 32px rgb(0 0 0 / 0.28);
+}
+/* a window's sheet has no grabber; alone at fit it keeps one, so it reads as a sheet (R-DEV-008.C4) */
+.mkd-pack-appkit-classic .mkd-frame:not([data-fit="true"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog::before { display: none; }
+.mkd-pack-appkit-classic .mkd-layer[data-kind="sheet"] > .mkd-dialog .mkd-dialog__actions { justify-content: flex-end; }
+/* the popover: a rounded panel with its arrow */
+.mkd-pack-appkit-classic :is(.mkd-dialog[data-variant="popover"], .mkd-presented[data-kind="popover"]) { padding: 12px 14px; border-radius: 10px; background: var(--mkd-popover-bg); backdrop-filter: blur(30px) saturate(1.6); box-shadow: var(--mkd-shadow-2); }
+.mkd-pack-appkit-classic .mkd-dialog[data-variant="popover"] .mkd-dialog__arrow { display: block; position: absolute; top: -7px; left: calc(50% - 8px); width: 16px; height: 8px; background: var(--mkd-popover-bg); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* the menu bar of the macos chrome (R-DEV-009): Sonoma's menus, 6-point corners, 4-point highlights */
+.mkd-pack-appkit-classic .mkd-menubar__menu { border-radius: 4px; }
+.mkd-pack-appkit-classic .mkd-menubar__dropdown { top: calc(100% + 1px); border-radius: 6px; backdrop-filter: blur(30px) saturate(1.6); }
+.mkd-pack-appkit-classic .mkd-menubar__item { height: 22px; border-radius: 4px; }
+
+/* ---------- the desktop: Sonoma's frosted menu bar and Dock over the drawn hills ---------- */
+.mkd-pack-appkit-classic .mkd-hstack[data-el="MenuBar"] {
+  height: 24px;
+  padding: 0 10px 0 8px;
+  background: var(--mkd-menubar-bg);
+  color: var(--mkd-menubar-fg);
+  text-shadow: none;
+  backdrop-filter: blur(24px) saturate(1.8);
+}
+.mkd-pack-appkit-classic .mkd-hstack[data-el="MenuBar"] .mkd-menu__trigger { height: 22px; padding: 0 9px; border-radius: 4px; }
+.mkd-pack-appkit-classic .mkd-hstack[data-el="MenuBar"] .mkd-menu[data-open="true"] > .mkd-menu__trigger { background: var(--mkd-menubar-sel); }
+.mkd-pack-appkit-classic .mkd-hstack[data-el="MenuBar"] .mkd-menu[data-el="AppleMenu"] .mkd-menu__trigger .mkd-icon { width: 15px; height: 15px; margin-top: -2px; }
+.mkd-pack-appkit-classic .mkd-hstack[data-el="MenuBar"] .mkd-menu__popup { top: 23px; padding: 5px; border-radius: 6px; background: var(--mkd-menu-bg); color: var(--mkd-menu-fg); }
+.mkd-pack-appkit-classic .mkd-symbol[data-el="MenuBarExtra"], .mkd-pack-appkit-classic .mkd-symbol[data-el="NSStatusItem"] { padding: 0 8px; }
+.mkd-pack-appkit-classic :is(.mkd-symbol, .mkd-icon)[data-el="MenuBarExtra"] .mkd-icon, .mkd-pack-appkit-classic .mkd-symbol[data-el="MenuBarExtra"] > .mkd-icon { width: 15px; height: 15px; stroke-width: 1.9; }
+.mkd-pack-appkit-classic .mkd-text[data-el="MenuBarClock"] { padding-left: 8px; font-weight: 500; }
+.mkd-pack-appkit-classic .mkd-hstack[data-el="Dock"] {
+  height: 64px;
+  gap: 4px;
+  padding: 0 6px;
+  border-radius: 18px;
+  background: var(--mkd-dock-bg);
+  box-shadow: 0 0 0 0.5px var(--mkd-dock-line), inset 0 0 0 0.5px var(--mkd-dock-edge), 0 4px 18px rgb(0 0 0 / 0.14);
+  backdrop-filter: blur(28px) saturate(1.8);
+}
+.mkd-pack-appkit-classic .mkd-button[data-el="DockItem"] { width: 50px; height: 64px; }
+.mkd-pack-appkit-classic .mkd-button[data-el="DockItem"] .mkd-icon { width: 50px; height: 50px; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.22)); }
+.mkd-pack-appkit-classic .mkd-button[data-el="DockItem"][data-state="running"]::after { bottom: 1px; width: 4px; height: 4px; }
+.mkd-pack-appkit-classic .mkd-divider[data-el="DockSeparator"] { height: 48px; margin: 0 4px; background: var(--mkd-dock-line); }
+.mkd-pack-appkit-classic .mkd-label[data-el="DesktopIcon"] { font-weight: 600; }
+.mkd-pack-appkit-classic .mkd-label[data-el="DesktopIcon"] .mkd-label__icon .mkd-icon { width: 64px; height: 64px; }
+.mkd-pack-appkit-classic .mkd-label[data-el="FileIcon"] .mkd-label__icon .mkd-icon { width: 64px; height: 64px; }
+/* the app icons: Big Sur's rounded squares, with their own shadow */
+.mkd-pack-appkit-classic svg[data-icon^="appkit-classic:"] { shape-rendering: geometricPrecision; }
+.mkd-pack-appkit-classic svg[data-icon$="App"][data-icon^="appkit-classic:"] { filter: drop-shadow(0 0.5px 1px rgb(0 0 0 / 0.25)); }
+.mkd-pack-appkit-classic .mkd-icon[data-icon="appkit-classic:appleLogo"] { fill: currentColor; stroke: none; }

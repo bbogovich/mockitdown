@@ -1,0 +1,2623 @@
+{
+ "id": "appkit-classic",
+ "name": "AppKit (macOS 14)",
+ "framework": "AppKit · macOS 13 to 15",
+ "version": "macOS 14",
+ "modules": [
+  "AppKit",
+  "Cocoa",
+  "AppKitClassic"
+ ],
+ "device": "desktop",
+ "chrome": "macos",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    393,
+    852
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1180,
+    820
+   ],
+   "chrome": "macos"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "macos"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    1280,
+    800
+   ],
+   "chrome": "macos"
+  },
+  {
+   "name": "wide",
+   "size": [
+    1440,
+    900
+   ],
+   "chrome": "macos"
+  }
+ ],
+ "group": "Desktop",
+ "trademarks": "Apple, the Apple logo, AppKit, App Store, Finder, Launchpad, Mac, macOS, Safari, Sonoma, TextEdit and Xcode are trademarks of Apple Inc.; the icons of Calendar, Mail, Messages, Music, Notes, Photos and System Settings are drawn anew after Apple's designs.",
+ "elements": [
+  {
+   "name": "AppMenu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "caret": false
+   },
+   "variants": [],
+   "doc": "The menu named after the frontmost application, in bold",
+   "own": true,
+   "sample": "AppMenu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "AppleLogo",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {
+    "name": "apple.logo",
+    "variant": "logo"
+   },
+   "variants": [],
+   "doc": "The Apple logo, the pack's glyph appleLogo in the text colour; also Image(systemName: \"apple.logo\")",
+   "own": true,
+   "sample": "AppleLogo()",
+   "variants_sample": null
+  },
+  {
+   "name": "AppleMenu",
+   "role": "menu",
+   "params": [],
+   "defaults": {
+    "caret": false,
+    "icon": "apple.logo"
+   },
+   "variants": [],
+   "doc": "The Apple menu at the far left of the menu bar, titled with the Apple logo; open: true shows its items",
+   "own": true,
+   "sample": "AppleMenu(open: true) {\n  Button(\"About This Mac\")\n  Divider()\n  Button(\"System Settings…\")\n  Button(\"App Store…\")\n  Divider()\n  Button(\"Lock Screen\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "Desktop",
+   "role": "canvas",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The macOS 14 desktop over its picture (rolling hills drawn in the stylesheet, never Apple's picture): MenuBar first, then windows, icons and the Dock placed with .position(x:y:)",
+   "own": true,
+   "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "DesktopIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A disk, folder or file on the desktop, its name below",
+   "own": true,
+   "sample": "DesktopIcon(\"Macintosh HD\", systemImage: \"appkit.drive.internal\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Dock",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The Dock: DockItem…, a DockSeparator, then folders and the Trash",
+   "own": true,
+   "sample": "Dock {\n  DockItem(\"Finder\", systemImage: \"appkit.finder\").running()\n  DockItem(\"Safari\", systemImage: \"appkit.safari\")\n  DockSeparator()\n  DockItem(\"Trash\", systemImage: \"appkit.trash\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "DockItem",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "dock"
+   },
+   "variants": [],
+   "doc": "An icon in the Dock; .running() adds the dot under it",
+   "own": true,
+   "sample": "DockItem(\"Finder\", systemImage: \"appkit.finder\").running()",
+   "variants_sample": null
+  },
+  {
+   "name": "DockSeparator",
+   "role": "divider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The line between the applications and the folders in the Dock",
+   "own": true,
+   "sample": "DockSeparator()",
+   "variants_sample": null
+  },
+  {
+   "name": "FileIcon",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A file or folder in a Finder window's icon view, its icon over its name; .selected()",
+   "own": true,
+   "sample": "FileIcon(\"Field Notes\", systemImage: \"appkit.folder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuBar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The menu bar inside a Desktop: AppleMenu(), AppMenu(\"Finder\"), MenuBarMenu(\"File\")…, Spacer(), MenuBarExtra(\"wifi\")…, MenuBarClock(\"Mon Nov 23  9:41 AM\")",
+   "own": true,
+   "sample": "MenuBar {\n  AppleMenu()\n  AppMenu(\"Finder\")\n  MenuBarMenu(\"File\")\n  MenuBarMenu(\"Edit\")\n  Spacer()\n  MenuBarClock(\"Mon Nov 23  9:41 AM\")\n}\n.frame(width: 420)",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuBarClock",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The date and time at the right end of the menu bar",
+   "own": true,
+   "sample": "MenuBarClock(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuBarExtra",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A status item at the right of the menu bar: MenuBarExtra(\"wifi\")",
+   "own": true,
+   "sample": "MenuBarExtra(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuBarMenu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "caret": false
+   },
+   "variants": [],
+   "doc": "A menu of the menu bar; open: true shows its items",
+   "own": true,
+   "sample": "MenuBarMenu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "NSAlert",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "appkit.app",
+    "variant": "alert"
+   },
+   "variants": [],
+   "doc": "An alert: narrow and centred, the application's icon above the bold message, the informative text, and the buttons full width",
+   "own": true,
+   "sample": "NSAlert(\"Delete the selected file?\", message: \"This item will be deleted immediately.\") {\n  Button(\"Cancel\", role: .cancel)\n  Button(\"Delete\", role: .destructive)\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "NSBox",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "box"
+   },
+   "variants": [],
+   "doc": "A box: its title above a rounded, faintly filled box",
+   "own": true,
+   "sample": "NSBox(\"Appearance\") {\n  NSSwitch(\"Show sidebar\", isOn: true)\n  Checkbox(\"Show hidden files\", isOn: true)\n}\n.frame(width: 260)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSBrowser",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A column browser (the Finder's column view): NSBrowserColumn children",
+   "own": true,
+   "sample": "NSBrowser {\n  NSBrowserColumn {\n    NSBrowserCell(\"Documents\").selected()\n    NSBrowserCell(\"Music\")\n  }\n  NSBrowserColumn {\n    NSBrowserCell(\"Projects\")\n    ListItem(\"Notes.txt\")\n  }\n}\n.frame(width: 360, height: 100)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSBrowserCell",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "chevron": true,
+    "icon": "folder"
+   },
+   "variants": [],
+   "doc": "A folder of an NSBrowser column: its icon, its name and the chevron",
+   "own": true,
+   "sample": "NSBrowserCell(\"Projects\").frame(width: 180)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSBrowserColumn",
+   "role": "list",
+   "params": [],
+   "defaults": {
+    "variant": "plain"
+   },
+   "variants": [],
+   "doc": "One column of an NSBrowser",
+   "own": true,
+   "sample": "NSBrowserColumn {\n  NSBrowserCell(\"Documents\").selected()\n  NSBrowserCell(\"Music\")\n}\n.frame(width: 180)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSButton",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "push"
+   },
+   "variants": [
+    "push",
+    "default",
+    "help",
+    "disclosure",
+    "gradient",
+    "bevel",
+    "inline",
+    "recessed"
+   ],
+   "doc": "A button: .variant(.push) (default), .default (the accent default button), .help (round ?), .disclosure (the square chevron button), .gradient (the small square +/- of a list's foot), .bevel (a large rounded square), .inline, .recessed; .inactive() as in a window that is not key",
+   "own": true,
+   "sample": "NSButton(\"Cancel\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NSButton(\"Cancel\").variant(\"push\"); Text(\"push\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSButton(\"Cancel\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSButton(\"Cancel\").variant(\"help\"); Text(\"help\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSButton(\"Cancel\").variant(\"disclosure\"); Text(\"disclosure\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSButton(\"Cancel\").variant(\"gradient\"); Text(\"gradient\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSButton(\"Cancel\").variant(\"bevel\"); Text(\"bevel\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSButton(\"Cancel\").variant(\"inline\"); Text(\"inline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSButton(\"Cancel\").variant(\"recessed\"); Text(\"recessed\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "NSColorWell",
+   "role": "color",
+   "params": [
+    "color"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A colour well: the colour in a rounded well with the arrow for the colour panel",
+   "own": true,
+   "sample": "NSColorWell(.orange)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSComboBox",
+   "role": "select",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "kind": "combo"
+   },
+   "variants": [],
+   "doc": "A combo box: a text field with the arrow button at the right",
+   "own": true,
+   "sample": "NSComboBox(\"Font size\", selection: \"13\") {\n  Text(\"11\")\n  Text(\"13\")\n  Text(\"15\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "NSDatePicker",
+   "role": "datepicker",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "field"
+   },
+   "variants": [],
+   "doc": "A date picker: the date in a text field with a stepper",
+   "own": true,
+   "sample": "NSDatePicker(\"Due\", selection: \"2026-11-23\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NSImageView",
+   "role": "image",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An image view",
+   "own": true,
+   "sample": "NSImageView(systemName: \"photo\").frame(width: 64, height: 48)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSInspector",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "inspector"
+   },
+   "variants": [],
+   "doc": "An inspector: a trailing column on the window background, separated by a hairline",
+   "own": true,
+   "sample": "NSInspector(\"Text\") {\n  NSPopUpButton(\"Font\", selection: \"Helvetica\") { Text(\"Helvetica\"); Text(\"Menlo\") }\n  NSStepper(\"Size 13\")\n}\n.frame(width: 220)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSLevelIndicator",
+   "role": "progress",
+   "params": [
+    "value"
+   ],
+   "defaults": {
+    "variant": "level"
+   },
+   "variants": [],
+   "doc": "A level indicator: discrete segments, green, yellow at the warning level and red at the critical one (value 0 to 1)",
+   "own": true,
+   "sample": "NSLevelIndicator(value: 0.7).frame(width: 160)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSMenu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A menu: the rounded translucent panel, the highlighted item in the accent colour",
+   "own": true,
+   "sample": "NSMenu {\n  NSMenuItem(\"Open\", shortcut: \"⌘O\")\n  NSMenuItem(\"Duplicate\", shortcut: \"⇧⌘S\")\n  Divider()\n  NSMenuItem(\"Move to Trash\", shortcut: \"⌘⌫\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "NSMenuItem",
+   "role": "menuitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An item of an NSMenu: its title, a shortcut:, a checkmark with checked:, a submenu",
+   "own": true,
+   "sample": "NSMenuItem(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NSOutlineItem",
+   "role": "treeitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A row of an NSOutlineView; rows nested in it are its children",
+   "own": true,
+   "sample": "NSOutlineView {\n  NSOutlineItem(\"Projects\", systemImage: \"folder\") {\n    NSOutlineItem(\"Notes.txt\", systemImage: \"doc\")\n  }\n}\n.frame(width: 200)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSOutlineView",
+   "role": "tree",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "An outline view: rows with disclosure triangles, the levels indented",
+   "own": true,
+   "sample": "NSOutlineView {\n  NSOutlineItem(\"Projects\", systemImage: \"folder\") {\n    NSOutlineItem(\"Harbor\", systemImage: \"folder\") {\n      NSOutlineItem(\"Plan.pages\", systemImage: \"doc\")\n    }\n    NSOutlineItem(\"Notes.txt\", systemImage: \"doc\")\n  }\n  NSOutlineItem(\"Archive\", systemImage: \"folder\").selected()\n}\n.frame(width: 240)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSPanel",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "panel"
+   },
+   "variants": [],
+   "doc": "A utility panel: a small title bar with small traffic lights",
+   "own": true,
+   "sample": "NSPanel(\"Colors\") {\n  ColorSwatches()\n}\n.frame(width: 220)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSPathControl",
+   "role": "breadcrumb",
+   "params": [
+    "items"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A path control: each folder's icon and name, separated by chevrons",
+   "own": true,
+   "sample": "NSPathControl([\"Macintosh HD\", \"Users\", \"dana\", \"Documents\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "NSPopUpButton",
+   "role": "select",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "menu"
+   },
+   "variants": [],
+   "doc": "A pop-up button: the chosen item and the double arrows in a blue cap at the right",
+   "own": true,
+   "sample": "NSPopUpButton(\"Sort by\", selection: \"Name\") {\n  Text(\"Name\")\n  Text(\"Kind\")\n  Text(\"Date Modified\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "NSPopover",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "popover"
+   },
+   "variants": [],
+   "doc": "A popover: a rounded panel with its arrow pointing at its anchor",
+   "own": true,
+   "sample": "NSPopover(\"Share\") {\n  Text(\"Send a copy to the studio\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "NSProgressIndicator",
+   "role": "progress",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [
+    "bar",
+    "spinning"
+   ],
+   "doc": "A progress indicator: a thin bar in the accent colour; .variant(.spinning) is the spinning gear",
+   "own": true,
+   "sample": "NSProgressIndicator(value: 0.45).frame(width: 180)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NSProgressIndicator(value: 0.45).frame(width: 180).variant(\"bar\"); Text(\"bar\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSProgressIndicator(value: 0.45).frame(width: 180).variant(\"spinning\"); Text(\"spinning\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "NSPullDownButton",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "pulldown"
+   },
+   "variants": [],
+   "doc": "A pull-down button: a title and a single chevron; open: true shows its menu",
+   "own": true,
+   "sample": "NSPullDownButton(\"Action\") {\n  NSMenuItem(\"Rename\")\n  NSMenuItem(\"Duplicate\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "NSRuleEditor",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A rule editor (as in a smart folder): rows of pop-up buttons and fields with − and + buttons at the right of each row",
+   "own": true,
+   "sample": "NSRuleEditor {\n  HStack {\n    NSPopUpButton(\"Kind\", selection: \"Kind\") { Text(\"Kind\"); Text(\"Name\") }\n    NSPopUpButton(\"is\", selection: \"is\") { Text(\"is\"); Text(\"is not\") }\n    NSPopUpButton(\"PDF\", selection: \"PDF\") { Text(\"PDF\"); Text(\"Image\") }\n    Spacer()\n    NSButton(systemImage: \"minus\").variant(.inline)\n    NSButton(systemImage: \"plus\").variant(.inline)\n  }\n}\n.frame(width: 420)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSScroller",
+   "role": "progress",
+   "params": [
+    "value"
+   ],
+   "defaults": {
+    "variant": "horizontal"
+   },
+   "variants": [
+    "horizontal",
+    "vertical"
+   ],
+   "doc": "An overlay scroller: the rounded knob (value: its length) on a thin track; .variant(.vertical) stands it up",
+   "own": true,
+   "sample": "NSScroller(value: 0.35).frame(width: 160)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NSScroller(value: 0.35).frame(width: 160).variant(\"horizontal\"); Text(\"horizontal\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSScroller(value: 0.35).frame(width: 160).variant(\"vertical\"); Text(\"vertical\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "NSSearchField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "search"
+   },
+   "variants": [],
+   "doc": "A search field: rounded, the magnifying glass first",
+   "own": true,
+   "sample": "NSSearchField(\"Search\").frame(width: 180)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSSecureTextField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "password"
+   },
+   "variants": [],
+   "doc": "A secure text field: dots for the text",
+   "own": true,
+   "sample": "NSSecureTextField(\"Password\", text: \"secret\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NSSegmentedControl",
+   "role": "segmented",
+   "params": [
+    "items"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A segmented control: the selected segment raised in white on a grey track; in a toolbar the segments are plain icons",
+   "own": true,
+   "sample": "NSSegmentedControl([\"Day\", \"Week\", \"Month\"], selection: \"Week\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NSSheet",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "sheet"
+   },
+   "variants": [],
+   "doc": "A sheet: hangs from below the window's title bar over the dimmed window, with rounded corners",
+   "own": true,
+   "sample": "NSSheet(\"Export As\") {\n  NSTextField(\"Name\", text: \"Plan.pdf\").frame(width: 240)\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "NSSlider",
+   "role": "slider",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [
+    "linear",
+    "circular"
+   ],
+   "doc": "A slider: a thin track, the accent fill and a round white knob; ticks: draws tick marks (the knob pointed); .variant(.circular) is the round knob",
+   "own": true,
+   "sample": "NSSlider(value: 0.6).frame(width: 180)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NSSlider(value: 0.6).frame(width: 180).variant(\"linear\"); Text(\"linear\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSSlider(value: 0.6).frame(width: 180).variant(\"circular\"); Text(\"circular\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "NSSourceList",
+   "role": "list",
+   "params": [],
+   "defaults": {
+    "variant": "sidebar"
+   },
+   "variants": [],
+   "doc": "A source list (the sidebar): grey section titles over rows with icons tinted in the accent colour and a rounded selection",
+   "own": true,
+   "sample": "NSSourceList(selection: \"Documents\") {\n  Section(\"Favorites\") {\n    Label(\"Recents\", systemImage: \"clock\")\n    Label(\"Applications\", systemImage: \"appkit.applications\")\n    Label(\"Desktop\", systemImage: \"appkit.desktop\")\n    Label(\"Documents\", systemImage: \"appkit.document\")\n  }\n  Section(\"Locations\") {\n    Label(\"Macintosh HD\", systemImage: \"appkit.drive\")\n  }\n}\n.frame(width: 190)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSSplitView",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Panes side by side, divided by hairlines (thin dividers)",
+   "own": true,
+   "sample": "NSSplitView {\n  Text(\"Navigator\").padding().frame(width: 140)\n  Text(\"Editor\").padding().frame(width: 220)\n}\n.frame(height: 90)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSStatusItem",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A status item at the right of the menu bar",
+   "own": true,
+   "sample": "NSStatusItem(\"wifi\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NSStepper",
+   "role": "stepper",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A stepper: the small up and down arrows beside a value",
+   "own": true,
+   "sample": "NSStepper(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NSSwitch",
+   "role": "toggle",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "switch"
+   },
+   "variants": [],
+   "doc": "A switch: the accent colour when on",
+   "own": true,
+   "sample": "NSSwitch(\"Wi-Fi\", isOn: true)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSTabView",
+   "role": "tabs",
+   "params": [],
+   "defaults": {
+    "placement": "top"
+   },
+   "variants": [],
+   "doc": "A tab view: the tabs as a segmented row centred on the top edge of a box",
+   "own": true,
+   "sample": "NSTabView(selection: \"General\") {\n  NSTabViewItem(\"General\") { Text(\"General settings\").padding() }\n  NSTabViewItem(\"Accounts\") { Text(\"Accounts\").padding() }\n  NSTabViewItem(\"Advanced\") { Text(\"Advanced\").padding() }\n}\n.frame(width: 340, height: 120)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSTabViewItem",
+   "role": "tab",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "One tab of an NSTabView",
+   "own": true,
+   "sample": "TabView { NSTabViewItem(\"Inbox\") { Text(\"Inbox content\") }; NSTabViewItem(\"Archive\") { Text(\"Archive content\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "NSTableColumn",
+   "role": "tablecolumn",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A column of an NSTableView: its header title",
+   "own": true,
+   "sample": "NSTableColumn(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NSTableRow",
+   "role": "tablerow",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A row of an NSTableView: one view per column; .selected()",
+   "own": true,
+   "sample": "NSTableRow() { Text(\"Ana Lima\"); Text(\"Active\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "NSTableView",
+   "role": "table",
+   "params": [],
+   "defaults": {},
+   "variants": [
+    "plain",
+    "alternating",
+    "bordered"
+   ],
+   "doc": "A table view: column headers with the sort indicator on the sorted column (sortColumn:), the selected rows in the accent colour (selectedRows: or .selected() on a row), alternating rows with .variant(.alternating)",
+   "own": true,
+   "sample": "NSTableView(sortColumn: \"Name\", selectedRows: [1]) {\n  NSTableColumn(\"Name\")\n  NSTableColumn(\"Kind\")\n  NSTableColumn(\"Size\")\n  NSTableRow { Label(\"Field Notes\", systemImage: \"folder\"); Text(\"Folder\"); Text(\"--\") }\n  NSTableRow { Label(\"Budget.numbers\", systemImage: \"doc\"); Text(\"Numbers\"); Text(\"312 KB\") }\n  NSTableRow { Label(\"Itinerary.pdf\", systemImage: \"doc\"); Text(\"PDF\"); Text(\"1.2 MB\") }\n}\n.variant(.alternating)\n.frame(width: 380)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NSTableView(sortColumn: \"Name\", selectedRows: [1]) {\n      NSTableColumn(\"Name\")\n      NSTableColumn(\"Kind\")\n      NSTableColumn(\"Size\")\n      NSTableRow { Label(\"Field Notes\", systemImage: \"folder\"); Text(\"Folder\"); Text(\"--\") }\n      NSTableRow { Label(\"Budget.numbers\", systemImage: \"doc\"); Text(\"Numbers\"); Text(\"312 KB\") }\n      NSTableRow { Label(\"Itinerary.pdf\", systemImage: \"doc\"); Text(\"PDF\"); Text(\"1.2 MB\") }\n    }\n    .variant(.alternating)\n    .frame(width: 380).variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSTableView(sortColumn: \"Name\", selectedRows: [1]) {\n      NSTableColumn(\"Name\")\n      NSTableColumn(\"Kind\")\n      NSTableColumn(\"Size\")\n      NSTableRow { Label(\"Field Notes\", systemImage: \"folder\"); Text(\"Folder\"); Text(\"--\") }\n      NSTableRow { Label(\"Budget.numbers\", systemImage: \"doc\"); Text(\"Numbers\"); Text(\"312 KB\") }\n      NSTableRow { Label(\"Itinerary.pdf\", systemImage: \"doc\"); Text(\"PDF\"); Text(\"1.2 MB\") }\n    }\n    .variant(.alternating)\n    .frame(width: 380).variant(\"alternating\"); Text(\"alternating\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSTableView(sortColumn: \"Name\", selectedRows: [1]) {\n      NSTableColumn(\"Name\")\n      NSTableColumn(\"Kind\")\n      NSTableColumn(\"Size\")\n      NSTableRow { Label(\"Field Notes\", systemImage: \"folder\"); Text(\"Folder\"); Text(\"--\") }\n      NSTableRow { Label(\"Budget.numbers\", systemImage: \"doc\"); Text(\"Numbers\"); Text(\"312 KB\") }\n      NSTableRow { Label(\"Itinerary.pdf\", systemImage: \"doc\"); Text(\"PDF\"); Text(\"1.2 MB\") }\n    }\n    .variant(.alternating)\n    .frame(width: 380).variant(\"bordered\"); Text(\"bordered\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "NSTextField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {},
+   "variants": [
+    "bezel",
+    "rounded",
+    "label"
+   ],
+   "doc": "A text field: a square-cornered white field with a hairline frame; the focus ring with .state(.focused)",
+   "own": true,
+   "sample": "NSTextField(\"Name\")",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NSTextField(\"Name\").variant(\"bezel\"); Text(\"bezel\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSTextField(\"Name\").variant(\"rounded\"); Text(\"rounded\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSTextField(\"Name\").variant(\"label\"); Text(\"label\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "NSTextView",
+   "role": "textfield",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "kind": "multiline"
+   },
+   "variants": [],
+   "doc": "A text view: the editable text area of a document window",
+   "own": true,
+   "sample": "NSTextView(text: \"Dear Sam, the drawings for the north wing are ready for your review.\").frame(width: 260, height: 90)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSTokenField",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A token field: a text field holding Tag tokens as rounded blue capsules",
+   "own": true,
+   "sample": "NSTokenField {\n  Tag(\"Dana Reyes\")\n  Tag(\"Omar Haddad\")\n  Tag(\"Studio\")\n}\n.frame(width: 300)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSToolbar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "The unified title bar and toolbar of a window: the title (Text) and NSToolbarItem icons, plain without capsules, over a hairline; first in an NSWindow it carries the traffic lights",
+   "own": true,
+   "sample": "NSToolbar {\n  NSToolbarItem(\"Back\", systemImage: \"chevron.left\")\n  NSToolbarItem(\"Forward\", systemImage: \"chevron.right\")\n  Text(\"Documents\").bold()\n  Spacer()\n  NSToolbarItem(\"View\", systemImage: \"square.grid.2x2\")\n  NSToolbarItem(\"Share\", systemImage: \"square.and.arrow.up\")\n  NSSearchField(\"Search\").frame(width: 140)\n}\n.frame(width: 520)",
+   "variants_sample": null
+  },
+  {
+   "name": "NSToolbarItem",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "toolbar"
+   },
+   "variants": [],
+   "doc": "A toolbar item: its icon alone, plain, with no capsule; .selected() shows it pressed",
+   "own": true,
+   "sample": "NSToolbarItem(\"Share\", systemImage: \"square.and.arrow.up\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NSVisualEffectView",
+   "role": "vstack",
+   "params": [],
+   "defaults": {
+    "variant": "sidebar"
+   },
+   "variants": [
+    "sidebar",
+    "menu",
+    "popover",
+    "hudWindow",
+    "titlebar",
+    "windowBackground"
+   ],
+   "doc": "A view on a material: .variant(.sidebar), .menu, .popover, .hudWindow",
+   "own": true,
+   "sample": "NSVisualEffectView {\n  Text(\"On the sidebar material\").padding()\n}",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NSVisualEffectView {\n      Text(\"On the sidebar material\").padding()\n    }.variant(\"sidebar\"); Text(\"sidebar\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSVisualEffectView {\n      Text(\"On the sidebar material\").padding()\n    }.variant(\"menu\"); Text(\"menu\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSVisualEffectView {\n      Text(\"On the sidebar material\").padding()\n    }.variant(\"popover\"); Text(\"popover\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSVisualEffectView {\n      Text(\"On the sidebar material\").padding()\n    }.variant(\"hudWindow\"); Text(\"hudWindow\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSVisualEffectView {\n      Text(\"On the sidebar material\").padding()\n    }.variant(\"titlebar\"); Text(\"titlebar\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSVisualEffectView {\n      Text(\"On the sidebar material\").padding()\n    }.variant(\"windowBackground\"); Text(\"windowBackground\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "NSWindow",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [
+    "document",
+    "panel",
+    "hud"
+   ],
+   "doc": "A macOS 14 window: 10-point corners, the traffic lights, its title centred in the title bar; with an NSToolbar first it is a unified title bar and toolbar. .inactive() greys the lights and the title; .variant(.panel) is a utility panel's small title bar",
+   "own": true,
+   "sample": "NSWindow(\"Untitled\") {\n  Text(\"Shopping list\").padding()\n}\n.frame(width: 280, height: 150)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NSWindow(\"Untitled\") {\n      Text(\"Shopping list\").padding()\n    }\n    .frame(width: 280, height: 150).variant(\"document\"); Text(\"document\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSWindow(\"Untitled\") {\n      Text(\"Shopping list\").padding()\n    }\n    .frame(width: 280, height: 150).variant(\"panel\"); Text(\"panel\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NSWindow(\"Untitled\") {\n      Text(\"Shopping list\").padding()\n    }\n    .frame(width: 280, height: 150).variant(\"hud\"); Text(\"hud\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "Window",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [
+    "document",
+    "panel",
+    "hud"
+   ],
+   "doc": "A window on the Desktop (the same as NSWindow): Window(\"Notes\") { … }; .inactive() for a window behind the key window",
+   "own": true,
+   "sample": "Window(\"Untitled\") {\n  Text(\"Shopping list\").padding()\n}\n.frame(width: 280, height: 150)",
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Window(\"Untitled\") {\n      Text(\"Shopping list\").padding()\n    }\n    .frame(width: 280, height: 150).variant(\"document\"); Text(\"document\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Untitled\") {\n      Text(\"Shopping list\").padding()\n    }\n    .frame(width: 280, height: 150).variant(\"panel\"); Text(\"panel\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Window(\"Untitled\") {\n      Text(\"Shopping list\").padding()\n    }\n    .frame(width: 280, height: 150).variant(\"hud\"); Text(\"hud\").font(.caption).foregroundStyle(.secondary) }\n}"
+  },
+  {
+   "name": "WindowToolbar",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "A window's toolbar (the same as NSToolbar)",
+   "own": true,
+   "sample": "WindowToolbar {\n  NSToolbarItem(\"Back\", systemImage: \"chevron.left\")\n  Text(\"Documents\").bold()\n  Spacer()\n  NSToolbarItem(\"Share\", systemImage: \"square.and.arrow.up\")\n}\n.frame(width: 360)",
+   "variants_sample": null
+  },
+  {
+   "name": "Accordion",
+   "role": "accordion",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Accordion(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Alert",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "alert"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Alert(\"Delete this draft?\", message: \"The draft and its attachments will be removed permanently.\", actions: { Button(\"Cancel\", role: .cancel); Button(\"Delete\", role: .destructive) })",
+   "variants_sample": null
+  },
+  {
+   "name": "AppBar",
+   "role": "appbar",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "AppBar(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "AreaChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "area"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "AreaChart(values: [12, 18, 15, 24, 21, 30], labels: [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"], title: \"Active users\")",
+   "variants_sample": null
+  },
+  {
+   "name": "AsyncImage",
+   "role": "image",
+   "params": [
+    "url"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "AsyncImage().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Avatar",
+   "role": "avatar",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Avatar(\"Ana Lima\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Badge",
+   "role": "badge",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Badge(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Banner",
+   "role": "alert",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Banner(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "BarChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "bar"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "BarChart(values: [42, 58, 35, 64], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"], title: \"Orders\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Board",
+   "role": "board",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Kanban board of BoardColumn children",
+   "own": false,
+   "sample": "Board() { BoardColumn(\"To do\") { KanbanCard(\"Write copy\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "BoardColumn",
+   "role": "boardcolumn",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "BoardColumn(\"To do\", count:, color:) { KanbanCard(…) }",
+   "own": false,
+   "sample": "BoardColumn(\"Title\") { KanbanCard(\"Write copy\"); KanbanCard(\"Review\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Breadcrumb",
+   "role": "breadcrumb",
+   "params": [
+    "items"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Breadcrumb([\"One\", \"Two\", \"Three\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "BubbleChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "bubble"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "BubbleChart(points: [[1, 3, 4], [2, 6, 9], [4, 4, 2], [5, 8, 6], [6, 5, 3]], xLabel: \"Price\", yLabel: \"Rating\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Button",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Button(\"Save\", systemImage:) · .buttonStyle(…)",
+   "own": false,
+   "sample": "Button(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Calendar",
+   "role": "calendar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Calendar()",
+   "variants_sample": null
+  },
+  {
+   "name": "Callout",
+   "role": "callout",
+   "params": [
+    "number",
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "a numbered annotation; place with .position(x:y:)",
+   "own": false,
+   "sample": "Callout(1, \"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "CandlestickChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "candlestick"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "CandlestickChart(points: [[20, 26, 18, 24], [24, 28, 22, 23], [23, 25, 19, 21], [21, 27, 20, 26], [26, 30, 25, 29]], labels: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Canvas",
+   "role": "canvas",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "free-form area; place children with .position(x:y:); grid: .dots|.lines",
+   "own": false,
+   "sample": "Canvas() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Capsule",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "capsule"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Capsule().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Card",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Card(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Chart",
+   "role": "chart",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "kind: .bar|.line|.area|.pie|.donut|.scatter|.bubble|.radar|.heatmap|.funnel|.treemap|.gauge|.candlestick|.combo|.sparkline; values:/series:/labels:/points:/matrix:",
+   "own": false,
+   "sample": "Chart(values: [42, 58, 35, 64], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Checkbox",
+   "role": "checkbox",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Checkbox(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Chip",
+   "role": "chip",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Chip(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Circle",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "circle"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Circle().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "CodeBlock",
+   "role": "code",
+   "params": [
+    "code"
+   ],
+   "defaults": {
+    "lineNumbers": false
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "CodeBlock(\"let total = items.count\")",
+   "variants_sample": null
+  },
+  {
+   "name": "CodeEditor",
+   "role": "code",
+   "params": [
+    "code"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "CodeEditor(\"…\", language: \"swift\", lineNumbers:, highlight: [3], tabs: [..])",
+   "own": false,
+   "sample": "CodeEditor(\"let total = items.count\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Color",
+   "role": "color",
+   "params": [
+    "color"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Color(.blue).frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "ColorSwatches",
+   "role": "swatches",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "colors: [.red, \"#0af\", …], selection:",
+   "own": false,
+   "sample": "ColorSwatches()",
+   "variants_sample": null
+  },
+  {
+   "name": "ComboChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "combo"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ComboChart(values: [[40, 52, 48, 61], [45, 50, 55, 60]], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"], seriesNames: [\"Revenue\", \"Target\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Comment",
+   "role": "message",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "variant": "comment"
+   },
+   "variants": [],
+   "doc": "author:, time:, avatar:",
+   "own": false,
+   "sample": "Comment(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "ControlGroup",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {
+    "variant": "group"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ControlGroup() { Button(\"Save\"); Button(\"Share\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "DatePicker",
+   "role": "datepicker",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "selection: \"2026-11-23\"; .datePickerStyle(.graphical)",
+   "own": false,
+   "sample": "DatePicker(\"Starts\", selection: \"2026-11-23\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Dialog",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Dialog(\"Rename file\", message: \"Enter a new name for the report.\", actions: { Button(\"Cancel\"); Button(\"Rename\") }) { TextField(\"Name\", text: \"Quarterly report\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "DisclosureGroup",
+   "role": "accordion",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "DisclosureGroup(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Divider",
+   "role": "divider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Divider()",
+   "variants_sample": null
+  },
+  {
+   "name": "DonutChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "donut"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "DonutChart(values: [45, 30, 25], labels: [\"Direct\", \"Search\", \"Social\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Dropzone",
+   "role": "dropzone",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Dropzone(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Ellipse",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "ellipse"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Ellipse().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "EmptyState",
+   "role": "emptystate",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "title, systemImage:, description: { actions }",
+   "own": false,
+   "sample": "EmptyState(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "FloatingActionButton",
+   "role": "fab",
+   "params": [
+    "icon"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "FloatingActionButton(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Form",
+   "role": "form",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Form() { TextField(\"Name\"); Toggle(\"Notifications\", isOn: true) }",
+   "variants_sample": null
+  },
+  {
+   "name": "FunnelChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "funnel"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "FunnelChart(values: [1200, 640, 310, 120], labels: [\"Visits\", \"Sign-ups\", \"Trials\", \"Purchases\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Gantt",
+   "role": "gantt",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "scale: [\"W1\",…], tasks: [(\"Design\", 0, 2, 0.6), …], today:",
+   "own": false,
+   "sample": "Gantt(tasks: [(\"Design\", 0, 3), (\"Build\", 2, 5)])",
+   "variants_sample": null
+  },
+  {
+   "name": "Gauge",
+   "role": "progress",
+   "params": [
+    "value"
+   ],
+   "defaults": {
+    "variant": "gauge"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Gauge(60)",
+   "variants_sample": null
+  },
+  {
+   "name": "GaugeChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "gauge"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "GaugeChart(value: 72, unit: \"%\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Grid",
+   "role": "grid",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Grid of GridRow children, or columns: n",
+   "own": false,
+   "sample": "Grid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "GridRow",
+   "role": "gridrow",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "GridRow() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Group",
+   "role": "group",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Group() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "GroupBox",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "GroupBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "HStack",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Horizontal stack. spacing:, alignment: .top|.center|.bottom",
+   "own": false,
+   "sample": "HStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Heatmap",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "heatmap"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Heatmap(matrix: [[1, 4, 2, 5, 3], [3, 6, 4, 2, 5], [5, 2, 7, 3, 1]], labels: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], yLabels: [\"Morning\", \"Noon\", \"Evening\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Histogram",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "histogram"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Histogram(values: [2, 6, 11, 14, 9, 4], labels: [\"0\", \"10\", \"20\", \"30\", \"40\", \"50\"], xLabel: \"Minutes\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Icon",
+   "role": "icon",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Icon(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "IconButton",
+   "role": "button",
+   "params": [
+    "icon"
+   ],
+   "defaults": {
+    "iconOnly": true
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "IconButton(\"star\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Image",
+   "role": "image",
+   "params": [
+    "name"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Image(\"path.png\") or Image(systemName: \"star\")",
+   "own": false,
+   "sample": "Image().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "KanbanCard",
+   "role": "kanbancard",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "title, description:, tags: [..], assignees: [..], due:, comments:, priority:",
+   "own": false,
+   "sample": "KanbanCard(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Kbd",
+   "role": "kbd",
+   "params": [
+    "keys"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Kbd([\"⌘\", \"K\"]) or Kbd(\"Esc\")",
+   "own": false,
+   "sample": "Kbd([\"⌘\", \"K\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Label",
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Label(\"Inbox\", systemImage: \"tray\")",
+   "own": false,
+   "sample": "Label(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "LabeledContent",
+   "role": "labeled",
+   "params": [
+    "label",
+    "value"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LabeledContent(\"Label\", \"Value\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyHGrid",
+   "role": "grid",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LazyHGrid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyHStack",
+   "role": "hstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LazyHStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyVGrid",
+   "role": "grid",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "columns: [GridItem(.flexible()), …] or a count",
+   "own": false,
+   "sample": "LazyVGrid() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LazyVStack",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LazyVStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "LineChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "line"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "LineChart(values: [18, 22, 19, 27, 25, 31], labels: [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"], title: \"Revenue\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Link",
+   "role": "link",
+   "params": [
+    "label",
+    "destination"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Link(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "List",
+   "role": "list",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": ".listStyle(.insetGrouped|.plain|.sidebar|…)",
+   "own": false,
+   "sample": "List() { Text(\"First item\"); Text(\"Second item\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ListItem",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ListItem(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Map",
+   "role": "map",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "pins: [(x%, y%, \"label\")], route:, showsUserLocation:, height:",
+   "own": false,
+   "sample": "Map().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Menu",
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Menu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "MenuItem",
+   "role": "menuitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "MenuItem(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "MessageBubble",
+   "role": "message",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "MessageBubble(\"Hi\", from: .me|.them, author:, time:, status:, reactions: [..])",
+   "own": false,
+   "sample": "MessageBubble(\"Running ten minutes late because the train stopped outside the station, so please start the meeting without me.\", author: \"Ana Lima\", time: \"09:41\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NavItem",
+   "role": "navitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "NavItem(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationLink",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "chevron": true
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "NavigationLink(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationSplitView",
+   "role": "split",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "{ sidebar } content: { … } detail: { … }",
+   "own": false,
+   "sample": "NavigationSplitView {\n  List {\n    Label(\"Inbox\", systemImage: \"tray\")\n    Label(\"Sent\", systemImage: \"paperplane\")\n    Label(\"Archive\", systemImage: \"archivebox\")\n  }.navigationTitle(\"Mail\")\n} detail: {\n  Text(\"Select a message\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationStack",
+   "role": "navstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Content's .navigationTitle / .toolbar form the bar",
+   "own": false,
+   "sample": "NavigationStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "NavigationView",
+   "role": "navstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "NavigationView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Pagination",
+   "role": "pagination",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Pagination()",
+   "variants_sample": null
+  },
+  {
+   "name": "Picker",
+   "role": "select",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Picker(\"Size\", selection: \"M\") { Text(\"S\") … }",
+   "own": false,
+   "sample": "Picker(\"Size\", selection: \"Medium\") { Text(\"Small\"); Text(\"Medium\"); Text(\"Large\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "PieChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "pie"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "PieChart(values: [55, 25, 20], labels: [\"Desktop\", \"Mobile\", \"Tablet\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "Placeholder",
+   "role": "placeholder",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A labelled box for maps, charts, media",
+   "own": false,
+   "sample": "Placeholder(\"Label\").frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Pointer",
+   "role": "pointer",
+   "params": [
+    "kind"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Pointer(.arrow|.hand|.ibeam|.grab|.crosshair|.touch); place with .position",
+   "own": false,
+   "sample": "Pointer(.arrow)",
+   "variants_sample": null
+  },
+  {
+   "name": "ProgressView",
+   "role": "progress",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "value: 0…1 (or total:); none = indeterminate",
+   "own": false,
+   "sample": "ProgressView(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "RadarChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "radar"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RadarChart(values: [4, 3, 5, 2, 4], labels: [\"Speed\", \"Power\", \"Range\", \"Cost\", \"Comfort\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "RadioButton",
+   "role": "radio",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RadioButton(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "RadioGroup",
+   "role": "radiogroup",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RadioGroup(\"Label\", options: [\"Small\", \"Medium\", \"Large\"], selection: \"Medium\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Rating",
+   "role": "rating",
+   "params": [
+    "value"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Rating(60)",
+   "variants_sample": null
+  },
+  {
+   "name": "Rectangle",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "rectangle"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Rectangle().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "RoundedRectangle",
+   "role": "shape",
+   "params": [],
+   "defaults": {
+    "shape": "rounded"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "RoundedRectangle().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Row",
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "title, subtitle:, detail:, systemImage:, chevron:",
+   "own": false,
+   "sample": "Row(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "ScatterChart",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "scatter"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ScatterChart(points: [[1, 3], [2, 5], [3, 4], [4, 7], [5, 6], [6, 9], [7, 8]], xLabel: \"Hours\", yLabel: \"Score\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Schedule",
+   "role": "schedule",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "days: [..], startHour:, endHour:, events: [(\"Standup\", \"Mon\", 9, 9.5, .blue)], now:",
+   "own": false,
+   "sample": "Schedule()",
+   "variants_sample": null
+  },
+  {
+   "name": "ScrollView",
+   "role": "scroll",
+   "params": [
+    "axes"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ScrollView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "SearchField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "search"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "SearchField(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Section",
+   "role": "section",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Section(\"Header\") { … } footer: { … }",
+   "own": false,
+   "sample": "Section(\"Title\") { Text(\"First item\"); Text(\"Second item\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "SecureField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {
+    "kind": "password"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "SecureField(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "SegmentedControl",
+   "role": "segmented",
+   "params": [
+    "items"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "SegmentedControl([\"One\", \"Two\", \"Three\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "SelectionRect",
+   "role": "marquee",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "a drag-selection rectangle; size with .frame, place with .position",
+   "own": false,
+   "sample": "SelectionRect()",
+   "variants_sample": null
+  },
+  {
+   "name": "Sheet",
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "sheet"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Sheet(\"New reminder\", message: \"It is added to your Today list.\", actions: { Button(\"Cancel\"); Button(\"Add\") }) {\n  TextField(\"Title\", text: \"Call the dentist\")\n  Toggle(\"Remind me on a day\", isOn: true)\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "Sidebar",
+   "role": "sidebar",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Sidebar(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Skeleton",
+   "role": "skeleton",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "lines:, avatar:, image:, shape: .circle|.rectangle|.text",
+   "own": false,
+   "sample": "Skeleton().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Slider",
+   "role": "slider",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Slider(value: 0.4) or Slider(value: 30, in: 0...100)",
+   "own": false,
+   "sample": "Slider()",
+   "variants_sample": null
+  },
+  {
+   "name": "Spacer",
+   "role": "spacer",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Spacer()",
+   "variants_sample": null
+  },
+  {
+   "name": "Sparkline",
+   "role": "chart",
+   "params": [
+    "values"
+   ],
+   "defaults": {
+    "kind": "sparkline"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Sparkline([3, 5, 4, 6, 5, 8, 7, 9])",
+   "variants_sample": null
+  },
+  {
+   "name": "Spreadsheet",
+   "role": "spreadsheet",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "rows: [[…]], selection: \"B2:C4\", active:, formula:, sheets: [..], highlight: [\"B3\": .yellow]",
+   "own": false,
+   "sample": "Spreadsheet(columns: [\"A\", \"B\"], rows: [[1, 2], [3, 4]])",
+   "variants_sample": null
+  },
+  {
+   "name": "Stat",
+   "role": "stat",
+   "params": [
+    "label",
+    "value"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Stat(\"Revenue\", \"$48k\", change: \"+12%\", trend: [..], systemImage:)",
+   "own": false,
+   "sample": "Stat(\"Label\", 60)",
+   "variants_sample": null
+  },
+  {
+   "name": "Stepper",
+   "role": "stepper",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Stepper(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Steps",
+   "role": "steps",
+   "params": [
+    "steps"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Steps([\"Cart\", \"Shipping\", \"Payment\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "StickyNote",
+   "role": "stickynote",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "StickyNote(\"Call Ana\", color: .yellow, rotation: -2, author:)",
+   "own": false,
+   "sample": "StickyNote(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Tab",
+   "role": "tab",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Tab(\"Home\", systemImage: \"house\") { … }",
+   "own": false,
+   "sample": "TabView {\n  Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n  Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search the library\") }\n  Tab(\"Profile\", systemImage: \"person\") { Text(\"Your profile\") }\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "TabView",
+   "role": "tabs",
+   "params": [],
+   "defaults": {
+    "placement": "bottom"
+   },
+   "variants": [],
+   "doc": "Children with .tabItem { Label } or Tab(…)",
+   "own": false,
+   "sample": "TabView() { Text(\"First tab\").tabItem { Text(\"One\") }; Text(\"Second tab\").tabItem { Text(\"Two\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "Table",
+   "role": "table",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "columns: [\"Name\", …], rows: [[…], …] or TableRow children",
+   "own": false,
+   "sample": "Table(columns: [\"Name\", \"Status\"], rows: [[\"Ana Lima\", \"Active\"], [\"Ben Okafor\", \"Away\"]])",
+   "variants_sample": null
+  },
+  {
+   "name": "TableColumn",
+   "role": "tablecolumn",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "TableColumn(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TableRow",
+   "role": "tablerow",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "TableRow() { Text(\"Ana Lima\"); Text(\"Active\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Tabs",
+   "role": "tabs",
+   "params": [
+    "items"
+   ],
+   "defaults": {
+    "placement": "top"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Tabs([\"One\", \"Two\", \"Three\"]) { Text(\"First tab\").tabItem { Text(\"One\") }; Text(\"Second tab\").tabItem { Text(\"Two\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "Tag",
+   "role": "chip",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Tag(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Terminal",
+   "role": "code",
+   "params": [
+    "code"
+   ],
+   "defaults": {
+    "variant": "terminal"
+   },
+   "variants": [],
+   "doc": "lines starting with \"$ \" are commands",
+   "own": false,
+   "sample": "Terminal(\"let total = items.count\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Text",
+   "role": "text",
+   "params": [
+    "content"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Text with **bold**, *italic*, `code` Markdown",
+   "own": false,
+   "sample": "Text(\"Content\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TextEditor",
+   "role": "textfield",
+   "params": [
+    "text"
+   ],
+   "defaults": {
+    "kind": "multiline"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "TextEditor(\"Text\")",
+   "variants_sample": null
+  },
+  {
+   "name": "TextField",
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "TextField(\"Placeholder\", text: \"value\")",
+   "own": false,
+   "sample": "TextField(\"Placeholder\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Timeline",
+   "role": "timeline",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Timeline() { TimelineItem(\"Created\"); TimelineItem(\"Shipped\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "TimelineItem",
+   "role": "timelineitem",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "title, time:, description:, systemImage:, status:",
+   "own": false,
+   "sample": "TimelineItem(\"Title\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Toast",
+   "role": "toast",
+   "params": [
+    "message"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Toast(\"Message sent\", description: \"Your reply reached 3 people.\", action: \"Undo\", systemImage: \"checkmark.circle\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Toggle",
+   "role": "toggle",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "Toggle(\"Wi-Fi\", isOn: true)",
+   "own": false,
+   "sample": "Toggle(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Toolbar",
+   "role": "toolbar",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Toolbar() { Button(\"Save\"); Button(\"Share\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ToolbarItem",
+   "role": "toolbaritem",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "ToolbarItem(placement: .topBarTrailing) { … }",
+   "own": false,
+   "sample": "ToolbarItem() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "ToolbarItemGroup",
+   "role": "toolbaritem",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "ToolbarItemGroup() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Tooltip",
+   "role": "tooltip",
+   "params": [
+    "text"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Tooltip(\"Share a link to this page\") { Button(\"Share\", systemImage: \"square.and.arrow.up\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "Tree",
+   "role": "tree",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Tree { TreeItem(\"src\") { TreeItem(\"main.swift\") } }",
+   "own": false,
+   "sample": "Tree() { TreeItem(\"Folder\") { TreeItem(\"File\") } }",
+   "variants_sample": null
+  },
+  {
+   "name": "TreeItem",
+   "role": "treeitem",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "label, systemImage:, folder:, expanded:, selected:, detail:",
+   "own": false,
+   "sample": "TreeItem(\"Label\")",
+   "variants_sample": null
+  },
+  {
+   "name": "Treemap",
+   "role": "chart",
+   "params": [],
+   "defaults": {
+    "kind": "treemap"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Treemap(values: [48, 26, 14, 8, 4], labels: [\"Photos\", \"Video\", \"Mail\", \"Apps\", \"Other\"])",
+   "variants_sample": null
+  },
+  {
+   "name": "VStack",
+   "role": "vstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Vertical stack. spacing:, alignment: .leading|.center|.trailing",
+   "own": false,
+   "sample": "VStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "VideoPlayer",
+   "role": "media",
+   "params": [
+    "image"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "poster image, progress: 0…1, time:, duration:, playing:",
+   "own": false,
+   "sample": "VideoPlayer().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "Whiteboard",
+   "role": "canvas",
+   "params": [],
+   "defaults": {
+    "grid": "dots"
+   },
+   "variants": [],
+   "doc": "",
+   "own": false,
+   "sample": "Whiteboard() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "ZStack",
+   "role": "zstack",
+   "params": [],
+   "defaults": {},
+   "variants": [],
+   "doc": "Overlapping layers. alignment:",
+   "own": false,
+   "sample": "ZStack() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  }
+ ]
+}

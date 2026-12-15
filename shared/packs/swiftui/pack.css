@@ -9,6 +9,7 @@
  */
 
 @import "../_partials/apple-system.css";
+@import "../_partials/mac-desktop.css";
 
 /* ---------- platform metrics ---------- */
 .mkd-pack-swiftui .mkd-frame {

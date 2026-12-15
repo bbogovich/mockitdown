@@ -1,0 +1,57 @@
+// appkit-classic own elements: NSLevelIndicator, NSMenu, NSMenuItem, NSOutlineItem, NSOutlineView, NSPanel, NSPathControl, NSPopUpButton, NSPopover, NSProgressIndicator, NSPullDownButton, NSRuleEditor
+VStack(alignment: .leading, spacing: 12) {
+  NSLevelIndicator(value: 0.7).frame(width: 160)
+  NSMenu {
+  NSMenuItem("Open", shortcut: "⌘O")
+  NSMenuItem("Duplicate", shortcut: "⇧⌘S")
+  Divider()
+  NSMenuItem("Move to Trash", shortcut: "⌘⌫")
+}
+  NSMenuItem("Label")
+  NSOutlineView {
+  NSOutlineItem("Projects", systemImage: "folder") {
+    NSOutlineItem("Notes.txt", systemImage: "doc")
+  }
+}
+.frame(width: 200)
+  NSOutlineView {
+  NSOutlineItem("Projects", systemImage: "folder") {
+    NSOutlineItem("Harbor", systemImage: "folder") {
+      NSOutlineItem("Plan.pages", systemImage: "doc")
+    }
+    NSOutlineItem("Notes.txt", systemImage: "doc")
+  }
+  NSOutlineItem("Archive", systemImage: "folder").selected()
+}
+.frame(width: 240)
+  NSPanel("Colors") {
+  ColorSwatches()
+}
+.frame(width: 220)
+  NSPathControl(["Macintosh HD", "Users", "dana", "Documents"])
+  NSPopUpButton("Sort by", selection: "Name") {
+  Text("Name")
+  Text("Kind")
+  Text("Date Modified")
+}
+  NSPopover("Share") {
+  Text("Send a copy to the studio")
+}
+  NSProgressIndicator(value: 0.45).frame(width: 180)
+  NSPullDownButton("Action") {
+  NSMenuItem("Rename")
+  NSMenuItem("Duplicate")
+}
+  NSRuleEditor {
+  HStack {
+    NSPopUpButton("Kind", selection: "Kind") { Text("Kind"); Text("Name") }
+    NSPopUpButton("is", selection: "is") { Text("is"); Text("is not") }
+    NSPopUpButton("PDF", selection: "PDF") { Text("PDF"); Text("Image") }
+    Spacer()
+    NSButton(systemImage: "minus").variant(.inline)
+    NSButton(systemImage: "plus").variant(.inline)
+  }
+}
+.frame(width: 420)
+}
+.padding()

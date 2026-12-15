@@ -1,0 +1,38 @@
+// appkit-classic own elements: NSScroller, NSSearchField, NSSecureTextField, NSSegmentedControl, NSSheet, NSSlider, NSSourceList, NSSplitView, NSStatusItem, NSStepper, NSSwitch, NSTabView
+VStack(alignment: .leading, spacing: 12) {
+  NSScroller(value: 0.35).frame(width: 160)
+  NSSearchField("Search").frame(width: 180)
+  NSSecureTextField("Password", text: "secret")
+  NSSegmentedControl(["Day", "Week", "Month"], selection: "Week")
+  NSSheet("Export As") {
+  NSTextField("Name", text: "Plan.pdf").frame(width: 240)
+}
+  NSSlider(value: 0.6).frame(width: 180)
+  NSSourceList(selection: "Documents") {
+  Section("Favorites") {
+    Label("Recents", systemImage: "clock")
+    Label("Applications", systemImage: "appkit.applications")
+    Label("Desktop", systemImage: "appkit.desktop")
+    Label("Documents", systemImage: "appkit.document")
+  }
+  Section("Locations") {
+    Label("Macintosh HD", systemImage: "appkit.drive")
+  }
+}
+.frame(width: 190)
+  NSSplitView {
+  Text("Navigator").padding().frame(width: 140)
+  Text("Editor").padding().frame(width: 220)
+}
+.frame(height: 90)
+  NSStatusItem("wifi")
+  NSStepper("Label")
+  NSSwitch("Wi-Fi", isOn: true)
+  NSTabView(selection: "General") {
+  NSTabViewItem("General") { Text("General settings").padding() }
+  NSTabViewItem("Accounts") { Text("Accounts").padding() }
+  NSTabViewItem("Advanced") { Text("Advanced").padding() }
+}
+.frame(width: 340, height: 120)
+}
+.padding()

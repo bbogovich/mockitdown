@@ -1083,7 +1083,6 @@
   "truncationMode"
  ],
  "neutral_modules": [
-  "AppKit",
   "Charts",
   "Combine",
   "Foundation",

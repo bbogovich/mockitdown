@@ -1,0 +1,1026 @@
+{
+  "id": "appkit-classic",
+  "name": "AppKit (macOS 14)",
+  "framework": "AppKit · macOS 13 to 15",
+  "version": "macOS 14",
+  "trademarks": "Apple, the Apple logo, AppKit, App Store, Finder, Launchpad, Mac, macOS, Safari, Sonoma, TextEdit and Xcode are trademarks of Apple Inc.; the icons of Calendar, Mail, Messages, Music, Notes, Photos and System Settings are drawn anew after Apple's designs.",
+  "modules": [
+    "AppKit",
+    "Cocoa",
+    "AppKitClassic"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "macos",
+    "wide": "macos",
+    "tablet": "macos",
+    "tablet-portrait": "macos",
+    "phone": "none",
+    "phone-landscape": "none"
+  },
+  "tokens": {
+    "light": {
+      "radius-s": "4px",
+      "radius-m": "6px",
+      "radius-l": "10px",
+      "radius-xl": "12px",
+      "radius-pill": "999px",
+      "window-radius": "10px",
+      "font": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "font-mono": "ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, monospace",
+      "font-size": "13px",
+      "line-height": "1.23",
+      "icon-stroke": "1.6",
+      "icon-size": "16px",
+      "control-h": "22px",
+      "gap": "8px",
+      "pad": "20px",
+      "fs-display": "34px",
+      "fw-display": "700",
+      "fs-largeTitle": "26px",
+      "fw-largeTitle": "400",
+      "fs-title": "22px",
+      "fw-title": "400",
+      "fs-title2": "17px",
+      "fw-title2": "400",
+      "fs-title3": "15px",
+      "fw-title3": "400",
+      "fs-headline": "13px",
+      "fw-headline": "700",
+      "fs-subheadline": "11px",
+      "fw-subheadline": "400",
+      "fs-body": "13px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "10px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "500",
+      "fs-overline": "11px",
+      "fw-overline": "700",
+      "light-close": "#ff5f57",
+      "light-min": "#febc2e",
+      "light-max": "#28c840",
+      "wallpaper-shade": "transparent",
+      "desktop": "var(--mkd-mac-wallpaper) 50% 50% / cover no-repeat",
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "surface-2": "#ececec",
+      "surface-3": "#e1e1e1",
+      "fg": "rgb(0 0 0 / 0.85)",
+      "fg-2": "rgb(0 0 0 / 0.5)",
+      "fg-3": "rgb(0 0 0 / 0.26)",
+      "border": "rgb(0 0 0 / 0.15)",
+      "divider": "rgb(0 0 0 / 0.1)",
+      "accent": "#007aff",
+      "on-accent": "#ffffff",
+      "accent-soft": "rgb(0 122 255 / 0.15)",
+      "danger": "#ff3b30",
+      "warning": "#ff9500",
+      "success": "#28cd41",
+      "info": "#007aff",
+      "field-bg": "#ffffff",
+      "field-border": "rgb(0 0 0 / 0.17)",
+      "scrim": "rgb(0 0 0 / 0.12)",
+      "shadow-1": "0 0.5px 1px rgb(0 0 0 / 0.15)",
+      "shadow-2": "0 0 0 0.5px rgb(0 0 0 / 0.12), 0 6px 16px rgb(0 0 0 / 0.16)",
+      "shadow-3": "0 0 0 0.5px rgb(0 0 0 / 0.18), 0 14px 36px rgb(0 0 0 / 0.24)",
+      "chrome-bg": "#f6f6f6",
+      "chrome-fg": "rgb(0 0 0 / 0.85)",
+      "chrome-fg-2": "rgb(0 0 0 / 0.5)",
+      "titlebar-line": "rgb(0 0 0 / 0.1)",
+      "window-bg": "#ececec",
+      "window-shadow": "0 0 0 0.5px rgb(0 0 0 / 0.22), 0 22px 50px rgb(0 0 0 / 0.3), 0 4px 10px rgb(0 0 0 / 0.1)",
+      "window-shadow-inactive": "0 0 0 0.5px rgb(0 0 0 / 0.16), 0 10px 26px rgb(0 0 0 / 0.16)",
+      "light-off": "#dcdcdc",
+      "light-off-line": "rgb(0 0 0 / 0.12)",
+      "light-line": "rgb(0 0 0 / 0.14)",
+      "sidebar-bg": "rgb(232 232 234 / 0.9)",
+      "sidebar-sel": "rgb(0 0 0 / 0.1)",
+      "sidebar-head": "rgb(0 0 0 / 0.4)",
+      "row-alt": "#f4f5f5",
+      "sel-bg": "#0063e1",
+      "on-sel": "#ffffff",
+      "sel-unemph": "#dcdcdc",
+      "header-bg": "#ffffff",
+      "header-line": "rgb(0 0 0 / 0.1)",
+      "control-bg": "#ffffff",
+      "control-line": "rgb(0 0 0 / 0.12)",
+      "control-shadow": "0 0.5px 1px rgb(0 0 0 / 0.16)",
+      "control-pressed": "#e4e4e4",
+      "control-inactive": "#f0f0f0",
+      "default-top": "#3c8eff",
+      "default-bottom": "#0a6cfa",
+      "track": "rgb(0 0 0 / 0.06)",
+      "track-line": "rgb(0 0 0 / 0.08)",
+      "segment-sel": "#ffffff",
+      "switch-off": "rgb(0 0 0 / 0.1)",
+      "knob": "#ffffff",
+      "knob-line": "rgb(0 0 0 / 0.16)",
+      "box-bg": "rgb(0 0 0 / 0.04)",
+      "box-line": "rgb(0 0 0 / 0.07)",
+      "token-bg": "rgb(0 122 255 / 0.16)",
+      "token-line": "rgb(0 122 255 / 0.4)",
+      "focus-ring": "rgb(0 122 255 / 0.5)",
+      "scroller": "rgb(0 0 0 / 0.38)",
+      "level-ok": "#28cd41",
+      "level-warn": "#ffcc00",
+      "level-crit": "#ff3b30",
+      "menubar-bg": "rgb(236 236 236 / 0.72)",
+      "menubar-fg": "rgb(0 0 0 / 0.85)",
+      "menubar-sel": "rgb(0 0 0 / 0.12)",
+      "menu-bg": "rgb(242 242 242 / 0.86)",
+      "menu-fg": "rgb(0 0 0 / 0.85)",
+      "menu-fg-2": "rgb(0 0 0 / 0.5)",
+      "menu-fg-3": "rgb(0 0 0 / 0.25)",
+      "menu-sep": "rgb(0 0 0 / 0.1)",
+      "menu-sel": "#0a6cf7",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "0 0 0 0.5px rgb(0 0 0 / 0.2), inset 0 0 0 0.5px rgb(255 255 255 / 0.5), 0 10px 30px rgb(0 0 0 / 0.22)",
+      "popover-bg": "rgb(246 246 246 / 0.94)",
+      "sheet-bg": "#ececec",
+      "alert-bg": "rgb(236 236 236 / 0.96)",
+      "hud-bg": "rgb(30 30 30 / 0.72)",
+      "dock-bg": "rgb(246 246 246 / 0.36)",
+      "dock-edge": "rgb(255 255 255 / 0.45)",
+      "dock-line": "rgb(0 0 0 / 0.14)",
+      "dock-dot": "rgb(0 0 0 / 0.62)",
+      "fill-2": "rgb(0 0 0 / 0.08)",
+      "mac-wallpaper": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 787' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23cfe6dc'/%3E%3Cstop offset='1' stop-color='%23a3d4c4'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='0.72' cy='0.2' r='0.55'%3E%3Cstop offset='0' stop-color='%23fff4cf' stop-opacity='0.75'/%3E%3Cstop offset='1' stop-color='%23fff4cf' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='h0' x1='0' y1='0' x2='0.15' y2='1'%3E%3Cstop offset='0' stop-color='%239fd29a'/%3E%3Cstop offset='1' stop-color='%2358ae84'/%3E%3C/linearGradient%3E%3ClinearGradient id='h1' x1='0' y1='0' x2='0.15' y2='1'%3E%3Cstop offset='0' stop-color='%235cb98f'/%3E%3Cstop offset='1' stop-color='%232a8a6e'/%3E%3C/linearGradient%3E%3ClinearGradient id='h2' x1='0' y1='0' x2='0.15' y2='1'%3E%3Cstop offset='0' stop-color='%232f9475'/%3E%3Cstop offset='1' stop-color='%2316695a'/%3E%3C/linearGradient%3E%3ClinearGradient id='h3' x1='0' y1='0' x2='0.15' y2='1'%3E%3Cstop offset='0' stop-color='%231a6f5f'/%3E%3Cstop offset='1' stop-color='%230d4b44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1400' height='787' fill='url(%23s)'/%3E%3Crect width='1400' height='787' fill='url(%23g)'/%3E%3Cpath d='M0 330C180 250 330 240 520 300S880 380 1080 290 1320 210 1400 240V787H0z' fill='url(%23h0)'/%3E%3Cpath d='M0 430C220 360 420 380 640 450S1010 470 1200 400 1360 360 1400 370V787H0z' fill='url(%23h1)'/%3E%3Cpath d='M0 560C170 500 360 500 560 570S900 650 1100 590 1330 520 1400 530V787H0z' fill='url(%23h2)'/%3E%3Cpath d='M0 700C210 640 430 650 650 700S1060 760 1250 720 1380 690 1400 692V787H0z' fill='url(%23h3)'/%3E%3C/svg%3E\")",
+      "color-red": "#ff3b30",
+      "color-orange": "#ff9500",
+      "color-yellow": "#ffcc00",
+      "color-green": "#28cd41",
+      "color-mint": "#00c7be",
+      "color-teal": "#59adc4",
+      "color-cyan": "#55bef0",
+      "color-blue": "#007aff",
+      "color-indigo": "#5856d6",
+      "color-purple": "#af52de",
+      "color-pink": "#ff2d55",
+      "color-brown": "#a2845e",
+      "color-gray": "#8e8e93",
+      "chart-1": "#007aff",
+      "chart-2": "#28cd41",
+      "chart-3": "#ff9500",
+      "chart-4": "#af52de",
+      "chart-5": "#ff2d55",
+      "chart-6": "#55bef0",
+      "grid-line": "rgb(0 0 0 / 0.1)",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#9b2393",
+      "code-str": "#c41a16",
+      "code-num": "#1c00cf",
+      "code-comment": "#5d6c79",
+      "code-fn": "#326d74",
+      "code-type": "#0b4f79",
+      "term-bg": "#ffffff",
+      "term-fg": "#000000",
+      "term-prompt": "#000000"
+    },
+    "dark": {
+      "radius-s": "4px",
+      "radius-m": "6px",
+      "radius-l": "10px",
+      "radius-xl": "12px",
+      "radius-pill": "999px",
+      "window-radius": "10px",
+      "font": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "font-mono": "ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, monospace",
+      "font-size": "13px",
+      "line-height": "1.23",
+      "icon-stroke": "1.6",
+      "icon-size": "16px",
+      "control-h": "22px",
+      "gap": "8px",
+      "pad": "20px",
+      "fs-display": "34px",
+      "fw-display": "700",
+      "fs-largeTitle": "26px",
+      "fw-largeTitle": "400",
+      "fs-title": "22px",
+      "fw-title": "400",
+      "fs-title2": "17px",
+      "fw-title2": "400",
+      "fs-title3": "15px",
+      "fw-title3": "400",
+      "fs-headline": "13px",
+      "fw-headline": "700",
+      "fs-subheadline": "11px",
+      "fw-subheadline": "400",
+      "fs-body": "13px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "10px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "500",
+      "fs-overline": "11px",
+      "fw-overline": "700",
+      "light-close": "#ff5f57",
+      "light-min": "#febc2e",
+      "light-max": "#28c840",
+      "wallpaper-shade": "transparent",
+      "desktop": "var(--mkd-mac-wallpaper) 50% 50% / cover no-repeat",
+      "bg": "#1e1e1e",
+      "surface": "#1e1e1e",
+      "surface-2": "#323232",
+      "surface-3": "#3c3c3c",
+      "fg": "rgb(255 255 255 / 0.85)",
+      "fg-2": "rgb(255 255 255 / 0.55)",
+      "fg-3": "rgb(255 255 255 / 0.25)",
+      "border": "rgb(255 255 255 / 0.15)",
+      "divider": "rgb(255 255 255 / 0.1)",
+      "accent": "#0a84ff",
+      "on-accent": "#ffffff",
+      "accent-soft": "rgb(10 132 255 / 0.24)",
+      "danger": "#ff453a",
+      "warning": "#ff9f0a",
+      "success": "#32d74b",
+      "info": "#0a84ff",
+      "field-bg": "rgb(255 255 255 / 0.05)",
+      "field-border": "rgb(255 255 255 / 0.13)",
+      "scrim": "rgb(0 0 0 / 0.3)",
+      "shadow-1": "0 0.5px 1px rgb(0 0 0 / 0.4)",
+      "shadow-2": "0 0 0 0.5px rgb(0 0 0 / 0.5), 0 6px 16px rgb(0 0 0 / 0.4)",
+      "shadow-3": "0 0 0 0.5px rgb(0 0 0 / 0.6), 0 14px 36px rgb(0 0 0 / 0.5)",
+      "chrome-bg": "#383838",
+      "chrome-fg": "rgb(255 255 255 / 0.85)",
+      "chrome-fg-2": "rgb(255 255 255 / 0.55)",
+      "titlebar-line": "rgb(0 0 0 / 0.5)",
+      "window-bg": "#323232",
+      "window-shadow": "0 0 0 0.5px rgb(0 0 0 / 0.6), inset 0 0 0 0.5px rgb(255 255 255 / 0.18), 0 22px 50px rgb(0 0 0 / 0.5), 0 4px 10px rgb(0 0 0 / 0.3)",
+      "window-shadow-inactive": "0 0 0 0.5px rgb(0 0 0 / 0.5), inset 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 10px 26px rgb(0 0 0 / 0.35)",
+      "light-off": "#4c4c4c",
+      "light-off-line": "rgb(255 255 255 / 0.06)",
+      "light-line": "rgb(0 0 0 / 0.2)",
+      "sidebar-bg": "rgb(44 44 46 / 0.92)",
+      "sidebar-sel": "rgb(255 255 255 / 0.1)",
+      "sidebar-head": "rgb(255 255 255 / 0.35)",
+      "row-alt": "rgb(255 255 255 / 0.04)",
+      "sel-bg": "#0059d1",
+      "on-sel": "#ffffff",
+      "sel-unemph": "#464646",
+      "header-bg": "#1e1e1e",
+      "header-line": "rgb(255 255 255 / 0.1)",
+      "control-bg": "#656565",
+      "control-line": "rgb(0 0 0 / 0.25)",
+      "control-shadow": "inset 0 0.5px 0 rgb(255 255 255 / 0.12), 0 0.5px 1px rgb(0 0 0 / 0.3)",
+      "control-pressed": "#7a7a7a",
+      "control-inactive": "#4a4a4a",
+      "default-top": "#2b8bff",
+      "default-bottom": "#0a6cfa",
+      "track": "rgb(255 255 255 / 0.1)",
+      "track-line": "rgb(0 0 0 / 0.2)",
+      "segment-sel": "#6b6b6b",
+      "switch-off": "rgb(255 255 255 / 0.16)",
+      "knob": "#d8d8d8",
+      "knob-line": "rgb(0 0 0 / 0.3)",
+      "box-bg": "rgb(255 255 255 / 0.05)",
+      "box-line": "rgb(255 255 255 / 0.08)",
+      "token-bg": "rgb(10 132 255 / 0.3)",
+      "token-line": "rgb(10 132 255 / 0.6)",
+      "focus-ring": "rgb(10 132 255 / 0.55)",
+      "scroller": "rgb(255 255 255 / 0.4)",
+      "level-ok": "#32d74b",
+      "level-warn": "#ffd60a",
+      "level-crit": "#ff453a",
+      "menubar-bg": "rgb(36 36 38 / 0.62)",
+      "menubar-fg": "rgb(255 255 255 / 0.9)",
+      "menubar-sel": "rgb(255 255 255 / 0.18)",
+      "menu-bg": "rgb(44 44 46 / 0.86)",
+      "menu-fg": "rgb(255 255 255 / 0.85)",
+      "menu-fg-2": "rgb(255 255 255 / 0.5)",
+      "menu-fg-3": "rgb(255 255 255 / 0.25)",
+      "menu-sep": "rgb(255 255 255 / 0.12)",
+      "menu-sel": "#0a6cf7",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "0 0 0 0.5px rgb(0 0 0 / 0.6), inset 0 0 0 0.5px rgb(255 255 255 / 0.16), 0 10px 30px rgb(0 0 0 / 0.45)",
+      "popover-bg": "rgb(50 50 52 / 0.94)",
+      "sheet-bg": "#323232",
+      "alert-bg": "rgb(50 50 52 / 0.96)",
+      "hud-bg": "rgb(30 30 30 / 0.78)",
+      "dock-bg": "rgb(40 40 42 / 0.42)",
+      "dock-edge": "rgb(255 255 255 / 0.2)",
+      "dock-line": "rgb(0 0 0 / 0.4)",
+      "dock-dot": "rgb(255 255 255 / 0.7)",
+      "fill-2": "rgb(255 255 255 / 0.1)",
+      "mac-wallpaper": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 787' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23141d3a'/%3E%3Cstop offset='1' stop-color='%2326385e'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='0.72' cy='0.2' r='0.55'%3E%3Cstop offset='0' stop-color='%236a7fc0' stop-opacity='0.75'/%3E%3Cstop offset='1' stop-color='%236a7fc0' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='h0' x1='0' y1='0' x2='0.15' y2='1'%3E%3Cstop offset='0' stop-color='%232f5476'/%3E%3Cstop offset='1' stop-color='%231d3a5a'/%3E%3C/linearGradient%3E%3ClinearGradient id='h1' x1='0' y1='0' x2='0.15' y2='1'%3E%3Cstop offset='0' stop-color='%2324486a'/%3E%3Cstop offset='1' stop-color='%2314304e'/%3E%3C/linearGradient%3E%3ClinearGradient id='h2' x1='0' y1='0' x2='0.15' y2='1'%3E%3Cstop offset='0' stop-color='%2318385a'/%3E%3Cstop offset='1' stop-color='%230d2440'/%3E%3C/linearGradient%3E%3ClinearGradient id='h3' x1='0' y1='0' x2='0.15' y2='1'%3E%3Cstop offset='0' stop-color='%230f2a47'/%3E%3Cstop offset='1' stop-color='%23081a2e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1400' height='787' fill='url(%23s)'/%3E%3Crect width='1400' height='787' fill='url(%23g)'/%3E%3Cpath d='M0 330C180 250 330 240 520 300S880 380 1080 290 1320 210 1400 240V787H0z' fill='url(%23h0)'/%3E%3Cpath d='M0 430C220 360 420 380 640 450S1010 470 1200 400 1360 360 1400 370V787H0z' fill='url(%23h1)'/%3E%3Cpath d='M0 560C170 500 360 500 560 570S900 650 1100 590 1330 520 1400 530V787H0z' fill='url(%23h2)'/%3E%3Cpath d='M0 700C210 640 430 650 650 700S1060 760 1250 720 1380 690 1400 692V787H0z' fill='url(%23h3)'/%3E%3C/svg%3E\")",
+      "color-red": "#ff453a",
+      "color-orange": "#ff9f0a",
+      "color-yellow": "#ffd60a",
+      "color-green": "#32d74b",
+      "color-mint": "#66d4cf",
+      "color-teal": "#6ac4dc",
+      "color-cyan": "#5ac8f5",
+      "color-blue": "#0a84ff",
+      "color-indigo": "#5e5ce6",
+      "color-purple": "#bf5af2",
+      "color-pink": "#ff375f",
+      "color-brown": "#ac8e68",
+      "color-gray": "#98989d",
+      "chart-1": "#0a84ff",
+      "chart-2": "#32d74b",
+      "chart-3": "#ff9f0a",
+      "chart-4": "#bf5af2",
+      "chart-5": "#ff375f",
+      "chart-6": "#5ac8f5",
+      "grid-line": "rgb(255 255 255 / 0.1)",
+      "code-bg": "#1f1f24",
+      "code-fg": "#ffffff",
+      "code-kw": "#fc5fa3",
+      "code-str": "#fc6a5d",
+      "code-num": "#d0bf69",
+      "code-comment": "#6c7986",
+      "code-fn": "#67b7a4",
+      "code-type": "#5dd8ff",
+      "term-bg": "#1e1e1e",
+      "term-fg": "#ffffff",
+      "term-prompt": "#ffffff"
+    }
+  },
+  "fonts": {
+    "largeTitle": "largeTitle",
+    "title1": "title",
+    "systemFont": "body",
+    "boldSystemFont": "headline",
+    "smallSystemFont": "subheadline",
+    "labelFont": "footnote",
+    "messageFont": "body",
+    "menuFont": "body",
+    "controlContent": "body",
+    "toolTipsFont": "subheadline",
+    "titleBarFont": "headline"
+  },
+  "icons": {
+    "apple.logo": "appleLogo",
+    "applelogo": "appleLogo",
+    "appkit.finder": "finderApp",
+    "appkit.launchpad": "launchpadApp",
+    "appkit.safari": "safariApp",
+    "appkit.messages": "messagesApp",
+    "appkit.mail": "mailApp",
+    "appkit.photos": "photosApp",
+    "appkit.calendar": "calendarApp",
+    "appkit.notes": "notesApp",
+    "appkit.music": "musicApp",
+    "appkit.textedit": "textEditApp",
+    "appkit.xcode": "xcodeApp",
+    "appkit.app.store": "appStoreApp",
+    "appkit.system.settings": "settingsApp",
+    "appkit.app": "genericApp",
+    "appkit.folder": "folder",
+    "appkit.folder.downloads": "downloadsFolder",
+    "appkit.folder.applications": "applicationsFolder",
+    "appkit.trash": "trashCan",
+    "appkit.drive.internal": "internalDisk",
+    "appkit.document.text": "textDocument",
+    "appkit.document.pdf": "pdfDocument",
+    "appkit.document.image": "imageDocument",
+    "appkit.desktop": "desktopSymbol",
+    "appkit.drive": "driveSymbol",
+    "appkit.downloads": "downloadsSymbol",
+    "appkit.applications": "applicationsSymbol",
+    "appkit.airdrop": "airdropSymbol",
+    "appkit.document": "documentSymbol",
+    "switch.2": "controlCenterSymbol",
+    "battery": "batterySymbol",
+    "battery.100": "batterySymbol",
+    "apple.finder": "finderApp",
+    "apple.safari": "safariApp",
+    "apple.messages": "messagesApp",
+    "apple.mail": "mailApp",
+    "apple.photos": "photosApp",
+    "apple.calendar": "calendarApp",
+    "apple.notes": "notesApp",
+    "apple.music": "musicApp",
+    "apple.app.store": "appStoreApp",
+    "apple.system.settings": "settingsApp",
+    "apple.folder": "folder",
+    "apple.folder.downloads": "downloadsFolder",
+    "apple.trash": "trashCan",
+    "apple.symbol.desktop": "desktopSymbol",
+    "apple.symbol.drive": "driveSymbol",
+    "apple.apps": "launchpadApp"
+  },
+  "modifiers": {
+    "inactive": {
+      "attr": "state",
+      "value": "inactive"
+    },
+    "running": {
+      "attr": "state",
+      "value": "running"
+    },
+    "alternatingRows": {
+      "attr": "variant",
+      "value": "alternating"
+    },
+    "keyEquivalent": {
+      "attr": "shortcut"
+    }
+  },
+  "glyphs": {
+    "appleLogo": "<path d=\"M8 4.7C7 4.7 6.4 4.1 5.2 4.1 3.4 4.1 2 5.7 2 8.2 2 11.3 4 14.7 5.6 14.7c.9 0 1.3-.5 2.4-.5s1.4.5 2.4.5c1.3 0 2.5-1.8 3.1-3.5-1.3-.6-2-1.7-2-3 0-1.2.6-2.2 1.6-2.8-.7-.9-1.7-1.4-2.7-1.4-1.1 0-1.6.6-2.4.6z\"/><path d=\"M8.1 3.7C8 2.5 9 1.3 10.6 1.1c.1 1.4-.9 2.6-2.5 2.6z\"/>",
+    "finderApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#1a8cf0\"/><path d=\"M4.2 .9h4.6C8 3.4 7.4 6 7.3 9.2h1.6c0 2.2.3 4.1.8 5.9H4.2a3.3 3.3 0 0 1-3.3-3.3V4.2A3.3 3.3 0 0 1 4.2 .9z\" fill=\"#d3eeff\"/><path d=\"M4.6 4.6v1.5M11.2 4.6v1.5\" stroke=\"#16324a\" stroke-width=\".7\" stroke-linecap=\"round\"/><path d=\"M3.4 10.4c2.5 1.9 6.4 1.9 9.2 0\" fill=\"none\" stroke=\"#16324a\" stroke-width=\".65\" stroke-linecap=\"round\"/>",
+    "launchpadApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#e2e2e6\"/><rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"none\" stroke=\"#b9b9c0\" stroke-width=\".3\"/><rect x=\"3.3\" y=\"3.3\" width=\"2.6\" height=\"2.6\" rx=\".7\" fill=\"#ff5b5b\"/><rect x=\"6.7\" y=\"3.3\" width=\"2.6\" height=\"2.6\" rx=\".7\" fill=\"#ffa63d\"/><rect x=\"10.1\" y=\"3.3\" width=\"2.6\" height=\"2.6\" rx=\".7\" fill=\"#ffd43d\"/><rect x=\"3.3\" y=\"6.7\" width=\"2.6\" height=\"2.6\" rx=\".7\" fill=\"#5ad06a\"/><rect x=\"6.7\" y=\"6.7\" width=\"2.6\" height=\"2.6\" rx=\".7\" fill=\"#3fb8f5\"/><rect x=\"10.1\" y=\"6.7\" width=\"2.6\" height=\"2.6\" rx=\".7\" fill=\"#4a7cf6\"/><rect x=\"3.3\" y=\"10.1\" width=\"2.6\" height=\"2.6\" rx=\".7\" fill=\"#9c6cf2\"/><rect x=\"6.7\" y=\"10.1\" width=\"2.6\" height=\"2.6\" rx=\".7\" fill=\"#f26ccf\"/><rect x=\"10.1\" y=\"10.1\" width=\"2.6\" height=\"2.6\" rx=\".7\" fill=\"#8e8e96\"/>",
+    "safariApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#ffffff\"/><rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"none\" stroke=\"#d2d2d7\" stroke-width=\".3\"/><circle cx=\"8\" cy=\"8\" r=\"5.6\" fill=\"#1b8ef2\"/><circle cx=\"8\" cy=\"8\" r=\"5.6\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\".35\" stroke-dasharray=\".25 .62\"/><path d=\"M8 8 11.3 4.7 8.9 8.9z\" fill=\"#ff3b30\"/><path d=\"M8 8 4.7 11.3 7.1 7.1z\" fill=\"#ffffff\"/>",
+    "messagesApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#34c759\"/><path d=\"M8 3.5c3 0 5 1.8 5 4s-2 4-5 4c-.6 0-1.1-.1-1.6-.2-.7.6-1.7 1-2.8 1.1.4-.5.7-1 .8-1.7C3.6 9.9 3 8.8 3 7.5c0-2.2 2-4 5-4z\" fill=\"#ffffff\"/>",
+    "mailApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#2d8ff7\"/><rect x=\"3\" y=\"4.6\" width=\"10\" height=\"7\" rx=\".8\" fill=\"#ffffff\"/><path d=\"M3.3 5 8 8.6 12.7 5\" fill=\"none\" stroke=\"#9ec8f7\" stroke-width=\".6\" stroke-linejoin=\"round\"/>",
+    "photosApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#ffffff\"/><rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"none\" stroke=\"#d2d2d7\" stroke-width=\".3\"/><ellipse cx=\"8\" cy=\"5.4\" rx=\"1.35\" ry=\"2.5\" fill=\"#ffb200\" opacity=\".9\" transform=\"rotate(0 8 8)\"/><ellipse cx=\"8\" cy=\"5.4\" rx=\"1.35\" ry=\"2.5\" fill=\"#ff7a00\" opacity=\".9\" transform=\"rotate(45 8 8)\"/><ellipse cx=\"8\" cy=\"5.4\" rx=\"1.35\" ry=\"2.5\" fill=\"#ff3b5c\" opacity=\".9\" transform=\"rotate(90 8 8)\"/><ellipse cx=\"8\" cy=\"5.4\" rx=\"1.35\" ry=\"2.5\" fill=\"#c94fd6\" opacity=\".9\" transform=\"rotate(135 8 8)\"/><ellipse cx=\"8\" cy=\"5.4\" rx=\"1.35\" ry=\"2.5\" fill=\"#7a5cf0\" opacity=\".9\" transform=\"rotate(180 8 8)\"/><ellipse cx=\"8\" cy=\"5.4\" rx=\"1.35\" ry=\"2.5\" fill=\"#2f9cf2\" opacity=\".9\" transform=\"rotate(225 8 8)\"/><ellipse cx=\"8\" cy=\"5.4\" rx=\"1.35\" ry=\"2.5\" fill=\"#38c36b\" opacity=\".9\" transform=\"rotate(270 8 8)\"/><ellipse cx=\"8\" cy=\"5.4\" rx=\"1.35\" ry=\"2.5\" fill=\"#c4d72c\" opacity=\".9\" transform=\"rotate(315 8 8)\"/>",
+    "calendarApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#ffffff\"/><rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"none\" stroke=\"#d2d2d7\" stroke-width=\".3\"/><path d=\"M4.2 .9h7.6a3.3 3.3 0 0 1 3.3 3.3v.4H.9v-.4A3.3 3.3 0 0 1 4.2 .9z\" fill=\"#ff3b30\"/><path d=\"M5.1 7.2 6.6 6.4V12.6M9 7.3c.3-.6.9-.9 1.5-.9.9 0 1.5.6 1.5 1.4 0 1.5-2.9 2.6-3 4.8h3.1\" fill=\"none\" stroke=\"#1d1d1f\" stroke-width=\".85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notesApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#ffffff\"/><rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"none\" stroke=\"#d2d2d7\" stroke-width=\".3\"/><path d=\"M4.2 .9h7.6a3.3 3.3 0 0 1 3.3 3.3v.8H.9v-.8A3.3 3.3 0 0 1 4.2 .9z\" fill=\"#ffcc2f\"/><path d=\"M2.8 7.4h10.4M2.8 9.6h10.4M2.8 11.8h10.4\" stroke=\"#d6d6db\" stroke-width=\".4\"/>",
+    "musicApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#fb3a55\"/><path d=\"M6.4 10.9V5.3l5.2-1.1v5.6\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\".9\" stroke-linejoin=\"round\"/><ellipse cx=\"5.4\" cy=\"11\" rx=\"1.3\" ry=\"1.05\" fill=\"#ffffff\"/><ellipse cx=\"10.6\" cy=\"9.9\" rx=\"1.3\" ry=\"1.05\" fill=\"#ffffff\"/>",
+    "textEditApp": "<path d=\"M3 1.4h7.4L13 4v10.6H3z\" fill=\"#ffffff\" stroke=\"#c7c7cc\" stroke-width=\".35\"/><path d=\"M10.4 1.4V4H13\" fill=\"#ececf0\" stroke=\"#c7c7cc\" stroke-width=\".35\"/><path d=\"M4.6 5.4h4.4M4.6 7.2h6.6M4.6 9h6.6M4.6 10.8h4\" stroke=\"#b5b5bb\" stroke-width=\".45\"/><path d=\"M13.9 6.6 8.6 13.6l-1.2.5.2-1.3 5.3-7z\" fill=\"#2b2b30\"/><path d=\"M13.9 6.6l-1 .8\" stroke=\"#c9a24a\" stroke-width=\".5\"/>",
+    "xcodeApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#1f6fe0\"/><path d=\"M3 4.5h10M3 8h10M3 11.5h10M4.5 3v10M8 3v10M11.5 3v10\" stroke=\"#5c9cf5\" stroke-width=\".3\"/><path d=\"M4.1 12.9l5.4-6.2 1.1 1-5.4 6.2z\" fill=\"#d9dde3\"/><path d=\"M8.4 4.2c1.6-.9 3.6-.6 4.6.8L11.6 6.5 9.2 4.6z\" fill=\"#9aa1ab\"/><path d=\"M9.2 4.6l2.4 1.9-1 1.2-2.4-2z\" fill=\"#c4c9d1\"/>",
+    "appStoreApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#1b8ef2\"/><path d=\"M6.5 4 10.6 11.2M9.5 4 5.4 11.2M4.2 9.3h7.6\" stroke=\"#ffffff\" stroke-width=\"1\" stroke-linecap=\"round\"/>",
+    "settingsApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#8e8e93\"/><circle cx=\"8\" cy=\"8\" r=\"4.9\" fill=\"#d1d1d6\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(0 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(30 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(60 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(90 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(120 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(150 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(180 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(210 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(240 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(270 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(300 8 8)\"/><rect x=\"7.35\" y=\"2.1\" width=\"1.3\" height=\"2\" rx=\".3\" fill=\"#d1d1d6\" transform=\"rotate(330 8 8)\"/><circle cx=\"8\" cy=\"8\" r=\"3.2\" fill=\"#6e6e73\"/><circle cx=\"8\" cy=\"8\" r=\"1.4\" fill=\"#d1d1d6\"/>",
+    "genericApp": "<rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"#e8e8ed\"/><rect x=\".9\" y=\".9\" width=\"14.2\" height=\"14.2\" rx=\"3.3\" fill=\"none\" stroke=\"#b9b9c0\" stroke-width=\".3\"/><path d=\"M8 3.2 12.6 11.6H3.4z\" fill=\"none\" stroke=\"#8e8e96\" stroke-width=\".55\" stroke-linejoin=\"round\"/><path d=\"M5.2 6.4h5.6M3.2 8.2h9.6M8 3v10\" stroke=\"#b9b9c0\" stroke-width=\".3\"/>",
+    "folder": "<path d=\"M1.3 4.2c0-.7.5-1.2 1.2-1.2h3.3c.4 0 .7.2.9.4l.8.9h6c.7 0 1.2.5 1.2 1.2v1H1.3z\" fill=\"#3fa1e6\"/><rect x=\"1.3\" y=\"5.2\" width=\"13.4\" height=\"8.3\" rx=\"1\" fill=\"#62bdf4\"/><path d=\"M1.3 6.2h13.4\" stroke=\"#8fd1f8\" stroke-width=\".35\"/>",
+    "downloadsFolder": "<path d=\"M1.3 4.2c0-.7.5-1.2 1.2-1.2h3.3c.4 0 .7.2.9.4l.8.9h6c.7 0 1.2.5 1.2 1.2v1H1.3z\" fill=\"#3fa1e6\"/><rect x=\"1.3\" y=\"5.2\" width=\"13.4\" height=\"8.3\" rx=\"1\" fill=\"#62bdf4\"/><path d=\"M1.3 6.2h13.4\" stroke=\"#8fd1f8\" stroke-width=\".35\"/><circle cx=\"8\" cy=\"9.4\" r=\"2.5\" fill=\"none\" stroke=\"#2c86c9\" stroke-width=\".55\"/><path d=\"M8 8v2.6M6.9 9.6 8 10.7l1.1-1.1\" fill=\"none\" stroke=\"#2c86c9\" stroke-width=\".55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "applicationsFolder": "<path d=\"M1.3 4.2c0-.7.5-1.2 1.2-1.2h3.3c.4 0 .7.2.9.4l.8.9h6c.7 0 1.2.5 1.2 1.2v1H1.3z\" fill=\"#3fa1e6\"/><rect x=\"1.3\" y=\"5.2\" width=\"13.4\" height=\"8.3\" rx=\"1\" fill=\"#62bdf4\"/><path d=\"M1.3 6.2h13.4\" stroke=\"#8fd1f8\" stroke-width=\".35\"/><path d=\"M7.1 7.4 8.6 11.4M8.9 7.4 7.4 11.4M6.4 10.4h3.2\" stroke=\"#2c86c9\" stroke-width=\".55\" stroke-linecap=\"round\"/>",
+    "trashCan": "<path d=\"M3.2 3.6h9.6l-.9 10.1c-.1.7-.6 1.1-1.2 1.1H5.3c-.6 0-1.1-.4-1.2-1.1z\" fill=\"#dfe2e6\" opacity=\".9\"/><path d=\"M3.2 3.6h9.6l-.9 10.1c-.1.7-.6 1.1-1.2 1.1H5.3c-.6 0-1.1-.4-1.2-1.1z\" fill=\"none\" stroke=\"#9aa0a8\" stroke-width=\".35\"/><path d=\"M5.6 5.4l.3 7.8M8 5.4v7.8M10.4 5.4l-.3 7.8\" stroke=\"#b4bac2\" stroke-width=\".4\"/><rect x=\"2.6\" y=\"2.7\" width=\"10.8\" height=\"1.3\" rx=\".6\" fill=\"#aab0b8\"/>",
+    "internalDisk": "<rect x=\"1.4\" y=\"5\" width=\"13.2\" height=\"7\" rx=\"1.1\" fill=\"#c9ccd1\"/><rect x=\"1.4\" y=\"5\" width=\"13.2\" height=\"2.4\" rx=\"1.1\" fill=\"#e6e8eb\"/><rect x=\"1.4\" y=\"5\" width=\"13.2\" height=\"7\" rx=\"1.1\" fill=\"none\" stroke=\"#8e939a\" stroke-width=\".35\"/><circle cx=\"12.6\" cy=\"10.4\" r=\".45\" fill=\"#34c759\"/><path d=\"M3 10.4h4.6\" stroke=\"#9ca1a8\" stroke-width=\".45\"/>",
+    "textDocument": "<path d=\"M3.2 1.2h6.6l3 3v10.6H3.2z\" fill=\"#ffffff\" stroke=\"#c4c4ca\" stroke-width=\".35\"/><path d=\"M9.8 1.2v3h3\" fill=\"#ebebef\" stroke=\"#c4c4ca\" stroke-width=\".35\"/><path d=\"M4.8 6.2h6.4M4.8 7.8h6.4M4.8 9.4h6.4M4.8 11h4.4\" stroke=\"#a9a9b0\" stroke-width=\".45\"/>",
+    "pdfDocument": "<path d=\"M3.2 1.2h6.6l3 3v10.6H3.2z\" fill=\"#ffffff\" stroke=\"#c4c4ca\" stroke-width=\".35\"/><path d=\"M9.8 1.2v3h3\" fill=\"#ebebef\" stroke=\"#c4c4ca\" stroke-width=\".35\"/><path d=\"M4.8 5.6h6.4M4.8 7.1h6.4\" stroke=\"#a9a9b0\" stroke-width=\".45\"/><rect x=\"4.1\" y=\"9.2\" width=\"7.8\" height=\"3\" rx=\".5\" fill=\"#e0443e\"/><path d=\"M5.4 11.5V10h.7c.4 0 .6.2.6.5s-.2.5-.6.5h-.7M7.6 11.5V10h.5c.5 0 .8.3.8.75s-.3.75-.8.75zM9.8 11.5V10h1.1M9.8 10.8h.8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\".35\"/>",
+    "imageDocument": "<path d=\"M3.2 1.2h6.6l3 3v10.6H3.2z\" fill=\"#ffffff\" stroke=\"#c4c4ca\" stroke-width=\".35\"/><path d=\"M9.8 1.2v3h3\" fill=\"#ebebef\" stroke=\"#c4c4ca\" stroke-width=\".35\"/><rect x=\"4.6\" y=\"6\" width=\"6.8\" height=\"6\" rx=\".4\" fill=\"#8fd0f6\"/><path d=\"M4.6 12 7 9.1l1.6 1.7 1.1-1.1L11.4 12z\" fill=\"#3fa85b\"/><circle cx=\"9.7\" cy=\"7.6\" r=\".7\" fill=\"#ffd23c\"/>",
+    "desktopSymbol": "<rect x=\"1.8\" y=\"2.6\" width=\"12.4\" height=\"8.4\" rx=\"1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 13.6h4M8 11v2.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "driveSymbol": "<rect x=\"1.8\" y=\"4.8\" width=\"12.4\" height=\"6.6\" rx=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M1.8 8.6h12.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"11.8\" cy=\"10\" r=\".2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "downloadsSymbol": "<circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 4.8v6M5.6 8.6 8 11l2.4-2.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "applicationsSymbol": "<path d=\"M6.4 3.4 9.6 12.6M9.6 3.4 6.4 12.6M4.6 9.8h6.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "airdropSymbol": "<circle cx=\"8\" cy=\"8\" r=\"1.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 11a4.2 4.2 0 1 1 6 0M3.2 12.8a6.8 6.8 0 1 1 9.6 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "documentSymbol": "<path d=\"M4 1.8h5.2L12 4.6v9.6H4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9.2 1.8v2.8H12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "controlCenterSymbol": "<rect x=\"1.6\" y=\"2.8\" width=\"12.8\" height=\"4.4\" rx=\"2.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"11.9\" cy=\"5\" r=\"1\" fill=\"currentColor\"/><rect x=\"1.6\" y=\"8.8\" width=\"12.8\" height=\"4.4\" rx=\"2.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"4.1\" cy=\"11\" r=\"1\" fill=\"currentColor\"/>",
+    "batterySymbol": "<rect x=\"1.4\" y=\"4.8\" width=\"11.8\" height=\"6.4\" rx=\"1.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\".9\"/><rect x=\"2.8\" y=\"6.2\" width=\"9\" height=\"3.6\" rx=\".8\" fill=\"currentColor\"/><path d=\"M14.4 7v2\" stroke=\"currentColor\" stroke-width=\"1\" stroke-linecap=\"round\"/>"
+  },
+  "elements": {
+    "NSWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "document",
+        "panel",
+        "hud"
+      ],
+      "doc": "A macOS 14 window: 10-point corners, the traffic lights, its title centred in the title bar; with an NSToolbar first it is a unified title bar and toolbar. .inactive() greys the lights and the title; .variant(.panel) is a utility panel's small title bar",
+      "sample": "NSWindow(\"Untitled\") {\n  Text(\"Shopping list\").padding()\n}\n.frame(width: 280, height: 150)"
+    },
+    "Window": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "document",
+        "panel",
+        "hud"
+      ],
+      "doc": "A window on the Desktop (the same as NSWindow): Window(\"Notes\") { … }; .inactive() for a window behind the key window",
+      "sample": "Window(\"Untitled\") {\n  Text(\"Shopping list\").padding()\n}\n.frame(width: 280, height: 150)"
+    },
+    "NSToolbar": {
+      "role": "hstack",
+      "doc": "The unified title bar and toolbar of a window: the title (Text) and NSToolbarItem icons, plain without capsules, over a hairline; first in an NSWindow it carries the traffic lights",
+      "sample": "NSToolbar {\n  NSToolbarItem(\"Back\", systemImage: \"chevron.left\")\n  NSToolbarItem(\"Forward\", systemImage: \"chevron.right\")\n  Text(\"Documents\").bold()\n  Spacer()\n  NSToolbarItem(\"View\", systemImage: \"square.grid.2x2\")\n  NSToolbarItem(\"Share\", systemImage: \"square.and.arrow.up\")\n  NSSearchField(\"Search\").frame(width: 140)\n}\n.frame(width: 520)"
+    },
+    "WindowToolbar": {
+      "role": "hstack",
+      "doc": "A window's toolbar (the same as NSToolbar)",
+      "sample": "WindowToolbar {\n  NSToolbarItem(\"Back\", systemImage: \"chevron.left\")\n  Text(\"Documents\").bold()\n  Spacer()\n  NSToolbarItem(\"Share\", systemImage: \"square.and.arrow.up\")\n}\n.frame(width: 360)"
+    },
+    "NSToolbarItem": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "toolbar"
+      },
+      "doc": "A toolbar item: its icon alone, plain, with no capsule; .selected() shows it pressed",
+      "sample": "NSToolbarItem(\"Share\", systemImage: \"square.and.arrow.up\")"
+    },
+    "NSSplitView": {
+      "role": "hstack",
+      "doc": "Panes side by side, divided by hairlines (thin dividers)",
+      "sample": "NSSplitView {\n  Text(\"Navigator\").padding().frame(width: 140)\n  Text(\"Editor\").padding().frame(width: 220)\n}\n.frame(height: 90)"
+    },
+    "NSSourceList": {
+      "role": "list",
+      "defaults": {
+        "variant": "sidebar"
+      },
+      "doc": "A source list (the sidebar): grey section titles over rows with icons tinted in the accent colour and a rounded selection",
+      "sample": "NSSourceList(selection: \"Documents\") {\n  Section(\"Favorites\") {\n    Label(\"Recents\", systemImage: \"clock\")\n    Label(\"Applications\", systemImage: \"appkit.applications\")\n    Label(\"Desktop\", systemImage: \"appkit.desktop\")\n    Label(\"Documents\", systemImage: \"appkit.document\")\n  }\n  Section(\"Locations\") {\n    Label(\"Macintosh HD\", systemImage: \"appkit.drive\")\n  }\n}\n.frame(width: 190)"
+    },
+    "NSOutlineView": {
+      "role": "tree",
+      "doc": "An outline view: rows with disclosure triangles, the levels indented",
+      "sample": "NSOutlineView {\n  NSOutlineItem(\"Projects\", systemImage: \"folder\") {\n    NSOutlineItem(\"Harbor\", systemImage: \"folder\") {\n      NSOutlineItem(\"Plan.pages\", systemImage: \"doc\")\n    }\n    NSOutlineItem(\"Notes.txt\", systemImage: \"doc\")\n  }\n  NSOutlineItem(\"Archive\", systemImage: \"folder\").selected()\n}\n.frame(width: 240)"
+    },
+    "NSOutlineItem": {
+      "role": "treeitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A row of an NSOutlineView; rows nested in it are its children",
+      "sample": "NSOutlineView {\n  NSOutlineItem(\"Projects\", systemImage: \"folder\") {\n    NSOutlineItem(\"Notes.txt\", systemImage: \"doc\")\n  }\n}\n.frame(width: 200)"
+    },
+    "NSTableView": {
+      "role": "table",
+      "variants": [
+        "plain",
+        "alternating",
+        "bordered"
+      ],
+      "doc": "A table view: column headers with the sort indicator on the sorted column (sortColumn:), the selected rows in the accent colour (selectedRows: or .selected() on a row), alternating rows with .variant(.alternating)",
+      "sample": "NSTableView(sortColumn: \"Name\", selectedRows: [1]) {\n  NSTableColumn(\"Name\")\n  NSTableColumn(\"Kind\")\n  NSTableColumn(\"Size\")\n  NSTableRow { Label(\"Field Notes\", systemImage: \"folder\"); Text(\"Folder\"); Text(\"--\") }\n  NSTableRow { Label(\"Budget.numbers\", systemImage: \"doc\"); Text(\"Numbers\"); Text(\"312 KB\") }\n  NSTableRow { Label(\"Itinerary.pdf\", systemImage: \"doc\"); Text(\"PDF\"); Text(\"1.2 MB\") }\n}\n.variant(.alternating)\n.frame(width: 380)"
+    },
+    "NSTableColumn": {
+      "role": "tablecolumn",
+      "params": [
+        "title"
+      ],
+      "doc": "A column of an NSTableView: its header title"
+    },
+    "NSTableRow": {
+      "role": "tablerow",
+      "doc": "A row of an NSTableView: one view per column; .selected()"
+    },
+    "NSBox": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "box"
+      },
+      "doc": "A box: its title above a rounded, faintly filled box",
+      "sample": "NSBox(\"Appearance\") {\n  NSSwitch(\"Show sidebar\", isOn: true)\n  Checkbox(\"Show hidden files\", isOn: true)\n}\n.frame(width: 260)"
+    },
+    "NSTabView": {
+      "role": "tabs",
+      "defaults": {
+        "placement": "top"
+      },
+      "doc": "A tab view: the tabs as a segmented row centred on the top edge of a box",
+      "sample": "NSTabView(selection: \"General\") {\n  NSTabViewItem(\"General\") { Text(\"General settings\").padding() }\n  NSTabViewItem(\"Accounts\") { Text(\"Accounts\").padding() }\n  NSTabViewItem(\"Advanced\") { Text(\"Advanced\").padding() }\n}\n.frame(width: 340, height: 120)"
+    },
+    "NSTabViewItem": {
+      "role": "tab",
+      "params": [
+        "label"
+      ],
+      "doc": "One tab of an NSTabView"
+    },
+    "NSButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "push"
+      },
+      "variants": [
+        "push",
+        "default",
+        "help",
+        "disclosure",
+        "gradient",
+        "bevel",
+        "inline",
+        "recessed"
+      ],
+      "doc": "A button: .variant(.push) (default), .default (the accent default button), .help (round ?), .disclosure (the square chevron button), .gradient (the small square +/- of a list's foot), .bevel (a large rounded square), .inline, .recessed; .inactive() as in a window that is not key",
+      "sample": "NSButton(\"Cancel\")"
+    },
+    "NSSwitch": {
+      "role": "toggle",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "switch"
+      },
+      "doc": "A switch: the accent colour when on",
+      "sample": "NSSwitch(\"Wi-Fi\", isOn: true)"
+    },
+    "NSPopUpButton": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "menu"
+      },
+      "doc": "A pop-up button: the chosen item and the double arrows in a blue cap at the right",
+      "sample": "NSPopUpButton(\"Sort by\", selection: \"Name\") {\n  Text(\"Name\")\n  Text(\"Kind\")\n  Text(\"Date Modified\")\n}"
+    },
+    "NSPullDownButton": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "pulldown"
+      },
+      "doc": "A pull-down button: a title and a single chevron; open: true shows its menu",
+      "sample": "NSPullDownButton(\"Action\") {\n  NSMenuItem(\"Rename\")\n  NSMenuItem(\"Duplicate\")\n}"
+    },
+    "NSComboBox": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "kind": "combo"
+      },
+      "doc": "A combo box: a text field with the arrow button at the right",
+      "sample": "NSComboBox(\"Font size\", selection: \"13\") {\n  Text(\"11\")\n  Text(\"13\")\n  Text(\"15\")\n}"
+    },
+    "NSSegmentedControl": {
+      "role": "segmented",
+      "params": [
+        "items"
+      ],
+      "doc": "A segmented control: the selected segment raised in white on a grey track; in a toolbar the segments are plain icons",
+      "sample": "NSSegmentedControl([\"Day\", \"Week\", \"Month\"], selection: \"Week\")"
+    },
+    "NSSearchField": {
+      "role": "textfield",
+      "params": [
+        "placeholder"
+      ],
+      "defaults": {
+        "kind": "search"
+      },
+      "doc": "A search field: rounded, the magnifying glass first",
+      "sample": "NSSearchField(\"Search\").frame(width: 180)"
+    },
+    "NSTokenField": {
+      "role": "hstack",
+      "doc": "A token field: a text field holding Tag tokens as rounded blue capsules",
+      "sample": "NSTokenField {\n  Tag(\"Dana Reyes\")\n  Tag(\"Omar Haddad\")\n  Tag(\"Studio\")\n}\n.frame(width: 300)"
+    },
+    "NSSecureTextField": {
+      "role": "textfield",
+      "params": [
+        "placeholder"
+      ],
+      "defaults": {
+        "kind": "password"
+      },
+      "doc": "A secure text field: dots for the text",
+      "sample": "NSSecureTextField(\"Password\", text: \"secret\")"
+    },
+    "NSTextField": {
+      "role": "textfield",
+      "params": [
+        "placeholder"
+      ],
+      "variants": [
+        "bezel",
+        "rounded",
+        "label"
+      ],
+      "doc": "A text field: a square-cornered white field with a hairline frame; the focus ring with .state(.focused)",
+      "sample": "NSTextField(\"Name\")"
+    },
+    "NSTextView": {
+      "role": "textfield",
+      "params": [
+        "text"
+      ],
+      "defaults": {
+        "kind": "multiline"
+      },
+      "doc": "A text view: the editable text area of a document window",
+      "sample": "NSTextView(text: \"Dear Sam, the drawings for the north wing are ready for your review.\").frame(width: 260, height: 90)"
+    },
+    "NSStepper": {
+      "role": "stepper",
+      "params": [
+        "label"
+      ],
+      "doc": "A stepper: the small up and down arrows beside a value"
+    },
+    "NSSlider": {
+      "role": "slider",
+      "params": [
+        "label"
+      ],
+      "variants": [
+        "linear",
+        "circular"
+      ],
+      "doc": "A slider: a thin track, the accent fill and a round white knob; ticks: draws tick marks (the knob pointed); .variant(.circular) is the round knob",
+      "sample": "NSSlider(value: 0.6).frame(width: 180)"
+    },
+    "NSLevelIndicator": {
+      "role": "progress",
+      "params": [
+        "value"
+      ],
+      "defaults": {
+        "variant": "level"
+      },
+      "doc": "A level indicator: discrete segments, green, yellow at the warning level and red at the critical one (value 0 to 1)",
+      "sample": "NSLevelIndicator(value: 0.7).frame(width: 160)"
+    },
+    "NSProgressIndicator": {
+      "role": "progress",
+      "params": [
+        "label"
+      ],
+      "variants": [
+        "bar",
+        "spinning"
+      ],
+      "doc": "A progress indicator: a thin bar in the accent colour; .variant(.spinning) is the spinning gear",
+      "sample": "NSProgressIndicator(value: 0.45).frame(width: 180)"
+    },
+    "NSColorWell": {
+      "role": "color",
+      "params": [
+        "color"
+      ],
+      "doc": "A colour well: the colour in a rounded well with the arrow for the colour panel",
+      "sample": "NSColorWell(.orange)"
+    },
+    "NSDatePicker": {
+      "role": "datepicker",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "field"
+      },
+      "doc": "A date picker: the date in a text field with a stepper",
+      "sample": "NSDatePicker(\"Due\", selection: \"2026-11-23\")"
+    },
+    "NSPathControl": {
+      "role": "breadcrumb",
+      "params": [
+        "items"
+      ],
+      "doc": "A path control: each folder's icon and name, separated by chevrons",
+      "sample": "NSPathControl([\"Macintosh HD\", \"Users\", \"dana\", \"Documents\"])"
+    },
+    "NSRuleEditor": {
+      "role": "vstack",
+      "doc": "A rule editor (as in a smart folder): rows of pop-up buttons and fields with − and + buttons at the right of each row",
+      "sample": "NSRuleEditor {\n  HStack {\n    NSPopUpButton(\"Kind\", selection: \"Kind\") { Text(\"Kind\"); Text(\"Name\") }\n    NSPopUpButton(\"is\", selection: \"is\") { Text(\"is\"); Text(\"is not\") }\n    NSPopUpButton(\"PDF\", selection: \"PDF\") { Text(\"PDF\"); Text(\"Image\") }\n    Spacer()\n    NSButton(systemImage: \"minus\").variant(.inline)\n    NSButton(systemImage: \"plus\").variant(.inline)\n  }\n}\n.frame(width: 420)"
+    },
+    "NSBrowser": {
+      "role": "hstack",
+      "doc": "A column browser (the Finder's column view): NSBrowserColumn children",
+      "sample": "NSBrowser {\n  NSBrowserColumn {\n    NSBrowserCell(\"Documents\").selected()\n    NSBrowserCell(\"Music\")\n  }\n  NSBrowserColumn {\n    NSBrowserCell(\"Projects\")\n    ListItem(\"Notes.txt\")\n  }\n}\n.frame(width: 360, height: 100)"
+    },
+    "NSBrowserColumn": {
+      "role": "list",
+      "defaults": {
+        "variant": "plain"
+      },
+      "doc": "One column of an NSBrowser",
+      "sample": "NSBrowserColumn {\n  NSBrowserCell(\"Documents\").selected()\n  NSBrowserCell(\"Music\")\n}\n.frame(width: 180)"
+    },
+    "NSBrowserCell": {
+      "role": "listitem",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "folder",
+        "chevron": true
+      },
+      "doc": "A folder of an NSBrowser column: its icon, its name and the chevron",
+      "sample": "NSBrowserCell(\"Projects\").frame(width: 180)"
+    },
+    "NSPopover": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "popover"
+      },
+      "doc": "A popover: a rounded panel with its arrow pointing at its anchor",
+      "sample": "NSPopover(\"Share\") {\n  Text(\"Send a copy to the studio\")\n}"
+    },
+    "NSAlert": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "alert",
+        "icon": "appkit.app"
+      },
+      "doc": "An alert: narrow and centred, the application's icon above the bold message, the informative text, and the buttons full width",
+      "sample": "NSAlert(\"Delete the selected file?\", message: \"This item will be deleted immediately.\") {\n  Button(\"Cancel\", role: .cancel)\n  Button(\"Delete\", role: .destructive)\n}"
+    },
+    "NSSheet": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "sheet"
+      },
+      "doc": "A sheet: hangs from below the window's title bar over the dimmed window, with rounded corners",
+      "sample": "NSSheet(\"Export As\") {\n  NSTextField(\"Name\", text: \"Plan.pdf\").frame(width: 240)\n}"
+    },
+    "NSPanel": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "panel"
+      },
+      "doc": "A utility panel: a small title bar with small traffic lights",
+      "sample": "NSPanel(\"Colors\") {\n  ColorSwatches()\n}\n.frame(width: 220)"
+    },
+    "NSInspector": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "inspector"
+      },
+      "doc": "An inspector: a trailing column on the window background, separated by a hairline",
+      "sample": "NSInspector(\"Text\") {\n  NSPopUpButton(\"Font\", selection: \"Helvetica\") { Text(\"Helvetica\"); Text(\"Menlo\") }\n  NSStepper(\"Size 13\")\n}\n.frame(width: 220)"
+    },
+    "NSMenu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu: the rounded translucent panel, the highlighted item in the accent colour",
+      "sample": "NSMenu {\n  NSMenuItem(\"Open\", shortcut: \"⌘O\")\n  NSMenuItem(\"Duplicate\", shortcut: \"⇧⌘S\")\n  Divider()\n  NSMenuItem(\"Move to Trash\", shortcut: \"⌘⌫\")\n}"
+    },
+    "NSMenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "An item of an NSMenu: its title, a shortcut:, a checkmark with checked:, a submenu"
+    },
+    "NSStatusItem": {
+      "role": "icon",
+      "params": [
+        "name"
+      ],
+      "doc": "A status item at the right of the menu bar",
+      "sample": "NSStatusItem(\"wifi\")"
+    },
+    "NSImageView": {
+      "role": "image",
+      "params": [
+        "name"
+      ],
+      "doc": "An image view",
+      "sample": "NSImageView(systemName: \"photo\").frame(width: 64, height: 48)"
+    },
+    "NSVisualEffectView": {
+      "role": "vstack",
+      "defaults": {
+        "variant": "sidebar"
+      },
+      "variants": [
+        "sidebar",
+        "menu",
+        "popover",
+        "hudWindow",
+        "titlebar",
+        "windowBackground"
+      ],
+      "doc": "A view on a material: .variant(.sidebar), .menu, .popover, .hudWindow",
+      "sample": "NSVisualEffectView {\n  Text(\"On the sidebar material\").padding()\n}"
+    },
+    "NSScroller": {
+      "role": "progress",
+      "params": [
+        "value"
+      ],
+      "defaults": {
+        "variant": "horizontal"
+      },
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "doc": "An overlay scroller: the rounded knob (value: its length) on a thin track; .variant(.vertical) stands it up",
+      "sample": "NSScroller(value: 0.35).frame(width: 160)"
+    },
+    "Desktop": {
+      "role": "canvas",
+      "doc": "The macOS 14 desktop over its picture (rolling hills drawn in the stylesheet, never Apple's picture): MenuBar first, then windows, icons and the Dock placed with .position(x:y:)"
+    },
+    "DesktopIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "doc": "A disk, folder or file on the desktop, its name below",
+      "sample": "DesktopIcon(\"Macintosh HD\", systemImage: \"appkit.drive.internal\")"
+    },
+    "MenuBar": {
+      "role": "hstack",
+      "doc": "The menu bar inside a Desktop: AppleMenu(), AppMenu(\"Finder\"), MenuBarMenu(\"File\")…, Spacer(), MenuBarExtra(\"wifi\")…, MenuBarClock(\"Mon Nov 23  9:41 AM\")",
+      "sample": "MenuBar {\n  AppleMenu()\n  AppMenu(\"Finder\")\n  MenuBarMenu(\"File\")\n  MenuBarMenu(\"Edit\")\n  Spacer()\n  MenuBarClock(\"Mon Nov 23  9:41 AM\")\n}\n.frame(width: 420)"
+    },
+    "AppleMenu": {
+      "role": "menu",
+      "defaults": {
+        "icon": "apple.logo",
+        "caret": false
+      },
+      "doc": "The Apple menu at the far left of the menu bar, titled with the Apple logo; open: true shows its items",
+      "sample": "AppleMenu(open: true) {\n  Button(\"About This Mac\")\n  Divider()\n  Button(\"System Settings…\")\n  Button(\"App Store…\")\n  Divider()\n  Button(\"Lock Screen\")\n}"
+    },
+    "AppMenu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false
+      },
+      "doc": "The menu named after the frontmost application, in bold"
+    },
+    "MenuBarMenu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false
+      },
+      "doc": "A menu of the menu bar; open: true shows its items"
+    },
+    "MenuBarExtra": {
+      "role": "icon",
+      "params": [
+        "name"
+      ],
+      "doc": "A status item at the right of the menu bar: MenuBarExtra(\"wifi\")"
+    },
+    "MenuBarClock": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "doc": "The date and time at the right end of the menu bar"
+    },
+    "AppleLogo": {
+      "role": "icon",
+      "params": [
+        "name"
+      ],
+      "defaults": {
+        "name": "apple.logo",
+        "variant": "logo"
+      },
+      "doc": "The Apple logo, the pack's glyph appleLogo in the text colour; also Image(systemName: \"apple.logo\")",
+      "sample": "AppleLogo()"
+    },
+    "Dock": {
+      "role": "hstack",
+      "doc": "The Dock: DockItem…, a DockSeparator, then folders and the Trash",
+      "sample": "Dock {\n  DockItem(\"Finder\", systemImage: \"appkit.finder\").running()\n  DockItem(\"Safari\", systemImage: \"appkit.safari\")\n  DockSeparator()\n  DockItem(\"Trash\", systemImage: \"appkit.trash\")\n}"
+    },
+    "DockItem": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "dock"
+      },
+      "doc": "An icon in the Dock; .running() adds the dot under it",
+      "sample": "DockItem(\"Finder\", systemImage: \"appkit.finder\").running()"
+    },
+    "DockSeparator": {
+      "role": "divider",
+      "doc": "The line between the applications and the folders in the Dock"
+    },
+    "FileIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "doc": "A file or folder in a Finder window's icon view, its icon over its name; .selected()",
+      "sample": "FileIcon(\"Field Notes\", systemImage: \"appkit.folder\")"
+    }
+  }
+}

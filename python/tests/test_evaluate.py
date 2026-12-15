@@ -265,13 +265,15 @@ class PastedSwiftUITests(unittest.TestCase):
         self.assertEqual((r.diagnostics, texts(r.html)), ([], ["nil"]))
 
     def test_neutral_modules(self):  # TC-1 (C3)
-        modules = ["Foundation", "Combine", "Observation", "UIKit", "AppKit", "SwiftData", "Charts", "MapKit",
-                   "PhotosUI", "WebKit"]
+        modules = ["Foundation", "Combine", "Observation", "UIKit", "SwiftData", "Charts", "MapKit", "PhotosUI",
+                   "WebKit"]
         r = render("\n".join(f"import {m}" for m in modules) + '\nText("x")')
         self.assertEqual((r.diagnostics, r.screen.pack.id), ([], "base"))
         r = render("import Charts\nimport SwiftUI\nText(\"x\")")
         self.assertEqual((r.diagnostics, r.screen.pack.id), ([], "swiftui"))
         self.assertEqual([d.code for d in render('import Bogus\nText("x")').diagnostics], ["pack"])
+        r = render("import AppKit\nText(\"x\")")  # AppKit selects appkit-classic (R-PACK-040.C1)
+        self.assertEqual((r.diagnostics, r.screen.pack.id), ([], "appkit-classic"))
 
     def test_bindings(self):  # TC-1 (C4)
         r = render('import SwiftUI\nlet wifi = false\nToggle("A", isOn: $wifi)\nToggle("B", isOn: .constant(true))')

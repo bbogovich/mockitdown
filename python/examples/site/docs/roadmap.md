@@ -10,7 +10,6 @@ on this site; a site can add its own the same way through the extension option
 
 | Pack | Why |
 |---|---|
-| **`appkit-classic`** | macOS 13–15 (pre–Liquid Glass) for apps that still support older releases, and AppKit-only controls: `NSTableView` with sortable columns, `NSOutlineView`, source lists, inspectors, `NSToolbar` segmented controls, sheets. |
 | **`catalyst`** | Mac Catalyst idioms — iPad apps scaled for the Mac — for teams shipping one codebase to both. |
 
 ## Web

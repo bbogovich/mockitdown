@@ -1,0 +1,36 @@
+// appkit-classic own elements: AppMenu, AppleLogo, AppleMenu, Desktop, DesktopIcon, Dock, DockItem, DockSeparator, FileIcon, MenuBar, MenuBarClock, MenuBarExtra
+VStack(alignment: .leading, spacing: 12) {
+  AppMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  AppleLogo()
+  AppleMenu(open: true) {
+  Button("About This Mac")
+  Divider()
+  Button("System Settings…")
+  Button("App Store…")
+  Divider()
+  Button("Lock Screen")
+}
+  Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+  DesktopIcon("Macintosh HD", systemImage: "appkit.drive.internal")
+  Dock {
+  DockItem("Finder", systemImage: "appkit.finder").running()
+  DockItem("Safari", systemImage: "appkit.safari")
+  DockSeparator()
+  DockItem("Trash", systemImage: "appkit.trash")
+}
+  DockItem("Finder", systemImage: "appkit.finder").running()
+  DockSeparator()
+  FileIcon("Field Notes", systemImage: "appkit.folder")
+  MenuBar {
+  AppleMenu()
+  AppMenu("Finder")
+  MenuBarMenu("File")
+  MenuBarMenu("Edit")
+  Spacer()
+  MenuBarClock("Mon Nov 23  9:41 AM")
+}
+.frame(width: 420)
+  MenuBarClock("Content")
+  MenuBarExtra("star")
+}
+.padding()

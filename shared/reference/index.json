@@ -16,6 +16,7 @@
    "title": "Desktop",
    "packs": [
     "fluent",
+    "appkit-classic",
     "gtk",
     "qt",
     "avalonia",

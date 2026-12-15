@@ -1,0 +1,97 @@
+// appkit-classic: macOS 14 Sonoma: the desktop with the Apple logo in the translucent menu bar, the Finder open on Documents in list view, Macintosh HD, and the Dock with the Trash (the gallery example appkit-desktop)
+// The macOS 14 Sonoma desktop on the 1280 x 800 screen: the translucent menu bar with the Apple logo over the drawn
+// hills, the Finder frontmost with Documents open in list view (the sidebar under the traffic lights, the toolbar's
+// plain icons, sortable columns and alternating rows), Macintosh HD at the top right, and the Dock with the Trash.
+import AppKit
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Finder")
+    MenuBarMenu("File")
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+    MenuBarMenu("Go")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("battery")
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  DesktopIcon("Macintosh HD", systemImage: "appkit.drive.internal").position(x: 1212, y: 80)
+  Window("Documents") {
+    HStack(alignment: .top, spacing: 0) {
+      NSSourceList(selection: "Documents") {
+        Section("Favorites") {
+          Label("AirDrop", systemImage: "appkit.airdrop")
+          Label("Recents", systemImage: "clock")
+          Label("Applications", systemImage: "appkit.applications")
+          Label("Desktop", systemImage: "appkit.desktop")
+          Label("Documents", systemImage: "appkit.document")
+          Label("Downloads", systemImage: "appkit.downloads")
+        }
+        Section("Locations") {
+          Label("Macintosh HD", systemImage: "appkit.drive")
+          Label("Network", systemImage: "globe")
+        }
+      }
+      .frame(width: 180)
+      VStack(alignment: .leading, spacing: 0) {
+        NSToolbar {
+          NSToolbarItem("Back", systemImage: "chevron.left")
+          NSToolbarItem("Forward", systemImage: "chevron.right")
+          Text("Documents")
+          Spacer()
+          NSToolbarItem("as Icons", systemImage: "square.grid.2x2")
+          NSToolbarItem("as List", systemImage: "list.bullet").selected()
+          NSToolbarItem("Group", systemImage: "square.grid.3x3")
+          NSToolbarItem("Share", systemImage: "square.and.arrow.up")
+          NSToolbarItem("Tags", systemImage: "tag")
+          NSToolbarItem("Action", systemImage: "ellipsis")
+          NSToolbarItem("Search", systemImage: "magnifyingglass")
+        }
+        NSTableView(sortColumn: "Name", selectedRows: [2]) {
+          NSTableColumn("Name")
+          NSTableColumn("Date Modified")
+          NSTableColumn("Size")
+          NSTableColumn("Kind")
+          NSTableRow { Label("Field Notes", systemImage: "appkit.folder"); Text("Today at 8:12 AM"); Text("--"); Text("Folder") }
+          NSTableRow { Label("Invoices", systemImage: "appkit.folder"); Text("Yesterday at 4:40 PM"); Text("--"); Text("Folder") }
+          NSTableRow { Label("Photos of Porto", systemImage: "appkit.folder"); Text("Nov 18, 2026 at 6:05 PM"); Text("--"); Text("Folder") }
+          NSTableRow { Label("Budget 2027.numbers", systemImage: "appkit.document.text"); Text("Nov 16, 2026 at 10:22 AM"); Text("312 KB"); Text("Numbers Spreadsheet") }
+          NSTableRow { Label("Douro at Dusk.jpeg", systemImage: "appkit.document.image"); Text("Nov 14, 2026 at 7:51 PM"); Text("2.4 MB"); Text("JPEG image") }
+          NSTableRow { Label("Floor Plan.pdf", systemImage: "appkit.document.pdf"); Text("Nov 9, 2026 at 3:15 PM"); Text("1.1 MB"); Text("PDF Document") }
+          NSTableRow { Label("Itinerary.pdf", systemImage: "appkit.document.pdf"); Text("Nov 2, 2026 at 9:30 AM"); Text("486 KB"); Text("PDF Document") }
+          NSTableRow { Label("Reading List.txt", systemImage: "appkit.document.text"); Text("Oct 28, 2026 at 11:02 PM"); Text("4 KB"); Text("Plain Text") }
+          NSTableRow { Label("Team Offsite.key", systemImage: "appkit.document.text"); Text("Oct 21, 2026 at 2:47 PM"); Text("8.6 MB"); Text("Keynote Presentation") }
+        }
+        .variant(.alternating)
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+  .frame(width: 860, height: 470)
+  .position(x: 560, y: 340)
+  Dock {
+    DockItem("Finder", systemImage: "appkit.finder").running()
+    DockItem("Launchpad", systemImage: "appkit.launchpad")
+    DockItem("Safari", systemImage: "appkit.safari")
+    DockItem("Messages", systemImage: "appkit.messages")
+    DockItem("Mail", systemImage: "appkit.mail")
+    DockItem("Photos", systemImage: "appkit.photos")
+    DockItem("Calendar", systemImage: "appkit.calendar")
+    DockItem("Notes", systemImage: "appkit.notes")
+    DockItem("Music", systemImage: "appkit.music")
+    DockItem("TextEdit", systemImage: "appkit.textedit")
+    DockItem("Xcode", systemImage: "appkit.xcode")
+    DockItem("App Store", systemImage: "appkit.app.store")
+    DockItem("System Settings", systemImage: "appkit.system.settings")
+    DockSeparator()
+    DockItem("Downloads", systemImage: "appkit.folder.downloads")
+    DockItem("Trash", systemImage: "appkit.trash")
+  }
+  .position(x: 640, y: 760)
+}

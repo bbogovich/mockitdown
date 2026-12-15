@@ -1,0 +1,45 @@
+// appkit-classic own elements: MenuBarMenu, NSAlert, NSBox, NSBrowser, NSBrowserCell, NSBrowserColumn, NSButton, NSColorWell, NSComboBox, NSDatePicker, NSImageView, NSInspector
+VStack(alignment: .leading, spacing: 12) {
+  MenuBarMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  NSAlert("Delete the selected file?", message: "This item will be deleted immediately.") {
+  Button("Cancel", role: .cancel)
+  Button("Delete", role: .destructive)
+}
+  NSBox("Appearance") {
+  NSSwitch("Show sidebar", isOn: true)
+  Checkbox("Show hidden files", isOn: true)
+}
+.frame(width: 260)
+  NSBrowser {
+  NSBrowserColumn {
+    NSBrowserCell("Documents").selected()
+    NSBrowserCell("Music")
+  }
+  NSBrowserColumn {
+    NSBrowserCell("Projects")
+    ListItem("Notes.txt")
+  }
+}
+.frame(width: 360, height: 100)
+  NSBrowserCell("Projects").frame(width: 180)
+  NSBrowserColumn {
+  NSBrowserCell("Documents").selected()
+  NSBrowserCell("Music")
+}
+.frame(width: 180)
+  NSButton("Cancel")
+  NSColorWell(.orange)
+  NSComboBox("Font size", selection: "13") {
+  Text("11")
+  Text("13")
+  Text("15")
+}
+  NSDatePicker("Due", selection: "2026-11-23")
+  NSImageView(systemName: "photo").frame(width: 64, height: 48)
+  NSInspector("Text") {
+  NSPopUpButton("Font", selection: "Helvetica") { Text("Helvetica"); Text("Menlo") }
+  NSStepper("Size 13")
+}
+.frame(width: 220)
+}
+.padding()

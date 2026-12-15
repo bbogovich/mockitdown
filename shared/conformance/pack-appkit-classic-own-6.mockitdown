@@ -1,0 +1,11 @@
+// appkit-classic own elements: WindowToolbar
+VStack(alignment: .leading, spacing: 12) {
+  WindowToolbar {
+  NSToolbarItem("Back", systemImage: "chevron.left")
+  Text("Documents").bold()
+  Spacer()
+  NSToolbarItem("Share", systemImage: "square.and.arrow.up")
+}
+.frame(width: 360)
+}
+.padding()

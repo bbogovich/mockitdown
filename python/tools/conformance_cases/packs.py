@@ -106,6 +106,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "atlassian-board": "atlassian-board",  # R-PACK-035.C12
     "cde-screen": "cde-desktop",  # R-PACK-008.C30
     "irix-screen": "irix-desktop",  # R-PACK-033.C12
+    "appkit-desktop": "appkit-desktop",  # R-PACK-040.C10
 }
 
 

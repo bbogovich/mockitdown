@@ -324,12 +324,15 @@ class CoreVocabularyTests(unittest.TestCase):
 LOGO_NAME = re.compile(r"[Ll]ogo(?!ut)|AppleMenu|StartButton|StartOrb|AmigaKey")
 LOGO_CSS = re.compile(r"Amiga[- ]key|--mkd-[a-z-]+-logo\b", re.I)
 #: Written by hand: the shipped packs that draw a logo today (R-PACK-008.C11).
-DRAWS_A_LOGO = {"amiga", "android", "aqua", "atlassian", "beos", "blackberry", "cde", "fluent", "gem", "geos", "gsos", "gtk", "irix", "kde-plasma", "lisa", "mac-classic", "macos9", "newton", "nextstep",
+DRAWS_A_LOGO = {"amiga", "android", "appkit-classic", "aqua", "atlassian", "beos", "blackberry", "cde", "fluent", "gem", "geos", "gsos", "gtk", "irix", "kde-plasma", "lisa", "mac-classic", "macos9", "newton", "nextstep",
                 "palm", "riscos", "slds", "swiftui", "visi-on", "vista", "win31", "win95", "wince", "winxp"}
 #: Written by hand: the notice of a pack whose real logos are drawn (ADR-16.D3) — every pack above, and the
 #: operating-system packs whose logos the follow-up issues draw (#109–#128).
 NOTICES = {
     "amiga": "Amiga and the Amiga logo are trademarks of Amiga Corporation.",
+    "appkit-classic": ("Apple, the Apple logo, AppKit, App Store, Finder, Launchpad, Mac, macOS, Safari, Sonoma, TextEdit "
+                       "and Xcode are trademarks of Apple Inc.; the icons of Calendar, Mail, Messages, Music, Notes, "
+                       "Photos and System Settings are drawn anew after Apple's designs."),
     "aqua": "Apple, the Apple logo, Mac OS X, Aqua, Finder, iTunes, Safari, iChat, iPhoto, iCal, QuickTime and Sherlock "
             "are trademarks of Apple Inc.",
     "atlassian": "Atlassian, Jira, Confluence and their logos are trademarks of Atlassian Pty Ltd.",

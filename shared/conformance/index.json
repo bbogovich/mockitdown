@@ -553,6 +553,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-appkit-classic",
+      "area": "pack"
+    },
+    {
       "name": "pack-aqua",
       "area": "pack"
     },
@@ -890,6 +894,30 @@
     },
     {
       "name": "pack-antd-own-13",
+      "area": "pack"
+    },
+    {
+      "name": "pack-appkit-classic-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-appkit-classic-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-appkit-classic-own-3",
+      "area": "pack"
+    },
+    {
+      "name": "pack-appkit-classic-own-4",
+      "area": "pack"
+    },
+    {
+      "name": "pack-appkit-classic-own-5",
+      "area": "pack"
+    },
+    {
+      "name": "pack-appkit-classic-own-6",
       "area": "pack"
     },
     {
@@ -2203,6 +2231,10 @@
     {
       "name": "irix-screen",
       "area": "irix"
+    },
+    {
+      "name": "appkit-desktop",
+      "area": "appkit"
     },
     {
       "name": "appearance-light",
