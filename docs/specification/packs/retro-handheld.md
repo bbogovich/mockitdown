@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.25.20
+spec_version: 0.25.21
 status: draft
 updated: 2026-12-15
 page_id: PACK.5
@@ -2270,9 +2270,15 @@ Built in two issues: the pack with `chakra-dashboard`, then the other examples a
 
 **R-PACK-044.TC-2 — The pack's examples**
 
-The gallery's Examples tab for the pack lists `chakra-dashboard`, `chakra-checkout` and `chakra-settings` before the shared examples, each rendering without a diagnostic
-and without overflow in light and dark, also in a Linux reader's wider fonts (`wide-fonts.mjs`); every shared example
-renders in the pack without a diagnostic, with its controls in the pack's style and its text readable.
+1. `python/tests/test_chakra.py` `ChakraPackTests`: the three own examples in order with their device, chrome and parts,
+   nothing fetched; every shared example without a diagnostic, light and dark; a required field's star, a card's addon
+   and a text's `fontWeight:` reach the drawing; the example site's page holds the first two.
+2. Browser test `typescript/tests/browser/chakra.spec.mjs`, light and dark, also in a Linux reader's wider fonts
+   (`wide-fonts.mjs`): the Examples tab lists `chakra-dashboard`, `chakra-checkout` and `chakra-settings` before the
+   shared examples, each without a diagnostic and without overflow; the checkout's steps, radio cards, required fields
+   and summary; the settings page's tabs, fields, switches and action bar clear of the fields; every shared example
+   without a diagnostic, its buttons, fields, switches, check boxes, cards, list titles and steppers in the kit's sizes
+   and corners, "Delete account" red on the subtle fill; all text of all examples at WCAG 2.2 AA.
 
 **R-PACK-044.TC-M1 — The pack looks like the original**
 
@@ -2290,7 +2296,7 @@ citing the clause).
 | C4 | The pack MUST offer the kit's components under their own names over existing roles, at least: `Button` (solid, subtle, surface, outline, ghost, plain), `IconButton`, `CloseButton`, `ButtonGroup`, `Input`, `InputGroup`, `Textarea`, `Field`, `Fieldset`, `NumberInput`, `PinInput`, `PasswordInput`, `Select`, `NativeSelect`, `Combobox`, `Checkbox`, `CheckboxCard`, `RadioGroup`, `RadioCard`, `Switch`, `Slider`, `SegmentGroup`, `FileUpload`, `ColorPicker`, `Editable`, `RatingGroup`, `TagsInput`, `Card`, `Table`, `DataList`, `Stat`, `Timeline`, `List`, `Tabs`, `Accordion`, `Collapsible`, `Breadcrumb`, `Pagination`, `Steps`, `TreeView`, `Menu`, `Dialog`, `Drawer`, `Popover`, `HoverCard`, `Tooltip`, `Toast`, `ActionBar`, `Alert`, `EmptyState`, `Progress`, `ProgressCircle`, `Spinner`, `Skeleton`, `Badge`, `Tag`, `Status`, `Avatar`, `AvatarGroup`, `Kbd`, `Code`, `Blockquote`, `Highlight`, `Heading`, `Text`, `Link`, `Separator`, `Stack`, `Grid` and `Container`; each whose generic sample would show nothing of its job MUST have a `sample`. |
 | C5 | The icons the core vocabulary and the pack's examples name MUST be Lucide's, which Chakra's documentation uses, copied unchanged from its package under its licence (ISC, SRC-31#licences) and drawn as masks coloured by the stylesheet; a core name the set has no icon for MUST keep the shared glyph. The copied files MUST keep their licence text beside them, both packages MUST carry it, and nothing MUST be fetched at run time (ADR-16.D4). |
 | C6 | The pack MUST draw no logo of Chakra UI and no other mark in its elements, so it needs no `trademarks` notice; one is added if that changes (R-PACK-008.C11). |
-| C7 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern with `"packs": ["chakra"]`: `chakra-dashboard` (a product team's dashboard: stats, a table with statuses, a timeline), `chakra-checkout` (a checkout with steps, radio cards and an order summary) and `chakra-settings` (a settings page with tabs, fields and an action bar); application content is invented (ADR-16.C2), the example-site page MUST show the first two, and every shared example MUST render in the pack without a diagnostic, its controls in the kit's style. |
+| C7 | The gallery MUST show the pack's own examples before the shared ones (R-WEB-004.C33), each a pattern with `"packs": ["chakra"]`: `chakra-dashboard` (a product team's dashboard: stats, a table with statuses, a timeline), `chakra-checkout` (a checkout at its delivery step: the steps, the address in required fields, the delivery methods as radio cards with their price in the card's addon, and an order summary) and `chakra-settings` (a workspace's settings: tabs, fields, switches, a radio group and an action bar for the unsaved changes); application content is invented (ADR-16.C2), the example-site page MUST show the first two, and every shared example MUST render in the pack without a diagnostic, its controls in the kit's style: the core's buttons and fields 40 points high, its switches, check boxes, cards, lists and steppers drawn as Chakra's, and a text colour given to a button readable on its fill. |
 | C8 | Rules shared with another pack's stylesheet MUST come from a stylesheet partial (R-PACK-018.C9). |
 | C9 | A component's variants and sizes (`xs` to `2xl` where Chakra has them) MUST be told apart as Chakra does, and the conformance corpus MUST hold the case `chakra-dashboard`. |
 | V1 | `Button("Save").colorPalette(.teal)` is solid teal with Chakra's contrast colour, and `.variant(.outline)` draws its outline form. |
@@ -2603,6 +2609,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.21 | 2026-12-15 | as built (#179): C7 names the checkout's and the settings page's parts and the core controls drawn as Chakra's; TC-2 names its tests |
 | 0.25.20 | 2026-12-15 | as built (#178): TC-1 names its tests, the shortfalls it names and the checks of palettes, variants and sizes; it verifies V1 too |
 | 0.25.19 | 2026-12-15 | as built (#177): C7 names the split pane's parts, both modes and the core controls drawn as Ionic's; TC-2 names its tests |
 | 0.25.18 | 2026-12-15 | as built (#176): TC-1 names its tests, the icon checks, the Material example and both conformance cases |
@@ -2661,6 +2668,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.25.20 | 2026-12-15 | as built (#178): TC-1 names its tests, the shortfalls it names and the checks of palettes, variants and sizes; it verifies V1 too |
 | 0.25.19 | 2026-12-15 | as built (#177): C7 names the split pane's parts, both modes and the core controls drawn as Ionic's; TC-2 names its tests |
 | 0.25.18 | 2026-12-15 | as built (#176): TC-1 names its tests, the icon checks, the Material example and both conformance cases |
 | 0.25.17 | 2026-12-14 | as built (#175): C3 the shared calendar's selected day and a stat's fall chosen for AA (brand text colour, palette red); TC-2 names its tests |

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.25.21 | 2026-12-15 | `PACK.5` | R-PACK-044 as built: C7's checkout, settings page and core controls; TC-2 names its tests (#179) |
 | 0.25.20 | 2026-12-15 | `PACK.5` | R-PACK-044 as built: TC-1 names its tests and verifies V1 (#178) |
 | 0.25.19 | 2026-12-15 | `PACK.5` | R-PACK-043 as built: the split pane, the core's controls in Ionic's style, TC-2 (#177) |
 | 0.25.18 | 2026-12-15 | `PACK.1`, `PACK.5` | as built (#176): R-PACK-002 formIdioms and an idiom drawn at the device's own form; R-PACK-043 TC-1 names its tests |
