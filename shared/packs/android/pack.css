@@ -197,6 +197,8 @@
 .mkd-pack-android .mkd-button[data-state="disabled"] { opacity: 1; color: color-mix(in srgb, var(--mkd-on-surface) 38%, transparent); }
 .mkd-pack-android .mkd-button[data-state="disabled"]:is([data-variant="filled"], [data-variant="primary"], [data-variant="tonal"], [data-variant="elevated"]) { background: color-mix(in srgb, var(--mkd-on-surface) 10%, transparent); box-shadow: none; }
 .mkd-pack-android .mkd-button[data-state="disabled"]:is([data-variant="outlined"]) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mkd-on-surface) 12%, transparent); }
+/* a filled button whose text is given a colour of its own (.foregroundStyle(.red)) is outlined, so that the colour reads */
+.mkd-pack-android .mkd-button:is([data-variant="filled"], [data-variant="primary"], [data-variant="contained"], [data-variant="borderedProminent"])[style*="--mkd-current:var(--mkd-"]:not([style*="color-white"], [style*="(--mkd-on-"], [style*="background"], [data-state="disabled"], [data-el^="Cupertino"]) { background: transparent; box-shadow: inset 0 0 0 1px var(--mkd-outline); }
 .mkd-pack-android .mkd-button:is([data-size="small"]) { height: 32px; padding: 0 16px; }
 .mkd-pack-android .mkd-button:is([data-size="medium"]) { height: 56px; padding: 0 24px; border-radius: 28px; font-size: 16px; }
 .mkd-pack-android .mkd-button:is([data-size="large"]) { height: 96px; padding: 0 48px; border-radius: 48px; font-size: 24px; font-weight: 400; }
@@ -543,7 +545,7 @@
 .mkd-pack-android .mkd-dialog__body { gap: 8px; color: var(--mkd-on-surface-variant); font-size: 14px; }
 .mkd-pack-android .mkd-dialog__actions { gap: 8px; padding-top: 8px; }
 .mkd-pack-android .mkd-dialog__actions > .mkd-button:is([data-variant="primary"], [data-variant="secondary"]) { padding: 0 12px; background: transparent; color: var(--mkd-primary); box-shadow: none; }
-.mkd-pack-android .mkd-dialog__actions > .mkd-button[data-role="destructive"] { color: var(--mkd-error); }
+.mkd-pack-android .mkd-dialog__actions > .mkd-button[data-role="destructive"]:not([data-variant="filled"], [data-variant="tonal"], [data-variant="contained"], [data-variant="borderedProminent"]) { color: var(--mkd-error); }
 .mkd-pack-android .mkd-dialog__actions > .mkd-text { color: var(--mkd-primary); font-size: 14px; font-weight: 500; }
 /* date / time picker dialogs: edge-to-edge content */
 .mkd-pack-android .mkd-dialog[data-variant="picker"] { width: 360px; max-width: 100%; gap: 0; padding: 0 0 12px; }
@@ -560,6 +562,11 @@
 .mkd-pack-android .mkd-layer[data-kind="sheet"] > .mkd-dialog > :is(.mkd-dialog__header, .mkd-dialog__message, .mkd-dialog__actions) { padding-left: 24px; padding-right: 24px; }
 .mkd-pack-android .mkd-layer[data-kind="sheet"] > .mkd-dialog .mkd-dialog__title { font-size: 22px; line-height: 28px; }
 .mkd-pack-android .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body { gap: 0; color: var(--mkd-on-surface); }
+/* its content keeps 24dp from the sides, as its title does; rows, lists, dividers and tabs, with insets of their own, reach them */
+.mkd-pack-android :is(.mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body, .mkd-presented[data-kind="sheet"] > .mkd-vstack:not([style*="padding"], [data-el="Scaffold"])) { padding-left: 24px; padding-right: 24px; }
+.mkd-pack-android :is(.mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body, .mkd-presented[data-kind="sheet"] > .mkd-vstack:not([style*="padding"], [data-el="Scaffold"])) > :is(.mkd-list, .mkd-listitem, .mkd-divider, .mkd-form, .mkd-section, .mkd-appbar, .mkd-tabs, .mkd-accordion, .mkd-scroll:has(.mkd-listitem), [data-el$="ListTile"]),
+.mkd-pack-android :is(.mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body, .mkd-presented[data-kind="sheet"] > .mkd-vstack:not([style*="padding"], [data-el="Scaffold"])) > .mkd-vstack:not([style*="padding"], [data-el="Scaffold"]):not([style*="background"]) > :is(.mkd-list, .mkd-listitem, .mkd-divider, .mkd-form, .mkd-section, .mkd-appbar, .mkd-tabs, .mkd-accordion, .mkd-scroll:has(.mkd-listitem), [data-el$="ListTile"]) { align-self: stretch; width: auto; max-width: none; margin-left: -24px; margin-right: -24px; }
+.mkd-pack-android .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body > :not(.mkd-list, .mkd-listitem, .mkd-divider, .mkd-form, .mkd-section, .mkd-appbar, .mkd-tabs, .mkd-accordion, .mkd-scroll:has(.mkd-listitem), [data-el$="ListTile"]) + :not(.mkd-list, .mkd-listitem, .mkd-divider, .mkd-form, .mkd-section, .mkd-appbar, .mkd-tabs, .mkd-accordion, .mkd-scroll:has(.mkd-listitem), [data-el$="ListTile"]) { margin-top: 8px; }
 .mkd-pack-android .mkd-presented[data-kind="sheet"] { height: auto; max-height: 92%; border-radius: 28px 28px 0 0; background: var(--mkd-surface-container-low); }
 .mkd-pack-android .mkd-presented__grabber { width: 32px; height: 4px; margin: 22px auto 18px; border-radius: 2px; background: var(--mkd-on-surface-variant); opacity: .4; }
 /* snackbar */

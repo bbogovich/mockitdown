@@ -99,9 +99,6 @@
 .mkd-pack-flutter .mkd-progress__ring { width: 36px; height: 36px; }
 .mkd-pack-flutter .mkd-progress__ring .mkd-progress__track { stroke: transparent; }
 
-/* a filled button whose text is given a colour of its own (.foregroundStyle(.red)) is outlined, so that the colour reads */
-.mkd-pack-flutter .mkd-button[data-el="Button"][data-variant="filled"][style*="--mkd-current:var(--mkd-color-"]:not([style*="color-white"], [style*="background"]) { background: transparent; box-shadow: inset 0 0 0 1px var(--mkd-outline); }
-
 /* ---------- text fields: an underline without a fill, the label above the line's start ---------- */
 .mkd-pack-flutter .mkd-field:is([data-variant="underline"], :not([data-variant])):not([data-kind="search"]) .mkd-field__control { padding-left: 0; padding-right: 0; border-radius: 0; background: transparent; }
 .mkd-pack-flutter .mkd-field:is([data-variant="underline"], :not([data-variant])):not([data-kind="search"]):not(:has(.mkd-field__control > .mkd-field__icon:first-child)) .mkd-field__label { left: 0; max-width: 100%; }
@@ -138,7 +135,6 @@
 .mkd-pack-flutter .mkd-dialog[data-variant="simple"] .mkd-dialog__body { gap: 0; color: var(--mkd-on-surface); }
 .mkd-pack-flutter .mkd-listitem[data-el="SimpleDialogOption"] { min-height: 40px; padding: 8px 24px; }
 .mkd-pack-flutter .mkd-listitem[data-el="SimpleDialogOption"] .mkd-listitem__title { font-size: 16px; line-height: 24px; }
-.mkd-pack-flutter .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body > :is(.mkd-text, .mkd-field, .mkd-button, .mkd-toggle:not([data-el="SwitchListTile"])) { margin-left: 24px; margin-right: 24px; }
 .mkd-pack-flutter .mkd-dialog[data-variant="drawer"] { width: 304px; }
 .mkd-pack-flutter .mkd-dialog[data-el="Drawer"] { padding: 12px 0; }
 

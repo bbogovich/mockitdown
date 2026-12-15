@@ -11,10 +11,10 @@
   "sizes": {"phone-ios": [393, 852]},
   "tokens": {
     "light": {
-      "surface-2": "#f2ecf4", "surface-3": "#e7e0e8", "fg-2": "#49454e", "fg-3": "#6f6a74", "border": "#cbc4cf",
+      "surface-2": "#f2ecf4", "surface-3": "#e7e0e8", "fg-2": "#49454e", "border": "#cbc4cf",
       "divider": "#cbc4cf", "accent": "#68548e", "accent-soft": "#e9def8", "info": "#68548e", "field-bg": "#e7e0e8",
       "field-border": "#7a757f", "color-purple": "#68548e", "chart-1": "#68548e", "grid-line": "#e7e0e8", "code-bg": "#f2ecf4",
-      "avatar-bg-1": "#ebddff", "avatar-fg-1": "#4f3d74", "color-green": "#187a34", "primary": "#68548e",
+      "avatar-bg-1": "#ebddff", "avatar-fg-1": "#4f3d74", "primary": "#68548e",
       "primary-container": "#ebddff", "on-primary-container": "#4f3d74", "secondary": "#635b70",
       "secondary-container": "#e9def8", "on-secondary-container": "#4b4358", "tertiary": "#7e525d",
       "tertiary-container": "#ffd9e1", "on-tertiary-container": "#643b46", "surface-dim": "#ded8e0",

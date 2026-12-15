@@ -11,7 +11,7 @@
   "tokens": {
     "light": {
       "bg": "#fef7ff", "surface": "#fef7ff", "surface-2": "#f3edf7", "surface-3": "#e6e0e9",
-      "fg": "#1d1b20", "fg-2": "#49454f", "fg-3": "#79747e", "border": "#cac4d0", "divider": "#cac4d0",
+      "fg": "#1d1b20", "fg-2": "#49454f", "fg-3": "#67626c", "border": "#cac4d0", "divider": "#cac4d0",
       "accent": "#6750a4", "on-accent": "#ffffff", "accent-soft": "#e8def8",
       "danger": "#b3261e", "warning": "#8b5000", "success": "#386a20", "info": "#6750a4",
       "field-bg": "#e6e0e9", "field-border": "#79747e", "scrim": "rgb(0 0 0 / 0.32)",
@@ -32,7 +32,7 @@
       "fs-callout": "14px", "fw-callout": "400", "fs-footnote": "12px", "fw-footnote": "400",
       "fs-caption": "12px", "fw-caption": "500", "fs-caption2": "11px", "fw-caption2": "500",
       "fs-overline": "11px", "fw-overline": "500",
-      "color-red": "#b3261e", "color-orange": "#e8710a", "color-yellow": "#f9ab00", "color-green": "#1e8e3e",
+      "color-red": "#b3261e", "color-orange": "#e8710a", "color-yellow": "#f9ab00", "color-green": "#137333",
       "color-mint": "#12b5a5", "color-teal": "#00796b", "color-cyan": "#0097a7", "color-blue": "#1a73e8",
       "color-indigo": "#3f51b5", "color-purple": "#6750a4", "color-pink": "#c2185b", "color-brown": "#7d5260",
       "color-gray": "#79747e",

@@ -10,6 +10,7 @@ import re
 import unittest
 
 from tests.helpers import ROOT  # noqa: F401  (puts src on sys.path)
+from tests.own_colours import pack_colours
 from tests.retro_helpers import SHARED, RetroPackChecks, _pack_json
 from mockitdown import RenderOptions, render
 
@@ -445,6 +446,15 @@ class AndroidSystemTests(RetroPackChecks, unittest.TestCase):
     def test_no_period(self):  # C40, ADR-25.C2
         self.assertNotIn("period", self.pack)
         self.assertEqual(self.pack["device"], "phone")
+
+    def test_readable_text_colours(self):  # C44: the third text colour and green at AA on every Material ground
+        light = self.pack["tokens"]["light"]
+        grounds = ["bg"] + [k for k in light if k == "surface-variant" or k.startswith("surface-container")]
+        self.assertGreaterEqual(len(grounds), 6)
+        for token in ("fg-3", "color-green"):
+            for ground in grounds:
+                with self.subTest(token=token, ground=ground):
+                    self.assertGreaterEqual(pack_colours.contrast(light[token], light[ground]), 4.5)
 
     def test_gallery_entries(self):  # C40, R-PACK-008.C10
         index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
