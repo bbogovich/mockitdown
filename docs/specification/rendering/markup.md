@@ -1,6 +1,6 @@
 ---
 title: "Rendering: markup"
-spec_version: 0.24.4
+spec_version: 0.25.6
 status: draft
 updated: 2026-12-14
 page_id: REND.1
@@ -395,6 +395,8 @@ As built, the circle's frame is laid out at its full size and the circle itself 
 
 A shape stands where SwiftUI puts it (C7, C8). Before #157 the base stylesheet stretched every shape across its stack, which for a shape with a length of its own means the start: a framed circle in a taller `ZStack` or `HStack` stood at the top, and one in a wider `VStack` at the leading edge. In a `ZStack` a shape without a width was 8 points wide instead of as wide as the stack, and a shape framed on one axis did not grow along its stack. A largest size (`maxHeight: 40`) is not a length of C7: the shape fills up to it and stands at the start of the rest.
 
+A shape without a frame is at least 8 × 8 points, so that one with nothing to fill is still seen. Before #160 that minimum held on an axis its frame gave a length for too, so `Rectangle().frame(height: 1)` was drawn 8 points high; the paint pictures of the period packs and the page dots of the SwiftUI iPad home screen were drawn thicker than their code says. Now a length the frame gives is drawn as it is (C9). A largest size below 8 points (`maxHeight: 4`) is not such a length and still draws 8.
+
 **Re-checked at specification 0.10.6.** A-REND-1 and A-WEB-1 were revised as built by the behaviour-preserving renderer split (#48, #49), and the gallery test cases only renamed their files (#50); no obligation here changed.
 
 **R-REND-014.TC-1 — Circle in a wide frame**
@@ -403,7 +405,7 @@ Python and TypeScript render tests plus a browser box check: V1 in every shipped
 
 **R-REND-014.TC-2 — A framed shape in a larger stack**
 
-In a browser, in a stack of 200 × 100 points: each of `Circle`, `Ellipse`, `Capsule`, `Rectangle` and `RoundedRectangle`, without a frame, with a width, with a height and with both, in a `ZStack` (default, top leading, top, bottom, bottom trailing), an `HStack` (default, top, bottom) and a `VStack` (default, leading, trailing). On each axis the shape's box has the frame's length at the place the alignment gives, or the stack's whole length; also with `maxWidth: .infinity` and a height, an `.offset` and a callout. In every shipped pack the same for a `Circle` and a `Rectangle` in the default stacks and a bottom trailing `ZStack`. Python and TypeScript unit: a shape framed on one axis has that length and no `flex` inline.
+In a browser, in a stack of 200 × 100 points: each of `Circle`, `Ellipse`, `Capsule`, `Rectangle` and `RoundedRectangle`, without a frame, with a width, with a height and with both, in a `ZStack` (default, top leading, top, bottom, bottom trailing), an `HStack` (default, top, bottom) and a `VStack` (default, leading, trailing). On each axis the shape's box has the frame's length at the place the alignment gives, or the stack's whole length; also with `maxWidth: .infinity` and a height, an `.offset` and a callout. In every shipped pack the same for a `Circle` and a `Rectangle` in the default stacks and a bottom trailing `ZStack`. Python and TypeScript unit: a shape framed on one axis has that length and no `flex` inline. Lines thinner than the minimum (C9): a `Rectangle`, `Capsule`, `Ellipse` and `RoundedRectangle` 1 and 4 points high, 1 and 4 points wide, and 4 × 1, in every stack above, and a `Rectangle` so in the default stacks of every shipped pack (in `sketch`, whose pencil border is 2 points, only the 4-point lines). Python and TypeScript unit: the frame's 1- or 4-point length is written whole, and the base stylesheet lifts the minimum on each axis the frame gives a length for.
 
 **Realizes.** F-8
 
@@ -417,6 +419,7 @@ In a browser, in a stack of 200 × 100 points: each of `Circle`, `Ellipse`, `Cap
 | C6 | A shape given to `.background(_, in:)` or `.clipShape()` MUST follow C2: `Ellipse` with radii half the width and half the height, `Capsule` with radius half the shorter side. |
 | C7 | On an axis its frame gives a length for (`width:` or `height:`), a shape MUST keep that length and, across an `HStack` or `VStack` and on both axes of a `ZStack`, stand where the stack's alignment puts it, centred by default. |
 | C8 | On an axis its frame gives no length for, a shape MUST fill the room its `HStack`, `VStack` or `ZStack` offers it, along the stack as well as across it; a pack element that has a size of its own keeps it. |
+| C9 | A length its frame gives (`width:` or `height:`) MUST be drawn at that length also below the 8 points a shape without one has at least, in a pack element as in a plain shape; only borders a pack draws on the shape (the 2-point pencil stroke of `sketch`) MAY make it thicker. |
 | V1 | In every shipped pack, `Circle().frame(width: 160, height: 96)` renders a 96 × 96 circle centred in a 160 × 96 box, and `Ellipse().frame(width: 160, height: 96)` has border radii of 80 × 48 points (no straight edge). |
 
 ## Annotated example
@@ -460,6 +463,7 @@ shortened):
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.6 | 2026-12-14 | as built (#160): a length its frame gives is drawn at that length below the 8-point minimum too (C9, TC-2) |
 | 0.24.4 | 2026-12-14 | as built (#157): a framed shape follows its stack's alignment, centred by default, and fills an axis without a frame (C7, C8, TC-2) |
 | 0.15.2 | 2026-11-28 | as built (#102): C7 says how a row decides to wrap — text and a VStack without a Spacer or filler at their longest word, other children at their natural width, the Spacer after the text; a row with a frame height may keep one line; TC-3 names rows.spec.mjs |
 | 0.15.0 | 2026-11-28 | SRC-22: C6, C7 and TC-3: row text keeps its longest word, a crowded row wraps (gsos calendar title stacked one character per line) |
@@ -470,6 +474,7 @@ shortened):
 | 0.8.3 | 2026-11-25 | as built (#9): a Circle's stroke and shadow follow the circle (C5); shapes in .background(_, in:) and .clipShape() follow C2 (C6) |
 | 0.8.1 | 2026-11-25 | as built (#8): a deliberate overlap by negative leading margin (joined group segments, stacked avatars) is not a forbidden overlap (C5) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.24.4 | 2026-12-14 | as built (#157): a framed shape follows its stack's alignment, centred by default, and fills an axis without a frame (C7, C8, TC-2) |
 | 0.15.2 | 2026-11-28 | as built (#102): C7 says how a row decides to wrap — text and a VStack without a Spacer or filler at their longest word, other children at their natural width, the Spacer after the text; a row with a frame height may keep one line; TC-3 names rows.spec.mjs |
 | 0.15.0 | 2026-11-28 | SRC-22: C6, C7 and TC-3: row text keeps its longest word, a crowded row wraps (gsos calendar title stacked one character per line) |
 | 0.12.10 | 2026-11-27 | as built: C1 names the roles with another root (icon, table, tab, tablerow, toolbaritem) and tablecolumn; TC-1 verifies C1-C5 against the role catalogue (#59); as built: C1 copies side, withHandle, direction, labelPlacement, rowsPerPage and not appearance; TC-1 verifies C1-C5 (#59); test cases backfilled (#59) |

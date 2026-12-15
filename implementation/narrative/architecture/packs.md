@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.156
+impl_version: 0.3.157
 status: draft
 updated: 2026-12-14
 page_id: IMPL.PACKS
@@ -1492,3 +1492,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.152 | 2026-12-14 | Pictures in `amiga`, `cde`, `gsos`, `news`, `riscos` and `win95` dithered by each channel's own step (#156) |
 | 0.3.154 | 2026-12-14 | A pack's place in the menus is listed in `tools/pack_groups.py` (#165) |
 | 0.3.156 | 2026-12-14 | `swiftui`: a stepper and a title too wide for their card stay inside it; `wince`: the room beside the command bar's names gives way and a button ends in an ellipsis; `win95`: a desktop icon's wider name (#159) |
+| 0.3.157 | 2026-12-14 | Thin lines drawn as their code says (R-REND-014.C9): the paint pictures of `mac-classic`, `geos`, `gsos`, `amiga`, `win31`, `win95`, `winxp` and the `macos9` movie; the page dots of `swiftui-ipad-desktop` 7 points instead of 8 (#160) |

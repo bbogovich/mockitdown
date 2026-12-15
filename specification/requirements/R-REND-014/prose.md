@@ -4,4 +4,6 @@ As built, the circle's frame is laid out at its full size and the circle itself 
 
 A shape stands where SwiftUI puts it (C7, C8). Before #157 the base stylesheet stretched every shape across its stack, which for a shape with a length of its own means the start: a framed circle in a taller `ZStack` or `HStack` stood at the top, and one in a wider `VStack` at the leading edge. In a `ZStack` a shape without a width was 8 points wide instead of as wide as the stack, and a shape framed on one axis did not grow along its stack. A largest size (`maxHeight: 40`) is not a length of C7: the shape fills up to it and stands at the start of the rest.
 
+A shape without a frame is at least 8 × 8 points, so that one with nothing to fill is still seen. Before #160 that minimum held on an axis its frame gave a length for too, so `Rectangle().frame(height: 1)` was drawn 8 points high; the paint pictures of the period packs and the page dots of the SwiftUI iPad home screen were drawn thicker than their code says. Now a length the frame gives is drawn as it is (C9). A largest size below 8 points (`maxHeight: 4`) is not such a length and still draws 8.
+
 **Re-checked at specification 0.10.6.** A-REND-1 and A-WEB-1 were revised as built by the behaviour-preserving renderer split (#48, #49), and the gallery test cases only renamed their files (#50); no obligation here changed.

@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.152
+impl_version: 0.3.157
 status: draft
 updated: 2026-12-14
 page_id: IMPL.REND
@@ -225,13 +225,18 @@ R-REND-014. `r_shape` emits one `.mkd-shape` with `data-shape` (`rectangle`, `ro
   shape with only one length, since the renderer does not know which way the stack runs. The rules have the
   specificity of `.mkd-shape`, below a pack's `.mkd-shape[data-el]`; only a length along the stack is held
   against a pack's `flex` (the `lcars` `Bar`). In any other parent a shape with one length is stretched as before.
+- **Thinner than the minimum (C9).** `.mkd-shape` is at least 8 × 8 points (`min-width`, `min-height`), so a shape
+  with nothing to fill is still seen. Two rules lift that minimum on each axis the inline style gives a length for
+  (`min-width: 0` with `width:`, `min-height: 0` with `height:`), with the specificity of three classes so that they
+  hold against a pack's `.mkd-shape[data-el]` as the inline length does. A pack's border still adds to the box: in
+  `sketch` (2-point pencil border) a shape is at least 4 points thick. A largest size (`maxHeight: 4`) leaves the
+  minimum in place.
 - **Packs (C4).** No pack sets geometry on circle, ellipse or capsule. Sketch keeps its pencil look by
   setting `--mkd-shape-stroke` and hatching the circle's `::before`.
 
 Debugging: `inspectShapes` in `typescript/tests/browser/geometry.mjs` reads the `::before` size of
 each circle (`getComputedStyle(shape, "::before")`) and the radii of the other shapes; `inspectPlacedShapes`
-compares a shape's box with the place expected in its stack. `.mkd-shape` is at least 8 × 8 points, so a frame
-of 4 points draws 8.
+compares a shape's box with the place expected in its stack, also for lines of 1 and 4 points.
 
 ## Charts — `render/charts.py`
 
@@ -381,3 +386,4 @@ the same number of levels in every channel there is no such matrix.
 | 0.3.84 | 2026-11-28 | Period rules: `render/period.py`, `Renderer.icon` (own glyphs, the period map, the text fallback), `Renderer.picture` and the figure's picture filters (R-PACK-031, #106) |
 | 0.3.151 | 2026-12-14 | Shapes stand where their stack's alignment puts them and fill an axis without a frame (R-REND-014.C7, C8, #157) |
 | 0.3.152 | 2026-12-14 | Picture filters dither each channel by its own step: `_steps`, `stepsOf` (R-PACK-031.C12, #156) |
+| 0.3.157 | 2026-12-14 | A shape is drawn at its frame's length below the 8-point minimum (R-REND-014.C9, #160) |
