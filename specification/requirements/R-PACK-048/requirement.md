@@ -13,6 +13,7 @@ realizes: [F-3, F-18]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16]
 requires: [R-PACK-047, R-PACK-014, R-DEV-010, R-DEV-011]
+pins: [specification@0.26.7]
 ---
 
 C1: The `swiftui` pack MUST name five platforms: `ios`, "SwiftUI for iOS and iPadOS", in the Mobile group (its default; `phone`, `tablet` and their variants); `macos`, "SwiftUI for macOS", in the Desktop group (`desktop`, `wide`); and `watchos`, "SwiftUI for watchOS" (`watch`), `visionos`, "SwiftUI for visionOS" (`vision`), and `tvos`, "SwiftUI for tvOS" (`tv`), in the group "Watch, TV and headset", listed after Mobile.

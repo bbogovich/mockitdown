@@ -13,7 +13,7 @@ realizes: [F-20]
 requires: [R-TOOL-003]
 constrained_by: [A-WEB-5]
 refs: [F-20, R-APP-003]
-pins: [specification@0.24.6]
+pins: [specification@0.26.7]
 ---
 
 C1: The package MUST define the custom element `mockitdown-canvas`, which shows every mockup of its session's document as a frame (part `frame`, `data-mockup`) at the mockup's `x` and `y`, one canvas unit being one CSS pixel at 100 %, as wide as its rendering's device, or a fit rendering's own width, with the mockup's name above it (part `label`) at the same size at every zoom.

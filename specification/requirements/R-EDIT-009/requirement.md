@@ -13,7 +13,7 @@ realizes: [F-19]
 requires: [R-EDIT-008, R-PACK-016]
 constrained_by: [A-WEB-4]
 refs: [R-EDIT-003, R-EDIT-007, R-EVAL-004, R-EVAL-005, R-PACK-016, R-TOOL-003, R-TOOL-013, R-TOOL-014]
-pins: [specification@0.24.6]
+pins: [specification@0.26.6]
 ---
 
 C1: `session.wrap(name)` MUST replace the selected sibling nodes by one call `<name> { … }` holding them in their order, at the position of the first, the wrapped nodes keeping their ids, and select the new call.

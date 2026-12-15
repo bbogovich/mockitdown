@@ -2,12 +2,12 @@
 id: R-WEB-002
 title: The mockitdown-mockup element
 status: active
-version: 0.19.12
-rev: 10
+version: 0.26.7
+rev: 11
 page: WEB.1
 slot: reqs
 order: 2
-hash: 5f9cc24f20e8
+hash: 19409d9181e9
 source: [SRC-8, SRC-12]
 realizes: [F-17]
 requires: [R-WEB-001]

@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.26.3
+spec_version: 0.26.7
 status: draft
 updated: 2026-12-15
 page_id: PACK.1
@@ -142,6 +142,12 @@ Checked at 0.10.1 after M-PACK-2.F7 and F8 (`rules`, `types`; R-PACK-016.C5, R-P
 Automated by `tests/test_packs.py::PackTests::test_packs_load_and_roles_exist` and
 `test_every_element_renders`.
 
+**R-PACK-004.TC-2 — Element definitions by the registry tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C2, C4: `python/tests/test_pack_registry.py` `PackJsonKeyTests` and `LayoutAndLookupTests`, `python/tests/test_roles.py`, `python/tests/test_packs.py` (every element of every pack renders); `typescript/tests/unit/packs.test.ts`.
+
 **Realizes.** F-3 · **Decisions.** ADR-4
 
 | | Statement |
@@ -166,6 +172,12 @@ already contains, so SwiftUI code selects the SwiftUI pack with no extra attribu
 **R-PACK-005.TC-1 — Unique module names**
 
 Automated by `tests/test_packs.py::PackTests::test_module_names_are_unique`.
+
+**R-PACK-005.TC-2 — Pack selection by the corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C2, C3, C4: conformance `option-pack-overrides-import`, `option-default-pack`, `import-module`, `import-module-alias`, `diag-module-conflict`, `diag-unknown-module`, `diag-unknown-pack-option`; `python/tests/test_pack_registry.py` `PackJsonKeyTests.modules_select_the_pack`; `python/tests/test_imports.py` `ModuleImportTests`.
 
 **Realizes.** F-3 · **Decisions.** ADR-4
 
@@ -192,6 +204,12 @@ that is. The complete base token list, with values, is on the [Pack format](form
 
 Automated by `tests/test_packs.py::PackTests::test_tokens_have_light_and_dark`.
 
+**R-PACK-006.TC-2 — Tokens by the pack tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2, C3: `python/tests/test_pack_registry.py` `CoreVocabularyTests`, `python/tests/test_appearance.py`, and the token tests of the pack suites (for example `python/tests/test_mantine.py`, `python/tests/test_chakra.py`, `python/tests/test_fluent_web.py`): every token present in light and dark with the contrast the suites check.
+
 **Realizes.** F-3, F-9 · **Decisions.** ADR-6
 
 | | Statement |
@@ -216,6 +234,12 @@ CSS ordinary; scaling is applied when the stylesheet is assembled.
 
 Automated by `tests/test_packs.py::PackTests::test_css_is_scoped` and
 `test_css_has_no_appearance_branching`.
+
+**R-PACK-007.TC-2 — Pack CSS by the pack tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C6: `python/tests/test_packs.py`, `test_no_duplicated_css_runs` and the browser test `typescript/tests/browser/gallery-render.spec.mjs`: every pack renders, `base` alone as a usable wireframe.
 
 **Realizes.** F-3, F-8 · **Decisions.** ADR-5, ADR-6, ADR-7
 
@@ -1114,6 +1138,12 @@ title; 26 elements in eight packs were affected.
 
 Python (`test_fit.py`) and TypeScript (`render.test.ts`): in `prime`, whose `Dialog` has the parameter `header` mapped to `title`, `Dialog("Edit")` and `Dialog(header: "Edit")` render the same HTML, a dialog titled Edit.
 
+**R-PACK-011.TC-2 — Colour names by the corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2: conformance `lang-colors`; `python/tests/test_flutter.py` and conformance `pack-flutter-own-6` (a pack colour by name).
+
 | | Statement |
 |---|---|
 | C1 | A pack MAY map argument labels onto attribute names with `attrs` (pack-wide) and an element MAY do so with its own `attrs`; the evaluator MUST apply the element map, then the pack map, to labelled arguments and to labelled trailing closures. |
@@ -1144,6 +1174,14 @@ being the absolute URL `https://bbogovich.github.io/mockitdown/designer/` and Ga
 `https://bbogovich.github.io/mockitdown/gallery/`, with `navigation.tabs` and
 `navigation.tabs.sticky` enabled. The published-site test of the Pages workflow (R-WEB-004.TC-9, step 5)
 checks the same seven tabs, in order, in the built pages of both sites.
+
+**R-PACK-012.TC-2 — Reference section by the generator and its tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C2, C3, C4: `python/tools/gen_reference.py --check` (the Reference pages and `shared/reference/*.json` are current), `python/tests/test_examples.py`, `typescript/tests/unit/reference.test.ts` and `test_packs.py` (every sample renders without a diagnostic).
+
+2. C5, C7: `python/tests/test_site_nav.py` (the navigation groups and the order of the packs read from `python/tools/pack_groups.py`) and `typescript/tests/browser/published.spec.mjs`, `gallery-home.spec.mjs`.
 
 **Realizes.** F-14
 
@@ -1267,6 +1305,12 @@ In `swiftui` and in `catalyst`'s Mac idiom, at `desktop` and `wide`, in each of 
 section are their title's width and 24 points, all at the left edge of the text field's control (`.columns`, `.automatic`) or
 of their row (`.grouped`); a button 120 points wide stays so, and one with `.frame(maxWidth: .infinity)` reaches the row's
 right end. On a `swiftui` phone and tablet and in `catalyst`'s iPad idiom every button spans its row.
+
+**R-PACK-014.TC-2 — Selected table rows**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C14: `typescript/tests/browser/gallery-examples.spec.mjs` (the selected, zebra-striped table row is accent with white text).
 
 **R-PACK-014.TC-M1 — Visual comparison with SwiftUI**
 
@@ -1547,6 +1591,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.26.3 | 2026-12-15 | as built (#189): a button in a Form is sized to its title on the Mac and stands in the controls column (C17, TC-1) |
 | 0.26.2 | 2026-12-15 | as built (#183): the figures of the shared examples inside their cards in swiftui and win95 (R-PACK-008.C46, TC-2); C15 of R-PACK-014 tested in a narrow card of its own, the iPad example's stepper clear of the padding (TC-1) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
@@ -1627,6 +1672,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.3 | 2026-12-15 | as built (#189): a button in a Form is sized to its title on the Mac and stands in the controls column (C17, TC-1) |
 | 0.26.2 | 2026-12-15 | as built (#183): the figures of the shared examples inside their cards in swiftui and win95 (R-PACK-008.C46, TC-2); C15 of R-PACK-014 tested in a narrow card of its own, the iPad example's stepper clear of the padding (TC-1) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.28 | 2026-12-15 | as built (#187): android's readable text, coloured and destructive buttons and the sides of a sheet's content (C44, TC-2) |

@@ -2,8 +2,8 @@
 id: R-EVAL-005
 title: Instantiating struct components
 status: active
-version: 0.19.14
-rev: 4
+version: 0.26.7
+rev: 5
 page: LANG.2
 slot: reqs
 order: 5
@@ -12,7 +12,7 @@ realizes: [F-4]
 constrained_by: [A-EVAL-1]
 decisions: [ADR-10]
 reverse_engineered: true
-hash: 3f94106a19ae
+hash: b6beb88dbf12
 refs: [R-IMP-007]
 pins: [specification@0.24.6]
 ---

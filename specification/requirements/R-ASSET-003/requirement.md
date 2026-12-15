@@ -2,8 +2,8 @@
 id: R-ASSET-003
 title: Embedding local images
 status: active
-version: 0.2.0
-rev: 0
+version: 0.26.7
+rev: 1
 page: ASSET.1
 slot: reqs
 order: 3
@@ -12,7 +12,7 @@ realizes: [F-5]
 constrained_by: [A-ASSET-1]
 decisions: [ADR-9]
 reverse_engineered: true
-hash: 96e48adcb3b6
+hash: 9c6ee0406857
 pins: [specification@0.24.6]
 ---
 

@@ -13,6 +13,7 @@ constrained_by: [A-REPO-1, ADR-17]
 requires: [R-PACK-007, R-REPO-002]
 hash: 6728126a6be7
 refs: [R-PACK-007, R-REPO-004]
+pins: [specification@0.26.7]
 ---
 
 C1: A stylesheet partial MUST be a file `shared/packs/_partials/<name>.css`; the directory `_partials` MUST hold no `pack.json`, so the pack registry never lists it as a pack.

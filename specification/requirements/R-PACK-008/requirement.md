@@ -13,6 +13,7 @@ constrained_by: [A-PACK-2]
 decisions: [ADR-13, ADR-16, ADR-25, ADR-26]
 hash: 31604eb56da8
 refs: [ADR-16, ADR-25, F-14, R-PACK-010, R-PACK-019, R-PACK-022, R-PACK-023, R-PACK-024, R-PACK-025, R-PACK-026, R-PACK-027, R-PACK-028, R-PACK-029, R-PACK-031, R-PACK-032, R-PACK-033, R-PACK-036, R-PACK-037, R-PACK-038, R-PACK-039, R-PACK-040, R-PACK-041, R-PACK-042, R-PACK-043, R-PACK-044, R-PACK-045, R-PACK-046, R-WEB-004, R-WEB-005]
+pins: [specification@0.26.7]
 ---
 
 C1: mockitdown MUST ship these packs: `base` (neutral wireframe, the core vocabulary), `swiftui` (SwiftUI on iOS, iPadOS and macOS), `fluent` (Fluent 2 · WinUI 3), `mui` (Material UI v9, React), `angular-material` (Angular Material), `sapui5` (SAPUI5 with the Fiori Horizon theme), `bootstrap` (Bootstrap 5.3), `shadcn` (shadcn/ui), `antd` (Ant Design 5, React), `tailwind` (Tailwind Catalyst, Tailwind Plus), `carbon` (IBM Carbon 11), `primer` (GitHub Primer), `vuetify` (Vuetify 3, Vue), `prime` (PrimeVue 4 / PrimeNG with the Aura theme), `slds` (Salesforce Lightning Design System 2, Cosmos theme), `atlassian` (Atlassian Design System, visual refresh), `sketch` (hand-drawn wireframe), `android` (Jetpack Compose Material 3), `gtk` (GTK 4 with libadwaita), `qt` (Qt 6 Widgets, Fusion), `avalonia` (Avalonia UI 11, Fluent theme) and `kde-plasma` (KDE Plasma 6, Breeze).

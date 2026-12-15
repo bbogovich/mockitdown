@@ -13,7 +13,7 @@ realizes: [F-20]
 requires: [R-TOOL-011, R-EDIT-007]
 constrained_by: [A-WEB-5, M-EDIT-2]
 refs: [F-20, R-EDIT-006, R-EDIT-007, R-TOOL-002]
-pins: [specification@0.24.6]
+pins: [specification@0.26.6]
 ---
 
 C1: Each frame MUST carry a label above it with the mockup's name, and dragging the label by 3 CSS pixels or more MUST move the frame, setting the mockup's `x` and `y` through `session.moveMockup` when the drag ends, except in Preview mode; a press and release without such a drag MUST NOT move it.

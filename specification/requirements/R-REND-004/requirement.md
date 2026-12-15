@@ -2,8 +2,8 @@
 id: R-REND-004
 title: Modifier rendering
 status: active
-version: 0.2.0
-rev: 0
+version: 0.26.7
+rev: 1
 page: REND.1
 slot: reqs
 order: 4
@@ -12,8 +12,9 @@ realizes: [F-2, F-8]
 constrained_by: [A-REND-3]
 decisions: [ADR-7]
 reverse_engineered: true
-hash: e9398d2a09fc
+hash: 580e4e700992
 pins: [specification@0.24.6]
+refs: [R-DEV-004]
 ---
 
 C1: The style builder MUST translate the rendered layout modifiers into inline styles: `padding` (default 16 points, with edge sets such as `.horizontal`), `frame` (width, height, min/max sizes, `.infinity`, alignment), `offset` and `zIndex`.

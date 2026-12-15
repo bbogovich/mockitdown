@@ -2,12 +2,12 @@
 id: R-WEB-001
 title: TypeScript package and core
 status: active
-version: 0.19.12
-rev: 10
+version: 0.26.7
+rev: 11
 page: WEB.1
 slot: reqs
 order: 1
-hash: dae974a5b55f
+hash: ce937212410e
 source: [SRC-8, SRC-12]
 realizes: [F-16, F-17]
 requires: [R-REPO-004]

@@ -12,6 +12,7 @@ source: [SRC-32]
 realizes: [F-3, F-18]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-002, R-PACK-008, R-PACK-012, R-WEB-004, R-DEV-001]
+pins: [specification@0.26.7]
 ---
 
 C1: A `pack.json` MAY name the pack's platforms in `platforms`, an ordered object from a platform's id to its `name`, its `group` (the title of the group it is listed in) and its `devices` (device forms of the pack, the platform's default first); the first platform is the pack's default. A pack without `platforms` MUST be presented as before, and a child pack MUST NOT inherit its parent's.

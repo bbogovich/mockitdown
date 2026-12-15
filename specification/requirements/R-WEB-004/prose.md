@@ -11,7 +11,7 @@ charts, data table with toolbar and filters, wizard): ordinary mockitdown source
 window or browser chrome.
 
 Mockups are created as their cards approach the viewport (an `IntersectionObserver`), which keeps a
-pack of 250 elements quick to open; `window.packGallery.renderAll()` renders everything for tests.
+pack of 300 elements and more (the largest, `flutter`, has 322) quick to open; `window.packGallery.renderAll()` renders everything for tests.
 The appearance choice applies to every mockup and is remembered in `localStorage`.
 
 Open it with `cd typescript && npm run serve`, then `http://127.0.0.1:8173/pages/packs.html`.

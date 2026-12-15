@@ -2,8 +2,8 @@
 id: R-EVAL-009
 title: Modifiers
 status: active
-version: 0.10.8
-rev: 1
+version: 0.26.7
+rev: 2
 page: LANG.2
 slot: reqs
 order: 9
@@ -12,7 +12,7 @@ realizes: [F-2, F-3]
 constrained_by: [A-EVAL-1, A-PACK-1, M-VIEW-2]
 decisions: [ADR-4]
 reverse_engineered: true
-hash: 9bca08846df3
+hash: 6eb5e24ce4b9
 pins: [specification@0.24.6]
 ---
 

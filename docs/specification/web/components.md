@@ -1,8 +1,8 @@
 ---
 title: "Web components"
-spec_version: 0.23.3
+spec_version: 0.26.7
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: WEB.1
 ---
 
@@ -92,6 +92,16 @@ and no path containing `/reference/`.
 **R-WEB-001.TC-6 — Import map in the TypeScript core**
 
 TypeScript unit tests run the cases of R-IMP-002.TC-1 that need no file system with registered components and a stub fetch: a registered `shared/kpi` wins over the map; `imports` with `acme/` → `https://h/acme/` asks for `https://h/acme/cards` then `https://h/acme/cards.mockitdown` (C6); nested `rows` and `./rows` in the fetched file ask beside its URL; the longest key without fallback, list targets in order and an exact key give the same candidates and messages as R-IMP-002.TC-1; `./pill` with no importing file reports `tried nothing: no importing file is known`; with neither map nor source path, `import "pill"` tries `pill` then `pill.mockitdown` (C10). Automated in `typescript/tests/unit/evaluate.test.ts`.
+
+**R-WEB-001.TC-7 — TypeScript package**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2: `typescript/tests/unit/package.test.ts`, `typescript/tests/unit/serve.test.ts` (the build output `dist/` with its `shared/`).
+
+2. C4, C12: `typescript/tests/unit/conformance.test.ts` (the corpus, with the Python field names of `<name>.json`).
+
+3. C11: `typescript/tests/unit/diagnostics.test.ts`, `typescript/tests/unit/evaluate.test.ts` (a diagnostic in an imported file names that file) and conformance `import-component-extension`.
 
 **Realizes.** F-16, F-17
 
@@ -192,6 +202,14 @@ Browser test (`mockup.spec.mjs`): a mockup element with `edit` holds, in its sha
 
 Browser test (Chromium) `typescript/tests/browser/mockup.spec.mjs`, a Playwright route serving `typescript/tests/fixtures/` under `/fixtures/`: a page with `<script type="mockitdown-imports">{"acme/": "libs/acme/"}</script>` and `import-base="/fixtures/"` renders a mockup importing `acme/cards` from `/fixtures/libs/acme/cards.mockitdown` (C3, C14); an element with `imports='{"acme/": "other/"}'` loads from `other/` (C14); a document map holding `{"acme/": 3}` shows the error of C15 (`invalid import map: "acme/" must map to a path, a URL or a list of them`) first, the import then not found, and the mockup still renders its other content; an `imports` attribute that is not JSON is reported the same way while the document's map still applies.
 
+**R-WEB-002.TC-6 — Mockup element**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C6, C8, C11, C12: `typescript/tests/browser/mockup.spec.mjs` and `typescript/tests/unit/elements.test.ts` (the tag, the diagnostics event, `code`, `diagnostics` and `rendered`, a fence error, an element error box).
+
+2. C9: `typescript/tests/browser/library.spec.mjs` and `typescript/tests/browser/gallery-examples.spec.mjs` (a script with `</script` set by `code`).
+
 **Realizes.** F-17
 
 | | Statement |
@@ -279,6 +297,7 @@ file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.3 | 2026-12-14 | as built (#63): TC-1 steps 3 and 4 run at the first TypeScript release, with the README's release procedure |
 | 0.19.12 | 2026-11-29 | as built (#75): C15 the invalid-map error comes before the render's diagnostics, in an error box above the rendering; TC-5 served by a Playwright route, the attribute case added; as built (#75): C6 the registered components are looked up first for a path not beginning with ./ or ../, each candidate read from them and then import_resolver; TC-6 automated in evaluate.test.ts; prose on the import map |
 | 0.13.8 | 2026-11-28 | as built (#29): TC-5 names reference.test.ts |
@@ -295,6 +314,7 @@ file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/
 | 0.6.6 | 2026-11-25 | as built (#6): C2 drops the script's first and last blank lines before dedenting; C3 adds window; C6 bubbling composed event with detail.diagnostics; C8 rendered resolves at once when up to date and never rejects; C10 empty boolean attribute is true; C11 fence errors for invalid attributes, other attributes ignored; C12 error box of code element when the element cannot render; TCs name mockup.spec.mjs; reviewed against R-WEB-001@0.6.4 |
 | 0.6.4 | 2026-11-25 | as built (#4): C14 asset_base option joins local image paths; C15 no asset base reports the Python not-found warning and the placeholder; C16 RenderResult (html, diagnostics, packs, screen) and check; TC-4 |
 | 0.6.3 | 2026-11-25 | as built (#3): C8 includes <name>.diag.json (R-REPO-004.C7, 0.6.2 reviewed); C10 imports with no paths try the path as written; C11 imported diagnostics name the normalised path; C12 Python option names; C13 dist/shared/manifest.json |
+| 0.23.3 | 2026-12-14 | as built (#63): TC-1 steps 3 and 4 run at the first TypeScript release, with the README's release procedure |
 | 0.19.12 | 2026-11-29 | as built (#75): C15 the invalid-map error comes before the render's diagnostics, in an error box above the rendering; TC-5 served by a Playwright route, the attribute case added; as built (#75): C6 the registered components are looked up first for a path not beginning with ./ or ../, each candidate read from them and then import_resolver; TC-6 automated in evaluate.test.ts; prose on the import map |
 | 0.13.8 | 2026-11-28 | as built (#29): TC-5 names reference.test.ts |
 | 0.12.15 | 2026-11-27 | as built (#63): C6 release notes list the commits since the previous ts-v tag that change typescript/ or shared/ |

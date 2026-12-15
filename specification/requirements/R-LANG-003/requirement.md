@@ -2,8 +2,8 @@
 id: R-LANG-003
 title: Module structure
 status: active
-version: 0.12.0
-rev: 1
+version: 0.26.7
+rev: 2
 page: LANG.1
 slot: reqs
 order: 3
@@ -12,7 +12,7 @@ realizes: [F-2]
 constrained_by: [A-SYN-2]
 decisions: [ADR-2]
 reverse_engineered: true
-hash: 0c4ed733d1ab
+hash: 8b64c217aab1
 pins: [specification@0.24.6]
 ---
 

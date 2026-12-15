@@ -2,8 +2,8 @@
 id: R-REND-010
 title: Elements table and source disclosure
 status: active
-version: 0.2.0
-rev: 0
+version: 0.26.7
+rev: 1
 page: REND.1
 slot: reqs
 order: 10
@@ -11,7 +11,8 @@ source: [SRC-3]
 realizes: [F-6, F-1]
 constrained_by: [A-REND-2, A-API-1]
 reverse_engineered: true
-hash: 489af3319e39
+hash: e33f2531f085
+refs: [UC-CHK-3]
 ---
 
 C1: When the `elements` option is on, the figure assembler MUST append `table.mkd-elements` with the columns ID, Element, Component and Refs, one row per view carrying `.id(…)`, in depth-first source order including slot, modifier and presentation content.

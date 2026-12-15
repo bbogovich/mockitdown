@@ -2,12 +2,12 @@
 id: R-REPO-003
 title: The Python variant after the move
 status: active
-version: 0.17.3
-rev: 9
+version: 0.26.7
+rev: 10
 page: REPO.1
 slot: reqs
 order: 3
-hash: c04fa29842f2
+hash: e1df91031070
 source: [SRC-8]
 realizes: [F-16]
 requires: [R-REPO-002]

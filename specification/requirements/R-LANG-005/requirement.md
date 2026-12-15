@@ -2,8 +2,8 @@
 id: R-LANG-005
 title: Statements
 status: active
-version: 0.2.0
-rev: 0
+version: 0.26.7
+rev: 1
 page: LANG.1
 slot: reqs
 order: 5
@@ -12,7 +12,7 @@ realizes: [F-2]
 constrained_by: [A-SYN-2]
 decisions: [ADR-2]
 reverse_engineered: true
-hash: 58e7d5e517cc
+hash: 8fefa6cd83b1
 ---
 
 C1: The parser MUST parse `if <expr> { … }` with an optional `else { … }` or `else if …`, where `else` may follow the closing brace on the next line.

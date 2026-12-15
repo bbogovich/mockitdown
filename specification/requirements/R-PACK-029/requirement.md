@@ -13,7 +13,7 @@ constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
 hash: 41834df562ba
 refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
-pins: [specification@0.24.6]
+pins: [specification@0.26.7]
 ---
 
 C1: The pack `blackberry` MUST imitate BlackBerry OS 5.0 on the BlackBerry Bold 9700 (2009) with its default Precision theme, with `framework` naming it, `version` "BlackBerry OS 5.0", and the import modules `BlackBerry`, `BlackBerryOS` and `RIM`, listed in the Mobile group after `wince` (R-PACK-008.C9).

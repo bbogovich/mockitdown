@@ -12,7 +12,7 @@ realizes: [F-18]
 requires: [R-WEB-004, R-PACK-010]
 hash: 7ca0d2c51ae5
 refs: [R-WEB-004, R-WEB-007]
-pins: [specification@0.24.6]
+pins: [specification@0.26.7]
 ---
 
 C1: `typescript/pages/index.html` (with its script `index.js` and stylesheet `index.css` beside it) MUST be the gallery home page; the published `/gallery/index.html` redirects to it (R-WEB-004.C29), and the development server serves it at `/pages/index.html`.

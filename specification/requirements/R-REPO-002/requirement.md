@@ -13,6 +13,7 @@ realizes: [F-16]
 requires: [R-REPO-001]
 constrained_by: [ADR-17]
 refs: [R-PACK-016, R-PACK-018, R-PACK-034]
+pins: [specification@0.26.7]
 ---
 
 C1: The built-in packs MUST exist only as `shared/packs/<id>/pack.json`, `shared/packs/<id>/pack.css` and the stylesheet partials `shared/packs/_partials/<name>.css` they include (R-PACK-018); a pack that copies a vendor's icon files MUST keep them, their source list and their `LICENSE.md` in `shared/packs/<id>/icons/` (R-PACK-034.C7), of which the builds copy only `LICENSE.md`.

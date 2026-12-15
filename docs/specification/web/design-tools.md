@@ -1,8 +1,8 @@
 ---
 title: "Design-tool components"
-spec_version: 0.23.11
+spec_version: 0.26.7
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: WEB.4
 ---
 
@@ -370,6 +370,12 @@ lower designer a split of 0.2 shows the outline at 80 pixels and stays 0.2; with
 each, the panes are equally high and neither a drag nor a key changes the split; at the first height
 again the split asked for is shown. A drag selects no text, follows the pointer back from beyond the
 limits without an offset and ends with the press, and the right button drags nothing.
+
+**R-TOOL-003.TC-6 — Designer wiring**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C16, C17: `typescript/tests/browser/editor.spec.mjs`, `typescript/tests/browser/designer.spec.mjs`, `typescript/tests/browser/mockup.spec.mjs` (the gallery panel joins the session, `rendered` resolves) and `typescript/tests/unit/elements.test.ts`.
 
 **Realizes.** F-19, F-20, F-22
 
@@ -1002,6 +1008,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.11 | 2026-12-14 | as built (#138): the Add button stays in view above the list, its part add-mockup, and its test case TC-3 (C15, C16) |
 | 0.23.10 | 2026-12-14 | as built (#137): the split is a share of the height the panes have together, clamped when set and kept as asked for when the column gets lower; half and half without room for both (C23, C24, TC-5) |
 | 0.23.9 | 2026-12-14 | as built (#136): C7 ends a drag on a lost focus or release; C13 names the prefixed property, the shadow roots and what stays after Esc; TC-3's tests |
@@ -1026,6 +1033,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.23.11 | 2026-12-14 | as built (#138): the Add button stays in view above the list, its part add-mockup, and its test case TC-3 (C15, C16) |
 | 0.23.10 | 2026-12-14 | as built (#137): the split is a share of the height the panes have together, clamped when set and kept as asked for when the column gets lower; half and half without room for both (C23, C24, TC-5) |
 | 0.23.9 | 2026-12-14 | as built (#136): C7 ends a drag on a lost focus or release; C13 names the prefixed property, the shadow roots and what stays after Esc; TC-3's tests |
 | 0.20.0 | 2026-11-29 | designer drag selection, the left column's split and new mockups from templates (#136, #137, #138; SRC-27) |

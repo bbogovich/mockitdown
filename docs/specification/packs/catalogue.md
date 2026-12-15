@@ -10,48 +10,72 @@ page_id: PACK.2
 
 The packs mockitdown ships (R-PACK-008, ADR-13) and, for each, its element catalogue. The core
 vocabulary (R-PACK-009) is available in every pack; framework packs add their native components
-and restyle everything. Framework packs are listed by kind — desktop, web, mobile — and retro
-packs in chronological order. The rendered
+and restyle everything. The table lists the visible packs by id; hidden easter-egg
+packs (R-PACK-008) are not listed. The element catalogues follow the order in which the packs were
+added. The rendered
 gallery of every element is in the [Reference](https://bbogovich.github.io/mockitdown/demos/reference/)
 section of the published site (R-PACK-012).
 
 <!-- packs-table -->
 | Pack id | Imitates | Version followed | Default device · chrome | Selected by | Own elements |
 |---|---|---|---|---|---|
-| `android` | Jetpack Compose · Material 3 Expressive (baseline scheme) | Compose Material 3 1.4 · Android 16 | phone · android | `pack="android"`, `import Android`, `import JetpackCompose`, `import Compose`, `import Material3` | 118 |
+| `amiga` | Commodore Amiga Workbench 1.3 (Kickstart 1.3, 1988), 4-colour high-resolution PAL screen | Workbench 1.3 | desktop · none | `pack="amiga"`, `import Amiga`, `import Workbench`, `import Intuition`, `import AmigaOS` | 22 |
+| `android` | Jetpack Compose · Material 3 Expressive (baseline scheme) | Compose Material 3 1.4 · Android 16 | phone · android | `pack="android"`, `import Android`, `import JetpackCompose`, `import Compose`, `import Material3` | 134 |
 | `angular-material` | Angular Material · Material 3 (azure theme) | Angular Material 20 | desktop · browser | `pack="angular-material"`, `import AngularMaterial`, `import Angular` | 93 |
 | `antd` | Ant Design (antd) + ProComponents · React, default token theme | v5 | desktop · browser | `pack="antd"`, `import Antd`, `import AntDesign`, `import ProComponents` | 150 |
-| `aqua` | Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) | Mac OS X 10.2 | desktop · window | `pack="aqua"`, `import Aqua`, `import MacOSX`, `import Cheetah`, `import Jaguar` | 73 |
+| `appkit-classic` | AppKit · macOS 13 to 15 | macOS 14 | desktop · macos | `pack="appkit-classic"`, `import AppKit`, `import Cocoa`, `import AppKitClassic` | 61 |
+| `aqua` | Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) | Mac OS X 10.2 | desktop · window | `pack="aqua"`, `import Aqua`, `import MacOSX`, `import Cheetah`, `import Jaguar` | 78 |
+| `atlassian` | Atlassian Design System · Atlaskit, visual refresh (approximated) | visual refresh | desktop · browser | `pack="atlassian"`, `import Atlassian`, `import Atlaskit` | 46 |
 | `avalonia` | Avalonia UI 11 · FluentTheme (cross-platform .NET desktop apps) | Avalonia 11.3 | desktop · windows | `pack="avalonia"`, `import Avalonia`, `import AvaloniaUI`, `import Avalonia.Controls`, `import Avalonia.Themes.Fluent` | 96 |
 | `base` | Neutral wireframe (the portable core every pack extends) | 1 | desktop · none | `pack="base"`, `import Wireframe`, `import Mockitdown` | 134 |
+| `beos` | BeOS R5 (2000): the Tracker, the Deskbar and the Interface Kit's controls, in 32-bit colour | BeOS R5 | desktop · none | `pack="beos"`, `import BeOS`, `import BeAPI`, `import InterfaceKit`, `import Tracker` | 27 |
+| `blackberry` | BlackBerry OS 5.0 on the BlackBerry Bold 9700 (Research In Motion, 2009): the Home screen with its banner, dock and application grid, lists in the blue focus highlight, the BlackBerry menu and dialogs in the Precision theme on the 480 × 360 screen | BlackBerry OS 5.0 | phone · none | `pack="blackberry"`, `import BlackBerry`, `import BlackBerryOS`, `import RIM` | 22 |
 | `bootstrap` | Bootstrap 5.3 (as used directly or through React-Bootstrap / ng-bootstrap), default theme | 5.3 | desktop · browser | `pack="bootstrap"`, `import Bootstrap`, `import ReactBootstrap` | 85 |
 | `carbon` | IBM Carbon Design System v11 · @carbon/react, White theme (light) and g100 (dark); g10 / g90 zones via Theme | 11 | desktop · browser | `pack="carbon"`, `import Carbon`, `import CarbonReact` | 148 |
-| `cde` | Common Desktop Environment 1.x on Solaris 2.6–9 · Motif 1.2/2.1 · dtwm | CDE 1.3–1.5 (Solaris default palette) | desktop · window | `pack="cde"`, `import CDE`, `import Motif`, `import Solaris` | 52 |
-| `fluent` | Fluent 2 · WinUI 3 (Windows 11 desktop apps) | Windows App SDK 1.8 | desktop · windows | `pack="fluent"`, `import WinUI`, `import FluentUI`, `import Fluent`, `import WindowsAppSDK`, `import Microsoft.UI.Xaml` | 108 |
-| `gsos` | Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993) | System 6.0.1 | desktop · window | `pack="gsos"`, `import GSOS`, `import AppleIIgs`, `import IIgs` | 38 |
-| `gtk` | GTK 4 with libadwaita and the Adwaita stylesheet (GNOME 48/49) | GTK 4.18 · libadwaita 1.7/1.8 | desktop · gnome | `pack="gtk"`, `import Gtk`, `import Adwaita`, `import Libadwaita`, `import GNOME` | 107 |
-| `kde-plasma` | KDE Plasma 6 apps · Kirigami (KF6) and Qt Widgets · Breeze style, Breeze Light / Breeze Dark colours | Plasma 6.2 · KDE Frameworks 6 | desktop · kde | `pack="kde-plasma"`, `import KDE`, `import Plasma`, `import Breeze`, `import Kirigami`, `import KF6` | 113 |
+| `catalyst` | Mac Catalyst · UIKit on macOS 26 | macOS 26 | desktop · macos | `pack="catalyst"`, `import MacCatalyst`, `import Catalyst`, `import UIKit` | 31 |
+| `cde` | Common Desktop Environment 1.4 on Solaris 8 · Motif 2.1 · dtwm | CDE 1.4 (Solaris 8, the Solaris default palette) | desktop · window | `pack="cde"`, `import CDE`, `import Motif`, `import Solaris` | 57 |
+| `chakra` | Chakra UI v3 · React | 3 | desktop · browser | `pack="chakra"`, `import Chakra`, `import ChakraUI`, `import ChakraReact` | 92 |
+| `fluent` | Fluent 2 · WinUI 3 (Windows 11 desktop apps) | Windows App SDK 1.8 | desktop · windows | `pack="fluent"`, `import WinUI`, `import FluentUI`, `import Fluent`, `import WindowsAppSDK`, `import Microsoft.UI.Xaml` | 140 |
+| `fluent-web` | Fluent UI React v9 · Fluent 2 for the web | 9 | desktop · browser | `pack="fluent-web"`, `import FluentWeb`, `import FluentUIReact`, `import FluentReactComponents` | 93 |
+| `flutter` | Flutter · Material 3 and Cupertino | Flutter 3.50 | phone · android | `pack="flutter"`, `import Flutter`, `import FlutterMaterial`, `import FlutterCupertino` | 79 |
+| `gem` | Atari ST GEM Desktop, TOS 1.0–1.04 (1985–1989), medium resolution 640 × 200 in four colours / monochrome high resolution | TOS 1.04 | desktop · none | `pack="gem"`, `import GEM`, `import AtariST`, `import TOS`, `import GEMDesktop` | 20 |
+| `geos` | GEOS 64 2.0 on the Commodore 64 (Berkeley Softworks, 1988), the deskTop on the 320 × 200 high-resolution screen | GEOS 64 2.0 | desktop · none | `pack="geos"`, `import GEOS`, `import GEOS64`, `import deskTop` | 22 |
+| `gsos` | Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993) | System 6.0.1 | desktop · window | `pack="gsos"`, `import GSOS`, `import AppleIIgs`, `import IIgs` | 59 |
+| `gtk` | GTK 4 with libadwaita and the Adwaita stylesheet (GNOME 48/49) | GTK 4.18 · libadwaita 1.7/1.8 | desktop · gnome | `pack="gtk"`, `import Gtk`, `import Adwaita`, `import Libadwaita`, `import GNOME` | 132 |
+| `ionic` | Ionic Framework 9 · iOS and Material modes | 9 | phone · ios | `pack="ionic"`, `import Ionic`, `import IonicReact`, `import IonicAngular`, `import IonicVue` | 64 |
+| `irix` | SGI IRIX 6.5 (1998) with the IRIX Interactive Desktop, the Indigo Magic look: 4Dwm windows, the Toolchest, vector desktop icons and SGI's Motif | IRIX 6.5 | desktop · none | `pack="irix"`, `import IRIX`, `import IndigoMagic`, `import SGIMotif`, `import SGI` | 28 |
+| `kde-plasma` | KDE Plasma 6 apps · Kirigami (KF6) and Qt Widgets · Breeze style, Breeze Light / Breeze Dark colours | Plasma 6.2 · KDE Frameworks 6 | desktop · kde | `pack="kde-plasma"`, `import KDE`, `import Plasma`, `import Breeze`, `import Kirigami`, `import KF6` | 149 |
 | `lisa` | Apple Lisa Office System (Lisa 7/7), 1983 – 1985, 1-bit | Office System 3.1 | desktop · none | `pack="lisa"`, `import Lisa`, `import LisaOffice` | 39 |
-| `mac-classic` | Classic Macintosh system software, System 1 – System 6 (1984 – 1991), 1-bit | System 6.0.8 | desktop · none | `pack="mac-classic"`, `import MacClassic`, `import System6`, `import Macintosh` | 45 |
-| `macos9` | Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) | Mac OS 9.2 | desktop · window | `pack="macos9"`, `import MacOS9`, `import Platinum`, `import MacOS8` | 54 |
+| `mac-classic` | Classic Macintosh system software, System 1 – System 6 (1984 – 1991), 1-bit | System 6.0.8 | desktop · none | `pack="mac-classic"`, `import MacClassic`, `import System6`, `import Macintosh` | 49 |
+| `macos9` | Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) | Mac OS 9.2 | desktop · window | `pack="macos9"`, `import MacOS9`, `import Platinum`, `import MacOS8` | 59 |
+| `mantine` | Mantine 9 · React | 9 | desktop · browser | `pack="mantine"`, `import Mantine`, `import MantineCore`, `import MantineReact` | 124 |
 | `mui` | Material UI (MUI Core + MUI X) · React, default theme | v9 | desktop · browser | `pack="mui"`, `import MaterialUI`, `import MUI` | 116 |
-| `nextstep` | NeXTSTEP 3.x Application Kit / OPENSTEP 4 · Workspace Manager (1989–1997) | NeXTSTEP 3.3 | desktop · window | `pack="nextstep"`, `import NeXTSTEP`, `import AppKitNeXT`, `import OpenStep` | 78 |
+| `news` | Sun NeWS 1.1 (1988), the Network extensible Window System, on a Sun-3's 1152 × 900 colour screen: the Lite toolkit's windows and pull-right menus | NeWS 1.1 | desktop · none | `pack="news"`, `import NeWS`, `import SunNeWS`, `import LiteToolkit` | 23 |
+| `newton` | Newton OS 2.1 on the MessagePad 2000/2100 (Apple, 1997): the Notepad, the Extras drawer and the button bar on the 320 × 480 greyscale screen | Newton OS 2.1 | phone · none | `pack="newton"`, `import Newton`, `import NewtonOS`, `import NewtonScript` | 23 |
+| `nextstep` | NeXTSTEP 3.x Application Kit / OPENSTEP 4 · Workspace Manager (1989–1997) | NeXTSTEP 3.3 | desktop · window | `pack="nextstep"`, `import NeXTSTEP`, `import AppKitNeXT`, `import OpenStep` | 79 |
 | `nls` | oN-Line System, SRI Augmentation Research Center — as shown at the Fall Joint Computer Conference, 9 December 1968 | NLS on the SDS 940, 1968 | desktop · none | `pack="nls"`, `import NLS`, `import OnLineSystem`, `import ARC` | 30 |
+| `palm` | Palm OS 3.5 on the Palm V (Palm Computing, 1999): the Launcher, forms under their title tabs and the Graffiti silkscreen on the 160 × 160 greyscale screen | Palm OS 3.5 | phone · none | `pack="palm"`, `import PalmOS`, `import Palm`, `import PalmPilot` | 24 |
+| `perq` | Three Rivers (ICL) PERQ (1980): the PERQ Operating System, its command screen, DP, Pepper and the Font Editor, 1-bit | POS F.1 | desktop · none | `pack="perq"`, `import PERQ`, `import POS` | 32 |
 | `prime` | PrimeVue 4 / PrimeNG 18+ / PrimeReact (styled mode) · Aura theme preset | PrimeVue 4 · @primeuix/themes Aura | desktop · browser | `pack="prime"`, `import PrimeVue`, `import PrimeNG`, `import PrimeReact`, `import Prime` | 123 |
 | `primer` | GitHub Primer · Primer React components and Primer CSS, primitives light/dark default themes | Primer React 37 · Primer Primitives 10 | desktop · browser | `pack="primer"`, `import Primer`, `import PrimerReact`, `import GitHub` | 140 |
 | `qt` | Qt 6 Widgets · Fusion style (cross-platform default palette) | Qt 6.8 | desktop · windows | `pack="qt"`, `import Qt`, `import QtWidgets`, `import Qt6`, `import PySide`, `import PyQt` | 76 |
+| `riscos` | Acorn RISC OS 3.11 desktop (1992), the Wimp on the Archimedes in mode 20: 640 × 512 in sixteen colours | RISC OS 3.11 | desktop · none | `pack="riscos"`, `import RISCOS`, `import Acorn`, `import Archimedes`, `import Wimp` | 22 |
 | `sapui5` | SAPUI5 / OpenUI5 · SAP Fiori Horizon theme (sap_horizon, sap_horizon_dark) | 1.136 | desktop · browser | `pack="sapui5"`, `import SAPUI5`, `import OpenUI5`, `import UI5`, `import Fiori`, `import sap.m`, `import sap.f`, `import sap.uxap`, `import sap.tnt` | 128 |
 | `shadcn` | shadcn/ui · new-york style, neutral base (Radix primitives, Tailwind CSS v4) | shadcn 3 · Tailwind CSS 4 | desktop · browser | `pack="shadcn"`, `import Shadcn`, `import ShadcnUI`, `import Radix` | 154 |
 | `sketch` | Hand-drawn wireframe sketch of the neutral core (paper and pencil, one highlighter) | 1 | desktop · browser | `pack="sketch"`, `import Sketch`, `import HandDrawn`, `import Napkin` | 8 |
-| `swiftui` | SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass) | iOS 26 SDK | phone · ios | `pack="swiftui"`, `import SwiftUI` | 86 |
+| `slds` | Salesforce Lightning Design System 2 · Cosmos theme (approximated) | 2 | desktop · browser | `pack="slds"`, `import SLDS`, `import Lightning` | 50 |
+| `swiftui` | SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass), watchOS 26, visionOS 26, tvOS 26 | iOS 26 SDK | phone · ios | `pack="swiftui"`, `import SwiftUI` | 118 |
 | `tailwind` | Catalyst — the Tailwind Plus application UI kit (Headless UI + Tailwind CSS v4), zinc neutrals, plus Tailwind Plus marketing sections | Catalyst 2025 · Tailwind CSS 4.1 | desktop · browser | `pack="tailwind"`, `import Tailwind`, `import TailwindPlus`, `import TailwindCatalyst` | 107 |
-| `vista` | Windows Vista / Windows 7 · Aero Glass (common controls v6, Explorer, Task Dialog, UAC) | Windows Vista (2007) – Windows 7 (2009) | desktop · window | `pack="vista"`, `import WindowsVista`, `import Vista`, `import Aero`, `import Windows7` | 78 |
+| `visi-on` | VisiCorp Visi On (1983) for the IBM PC: the Applications Manager with Services and Archives, Word, Calc and Graph, 1-bit | Visi On 1.0 | desktop · none | `pack="visi-on"`, `import VisiOn`, `import VisiCorp`, `import ApplicationsManager` | 20 |
+| `vista` | Windows Vista / Windows 7 · Aero Glass (common controls v6, Explorer, Task Dialog, UAC) | Windows Vista (2007) – Windows 7 (2009) | desktop · window | `pack="vista"`, `import WindowsVista`, `import Vista`, `import Aero`, `import Windows7` | 96 |
 | `vuetify` | Vuetify 3 · Vue 3, default theme (Material Design 2 blueprint) | 3.x | desktop · browser | `pack="vuetify"`, `import Vuetify`, `import Vue` | 141 |
-| `win1` | Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours / CGA monochrome | Windows 1.03 | desktop · window | `pack="win1"`, `import Windows1`, `import Win1`, `import Windows101`, `import MSDOSExecutive1` | 53 |
-| `win2` | Microsoft Windows 2.0 / 2.1 (1987–88), EGA/VGA 16 colours | Windows 2.11 | desktop · window | `pack="win2"`, `import Windows2`, `import Win2`, `import MSDOSExecutive` | 43 |
-| `win31` | Windows 3.1 / Windows for Workgroups 3.11 (Win16, Windows Default colour scheme) | 3.11 | desktop · win31 | `pack="win31"`, `import Windows31`, `import Win31`, `import Win16` | 85 |
-| `win95` | Windows 95 · Win32 shell and common controls (Windows Standard colour scheme) | Windows 95 (1995) | desktop · window | `pack="win95"`, `import Windows95`, `import Win95`, `import Win32` | 63 |
-| `winxp` | Windows XP · Luna Blue visual style (Win32 common controls v6, shell) | Windows XP (2001) | desktop · window | `pack="winxp"`, `import WindowsXP`, `import WinXP`, `import Luna` | 69 |
+| `win1` | Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours, default colour scheme / CGA monochrome | Windows 1.03 | desktop · window | `pack="win1"`, `import Windows1`, `import Win1`, `import Windows101`, `import MSDOSExecutive1` | 53 |
+| `win2` | Microsoft Windows 2.0 / 2.1 (1987–88), EGA/VGA 16 colours, default colour scheme | Windows 2.11 | desktop · window | `pack="win2"`, `import Windows2`, `import Win2`, `import MSDOSExecutive` | 46 |
+| `win31` | Windows 3.1 / Windows for Workgroups 3.11 (Win16, Windows Default colour scheme) | 3.11 | desktop · win31 | `pack="win31"`, `import Windows31`, `import Win31`, `import Win16` | 92 |
+| `win95` | Windows 95 · Win32 shell and common controls (Windows Standard colour scheme) | Windows 95 (1995) | desktop · window | `pack="win95"`, `import Windows95`, `import Win95`, `import Win32` | 74 |
+| `wince` | Pocket PC 2002 on Windows CE 3.0 (Microsoft, 2001): the Today screen, the Start menu, the navigation and command bars and the input panel on the 240 × 320 colour screen | Pocket PC 2002 | phone · none | `pack="wince"`, `import WindowsCE`, `import PocketPC`, `import WinCE`, `import WindowsMobile` | 26 |
+| `winxp` | Windows XP · Luna Blue visual style (Win32 common controls v6, shell) | Windows XP (2001) | desktop · window | `pack="winxp"`, `import WindowsXP`, `import WinXP`, `import Luna` | 89 |
+| `xerox-alto` | Xerox Alto (1973): the Executive, Neptune, Bravo and Smalltalk-76, 1-bit | Alto, Executive/11 | desktop · none | `pack="xerox-alto"`, `import XeroxAlto`, `import Alto`, `import Bravo`, `import Neptune` | 24 |
 | `xerox-star` | Xerox 8010 Information System “Star” (1981), 1-bit bitmapped display | ViewPoint precursor, Star 1981 | desktop · window | `pack="xerox-star"`, `import XeroxStar`, `import Star8010`, `import Xerox` | 27 |
 <!-- end packs-table -->
 
@@ -187,11 +211,15 @@ the [Role catalogue](../rendering/roles.md).
 
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
+| `AddressBar` | hstack |  |  | An address field: File Explorer's breadcrumbs, Microsoft Edge's address: AddressBar { Image(systemName: "explorer.home") BreadcrumbBar(["Home"]) } |
 | `AnimatedVisualPlayer` | placeholder | label | icon: "sparkles" |  |
 | `AppBarButton` | button | label | variant: "appBar" | AppBarButton("Share", icon: "Share") inside a CommandBar |
 | `AppBarElementContainer` | group |  |  |  |
 | `AppBarSeparator` | divider |  |  |  |
 | `AppBarToggleButton` | button | label | variant: "appBar" | selected: true = IsChecked |
+| `AppCategory` | card | title |  | A category of All in category view, four app icons over its name: AppCategory("Productivity") { Image(systemName: "word") … } |
+| `AppRail` | vstack |  |  | Outlook's app bar down the left edge: AppRailItem… |
+| `AppRailItem` | button | label |  | An app of Outlook's app bar, its colour icon over its name; .selected() |
 | `AutoSuggestBox` | textfield | placeholder | kind: "search" | AutoSuggestBox("Search", text:) — query icon on the right |
 | `BitmapIcon` | icon | name |  |  |
 | `Border` | vstack |  | alignment: "leading" | A container; style it with .padding / .background / .cornerRadius / .border |
@@ -201,6 +229,7 @@ the [Role catalogue](../rendering/roles.md).
 | `CalendarView` | calendar |  |  | CalendarView(selection: "2026-11-23", showToday: true) |
 | `Canvas` | zstack |  |  | Overlapping layers |
 | `CheckBox` | checkbox | label |  | CheckBox("Remember me", checked: true / .indeterminate) |
+| `Clock` | listitem | title |  | The time over the date at the taskbar's right: Clock("3:05 PM", subtitle: "11/29/2026") |
 | `ColorPicker` | placeholder | label | icon: "palette" |  |
 | `ComboBox` | select | header |  | ComboBox("Size", items: ["S", "M"], selection: "M", placeholder:, open: true) |
 | `ComboBoxItem` | text | content |  |  |
@@ -211,16 +240,20 @@ the [Role catalogue](../rendering/roles.md).
 | `DataGridTemplateColumn` | tablecolumn | title |  |  |
 | `DataGridTextColumn` | tablecolumn | title |  |  |
 | `DatePicker` | datepicker | header | format: "long", variant: "fields" | DatePicker("Birthday", date: "2026-11-23") |
+| `Desktop` | canvas |  |  | The Windows 11 desktop with the Bloom wallpaper drawn in the stylesheet (never the picture); place windows, icons and the Start menu with .position(x:y:) |
+| `DesktopIcon` | label | title |  | DesktopIcon("Recycle Bin", systemImage: "recycle.bin") — a 32 px icon over a white label; .selected() |
 | `DockPanel` | vstack |  | alignment: "stretch" |  |
 | `DropDownButton` | button | label | dropdown: true, variant: "standard" | Button with a chevron that opens a flyout |
 | `Expander` | accordion | header |  | Expander("Header", isExpanded: true) { content } |
 | `FlipView` | placeholder | label | icon: "photo" |  |
 | `Flyout` | card | title | variant: "flyout" | A light-dismiss surface; place it with .overlay(alignment:) |
+| `FolderTile` | listitem | title |  | A folder or drive tile of File Explorer: FolderTile("Desktop", subtitle: "Stored locally", systemImage: "user.desktop"); a drive's capacity bar as its child |
 | `FontIcon` | icon | name |  | FontIcon("Mail") — Fluent / Segoe Fluent Icons name |
 | `Frame` | group |  |  | Navigation host — renders its content |
 | `Grid` | grid |  |  | Grid(columns: 3) { … } — column count, or GridRow children |
 | `GridView` | grid |  | columns: 4 | GridView(columns: 4) { GridViewItem… } |
 | `GridViewItem` | vstack |  | alignment: "stretch" |  |
+| `GroupHeader` | text | content |  | A section heading of File Explorer's views: GroupHeader("Quick access") |
 | `HeaderedContentControl` | section | header |  | Header text above content |
 | `Hyperlink` | link | label, destination |  |  |
 | `HyperlinkButton` | button | label | variant: "hyperlink" | Link-styled button |
@@ -244,13 +277,17 @@ the [Role catalogue](../rendering/roles.md).
 | `NavigationViewItem` | navitem | label |  | NavigationViewItem("Home", icon: "Home", badge: 3) · .selected() |
 | `NavigationViewItemHeader` | text | content |  |  |
 | `NavigationViewItemSeparator` | divider |  |  |  |
+| `NewTabButton` | button | label | systemImage: "plus" | The + after the title-bar tabs |
+| `NotificationArea` | hstack |  |  | The tray at the taskbar's right: TrayIcon… Clock |
 | `NumberBox` | textfield | header | kind: "number", trailingIcon: "chevron.up.down" | NumberBox("Quantity", text: "3") · .spinButtonPlacementMode(.inline / .compact) |
 | `PasswordBox` | textfield | header | kind: "password", reveal: true | PasswordBox("Password", text: "secret") |
 | `PathIcon` | icon | name |  |  |
 | `PersonPicture` | avatar | name |  | PersonPicture("Ana Diaz", image:, initials:, badge:, size: .small/.large) |
+| `PinnedApp` | label | title |  | A pinned app, its icon over its name: PinnedApp("Edge", systemImage: "edge") |
 | `PipsPager` | pagination |  | variant: "pips" | PipsPager(count: 5, page: 2) |
 | `Pivot` | tabs |  | placement: "top", variant: "pivot" | Pivot { PivotItem("All") { … } } |
 | `PivotItem` | tab | label |  |  |
+| `PowerButton` | button | label | systemImage: "power" | Power at the Start menu's foot |
 | `ProgressBar` | progress | label |  | ProgressBar(value: 0.6) — no value = indeterminate; .state(.paused / .error) |
 | `ProgressRing` | progress | label | variant: "ring" | ProgressRing() indeterminate, or value: 0.7 |
 | `RadioButton` | radio | label |  | RadioButton("Small", checked: true) |
@@ -258,6 +295,7 @@ the [Role catalogue](../rendering/roles.md).
 | `RadioMenuFlyoutItem` | menuitem | label | checked: false | checked: true |
 | `RangeSelector` | slider | label |  | Community Toolkit: value: [20, 80] |
 | `RatingControl` | rating | value |  | RatingControl(3.5, max: 5, label:) |
+| `RecommendedItem` | listitem | title |  | A recommended file or app: RecommendedItem("Budget 2027.xlsx", subtitle: "Yesterday at 6:40 PM", systemImage: "excel.file") |
 | `RelativePanel` | zstack |  |  |  |
 | `RepeatButton` | button | label | variant: "standard" |  |
 | `RichEditBox` | textfield | header | kind: "multiline" | Multi-line rich text editor (rows:) |
@@ -273,9 +311,20 @@ the [Role catalogue](../rendering/roles.md).
 | `SplitButton` | button | label | split: true, variant: "standard" | Primary part + chevron part |
 | `SplitView` | split |  |  | SplitView { pane } content: { … } |
 | `StackPanel` | vstack |  | alignment: "stretch" | StackPanel(spacing: 8, orientation: .horizontal) { … } — children stretch across, controls keep their width (alignment: .leading to opt out) |
+| `StartButton` | button | label | label: "Start", systemImage: "start" | Start with the Windows 11 logo (ADR-16.D1); .selected() while the Start menu is open |
+| `StartMenu` | card |  |  | The Start menu: StartMenu { StartSearch() StartSection("Pinned") { PinnedApp… } StartSection("Recommended") { RecommendedItem… } StartMenuFooter { UserButton PowerButton } } |
+| `StartMenuFooter` | hstack |  |  | The Start menu's foot: UserButton, Spacer(), PowerButton() |
+| `StartSearch` | textfield | placeholder | kind: "search", placeholder: "Search for apps, settings, and documents" | The Start menu's search box |
+| `StartSection` | card | title |  | A section of the Start menu, its title above its apps or files |
+| `StatusBar` | hstack |  |  | A window's status line: StatusBar { TextBlock("6 items") } |
 | `SymbolIcon` | icon | name |  | SymbolIcon("Accept") — Symbol enum name |
 | `TabView` | tabs |  | placement: "top", variant: "document" | TabView(selection:) { TabViewItem("Doc.txt", icon:) { … } } — tabs with close buttons and “+” |
 | `TabViewItem` | tab | label |  |  |
+| `Taskbar` | hstack |  |  | The 48 px taskbar: WidgetsButton at the left, TaskbarApps centred, NotificationArea at the right |
+| `TaskbarApps` | hstack |  |  | The centred group: StartButton, TaskbarSearch, TaskbarPin… TaskbarButton… |
+| `TaskbarButton` | button | label |  | A running app's taskbar button, its icon over the indicator; the label is the window's title; .selected() for the active window (the longer accent indicator) |
+| `TaskbarPin` | button | label |  | A pinned app with no window open: its icon only |
+| `TaskbarSearch` | textfield | placeholder | kind: "search", placeholder: "Search" | The taskbar's search box |
 | `TeachingTip` | tooltip | title | placement: "bottom" | TeachingTip("Title", subtitle:, placement: .bottom/.top/.bottomLeft/.bottomRight/.topLeft/.topRight) { target } actions: { Button } |
 | `TextBlock` | text | content |  | TextBlock("Hi", style: .titleTextBlockStyle) — Caption, Body, BodyStrong, BodyLarge, Subtitle, Title, TitleLarge, Display |
 | `TextBox` | textfield | header |  | TextBox("Name", text:, placeholder:, description:) · .state(.focused) |
@@ -287,13 +336,20 @@ the [Role catalogue](../rendering/roles.md).
 | `ToggleSwitch` | toggle | label | offText: "Off", onText: "On" | ToggleSwitch("Wi-Fi", isOn: true, onText:, offText:) — label is the Header |
 | `TokenizingTextBox` | textfield | header |  |  |
 | `ToolTip` | tooltip | text |  | ToolTip("Hint") { target } |
+| `TrayIcon` | icon | name |  | A tray icon: TrayIcon("wifi") |
 | `TreeView` | list |  | variant: "tree" | TreeView { TreeViewItem("Docs", icon:, expanded: true) { … } } |
 | `TreeViewItem` | navitem | label |  |  |
 | `TreeViewNode` | navitem | label |  |  |
 | `TwoPaneView` | split |  |  | TwoPaneView { pane1 } content: { pane2 } |
 | `UniformGrid` | grid |  |  | Community Toolkit UniformGrid(columns: n) |
+| `UserButton` | button | label |  | The account at the Start menu's foot: UserButton("Nathan Lee", systemImage: "user.picture") |
 | `Viewbox` | zstack |  |  |  |
 | `WebView2` | placeholder | label | icon: "globe" |  |
+| `WidgetsButton` | listitem | title |  | The weather at the taskbar's left: WidgetsButton("72°F", subtitle: "Sunny", systemImage: "weather") |
+| `Window` | card | title |  | A Windows 11 window drawn inside a Desktop, Mica with an 8 px corner and the minimize, maximize and close buttons: Window("Notepad", systemImage: "windows.notepad") { … } · .variant(.inactive); a window whose first child is WindowTabs holds the tabs in its title bar; .snapped() for a window in a snap layout, without the round corners |
+| `WindowTab` | button | label |  | A title-bar tab with its icon and close button; .selected() for the current one |
+| `WindowTabs` | hstack |  |  | The tabs in a window's title bar (File Explorer, Microsoft Edge): WindowTabs { WindowTab("Home", systemImage: "explorer.home").selected() NewTabButton() } |
+| `WindowsLogo` | icon | name | name: "windowsLogo", variant: "logo" | The Windows 11 logo (ADR-16.D1): four squares in the logo's blues, masked from SVG in the pack stylesheet |
 | `WrapPanel` | hstack |  | wrap: true | Community Toolkit WrapPanel |
 
 <!-- end catalogue: fluent -->
@@ -307,6 +363,7 @@ the [Role catalogue](../rendering/roles.md).
 | `AboutDialog` | dialog | title | variant: "about" | AboutDialog(applicationName:, developerName:, applicationIcon:) { rows } |
 | `ActionBar` | toolbar |  | variant: "actionbar" | ActionBar { start … Spacer() … end } — bottom bar |
 | `ActionRow` | listitem | title |  | ActionRow("Title", subtitle:, icon:, chevron: true) { suffix widgets } |
+| `ActivitiesButton` | button | label | label: "Activities", variant: "activities" | The workspace dots at the left of the TopBar, the current workspace's as a pill; .selected() in the overview |
 | `AlertDialog` | dialog | title | variant: "alert" | AlertDialog("Delete Notes?", body:, responses: ["Cancel", "Delete"], defaultResponse: "Delete", destructive: "Delete") |
 | `ApplicationWindow` | vstack |  | alignment: "stretch", spacing: 0 | Adw.ApplicationWindow — the window content; put a ToolbarView or a split view inside |
 | `Avatar` | avatar | name |  | Avatar("Ana Lima", size: .large, image:) — Adwaita gradient colours |
@@ -330,16 +387,22 @@ the [Role catalogue](../rendering/roles.md).
 | `ColumnView` | table |  |  | ColumnView(columns: ["Name", "Size"], rows: [[…]]) — Gtk.ColumnView data table |
 | `ColumnViewColumn` | tablecolumn | title |  |  |
 | `ComboRow` | listitem | title | chevron: true | ComboRow("Title", subtitle:, selected: "Current value") |
+| `Dash` | hstack |  |  | The dash at the bottom of the overview: Dash { DashItem…; ShowAppsButton() } |
+| `DashItem` | button | label | variant: "pinned" | An application in the Dash, its icon alone: DashItem("Files", icon: "gnome.files") · .variant(.running) adds the dot |
 | `Dialog` | dialog | title |  | Adw.Dialog("Title") { ToolbarView … } |
 | `DropDown` | select | label |  | DropDown(model: ["A", "B"], selected: "A", open:) |
 | `EditableLabel` | textfield | text |  |  |
+| `EditorText` | text | content |  | The text of Text Editor in the monospace font, its line breaks kept, the cursor at its end |
 | `Entry` | textfield | placeholder |  | Entry("Placeholder", text:, icon:) · .state(.focused / .error) |
 | `EntryRow` | textfield | title |  | EntryRow("Title", text:) — the title floats above the text |
 | `ExpanderRow` | accordion | title |  | ExpanderRow("Title", subtitle:, expanded: true) { nested rows } |
 | `FlowBox` | grid |  | columns: 4 | FlowBox(columns: 5) { FlowBoxChild … } |
 | `FlowBoxChild` | vstack |  |  |  |
+| `FolderGrid` | grid |  | columns: 4 | The icon view of Files: FolderGrid(columns: 4) { FolderIcon… } |
+| `FolderIcon` | label | title | icon: "gnome.folder" | A folder of Files, its icon over its name: FolderIcon("Music", icon: "gnome.folder.music") |
 | `FontDialogButton` | button | label | variant: "font" |  |
 | `Frame` | card | title |  | Gtk.Frame — a bordered box |
+| `GnomeLogo` | icon |  | name: "gnome.logo" | The GNOME foot, drawn in the pack's own files; also Image(systemName: "gnome"). Today's GNOME Shell shows it on neither the desktop nor the overview |
 | `GridView` | grid |  | columns: 5 | GridView(columns: 6) { … } — Nautilus-style icon grid |
 | `HeaderBar` | appbar | title | kind: "window" | HeaderBar("Title", subtitle:, start: { … }, titleWidget: { ViewSwitcher }) { end widgets } — draws the window close button; showEndTitleButtons: false for inner panes |
 | `InlineViewSwitcher` | segmented | items |  | Adw.InlineViewSwitcher (1.7) — items:, selection: |
@@ -349,15 +412,24 @@ the [Role catalogue](../rendering/roles.md).
 | `ListBox` | list |  |  | ListBox { rows } · .variant(.boxedList / .navigationSidebar / .richList) |
 | `ListBoxRow` | listitem | title |  |  |
 | `ListView` | list |  |  |  |
+| `LocationBar` | label | title | icon: "gnome.symbol.home" | The location in the header bar of Files 48, with its menu's three dots: LocationBar("Home") |
 | `MenuButton` | menu | label |  | MenuButton(icon: "open-menu", open: true) { MenuItem … } |
 | `MenuItem` | menuitem | label |  | MenuItem("Preferences", shortcut: "Ctrl+,", checked:) |
 | `MessageDialog` | dialog | title | variant: "alert" |  |
+| `MiniCalendar` | calendar |  |  | The month in the sidebar of GNOME Calendar: MiniCalendar(selection: "2026-11-23", firstWeekday: 1) |
+| `MonthDay` | card | title |  | A day of a MonthView with its MonthEvent…: MonthDay("23").variant(.today) |
+| `MonthEvent` | listitem | title, detail | variant: "blue" | An event in its calendar's colour: MonthEvent("Design review", "14:20").variant(.green) |
+| `MonthTitle` | listitem | title, detail |  | The month and, at the right, the year over a MonthView: MonthTitle("November", "2026") |
+| `MonthView` | grid |  | columns: 7 | The month view of GNOME Calendar: MonthView { MonthDay("1") { MonthEvent… } … } |
+| `MonthWeekdays` | hstack |  | spacing: 0 | The weekdays' names over a MonthView |
 | `NavigationPage` | vstack | title | alignment: "stretch", spacing: 0 | NavigationPage("Title") { ToolbarView { … } } |
 | `NavigationSidebar` | sidebar | title |  | ListBox.navigation-sidebar — NavigationSidebar(selection:) { SidebarItem("Wi-Fi", icon:) … } |
 | `NavigationSplitView` | split |  |  | NavigationSplitView { sidebar page } content: { content page } |
 | `NavigationView` | vstack |  | alignment: "stretch", spacing: 0 | Navigation stack — shows its (top) page |
 | `Overlay` | zstack |  |  |  |
 | `OverlaySplitView` | split |  |  | OverlaySplitView { sidebar } content: { … } |
+| `Overview` | vstack |  | spacing: 0 | The Activities overview: Overview { OverviewSearch(); Workspaces { Workspace { … }; Workspace() }; Dash { … } } |
+| `OverviewSearch` | label | title | icon: "gnome.symbol.search", title: "Type to search" | The search entry at the top of the overview |
 | `Paned` | split |  |  | Paned { start } content: { end } |
 | `PasswordEntry` | textfield | placeholder | kind: "password", reveal: true |  |
 | `PasswordEntryRow` | textfield | title | kind: "password", reveal: true | PasswordEntryRow("Password", text:) |
@@ -369,6 +441,7 @@ the [Role catalogue](../rendering/roles.md).
 | `PreferencesGroup` | section | title |  | PreferencesGroup("Title", description:) { rows } headerSuffix: { Button } |
 | `PreferencesPage` | form | title |  | PreferencesPage { PreferencesGroup … } — clamped, scrolling page of groups |
 | `PreferencesWindow` | vstack |  | alignment: "stretch", spacing: 0 | Preferences window (deprecated; use PreferencesDialog) |
+| `PreviewIcon` | icon | name |  | The application's icon over the lower edge of its window in the overview: PreviewIcon("gnome.files").position(x:y:) |
 | `ProgressBar` | progress | label |  | ProgressBar(fraction: 0.6, showText:) — none = pulsing |
 | `RadioButton` | radio | label |  | CheckButton in a group — RadioButton("Label", active: true) |
 | `Revealer` | group |  |  |  |
@@ -377,7 +450,10 @@ the [Role catalogue](../rendering/roles.md).
 | `SearchBar` | toolbar |  | variant: "searchbar" | SearchBar { SearchEntry(…) } — revealed under the HeaderBar |
 | `SearchEntry` | textfield | placeholder | kind: "search" | SearchEntry("Search", text:) |
 | `Separator` | divider |  |  |  |
+| `Shell` | vstack |  | alignment: "stretch", spacing: 0 | The GNOME Shell screen: Shell { TopBar { … }; Workspace { ShellWindow… } } for the desktop, Shell { TopBar { … }; Overview { … } } for the Activities overview |
+| `ShellWindow` | vstack |  | alignment: "stretch", spacing: 0 | An application's window on a Workspace: ShellWindow { ToolbarView { HeaderBar… } }.frame(width:height:).position(x:y:) · .variant(.backdrop) for a window without the focus |
 | `ShortcutLabel` | kbd | keys |  | ShortcutLabel(["Ctrl", "S"]) |
+| `ShowAppsButton` | button | label | icon: "gnome.symbol.apps", label: "Show Apps", variant: "apps" | The nine dots at the end of the Dash |
 | `SidebarItem` | navitem | label |  | SidebarItem("Wi-Fi", icon: "network-wireless", badge:) · .selected() |
 | `SourceView` | code | code |  | GtkSourceView 5 — SourceView("…", language: "python", lineNumbers:, highlight:) |
 | `SpinButton` | stepper | label |  | SpinButton(value: 4) |
@@ -391,6 +467,7 @@ the [Role catalogue](../rendering/roles.md).
 | `Statusbar` | toolbar |  | variant: "statusbar" |  |
 | `Switch` | toggle | label |  | Switch(active: true) |
 | `SwitchRow` | toggle | title |  | SwitchRow("Title", subtitle:, active: true) |
+| `SystemStatus` | hstack |  |  | The status icons at the right of the TopBar: SystemStatus { Image(systemName: "gnome.symbol.volume") … } |
 | `TabBar` | tabs | items | placement: "top", variant: "tabview" | TabBar(items: ["a.txt", "b.txt"], selection:) |
 | `TabPage` | tab | title |  | TabPage("Title", icon:, badge:) { … } |
 | `TabView` | tabs |  | placement: "top", variant: "tabview" | TabView(selection:) { TabPage("notes.md") { … } } — Adw tab bar + pages |
@@ -400,6 +477,8 @@ the [Role catalogue](../rendering/roles.md).
 | `ToggleButton` | button | label |  | ToggleButton("Bold", active: true) |
 | `ToggleGroup` | segmented | items |  | Adw.ToggleGroup (1.7) — items:, selection: |
 | `ToolbarView` | vstack |  | alignment: "stretch", spacing: 0 | ToolbarView { HeaderBar(…); content; bottom bar } — content between the bars fills the space |
+| `TopBar` | hstack |  |  | The black bar along the top of the screen, part of the overview's background there: TopBar { ActivitiesButton(); TopBarClock(…); SystemStatus { … } } |
+| `TopBarClock` | listitem | title, detail |  | The date and time in the middle of the TopBar: TopBarClock("Nov 23", "5:30 PM") |
 | `TreeExpander` | treeitem | label |  |  |
 | `TreeListView` | tree |  |  |  |
 | `ViewStack` | tabs |  | variant: "stack" | ViewStack(selection:) { ViewStackPage("Albums", icon:) { … } } — the selected page only |
@@ -410,6 +489,8 @@ the [Role catalogue](../rendering/roles.md).
 | `Viewport` | group |  |  |  |
 | `Window` | vstack |  | alignment: "stretch", spacing: 0 | Adw.Window / Gtk.Window |
 | `WindowTitle` | listitem | title, subtitle |  | WindowTitle("Document", "~/Notes") — title + subtitle for a HeaderBar titleWidget |
+| `Workspace` | canvas |  |  | A workspace with the wallpaper; ShellWindow… and PreviewIcon… placed with .position(x:y:). In a Shell it fills the screen under the TopBar |
+| `Workspaces` | hstack |  |  | The workspaces of the overview: the first in the middle at three quarters of its size, the next at the right edge |
 | `WrapBox` | hstack |  | spacing: 6, wrap: true | Adw.WrapBox (1.7) — wraps children onto lines |
 
 <!-- end catalogue: gtk -->
@@ -618,6 +699,7 @@ the [Role catalogue](../rendering/roles.md).
 | `ApplicationWindow` | hstack |  | alignment: "top" | Kirigami.ApplicationWindow { GlobalDrawer { … } PageRow { Page… } } — drawer and page stack side by side, filling the window |
 | `Avatar` | avatar | name |  | Kirigami.Avatar("Ana Diaz", image:, size: .small/.large) |
 | `Breadcrumb` | breadcrumb | items |  | Dolphin's location bar (KUrlNavigator) in breadcrumb mode: Breadcrumb(["Home", "Documents", "Taxes"]) |
+| `BreezeWindow` | vstack |  | alignment: "stretch", spacing: 0 | An application's window on a PlasmaDesktop: BreezeWindow { WindowDecoration(…); ToolBar { … }; … }.frame(width:height:).position(x:y:) · .variant(.inactive) for a window without the focus |
 | `BusyIndicator` | progress | label | variant: "spinner" | BusyIndicator() — the spinning process-working icon |
 | `Button` | button | label | variant: "normal" | Button("Apply", icon: "dialog-ok-apply") · highlighted: true for the default button · flat: true · checked: true |
 | `ButtonGroup` | radiogroup | label |  | ButtonGroup(items: ["A", "B"], selection: "A") — exclusive radio buttons |
@@ -630,12 +712,20 @@ the [Role catalogue](../rendering/roles.md).
 | `ComboBox` | select | label |  | ComboBox(items: ["Icons", "Details"], selection: "Icons", open: true) — label: is the FormLayout label |
 | `ContextDrawer` | sidebar | title | variant: "context" | Kirigami.ContextDrawer("Actions") { … } — page-specific actions on the right |
 | `ContextualHelpButton` | button | label | icon: "help-contents", iconOnly: true, variant: "tool" | Kirigami.ContextualHelpButton — a (?) tool button |
+| `DesktopFile` | label | title | icon: "kde.folder" | An icon on the desktop with its name: DesktopFile("Trash", icon: "kde.trash").position(x:y:) |
 | `DetailsView` | table |  | variant: "details" | Dolphin's details view: DetailsView(columns: ["Name", "Size", "Modified"], rows: …, selection: [0]) |
 | `Dial` | progress | value | variant: "gauge" | QQC2 Dial(value:) |
 | `Dialog` | dialog | title | closable: true | Kirigami.Dialog("Title", buttons: ["OK", "Cancel"], primary: "OK") { content } |
 | `DockWidget` | card | title | variant: "dock" | QDockWidget / Kate tool view: a titled panel (Dolphin Information, Kate Projects…) |
+| `DocumentPath` | text | content |  | The path over Kate's text: DocumentPath("trips/ridge_hike.py") |
 | `DrawerAction` | navitem | label |  | An action in a GlobalDrawer: DrawerAction("Inbox", icon:, badge:) · .selected() |
+| `FavoriteFolders` | text | content | content: "Drop your favorite folders here\u2026" | KMail's empty box of favourite folders |
 | `FlexColumn` | vstack |  | alignment: "stretch" | Kirigami.FlexColumn — a centred column of limited width |
+| `FloatingPanel` | hstack |  | spacing: 0 | Plasma 6's floating panel along the bottom of a PlasmaDesktop: FloatingPanel { KickoffButton(); TaskButton…; Spacer(); SystemTray { … }; PanelClock(…); ShowDesktopButton() } |
+| `FolderItem` | label | title | icon: "kde.folder" | A folder or file of Dolphin, its icon over its name: FolderItem("Music", icon: "kde.folder.music") |
+| `FolderListHeader` | label | title | title: "Name" | The heading of KMail's folder tree: FolderListHeader("Name") |
+| `FolderSummary` | text | content |  | Dolphin's small status bar in the lower left corner of the view: FolderSummary("8 folders") |
+| `FolderView` | grid |  | columns: 3 | Dolphin's icons view: FolderView(columns: 3) { FolderItem… } |
 | `FormButtonDelegate` | listitem | title | chevron: true | FormButtonDelegate("About", icon:, description:) |
 | `FormCard` | card | title | variant: "formcard" | Kirigami Addons FormCard { FormTextDelegate … } |
 | `FormCardPage` | navstack | title | titleDisplayMode: "inline" | Kirigami Addons FormCardPage("Settings") { FormHeader … FormCard { … } } |
@@ -662,11 +752,27 @@ the [Role catalogue](../rendering/roles.md).
 | `KCMCategory` | navitem | label |  | KCMCategory("Appearance", icon:, chevron: true) · .selected() — chevron: a category holding sub-pages |
 | `KCMSidebar` | sidebar | title | variant: "kcm" | System Settings' category sidebar: KCMSidebar { SearchField  KCMCategory… } |
 | `KMessageWidget` | alert | text | type: "information" | KMessageWidget (Qt Widgets): KMessageWidget("Text", type: .warning) |
+| `KdeLogo` | icon |  | name: "kde.logo" | The KDE logo, drawn in the pack's own files; also Image(systemName: "kde.logo") |
+| `Kickoff` | vstack |  | alignment: "stretch", spacing: 0 | The application launcher: Kickoff { KickoffHeader { … }; HStack { KickoffCategories { … }; KickoffGrid { … } }; KickoffFooter { … } }.frame(width: 655, height: 516).position(x:y:) |
+| `KickoffAction` | button | label | variant: "action" | A tab or a session action at the foot of Kickoff: KickoffAction("Shut Down", icon: "kde.symbol.shut.down") |
+| `KickoffButton` | button | label | icon: "plasma.logo", label: "Application Launcher", variant: "kickoff" | The application launcher's button with the Plasma logo, as Plasma ships it: KickoffButton() · .selected() while Kickoff is open · icon: "kde.logo" for the KDE logo |
+| `KickoffCategories` | vstack |  | alignment: "stretch", spacing: 0 | The list at the left of Kickoff: KickoffCategories { KickoffCategory…; Separator(); KickoffCategory… } |
+| `KickoffCategory` | button | label | variant: "category" | A category of applications: KickoffCategory("Office", icon: "kde.symbol.office") · .selected() |
+| `KickoffFooter` | hstack |  | spacing: 0 | The foot of Kickoff: KickoffFooter { KickoffAction("Applications", …).selected(); …; Spacer(); KickoffAction("Sleep", …) … } |
+| `KickoffGrid` | grid |  | columns: 4 | The applications of a category: KickoffGrid(columns: 4) { KickoffItem… } |
+| `KickoffHeader` | hstack |  | spacing: 0 | The top of Kickoff: KickoffHeader { KickoffUser("Nathan"); KickoffSearch(); Image… } |
+| `KickoffItem` | button | label | variant: "app" | An application in Kickoff, its icon over its name: KickoffItem("Dolphin", icon: "kde.dolphin") · .selected() |
+| `KickoffSearch` | label | title | icon: "kde.symbol.search", title: "Search\u2026" | Kickoff's search field |
+| `KickoffUser` | label | title | icon: "kde.user" | The user's picture and name in Kickoff |
 | `LinkButton` | link | label, destination |  | Kirigami.LinkButton("Learn more") |
 | `ListItem` | listitem | title |  | ListItem("Title", subtitle:, icon:, detail:) — Kirigami delegate |
 | `ListSectionHeader` | section | title |  | Kirigami.ListSectionHeader("Today") { rows } |
 | `ListView` | list |  |  | ListView { ItemDelegate… } |
 | `LoadingPlaceholder` | skeleton |  |  | Kirigami.LoadingPlaceholder |
+| `MailBody` | text | content |  | The text of the message, its line breaks kept |
+| `MailFolder` | treeitem | label | icon: "kde.symbol.folder" | A folder of KMail in a TreeView, its unread messages in blue: MailFolder("Inbox", detail: "(3)").variant(.unread) |
+| `MailHeaderRow` | listitem | title, detail | variant: "address" | A header of the message: MailHeaderRow("From:", "Amara Osei <amara@example.org>") · .variant(.plain) without the link's blue |
+| `MailSubject` | text | content |  | The subject over the message KMail shows: MailSubject("Ridge hike") |
 | `MainWindow` | vstack |  | alignment: "stretch" | QMainWindow / KXmlGuiWindow: MenuBar, ToolBar, central widget and StatusBar stacked, filling the window |
 | `Menu` | menu | label |  | Menu { MenuItem("Copy", icon: "edit-copy", shortcut: "Ctrl+C") … } |
 | `MenuBar` | toolbar |  | variant: "menubar" | MenuBar { MenuBarItem("File") … } |
@@ -675,6 +781,7 @@ the [Role catalogue](../rendering/roles.md).
 | `MenuItem` | menuitem | label |  | MenuItem("Paste", icon:, shortcut:, checked:) |
 | `MenuSeparator` | divider |  |  | A separator line in a Menu |
 | `MessageBox` | dialog | title | variant: "messagebox" | KMessageBox("Title", message:, icon: "dialog-warning", buttons: […]) |
+| `MessageRow` | listitem | title, subtitle, detail | icon: "kde.symbol.mail.read" | A message of KMail's list: MessageRow("Subject", "Sender <address>", "Monday 17:12") · .variant(.unread) · .selected() |
 | `NavigationTabBar` | tabs |  | placement: "bottom", variant: "navigation" | Kirigami.NavigationTabBar { NavigationTabButton("Home", icon:) … } — the Plasma Mobile bottom bar |
 | `NavigationTabButton` | tab | label |  | NavigationTabButton("Library", icon: "folder", badge: 3) |
 | `Notification` | toast | message | closable: true, position: "bottomTrailing" | A Plasma notification popup: Notification("Title", body:, icon:) actions: { HStack { Button… } } |
@@ -682,14 +789,19 @@ the [Role catalogue](../rendering/roles.md).
 | `OverlaySheet` | dialog | title | closable: true | Kirigami.OverlaySheet |
 | `Page` | navstack | title | titleDisplayMode: "inline" | Kirigami.Page("Title") { … } — title on the left of the page header; .toolbar { Action… } for page actions |
 | `PageRow` | split |  |  | Kirigami PageRow (pageStack): pages side by side as columns — the first ones 360 px wide, the last fills |
+| `PanelClock` | listitem | title, subtitle |  | The Digital Clock of the panel, the time over the date: PanelClock("17:30", "23 Nov 2026") |
 | `PasswordField` | textfield | placeholder | kind: "password", reveal: true | Kirigami.PasswordField(text: "secret") |
 | `PlaceholderMessage` | emptystate | title | icon: "dialog-information" | Kirigami.PlaceholderMessage("No files", explanation: "…", icon: "folder") { helpfulAction Button } |
 | `PlacesItem` | navitem | label |  | PlacesItem("Home", icon: "user-home") · .selected() |
 | `PlacesPanel` | sidebar | title | variant: "places" | Dolphin's Places panel: PlacesPanel { Section("Places") { PlacesItem… } … } |
+| `PlainMessageBar` | text | content | content: "Plain Message" | The bar down the left of a plain-text message in KMail |
+| `PlasmaDesktop` | canvas |  |  | The Plasma desktop with its wallpaper: PlasmaDesktop { DesktopFile…; BreezeWindow…; Kickoff { … }; FloatingPanel { … } }, all but the panel placed with .position(x:y:) |
+| `PlasmaLogo` | icon |  | name: "plasma.logo" | The Plasma logo in the current text colour, three dots and a chevron; also Image(systemName: "plasma.logo") |
 | `PlasmaPanel` | toolbar |  | variant: "panel" | The Plasma panel (task manager, system tray, clock) — place at the bottom of a desktop mockup |
 | `Plasmoid` | card | title | variant: "plasmoid" | A Plasma applet popup / desktop widget |
 | `ProgressBar` | progress | label |  | ProgressBar(value: 0.6) — no value = indeterminate |
 | `PromptDialog` | dialog | title |  | Kirigami.PromptDialog("Delete file?", subtitle: "…", buttons: ["Delete", "Cancel"], destructive: "Delete") |
+| `QuickSearch` | label | title | icon: "kde.symbol.filter", title: "Search\u2026 <Alt+Q>" | KMail's search field over the message list |
 | `RadioButton` | radio | label |  | RadioButton("Single-click", checked: true) |
 | `RadioDelegate` | radio | label |  | RadioDelegate("Item", checked: true) |
 | `RangeSlider` | slider | label |  | RangeSlider(value: [20, 80]) |
@@ -700,6 +812,7 @@ the [Role catalogue](../rendering/roles.md).
 | `SearchField` | textfield | placeholder | kind: "search", placeholder: "Search\u2026" | Kirigami.SearchField(text:) |
 | `SelectableLabel` | text | content |  | Kirigami.SelectableLabel |
 | `Separator` | divider |  |  | Kirigami.Separator — a 1 px line in the frame colour |
+| `ShowDesktopButton` | button | label | icon: "kde.symbol.desktop", label: "Peek at Desktop", variant: "peek" | The Peek at Desktop button at the end of the panel |
 | `Slider` | slider | label |  | Slider(value: 40, from: 0, to: 100, ticks: 10) |
 | `SpinBox` | textfield | value | kind: "number", trailingIcon: "chevron.up.down" | SpinBox(value: 5, suffix: " px") — up/down arrows on the right |
 | `SplitView` | split |  |  | QQC2 SplitView |
@@ -710,19 +823,23 @@ the [Role catalogue](../rendering/roles.md).
 | `Switch` | toggle | label |  | Switch("Enable", checked: true) — the indicator sits before the text |
 | `SwitchDelegate` | toggle | label |  | SwitchDelegate("Item", checked: true) |
 | `SystemMonitorSensor` | stat | label, value |  | A System Monitor sensor face: SystemMonitorSensor("CPU", "23 %", trend: [...]) |
+| `SystemTray` | hstack |  |  | The status icons of the panel: SystemTray { Image(systemName: "kde.symbol.volume") … } |
 | `TabBar` | tabs |  | placement: "top" | TabBar(selection: "Files") { TabButton("Files") … } |
 | `TabButton` | tab | label |  | TabButton("General", icon:) { content } |
 | `TabWidget` | tabs |  | placement: "top", variant: "document" | QTabWidget / document tabs (Kate, Konsole): TabWidget { TabButton("main.cpp") { … } } |
 | `TableView` | table |  |  | QTableView / TableView(columns: [...], rows: [[...]], selection: [1]) |
+| `TaskButton` | button | label | variant: "pinned" | An application in the panel's Icons-Only Task Manager: TaskButton("Dolphin", icon: "kde.dolphin") · .variant(.running) · .variant(.active) for the window with the focus |
 | `TextArea` | textfield | text | kind: "multiline" | TextArea(text:, rows: 4) |
 | `TextField` | textfield | placeholder |  | TextField("Placeholder", text:, label:) — label: is the FormLayout label |
 | `ToolBar` | toolbar |  |  | ToolBar { ToolButton… } — the main window toolbar, merged with the title bar in Plasma 6 |
 | `ToolButton` | button | label | variant: "tool" | ToolButton("Split", icon: "view-split-left-right") — flat until hovered; checked: true |
 | `ToolTip` | tooltip | text |  | ToolTip("Hint") { target } |
+| `ToolViewBar` | vstack |  |  | The buttons of Kate's tool views down the left edge: ToolViewBar { Image(systemName: "kde.symbol.documents") … } |
 | `TreeView` | tree |  |  | QTreeView / TreeView { TreeViewItem("src", folder: true) { … } } |
 | `TreeViewItem` | treeitem | label |  | TreeViewItem("main.cpp", icon:, expanded:, selected:) |
 | `UrlButton` | link | label, destination |  | Kirigami.UrlButton("kde.org") |
 | `UrlNavigator` | breadcrumb | items |  | KUrlNavigator — same as Breadcrumb |
+| `WindowDecoration` | label | title |  | The title bar of a BreezeWindow with its icon, title and the minimize, maximize and close buttons: WindowDecoration("Home — Dolphin", icon: "kde.dolphin") |
 
 <!-- end catalogue: kde-plasma -->
 
@@ -2217,8 +2334,13 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `ActionSheet` | dialog | title | variant: "action-sheet" | Deprecated action sheet |
-| `Alert` | dialog | title | variant: "alert" | Alert("Delete?", message: "…") { Button("Cancel", role: .cancel) … } — prefer .alert(…) |
+| `AddressField` | hstack |  |  | Safari's address field, a glass capsule: AddressField { Image(systemName: "lock.fill") Text("example.com") } |
+| `Alert` | dialog | title | variant: "alert" | Alert("Delete?", message: "…") { Button("Cancel", role: .cancel); Button("Delete", role: .destructive) } — iOS 26 glass card; the Button children (or actions:) are capsule actions, side by side for two, stacked for more · prefer .alert(…) |
 | `AnyView` | group |  |  | Type-erased wrapper |
+| `AppIcon` | label | title |  | An app on the home screen, its icon over its name: AppIcon("Mail", systemImage: "apple.mail").badge(2) |
+| `AppMenu` | menu | label | caret: false | The menu named after the frontmost app, in bold: AppMenu("Finder") |
+| `AppleLogo` | icon | name | name: "apple.logo", variant: "logo" | The Apple logo (ADR-16.D1), the pack's glyph appleLogo in the text colour; also Image(systemName: "apple.logo") |
+| `AppleMenu` | menu |  | caret: false, icon: "apple.logo" | The Apple menu, the Apple logo at the far left of the menu bar (ADR-16.D1); open: true shows its items |
 | `AreaMark` | chart |  | kind: "area" | An area chart: AreaMark(values: [..], labels: [..]) |
 | `AsyncImage` | image | url |  | AsyncImage(url: "photo.jpg") |
 | `BarMark` | chart |  | kind: "bar" | A bar chart: BarMark(values: [..], labels: [..]) |
@@ -2227,22 +2349,36 @@ the [Role catalogue](../rendering/roles.md).
 | `Card` | card | title |  | Not SwiftUI: a rounded content tile like GroupBox |
 | `Chart` | chart |  |  | Swift Charts: Chart(kind: .bar/.line/.area/.pie/.donut, values: [..], labels: [..]) or series: [[..], [..]] |
 | `ColorPicker` | labeled | label |  | ColorPicker("Tint", selection: .blue) — label with the rainbow colour well |
+| `CommandGroup` | group |  |  | CommandGroup(replacing:/before:/after: .newItem/.saveItem/.pasteboard/…) { Button … } inside .commands { … } — edits a standard menu of the macOS menu bar at that placement |
+| `CommandMenu` | menu | label |  | CommandMenu("Format") { Button("Bold").keyboardShortcut("b"); Divider(); Toggle("Show Ruler", isOn: true) } inside .commands { … } — a menu of the macOS menu bar (render option menubar), added before Window; .open() draws it open |
+| `Complication` | card | title | variant: "circular" | A complication of a WatchFace or a widget of a SmartStack, in its family: .circular (default; the title small under the content), .rectangular (the title in the accent colour over the content), .corner, .inline (one line of text); on the watch, a Gauge in it is drawn as watchOS draws it: .gaugeStyle(.accessoryCircular) an open arc with a marker, .accessoryCircularCapacity a closed ring, .accessoryLinearCapacity a bar (in a .corner one, an arc along the dial), in its .tint(…) or .tint(Gradient(colors: […])): Complication("UV") { Text("3") } |
 | `ConcentricRectangle` | shape |  | shape: "rounded" | iOS 26 concentric shape |
-| `ConfirmationDialog` | dialog | title | variant: "action-sheet" | Action sheet; prefer .confirmationDialog(…) |
+| `ConfirmationDialog` | dialog | title | variant: "action-sheet" | ConfirmationDialog("Discard?", message: "…") { Button("Discard", role: .destructive); Button("Cancel", role: .cancel) } — action sheet on iPhone, alert-style on iPad and Mac · prefer .confirmationDialog(…) |
 | `ContainerRelativeShape` | shape |  | shape: "rounded" |  |
 | `ContentUnavailableView` | dialog | title | inline: true, variant: "unavailable" | ContentUnavailableView("No Mail", systemImage: "tray", description: Text("…")) { actions }  |
-| `ControlGroup` | toolbar |  | variant: "group" | ControlGroup { Button … } — joined capsule of buttons |
-| `DatePicker` | datepicker | label |  | DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar |
+| `ControlGroup` | toolbar | label | variant: "automatic" | ControlGroup { Button … } — joined capsule of buttons |
+| `DatePicker` | datepicker | label | variant: "automatic" | DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar |
+| `Desktop` | canvas |  |  | The macOS desktop over its wallpaper, drawn in the stylesheet (never the picture). MenuBar first, then windows, icons and the Dock placed with .position(x:y:) |
+| `DesktopIcon` | label | title |  | A disk, folder or file on the desktop: DesktopIcon("Field Drive", systemImage: "apple.external.disk") |
 | `DisclosureGroup` | accordion | title |  | DisclosureGroup("Advanced", isExpanded: true) { … } |
+| `Dock` | hstack |  |  | The Dock: DockItem…, a DockSeparator, then folders and the Trash |
+| `DockItem` | button | label | variant: "dock" | An icon in the Dock: DockItem("Mail", systemImage: "apple.mail"); .running() adds the dot under it |
+| `DockSeparator` | divider |  |  | The line between the apps and the folders in the Dock |
 | `EditButton` | button | label | label: "Edit" | Toggles a list's edit mode — plain accent text |
 | `EmptyView` | group |  |  | Renders nothing |
-| `Form` | form |  | variant: "grouped" | Form { Section { TextField … Toggle … } } — inset-grouped rows |
-| `Gauge` | progress | value | variant: "accessoryCircular" | Gauge(value: 0.7, label: { Text("BPM") }, currentValueLabel: { Text("72") }) · .gaugeStyle(…) |
+| `FileIcon` | label | title |  | A file or folder in a Finder window, its icon over its name; .selected() |
+| `Form` | form |  | variant: "automatic" | Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows on iPhone and iPad, columns on the Mac · .formStyle(.grouped/.columns) |
+| `Gauge` | progress | value | variant: "automatic" | Gauge(value: 0.7, label: { Text("BPM") }, currentValueLabel: { Text("72") }) · .gaugeStyle(…) |
 | `GeometryReader` | vstack |  |  | Transparent container (stacked) |
 | `GlassEffectContainer` | hstack |  |  | iOS 26: groups glass shapes; renders as an HStack |
 | `GroupBox` | card | title |  | GroupBox("Activity") { … } — rounded secondary-background box |
 | `HSplitView` | hstack |  |  | macOS horizontal split |
 | `HelpLink` | button |  | iconOnly: true, systemImage: "questionmark", variant: "help" | macOS round help (?) button |
+| `HomeDock` | hstack |  |  | The glass Dock of the home screen: AppIcon… without their names |
+| `HomeGrid` | hstack |  |  | The home screen's app icons in rows of four on iPhone and six on iPad |
+| `HomeScreen` | vstack |  |  | The iPhone or iPad home screen; the wallpaper runs behind the status bar: HomeScreen { HomeWidget… HomeGrid { AppIcon… } HomeSearch() HomeDock { AppIcon… } } |
+| `HomeSearch` | button | label | label: "Search", systemImage: "magnifyingglass" | The Search capsule above the Dock on iPhone |
+| `HomeWidget` | card | title |  | A widget on the home screen, its app's name below: HomeWidget("Weather") { … }.variant(.weather) |
 | `Image` | image | name |  | Image("asset.png") or Image(systemName: "star.fill") |
 | `Inspector` | card | title |  | Inline inspector panel content (prefer the .inspector modifier) |
 | `Label` | label | title |  | Label("Inbox", systemImage: "tray"); .labelStyle(.iconOnly/.titleOnly/.titleAndIcon) |
@@ -2252,17 +2388,23 @@ the [Role catalogue](../rendering/roles.md).
 | `List` | list |  | variant: "insetGrouped" | List { Section("…") { … } } — inset-grouped by default; .listStyle(.plain/.sidebar/.grouped) |
 | `Map` | placeholder | label | systemImage: "mappin" | MapKit map placeholder (streets, park, water, pin) |
 | `Menu` | menu | label |  | Menu("Sort", systemImage:) { Button … } · open: true shows the glass menu |
+| `MenuBar` | hstack |  |  | The macOS menu bar inside a Desktop: AppleMenu(), AppMenu("Finder"), MenuBarMenu("File")…, Spacer(), MenuBarExtra("wifi")…, MenuBarClock("Mon Nov 23 9:41 AM") |
+| `MenuBarClock` | text | content |  | The date and time at the right end of the menu bar |
+| `MenuBarExtra` | icon | name |  | A status item at the right of the menu bar: MenuBarExtra("wifi") |
+| `MenuBarMenu` | menu | label | caret: false | A menu of the menu bar: MenuBarMenu("File"); open: true shows its items |
 | `MultiDatePicker` | calendar | label |  | MultiDatePicker("Dates", selection:) — calendar with several marked days (events:) |
 | `NavigationLink` | listitem | title | chevron: true | NavigationLink("General", systemImage: "gear", iconColor: .gray) — row with chevron |
-| `NavigationSplitView` | split |  |  | NavigationSplitView { sidebar } content: { … } detail: { … } |
+| `NavigationSplitView` | split |  |  | NavigationSplitView { sidebar } content: { … } detail: { … } — or unlabelled children (first sidebar, last detail); each column's .navigationTitle is its title |
 | `NavigationStack` | navstack |  |  | NavigationStack { … .navigationTitle("Title") .toolbar { … } } · back: "Settings" shows the glass back button |
 | `NavigationView` | navstack |  |  | Deprecated alias of NavigationStack |
+| `Ornament` | hstack |  | variant: "bottom" | A visionOS ornament: controls on glass in a capsule floating at an edge of the window, .bottom (default) overlapping its bottom edge, .top its top edge, .leading and .trailing outside its sides; elsewhere a glass capsule in the flow: Ornament { Button(…)… }.variant(.bottom) |
 | `OutlineGroup` | accordion | title |  | Hierarchical rows; written here as a DisclosureGroup-like node: OutlineGroup("Folder", isExpanded: true) { … } |
 | `PasteButton` | button | label | label: "Paste", systemImage: "doc.on.clipboard", variant: "bordered" | System paste button (bordered capsule) |
 | `PhotosPicker` | button | label | label: "Select Photos", systemImage: "photo" | PhotosPicker("Select Photos", selection:) — opens the photo picker |
 | `Picker` | select | label | variant: "menu" | Picker("Sort", selection: "Date") { Text("Date") … } · .pickerStyle(.segmented/.inline/.navigationLink) |
 | `PointMark` | chart |  | kind: "line" | A point/line chart: PointMark(values: [..]) |
-| `Popover` | dialog | title | variant: "popover" | Popover bubble; prefer .popover(isPresented:) |
+| `Popover` | dialog | title | variant: "popover" | Popover("Filters") { … } — glass bubble with an arrow; alone it points at a placeholder button · prefer .popover(isPresented:) |
+| `PosterCard` | card | title | variant: "poster" | A tvOS poster lockup: drawn artwork (the content, layered over a gradient in the tint colour; never a photograph) with its title and subtitle under it; .poster (default) is 2:3, .landscape 16:9; .focused() raises and enlarges it with its shadow on the TV: PosterCard("Harbour Lights", subtitle: "2026") { Image(systemName: "moon") }.tint(.indigo) |
 | `ProgressView` | progress | label |  | ProgressView() spinner, or ProgressView("Uploading", value: 0.4) |
 | `RealityView` | placeholder | label | systemImage: "cube" | RealityKit view placeholder |
 | `RenameButton` | button | label | label: "Rename", systemImage: "pencil" | Triggers a rename action |
@@ -2276,13 +2418,15 @@ the [Role catalogue](../rendering/roles.md).
 | `SettingsLink` | button | label | label: "Settings\u2026" | macOS button that opens the Settings window |
 | `ShareLink` | button | label | label: "Share", systemImage: "square.and.arrow.up" | ShareLink(item: url) — share-sheet button |
 | `Sheet` | dialog | title | variant: "sheet" | Bottom sheet; prefer .sheet(isPresented:) { … } |
+| `Shelf` | section | title |  | A tvOS shelf: its title over one row of cards (PosterCard… or any view) that runs on past the screen's trailing edge, as ScrollView(.horizontal) does on the TV; the card marked .focused() is raised and enlarged: Shelf("Up Next") { PosterCard(…)… } |
 | `SignInWithAppleButton` | button | label | label: "Sign in with Apple", variant: "signInWithApple" | AuthenticationServices button — black capsule (white in dark) |
 | `Slider` | slider |  |  | Slider(value: 0.4) { Text("Volume") } minimumValueLabel: { Image(systemName: "speaker") } … |
+| `SmartStack` | vstack |  |  | The watchOS Smart Stack: its widgets (Complication(…).variant(.rectangular) or any view) as rounded platters one below another, under the time: SmartStack { Complication(…)… } |
 | `SpriteView` | placeholder | label | systemImage: "sparkles" | SpriteKit scene placeholder |
 | `Stepper` | stepper | label |  | Stepper("Guests", value: 2) — −/+ capsule |
-| `Tab` | tab | label |  | Tab("Search", systemImage: "magnifyingglass") { … } · .badge(3) |
+| `Tab` | tab | label |  | Tab("Search", systemImage: "magnifyingglass") { … } · .badge(3) — one tab of a TabView; alone, one tab bar item |
 | `TabSection` | section | title |  | A group of Tabs (sidebar-adaptable TabView) |
-| `TabView` | tabs |  | placement: "bottom" | TabView { Tab("Home", systemImage: "house") { … } } — floating Liquid Glass tab bar |
+| `TabView` | tabs |  | placement: "bottom" | TabView { Tab("Home", systemImage: "house") { … } } — floating Liquid Glass tab bar · .tabViewStyle(.page) dots · on the watch, vertical pages (.verticalPage) with their indicator beside the Digital Crown · .sidebarAdaptable sidebar on iPad and Mac |
 | `Table` | table |  |  | Table(columns: ["Name", "Size"], rows: [[…]]) or TableColumn / TableRow children — macOS/iPadOS table |
 | `TableColumn` | tablecolumn | title |  | TableColumn("Name") |
 | `TableRow` | tablerow |  |  | TableRow { Text(…) … } |
@@ -2291,17 +2435,22 @@ the [Role catalogue](../rendering/roles.md).
 | `TextField` | textfield | placeholder |  | TextField("Email", text: $email); plain in a Form, .textFieldStyle(.roundedBorder) elsewhere; axis: .vertical |
 | `TimelineView` | group |  |  | Transparent container |
 | `TipView` | alert | title | closable: true, systemImage: "lightbulb" | TipKit tip: TipView("Favorites", message: "Tap the star…") |
-| `Toggle` | toggle | label |  | Toggle("Wi-Fi", isOn: true) — 51×31 green switch; .toggleStyle(.button/.checkbox) |
+| `Toggle` | toggle | label |  | Toggle("Wi-Fi", isOn: true) — 51×31 green switch; .toggleStyle(.button/.checkbox); on the TV a row reading On or Off, or the words of onText: and offText: |
 | `Toolbar` | toolbar |  |  | Not SwiftUI: an inline bar of controls |
 | `ToolbarItem` | toolbaritem |  |  | ToolbarItem(placement: .topBarTrailing/.topBarLeading/.principal/.bottomBar) { … } |
 | `ToolbarItemGroup` | toolbaritem |  |  | ToolbarItemGroup(placement: .bottomBar) { … } |
 | `ToolbarSpacer` | spacer |  |  | iOS 26: separates toolbar glass groups (.fixed / .flexible) |
+| `TopShelf` | card | title |  | The Top Shelf of the Apple TV Home Screen: drawn artwork (the content, over a gradient in the tint colour) across the top of the screen with the title and subtitle at its bottom leading corner and the page dots; on the TV it runs to the screen's edges, elsewhere it is a wide banner: TopShelf("Harbour Lights", subtitle: "New episodes Fridays") { … } |
 | `UnevenRoundedRectangle` | shape |  | shape: "rounded" |  |
 | `VSplitView` | vstack |  |  | macOS vertical split |
 | `VideoPlayer` | placeholder | label | systemImage: "play" | AVKit video placeholder with play button |
 | `ViewThatFits` | group |  |  | Renders all candidates; keep one child |
+| `VolumeView` | card | title |  | A visionOS volume, drawn as a framed placeholder: a glass box on its baseplate holding the 3D content, its title on the baseplate: VolumeView("Globe") { Image(systemName: "globe") } |
+| `WatchFace` | card | title |  | An Apple Watch face (watchOS): the time large at the top trailing corner, an inline Complication at the top leading corner, rectangular ones below, circular ones in a row at the bottom and corner ones in the corners; black in both appearances; on the watch, .variant(.infograph) draws an analogue dial instead, its hands at the time, with up to four circular complications on the dial and four in the corners: WatchFace("10:09") { Complication(…)… } |
 | `WebView` | placeholder | label | systemImage: "globe" | iOS 26 SwiftUI WebView placeholder |
+| `Window` | card | title |  | A macOS window drawn inside a Desktop, with the traffic lights: Window("Notes") { … } · .variant(.inactive) greys them; a window holding a WindowToolbar shows no title bar of its own, its sidebar a List with .listStyle(.sidebar) |
 | `WindowGroup` | group |  |  | Scene wrapper, accepted so App code pastes |
+| `WindowToolbar` | hstack |  |  | A window's unified toolbar: the title, ControlGroups as glass capsules, an AddressField or a search field |
 
 <!-- end catalogue: swiftui -->
 
@@ -2312,7 +2461,11 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `AlertDialog` | dialog | title | variant: "alert" | AlertDialog(title: "Discard draft?", text: "…", icon: "delete", buttons: ["Cancel", "Discard"]) or confirmButton: { TextButton… } |
+| `AndroidLogo` | icon |  | name: "android.logo" | The Android robot's head, drawn in the pack's own files; also Icon("android") |
+| `AppGrid` | hstack |  |  | The home screen's apps with their names, five to a row |
+| `AppIcon` | label | title |  | An app on the home screen, its round icon over its name: AppIcon("Gmail", icon: "android.gmail") |
 | `AssistChip` | chip | label | variant: "assist" | AssistChip("Add to calendar", leadingIcon: "event") — 32dp, 8dp corners |
+| `AtAGlance` | label | title |  | The date and weather at the top of the home screen: AtAGlance("Mon, Nov 23") |
 | `Badge` | badge | text |  | Badge() — 6dp dot; Badge("12") — 16dp large badge (error colours) |
 | `BadgedBox` | label |  |  | BadgedBox(badge: 3) { Icon("mail") } — badge: true for a dot |
 | `BasicAlertDialog` | dialog | title | variant: "alert" | BasicAlertDialog { custom content } |
@@ -2350,11 +2503,14 @@ the [Role catalogue](../rendering/roles.md).
 | `FilterChip` | chip | label | variant: "filter" | FilterChip("Nature", selected: true) — check icon when selected |
 | `FloatingActionButton` | fab | icon |  | FloatingActionButton("add") — 56dp, 16dp corners, primaryContainer; floats bottom-end (inline: true to place in flow) |
 | `FlowRow` | hstack |  | spacing: 8, wrap: true | FlowRow { … } — wraps its children (chips) |
+| `GoogleApp` | vstack |  | alignment: "stretch", spacing: 0 | The screen of one of Google's apps in their blue colour scheme (.variant(.maps): Maps' teal) in place of the baseline purple: GoogleApp { SearchBar(…); LazyColumn { … }; NavigationBar { … } } |
+| `HomeScreen` | vstack |  |  | The Android home screen (the launcher); the wallpaper runs behind the status bar: HomeScreen { AtAGlance(…); Spacer(); AppGrid { AppIcon… }; Hotseat { AppIcon… }; SearchWidget { … } } |
 | `HorizontalCenteredHeroCarousel` | hstack |  | spacing: 8, variant: "hero" | M3 Expressive hero carousel: one large centred item between two small ones |
 | `HorizontalDivider` | divider |  |  | HorizontalDivider() — 1dp outlineVariant; .variant(.inset) for a 16dp inset |
 | `HorizontalFloatingToolbar` | toolbar |  | variant: "floating" | M3 Expressive floating toolbar: a pill of IconButtons |
 | `HorizontalMultiBrowseCarousel` | hstack |  | spacing: 8, variant: "multiBrowse" | HorizontalMultiBrowseCarousel { Image(…) … } — large, medium and small items with 28dp corners |
 | `HorizontalUncontainedCarousel` | hstack |  | spacing: 8, variant: "uncontained" | HorizontalUncontainedCarousel { Image(…) … } — equal-width items |
+| `Hotseat` | hstack |  |  | The dock at the bottom of the home screen: five AppIcon… without their names |
 | `Icon` | icon | name |  | Icon("favorite") — Material Symbols names (snake_case) map onto built-in glyphs |
 | `IconButton` | button | icon | iconOnly: true, variant: "standard" | IconButton("more_vert") — 40dp touch target, on-surface-variant icon; selected: for toggles |
 | `IconToggleButton` | button | icon | iconOnly: true, variant: "standard" | IconToggleButton("star", selected: true) |
@@ -2371,6 +2527,7 @@ the [Role catalogue](../rendering/roles.md).
 | `ListDetailPaneScaffold` | split |  |  | adaptive list–detail: ListDetailPaneScaffold { listPane; detailPane } (two children) |
 | `ListItem` | listitem | title |  | ListItem(headlineContent: "Ana", supportingContent:, overlineContent:, leadingContent: { Avatar(…) }, trailingContent: { Text("9:41") }) — or title/subtitle/avatar:/icon: |
 | `LoadingIndicator` | progress |  | variant: "circular" | M3 Expressive LoadingIndicator (shown as a spinner) |
+| `MapPlace` | label | title |  | A place on a StreetMap with its name: MapPlace("Café Aurora", icon: "android.place.food").variant(.food) |
 | `MediumFlexibleTopAppBar` | appbar | title | variant: "medium" | M3 Expressive MediumFlexibleTopAppBar(title:, subtitle:) |
 | `MediumFloatingActionButton` | fab | icon | size: "medium" | M3 Expressive 80dp FAB, 20dp corners |
 | `MediumTopAppBar` | appbar | title | variant: "medium" | MediumTopAppBar: 112dp, headlineSmall title below the icons |
@@ -2390,6 +2547,9 @@ the [Role catalogue](../rendering/roles.md).
 | `OutlinedIconButton` | button | icon | iconOnly: true, variant: "outlined" | OutlinedIconButton("share") |
 | `OutlinedSecureTextField` | textfield | label | kind: "password", variant: "outlined" | OutlinedSecureTextField("Password", value:, reveal:) |
 | `OutlinedTextField` | textfield | label | variant: "outlined" | OutlinedTextField("Email", value:, supportingText:, isError:, leadingIcon:, trailingIcon:) |
+| `Overview` | vstack |  |  | The recent apps, over the dimmed home screen: Overview { RecentsRow { RecentsCard… }; OverviewActions { OverviewAction… } } |
+| `OverviewAction` | button | label | variant: "overview" | An action under the recent apps: OverviewAction("Screenshot", icon: "android.symbol.screenshot") |
+| `OverviewActions` | hstack |  |  | The row of actions under the recent apps |
 | `PermanentDrawerSheet` | sidebar |  | variant: "drawer" | a permanent drawer sheet |
 | `PermanentNavigationDrawer` | sidebar |  | variant: "drawer" | PermanentDrawerSheet beside the content (tablets) |
 | `PlainTooltip` | tooltip | text |  | PlainTooltip("Delete") { IconButton("delete") } |
@@ -2397,10 +2557,13 @@ the [Role catalogue](../rendering/roles.md).
 | `PrimaryTabRow` | tabs | items | placement: "top", variant: "primary" | PrimaryTabRow(selectedTabIndex:) { Tab(…) } — content-width indicator, primary colour |
 | `RadioButton` | radio | label |  | RadioButton(selected: true) (label optional) |
 | `RangeSlider` | slider |  |  | RangeSlider(value: [20, 80], in: 0...100) |
+| `RecentsCard` | card | title |  | A running app in the overview, its icon over its screen at two thirds of its size: RecentsCard("Chrome", icon: "android.chrome") { … } |
+| `RecentsRow` | hstack |  |  | The cards of the recent apps from the oldest to the last one, which stands in the middle |
 | `RichTooltip` | tooltip | text | variant: "rich" | RichTooltip("Title", message: "…", actions: { TextButton("Learn more") }) { anchor } |
 | `Scaffold` | vstack |  | alignment: "stretch", spacing: 0 | Scaffold { TopAppBar(…); content; NavigationBar { … } } — fills the screen; FABs float over it |
 | `ScrollableTabRow` | tabs | items | placement: "top", variant: "scrollable" | ScrollableTabRow / PrimaryScrollableTabRow |
 | `SearchBar` | textfield | placeholder | kind: "search", variant: "searchbar" | SearchBar("Search in mail", leadingIcon: "menu", trailingIcon: "account_circle", query:) — 56dp pill |
+| `SearchWidget` | hstack |  |  | The Google search box of the home screen: SearchWidget { Icon("android.google"); Spacer(); Icon("android.voice"); Icon("android.lens") } |
 | `SecondaryTabRow` | tabs | items | placement: "top", variant: "secondary" | SecondaryTabRow(selectedTabIndex:) — full-width 2dp indicator, on-surface text |
 | `SecureTextField` | textfield | label | kind: "password", variant: "filled" | SecureTextField("Password", value:) — masked |
 | `SegmentedButton` | button | label |  | SegmentedButton("Week") inside a SegmentedButtonRow; the row's selection: picks it |
@@ -2410,6 +2573,8 @@ the [Role catalogue](../rendering/roles.md).
 | `Slider` | slider |  |  | Slider(value: 0.4) or (value: 30, in: 0...100, steps: 4, ticks: true) — M3 Expressive bar handle |
 | `SmallFloatingActionButton` | fab | icon | size: "small" | 40dp, 12dp corners |
 | `Snackbar` | toast | message |  | Snackbar("Message archived", action: "Undo") — inverseSurface; inline: true to place in flow |
+| `StreetMap` | canvas |  |  | A drawn street map, in dark too; MapPlace…, StreetName… and controls placed with .position(x:y:) |
+| `StreetName` | text | text |  | A street's name on a StreetMap: StreetName("Harbor Street").rotationEffect(.degrees(-8)) |
 | `SuggestionChip` | chip | label | variant: "suggestion" | SuggestionChip("Sounds good!") |
 | `Surface` | vstack |  | alignment: "stretch", spacing: 0 | Surface(color:, tonalElevation:) { … } — a plain M3 surface; .elevation(1…5) adds tonal elevation |
 | `Switch` | toggle | label |  | Switch(checked: true) — 52×32 track, check icon in the thumb when on (thumbContent) |
@@ -2519,7 +2684,7 @@ the [Role catalogue](../rendering/roles.md).
 | `CheckBox` | checkbox | label, checked |  | A Lisa check box: a small box filled black when chosen |
 | `DefaultButton` | button | label | variant: "default" | The button that Return activates (doubled outline) |
 | `Desktop` | zstack |  | alignment: "topLeading" | The desktop: the patterned area below the menu bar; place windows and icons with .offset(x:y:) |
-| `DesktopIcon` | label | title, kind | kind: "document" | An Office System icon: kind .stationery / .document / .folder / .profile / .clipboard / .trash / .preferences / .calculator / .printer |
+| `DesktopIcon` | label | title, kind | kind: "document" | An Office System icon: kind .stationery / .document / .folder / .profile / .floppy (the Twiggy) / .clipboard / .trash (the Wastebasket) / .preferences / .calculator / .clock / .printer; .state(.open) leaves the white silhouette of an opened object |
 | `Dialog` | dialog | title |  | A dialog box presented over the screen (thick border) |
 | `DialogBox` | card |  | variant: "dialog" | An in-place dialog box with the thick Lisa border |
 | `DocumentWindow` | card | title | variant: "document" | A document window with scroll bars and size control |
@@ -2532,7 +2697,7 @@ the [Role catalogue](../rendering/roles.md).
 | `ListBox` | list |  | kind: "files" | A list of documents in a dialog |
 | `Menu` | menu | label | caret: false | A menu-bar title; Menu("File", open: true) { MenuItem(…) } pulls its menu down |
 | `MenuBar` | toolbar |  |  | The menu bar across the top of the screen; holds Menu elements (one may be open: true) |
-| `MenuItem` | menuitem | label, shortcut |  | A menu command: MenuItem("Quit", shortcut: "⌘Q"); .disabled() greys it |
+| `MenuItem` | menuitem | label, shortcut |  | A menu command: MenuItem("Duplicate", shortcut: "D") draws the Apple key before the letter; checked: true ticks it; .disabled() greys it |
 | `MenuSeparator` | divider |  |  | The dotted line between menu groups |
 | `NoteAlert` | dialog | message | severity: "note", variant: "alert" | Alert with the note symbol |
 | `PatternPalette` | swatches | colors | colors: ["white", "black", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray", "gray"] | Fill patterns; selection: index |
@@ -2562,15 +2727,16 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `Alert` | dialog | message | severity: "note", variant: "alert" | An alert box; severity: .stop / .note / .caution draws the icon |
-| `AppleMenu` | menu |  | caret: false, kind: "apple", label: " " | The leftmost menu, titled with a neutral apple-ish glyph; holds desk accessories |
+| `AppleMenu` | menu |  | caret: false, kind: "apple", label: " " | The leftmost menu, titled with the Apple logo; holds About … and the desk accessories |
 | `Button` | button | label |  | Push button: a round-cornered rectangle; .variant(.default) adds the thick outline |
 | `CalcKey` | button | label | variant: "key" | A calculator key |
+| `CardArrow` | button | kind | iconOnly: true, kind: "right" | HyperCard's arrow button to the previous (.left) or next (.right) card |
 | `CautionAlert` | dialog | message | severity: "caution", variant: "alert" | Alert with the caution icon (a triangle with !) |
 | `CheckBox` | checkbox | label, checked |  | Check box: a square crossed with an X when on |
 | `DefaultButton` | button | label | variant: "default" | The default push button (3-pixel rounded outline; Return activates it) |
 | `DeskAccessory` | card | title | kind: "da", variant: "noGrow" | A small desk-accessory window (Calculator, Note Pad, Alarm Clock …) |
 | `Desktop` | zstack |  | alignment: "topLeading" | The desktop: the patterned area below the menu bar; place windows and icons with .offset(x:y:) |
-| `DesktopIcon` | label | title, kind | kind: "document" | A 32×32 1-bit icon with its name below; kind: .folder/.document/.application/.disk/.floppy/.trash/.system |
+| `DesktopIcon` | label | title, kind | kind: "document" | A 32×32 1-bit icon with its name below; kind: .folder/.document/.application/.disk/.floppy/.trash/.system/.stack (a HyperCard stack); .state(.open) greys an opened disk or folder |
 | `Dialog` | dialog | title |  | A modal dialog (dBoxProc) presented over the screen; actions: { Button … } |
 | `DialogWindow` | card |  | variant: "dBox" | An in-place modal dialog box (dBoxProc double border), drawn where it stands |
 | `DocumentWindow` | card | title | variant: "document" | documentProc window with stripes, close box, zoom box, scroll bars, grow box |
@@ -2586,6 +2752,7 @@ the [Role catalogue](../rendering/roles.md).
 | `MenuItem` | menuitem | label, shortcut |  | A menu command: MenuItem("Quit", shortcut: "⌘Q"); .disabled() greys it |
 | `MenuSeparator` | divider |  |  | The dotted line between menu groups |
 | `ModalDialog` | dialog | title |  | Same as Dialog |
+| `MultiFinderIcon` | label | title | kind: "application" | The active application's small icon at the right end of the menu bar under MultiFinder |
 | `NoGrowWindow` | card | title | variant: "noGrow" | noGrowDocProc window: striped title bar, no scroll bars |
 | `NoteAlert` | dialog | message | severity: "note", variant: "alert" | Alert with the note icon (a talking face) |
 | `PaintCanvas` | canvas |  |  | The white drawing area of a paint window |
@@ -2596,9 +2763,11 @@ the [Role catalogue](../rendering/roles.md).
 | `RadioButton` | radio | label, checked |  | Radio button: a circle with a dot when on |
 | `RadioGroup` | radiogroup | label |  | Radio buttons from items: […], selection: … |
 | `RoundWindow` | card | title | variant: "rDoc" | rDocProc window: rounded corners and a black title bar (Calculator style) |
+| `Ruler` | divider |  | kind: "ruler" | MacWrite's ruler: inch marks, the margin and indent markers, the spacing and alignment boxes |
 | `ScrollBar` | divider | orientation | orientation: "vertical" | A scroll bar: ScrollBar(.vertical / .horizontal, position: .top/.middle/.bottom); .variant(.inactive) for an inactive window |
 | `Separator` | divider |  |  | A 1-pixel line |
 | `Spreadsheet` | spreadsheet |  |  | A worksheet grid (rows: [[…]], selection: "B2") |
+| `StackIcon` | label | title | kind: "stack" | A HyperCard stack's icon button on a card, its name below |
 | `StaticText` | text | content |  | Static text item of a dialog |
 | `StopAlert` | dialog | message | severity: "stop", variant: "alert" | Alert with the stop icon (an octagon with a raised hand) |
 | `TextEdit` | textfield | text |  | TextEdit field (multi-line with kind: .multiline) |
@@ -2619,12 +2788,12 @@ the [Role catalogue](../rendering/roles.md).
 | `AutoCheckBox` | checkbox | label |  | BS_AUTOCHECKBOX |
 | `AutoRadioButton` | radio | label |  | BS_AUTORADIOBUTTON |
 | `CText` | text | content |  | CTEXT: centred static text |
-| `CardStack` | zstack |  | alignment: "topLeading" | Cardfile's cascade of index cards |
+| `CardStack` | zstack |  | alignment: "topLeading" | Cardfile's cascade of index cards on the blue application workspace |
 | `CheckBox` | checkbox | label |  | Check box: square that shows an X when checked |
 | `ClientArea` | vstack |  | alignment: "stretch", spacing: 0 | The white client area of a window |
 | `Clock` | text | content | variant: "clock" | Digital-style clock face text shown in a Clock window |
 | `DefPushButton` | button | label | variant: "default" | DEFPUSHBUTTON: the default button, with a heavier border |
-| `Desktop` | vstack |  | alignment: "stretch", spacing: 0 | The whole screen: a TiledArea of windows above the IconArea; dialogs and menus overlap it |
+| `Desktop` | vstack |  | alignment: "stretch", spacing: 0 | The whole screen: a TiledArea of windows above the IconArea on the blue and cyan desktop; dialogs and menus overlap it |
 | `DialogBox` | dialog | title |  | Modal dialog box: no caption, a thick double black frame; overlaps the tiles |
 | `DialogIcon` | icon | name |  | ICON in a dialog: hand, exclamation, question, asterisk |
 | `DriveBar` | hstack |  | spacing: 10 | MS-DOS Executive: the row of drive icons |
@@ -2634,7 +2803,7 @@ the [Role catalogue](../rendering/roles.md).
 | `FileList` | grid |  | columns: 4, spacing: 0 | MS-DOS Executive file names in columns |
 | `FileName` | text | content |  | A file name in the list; .selected() inverts it |
 | `GroupBox` | card | title | variant: "groupbox" | GROUPBOX: rectangle with its title on the top line |
-| `IconArea` | hstack |  | alignment: "center", spacing: 14 | The strip along the bottom of the screen where iconic (inactive) applications park |
+| `IconArea` | hstack |  | alignment: "center", spacing: 14 | The cyan strip along the bottom of the screen where iconic (inactive) applications park |
 | `IconicWindow` | label | title |  | An application shrunk to an icon in the icon area, its name below |
 | `IndexCard` | card | title | variant: "indexcard" | Cardfile card: the index line on top, a red rule, then the card text |
 | `LText` | text | content |  | LTEXT: left-aligned static text |
@@ -2658,7 +2827,7 @@ the [Role catalogue](../rendering/roles.md).
 | `RadioButton` | radio | label |  | RADIOBUTTON: circle, filled dot when checked |
 | `RadioGroup` | radiogroup | label |  | Radio buttons from items:/selection: |
 | `Ruler` | slider |  | ticks: 12, variant: "ruler" | Write ruler with tick marks |
-| `ScrollBar` | slider | value | variant: "scrollbar" | Horizontal scroll bar: grey shaft, white thumb, arrow boxes |
+| `ScrollBar` | slider | value | variant: "scrollbar" | Horizontal scroll bar: red shaft, white thumb and arrow boxes outlined in black |
 | `SizeBox` | color |  | variant: "sizebox" | The square where the two scroll bars meet |
 | `Static` | text | content |  | Static control (window class "static") |
 | `StatusLine` | toolbar |  | variant: "status" | Status text line at the bottom of a window |
@@ -2666,8 +2835,8 @@ the [Role catalogue](../rendering/roles.md).
 | `TileColumn` | vstack |  | alignment: "stretch", spacing: 0 | A column of tiled windows stacked top to bottom |
 | `TiledArea` | hstack |  | alignment: "stretch", spacing: 0 | The tiling region above the icon area: windows share it side by side, never overlapping |
 | `ToolPalette` | grid |  | columns: 2, spacing: 0 | Paint tool palette |
-| `VScrollBar` | slider | value | orientation: "vertical", variant: "scrollbar" | Vertical scroll bar at a window's right edge |
-| `Window` | card | title |  | Tiled application window: a caption bar with the centred title only (no boxes), menu bar and client area; .variant(.inactive) for a white caption |
+| `VScrollBar` | slider | value | orientation: "vertical", variant: "scrollbar" | Vertical scroll bar at a window's right edge: red shaft, white thumb and arrow boxes |
+| `Window` | card | title |  | Tiled application window: a caption bar with the centred title only (no boxes) on a black field, menu bar and client area; the active caption is dotted, .variant(.inactive) plain blue |
 
 <!-- end catalogue: win1 -->
 
@@ -2682,19 +2851,20 @@ the [Role catalogue](../rendering/roles.md).
 | `CText` | text | content |  | CTEXT: centred static text |
 | `CheckBox` | checkbox | label |  | CHECKBOX: square that shows an X when checked |
 | `ClientArea` | vstack |  | alignment: "stretch", spacing: 0 | The white client area of a window |
+| `ClockFace` | color |  | variant: "clockface" | The Clock's round face: sixty dots, the hours bigger, and the hands at ten past ten |
 | `DefPushButton` | button | label | variant: "default" | DEFPUSHBUTTON: the default button, with a heavier border |
 | `Desktop` | zstack |  | alignment: "topLeading" | The screen background; place windows with .offset(x:y:) and .frame(width:height:) |
-| `DialogBox` | dialog | title |  | Modal dialog box (DS_MODALFRAME double border, no caption unless a title is given) |
+| `DialogBox` | dialog | title |  | Modal dialog box: a black line, then the thick blue modal frame (DS_MODALFRAME); no caption unless a title is given |
 | `DialogIcon` | icon | name |  | ICON in a dialog: hand, exclamation, question, asterisk |
 | `DriveBar` | hstack |  | spacing: 10 | MS-DOS Executive: the row of drive icons |
-| `DriveIcon` | chip | label |  | MS-DOS Executive drive icon, e.g. DriveIcon("C").selected() |
+| `DriveIcon` | chip | label |  | MS-DOS Executive drive icon: the letter, then the drive's picture; DriveIcon("C").selected() |
 | `Edit` | textfield | text |  | Edit control (window class "edit") |
 | `EditText` | textfield | text |  | EDITTEXT: single-line edit control in a black box |
-| `FileList` | grid |  | columns: 4, spacing: 0 | MS-DOS Executive file names in columns |
+| `FileList` | grid |  | columns: 1, spacing: 0 | MS-DOS Executive file names, in columns: (one by default, as Windows 2 listed them) |
 | `FileName` | text | content |  | A file name in the list; .selected() inverts it |
 | `GroupBox` | card | title | variant: "groupbox" | GROUPBOX: rectangle with its title on the top line |
 | `IconArea` | hstack |  | alignment: "bottom", spacing: 18 | The icon area along the bottom of the screen where iconic (minimised) windows park |
-| `IconicWindow` | label | title |  | A minimised application: icon box with its name below |
+| `IconicWindow` | label | title |  | A minimised application: its icon alone on the desktop, no name below it (place it with .offset(x:y:)) |
 | `LText` | text | content |  | LTEXT: left-aligned static text |
 | `ListBox` | list |  |  | LISTBOX: bordered list; ListBoxItem children, .selected() inverts |
 | `ListBoxItem` | listitem | title |  | A list box string |
@@ -2706,7 +2876,7 @@ the [Role catalogue](../rendering/roles.md).
 | `MultiLineEdit` | textfield | text | kind: "multiline" | ES_MULTILINE edit control |
 | `PageView` | vstack |  | alignment: "leading", spacing: 4 | Document text area (Write) |
 | `PaletteTool` | button | label | variant: "tool" | A palette tool: icon:, .selected() |
-| `PathLine` | text | content |  | MS-DOS Executive current path, e.g. "C: \\WINDOWS" |
+| `PathLine` | text | content |  | MS-DOS Executive current path after the drive icons, e.g. "C:\\WINDOWS" |
 | `PatternPalette` | swatches |  |  | Paint pattern/colour palette from colors: |
 | `PopupMenu` | menu | label | caret: false, variant: "menubar" | PopupMenu("File", open: true) { MenuItem("New") … } |
 | `PushButton` | button | label |  | PUSHBUTTON: rounded box with a 1px black border |
@@ -2715,11 +2885,13 @@ the [Role catalogue](../rendering/roles.md).
 | `RadioGroup` | radiogroup | label |  | Radio buttons from items:/selection: |
 | `Ruler` | slider |  | ticks: 12, variant: "ruler" | Write ruler with tick marks |
 | `ScrollBar` | slider | value | variant: "scrollbar" | SCROLLBAR (SBS_HORZ): grey shaft, white thumb box, arrow boxes |
+| `SizeBox` | color |  | variant: "sizebox" | The size box where the two scroll bars meet, new in Windows 2 |
 | `Static` | text | content |  | Static control (window class "static") |
-| `StatusLine` | toolbar |  | variant: "status" | Status text line at the bottom of a window |
+| `StatusLine` | toolbar |  | variant: "status" | Write's status line at the bottom left of the window, reversed: StatusLine { Text("Page 1") } |
 | `ToolPalette` | grid |  | columns: 2, spacing: 0 | Paint tool palette |
 | `VScrollBar` | slider | value | orientation: "vertical", variant: "scrollbar" | Vertical window scroll bar (thumb drawn at the top) |
-| `Window` | card | title |  | Overlapped window: caption with system-menu box, minimise/maximise arrow boxes; .variant(.inactive) for an inactive caption |
+| `Window` | card | title |  | Overlapped window: a dithered sizing border, the caption with the system-menu box, the title in a black box and the minimise/maximise arrow boxes; blue when active, white for .variant(.inactive) |
+| `Worksheet` | spreadsheet |  |  | A Microsoft Excel 2 worksheet: the formula bar (the cell's reference and its formula), lettered columns, numbered rows, the active cell framed (rows:, active:, formula:, columnWidths:, rowCount:) |
 
 <!-- end catalogue: win2 -->
 
@@ -2729,24 +2901,36 @@ the [Role catalogue](../rendering/roles.md).
 
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
+| `AboutBox` | dialog | title | inline: true, message: "Version 6.0.1", title: "Finder", variant: "about" | The About the Finder box drawn in place: name, version and the memory figures (LabeledContent children) |
 | `Alert` | dialog | title | icon: "exclamationmark.triangle", severity: "caution", variant: "alert" | A modal alert: double frame, Stop / Note / Caution icon (severity: .stop / .note / .caution), buttons:, primary: |
-| `AppleMenu` | menu |  | caret: false, icon: "circle" | The Apple menu at the left (a neutral colour glyph, not the logo); open: true shows the desk accessories |
+| `AliasIcon` | label | title | icon: "doc", kind: "document" | An alias: the original's icon (kind: document, folder, application) with its name in italics |
+| `AppleMenu` | menu |  | caret: false, icon: "appleLogo" | The Apple menu at the left, titled with the rainbow Apple logo (the six stripes masked by the logo's SVG, ADR-16.D1); open: true shows the desk accessories |
 | `ApplicationIcon` | label | title | icon: "app", kind: "application" | An application (S16) icon |
+| `BootScreen` | card | title | title: "Welcome to the IIGS", variant: "boot" | The boot screen on the screen device: the rainbow Apple logo above the welcome text, a ProgressBar, and the loaded extensions' ExtensionIcon along the lower left |
 | `Button` | button | label |  | A rounded push button; .variant(.default) (or DefaultButton) draws the bold outline |
+| `Calculator` | card | title | title: "Calculator", variant: "nda" | The Calculator desk accessory: a display LineEdit over a Grid of keypad Buttons |
 | `CheckBox` | checkbox | label |  | A check box (checked shows an X) |
-| `ControlPanel` | card | title | title: "Control Panel", variant: "nda" | The Control Panel NDA window: a CDev list at the left, the selected CDev at the right |
+| `ControlPanel` | card | title | title: "Control Panel", variant: "nda" | The Control Panel NDA window: a list of ControlPanelItem at the left, the selected item's settings at the right |
+| `ControlPanelItem` | listitem | title |  | An item of the Control Panel list (General, Monitor, Sound …); icon:, .selected() |
 | `DefaultButton` | button | label | variant: "default" | The default button (Return activates it) |
-| `Desktop` | canvas |  |  | The Finder desktop (dithered pattern). Put a MenuBar first, then place windows and icons with .position(x:y:) |
+| `Desktop` | canvas |  |  | The Finder desktop (dithered pattern). Put a MenuBar first; volume icons (HardDisk, Disk35, Disk525, RamDisk) left unpositioned stack down the right edge, the TrashIcon at the bottom right; place windows and other icons with .position(x:y:) |
 | `Dialog` | dialog | title | variant: "modal" | A centred modal dialog with the double frame |
 | `Disk` | label | title | icon: "archivebox", kind: "floppy" | A 3.5-inch disk icon |
+| `Disk35` | label | title | icon: "archivebox", kind: "floppy" | A 3.5-inch disk icon |
+| `Disk525` | label | title | icon: "archivebox", kind: "floppy525" | A 5.25-inch drive (one per drive, shown whether or not a disk is in it) |
 | `DocumentIcon` | label | title | icon: "doc", kind: "document" | A document icon |
+| `ExtensionIcon` | icon | name | name: "general" | A loaded extension's icon in the BootScreen's row (an icon name) |
+| `FindFile` | card | title | title: "Find File", variant: "nda" | The Find File desk accessory: a search LineEdit, the Find button and the results ListControl |
 | `FinderIcon` | label | title |  | A Finder icon with its name below; icon: any icon name; .selected() inverts it |
 | `FinderList` | table |  |  | Finder list view: columns:, TableRow children, sortColumn: (underlined), selectedRows: |
 | `FinderWindow` | card | title | variant: "document" | A Finder window; an InfoBar then icons or a list inside a ScrollArea |
 | `Folder` | label | title | icon: "folder", kind: "folder" | A folder icon |
+| `FontMenu` | menu | label | caret: false, label: "Font" | Teach's Font menu; FontMenu(open: true) { MenuItem("Shaston") … } |
 | `Frame` | card | title | variant: "group" | A plain rectangle grouping controls (static text title on top) |
 | `HardDisk` | label | title | icon: "archivebox", kind: "harddisk" | A hard disk (SCSI or /RAM5) icon |
 | `InfoBar` | labeled | label, value |  | The Finder window info bar: InfoBar("9 items", "312K available") |
+| `KeyboardNDA` | card | title | title: "Keyboard", variant: "nda" | The on-screen keyboard desk accessory: rows of Kbd keys |
+| `Launcher` | card | title | title: "Launcher", variant: "document" | The Launcher of application disks without the Finder: a window listing the disk's applications (ListControl) with Launch and Quit buttons, under a MenuBar |
 | `LineEdit` | textfield | placeholder |  | A LineEdit text field |
 | `ListControl` | list |  |  | A List Manager list: framed, the selected rows inverted |
 | `ListItem` | listitem | title |  | A list row |
@@ -2755,16 +2939,25 @@ the [Role catalogue](../rendering/roles.md).
 | `MenuTitle` | menu | label | caret: false | A menu bar title; MenuTitle("File", open: true) { MenuItem(…) } |
 | `ModalDialog` | card | title | variant: "dialog" | A modal dialog drawn in place (double frame, no title bar) |
 | `NDAWindow` | card | title | variant: "nda" | A New Desk Accessory window (Control Panel, Calculator …) |
+| `Palette` | card | title | variant: "palette" | A tear-off tool palette (HyperCard's Tools and Navigation palettes): a narrow lined title bar with the close box and a small title over a grid of tool buttons |
 | `PopupMenu` | select | label |  | A pop-up menu with its title at the left and a drop shadow |
 | `ProgressBar` | progress | label |  | A thermometer progress bar; value: 0…1 |
 | `RadioButton` | radio | label |  | A radio button |
 | `RadioGroup` | radiogroup | label |  | RadioGroup("Speed:", items: […], selection:) |
+| `RamDisk` | label | title | icon: "cube", kind: "ramdisk", title: "RAM5" | The RAM disk (/RAM5) |
+| `Ruler` | canvas |  |  | A word processor's ruler across the top of a document window: inch marks every 72 points with halves and eighths between; place the inch numbers (Text) and TabStop markers on it with .position(x:y:) |
 | `ScrollArea` | scroll |  | variant: "both" | A content area with GS/OS scroll bars (dithered track, arrows at each end) and the grow box |
 | `Separator` | divider |  |  | A dividing line |
+| `ShutDownScreen` | dialog | message | buttons: ["Restart", "Shut Down"], inline: true, message: "You may now turn off your Apple IIGS safely, or restart it.", primary: "Restart", variant: "shutdown" | The shut-down screen on the screen device: the message with Restart and Shut Down buttons |
+| `SizeMenu` | menu | label | caret: false, label: "Size" | Teach's Size menu |
 | `Slider` | slider | label |  | A scroll-bar style value control |
 | `StickyNote` | stickynote | text |  | A Note Pad note |
+| `StyleMenu` | menu | label | caret: false, label: "Style" | Teach's Style menu: each style drawn in itself |
+| `TabStop` | shape |  | shape: "tab", variant: "left" | A tab stop marker on a Ruler (a small black triangle; .decimal a diamond, .margin the margin marker pointing up); place it with .position(x:y:) |
+| `TeachWindow` | card | title | title: "Untitled", variant: "document" | The Teach text editor's document window; put FontMenu, SizeMenu and StyleMenu in the MenuBar and text in several fonts (.fontDesign(.serif), .monospaced()), sizes and styles |
 | `TextEdit` | textfield | text | kind: "multiline" | A multi-line TextEdit box |
 | `TextField` | textfield | placeholder |  | A LineEdit text field |
+| `ToolButton` | button | label |  | A square cell of a tool palette or tool column: an icon (icon:) or a one-character glyph; cells share their rules, .selected() inverts the chosen tool |
 | `TrashIcon` | label | title | icon: "trash", kind: "trash", title: "Trash" | The Trash |
 | `Window` | card | title | variant: "document" | A GS/OS window: lined title bar, close box at the left, zoom box at the right |
 
@@ -2786,10 +2979,11 @@ the [Role catalogue](../rendering/roles.md).
 | `Button` | button | label |  | A bevelled push button; .variant(.default) (or ReturnButton) adds the return glyph; .selected() is the highlighted (white) state |
 | `ButtonCell` | button | label |  | A bevelled push button; .variant(.default) (or ReturnButton) adds the return glyph; .selected() is the highlighted (white) state |
 | `ButtonRow` | toolbar |  | variant: "buttonrow" | A row of buttons along a window's top (Mail, Edit) |
+| `CategoryTile` | chip | title | variant: "category" | A Lotus Improv category tile: a raised tab naming a category, dragged between the row, column and page areas |
 | `ColorWell` | color | color |  | A colour well: a bevelled frame around a colour swatch |
 | `DBTableView` | table |  |  | A table view: raised column titles over a white grid (Mail's message list) |
 | `Dock` | vstack |  | alignment: "center", spacing: 0 | The Dock: a column of 64 px tiles at the right edge of the screen |
-| `DockTile` | button | label | iconOnly: true, variant: "running" | A 64 px Dock tile; .variant(.idle) shows the ellipsis of an application that is not running |
+| `DockTile` | button | label | iconOnly: true, variant: "running" | A 64 px Dock tile; .variant(.idle) shows the ellipsis of an application that is not running; icon: "Workspace" (the NeXT logo) tops the Dock |
 | `FileIcon` | label | title |  | A Workspace icon: a 48 px picture with its name below; .selected() boxes the name |
 | `Form` | vstack |  | alignment: "stretch", spacing: 4 | A Form: a column of FormCells |
 | `FormCell` | textfield | label |  | A Form entry: the title on the left, the bezelled field on the right |
@@ -2885,8 +3079,8 @@ the [Role catalogue](../rendering/roles.md).
 | `DEFPUSHBUTTON` | button | label | variant: "default" | Resource-script spelling |
 | `DIALOG` | dialog | title | inline: true, variant: "dialog" |  |
 | `DefPushButton` | button | label | variant: "default" | BS_DEFPUSHBUTTON — the default button |
-| `Desktop` | zstack |  | alignment: "topLeading" | The teal desktop; place windows with .offset(x:y:) (top-left anchored) |
-| `DesktopIcon` | label | title | icon: "app", variant: "minimized" | A minimized application icon on the desktop |
+| `Desktop` | zstack |  | alignment: "topLeading" | The desktop (light grey in the Windows Default scheme); place windows with .offset(x:y:) (top-left anchored) |
+| `DesktopIcon` | label | title | icon: "app", variant: "minimized" | A minimised application on the desktop: its icon above its name, DesktopIcon("Program Manager", icon: "ProgramManager") |
 | `DialogBox` | dialog | title | inline: true, variant: "dialog" | DialogBox("Print Setup") { controls } actions: { Button… } — modal frame, caption with control-menu box |
 | `Directory` | treeitem | label | folder: true | Directory("windows", expanded:) — folder icon; the selected one shows the open folder |
 | `DirectoryTree` | tree |  | variant: "directory" | DirectoryTree { Directory("c:\\") { Directory("windows").selected() } } |
@@ -2897,6 +3091,7 @@ the [Role catalogue](../rendering/roles.md).
 | `EDITTEXT` | textfield | text |  | Resource-script spelling |
 | `Edit` | textfield | text |  | Edit("C:\\WINDOWS", label:) — single-line edit; kind: .multiline for MultiLineEdit |
 | `EditText` | textfield | text |  |  |
+| `Felt` | zstack |  | alignment: "topLeading", kind: "felt" | Solitaire's green table; place PlayingCards with .offset(x:y:) |
 | `FileItem` | listitem | title | icon: "doc", kind: "document" | FileItem("win.com", kind: .program/.document/.file/.folder, detail: "50,904") |
 | `FileList` | list |  | variant: "files" | FileList { FileItem("win.ini") … } — the right pane of a directory window |
 | `FileManager` | card | title | kind: "window", title: "File Manager", variant: "active" | File Manager window: MenuBar, then DirectoryWindow children |
@@ -2908,6 +3103,7 @@ the [Role catalogue](../rendering/roles.md).
 | `IndexCard` | stickynote | title, text | color: "white", variant: "card" | IndexCard("Brown, Ana", "555-0134") — white card with the index line |
 | `LISTBOX` | list |  | variant: "listbox" |  |
 | `LTEXT` | text | content |  | Left-aligned static text |
+| `LineSizeBox` | color |  | variant: "linesize" | Paintbrush's line-size box below the Toolbox: five widths, the chosen one marked |
 | `ListBox` | list |  | variant: "listbox" | ListBox { ListBoxItem("Arial").selected() … } |
 | `ListBoxItem` | listitem | title |  | A list box line (icon:, detail:) |
 | `MDIChildWindow` | card | title | kind: "window", variant: "child" | MDI document window inside an MDIClient |
@@ -2925,11 +3121,15 @@ the [Role catalogue](../rendering/roles.md).
 | `Notepad` | card | title | kind: "window", title: "Notepad - (Untitled)", variant: "active" | Notepad window: MenuBar + MultiLineEdit |
 | `POPUP` | menu | label | caret: false, variant: "menubar" | Resource-script spelling of Menu |
 | `PUSHBUTTON` | button | label | variant: "push" | Resource-script spelling |
+| `PaintPalette` | swatches |  | variant: "paint" | Paintbrush's palette: the foreground and background colours, then 28 colours in two rows (colors:, selection:) |
+| `PaintTool` | button | label | variant: "painttool" | A Paintbrush tool: icon: one of scissors, pick, airbrush, text, colorEraser, eraser, roller, brush, curve, line, box, filledBox, roundBox, filledRoundBox, ellipse, filledEllipse, polygon, filledPolygon; .selected() |
+| `PaintToolbox` | grid |  | columns: 2, spacing: 0, variant: "painttools" | Paintbrush's Toolbox: eighteen PaintTools in two columns |
 | `PasswordEdit` | textfield | text | kind: "password" | ES_PASSWORD edit (asterisks) |
+| `PlayingCard` | label | title | kind: "back", variant: "card" | A Solitaire card, 71 × 96: PlayingCard("Q", kind: .hearts/.diamonds/.spades/.clubs), PlayingCard(kind: .back) face down, PlayingCard(kind: .empty) an empty place |
 | `PopupMenu` | menu |  |  | A free-standing drop-down menu (open) |
 | `ProgramGroup` | card | title | kind: "window", variant: "child" | Program group child window: a grid of ProgramItems |
 | `ProgramGroupIcon` | label | title | icon: "square.grid.2x2", variant: "group" | A minimized program group at the bottom of Program Manager |
-| `ProgramItem` | label | title | icon: "app", variant: "item" | ProgramItem("Notepad", icon: "doc") — 32×32 icon over a caption; .selected() |
+| `ProgramItem` | label | title | icon: "app", variant: "item" | ProgramItem("Notepad", icon: "Notepad") — the program's 32 × 32 icon (the pack's own, named after the program) over its caption; .selected() |
 | `ProgramManager` | card | title | kind: "window", title: "Program Manager", variant: "active" | Program Manager window: put a MenuBar and an MDIClient of ProgramGroups inside |
 | `ProgressBar` | progress | label |  | Setup gauge: navy fill in a sunken box |
 | `PushButton` | button | label | variant: "push" | BS_PUSHBUTTON |
@@ -2946,6 +3146,7 @@ the [Role catalogue](../rendering/roles.md).
 | `ToolBarButton` | button | icon | iconOnly: true, variant: "tool" | ToolBarButton("folder") |
 | `TrackBar` | slider | label |  | A slider (Control Panel Mouse/Desktop style) |
 | `Window` | card | title | kind: "window", variant: "active" | Overlapped window: navy caption, control-menu box, min/max arrows, sizing border. .variant(.inactive) |
+| `WindowsLogo` | icon | name | name: "windowsLogo", variant: "logo" | The Windows logo as Windows 3.1 drew it in its About boxes: the waving flag in red, green, blue and yellow (32 × 32) |
 | `Worksheet` | spreadsheet |  |  | Excel 4.0 worksheet: grey headers, black active-cell border |
 | `Write` | card | title | kind: "window", title: "Write - (Untitled)", variant: "active" | Windows Write window |
 
@@ -2960,6 +3161,7 @@ the [Role catalogue](../rendering/roles.md).
 | `CascadeMenu` | menu |  |  | A cascading menu beside the Start menu or a menu bar: CascadeMenu { MenuItem("Notepad", systemImage: "doc") } |
 | `CheckBox` | checkbox | label |  | 13 px sunken white box with the black check: CheckBox("Hide files", checked: true) |
 | `Clock` | text | content | content: "4:20 PM" | Taskbar clock |
+| `ColorBox` | swatches |  | variant: "paint" | Paint's colour box: the foreground and background colours, then 28 colours in two rows (colors:, selection:) |
 | `ComboBox` | select | label |  | Drop-down combo with the raised arrow button: ComboBox(items:, selection:) |
 | `ContextMenu` | menu | label |  | Pop-up (right-click) menu, grey with the navy highlight |
 | `ControlPanelItem` | label | title |  | A Control Panel applet: ControlPanelItem("Display", systemImage: "display") |
@@ -2971,6 +3173,7 @@ the [Role catalogue](../rendering/roles.md).
 | `DialogBody` | vstack |  |  | Root of a dialog screen: the frame's caption keeps only Close (and ? with .variant(.help)); grey dialog face |
 | `DropDownList` | select | label |  | Drop-down list (not editable) |
 | `DropDownMenu` | menu | label | caret: false, open: true, variant: "menubar" | A menu-bar title with its menu dropped down: MenuBar { DropDownMenu("File") { MenuItem… } MenuBarItem("Edit") } |
+| `FaceButton` | button | label | iconOnly: true, label: "New game", systemImage: "smiley", variant: "face" | Minesweeper's smiley button between the counters, 24 × 24 |
 | `FileIcon` | label | title |  | FileIcon("Readme.txt", systemImage: "doc") · .variant(.small) puts the name beside a 16 px icon |
 | `Frame` | card | title |  | Alias of GroupBox |
 | `GroupBox` | card | title |  | Etched frame with the caption breaking the top line |
@@ -2982,12 +3185,17 @@ the [Role catalogue](../rendering/roles.md).
 | `MenuBarItem` | button | label | variant: "plain" | A menu-bar title; .selected() when its menu is open (navy highlight) |
 | `MenuSeparator` | divider |  |  | Etched separator in a menu |
 | `MessageBox` | dialog | title | severity: "info", systemImage: "info.circle" | Modal message box: MessageBox("Confirm File Delete", message: "…", severity: .question, buttons: ["Yes", "No"], primary: "Yes") — the icon is drawn from severity |
+| `MineCell` | label | title | kind: "hidden", variant: "minecell" | A Minesweeper square, 16 × 16: kind: .hidden (raised), .flag, .open (empty), .n1 … .n8 with the count in its colour (MineCell("3", kind: .n3)), .mine, .exploded |
+| `MineCounter` | text | content | content: "000", variant: "led" | Minesweeper's mine counter or timer: three red digits on black, sunken |
+| `MineField` | grid |  | columns: 9, spacing: 0, variant: "minefield" | Minesweeper's board in its sunken well: MineCells nine to a row (the Beginner board) |
 | `Monitor` | zstack |  |  | The monitor preview in Display Properties: a grey bezel around its child (the screen) |
 | `MonthCalendar` | calendar |  |  | Month calendar (Date/Time Properties) |
 | `MultilineTextBox` | textfield | text | kind: "multiline" | Multi-line edit control |
 | `Notepad` | textfield | text | kind: "multiline" | Notepad's edit area: fills its window, white, Fixedsys, with the scroll bars |
 | `NotificationArea` | hstack |  |  | Alias of Tray |
 | `OptionButton` | radio | label |  | Round sunken option button (also RadioButton) |
+| `PaintTool` | button | label | iconOnly: true, variant: "painttool" | A Paint tool, 25 × 25: systemImage: one of freeSelect, select, eraser, fill, pick, magnifier, pencil, brush, airbrush, text, line, curve, rectangle, polygon, ellipse, roundRect; .selected() is pressed |
+| `PaintToolBox` | grid |  | columns: 2, spacing: 0, variant: "painttools" | Paint's tool box: sixteen PaintTools in two columns above the sunken options box |
 | `PaneHeader` | text | content |  | Explorer's raised caption over a pane: PaneHeader("All Folders") |
 | `PasswordBox` | textfield | placeholder | kind: "password" | Password edit (asterisks) |
 | `PopupMenu` | menu | label |  | A free-standing pop-up menu |
@@ -2996,10 +3204,12 @@ the [Role catalogue](../rendering/roles.md).
 | `PropertySheet` | vstack |  | variant: "help" | Root of a property-sheet screen (tabs + OK/Cancel/Apply): caption with ? and Close |
 | `PushButton` | button | label |  | 75 × 23 push button with the two-pixel bevel; .variant(.default) adds the black outline, .state(.focused) the dotted focus rectangle |
 | `RadioButtonList` | radiogroup | label |  | RadioButtonList("View", items: […], selection:) |
+| `RichEdit` | textfield | text | kind: "multiline", variant: "richedit" | WordPad's document: a rich-edit control filling its window, Times New Roman on white |
+| `Ruler` | divider |  | kind: "ruler" | WordPad's ruler: the inch marks on white between the margins, the indent markers at the left |
 | `ScrollBar` | slider |  | orientation: "horizontal", variant: "scrollbar" | ScrollBar(value: 0.3, orientation: .vertical) — dithered track, arrow buttons and a square thumb |
 | `ScrollCorner` | spacer |  |  | The grey size box where a horizontal and a vertical ScrollBar meet |
-| `StartButton` | button | label | label: "Start", systemImage: "start" | The raised bold Start button with a neutral glyph; .selected() while the menu is open |
-| `StartMenu` | card | title | subtitle: "95", title: "Workspace" | The Start menu with the vertical side banner: StartMenu("Workspace", subtitle: "95") { StartMenuItem… } |
+| `StartButton` | button | label | label: "Start", systemImage: "start" | The raised bold Start button with the Windows logo; .selected() while the menu is open |
+| `StartMenu` | card | title | subtitle: "95", title: "Windows" | The Start menu with the vertical Windows 95 banner: StartMenu { StartMenuItem… } (the banner is the title and subtitle, Windows and 95 by default) |
 | `StartMenuItem` | listitem | title |  | StartMenuItem("Programs", systemImage: "programs", submenu: true) — 32 px icon, ▸ for a cascading menu; .selected() is the navy highlight |
 | `StaticText` | text | content |  | A static text control |
 | `StatusBar` | hstack |  |  | Window status bar of sunken StatusBarPanels with the size grip |
@@ -3019,7 +3229,9 @@ the [Role catalogue](../rendering/roles.md).
 | `TreeViewItem` | treeitem | label |  | TreeViewItem("Windows", systemImage: "folder") |
 | `UpDown` | stepper | label |  | Spin box: UpDown("Copies", value: 2) |
 | `Window` | card | title |  | A window drawn inside a Desktop: navy caption with the app icon, Minimize/Maximize, gap, Close. Window("Notepad", systemImage: "doc") { … } · .variant(.inactive / .dialog / .tool) |
+| `WindowsLogo` | icon | name | name: "windowsLogo", variant: "logo" | The Windows logo of the Start button: the waving flag in red, green, blue and yellow (16 × 14), masked from SVG in the pack stylesheet |
 | `Wizard` | card | title |  | Wizard page: the picture panel at left (systemImage:), title and body at right, actions: { < Back · Next > · Cancel } under an etched line |
+| `Workspace` | zstack |  | alignment: "topLeading", variant: "paint" | Paint's dark grey workspace around the picture: Workspace { Canvas { … }.frame(width:height:) } |
 
 <!-- end catalogue: win95 -->
 
@@ -3030,9 +3242,9 @@ the [Role catalogue](../rendering/roles.md).
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
 | `Alert` | dialog | title | icon: "exclamationmark.triangle", severity: "caution", variant: "alert" | A modal alert with the Stop / Note / Caution icon: severity: .stop / .note / .caution; buttons:, primary: |
-| `AppleMenu` | menu |  | caret: false, icon: "circle" | The Apple menu at the left of the menu bar (a neutral rainbow glyph); open: true shows its items |
+| `AppleMenu` | menu |  | caret: false, icon: "appleLogo" | The Apple menu at the left of the menu bar, titled with the six-colour Apple logo (the glyph appleLogo, masked from SVG in the pack stylesheet); open: true shows About This Computer and the Apple Menu Items |
 | `ApplicationIcon` | label | title | icon: "app", kind: "application" | An application icon (the generic diamond) |
-| `ApplicationMenu` | menu | label | caret: false, icon: "app" | The Application menu at the right of the menu bar: icon and name of the frontmost application |
+| `ApplicationMenu` | menu | label | caret: false, icon: "finder" | The Application menu at the right of the menu bar: the frontmost application's icon and name (the Finder's face by default; icon: "appleWorks", "quickTime" …) |
 | `AsyncArrows` | progress |  | kind: "circular" | The chasing-arrows busy indicator |
 | `Balloon` | tooltip | text |  | Balloon help: Balloon("Click to empty the Trash.") { target view }; placement: |
 | `BevelButton` | button | label | variant: "bevel" | A square bevel button (toolbar-style); icon:, .selected() for the pressed state |
@@ -3042,14 +3254,14 @@ the [Role catalogue](../rendering/roles.md).
 | `ControlStrip` | toolbar |  |  | The Control Strip: ControlStripModule children; place at the bottom-left of the Desktop |
 | `ControlStripModule` | button | icon | dropdown: true, iconOnly: true | One Control Strip module (icon + popup arrow) |
 | `DefaultButton` | button | label | variant: "default" | The default push button with its thick outline (Return activates it) |
-| `Desktop` | canvas |  |  | The Finder desktop (pattern background). Put a MenuBar first, then place windows and icons with .position(x:y:) |
+| `Desktop` | canvas |  |  | The Finder desktop, Mac OS 9's blue: a MenuBar first, then windows and icons placed with .position(x:y:) — the disks down the right edge, the Trash at the bottom right, the ControlStrip at the bottom left |
 | `Dialog` | dialog | title | variant: "dialog" | A centred modal dialog (Mac OS 9 has no sheets) |
 | `DisclosureTriangle` | accordion | title |  | A disclosure triangle with its label; expanded: true shows the content |
 | `Disk` | label | title | icon: "archivebox", kind: "disk" | A hard disk icon |
 | `DocumentIcon` | label | title | icon: "doc", kind: "document" | A document icon |
 | `DocumentWindow` | card | title | variant: "document" | A document window |
 | `EditText` | textfield | placeholder |  | An edit-text field (Toolbox name) |
-| `Finder` | card | title | variant: "document" | A Finder window; put an InfoBar, then FinderIcon/Folder… (icon view) or a FinderList (list view) inside |
+| `Finder` | card | title | variant: "document" | A Finder window: Finder("Macintosh HD", systemImage: "hardDisk") draws the window's small icon before its title; put an InfoBar, then FinderIcon/Folder… (icon view) or a FinderList (list view) inside |
 | `FinderIcon` | label | title |  | A Finder / desktop icon with its name below. icon: any icon name; .selected() inverts the name |
 | `FinderList` | table |  |  | Finder list view: columns: ["Name", "Date Modified", "Size", "Kind"], rows:, sortColumn:, selectedRows: |
 | `FloatingWindow` | card | title | variant: "utility" | A floating palette / utility window with a thin title bar |
@@ -3062,6 +3274,7 @@ the [Role catalogue](../rendering/roles.md).
 | `MenuBar` | toolbar |  |  | The menu bar: AppleMenu(), Menu("File") …, Spacer(), Text(clock), ApplicationMenu("Finder") |
 | `MenuItem` | menuitem | label |  | A menu item. shortcut: "⌘N", checked:, .disabled(), .highlighted() (the item under the pointer) |
 | `MenuTitle` | menu | label | caret: false | A menu bar title; MenuTitle("File", open: true) { MenuItem(…) } shows its menu |
+| `MetalWindow` | card | title | variant: "metal" | A brushed-metal window as QuickTime Player 4 and Sherlock 2 draw it: a grey gradient frame with rounded corners, the title centred without pinstripes; .inactive() greys the title |
 | `ModalDialog` | card | title | variant: "dialog" | A modal dialog drawn in place (no title bar); use Dialog for a centred overlay |
 | `MovableModalDialog` | card | title | variant: "movableModal" | A movable modal dialog: title bar without close box |
 | `PasswordField` | textfield | placeholder | kind: "password" | A password field (bullets) |
@@ -3071,6 +3284,8 @@ the [Role catalogue](../rendering/roles.md).
 | `PushButton` | button | label |  | A Platinum push button |
 | `RadioButton` | radio | label |  | A Platinum radio button |
 | `RadioGroup` | radiogroup | label |  | RadioGroup("Size", items: […], selection:) |
+| `RoundButton` | button | label | iconOnly: true, variant: "round" | A round metal button of QuickTime Player (play, pause, rewind …): RoundButton(icon: "qtPlay"); .controlSize(.large) for the play button |
+| `Ruler` | divider |  | kind: "ruler" | AppleWorks's ruler above a word-processing document: inch marks with the margin and indent markers |
 | `ScrollArea` | scroll |  | variant: "both" | A scrolling content area with Platinum scroll bars (arrows together at the bottom / right) |
 | `SearchField` | textfield | placeholder | kind: "search" | A Sherlock-style search field |
 | `SecondaryGroupBox` | card | title | variant: "secondary" | A secondary group box (lighter etched frame) |
@@ -3080,6 +3295,8 @@ the [Role catalogue](../rendering/roles.md).
 | `TabControl` | tabs | items | placement: "top" | Platinum tab control (Toolbox name) |
 | `Tabs` | tabs | items | placement: "top" | Platinum tab control (as in the Appearance control panel); Tab("Fonts") { … } children |
 | `TextField` | textfield | placeholder |  | An edit-text field with the inset frame; .state(.focused) draws the focus ring |
+| `TimeBar` | hstack |  |  | QuickTime Player's time display: the elapsed time and the TimeSlider in the recessed LCD strip |
+| `TimeSlider` | slider |  | kind: "time" | The movie's time slider: a thin groove with the playhead's triangle; value: 0…1 |
 | `Toolbar` | toolbar |  |  | A window toolbar of BevelButtons (application-drawn, platinum) |
 | `TrashIcon` | label | title | icon: "trash", kind: "trash", title: "Trash" | The Trash |
 | `Window` | card | title | variant: "document" | A Platinum window: striped title bar, close box, zoom and collapse boxes. .inactive() greys the title bar |
@@ -3092,21 +3309,26 @@ the [Role catalogue](../rendering/roles.md).
 
 | Element | Role | Arguments | Defaults | Notes |
 |---|---|---|---|---|
+| `CalendarDay` | card | title |  | A day's square in CalendarMonth: its number in a small raised box, its appointments below; CalendarDay() an empty square, .selected() the day shown |
+| `CalendarMonth` | grid |  | columns: 7, spacing: 0 | Calendar's month view: the seven day names (XmLabel) and a CalendarDay for each square |
 | `DtComboBox` | select | label | variant: "combo" | CDE combo box |
 | `DtIcon` | label | title |  | A File Manager / Application Manager icon: picture with its name below; .selected() |
 | `DtIconButton` | button | label | variant: "icontop" | A button with its icon above the label (Style Manager) |
 | `DtIconGrid` | hstack |  | alignment: "top", spacing: 14, wrap: true | Icon view of a folder |
 | `DtSpinBox` | stepper | label |  | Spin box with up/down arrows |
 | `DtTerm` | code | code | variant: "terminal" | dtterm terminal emulator; lines starting with "$ " are commands |
-| `DtWindow` | card | title |  | A dtwm-framed window inside a Workspace (resize border, window-menu button, minimise/maximise); .variant(.inactive) |
-| `FrontPanel` | toolbar |  | variant: "frontpanel" | The CDE Front Panel along the bottom of the screen |
-| `FrontPanelControl` | button | label | variant: "fpcontrol" | A Front Panel control (icon:) with the subpanel arrow above it |
+| `DtWindow` | card | title |  | A dtwm-framed window inside a Workspace (resize border, window-menu button, title, minimise and maximise), its frame in the active colour set; .variant(.inactive) for the others |
+| `DtWindowIcon` | label | title |  | A minimised window: its icon in a raised square with the window's name below, down the workspace's left edge |
+| `FrontPanel` | toolbar |  | variant: "frontpanel" | The CDE Front Panel: a handle at each end (the minimise button above the left one, the window menu above the right one), its controls with their subpanel arrows and the WorkspaceSwitch in the middle |
+| `FrontPanelControl` | button | label | variant: "fpcontrol" | A Front Panel control (icon:) below its subpanel arrow; the label names it for readers |
 | `FrontPanelIcon` | button | label | variant: "fpplain" | A Front Panel control without a subpanel (e.g. the clock) |
+| `IconPath` | hstack |  | alignment: "top", spacing: 0 | The File Manager's iconic path: a folder icon for each folder from / down to the current one, joined by lines |
+| `SolarisLogo` | icon | name | name: "solarisLogo", variant: "logo" | The Solaris logo of the default backdrop (the sun rising over its swoosh and the word SOLARIS), masked from SVG in the pack stylesheet |
 | `StatusLine` | toolbar |  | variant: "status" | Sunken message/status line at the bottom of a main window |
 | `SwitchControl` | button | label | variant: "switchctl" | Lock / Exit / busy-light controls beside the workspace buttons |
-| `Workspace` | zstack |  | alignment: "topLeading" | The workspace backdrop; place windows with .padding and the FrontPanel with .frame(maxHeight: .infinity, alignment: .bottom) |
-| `WorkspaceButton` | button | label | variant: "workspace" | A workspace button; .selected() for the current workspace; .color(.ws2) etc. |
-| `WorkspaceSwitch` | grid |  | columns: 2, spacing: 3 | The workspace switch in the middle of the Front Panel |
+| `Workspace` | zstack |  | alignment: "topLeading" | The workspace filling the screen: the Solaris backdrop (the embossed Solaris logo tiled over the workspace colour); place windows and icons with .position(x:y:); an unpositioned FrontPanel stands centred along the bottom |
+| `WorkspaceButton` | button | label | variant: "workspace" | A workspace button in the workspace buttons' colour set; .selected() presses in the current workspace |
+| `WorkspaceSwitch` | grid |  | columns: 4, spacing: 3 | The workspace switch in the middle of the Front Panel, four columns: the lock, two workspace buttons and the busy light, then a Spacer, two more buttons and Exit |
 | `XmArrowButton` | button | direction | variant: "arrow" | Arrow button |
 | `XmCascadeButton` | button | label | variant: "cascade" | A menu-bar title; the first letter is the mnemonic; .selected() arms it |
 | `XmComboBox` | select | label | variant: "combo" | Combo box: sunken text with an arrow button |
@@ -3156,8 +3378,11 @@ the [Role catalogue](../rendering/roles.md).
 | `Alert` | dialog | title | icon: "app", variant: "alert" | An application-modal alert: application icon at the left, bold message, small informative text, buttons at the right with the pulsing default button |
 | `AlertSheet` | dialog | title | icon: "app", variant: "sheet" | An alert presented as a sheet (NSBeginAlertSheet): icon, message and buttons sliding from the title bar |
 | `AppMenu` | menu | label | caret: false | The application menu: the frontmost application's name in bold |
-| `ApplicationIcon` | label | title | icon: "app", kind: "application" | An application icon: a glossy tile in the colour given by color: |
+| `AppleMenu` | menu |  | caret: false, icon: "appleLogo" | The Apple menu at the far left of the menu bar, titled with the blue gel Apple logo (graphite in the dark appearance); open: true shows its items |
+| `ApplicationIcon` | label | title | icon: "app", kind: "application" | An application icon: its own picture (icon:), else its name on a glossy tile in the colour given by color: |
 | `BevelButton` | button | label | variant: "bevel" | A square bevel button (NSRegularSquareBezelStyle) for icons and image wells |
+| `Bookmark` | button | label | variant: "bookmark" | An item of the bookmarks bar: Bookmark("News"); .variant(.folder) adds the small down arrow of a bookmarks folder |
+| `BookmarksBar` | toolbar |  |  | Safari's bookmarks bar under the toolbar: the bookmarks book, then Bookmark items and folders |
 | `Box` | card | title | variant: "box" | A group box: title above a sunken, slightly darker rounded box |
 | `Browser` | hstack |  |  | The column browser (NSBrowser), as in the Finder's column view: BrowserColumn children |
 | `BrowserCell` | listitem | title | chevron: true, icon: "folder" | A folder cell of a Browser column: icon, name and the black triangle at the right |
@@ -3168,17 +3393,17 @@ the [Role catalogue](../rendering/roles.md).
 | `ComboBox` | select | label | kind: "combo" | A combo box: a text field with a blue gel arrow button at the right |
 | `ContextMenu` | menu |  |  | A contextual menu drawn open in place: ContextMenu { MenuItem(…) } |
 | `DefaultButton` | button | label | variant: "default" | The default button: blue gel, slowly pulsing; Return activates it |
-| `Desktop` | canvas |  |  | The Aqua desktop (blue wave). Put a MenuBar first, then windows, icons and the Dock placed with .position(x:y:) |
+| `Desktop` | canvas |  |  | The Aqua desktop (the Jaguar blue wave). Put a MenuBar first (AppleMenu, AppMenu, the menus), then windows, icons and the Dock placed with .position(x:y:) |
 | `DiskIcon` | label | title | icon: "archivebox", kind: "disk" | A hard disk icon |
 | `Dock` | toolbar |  |  | The Dock: a translucent shelf of DockItem icons with a DockSeparator before the Trash |
-| `DockItem` | button | label | iconOnly: true, variant: "dock" | An icon in the Dock: DockItem("Mail", icon: "envelope", color: .blue); .running() adds the black triangle, .highlighted() shows the name above |
+| `DockItem` | button | label | iconOnly: true, variant: "dock" | An icon in the Dock: DockItem("Mail", icon: "mail") draws the pack's own picture; .running() adds the black triangle, .highlighted() shows the name above; an icon the pack does not draw is written on a glossy tile coloured by color: |
 | `DockSeparator` | divider |  |  | The separator between applications and documents/Trash in the Dock |
 | `DocumentIcon` | label | title | icon: "doc", kind: "document" | A document icon with the folded corner |
 | `DocumentWindow` | card | title | variant: "document" | A document window (pinstriped, white content area) |
 | `Drawer` | card | title | variant: "drawer" | A drawer sliding out of a window side (side: .trailing default, .leading); put it next to the Window in an HStack(spacing: 0) |
 | `FileCell` | listitem | title | icon: "doc" | A file cell of a Browser column (no triangle) |
 | `FinderIcon` | label | title | kind: "generic" | A Finder / desktop icon with its name below; icon: any icon name |
-| `FolderIcon` | label | title | icon: "folder", kind: "folder" | A translucent blue Aqua folder |
+| `FolderIcon` | label | title | icon: "folder", kind: "folder" | A translucent blue Aqua folder; icon: draws another folder picture ("applications", "sharing") |
 | `HelpButton` | button |  | label: "?", variant: "help" | The round help button with the question mark |
 | `InfoBar` | labeled | label, value |  | The Finder window status text under the toolbar: InfoBar("6 items", "2.4 GB available") |
 | `LevelIndicator` | progress | label |  | A capacity indicator (as in the Finder's disk info) |
@@ -3186,7 +3411,7 @@ the [Role catalogue](../rendering/roles.md).
 | `ListView` | list |  |  | A white list (single-column table) with blue selection |
 | `Matrix` | radiogroup | label |  | NSMatrix of radio buttons (Interface Builder name) |
 | `Menu` | menu | label |  | A menu; with no label it is a standalone (open) translucent menu |
-| `MenuBar` | toolbar |  |  | The translucent menu bar: SystemMenu(), AppMenu("Finder"), MenuTitle("File") …, Spacer(), MenuExtra/Text(clock) |
+| `MenuBar` | toolbar |  |  | The translucent menu bar: AppleMenu(), AppMenu("Finder"), MenuTitle("File") …, Spacer(), MenuExtra/Text(clock) |
 | `MenuExtra` | label | title |  | A menu extra (status item) at the right of the menu bar: MenuExtra(icon: "speaker") or MenuExtra("Mon 9:41 AM") |
 | `MenuItem` | menuitem | label |  | A menu item: shortcut: "⌘N", checked:, icon:, .disabled(), .highlighted() for the blue gel item under the pointer |
 | `MenuTitle` | menu | label | caret: false | A menu bar title; MenuTitle("File", open: true) { MenuItem(…) } pulls its menu down |
@@ -3195,7 +3420,7 @@ the [Role catalogue](../rendering/roles.md).
 | `OutlineView` | tree |  |  | An outline view with disclosure triangles |
 | `Panel` | card | title | variant: "utility" | A utility panel (Fonts, Colors, Inspector): small title bar and small gel buttons |
 | `PopUpButton` | select | label |  | A pop-up button: clear gel lozenge with the blue cap holding the double arrows; items:, selection:, open: |
-| `PreferenceIcon` | label | title | kind: "pref" | A System Preferences pane icon: glossy tile (color:) with the glyph and its name below |
+| `PreferenceIcon` | label | title | kind: "pref" | A System Preferences pane icon: its own picture (icon:) with its name below, else the name on a glossy tile (color:) |
 | `ProgressBar` | progress | label |  | Alias of ProgressIndicator |
 | `ProgressIndicator` | progress | label |  | The Aqua progress bar: blue gel with moving barber stripes; no value: the indeterminate blue-and-white pole |
 | `PullDownButton` | menu | label | variant: "pulldown" | A pull-down button: a gel lozenge with a single down arrow; open: true shows its menu |
@@ -3204,17 +3429,19 @@ the [Role catalogue](../rendering/roles.md).
 | `RadioGroup` | radiogroup | label |  | A radio matrix: RadioGroup("Show:", items: [...], selection:) |
 | `RoundButton` | button | icon | variant: "round" | A round gel button (NSCircularBezelStyle); on a MetalWindow the transport buttons of a media player |
 | `ScrollView` | scroll |  | variant: "vertical" | A scroll view with Aqua scroll bars: blue gel thumb, both arrows together at the bottom |
-| `SearchField` | textfield | placeholder | kind: "search" | A search field (rounded, with the magnifying glass) |
+| `SearchField` | textfield | placeholder | kind: "search" | A search field: a rounded text field (Jaguar had no search-field control, so no magnifier; R-PACK-031.C5) |
 | `SecureTextField` | textfield | placeholder | kind: "password" | A secure text field (bullets) |
-| `SegmentedControl` | segmented | label |  | A gel segmented control (items:, selection:) |
+| `SegmentedControl` | segmented | items |  | A segmented control (items:, selection:, label:); Jaguar had none, so it is drawn as a row of Aqua radio buttons (R-PACK-031.C5), except in a toolbar, where it keeps the Finder's gel View segments |
 | `Separator` | divider |  |  | A separator line (NSBox separator) |
 | `Sheet` | dialog | title | variant: "sheet" | A document-modal sheet sliding down from the title bar of the window drawn by the window chrome; buttons: [...], primary: |
 | `Slider` | slider | label |  | An Aqua slider: thin gel track and the blue gel knob (pointed when ticks: is set) |
+| `SourceItem` | listitem | title |  | A row of the Source list: SourceItem("Radio", icon: "radio"); .selected() for the chosen source |
+| `SourceList` | list |  |  | iTunes's Source list: SourceItem rows, each with its icon, on white with the blue selection |
 | `Spinner` | progress |  | kind: "circular" | The spinning (asynchronous) progress indicator with twelve grey spokes |
 | `StatusDisplay` | card | title | variant: "lcd" | The LCD-style status display of a brushed-metal media application: title, subtitle and a progress |
 | `Stepper` | stepper | label |  | The little arrows (NSStepper) beside a number field |
 | `StickyNote` | stickynote | text |  | A Stickies note |
-| `SystemMenu` | menu |  | caret: false, icon: "circle" | The system menu at the far left of the menu bar (drawn as a neutral blue gel orb); open: true shows its items |
+| `SystemMenu` | menu |  | caret: false, icon: "appleLogo" | Alias of AppleMenu: the Apple menu titled with the blue gel Apple logo |
 | `TabView` | tabs | items | placement: "top" | An Aqua tab view: gel tab segments centred on the top edge of a sunken box; TabViewItem("General") { … } children |
 | `TabViewItem` | tab | label |  | One tab of a TabView |
 | `TableView` | table |  |  | A table view: gel column headers (the sorted one in blue), alternating blue-white rows when variant: .alternating; columns:, rows:, sortColumn:, selectedRows: |
@@ -3239,10 +3466,12 @@ the [Role catalogue](../rendering/roles.md).
 | `AllProgramsButton` | button | label | label: "All Programs" | All Programs ▸ with the green arrow |
 | `BackButton` | button | label | label: "Back", systemImage: "arrow.left", variant: "toolbar" | Green round Back arrow |
 | `Balloon` | tooltip | text | placement: "top" | Notification balloon pointing at its child: Balloon("Updates are ready", message: "…") { TrayIcon("shield") } |
-| `BrandGlyph` | icon | name | name: "flag" | A neutral waving-flag glyph standing in for the system logo (Welcome screen, About boxes) |
+| `BrandGlyph` | icon | name | name: "windowsLogo" | The Windows flag (ADR-16.D1) of the Welcome screen and About boxes, masked from SVG in the pack stylesheet |
+| `CascadeMenu` | menu |  |  | A menu cascading from the Start menu (All Programs) or a menu: CascadeMenu { MenuItem("Windows Update", systemImage: "windows.update") } |
 | `CategoryLink` | link | label |  | Control Panel category: CategoryLink("Appearance and Themes", systemImage: "photo") — 32 px icon and blue text |
 | `CheckBox` | checkbox | label |  | 13 px box with the green check: CheckBox("Show hidden files", checked: true) |
 | `Clock` | text | content | content: "10:42 AM" | Taskbar clock |
+| `ColorBox` | swatches |  | variant: "paint" | Paint's colour box: the foreground and background colours, then 28 colours in two rows (colors:, selection:) |
 | `ComboBox` | select | label |  | Drop-down combo with the blue arrow button: ComboBox("Size", items:, selection:) |
 | `ContextMenu` | menu | label |  | Pop-up menu (white with the #316ac5 highlight) |
 | `DateTimePicker` | datepicker | label |  | Date picker field with the drop-down arrow |
@@ -3252,29 +3481,42 @@ the [Role catalogue](../rendering/roles.md).
 | `DialogBody` | vstack |  |  | Root of a dialog screen: the frame's title bar keeps only Close (and ? with .variant(.help)). |
 | `DropDownList` | select | label |  | Drop-down list (not editable) |
 | `FileIcon` | label | title |  | FileIcon("Budget.xls", systemImage: "doc") · .variant(.tiles) puts the name beside a 32 px icon |
+| `FolderBar` | text | content |  | Outlook Express's blue bar naming the folder shown: FolderBar("Inbox") |
 | `ForwardButton` | button | label | systemImage: "arrow.right", variant: "toolbar" | Green round Forward arrow |
 | `Frame` | card | title |  | Group box: thin rounded frame with a blue caption (also GroupBox) |
-| `GoButton` | button | label | label: "Go", systemImage: "arrow.right", variant: "toolbar" | The green Go arrow beside the address bar |
+| `GoButton` | button | label | label: "Go", systemImage: "go", variant: "toolbar" | The green Go arrow beside the address bar |
+| `GroupHeader` | text | content |  | A group heading of Explorer's icon views, bold with the blue rule fading to the right: GroupHeader("Hard Disk Drives") |
 | `IconView` | grid |  |  | Icons / Tiles view: a grid of FileIcon |
 | `ListBox` | list |  |  | Single-selection list box with a sunken border |
 | `ListView` | table |  |  | Details view: columns:, rows:, sortColumn:, selectedRows: |
 | `LogOffButton` | button | label | label: "Log Off", systemImage: "key" | Start menu footer: Log Off |
+| `MediaPlayer` | card | title |  | Windows Media Player 8's default skin: the blue rounded frame, the task list at the left, the transport along the bottom. MediaPlayer("Windows Media Player") { HStack { PlayerTaskList {…} NowPlaying {…} Playlist(…) {…} } PlayerStatus {…} TransportBar {…} } |
 | `MenuBar` | toolbar |  |  | A classic menu bar: MenuBarItem("File")… |
 | `MenuBarItem` | button | label | variant: "plain" | A menu bar title; .selected() when its menu is open |
 | `MessageBox` | dialog | title |  | Modal message box: MessageBox("Disk Cleanup", message: "…", systemImage: "exclamationmark.triangle", severity: .warning, buttons: ["OK"]) |
 | `MonthCalendar` | calendar |  |  | Month calendar with the blue title band |
 | `MultilineTextBox` | textfield | text | kind: "multiline" | Multi-line edit control |
 | `NotificationArea` | hstack |  |  | The light-blue tray at the right of the taskbar: TrayIcon… Clock |
+| `NowPlaying` | vstack |  |  | The black Now Playing pane: the artist, then the title in large type, the visualisation below |
 | `OptionButton` | radio | label |  | Radio button with the green dot (also RadioButton) |
+| `PaintTool` | button | label | iconOnly: true, variant: "painttool" | A Paint tool, 25 × 25: systemImage: one of freeSelect, select, eraser, fill, pick, magnifier, pencil, brush, airbrush, text, line, curve, rectangle, polygon, ellipse, roundRect; .selected() is pressed |
+| `PaintToolBox` | grid |  | columns: 2, spacing: 0, variant: "painttools" | Paint's tool box: sixteen PaintTools in two columns above the options box |
+| `PaneHeader` | text | content |  | The caption over a pane, with its close box: PaneHeader("Folders") |
 | `PasswordBox` | textfield | placeholder | kind: "password" | Password edit (black dots) |
+| `PlayerStatus` | hstack |  |  | The status line under Now Playing in green: PlayerStatus { Text("Playing") Spacer() Text("01:24") } |
+| `PlayerTask` | button | label |  | A task of the player's list, white bold text; .selected() underlined in orange |
+| `PlayerTaskList` | vstack |  |  | The player's task list down its left side (Now Playing … Skin Chooser), the Windows flag at its foot |
+| `Playlist` | list | title |  | The playlist pane at the right of Now Playing: Playlist("Sample Playlist") { PlaylistItem(…) } |
+| `PlaylistItem` | listitem | title |  | A song of the playlist; .selected() is the one playing, in red |
+| `PreviewPane` | vstack |  |  | Outlook Express's preview: the header block (PropertyRow From:, To:, Subject:) over the message text |
 | `ProgressBar` | progress | label |  | Green block progress: ProgressBar(value: 0.6) |
 | `PropertyRow` | labeled | label, value |  | A label: value line in a property sheet |
 | `PushButton` | button | label |  | 75×23 rounded button; .variant(.default) draws the blue default-button glow, .state(.hover) the orange one |
 | `QuickLaunch` | hstack |  |  | Quick Launch toolbar: small IconButtons beside Start |
 | `RadioButtonList` | radiogroup | label |  | RadioButtonList("View", items: […], selection:) |
-| `StartButton` | button | label | label: "start", systemImage: "flag" | The green Start button (.selected() while the menu is open) |
+| `StartButton` | button | label | label: "start", systemImage: "start" | The green start button with the Windows flag (ADR-16.D1); .selected() while the Start menu is open |
 | `StartMenu` | card | title |  | Two-column Start menu: StartMenu("Alex", avatar: "Alex") { StartMenuPrograms{…} StartMenuPlaces{…} } actions: { LogOffButton() TurnOffButton() } |
-| `StartMenuItem` | listitem | title |  | StartMenuItem("Internet", subtitle: "Web browser", systemImage: "globe") |
+| `StartMenuItem` | listitem | title |  | StartMenuItem("Internet", subtitle: "Internet Explorer", systemImage: "internet") — submenu: true draws the ▸ of My Recent Documents |
 | `StartMenuPlaces` | vstack |  |  | The light-blue right column (My Documents, Control Panel, Help, Search, Run…) |
 | `StartMenuPrograms` | vstack |  |  | The white left column of the Start menu (pinned and frequent programs) |
 | `StatusBar` | hstack |  |  | Window status bar of sunken StatusBarPanels |
@@ -3287,23 +3529,28 @@ the [Role catalogue](../rendering/roles.md).
 | `TaskPane` | vstack |  |  | Explorer's blue common-tasks pane holding TaskPaneSections |
 | `TaskPaneSection` | accordion | title | expanded: true | Collapsible task box: TaskPaneSection("File and Folder Tasks") { TaskLink(…) } · .variant(.special) for the dark-blue header |
 | `Taskbar` | hstack |  |  | The blue taskbar: StartButton, QuickLaunch, TaskbarButton…, Spacer, NotificationArea |
-| `TaskbarButton` | button | label |  | A window's taskbar button; .selected() for the active window |
+| `TaskbarButton` | button | label | systemImage: "app" | A window's taskbar button; .selected() for the active window |
 | `TextBox` | textfield | placeholder |  | Edit control with the #7f9db9 border |
+| `Throbber` | icon | name | name: "windowsLogo", variant: "throbber" | The Windows flag on white at the right end of Explorer's and Outlook Express's menu bar: MenuBar { … Spacer() Throbber() } |
 | `ToolBar` | toolbar |  |  | Explorer's Standard Buttons toolbar (flat buttons, raised on hover) |
 | `ToolBarButton` | button | label | variant: "toolbar" | ToolBarButton("Search", systemImage: "search") |
 | `ToolTip` | tooltip | text |  | Pale yellow tooltip |
 | `TrackBar` | slider |  |  | Slider with the pointed thumb: TrackBar(value: 30, in: 0...100, ticks: 10) |
+| `TransportBar` | hstack |  |  | The player's controls: round TransportButtons, the seek and volume sliders |
+| `TransportButton` | button | label | iconOnly: true, variant: "transport" | A round blue player button: TransportButton(systemImage: "play") · .variant(.large) for Play |
 | `TrayIcon` | icon | name |  | A 16 px notification icon |
 | `TreeView` | tree |  |  | Folders tree with dotted lines and +/− boxes |
 | `TreeViewItem` | treeitem | label |  | TreeViewItem("My Documents", systemImage: "folder") |
 | `TurnOffButton` | button | label | label: "Turn Off Computer", systemImage: "power" | Start menu / Welcome screen: the red power button |
-| `UpButton` | button | label | systemImage: "arrow.up", variant: "toolbar" | Up one level |
+| `UpButton` | button | label | systemImage: "up", variant: "toolbar" | Up one level |
 | `UpDown` | stepper | label |  | Spin box: UpDown("Copies", value: 2) |
 | `UserTile` | listitem | title |  | A user picture and name on the Welcome screen: UserTile("Alex", subtitle: "Type your password", image: …) |
 | `WelcomeBand` | hstack |  |  | Dark blue band at the top or bottom of the Welcome screen |
 | `WelcomeScreen` | vstack |  |  | The blue Welcome (log-on) screen: header band, centre, footer band |
 | `Window` | card | title |  | A Luna window drawn inside a Desktop: blue title bar with min/max/close. Window("My Computer", systemImage: "computer") { … } · .variant(.inactive / .dialog / .tool) |
+| `WindowsLogo` | icon | name | name: "windowsLogo", variant: "logo" | The Windows XP flag (ADR-16.D1): four waving panes in red, green, blue and yellow, masked from SVG in the pack stylesheet |
 | `Wizard` | card | title |  | Wizard page: white header band (title, subtitle:, systemImage:), body, and actions: { < Back · Next > · Cancel } |
+| `Workspace` | zstack |  | alignment: "topLeading", variant: "paint" | Paint's grey workspace around the picture: Workspace { Canvas { … }.frame(width:height:) } |
 
 <!-- end catalogue: winxp -->
 
@@ -3316,38 +3563,42 @@ the [Role catalogue](../rendering/roles.md).
 | `AllProgramsButton` | button | label | label: "All Programs" | All Programs with the arrow |
 | `BackButton` | button | label | iconOnly: true, systemImage: "arrow.left" | Round glossy blue Back button |
 | `Balloon` | tooltip | text | placement: "top" | Notification balloon pointing at its child: Balloon("Title", message: "…") { TrayIcon("shield") } |
-| `BrandGlyph` | icon | name | name: "flag" | Neutral glyph standing in for the system logo |
+| `BrandGlyph` | icon | name | name: "windowsLogo" | The Windows flag (ADR-16.D1) of the Welcome Center and About boxes, masked from SVG in the pack stylesheet |
 | `BreadcrumbBar` | breadcrumb | items |  | Address bar as breadcrumbs: BreadcrumbBar(["Alex", "Documents", "Projects"]) |
 | `CategoryLink` | link | label |  | Control Panel category with a 32 px icon |
 | `CheckBox` | checkbox | label |  | Check box |
 | `Clock` | text | content | content: "10:42 AM" | Taskbar clock |
-| `ClockGadget` | text | content |  | Analog clock gadget (hands at 10:10); the text is the caption under the face |
+| `ClockGadget` | text | content |  | Analog clock gadget (hands at 10:10); the text is the caption under the face, empty for none |
 | `ComboBox` | select | label |  | Combo box |
 | `CommandBar` | toolbar |  |  | Explorer's dark blue command bar: CommandButton("Organize", dropdown: true)… |
 | `CommandButton` | button | label | variant: "command" | A command bar button (white text, glass on hover) |
-| `CommandLink` | listitem | title | systemImage: "arrow.right" | Task dialog command link: green arrow, title and subtitle: |
+| `CommandLink` | listitem | title | systemImage: "command.arrow" | Task dialog command link: green arrow, title and subtitle: |
 | `ConsentBanner` | alert | title |  | UAC banner: coloured band with a shield: ConsentBanner("A program needs your permission", severity: .warning) |
 | `ContextMenu` | menu | label |  | Pop-up menu with the icon gutter |
 | `DateTimePicker` | datepicker | label |  | Date picker field |
 | `DefaultButton` | button | label | variant: "default" | The default (Enter) button |
-| `Desktop` | canvas |  |  | The desktop with an aurora-like wallpaper; place windows, icons and gadgets with .position(x:y:) |
+| `Desktop` | canvas |  |  | The desktop with the aurora wallpaper drawn in the stylesheet; place windows, icons and the Sidebar with .position(x:y:) |
 | `DesktopIcon` | label | title |  | DesktopIcon("Computer", systemImage: "computer") — 48 px icon, white label; .selected() |
 | `DetailsPane` | card | title |  | The gradient Details pane at the foot of Explorer: DetailsPane("Report.docx", subtitle:, systemImage:) { PropertyRow(…) } |
 | `DialogBody` | vstack |  |  | Root of a dialog screen: the frame keeps only Close (and ? with .variant(.help)) |
 | `DialogFooter` | hstack |  |  | The grey footer band of a dialog (buttons, a 'Details' expander) — last child of DialogBody |
+| `DriveTile` | listitem | title |  | A drive in Computer: its icon, name, the capacity bar and the free space: DriveTile("Local Disk (C:)", subtitle: "14.2 GB free of 30.0 GB", systemImage: "drive") { ProgressBar(value: 0.53) } |
 | `DropDownList` | select | label | variant: "dropdown" | Drop-down list drawn as a glossy button |
 | `ExpandoButton` | button | label | systemImage: "chevron.down", variant: "expando" | Task dialog's 'See details' expander: round arrow button and its label |
 | `FavoriteLink` | navitem | label |  | FavoriteLink("Documents", systemImage: "folder") |
+| `FeedGadget` | text | content | content: "View headlines" | The Feed Headlines gadget: the dark panel with the feed symbol |
 | `FileIcon` | label | title |  | FileIcon("Report.docx", systemImage: "doc") · .variant(.tiles) |
 | `ForwardButton` | button | label | iconOnly: true, systemImage: "arrow.right" | Round glossy blue Forward button |
 | `Frame` | card | title |  | Group box (also GroupBox) |
-| `GadgetSidebar` | vstack |  |  | The translucent Sidebar strip holding gadgets |
+| `GadgetSidebar` | vstack |  |  | The translucent Sidebar along the right edge: ClockGadget, SlideShowGadget, FeedGadget… |
+| `GroupHeader` | text | content |  | A group heading of Explorer's views, blue with the rule after it: GroupHeader("Hard Disk Drives (1)") |
 | `IconView` | grid |  |  | Icons view: a grid of FileIcon |
 | `InfoBar` | alert | title |  | The yellow information bar |
 | `ListBox` | list |  |  | List box |
 | `ListView` | table |  |  | Details view: columns:, TableRow children or rows:, sortColumn:, selectedRows: |
 | `LockButton` | button | label | iconOnly: true, systemImage: "lock" | Amber lock button |
 | `MainInstruction` | text | content |  | The big blue (#003399) main instruction of a task dialog or Aero wizard |
+| `MediaPlayer` | card | title |  | Windows Media Player 11: the black glass frame, the tabs, the library and the transport along the bottom. MediaPlayer("Windows Media Player") { PlayerTabs {…} … TransportBar {…} } |
 | `MenuBar` | toolbar |  |  | A classic menu bar |
 | `MenuBarItem` | button | label | variant: "plain" | A menu bar title; .selected() when open |
 | `MonthCalendar` | calendar |  |  | Month calendar |
@@ -3358,20 +3609,28 @@ the [Role catalogue](../rendering/roles.md).
 | `NotificationArea` | hstack |  |  | Tray at the right of the taskbar: TrayIcon… Clock |
 | `OptionButton` | radio | label |  | Radio button (also RadioButton) |
 | `PasswordBox` | textfield | placeholder | kind: "password" | Password edit |
+| `PlayerTab` | button | label |  | A tab of the player, its arrow below; .selected() lit |
+| `PlayerTabs` | hstack |  |  | The player's tabs along its top: PlayerTab("Now Playing") … PlayerTab("Media Guide") |
+| `Playlist` | list | title |  | The player's List pane: Playlist("Unsaved List") { PlaylistItem(…) } |
+| `PlaylistItem` | listitem | title |  | A song of the list; .selected() is the one playing |
 | `PowerButton` | button | label | iconOnly: true, systemImage: "power" | Red power (sleep) button |
 | `PowerMenuButton` | button | label | iconOnly: true, systemImage: "chevron.right" | The arrow opening the shut-down menu |
+| `PreviewPane` | vstack |  |  | Windows Mail's preview: the header band (PropertyRow From:, To:, Subject:) over the message |
 | `ProgressBar` | progress | label |  | Green glossy progress bar; .variant(.paused) yellow, .variant(.error) red |
 | `PropertyRow` | labeled | label, value |  | A label: value property line |
 | `PushButton` | button | label |  | Glossy push button; .state(.hover) light-blue, .variant(.default) blue border |
 | `QuickLaunch` | hstack |  |  | Quick Launch toolbar |
 | `RadioButtonList` | radiogroup | label |  | RadioButtonList("View", items: […], selection:) |
+| `RefreshButton` | button | label | iconOnly: true, label: "Refresh", systemImage: "refresh" | The refresh button at the right end of the address bar |
 | `SearchBox` | textfield | placeholder | kind: "search", placeholder: "Search" | Explorer search box (italic prompt, magnifier at the right) |
-| `StartButton` | button | label | systemImage: "flag" | Alias of StartOrb |
-| `StartMenu` | card | title |  | Glass Start menu: StartMenu("Alex", avatar:, avatarImage:) { StartMenuPrograms{…} StartMenuPlaces{…} } |
-| `StartMenuItem` | listitem | title |  | StartMenuItem("Internet", subtitle: "Web browser", systemImage: "globe") |
+| `SeekBar` | slider |  |  | The player's thin seek bar above the transport: SeekBar(value: 40, in: 0...100) |
+| `SlideShowGadget` | vstack |  |  | The Slide Show gadget: a framed Thumbnail on the Sidebar |
+| `StartButton` | button | label | systemImage: "start" | Alias of StartOrb |
+| `StartMenu` | card | title |  | Glass Start menu: StartMenu("Nathan", systemImage: "user.picture") { StartMenuPrograms{…} StartMenuPlaces{…} } — the user's picture framed above its top edge |
+| `StartMenuItem` | listitem | title |  | StartMenuItem("Internet", subtitle: "Internet Explorer", systemImage: "internet") — submenu: true draws the ▸ of Recent Items |
 | `StartMenuPlaces` | vstack |  |  | The glass right pane (user folders, Control Panel, power buttons) |
 | `StartMenuPrograms` | vstack |  |  | The white left pane (programs, All Programs, Start Search) |
-| `StartOrb` | button | label | systemImage: "flag" | The round glossy Start orb with a neutral glyph; .selected() while the menu is open |
+| `StartOrb` | button | label | systemImage: "start" | The round glass Start orb with the Windows flag (ADR-16.D1); .selected() while the Start menu is open |
 | `StartSearch` | textfield | placeholder | kind: "search", placeholder: "Start Search" | The search box at the foot of the Start menu |
 | `StatusBar` | hstack |  |  | Status bar |
 | `StatusBarPanel` | text | content |  | One status bar field |
@@ -3382,17 +3641,1205 @@ the [Role catalogue](../rendering/roles.md).
 | `Taskbar` | hstack |  |  | The black glass taskbar: StartOrb, QuickLaunch, TaskbarButton…, NotificationArea |
 | `TaskbarButton` | button | label |  | A window's glass taskbar button; .selected() for the active window |
 | `TextBox` | textfield | placeholder |  | Edit control |
+| `Thumbnail` | label | title | variant: "sea" | A picture's thumbnail, drawn in the stylesheet (never a photograph), its name below: Thumbnail("Harbor at dawn").variant(.sea / .hills / .autumn / .flower / .desert / .winter) |
+| `ToolBar` | toolbar |  |  | Windows Mail's light toolbar: ToolBarButton("Reply", systemImage: "reply")… |
+| `ToolBarButton` | button | label | variant: "toolbar" | A toolbar button: icon then label, glass on hover |
 | `ToolTip` | tooltip | text |  | Gradient tooltip |
 | `TrackBar` | slider |  |  | Slider: TrackBar(value: 30, in: 0...100, ticks: 10) |
+| `TransportBar` | hstack |  |  | The player's black glass controls: round TransportButtons and the volume |
+| `TransportButton` | button | label | iconOnly: true, variant: "transport" | A round player button: TransportButton(systemImage: "next") · .variant(.large) the blue Play orb |
 | `TrayIcon` | icon | name |  | A 16 px notification icon |
 | `TreeView` | tree |  |  | Tree with the Vista hollow/filled triangles |
 | `TreeViewItem` | treeitem | label |  | TreeViewItem("Documents", systemImage: "folder") |
 | `UpDown` | stepper | label |  | Spin box |
 | `WeatherGadget` | stat | label, value |  | Weather gadget: WeatherGadget("Harbor City", "21°", change: "H 24° L 15°", systemImage: "sun") |
 | `Window` | card | title |  | An Aero glass window drawn inside a Desktop: Window("Pictures", systemImage: "photo") { … } · .variant(.inactive / .dialog / .tool) |
+| `WindowsLogo` | icon | name | name: "windowsLogo", variant: "logo" | The Windows flag (ADR-16.D1): four waving panes in red, green, blue and yellow, masked from SVG in the pack stylesheet |
 | `Wizard` | card | title |  | Aero wizard page: main instruction header, white body, grey footer actions: { Next · Cancel } |
 
 <!-- end catalogue: vista -->
+
+## amiga — Amiga Workbench
+
+<!-- catalogue: amiga — generate with `mockitdown elements amiga --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `BoolGadget` | button | label |  | A boolean gadget: a bordered button |
+| `CheckMarkItem` | menuitem | label, shortcut | checked: true | A menu item with its check mark at the left (checked: false hides it) |
+| `Clock` | card | title | title: "Clock", variant: "clock" | The Clock tool: a small window with an analogue face (hands at ten past ten) |
+| `DiskIcon` | label | title | icon: "disk", kind: "disk" | A 3.5-inch disk icon (a volume) |
+| `DrawerIcon` | label | title | icon: "drawer", kind: "drawer" | A drawer icon (a directory) |
+| `GuruMeditation` | dialog | message | inline: true, message: "Guru Meditation #00000004.0000AAC0", title: "Software Failure.  Press left mouse button to continue.", variant: "guru" | The Kickstart alert: red text on black inside a red border, "Software Failure.  Press left mouse button to continue." over "Guru Meditation #…" (message:) |
+| `Menu` | menu | label | caret: false | A menu title of the MenuStrip; Menu("Workbench", open: true) { MenuItem(…) } shows its items, blue on white, the open title complemented |
+| `MenuItem` | menuitem | label, shortcut |  | A menu item: MenuItem("Open", shortcut: "O") shows the Amiga key before the letter; .highlighted() complements it (orange on black); .disabled() ghosts it |
+| `MenuStrip` | toolbar |  |  | The menu strip that replaces the screen title bar while the right mouse button is held: Menu titles, one of them open: true |
+| `Preferences` | card | title | title: "Preferences", variant: "tool" | The Preferences tool: the colour sliders (PropGadget for red, green and blue) beside the four pens, and BoolGadget buttons |
+| `ProjectIcon` | label | title | icon: "project", kind: "project" | A project icon (a document) |
+| `PropGadget` | slider | label |  | A proportional gadget: a knob in a blue well (value: 0…1); also the scroll gadgets of a window |
+| `RamDiskIcon` | label | title | icon: "ramdisk", kind: "ramdisk", title: "RAM DISK" | The RAM disk icon (RAM:) |
+| `Requester` | dialog | message | buttons: ["Retry", "Cancel"], inline: true, primary: "Retry", title: "System Request", variant: "requester" | A system requester drawn in place: a window titled "System Request" with its text over the blue background and Retry and Cancel (buttons:) as BoolGadgets at the bottom corners |
+| `ScreenTitleBar` | toolbar | title | title: "Workbench release." | The screen title bar across the top: white, the title and free memory (a Text child) in blue at the left, the screen depth gadgets at the right |
+| `Separator` | divider |  |  | A dividing line |
+| `Shell` | card | title | title: "AmigaShell", variant: "shell" | The AmigaShell (CLI) window: Text lines in Topaz, white on blue, the prompt "1.SYS:>" and an orange block cursor at the end of the last line |
+| `StringGadget` | textfield | text |  | A string gadget: a framed text field with the orange cursor |
+| `ToolIcon` | label | title | icon: "tool", kind: "tool" | A tool icon (a program): ToolIcon("Clock", icon: "clock") draws the tool's own icon (clock, notepad, calculator, shell, prefs, printer), else a generic program |
+| `TrashcanIcon` | label | title | icon: "trashcan", kind: "trashcan", title: "Trashcan" | The Trashcan drawer of a disk |
+| `Window` | card | title | variant: "workbench" | An Intuition window: white frame, title bar with the close gadget at the left and the two depth gadgets at the right, sizing gadget at the bottom right. .workbench and .drawer windows have proportional scroll gadgets on the right and bottom borders, .tool windows none; .inactive() leaves the title bar unfilled |
+| `WorkbenchScreen` | canvas |  |  | The Workbench screen: the blue background under the ScreenTitleBar (or a MenuStrip while the right mouse button is held). Disk and RAM disk icons left unpositioned line up down the right edge; place windows and other icons with .position(x:y:) |
+
+<!-- end catalogue: amiga -->
+
+## appkit-classic — AppKit (macOS 14)
+
+<!-- catalogue: appkit-classic — generate with `mockitdown elements appkit-classic --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `AppMenu` | menu | label | caret: false | The menu named after the frontmost application, in bold |
+| `AppleLogo` | icon | name | name: "apple.logo", variant: "logo" | The Apple logo, the pack's glyph appleLogo in the text colour; also Image(systemName: "apple.logo") |
+| `AppleMenu` | menu |  | caret: false, icon: "apple.logo" | The Apple menu at the far left of the menu bar, titled with the Apple logo; open: true shows its items |
+| `Desktop` | canvas |  |  | The macOS 14 desktop over its picture (rolling hills drawn in the stylesheet, never Apple's picture): MenuBar first, then windows, icons and the Dock placed with .position(x:y:) |
+| `DesktopIcon` | label | title |  | A disk, folder or file on the desktop, its name below |
+| `Dock` | hstack |  |  | The Dock: DockItem…, a DockSeparator, then folders and the Trash |
+| `DockItem` | button | label | variant: "dock" | An icon in the Dock; .running() adds the dot under it |
+| `DockSeparator` | divider |  |  | The line between the applications and the folders in the Dock |
+| `FileIcon` | label | title |  | A file or folder in a Finder window's icon view, its icon over its name; .selected() |
+| `MenuBar` | hstack |  |  | The menu bar inside a Desktop: AppleMenu(), AppMenu("Finder"), MenuBarMenu("File")…, Spacer(), MenuBarExtra("wifi")…, MenuBarClock("Mon Nov 23  9:41 AM") |
+| `MenuBarClock` | text | content |  | The date and time at the right end of the menu bar |
+| `MenuBarExtra` | icon | name |  | A status item at the right of the menu bar: MenuBarExtra("wifi") |
+| `MenuBarMenu` | menu | label | caret: false | A menu of the menu bar; open: true shows its items |
+| `NSAlert` | dialog | title | icon: "appkit.app", variant: "alert" | An alert: narrow and centred, the application's icon above the bold message, the informative text, and the buttons full width |
+| `NSBox` | card | title | variant: "box" | A box: its title above a rounded, faintly filled box |
+| `NSBrowser` | hstack |  |  | A column browser (the Finder's column view): NSBrowserColumn children |
+| `NSBrowserCell` | listitem | title | chevron: true, icon: "folder" | A folder of an NSBrowser column: its icon, its name and the chevron |
+| `NSBrowserColumn` | list |  | variant: "plain" | One column of an NSBrowser |
+| `NSButton` | button | label | variant: "push" | A button: .variant(.push) (default), .default (the accent default button), .help (round ?), .disclosure (the square chevron button), .gradient (the small square +/- of a list's foot), .bevel (a large rounded square), .inline, .recessed; .inactive() as in a window that is not key |
+| `NSColorWell` | color | color |  | A colour well: the colour in a rounded well with the arrow for the colour panel |
+| `NSComboBox` | select | label | kind: "combo" | A combo box: a text field with the arrow button at the right |
+| `NSDatePicker` | datepicker | label | variant: "field" | A date picker: the date in a text field with a stepper |
+| `NSImageView` | image | name |  | An image view |
+| `NSInspector` | card | title | variant: "inspector" | An inspector: a trailing column on the window background, separated by a hairline |
+| `NSLevelIndicator` | progress | value | variant: "level" | A level indicator: discrete segments, green, yellow at the warning level and red at the critical one (value 0 to 1) |
+| `NSMenu` | menu | label |  | A menu: the rounded translucent panel, the highlighted item in the accent colour |
+| `NSMenuItem` | menuitem | label |  | An item of an NSMenu: its title, a shortcut:, a checkmark with checked:, a submenu |
+| `NSOutlineItem` | treeitem | label |  | A row of an NSOutlineView; rows nested in it are its children |
+| `NSOutlineView` | tree |  |  | An outline view: rows with disclosure triangles, the levels indented |
+| `NSPanel` | card | title | variant: "panel" | A utility panel: a small title bar with small traffic lights |
+| `NSPathControl` | breadcrumb | items |  | A path control: each folder's icon and name, separated by chevrons |
+| `NSPopUpButton` | select | label | variant: "menu" | A pop-up button: the chosen item and the double arrows in a blue cap at the right |
+| `NSPopover` | dialog | title | variant: "popover" | A popover: a rounded panel with its arrow pointing at its anchor |
+| `NSProgressIndicator` | progress | label |  | A progress indicator: a thin bar in the accent colour; .variant(.spinning) is the spinning gear |
+| `NSPullDownButton` | menu | label | variant: "pulldown" | A pull-down button: a title and a single chevron; open: true shows its menu |
+| `NSRuleEditor` | vstack |  |  | A rule editor (as in a smart folder): rows of pop-up buttons and fields with − and + buttons at the right of each row |
+| `NSScroller` | progress | value | variant: "horizontal" | An overlay scroller: the rounded knob (value: its length) on a thin track; .variant(.vertical) stands it up |
+| `NSSearchField` | textfield | placeholder | kind: "search" | A search field: rounded, the magnifying glass first |
+| `NSSecureTextField` | textfield | placeholder | kind: "password" | A secure text field: dots for the text |
+| `NSSegmentedControl` | segmented | items |  | A segmented control: the selected segment raised in white on a grey track; in a toolbar the segments are plain icons |
+| `NSSheet` | dialog | title | variant: "sheet" | A sheet: hangs from below the window's title bar over the dimmed window, with rounded corners |
+| `NSSlider` | slider | label |  | A slider: a thin track, the accent fill and a round white knob; ticks: draws tick marks (the knob pointed); .variant(.circular) is the round knob |
+| `NSSourceList` | list |  | variant: "sidebar" | A source list (the sidebar): grey section titles over rows with icons tinted in the accent colour and a rounded selection |
+| `NSSplitView` | hstack |  |  | Panes side by side, divided by hairlines (thin dividers) |
+| `NSStatusItem` | icon | name |  | A status item at the right of the menu bar |
+| `NSStepper` | stepper | label |  | A stepper: the small up and down arrows beside a value |
+| `NSSwitch` | toggle | label | variant: "switch" | A switch: the accent colour when on |
+| `NSTabView` | tabs |  | placement: "top" | A tab view: the tabs as a segmented row centred on the top edge of a box |
+| `NSTabViewItem` | tab | label |  | One tab of an NSTabView |
+| `NSTableColumn` | tablecolumn | title |  | A column of an NSTableView: its header title |
+| `NSTableRow` | tablerow |  |  | A row of an NSTableView: one view per column; .selected() |
+| `NSTableView` | table |  |  | A table view: column headers with the sort indicator on the sorted column (sortColumn:), the selected rows in the accent colour (selectedRows: or .selected() on a row), alternating rows with .variant(.alternating) |
+| `NSTextField` | textfield | placeholder |  | A text field: a square-cornered white field with a hairline frame; the focus ring with .state(.focused) |
+| `NSTextView` | textfield | text | kind: "multiline" | A text view: the editable text area of a document window |
+| `NSTokenField` | hstack |  |  | A token field: a text field holding Tag tokens as rounded blue capsules |
+| `NSToolbar` | hstack |  |  | The unified title bar and toolbar of a window: the title (Text) and NSToolbarItem icons, plain without capsules, over a hairline; first in an NSWindow it carries the traffic lights |
+| `NSToolbarItem` | button | label | variant: "toolbar" | A toolbar item: its icon alone, plain, with no capsule; .selected() shows it pressed |
+| `NSVisualEffectView` | vstack |  | variant: "sidebar" | A view on a material: .variant(.sidebar), .menu, .popover, .hudWindow |
+| `NSWindow` | card | title |  | A macOS 14 window: 10-point corners, the traffic lights, its title centred in the title bar; with an NSToolbar first it is a unified title bar and toolbar. .inactive() greys the lights and the title; .variant(.panel) is a utility panel's small title bar |
+| `Window` | card | title |  | A window on the Desktop (the same as NSWindow): Window("Notes") { … }; .inactive() for a window behind the key window |
+| `WindowToolbar` | hstack |  |  | A window's toolbar (the same as NSToolbar) |
+
+<!-- end catalogue: appkit-classic -->
+
+## atlassian — Atlassian
+
+<!-- catalogue: atlassian — generate with `mockitdown elements atlassian --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `Avatar` | avatar | name |  | Avatar: a person's initials or picture; size: "xsmall", "small", "medium", "large" or "xlarge", shape: "square", presence: "online", "busy" or "offline" |
+| `AvatarGroup` | toolbar |  | variant: "avatars" | Avatar group: overlapping Avatar items; a Badge ends it with the number of the others |
+| `Badge` | badge | text | variant: "default" | Badge: a number; .default, .primary, .important, .added or .removed, max: |
+| `Banner` | alert | message | icon: "status.warning", severity: "warning", variant: "banner" | Banner: one line across the top of the page; severity: "warning", "error" or "announcement" (with icon: "status.error" or "megaphone") |
+| `Board` | board |  |  | Jira's board: BoardColumn children side by side |
+| `BoardColumn` | boardcolumn | title | addButton: false | Column of a Board: the status, the number of its cards (count:) and IssueCard children; addButton: true ends it with Create |
+| `Breadcrumbs` | breadcrumb | items |  | Breadcrumbs: the path to the page, separated by slashes |
+| `Button` | button | label | variant: "default" | Button: .default, .primary, .subtle, .warning, .danger, .discovery or .link; icon:, trailingIcon:, dropdown: true, selected: true, loading: true, size: "compact" |
+| `ButtonGroup` | toolbar |  | variant: "group" | Button group: related buttons side by side |
+| `Checkbox` | checkbox | label |  | Checkbox: label, checked: true |
+| `DatePicker` | datepicker | label |  | Date picker: a field with the calendar icon; selection: "2026-12-18" |
+| `DropdownItem` | menuitem | label |  | Item of a DropdownMenu |
+| `DropdownMenu` | menu | label |  | Dropdown menu: a button or, with icon: only, an icon button opening DropdownItem entries |
+| `DynamicTable` | table |  |  | Dynamic table: columns:, rows: or TableRow children, sortColumn:; variant: "bordered" for the ruled table inside a Confluence page |
+| `EmptyState` | emptystate | title | icon: "search" | Empty state: title, description: and actions |
+| `EndItem` | button | icon | iconOnly: true, variant: "nav" | Top nav end item: an icon button of the TopNavigation, e.g. EndItem("help") |
+| `Flag` | toast | message | closable: true, icon: "status.information", position: "bottomLeading", severity: "information" | Flag: the toast at the bottom left: message, description:, actions:; severity: "information", "success", "warning" or "error" with the icon "status.…" of that name |
+| `IconButton` | button | icon | iconOnly: true, variant: "default" | Icon button: an icon alone in a Button, e.g. IconButton("more", variant: "subtle") |
+| `InlineMessage` | alert | title | icon: "status.warning", severity: "warning", variant: "inline" | Inline message: an icon, a bold title and secondary text inside the page |
+| `IssueCard` | kanbancard | title | variant: "task" | Card of a work item on the Board: the summary, type: "story", "task", "bug", "epic" or "subtask", key:, labels: […], points:, priority: "highest", "high", "medium", "low" or "lowest", and assignee: |
+| `Link` | link | label, destination |  | Link in the link colour |
+| `Lozenge` | badge | text | variant: "default" | Lozenge: a status; .default, .success, .removed, .inprogress, .new or .moved, emphasis: "bold" for the filled one |
+| `Main` | vstack |  | alignment: "stretch" | Navigation system, main: the page's content on the default surface |
+| `Modal` | dialog | title | closable: true | Modal dialog: title, body, footer: buttons at the right |
+| `NavigationItem` | navitem | label |  | Side nav menu item: icon:, selected: true, badge:, nested NavigationItem children with expanded: true; .flyout opens a panel, .external another app |
+| `NavigationSection` | section | title |  | Side nav menu section with its heading |
+| `PageHeader` | card | title |  | Page header: breadcrumbs:, the title with icon:, actions: at the right, and a bar of filters below |
+| `PageLayout` | hstack |  | alignment: "stretch", spacing: 0 | Navigation system, layout: the area under the TopNavigation, holding the SideNavigation and Main |
+| `PageTree` | tree |  |  | Confluence's page tree: PageTreeItem branches and leaves |
+| `PageTreeItem` | treeitem | label | icon: "page" | Page of a PageTree: label, selected: true, expanded:, hasChildren: true, nested PageTreeItem children |
+| `Popup` | card | title | variant: "popup" | Popup: a floating panel on the overlay surface |
+| `ProgressBar` | progress | label |  | Progress bar: value: 0…1; .default, .success or .inverse |
+| `Radio` | radio | label |  | Radio: label, checked: true |
+| `SearchField` | textfield | placeholder | kind: "search" | Text field with the search icon |
+| `SectionMessage` | alert | title | icon: "status.information", severity: "information" | Section message: title, message:, actions:; severity: "information", "warning", "error", "success" or "discovery" with the icon "status.…" of that name |
+| `Select` | select | label |  | Select: label, value:, options:, open: true |
+| `SideNavigation` | sidebar | title |  | Navigation system, side nav: header:, NavigationItem and NavigationSection children, footer:; 320 px wide, or width: |
+| `Spinner` | progress |  | kind: "spinner" | Spinner; size: "small", "medium" or "large" |
+| `SplitButton` | toolbar |  | variant: "split" | Split button: a Button joined to an IconButton with its menu |
+| `Tabs` | tabs | items | placement: "top" | Tabs: Tab children or items:, the selected one underlined |
+| `Tag` | chip | label | variant: "tag" | Tag: a label with an outline, color: "blue", "green", "orange", "purple", "red", "teal", "magenta" or "yellow", removable: true |
+| `TextArea` | textfield | label | kind: "multiline" | Text area: label, value:, placeholder:, rows: |
+| `Textfield` | textfield | label |  | Text field: label, value:, placeholder:, required: true, helper:, error: |
+| `Toggle` | toggle | label |  | Toggle: the track with its check mark or cross |
+| `Tooltip` | tooltip | text |  | Tooltip: a short text on the bold neutral colour beside its anchor |
+| `TopNavigation` | appbar | title | logo: "atlassian", navigationIcon: "app.switcher" | Navigation system, top nav: the app switcher, product: "jira", "confluence" or "atlassian" (its logo) and the product's name, search: in the centre with a primary Button beside it, EndItem icons, notifications: and the profile's avatar: |
+
+<!-- end catalogue: atlassian -->
+
+## beos — BeOS R5
+
+<!-- catalogue: beos — generate with `mockitdown elements beos --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `BAlert` | dialog | message | buttons: ["OK"], icon: "alert-info", primary: "OK", severity: "info", variant: "alert" | A BAlert: its icon at the left on a darker strip (icon: alert-info, alert-idea, alert-warning, alert-stop, with severity info, idea, warning or stop), the message, the buttons at the bottom right; centred on the screen, inline: true draws it in place |
+| `BBox` | card | title | variant: "box" | A BBox: an etched frame with its label on the top edge |
+| `BButton` | button | label |  | A BButton: rounded at its corners with the 3-D bevel; .defaultButton() (or variant default) outlines the default button in a darker frame |
+| `BCheckBox` | checkbox | label |  | A BCheckBox: a sunken white box, crossed with the blue-grey mark when on (isOn: true) |
+| `BColorControl` | hstack |  |  | A BColorControl: the ramps of grey, red, green and blue in a sunken frame, the children (the Red, Green and Blue fields) at its right |
+| `BListView` | list |  |  | A BListView: rows on white in a sunken frame, the selected row grey |
+| `BMenuField` | select | label |  | A BMenuField: its label at the left of a pop-up menu button showing the choice with a down arrow at its right |
+| `BOutlineListView` | tree |  |  | A BOutlineListView: a BListView whose items open and close with triangles |
+| `BRadioButton` | radio | label |  | A BRadioButton: a sunken round button, its centre the blue-grey mark when chosen (isOn: true) |
+| `BScrollBar` | slider |  | orientation: "horizontal", variant: "scrollbar" | A BScrollBar: a grey trough with arrows at both ends and a bevelled knob carrying three grip lines (orientation: horizontal or vertical) |
+| `BSlider` | slider | label |  | A BSlider: a sunken bar filled to its value with a bevelled knob |
+| `BStatusBar` | progress | label |  | A BStatusBar: its label above the bar at the left and its text at the right, the bar filled in blue |
+| `BTabView` | tabs |  | placement: "top" | A BTabView: its tabs along the top, the chosen one joined to the panel below |
+| `BTextControl` | textfield | label |  | A BTextControl: its label at the left of a sunken white field (text:); .focused() draws the field's frame in the keyboard navigation blue |
+| `BeMenu` | menu | label | caret: false, icon: "beos-logo" | The Be menu: the BeOS logo at the top of the Deskbar; open: true drops its items to the left of the Deskbar (About BeOS, Find…, the folders Applications, Demos and Preferences with .submenu()) |
+| `Deskbar` | vstack |  |  | The Deskbar at the top right of the screen: the Be menu (BeMenu, the BeOS logo) on top, the replicant tray with the clock (DeskbarTray) below it, then one DeskbarItem per running application |
+| `DeskbarClock` | text | content | content: "7:17 PM" | The Deskbar's clock, at the right of the tray |
+| `DeskbarItem` | label | title | icon: "application" | A running application in the Deskbar: its small icon and name (icon: tracker, netpositive, styled-edit, mediaplayer, pulse, terminal, people, mail, preferences); .selected() for the active one |
+| `DeskbarTray` | hstack |  |  | The replicant tray below the Be menu: a sunken strip holding the tray's icons at its left and the clock (DeskbarClock) at its right |
+| `Desktop` | canvas |  |  | The BeOS desktop: the blue background behind the windows, the Deskbar at its top right when left unpositioned; place DesktopIcons, windows and menus with .position(x:y:) |
+| `DesktopIcon` | label | title | icon: "document" | An icon on the desktop: the 32-point icon over its name in white (icon: volume, home, folder, trash, bookmark, netpositive, document, application, query); .selected() inverts the name |
+| `MenuBar` | toolbar |  |  | A window's menu bar across the top of its frame: MenuTitle children in black on the menu grey |
+| `MenuTitle` | button | label | variant: "menutitle" | A menu's title in a window's menu bar; .highlighted() while its menu is open |
+| `TrackerIcon` | label | title | icon: "document" | A file or folder in a Tracker window's icon view: the 32-point icon over its name; .selected() inverts the name |
+| `TrackerWindow` | card | title |  | A Tracker window: the folder's name in the tab, the menu bar File, Window and Attributes, the files in the list view (a Table with the columns Name, Size and Modified) or as TrackerIcons; subtitle: the count of items at the bottom left beside the horizontal scroll bar |
+| `Window` | card | title |  | A BeOS window: its title in the tab at the top left, only as wide as the title, with the close box at the tab's left and the zoom box at its right; .focused() makes the tab yellow; the grey frame holds the content (a MenuBar first); .variant("document") a white text area with a scroll bar |
+| `Workspaces` | card | title | title: "Workspaces" | The Workspaces window: the screen's nine workspaces as small desktops, the current one first; its children are small windows drawn in the first |
+
+<!-- end catalogue: beos -->
+
+## blackberry — BlackBerry
+
+<!-- catalogue: blackberry — generate with `mockitdown elements blackberry --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `ActivityIndicator` | progress |  | kind: "circular" | The busy indicator: a ring turning in the blue highlight |
+| `AppIcon` | label | title | icon: "folder" | An application's icon with its name; in the Dock and the IconGrid only the focused icon's name shows, and the focused icon (.selected()) is framed by the blue highlight |
+| `Banner` | hstack |  |  | The status banner across the top of the screen, on the dark gradient: the time, the date and the carrier (Text) at the left, then after a Spacer the Indicators: new messages, the signal with the network type and the battery at the right; kind: "home" is the Home screen's taller banner with the time in large type |
+| `ButtonField` | button | label |  | A button: its word on a light grey gradient in a thin rounded frame, in the blue highlight when focused (.selected()) |
+| `CheckboxField` | checkbox | label |  | A check box: a small square white box in a grey frame, a tick in it when on (isOn: true), its label at the right |
+| `Dialog` | dialog | message | icon: "alert-question" | A dialog in the middle of the screen: a rounded grey box, its glyph (icon: alert-info, alert-question, alert-warning, alert-error, alarm) at the left of the message and the buttons stacked below it, the first focused |
+| `Dock` | hstack |  |  | The Home screen's dock: a row of application icons along the bottom on a dark translucent band; the focused AppIcon (.selected()) is framed by the blue highlight and its name shows above the dock |
+| `EditField` | textfield | label |  | An edit field: its label (To:, Subject:) and the text on a thin underline; kind: "multiline" for several lines |
+| `GaugeField` | progress | label |  | A gauge: a sunken grey track filled with the blue highlight (value: 0 to 1), its label above |
+| `HomeScreen` | canvas |  |  | The Home screen of the 480 x 360 screen: the Banner across the top over the dark wallpaper, then the full IconGrid of the applications or, at the bottom, the Dock row with the focused icon's name above it |
+| `IconGrid` | vstack |  |  | The full grid of the applications, opened with the menu key on the Home screen: rows of six AppIcons on a dark translucent panel, the focused icon's name above them |
+| `Indicator` | label | title |  | An indicator of the banner: its glyph (icon: msg-unread, bbm, signal, battery, alarm) and its text, a count or the network type; kind: "signal" puts the network type before the bars |
+| `LabelField` | text | content |  | A line of text, wrapping; **bold** for a sender's name, as in BlackBerry Messenger's conversations |
+| `ListField` | list |  |  | A list on white: one ListRow per item with a thin rule between them, the focused row in the blue highlight; there is no touch, so focus is shown by the highlight alone |
+| `ListRow` | listitem | title |  | A row of a list: its glyph (icon:) at the left, the title in bold over the subtitle, the detail (a time) at the right; .selected() is the focused row in the blue highlight; kind: "date" is a grey date separator |
+| `MainScreen` | canvas |  |  | An application's screen: the Banner, the application's TitleBar and its fields below on white; an unpositioned MenuPopup opens at the right of the screen, the full height of it, and a Dialog sits in the middle |
+| `MenuItem` | menuitem | label |  | An item of the MenuPopup: its glyph (icon:) and its name, in the blue highlight when focused (.selected()) |
+| `MenuPopup` | menu |  | caret: false, open: true | The menu of the BlackBerry key: a white list at the right of the screen, the full height of it, each MenuItem with its glyph, the focused item (.selected()) in the blue highlight, Dividers between groups |
+| `ObjectChoiceField` | select | label |  | A choice field: its label at the left, the value at the right with a small down arrow |
+| `RadioButtonField` | radio | label |  | A radio button: a small white circle in a grey frame, a dark dot in it when chosen (checked: true) |
+| `SeparatorField` | divider |  |  | A thin grey rule between fields |
+| `TitleBar` | appbar | title |  | An application's title bar under the banner, a light grey gradient: the application's glyph (logo:) and its title in bold at the left, a subtitle below it, and its children (a count, a date) at the right |
+
+<!-- end catalogue: blackberry -->
+
+## catalyst — Mac Catalyst
+
+<!-- catalogue: catalyst — generate with `mockitdown elements catalyst --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `NSToolbar` | hstack |  |  | The window's toolbar (UITitlebar's NSToolbar): written first in the screen, before the root view, it moves the navigation bar's title and items into the unified toolbar; on its own it is drawn as a bar |
+| `UIAction` | menuitem | label |  | A menu item: its title, a symbol (systemImage:) and its shortcut (shortcut:) |
+| `UIActivityIndicatorView` | progress | label |  | An activity indicator: the spinning spokes |
+| `UIAlertController` | dialog | title | variant: "alert" | An alert controller: preferredStyle: .alert (the default) or .actionSheet; UIAlertAction buttons (Button with role:) |
+| `UIBarButtonItem` | button | label | iconOnly: true, variant: "borderless" | A bar button item: its symbol alone in a navigation bar or a toolbar |
+| `UIButton` | button | label |  | A button: in the Mac idiom a push button, in the iPad idiom its configuration's look; .variant(.gray) is filled with grey, .tinted with a light tint, .filled with the full tint, .plain and .borderless have no fill |
+| `UICollectionView` | grid |  |  | A collection view in a grid: columns: the number of columns, UICollectionViewCell items |
+| `UICollectionViewCell` | card | title |  | A collection view cell: a rounded tile with its image (systemImage:) and its title |
+| `UIColorWell` | color | color |  | A colour well: the colour in a ring that opens the colour picker |
+| `UIDatePicker` | datepicker | label | variant: "compact" | A date picker: .variant(.compact) (the default), .inline for the calendar, .wheels for the wheels; the Mac idiom has no wheels, so .compact and .wheels are its date field |
+| `UIImageView` | image | name |  | An image view: a symbol (systemImage:) or a picture |
+| `UILabel` | text | content |  | A label: its text in the body style |
+| `UIMenu` | menu | label |  | A menu: its title and UIAction items, drawn open with open: true |
+| `UINavigationBar` | appbar | title |  | A navigation bar on its own: the title centred, bar button items at either end (leading:, trailing:) |
+| `UINavigationController` | navstack |  |  | A navigation controller: its view controller's title and bar button items in the navigation bar, inside the window below the title bar; with NSToolbar first in the screen, in the unified toolbar (R-PACK-041.C5) |
+| `UIPageControl` | pagination |  |  | A page control: one dot per page (numberOfPages:), the current page (currentPage:, from 1) filled |
+| `UIPickerView` | select | label | variant: "wheel" | A picker view: the spinning wheel in the iPad idiom; the Mac idiom has none, so it is drawn as a pop-up button |
+| `UIProgressView` | progress | label | variant: "linear" | A progress view: the thin bar filled up to its progress (value:) |
+| `UISearchBar` | textfield | placeholder | kind: "search" | A search bar: the magnifying glass and the placeholder in a rounded field |
+| `UISegmentedControl` | segmented | items |  | A segmented control: the selected segment raised on a grey track |
+| `UISlider` | slider |  |  | A slider: the track with the knob; in the Mac idiom the Mac's thin track and round knob |
+| `UISplitViewController` | split |  |  | A split view controller: the sidebar (primary), the supplementary and the secondary columns; in the Mac idiom the sidebar floats as macOS draws it |
+| `UIStackView` | vstack |  |  | A stack view of arranged subviews, one above the other; HStack for a horizontal one |
+| `UIStepper` | stepper | label |  | A stepper: in the Mac idiom the small up and down arrows beside the value |
+| `UISwitch` | toggle | label |  | A switch: a check box beside its label in the Mac idiom, the green switch in the iPad idiom |
+| `UITabBarController` | tabs |  | placement: "bottom" | A tab bar controller: in the iPad idiom the floating tab bar; in the Mac idiom a segmented control at the top of the window |
+| `UITableView` | list |  | variant: "plain" | A table view: .variant(.plain) (the default), .grouped or .insetGrouped; .sidebar for a split view's sidebar |
+| `UITableViewCell` | listitem | title |  | A table view cell: its text, detailText: as the secondary text, an image (systemImage:) and the disclosure indicator (chevron: true) |
+| `UITextField` | textfield | placeholder | variant: "roundedRect" | A text field: .variant(.roundedRect) (the default) or .line, .bezel, .none |
+| `UITextView` | textfield | text | kind: "multiline" | A text view: several lines of editable text |
+| `UIToolbar` | toolbar |  |  | A toolbar: bar button items in a row along the bottom of a view |
+
+<!-- end catalogue: catalyst -->
+
+## chakra — Chakra UI
+
+<!-- catalogue: chakra — generate with `mockitdown elements chakra --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `Accordion` | vstack |  | alignment: "stretch", spacing: 0, variant: "outline" | Accordion: AccordionItem children; variant .outline (default), .subtle, .enclosed or .plain; size "sm", "md" or "lg" |
+| `AccordionItem` | accordion | title |  | Accordion item: its trigger and, when expanded: true, its content; icon: |
+| `ActionBar` | toolbar |  | variant: "actionbar" | Action bar: the floating bar at the foot of the page while rows are selected: ActionBarSelection, Separator and Button children |
+| `ActionBarSelection` | text | content |  | The dashed box of an ActionBar telling how many are selected |
+| `Alert` | alert | title | severity: "info", variant: "subtle" | Alert: title, description:, status .info (default), .success, .warning, .error or .neutral; variant .subtle (default), .surface, .outline or .solid; size "sm", "md" or "lg" |
+| `Avatar` | avatar | name | size: "md", variant: "subtle" | Avatar: name gives the initials; image:, icon:; variant .subtle (default), .solid or .outline; size "2xs" to "2xl"; shape .full (default), .rounded or .square; colorPalette: |
+| `AvatarGroup` | toolbar |  | variant: "avatars" | Avatar group: overlapping Avatar children, each ringed in the page colour; overflow: adds a count |
+| `Badge` | badge | text | size: "sm", variant: "subtle" | Badge: variant .subtle (default), .solid, .outline, .surface or .plain; size "xs", "sm" (default), "md" or "lg"; colorPalette:, icon: |
+| `Blockquote` | labeled | label | variant: "subtle" | Blockquote: the quotation beside its bar, cite: below; variant .subtle (default), .solid or .plain; colorPalette: |
+| `Box` | vstack |  | alignment: "stretch", spacing: 0 | Box: a plain block; padding, background and border by modifiers |
+| `Breadcrumb` | breadcrumb | items | variant: "plain" | Breadcrumb: the path, the last item the current page; variant .plain (default) or .underline; size "sm" to "lg" |
+| `Button` | button | label | variant: "solid" | Button: variant .solid (default), .subtle, .surface, .outline, .ghost or .plain; size "2xs" (24), "xs" (32), "sm" (36), "md" (40, the default), "lg" (44), "xl" (48) or "2xl" (64); colorPalette:, icon:, trailingIcon:, loading: |
+| `ButtonGroup` | toolbar |  | variant: "buttons" | Button group: buttons in a row, 8 points apart; attached: true joins them |
+| `Card` | card | title | variant: "outline" | Card: title, description:, content and actions: (the footer); variant .outline (default), .elevated or .subtle; size "sm", "md" or "lg" |
+| `Center` | zstack |  |  | Center: its content in the middle of it |
+| `ChakraProvider` | vstack |  | alignment: "stretch" | The provider around an application: draws nothing of its own; colorPalette: sets the palette of everything in it |
+| `Checkbox` | checkbox | label | variant: "solid" | Checkbox: label, checked: true or .mixed; variant .solid (default), .outline or .subtle; size "xs" to "lg" |
+| `CheckboxCard` | listitem | title | checked: false, variant: "outline" | Checkbox card: a card with icon:, label and description:, its check box at the end and addon: (text) in a band below; checked: true; variant .outline (default), .surface, .subtle or .solid |
+| `CheckboxGroup` | section | label |  | Checkbox group: Checkbox or CheckboxCard children under a label |
+| `CloseButton` | button |  | icon: "x", iconOnly: true, variant: "ghost" | Close button: a ghost IconButton with the x icon; size as Button |
+| `Code` | badge | text | size: "sm", variant: "subtle" | Inline code: variants, sizes and colorPalette: as Badge |
+| `Collapsible` | accordion | title | variant: "collapsible" | Collapsible: a trigger and the content it shows, open: true |
+| `ColorPicker` | swatches | label |  | Colour picker: label, value: (the colour chosen) among swatches: |
+| `Combobox` | select | label | variant: "outline" | Combobox: a text input with a listbox of Option children, open: true; variants and sizes as Input |
+| `Container` | vstack |  | alignment: "stretch" | Container: the page column, centred, at most 1440 points wide with 32-point sides (16 on a phone) |
+| `DataList` | list |  | orientation: "vertical", variant: "subtle" | Data list: DataListItem children; orientation .vertical (default) or .horizontal; variant .subtle (default) or .bold; size "sm" to "lg" |
+| `DataListItem` | labeled | label, value |  | Data list item: label and value, or content as the value |
+| `Dialog` | dialog | title | closable: true | Dialog: title, description: or content, actions: at the end of the footer, the close trigger; size "xs" to "xl" |
+| `Drawer` | dialog | title | closable: true, variant: "drawer" | Drawer: a panel at the end of the screen over the backdrop, with title, content and actions:; placement: .start |
+| `Editable` | textfield | text | trailingIcon: "pencil", variant: "editable" | Editable text: its text with the edit trigger; state: .focused shows the input |
+| `EmptyState` | emptystate | title |  | Empty state: indicator: (an icon), title, description: and actions:; size "sm", "md" or "lg" |
+| `Field` | section | label |  | Field: label above one control, helperText: below it; invalid: true with errorText: in red in its place; required: true marks the label; orientation: .horizontal puts the label beside the control |
+| `Fieldset` | section | legend |  | Fieldset: a legend, helperText: and the Fields of a form below each other |
+| `FileUpload` | dropzone | label |  | File upload: the drop zone with its label and hint:; FileUploadItem children are the files chosen |
+| `FileUploadItem` | listitem | title | icon: "file-text" | File of a FileUpload: name, subtitle: (its size) |
+| `Flex` | hstack |  | spacing: 0 | Flex: children in a row without a gap; gap:, align: |
+| `Grid` | grid |  |  | Grid: GridRow children or columns: n; gap: |
+| `HStack` | hstack |  |  | Horizontal stack: gap:, alignment: |
+| `Heading` | text | content | font: "title3" | Heading: size "xs" to "7xl" (default "xl", 20 points) |
+| `Highlight` | text | content | variant: "subtle" | Highlight: text whose words between ** are marked in the palette; variant .subtle (default), .solid or .text |
+| `HoverCard` | card | title | variant: "hovercard" | Hover card: what a link shows on hover, on a panel with its arrow |
+| `IconButton` | button | icon | iconOnly: true, variant: "solid" | Icon button: a square Button holding an icon; variants and sizes as Button; rounded: .full |
+| `Input` | textfield | placeholder | variant: "outline" | Input: variant .outline (default), .subtle or .flushed; size "2xs" to "2xl"; state: .focused; invalid: true |
+| `InputGroup` | textfield | placeholder | variant: "outline" | Input group: an Input with startElement: and endElement: (icons) inside it or startAddon: and endAddon: (text) joined to it |
+| `Kbd` | kbd | keys | variant: "raised" | Keyboard key: a key or a list of keys; variant .raised (default), .outline, .subtle or .plain; size "sm", "md" or "lg" |
+| `Link` | link | label, destination | variant: "plain" | Link: variant .plain (default) or .underline; colorPalette: |
+| `List` | list |  |  | List: ListItem children; variant .marker draws bullets (as: .ol numbers), without it rows |
+| `ListItem` | listitem | title |  | List item: title, subtitle:, icon: or avatar:, trailing: |
+| `Menu` | menu | label | variant: "outline" | Menu: a trigger button and, with open: true, its MenuItem, MenuSeparator and MenuItemGroup children; variant of the trigger, size "sm" or "md" |
+| `MenuItem` | menuitem | label |  | Menu item: label, icon:, command: (its shortcut), checked:, role: .destructive |
+| `MenuItemGroup` | section | title |  | Menu item group: a small label above its MenuItem children |
+| `MenuSeparator` | divider |  |  | Menu separator |
+| `NativeSelect` | select | label | variant: "outline" | Native select: the browser's own select in Chakra's trigger; variants .outline (default), .subtle, .plain or .ghost |
+| `NumberInput` | textfield | label | kind: "number", trailingIcon: "chevron.up.down", variant: "outline" | Number input: a number with the increment and decrement triggers inside its end; variants and sizes as Input |
+| `Option` | text | content |  | Option of a Select, NativeSelect or Combobox |
+| `Pagination` | pagination |  | variant: "ghost" | Pagination: count: pages, page:; variant .ghost (default), .outline or .solid; size "xs" to "lg" |
+| `PasswordInput` | textfield | placeholder | kind: "password", trailingIcon: "eye", variant: "outline" | Password input: hidden characters and the button that shows them; variants and sizes as Input |
+| `PinInput` | kbd | keys | variant: "outline" | Pin input: a box for each character of keys, "" for an empty one; size as Input, attached: true joins the boxes |
+| `Popover` | card | title | variant: "popover" | Popover: title and content on a panel with its arrow; size "xs" to "lg" |
+| `Progress` | progress | label | variant: "outline" | Progress: value: 0 to 100 (none: indeterminate), label:, showValue: true; variant .outline (default) or .subtle; size "xs" to "xl"; shape .square, .rounded (default) or .full; striped: true |
+| `ProgressCircle` | progress |  | kind: "circular" | Progress circle: value: 0 to 100, showValue: true in its centre; size "xs" to "xl" |
+| `Radio` | radio | label |  | Radio of a RadioGroup |
+| `RadioCard` | listitem | title | checked: false, variant: "outline" | Radio card: one choice as a card with icon:, label and description:, its radio mark at the end and addon: (text) in a band below; checked: true; variant .outline (default), .surface, .subtle or .solid |
+| `RadioCardGroup` | section | label |  | Radio card group: RadioCard children side by side under a label; orientation: .vertical stacks them |
+| `RadioGroup` | radiogroup | label | variant: "solid" | Radio group: Radio children or options:, value:; orientation .horizontal, variant .solid (default), .outline or .subtle |
+| `RatingGroup` | rating | value |  | Rating group: value: of count: (5); size "xs" to "lg" |
+| `SegmentGroup` | segmented | items |  | Segment group: items, value:; size "xs" to "lg" |
+| `Select` | select | label | variant: "outline" | Select: a trigger and, with open: true, its listbox of Option children; placeholder:, value:, variant .outline (default), .subtle or .ghost, size "xs" to "lg" |
+| `Separator` | divider | label | variant: "solid" | Separator: variant .solid (default), .dashed or .dotted; size "xs" to "lg"; orientation .vertical; label: |
+| `SimpleGrid` | grid |  | columns: 2, spacing: 16 | Simple grid: columns: n equal columns, gap: |
+| `Skeleton` | skeleton |  | variant: "pulse" | Skeleton: lines:, avatar: true, image: true, or shape: .circle or .rectangle; variant .pulse (default) or .shine |
+| `Slider` | slider | label | variant: "outline" | Slider: label:, value:, min:, max:; variant .outline (default) or .solid; size "sm" to "lg" |
+| `Spinner` | progress |  | kind: "spinner" | Spinner: size "xs" to "xl", label:; colorPalette: |
+| `Stack` | vstack |  | alignment: "stretch", spacing: 8 | Stack: children below each other, gap: 8; direction .row: use HStack |
+| `Stat` | stat | label, value |  | Stat: label, value, change: as a badge with its arrow, caption: (the help text), icon:, trend:; size "sm", "md" or "lg" |
+| `Status` | text | content |  | Status: a dot in the palette before its text; value: .success, .warning, .error or .info, or colorPalette:; size "sm", "md" or "lg" |
+| `Steps` | steps | steps | variant: "solid" | Steps: titles, step: (counted from 0); variant .solid (default) or .subtle; size "xs" to "lg"; orientation .vertical |
+| `Switch` | toggle | label | variant: "solid" | Switch: label, checked: true; variant .solid (default) or .raised; size "xs" to "lg" |
+| `Tab` | tab | label |  | Tab of Tabs: its trigger (label, icon:) and content |
+| `Table` | table |  | variant: "line" | Table: columns:, rows: or TableRow children; variant .line (default) or .outline; size "sm" to "lg"; striped: true, interactive: true; selectable: true with selectedRows: |
+| `Tabs` | tabs | items | placement: "top", variant: "line" | Tabs: Tab children or items, value:; variant .line (default), .subtle, .enclosed, .outline or .plain; size "sm", "md" or "lg"; orientation .vertical, fitted: true |
+| `Tag` | chip | label | variant: "surface" | Tag: label, icon: or avatar:, closable: true; variant .surface (default), .subtle, .solid or .outline; size "sm" to "xl"; colorPalette: |
+| `TagsInput` | section | label | variant: "outline" | Tags input: label above an input holding a Tag for each value and a TagsInputField for the next |
+| `TagsInputField` | text | content | variant: "placeholder" | The text input of a TagsInput, showing its placeholder |
+| `Text` | text | content |  | Text: textStyle: "2xs" to "7xl", "label" or .font(.title3); color: "fg.muted", "fg.subtle", "fg.error" …, fontWeight: .normal, .medium, .semibold or .bold |
+| `Textarea` | textfield | placeholder | kind: "multiline", variant: "outline" | Textarea: several lines of text (rows:); variants and sizes as Input |
+| `Timeline` | timeline |  | variant: "solid" | Timeline: TimelineItem children; variant .solid (default), .subtle, .outline or .plain; size "sm" to "xl" |
+| `TimelineItem` | timelineitem | title |  | Timeline item: title, description:, icon: in its indicator, time:, colorPalette:; content below |
+| `Toast` | toast | title |  | Toast: title, description:, type: .info, .success, .warning, .error or .loading; action:, closable: true |
+| `Tooltip` | tooltip | content |  | Tooltip: content over its trigger; placement, always with its arrow |
+| `TreeView` | tree |  | variant: "subtle" | Tree view: TreeItem children, nested ones a branch; variant .subtle (default) or .solid; size "xs", "sm" or "md" |
+| `VStack` | vstack |  |  | Vertical stack: gap:, alignment: |
+
+<!-- end catalogue: chakra -->
+
+## fluent-web — Fluent UI React
+
+<!-- catalogue: fluent-web — generate with `mockitdown elements fluent-web --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `Accordion` | vstack |  | alignment: "stretch", spacing: 0, variant: "accordion" | Accordion: AccordionItem children; collapsible: and multiple: are not drawn |
+| `AccordionItem` | accordion | header |  | Accordion item: its header and, when expanded: true, its panel; icon:, size .small to .extraLarge |
+| `Avatar` | avatar | name |  | Avatar: name gives the initials and a colour; image:, icon:; size: 16 to 128 (default 32); shape .circular or .square; presence: .available, .busy, .away, .doNotDisturb, .offline or .outOfOffice draws the PresenceBadge |
+| `AvatarGroup` | toolbar |  | variant: "avatars" | Avatar group: overlapping Avatar children, an overflow count: at the end; layout .stack or .spread |
+| `Badge` | badge | text | color: "brand", variant: "filled" | Badge: appearance .filled (default), .ghost, .outline or .tint; color .brand, .danger, .important, .informative, .severe, .subtle, .success or .warning; size .tiny to .extraLarge; shape .circular, .rounded or .square |
+| `Body1` | text | content | font: "body" | Text in Fluent's Body1 preset (14 points) |
+| `Body1Strong` | text | content | font: "body", weight: "semibold" | Text in Fluent's Body1Strong preset (14 points, semibold) |
+| `Body2` | text | content | font: "callout" | Text in Fluent's Body2 preset (16 points) |
+| `Breadcrumb` | breadcrumb | items |  | Breadcrumb: the path, chevrons between the items, the last one current; size .small to .large |
+| `Button` | button | label | variant: "secondary" | Button: appearance .secondary (default), .primary, .outline, .subtle or .transparent; size .small (24), .medium (32) or .large (40); icon:, iconPosition:, shape .rounded, .circular or .square |
+| `Caption1` | text | content | font: "footnote" | Text in Fluent's Caption1 preset (12 points) |
+| `Caption2` | text | content | font: "caption2" | Text in Fluent's Caption2 preset (10 points) |
+| `Card` | card | title | variant: "filled" | Card: CardHeader, a CardPreview or content, CardFooter; appearance .filled (default), .filledAlternative, .outline or .subtle; size .small, .medium or .large; selected: true |
+| `CardFooter` | hstack |  | spacing: 8 | Card footer: the card's buttons in a row |
+| `CardHeader` | listitem | title | variant: "card" | Card header: image: (an icon or avatar), header (the title), description:, action: at the end |
+| `CardPreview` | image | name |  | Card preview: a picture at the card's full width |
+| `Carousel` | tabs |  | placement: "bottom", variant: "carousel" | Carousel: CarouselSlide children, one shown at a time, with the navigation dots and the previous and next buttons below |
+| `CarouselSlide` | tab | label |  | Carousel slide: its content; the label names it in the dots |
+| `ChannelHeader` | card | title | variant: "channel" | A Teams channel's header: the team's square avatar: (team:), the channel's name, the tabs (TabList) below or beside it and headerActions: at the end |
+| `Checkbox` | checkbox | label |  | Checkbox: label, checked: true or .mixed; shape .circular |
+| `Combobox` | select | label | variant: "editable" | Combobox: a text input with a listbox of Option children; placeholder:, value: |
+| `CompoundButton` | listitem | title | variant: "secondary" | Compound button: a large button with secondaryContent: below its label and an icon: before them; appearance as Button |
+| `CounterBadge` | badge | count | color: "danger", kind: "counter", variant: "filled" | Counter badge: count:, overflowCount: (99+); color .brand or .danger (default), .important, .informative; dot: true |
+| `DataGrid` | table |  | variant: "grid" | Data grid: columns:, rows: or TableRow children (Persona, Badge, PresenceBadge and other views in cells); selectionMode: .multiselect adds the check boxes, selectedRows: [1]; sortColumn: marks the sorted column |
+| `DatePicker` | datepicker | label |  | Date picker (@fluentui/react-datepicker-compat): an Input with the calendar button; value: |
+| `Dialog` | dialog | title |  | Dialog: title, content and actions:; modalType .modal or .alert |
+| `Display` | text | content | font: "display" | Text in Fluent's Display preset (68 points) |
+| `Divider` | divider | label |  | Divider: a line with an optional label in it; vertical: true, appearance .default, .subtle, .brand or .strong |
+| `Drawer` | card | title | variant: "drawer" | Drawer: a panel at the start or end of the page (position: .start or .end) with its title, a close button and content; type .inline or .overlay |
+| `Dropdown` | select | label |  | Dropdown: a button with a listbox of Option children; placeholder:, value: |
+| `Field` | section | label |  | Field: a label above one control, hint: below it, validationMessage: in place of the hint with validationState: .error, .warning or .success; required: true marks the label |
+| `FluentProvider` | vstack |  | alignment: "stretch" | The theme's root: theme: .webLight (the default, also .webDark) or .teams (Teams' brand ramp, light or dark as the mockup's appearance); the same as .theme(.teams) on the screen |
+| `Image` | image | name |  | Image: src or a name; shape .square, .rounded or .circular, bordered: true, fit: |
+| `Input` | textfield | placeholder |  | Input: appearance .outline (default), .underline, .filledDarker or .filledLighter; contentBefore: and contentAfter: an icon; a focused one shows the brand underline |
+| `InteractionTag` | chip | label | variant: "interaction" | Interaction tag: a tag whose primary part and dismiss button are each a button |
+| `LargeTitle` | text | content | font: "largeTitle" | Text in Fluent's LargeTitle preset (40 points) |
+| `Link` | link | label, destination |  | Link: inline: true for one inside text, appearance .subtle; disabled: |
+| `List` | list |  |  | List: ListItem children; navigationMode:, selectionMode: .single or .multiselect |
+| `ListItem` | listitem | title |  | List item: title, subtitle:, icon: or avatar:, selected: true |
+| `Menu` | menu | label |  | Menu: a trigger and its MenuList of MenuItem, MenuDivider and MenuGroupHeader children; open: true draws the list |
+| `MenuButton` | button | label | dropdown: true, variant: "secondary" | Menu button: a button with the menu's chevron |
+| `MenuDivider` | divider |  |  | Menu divider |
+| `MenuGroupHeader` | text | content | font: "caption" | Menu group header: a small heading inside a menu |
+| `MenuItem` | menuitem | label |  | Menu item: label, icon:, secondaryContent: (a shortcut), checked: |
+| `MessageBar` | alert | title | severity: "info" | Message bar: intent .info (default), .success, .warning or .error; title and body, actions: at the end, layout .singleline or .multiline |
+| `Nav` | sidebar |  | variant: "nav" | Nav (the navigation of @fluentui/react-nav): NavItem, NavCategory and NavSectionHeader children, selectedValue: |
+| `NavCategory` | navitem | label |  | Nav category: a NavItem holding NavItem children, expanded: true |
+| `NavDrawer` | sidebar |  | variant: "drawer" | Nav drawer: a Nav in a drawer at the page's left edge (inline), with an optional header: |
+| `NavItem` | navitem | label |  | Nav item: label, icon:, selected: true; a NavCategory's NavItem children |
+| `NavSectionHeader` | text | content | font: "caption" | Nav section header: a small heading between groups of a Nav |
+| `OfficeShell` | card | title | variant: "word" | An Office application around a document: the title bar in the app's colour with its mark (app: .word, .excel or .powerpoint), the document's name and search, the ribbon: below it and the document's page as content |
+| `Option` | text | content |  | Option of a Combobox or Dropdown |
+| `Page` | vstack |  | alignment: "leading" | The document's page inside an OfficeShell: a white sheet with the page's margins on the grey canvas, its children the document's content |
+| `Persona` | listitem | title | avatar: true | Persona: an avatar from the name, the name, secondaryText: and tertiaryText:; presence: draws the PresenceBadge; size .small to .huge |
+| `Popover` | card |  | variant: "popover" | Popover: content in a surface with the beak; open over the screen with .popover() |
+| `PresenceBadge` | badge |  | kind: "presence", variant: "available" | Presence badge: status .available, .busy, .away, .doNotDisturb, .offline or .outOfOffice, as a coloured circle with its mark |
+| `ProgressBar` | progress |  |  | Progress bar: value: 0…1 (none: indeterminate); thickness .medium or .large; color .brand, .error, .warning or .success |
+| `Radio` | radio | label |  | Radio of a RadioGroup |
+| `RadioGroup` | radiogroup | label |  | Radio group: Radio children or options:, value:, layout .horizontal |
+| `RailItem` | navitem | label |  | App bar item of a TeamsShell: its icon above its label; selected: true (with the icon's _filled form), badge: |
+| `Rating` | rating | value |  | Rating: value: of max: (5); color .neutral, .brand or .marigold; size |
+| `SearchBox` | textfield | placeholder | kind: "search" | Search box: an Input with the search icon and a dismiss button |
+| `Skeleton` | skeleton |  |  | Skeleton: lines:, avatar: true; animation .wave (default) or .pulse |
+| `Slider` | slider |  |  | Slider: value:, min:, max:, step:; size .small or .medium |
+| `SpinButton` | textfield | label | kind: "number", trailingIcon: "chevron.up.down" | Spin button: a number with the up and down buttons inside the field |
+| `Spinner` | progress |  | variant: "ring" | Spinner: label:, labelPosition:; size .tiny to .huge |
+| `SplitButton` | button | label | split: true, variant: "secondary" | Split button: the primary action joined to a menu button |
+| `Subtitle1` | text | content | font: "headline" | Text in Fluent's Subtitle1 preset (20 points) |
+| `Subtitle2` | text | content | font: "subheadline" | Text in Fluent's Subtitle2 preset (16 points) |
+| `Switch` | toggle | label |  | Switch: label, checked: true; labelPosition .before or .after |
+| `Tab` | tab | label |  | Tab of a TabList: label, icon: |
+| `TabList` | tabs |  | placement: "top", variant: "transparent" | Tab list: Tab children, selectedValue:; appearance .transparent (default), .subtle, .subtle-circular or .filled-circular; size .small, .medium or .large; vertical: true |
+| `Table` | table |  | variant: "table" | Table: columns:, rows: or TableRow children; size .extraSmall, .small or .medium |
+| `Tag` | chip | label | variant: "filled" | Tag: appearance .filled (default), .outline or .brand; size .extraSmall, .small or .medium; icon:, avatar:, dismissible: true |
+| `TagPicker` | section | label | variant: "tagpicker" | Tag picker: a label above an input holding a Tag for each choice and a TagPickerInput for the next |
+| `TagPickerInput` | text | content | variant: "placeholder" | The text input of a TagPicker, showing its placeholder |
+| `TaskPane` | card | title | closable: true, variant: "taskpane" | An Office add-in's task pane beside the document: its title with the add-in's icon:, a close button and the add-in's content |
+| `TeachingPopover` | card | title | variant: "teaching" | Teaching popover: a brand-coloured popover that teaches a feature, with its title and actions:; appearance .brand (default) |
+| `TeamsShell` | card | search | variant: "teams" | The Teams application around a tab or a chat: the title bar with the Teams mark, back and forward, search: in the centre and the user's avatar:, and the app bar (rail:) of RailItem children down the left edge; the content to the right |
+| `Text` | text | content |  | Text: weight:, size: 100 to 1000, italic:, the typography presets Display, LargeTitle, Title1 to Title3, Subtitle1, Subtitle2, Body1, Body1Strong, Body2, Caption1 and Caption2, or .font(.title3) |
+| `Textarea` | textfield | placeholder | kind: "multiline" | Textarea: several lines of text; resize: is ignored |
+| `Title1` | text | content | font: "title" | Text in Fluent's Title1 preset (32 points) |
+| `Title2` | text | content | font: "title2" | Text in Fluent's Title2 preset (28 points) |
+| `Title3` | text | content | font: "title3" | Text in Fluent's Title3 preset (24 points) |
+| `Toast` | toast | message |  | Toast: intent .info, .success, .warning or .error; title, body:, subtitle:, action: |
+| `ToggleButton` | button | label | kind: "toggle", variant: "secondary" | Toggle button: checked: true draws it pressed |
+| `Toolbar` | toolbar |  | variant: "fluent" | Toolbar: ToolbarButton, ToolbarToggleButton and ToolbarDivider children; size .small, .medium or .large |
+| `ToolbarButton` | button | label | iconOnly: true, variant: "subtle" | Toolbar button: an icon button of a Toolbar (label: true shows its name) |
+| `ToolbarDivider` | divider |  | orientation: "vertical" | Toolbar divider: a vertical line between groups of a Toolbar |
+| `ToolbarToggleButton` | button | label | iconOnly: true, kind: "toggle", variant: "subtle" | Toolbar toggle button: checked: true draws it pressed |
+| `Tooltip` | tooltip | content |  | Tooltip: content over its trigger; appearance .normal or .inverted (default), withArrow: true |
+| `Tree` | tree |  |  | Tree: TreeItem children, flat or nested; appearance .subtle (default) or .transparent |
+| `TreeItem` | treeitem | label |  | Tree item: label, icon:, expanded: true, selected: true; nested TreeItem children make it a branch |
+
+<!-- end catalogue: fluent-web -->
+
+## flutter — Flutter
+
+<!-- catalogue: flutter — generate with `mockitdown elements flutter --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `ActionChip` | chip | label | variant: "assist" | A chip that does something: icon: |
+| `AppBar` | appbar | title | variant: "small" | A 56-point app bar: leading:, the title at its start (centerTitle: true in the middle), actions:. At phone-ios the title is centred beside fewer than two actions, as Flutter does on iOS; color: .inversePrimary is the new project's bar |
+| `BottomNavigationBar` | tabs |  | placement: "bottom" | The older bottom bar: 56 points high, the selected item in the primary colour without a pill; BottomNavigationBarItem children, currentIndex: |
+| `BottomNavigationBarItem` | tab | label |  | One item of a BottomNavigationBar or a CupertinoTabBar: its label, icon: and badge: |
+| `BottomSheet` | dialog | title | variant: "sheet" | A sheet from the foot of the screen with rounded top corners and its drag handle |
+| `ButtonSegment` | label | title |  | One segment of a SegmentedButton, with an icon: |
+| `Card` | card | title | variant: "elevated" | A card, elevated by default: .variant(.filled) as Card.filled, .outlined as Card.outlined |
+| `Center` | vstack |  | alignment: "center", spacing: 0 | Its child in the middle of the space it fills |
+| `CheckboxListTile` | checkbox | title |  | A list row with a Checkbox at its end: title, value: |
+| `ChoiceChip` | chip | label | variant: "filter" | One chip of a set with one choice, checked when .selected() |
+| `CircleAvatar` | avatar | name |  | A 40-point circle with initials, an icon: or an image: |
+| `Column` | vstack |  | alignment: "center", spacing: 0 | Children one below the other, centred: mainAxisAlignment:, crossAxisAlignment: .start, .center, .end or .stretch, spacing: |
+| `Container` | vstack |  | alignment: "stretch", spacing: 0 | A box around its child: color: paints it with a colour role (.primaryContainer, .surfaceContainer, …); .padding, .frame and .cornerRadius for the rest |
+| `CupertinoActionSheet` | dialog | title | variant: "action-sheet" | The iOS action sheet: title, message:, CupertinoActionSheetAction children, the one with role: .cancel apart below |
+| `CupertinoActionSheetAction` | button | label |  | A button of a CupertinoActionSheet: isDefaultAction:, isDestructiveAction:, role: .cancel for the one apart |
+| `CupertinoActivityIndicator` | progress |  |  | The iOS spinner |
+| `CupertinoAlertDialog` | dialog | title | variant: "alert" | The iOS alert: title, content:, CupertinoDialogAction children side by side, stacked from three |
+| `CupertinoButton` | button | label | size: "large", variant: "plain" | An iOS button: text (.plain, the default), .tinted or .filled; sizeStyle: .small, .medium or .large (the default) |
+| `CupertinoContextMenu` | menu |  | caret: false | A preview (child:) lifted off the page over its CupertinoContextMenuAction children |
+| `CupertinoContextMenuAction` | menuitem | label |  | One command of a CupertinoContextMenu: trailingIcon:, isDestructiveAction: |
+| `CupertinoDatePicker` | datepicker |  | variant: "wheel" | The iOS date wheels: initialDateTime:, displayedComponents: .date or .hourAndMinute for one of the two |
+| `CupertinoDialogAction` | button | label |  | A button of a CupertinoAlertDialog: isDefaultAction: bold, isDestructiveAction: red |
+| `CupertinoListSection` | section | header | variant: "base" | Rows on white between hairlines under a small header; .variant(.insetGrouped) inset with rounded corners under a bold header; footer: |
+| `CupertinoListTile` | listitem | title | variant: "base" | An iOS row: icon: (iconColor: for a coloured tile) or leading:, title, subtitle:, additionalInfo:, trailing: or chevron: true; .variant(.notched) as CupertinoListTile.notched |
+| `CupertinoNavigationBar` | appbar | title |  | A 44-point bar with its middle: title centred, leading: and trailing:; .state(.scrolled) with the bar's ground and hairline, once content is under it |
+| `CupertinoNavigationBarBackButton` | button | label | icon: "chevron.left", variant: "back" | The back button: a chevron and the previous page's title |
+| `CupertinoPageScaffold` | vstack |  | alignment: "stretch", spacing: 0 | An iOS page: a navigation bar, then the content; grouped grey behind a CupertinoListSection |
+| `CupertinoPicker` | select |  | variant: "wheel" | The iOS wheel: Text children or options:, selection: |
+| `CupertinoSearchTextField` | textfield | placeholder | icon: "magnifyingglass", kind: "search", placeholder: "Search" | The grey search field with its magnifying glass: text: |
+| `CupertinoSlider` | slider |  |  | The iOS slider: value:, min: and max: |
+| `CupertinoSlidingSegmentedControl` | segmented | items |  | The iOS segmented control, its selection a raised white segment: a list of labels, groupValue: |
+| `CupertinoSliverNavigationBar` | appbar | title | variant: "largeTitle" | A bar with a large title below its buttons, until the page scrolls: largeTitle:, leading:, trailing: |
+| `CupertinoSwitch` | toggle | label |  | The iOS switch, green when on: value: |
+| `CupertinoTabBar` | tabs |  | placement: "bottom" | The 50-point tab bar: BottomNavigationBarItem children, currentIndex: |
+| `CupertinoTabScaffold` | vstack |  | alignment: "stretch", spacing: 0 | An iOS app with tabs: the selected tab's page, then a CupertinoTabBar |
+| `CupertinoTextField` | textfield | placeholder |  | A bordered text field: its placeholder:, text:, prefixIcon:, suffixIcon: |
+| `DataColumn` | tablecolumn | title |  | A column of a DataTable |
+| `DataRow` | tablerow |  |  | A row of a DataTable: its cells |
+| `DataTable` | table |  |  | A table: columns: and rows:, or DataColumn and DataRow children |
+| `Drawer` | dialog | title | variant: "drawer" | A drawer over the page, from its start: ListTile children |
+| `DropdownButton` | select | label | variant: "underline" | The older dropdown: the value over a thin line with an arrow; DropdownMenuItem children, value: |
+| `DropdownMenu` | select | label | variant: "outlined" | An outlined field that opens a menu of DropdownMenuEntry children: value:, open: true shows the menu |
+| `DropdownMenuEntry` | label | title |  | One choice of a DropdownMenu |
+| `DropdownMenuItem` | label | title |  | One choice of a DropdownButton |
+| `Expanded` | vstack |  | alignment: "stretch", spacing: 0 | Its child over the space a Row or a Column has left |
+| `ExpansionTile` | accordion | title |  | A list row that opens to show its children: initiallyExpanded: |
+| `FilledButton` | button | label | variant: "filled" | The button for the main action: .variant(.tonal) as FilledButton.tonal, icon: |
+| `GridView` | grid |  |  | A grid: crossAxisCount: columns, mainAxisSpacing: between the cells |
+| `ListTile` | listitem | title |  | A list row: leading:, title, subtitle:, trailing: |
+| `ListView` | scroll |  |  | A scrolling list: ListTile and other children; scrollDirection: .horizontal for a row |
+| `MaterialBanner` | alert | message |  | A message across the top of the page with its actions: below |
+| `NavigationBar` | tabs |  | placement: "bottom" | The Material 3 navigation bar at the foot of a Scaffold: NavigationDestination children, selectedIndex: |
+| `NavigationDestination` | tab | label |  | One destination of a NavigationBar: its label, icon: and badge: |
+| `NavigationDrawer` | dialog | title | variant: "drawer" | The Material 3 drawer: NavigationDrawerDestination children, the chosen one .selected() |
+| `NavigationDrawerDestination` | navitem | label |  | One destination of a NavigationDrawer |
+| `NavigationRailDestination` | navitem | label |  | One destination of a NavigationRail |
+| `Padding` | vstack |  | alignment: "stretch", spacing: 0 | Eight points of space around its child; .padding(…) for another amount |
+| `PopupMenuButton` | menu | label | caret: false, icon: "more_vert" | The three-dot button and its menu: PopupMenuItem children, open: true shows them |
+| `PopupMenuItem` | menuitem | label |  | One command of a PopupMenuButton |
+| `Radio` | radio |  |  | A radio button alone: selected: true when chosen |
+| `RadioListTile` | radio | title |  | A list row with a Radio before its title: selected: true for the chosen one |
+| `Row` | hstack |  | spacing: 0 | Children side by side: mainAxisAlignment: .start, .center, .end, .spaceBetween, .spaceAround or .spaceEvenly, crossAxisAlignment:, spacing:. In this pack Row is Flutter's, not the core's list row (ListTile) |
+| `SearchAnchor` | textfield | placeholder | kind: "search", variant: "searchbar" | A search bar that opens a view of suggestions (SearchAnchor.bar): its hint, text: |
+| `SegmentedButton` | segmented | items |  | Two to five joined segments, the selected one checked: ButtonSegment children or a list of labels, selected: |
+| `SimpleDialog` | dialog | title | variant: "simple" | A dialog offering a choice: SimpleDialogOption children |
+| `SimpleDialogOption` | listitem | title |  | One choice of a SimpleDialog |
+| `SingleChildScrollView` | scroll |  |  | A page that scrolls when it is taller than the screen |
+| `SizedBox` | vstack |  | alignment: "stretch", spacing: 0 | A box of a given size, with .frame(width:height:); empty, a gap between its neighbours |
+| `SliverAppBar` | appbar | title | variant: "large" | An app bar that collapses as the page scrolls, expanded: .variant(.medium), .large (the default) or .small |
+| `SnackBar` | toast | message | variant: "fixed" | A message across the foot of the screen, above the navigation bar: action: its button; .variant(.floating) inset with rounded corners |
+| `Stack` | zstack |  | alignment: "topLeft" | Children drawn over one another from the top left; alignment: .center, .bottomRight, … places them |
+| `Step` | listitem | title |  | One step of a Stepper: its title and subtitle: |
+| `Stepper` | steps | steps | orientation: "vertical" | The steps of a process, one below the other: Step children or a list of titles, currentStep: (from 0); type: .horizontal in a row. Given a label and a value it is the core's number stepper |
+| `SwitchListTile` | toggle | title |  | A list row with a Switch at its end: title, subtitle:, value: |
+| `TabBar` | tabs | items | placement: "top", variant: "primary" | The tabs below an AppBar: .variant(.primary) (the default), .secondary or .scrollable; Tab children or a list of labels, selection: |
+| `TabBarView` | vstack |  | alignment: "stretch", spacing: 0 | The page of the selected tab, filling the Scaffold below its TabBar |
+| `TextField` | textfield | label | variant: "underline" | A text field, Flutter's default an underline without a fill: .variant(.outlined) for an OutlineInputBorder, .filled for filled: true; labelText:, hintText:, helperText:, errorText:, prefixIcon:, suffixIcon: |
+| `TextFormField` | textfield | label | variant: "underline" | A TextField that validates in a Form; the same arguments |
+| `Wrap` | hstack |  | spacing: 8, wrap: true | Children in a row that breaks into lines: spacing: between them |
+
+<!-- end catalogue: flutter -->
+
+## gem — Atari ST GEM
+
+<!-- catalogue: gem — generate with `mockitdown elements gem --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `Alert` | dialog | message | icon: "exclamation", variant: "alert" | A GEM alert box: the exclamation, question or stop icon (icon:), the message and up to three exit buttons (buttons:, primary: the default, drawn with a thick border); centred on the screen |
+| `ControlPanel` | card | title | title: "Control Panel", variant: "accessory" | The Control Panel desk accessory: time and date, the key-repeat and double-click sliders, the palette's colour boxes with their red, green and blue sliders, the key click and bell switches |
+| `DefaultButton` | button | label | variant: "default" | The default exit button (Return chooses it): a thick border |
+| `Desktop` | canvas |  |  | The GEM Desktop: the green desktop (dark: the grey dither of the monochrome monitor) under the MenuBar; unpositioned DriveIcon stack down the left from the top, the TrashIcon at the bottom left; place windows and other icons with .position(x:y:) |
+| `DesktopInfo` | dialog | title | buttons: ["OK"], icon: "atari-logo", inline: true, message: "TOS \u00b7 Copyright \u00a9 1985, 86, 87, 88, 89 Atari Corp., Digital Research, Inc. All Rights Reserved.", primary: "OK", title: "GEM, Graphics Environment Manager", variant: "about" | The Desktop Info box of the Desk menu: the GEM title, the Atari logo and the copyright lines |
+| `Dialog` | dialog | title | variant: "modal" | A GEM dialog box, centred on the screen (inline: true draws it in place): a thick black frame round a thin one, white inside |
+| `DriveIcon` | label | kind, title | icon: "drive", title: "FLOPPY DISK" | A drive on the desktop: the file-drawer bitmap with its drive letter, its label in a white box below; DriveIcon("C", "HARD DISK"); .selected() inverts it |
+| `ExitButton` | button | label |  | An exit (or selectable) button: a rectangle; .selected() inverts it |
+| `FileIcon` | label | title | icon: "document" | A document or other file in a desktop window |
+| `FolderIcon` | label | title | icon: "folder" | A folder in a desktop window, its name below |
+| `InfoLine` | text | content | content: "123456 bytes used in 12 items." | The info line under a window's title bar |
+| `ItemSelector` | dialog | title | buttons: ["OK", "Cancel"], inline: true, primary: "OK", title: "ITEM SELECTOR", variant: "selector" | The GEM file selector: the title ITEM SELECTOR, a Directory field, the file list with its scroll bar, a Selection field, OK and Cancel; folders listed with a diamond before their names |
+| `MenuBar` | toolbar |  |  | The white menu bar across the top of the screen: MenuTitle children (Desk, File, View, Options) |
+| `MenuItem` | menuitem | label |  | A menu item; checked: true draws the check mark, .disabled() lays the grey dither over it, .highlighted() inverts it |
+| `MenuSeparator` | divider |  |  | A menu's separator: GEM's disabled row of dashes |
+| `MenuTitle` | menu | label | caret: false | A menu title; GEM drops the menu when the pointer rests on it: MenuTitle("File", open: true) { MenuItem(…) } draws it dropped, the title inverted |
+| `ProgramIcon` | label | title | icon: "program" | A program (.PRG, .TOS, .TTP) in a desktop window |
+| `Slider` | slider | label |  | A GEM slider: a white box in a dithered well |
+| `TrashIcon` | label | title | icon: "trash", title: "TRASH" | The trash can at the bottom left of the desktop |
+| `Window` | card | title |  | A GEM window: the close box at the left of the title bar, the mover dithered while the window is active with the title centred on it, the full box at the right; an InfoLine first, scroll arrows and dithered slider wells on the right and bottom, the size box at the bottom right; .inactive() leaves the mover white |
+
+<!-- end catalogue: gem -->
+
+## geos — GEOS (Commodore 64)
+
+<!-- catalogue: geos — generate with `mockitdown elements geos --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `AppScreen` | canvas |  |  | The screen of a running GEOS application (geoWrite, geoPaint): white, the application's MenuBar at the top left and its DocumentTitle at the top right; place the rest with stacks or .position(x:y:) |
+| `BorderArea` | hstack |  |  | The border along the bottom of the deskTop, below a rule: files dragged here wait while disks are swapped; the PrinterIcon and WasteBasket stand at its right |
+| `Clock` | text | content | content: "11/29/88  12:04 PM" | The date and time in a box at the top right of the deskTop |
+| `DeskAccessory` | card | title |  | A desk accessory (Calculator, Note Pad, Alarm Clock) open over an application: a box with its striped title bar and close box and the solid drop shadow |
+| `DeskTop` | canvas |  |  | The GEOS deskTop: the 50 % dither under the MenuBar at the top left and the Clock at the top right; an unpositioned Notepad stands in the centre, DriveIcon children down the right edge and the BorderArea along the bottom of the screen |
+| `DialogBox` | dialog | title | variant: "box" | A GEOS dialog box: white, a black border and a solid black drop shadow at its bottom right; its buttons (buttons:) are IconButtons, rounded labelled boxes (OK, CANCEL, YES, NO, OPEN, DISK) |
+| `DocumentTitle` | card | title |  | An application's title bar at the top right of the screen: the document's name in a box on a striped bar |
+| `DriveIcon` | label | title, kind | icon: "disk" | A disk drive at the right edge of the deskTop: the disk icon, the drive letter (kind:) and the disk's name below; .selected() inverts the open disk's name |
+| `FileIcon` | label | title | icon: "document" | A file on a notepad page: its 24 × 21 icon (icon: geowrite, geopaint, desktop, geos-boot, preferences, calculator, notepad, picture; a document by default), its name below; .selected() inverts it |
+| `GeoPaintToolbox` | vstack |  |  | geoPaint's tool palette down the left of the screen: IconButton tools (icon: tool-move, tool-select, tool-pencil, tool-line, tool-brush, tool-text, tool-rect, tool-frect, tool-oval, tool-foval, tool-eraser, tool-fill) two by two, the selected one inverted, then the color and Undo buttons |
+| `GeosInfo` | dialog | title | buttons: ["OK"], icon: "commodore-logo", inline: true, message: "Copyright 1988 Berkeley Softworks", primary: "OK", title: "GEOS 64 Version 2.0", variant: "about" | The geos menu's GEOS info box: the Commodore logo, the version and the copyright line |
+| `IconButton` | button | icon, label |  | A GEOS icon: a picture (the first argument, as in the geoPaint toolbox), or a rounded box with a bold label (label: OK, CANCEL, YES, NO, OPEN, DISK); .selected() inverts it |
+| `MenuBar` | toolbar |  |  | The horizontal menu bar: a box at the top left of the screen as wide as its titles, the titles separated by dotted rules |
+| `MenuItem` | menuitem | label |  | A menu item, each separated from the next by a dotted rule; .highlighted() inverts it, .disabled() greys it |
+| `MenuTitle` | menu | label | caret: false | A menu title; MenuTitle("file", open: true) { MenuItem(…) } draws its menu open below it, the title inverted |
+| `Notepad` | card | title, subtitle | subtitle: "8 files    124 K bytes used    41 K bytes free" | The disk notepad: the disk's name on the striped title bar with the close box at its right, the files and bytes on the line below; its NotepadPage holds the files |
+| `NotepadPage` | hstack | kind |  | A page of the notepad: up to eight file icons in two rows of four, the page number (the first argument) at the bottom, the dog-eared lower-left corner that turns the page |
+| `PatternPalette` | hstack |  |  | geoPaint's pattern palette along the bottom of the screen: IconButton patterns (icon: pattern-black, pattern-white, pattern-grey, pattern-dots, pattern-lines, pattern-columns, pattern-diagonal, pattern-bricks), the current one inverted |
+| `PrinterIcon` | label | title | icon: "printer", title: "Commodore" | The printer in the border area, the selected printer driver's name below |
+| `Ruler` | divider |  |  | geoWrite's ruler: tick marks every eighth and quarter of an inch across the page |
+| `TextField` | textfield | label, text |  | A text field of a dialog box: a black-bordered box with the text and the cursor |
+| `WasteBasket` | label | title | icon: "wastebasket", title: "waste basket" | The waste basket at the right of the border area |
+
+<!-- end catalogue: geos -->
+
+## ionic — Ionic
+
+<!-- catalogue: ionic — generate with `mockitdown elements ionic --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `IonAccordion` | accordion | title |  | An accordion: its header item and, when open (expanded: true), its content |
+| `IonAccordionGroup` | vstack |  | alignment: "stretch", spacing: 0, variant: "accordiongroup" | A group of accordions; value: names the open one |
+| `IonActionSheet` | dialog | title | variant: "action-sheet" | An action sheet: header: and buttons: rising from the bottom, the cancel button apart in the iOS mode |
+| `IonAlert` | dialog | title | variant: "alert" | An alert: header:, subHeader:, message: and buttons:, centred over a scrim |
+| `IonApp` | vstack |  | alignment: "stretch", spacing: 0 | The app's root: fills the device and holds the tabs, the split pane or a page |
+| `IonAvatar` | avatar | name |  | An avatar: a round picture (src:) or the initials of name: |
+| `IonBackButton` | button | label | kind: "back", label: "Back", systemImage: "chevron.left", variant: "clear" | The back button: the chevron and the previous page's title in the iOS mode, the arrow alone in the Material mode |
+| `IonBadge` | badge | text | color: "primary" | A badge: its text on a coloured ground; color: |
+| `IonBreadcrumbs` | breadcrumb | items |  | Breadcrumbs: the path's items with separators, the last one current |
+| `IonButton` | button | label | variant: "solid" | A button: fill: .solid, .outline or .clear, expand: .block or .full, shape: .round, size: .small or .large, color:; icon: alone for an icon button |
+| `IonButtons` | hstack |  | spacing: 0 | A group of toolbar buttons (slot start, end, primary or secondary) |
+| `IonCard` | card | title |  | A card: an image:, then IonCardHeader and IonCardContent; title: and subtitle: as a shorthand |
+| `IonCardContent` | vstack |  | alignment: "leading", spacing: 8 | A card's content |
+| `IonCardHeader` | vstack |  | alignment: "leading", spacing: 4 | A card's header: its subtitle and title |
+| `IonCardSubtitle` | text | content | variant: "cardsubtitle" | A card's subtitle: small capitals in the iOS mode |
+| `IonCardTitle` | text | content | variant: "cardtitle" | A card's title |
+| `IonCheckbox` | checkbox | label |  | A check box: round in the iOS mode, square in the Material mode |
+| `IonChip` | chip | label |  | A chip: grey, outline: true for an outlined one, color:, icon: |
+| `IonCol` | vstack |  | alignment: "leading" | A grid column: size: 1 to 12 of the row's 12 columns, else an equal share |
+| `IonContent` | scroll |  |  | The page's scrolling content; color: .light gives the grouped background inset lists sit on |
+| `IonDatetime` | calendar |  |  | A date and time picker shown inline: the month and its days; value: the chosen date |
+| `IonFab` | vstack |  | alignment: "center", position: "bottom", side: "end", spacing: 8 | A floating action button's container: vertical: .bottom or .top, horizontal: .end, .start or .center |
+| `IonFabButton` | fab | icon | inline: true | A floating action button: its icon on a primary circle; size: .small |
+| `IonFooter` | vstack |  | alignment: "stretch", spacing: 0 | The page's footer, holding a toolbar |
+| `IonGrid` | vstack |  | alignment: "stretch", spacing: 0 | The grid: rows of columns on a 12-column layout (fixed: true caps its width) |
+| `IonHeader` | vstack |  | alignment: "stretch", spacing: 0 | The page's header, holding its toolbars; collapse: .condense makes it the iOS mode's large title inside IonContent, which the Material mode hides; translucent: true blurs the content under the iOS bar |
+| `IonIcon` | icon | name |  | An Ionicon: its outline form in the iOS mode, its sharp form in the Material mode |
+| `IonImg` | image | name |  | An image (src:, alt:) |
+| `IonInput` | textfield | label |  | A text input: label: and placeholder:, labelPlacement: .floating, .stacked or .fixed, fill: .outline or .solid in the Material mode |
+| `IonItem` | listitem | title |  | An item: its label, start: and end: content, note:, detail: true for the chevron, button: true for a tappable row |
+| `IonItemDivider` | text | content | variant: "divider" | A divider between groups of items: its label on a shaded band |
+| `IonItemOption` | button | label | color: "primary", variant: "option" | An option behind a sliding item: a coloured button the item's height |
+| `IonItemSliding` | hstack |  | alignment: "center", spacing: 0 | A sliding item shown slid open: the item, then its options |
+| `IonLabel` | text | content |  | An item's label |
+| `IonList` | list |  |  | A list of items; inset: true rounds it and sets it in from the edges, lines: .none, .inset or .full draws the item lines |
+| `IonListHeader` | text | content | variant: "listheader" | A list's header: bold in the iOS mode, its button: at the end |
+| `IonLoading` | dialog | message | variant: "loading" | A loading indicator: its spinner and message in a box over the page |
+| `IonMenu` | sidebar | title | variant: "menu" | The side menu: its header and list of pages, beside the content in an IonSplitPane |
+| `IonMenuButton` | button |  | iconOnly: true, kind: "menu", systemImage: "line.3.horizontal", variant: "clear" | The menu button: three lines that open the side menu |
+| `IonModal` | dialog | title | variant: "sheet" | A modal: a card stacked over the page in the iOS mode (variant card), or a sheet from the bottom (variant sheet) |
+| `IonNote` | text | content | variant: "note" | A note: grey secondary text, at an item's end |
+| `IonPopover` | dialog | title | variant: "popover" | A popover: a small menu pointing at its trigger |
+| `IonProgressBar` | progress |  |  | A progress bar: value: 0 to 1, type: .indeterminate |
+| `IonRadio` | radio | label |  | A radio: a check mark in the iOS mode, a circle in the Material mode |
+| `IonRadioGroup` | radiogroup | label |  | A group of radios; value: names the checked one |
+| `IonRange` | slider | label |  | A range: the track and the knob, pin: true for the value, ticks: true with snaps: |
+| `IonRefresher` | progress |  | kind: "spinner" | The refresher pulled down above the content: its spinner while it refreshes |
+| `IonRow` | hstack |  | alignment: "top", spacing: 0 | A grid row |
+| `IonSearchbar` | textfield | placeholder | kind: "search", placeholder: "Search" | A search bar: grey and rounded in the iOS mode, a raised field in the Material mode; showCancelButton: .always |
+| `IonSegment` | segmented |  |  | A segment: a grey bar with a raised selection in the iOS mode, tabs with an underline in the Material mode; value: names the selected one |
+| `IonSegmentButton` | text | content |  | A segment's button: its label, value: when it differs |
+| `IonSelect` | select | label |  | A select: its label and value, the chevron after them; interface: .alert, .actionSheet or .popover |
+| `IonSkeletonText` | skeleton |  | lines: 1 | A skeleton line standing in for loading text; animated: true |
+| `IonSpinner` | progress |  | kind: "spinner" | A spinner: the iOS mode's lines, the Material mode's circle; name: .lines, .circular, .dots, .crescent |
+| `IonSplitPane` | split |  |  | The split pane: the menu beside the content on a wide screen |
+| `IonTabBar` | tabs |  | placement: "bottom" | A tab bar on its own: its IonTabButtons, icon above label |
+| `IonTabButton` | tab | label |  | A tab: its icon above its label (icon:, badge:), holding the tab's page |
+| `IonTabs` | tabs |  | placement: "bottom" | Tabs with the tab bar at the bottom: each IonTabButton holds its page; selection: names the selected tab |
+| `IonTextarea` | textfield | label | kind: "multiline" | A multi-line text input |
+| `IonThumbnail` | image | name | variant: "thumbnail" | A thumbnail: a square picture, 56 points in an item |
+| `IonTitle` | text | content | font: "headline" | A toolbar's title; size: .large is the iOS mode's large title (34 points, bold) |
+| `IonToast` | toast | message |  | A toast: a short message with an optional button, at the bottom (position: .top, .middle) |
+| `IonToggle` | toggle | label |  | A toggle: the iOS switch in the iOS mode, the Material switch in the Material mode |
+| `IonToolbar` | appbar | title |  | A toolbar: the title centred in the iOS mode and leading in the Material mode, buttons in start: and end: (primary:, secondary:), a color: background |
+
+<!-- end catalogue: ionic -->
+
+## irix — IRIX 6.5
+
+<!-- catalogue: irix — generate with `mockitdown elements irix --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `AboutIrix` | card | title | title: "About This System" | The About This System window: the SGI logo at its top left, then the machine, its processor and memory, and the IRIX version |
+| `Alert` | dialog | message | buttons: ["OK"], icon: "info", primary: "OK", severity: "info", title: "Desktop", variant: "alert" | A Motif message box in a 4Dwm frame: its icon at the left (icon: info, warning, error, help), the message, the buttons along the bottom; inline: true draws it in place |
+| `CameraIcon` | label | title | icon: "camera", kind: "device", title: "camera" | The video capture tool on the desktop: the camera over its name; .iconSize(_:) scales it |
+| `CdromIcon` | label | title | icon: "cdrom", kind: "device", title: "CDROM" | The CD-ROM drive on the desktop: the drive with its disc over the name; .iconSize(_:) scales it |
+| `ContentViewer` | vstack |  |  | The Content Viewer pane at the bottom of a Directory View: a dark grey pane previewing the selected file |
+| `Desk` | card | title |  | One desk in the Desktop Overview: its name over a small picture of the desktop; .selected() for the current desk |
+| `DeskWindow` | vstack |  |  | A window's outline inside a Desk; size it with .frame(width:height:) |
+| `DesktopOverview` | card | title | title: "Desks Overview" | The Desks Overview window: a MenuBar first spans its top (Overview, Desk, Window, Help), then the desks (Desk) as small labelled rectangles in a row, each holding its windows' outlines (DeskWindow), the current desk (.selected()) outlined in yellow |
+| `DirectoryView` | card | title |  | A Directory View, the file manager: a 4Dwm window with its menu bar, the path field with the drop pocket at its left, the icon-size roller (a vertical Thumbwheel) at the left of the IconView, an optional ContentViewer pane at the bottom; subtitle: the count of files shown, along the bottom |
+| `DumpsterIcon` | label | title | icon: "dumpster", kind: "file", title: "dumpster" | The dumpster on the desktop, where files are dragged to be removed; .iconSize(_:) scales it |
+| `FileIcon` | label | title | icon: "file", kind: "file" | A file: the vector page icon over its name (icon: file, image, movie, jot, winterm, executable); .iconSize(_:) scales it |
+| `FolderIcon` | label | title | icon: "folder", kind: "file" | A folder: the vector folder icon over its name, on the desktop or in a Directory View; .iconSize(_:) scales it |
+| `HomeIcon` | label | title | icon: "home", kind: "file" | The user's home folder on the desktop, named for the user: the vector folder icon over its name; .iconSize(_:) scales it |
+| `IconView` | hstack |  |  | The icons of a Directory View in rows on its teal ground (FolderIcon, FileIcon) |
+| `IrixDesktop` | canvas |  |  | The IRIX Interactive Desktop: the blue background; an unpositioned Toolchest stands at its top left and unpositioned desktop icons line up down its right edge; place windows with .position(x:y:) |
+| `JotWindow` | card | title |  | The window of jot, the IRIX text editor: a 4Dwm window, its menu bar (a MenuBar first: File, Edit, Search, Format, Help) over the white text |
+| `MenuBar` | toolbar |  |  | A window's Motif menu bar: MenuTitle children, Help at the right |
+| `MenuTitle` | button | label | variant: "menutitle" | A menu's title in a window's menu bar, its mnemonic underlined; .highlighted() while its menu is open |
+| `MicIcon` | label | title | icon: "mic", kind: "device", title: "microphone" | The audio capture tool on the desktop: the microphone over its name; .iconSize(_:) scales it |
+| `MinimizedIcon` | label | title | icon: "executable", variant: "minimized" | A minimised application on the desktop: a square grey tile holding its picture, its name in a bar below (icon: one of the pack's icons) |
+| `OptionMenu` | select | label |  | A Motif option menu: a raised button holding the choice and the small bar that marks an option menu |
+| `SgiLogo` | icon | name | name: "sgiLogo", variant: "logo" | The SGI logo of the IRIX 6.5 era: the cube of interlocking tubes |
+| `SystemManager` | card | title |  | The System Manager window: a MenuBar first (File, Help), then the categories in the teal pane at the left (a VStack: the heading, then Links with their bullets, .selected() green for the chosen one) and the chosen category's page at the right (a VStack of its tasks); subtitle: the status line along the bottom |
+| `Thumbwheel` | slider | label | orientation: "horizontal", variant: "thumbwheel" | SGI's thumbwheel: a ribbed wheel seen edge on, in a sunken slot, with its home button (orientation: horizontal or vertical; showValue: true writes the value beside it) |
+| `Toolchest` | card | title | title: "Toolchest" | The Toolchest at the top left of the desktop: a title bar over a vertical menu of ToolchestMenu titles (Desktop, Selected, Find, System, Help and the user's applications), each opening a submenu; .inactive() greys its title bar |
+| `ToolchestMenu` | menu | label | caret: false | One title of the Toolchest, a raised Motif button with the drawer at its right; open: true drops its submenu at its right (MenuItems, .submenu() for one leading on, a nested ToolchestMenu cascading further); the System menu opens with the SGI logo (SgiLogo) |
+| `WinTerm` | card | title |  | A winterm terminal window: a 4Dwm window whose content is the shell's text in the fixed-width font |
+| `Window` | card | title |  | A 4Dwm window: the bevelled frame with its resize corners, the title bar with the window-menu button at its left, the title, and the minimise and maximise buttons at its right; the active window's frame and title bar in the khaki title colour, .inactive() grey; a MenuBar first in its content spans the top |
+
+<!-- end catalogue: irix -->
+
+## mantine — Mantine
+
+<!-- catalogue: mantine — generate with `mockitdown elements mantine --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `Accordion` | vstack |  | alignment: "stretch", spacing: 0, variant: "default" | Accordion: AccordionItem children; variant .default, .contained, .filled or .separated; radius: |
+| `AccordionItem` | accordion | title |  | Accordion item: its control (title, icon:) and, with expanded: true, its panel |
+| `ActionIcon` | button | icon | iconOnly: true, variant: "filled" | Action icon: a square button holding an icon; variants as Button; size "xs" (18), "sm" (22), "md" (28, the default), "lg" (34) or "xl" (44); color:, radius: |
+| `ActionIconGroup` | toolbar |  | variant: "buttongroup" | Action icon group: ActionIcon children joined in a row |
+| `Alert` | alert | title | variant: "light" | Alert: title, message: (or content), icon:; variant .light (default), .filled, .outline, .default, .transparent or .white; color:, radius:, withCloseButton: true |
+| `Anchor` | link | label, href |  | Anchor: a link in the primary colour; size: as Text, c: a palette, underline: .always |
+| `AppShell` | vstack |  | alignment: "stretch", spacing: 0 | App shell: AppShellHeader across the top, AppShellNavbar, AppShellMain and AppShellAside side by side, AppShellFooter across the foot; fills the screen |
+| `AppShellAside` | vstack |  | alignment: "stretch", spacing: 12 | Aside of an AppShell: a column at its end behind a line, 280 points wide |
+| `AppShellFooter` | hstack |  | spacing: 16 | Footer of an AppShell: one row across its foot behind a line |
+| `AppShellHeader` | hstack |  | spacing: 16 | Header of an AppShell: one row across its top, 60 points high, behind a line |
+| `AppShellMain` | vstack |  | alignment: "stretch", spacing: 16 | Main area of an AppShell: the page's content, 16 points inside |
+| `AppShellNavbar` | sidebar |  |  | Navigation bar of an AppShell: NavLink children; title:, header: and footer:, width: (260) |
+| `Autocomplete` | select | label | variant: "default" | Autocomplete: a text input with suggestions, open: true; arguments as Select |
+| `Avatar` | avatar | name | variant: "light" | Avatar: name gives the initials, src:, icon:; variant .light (default), .filled, .outline, .default, .transparent or .white; size "xs" (16), "sm" (26), "md" (38, the default), "lg" (56) or "xl" (84); color:, radius: |
+| `AvatarGroup` | toolbar |  | variant: "avatars" | Avatar group: overlapping Avatar children, each ringed in the page colour |
+| `Badge` | badge | text | variant: "filled" | Badge: capitals on a pill; variant .filled (default), .light, .outline, .dot, .default, .white, .transparent or .gradient; size "xs" to "xl"; color:, radius:, icon: |
+| `Blockquote` | labeled | content |  | Blockquote: the quotation on its palette's light ground beside its bar, cite: below; color:, icon: is not drawn |
+| `Box` | vstack |  | alignment: "stretch", spacing: 0 | Box: a plain block; padding, background and border by modifiers |
+| `Breadcrumbs` | breadcrumb | items |  | Breadcrumbs: the path, the last item the current page |
+| `Burger` | button |  | icon: "line.3.horizontal", iconOnly: true, variant: "burger" | Burger: the menu button's three lines; opened: true draws the cross; size "xs" to "xl" |
+| `Button` | button | label | variant: "filled" | Button: variant .filled (default), .light, .outline, .subtle, .default, .white, .transparent or .gradient; size "xs" (30), "sm" (36, the default), "md" (42), "lg" (50), "xl" (60) or "compact-xs" to "compact-xl"; color:, radius:, leftSection: and rightSection: (icons), loading: |
+| `ButtonGroup` | toolbar |  | variant: "buttongroup" | Button group: buttons joined in a row; orientation .vertical stacks them |
+| `Calendar` | calendar |  | firstWeekday: 1 | Calendar: one month, its weeks from Monday (firstWeekday: 0 from Sunday); value: the day chosen |
+| `Card` | card | title |  | Card: title, subtitle:, image:, content and actions:; withBorder: true, shadow: .xs to .xl, padding of 16; radius: |
+| `CardSection` | vstack |  | alignment: "stretch", spacing: 8 | Card section: content that reaches the Card's edges; withBorder: true draws its line |
+| `Center` | zstack |  |  | Center: its content in the middle of it |
+| `Checkbox` | checkbox | label | variant: "filled" | Checkbox: label, checked: true or .indeterminate; variant .filled (default), .outline or .light; size "xs" to "xl"; color:, radius:, error: true |
+| `CheckboxCard` | listitem | title | checked: false | Checkbox card: a bordered card to choose, its check box before title and description:; checked: true |
+| `CheckboxGroup` | section | label |  | Checkbox group: Checkbox children below each other under a label; description: |
+| `Chip` | chip | label | variant: "outline" | Chip: a choice as a pill, checked: true with its tick; variant .outline (default), .light or .filled; size "xs" to "xl"; color:, radius: |
+| `ChipGroup` | toolbar |  | variant: "plain" | Chip group: Chip children in a row |
+| `CloseButton` | button |  | icon: "xmark", iconOnly: true, variant: "close" | Close button: the cross alone; size as ActionIcon |
+| `Code` | badge | text | variant: "code" | Inline code; color: gives it a palette's ground (a block of code is a CodeBlock) |
+| `CodeHighlight` | code | code | lineNumbers: false | Code highlight: code, language: |
+| `Collapse` | accordion | title | variant: "collapse" | Collapse: a control and the content it shows, opened: true |
+| `ColorInput` | textfield | label | icon: "circle.fill", variant: "default" | Color input: a colour's value beside its swatch, drawn in the palette of color:; arguments as TextInput |
+| `ColorPicker` | swatches | label |  | Color picker: the swatches: a colour is chosen from, value: the one chosen |
+| `Container` | vstack |  | alignment: "stretch", spacing: 16 | Container: the page column, centred, 960 points wide at most (size "xs" 540, "sm" 720, "lg" 1140, "xl" 1320) |
+| `CopyButton` | button | label | variant: "filled" | Copy button: copies a value; copied: true shows it done, in teal, as the documentation's example does |
+| `DataList` | list |  |  | Data list: DataListItem children, label beside value |
+| `DataListItem` | labeled | label, value |  | Data list item: label and value |
+| `DateInput` | datepicker | label | firstWeekday: 1, variant: "default" | Date input: a date typed or chosen; arguments as DatePickerInput |
+| `DatePicker` | datepicker | label | firstWeekday: 1 | Date picker: label, value: and the time of the core's DatePicker; .datePickerStyle(.graphical) shows the month, its weeks from Monday |
+| `DatePickerInput` | datepicker | label | firstWeekday: 1, variant: "default" | Date picker input: label, value: (2026-12-15), placeholder:; arguments as TextInput |
+| `Dialog` | dialog | title | closable: true, variant: "corner" | Dialog: a small panel at the corner of the page, which stays usable: title, message:, content and actions: |
+| `Divider` | divider |  | variant: "solid" | Divider: label:, orientation .vertical, variant .solid (default), .dashed or .dotted, size "xs" to "xl" |
+| `Drawer` | dialog | title | closable: true, position: "left", variant: "drawer" | Drawer: a panel at the side of the dimmed page, position: .right (or .left, the default); size as Modal |
+| `Dropzone` | dropzone | label |  | Dropzone: where files are dropped: label, hint:, icon: |
+| `EmptyState` | emptystate | title |  | Empty state: icon:, title, description: and actions |
+| `Fieldset` | section | legend | variant: "default" | Fieldset: a legend in the border around its inputs; variant .default, .filled or .unstyled |
+| `FileButton` | button | label | variant: "filled" | File button: a button that opens the file chooser; arguments as Button |
+| `FileInput` | textfield | label | variant: "default" | File input: the file's name or a placeholder; arguments as TextInput |
+| `Flex` | hstack |  | spacing: 0 | Flex: children in a row without a gap; gap:, align: |
+| `Grid` | grid |  | spacing: 16 | Grid: GridRow children or columns: n; gutter: 16 |
+| `Group` | hstack |  | spacing: 16 | Group: children in a row, gap: 16 without it; justify by a Spacer() |
+| `Highlight` | text | content |  | Highlight: text whose words between ** are marked; color: |
+| `HoverCard` | card | title | variant: "hovercard" | Hover card: what a target shows on hover, on the same panel |
+| `Image` | image | src |  | Image: src, radius:, fit by .resizable().scaledToFill() |
+| `Indicator` | zstack |  |  | Indicator: a dot (or label: by a Badge) at the corner of its content; color:, size of 10 points; processing: true |
+| `InputField` | text | content | variant: "placeholder" | The text field inside a TagsInput or PillsInput, showing its placeholder |
+| `JsonInput` | textfield | label | kind: "multiline", variant: "default" | JSON input: a Textarea for JSON in the monospaced font; error: when it does not parse |
+| `Kbd` | kbd | keys |  | Keyboard key: a key or a list of keys; size "xs" to "xl" |
+| `List` | list |  |  | List: ListItem children; type .unordered draws bullets and .ordered numbers, without it rows; size "xs" to "xl" |
+| `ListItem` | listitem | title |  | List item: title, subtitle:, icon: in the bullet's place, trailing: |
+| `Loader` | progress |  | kind: "spinner", variant: "oval" | Loader: type .oval (default), .bars or .dots; size "xs" (18), "sm" (22), "md" (36), "lg" (44) or "xl" (58); color: |
+| `LoadingOverlay` | zstack |  | emphasis: true | Loading overlay: a loader over its dimmed content; visible: false takes it away |
+| `MantineProvider` | vstack |  | alignment: "stretch" | The provider around an application: draws nothing of its own; primaryColor: (or color:) sets the palette of everything in it |
+| `Mark` | text | content |  | Mark: highlighted text; color: one of the palettes, yellow without it |
+| `Menu` | menu | label | variant: "default" | Menu: its target button and, with opened: true, its MenuLabel, MenuItem and MenuDivider children; variant of the target |
+| `MenuDivider` | divider |  |  | Line between MenuItem children |
+| `MenuItem` | menuitem | label |  | Menu item: label, icon:, rightSection: (its shortcut), color: .red for a dangerous one, disabled: true |
+| `MenuLabel` | text | content | variant: "menulabel" | Label above some MenuItem children |
+| `Modal` | dialog | title | closable: true, variant: "dialog" | Modal: title, content and actions: over the dimmed page; size "xs" (320), "sm" (380), "md" (440, the default), "lg" (620) or "xl" (780); radius: |
+| `MultiSelect` | select | label | variant: "default" | Multi select: value: a list, each drawn as a Pill in the input; other arguments as Select |
+| `NativeSelect` | select | label | variant: "default" | Native select: the browser's own select in Mantine's input; arguments as Select |
+| `NavLink` | navitem | label | variant: "light" | Nav link: label, icon:, badge:, selected: true (or active:), nested NavLink children with expanded: true (or opened:); variant .light (default), .filled or .subtle; color: |
+| `Notification` | toast | title | closable: true, position: "bottomTrailing" | Notification: title, message:, icon: in a round of the palette or else a bar at its side, color:, with its close button |
+| `NumberInput` | textfield | label | kind: "number", trailingIcon: "selector", variant: "default" | Number input: a number with the two steps inside its end; prefix:, suffix:; arguments as TextInput |
+| `Option` | text | content |  | Option of a Select, MultiSelect, Autocomplete or NativeSelect |
+| `Pagination` | pagination |  |  | Pagination: total: pages, value: the current one; size "xs" (22) to "xl" (44), "md" (32) the default; color:, radius: |
+| `Paper` | card | title | variant: "paper" | Paper: a ground for anything; withBorder: true, shadow: .xs to .xl, radius: |
+| `PasswordInput` | textfield | label | kind: "password", trailingIcon: "eye", variant: "default" | Password input: hidden characters and the button that shows them; arguments as TextInput |
+| `Pill` | chip | label | variant: "pill" | Pill: a value in a gray pill, withRemoveButton: true; size "xs" to "xl" |
+| `PillGroup` | toolbar |  | variant: "plain" | Pill group: Pill children in a row |
+| `PillsInput` | section | label | variant: "default" | Pills input: the input TagsInput and MultiSelect are made of: Pill children and an InputField |
+| `PinInput` | kbd | keys |  | Pin input: a box for each character of keys, "" for an empty one; size as TextInput; error: true |
+| `Popover` | card | title | variant: "popover" | Popover: content on a bordered panel with the arrow that points at its target |
+| `Progress` | progress | label |  | Progress: value: 0 to 100; size "xs" (3) to "xl" (16), "md" (8) the default; color:, radius:, striped: true, label:, showValue: true |
+| `Radio` | radio | label | variant: "filled" | Radio: label, checked: true; size "xs" to "xl"; color: |
+| `RadioCard` | listitem | title | checked: false | Radio card: a bordered card to choose, its radio before title and description:; checked: true |
+| `RadioGroup` | radiogroup | label | variant: "filled" | Radio group: Radio children or options:, value:; orientation .horizontal; variant .filled (default), .outline or .light; size "xs" to "xl" |
+| `RangeSlider` | slider |  |  | Range slider: value: [from, to], min:, max:; size "xs" to "xl"; color: |
+| `Rating` | rating | value |  | Rating: value: of count: (5); size "xs" to "xl"; color: |
+| `RingProgress` | progress |  | kind: "circular" | Ring progress: value: 0 to 100, label: or showValue: true in its centre; 120 points wide, .frame(width:) for another size; color: |
+| `SegmentedControl` | segmented | items |  | Segmented control: data, value:; size "xs" to "xl"; color: fills the chosen segment; fullWidth by .frame(maxWidth: .infinity) |
+| `Select` | select | label | variant: "default" | Select: label, value:, placeholder:, Option children or data:, open: true shows the options with the chosen one ticked; arguments as TextInput |
+| `SemiCircleProgress` | progress |  | variant: "accessoryCircular" | Semicircle progress: value: 0 to 100, label: or showValue: true at its foot; 200 points wide, .frame(width:) for another size; color: |
+| `SimpleGrid` | grid |  | columns: 2, spacing: 16 | Simple grid: cols: n equal columns, 16 points apart (spacing:) |
+| `Skeleton` | skeleton |  |  | Skeleton: lines:, avatar: true, image: true, or shape: .circle or .rectangle |
+| `Slider` | slider |  |  | Slider: value:, min:, max:, label:; size "xs" to "xl"; color: |
+| `Spoiler` | vstack |  | alignment: "leading", spacing: 4 | Spoiler: long content cut, with the link that shows the rest written as an Anchor below |
+| `Spotlight` | dialog |  | variant: "spotlight" | Spotlight: the command palette over the page: a SpotlightSearch, SpotlightAction children, SpotlightGroup around some of them and SpotlightFooter |
+| `SpotlightAction` | listitem | title |  | Action of a Spotlight: title, description:, icon:, selected: true, trailing: |
+| `SpotlightFooter` | hstack |  | spacing: 16 | Foot of a Spotlight, dimmed behind a line |
+| `SpotlightGroup` | section | title |  | Actions of a Spotlight under a small label |
+| `SpotlightSearch` | textfield | placeholder | kind: "search", variant: "unstyled" | The search field at the top of a Spotlight: placeholder:, value: |
+| `Stack` | vstack |  | alignment: "stretch", spacing: 16 | Stack: children below each other, gap: 16 without it; align: |
+| `Stat` | stat | label, value |  | Stat: label, value, change: with its arrow, caption:, icon: |
+| `Stepper` | steps | steps |  | Stepper: titles or [title:, description:], active: (counted from 0); size "xs" to "xl"; orientation .vertical, color:. Given a label or a value and no steps it is the core's number stepper |
+| `Switch` | toggle | label | variant: "switch" | Switch: label, checked: true, description:; size "xs" to "xl"; color:, radius: |
+| `Table` | table |  |  | Table: columns:, rows: or TableRow children; striped: true, withTableBorder: true, withColumnBorders: true, highlightOnHover; selectable: true with selectedRows: |
+| `Tabs` | tabs | items | placement: "top", variant: "default" | Tabs: TabsTab (or Tab) children or items, value:; variant .default (a line), .outline or .pills; orientation .vertical; color:, radius: |
+| `TabsTab` | tab | label |  | Tab of Tabs: its label, icon: and the panel's content |
+| `TagsInput` | section | label | variant: "default" | Tags input: label and description: above an input holding a Pill for each value and an InputField for the next; error: true |
+| `Text` | text | content |  | Text: size: "xs" (12) to "xl" (20), "md" (16) the default; fw: 400 to 900, c: "dimmed", "bright" or a palette, tt: .uppercase |
+| `TextInput` | textfield | label | variant: "default" | Text input: label, description: (above the input), placeholder:, value:, error: (its text in red below), required: (or withAsterisk:); variant .default, .filled or .unstyled; size "xs" (30) to "xl" (60), "sm" (36) the default; leftSection:, rightSection: |
+| `Textarea` | textfield | label | kind: "multiline", variant: "default" | Textarea: several lines of text (rows:); arguments as TextInput |
+| `ThemeIcon` | button | icon | iconOnly: true, variant: "filled" | Theme icon: an icon on a coloured ground, not a button; variants as Button; size as ActionIcon; color:, radius: |
+| `TimeInput` | datepicker | label | kind: "time", variant: "default" | Time input: label, value: ("09:30"); arguments as TextInput |
+| `Timeline` | timeline |  |  | Timeline: TimelineItem children, active: true on those reached, whose bullets and lines are filled; color: |
+| `TimelineItem` | timelineitem | title |  | Timeline item: title, description:, icon: in its bullet, active: true, time:, color:; content below |
+| `Title` | text | content | level: 1 | Title: order: 1 (34 points, the default) to 6 (14), or size:; c: a palette |
+| `Tooltip` | tooltip | label |  | Tooltip: label over its target; position: .top (default), .bottom, .left or .right; color: |
+| `Tree` | tree |  |  | Tree: TreeItem children, nested ones a branch |
+
+<!-- end catalogue: mantine -->
+
+## news — NeWS
+
+<!-- catalogue: news — generate with `mockitdown elements news --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `ArrayItem` | segmented | items |  | Choices side by side in a frame, the chosen one white on black: ArrayItem(["Thin", "Thick", "Grid"], selection: "Thick") |
+| `Backgammon` | card | title | kind: "window", title: "Backgammon" | Sun's Backgammon: a LiteWindow with the panel of buttons and messages (BackgammonPanel) over the board (BackgammonBoard), each outlined |
+| `BackgammonBoard` | card | title, subtitle | subtitle: "computer 0", title: "you 0" | The Backgammon board, 600 by 400 points: the two players' names, each with its score, down the left edge, and 24 BackgammonPoints in two halves of six either side of the bar, the upper row from the left, then the lower |
+| `BackgammonPanel` | hstack |  |  | The panel over the Backgammon board: its LiteButtons in rows, then the messages (Text) on lines of their own after a Divider() |
+| `BackgammonPoint` | badge | size, variant | size: 0, variant: "gold" | A point of the Backgammon board with the pieces on it: BackgammonPoint(3, .gold), one to five of them, .gold or .brown; BackgammonPoint() is empty |
+| `ColorCube` | card | title | kind: "window", title: "32 Hues & 10 Saturations at Intensity= 1" | The Color Cube demo: 32 hues across and 10 saturations down, as the 225 colours of the screen show them |
+| `Console` | card | title | kind: "window", title: "Console", variant: "end" | The console: a ScrollWindow with the system's messages, the grey caret after the last of them |
+| `CycleItem` | checkbox | label |  | A check box of the toolkit, the check standing out of its box: CycleItem("Play Forever", isOn: true) |
+| `ItemPanel` | vstack |  |  | A panel of the toolkit's items: LiteButton, CycleItem, ArrayItem, SliderItem, TextItem and MessageItem, their labels bold |
+| `LiteButton` | button | label |  | A button of the toolkit: its label in a capsule; .highlighted() while it is pressed |
+| `LiteIcon` | label | title | icon: "workstation" | A closed window: a white square of 64 points, its picture over its name, which is the host's for a terminal (icon: another of the pack's pictures) |
+| `LiteMenu` | menu | label | caret: false | A pop-up menu: MenuItem and LiteMenu children, centred. Without a title it is the menu itself, as it pops up under the mouse; with one it is an item of the menu that holds it, followed by =>, and open: true shows it pulled right over its parent |
+| `LiteWindow` | card | title | kind: "window" | A window of the Lite toolkit: a white border of 14 points between two thin outlines, the title centred in it in italic, the circular close control at the top left and the stretch control at the bottom right. The window in use is told only by being drawn last; .closed() draws it as its icon |
+| `LoadAverage` | card | title | kind: "window", title: "load average" | psload: the load over the last ten minutes as a graph in a LiteWindow, over the rule at its middle (a Sparkline of the loads; without one the machine is idle) |
+| `MenuItem` | menuitem | label |  | An item of a LiteMenu: .submenu() for one that opens a menu, followed by =>; .highlighted() for the chosen one, white on black with the menu's pointer over its left end |
+| `MessageItem` | labeled | label, value |  | A message of the toolkit: its bold label before its text: MessageItem("Message:", "Button Pressed!") |
+| `NewsDesktop` | canvas |  |  | The workstation's screen: the plain blue-green desktop with the windows, clocks, icons and menus it holds. What is not placed stands at its top left corner, moved from there by .offset(x:y:); .position(x:y:) places a centre. Icons (LiteIcon, a .closed() window) that are not placed line up along the bottom edge from the left, as the root menu's Tidy does |
+| `RootMenu` | menu |  | caret: false | The menu of the desktop, NeWS's launcher. Without items it shows its seven: Applications, Demos, All Windows, SunView1, User Interface, Repair and Exit NeWS, each opening a submenu |
+| `RoundClock` | canvas | hour, minute | level: 6, side: 37, variant: "fancy" | roundclock, a round canvas directly on the desktop, with no window: RoundClock(hour: 6, minute: 37). The fancy one has a white face in a grey ring, a yellow mark at twelve and two broad blue hands; variant: .plain has twelve ticks and thin hands. Best square |
+| `ScrollWindow` | card | title | kind: "window", variant: "start" | A LiteWindow whose right and bottom borders are scroll bars: a grey trough, an arrow at each end and a white box as the thumb, at the start; variant: .end puts the vertical thumb at the end, as after scrolling to the last line |
+| `SliderItem` | slider | label | showValue: true | A slider of the toolkit: its bold label before a thin line, the value above the mark that hangs from it: SliderItem("Lines:", value: 10, in: [0, 60]) |
+| `Terminal` | code | code | title: "sun terminal emulator", variant: "terminal" | psterm, the terminal emulator: a LiteWindow with the session in the fixed-width font and the cursor, a black block, after its last line. The title names the terminal it emulates: sun, h19, vt100 |
+| `TextItem` | textfield | label |  | A text field of the toolkit: its bold label before the text, which stands on a rule: TextItem("Record File", text: "/tmp/NeWS.journal") |
+
+<!-- end catalogue: news -->
+
+## newton — Apple Newton
+
+<!-- catalogue: newton — generate with `mockitdown elements newton --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `AppIcon` | label | title | icon: "note" | An application in the Extras drawer: its 32-point icon above its name (icon: names, dates, note, calculator, clock, connection, prefs, help, inbox, outbox, works, formulas, styles, setup, calls, time-zones, dock, extensions); .selected() inverts the name |
+| `ButtonBar` | hstack |  |  | The button bar along the bottom of the screen: the ButtonBarItems Names, Dates, Extras, Undo, Find and Assist, each an icon above its name, then the KeyboardButton and the ButtonBarClock at the right |
+| `ButtonBarClock` | text | content | content: "10:42" | The time at the right end of the button bar |
+| `ButtonBarItem` | label | title | icon: "extras" | A button of the button bar: its icon above its name (icon: names, dates, extras, undo, find, assist); .selected() inverts it while its application is open |
+| `CheckBox` | checkbox | label |  | A check box: a square, a check mark in it when on (isOn: true), its label at the right |
+| `CloseBox` | button | label | label: "Close", variant: "close" | The close box: an X in a circle, at the right of a StatusBar or the bottom right of a slip |
+| `DateHeader` | text | content |  | Dates' header across the top of the day: the date in bold between the arrows to the previous and next day |
+| `ExtrasDrawer` | vstack |  |  | The Extras drawer: its FolderTab (the folder of icons shown) across the top, the AppIcons in rows of four with their names, and its StatusBar along the bottom |
+| `FolderTab` | label | title | title: "Unfiled Notes" | The folder tab at the top right of an application: the folder shown (Unfiled Notes, All Icons) on a tab above a rule across the screen, with the down arrow of its list |
+| `Ink` | text | content |  | Handwriting left as ink: the words in a pen-like hand, as the Newton keeps unrecognised writing |
+| `InputLine` | textfield | label |  | An input line: its label in bold at the left, the text written on a dotted line after it |
+| `Keyboard` | kbd | keys | keys: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "del", "tab", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "[", "]", "caps", "a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "'", "return", "shift", "z", "x", "c", "v", "b", "n", "m", ",", ".", "/", "shift", "opt", "space", "\u2190", "\u2192"] | The keyboard slip: the typewriter keyboard's keys in five rows in a slip with rounded corners |
+| `KeyboardButton` | label | title | icon: "keyboard", title: "" | The keyboard button at the right of the button bar, which opens the Keyboard slip |
+| `MessagePad` | canvas |  |  | The MessagePad's screen: the open application (a Notepad, the ExtrasDrawer, Dates' day) fills it above the ButtonBar along its bottom; slips and the Keyboard float over it with .position(x:y:) |
+| `NewtonInfo` | dialog | title | icon: "newton-logo", inline: true, message: "\u00a9 1992\u20131997 Apple Computer, Inc.", title: "Newton OS 2.1", variant: "about" | The About slip of the Extras drawer's info button: the Newton logo, the version and the copyright |
+| `Note` | vstack |  |  | A note on the Notepad's lined page: its NoteRule (the date) first, then typed Text and handwritten Ink |
+| `NoteRule` | text | content | content: "11/23" | The rule above a note: a bar across the page with the note's date in a tab at its left |
+| `Notepad` | vstack |  |  | The Notepad: a lined page under its FolderTab (the folder at the top right), its Notes one below the other, each under a NoteRule carrying its date, and the StatusBar along its bottom |
+| `Picker` | select | label |  | A picker: its label preceded by a diamond, the choice after it; open: true shows its list in a bordered box with a check mark on the chosen item |
+| `RadioButton` | radio | label |  | A radio button: a circle, filled when chosen (isOn: true), its label at the right |
+| `Slip` | dialog | title |  | A slip: a floating box in a thick black border with rounded corners, its title at the top and the close box (an X in a circle) at its bottom right; centred over the screen, inline: true draws it in place |
+| `StatusBar` | hstack |  |  | An application's status bar along its bottom: the clock (Icon("clock")) at the left, the application's TextButtons and Pickers, then the action (envelope) and filing (folder) buttons and the CloseBox at the right |
+| `TextButton` | button | label |  | A text button: its word in a rounded rectangle with a one-point border; .selected() inverts it |
+
+<!-- end catalogue: newton -->
+
+## palm — Palm OS
+
+<!-- catalogue: palm — generate with `mockitdown elements palm --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `Alert` | dialog | title | icon: "alert-info", variant: "alert" | An alert: a modal form at the bottom of the screen, its title across the top in a black bar, the icon at the left (icon: alert-info, alert-confirm, alert-warning, alert-error), the message and its buttons along the bottom; inline: true draws it in place |
+| `AppIcon` | label | title | icon: "memo" | An application in the Launcher: its icon above its name (icon: address, calc, datebook, expense, hotsync, mail, memo, prefs, security, todo, welcome); .selected() inverts the name |
+| `BatteryGauge` | progress |  | value: 0.8 | The battery gauge in the Launcher's title: a small battery filled to its charge (value: 0 to 1) |
+| `Button` | button | label |  | A button: its word in a rounded rectangle with a one-pixel frame; .selected() inverts it while it is tapped |
+| `CategoryTrigger` | button | label | label: "All", variant: "popup" | The category pop-up trigger at the right of a form's title: a down triangle before the category's name (All, Business, Personal, Unfiled) |
+| `CheckBox` | checkbox | label |  | A check box: a square frame, a check mark in it when on (isOn: true), its label at the right |
+| `Field` | textfield | label |  | A text field: its text on a dotted grey line, a label in bold before it; kind: "multiline" lines every row, as Memo Pad's page |
+| `Form` | vstack |  |  | A form, the screen of an application: its FormTitle first, then its fields, lists and tables, and its Buttons along the bottom (after a Spacer) |
+| `FormTitle` | toolbar | title |  | The form's title: the title in white bold in a black tab at the top left, a black rule continuing across the rest of the top; its children (a CategoryTrigger, the BatteryGauge, PushButtons) sit at the right, above the rule |
+| `Keyboard` | kbd | keys | keys: ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "\u2190", "tab", "a", "s", "d", "f", "g", "h", "j", "k", "l", "'", "\u21b5", "cap", "z", "x", "c", "v", "b", "n", "m", ",", ".", "-", "shift", "space", "/", "abc", "123", "Int'l"] | The on-screen keyboard: its keys in four rows in a frame, the abc, 123 and Int'l choices at the end |
+| `Launcher` | vstack |  |  | The Applications launcher: its FormTitle (the time, the BatteryGauge and the CategoryTrigger at the right), then the AppIcons in rows of four with their names below |
+| `List` | list |  |  | A list: rows of text, the selected one inverted; .variant("popup") frames it as the list a PopupTrigger opens |
+| `MenuBar` | toolbar |  |  | The menu bar, dropped over the form's title by the silkscreen's Menu icon: MenuTitles in a framed bar, one open (open: true) with its MenuItems |
+| `MenuItem` | menuitem | label |  | A menu item; shortcut: the letter written after the command stroke, drawn at the item's right; .highlighted() inverts it |
+| `MenuTitle` | menu | label | caret: false | A menu's title in the MenuBar; open: true drops its MenuItems below it, the title inverted |
+| `PalmInfo` | dialog | title | icon: "palm-logo", inline: true, message: "\u00a9 1994\u20132000 Palm, Inc.", title: "Palm OS 3.5", variant: "about" | The Palm OS splash shown at a reset: the Palm logo, the version and the copyright |
+| `PalmScreen` | canvas |  |  | The Palm V's face: the 160 x 160 screen (320 x 320 points) showing the open Form or the Launcher, above the SilkscreenArea; an unpositioned MenuBar drops over the title at the top left, an Alert sits at the bottom of the screen, and the Keyboard floats over it with .position(x:y:) |
+| `PopupTrigger` | button | label | variant: "popup" | A pop-up trigger: a down triangle before the current choice, which opens a List over the form |
+| `PushButton` | button | label | variant: "push" | A push button: its word or icon in a square box, inverted when selected (.selected()); a PushButtonGroup sets them side by side |
+| `PushButtonGroup` | hstack |  |  | Push buttons side by side, their frames touching, only the selected one inverted |
+| `ScrollBar` | slider |  | orientation: "vertical", variant: "scrollbar" | A scroll bar: an upright grey track with the up and down arrows at its ends and a black car showing the position (value: 0 to 1) |
+| `SelectorTrigger` | button | label | variant: "selector" | A selector trigger: the value (a date, a time) in a dotted grey box; tapping it opens a dialog |
+| `SilkscreenArea` | hstack |  |  | The silkscreen below the screen, printed in dark grey: the Applications and Menu icons at the left, the Graffiti writing area with its letter and number halves, the Calc and Find icons at the right |
+| `Table` | table |  |  | A table: rows of cells with no grid, each row's text cells on a dotted grey line, as Date Book's day and To Do's items |
+
+<!-- end catalogue: palm -->
+
+## perq — PERQ
+
+<!-- catalogue: perq — generate with `mockitdown elements perq --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `ArrowPad` | shape |  |  | The four arrows round a dot that move the character in its grid |
+| `ButtonLegend` | vstack |  |  | What the four buttons of the tablet's puck do, at the bottom left of the screen: four Text (upper left, upper right, lower left, lower right) joined by lines to a diamond of four dots |
+| `CircuitChip` | card | title, part |  | An integrated circuit of a drawing: a framed box with its type and its part number in the middle and its PinRow down the two sides |
+| `CircuitSymbol` | shape |  |  | A small sign of a DP drawing: .ground a triangle, .ring the inversion at a pin, .connector a pointed tag for a connector, .handle the black square on a wire that is selected |
+| `ConfirmBox` | card | title | title: "CONFIRM" | The box that asks to confirm an action: the black band reading CONFIRM over YES and NO, one per line; the answer picked is .highlighted() |
+| `DrawingPackage` | zstack |  | alignment: "topLeading" | DP, the Drawing Package: its PerqWindow windows placed with .offset(x:y:), the ButtonLegend at the bottom left and the StatusLine rows along the bottom |
+| `FontChar` | text | content |  | A character of the font; .selected() inverts it |
+| `FontEditor` | zstack |  | alignment: "topLeading" | The Font Editor's screen: its name at the top, a FontGrid with one character enlarged and its FontWidthLine, OptionBox, ConfirmBox and PosWindow panels, the ArrowPad, FontLabels and the FontTable; place them with .offset(x:y:) |
+| `FontGrid` | zstack |  | alignment: "topLeading" | One character enlarged: a grid of 8-point squares on its base line; its black pixels are FontPixels |
+| `FontLabels` | hstack |  |  | The strip of small labels above the FontTable, 32 points apart: characters and their codes in octal |
+| `FontPixels` | shape |  |  | A run of black pixels of a FontGrid, 8 points a pixel: .frame(width:height:) and .offset(x:y:) |
+| `FontTable` | grid |  | columns: 15 | The font's characters, 15 to a row; the one being edited is .selected(). variant: .large sets them as a 45-point font, each in a cell 51 points wide |
+| `FontWidthLine` | shape |  |  | The dotted line that marks the character's width on a FontGrid, held by the round handle at its foot |
+| `LogicGate` | card | title, part |  | A gate of a DP drawing with its type inside and its part number at its upper right, 37 points square unless given a frame: .and, .nand, .or or .nor, the inverting ones with a ring at the output |
+| `MenuItem` | menuitem | label |  | A command of a PopUpMenu, centred, or of an OptionBox or ConfirmBox, at the left; .highlighted() inverts the one under the pointer, .selected() the one chosen |
+| `OptionBox` | card | title |  | A box of the Font Editor's panel: the black band with its name over its choices (MenuItem, the one in force .selected()) or its value (Text) |
+| `Pepper` | card | title, time | title: "Pepper V1.4" | Pepper, the text editor, over the whole screen: the title line, a PepperStatus and a PepperFile |
+| `PepperField` | labeled | label, value |  | A text Pepper holds, in braces: the one to search for, its replacement, what was killed and what is selected |
+| `PepperFile` | card | title |  | The file being edited: its number and name in a white box on a band of the 50 % pattern, with the black bar that stands for the whole file and the mark of the part shown, over the text beside its margin |
+| `PepperLine` | text | content |  | A line of the text; .selected() inverts what the mouse has selected, caret: true puts the black caret after it |
+| `PepperStatus` | vstack |  |  | Pepper's status: the mode's line, then PepperField rows in two columns |
+| `PerqScreen` | zstack |  | alignment: "topLeading" | The whole 768 x 1024 display, white: a POS program owns it. With a TitleLine and a ShellLog it is the command screen, framed by a hairline; a PopUpMenu, pointer or window is placed over it with .offset(x:y:) from the top-left corner |
+| `PerqWindow` | card | title |  | A window of DP: a border of the 50 % pattern round the drawing, the close box (a cross) at its upper left corner, the resize box at its upper right, a split box at its lower left, the file's name and the grid in white gaps of the lower border. variant: .magnified shows the drawing at twice the size, its letters unchanged; a ZStack(alignment: .topLeading) holds a drawing placed with .offset(x:y:). Later windows lie over earlier ones |
+| `PinRow` | labeled | label, value |  | Two opposite pins of a CircuitChip: the name at its left side and the one at its right |
+| `PopUpMenu` | card | title | title: "Pick a command:" | The shell's pop-up menu: a black band with the title, a wavy rule where the list begins, the commands centred one per line and the small scroll bar in the black band at its foot. Give it a height and the list is cut off there, to be scrolled; scrollCursor: true hangs the scroll-shaped cursor on the bar |
+| `PosWindow` | card | title |  | The window most POS programs draw: a black band with its title in white over a white rectangle with a hairline frame; detail: is set at the band's right |
+| `ShellLine` | text | content |  | One line of the log: .output (the default) what a program writes, .command typed after the dithered prompt arrow, .listing file names in columns of 20 characters (\t moves to the next), .prompt the arrow alone; caret: true puts the underline caret after it |
+| `ShellLog` | vstack |  | alignment: "leading" | The shell's log under the title line: its ShellLine rows, 13 points apart; spaces are kept, so tables are set with them |
+| `SignalName` | text | content |  | A word of a DP drawing, such as the signal a wire carries; .selected() inverts it |
+| `StatusLine` | text | content |  | A status line at the foot of a program's screen, such as DP's command and the file it asks for |
+| `TitleLine` | card | title, system, time | subtitle: "POS F.1  a-boot", title: "sys:User>Guest>" | The black line across the top of the screen: the current path (or the program) at its left, the system and the boot name near its centre, the date and time (or the program running) right of them, in white |
+| `Wire` | shape |  |  | A wire of a DP drawing, one point thick: .frame(width:height:) with 1 as one of the two, placed with .offset(x:y:). DP draws by inverting, so where two wires cross or meet the point is white |
+
+<!-- end catalogue: perq -->
+
+## riscos — RISC OS 3
+
+<!-- catalogue: riscos — generate with `mockitdown elements riscos --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `ActionButton` | button | label |  | An action button: a light grey box with a black border |
+| `BumpIcon` | button | icon | variant: "bump" | A bump icon beside a writable icon: a light blue box with a white arrow ("arrow-left", "arrow-right", "arrow-up", "arrow-down") |
+| `CheckIcon` | checkbox | label |  | A check (option) icon: a small white square, starred in dark blue when on (isOn: true) |
+| `DefaultActionButton` | button | label | variant: "default" | The default action button (Return chooses it): an extra black outline round the action button |
+| `Desktop` | canvas |  |  | The RISC OS desktop: the mid grey pinboard behind the windows, the IconBar along the bottom when left unpositioned; place windows, menus and pinned icons with .position(x:y:) |
+| `Dialogue` | dialog | title | variant: "dialogue" | A dialogue box: a window with its back and close icons and title, the icons on its light grey work area, its action buttons at the bottom right (actions:); centred on the screen, inline: true draws it in place |
+| `DiscIcon` | label | title | icon: "floppy", kind: "device", title: ":0" | A disc or filing system on the left of the icon bar, its name below: DiscIcon(":0") the floppy drive, DiscIcon("HardDisc4", icon: "harddisc"), DiscIcon("RAM", icon: "ramdisc"), DiscIcon("Apps", icon: "apps") |
+| `ErrorBox` | dialog | message | buttons: ["OK", "Cancel"], primary: "OK", title: "Error from Filer", variant: "error" | An error box: "Error from …" as its title, the message centred, OK and Cancel; centred on the screen, inline: true draws it in place |
+| `FilerIcon` | label | title | icon: "file-text" | A file, directory or application in a Filer window (or pinned on the desktop): the large icon (icon: directory, application, file-text, file-obey, file-basic, file-sprite, file-draw, file-data, or an application's own) over its name; .selected() inverts the name |
+| `FilerWindow` | card | title |  | A Filer window: the directory's path as its title, the window furniture of Window, the FilerIcon children in rows of large icons on the light grey work area |
+| `IconBar` | hstack |  |  | The icon bar along the bottom of the screen, light grey under a black rule: the disc and filing system icons (DiscIcon) at the left, the applications' icons (IconBarIcon) at the right, the Acorn (TaskManagerIcon) last |
+| `IconBarIcon` | label | title | icon: "application" | A running application's icon on the icon bar (icon: edit, draw, paint, calc, alarm, help, configure, palette); a title below it when given |
+| `Menu` | menu | label | caret: false | A RISC OS menu, popped up at the pointer by the middle button: Menu("Edit", open: true) { MenuItem(…) } draws its title in a grey bar above the items; Divider() separates groups; closed, it is a menu button |
+| `MenuItem` | menuitem | label |  | A menu item, black on white: checked: true draws the tick at its left, .submenu() the arrow at its right of an item leading to a submenu or a dialogue box, .highlighted() inverts it |
+| `OptionIcon` | radio | label |  | An option (radio) icon: a diamond, its centre green when chosen (isOn: true) |
+| `SaveBox` | dialog | message | buttons: ["OK"], icon: "file-text", inline: true, primary: "OK", title: "Save as:", variant: "save" | The save dialogue: the file's icon to drag to a Filer window, the writable name (the first argument) and OK; icon: the file type's icon |
+| `Slider` | slider | label |  | A slider: a red bar in a white box with a black border, as in !Configure |
+| `TaskManager` | card | title | title: "Task Manager" | The Task Manager's window (the Acorn icon's Task display): the application tasks, then the memory, each a ProgressView with its size as currentValueLabel and a red bar |
+| `TaskManagerIcon` | label | title | icon: "acorn-logo" | The Acorn logo at the right end of the icon bar: the Task Manager's icon |
+| `Toolbox` | vstack |  |  | Draw's toolbox down the left of its window: ActionButton(icon:) children (tool-line, tool-polygon, tool-curve, tool-closed-curve, tool-move, tool-rect, tool-ellipse, tool-text, tool-select); .selected() marks the tool in use |
+| `Window` | card | title |  | A RISC OS window: from the left of its title bar the back and close icons, the title centred, the toggle-size icon at the right; scroll bars on the right and bottom with arrows at both ends, the adjust-size icon at the bottom right; .focused() gives the window with the input focus its cream title bar; .variant("document") a white work area |
+| `WritableIcon` | textfield | text |  | A writable icon: white with a black border; .focused() shows the red caret |
+
+<!-- end catalogue: riscos -->
+
+## slds — Salesforce Lightning
+
+<!-- catalogue: slds — generate with `mockitdown elements slds --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `Activity` | timeline |  |  | Activity Timeline of ActivityItem entries |
+| `ActivityItem` | timelineitem | title |  | Activity Timeline item; icon: "standard:task", "standard:event", "standard:email" or "standard:log_a_call" gives its colour |
+| `AppLauncher` | card | title | title: "App Launcher" | App Launcher: the panel the waffle opens, holding AppTile items |
+| `AppTile` | listitem | title |  | App Launcher tile: the app's icon, name and description |
+| `Avatar` | avatar | name |  | Avatar: a user's initials or picture; size: "x-small", "small", "medium" or "large" |
+| `Badge` | badge | text | variant: "default" | Badge: .default, .inverse, .lightest, .success, .warning or .error |
+| `Button` | button | label | variant: "neutral" | Button: .neutral, .brand, .outline-brand, .destructive, .text-destructive, .success, .stateful (selected: true shows the check mark) or .base |
+| `ButtonGroup` | toolbar |  | variant: "group" | Button Group: joined buttons |
+| `ButtonIcon` | button | icon | iconOnly: true, variant: "border-filled" | Button Icon: .border-filled, .border, .bare, .container or .brand, e.g. ButtonIcon("settings") |
+| `ButtonMenu` | menu | label |  | Menu: a button or, with icon: only, an icon button opening a dropdown of MenuItem entries |
+| `Card` | card | title |  | Card: header with icon: and actions:, body, and footer: { Link("View All") } |
+| `Checkbox` | checkbox | label |  | Checkbox: label, checked: true |
+| `Combobox` | select | label |  | Combobox (picklist): label, value:, options:, open: true |
+| `DataTable` | table |  |  | Data Table: columns:, rows: or TableRow children; selectable: true, selectedRows: [1], sortColumn: "Name"; RowActions() ends a row |
+| `DatePicker` | datepicker | label |  | Datepicker: an input with the event icon; selection: "2026-12-18" |
+| `ExpandableSection` | accordion | title | expanded: true | Expandable Section of a record's details |
+| `GlobalHeader` | appbar | search | search: "Search\u2026" | Global Header: the Salesforce logo, the global search in the centre, HeaderAction icons, the notifications bell and the user's avatar at the right |
+| `HeaderAction` | button | icon | iconOnly: true, variant: "header" | Global Actions item: an icon button of the GlobalHeader, e.g. HeaderAction("setup") |
+| `Highlights` | hstack |  | alignment: "top" | Compact layout of a record: RecordField items in a row under the PageHeader |
+| `Input` | textfield | label |  | Input: label, value:, placeholder:, required: true, helpText:, error: |
+| `Link` | link | label, destination |  | Link in the brand colour |
+| `ListView` | card | title |  | List View: object:, the list's name with its switcher, info:, actions: and a ListViewFilters row over a DataTable |
+| `ListViewFilters` | appbar |  | search: "Search this list\u2026" | Row of a ListView with the list's search field and its ButtonIcon controls |
+| `MediaObject` | listitem | title |  | Media Object (tile): an object icon beside a title and its details |
+| `Modal` | dialog | title | closable: true | Modal: title in the header, body, footer: buttons, the close button above its corner |
+| `NavigationBar` | appbar | title | navigationIcon: "utility:apps" | Global Navigation (context bar): the App Launcher's waffle, the app's name and its NavigationTab items |
+| `NavigationItem` | navitem | label |  | Link of a VerticalNavigation; selected: true marks the current page |
+| `NavigationTab` | button | label | variant: "navigation" | Item of the NavigationBar; selected: true underlines the current tab, menu: true adds its chevron |
+| `PageBody` | vstack |  | alignment: "stretch" | The page below the navigation bar, on the Cosmos background: 12px gutters and gaps |
+| `PageHeader` | card | title | variant: "record" | Page Header: object:, title, icon: and actions:, with Highlights below (record); .objectHome and .relatedList for the other layouts |
+| `Path` | steps | steps |  | Path: the stages as chevrons; current: is the index of the current stage, the ones before it are complete |
+| `Pill` | chip | label | removable: true, variant: "pill" | Pill: a selected record or value with its remove button |
+| `ProgressBar` | progress | label |  | Progress Bar: value: 0…1 (or total:) |
+| `Radio` | radio | label |  | Radio: label, checked: true |
+| `RecordField` | labeled | label, value | variant: "read" | Record Layout item (record form): .read shows label over value, .edit the value in an input |
+| `RecordLayout` | grid | columns | columns: 2 | Record Layout: RecordField items in columns, each label over its value |
+| `RowActions` | button | icon | icon: "utility:down", iconOnly: true, size: "x-small", variant: "border-filled" | Row-level actions: the button with a down arrow at the end of a DataTable row |
+| `ScopedNotification` | alert | message |  | Scoped Notification: a message inside a region; severity: "info", "success", "warning" or "error" |
+| `ScopedTabs` | tabs | items | placement: "top", variant: "scoped" | Scoped Tabs: the boxed tabs of a region of a page |
+| `SearchInput` | textfield | placeholder | kind: "search" | Input of type search |
+| `Spinner` | progress |  | kind: "spinner" | Spinner: the ring of dots shown while a region loads; size: "small", "medium" or "large" |
+| `StandardIcon` | icon | name |  | Standard object icon on its coloured tile: StandardIcon("standard:account") |
+| `Tabs` | tabs | items | placement: "top", variant: "default" | Tabs: .default (underlined) or .scoped (boxed) |
+| `Textarea` | textfield | label | kind: "multiline" | Textarea: label, value:, placeholder:, rows: |
+| `Toast` | toast | message | closable: true, position: "top", variant: "info" | Toast: .success, .error, .warning or .info, at the top of the page |
+| `Toggle` | toggle | label | offText: "Inactive", onText: "Active" | Checkbox Toggle: the track with its check mark over Active or Inactive |
+| `Tooltip` | tooltip | text |  | Tooltip: the text in a dark bubble over its anchor |
+| `Tree` | tree |  |  | Tree: TreeItem branches and leaves |
+| `VerticalNavigation` | sidebar | title |  | Vertical Navigation: sections of NavigationItem links |
+| `VerticalNavigationSection` | section | title |  | Titled group of a VerticalNavigation |
+
+<!-- end catalogue: slds -->
+
+## visi-on — Visi On
+
+<!-- catalogue: visi-on — generate with `mockitdown elements visi-on --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `ArchiveItem` | listitem | title, kind, date |  | A line of Archives: the name (13 characters), Folder or Document, the date and time; .selected() inverts the line. ArchiveItem("[ NEW ]") is the line that makes a new one |
+| `Archives` | card | title, path | status: "[ARCHIVES]/", subtitle: "Archives", title: "Archives" | Archives, the file manager: the path in an inverted line, then the folders and documents as ArchiveItem rows, over its prompt and commands |
+| `CalcSheet` | spreadsheet | rows |  | The worksheet: lettered columns 72 points wide and numbered rows, black on white, the cells white on black; cell: is the selected one, inverted with its column and row, and entry: what the entry line at the foot shows after its name |
+| `CalcWindow` | card | title | subtitle: "Calc", title: "Calc" | Visi On Calc: a CalcSheet over the prompt and Calc's commands; variant: .full fills the screen |
+| `ClosedWindow` | card | title |  | A window set aside by CLOSE: a white box with the V and its name, cut off at the screen's edge. On a VisiOnScreen the boxes stack down the upper right corner. variant: .system leaves the V out |
+| `Command` | menuitem | label |  | A command of a window or of GlobalCommands; .highlighted() inverts the one under the pointer |
+| `GlobalCommands` | card |  |  | The commands that apply to every window, black on white along the bottom of the screen: HELP, CLOSE, OPEN, FULL, FRAME, OPTIONS, TRANSFER and STOP unless its own Command items are given, as to invert the one picked with .highlighted(). message: adds the line above it in which Visi On asks what to do next |
+| `GraphWindow` | card | title | subtitle: "Graph", title: "Graph" | Visi On Graph: one of the core charts (LineChart, AreaChart, BarChart, PieChart), in white lines and hatching on black with its legend at the right, over the prompt and Graph's commands |
+| `HelpTopic` | listitem | title |  | A subject of the Help window after its triangle; choosing the triangle shows the subject. .selected() inverts the triangle |
+| `Pointer` | shape |  |  | The mouse pointer, an arrow pointing up, white with a black edge; place it with .offset(x:y:) |
+| `Ruler` | text | content | content: "L...+T...1T...+T...2T...+T...3T...+T...4T...+T...5T...+T...6T...R" | Word's ruler: the left margin L, dots, a plus every half inch, a tab stop T and the inch |
+| `ServiceItem` | listitem | title |  | A line of the Services window: an application after the V; variant: .system is a service of Visi On itself, such as Archives, without the V and after a blank line. .selected() inverts it |
+| `ServicesWindow` | card | title | subtitle: "Services", title: "Services" | The Services window of the Applications Manager: what is installed, as ServiceItem rows, over the prompt Services and the commands start, install, remove, Printing, Drives, messages and exit, as many as fit; commands: gives others |
+| `VisiLogo` | shape |  |  | The VisiCorp V alone, in the colour of the text, 63 x 54 points unless given a frame |
+| `VisiOnScreen` | zstack |  | alignment: "topLeading" | The whole 640 x 400 screen: the striped desktop. Windows are placed on it with .offset(x:y:) from the top-left corner, later ones over earlier ones; GlobalCommands finds its place along the bottom and ClosedWindow boxes stack down the upper right corner |
+| `VisiOnWindow` | card | title |  | A window: the V and the name in a white title bar, the black interior, then the prompt line (prompt:) and the command line (commands: { Command("create") }), black on white. .inactive() draws it with the single frame of a window that is not the active one. variant: .system leaves the V out, as Visi On does for its own windows (Services, Archives, Help) and for a window the user named; .full fills the screen without a frame or a title, as FULL does |
+| `WordParagraph` | text | content |  | A paragraph of a WordText: **bold**, *italic* text as Word showed it, .underline() for an underlined one; caret: true puts the underline caret after it |
+| `WordStatus` | hstack |  |  | Word's status fields, white on black in a white line: Overtype or Insert, the page, the line, Text, and the document's name, each a Text |
+| `WordText` | vstack |  | alignment: "leading" | The text of a Word document, white on black between white margins; its lines are 22 points apart, the right margin marks each paragraph's end and, below the text, the lines that are empty |
+| `WordWindow` | card | title | subtitle: "Word", title: "Word" | Visi On Word: WordStatus, Ruler and WordText over the prompt and Word's commands; variant: .full fills the screen |
+
+<!-- end catalogue: visi-on -->
+
+## wince — Windows CE (Pocket PC)
+
+<!-- catalogue: wince — generate with `mockitdown elements wince --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `Button` | button | label |  | A push button: its word on grey in a one-pixel black frame, inverted while pressed (.selected()) |
+| `CheckBox` | checkbox | label |  | A check box: a square white box in a black frame, a check in it when on (isOn: true) |
+| `ComboBox` | select | label |  | A combo box: the choice in a white box with the grey arrow button at its right |
+| `CommandBar` | toolbar |  |  | The command bar along the bottom of the screen, grey: NewMenu at the left, the CommandBarMenus, the CommandBarButtons and, after a Spacer, the InputPanelButton at the right |
+| `CommandBarButton` | button | label |  | A button of the command bar: its icon on the bar's grey, sunken when selected (.selected()) |
+| `CommandBarMenu` | menu | label | caret: false | A menu name in the command bar; open: true opens its MenuItems upwards, over the program, the name inverted |
+| `DateTimePicker` | datepicker | label |  | A date picker: the date in a white box with the arrow button at its right, which drops a month calendar |
+| `DayStrip` | hstack |  |  | Calendar's header under the navigation bar: the date, then the week's day letters (Text), the day shown selected (.selected()) in the dark blue |
+| `Edit` | textfield | label |  | An edit box: white in a one-pixel black frame; kind: "multiline" for several lines; .variant("document") is a program's document area, borderless to the screen's edges, as in Pocket Word and Notes |
+| `InputPanel` | kbd | keys | keys: ["123", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "\u2190", "Tab", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "[", "]", "CAP", "a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "'", "Shift", "z", "x", "c", "v", "b", "n", "m", ",", ".", "/", "\u21b5", "Ctl", "\u00e1\u00fc", "`", "\\", " ", "\u2193", "\u2191", "\u2190", "\u2192"] | The input panel's keyboard above the command bar: 60 white keys in five rows on grey, 160 points tall |
+| `InputPanelButton` | button |  | icon: "sip", kind: "sip" | The input-panel button at the right of the command bar: the keyboard with its up arrow, sunken while the InputPanel is up (.selected()) |
+| `ListView` | list |  |  | A list view: rows of text with their icons on white, the selected row in the dark blue with white text |
+| `MessageBox` | dialog | title | icon: "alert-info", variant: "messagebox" | A message box: a framed box in the middle of the screen, its title in a blue bar across its top, the icon at the left of the message (icon: alert-info, alert-question, alert-warning, alert-error) and the buttons below |
+| `NavigationBar` | appbar | title | logo: "windows-logo" | The navigation bar across the top of the screen, a dark blue gradient: the Start flag and the title in white bold at its left, then its children at the right: the connectivity and speaker icons (Icon("connectivity"), Icon("speaker")), the time (Text) and, in dialogs and settings, the OkButton |
+| `NewMenu` | menu | label | caret: false, kind: "new", label: "New" | New at the left of the command bar, with the up arrow that opens the list of new items |
+| `Notification` | dialog | title | icon: "reminder", variant: "notification" | A notification: a white bubble below the navigation bar pointing up at it, its title in bold, the message and its buttons (Snooze, Dismiss) |
+| `OkButton` | button | label | label: "ok", variant: "ok" | The ok button at the right of the navigation bar: "ok" in white in a circle; kind: "close" draws the close X of a program instead |
+| `PocketPC` | canvas |  |  | The Pocket PC's 240 x 320 screen (480 x 640 points): the NavigationBar across the top, the open program or the TodayScreen, an InputPanel when it is up, and the CommandBar along the bottom; an unpositioned StartMenu drops below the navigation bar at the left, a MessageBox sits in the middle and a Notification under the bar |
+| `RadioButton` | radio | label |  | A radio button: a white circle in a black frame, a black dot in it when chosen (checked: true) |
+| `RecentPrograms` | hstack |  |  | The Start menu's top row: the icons of the programs used last (MenuItem(icon:) each), on a grey band |
+| `ScrollBar` | slider |  | orientation: "vertical", variant: "scrollbar" | A scroll bar: an upright grey track with its arrow buttons at its ends and the grey thumb in a frame (value: 0 to 1) |
+| `StartMenu` | menu |  | caret: false, open: true | The Start menu, dropped from the Start flag below the navigation bar: a white framed list with the RecentPrograms first, the programs with their icons, and Programs, Settings, Find and Help after a Divider |
+| `TabControl` | tabs |  | placement: "bottom" | A tabbed form: its pages, the tabs at the bottom of the form above the command bar, the selected one white and joined to its page (Tab children) |
+| `TodayItem` | listitem | title |  | A row of the Today screen: its icon at the left, its text (title, subtitle) beside it; kind: "date" is the date row at the top, in bold |
+| `TodayScreen` | vstack |  |  | The Today screen under the navigation bar, on white: the date row (TodayItem kind: "date") with the Windows flag, the owner's row, then the Calendar, Inbox and Tasks rows, each a TodayItem with its icon, lines between them |
+| `TreeView` | tree |  |  | A tree view: items with the plus and minus boxes of their branches and dotted lines |
+
+<!-- end catalogue: wince -->
+
+## xerox-alto — Xerox Alto
+
+<!-- catalogue: xerox-alto — generate with `mockitdown elements xerox-alto --markdown --own` -->
+
+| Element | Role | Arguments | Defaults | Notes |
+|---|---|---|---|---|
+| `AltoScreen` | zstack |  | alignment: "topLeading" | The whole 606 x 808 display, white: an Alto program owns it and draws no window frame. Holds one program (Executive, Neptune, Bravo or SmalltalkScreen), or parts placed with .position(x:y:) |
+| `Bravo` | card | title, status | title: "READY: Select operand or type command" | Bravo, the first WYSIWYG editor: its command line and status line across the top, then one or more BravoWindow |
+| `BravoHeading` | text | content |  | A heading of a Bravo document, in bold; .selected() underlines it, .highlighted() inverts it |
+| `BravoParagraph` | text | content |  | A justified paragraph of a Bravo document; Text views inside it run on in the line, so one of them can be .selected() (underlined) or .highlighted() (inverted) |
+| `BravoWindow` | card | title |  | A Bravo window: a black bar the screen's width with the document's name in white, over its formatted text |
+| `BrowserItem` | listitem | title |  | A name in a browser pane; .selected() inverts it (shades it grey in a browser that is not the active window) |
+| `BrowserPane` | list |  |  | A list pane of the browser, its names between two short wavy rules; its BrowserItem rows, the chosen one .selected() |
+| `CodePane` | vstack |  | alignment: "leading" | The browser's lower pane: the method's text, one Text per line, the first opening with the method's name in bold |
+| `DirectoryPath` | text | content |  | The directory and the file names listed, e.g. DirectoryPath("DP0:<SysDir.> \\*.\\*") |
+| `Executive` | card | title, subtitle |  | The Executive, the command interpreter: a window of 16 lines across the top of a white screen. The title is its version, the subtitle the disk's line, detail the date and the free pages; ExecutiveLine rows inside |
+| `ExecutiveLine` | text | content |  | One line of the Executive: .command is typed after the > prompt, .output (the default) what a program answers, .listing file names in columns (\t moves to the next), .prompt the last line, its > with the caret |
+| `FileEntry` | listitem | title |  | A file name; .selected() inverts it, scrollCursor: true puts the double-headed scroll cursor in the scroll area beside it |
+| `FileList` | list |  |  | The file names of a panel, between ~~ BEGINNING ~~ and ~~~~~ END ~~~~~ (cut off when the list is longer than its box) |
+| `MenuItem` | menuitem | label |  | A command of a pop-up menu; .highlighted() inverts the one under the pointer |
+| `Neptune` | vstack |  |  | Neptune, the file manager: first the Start button, then NeptuneMessage, the Quit, Clear and Type buttons and two NeptunePanel |
+| `NeptuneButton` | button | label |  | A Neptune button: a thick frame of the 50 % pattern round its centred bold label; .start is the large square one |
+| `NeptuneMessage` | vstack |  | alignment: "leading" | Neptune's message box: the state in bold, then what the Red, Yellow and Blue mouse buttons do |
+| `NeptunePanel` | card | title |  | One disk: its name, a PanelHeader, the DirectoryPath and its FileList. The second panel of a Neptune mirrors the first |
+| `PanelCount` | labeled | label, value |  | A count of the panel header, e.g. PanelCount("Pages", 1609) |
+| `PanelHeader` | vstack |  |  | A panel's framed counts: Pages, Files listed, Files selected, Delete, Copy/Rename and Copy (PanelCount), and the Log button |
+| `PopUpMenu` | menu |  |  | A pop-up menu: a black-framed white column of centred commands |
+| `SmalltalkBrowser` | card | title | title: "Classes" | The system browser: four BrowserPane (class categories, classes, message categories, messages) above a CodePane. The item chosen in each pane is inverted while the browser is the active window, shaded grey while another SmalltalkWindow follows it on the SmalltalkScreen |
+| `SmalltalkScreen` | zstack |  | alignment: "topLeading" | The Smalltalk-76 screen: a 50 % dither on which windows overlap; place them with .position(x:y:), the active one last |
+| `SmalltalkWindow` | card | title |  | A Smalltalk window: a black-framed white rectangle, its name in bold in a white framed tab above the top-left corner |
+
+<!-- end catalogue: xerox-alto -->
 
 ## Revision history
 
@@ -3401,3 +4848,4 @@ the [Role catalogue](../rendering/roles.md).
 | 0.2.0 | 2026-11-24 | Page created |
 | 0.2.1 | 2026-11-24 | Pack table and element catalogues generated from the shipped packs |
 | 0.3.0 | 2026-11-24 | Platform and retro packs added |
+| 0.3.1 | 2026-12-15 | Audit (#199): the table and the catalogue sections regenerated for every visible pack (28 packs added since 0.5.0) |

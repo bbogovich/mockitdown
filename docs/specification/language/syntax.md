@@ -1,8 +1,8 @@
 ---
 title: "Language: syntax"
-spec_version: 0.13.24
+spec_version: 0.26.7
 status: draft
-updated: 2026-11-28
+updated: 2026-12-15
 page_id: LANG.1
 ---
 
@@ -25,6 +25,12 @@ NUMBER, and no error is raised. **Given** `Text(%)`, **then** a syntax error "un
 is raised at line 1, column 6.
 
 Automated by `tests/test_syntax.py` (`test_comments_and_semicolons`, `test_errors_are_located`).
+
+**R-LANG-001.TC-2 — Lexer by the syntax tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C2, C4, C5, C6, C8: `python/tests/test_syntax.py` `SyntaxTests` (`comments_and_semicolons`, `errors_are_located`, `closure_params_and_interpolation`), `typescript/tests/unit/syntax.test.ts` ("tokens: numbers keep int and float apart, keywords, punctuation", "columns count code points, as Python does", "syntax errors are located and worded as in the Python variant"); conformance `lang-unicode`, `lang-escape`, `diag-syntax-error`.
 
 **Realizes.** F-2 · **Decisions.** ADR-2
 
@@ -56,6 +62,12 @@ evaluated, **then** two Text views with content `Item A` and `Item B` result.
 
 Automated by `tests/test_syntax.py::SyntaxTests::test_closure_params_and_interpolation`.
 
+**R-LANG-002.TC-2 — String literals by the syntax tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C2, C5, C6: `python/tests/test_syntax.py` `SyntaxTests.closure_params_and_interpolation` and `errors_are_located`, `typescript/tests/unit/syntax.test.ts` ("multi-line strings drop the closing indentation; interpolation and unicode escapes"); conformance `lang-escape`, `lang-unicode`, `diag-syntax-unterminated-string`.
+
 **Realizes.** F-2 · **Decisions.** ADR-2
 
 | | Statement |
@@ -84,6 +96,12 @@ Automated by `tests/test_syntax.py::SyntaxTests::test_imports_directive_struct_s
 **R-LANG-003.TC-2 — File import aliases**
 
 `import "acme/cards" as Acme` parses as a file import with alias `Acme` (C8); `import SwiftUI as S` raises the syntax error of C9; `import "x" as 3` is a syntax error. Automated in the parser tests of both variants.
+
+**R-LANG-003.TC-3 — Top-level constructs by the syntax tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C3, C5: `python/tests/test_syntax.py` `SyntaxTests.errors_are_located` and `FileImportAliasTests`, `typescript/tests/unit/syntax.test.ts` ("syntax errors are located and worded as in the Python variant", "file import aliases: …").
 
 **Realizes.** F-2 · **Decisions.** ADR-2
 
@@ -117,6 +135,12 @@ Automated by `tests/test_render.py::EvaluateRenderTests::test_struct_component_w
 
 `@ViewBuilder var toolbar: (some View)?`, `var footer: some View?` and `var x: Content?` are view-typed and optional; `var t: String?` is neither. Automated in the parser tests of both variants.
 
+**R-LANG-004.TC-3 — Struct declarations by the syntax tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C3, C5, C7, C8, C9: `python/tests/test_syntax.py` `SyntaxTests.imports_directive_struct_statements` and `errors_are_located`, `OptionalViewPropertyTests`; `python/tests/test_evaluate.py` `BlockContentTests`; `typescript/tests/unit/syntax.test.ts` ("modules: imports, directives, structs, statements and #Preview", "optional view properties…"); conformance `import-inline-struct`, `import-component`.
+
 **Realizes.** F-2, F-4 · **Decisions.** ADR-2, ADR-10
 
 | | Statement |
@@ -142,6 +166,12 @@ written with `ForEach`, as in SwiftUI.
 **R-LANG-005.TC-1 — if/else and ranges**
 
 Automated by `tests/test_syntax.py::SyntaxTests::test_if_else_and_ranges`.
+
+**R-LANG-005.TC-2 — Statements by the syntax tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2, C4, C5, C6: `python/tests/test_syntax.py` `SyntaxTests.if_else_and_ranges`, `comments_and_semicolons`, `preview_block_becomes_statements`, `errors_are_located`; `typescript/tests/unit/syntax.test.ts`; conformance `lang-let-if`.
 
 **Realizes.** F-2 · **Decisions.** ADR-2
 
@@ -214,6 +244,12 @@ member-access callee; `Text("a").font(.title)` still parses as a modifier chain.
 Automated by `python/tests/test_syntax.py::DottedCalleeTests` and the parser tests of
 `typescript/tests/unit/dotted-names.test.ts`.
 
+**R-LANG-007.TC-3 — Calls and closures by the syntax tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C2, C6, C7: `python/tests/test_syntax.py` `SyntaxTests` (`modifier_chain_across_lines`, `trailing_and_labeled_closures`, `closure_params_and_interpolation`, `errors_are_located`) and `DottedCalleeTests`; `typescript/tests/unit/syntax.test.ts`; conformance `lang-modifiers-layout`, `eval-dotted-names`.
+
 **Realizes.** F-2 · **Decisions.** ADR-2
 
 | | Statement |
@@ -264,6 +300,12 @@ so the error is reported precisely instead (see R-DIAG-005 for what the page the
 Automated by `tests/test_syntax.py::SyntaxTests::test_errors_are_located` and
 `tests/test_render.py::EvaluateRenderTests::test_syntax_error_renders_error_block`.
 
+**R-LANG-009.TC-2 — Diagnostic locations**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2: `python/tests/test_diagnostics.py` `ContentTests.file_name_for_a_problem_in_a_file`; `typescript/tests/unit/diagnostics.test.ts`; `typescript/tests/unit/evaluate.test.ts` ("a syntax error in an imported file is reported with the file as its source").
+
 **Realizes.** F-2, F-12 · **Decisions.** ADR-2
 
 | | Statement |
@@ -277,12 +319,14 @@ Automated by `tests/test_syntax.py::SyntaxTests::test_errors_are_located` and
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.13.24 | 2026-11-28 | as built (#45): the parser already parsed dotted callees (C8); TC-2 names the tests |
 | 0.12.9 | 2026-11-27 | test cases backfilled: TC-1 verifies C1-C3 (#58); test cases backfilled: TC-1 verifies C1-C8; prose notes chained tuple indexes (#58) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.0 | 2026-11-26 | dotted callees parse as calls (F-2.C7): C8, TC-2 (ING-1) |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.13.24 | 2026-11-28 | as built (#45): the parser already parsed dotted callees (C8); TC-2 names the tests |
 | 0.12.9 | 2026-11-27 | test cases backfilled: TC-1 verifies C1-C3 (#58); test cases backfilled: TC-1 verifies C1-C8; prose notes chained tuple indexes (#58) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.0 | 2026-11-26 | dotted callees parse as calls (F-2.C7): C8, TC-2 (ING-1) |

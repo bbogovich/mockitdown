@@ -2,8 +2,8 @@
 id: R-ANN-003
 title: Overlay placement and free positioning
 status: active
-version: 0.13.25
-rev: 5
+version: 0.26.7
+rev: 6
 page: ANN.1
 slot: reqs
 order: 999
@@ -11,7 +11,7 @@ source: [SRC-4, SRC-12]
 constrained_by: [A-REND-1]
 decisions: [ADR-15]
 reverse_engineered: true
-hash: c507c0c849f7
+hash: 34f5a97d9752
 refs: [R-ANN-001, R-ANN-002]
 ---
 

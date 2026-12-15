@@ -14,7 +14,7 @@ decisions: [ADR-16, ADR-25]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001]
 hash: f63f686b7189
 refs: [R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
-pins: [specification@0.24.6]
+pins: [specification@0.26.7]
 ---
 
 C1: The pack `news` MUST imitate Sun's NeWS 1.1 (1988) with the Lite toolkit (SRC-30#version), with `framework` naming it, `version` "NeWS 1.1", and the import modules `NeWS`, `SunNeWS` and `LiteToolkit`, listed in the Retro group after `geos` (R-PACK-008.C9).

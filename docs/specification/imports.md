@@ -1,8 +1,8 @@
 ---
 title: "Component imports"
-spec_version: 0.19.15
+spec_version: 0.26.7
 status: draft
-updated: 2026-11-29
+updated: 2026-12-15
 page_id: IMP.1
 ---
 
@@ -141,6 +141,12 @@ build unless it changes, which also keeps `zensical serve` reloads correct.
 **R-IMP-005.TC-1 — Imports and assets**
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_imports_and_assets`.
+
+**R-IMP-005.TC-2 — Component files by the corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1: conformance `diag-import-missing`, `python/tests/test_imports.py` `FileImportTests`, `typescript/tests/unit/evaluate.test.ts` ("a syntax error in an imported file is reported with the file as its source").
 
 **Realizes.** F-4, F-12
 
@@ -366,6 +372,7 @@ Automated in `python/tests/test_render.py` (`TemplateSlotTests`), `typescript/te
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.19.15 | 2026-11-29 | as built (#78): the listing's markup and a comment for nothing visible (C2), the element's redefinition warning at 1:1 (C5), what a library block reports and its log label (C7), the source attribute (C8); new C10 the element's diagnostics, C11 re-rendering on change, C12 a library block's imports resolve as the importing block's; TC-1 and TC-2 name their tests |
 | 0.19.14 | 2026-11-29 | as built (#77): C1 the first non-empty segment, .mockitdown dropped from a single segment; C2 the identifier form; C4 a variable shadows a library, the unknown view named L.Name; C6 different structs only, first-import order, the unknown view; C9 (new) a file imported again joins another library; C10 (new) a bare L.Name as a value stays an enum case; TC-1 as tested; as built (#77): TC-1 imports ./b so that b shares a's library (R-IMP-007.C1); as built (#77): TC-1 automated in test_libraries.py and libraries.test.ts |
 | 0.19.13 | 2026-11-29 | as built (#76): TC-1 names the render order, the nested and forwarded slots, the self-embedding cases, diag-template-slots and the TypeScript tests |
@@ -374,6 +381,7 @@ Automated in `python/tests/test_render.py` (`TemplateSlotTests`), `typescript/te
 | 0.12.8 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#57) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.15 | 2026-11-29 | as built (#78): the listing's markup and a comment for nothing visible (C2), the element's redefinition warning at 1:1 (C5), what a library block reports and its log label (C7), the source attribute (C8); new C10 the element's diagnostics, C11 re-rendering on change, C12 a library block's imports resolve as the importing block's; TC-1 and TC-2 name their tests |
 | 0.19.14 | 2026-11-29 | as built (#77): C1 the first non-empty segment, .mockitdown dropped from a single segment; C2 the identifier form; C4 a variable shadows a library, the unknown view named L.Name; C6 different structs only, first-import order, the unknown view; C9 (new) a file imported again joins another library; C10 (new) a bare L.Name as a value stays an enum case; TC-1 as tested; as built (#77): TC-1 imports ./b so that b shares a's library (R-IMP-007.C1); as built (#77): TC-1 automated in test_libraries.py and libraries.test.ts |
 | 0.19.13 | 2026-11-29 | as built (#76): TC-1 names the render order, the nested and forwarded slots, the self-embedding cases, diag-template-slots and the TypeScript tests |
 | 0.19.12 | 2026-11-29 | as built (#75): C4 lists both forms of every candidate and says why nothing was tried; C9 an unreadable candidate ends the search; C11 (new) imports inside a fetched file resolve beside its URL, file: targets are local paths; TC-1 names ImportMapTests, its hand-written messages and the conformance cases |

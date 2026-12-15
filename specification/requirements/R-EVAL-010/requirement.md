@@ -2,8 +2,8 @@
 id: R-EVAL-010
 title: The @Screen directive
 status: active
-version: 0.2.0
-rev: 0
+version: 0.26.7
+rev: 1
 page: LANG.2
 slot: reqs
 order: 10
@@ -12,8 +12,9 @@ realizes: [F-1, F-6]
 constrained_by: [A-EVAL-1]
 decisions: [ADR-2]
 reverse_engineered: true
-hash: 1c39a1e8b318
+hash: d808a110c36b
 pins: [specification@0.24.6]
+refs: [R-APP-001, R-DEV-002, R-DEV-006, R-PACK-005, R-REND-001, SCR-2]
 ---
 
 C1: The evaluator MUST read `@Screen(…)` arguments into the screen's metadata: a labelled argument under its label, the first unlabelled argument as `title`, later unlabelled arguments under `_<position>`; enum values MUST be stored by name.

@@ -13,6 +13,7 @@ realizes: [F-19, F-20]
 requires: [R-EDIT-005, R-EDIT-002]
 constrained_by: [A-WEB-4, M-EDIT-1, M-EDIT-3]
 refs: [M-EDIT-3, R-EDIT-001, R-EDIT-002, R-EDIT-003, R-EDIT-004, R-EDIT-005, R-TOOL-014]
+pins: [specification@0.26.6]
 ---
 
 C1: `mockitdown/design` MUST export `DesignSession`, a plain object without DOM access that holds a design document, the name of the active mockup, the selection (the ids of sibling view nodes of the active mockup), the hovered node and, per mockup, its last valid tree and its current diagnostics.

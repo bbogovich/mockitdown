@@ -2,13 +2,14 @@
 id: M-PACK-1
 title: Pack
 status: active
-version: 0.2.0
-rev: 0
+version: 0.26.7
+rev: 1
 page: MODEL.1
 slot: entities
 order: 6
 level: entity
-hash: 5d492c0eeec9
+hash: 2fb21e41e1c2
+refs: [M-PACK-2, R-DEV-011, R-PACK-002, R-PACK-008, R-PACK-010, R-PACK-011, R-PACK-031]
 ---
 
 F1: id: str · key — the identifier used in fences and directories
@@ -26,6 +27,16 @@ F12: fonts: dict — font alias → canonical style (own only; looked up through
 F13: sizes: dict — device form → (width, height) (merged)
 F14: icons: dict — icon name → glyph name (merged)
 F15: own_elements: list — element names defined by this pack itself
+F16: attrs: dict — argument label → the attribute it stands for, applied to every element's labelled arguments (merged; R-PACK-011)
+F17: glyphs: dict — icon name → SVG markup in a 16 × 16 box, the pack's own icons (merged; R-PACK-031)
+F18: period: dict · optional — the period rules of an operating-system pack, the pack's own or its parent's (R-PACK-031.C1)
+F19: trademarks: str — the trademark notice, the pack's own or its parent's, empty for none (R-PACK-008.C11)
+F20: hidden: bool — true for a pack left out of listings, not inherited (R-PACK-010)
+F21: dark_forms: list — device forms drawn dark in both appearances, the parent's when the pack names none (`darkForms`, R-DEV-011.C12)
+F22: form_variants: dict — device form → element → variant as written → variant drawn, merged per form (`formVariants`, R-DEV-011.C13)
+F23: variant_names: dict — element → variant as written → variant drawn, a child's entry replacing its parent's (`variantNames`, R-PACK-002.C13)
+F24: idioms: dict — idiom → the device form a screen in it is drawn as; idiom: str — the default idiom; form_idioms: dict — device form → the idiom drawn there; all three inherited (R-PACK-002.C12)
+F25: window_toolbar: str — the element that, first in a screen, gives the macOS title bar its toolbar row, inherited (R-PACK-002.C14)
 R1: parent: → M-PACK-1 (0..1) — inheritance
 R2: elements: → M-PACK-2 (0..*) — element definitions
 I1: The lineage MUST be acyclic and end at a pack with no parent.

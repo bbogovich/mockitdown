@@ -1,8 +1,8 @@
 ---
 title: Annotations and overlays
-spec_version: 0.13.25
+spec_version: 0.26.7
 status: draft
-updated: 2026-11-28
+updated: 2026-12-15
 page_id: ANN.1
 ---
 
@@ -40,6 +40,12 @@ the overlay's root is decorated inside its layer and its anchored mark follows t
 is decorated in place. Browser test (Chromium, `typescript/tests/browser/overlay-callouts.spec.mjs`,
 IT-74): in a fit frame and in a phone frame, each mark is visible and centred on its overlay's top-left
 corner within 4 px.
+
+**R-ANN-001.TC-2 — Callout clauses by the conformance corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C2, C3, C5: the conformance cases of `shared/conformance/`, run by `python/tests/test_conformance.py` and `typescript/tests/unit/conformance.test.ts`: `annotate-callout`, `annotate-annotation-alias`, `annotate-callout-label`, `annotate-callout-label-side`, `annotate-callout-color` (C3) and `annotate-free-elements` (the `Callout` element, C5, with `annotate-position-zstack`); the browser test `typescript/tests/browser/annotations.spec.mjs` draws the marks.
 
 **Realizes.** F-15
 
@@ -123,6 +129,14 @@ the layer). Browser test (Chromium, `typescript/tests/browser/overlay-callouts.s
 button's top-left corner, once with anchor positioning and once with the fallback layer forced (anchor
 positioning disabled through the stylesheet's `@supports` branch).
 
+**R-ANN-003.TC-2 — Mark placement by the corpus and unit tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C4: `annotate-position-zstack` (`.position(x:y:)` in a `ZStack`), run by both conformance suites.
+
+2. C5: `typescript/tests/unit/render.test.ts` `sha1Hex` (the SHA-1 of the pack id, a line feed and the source, as UTF-8); the anchor names in the expected HTML of the `annotate-*` cases are the same in both variants.
+
 **Decisions.** ADR-15
 
 | | Statement |
@@ -163,6 +177,7 @@ with `callout_refs: false` nothing is converted (C1). `(#2 <colour>)` for each o
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.13.25 | 2026-11-28 | as built (#46): C3 covers every overlay layer (presented alert, confirmation dialog, sheet, cover, popover, inspector) and an overlay's own marks; TC-1 verifies C3 and C6, names the alert case, the unit tests and the browser test (IT-74); as built (#46): TC-1 names the conformance case, the unit tests and the browser test (IT-74, fit and phone frames); prose says how an overlay keeps its marks |
 | 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56) |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
@@ -170,6 +185,7 @@ with `callout_refs: false` nothing is converted (C1). `(#2 <colour>)` for each o
 | 0.10.0 | 2026-11-26 | marks inside a dialog are placed at their views (F-15.C6): C6, TC-1 (ING-1); overlays keep their marks (F-15.C5): C6, TC-1 (ING-1) |
 | 0.6.2 | 2026-11-25 | as built: portable anchor prefix from the pack id and block source, so every variant names anchors alike (#2) |
 | 0.3.0 | 2026-11-24 | Page created |
+| 0.13.25 | 2026-11-28 | as built (#46): C3 covers every overlay layer (presented alert, confirmation dialog, sheet, cover, popover, inspector) and an overlay's own marks; TC-1 verifies C3 and C6, names the alert case, the unit tests and the browser test (IT-74); as built (#46): TC-1 names the conformance case, the unit tests and the browser test (IT-74, fit and phone frames); prose says how an overlay keeps its marks |
 | 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56) |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |

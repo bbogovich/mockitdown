@@ -1,8 +1,8 @@
 ---
 title: "Diagnostics"
-spec_version: 0.13.1
+spec_version: 0.26.7
 status: draft
-updated: 2026-11-28
+updated: 2026-12-15
 page_id: DIAG.1
 ---
 
@@ -123,6 +123,12 @@ drawn.
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_syntax_error_renders_error_block`.
 
+**R-DIAG-005.TC-2 — Errors with the figure**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2: conformance `diag-errors-shown` (errors above the figure with the rest rendered) and `python/tests/test_diagnostics.py` `ErrorBoxTests.box_before_the_figure`.
+
 **Realizes.** F-12
 
 | | Statement |
@@ -169,11 +175,13 @@ Automated by `tests/test_render.py::EvaluateRenderTests::test_syntax_error_rende
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.13.1 | 2026-11-28 | `recursion`: the self-use message (R-EVAL-005.C10), the depth message without "(recursive?)" (#84) |
 | 0.12.8 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#57) |
 | 0.10.0 | 2026-11-26 | code argument also covers labelled arguments an element does not understand: C1 (ING-1) |
 | 0.8.3 | 2026-11-25 | as built (#9): diagnostic code chart (a chart with no data, R-REND-012.C7) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.12.8 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#57) |
 | 0.10.0 | 2026-11-26 | code argument also covers labelled arguments an element does not understand: C1 (ING-1) |
 | 0.8.3 | 2026-11-25 | as built (#9): diagnostic code chart (a chart with no data, R-REND-012.C7) |
 | 0.2.0 | 2026-11-24 | Page created |

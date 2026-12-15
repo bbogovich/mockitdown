@@ -2,8 +2,8 @@
 id: R-LANG-004
 title: Struct declarations
 status: active
-version: 0.12.0
-rev: 1
+version: 0.26.7
+rev: 2
 page: LANG.1
 slot: reqs
 order: 4
@@ -12,7 +12,7 @@ realizes: [F-2, F-4]
 constrained_by: [A-SYN-2]
 decisions: [ADR-2, ADR-10]
 reverse_engineered: true
-hash: 6635d6616b5a
+hash: 4b1fa4215172
 pins: [specification@0.24.6]
 ---
 

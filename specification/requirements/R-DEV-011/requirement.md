@@ -13,6 +13,7 @@ constrained_by: [A-REND-2]
 requires: [R-DEV-001, R-DEV-005, R-DEV-010]
 hash: 0b848cdfb1c9
 refs: [ADR-16, R-DEV-001, R-DEV-005, R-DEV-007]
+pins: [specification@0.26.7]
 ---
 
 C1: The `swiftui` pack MUST define the device forms `watch` (208 × 248 points, the 46 mm Apple Watch), `vision` (1280 × 720, visionOS's default window) and `tv` (1920 × 1080) through its `sizes` (R-DEV-001.C2), and map them in its `chrome` to the chrome kinds `watchos`, `visionos` and `tvos`, which the figure assembler MUST know besides those of R-DEV-005.C1 and R-DEV-007.C1.

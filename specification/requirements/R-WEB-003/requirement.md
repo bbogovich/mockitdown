@@ -2,12 +2,12 @@
 id: R-WEB-003
 title: Development server
 status: active
-version: 0.12.12
-rev: 7
+version: 0.26.7
+rev: 8
 page: WEB.2
 slot: reqs
 order: 1
-hash: 25812b711917
+hash: f21a625a95dd
 source: [SRC-8]
 realizes: [F-18]
 requires: [R-WEB-001]

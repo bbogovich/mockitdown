@@ -2,8 +2,8 @@
 id: R-EVAL-006
 title: ForEach
 status: active
-version: 0.2.0
-rev: 0
+version: 0.26.7
+rev: 1
 page: LANG.2
 slot: reqs
 order: 6
@@ -11,7 +11,7 @@ source: [SRC-2]
 realizes: [F-2]
 constrained_by: [A-EVAL-1]
 reverse_engineered: true
-hash: b1651b061c24
+hash: 92fad5efc478
 pins: [specification@0.24.6]
 ---
 

@@ -13,6 +13,7 @@ constrained_by: [A-REND-2]
 requires: [R-DEV-010]
 hash: 5a4f455f4031
 refs: [R-DEV-010]
+pins: [specification@0.26.7]
 ---
 
 C1: The render option `menubar` (fence attribute `menubar`, CLI `--menubar`, `mockitdown-mockup` attribute `menubar`, `@Screen(menubar:)`) MUST accept `true`, `false` (default) or the title of a menu; any value other than `false` (an empty value, such as the attribute or the CLI flag given without one, included) MUST draw the macOS menu bar, and a title MUST additionally draw that menu open.

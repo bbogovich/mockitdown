@@ -2,8 +2,8 @@
 id: R-EVAL-004
 title: Binding element arguments
 status: active
-version: 0.25.23
-rev: 4
+version: 0.26.7
+rev: 5
 page: LANG.2
 slot: reqs
 order: 4
@@ -11,7 +11,7 @@ source: [SRC-2, SRC-12]
 realizes: [F-2, F-3, F-12]
 constrained_by: [A-EVAL-1, M-PACK-2, M-VIEW-1]
 reverse_engineered: true
-hash: a3c56c3c993a
+hash: bcbad9de4b75
 refs: [R-PACK-011, R-PACK-017]
 pins: [specification@0.24.6]
 ---

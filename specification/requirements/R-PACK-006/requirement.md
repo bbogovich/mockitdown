@@ -2,8 +2,8 @@
 id: R-PACK-006
 title: Design tokens
 status: active
-version: 0.10.8
-rev: 1
+version: 0.26.7
+rev: 2
 page: PACK.1
 slot: reqs
 order: 6
@@ -12,7 +12,7 @@ realizes: [F-3, F-9]
 constrained_by: [A-PACK-1, A-STYLE-1]
 decisions: [ADR-6]
 reverse_engineered: true
-hash: 2d7708e9158c
+hash: b497d8697f97
 refs: [R-APP-002]
 pins: [specification@0.24.6]
 ---

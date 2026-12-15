@@ -13,7 +13,7 @@ realizes: [F-19]
 requires: [R-EDIT-006]
 constrained_by: [A-WEB-4]
 refs: [R-EDIT-006, R-TOOL-012]
-pins: [specification@0.24.6]
+pins: [specification@0.26.6]
 ---
 
 C1: The session MUST keep one undo history per design document, each step holding the mockup (as the object, so that a later rename leaves the step on it), its name, code, last valid tree, options and position before and after the change, for a change of kind `mockups` the document's list of mockups before and after it, the change's text edits and their inverse, and the active mockup and the selection before and after it.

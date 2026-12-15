@@ -1,6 +1,6 @@
 ---
 title: "Rendering: markup"
-spec_version: 0.25.22
+spec_version: 0.26.7
 status: draft
 updated: 2026-12-15
 page_id: REND.1
@@ -120,6 +120,12 @@ result stays in proportion and follows light and dark mode.
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_modifiers_become_style_and_data`.
 
+**R-REND-004.TC-2 — Modifier styles by the corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C4, C5, C6, C8: conformance `lang-fonts`, `lang-colors`, `lang-modifiers-layout`, `lang-stacks-spacing`, `shape-*`; `python/tests/test_layout.py`; `python/tests/test_pack_registry.py` (font aliases); `python/tests/test_diagnostics.py` (code `modifier`).
+
 **Realizes.** F-2, F-8 · **Decisions.** ADR-7
 
 | | Statement |
@@ -147,6 +153,12 @@ shown. Links never navigate — the mockup is a picture.
 **R-REND-005.TC-1 — Text is escaped**
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_text_is_escaped`.
+
+**R-REND-005.TC-2 — Text by the corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2, C4: conformance `lang-text-markdown`, `lang-escape`; `python/tests/test_component_roles.py`, `python/tests/test_swiftui_controls.py`.
 
 **Realizes.** F-8
 
@@ -269,6 +281,12 @@ screen.
 Automated by `tests/test_render.py::EvaluateRenderTests::test_navigation_title_and_toolbar`,
 `test_tabview_with_tabitems` and `test_alert_modifier_becomes_overlay`.
 
+**R-REND-009.TC-2 — Presented views by the corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C3: conformance `present-sheet`, `present-popover`, `present-popover-modifier`, `overlay-sheet`.
+
 **Realizes.** F-2, F-8
 
 | | Statement |
@@ -291,6 +309,12 @@ references, such as the language reference in this specification.
 **R-REND-010.TC-1 — Elements table**
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_elements_table`.
+
+**R-REND-010.TC-2 — Source option by the corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2, C3: conformance `option-elements`, `option-source`; `python/tests/test_api.py`, `typescript/tests/unit/render.test.ts`.
 
 **Realizes.** F-6, F-1
 
@@ -470,6 +494,7 @@ shortened):
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.25.22 | 2026-12-15 | as built (#180): C10 and TC-3 speak of the vocabulary's Group; a pack's element of that name for its kit's own component (Mantine's Group, R-PACK-045.C4) lays out its children as that component does |
 | 0.25.7 | 2026-12-14 | as built (#161): the children of a Group stand as the stack's own children, layered in a ZStack (C10, TC-3) |
 | 0.25.6 | 2026-12-14 | as built (#160): a length its frame gives is drawn at that length below the 8-point minimum too (C9, TC-2) |
@@ -483,6 +508,7 @@ shortened):
 | 0.8.3 | 2026-11-25 | as built (#9): a Circle's stroke and shadow follow the circle (C5); shapes in .background(_, in:) and .clipShape() follow C2 (C6) |
 | 0.8.1 | 2026-11-25 | as built (#8): a deliberate overlap by negative leading margin (joined group segments, stacked avatars) is not a forbidden overlap (C5) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.22 | 2026-12-15 | as built (#180): C10 and TC-3 speak of the vocabulary's Group; a pack's element of that name for its kit's own component (Mantine's Group, R-PACK-045.C4) lays out its children as that component does |
 | 0.25.7 | 2026-12-14 | as built (#161): the children of a Group stand as the stack's own children, layered in a ZStack (C10, TC-3) |
 | 0.25.6 | 2026-12-14 | as built (#160): a length its frame gives is drawn at that length below the 8-point minimum too (C9, TC-2) |
 | 0.24.4 | 2026-12-14 | as built (#157): a framed shape follows its stack's alignment, centred by default, and fills an axis without a frame (C7, C8, TC-2) |

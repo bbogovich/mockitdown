@@ -1,8 +1,8 @@
 ---
 title: "Assets and icons"
-spec_version: 0.23.14
+spec_version: 0.26.7
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: ASSET.1
 ---
 
@@ -83,6 +83,12 @@ copied fragment, and the site needs no asset-copying step. The size cap keeps pa
 **R-ASSET-003.TC-1 — Imports and assets**
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_imports_and_assets`.
+
+**R-ASSET-003.TC-2 — Asset resolver by its unit tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2, C3: `python/tests/test_assets.py` `LocalImageTests` and `ClassifyTests` (the type of a found file, a file that is not an image refused with the placeholder), `typescript/tests/unit/render.test.ts`; the conformance cases `diag-image-data-not-image`, `diag-image-missing` and `diag-image-scheme`.
 
 **Realizes.** F-5 · **Decisions.** ADR-9
 
@@ -166,10 +172,12 @@ output in both variants (IT-8, IT-10).
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.14 | 2026-12-14 | as built (#142): a pack's own glyph of a built-in icon is drawn under every alias of it |
 | 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56) |
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.23.14 | 2026-12-14 | as built (#142): a pack's own glyph of a built-in icon is drawn under every alias of it |
 | 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56) |
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |
 | 0.2.0 | 2026-11-24 | Page created |

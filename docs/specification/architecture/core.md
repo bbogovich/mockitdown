@@ -1,8 +1,8 @@
 ---
 title: "Architecture: core modules"
-spec_version: 0.24.6
+spec_version: 0.26.7
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: ARCH.1
 ---
 
@@ -200,24 +200,26 @@ The framework knowledge of mockitdown, as data. Realizes R-PACK-008 and R-PACK-0
 
 **At 0.11.0 (SRC-18#answers, question 1).** P1 no longer lists the first eight packs only: it provides every shipped pack.
 
-**As built (audit 2026-12-14).** The directory holds 54 packs, 51 listed and 3 hidden (`hologram`, `lcars`, `phosphor`) (R-PACK-010); the packs of #140 to #151, R-PACK-033 to R-PACK-039, are among them. `pack.css` copies resolve partials, among them `own-palette.css` (R-PACK-018).
+**As built (audit 2026-12-15).** The directory holds 61 packs, 58 listed and 3 hidden (`hologram`, `lcars`, `phosphor`) (R-PACK-010); the packs of #140 to #151 (R-PACK-033 to R-PACK-039) and of #171 to #182 (R-PACK-040 to R-PACK-046: `appkit-classic`, `catalyst`, `fluent-web`, `ionic`, `chakra`, `mantine`, `flutter`) are among them. The largest element list is `flutter`'s, 322. The pack ids are listed once, in `python/tools/pack_groups.py` (R-PACK-008.C9), from which the menus of the Reference and the tests that owe a pack its period, examples and place are derived. `pack.css` copies resolve partials, among them `own-palette.css` (R-PACK-018).
 
 **Level.** data
 
 | | Statement |
 |---|---|
-| P1 | provides: one directory per shipped pack (R-PACK-008, R-PACK-019 to R-PACK-039), each with `pack.json` and `pack.css` (`mockitdown/packs/<id>/`), the `pack.css` copies resolved from the stylesheet partials they include (R-PACK-018) |
+| P1 | provides: one directory per shipped pack (R-PACK-008, R-PACK-019 to R-PACK-046), each with `pack.json` and `pack.css` (`mockitdown/packs/<id>/`), the `pack.css` copies resolved from the stylesheet partials they include (R-PACK-018) |
 | K1 | Built-in packs MUST satisfy the pack contract tests (R-PACK-004, R-PACK-006, R-PACK-007). |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.24.6 | 2026-12-14 | as built (audit 2026-12-14): packs up to R-PACK-039; audit 2026-12-14: hidden packs counted |
 | 0.23.2 | 2026-12-14 | as built (#153): the Python evaluator split into env.py, component_loader.py, struct_cycles.py and operators.py behind evaluate.py, parallel to the TypeScript modules |
 | 0.19.16 | 2026-11-29 | as built (#101): the TypeScript evaluator split into core/env.ts, core/component-loader.ts, core/struct-cycles.ts and core/operators.ts behind core/evaluate.ts |
 | 0.11.0 | 2026-11-27 | SRC-18: provides every shipped pack, not the first eight; pack.css copies resolved from partials |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.24.6 | 2026-12-14 | as built (audit 2026-12-14): packs up to R-PACK-039; audit 2026-12-14: hidden packs counted |
 | 0.23.2 | 2026-12-14 | as built (#153): the Python evaluator split into env.py, component_loader.py, struct_cycles.py and operators.py behind evaluate.py, parallel to the TypeScript modules |
 | 0.19.16 | 2026-11-29 | as built (#101): the TypeScript evaluator split into core/env.ts, core/component-loader.ts, core/struct-cycles.ts and core/operators.ts behind core/evaluate.ts |
 | 0.11.0 | 2026-11-27 | SRC-18: provides every shipped pack, not the first eight; pack.css copies resolved from partials |

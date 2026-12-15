@@ -14,6 +14,7 @@ decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
 hash: 46decbc8d879
 refs: [ADR-16, R-PACK-018, R-WEB-004]
+pins: [specification@0.26.7]
 ---
 
 C1: The pack `fluent-web` MUST imitate Microsoft's Fluent UI React v9, the web form of Fluent 2, with `framework` naming it, `version` "9", and the import modules `FluentWeb`, `FluentUIReact` and `FluentReactComponents` (`FluentUI` stays the `fluent` pack's), listed in the Web group.

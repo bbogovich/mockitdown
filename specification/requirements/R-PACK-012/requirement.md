@@ -2,14 +2,14 @@
 id: R-PACK-012
 title: Pack reference gallery and site sections
 status: active
-version: 0.19.17
-rev: 7
+version: 0.26.7
+rev: 8
 page: PACK.1
 slot: reqs
 order: 999
 source: [SRC-6, SRC-7, SRC-17, SRC-24]
 realizes: [F-14]
-hash: f1022d0b3a7e
+hash: e93bcb1ebc42
 refs: [R-PACK-013, R-WEB-004, R-WEB-008]
 ---
 

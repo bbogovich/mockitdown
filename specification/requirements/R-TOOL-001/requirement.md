@@ -13,7 +13,7 @@ realizes: [F-19]
 requires: [R-EDIT-004, R-EDIT-006, R-WEB-002]
 constrained_by: [A-WEB-5]
 refs: [R-EDIT-004, R-EDIT-005, R-EDIT-006, R-WEB-002]
-pins: [specification@0.24.6]
+pins: [specification@0.26.7]
 ---
 
 C1: The package MUST define the custom element `mockitdown-editor`, which renders one mockup of its session — the one its `mockup` attribute names, else the active mockup — with the `edit` option (R-EDIT-004) and the mockup's options (R-EDIT-005.C9) into its open shadow root.

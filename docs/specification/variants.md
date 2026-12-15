@@ -38,6 +38,12 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 Automated by `python/tests/test_layout.py`: the root contains exactly the entries of C1 and C4 (plus ignored files).
 
+**R-REPO-001.TC-2 — Repository layout by the layout test**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2, C3, C4, C5, C6: `python/tests/test_layout.py`, `typescript/tests/unit/package.test.ts`.
+
 **Realizes.** F-16
 
 | | Statement |
@@ -163,6 +169,14 @@ Automated: `python -m unittest discover -s tests -t .` from `python/` passes, in
 
 Automated by `python/tests/test_shared.py` (`ReferenceJsonTests`): `index.json` lists the groups, and every pack it names has a `<pack>.json` with its id and elements carrying exactly the keys of C7, and `mac-classic.json` and `winxp.json` carry their `trademarks` notice where `base.json` and `lcars.json` have null (C6); `python/tests/test_examples.py` runs `gen_reference.py --check`.
 
+**R-REPO-003.TC-4 — Python package after the split**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1: `python/tests/test_shared.py`, `python/tests/test_markdown_ext.py`, `python/tests/test_cli.py`, `python/tests/test_api.py`.
+
+2. C4, C5: `python/tests/test_examples.py` (the example site, `gen_reference.py --check`), `typescript/tests/unit/reference.test.ts`, `typescript/tests/browser/installation.spec.mjs`.
+
 **Realizes.** F-16
 
 | | Statement |
@@ -243,6 +257,12 @@ Automated by `test_coverage`, `test_layout` and `test_options_are_known` in `pyt
 Automated by `test_edit_corpus_is_ignored` in `python/tests/test_conformance.py`: `shared/conformance/edit/`
 exists, none of its files is counted as a corpus file, and in a copy of the corpus with an extra file
 under `edit/`, `gen_conformance.py --check` passes and the file is still there afterwards.
+
+**R-REPO-004.TC-5 — Conformance corpus by its two suites**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C8, C9, C10, C13: `python/tests/test_conformance.py` (case files, the expected HTML and its final line feed, no machine path, no diagnostic outside the `diag` area, at least one inside it) and `typescript/tests/unit/conformance.test.ts` (the same corpus with the import map `{"": "."}`).
 
 **Realizes.** F-16
 

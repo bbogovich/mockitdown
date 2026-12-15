@@ -1,6 +1,6 @@
 ---
 title: "Language: semantics"
-spec_version: 0.25.23
+spec_version: 0.26.7
 status: draft
 updated: 2026-12-15
 page_id: LANG.2
@@ -102,6 +102,12 @@ dotted node (`data-mkd-node`).
 
 With library `acme` declaring `Card` and the pack also having a `Card` element, `acme.Card()` instantiates the struct, `Card()` instantiates the struct (unique), and a block-local `Card` wins over both for `Card()` but not for `acme.Card()`. In pack `antd`, a loaded library `Badge` makes `Badge.Ribbon()` its struct `Ribbon`, or the R-IMP-007.C4 error "library 'Badge' has no component 'Ribbon'" when it has none, while without the library `Badge.Ribbon("New")` stays the dotted element (C9). Automated in `python/tests/test_libraries.py` (`QualifiedResolutionOrderTests`) and `typescript/tests/unit/libraries.test.ts`.
 
+**R-EVAL-003.TC-4 — Views from expressions, by the corpus and evaluator tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C3, C4, C5, C6, C7, C8: `python/tests/test_evaluate.py` `CompletionTests.substitutes_unknown_views_and_nil_values`, `PastedSwiftUITests` and `ValueTests`, `typescript/tests/unit/evaluate.test.ts` ("unknown elements, names and modifiers are reported and evaluation completes"); conformance `lang-let-if`, `lang-text-markdown`, `lang-colors`, `eval-dotted-names`, `diag-unknown-element`.
+
 **Realizes.** F-2, F-3, F-4
 
 | | Statement |
@@ -174,6 +180,12 @@ C13: conformance case `eval-number-stepper` (pack mantine, both suites) and, in 
 list, a number, `steps:`, `active:`, children and an empty call draw the row of steps, which still warns about `value:` in
 `mantine`; antd's `Steps("Plan")`, with no inherited number stepper, stays a row of steps.
 
+**R-EVAL-004.TC-2 — Element calls by the corpus and evaluator tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C2, C3, C4, C5, C6: `python/tests/test_evaluate.py` (`TrailingClosureTargetTests`, `PastedSwiftUITests.action_closures_are_not_evaluated`), `python/tests/test_roles.py` and `python/tests/test_pack_registry.py` (`params` and `defaults` read in order), `typescript/tests/unit/evaluate.test.ts`; conformance `lang-modifiers-layout`, `lang-stacks-spacing`, `diag-template-slots` and every `role-*` and `pack-*` case, which call elements with positional, labelled and closure arguments.
+
 **Realizes.** F-2, F-3, F-12
 
 | | Statement |
@@ -232,6 +244,14 @@ A struct with `@ViewBuilder var sidebar: some View = Text("Nav")` declared befor
 
 Automated in both variants: Python `tests/test_evaluate.py::SelfEmbeddingTests` (`test_cycles_report_once_and_render_nothing`, `test_reported_once_per_struct_per_screen`, `test_cycle_through_defaults_and_computed_properties`, `test_deep_chain_reports_nests_too_deeply`); TypeScript `tests/unit/evaluate.test.ts` ("self-embedding components report one recursion error naming the cycle and render nothing (R-EVAL-005 TC-3, C10)", "a chain of 49 distinct structs nests too deeply (R-EVAL-005 TC-3, C11)"). Both also check a cycle through a property default and through a computed property, and that a second use reports nothing more. Through libraries (`python/tests/test_libraries.py` `QualifiedSelfEmbeddingTests`, `typescript/tests/unit/libraries.test.ts`): `acme.Loop()` whose body calls `acme.Loop()` reports "struct Loop uses itself (Loop → Loop)", `acme.Ping` calling `contoso.Pong` calling `acme.Ping` reports "struct Ping uses itself (Ping → Pong → Ping)", and contoso's `Card` whose body calls `acme.Card()` renders both with no diagnostic.
 
+**R-EVAL-005.TC-4 — Structs by the corpus and evaluator tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C3, C5, C6, C8: `python/tests/test_evaluate.py` `BlockContentTests` and `SelfEmbeddingTests`, `typescript/tests/unit/evaluate.test.ts` ("structs: properties, defaults, trailing view content…", "a template: …"); conformance `import-component`, `import-inline-struct`, `diag-template-slots`.
+
+2. C7: `SelfEmbeddingTests.cycle_through_defaults_and_computed_properties` of `python/tests/test_evaluate.py` and the TypeScript twin.
+
 **Realizes.** F-4 · **Decisions.** ADR-10
 
 | | Statement |
@@ -261,6 +281,14 @@ Swift (which would need `item.0`) that makes row data easy to write.
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_foreach_tuples_and_interpolation`.
 
+**R-EVAL-006.TC-2 — ForEach by the corpus and evaluator tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C6: conformance `lang-foreach`, `edit-foreach`; `python/tests/test_evaluate.py`, `typescript/tests/unit/evaluate.test.ts` ("let, if/else and ForEach over lists, counts and dicts").
+
+2. C4, C5: `python/tests/test_diagnostics.py` `CollectorTests.foreach_reports_once` and `CodeTests`; the `foreach` code is among the corpus's listed codes.
+
 **Realizes.** F-2
 
 | | Statement |
@@ -283,6 +311,12 @@ state set by a `let` at the top of the block.
 **R-EVAL-007.TC-1 — if and ternary**
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_if_and_ternary`.
+
+**R-EVAL-007.TC-2 — Values by the unit tests**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2, C4: `python/tests/test_expressions.py` `ExpressionTests.precedence_and_associativity`, `python/tests/test_evaluate.py` `ValueTests`, `typescript/tests/unit/evaluate.test.ts` ("arithmetic keeps…", "collections, tuples, dicts…"); conformance `lang-let-if`, `lang-expressions`.
 
 **Realizes.** F-2
 
@@ -351,6 +385,14 @@ modifiers have no visual effect and are accepted so that real SwiftUI code can b
 Automated by `tests/test_render.py::EvaluateRenderTests::test_modifiers_become_style_and_data` and
 `test_unknown_modifier_is_a_warning`.
 
+**R-EVAL-009.TC-2 — Modifiers by the corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C4, C7: conformance `lang-modifiers-layout`, `lang-fonts`, `lang-colors`, `lang-ids-refs`, `shape-*` and `overlay-overlay`; `python/tests/test_evaluate.py` `PastedSwiftUITests`; `python/tests/test_layout.py`.
+
+2. C1: conformance `lang-modifiers-layout` and `annotate-stacked` (a modifier chain on one view).
+
 **Realizes.** F-2, F-3 · **Decisions.** ADR-4
 
 | | Statement |
@@ -375,6 +417,14 @@ can still override it for one rendering.
 **R-EVAL-010.TC-1 — Options and the screen directive**
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_options_and_screen_directive`.
+
+**R-EVAL-010.TC-2 — Screen metadata by the corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C2: conformance `option-screen-meta`, `appearance-screen-dark`, `chrome-screen`, `device-screen`, `diag-unknown-appearance`.
+
+2. C3: `python/tests/test_syntax.py` `SyntaxTests.imports_directive_struct_statements` and `python/tests/test_imports.py` `FileImportTests.directives_are_ignored`; `typescript/tests/unit/syntax.test.ts` ("modules: imports, directives, structs, statements and #Preview").
 
 **Realizes.** F-1, F-6 · **Decisions.** ADR-2
 
@@ -421,6 +471,7 @@ closures produce no views and no diagnostics (C5).
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.25.23 | 2026-12-15 | as built (#181): a Stepper given a text or a value and no steps is the core's number stepper where a pack's Stepper is a row of steps (C13, V3) |
 | 0.25.15 | 2026-12-14 | as built (#173): C3 import UIKit selects catalyst only when nothing else selects a pack, and stays silent beside SwiftUI; TC-1 says so |
 | 0.25.13 | 2026-12-14 | as built (#171): C3 — AppKit is no longer a neutral module; it selects the appkit-classic pack (R-PACK-040.C12); TC-1 |
@@ -436,6 +487,7 @@ closures produce no views and no diagnostics (C5).
 | 0.10.0 | 2026-11-26 | dotted element names resolve to the joined name (F-2.C7): C9, C10, TC-2 (ING-1); unknown labelled arguments are warned (F-12.C6): C7-C10, TC-1 (ING-1) |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.23 | 2026-12-15 | as built (#181): a Stepper given a text or a value and no steps is the core's number stepper where a pack's Stepper is a row of steps (C13, V3) |
 | 0.25.15 | 2026-12-14 | as built (#173): C3 import UIKit selects catalyst only when nothing else selects a pack, and stays silent beside SwiftUI; TC-1 says so |
 | 0.25.13 | 2026-12-14 | as built (#171): C3 — AppKit is no longer a neutral module; it selects the appkit-classic pack (R-PACK-040.C12); TC-1 |
 | 0.19.14 | 2026-11-29 | as built (#77): C10 names resolved as inside the struct (qualified names count, another library's struct of the same name is no cycle); TC-3 the library cases; as built (#77): C9 a loaded library is not a dotted name's first part; TC-3 the dotted and library cases, as tested |

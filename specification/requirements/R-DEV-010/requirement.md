@@ -2,8 +2,8 @@
 id: R-DEV-010
 title: Multi-platform chrome for SwiftUI
 status: active
-version: 0.12.11
-rev: 3
+version: 0.26.7
+rev: 4
 page: REND.2
 slot: reqs
 order: 999
@@ -11,7 +11,7 @@ source: [SRC-9]
 realizes: [F-10]
 constrained_by: [A-REND-2]
 requires: [R-DEV-001]
-hash: 8503d2d02373
+hash: 48d93dcaef2f
 pins: [specification@0.24.6]
 ---
 

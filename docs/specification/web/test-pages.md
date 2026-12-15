@@ -43,6 +43,12 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 Automated by `typescript/tests/unit/serve.test.ts`.
 
+**R-WEB-003.TC-2 — Development server**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C6: `typescript/tests/unit/serve.test.ts` (port, the index of `pages/` by `<title>`).
+
 **Realizes.** F-18
 
 | | Statement |
@@ -76,7 +82,7 @@ charts, data table with toolbar and filters, wizard): ordinary mockitdown source
 window or browser chrome.
 
 Mockups are created as their cards approach the viewport (an `IntersectionObserver`), which keeps a
-pack of 250 elements quick to open; `window.packGallery.renderAll()` renders everything for tests.
+pack of 300 elements and more (the largest, `flutter`, has 322) quick to open; `window.packGallery.renderAll()` renders everything for tests.
 The appearance choice applies to every mockup and is remembered in `localStorage`.
 
 Open it with `cd typescript && npm run serve`, then `http://127.0.0.1:8173/pages/packs.html`.
@@ -333,6 +339,12 @@ first run holds in the second. Without the rules of R-PACK-008.C40 and C42 on wi
 Calendar's icon lies 1.9 pixels right of the hotseat's, and the last text of Kate's status bar ends 24 pixels past its window. Without those of
 R-PACK-014.C15 and R-PACK-028.C7 and C8 the buttons of the iPad's Servings stepper end 6 pixels past their card's edge, the
 input-panel button of Pocket Word 15 pixels past the command bar, and the second button of `sign-in` 25 pixels past its column.
+
+**R-WEB-005.TC-3 — Test commands**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C4: `typescript/tests/unit/package.test.ts` (the `npm test` script runs the `chromium` project).
 
 **R-WEB-005.TC-M1 — CI runs both suites**
 

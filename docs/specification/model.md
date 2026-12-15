@@ -1,8 +1,8 @@
 ---
 title: "Model"
-spec_version: 0.24.6
+spec_version: 0.26.7
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: MODEL.1
 ---
 
@@ -92,6 +92,16 @@ erDiagram
     dict sizes
     dict icons
     list own_elements
+    dict attrs
+    dict glyphs
+    dict period
+    str trademarks
+    bool hidden
+    list dark_forms
+    dict form_variants
+    dict variant_names
+    dict idioms
+    str window_toolbar
   }
   ElementDef {
     str name PK
@@ -288,6 +298,16 @@ A loaded design pack.
 | F13 | sizes: dict — device form → (width, height) (merged) |
 | F14 | icons: dict — icon name → glyph name (merged) |
 | F15 | own_elements: list — element names defined by this pack itself |
+| F16 | attrs: dict — argument label → the attribute it stands for, applied to every element's labelled arguments (merged; R-PACK-011) |
+| F17 | glyphs: dict — icon name → SVG markup in a 16 × 16 box, the pack's own icons (merged; R-PACK-031) |
+| F18 | period: dict · optional — the period rules of an operating-system pack, the pack's own or its parent's (R-PACK-031.C1) |
+| F19 | trademarks: str — the trademark notice, the pack's own or its parent's, empty for none (R-PACK-008.C11) |
+| F20 | hidden: bool — true for a pack left out of listings, not inherited (R-PACK-010) |
+| F21 | dark_forms: list — device forms drawn dark in both appearances, the parent's when the pack names none (`darkForms`, R-DEV-011.C12) |
+| F22 | form_variants: dict — device form → element → variant as written → variant drawn, merged per form (`formVariants`, R-DEV-011.C13) |
+| F23 | variant_names: dict — element → variant as written → variant drawn, a child's entry replacing its parent's (`variantNames`, R-PACK-002.C13) |
+| F24 | idioms: dict — idiom → the device form a screen in it is drawn as; idiom: str — the default idiom; form_idioms: dict — device form → the idiom drawn there; all three inherited (R-PACK-002.C12) |
+| F25 | window_toolbar: str — the element that, first in a screen, gives the macOS title bar its toolbar row, inherited (R-PACK-002.C14) |
 | R1 | parent: → M-PACK-1 (0..1) — inheritance |
 | R2 | elements: → M-PACK-2 (0..*) — element definitions |
 | I1 | The lineage MUST be acyclic and end at a pack with no parent. |
@@ -487,6 +507,7 @@ A minimal change to a mockup's code, returned by the edit API (R-EDIT-002) and c
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.24.6 | 2026-12-14 | New M-PACK-4: ColourRecipe |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |
@@ -496,6 +517,7 @@ A minimal change to a mockup's code, returned by the edit API (R-EDIT-002) and c
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.0 | 2026-11-26 | New M-EDIT-3: TextEdit; New M-EDIT-2: DesignMockup; element rules and types overrides: F7, F8 (ING-1); New M-EDIT-1: DesignDocument; node and derived ordinals: F11, F12 (ING-1); render option edit: F22 (ING-1) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.24.6 | 2026-12-14 | New M-PACK-4: ColourRecipe |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |
 | 0.13.11 | 2026-11-28 | as built (#32): F7 reads |

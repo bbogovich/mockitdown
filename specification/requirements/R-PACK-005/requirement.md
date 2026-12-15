@@ -2,8 +2,8 @@
 id: R-PACK-005
 title: Pack selection
 status: active
-version: 0.10.8
-rev: 1
+version: 0.26.7
+rev: 2
 page: PACK.1
 slot: reqs
 order: 5
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-EVAL-1, A-PACK-1]
 decisions: [ADR-4]
 reverse_engineered: true
-hash: e7f94f78fd37
+hash: 0de6a75bceb8
 refs: [R-EVAL-011]
 pins: [specification@0.24.6]
 ---

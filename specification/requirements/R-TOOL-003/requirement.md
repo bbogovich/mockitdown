@@ -2,12 +2,12 @@
 id: R-TOOL-003
 title: The composite designer and its test page
 status: active
-version: 0.23.10
-rev: 15
+version: 0.26.7
+rev: 16
 page: WEB.4
 slot: reqs
 order: 3
-hash: 4cb9a8f82f23
+hash: cec5b5cb50eb
 source: [SRC-12, SRC-13, SRC-16, SRC-24, SRC-25]
 realizes: [F-19, F-20, F-22]
 requires: [R-TOOL-001, R-TOOL-002]

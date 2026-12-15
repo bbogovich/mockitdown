@@ -2,8 +2,8 @@
 id: R-LANG-001
 title: Lexical structure
 status: active
-version: 0.2.0
-rev: 0
+version: 0.26.7
+rev: 1
 page: LANG.1
 slot: reqs
 order: 1
@@ -12,7 +12,7 @@ realizes: [F-2]
 constrained_by: [A-SYN-1]
 decisions: [ADR-2]
 reverse_engineered: true
-hash: cbe8b18acc6b
+hash: eb39f308e38d
 pins: [specification@0.24.6]
 ---
 

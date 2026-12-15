@@ -2,8 +2,8 @@
 id: R-LANG-002
 title: String literals and interpolation
 status: active
-version: 0.2.0
-rev: 0
+version: 0.26.7
+rev: 1
 page: LANG.1
 slot: reqs
 order: 2
@@ -12,7 +12,7 @@ realizes: [F-2]
 constrained_by: [A-SYN-1, A-SYN-2]
 decisions: [ADR-2]
 reverse_engineered: true
-hash: 87252198223d
+hash: 1ebab59acb13
 ---
 
 C1: The lexer MUST recognise single-line string literals delimited by `"` that do not span a line feed, and multi-line literals delimited by `"""`.

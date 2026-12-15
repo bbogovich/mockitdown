@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.6
+spec_version: 0.26.7
 status: draft
 updated: 2026-12-15
 page_id: REND.2
@@ -442,6 +442,18 @@ Python and TypeScript render tests: the V1 source at phone, tablet and desktop; 
 
 `windowed=true device=tablet` renders the window with traffic lights inset over the wallpaper.
 
+**R-DEV-010.TC-3 — Window chrome of SwiftUI per form**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C6, C11: `python/tests/test_swiftui_chrome.py` `FloatingSidebarTests.floating_sidebar_rules` and `WindowedTests`, `typescript/tests/unit/render.test.ts` "multi-platform chrome for SwiftUI", `typescript/tests/browser/gallery-chrome.spec.mjs`; conformance `chrome-ipados`, `chrome-swiftui-windowed`, `chrome-swiftui-windowed-mac`.
+
+2. C7, C8, C9, C13, C14, C15, C16: `python/tests/test_swiftui_chrome.py` `MacWindowTests` (`navigation_stack_with_title_is_unified`, `split_view_and_sidebar_adaptable_tab_view_are_unified`, `plain_root_with_title_and_toolbar_draws_them_in_the_title_bar`) and the same suite in `typescript/tests/unit/render.test.ts`; conformance `chrome-macos-stack`, `chrome-macos-tabs`, `chrome-macos-toolbar`, `chrome-macos-plain`.
+
+3. C10: `WindowedTests.windowed_needs_ipados_chrome` and `title_bar_modes_only_with_macos_chrome` of `python/tests/test_swiftui_chrome.py`, the same in `typescript/tests/unit/render.test.ts`.
+
+4. C12: `MacWindowTests.split_column_toolbar_items_in_its_header` and conformance `chrome-split-toolbar`.
+
 **R-DEV-010.TC-M1 — Visual comparison with Apple's platforms**
 
 TC-M: compare phone, tablet and desktop renders with iOS 26, iPadOS 26 and macOS 26 screenshots from Apple's Human Interface Guidelines.
@@ -735,6 +747,14 @@ As built, a chart with no data draws the axes of a cartesian chart (bar, line, a
 
 Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 4]` yields an SVG with at least one mark (`circle`, `rect`, `path`, `polygon` or `polyline` besides grid lines, axes and the gauge track); a chart with no data emits the `chart` warning (a gauge without a value does not); a bubble four times the size of another has twice its radius; the conformance cases `chart-bubble-series` and `chart-heatmap-series` cover `series:` (C8).
 
+**R-REND-012.TC-4 — Charts by the corpus**
+
+Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
+
+1. C1, C2, C3: conformance `chart-bar-series`, `chart-bar-horizontal`, `chart-bar-stacked`, `chart-line`, `chart-area-stacked`, `chart-combo`, `chart-pie`, `chart-donut`, `chart-radar`, `chart-scatter`, `chart-bubble`, `chart-candlestick`, `chart-heatmap`, `chart-funnel`, `chart-gauge`, `chart-treemap`, `chart-sparkline` and the `chart-empty-*` cases; `python/tests/test_shapes_charts.py`; `role-chart-*` cases.
+
+2. C5: `typescript/tests/browser/shared-examples.spec.mjs` (a chart grows at most 1.3 times with its card) and `python/tests/test_shapes_charts.py`.
+
 **Realizes.** F-8
 
 | | Statement |
@@ -756,6 +776,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.26.6 | 2026-12-15 | as built (#192): TC-1 verifies C2's long title by titles cut to the letters' measured width, also in a Linux reader's wider letters |
 | 0.26.5 | 2026-12-15 | as built (#191): the TV closer to Apple's pictures: a tab's symbol (C7), a Toggle's own words (C18), wide app artwork (C22), a poster's title always shown (C23), the Home Screen in both appearances and the light on the focused artwork (C30) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
@@ -781,6 +802,7 @@ Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.6 | 2026-12-15 | as built (#192): TC-1 verifies C2's long title by titles cut to the letters' measured width, also in a Linux reader's wider letters |
 | 0.26.5 | 2026-12-15 | as built (#191): the TV closer to Apple's pictures: a tab's symbol (C7), a Toggle's own words (C18), wide app artwork (C22), a poster's title always shown (C23), the Home Screen in both appearances and the light on the focused artwork (C30) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
 | 0.25.25 | 2026-12-15 | as built (#184): the watch form closer to Apple's watchOS 26 pictures: the page shown gives the title (C2), prominent buttons (C24), glass circles for back and toolbar (C25), the container background (C26), the page indicator's track (C27), the collapsed split view (C28), gauges and the infograph face (C29) |

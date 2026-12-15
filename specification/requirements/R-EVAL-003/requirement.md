@@ -2,8 +2,8 @@
 id: R-EVAL-003
 title: Name resolution for views
 status: active
-version: 0.19.14
-rev: 4
+version: 0.26.7
+rev: 5
 page: LANG.2
 slot: reqs
 order: 3
@@ -11,7 +11,7 @@ source: [SRC-2, SRC-12]
 realizes: [F-2, F-3, F-4]
 constrained_by: [A-EVAL-1, A-PACK-1]
 reverse_engineered: true
-hash: f6103cdf65df
+hash: 623803ece916
 refs: [M-VIEW-1, R-IMP-007]
 pins: [specification@0.24.6]
 ---

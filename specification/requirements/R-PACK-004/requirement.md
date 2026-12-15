@@ -2,8 +2,8 @@
 id: R-PACK-004
 title: Element definitions
 status: active
-version: 0.10.8
-rev: 2
+version: 0.26.7
+rev: 3
 page: PACK.1
 slot: reqs
 order: 4
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-1, M-PACK-2]
 decisions: [ADR-4]
 reverse_engineered: true
-hash: 71d6e3d6ec40
+hash: 3789fe2dce41
 pins: [specification@0.24.6]
 ---
 

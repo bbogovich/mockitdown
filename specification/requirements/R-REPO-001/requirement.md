@@ -2,12 +2,12 @@
 id: R-REPO-001
 title: Repository layout
 status: active
-version: 0.12.11
-rev: 3
+version: 0.26.7
+rev: 4
 page: REPO.1
 slot: reqs
 order: 1
-hash: 79e1aad474c6
+hash: 69e1ca093729
 source: [SRC-8]
 realizes: [F-16]
 constrained_by: [ADR-17]
