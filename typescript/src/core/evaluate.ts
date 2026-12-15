@@ -32,6 +32,9 @@ export { Env, formatValue, MAX_DEPTH, MAX_ITERATIONS, truthy, type ImportContext
 
 const MISSING = Symbol("missing");
 
+/** The labels only a row of steps reads (R-EVAL-004.C13). */
+const STEPS_LABELS: ReadonlySet<string> = new Set(["steps", "items", "active", "activeStep", "current", "selection", "errors"]);
+
 export class Evaluator {
   readonly registry: PackRegistry;
   readonly diags: Diagnostics;
@@ -452,6 +455,18 @@ export class Evaluator {
     return arg.value.kind === "Ident" && arg.value.binding === true;
   }
 
+  /**
+   * R-EVAL-004.C13: the inherited number stepper an element of the same name stands for when a pack made that
+   * name a row of steps (Mantine's, MUI's and PrimeVue's Stepper) and the call gives a text or a value but no
+   * steps; null for any other call.
+   */
+  private numberStepper(el: ElementDef, call: A.Call, values: readonly Value[]): ElementDef | null {
+    if (el.role !== "steps" || call.trailing.length || call.args.some((a) => a.label !== null && STEPS_LABELS.has(a.label))) return null;
+    const at = call.args.findIndex((a) => a.label === null);
+    if (at >= 0 ? typeof values[at] !== "string" : !call.args.some((a) => a.label === "label" || a.label === "value")) return null;
+    return this.p.lineage().reverse().map((p) => p.element(el.name)).find((e) => e?.role === "stepper") ?? null;
+  }
+
   private labelFor(el: { attrFor(l: string): string | undefined }, label: string): string {
     const own = el.attrFor(label);
     if (own) return own;
@@ -487,12 +502,14 @@ export class Evaluator {
   }
 
   private elementView(name: string, call: A.Call, env: Env): View {
-    const el = this.p.element(name)!;
+    const own = this.p.element(name)!;
+    const values = call.args.map((arg) => this.value(arg.value, env));
+    const el = this.numberStepper(own, call, values) ?? own;
     const attrs = el.default_attrs;
     const extra: Value[] = [];
     const positional: Value[] = [];
-    for (const arg of call.args) {
-      const val = this.value(arg.value, env);
+    for (const [i, arg] of call.args.entries()) {
+      const val = values[i];
       if (arg.label === null) positional.push(val);
       else {
         if (!this.understood(el, arg, val)) {

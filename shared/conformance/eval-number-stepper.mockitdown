@@ -1,0 +1,8 @@
+// a pack's row of steps written as the core's number stepper is one (R-EVAL-004.C13)
+VStack {
+  Stepper("Guests", value: 2)
+  Stepper("Quantity: 1")
+  Stepper(value: 3)
+  Stepper(["Cart", "Pay"], active: 1)
+  Stepper(["Cart", "Pay"], value: 1)
+}

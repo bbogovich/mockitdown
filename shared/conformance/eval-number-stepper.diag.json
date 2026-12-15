@@ -1,0 +1,16 @@
+{
+  "packs": [
+    "base",
+    "mantine"
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "argument",
+      "message": "'value' is not understood by Stepper in pack 'mantine'",
+      "line": 7,
+      "col": 28,
+      "source": ""
+    }
+  ]
+}

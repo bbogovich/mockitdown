@@ -87,6 +87,10 @@ def eval_cases() -> list[Case]:
              'Nope.Thing { Text("in") }', diagnostics=True),
         Case("eval-dotted-names-variable", "a variable as the first part makes it a member access",
              'let Badge = "x"\nBadge.Ribbon("New")', diagnostics=True),
+        Case("eval-number-stepper", "a pack's row of steps written as the core's number stepper is one (R-EVAL-004.C13)",
+             'VStack {\n  Stepper("Guests", value: 2)\n  Stepper("Quantity: 1")\n  Stepper(value: 3)\n'
+             '  Stepper(["Cart", "Pay"], active: 1)\n  Stepper(["Cart", "Pay"], value: 1)\n}',
+             {"pack": "mantine"}, diagnostics=True),
     ]
     for c in out:
         c.options.setdefault("device", "fit")

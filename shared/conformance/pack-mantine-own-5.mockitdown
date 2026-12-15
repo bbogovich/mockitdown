@@ -1,5 +1,6 @@
-// mantine own elements: Fieldset, FileButton, FileInput, Flex, Grid, Group, Highlight, HoverCard, Image, Indicator, InputField, JsonInput
+// mantine own elements: EmptyState, Fieldset, FileButton, FileInput, Flex, Grid, Group, Highlight, HoverCard, Image, Indicator, InputField
 VStack(alignment: .leading, spacing: 12) {
+  EmptyState("No boats yet", description: "Add the first one to plan a race.", icon: "sailboat") { Button("Add a boat") }
   Fieldset("Contact") { TextInput("Name", value: "Ana Lima"); TextInput("Email", value: "ana@example.com") }
   FileButton("Upload image", icon: "upload")
   FileInput("Programme", placeholder: "Choose a PDF", leftSection: "file-text")
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   Image().frame(width: 160, height: 96)
   Indicator(color: .red) { Avatar("Ana Lima") }
   InputField("Content")
-  JsonInput("Settings", value: "{ \"units\": \"knots\" }", rows: 3)
 }
 .padding()

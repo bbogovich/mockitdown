@@ -1,5 +1,6 @@
-// mantine own elements: Kbd, List, ListItem, Loader, LoadingOverlay, MantineProvider, Mark, Menu, MenuDivider, MenuItem, MenuLabel, Modal
+// mantine own elements: JsonInput, Kbd, List, ListItem, Loader, LoadingOverlay, MantineProvider, Mark, Menu, MenuDivider, MenuItem, MenuLabel
 VStack(alignment: .leading, spacing: 12) {
+  JsonInput("Settings", value: "{ \"units\": \"knots\" }", rows: 3)
   Kbd(["⌘", "K"])
   List(type: .unordered) { ListItem("Check the forecast"); ListItem("Rig the boat"); ListItem("Sign the log") }
   ListItem("Title")
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   MenuDivider()
   MenuItem("Settings", icon: "settings")
   MenuLabel("Content")
-  Modal("Cancel the booking?", actions: { Button("Keep it", variant: .default); Button("Cancel booking", color: .red) }) { Text("The place goes to the next person on the list.", size: "sm") }
 }
 .padding()

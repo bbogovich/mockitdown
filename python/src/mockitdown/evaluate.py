@@ -18,7 +18,7 @@ from .env import MAX_DEPTH, MAX_ITERATIONS, ONCE_MODIFIERS, Env, ImportContext, 
 from .libraries import Libraries, ambiguous_message, missing_message
 from .model import CallValue, EnumValue, Modifier, Screen, Thunk, View, ViewList
 from .operators import binary_op, dotted_name, text_call
-from .packs import Pack, PackRegistry
+from .packs import ElementDef, Pack, PackRegistry
 from .struct_cycles import StructKey, struct_cycle
 from .syntax import ast as A
 from .syntax.nodes import struct_view_nodes, view_nodes
@@ -414,12 +414,13 @@ class Evaluator:
     def _element_view(self, name: str, call: A.Call, env: Env) -> View:
         el = self.pack.element(name)
         assert el is not None
+        values = [self.value(arg.value, env) for arg in call.args]
+        el = self._number_stepper(el, call, values) or el
         attrs: dict[str, object] = el.default_attrs
         extra: list[object] = []
         positional: list[object] = []
         renames = dict(el.attrs)
-        for arg in call.args:
-            val = self.value(arg.value, env)
+        for arg, val in zip(call.args, values):
             if arg.label is None:
                 positional.append(val)
             else:
@@ -457,6 +458,18 @@ class Evaluator:
             elif isinstance(val, ViewList):
                 view.slots.setdefault(key, val.views)
         return view
+
+    def _number_stepper(self, el: ElementDef, call: A.Call, values: list[object]) -> ElementDef | None:
+        """R-EVAL-004.C13: the inherited number stepper an element of the same name stands for when a pack made
+        that name a row of steps (Mantine's, MUI's and PrimeVue's Stepper) and the call gives a text or a value
+        but no steps; None for any other call."""
+        if el.role != "steps" or call.trailing or any(a.label in _STEPS_LABELS for a in call.args):
+            return None
+        given = [v for a, v in zip(call.args, values) if a.label is None]
+        if not (isinstance(given[0], str) if given else any(a.label in ("label", "value") for a in call.args)):
+            return None
+        return next((p.elements[el.name] for p in reversed(self.pack.lineage())
+                     if el.name in p.elements and p.elements[el.name].role == "stepper"), None)
 
     def _understood(self, el, arg: A.Arg, val: object) -> bool:
         """R-EVAL-004.C7: a labelled argument is understood when the element's params or defaults name it,
@@ -711,4 +724,5 @@ class Evaluator:
 
 _MISSING = object()
 #: Closure-valued labelled arguments discarded without evaluation (R-EVAL-004.C5).
+_STEPS_LABELS = frozenset({"steps", "items", "active", "activeStep", "current", "selection", "errors"})
 _ACTION_LABELS = frozenset({"action", "onCommit", "onEditingChanged", "perform"})

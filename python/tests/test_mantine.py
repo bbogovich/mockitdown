@@ -1,4 +1,4 @@
-"""The `mantine` pack, Mantine 9 for React (R-PACK-045 TC-1 steps 1 and 2). Expected values are written by hand from the
+"""The `mantine` pack, Mantine 9 for React (R-PACK-045 TC-1 steps 1 and 2, TC-2). Expected values are written by hand from the
 clauses and from Mantine's published default theme (`@mantine/core` 9, SRC-31); the icons are checked against the files
 they were copied from.
 """
@@ -33,7 +33,7 @@ ROLES = {
     "Autocomplete": "select", "TagsInput": "section", "PillsInput": "section", "Checkbox": "checkbox", "Radio": "radio",
     "Switch": "toggle", "Slider": "slider", "RangeSlider": "slider", "SegmentedControl": "segmented", "Rating": "rating",
     "ColorInput": "textfield", "FileInput": "textfield", "PinInput": "kbd", "Chip": "chip", "Fieldset": "section",
-    "DatePickerInput": "datepicker", "Calendar": "calendar", "Card": "card", "Paper": "card", "Table": "table",
+    "DatePickerInput": "datepicker", "DatePicker": "datepicker", "Calendar": "calendar", "Card": "card", "Paper": "card", "Table": "table",
     "List": "list", "Timeline": "timeline", "Tabs": "tabs", "Accordion": "vstack", "Breadcrumbs": "breadcrumb",
     "Pagination": "pagination", "Stepper": "steps", "Tree": "tree", "Menu": "menu", "Modal": "dialog", "Drawer": "dialog",
     "Popover": "card", "HoverCard": "card", "Tooltip": "tooltip", "Notification": "toast", "Alert": "alert",
@@ -257,6 +257,40 @@ class MantinePackTests(RetroPackChecks, unittest.TestCase):
         body = (SHARED / "patterns" / "mantine-app-shell.mockitdown").read_text(encoding="utf-8").strip()
         self.assertIn(body, (SHARED / "conformance" / "mantine-app-shell.mockitdown").read_text(encoding="utf-8"))
 
+    def test_own_examples(self):  # C7, TC-2: the pack's own examples, the app shell first
+        self.assertEqual([(e["id"], e["packs"], e["device"], e["chrome"]) for e in _patterns_for(PACK)],
+                         [(f"mantine-{name}", [PACK], "desktop", "browser") for name in ("app-shell", "spotlight", "form")])
+        sources = {name: (SHARED / "patterns" / f"mantine-{name}.mockitdown").read_text(encoding="utf-8")
+                   for name in ("app-shell", "spotlight", "form")}
+        self.assertTrue(sources["spotlight"].startswith(sources["app-shell"].rstrip().removesuffix("}").rstrip()))  # the same shell
+        for name, needles in {
+            "spotlight": ("Spotlight {", "SpotlightSearch(", "SpotlightGroup(", "SpotlightAction(", "SpotlightFooter {"),
+            "form": ("DatePickerInput(", "TimeInput(", "TagsInput(", "Switch(", "error: ", "withAsterisk: true"),
+        }.items():
+            for needle in needles:
+                self.assertIn(needle, sources[name])
+            for appearance in ("light", "dark"):
+                html = self._render(sources[name], appearance=appearance, device="desktop", chrome="browser")
+                self.assertNotIn("http", html.replace("https://app.example.com", ""))  # nothing fetched
+
+    def test_shared_examples(self):  # C7, TC-2: every shared example renders without a diagnostic, its controls drawn
+        index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))
+        shared = [p for p in index["patterns"] if not p.get("packs")]
+        self.assertGreaterEqual(len(shared), 12)
+        for entry in shared:
+            self.assertNotIn(PACK, entry.get("omit", ()))
+            src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+            for appearance in ("light", "dark"):
+                with self.subTest(example=entry["id"], appearance=appearance):
+                    html = self._render(src, appearance=appearance, device=entry.get("device", "desktop"))
+                    self.assertEqual(html.count('class="mkd-stepper"'), src.count("Stepper("))
+
+    def test_week_starts_on_monday(self):  # C4: as Mantine's calendars do; firstWeekday: 0 for Sunday
+        for src in ('Calendar(value: "2026-12-15")', 'DatePicker("Starts", value: "2026-12-15").datePickerStyle(.graphical)',
+                    'DatePickerInput("Starts", value: "2026-12-15").datePickerStyle(.graphical)'):
+            self.assertEqual(re.findall(r'mkd-calendar__weekday">(\w+)<', self._render(src)), ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], src)
+        self.assertEqual(re.findall(r'mkd-calendar__weekday">(\w+)<', self._render('Calendar(firstWeekday: 0)'))[0], "Su")
+
     def test_own_example(self):  # C7: the app shell first, the pack's own
         entry = _patterns_for(PACK)[0]
         self.assertEqual((entry["id"], entry["packs"], entry["device"], entry["chrome"]),
@@ -269,7 +303,8 @@ class MantinePackTests(RetroPackChecks, unittest.TestCase):
     def test_site_page_and_roadmap(self):  # step 2
         site = ROOT / "examples" / "site"
         page = (site / "docs" / "packs" / "mantine.md").read_text(encoding="utf-8")
-        self.assertIn((SHARED / "patterns" / "mantine-app-shell.mockitdown").read_text(encoding="utf-8").strip(), page)
+        for name in ("app-shell", "spotlight"):  # C7: the first two
+            self.assertIn((SHARED / "patterns" / f"mantine-{name}.mockitdown").read_text(encoding="utf-8").strip(), page)
         nav = (site / "mkdocs.yml").read_text(encoding="utf-8")
         self.assertRegex(nav, r"packs/chakra\.md\n\s+- Mantine: packs/mantine\.md\n")
         self.assertRegex(nav, r"reference/chakra\.md\n\s+- Mantine: reference/mantine\.md\n")

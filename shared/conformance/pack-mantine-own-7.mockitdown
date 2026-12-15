@@ -1,5 +1,6 @@
-// mantine own elements: MultiSelect, NativeSelect, NavLink, Notification, NumberInput, Option, Pagination, Paper, PasswordInput, Pill, PillGroup, PillsInput
+// mantine own elements: Modal, MultiSelect, NativeSelect, NavLink, Notification, NumberInput, Option, Pagination, Paper, PasswordInput, Pill, PillGroup
 VStack(alignment: .leading, spacing: 12) {
+  Modal("Cancel the booking?", actions: { Button("Keep it", variant: .default); Button("Cancel booking", color: .red) }) { Text("The place goes to the next person on the list.", size: "sm") }
   MultiSelect("Stacks", value: ["React", "Svelte"]) { Option("React"); Option("Vue"); Option("Svelte") }
   NativeSelect("Units", value: "Knots") { Option("Knots"); Option("Metres per second") }
   NavLink("Reports", icon: "report-analytics", expanded: true) { NavLink("Traffic", selected: true); NavLink("Revenue") }.frame(width: 240)
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   PasswordInput("Password", value: "harbour-light")
   Pill("sailing", withRemoveButton: true)
   PillGroup { Pill("sailing"); Pill("weather") }
-  PillsInput("Crew") { Pill("Ana Lima", withRemoveButton: true); InputField("Search people") }
 }
 .padding()

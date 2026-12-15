@@ -381,10 +381,10 @@
 .mkd-pack-mantine .mkd-dropzone__hint { color: var(--mkd-dimmed); font-size: 14px; }
 .mkd-pack-mantine .mkd-calendar { gap: 4px; min-width: 252px; padding: 0; font-size: 14px; }
 .mkd-pack-mantine .mkd-field > .mkd-calendar { padding: 12px; border: 1px solid var(--mkd-popover-border); border-radius: 8px; background: var(--mkd-surface); }
-.mkd-pack-mantine .mkd-calendar__header { min-height: 36px; }
-.mkd-pack-mantine .mkd-calendar__title { padding-left: 8px; font-size: 14px; font-weight: 600; }
+.mkd-pack-mantine .mkd-calendar__header { position: relative; justify-content: center; min-height: 36px; }
+.mkd-pack-mantine .mkd-calendar__title { font-size: 14px; font-weight: 600; }
 .mkd-pack-mantine .mkd-calendar__title-chevron { display: none; }
-.mkd-pack-mantine .mkd-calendar__nav { gap: 14px; padding-right: 8px; color: var(--mkd-fg-2); }
+.mkd-pack-mantine .mkd-calendar__nav { position: absolute; inset: 0; align-items: center; justify-content: space-between; padding: 0 10px; color: var(--mkd-fg-2); }
 .mkd-pack-mantine .mkd-calendar__nav .mkd-icon { width: 18px; height: 18px; }
 .mkd-pack-mantine .mkd-calendar__grid { gap: 1px; }
 .mkd-pack-mantine .mkd-calendar__weekday { padding: 6px 0; color: var(--mkd-dimmed); font-size: 12px; font-weight: 400; text-transform: none; }
@@ -810,7 +810,17 @@
 .mkd-pack-mantine .mkd-kanbancard { border-color: var(--mkd-border); border-radius: 8px; box-shadow: var(--mkd-shadow-xs); font-size: 14px; }
 .mkd-pack-mantine .mkd-kanbancard[data-priority="high"] { border-left-color: var(--mkd-red-filled); }
 .mkd-pack-mantine .mkd-kanbancard[data-priority="medium"] { border-left-color: var(--mkd-yellow-filled); }
-.mkd-pack-mantine .mkd-avatar.mkd-kanbancard__avatar { --mkd-av: 24px; font-size: 10px; }
+.mkd-pack-mantine .mkd-avatar.mkd-kanbancard__avatar { --mkd-av: 24px; margin-left: -3px; font-size: 10px; }
+/* A tag is a light badge of the palette its hue names, its text the palette's readable ink, a little nearer the text colour. */
+.mkd-pack-mantine .mkd-kanbancard__tag { color: color-mix(in srgb, var(--mkd-avatar-fg) 88%, var(--mkd-fg)); }
+.mkd-pack-mantine .mkd-kanbancard__tag[data-hue="1"] { --mkd-avatar-bg: var(--mkd-blue-light); --mkd-avatar-fg: var(--mkd-color-blue); }
+.mkd-pack-mantine .mkd-kanbancard__tag[data-hue="2"] { --mkd-avatar-bg: var(--mkd-green-light); --mkd-avatar-fg: var(--mkd-color-green); }
+.mkd-pack-mantine .mkd-kanbancard__tag[data-hue="3"] { --mkd-avatar-bg: var(--mkd-orange-light); --mkd-avatar-fg: var(--mkd-color-orange); }
+.mkd-pack-mantine .mkd-kanbancard__tag[data-hue="4"] { --mkd-avatar-bg: var(--mkd-grape-light); --mkd-avatar-fg: var(--mkd-color-grape); }
+.mkd-pack-mantine .mkd-kanbancard__tag[data-hue="5"] { --mkd-avatar-bg: var(--mkd-pink-light); --mkd-avatar-fg: var(--mkd-color-pink); }
+.mkd-pack-mantine .mkd-kanbancard__tag[data-hue="6"] { --mkd-avatar-bg: var(--mkd-teal-light); --mkd-avatar-fg: var(--mkd-color-teal); }
+.mkd-pack-mantine .mkd-kanbancard__tag[data-hue="7"] { --mkd-avatar-bg: var(--mkd-yellow-light); --mkd-avatar-fg: var(--mkd-color-yellow); }
+.mkd-pack-mantine .mkd-kanbancard__tag[data-hue="8"] { --mkd-avatar-bg: var(--mkd-gray-light); --mkd-avatar-fg: var(--mkd-color-gray); }
 .mkd-pack-mantine .mkd-schedule__day[aria-selected="true"] .mkd-schedule__dayhead { color: var(--mkd-color-blue); font-weight: 700; }
 .mkd-pack-mantine .mkd-schedule__event-time { color: var(--mkd-fg); }
 .mkd-pack-mantine .mkd-message__avatar { --mkd-av: 26px; }

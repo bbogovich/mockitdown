@@ -424,9 +424,11 @@
    "name": "Calendar",
    "role": "calendar",
    "params": [],
-   "defaults": {},
+   "defaults": {
+    "firstWeekday": 1
+   },
    "variants": [],
-   "doc": "Calendar: one month; value: the day chosen; DatePicker is the same with a choice",
+   "doc": "Calendar: one month, its weeks from Monday (firstWeekday: 0 from Sunday); value: the day chosen",
    "own": true,
    "sample": "Calendar(value: \"2026-12-15\").frame(width: 268)",
    "variants_sample": null
@@ -711,6 +713,7 @@
     "label"
    ],
    "defaults": {
+    "firstWeekday": 1,
     "variant": "default"
    },
    "variants": [
@@ -724,12 +727,28 @@
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DateInput(\"Closes\", value: \"2026-12-18\").variant(\"default\"); Text(\"default\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DateInput(\"Closes\", value: \"2026-12-18\").variant(\"filled\"); Text(\"filled\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DateInput(\"Closes\", value: \"2026-12-18\").variant(\"unstyled\"); Text(\"unstyled\").font(.caption).foregroundStyle(.secondary) }\n}"
   },
   {
+   "name": "DatePicker",
+   "role": "datepicker",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "firstWeekday": 1
+   },
+   "variants": [],
+   "doc": "Date picker: label, value: and the time of the core's DatePicker; .datePickerStyle(.graphical) shows the month, its weeks from Monday",
+   "own": true,
+   "sample": "DatePicker(\"Starts\", value: \"2026-12-15\").datePickerStyle(.graphical)",
+   "variants_sample": null
+  },
+  {
    "name": "DatePickerInput",
    "role": "datepicker",
    "params": [
     "label"
    ],
    "defaults": {
+    "firstWeekday": 1,
     "variant": "default"
    },
    "variants": [
@@ -1710,7 +1729,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "Stepper: titles or [title:, description:], active: (counted from 0); size \"xs\" to \"xl\"; orientation .vertical, color:",
+   "doc": "Stepper: titles or [title:, description:], active: (counted from 0); size \"xs\" to \"xl\"; orientation .vertical, color:. Given a label or a value and no steps it is the core's number stepper",
    "own": true,
    "sample": "Stepper([[\"title\": \"Account\", \"description\": \"Create it\"], [\"title\": \"Verify\", \"description\": \"By mail\"], [\"title\": \"Access\", \"description\": \"Get in\"]], active: 1)",
    "variants_sample": null
@@ -2234,19 +2253,6 @@
    "doc": "",
    "own": false,
    "sample": "ControlGroup() { Button(\"Save\"); Button(\"Share\") }",
-   "variants_sample": null
-  },
-  {
-   "name": "DatePicker",
-   "role": "datepicker",
-   "params": [
-    "label"
-   ],
-   "defaults": {},
-   "variants": [],
-   "doc": "selection: \"2026-11-23\"; .datePickerStyle(.graphical)",
-   "own": false,
-   "sample": "DatePicker(\"Starts\", selection: \"2026-11-23\")",
    "variants_sample": null
   },
   {

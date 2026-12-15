@@ -1,5 +1,6 @@
-// mantine own elements: Switch, Table, Tabs, TabsTab, TagsInput, Text, TextInput, Textarea, ThemeIcon, TimeInput, Timeline, TimelineItem
+// mantine own elements: Stepper, Switch, Table, Tabs, TabsTab, TagsInput, Text, TextInput, Textarea, ThemeIcon, TimeInput, Timeline
 VStack(alignment: .leading, spacing: 12) {
+  Stepper([["title": "Account", "description": "Create it"], ["title": "Verify", "description": "By mail"], ["title": "Access", "description": "Get in"]], active: 1)
   Switch("Publish results", checked: true)
   Table(columns: ["Port", "Boats", "Tide"], rows: [["Lisbon", "42", "09:12"], ["Porto", "28", "09:40"], ["Faro", "17", "08:55"]], striped: true)
   Tabs(value: "Gallery") { TabsTab("Gallery", icon: "photo") { Text("Forty pictures of the regatta.") }; TabsTab("Messages", icon: "message"); TabsTab("Settings", icon: "settings") }
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   ThemeIcon("anchor", variant: .light)
   TimeInput("From", value: "09:30")
   Timeline { TimelineItem("Entries opened", description: "1 December", icon: "flag", active: true); TimelineItem("Programme sent", description: "9 December", icon: "send", active: true); TimelineItem("First start", description: "15 December", icon: "sailboat") }
-  TimelineItem("Programme sent", description: "9 December", icon: "send", active: true)
 }
 .padding()

@@ -1,5 +1,6 @@
-// mantine own elements: PinInput, Popover, Progress, Radio, RadioCard, RadioGroup, RangeSlider, Rating, RingProgress, SegmentedControl, Select, SemiCircleProgress
+// mantine own elements: PillsInput, PinInput, Popover, Progress, Radio, RadioCard, RadioGroup, RangeSlider, Rating, RingProgress, SegmentedControl, Select
 VStack(alignment: .leading, spacing: 12) {
+  PillsInput("Crew") { Pill("Ana Lima", withRemoveButton: true); InputField("Search people") }
   PinInput(["4", "8", "2", ""])
   Popover { Text("Use the month and a number, such as January 1.", size: "xs") }
   Progress(value: 62).frame(width: 240)
@@ -11,6 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   RingProgress(value: 62, showValue: true)
   SegmentedControl(["Day", "Week", "Month"], value: "Week")
   Select("Framework", value: "Vue", open: true) { Option("React"); Option("Vue"); Option("Svelte") }
-  SemiCircleProgress(value: 62, showValue: true)
 }
 .padding()

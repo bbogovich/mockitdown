@@ -1,4 +1,4 @@
-"""Unknown labelled arguments are warned (R-EVAL-004 TC-1: C7-C10; F-12.C6, AC4, AC5).
+"""Unknown labelled arguments are warned (R-EVAL-004 TC-1: C7-C10, C13; F-12.C6, AC4, AC5).
 
 The conformance case `diag-unknown-label` (hand-written expected `diag.json`) runs in both suites
 through test_conformance.py and conformance.test.ts. These tests add the single-element examples, the
@@ -56,6 +56,25 @@ class UnknownLabels(unittest.TestCase):
             ("'colr' is not understood by Text in pack 'base'", 1, 31),
             ("'wieght' is not understood by Text in pack 'base'", 1, 52),
         ])
+
+    def test_number_stepper_where_the_name_is_a_row_of_steps(self):  # C13
+        forms = {  # source → whether it is the number stepper in the packs whose Stepper is a row of steps
+            'Stepper("Guests", value: 2)': True, 'Stepper("Quantity: 1")': True, 'Stepper(value: 2)': True,
+            'Stepper(label: "Guests")': True, 'let n = "Guests"\nStepper(n, value: 2)': True,
+            'Stepper(["Cart", "Pay"])': False, 'Stepper(["Cart", "Pay"], active: 1)': False, "Stepper(3)": False,
+            'Stepper { Text("Cart"); Text("Pay") }': False, 'Stepper(steps: ["Cart", "Pay"])': False, "Stepper()": False,
+        }
+        for pack in ("mantine", "mui", "prime"):
+            for src, number in forms.items():
+                with self.subTest(pack=pack, src=src):
+                    res = render(src, RenderOptions(pack=pack))
+                    self.assertEqual([str(d) for d in res.diagnostics], [])
+                    self.assertEqual(('class="mkd-stepper"' in res.html, 'class="mkd-steps"' in res.html), (number, not number))
+            html = render('Stepper("Guests", value: 2)', RenderOptions(pack=pack)).html
+            self.assertIn('<span class="mkd-stepper__label">Guests</span><span class="mkd-stepper__value">2</span>', html)
+        self.assertEqual(warnings('Stepper(["Cart", "Pay"], value: 1)', pack="mantine"),
+                         [("'value' is not understood by Stepper in pack 'mantine'", 1, 26)])  # a row of steps still warns
+        self.assertIn('class="mkd-steps"', render('Steps("Plan")', RenderOptions(pack="antd")).html)  # no number stepper inherited
 
     def test_struct_arguments_are_not_element_labels(self):  # C9 covers element calls only
         src = 'struct Card2: View { var title: String\n var body: some View { Text(title) } }\nCard2(title: "x")'

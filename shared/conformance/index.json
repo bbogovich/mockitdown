@@ -3449,6 +3449,10 @@
       "area": "eval"
     },
     {
+      "name": "eval-number-stepper",
+      "area": "eval"
+    },
+    {
       "name": "template-slots",
       "area": "template"
     },

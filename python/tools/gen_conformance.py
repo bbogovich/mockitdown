@@ -32,7 +32,7 @@ that file's resolved path as their source, so the corpus has none (the generator
 Areas (the name prefix): role-* (every base element, by render role), pack-* (every shipped pack,
 plus its own elements in chunks), <pack>-screen (a pack's complete example, its gallery pattern), appearance-*, device-*, chrome-*, option-*, import-*,
 annotate-*, overlay-*, chart-*, shape-*, control-* (SwiftUI control styles), present-* (SwiftUI
-presentations and navigation), image-*, period-* (a pack's period rules, R-PACK-031), lang-*, eval-* (name resolution, R-EVAL-003), edit-* (edit-mode rendering, ``edit: true``, R-EDIT-004),
+presentations and navigation), image-*, period-* (a pack's period rules, R-PACK-031), lang-*, eval-* (name resolution and argument binding, R-EVAL-003, R-EVAL-004), edit-* (edit-mode rendering, ``edit: true``, R-EDIT-004),
 diag-*. The cases are defined in ``conformance_cases/`` beside this file, one module per topic.
 """
 

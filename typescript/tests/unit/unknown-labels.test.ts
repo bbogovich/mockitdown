@@ -44,6 +44,24 @@ test("TC-1: warnings follow the arguments in order; struct arguments are not ele
   assert.deepEqual(warnings('struct Card2: View { var title: String\n var body: some View { Text(title) } }\nCard2(title: "x")'), []);
 });
 
+test("TC-1: a Stepper with a text or a value and no steps is the core's number stepper where the pack's is a row of steps (C13)", () => {
+  const forms: [string, boolean][] = [
+    ['Stepper("Guests", value: 2)', true], ['Stepper("Quantity: 1")', true], ["Stepper(value: 2)", true],
+    ['Stepper(label: "Guests")', true], ['let n = "Guests"\nStepper(n, value: 2)', true],
+    ['Stepper(["Cart", "Pay"])', false], ['Stepper(["Cart", "Pay"], active: 1)', false], ["Stepper(3)", false],
+    ['Stepper { Text("Cart"); Text("Pay") }', false], ['Stepper(steps: ["Cart", "Pay"])', false], ["Stepper()", false],
+  ];
+  for (const pack of ["mantine", "mui", "prime"]) {
+    for (const [src, number] of forms) {
+      const r = core.render(src, { pack });
+      assert.deepEqual(r.diagnostics.map(String), [], `${pack} ${src}`);
+      assert.deepEqual([r.html.includes('class="mkd-stepper"'), r.html.includes('class="mkd-steps"')], [number, !number], `${pack} ${src}`);
+    }
+  }
+  assert.deepEqual(warnings('Stepper(["Cart", "Pay"], value: 1)', { pack: "mantine" }), [["'value' is not understood by Stepper in pack 'mantine'", 1, 26]]);
+  assert.ok(core.render('Steps("Plan")', { pack: "antd" }).html.includes('class="mkd-steps"'));
+});
+
 test("TC-1: the role table's reads are the labels of the shared file's params, the common ones included (C8)", () => {
   const table = JSON.parse(readFileSync(join(REPO, "shared/language/roles.json"), "utf8")) as
     { params: Record<string, unknown>; roles: Record<string, { params: Record<string, unknown> }> };

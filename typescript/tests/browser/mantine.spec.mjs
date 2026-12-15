@@ -1,11 +1,13 @@
-// The mantine pack in a browser (R-PACK-045 TC-1 step 3 and V1): the app shell rendered through the gallery page
+// The mantine pack in a browser (R-PACK-045 TC-1 step 3, V1 and TC-2): the app shell rendered through the gallery page
 // (pages/packs.html) in both appearances, checked through computed styles and geometry, the contrast of the text on the
-// pack's elements and its example, and the palettes, variants, radii, sizes and error state of its controls. Expected
-// values are written by hand from the clauses: Mantine's default theme.
+// pack's elements and its example, the palettes, variants, radii, sizes and error state of its controls, and the command
+// palette and the form with every shared example, also in a Linux reader's wider letters. Expected values are written by
+// hand from the clauses: Mantine's default theme.
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { lowContrastText } from "./contrast-helpers.mjs";
-import { open, renderPack } from "./gallery-helpers.mjs";
+import { open, patternsFor, renderPack } from "./gallery-helpers.mjs";
+import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
 
 const { tokens } = JSON.parse(readFileSync(new URL("../../../shared/packs/mantine/pack.json", import.meta.url), "utf8"));
 const rgb = (hex) => `rgb(${hex.match(/[0-9a-f]{2}/g).map((h) => parseInt(h, 16)).join(", ")})`;
@@ -195,5 +197,127 @@ test("C9: the sizes xs to xl of the controls are the kit's, and an error is told
     expect(third).toMatchObject({ line: c("error"), ink: c("error") });
     expect(fourth.ink).toBe(c("error")); // the error below
   }
+  expect(errors).toEqual([]);
+});
+
+/** C7: the pack's own examples, first in the gallery. */
+const OWN = ["mantine-app-shell", "mantine-spotlight", "mantine-form"];
+
+/** Every example's diagnostics and controls, the own examples' overflow, and the parts of the command palette and the form. */
+function readExamples(own) {
+  const box = (e) => (({ left, right, top, bottom, width, height }) => ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
+  const css = (e, p) => getComputedStyle(e, p);
+  const text = (e) => e?.textContent.trim();
+  const out = { diagnostics: [], overflow: {}, controls: {}, deleteAccount: null, steppers: {} };
+  // the controls of the shared examples, the size and corner each has (Button, TextField, Toggle … in Mantine's style)
+  const size = (name, e) => { (out.controls[name] ??= []).push(`${Math.round(box(e).height)} ${css(e).borderTopLeftRadius}`); };
+  for (const p of document.querySelectorAll(".pattern")) {
+    const id = p.dataset.pattern;
+    const m = p.querySelector("mockitdown-mockup");
+    for (const d of m.diagnostics) out.diagnostics.push(`${id}: ${String(d)}`);
+    const frame = m.shadowRoot.querySelector(".mkd-frame");
+    if (!frame.closest(".mkd-pack-mantine")) out.diagnostics.push(`${id}: not in the pack`);
+    if (!own.includes(id)) {
+      for (const e of frame.querySelectorAll(".mkd-button:not([data-icon-only='true'])")) size("button", e);
+      for (const e of frame.querySelectorAll(".mkd-field:not([data-kind='multiline']) .mkd-field__control")) size("field", e);
+      for (const e of frame.querySelectorAll(".mkd-toggle__track")) size("switch", e);
+      for (const e of frame.querySelectorAll(".mkd-checkbox__box")) size("checkbox", e);
+      for (const e of frame.querySelectorAll(".mkd-stepper__buttons")) size("stepper", e);
+      for (const e of frame.querySelectorAll(".mkd-steps__marker")) size("step", e);
+      for (const e of frame.querySelectorAll(".mkd-card")) (out.controls.card ??= []).push(`${css(e).borderTopWidth} ${css(e).borderTopLeftRadius}`);
+      for (const e of frame.querySelectorAll(".mkd-stepper")) (out.steppers[id] ??= []).push([text(e.querySelector(".mkd-stepper__label")), text(e.querySelector(".mkd-stepper__value")) ?? null]);
+      const del = [...frame.querySelectorAll(".mkd-button")].find((b) => text(b) === "Delete account");
+      if (del) out.deleteAccount = { bg: css(del).backgroundColor, ink: css(del).color };
+      continue;
+    }
+    const screen = frame.querySelector(".mkd-screen");
+    const cut = [...frame.querySelectorAll(".mkd-text, .mkd-listitem__title, .mkd-listitem__subtitle, .mkd-button, .mkd-field__control, .mkd-segmented__item, .mkd-toggle, .mkd-card__title, .mkd-badge, .mkd-chip, .mkd-breadcrumb, .mkd-table td")]
+      .filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1 && css(e).textOverflow !== "ellipsis").map((e) => text(e).slice(0, 30));
+    if (screen.scrollWidth > screen.clientWidth + 1) cut.push(`screen wider by ${screen.scrollWidth - screen.clientWidth}`);
+    if (screen.scrollHeight > screen.clientHeight + 1) cut.push(`screen taller by ${screen.scrollHeight - screen.clientHeight}`);
+    for (const main of frame.querySelectorAll('[data-el="AppShellMain"]')) {
+      const foot = Math.max(...[...main.querySelectorAll("*")].map((e) => box(e).bottom));
+      if (foot > box(main).bottom + 1) cut.push(`page taller by ${Math.round(foot - box(main).bottom)}`);
+    }
+    out.overflow[id] = cut;
+  }
+  const rootOf = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`).shadowRoot;
+  const palette = rootOf("mantine-spotlight");
+  const [dialog, layer, page] = [".mkd-layer[data-kind='spotlight'] > .mkd-dialog", ".mkd-layer[data-kind='spotlight']", ".mkd-screen"].map((q) => box(palette.querySelector(q)));
+  const actions = [...palette.querySelectorAll('[data-el="SpotlightAction"]')];
+  out.spotlight = {
+    shell: ["AppShellHeader", "AppShellNavbar", "AppShellMain"].every((n) => palette.querySelector(`[data-el="${n}"]`)),
+    centred: Math.abs((dialog.left + dialog.right) / 2 - (page.left + page.right) / 2), width: Math.round(dialog.width),
+    inside: dialog.top > page.top && dialog.bottom < page.bottom, veil: Math.round(layer.width - page.width), veilTop: Math.round(layer.top - page.top),
+    search: text(palette.querySelector('[data-el="SpotlightSearch"] .mkd-field__input')),
+    groups: [...palette.querySelectorAll('[data-el="SpotlightGroup"] > .mkd-section__header')].map(text),
+    actions: actions.map((a) => text(a.querySelector(".mkd-listitem__title"))),
+    chosen: actions.map((a) => css(a).backgroundColor), keys: [...palette.querySelectorAll('[data-el="SpotlightAction"] .mkd-kbd')].map(text),
+    foot: box(palette.querySelector('[data-el="SpotlightFooter"]')).top >= box(actions.at(-1)).bottom,
+  };
+  const form = rootOf("mantine-form");
+  const error = form.querySelector('.mkd-field[data-state="error"]');
+  const control = box(error.querySelector(".mkd-field__control"));
+  out.form = {
+    dates: [...form.querySelectorAll('[data-el="DatePickerInput"] .mkd-field__input')].map(text),
+    tops: new Set([...form.querySelectorAll('[data-el="DatePickerInput"], [data-el="TimeInput"]')].map((e) => Math.round(box(e.querySelector(".mkd-field__control")).top))).size,
+    errors: form.querySelectorAll('[data-state="error"]').length,
+    error: { label: text(error.querySelector(".mkd-field__label")).replace(/\s*\*$/, ""), message: text(error.querySelector(".mkd-field__helper")), ink: css(error.querySelector(".mkd-field__helper")).color,
+      line: css(error.querySelector(".mkd-field__control")).borderTopColor, below: box(error.querySelector(".mkd-field__helper")).top >= control.bottom },
+    tags: [...form.querySelectorAll('[data-el="TagsInput"] .mkd-chip')].map((e) => [text(e), Math.round(box(e).top)]),
+    switches: [...form.querySelectorAll(".mkd-toggle")].map((t) => t.dataset.on === "true"),
+    beside: box(form.querySelector('[data-el="Alert"]')).left > box(form.querySelector('[data-el="TagsInput"]')).right,
+  };
+  return out;
+}
+
+for (const wide of [false, true]) test(`TC-2: mantine shows its app shell, command palette and form first, then every shared example with its controls in the kit's style, in light and dark (R-PACK-045 C3, C4, C7, C9)${wide ? ", in a Linux reader's wider letters" : ""}`, async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 1700, height: 1100 });
+  const requests = [];
+  page.on("request", (r) => requests.push(r.url()));
+  if (wide) await wideLetters(page, "-apple-system");
+  const errors = await open(page, "#pack=mantine&tab=examples");
+  if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
+  const summary = await renderPack(page, "mantine");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  expect(summary.patterns.slice(0, OWN.length)).toEqual(OWN);
+  expect(summary.patterns).toEqual(patternsFor("mantine").map((p) => p.id));
+  expect(summary.patterns.length).toBe(OWN.length + 12);
+  await page.evaluate(() => window.packGallery.tab("examples"));
+  for (const appearance of ["light", "dark"]) {
+    const c = THEME[appearance];
+    await page.selectOption("#appearance", appearance);
+    await page.evaluate(() => Promise.all([...document.querySelectorAll("mockitdown-mockup")].map((m) => m.rendered)));
+    const s = await page.evaluate(readExamples, OWN);
+    expect(s.diagnostics, appearance).toEqual([]);
+    for (const id of OWN) expect(s.overflow[id], `${appearance} ${id}`).toEqual([]);
+    // the command palette: centred near the top over the veiled shell, its first action chosen
+    expect(s.spotlight, appearance).toMatchObject({ shell: true, width: 600, inside: true, veil: 0, veilTop: 0, search: "re", groups: ["Pages", "Actions"], foot: true });
+    expect(s.spotlight.centred, appearance).toBeLessThan(2);
+    expect(s.spotlight.actions).toEqual(["Reports", "Retention", "Releases", "Create a report", "Resume the newsletter"]);
+    expect(s.spotlight.chosen, appearance).toEqual([c("accent"), CLEAR, CLEAR, CLEAR, CLEAR]);
+    expect(s.spotlight.keys).toEqual(["⌘N", "⌘R"]);
+    // the form: both dates and the time in a row, the end date alone in error with its message below, tags in one line
+    expect(s.form, appearance).toMatchObject({ dates: ["Apr 17, 2027", "Apr 16, 2027"], tops: 1, errors: 1, switches: [true, true, false], beside: true });
+    expect(s.form.error, appearance).toEqual({ label: "Ends", message: "Ends before it starts", ink: c("error"), line: c("error"), below: true });
+    expect(s.form.tags.map(([t]) => t)).toEqual(["sailing", "night", "beginners"]);
+    expect(new Set(s.form.tags.map(([, top]) => top)).size, appearance).toBe(1);
+    // the shared examples' controls are the kit's: 36-point buttons, fields and number steppers with 8-point corners,
+    // the 20-point switch and check box, 42-point steps, outlined cards
+    const kinds = Object.fromEntries(Object.entries(s.controls).map(([k, v]) => [k, [...new Set(v)]]));
+    expect(kinds, appearance).toEqual({ button: ["36 8px"], field: ["36 8px"], switch: ["20 1000px"], checkbox: ["20 8px"], stepper: ["36 8px"], step: ["42 50%"], card: ["1px 8px"] });
+    // the core's number stepper, though Mantine's Stepper is a row of steps (R-EVAL-004.C13)
+    expect(s.steppers, appearance).toEqual({ settings: [["Reminders per day", "3"]], "product-page": [["Quantity: 1", null]] });
+    expect(s.deleteAccount, appearance).toEqual({ bg: c("default"), ink: c("color-red") });
+    // every example's text readable but for the kit's own shortfalls (C3)
+    const { measured, found } = await page.evaluate(lowContrastText, {});
+    expect(measured, appearance).toBeGreaterThan(500);
+    const known = shortfalls(c);
+    expect(Object.entries(found).filter(([k]) => !known.has(hexes(k))), appearance).toEqual([]);
+  }
+  const origin = new URL(page.url()).origin;
+  expect(requests.filter((u) => !u.startsWith(origin) && !u.startsWith("data:") && !u.startsWith("blob:"))).toEqual([]);
   expect(errors).toEqual([]);
 });

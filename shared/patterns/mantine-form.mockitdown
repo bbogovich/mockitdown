@@ -1,0 +1,61 @@
+import Mantine
+
+AppShell {
+  AppShellHeader {
+    Group(gap: 8) {
+      ThemeIcon("sailboat", size: "md", variant: .gradient)
+      Title("Meridian", order: 4)
+    }
+    Breadcrumbs(["Events", "Spring programme", "New event"])
+    Spacer()
+    Text("Saved as a draft at 10:24", size: "sm", c: "dimmed")
+    Avatar("Ana Lima", color: .cyan, size: "md")
+  }
+  AppShellMain {
+    Container(size: "lg") {
+      Group {
+        Stack(gap: 0) {
+          Title("New event", order: 2)
+          Text("It appears in the harbour guide once it is published", size: "sm", c: "dimmed")
+        }
+        Spacer()
+        Button("Cancel", variant: .default)
+        Button("Publish event", leftSection: "send")
+      }
+      HStack(alignment: .top, spacing: 24) {
+        Paper(withBorder: true) {
+          TextInput("Title", value: "Night sail to the lighthouse", withAsterisk: true)
+          Textarea("Description", description: "Two or three sentences for the programme", value: "We leave at dusk, sail round the lighthouse and are back for hot soup on the quay.", rows: 2)
+          SimpleGrid(cols: 3) {
+            DatePickerInput("Starts", value: "2027-04-17", withAsterisk: true)
+            DatePickerInput("Ends", value: "2027-04-16", withAsterisk: true, error: "Ends before it starts")
+            TimeInput("Cast off", value: "19:30")
+          }
+          SimpleGrid(cols: 2) {
+            Select("Harbour", value: "North quay", data: ["North quay", "Old basin"])
+            NumberInput("Places", value: 24)
+          }
+          TagsInput("Topics", description: "Readers filter the programme by these") {
+            Pill("sailing", withRemoveButton: true)
+            Pill("night", withRemoveButton: true)
+            Pill("beginners", withRemoveButton: true)
+            InputField("Add a topic")
+          }
+        }
+        .frame(maxWidth: .infinity)
+        Stack {
+          Paper(withBorder: true) {
+            Title("Booking", order: 5)
+            Switch("Open for booking", checked: true, description: "Until the day before")
+            Switch("Keep a waiting list", checked: true, description: "When every place is taken")
+            Switch("Members only", description: "Others see it, but cannot book")
+            SegmentedControl(["Free", "Paid"], value: "Paid")
+            TextInput("Price for each person", value: "18.00", leftSection: "wallet")
+          }
+          Alert("Weather", message: "A storm warning moves the event to the next day by itself.", icon: "info-circle")
+        }
+        .frame(width: 320)
+      }
+    }
+  }
+}

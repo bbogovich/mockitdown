@@ -6,7 +6,7 @@
 
 **Device forms:** `phone` (393 × 852, ios chrome), `phone-landscape` (852 × 393, ios chrome), `tablet` (1180 × 820, browser chrome), `tablet-portrait` (820 × 1180, browser chrome), `desktop` (1280 × 800, browser chrome), `wide` (1440 × 900, browser chrome), `fit`
 
-123 own elements, plus 98 core elements in this pack's style.
+124 own elements, plus 97 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -378,9 +378,9 @@ ButtonGroup { Button("Day", variant: .default); Button("Week", variant: .default
 
 ### `Calendar`
 
-Calendar: one month; value: the day chosen; DatePicker is the same with a choice
+Calendar: one month, its weeks from Monday (firstWeekday: 0 from Sunday); value: the day chosen
 
-<p class="ref-props">role <code>calendar</code></p>
+<p class="ref-props">role <code>calendar</code> · defaults <code>firstWeekday: 1</code></p>
 
 ```mockitdown pack="mantine" device="fit" source="true"
 Calendar(value: "2026-12-15").frame(width: 268)
@@ -667,7 +667,7 @@ DataListItem("Boat", "Blue Heron")
 
 Date input: a date typed or chosen; arguments as DatePickerInput
 
-<p class="ref-props">role <code>datepicker</code> · arguments <code>label</code> · defaults <code>variant: &quot;default&quot;</code> · variants <code>default</code>, <code>filled</code>, <code>unstyled</code></p>
+<p class="ref-props">role <code>datepicker</code> · arguments <code>label</code> · defaults <code>firstWeekday: 1</code>, <code>variant: &quot;default&quot;</code> · variants <code>default</code>, <code>filled</code>, <code>unstyled</code></p>
 
 ```mockitdown pack="mantine" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
@@ -681,11 +681,25 @@ HStack(alignment: .top, spacing: 24) {
 
 <div class="ref-card ref-card--wide" markdown>
 
+### `DatePicker`
+
+Date picker: label, value: and the time of the core's DatePicker; .datePickerStyle(.graphical) shows the month, its weeks from Monday
+
+<p class="ref-props">role <code>datepicker</code> · arguments <code>label</code> · defaults <code>firstWeekday: 1</code></p>
+
+```mockitdown pack="mantine" device="fit" source="true"
+DatePicker("Starts", value: "2026-12-15").datePickerStyle(.graphical)
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
 ### `DatePickerInput`
 
 Date picker input: label, value: (2026-12-15), placeholder:; arguments as TextInput
 
-<p class="ref-props">role <code>datepicker</code> · arguments <code>label</code> · defaults <code>variant: &quot;default&quot;</code> · variants <code>default</code>, <code>filled</code>, <code>unstyled</code></p>
+<p class="ref-props">role <code>datepicker</code> · arguments <code>label</code> · defaults <code>firstWeekday: 1</code>, <code>variant: &quot;default&quot;</code> · variants <code>default</code>, <code>filled</code>, <code>unstyled</code></p>
 
 ```mockitdown pack="mantine" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
@@ -1671,7 +1685,7 @@ Stat("Entries", "248", change: "18%", caption: "Compared to last week", icon: "r
 
 ### `Stepper`
 
-Stepper: titles or [title:, description:], active: (counted from 0); size "xs" to "xl"; orientation .vertical, color:
+Stepper: titles or [title:, description:], active: (counted from 0); size "xs" to "xl"; orientation .vertical, color:. Given a label or a value and no steps it is the core's number stepper
 
 <p class="ref-props">role <code>steps</code> · arguments <code>steps</code></p>
 
@@ -2202,20 +2216,6 @@ Comment("Text")
 
 ```mockitdown pack="mantine" device="fit" source="true"
 ControlGroup() { Button("Save"); Button("Share") }
-```
-
-</div>
-
-<div class="ref-card ref-card--wide" markdown>
-
-### `DatePicker`
-
-selection: "2026-11-23"; .datePickerStyle(.graphical)
-
-<p class="ref-props">role <code>datepicker</code> · arguments <code>label</code></p>
-
-```mockitdown pack="mantine" device="fit" source="true"
-DatePicker("Starts", selection: "2026-11-23")
 ```
 
 </div>
