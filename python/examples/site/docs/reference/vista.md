@@ -4,6 +4,8 @@
 
 **Imitates:** Windows Vista / Windows 7 · Aero Glass (common controls v6, Explorer, Task Dialog, UAC) Windows Vista (2007) – Windows 7 (2009) · **Pack id:** `vista` · **Selected by:** `pack="vista"`, `import WindowsVista`, `import Vista`, `import Aero`, `import Windows7` · **Default device:** desktop (window chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, window chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1024 × 768, window chrome), `wide` (1280 × 1024, window chrome), `fit`
+
 96 own elements, plus 134 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

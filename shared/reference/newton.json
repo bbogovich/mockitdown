@@ -10,6 +10,56 @@
  ],
  "device": "phone",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    320,
+    480
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    480,
+    320
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    480,
+    320
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    480,
+    320
+   ],
+   "chrome": "none"
+  }
+ ],
  "group": "Mobile",
  "trademarks": "Apple, Newton, the Newton logo and MessagePad are trademarks of Apple Inc.",
  "elements": [

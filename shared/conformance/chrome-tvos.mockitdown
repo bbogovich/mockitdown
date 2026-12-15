@@ -1,0 +1,2 @@
+// chrome tvos
+VStack { Text("Window content"); Button("OK") }

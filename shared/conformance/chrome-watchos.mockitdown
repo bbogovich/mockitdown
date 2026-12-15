@@ -1,0 +1,2 @@
+// chrome watchos
+VStack { Text("Window content"); Button("OK") }

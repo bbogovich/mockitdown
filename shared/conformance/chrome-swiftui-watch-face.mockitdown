@@ -1,0 +1,11 @@
+// a WatchFace on the watch
+WatchFace("10:09") {
+  Complication("FRI 23").variant(.inline)
+  Complication("Rowing") {
+    Text("42 min · 6.1 km")
+  }
+  .variant(.rectangular)
+  Complication("UV") { Text("3") }
+  Complication("Steps") { Image(systemName: "figure.walk") }
+  Complication("BPM") { Text("64") }
+}

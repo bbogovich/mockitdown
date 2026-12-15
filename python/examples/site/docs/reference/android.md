@@ -4,6 +4,8 @@
 
 **Imitates:** Jetpack Compose · Material 3 Expressive (baseline scheme) Compose Material 3 1.4 · Android 16 · **Pack id:** `android` · **Selected by:** `pack="android"`, `import Android`, `import JetpackCompose`, `import Compose`, `import Material3` · **Default device:** phone (android chrome)
 
+**Device forms:** `phone` (412 × 915, android chrome), `phone-landscape` (915 × 412, android chrome), `tablet` (1280 × 800, android chrome), `tablet-portrait` (800 × 1280, android chrome), `desktop` (1280 × 800, none chrome), `wide` (1440 × 900, none chrome), `fit`
+
 134 own elements, plus 119 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

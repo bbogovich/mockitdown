@@ -12,6 +12,56 @@
  ],
  "device": "desktop",
  "chrome": "windows",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    393,
+    852
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1180,
+    820
+   ],
+   "chrome": "windows"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    1280,
+    800
+   ],
+   "chrome": "windows"
+  },
+  {
+   "name": "wide",
+   "size": [
+    1440,
+    900
+   ],
+   "chrome": "windows"
+  }
+ ],
  "group": "Desktop",
  "trademarks": "Microsoft, Windows, the Windows logo, Windows 11, File Explorer, Microsoft Edge, Outlook, Word, Excel, PowerPoint, OneNote, OneDrive and Microsoft Store are trademarks of the Microsoft group of companies.",
  "elements": [

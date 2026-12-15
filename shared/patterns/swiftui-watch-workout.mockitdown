@@ -1,0 +1,37 @@
+// A workout app on Apple Watch (watchOS 26): the elapsed time large in yellow, then the heart rate, the energy,
+// the distance and the pace, one of the workout's pages (the indicator beside the Digital Crown). The title
+// stands under the time, in the accent colour.
+import SwiftUI
+
+TabView {
+  Tab("Metrics", systemImage: "figure.run") {
+    NavigationStack {
+      VStack(alignment: .leading, spacing: 2) {
+        Text("0:24:07.15").font(.system(size: 30)).bold().foregroundStyle(.yellow)
+        HStack(spacing: 4) {
+          Text("142").font(.title3).bold()
+          Image(systemName: "heart.fill").foregroundStyle(.red)
+          Text("BPM").font(.caption2).foregroundStyle(.secondary)
+        }
+        HStack(spacing: 4) {
+          Text("236").font(.title3).bold()
+          Text("ACTIVE CAL").font(.caption2).foregroundStyle(.secondary)
+        }
+        HStack(spacing: 4) {
+          Text("4.21").font(.title3).bold()
+          Text("KM").font(.caption2).foregroundStyle(.secondary)
+        }
+        HStack(spacing: 4) {
+          Text("5'44\"").font(.title3).bold()
+          Text("/KM AVG").font(.caption2).foregroundStyle(.secondary)
+        }
+        Spacer()
+      }
+      .padding(.horizontal, 12)
+      .navigationTitle("Outdoor Run")
+    }
+  }
+  Tab("Controls", systemImage: "pause") { Text("Pause") }
+  Tab("Now Playing", systemImage: "music.note") { Text("Now Playing") }
+}
+.tabViewStyle(.verticalPage)

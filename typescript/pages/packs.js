@@ -221,6 +221,8 @@ async function showPack(id) {
         h("li", {}, "import ", ref.modules.map((m, i) => [i ? " " : "", h("code", {}, m)])),
         h("li", {}, "device ", h("b", {}, ref.device)),
         h("li", {}, "chrome ", h("b", {}, ref.chrome)),
+        // the pack's device forms, taken from the pack (R-DEV-011.C11)
+        ref.devices ? h("li", { class: "forms" }, "forms ", ref.devices.map((d, i) => [i ? " " : "", h("code", { title: `${d.size[0]} × ${d.size[1]}, ${d.chrome} chrome` }, d.name)])) : null,
         ref.group ? h("li", {}, "group ", h("b", {}, ref.group)) : null),
       ref.trademarks ? h("p", { class: "trademarks" }, ref.trademarks) : null),
     h("div", { class: "tabs", role: "tablist", "aria-label": `${ref.name} content` },

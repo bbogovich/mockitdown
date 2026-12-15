@@ -4,6 +4,8 @@
 
 **Imitates:** Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) Mac OS 9.2 · **Pack id:** `macos9` · **Selected by:** `pack="macos9"`, `import MacOS9`, `import Platinum`, `import MacOS8` · **Default device:** desktop (window chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, window chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (640 × 480, window chrome), `wide` (800 × 600, window chrome), `screen` (800 × 600, none chrome), `screen-large` (1024 × 768, none chrome), `fit`
+
 59 own elements, plus 120 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

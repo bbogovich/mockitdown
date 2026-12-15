@@ -10,6 +10,72 @@
  ],
  "device": "desktop",
  "chrome": "window",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    393,
+    852
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1180,
+    820
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    640,
+    480
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "wide",
+   "size": [
+    832,
+    624
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "screen",
+   "size": [
+    1120,
+    832
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "screen-large",
+   "size": [
+    1120,
+    832
+   ],
+   "chrome": "none"
+  }
+ ],
  "group": "Retro",
  "trademarks": "NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.",
  "elements": [

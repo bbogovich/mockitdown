@@ -10,7 +10,7 @@ from .. import icons
 from .html import esc
 
 CHROME_KINDS = ("none", "ios", "ipados", "macos", "windows", "android", "browser", "gnome", "kde", "win31",
-                "window")
+                "window", "watchos", "visionos", "tvos")
 
 
 LIGHTS = ('<span class="mkd-chrome__lights"><i data-light="close"></i><i data-light="min"></i>'
@@ -52,6 +52,15 @@ def top(kind: str, title: str, url: str | None, *, windowed: bool = False,
                     + (f'<span class="mkd-chrome__toolbar">{trailing}</span>' if trailing else "") + "</div>")
         return ('<div class="mkd-chrome mkd-chrome--titlebar" data-chrome="macos">' + LIGHTS
                 + f'<span class="mkd-chrome__title">{esc(title)}</span><span class="mkd-chrome__spacer"></span></div>')
+    if kind == "watchos":
+        # The watch's status row on the black display (R-DEV-011.C2): the time at the top trailing corner, the
+        # navigation title under it (``toolbar`` carries it), as watchOS 26 draws them; then the case and the Digital Crown, drawn outside the screen.
+        title_html = toolbar[0] if toolbar is not None else ""
+        return ('<div class="mkd-chrome mkd-chrome--status" data-chrome="watchos">'
+                f'<span class="mkd-chrome__title">{title_html}</span>'
+                '<span class="mkd-chrome__time">10:09</span></div>'
+                '<div class="mkd-chrome mkd-chrome--case" data-chrome="watchos" aria-hidden="true">'
+                '<span class="mkd-chrome__crown"></span><span class="mkd-chrome__button"></span></div>')
     if kind == "windows":
         return ('<div class="mkd-chrome mkd-chrome--titlebar" data-chrome="windows"><span class="mkd-chrome__app">'
                 f'{_i("app")}</span><span class="mkd-chrome__title">{esc(title)}</span>'

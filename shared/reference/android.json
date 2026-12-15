@@ -11,6 +11,56 @@
  ],
  "device": "phone",
  "chrome": "android",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    412,
+    915
+   ],
+   "chrome": "android"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    915,
+    412
+   ],
+   "chrome": "android"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1280,
+    800
+   ],
+   "chrome": "android"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    800,
+    1280
+   ],
+   "chrome": "android"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    1280,
+    800
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    1440,
+    900
+   ],
+   "chrome": "none"
+  }
+ ],
  "group": "Mobile",
  "trademarks": "Google, the Google logo, Android, the Android robot, Chrome, Gmail, Google Calendar, Google Maps, Google Meet, Google Messages, Google Photos, Google Play and YouTube are trademarks of Google LLC.",
  "elements": [

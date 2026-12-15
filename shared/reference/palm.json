@@ -10,6 +10,56 @@
  ],
  "device": "phone",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    320,
+    440
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    320,
+    440
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    320,
+    440
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    320,
+    440
+   ],
+   "chrome": "none"
+  }
+ ],
  "group": "Mobile",
  "trademarks": "Palm OS, Graffiti and HotSync are trademarks of ACCESS Co., Ltd.; Palm, Palm V and the Palm logo are trademarks of TCL Corporation.",
  "elements": [

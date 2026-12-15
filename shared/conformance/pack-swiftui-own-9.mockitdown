@@ -1,5 +1,7 @@
-// swiftui own elements: TipView, Toggle, Toolbar, ToolbarItem, ToolbarItemGroup, ToolbarSpacer, UnevenRoundedRectangle, VSplitView, VideoPlayer, ViewThatFits, WebView, Window
+// swiftui own elements: TextField, TimelineView, TipView, Toggle, Toolbar, ToolbarItem, ToolbarItemGroup, ToolbarSpacer, UnevenRoundedRectangle, VSplitView, VideoPlayer, ViewThatFits
 VStack(alignment: .leading, spacing: 12) {
+  TextField("Placeholder")
+  TimelineView() { Text("Content"); Button("Action") }
   TipView("Title")
   Toggle("Wi-Fi", isOn: true)
   Toolbar() { Button("Save"); Button("Share") }
@@ -10,10 +12,5 @@ VStack(alignment: .leading, spacing: 12) {
   VSplitView() { Text("Content"); Button("Action") }
   VideoPlayer("Label").frame(width: 160, height: 96)
   ViewThatFits() { Text("Content"); Button("Action") }
-  WebView("Label").frame(width: 160, height: 96)
-  Window("Untitled") {
-  Text("Shopping list").padding()
-}
-.frame(width: 280, height: 150)
 }
 .padding()

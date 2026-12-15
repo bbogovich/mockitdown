@@ -4,6 +4,8 @@
 
 **Imitates:** Neutral wireframe (the portable core every pack extends) 1 · **Pack id:** `base` · **Selected by:** `pack="base"`, `import Wireframe`, `import Mockitdown` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1280 × 800, none chrome), `wide` (1440 × 900, none chrome), `fit`
+
 134 elements.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

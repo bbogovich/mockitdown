@@ -58,9 +58,13 @@ export function tokenCss(pack: Pack): string {
   for (const [k, v] of (pack.tokens.get("dark") ?? new PyDict()).items()) darkTokens.set(k, v);
   for (const [k, v] of imageryTokens(pack.id, pack.period, "dark")) darkTokens.set(k, v);
   const dark = decls(darkTokens);
+  // A form drawn dark in either appearance (pack.json darkForms, R-DEV-011.C5): its rule outweighs the light one.
+  const forms = pack.dark_forms.filter((f) => /^[A-Za-z0-9_-]+$/.test(f))
+    .map((f) => `${scope}[data-device="${f}"]{color-scheme:dark;${dark}}\n`).join("");
   return (
     `${scope}{color-scheme:light;${light}}\n`
     + `${scope}[data-appearance="dark"]{color-scheme:dark;${dark}}\n`
+    + forms
     + `[data-md-color-scheme="slate"] ${scope}[data-appearance="auto"]{color-scheme:dark;${dark}}\n`
     + "@media (prefers-color-scheme: dark){body:not([data-md-color-scheme]) "
     + `${scope}[data-appearance="auto"]{color-scheme:dark;${dark}}}\n`

@@ -4,6 +4,8 @@
 
 **Imitates:** Hand-drawn wireframe sketch of the neutral core (paper and pencil, one highlighter) 1 · **Pack id:** `sketch` · **Selected by:** `pack="sketch"`, `import Sketch`, `import HandDrawn`, `import Napkin` · **Default device:** desktop (browser chrome)
 
+**Device forms:** `phone` (393 × 852, ios chrome), `phone-landscape` (852 × 393, ios chrome), `tablet` (1180 × 820, ipados chrome), `tablet-portrait` (820 × 1180, ipados chrome), `desktop` (1280 × 800, browser chrome), `wide` (1440 × 900, browser chrome), `fit`
+
 8 own elements, plus 134 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

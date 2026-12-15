@@ -11,6 +11,64 @@
  ],
  "device": "desktop",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    606,
+    808
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    606,
+    808
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    606,
+    808
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    606,
+    808
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "window",
+   "size": [
+    606,
+    404
+   ],
+   "chrome": "none"
+  }
+ ],
  "group": "Retro",
  "trademarks": "Xerox and Alto are trademarks of Xerox Corporation.",
  "elements": [

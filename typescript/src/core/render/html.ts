@@ -76,6 +76,8 @@ export class Renderer {
   /** Prefix making anchor names unique per figure on a page (set by the document assembler). */
   anchorPrefix = "a";
   anchorSeq = 0;
+  /** The resolved device form (set by the document assembler); elements may take its form (R-DEV-011.C5). */
+  device = "";
   /** Edit mode (R-EDIT-004): write `data-mkd-node` and `data-mkd-derived` on role roots. */
   edit = false;
   /** How pictures are drawn (R-PACK-031.C3): "placeholder" replaces them here, a dither is a filter. */

@@ -4,6 +4,8 @@
 
 **Imitates:** Microsoft Windows 2.0 / 2.1 (1987–88), EGA/VGA 16 colours, default colour scheme Windows 2.11 · **Pack id:** `win2` · **Selected by:** `pack="win2"`, `import Windows2`, `import Win2`, `import MSDOSExecutive` · **Default device:** desktop (window chrome)
 
+**Device forms:** `phone` (320 × 200, window chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (640 × 350, window chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (640 × 480, window chrome), `wide` (800 × 600, window chrome), `fit`
+
 46 own elements, plus 130 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

@@ -11,7 +11,8 @@ its column. Pack authors write plain ``px``; lengths above 1px are rewritten to
 ``calc(N * var(--u))`` here, so hairlines stay crisp.
 
 **Tokens.** ``pack.json`` tokens become ``--mkd-<name>`` custom properties on the pack's frames.
-Dark tokens apply to ``data-appearance="dark"`` frames, and to ``"auto"`` frames when the page is
+Dark tokens apply to ``data-appearance="dark"`` frames, to the frames of a form the pack draws dark
+(``darkForms``, whatever their appearance), and to ``"auto"`` frames when the page is
 dark — Material/Zensical's ``data-md-color-scheme="slate"``, or ``prefers-color-scheme: dark`` on a
 page without a scheme attribute. Pack CSS never branches on appearance itself; it uses tokens.
 """
@@ -55,9 +56,13 @@ def token_css(pack: Pack) -> str:
     dark_tokens = {**pack.tokens.get("light", {}), **pack.tokens.get("dark", {}),
                    **imagery_tokens(pack.id, pack.period, "dark")}
     dark = _decls(dark_tokens)
+    # A form drawn dark in either appearance (pack.json darkForms, R-DEV-011.C5): its rule outweighs the light one.
+    forms = "".join(f'{scope}[data-device="{f}"]{{color-scheme:dark;{dark}}}\n' for f in pack.dark_forms
+                    if re.fullmatch(r"[A-Za-z0-9_-]+", f))
     return (
         f"{scope}{{color-scheme:light;{light}}}\n"
         f'{scope}[data-appearance="dark"]{{color-scheme:dark;{dark}}}\n'
+        + forms +
         f'[data-md-color-scheme="slate"] {scope}[data-appearance="auto"]{{color-scheme:dark;{dark}}}\n'
         f"@media (prefers-color-scheme: dark){{body:not([data-md-color-scheme]) "
         f'{scope}[data-appearance="auto"]{{color-scheme:dark;{dark}}}}}\n'

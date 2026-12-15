@@ -16,6 +16,7 @@
 
 import { MockitdownError } from "../diagnostics.js";
 import { parseJson } from "../json.js";
+import { DEVICES } from "../options.js";
 import { typeMap, type TypeSpec } from "../paramtypes.js";
 import {
   compareStr, fromJs, PyDict, pyBool, pyInt, pyStr, strRepr,
@@ -101,6 +102,10 @@ export class Pack {
   fonts: PyDict<Value> = new PyDict();
   /** Device form → [width, height] overriding the default sizes. */
   sizes: Map<string, readonly [number, number]> = new Map();
+  /** Device forms drawn with the dark tokens in either appearance (R-DEV-011.C5). */
+  dark_forms: readonly string[] = [];
+  /** Device form → element name → variant → the variant drawn at that form (R-DEV-011.C5). */
+  form_variants: Map<string, Map<string, Map<string, string>>> = new Map();
   /** Icon name → built-in glyph name, consulted before the global aliases. */
   icons: PyDict<Value> = new PyDict();
   /** Argument label → canonical attribute name, applied to every element's labelled arguments. */
@@ -145,6 +150,22 @@ export class Pack {
 
   chromeFor(device: string): Value {
     return this.chrome.get(device, "none");
+  }
+
+  /**
+   * The device forms this pack offers, `fit` aside: the default sizes, then the pack's own forms in the order
+   * its `sizes` names them (R-DEV-011.C11).
+   */
+  forms(): string[] {
+    return [...DEVICES.keys(), ...[...this.sizes.keys()].filter((k) => !DEVICES.has(k))];
+  }
+
+  /**
+   * The variant an element is drawn in at a device form: its own, unless the pack's `formVariants` maps it
+   * for that form (R-DEV-011.C5).
+   */
+  formVariant(device: string, element: string, variant: string): string {
+    return this.form_variants.get(device)?.get(element)?.get(variant) ?? variant;
   }
 
   font(name: string): Value {
@@ -314,6 +335,16 @@ export class PackRegistry {
     for (const [k, v] of dict(raw.get("sizes", new PyDict())).items()) {
       const pair = list(v);
       pack.sizes.set(String(k), [pyInt(pair[0]), pyInt(pair[1])]);
+    }
+    const darkForms = raw.get("darkForms", null);
+    pack.dark_forms = Array.isArray(darkForms) ? darkForms.map((f) => pyStr(f)) : (parent ? parent.dark_forms : []);
+    pack.form_variants = new Map(parent ? parent.form_variants : []);
+    for (const [f, els] of dict(raw.get("formVariants", new PyDict())).items()) {
+      const byElement = new Map<string, Map<string, string>>();
+      for (const [e, m] of dict(els).items()) {
+        byElement.set(String(e), new Map(dict(m).items().map(([a, b]) => [String(a), pyStr(b)] as [string, string])));
+      }
+      pack.form_variants.set(String(f), byElement);
     }
     pack.icons = merge(parent?.icons, "icons");
     pack.attrs = merge(parent?.attrs, "attrs");

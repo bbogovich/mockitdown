@@ -4,6 +4,8 @@
 
 **Imitates:** Windows 3.1 / Windows for Workgroups 3.11 (Win16, Windows Default colour scheme) 3.11 · **Pack id:** `win31` · **Selected by:** `pack="win31"`, `import Windows31`, `import Win31`, `import Win16` · **Default device:** desktop (win31 chrome)
 
+**Device forms:** `phone` (393 × 852, win31 chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (640 × 480, win31 chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (800 × 600, win31 chrome), `wide` (1024 × 768, win31 chrome), `fit`
+
 92 own elements, plus 127 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

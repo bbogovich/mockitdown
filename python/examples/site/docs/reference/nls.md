@@ -4,6 +4,8 @@
 
 **Imitates:** oN-Line System, SRI Augmentation Research Center — as shown at the Fall Joint Computer Conference, 9 December 1968 NLS on the SDS 940, 1968 · **Pack id:** `nls` · **Selected by:** `pack="nls"`, `import NLS`, `import OnLineSystem`, `import ARC` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (720 × 540, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (880 × 660, none chrome), `wide` (1040 × 780, none chrome), `fit`
+
 30 own elements, plus 134 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

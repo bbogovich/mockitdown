@@ -10,6 +10,72 @@
  ],
  "device": "desktop",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    512,
+    342
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    640,
+    480
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    512,
+    342
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    640,
+    870
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "window",
+   "size": [
+    480,
+    300
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "dialog",
+   "size": [
+    360,
+    160
+   ],
+   "chrome": "none"
+  }
+ ],
  "group": "Retro",
  "trademarks": "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.",
  "elements": [

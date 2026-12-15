@@ -11,6 +11,56 @@
  ],
  "device": "desktop",
  "chrome": "gnome",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    360,
+    760
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1180,
+    820
+   ],
+   "chrome": "gnome"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    1180,
+    760
+   ],
+   "chrome": "gnome"
+  },
+  {
+   "name": "wide",
+   "size": [
+    1440,
+    900
+   ],
+   "chrome": "gnome"
+  }
+ ],
  "group": "Desktop",
  "trademarks": "GNOME and the GNOME logo are trademarks of the GNOME Foundation.",
  "elements": [

@@ -1,4 +1,4 @@
-// swiftui own elements: Canvas, Card, Chart, ColorPicker, CommandGroup, CommandMenu, ConcentricRectangle, ConfirmationDialog, ContainerRelativeShape, ContentUnavailableView, ControlGroup, DatePicker
+// swiftui own elements: Canvas, Card, Chart, ColorPicker, CommandGroup, CommandMenu, Complication, ConcentricRectangle, ConfirmationDialog, ContainerRelativeShape, ContentUnavailableView, ControlGroup
 VStack(alignment: .leading, spacing: 12) {
   Canvas("Label").frame(width: 160, height: 96)
   Card("Title") { Text("Content"); Button("Action") }
@@ -6,11 +6,14 @@ VStack(alignment: .leading, spacing: 12) {
   ColorPicker("Label") { Text("Content"); Button("Action") }
   CommandGroup(after: .newItem) { Button("New Folder").keyboardShortcut("n", modifiers: [.shift, .command]) }
   CommandMenu("Format") { Button("Bold").keyboardShortcut("b"); Divider(); Toggle("Show Ruler", isOn: true) }
+  Complication("Rowing") {
+  Text("42 min · 6.1 km")
+}
+.variant(.rectangular)
   ConcentricRectangle().frame(width: 160, height: 96)
   ConfirmationDialog("Discard your changes?", message: "Your edits to this note have not been saved.", actions: { Button("Discard Changes", role: .destructive); Button("Keep Editing"); Button("Cancel", role: .cancel) })
   ContainerRelativeShape().frame(width: 160, height: 96)
   ContentUnavailableView("Title") { Text("Content"); Button("Action") }
   ControlGroup { Button("Back", systemImage: "backward.fill"); Button("Play", systemImage: "play.fill"); Button("Forward", systemImage: "forward.fill") }
-  DatePicker("Starts", selection: "2026-11-23")
 }
 .padding()

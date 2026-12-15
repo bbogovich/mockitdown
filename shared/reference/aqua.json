@@ -11,6 +11,72 @@
  ],
  "device": "desktop",
  "chrome": "window",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    393,
+    852
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1180,
+    820
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    720,
+    500
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "wide",
+   "size": [
+    900,
+    620
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "screen",
+   "size": [
+    1024,
+    768
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "screen-large",
+   "size": [
+    1152,
+    864
+   ],
+   "chrome": "none"
+  }
+ ],
  "group": "Retro",
  "trademarks": "Apple, the Apple logo, Mac OS X, Aqua, Finder, iTunes, Safari, iChat, iPhoto, iCal, QuickTime and Sherlock are trademarks of Apple Inc.",
  "elements": [

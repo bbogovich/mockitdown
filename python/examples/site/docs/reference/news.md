@@ -4,6 +4,8 @@
 
 **Imitates:** Sun NeWS 1.1 (1988), the Network extensible Window System, on a Sun-3's 1152 × 900 colour screen: the Lite toolkit's windows and pull-right menus NeWS 1.1 · **Pack id:** `news` · **Selected by:** `pack="news"`, `import NeWS`, `import SunNeWS`, `import LiteToolkit` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (1152 × 900, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1152 × 900, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1152 × 900, none chrome), `wide` (1152 × 900, none chrome), `window` (640 × 480, window chrome), `fit`
+
 23 own elements, plus 132 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

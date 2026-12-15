@@ -11,6 +11,64 @@
  ],
  "device": "desktop",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    640,
+    400
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    640,
+    400
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    640,
+    400
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    640,
+    400
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "window",
+   "size": [
+    480,
+    300
+   ],
+   "chrome": "window"
+  }
+ ],
  "group": "Retro",
  "trademarks": "Atari, the Atari logo and Atari ST are trademarks of Atari Interactive, Inc.; GEM is a trademark of Digital Research, Inc.",
  "elements": [

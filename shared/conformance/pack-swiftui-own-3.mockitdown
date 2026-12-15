@@ -1,5 +1,6 @@
-// swiftui own elements: Desktop, DesktopIcon, DisclosureGroup, Dock, DockItem, DockSeparator, EditButton, EmptyView, FileIcon, Form, Gauge, GeometryReader
+// swiftui own elements: DatePicker, Desktop, DesktopIcon, DisclosureGroup, Dock, DockItem, DockSeparator, EditButton, EmptyView, FileIcon, Form, Gauge
 VStack(alignment: .leading, spacing: 12) {
+  DatePicker("Starts", selection: "2026-11-23")
   Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
   DesktopIcon("Field Drive", systemImage: "apple.external.disk")
   DisclosureGroup("Title") { Text("Content"); Button("Action") }
@@ -20,6 +21,5 @@ VStack(alignment: .leading, spacing: 12) {
   }
 }
   Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%", minimumValueLabel: "0", maximumValueLabel: "100")
-  GeometryReader() { Text("Content"); Button("Action") }
 }
 .padding()

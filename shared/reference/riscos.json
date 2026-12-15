@@ -11,6 +11,64 @@
  ],
  "device": "desktop",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    640,
+    512
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    640,
+    512
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    640,
+    512
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    640,
+    512
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "window",
+   "size": [
+    480,
+    300
+   ],
+   "chrome": "window"
+  }
+ ],
  "group": "Retro",
  "trademarks": "Acorn, the Acorn logo and Archimedes are trademarks of Acorn Computers Ltd; RISC OS is a trademark of RISC OS Developments Ltd.",
  "elements": [

@@ -51,7 +51,7 @@ export type FieldTarget =
   | { kind: "id" }
   | { kind: "refs" }
   | { kind: "comment" }
-  | { kind: "option"; key: string };
+  | { kind: "option"; key: string; pack?: string | null };
 
 /** One field of the inspector. */
 export interface InspectorField {
@@ -149,7 +149,7 @@ export function inspect(session: DesignSession, pack?: string | null): Inspectio
   if (session.selection.length > 1) return { ...base, view: "multiple" };
   const tree = session.tree(name);
   const node = session.selection.length && tree ? tree.byId(session.selection[0]!) : null;
-  if (!node || !tree) return { ...base, view: "mockup", options: mockupFields(session, name) };
+  if (!node || !tree) return { ...base, view: "mockup", options: mockupFields(session, name, packId) };
   const p = packOf(packId);
   const info = { id: node.id, name: node.name, ordinal: node.ordinal, kind: node.kind };
   const identity = identityFields(tree, node);
@@ -272,7 +272,7 @@ export function fieldCode(field: InspectorField, input: unknown): { code: string
  * refuses.
  */
 export function setField(session: DesignSession, field: InspectorField, input: unknown): FieldResult {
-  if (field.target.kind === "option") return setOption(session, field.target.key, input);
+  if (field.target.kind === "option") return setOption(session, field.target.key, input, field.target.pack);
   const ctx = selected(session);
   if ("error" in ctx) return refuse(ctx.error);
   const { tree, node } = ctx;
@@ -332,11 +332,11 @@ export function removeModifier(session: DesignSession, name: string, index = 0):
  * value; a value the option's control refuses is reported and not applied. One `options` change,
  * coalesced with `mockup:<name>:<option>`.
  */
-export function setOption(session: DesignSession, key: string, input: unknown): FieldResult {
+export function setOption(session: DesignSession, key: string, input: unknown, pack?: string | null): FieldResult {
   const name = session.active;
   if (name === null) return refuse("there is no active mockup");
   const mockup = session.mockup(name)!;
-  const field = mockupFields(session, name).find((f) => f.key === `option:${key}`);
+  const field = mockupFields(session, name, pack ?? mockupPack(session.document, name)).find((f) => f.key === `option:${key}`);
   if (!field || field.control === "readonly") return refuse(`${JSON.stringify(key)} is not an option the Mockup tab sets`);
   let value: unknown;
   if (input === null || input === "") value = null;
@@ -442,8 +442,11 @@ function identityFields(tree: SyntaxTree, node: ViewNode): InspectorField[] {
   ];
 }
 
-/** The Mockup tab's fields (C10): the active mockup's name and options, inherited values shown. */
-function mockupFields(session: DesignSession, name: string): InspectorField[] {
+/**
+ * The Mockup tab's fields (C10): the active mockup's name and options, inherited values shown. The device
+ * choices are the forms of `pack`, the pack the mockup renders in (R-DEV-011.C11).
+ */
+function mockupFields(session: DesignSession, name: string, pack: string | null): InspectorField[] {
   const own = session.mockup(name)!.options ?? {};
   const merged = mockupOptions(session.document, name) ?? {};
   const field = (key: string, control: InspectorControl, type: TypeSpec | null, choices?: string[]): InspectorField => {
@@ -452,7 +455,7 @@ function mockupFields(session: DesignSession, name: string): InspectorField[] {
       : typeof v === "boolean" || typeof v === "number" ? v : String(v);
     return {
       key: `option:${key}`, label: key, control, type, value, code: null, present: key in own, understood: true,
-      removable: key in own, target: { kind: "option", key }, form: "string", ...(choices ? { choices } : {}),
+      removable: key in own, target: { kind: "option", key, pack }, form: "string", ...(choices ? { choices } : {}),
     };
   };
   const size: TypeSpec = { type: "number", min: 1 };
@@ -462,7 +465,7 @@ function mockupFields(session: DesignSession, name: string): InspectorField[] {
       removable: false, target: { kind: "option", key: "name" }, form: "string",
     },
     field("pack", "choice", null, ["", ...[...registry.ids()].sort()]),
-    field("device", "choice", null, ["", ...DEVICES.keys(), "fit"]),
+    field("device", "choice", null, ["", ...(packOf(pack)?.forms() ?? [...DEVICES.keys()]), "fit"]),
     field("width", "number", size),
     field("height", "number", size),
     field("appearance", "choice", null, ["", ...APPEARANCES]),

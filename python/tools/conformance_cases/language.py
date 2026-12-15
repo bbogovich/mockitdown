@@ -299,6 +299,8 @@ def diag_cases() -> list[Case]:
              '@Screen(appearance: .sepia)\nText("x")'),
         Case("diag-unknown-chrome", "an unknown chrome", 'Text("x")', {"chrome": "spaceship"}),
         Case("diag-unknown-device", "an unknown device", 'Text("x")', {"device": "toaster"}),
+        Case("diag-unknown-device-pack", "an unknown device lists the pack's own forms too (swiftui: watch, vision, tv)",
+             'Text("x")', {"pack": "swiftui", "device": "toaster"}),
         Case("diag-unknown-pack-option", "an unknown pack option", 'Text("x")', {"pack": "no-such-pack"}),
         Case("diag-warnings-hidden", "warnings are reported but not shown by default",
              'import NoSuchKit\nText("x")'),

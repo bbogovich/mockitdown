@@ -4,6 +4,8 @@
 
 **Imitates:** IBM Carbon Design System v11 · @carbon/react, White theme (light) and g100 (dark); g10 / g90 zones via Theme 11 · **Pack id:** `carbon` · **Selected by:** `pack="carbon"`, `import Carbon`, `import CarbonReact` · **Default device:** desktop (browser chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, browser chrome), `tablet-portrait` (820 × 1180, browser chrome), `desktop` (1280 × 800, browser chrome), `wide` (1440 × 900, browser chrome), `fit`
+
 148 own elements, plus 106 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

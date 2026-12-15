@@ -6,7 +6,7 @@
     {
       "severity": "warning",
       "code": "chrome",
-      "message": "unknown chrome 'spaceship' (known: none, ios, ipados, macos, windows, android, browser, gnome, kde, win31, window)",
+      "message": "unknown chrome 'spaceship' (known: none, ios, ipados, macos, windows, android, browser, gnome, kde, win31, window, watchos, visionos, tvos)",
       "line": 0,
       "col": 0,
       "source": ""

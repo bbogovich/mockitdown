@@ -4,6 +4,8 @@
 
 **Imitates:** Catalyst — the Tailwind Plus application UI kit (Headless UI + Tailwind CSS v4), zinc neutrals, plus Tailwind Plus marketing sections Catalyst 2025 · Tailwind CSS 4.1 · **Pack id:** `tailwind` · **Selected by:** `pack="tailwind"`, `import Tailwind`, `import TailwindPlus`, `import TailwindCatalyst` · **Default device:** desktop (browser chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, browser chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1280 × 800, browser chrome), `wide` (1440 × 900, browser chrome), `fit`
+
 107 own elements, plus 115 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

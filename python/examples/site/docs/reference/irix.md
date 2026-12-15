@@ -4,6 +4,8 @@
 
 **Imitates:** SGI IRIX 6.5 (1998) with the IRIX Interactive Desktop, the Indigo Magic look: 4Dwm windows, the Toolchest, vector desktop icons and SGI's Motif IRIX 6.5 · **Pack id:** `irix` · **Selected by:** `pack="irix"`, `import IRIX`, `import IndigoMagic`, `import SGIMotif`, `import SGI` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (1280 × 1024, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1280 × 1024, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1280 × 1024, none chrome), `wide` (1280 × 1024, none chrome), `window` (640 × 480, window chrome), `fit`
+
 28 own elements, plus 133 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

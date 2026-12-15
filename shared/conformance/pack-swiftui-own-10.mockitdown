@@ -1,5 +1,20 @@
-// swiftui own elements: WindowGroup, WindowToolbar
+// swiftui own elements: WatchFace, WebView, Window, WindowGroup, WindowToolbar
 VStack(alignment: .leading, spacing: 12) {
+  WatchFace("10:09") {
+  Complication("FRI 23").variant(.inline)
+  Complication("Rowing") {
+    Text("42 min · 6.1 km")
+  }
+  .variant(.rectangular)
+  Complication("UV") { Text("3") }
+  Complication("Steps") { Image(systemName: "figure.walk") }
+  Complication("BPM") { Text("64") }
+}
+  WebView("Label").frame(width: 160, height: 96)
+  Window("Untitled") {
+  Text("Shopping list").padding()
+}
+.frame(width: 280, height: 150)
   WindowGroup() { Text("Content"); Button("Action") }
   WindowToolbar() { Text("Content"); Button("Action") }
 }

@@ -1,0 +1,16 @@
+// An Apple Watch face (watchOS 26): the time large at the top trailing corner, the date as an inline
+// complication beside it, a rectangular complication with the next event, and three circular ones in a row.
+// The face hides the status row: its own time stands there.
+import SwiftUI
+
+WatchFace("10:09") {
+  Complication("FRI 23").variant(.inline)
+  Complication("Pottery class") {
+    Text("4:30 PM · Studio 2")
+    Text("Bring the glazes").foregroundStyle(.secondary)
+  }
+  .variant(.rectangular)
+  Complication("UV") { Text("3") }
+  Complication("Rings") { Image(systemName: "figure.walk") }
+  Complication("°C") { Text("18") }
+}

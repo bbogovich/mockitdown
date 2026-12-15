@@ -344,8 +344,9 @@ class PacksAndElementsTests(TempDirTest):
         rows = json.loads(out)
         self.assertEqual([r["id"] for r in rows], listed)
         (r,) = [r for r in rows if r["id"] == "fluent"]
-        self.assertEqual(set(r), {"id", "name", "framework", "version", "modules", "device", "elements",
+        self.assertEqual(set(r), {"id", "name", "framework", "version", "modules", "device", "devices", "elements",
                                   "own_elements"})
+        self.assertEqual(r["devices"], list(fluent.forms()))  # R-DEV-011.C11
         self.assertEqual((r["elements"], r["modules"], r["own_elements"]),
                          (len(fluent.elements), list(fluent.modules), list(fluent.own_elements)))
         _, out, _ = run(["packs", "--json", "-P", str(self.site_pack(ACME_ELEMENTS))])

@@ -1,0 +1,3 @@
+// a root TabView on the watch: its first page's title in the status row
+TabView { Tab("Now", systemImage: "heart") { NavigationStack { Text("72 BPM").navigationTitle("Heart") } }
+  Tab("Week", systemImage: "calendar") { Text("Week") } }.tabViewStyle(.verticalPage)

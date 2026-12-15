@@ -248,7 +248,10 @@ class ControlRoles:
         return self._field(v, "textfield", inner, placeholder=is_ph, kind=kind, end_icon=end, style=style, attrs=attrs)
 
     def r_select(self, v: View) -> str:
-        variant = _name(v.attr("variant"))
+        written = _name(v.attr("variant"))
+        # The pack may draw the element in another style at this device form (a SwiftUI Picker is a wheel on
+        # the watch, R-DEV-011.C5); such a wheel shows its label above it, as watchOS does.
+        variant = self.pack.form_variant(self.device, v.name, written)
         options = self._options(v)
         if variant in PICKER_OPTIONS and not options and not v.children:
             pass  # nothing to draw the options of: the label and an empty value (R-PACK-014.C6)
@@ -258,6 +261,11 @@ class ControlRoles:
             return self.r_radiogroup(v)
         elif variant == "wheel":
             sel = self._selected_index(v, options)
+            if variant != written:
+                label = self.text_or_slot(v, "label", "title")
+                return self.open(v, "wheel", data={"variant": variant}, attrs={"role": "listbox"}) \
+                    + (f'<span class="mkd-wheel__label">{label}</span>' if label else "") \
+                    + self._wheel([([m for _, m in options], sel)]) + "</div>"
             return self.open(v, "wheel", attrs={"role": "listbox"}) + self._wheel([([m for _, m in options], sel)]) \
                 + "</div>"
         sel = self._selected_index(v, options)

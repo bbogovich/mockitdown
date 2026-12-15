@@ -4,6 +4,8 @@
 
 **Imitates:** PrimeVue 4 / PrimeNG 18+ / PrimeReact (styled mode) · Aura theme preset PrimeVue 4 · @primeuix/themes Aura · **Pack id:** `prime` · **Selected by:** `pack="prime"`, `import PrimeVue`, `import PrimeNG`, `import PrimeReact`, `import Prime` · **Default device:** desktop (browser chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, browser chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1280 × 800, browser chrome), `wide` (1440 × 900, browser chrome), `fit`
+
 123 own elements, plus 98 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

@@ -11,6 +11,56 @@
  ],
  "device": "phone",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    480,
+    640
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    480,
+    640
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    480,
+    640
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    480,
+    640
+   ],
+   "chrome": "none"
+  }
+ ],
  "group": "Mobile",
  "trademarks": "Microsoft, Windows, Windows CE, Pocket PC, ActiveSync, Outlook and the Windows logo are trademarks of the Microsoft group of companies.",
  "elements": [

@@ -4,6 +4,8 @@
 
 **Imitates:** Acorn RISC OS 3.11 desktop (1992), the Wimp on the Archimedes in mode 20: 640 × 512 in sixteen colours RISC OS 3.11 · **Pack id:** `riscos` · **Selected by:** `pack="riscos"`, `import RISCOS`, `import Acorn`, `import Archimedes`, `import Wimp` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (640 × 512, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (640 × 512, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (640 × 512, none chrome), `wide` (640 × 512, none chrome), `window` (480 × 300, window chrome), `fit`
+
 22 own elements, plus 131 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

@@ -4,6 +4,8 @@
 
 **Imitates:** Apple Lisa Office System (Lisa 7/7), 1983 – 1985, 1-bit Office System 3.1 · **Pack id:** `lisa` · **Selected by:** `pack="lisa"`, `import Lisa`, `import LisaOffice` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (720 × 364, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (720 × 364, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (720 × 364, none chrome), `wide` (720 × 364, none chrome), `window` (560 × 300, window chrome), `dialog` (440 × 170, none chrome), `fit`
+
 39 own elements, plus 125 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

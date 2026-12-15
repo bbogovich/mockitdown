@@ -4,6 +4,8 @@
 
 **Imitates:** Palm OS 3.5 on the Palm V (Palm Computing, 1999): the Launcher, forms under their title tabs and the Graffiti silkscreen on the 160 × 160 greyscale screen Palm OS 3.5 · **Pack id:** `palm` · **Selected by:** `pack="palm"`, `import PalmOS`, `import Palm`, `import PalmPilot` · **Default device:** phone (none chrome)
 
+**Device forms:** `phone` (320 × 440, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (320 × 440, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (320 × 440, none chrome), `wide` (320 × 440, none chrome), `fit`
+
 24 own elements, plus 128 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

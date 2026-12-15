@@ -11,6 +11,64 @@
  ],
  "device": "desktop",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    1024,
+    768
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1024,
+    768
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    1024,
+    768
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    1024,
+    768
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "window",
+   "size": [
+    480,
+    300
+   ],
+   "chrome": "window"
+  }
+ ],
  "group": "Retro",
  "trademarks": "Be, BeOS and the BeOS logo are trademarks of ACCESS Co., Ltd.",
  "elements": [

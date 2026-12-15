@@ -1,7 +1,7 @@
 {
   "id": "swiftui",
   "name": "SwiftUI",
-  "framework": "SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass)",
+  "framework": "SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass), watchOS 26",
   "version": "iOS 26 SDK",
   "trademarks": "Apple, the Apple logo, App Store, Apple Music, Apple TV, FaceTime, Finder, iMessage, iPad, iPadOS, iPhone, Keynote, Mac, macOS, Numbers, Pages, Photos, Safari, Siri and SwiftUI are trademarks of Apple Inc.; IOS is a trademark of Cisco, used by Apple under license.",
   "modules": ["SwiftUI"],
@@ -9,8 +9,12 @@
   "chrome": {
     "phone": "ios", "phone-landscape": "ios",
     "tablet": "ipados", "tablet-portrait": "ipados",
-    "desktop": "macos", "wide": "macos"
+    "desktop": "macos", "wide": "macos",
+    "watch": "watchos", "vision": "visionos", "tv": "tvos"
   },
+  "sizes": {"watch": [208, 248], "vision": [1280, 720], "tv": [1920, 1080]},
+  "darkForms": ["watch"],
+  "formVariants": {"watch": {"Picker": {"menu": "wheel", "automatic": "wheel"}}},
   "tokens": {
     "light": {
       "bg": "#ffffff", "surface": "#ffffff", "surface-2": "#f2f2f7", "surface-3": "#e5e5ea",
@@ -313,7 +317,7 @@
     "NavigationStack": {"role": "navstack", "doc": "NavigationStack { … .navigationTitle(\"Title\") .toolbar { … } } · back: \"Settings\" shows the glass back button"},
     "NavigationView": {"role": "navstack", "doc": "Deprecated alias of NavigationStack"},
     "NavigationSplitView": {"role": "split", "variants": ["automatic", "balanced", "prominentDetail"], "doc": "NavigationSplitView { sidebar } content: { … } detail: { … } — or unlabelled children (first sidebar, last detail); each column's .navigationTitle is its title", "sample": "NavigationSplitView {\n  List {\n    Label(\"Inbox\", systemImage: \"tray\")\n    Label(\"Sent\", systemImage: \"paperplane\")\n    Label(\"Archive\", systemImage: \"archivebox\")\n  }.navigationTitle(\"Mail\")\n} detail: {\n  Text(\"Select a message\")\n}"},
-    "TabView": {"role": "tabs", "defaults": {"placement": "bottom"}, "variants": ["automatic", "page", "sidebarAdaptable", "tabBarOnly"], "doc": "TabView { Tab(\"Home\", systemImage: \"house\") { … } } — floating Liquid Glass tab bar · .tabViewStyle(.page) dots · .sidebarAdaptable sidebar on iPad and Mac", "sample": "TabView {\n  Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n  Tab(\"Library\", systemImage: \"books.vertical\") { Text(\"Your library\") }\n  Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search\") }\n}"},
+    "TabView": {"role": "tabs", "defaults": {"placement": "bottom"}, "variants": ["automatic", "page", "verticalPage", "sidebarAdaptable", "tabBarOnly"], "doc": "TabView { Tab(\"Home\", systemImage: \"house\") { … } } — floating Liquid Glass tab bar · .tabViewStyle(.page) dots · on the watch, vertical pages (.verticalPage) with their indicator beside the Digital Crown · .sidebarAdaptable sidebar on iPad and Mac", "sample": "TabView {\n  Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n  Tab(\"Library\", systemImage: \"books.vertical\") { Text(\"Your library\") }\n  Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search\") }\n}"},
     "Tab": {"role": "tab", "params": ["label"], "doc": "Tab(\"Search\", systemImage: \"magnifyingglass\") { … } · .badge(3) — one tab of a TabView; alone, one tab bar item", "sample": "TabView {\n  Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n  Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search the library\") }\n  Tab(\"Profile\", systemImage: \"person\") { Text(\"Your profile\") }\n}"},
     "ToolbarItem": {"role": "toolbaritem", "doc": "ToolbarItem(placement: .topBarTrailing|.topBarLeading|.principal|.bottomBar) { … }"},
     "ToolbarItemGroup": {"role": "toolbaritem", "doc": "ToolbarItemGroup(placement: .bottomBar) { … }"},
@@ -382,6 +386,9 @@
     "HomeGrid": {"role": "hstack", "doc": "The home screen's app icons in rows of four on iPhone and six on iPad"},
     "AppIcon": {"role": "label", "params": ["title"], "doc": "An app on the home screen, its icon over its name: AppIcon(\"Mail\", systemImage: \"apple.mail\").badge(2)", "sample": "AppIcon(\"Messages\", systemImage: \"apple.messages\").badge(2)"},
     "HomeSearch": {"role": "button", "params": ["label"], "defaults": {"label": "Search", "systemImage": "magnifyingglass"}, "doc": "The Search capsule above the Dock on iPhone", "sample": "HomeSearch()"},
-    "HomeDock": {"role": "hstack", "doc": "The glass Dock of the home screen: AppIcon… without their names"}
+    "HomeDock": {"role": "hstack", "doc": "The glass Dock of the home screen: AppIcon… without their names"},
+    "WatchFace": {"role": "card", "params": ["title"], "doc": "An Apple Watch face (watchOS): the time large at the top trailing corner, an inline Complication at the top leading corner, rectangular ones below, circular ones in a row at the bottom and corner ones in the corners; black in both appearances: WatchFace(\"10:09\") { Complication(…)… }", "sample": "WatchFace(\"10:09\") {\n  Complication(\"FRI 23\").variant(.inline)\n  Complication(\"Rowing\") {\n    Text(\"42 min · 6.1 km\")\n  }\n  .variant(.rectangular)\n  Complication(\"UV\") { Text(\"3\") }\n  Complication(\"Steps\") { Image(systemName: \"figure.walk\") }\n  Complication(\"BPM\") { Text(\"64\") }\n}"},
+    "Complication": {"role": "card", "params": ["title"], "defaults": {"variant": "circular"}, "variants": ["circular", "rectangular", "corner", "inline"], "doc": "A complication of a WatchFace or a widget of a SmartStack, in its family: .circular (default; the title small under the content), .rectangular (the title in the accent colour over the content), .corner, .inline (one line of text): Complication(\"UV\") { Text(\"3\") }", "sample": "Complication(\"Rowing\") {\n  Text(\"42 min · 6.1 km\")\n}\n.variant(.rectangular)"},
+    "SmartStack": {"role": "vstack", "doc": "The watchOS Smart Stack: its widgets (Complication(…).variant(.rectangular) or any view) as rounded platters one below another, under the time: SmartStack { Complication(…)… }", "sample": "SmartStack {\n  Complication(\"Weather\") { Text(\"Partly cloudy · 18°\") }\n  .variant(.rectangular)\n  Complication(\"Calendar\") { Text(\"Team sync · 11:30\") }\n  .variant(.rectangular)\n}"}
   }
 }

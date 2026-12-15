@@ -4,6 +4,8 @@
 
 **Imitates:** SAPUI5 / OpenUI5 · SAP Fiori Horizon theme (sap_horizon, sap_horizon_dark) 1.136 · **Pack id:** `sapui5` · **Selected by:** `pack="sapui5"`, `import SAPUI5`, `import OpenUI5`, `import UI5`, `import Fiori`, `import sap.m`, `import sap.f`, `import sap.uxap`, `import sap.tnt` · **Default device:** desktop (browser chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, browser chrome), `tablet-portrait` (820 × 1180, browser chrome), `desktop` (1280 × 800, browser chrome), `wide` (1440 × 900, browser chrome), `fit`
+
 128 own elements, plus 114 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

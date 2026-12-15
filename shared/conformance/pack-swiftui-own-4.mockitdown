@@ -1,5 +1,6 @@
-// swiftui own elements: GlassEffectContainer, GroupBox, HSplitView, HelpLink, HomeDock, HomeGrid, HomeScreen, HomeSearch, HomeWidget, Image, Inspector, Label
+// swiftui own elements: GeometryReader, GlassEffectContainer, GroupBox, HSplitView, HelpLink, HomeDock, HomeGrid, HomeScreen, HomeSearch, HomeWidget, Image, Inspector
 VStack(alignment: .leading, spacing: 12) {
+  GeometryReader() { Text("Content"); Button("Action") }
   GlassEffectContainer() { Text("Content"); Button("Action") }
   GroupBox("Title") { Text("Content"); Button("Action") }
   HSplitView() { Text("Content"); Button("Action") }
@@ -17,6 +18,5 @@ VStack(alignment: .leading, spacing: 12) {
 .variant(.weather)
   Image().frame(width: 160, height: 96)
   Inspector("Title") { Text("Content"); Button("Action") }
-  Label("Title")
 }
 .padding()

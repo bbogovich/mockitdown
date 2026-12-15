@@ -4,6 +4,8 @@
 
 **Imitates:** Windows 95 · Win32 shell and common controls (Windows Standard colour scheme) Windows 95 (1995) · **Pack id:** `win95` · **Selected by:** `pack="win95"`, `import Windows95`, `import Win95`, `import Win32` · **Default device:** desktop (window chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (640 × 480, window chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (800 × 600, window chrome), `wide` (800 × 600, window chrome), `fit`
+
 74 own elements, plus 133 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

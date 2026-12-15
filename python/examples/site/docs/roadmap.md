@@ -10,7 +10,7 @@ on this site; a site can add its own the same way through the extension option
 
 | Pack | Why |
 |---|---|
-| **watchOS, visionOS, tvOS forms of `swiftui`** | The same SwiftUI vocabulary on watch faces, spatial windows (glass ornaments, depth) and the focus-driven TV layout. Device forms `watch`, `vision`, `tv` plus their chrome. |
+| **visionOS and tvOS forms of `swiftui`** | The same SwiftUI vocabulary on spatial windows (glass ornaments, depth) and the focus-driven TV layout. Device forms `vision` and `tv` plus their chrome; the `watch` form has shipped ([Apple Watch](packs/swiftui.md#apple-watch)). |
 | **`appkit-classic`** | macOS 13–15 (pre–Liquid Glass) for apps that still support older releases, and AppKit-only controls: `NSTableView` with sortable columns, `NSOutlineView`, source lists, inspectors, `NSToolbar` segmented controls, sheets. |
 | **`catalyst`** | Mac Catalyst idioms — iPad apps scaled for the Mac — for teams shipping one codebase to both. |
 

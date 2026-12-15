@@ -4,6 +4,8 @@
 
 **Imitates:** BeOS R5 (2000): the Tracker, the Deskbar and the Interface Kit's controls, in 32-bit colour BeOS R5 · **Pack id:** `beos` · **Selected by:** `pack="beos"`, `import BeOS`, `import BeAPI`, `import InterfaceKit`, `import Tracker` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (1024 × 768, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1024 × 768, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1024 × 768, none chrome), `wide` (1024 × 768, none chrome), `window` (480 × 300, window chrome), `fit`
+
 27 own elements, plus 134 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

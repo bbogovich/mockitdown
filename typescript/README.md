@@ -480,7 +480,8 @@ properties panel, elsewhere set `inspector.session`. Its fields come from the ty
   `aria-invalid="true"` and shows the reason (part `error`); nothing is applied.
 - Several nodes selected: "*n* selected". Nothing selected: the Mockup tab (the name, and the pack,
   device, width, height, appearance, title, caption and Elements table options), each edit one
-  `options` step.
+  `options` step. The device choices are the forms of the mockup's pack (`Pack.forms()`, then `fit`):
+  `swiftui` offers `watch`, `vision` and `tv`, a pack without them does not.
 - The model is `mockitdown/design`'s, usable without the element:
 
 ```js
@@ -488,6 +489,7 @@ import { inspect, setField, setOption, addArgument, addModifier, removeField } f
 const view = inspect(session, "mui");           // {view, node, arguments, state, modifiers, identity, addArguments, addModifiers, options}
 setField(session, view.state.find((f) => f.label === "variant"), "outlined");   // {ok} | {ok: false, error, diagnostics}
 setOption(session, "device", "tablet");
+setOption(session, "device", "watch", "swiftui");   // the pack the mockup renders in, by default its document pack
 ```
 
 - Parts: `inspector`, `header`, `tab`, `count`, `group` (`data-group`), `heading`, `field` (`data-key`,

@@ -4,6 +4,8 @@
 
 **Imitates:** NeXTSTEP 3.x Application Kit / OPENSTEP 4 · Workspace Manager (1989–1997) NeXTSTEP 3.3 · **Pack id:** `nextstep` · **Selected by:** `pack="nextstep"`, `import NeXTSTEP`, `import AppKitNeXT`, `import OpenStep` · **Default device:** desktop (window chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, window chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (640 × 480, window chrome), `wide` (832 × 624, window chrome), `screen` (1120 × 832, none chrome), `screen-large` (1120 × 832, none chrome), `fit`
+
 79 own elements, plus 124 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

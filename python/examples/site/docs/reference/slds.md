@@ -4,6 +4,8 @@
 
 **Imitates:** Salesforce Lightning Design System 2 · Cosmos theme (approximated) 2 · **Pack id:** `slds` · **Selected by:** `pack="slds"`, `import SLDS`, `import Lightning` · **Default device:** desktop (browser chrome)
 
+**Device forms:** `phone` (393 × 852, ios chrome), `phone-landscape` (852 × 393, ios chrome), `tablet` (1180 × 820, browser chrome), `tablet-portrait` (820 × 1180, browser chrome), `desktop` (1280 × 800, browser chrome), `wide` (1440 × 900, browser chrome), `fit`
+
 50 own elements, plus 122 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

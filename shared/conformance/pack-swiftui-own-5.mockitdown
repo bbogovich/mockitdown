@@ -1,5 +1,6 @@
-// swiftui own elements: LabeledContent, LineMark, Link, List, Map, Menu, MenuBar, MenuBarClock, MenuBarExtra, MenuBarMenu, MultiDatePicker, NavigationLink
+// swiftui own elements: Label, LabeledContent, LineMark, Link, List, Map, Menu, MenuBar, MenuBarClock, MenuBarExtra, MenuBarMenu, MultiDatePicker
 VStack(alignment: .leading, spacing: 12) {
+  Label("Title")
   LabeledContent("Label", "Value") { Text("Content"); Button("Action") }
   LineMark(values: [3, 5, 2, 6, 4])
   Link("Label")
@@ -20,6 +21,5 @@ VStack(alignment: .leading, spacing: 12) {
   MenuBarExtra("star")
   MenuBarMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
   MultiDatePicker("Label")
-  NavigationLink("Title")
 }
 .padding()

@@ -138,7 +138,10 @@ export const ControlRoles: Record<string, RoleFn> = {
     return this.field(v, "textfield", inner, { placeholder: isPh, kind, endIcon: end, style, attrs });
   },
   select(v) {
-    const variant = name(at(v, "variant"));
+    const written = name(at(v, "variant"));
+    // The pack may draw the element in another style at this device form (a SwiftUI Picker is a wheel on the
+    // watch, R-DEV-011.C5); such a wheel shows its label above it, as watchOS does.
+    const variant = this.pack.formVariant(this.device, v.name, written);
     const options = this.options(v);
     if (PICKER_OPTIONS.includes(variant) && !options.length && !v.children.length) {
       // nothing to draw the options of: the label and an empty value (R-PACK-014.C6)
@@ -146,6 +149,12 @@ export const ControlRoles: Record<string, RoleFn> = {
     else if (["radioGroup", "inline", "radio"].includes(variant)) return ControlRoles.radiogroup.call(this, v);
     else if (variant === "wheel") {
       const s = this.selectedIndex(v, options);
+      if (variant !== written) {
+        const label = this.textOrSlot(v, "label", "title");
+        return this.open(v, "wheel", "div", { data: { variant }, attrs: { role: "listbox" } })
+          + (label ? `<span class="mkd-wheel__label">${label}</span>` : "")
+          + this.wheel([[options.map(([, m]) => m), s]]) + "</div>";
+      }
       return this.open(v, "wheel", "div", { attrs: { role: "listbox" } }) + this.wheel([[options.map(([, m]) => m), s]]) + "</div>";
     }
     const sel = this.selectedIndex(v, options);

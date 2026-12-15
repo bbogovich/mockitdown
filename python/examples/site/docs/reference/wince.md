@@ -4,6 +4,8 @@
 
 **Imitates:** Pocket PC 2002 on Windows CE 3.0 (Microsoft, 2001): the Today screen, the Start menu, the navigation and command bars and the input panel on the 240 × 320 colour screen Pocket PC 2002 · **Pack id:** `wince` · **Selected by:** `pack="wince"`, `import WindowsCE`, `import PocketPC`, `import WinCE`, `import WindowsMobile` · **Default device:** phone (none chrome)
 
+**Device forms:** `phone` (480 × 640, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (480 × 640, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (480 × 640, none chrome), `wide` (480 × 640, none chrome), `fit`
+
 26 own elements, plus 132 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

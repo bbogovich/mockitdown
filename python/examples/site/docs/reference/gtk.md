@@ -4,6 +4,8 @@
 
 **Imitates:** GTK 4 with libadwaita and the Adwaita stylesheet (GNOME 48/49) GTK 4.18 · libadwaita 1.7/1.8 · **Pack id:** `gtk` · **Selected by:** `pack="gtk"`, `import Gtk`, `import Adwaita`, `import Libadwaita`, `import GNOME` · **Default device:** desktop (gnome chrome)
 
+**Device forms:** `phone` (360 × 760, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, gnome chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1180 × 760, gnome chrome), `wide` (1440 × 900, gnome chrome), `fit`
+
 132 own elements, plus 122 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

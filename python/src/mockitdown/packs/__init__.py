@@ -18,7 +18,12 @@ element names, maps them onto roles with default attributes, and restyles the ro
     elements            Name → {role, params, defaults, variants, doc, attrs, sample}
     modifiers           modifier name → {"attr": attribute it sets, "value": optional fixed value}
     fonts               font style aliases → canonical font style (e.g. "h4": "title2")
-    sizes               device form → [width, height] in CSS points
+    sizes               device form → [width, height] in CSS points; a form not among the default sizes is
+                        one of the pack's own (R-DEV-001.C2), offered only for this pack (R-DEV-011.C11)
+    darkForms           device forms drawn with the dark tokens in either appearance (a watch's display is
+                        black, R-DEV-011.C5)
+    formVariants        device form → {element name → {variant → variant drawn at that form}}: how an element
+                        takes its platform's form there (a SwiftUI Picker is a wheel on the watch, R-DEV-011.C5)
     icons               icon name → built-in glyph name (pack-specific meaning of a name)
     glyphs              the pack's own icons: name → SVG markup drawn in a 16 × 16 box, filled with the
                         current colour (R-PACK-031.C2)
@@ -85,6 +90,10 @@ class Pack:
     fonts: dict[str, str] = field(default_factory=dict)
     #: Device form → (width, height) overriding the default sizes.
     sizes: dict[str, tuple[int, int]] = field(default_factory=dict)
+    #: Device forms drawn with the dark tokens in either appearance (R-DEV-011.C5).
+    dark_forms: tuple[str, ...] = ()
+    #: Device form → element name → variant → the variant drawn at that form (R-DEV-011.C5).
+    form_variants: dict[str, dict[str, dict[str, str]]] = field(default_factory=dict)
     #: Icon name → built-in glyph name, consulted before the global aliases.
     icons: dict[str, str] = field(default_factory=dict)
     #: Argument label → canonical attribute name, applied to every element's labelled arguments.
@@ -122,6 +131,17 @@ class Pack:
 
     def chrome_for(self, device: str) -> str:
         return self.chrome.get(device, "none")
+
+    def forms(self) -> list[str]:
+        """The device forms this pack offers, ``fit`` aside: the default sizes, then the pack's own forms in
+        the order its ``sizes`` names them (R-DEV-011.C11)."""
+        from ..options import DEVICES
+        return [*DEVICES, *(k for k in self.sizes if k not in DEVICES)]
+
+    def form_variant(self, device: str, element: str, variant: str) -> str:
+        """The variant an element is drawn in at a device form: its own, unless the pack's ``formVariants``
+        maps it for that form (R-DEV-011.C5)."""
+        return self.form_variants.get(device, {}).get(element, {}).get(variant, variant)
 
     def font(self, name: str) -> str:
         for p in reversed(self.lineage()):
@@ -215,6 +235,11 @@ class PackRegistry:
             fonts=raw.get("fonts", {}),
             sizes={**(parent.sizes if parent else {}),
                    **{k: (int(v[0]), int(v[1])) for k, v in raw.get("sizes", {}).items()}},
+            dark_forms=tuple(str(f) for f in raw["darkForms"]) if isinstance(raw.get("darkForms"), list)
+            else (parent.dark_forms if parent else ()),
+            form_variants={**(parent.form_variants if parent else {}),
+                           **{str(f): {str(e): {str(a): str(b) for a, b in m.items()} for e, m in els.items()}
+                              for f, els in raw.get("formVariants", {}).items()}},
             icons={**(parent.icons if parent else {}), **raw.get("icons", {})},
             attrs={**(parent.attrs if parent else {}), **raw.get("attrs", {})},
             glyphs={**(parent.glyphs if parent else {}), **raw.get("glyphs", {})},

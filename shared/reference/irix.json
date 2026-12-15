@@ -11,6 +11,64 @@
  ],
  "device": "desktop",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    1280,
+    1024
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1280,
+    1024
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    1280,
+    1024
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    1280,
+    1024
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "window",
+   "size": [
+    640,
+    480
+   ],
+   "chrome": "window"
+  }
+ ],
  "group": "Retro",
  "trademarks": "Silicon Graphics, SGI, IRIX and the SGI cube logo are trademarks of Hewlett Packard Enterprise Development LP.",
  "elements": [

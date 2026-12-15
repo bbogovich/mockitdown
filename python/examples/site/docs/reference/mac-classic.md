@@ -4,6 +4,8 @@
 
 **Imitates:** Classic Macintosh system software, System 1 – System 6 (1984 – 1991), 1-bit System 6.0.8 · **Pack id:** `mac-classic` · **Selected by:** `pack="mac-classic"`, `import MacClassic`, `import System6`, `import Macintosh` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (512 × 342, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (640 × 480, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (512 × 342, none chrome), `wide` (640 × 870, none chrome), `window` (480 × 300, window chrome), `dialog` (360 × 160, none chrome), `fit`
+
 49 own elements, plus 125 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

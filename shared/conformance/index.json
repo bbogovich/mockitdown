@@ -2329,6 +2329,18 @@
       "area": "chrome"
     },
     {
+      "name": "chrome-watchos",
+      "area": "chrome"
+    },
+    {
+      "name": "chrome-visionos",
+      "area": "chrome"
+    },
+    {
+      "name": "chrome-tvos",
+      "area": "chrome"
+    },
+    {
       "name": "chrome-auto-pack",
       "area": "chrome"
     },
@@ -2422,6 +2434,18 @@
     },
     {
       "name": "chrome-menubar-unknown",
+      "area": "chrome"
+    },
+    {
+      "name": "device-swiftui-watch",
+      "area": "device"
+    },
+    {
+      "name": "chrome-swiftui-watch-tabs",
+      "area": "chrome"
+    },
+    {
+      "name": "chrome-swiftui-watch-face",
       "area": "chrome"
     },
     {
@@ -3013,6 +3037,10 @@
       "area": "present"
     },
     {
+      "name": "present-tabview-verticalpage",
+      "area": "present"
+    },
+    {
       "name": "present-tabview-sidebaradaptable",
       "area": "present"
     },
@@ -3278,6 +3306,10 @@
     },
     {
       "name": "diag-unknown-device",
+      "area": "diag"
+    },
+    {
+      "name": "diag-unknown-device-pack",
       "area": "diag"
     },
     {

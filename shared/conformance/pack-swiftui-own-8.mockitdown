@@ -1,5 +1,12 @@
-// swiftui own elements: SpriteView, Stepper, Tab, TabSection, TabView, Table, TableColumn, TableRow, Text, TextEditor, TextField, TimelineView
+// swiftui own elements: Slider, SmartStack, SpriteView, Stepper, Tab, TabSection, TabView, Table, TableColumn, TableRow, Text, TextEditor
 VStack(alignment: .leading, spacing: 12) {
+  Slider()
+  SmartStack {
+  Complication("Weather") { Text("Partly cloudy · 18°") }
+  .variant(.rectangular)
+  Complication("Calendar") { Text("Team sync · 11:30") }
+  .variant(.rectangular)
+}
   SpriteView("Label").frame(width: 160, height: 96)
   Stepper("Label")
   TabView {
@@ -18,7 +25,5 @@ VStack(alignment: .leading, spacing: 12) {
   TableRow() { Text("Ana Lima"); Text("Active") }
   Text("Content")
   TextEditor("Text")
-  TextField("Placeholder")
-  TimelineView() { Text("Content"); Button("Action") }
 }
 .padding()

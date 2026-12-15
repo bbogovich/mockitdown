@@ -4,6 +4,8 @@
 
 **Imitates:** Newton OS 2.1 on the MessagePad 2000/2100 (Apple, 1997): the Notepad, the Extras drawer and the button bar on the 320 × 480 greyscale screen Newton OS 2.1 · **Pack id:** `newton` · **Selected by:** `pack="newton"`, `import Newton`, `import NewtonOS`, `import NewtonScript` · **Default device:** phone (none chrome)
 
+**Device forms:** `phone` (320 × 480, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (480 × 320, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (480 × 320, none chrome), `wide` (480 × 320, none chrome), `fit`
+
 23 own elements, plus 132 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

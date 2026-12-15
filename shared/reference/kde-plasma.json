@@ -12,6 +12,56 @@
  ],
  "device": "desktop",
  "chrome": "kde",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    393,
+    852
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    1180,
+    820
+   ],
+   "chrome": "kde"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    1280,
+    800
+   ],
+   "chrome": "kde"
+  },
+  {
+   "name": "wide",
+   "size": [
+    1440,
+    900
+   ],
+   "chrome": "kde"
+  }
+ ],
  "group": "Desktop",
  "trademarks": "KDE and the K Desktop Environment logo are registered trademarks of KDE e.V.; the Plasma logo and the icons of Dolphin, Kate, KMail, Discover, Konsole and System Settings are works of the KDE community.",
  "elements": [

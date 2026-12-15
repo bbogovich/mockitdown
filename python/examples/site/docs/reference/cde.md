@@ -4,6 +4,8 @@
 
 **Imitates:** Common Desktop Environment 1.4 on Solaris 8 · Motif 2.1 · dtwm CDE 1.4 (Solaris 8, the Solaris default palette) · **Pack id:** `cde` · **Selected by:** `pack="cde"`, `import CDE`, `import Motif`, `import Solaris` · **Default device:** desktop (window chrome)
 
+**Device forms:** `phone` (640 × 480, window chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (800 × 600, window chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1152 × 900, window chrome), `wide` (1280 × 1024, window chrome), `fit`
+
 57 own elements, plus 134 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

@@ -4,6 +4,8 @@
 
 **Imitates:** Commodore Amiga Workbench 1.3 (Kickstart 1.3, 1988), 4-colour high-resolution PAL screen Workbench 1.3 · **Pack id:** `amiga` · **Selected by:** `pack="amiga"`, `import Amiga`, `import Workbench`, `import Intuition`, `import AmigaOS` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (640 × 512, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (640 × 512, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (640 × 512, none chrome), `wide` (640 × 512, none chrome), `window` (480 × 320, window chrome), `fit`
+
 22 own elements, plus 132 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

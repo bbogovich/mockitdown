@@ -4,6 +4,8 @@
 
 **Imitates:** Apple IIgs GS/OS System 6 Finder (super hi-res 640 mode, 1988–1993) System 6.0.1 · **Pack id:** `gsos` · **Selected by:** `pack="gsos"`, `import GSOS`, `import AppleIIgs`, `import IIgs` · **Default device:** desktop (window chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, window chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (640 × 400, window chrome), `wide` (640 × 400, window chrome), `screen` (640 × 400, none chrome), `fit`
+
 59 own elements, plus 124 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

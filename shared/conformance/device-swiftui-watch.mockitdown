@@ -1,0 +1,4 @@
+// the watch form: watchOS chrome with the title, the Picker a wheel
+NavigationStack { List { Toggle("Wi-Fi", isOn: true)
+  Picker("Size", selection: "M") { Text("S"); Text("M"); Text("L") }
+  Button("Start") {} }.navigationTitle("Timer") }

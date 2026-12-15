@@ -66,6 +66,8 @@ class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
         #: Prefix making anchor names unique per figure on a page (set by the document assembler).
         self.anchor_prefix = "a"
         self.anchor_seq = 0
+        #: The resolved device form (set by the document assembler); elements may take its form (R-DEV-011.C5).
+        self.device = ""
         #: Edit mode (R-EDIT-004): write ``data-mkd-node`` and ``data-mkd-derived`` on role roots.
         self.edit = False
         #: How pictures are drawn (R-PACK-031.C3): "placeholder" replaces them here, a dither is a filter.

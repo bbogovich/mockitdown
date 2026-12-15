@@ -280,6 +280,9 @@ class SwiftUISystemTests(RetroPackChecks, unittest.TestCase):
         "swiftui-iphone-running": ("phone", None, "iOS: ", ("Messages",)),
         "swiftui-iphone-safari": ("phone", None, "iOS: ", ("Safari",)),
         "swiftui-ipad-desktop": ("tablet", None, "iPadOS: ", ("iPad Home Screen",)),
+        # The watch form's (R-DEV-011.C10), after the present ones.
+        "swiftui-watch-face": ("watch", None, "watchOS: ", ("Apple Watch face",)),
+        "swiftui-watch-workout": ("watch", None, "watchOS: ", ("workout",)),
     }
     #: The windows of the Mac examples from back to front, and the running apps the Dock marks.
     WINDOWS = {"swiftui-mac-desktop": (["Documents"], ["Finder"]),

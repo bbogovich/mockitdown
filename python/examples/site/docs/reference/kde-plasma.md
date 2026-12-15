@@ -4,6 +4,8 @@
 
 **Imitates:** KDE Plasma 6 apps · Kirigami (KF6) and Qt Widgets · Breeze style, Breeze Light / Breeze Dark colours Plasma 6.2 · KDE Frameworks 6 · **Pack id:** `kde-plasma` · **Selected by:** `pack="kde-plasma"`, `import KDE`, `import Plasma`, `import Breeze`, `import Kirigami`, `import KF6` · **Default device:** desktop (kde chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, kde chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1280 × 800, kde chrome), `wide` (1440 × 900, kde chrome), `fit`
+
 149 own elements, plus 119 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

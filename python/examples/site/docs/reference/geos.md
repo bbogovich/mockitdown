@@ -4,6 +4,8 @@
 
 **Imitates:** GEOS 64 2.0 on the Commodore 64 (Berkeley Softworks, 1988), the deskTop on the 320 × 200 high-resolution screen GEOS 64 2.0 · **Pack id:** `geos` · **Selected by:** `pack="geos"`, `import GEOS`, `import GEOS64`, `import deskTop` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (640 × 400, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (640 × 400, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (640 × 400, none chrome), `wide` (640 × 400, none chrome), `window` (480 × 300, window chrome), `fit`
+
 22 own elements, plus 131 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

@@ -1,7 +1,8 @@
 /* mockitdown partial: Apple's system shell for the swiftui pack (R-PACK-008.C39): the macOS 26 desktop with its menu
  * bar, Dock and windows, and the iOS 26 and iPadOS 26 home screens. Only elements of their own are styled, so the
  * SwiftUI controls of app mockups look as before. The app icons, folders and documents are the pack's glyphs.
- * The wallpapers are drawn here as SVG (never Apple's pictures); dark appearance dims them (--mkd-wallpaper-shade). */
+ * The wallpapers are drawn here as SVG (never Apple's pictures); dark appearance dims them (--mkd-wallpaper-shade).
+ * The watchOS face and Smart Stack (R-DEV-011.C8) are drawn on black in both appearances. */
 
 .mkd-scope {
   --mkd-mac-wallpaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 787' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2393adc8'/%3E%3Cstop offset='0.2' stop-color='%23c2c7cd'/%3E%3Cstop offset='0.42' stop-color='%23ddd6b4'/%3E%3Cstop offset='0.6' stop-color='%23ccd2c7'/%3E%3C/linearGradient%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232f7fc0'/%3E%3Cstop offset='0.5' stop-color='%234fb8d0'/%3E%3Cstop offset='1' stop-color='%233982bf'/%3E%3C/linearGradient%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%235ea2db'/%3E%3Cstop offset='0.25' stop-color='%231b45c6'/%3E%3Cstop offset='0.55' stop-color='%23387fd5'/%3E%3Cstop offset='1' stop-color='%232154ca'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0.4'%3E%3Cstop offset='0' stop-color='%238ab0c3'/%3E%3Cstop offset='0.45' stop-color='%239bc5bf'/%3E%3Cstop offset='1' stop-color='%2354b3d1'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0.25' y2='1'%3E%3Cstop offset='0' stop-color='%2375aee4'/%3E%3Cstop offset='0.35' stop-color='%234681ce'/%3E%3Cstop offset='0.75' stop-color='%231b45bf'/%3E%3Cstop offset='1' stop-color='%230f2da4'/%3E%3C/linearGradient%3E%3ClinearGradient id='p' x1='0' y1='0' x2='0.3' y2='1'%3E%3Cstop offset='0' stop-color='%23b4cdd4'/%3E%3Cstop offset='1' stop-color='%237da1bf'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%231537b5'/%3E%3Cstop offset='0.6' stop-color='%23265cc9'/%3E%3Cstop offset='1' stop-color='%231840c7'/%3E%3C/linearGradient%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3Cfilter id='h' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3CclipPath id='k'%3E%3Cpath d='M0 716C150 690 270 590 400 455 540 310 690 130 985 0H1400V787H0z'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect width='1400' height='787' fill='url(%23s)'/%3E%3Cpath d='M-40 400C60 320 130 320 290 420V560H-40z' fill='url(%23t)' filter='url(%23f)'/%3E%3Cpath d='M-40 470C160 480 330 430 620 340V787H-40z' fill='url(%23w)' filter='url(%23h)'/%3E%3Cpath d='M-40 500C140 520 300 500 420 450M-40 560C120 590 240 580 340 530M-40 620C80 640 160 640 260 600' fill='none' stroke='%2375aee4' stroke-width='7' opacity='.45' filter='url(%23h)'/%3E%3Cg clip-path='url(%23k)'%3E%3Crect width='1400' height='787' fill='url(%23g)'/%3E%3Cpath d='M1000 60C1120 20 1280 0 1440 30M900 150C1060 60 1260 50 1440 80M860 220C1040 110 1240 100 1440 130' fill='none' stroke='%23d5e6d0' stroke-width='22' opacity='.45' filter='url(%23f)'/%3E%3Cpath d='M-40 760C260 620 520 400 800 270 940 205 1010 190 1080 165 1140 200 1270 235 1440 240V420H800L200 800z' fill='url(%23c)' filter='url(%23f)'/%3E%3Cpath d='M60 787C360 560 640 530 760 340 900 250 1180 250 1440 330V800H60z' fill='url(%23b)' filter='url(%23f)'/%3E%3Cpath d='M-40 760C180 640 260 560 340 590 480 620 560 650 600 800H-40z' fill='%23a0bbc4' filter='url(%23f)'/%3E%3Cpath d='M1440 320C1270 450 1130 620 1055 800H1440z' fill='url(%23p)' filter='url(%23h)'/%3E%3C/g%3E%3Cpath d='M0 716C150 690 270 590 400 455 540 310 690 130 985 0' fill='none' stroke='%23eef6fb' stroke-width='2.4' opacity='.9'/%3E%3C/svg%3E");
@@ -268,3 +269,63 @@
 .mkd-scope .mkd-frame[data-device^="tablet"] .mkd-hstack[data-el="HomeDock"] { align-self: center; justify-content: center; height: 92px; gap: 18px; padding: 0 18px; border-radius: 32px; }
 .mkd-scope .mkd-hstack[data-el="HomeDock"] > .mkd-label[data-el="AppIcon"] { width: 62px; }
 .mkd-scope .mkd-hstack[data-el="HomeDock"] > .mkd-label[data-el="AppIcon"] > .mkd-label__title { display: none; }
+
+/* ---------- the watchOS face and Smart Stack (R-DEV-011.C8): black in both appearances, a watch's size outside a
+   watch (filling the display on it), the face's time hiding the status row's ---------- */
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] {
+  position: relative; display: flex; flex-direction: column; flex: none; gap: 4px;
+  width: 208px; height: 248px; padding: 12px 14px 16px; border: 0; border-radius: 46px; background: #000000; color: #ffffff; box-shadow: none; overflow: hidden;
+  font-family: "SF Compact Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; line-height: 1.15;
+  --mkd-fg: #ffffff; --mkd-fg-2: rgb(255 255 255 / 0.62); --mkd-face-accent: #ff9f0a;
+}
+.mkd-scope .mkd-frame[data-device="watch"] > .mkd-screen > .mkd-card[data-el="WatchFace"] { flex: 1 1 auto; width: auto; height: auto; border-radius: 0; }
+.mkd-scope .mkd-frame[data-device="watch"]:has(> .mkd-screen > .mkd-card[data-el="WatchFace"]) > .mkd-chrome--status { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:has(> .mkd-screen > .mkd-card[data-el="WatchFace"]) > .mkd-screen { padding-top: 0; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] > .mkd-card__header { justify-content: flex-end; padding: 0; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] > .mkd-card__header .mkd-card__titles { flex: none; align-items: flex-end; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] > .mkd-card__header .mkd-card__title { font-size: 46px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] > .mkd-card__body {
+  flex: 1 1 auto; display: flex; flex-flow: row wrap; align-content: space-between; justify-content: space-between; gap: 6px; padding: 0;
+}
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] .mkd-card[data-el="Complication"][data-variant="rectangular"] { flex: 1 0 100%; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] .mkd-card[data-el="Complication"][data-variant="inline"] { position: absolute; top: 22px; left: 26px; max-width: 80px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] .mkd-card[data-el="Complication"][data-variant="corner"] { position: absolute; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] .mkd-card[data-el="Complication"]:nth-child(1 of [data-variant="corner"]) { top: 8px; left: 10px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] .mkd-card[data-el="Complication"]:nth-child(2 of [data-variant="corner"]) { top: 8px; right: 10px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] .mkd-card[data-el="Complication"]:nth-child(3 of [data-variant="corner"]) { bottom: 8px; left: 10px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="WatchFace"] .mkd-card[data-el="Complication"]:nth-child(4 of [data-variant="corner"]) { bottom: 8px; right: 10px; }
+
+/* a complication in its family: circular (the title small under the content), rectangular (the title in the
+   accent colour over the content), corner, inline (one line) */
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"] {
+  flex: none; gap: 1px; min-width: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; color: #ffffff;
+  font-family: "SF Compact Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; line-height: 1.15;
+  --mkd-fg: #ffffff; --mkd-fg-2: rgb(255 255 255 / 0.62);
+}
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"] > .mkd-card__header { padding: 0; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"] > .mkd-card__header .mkd-card__title { font-size: 15px; font-weight: 600; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"] > .mkd-card__body { gap: 1px; padding: 0; font-size: 15px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"] .mkd-text:not([data-font]) { font-size: inherit; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"] .mkd-icon { width: 20px; height: 20px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"]:is([data-variant="circular"], [data-variant="corner"]) {
+  flex-direction: column-reverse; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+}
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"]:is([data-variant="circular"], [data-variant="corner"]) > .mkd-card__header .mkd-card__title { font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"]:is([data-variant="circular"], [data-variant="corner"]) > .mkd-card__body { align-items: center; font-size: 18px; font-weight: 600; line-height: 1; color: var(--mkd-face-accent, #ff9f0a); }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"][data-variant="corner"] { width: 42px; height: 42px; background: none; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"][data-variant="rectangular"] { min-height: 62px; padding: 8px 12px; border-radius: 16px; background: rgb(255 255 255 / 0.14); }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"][data-variant="rectangular"] > .mkd-card__header .mkd-card__title { color: var(--mkd-face-accent, #ff9f0a); }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"][data-variant="inline"] { flex-direction: row; align-items: baseline; gap: 4px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"][data-variant="inline"] > .mkd-card__header .mkd-card__title { white-space: nowrap; text-transform: uppercase; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Complication"][data-variant="inline"] > .mkd-card__body { flex-direction: row; white-space: nowrap; color: var(--mkd-fg-2); }
+
+/* the Smart Stack: its widgets as rounded platters one below another */
+.mkd-scope .mkd-frame[data-device] .mkd-vstack[data-el="SmartStack"] {
+  flex: none; align-items: stretch; gap: 6px; width: 208px; padding: 6px 6px 16px; background: #000000; color: #ffffff;
+  font-family: "SF Compact Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mkd-fg: #ffffff; --mkd-fg-2: rgb(255 255 255 / 0.62); --mkd-face-accent: #ff9f0a;
+}
+.mkd-scope .mkd-frame[data-device="watch"] > .mkd-screen > .mkd-vstack[data-el="SmartStack"] { width: auto; }
+.mkd-scope .mkd-frame[data-device] .mkd-vstack[data-el="SmartStack"] > * { flex: none; min-height: 70px; padding: 10px 12px; border-radius: 22px; background: #222223; }
+.mkd-scope .mkd-frame[data-device] .mkd-vstack[data-el="SmartStack"] > .mkd-card[data-el="Complication"][data-variant="rectangular"] { background: #222223; }

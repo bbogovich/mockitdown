@@ -1854,3 +1854,89 @@
 .mkd-pack-swiftui .mkd-frame:is([data-chrome="macos"], [data-chrome="ipados"]) .mkd-navbar__leading:has(> .mkd-button) { justify-self: start; }
 /* the collapsed split view paints the phone in the grouped background, status bar and home indicator included */
 .mkd-pack-swiftui .mkd-frame[data-device^="phone"]:has(> .mkd-screen > .mkd-split) { --mkd-bg: var(--mkd-grouped-bg); }
+
+/* ---------- watchOS: the watch form (R-DEV-011.C5) ----------
+   On the black display (darkForms: the dark tokens in either appearance): a List's rows as separate rounded
+   platters, a Button as a full-width capsule, a Toggle as a platter with its switch trailing, a Picker as a
+   wheel with its label on its frame (formVariants), a TabView as vertical pages with their indicator beside the Digital
+   Crown, the navigation title under the time (base pack), and text in watchOS's sizes (xLarge, the default
+   of the 46 mm watch). `:not(#mkd-watch)` outweighs the phone's chains of :is() it restyles. */
+.mkd-pack-swiftui .mkd-frame[data-device="watch"] {
+  --sw-row-h: 52px; --sw-row-py: 10px; --sw-row-px: 14px; --sw-inset: 4px; --sw-section-r: 22px; --sw-section-gap: 12px;
+  --sw-glass-btn: 40px; --sw-chevron: 12px; --sw-lead: 26px;
+}
+.mkd-pack-swiftui .mkd-frame[data-device="watch"] > :is(.mkd-screen, .mkd-chrome) {
+  --mkd-bg: #000000; --mkd-grouped-bg: #000000; --mkd-cell-bg: #222223; --mkd-cell-pressed: #3a3a3c;
+  --mkd-font: "SF Compact Text", "SF Compact Display", "SF Compact", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mkd-font-rounded: "SF Compact Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mkd-font-size: 17px; --mkd-line-height: 1.15; --mkd-icon-size: 18px; --mkd-control-h: 50px;
+  --mkd-fs-display: 40px; --mkd-fs-largeTitle: 40px; --mkd-fs-title: 38px; --mkd-fs-title2: 30px; --mkd-fs-title3: 20px;
+  --mkd-fs-headline: 17px; --mkd-fs-body: 17px; --mkd-fs-callout: 16px; --mkd-fs-subheadline: 16px;
+  --mkd-fs-footnote: 14px; --mkd-fs-caption: 16px; --mkd-fs-caption2: 15px; --mkd-fs-overline: 14px;
+  font-family: var(--mkd-font); font-size: var(--mkd-font-size); line-height: var(--mkd-line-height);
+}
+.mkd-pack-swiftui .mkd-frame[data-device="watch"] > .mkd-chrome--status { font-family: var(--mkd-font-rounded); font-size: 16px; }
+/* the title is in the status row: the navigation bar keeps only its buttons */
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-navbar { padding: 0 6px; background: none; border: 0; box-shadow: none; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-navbar__title, .mkd-navbar__large, .mkd-navbar__subtitle) { display: none; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-navbar:not(:has(.mkd-navbar__leading > *, .mkd-navbar__trailing > *)) { display: none; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-navbar__bar { min-height: 0; padding: 0; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-navstack__content { padding-top: 0; }
+/* lists and forms: rows as separate platters, no separators */
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) {
+  gap: 6px; padding: 4px var(--sw-inset) 28px; background: var(--mkd-bg);
+}
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) > :first-child { margin-top: 0; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) > .mkd-section { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) > .mkd-section > .mkd-section__body { display: flex; flex-direction: column; gap: 6px; overflow: visible; border-radius: 0; background: none; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) > .mkd-section > :is(.mkd-section__header, .mkd-section__footer) {
+  padding: 2px 10px; font-size: var(--mkd-fs-footnote); text-transform: none; color: var(--mkd-fg-2);
+}
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form, .mkd-section__body) > :is(.mkd-listitem, .mkd-form__row, .mkd-labeled) {
+  flex: none; min-height: var(--sw-row-h); margin: 0; padding: var(--sw-row-py) var(--sw-row-px); border-radius: var(--sw-section-r); background: var(--mkd-cell-bg);
+}
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-listitem, .mkd-form__row, .mkd-labeled)::after { display: none; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem__subtitle { font-size: var(--mkd-fs-footnote); }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-leading-icon .mkd-icon { width: 20px; height: 20px; }
+/* Button: a full-width capsule; in a row, the row is its platter */
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-button:not([data-variant="plain"], [data-variant="borderless"], [data-variant="link"], [data-icon-only="true"]) {
+  align-self: stretch; justify-content: center; min-height: 50px; height: auto; padding: 0 14px; border-radius: 999px;
+  background: var(--mkd-cell-bg); color: var(--mkd-fg); font-size: var(--mkd-fs-body); font-weight: 400;
+}
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-button:is([data-variant="borderedProminent"], [data-variant="glassProminent"]) { background: var(--mkd-accent); color: var(--mkd-on-accent); box-shadow: none; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-button[data-role="destructive"] { color: var(--mkd-danger); }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap > .mkd-button { min-height: 0; padding: 0; border-radius: 0; background: none; justify-content: flex-start; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap:has(> .mkd-button:not([data-variant="plain"], [data-variant="borderless"], [data-variant="link"])) { justify-content: center; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap:has(> .mkd-button:not([data-variant="plain"], [data-variant="borderless"], [data-variant="link"])) > .mkd-button { justify-content: center; }
+/* Toggle: a platter, its switch trailing */
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-toggle { align-self: stretch; justify-content: space-between; gap: 8px; font-size: var(--mkd-fs-body); }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) :not(.mkd-listitem--wrap, .mkd-form__row) > .mkd-toggle { min-height: var(--sw-row-h); padding: var(--sw-row-py) var(--sw-row-px); border-radius: var(--sw-section-r); background: var(--mkd-cell-bg); }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap > .mkd-toggle { flex: 1 1 auto; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-toggle__track { flex: none; width: 42px; height: 26px; border-radius: 13px; background: var(--mkd-switch-off); }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-switch-on); }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-toggle__thumb { top: 2px; left: 2px; width: 22px; height: 22px; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-toggle[data-on="true"] .mkd-toggle__thumb { left: auto; right: 2px; }
+/* Picker: a wheel framed in green as the Digital Crown's focus, its label a green tag on the frame's top edge */
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel { display: flex; flex-direction: column; align-self: stretch; align-items: stretch; gap: 0; padding: 9px 0 0; font-size: 20px; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__label {
+  position: absolute; z-index: 1; top: 0; left: 50%; transform: translateX(-50%); height: 18px; padding: 0 5px; border-radius: 5px;
+  background: var(--mkd-color-green); color: #000000; font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap;
+}
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__band { left: 0; right: 0; top: auto; bottom: 0; height: 88px; border: 2px solid var(--mkd-color-green); border-radius: 14px; background: none; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__column { min-width: 0; height: 88px; padding: 10px 10px 0; grid-template-rows: 0 24px 30px 24px 0; align-content: center; overflow: hidden; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__item { font-size: 15px; color: var(--mkd-fg-3); transform: none; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__item:is([data-offset="-2"], [data-offset="2"]) { visibility: hidden; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__item[aria-selected="true"] { font-size: 22px; font-weight: 600; color: var(--mkd-fg); }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list, .mkd-form, .mkd-section__body) > .mkd-listitem--wrap:has(> .mkd-wheel) { padding: 0; background: none; }
+/* TabView: vertical pages, the page indicator beside the Digital Crown */
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs { position: relative; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__bar {
+  position: absolute; z-index: 5; top: 18px; right: 5px; bottom: auto; left: auto; transform: none; display: flex; flex-direction: column;
+  width: auto; height: auto; margin: 0; padding: 0; gap: 4px; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none;
+}
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__bar > .mkd-tabs__tab {
+  flex: none; width: 5px; height: 5px; min-width: 0; padding: 0; border-radius: 50%; background: var(--mkd-fg-3); font-size: 0;
+}
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__bar > .mkd-tabs__tab[aria-selected="true"] { height: 12px; border-radius: 3px; background: var(--mkd-fg); }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__bar > .mkd-tabs__tab > * { display: none; }
+.mkd-pack-swiftui .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__panel { padding: 0 14px 0 4px; }

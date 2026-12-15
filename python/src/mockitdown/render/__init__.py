@@ -44,7 +44,8 @@ def _resolve_device(screen: Screen, opts: RenderOptions, diags: Diagnostics) -> 
         return device, (opts.width, opts.height)
     size = screen.pack.sizes.get(device) or DEVICES.get(device)
     if size is None:
-        diags.warning(f"unknown device {device!r}; using desktop (known: {', '.join([*DEVICES, 'fit'])})",
+        # The known forms are the pack's (R-DEV-002.C2, R-DEV-011.C11): the default sizes, its own, then fit.
+        diags.warning(f"unknown device {device!r}; using desktop (known: {', '.join([*screen.pack.forms(), 'fit'])})",
                       None, "device")
         device = "desktop"
         size = screen.pack.sizes.get(device) or DEVICES[device]
@@ -74,6 +75,26 @@ def titlebar_mode(views: list[View], renderer: Renderer) -> str:
     if renderer._find_mod([root], "navigationTitle") is not None or renderer._find_mod([root], "toolbar") is not None:
         return "toolbar"
     return ""
+
+
+def watch_title(views: list[View], renderer: Renderer) -> str:
+    """The navigation title watchOS chrome draws under the time (R-DEV-011.C2): the root
+    NavigationStack's, or that of the first page of a root TabView; "" when there is none."""
+    v = views[0] if views else None
+    while v is not None and v.role in ("tabs", "tab"):
+        v = v.children[0] if v.children else None
+    if v is None:
+        return ""
+    if v.role == "navstack":
+        holder = renderer._find_mod(v.children, "navigationTitle")
+        if holder is None:
+            return renderer.content(v.attr("title")) if v.attr("title") else ""
+    else:
+        holder = renderer._find_mod([v], "navigationTitle")
+    if holder is None:
+        return ""
+    m = holder.mod("navigationTitle")
+    return renderer.content(m.arg()) if m.args else renderer.views(m.content or [])
 
 
 def _title_toolbar(views: list[View], renderer: Renderer) -> tuple[str, str, str]:
@@ -128,6 +149,7 @@ def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags
         menubar = False
 
     renderer.anchor_prefix = anchor_prefix(pack.id, source)
+    renderer.device = device
     mode = titlebar_mode(screen.views, renderer) if chrome == "macos" else ""
     if mode:
         window_attr += f' data-titlebar="{mode}"'
@@ -140,6 +162,8 @@ def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags
         app = opts.app or (_text(screen.meta.get("app")) if screen.meta.get("app") else "") or title or "App"
         bar = menubar_mod.render(screen.views, renderer, app, menu_title, diags)
     toolbar = _title_toolbar(screen.views, renderer) if mode == "toolbar" else None
+    if chrome == "watchos":
+        toolbar = (watch_title(screen.views, renderer), "", "")
     body = renderer.views(screen.views)
     overlays = "".join(renderer.overlays)
     screen_html = f'<div class="mkd-screen">{body}{overlays}</div>'

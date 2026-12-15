@@ -102,6 +102,25 @@ def platform_cases() -> list[Case]:
              next(e for e in reference("swiftui")["elements"] if e["name"] == "Form")["sample"],
              {**sw, "device": "desktop"}),
         *menubar_cases(split),
+        *watch_cases(),
+    ]
+
+
+def watch_cases() -> list[Case]:
+    """SwiftUI's watch form (R-DEV-011.C1, C2, C5): watchOS chrome, the root's title in the status row, a Picker
+    drawn as a wheel under its label (formVariants), the case and the Digital Crown."""
+    sw = {"pack": "swiftui", "device": "watch"}
+    stack = ('NavigationStack { List { Toggle("Wi-Fi", isOn: true)\n'
+             '  Picker("Size", selection: "M") { Text("S"); Text("M"); Text("L") }\n'
+             '  Button("Start") {} }.navigationTitle("Timer") }')
+    tabs = ('TabView { Tab("Now", systemImage: "heart") { NavigationStack { Text("72 BPM").navigationTitle("Heart") } }\n'
+            '  Tab("Week", systemImage: "calendar") { Text("Week") } }.tabViewStyle(.verticalPage)')
+    return [
+        Case("device-swiftui-watch", "the watch form: watchOS chrome with the title, the Picker a wheel", stack, sw),
+        Case("chrome-swiftui-watch-tabs", "a root TabView on the watch: its first page's title in the status row",
+             tabs, {**sw, "appearance": "both"}),
+        Case("chrome-swiftui-watch-face", "a WatchFace on the watch", next(
+            e for e in reference("swiftui")["elements"] if e["name"] == "WatchFace")["sample"], sw),
     ]
 
 

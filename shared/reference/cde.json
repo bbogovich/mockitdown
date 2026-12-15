@@ -10,6 +10,56 @@
  ],
  "device": "desktop",
  "chrome": "window",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    640,
+    480
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    800,
+    600
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    1152,
+    900
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "wide",
+   "size": [
+    1280,
+    1024
+   ],
+   "chrome": "window"
+  }
+ ],
  "group": "Retro",
  "trademarks": "Sun, Sun Microsystems, Solaris and the Solaris logo are trademarks of Oracle and/or its affiliates.",
  "elements": [

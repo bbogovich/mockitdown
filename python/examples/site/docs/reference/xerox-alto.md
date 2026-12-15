@@ -4,6 +4,8 @@
 
 **Imitates:** Xerox Alto (1973): the Executive, Neptune, Bravo and Smalltalk-76, 1-bit Alto, Executive/11 · **Pack id:** `xerox-alto` · **Selected by:** `pack="xerox-alto"`, `import XeroxAlto`, `import Alto`, `import Bravo`, `import Neptune` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (606 × 808, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (606 × 808, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (606 × 808, none chrome), `wide` (606 × 808, none chrome), `window` (606 × 404, none chrome), `fit`
+
 24 own elements, plus 133 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

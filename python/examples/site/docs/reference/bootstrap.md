@@ -4,6 +4,8 @@
 
 **Imitates:** Bootstrap 5.3 (as used directly or through React-Bootstrap / ng-bootstrap), default theme 5.3 · **Pack id:** `bootstrap` · **Selected by:** `pack="bootstrap"`, `import Bootstrap`, `import ReactBootstrap` · **Default device:** desktop (browser chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, browser chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1280 × 800, browser chrome), `wide` (1440 × 900, browser chrome), `fit`
+
 85 own elements, plus 117 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

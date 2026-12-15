@@ -77,6 +77,36 @@
 .mkd-frame .mkd-chrome__address .mkd-icon { width: 12px; height: 12px; }
 .mkd-frame .mkd-chrome__menu { opacity: .7; }
 
+/* watchOS (R-DEV-011.C2): the black display with its rounded corners holds the status corner (the time at the
+   top trailing corner, the navigation title under it in the accent colour, as watchOS 26 draws them) inside the
+   watch size; the case (a box-shadow), the Digital Crown and the
+   side button lie outside it (R-DEV-001.C4). The frame lets them show (overflow visible) and its screen, the
+   display's whole shape, clips the content instead, the status row standing over its top as watchOS's does; the
+   frame unit leaves room for the case and its margin holds it. */
+.mkd-frame:where([data-chrome="watchos"]) {
+  --u: min(1px, calc(100cqw / (var(--mkd-w, 208) + 64)));
+  margin: 22px 36px 22px 28px; border: 0; border-radius: 46px; overflow: visible;
+  background: #000; color: #fff;
+  box-shadow: 0 0 0 7px #000, 0 0 0 17px #2e2e31, 0 0 0 18px #505055, 0 16px 36px 18px rgb(0 0 0 / .2);
+}
+.mkd-frame:where([data-chrome="watchos"]) > .mkd-screen { border-radius: 46px; padding-top: 34px; }
+.mkd-frame:where([data-chrome="watchos"]):has(> .mkd-chrome--status .mkd-chrome__title:not(:empty)) > .mkd-screen { padding-top: 52px; }
+.mkd-frame .mkd-chrome--status:where([data-chrome="watchos"]) {
+  position: absolute; z-index: 20; top: 0; left: 0; right: 0; height: auto; flex-direction: column-reverse; align-items: flex-end;
+  justify-content: flex-end; padding: 10px 22px 0 60px; gap: 0; background: none; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.15;
+}
+.mkd-frame .mkd-chrome--status:where([data-chrome="watchos"]) .mkd-chrome__title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mkd-accent); }
+.mkd-frame .mkd-chrome--status:where([data-chrome="watchos"]) .mkd-chrome__title:empty { display: none; }
+.mkd-frame .mkd-chrome--status:where([data-chrome="watchos"]) .mkd-chrome__time { flex: none; font-variant-numeric: tabular-nums; }
+.mkd-frame .mkd-chrome--case { position: absolute; inset: 0; display: block; pointer-events: none; }
+.mkd-frame .mkd-chrome--case .mkd-chrome__crown {
+  position: absolute; left: calc(100% + 16px); top: 50px; width: 11px; height: 40px; border-radius: 3px 5px 5px 3px;
+  background: repeating-linear-gradient(180deg, #67676d 0 2px, #3c3c40 2px 4px); box-shadow: inset -1px 0 0 rgb(255 255 255 / .18);
+}
+.mkd-frame .mkd-chrome--case .mkd-chrome__button {
+  position: absolute; left: calc(100% + 17px); top: 120px; width: 5px; height: 52px; border-radius: 0 3px 3px 0; background: #3c3c40;
+}
+
 /* macOS title bar meeting the root view (R-DEV-010.C2). unified: the root draws the toolbar row (a navigation
    bar, a split view, a sidebar) and the traffic lights float over its leading end; toolbar: the title bar is
    the toolbar row, the root's title leading after the lights and its items trailing. */

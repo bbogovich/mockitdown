@@ -1,0 +1,86 @@
+// R-DEV-011 (TC-1.1, TC-1.2, TC-1.3, TC-1.4 markup) in the TypeScript variant: the swiftui pack's watch,
+// vision and tv forms with their sizes and chrome kinds, the forms offered by the designer taken from the pack,
+// the watch's own elements, the Picker drawn as a wheel on the watch and the watch dark in both appearances.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { DesignSession, inspect, newDesign, setOption } from "mockitdown/design";
+import { readFileSync } from "node:fs";
+import { REPO, setup } from "./helpers.js";
+
+const core = setup();
+const FORMS: Record<string, [number, number, string]> = {
+  watch: [208, 248, "watchos"], vision: [1280, 720, "visionos"], tv: [1920, 1080, "tvos"],
+};
+const PROBE = 'NavigationStack {\n  List {\n    Toggle("Wi-Fi", isOn: true)\n'
+  + '    Picker("Size", selection: "M") { Text("S"); Text("M"); Text("L") }\n'
+  + '    Button("Start") {}\n  }\n  .navigationTitle("Timer")\n}';
+
+const frameTag = (html: string): string => /<div class="mkd-frame"[^>]*>/.exec(html)![0];
+const messages = (r: { diagnostics: readonly { toString(): string }[] }): string[] => r.diagnostics.map((d) => String(d));
+
+test("TC-1.1: swiftui resolves watch, vision and tv to their sizes and chrome kinds (C1)", () => {
+  const pack = core.registry.get("swiftui");
+  for (const [form, [w, h, chrome]] of Object.entries(FORMS)) {
+    assert.deepEqual(pack.sizes.get(form), [w, h]);
+    assert.equal(pack.chromeFor(form), chrome);
+    const r = core.render('Text("x")', { pack: "swiftui", device: form });
+    const tag = frameTag(r.html);
+    assert.match(tag, new RegExp(`data-device="${form}" data-chrome="${chrome}"`));
+    assert.match(tag, new RegExp(`--mkd-w:${w};--mkd-h:${h}`));
+    assert.deepEqual(messages(r), []);
+  }
+  assert.deepEqual(pack.forms(), ["phone", "phone-landscape", "tablet", "tablet-portrait", "desktop", "wide", "watch", "vision", "tv"]);
+});
+
+test("TC-1.1: a pack without them warns as R-DEV-002.C2 says; swiftui lists its own forms", () => {
+  for (const form of Object.keys(FORMS)) {
+    const r = core.render('Text("x")', { pack: "mui", device: form });
+    assert.deepEqual(messages(r), [`warning [device] at ?: unknown device '${form}'; using desktop `
+      + "(known: phone, phone-landscape, tablet, tablet-portrait, desktop, wide, fit)"]);
+  }
+  const r = core.render('Text("x")', { pack: "swiftui", device: "toaster" });
+  assert.match(messages(r)[0]!, /\(known: phone, phone-landscape, tablet, tablet-portrait, desktop, wide, watch, vision, tv, fit\)/);
+});
+
+test("TC-1.2: the designer offers the pack's forms, watch only for swiftui (C11)", () => {
+  const d = newDesign("Forms");
+  d.mockups.push({ name: "Watch", x: 0, y: 0, code: 'Text("x")', options: { pack: "swiftui" } });
+  d.mockups.push({ name: "Web", x: 400, y: 0, code: 'Text("x")', options: { pack: "mui" } });
+  const s = new DesignSession(d, {});
+  s.setActive("Watch");
+  const device = (pack?: string) => inspect(s, pack).options.find((f) => f.key === "option:device")!;
+  assert.deepEqual(device().choices, ["", "phone", "phone-landscape", "tablet", "tablet-portrait", "desktop", "wide", "watch", "vision", "tv", "fit"]);
+  assert.deepEqual(setOption(s, "device", "watch"), { ok: true });
+  assert.deepEqual(s.mockup("Watch")!.options, { pack: "swiftui", device: "watch" });
+  // the pack the mockup renders in, when the caller knows it (an `import SwiftUI` without a pack option)
+  assert.ok(device("swiftui").choices!.includes("vision"));
+  s.setActive("Web");
+  assert.ok(!device().choices!.includes("watch"));
+  assert.equal(setOption(s, "device", "watch").ok, false);
+});
+
+test("TC-1.3: WatchFace, Complication and SmartStack render their samples in every form (C8)", () => {
+  const pack = core.registry.get("swiftui");
+  const raw = JSON.parse(readFileSync(`${REPO}shared/packs/swiftui/pack.json`, "utf8")) as { elements: Record<string, { sample?: string }> };
+  for (const name of ["WatchFace", "Complication", "SmartStack"]) {
+    const sample = raw.elements[name]!.sample!;
+    assert.ok(sample, name);
+    assert.ok(pack.element(name), name);
+    for (const form of [...pack.forms(), "fit"]) {
+      assert.deepEqual(messages(core.render(`import SwiftUI\n${sample}`, { device: form })), [], `${name} at ${form}`);
+    }
+  }
+  assert.deepEqual([...pack.element("Complication")!.variants], ["circular", "rectangular", "corner", "inline"]);
+});
+
+test("TC-1.4 (markup): the watch's chrome, the Picker as a wheel, the watch dark in both appearances (C2, C5)", () => {
+  const watch = core.render(PROBE, { pack: "swiftui", device: "watch" }).html;
+  assert.match(watch, /<span class="mkd-chrome__title">Timer<\/span><span class="mkd-chrome__time">10:09<\/span>/);
+  assert.match(watch, /mkd-chrome--case" data-chrome="watchos" aria-hidden="true"><span class="mkd-chrome__crown">/);
+  assert.match(watch, /<div class="mkd-wheel" data-el="Picker" data-variant="wheel" role="listbox"><span class="mkd-wheel__label">Size<\/span>/);
+  const phone = core.render(PROBE, { pack: "swiftui", device: "phone" }).html;
+  assert.ok(!phone.includes("mkd-wheel"));
+  const css = core.stylesheet(["swiftui"], { minify: false });
+  assert.match(css, /\.mkd-pack-swiftui \.mkd-frame\[data-device="watch"\]\{color-scheme:dark;[^}]*--mkd-bg:#000000;/);
+  assert.ok(!core.stylesheet(["mui"], { minify: false }).includes('[data-device="watch"]{color-scheme'));
+});

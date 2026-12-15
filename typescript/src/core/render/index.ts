@@ -40,7 +40,8 @@ function resolveDevice(screen: Screen, opts: RenderOptions, diags: Diagnostics):
   if (opts.width && opts.height) return [device, [opts.width, opts.height]];
   let size = screen.pack.sizes.get(device) ?? DEVICES.get(device) ?? null;
   if (size === null) {
-    diags.warning(`unknown device ${strRepr(device)}; using desktop (known: ${[...DEVICES.keys(), "fit"].join(", ")})`, null, "device");
+    // The known forms are the pack's (R-DEV-002.C2, R-DEV-011.C11): the default sizes, its own, then fit.
+    diags.warning(`unknown device ${strRepr(device)}; using desktop (known: ${[...screen.pack.forms(), "fit"].join(", ")})`, null, "device");
     device = "desktop";
     size = screen.pack.sizes.get(device) ?? DEVICES.get(device)!;
   }
@@ -75,6 +76,24 @@ export function titlebarMode(views: readonly View[], renderer: Renderer): string
   }
   if (renderer.findMod([root], "navigationTitle") !== null || renderer.findMod([root], "toolbar") !== null) return "toolbar";
   return "";
+}
+
+/**
+ * The navigation title watchOS chrome draws under the time (R-DEV-011.C2): the root NavigationStack's,
+ * or that of the first page of a root TabView; "" when there is none.
+ */
+export function watchTitle(views: readonly View[], renderer: Renderer): string {
+  let v: View | null = views.length ? views[0] : null;
+  while (v !== null && (v.role === "tabs" || v.role === "tab")) v = v.children.length ? v.children[0] : null;
+  if (v === null) return "";
+  let holder: View | null;
+  if (v.role === "navstack") {
+    holder = renderer.findMod(v.children, "navigationTitle");
+    if (holder === null) return pyBool(v.attr(["title"])) ? renderer.content(v.attr(["title"])) : "";
+  } else holder = renderer.findMod([v], "navigationTitle");
+  if (holder === null) return "";
+  const m = holder.mod("navigationTitle")!;
+  return m.args.length ? renderer.content(m.arg()) : renderer.views(m.content ?? []);
 }
 
 /** The root's navigation title and its leading and trailing toolbar items, rendered for the title bar. */
@@ -132,6 +151,7 @@ export function renderScreen(screen: Screen, renderer: Renderer, opts: RenderOpt
   }
 
   renderer.anchorPrefix = anchorPrefix(pack.id, source);
+  renderer.device = device;
   const mode = chromeKind === "macos" ? titlebarMode(screen.views, renderer) : "";
   if (mode) windowAttr += ` data-titlebar="${mode}"`;
   if (menubar) windowAttr += ' data-menubar="true"';
@@ -143,7 +163,8 @@ export function renderScreen(screen: Screen, renderer: Renderer, opts: RenderOpt
     const app = opts.app || (pyBool(appMeta) ? metaText(appMeta) : "") || title || "App";
     bar = menubarMod.render(screen.views, renderer, app, menuTitle, diags);
   }
-  const toolbar = mode === "toolbar" ? titleToolbar(screen.views, renderer) : null;
+  let toolbar: readonly [string, string, string] | null = mode === "toolbar" ? titleToolbar(screen.views, renderer) : null;
+  if (chromeKind === "watchos") toolbar = [watchTitle(screen.views, renderer), "", ""];
   const body = renderer.views(screen.views);
   const overlays = renderer.overlays.join("");
   const screenHtml = `<div class="mkd-screen">${body}${overlays}</div>`;

@@ -1,0 +1,2 @@
+// chrome visionos
+VStack { Text("Window content"); Button("OK") }

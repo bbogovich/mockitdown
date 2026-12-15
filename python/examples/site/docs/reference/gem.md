@@ -4,6 +4,8 @@
 
 **Imitates:** Atari ST GEM Desktop, TOS 1.0–1.04 (1985–1989), medium resolution 640 × 200 in four colours / monochrome high resolution TOS 1.04 · **Pack id:** `gem` · **Selected by:** `pack="gem"`, `import GEM`, `import AtariST`, `import TOS`, `import GEMDesktop` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (640 × 400, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (640 × 400, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (640 × 400, none chrome), `wide` (640 × 400, none chrome), `window` (480 × 300, window chrome), `fit`
+
 20 own elements, plus 130 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

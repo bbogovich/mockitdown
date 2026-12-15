@@ -1,5 +1,6 @@
-// swiftui own elements: Row, SceneView, ScrollView, ScrollViewReader, Section, SectorMark, SecureField, SettingsLink, ShareLink, Sheet, SignInWithAppleButton, Slider
+// swiftui own elements: RenameButton, Row, SceneView, ScrollView, ScrollViewReader, Section, SectorMark, SecureField, SettingsLink, ShareLink, Sheet, SignInWithAppleButton
 VStack(alignment: .leading, spacing: 12) {
+  RenameButton()
   Row("Title")
   SceneView("Label").frame(width: 160, height: 96)
   ScrollView() { Text("Content"); Button("Action") }
@@ -14,6 +15,5 @@ VStack(alignment: .leading, spacing: 12) {
   DatePicker("Starts", selection: "2026-11-23")
 }
   SignInWithAppleButton()
-  Slider()
 }
 .padding()

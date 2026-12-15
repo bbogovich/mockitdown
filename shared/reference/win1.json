@@ -11,6 +11,56 @@
  ],
  "device": "desktop",
  "chrome": "window",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    640,
+    200
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    640,
+    350
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    640,
+    350
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "wide",
+   "size": [
+    800,
+    480
+   ],
+   "chrome": "window"
+  }
+ ],
  "group": "Retro",
  "trademarks": null,
  "elements": [

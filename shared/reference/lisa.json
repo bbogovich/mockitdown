@@ -9,6 +9,72 @@
  ],
  "device": "desktop",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    720,
+    364
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    720,
+    364
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    720,
+    364
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    720,
+    364
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "window",
+   "size": [
+    560,
+    300
+   ],
+   "chrome": "window"
+  },
+  {
+   "name": "dialog",
+   "size": [
+    440,
+    170
+   ],
+   "chrome": "none"
+  }
+ ],
  "group": "Retro",
  "trademarks": "Apple, the Apple logo, Lisa, LisaWrite, LisaCalc, LisaDraw, LisaGraph, LisaList, LisaProject and ProFile are trademarks of Apple Inc.",
  "elements": [

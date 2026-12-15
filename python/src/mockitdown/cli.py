@@ -22,6 +22,7 @@ from .api import render, stylesheet
 from .diagnostics import MockitdownError, Severity
 from .options import APPEARANCES, RenderOptions
 from .packs import registry
+from .render.chrome import CHROME_KINDS
 from .render.html import esc
 
 
@@ -55,14 +56,30 @@ def _import_map(values: list[str]) -> dict[str, list[str]]:
     return out
 
 
+def _device_help() -> str:
+    """The device forms, taken from the packs (R-DEV-011.C11): the default ones, fit, then each pack's own."""
+    from .options import DEVICES
+    reg = registry(())
+    own: list[str] = []
+    for pid in reg.ids():
+        try:
+            p = reg.get(pid)
+        except (MockitdownError, ValueError, OSError):
+            continue
+        extra = [f for f in p.forms() if f not in DEVICES]
+        if extra and not p.hidden:
+            own.append(f"{pid}: {', '.join(extra)}")
+    return " | ".join([*DEVICES, "fit"]) + (f"; a pack's own forms ({'; '.join(own)})" if own else "")
+
+
 def _common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--pack", help="pack id (overrides the source's import)")
     p.add_argument("--default-pack", default="base", help="pack when the source names none")
-    p.add_argument("--device", help="phone | tablet | desktop | wide | fit | …")
+    p.add_argument("--device", help=_device_help())
     p.add_argument("--appearance", choices=APPEARANCES)
     p.add_argument("--width", type=int)
     p.add_argument("--height", type=int)
-    p.add_argument("--chrome", help="auto | none | ios | ipados | macos | windows | android | browser")
+    p.add_argument("--chrome", help="auto | " + " | ".join(CHROME_KINDS))
     p.add_argument("--title")
     p.add_argument("--windowed", action="store_true", default=None,
                    help="draw the app as an iPadOS window over a wallpaper (ipados chrome)")
@@ -141,7 +158,7 @@ def cmd_packs(a: argparse.Namespace) -> int:
         if p.hidden and not a.all:
             continue
         rows.append({"id": p.id, "name": p.name, "framework": p.framework, "version": p.version,
-                     "modules": list(p.modules), "device": p.device, "elements": len(p.elements),
+                     "modules": list(p.modules), "device": p.device, "devices": p.forms(), "elements": len(p.elements),
                      "own_elements": list(p.own_elements)})
     if a.json:
         print(json.dumps(rows, indent=2))

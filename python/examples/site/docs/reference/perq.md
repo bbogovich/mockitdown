@@ -4,6 +4,8 @@
 
 **Imitates:** Three Rivers (ICL) PERQ (1980): the PERQ Operating System, its command screen, DP, Pepper and the Font Editor, 1-bit POS F.1 · **Pack id:** `perq` · **Selected by:** `pack="perq"`, `import PERQ`, `import POS` · **Default device:** desktop (none chrome)
 
+**Device forms:** `phone` (768 × 1024, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (768 × 1024, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (768 × 1024, none chrome), `wide` (768 × 1024, none chrome), `window` (768 × 512, none chrome), `fit`
+
 32 own elements, plus 133 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

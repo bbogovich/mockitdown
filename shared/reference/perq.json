@@ -9,6 +9,64 @@
  ],
  "device": "desktop",
  "chrome": "none",
+ "devices": [
+  {
+   "name": "phone",
+   "size": [
+    768,
+    1024
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "phone-landscape",
+   "size": [
+    852,
+    393
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet",
+   "size": [
+    768,
+    1024
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "tablet-portrait",
+   "size": [
+    820,
+    1180
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "desktop",
+   "size": [
+    768,
+    1024
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "wide",
+   "size": [
+    768,
+    1024
+   ],
+   "chrome": "none"
+  },
+  {
+   "name": "window",
+   "size": [
+    768,
+    512
+   ],
+   "chrome": "none"
+  }
+ ],
  "group": "Retro",
  "trademarks": "PERQ was a trademark of Three Rivers Computer Corporation, later PERQ Systems Corporation.",
  "elements": [

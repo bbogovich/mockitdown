@@ -274,7 +274,7 @@ the extension options and the block's `@Screen(…)`; the web components take th
 | Attribute | Meaning | Specified in |
 |---|---|---|
 | `pack` | The pack to draw the block in (overrides `import <Module>`, `@Screen(pack:)` and `default_pack`) | [R-PACK-005](https://bbogovich.github.io/mockitdown/specification/packs/format/#r-pack-005-pack-selection) |
-| `device` | The frame: `phone`, `phone-landscape`, `tablet`, `tablet-portrait`, `desktop`, `wide`, `fit` (as large as the content), or a form of the pack | [R-DEV-001](https://bbogovich.github.io/mockitdown/specification/rendering/appearance-devices/#r-dev-001-device-forms-and-sizes) |
+| `device` | The frame: `phone`, `phone-landscape`, `tablet`, `tablet-portrait`, `desktop`, `wide`, `fit` (as large as the content), or a form of the pack, as its [reference page](reference/index.md) lists them (`swiftui`: `watch`, `vision`, `tv`) | [R-DEV-001](https://bbogovich.github.io/mockitdown/specification/rendering/appearance-devices/#r-dev-001-device-forms-and-sizes) |
 | `appearance` | `light`, `dark`, `auto` or `both` | [R-APP-001](https://bbogovich.github.io/mockitdown/specification/rendering/appearance-devices/#r-app-001-appearance-selection) |
 | `width` | The frame's width in points, instead of the device's | [R-DEV-001](https://bbogovich.github.io/mockitdown/specification/rendering/appearance-devices/#r-dev-001-device-forms-and-sizes) |
 | `height` | The frame's height in points, instead of the device's | [R-DEV-001](https://bbogovich.github.io/mockitdown/specification/rendering/appearance-devices/#r-dev-001-device-forms-and-sizes) |

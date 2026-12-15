@@ -4,6 +4,8 @@
 
 **Imitates:** BlackBerry OS 5.0 on the BlackBerry Bold 9700 (Research In Motion, 2009): the Home screen with its banner, dock and application grid, lists in the blue focus highlight, the BlackBerry menu and dialogs in the Precision theme on the 480 × 360 screen BlackBerry OS 5.0 · **Pack id:** `blackberry` · **Selected by:** `pack="blackberry"`, `import BlackBerry`, `import BlackBerryOS`, `import RIM` · **Default device:** phone (none chrome)
 
+**Device forms:** `phone` (480 × 360, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (480 × 360, none chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (480 × 360, none chrome), `wide` (480 × 360, none chrome), `fit`
+
 22 own elements, plus 131 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

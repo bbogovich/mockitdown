@@ -4,6 +4,8 @@
 
 **Imitates:** Qt 6 Widgets · Fusion style (cross-platform default palette) Qt 6.8 · **Pack id:** `qt` · **Selected by:** `pack="qt"`, `import Qt`, `import QtWidgets`, `import Qt6`, `import PySide`, `import PyQt` · **Default device:** desktop (windows chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, windows chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1280 × 800, windows chrome), `wide` (1440 × 900, windows chrome), `fit`
+
 76 own elements, plus 128 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

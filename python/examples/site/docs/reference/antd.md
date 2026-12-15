@@ -4,6 +4,8 @@
 
 **Imitates:** Ant Design (antd) + ProComponents · React, default token theme v5 · **Pack id:** `antd` · **Selected by:** `pack="antd"`, `import Antd`, `import AntDesign`, `import ProComponents` · **Default device:** desktop (browser chrome)
 
+**Device forms:** `phone` (393 × 852, browser chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, browser chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1280 × 800, browser chrome), `wide` (1440 × 900, browser chrome), `fit`
+
 150 own elements, plus 101 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

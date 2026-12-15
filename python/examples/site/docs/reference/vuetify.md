@@ -4,6 +4,8 @@
 
 **Imitates:** Vuetify 3 · Vue 3, default theme (Material Design 2 blueprint) 3.x · **Pack id:** `vuetify` · **Selected by:** `pack="vuetify"`, `import Vuetify`, `import Vue` · **Default device:** desktop (browser chrome)
 
+**Device forms:** `phone` (393 × 852, android chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, browser chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1280 × 800, browser chrome), `wide` (1440 × 900, browser chrome), `fit`
+
 141 own elements, plus 134 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

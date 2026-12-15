@@ -4,6 +4,8 @@
 
 **Imitates:** Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) Mac OS X 10.2 · **Pack id:** `aqua` · **Selected by:** `pack="aqua"`, `import Aqua`, `import MacOSX`, `import Cheetah`, `import Jaguar` · **Default device:** desktop (window chrome)
 
+**Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, window chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (720 × 500, window chrome), `wide` (900 × 620, window chrome), `screen` (1024 × 768, none chrome), `screen-large` (1152 × 864, none chrome), `fit`
+
 78 own elements, plus 116 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

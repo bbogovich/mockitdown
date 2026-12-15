@@ -1,6 +1,6 @@
 # SwiftUI
 
-The `swiftui` pack imitates **SwiftUI on iOS 26, iPadOS 26 and macOS 26** — the Liquid Glass
+The `swiftui` pack imitates **SwiftUI on iOS 26, iPadOS 26 and macOS 26** (and watchOS 26, [below](#apple-watch)) — the Liquid Glass
 generation: the SF Pro type stack with the Dynamic Type sizes (Large Title 34 · Title 28 · Title 2 22 ·
 Title 3 20 · Headline 17 semibold · Body 17 · Callout 16 · Subheadline 15 · Footnote 13 · Caption 12 ·
 Caption 2 11), the system colours (`systemBlue` `#007AFF` / `#0A84FF`, `systemGroupedBackground`
@@ -24,7 +24,7 @@ the Settings app.
 
 The device decides the platform: `phone` (the default) renders iOS, `tablet` renders iPadOS with a
 floating sidebar and a top tab bar, `desktop` renders macOS with 13 pt type, compact controls and a
-glass sidebar. The custom components used below (`SettingsRow`, `SettingsToggle`, `TripRow`,
+glass sidebar, `watch` renders watchOS. The custom components used below (`SettingsRow`, `SettingsToggle`, `TripRow`,
 `MetricCard`, `MailRow`) live in [`mockups/swiftui/components.mockitdown`](https://github.com/bbogovich/mockitdown/blob/main/python/examples/site/docs/mockups/swiftui/components.mockitdown) and are [imported](../components.md#importing-a-component-library) with
 `import "swiftui/components"`.
 
@@ -670,6 +670,56 @@ HomeScreen {
     AppIcon("Photos", systemImage: "apple.photos")
   }
 }
+```
+
+## Apple Watch
+
+The device form `watch` (208 × 248 points, the 46 mm Apple Watch) draws watchOS 26 on the watch's black display in
+both appearances, the case and the Digital Crown around it: the navigation title stands under the time,
+a `List`'s rows are separate platters, a `Button` is a full-width capsule, a `Toggle` a platter with its switch, a
+`Picker` a wheel, a `TabView` vertical pages with their indicator beside the Digital Crown, and the text takes
+watchOS's sizes (Large Title 40 · Title 38 · Title 2 30 · Title 3 20 · Headline 17 semibold · Body 17 · Caption 16 ·
+Caption 2 15 · Footnote 14). `WatchFace`, `Complication` (`.circular`, `.rectangular`, `.corner`, `.inline`) and
+`SmartStack` draw the system's own screens; the gallery shows a watch face too.
+
+```mockitdown source="true" device="watch" title="Outdoor Run" appearance="both"
+// A workout app on Apple Watch (watchOS 26): the elapsed time large in yellow, then the heart rate, the energy,
+// the distance and the pace, one of the workout's pages (the indicator beside the Digital Crown). The title
+// stands under the time, in the accent colour.
+import SwiftUI
+
+TabView {
+  Tab("Metrics", systemImage: "figure.run") {
+    NavigationStack {
+      VStack(alignment: .leading, spacing: 2) {
+        Text("0:24:07.15").font(.system(size: 30)).bold().foregroundStyle(.yellow)
+        HStack(spacing: 4) {
+          Text("142").font(.title3).bold()
+          Image(systemName: "heart.fill").foregroundStyle(.red)
+          Text("BPM").font(.caption2).foregroundStyle(.secondary)
+        }
+        HStack(spacing: 4) {
+          Text("236").font(.title3).bold()
+          Text("ACTIVE CAL").font(.caption2).foregroundStyle(.secondary)
+        }
+        HStack(spacing: 4) {
+          Text("4.21").font(.title3).bold()
+          Text("KM").font(.caption2).foregroundStyle(.secondary)
+        }
+        HStack(spacing: 4) {
+          Text("5'44\"").font(.title3).bold()
+          Text("/KM AVG").font(.caption2).foregroundStyle(.secondary)
+        }
+        Spacer()
+      }
+      .padding(.horizontal, 12)
+      .navigationTitle("Outdoor Run")
+    }
+  }
+  Tab("Controls", systemImage: "pause") { Text("Pause") }
+  Tab("Now Playing", systemImage: "music.note") { Text("Now Playing") }
+}
+.tabViewStyle(.verticalPage)
 ```
 
 ## Sign in

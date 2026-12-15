@@ -4,6 +4,8 @@
 
 **Imitates:** Microsoft Windows 1.01–1.04 (1985–87), tiled windows, EGA 16 colours, default colour scheme / CGA monochrome Windows 1.03 · **Pack id:** `win1` · **Selected by:** `pack="win1"`, `import Windows1`, `import Win1`, `import Windows101`, `import MSDOSExecutive1` · **Default device:** desktop (window chrome)
 
+**Device forms:** `phone` (640 × 200, window chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (640 × 350, window chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (640 × 350, window chrome), `wide` (800 × 480, window chrome), `fit`
+
 53 own elements, plus 130 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

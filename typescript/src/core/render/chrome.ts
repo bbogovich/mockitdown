@@ -7,7 +7,7 @@ import { iconSvg } from "../icons.js";
 import { esc } from "./util.js";
 
 export const CHROME_KINDS = ["none", "ios", "ipados", "macos", "windows", "android", "browser", "gnome", "kde", "win31",
-  "window"] as const;
+  "window", "watchos", "visionos", "tvos"] as const;
 
 const LIGHTS = '<span class="mkd-chrome__lights"><i data-light="close"></i><i data-light="min"></i>'
   + '<i data-light="max"></i></span>';
@@ -48,6 +48,16 @@ export function top(kind: string, title: string, url: string | null,
       }
       return '<div class="mkd-chrome mkd-chrome--titlebar" data-chrome="macos">' + LIGHTS
         + `<span class="mkd-chrome__title">${esc(title)}</span><span class="mkd-chrome__spacer"></span></div>`;
+    case "watchos": {
+      // The watch's status row on the black display (R-DEV-011.C2): the time at the top trailing corner, the
+      // navigation title under it (`toolbar` carries it), as watchOS 26 draws them; then the case and the Digital Crown, drawn outside the screen.
+      const titleHtml = toolbar !== null ? toolbar[0] : "";
+      return '<div class="mkd-chrome mkd-chrome--status" data-chrome="watchos">'
+        + `<span class="mkd-chrome__title">${titleHtml}</span>`
+        + '<span class="mkd-chrome__time">10:09</span></div>'
+        + '<div class="mkd-chrome mkd-chrome--case" data-chrome="watchos" aria-hidden="true">'
+        + '<span class="mkd-chrome__crown"></span><span class="mkd-chrome__button"></span></div>';
+    }
     case "windows":
       return '<div class="mkd-chrome mkd-chrome--titlebar" data-chrome="windows"><span class="mkd-chrome__app">'
         + `${i("app")}</span><span class="mkd-chrome__title">${esc(title)}</span>`

@@ -4,6 +4,8 @@
 
 **Imitates:** Xerox 8010 Information System “Star” (1981), 1-bit bitmapped display ViewPoint precursor, Star 1981 · **Pack id:** `xerox-star` · **Selected by:** `pack="xerox-star"`, `import XeroxStar`, `import Star8010`, `import Xerox` · **Default device:** desktop (window chrome)
 
+**Device forms:** `phone` (393 × 852, window chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (800 × 600, window chrome), `tablet-portrait` (820 × 1180, none chrome), `desktop` (1024 × 808, window chrome), `wide` (1024 × 808, window chrome), `fit`
+
 27 own elements, plus 134 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its

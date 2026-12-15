@@ -26,7 +26,8 @@ NavigationStack { /* … */ }        // the views that make up the screen
   `appearance` and the other fence attributes of the same name; a fence attribute overrides it.
 - The **fence attributes** (`title="Inbox"`, `device="phone"`, …) are listed, each with its meaning, in
   [Installation: fence attributes](installation.md#fence-attributes); the most used are `pack`,
-  `device` (`phone`, `phone-landscape`, `tablet`, `tablet-portrait`, `desktop`, `wide`, `fit`),
+  `device` (`phone`, `phone-landscape`, `tablet`, `tablet-portrait`, `desktop`, `wide`, `fit`, and the forms
+  a pack adds, each listed on its [reference page](reference/index.md): `swiftui` adds `watch`, `vision`, `tv`),
   `appearance` (`light`, `dark`, `auto` — follows this site's toggle —, `both`), `title` and `source`
   (show the code under the figure, as on this page).
 
