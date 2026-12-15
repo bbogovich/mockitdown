@@ -84,3 +84,35 @@ test("TC-1.4 (markup): the watch's chrome, the Picker as a wheel, the watch dark
   assert.match(css, /\.mkd-pack-swiftui \.mkd-frame\[data-device="watch"\]\{color-scheme:dark;[^}]*--mkd-bg:#000000;/);
   assert.ok(!core.stylesheet(["mui"], { minify: false }).includes('[data-device="watch"]{color-scheme'));
 });
+
+const VISION = 'TabView {\n  Tab("Library", systemImage: "photo") {\n    NavigationStack {\n      List {\n'
+  + '        Toggle("Wi-Fi", isOn: true)\n        Button("Start") {}\n      }\n      .navigationTitle("Photos")\n'
+  + '      .toolbar {\n        ToolbarItem(placement: .bottomOrnament) { Button("Years") {} }\n      }\n    }\n  }\n'
+  + '  Tab("Albums", systemImage: "rectangle.stack") { Text("Albums") }\n}';
+
+test("TC-1.3: Ornament and VolumeView render their samples in every form (C8)", () => {
+  const pack = core.registry.get("swiftui");
+  const raw = JSON.parse(readFileSync(`${REPO}shared/packs/swiftui/pack.json`, "utf8")) as { elements: Record<string, { sample?: string }> };
+  for (const name of ["Ornament", "VolumeView"]) {
+    const sample = raw.elements[name]!.sample!;
+    assert.ok(sample, name);
+    assert.ok(pack.element(name), name);
+    for (const form of [...pack.forms(), "fit"]) {
+      assert.deepEqual(messages(core.render(`import SwiftUI\n${sample}`, { device: form })), [], `${name} at ${form}`);
+    }
+  }
+  assert.deepEqual([...pack.element("Ornament")!.variants], ["bottom", "top", "leading", "trailing"]);
+});
+
+test("TC-1.4 (markup): visionOS chrome draws the room behind the window and the window bar below it; .bottomOrnament is the bottom toolbar (C3, C6)", () => {
+  const html = core.render(VISION, { pack: "swiftui", device: "vision" }).html;
+  const room = '<div class="mkd-chrome mkd-chrome--room" data-chrome="visionos" aria-hidden="true"></div>';
+  const bar = '<div class="mkd-chrome mkd-chrome--windowbar" data-chrome="visionos" aria-hidden="true">'
+    + '<span class="mkd-chrome__close"></span><span class="mkd-chrome__grabber"></span></div>';
+  assert.ok(html.indexOf(room) >= 0 && html.indexOf(room) < html.indexOf('<div class="mkd-screen">'));
+  assert.ok(html.indexOf(bar) > html.indexOf('<div class="mkd-screen">'));
+  assert.match(html, /<div class="mkd-bottombar"><span class="mkd-button" data-el="Button" role="button"><span class="mkd-button__label">Years<\/span>/);
+  assert.ok(!html.includes("http"));
+  const css = core.stylesheet(["swiftui"], { minify: false });
+  assert.match(css, /\.mkd-pack-swiftui \.mkd-frame\[data-device="vision"\]\{color-scheme:dark;[^}]*--mkd-fg:#ffffff;/);
+});

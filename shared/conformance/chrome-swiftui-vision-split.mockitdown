@@ -1,0 +1,14 @@
+// a split view in a visionOS window: a volume and a trailing ornament
+NavigationSplitView {
+  List {
+    Label("Artists", systemImage: "music.mic")
+    Label("Albums", systemImage: "square.stack").selected(true)
+  }
+  .navigationTitle("Library")
+} detail: {
+  VStack(spacing: 20) {
+    VolumeView("Globe") { Image(systemName: "globe") }
+    Ornament { Button("Play", systemImage: "play.fill") {} }.variant(.trailing)
+  }
+  .navigationTitle("Albums")
+}

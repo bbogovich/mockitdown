@@ -722,6 +722,65 @@ TabView {
 .tabViewStyle(.verticalPage)
 ```
 
+## Apple Vision Pro
+
+The device form `vision` (1280 × 720 points, visionOS's default window) draws a visionOS 26 window of glass over a
+drawn room, the close button and the window bar below it, the text white in both appearances (the room is darker in
+dark appearance). Controls are raised glass (buttons, the selected row) or recessed glass (text fields, a list's
+rows); a `NavigationSplitView`'s sidebar is darker glass; a root `TabView` is the tab bar ornament outside the
+window's leading edge, and the `.bottomBar` or `.bottomOrnament` toolbar an ornament overlapping its bottom edge.
+Text takes visionOS's sizes (Large Title 29 bold · Title 26 · Title 2 22 · Title 3 19 · Body 17). `Ornament`
+(`.bottom`, `.top`, `.leading`, `.trailing`) and `VolumeView` are visionOS's own; with `HomeScreen` and `HomeGrid`
+the window gives way to the Home View, which the gallery shows.
+
+```mockitdown source="true" device="vision" title="Library"
+// A photo library on Apple Vision Pro (visionOS 26): the window of glass over the room, the tab bar as an
+// ornament outside its leading edge, the library's photos in a grid, and the toolbar ornament at its bottom edge
+// choosing Years, Months or All. The photos are drawn shapes.
+import SwiftUI
+
+TabView {
+  Tab("Library", systemImage: "photo.on.rectangle") {
+    NavigationStack {
+      ScrollView {
+        LazyVGrid(columns: 6, spacing: 4) {
+          RoundedRectangle(cornerRadius: 6).fill(.orange).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.teal).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.green).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.indigo).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.yellow).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.cyan).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.pink).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.blue).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.mint).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.brown).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.purple).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.red).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.teal).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.orange).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.gray).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.green).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.indigo).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.yellow).frame(height: 150)
+        }
+        .padding(.horizontal, 28)
+      }
+      .navigationTitle("Library")
+      .toolbar {
+        ToolbarItem(placement: .topBarTrailing) { Button("Select") {} }
+        ToolbarItem(placement: .topBarTrailing) { Button("Search", systemImage: "magnifyingglass") {} }
+        ToolbarItem(placement: .bottomOrnament) {
+          Picker("Show", selection: "All Photos") { Text("Years"); Text("Months"); Text("All Photos") }.pickerStyle(.segmented)
+        }
+      }
+    }
+  }
+  Tab("Collections", systemImage: "rectangle.stack") { Text("Collections") }
+  Tab("Spatial", systemImage: "cube") { Text("Spatial") }
+  Tab("Search", systemImage: "magnifyingglass") { Text("Search") }
+}
+```
+
 ## Sign in
 
 A single-screen sign-in with rounded-border fields, a large prominent button and the Sign in with

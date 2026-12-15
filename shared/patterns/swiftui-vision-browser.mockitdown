@@ -1,0 +1,45 @@
+// A photo library on Apple Vision Pro (visionOS 26): the window of glass over the room, the tab bar as an
+// ornament outside its leading edge, the library's photos in a grid, and the toolbar ornament at its bottom edge
+// choosing Years, Months or All. The photos are drawn shapes.
+import SwiftUI
+
+TabView {
+  Tab("Library", systemImage: "photo.on.rectangle") {
+    NavigationStack {
+      ScrollView {
+        LazyVGrid(columns: 6, spacing: 4) {
+          RoundedRectangle(cornerRadius: 6).fill(.orange).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.teal).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.green).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.indigo).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.yellow).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.cyan).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.pink).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.blue).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.mint).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.brown).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.purple).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.red).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.teal).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.orange).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.gray).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.green).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.indigo).frame(height: 150)
+          RoundedRectangle(cornerRadius: 6).fill(.yellow).frame(height: 150)
+        }
+        .padding(.horizontal, 28)
+      }
+      .navigationTitle("Library")
+      .toolbar {
+        ToolbarItem(placement: .topBarTrailing) { Button("Select") {} }
+        ToolbarItem(placement: .topBarTrailing) { Button("Search", systemImage: "magnifyingglass") {} }
+        ToolbarItem(placement: .bottomOrnament) {
+          Picker("Show", selection: "All Photos") { Text("Years"); Text("Months"); Text("All Photos") }.pickerStyle(.segmented)
+        }
+      }
+    }
+  }
+  Tab("Collections", systemImage: "rectangle.stack") { Text("Collections") }
+  Tab("Spatial", systemImage: "cube") { Text("Spatial") }
+  Tab("Search", systemImage: "magnifyingglass") { Text("Search") }
+}

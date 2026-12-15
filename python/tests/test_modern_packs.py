@@ -283,6 +283,9 @@ class SwiftUISystemTests(RetroPackChecks, unittest.TestCase):
         # The watch form's (R-DEV-011.C10), after the present ones.
         "swiftui-watch-face": ("watch", None, "watchOS: ", ("Apple Watch face",)),
         "swiftui-watch-workout": ("watch", None, "watchOS: ", ("workout",)),
+        # The vision form's (R-DEV-011.C10).
+        "swiftui-vision-browser": ("vision", None, "visionOS: ", ("photo library", "ornament")),
+        "swiftui-vision-home": ("vision", None, "visionOS: ", ("Home View",)),
     }
     #: The windows of the Mac examples from back to front, and the running apps the Dock marks.
     WINDOWS = {"swiftui-mac-desktop": (["Documents"], ["Finder"]),

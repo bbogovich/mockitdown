@@ -1,4 +1,4 @@
-// swiftui own elements: NavigationLink, NavigationSplitView, NavigationStack, NavigationView, OutlineGroup, PasteButton, PhotosPicker, Picker, PointMark, Popover, ProgressView, RealityView
+// swiftui own elements: NavigationLink, NavigationSplitView, NavigationStack, NavigationView, Ornament, OutlineGroup, PasteButton, PhotosPicker, Picker, PointMark, Popover, ProgressView
 VStack(alignment: .leading, spacing: 12) {
   NavigationLink("Title")
   NavigationSplitView {
@@ -12,6 +12,11 @@ VStack(alignment: .leading, spacing: 12) {
 }
   NavigationStack() { Text("Content"); Button("Action") }
   NavigationView() { Text("Content"); Button("Action") }
+  Ornament {
+  Button("Back", systemImage: "backward.fill") {}
+  Button("Play", systemImage: "play.fill") {}
+  Button("Forward", systemImage: "forward.fill") {}
+}
   OutlineGroup("Title") { Text("Content"); Button("Action") }
   PasteButton()
   PhotosPicker()
@@ -19,6 +24,5 @@ VStack(alignment: .leading, spacing: 12) {
   PointMark(values: [3, 5, 2, 6, 4])
   Popover("Filters") { Toggle("Unread only", isOn: true); Toggle("Flagged", isOn: false) }
   ProgressView("Label")
-  RealityView("Label").frame(width: 160, height: 96)
 }
 .padding()

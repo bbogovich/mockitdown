@@ -1,5 +1,6 @@
-// swiftui own elements: Slider, SmartStack, SpriteView, Stepper, Tab, TabSection, TabView, Table, TableColumn, TableRow, Text, TextEditor
+// swiftui own elements: SignInWithAppleButton, Slider, SmartStack, SpriteView, Stepper, Tab, TabSection, TabView, Table, TableColumn, TableRow, Text
 VStack(alignment: .leading, spacing: 12) {
+  SignInWithAppleButton()
   Slider()
   SmartStack {
   Complication("Weather") { Text("Partly cloudy · 18°") }
@@ -24,6 +25,5 @@ VStack(alignment: .leading, spacing: 12) {
   TableColumn("Title")
   TableRow() { Text("Ana Lima"); Text("Active") }
   Text("Content")
-  TextEditor("Text")
 }
 .padding()

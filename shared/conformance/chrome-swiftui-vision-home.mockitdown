@@ -1,0 +1,10 @@
+// the Home View on visionOS: no window, round icons
+TabView {
+  Tab("Apps", systemImage: "square.grid.3x3") {
+    HomeScreen { HomeGrid {
+      AppIcon("Music", systemImage: "apple.music")
+      AppIcon("Photos", systemImage: "apple.photos")
+    } }
+  }
+  Tab("People", systemImage: "person.2.fill") { Text("People") }
+}

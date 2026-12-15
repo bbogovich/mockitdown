@@ -1,7 +1,7 @@
 """watchOS, visionOS and tvOS forms of the swiftui pack (R-DEV-011): TC-1 and TC-2 in the Python variant.
 
-Built in three issues, one per platform; this module holds what all three share (C1, C9, C11) and the watch
-(C2, C5, C8 and C10 for `watch`). The geometry (the content box, the case outside it, platters and the
+Built in three issues, one per platform; this module holds what all three share (C1, C9, C11), the watch
+(C2, C5, C8 and C10 for `watch`) and visionOS (C3, C6, C8 and C10 for `vision`). The geometry (the content box, the case outside it, platters and the
 capsule measured, no overflow) is checked by the browser tests (typescript/tests/browser/devices.spec.mjs),
 the look by TC-M1.
 """
@@ -22,6 +22,7 @@ SHARED = ROOT.parent / "shared"
 PACK = json.loads((SHARED / "packs" / "swiftui" / "pack.json").read_text(encoding="utf-8"))
 FORMS = {"watch": ((208, 248), "watchos"), "vision": ((1280, 720), "visionos"), "tv": ((1920, 1080), "tvos")}
 WATCH_ELEMENTS = ("WatchFace", "Complication", "SmartStack")
+VISION_ELEMENTS = ("Ornament", "VolumeView")
 PROBE = ('NavigationStack {\n  List {\n    Toggle("Wi-Fi", isOn: true)\n'
          '    Picker("Size", selection: "M") { Text("S"); Text("M"); Text("L") }\n'
          '    Button("Start") {}\n    Text("Plain row")\n  }\n  .navigationTitle("Timer")\n}')
@@ -71,7 +72,9 @@ class FormsTests(unittest.TestCase):
     def test_the_corpus_holds_the_forms_cases(self):  # C9, TC-2.2
         cases = {c["name"] for c in json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))["cases"]}
         self.assertLessEqual({"chrome-watchos", "chrome-visionos", "chrome-tvos", "device-swiftui-watch",
-                              "chrome-swiftui-watch-tabs", "chrome-swiftui-watch-face", "diag-unknown-device-pack"}, cases)
+                              "chrome-swiftui-watch-tabs", "chrome-swiftui-watch-face", "diag-unknown-device-pack",
+                              "device-swiftui-vision", "chrome-swiftui-vision-split", "chrome-swiftui-vision-home",
+                              "chrome-swiftui-vision-ornaments"}, cases)
         options = json.loads((SHARED / "conformance" / "device-swiftui-watch.json").read_text(encoding="utf-8"))
         self.assertEqual(options, {"pack": "swiftui", "device": "watch"})
 
@@ -181,7 +184,7 @@ class WatchForm(unittest.TestCase):
         rule = re.search(r'\.mkd-pack-swiftui \.mkd-frame\[data-device="watch"\]\{color-scheme:dark;([^}]*)\}', css)
         self.assertIsNotNone(rule)
         self.assertIn("--mkd-bg:#000000;", rule.group(1))
-        self.assertEqual(registry().get("swiftui").dark_forms, ("watch",))
+        self.assertIn("watch", registry().get("swiftui").dark_forms)
         self.assertNotIn('[data-device="watch"]{color-scheme', stylesheet(["mui"], minify=False))
 
     def test_watch_styles(self):
@@ -201,9 +204,11 @@ class WatchExamples(unittest.TestCase):
     def test_gallery_examples(self):
         index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
         ids = [p["id"] for p in index if "swiftui" in p.get("packs", [])]
-        self.assertEqual(ids[-2:], ["swiftui-watch-face", "swiftui-watch-workout"])
+        at = ids.index("swiftui-watch-face")
+        self.assertEqual(ids[at:at + 2], ["swiftui-watch-face", "swiftui-watch-workout"])
+        self.assertLess(ids.index("swiftui-ipad-desktop"), at)
         for entry in index:
-            if entry["id"] in ids[-2:]:
+            if entry["id"] in ids[at:at + 2]:
                 with self.subTest(example=entry["id"]):
                     self.assertEqual((entry["packs"], entry["device"]), (["swiftui"], "watch"))
                     src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
@@ -215,6 +220,103 @@ class WatchExamples(unittest.TestCase):
         page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui.md").read_text(encoding="utf-8")
         self.assertRegex(page, r'```mockitdown[^\n]*device="watch"')
         self.assertIn("## Apple Watch", page)
+
+
+
+class VisionElements(unittest.TestCase):
+    """TC-1.3, C8: visionOS's own elements, each with a sample rendering without a diagnostic in every form."""
+
+    def test_listed_with_a_sample(self):
+        for name in VISION_ELEMENTS:
+            with self.subTest(element=name):
+                self.assertIn(name, PACK["elements"])
+                self.assertTrue(PACK["elements"][name]["sample"])
+        self.assertEqual(PACK["elements"]["Ornament"]["variants"], ["bottom", "top", "leading", "trailing"])
+
+    def test_samples_render_in_every_form(self):
+        pack = registry().get("swiftui")
+        for name in VISION_ELEMENTS:
+            for form in [*pack.forms(), "fit"]:
+                with self.subTest(element=name, form=form):
+                    self.assertEqual(diags("import SwiftUI\n" + PACK["elements"][name]["sample"], device=form), [])
+        out = html('Ornament { Button("Play", systemImage: "play.fill") {} }', pack="swiftui", device="vision")
+        self.assertIn('<div class="mkd-hstack" data-el="Ornament" data-variant="bottom">', out)
+
+
+VISION_PROBE = ('TabView {\n  Tab("Library", systemImage: "photo") {\n    NavigationStack {\n      List {\n'
+                '        Toggle("Wi-Fi", isOn: true)\n        Button("Start") {}\n        TextField("Search", text: "")\n'
+                '      }\n      .navigationTitle("Photos")\n      .toolbar {\n'
+                '        ToolbarItem(placement: .bottomOrnament) { Button("Years") {} }\n      }\n    }\n  }\n'
+                '  Tab("Albums", systemImage: "rectangle.stack") { Text("Albums") }\n}')
+
+
+class VisionForm(unittest.TestCase):
+    """TC-1.4 and TC-2.1 (markup), C3, C6: visionOS chrome and the shared elements in visionOS's forms."""
+
+    def test_chrome_draws_the_room_and_the_window_bar(self):
+        out = html(VISION_PROBE, pack="swiftui", device="vision")
+        frame = out[out.index('<div class="mkd-frame"'):]
+        room = '<div class="mkd-chrome mkd-chrome--room" data-chrome="visionos" aria-hidden="true"></div>'
+        bar = ('<div class="mkd-chrome mkd-chrome--windowbar" data-chrome="visionos" aria-hidden="true">'
+               '<span class="mkd-chrome__close"></span><span class="mkd-chrome__grabber"></span></div>')
+        self.assertLess(frame.index(room), frame.index('<div class="mkd-screen">'))   # behind the window
+        self.assertGreater(frame.index(bar), frame.index('<div class="mkd-screen">'))  # below it
+        self.assertNotIn("http", out)
+        self.assertNotIn("mkd-chrome--status", out)
+
+    def test_bottom_ornament_is_the_bottom_toolbar(self):
+        out = html(VISION_PROBE, pack="swiftui", device="vision")
+        self.assertRegex(out, r'<div class="mkd-bottombar"><span class="mkd-button" data-el="Button" role="button">'
+                              r'<span class="mkd-button__label">Years</span>')
+        self.assertNotRegex(out, r'mkd-navbar__trailing"><span class="mkd-button"')
+
+    def test_the_window_is_glass_in_both_appearances(self):
+        css = stylesheet(["swiftui"], minify=False)
+        rule = re.search(r'\.mkd-pack-swiftui \.mkd-frame\[data-device="vision"\]\{color-scheme:dark;([^}]*)\}', css)
+        self.assertIsNotNone(rule)
+        self.assertIn("--mkd-fg:#ffffff;", rule.group(1))
+        self.assertEqual(registry().get("swiftui").dark_forms, ("watch", "vision"))
+
+    def test_vision_styles(self):
+        css = (SHARED / "packs" / "swiftui" / "pack.css").read_text(encoding="utf-8")
+        block = css[css.index("visionOS: the vision form (R-DEV-011.C6)"):]
+        for needle in (".mkd-tabs > .mkd-tabs__bar", ".mkd-bottombar", "backdrop-filter", '[data-col="sidebar"]',
+                       ".mkd-textfield", "--mkd-fs-largeTitle: 29px"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, block)
+        base = (SHARED / "packs" / "base" / "pack.css").read_text(encoding="utf-8")
+        for needle in ('.mkd-frame:where([data-chrome="visionos"])', ".mkd-chrome--room", ".mkd-chrome--windowbar"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, base)
+        self.assertNotIn("url(http", base)
+
+
+class VisionExamples(unittest.TestCase):
+    """TC-2.2, C10: the gallery's visionOS examples after the watch's; the example site shows one."""
+
+    def test_gallery_examples(self):
+        index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
+        ids = [p["id"] for p in index if "swiftui" in p.get("packs", [])]
+        at = ids.index("swiftui-vision-browser")
+        self.assertEqual(ids[at:at + 2], ["swiftui-vision-browser", "swiftui-vision-home"])
+        self.assertLess(ids.index("swiftui-watch-workout"), at)
+        for entry in index:
+            if entry["id"] in ids[at:at + 2]:
+                with self.subTest(example=entry["id"]):
+                    self.assertEqual((entry["packs"], entry["device"]), (["swiftui"], "vision"))
+                    src = (SHARED / "patterns" / entry["file"]).read_text(encoding="utf-8")
+                    for appearance in ("light", "dark"):
+                        r = render(src, RenderOptions(pack="swiftui", device="vision", appearance=appearance))
+                        self.assertEqual([str(d) for d in r.diagnostics], [])
+        browser = (SHARED / "patterns" / "swiftui-vision-browser.mockitdown").read_text(encoding="utf-8")
+        self.assertIn("TabView", browser)
+        self.assertIn(".bottomOrnament", browser)
+        self.assertIn("HomeGrid", (SHARED / "patterns" / "swiftui-vision-home.mockitdown").read_text(encoding="utf-8"))
+
+    def test_example_site_page(self):
+        page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui.md").read_text(encoding="utf-8")
+        self.assertRegex(page, r'```mockitdown[^\n]*device="vision"')
+        self.assertIn("## Apple Vision Pro", page)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+// the vision form: visionOS chrome, the tab bar and the bottom toolbar as ornaments
+TabView {
+  Tab("Library", systemImage: "photo") {
+    NavigationStack {
+      List {
+        Toggle("Wi-Fi", isOn: true)
+        Button("Start") {}
+        TextField("Search", text: "")
+      }
+      .navigationTitle("Photos")
+      .toolbar {
+        ToolbarItem(placement: .topBarTrailing) { Button("Search", systemImage: "magnifyingglass") {} }
+        ToolbarItem(placement: .bottomOrnament) { Button("Years") {} }
+      }
+    }
+  }
+  Tab("Albums", systemImage: "rectangle.stack") { Text("Albums") }
+}

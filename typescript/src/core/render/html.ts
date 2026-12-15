@@ -45,6 +45,8 @@ const PLACEMENT: Record<string, string> = {
   primaryAction: "trailing", confirmationAction: "trailing", automatic: "trailing",
   principal: "principal", bottomBar: "bottom", status: "bottom", secondaryAction: "trailing",
   destructiveAction: "trailing", keyboard: "bottom", title: "principal", largeTitle: "principal",
+  // visionOS: a toolbar at the bottom is an ornament overlapping the window's edge (R-DEV-011.C6)
+  bottomOrnament: "bottom",
 };
 
 type Options = [string, string][];

@@ -58,6 +58,10 @@ export function top(kind: string, title: string, url: string | null,
         + '<div class="mkd-chrome mkd-chrome--case" data-chrome="watchos" aria-hidden="true">'
         + '<span class="mkd-chrome__crown"></span><span class="mkd-chrome__button"></span></div>';
     }
+    case "visionos":
+      // The room the window floats in (R-DEV-011.C3), drawn behind the glass window and around it, outside the
+      // vision size; never a photograph.
+      return '<div class="mkd-chrome mkd-chrome--room" data-chrome="visionos" aria-hidden="true"></div>';
     case "windows":
       return '<div class="mkd-chrome mkd-chrome--titlebar" data-chrome="windows"><span class="mkd-chrome__app">'
         + `${i("app")}</span><span class="mkd-chrome__title">${esc(title)}</span>`
@@ -96,6 +100,11 @@ export function top(kind: string, title: string, url: string | null,
 }
 
 export function bottom(kind: string): string {
+  if (kind === "visionos") {
+    // Below the window, outside the vision size (R-DEV-011.C3): the close button and the window bar.
+    return '<div class="mkd-chrome mkd-chrome--windowbar" data-chrome="visionos" aria-hidden="true">'
+      + '<span class="mkd-chrome__close"></span><span class="mkd-chrome__grabber"></span></div>';
+  }
   if (kind === "window") return '<div class="mkd-chrome mkd-chrome--statusbar" data-chrome="window"><i data-btn="grow"></i></div>';
   if (kind === "ios" || kind === "ipados") {
     return `<div class="mkd-chrome mkd-chrome--home" data-chrome="${kind}"><span class="mkd-chrome__indicator">`

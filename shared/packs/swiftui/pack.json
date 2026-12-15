@@ -1,7 +1,7 @@
 {
   "id": "swiftui",
   "name": "SwiftUI",
-  "framework": "SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass), watchOS 26",
+  "framework": "SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass), watchOS 26, visionOS 26",
   "version": "iOS 26 SDK",
   "trademarks": "Apple, the Apple logo, App Store, Apple Music, Apple TV, FaceTime, Finder, iMessage, iPad, iPadOS, iPhone, Keynote, Mac, macOS, Numbers, Pages, Photos, Safari, Siri and SwiftUI are trademarks of Apple Inc.; IOS is a trademark of Cisco, used by Apple under license.",
   "modules": ["SwiftUI"],
@@ -13,7 +13,7 @@
     "watch": "watchos", "vision": "visionos", "tv": "tvos"
   },
   "sizes": {"watch": [208, 248], "vision": [1280, 720], "tv": [1920, 1080]},
-  "darkForms": ["watch"],
+  "darkForms": ["watch", "vision"],
   "formVariants": {"watch": {"Picker": {"menu": "wheel", "automatic": "wheel"}}},
   "tokens": {
     "light": {
@@ -389,6 +389,8 @@
     "HomeDock": {"role": "hstack", "doc": "The glass Dock of the home screen: AppIcon… without their names"},
     "WatchFace": {"role": "card", "params": ["title"], "doc": "An Apple Watch face (watchOS): the time large at the top trailing corner, an inline Complication at the top leading corner, rectangular ones below, circular ones in a row at the bottom and corner ones in the corners; black in both appearances: WatchFace(\"10:09\") { Complication(…)… }", "sample": "WatchFace(\"10:09\") {\n  Complication(\"FRI 23\").variant(.inline)\n  Complication(\"Rowing\") {\n    Text(\"42 min · 6.1 km\")\n  }\n  .variant(.rectangular)\n  Complication(\"UV\") { Text(\"3\") }\n  Complication(\"Steps\") { Image(systemName: \"figure.walk\") }\n  Complication(\"BPM\") { Text(\"64\") }\n}"},
     "Complication": {"role": "card", "params": ["title"], "defaults": {"variant": "circular"}, "variants": ["circular", "rectangular", "corner", "inline"], "doc": "A complication of a WatchFace or a widget of a SmartStack, in its family: .circular (default; the title small under the content), .rectangular (the title in the accent colour over the content), .corner, .inline (one line of text): Complication(\"UV\") { Text(\"3\") }", "sample": "Complication(\"Rowing\") {\n  Text(\"42 min · 6.1 km\")\n}\n.variant(.rectangular)"},
-    "SmartStack": {"role": "vstack", "doc": "The watchOS Smart Stack: its widgets (Complication(…).variant(.rectangular) or any view) as rounded platters one below another, under the time: SmartStack { Complication(…)… }", "sample": "SmartStack {\n  Complication(\"Weather\") { Text(\"Partly cloudy · 18°\") }\n  .variant(.rectangular)\n  Complication(\"Calendar\") { Text(\"Team sync · 11:30\") }\n  .variant(.rectangular)\n}"}
+    "SmartStack": {"role": "vstack", "doc": "The watchOS Smart Stack: its widgets (Complication(…).variant(.rectangular) or any view) as rounded platters one below another, under the time: SmartStack { Complication(…)… }", "sample": "SmartStack {\n  Complication(\"Weather\") { Text(\"Partly cloudy · 18°\") }\n  .variant(.rectangular)\n  Complication(\"Calendar\") { Text(\"Team sync · 11:30\") }\n  .variant(.rectangular)\n}"},
+    "Ornament": {"role": "hstack", "defaults": {"variant": "bottom"}, "variants": ["bottom", "top", "leading", "trailing"], "doc": "A visionOS ornament: controls on glass in a capsule floating at an edge of the window, .bottom (default) overlapping its bottom edge, .top its top edge, .leading and .trailing outside its sides; elsewhere a glass capsule in the flow: Ornament { Button(…)… }.variant(.bottom)", "sample": "Ornament {\n  Button(\"Back\", systemImage: \"backward.fill\") {}\n  Button(\"Play\", systemImage: \"play.fill\") {}\n  Button(\"Forward\", systemImage: \"forward.fill\") {}\n}"},
+    "VolumeView": {"role": "card", "params": ["title"], "doc": "A visionOS volume, drawn as a framed placeholder: a glass box on its baseplate holding the 3D content, its title on the baseplate: VolumeView(\"Globe\") { Image(systemName: \"globe\") }", "sample": "VolumeView(\"Globe\") {\n  Image(systemName: \"globe.americas.fill\")\n}"}
   }
 }

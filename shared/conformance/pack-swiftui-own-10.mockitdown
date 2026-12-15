@@ -1,5 +1,9 @@
-// swiftui own elements: WatchFace, WebView, Window, WindowGroup, WindowToolbar
+// swiftui own elements: ViewThatFits, VolumeView, WatchFace, WebView, Window, WindowGroup, WindowToolbar
 VStack(alignment: .leading, spacing: 12) {
+  ViewThatFits() { Text("Content"); Button("Action") }
+  VolumeView("Globe") {
+  Image(systemName: "globe.americas.fill")
+}
   WatchFace("10:09") {
   Complication("FRI 23").variant(.inline)
   Complication("Rowing") {

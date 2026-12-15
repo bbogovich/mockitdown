@@ -2449,6 +2449,22 @@
       "area": "chrome"
     },
     {
+      "name": "device-swiftui-vision",
+      "area": "device"
+    },
+    {
+      "name": "chrome-swiftui-vision-split",
+      "area": "chrome"
+    },
+    {
+      "name": "chrome-swiftui-vision-home",
+      "area": "chrome"
+    },
+    {
+      "name": "chrome-swiftui-vision-ornaments",
+      "area": "chrome"
+    },
+    {
       "name": "option-title",
       "area": "option"
     },

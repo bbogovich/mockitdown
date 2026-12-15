@@ -25,6 +25,8 @@
   {"id": "swiftui-ipad-desktop", "title": "iPadOS: the iPad Home Screen with its widgets, the apps and the Dock", "file": "swiftui-ipad-desktop.mockitdown", "packs": ["swiftui"], "device": "tablet"},
   {"id": "swiftui-watch-face", "title": "watchOS: an Apple Watch face with its time, the date and complications", "file": "swiftui-watch-face.mockitdown", "packs": ["swiftui"], "device": "watch"},
   {"id": "swiftui-watch-workout", "title": "watchOS: a workout's metrics, its title under the time, the page indicator beside the Digital Crown", "file": "swiftui-watch-workout.mockitdown", "packs": ["swiftui"], "device": "watch"},
+  {"id": "swiftui-vision-browser", "title": "visionOS: a photo library in a glass window over the room, the tab bar ornament at its side and the toolbar ornament at its bottom edge", "file": "swiftui-vision-browser.mockitdown", "packs": ["swiftui"], "device": "vision"},
+  {"id": "swiftui-vision-home", "title": "visionOS: the Home View, the apps' round icons in staggered rows floating in the room", "file": "swiftui-vision-home.mockitdown", "packs": ["swiftui"], "device": "vision"},
   {"id": "android-desktop", "title": "Android: the home screen with the date, the apps, the hotseat and the Google search box", "file": "android-desktop.mockitdown", "packs": ["android"], "device": "phone"},
   {"id": "android-running", "title": "Android: the Recents overview with a web page in Chrome in front of Google Maps", "file": "android-running.mockitdown", "packs": ["android"], "device": "phone"},
   {"id": "android-gmail", "title": "Android: Gmail with the Primary inbox and the Compose button", "file": "android-gmail.mockitdown", "packs": ["android"], "device": "phone"},

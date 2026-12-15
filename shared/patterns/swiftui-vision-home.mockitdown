@@ -1,0 +1,32 @@
+// The Home View of Apple Vision Pro (visionOS 26): the apps' round icons floating in staggered rows over the room,
+// their names under them, without a window; the tab bar ornament at the leading side switches between Apps,
+// People and Environments.
+import SwiftUI
+
+TabView {
+  Tab("Apps", systemImage: "square.grid.3x3") {
+    HomeScreen {
+      HomeGrid {
+        AppIcon("TV", systemImage: "apple.tv")
+        AppIcon("Music", systemImage: "apple.music")
+        AppIcon("Mindfulness", systemImage: "apple.health")
+        AppIcon("Settings", systemImage: "apple.system.settings")
+        AppIcon("Safari", systemImage: "apple.safari")
+        AppIcon("Photos", systemImage: "apple.photos")
+        AppIcon("Notes", systemImage: "apple.notes")
+        AppIcon("App Store", systemImage: "apple.app.store")
+        AppIcon("Mail", systemImage: "apple.mail").badge(2)
+        AppIcon("Messages", systemImage: "apple.messages")
+        AppIcon("Keynote", systemImage: "apple.keynote")
+        AppIcon("Freeform", systemImage: "apple.pages")
+        AppIcon("Files", systemImage: "apple.files")
+        AppIcon("Calendar", systemImage: "apple.calendar")
+        AppIcon("Podcasts", systemImage: "apple.podcasts")
+        AppIcon("Maps", systemImage: "apple.maps")
+        AppIcon("Tips", systemImage: "apple.books")
+      }
+    }
+  }
+  Tab("People", systemImage: "person.2.fill") { Text("People") }
+  Tab("Environments", systemImage: "photo") { Text("Environments") }
+}

@@ -103,6 +103,37 @@ def platform_cases() -> list[Case]:
              {**sw, "device": "desktop"}),
         *menubar_cases(split),
         *watch_cases(),
+        *vision_cases(),
+    ]
+
+
+def vision_cases() -> list[Case]:
+    """SwiftUI's vision form (R-DEV-011.C3, C6, C8): visionOS chrome (the room, the close button and the window bar),
+    a root TabView as the tab bar ornament, the .bottomOrnament toolbar, the split view's sidebar on darker glass,
+    Ornament, VolumeView and the Home View."""
+    vo = {"pack": "swiftui", "device": "vision"}
+    tabs = ('TabView {\n  Tab("Library", systemImage: "photo") {\n    NavigationStack {\n      List {\n'
+            '        Toggle("Wi-Fi", isOn: true)\n        Button("Start") {}\n        TextField("Search", text: "")\n'
+            '      }\n      .navigationTitle("Photos")\n      .toolbar {\n'
+            '        ToolbarItem(placement: .topBarTrailing) { Button("Search", systemImage: "magnifyingglass") {} }\n'
+            '        ToolbarItem(placement: .bottomOrnament) { Button("Years") {} }\n      }\n    }\n  }\n'
+            '  Tab("Albums", systemImage: "rectangle.stack") { Text("Albums") }\n}')
+    split = ('NavigationSplitView {\n  List {\n    Label("Artists", systemImage: "music.mic")\n'
+             '    Label("Albums", systemImage: "square.stack").selected(true)\n  }\n  .navigationTitle("Library")\n'
+             '} detail: {\n  VStack(spacing: 20) {\n    VolumeView("Globe") { Image(systemName: "globe") }\n'
+             '    Ornament { Button("Play", systemImage: "play.fill") {} }.variant(.trailing)\n  }\n'
+             '  .navigationTitle("Albums")\n}')
+    home = ('TabView {\n  Tab("Apps", systemImage: "square.grid.3x3") {\n    HomeScreen { HomeGrid {\n'
+            '      AppIcon("Music", systemImage: "apple.music")\n      AppIcon("Photos", systemImage: "apple.photos")\n'
+            '    } }\n  }\n  Tab("People", systemImage: "person.2.fill") { Text("People") }\n}')
+    return [
+        Case("device-swiftui-vision", "the vision form: visionOS chrome, the tab bar and the bottom toolbar as ornaments",
+             tabs, {**vo, "appearance": "both"}),
+        Case("chrome-swiftui-vision-split", "a split view in a visionOS window: a volume and a trailing ornament",
+             split, vo),
+        Case("chrome-swiftui-vision-home", "the Home View on visionOS: no window, round icons", home, vo),
+        Case("chrome-swiftui-vision-ornaments", "an Ornament on visionOS", next(
+            e for e in reference("swiftui")["elements"] if e["name"] == "Ornament")["sample"], vo),
     ]
 
 
