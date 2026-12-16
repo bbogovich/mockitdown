@@ -1,8 +1,8 @@
 ---
 title: TypeScript core
-impl_version: 0.3.126
+impl_version: 0.3.190
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: IMPL.TS
 ---
 
@@ -33,6 +33,7 @@ module for module, held to the Python output by the conformance corpus.
 | `core/component-loader.ts` | `component_loader.py` | `ComponentLoader`: imported component files loaded once per mockup, their imports depth first, their structs joined to their libraries |
 | `core/struct-cycles.ts` | `struct_cycles.py` | struct self-embedding (R-EVAL-005.C10): `structKey`, `structUses`, `structCycle` over the `Libraries` |
 | `core/operators.ts` | `operators.py`; `subscript` and `range` are Python itself | pure value helpers: `binaryOp`, `subscript`, `range`, `dottedName`, `textCall` |
+| `core/builtins.ts` | in `evaluate.py`'s `_call_value` and `_member_value` | the built-in value methods and members: `builtinMethod`, `isBuiltinMethod`, `builtinMember`, `NO_BUILTIN` (#205) |
 | `core/components.ts` | `component_loader.ImportCache` | component files as data: `registerComponents`, `readComponent`, POSIX path helpers, parse cache |
 | `core/imports.ts` | `imports.py`, `ComponentLoader._resolve_import` | the import map: `importCandidates`, `matchKey`, `joinLocation`, `resolveImport`, `importMapProblem` |
 | `core/slots.ts` | `slots.py` | components as templates: `isSlot`, `trailingSlot`, `isViewArgument` ([Evaluation](evaluate.md#elements-structs-modifiers)) |
@@ -234,3 +235,4 @@ messages are those of the Python registry; a cycle of `extends` is refused inste
 | 0.3.103 | 2026-11-29 | `core/libraries.ts` in the module table (#77) |
 | 0.3.104 | 2026-11-29 | `import "#name"` in `core/imports.ts`, `checkLibrary` and `libraryHtml` (#78) |
 | 0.3.126 | 2026-12-14 | The evaluator's modules matched to `env.py`, `component_loader.py`, `struct_cycles.py` and `operators.py` (#153) |
+| 0.3.190 | 2026-12-15 | `core/builtins.ts`: the evaluator's built-in value methods and members (#205) |

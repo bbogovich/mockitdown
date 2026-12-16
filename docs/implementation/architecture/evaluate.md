@@ -1,6 +1,6 @@
 ---
 title: Evaluation
-impl_version: 0.3.174
+impl_version: 0.3.190
 status: draft
 updated: 2026-12-15
 page_id: IMPL.EVAL
@@ -14,7 +14,7 @@ Realizes **A-EVAL-1**; requirements R-EVAL-001 – R-EVAL-011, R-PACK-005, R-IMP
 
 `Evaluator(registry, diagnostics, default_pack=, pack_override=, imports=ImportContext(...))`
 evaluates one `Module` into a `Screen` (M-VIEW-3). Its parts are modules of their own, one for one with the
-TypeScript core's, and none of them imports `evaluate.py`:
+TypeScript core's except `core/builtins.ts` (last row), and none of them imports `evaluate.py`:
 
 | Module | TypeScript | What |
 |---|---|---|
@@ -22,6 +22,7 @@ TypeScript core's, and none of them imports `evaluate.py`:
 | `component_loader.py` | `core/component-loader.ts` | `ComponentLoader`, `ImportCache`: imported component files into their libraries |
 | `struct_cycles.py` | `core/struct-cycles.ts` | `StructKey`, `struct_uses`, `struct_cycle`: self-embedding structs |
 | `operators.py` | `core/operators.ts` | `binary_op`, `dotted_name`, `text_call`: pure value helpers |
+| — (in `_call_value` and `_member_value`) | `core/builtins.ts` | `builtinMethod`, `isBuiltinMethod`, `builtinMember`, `NO_BUILTIN`: the string and sequence methods (`uppercased`, `lowercased`, `capitalized`, `contains`, `hasPrefix`, `hasSuffix`, `joined`) and the dictionary, string, sequence, tuple, enum and `self` members, as free functions over evaluated values; `Evaluator.callValue` and `memberValue` keep the dispatch and the diagnostics (#205) |
 
 `mockitdown.evaluate` re-exports `Env`, `ImportContext`, `ImportCache`, `StructKey`, `MAX_DEPTH`, `MAX_ITERATIONS`,
 `format_value` and `truthy`, so callers import them from there. The steps of `evaluate(module)`:
@@ -255,3 +256,4 @@ Where they relied on a label being dropped, the fix went where the label belonge
 | 0.3.104 | 2026-11-29 | Library blocks of the page: `import "#name"` from `ImportContext.libraries`, `missing_message`, `nested_directory`, `load_library` (R-IMP-008) (#78) |
 | 0.3.126 | 2026-12-14 | `evaluate.py` split into `env.py`, `component_loader.py`, `struct_cycles.py` and `operators.py`, parallel to the TypeScript core; the names importable from `mockitdown.evaluate` unchanged (#153) |
 | 0.3.174 | 2026-12-15 | `_number_stepper`, `numberStepper`: the core's number stepper where a pack's `Stepper` is a row of steps (R-EVAL-004.C13, #181) |
+| 0.3.190 | 2026-12-15 | The built-in string and sequence methods and the member lookups moved from `Evaluator` into `core/builtins.ts`; `evaluate.ts` 821 to 790 lines; behaviour unchanged (#205) |

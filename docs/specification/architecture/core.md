@@ -1,6 +1,6 @@
 ---
 title: "Architecture: core modules"
-spec_version: 0.26.8
+spec_version: 0.26.12
 status: draft
 updated: 2026-12-15
 page_id: ARCH.1
@@ -169,8 +169,8 @@ R-PACK-005 and R-IMP-001 to R-IMP-006.
 | | Statement |
 |---|---|
 | P1 | provides: `Evaluator.evaluate(module)` → `Screen`; the modifier vocabulary (`RENDERED`, `IGNORED`, `NEUTRAL_MODULES`); the import cache (`mockitdown.evaluate`, `mockitdown.vocabulary`) |
-| P2 | provides (TypeScript): `Evaluator`, `Env`, `formatValue`, `truthy`, `MAX_DEPTH`, `MAX_ITERATIONS`, `ImportContext` from `core/evaluate.ts`, which re-exports the scope and limits of `core/env.ts` and uses `core/component-loader.ts` (loading imported component files), `core/struct-cycles.ts` (self-embedding) and `core/operators.ts` (pure value operators); none of these imports `core/evaluate.ts` |
-| P3 | provides (Python): `Evaluator`, `Env`, `ImportContext`, `ImportCache`, `StructKey`, `format_value`, `truthy`, `MAX_DEPTH`, `MAX_ITERATIONS` from `mockitdown.evaluate`, which re-exports the scope and limits of `env.py` and uses `component_loader.py` (loading imported component files, the import cache), `struct_cycles.py` (self-embedding) and `operators.py` (pure value operators), one for one with the modules of P2; none of these imports `evaluate.py` |
+| P2 | provides (TypeScript): `Evaluator`, `Env`, `formatValue`, `truthy`, `MAX_DEPTH`, `MAX_ITERATIONS`, `ImportContext` from `core/evaluate.ts`, which re-exports the scope and limits of `core/env.ts` and uses `core/component-loader.ts` (loading imported component files), `core/struct-cycles.ts` (self-embedding) and `core/operators.ts` (pure value operators) and `core/builtins.ts` (the built-in methods and members of strings, sequences, dictionaries, tuples and enum cases); none of these imports `core/evaluate.ts` |
+| P3 | provides (Python): `Evaluator`, `Env`, `ImportContext`, `ImportCache`, `StructKey`, `format_value`, `truthy`, `MAX_DEPTH`, `MAX_ITERATIONS` from `mockitdown.evaluate`, which re-exports the scope and limits of `env.py` and uses `component_loader.py` (loading imported component files, the import cache), `struct_cycles.py` (self-embedding) and `operators.py` (pure value operators), one for one with the modules of P2 but `core/builtins.ts`, whose methods and members `evaluate.py` keeps in its own `_call_value` and `_member_value`; none of these imports `evaluate.py` |
 | U1 | uses A-PACK-1 — select the pack and look up elements and modifier maps |
 | U2 | uses A-SYN-2 — parse imported component files |
 | U3 | uses A-DIAG-1 — report semantic problems |
@@ -213,6 +213,7 @@ The framework knowledge of mockitdown, as data. Realizes R-PACK-008 and R-PACK-0
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.12 | 2026-12-15 | as built (#205): the TypeScript evaluator's built-in value methods and members moved to core/builtins.ts |
 | 0.26.8 | 2026-12-15 | as built (#208): swiftui's stylesheet is seven partials of its own, included in cascade order |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.24.6 | 2026-12-14 | as built (audit 2026-12-14): packs up to R-PACK-039; audit 2026-12-14: hidden packs counted |
@@ -220,6 +221,7 @@ The framework knowledge of mockitdown, as data. Realizes R-PACK-008 and R-PACK-0
 | 0.19.16 | 2026-11-29 | as built (#101): the TypeScript evaluator split into core/env.ts, core/component-loader.ts, core/struct-cycles.ts and core/operators.ts behind core/evaluate.ts |
 | 0.11.0 | 2026-11-27 | SRC-18: provides every shipped pack, not the first eight; pack.css copies resolved from partials |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.8 | 2026-12-15 | as built (#208): swiftui's stylesheet is seven partials of its own, included in cascade order |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.24.6 | 2026-12-14 | as built (audit 2026-12-14): packs up to R-PACK-039; audit 2026-12-14: hidden packs counted |
 | 0.23.2 | 2026-12-14 | as built (#153): the Python evaluator split into env.py, component_loader.py, struct_cycles.py and operators.py behind evaluate.py, parallel to the TypeScript modules |

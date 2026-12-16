@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.12 | 2026-12-15 | `ARCH.1` | A-EVAL-1 as built: core/builtins.ts (#205) |
 | 0.26.11 | 2026-12-15 | `ARCH.3` | as built (#206): web_pack_helpers.py in A-TOOLS-1 |
 | 0.26.10 | 2026-12-15 | `ARCH.3` | as built (#207): A-TOOLS-1 names icon_partial.py, which the five icon generators share |
 | 0.26.9 | 2026-12-15 | `PACK.1`, `REND.2`, `WEB.2` | as built (#204): the test cases name the split browser spec files |
