@@ -563,7 +563,7 @@
 .mkd-pack-chakra .mkd-card .mkd-stat { padding: 0; border: 0; background: transparent; }
 .mkd-pack-chakra .mkd-stat__label { color: var(--mkd-fg-muted); font-size: 14px; font-weight: 500; line-height: 20px; }
 .mkd-pack-chakra .mkd-stat__icon { color: var(--mkd-fg-muted); }
-.mkd-pack-chakra .mkd-stat__value { font-size: 24px; font-weight: 600; line-height: 32px; }
+.mkd-pack-chakra .mkd-stat__value { font-size: min(var(--mkd-stat-narrow, 24px), 24px); font-weight: 600; line-height: 32px; }
 .mkd-pack-chakra .mkd-stat[data-size="sm"] .mkd-stat__value { font-size: 20px; line-height: 30px; }
 .mkd-pack-chakra .mkd-stat[data-size="lg"] .mkd-stat__value { font-size: 30px; line-height: 38px; }
 .mkd-pack-chakra .mkd-stat__foot { gap: 8px; color: var(--mkd-fg-muted); font-size: 12px; line-height: 16px; }

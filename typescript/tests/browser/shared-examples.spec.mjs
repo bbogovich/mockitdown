@@ -1,13 +1,15 @@
 // The shared examples in every pack (R-PACK-008 C45, TC-2 step 24): what the pack renders of dashboard, admin-console,
 // calendar, list-detail, wizard, sign-in and data-table stays readable and on its screen. Geometry only, read in the pack's own
-// pixels, and the two whose width depends on their text also with letters a tenth wider than this machine's, so that
-// no expectation hangs on one machine's fonts.
+// pixels, and where the width depends on the text also in "wider letters": a Linux reader's (DejaVu Sans or Verdana in
+// every pack, R-WEB-005.C7), set .06em apart as a margin. Never the spacing on this machine's own letters: on a Mac that is
+// narrower than what Linux draws, and a number cut there passed here (#220).
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { CHUNKS, open, PACKS, PATTERNS } from "./gallery-helpers.mjs";
-import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
+import { allWide, wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
 
 const IDS = ["dashboard", "admin-console", "calendar", "list-detail", "wizard", "sign-in", "data-table"];
+const NO_WIDE = "neither DejaVu Sans nor Verdana is installed";
 const TABLET = ["swiftui", "android", "ionic", "flutter"]; // packs whose gallery draws a desktop example on a tablet
 const SHARED = Object.fromEntries(PATTERNS.filter((p) => IDS.includes(p.id) && !p.packs).map((p) => [p.id, p]));
 const source = (pattern, pack) => readFileSync(new URL(`../../../shared/patterns/${pattern.variants?.[pack] ?? pattern.file}`, import.meta.url), "utf8");
@@ -23,6 +25,7 @@ const draw = (page, pack, device, src, wide = false) => page.evaluate(async ([p,
   await m.rendered;
   const root = m.shadowRoot;
   if (wider) {
+    window.widen(root.querySelector(".mkd-frame"));
     const style = document.createElement("style");
     style.textContent = ".mkd-frame * { letter-spacing: .06em !important; }";
     root.append(style);
@@ -163,6 +166,7 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
   test(`TC-2: an event of the week calendar draws its title and time apart ${part}`, async ({ page }) => {
     test.setTimeout(180_000);
     await open(page);
+    test.skip(!await allWide(page), NO_WIDE);
     for (const [pack, src] of showing("calendar")) {
       for (const wide of [false, true]) {
         const { events } = await draw(page, pack, "desktop", src, wide);
@@ -178,6 +182,7 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
   test(`TC-2: list-detail and wizard fit a phone ${part}`, async ({ page }) => {
     test.setTimeout(180_000);
     await open(page);
+    test.skip(!await allWide(page), NO_WIDE);
     for (const [pack, src] of showing("list-detail")) {
       const drawn = await draw(page, pack, "phone", src);
       expect([drawn.past, drawn.cut, drawn.columns], `list-detail ${pack}`).toEqual([0, [], 1]);
@@ -205,6 +210,7 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
   test(`TC-2: admin-console, data-table and dashboard keep their content in its card and on the screen (${chunk + 1}/${CHUNKS}) (R-PACK-008 C47)`, async ({ page }) => {
     test.setTimeout(300_000);
     await open(page);
+    test.skip(!await allWide(page), NO_WIDE);
     const wrong = [];
     const look = async (id, pack, src, device, needed, scrolls = false) => {
       for (const wide of [false, true]) {
@@ -229,6 +235,27 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
     expect(wrong).toEqual([]);
   });
 }
+
+test("TC-2: three key figures beside each other on a phone are drawn smaller, two or a figure on a wider screen are not (R-PACK-008 C46, C47)", async ({ page }) => {
+  await open(page);
+  const stats = (n) => `Stat("Orders", value: "1,284", change: "+4%")\n`.repeat(n);
+  const sizes = async (pack, device, src) => {
+    expect((await draw(page, pack, device, src)).diagnostics).toEqual([]);
+    return page.evaluate(() => {
+      const frame = document.querySelector("mockitdown-mockup").shadowRoot.querySelector(".mkd-frame");
+      return [...new Set([...frame.querySelectorAll(".mkd-stat__value")].map((e) => Math.round(parseFloat(getComputedStyle(e).fontSize))))];
+    });
+  };
+  for (const [pack, own] of [["base", 26], ["gtk", 27], ["carbon", 32]]) {
+    for (const row of ["HStack", "Grid(columns: 3)", "Grid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())])"]) {
+      expect(await sizes(pack, "phone", `${row} {\n${stats(3)}}`), `${pack} ${row}`).toEqual([20]);
+      expect(await sizes(pack, "desktop", `${row} {\n${stats(3)}}`), `${pack} ${row}, desktop`).toEqual([own]);
+    }
+    expect(await sizes(pack, "phone", `HStack {\n${stats(2)}}`), `${pack} two`).toEqual([own]);
+    expect(await sizes(pack, "phone", `Grid(columns: 2) {\n${stats(4)}}`), `${pack} two columns`).toEqual([own]);
+    expect(await sizes(pack, "phone", `VStack {\n${stats(3)}}`), `${pack} a column`).toEqual([own]);
+  }
+});
 
 test("TC-2: a width limit centres only what its stack centres (R-PACK-008 C45)", async ({ page }) => {
   await open(page);
@@ -289,7 +316,7 @@ for (const [pack, family] of [["swiftui", "-apple-system"], ["win95", "MS Sans S
     test(`TC-2: ${pack} keeps the figures of dashboard and admin-console inside their cards and wizard on its screen${wide ? ", in a Linux reader's wider letters" : ""} (R-PACK-008 C46)`, async ({ page }) => {
       if (wide) await wideLetters(page, family);
       await open(page);
-      if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
+      if (wide) test.skip(!await wideLettersLoaded(page), NO_WIDE);
       for (const [id, figures] of [["dashboard", 3], ["admin-console", 4], ["wizard", 0]]) {
         const drawn = await draw(page, pack, SHARED[id].device, source(SHARED[id], pack));
         expect([drawn.diagnostics, drawn.past, drawn.cut], id).toEqual([[], 0, []]);

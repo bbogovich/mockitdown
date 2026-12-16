@@ -46,9 +46,10 @@ class LayoutRoles:
 
     def r_grid(self, v: View) -> str:
         cols = v.attr("columns", "count", "cols")
-        template = ""
+        template, count = "", 0  # count: the columns, when the mockup fixes their number (data-columns)
         if isinstance(cols, (int, float)) and not isinstance(cols, bool):
-            template = f"repeat({int(cols)}, minmax(0, 1fr))"
+            count = int(cols)
+            template = f"repeat({count}, minmax(0, 1fr))"
         elif isinstance(cols, list) and cols:
             items = []
             for c in cols:
@@ -61,17 +62,19 @@ class LayoutRoles:
                     items.append(u(_num(spec.args[0], 100)) or "auto")
                 else:
                     items.append("minmax(0, 1fr)")
-            template = template or " ".join(items)
+            if not template:
+                template, count = " ".join(items), len(items)
         else:
             rows = [c for c in v.children if c.role == "gridrow"]
-            n = max((len(r.children) for r in rows), default=0)
-            if n:
-                template = f"repeat({n}, auto)"
+            count = max((len(r.children) for r in rows), default=0)
+            if count:
+                template = f"repeat({count}, auto)"
         style = {"grid-template-columns": template} if template else {}
         spacing = v.attr("spacing", "horizontalSpacing", "gap")
         if (length := u(_num(spacing))) is not None:
             style["gap"] = length
-        return self.open(v, "grid", style=style) + self.views(v.children) + "</div>"
+        data = {"columns": str(count)} if count > 0 else {}
+        return self.open(v, "grid", data=data, style=style) + self.views(v.children) + "</div>"
 
     def r_gridrow(self, v: View) -> str:
         return self.open(v, "gridrow") + self.views(v.children) + "</div>"

@@ -5,6 +5,7 @@ stepper, the help of a tool. What only a browser shows (the spinner, the alert's
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -144,14 +145,19 @@ class Docs(unittest.TestCase):
 
 
 class CatalogueTool(unittest.TestCase):
-    def run_tool(self, *args: str) -> subprocess.CompletedProcess[str]:
-        return subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True, cwd=tempfile.gettempdir())
+    def run_tool(self, *args: str, columns: int = 80) -> subprocess.CompletedProcess[str]:
+        env = {**os.environ, "COLUMNS": str(columns)}
+        return subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True, env=env, cwd=tempfile.gettempdir())
 
     def test_help_prints_the_usage(self) -> None:
-        done = self.run_tool("--help")
-        self.assertEqual((done.returncode, done.stderr), (0, ""))
-        self.assertIn("usage:", done.stdout)
-        self.assertIn("catalogue.md", done.stdout)
+        # the help names the default page by its full path, which argparse breaks anywhere at the terminal's width
+        for columns in (20, 41, 62, 80, 83, 250):
+            with self.subTest(columns=columns):
+                done = self.run_tool("--help", columns=columns)
+                self.assertEqual((done.returncode, done.stderr), (0, ""))
+                words = "".join(done.stdout.split())
+                self.assertIn("usage:", words)
+                self.assertIn("catalogue.md", words)
 
     def test_a_missing_page_is_named(self) -> None:
         done = self.run_tool("/no/such/catalogue.md")

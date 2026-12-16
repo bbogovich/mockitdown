@@ -825,3 +825,5 @@
 .mkd-pack-win31 .mkd-frame .mkd-image { filter: var(--mkd-imagery); }
 /* a scroll bar given the row's width takes it (Write's horizontal scroll bar beside the page number) */
 .mkd-pack-win31 .mkd-frame .mkd-slider[data-variant="scrollbar"][data-fill~="x"] { flex: 1 1 auto; }
+/* a key figure fits one of four cards beside a navigation column, also in a Linux reader's letters (as win95) */
+.mkd-pack-win31 .mkd-stat__value { font-size: 20px; }

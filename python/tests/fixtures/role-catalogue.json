@@ -510,7 +510,9 @@
     "LazyVGrid"
    ],
    "parts": [],
-   "data": []
+   "data": [
+    "columns"
+   ]
   },
   "gridrow": {
    "elements": [

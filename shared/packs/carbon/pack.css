@@ -683,7 +683,7 @@
 .mkd-pack-carbon .mkd-stat__label { color: var(--mkd-fg-2); font-size: 14px; line-height: 18px; }
 .mkd-pack-carbon .mkd-stat__icon { color: var(--mkd-icon-secondary); }
 .mkd-pack-carbon .mkd-stat__icon .mkd-icon { width: 20px; height: 20px; }
-.mkd-pack-carbon .mkd-stat__value { margin-top: 8px; font-size: 32px; font-weight: 300; line-height: 40px; letter-spacing: 0; }
+.mkd-pack-carbon .mkd-stat__value { margin-top: 8px; font-size: min(var(--mkd-stat-narrow, 32px), 32px); font-weight: 300; line-height: 1.25; letter-spacing: 0; }
 .mkd-pack-carbon .mkd-stat__foot { color: var(--mkd-text-helper); font-size: 12px; letter-spacing: 0.32px; }
 .mkd-pack-carbon .mkd-stat__change[data-positive="true"] { color: var(--mkd-support-success); }
 .mkd-pack-carbon .mkd-stat__change[data-positive="false"] { color: var(--mkd-support-error); }

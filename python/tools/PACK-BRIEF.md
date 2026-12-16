@@ -134,6 +134,8 @@ The core now also has (see `python/examples/site/docs/widgets.md`, `annotations.
   terminal), message (chat bubble, comment), tree/treeitem, timeline/timelineitem, gantt, schedule, kbd,
   skeleton, swatches, canvas, media (video player), emptystate, stat, map. Restyle them for your pack where
   the framework has an equivalent look (e.g. a native tree view, the platform's code font, chat bubbles).
+  A `stat`'s value cannot wrap: where three or more share a phone's row the core sets `--mkd-stat-narrow`, so a pack that
+  gives the value a size above 20px writes `font-size: min(var(--mkd-stat-narrow, 32px), 32px)`.
 - **Charts**: `Chart(kind:)` and BarChart/LineChart/PieChart/… render inline SVG using `--mkd-chart-1…6`,
   `--mkd-grid-line`, `--mkd-fg-2`. Set chart colours that match the framework's data-viz palette.
 - **Annotations/overlays**: `.callout(n, "label", alignment:, labelSide:)`, `.pointer(.hand)`,

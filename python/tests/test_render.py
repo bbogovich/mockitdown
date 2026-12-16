@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -111,6 +112,15 @@ class EvaluateRenderTests(unittest.TestCase):
         css = stylesheet(["base"])
         self.assertIn("calc(16 * var(--u))", css)
         self.assertIn('[data-md-color-scheme="slate"] .mkd-pack-base .mkd-frame[data-appearance="auto"]', css)
+
+    def test_a_grid_names_the_columns_its_mockup_fixes(self):  # R-PACK-008 C46: the sheet cannot count them otherwise
+        def columns(grid: str) -> list[str]:
+            return re.findall(r'class="mkd-grid"[^>]*? data-columns="(\d+)"', html(grid + ' { Text("a") }'))
+        self.assertEqual(columns("Grid(columns: 3)"), ["3"])
+        self.assertEqual(columns("Grid(columns: [GridItem(.flexible()), GridItem(.fixed(80))])"), ["2"])
+        self.assertEqual(columns("Grid(columns: [GridItem(.adaptive(minimum: 80))])"), [])
+        self.assertEqual(columns("Grid"), [])
+        self.assertIn('data-columns="2"', html('Grid { GridRow { Text("a"); Text("b") }; GridRow { Text("c") } }'))
 
 
 class CollectionMethodTests(unittest.TestCase):

@@ -1187,7 +1187,10 @@
 .mkd-frame .mkd-stat__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .mkd-frame .mkd-stat__label { font-size: 13px; color: var(--mkd-fg-2); }
 .mkd-frame .mkd-stat__icon { display: inline-flex; color: var(--mkd-fg-3); }
-.mkd-frame .mkd-stat__value { font-size: 26px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+/* a key figure cannot wrap: where three or more cards share a phone's row it is at most a twentieth of
+ * the screen's width, and 20px on a phone of today; a pack that gives the value a larger size names this maximum too */
+.mkd-frame[data-device="phone"] :is(.mkd-grid[data-columns]:not([data-columns="1"], [data-columns="2"]) > .mkd-stat, .mkd-hstack > .mkd-stat:nth-last-child(n + 3), .mkd-hstack > .mkd-stat:nth-last-child(n + 3) ~ .mkd-stat) { --mkd-stat-narrow: max(20px, var(--mkd-w, 393) * .05px); }
+.mkd-frame .mkd-stat__value { font-size: min(var(--mkd-stat-narrow, 26px), 26px); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .mkd-frame .mkd-stat__foot { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mkd-fg-2); }
 .mkd-frame .mkd-stat__change { font-weight: 600; color: var(--mkd-success); }
 .mkd-frame .mkd-stat__change[data-positive="false"] { color: var(--mkd-danger); }

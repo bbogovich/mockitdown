@@ -522,7 +522,7 @@
 /* stat tiles = cards */
 .mkd-pack-gtk .mkd-stat { gap: 4px; padding: 12px 14px; border: 0; border-radius: 12px; background: var(--mkd-card-bg); box-shadow: var(--mkd-shadow-1); }
 .mkd-pack-gtk .mkd-stat__label { font-size: 12px; font-weight: 700; color: var(--mkd-fg); opacity: .55; }
-.mkd-pack-gtk .mkd-stat__value { font-size: 26.67px; font-weight: 800; }
+.mkd-pack-gtk .mkd-stat__value { font-size: min(var(--mkd-stat-narrow, 26.67px), 26.67px); font-weight: 800; }
 .mkd-pack-gtk .mkd-stat__icon { color: inherit; opacity: .55; }
 .mkd-pack-gtk .mkd-stat__change { color: var(--mkd-success-text); }
 .mkd-pack-gtk .mkd-stat__change[data-positive="false"] { color: var(--mkd-danger-text); }

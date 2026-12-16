@@ -26,8 +26,11 @@ export const LayoutRoles: Record<string, RoleFn> = {
   grid(v) {
     const cols = at(v, "columns", "count", "cols");
     let template = "";
-    if (isNum(cols)) template = `repeat(${int(numValue(cols))}, minmax(0, 1fr))`;
-    else if (isList(cols) && cols.length) {
+    let count = 0; // the columns, when the mockup fixes their number (data-columns)
+    if (isNum(cols)) {
+      count = int(numValue(cols));
+      template = `repeat(${count}, minmax(0, 1fr))`;
+    } else if (isList(cols) && cols.length) {
       const items: string[] = [];
       for (const c of cols) {
         const spec = c instanceof CallValue && c.args.length ? c.args[0] : null;
@@ -39,16 +42,20 @@ export const LayoutRoles: Record<string, RoleFn> = {
         if (spec instanceof EnumValue && spec.name === "fixed" && spec.args.length) items.push(u(num(spec.args[0], 100)) || "auto");
         else items.push("minmax(0, 1fr)");
       }
-      template = template || items.join(" ");
+      if (!template) {
+        template = items.join(" ");
+        count = items.length;
+      }
     } else {
       const rows = v.children.filter((c) => c.role === "gridrow");
-      const n = rows.length ? Math.max(...rows.map((r) => r.children.length)) : 0;
-      if (n) template = `repeat(${n}, auto)`;
+      count = rows.length ? Math.max(...rows.map((r) => r.children.length)) : 0;
+      if (count) template = `repeat(${count}, auto)`;
     }
     const style: Record<string, string> = template ? { "grid-template-columns": template } : {};
     const length = u(num(at(v, "spacing", "horizontalSpacing", "gap")));
     if (length !== null) style.gap = length;
-    return this.open(v, "grid", "div", { style }) + this.views(v.children) + "</div>";
+    const data: Record<string, string> = count > 0 ? { columns: String(count) } : {};
+    return this.open(v, "grid", "div", { data, style }) + this.views(v.children) + "</div>";
   },
   gridrow(v) { return this.open(v, "gridrow") + this.views(v.children) + "</div>"; },
   spacer(v) {
