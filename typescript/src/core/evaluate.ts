@@ -8,6 +8,7 @@
  * `unknown` view for anything it cannot resolve.
  */
 
+import { builtinMember, builtinMethod, isBuiltinMethod, NO_BUILTIN } from "./builtins.js";
 import { ComponentLoader } from "./component-loader.js";
 import { Diagnostics, Location, MockitdownError } from "./diagnostics.js";
 import { Env, formatValue, MAX_DEPTH, MAX_ITERATIONS, ONCE_MODIFIERS, truthy, type ImportContext } from "./env.js";
@@ -22,8 +23,8 @@ import type * as A from "./syntax/ast.js";
 import { isViewProperty } from "./syntax/ast.js";
 import { structViewNodes, viewNodeOrdinals } from "./syntax/tree.js";
 import {
-  floatRepr, formatG, isDigits, isFloat, isIntLike, isNumberLike, isSeq, isTuple, num, parseDigits, PyDict, PyError,
-  pyEq, pyLen, pyNeg, pyStr, pyTypeName, strLen, strRepr, strTitle, toFloat, tuple,
+  floatRepr, formatG, isFloat, isIntLike, isNumberLike, isSeq, num, PyDict, PyError,
+  pyNeg, pyTypeName, strLen, strRepr, toFloat, tuple,
 } from "./values.js";
 import { IGNORED, NEUTRAL_MODULES, RENDERED } from "./vocabulary.js";
 
@@ -737,20 +738,9 @@ export class Evaluator {
       const [found] = env.lookup(base.name);
       if (!found && !this.libraries.known(base.name)) return new EnumValue(expr.name, base.name);
     }
-    const val = this.value(base, env);
-    const name = expr.name;
-    if (val instanceof PyDict && val.has(name)) return val.get(name);
-    if (typeof val === "string" || isSeq(val) || val instanceof PyDict) {
-      if (name === "count") return pyLen(val);
-      if (name === "isEmpty") return pyLen(val) === 0;
-      if (isSeq(val) && (name === "first" || name === "last")) {
-        return val.length ? (name === "first" ? val[0] : val[val.length - 1]) : null;
-      }
-    }
-    if (isTuple(val) && isDigits(name) && parseDigits(name) < val.length) return val[parseDigits(name)];
-    if (val instanceof EnumValue) return new EnumValue(name, val.name);
-    if (typeof val === "string" && name === "self") return val;
-    this.diags.error(`value has no member ${strRepr(name)}`, expr.loc, "value");
+    const found = builtinMember(this.value(base, env), expr.name);
+    if (found !== NO_BUILTIN) return found;
+    this.diags.error(`value has no member ${strRepr(expr.name)}`, expr.loc, "value");
     return null;
   }
 
@@ -774,30 +764,9 @@ export class Evaluator {
       // `Badge.Ribbon("New")` (R-EVAL-003.C9)
       if (dottedName(callee, env) !== null && this.isViewExpr(expr, env)) return new ViewList(this.views(expr, env));
       // String / collection methods; otherwise a view with modifiers used as a value.
-      if (callee.name === "uppercased" || callee.name === "lowercased" || callee.name === "capitalized") {
-        const s = this.value(callee.base, env);
-        if (typeof s === "string") {
-          return callee.name === "uppercased" ? s.toUpperCase() : callee.name === "lowercased" ? s.toLowerCase() : strTitle(s);
-        }
-      }
-      if ((callee.name === "contains" || callee.name === "hasPrefix" || callee.name === "hasSuffix") && args.length === 1) {
-        const seq = this.value(callee.base, env);
-        if (callee.name === "contains" && (typeof seq === "string" || isSeq(seq) || seq instanceof PyDict)) {
-          if (typeof seq === "string") return seq.includes(pyStr(args[0]));
-          if (seq instanceof PyDict) return seq.has(args[0]);
-          return seq.some((x) => pyEq(x, args[0]));
-        }
-        if (typeof seq === "string") {
-          return callee.name === "hasPrefix" ? seq.startsWith(pyStr(args[0])) : seq.endsWith(pyStr(args[0]));
-        }
-      }
-      if (callee.name === "joined") {
-        const seq = this.value(callee.base, env);
-        if (isSeq(seq)) {
-          let sep: Value = "";
-          for (const [k, v] of kwargs) if (k === "separator") sep = v;
-          return seq.map(formatValue).join(pyStr(sep));
-        }
+      if (isBuiltinMethod(callee.name, args.length)) {
+        const result = builtinMethod(callee.name, this.value(callee.base, env), args, kwargs);
+        if (result !== NO_BUILTIN) return result;
       }
       if ((callee.base.kind === "EnumCase" || callee.base.kind === "Member" || callee.base.kind === "Call")
         && !this.isViewExpr(callee.base, env)) {
