@@ -1,6 +1,6 @@
 ---
 title: The pack gallery
-impl_version: 0.3.201
+impl_version: 0.3.208
 status: draft
 updated: 2026-12-16
 page_id: IMPL.GALLERY
@@ -296,8 +296,8 @@ development server lists it as "Gallery home". It is static text in five section
 |---|---|
 | `#about` | what the pack gallery is for (review by eye, the TypeScript variant's end-to-end test page) and the prominent "Open the pack gallery" link to `packs.html` (C2, C6) |
 | `#renderer` | every mockup is rendered in the browser by the TypeScript renderer through `mockitdown-mockup`; Markdown sites use `pip install mockitdown` (C3) |
-| `#usage` | the release archive (link to `https://github.com/bbogovich/mockitdown/releases`), `loadAssetsFromUrl`, a 13-line `pre > code` with a module script and a `<mockitdown-mockup pack="fluent" device="fit">` holding its `<script type="text/mockitdown">`, and the link to `typescript/README.md` on GitHub (C4, C5) |
-| `#more` | the pack gallery, the documentation site `../../definition/`, the example site `../../demos/` and the releases (C6) |
+| `#usage` | installing as `typescript/README.md` says: built from the repository (`npm ci && npm run build && npm pack`) and the archive added with `npm install`; a GitHub release (link to `https://github.com/bbogovich/mockitdown/releases`, tag `ts-vX.Y.Z`) named as the same archive where one is listed; `loadAssetsFromUrl`, a 13-line `pre > code` with a module script importing `./node_modules/mockitdown/dist/mockitdown.js` and a `<mockitdown-mockup pack="fluent" device="fit">` holding its `<script type="text/mockitdown">`, and the link to `typescript/README.md` on GitHub (C4, C5) |
+| `#more` | the pack gallery, the documentation site `../../definition/`, the example site `../../demos/` and the releases, the Python package's tags and the TypeScript archives where listed (C6) |
 | `#easter-eggs` | last: one link per hidden pack (C7) |
 
 The release link names the repository's releases page; the archive the usage note describes is the one
@@ -371,3 +371,4 @@ checks the gallery in Chromium. See [Build and publish](../build-publish.md#the-
 | 0.3.196 | 2026-12-16 | `pages/platforms.js` re-exports the rules of `design/platforms.ts`, shared with the designer (#198) |
 | 0.3.198 | 2026-12-16 | A shared example that names a device the platform lacks is drawn on the platform's widest form (R-PACK-047.C7, R-WEB-004.C9, C22, #211) |
 | 0.3.201 | 2026-12-16 | `admin-console` and `data-table` fit their screens; their compact variants (R-PACK-008.C47, #200) |
+| 0.3.208 | 2026-12-16 | The home page installs the library from a build of the repository; no release is assumed (R-WEB-006.C4, #221) |

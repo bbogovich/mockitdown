@@ -9,6 +9,8 @@ behind the packs.
 
 A missing reference file or an empty `hidden` list degrades the section rather than the page (C10, C11).
 
+Installing (C4) follows `typescript/README.md`: no TypeScript release has been made, so the page sends the reader to the build and names a release only as the same archive, where one is listed (#221).
+
 **Verification.** TC-1.
 
 

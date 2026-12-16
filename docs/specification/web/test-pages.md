@@ -407,6 +407,8 @@ behind the packs.
 
 A missing reference file or an empty `hidden` list degrades the section rather than the page (C10, C11).
 
+Installing (C4) follows `typescript/README.md`: no TypeScript release has been made, so the page sends the reader to the build and names a release only as the same archive, where one is listed (#221).
+
 **Verification.** TC-1.
 
 
@@ -422,7 +424,9 @@ step 1 of R-WEB-004.TC-9 against the published copy:
 2. The page text contains the phrases "pack gallery", "TypeScript renderer", `mockitdown-mockup` and
    `pip install mockitdown` (C2, C3).
 3. A code block contains `loadAssetsFromUrl`, `<mockitdown-mockup pack=` and
-   `<script type="text/mockitdown">`, and has at most fifteen lines; a link's `href` is
+   `<script type="text/mockitdown">`, and has at most fifteen lines; the usage section names
+   `npm run build`, `npm pack`, `npm install` and `ts-vX.Y.Z`, and does not tell the reader to download
+   an archive attached to a release; a link's `href` is
    `https://github.com/bbogovich/mockitdown/releases` and another's ends with `typescript/README.md`
    (C4, C5).
 4. Links to `packs.html`, `../../definition/` and `../../demos/` exist; following `packs.html` reaches
@@ -446,7 +450,7 @@ step 1 of R-WEB-004.TC-9 against the published copy:
 | C1 | `typescript/pages/index.html` (with its script `index.js` and stylesheet `index.css` beside it) MUST be the gallery home page; the published `/gallery/index.html` redirects to it (R-WEB-004.C29), and the development server serves it at `/pages/index.html`. |
 | C2 | The home page MUST say what the gallery is for: reviewing every shipped pack's elements and design examples as the web components render them, and serving as the end-to-end test page of the TypeScript variant. |
 | C3 | The home page MUST say that every mockup in the gallery is rendered in the browser by the TypeScript renderer through the `mockitdown-mockup` web component, and that Markdown sites use the Python package (`pip install mockitdown`) instead. |
-| C4 | The home page MUST give a short note on using the TypeScript library in a project: installing it from the archive attached to a GitHub release (R-WEB-007), loading the shared assets with `loadAssetsFromUrl`, and a `<mockitdown-mockup pack="…">` element holding a `<script type="text/mockitdown">` child, shown as a code block of at most fifteen lines. |
+| C4 | The home page MUST give a short note on using the TypeScript library in a project: installing it as the archive `npm pack` writes from a build of the repository, with a GitHub release (R-WEB-007, a tag `ts-vX.Y.Z`) named as the same archive only where the releases page lists one, loading the shared assets with `loadAssetsFromUrl`, and a `<mockitdown-mockup pack="…">` element holding a `<script type="text/mockitdown">` child, shown as a code block of at most fifteen lines. |
 | C5 | The home page MUST link to the project's GitHub releases page, `https://github.com/bbogovich/mockitdown/releases`, and to the TypeScript package's README on GitHub. |
 | C6 | The home page MUST link prominently to the pack gallery (`packs.html`), and to the documentation site (`../../definition/`) and the example site (`../../demos/`). |
 | C7 | Below the other sections, the home page MUST have an easter-egg section with one link per pack listed under `hidden` in `shared/reference/index.json`, read at load time, each to `packs.html#pack=<id>` and labelled with the pack's name from its reference file, so that a new hidden pack is linked without editing the page. |

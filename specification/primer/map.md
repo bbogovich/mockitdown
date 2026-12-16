@@ -213,7 +213,7 @@ R-REND-013 | requirements | active | 0.15.2 r4 | REND.1 | Rows without overlap
 R-REND-014 | requirements | active | 0.25.22 r6 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.26.7 r4 | REPO.1 | Repository layout
 R-REPO-002 | requirements | active | 0.23.12 r10 | REPO.1 | Shared assets are the single source
-R-REPO-003 | requirements | active | 0.26.15 r13 | REPO.1 | The Python variant after the move
+R-REPO-003 | requirements | active | 0.26.28 r14 | REPO.1 | The Python variant after the move
 R-REPO-004 | requirements | active | 0.26.18 r16 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.26.18 r8 | WEB.4 | The outline: mockitdown-outline
@@ -235,6 +235,6 @@ R-WEB-002 | requirements | active | 0.26.18 r13 | WEB.1 | The mockitdown-mockup 
 R-WEB-003 | requirements | active | 0.26.18 r9 | WEB.2 | Development server
 R-WEB-004 | requirements | active | 0.26.19 r24 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.26.27 r13 | WEB.2 | Web test suites
-R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
+R-WEB-006 | requirements | active | 0.26.28 r3 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.23.3 r4 | WEB.1 | TypeScript release builds on GitHub
 R-WEB-008 | requirements | active | 0.23.11 r5 | WEB.2 | Designer demo and help pages

@@ -2,12 +2,12 @@
 id: R-REPO-003
 title: The Python variant after the move
 status: active
-version: 0.26.15
-rev: 13
+version: 0.26.28
+rev: 14
 page: REPO.1
 slot: reqs
 order: 3
-hash: fa6343dac656
+hash: 41db0ea4f01c
 source: [SRC-8]
 realizes: [F-16]
 requires: [R-REPO-002]
@@ -26,4 +26,5 @@ C7: Each element entry in `shared/reference/<pack>.json` MUST be an object with 
 C8: `tools/gen_reference.py` MUST write `shared/reference/index.json` as `{"groups": [{"title", "packs": [id, …], "entries": [{"pack"} or {"pack", "platform", "name"}, …]}, …]}`, in the order of the Reference menu, `packs` naming each pack once and `entries` what the menu lists; the `packs` of a group only platforms name is empty.
 C9: `tools/gen_reference.py --check` MUST fail when a Reference page or a `shared/reference/` file is missing or out of date.
 C10: The Python wheel and sdist MUST contain the repository's `LICENSE`.
+C11: The Python package's version MUST be written only as `version` in `python/pyproject.toml`, and `mockitdown.__version__` and `mockitdown --version` MUST report it whether the package is installed from a wheel or an sdist, installed editable, or imported from `python/src/` without being installed.
 V1: The Python test suite, including the Zensical example-site build, passes from `python/`, and a wheel built from `python/` installs and renders a mockup in a fresh virtual environment.

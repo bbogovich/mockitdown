@@ -144,6 +144,8 @@ Automated, in the files named (steps 1, 2, 3 and 5 written with R-PACK-018, #54)
 
 The Python variant behaves exactly as before; only paths change. A wheel built after the move holds the same files as the 0.3.0 wheel, plus `icons.json` and `vocabulary.json`, which `icons.py` and `vocabulary.py` now load.
 
+The version has one source so that a release changes one line (#221): `mockitdown.__version__` was a literal, 0.1.0, that no release updated. Imported from a source tree (editable or not, as the tests import it), the package reads the `pyproject.toml` two folders above it, so a version changed there shows without reinstalling; installed from a wheel or an sdist it reads its own distribution metadata, which the build wrote from that file. With neither, it reports `0+unknown`. The release workflow's check that the tag equals the version reads the same `pyproject.toml` entry.
+
 The reference JSON carries the same data as the Reference page of a pack, so the TypeScript pack gallery (R-WEB-004) and the example site show the same samples. `index.json` gives the gallery its side-panel groups (Core, Wireframe, Desktop, Web, Mobile, Retro). The repository's `LICENSE` stays at the root (R-REPO-001.C4) and is copied beside `pyproject.toml` at build time.
 
 Checked at 0.10.1 after R-REPO-002.C8 (`shared/language/roles.json`): the file is a shared asset the wheel and sdist carry through C2, copied by the same build step as `vocabulary.json`; the other clauses are unaffected.
@@ -177,6 +179,16 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 2. C4, C5: `python/tests/test_examples.py` (the example site, `gen_reference.py --check`), `typescript/tests/unit/reference.test.ts`, `typescript/tests/browser/installation.spec.mjs`.
 
+**R-REPO-003.TC-5 — One version, from pyproject.toml**
+
+Automated by `python/tests/test_version.py`:
+
+1. Imported from `python/src/`, `mockitdown.__version__` and `mockitdown --version` (`mockitdown <version>`) equal `version` in `python/pyproject.toml`.
+2. `python/src/mockitdown/__init__.py` assigns no literal to `__version__`.
+3. A wheel built from `python/` and unpacked as an installed copy (its `.dist-info` on `sys.path`, no `pyproject.toml` above it) reports the same version through `__version__` and `--version`.
+
+Checked by hand for #221: a wheel and an sdist, each installed into a fresh virtual environment, and an editable install report the `pyproject.toml` version; after changing only that line, the editable install reports the new version without reinstalling, and a rebuilt wheel does too.
+
 **Realizes.** F-16
 
 | | Statement |
@@ -191,6 +203,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | C8 | `tools/gen_reference.py` MUST write `shared/reference/index.json` as `{"groups": [{"title", "packs": [id, …], "entries": [{"pack"} or {"pack", "platform", "name"}, …]}, …]}`, in the order of the Reference menu, `packs` naming each pack once and `entries` what the menu lists; the `packs` of a group only platforms name is empty. |
 | C9 | `tools/gen_reference.py --check` MUST fail when a Reference page or a `shared/reference/` file is missing or out of date. |
 | C10 | The Python wheel and sdist MUST contain the repository's `LICENSE`. |
+| C11 | The Python package's version MUST be written only as `version` in `python/pyproject.toml`, and `mockitdown.__version__` and `mockitdown --version` MUST report it whether the package is installed from a wheel or an sdist, installed editable, or imported from `python/src/` without being installed. |
 | V1 | The Python test suite, including the Zensical example-site build, passes from `python/`, and a wheel built from `python/` installs and renders a mockup in a fresh virtual environment. |
 
 ---

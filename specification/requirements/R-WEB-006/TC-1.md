@@ -12,7 +12,9 @@ step 1 of R-WEB-004.TC-9 against the published copy:
 2. The page text contains the phrases "pack gallery", "TypeScript renderer", `mockitdown-mockup` and
    `pip install mockitdown` (C2, C3).
 3. A code block contains `loadAssetsFromUrl`, `<mockitdown-mockup pack=` and
-   `<script type="text/mockitdown">`, and has at most fifteen lines; a link's `href` is
+   `<script type="text/mockitdown">`, and has at most fifteen lines; the usage section names
+   `npm run build`, `npm pack`, `npm install` and `ts-vX.Y.Z`, and does not tell the reader to download
+   an archive attached to a release; a link's `href` is
    `https://github.com/bbogovich/mockitdown/releases` and another's ends with `typescript/README.md`
    (C4, C5).
 4. Links to `packs.html`, `../../definition/` and `../../demos/` exist; following `packs.html` reaches

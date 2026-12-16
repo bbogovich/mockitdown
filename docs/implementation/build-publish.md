@@ -1,6 +1,6 @@
 ---
 title: Build and publish
-impl_version: 0.3.206
+impl_version: 0.3.208
 status: draft
 updated: 2026-12-16
 page_id: IMPL.BUILD
@@ -62,8 +62,20 @@ dependencies, extra `markdown = ["Markdown>=3.6,<4", "pymdown-extensions>=10,<14
 The package data are copies of `shared/`, written by `python/setup.py` (which runs
 `tools/sync_shared.py`) at every build from a checkout; the sdist carries them, so a wheel built
 from the sdist needs no `shared/`. The repository's `LICENSE` is copied beside `pyproject.toml` the
-same way. The version is also `mockitdown.__version__`. Build with `cd python && python -m build`
-(not a project dependency).
+same way. Build with `cd python && python -m build` (not a project dependency).
+
+The version is written once, as `version` in `python/pyproject.toml` (R-REPO-003.C11); a release
+changes that line and nothing else. `mockitdown.__version__`, which `mockitdown --version` prints, is
+computed at import by `_package_version()` in `src/mockitdown/__init__.py`:
+
+| Imported from | Reads | Gives |
+|---|---|---|
+| a source tree: `python/src/` without installing (as the tests import it), an editable install, an unpacked sdist | `pyproject.toml` two folders above the package, when its `project.name` is `mockitdown` | the version in that file, at once after an edit, without reinstalling |
+| a wheel, or an sdist installed with `pip` | the installed distribution's metadata (`importlib.metadata.version`), which the build wrote from `pyproject.toml` | the version that was built |
+| neither (the package folder copied on its own) | — | `0+unknown` |
+
+`release.yml` compares the pushed tag with the same `pyproject.toml` entry (`tomllib`), so the tag,
+the wheel's metadata and `--version` agree. `tests/test_version.py` (IT-112) fails when they differ.
 
 ## Repository and branches
 
@@ -323,3 +335,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.195 | 2026-12-15 | The User guide's menu: an entry per platform of a pack and the group "Watch, TV and headset" (R-PACK-048.C7, #197) |
 | 0.3.205 | 2026-12-16 | Audit: the build-and-run steps followed in a fresh clone (Python 3.14, 1660 tests, 3 skipped without `ZENSICAL`; `npm test` 3335 unit and 525 browser tests passed; example site built; the published-site check passes against a Node static server, not against `python3 -m http.server`); `icons/LICENSE.md` in the package data, `gen_role_catalogue.py --check`, `gen_catalogue.py` |
 | 0.3.206 | 2026-12-16 | The local published-site check passes on macOS (a longer connection queue for `http.server`); the action versions of the four workflows, all on Node 24 (#219) |
+| 0.3.208 | 2026-12-16 | The version's one source, `pyproject.toml`, and how `__version__` reads it (R-REPO-003.C11, #221) |
