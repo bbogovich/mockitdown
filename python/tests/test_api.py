@@ -154,7 +154,7 @@ M_OPT_1 = {
     "elements": False, "source": False, "url": None, "imports": {}, "asset_paths": (), "pack_paths": (),
     "embed_assets": True, "max_embed_bytes": 2_000_000, "source_path": None, "show_warnings": False,
     "edit": False, "libraries": {}, "default_device": None, "window": None, "windowed": None,
-    "menubar": None, "app": None,
+    "menubar": None, "app": None, "platform": None,
 }
 PENDING: dict[str, str] = {}
 #: Built fields that a pending issue retires.
@@ -196,12 +196,12 @@ class RenderOptionsTests(unittest.TestCase):
                 "pack": "fluent", "device": "phone", "appearance": "dark", "width": "300", "height": "500",
                 "chrome": "none", "title": "T", "id": "M-1", "caption": "false", "elements": "true",
                 "url": "u", "source": "true", "window": "dialog", "windowed": "false", "menubar": "File",
-                "app": "Mail"}, None)
+                "app": "Mail", "platform": "macos"}, None)
         o = seen["o"]
         self.assertEqual((o.pack, o.device, o.appearance, o.width, o.height, o.chrome, o.title, o.id),
                          ("fluent", "phone", "dark", 300, 500, "none", "T", "M-1"))
-        self.assertEqual((o.caption, o.elements, o.url, o.source, o.window, o.windowed, o.menubar, o.app),
-                         (False, True, "u", True, "dialog", False, "File", "Mail"))
+        self.assertEqual((o.caption, o.elements, o.url, o.source, o.window, o.windowed, o.menubar, o.app,
+                          o.platform), (False, True, "u", True, "dialog", False, "File", "Mail", "macos"))
 
     def test_every_cli_rendering_option_is_a_render_option(self):  # TC-1 (C2)
         seen = {}

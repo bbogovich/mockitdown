@@ -233,6 +233,10 @@ def menubar_cases(split: str) -> list[Case]:
     ]
 
 
+PLATFORM_BODY = ('VStack { Button("Save").buttonStyle(.bordered); Toggle("Wi-Fi", isOn: true)\n'
+                 '  Picker("Size", selection: "M") { Text("S"); Text("M") }.pickerStyle(.menu) }')
+
+
 def option_cases() -> list[Case]:
     body = 'VStack(spacing: 8) { Text("Inbox").id("title"); Button("Compose").id("compose").ref("R-MAIL-001") }'
     return [
@@ -248,6 +252,18 @@ def option_cases() -> list[Case]:
         Case("option-source", "source true appends the block source", body, {"device": "fit", "source": True}),
         Case("option-pack-overrides-import", "the pack option overrides `import <Module>`",
              "import SwiftUI\n" + body, {"device": "fit", "pack": "mui"}),
+        Case("option-platform-fit", "platform at fit: the macOS forms without the frame, its size or its chrome",
+             PLATFORM_BODY, {"pack": "swiftui", "platform": "macos", "device": "fit"}),
+        Case("option-platform-fit-watch", "platform at fit takes the form's variants (a menu picker is a wheel)",
+             PLATFORM_BODY, {"pack": "swiftui", "platform": "watchos", "device": "fit"}),
+        Case("option-platform-device", "platform alone names its default device", PLATFORM_BODY,
+             {"pack": "swiftui", "platform": "tvos", "default_device": "fit"}),
+        Case("option-platform-other-device", "a device beside the platform keeps its own form", PLATFORM_BODY,
+             {"pack": "swiftui", "platform": "macos", "device": "phone"}),
+        Case("option-platform-unknown", "a platform the pack does not name warns and is ignored", body,
+             {"pack": "swiftui", "platform": "beos", "device": "fit"}, diagnostics=True),
+        Case("option-platform-none", "a pack without platforms: the same", body,
+             {"pack": "fluent", "platform": "macos", "device": "fit"}, diagnostics=True),
         Case("option-default-pack", "default_pack applies when nothing names a pack", body,
              {"device": "fit", "default_pack": "bootstrap"}),
     ]

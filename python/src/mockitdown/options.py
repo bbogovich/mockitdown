@@ -23,7 +23,7 @@ DEVICES: dict[str, tuple[int, int]] = {
 FENCE_OPTIONS: dict[str, type] = {
     "pack": str, "device": str, "appearance": str, "width": int, "height": int, "chrome": str,
     "title": str, "id": str, "caption": bool, "elements": bool, "url": str, "source": bool, "window": str,
-    "windowed": bool, "menubar": str, "app": str,
+    "windowed": bool, "menubar": str, "app": str, "platform": str,
 }
 
 
@@ -60,6 +60,9 @@ class RenderOptions:
     menubar: bool | str | None = None
     #: The application name in the menu bar (R-DEV-009.C4). None: @Screen(app:), the title, then "App".
     app: str | None = None
+    #: One of the pack's platforms (R-PACK-047.C4): its default device when no device is named, and the form a
+    #: `fit` figure is drawn as.
+    platform: str | None = None
     #: The import map (R-IMP-002.C7, C8): key → a path, a URL or a list of them. Empty by default (C10).
     imports: Mapping[str, str | list[str] | tuple[str, ...]] = MappingProxyType({})
     #: The page's library blocks (R-IMP-008.C9): name → source, what `import "#name"` resolves against.

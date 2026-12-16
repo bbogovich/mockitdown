@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the Reference section of the example site: one gallery page per pack.
+"""Generate the Reference section of the example site: one gallery page per pack, or per platform of a pack.
 
     python tools/gen_reference.py            # write examples/site/docs/reference/*.md and
                                              #   ../shared/reference/*.json
@@ -18,6 +18,11 @@ place in a `TabView`), rendered once here and simplified until it renders withou
 generated pages build cleanly under `strict: true`. The variants sample shows the sample once per
 variant (`.variant("…")`), side by side and captioned.
 
+A pack with `platforms` (R-PACK-047.C6) has a page and a menu entry per platform, each in the platform's
+group: `reference/<pack>.md` for the default and `reference/<pack>-<platform>.md` for the others. A page
+lists the elements available on its platform, those on no other platform first, every mockup drawn with
+that `platform`.
+
 The same data is written as JSON for the TypeScript variant's pack gallery (R-REPO-003.C5,
 R-WEB-004): `shared/reference/<pack>.json` per pack, hidden packs included (R-PACK-010.C2), and
 `shared/reference/index.json` with the menu groups. Shape of `<pack>.json`::
@@ -27,9 +32,18 @@ R-WEB-004): `shared/reference/<pack>.json` per pack, hidden packs included (R-PA
      "trademarks": "<notice>" | null, "elements": [{"name", "role", "params": [...], "defaults": {...}, "variants": [...], "doc",
                    "own": bool, "sample": "<source>", "variants_sample": "<source>" | null}, ...]}
 
+and, for a pack with platforms only (R-PACK-047.C5), so that nothing is repeated::
+
+    "platforms": [{"id", "name", "group", "devices": [...]}, ...] (the default first), and in an element
+    "platforms": [id, ...] (absent: all), "variant_platforms": {variant: [id, ...]} (the variants not on all
+    the element's), "platform_samples": {id: {"sample"?, "variants_sample"?}} (what differs on a platform from
+    `sample` and `variants_sample`, which are those of the first platform that has the element)
+
 Elements are in page order: the pack's own elements first, then the inherited core vocabulary, each
-sorted by name. `index.json` is `{"groups": [{"title", "packs": [id, ...]}, ...], "hidden": [id, ...]}`,
-the hidden packs sorted by id and in no group; a hidden pack's `group` is null.
+sorted by name. `index.json` is `{"groups": [{"title", "packs": [id, ...], "entries": [...]}, ...], "hidden": [id, ...]}`:
+`packs` holds each pack once, `entries` what the menu lists, `{"pack"}` or, per platform, `{"pack",
+"platform", "name"}`; a group only platforms name has no packs. The hidden packs are sorted by id and in no
+group; a hidden pack's `group` is null.
 
 A pack that declares a `trademarks` notice (R-PACK-008.C11) has it at the foot of its page, under
 "Trademarks", and in its JSON; `trademarks` is null for a pack without one.
@@ -48,7 +62,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 from mockitdown import RenderOptions, render  # noqa: E402
 from mockitdown.options import DEVICES  # noqa: E402
 from mockitdown.packs import registry  # noqa: E402
-from pack_groups import KITS, RETRO, WIREFRAME  # noqa: E402
+from pack_groups import KITS, PLATFORM_AFTER, RETRO, WIREFRAME  # noqa: E402
 
 OUT = ROOT / "examples" / "site" / "docs" / "reference"
 JSON_OUT = ROOT.parent / "shared" / "reference"
@@ -153,22 +167,22 @@ def _call(name: str, e, args: list[str], named: str | None, children: bool, vari
     return src
 
 
-def _diagnostics(src: str, pid: str) -> list[str] | None:
-    """The diagnostics of `src` rendered at fit in pack `pid` (None when it crashes)."""
+def _diagnostics(src: str, pid: str, plat: str | None = None) -> list[str] | None:
+    """The diagnostics of `src` rendered at fit in pack `pid`, for platform `plat` (None when it crashes)."""
     try:
-        res = render(src, RenderOptions(pack=pid, device="fit"))
+        res = render(src, RenderOptions(pack=pid, device="fit", platform=plat))
     except Exception:  # noqa: BLE001 - a crash simply disqualifies the sample
         return None
     return [f"{d.code}: {d.message}" for d in res.diagnostics]
 
 
-def _clean(src: str, pid: str) -> bool:
-    return _diagnostics(src, pid) == []
+def _clean(src: str, pid: str, plat: str | None = None) -> bool:
+    return _diagnostics(src, pid, plat) == []
 
 
-def _declared(name: str, e, pid: str, src: str) -> str:
+def _declared(name: str, e, pid: str, src: str, plat: str | None = None) -> str:
     """A declared sample, verbatim, or SampleError naming the pack and the element (R-PACK-013.C2)."""
-    diags = _diagnostics(src, pid)
+    diags = _diagnostics(src, pid, plat)
     if diags is None:
         raise SampleError(f"pack {pid!r}, element {name!r}: the declared sample does not render: {src}")
     if diags:
@@ -194,14 +208,14 @@ def _named(e, args: list[str]) -> str | None:
     return named
 
 
-def sample(name: str, e, pid: str) -> str:
+def sample(name: str, e, pid: str, plat: str | None = None) -> str:
     """The declared sample, else the richest generic sample call that renders without diagnostics."""
     if getattr(e, "sample", ""):
-        return _declared(name, e, pid, e.sample)
+        return _declared(name, e, pid, e.sample, plat)
     args = _args(e)
     if e.role == "tab":
         for src in (_tab_sample(name, e, args), _tab_sample(name, e, [])):
-            if _clean(src, pid):
+            if _clean(src, pid, plat):
                 return src
     named = _named(e, args)
     kids = e.role in CONTAINERS
@@ -209,7 +223,7 @@ def sample(name: str, e, pid: str) -> str:
              (args[:1], None, False), ([], None, kids), ([], None, False)]
     for a, n, k in tries:
         src = _call(name, e, a, n, k, None)
-        if _clean(src, pid):
+        if _clean(src, pid, plat):
             return src
     return f"{name}()"
 
@@ -224,8 +238,14 @@ def _variant_row(cells: list[tuple[str, str]]) -> str:
     return "HStack(alignment: .top, spacing: 24) {\n" + "\n".join(lines) + "\n}"
 
 
-def variants_sample(name: str, e, pid: str, base: str) -> str | None:
-    vs = [v for v in (e.variants or ()) if isinstance(v, str)][:8]
+def offered_variants(name: str, e, pid: str, plat: str | None = None) -> list[str]:
+    """The element's variants, on platform `plat` those available there (R-PACK-047.C2)."""
+    vs = [v for v in (e.variants or ()) if isinstance(v, str)]
+    return vs if plat is None else [v for v in vs if plat in registry().get(pid).availability(name, v)]
+
+
+def variants_sample(name: str, e, pid: str, base: str, plat: str | None = None) -> str | None:
+    vs = offered_variants(name, e, pid, plat)[:8]
     if not vs:
         return None
     if getattr(e, "sample", ""):
@@ -233,13 +253,13 @@ def variants_sample(name: str, e, pid: str, base: str) -> str | None:
         if not (base.startswith(name + "(") or base.startswith(name + " {") or base.startswith(name + "{")):
             raise SampleError(f"pack {pid!r}, element {name!r}: the element has variants, so its declared "
                               f"sample must be a call of {name}: {base}")
-        return _declared(name, e, pid, _variant_row([(v, f"{base}.variant({_q(v)})") for v in vs]))
+        return _declared(name, e, pid, _variant_row([(v, f"{base}.variant({_q(v)})") for v in vs]), plat)
     args = _args(e)
     kids = e.role in CONTAINERS and base.endswith("}")
     named = _named(e, args)
     cells = [(v, _call(name, e, args, named if named and named in base else None, kids, v)) for v in vs]
     src = _variant_row(cells)
-    return src if _clean(src, pid) else None
+    return src if _clean(src, pid, plat) else None
 
 
 def _cell(x) -> str:
@@ -248,15 +268,34 @@ def _cell(x) -> str:
 
 def element_data(name: str, e, pid: str, own: bool) -> dict:
     """One element of a pack, with its rendered-clean samples (the JSON entry and the page card)."""
-    base = sample(name, e, pid)
-    return {"name": name, "role": e.role, "params": list(e.params or ()),
-            "defaults": {k: v for k, v in (e.defaults or ())}, "variants": list(e.variants or ()),
-            "doc": e.doc or "", "own": own, "sample": base,
-            "variants_sample": variants_sample(name, e, pid, base) if own else None}
+    p = registry().get(pid)
+    on = p.availability(name)
+    first, *others = [_samples(name, e, pid, own, plat) for plat in on or (None,)]
+    d = {"name": name, "role": e.role, "params": list(e.params or ()),
+         "defaults": {k: v for k, v in (e.defaults or ())}, "variants": list(e.variants or ()),
+         "doc": e.doc or "", "own": own, **first}
+    if not p.platforms:
+        return d
+    if len(on) < len(p.platforms):
+        d["platforms"] = list(on)
+    limited = {v: list(p.availability(name, v)) for v in d["variants"] if p.availability(name, v) != on}
+    if limited:
+        d["variant_platforms"] = limited
+    differ = {plat: {k: v for k, v in s.items() if v != first[k]} for plat, s in zip(on[1:], others)}
+    if any(differ.values()):
+        d["platform_samples"] = {plat: s for plat, s in differ.items() if s}
+    return d
 
 
-def element_block(name: str, e, pid: str, own: bool, data: dict | None = None) -> str:
+def _samples(name: str, e, pid: str, own: bool, plat: str | None) -> dict:
+    base = sample(name, e, pid, plat)
+    return {"sample": base, "variants_sample": variants_sample(name, e, pid, base, plat) if own else None}
+
+
+def element_block(name: str, e, pid: str, own: bool, data: dict | None = None, plat: str | None = None) -> str:
     d = data or element_data(name, e, pid, own)
+    d = {**d, **d.get("platform_samples", {}).get(plat, {})}
+    variants = offered_variants(name, e, pid, plat)
     var = d["variants_sample"]
     body = var or d["sample"]
     wide = e.role in WIDE or var is not None
@@ -265,14 +304,15 @@ def element_block(name: str, e, pid: str, own: bool, data: dict | None = None) -
         props.append("arguments " + ", ".join(f"`{p}`" for p in e.params))
     if e.defaults:
         props.append("defaults " + ", ".join(f"`{k}: {v!r}`".replace("'", '"') for k, v in e.defaults))
-    if e.variants:
-        props.append("variants " + ", ".join(f"`{v}`" for v in e.variants))
+    if variants:
+        props.append("variants " + ", ".join(f"`{v}`" for v in variants))
     lines = [f'<div class="ref-card{" ref-card--wide" if wide else ""}" markdown>', "",
              f"### `{name}`", ""]
     if e.doc:
         lines += [_cell(e.doc), ""]
     lines += ['<p class="ref-props">' + _html(" · ".join(props)) + "</p>", ""]
-    lines += [f'```mockitdown pack="{pid}" device="fit" source="true"', body, "```", "", "</div>", ""]
+    of = f' platform="{plat}"' if plat else ""
+    lines += [f'```mockitdown pack="{pid}"{of} device="fit" source="true"', body, "```", "", "</div>", ""]
     return "\n".join(lines)
 
 
@@ -300,28 +340,66 @@ def pack_elements(pid: str) -> list[dict]:
            [element_data(n, p.elements[n], pid, False) for n in core]
 
 
-def page(pid: str, elements: list[dict] | None = None) -> str:
+def address(pid: str, plat: str | None = None) -> str:
+    """The file name of a pack's page, or of a platform's: the default platform keeps the pack's (R-PACK-047.C6)."""
+    p = registry().get(pid)
+    return f"{pid}.md" if plat is None or plat == p.platforms[0].id else f"{pid}-{plat}.md"
+
+
+def title(pid: str, plat: str | None = None) -> str:
+    p = registry().get(pid)
+    return p.platform(plat).name if plat else p.name
+
+
+def offered(pid: str, plat: str | None = None) -> tuple[list[str], list[str]]:
+    """`_split`, on platform `plat` the elements available there (R-PACK-047.C2)."""
+    p = registry().get(pid)
+    own, core = _split(p)
+    if plat is None:
+        return own, core
+    return [n for n in own if plat in p.availability(n)], [n for n in core if plat in p.availability(n)]
+
+
+def _others(p, plat: str) -> list[str]:
+    """The paragraph that links a platform's page to those of the pack's other platforms."""
+    links = [f"[{x.name}]({address(p.id, x.id)})" for x in p.platforms if x.id != plat]
+    mods = ", ".join(f"`import {m}`" for m in p.modules)
+    return [f"This page shows the `{plat}` platform of the one `{p.id}` pack. Its platforms share one import, {mods}, and "
+            f"any element can be written for any of them: {', '.join(links)}.", ""]
+
+
+def page(pid: str, elements: list[dict] | None = None, plat: str | None = None) -> str:
     reg = registry()
     p = reg.get(pid)
-    own, core = _split(p)
+    own, core = offered(pid, plat)
+    device = p.platform(plat).device if plat else p.device
+    forms = [f for f in _forms(p) if not plat or f[0] in p.platform(plat).devices]
+    selected = f'`pack="{p.id}" platform="{plat}"`' if plat else f'`pack="{p.id}"`'
     data = {d["name"]: d for d in (elements or pack_elements(pid))}
     mods = ", ".join(f"`import {m}`" for m in p.modules) or "—"
-    head = [f"# {p.name}", "",
+    head = [f"# {title(pid, plat)}", "",
             "<!-- GENERATED by tools/gen_reference.py from the pack's pack.json — do not edit. -->", "",
             f"**Imitates:** {p.framework} {p.version} · **Pack id:** `{p.id}` · **Selected by:** "
-            f'`pack="{p.id}"`, {mods} · **Default device:** {p.device} ({p.chrome_for(p.device)} chrome)', "",
-            "**Device forms:** " + ", ".join(f"`{f}` ({w} × {h}, {p.chrome_for(f)} chrome)" for f, (w, h) in _forms(p))
+            f'{selected}, {mods} · **Default device:** {device} ({p.chrome_for(device)} chrome)', "",
+            *(_others(p, plat) if plat else []),
+            "**Device forms:** " + ", ".join(f"`{f}` ({w} × {h}, {p.chrome_for(f)} chrome)" for f, (w, h) in forms)
             + ", `fit`", "",
             f"{len(own)} {'own ' if p.parent is not None else ''}elements"
             + (f", plus {len(core)} core elements in this pack's style." if core else "."),
             "Each entry shows the element rendered with sample arguments (and, for the pack's own",
             "elements, each of its variants), the role it maps onto, its positional arguments, its",
             "defaults and variants.", ""]
-    out = head + [f"## {'Pack elements' if p.parent is not None else 'Core vocabulary'}", ""]
-    out += _grid([element_block(n, p.elements[n], pid, True, data[n]) for n in own])
+    only = [n for n in own + core if plat and p.availability(n) == (plat,)]
+    out = list(head)
+    if only:
+        out += [f"## Only in {title(pid, plat)}", ""]
+        out += _grid([element_block(n, p.elements[n], pid, n in p.own_elements, data[n], plat) for n in only])
+        own, core = [n for n in own if n not in only], [n for n in core if n not in only]
+    out += [f"## {'Pack elements' if p.parent is not None else 'Core vocabulary'}", ""]
+    out += _grid([element_block(n, p.elements[n], pid, True, data[n], plat) for n in own])
     if core:
         out += ["## Core vocabulary in this style", ""]
-        out += _grid([element_block(n, p.elements[n], pid, False, data[n]) for n in core])
+        out += _grid([element_block(n, p.elements[n], pid, False, data[n], plat) for n in core])
     if p.trademarks:  # R-PACK-008.C11: the notice at the foot of the page
         out = [*"\n".join(out).rstrip().split("\n"), "", "## Trademarks", "", p.trademarks]
     return "\n".join(out).rstrip() + "\n"
@@ -347,6 +425,20 @@ def groups() -> list[tuple[str, list[str]]]:
     return out + [("Retro", retro)]
 
 
+def entries() -> list[tuple[str, list[tuple[str, str | None]]]]:
+    """The menu: the groups with their entries, a pack or one platform of it (R-PACK-047.C6). A group no pack is in
+    and only platforms name follows the groups of today's platforms, before Retro."""
+    reg = registry()
+    out = {t: [(i, reg.get(i).platforms[0].id if reg.get(i).platforms else None) for i in ids] for t, ids in groups()}
+    retro = out.pop("Retro")
+    for pid in [i for _, ids in groups() for i in ids]:
+        for p in reg.get(pid).platforms[1:]:
+            listed = out.setdefault(p.group, [])
+            after = [i for i, (q, _) in enumerate(listed) if q == PLATFORM_AFTER.get((pid, p.id))]
+            listed.insert(after[0] + 1 if after else len(listed), (pid, p.id))
+    return [*out.items(), ("Retro", retro)]
+
+
 def hidden() -> list[str]:
     """The hidden (easter-egg) packs, sorted by id (R-PACK-010.C2)."""
     reg = registry()
@@ -357,28 +449,28 @@ def index() -> str:
     reg = registry()
     out = ["# Reference", "",
            "<!-- GENERATED by tools/gen_reference.py — do not edit. -->", "",
-           "One page per pack: every element it offers, rendered in its style, with the role it maps",
-           "onto, its arguments, defaults and variants. **Core** is the vocabulary every pack inherits.", ""]
-    for title, ids in groups():
-        out += [f"## {title}", "", "| Pack | Imitates | Selected by | Elements |", "|---|---|---|---|"]
-        for i in ids:
+           "One page per pack, or per platform of a pack: every element it offers, rendered in its style, with",
+           "the role it maps onto, its arguments, defaults and variants. **Core** is the vocabulary every pack inherits.", ""]
+    for group, ids in entries():
+        out += [f"## {group}", "", "| Pack | Imitates | Selected by | Elements |", "|---|---|---|---|"]
+        for i, plat in ids:
             p = reg.get(i)
             mods = ", ".join(f"`{m}`" for m in p.modules) or "—"
-            out.append(f"| [{p.name}]({i}.md) | {p.framework} {p.version} | {mods} | {len(p.elements)} |")
+            out.append(f"| [{title(i, plat)}]({address(i, plat)}) | {p.framework} {p.version} | {mods} "
+                       f"| {sum(map(len, offered(i, plat)))} |")
         out.append("")
     return "\n".join(out)
 
 
 def nav_yaml() -> str:
     """The Reference block of the example site's nav (pasted by `--nav`)."""
-    reg = registry()
     lines = ["  - Reference:", "      - Overview: reference/index.md"]
-    for title, ids in groups():
-        if title == "Core":
+    for group, ids in entries():
+        if group == "Core":
             lines.append(f"      - Core (base): reference/base.md")
             continue
-        lines.append(f"      - {title}:")
-        lines += [f"          - {reg.get(i).name}: reference/{i}.md" for i in ids]
+        lines.append(f"      - {group}:")
+        lines += [f"          - {title(i, plat)}: reference/{address(i, plat)}" for i, plat in ids]
     return "\n".join(lines)
 
 
@@ -404,21 +496,30 @@ def _forms(p) -> list[tuple[str, tuple[int, int]]]:
 
 def pack_json(pid: str, group: str | None, elements: list[dict]) -> str:
     p = registry().get(pid)
+    platforms = [{"id": x.id, "name": x.name, "group": x.group, "devices": list(x.devices)} for x in p.platforms]
     return _json({"id": p.id, "name": p.name, "framework": p.framework, "version": p.version,
                   "modules": list(p.modules), "device": p.device, "chrome": p.chrome_for(p.device),
                   "devices": [{"name": f, "size": list(size), "chrome": p.chrome_for(f)} for f, size in _forms(p)],
-                  "group": group, "trademarks": p.trademarks or None, "elements": elements})
+                  "group": group, "trademarks": p.trademarks or None, **({"platforms": platforms} if platforms else {}),
+                  "elements": elements})
+
+
+def _entry(pid: str, plat: str | None) -> dict:
+    return {"pack": pid, "platform": plat, "name": title(pid, plat)} if plat else {"pack": pid}
 
 
 def files() -> dict[Path, str]:
+    packs = dict(groups())
     out = {MKDOCS: mkdocs_text(), OUT / "index.md": index(),
-           JSON_OUT / "index.json": _json({"groups": [{"title": t, "packs": ids} for t, ids in groups()],
+           JSON_OUT / "index.json": _json({"groups": [{"title": t, "packs": packs.get(t, []), "entries": [_entry(*x) for x in es]}
+                                                      for t, es in entries()],
                                            "hidden": hidden()})}
-    for title, ids in groups():
+    for group, ids in packs.items():
         for i in ids:
             elements = pack_elements(i)
-            out[OUT / f"{i}.md"] = page(i, elements)
-            out[JSON_OUT / f"{i}.json"] = pack_json(i, title, elements)
+            for plat in [x.id for x in registry().get(i).platforms] or [None]:
+                out[OUT / address(i, plat)] = page(i, elements, plat)
+            out[JSON_OUT / f"{i}.json"] = pack_json(i, group, elements)
     for i in hidden():  # reference data for the gallery only: no page, no nav entry
         out[JSON_OUT / f"{i}.json"] = pack_json(i, None, pack_elements(i))
     return out

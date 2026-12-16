@@ -110,7 +110,7 @@ class OfferedForms(unittest.TestCase):
         self.assertEqual([d["name"] for d in swiftui["devices"]][-3:], ["watch", "vision", "tv"])
         self.assertEqual(swiftui["devices"][-3], {"name": "watch", "size": [208, 248], "chrome": "watchos"})
         self.assertNotIn("watch", [d["name"] for d in mui["devices"]])
-        page = (ROOT / "examples" / "site" / "docs" / "reference" / "swiftui.md").read_text(encoding="utf-8")
+        page = (ROOT / "examples" / "site" / "docs" / "reference" / "swiftui-watchos.md").read_text(encoding="utf-8")
         self.assertIn("`watch` (208 × 248, watchos chrome)", page)
         self.assertNotIn("`watch`", (ROOT / "examples" / "site" / "docs" / "reference" / "mui.md").read_text(encoding="utf-8"))
 

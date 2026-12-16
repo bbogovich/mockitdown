@@ -139,8 +139,8 @@ EXTENSION_OPTIONS = ["default_pack", "default_appearance", "default_device", "im
                      "pack_paths", "embed_assets", "max_embed_bytes", "css", "strict", "caption", "elements",
                      "show_warnings", "callout_refs"]
 #: R-MDX-003.C1, by hand: the fence attributes.
-FENCE_ATTRIBUTES = ["pack", "device", "appearance", "chrome", "title", "id", "url", "library", "window", "menubar",
-                    "app", "width", "height", "caption", "elements", "source", "windowed"]
+FENCE_ATTRIBUTES = ["pack", "device", "platform", "appearance", "chrome", "title", "id", "url", "library", "window",
+                    "menubar", "app", "width", "height", "caption", "elements", "source", "windowed"]
 #: The one import map the Installation page writes for every integration (R-PACK-030.C5).
 EXAMPLE_MAP_TARGET = "vendor/acme/"
 

@@ -28,7 +28,7 @@ export const FENCE_OPTIONS: ReadonlyMap<string, "str" | "int" | "bool"> = new Ma
   ["pack", "str"], ["device", "str"], ["appearance", "str"], ["width", "int"], ["height", "int"],
   ["chrome", "str"], ["title", "str"], ["id", "str"], ["caption", "bool"], ["elements", "bool"],
   ["url", "str"], ["source", "bool"], ["window", "str"], ["windowed", "bool"],
-  ["menubar", "str"], ["app", "str"],
+  ["menubar", "str"], ["app", "str"], ["platform", "str"],
 ] as const);
 
 /**
@@ -71,6 +71,11 @@ export interface RenderOptions {
   menubar: boolean | string | null;
   /** The application name in the menu bar (R-DEV-009.C4). null: `@Screen(app:)`, the title, then "App". */
   app: string | null;
+  /**
+   * One of the pack's platforms (R-PACK-047.C4): its default device when no device is named, and the form a
+   * `fit` figure is drawn as.
+   */
+  platform: string | null;
   /**
    * The import map (R-IMP-002.C7, C8): key → a path, a URL or a list of them. Empty by default: then,
    * without a source path, an import tries its path as written (R-WEB-001.C10).
@@ -115,6 +120,7 @@ export const DEFAULT_OPTIONS: Readonly<RenderOptions> = Object.freeze({
   windowed: null,
   menubar: null,
   app: null,
+  platform: null,
   imports: Object.freeze({}),
   libraries: Object.freeze({}),
   source_path: null,

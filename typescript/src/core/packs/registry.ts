@@ -58,10 +58,15 @@ export class ElementDef {
    * for this element (R-PACK-017.C3, M-PACK-2.F8); empty when it has none.
    */
   readonly types: ReadonlyMap<string, TypeSpec>;
+  /** The platforms of the pack that declares it the element is available on (R-PACK-047.C2); empty: all. */
+  readonly platforms: readonly string[];
+  /** Variant → the platforms it is available on, for the variants that are not on all the element is. */
+  readonly variant_platforms: ReadonlyMap<string, readonly string[]>;
 
   constructor(name: string, role: string, params: readonly string[] = [], defaults: readonly (readonly [string, Value])[] = [],
     variants: readonly string[] = [], doc = "", attrs: readonly (readonly [string, string])[] = [],
-    rules: ElementRules | null = null, types: ReadonlyMap<string, TypeSpec> = new Map()) {
+    rules: ElementRules | null = null, types: ReadonlyMap<string, TypeSpec> = new Map(),
+    platforms: readonly string[] = [], variantPlatforms: ReadonlyMap<string, readonly string[]> = new Map()) {
     this.name = name;
     this.role = role;
     this.params = params;
@@ -71,6 +76,8 @@ export class ElementDef {
     this.attrs = attrs;
     this.rules = rules;
     this.types = types;
+    this.platforms = platforms;
+    this.variant_platforms = variantPlatforms;
     Object.freeze(this);
   }
 
@@ -85,6 +92,18 @@ export class ElementDef {
     for (const [k, v] of this.attrs) if (k === label) found = v;
     return found;
   }
+}
+
+/** One platform a pack is presented for (R-PACK-047.C1). */
+export interface Platform {
+  readonly id: string;
+  readonly name: string;
+  /** The title of the group it is listed in. */
+  readonly group: string;
+  /** Device forms of the pack, the platform's default first. */
+  readonly devices: readonly string[];
+  /** Inherited elements it leaves out (R-PACK-047.C2). */
+  readonly omits: readonly string[];
 }
 
 export class Pack {
@@ -132,6 +151,8 @@ export class Pack {
   hidden = false;
   /** Element names defined by this pack itself (not inherited), for documentation. */
   own_elements: readonly string[] = [];
+  /** The platforms the pack is presented for, the default first (R-PACK-047.C1); never its parent's. */
+  platforms: readonly Platform[] = [];
 
   constructor(id: string, name: string) {
     this.id = id;
@@ -140,6 +161,24 @@ export class Pack {
 
   element(name: string): ElementDef | null {
     return this.elements.get(name) ?? null;
+  }
+
+  platform(id: string): Platform | null {
+    return this.platforms.find((p) => p.id === id) ?? null;
+  }
+
+  /**
+   * The platforms an element, or a variant of it, is presented on, in the pack's order (R-PACK-047.C2); empty
+   * for a pack without platforms. Nothing in rendering reads it (C3).
+   */
+  availability(element: string, variant: string | null = null): string[] {
+    const e = this.elements.get(element);
+    if (!e) return [];
+    const own = this.own_elements.includes(element);
+    const named = own ? e.platforms : [];
+    const styles = own && variant !== null ? e.variant_platforms.get(variant) ?? [] : [];
+    return this.platforms.filter((p) => (!named.length || named.includes(p.id)) && !p.omits.includes(element)
+      && (!styles.length || styles.includes(p.id))).map((p) => p.id);
   }
 
   /** This pack and its ancestors, root first. */
@@ -213,7 +252,18 @@ function makeElement(name: string, raw: unknown, where: string): ElementDef {
     sortedItems(dict(d.get("attrs", new PyDict()))) as [string, string][],
     elementRules(d.get("rules", null)),
     typeMap(d.get("types", null)),
+    list(d.get("platforms", [])).map((p) => pyStr(p)),
+    new Map(dict(d.get("variantPlatforms", null)).items()
+      .map(([v, ps]) => [String(v), list(ps).map((p) => pyStr(p))] as [string, string[]])),
   );
+}
+
+function makePlatform(id: string, raw: unknown): Platform {
+  const d = dict(raw);
+  const names = (key: string) => list(d.get(key, [])).map((x) => pyStr(x));
+  return Object.freeze({
+    id, name: pyStr(d.get("name", id)), group: pyStr(d.get("group", "")), devices: names("devices"), omits: names("omits"),
+  });
 }
 
 /** An element's `rules` (R-PACK-016.C5): `{accepts, widens}` with the role and `@category` names, or null. */
@@ -384,6 +434,7 @@ export class PackRegistry {
     pack.css = data.css ?? "";
     pack.hidden = pyBool(raw.get("hidden", false));
     pack.own_elements = [...own.keys()];
+    pack.platforms = dict(raw.get("platforms", null)).items().map(([k, v]) => makePlatform(String(k), v));
     this.cache.set(packId, pack);
     return pack;
   }

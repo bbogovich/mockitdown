@@ -13,8 +13,8 @@
  * `code` property instead (R-WEB-002.C9). Other children are ignored and never shown.
  *
  * Attributes: the fence attributes (`pack`, `device`, `appearance`, `chrome`, `title`, `id`, `url`,
- * `width`, `height`, `caption`, `elements`, `source`, `window`, `windowed`, `menubar`, `app`) with the fence's
- * meanings, plus `import-base` and `asset-base` (URLs, default: the document's base URL), `imports` (an
+ * `width`, `height`, `caption`, `elements`, `source`, `window`, `windowed`, `menubar`, `app`,
+ * `platform`) with the fence's meanings, plus `import-base` and `asset-base` (URLs, default: the document's base URL), `imports` (an
  * import map as JSON, on top of the document's `<script type="mockitdown-imports">`, R-WEB-002.C14) and the boolean `edit`,
  * which renders with the `edit` option (R-EDIT-004: `data-mkd-node` and `data-mkd-derived` on role roots;
  * R-WEB-002.C13) and, like the base URLs, is no fence attribute. A boolean attribute

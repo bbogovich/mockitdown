@@ -1,0 +1,3 @@
+// platform alone names its default device
+VStack { Button("Save").buttonStyle(.bordered); Toggle("Wi-Fi", isOn: true)
+  Picker("Size", selection: "M") { Text("S"); Text("M") }.pickerStyle(.menu) }

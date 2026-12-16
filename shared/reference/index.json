@@ -4,12 +4,22 @@
    "title": "Core",
    "packs": [
     "base"
+   ],
+   "entries": [
+    {
+     "pack": "base"
+    }
    ]
   },
   {
    "title": "Wireframe",
    "packs": [
     "sketch"
+   ],
+   "entries": [
+    {
+     "pack": "sketch"
+    }
    ]
   },
   {
@@ -22,6 +32,34 @@
     "qt",
     "avalonia",
     "kde-plasma"
+   ],
+   "entries": [
+    {
+     "pack": "fluent"
+    },
+    {
+     "pack": "swiftui",
+     "platform": "macos",
+     "name": "SwiftUI for macOS"
+    },
+    {
+     "pack": "appkit-classic"
+    },
+    {
+     "pack": "catalyst"
+    },
+    {
+     "pack": "gtk"
+    },
+    {
+     "pack": "qt"
+    },
+    {
+     "pack": "avalonia"
+    },
+    {
+     "pack": "kde-plasma"
+    }
    ]
   },
   {
@@ -43,6 +81,56 @@
     "fluent-web",
     "chakra",
     "mantine"
+   ],
+   "entries": [
+    {
+     "pack": "mui"
+    },
+    {
+     "pack": "angular-material"
+    },
+    {
+     "pack": "sapui5"
+    },
+    {
+     "pack": "bootstrap"
+    },
+    {
+     "pack": "shadcn"
+    },
+    {
+     "pack": "antd"
+    },
+    {
+     "pack": "tailwind"
+    },
+    {
+     "pack": "carbon"
+    },
+    {
+     "pack": "primer"
+    },
+    {
+     "pack": "vuetify"
+    },
+    {
+     "pack": "prime"
+    },
+    {
+     "pack": "slds"
+    },
+    {
+     "pack": "atlassian"
+    },
+    {
+     "pack": "fluent-web"
+    },
+    {
+     "pack": "chakra"
+    },
+    {
+     "pack": "mantine"
+    }
    ]
   },
   {
@@ -56,6 +144,55 @@
     "palm",
     "wince",
     "blackberry"
+   ],
+   "entries": [
+    {
+     "pack": "swiftui",
+     "platform": "ios",
+     "name": "SwiftUI for iOS and iPadOS"
+    },
+    {
+     "pack": "android"
+    },
+    {
+     "pack": "ionic"
+    },
+    {
+     "pack": "flutter"
+    },
+    {
+     "pack": "newton"
+    },
+    {
+     "pack": "palm"
+    },
+    {
+     "pack": "wince"
+    },
+    {
+     "pack": "blackberry"
+    }
+   ]
+  },
+  {
+   "title": "Watch, TV and headset",
+   "packs": [],
+   "entries": [
+    {
+     "pack": "swiftui",
+     "platform": "watchos",
+     "name": "SwiftUI for watchOS"
+    },
+    {
+     "pack": "swiftui",
+     "platform": "visionos",
+     "name": "SwiftUI for visionOS"
+    },
+    {
+     "pack": "swiftui",
+     "platform": "tvos",
+     "name": "SwiftUI for tvOS"
+    }
    ]
   },
   {
@@ -86,6 +223,83 @@
     "aqua",
     "winxp",
     "vista"
+   ],
+   "entries": [
+    {
+     "pack": "nls"
+    },
+    {
+     "pack": "xerox-alto"
+    },
+    {
+     "pack": "perq"
+    },
+    {
+     "pack": "xerox-star"
+    },
+    {
+     "pack": "lisa"
+    },
+    {
+     "pack": "visi-on"
+    },
+    {
+     "pack": "mac-classic"
+    },
+    {
+     "pack": "gem"
+    },
+    {
+     "pack": "win1"
+    },
+    {
+     "pack": "geos"
+    },
+    {
+     "pack": "news"
+    },
+    {
+     "pack": "win2"
+    },
+    {
+     "pack": "amiga"
+    },
+    {
+     "pack": "gsos"
+    },
+    {
+     "pack": "nextstep"
+    },
+    {
+     "pack": "riscos"
+    },
+    {
+     "pack": "win31"
+    },
+    {
+     "pack": "irix"
+    },
+    {
+     "pack": "win95"
+    },
+    {
+     "pack": "beos"
+    },
+    {
+     "pack": "macos9"
+    },
+    {
+     "pack": "cde"
+    },
+    {
+     "pack": "aqua"
+    },
+    {
+     "pack": "winxp"
+    },
+    {
+     "pack": "vista"
+    }
    ]
   }
  ],

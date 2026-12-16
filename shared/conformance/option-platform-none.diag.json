@@ -1,0 +1,16 @@
+{
+  "packs": [
+    "base",
+    "fluent"
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "platform",
+      "message": "unknown platform 'macos'; ignored (pack 'fluent' has no platforms)",
+      "line": 0,
+      "col": 0,
+      "source": ""
+    }
+  ]
+}

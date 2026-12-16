@@ -1,0 +1,3 @@
+// platform at fit: the macOS forms without the frame, its size or its chrome
+VStack { Button("Save").buttonStyle(.bordered); Toggle("Wi-Fi", isOn: true)
+  Picker("Size", selection: "M") { Text("S"); Text("M") }.pickerStyle(.menu) }

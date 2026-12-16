@@ -20,7 +20,7 @@
 import type { Diagnostics } from "../diagnostics.js";
 import { EnumValue, walk, type Screen, type View } from "../model.js";
 import { DEVICES, parseBool, type RenderOptions } from "../options.js";
-import type { Pack } from "../packs/registry.js";
+import type { Pack, Platform } from "../packs/registry.js";
 import { sha1Hex } from "../sha1.js";
 import { intStr, pyBool, pyRepr, pyStr, strRepr, strTitle } from "../values.js";
 import * as chromeMod from "./chrome.js";
@@ -36,8 +36,21 @@ function metaStr(screen: Screen, key: string): string | null {
   return pyBool(screen.meta.get(key, null)) ? pyStr(screen.meta.get(key)) : null;
 }
 
-function resolveDevice(screen: Screen, opts: RenderOptions, diags: Diagnostics): [string, readonly [number, number] | null] {
-  let device = opts.device || metaStr(screen, "device") || opts.default_device || screen.pack.device;
+/** The pack's platform the figure names (R-PACK-047.C4); one the pack does not name warns and is ignored. */
+function resolvePlatform(pack: Pack, opts: RenderOptions, diags: Diagnostics): Platform | null {
+  if (!opts.platform) return null;
+  const platform = pack.platform(opts.platform);
+  if (platform === null) {
+    const known = pack.platforms.length ? `known: ${pack.platforms.map((p) => p.id).join(", ")}`
+      : `pack ${strRepr(pack.id)} has no platforms`;
+    diags.warning(`unknown platform ${strRepr(opts.platform)}; ignored (${known})`, null, "platform");
+  }
+  return platform;
+}
+
+function resolveDevice(screen: Screen, opts: RenderOptions, diags: Diagnostics,
+  platform: Platform | null): [string, readonly [number, number] | null] {
+  let device = opts.device || metaStr(screen, "device") || platform?.devices[0] || opts.default_device || screen.pack.device;
   if (device === "fit") return ["fit", null];
   if (opts.width && opts.height) return [device, [opts.width, opts.height]];
   let size = screen.pack.sizes.get(device) ?? DEVICES.get(device) ?? null;
@@ -195,7 +208,8 @@ function titleToolbar(views: readonly View[], renderer: Renderer): [string, stri
 
 export function renderScreen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags: Diagnostics, source = ""): string {
   const pack = screen.pack;
-  const [device, size] = resolveDevice(screen, opts, diags);
+  const platform = resolvePlatform(pack, opts, diags);
+  const [device, size] = resolveDevice(screen, opts, diags, platform);
   let appearance = opts.appearance || metaStr(screen, "appearance") || opts.default_appearance;
   if (!["light", "dark", "auto", "both"].includes(appearance)) {
     diags.warning(`unknown appearance ${strRepr(appearance)}; using light`, null, "appearance");
@@ -232,15 +246,19 @@ export function renderScreen(screen: Screen, renderer: Renderer, opts: RenderOpt
 
   renderer.anchorPrefix = anchorPrefix(pack.id, source);
   const [views, unified] = windowViews(screen, chromeKind, diags);
-  const idiom = screenIdiom(views, pack, diags, device);
+  // A `fit` figure of a platform is drawn as the platform's default form (R-PACK-047.C4).
+  const form = (device === "fit" && platform?.devices[0]) || device;
+  const idiom = screenIdiom(views, pack, diags, form);
   // A screen is drawn as its idiom's form inside the device's frame (R-PACK-041.C2); an idiom without a form of its
   // own at the device's form (R-PACK-043.C2).
-  const drawn = idiom ? pack.idioms.get(idiom) || device : device;
+  const drawn = idiom ? pack.idioms.get(idiom) || form : form;
   renderer.device = drawn;
   const mode = chromeKind === "macos" && unified ? titlebarMode(views, renderer) : "";
   if (idiom) windowAttr += ` data-idiom="${esc(idiom)}"`;
   if (mode) windowAttr += ` data-titlebar="${mode}"`;
   if (menubar) windowAttr += ' data-menubar="true"';
+  // What a stylesheet keys on the chrome, which a fit figure has not.
+  if (platform && device === "fit") windowAttr += ` data-platform="${esc(platform.id)}"`;
   // The menu bar, then the title bar's toolbar are rendered before the body, in document order (anchors
   // number alike).
   let bar = "";

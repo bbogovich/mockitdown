@@ -17,7 +17,7 @@ test("the entry imports in Node without defining elements; tags begin with mocki
   assert.deepEqual([...entry.LIBRARY_ATTRIBUTES], ["name", "source", "import-base", "imports"]);
   assert.deepEqual([...entry.MOCKUP_ATTRIBUTES], [
     "pack", "device", "appearance", "width", "height", "chrome", "title", "id", "caption", "elements",
-    "url", "source", "window", "windowed", "menubar", "app", "import-base", "asset-base", "imports", "edit",
+    "url", "source", "window", "windowed", "menubar", "app", "platform", "import-base", "asset-base", "imports", "edit",
   ]);
 });
 

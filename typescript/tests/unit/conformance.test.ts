@@ -25,8 +25,8 @@ interface Expected {
   diagnostics: { severity: string; code: string; message: string; line: number; col: number; source: string }[];
 }
 
-/** Diagnostic codes only the renderer reports (assets, icons, device, chrome, appearance, roles). */
-const RENDER_STAGE = new Set(["appearance", "asset", "chart", "chrome", "device", "icon", "role"]);
+/** Diagnostic codes only the renderer reports (assets, icons, device, platform, chrome, appearance, roles). */
+const RENDER_STAGE = new Set(["appearance", "asset", "chart", "chrome", "device", "icon", "platform", "role"]);
 
 const cases = (JSON.parse(readFileSync(join(CONF, "index.json"), "utf8")) as { cases: { name: string; area: string }[] }).cases;
 const render = core.render;

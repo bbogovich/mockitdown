@@ -17,7 +17,7 @@ OPTION_KEYS: dict[str, type] = {
     "pack": str, "default_pack": str, "device": str, "default_device": str, "appearance": str,
     "default_appearance": str, "width": int, "height": int, "chrome": str, "title": str, "id": str,
     "caption": bool, "elements": bool, "source": bool, "window": str, "url": str, "show_warnings": bool,
-    "windowed": bool, "menubar": (bool, str), "app": str, "edit": bool, "libraries": dict,
+    "windowed": bool, "menubar": (bool, str), "app": str, "platform": str, "edit": bool, "libraries": dict,
 }
 
 #: A 1×1-ish inline SVG, used wherever a case needs an image without a file.

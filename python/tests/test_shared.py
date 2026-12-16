@@ -210,8 +210,8 @@ class ReferenceJsonTests(unittest.TestCase):
             self.assertEqual(data["id"], pid)
             self.assertTrue(data["elements"])
             e = data["elements"][0]
-            self.assertEqual(set(e), {"name", "role", "params", "defaults", "variants", "doc", "own",
-                                      "sample", "variants_sample"})
+            self.assertEqual(set(e) - {"platforms", "variant_platforms", "platform_samples"}, {"name", "role", "params", "defaults", "variants", "doc", "own",
+                                      "sample", "variants_sample"})  # availability: test_platforms
 
 
     def test_the_trademark_notice_is_in_the_reference_data(self):  # R-PACK-008 TC-3 step 2 (C11), R-WEB-004 TC-12 (C35)

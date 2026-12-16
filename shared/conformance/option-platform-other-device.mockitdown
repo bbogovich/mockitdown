@@ -1,0 +1,3 @@
+// a device beside the platform keeps its own form
+VStack { Button("Save").buttonStyle(.bordered); Toggle("Wi-Fi", isOn: true)
+  Picker("Size", selection: "M") { Text("S"); Text("M") }.pickerStyle(.menu) }

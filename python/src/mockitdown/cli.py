@@ -35,7 +35,8 @@ def _read(path: str) -> tuple[str, Path | None]:
 
 def _options(a: argparse.Namespace, source_path: Path | None) -> RenderOptions:
     return RenderOptions(
-        pack=a.pack, default_pack=a.default_pack, device=a.device, appearance=a.appearance,
+        pack=a.pack, default_pack=a.default_pack, device=a.device, platform=a.platform,
+        appearance=a.appearance,
         width=a.width, height=a.height, chrome=a.chrome or "auto", title=a.title, windowed=a.windowed,
         menubar=a.menubar, app=a.app,
         elements=a.elements, imports=_import_map(a.imports),
@@ -76,6 +77,8 @@ def _common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--pack", help="pack id (overrides the source's import)")
     p.add_argument("--default-pack", default="base", help="pack when the source names none")
     p.add_argument("--device", help=_device_help())
+    p.add_argument("--platform", help="a platform of the pack (mockitdown packs): its default device, and the form "
+                                      "'fit' is drawn as")
     p.add_argument("--appearance", choices=APPEARANCES)
     p.add_argument("--width", type=int)
     p.add_argument("--height", type=int)
@@ -159,13 +162,16 @@ def cmd_packs(a: argparse.Namespace) -> int:
             continue
         rows.append({"id": p.id, "name": p.name, "framework": p.framework, "version": p.version,
                      "modules": list(p.modules), "device": p.device, "devices": p.forms(), "elements": len(p.elements),
-                     "own_elements": list(p.own_elements)})
+                     "own_elements": list(p.own_elements),
+                     "platforms": [{"id": x.id, "name": x.name, "group": x.group, "devices": list(x.devices)}
+                                   for x in p.platforms]})
     if a.json:
         print(json.dumps(rows, indent=2))
     else:
         for r in rows:
             mods = ", ".join(r["modules"])
-            print(f"{r['id']:<18} {r['name']:<22} {r['elements']:>4} elements  import {mods}")
+            print(f"{r['id']:<18} {r['name']:<22} {r['elements']:>4} elements  import {mods}"
+                  + (f"  platforms {', '.join(x['id'] for x in r['platforms'])}" if r["platforms"] else ""))
     return 0
 
 

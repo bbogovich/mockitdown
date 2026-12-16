@@ -150,7 +150,8 @@ function knownPack(id) {
 
 function buildNav() {
   const nav = $("packs");
-  nav.replaceChildren(...gallery.groups.map((g) => h("section", { class: "group" },
+  // A group only platforms of a pack name (R-PACK-047.C5) has entries and no pack of its own to list.
+  nav.replaceChildren(...gallery.groups.filter((g) => g.packs.length).map((g) => h("section", { class: "group" },
     h("h2", {}, g.title),
     h("ul", {}, g.packs.map((id) => h("li", {},
       h("a", { href: hashFor(id), dataset: { pack: id } }, h("span", {}, id), h("span", { class: "id" }, "")))))),

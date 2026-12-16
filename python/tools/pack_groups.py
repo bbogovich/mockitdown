@@ -5,6 +5,9 @@ and MOBILE it is listed with what it imitates: a UI toolkit, or an operating sys
 older one that declares `period` rules (PERIOD_SYSTEM). Everything below the groups is derived. `gen_reference.py`
 orders the menus by these groups; the tests read them to know which packs owe a period (R-PACK-031.C1), examples of
 their system (R-PACK-008.C10, C12) and a place in the nav. Hidden packs are in no group.
+
+A pack with platforms (R-PACK-047) is listed here once, at the place of its default platform; its other platforms stand
+at the end of the groups they name, or after the pack PLATFORM_AFTER gives.
 """
 
 TOOLKIT, MODERN_SYSTEM, PERIOD_SYSTEM = "toolkit", "modern system", "period system"
@@ -14,6 +17,9 @@ WIREFRAME = ("sketch",)
 
 _DESKTOP = {"fluent": MODERN_SYSTEM, "appkit-classic": MODERN_SYSTEM, "catalyst": TOOLKIT, "gtk": MODERN_SYSTEM, "qt": TOOLKIT, "avalonia": TOOLKIT,
             "kde-plasma": MODERN_SYSTEM}
+
+#: (pack, platform) → the pack its entry follows in the platform's group (R-PACK-047.C6).
+PLATFORM_AFTER = {("swiftui", "macos"): "fluent"}
 
 #: UI toolkits and design systems of the web.
 WEB = ("mui", "angular-material", "sapui5", "bootstrap", "shadcn", "antd", "tailwind", "carbon", "primer", "vuetify",

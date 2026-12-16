@@ -139,6 +139,7 @@ nav:
           - Sketch: reference/sketch.md
       - Desktop:
           - Fluent (WinUI 3): reference/fluent.md
+          - SwiftUI for macOS: reference/swiftui-macos.md
           - AppKit (macOS 14): reference/appkit-classic.md
           - Mac Catalyst: reference/catalyst.md
           - GTK 4 · libadwaita: reference/gtk.md
@@ -163,7 +164,7 @@ nav:
           - Chakra UI: reference/chakra.md
           - Mantine: reference/mantine.md
       - Mobile:
-          - SwiftUI: reference/swiftui.md
+          - SwiftUI for iOS and iPadOS: reference/swiftui.md
           - Android · Jetpack Compose: reference/android.md
           - Ionic: reference/ionic.md
           - Flutter: reference/flutter.md
@@ -171,6 +172,10 @@ nav:
           - Palm OS: reference/palm.md
           - Windows CE (Pocket PC): reference/wince.md
           - BlackBerry: reference/blackberry.md
+      - Watch, TV and headset:
+          - SwiftUI for watchOS: reference/swiftui-watchos.md
+          - SwiftUI for visionOS: reference/swiftui-visionos.md
+          - SwiftUI for tvOS: reference/swiftui-tvos.md
       - Retro:
           - NLS (oN-Line System): reference/nls.md
           - Xerox Alto: reference/xerox-alto.md

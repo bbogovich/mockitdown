@@ -12,10 +12,16 @@ element names, maps them onto roles with default attributes, and restyles the ro
     extends             parent pack id (default "base"; base itself has none)
     modules             names accepted by `import <Module>` to select the pack
     device              default device form: phone | tablet | desktop
+    platforms           the platforms the pack is presented once for, in order, the first the default (R-PACK-047.C1):
+                        id → {"name", "group" (the title of the group it is listed in), "devices" (forms of the pack,
+                        the platform's default first), "omits" (inherited elements it leaves out)}. A child pack does
+                        not inherit them. They decide what is presented, never how or whether an element renders
     chrome              device form → chrome kind (ios, ipados, macos, windows, android, browser, none)
     hidden              true for packs left out of listings (they still work when named)
     tokens              {"light": {name: value}, "dark": {name: value}} → --mkd-<name> CSS properties
-    elements            Name → {role, params, defaults, variants, doc, attrs, sample}
+    elements            Name → {role, params, defaults, variants, doc, attrs, sample, platforms, variantPlatforms};
+                        ``platforms`` lists the platforms the element is available on (absent: all) and
+                        ``variantPlatforms`` maps a variant to those it is (R-PACK-047.C2)
     modifiers           modifier name → {"attr": attribute it sets, "value": optional fixed value}
     fonts               font style aliases → canonical font style (e.g. "h4": "title2")
     sizes               device form → [width, height] in CSS points; a form not among the default sizes is
@@ -81,10 +87,32 @@ class ElementDef:
     sample: str = ""
     #: Names its ``types`` (R-PACK-017.C3, M-PACK-2.F8) gives a type: labels it understands besides its role's.
     typed: frozenset[str] = frozenset()
+    #: The platforms of the pack that declares it the element is available on (R-PACK-047.C2); empty: all.
+    platforms: tuple[str, ...] = ()
+    #: Variant → the platforms it is available on, for the variants that are not on all the element is.
+    variant_platforms: tuple[tuple[str, tuple[str, ...]], ...] = ()
 
     @property
     def default_attrs(self) -> dict[str, object]:
         return dict(self.defaults)
+
+
+@dataclass(frozen=True)
+class Platform:
+    """One platform a pack is presented for (R-PACK-047.C1)."""
+
+    id: str
+    name: str
+    #: The title of the group it is listed in.
+    group: str = ""
+    #: Device forms of the pack, the platform's default first.
+    devices: tuple[str, ...] = ()
+    #: Inherited elements it leaves out (R-PACK-047.C2).
+    omits: tuple[str, ...] = ()
+
+    @property
+    def device(self) -> str | None:
+        return self.devices[0] if self.devices else None
 
 
 @dataclass
@@ -132,6 +160,23 @@ class Pack:
     hidden: bool = False
     #: Element names defined by this pack itself (not inherited), for documentation.
     own_elements: tuple[str, ...] = ()
+    #: The platforms the pack is presented for, the default first (R-PACK-047.C1); never its parent's.
+    platforms: tuple[Platform, ...] = ()
+
+    def platform(self, platform_id: str) -> Platform | None:
+        return next((p for p in self.platforms if p.id == platform_id), None)
+
+    def availability(self, element: str, variant: str | None = None) -> tuple[str, ...]:
+        """The platforms an element, or a variant of it, is presented on, in the pack's order (R-PACK-047.C2); ()
+        for a pack without platforms. Nothing in rendering reads it (C3)."""
+        e = self.elements.get(element)
+        if e is None:
+            return ()
+        own = element in self.own_elements
+        named = e.platforms if own else ()
+        styles = dict(e.variant_platforms).get(variant or "", ()) if own else ()
+        return tuple(p.id for p in self.platforms if (not named or p.id in named) and element not in p.omits
+                     and (not styles or p.id in styles))
 
     def element(self, name: str) -> ElementDef | None:
         return self.elements.get(name)
@@ -186,7 +231,15 @@ def _element(name: str, raw: dict, where: str) -> ElementDef:
         attrs=tuple(sorted(raw.get("attrs", {}).items())),
         sample=raw.get("sample", ""),
         typed=frozenset(raw["types"]) if isinstance(raw.get("types"), dict) else frozenset(),
+        platforms=tuple(str(p) for p in raw.get("platforms", ())),
+        variant_platforms=tuple((str(v), tuple(str(p) for p in ps)) for v, ps in raw.get("variantPlatforms", {}).items()),
     )
+
+
+def _platform(pid: str, raw: dict) -> Platform:
+    return Platform(id=pid, name=str(raw.get("name", pid)), group=str(raw.get("group", "")),
+                    devices=tuple(str(d) for d in raw.get("devices", ())),
+                    omits=tuple(str(n) for n in raw.get("omits", ())))
 
 
 def _refuse_import(pack_id: str, css_file: Path) -> None:
@@ -281,6 +334,7 @@ class PackRegistry:
             directory=d,
             hidden=bool(raw.get("hidden", False)),
             own_elements=tuple(own),
+            platforms=tuple(_platform(str(k), v) for k, v in raw.get("platforms", {}).items()),
         )
         self._cache[pack_id] = pack
         return pack

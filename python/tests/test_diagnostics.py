@@ -23,7 +23,8 @@ CORPUS = ROOT.parent / "shared" / "conformance"
 
 #: R-DIAG-003.C1, in the order of the clause.
 CODES = ("syntax", "empty", "directive", "pack", "import", "unknown", "view", "foreach", "recursion", "argument",
-         "struct", "modifier", "value", "role", "icon", "asset", "device", "appearance", "chrome", "chart", "fence")
+         "struct", "modifier", "value", "role", "icon", "asset", "device", "appearance", "chrome", "chart", "fence",
+         "platform")
 
 
 class ContentTests(unittest.TestCase):

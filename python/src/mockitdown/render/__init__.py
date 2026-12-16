@@ -7,6 +7,7 @@ Structure (classes are the stable styling contract)::
         div.mkd-cell
           div.mkd-frame[data-appearance=light|dark|auto][data-device][data-chrome][data-window]
                        [data-titlebar=unified|toolbar][data-windowed=true][data-menubar=true]
+                       [data-platform=<id>]   (a fit figure drawn as that platform's form, R-PACK-047.C4)
               style="--mkd-w:<points>;--mkd-h:<points>"   (absent in fit mode: data-fit)
             div.mkd-chrome …                  top chrome (status bar, title bar, browser bar;
                                               the window's traffic lights when windowed)
@@ -26,7 +27,7 @@ import hashlib
 from ..diagnostics import Diagnostics
 from ..model import Screen, walk
 from ..model import EnumValue, View
-from ..packs import Pack
+from ..packs import Pack, Platform
 from ..options import DEVICES, RenderOptions, parse_bool
 from . import chrome as chrome_mod
 from . import menubar as menubar_mod
@@ -38,9 +39,22 @@ from .style import css_color
 __all__ = ["render_screen", "Renderer"]
 
 
-def _resolve_device(screen: Screen, opts: RenderOptions, diags: Diagnostics) -> tuple[str, tuple[int, int] | None]:
+def _resolve_platform(pack: Pack, opts: RenderOptions, diags: Diagnostics) -> Platform | None:
+    """The pack's platform the figure names (R-PACK-047.C4); one the pack does not name warns and is ignored."""
+    if not opts.platform:
+        return None
+    platform = pack.platform(opts.platform)
+    if platform is None:
+        known = f"known: {', '.join(p.id for p in pack.platforms)}" if pack.platforms \
+            else f"pack {pack.id!r} has no platforms"
+        diags.warning(f"unknown platform {opts.platform!r}; ignored ({known})", None, "platform")
+    return platform
+
+
+def _resolve_device(screen: Screen, opts: RenderOptions, diags: Diagnostics,
+                    platform: Platform | None = None) -> tuple[str, tuple[int, int] | None]:
     device = (opts.device or (str(screen.meta["device"]) if screen.meta.get("device") else None)
-              or opts.default_device or screen.pack.device)
+              or (platform.device if platform else None) or opts.default_device or screen.pack.device)
     if device == "fit":
         return "fit", None
     if opts.width and opts.height:
@@ -193,7 +207,8 @@ def _title_toolbar(views: list[View], renderer: Renderer) -> tuple[str, str, str
 def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags: Diagnostics,
                   source: str = "") -> str:
     pack = screen.pack
-    device, size = _resolve_device(screen, opts, diags)
+    platform = _resolve_platform(pack, opts, diags)
+    device, size = _resolve_device(screen, opts, diags, platform)
     appearance = opts.appearance or (str(screen.meta["appearance"]) if screen.meta.get("appearance") else None) \
         or opts.default_appearance
     if appearance not in ("light", "dark", "auto", "both"):
@@ -224,10 +239,12 @@ def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags
 
     renderer.anchor_prefix = anchor_prefix(pack.id, source)
     views, unified = window_views(screen, chrome, diags)
-    idiom = screen_idiom(views, pack, diags, device)
+    # A `fit` figure of a platform is drawn as the platform's default form (R-PACK-047.C4).
+    form = (platform.device or device) if platform and device == "fit" else device
+    idiom = screen_idiom(views, pack, diags, form)
     # A screen is drawn as its idiom's form inside the device's frame (R-PACK-041.C2); an idiom without a form of its
     # own at the device's form (R-PACK-043.C2).
-    drawn = (pack.idioms.get(idiom) or device) if idiom else device
+    drawn = (pack.idioms.get(idiom) or form) if idiom else form
     renderer.device = drawn
     mode = titlebar_mode(views, renderer) if chrome == "macos" and unified else ""
     if idiom:
@@ -236,6 +253,8 @@ def render_screen(screen: Screen, renderer: Renderer, opts: RenderOptions, diags
         window_attr += f' data-titlebar="{mode}"'
     if menubar:
         window_attr += ' data-menubar="true"'
+    if platform and device == "fit":  # what a stylesheet keys on the chrome, which a fit figure has not
+        window_attr += f' data-platform="{esc(platform.id)}"'
     # The menu bar, then the title bar's toolbar are rendered before the body, in document order (anchors
     # number alike).
     bar = ""

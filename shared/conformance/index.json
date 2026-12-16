@@ -2781,6 +2781,30 @@
       "area": "option"
     },
     {
+      "name": "option-platform-fit",
+      "area": "option"
+    },
+    {
+      "name": "option-platform-fit-watch",
+      "area": "option"
+    },
+    {
+      "name": "option-platform-device",
+      "area": "option"
+    },
+    {
+      "name": "option-platform-other-device",
+      "area": "option"
+    },
+    {
+      "name": "option-platform-unknown",
+      "area": "option"
+    },
+    {
+      "name": "option-platform-none",
+      "area": "option"
+    },
+    {
       "name": "option-default-pack",
       "area": "option"
     },

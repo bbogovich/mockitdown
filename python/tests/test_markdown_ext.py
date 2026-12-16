@@ -208,7 +208,7 @@ class FenceAttributeTests(unittest.TestCase):
     def test_typed_attributes(self):  # TC-2 (C1, V1)
         self.assertEqual(FENCE_OPTIONS, {
             "pack": str, "device": str, "appearance": str, "chrome": str, "title": str, "id": str, "url": str,
-            "window": str, "menubar": str, "app": str, "width": int, "height": int,
+            "window": str, "menubar": str, "app": str, "platform": str, "width": int, "height": int,
             "caption": bool, "elements": bool, "source": bool, "windowed": bool})
         out, cap = self.convert('pack="swiftui" device="phone" appearance="dark" chrome="none" title="T" id="S-1" '
                                 'url="example.com" width="300" height="200" caption="yes" elements="yes" '

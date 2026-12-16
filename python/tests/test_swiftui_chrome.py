@@ -65,7 +65,7 @@ class ChromePerFormTests(unittest.TestCase):
         self.assertIn('class="mkd-split__toggle" role="button" aria-label="Toggle Sidebar">', out)
         self.assertIn('data-icon="sidebar.left"', out)
         self.assertRegex(BASE_CSS, r"\.mkd-split__toggle \{ display: none; \}")
-        self.assertIn('[data-chrome="macos"] .mkd-split > .mkd-split__toggle', CSS)
+        self.assertIn('[data-platform="macos"]) .mkd-split > .mkd-split__toggle', CSS)
         self.assertIn('[data-chrome="ipados"] .mkd-split > .mkd-split__toggle', CSS)
 
 
@@ -124,7 +124,7 @@ class FloatingSidebarTests(unittest.TestCase):
     """C3, C6: the floating sidebar with macOS and iPadOS chrome (rules in the swiftui pack)."""
 
     def test_floating_sidebar_rules(self):
-        self.assertIn('.mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__col[data-col="sidebar"]', CSS)
+        self.assertIn('.mkd-frame:is([data-chrome="macos"], [data-platform="macos"]) .mkd-split > .mkd-split__col[data-col="sidebar"]', CSS)
         self.assertIn('.mkd-frame[data-chrome="ipados"] .mkd-split > .mkd-split__col[data-col="sidebar"]', CSS)
 
 

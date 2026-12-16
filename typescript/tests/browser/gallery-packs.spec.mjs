@@ -12,7 +12,8 @@ test("the side panel lists every pack in the Reference menu's groups and order (
     title: g.querySelector("h2").textContent.trim(),
     packs: [...g.querySelectorAll("a[data-pack]")].map((a) => a.dataset.pack),
   })));
-  expect(groups).toEqual(INDEX.groups.map((g) => ({ title: g.title, packs: g.packs })));
+  // A group only platforms of a pack name has no pack of its own here (R-PACK-047.C5).
+  expect(groups).toEqual(INDEX.groups.filter((g) => g.packs.length).map((g) => ({ title: g.title, packs: g.packs })));
   await expect(page.locator("main")).toBeVisible();
   expect(errors).toEqual([]);
 });
