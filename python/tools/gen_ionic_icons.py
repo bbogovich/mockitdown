@@ -18,19 +18,15 @@ drawing. The package is fetched by hand into a scratch folder (never at run time
 in it is executed.
 """
 
-from __future__ import annotations
-
-import argparse
-import hashlib
-import json
-import shutil
 import sys
 from pathlib import Path
-from urllib.parse import quote
 
 SHARED = Path(__file__).resolve().parents[2] / "shared"
 FOLDER = SHARED / "packs" / "ionic" / "icons"
 PARTIAL = SHARED / "packs" / "_partials" / "ionic-icons.css"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from icon_partial import Kit, data_uri, header, import_package, read_sources, rule, run  # noqa: E402
+
 PACKAGE = {
     "work": "Ionicons",
     "package": "ionicons",
@@ -128,57 +124,22 @@ def drawings() -> dict[str, dict]:
     return dict(sorted(out.items()))
 
 
-def import_package(package: Path, folder: Path = FOLDER) -> None:
-    """Copy the files `drawings()` names from an unpacked tarball's `package/` folder and write SOURCES.json."""
-    files = {}
-    folder.mkdir(parents=True, exist_ok=True)
-    for name, entry in drawings().items():
-        source = package / "dist" / "svg" / name
-        data = source.read_bytes()
-        shutil.copyfile(source, folder / name)
-        files[name] = {"source": f"package/dist/svg/{name}", "sha256": hashlib.sha256(data).hexdigest(), **entry}
-    for stale in {p.name for p in folder.glob("*.svg")} - set(files):
-        (folder / stale).unlink()
-    text = json.dumps({**PACKAGE, "files": files}, indent=2, ensure_ascii=False) + "\n"
-    (folder / "SOURCES.json").write_text(text, encoding="utf-8")
-
-
-def data_uri(svg: bytes) -> str:
-    """The file's bytes as a `data:` URI of characters CSS minifying leaves alone."""
-    text = quote(svg, safe="/:=-_.~()' ")
-    # minifying folds runs of spaces; the px scaling would rewrite a length such as `32px` (stroke-width)
-    return "data:image/svg+xml," + text.replace("  ", "%20%20").replace("px", "p%78")
+KIT = Kit("gen_ionic_icons.py", "the icons of the ionic pack", "ionic", "ionic", "--mkd-ionic-icons-licence", ATTRIBUTION, FOLDER)
 
 
 def partial(folder: Path = FOLDER) -> str:
     """The partial's text; ValueError when a file differs from the original SOURCES.json records."""
-    sources = json.loads((folder / "SOURCES.json").read_text(encoding="utf-8"))
-    out = [
-        "/* Stylesheet partial: the icons of the ionic pack. Written by python/tools/gen_ionic_icons.py; do not edit.",
-        f" * {ATTRIBUTION}.",
-        f" * From {sources['package']} {sources['version']}; files, sources and licence: shared/packs/ionic/icons/.",
-        " * The iOS mode draws each icon's outline form, the Material mode (data-idiom=\"md\") its sharp form.",
-        " */",
-        f'.mkd-scope .mkd-frame {{ --mkd-ionic-icons-licence: "{ATTRIBUTION}"; }}',
-        ".mkd-scope .mkd-icon {",
-        "  background-color: var(--mkd-ionic-ink, transparent);",
-        "  -webkit-mask: var(--mkd-ionic-svg, none) center / contain no-repeat;",
-        "  mask: var(--mkd-ionic-svg, none) center / contain no-repeat;",
-        "}",
-        ".mkd-scope .mkd-icon > * { display: var(--mkd-ionic-drawn, inline); }",
-    ]
+    sources, files = read_sources(folder)
+    out = header(KIT, sources, (" * The iOS mode draws each icon's outline form, the Material mode "
+                                "(data-idiom=\"md\") its sharp form.",))
     ios_rules, md_rules, variables = [], [], []
-    for name, entry in sources["files"].items():
-        svg = (folder / name).read_bytes()
-        if hashlib.sha256(svg).hexdigest() != entry["sha256"]:
-            raise ValueError(f"{name}: not the original file (SHA-256 differs from SOURCES.json)")
-        uri = data_uri(svg)
+    for name, entry, svg in files:
+        uri = data_uri(svg, fold_px=True)  # the px scaling would rewrite a length such as `32px` (stroke-width)
         variables += [f'  {d}: url("{uri}");' for d in entry["draws"] if d.startswith("--")]
         icons = [d for d in entry["draws"] if not d.startswith("--")]
         if "ios" in entry["modes"]:
             selectors = ", ".join(f'.mkd-scope .mkd-icon[data-icon="{icon}"]' for icon in icons)
-            ios_rules.append(f'{selectors} {{ --mkd-ionic-drawn: none; --mkd-ionic-ink: currentColor; '
-                             f'--mkd-ionic-svg: url("{uri}"); }}')
+            ios_rules.append(rule(KIT, selectors, uri))
         if "md" in entry["modes"]:
             # only the icons whose Material drawing differs from their iOS one
             mine = [i for i in icons if files_of(_drawing(i))[0] != name]
@@ -193,25 +154,9 @@ def _drawing(icon: str) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="only compare; exit 1 when out of date")
-    ap.add_argument("--import", dest="package", type=Path, help="an unpacked ionicons tarball's package/")
-    args = ap.parse_args()
-    try:
-        if args.package:
-            import_package(args.package)
-        text = partial()
-    except (OSError, ValueError) as e:
-        print(f"error: {e}", file=sys.stderr)
-        return 1
-    if args.check:
-        if not PARTIAL.is_file() or PARTIAL.read_text(encoding="utf-8") != text:
-            print(f"out of date: {PARTIAL}")
-            return 1
-        return 0
-    PARTIAL.write_text(text, encoding="utf-8")
-    print(f"wrote {PARTIAL} ({len(text)} bytes)")
-    return 0
+    entries = {name: (f"dist/svg/{name}", entry) for name, entry in drawings().items()}
+    return run(__doc__.splitlines()[0], PARTIAL, partial, lambda package: import_package(package, FOLDER, PACKAGE, entries),
+               "an unpacked ionicons tarball's package/")
 
 
 if __name__ == "__main__":

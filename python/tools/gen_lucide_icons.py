@@ -17,19 +17,15 @@ Another pack can draw the same icons by importing the partial (R-PACK-018.C9). T
 scratch folder (never at run time, ADR-16.D4) and read as data: nothing in it is executed.
 """
 
-from __future__ import annotations
-
-import argparse
-import hashlib
-import json
-import shutil
 import sys
 from pathlib import Path
-from urllib.parse import quote
 
 SHARED = Path(__file__).resolve().parents[2] / "shared"
 FOLDER = SHARED / "packs" / "chakra" / "icons"
 PARTIAL = SHARED / "packs" / "_partials" / "lucide-icons.css"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from icon_partial import Kit, flat_drawings, import_package, run  # noqa: E402
+
 PACKAGE = {
     "work": "Lucide",
     "package": "lucide-static",
@@ -90,89 +86,21 @@ OWN_ICONS = (
 VARS = {"check": "check", "chevron-up": "chevron-up", "chevron-down": "chevron-down", "arrow-up": "arrow-up", "arrow-down": "arrow-down"}
 
 
+KIT = Kit("gen_lucide_icons.py", "Lucide icons", "chakra", "lucide", "--mkd-lucide-licence", ATTRIBUTION, FOLDER)
+
+
 def drawings() -> dict[str, list[str]]:
     """File name → the `data-icon` values it draws, sorted by file name."""
-    out: dict[str, list[str]] = {}
-    for core, drawing in CORE.items():
-        out.setdefault(drawing + ".svg", []).append(core)
-    for own in OWN_ICONS:
-        out.setdefault(own + ".svg", []).append(OWN + own)
-    for var, drawing in VARS.items():
-        out.setdefault(drawing + ".svg", []).append(f"--mkd-lucide-{var}")
-    return dict(sorted(out.items()))
+    return flat_drawings(lambda drawing: drawing + ".svg", CORE, OWN_ICONS, OWN, VARS, "--mkd-lucide-")
 
 
-def import_package(package: Path, folder: Path = FOLDER) -> None:
-    """Copy the files `drawings()` names from an unpacked tarball's `package/` folder and write SOURCES.json."""
-    files = {}
-    folder.mkdir(parents=True, exist_ok=True)
-    for name, draws in drawings().items():
-        data = (package / "icons" / name).read_bytes()
-        shutil.copyfile(package / "icons" / name, folder / name)
-        files[name] = {"source": f"package/icons/{name}", "sha256": hashlib.sha256(data).hexdigest(), "draws": draws}
-    for stale in {p.name for p in folder.glob("*.svg")} - set(files):
-        (folder / stale).unlink()
-    text = json.dumps({**PACKAGE, "files": files}, indent=2, ensure_ascii=False) + "\n"
-    (folder / "SOURCES.json").write_text(text, encoding="utf-8")
-
-
-def data_uri(svg: bytes) -> str:
-    """The file's bytes as a `data:` URI of characters CSS minifying leaves alone."""
-    text = quote(svg, safe="/:=-_.~()' ")
-    return "data:image/svg+xml," + text.replace("  ", "%20%20")  # minifying folds runs of spaces
-
-
-def partial(folder: Path = FOLDER) -> str:
-    """The partial's text; ValueError when a file differs from the original SOURCES.json records."""
-    sources = json.loads((folder / "SOURCES.json").read_text(encoding="utf-8"))
-    out = [
-        "/* Stylesheet partial: Lucide icons. Written by python/tools/gen_lucide_icons.py; do not edit.",
-        f" * {ATTRIBUTION}.",
-        f" * From {sources['package']} {sources['version']}; files, sources and licence: shared/packs/chakra/icons/.",
-        " */",
-        f'.mkd-scope .mkd-frame {{ --mkd-lucide-licence: "{ATTRIBUTION}"; }}',
-        ".mkd-scope .mkd-icon {",
-        "  background-color: var(--mkd-lucide-ink, transparent);",
-        "  -webkit-mask: var(--mkd-lucide-svg, none) center / contain no-repeat;",
-        "  mask: var(--mkd-lucide-svg, none) center / contain no-repeat;",
-        "}",
-        ".mkd-scope .mkd-icon > * { display: var(--mkd-lucide-drawn, inline); }",
-    ]
-    variables = []
-    for name, entry in sources["files"].items():
-        svg = (folder / name).read_bytes()
-        if hashlib.sha256(svg).hexdigest() != entry["sha256"]:
-            raise ValueError(f"{name}: not the original file (SHA-256 differs from SOURCES.json)")
-        icons = [d for d in entry["draws"] if not d.startswith("--")]
-        variables += [f'  {d}: url("{data_uri(svg)}");' for d in entry["draws"] if d.startswith("--")]
-        if icons:
-            selectors = ", ".join(f'.mkd-scope .mkd-icon[data-icon="{icon}"]' for icon in icons)
-            out.append(f'{selectors} {{ --mkd-lucide-drawn: none; --mkd-lucide-ink: currentColor; '
-                       f'--mkd-lucide-svg: url("{data_uri(svg)}"); }}')
-    out += [".mkd-scope .mkd-frame {", *variables, "}"]
-    return "\n".join(out) + "\n"
+partial = KIT.flat_partial  # the text of the partial; ValueError on a changed file
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="only compare; exit 1 when out of date")
-    ap.add_argument("--import", dest="package", type=Path, help="an unpacked lucide-static tarball's package/")
-    args = ap.parse_args()
-    try:
-        if args.package:
-            import_package(args.package)
-        text = partial()
-    except (OSError, ValueError) as e:
-        print(f"error: {e}", file=sys.stderr)
-        return 1
-    if args.check:
-        if not PARTIAL.is_file() or PARTIAL.read_text(encoding="utf-8") != text:
-            print(f"out of date: {PARTIAL}")
-            return 1
-        return 0
-    PARTIAL.write_text(text, encoding="utf-8")
-    print(f"wrote {PARTIAL} ({len(text)} bytes)")
-    return 0
+    entries = {name: (f"icons/{name}", {"draws": draws}) for name, draws in drawings().items()}
+    return run(__doc__.splitlines()[0], PARTIAL, partial, lambda package: import_package(package, FOLDER, PACKAGE, entries),
+               "an unpacked lucide-static tarball's package/")
 
 
 if __name__ == "__main__":
