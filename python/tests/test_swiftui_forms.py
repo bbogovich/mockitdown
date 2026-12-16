@@ -248,9 +248,8 @@ class WatchExamples(unittest.TestCase):
                         self.assertEqual([str(d) for d in r.diagnostics], [])
 
     def test_example_site_page(self):
-        page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui.md").read_text(encoding="utf-8")
+        page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui-watchos.md").read_text(encoding="utf-8")
         self.assertRegex(page, r'```mockitdown[^\n]*device="watch"')
-        self.assertIn("## Apple Watch", page)
 
 
 
@@ -345,9 +344,8 @@ class VisionExamples(unittest.TestCase):
         self.assertIn("HomeGrid", (SHARED / "patterns" / "swiftui-vision-home.mockitdown").read_text(encoding="utf-8"))
 
     def test_example_site_page(self):
-        page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui.md").read_text(encoding="utf-8")
+        page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui-visionos.md").read_text(encoding="utf-8")
         self.assertRegex(page, r'```mockitdown[^\n]*device="vision"')
-        self.assertIn("## Apple Vision Pro", page)
 
 
 class TvElements(unittest.TestCase):
@@ -459,9 +457,8 @@ class TvExamples(unittest.TestCase):
         self.assertLessEqual({"device-swiftui-tv", "chrome-swiftui-tv-shelf", "chrome-swiftui-tv-home"}, cases)
 
     def test_example_site_page_and_roadmap(self):
-        page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui.md").read_text(encoding="utf-8")
+        page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui-tvos.md").read_text(encoding="utf-8")
         self.assertRegex(page, r'```mockitdown[^\n]*device="tv"')
-        self.assertIn("## Apple TV", page)
         roadmap = (ROOT / "examples" / "site" / "docs" / "roadmap.md").read_text(encoding="utf-8")
         self.assertNotIn("tvOS", roadmap)
         self.assertNotIn("visionOS", roadmap)

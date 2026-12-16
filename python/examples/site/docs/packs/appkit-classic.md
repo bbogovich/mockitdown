@@ -5,7 +5,7 @@ Liquid Glass: windows with 10-point corners and the traffic lights, the unified 
 plain icons over a hairline, translucent sidebars, 22-point controls with 13-point text in the system font, the
 system blue as the accent colour, and the translucent menu bar. Macs on macOS 13 Ventura and macOS 15 Sequoia draw
 their windows and controls the same way but for details, so the pack stands for all three; the `swiftui` pack draws
-macOS 26.
+[macOS 26](swiftui-macos.md).
 
 [Select it](../tour.md#choosing-a-pack) with `import AppKit` (also `Cocoa`, `AppKitClassic`) or
 `pack="appkit-classic"` on the fence. Elements use AppKit's class names: `NSWindow`, `NSToolbar`, `NSToolbarItem`,

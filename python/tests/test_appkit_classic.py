@@ -275,7 +275,7 @@ class AppKitClassicPackTests(RetroPackChecks, unittest.TestCase):
             body = (SHARED / "patterns" / f"{pid}.mockitdown").read_text(encoding="utf-8").strip()
             self.assertIn(body, page, pid)
         nav = (site / "mkdocs.yml").read_text(encoding="utf-8")
-        self.assertIn("        - Fluent (WinUI 3): packs/fluent.md\n        - AppKit (macOS 14): packs/appkit-classic.md\n", nav)
+        self.assertIn("        - SwiftUI for macOS: packs/swiftui-macos.md\n        - AppKit (macOS 14): packs/appkit-classic.md\n", nav)
         self.assertNotIn("appkit-classic", (site / "docs" / "roadmap.md").read_text(encoding="utf-8"))
 
 

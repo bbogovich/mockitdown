@@ -7,8 +7,10 @@ import re
 import shutil
 import subprocess
 import unittest
+from pathlib import Path
 
 from tests.helpers import ROOT
+from tests.test_swiftui_guide import MOVED, PAGE, STAY
 
 SITE = ROOT / "examples" / "site"
 DOCS = SITE / "docs"
@@ -295,6 +297,17 @@ class ZensicalBuildTests(unittest.TestCase):
         body = mac[mac.index('id="trademarks"'):]
         self.assertIn("Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.", body)
         self.assertNotIn('class="mkd-', body)                         # after every element
+        # R-PACK-048 TC-2: the SwiftUI page keeps the anchors of the sections that moved, each a link to a built section
+        built = {d.name: (d / "index.html").read_text(encoding="utf-8") for d in (SITE / "site" / "packs").glob("swiftui*")}
+        self.assertEqual(set(built), {Path(page).stem for page in PAGE.values()})
+        for anchor in (*STAY, *MOVED):
+            self.assertEqual(built["swiftui"].count(f' id="{anchor}"'), 1, anchor)
+        for anchor, platform in MOVED.items():
+            link = next(a for a in re.findall(r"<a [^>]*>", built["swiftui"]) if f' id="{anchor}"' in a)
+            page, _, section = re.search(r'href="([^"]+)"', link)[1].partition("#")
+            self.assertEqual(page, f"../swiftui-{platform}/")
+            if section:
+                self.assertIn(f' id="{section}"', built[f"swiftui-{platform}"])
         self.assertNotIn('id="trademarks"', (SITE / "site" / "reference" / "base" / "index.html").read_text(encoding="utf-8"))
 
 

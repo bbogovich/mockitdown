@@ -11,8 +11,9 @@ same source in both:
   `.userInterfaceIdiom(.pad)`: iPadOS draws the interface, its controls included, and the Mac scales it to 77 %, so
   17-point body text is shown at 13.09 points.
 
-Either way the window, its title bar and the menu bar are the Mac's. The pack extends [`swiftui`](swiftui.md): its
-macOS 26 window and controls are the Mac idiom's, its iPadOS 26 ones the iPad idiom's.
+Either way the window, its title bar and the menu bar are the Mac's. The pack extends `swiftui`: its
+[macOS 26](swiftui-macos.md) window and controls are the Mac idiom's, its [iPadOS 26](swiftui.md) ones the iPad
+idiom's.
 
 [Select it](../tour.md#choosing-a-pack) with `import UIKit` (also `MacCatalyst`, `Catalyst`) or `pack="catalyst"` on
 the fence; `import UIKit` beside `import SwiftUI` leaves the `swiftui` pack selected. Elements use UIKit's class
@@ -32,7 +33,7 @@ toolbar beside the traffic lights. Without it the navigation bar stays inside th
 ## The two idioms
 
 One recipes app, the same source and data, in each idiom. In the **Mac idiom** the sidebar, the list and the
-recipe are drawn at full size, the stepper is the Mac's small arrows beside a text field, the oven is a pop-up
+recipe are drawn at full size, the stepper is a small − and + pair beside a text field, the oven is a pop-up
 button (the Mac idiom has no picker wheel), the switches are check boxes and the button is a push button.
 
 ```mockitdown pack="catalyst" source="true" menubar="true" app="Pantry" title="Mac idiom" appearance="both"

@@ -413,11 +413,12 @@ class SwiftUISystemTests(RetroPackChecks, unittest.TestCase):
             self.assertIn('class="mkd-chrome mkd-chrome--status" data-chrome="ios"', self._render(pid).html)
 
     def test_example_site_page_shows_the_systems(self):  # R-PACK-008.C10
-        page = (ROOT / "examples" / "site" / "docs" / "packs" / "swiftui.md").read_text(encoding="utf-8")
-        for pid in ("swiftui-mac-desktop", "swiftui-mac-running", "swiftui-iphone-desktop", "swiftui-iphone-running",
-                    "swiftui-ipad-desktop"):
+        pages = ROOT / "examples" / "site" / "docs" / "packs"
+        for page, pid in (("swiftui-macos", "swiftui-mac-desktop"), ("swiftui-macos", "swiftui-mac-running"),
+                          ("swiftui", "swiftui-iphone-desktop"), ("swiftui", "swiftui-iphone-running"),
+                          ("swiftui", "swiftui-ipad-desktop")):
             with self.subTest(pattern=pid):
-                self.assertIn(self._source(pid).strip(), page)
+                self.assertIn(self._source(pid).strip(), (pages / f"{page}.md").read_text(encoding="utf-8"))
 
 
 class AndroidSystemTests(RetroPackChecks, unittest.TestCase):

@@ -5,7 +5,7 @@ import re
 import unittest
 
 from tests.helpers import ROOT
-from pack_groups import DESKTOP, MOBILE, RETRO, WEB
+from pack_groups import MOBILE, RETRO
 
 MKDOCS = ROOT / "examples" / "site" / "mkdocs.yml"
 GALLERY = "https://bbogovich.github.io/mockitdown/gallery/"
@@ -59,12 +59,24 @@ class TestSiteNav(unittest.TestCase):
                 section = section[:re.search(r"^      - |^  #|\Z", section, re.M).start()]
                 pages = re.findall(r"reference/([\w-]+)\.md", section)
                 self.assertEqual(pages, expected)
-        # The pages of the User guide, whose entries are written by hand, stand in the same order.
+
+    def test_guide_groups(self):
+        """The User guide's entries, written by hand, stand in the Reference's groups and order, a platform's page in
+        the platform's group (R-PACK-012.C5, R-PACK-048 TC-2)."""
+        import json
+        index = json.loads((ROOT.parent / "shared" / "reference" / "index.json").read_text(encoding="utf-8"))
         guide = self.text.split("  - User guide:\n", 1)[1].split("\n  - ", 1)[0]
-        for title, order in (("Desktop", DESKTOP), ("Web", WEB), ("Mobile", MOBILE), ("Retro", RETRO)):
-            with self.subTest(guide=title):
-                section = re.split(r"^    - ", guide.split(f"    - {title}:\n", 1)[1], maxsplit=1, flags=re.M)[0]
-                self.assertEqual(re.findall(r"(?:packs|retro)/([\w-]+)\.md", section), [p for p in order if p in built])
+        groups = [g for g in index["groups"] if g["title"] != "Core"]
+        self.assertEqual(re.findall(r"^    - ([^:]+):$", guide, re.M), [g["title"] for g in groups])
+        for group in groups:
+            with self.subTest(group["title"]):
+                section = re.split(r"^    - ", guide.split(f"    - {group['title']}:\n", 1)[1], maxsplit=1, flags=re.M)[0]
+                pages = [e["pack"] if e.get("platform", "ios") == "ios" else f"{e['pack']}-{e['platform']}"
+                         for e in group["entries"]]
+                self.assertEqual(re.findall(r"(?:packs|retro)/([\w-]+)\.md", section), pages)
+                for e in group["entries"]:
+                    if "name" in e:  # a platform's entry carries its name
+                        self.assertIn(f"        - {e['name']}: packs/", section)
 
     def test_tabs_are_enabled_and_sticky(self):
         features = re.findall(r"^    - (\S+)$", self.text.split("palette:")[0], re.M)
