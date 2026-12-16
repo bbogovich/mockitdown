@@ -2,8 +2,8 @@
 id: R-DEV-011
 title: watchOS, visionOS and tvOS forms
 status: active
-version: 0.26.14
-rev: 8
+version: 0.26.16
+rev: 9
 page: REND.2
 slot: reqs
 order: 999
@@ -11,7 +11,7 @@ source: [SRC-31]
 realizes: [F-10, F-3]
 constrained_by: [A-REND-2]
 requires: [R-DEV-001, R-DEV-005, R-DEV-010]
-hash: 8954eeb12c11
+hash: 95353c224a69
 refs: [ADR-16, R-DEV-001, R-DEV-005, R-DEV-007, R-PACK-047]
 pins: [specification@0.26.7]
 ---
@@ -25,10 +25,10 @@ C6: At `vision`, they MUST take visionOS's forms: controls as recessed or raised
 C7: At `tv`, they MUST take tvOS's forms: a `TabView` as the tab bar at the top centre, 68 points tall with its top edge 46 points from the screen's, a tab's symbol, when the source gives one, beside its title; a horizontal `ScrollView` as a shelf of cards running on past the screen's trailing edge; a `Button` as a capsule and a `List`'s rows as separate rounded rows on a translucent fill; text in tvOS's type styles (Title 1 76, Title 2 57, Title 3 48, Headline 38, Body 29, Caption 1 25 points); exactly the element carrying the new modifier `.focused()` MUST be drawn focused, raised and enlarged by a tenth, white with dark text where it is a control, with its shadow, and an unfocused one flat.
 C8: The pack MUST offer the elements that belong to one of these forms alone, at least `WatchFace`, `Complication` (circular, rectangular, corner and inline families) and `SmartStack` for the watch, `Ornament` and `VolumeView` for visionOS, and `Shelf`, `PosterCard` and `TopShelf` for the TV, each with a `sample`, rendering without a diagnostic in every device form.
 C9: Frames of the existing forms (`phone`, `tablet`, `desktop`, `wide` and their variants) MUST stay as they were; the conformance corpus's existing cases MUST NOT change except where they list the known devices, chrome kinds or elements.
-C10: The gallery MUST show for `swiftui`, each on the entry of its platform (R-PACK-047.C7), two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form.
+C10: The gallery MUST show for `swiftui`, each on the entry of its platform (R-PACK-047.C7), at least two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form.
 C11: Every place that lists the device forms of a pack (the command line's help, `mockitdown packs --json`'s `devices`, the attribute's documentation, each pack's Reference page and `shared/reference/<pack>.json`, the gallery's facts, which on a platform's entry list that platform's of them, and the designer's Device choices) MUST take the forms from the pack — the default forms, then the pack's own `sizes` keys, then `fit` — so `watch`, `vision` and `tv` are offered for `swiftui` and not for a pack that does not define them.
 C12: A pack's `darkForms` MUST list the device forms drawn dark in both appearances: the stylesheet MUST give a frame of such a form, in that pack's scope, `color-scheme: dark` and the pack's dark tokens whatever its `appearance`; `swiftui` lists `watch` and `vision`. A pack without `darkForms` MUST take its parent's.
-C13: A pack's `formVariants` MUST map a device form to elements and, for each, a written variant to the variant drawn at that form; `swiftui` draws a `Picker` of style `.menu` or `.automatic` as `.wheel` at `watch`, and a wheel drawn so carries its label. A child's `formVariants` MUST be merged over its parent's per form.
+C13: A pack's `formVariants` MUST map a device form to elements and, for each, a written variant to the variant drawn at that form; `swiftui` draws a `Picker` of style `.menu` or `.automatic` and a `DatePicker` of style `.automatic` as `.wheel` at `watch`, and a wheel drawn so carries its label. A child's `formVariants` MUST be merged over its parent's per form.
 C14: `.tabViewStyle(.verticalPage)` MUST be a variant of `TabView` in `swiftui`, drawn as pages with the vertical page indicator of C5 at `watch`.
 C15: The toolbar placement `.bottomOrnament` MUST be drawn as `.bottomBar` is, in every device form.
 C16: At `vision`, a `HomeScreen` MUST be drawn as visionOS's Home View: without the glass window and the window bar, its `AppIcon`s round, in rows each offset from the one before.
@@ -48,4 +48,11 @@ C29: At `watch`, a `Gauge` in a `Complication` MUST be drawn without the family'
 C30: At `tv`, the Home Screen's wallpaper, its `HomeDock` and the focused app's name MUST follow the mockup's appearance, and the artwork of a focused `PosterCard` or `AppIcon` MUST be lit from above, an unfocused one not.
 C31: In a `fit` figure drawn as `vision`, which has no window, the tab bar, the bottom toolbar and an `Ornament` MUST stand in the flow, whole inside the figure: the tab bar before its page, the toolbar after its content.
 C32: At `tv`, a `Form` of style `.columns` MUST keep its two columns, labels beside controls, without the platters of a list's rows.
+C33: At `watch`, a `Slider` MUST be one platter 52 points tall in three parts, parted by the display's black: minus, a thin track in the watch's green without a thumb, and plus; a slider of 2 to 12 steps MUST show them as gaps in its track. A `Stepper` MUST be the same platter with its label and value between the two keys.
+C34: At `watch`, a `DatePicker` MUST be a row of framed wheels, one for each part: month, day and year, or hours, minutes and the seconds or AM and PM, hours, minutes and seconds parted by colons; the middle one of a date and the minutes of a time MUST be focused, framed in green with its name on a tag; a picker of a date and a time MUST show its date with a green Next button under it.
+C35: At `watch`, a text field MUST be a platter at least 50 points tall with its text or prompt.
+C36: At `watch`, an alert, an action sheet or confirmation dialog and a sheet MUST cover the display, the time staying over them: the title and message centred, the buttons full-width capsules at the bottom, one under the other, the primary one first and filled green, a cancelling one last, a destructive one's text red; an action sheet and a sheet MUST have a round close button in the leading corner, unless the sheet's content puts its own there, and no grabber. Of a `Sheet`'s `actions:` the last one without a role is the primary one.
+C37: At `watch`, an indeterminate `ProgressView` MUST be a ring of six dots fading clockwise, a determinate one a white bar or ring on grey.
+C38: At `watch`, a `Form` of style `.columns` MUST be drawn as the watch's other forms are, without columns.
+C39: A `fit` figure drawn as `watch` MUST NOT be wider than its content needs because of a least width made for a larger form, and a `WatchFace` in it MUST be the whole display, 208 × 248 points.
 V1: The same `NavigationStack` with a `List` renders as platters on a watch, as glass in a visionOS window and as focusable rows on a TV, and unchanged on a phone.

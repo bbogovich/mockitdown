@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (55)
+## Changes pending (54)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -38,7 +38,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-008 | Shipped packs | 0.26.2 | 0.26.13 | 2026-12-15 | #183 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.26.7 | 2026-11-25 | #8 |
 | R-PACK-012 | Pack reference gallery and site sections | 0.17.0 | 0.26.13 | 2026-11-29 | #79 |
-| R-PACK-013 | Element samples | 0.8.4 | 0.12.11 | 2026-11-25 | #10 |
 | R-PACK-015 | SwiftUI presentations and navigation | 0.8.9 | 0.12.12 | 2026-11-25 | #13 |
 | R-PACK-018 | Stylesheet partials | 0.12.5 | 0.24.6 | 2026-11-27 | #55 |
 | R-PACK-019 | Amiga Workbench pack | 0.19.18 | 0.23.1 | 2026-11-29 | #115 |
@@ -68,8 +67,8 @@ Specification .. A requirement is **outdated** when the specification changed it
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
-| R-PACK-047 | Platforms of a pack | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
-| R-PACK-048 | SwiftUI by platform | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
+| R-PACK-047 | Platforms of a pack | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
+| R-PACK-048 | SwiftUI by platform | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 
 ## Not started (20)
 
@@ -96,7 +95,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (94)
+## Implemented (95)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -120,9 +119,9 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-DEV-005 | Device chrome | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-006 | Isolation from the host page | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-007 | Additional chrome kinds | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
-| R-DEV-008 | Fit frames: natural width and presentations | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
+| R-DEV-008 | Fit frames: natural width and presentations | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 | R-DEV-010 | Multi-platform chrome for SwiftUI | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
-| R-DEV-011 | watchOS, visionOS and tvOS forms | 0.26.14 | 0.26.14 | 2026-12-15 | #194 |
+| R-DEV-011 | watchOS, visionOS and tvOS forms | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 | R-DIAG-001 | Diagnostic content | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DIAG-002 | Collecting diagnostics | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DIAG-004 | The error box | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
@@ -148,6 +147,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
 | R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
+| R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 | R-PACK-014 | SwiftUI control styles | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
 | R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |

@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.193
+impl_version: 0.3.194
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -44,9 +44,9 @@ resolved (see [Repository layout and shared assets](../repository.md#stylesheet-
 
 ## The SwiftUI stylesheet — `shared/packs/swiftui/pack.css` and `_partials/swiftui-*.css` (R-PACK-018, #208)
 
-`swiftui/pack.css` was one file of 2182 lines; its rules are now eight partials of this pack's alone, included
+`swiftui/pack.css` was one file of 2182 lines; its rules are now nine partials of this pack's alone, included
 after the three it shares (`apple-system`, `cupertino`, `mac-desktop`). The file keeps its header comment and its
-eleven `@import` lines and nothing else. At the split a built copy kept its bytes, in both packages.
+twelve `@import` lines and nothing else. At the split a built copy kept its bytes, in both packages.
 
 | Partial | Lines | Holds |
 |---|---|---|
@@ -57,6 +57,7 @@ eleven `@import` lines and nothing else. At the split a built copy kept its byte
 | `swiftui-mac-chrome.css` | 125 | the macOS 26 window and its unified toolbar, the floating sidebars, the windowed iPad app (R-DEV-010) |
 | `swiftui-mac-windows.css` | 167 | macOS: push buttons, check boxes, form rows, sheets, tabs, the Table's disclosure and sorting, `Settings`, `UtilityWindow` and the file panels (R-PACK-048) |
 | `swiftui-watch.css` | 135 | watchOS (R-DEV-011.C5) |
+| `swiftui-watch-controls.css` | 165 | watchOS: the app's controls, presentations, Now Playing and notifications (R-PACK-048.C4, R-DEV-011.C33 to C39) |
 | `swiftui-vision-tv.css` | 218 | visionOS and tvOS (R-DEV-011.C6, C7) |
 
 An include may only stand among the comments and blank lines at the top of a `pack.css` (both builds refuse
@@ -172,6 +173,37 @@ draws on macOS 27 and the windows with the Human Interface Guidelines' text. The
 Debugging: a plain button that stays blue text stands directly in a container the push button rule does not name; a control that
 differs between a `fit` figure and the desktop has a rule keyed on `data-chrome`. Tests: IT-104.
 
+## The watch's controls and screens — `shared/packs/_partials/swiftui-watch-controls.css`, `render/roles/watch` (R-PACK-048, R-DEV-011)
+
+The partial stands after `swiftui-watch.css` and keys on `data-device="watch"`, never on the chrome, as a `fit` figure with
+`platform="watchos"` has none. No other form reads it.
+
+| Part | How it is drawn |
+|---|---|
+| `TextFieldLink` (C4) | the `button` role; its `prompt:` is the accessible label |
+| `List` `.carousel`, `.elliptical` (C4) | stylesheet only: a carousel's rows behind the first are smaller and paler, an elliptical list's last row narrower, as if it turned off the display; a transform, so the layout is that of a plain list |
+| `NowPlayingView` (C13) | `watch_screen` / `watchScreen`, called by `card` for the names in `WATCH_SCREENS`: title, artist, three transport keys with the progress as a ring (`--mkd-played`), two keys below. Every key has a role and an `aria-label` |
+| `WKNotificationScene` (C14) | the same helper: `.longLook` (icon, platter, buttons, the Dismiss it adds) or `.shortLook` (icon, title, text) |
+| `Slider`, `Stepper` (C33) | one platter in three parts; a slider of 2 to 12 steps writes `--mkd-steps`, the gaps in its track |
+| `DatePicker` (C34) | `formVariants` draws `.automatic` as the wheel, and `_date_style` / `dateStyle` hands the wheel at `watch` to `_watch_dates` / `watchDates`: three framed wheels, the middle one focused. The base's wheel markup stays in every other form |
+| `Alert`, `ActionSheet`, `ConfirmationDialog`, `Sheet` (C36) | the whole display, with capsule buttons. A sheet's `actions:` are written as for a phone, Cancel first, so the last one without a role is the primary one; an alert's is its first |
+| `ProgressView` (C37) | six fading dots, or white on grey |
+
+The two whole screens are 208 × 248 at `fit` and fill the content area at `watch` (C15). Both renderers must write the same
+markup: `roles/watch.py` and `roles/watch.ts` are counterparts, checked by `swiftui-watch-controls` and `swiftui-watch-screens`.
+
+**The entry.** The platform's `samples` give nearly every element of the watchOS entry a sample of a watch's size, and `omits`
+leaves out what a watch does not have, among it the core `Tabs` strip, which is hidden at `watch` (a `TabView` is paged there). The
+variants of an element stand under one another, as a display holds one.
+
+**Apple has no picture of some parts.** There was none (2026-12-15) for `NowPlayingView`, `TextFieldLink`, the two list styles, a
+watch's text field or `Stepper`; they follow the documentation's text and the pictures of their neighbours. The slider,
+the date wheels, the alert, the action sheet, the sheet, the progress views and both notification looks were compared with the
+Human Interface Guidelines' pictures. The comparison is on issue #196.
+
+Debugging: a control wider than the display usually keeps a `min-width` that a larger form gave it; a green Cancel in a sheet means
+the rule for the last action did not match. Tests: IT-105.
+
 ## Platforms of a pack — `shared/packs/swiftui/pack.json` (R-PACK-047, R-PACK-048)
 
 `Pack.platforms` (both registries) holds the `platforms` of `pack.json` in order, the default first; a child pack
@@ -186,7 +218,7 @@ element outside its platforms renders as before and without a diagnostic (C3).
 |---|---|---|---|---|
 | `ios` | Mobile | `phone`, `phone-landscape`, `tablet`, `tablet-portrait` | 174 | 6 |
 | `macos` | Desktop, after `fluent` | `desktop`, `wide` | 193 | 29 |
-| `watchos` | Watch, TV and headset | `watch` | 124 | 3 |
+| `watchos` | Watch, TV and headset | `watch` | 114 | 6 |
 | `visionos` | Watch, TV and headset | `vision` | 168 | 2 |
 | `tvos` | Watch, TV and headset | `tv` | 120 | 3 |
 
@@ -211,6 +243,10 @@ buttons.
 **The version.** `Platform.version` is what a platform imitates (`"version": "macOS 26 SDK"`), empty when `pack.json` gives
 none; the Reference (`imitated` in `gen_reference.py`) and the gallery's facts then show the pack's own.
 
+**The samples.** `Platform.samples` maps an element, own or inherited, to the sample its entry shows on that platform, before the
+element's own (R-PACK-048.C5). Only `gen_reference.py` reads it; the TypeScript registry does not parse it, as the gallery takes its
+samples from the reference data. Only `watchos` has any.
+
 **visionOS and tvOS at `fit`.** A `fit` figure has no window whose edges the ornaments could stand at, so
 `swiftui-vision-tv.css` leaves the tab bar, the bottom toolbar and `Ornament` in the flow there (R-DEV-011.C31). Its tvOS
 row rules leave out `.mkd-form[data-variant="columns"]`, whose grid they would break (R-DEV-011.C32).
@@ -230,7 +266,7 @@ Two `pack.json` keys, read by both registries: `darkForms` (a list; a child with
 after the dark rule, so the frame is dark in either appearance; `formVariants` (`{form: {element: {written:
 drawn}}}`, merged per form over the parent's) is read by `Pack.form_variant(device, element, variant)`, which the
 renderer calls with `renderer.device` (set by the figure assembler). `select` in `roles/controls` uses it: a Picker
-of style `.menu`/`.automatic` at `watch` is drawn as the wheel, with `data-variant="wheel"` and a
+of style `.menu`/`.automatic` at `watch` is drawn as the wheel (a `DatePicker` of `.automatic` too), with `data-variant="wheel"` and a
 `.mkd-wheel__label` holding its label; an unmapped wheel's markup is unchanged.
 
 Chrome (`render/chrome`, `watchos`): `.mkd-chrome--status` holds `.mkd-chrome__title` (the navigation title,
@@ -265,8 +301,8 @@ corners by `:nth-child(n of [data-variant="corner"])`, `inline` at the top leadi
 a `.tint(Gradient(colors:))`, `--mkd-accent` (the first colour) and `--mkd-gauge-stops` (each colour at a share of `--mkd-gs`
 from `--mkd-g0`), and `card` writes an infograph `WatchFace`'s `--mkd-hour` and `--mkd-minute`. The partial draws from them:
 an open gauge as a conic gradient masked by the arc's SVG path with its marker turned to the value, a ring, a bar, a
-corner's arc masked by an SVG path and mirrored for the lower corners, and the infograph's dial, hands and places. Examples: `shared/patterns/swiftui-watch-face` and
-`swiftui-watch-workout`.
+corner's arc masked by an SVG path and mirrored for the lower corners, and the infograph's dial, hands and places. Examples: `shared/patterns/swiftui-watch-face`,
+`swiftui-watch-workout`, `swiftui-watch-list`, `swiftui-watch-notification` and `swiftui-watch-now-playing`.
 
 ## The Apple Vision Pro form — `shared/packs/{base,swiftui,_partials}` (R-DEV-011)
 
@@ -1726,8 +1762,8 @@ Four `pack.json` keys, read by both registries and inherited (R-PACK-002.C12 to 
 
 **What it takes from SwiftUI for macOS.** The Mac idiom is drawn as `desktop`, so `swiftui-mac-windows.css` applies to it: plain
 buttons are push buttons, sheets cards, a `TabView` a segmented control, and form rows stand as on a Mac. The iPad idiom is
-`tablet` and keeps the iPadOS look. The new elements are inherited (243 in all); Catalyst has no platforms, so none is left
-out although Apple lists only `DisclosureTableRow` for it.
+`tablet` and keeps the iPadOS look. The new elements are inherited (246 in all); Catalyst has no platforms, so none is left
+out although Apple lists only `DisclosureTableRow` for it, and none of the watch's three.
 
 The examples `catalyst-mac-idiom` and `catalyst-ipad-idiom` (also conformance cases) are the same recipes app, the
 second with `.userInterfaceIdiom(.pad)`; `catalyst-settings` is its settings window at `fit`.
@@ -1869,3 +1905,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.191 | 2026-12-15 | Platforms of a pack; the five of `swiftui` and where their availability comes from (R-PACK-047, R-PACK-048, #193) |
 | 0.3.192 | 2026-12-15 | `sharedExamples` of a platform; `swiftui`: visionOS ornaments in a `fit` figure, `.columns` forms at `tv` (R-PACK-048.C6, R-DEV-011.C31, C32, #194) |
 | 0.3.193 | 2026-12-15 | `swiftui`: macOS windows, file panels, sheets, tabs, push buttons, check boxes, form rows and the Table's disclosure and sorting in `swiftui-mac-windows.css`; a platform's `version`; what `catalyst` takes of it (R-PACK-048.C3, C9 to C12, R-PACK-047.C1, #195) |
+| 0.3.194 | 2026-12-15 | `swiftui`: the watch's controls, presentations, Now Playing and notifications in `swiftui-watch-controls.css`; a platform's `samples`; what the watchOS entry lists (R-PACK-048.C4 to C6, C13 to C15, R-PACK-047.C1, R-DEV-011.C33 to C39) (#196) |

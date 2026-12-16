@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The platforms of swiftui, automated
-verifies: [C1, C2, C3, C4, C5, C6, C8, C9, C10, C11, C12]
+verifies: [C1, C2, C3, C4, C5, C6, C8, C9, C10, C11, C12, C13, C14, C15]
 ---
 
 1. `pack.json` names the five platforms with their names, groups and devices; every element the pack declares is available on at
@@ -18,3 +18,11 @@ verifies: [C1, C2, C3, C4, C5, C6, C8, C9, C10, C11, C12]
    `wide` and `platform="macos"` of `swiftui` and at `desktop` of `catalyst`, the sheet, the tabs, the check box and the push
    button; the links, menus and buttons of a form in both styles; a phone's `.columns` form within the screen (C8, C11); the two
    new examples with every window and text whole (C6).
+8. `python/tests/test_swiftui_watch.py` and the conformance cases `swiftui-watch-controls`, `swiftui-watch-screens`,
+   `control-list-carousel` and `control-list-elliptical`, which the TypeScript renderer reproduces: the parts, defaults and
+   names of `NowPlayingView` and of both looks of a notification, their texts escaped (C13, C14); the wheels of a date and of a
+   time; the watch's markup at the `watch` form alone (C8); every sample of the watchOS entry the watch's own (C5).
+9. `typescript/tests/browser/swiftui-watch.spec.mjs`, at `device="watch"` and at `fit` with `platform="watchos"`, light and
+   dark: the five examples whole within the display and every sample within its width, also in wider letters (C5, C6); the
+   slider, the stepper and the date wheels; the size, the parts and the keys of `NowPlayingView` and of both looks (C13 to C15);
+   the rows of the list styles, a `.columns` form and a watch face; a sheet's buttons and wheels (C4).

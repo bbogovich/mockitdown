@@ -1,6 +1,6 @@
 ---
 title: Testing
-impl_version: 0.3.193
+impl_version: 0.3.194
 status: draft
 updated: 2026-12-15
 page_id: IMPL.TEST
@@ -157,6 +157,7 @@ errors) and `diags(src, **options)`.
 | IT-102 | `python/tests/test_platforms.py`, `typescript/tests/unit/platforms.test.ts`, `typescript/tests/browser/platforms.spec.mjs` (Playwright, Chromium), the six `option-platform-*` conformance cases | the platforms of a pack in both registries (order, default, availability, not inherited); the option `platform` at `fit`, alone, beside another device, unknown and in a pack without platforms; an element outside its platforms renders without a diagnostic; in the browser a `fit` figure has the computed style of its form's controls and no frame; the reference data, index, menu and pages per platform; `mockitdown packs`; the availability of `swiftui` against tables from Apple's documentation; every element of every entry renders from its sample | R-PACK-047.TC-1, R-PACK-048.TC-1 (steps 1, 2, 5) |
 | IT-103 | `typescript/tests/unit/gallery-platforms.test.ts`, `typescript/tests/browser/gallery-platforms.spec.mjs` (Playwright, Chromium) on `typescript/pages/packs.html` | one gallery entry per platform of a pack: the entry an address opens; each platform's elements in the order of its Reference page, its variants, samples and examples; in the browser SwiftUI for macOS in the Desktop group with Mac elements, variants and examples first, every platform in its group with one entry marked, the shared examples on iOS's default device, the address with reload and Back, the menu of a narrow window; on visionOS the tab bar and the `Ornament` whole in their `fit` samples; on tvOS a `.columns` form with labels beside controls | R-PACK-047.TC-2 (steps 1, 2), R-DEV-011.TC-2 (step 3) |
 | IT-104 | `python/tests/test_swiftui_mac.py`, `typescript/tests/browser/swiftui-mac.spec.mjs` (Playwright, Chromium), the conformance cases `swiftui-mac-settings`, `-documents`, `-panels` and `-table` | the Mac windows, file panels (open, compact and expanded save, own buttons, escaping), the sorted column and disclosure rows; the Mac rules keyed on the form; each platform's version. In the browser, also in wider letters: the settings and the document example hold their windows and text; a sheet, tabs, a check box and a push button as macOS draws them; a Mac form's links, menus and navigation links beside its controls. `geometry.mjs` has a rule of its own for a Mac sheet: backdrop on every side, no grabber | R-PACK-048.TC-1 (steps 2 to 4, 6 and 7, macOS) |
+| IT-105 | `python/tests/test_swiftui_watch.py`, `typescript/tests/browser/swiftui-watch.spec.mjs` (Playwright, Chromium), the conformance cases `swiftui-watch-controls`, `swiftui-watch-screens`, `control-list-carousel` and `control-list-elliptical` | Now Playing and both looks of a notification: parts, defaults, names of the keys, escaping; the date and time wheels; the watch's markup at `watch` alone; a platform's samples. In the browser, the examples whole and every sample of the entry within the display's width, also in wider letters; light and dark the slider, the stepper, the wheels and the whole screens; the list styles, a `.columns` form and a face; a sheet's buttons and wheels. `geometry.mjs` has a rule of its own for a watch's sheet: it fills the display, and what stands at its grabber's place is the 35-point close button | R-PACK-048.TC-1 (steps 2 to 4, 8 and 9, watchOS), R-DEV-011.TC-1, TC-2 |
 
 ## The example site as fixture
 
@@ -355,3 +356,4 @@ test suite then covers it without new test code.
 | 0.3.191 | 2026-12-15 | IT-102: platforms of a pack (R-PACK-047.TC-1, R-PACK-048.TC-1 steps 1, 2 and 5, #193) |
 | 0.3.192 | 2026-12-15 | IT-103: one gallery entry per platform; IT-15, IT-16, IT-23 to IT-26 and IT-42 by entry; `test_layout.py` looks for the word `shared`, not for names containing it (#194) |
 | 0.3.193 | 2026-12-15 | IT-104: the Mac windows, panels, controls and examples; the Mac sheet rule of `geometry.mjs` (#195) |
+| 0.3.194 | 2026-12-15 | IT-105: the watch's components, controls and examples; the watch sheet rule of `geometry.mjs` (#196) |

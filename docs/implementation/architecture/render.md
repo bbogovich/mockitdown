@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.193
+impl_version: 0.3.194
 status: draft
 updated: 2026-12-15
 page_id: IMPL.REND
@@ -122,6 +122,7 @@ inherits, so a change to one family's markup stays in one file:
 | `roles/navigation.py` | `NavigationRoles` | navigation stack, split, tabs, tab, app bar, sidebar, nav item, breadcrumb, pagination, steps; `_find_mod`, `_toolbar_items`, `_PLACEMENT` |
 | `roles/containers.py` | `ContainerRoles` | card, section, list, form, list item, labeled, table, toolbar, accordion, dialog, menu, menu item, tooltip, toast, alert; `_rows`, `_tr`, `_cell`, `_table_rows`, `_row_cells`, `_disclosure`, `TOOLTIP_PLACEHOLDER`, `ACTION_DIALOGS` |
 | `roles/windows.py` | `WindowRoles` | no role of its own: what `r_card` draws by element name, `file_panel` (`FILE_PANELS`, `PLACES`) and `settings_title` (R-PACK-048.C9, C10) |
+| `roles/watch.py` | `WatchRoles` | no role of its own: `watch_screen` (`WATCH_SCREENS`), which `r_card` calls for `NowPlayingView` and `WKNotificationScene`, and `_watch_dates`, which `_date_style` calls for a date wheel at `watch` (R-PACK-048.C13, C14, R-DEV-011.C34) |
 | `roles/components.py` | `ComponentRoles` | spreadsheet, sticky note, board, kanban card, code, message, tree, timeline, gantt, schedule, kbd, skeleton, swatches, canvas, media, empty state, stat, map; the cell-range, hour, code-highlighting and map helpers |
 | `roles/annotations.py` | `AnnotationRoles` | callout, pointer, marquee |
 
@@ -415,3 +416,4 @@ rounds gives back the byte. Until #162 the levels were written to four decimals 
 | 0.3.180 | 2026-12-15 | Charts: the svg names its height in `--mkd-plot-h`, by which the base pack limits its growth (R-REND-012.C5); `r_schedule` marks an event under an hour `data-short` (R-PACK-008.C45, #188) |
 | 0.3.191 | 2026-12-15 | `platform`: `_resolve_platform`, the default device, a `fit` figure drawn as the platform's default form, `data-platform` (R-PACK-047.C4, #193) |
 | 0.3.193 | 2026-12-15 | `roles/windows.py`: the file panels and the Settings window's title; the Table's `sortOrder` and `DisclosureTableRow` (R-PACK-048.C9, C10, C12, #195) |
+| 0.3.194 | 2026-12-15 | `roles/watch.py`: the watch's two whole screens and its date wheels; a slider's `--mkd-steps` at `watch` (R-PACK-048.C13, C14, R-DEV-011.C33, C34) (#196) |

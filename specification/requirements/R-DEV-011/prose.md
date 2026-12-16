@@ -87,3 +87,10 @@ words, and a mockup in another language gives its own (C18).
 As built (#194): the gallery's visionOS and tvOS entries draw every sample at `fit` in the platform's form, which showed two
 faults. The ornaments were placed against a window a `fit` figure does not have, and were cut off (C31); the rows' layout
 broke the grid of a `.columns` form, at the `tv` device too (C32).
+
+As built (#196): the watch's controls and presentations, compared with the pictures of the guidelines' pages on sliders, pickers,
+alerts, action sheets, sheets and progress indicators (checked 2026-12-15). Before, they were the phone's, some wider than the
+display: a thumb on the slider, a compact date button, a bottom sheet with a grabber. No picture shows a watch's stepper or text
+field: the stepper takes the slider's platter, the field a list row's (C33, C35). The pictures of a date and of a time are two
+screens, so a picker of both shows the first with its Next button (C34). A sheet's `actions:` are written as they stand in a
+phone's bar, Cancel first, so the watch takes the last one as the primary (C36).

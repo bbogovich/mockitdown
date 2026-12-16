@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.15
+spec_version: 0.26.16
 status: draft
 updated: 2026-12-15
 page_id: REND.2
@@ -339,7 +339,7 @@ Python and TypeScript: render `Alert`, `Dialog`, `Sheet`, `Popover`, `Toast`, `T
 
 **R-DEV-008.TC-2 — Sheet and tooltip at fit**
 
-Browser test: a lone `Sheet` at `fit` is ≥ 240 points tall with a grabber and ≥ 48 points of scrim above, and the Mac's sheet of `swiftui` and `catalyst` a card without a grabber with ≥ 16 points of scrim on every side (`geometry.mjs`, `swiftui-mac.spec.mjs`); a lone `Tooltip` shows anchor and bubble, the bubble's box not clipped by the frame and the arrow on the anchor's side.
+Browser test: a lone `Sheet` at `fit` is ≥ 240 points tall with a grabber and ≥ 48 points of scrim above, and the Mac's sheet of `swiftui` and `catalyst` a card without a grabber with ≥ 16 points of scrim on every side, and the watch's the whole display with its close button (`geometry.mjs`, `swiftui-mac.spec.mjs`, `swiftui-watch.spec.mjs`); a lone `Tooltip` shows anchor and bubble, the bubble's box not clipped by the frame and the arrow on the anchor's side.
 
 **Realizes.** F-8, F-10
 
@@ -348,12 +348,12 @@ Browser test: a lone `Sheet` at `fit` is ≥ 240 points tall with a grabber and 
 | C1 | At device `fit`, the frame MUST take the max-content width and height of its content and MUST NOT be squeezed or scaled by a narrower host; the figure cell MUST then scroll horizontally (`overflow-x: auto`). |
 | C2 | At device `fit`, a presentation layer (`alert`, `action-sheet`, `dialog`, `sheet`, `popover`, `inspector`, `cover`, `toast`, `tooltip`) MUST contribute to the frame's size, so that the frame is at least the presented surface plus the layer's padding, and its scrim MUST cover the whole frame. |
 | C3 | An element whose role presents a surface (dialog, alert, sheet, popover, toast, tooltip), written on its own rather than as a presentation modifier, MUST render the same surface as its presented form, with title, content and actions. |
-| C4 | At device `fit`, a sheet MUST be drawn at least 240 points tall with its grabber, its content, and a band of dimmed backdrop at least 48 points tall above it, except the Mac's sheet (`swiftui` and `catalyst` drawn at `desktop` or `wide`), which is a card without a grabber, as tall as its content, with dimmed backdrop on every side. |
+| C4 | At device `fit`, a sheet MUST be drawn at least 240 points tall with its grabber, its content, and a band of dimmed backdrop at least 48 points tall above it, except the Mac's sheet (`swiftui` and `catalyst` drawn at `desktop` or `wide`), which is a card without a grabber, as tall as its content, with dimmed backdrop on every side, and the watch's (drawn at `watch`), which covers the display with a round close button in place of the grabber (R-DEV-011.C36). |
 | C5 | A tooltip MUST render its anchor (the element's content, or a placeholder button when it has none) with the tooltip bubble beside it, the bubble's arrow pointing at the anchor, neither clipped by the frame. |
 | C6 | A toast MUST be drawn at least as wide as its text's natural width (up to the frame's width) and at least one line tall. |
 | C7 | At device `fit`, an open menu or picker written directly in the screen or in a vertical stack MUST lay out its popup in flow, so that the frame holds it. |
 | C8 | At device `fit`, a dialog surface MUST be at least 240 points wide and 80 points tall. |
-| C9 | At device `fit`, a sheet MUST reach the frame's sides and bottom, the Mac's card (C4) excepted. |
+| C9 | At device `fit`, a sheet MUST reach the frame's sides and bottom, the Mac's card (C4) excepted; the watch's MUST be the whole display. |
 | C10 | A toast in a pack that sets no toast width MUST be drawn at its text's natural width; a pack MAY keep its framework's minimum or fixed toast width. |
 | V1 | In every shipped pack whose `Alert` presents a dialog (a pack's own `Alert` that is its framework's inline banner, as in antd, bootstrap, mui and shadcn, is an `alert` role and exempt), `Alert("Title") { Text("Content"); Button("Action") }` at `fit` renders a dialog at least 200 × 80 points containing the title and the action; a `fit` HStack of eight `Toggle("Label")` in a 300-pixel host keeps its natural width and the host scrolls. |
 
@@ -579,6 +579,13 @@ As built (#194): the gallery's visionOS and tvOS entries draw every sample at `f
 faults. The ornaments were placed against a window a `fit` figure does not have, and were cut off (C31); the rows' layout
 broke the grid of a `.columns` form, at the `tv` device too (C32).
 
+As built (#196): the watch's controls and presentations, compared with the pictures of the guidelines' pages on sliders, pickers,
+alerts, action sheets, sheets and progress indicators (checked 2026-12-15). Before, they were the phone's, some wider than the
+display: a thumb on the slider, a compact date button, a bottom sheet with a grabber. No picture shows a watch's stepper or text
+field: the stepper takes the slider's platter, the field a list row's (C33, C35). The pictures of a date and of a time are two
+screens, so a picker of both shows the first with its Next button (C34). A sheet's `actions:` are written as they stand in a
+phone's bar, Cancel first, so the watch takes the last one as the primary (C36).
+
 **R-DEV-011.TC-1 — The three forms, automated**
 
 1. Python and TypeScript unit tests: `swiftui` resolves `watch`, `vision` and `tv` to the sizes of C1 and the chrome kinds
@@ -634,11 +641,17 @@ both appearances, the name at 4.5:1 or more on every part of the wallpaper, C30;
 alone, and none on a phone, with every poster's title shown, C23, C30; a Toggle's words, C18) and
 `python/tests/test_swiftui_forms.py` (`test_tv_styles`).
 
+The watch's controls and presentations (#196): `typescript/tests/browser/swiftui-watch.spec.mjs` (TC-1.4, at `watch` and at `fit`
+with `platform="watchos"`: the slider, the stepper and the wheels of a date, C33, C34; a sheet's buttons and the wheels in it, C36;
+a `.columns` form and a watch face, C38, C39; every sample of the watchOS entry, text fields, alerts and progress views among them,
+within the display, C35 to C37), the sheet at `fit` in `geometry.mjs`, and the markup in `python/tests/test_swiftui_watch.py`.
+Conformance cases `swiftui-watch-controls` and `swiftui-watch-screens`.
+
 **R-DEV-011.TC-2 — Chrome and examples of the three forms**
 
 1. Browser test: each chrome of C2 and C3 draws its parts; the content box has exactly the form's size, the case, the
    window bar and the room lie outside it, and nothing is requested from the network (C2, C3).
-2. The Examples tab of `swiftui`'s watchOS, visionOS and tvOS entries lists the two examples of C10 for that platform, each rendering without a
+2. The Examples tab of `swiftui`'s watchOS, visionOS and tvOS entries lists the examples of C10 for that platform, each rendering without a
    diagnostic and without overflow in light and dark; the example site's page shows one of each form; the
    conformance corpus holds one case per form (C10).
 3. On the visionOS entry the tab bar and the `Ornament` of the `fit` samples are whole inside their figures (C31); on the
@@ -685,10 +698,10 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | C7 | At `tv`, they MUST take tvOS's forms: a `TabView` as the tab bar at the top centre, 68 points tall with its top edge 46 points from the screen's, a tab's symbol, when the source gives one, beside its title; a horizontal `ScrollView` as a shelf of cards running on past the screen's trailing edge; a `Button` as a capsule and a `List`'s rows as separate rounded rows on a translucent fill; text in tvOS's type styles (Title 1 76, Title 2 57, Title 3 48, Headline 38, Body 29, Caption 1 25 points); exactly the element carrying the new modifier `.focused()` MUST be drawn focused, raised and enlarged by a tenth, white with dark text where it is a control, with its shadow, and an unfocused one flat. |
 | C8 | The pack MUST offer the elements that belong to one of these forms alone, at least `WatchFace`, `Complication` (circular, rectangular, corner and inline families) and `SmartStack` for the watch, `Ornament` and `VolumeView` for visionOS, and `Shelf`, `PosterCard` and `TopShelf` for the TV, each with a `sample`, rendering without a diagnostic in every device form. |
 | C9 | Frames of the existing forms (`phone`, `tablet`, `desktop`, `wide` and their variants) MUST stay as they were; the conformance corpus's existing cases MUST NOT change except where they list the known devices, chrome kinds or elements. |
-| C10 | The gallery MUST show for `swiftui`, each on the entry of its platform (R-PACK-047.C7), two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form. |
+| C10 | The gallery MUST show for `swiftui`, each on the entry of its platform (R-PACK-047.C7), at least two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form. |
 | C11 | Every place that lists the device forms of a pack (the command line's help, `mockitdown packs --json`'s `devices`, the attribute's documentation, each pack's Reference page and `shared/reference/<pack>.json`, the gallery's facts, which on a platform's entry list that platform's of them, and the designer's Device choices) MUST take the forms from the pack — the default forms, then the pack's own `sizes` keys, then `fit` — so `watch`, `vision` and `tv` are offered for `swiftui` and not for a pack that does not define them. |
 | C12 | A pack's `darkForms` MUST list the device forms drawn dark in both appearances: the stylesheet MUST give a frame of such a form, in that pack's scope, `color-scheme: dark` and the pack's dark tokens whatever its `appearance`; `swiftui` lists `watch` and `vision`. A pack without `darkForms` MUST take its parent's. |
-| C13 | A pack's `formVariants` MUST map a device form to elements and, for each, a written variant to the variant drawn at that form; `swiftui` draws a `Picker` of style `.menu` or `.automatic` as `.wheel` at `watch`, and a wheel drawn so carries its label. A child's `formVariants` MUST be merged over its parent's per form. |
+| C13 | A pack's `formVariants` MUST map a device form to elements and, for each, a written variant to the variant drawn at that form; `swiftui` draws a `Picker` of style `.menu` or `.automatic` and a `DatePicker` of style `.automatic` as `.wheel` at `watch`, and a wheel drawn so carries its label. A child's `formVariants` MUST be merged over its parent's per form. |
 | C14 | `.tabViewStyle(.verticalPage)` MUST be a variant of `TabView` in `swiftui`, drawn as pages with the vertical page indicator of C5 at `watch`. |
 | C15 | The toolbar placement `.bottomOrnament` MUST be drawn as `.bottomBar` is, in every device form. |
 | C16 | At `vision`, a `HomeScreen` MUST be drawn as visionOS's Home View: without the glass window and the window bar, its `AppIcon`s round, in rows each offset from the one before. |
@@ -708,6 +721,13 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | C30 | At `tv`, the Home Screen's wallpaper, its `HomeDock` and the focused app's name MUST follow the mockup's appearance, and the artwork of a focused `PosterCard` or `AppIcon` MUST be lit from above, an unfocused one not. |
 | C31 | In a `fit` figure drawn as `vision`, which has no window, the tab bar, the bottom toolbar and an `Ornament` MUST stand in the flow, whole inside the figure: the tab bar before its page, the toolbar after its content. |
 | C32 | At `tv`, a `Form` of style `.columns` MUST keep its two columns, labels beside controls, without the platters of a list's rows. |
+| C33 | At `watch`, a `Slider` MUST be one platter 52 points tall in three parts, parted by the display's black: minus, a thin track in the watch's green without a thumb, and plus; a slider of 2 to 12 steps MUST show them as gaps in its track. A `Stepper` MUST be the same platter with its label and value between the two keys. |
+| C34 | At `watch`, a `DatePicker` MUST be a row of framed wheels, one for each part: month, day and year, or hours, minutes and the seconds or AM and PM, hours, minutes and seconds parted by colons; the middle one of a date and the minutes of a time MUST be focused, framed in green with its name on a tag; a picker of a date and a time MUST show its date with a green Next button under it. |
+| C35 | At `watch`, a text field MUST be a platter at least 50 points tall with its text or prompt. |
+| C36 | At `watch`, an alert, an action sheet or confirmation dialog and a sheet MUST cover the display, the time staying over them: the title and message centred, the buttons full-width capsules at the bottom, one under the other, the primary one first and filled green, a cancelling one last, a destructive one's text red; an action sheet and a sheet MUST have a round close button in the leading corner, unless the sheet's content puts its own there, and no grabber. Of a `Sheet`'s `actions:` the last one without a role is the primary one. |
+| C37 | At `watch`, an indeterminate `ProgressView` MUST be a ring of six dots fading clockwise, a determinate one a white bar or ring on grey. |
+| C38 | At `watch`, a `Form` of style `.columns` MUST be drawn as the watch's other forms are, without columns. |
+| C39 | A `fit` figure drawn as `watch` MUST NOT be wider than its content needs because of a least width made for a larger form, and a `WatchFace` in it MUST be the whole display, 208 × 248 points. |
 | V1 | The same `NavigationStack` with a `List` renders as platters on a watch, as glass in a visionOS window and as focusable rows on a TV, and unchanged on a phone. |
 
 ---
@@ -788,6 +808,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
 | 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
@@ -818,6 +839,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |

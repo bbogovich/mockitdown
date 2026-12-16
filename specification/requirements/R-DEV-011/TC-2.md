@@ -6,7 +6,7 @@ verifies: [C2, C3, C4, C10, C16, C20, C21, C22, C23, C31, C32]
 
 1. Browser test: each chrome of C2 and C3 draws its parts; the content box has exactly the form's size, the case, the
    window bar and the room lie outside it, and nothing is requested from the network (C2, C3).
-2. The Examples tab of `swiftui`'s watchOS, visionOS and tvOS entries lists the two examples of C10 for that platform, each rendering without a
+2. The Examples tab of `swiftui`'s watchOS, visionOS and tvOS entries lists the examples of C10 for that platform, each rendering without a
    diagnostic and without overflow in light and dark; the example site's page shows one of each form; the
    conformance corpus holds one case per form (C10).
 3. On the visionOS entry the tab bar and the `Ornament` of the `fit` samples are whole inside their figures (C31); on the

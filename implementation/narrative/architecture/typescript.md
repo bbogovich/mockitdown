@@ -1,6 +1,6 @@
 ---
 title: TypeScript core
-impl_version: 0.3.193
+impl_version: 0.3.194
 status: draft
 updated: 2026-12-15
 page_id: IMPL.TS
@@ -161,7 +161,8 @@ flowchart LR
 
 A role is looked up in `ROLES` by name (`-` → `_`), as Python's `getattr(self, "r_" + role)`; an
 unknown role reports `role` and renders `mkd-unknown`. (`windows.ts` beside them holds no roles: `filePanel` and
-`settingsTitle`, which `card` calls.) `ROLES` is spread from the seven family
+`settingsTitle`, which `card` calls; nor does `watch.ts`: `watchScreen`, called by `card`, and `watchDates`, called by
+`dateStyle`.) `ROLES` is spread from the seven family
 records in `core/render/roles/` (the module names of Python's `render/roles/`), plus `unknown`; a role
 function is called with `this` bound to the `Renderer`. The `Renderer` class, with the helpers several
 families use (`options`, `field`, `calendarOf`, `dateStyle`, `rows`, `toolbarItems`, …), stays in
@@ -239,3 +240,4 @@ messages are those of the Python registry; a cycle of `extends` is refused inste
 | 0.3.190 | 2026-12-15 | `core/builtins.ts`: the evaluator's built-in value methods and members (#205) |
 | 0.3.191 | 2026-12-15 | `Platform` and `Pack.availability` in `core/packs/registry.ts`, the option and the element's attribute `platform` (R-PACK-047, #193) |
 | 0.3.193 | 2026-12-15 | `core/render/roles/windows.ts`, the counterpart of `roles/windows.py` (#195) |
+| 0.3.194 | 2026-12-15 | `core/render/roles/watch.ts`, the counterpart of `roles/watch.py` (#196) |

@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The three forms, automated
-verifies: [C1, C2, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15, C17, C18, C19, C22, C23, C24, C25, C26, C27, C28, C29, C30]
+verifies: [C1, C2, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15, C17, C18, C19, C22, C23, C24, C25, C26, C27, C28, C29, C30, C33, C34, C35, C36, C37, C38, C39]
 ---
 
 1. Python and TypeScript unit tests: `swiftui` resolves `watch`, `vision` and `tv` to the sizes of C1 and the chrome kinds
@@ -56,3 +56,9 @@ artwork, its ground from edge to edge and its glyph whole, C22; the wallpaper, t
 both appearances, the name at 4.5:1 or more on every part of the wallpaper, C30; the light on the focused poster and app
 alone, and none on a phone, with every poster's title shown, C23, C30; a Toggle's words, C18) and
 `python/tests/test_swiftui_forms.py` (`test_tv_styles`).
+
+The watch's controls and presentations (#196): `typescript/tests/browser/swiftui-watch.spec.mjs` (TC-1.4, at `watch` and at `fit`
+with `platform="watchos"`: the slider, the stepper and the wheels of a date, C33, C34; a sheet's buttons and the wheels in it, C36;
+a `.columns` form and a watch face, C38, C39; every sample of the watchOS entry, text fields, alerts and progress views among them,
+within the display, C35 to C37), the sheet at `fit` in `geometry.mjs`, and the markup in `python/tests/test_swiftui_watch.py`.
+Conformance cases `swiftui-watch-controls` and `swiftui-watch-screens`.
