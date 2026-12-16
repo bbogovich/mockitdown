@@ -42,6 +42,12 @@ test("TC-1 steps 1-4: text, usage code block, release and README links, gallery 
   expect(usage).toContain("<mockitdown-mockup pack=");
   expect(usage).toContain('<script type="text/mockitdown">');
   expect(usage.replace(/\n$/, "").split("\n").length, "usage block lines").toBeLessThanOrEqual(15);
+  // Installing (C4, as typescript/README.md says): built from the repository and installed as the
+  // `npm pack` archive; a GitHub release is offered only where one is listed, never as the only way.
+  const install = await page.locator("#usage").innerText();
+  for (const phrase of ["npm run build", "npm pack", "npm install"]) expect(install, phrase).toContain(phrase);
+  expect(install).toContain("ts-vX.Y.Z");
+  expect(install).not.toMatch(/Download the archive attached/);
 
   const hrefs = await page.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   expect(hrefs).toContain("https://github.com/bbogovich/mockitdown/releases");

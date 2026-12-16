@@ -41,12 +41,17 @@
 
     <section id="usage">
       <h2>Using the TypeScript library</h2>
-      <p>Download the archive attached to a <a href="https://github.com/bbogovich/mockitdown/releases">GitHub
-        release</a> and serve its <code>dist/</code> folder with your page. Load the shared assets (packs,
+      <p>The package is not on the npm registry. Build it from the repository: in its
+        <code>typescript/</code> folder, <code>npm ci &amp;&amp; npm run build &amp;&amp; npm pack</code> writes
+        the archive <code>mockitdown-X.Y.Z.tgz</code>, which <code>npm install</code> adds to your project.
+        A <a href="https://github.com/bbogovich/mockitdown/releases">GitHub release</a> with a tag
+        <code>ts-vX.Y.Z</code> is the same archive; if that page lists none, there is no release yet and the
+        build is the way.</p>
+      <p>Serve the package's <code>dist/</code> folder with your page. Load the shared assets (packs,
         stylesheets, icons) once with <code>loadAssetsFromUrl</code>, then write each mockup as a
         <code>&lt;mockitdown-mockup&gt;</code> element holding a <code>&lt;script type="text/mockitdown"&gt;</code>:</p>
       <pre><code>&lt;script type="module"&gt;
-  import { loadAssetsFromUrl } from "./mockitdown/dist/mockitdown.js";
+  import { loadAssetsFromUrl } from "./node_modules/mockitdown/dist/mockitdown.js";
   await loadAssetsFromUrl();   // the package's own dist/shared/
 &lt;/script&gt;
 
@@ -70,7 +75,7 @@
         <li><a href="packs.html">Pack gallery</a> — every pack, its elements and examples</li>
         <li><a href="../../definition/">Documentation</a> — the user guide, definition and specification</li>
         <li><a href="../../demos/">Example site</a> — mockitdown in a Markdown site, with the pack reference</li>
-        <li><a href="https://github.com/bbogovich/mockitdown/releases">Releases</a> — the TypeScript library archives and the Python package versions</li>
+        <li><a href="https://github.com/bbogovich/mockitdown/releases">Releases</a> — the Python package's release tags, and the TypeScript library's archives where one is listed</li>
       </ul>
     </section>
 
