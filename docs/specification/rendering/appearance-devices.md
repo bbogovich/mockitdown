@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.7
+spec_version: 0.26.9
 status: draft
 updated: 2026-12-15
 page_id: REND.2
@@ -587,12 +587,12 @@ words, and a mockup in another language gives its own (C18).
 The watch (#168): `python/tests/test_swiftui_forms.py` (steps 1 to 3 for every form, and the watch's chrome
 markup, the labelled wheel and the dark watch rule of C12 to C14) and `typescript/tests/unit/forms.test.ts` (steps
 1 to 3 in the TypeScript variant, the designer's choices for `swiftui` and `mui`); step 4 for the watch in
-`typescript/tests/browser/forms.spec.mjs` (TC-1.4: platters, capsule, toggle, wheel and type size on black in light
+`typescript/tests/browser/forms-watch.spec.mjs` (TC-1.4: platters, capsule, toggle, wheel and type size on black in light
 and dark; vertical pages beside the Digital Crown). Conformance cases `device-swiftui-watch`,
 `chrome-swiftui-watch-tabs`, `chrome-swiftui-watch-face`, `chrome-watchos`, `diag-unknown-device-pack`,
 `present-tabview-verticalpage`.
 
-The watch closer to watchOS 26 (#184): `typescript/tests/browser/forms.spec.mjs` (TC-1.4, one test each: the prominent
+The watch closer to watchOS 26 (#184): `typescript/tests/browser/forms-watch.spec.mjs` (TC-1.4, one test each: the prominent
 Button, C24; the back button and the toolbar's circles, C25; the container background, C26; the page indicator, C27; the
 collapsed split view, C28; gauges in complications and the two faces, C29; a long title, C2, in two runs, the second in a Linux reader's wider
 letters: one too long ends in an ellipsis in the whole row without a back button and in the rest of it beside one, and
@@ -603,7 +603,7 @@ Conformance cases `chrome-swiftui-watch-split`, `chrome-swiftui-watch-selected-t
 visionOS (#169): `python/tests/test_swiftui_forms.py` (`VisionElements`: Ornament and VolumeView with their samples in
 every form, step 3; `VisionForm`: the room before the screen and the window bar after it, `.bottomOrnament` in the
 bottom toolbar (C15), the vision frame dark in both appearances (C12)) and `typescript/tests/unit/forms.test.ts` (the
-same in the TypeScript variant); step 4 for visionOS in `typescript/tests/browser/forms.spec.mjs` (TC-1.4: the glass
+same in the TypeScript variant); step 4 for visionOS in `typescript/tests/browser/forms-vision.spec.mjs` (TC-1.4: the glass
 window and white text in light and dark, a Button raised glass, a TextField and a list's rows recessed glass, the
 tab bar ornament outside the leading edge, the bottom ornament overlapping the bottom edge and not clipped, the
 split view's sidebar darker than its detail). Conformance cases `device-swiftui-vision`,
@@ -613,7 +613,7 @@ tvOS (#170): `python/tests/test_swiftui_forms.py` (`TvElements`: Shelf, PosterCa
 every form and PosterCard's variants, step 3, C23; `TvForm`: no chrome markup at `tv`, `.focused()` marking exactly
 its view as state `focused` at `tv` and on a phone (C17), the TV following the appearance (C19), the tv styles) and
 `typescript/tests/unit/forms.test.ts` (the same in the TypeScript variant, the safe-area padding of the `tvos`
-chrome); step 4 for the TV in `typescript/tests/browser/forms.spec.mjs` (TC-1.4: in light and dark the TV's ground,
+chrome); step 4 for the TV in `typescript/tests/browser/forms-tv.spec.mjs` (TC-1.4: in light and dark the TV's ground,
 Body 29 and the title in Title 3, a list's rows separate rounded rows on a fill without separators, the Toggle
 reading On without a switch (C18); three posters and three buttons with `.focused()` on the second of each, the
 focused poster's artwork and the focused button a tenth larger, shadowed, the button white with dark text, the
@@ -621,7 +621,7 @@ others flat; the tab bar 68 points tall, 46 points from the top, centred, a symb
 area, exactly at its inset at the corners). Conformance cases `device-swiftui-tv`, `chrome-swiftui-tv-shelf`,
 `chrome-swiftui-tv-home`, `chrome-tvos`.
 
-The TV against Apple's pictures (#191): `typescript/tests/browser/forms.spec.mjs` (TC-1.4, one test each: an app's wide
+The TV against Apple's pictures (#191): `typescript/tests/browser/forms-tv.spec.mjs` (TC-1.4, one test each: an app's wide
 artwork, its ground from edge to edge and its glyph whole, C22; the wallpaper, the top row and the focused app's name in
 both appearances, the name at 4.5:1 or more on every part of the wallpaper, C30; the light on the focused poster and app
 alone, and none on a phone, with every poster's title shown, C23, C30; a Toggle's words, C18) and
@@ -635,19 +635,19 @@ alone, and none on a phone, with every poster's title shown, C23, C30; a Toggle'
    diagnostic and without overflow in light and dark; the example site's page shows one of each form; the
    conformance corpus holds one case per form (C10).
 
-The watch (#168): `typescript/tests/browser/forms.spec.mjs` (TC-2.1: the time and the title under it, the
+The watch (#168): `typescript/tests/browser/forms-watch.spec.mjs` (TC-2.1: the time and the title under it, the
 208 × 248 content box, the case and crown outside it, no request; TC-2.2: the two watch examples after the present
 ones, without a diagnostic, overflow or view outside the screen in light and dark) and
 `python/tests/test_swiftui_forms.py` (the example site's Apple Watch section; the corpus's watch cases).
 
-visionOS (#169): `typescript/tests/browser/forms.spec.mjs` (TC-2.1: the 1280 × 720 content box at full size and
+visionOS (#169): `typescript/tests/browser/forms-vision.spec.mjs` (TC-2.1: the 1280 × 720 content box at full size and
 scaled down in a narrow column, the large corner radius, the drawn room around the window on every side and not cut
 by the column, the window bar centred below the window with the close button leading it, no request; TC-2.2: the two
 visionOS examples after the watch's, without a diagnostic, overflow or view outside the window but for the
 ornaments, in light and dark; the Home View without glass or window bar, its icons round in staggered rows, C16) and
 `python/tests/test_swiftui_forms.py` (the example site's Apple Vision Pro section; the corpus's vision cases).
 
-tvOS (#170): `typescript/tests/browser/forms.spec.mjs` (TC-2.1 for `tvos` (C4): the 1920 × 1080 content box at full
+tvOS (#170): `typescript/tests/browser/forms-tv.spec.mjs` (TC-2.1 for `tvos` (C4): the 1920 × 1080 content box at full
 size and scaled down in a narrow column, the screen filling the frame without a window, corners or chrome markup, the
 bezel drawn outside within the column, no request; TC-2.2: the two tvOS examples after the visionOS ones, without
 problems, each with one focused view, every view inside the screen in light and dark but for a shelf running on past
@@ -776,6 +776,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.26.6 | 2026-12-15 | as built (#192): TC-1 verifies C2's long title by titles cut to the letters' measured width, also in a Linux reader's wider letters |
 | 0.26.5 | 2026-12-15 | as built (#191): the TV closer to Apple's pictures: a tab's symbol (C7), a Toggle's own words (C18), wide app artwork (C22), a poster's title always shown (C23), the Home Screen in both appearances and the light on the focused artwork (C30) |
@@ -802,6 +803,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.26.6 | 2026-12-15 | as built (#192): TC-1 verifies C2's long title by titles cut to the letters' measured width, also in a Linux reader's wider letters |
 | 0.26.5 | 2026-12-15 | as built (#191): the TV closer to Apple's pictures: a tab's symbol (C7), a Toggle's own words (C18), wide app artwork (C22), a poster's title always shown (C23), the Home Screen in both appearances and the light on the focused artwork (C30) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |

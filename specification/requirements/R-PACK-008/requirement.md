@@ -2,8 +2,8 @@
 id: R-PACK-008
 title: Shipped packs
 status: active
-version: 0.26.2
-rev: 55
+version: 0.26.9
+rev: 56
 page: PACK.1
 slot: reqs
 order: 8
@@ -11,7 +11,7 @@ source: [SRC-2, SRC-4, SRC-5, SRC-6, SRC-7, SRC-18, SRC-22, SRC-23, SRC-26, SRC-
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-13, ADR-16, ADR-25, ADR-26]
-hash: 31604eb56da8
+hash: b698391bc5c6
 refs: [ADR-16, ADR-25, F-14, R-PACK-010, R-PACK-019, R-PACK-022, R-PACK-023, R-PACK-024, R-PACK-025, R-PACK-026, R-PACK-027, R-PACK-028, R-PACK-029, R-PACK-031, R-PACK-032, R-PACK-033, R-PACK-036, R-PACK-037, R-PACK-038, R-PACK-039, R-PACK-040, R-PACK-041, R-PACK-042, R-PACK-043, R-PACK-044, R-PACK-045, R-PACK-046, R-WEB-004, R-WEB-005]
 pins: [specification@0.26.7]
 ---

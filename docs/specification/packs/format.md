@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.26.7
+spec_version: 0.26.9
 status: draft
 updated: 2026-12-15
 page_id: PACK.1
@@ -830,7 +830,7 @@ Automated, grown by each pack issue that builds a system's examples:
    and samples; the logo (`StartButton()` and `WindowsLogo()` drawing `fluent:windowsLogo`, the stylesheet's
    `--mkd-windows-logo` SVG mask painted with the two logo tokens) and the notice; the Start menu with its search,
    sections, at least twelve pinned apps, the account and power; the example-site page holds both desktops' bodies.
-   `SystemExamplesTests` lists `fluent` (step 1). `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2:
+   `SystemExamplesTests` lists `fluent` (step 1). `typescript/tests/browser/modern-packs-fluent.spec.mjs` (test "TC-2:
    fluent …"), light and dark: each example's frame is 1280 × 800, the desktop a gradient holding the Bloom's sky and
    deepest blue in light and not in dark, the taskbar 48 points high across the screen's bottom, its apps centred
    with Start first and the search box, the weather at the left, the tray and the clock (time over date) at the
@@ -858,7 +858,7 @@ Automated, grown by each pack issue that builds a system's examples:
    external disk; the home screens' widgets, apps and Docks; the iPhone apps under the status bar; the example-site
    page holds the five bodies. `SystemExamplesTests` lists `swiftui` (step 1) with a desktop or home screen of each of
    its systems (`swiftui-mac`, `swiftui-iphone`, `swiftui-ipad`) and running applications on the Mac and the iPhone.
-   `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2: swiftui …"), light and dark: the wallpaper an SVG
+   `typescript/tests/browser/modern-packs-apple.spec.mjs` (test "TC-2: swiftui …"), light and dark: the wallpaper an SVG
    over the whole screen; the menu bar across the top with the Apple logo at the left at least 12 points high, the
    front app's name in bold and the clock at the right; every window between the menu bar and the Dock with corners of
    at least 16 points, the last one alone active and on top; the Dock centred less than 20 points above the bottom
@@ -878,7 +878,7 @@ Automated, grown by each pack issue that builds a system's examples:
    appearance defines the shell's and the blue scheme's colours anew; the home screen's five apps, the hotseat's five and
    the search box after them; the overview's cards, Maps before Chrome, and its two actions; the parts of Gmail, Google
    Maps and Messages; the example-site page holds the home screen's and the overview's bodies. `SystemExamplesTests`
-   lists `android` (step 1). `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2: android …"), light and dark:
+   lists `android` (step 1). `typescript/tests/browser/modern-packs-android.spec.mjs` (test "TC-2: android …"), light and dark:
    the wallpaper an SVG on the whole frame under a white status bar; two rows of five round 54-point icons in the same
    columns, only the upper row named; the search box a centred pill below them and above the gesture handle; Chrome's
    card 272 points wide in the middle under its icon, Maps' cut off by the left edge, the actions below; the blue
@@ -899,7 +899,7 @@ Automated, grown by each pack issue that builds a system's examples:
    the two workspaces, the eight folders and the ten places of Files; Calendar and Files in the backdrop behind Text
    Editor; the parts of Calendar, with 42 days, and of Text Editor; the example-site page holds the overview's and the
    running applications' bodies. `SystemExamplesTests` lists `gtk` (step 1).
-   `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2: gtk …"), light and dark: the 32-point bar with the clock
+   `typescript/tests/browser/modern-packs-gtk.spec.mjs` (test "TC-2: gtk …"), light and dark: the 32-point bar with the clock
    in the middle, black except in the overview, and no foot; the search entry, the first workspace and the dash centred,
    the next workspace smaller and cut off by the right edge; Files' icon over its window's lower edge and in front of it;
    six 64-point icons in the dash and one dot; two rows of four folders; Text Editor alone undimmed and in front; the
@@ -917,7 +917,7 @@ Automated, grown by each pack issue that builds a system's examples:
    twelve places of Dolphin, the eleven categories and six actions of Kickoff; Dolphin and KMail inactive behind Kate,
    and the panel's tasks pinned, running and active; the parts of Kate and of KMail; the example-site page holds the
    desktop's and the running applications' bodies. `SystemExamplesTests` lists `kde-plasma` (step 1).
-   `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-2: kde-plasma …"), light and dark: the panel 44 points high
+   `typescript/tests/browser/modern-packs-plasma.spec.mjs` (test "TC-2: kde-plasma …"), light and dark: the panel 44 points high
    and 8 off the edges with the launcher, the five tasks, the tray, the clock and Show Desktop inside it in that order;
    each window inside the screen above the panel, its title in the middle and its title bar's colour that of its state;
    Kickoff 655 × 516 over the panel's left end, its categories inside their list and its applications in four columns;
@@ -1293,7 +1293,7 @@ idiom, drawn as the `tablet` form, keeps the row.
 
 Python and TypeScript render tests (conformance cases) per element and variant asserting the listed parts (e.g. graphical DatePicker has 7 weekday cells and one selected day; Picker .segmented has one segment per option; Gauge default is a linear track). Implemented as IT-19 (`python/tests/test_swiftui_controls.py` and the `control-*` conformance cases).
 
-C15 and C16 are measured by `typescript/tests/browser/modern-packs.spec.mjs` (test "TC-1: swiftui keeps the stepper and the
+C15 and C16 are measured by `typescript/tests/browser/modern-packs-apple.spec.mjs` (test "TC-1: swiftui keeps the stepper and the
 titles …"), once as the pack is and once in a Linux reader's wider letters (R-WEB-005.C7). In the examples `swiftui-ipad`
 and `swiftui-iphone-detail`, every `GroupBox` title whole within its box and at least 2 points inside its card. In
 `swiftui-ipad`, whose card has room for it, the Servings stepper's buttons 95 points wide and clear of the card's 16-point
@@ -1591,6 +1591,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.26.3 | 2026-12-15 | as built (#189): a button in a Form is sized to its title on the Mac and stands in the controls column (C17, TC-1) |
 | 0.26.2 | 2026-12-15 | as built (#183): the figures of the shared examples inside their cards in swiftui and win95 (R-PACK-008.C46, TC-2); C15 of R-PACK-014 tested in a narrow card of its own, the iPad example's stepper clear of the padding (TC-1) |
@@ -1672,6 +1673,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.26.3 | 2026-12-15 | as built (#189): a button in a Form is sized to its title on the Mac and stands in the controls column (C17, TC-1) |
 | 0.26.2 | 2026-12-15 | as built (#183): the figures of the shared examples inside their cards in swiftui and win95 (R-PACK-008.C46, TC-2); C15 of R-PACK-014 tested in a narrow card of its own, the iPad example's stepper clear of the padding (TC-1) |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |

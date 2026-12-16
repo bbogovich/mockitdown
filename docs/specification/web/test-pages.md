@@ -330,8 +330,8 @@ source with a syntax error reports it, and a corrected one renders in the MUI pa
 
 **R-WEB-005.TC-2 — The examples in a Linux reader's letters**
 
-Automated by the tests "TC-2: android …", "TC-2: kde-plasma …" and "TC-1: swiftui keeps the stepper …" of
-`typescript/tests/browser/modern-packs.spec.mjs`, the second "TC-1: atlassian …" of `web-packs.spec.mjs`, "TC-2: win95 …" of
+Automated by the tests "TC-2: android …" of `typescript/tests/browser/modern-packs-android.spec.mjs`, "TC-2: kde-plasma …" of
+`modern-packs-plasma.spec.mjs` and "TC-1: swiftui keeps the stepper …" of `modern-packs-apple.spec.mjs`, the second "TC-1: atlassian …" of `web-packs.spec.mjs`, "TC-2: win95 …" of
 `retro-win95.spec.mjs` and "TC-1: wince shows applications running …" of `retro-wince.spec.mjs`, each run twice: as it is, and, with its title ending "in a Linux
 reader's wider letters", with the pack's first family (`Roboto`, `Noto Sans`, `-apple-system`, `Atlassian Sans`, `MS Sans Serif`, `Tahoma`) declared by
 `tests/browser/wide-fonts.mjs` as a `FontFace` from the local DejaVu Sans or Verdana, regular and bold. Every check of the

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.9 | 2026-12-15 | `PACK.1`, `REND.2`, `WEB.2` | as built (#204): the test cases name the split browser spec files |
 | 0.26.8 | 2026-12-15 | `ARCH.1` | as built (#208): swiftui's stylesheet is seven partials of its own |
 | 0.26.7 | 2026-12-15 | `ANN.1`, `ARCH.1`, `ASSET.1`, `DIAG.1`, `IMP.1`, `LANG.1`, `LANG.2`, `MODEL.1`, `PACK.1`, `REND.1`, `REND.2`, `REPO.1`, `WEB.1`, `WEB.2`, `WEB.4` | audit (#199): test cases backfilled for 40 requirements; as built: A-PACK-2 pack counts, M-PACK-1 fields, R-WEB-004 element count; catalogue page regenerated for every pack; role catalogue lists menuitem's data-role |
 | 0.26.6 | 2026-12-15 | `REND.2` | The watch's long title tested in any letters (#192): R-DEV-011 TC-1, as built |

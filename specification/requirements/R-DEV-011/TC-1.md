@@ -17,12 +17,12 @@ verifies: [C1, C2, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15, C17, C18, C1
 The watch (#168): `python/tests/test_swiftui_forms.py` (steps 1 to 3 for every form, and the watch's chrome
 markup, the labelled wheel and the dark watch rule of C12 to C14) and `typescript/tests/unit/forms.test.ts` (steps
 1 to 3 in the TypeScript variant, the designer's choices for `swiftui` and `mui`); step 4 for the watch in
-`typescript/tests/browser/forms.spec.mjs` (TC-1.4: platters, capsule, toggle, wheel and type size on black in light
+`typescript/tests/browser/forms-watch.spec.mjs` (TC-1.4: platters, capsule, toggle, wheel and type size on black in light
 and dark; vertical pages beside the Digital Crown). Conformance cases `device-swiftui-watch`,
 `chrome-swiftui-watch-tabs`, `chrome-swiftui-watch-face`, `chrome-watchos`, `diag-unknown-device-pack`,
 `present-tabview-verticalpage`.
 
-The watch closer to watchOS 26 (#184): `typescript/tests/browser/forms.spec.mjs` (TC-1.4, one test each: the prominent
+The watch closer to watchOS 26 (#184): `typescript/tests/browser/forms-watch.spec.mjs` (TC-1.4, one test each: the prominent
 Button, C24; the back button and the toolbar's circles, C25; the container background, C26; the page indicator, C27; the
 collapsed split view, C28; gauges in complications and the two faces, C29; a long title, C2, in two runs, the second in a Linux reader's wider
 letters: one too long ends in an ellipsis in the whole row without a back button and in the rest of it beside one, and
@@ -33,7 +33,7 @@ Conformance cases `chrome-swiftui-watch-split`, `chrome-swiftui-watch-selected-t
 visionOS (#169): `python/tests/test_swiftui_forms.py` (`VisionElements`: Ornament and VolumeView with their samples in
 every form, step 3; `VisionForm`: the room before the screen and the window bar after it, `.bottomOrnament` in the
 bottom toolbar (C15), the vision frame dark in both appearances (C12)) and `typescript/tests/unit/forms.test.ts` (the
-same in the TypeScript variant); step 4 for visionOS in `typescript/tests/browser/forms.spec.mjs` (TC-1.4: the glass
+same in the TypeScript variant); step 4 for visionOS in `typescript/tests/browser/forms-vision.spec.mjs` (TC-1.4: the glass
 window and white text in light and dark, a Button raised glass, a TextField and a list's rows recessed glass, the
 tab bar ornament outside the leading edge, the bottom ornament overlapping the bottom edge and not clipped, the
 split view's sidebar darker than its detail). Conformance cases `device-swiftui-vision`,
@@ -43,7 +43,7 @@ tvOS (#170): `python/tests/test_swiftui_forms.py` (`TvElements`: Shelf, PosterCa
 every form and PosterCard's variants, step 3, C23; `TvForm`: no chrome markup at `tv`, `.focused()` marking exactly
 its view as state `focused` at `tv` and on a phone (C17), the TV following the appearance (C19), the tv styles) and
 `typescript/tests/unit/forms.test.ts` (the same in the TypeScript variant, the safe-area padding of the `tvos`
-chrome); step 4 for the TV in `typescript/tests/browser/forms.spec.mjs` (TC-1.4: in light and dark the TV's ground,
+chrome); step 4 for the TV in `typescript/tests/browser/forms-tv.spec.mjs` (TC-1.4: in light and dark the TV's ground,
 Body 29 and the title in Title 3, a list's rows separate rounded rows on a fill without separators, the Toggle
 reading On without a switch (C18); three posters and three buttons with `.focused()` on the second of each, the
 focused poster's artwork and the focused button a tenth larger, shadowed, the button white with dark text, the
@@ -51,7 +51,7 @@ others flat; the tab bar 68 points tall, 46 points from the top, centred, a symb
 area, exactly at its inset at the corners). Conformance cases `device-swiftui-tv`, `chrome-swiftui-tv-shelf`,
 `chrome-swiftui-tv-home`, `chrome-tvos`.
 
-The TV against Apple's pictures (#191): `typescript/tests/browser/forms.spec.mjs` (TC-1.4, one test each: an app's wide
+The TV against Apple's pictures (#191): `typescript/tests/browser/forms-tv.spec.mjs` (TC-1.4, one test each: an app's wide
 artwork, its ground from edge to edge and its glyph whole, C22; the wallpaper, the top row and the focused app's name in
 both appearances, the name at 4.5:1 or more on every part of the wallpaper, C30; the light on the focused poster and app
 alone, and none on a phone, with every poster's title shown, C23, C30; a Toggle's words, C18) and
