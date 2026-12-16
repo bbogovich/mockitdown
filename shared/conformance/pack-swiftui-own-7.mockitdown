@@ -1,16 +1,20 @@
-// swiftui own elements: ProgressView, RealityView, RenameButton, Row, SceneView, ScrollView, ScrollViewReader, Section, SectorMark, SecureField, SettingsLink, ShareLink
+// swiftui own elements: Popover, PosterCard, ProgressView, RealityView, RenameButton, Row, SavePanel, SceneView, ScrollView, ScrollViewReader, Section, SectorMark
 VStack(alignment: .leading, spacing: 12) {
+  Popover("Filters") { Toggle("Unread only", isOn: true); Toggle("Flagged", isOn: false) }
+  PosterCard("Harbour Lights", subtitle: "Drama · 2026") {
+  Image(systemName: "moon")
+}
+.tint(.indigo)
   ProgressView("Label")
   RealityView("Label").frame(width: 160, height: 96)
   RenameButton()
   Row("Title")
+  SavePanel("Harbour survey", location: "Documents", accessoryView: { Picker("Format", selection: "PDF") { Text("PDF"); Text("CSV") } })
+  .frame(width: 400)
   SceneView("Label").frame(width: 160, height: 96)
   ScrollView() { Text("Content"); Button("Action") }
   ScrollViewReader() { Text("Content"); Button("Action") }
   Section("Title") { Text("First item"); Text("Second item") }
   SectorMark(values: [3, 5, 2, 6, 4])
-  SecureField("Placeholder")
-  SettingsLink()
-  ShareLink()
 }
 .padding()

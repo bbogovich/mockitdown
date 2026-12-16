@@ -8,7 +8,8 @@ from .content import ContentRoles
 from .controls import ControlRoles
 from .navigation import NavigationRoles
 from .containers import ContainerRoles
+from .windows import WindowRoles
 from .components import ComponentRoles
 from .annotations import AnnotationRoles
 
-__all__ = ["LayoutRoles", "ContentRoles", "ControlRoles", "NavigationRoles", "ContainerRoles", "ComponentRoles", "AnnotationRoles"]
+__all__ = ["LayoutRoles", "ContentRoles", "ControlRoles", "NavigationRoles", "ContainerRoles", "WindowRoles", "ComponentRoles", "AnnotationRoles"]

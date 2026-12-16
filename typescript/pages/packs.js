@@ -234,6 +234,7 @@ async function showPack(entry) {
   const { only, own, core } = elementsOn(ref, platform);
   const cards = (key, elements) => h("div", { class: "elements", id: key }, elements.map((e) => elementCard(e, id, platform)));
   const patterns = patternsShown(ref, platform);
+  const version = (platform && platform.version) || ref.version;
   const main = $("main");
   main.replaceChildren(
     h("header", { class: "pack-head" },
@@ -242,7 +243,7 @@ async function showPack(entry) {
       h("ul", { class: "facts" },
         h("li", {}, "id ", h("code", {}, ref.id)),
         platform ? h("li", {}, "platform ", h("code", {}, platform.id)) : null,
-        ref.version ? h("li", {}, "version ", h("b", {}, ref.version)) : null,
+        version ? h("li", {}, "version ", h("b", {}, version)) : null,
         h("li", {}, "import ", ref.modules.map((m, i) => [i ? " " : "", h("code", {}, m)])),
         h("li", {}, "device ", h("b", {}, device)),
         h("li", {}, "chrome ", h("b", {}, chrome)),

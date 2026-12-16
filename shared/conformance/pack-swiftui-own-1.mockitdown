@@ -9,7 +9,14 @@ VStack(alignment: .leading, spacing: 12) {
   Alert("Delete this photo?", message: "It will be removed from all your devices.", actions: { Button("Cancel", role: .cancel); Button("Delete", role: .destructive) })
   AnyView() { Text("Content"); Button("Action") }
   AppIcon("Messages", systemImage: "apple.messages").badge(2)
-  AppMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  Desktop {
+  MenuBar {
+    AppMenu("Notes") { Button("About Notes") }
+    MenuBarMenu("File") { Button("New Note") }
+    MenuBarMenu("Edit") { Button("Undo") }
+  }
+}
+.frame(width: 320, height: 90)
   AppleLogo()
   AppleMenu(open: true) {
   Button("About This Mac")

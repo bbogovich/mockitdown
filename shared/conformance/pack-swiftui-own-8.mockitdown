@@ -1,5 +1,21 @@
-// swiftui own elements: Sheet, Shelf, SignInWithAppleButton, Slider, SmartStack, SpriteView, Stepper, Tab, TabSection, TabView, Table, TableColumn
+// swiftui own elements: SecureField, Settings, SettingsLink, ShareLink, Sheet, Shelf, SignInWithAppleButton, Slider, SmartStack, SpriteView, Stepper, Tab
 VStack(alignment: .leading, spacing: 12) {
+  SecureField("Placeholder")
+  Settings {
+  TabView {
+    Tab("General", systemImage: "gear") {
+      Form {
+        Toggle("Open at login", isOn: true)
+        Picker("Units", selection: "Metric") { Text("Metric"); Text("Imperial") }
+      }
+    }
+    Tab("Alerts", systemImage: "bell") { Text("Alerts") }
+    Tab("Advanced", systemImage: "wrench") { Text("Advanced") }
+  }
+}
+.frame(width: 400)
+  SettingsLink()
+  ShareLink()
   Sheet("New event", actions: { Button("Cancel"); Button("Add") }) {
   TextField("Title", text: "Team lunch")
   DatePicker("Starts", selection: "2026-11-23")
@@ -24,13 +40,5 @@ VStack(alignment: .leading, spacing: 12) {
   Tab("Search", systemImage: "magnifyingglass") { Text("Search the library") }
   Tab("Profile", systemImage: "person") { Text("Your profile") }
 }
-  TabSection("Title") { Text("First item"); Text("Second item") }
-  TabView {
-  Tab("Home", systemImage: "house") { Text("Welcome home") }
-  Tab("Library", systemImage: "books.vertical") { Text("Your library") }
-  Tab("Search", systemImage: "magnifyingglass") { Text("Search") }
-}
-  Table(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
-  TableColumn("Title")
 }
 .padding()

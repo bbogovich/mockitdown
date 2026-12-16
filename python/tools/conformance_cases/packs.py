@@ -98,6 +98,8 @@ SCREEN_PATTERNS: dict[str, str] = {
     "vista-screen": "vista-desktop",  # R-PACK-008.C36
     "fluent-screen": "fluent-desktop",  # R-PACK-008.C38
     "swiftui-screen": "swiftui-mac-desktop",  # R-PACK-008.C39
+    "swiftui-mac-settings": "swiftui-mac-settings",  # R-PACK-048.C9
+    "swiftui-mac-documents": "swiftui-mac-documents",  # R-PACK-048.C12
     "swiftui-home-screen": "swiftui-iphone-desktop",  # R-PACK-008.C39
     "android-screen": "android-desktop",  # R-PACK-008.C40
     "gtk-screen": "gtk-desktop",  # R-PACK-008.C41
@@ -116,6 +118,33 @@ SCREEN_PATTERNS: dict[str, str] = {
     "ionic-tabs-md": "ionic-tabs-md",  # R-PACK-043.C9
     "flutter-cupertino": "flutter-cupertino",  # R-PACK-046.C7
 }
+
+
+MAC_PANELS = """VStack(spacing: 16) {
+  OpenPanel("Documents", message: "Choose a survey to import.", prompt: "Import") {
+    Table(columns: ["Name", "Date Modified"], rows: [["Harbour.csv", "9 Nov 2026"]], selectedRows: [0])
+  }
+  SavePanel("Harbour survey", location: "Documents", accessoryView: { Picker("Format", selection: "PDF") { Text("PDF") } })
+  SavePanel("Harbour survey", location: "Desktop") { List { Text("Surveys") } }
+}"""
+MAC_TABLE = """VStack(spacing: 16) {
+  Table(columns: ["Name", "Size"], sortColumn: "Size", sortOrder: .reverse) {
+    DisclosureTableRow(["Surveys", "--"], isExpanded: true) {
+      DisclosureTableRow(["Autumn", "--"], isExpanded: true) { TableRow { Text("Harbour"); Text("2.1 MB") } }
+      TableRow { Text("Estuary"); Text("1.8 MB") }.selected()
+    }
+    DisclosureTableRow(["Photos", "--"], isExpanded: false) { TableRow { Text("Pier"); Text("3 MB") } }
+  }
+  Table(columns: ["Name", "Size"], rows: [["Estuary", "1.8 MB"]], sortColumn: 0, sortOrder: .forward)
+  DisclosureTableRow(["Alone", "--"], isExpanded: false) { TableRow { Text("Pier") } }
+}"""
+
+
+def mac_cases() -> list[Case]:
+    """What the macOS entry of ``swiftui`` adds to the markup (R-PACK-048.C10, C12)."""
+    options = {"pack": "swiftui", "platform": "macos", "device": "fit"}
+    return [Case("swiftui-mac-panels", "swiftui: the open panel, the compact and the expanded save panel", MAC_PANELS, options),
+            Case("swiftui-mac-table", "swiftui: disclosure table rows, their levels and the sorted column", MAC_TABLE, options)]
 
 
 def screen_cases() -> list[Case]:

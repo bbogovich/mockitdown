@@ -1,0 +1,120 @@
+// swiftui: macOS: Mail's settings window in front of its Inbox, the panes in its toolbar (the gallery example swiftui-mac-settings)
+// Mail's settings window on the macOS 26 desktop: the panes as a toolbar of icons, the visible pane's name as the
+// title, the minimise and zoom buttons grey, and the pane a form in two columns. The Inbox window stands behind it.
+import SwiftUI
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Mail")
+    MenuBarMenu("File")
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+    MenuBarMenu("Mailbox")
+    MenuBarMenu("Message")
+    MenuBarMenu("Format")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarExtra("apple.siri")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  DesktopIcon("Field Drive", systemImage: "apple.external.disk").position(x: 1216, y: 84)
+  Window("Inbox") {
+    HStack(alignment: .top, spacing: 0) {
+      List(selection: "Inbox") {
+        Section("Favorites") {
+          Label("Inbox", systemImage: "tray").badge(3)
+          Label("VIPs", systemImage: "star")
+          Label("Flagged", systemImage: "flag").badge(2)
+          Label("Drafts", systemImage: "doc")
+          Label("Sent", systemImage: "paperplane")
+        }
+      }
+      .listStyle(.sidebar)
+      .frame(width: 176)
+      VStack(alignment: .leading, spacing: 0) {
+        WindowToolbar {
+          VStack(alignment: .leading, spacing: 0) {
+            Text("Inbox").font(.headline)
+            Text("6 messages, 3 unread").font(.caption).foregroundStyle(.secondary)
+          }
+          Spacer()
+          ControlGroup {
+            Button("New Message", systemImage: "square.and.pencil")
+          }
+          ControlGroup {
+            Button("Search", systemImage: "magnifyingglass")
+          }
+        }
+        List {
+          Row("Ana Lima", subtitle: "Porto on Friday", detail: "9:38 AM")
+          Row("Ben Okafor", subtitle: "Build 214 is ready", detail: "9:12 AM")
+          Row("Riverside Library", subtitle: "Two books are due", detail: "8:30 AM")
+          Row("Chen Wu", subtitle: "Notes from the review", detail: "Yesterday")
+          Row("Dana Park", subtitle: "Photos from the hike", detail: "Yesterday")
+          Row("Harbor Cycling Club", subtitle: "Saturday ride", detail: "Sunday")
+        }
+        .listStyle(.plain)
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+  .variant(.inactive)
+  .frame(width: 860, height: 560)
+  .position(x: 476, y: 350)
+  Settings {
+    TabView(selection: "General") {
+      Tab("General", systemImage: "gear") {
+        Form {
+          Picker("Check for new messages", selection: "Automatically") { Text("Automatically"); Text("Every hour"); Text("Manually") }
+          Picker("New messages sound", selection: "Chime") { Text("Chime"); Text("None") }
+          Toggle("Play sounds for other mail actions", isOn: true)
+          Picker("Dock unread count", selection: "Inbox only") { Text("Inbox only"); Text("All mailboxes") }
+          Picker("Downloads folder", selection: "Downloads") { Text("Downloads"); Text("Desktop") }
+          Toggle("Add invitations to Calendar", isOn: true)
+          Toggle("Show messages when a search starts", isOn: false)
+          Button("Choose Mailboxes…")
+        }
+      }
+      Tab("Accounts", systemImage: "person.circle") { Text("Accounts") }
+      Tab("Junk Mail", systemImage: "xmark.bin") { Text("Junk Mail") }
+      Tab("Viewing", systemImage: "eye") { Text("Viewing") }
+      Tab("Composing", systemImage: "square.and.pencil") { Text("Composing") }
+      Tab("Rules", systemImage: "line.3.horizontal.decrease") { Text("Rules") }
+    }
+  }
+  .frame(width: 600)
+  .position(x: 830, y: 420)
+  Dock {
+    DockItem("Finder", systemImage: "apple.finder").running()
+    DockItem("Apps", systemImage: "apple.apps")
+    DockItem("Safari", systemImage: "apple.safari")
+    DockItem("Messages", systemImage: "apple.messages")
+    DockItem("Mail", systemImage: "apple.mail").running()
+    DockItem("Maps", systemImage: "apple.maps")
+    DockItem("Photos", systemImage: "apple.photos")
+    DockItem("FaceTime", systemImage: "apple.facetime")
+    DockItem("Phone", systemImage: "apple.phone")
+    DockItem("Calendar", systemImage: "apple.calendar")
+    DockItem("Contacts", systemImage: "apple.contacts")
+    DockItem("Reminders", systemImage: "apple.reminders")
+    DockItem("Notes", systemImage: "apple.notes")
+    DockItem("TV", systemImage: "apple.tv")
+    DockItem("Music", systemImage: "apple.music")
+    DockItem("Keynote", systemImage: "apple.keynote")
+    DockItem("Numbers", systemImage: "apple.numbers")
+    DockItem("Pages", systemImage: "apple.pages")
+    DockItem("Games", systemImage: "apple.games")
+    DockItem("App Store", systemImage: "apple.app.store")
+    DockItem("iPhone Mirroring", systemImage: "apple.iphone.mirroring")
+    DockItem("System Settings", systemImage: "apple.system.settings")
+    DockSeparator()
+    DockItem("Downloads", systemImage: "apple.folder.downloads")
+    DockItem("Trash", systemImage: "apple.trash")
+  }
+  .position(x: 640, y: 763)
+}

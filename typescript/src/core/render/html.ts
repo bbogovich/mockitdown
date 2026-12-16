@@ -628,13 +628,36 @@ export class Renderer {
     return out.join("");
   }
 
-  tr(tds: string, selected: boolean, selectable: boolean, status: unknown = null): string {
+  /** The rows with their depth: the rows of a `DisclosureTableRow` follow it while it is expanded. */
+  tableRows(views: readonly View[], level = 0): [View, number][] {
+    return views.flatMap((c): [View, number][] => {
+      if (c.role === "group") return this.tableRows(c.children, level);
+      if (c.role !== "tablerow") return [];
+      const open = c.name === "DisclosureTableRow" && bool(at(c, "isExpanded"));
+      return [[c, level], ...(open ? this.tableRows(c.children, level + 1) : [])];
+    });
+  }
+
+  rowCells(v: View): string[] {
+    if (v.name !== "DisclosureTableRow") return v.children.map((c) => this.view(c));
+    const cells = at(v, "cells");
+    if (cells instanceof ViewList) return cells.views.map((c) => this.view(c));
+    return (isList(cells) ? [...cells] : cells === null ? [] : [cells])
+      .map((c) => (c instanceof ViewList ? this.views(c.views) : textHtml(fmt(c))));
+  }
+
+  disclosure(expanded: boolean): string {
+    return `<span class="mkd-table__disclosure">${this.icon(expanded ? "chevron.down" : "chevron.right")}</span>`;
+  }
+
+  tr(tds: string, selected: boolean, selectable: boolean, status: unknown = null, level = 0, expanded: boolean | null = null): string {
     let sel = "";
     if (selectable) {
       sel = `<td class="mkd-table__select"><span class="mkd-checkbox" data-checked="${selected ? "true" : "false"}">`
         + `<span class="mkd-checkbox__box">${selected ? this.icon("checkmark") : ""}</span></span></td>`;
     }
-    const st = pyBool(status) ? ` data-status="${esc(name(status))}"` : "";
+    const st = (pyBool(status) ? ` data-status="${esc(name(status))}"` : "") + (level ? ` data-level="${level}"` : "")
+      + (expanded === null ? "" : ` data-expanded="${expanded ? "true" : "false"}"`);
     return `<tr class="mkd-table__row" aria-selected="${selected ? "true" : "false"}"${st}>${sel}${tds}</tr>`;
   }
 

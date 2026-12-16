@@ -227,20 +227,38 @@
     "GroupBox"
    ],
    "parts": [
+    "accessory",
     "actions",
     "band",
     "body",
+    "browser",
+    "fields",
+    "files",
+    "gap",
+    "group",
     "header",
     "header-actions",
+    "history",
     "icon",
+    "input",
+    "label",
+    "location",
     "media",
     "media--missing",
+    "message",
+    "place",
+    "search",
+    "sidebar",
     "status",
     "subtitle",
     "title",
-    "titles"
+    "titles",
+    "toolbar"
    ],
-   "data": []
+   "data": [
+    "panel",
+    "selected"
+   ]
   },
   "chart": {
    "elements": [
@@ -1123,6 +1141,7 @@
    "parts": [
     "box",
     "cell",
+    "disclosure",
     "footer",
     "head",
     "pagination",
@@ -1134,7 +1153,9 @@
    ],
    "data": [
     "align",
-    "checked"
+    "checked",
+    "expanded",
+    "level"
    ]
   },
   "tablecolumn": {

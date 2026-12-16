@@ -1,0 +1,12 @@
+// swiftui: disclosure table rows, their levels and the sorted column
+VStack(spacing: 16) {
+  Table(columns: ["Name", "Size"], sortColumn: "Size", sortOrder: .reverse) {
+    DisclosureTableRow(["Surveys", "--"], isExpanded: true) {
+      DisclosureTableRow(["Autumn", "--"], isExpanded: true) { TableRow { Text("Harbour"); Text("2.1 MB") } }
+      TableRow { Text("Estuary"); Text("1.8 MB") }.selected()
+    }
+    DisclosureTableRow(["Photos", "--"], isExpanded: false) { TableRow { Text("Pier"); Text("3 MB") } }
+  }
+  Table(columns: ["Name", "Size"], rows: [["Estuary", "1.8 MB"]], sortColumn: 0, sortOrder: .forward)
+  DisclosureTableRow(["Alone", "--"], isExpanded: false) { TableRow { Text("Pier") } }
+}

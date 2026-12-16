@@ -12,6 +12,7 @@ import re
 from ...model import CallValue, View, ViewList
 from .._util import _bool, _fmt, _name, _num, esc, text_html
 from ..style import u
+from .windows import FILE_PANELS
 
 
 #: The anchor of a tooltip written without content (R-DEV-008.C5).
@@ -25,6 +26,8 @@ class ContainerRoles:
     """Container roles: card, list, section, form, table, toolbar, accordion, dialog, menu, tooltip, toast, alert."""
 
     def r_card(self, v: View) -> str:
+        if v.name in FILE_PANELS:
+            return self.file_panel(v)
         parts = []
         media = v.attr("image", "media", "cover")
         if isinstance(media, str) and media:
@@ -33,7 +36,7 @@ class ContainerRoles:
             parts.append(self.picture(src, media, "mkd-card__media", style=f"height:{h}") if src else
                          f'<div class="mkd-card__media mkd-card__media--missing" style="height:{h}">'
                          f'{self.icon("photo")}</div>')
-        title = self.text_or_slot(v, "title", "label")
+        title = self.text_or_slot(v, "title", "label") or (self.settings_title(v) if v.name == "Settings" else "")
         subtitle = self.text_or_slot(v, "subtitle", "subheader", "description")
         header = self.slot(v, "header")
         visual = ""
@@ -197,6 +200,7 @@ class ContainerRoles:
         selected_set = {int(x) for x in selected if isinstance(x, (int, float)) and not isinstance(x, bool)} \
             if isinstance(selected, list) else set()
         sort_col = v.attr("sortColumn")
+        order = _name(v.attr("sortOrder"))
         rows_html: list[str] = []
         rows = v.attr("rows", "data", "items") or []
         row_views = [c for c in kids if c.role == "tablerow"]
@@ -205,13 +209,16 @@ class ContainerRoles:
                                                                 if isinstance(row, dict) else [row])
             tds = "".join(self._cell(cell, headers[j][1] if j < len(headers) else "") for j, cell in enumerate(cells))
             rows_html.append(self._tr(tds, i in selected_set, selectable))
-        for i, rv in enumerate(row_views, start=len(rows_html)):
+        for i, (rv, level) in enumerate(self._table_rows(row_views), start=len(rows_html)):
+            cells = self._row_cells(rv)
+            open_ = _bool(rv.attr("isExpanded")) if rv.name == "DisclosureTableRow" else None
+            mark = "" if open_ is None else self._disclosure(open_)
             tds = "".join(
                 f'<td class="mkd-table__cell"'
                 + (f' data-align="{esc(headers[j][1])}"' if j < len(headers) and headers[j][1] else "")
-                + f">{self.view(c)}</td>" for j, c in enumerate(rv.children))
+                + f">{mark if j == 0 else ''}{c}</td>" for j, c in enumerate(cells))
             rows_html.append(self._tr(tds, i in selected_set or _bool(rv.attr("selected")), selectable,
-                                      rv.attr("status")))
+                                      rv.attr("status"), level, open_))
         ths = []
         if selectable:
             all_on = rows_html and len(selected_set) == len(rows_html)
@@ -219,12 +226,13 @@ class ContainerRoles:
                        f'"{"true" if all_on else ("mixed" if selected_set else "false")}"><span class="mkd-checkbox__box">'
                        f'{self.icon("checkmark" if all_on else "minus") if selected_set else ""}</span></span></th>')
         for j, (h, align) in enumerate(headers):
-            sort = ""
+            sort = by = ""
             if sort_col is not None and (isinstance(sort_col, (int, float)) and int(sort_col) == j
                                          or _fmt(sort_col) == h):
-                sort = f'<span class="mkd-table__sort">{self.icon("arrow.up")}</span>'
+                sort = f'<span class="mkd-table__sort">{self.icon("arrow.down" if order == "reverse" else "arrow.up")}</span>'
+                by = f' aria-sort="{"descending" if order == "reverse" else "ascending"}"' if order else ""
             al = f' data-align="{esc(align)}"' if align else ""
-            ths.append(f'<th class="mkd-table__head"{al}>{text_html(h)}{sort}</th>')
+            ths.append(f'<th class="mkd-table__head"{al}{by}>{text_html(h)}{sort}</th>')
         toolbar = self.slot(v, "toolbar", "header")
         title = self.text_or_slot(v, "title")
         if title and not toolbar:
@@ -241,12 +249,37 @@ class ContainerRoles:
             + f'<table class="mkd-table">{thead}<tbody>{"".join(rows_html)}</tbody></table>' + (
             f'<div class="mkd-table__footer">{footer}</div>' if footer else "") + "</div>"
 
-    def _tr(self, tds: str, selected: bool, selectable: bool, status: object = None) -> str:
+    def _table_rows(self, views: list[View], level: int = 0):
+        """The rows with their depth: the rows of a ``DisclosureTableRow`` follow it while it is expanded."""
+        for c in views:
+            if c.role == "group":
+                yield from self._table_rows(c.children, level)
+            elif c.role == "tablerow":
+                yield c, level
+                if c.name == "DisclosureTableRow" and _bool(c.attr("isExpanded")):
+                    yield from self._table_rows(c.children, level + 1)
+
+    def _row_cells(self, v: View) -> list[str]:
+        if v.name != "DisclosureTableRow":
+            return [self.view(c) for c in v.children]
+        cells = v.attr("cells")
+        if isinstance(cells, ViewList):
+            return [self.view(c) for c in cells.views]
+        return [self.views(c.views) if isinstance(c, ViewList) else text_html(_fmt(c))
+                for c in (cells if isinstance(cells, list) else [] if cells is None else [cells])]
+
+    def _disclosure(self, expanded: bool) -> str:
+        return f'<span class="mkd-table__disclosure">{self.icon("chevron.down" if expanded else "chevron.right")}</span>'
+
+    def _tr(self, tds: str, selected: bool, selectable: bool, status: object = None, level: int = 0,
+            expanded: bool | None = None) -> str:
         sel = ""
         if selectable:
             sel = (f'<td class="mkd-table__select"><span class="mkd-checkbox" data-checked="{"true" if selected else "false"}">'
                    f'<span class="mkd-checkbox__box">{self.icon("checkmark") if selected else ""}</span></span></td>')
         st = f' data-status="{esc(_name(status))}"' if status else ""
+        st += f' data-level="{level}"' if level else ""
+        st += "" if expanded is None else f' data-expanded="{"true" if expanded else "false"}"'
         return f'<tr class="mkd-table__row" aria-selected="{"true" if selected else "false"}"{st}>{sel}{tds}</tr>'
 
     def _cell(self, cell: object, align: str) -> str:
@@ -258,6 +291,9 @@ class ContainerRoles:
         return f'<td class="mkd-table__cell"{al}>{text_html(_fmt(cell))}</td>'
 
     def r_tablerow(self, v: View) -> str:
+        if v.name == "DisclosureTableRow":  # outside a Table: its own cells, then nothing to hold its rows
+            expanded = _bool(v.attr("isExpanded"))
+            return (self.open(v, "hstack") + self._disclosure(expanded) + "".join(f"<span>{c}</span>" for c in self._row_cells(v)) + "</div>")
         return self.open(v, "hstack") + self.views(v.children) + "</div>"
 
     def r_tablecolumn(self, v: View) -> str:

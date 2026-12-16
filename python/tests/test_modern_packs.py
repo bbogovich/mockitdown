@@ -277,6 +277,9 @@ class SwiftUISystemTests(RetroPackChecks, unittest.TestCase):
         "swiftui-mac-desktop": ("desktop", "none", "macOS: ", ("Finder",)),
         "swiftui-mac-running": ("desktop", "none", "macOS: ", ("Safari", "Mail", "Finder")),
         "swiftui-mac-mail": ("desktop", "none", "macOS: ", ("Mail",)),
+        # A settings window and a document app (R-PACK-048.C6).
+        "swiftui-mac-settings": ("desktop", "none", "macOS: ", ("Mail", "settings window")),
+        "swiftui-mac-documents": ("desktop", "none", "macOS: ", ("document app", "table")),
         "swiftui-iphone-desktop": ("phone", None, "iOS: ", ("iPhone Home Screen",)),
         "swiftui-iphone-running": ("phone", None, "iOS: ", ("Messages",)),
         "swiftui-iphone-safari": ("phone", None, "iOS: ", ("Safari",)),

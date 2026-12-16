@@ -1,0 +1,106 @@
+// A document app on the macOS 26 desktop: Tideline, an invented app for shore surveys. A sidebar of collections, a
+// filter bar of accessory bar buttons, and a table sorted by date whose folders open to the surveys in them; the
+// floating utility window shows the selected survey. The Dock is hidden until the pointer reaches the bottom edge.
+import SwiftUI
+
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Tideline")
+    MenuBarMenu("File")
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+    MenuBarMenu("Survey")
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+    Spacer()
+    MenuBarExtra("wifi")
+    MenuBarExtra("magnifyingglass")
+    MenuBarExtra("switch.2")
+    MenuBarExtra("apple.siri")
+    MenuBarClock("Mon Nov 23  9:41 AM")
+  }
+  DesktopIcon("Field Drive", systemImage: "apple.external.disk").position(x: 1216, y: 84)
+  Window("Surveys") {
+    HStack(alignment: .top, spacing: 0) {
+      List(selection: "All Surveys") {
+        Section("Library") {
+          Label("All Surveys", systemImage: "folder").badge(14)
+          Label("Recents", systemImage: "clock")
+          Label("Starred", systemImage: "star")
+        }
+        Section("Stations") {
+          Label("Estuary", systemImage: "mappin")
+          Label("Harbour", systemImage: "mappin")
+          Label("North Pier", systemImage: "mappin")
+        }
+      }
+      .listStyle(.sidebar)
+      .frame(width: 180)
+      VStack(alignment: .leading, spacing: 0) {
+        WindowToolbar {
+          VStack(alignment: .leading, spacing: 0) {
+            Text("All Surveys").font(.headline)
+            Text("14 documents").font(.caption).foregroundStyle(.secondary)
+          }
+          Spacer()
+          ControlGroup {
+            Button("New Survey", systemImage: "plus")
+          }
+          ControlGroup {
+            Button("Share", systemImage: "square.and.arrow.up")
+            Button("Info", systemImage: "info.circle")
+          }
+          ControlGroup {
+            Button("Search", systemImage: "magnifyingglass")
+          }
+        }
+        HStack(spacing: 4) {
+          Button("All").buttonStyle(.accessoryBar).selected()
+          Button("This Month").buttonStyle(.accessoryBar)
+          Button("Unfinished").buttonStyle(.accessoryBar)
+          Spacer()
+          Button("Save Filter").buttonStyle(.accessoryBarAction)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+        Divider()
+        Table(columns: ["Name", "Date Modified", "Kind", "Size"], sortColumn: "Date Modified", sortOrder: .reverse) {
+          DisclosureTableRow(["Autumn 2026", "22 Nov 2026", "Folder", "--"], isExpanded: true) {
+            TableRow { Text("Harbour wall"); Text("22 Nov 2026"); Text("Survey"); Text("2.1 MB") }.selected()
+            TableRow { Text("Estuary mouth"); Text("19 Nov 2026"); Text("Survey"); Text("1.8 MB") }
+            TableRow { Text("North Pier piles"); Text("12 Nov 2026"); Text("Survey"); Text("940 KB") }
+          }
+          DisclosureTableRow(["Tide tables", "8 Nov 2026", "Folder", "--"], isExpanded: true) {
+            TableRow { Text("December 2026"); Text("8 Nov 2026"); Text("Table"); Text("48 KB") }
+            TableRow { Text("November 2026"); Text("2 Nov 2026"); Text("Table"); Text("48 KB") }
+          }
+          TableRow { Text("Station list"); Text("30 Oct 2026"); Text("Table"); Text("22 KB") }
+          DisclosureTableRow(["Summer 2026", "14 Sep 2026", "Folder", "--"], isExpanded: false) {
+            TableRow { Text("Harbour wall"); Text("14 Sep 2026"); Text("Survey"); Text("2.0 MB") }
+          }
+          TableRow { Text("Method notes"); Text("3 Aug 2026"); Text("Text"); Text("12 KB") }
+        }
+        Spacer()
+      }
+      .frame(maxWidth: .infinity)
+    }
+  }
+  .frame(width: 920, height: 660)
+  .position(x: 500, y: 410)
+  UtilityWindow("Survey Info") {
+    VStack(alignment: .leading, spacing: 8) {
+      Text("Harbour wall").font(.headline)
+      LabeledContent("Station", value: "Harbour")
+      LabeledContent("Points", value: "128")
+      LabeledContent("Low water", value: "6:14 AM")
+      LabeledContent("Surveyor", value: "Dana Park")
+      Divider()
+      Toggle("Include in report", isOn: true)
+      Button("Open Station Page").buttonStyle(.link)
+    }
+    .padding()
+  }
+  .frame(width: 250)
+  .position(x: 1104, y: 400)
+}

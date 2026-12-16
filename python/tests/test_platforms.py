@@ -58,10 +58,10 @@ APPLE = table("""
     iwvt: ActionSheet
     imvt: ControlGroup Menu RealityView
     imv: PasteButton TextEditor ColorPicker DisclosureGroup OutlineGroup GroupBox Table TableColumn TableRow CommandMenu
-    imv: CommandGroup WebView Popover
+    imv: CommandGroup WebView Popover DisclosureTableRow
     iv: EditButton MultiDatePicker
     im: ToolbarSpacer Inspector
-    m: HelpLink SettingsLink MenuBarExtra HSplitView VSplitView
+    m: HelpLink SettingsLink MenuBarExtra HSplitView VSplitView Settings UtilityWindow
 """)
 
 #: The same, for the styles (`ButtonStyle.glass`, `PickerStyle.wheel`, …); a style not named here is on all five, or
@@ -86,7 +86,7 @@ PARTS = table("""
     imwvt: Row Toolbar AppleLogo
     imv: Card
     m: Desktop DesktopIcon MenuBar AppleMenu AppMenu MenuBarMenu MenuBarClock Dock DockItem DockSeparator
-    m: Window WindowToolbar AddressField FileIcon
+    m: Window WindowToolbar AddressField FileIcon OpenPanel SavePanel
     i: HomeScreen HomeWidget HomeGrid AppIcon HomeSearch HomeDock
     w: WatchFace Complication SmartStack
     v: Ornament VolumeView
@@ -405,7 +405,7 @@ class Swiftui(unittest.TestCase):
     def test_cases_without_a_platform_are_unchanged(self):
         """The markup of every case is kept in shared/conformance; here: none of the older ones names a platform."""
         named = [c.name for c in build_cases() if "platform" in c.options]
-        self.assertTrue(named and all("platform" in n for n in named), named)
+        self.assertTrue(named and all("platform" in n or n.startswith("swiftui-mac-") for n in named), named)
         for f in (SHARED / "conformance").glob("*.html"):
             if f.stem not in named:
                 self.assertNotIn("data-platform", f.read_text(encoding="utf-8"), f.name)

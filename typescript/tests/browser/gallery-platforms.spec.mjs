@@ -24,7 +24,7 @@ test("TC-2.1: Desktop lists SwiftUI for macOS, with Mac elements, Mac variants a
   expect(await page.locator("#tab-elements .subhead").allTextContents()).toEqual(["Only in SwiftUI for macOS", "SwiftUI elements", "Core vocabulary"]);
   // the facts are the platform's
   const facts = page.locator(".pack-head .facts");
-  for (const fact of ["id swiftui", "platform macos", "device desktop", "chrome macos", "group Desktop"]) await expect(facts).toContainText(fact);
+  for (const fact of ["id swiftui", "platform macos", "version macOS 26 SDK", "device desktop", "chrome macos", "group Desktop"]) await expect(facts).toContainText(fact);
   expect(await facts.locator(".forms code").allTextContents()).toEqual(["desktop", "wide"]);
   // each card draws the platform's form, and names and draws only its variants
   const drawn = await page.$$eval("#tab-elements mockitdown-mockup", (els) => [...new Set(els.map((m) => {

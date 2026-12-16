@@ -1,6 +1,22 @@
-// swiftui own elements: UnevenRoundedRectangle, VSplitView, VideoPlayer, ViewThatFits, VolumeView, WatchFace, WebView, Window, WindowGroup, WindowToolbar
+// swiftui own elements: ToolbarItem, ToolbarItemGroup, ToolbarSpacer, TopShelf, UnevenRoundedRectangle, UtilityWindow, VSplitView, VideoPlayer, ViewThatFits, VolumeView, WatchFace, WebView
 VStack(alignment: .leading, spacing: 12) {
+  ToolbarItem() { Text("Content"); Button("Action") }
+  ToolbarItemGroup() { Text("Content"); Button("Action") }
+  ToolbarSpacer()
+  TopShelf("Harbour Lights", subtitle: "New episodes every Friday") {
+  Image(systemName: "sparkles")
+}
+.tint(.indigo)
   UnevenRoundedRectangle().frame(width: 160, height: 96)
+  UtilityWindow("Photo Info") {
+  VStack(alignment: .leading, spacing: 6) {
+    LabeledContent("Kind", value: "HEIF image")
+    LabeledContent("Size", value: "4032 × 3024")
+    LabeledContent("Lens", value: "24 mm")
+  }
+  .padding()
+}
+.frame(width: 240)
   VSplitView() { Text("Content"); Button("Action") }
   VideoPlayer("Label").frame(width: 160, height: 96)
   ViewThatFits() { Text("Content"); Button("Action") }
@@ -18,11 +34,5 @@ VStack(alignment: .leading, spacing: 12) {
   Complication("BPM") { Text("64") }
 }
   WebView("Label").frame(width: 160, height: 96)
-  Window("Untitled") {
-  Text("Shopping list").padding()
-}
-.frame(width: 280, height: 150)
-  WindowGroup() { Text("Content"); Button("Action") }
-  WindowToolbar() { Text("Content"); Button("Action") }
 }
 .padding()

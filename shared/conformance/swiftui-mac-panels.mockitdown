@@ -1,0 +1,8 @@
+// swiftui: the open panel, the compact and the expanded save panel
+VStack(spacing: 16) {
+  OpenPanel("Documents", message: "Choose a survey to import.", prompt: "Import") {
+    Table(columns: ["Name", "Date Modified"], rows: [["Harbour.csv", "9 Nov 2026"]], selectedRows: [0])
+  }
+  SavePanel("Harbour survey", location: "Documents", accessoryView: { Picker("Format", selection: "PDF") { Text("PDF") } })
+  SavePanel("Harbour survey", location: "Desktop") { List { Text("Surveys") } }
+}

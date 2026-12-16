@@ -8,7 +8,7 @@ This page shows the `ios` platform of the one `swiftui` pack. Its platforms shar
 
 **Device forms:** `phone` (393 × 852, ios chrome), `phone-landscape` (852 × 393, ios chrome), `tablet` (1180 × 820, ipados chrome), `tablet-portrait` (820 × 1180, ipados chrome), `fit`
 
-91 own elements, plus 82 core elements in this pack's style.
+92 own elements, plus 82 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -238,7 +238,7 @@ BarMark(values: [3, 5, 2, 6, 4])
 
 ### `Button`
 
-Button("Save", systemImage:, role: .destructive\|.cancel) · .buttonStyle(.bordered\|.borderedProminent\|.glass\|.glassProminent) · .controlSize(.small\|.large)
+Button("Save", systemImage:, role: .destructive\|.cancel) · .buttonStyle(.bordered\|.borderedProminent\|.glass\|.glassProminent) · on the Mac a plain Button is a push button, and .link, .accessoryBar and .accessoryBarAction (bars above content) exist too · .controlSize(.small\|.large)
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · variants <code>automatic</code>, <code>borderless</code>, <code>plain</code>, <code>bordered</code>, <code>borderedProminent</code>, <code>glass</code>, <code>glassProminent</code></p>
 
@@ -456,6 +456,27 @@ DisclosureGroup("Title") { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `DisclosureTableRow`
+
+DisclosureTableRow(["Documents", "--"], isExpanded: true) { TableRow { … } } — a Table row that shows or hides the rows it holds, one step further in
+
+<p class="ref-props">role <code>tablerow</code> · arguments <code>cells</code></p>
+
+```mockitdown pack="swiftui" platform="ios" device="fit" source="true"
+Table(columns: ["Name", "Kind"]) {
+  DisclosureTableRow(["Surveys", "Folder"], isExpanded: true) {
+    TableRow { Text("Harbour"); Text("Document") }
+    TableRow { Text("Estuary"); Text("Document") }
+  }
+  DisclosureTableRow(["Photos", "Folder"], isExpanded: false) { TableRow { Text("Pier"); Text("Image") } }
+  TableRow { Text("Read me"); Text("Plain text") }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `EditButton`
 
 Toggles a list's edit mode — plain accent text
@@ -486,7 +507,7 @@ EmptyView() { Text("Content"); Button("Action") }
 
 ### `Form`
 
-Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows on iPhone and iPad, columns on the Mac · .formStyle(.grouped\|.columns)
+Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows on iPhone and iPad, columns on the Mac, where buttons, links and menus stand in the controls column · .formStyle(.grouped\|.columns)
 
 <p class="ref-props">role <code>form</code> · defaults <code>variant: &quot;automatic&quot;</code> · variants <code>automatic</code>, <code>grouped</code>, <code>columns</code></p>
 
@@ -1133,7 +1154,7 @@ ShareLink()
 
 ### `Sheet`
 
-Bottom sheet; prefer .sheet(isPresented:) { … }
+Bottom sheet; on the Mac a card in front of its window, its buttons at the bottom; prefer .sheet(isPresented:) { … }
 
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>variant: &quot;sheet&quot;</code></p>
 
@@ -1238,7 +1259,7 @@ TabSection("Title") { Text("First item"); Text("Second item") }
 
 ### `TabView`
 
-TabView { Tab("Home", systemImage: "house") { … } } — floating Liquid Glass tab bar · .tabViewStyle(.page) dots · on the watch, vertical pages (.verticalPage) with their indicator beside the Digital Crown · .sidebarAdaptable sidebar on iPad and Mac
+TabView { Tab("Home", systemImage: "house") { … } } — floating Liquid Glass tab bar; on the Mac a segmented control in the title bar's row · .tabViewStyle(.page) dots · on the watch, vertical pages (.verticalPage) with their indicator beside the Digital Crown · .sidebarAdaptable sidebar on iPad and Mac
 
 <p class="ref-props">role <code>tabs</code> · defaults <code>placement: &quot;bottom&quot;</code> · variants <code>automatic</code>, <code>page</code>, <code>sidebarAdaptable</code>, <code>tabBarOnly</code></p>
 
@@ -1273,14 +1294,22 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `Table`
 
-Table(columns: ["Name", "Size"], rows: [[…]]) or TableColumn / TableRow children — macOS/iPadOS table
+Table(columns: ["Name", "Size"], rows: [[…]]) or TableColumn / TableRow children — macOS/iPadOS table · sortColumn: "Size", sortOrder: .reverse marks the sorted column · DisclosureTableRow holds rows of its own
 
 <p class="ref-props">role <code>table</code> · variants <code>automatic</code>, <code>inset</code></p>
 
 ```mockitdown pack="swiftui" platform="ios" device="fit" source="true"
 HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { Table(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]]).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Table(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]]).variant("inset"); Text("inset").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Table(columns: ["Name", "Date Modified", "Size"], rows: [
+      ["Field notes", "12 Nov 2026", "48 KB"],
+      ["Harbour survey", "9 Nov 2026", "2.1 MB"],
+      ["Tide tables", "2 Nov 2026", "310 KB"]
+    ], sortColumn: "Date Modified", sortOrder: .reverse).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Table(columns: ["Name", "Date Modified", "Size"], rows: [
+      ["Field notes", "12 Nov 2026", "48 KB"],
+      ["Harbour survey", "9 Nov 2026", "2.1 MB"],
+      ["Tide tables", "2 Nov 2026", "310 KB"]
+    ], sortColumn: "Date Modified", sortOrder: .reverse).variant("inset"); Text("inset").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -1392,7 +1421,7 @@ TipView("Title")
 
 ### `Toggle`
 
-Toggle("Wi-Fi", isOn: true) — 51×31 green switch; .toggleStyle(.button\|.checkbox); on the TV a row reading On or Off, or the words of onText: and offText:
+Toggle("Wi-Fi", isOn: true) — 51×31 green switch, on the Mac a check box outside a grouped form; .toggleStyle(.button\|.checkbox); on the TV a row reading On or Off, or the words of onText: and offText:
 
 <p class="ref-props">role <code>toggle</code> · arguments <code>label</code> · variants <code>automatic</code>, <code>switch</code>, <code>button</code></p>
 

@@ -16,8 +16,8 @@ element names, maps them onto roles with default attributes, and restyles the ro
                         id → {"name", "group" (the title of the group it is listed in), "devices" (forms of the pack,
                         the platform's default first), "omits" (inherited elements it leaves out),
                         "sharedExamples" (false: the pack gallery does not offer the shared examples there,
-                        R-PACK-048.C6)}. A child pack does not inherit them. They decide what is presented,
-                        never how or whether an element renders
+                        R-PACK-048.C6), "version" (what is imitated there; absent: the pack's)}. A child pack
+                        does not inherit them. They decide what is presented, never how or whether an element renders
     chrome              device form → chrome kind (ios, ipados, macos, windows, android, browser, none)
     hidden              true for packs left out of listings (they still work when named)
     tokens              {"light": {name: value}, "dark": {name: value}} → --mkd-<name> CSS properties
@@ -113,6 +113,8 @@ class Platform:
     omits: tuple[str, ...] = ()
     #: Whether the pack gallery offers the shared examples on it (R-PACK-048.C6).
     shared_examples: bool = True
+    #: What the pack imitates on it, e.g. "macOS 26 SDK"; empty: the pack's own version.
+    version: str = ""
 
     @property
     def device(self) -> str | None:
@@ -244,7 +246,8 @@ def _platform(pid: str, raw: dict) -> Platform:
     return Platform(id=pid, name=str(raw.get("name", pid)), group=str(raw.get("group", "")),
                     devices=tuple(str(d) for d in raw.get("devices", ())),
                     omits=tuple(str(n) for n in raw.get("omits", ())),
-                    shared_examples=raw.get("sharedExamples", True) is not False)
+                    shared_examples=raw.get("sharedExamples", True) is not False,
+                    version=str(raw.get("version", "")))
 
 
 def _refuse_import(pack_id: str, css_file: Path) -> None:

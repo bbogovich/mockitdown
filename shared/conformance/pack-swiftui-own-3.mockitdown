@@ -1,9 +1,17 @@
-// swiftui own elements: DatePicker, Desktop, DesktopIcon, DisclosureGroup, Dock, DockItem, DockSeparator, EditButton, EmptyView, FileIcon, Form, Gauge
+// swiftui own elements: DatePicker, Desktop, DesktopIcon, DisclosureGroup, DisclosureTableRow, Dock, DockItem, DockSeparator, EditButton, EmptyView, FileIcon, Form
 VStack(alignment: .leading, spacing: 12) {
   DatePicker("Starts", selection: "2026-11-23")
   Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
   DesktopIcon("Field Drive", systemImage: "apple.external.disk")
   DisclosureGroup("Title") { Text("Content"); Button("Action") }
+  Table(columns: ["Name", "Kind"]) {
+  DisclosureTableRow(["Surveys", "Folder"], isExpanded: true) {
+    TableRow { Text("Harbour"); Text("Document") }
+    TableRow { Text("Estuary"); Text("Document") }
+  }
+  DisclosureTableRow(["Photos", "Folder"], isExpanded: false) { TableRow { Text("Pier"); Text("Image") } }
+  TableRow { Text("Read me"); Text("Plain text") }
+}
   Dock() { Text("Content"); Button("Action") }
   DockItem("Finder", systemImage: "apple.finder").running()
   DockSeparator()
@@ -20,6 +28,5 @@ VStack(alignment: .leading, spacing: 12) {
     Stepper("Font size", value: 17)
   }
 }
-  Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%", minimumValueLabel: "0", maximumValueLabel: "100")
 }
 .padding()

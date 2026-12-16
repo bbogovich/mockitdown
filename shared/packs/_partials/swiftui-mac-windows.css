@@ -1,0 +1,167 @@
+/* =====================================================================================
+ * The macOS 26 windows, panels, sheets and tabs, the Table's disclosure and sorting, and the Mac's
+ * button styles (R-PACK-048.C3). Keyed by the device form, not by the chrome: a fit figure has none.
+ * Loaded after swiftui-mac-chrome.css, whose title bar the tabs of a window stand in.
+ * ===================================================================================== */
+
+/* ---------- push buttons: every plain Button outside a bar, a list or a menu (V1) ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) :is(.mkd-screen, .mkd-zstack, .mkd-grid, .mkd-scroll, .mkd-navstack__content, .mkd-tabs__panel, .mkd-split__col, .mkd-section__body, .mkd-dialog__body, .mkd-presented, .mkd-accordion__body, .mkd-canvas, .mkd-card__accessory, .mkd-card__actions) > .mkd-button:not([data-variant]):not([data-el="MenuBarExtra"], [data-el="DockItem"], [data-el="AppIcon"], [data-el="HelpLink"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-popover__anchor > .mkd-button:not([data-variant]),
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-menu[data-el="Menu"]:not(.mkd-hstack[data-el="MenuBar"] *, .mkd-navbar *, .mkd-toolbar *, .mkd-split__toolbar *, .mkd-chrome__toolbar *) > .mkd-menu__trigger:not([data-variant]) {
+  height: 24px; padding: 0 12px; border-radius: 999px; background: var(--mkd-mac-control); color: var(--mkd-fg); font-size: 13px;
+  box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1);
+}
+/* .link: blue text; .accessoryBar: the plain items of a bar above the content, grey while off; .accessoryBarAction: the
+   bar's extra actions, a low grey capsule */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-button[data-variant="link"] { height: auto; min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mkd-accent); font-size: 13px; font-weight: 400; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-button[data-variant="accessoryBar"],
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-button[data-variant="accessoryBarAction"] { height: 20px; min-height: 0; padding: 0 10px; border-radius: 999px; background: none; box-shadow: none; color: var(--mkd-fg-2); font-size: 12px; font-weight: 400; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-button[data-variant="accessoryBar"]:is([data-selected="true"], [data-state="pressed"], [aria-pressed="true"]) { background: var(--mkd-fill); color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-button[data-variant="accessoryBarAction"] { background: var(--mkd-fill-3); color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-button:is([data-variant="link"], [data-variant="accessoryBar"], [data-variant="accessoryBarAction"]) .mkd-icon { width: 13px; height: 13px; }
+
+/* ---------- Toggle: a check box before its label; a switch in a grouped form or with .toggleStyle(.switch) ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-toggle:not([data-variant="switch"], .mkd-form[data-variant="grouped"] *) { flex-direction: row-reverse; justify-content: flex-end; gap: 7px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer .mkd-dialog .mkd-dialog__body > .mkd-toggle:not([data-variant="switch"], .mkd-form[data-variant="grouped"] *) { justify-content: flex-end; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-toggle:not([data-variant="switch"], .mkd-form[data-variant="grouped"] *) .mkd-toggle__track { width: 16px; height: 16px; border-radius: 4px; background: var(--mkd-mac-control); box-shadow: inset 0 0 0 1px var(--mkd-field-border); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-toggle:not([data-variant="switch"], .mkd-form[data-variant="grouped"] *) .mkd-toggle__thumb { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-toggle:not([data-variant="switch"], .mkd-form[data-variant="grouped"] *)[data-on="true"] .mkd-toggle__track { background: var(--mkd-accent); box-shadow: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-toggle:not([data-variant="switch"], .mkd-form[data-variant="grouped"] *)[data-on="true"] .mkd-toggle__track::after { content: ""; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px; border: solid var(--mkd-on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* ---------- Form: links, menus and buttons as wide as they are, a wide button's title centred ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form__row > .mkd-button { justify-content: center; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form__row > :is(.mkd-link, .mkd-menu) { align-self: flex-start; justify-self: start; width: auto; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row > :is(.mkd-button, .mkd-link, .mkd-menu, .mkd-listitem) { grid-column: 2; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row > .mkd-button[data-fill~="x"] { justify-self: stretch; }
+/* a NavigationLink in the controls column is a push button */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-listitem[data-el="NavigationLink"] {
+  grid-column: 2; justify-self: start; width: auto; min-height: 24px; height: 24px; margin: 3px 0; padding: 0 12px; border-radius: 999px; background: var(--mkd-mac-control); box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-listitem[data-el="NavigationLink"]::after,
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-listitem[data-el="NavigationLink"] .mkd-listitem__chevron { display: none; }
+
+/* ---------- sheets: a card in front of its window, the buttons at its bottom ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] { align-items: flex-start; justify-content: center; padding: 16px 24px 24px; }
+.mkd-scope .mkd-frame[data-fit="true"]:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] { min-height: 0; padding: 24px; }
+.mkd-scope .mkd-frame[data-fit="true"]:is([data-device="desktop"], [data-device="wide"]) .mkd-screen > .mkd-layer[data-kind="sheet"] > .mkd-presented { min-height: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-presented[data-kind="sheet"] { width: max-content; min-width: 320px; max-width: min(640px, 100%); height: auto; max-height: 100%; border-radius: 14px; box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 18px 50px rgb(0 0 0 / 0.28); font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-presented[data-kind="sheet"] > .mkd-presented__grabber { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog {
+  display: flex; align-self: flex-start; width: 400px; min-height: 0; max-width: 100%; gap: 14px; padding: 20px; border-radius: 14px; background: var(--mkd-mac-window);
+  box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 18px 50px rgb(0 0 0 / 0.28); font-size: 13px;
+}
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog::before { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__header { justify-content: flex-start; min-height: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog .mkd-dialog__title { font-size: 15px; font-weight: 700; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__message { padding: 0; font-size: 13px; text-align: start; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body { gap: 10px; padding: 0; border-radius: 0; background: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body > * { min-height: 0; padding-top: 0; padding-bottom: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body > * + * { border-top: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body > .mkd-textfield .mkd-field__control { min-height: 24px; padding: 0 7px; border-radius: 6px; background: var(--mkd-field-bg); box-shadow: inset 0 0 0 1px var(--mkd-field-border); font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; padding: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__actions > :is(.mkd-button, .mkd-text) {
+  height: 28px; min-width: 70px; padding: 0 14px; border-radius: 14px; background: var(--mkd-mac-control); color: var(--mkd-fg); font-size: 13px; font-weight: 400;
+  box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__actions > :last-child:not(:first-child):not([data-role="cancel"]) { background: var(--mkd-accent); color: var(--mkd-on-accent); box-shadow: none; }
+
+/* ---------- TabView: a segmented control, in the title bar's row of a window whose root it is ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"], [data-standalone="true"]) > .mkd-tabs__bar { top: 10px; width: max-content; height: 28px; padding: 2px; gap: 0; border-radius: 14px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"]) .mkd-tabs__tab { height: 24px; padding: 0 14px; border-radius: 12px; font-size: 13px; font-weight: 400; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"]) .mkd-tabs__tab[aria-selected="true"] { background: var(--mkd-fill-2); color: var(--mkd-fg); font-weight: 500; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"]) > .mkd-tabs__panel { padding-top: 48px; }
+.mkd-scope .mkd-frame[data-fit="true"]:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"]) > .mkd-tabs__bar { order: 0; align-self: center; transform: none; margin: 10px 0 0; }
+.mkd-scope .mkd-frame[data-fit="true"]:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"]) > .mkd-tabs__panel { padding-top: 16px; }
+.mkd-scope .mkd-frame[data-fit="true"]:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"]) .mkd-tabs__tab { min-width: 0; padding: 0 14px; }
+/* the root of a window: the title leading, the tabs centred in its title bar's row */
+.mkd-scope :is(.mkd-frame, .mkd-window):has(> .mkd-chrome--titlebar[data-chrome="macos"]):has(> .mkd-screen > .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"], [data-standalone="true"])) > .mkd-chrome--titlebar { position: relative; z-index: 7; height: 52px; margin-bottom: -52px; background: none; }
+.mkd-scope :is(.mkd-frame, .mkd-window):has(> .mkd-chrome--titlebar[data-chrome="macos"]):has(> .mkd-screen > .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"], [data-standalone="true"])) > .mkd-chrome--titlebar .mkd-chrome__title { position: static; margin: 0 0 0 10px; transform: none; text-align: start; font-size: 15px; font-weight: 700; }
+.mkd-scope :is(.mkd-frame, .mkd-window):has(> .mkd-chrome--titlebar[data-chrome="macos"]):has(> .mkd-screen > .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"], [data-standalone="true"])) > .mkd-screen > .mkd-tabs > .mkd-tabs__bar { top: 12px; }
+.mkd-scope :is(.mkd-frame, .mkd-window):has(> .mkd-chrome--titlebar[data-chrome="macos"]):has(> .mkd-screen > .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"], [data-standalone="true"])) > .mkd-screen > .mkd-tabs > .mkd-tabs__panel { padding-top: 52px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Window"]:not(:has([data-el="WindowToolbar"])) > .mkd-card__header + .mkd-card__body > .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"], [data-standalone="true"]) { margin-top: -52px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Window"]:not(:has([data-el="WindowToolbar"])) > .mkd-card__header + .mkd-card__body > .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"], [data-standalone="true"]) > .mkd-tabs__bar { position: absolute; top: 12px; left: 50%; margin: 0; transform: translateX(-50%); }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Window"]:not(:has([data-el="WindowToolbar"])) > .mkd-card__header + .mkd-card__body > .mkd-tabs[data-placement="bottom"]:not([data-variant="page"], [data-variant="sidebarAdaptable"], [data-standalone="true"]) > .mkd-tabs__panel { padding: 52px 0 0; }
+
+/* ---------- Table: the rows of a disclosure row, the sorted column ---------- */
+.mkd-scope .mkd-table__disclosure { display: inline-flex; vertical-align: middle; margin-right: 6px; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-table__disclosure .mkd-icon { width: 10px; height: 10px; stroke-width: 2.8; }
+.mkd-scope .mkd-table-wrap:has(.mkd-table__disclosure) .mkd-table__row:not([data-expanded]) > .mkd-table__cell:first-child { padding-left: 26px; }
+.mkd-scope .mkd-table-wrap:has(.mkd-table__disclosure) .mkd-table__row[data-level="1"][data-expanded] > .mkd-table__cell:first-child { padding-left: 26px; }
+.mkd-scope .mkd-table-wrap:has(.mkd-table__disclosure) .mkd-table__row[data-level="1"]:not([data-expanded]) > .mkd-table__cell:first-child { padding-left: 42px; }
+.mkd-scope .mkd-table-wrap:has(.mkd-table__disclosure) .mkd-table__row[data-level="2"][data-expanded] > .mkd-table__cell:first-child { padding-left: 42px; }
+.mkd-scope .mkd-table-wrap:has(.mkd-table__disclosure) .mkd-table__row[data-level="2"]:not([data-expanded]) > .mkd-table__cell:first-child { padding-left: 58px; }
+.mkd-scope .mkd-table-wrap:has(.mkd-table__disclosure) .mkd-table__row[data-level="3"][data-expanded] > .mkd-table__cell:first-child { padding-left: 58px; }
+.mkd-scope .mkd-table-wrap:has(.mkd-table__disclosure) .mkd-table__row[data-level="3"]:not([data-expanded]) > .mkd-table__cell:first-child { padding-left: 74px; }
+.mkd-scope .mkd-table tr[aria-selected="true"] .mkd-table__disclosure { color: inherit; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-table th:has(> .mkd-table__sort) { font-weight: 700; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-table__sort { float: right; margin-left: 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-table__sort .mkd-icon { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-table__sort::before { content: ""; display: block; width: 6px; height: 6px; margin: 6px 2px 0; border: solid var(--mkd-fg-3); border-width: 1.6px 0 0 1.6px; transform: rotate(45deg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-table th[aria-sort="descending"] .mkd-table__sort::before { margin-top: 3px; transform: rotate(225deg); }
+
+/* ---------- Settings and UtilityWindow: windows as `Window` draws them ---------- */
+.mkd-scope .mkd-frame[data-device] .mkd-card:is([data-el="Settings"], [data-el="UtilityWindow"]) { --mkd-light-min: var(--mkd-light-off); position: relative; border: 0; border-radius: 22px; background: var(--mkd-mac-window); box-shadow: var(--mkd-window-shadow); color: var(--mkd-fg); }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Settings"] { --mkd-light-max: var(--mkd-light-off); }
+.mkd-scope .mkd-frame[data-device] .mkd-card:is([data-el="Settings"], [data-el="UtilityWindow"])::before {
+  content: ""; position: absolute; z-index: 3; top: 13px; left: 14px; width: 54px; height: 14px;
+  background:
+    radial-gradient(circle at 7px 7px, var(--mkd-light-close) 6.6px, transparent 7.1px),
+    radial-gradient(circle at 27px 7px, var(--mkd-light-min) 6.6px, transparent 7.1px),
+    radial-gradient(circle at 47px 7px, var(--mkd-light-max) 6.6px, transparent 7.1px);
+}
+.mkd-scope .mkd-frame[data-device] .mkd-card:is([data-el="Settings"], [data-el="UtilityWindow"]) > .mkd-card__header { flex: none; justify-content: center; height: 40px; padding: 0 76px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card:is([data-el="Settings"], [data-el="UtilityWindow"]) > .mkd-card__header :is(.mkd-card__titles, .mkd-card__title) { flex: 0 1 auto; text-align: center; white-space: nowrap; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Settings"] > .mkd-card__header .mkd-card__title { font-size: 13px; font-weight: 700; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="UtilityWindow"] > .mkd-card__header .mkd-card__title { font-size: 13px; font-weight: 400; }
+.mkd-scope .mkd-frame[data-device] .mkd-card:is([data-el="Settings"], [data-el="UtilityWindow"]) > .mkd-card__body { flex: 1 1 auto; min-height: 0; padding: 0; gap: 0; }
+.mkd-scope .mkd-frame[data-device] .mkd-card:is([data-el="Settings"], [data-el="UtilityWindow"]):not(:has(> .mkd-card__header)) { padding-top: 40px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="UtilityWindow"] { border-radius: 16px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="UtilityWindow"]::before { top: 8px; left: 10px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="UtilityWindow"] > .mkd-card__header { height: 30px; }
+/* the panes of a Settings window: a toolbar of icons over their names, the open one on a grey ground */
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Settings"] .mkd-tabs:is([data-el], [data-placement]) > .mkd-tabs__bar {
+  position: static; order: 0; align-self: stretch; transform: none; width: auto; height: auto; margin: 0; padding: 0 12px 8px; gap: 4px; justify-content: center;
+  border-radius: 0; border-bottom: 1px solid var(--mkd-separator); background: none; box-shadow: none; backdrop-filter: none;
+}
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Settings"] .mkd-tabs:is([data-el], [data-placement]) > .mkd-tabs__bar > .mkd-tabs__tab { flex: none; flex-direction: column; min-width: 58px; height: 48px; padding: 4px 8px; gap: 2px; border-radius: 8px; font-size: 11px; font-weight: 400; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Settings"] .mkd-tabs:is([data-el], [data-placement]) > .mkd-tabs__bar > .mkd-tabs__tab[aria-selected="true"] { background: var(--mkd-fill-3); color: var(--mkd-accent); }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Settings"] .mkd-tabs:is([data-el], [data-placement]) .mkd-tabs__icon { display: inline-flex; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Settings"] .mkd-tabs:is([data-el], [data-placement]) .mkd-tabs__icon .mkd-icon { width: 22px; height: 22px; stroke-width: 1.6; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Settings"] .mkd-tabs:is([data-el], [data-placement]) > .mkd-tabs__panel { min-height: 0; padding: 0; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-el="Settings"] .mkd-tabs:is([data-el], [data-placement]) > .mkd-tabs__panel:not(:has(> .mkd-form)) { padding: 20px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card:is([data-el="Settings"], [data-el="UtilityWindow"]) .mkd-form { --mkd-bg: transparent; }
+
+/* ---------- OpenPanel and SavePanel ---------- */
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-panel] { display: flex; flex-direction: column; border: 0; border-radius: 22px; background: var(--mkd-mac-window); box-shadow: var(--mkd-window-shadow); color: var(--mkd-fg); font-size: 13px; overflow: hidden; }
+.mkd-scope .mkd-card__message { padding: 14px 20px 10px; text-align: center; }
+.mkd-scope .mkd-card__fields { display: grid; grid-template-columns: max-content minmax(0, 260px); justify-content: center; align-items: center; gap: 8px; padding: 18px 20px 14px; }
+.mkd-scope .mkd-card__message + .mkd-card__fields { padding-top: 4px; }
+.mkd-scope .mkd-card__label { justify-self: end; white-space: nowrap; }
+.mkd-scope .mkd-card__input { display: flex; align-items: center; min-width: 0; height: 24px; padding: 0 7px; border-radius: 6px; background: var(--mkd-field-bg); box-shadow: inset 0 0 0 1px var(--mkd-field-border); white-space: nowrap; overflow: hidden; }
+.mkd-scope .mkd-card__input[data-selected="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mkd-accent) 45%, transparent), inset 0 0 0 1px var(--mkd-accent); overflow: visible; }
+.mkd-scope .mkd-card__input[data-selected="true"] > span { padding: 1px 0; overflow: hidden; text-overflow: ellipsis; background: color-mix(in srgb, var(--mkd-accent) 28%, transparent); }
+.mkd-scope .mkd-card__location { display: inline-flex; align-items: center; gap: 6px; min-width: 0; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--mkd-mac-control); box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1); white-space: nowrap; }
+.mkd-scope .mkd-card__location > span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mkd-scope .mkd-card__location .mkd-icon { flex: none; width: 14px; height: 14px; color: var(--mkd-accent); }
+.mkd-scope .mkd-card__location .mkd-icon:last-child { width: 11px; height: 11px; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-card__browser { display: flex; flex: 1 1 auto; min-height: 200px; border-bottom: 1px solid var(--mkd-separator); }
+.mkd-scope .mkd-card__fields + .mkd-card__browser,
+.mkd-scope .mkd-card__message + .mkd-card__browser { border-top: 1px solid var(--mkd-separator); }
+.mkd-scope .mkd-card__sidebar { flex: none; display: flex; flex-direction: column; width: 140px; margin: 8px; padding: 10px 8px; gap: 1px; border-radius: 14px; background: var(--mkd-sidebar-bg); box-shadow: inset 0 0 0 1px var(--mkd-glass-line), 0 1px 8px rgb(0 0 0 / 0.06); }
+.mkd-scope .mkd-card__group { padding: 0 8px 4px; font-size: 11px; font-weight: 700; color: var(--mkd-fg-3); }
+.mkd-scope .mkd-card__place { display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 8px; border-radius: 8px; white-space: nowrap; }
+.mkd-scope .mkd-card__place[data-selected="true"] { background: var(--mkd-sidebar-sel); }
+.mkd-scope .mkd-card__place .mkd-icon { flex: none; width: 15px; height: 15px; color: var(--mkd-accent); }
+.mkd-scope .mkd-card__files { flex: 1 1 0; display: flex; flex-direction: column; min-width: 0; }
+.mkd-scope .mkd-card__toolbar { display: flex; align-items: center; gap: 10px; padding: 10px 12px 8px 4px; }
+.mkd-scope .mkd-card__history { display: inline-flex; flex: none; gap: 10px; padding: 0 4px; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-card__history .mkd-icon { width: 14px; height: 14px; }
+.mkd-scope .mkd-card__search { display: inline-flex; align-items: center; gap: 5px; flex: 0 1 130px; min-width: 60px; height: 24px; margin-left: auto; padding: 0 8px; border-radius: 999px; background: var(--mkd-fill-3); color: var(--mkd-fg-2); overflow: hidden; }
+.mkd-scope .mkd-card__search .mkd-icon { flex: none; width: 13px; height: 13px; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-panel] .mkd-card__body { flex: 1 1 auto; min-height: 0; padding: 0 8px 8px 0; gap: 0; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-panel] .mkd-card__body > .mkd-table-wrap { align-self: stretch; }
+.mkd-scope .mkd-card__accessory { display: flex; justify-content: center; padding: 12px 20px; background: none; }
+.mkd-scope .mkd-card__browser + .mkd-card__accessory { border-bottom: 1px solid var(--mkd-separator); }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-panel] > .mkd-card__actions { display: flex; align-items: center; gap: 8px; padding: 14px 16px 16px; }
+.mkd-scope .mkd-card__gap { flex: 1 1 auto; }
+.mkd-scope .mkd-frame[data-device] .mkd-card[data-panel] > .mkd-card__actions > .mkd-button { justify-content: center; min-width: 70px; height: 26px; }

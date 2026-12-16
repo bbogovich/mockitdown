@@ -11,6 +11,7 @@ import { isList, isSeq, pyBool, PyDict } from "../../values.js";
 import { u } from "../style.js";
 import { at, bool, esc, fmt, fx, has, int, isNum, isNumOrBool, iter, name, num, numValue, or, textHtml } from "../util.js";
 import type { RoleFn } from "../html.js";
+import { FILE_PANELS, filePanel, settingsTitle } from "./windows.js";
 
 /** The anchor of a tooltip written without content (R-DEV-008.C5). */
 const TOOLTIP_PLACEHOLDER = '<span class="mkd-button" data-placeholder="true" role="button">'
@@ -21,6 +22,7 @@ const ACTION_DIALOGS = ["alert", "action-sheet"];
 
 export const ContainerRoles: Record<string, RoleFn> = {
   card(v) {
+    if (FILE_PANELS.includes(v.name)) return filePanel(this, v);
     const parts: string[] = [];
     const media = at(v, "image", "media", "cover");
     if (typeof media === "string" && media) {
@@ -29,7 +31,7 @@ export const ContainerRoles: Record<string, RoleFn> = {
       parts.push(src ? this.picture(src, media, "mkd-card__media", "", `height:${h}`)
         : `<div class="mkd-card__media mkd-card__media--missing" style="height:${h}">${this.icon("photo")}</div>`);
     }
-    const title = this.textOrSlot(v, "title", "label");
+    const title = this.textOrSlot(v, "title", "label") || (v.name === "Settings" ? settingsTitle(this, v) : "");
     const subtitle = this.textOrSlot(v, "subtitle", "subheader", "description");
     const header = this.slot(v, "header");
     let visual = "";
@@ -154,6 +156,7 @@ export const ContainerRoles: Record<string, RoleFn> = {
     const selected = or(at(v, "selectedRows", "selection"), []);
     const selectedSet = new Set(isList(selected) ? selected.filter((x) => isNum(x)).map((x) => int(numValue(x as number))) : []);
     const sortCol = at(v, "sortColumn");
+    const order = name(at(v, "sortOrder"));
     const rowsHtml: string[] = [];
     const rows = or(at(v, "rows", "data", "items"), []);
     const rowViews = kids.filter((c) => c.role === "tablerow");
@@ -163,12 +166,14 @@ export const ContainerRoles: Record<string, RoleFn> = {
       rowsHtml.push(this.tr(tds, selectedSet.has(i), selectable));
     });
     const start = rowsHtml.length;
-    rowViews.forEach((rv, k) => {
+    this.tableRows(rowViews).forEach(([rv, level], k) => {
       const i = start + k;
-      const tds = rv.children.map((c, j) => '<td class="mkd-table__cell"'
+      const open = rv.name === "DisclosureTableRow" ? bool(at(rv, "isExpanded")) : null;
+      const mark = open === null ? "" : this.disclosure(open);
+      const tds = this.rowCells(rv).map((c, j) => '<td class="mkd-table__cell"'
         + (j < headers.length && headers[j][1] ? ` data-align="${esc(headers[j][1])}"` : "")
-        + `>${this.view(c)}</td>`).join("");
-      rowsHtml.push(this.tr(tds, selectedSet.has(i) || bool(at(rv, "selected")), selectable, at(rv, "status")));
+        + `>${j === 0 ? mark : ""}${c}</td>`).join("");
+      rowsHtml.push(this.tr(tds, selectedSet.has(i) || bool(at(rv, "selected")), selectable, at(rv, "status"), level, open));
     });
     const ths: string[] = [];
     if (selectable) {
@@ -179,11 +184,13 @@ export const ContainerRoles: Record<string, RoleFn> = {
     }
     headers.forEach(([h, align], j) => {
       let sort = "";
+      let by = "";
       if (sortCol !== null && ((isNumOrBool(sortCol) && int(numValue(sortCol)) === j) || fmt(sortCol) === h)) {
-        sort = `<span class="mkd-table__sort">${this.icon("arrow.up")}</span>`;
+        sort = `<span class="mkd-table__sort">${this.icon(order === "reverse" ? "arrow.down" : "arrow.up")}</span>`;
+        if (order) by = ` aria-sort="${order === "reverse" ? "descending" : "ascending"}"`;
       }
       const al = align ? ` data-align="${esc(align)}"` : "";
-      ths.push(`<th class="mkd-table__head"${al}>${textHtml(h)}${sort}</th>`);
+      ths.push(`<th class="mkd-table__head"${al}${by}>${textHtml(h)}${sort}</th>`);
     });
     let toolbar = this.slot(v, "toolbar", "header");
     const title = this.textOrSlot(v, "title");
@@ -200,7 +207,13 @@ export const ContainerRoles: Record<string, RoleFn> = {
       + `<table class="mkd-table">${thead}<tbody>${rowsHtml.join("")}</tbody></table>`
       + (footer ? `<div class="mkd-table__footer">${footer}</div>` : "") + "</div>";
   },
-  tablerow(v) { return this.open(v, "hstack") + this.views(v.children) + "</div>"; },
+  tablerow(v) {
+    if (v.name === "DisclosureTableRow") { // outside a Table: its own cells, then nothing to hold its rows
+      const expanded = bool(at(v, "isExpanded"));
+      return this.open(v, "hstack") + this.disclosure(expanded) + this.rowCells(v).map((c) => `<span>${c}</span>`).join("") + "</div>";
+    }
+    return this.open(v, "hstack") + this.views(v.children) + "</div>";
+  },
   tablecolumn() { return ""; },
   toolbar(v) {
     const variant = name(at(v, "variant"));

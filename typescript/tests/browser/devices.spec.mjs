@@ -127,7 +127,8 @@ function geometry(page) {
       const r = el.getBoundingClientRect();
       const s = getComputedStyle(el);
       return {
-        box: [r.x - origin.x, r.y - origin.y, r.width, r.height],
+        // an element that is not drawn has no box: its zeros say nothing about where the frame stands
+        box: el.getClientRects().length ? [r.x - origin.x, r.y - origin.y, r.width, r.height] : [0, 0, 0, 0],
         style: [el.tagName, el.className.baseVal ?? el.className, s.fontSize, s.fontFamily, s.fontWeight,
           s.lineHeight, s.letterSpacing, s.color, s.backgroundColor, s.boxShadow, s.margin, s.padding,
           s.listStyleType, s.textTransform].join(" | "),

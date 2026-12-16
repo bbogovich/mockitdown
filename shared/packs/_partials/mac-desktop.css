@@ -9,7 +9,7 @@
   min-height: 0;
   background: linear-gradient(var(--mkd-wallpaper-shade), var(--mkd-wallpaper-shade)), var(--mkd-mac-wallpaper) 50% 50% / cover no-repeat, #1b45c6;
 }
-.mkd-scope .mkd-canvas[data-el="Desktop"] > .mkd-card[data-el="Window"] { z-index: 2; }
+.mkd-scope .mkd-canvas[data-el="Desktop"] > .mkd-card:is([data-el="Window"], [data-el="Settings"], [data-el="UtilityWindow"], [data-el="OpenPanel"], [data-el="SavePanel"]) { z-index: 2; }
 .mkd-scope .mkd-canvas[data-el="Desktop"] > .mkd-hstack[data-el="Dock"] { z-index: 5; }
 .mkd-scope .mkd-canvas[data-el="Desktop"] > .mkd-hstack[data-el="MenuBar"] { position: relative; z-index: 8; }
 .mkd-scope .mkd-label[data-el="DesktopIcon"] {

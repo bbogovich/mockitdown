@@ -599,7 +599,7 @@
    "variants": [],
    "doc": "The menu named after the frontmost app, in bold: AppMenu(\"Finder\")",
    "own": false,
-   "sample": "AppMenu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "sample": "Desktop {\n  MenuBar {\n    AppMenu(\"Notes\") { Button(\"About Notes\") }\n    MenuBarMenu(\"File\") { Button(\"New Note\") }\n    MenuBarMenu(\"Edit\") { Button(\"Undo\") }\n  }\n}\n.frame(width: 320, height: 90)",
    "variants_sample": null
   },
   {
@@ -806,7 +806,7 @@
     "accessoryBarAction",
     "card"
    ],
-   "doc": "Button(\"Save\", systemImage:, role: .destructive|.cancel) · .buttonStyle(.bordered|.borderedProminent|.glass|.glassProminent) · .controlSize(.small|.large)",
+   "doc": "Button(\"Save\", systemImage:, role: .destructive|.cancel) · .buttonStyle(.bordered|.borderedProminent|.glass|.glassProminent) · on the Mac a plain Button is a push button, and .link, .accessoryBar and .accessoryBarAction (bars above content) exist too · .controlSize(.small|.large)",
    "own": false,
    "sample": "Button(\"Share\", systemImage: \"square.and.arrow.up\")",
    "variants_sample": null
@@ -1233,6 +1233,19 @@
    "variants_sample": null
   },
   {
+   "name": "DisclosureTableRow",
+   "role": "tablerow",
+   "params": [
+    "cells"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "DisclosureTableRow([\"Documents\", \"--\"], isExpanded: true) { TableRow { … } } — a Table row that shows or hides the rows it holds, one step further in",
+   "own": false,
+   "sample": "Table(columns: [\"Name\", \"Kind\"]) {\n  DisclosureTableRow([\"Surveys\", \"Folder\"], isExpanded: true) {\n    TableRow { Text(\"Harbour\"); Text(\"Document\") }\n    TableRow { Text(\"Estuary\"); Text(\"Document\") }\n  }\n  DisclosureTableRow([\"Photos\", \"Folder\"], isExpanded: false) { TableRow { Text(\"Pier\"); Text(\"Image\") } }\n  TableRow { Text(\"Read me\"); Text(\"Plain text\") }\n}",
+   "variants_sample": null
+  },
+  {
    "name": "Divider",
    "role": "divider",
    "params": [],
@@ -1396,7 +1409,7 @@
     "grouped",
     "columns"
    ],
-   "doc": "Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows on iPhone and iPad, columns on the Mac · .formStyle(.grouped|.columns)",
+   "doc": "Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows on iPhone and iPad, columns on the Mac, where buttons, links and menus stand in the controls column · .formStyle(.grouped|.columns)",
    "own": false,
    "sample": "Form {\n  Section(\"Account\") {\n    TextField(\"Name\", text: \"Ana Lima\")\n    Toggle(\"Notifications\", isOn: true)\n  }\n  Section(\"Display\") {\n    Picker(\"Appearance\", selection: \"Automatic\") { Text(\"Light\"); Text(\"Dark\"); Text(\"Automatic\") }\n    Stepper(\"Font size\", value: 17)\n  }\n}",
    "variants_sample": null
@@ -1960,7 +1973,7 @@
    "variants": [],
    "doc": "A menu of the menu bar: MenuBarMenu(\"File\"); open: true shows its items",
    "own": false,
-   "sample": "MenuBarMenu(\"Label\") { Button(\"Open\"); Button(\"Save\"); Divider(); Button(\"Close\") }",
+   "sample": "Desktop {\n  MenuBar {\n    MenuBarMenu(\"File\") { Button(\"New Note\") }\n    MenuBarMenu(\"Edit\") { Button(\"Undo\") }\n  }\n}\n.frame(width: 320, height: 90)",
    "variants_sample": null
   },
   {
@@ -2065,6 +2078,19 @@
    "doc": "Deprecated alias of NavigationStack",
    "own": false,
    "sample": "NavigationView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "OpenPanel",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The panel .fileImporter shows (NSOpenPanel): OpenPanel(\"Documents\", message: \"…\", prompt: \"Import\") { Table or List of the files } — its first value is the folder shown; accessoryView: { … } adds controls above the buttons",
+   "own": false,
+   "sample": "OpenPanel(\"Documents\", message: \"Choose a survey to import.\", prompt: \"Import\") {\n  Table(columns: [\"Name\", \"Date Modified\"], rows: [\n    [\"Estuary.csv\", \"12 Nov 2026\"],\n    [\"Harbour.csv\", \"9 Nov 2026\"],\n    [\"Pier.csv\", \"2 Nov 2026\"]\n  ], selectedRows: [1])\n}\n.frame(width: 560)",
    "variants_sample": null
   },
   {
@@ -2391,6 +2417,19 @@
    "variants_sample": null
   },
   {
+   "name": "SavePanel",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The panel .fileExporter shows (NSSavePanel): SavePanel(\"Harbour survey\", location: \"Documents\") — its first value is the file's name; with the folder's contents in braces it is the expanded panel; accessoryView: { … } holds a format pop-up",
+   "own": false,
+   "sample": "SavePanel(\"Harbour survey\", location: \"Documents\", accessoryView: { Picker(\"Format\", selection: \"PDF\") { Text(\"PDF\"); Text(\"CSV\") } })\n  .frame(width: 400)",
+   "variants_sample": null
+  },
+  {
    "name": "ScatterChart",
    "role": "chart",
    "params": [],
@@ -2538,6 +2577,19 @@
    "variants_sample": null
   },
   {
+   "name": "Settings",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "An app's settings window: Settings { TabView { Tab(\"General\", systemImage: \"gear\") { Form { … } } } } — the panes as a toolbar of icons, the title the selected pane's, the minimise and zoom buttons dimmed",
+   "own": false,
+   "sample": "Settings {\n  TabView {\n    Tab(\"General\", systemImage: \"gear\") {\n      Form {\n        Toggle(\"Open at login\", isOn: true)\n        Picker(\"Units\", selection: \"Metric\") { Text(\"Metric\"); Text(\"Imperial\") }\n      }\n    }\n    Tab(\"Alerts\", systemImage: \"bell\") { Text(\"Alerts\") }\n    Tab(\"Advanced\", systemImage: \"wrench\") { Text(\"Advanced\") }\n  }\n}\n.frame(width: 400)",
+   "variants_sample": null
+  },
+  {
    "name": "SettingsLink",
    "role": "button",
    "params": [
@@ -2578,7 +2630,7 @@
     "variant": "sheet"
    },
    "variants": [],
-   "doc": "Bottom sheet; prefer .sheet(isPresented:) { … }",
+   "doc": "Bottom sheet; on the Mac a card in front of its window, its buttons at the bottom; prefer .sheet(isPresented:) { … }",
    "own": false,
    "sample": "Sheet(\"New event\", actions: { Button(\"Cancel\"); Button(\"Add\") }) {\n  TextField(\"Title\", text: \"Team lunch\")\n  DatePicker(\"Starts\", selection: \"2026-11-23\")\n}",
    "variants_sample": null
@@ -2803,7 +2855,7 @@
     "sidebarAdaptable",
     "tabBarOnly"
    ],
-   "doc": "TabView { Tab(\"Home\", systemImage: \"house\") { … } } — floating Liquid Glass tab bar · .tabViewStyle(.page) dots · on the watch, vertical pages (.verticalPage) with their indicator beside the Digital Crown · .sidebarAdaptable sidebar on iPad and Mac",
+   "doc": "TabView { Tab(\"Home\", systemImage: \"house\") { … } } — floating Liquid Glass tab bar; on the Mac a segmented control in the title bar's row · .tabViewStyle(.page) dots · on the watch, vertical pages (.verticalPage) with their indicator beside the Digital Crown · .sidebarAdaptable sidebar on iPad and Mac",
    "own": false,
    "sample": "TabView {\n  Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n  Tab(\"Library\", systemImage: \"books.vertical\") { Text(\"Your library\") }\n  Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search\") }\n}",
    "variants_sample": null
@@ -2818,9 +2870,9 @@
     "inset",
     "bordered"
    ],
-   "doc": "Table(columns: [\"Name\", \"Size\"], rows: [[…]]) or TableColumn / TableRow children — macOS/iPadOS table",
+   "doc": "Table(columns: [\"Name\", \"Size\"], rows: [[…]]) or TableColumn / TableRow children — macOS/iPadOS table · sortColumn: \"Size\", sortOrder: .reverse marks the sorted column · DisclosureTableRow holds rows of its own",
    "own": false,
-   "sample": "Table(columns: [\"Name\", \"Status\"], rows: [[\"Ana Lima\", \"Active\"], [\"Ben Okafor\", \"Away\"]])",
+   "sample": "Table(columns: [\"Name\", \"Date Modified\", \"Size\"], rows: [\n  [\"Field notes\", \"12 Nov 2026\", \"48 KB\"],\n  [\"Harbour survey\", \"9 Nov 2026\", \"2.1 MB\"],\n  [\"Tide tables\", \"2 Nov 2026\", \"310 KB\"]\n], sortColumn: \"Date Modified\", sortOrder: .reverse)",
    "variants_sample": null
   },
   {
@@ -3012,7 +3064,7 @@
     "button",
     "checkbox"
    ],
-   "doc": "Toggle(\"Wi-Fi\", isOn: true) — 51×31 green switch; .toggleStyle(.button|.checkbox); on the TV a row reading On or Off, or the words of onText: and offText:",
+   "doc": "Toggle(\"Wi-Fi\", isOn: true) — 51×31 green switch, on the Mac a check box outside a grouped form; .toggleStyle(.button|.checkbox); on the TV a row reading On or Off, or the words of onText: and offText:",
    "own": false,
    "sample": "Toggle(\"Wi-Fi\", isOn: true)",
    "variants_sample": null
@@ -3135,6 +3187,19 @@
    "doc": "",
    "own": false,
    "sample": "UnevenRoundedRectangle().frame(width: 160, height: 96)",
+   "variants_sample": null
+  },
+  {
+   "name": "UtilityWindow",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A floating tool window: UtilityWindow(\"Photo Info\") { … } — a low title bar with a centred title; it cannot be minimised",
+   "own": false,
+   "sample": "UtilityWindow(\"Photo Info\") {\n  VStack(alignment: .leading, spacing: 6) {\n    LabeledContent(\"Kind\", value: \"HEIF image\")\n    LabeledContent(\"Size\", value: \"4032 × 3024\")\n    LabeledContent(\"Lens\", value: \"24 mm\")\n  }\n  .padding()\n}\n.frame(width: 240)",
    "variants_sample": null
   },
   {

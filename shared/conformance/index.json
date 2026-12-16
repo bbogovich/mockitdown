@@ -1997,6 +1997,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-swiftui-own-11",
+      "area": "pack"
+    },
+    {
       "name": "pack-tailwind-own-1",
       "area": "pack"
     },
@@ -2281,6 +2285,14 @@
       "area": "pack"
     },
     {
+      "name": "swiftui-mac-panels",
+      "area": "swiftui"
+    },
+    {
+      "name": "swiftui-mac-table",
+      "area": "swiftui"
+    },
+    {
       "name": "amiga-screen",
       "area": "amiga"
     },
@@ -2394,6 +2406,14 @@
     },
     {
       "name": "swiftui-screen",
+      "area": "swiftui"
+    },
+    {
+      "name": "swiftui-mac-settings",
+      "area": "swiftui"
+    },
+    {
+      "name": "swiftui-mac-documents",
       "area": "swiftui"
     },
     {

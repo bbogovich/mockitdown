@@ -102,6 +102,15 @@ export function inspectMockups({ selector, presentations = true, fit = true }) {
         const grabber = surface.querySelector(".mkd-presented__grabber");
         const before = getComputedStyle(surface, "::before");
         const hasGrabber = (grabber && laidOut(grabber)) || (before.content !== "none" && before.display !== "none" && parseFloat(before.width) > 0);
+        // macOS's sheet is a card in front of its window: backdrop on every side, as tall as its content, no grabber.
+        const mac = frame.closest(".mkd-pack-swiftui, .mkd-pack-catalyst") && ["desktop", "wide"].includes(frame.dataset.device);
+        if (mac) {
+          const sc = box(frame.querySelector(".mkd-screen"));
+          const gaps = [s.top - sc.top, sc.bottom - s.bottom, s.left - sc.left, sc.right - s.right];
+          if (Math.min(...gaps) < 16 - TOL) problems.push(`${label}: Mac sheet with ${gaps.map(Math.round)} px of backdrop around it`);
+          if (hasGrabber) problems.push(`${label}: Mac sheet with a grabber`);
+          continue;
+        }
         if (s.height < 240 - TOL) problems.push(`${label}: sheet is ${Math.round(s.height)} px tall, under 240`);
         if (s.top - top < 48 - TOL) problems.push(`${label}: only ${Math.round(s.top - top)} px of backdrop above the sheet`);
         if (!hasGrabber) problems.push(`${label}: sheet without a grabber`);

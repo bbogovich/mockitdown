@@ -1,5 +1,6 @@
-// swiftui own elements: NavigationLink, NavigationSplitView, NavigationStack, NavigationView, Ornament, OutlineGroup, PasteButton, PhotosPicker, Picker, PointMark, Popover, PosterCard
+// swiftui own elements: MultiDatePicker, NavigationLink, NavigationSplitView, NavigationStack, NavigationView, OpenPanel, Ornament, OutlineGroup, PasteButton, PhotosPicker, Picker, PointMark
 VStack(alignment: .leading, spacing: 12) {
+  MultiDatePicker("Label")
   NavigationLink("Title")
   NavigationSplitView {
   List {
@@ -12,6 +13,14 @@ VStack(alignment: .leading, spacing: 12) {
 }
   NavigationStack() { Text("Content"); Button("Action") }
   NavigationView() { Text("Content"); Button("Action") }
+  OpenPanel("Documents", message: "Choose a survey to import.", prompt: "Import") {
+  Table(columns: ["Name", "Date Modified"], rows: [
+    ["Estuary.csv", "12 Nov 2026"],
+    ["Harbour.csv", "9 Nov 2026"],
+    ["Pier.csv", "2 Nov 2026"]
+  ], selectedRows: [1])
+}
+.frame(width: 560)
   Ornament {
   Button("Back", systemImage: "backward.fill") {}
   Button("Play", systemImage: "play.fill") {}
@@ -22,10 +31,5 @@ VStack(alignment: .leading, spacing: 12) {
   PhotosPicker()
   Picker("Flavor", selection: "Vanilla") { Text("Chocolate"); Text("Vanilla"); Text("Strawberry") }
   PointMark(values: [3, 5, 2, 6, 4])
-  Popover("Filters") { Toggle("Unread only", isOn: true); Toggle("Flagged", isOn: false) }
-  PosterCard("Harbour Lights", subtitle: "Drama · 2026") {
-  Image(systemName: "moon")
-}
-.tint(.indigo)
 }
 .padding()

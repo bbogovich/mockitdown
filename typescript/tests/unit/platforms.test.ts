@@ -14,14 +14,14 @@ const draw = (source: string, options: object) => core.render(source, { pack: "s
 const screen = (html: string) => html.slice(html.indexOf('<div class="mkd-screen">'));
 
 interface Reference {
-  platforms: { id: string; name: string; group: string; devices: string[]; shared_examples?: boolean }[];
+  platforms: { id: string; name: string; group: string; devices: string[]; version?: string; shared_examples?: boolean }[];
   elements: { name: string; platforms?: string[]; variant_platforms?: Record<string, string[]> }[];
 }
 
 test("TC-1: the loaded platforms and availability are those of the reference data, which Python writes (C1, C2, C5)", () => {
   const pack = core.registry.get("swiftui");
   const data = JSON.parse(readFileSync(join(REPO, "shared", "reference", "swiftui.json"), "utf8")) as Reference;
-  assert.deepEqual(pack.platforms.map(({ id, name, group, devices, shared_examples }) => ({ id, name, group, devices: [...devices], ...(shared_examples ? {} : { shared_examples }) })), data.platforms);
+  assert.deepEqual(pack.platforms.map(({ id, name, group, devices, version, shared_examples }) => ({ id, name, group, devices: [...devices], ...(version ? { version } : {}), ...(shared_examples ? {} : { shared_examples }) })), data.platforms);
   assert.deepEqual(pack.platforms.filter((p) => p.shared_examples).map((p) => p.id), ["ios", "macos"], "R-PACK-048.C6");
   const all = data.platforms.map((p) => p.id);
   assert.deepEqual(all, ["ios", "macos", "watchos", "visionos", "tvos"]);

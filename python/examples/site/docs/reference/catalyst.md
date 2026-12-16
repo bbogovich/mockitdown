@@ -6,7 +6,7 @@
 
 **Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, macos chrome), `tablet-portrait` (820 × 1180, macos chrome), `desktop` (1280 × 800, macos chrome), `wide` (1440 × 900, macos chrome), `fit`
 
-31 own elements, plus 207 core elements in this pack's style.
+31 own elements, plus 212 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -697,7 +697,14 @@ The menu named after the frontmost app, in bold: AppMenu("Finder")
 <p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code></p>
 
 ```mockitdown pack="catalyst" device="fit" source="true"
-AppMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+Desktop {
+  MenuBar {
+    AppMenu("Notes") { Button("About Notes") }
+    MenuBarMenu("File") { Button("New Note") }
+    MenuBarMenu("Edit") { Button("Undo") }
+  }
+}
+.frame(width: 320, height: 90)
 ```
 
 </div>
@@ -895,7 +902,7 @@ BubbleChart(points: [[1, 3, 4], [2, 6, 9], [4, 4, 2], [5, 8, 6], [6, 5, 3]], xLa
 
 ### `Button`
 
-Button("Save", systemImage:, role: .destructive\|.cancel) · .buttonStyle(.bordered\|.borderedProminent\|.glass\|.glassProminent) · .controlSize(.small\|.large)
+Button("Save", systemImage:, role: .destructive\|.cancel) · .buttonStyle(.bordered\|.borderedProminent\|.glass\|.glassProminent) · on the Mac a plain Button is a push button, and .link, .accessoryBar and .accessoryBarAction (bars above content) exist too · .controlSize(.small\|.large)
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · variants <code>automatic</code>, <code>borderless</code>, <code>plain</code>, <code>bordered</code>, <code>borderedProminent</code>, <code>glass</code>, <code>glassProminent</code>, <code>link</code>, <code>accessoryBar</code>, <code>accessoryBarAction</code>, <code>card</code></p>
 
@@ -1308,6 +1315,27 @@ DisclosureGroup("Title") { Text("Content"); Button("Action") }
 
 <div class="ref-card" markdown>
 
+### `DisclosureTableRow`
+
+DisclosureTableRow(["Documents", "--"], isExpanded: true) { TableRow { … } } — a Table row that shows or hides the rows it holds, one step further in
+
+<p class="ref-props">role <code>tablerow</code> · arguments <code>cells</code></p>
+
+```mockitdown pack="catalyst" device="fit" source="true"
+Table(columns: ["Name", "Kind"]) {
+  DisclosureTableRow(["Surveys", "Folder"], isExpanded: true) {
+    TableRow { Text("Harbour"); Text("Document") }
+    TableRow { Text("Estuary"); Text("Document") }
+  }
+  DisclosureTableRow(["Photos", "Folder"], isExpanded: false) { TableRow { Text("Pier"); Text("Image") } }
+  TableRow { Text("Read me"); Text("Plain text") }
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `Divider`
 
 <p class="ref-props">role <code>divider</code></p>
@@ -1468,7 +1496,7 @@ FloatingActionButton("star")
 
 ### `Form`
 
-Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows on iPhone and iPad, columns on the Mac · .formStyle(.grouped\|.columns)
+Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows on iPhone and iPad, columns on the Mac, where buttons, links and menus stand in the controls column · .formStyle(.grouped\|.columns)
 
 <p class="ref-props">role <code>form</code> · defaults <code>variant: &quot;automatic&quot;</code> · variants <code>automatic</code>, <code>grouped</code>, <code>columns</code></p>
 
@@ -2073,7 +2101,13 @@ A menu of the menu bar: MenuBarMenu("File"); open: true shows its items
 <p class="ref-props">role <code>menu</code> · arguments <code>label</code> · defaults <code>caret: False</code></p>
 
 ```mockitdown pack="catalyst" device="fit" source="true"
-MenuBarMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+Desktop {
+  MenuBar {
+    MenuBarMenu("File") { Button("New Note") }
+    MenuBarMenu("Edit") { Button("Undo") }
+  }
+}
+.frame(width: 320, height: 90)
 ```
 
 </div>
@@ -2190,6 +2224,27 @@ Deprecated alias of NavigationStack
 
 ```mockitdown pack="catalyst" device="fit" source="true"
 NavigationView() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `OpenPanel`
+
+The panel .fileImporter shows (NSOpenPanel): OpenPanel("Documents", message: "…", prompt: "Import") { Table or List of the files } — its first value is the folder shown; accessoryView: { … } adds controls above the buttons
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="catalyst" device="fit" source="true"
+OpenPanel("Documents", message: "Choose a survey to import.", prompt: "Import") {
+  Table(columns: ["Name", "Date Modified"], rows: [
+    ["Estuary.csv", "12 Nov 2026"],
+    ["Harbour.csv", "9 Nov 2026"],
+    ["Pier.csv", "2 Nov 2026"]
+  ], selectedRows: [1])
+}
+.frame(width: 560)
 ```
 
 </div>
@@ -2493,6 +2548,21 @@ Row("Title")
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `SavePanel`
+
+The panel .fileExporter shows (NSSavePanel): SavePanel("Harbour survey", location: "Documents") — its first value is the file's name; with the folder's contents in braces it is the expanded panel; accessoryView: { … } holds a format pop-up
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="catalyst" device="fit" source="true"
+SavePanel("Harbour survey", location: "Documents", accessoryView: { Picker("Format", selection: "PDF") { Text("PDF"); Text("CSV") } })
+  .frame(width: 400)
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `ScatterChart`
@@ -2643,6 +2713,32 @@ SelectionRect()
 
 <div class="ref-card" markdown>
 
+### `Settings`
+
+An app's settings window: Settings { TabView { Tab("General", systemImage: "gear") { Form { … } } } } — the panes as a toolbar of icons, the title the selected pane's, the minimise and zoom buttons dimmed
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="catalyst" device="fit" source="true"
+Settings {
+  TabView {
+    Tab("General", systemImage: "gear") {
+      Form {
+        Toggle("Open at login", isOn: true)
+        Picker("Units", selection: "Metric") { Text("Metric"); Text("Imperial") }
+      }
+    }
+    Tab("Alerts", systemImage: "bell") { Text("Alerts") }
+    Tab("Advanced", systemImage: "wrench") { Text("Advanced") }
+  }
+}
+.frame(width: 400)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
 ### `SettingsLink`
 
 macOS button that opens the Settings window
@@ -2673,7 +2769,7 @@ ShareLink()
 
 ### `Sheet`
 
-Bottom sheet; prefer .sheet(isPresented:) { … }
+Bottom sheet; on the Mac a card in front of its window, its buttons at the bottom; prefer .sheet(isPresented:) { … }
 
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>variant: &quot;sheet&quot;</code></p>
 
@@ -2919,7 +3015,7 @@ TabSection("Title") { Text("First item"); Text("Second item") }
 
 ### `TabView`
 
-TabView { Tab("Home", systemImage: "house") { … } } — floating Liquid Glass tab bar · .tabViewStyle(.page) dots · on the watch, vertical pages (.verticalPage) with their indicator beside the Digital Crown · .sidebarAdaptable sidebar on iPad and Mac
+TabView { Tab("Home", systemImage: "house") { … } } — floating Liquid Glass tab bar; on the Mac a segmented control in the title bar's row · .tabViewStyle(.page) dots · on the watch, vertical pages (.verticalPage) with their indicator beside the Digital Crown · .sidebarAdaptable sidebar on iPad and Mac
 
 <p class="ref-props">role <code>tabs</code> · defaults <code>placement: &quot;bottom&quot;</code> · variants <code>automatic</code>, <code>page</code>, <code>verticalPage</code>, <code>sidebarAdaptable</code>, <code>tabBarOnly</code></p>
 
@@ -2937,12 +3033,16 @@ TabView {
 
 ### `Table`
 
-Table(columns: ["Name", "Size"], rows: [[…]]) or TableColumn / TableRow children — macOS/iPadOS table
+Table(columns: ["Name", "Size"], rows: [[…]]) or TableColumn / TableRow children — macOS/iPadOS table · sortColumn: "Size", sortOrder: .reverse marks the sorted column · DisclosureTableRow holds rows of its own
 
 <p class="ref-props">role <code>table</code> · variants <code>automatic</code>, <code>inset</code>, <code>bordered</code></p>
 
 ```mockitdown pack="catalyst" device="fit" source="true"
-Table(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
+Table(columns: ["Name", "Date Modified", "Size"], rows: [
+  ["Field notes", "12 Nov 2026", "48 KB"],
+  ["Harbour survey", "9 Nov 2026", "2.1 MB"],
+  ["Tide tables", "2 Nov 2026", "310 KB"]
+], sortColumn: "Date Modified", sortOrder: .reverse)
 ```
 
 </div>
@@ -3125,7 +3225,7 @@ Toast("Message sent", description: "Your reply reached 3 people.", action: "Undo
 
 ### `Toggle`
 
-Toggle("Wi-Fi", isOn: true) — 51×31 green switch; .toggleStyle(.button\|.checkbox); on the TV a row reading On or Off, or the words of onText: and offText:
+Toggle("Wi-Fi", isOn: true) — 51×31 green switch, on the Mac a check box outside a grouped form; .toggleStyle(.button\|.checkbox); on the TV a row reading On or Off, or the words of onText: and offText:
 
 <p class="ref-props">role <code>toggle</code> · arguments <code>label</code> · variants <code>automatic</code>, <code>switch</code>, <code>button</code>, <code>checkbox</code></p>
 
@@ -3268,6 +3368,28 @@ Treemap(values: [48, 26, 14, 8, 4], labels: ["Photos", "Video", "Mail", "Apps", 
 
 ```mockitdown pack="catalyst" device="fit" source="true"
 UnevenRoundedRectangle().frame(width: 160, height: 96)
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `UtilityWindow`
+
+A floating tool window: UtilityWindow("Photo Info") { … } — a low title bar with a centred title; it cannot be minimised
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="catalyst" device="fit" source="true"
+UtilityWindow("Photo Info") {
+  VStack(alignment: .leading, spacing: 6) {
+    LabeledContent("Kind", value: "HEIF image")
+    LabeledContent("Size", value: "4032 × 3024")
+    LabeledContent("Lens", value: "24 mm")
+  }
+  .padding()
+}
+.frame(width: 240)
 ```
 
 </div>
