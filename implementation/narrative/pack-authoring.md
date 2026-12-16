@@ -48,6 +48,13 @@ chooses an idiom per device form, as Ionic's `{"phone-android": "md"}` does); `v
 unifies the macOS title bar with the toolbar (R-PACK-002.C12 to C14). A child's figures carry its parent's class
 too, so its `pack.css` holds only what it adds (R-PACK-003.C7).
 
+A framework that spans several systems names them in `platforms` (R-PACK-047), the default first:
+`{"macos": {"name": "Acme for macOS", "group": "Desktop", "devices": ["desktop"], "omits": ["Chip"]}}`. An element
+not on all of them lists its own in `platforms`, a variant in the element's `variantPlatforms`
+(`{"link": ["macos"]}`). This decides only what each platform's Reference page shows: every element still renders
+everywhere. A child pack does not inherit platforms. Rules of `pack.css` keyed on a chrome kind also need the
+frame's `data-platform`, since a `fit` sample has no chrome.
+
 Then, in this order:
 
 1. **Tokens.** Copy the base token names and set the framework's light and dark values — colours,
@@ -164,6 +171,9 @@ derived: `gen_reference.py` orders the Reference menus by it, and the tests take
 shipped, owe a `period`, owe a desktop and application examples, and the order of both navigations. Until a
 system pack's examples are complete, name it in `DESKTOP_ONLY` or `NOT_RUNNING` of `test_retro_packs.py`.
 
+A pack with platforms is listed at the place of its default platform; the others go to the end of the group they
+name, or after the pack `PLATFORM_AFTER` gives.
+
 The trademark lists of `test_pack_registry.py` are separate on purpose: each logo and notice is reviewed by hand.
 
 ## Fidelity checklist
@@ -196,3 +206,4 @@ The trademark lists of `test_pack_registry.py` are separate on purpose: each log
 | 0.3.161 | 2026-12-14 | A pack's own device forms, `darkForms` and `formVariants` (R-DEV-011, #168) |
 | 0.3.166 | 2026-12-14 | `idioms`, `idiom`, `variantNames`, `windowToolbar`, a size `null`; the figure's lineage classes (#173) |
 | 0.3.169 | 2026-12-15 | `formIdioms` and an idiom drawn at the device's own form (#176) |
+| 0.3.191 | 2026-12-15 | `platforms`, an element's `platforms` and `variantPlatforms`, `PLATFORM_AFTER` (R-PACK-047, #193) |

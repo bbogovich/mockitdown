@@ -38,7 +38,7 @@ module for module, held to the Python output by the conformance corpus.
 | `core/imports.ts` | `imports.py`, `ComponentLoader._resolve_import` | the import map: `importCandidates`, `matchKey`, `joinLocation`, `resolveImport`, `importMapProblem` |
 | `core/slots.ts` | `slots.py` | components as templates: `isSlot`, `trailingSlot`, `isViewArgument` ([Evaluation](evaluate.md#elements-structs-modifiers)) |
 | `core/libraries.ts` | `libraries.py` | libraries of components: `libraryName`, `isIdentifier`, `Libraries` (`resolve`, `qualified`, `known`), the R-IMP-007 messages ([Evaluation](evaluate.md#libraries-librariespy)); `Evaluator.structNames()` feeds `evaluate()`'s `structs` |
-| `core/packs/registry.ts` | `packs/__init__.py` | `PackRegistry`, `Pack`, `ElementDef` (with `rules`, TypeScript only), `registerPack` |
+| `core/packs/registry.ts` | `packs/__init__.py` | `PackRegistry`, `Pack`, `Platform` (also exported by the package), `ElementDef` (with `rules`, TypeScript only), `registerPack` |
 | `core/vocabulary.ts` | `vocabulary.py` | `RENDERED`, `IGNORED`, `NEUTRAL_MODULES` (filled from `vocabulary.json`) |
 | `core/roles.ts` | — | the role rules from `roles.json`: `canContain`, `allowedChildren`, `roleRule`, `setRoles` ([Role rules](roles.md)) |
 | `core/styles.ts` | `styles.py` | `scalePx`, `tokenCss`, `packCss`, `minifyCss`, `buildStylesheet` |
@@ -236,3 +236,4 @@ messages are those of the Python registry; a cycle of `extends` is refused inste
 | 0.3.104 | 2026-11-29 | `import "#name"` in `core/imports.ts`, `checkLibrary` and `libraryHtml` (#78) |
 | 0.3.126 | 2026-12-14 | The evaluator's modules matched to `env.py`, `component_loader.py`, `struct_cycles.py` and `operators.py` (#153) |
 | 0.3.190 | 2026-12-15 | `core/builtins.ts`: the evaluator's built-in value methods and members (#205) |
+| 0.3.191 | 2026-12-15 | `Platform` and `Pack.availability` in `core/packs/registry.ts`, the option and the element's attribute `platform` (R-PACK-047, #193) |

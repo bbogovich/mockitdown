@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.13 | 2026-12-15 | `API.1`, `CLI.1`, `DIAG.1`, `MDX.1`, `MODEL.1`, `PACK.1`, `REND.2`, `REPO.1`, `WEB.1` | as built: platforms of a pack, the platform option and diagnostic, reference data and menus per platform (#193) |
 | 0.26.12 | 2026-12-15 | `ARCH.1` | A-EVAL-1 as built: core/builtins.ts (#205) |
 | 0.26.11 | 2026-12-15 | `ARCH.3` | as built (#206): web_pack_helpers.py in A-TOOLS-1 |
 | 0.26.10 | 2026-12-15 | `ARCH.3` | as built (#207): A-TOOLS-1 names icon_partial.py, which the five icon generators share |

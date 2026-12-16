@@ -1,8 +1,8 @@
 ---
 title: "Markdown extension and fence"
-spec_version: 0.19.15
+spec_version: 0.26.13
 status: draft
-updated: 2026-11-29
+updated: 2026-12-15
 page_id: MDX.1
 ---
 
@@ -101,7 +101,7 @@ error box above the figure and ignore the attribute (C4, V1); fence `pack`, `dev
 
 | | Statement |
 |---|---|
-| C1 | The fence MUST accept these attributes, with these types: `pack`, `device`, `appearance`, `chrome`, `title`, `id`, `url`, `library`, `window`, `menubar`, `app` (text); `width`, `height` (integer); `caption`, `elements`, `source`, `windowed` (boolean). |
+| C1 | The fence MUST accept these attributes, with these types: `pack`, `device`, `appearance`, `chrome`, `title`, `id`, `url`, `library`, `window`, `menubar`, `app`, `platform` (R-PACK-047.C4) (text); `width`, `height` (integer); `caption`, `elements`, `source`, `windowed` (boolean). |
 | C2 | The fence MUST read a boolean attribute as true when its value is `1`, `true`, `yes` or `on` (case-insensitive) and false otherwise. |
 | C3 | The fence validator MUST accept every attribute, so that a misspelt attribute is reported rather than silently turning the block into a code listing. |
 | C4 | If an attribute is unknown, has an invalid integer value, or gives an appearance other than the four, then the fence MUST report a fence error (code `fence`) naming it, ignore that attribute, render the block, and place an error box listing the fence errors above the figure. |
@@ -200,6 +200,7 @@ instant navigation swaps in — and the same script tags as the page without moc
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.19.15 | 2026-11-29 | as built (#78): the fence error of a library name that is not an identifier (C6); TC-1 names its tests |
 | 0.19.12 | 2026-11-29 | as built (#75): C6 writes the given directories as JSON strings; TC-1 automated in test_markdown_ext.py ImportMapOptionTests |
 | 0.12.10 | 2026-11-27 | test cases backfilled (#59); as built: C1 the block label is quoted ('Inbox'); TC-1 verifies C1-C4 (#59); as built: C1 lists callout_refs (true, R-ANN-004.C1); TC-2 verifies C1-C5 (#59); as built: C1 lists window, menubar, app (text) and windowed (boolean); TC-2 verifies C1-C5 (#59) |
@@ -209,6 +210,7 @@ instant navigation swaps in — and the same script tags as the page without moc
 | 0.10.2 | 2026-11-26 | checked against the changed item it cites; no obligation changes (audit #51) |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.15 | 2026-11-29 | as built (#78): the fence error of a library name that is not an identifier (C6); TC-1 names its tests |
 | 0.19.12 | 2026-11-29 | as built (#75): C6 writes the given directories as JSON strings; TC-1 automated in test_markdown_ext.py ImportMapOptionTests |
 | 0.12.10 | 2026-11-27 | test cases backfilled (#59); as built: C1 the block label is quoted ('Inbox'); TC-1 verifies C1-C4 (#59); as built: C1 lists callout_refs (true, R-ANN-004.C1); TC-2 verifies C1-C5 (#59); as built: C1 lists window, menubar, app (text) and windowed (boolean); TC-2 verifies C1-C5 (#59) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |

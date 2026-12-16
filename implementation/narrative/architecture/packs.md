@@ -145,6 +145,41 @@ one glass capsule, icon-only buttons (the label hidden when the button has an ic
 to `.automatic`: on `desktop` and `wide` frames the `.columns` rules apply to it (the selectors read
 `:is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"])`).
 
+## Platforms of a pack — `shared/packs/swiftui/pack.json` (R-PACK-047, R-PACK-048)
+
+`Pack.platforms` (both registries) holds the `platforms` of `pack.json` in order, the default first; a child pack
+does not get them, so `catalyst` has none. `Pack.availability(element, variant)` gives the platforms an element or a
+variant is presented on: the element's own `platforms` (absent: all) without the platforms that omit it, and for a
+variant those its `variantPlatforms` names. Only `gen_reference.py` and the tests call it. Rendering never does, so an
+element outside its platforms renders as before and without a diagnostic (C3).
+
+`swiftui` is presented as five:
+
+| Platform | Group | Devices, default first | Elements | Only there |
+|---|---|---|---|---|
+| `ios` | Mobile | `phone`, `phone-landscape`, `tablet`, `tablet-portrait` | 173 | 6 |
+| `macos` | Desktop, after `fluent` | `desktop`, `wide` | 188 | 25 |
+| `watchos` | Watch, TV and headset | `watch` | 124 | 3 |
+| `visionos` | Watch, TV and headset | `vision` | 167 | 2 |
+| `tvos` | Watch, TV and headset | `tv` | 120 | 3 |
+
+**Where availability comes from.** `python/tests/test_platforms.py` holds it as tables, read from Apple's documentation
+on 2026-12-15, and compares them with `pack.json`:
+
+- `APPLE` and `APPLE_STYLES`: an element named like an Apple symbol, and its styles, are on the platforms that symbol's page
+  lists. A presentation's view modifier stands for the element that draws what it presents (`.popover` for `Popover`).
+- `PARTS`: an element of the pack's own making is judged by the part of a system it draws (the Dock is the Mac's, the
+  Home Screen is iOS's).
+- `COUNTERPARTS`: an inherited core element is judged by the Apple symbol or system app that does its job, and stands in
+  the `omits` of the platforms without one. Elements that are only text, shapes or chart marks are on all five.
+
+**macOS controls at `fit`.** The general rules key on `data-device`, which a `fit` figure with a platform has. The window and
+toolbar rules of `swiftui-containers.css` and `swiftui-mac-chrome.css` key on the chrome, so they name
+`[data-platform="macos"]` beside `[data-chrome="macos"]`; two more rules drop the room a sidebar leaves for window
+buttons.
+
+Debugging: a platform's card that looks like a phone's usually has a rule keyed on `data-chrome` alone. Tests: IT-102.
+
 ## The Apple Watch form — `shared/packs/{base,swiftui,_partials}` (R-DEV-011)
 
 `swiftui`'s `sizes` adds `watch` (208 × 248), `vision` (1280 × 720) and `tv` (1920 × 1080), its `chrome` maps them
@@ -1789,3 +1824,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.182 | 2026-12-15 | `swiftui`, `catalyst`: a button in a form is sized to its title on the Mac and stands in the controls column (R-PACK-014.C17, #189) |
 | 0.3.184 | 2026-12-15 | `swiftui` at `tv`: wide app artwork, a tab's symbol, a Toggle's own words, the Home Screen in both appearances, the light on the focused artwork (R-DEV-011.C30, #191) |
 | 0.3.186 | 2026-12-15 | `swiftui`'s stylesheet split into seven partials, `pack.css` only their includes; the built copies are unchanged (R-PACK-018, #208) |
+| 0.3.191 | 2026-12-15 | Platforms of a pack; the five of `swiftui` and where their availability comes from (R-PACK-047, R-PACK-048, #193) |

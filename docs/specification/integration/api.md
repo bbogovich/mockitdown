@@ -1,8 +1,8 @@
 ---
 title: "Library API"
-spec_version: 0.19.15
+spec_version: 0.26.13
 status: draft
-updated: 2026-11-29
+updated: 2026-12-15
 page_id: API.1
 ---
 
@@ -82,7 +82,7 @@ field raises `FrozenInstanceError`; `RenderOptions(pack="fluent").with_overrides
 is a new value with pack `fluent` and device `phone`, the original unchanged (C1, V1). Every key of
 `FENCE_OPTIONS` is a field, and a fence with every attribute reaches `render` with each value, typed, on
 the field of the same name; `mockitdown render` with every rendering flag (`--pack`, `--default-pack`,
-`--device`, `--appearance`, `--width`, `--height`, `--chrome`, `--title`, `--windowed`, `--menubar`,
+`--device`, `--platform`, `--appearance`, `--width`, `--height`, `--chrome`, `--title`, `--windowed`, `--menubar`,
 `--app`, `--elements`, `-A`, `-P`, `--no-embed`) reaches `render` with the corresponding option, and the
 file sets `source_path` (C2). `-I` is covered by R-CLI-002.TC-1.
 
@@ -147,12 +147,14 @@ page = f"<style>{stylesheet(result.packs)}</style>{result.html}"
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.19.15 | 2026-11-29 | as built (#78): no M-OPT-1 field is pending any more (TC-1) |
 | 0.19.12 | 2026-11-29 | as built (#75): TC-1 no longer lists imports and import_paths as pending; -I is covered by R-CLI-002.TC-1 |
 | 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56); test cases backfilled (TC-1); prose: source and options are positional, so source=True works as an override (#56) |
 | 0.12.0 | 2026-11-27 | `imports` replaces `import_paths` in the example (ADR-24) |
 | 0.10.2 | 2026-11-26 | checked against the changed item it cites; no obligation changes (audit #51) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.19.12 | 2026-11-29 | as built (#75): TC-1 no longer lists imports and import_paths as pending; -I is covered by R-CLI-002.TC-1 |
 | 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56); test cases backfilled (TC-1); prose: source and options are positional, so source=True works as an override (#56) |
 | 0.12.0 | 2026-11-27 | `imports` replaces `import_paths` in the example (ADR-24) |
 | 0.10.2 | 2026-11-26 | checked against the changed item it cites; no obligation changes (audit #51) |

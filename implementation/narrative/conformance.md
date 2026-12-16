@@ -179,3 +179,4 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.174 | 2026-12-15 | `eval-number-stepper`; `pack-mantine-own-*` regenerated with `DatePicker` (898 cases) (#181) |
 | 0.3.175 | 2026-12-15 | `pack-flutter`, `pack-flutter-own-1` to `-7`, `flutter-cupertino` (907 cases) (#182) |
 | 0.3.176 | 2026-12-15 | `chrome-swiftui-watch-split`, `chrome-swiftui-watch-selected-tab`, `chrome-swiftui-watch-gauges` (910 cases) (#184) |
+| 0.3.191 | 2026-12-15 | `option-platform-fit`, `-fit-watch`, `-device`, `-other-device`, `-unknown` and `-none` (916 cases) (R-PACK-047.C10, #193) |

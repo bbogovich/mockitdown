@@ -1,6 +1,6 @@
 ---
 title: "Diagnostics"
-spec_version: 0.26.7
+spec_version: 0.26.13
 status: draft
 updated: 2026-12-15
 page_id: DIAG.1
@@ -83,7 +83,7 @@ test's list is the clause's, so a new code fails the scan until the specificatio
 
 | | Statement |
 |---|---|
-| C1 | Diagnostics MUST use these codes: `syntax` (lexing or parsing), `empty` (no views), `directive` (unknown directive), `pack` (pack selection or loading), `import` (component files), `unknown` (unknown element, view or name), `view` (an expression that is not a view), `foreach`, `recursion`, `argument` (struct arguments, and labelled arguments an element does not understand), `struct` (struct without body), `modifier` (unknown modifier, invalid class name), `value` (value evaluation), `role` (pack element with an unknown role), `icon`, `asset`, `device`, `appearance`, `chrome`, `chart` (a chart with no data) and `fence` (fence attributes). |
+| C1 | Diagnostics MUST use these codes: `syntax` (lexing or parsing), `empty` (no views), `directive` (unknown directive), `pack` (pack selection or loading), `import` (component files), `unknown` (unknown element, view or name), `view` (an expression that is not a view), `foreach`, `recursion`, `argument` (struct arguments, and labelled arguments an element does not understand), `struct` (struct without body), `modifier` (unknown modifier, invalid class name), `value` (value evaluation), `role` (pack element with an unknown role), `icon`, `asset`, `device`, `appearance`, `chrome`, `chart` (a chart with no data), `fence` (fence attributes) and `platform` (a platform the pack does not name, R-PACK-047.C4). |
 | C2 | Adding a code MUST be a change to this specification. |
 | V1 | Every diagnostic produced by the test suite has one of the listed codes. |
 
@@ -160,6 +160,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | `device` | warning | unknown device 'x'; using desktop | R-DEV-002 |
 | `appearance` | warning | unknown appearance 'x'; using light | R-APP-001 |
 | `chrome` | warning | unknown chrome 'x' | R-DEV-005 |
+| `platform` | warning | unknown platform 'x'; ignored (known: …) · (pack 'p' has no platforms) | R-PACK-047 |
 | `fence` | error | unknown fence option 'x' · fence option width='a' is not a valid int · appearance must be one of … | R-MDX-003 |
 
 ## Where diagnostics appear
@@ -175,6 +176,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.13 | 2026-12-15 | `platform`: a platform the pack does not name (R-PACK-047.C4, #193) |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.13.1 | 2026-11-28 | `recursion`: the self-use message (R-EVAL-005.C10), the depth message without "(recursive?)" (#84) |
 | 0.12.8 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#57) |

@@ -16,8 +16,13 @@ R-DEV-005, R-DEV-008, R-DEV-009, R-DEV-010, R-REND-012, R-REND-013, R-REND-014, 
 
 `render_screen(screen, renderer, options, diagnostics, source)`:
 
-1. `_resolve_device` — option `device` → `@Screen(device:)` → pack default; `fit`; `width`/`height`
-   overrides; pack `sizes` then `options.DEVICES`.
+1. `_resolve_platform` (`resolvePlatform`) — the pack's platform the option `platform` names, or a warning (code
+   `platform`) and none. `_resolve_device` — option `device` → `@Screen(device:)` → the platform's default →
+   `default_device` → pack default; `fit`; `width`/`height` overrides; pack `sizes` then `options.DEVICES`.
+   A `fit` figure with a platform is drawn as the platform's default form: that form is what `screen_idiom` starts
+   from and what becomes `data-device` and `renderer.device`, while size and chrome stay those of `fit`. The frame
+   also gets `data-platform="<id>"`, the hook for rules a stylesheet otherwise keys on the chrome, which a `fit`
+   figure has not (R-PACK-047.C4).
 2. Appearance (option → `@Screen` → `default_appearance`), chrome (option unless `auto` →
    `@Screen` → `pack.chrome_for(device)`), title, id, url.
 3. `anchor_prefix(pack.id, source)` sets the figure's CSS anchor prefix: the first six hex digits of
@@ -407,3 +412,4 @@ rounds gives back the byte. Until #162 the levels were written to four decimals 
 | 0.3.158 | 2026-12-14 | The children of a `Group` stand as the stack's own, layered in a `ZStack` (R-REND-014.C10, #161) |
 | 0.3.159 | 2026-12-14 | Picture filters keep the picture's tone: the spread table (`_spread`, `spread`), per-channel tile thresholds and levels written to read back exactly; `_steps`, `stepsOf`, `num` and `BAYER_URI` gone (R-PACK-031.C12, C13, #162) |
 | 0.3.180 | 2026-12-15 | Charts: the svg names its height in `--mkd-plot-h`, by which the base pack limits its growth (R-REND-012.C5); `r_schedule` marks an event under an hour `data-short` (R-PACK-008.C45, #188) |
+| 0.3.191 | 2026-12-15 | `platform`: `_resolve_platform`, the default device, a `fit` figure drawn as the platform's default form, `data-platform` (R-PACK-047.C4, #193) |

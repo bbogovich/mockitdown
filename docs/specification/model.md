@@ -1,6 +1,6 @@
 ---
 title: "Model"
-spec_version: 0.26.7
+spec_version: 0.26.13
 status: draft
 updated: 2026-12-15
 page_id: MODEL.1
@@ -75,6 +75,7 @@ erDiagram
     bool windowed
     bool menubar
     str app
+    str platform
   }
   Pack {
     str id PK
@@ -102,6 +103,7 @@ erDiagram
     dict variant_names
     dict idioms
     str window_toolbar
+    list platforms
   }
   ElementDef {
     str name PK
@@ -112,6 +114,8 @@ erDiagram
     str doc
     dict rules
     dict types
+    list platforms
+    dict variant_platforms
   }
   RoleRule {
     str role PK
@@ -308,6 +312,7 @@ A loaded design pack.
 | F23 | variant_names: dict — element → variant as written → variant drawn, a child's entry replacing its parent's (`variantNames`, R-PACK-002.C13) |
 | F24 | idioms: dict — idiom → the device form a screen in it is drawn as; idiom: str — the default idiom; form_idioms: dict — device form → the idiom drawn there; all three inherited (R-PACK-002.C12) |
 | F25 | window_toolbar: str — the element that, first in a screen, gives the macOS title bar its toolbar row, inherited (R-PACK-002.C14) |
+| F26 | platforms: list — the platforms the pack is presented for, the default first: id, name, group, devices (the default first) and the inherited elements left out (`omits`); not inherited (R-PACK-047.C1, C2) |
 | R1 | parent: → M-PACK-1 (0..1) — inheritance |
 | R2 | elements: → M-PACK-2 (0..*) — element definitions |
 | I1 | The lineage MUST be acyclic and end at a pack with no parent. |
@@ -332,6 +337,8 @@ One element of a pack: how a framework component maps onto a render role.
 | F6 | doc: str — one line of usage |
 | F7 | rules: dict · optional — `{accepts, widens}`, narrowing its role's rule for this element, widened only by the roles `widens` lists (R-PACK-016.C5) |
 | F8 | types: dict · optional — parameter name → type, adding to or overriding its role's `params` (R-PACK-017.C3) |
+| F9 | platforms: list — the platforms it is available on, all when empty; read only by what presents the pack (R-PACK-047.C2, C3) |
+| F10 | variant_platforms: dict — variant → the platforms it is available on, for those not on all the element is (`variantPlatforms`) |
 | I1 | The role MUST be one of the renderer's roles. |
 
 ---
@@ -378,6 +385,7 @@ value comes from `@Screen` or the default.
 | F26 | windowed: bool · optional — the app drawn as an iPadOS window over a wallpaper (fence `windowed`; R-DEV-010.C4) |
 | F27 | menubar: bool or str · optional — the macOS menu bar, or the title of the menu drawn open (fence `menubar`; R-DEV-009.C1) |
 | F28 | app: str · optional — the application name in the macOS menu bar (fence `app`; R-DEV-009.C4) |
+| F29 | platform: str · optional — a platform of the pack: its default device when none is named, and the form a `fit` figure is drawn as (fence `platform`; R-PACK-047.C4) |
 | I1 | Render options MUST be immutable; overrides produce a new value. |
 
 ---
@@ -507,6 +515,7 @@ A minimal change to a mockup's code, returned by the edit API (R-EDIT-002) and c
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.24.6 | 2026-12-14 | New M-PACK-4: ColourRecipe |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
@@ -517,6 +526,7 @@ A minimal change to a mockup's code, returned by the edit API (R-EDIT-002) and c
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.0 | 2026-11-26 | New M-EDIT-3: TextEdit; New M-EDIT-2: DesignMockup; element rules and types overrides: F7, F8 (ING-1); New M-EDIT-1: DesignDocument; node and derived ordinals: F11, F12 (ING-1); render option edit: F22 (ING-1) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.24.6 | 2026-12-14 | New M-PACK-4: ColourRecipe |
 | 0.14.0 | 2026-11-28 | SRC-21 answers (#85, #88, #90): the sapui5 ObjectPageLayout holds its header and AnchorBar; copies named <name>-copy; New Section and Delete Section |
 | 0.13.12 | 2026-11-28 | as built (#33): the role table's reads lists became the keys of typed params maps (top-level params for the common labels); parameterTypes and modifierTypes; a label an element's types names is understood |

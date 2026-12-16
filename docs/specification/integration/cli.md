@@ -1,8 +1,8 @@
 ---
 title: "Command line"
-spec_version: 0.25.10
+spec_version: 0.26.13
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 page_id: CLI.1
 ---
 
@@ -65,7 +65,7 @@ against the render options.
 
 | | Statement |
 |---|---|
-| C1 | `render` and `check` MUST accept `--pack`, `--default-pack` (default `base`), `--device`, `--appearance` (one of the four), `--width`, `--height`, `--chrome`, `--title`, `--windowed`, `--menubar [MENU]` (the bare flag drawing the bar with no menu open), `--app`, `--elements`, `-I/--import` (repeatable), `-A/--asset-path` (repeatable), `-P/--pack-path` (repeatable) and `--no-embed`, with the meaning of the corresponding render option. |
+| C1 | `render` and `check` MUST accept `--pack`, `--default-pack` (default `base`), `--device`, `--platform`, `--appearance` (one of the four), `--width`, `--height`, `--chrome`, `--title`, `--windowed`, `--menubar [MENU]` (the bare flag drawing the bar with no menu open), `--app`, `--elements`, `-I/--import` (repeatable), `-A/--asset-path` (repeatable), `-P/--pack-path` (repeatable) and `--no-embed`, with the meaning of the corresponding render option. |
 | C2 | When the source is a file, the CLI MUST set the render option `source_path` to its resolved path, so relative imports and images resolve against the file's directory first. |
 | C3 | Each `-I/--import` value MUST be `KEY=TARGET`, adding the import-map entry `KEY` → `TARGET` (R-IMP-002.C7), or a bare `TARGET`, adding `TARGET` to the targets of the empty key; repeated values for one key MUST form its target list in order. |
 | V1 | `mockitdown render screens/a.mockitdown -I lib` resolves `import "kpi"` from `screens/` and then `lib/`. |
@@ -163,7 +163,7 @@ its notes' `|` printed as `/` (C3, C4).
 
 | | Statement |
 |---|---|
-| C1 | `mockitdown packs` MUST list every known pack except the hidden ones (R-PACK-010.C1), one line each with its id, name, element count and import modules; with `--json`, an array of objects with `id`, `name`, `framework`, `version`, `modules`, `device`, `elements` (count), `own_elements` (names) and `devices` (the device forms the pack offers, R-DEV-011.C11). |
+| C1 | `mockitdown packs` MUST list every known pack except the hidden ones (R-PACK-010.C1), one line each with its id, name, element count and import modules, and the ids of its platforms when it has any (R-PACK-047.C5); with `--json`, an array of objects with `id`, `name`, `framework`, `version`, `modules`, `device`, `elements` (count), `own_elements` (names), `devices` (the device forms the pack offers, R-DEV-011.C11) and `platforms` (`id`, `name`, `group` and `devices` of each, empty for none). |
 | C2 | `mockitdown elements PACK` MUST list the pack's elements sorted by name with role and positional parameters. |
 | C3 | With `--markdown`, `elements` MUST print a Markdown table with the columns Element, Role, Arguments, Defaults and Notes, marking inherited core elements `*(core)*` in packs other than `base` and replacing each vertical bar in notes with `/`. |
 | C4 | Both commands MUST include site packs given with `-P/--pack-path`. |
@@ -197,12 +197,14 @@ mockitdown elements sapui5 --markdown > sapui5-elements.md
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |
 | 0.12.8 | 2026-11-27 | as built: packs leaves hidden packs out (R-PACK-010.C1), C5 elements --own; TC-1 verifies C1-C5 (#57); test cases backfilled: every C clause verified by a TC naming its tests (#57); as built: C1 names --menubar [MENU] and --app; TC-2 verifies the rendering flags and source_path (#57) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.2 | 2026-11-26 | checked against the changed item it cites; no obligation changes (audit #51) |
 | 0.8.9 | 2026-11-25 | as built: --windowed (R-DEV-010.C4) (#13) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.10 | 2026-12-14 | as built (#168): the watch form — the title under the time (C2), the examples' ids with the swiftui- prefix (C10), the places of C11 named, darkForms (C12), formVariants and the labelled wheel (C13), .verticalPage (C14); R-PACK-002 reads darkForms and formVariants; packs --json gives devices; TC-1 and TC-2 name the watch's tests |
 | 0.12.8 | 2026-11-27 | as built: packs leaves hidden packs out (R-PACK-010.C1), C5 elements --own; TC-1 verifies C1-C5 (#57); test cases backfilled: every C clause verified by a TC naming its tests (#57); as built: C1 names --menubar [MENU] and --app; TC-2 verifies the rendering flags and source_path (#57) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.2 | 2026-11-26 | checked against the changed item it cites; no obligation changes (audit #51) |

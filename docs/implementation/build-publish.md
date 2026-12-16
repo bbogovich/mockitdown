@@ -156,8 +156,9 @@ URL (R-PACK-012.TC-1).
 `navigation.tabs.sticky` keeps the tabs in the header while scrolling, and a small stylesheet
 (`assets/site.css` on the example site, `specification/stylesheets/tabs.css` on the documentation)
 overrides the theme's rule that hides them below 1220 px. Framework packs are grouped as Desktop,
-Web and Mobile in both the User guide and the Reference menus; `python/tools/gen_reference.py` derives the group
-from each pack's default device and chrome.
+Web and Mobile in both the User guide and the Reference menus, in the order of `python/tools/pack_groups.py`. The
+Reference menu has an entry per platform of a pack with platforms, which adds its group "Watch, TV and headset"
+(R-PACK-047.C6).
 
 ## GitHub Pages
 
@@ -286,3 +287,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.91 | 2026-11-29 | Designer demo published at /designer/ and checked before upload; Designer header tab second on both sites (#131) |
 | 0.3.152 | 2026-12-14 | Audit: the build steps followed in a fresh clone (Python 3.14, `npm ci`, `npm test`); the `--check` commands of the generated files; the CI role catalogue step |
 | 0.3.185 | 2026-12-15 | Audit: the build-and-run steps followed again in a fresh clone (Python 3.14, 1538 tests with only the known role catalogue failure, `npm test` 441 passed, example site built); the icon generators' `--check` |
+| 0.3.191 | 2026-12-15 | The Reference menu's entry per platform and the group "Watch, TV and headset" (R-PACK-047.C6, #193) |

@@ -17,7 +17,7 @@ Realizes **A-CLI-1**; requirements R-CLI-001 – R-CLI-006.
 | `cmd_render` | `render FILE` | `_read` (file or stdin) → `_options` → `api.render`; `--standalone` wraps the fragment in a page with `api.stylesheet(result.packs or ["base"])` |
 | `cmd_check` | `check FILE…` | renders each file; text summary or `--json` report |
 | `cmd_css` | `css` | `api.stylesheet(--pack… or all, minify=not --pretty)`; creates the output directory |
-| `cmd_packs` | `packs` | registry listing, text or JSON (each row's `devices`: `Pack.forms()`, R-DEV-011.C11); hidden packs (R-PACK-010.C1) only with the undocumented `--all` |
+| `cmd_packs` | `packs` | registry listing, text or JSON (each row's `devices`: `Pack.forms()`, R-DEV-011.C11; `platforms`: id, name, group and devices of each, in the text their ids, R-PACK-047.C5); hidden packs (R-PACK-010.C1) only with the undocumented `--all` |
 | `cmd_elements` | `elements PACK` | element table; `--markdown` generates the specification's pack catalogues; `--own` leaves inherited elements out |
 
 `_common` adds the rendering options shared by `render` and `check` (`--windowed` is a flag whose
@@ -46,3 +46,4 @@ The console script is declared in `pyproject.toml` (`[project.scripts] mockitdow
 | 0.3.14 | 2026-11-25 | `--windowed` (#13) |
 | 0.3.26 | 2026-11-27 | `--menubar`, `--app`, `--own`, `--all` described; diagnostics to the current standard error; IT-32 (#57) |
 | 0.3.161 | 2026-12-14 | `--device`'s help lists the default forms, `fit` and each pack's own; `--chrome`'s the chrome kinds; `packs --json` gives `devices` (R-DEV-011.C11, #168) |
+| 0.3.191 | 2026-12-15 | `--platform`; `packs` names a pack's platforms, in text and JSON (R-PACK-047.C4, C5, #193) |

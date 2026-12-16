@@ -251,7 +251,8 @@ The easter-egg packs (`lcars`, `phosphor`, `hologram`; R-PACK-010) are listed un
 `shared/reference/index.json`, outside every group, and have a `<pack>.json` like any pack, with
 `group: null` (R-PACK-010.C2, C4). `init()` keeps the list as `gallery.hidden`; `knownPack(id)` accepts
 a side-panel pack or a hidden one, so `#pack=lcars`, `packGallery.select("lcars")` and `renderAll()`
-treat it as any pack (R-WEB-004.C32). `buildNav()` reads only `groups`, so the side panel has no entry
+treat it as any pack (R-WEB-004.C32). `buildNav()` reads only each group's `packs`, not its `entries` (R-PACK-047.C5), and skips a group only platforms
+name ("Watch, TV and headset"), so the side panel has no entry
 for a hidden pack, and `showPack()` sets `aria-current` only on a matching side-panel link, so none is
 marked while a hidden pack is shown. The facts line leaves out `group` when it is null. An unknown id
 still falls back to the first side-panel pack (C12). The links to each hidden pack are on the
@@ -334,3 +335,4 @@ checks the gallery in Chromium. See [Build and publish](../build-publish.md#the-
 | 0.3.84 | 2026-11-28 | `pages/patterns.js`: an entry's `variants` and `omit` (R-WEB-004.C34, #106) |
 | 0.3.85 | 2026-11-28 | The pack's trademark notice below its facts (R-WEB-004.C35, #107) |
 | 0.3.135 | 2026-12-14 | `pages/patterns.js` re-exports the rules of `design/templates.ts`, shared with the designer's [template picker](templates.md) (#138) |
+| 0.3.191 | 2026-12-15 | `index.json` has `entries` beside `packs`; `buildNav()` skips a group without packs (R-PACK-047.C5, #193) |

@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.9
+spec_version: 0.26.13
 status: draft
 updated: 2026-12-15
 page_id: REND.2
@@ -176,7 +176,7 @@ an unknown form is kept as named and not warned about (C2, C3, V1).
 
 | | Statement |
 |---|---|
-| C1 | The figure assembler MUST take the device form from the `device` fence attribute or render option, else from `@Screen(device:)`, else from the configured default device (`default_device`), else from the pack's default `device`. |
+| C1 | The figure assembler MUST take the device form from the `device` fence attribute or render option, else from `@Screen(device:)`, else from the figure's `platform` (its default device, R-PACK-047.C4), else from the configured default device (`default_device`), else from the pack's default `device`. |
 | C2 | If the device form is neither `fit`, a pack size nor a default size, and `width` and `height` are not both given, then the figure assembler MUST warn "unknown device 'x'; using desktop (known: …)" with code `device` and use `desktop`. |
 | C3 | When both `width` and `height` are given, the frame MUST have exactly that size; when only one is given, it MUST replace that dimension of the device size. |
 | V1 | A site with `default_device: tablet` renders a block with `@Screen(device: .phone)` as a phone and a block without any device as a tablet; `width=600` on a phone gives 600 × 852. |
@@ -776,6 +776,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.26.6 | 2026-12-15 | as built (#192): TC-1 verifies C2's long title by titles cut to the letters' measured width, also in a Linux reader's wider letters |
@@ -803,6 +804,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.26.6 | 2026-12-15 | as built (#192): TC-1 verifies C2's long title by titles cut to the letters' measured width, also in a Linux reader's wider letters |
 | 0.26.5 | 2026-12-15 | as built (#191): the TV closer to Apple's pictures: a tab's symbol (C7), a Toggle's own words (C18), wide app artwork (C22), a poster's title always shown (C23), the Home Screen in both appearances and the light on the focused artwork (C30) |

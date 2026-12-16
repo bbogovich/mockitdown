@@ -35,6 +35,7 @@ How problems are located, collected, coded and shown.
 | `device` | warning | unknown device 'x'; using desktop | R-DEV-002 |
 | `appearance` | warning | unknown appearance 'x'; using light | R-APP-001 |
 | `chrome` | warning | unknown chrome 'x' | R-DEV-005 |
+| `platform` | warning | unknown platform 'x'; ignored (known: …) · (pack 'p' has no platforms) | R-PACK-047 |
 | `fence` | error | unknown fence option 'x' · fence option width='a' is not a valid int · appearance must be one of … | R-MDX-003 |
 
 ## Where diagnostics appear
@@ -52,3 +53,4 @@ How problems are located, collected, coded and shown.
 |---|---|---|
 | 0.2.0 | 2026-11-24 | Page created |
 | 0.13.1 | 2026-11-28 | `recursion`: the self-use message (R-EVAL-005.C10), the depth message without "(recursive?)" (#84) |
+| 0.26.13 | 2026-12-15 | `platform`: a platform the pack does not name (R-PACK-047.C4, #193) |

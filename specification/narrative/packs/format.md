@@ -57,10 +57,12 @@ A complete, minimal site pack that extends Material UI:
 | `fonts` | object | looked up through the lineage | Font style alias → canonical font style. |
 | `sizes` | object | merged | Device form → `[width, height]` in points. |
 | `icons` | object | merged | Icon name → built-in glyph name. |
+| `platforms` | object | no | The platforms the pack is presented for, the first the default: id → `{name, group, devices, omits?}`, the title of its group, its device forms (the default first) and the inherited elements it leaves out (R-PACK-047). |
 
 **Element definition keys**: `role` (required; a [render role](../rendering/roles.md)), `params`
 (names for positional arguments), `defaults` (attributes applied first), `variants` (documented
-`variant` values, shown in the catalogue), `doc` (one usage line).
+`variant` values, shown in the catalogue), `doc` (one usage line), `platforms` (ids of the platforms the element is
+presented on; absent: all) and `variantPlatforms` (variant → ids, for a variant not on all of those).
 
 ## Reference: base tokens
 
@@ -159,3 +161,4 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | Version | Date | Change |
 |---|---|---|
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.13 | 2026-12-15 | `platforms` of a pack, `platforms` and `variantPlatforms` of an element (R-PACK-047, #193) |

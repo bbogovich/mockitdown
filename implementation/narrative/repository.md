@@ -216,8 +216,17 @@ table rows and a `TabView` around a tab-role element (`EXTRA`, `CHILDREN`, `_tab
 samples travel with their element into every extending pack and are checked there too.
 `variants_sample` (own elements with variants only) is an `HStack(alignment: .top, spacing: 24)` of
 the sample once per variant (at most eight, `.variant("…")`), each captioned, or `null`. `index.json` is
-`{"groups": [{"title": "Core", "packs": ["base"]}, {"title": "Wireframe", …}, …], "hidden": ["hologram", "lcars", "phosphor"]}`,
+`{"groups": [{"title": "Core", "packs": ["base"], "entries": [{"pack": "base"}]}, {"title": "Wireframe", …}, …], "hidden": ["hologram", "lcars", "phosphor"]}`,
 the groups in menu order and the hidden packs (`hidden()`) sorted by id (R-PACK-010.C2).
+
+A pack with platforms (R-PACK-047.C5) also has `platforms` (`id`, `name`, `group`, `devices`). Its elements say only
+what differs: `platforms` when an element is not on all, `variant_platforms` for the variants not on all of the
+element's, and `platform_samples` (id → `sample` and/or `variants_sample`) where a platform's sample is not the
+element's own, which is that of the first platform that has it. So `swiftui.json` grows by about a third (97 to
+125 KB) for five platforms. In `index.json`, `packs` names each pack once and `entries` is what the menu lists,
+`{"pack": "swiftui", "platform": "macos", "name": "SwiftUI for macOS"}` for a platform (`entries()` in the
+generator); a group only platforms name has no `packs`. The default platform's page is `reference/<pack>.md`, another's
+`reference/<pack>-<platform>.md` (`address()`).
 `--check` compares the pages, the nav block and the JSON files.
 
 ## Debugging
@@ -259,3 +268,4 @@ the groups in menu order and the hidden packs (`hidden()`) sorted by id (R-PACK-
 | 0.3.154 | 2026-12-14 | `pack_groups.py` in the layout (#165) |
 | 0.3.185 | 2026-12-15 | Audit: the four icon generators, `PACK-BRIEF.md` and the `cupertino`, `mac-desktop` and icon partials listed |
 | 0.3.186 | 2026-12-15 | The partials of `swiftui` (`swiftui-*.css`): an include only at the top, so a pack split into partials keeps no rules of its own; `tests/swiftui_css.py` (#208) |
+| 0.3.191 | 2026-12-15 | The reference data of a pack with platforms, `entries` in `index.json` (R-PACK-047.C5, #193) |

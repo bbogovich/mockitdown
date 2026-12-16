@@ -2,8 +2,8 @@
 id: R-API-003
 title: Render options
 status: active
-version: 0.19.15
-rev: 4
+version: 0.26.13
+rev: 5
 page: API.1
 slot: reqs
 order: 3
@@ -11,7 +11,7 @@ source: [SRC-2]
 realizes: [F-11, F-13]
 constrained_by: [A-OPT-1, M-OPT-1]
 reverse_engineered: true
-hash: 6bcfaa2bdce8
+hash: 32b9865cf3b4
 refs: [M-OPT-1]
 ---
 

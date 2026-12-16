@@ -2,14 +2,14 @@
 id: M-OPT-1
 title: RenderOptions
 status: active
-version: 0.12.7
-rev: 3
+version: 0.26.13
+rev: 4
 page: MODEL.1
 slot: entities
 order: 8
 level: entity
-hash: 658416cf9bf6
-refs: [R-DEV-002, R-DEV-009, R-DEV-010, R-EDIT-004, R-IMP-002, R-IMP-008]
+hash: c9ddb3022ccd
+refs: [R-DEV-002, R-DEV-009, R-DEV-010, R-EDIT-004, R-IMP-002, R-IMP-008, R-PACK-047]
 ---
 
 F1: pack: str · optional — forced pack (fence `pack`)
@@ -40,4 +40,5 @@ F25: window: str · optional — window kind of packs that draw window frames, e
 F26: windowed: bool · optional — the app drawn as an iPadOS window over a wallpaper (fence `windowed`; R-DEV-010.C4)
 F27: menubar: bool or str · optional — the macOS menu bar, or the title of the menu drawn open (fence `menubar`; R-DEV-009.C1)
 F28: app: str · optional — the application name in the macOS menu bar (fence `app`; R-DEV-009.C4)
+F29: platform: str · optional — a platform of the pack: its default device when none is named, and the form a `fit` figure is drawn as (fence `platform`; R-PACK-047.C4)
 I1: Render options MUST be immutable; overrides produce a new value.

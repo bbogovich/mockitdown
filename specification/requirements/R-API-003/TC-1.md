@@ -11,6 +11,6 @@ field raises `FrozenInstanceError`; `RenderOptions(pack="fluent").with_overrides
 is a new value with pack `fluent` and device `phone`, the original unchanged (C1, V1). Every key of
 `FENCE_OPTIONS` is a field, and a fence with every attribute reaches `render` with each value, typed, on
 the field of the same name; `mockitdown render` with every rendering flag (`--pack`, `--default-pack`,
-`--device`, `--appearance`, `--width`, `--height`, `--chrome`, `--title`, `--windowed`, `--menubar`,
+`--device`, `--platform`, `--appearance`, `--width`, `--height`, `--chrome`, `--title`, `--windowed`, `--menubar`,
 `--app`, `--elements`, `-A`, `-P`, `--no-embed`) reaches `render` with the corresponding option, and the
 file sets `source_path` (C2). `-I` is covered by R-CLI-002.TC-1.

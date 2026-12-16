@@ -57,9 +57,9 @@ M-DIAG-1 | model | active | 0.2.0 r0 | MODEL.1 | Diagnostic
 M-EDIT-1 | model | active | 0.10.0 r0 | MODEL.1 | DesignDocument
 M-EDIT-2 | model | active | 0.10.0 r0 | MODEL.1 | DesignMockup
 M-EDIT-3 | model | active | 0.10.0 r0 | MODEL.1 | TextEdit
-M-OPT-1 | model | active | 0.12.7 r3 | MODEL.1 | RenderOptions
-M-PACK-1 | model | active | 0.26.7 r1 | MODEL.1 | Pack
-M-PACK-2 | model | active | 0.14.0 r2 | MODEL.1 | ElementDef
+M-OPT-1 | model | active | 0.26.13 r4 | MODEL.1 | RenderOptions
+M-PACK-1 | model | active | 0.26.13 r2 | MODEL.1 | Pack
+M-PACK-2 | model | active | 0.26.13 r3 | MODEL.1 | ElementDef
 M-PACK-3 | model | active | 0.13.12 r3 | MODEL.1 | RoleRule
 M-PACK-4 | model | active | 0.24.6 r0 | MODEL.1 | ColourRecipe
 M-SYN-1 | model | active | 0.2.0 r0 | MODEL.1 | Module
@@ -73,7 +73,7 @@ R-ANN-003 | requirements | active | 0.26.7 r6 | ANN.1 | Overlay placement and fr
 R-ANN-004 | requirements | active | 0.12.7 r1 | ANN.1 | Callout references in prose
 R-API-001 | requirements | active | 0.12.7 r1 | API.1 | render
 R-API-002 | requirements | active | 0.12.7 r1 | API.1 | check, evaluate and stylesheet
-R-API-003 | requirements | active | 0.19.15 r4 | API.1 | Render options
+R-API-003 | requirements | active | 0.26.13 r5 | API.1 | Render options
 R-API-004 | requirements | active | 0.12.7 r1 | API.1 | Dependencies and platform
 R-APP-001 | requirements | active | 0.12.7 r2 | REND.2 | Appearance selection
 R-APP-002 | requirements | active | 0.12.7 r2 | REND.2 | Token application by appearance
@@ -84,13 +84,13 @@ R-ASSET-003 | requirements | active | 0.26.7 r1 | ASSET.1 | Embedding local imag
 R-ASSET-004 | requirements | active | 0.12.7 r2 | ASSET.1 | Image-bearing attributes
 R-ASSET-005 | requirements | active | 0.23.14 r2 | ASSET.1 | Built-in icons
 R-CLI-001 | requirements | active | 0.12.8 r1 | CLI.1 | Commands
-R-CLI-002 | requirements | active | 0.12.8 r4 | CLI.1 | Rendering options on the command line
+R-CLI-002 | requirements | active | 0.26.13 r5 | CLI.1 | Rendering options on the command line
 R-CLI-003 | requirements | active | 0.12.8 r1 | CLI.1 | render
 R-CLI-004 | requirements | active | 0.12.8 r1 | CLI.1 | check
 R-CLI-005 | requirements | active | 0.12.8 r1 | CLI.1 | css
-R-CLI-006 | requirements | active | 0.25.10 r2 | CLI.1 | packs and elements
+R-CLI-006 | requirements | active | 0.26.13 r3 | CLI.1 | packs and elements
 R-DEV-001 | requirements | active | 0.17.1 r3 | REND.2 | Device forms and sizes
-R-DEV-002 | requirements | active | 0.12.9 r2 | REND.2 | Device selection
+R-DEV-002 | requirements | active | 0.26.13 r3 | REND.2 | Device selection
 R-DEV-003 | requirements | active | 0.12.9 r1 | REND.2 | Frame unit scaling
 R-DEV-004 | requirements | active | 0.2.0 r0 | REND.2 | Length rewriting
 R-DEV-005 | requirements | active | 0.12.9 r2 | REND.2 | Device chrome
@@ -102,7 +102,7 @@ R-DEV-010 | requirements | active | 0.26.7 r4 | REND.2 | Multi-platform chrome f
 R-DEV-011 | requirements | active | 0.26.9 r7 | REND.2 | watchOS, visionOS and tvOS forms
 R-DIAG-001 | requirements | active | 0.12.8 r1 | DIAG.1 | Diagnostic content
 R-DIAG-002 | requirements | active | 0.12.8 r1 | DIAG.1 | Collecting diagnostics
-R-DIAG-003 | requirements | active | 0.12.8 r3 | DIAG.1 | Diagnostic codes
+R-DIAG-003 | requirements | active | 0.26.13 r4 | DIAG.1 | Diagnostic codes
 R-DIAG-004 | requirements | active | 0.12.8 r1 | DIAG.1 | The error box
 R-DIAG-005 | requirements | active | 0.26.7 r1 | DIAG.1 | Syntax errors and partial rendering
 R-EDIT-001 | requirements | active | 0.12.16 r7 | WEB.3 | Source spans and node identities
@@ -145,22 +145,22 @@ R-LANG-008 | requirements | active | 0.12.9 r1 | LANG.1 | Collection and tuple l
 R-LANG-009 | requirements | active | 0.26.7 r1 | LANG.1 | Syntax errors
 R-MDX-001 | requirements | active | 0.12.10 r1 | MDX.1 | Integration points
 R-MDX-002 | requirements | active | 0.19.12 r4 | MDX.1 | Extension options
-R-MDX-003 | requirements | active | 0.19.15 r3 | MDX.1 | Fence attributes
+R-MDX-003 | requirements | active | 0.26.13 r4 | MDX.1 | Fence attributes
 R-MDX-004 | requirements | active | 0.12.10 r2 | MDX.1 | Per-page CSS delivery
 R-MDX-005 | requirements | active | 0.12.10 r1 | MDX.1 | Build log and strict mode
 R-MDX-006 | requirements | active | 0.12.10 r3 | MDX.1 | Compatibility with instant navigation
 R-PACK-001 | requirements | active | 0.12.10 r2 | PACK.1 | Pack directory layout and lookup
-R-PACK-002 | requirements | active | 0.25.18 r6 | PACK.1 | pack.json keys
+R-PACK-002 | requirements | active | 0.26.13 r7 | PACK.1 | pack.json keys
 R-PACK-003 | requirements | active | 0.25.15 r3 | PACK.1 | Pack inheritance
-R-PACK-004 | requirements | active | 0.26.7 r3 | PACK.1 | Element definitions
+R-PACK-004 | requirements | active | 0.26.13 r4 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.26.7 r2 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.26.7 r2 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.26.7 r2 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.26.9 r56 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.26.13 r57 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
-R-PACK-012 | requirements | active | 0.26.7 r8 | PACK.1 | Pack reference gallery and site sections
+R-PACK-012 | requirements | active | 0.26.13 r9 | PACK.1 | Pack reference gallery and site sections
 R-PACK-013 | requirements | active | 0.12.11 r5 | PACK.1 | Element samples
 R-PACK-014 | requirements | active | 0.26.9 r14 | PACK.1 | SwiftUI control styles
 R-PACK-015 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI presentations and navigation
@@ -213,8 +213,8 @@ R-REND-013 | requirements | active | 0.15.2 r4 | REND.1 | Rows without overlap
 R-REND-014 | requirements | active | 0.25.22 r6 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.26.7 r4 | REPO.1 | Repository layout
 R-REPO-002 | requirements | active | 0.23.12 r10 | REPO.1 | Shared assets are the single source
-R-REPO-003 | requirements | active | 0.26.7 r10 | REPO.1 | The Python variant after the move
-R-REPO-004 | requirements | active | 0.26.7 r14 | REPO.1 | Conformance corpus
+R-REPO-003 | requirements | active | 0.26.13 r11 | REPO.1 | The Python variant after the move
+R-REPO-004 | requirements | active | 0.26.13 r15 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.23.11 r7 | WEB.4 | The outline: mockitdown-outline
 R-TOOL-003 | requirements | active | 0.26.7 r16 | WEB.4 | The composite designer and its test page
@@ -231,7 +231,7 @@ R-TOOL-013 | requirements | active | 0.14.0 r6 | WEB.5 | The active mockup and i
 R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas round trip
 R-TOOL-015 | requirements | active | 0.23.11 r1 | WEB.5 | New mockups from templates
 R-WEB-001 | requirements | active | 0.26.7 r11 | WEB.1 | TypeScript package and core
-R-WEB-002 | requirements | active | 0.26.7 r11 | WEB.1 | The mockitdown-mockup element
+R-WEB-002 | requirements | active | 0.26.13 r12 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.26.7 r8 | WEB.2 | Development server
 R-WEB-004 | requirements | active | 0.26.7 r21 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.26.9 r10 | WEB.2 | Web test suites
