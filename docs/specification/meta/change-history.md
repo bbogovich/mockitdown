@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.15 | 2026-12-15 | `ARCH.1`, `MODEL.1`, `PACK.1`, `PACK.5`, `REND.2`, `REPO.1`, `WEB.2` | as built (#195): the macOS part of SwiftUI by platform: Settings, UtilityWindow, OpenPanel, SavePanel, DisclosureTableRow, the Table's sort order, the Mac button styles, and the Mac look at desktop and wide of sheets, tabs, buttons, toggles and form rows; a platform's version |
 | 0.26.14 | 2026-12-15 | `MODEL.1`, `PACK.5`, `REND.2`, `REPO.1`, `WEB.2` | as built: one pack gallery entry per platform of a pack (#194) |
 | 0.26.13 | 2026-12-15 | `API.1`, `CLI.1`, `DIAG.1`, `MDX.1`, `MODEL.1`, `PACK.1`, `REND.2`, `REPO.1`, `WEB.1` | as built: platforms of a pack, the platform option and diagnostic, reference data and menus per platform (#193) |
 | 0.26.12 | 2026-12-15 | `ARCH.1` | A-EVAL-1 as built: core/builtins.ts (#205) |

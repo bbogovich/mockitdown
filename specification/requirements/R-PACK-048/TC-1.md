@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The platforms of swiftui, automated
-verifies: [C1, C2, C3, C4, C5, C6, C8]
+verifies: [C1, C2, C3, C4, C5, C6, C8, C9, C10, C11, C12]
 ---
 
 1. `pack.json` names the five platforms with their names, groups and devices; every element the pack declares is available on at
@@ -10,3 +10,11 @@ verifies: [C1, C2, C3, C4, C5, C6, C8]
 3. The elements and variants of C3 and C4 have the parts their clause names, at their platform's form, light and dark.
 4. The entries' examples are those of C6 and render without a diagnostic or an overflow, also in a Linux reader's wider letters.
 5. The markup of every existing swiftui and catalyst conformance case without `platform` is unchanged, but for C4's controls.
+6. `python/tests/test_swiftui_mac.py` and the conformance cases `swiftui-mac-settings`, `swiftui-mac-panels`, `swiftui-mac-table`
+   and `swiftui-mac-documents`, which the TypeScript renderer reproduces: the title, panes and dimmed buttons of `Settings` and
+   `UtilityWindow` (C9); the parts and defaults of both file panels, compact and expanded, their texts escaped (C10); the sort
+   mark in both directions and the rows of an open, a closed and a nested disclosure row (C12).
+7. `typescript/tests/browser/swiftui-mac.spec.mjs`, in the letters as they are and in a Linux reader's wider ones: at `desktop`,
+   `wide` and `platform="macos"` of `swiftui` and at `desktop` of `catalyst`, the sheet, the tabs, the check box and the push
+   button; the links, menus and buttons of a form in both styles; a phone's `.columns` form within the screen (C8, C11); the two
+   new examples with every window and text whole (C6).

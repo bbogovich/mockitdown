@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.186
+impl_version: 0.3.193
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -44,9 +44,9 @@ resolved (see [Repository layout and shared assets](../repository.md#stylesheet-
 
 ## The SwiftUI stylesheet — `shared/packs/swiftui/pack.css` and `_partials/swiftui-*.css` (R-PACK-018, #208)
 
-`swiftui/pack.css` was one file of 2182 lines; its rules are now seven partials of this pack's alone, included
+`swiftui/pack.css` was one file of 2182 lines; its rules are now eight partials of this pack's alone, included
 after the three it shares (`apple-system`, `cupertino`, `mac-desktop`). The file keeps its header comment and its
-ten `@import` lines and nothing else. A built copy is the same bytes as before the split, in both packages.
+eleven `@import` lines and nothing else. At the split a built copy kept its bytes, in both packages.
 
 | Partial | Lines | Holds |
 |---|---|---|
@@ -54,15 +54,16 @@ ten `@import` lines and nothing else. A built copy is the same bytes as before t
 | `swiftui-containers.css` | 634 | lists, NavigationSplitView, TabView, containers, presentations, media placeholders |
 | `swiftui-mac.css` | 328 | the macOS block (desktop and wide frames): sidebar, lists, Form, controls, Table, menus, cards, toolbar |
 | `swiftui-controls.css` | 294 | greedy-view layout and the control styles of R-PACK-014 |
-| `swiftui-mac-chrome.css` | 122 | the macOS 26 window and its unified toolbar, the floating sidebars, the windowed iPad app (R-DEV-010) |
+| `swiftui-mac-chrome.css` | 125 | the macOS 26 window and its unified toolbar, the floating sidebars, the windowed iPad app (R-DEV-010) |
+| `swiftui-mac-windows.css` | 167 | macOS: push buttons, check boxes, form rows, sheets, tabs, the Table's disclosure and sorting, `Settings`, `UtilityWindow` and the file panels (R-PACK-048) |
 | `swiftui-watch.css` | 135 | watchOS (R-DEV-011.C5) |
-| `swiftui-vision-tv.css` | 212 | visionOS and tvOS (R-DEV-011.C6, C7) |
+| `swiftui-vision-tv.css` | 218 | visionOS and tvOS (R-DEV-011.C6, C7) |
 
 An include may only stand among the comments and blank lines at the top of a `pack.css` (both builds refuse
 one after the first rule, R-PACK-018.C2), so the partials cannot stand where their rules stood among rules kept in
 `pack.css`. They are in the order the rules had, and `pack.css` holds none of its own: macOS rules that stood
 between general rules (`swiftui-mac.css`, then `swiftui-controls.css`, then `swiftui-mac-chrome.css`) stay in
-that order, which is why the macOS rules are in two files. A rule added to a partial is placed by its file, so a
+that order, and `swiftui-mac-windows.css` follows them to outweigh all three. A rule added to a partial is placed by its file, so a
 rule meant to outweigh another of equal weight goes in the later file. A comment cannot be added to `pack.css`
 below its header either, as it would be copied into the built file. Each partial's selectors start with `.mkd-scope`,
 which the builds write as `.mkd-pack-swiftui`; `catalyst` extends `swiftui` at run time and reads the built file, so
@@ -145,6 +146,32 @@ one glass capsule, icon-only buttons (the label hidden when the button has an ic
 to `.automatic`: on `desktop` and `wide` frames the `.columns` rules apply to it (the selectors read
 `:is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"])`).
 
+## macOS windows, panels and controls — `shared/packs/_partials/swiftui-mac-windows.css`, `render/roles/windows` (R-PACK-048)
+
+The partial stands after `swiftui-mac-chrome.css`, since a window's tabs stand in that file's title bar. Its rules key on
+`data-device` `desktop` or `wide`, not on the chrome: a `fit` figure with `platform="macos"` has a device and no chrome.
+
+| Part | How it is drawn |
+|---|---|
+| Push button (C11) | `Button`, `PhotosPicker`, a popover's button and a `Menu`'s trigger without `data-variant`, when they stand in a content container (screen, stack, grid, form row, dialog, panel). Bars, lists and menus are not in that list, so their buttons keep their look |
+| `.link`, `.accessoryBar`, `.accessoryBarAction` | accent text; a 20-point item, grey while off and on a grey ground while on; a 20-point grey capsule |
+| `Toggle` (C11) | a 16-point check box before its label, unless `.switch` or inside a `.grouped` form |
+| `Form` rows (C11) | `Link`, `Menu`, `Button` and `NavigationLink` in the controls column, as wide as their titles; the second column is `minmax(0, max-content)` in `swiftui-controls.css`, so that a form also fits a phone |
+| `Sheet` (C11) | a card in front of the dimmed window, 16 points at least from its edges, no grabber, the actions at the bottom right |
+| `TabView` (C11) | a segmented control at the top; a window's root has it centred in the title bar's row |
+| `Settings`, `UtilityWindow` (C9) | the `card` role as `Window` draws it. `settings_title` / `settingsTitle` names the window after its open pane; the `TabView` in it is a toolbar of icons over names; the buttons a window of that kind cannot use are grey |
+| `OpenPanel`, `SavePanel` (C10) | `r_card` hands both to `file_panel` / `filePanel` (`data-panel` `open` or `save`): message, name and tags (save), browser with the favourites, accessory view, buttons. A `SavePanel` without content is the compact panel |
+| `Table` (C12) | `sortOrder: .reverse` turns the chevron and sets `aria-sort`; `_table_rows` / `tableRows` gives the rows of an expanded `DisclosureTableRow` after it with their `data-level`, by which the first cell is indented |
+
+On a `Desktop`, `mac-desktop.css` gives the four new windows the place in the stack that `Window` has.
+
+**Apple has no picture of some parts.** There was none for `UtilityWindow`, the file panels, `DisclosureTableRow`, the
+accessory bar styles or the sort chevron (2026-12-15); the table, the buttons and the forms were compared with what SwiftUI itself
+draws on macOS 27 and the windows with the Human Interface Guidelines' text. The comparison is on issue #195.
+
+Debugging: a plain button that stays blue text stands directly in a container the push button rule does not name; a control that
+differs between a `fit` figure and the desktop has a rule keyed on `data-chrome`. Tests: IT-104.
+
 ## Platforms of a pack — `shared/packs/swiftui/pack.json` (R-PACK-047, R-PACK-048)
 
 `Pack.platforms` (both registries) holds the `platforms` of `pack.json` in order, the default first; a child pack
@@ -157,10 +184,10 @@ element outside its platforms renders as before and without a diagnostic (C3).
 
 | Platform | Group | Devices, default first | Elements | Only there |
 |---|---|---|---|---|
-| `ios` | Mobile | `phone`, `phone-landscape`, `tablet`, `tablet-portrait` | 173 | 6 |
-| `macos` | Desktop, after `fluent` | `desktop`, `wide` | 188 | 25 |
+| `ios` | Mobile | `phone`, `phone-landscape`, `tablet`, `tablet-portrait` | 174 | 6 |
+| `macos` | Desktop, after `fluent` | `desktop`, `wide` | 193 | 29 |
 | `watchos` | Watch, TV and headset | `watch` | 124 | 3 |
-| `visionos` | Watch, TV and headset | `vision` | 167 | 2 |
+| `visionos` | Watch, TV and headset | `vision` | 168 | 2 |
 | `tvos` | Watch, TV and headset | `tv` | 120 | 3 |
 
 **Where availability comes from.** `python/tests/test_platforms.py` holds it as tables, read from Apple's documentation
@@ -180,6 +207,9 @@ buttons.
 
 **The shared examples.** `Platform.shared_examples` is false where `pack.json` writes `"sharedExamples": false`: `watchos`,
 `visionos` and `tvos` (R-PACK-048.C6). Only the [pack gallery](gallery.md#one-entry-per-platform) reads it, from the reference data.
+
+**The version.** `Platform.version` is what a platform imitates (`"version": "macOS 26 SDK"`), empty when `pack.json` gives
+none; the Reference (`imitated` in `gen_reference.py`) and the gallery's facts then show the pack's own.
 
 **visionOS and tvOS at `fit`.** A `fit` figure has no window whose edges the ornaments could stand at, so
 `swiftui-vision-tv.css` leaves the tab bar, the bottom toolbar and `Ornament` in the flow there (R-DEV-011.C31). Its tvOS
@@ -1694,6 +1724,11 @@ Four `pack.json` keys, read by both registries and inherited (R-PACK-002.C12 to 
 | Own rules | `UIButton` `.gray` and `.tinted`, `UIPageControl`, `UICollectionViewCell`, `UITextView`, `UIColorWell`, `NSToolbar` alone | the two button configurations keep their names (`data-variant` `gray`, `tinted`), filled with `fill-3` or the tint at 15 %, in the iPad idiom at the bordered button's sizes and in the Mac idiom at the push button's (#185); page dots, a tile, a bordered text view, the colour well's ring (a conic gradient), a bar; the fit form's tab bar back in place |
 | Tokens and icons | `fg-3`, `success`; `fork.knife`, `leaf`, `cup.and.saucer`, `birthday.cake`, `flame` | readable tertiary text (45 % black, 42 % white) and the increased-contrast green; five glyphs drawn anew; the notice extends swiftui's with Mac Catalyst and UIKit |
 
+**What it takes from SwiftUI for macOS.** The Mac idiom is drawn as `desktop`, so `swiftui-mac-windows.css` applies to it: plain
+buttons are push buttons, sheets cards, a `TabView` a segmented control, and form rows stand as on a Mac. The iPad idiom is
+`tablet` and keeps the iPadOS look. The new elements are inherited (243 in all); Catalyst has no platforms, so none is left
+out although Apple lists only `DisclosureTableRow` for it.
+
 The examples `catalyst-mac-idiom` and `catalyst-ipad-idiom` (also conformance cases) are the same recipes app, the
 second with `.userInterfaceIdiom(.pad)`; `catalyst-settings` is its settings window at `fit`.
 `python/examples/site/docs/packs/catalyst.md` shows the two idioms one after the other. Tests: IT-94.
@@ -1833,3 +1868,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.186 | 2026-12-15 | `swiftui`'s stylesheet split into seven partials, `pack.css` only their includes; the built copies are unchanged (R-PACK-018, #208) |
 | 0.3.191 | 2026-12-15 | Platforms of a pack; the five of `swiftui` and where their availability comes from (R-PACK-047, R-PACK-048, #193) |
 | 0.3.192 | 2026-12-15 | `sharedExamples` of a platform; `swiftui`: visionOS ornaments in a `fit` figure, `.columns` forms at `tv` (R-PACK-048.C6, R-DEV-011.C31, C32, #194) |
+| 0.3.193 | 2026-12-15 | `swiftui`: macOS windows, file panels, sheets, tabs, push buttons, check boxes, form rows and the Table's disclosure and sorting in `swiftui-mac-windows.css`; a platform's `version`; what `catalyst` takes of it (R-PACK-048.C3, C9 to C12, R-PACK-047.C1, #195) |

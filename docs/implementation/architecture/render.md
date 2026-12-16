@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.180
+impl_version: 0.3.193
 status: draft
 updated: 2026-12-15
 page_id: IMPL.REND
@@ -120,7 +120,8 @@ inherits, so a change to one family's markup stays in one file:
 | `roles/content.py` | `ContentRoles` | text, label, image, icon, avatar, badge, chip, link, progress, rating, placeholder, chart; `GAUGE_ARC` |
 | `roles/controls.py` | `ControlRoles` | button, fab, toggle, checkbox, radio, segmented, text field, select, radio group, slider, stepper, date picker, calendar, drop zone; `_options`, `_option_tags`, `_selected_index`, `_field`, `_wheel`, `_date_style`, `_calendar`, the picker and date constants, `_parse_date`, `_parse_time`, `_format_date` |
 | `roles/navigation.py` | `NavigationRoles` | navigation stack, split, tabs, tab, app bar, sidebar, nav item, breadcrumb, pagination, steps; `_find_mod`, `_toolbar_items`, `_PLACEMENT` |
-| `roles/containers.py` | `ContainerRoles` | card, section, list, form, list item, labeled, table, toolbar, accordion, dialog, menu, menu item, tooltip, toast, alert; `_rows`, `_tr`, `_cell`, `TOOLTIP_PLACEHOLDER`, `ACTION_DIALOGS` |
+| `roles/containers.py` | `ContainerRoles` | card, section, list, form, list item, labeled, table, toolbar, accordion, dialog, menu, menu item, tooltip, toast, alert; `_rows`, `_tr`, `_cell`, `_table_rows`, `_row_cells`, `_disclosure`, `TOOLTIP_PLACEHOLDER`, `ACTION_DIALOGS` |
+| `roles/windows.py` | `WindowRoles` | no role of its own: what `r_card` draws by element name, `file_panel` (`FILE_PANELS`, `PLACES`) and `settings_title` (R-PACK-048.C9, C10) |
 | `roles/components.py` | `ComponentRoles` | spreadsheet, sticky note, board, kanban card, code, message, tree, timeline, gantt, schedule, kbd, skeleton, swatches, canvas, media, empty state, stat, map; the cell-range, hour, code-highlighting and map helpers |
 | `roles/annotations.py` | `AnnotationRoles` | callout, pointer, marquee |
 
@@ -413,3 +414,4 @@ rounds gives back the byte. Until #162 the levels were written to four decimals 
 | 0.3.159 | 2026-12-14 | Picture filters keep the picture's tone: the spread table (`_spread`, `spread`), per-channel tile thresholds and levels written to read back exactly; `_steps`, `stepsOf`, `num` and `BAYER_URI` gone (R-PACK-031.C12, C13, #162) |
 | 0.3.180 | 2026-12-15 | Charts: the svg names its height in `--mkd-plot-h`, by which the base pack limits its growth (R-REND-012.C5); `r_schedule` marks an event under an hour `data-short` (R-PACK-008.C45, #188) |
 | 0.3.191 | 2026-12-15 | `platform`: `_resolve_platform`, the default device, a `fit` figure drawn as the platform's default form, `data-platform` (R-PACK-047.C4, #193) |
+| 0.3.193 | 2026-12-15 | `roles/windows.py`: the file panels and the Settings window's title; the Table's `sortOrder` and `DisclosureTableRow` (R-PACK-048.C9, C10, C12, #195) |

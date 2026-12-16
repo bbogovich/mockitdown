@@ -1,6 +1,6 @@
 ---
 title: Pack authoring guide
-impl_version: 0.3.169
+impl_version: 0.3.193
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKAUTH
@@ -51,7 +51,8 @@ too, so its `pack.css` holds only what it adds (R-PACK-003.C7).
 A framework that spans several systems names them in `platforms` (R-PACK-047), the default first:
 `{"macos": {"name": "Acme for macOS", "group": "Desktop", "devices": ["desktop"], "omits": ["Chip"]}}`. An element
 not on all of them lists its own in `platforms`, a variant in the element's `variantPlatforms`
-(`{"link": ["macos"]}`). A platform the gallery's shared examples do not suit writes `"sharedExamples": false`. This
+(`{"link": ["macos"]}`). A platform the gallery's shared examples do not suit writes `"sharedExamples": false`,
+and one that imitates a version of its own names it in `version` (`"macOS 26 SDK"`; absent: the pack's). This
 decides only what each platform's Reference page and gallery entry show: every element still renders
 everywhere. A child pack does not inherit platforms. Rules of `pack.css` keyed on a chrome kind also need the
 frame's `data-platform`, since a `fit` sample has no chrome.
@@ -209,3 +210,4 @@ The trademark lists of `test_pack_registry.py` are separate on purpose: each log
 | 0.3.169 | 2026-12-15 | `formIdioms` and an idiom drawn at the device's own form (#176) |
 | 0.3.191 | 2026-12-15 | `platforms`, an element's `platforms` and `variantPlatforms`, `PLATFORM_AFTER` (R-PACK-047, #193) |
 | 0.3.192 | 2026-12-15 | A platform's `sharedExamples` (R-PACK-047, #194) |
+| 0.3.193 | 2026-12-15 | A platform's `version` (R-PACK-047.C1, #195) |

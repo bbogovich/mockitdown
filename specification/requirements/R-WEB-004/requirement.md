@@ -2,12 +2,12 @@
 id: R-WEB-004
 title: Pack gallery test page
 status: active
-version: 0.26.14
-rev: 22
+version: 0.26.15
+rev: 23
 page: WEB.2
 slot: reqs
 order: 2
-hash: 160dc528579b
+hash: 4c1253268e26
 source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18, SRC-22, SRC-23]
 realizes: [F-18]
 requires: [R-WEB-002, R-WEB-003, R-REPO-003]
@@ -29,7 +29,7 @@ C12: An unknown or missing `#pack=` fragment MUST select the first entry of the 
 C13: Each element card MUST show its sample and its variants sample at their natural `fit` size (R-DEV-008.C1); a mockup wider than its card MUST scroll horizontally within the card rather than be squeezed or scaled.
 C14: An entry of `shared/patterns/index.json` MAY carry `packs` (pack ids; the pattern is shown only for those packs and MAY import their module), `device`, `chrome`, `menubar`, `app` and `windowed`, passed to the `mockitdown-mockup` as the attributes of the same name (R-WEB-002.C3); for `swiftui` the gallery MUST show at least, on its iOS and iPadOS entry, an iPhone app (TabView with a NavigationStack list and detail) and an iPad app (three-column NavigationSplitView) and, on its macOS entry, a Mac app (NavigationSplitView with toolbar, `.commands` and `menubar` naming an open menu).
 C15: The browser tests MUST fail, for any pack, when two captioned variant cells of an element card intersect, when a `fit` frame is narrower than its content's scroll width, or when a presentation surface of an element sample is smaller than 200 × 80 points (a toast: than its text).
-C16: The main area MUST show the selected pack's facts, on a platform's entry the platform's name, id, device forms, default device with its chrome, and group, above two tabs, Elements and Examples, with exactly one tab's content shown; Elements (the element cards and the name filter) MUST be the default.
+C16: The main area MUST show the selected pack's facts, on a platform's entry the platform's name, id, version (the SDK it imitates), device forms, default device with its chrome, and group, above two tabs, Elements and Examples, with exactly one tab's content shown; Elements (the element cards and the name filter) MUST be the default.
 C17: The selected tab MUST be reflected in the fragment as `#pack=<id>&tab=elements|examples`, after `platform=<id>` for a pack with platforms, kept when another entry is selected, and restored on reload; an unknown tab MUST select Elements.
 C18: `window.packGallery` MUST also offer `tab(name)`, which selects a tab and resolves when its content is shown; `renderAll()` MUST render both tabs' mockups.
 C19: `shared/patterns/` MUST hold, in addition to the six patterns of C3, at least these complex layouts in the core vocabulary: a three-pane mail client (folder sidebar, message list, reading pane), an admin console (sidebar navigation, header with search and avatar, KPI cards, chart and table), a kanban board (columns of cards), a chat application (conversation list, message thread with bubbles, composer), a product page (gallery, details, options, purchase panel, reviews) and a calendar or scheduler (week grid with events and a side panel).

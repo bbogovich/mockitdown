@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.14
+spec_version: 0.26.15
 status: draft
 updated: 2026-12-15
 page_id: REND.2
@@ -339,7 +339,7 @@ Python and TypeScript: render `Alert`, `Dialog`, `Sheet`, `Popover`, `Toast`, `T
 
 **R-DEV-008.TC-2 — Sheet and tooltip at fit**
 
-Browser test: a lone `Sheet` at `fit` is ≥ 240 points tall with a grabber and ≥ 48 points of scrim above; a lone `Tooltip` shows anchor and bubble, the bubble's box not clipped by the frame and the arrow on the anchor's side.
+Browser test: a lone `Sheet` at `fit` is ≥ 240 points tall with a grabber and ≥ 48 points of scrim above, and the Mac's sheet of `swiftui` and `catalyst` a card without a grabber with ≥ 16 points of scrim on every side (`geometry.mjs`, `swiftui-mac.spec.mjs`); a lone `Tooltip` shows anchor and bubble, the bubble's box not clipped by the frame and the arrow on the anchor's side.
 
 **Realizes.** F-8, F-10
 
@@ -348,12 +348,12 @@ Browser test: a lone `Sheet` at `fit` is ≥ 240 points tall with a grabber and 
 | C1 | At device `fit`, the frame MUST take the max-content width and height of its content and MUST NOT be squeezed or scaled by a narrower host; the figure cell MUST then scroll horizontally (`overflow-x: auto`). |
 | C2 | At device `fit`, a presentation layer (`alert`, `action-sheet`, `dialog`, `sheet`, `popover`, `inspector`, `cover`, `toast`, `tooltip`) MUST contribute to the frame's size, so that the frame is at least the presented surface plus the layer's padding, and its scrim MUST cover the whole frame. |
 | C3 | An element whose role presents a surface (dialog, alert, sheet, popover, toast, tooltip), written on its own rather than as a presentation modifier, MUST render the same surface as its presented form, with title, content and actions. |
-| C4 | At device `fit`, a sheet MUST be drawn at least 240 points tall with its grabber, its content, and a band of dimmed backdrop at least 48 points tall above it. |
+| C4 | At device `fit`, a sheet MUST be drawn at least 240 points tall with its grabber, its content, and a band of dimmed backdrop at least 48 points tall above it, except the Mac's sheet (`swiftui` and `catalyst` drawn at `desktop` or `wide`), which is a card without a grabber, as tall as its content, with dimmed backdrop on every side. |
 | C5 | A tooltip MUST render its anchor (the element's content, or a placeholder button when it has none) with the tooltip bubble beside it, the bubble's arrow pointing at the anchor, neither clipped by the frame. |
 | C6 | A toast MUST be drawn at least as wide as its text's natural width (up to the frame's width) and at least one line tall. |
 | C7 | At device `fit`, an open menu or picker written directly in the screen or in a vertical stack MUST lay out its popup in flow, so that the frame holds it. |
 | C8 | At device `fit`, a dialog surface MUST be at least 240 points wide and 80 points tall. |
-| C9 | At device `fit`, a sheet MUST reach the frame's sides and bottom. |
+| C9 | At device `fit`, a sheet MUST reach the frame's sides and bottom, the Mac's card (C4) excepted. |
 | C10 | A toast in a pack that sets no toast width MUST be drawn at its text's natural width; a pack MAY keep its framework's minimum or fixed toast width. |
 | V1 | In every shipped pack whose `Alert` presents a dialog (a pack's own `Alert` that is its framework's inline banner, as in antd, bootstrap, mui and shadcn, is an `alert` role and exempt), `Alert("Title") { Text("Content"); Button("Action") }` at `fit` renders a dialog at least 200 × 80 points containing the title and the action; a `fit` HStack of eight `Toggle("Label")` in a 300-pixel host keeps its natural width and the host scrolls. |
 
@@ -454,6 +454,8 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 4. C12: `MacWindowTests.split_column_toolbar_items_in_its_header` and conformance `chrome-split-toolbar`.
 
+5. C17: `typescript/tests/browser/swiftui-mac.spec.mjs`, the tabs of a window at `desktop` and `wide`.
+
 **R-DEV-010.TC-M1 — Visual comparison with Apple's platforms**
 
 TC-M: compare phone, tablet and desktop renders with iOS 26, iPadOS 26 and macOS 26 screenshots from Apple's Human Interface Guidelines.
@@ -466,7 +468,7 @@ TC-M: compare phone, tablet and desktop renders with iOS 26, iPadOS 26 and macOS
 | C2 | macOS 26 chrome MUST draw a window with rounded corners (`--mkd-window-radius`, 16 points), a shadow, and traffic lights 12 points in diameter; when the root view has a toolbar or navigation title, the title bar MUST be unified with it — title leading after the traffic lights, toolbar items trailing as Liquid Glass capsules — otherwise a centred title. |
 | C3 | With `macos` chrome, a `NavigationSplitView`'s sidebar MUST be drawn as the macOS 26 floating sidebar (an inset rounded translucent panel running under the title bar, the traffic lights over it) with a sidebar toggle button in the toolbar. |
 | C4 | The render option `windowed` (fence attribute `windowed`, CLI `--windowed`, `mockitdown-mockup` attribute `windowed`, `@Screen(windowed:)`) with `ipados` chrome MUST draw an iPadOS 26 app window — rounded corners, traffic lights at its top leading corner — over a wallpaper (`--mkd-wallpaper`), inset from the frame, the status bar and home indicator drawn over the wallpaper. |
-| C5 | The `swiftui` pack SHOULD adapt shared elements to the form: `NavigationSplitView` collapses to its sidebar in a `NavigationStack` on a phone; `TabView(.sidebarAdaptable)` shows a sidebar on tablet and desktop; `Form` (automatic) uses the grouped style on phone and tablet and the columns style on desktop. |
+| C5 | The `swiftui` pack SHOULD adapt shared elements to the form: `NavigationSplitView` collapses to its sidebar in a `NavigationStack` on a phone; `TabView(.sidebarAdaptable)` shows a sidebar on tablet and desktop; any other `TabView` but a `.page` one is a segmented control at the top on desktop and wide; `Form` (automatic) uses the grouped style on phone and tablet and the columns style on desktop. |
 | C6 | With `ipados` chrome, a `NavigationSplitView`'s sidebar MUST be drawn as the iPadOS 26 floating sidebar: an inset, rounded Liquid Glass panel over the detail's background, with the sidebar's title and rows inside it and a sidebar toggle button in the toolbar. |
 | C7 | The title bar MUST be unified with the root's own toolbar row — the traffic lights drawn over its leading end — when the root view is a `NavigationStack` whose content has a `.navigationTitle` or `.toolbar`, a `NavigationSplitView`, or a `.sidebarAdaptable` `TabView`. |
 | C8 | With `macos` or `ipados` chrome, a toolbar button that has an icon MUST show only its icon. |
@@ -478,6 +480,7 @@ TC-M: compare phone, tablet and desktop renders with iOS 26, iPadOS 26 and macOS
 | C14 | With `macos` or `ipados` chrome, adjacent toolbar buttons MUST share one Liquid Glass capsule. |
 | C15 | With `macos` chrome, the sidebar's own navigation title MUST be drawn leading in the toolbar row beside the sidebar when no other column has a title, and not inside the sidebar. |
 | C16 | With `macos` chrome, the titles of the columns after the sidebar MUST be drawn leading in the toolbar row. |
+| C17 | With `macos` chrome, when the root view is a `TabView` drawn as a segmented control (C5), the title bar MUST be 52 points tall with the title leading after the traffic lights and the tabs centred in the same row. |
 | V1 | The same `NavigationSplitView` source renders with an iOS status bar at `phone`, an iPadOS status bar at `tablet` and a macOS window with a floating sidebar at `desktop`. |
 
 ---
@@ -785,6 +788,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |
@@ -814,6 +818,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |

@@ -2,9 +2,9 @@
 requirement: R-PACK-014
 title: SwiftUI control styles
 status: implemented
-version: 0.26.3
+version: 0.26.15
 date: 2026-12-15
-issue: 189
+issue: 195
 ---
 
 # R-PACK-014 — SwiftUI control styles
@@ -13,6 +13,7 @@ issue: 189
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.15 | 2026-12-15 | implemented | #195 | C3, C7, C17: the Mac's push buttons, check boxes and form rows at desktop and wide, the styles .link, .accessoryBar and .accessoryBarAction, and a .columns form within a phone's screen; _partials/swiftui-mac-windows.css and swiftui-controls.css; IT-104 (#195) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.26.3 | 2026-12-15 | implemented | #189 | C17: swiftui pack.css sizes a form row's button to its title on desktop and wide and puts it in the controls column of the columns form; a section's body there keeps the column gap; catalyst's Mac idiom inherits it; browser test in both fonts (#189) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.26.2 | 2026-12-15 | implemented | #183 | C15: the iPad example's stepper clear of its card's padding (Nutrition card 180 wide), the stepper in a narrow card tested on its own; the stepper's rules unchanged (#183) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.25.5 | 2026-12-14 | implemented | #159 | swiftui pack.css: a stepper in a card and a card's title reach up to --sw-card-spill into the padding, then the spaces beside the stepper's value give way and the title ends in an ellipsis; browser test in both fonts (C15, C16) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

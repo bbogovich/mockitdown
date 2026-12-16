@@ -2,13 +2,13 @@
 id: M-PACK-1
 title: Pack
 status: active
-version: 0.26.14
-rev: 3
+version: 0.26.15
+rev: 4
 page: MODEL.1
 slot: entities
 order: 6
 level: entity
-hash: 483321e78cc5
+hash: ab024c806f50
 refs: [M-PACK-2, R-DEV-011, R-PACK-002, R-PACK-008, R-PACK-010, R-PACK-011, R-PACK-031, R-PACK-047]
 ---
 
@@ -37,7 +37,7 @@ F22: form_variants: dict — device form → element → variant as written → 
 F23: variant_names: dict — element → variant as written → variant drawn, a child's entry replacing its parent's (`variantNames`, R-PACK-002.C13)
 F24: idioms: dict — idiom → the device form a screen in it is drawn as; idiom: str — the default idiom; form_idioms: dict — device form → the idiom drawn there; all three inherited (R-PACK-002.C12)
 F25: window_toolbar: str — the element that, first in a screen, gives the macOS title bar its toolbar row, inherited (R-PACK-002.C14)
-F26: platforms: list — the platforms the pack is presented for, the default first: id, name, group, devices (the default first) and the inherited elements left out (`omits`), and whether the gallery offers the shared examples on it (`shared_examples`, true unless `sharedExamples` is false); not inherited (R-PACK-047.C1, C2)
+F26: platforms: list — the platforms the pack is presented for, the default first: id, name, group, devices (the default first) and the inherited elements left out (`omits`), what the pack imitates on it (`version`, empty for the pack's own), and whether the gallery offers the shared examples on it (`shared_examples`, true unless `sharedExamples` is false); not inherited (R-PACK-047.C1, C2)
 R1: parent: → M-PACK-1 (0..1) — inheritance
 R2: elements: → M-PACK-2 (0..*) — element definitions
 I1: The lineage MUST be acyclic and end at a pack with no parent.

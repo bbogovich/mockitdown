@@ -1,7 +1,7 @@
 ---
 id: TC-3
 title: Window chrome of SwiftUI per form
-verifies: [C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, C16]
+verifies: [C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, C16, C17]
 ---
 
 Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
@@ -13,3 +13,5 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 3. C10: `WindowedTests.windowed_needs_ipados_chrome` and `title_bar_modes_only_with_macos_chrome` of `python/tests/test_swiftui_chrome.py`, the same in `typescript/tests/unit/render.test.ts`.
 
 4. C12: `MacWindowTests.split_column_toolbar_items_in_its_header` and conformance `chrome-split-toolbar`.
+
+5. C17: `typescript/tests/browser/swiftui-mac.spec.mjs`, the tabs of a window at `desktop` and `wide`.

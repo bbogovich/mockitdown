@@ -2,9 +2,9 @@
 requirement: R-WEB-004
 title: Pack gallery test page
 status: implemented
-version: 0.26.14
+version: 0.26.15
 date: 2026-12-15
-issue: 194
+issue: 195
 ---
 
 # R-WEB-004 — Pack gallery test page
@@ -13,6 +13,7 @@ issue: 194
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.15 | 2026-12-15 | implemented | #195 | C16: the facts of an entry name the platform's own version (pages/packs.js) (#195) | [The pack gallery](../narrative/architecture/gallery.md) |
 | 0.26.14 | 2026-12-15 | implemented | #194 | Entries in place of packs: buildNav() from the groups' entries, elements, variants, facts, examples and snippet of the selected platform, platform in the address; the every-pack tests run per entry (#194) | [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.17.3 | 2026-11-28 | implemented | #107 | at the corrected version 0.17.3 (#107) | [The pack gallery](../narrative/architecture/gallery.md) |
 | 0.17.2 | 2026-11-28 | implemented | #107 | gallery facts show the pack's trademarks notice as p.trademarks (C35) (#107) | [The pack gallery](../narrative/architecture/gallery.md) |

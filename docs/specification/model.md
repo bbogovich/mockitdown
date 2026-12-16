@@ -1,6 +1,6 @@
 ---
 title: "Model"
-spec_version: 0.26.14
+spec_version: 0.26.15
 status: draft
 updated: 2026-12-15
 page_id: MODEL.1
@@ -312,7 +312,7 @@ A loaded design pack.
 | F23 | variant_names: dict — element → variant as written → variant drawn, a child's entry replacing its parent's (`variantNames`, R-PACK-002.C13) |
 | F24 | idioms: dict — idiom → the device form a screen in it is drawn as; idiom: str — the default idiom; form_idioms: dict — device form → the idiom drawn there; all three inherited (R-PACK-002.C12) |
 | F25 | window_toolbar: str — the element that, first in a screen, gives the macOS title bar its toolbar row, inherited (R-PACK-002.C14) |
-| F26 | platforms: list — the platforms the pack is presented for, the default first: id, name, group, devices (the default first) and the inherited elements left out (`omits`), and whether the gallery offers the shared examples on it (`shared_examples`, true unless `sharedExamples` is false); not inherited (R-PACK-047.C1, C2) |
+| F26 | platforms: list — the platforms the pack is presented for, the default first: id, name, group, devices (the default first) and the inherited elements left out (`omits`), what the pack imitates on it (`version`, empty for the pack's own), and whether the gallery offers the shared examples on it (`shared_examples`, true unless `sharedExamples` is false); not inherited (R-PACK-047.C1, C2) |
 | R1 | parent: → M-PACK-1 (0..1) — inheritance |
 | R2 | elements: → M-PACK-2 (0..*) — element definitions |
 | I1 | The lineage MUST be acyclic and end at a pack with no parent. |
@@ -515,6 +515,7 @@ A minimal change to a mockup's code, returned by the edit API (R-EDIT-002) and c
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
@@ -527,6 +528,7 @@ A minimal change to a mockup's code, returned by the edit API (R-EDIT-002) and c
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.10.0 | 2026-11-26 | New M-EDIT-3: TextEdit; New M-EDIT-2: DesignMockup; element rules and types overrides: F7, F8 (ING-1); New M-EDIT-1: DesignDocument; node and derived ordinals: F11, F12 (ING-1); render option edit: F22 (ING-1) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.24.6 | 2026-12-14 | New M-PACK-4: ColourRecipe |
