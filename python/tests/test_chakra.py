@@ -3,22 +3,18 @@ the clauses and from Chakra's published default theme (`@chakra-ui/react` 3, SRC
 files they were copied from.
 """
 
-import hashlib
-import importlib.util
 import json
 import re
 import unittest
-from urllib.parse import unquote_to_bytes
 
 from tests.helpers import ROOT
 from tests.own_colours import pack_colours
 from tests.retro_helpers import SHARED, RetroPackChecks, _pack_json, _patterns_for
-from mockitdown import RenderOptions, render, stylesheet
+from tests.web_pack_helpers import IconPackChecks, WebPackChecks
+from mockitdown import RenderOptions, render
 
 PACK = "chakra"
 FOLDER = SHARED / "packs" / PACK
-ICONS = FOLDER / "icons"
-OWN_PREFIX = "chakra:"
 PALETTES = ("gray", "red", "orange", "yellow", "green", "teal", "blue", "cyan", "purple", "pink")
 BUTTON_VARIANTS = ("solid", "subtle", "surface", "outline", "ghost", "plain")
 SIZES = ("2xs", "xs", "sm", "md", "lg", "xl", "2xl")
@@ -69,10 +65,13 @@ def _modes():
     yield "dark", {**tokens["light"], **tokens["dark"]}
 
 
-class ChakraPackTests(RetroPackChecks, unittest.TestCase):
+class ChakraPackTests(WebPackChecks, RetroPackChecks, unittest.TestCase):
     """R-PACK-044 TC-1 step 1 (C1 to C4, C6, C8, C9) and step 2 (its place, page and roadmap)."""
 
     PACK = PACK
+    AFTER = "fluent-web"
+    PARTIAL = "lucide-icons"
+    CASE = "chakra-dashboard"
     SAMPLED = ("ButtonGroup", "InputGroup", "Field", "Fieldset", "PinInput", "PasswordInput", "Combobox", "CheckboxCard",
                "RadioCard", "FileUpload", "ColorPicker", "TagsInput", "DataList", "Dialog",
                "Drawer", "Popover", "HoverCard", "EmptyState", "ProgressCircle", "Blockquote")
@@ -96,14 +95,6 @@ class ChakraPackTests(RetroPackChecks, unittest.TestCase):
         self.assertEqual(p["modules"], ["Chakra", "ChakraUI", "ChakraReact"])
         self.assertEqual(p["device"], "desktop")
         self.assertEqual((p["chrome"]["desktop"], p["chrome"]["phone"]), ("browser", "ios"))
-
-    def test_listed_in_the_web_group(self):  # C1, R-PACK-008.TC-1
-        spec = importlib.util.spec_from_file_location("pack_groups", ROOT / "tools" / "pack_groups.py")
-        groups = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(groups)
-        web = list(groups.WEB)
-        self.assertEqual(web.count(PACK), 1)
-        self.assertEqual(web[web.index("fluent-web") + 1], PACK)
 
     def test_theme(self):  # C3: the values of Chakra's default theme
         light, dark = (v for _, v in _modes())
@@ -193,17 +184,6 @@ class ChakraPackTests(RetroPackChecks, unittest.TestCase):
         for text in (self.css, json.dumps(self.pack)):
             self.assertNotRegex(text, r"(?i)logo\"|-logo\b(?!--icon)")
 
-    def test_partials(self):  # C8
-        self.assertIn('@import "../_partials/lucide-icons.css";', self.css)
-
-    def test_conformance_case(self):  # C9
-        index = json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))
-        self.assertTrue(any(c["name"] == "chakra-dashboard" for c in index["cases"]))
-        options = json.loads((SHARED / "conformance" / "chakra-dashboard.json").read_text(encoding="utf-8"))
-        self.assertEqual(options, {"pack": PACK, "device": "desktop", "chrome": "browser"})
-        body = (SHARED / "patterns" / "chakra-dashboard.mockitdown").read_text(encoding="utf-8").strip()
-        self.assertIn(body, (SHARED / "conformance" / "chakra-dashboard.mockitdown").read_text(encoding="utf-8"))
-
     def test_own_examples(self):  # C7, TC-2: the pack's own examples, the dashboard first
         self.assertEqual([(e["id"], e["packs"], e["device"], e["chrome"]) for e in _patterns_for(PACK)],
                          [(f"chakra-{name}", [PACK], "desktop", "browser") for name in ("dashboard", "checkout", "settings")])
@@ -258,67 +238,25 @@ class ChakraPackTests(RetroPackChecks, unittest.TestCase):
         self.assertNotIn("Chakra", roadmap)
 
 
-class ChakraIconTests(unittest.TestCase):
+class ChakraIconTests(IconPackChecks, unittest.TestCase):
     """R-PACK-044 TC-1 step 1 (C5): Lucide icons, copied unchanged with their licence."""
 
-    @classmethod
-    def setUpClass(cls):
-        cls.sources = json.loads((ICONS / "SOURCES.json").read_text(encoding="utf-8"))
-        cls.pack = _pack_json(PACK)
+    PACK = PACK
+    SOURCE_PACKAGE, SOURCE_LICENCE = "lucide-static", "ISC"
+    SOURCE_URL = "https://registry.npmjs.org/lucide-static/-/"
+    TOOL = "gen_lucide_icons"
+    LICENCE_NEEDLES = ("lucide-static", "ISC License", "Lucide Icons and Contributors", "Cole Bemis", "The MIT License",
+                       "Permission to use, copy, modify, and/or distribute this software", "unmodified")
+    STYLESHEET_NEEDLES = ("Lucide Icons and Contributors", "ISC License", "Cole Bemis", "unmodified")
+    CORE_MISSING = frozenset({"apple.logo", "star.fill", "heart.fill", "circle.fill"})  # the filled ones, which Lucide has not
+    STRIP_LEADING_COMMENT = True
+    NAMES = {"search": "search.svg", "settings": "settings.svg", "gear": "settings.svg", "x": "x.svg",
+             "layout-dashboard": "layout-dashboard.svg", "rocket": "rocket.svg", "users": "users.svg",
+             "triangle-alert": "triangle-alert.svg", "trash": "trash-2.svg"}  # Lucide's names and the core names
 
-    def test_every_file_is_the_original(self):
-        files = {p.name for p in ICONS.iterdir() if p.is_file()}
-        self.assertEqual(files - {"LICENSE.md", "SOURCES.json"}, set(self.sources["files"]))
-        for name, entry in self.sources["files"].items():
-            with self.subTest(icon=name):
-                data = (ICONS / name).read_bytes()
-                self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"])
-                self.assertEqual(entry["source"], "package/icons/" + name)
-                self.assertTrue(data.startswith(b"<!-- @license lucide-static v1.91.0 - ISC -->"))
-        self.assertEqual((self.sources["package"], self.sources["licence"]), ("lucide-static", "ISC"))
-        self.assertTrue(self.sources["url"].startswith("https://registry.npmjs.org/lucide-static/-/"))
-
-    def test_files_hold_shapes_only(self):  # nothing that runs or fetches
-        for name in self.sources["files"]:
-            text = re.sub(r"^<!--[^>]*-->", "", (ICONS / name).read_text(encoding="utf-8"))
-            self.assertNotRegex(text, r"(?i)<(script|style|image|use|foreignObject|a)\b|\bon\w+\s*=|href|url\(|<!", name)
-
-    def test_licence_beside_them(self):
-        text = " ".join((ICONS / "LICENSE.md").read_text(encoding="utf-8").split())
-        for needle in ("lucide-static", "ISC License", "Lucide Icons and Contributors", "Cole Bemis", "The MIT License",
-                       "Permission to use, copy, modify, and/or distribute this software", "unmodified"):
-            self.assertIn(needle, text)
-        css = stylesheet([PACK])  # the rendered page carries the attribution too
-        for needle in ("Lucide Icons and Contributors", "ISC License", "Cole Bemis", "unmodified"):
-            self.assertIn(needle, css)
-
-    def test_stylesheet_holds_the_same_bytes(self):
-        spec = importlib.util.spec_from_file_location("gen_lucide_icons", ROOT / "tools" / "gen_lucide_icons.py")
-        tool = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(tool)
-        self.assertEqual(tool.PARTIAL.read_text(encoding="utf-8"), tool.partial())
-        uris = re.findall(r'url\("data:image/svg\+xml,([^"]*)"\)', tool.partial())
-        self.assertEqual({unquote_to_bytes(u) for u in uris}, {(ICONS / n).read_bytes() for n in self.sources["files"]})
-
-    def test_core_vocabulary(self):  # every core icon but the filled ones, which Lucide has not, and the Apple logo
-        core = set(json.loads((SHARED / "icons" / "icons.json").read_text(encoding="utf-8"))["glyphs"])
-        drawn = {icon for entry in self.sources["files"].values() for icon in entry["draws"]}
-        self.assertEqual(core - drawn, {"apple.logo", "star.fill", "heart.fill", "circle.fill"})
-        own = {d[len(OWN_PREFIX):] for d in drawn if d.startswith(OWN_PREFIX)}
-        self.assertEqual(own, set(self.pack["glyphs"]))
-
-    def test_names_resolve(self):  # Lucide's names and the core names reach the same files
-        drawn = {icon: name for name, entry in self.sources["files"].items() for icon in entry["draws"]}
-        for icon, file in {"search": "search.svg", "settings": "settings.svg", "gear": "settings.svg", "x": "x.svg",
-                           "layout-dashboard": "layout-dashboard.svg", "rocket": "rocket.svg", "users": "users.svg",
-                           "triangle-alert": "triangle-alert.svg", "trash": "trash-2.svg"}.items():
-            with self.subTest(icon=icon):
-                res = render(f'Icon("{icon}")', RenderOptions(pack=PACK, device="fit"))
-                self.assertEqual([str(d) for d in res.diagnostics], [])
-                self.assertEqual(drawn.get(re.search(r'data-icon="([^"]*)"', res.html)[1]), file)
-
-    def test_nothing_fetched(self):  # ADR-16.D4: every drawing is inline
-        self.assertEqual(re.findall(r'url\((?!"data:)', stylesheet([PACK])), [])
+    def check_file(self, name, entry, data):
+        self.assertEqual(entry["source"], "package/icons/" + name)
+        self.assertTrue(data.startswith(b"<!-- @license lucide-static v1.91.0 - ISC -->"))
 
 
 if __name__ == "__main__":

@@ -3,22 +3,17 @@ from the clauses and from Fluent UI's published themes (`@fluentui/tokens`, SRC-
 the files they were copied from.
 """
 
-import hashlib
-import importlib.util
-import json
 import re
 import unittest
-from urllib.parse import unquote_to_bytes
 
 from tests.helpers import ROOT
 from tests.own_colours import pack_colours
 from tests.retro_helpers import SHARED, RetroPackChecks, _pack_json, _patterns_for
-from mockitdown import RenderOptions, render, stylesheet
+from tests.web_pack_helpers import IconPackChecks, WebPackChecks
+from mockitdown import RenderOptions, render
 
 PACK = "fluent-web"
 FOLDER = SHARED / "packs" / PACK
-ICONS = FOLDER / "icons"
-OWN_PREFIX = "fluent-web:"
 #: C7: the pack's own examples in the gallery's order, and what each must show.
 OWN_EXAMPLES = {
     "fluent-web-teams-tab": ("TeamsShell(", "ChannelHeader(", "TabList(", "DataGrid(", "Persona(", ".theme(.teams)"),
@@ -83,10 +78,13 @@ def _themes():
         yield appearance, "teams", {**values, **{k[len("teams-"):]: v for k, v in values.items() if k.startswith("teams-")}}
 
 
-class FluentWebPackTests(RetroPackChecks, unittest.TestCase):
+class FluentWebPackTests(WebPackChecks, RetroPackChecks, unittest.TestCase):
     """R-PACK-042 TC-1 step 1 (C1 to C4, C6, C8, C9) and step 2 (its place, page and roadmap)."""
 
     PACK = PACK
+    AFTER = "atlassian"
+    PARTIAL = "fluent-web-icons"
+    CASE = "fluent-web-teams-tab"
     SAMPLED = ("CompoundButton", "SplitButton", "Field", "TagPicker", "Persona", "PresenceBadge", "DataGrid", "Dialog",
                "TeachingPopover", "MessageBar", "Toast", "Carousel", "TeamsShell", "OfficeShell", "TaskPane")
     EXAMPLE_NEEDLES = ("TeamsShell(", "RailItem(", 'ChannelHeader("Crossings"', "TabList(", 'Tab("Crossing tracker")',
@@ -108,14 +106,6 @@ class FluentWebPackTests(RetroPackChecks, unittest.TestCase):
         self.assertEqual(p["device"], "desktop")
         self.assertEqual((p["chrome"]["desktop"], p["chrome"]["phone"]), ("browser", "ios"))
         self.assertNotIn("extends", p)  # extends base, not fluent
-
-    def test_listed_in_the_web_group(self):  # C1, R-PACK-008.TC-1
-        spec = importlib.util.spec_from_file_location("pack_groups", ROOT / "tools" / "pack_groups.py")
-        groups = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(groups)
-        web = list(groups.WEB)
-        self.assertEqual(web.count(PACK), 1)
-        self.assertEqual(web[web.index("atlassian") + 1], PACK)
 
     def test_web_themes(self):  # C3: the values of webLightTheme and webDarkTheme
         light, dark = (v for a, t, v in _themes() if t == "web")
@@ -199,17 +189,6 @@ class FluentWebPackTests(RetroPackChecks, unittest.TestCase):
                                    r'[^}]*height: 3px;[^}]*background: var\(--mkd-compound\)')
         self.assertRegex(self.css, r'\.mkd-button,[^{]*\{[^}]*height: var\(--mkd-control-h\)')
 
-    def test_partials(self):  # C8: the icon masks come from a partial
-        self.assertIn('@import "../_partials/fluent-web-icons.css";', self.css)
-
-    def test_conformance_case(self):  # C9
-        index = json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))
-        self.assertTrue(any(c["name"] == "fluent-web-teams-tab" for c in index["cases"]))
-        options = json.loads((SHARED / "conformance" / "fluent-web-teams-tab.json").read_text(encoding="utf-8"))
-        self.assertEqual(options, {"pack": PACK, "device": "desktop", "chrome": "browser"})
-        body = (SHARED / "patterns" / "fluent-web-teams-tab.mockitdown").read_text(encoding="utf-8").strip()
-        self.assertIn(body, (SHARED / "conformance" / "fluent-web-teams-tab.mockitdown").read_text(encoding="utf-8"))
-
     def test_own_example(self):  # C7: the Teams tab first, the pack's own
         entry = _patterns_for(PACK)[0]
         self.assertEqual((entry["id"], entry["packs"], entry["device"], entry["chrome"]),
@@ -252,67 +231,24 @@ class FluentWebPackTests(RetroPackChecks, unittest.TestCase):
         self.assertNotIn("fluent-web", (site / "docs" / "roadmap.md").read_text(encoding="utf-8"))
 
 
-class FluentWebIconTests(unittest.TestCase):
+class FluentWebIconTests(IconPackChecks, unittest.TestCase):
     """R-PACK-042 TC-1 step 1 (C5): Fluent System Icons, copied unchanged with their licence."""
 
-    @classmethod
-    def setUpClass(cls):
-        cls.sources = json.loads((ICONS / "SOURCES.json").read_text(encoding="utf-8"))
-        cls.pack = _pack_json(PACK)
+    PACK = PACK
+    SOURCE_PACKAGE, SOURCE_LICENCE = "@fluentui/svg-icons", "MIT"
+    SOURCE_URL = "https://registry.npmjs.org/@fluentui/svg-icons/-/"
+    TOOL = "gen_fluent_web_icons"
+    LICENCE_NEEDLES = ("Fluent System Icons", "@fluentui/svg-icons", "MIT License", "Copyright (c) 2020 Microsoft Corporation",
+                       "Permission is hereby granted, free of charge", "unmodified")
+    STYLESHEET_NEEDLES = ("Fluent System Icons", "Microsoft Corporation", "MIT License", "unmodified")
+    CORE_MISSING = frozenset({"apple.logo"})  # Fluent has no icon for it
+    NAMES = {"search": "search_20_regular.svg", "add": "add_20_regular.svg", "dismiss": "dismiss_20_regular.svg",
+             "settings": "settings_20_regular.svg", "people_team": "people_team_20_regular.svg",
+             "chat_filled": "chat_20_filled.svg"}  # Fluent's names and the core names
 
-    def test_every_file_is_the_original(self):
-        files = {p.name for p in ICONS.iterdir() if p.is_file()}
-        self.assertEqual(files - {"LICENSE.md", "SOURCES.json"}, set(self.sources["files"]))
-        for name, entry in self.sources["files"].items():
-            with self.subTest(icon=name):
-                self.assertEqual(hashlib.sha256((ICONS / name).read_bytes()).hexdigest(), entry["sha256"])
-                self.assertEqual(entry["source"], "package/icons/" + name)
-                self.assertRegex(name, r"^[a-z0-9_]+_20_(regular|filled)\.svg$")
-        self.assertEqual((self.sources["package"], self.sources["licence"]), ("@fluentui/svg-icons", "MIT"))
-        self.assertTrue(self.sources["url"].startswith("https://registry.npmjs.org/@fluentui/svg-icons/-/"))
-
-    def test_files_hold_shapes_only(self):  # nothing that runs or fetches
-        for name in self.sources["files"]:
-            text = (ICONS / name).read_text(encoding="utf-8")
-            self.assertNotRegex(text, r"(?i)<(script|style|image|use|foreignObject|a)\b|\bon\w+\s*=|href|url\(|<!", name)
-
-    def test_licence_beside_them(self):
-        text = " ".join((ICONS / "LICENSE.md").read_text(encoding="utf-8").split())
-        for needle in ("Fluent System Icons", "@fluentui/svg-icons", "MIT License", "Copyright (c) 2020 Microsoft Corporation",
-                       "Permission is hereby granted, free of charge", "unmodified"):
-            self.assertIn(needle, text)
-        css = stylesheet([PACK])  # the rendered page carries the attribution too
-        for needle in ("Fluent System Icons", "Microsoft Corporation", "MIT License", "unmodified"):
-            self.assertIn(needle, css)
-
-    def test_stylesheet_holds_the_same_bytes(self):
-        spec = importlib.util.spec_from_file_location("gen_fluent_web_icons", ROOT / "tools" / "gen_fluent_web_icons.py")
-        tool = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(tool)
-        self.assertEqual(tool.PARTIAL.read_text(encoding="utf-8"), tool.partial())
-        uris = re.findall(r'url\("data:image/svg\+xml,([^"]*)"\)', tool.partial())
-        files = {(ICONS / n).read_bytes() for n in self.sources["files"]}
-        self.assertEqual({unquote_to_bytes(u) for u in uris}, files)
-
-    def test_core_vocabulary(self):  # every core icon but the Apple logo, which Fluent has no icon for
-        core = set(json.loads((SHARED / "icons" / "icons.json").read_text(encoding="utf-8"))["glyphs"])
-        drawn = {icon for entry in self.sources["files"].values() for icon in entry["draws"]}
-        self.assertEqual(core - drawn, {"apple.logo"})
-        own = {d[len(OWN_PREFIX):] for d in drawn if d.startswith(OWN_PREFIX)}
-        self.assertEqual(own, set(self.pack["glyphs"]))
-
-    def test_names_resolve(self):  # Fluent's names and the core names reach the same files
-        drawn = {icon: name for name, entry in self.sources["files"].items() for icon in entry["draws"]}
-        for icon, file in {"search": "search_20_regular.svg", "add": "add_20_regular.svg",
-                           "dismiss": "dismiss_20_regular.svg", "settings": "settings_20_regular.svg",
-                           "people_team": "people_team_20_regular.svg", "chat_filled": "chat_20_filled.svg"}.items():
-            with self.subTest(icon=icon):
-                res = render(f'Icon("{icon}")', RenderOptions(pack=PACK, device="fit"))
-                self.assertEqual([str(d) for d in res.diagnostics], [])
-                self.assertEqual(drawn.get(re.search(r'data-icon="([^"]*)"', res.html)[1]), file)
-
-    def test_nothing_fetched(self):  # ADR-16.D4: every drawing is inline
-        self.assertEqual(re.findall(r'url\((?!"data:)', stylesheet([PACK])), [])
+    def check_file(self, name, entry, data):
+        self.assertEqual(entry["source"], "package/icons/" + name)
+        self.assertRegex(name, r"^[a-z0-9_]+_20_(regular|filled)\.svg$")
 
 
 if __name__ == "__main__":

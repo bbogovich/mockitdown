@@ -3,22 +3,19 @@ by hand from the clauses and from Ionic's published styles (`@ionic/core` themes
 against the files they were copied from.
 """
 
-import hashlib
 import importlib.util
 import json
 import re
 import unittest
-from urllib.parse import unquote_to_bytes
 
 from tests.helpers import ROOT
 from tests.own_colours import pack_colours
 from tests.retro_helpers import SHARED, RetroPackChecks, _pack_json, _patterns_for
-from mockitdown import RenderOptions, render, stylesheet
+from tests.web_pack_helpers import IconPackChecks
+from mockitdown import RenderOptions, render
 
 PACK = "ionic"
 FOLDER = SHARED / "packs" / PACK
-ICONS = FOLDER / "icons"
-OWN_PREFIX = "ionic:"
 COLOURS = ("primary", "secondary", "tertiary", "success", "warning", "danger", "light", "medium", "dark")
 
 #: C4's components and the role each stands on.
@@ -329,24 +326,22 @@ class IonicPackTests(RetroPackChecks, unittest.TestCase):
         self.assertNotIn("Ionic", (site / "docs" / "roadmap.md").read_text(encoding="utf-8"))
 
 
-class IonicIconTests(unittest.TestCase):
+class IonicIconTests(IconPackChecks, unittest.TestCase):
     """R-PACK-043 TC-1 (C5): Ionicons, copied unchanged with their licence."""
 
-    @classmethod
-    def setUpClass(cls):
-        cls.sources = json.loads((ICONS / "SOURCES.json").read_text(encoding="utf-8"))
-        cls.pack = _pack_json(PACK)
+    PACK = PACK
+    SOURCE_PACKAGE, SOURCE_LICENCE = "ionicons", "MIT"
+    SOURCE_URL = "https://registry.npmjs.org/ionicons/-/"
+    TOOL = "gen_ionic_icons"
+    LICENCE_NEEDLES = ("Ionicons", "ionicons", "MIT License", "Copyright (c)", "Ionic",
+                       "Permission is hereby granted, free of charge", "unmodified")
+    STYLESHEET_NEEDLES = ("Ionicons", "Ionic", "MIT License", "unmodified")
+    # every core icon Ionicons has a counterpart for; the rest keep the shared glyph
+    CORE_MISSING = frozenset({"apple.logo", "app", "number", "sidebar.left", "truck"})
 
-    def test_every_file_is_the_original(self):
-        files = {p.name for p in ICONS.iterdir() if p.is_file()}
-        self.assertEqual(files - {"LICENSE.md", "SOURCES.json"}, set(self.sources["files"]))
-        for name, entry in self.sources["files"].items():
-            with self.subTest(icon=name):
-                self.assertEqual(hashlib.sha256((ICONS / name).read_bytes()).hexdigest(), entry["sha256"])
-                self.assertEqual(entry["source"], "package/dist/svg/" + name)
-                self.assertRegex(name, r"^[a-z0-9-]+\.svg$")
-        self.assertEqual((self.sources["package"], self.sources["licence"]), ("ionicons", "MIT"))
-        self.assertTrue(self.sources["url"].startswith("https://registry.npmjs.org/ionicons/-/"))
+    def check_file(self, name, entry, data):
+        self.assertEqual(entry["source"], "package/dist/svg/" + name)
+        self.assertRegex(name, r"^[a-z0-9-]+\.svg$")
 
     def test_modes(self):  # outline in the iOS mode, sharp or filled in the Material mode
         for name, entry in self.sources["files"].items():
@@ -355,36 +350,6 @@ class IonicIconTests(unittest.TestCase):
                     self.assertFalse(name.endswith("-sharp.svg"))
                 if entry["modes"] == ["md"]:
                     self.assertFalse(name.endswith("-outline.svg"))
-
-    def test_files_hold_shapes_only(self):  # nothing that runs or fetches
-        for name in self.sources["files"]:
-            text = (ICONS / name).read_text(encoding="utf-8")
-            self.assertNotRegex(text, r"(?i)<(script|style|image|use|foreignObject|a)\b|\bon\w+\s*=|href|url\(|<!", name)
-
-    def test_licence_beside_them(self):
-        text = " ".join((ICONS / "LICENSE.md").read_text(encoding="utf-8").split())
-        for needle in ("Ionicons", "ionicons", "MIT License", "Copyright (c)", "Ionic",
-                       "Permission is hereby granted, free of charge", "unmodified"):
-            self.assertIn(needle, text)
-        css = stylesheet([PACK])  # the rendered page carries the attribution too
-        for needle in ("Ionicons", "Ionic", "MIT License", "unmodified"):
-            self.assertIn(needle, css)
-
-    def test_stylesheet_holds_the_same_bytes(self):
-        spec = importlib.util.spec_from_file_location("gen_ionic_icons", ROOT / "tools" / "gen_ionic_icons.py")
-        tool = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(tool)
-        self.assertEqual(tool.PARTIAL.read_text(encoding="utf-8"), tool.partial())
-        uris = re.findall(r'url\("data:image/svg\+xml,([^"]*)"\)', tool.partial())
-        files = {(ICONS / n).read_bytes() for n in self.sources["files"]}
-        self.assertEqual({unquote_to_bytes(u) for u in uris}, files)
-
-    def test_core_vocabulary(self):  # every core icon Ionicons has a counterpart for; the rest keep the shared glyph
-        core = set(json.loads((SHARED / "icons" / "icons.json").read_text(encoding="utf-8"))["glyphs"])
-        drawn = {icon for entry in self.sources["files"].values() for icon in entry["draws"]}
-        self.assertEqual(core - drawn, {"apple.logo", "app", "number", "sidebar.left", "truck"})
-        own = {d[len(OWN_PREFIX):] for d in drawn if d.startswith(OWN_PREFIX)}
-        self.assertEqual(own, set(self.pack["glyphs"]))
 
     def test_names_resolve(self):  # Ionicons' names and the core names reach the outline and the sharp file
         drawn = {}
@@ -401,9 +366,6 @@ class IonicIconTests(unittest.TestCase):
                 self.assertEqual(diags, [])
                 got = drawn[re.search(r'data-icon="([^"]*)"', html)[1]]
                 self.assertEqual((got.get("ios"), got.get("md")), files)
-
-    def test_nothing_fetched(self):  # ADR-16.D4: every drawing is inline
-        self.assertEqual(re.findall(r'url\((?!"data:)', stylesheet([PACK])), [])
 
 
 if __name__ == "__main__":

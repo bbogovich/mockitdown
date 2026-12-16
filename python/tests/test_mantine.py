@@ -3,22 +3,18 @@ clauses and from Mantine's published default theme (`@mantine/core` 9, SRC-31); 
 they were copied from.
 """
 
-import hashlib
-import importlib.util
 import json
 import re
 import unittest
-from urllib.parse import unquote_to_bytes
 
 from tests.helpers import ROOT
 from tests.own_colours import pack_colours
 from tests.retro_helpers import SHARED, RetroPackChecks, _pack_json, _patterns_for
-from mockitdown import RenderOptions, render, stylesheet
+from tests.web_pack_helpers import IconPackChecks, WebPackChecks
+from mockitdown import RenderOptions, render
 
 PACK = "mantine"
 FOLDER = SHARED / "packs" / PACK
-ICONS = FOLDER / "icons"
-OWN_PREFIX = "mantine:"
 PALETTES = ("dark", "gray", "red", "pink", "grape", "violet", "indigo", "blue", "cyan", "teal", "green", "lime", "yellow",
             "orange")
 BUTTON_VARIANTS = ("filled", "light", "outline", "subtle", "default", "white", "transparent", "gradient")
@@ -94,10 +90,13 @@ def _value(tokens, name):
     return value
 
 
-class MantinePackTests(RetroPackChecks, unittest.TestCase):
+class MantinePackTests(WebPackChecks, RetroPackChecks, unittest.TestCase):
     """R-PACK-045 TC-1 step 1 (C1 to C4, C6, C8, C9, V1) and step 2 (its place, page and roadmap)."""
 
     PACK = PACK
+    AFTER = "chakra"
+    PARTIAL = "tabler-icons"
+    CASE = "mantine-app-shell"
     SAMPLED = ("AppShellNavbar", "Burger", "NavLink", "CopyButton", "PasswordInput", "JsonInput", "MultiSelect",
                "Autocomplete", "TagsInput", "PillsInput", "RangeSlider", "ColorInput", "FileInput", "PinInput",
                "Fieldset", "Accordion", "Modal", "Drawer", "HoverCard", "Dialog", "Loader", "RingProgress",
@@ -122,14 +121,6 @@ class MantinePackTests(RetroPackChecks, unittest.TestCase):
         self.assertEqual(p["modules"], ["Mantine", "MantineCore", "MantineReact"])
         self.assertEqual(p["device"], "desktop")
         self.assertEqual((p["chrome"]["desktop"], p["chrome"]["phone"]), ("browser", "ios"))
-
-    def test_listed_in_the_web_group(self):  # C1, R-PACK-008.TC-1
-        spec = importlib.util.spec_from_file_location("pack_groups", ROOT / "tools" / "pack_groups.py")
-        groups = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(groups)
-        web = list(groups.WEB)
-        self.assertEqual(web.count(PACK), 1)
-        self.assertEqual(web[web.index("chakra") + 1], PACK)
 
     def test_theme(self):  # C3: the values of Mantine's default theme
         light, dark = (v for _, v in _modes())
@@ -246,17 +237,6 @@ class MantinePackTests(RetroPackChecks, unittest.TestCase):
         for text in (self.css, json.dumps(self.pack)):
             self.assertNotRegex(text, r"(?i)logo\"|-logo\b(?!--icon)")
 
-    def test_partials(self):  # C8
-        self.assertIn('@import "../_partials/tabler-icons.css";', self.css)
-
-    def test_conformance_case(self):  # C9
-        index = json.loads((SHARED / "conformance" / "index.json").read_text(encoding="utf-8"))
-        self.assertTrue(any(c["name"] == "mantine-app-shell" for c in index["cases"]))
-        options = json.loads((SHARED / "conformance" / "mantine-app-shell.json").read_text(encoding="utf-8"))
-        self.assertEqual(options, {"pack": PACK, "device": "desktop", "chrome": "browser"})
-        body = (SHARED / "patterns" / "mantine-app-shell.mockitdown").read_text(encoding="utf-8").strip()
-        self.assertIn(body, (SHARED / "conformance" / "mantine-app-shell.mockitdown").read_text(encoding="utf-8"))
-
     def test_own_examples(self):  # C7, TC-2: the pack's own examples, the app shell first
         self.assertEqual([(e["id"], e["packs"], e["device"], e["chrome"]) for e in _patterns_for(PACK)],
                          [(f"mantine-{name}", [PACK], "desktop", "browser") for name in ("app-shell", "spotlight", "form")])
@@ -311,68 +291,26 @@ class MantinePackTests(RetroPackChecks, unittest.TestCase):
         self.assertNotIn("Mantine", (site / "docs" / "roadmap.md").read_text(encoding="utf-8"))
 
 
-class MantineIconTests(unittest.TestCase):
+class MantineIconTests(IconPackChecks, unittest.TestCase):
     """R-PACK-045 TC-1 step 1 (C5): Tabler icons, copied unchanged with their licence."""
 
-    @classmethod
-    def setUpClass(cls):
-        cls.sources = json.loads((ICONS / "SOURCES.json").read_text(encoding="utf-8"))
-        cls.pack = _pack_json(PACK)
+    PACK = PACK
+    SOURCE_PACKAGE, SOURCE_LICENCE = "@tabler/icons", "MIT"
+    SOURCE_URL = "https://registry.npmjs.org/@tabler/icons/-/"
+    TOOL = "gen_tabler_icons"
+    LICENCE_NEEDLES = ("@tabler/icons", "MIT License", "Copyright (c) 2020-2026 Paweł Kuna",
+                       "Permission is hereby granted, free of charge", "unmodified")
+    STYLESHEET_NEEDLES = ("Tabler Icons (c) 2020-2026 Pawel Kuna", "MIT License", "unmodified")
+    CORE_MISSING = frozenset({"apple.logo"})
+    STRIP_LEADING_COMMENT = True
+    NAMES = {"search": "search.svg", "settings": "settings.svg", "gear": "settings.svg", "x": "x.svg",
+             "gauge": "gauge.svg", "rocket": "rocket.svg", "users": "users.svg", "star.fill": "star-filled.svg",
+             "report-analytics": "report-analytics.svg", "trash": "trash.svg"}  # Tabler's names and the core names
 
-    def test_every_file_is_the_original(self):
-        files = {p.name for p in ICONS.iterdir() if p.is_file()}
-        self.assertEqual(files - {"LICENSE.md", "SOURCES.json"}, set(self.sources["files"]))
-        for name, entry in self.sources["files"].items():
-            with self.subTest(icon=name):
-                data = (ICONS / name).read_bytes()
-                self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"])
-                stem = name.removesuffix(".svg")
-                folder = "filled/" + stem.removesuffix("-filled") if stem.endswith("-filled") else "outline/" + stem
-                self.assertEqual(entry["source"], f"package/icons/{folder}.svg")
-        self.assertEqual((self.sources["package"], self.sources["licence"]), ("@tabler/icons", "MIT"))
-        self.assertTrue(self.sources["url"].startswith("https://registry.npmjs.org/@tabler/icons/-/"))
-
-    def test_files_hold_shapes_only(self):  # nothing that runs or fetches
-        for name in self.sources["files"]:
-            text = re.sub(r"^<!--[^>]*-->", "", (ICONS / name).read_text(encoding="utf-8"))
-            self.assertNotRegex(text, r"(?i)<(script|style|image|use|foreignObject|a)\b|\bon\w+\s*=|href|url\(|<!", name)
-
-    def test_licence_beside_them(self):
-        text = " ".join((ICONS / "LICENSE.md").read_text(encoding="utf-8").split())
-        for needle in ("@tabler/icons", "MIT License", "Copyright (c) 2020-2026 Paweł Kuna",
-                       "Permission is hereby granted, free of charge", "unmodified"):
-            self.assertIn(needle, text)
-        css = stylesheet([PACK])  # the rendered page carries the attribution too
-        for needle in ("Tabler Icons (c) 2020-2026 Pawel Kuna", "MIT License", "unmodified"):
-            self.assertIn(needle, css)
-
-    def test_stylesheet_holds_the_same_bytes(self):
-        spec = importlib.util.spec_from_file_location("gen_tabler_icons", ROOT / "tools" / "gen_tabler_icons.py")
-        tool = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(tool)
-        self.assertEqual(tool.PARTIAL.read_text(encoding="utf-8"), tool.partial())
-        uris = re.findall(r'url\("data:image/svg\+xml,([^"]*)"\)', tool.partial())
-        self.assertEqual({unquote_to_bytes(u) for u in uris}, {(ICONS / n).read_bytes() for n in self.sources["files"]})
-
-    def test_core_vocabulary(self):  # every core icon but the Apple logo
-        core = set(json.loads((SHARED / "icons" / "icons.json").read_text(encoding="utf-8"))["glyphs"])
-        drawn = {icon for entry in self.sources["files"].values() for icon in entry["draws"]}
-        self.assertEqual(core - drawn, {"apple.logo"})
-        own = {d[len(OWN_PREFIX):] for d in drawn if d.startswith(OWN_PREFIX)}
-        self.assertEqual(own, set(self.pack["glyphs"]))
-
-    def test_names_resolve(self):  # Tabler's names and the core names reach the same files
-        drawn = {icon: name for name, entry in self.sources["files"].items() for icon in entry["draws"]}
-        for icon, file in {"search": "search.svg", "settings": "settings.svg", "gear": "settings.svg", "x": "x.svg",
-                           "gauge": "gauge.svg", "rocket": "rocket.svg", "users": "users.svg", "star.fill": "star-filled.svg",
-                           "report-analytics": "report-analytics.svg", "trash": "trash.svg"}.items():
-            with self.subTest(icon=icon):
-                res = render(f'Icon("{icon}")', RenderOptions(pack=PACK, device="fit"))
-                self.assertEqual([str(d) for d in res.diagnostics], [])
-                self.assertEqual(drawn.get(re.search(r'data-icon="([^"]*)"', res.html)[1]), file)
-
-    def test_nothing_fetched(self):  # ADR-16.D4: every drawing is inline
-        self.assertEqual(re.findall(r'url\((?!"data:)', stylesheet([PACK])), [])
+    def check_file(self, name, entry, data):
+        stem = name.removesuffix(".svg")
+        folder = "filled/" + stem.removesuffix("-filled") if stem.endswith("-filled") else "outline/" + stem
+        self.assertEqual(entry["source"], f"package/icons/{folder}.svg")
 
 
 if __name__ == "__main__":
