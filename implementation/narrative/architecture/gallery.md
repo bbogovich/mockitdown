@@ -1,6 +1,6 @@
 ---
 title: The pack gallery
-impl_version: 0.3.196
+impl_version: 0.3.198
 status: draft
 updated: 2026-12-16
 page_id: IMPL.GALLERY
@@ -91,7 +91,7 @@ standing in the group that names the pack in `packs`.
 | element cards | `elementsOn`: the elements available there, in three groups: only on this platform (`#only`), the pack's own (`#own`), the core vocabulary (`#core`); each with the `platform_samples` and the variants of the platform |
 | mockups | `platform="<id>"`, so a `fit` sample is drawn in the platform's form |
 | examples | `examplesOn`: the pack's own whose device is one of the platform's, then the shared ones unless the platform's `shared_examples` is false |
-| an example's device | its own when the platform has it, else none: the mockup takes the platform's default device. The shared complex layouts name `desktop`, so iOS draws them on the iPhone |
+| an example's device | `examplesOn` replaces it in the entry it returns: its own when the platform has it; else, when that one is wider than the platform's default form, the platform's widest form (`devices` of the reference data has the widths); else none, so the mockup takes the default device. The shared complex layouts name `desktop`, so iOS draws them on an iPad, `device="tablet"` |
 | address | `platform=<id>` after `pack=<id>`, always written; a change of platform is a history entry |
 
 Debugging: an element missing from an entry is not available there (`platforms` in `shared/reference/<pack>.json`, from the
@@ -252,7 +252,7 @@ section.pattern#example-<id>
     pre[tabindex=0] > code   the snippet (textContent)
 ```
 
-`snippet.js` writes the snippet: `<mockitdown-mockup` with `pack`, on a platform's entry `platform`, and the index entry's `device` (left out when the platform does not have it), `chrome`,
+`snippet.js` writes the snippet: `<mockitdown-mockup` with `pack`, on a platform's entry `platform`, and the index entry's `device` (on a platform, the one `examplesOn` gave it), `chrome`,
 `menubar`, `app`, `windowed` in that order (`PATTERN_ATTRIBUTES`; values `&`, `"`, `<` escaped), then
 `<script type="text/mockitdown">`, a line break, the pattern file's text with one final line break
 removed (`patternText`), a line break and the closing tags. The text starts at column 0 on the line
@@ -365,3 +365,4 @@ checks the gallery in Chromium. See [Build and publish](../build-publish.md#the-
 | 0.3.193 | 2026-12-15 | The facts name a platform's own version; the examples `swiftui-mac-settings` and `swiftui-mac-documents` (R-WEB-004.C16, R-PACK-048.C6, #195) |
 | 0.3.194 | 2026-12-15 | The examples `swiftui-watch-list`, `swiftui-watch-notification` and `swiftui-watch-now-playing` (R-PACK-048.C6) (#196) |
 | 0.3.196 | 2026-12-16 | `pages/platforms.js` re-exports the rules of `design/platforms.ts`, shared with the designer (#198) |
+| 0.3.198 | 2026-12-16 | A shared example that names a device the platform lacks is drawn on the platform's widest form (R-PACK-047.C7, R-WEB-004.C9, C22, #211) |

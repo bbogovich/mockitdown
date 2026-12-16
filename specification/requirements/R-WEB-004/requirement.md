@@ -2,12 +2,12 @@
 id: R-WEB-004
 title: Pack gallery test page
 status: active
-version: 0.26.15
-rev: 23
+version: 0.26.19
+rev: 24
 page: WEB.2
 slot: reqs
 order: 2
-hash: 4c1253268e26
+hash: 32060c6443ae
 source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18, SRC-22, SRC-23]
 realizes: [F-18]
 requires: [R-WEB-002, R-WEB-003, R-REPO-003]
@@ -22,7 +22,7 @@ C5: The selected pack MUST be reflected in the URL fragment (`#pack=<id>`, for a
 C6: The page MUST offer light and dark appearance and a filter on element name.
 C7: The side panel MUST collapse into a menu on windows narrower than 720 CSS pixels.
 C8: `shared/patterns/index.json` MUST list the design patterns in display order as `{"patterns": [{"id", "title", "file"}, …]}`, each `file` a `.mockitdown` source in `shared/patterns/` that imports no module, so that the gallery chooses the pack.
-C9: The gallery MUST render each element sample with `device="fit"`, and each design pattern with the device and chrome its index entry names (C14), else with the selected pack's default device and chrome; on a platform's entry every mockup MUST carry that `platform`, and a device the platform does not have MUST give way to the platform's default device.
+C9: The gallery MUST render each element sample with `device="fit"`, and each design pattern with the device and chrome its index entry names (C14), else with the selected pack's default device and chrome; on a platform's entry every mockup MUST carry that `platform`, and a device the platform does not have MUST give way to the one R-PACK-047.C7 names.
 C10: The gallery SHOULD create a card's `mockitdown-mockup` only when the card comes near the viewport.
 C11: The gallery MUST expose `window.packGallery` with `state` (`ready` once the side panel and the first pack are shown), `select(id, platform)` (the platform optional) and `renderAll()`, which creates every mockup of the selected entry, waits for each one's `rendered`, and resolves with the pack, the platform (`null` for a pack without platforms), its element names, its pattern ids, the number of mockups, those without rendered content and the error diagnostics.
 C12: An unknown or missing `#pack=` fragment MUST select the first entry of the side panel.
@@ -35,7 +35,7 @@ C18: `window.packGallery` MUST also offer `tab(name)`, which selects a tab and r
 C19: `shared/patterns/` MUST hold, in addition to the six patterns of C3, at least these complex layouts in the core vocabulary: a three-pane mail client (folder sidebar, message list, reading pane), an admin console (sidebar navigation, header with search and avatar, KPI cards, chart and table), a kanban board (columns of cards), a chat application (conversation list, message thread with bubbles, composer), a product page (gallery, details, options, purchase panel, reviews) and a calendar or scheduler (week grid with events and a side panel).
 C20: The Examples tab MUST list the examples in the order of `shared/patterns/index.json`, with an in-tab index linking to each example.
 C21: Each example of the Examples tab MUST have a Show source toggle button, with `aria-expanded` and `aria-controls`, that shows or hides a source block below the example's mockup; the source block MUST be hidden by default and the button's label MUST read Hide source while it is shown.
-C22: The source block MUST show the snippet that reproduces the example in the selected pack: a `<mockitdown-mockup>` opening tag carrying `pack`, on a platform's entry `platform`, and every attribute the gallery passes from the index entry (C14; a `device` the platform does not have is left out, C9), in the order `pack`, `platform`, `device`, `chrome`, `menubar`, `app`, `windowed`, then a `<script type="text/mockitdown">` child (R-WEB-002) holding the pattern file's text unchanged (its indentation and line breaks kept, without a trailing newline), then the closing tags; the gallery-only attributes `caption`, `label` and `appearance` MUST NOT appear.
+C22: The source block MUST show the snippet that reproduces the example in the selected pack: a `<mockitdown-mockup>` opening tag carrying `pack`, on a platform's entry `platform`, and every attribute the gallery passes from the index entry (C14; on a platform's entry `device` is the one R-PACK-047.C7 gives, and is left out where that clause falls back on the platform's default device), in the order `pack`, `platform`, `device`, `chrome`, `menubar`, `app`, `windowed`, then a `<script type="text/mockitdown">` child (R-WEB-002) holding the pattern file's text unchanged (its indentation and line breaks kept, without a trailing newline), then the closing tags; the gallery-only attributes `caption`, `label` and `appearance` MUST NOT appear.
 C23: The source block MUST be monospaced, keep its line breaks, scroll horizontally rather than wrap, and follow the page's light or dark appearance.
 C24: The source block MUST have a Copy button that writes the snippet to the clipboard and announces Copied through a polite live region; where the clipboard is unavailable or refuses the write it MUST select the snippet's text instead.
 C25: Showing or hiding an example's source MUST NOT re-create, re-render or resize that example's mockup.

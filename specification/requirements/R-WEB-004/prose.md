@@ -62,5 +62,6 @@ trademark notice in its facts (C35).
 looks for that platform: SwiftUI for macOS stands under Desktop. The address always names the platform of such a pack;
 `#pack=swiftui`, as older links have it, opens the default one. A change of platform is a history entry, like a change of
 pack. As built (#194): the rules of what an entry shows are pure functions in `typescript/pages/platforms.js`. The shared
-layouts name `device: "desktop"`, which iOS does not have, so its entry draws them on the iPhone, and the snippet then has
-no `device`: `platform` alone gives the mockup the same form.
+layouts name `device: "desktop"`, which iOS does not have, so its entry draws them on its widest form, an iPad, and the
+snippet says `device="tablet"` (#211, R-PACK-047.C7). An example that names no device has none in its snippet: `platform`
+alone gives the mockup the platform's default form.

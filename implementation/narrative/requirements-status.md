@@ -151,7 +151,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-044 | Chakra UI v3 pack | 0.25.21 | 0.25.21 | 2026-12-15 | #179 |
 | R-PACK-045 | Mantine pack | 0.25.23 | 0.25.23 | 2026-12-15 | #181 |
 | R-PACK-046 | Flutter pack | 0.25.28 | 0.25.28 | 2026-12-15 | #187 |
-| R-PACK-047 | Platforms of a pack | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
+| R-PACK-047 | Platforms of a pack | 0.26.19 | 0.26.19 | 2026-12-16 | #211 |
 | R-PACK-048 | SwiftUI by platform | 0.26.16 | 0.26.16 | 2026-12-15 | #197 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
@@ -184,7 +184,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-WEB-001 | TypeScript package and core | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-WEB-002 | The mockitdown-mockup element | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-WEB-003 | Development server | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
-| R-WEB-004 | Pack gallery test page | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
+| R-WEB-004 | Pack gallery test page | 0.26.19 | 0.26.19 | 2026-12-16 | #211 |
 | R-WEB-005 | Web test suites | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-WEB-006 | Gallery home page | 0.12.14 | 0.12.14 | 2026-11-27 | #62 |
 | R-WEB-007 | TypeScript release builds on GitHub | 0.23.3 | 0.23.3 | 2026-12-14 | #63 |

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.19 | 2026-12-16 | `PACK.5`, `WEB.2` | As built: a shared example that names a device the platform lacks is drawn on the platform's widest form: the desktop layouts of SwiftUI for iOS and iPadOS on an iPad (#211) |
 | 0.26.18 | 2026-12-16 | `ANN.1`, `ASSET.1`, `IMP.1`, `LANG.2`, `PACK.1`, `REND.1`, `REND.2`, `REPO.1`, `WEB.1`, `WEB.2`, `WEB.3`, `WEB.4` | as built (#210): test cases for the clauses the audit found untested; the isolation test leaves out the line break |
 | 0.26.17 | 2026-12-16 | `PACK.5`, `WEB.3`, `WEB.4`, `WEB.5` | The designer offers a pack once per platform: what a choice writes to the mockup, and the elements, commands and new mockups that follow its platform (as built, #198) |
 | 0.26.16 | 2026-12-15 | `ARCH.1`, `MODEL.1`, `PACK.1`, `PACK.5`, `REND.2` | as built (#196): the watchOS part of SwiftUI by platform: TextFieldLink, NowPlayingView, WKNotificationScene, the list styles .carousel and .elliptical, the watch's own slider, stepper, date wheels, alerts, sheets and progress views, three more examples, and a platform's own samples |

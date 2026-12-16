@@ -1,6 +1,6 @@
 ---
 title: New mockups from templates
-impl_version: 0.3.196
+impl_version: 0.3.198
 status: draft
 updated: 2026-12-16
 page_id: IMPL.TEMPLATES
@@ -17,7 +17,7 @@ R-TOOL-003.C22 (New Mockup in the Commands menu) and R-WEB-008.C12 (#138): a new
 
 | File (`typescript/`) | What |
 |---|---|
-| `src/design/templates.ts` | the rules, without DOM or fetching: `TemplateEntry`, `DesignTemplate`, `BLANK_TEMPLATE`, `templateShown`, `templateSource`, `templatesFor(entries, pack)`, `readTemplateIndex(text)`, `templatePack(document, active)`, `pickerTemplates(entries, pack)`, `newMockupOptions(document, pack, template, platform, code)`, `templatePlatform(session, active)`, `examplesOn(patterns, reference, platform)`, `findTemplate(titles, typed, from)`; exported by `mockitdown/design` |
+| `src/design/templates.ts` | the rules, without DOM or fetching: `TemplateEntry`, `DesignTemplate`, `BLANK_TEMPLATE`, `templateShown`, `templateSource`, `templatesFor(entries, pack)`, `readTemplateIndex(text)`, `templatePack(document, active)`, `pickerTemplates(entries, pack)`, `newMockupOptions(document, pack, template, platform, code)`, `templatePlatform(session, active)`, `examplesOn(patterns, reference, platform)` with `ExampleReference` (the gallery page's: each example with the device it is drawn with on the platform, [The pack gallery](gallery.md#one-entry-per-platform)), `findTemplate(titles, typed, from)`; exported by `mockitdown/design` |
 | `src/elements/designer-templates.ts` | `DesignerTemplates`, the picker, through `TemplatesHost` (`element`, `root`, `centre`, `canvas`, `session`, `previewing`): `open()`, `close(refocus)`, `isOpen`, `templates`, `forget()`; its markup `TEMPLATES_HTML` and style sheet `TEMPLATES_CSS`, which `designer-css.ts` puts in the designer's shadow root |
 | `src/elements/rendering.ts` | `naturalWidth(root)` and `optionAttributes(options)`, moved out of `canvas.ts`: the width of a rendering and a mockup's options as attributes, for the canvas's frames and the preview |
 | `src/elements/designer.ts` | the `templates-href` attribute, the `templates` property, `run("newMockup")`, the listener for `mockitdown-new-mockup` |
@@ -78,3 +78,4 @@ Tested in Chromium only; Firefox and Safari are untested.
 |---|---|---|
 | 0.3.135 | 2026-12-14 | Page written: the template picker, `design/templates.ts`, the Add button, IT-85 (#138) |
 | 0.3.196 | 2026-12-16 | A new mockup joins the active one's platform: `templatePlatform`, `newMockupOptions` (R-TOOL-015.C6, #198) |
+| 0.3.198 | 2026-12-16 | `examplesOn` gives a shared example the platform's widest form where the platform lacks the device it names (#211) |

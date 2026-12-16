@@ -27,3 +27,14 @@ is drawn: choosing `fit` after macOS shows SwiftUI for iOS and iPadOS.
 
 The platform narrows only what is offered. An element it lacks, already in the mockup, pasted, typed or added by name,
 renders and is edited as before (C3). The choices of a variant and of a device are not narrowed either.
+
+As built (#211): a shared example on a platform without its device. The six complex layouts name `device: "desktop"`. #194
+drew them on the iPhone for iOS and iPadOS, where they were cramped and cut. The named device says how much room a layout
+needs, so a platform without it offers the most it has:
+
+| Named by the example | On SwiftUI for iOS and iPadOS | On SwiftUI for macOS |
+|---|---|---|
+| `desktop` (`mail-client`, `kanban-board`, …) | `tablet`, the widest of its forms | `desktop` |
+| none (`sign-in`, `wizard`, …) | the default device, `phone` | the default device, `desktop` |
+
+The platform does not name its wide form: the widths of the pack's forms already say it, so a new platform needs no new key.

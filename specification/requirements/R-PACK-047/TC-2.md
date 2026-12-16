@@ -10,9 +10,11 @@ verifies: [C7, C8, C9, C11, C12]
 3. Designer: choosing a platform sets the pack and the default device, and the gallery of elements lists that platform's.
 
 Steps 1 and 2 (#194): `typescript/tests/unit/gallery-platforms.test.ts` (the entry an address opens; each platform's
-elements in its Reference page's order, variants, samples and examples) and
+elements in its Reference page's order, variants, samples and examples; the device of a shared example the platform lacks,
+by the forms' widths, #211) and
 `typescript/tests/browser/gallery-platforms.spec.mjs` (SwiftUI for macOS in the Desktop group with Mac elements, variants
-and examples first; every platform in its group, one entry marked; the shared examples on iOS's default device; the
+and examples first; every platform in its group, one entry marked; on iOS the six desktop layouts on `tablet`, with no part
+running out sideways, and the other shared examples on `phone`, the source naming the device (#211); the
 address, reload and Back; the menu of a narrow window). Every entry without a diagnostic: `gallery-packs.spec.mjs`.
 
 Step 3 (#198): `typescript/tests/unit/designer-platforms.test.ts` (the choices in the groups of `index.json`; what a
