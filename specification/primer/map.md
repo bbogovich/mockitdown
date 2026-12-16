@@ -160,7 +160,7 @@ R-PACK-008 | requirements | active | 0.26.27 r62 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.26.22 r4 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
-R-PACK-012 | requirements | active | 0.26.13 r9 | PACK.1 | Pack reference gallery and site sections
+R-PACK-012 | requirements | active | 0.27.0 r10 | PACK.1 | Pack reference gallery and site sections
 R-PACK-013 | requirements | active | 0.26.16 r6 | PACK.1 | Element samples
 R-PACK-014 | requirements | active | 0.26.25 r18 | PACK.1 | SwiftUI control styles
 R-PACK-015 | requirements | active | 0.26.25 r11 | PACK.1 | SwiftUI presentations and navigation
@@ -197,6 +197,7 @@ R-PACK-045 | requirements | active | 0.25.23 r2 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.28 r2 | PACK.5 | Flutter pack
 R-PACK-047 | requirements | active | 0.26.26 r7 | PACK.5 | Platforms of a pack
 R-PACK-048 | requirements | active | 0.26.23 r4 | PACK.5 | SwiftUI by platform
+R-PACK-049 | requirements | active | 0.27.0 r0 | PACK.1 | History section of the example site
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup

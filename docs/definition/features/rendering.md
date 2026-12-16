@@ -1,6 +1,6 @@
 ---
 title: "Features: rendering and integration"
-def_version: 0.25.2
+def_version: 0.26.0
 status: approved
 updated: 2026-12-16
 page_id: FEAT.2
@@ -161,6 +161,12 @@ can do before adopting it.
 **Change.** `examples/site` is both the user guide and the end-to-end fixture: an Installation page, one page per pack, a
 language tour and a custom-components page, all checked by the test suite.
 
+**Order of the groups (SRC-33).** The Web packs are listed alphabetically, so that a reader finds a framework by
+name. The Desktop packs follow the share of the system they belong to — Windows, then macOS, then Linux — and the
+toolkits for several systems come last; the figures behind this (StatCounter, November 2026) are kept with the
+specification. The four handhelds of the past (Newton, Palm OS, Windows CE, BlackBerry) leave Mobile for a Retro
+Mobile group that reads like Retro: in order of time, each with its year.
+
 **F-14.UC-1 — Evaluate whether a framework is supported well enough**
 
 **Actor:** developer choosing a tool.
@@ -220,10 +226,44 @@ circles in the prose, so a reader matches each sentence to its part of the scree
 designer's canvas, the SpecItOut document, a Markdown page — they are drawn on the elements they belong
 to, including elements inside dialogs and other overlays.
 
+### F-23 — History of graphical user interfaces
+
+**Requires:** F-14, F-3
+
+**Problem.** mockitdown imitates most of the graphical interfaces that shipped, from Engelbart's NLS to visionOS, but its
+pages describe each look on its own. A reader cannot see how one system led to the next, why a look changed, or what
+held a system back (SRC-33).
+
+**Change.** A History section tells the story in eras for desktops and for mobile devices, and follows interaction
+and visual design across them. Each system is shown in its own pack, so the reader sees what it introduced, and every
+fact links to its source so the reader can check it.
+
+**F-23.UC-1 — Learn how graphical interfaces developed**
+
+**Actor:** a reader interested in computing history — a student, a teacher, a designer or a developer.
+
+1. The reader opens the History tab of the documentation site and reads the overview and its timeline.
+2. The reader follows an era or a theme, reads how a system came about and what it changed, and looks at the
+   mockups that show it.
+3. The reader follows a citation to its source, or a link to the pack's own page to try the look.
+
+**Outcome:** the reader knows what each system introduced in look and in interaction, who made it and why, what
+held it back and what made it possible, and can check every fact at its source.
+
+**F-23.UC-2 — Find the history behind a pack**
+
+**Actor:** a mockitdown user on a pack's page.
+
+1. The user follows the pack page's link to the history.
+
+**Outcome:** the user reads where the system the pack imitates came from and what it contributed, and can return to
+the pack page from there.
+
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.0 | 2026-12-16 | New F-23: History of graphical user interfaces; define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
 | 0.25.2 | 2026-12-16 | audit #218: embed limit, default device, watch/vision/tv examples and cycle check made measurable |
 | 0.25.1 | 2026-12-15 | definition audit (#199): F-3 element range now 142 to 322 (flutter) and SwiftUI platforms listed; F-10 C7 names the other packs' own device forms; missing requires added to F-5, F-6, F-12, F-16 |
 | 0.24.0 | 2026-12-14 | watchOS, visionOS and tvOS device forms of the SwiftUI pack (SRC-31): C7, AC5 |
@@ -237,6 +277,7 @@ to, including elements inside dialogs and other overlays.
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Header tabs for Demo, Definition, Specification, Implementation and Reference; per-pack element gallery; retro pages in chronological order |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.2 | 2026-12-16 | audit #218: embed limit, default device, watch/vision/tv examples and cycle check made measurable |
 | 0.25.1 | 2026-12-15 | definition audit (#199): F-3 element range now 142 to 322 (flutter) and SwiftUI platforms listed; F-10 C7 names the other packs' own device forms; missing requires added to F-5, F-6, F-12, F-16 |
 | 0.24.0 | 2026-12-14 | watchOS, visionOS and tvOS device forms of the SwiftUI pack (SRC-31): C7, AC5 |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C5 seven header tabs, Designer second |

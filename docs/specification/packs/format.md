@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.26.27
+spec_version: 0.27.0
 status: draft
 updated: 2026-12-16
 page_id: PACK.1
@@ -1218,14 +1218,22 @@ lives in the example site because it is generated from code and needs every pack
 The pack gallery of the web components (R-WEB-004) is published beside them at `/gallery/` and has its
 own header tab, Gallery, next to the User guide (formerly Demo) on both sites (SRC-17, SRC-19).
 
+**Order of the groups (SRC-33).** Web is alphabetical, so a reader finds a framework by name. Desktop follows the
+share of the system: StatCounter Global Stats, desktop operating systems worldwide, November 2026
+(https://gs.statcounter.com/os-market-share/desktop/worldwide, checked 2026-12-16) gives Windows 76 %, macOS 16.1 %
+(its rows "OS X" 10.83 % and "macOS" 5.27 % together) and Linux 6.12 %. No reliable figure was found for one Linux
+desktop over another or for Qt against Avalonia, so those keep their order. The four handhelds of the past form
+Retro Mobile, named like the Retro packs with the year of the version they imitate: Pocket PC 2002 shipped in
+October 2001, despite its name.
+
 **R-PACK-012.TC-1 — Header tabs of both sites**
 
 Python test (`test_site_nav.py`): the top-level `nav` entries of `python/examples/site/mkdocs.yml` are
-User guide, Designer, Gallery, Definition, Specification, Implementation and Reference in that order, Designer
+User guide, Designer, Gallery, History, Definition, Specification, Implementation and Reference in that order, Designer
 being the absolute URL `https://bbogovich.github.io/mockitdown/designer/` and Gallery
 `https://bbogovich.github.io/mockitdown/gallery/`, with `navigation.tabs` and
 `navigation.tabs.sticky` enabled. The published-site test of the Pages workflow (R-WEB-004.TC-9, step 5)
-checks the same seven tabs, in order, in the built pages of both sites.
+checks the same eight tabs, in order, in the built pages of both sites.
 
 **R-PACK-012.TC-2 — Reference section by the generator and its tests**
 
@@ -1235,6 +1243,19 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 2. C5, C7: `python/tests/test_site_nav.py` (the navigation groups and the order of the packs read from `python/tools/pack_groups.py`) and `typescript/tests/browser/published.spec.mjs`, `gallery-home.spec.mjs`.
 
+**R-PACK-012.TC-3 — Order of the groups and the Retro Mobile group**
+
+1. Python test: in `python/examples/site/mkdocs.yml` the User guide's pack groups and the generated Reference block
+   both read Core, Wireframe, Desktop, Web, Mobile, "Watch, TV and headset", Retro, Retro Mobile.
+2. The Web entries in both menus are in alphabetical order of their labels, compared without regard to case.
+3. The Desktop entries read `fluent`, `swiftui` for macOS, `appkit-classic`, `catalyst`, `gtk`, `kde-plasma`, `qt`,
+   `avalonia`.
+4. Retro Mobile lists `newton`, `palm`, `wince`, `blackberry` in that order, each label ending in its year in
+   parentheses (1997, 2000, 2001, 2009); Mobile lists none of them; the pages keep their paths
+   (`packs/newton.md` and so on).
+5. `shared/reference/index.json` has the same groups and entries in the same order.
+6. Browser test: the gallery's side panel and the designer's pack choice show the same groups in the same order.
+
 **Realizes.** F-14
 
 | | Statement |
@@ -1243,11 +1264,14 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | C2 | Each Reference page MUST list every element the pack offers, a platform's page those available on the platform — its own elements first, then the inherited core vocabulary, on a platform's page after the elements available on no other platform — each with its role, positional arguments, defaults, variants and `doc` line, and a mockup rendering it in the pack's style with its source. |
 | C3 | The sample of an element MUST render without any diagnostic; unless the element declares a sample (R-PACK-013.C2), the generator MUST simplify a sample (fewer arguments, no children) until it does, falling back to the bare call. |
 | C4 | A pack's own elements that declare variants SHOULD be shown once per variant (at most eight) in one mockup. |
-| C5 | The generator MUST also maintain the Reference block of the example site's navigation, between the `>>> reference nav` and `<<< reference nav` markers of `mkdocs.yml`, grouping packs as Core, Wireframe (alternative looks of the core vocabulary, such as `sketch`), Desktop, Web, Mobile, "Watch, TV and headset" and Retro — a pack with platforms stands in the group each of them names (R-PACK-047.C1), and a group only platforms name directly before Retro; any other framework pack is Web when its default device uses browser chrome, Mobile when its default device is a phone or tablet, Desktop otherwise — the retro packs in chronological order; the User guide menu of the example site MUST list the packs in the same groups. |
+| C5 | The generator MUST also maintain the Reference block of the example site's navigation, between the `>>> reference nav` and `<<< reference nav` markers of `mkdocs.yml`, grouping packs as Core, Wireframe (alternative looks of the core vocabulary, such as `sketch`), Desktop, Web, Mobile, "Watch, TV and headset", Retro and Retro Mobile — a pack with platforms stands in the group each of them names (R-PACK-047.C1), and a group only platforms name directly before Retro; any other framework pack is Web when its default device uses browser chrome, Mobile when its default device is a phone or tablet, Desktop otherwise — the retro packs in chronological order, in the order of C9; the User guide menu of the example site MUST list the packs in the same groups. |
 | C8 | Both sites MUST keep the header tabs visible at every window width and while scrolling (`navigation.tabs.sticky`, and a stylesheet overriding the theme's narrow-screen rule that moves the tabs into the drawer). |
-| C6 | Both published sites (documentation and example site) MUST enable header tabs and list the same seven top-level sections in the order User guide, Designer, Gallery, Definition, Specification, Implementation, Reference; a section built elsewhere (by the other site, the designer demo at `/designer/`, R-WEB-008.C9, or the pack gallery at `/gallery/`, R-WEB-004.C27) is a link to its published URL. |
+| C6 | Both published sites (documentation and example site) MUST enable header tabs and list the same eight top-level sections in the order User guide, Designer, Gallery, History (R-PACK-049), Definition, Specification, Implementation, Reference; a section built elsewhere (by the other site, the designer demo at `/designer/`, R-WEB-008.C9, or the pack gallery at `/gallery/`, R-WEB-004.C27) is a link to its published URL. |
 | C7 | The site root MUST redirect to the User guide section, which stays published at `/demos/`. |
 | V1 | `python tools/gen_reference.py --check` fails, and with it the test suite, when a Reference page or the nav block differs from what the pack definitions generate. |
+| C9 | Within a group the packs MUST stand in this order: Web by the name the menu shows, compared without regard to case; Desktop by the desktop market share of the system a pack belongs to — Windows (`fluent`), macOS (`swiftui` for macOS, `appkit-classic`, `catalyst`), Linux (`gtk`, `kde-plasma`) — then the toolkits for several systems (`qt`, `avalonia`); Retro and Retro Mobile by the year in the name of each pack; the other groups as they are. |
+| C10 | The Retro Mobile group MUST hold `newton`, `palm`, `wince` and `blackberry`, named with the system and version each imitates and the year of that version — Apple Newton (Newton OS 2.1, 1997), Palm OS 3.5 (2000), Windows CE (Pocket PC 2002, 2001), BlackBerry OS 5 (2009) — and the Mobile group MUST NOT list them; their pages MUST keep their addresses. |
+| C11 | The order of C9 and the groups MUST be one list that the example site's menus, the Reference, `shared/reference/index.json` (R-REPO-003.C8), the pack gallery (R-WEB-004) and the designer's pack choice (R-PACK-047.C9) all read. |
 
 ---
 
@@ -1477,6 +1501,62 @@ TC-M: compare the gallery cards with Apple's iOS 26 and macOS 26 HIG screenshots
 
 ---
 
+### R-PACK-049 — History section of the example site
+
+**Requires:** R-PACK-012
+
+The History serves readers who come for the history rather than the tool (F-23). It is written from sources, not
+from memory: the research notes of 2026-12-16 in the vault are a starting point, and every fact on a page is checked
+against the source it cites, preferring the maker's documents, papers, period magazines and museums over
+encyclopedias. Its mockups are drawn with the packs, so a reader sees each contribution in the look it had and can
+open the pack page to try it.
+
+The tests check the form — every fact cited, every source dated, every system shown in its pack, links both ways —
+not the truth of a fact; that rests on the sources, which a script can fetch again to find addresses that have moved.
+
+**R-PACK-049.TC-1 — Pages, timeline and links of the History**
+
+1. Python test (`test_history.py`): the example site's menu has a History tab after Gallery whose entries are the
+   nine pages of C1 in that order, and each file exists.
+2. The timeline table of `history/index.md` names every shipped, non-hidden pack outside the Web group, with a year,
+   a link to an existing section of an era page and a link to the pack page.
+3. Every era section about a system with a pack contains a `mockitdown` block in that pack and a link to the pack page.
+4. `interaction.md` and `visual-design.md` each contain at least one group of four or more blocks in different packs
+   side by side.
+5. Every pack page of a system in the timeline links to an existing section of the History.
+6. The site builds, and every History block renders without a diagnostic (as for every page, R-PACK-012).
+
+**R-PACK-049.TC-2 — Citations of the History**
+
+1. Python test (`test_history.py`): on every History page each footnote reference has a definition and each
+   definition is referenced; every definition holds an absolute `https` URL and a date in the form
+   `checked YYYY-MM-DD`; the page's last level-two heading is Sources and the footnotes follow it.
+2. No paragraph of a History page that states a year (four digits from 1940 to the present) lacks a footnote reference.
+3. A script in `python/tools/` (run by hand, not in CI, since it needs the network) fetches every cited address and
+   lists those that fail, with the page and footnote; its run is reported in the issue that adds or changes a page.
+4. Manual (TC-M1, by the issue's builder for each page written): each disputed fact gives each version with its
+   source; each claim to be first is qualified; no quotation is longer than one sentence; no encyclopedia is the only
+   source of a disputed fact; the page shows no picture other than mockups.
+
+**Realizes.** F-23
+
+| | Statement |
+|---|---|
+| C1 | The example site MUST have a History section, reached by its own header tab (R-PACK-012.C6), with these pages under `docs/history/`: `index.md` (overview and timeline), `research.md` (1963 to 1983, the research systems and the first commercial interfaces), `personal-computers.md` (1984 to 1992), `mainstream-desktop.md` (1993 to 2007), `modern-desktop.md` (2007 to today), `handhelds.md` (mobile devices from 1993 to the iPhone), `touch.md` (2007 to today: phones, tablets, watch, TV and headset), `interaction.md` and `visual-design.md` (each change across the eras). |
+| C2 | The overview MUST hold a timeline of every system a shipped, non-hidden pack imitates other than the web frameworks, with its year, its name, the organisation that made it, and links to its section of the History and to its pack page. |
+| C3 | Each era page MUST give every system it covers a section of its own that states when it appeared, who made it and what that organisation was and became, the hardware it ran on, what it introduced or popularised in visual design and in interaction, the technical limits that shaped it and the advances that made it possible, its influence, and how it fared. |
+| C4 | Every date, figure, name and claim to be first in the History MUST be followed by a footnote reference whose footnote names the source: its title, its author or publisher, its address as an absolute `https` URL, and the date it was checked. |
+| C5 | Each History page MUST end with a section headed Sources in which its footnotes are listed, and every footnote MUST be referenced and every reference defined. |
+| C6 | A source cited MUST be the most authoritative one found: the maker's own documents and announcements, papers, period publications, museum collections and interviews before encyclopedias; an encyclopedia MUST NOT be the only source of a disputed fact. |
+| C7 | Where sources disagree, the History MUST give each version with its source, and a claim to be first MUST be qualified (for example "the first commercial", "one of the first") or attributed to whoever makes it. |
+| C8 | Each system section whose system has a shipped pack MUST show at least one mockup in that pack, captioned with what it shows of the system's contribution, and MUST link to the pack's page. |
+| C9 | `interaction.md` and `visual-design.md` MUST each show the same task or element in at least four packs of different eras side by side, so that a change can be seen, and link each to the era section that explains it. |
+| C10 | Each pack page of the example site whose system the History covers MUST link to its system's section of the History. |
+| C11 | The History MUST NOT copy text from a source beyond a quotation of one sentence at most, marked as a quotation and cited, and MUST NOT show pictures other than mockups. |
+| V1 | `python/tests/test_history.py` fails when a page of C1 is missing from the menu or the folder, a footnote is unreferenced or undefined or lacks an `https` address or a checked date, a page lacks its Sources section, a section of a system with a pack has no mockup in that pack or no link to the pack page, or a pack page lacks its link into the History. |
+
+---
+
 ### R-PACK-030 — User guide: installation and defined terms
 
 **Requires:** R-PACK-012, R-IMP-007, R-IMP-008, R-IMP-009
@@ -1670,6 +1750,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.27.0 | 2026-12-16 | New R-PACK-049: History section of the example site; define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
 | 0.26.27 | 2026-12-16 | as built (#220): three key figures in a phone's row are drawn smaller in every pack, and the tests over every pack use a Linux reader's letters |
 | 0.26.26 | 2026-12-16 | audit #218: as built — swiftui's six systems and later examples (R-PACK-008.C1, C39), the markup contract and partials (R-PACK-007.C1-C3), designer choice written <pack>/<platform> (R-PACK-047.C9), swiftui-mac-controls and role families watch and windows (A-PACK-2, A-REND-1); R-PACK-008 move recorded as not safe |
 | 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
@@ -1764,6 +1845,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
 | 0.26.24 | 2026-12-16 | as built (#201): text of every element sample at AA, inks for named colours, label colours on charts and callouts, grey disabled buttons in android and flutter; the current page in vuetify; as built (#201): the white clock and date over the home screen's wallpaper named as the exception to AA |
 | 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |
 | 0.26.22 | 2026-12-16 | as built (#200): content past its card or screen in admin-console, data-table and dashboard; minDevice of a table column; compact variants in small retro packs |

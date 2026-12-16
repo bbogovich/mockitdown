@@ -2,16 +2,16 @@
 id: F-3
 title: Framework design packs
 status: active
-version: 0.25.1
-rev: 15
+version: 0.26.0
+rev: 16
 page: FEAT.1
 slot: features
 order: 3
 family: authoring
-source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23, SRC-26, SRC-28, SRC-29, SRC-30, SRC-31, SRC-32]
-hash: c83e17705453
+source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23, SRC-26, SRC-28, SRC-29, SRC-30, SRC-31, SRC-32, SRC-33]
+hash: a78f43ead49b
 requires: [F-2, F-10]
-refs: [R-PACK-009, R-PACK-018]
+refs: [F-14, R-PACK-009, R-PACK-018]
 pins: [definition@0.25.2]
 ---
 
@@ -44,7 +44,7 @@ C19: Packs draw the real logos and system icons of the systems and frameworks th
 AC5: Every pack the example site's Reference section and the gallery list belongs to one of C2, C8, C10, C13, C14, C20 or C21, and no shipped pack is missing from the lists except the easter eggs of C9.
 AC6: Naming an easter-egg pack in a fence (`pack="lcars"`) renders it, while `mockitdown packs` and the Reference section do not list it.
 AC7: A Windows 1.0 mockup of two tiled windows over the desktop and icon area shows the colours of SRC-18#image1.
-AC8: The Amiga, GEM, GEOS, RISC OS, IRIX, BeOS, Xerox Alto, PERQ, Visi On and NeWS packs appear in the Retro group in chronological order, and the Newton, Palm OS, Windows CE and BlackBerry packs in the Mobile group.
+AC8: The Amiga, GEM, GEOS, RISC OS, IRIX, BeOS, Xerox Alto, PERQ, Visi On and NeWS packs appear in the Retro group in chronological order, and the Newton, Palm OS, Windows CE and BlackBerry packs in the Retro Mobile group (F-14.C12).
 AC10: A mockup in the Apple IIgs GS/OS pack renders each of the screens named in C12 — the boot screen, the Launcher, the desktop with drive icons and Trash, a desk accessory, the Control Panel, the Teach editor and the shut-down screen — without a diagnostic, with coloured icons.
 AC12: For every operating-system pack of C16, the gallery's Examples tab shows, before the shared examples, a full-desktop example and a desktop with running applications, at least two of them application mimics, each rendering without a diagnostic, and the pack's example-site page shows the same two desktops.
 AC13: In every operating-system pack whose system had a limited palette, every colour a gallery example paints is one of the pack's period colours, and every icon it shows is one of the pack's own icons.

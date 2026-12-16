@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.27.0 | 2026-12-16 | `PACK.1` | Group order, Retro Mobile and the History tab (R-PACK-012); History section (R-PACK-049), from SRC-33 |
 | 0.26.28 | 2026-12-16 | `REPO.1`, `WEB.2` | As built (#221): R-REPO-003.C11, the Python package's version has one source, version in python/pyproject.toml, reported by __version__ and --version however the package is installed or imported (TC-5); R-WEB-006.C4, the gallery home page installs the TypeScript library from a build of the repository and names a GitHub release only where one is listed |
 | 0.26.27 | 2026-12-16 | `PACK.1`, `WEB.2` | as built (#220): three key figures in a phone's row fit in any reader's letters |
 | 0.26.26 | 2026-12-16 | `ARCH.1`, `ARCH.2`, `PACK.1`, `PACK.5` | audit #218: swiftui's six systems and later examples in R-PACK-008, the markup contract and partials in R-PACK-007, the designer's pack choice in R-PACK-047, swiftui-mac-controls and the watch and windows role families in A-PACK-2 and A-REND-1; suspects settled |

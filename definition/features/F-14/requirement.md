@@ -2,14 +2,14 @@
 id: F-14
 title: Example site as user guide and end-to-end test
 status: active
-version: 0.17.0
-rev: 6
+version: 0.26.0
+rev: 7
 page: FEAT.2
 slot: features
 order: 7
 family: rendering
-source: [SRC-2, SRC-6, SRC-24]
-hash: cbea1259dcd0
+source: [SRC-2, SRC-6, SRC-24, SRC-33]
+hash: a5193029bd87
 refs: [F-18, F-22, F-3, UC-2]
 requires: [F-3, F-18]
 pins: [definition@0.25.2]
@@ -34,3 +34,9 @@ AC6: Following the Installation page literally in a fresh environment produces a
 AC7: The custom-components page shows the import map configuration, a library block used by a later block, qualified references to two libraries, and a template with slots.
 AC9: No term, option, attribute or file name is used on a User guide page without a definition on that page or a link to the page that defines it; a link test over the User guide pages checks this and fails on an undefined term.
 AC8: The retro pages of the example site's navigation and of its Reference section are listed in the order of the years in F-3.C8, and then the packs of F-3.C10 and C13 in the order of AC8 of F-3.
+C10: The packs of the Web group are listed in alphabetical order of the name shown, wherever the groups are listed (SRC-33#web).
+C11: The packs of the Desktop group are listed by the desktop market share of the system they belong to — Windows, macOS, Linux — followed by the toolkits that run on several systems (SRC-33#market-share).
+C12: A Retro Mobile group follows the Retro group and lists the handheld systems of the past — the Newton, Palm OS, Windows CE and BlackBerry packs — in chronological order, each named with the year of the version it imitates, as the Retro packs are (SRC-33#retro-mobile).
+AC10: In the User guide menu, the Reference menu, the gallery's side panel and the designer's pack choice, the Web packs read in alphabetical order, ignoring case.
+AC11: In the same places the Desktop packs read Windows first, then the macOS entries, then the Linux desktops, then Qt and Avalonia; the market share figures behind the order and their source are written down with the date checked.
+AC12: In the same places a Retro Mobile group follows Retro and lists Newton OS 2.1 (1997), Palm OS 3.5 (2000), Pocket PC 2002 (2001) and BlackBerry OS 5 (2009), in that order, each label showing its year, and the Mobile group no longer lists them; links made before to their pages still open them.
