@@ -1,0 +1,328 @@
+/* =====================================================================================
+ * macOS (desktop / wide frames)
+ * ===================================================================================== */
+.mkd-scope .mkd-frame:is([data-device="desktop"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) {
+  --sw-mac: 1;
+}
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar { padding: 0 14px; background: var(--mkd-bg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar__bar,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar__bar { grid-template-columns: auto 1fr auto; min-height: 52px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar__title,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar__title { align-items: flex-start; font-size: 15px; font-weight: 700; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar__subtitle,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar__subtitle { font-size: 11px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar[data-title-mode="large"] .mkd-navbar__title-text,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar[data-title-mode="large"] .mkd-navbar__title-text { visibility: visible; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar__large,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar__large { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar__search,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar__search { position: absolute; right: 14px; top: 10px; width: 200px; padding: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar:has(.mkd-navbar__search) .mkd-navbar__trailing,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar:has(.mkd-navbar__search) .mkd-navbar__trailing { margin-right: 214px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar :is(.mkd-navbar__leading) > .mkd-button,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar :is(.mkd-navbar__trailing) > .mkd-button,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar :is(.mkd-navbar__leading) > .mkd-button,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar :is(.mkd-navbar__trailing) > .mkd-button,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar :is(.mkd-navbar__leading) > .mkd-menu > .mkd-menu__trigger,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar :is(.mkd-navbar__trailing) > .mkd-menu > .mkd-menu__trigger,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar :is(.mkd-navbar__leading) > .mkd-menu > .mkd-menu__trigger,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar :is(.mkd-navbar__trailing) > .mkd-menu > .mkd-menu__trigger,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar :is(.mkd-navbar__leading) > .mkd-group > .mkd-button,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar :is(.mkd-navbar__trailing) > .mkd-group > .mkd-button,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar :is(.mkd-navbar__leading) > .mkd-group > .mkd-button,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar :is(.mkd-navbar__trailing) > .mkd-group > .mkd-button {
+  padding: 0 12px; font-size: 13px; color: var(--mkd-fg);
+}
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar .mkd-button .mkd-icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar .mkd-button .mkd-icon { width: 16px; height: 16px; stroke-width: 1.8; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar .mkd-button:is([data-variant="borderedProminent"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar .mkd-button:is([data-variant="glassProminent"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar .mkd-button:is([data-variant="borderedProminent"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar .mkd-button:is([data-variant="glassProminent"]) { color: #fff; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navbar .mkd-menu__trigger .mkd-button__caret,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navbar .mkd-menu__trigger .mkd-button__caret { display: inline-flex; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-field[data-kind="search"] .mkd-field__control,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-field[data-kind="search"] .mkd-field__control { min-height: 30px; padding: 0 8px; background: var(--mkd-fill-4); box-shadow: inset 0 0 0 1px var(--mkd-mac-control-line); font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-field[data-kind="search"] .mkd-field__icon .mkd-icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-field[data-kind="search"] .mkd-field__icon .mkd-icon { width: 13px; height: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-field__icon[data-mic],
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-field__icon[data-mic] { display: none; }
+
+/* macOS sidebar: inset glass panel, 28 pt rows, grey selection */
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"],
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] { flex-basis: 220px; margin: 8px; border-radius: 18px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-navbar,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-navbar { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-list,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-list { padding: 8px 10px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-list > .mkd-section,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-list > .mkd-section { margin-top: 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-list > .mkd-section > .mkd-section__header,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-list > .mkd-section > .mkd-section__header { padding: 2px 8px 4px; font-size: 11px; font-weight: 700; color: var(--mkd-fg-3); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem { min-height: 28px; padding: 0 8px; border-radius: 8px; gap: 7px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-label,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-label { gap: 7px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-label__icon .mkd-icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-label__icon .mkd-icon { width: 16px; height: 16px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] :is(.mkd-label .mkd-badge),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] :is(.mkd-listitem--wrap > .mkd-badge),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] :is(.mkd-listitem__badge),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] :is(.mkd-label .mkd-badge),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] :is(.mkd-listitem--wrap > .mkd-badge),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] :is(.mkd-listitem__badge) { font-size: 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"],
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"],
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem--wrap:has(> [data-selected="true"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem--wrap:has(> [data-selected="true"]) { background: var(--mkd-sidebar-sel); color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] :is(.mkd-listitem__title),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] :is(.mkd-listitem__detail),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] :is(.mkd-listitem__badge),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] :is(.mkd-listitem__trailing),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] :is(.mkd-listitem__title),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] :is(.mkd-listitem__detail),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] :is(.mkd-listitem__badge),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] :is(.mkd-listitem__trailing),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem--wrap:has(> [data-selected="true"]) .mkd-badge,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem--wrap:has(> [data-selected="true"]) .mkd-badge { color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] .mkd-listitem__title,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] .mkd-listitem__title { color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] .mkd-leading-icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] .mkd-leading-icon,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem--wrap:has(> [data-selected="true"]) .mkd-label__icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col[data-col="sidebar"] .mkd-listitem--wrap:has(> [data-selected="true"]) .mkd-label__icon { color: var(--mkd-accent); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-split__col[data-col="sidebar"] > .mkd-list { background: transparent; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-sidebar,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-sidebar { margin: 8px; border-radius: 18px; padding: 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navitem__row,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navitem__row { min-height: 28px; padding: 0 8px; border-radius: 8px; gap: 7px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navitem[data-selected="true"] > .mkd-navitem__row,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navitem[data-selected="true"] > .mkd-navitem__row { background: var(--mkd-sidebar-sel); color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-navitem[data-selected="true"] > .mkd-navitem__row .mkd-navitem__icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-navitem[data-selected="true"] > .mkd-navitem__row .mkd-navitem__icon { color: var(--mkd-accent); }
+
+/* macOS lists: compact rows, rounded selection, no inset sections */
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="insetGrouped"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="automatic"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="inset"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="plain"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="insetGrouped"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="automatic"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="inset"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="plain"]) { padding: 6px 10px; background: var(--mkd-bg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="insetGrouped"]) > :is(.mkd-listitem),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="insetGrouped"]) > :is(.mkd-labeled),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="automatic"]) > :is(.mkd-listitem),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="automatic"]) > :is(.mkd-labeled),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="inset"]) > :is(.mkd-listitem),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="inset"]) > :is(.mkd-labeled),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="plain"]) > :is(.mkd-listitem),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="plain"]) > :is(.mkd-labeled),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="insetGrouped"]) > :is(.mkd-listitem),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="insetGrouped"]) > :is(.mkd-labeled),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="automatic"]) > :is(.mkd-listitem),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="automatic"]) > :is(.mkd-labeled),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="inset"]) > :is(.mkd-listitem),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="inset"]) > :is(.mkd-labeled),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="plain"]) > :is(.mkd-listitem),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="plain"]) > :is(.mkd-labeled) { background: transparent; border-radius: 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="insetGrouped"]) > .mkd-section > .mkd-section__body,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="automatic"]) > .mkd-section > .mkd-section__body,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="inset"]) > .mkd-section > .mkd-section__body,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="insetGrouped"]) > .mkd-section > .mkd-section__body,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="automatic"]) > .mkd-section > .mkd-section__body,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="inset"]) > .mkd-section > .mkd-section__body { background: transparent; border-radius: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="insetGrouped"]) > .mkd-section > .mkd-section__header,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="automatic"]) > .mkd-section > .mkd-section__header,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-list:is([data-variant="inset"]) > .mkd-section > .mkd-section__header,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="insetGrouped"]) > .mkd-section > .mkd-section__header,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="automatic"]) > .mkd-section > .mkd-section__header,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-list:is([data-variant="inset"]) > .mkd-section > .mkd-section__header { padding: 4px 10px; font-size: 11px; font-weight: 700; text-transform: none; color: var(--mkd-fg-3); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-listitem,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-listitem { gap: 10px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-listitem__subtitle,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-listitem__subtitle { font-size: 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-listitem__badge,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-listitem__badge { font-size: 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-listitem .mkd-avatar,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-listitem .mkd-avatar { width: 32px; height: 32px; font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-leading-icon .mkd-icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-leading-icon .mkd-icon { width: 16px; height: 16px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-leading-icon[data-tinted="true"],
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-leading-icon[data-tinted="true"] { border-radius: 5px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-leading-icon[data-tinted="true"] .mkd-icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-leading-icon[data-tinted="true"] .mkd-icon { width: 13px; height: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"],
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] { background: var(--mkd-accent); color: #fff; border-radius: 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] :is(.mkd-listitem__title),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] :is(.mkd-listitem__subtitle),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] :is(.mkd-listitem__detail),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] :is(.mkd-listitem__trailing),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] :is(.mkd-text),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] :is(.mkd-listitem__title),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] :is(.mkd-listitem__subtitle),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] :is(.mkd-listitem__detail),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] :is(.mkd-listitem__trailing),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"] :is(.mkd-text) { color: #fff; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"]::after,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem[data-selected="true"]::after,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem:has(+ [data-selected="true"])::after,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-split__col:not([data-col="sidebar"]) .mkd-listitem:has(+ [data-selected="true"])::after { display: none; }
+
+/* macOS Form (.formStyle(.grouped)): System Settings boxes */
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-form,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-form { padding: 0 20px 20px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-form > .mkd-section > .mkd-section__header,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-form > .mkd-section > .mkd-section__header { padding: 0 2px 6px; font-size: 13px; font-weight: 700; color: var(--mkd-fg); text-transform: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-form > .mkd-section > .mkd-section__body,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-form > .mkd-section > .mkd-section__body { box-shadow: inset 0 0 0 1px var(--mkd-mac-control-line); background: var(--mkd-fill-4); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-form__row,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-form__row,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) :is(.mkd-section__body) > .mkd-labeled,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) :is(.mkd-form) > .mkd-labeled,
+.mkd-scope .mkd-frame:is([data-device="wide"]) :is(.mkd-section__body) > .mkd-labeled,
+.mkd-scope .mkd-frame:is([data-device="wide"]) :is(.mkd-form) > .mkd-labeled { min-height: 38px; padding: 8px 10px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-form__row::after,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-form__row::after { left: 10px; right: 10px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-form > .mkd-section > .mkd-section__footer,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-form > .mkd-section > .mkd-section__footer { padding: 6px 2px 0; font-size: 11px; }
+
+/* macOS controls: 13 pt, push buttons, small switches */
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-button:is([data-variant="bordered"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-button:is([data-variant="secondary"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-button:is([data-variant="automatic"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-button:is([data-variant="bordered"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-button:is([data-variant="secondary"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-button:is([data-variant="automatic"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) :is(.mkd-vstack) > .mkd-button:not([data-variant]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) :is(.mkd-hstack) > .mkd-button:not([data-variant]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) :is(.mkd-dialog__actions) > .mkd-button:not([data-variant]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) :is(.mkd-card__body) > .mkd-button:not([data-variant]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) :is(.mkd-form__row) > .mkd-button:not([data-variant]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) :is(.mkd-vstack) > .mkd-button:not([data-variant]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) :is(.mkd-hstack) > .mkd-button:not([data-variant]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) :is(.mkd-dialog__actions) > .mkd-button:not([data-variant]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) :is(.mkd-card__body) > .mkd-button:not([data-variant]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) :is(.mkd-form__row) > .mkd-button:not([data-variant]) {
+  height: 24px;
+  padding: 0 12px;
+  background: var(--mkd-mac-control);
+  color: var(--mkd-fg);
+  font-size: 13px;
+  box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-button:is([data-variant="borderedProminent"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-button:is([data-variant="glassProminent"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-button:is([data-variant="primary"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-button:is([data-variant="borderedProminent"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-button:is([data-variant="glassProminent"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-button:is([data-variant="primary"]) { height: 24px; padding: 0 12px; font-size: 13px; font-weight: 400; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-button[data-variant="glass"],
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-button[data-variant="glass"] { height: 28px; padding: 0 12px; font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-button[data-size="large"]:is([data-variant="bordered"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-button[data-size="large"]:is([data-variant="borderedProminent"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-button[data-size="large"]:is([data-variant="bordered"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-button[data-size="large"]:is([data-variant="borderedProminent"]) { height: 30px; font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-button[data-variant="borderless"],
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-button[data-variant="borderless"] { color: var(--mkd-fg-2); }
+/* a push button is as wide as its title in a Form too (R-PACK-014.C17); .frame(maxWidth: .infinity) fills the row */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form__row > .mkd-button:not([data-fill~="x"]) { align-self: flex-start; justify-self: start; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-toggle__track,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-toggle__track { width: 38px; height: 22px; border-radius: 11px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-toggle__thumb,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-toggle__thumb { width: 20px; height: 20px; top: 1px; left: 1px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-toggle[data-on="true"] .mkd-toggle__thumb,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-toggle[data-on="true"] .mkd-toggle__thumb { right: 1px; left: auto; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-toggle[data-on="true"] .mkd-toggle__track,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-accent); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-segmented__items,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-segmented__items { height: 24px; padding: 1px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-segmented__item,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-segmented__item { padding: 0 10px; font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-slider__thumb,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-slider__thumb { width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-slider__track,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-slider__track { height: 4px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-stepper__buttons,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-stepper__buttons { height: 22px; border-radius: 6px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-stepper__button,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-stepper__button { width: 16px; height: 22px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-stepper__button .mkd-icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-stepper__button .mkd-icon { width: 10px; height: 10px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-select .mkd-field__control,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-select .mkd-field__control { min-height: 24px; padding: 0 6px 0 10px; border-radius: 999px; background: var(--mkd-mac-control); color: var(--mkd-fg); box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1); font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-select .mkd-field__icon--end,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-select .mkd-field__icon--end { color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-field[data-variant="roundedBorder"] .mkd-field__control,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-field[data-variant="roundedBorder"] .mkd-field__control,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-form__row > .mkd-textfield .mkd-field__control,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-form__row > .mkd-textfield .mkd-field__control { min-height: 22px; padding: 0 6px; border: 0; border-radius: 6px; background: var(--mkd-field-bg); box-shadow: inset 0 0 0 1px var(--mkd-field-border); font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-datepicker .mkd-field__control,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-datepicker .mkd-field__control { min-height: 22px; padding: 0 8px; border-radius: 6px; font-size: 13px; }
+
+/* macOS Table: alternating rows, small header */
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-table,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-table { font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-table th,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-table th { padding: 4px 10px; font-size: 12px; font-weight: 500; border-bottom: 1px solid var(--mkd-separator); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-table th + th,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-table th + th { box-shadow: inset 1px 0 0 var(--mkd-separator); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-table td,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-table td { padding: 5px 10px; border-bottom: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-table tbody tr:nth-child(even) td,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-table tbody tr:nth-child(even) td { background: var(--mkd-mac-row-alt); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-table tbody tr[aria-selected="true"] td,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-table tbody tr[aria-selected="true"] td { background: var(--mkd-accent); color: #fff; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-table tbody tr[aria-selected="true"] td:first-child,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-table tbody tr[aria-selected="true"] td:first-child { border-radius: 6px 0 0 6px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-table tbody tr[aria-selected="true"] td:last-child,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-table tbody tr[aria-selected="true"] td:last-child { border-radius: 0 6px 6px 0; }
+
+/* macOS menus: compact, accent highlight */
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menu__popup,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menu__popup { min-width: 200px; padding: 5px; border-radius: 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem { min-height: 24px; padding: 0 10px; gap: 7px; border-radius: 7px; font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem__icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem__icon { width: 16px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem__icon .mkd-icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem__icon .mkd-icon,
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem__check .mkd-icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem__check .mkd-icon { width: 14px; height: 14px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem:is([data-selected="true"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem:is([data-state="hover"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem:is([data-selected="true"]),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem:is([data-state="hover"]) { background: var(--mkd-accent); color: #fff; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem:is([data-selected="true"]) :is(.mkd-menuitem__icon),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem:is([data-selected="true"]) :is(.mkd-menuitem__shortcut),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem:is([data-state="hover"]) :is(.mkd-menuitem__icon),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem:is([data-state="hover"]) :is(.mkd-menuitem__shortcut),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem:is([data-selected="true"]) :is(.mkd-menuitem__icon),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem:is([data-selected="true"]) :is(.mkd-menuitem__shortcut),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem:is([data-state="hover"]) :is(.mkd-menuitem__icon),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem:is([data-state="hover"]) :is(.mkd-menuitem__shortcut) { color: #fff; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menuitem__shortcut,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menuitem__shortcut { font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menu__popup > .mkd-divider,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menu__popup > .mkd-divider { margin: 5px 10px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-menu__trigger .mkd-button__caret,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-menu__trigger .mkd-button__caret { display: inline-flex; }
+
+/* macOS cards / GroupBox */
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-card,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-card { --sw-card-spill: 10px; border-radius: 12px; background: var(--sw-card-bg, var(--mkd-fill-4)); box-shadow: inset 0 0 0 1px var(--mkd-mac-control-line); }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-card__header,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-card__header { padding: 10px 12px 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-card__body,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-card__body { padding: 8px 12px 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-dialog[data-variant="unavailable"] .mkd-dialog__title,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-dialog[data-variant="unavailable"] .mkd-dialog__title { font-size: 17px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-dialog[data-variant="unavailable"] :is(.mkd-dialog__message),
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-dialog[data-variant="unavailable"] :is(.mkd-dialog__message .mkd-text),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-dialog[data-variant="unavailable"] :is(.mkd-dialog__message),
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-dialog[data-variant="unavailable"] :is(.mkd-dialog__message .mkd-text) { font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"]) .mkd-dialog[data-variant="unavailable"] .mkd-dialog__icon .mkd-icon,
+.mkd-scope .mkd-frame:is([data-device="wide"]) .mkd-dialog[data-variant="unavailable"] .mkd-dialog__icon .mkd-icon { width: 40px; height: 40px; }
+

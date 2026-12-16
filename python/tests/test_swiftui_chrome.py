@@ -14,11 +14,12 @@ import unittest
 from pathlib import Path
 
 from tests.helpers import ROOT, diags, html
+from tests.swiftui_css import swiftui_css
 from mockitdown import cli, fence
 
 SHARED = ROOT.parent / "shared"
 PACK = json.loads((SHARED / "packs" / "swiftui" / "pack.json").read_text(encoding="utf-8"))
-CSS = (SHARED / "packs" / "swiftui" / "pack.css").read_text(encoding="utf-8")
+CSS = swiftui_css()
 BASE_CSS = (SHARED / "packs" / "base" / "pack.css").read_text(encoding="utf-8")
 
 V1 = PACK["elements"]["NavigationSplitView"]["sample"]

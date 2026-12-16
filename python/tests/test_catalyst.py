@@ -7,6 +7,7 @@ import re
 import unittest
 
 from tests.helpers import ROOT
+from tests.swiftui_css import swiftui_css
 from tests.retro_helpers import SHARED, _pack_json, _patterns_for
 from mockitdown import RenderOptions, render
 from mockitdown.packs import PackRegistry
@@ -94,7 +95,7 @@ class CatalystPackTests(unittest.TestCase):
         self.assertIn("{ zoom: 0.77; }", self.css)
         self.assertAlmostEqual(17 * 0.77, 13.09)
         # the Mac idiom's toggles are swiftui's check boxes, the iPad idiom's its switches
-        swiftui = (SHARED / "packs" / "swiftui" / "pack.css").read_text(encoding="utf-8")
+        swiftui = swiftui_css()
         self.assertRegex(swiftui, r'\.mkd-frame\[data-idiom="mac"\]\) \.mkd-toggle__thumb \{ display: none; \}')
         res = render(SCREEN + ".userInterfaceIdiom(.phone)\n", RenderOptions(pack=PACK))
         self.assertEqual([d.code for d in res.diagnostics], ["modifier"])

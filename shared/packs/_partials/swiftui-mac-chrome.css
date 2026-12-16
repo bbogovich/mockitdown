@@ -1,0 +1,122 @@
+/* =====================================================================================
+ * Multi-platform chrome (R-DEV-010): the macOS 26 window and its unified toolbar, the floating
+ * sidebars of macOS 26 and iPadOS 26, the windowed iPad app, and the containers adapting to the form.
+ * The frame says which: data-chrome (ios | ipados | macos), data-titlebar (unified | toolbar),
+ * data-windowed, data-device.
+ * ===================================================================================== */
+
+/* toolbar items (macOS and iPadOS): icon-only when they have an icon, side by side in one Liquid Glass capsule */
+.mkd-scope .mkd-frame:is([data-chrome="macos"], [data-chrome="ipados"]) :is(.mkd-navbar__leading, .mkd-navbar__trailing, .mkd-split__toolbar, .mkd-chrome__toolbar):has(> .mkd-button:not([data-variant="borderedProminent"], [data-variant="glassProminent"])):not(:has(> :not(.mkd-button))) {
+  display: flex; align-items: center; justify-self: end; width: max-content; height: var(--sw-glass-btn); padding: 0 4px; gap: 0; border-radius: 999px;
+  background: var(--mkd-glass-bg); box-shadow: var(--mkd-glass-shadow), inset 0 0 0 1px var(--mkd-glass-edge); backdrop-filter: blur(14px) saturate(1.8);
+}
+.mkd-scope .mkd-frame:is([data-chrome="macos"], [data-chrome="ipados"]) :is(.mkd-navbar__leading, .mkd-navbar__trailing, .mkd-split__toolbar, .mkd-chrome__toolbar):not(:has(> :not(.mkd-button))) > .mkd-button:is([data-el]):not([data-variant="borderedProminent"], [data-variant="glassProminent"]) {
+  height: var(--sw-glass-btn); min-width: var(--sw-glass-btn); padding: 0 10px; gap: 6px; border: 0; border-radius: 999px;
+  background: none; box-shadow: none; backdrop-filter: none; color: var(--mkd-fg);
+}
+.mkd-scope .mkd-frame:is([data-chrome="macos"], [data-chrome="ipados"]) :is(.mkd-navbar__leading, .mkd-navbar__trailing, .mkd-split__toolbar, .mkd-chrome__toolbar) > .mkd-button:has(> .mkd-button__icon) > .mkd-button__label { display: none; }
+.mkd-scope .mkd-frame[data-chrome="macos"] :is(.mkd-navbar__leading, .mkd-navbar__trailing, .mkd-split__toolbar, .mkd-chrome__toolbar) > .mkd-button .mkd-icon { width: 17px; height: 17px; stroke-width: 1.8; }
+.mkd-scope .mkd-frame[data-chrome="ipados"] :is(.mkd-navbar__leading, .mkd-navbar__trailing, .mkd-split__toolbar, .mkd-chrome__toolbar) > .mkd-button .mkd-icon { width: 21px; height: 21px; }
+.mkd-scope .mkd-frame[data-chrome="macos"] { --sw-glass-btn: 36px; }
+
+/* macOS title bar: a centred title (32 points), or unified with the root's toolbar row (52 points) */
+.mkd-scope :is(.mkd-frame, .mkd-window)[data-titlebar="toolbar"] > .mkd-chrome--titlebar[data-chrome="macos"] { height: 52px; padding: 0 10px 0 20px; background: var(--mkd-bg); }
+.mkd-scope :is(.mkd-frame, .mkd-window)[data-titlebar="toolbar"] > .mkd-chrome--titlebar .mkd-chrome__title { font-size: 15px; font-weight: 700; }
+.mkd-scope :is(.mkd-frame, .mkd-window)[data-titlebar="unified"] > .mkd-screen > .mkd-navstack > .mkd-navbar { padding-right: 10px; }
+.mkd-scope :is(.mkd-frame, .mkd-window)[data-titlebar="unified"] > .mkd-screen > .mkd-navstack > .mkd-navbar > .mkd-navbar__bar { min-height: 52px; }
+.mkd-scope :is(.mkd-frame, .mkd-window)[data-titlebar="unified"] > .mkd-screen > .mkd-navstack > .mkd-navbar > .mkd-navbar__large { margin-left: 78px; }
+.mkd-scope :is(.mkd-frame, .mkd-window)[data-titlebar="unified"] > .mkd-chrome--titlebar[data-chrome="macos"] { height: 52px; padding: 0 0 0 20px; background: none; }
+
+/* NavigationSplitView with macOS chrome (C3): the sidebar an inset rounded translucent panel running under
+   the title bar, the traffic lights over it, the sidebar toggle at its trailing end of the toolbar row;
+   the other columns' titles leading in the toolbar row, their items trailing */
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split[data-variant] > .mkd-split__col[data-col="sidebar"],
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__col[data-col="sidebar"] {
+  flex: 0 0 220px; margin: 8px; padding-top: 44px; border-radius: 12px;
+  background: var(--mkd-sidebar-bg); box-shadow: 0 0 0 0.5px var(--mkd-glass-line), 0 1px 10px rgb(0 0 0 / 0.06); backdrop-filter: none;
+}
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__col[data-col="sidebar"] + .mkd-split__col { border-left: 0; }
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split[data-variant="prominentDetail"] > .mkd-split__col[data-col="sidebar"] { margin: 0; width: 220px; }
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split[data-variant="prominentDetail"] > .mkd-split__col:not([data-col="sidebar"]) > .mkd-split__header,
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split[data-variant="prominentDetail"] > .mkd-split__col:not([data-col="sidebar"]) > .mkd-navstack > .mkd-navbar { padding-left: 244px; }
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-list { padding-top: 0; }
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-list > .mkd-section:first-child { margin-top: 4px; }
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__toggle {
+  display: inline-flex; position: absolute; z-index: 6; top: 12px; left: 192px; width: 28px; height: 28px;
+  align-items: center; justify-content: center; border-radius: 6px; color: var(--mkd-fg-2);
+}
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__toggle .mkd-icon { width: 18px; height: 18px; stroke-width: 1.7; }
+/* a sidebar's title is the window's: shown in the toolbar row when no other column has one */
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__col[data-col="sidebar"] > .mkd-split__header { display: none; }
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split:not(:has(> .mkd-split__col:not([data-col="sidebar"]) :is(.mkd-split__title, .mkd-navbar__title-text))) > .mkd-split__col[data-col="sidebar"] > .mkd-split__header {
+  display: flex; position: absolute; z-index: 4; top: 0; left: 252px; height: 52px; padding: 0;
+}
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__col > .mkd-split__header .mkd-split__title { font-size: 15px; font-weight: 700; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__col:not([data-col="sidebar"]) > .mkd-split__header { justify-content: flex-start; min-height: 52px; padding: 0 10px 0 16px; }
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-split > .mkd-split__col:not([data-col="sidebar"]) > .mkd-navstack > .mkd-navbar { padding: 0 10px 0 16px; }
+
+/* NavigationSplitView with iPadOS chrome (C6): an inset, rounded Liquid Glass panel over the detail's
+   background holding the toggle, the sidebar's title and its rows */
+.mkd-scope .mkd-frame[data-chrome="ipados"] .mkd-split[data-variant] > .mkd-split__col[data-col="sidebar"],
+.mkd-scope .mkd-frame[data-chrome="ipados"] .mkd-split > .mkd-split__col[data-col="sidebar"] {
+  flex: 0 0 320px; margin: 8px; padding-top: 60px; border-radius: 26px;
+  background: var(--mkd-sidebar-bg); box-shadow: var(--mkd-glass-shadow), inset 0 0 0 1px var(--mkd-glass-edge); backdrop-filter: blur(24px) saturate(1.6);
+}
+.mkd-scope .mkd-frame[data-chrome="ipados"] .mkd-split > .mkd-split__col[data-col="sidebar"] + .mkd-split__col { border-left: 0; }
+.mkd-scope .mkd-frame[data-chrome="ipados"] .mkd-split[data-variant="prominentDetail"] > .mkd-split__col[data-col="sidebar"] { margin: 0; }
+.mkd-scope .mkd-frame[data-chrome="ipados"] .mkd-split > .mkd-split__col[data-col="sidebar"] > .mkd-split__header { padding-top: 0; }
+.mkd-scope .mkd-frame[data-chrome="ipados"] .mkd-split > .mkd-split__toggle {
+  display: inline-flex; position: absolute; z-index: 6; top: 18px; left: 20px; width: 40px; height: 40px;
+  align-items: center; justify-content: center; border-radius: 50%; color: var(--mkd-fg);
+  background: var(--mkd-glass-bg); box-shadow: var(--mkd-glass-shadow), inset 0 0 0 1px var(--mkd-glass-edge);
+}
+.mkd-scope .mkd-frame[data-chrome="ipados"] .mkd-split > .mkd-split__toggle .mkd-icon { width: 21px; height: 21px; }
+
+/* a sidebar-style List inside the floating sidebar is flat: the column is the panel */
+.mkd-scope .mkd-frame:is([data-chrome="macos"], [data-chrome="ipados"]) .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-list[data-variant="sidebar"] {
+  margin: 0; padding: 0 10px 12px; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none;
+}
+
+/* the windowed iPad app (C4): lights at the window's top leading corner, the toggle beside them */
+.mkd-scope .mkd-frame[data-windowed="true"] .mkd-split > .mkd-split__toggle { top: 12px; left: 84px; width: 32px; height: 32px; }
+.mkd-scope .mkd-frame[data-windowed="true"] .mkd-split > .mkd-split__col[data-col="sidebar"] { padding-top: 52px; }
+.mkd-scope .mkd-frame[data-windowed="true"] > .mkd-screen > .mkd-tabs[data-variant="sidebarAdaptable"][data-placement] > .mkd-tabs__bar { padding-top: 44px; }
+
+/* TabView(.sidebarAdaptable) on iPadOS and macOS (C5): the sidebar floats as the split view's does */
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-tabs[data-variant="sidebarAdaptable"][data-placement] > .mkd-tabs__bar {
+  margin: 8px; padding: 44px 10px 10px; border-radius: 12px; box-shadow: 0 0 0 0.5px var(--mkd-glass-line), 0 1px 10px rgb(0 0 0 / 0.06);
+}
+.mkd-scope .mkd-frame[data-chrome="macos"] .mkd-tabs[data-variant="sidebarAdaptable"] > .mkd-tabs__panel { padding-top: 60px; }
+.mkd-scope .mkd-frame[data-chrome="ipados"] .mkd-tabs[data-variant="sidebarAdaptable"][data-placement] > .mkd-tabs__bar {
+  margin: 8px; padding: 14px 10px; border-radius: 26px; box-shadow: var(--mkd-glass-shadow), inset 0 0 0 1px var(--mkd-glass-edge);
+}
+
+/* NavigationSplitView on a phone (C5): collapsed to its sidebar in a navigation stack — large title,
+   inset-grouped rows with chevrons, no selection; the other columns are pushed, not shown */
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col:not([data-col="sidebar"]) { display: none; }
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split[data-variant] > .mkd-split__col[data-col="sidebar"],
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] {
+  position: static; flex: 1 1 auto; width: auto; margin: 0; border-radius: 0; background: var(--mkd-grouped-bg); box-shadow: none; backdrop-filter: none;
+}
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] > .mkd-split__header { padding: 4px 20px 6px; }
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-list { padding: 0 16px 16px; }
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-list > .mkd-section > .mkd-section__body { gap: 0; border-radius: var(--sw-section-r); background: var(--mkd-cell-bg); overflow: hidden; }
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-list > :is(.mkd-listitem, .mkd-listitem--wrap) { background-color: var(--mkd-cell-bg); }
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] :is(.mkd-listitem, .mkd-listitem--wrap)[data-el],
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] :is(.mkd-listitem, .mkd-listitem--wrap):is([data-selected], [data-child]) {
+  min-height: 52px; padding: 0 16px; border-radius: 0; color: var(--mkd-fg);
+  background: linear-gradient(var(--mkd-separator), var(--mkd-separator)) right bottom / calc(100% - 54px) 0.5px no-repeat, none;
+}
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] :is(.mkd-listitem, .mkd-listitem--wrap):last-child { background: none; }
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] :is(.mkd-listitem, .mkd-listitem--wrap)::after {
+  content: ""; display: block; position: static; flex: none; width: 8px; height: 8px; margin: 0 4px 0 auto; border: solid var(--mkd-chevron); border-width: 2px 2px 0 0; background: none; transform: rotate(45deg);
+}
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-listitem--wrap:has(> [data-selected="true"]) :is(.mkd-label__icon, .mkd-label__title, .mkd-badge),
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-listitem[data-selected="true"] :is(.mkd-listitem__title, .mkd-leading-icon, .mkd-listitem__badge) { color: inherit; }
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-label__icon { color: var(--mkd-accent); }
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-label .mkd-badge { margin-left: auto; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame[data-device^="phone"] .mkd-split > .mkd-split__col[data-col="sidebar"] .mkd-label { flex: 1 1 auto; }
+.mkd-scope .mkd-frame:is([data-chrome="macos"], [data-chrome="ipados"]) .mkd-navbar__leading:has(> .mkd-button) { justify-self: start; }
+/* the collapsed split view paints the phone in the grouped background, status bar and home indicator included */
+.mkd-scope .mkd-frame[data-device^="phone"]:has(> .mkd-screen > .mkd-split) { --mkd-bg: var(--mkd-grouped-bg); }
+

@@ -1,0 +1,135 @@
+/* ---------- watchOS: the watch form (R-DEV-011.C5) ----------
+   On the black display (darkForms: the dark tokens in either appearance): a List's rows as separate rounded
+   platters, a Button as a full-width capsule, a Toggle as a platter with its switch trailing, a Picker as a
+   wheel with its label on its frame (formVariants), a TabView as vertical pages with their indicator beside the Digital
+   Crown, the navigation title under the time (base pack), and text in watchOS's sizes (xLarge, the default
+   of the 46 mm watch). `:not(#mkd-watch)` outweighs the phone's chains of :is() it restyles. */
+.mkd-scope .mkd-frame[data-device="watch"] {
+  --sw-row-h: 52px; --sw-row-py: 10px; --sw-row-px: 14px; --sw-inset: 4px; --sw-section-r: 22px; --sw-section-gap: 12px;
+  --sw-glass-btn: 40px; --sw-chevron: 12px; --sw-lead: 26px;
+}
+.mkd-scope .mkd-frame[data-device="watch"] > :is(.mkd-screen, .mkd-chrome) {
+  --mkd-bg: #000000; --mkd-grouped-bg: #000000; --mkd-cell-bg: #222223; --mkd-cell-pressed: #3a3a3c;
+  --mkd-font: "SF Compact Text", "SF Compact Display", "SF Compact", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mkd-font-rounded: "SF Compact Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mkd-font-size: 17px; --mkd-line-height: 1.15; --mkd-icon-size: 18px; --mkd-control-h: 50px;
+  --mkd-fs-display: 40px; --mkd-fs-largeTitle: 40px; --mkd-fs-title: 38px; --mkd-fs-title2: 30px; --mkd-fs-title3: 20px;
+  --mkd-fs-headline: 17px; --mkd-fs-body: 17px; --mkd-fs-callout: 16px; --mkd-fs-subheadline: 16px;
+  --mkd-fs-footnote: 14px; --mkd-fs-caption: 16px; --mkd-fs-caption2: 15px; --mkd-fs-overline: 14px;
+  font-family: var(--mkd-font); font-size: var(--mkd-font-size); line-height: var(--mkd-line-height);
+}
+.mkd-scope .mkd-frame[data-device="watch"] > .mkd-chrome--status { font-family: var(--mkd-font-rounded); }
+/* .containerBackground(_:for:) tints the whole display behind the content, as watchOS does; black without it */
+.mkd-scope .mkd-frame[data-device="watch"][style*="--mkd-container-bg"] > .mkd-screen {
+  --mkd-bg: transparent; --mkd-grouped-bg: transparent; --mkd-cell-bg: rgb(255 255 255 / 0.17); background: linear-gradient(180deg, color-mix(in srgb, var(--mkd-container-bg) 52%, #000000), color-mix(in srgb, var(--mkd-container-bg) 20%, #000000));
+}
+.mkd-scope .mkd-frame[data-device="watch"][style*="--mkd-container-bg"] > .mkd-chrome--status .mkd-chrome__title { color: #ffffff; }
+/* the title is in the status row; the back button and the toolbar's items are 35-point glass circles in the display's
+   corners (the HIG's toolbar pictures), positioned against the display, so the containers between are static */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-screen :is(.mkd-tabs, .mkd-tabs__panel, .mkd-navstack, .mkd-navstack__content, .mkd-split, .mkd-split__col) { position: static; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-navbar { position: static; padding: 0 6px; background: none; border: 0; box-shadow: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-navbar__title, .mkd-navbar__large, .mkd-navbar__subtitle, .mkd-split__title) { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-navbar:not(:has(.mkd-navbar__search)) { height: 0; padding: 0; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-navbar__bar, .mkd-split__header) {
+  position: absolute; z-index: 21; top: 18px; left: 15px; right: 15px; display: flex; justify-content: space-between; min-height: 0; height: 35px; padding: 0; gap: 8px; pointer-events: none;
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-navbar__trailing { margin-left: auto; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-navbar__leading, .mkd-navbar__trailing, .mkd-split__toolbar) { flex: none; gap: 5px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-navstack__content { padding-top: 0; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-screen :is(.mkd-navbar__back, :is(.mkd-navbar__bar, .mkd-split__toolbar, .mkd-bottombar) :is(.mkd-button, .mkd-menu__trigger)) {
+  display: inline-flex; align-items: center; justify-content: center; align-self: center; flex: none; width: auto; min-width: 35px; height: 35px; min-height: 0; padding: 0 10px; border: 0; border-radius: 999px;
+  background: rgb(28 28 30 / 0.55); color: #ffffff; font-size: 15px; font-weight: 500; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13), inset 0 1px 1px rgb(255 255 255 / 0.1); backdrop-filter: blur(10px) saturate(1.6);
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-screen :is(.mkd-navbar__back, :is(.mkd-navbar__bar, .mkd-split__toolbar, .mkd-bottombar) :is(.mkd-button, .mkd-menu__trigger):is([data-icon-only="true"], :has(> .mkd-button__icon))) { width: 35px; padding: 0; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-navbar__bar, .mkd-split__toolbar, .mkd-bottombar) :is(.mkd-button, .mkd-menu__trigger):has(> .mkd-button__icon) > .mkd-button__label { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-screen :is(.mkd-navbar__bar, .mkd-split__toolbar, .mkd-bottombar) .mkd-button:is([data-variant="borderedProminent"], [data-variant="glassProminent"]) { background: var(--sw-prominent); color: #000000; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-navbar__back, .mkd-navbar__bar, .mkd-split__toolbar, .mkd-bottombar) .mkd-icon { width: 19px; height: 19px; stroke-width: 2.4; color: inherit; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-bottombar { position: absolute; z-index: 21; bottom: 14px; left: 15px; right: 15px; height: 46px; min-height: 0; padding: 0; border: 0; background: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-screen .mkd-bottombar > :is(.mkd-button, .mkd-menu):nth-child(2):nth-last-child(2) { width: 46px; height: 46px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-bottombar > :is(.mkd-button, .mkd-menu):nth-child(2):nth-last-child(2) .mkd-icon { width: 26px; height: 26px; }
+/* the time and title make room: beside a leading circle, centred between two */
+.mkd-scope .mkd-frame[data-device="watch"]:has(.mkd-navbar__leading > *) > .mkd-chrome--status { padding-left: 56px; }
+.mkd-scope .mkd-frame[data-device="watch"]:has(.mkd-navbar__trailing > *, .mkd-split__toolbar > *) > .mkd-chrome--status { align-items: center; padding-left: 56px; padding-right: 56px; }
+.mkd-scope .mkd-frame[data-device="watch"]:has(.mkd-navbar__leading > *, .mkd-navbar__trailing > *, .mkd-split__toolbar > *) > .mkd-screen { padding-top: 60px; }
+/* NavigationSplitView: its sidebar alone, in a navigation stack */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-split > .mkd-split__col:not([data-col="sidebar"]) { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-split[class] > .mkd-split__col[data-col="sidebar"] { flex: 1 1 auto; width: auto; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-split .mkd-split__col[data-col="sidebar"] :is(.mkd-listitem, .mkd-listitem--wrap)[class] { color: var(--mkd-fg); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-split .mkd-split__col[data-col="sidebar"] .mkd-label__icon { color: var(--mkd-accent); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-split .mkd-split__col[data-col="sidebar"] .mkd-listitem :is(.mkd-label__title, .mkd-listitem__title) { color: inherit; }
+/* a stack without padding of its own stands 15 points from the display's sides, as the HIG's button picture draws it */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-screen, .mkd-navstack__content, .mkd-tabs__panel, .mkd-scroll):has(> [data-el="VStack"]:not([style*="padding"])) { padding-left: 15px; padding-right: 15px; }
+/* lists and forms: rows as separate platters, no separators */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) {
+  gap: 6px; padding: 4px var(--sw-inset) 28px; background: var(--mkd-bg);
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) > :first-child { margin-top: 0; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) > .mkd-section { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) > .mkd-section > .mkd-section__body { display: flex; flex-direction: column; gap: 6px; overflow: visible; border-radius: 0; background: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) > .mkd-section > :is(.mkd-section__header, .mkd-section__footer) {
+  padding: 2px 10px; font-size: var(--mkd-fs-footnote); text-transform: none; color: var(--mkd-fg-2);
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list:not([data-variant="plain"]), .mkd-form, .mkd-section__body) > :is(.mkd-listitem, .mkd-form__row, .mkd-labeled) {
+  flex: none; min-height: var(--sw-row-h); margin: 0; padding: var(--sw-row-py) var(--sw-row-px); border-radius: var(--sw-section-r); background: var(--mkd-cell-bg);
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-listitem, .mkd-form__row, .mkd-labeled)::after { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem__subtitle { font-size: var(--mkd-fs-footnote); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-leading-icon .mkd-icon { width: 20px; height: 20px; }
+/* Button: a full-width capsule; in a row, the row is its platter */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-button:not([data-variant="plain"], [data-variant="borderless"], [data-variant="link"], [data-icon-only="true"]) {
+  align-self: stretch; justify-content: center; min-height: 50px; height: auto; padding: 0 14px; border-radius: 999px;
+  background: var(--mkd-cell-bg); color: var(--mkd-fg); font-size: var(--mkd-fs-body); font-weight: 400;
+}
+/* a prominent one is filled with the tint, watchOS's green unless .tint(…) sets another (--sw-prominent), its text dark on a light tint */
+.mkd-scope .mkd-frame[data-device="watch"] > .mkd-screen { --sw-prominent: var(--mkd-color-green); }
+.mkd-scope .mkd-frame[data-device="watch"] > .mkd-screen [style*="--mkd-accent:"] { --sw-prominent: var(--mkd-accent); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-button:is([data-variant="borderedProminent"], [data-variant="glassProminent"], [data-variant="primary"], [data-variant="filled"]) { min-height: 53px; background: var(--sw-prominent); color: #000000; font-weight: 500; box-shadow: none; }
+@supports (color: oklch(from red l c h)) {
+  .mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-button:is([data-variant="borderedProminent"], [data-variant="glassProminent"], [data-variant="primary"], [data-variant="filled"]) { color: oklch(from var(--sw-prominent) clamp(0, (0.7 - l) * 1000, 1) 0 0); }
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-button[data-role="destructive"] { color: var(--mkd-danger); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-button[data-role="destructive"]:is([data-variant="borderedProminent"], [data-variant="glassProminent"], [data-variant="primary"]) { background: var(--mkd-danger); color: #ffffff; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap > .mkd-button { min-height: 0; padding: 0; border-radius: 0; background: none; justify-content: flex-start; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap:has(> .mkd-button:not([data-variant="plain"], [data-variant="borderless"], [data-variant="link"])) { justify-content: center; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap:has(> .mkd-button:not([data-variant="plain"], [data-variant="borderless"], [data-variant="link"])) > .mkd-button { justify-content: center; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap:has(> .mkd-button:is([data-variant="borderedProminent"], [data-variant="glassProminent"], [data-variant="primary"], [data-variant="filled"])) { padding: 0 11px; background: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap > .mkd-button:is([data-variant="borderedProminent"], [data-variant="glassProminent"], [data-variant="primary"], [data-variant="filled"]) { flex: 1 1 auto; min-height: 53px; padding: 0 14px; border-radius: 999px; background: var(--sw-prominent); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap > .mkd-button[data-role="destructive"]:is([data-variant="borderedProminent"], [data-variant="glassProminent"], [data-variant="primary"]) { background: var(--mkd-danger); }
+/* Toggle: a platter, its switch trailing */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-toggle { align-self: stretch; justify-content: space-between; gap: 8px; font-size: var(--mkd-fs-body); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :not(.mkd-listitem--wrap, .mkd-form__row) > .mkd-toggle { min-height: var(--sw-row-h); padding: var(--sw-row-py) var(--sw-row-px); border-radius: var(--sw-section-r); background: var(--mkd-cell-bg); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-listitem--wrap > .mkd-toggle { flex: 1 1 auto; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-toggle__track { flex: none; width: 42px; height: 26px; border-radius: 13px; background: var(--mkd-switch-off); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-switch-on); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-toggle__thumb { top: 2px; left: 2px; width: 22px; height: 22px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-toggle[data-on="true"] .mkd-toggle__thumb { left: auto; right: 2px; }
+/* Picker: a wheel framed in green as the Digital Crown's focus, its label a green tag on the frame's top edge */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel { display: flex; flex-direction: column; align-self: stretch; align-items: stretch; gap: 0; padding: 9px 0 0; font-size: 20px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__label {
+  position: absolute; z-index: 1; top: 0; left: 50%; transform: translateX(-50%); height: 18px; padding: 0 5px; border-radius: 5px;
+  background: var(--mkd-color-green); color: #000000; font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap;
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__band { left: 0; right: 0; top: auto; bottom: 0; height: 88px; border: 2px solid var(--mkd-color-green); border-radius: 14px; background: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__column { min-width: 0; height: 88px; padding: 10px 10px 0; grid-template-rows: 0 24px 30px 24px 0; align-content: center; overflow: hidden; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__item { font-size: 15px; color: var(--mkd-fg-3); transform: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__item:is([data-offset="-2"], [data-offset="2"]) { visibility: hidden; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__item[aria-selected="true"] { font-size: 22px; font-weight: 600; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list, .mkd-form, .mkd-section__body) > .mkd-listitem--wrap:has(> .mkd-wheel) { padding: 0; background: none; }
+/* TabView: vertical pages, the page indicator beside the Digital Crown */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__bar {
+  position: absolute; z-index: 22; top: 57px; right: 2px; bottom: auto; left: auto; transform: none; display: flex; flex-direction: column;
+  width: auto; height: auto; margin: 0; padding: 0; gap: 2px; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none;
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__bar > .mkd-tabs__tab {
+  position: relative; flex: none; width: 6px; height: 6px; min-width: 0; padding: 0; border-radius: 3px; background: #6a6a6c; font-size: 0;
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__bar > .mkd-tabs__tab[aria-selected="true"] { background: #ffffff; }
+/* a page that scrolls: its dot is a track, the white thumb at its top */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs:has(> .mkd-tabs__panel :is(.mkd-list, .mkd-form, .mkd-scroll)) > .mkd-tabs__bar > .mkd-tabs__tab[aria-selected="true"] { height: 21px; background: #6a6a6c; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs:has(> .mkd-tabs__panel :is(.mkd-list, .mkd-form, .mkd-scroll)) > .mkd-tabs__bar > .mkd-tabs__tab[aria-selected="true"]::before {
+  content: ""; position: absolute; top: 1px; left: 1px; width: 4px; height: 8px; border-radius: 2px; background: #ffffff;
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__bar > .mkd-tabs__tab > * { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__bar > .mkd-tabs__tab:only-child { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-tabs > .mkd-tabs__panel { padding: 0; }
+

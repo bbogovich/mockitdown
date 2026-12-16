@@ -13,6 +13,7 @@ import re
 import unittest
 
 from tests.helpers import ROOT, diags, html
+from tests.swiftui_css import swiftui_css
 from mockitdown import RenderOptions, cli, render, stylesheet
 from mockitdown.options import DEVICES
 from mockitdown.packs import registry
@@ -218,7 +219,7 @@ class WatchForm(unittest.TestCase):
             self.assertNotIn("--mkd-hour", other)
 
     def test_watch_styles(self):
-        css = (SHARED / "packs" / "swiftui" / "pack.css").read_text(encoding="utf-8")
+        css = swiftui_css()
         block = css[css.index("watchOS: the watch form (R-DEV-011.C5)"):]
         for needle in ("--mkd-fs-body: 17px", "--mkd-fs-largeTitle: 40px", "border-radius: 999px",
                        ".mkd-tabs > .mkd-tabs__bar", "flex-direction: column", ".mkd-wheel__band", "var(--mkd-cell-bg)"):
@@ -308,7 +309,7 @@ class VisionForm(unittest.TestCase):
         self.assertEqual(registry().get("swiftui").dark_forms, ("watch", "vision"))
 
     def test_vision_styles(self):
-        css = (SHARED / "packs" / "swiftui" / "pack.css").read_text(encoding="utf-8")
+        css = swiftui_css()
         block = css[css.index("visionOS: the vision form (R-DEV-011.C6)"):]
         for needle in (".mkd-tabs > .mkd-tabs__bar", ".mkd-bottombar", "backdrop-filter", '[data-col="sidebar"]',
                        ".mkd-textfield", "--mkd-fs-largeTitle: 29px"):
@@ -401,7 +402,7 @@ class TvForm(unittest.TestCase):
         self.assertNotRegex(css, r'\[data-device="tv"\]\{color-scheme:dark')
 
     def test_tv_styles(self):
-        css = (SHARED / "packs" / "swiftui" / "pack.css").read_text(encoding="utf-8")
+        css = swiftui_css()
         block = css[css.index("tvOS: the tv form (R-DEV-011.C7)"):]
         for needle in ("--mkd-fs-body: 29px", "--mkd-fs-title: 76px", "--mkd-fs-title2: 57px", "--mkd-fs-title3: 48px",
                        "--mkd-fs-headline: 38px", '[data-state="focused"]', "transform: scale(var(--tv-scale))",

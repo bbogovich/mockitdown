@@ -13,10 +13,11 @@ import re
 import unittest
 
 from tests.helpers import ROOT, html
+from tests.swiftui_css import swiftui_css
 
 PACK = json.loads((ROOT.parent / "shared" / "packs" / "swiftui" / "pack.json").read_text(encoding="utf-8"))
 ELEMENTS = PACK["elements"]
-CSS = (ROOT.parent / "shared" / "packs" / "swiftui" / "pack.css").read_text(encoding="utf-8")
+CSS = swiftui_css()
 
 
 def sample(name: str, variant: str | None = None, **kw) -> str:
