@@ -99,7 +99,7 @@ R-DEV-007 | requirements | active | 0.12.9 r1 | REND.1 | Additional chrome kinds
 R-DEV-008 | requirements | active | 0.12.11 r3 | REND.2 | Fit frames: natural width and presentations
 R-DEV-009 | requirements | active | 0.12.12 r3 | REND.2 | The macOS menu bar
 R-DEV-010 | requirements | active | 0.26.7 r4 | REND.2 | Multi-platform chrome for SwiftUI
-R-DEV-011 | requirements | active | 0.26.6 r6 | REND.2 | watchOS, visionOS and tvOS forms
+R-DEV-011 | requirements | active | 0.26.9 r7 | REND.2 | watchOS, visionOS and tvOS forms
 R-DIAG-001 | requirements | active | 0.12.8 r1 | DIAG.1 | Diagnostic content
 R-DIAG-002 | requirements | active | 0.12.8 r1 | DIAG.1 | Collecting diagnostics
 R-DIAG-003 | requirements | active | 0.12.8 r3 | DIAG.1 | Diagnostic codes
@@ -156,13 +156,13 @@ R-PACK-004 | requirements | active | 0.26.7 r3 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.26.7 r2 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.26.7 r2 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.26.7 r2 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.26.2 r55 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.26.9 r56 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
 R-PACK-012 | requirements | active | 0.26.7 r8 | PACK.1 | Pack reference gallery and site sections
 R-PACK-013 | requirements | active | 0.12.11 r5 | PACK.1 | Element samples
-R-PACK-014 | requirements | active | 0.26.7 r13 | PACK.1 | SwiftUI control styles
+R-PACK-014 | requirements | active | 0.26.9 r14 | PACK.1 | SwiftUI control styles
 R-PACK-015 | requirements | active | 0.12.12 r9 | PACK.1 | SwiftUI presentations and navigation
 R-PACK-016 | requirements | active | 0.23.4 r12 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
@@ -234,7 +234,7 @@ R-WEB-001 | requirements | active | 0.26.7 r11 | WEB.1 | TypeScript package and 
 R-WEB-002 | requirements | active | 0.26.7 r11 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.26.7 r8 | WEB.2 | Development server
 R-WEB-004 | requirements | active | 0.26.7 r21 | WEB.2 | Pack gallery test page
-R-WEB-005 | requirements | active | 0.26.7 r9 | WEB.2 | Web test suites
+R-WEB-005 | requirements | active | 0.26.9 r10 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.23.3 r4 | WEB.1 | TypeScript release builds on GitHub
 R-WEB-008 | requirements | active | 0.23.11 r5 | WEB.2 | Designer demo and help pages
