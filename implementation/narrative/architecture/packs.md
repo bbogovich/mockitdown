@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.199
+impl_version: 0.3.201
 status: draft
 updated: 2026-12-16
 page_id: IMPL.PACKS
@@ -1089,7 +1089,21 @@ styles one of these parts is checked by IT-101 in all the examples.
 
 A stat's value is the widest word of a narrow card and cannot wrap, so two packs size it down (R-PACK-008.C46, #183):
 `swiftui` to `--mkd-fs-title2` where the frame's `data-device` is `phone` (three cards of `dashboard` leave 73 points),
-`win95` to 20 pixels everywhere (four cards of `admin-console` leave 99). `catalyst` inherits the first.
+`win95` to 20 pixels everywhere (four cards of `admin-console` leave 99). `catalyst` inherits the first. On a phone
+`vuetify` and `mantine` draw it at 24 pixels and `sketch` at 26 for the same three cards (#200).
+
+### Content in its card and on the screen (R-PACK-008.C47, #200)
+
+| Part | How |
+|---|---|
+| A table's columns on a phone | `TableColumn(minDevice: "tablet" \| "desktop")` (R-PACK-009.C4): `roles/containers.py` and `containers.ts` write `data-min-device` on the head and cells, `base/pack.css` hides them by the `data-device` of the frame or the figure, since an idiom's frame (Mac Catalyst) does not name the phone |
+| An adaptive grid | `minmax(min(<minimum>, 100%), 1fr)` in `roles/layout.py` and `layout.ts` (R-PACK-009.C5): `win2`'s phone is narrower than `dashboard`'s 310 points |
+| A scroll view that ends the screen | under the `ios` and `ipados` chrome it has a negative margin of the home indicator's height, so it runs on under it; not in a window |
+| A badge on a button whose icon is a word | in the button's line after the word, in `base/pack.css`, no longer in `_partials/one-bit.css` alone |
+| A list in a card, `swiftui` | no backdrop or padding of its own; its cells take the sheet cells' colour (`_partials/swiftui-containers.css`) |
+| Pagination on a phone | `tailwind` and `shadcn` keep the arrows without the words Previous and Next, `carbon` drops "Items per page" |
+
+The small retro screens show `admin-console-compact` and `data-table-compact` through `variants` (R-PACK-031.C6).
 
 ## GNOME itself — `shared/packs/gtk/` (R-PACK-008.C41, ADR-16.D5)
 
@@ -1924,3 +1938,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.194 | 2026-12-15 | `swiftui`: the watch's controls, presentations, Now Playing and notifications in `swiftui-watch-controls.css`; a platform's `samples`; what the watchOS entry lists (R-PACK-048.C4 to C6, C13 to C15, R-PACK-047.C1, R-DEV-011.C33 to C39) (#196) |
 | 0.3.195 | 2026-12-15 | `swiftui`: the User guide's page per platform and the ids kept on `packs/swiftui.md` (R-PACK-048.C7, #197) |
 | 0.3.199 | 2026-12-16 | `swiftui`: the Mac's date field, radio buttons, switch, alert and smaller controls in `swiftui-mac-windows.css`; `formVariants` for `desktop` and `wide`; buttons of a `.columns` form on a phone; the Reference names a platform's own version; what `catalyst` takes of it (R-PACK-048.C8, C11, C16, C17, R-PACK-047.C6, R-DEV-011.C13, #212) |
+| 0.3.201 | 2026-12-16 | Content in its card and on the screen: `minDevice`, the adaptive column, a scroll view under the home indicator, the badge beside a word, the compact variants (R-PACK-008.C47, R-PACK-009.C4, C5, #200) |

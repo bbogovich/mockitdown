@@ -156,8 +156,8 @@ R-PACK-004 | requirements | active | 0.26.13 r4 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.26.7 r2 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.26.7 r2 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.26.18 r3 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.26.13 r57 | PACK.1 | Shipped packs
-R-PACK-009 | requirements | active | 0.12.10 r3 | PACK.1 | The core vocabulary
+R-PACK-008 | requirements | active | 0.26.22 r58 | PACK.1 | Shipped packs
+R-PACK-009 | requirements | active | 0.26.22 r4 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
 R-PACK-012 | requirements | active | 0.26.13 r9 | PACK.1 | Pack reference gallery and site sections
@@ -167,12 +167,12 @@ R-PACK-015 | requirements | active | 0.26.20 r10 | PACK.1 | SwiftUI presentation
 R-PACK-016 | requirements | active | 0.23.4 r12 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
 R-PACK-018 | requirements | active | 0.24.6 r7 | PACK.4 | Stylesheet partials
-R-PACK-019 | requirements | active | 0.23.1 r9 | PACK.5 | Amiga Workbench pack
-R-PACK-020 | requirements | active | 0.26.1 r10 | PACK.5 | Windows 1.0 in its default colours
-R-PACK-021 | requirements | active | 0.23.1 r10 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
-R-PACK-022 | requirements | active | 0.23.1 r7 | PACK.5 | Atari ST GEM pack
-R-PACK-023 | requirements | active | 0.23.1 r7 | PACK.5 | GEOS pack
-R-PACK-024 | requirements | active | 0.23.1 r7 | PACK.5 | RISC OS pack
+R-PACK-019 | requirements | active | 0.26.22 r10 | PACK.5 | Amiga Workbench pack
+R-PACK-020 | requirements | active | 0.26.22 r11 | PACK.5 | Windows 1.0 in its default colours
+R-PACK-021 | requirements | active | 0.26.22 r11 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
+R-PACK-022 | requirements | active | 0.26.22 r8 | PACK.5 | Atari ST GEM pack
+R-PACK-023 | requirements | active | 0.26.22 r8 | PACK.5 | GEOS pack
+R-PACK-024 | requirements | active | 0.26.22 r8 | PACK.5 | RISC OS pack
 R-PACK-025 | requirements | active | 0.23.1 r7 | PACK.5 | BeOS pack
 R-PACK-026 | requirements | active | 0.23.1 r7 | PACK.5 | Apple Newton pack
 R-PACK-027 | requirements | active | 0.23.1 r7 | PACK.5 | Palm OS pack
@@ -184,9 +184,9 @@ R-PACK-032 | requirements | active | 0.23.1 r2 | PACK.5 | NLS faithful to the 19
 R-PACK-033 | requirements | active | 0.23.1 r3 | PACK.5 | SGI IRIX pack
 R-PACK-034 | requirements | active | 0.24.1 r4 | PACK.5 | Salesforce Lightning Design System 2 pack
 R-PACK-035 | requirements | active | 0.24.3 r5 | PACK.5 | Atlassian Design System pack
-R-PACK-036 | requirements | active | 0.23.17 r3 | PACK.5 | Xerox Alto pack
+R-PACK-036 | requirements | active | 0.26.22 r4 | PACK.5 | Xerox Alto pack
 R-PACK-037 | requirements | active | 0.23.19 r3 | PACK.5 | PERQ pack
-R-PACK-038 | requirements | active | 0.23.21 r3 | PACK.5 | Visi On pack
+R-PACK-038 | requirements | active | 0.26.22 r4 | PACK.5 | Visi On pack
 R-PACK-039 | requirements | active | 0.23.23 r3 | PACK.5 | Sun NeWS pack
 R-PACK-040 | requirements | active | 0.25.14 r2 | PACK.5 | Classic AppKit pack
 R-PACK-041 | requirements | active | 0.26.20 r4 | PACK.5 | Mac Catalyst pack

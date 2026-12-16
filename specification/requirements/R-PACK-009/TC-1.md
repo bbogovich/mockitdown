@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The core vocabulary of base
-verifies: [C1, C2, C3]
+verifies: [C1, C2, C3, C4, C5]
 ---
 
 Python unit tests `python/tests/test_pack_registry.py` `CoreVocabularyTests`: the 90 core elements of C1 by family, plus the elements other
@@ -10,3 +10,9 @@ requirements add to `base`, are exactly `base`'s own elements (134), every pack 
 `.buttonStyle(.bordered)`, `.controlSize(.large)` and `.buttonBorderShape(.capsule)` render `data-variant`,
 `data-size` and `data-shape` (C2); `base` declares `Wireframe` and `Mockitdown`, defaults to `desktop` and has chrome
 `none` on every form, and `import Wireframe` renders a desktop figure without chrome (C3).
+
+The conformance cases `table-min-device` and `grid-adaptive` render the same in both variants: `data-min-device` on the
+head and the cells of a column with `minDevice`, and an adaptive column of at most the grid's width (C4, C5).
+`typescript/tests/browser/shared-examples.spec.mjs`, "a table drops the columns named with a larger smallest device":
+the texts shown at `phone` (also in Mac Catalyst's Mac idiom), `phone-landscape`, `tablet`, `desktop` and `fit` (C4);
+`dashboard` at `phone` in every pack (R-PACK-008.TC-2) has a grid narrower than its column's minimum in `win2` (C5).

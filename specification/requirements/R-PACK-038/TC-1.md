@@ -28,6 +28,6 @@ Built by #148, with the checks every retro pack shares (`RetroPackChecks` in `py
 4. `VisiOnPackTests` checks `visi-on-desktop`'s index entry (`packs: ["visi-on"]`, device `desktop`, chrome `none`, title
    starting as C8 says), the parts C8 names, and no colour written in the pattern; the V of C10 drawn from the pack's own SVG mask with no network request, on an application's title bar, Services item and closed window; a `trademarks` notice naming Visi On, VisiCorp and the V logo (C8, C10).
 5. `period.spec.mjs` and `test_period.py` run for `visi-on`: a shared example shown in the pack paints only black and
-   white and shows only the pack's own icons or the fallback words, with no variant or omission (R-PACK-031.TC-1) (C11).
+   white and shows only the pack's own icons or the fallback words, with no omission, and no variant but the compact ones of R-PACK-008.C47 (R-PACK-031.TC-1) (C11).
 6. The conformance case `visi-on-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C12).

@@ -2,9 +2,9 @@
 requirement: R-PACK-021
 title: Apple IIgs GS/OS beyond the Finder window
 status: implemented
-version: 0.19.23
-date: 2026-11-29
-issue: 114
+version: 0.26.22
+date: 2026-12-16
+issue: 200
 ---
 
 # R-PACK-021 — Apple IIgs GS/OS beyond the Finder window
@@ -13,6 +13,7 @@ issue: 114
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.22 | 2026-12-16 | implemented | #200 | the pack shows the compact variant of admin-console (#200) | [Packs](../narrative/architecture/packs.md), [The pack gallery](../narrative/architecture/gallery.md) |
 | 0.19.23 | 2026-11-29 | implemented | #114 | at the corrected version 0.19.23 (#114) | [Packs](../narrative/architecture/packs.md) |
 | 0.15.3 | 2026-11-29 | implemented | #114 | gsos system examples and period: the rainbow Apple logo masked from SVG on the Apple menu, boot screen and About box; gsos-desktop (renamed, System 6.0.1 menus) and gsos-running (Teach with Find File and the Calculator); period with the sixteen Color-menu colours, thirty pixel glyphs replacing the icon aliases, text fallback, dither-palette; period rules in pack.css | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.15.3 | 2026-11-28 | implemented | #103 | as built at 0.15.3: the correction of #103 (C13 the mimic parts, C14 the screen bezel) describes the code | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

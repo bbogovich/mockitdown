@@ -1,6 +1,6 @@
 ---
 title: The pack gallery
-impl_version: 0.3.198
+impl_version: 0.3.201
 status: draft
 updated: 2026-12-16
 page_id: IMPL.GALLERY
@@ -193,7 +193,7 @@ device is already `desktop`.
 | Pattern | Built from |
 |---|---|
 | `mail-client` | three-column `NavigationSplitView`: mailbox and folder sections with badges; a searchable message list of `Row`s with avatars and a `New` badge; a reading pane with reply/forward actions, sender header, body, an attachment row |
-| `admin-console` | a navigation column of `NavItem`s (one selected, one with a badge) beside a header (title, `Breadcrumb`, `SearchField`, a bell `IconButton` with a badge, `Avatar`), four `Stat`s with trends, an area `Chart` and a donut `Chart` in `Card`s, a `Table` of orders |
+| `admin-console` | a navigation column of `NavItem`s (one selected, one with a badge) beside a header (title, `Breadcrumb`, `SearchField`, a bell `IconButton` with a badge, `Avatar`), four `Stat`s with changes, an area `Chart` and a donut `Chart` in `Card`s, a `Table` of three orders |
 | `kanban-board` | a header with filter, assignee picker and action, filter chips and a sprint `ProgressView`, a `Board` of four `BoardColumn`s of `KanbanCard`s (tags, assignees, due dates, comments, attachments, priorities) |
 | `chat` | a conversation list (`SearchField`, `Row`s with unread badges) beside a conversation: header with call actions, `MessageBubble`s from both sides with reactions and read receipts, a composer `TextField` with attach, voice and send |
 | `product-page` | `Breadcrumb`, an image gallery with thumbnails, badge and tag, title, `Rating`, price, colour `SegmentedControl`, size `Picker`, quantity `Stepper`, purchase buttons, stock and returns labels; reviews summary (`LabeledContent` per star band) and `Comment`s |
@@ -201,8 +201,12 @@ device is already `desktop`.
 
 They avoid elements whose pack versions mean something else: `admin-console` builds its navigation
 from `NavItem`s, not `Sidebar`, because PrimeVue's `Sidebar` (the `prime` pack) is an overlay drawer.
-On the 640-pixel retro screens (`win31`, `win95`, …) the wide layouts are clipped at the window's
-right edge, as a real application at that resolution would be.
+On the 640-pixel retro screens (`win31`, `win95`, …) some wide layouts (`kanban-board`, `mail-client`) are clipped at
+the window's right edge, as a real application at that resolution would be. `admin-console` and `data-table` are not
+(R-PACK-008.C47, #200): fourteen retro packs show `admin-console-compact` (four figures in two rows, the donut and a
+table of three columns, no area chart, icons, breadcrumb or changes) and `lisa`, `mac-classic`, `win1` and `win2`
+`data-table-compact` (three columns and rows, a search field and one button). `data-table` itself drops Email and
+Joined on a phone by `minDevice` (R-PACK-009.C4).
 
 ## Pack-specific examples
 
@@ -366,3 +370,4 @@ checks the gallery in Chromium. See [Build and publish](../build-publish.md#the-
 | 0.3.194 | 2026-12-15 | The examples `swiftui-watch-list`, `swiftui-watch-notification` and `swiftui-watch-now-playing` (R-PACK-048.C6) (#196) |
 | 0.3.196 | 2026-12-16 | `pages/platforms.js` re-exports the rules of `design/platforms.ts`, shared with the designer (#198) |
 | 0.3.198 | 2026-12-16 | A shared example that names a device the platform lacks is drawn on the platform's widest form (R-PACK-047.C7, R-WEB-004.C9, C22, #211) |
+| 0.3.201 | 2026-12-16 | `admin-console` and `data-table` fit their screens; their compact variants (R-PACK-008.C47, #200) |

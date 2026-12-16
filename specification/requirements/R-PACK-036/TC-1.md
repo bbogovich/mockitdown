@@ -20,6 +20,6 @@ Built by #144, with the checks every retro pack shares (`RetroPackChecks` in `py
 4. `XeroxAltoPackTests` checks `xerox-alto-desktop`'s index entry (`packs: ["xerox-alto"]`, device `desktop`, chrome `none`, title
    starting as C9 says), the parts C9 names, and no colour written in the pattern; no logo glyph or mask in the pack; the notice "Xerox and Alto are trademarks of Xerox Corporation." (C9, C12).
 5. `period.spec.mjs` and `test_period.py` run for `xerox-alto`: a shared example shown in the pack paints only black and
-   white and shows only the pack's own icons or the fallback words, with no variant or omission (R-PACK-031.TC-1) (C11).
+   white and shows only the pack's own icons or the fallback words, with no omission, and no variant but the compact ones of R-PACK-008.C47 (R-PACK-031.TC-1) (C11).
 6. The conformance case `xerox-alto-screen` exists and both variants match it; `test_no_duplicated_css_runs`
    (R-PACK-018.TC-2) passes with the pack's stylesheet (C13).

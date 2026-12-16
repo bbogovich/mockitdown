@@ -22,7 +22,7 @@ New tests, written by the issue that builds the pack:
    `win1-calendar-cardfile`, `win1-desktop` and `win1-running`, the two new ones with `packs: ["win1"]`,
    device `desktop`, chrome `none` and a title starting "Windows 1.0: ", holding the parts C11 names and
    rendering light and dark without a diagnostic; the running example names no colour but black, white
-   and the two greys; no shared pattern omits `win1` or gives it a variant; the stylesheet holds the
+   and the two greys; no shared pattern omits `win1` or gives it a variant but a compact one (R-PACK-008.C47); the stylesheet holds the
    rules of C12; the example-site page holds both examples' bodies. `SystemExamplesTests` lists `win1`
    in its built and running packs (R-PACK-008.TC-2) (C11, C12).
 7. `typescript/tests/browser/retro-win1.spec.mjs` (test "TC-1: win1 shows the MS-DOS Executive desktop

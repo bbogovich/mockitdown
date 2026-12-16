@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (42)
+## Changes pending (36)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -31,15 +31,9 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-002 | Extension options | 0.12.10 | 0.19.12 | 2026-11-29 | #75 |
 | R-MDX-003 | Fence attributes | 0.12.10 | 0.26.13 | 2026-11-29 | #78 |
 | R-PACK-002 | pack.json keys | 0.25.15 | 0.26.13 | 2026-12-15 | #176 |
-| R-PACK-008 | Shipped packs | 0.26.2 | 0.26.13 | 2026-12-15 | #183 |
 | R-PACK-011 | Argument aliases | 0.8.1 | 0.26.7 | 2026-11-25 | #8 |
 | R-PACK-012 | Pack reference gallery and site sections | 0.17.0 | 0.26.13 | 2026-11-29 | #79 |
 | R-PACK-018 | Stylesheet partials | 0.12.5 | 0.24.6 | 2026-11-27 | #55 |
-| R-PACK-019 | Amiga Workbench pack | 0.19.18 | 0.23.1 | 2026-11-29 | #115 |
-| R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.19.23 | 0.23.1 | 2026-11-29 | #114 |
-| R-PACK-022 | Atari ST GEM pack | 0.12.12 | 0.23.1 | 2026-11-29 | #67 |
-| R-PACK-023 | GEOS pack | 0.12.12 | 0.23.1 | 2026-11-29 | #68 |
-| R-PACK-024 | RISC OS pack | 0.12.12 | 0.23.1 | 2026-11-29 | #69 |
 | R-PACK-025 | BeOS pack | 0.12.12 | 0.23.1 | 2026-11-29 | #70 |
 | R-PACK-026 | Apple Newton pack | 0.12.12 | 0.23.1 | 2026-11-29 | #71 |
 | R-PACK-027 | Palm OS pack | 0.12.12 | 0.23.1 | 2026-11-29 | #72 |
@@ -69,7 +63,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (116)
+## Implemented (122)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -128,21 +122,27 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
 | R-PACK-007 | Pack stylesheet rules | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
-| R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
+| R-PACK-008 | Shipped packs | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-009 | The core vocabulary | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 | R-PACK-014 | SwiftUI control styles | 0.26.20 | 0.26.20 | 2026-12-16 | #212 |
 | R-PACK-015 | SwiftUI presentations and navigation | 0.26.20 | 0.26.20 | 2026-12-16 | #212 |
 | R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
-| R-PACK-020 | Windows 1.0 in its default colours | 0.26.1 | 0.26.1 | 2026-12-15 | #188 |
+| R-PACK-019 | Amiga Workbench pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-020 | Windows 1.0 in its default colours | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-022 | Atari ST GEM pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-023 | GEOS pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-024 | RISC OS pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-028 | Windows CE (Pocket PC) pack | 0.25.5 | 0.25.5 | 2026-12-14 | #159 |
 | R-PACK-031 | Period-faithful examples in system packs | 0.25.8 | 0.25.8 | 2026-12-14 | #162 |
 | R-PACK-034 | Salesforce Lightning Design System 2 pack | 0.24.1 | 0.24.1 | 2026-12-14 | #154 |
 | R-PACK-035 | Atlassian Design System pack | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
-| R-PACK-036 | Xerox Alto pack | 0.23.17 | 0.23.17 | 2026-12-14 | #145 |
+| R-PACK-036 | Xerox Alto pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-037 | PERQ pack | 0.23.19 | 0.23.19 | 2026-12-14 | #147 |
-| R-PACK-038 | Visi On pack | 0.23.21 | 0.23.21 | 2026-12-14 | #149 |
+| R-PACK-038 | Visi On pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-039 | Sun NeWS pack | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
 | R-PACK-040 | Classic AppKit pack | 0.25.14 | 0.25.14 | 2026-12-14 | #172 |
 | R-PACK-041 | Mac Catalyst pack | 0.26.20 | 0.26.20 | 2026-12-16 | #212 |

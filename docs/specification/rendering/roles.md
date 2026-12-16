@@ -43,7 +43,7 @@ several are given, the first in the role's order wins.
 **Other roots.** A few roles draw their root with another class: `icon` as `span.mkd-symbol` (the class
 `mkd-icon` is the glyph's `svg`), `table` as `div.mkd-table-wrap` holding `table.mkd-table`, `tab` outside a
 `TabView` as a one-item `div.mkd-tabs` (R-PACK-015.C5), `tablerow` as an `hstack` and `toolbaritem` as a
-`group`; `tablecolumn` draws nothing of its own (the table reads its columns). Presented roles (`dialog`,
+`group`; `tablecolumn` draws nothing of its own (the table reads its columns: title, `alignment` and `minDevice`, the smallest device that shows the column, R-PACK-009.C4). Presented roles (`dialog`,
 `toast`, `fab`) sit inside the presentation layer (`div.mkd-layer`) that places them.
 
 ## Roles
@@ -128,7 +128,7 @@ search field in an app bar). The table is generated from the renderer.
 | `stickynote` | `StickyNote` | `angle`, `author`, `color`, `content`, `date`, `fill`, `footer`, `rotation`, `text`, `title` | `footer`, `text`, `title` | — |
 | `swatches` | `ColorSwatches` | `colors`, `label`, `palette`, `selected`, `selection`, `title` | `items`, `label`, `swatch` | — |
 | `tab` | `Tab` | — | — | — |
-| `table` | `Table` | `alignment`, `checkboxSelection`, `columns`, `content`, `data`, `footer`, `header`, `headers`, `items`, `label`, `multiSelect`, `pagination`, `rows`, `selectable`, `selected`, `selectedRows`, `selection`, `sortColumn`, `sortOrder`, `status`, `title`, `toolbar` | `box`, `cell`, `disclosure`, `footer`, `head`, `pagination`, `row`, `select`, `sort`, `title`, `toolbar` | `align`, `checked`, `expanded`, `level` |
+| `table` | `Table` | `alignment`, `checkboxSelection`, `columns`, `content`, `data`, `footer`, `header`, `headers`, `items`, `label`, `multiSelect`, `pagination`, `rows`, `selectable`, `selected`, `selectedRows`, `selection`, `sortColumn`, `sortOrder`, `status`, `title`, `toolbar` | `box`, `cell`, `disclosure`, `footer`, `head`, `pagination`, `row`, `select`, `sort`, `title`, `toolbar` | `align`, `checked`, `expanded`, `level`, `min-device` |
 | `tablecolumn` | `TableColumn` | — | — | — |
 | `tablerow` | `TableRow` | `cells`, `isExpanded` | — | — |
 | `tabs` | `TabView`, `Tabs` | `actions`, `active`, `badge`, `choices`, `content`, `current`, `disabled`, `icon`, `image`, `items`, `label`, `name`, `options`, `placement`, `segments`, `selected`, `selection`, `systemImage`, `systemName`, `tabs`, `text`, `title`, `trailing`, `value` | `actions`, `badge`, `bar`, `icon`, `label`, `panel`, `tab` | `placement`, `standalone`, `state` |
@@ -184,3 +184,4 @@ timelineitem, gantt, schedule, kbd, skeleton, swatches, canvas, media, emptystat
 | 0.26.1 | 2026-12-15 | As built (#188): the `schedule` role writes `data-short` on an event shorter than an hour (R-PACK-008.C45); a chart's `svg` part names its logical height in `--mkd-plot-h` |
 | 0.26.15 | 2026-12-15 | As built (#195): the `card` role's file-panel parts and `data-panel`; the `table` role reads `sortOrder`, draws `disclosure` and writes `data-expanded`, `data-level`; the `tablerow` role reads `cells`, `isExpanded` |
 | 0.26.16 | 2026-12-15 | As built (#196): the `card` role reads `isPlaying` and draws the parts of Now Playing and of a notification (`transport`, `key`, `keys`, `appicon`, `platter`) with `data-key`; a `slider` at the `watch` form names its steps in `--mkd-steps` |
+| 0.26.22 | 2026-12-16 | As built (#200): the `table` role writes `data-min-device` on the head and cells of a column with `minDevice` (R-PACK-009.C4) |

@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44, C45, C46]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44, C45, C46, C47]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -46,7 +46,7 @@ Automated, grown by each pack issue that builds a system's examples:
    its own icons, `Image(systemName: "apple.logo")` drawing `lisa:appleLogo`, the shortcut's Apple key a
    `mask` of SVG in the stylesheet, `MenuItem`'s sample a shortcut letter, `DesktopIcon` offering `clock`,
    no token colour but black and white outside the chart series, the charts filtered; the notice of C16;
-   no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops'
+   no shared pattern omits the pack or gives it a variant but a compact one (C47); the example-site page holds both desktops'
    bodies. `typescript/tests/browser/retro-lisa.spec.mjs` (test "TC-2: lisa …"), light and dark: each
    example's frame is 720 × 364 with the menu bar across its top, File/Print its first menu; the desktop
    is a repeating conic gradient (the 50 % dither); at least five icons stand within 80 points of the
@@ -69,7 +69,7 @@ Automated, grown by each pack issue that builds a system's examples:
    longer naming a neutral glyph, `Ruler`, `MultiFinderIcon`, `StackIcon` and `CardArrow` with samples and
    `DesktopIcon` offering `stack`, no token colour but black and white outside the chart series, the dark
    `desktop` token the 50 % dither, the charts filtered; the notice of C18; no shared pattern omits the pack
-   or gives it a variant; the example-site page holds both desktops' bodies.
+   or gives it a variant but a compact one (C47); the example-site page holds both desktops' bodies.
    `typescript/tests/browser/retro-mac-classic.spec.mjs` (test "TC-2: mac-classic …"), light and dark: each
    example's frame is 512 × 342 with the menu bar across its top, File its first menu after the Apple menu,
    whose title at the left is an ink (paper when pulled down) box at least 11 × 13 masked by SVG; every
@@ -93,7 +93,7 @@ Automated, grown by each pack issue that builds a system's examples:
    aliases left, `DialogIcon("exclamation")` drawing `win2:exclamation`, every token colour of both
    appearances one of the sixteen, the dark desktop and map colours its own; `ClockFace`, `SizeBox` and
    `Worksheet` with samples; no `trademarks` and no logo glyph; no shared pattern omits the pack or gives it
-   a variant; the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-win2.spec.mjs`
+   a variant but a compact one (C47); the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-win2.spec.mjs`
    (test "TC-2: win2 …"), light and dark: each example's frame is 640 × 480; the desktop light cyan (black
    in dark); every window lies inside the screen with a dithered frame (a repeating conic gradient), its
    title in a black (white in dark) box with white (black) text and its arrow boxes masked from SVG, the
@@ -122,7 +122,7 @@ Automated, grown by each pack issue that builds a system's examples:
    the dark desktop black and its map, menu and callout colours its own; `CategoryTile` (role `chip`, variant
    `category`) with a sample; the logo of C22 (`DockTile(icon: "Workspace")` drawing `nextstep:nextLogo`, the
    stylesheet's `--mkd-next-logo` SVG mask and logo token) and the notice; no shared pattern omits the pack or gives
-   it a variant; the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-nextstep.spec.mjs`
+   it a variant but a compact one (C47); the example-site page holds both desktops' bodies. `typescript/tests/browser/retro-nextstep.spec.mjs`
    (test "TC-2: nextstep …"), light and dark: each example's frame is 1120 × 832, the workspace dark grey (black in
    dark); the main menu's top-left corner at the screen's, its last items Hide and Quit (Log Out in the Workspace);
    the Dock's top and right edges at the screen's, its first tile the NeXT logo masked from SVG in black at least 48
@@ -202,7 +202,7 @@ Automated, grown by each pack issue that builds a system's examples:
    own; no `data-appearance` in the stylesheet; `Ruler`, `MetalWindow`, `RoundButton`, `TimeBar`, `TimeSlider`,
    `AppleMenu` and `ApplicationMenu` with samples; the logo of C28 (`AppleMenu()` and `Image(systemName:
    "apple.logo")` drawing `macos9:appleLogo`, the stylesheet's `--mkd-apple-logo` SVG mask painted with the six logo
-   tokens, no neutral glyph) and the notice; no shared pattern omits the pack or gives it a variant; the example-site
+   tokens, no neutral glyph) and the notice; no shared pattern omits the pack or gives it a variant but a compact one (C47); the example-site
    page holds both desktops' bodies and no longer speaks of a neutral glyph.
    `typescript/tests/browser/retro-macos9.spec.mjs` (test "TC-2: macos9 …"), light and dark: each example's frame is
    800 × 600, the desktop `#31427b` (`#1c274a` in dark), the menu bar 20 points high across the screen's top, Platinum
@@ -258,7 +258,7 @@ Automated, grown by each pack issue that builds a system's examples:
    `data-appearance` in the stylesheet; `AppleMenu`, `SourceList`, `SourceItem`, `BookmarksBar` and `Bookmark` with
    samples; the logo of C32 (`AppleMenu()`, `SystemMenu()` and `Image(systemName: "apple.logo")` drawing
    `aqua:appleLogo`, the stylesheet's `--mkd-apple-logo` SVG mask painted with the logo tokens, no neutral orb) and the
-   notice; no shared pattern omits the pack or gives it a variant; the example-site page holds both desktops' bodies
+   notice; no shared pattern omits the pack or gives it a variant but a compact one (C47); the example-site page holds both desktops' bodies
    and no longer speaks of a neutral bead. `typescript/tests/browser/retro-aqua.spec.mjs` (test "TC-2: aqua …"),
    light and dark: each example's frame is 1024 × 768, the desktop a gradient, the menu bar 22 points high across the
    screen's top; the Apple menu first, its logo at least 13 points wide masked from SVG, painted in the blue gel in light
@@ -475,6 +475,12 @@ Automated, grown by each pack issue that builds a system's examples:
    cards …" of `typescript/tests/browser/shared-examples.spec.mjs`, once for each of the two packs as it is and once in
    wider letters: no label, value or change of a `Stat` in `dashboard` (3 cards) and `admin-console` (4 cards) reaches
    into its card's padding, and neither they nor `wizard` reach past the screen or cut their content.
+
+26. The content of `admin-console`, `data-table` and `dashboard` (C47): the test "keep their content in its card and on
+   the screen" of `typescript/tests/browser/shared-examples.spec.mjs`, in four parts over every pack showing the
+   examples, normal and in wider letters: no text, control or table reaches past its card or the screen or is cut or
+   shortened, and the texts a reader needs are shown. "in swiftui a scroll view goes on under the home indicator and a
+   list in a card has no backdrop": `dashboard` and, light and dark, `wizard` on an iPhone.
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and

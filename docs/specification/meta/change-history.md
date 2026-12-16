@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.22 | 2026-12-16 | `PACK.1`, `PACK.5` | admin-console, data-table and dashboard keep their content in its card and on the screen in every pack: TableColumn(minDevice:), compact variants in the small retro packs (#200) |
 | 0.26.21 | 2026-12-16 | `WEB.5` | A shared template that names a device the active mockup's platform lacks is added on that platform (#214) |
 | 0.26.20 | 2026-12-16 | `PACK.1`, `PACK.5`, `REND.2` | SwiftUI on a Mac: the Mac's date field, radio buttons, switch, alert and smaller controls at desktop and wide; a button among the controls of a phone's columns form; one version per platform on its Reference page (#212) |
 | 0.26.19 | 2026-12-16 | `PACK.5`, `WEB.2` | As built: a shared example that names a device the platform lacks is drawn on the platform's widest form: the desktop layouts of SwiftUI for iOS and iPadOS on an iPad (#211) |

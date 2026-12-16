@@ -20,7 +20,7 @@ Automated, written by #114 (values by hand):
    `test_tools_draw_own_icons`, `test_no_shared_example_is_left_out` and `test_example_site_page_shows_both_desktops`:
    the examples of C15 in order with their entries, menus and parts, Teach and Find File inactive behind the
    Calculator, no Finder volume, Trash or window in `gsos-running`, no colour outside C3, the tools drawing the
-   pack's icons, no shared pattern omitting the pack or giving it a variant, both desktops' bodies on
+   pack's icons, no shared pattern omitting the pack or giving it a variant but a compact one (R-PACK-008.C47), both desktops' bodies on
    `python/examples/site/docs/retro/gsos.md` (C10, C15, C16). `SystemExamplesTests` lists `gsos` among the packs
    with a `-running` example (R-PACK-008.TC-2 step 1); `test_period.py` no longer lists `gsos` as pending.
 2. `typescript/tests/browser/retro-gsos.spec.mjs` (test "TC-2: gsos …"), light and dark: both desktops are the
