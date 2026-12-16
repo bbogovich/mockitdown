@@ -6,6 +6,7 @@
  * fetching (A-WEB-4.K1): the caller reads the index and the files.
  */
 
+import { DEVICES } from "../core/options.js";
 import type { Platform } from "../core/packs/registry.js";
 import { parseTree } from "../core/syntax/tree.js";
 import { mockupPack, type DesignDocument } from "./document.js";
@@ -139,28 +140,43 @@ export function templatePlatform(session: PlatformContext, active: string | null
   return active === null ? null : mockupPlatform(session, active);
 }
 
-/** The picker's list for an index's entries in `pack` (C3): Blank, then what {@link templatesFor} gives. */
-export function pickerTemplates(entries: readonly TemplateEntry[], pack: string): DesignTemplate[] {
-  return [BLANK_TEMPLATE, ...templatesFor(entries, pack).map((e) => ({
-    id: e.id, title: e.title ?? e.id, file: e.file,
-    options: Object.fromEntries(OPTION_KEYS.filter((key) => e[key] !== undefined).map((key) => [key, e[key]])),
-  }))];
+/**
+ * The picker's list for an index's entries in `pack` (C3): Blank, then what {@link templatesFor} gives. On
+ * the `platform` new mockups join, a shared entry names the device it is drawn with there, as in the gallery
+ * ({@link exampleDevice}), and none for the platform's default one (C6); the pack's own entries keep theirs.
+ */
+export function pickerTemplates(entries: readonly TemplateEntry[], pack: string, platform: Platform | null = null): DesignTemplate[] {
+  const of = platform && packOf(pack);
+  const reference = of?.platforms.includes(platform!)
+    ? { id: pack, devices: of.forms().map((name) => ({ name, size: of.sizes.get(name) ?? DEVICES.get(name)! })) } : null;
+  return [BLANK_TEMPLATE, ...templatesFor(entries, pack).map((e) => {
+    const device = reference && !Array.isArray(e.packs) ? exampleDevice(e.device, reference, platform!) : e.device;
+    const shown: TemplateEntry = { ...e, device };
+    return {
+      id: e.id, title: e.title ?? e.id, file: e.file,
+      options: Object.fromEntries(OPTION_KEYS.filter((key) => shown[key] !== undefined).map((key) => [key, shown[key]])),
+    };
+  })];
 }
 
 /**
  * The options of a mockup made from `template` (C6): the template's own and, when `pack` is not the
  * document's default pack, `pack` (a pack the template names itself wins); undefined for none. A template
  * of `platform`'s pack that names no device, in its options or in `code`, also gets the platform's default
- * device where the mockup would otherwise be on another platform.
+ * device where the mockup would otherwise be on another platform; one naming a device that `platform` shares
+ * with the platform it would be on gets `platform`.
  */
 export function newMockupOptions(
   document: DesignDocument, pack: string, template: DesignTemplate, platform: Platform | null = null, code: string = template.code ?? "",
 ): Record<string, unknown> | undefined {
   const options: Record<string, unknown> = { ...(pack === defaultPack(document) ? {} : { pack }), ...(template.options ?? {}) };
-  const to = platform && options.device === undefined && options.platform === undefined ? packOf(String(options.pack ?? pack)) : null;
+  const to = platform && options.platform === undefined ? packOf(String(options.pack ?? pack)) : null;
   if (platform && to?.platforms.includes(platform)) {
     const defaults = document.defaults ?? {};
-    if (platformFor(to, { ...defaults, ...options }) !== platform && screenDevice(parseTree(code).tree?.module) === null) {
+    const other = platformFor(to, { ...defaults, ...options }) !== platform;
+    if (options.device !== undefined) {
+      if (other && platform.devices.includes(String(options.device))) options.platform = platform.id;
+    } else if (other && screenDevice(parseTree(code).tree?.module) === null) {
       const chosen = choosePack(options, defaults, { pack: to, platform });
       for (const key of ["device", "platform"]) if (chosen[key] !== undefined) options[key] = chosen[key];
     }

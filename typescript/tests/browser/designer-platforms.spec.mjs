@@ -126,6 +126,22 @@ test("R-TOOL-015.C6: Blank in the picker joins the active mockup's platform", as
     .toEqual(["Mockup 1", { pack: "swiftui", device: "watch" }]);
 });
 
+test("R-TOOL-015.C6: a shared desktop layout added beside an iPhone is previewed and added on an iPad", async ({ page }) => {
+  const errors = await open(page, { pack: "swiftui", device: "phone" });
+  await page.evaluate(() => {
+    const d = document.querySelector("#designer");
+    d.setAttribute("templates-href", "../shared/patterns/index.json");
+    d.run("newMockup");
+  });
+  await page.getByRole("option", { name: /^Chat/ }).click();
+  await expect(page.locator(`${D} [part="template-preview"]`)).toHaveAttribute("device", "tablet");
+  await page.locator(`${D} [part="template-create"]`).click();
+  await expect.poll(() => page.evaluate(() => { const s = document.querySelector("#designer").session; return [s.active, s.mockup(s.active).options]; }))
+    .toEqual(["Mockup 1", { pack: "swiftui", device: "tablet" }]);
+  await expect(page.locator(CHIP)).toHaveText("SwiftUI for iOS and iPadOS");
+  expect(errors).toEqual([]);
+});
+
 test("C9: without the pack index the field lists every choice ungrouped", async ({ page }) => {
   await page.route("**/reference/index.json", (r) => r.fulfill({ status: 404, body: "" }));
   const errors = await open(page, { pack: "swiftui", device: "tv" });

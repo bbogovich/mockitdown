@@ -189,7 +189,7 @@ export class DesignerTemplates {
     this.#platform = templatePlatform(session, session.active);
     this.#indexError = "";
     this.#typed = "";
-    this.#draw(this.#own ? [BLANK_TEMPLATE, ...this.#own] : pickerTemplates(this.#entries ?? [], this.#pack));
+    this.#draw(this.#own ? [BLANK_TEMPLATE, ...this.#own] : pickerTemplates(this.#entries ?? [], this.#pack, this.#platform));
     this.#showError("");
     this.#backdrop.hidden = false;
     this.#picker.hidden = false;
@@ -244,7 +244,7 @@ export class DesignerTemplates {
     if (reason) {
       this.#indexError = reason;
       this.#showError("");
-    } else this.#draw(pickerTemplates(this.#entries ?? [], this.#pack));
+    } else this.#draw(pickerTemplates(this.#entries ?? [], this.#pack, this.#platform));
   }
 
   /** A template's code (C6): its own, else its file's text, read once (again after a failure). */

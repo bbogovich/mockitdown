@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import {
-  BLANK_TEMPLATE, choosePack, DesignSession, inspect, newDesign, newMockupOptions, packChoices, platformFor, readDesign, removeField,
+  BLANK_TEMPLATE, choosePack, DesignSession, inspect, newDesign, newMockupOptions, packChoices, pickerTemplates, platformFor, readDesign, removeField,
   setOption, templatePlatform, writeDesign, type PackIndex,
 } from "mockitdown/design";
 import { registerPack, registry } from "../../dist/node.js";
@@ -184,4 +184,46 @@ test("R-TOOL-015.C6: a template without a device joins the active mockup's platf
   assert.deepEqual(made({ device: "tv" }, shared, { pack: "swiftui" }), { device: "tv" });
   assert.deepEqual(made({ pack: "mui", device: "phone" }), { pack: "mui" });
   assert.equal(made(undefined), undefined);
+});
+
+// #214: the shared templates that name a device (all of them the desktop) are offered as the active
+// mockup's platform draws them: the widest form of iOS and iPadOS is the iPad, a Mac has the desktop,
+// and the watch, the headset and the TV get their own only form.
+const WIDE = ["mail-client", "admin-console", "kanban-board", "chat", "product-page", "calendar"];
+const patterns = JSON.parse(readFileSync(join(REPO, "shared/patterns/index.json"), "utf8")).patterns;
+/** The options of a mockup added from the index's template `id` beside a mockup with `options`. */
+function added(id: string, options: Record<string, unknown>, entries = patterns): Record<string, unknown> | undefined {
+  const s = session(options);
+  const pack = String(options.pack);
+  const platform = templatePlatform(s, "M");
+  return newMockupOptions(s.document, pack, pickerTemplates(entries, pack, platform).find((t) => t.id === id)!, platform, 'Text("x")\n');
+}
+
+test("R-TOOL-015.C6: a shared template of a device the platform lacks joins the active mockup's platform", () => {
+  for (const id of WIDE) {
+    for (const device of [undefined, "phone", "phone-landscape", "tablet", "tablet-portrait"]) {
+      assert.deepEqual(added(id, { pack: "swiftui", ...(device ? { device } : {}) }), { pack: "swiftui", device: "tablet" }, `${id} ${device}`);
+    }
+    for (const device of ["desktop", "wide"]) assert.deepEqual(added(id, { pack: "swiftui", device }), { pack: "swiftui", device: "desktop" }, id);
+    for (const device of ["watch", "vision", "tv"]) assert.deepEqual(added(id, { pack: "swiftui", device }), { pack: "swiftui", device }, id);
+    assert.deepEqual(added(id, { pack: "mui", device: "phone" }), { pack: "mui", device: "desktop" }, id);
+  }
+  assert.deepEqual(added("sign-in", { pack: "swiftui", device: "tablet" }), { pack: "swiftui" });
+});
+
+test("R-TOOL-015.C6: the pack's own templates keep the device they name", () => {
+  assert.deepEqual(added("swiftui-mac-desktop", { pack: "swiftui", device: "phone" })?.device, "desktop");
+  assert.deepEqual(added("swiftui-iphone-list", { pack: "swiftui", device: "desktop" }), { pack: "swiftui", device: "phone" });
+  assert.deepEqual(added("swiftui-ipad", { pack: "swiftui", device: "phone" }), { pack: "swiftui", device: "tablet" });
+  // With no mockup active the list is the index's own, as before.
+  assert.equal(pickerTemplates(patterns, "swiftui").find((t) => t.id === "chat")!.options!.device, "desktop");
+});
+
+test("R-TOOL-015.C6: where two platforms have the device, the mockup is put on the active one's", () => {
+  const id = registerPack(JSON.stringify({
+    id: "shared-form", name: "Shared form", extends: "base", device: "desktop",
+    platforms: { one: { name: "One", group: "Desktop", devices: ["desktop"] }, two: { name: "Two", group: "Desktop", devices: ["tablet", "desktop"] } },
+  }));
+  assert.deepEqual(added("chat", { pack: id, device: "tablet" }), { pack: id, device: "desktop", platform: "two" });
+  assert.deepEqual(added("chat", { pack: id, device: "desktop" }), { pack: id, device: "desktop" });
 });

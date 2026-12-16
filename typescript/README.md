@@ -383,7 +383,9 @@ status bar (diagnostic count and a breadcrumb whose crumbs select their node).
   attribute names (`{"patterns": [{id, title, file, packs?, omit?, variants?, device?, chrome?, …}]}`,
   each `file` relative to it; the gallery's is `shared/patterns/index.json`), read when the picker first
   opens, or from `d.templates = [{id, title, code, options}]`. Without either the picker offers Blank.
-  A template that names no device is added on the active mockup's platform.
+  A template that names no device is added on the active mockup's platform, and a shared one that names
+  a device the platform lacks in the platform's widest form, as the gallery draws it: beside an iPhone
+  mockup, Chat is added on an iPad. The pack's own templates keep the device they name.
   `d.run("newMockup", {code, options})` adds a mockup at once. The rules (`templatesFor`,
   `pickerTemplates`, `newMockupOptions`, …) are in `mockitdown/design`. Parts `template-backdrop`,
   `template-list`, `template`, `template-preview`, `template-error`, `template-cancel`, `template-create`.
