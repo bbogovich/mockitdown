@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The platforms of swiftui, automated
-verifies: [C1, C2, C3, C4, C5, C6, C8, C9, C10, C11, C12, C13, C14, C15, C16, C17]
+verifies: [C1, C2, C3, C4, C5, C6, C8, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18]
 ---
 
 1. `pack.json` names the five platforms with their names, groups and devices; every element the pack declares is available on at
@@ -29,3 +29,8 @@ verifies: [C1, C2, C3, C4, C5, C6, C8, C9, C10, C11, C12, C13, C14, C15, C16, C1
    dark: the five examples whole within the display and every sample within its width, also in wider letters (C5, C6); the
    slider, the stepper and the date wheels; the size, the parts and the keys of `NowPlayingView` and of both looks (C13 to C15);
    the rows of the list styles, a `.columns` form and a watch face; a sheet's buttons and wheels (C4).
+10. `python/tests/test_swiftui_mac_look.py`, the conformance cases `swiftui-mac-dates` and `catalyst-mac-dates`, which the
+    TypeScript renderer reproduces, and `typescript/tests/browser/swiftui-mac-look.spec.mjs`, also in wider letters: the month
+    and the clock of a graphical date, each alone and both, and the hands at the picker's time; the page and the boxes of a
+    grouped form and a `GroupBox` with its label above; the labels beside their controls; the chevron of a `NavigationLink`; the
+    measures of C18; the platform's samples (C5, C18).

@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.20
+spec_version: 0.26.23
 status: draft
 updated: 2026-12-16
 page_id: REND.2
@@ -705,7 +705,7 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | C10 | The gallery MUST show for `swiftui`, each on the entry of its platform (R-PACK-047.C7), at least two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form. |
 | C11 | Every place that lists the device forms of a pack (the command line's help, `mockitdown packs --json`'s `devices`, the attribute's documentation, each pack's Reference page and `shared/reference/<pack>.json`, the gallery's facts, which on a platform's entry list that platform's of them, and the designer's Device choices) MUST take the forms from the pack — the default forms, then the pack's own `sizes` keys, then `fit` — so `watch`, `vision` and `tv` are offered for `swiftui` and not for a pack that does not define them. |
 | C12 | A pack's `darkForms` MUST list the device forms drawn dark in both appearances: the stylesheet MUST give a frame of such a form, in that pack's scope, `color-scheme: dark` and the pack's dark tokens whatever its `appearance`; `swiftui` lists `watch` and `vision`. A pack without `darkForms` MUST take its parent's. |
-| C13 | A pack's `formVariants` MUST map a device form to elements and, for each, a written variant to the variant drawn at that form; `swiftui` draws a `Picker` of style `.menu` or `.automatic` and a `DatePicker` of style `.automatic` as `.wheel` at `watch`, and a wheel drawn so carries its label; at `desktop` and `wide` it draws a `Picker` of style `.inline` as `.radioGroup` and a `DatePicker` of style `.automatic` or `.compact` as `.stepperField`. A child's `formVariants` MUST be merged over its parent's per form. |
+| C13 | A pack's `formVariants` MUST map a device form to elements and, for each, a written variant to the variant drawn at that form; `swiftui` draws a `Picker` of style `.menu` or `.automatic` and a `DatePicker` of style `.automatic` as `.wheel` at `watch`, and a wheel drawn so carries its label; at `desktop` and `wide` it draws a `Picker` of style `.inline` as `.radioGroup` and a `DatePicker` of style `.automatic` or `.compact` as `.stepperField` and one of style `.graphical` as a month with a clock (`monthAndClock`). A child's `formVariants` MUST be merged over its parent's per form. |
 | C14 | `.tabViewStyle(.verticalPage)` MUST be a variant of `TabView` in `swiftui`, drawn as pages with the vertical page indicator of C5 at `watch`. |
 | C15 | The toolbar placement `.bottomOrnament` MUST be drawn as `.bottomBar` is, in every device form. |
 | C16 | At `vision`, a `HomeScreen` MUST be drawn as visionOS's Home View: without the glass window and the window bar, its `AppIcon`s round, in rows each offset from the one before. |
@@ -816,6 +816,7 @@ Automated by the conformance case `chart-series-colours` (both variants) and by 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |
 | 0.26.20 | 2026-12-16 | as built (#212): the Mac's date field, radio buttons, switch, alert and smaller controls at desktop and wide; a phone's columns form has its button among the controls; a platform's Reference page names its own version |
 | 0.26.18 | 2026-12-16 | as built (#210): the isolation test leaves out the line break, which the corpus now holds (a linefeed in text) and which draws no box; as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
@@ -849,6 +850,7 @@ Automated by the conformance case `chart-series-colours` (both variants) and by 
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.20 | 2026-12-16 | as built (#212): the Mac's date field, radio buttons, switch, alert and smaller controls at desktop and wide; a phone's columns form has its button among the controls; a platform's Reference page names its own version |
 | 0.26.18 | 2026-12-16 | as built (#210): the isolation test leaves out the line break, which the corpus now holds (a linefeed in text) and which draws no box; as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
 | 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |

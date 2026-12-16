@@ -99,7 +99,7 @@ R-DEV-007 | requirements | active | 0.12.9 r1 | REND.1 | Additional chrome kinds
 R-DEV-008 | requirements | active | 0.26.16 r5 | REND.2 | Fit frames: natural width and presentations
 R-DEV-009 | requirements | active | 0.12.12 r3 | REND.2 | The macOS menu bar
 R-DEV-010 | requirements | active | 0.26.15 r5 | REND.2 | Multi-platform chrome for SwiftUI
-R-DEV-011 | requirements | active | 0.26.20 r10 | REND.2 | watchOS, visionOS and tvOS forms
+R-DEV-011 | requirements | active | 0.26.23 r11 | REND.2 | watchOS, visionOS and tvOS forms
 R-DIAG-001 | requirements | active | 0.12.8 r1 | DIAG.1 | Diagnostic content
 R-DIAG-002 | requirements | active | 0.12.8 r1 | DIAG.1 | Collecting diagnostics
 R-DIAG-003 | requirements | active | 0.26.13 r4 | DIAG.1 | Diagnostic codes
@@ -162,7 +162,7 @@ R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
 R-PACK-012 | requirements | active | 0.26.13 r9 | PACK.1 | Pack reference gallery and site sections
 R-PACK-013 | requirements | active | 0.26.16 r6 | PACK.1 | Element samples
-R-PACK-014 | requirements | active | 0.26.20 r16 | PACK.1 | SwiftUI control styles
+R-PACK-014 | requirements | active | 0.26.23 r17 | PACK.1 | SwiftUI control styles
 R-PACK-015 | requirements | active | 0.26.20 r10 | PACK.1 | SwiftUI presentations and navigation
 R-PACK-016 | requirements | active | 0.23.4 r12 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
@@ -189,14 +189,14 @@ R-PACK-037 | requirements | active | 0.23.19 r3 | PACK.5 | PERQ pack
 R-PACK-038 | requirements | active | 0.26.22 r4 | PACK.5 | Visi On pack
 R-PACK-039 | requirements | active | 0.23.23 r3 | PACK.5 | Sun NeWS pack
 R-PACK-040 | requirements | active | 0.25.14 r2 | PACK.5 | Classic AppKit pack
-R-PACK-041 | requirements | active | 0.26.20 r4 | PACK.5 | Mac Catalyst pack
+R-PACK-041 | requirements | active | 0.26.23 r5 | PACK.5 | Mac Catalyst pack
 R-PACK-042 | requirements | active | 0.25.17 r2 | PACK.5 | Fluent UI React v9 pack
 R-PACK-043 | requirements | active | 0.25.27 r3 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.25.21 r2 | PACK.5 | Chakra UI v3 pack
 R-PACK-045 | requirements | active | 0.25.23 r2 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.28 r2 | PACK.5 | Flutter pack
 R-PACK-047 | requirements | active | 0.26.20 r6 | PACK.5 | Platforms of a pack
-R-PACK-048 | requirements | active | 0.26.20 r3 | PACK.5 | SwiftUI by platform
+R-PACK-048 | requirements | active | 0.26.23 r4 | PACK.5 | SwiftUI by platform
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup

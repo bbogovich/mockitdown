@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.199
+impl_version: 0.3.202
 status: draft
 updated: 2026-12-16
 page_id: IMPL.REND
@@ -294,6 +294,8 @@ SwiftUI style names, which no other pack uses:
   `_parse_time` for `T14:05`, `displayedComponents` for the parts; capsules (`data-kind="compact"`),
   wheel columns, the numeric field (`data-kind="field"`) with a stepper; `.graphical` to
   `_calendar(v, date)` so the default date is selected (`r_calendar` keeps its own `selection`).
+  Where `form_variant` maps `.graphical` to `monthAndClock` (a Mac's forms), the calendar's parts stand in a `__month` and a
+  `__clock` follows with `--mkd-hour` and `--mkd-minute` in degrees; `displayedComponents` leaves one of the two out.
 - `r_progress`: `minimumValueLabel`/`maximumValueLabel` as `__min`/`__max`; `.accessoryCircular`
   an open arc path (`GAUGE_ARC`, `pathLength="100"`, dash = value × 100); `.accessoryLinear` a
   `__marker` at the value; `.accessoryCircularCapacity` the closed ring.
@@ -419,3 +421,4 @@ rounds gives back the byte. Until #162 the levels were written to four decimals 
 | 0.3.193 | 2026-12-15 | `roles/windows.py`: the file panels and the Settings window's title; the Table's `sortOrder` and `DisclosureTableRow` (R-PACK-048.C9, C10, C12, #195) |
 | 0.3.194 | 2026-12-15 | `roles/watch.py`: the watch's two whole screens and its date wheels; a slider's `--mkd-steps` at `watch` (R-PACK-048.C13, C14, R-DEV-011.C33, C34) (#196) |
 | 0.3.199 | 2026-12-16 | `r_radiogroup` / `radiogroup` writes the variant a form draws as `data-variant` (R-PACK-014.C6, #212) |
+| 0.3.202 | 2026-12-16 | The date style `monthAndClock`: `__month`, `__clock`, `__hour`, `__period` (R-PACK-048.C18, #215) |

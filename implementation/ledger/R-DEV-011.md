@@ -2,9 +2,9 @@
 requirement: R-DEV-011
 title: watchOS, visionOS and tvOS forms
 status: implemented
-version: 0.26.20
+version: 0.26.23
 date: 2026-12-16
-issue: 212
+issue: 215
 ---
 
 # R-DEV-011 — watchOS, visionOS and tvOS forms
@@ -13,6 +13,7 @@ issue: 212
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.23 | 2026-12-16 | implemented | #215 | C13: formVariants of swiftui draw a DatePicker of style .graphical as monthAndClock at desktop and wide (#215) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md) |
 | 0.26.20 | 2026-12-16 | implemented | #212 | C13: formVariants of swiftui for desktop and wide beside those for watch; IT-104 (#212) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.26.16 | 2026-12-15 | implemented | #196 | C10, C13 and C33 to C39: at watch the slider, the stepper, the date wheels, text fields, alerts, action sheets, sheets, progress views, .columns forms and the widths of a fit figure, in _partials/swiftui-watch-controls.css and render/roles/watch; formVariants of DatePicker; IT-105 (#196) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [Testing](../narrative/testing.md) |
 | 0.26.14 | 2026-12-15 | implemented | #194 | C10 and C11 on the platforms' entries; C31: visionOS ornaments in the flow of a fit figure; C32: .columns forms keep their grid at tv; both in _partials/swiftui-vision-tv.css; IT-103 (#194) | [Packs](../narrative/architecture/packs.md), [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |

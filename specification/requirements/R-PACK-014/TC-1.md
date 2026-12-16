@@ -14,7 +14,8 @@ padding, the label, the value and the buttons at least 10 points apart. In a car
 stepper, its buttons 95 points wide, in the padding and at least 2 points inside the card, the parts 3 to 10 points apart.
 
 C2's, C3's and C6's Mac forms, C3's controls column, a phone's `.columns` form, C7's check box and C17's centred title are measured by
-`typescript/tests/browser/swiftui-mac.spec.mjs`.
+`typescript/tests/browser/swiftui-mac.spec.mjs`; C2's month and clock, C4's level bar and the places of C6's and C7's labels on a
+Mac by `typescript/tests/browser/swiftui-mac-look.spec.mjs`.
 
 C8 and C17 are measured by the test "TC-1: a Button in a Form is sized to its title …" of the same file, also in both letters.
 In `swiftui` and in `catalyst`'s Mac idiom, at `desktop` and `wide`, in each of the form's styles: buttons outside and inside a

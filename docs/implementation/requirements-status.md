@@ -93,7 +93,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-DEV-007 | Additional chrome kinds | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-008 | Fit frames: natural width and presentations | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 | R-DEV-010 | Multi-platform chrome for SwiftUI | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
-| R-DEV-011 | watchOS, visionOS and tvOS forms | 0.26.20 | 0.26.20 | 2026-12-16 | #212 |
+| R-DEV-011 | watchOS, visionOS and tvOS forms | 0.26.23 | 0.26.23 | 2026-12-16 | #215 |
 | R-DIAG-001 | Diagnostic content | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DIAG-002 | Collecting diagnostics | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DIAG-004 | The error box | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
@@ -126,7 +126,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-009 | The core vocabulary | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
-| R-PACK-014 | SwiftUI control styles | 0.26.20 | 0.26.20 | 2026-12-16 | #212 |
+| R-PACK-014 | SwiftUI control styles | 0.26.23 | 0.26.23 | 2026-12-16 | #215 |
 | R-PACK-015 | SwiftUI presentations and navigation | 0.26.20 | 0.26.20 | 2026-12-16 | #212 |
 | R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
@@ -145,14 +145,14 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-038 | Visi On pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-039 | Sun NeWS pack | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
 | R-PACK-040 | Classic AppKit pack | 0.25.14 | 0.25.14 | 2026-12-14 | #172 |
-| R-PACK-041 | Mac Catalyst pack | 0.26.20 | 0.26.20 | 2026-12-16 | #212 |
+| R-PACK-041 | Mac Catalyst pack | 0.26.23 | 0.26.23 | 2026-12-16 | #215 |
 | R-PACK-042 | Fluent UI React v9 pack | 0.25.17 | 0.25.17 | 2026-12-14 | #175 |
 | R-PACK-043 | Ionic pack | 0.25.27 | 0.25.27 | 2026-12-15 | #186 |
 | R-PACK-044 | Chakra UI v3 pack | 0.25.21 | 0.25.21 | 2026-12-15 | #179 |
 | R-PACK-045 | Mantine pack | 0.25.23 | 0.25.23 | 2026-12-15 | #181 |
 | R-PACK-046 | Flutter pack | 0.25.28 | 0.25.28 | 2026-12-15 | #187 |
 | R-PACK-047 | Platforms of a pack | 0.26.20 | 0.26.20 | 2026-12-16 | #212 |
-| R-PACK-048 | SwiftUI by platform | 0.26.20 | 0.26.20 | 2026-12-16 | #212 |
+| R-PACK-048 | SwiftUI by platform | 0.26.23 | 0.26.23 | 2026-12-16 | #215 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |

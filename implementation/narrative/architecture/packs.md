@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.201
+impl_version: 0.3.202
 status: draft
 updated: 2026-12-16
 page_id: IMPL.PACKS
@@ -44,18 +44,19 @@ resolved (see [Repository layout and shared assets](../repository.md#stylesheet-
 
 ## The SwiftUI stylesheet — `shared/packs/swiftui/pack.css` and `_partials/swiftui-*.css` (R-PACK-018, #208)
 
-`swiftui/pack.css` was one file of 2182 lines; its rules are now nine partials of this pack's alone, included
+`swiftui/pack.css` was one file of 2182 lines; its rules are now ten partials of this pack's alone, included
 after the three it shares (`apple-system`, `cupertino`, `mac-desktop`). The file keeps its header comment and its
-twelve `@import` lines and nothing else. At the split a built copy kept its bytes, in both packages.
+thirteen `@import` lines and nothing else. At the split a built copy kept its bytes, in both packages.
 
 | Partial | Lines | Holds |
 |---|---|---|
 | `swiftui-core.css` | 444 | metrics, frame and device chrome, text, buttons, slider, stepper, progress, gauge, charts, fields, DatePicker, the navigation bar |
-| `swiftui-containers.css` | 635 | lists, NavigationSplitView, TabView, containers, presentations, media placeholders |
+| `swiftui-containers.css` | 641 | lists, NavigationSplitView, TabView, containers, presentations, media placeholders |
 | `swiftui-mac.css` | 328 | the macOS block (desktop and wide frames): sidebar, lists, Form, controls, Table, menus, cards, toolbar |
-| `swiftui-controls.css` | 295 | greedy-view layout and the control styles of R-PACK-014 |
+| `swiftui-controls.css` | 296 | greedy-view layout and the control styles of R-PACK-014 |
 | `swiftui-mac-chrome.css` | 125 | the macOS 26 window and its unified toolbar, the floating sidebars, the windowed iPad app (R-DEV-010) |
-| `swiftui-mac-windows.css` | 248 | macOS: push buttons, check boxes, form rows, sheets, tabs, alerts, dates, radio buttons and the smaller controls, the Table's disclosure and sorting, `Settings`, `UtilityWindow` and the file panels (R-PACK-048) |
+| `swiftui-mac-windows.css` | 237 | macOS: push buttons, check boxes, form rows, sheets, tabs, alerts, dates, radio buttons and the smaller controls, the Table's disclosure and sorting, `Settings`, `UtilityWindow` and the file panels (R-PACK-048) |
+| `swiftui-mac-controls.css` | 169 | macOS: the ground of grouped forms, GroupBox, the month and the clock, labels beside controls, gauges, progress, tips, chips and the strip of tabs (R-PACK-048.C18, #215) |
 | `swiftui-watch.css` | 135 | watchOS (R-DEV-011.C5) |
 | `swiftui-watch-controls.css` | 165 | watchOS: the app's controls, presentations, Now Playing and notifications (R-PACK-048.C4, R-DEV-011.C33 to C39) |
 | `swiftui-vision-tv.css` | 218 | visionOS and tvOS (R-DEV-011.C6, C7) |
@@ -64,7 +65,7 @@ An include may only stand among the comments and blank lines at the top of a `pa
 one after the first rule, R-PACK-018.C2), so the partials cannot stand where their rules stood among rules kept in
 `pack.css`. They are in the order the rules had, and `pack.css` holds none of its own: macOS rules that stood
 between general rules (`swiftui-mac.css`, then `swiftui-controls.css`, then `swiftui-mac-chrome.css`) stay in
-that order, and `swiftui-mac-windows.css` follows them to outweigh all three. A rule added to a partial is placed by its file, so a
+that order, and `swiftui-mac-windows.css`, then `swiftui-mac-controls.css`, follow them to outweigh all three. A rule added to a partial is placed by its file, so a
 rule meant to outweigh another of equal weight goes in the later file. A comment cannot be added to `pack.css`
 below its header either, as it would be copied into the built file. Each partial's selectors start with `.mkd-scope`,
 which the builds write as `.mkd-pack-swiftui`; `catalyst` extends `swiftui` at run time and reads the built file, so
@@ -163,11 +164,27 @@ The partial stands after `swiftui-mac-chrome.css`, since a window's tabs stand i
 | `Settings`, `UtilityWindow` (C9) | the `card` role as `Window` draws it. `settings_title` / `settingsTitle` names the window after its open pane; the `TabView` in it is a toolbar of icons over names; the buttons a window of that kind cannot use are grey |
 | `OpenPanel`, `SavePanel` (C10) | `r_card` hands both to `file_panel` / `filePanel` (`data-panel` `open` or `save`): message, name and tags (save), browser with the favourites, accessory view, buttons. A `SavePanel` without content is the compact panel |
 | `Table` (C12) | `sortOrder: .reverse` turns the chevron and sets `aria-sort`; `_table_rows` / `tableRows` gives the rows of an expanded `DisclosureTableRow` after it with their `data-level`, by which the first cell is indented |
-| Dates (C16) | `formVariants` draws `.automatic` and `.compact` as `stepperField`; the rules take the border from the control and give it to the text, so the stepper stands apart. `.graphical` is the element's own calendar at 168 points; a `Calendar` keeps its size |
+| Dates (C16) | `formVariants` draws `.automatic` and `.compact` as `stepperField`; the rules take the border from the control and give it to the text, so the stepper stands apart. `.graphical` is drawn as `monthAndClock` (C18, below) |
 | `Picker` (C16) | `formVariants` draws `.inline` as `radioGroup`, and `r_radiogroup` / `radiogroup` writes the variant drawn as `data-variant`. The rows with a check mark in `swiftui-core.css` leave out a radio group of that variant at the Mac's forms |
-| Controls of a `.columns` form (C16) | each is a subgrid over both columns: label trailing with a colon, control leading. A `.switch` is taken out of the check box rules in `swiftui-controls.css` and is a subgrid too, but not in `catalyst`'s Mac idiom |
+| Controls of a `.columns` form (C16) | each is a subgrid over both columns: label trailing, without a colon (#215), control leading. A `.switch` is taken out of the check box rules in `swiftui-controls.css` and is a subgrid too, but not in `catalyst`'s Mac idiom |
 | `Alert`, `ConfirmationDialog` (C17) | 260 points; `::before` stands for the app's icon unless the dialog has one. The buttons wrap in reverse (`row wrap-reverse`), so Cancel is first in a row and last in a stack. The first button without a role is the default one when none is prominent. `swiftui-containers.css` keeps the iOS and iPadOS looks and leaves the Mac's forms out of the action sheet |
 | `Stepper`, `ColorPicker`, `DisclosureGroup`, `HelpLink`, loose text fields (C16) | rules on `data-el`, so that `catalyst`'s `UIStepper` and the like keep theirs |
+
+### The Mac's boxes, labels and measures — `swiftui-mac-controls.css` (C18)
+
+| Part | How it is drawn |
+|---|---|
+| Surfaces | `--mkd-grouped-bg` is the window's colour; the boxes of a `.grouped` form and of a `GroupBox` are 3 % of the text colour over it, without a border |
+| `GroupBox` | the card itself has no ground; its header stands above and its body is the box |
+| `DatePicker` `.graphical` | `formVariants` draws it as `monthAndClock`: `__month` (140 × 148, the calendar's own markup with six weeks) and `__clock` (120), twelve `__hour` numerals and `__period`. The hands are the clock's `::before` and `::after`, turned by `--mkd-hour` and `--mkd-minute`; the face is white in dark too |
+| Labels | `LabeledContent`, a switch, a slider and a segmented or palette `Picker` outside a form are rows as wide as their content, 8 points between label and control; a `.grouped` form spreads them |
+| `NavigationLink` | its chevron is hidden outside a `.grouped` form; alone in a container it is a push button |
+| `Gauge`, `ProgressView` | one grid with the label above and the value below the track; the spinner is a conic gradient under a mask |
+| `SignInWithAppleButton`, `Tag`, `Chip`, `Tabs`, `Calendar`, `TipView`, `Toast`, `Inspector`, `Dialog` | sizes only |
+
+Most rules name `data-el`, so a `catalyst` element of another name keeps its look. `platforms.macos.samples` gives the entry's
+elements a Mac's sample where the pack's own was written for a phone. The comparison (macOS 27.2.1, off screen, 2026-12-16) is on
+issue #215. A `.datePickerStyle` on a container does not reach its pickers: write it on each. Tests: IT-109.
 
 On a `Desktop`, `mac-desktop.css` gives the four new windows the place in the stack that `Window` has.
 
@@ -281,7 +298,7 @@ after the dark rule, so the frame is dark in either appearance; `formVariants` (
 drawn}}}`, merged per form over the parent's) is read by `Pack.form_variant(device, element, variant)`, which the
 renderer calls with `renderer.device` (set by the figure assembler). `select` in `roles/controls` uses it: a Picker
 of style `.menu`/`.automatic` at `watch` is drawn as the wheel (a `DatePicker` of `.automatic` too), with `data-variant="wheel"` and a
-`.mkd-wheel__label` holding its label; an unmapped wheel's markup is unchanged. `swiftui` maps `desktop` and `wide` as well (#212). A
+`.mkd-wheel__label` holding its label; an unmapped wheel's markup is unchanged. `swiftui` maps `desktop` and `wide` as well (#212), a `DatePicker` of `.graphical` as `monthAndClock` (#215). A
 child's entry for an element at a form replaces the parent's whole one, so `catalyst` repeats them beside its own at `desktop`.
 
 Chrome (`render/chrome`, `watchos`): `.mkd-chrome--status` holds `.mkd-chrome__title` (the navigation title,
@@ -1791,7 +1808,7 @@ Four `pack.json` keys, read by both registries and inherited (R-PACK-002.C12 to 
 
 **What it takes from SwiftUI for macOS.** The Mac idiom is drawn as `desktop`, so `swiftui-mac-windows.css` applies to it: plain
 buttons are push buttons, sheets cards, a `TabView` a segmented control, form rows stand as on a Mac, and alerts, `DatePicker`, `Picker`,
-`Stepper` and the loose text fields are the Mac's (#212). A `.switch` stays a check box there, and `UIDatePicker` and `UIStepper` keep their own look. The iPad idiom is
+`Stepper` and the loose text fields are the Mac's (#212), as are the boxes, labels and measures of `swiftui-mac-controls.css` (#215). A `.switch` stays a check box there, and `UIDatePicker` and `UIStepper` keep their own look. The iPad idiom is
 `tablet` and keeps the iPadOS look. The new elements are inherited (246 in all); Catalyst has no platforms, so none is left
 out although Apple lists only `DisclosureTableRow` for it, and none of the watch's three.
 
@@ -1939,3 +1956,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.195 | 2026-12-15 | `swiftui`: the User guide's page per platform and the ids kept on `packs/swiftui.md` (R-PACK-048.C7, #197) |
 | 0.3.199 | 2026-12-16 | `swiftui`: the Mac's date field, radio buttons, switch, alert and smaller controls in `swiftui-mac-windows.css`; `formVariants` for `desktop` and `wide`; buttons of a `.columns` form on a phone; the Reference names a platform's own version; what `catalyst` takes of it (R-PACK-048.C8, C11, C16, C17, R-PACK-047.C6, R-DEV-011.C13, #212) |
 | 0.3.201 | 2026-12-16 | Content in its card and on the screen: `minDevice`, the adaptive column, a scroll view under the home indicator, the badge beside a word, the compact variants (R-PACK-008.C47, R-PACK-009.C4, C5, #200) |
+| 0.3.202 | 2026-12-16 | `swiftui`: the rest of the Mac's controls, boxes and labels in `swiftui-mac-controls.css`; the month with its clock; samples for macOS (R-PACK-048.C18, R-DEV-011.C13, #215) |

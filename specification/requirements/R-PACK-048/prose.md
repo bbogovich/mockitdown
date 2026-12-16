@@ -22,10 +22,19 @@ controls still looked like an iPhone's. They were compared with what SwiftUI and
 | `Alert`, `ConfirmationDialog` | a centred glass card | 260 points wide, icon and text leading, a filled default button |
 | `Stepper`, `ColorPicker`, `DisclosureGroup`, `HelpLink` | − and +, a disc, a trailing chevron, a link | arrows, a capsule, a leading chevron, a round "?" button |
 
-The month is 168 points wide, a little more than the Mac's, so that two digits stand clear of each other in wider letters;
-its clock is not drawn. Mockups at `desktop` and `wide` that hold one of these controls changed, in `swiftui` and, through the
+Mockups at `desktop` and `wide` that hold one of these controls changed, in `swiftui` and, through the
 Mac idiom, in `catalyst` (R-PACK-041.C2). Phones and tablets changed only in a `.columns` form, whose button had stood among
 the labels.
+
+**Boxes, labels and measures of the Mac (C18).** As built (#215), compared in the same way with real controls of macOS 27.2.1
+(2026-12-16). Until then a `.grouped` form and a `GroupBox` stood on the iPhone's grey, the label of a `GroupBox` was inside its
+box, labels stood above or at the far edge from their controls, some with a colon, and gauges, progress bars, tags, tips and
+calendars had a phone's size. The graphical `DatePicker` now has the Mac's clock, drawn by the date style `monthAndClock`.
+Mockups at `desktop` and `wide` that hold one of these changed again, in `swiftui` and in `catalyst`'s Mac idiom.
+
+Found right, or without a counterpart to compare: a Mac's `Gauge` is a thick bar; a `NavigationLink` in a `.grouped` form has a
+chevron; a window's `TabView` is a capsule in its title bar; the `.page` style and `Toast` do not exist on a Mac; "Save As:" and
+"Tags:" in a file panel are AppKit's own labels and keep their colons. Push buttons stay the capsules of macOS 26.
 
 **`OpenPanel` and `SavePanel` (C3, C10).** SwiftUI has only the modifiers; the pack names the panels so that a mockup can show
 them open.
