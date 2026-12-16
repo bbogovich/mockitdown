@@ -2,13 +2,17 @@
 
 UI mockups written in **SwiftUI syntax** inside Markdown, rendered at build time as HTML and CSS that
 look like a real UI framework, in light and dark: **SwiftUI** (iOS, iPadOS, macOS,
-watchOS, visionOS, tvOS), **Fluent (WinUI 3)**, **Material UI**, **Angular Material**, **SAPUI5
-(Fiori Horizon)**, **Bootstrap**, **shadcn/ui**,
-**Ant Design**, **Tailwind Catalyst**, **IBM Carbon**, **GitHub Primer**, **Vuetify**, **PrimeVue /
-PrimeNG**, **Salesforce Lightning (SLDS 2)**, **Atlassian (Jira and Confluence)**, a hand-drawn **wireframe sketch**, **Android (Material 3)**, **GTK 4 / libadwaita**, **Qt
-6**, **Avalonia UI** and **KDE Plasma** — plus retro systems from Engelbart's 1968 NLS demo through the
+watchOS, visionOS, tvOS), **Mac Catalyst**, **AppKit**, **Fluent (WinUI 3)**, **Fluent UI React**,
+**Material UI**, **Angular Material**, **SAPUI5 (Fiori Horizon)**, **Bootstrap**, **shadcn/ui**,
+**Ant Design**, **Chakra UI**, **Mantine**, **Tailwind Catalyst**, **IBM Carbon**, **GitHub Primer**,
+**Vuetify**, **PrimeVue / PrimeNG**, **Salesforce Lightning (SLDS 2)**, **Atlassian (Jira and
+Confluence)**, **Ionic**, **Flutter**, **Android (Material 3)**, **GTK 4 / libadwaita**, **Qt 6**,
+**Avalonia UI**, **KDE Plasma** and a hand-drawn **wireframe sketch** — plus retro systems from Engelbart's 1968 NLS demo through the
 Xerox Star, Windows 1.0, NeXTSTEP, Windows 95 and Mac OS X Aqua to Windows Vista. Charts, spreadsheets,
 boards, numbered callouts, pointers and drag-select overlays are built in.
+
+This page describes the version it comes with. On GitHub that is the current source, which can be ahead of
+the [release on PyPI](https://pypi.org/project/mockitdown/); `mockitdown packs` lists the packs you have.
 
 **[Demos](https://bbogovich.github.io/mockitdown/demos/)** ·
 **[Documentation](https://bbogovich.github.io/mockitdown/)** ·
@@ -40,7 +44,7 @@ NavigationStack {
 ```bash
 pip install "mockitdown[markdown]"
 # or the latest from GitHub:
-pip install "mockitdown[markdown] @ git+https://github.com/bbogovich/mockitdown@main"
+pip install "mockitdown[markdown] @ git+https://github.com/bbogovich/mockitdown@main#subdirectory=python"
 ```
 
 Python 3.11 or later. The core has no dependencies; the `markdown` extra adds Python-Markdown and
@@ -83,7 +87,8 @@ understood.
 ## Repository
 
 This is the Python variant, in `python/` of the [mockitdown repository](https://github.com/bbogovich/mockitdown),
-which also holds the TypeScript web components (`typescript/`) and the assets both publish (`shared/`).
+which also holds the TypeScript variant (`typescript/`: the same core and the web components, with the
+visual designer) and the assets both publish (`shared/`).
 
 | Path | Holds |
 |---|---|

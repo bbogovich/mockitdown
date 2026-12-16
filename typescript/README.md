@@ -5,21 +5,38 @@ styled after real UI frameworks, in the browser and in Node. It shares the langu
 page stylesheet with the [Python variant](../python/README.md) through the repository's `shared/`
 folder, and it is held to the Python output by the conformance corpus in `shared/conformance/`.
 
-**Status:** in progress. The core is ported — language, evaluation, packs, diagnostics, options,
-stylesheet and the HTML renderer (`render`, `check`), byte-identical to Python on every conformance
-case; the `mockitdown-` web components follow.
+It has two parts:
 
-## Installing a release
+- **The core**: language, evaluation, packs, diagnostics, options, stylesheet and the HTML renderer
+  (`render`, `check`), byte-identical to Python on every conformance case.
+- **Web components**, defined when a page imports the package. `<mockitdown-mockup>` renders a mockup and
+  `<mockitdown-library>` holds components that mockups share. `<mockitdown-designer>` is the complete visual
+  designer; its parts can also be used on their own, on a shared design session: `<mockitdown-canvas>`,
+  `<mockitdown-editor>`, `<mockitdown-outline>`, `<mockitdown-gallery>`, `<mockitdown-inspector>`,
+  `<mockitdown-code>` and `<mockitdown-diagnostics>`.
 
-The package is not on the npm registry. Each release is attached to the project's
-[GitHub releases](https://github.com/bbogovich/mockitdown/releases) (tags `ts-vX.Y.Z`) as the
-`npm pack` archive `mockitdown-X.Y.Z.tgz`; install it by its URL, which pins that exact build:
+See them at work: the **[designer](https://bbogovich.github.io/mockitdown/designer/)** and the
+**[pack gallery](https://bbogovich.github.io/mockitdown/gallery/)**.
+
+## Installing
+
+The package is not on the npm registry. Build it from the repository (Node 22 or later) and install the
+archive in your project:
+
+```bash
+git clone https://github.com/bbogovich/mockitdown && cd mockitdown/typescript
+npm ci && npm run build && npm pack                   # writes mockitdown-X.Y.Z.tgz
+cd /path/to/your/project && npm install /path/to/mockitdown/typescript/mockitdown-X.Y.Z.tgz
+```
+
+A release is the same archive, attached to a [GitHub release](https://github.com/bbogovich/mockitdown/releases)
+with a tag `ts-vX.Y.Z`. If that page lists no such tag, there is no release and the build above is the way.
+A release is installed by its URL, which pins that exact build:
 
 ```bash
 npm install https://github.com/bbogovich/mockitdown/releases/download/ts-vX.Y.Z/mockitdown-X.Y.Z.tgz
 ```
 
-For example, `npm install https://github.com/bbogovich/mockitdown/releases/download/ts-v0.1.0/mockitdown-0.1.0.tgz`.
 The archive holds `package.json`, this README, `LICENSE` and `dist/` (with `dist/shared/`); then
 `import … from "mockitdown"` (browser and Node) or `"mockitdown/node"` (Node, assets read from disk).
 
@@ -33,7 +50,8 @@ release after the GitHub release exists is followed by the next patch version (A
 
 - NPM package `mockitdown`, MIT, ES modules, **no runtime dependencies**. Development dependencies:
   `typescript` and `@playwright/test` only (ADR-20).
-- `dist/mockitdown.js` — the package entry (the core today; it will define the custom elements).
+- `dist/mockitdown.js` — the package entry: the core, the element classes, and the definition of the
+  custom elements where the host has `customElements`.
 - `dist/node.js` (`mockitdown/node`) — the core plus a loader that reads the shared assets from disk.
 - `dist/design.js` (`mockitdown/design`) — design documents (`.mkdesign`) and the design session, for
   design tools and for hosts such as a desktop shell; no DOM, network or file system.
@@ -59,7 +77,7 @@ const css = stylesheet(result.packs);                 // CSS for the pack lineag
 
 In a browser, `loadAssetsFromUrl(base)` (from the package entry) fetches `manifest.json` and the files
 it lists from `base` — by default the package's own `dist/shared/` — and passes them to `loadAssets`
-once (the custom elements will do this for you):
+once. The elements do this for you, from the default place, unless the page has loaded them already:
 
 ```js
 import { loadAssetsFromUrl, render, stylesheet } from "./dist/mockitdown.js";
@@ -725,7 +743,9 @@ npx playwright test --project=firefox               # or webkit, after `npx play
 
 Test pages: `pages/index.html`, the gallery home page (what the gallery is for, using the library,
 and links to the hidden easter-egg packs), `pages/core.html` (the core API), `pages/mockup.html` (the
-`mockitdown-mockup` element) and `pages/packs.html`, the pack gallery — every pack of `shared/reference/index.json` in a side panel, the
+`mockitdown-mockup` element), `pages/editor.html`, `pages/code.html` and `pages/designer.html` (the elements of
+those names), `pages/designer-demo.html` and `pages/designer-help.html` (the published designer and its help)
+and `pages/packs.html`, the pack gallery — every pack of `shared/reference/index.json` in a side panel, the
 selected pack's elements (`shared/reference/<pack>.json`) and the design patterns of `shared/patterns/`
 rendered in it, with `#pack=<id>` deep links, light/dark appearance and an element-name filter. A pack
 presented on several platforms has one entry per platform, showing only that platform's elements and

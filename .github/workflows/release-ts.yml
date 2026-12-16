@@ -15,14 +15,14 @@ jobs:
     defaults:
       run: { working-directory: typescript }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - name: Check the tag matches the package version
         run: |
           v=$(node -p "require('./package.json').version")
           test "ts-v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != typescript/package.json version $v"; exit 1; }
           echo "VERSION=$v" >> "$GITHUB_ENV"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
