@@ -30,3 +30,6 @@ verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9]
 
 Tests: `typescript/tests/unit/templates.test.ts` (step 1, the options, the index's problems, the title
 search) and `typescript/tests/browser/templates.spec.mjs` (steps 2 to 7, Chromium).
+
+The platform (#198): `tests/unit/designer-platforms.test.ts` and `tests/browser/designer-platforms.spec.mjs` (IT-107): with a
+macOS mockup active, Blank is previewed and added with `device: desktop`; a template that names a device keeps it.

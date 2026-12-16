@@ -32,3 +32,6 @@ Extract Component… for their name in an inline prompt, and takes what to prefi
 `VStack` of the base pack, wrap suggests the stacks, groups, cards, forms and sections that may stand
 there and hold a button; convert of a base `Button` suggests `IconButton`; extract offers `Component1`,
 or the next number when the mockup already uses that name.
+
+**As built (#198).** Wrap and Convert suggest what the gallery of elements would list: the elements available on the mockup's
+platform. A name typed in the prompt is judged by the pack and its role rules alone.

@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (54)
+## Changes pending (52)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -19,7 +19,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-DIAG-003 | Diagnostic codes | 0.12.8 | 0.26.13 | 2026-11-27 | #57 |
 | R-EDIT-001 | Source spans and node identities | 0.12.12 | 0.12.16 | 2026-11-27 | #20 |
 | R-EDIT-004 | Edit-mode rendering | 0.12.12 | 0.13.2 | 2026-11-28 | #23 |
-| R-EDIT-009 | Commands: wrap, unwrap, convert and extract component | 0.18.0 | 0.19.1 | 2026-11-29 | #132 |
 | R-EVAL-003 | Name resolution for views | 0.13.24 | 0.26.7 | 2026-11-29 | #77 |
 | R-EVAL-004 | Binding element arguments | 0.25.23 | 0.26.7 | 2026-12-15 | #181 |
 | R-EVAL-005 | Instantiating struct components | 0.13.1 | 0.26.7 | 2026-11-29 | #77 |
@@ -55,19 +54,12 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-012 | Charts | 0.26.1 | 0.26.7 | 2026-12-15 | #188 |
 | R-REPO-001 | Repository layout | 0.6.0 | 0.26.7 | 2026-11-25 | #1 |
 | R-REPO-004 | Conformance corpus | 0.19.14 | 0.26.13 | 2026-11-29 | #78 |
-| R-TOOL-003 | The composite designer and its test page | 0.23.10 | 0.26.7 | 2026-12-14 | #138 |
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
 | R-WEB-001 | TypeScript package and core | 0.13.8 | 0.26.7 | 2026-11-29 | #75 |
 | R-WEB-002 | The mockitdown-mockup element | 0.12.12 | 0.26.13 | 2026-11-29 | #75 |
 | R-WEB-003 | Development server | 0.6.5 | 0.26.7 | 2026-11-25 | #5 |
 | R-WEB-005 | Web test suites | 0.25.5 | 0.26.9 | 2026-12-14 | #159 |
-
-## Partly implemented (1)
-
-| Requirement | Title | Implemented | Specification | Date | Issue |
-|---|---|---|---|---|---|
-| R-PACK-047 | Platforms of a pack | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 
 ## Not started (20)
 
@@ -94,7 +86,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (96)
+## Implemented (99)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -130,6 +122,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-EDIT-006 | The design session and its events | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
 | R-EDIT-007 | Undo and redo history | 0.13.21 | 0.13.21 | 2026-11-28 | #42 |
 | R-EDIT-008 | Commands: duplicate, clipboard, move and multi-select | 0.14.4 | 0.14.4 | 2026-11-28 | #88 |
+| R-EDIT-009 | Commands: wrap, unwrap, convert and extract component | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
 | R-EVAL-001 | Evaluation always completes | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-EVAL-002 | What a block renders | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-EVAL-008 | Values and operators | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
@@ -166,6 +159,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-044 | Chakra UI v3 pack | 0.25.21 | 0.25.21 | 2026-12-15 | #179 |
 | R-PACK-045 | Mantine pack | 0.25.23 | 0.25.23 | 2026-12-15 | #181 |
 | R-PACK-046 | Flutter pack | 0.25.28 | 0.25.28 | 2026-12-15 | #187 |
+| R-PACK-047 | Platforms of a pack | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
 | R-PACK-048 | SwiftUI by platform | 0.26.16 | 0.26.16 | 2026-12-15 | #197 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
@@ -180,16 +174,17 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REPO-003 | The Python variant after the move | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
 | R-TOOL-001 | The editable view: mockitdown-editor | 0.13.4 | 0.13.4 | 2026-11-28 | #25 |
 | R-TOOL-002 | The outline: mockitdown-outline | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |
-| R-TOOL-004 | The gallery: mockitdown-gallery | 0.13.10 | 0.13.10 | 2026-11-28 | #31 |
+| R-TOOL-003 | The composite designer and its test page | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
+| R-TOOL-004 | The gallery: mockitdown-gallery | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
 | R-TOOL-005 | Drag and drop onto the outline and the view | 0.23.9 | 0.23.9 | 2026-12-14 | #136 |
 | R-TOOL-006 | New elements: sample arguments and first-text editing | 0.13.10 | 0.13.10 | 2026-11-28 | #31 |
-| R-TOOL-007 | The inspector: mockitdown-inspector | 0.13.18 | 0.13.18 | 2026-11-28 | #39 |
+| R-TOOL-007 | The inspector: mockitdown-inspector | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
 | R-TOOL-008 | The code view: mockitdown-code | 0.13.18 | 0.13.18 | 2026-11-28 | #39 |
 | R-TOOL-009 | Two-way editing and Code mode | 0.13.18 | 0.13.18 | 2026-11-28 | #39 |
 | R-TOOL-011 | The canvas: mockitdown-canvas | 0.26.4 | 0.26.4 | 2026-12-15 | #190 |
 | R-TOOL-012 | Mockup frames: labels, moving, renaming and placement | 0.13.21 | 0.13.21 | 2026-11-28 | #42 |
 | R-TOOL-013 | The active mockup and inactive previews | 0.14.0 | 0.14.0 | 2026-11-28 | #88 |
-| R-TOOL-015 | New mockups from templates | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |
+| R-TOOL-015 | New mockups from templates | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
 | R-WEB-004 | Pack gallery test page | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
 | R-WEB-006 | Gallery home page | 0.12.14 | 0.12.14 | 2026-11-27 | #62 |
 | R-WEB-007 | TypeScript release builds on GitHub | 0.23.3 | 0.23.3 | 2026-12-14 | #63 |

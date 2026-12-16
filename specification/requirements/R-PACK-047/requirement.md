@@ -2,12 +2,12 @@
 id: R-PACK-047
 title: Platforms of a pack
 status: active
-version: 0.26.16
-rev: 3
+version: 0.26.17
+rev: 4
 page: PACK.5
 slot: reqs
 order: 21
-hash: 74d362ffadca
+hash: 60a6ad78987e
 source: [SRC-32]
 realizes: [F-3, F-18]
 constrained_by: [A-PACK-2]
@@ -26,4 +26,6 @@ C7: The gallery's side panel MUST list one entry per platform in the platform's 
 C8: The selected platform MUST be reflected in the fragment as `platform=<id>` beside `pack=<id>` for every pack with platforms, its default platform included; a fragment without it, or with one the pack does not name, MUST select the pack's default platform. `window.packGallery.select` MUST accept a platform beside the pack, and `renderAll()` MUST render the selected platform's entry.
 C9: Where the designer lets its user choose the pack, it MUST offer one choice per platform in the groups of C5, choosing one setting the pack and the platform's default device; its gallery of elements (R-TOOL-004) MUST list the elements available on the platform of the mockup's device, drawn with that `platform`.
 C10: Both renderers MUST give the same result for C1 to C4, in the conformance corpus.
+C11: A choice of C9 MUST be one undo step that writes `pack` and `device` to the mockup's own options and no `platform`, except where the pack and the device would mean another platform, when it MUST write `platform` too; a mockup's platform MUST be read from its options and code (its `platform` where that has the mockup's device, else the platform that has the device, else its `platform`, else the pack's default one), so that a mockup saved without `platform` is shown on its platform and saved unchanged.
+C12: Choosing a pack without platforms, or any pack by its id alone, MUST set `pack` and remove from the mockup's own options a `platform` the pack does not name, a `device` other than `fit` the pack has no form for, and the `device` that is the default of the platform left.
 V1: One mockup of a button, a toggle and a picker at `fit` shows iOS controls without `platform` and macOS controls with `platform="macos"`.

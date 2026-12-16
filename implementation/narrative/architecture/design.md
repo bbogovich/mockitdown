@@ -1,8 +1,8 @@
 ---
 title: Design documents and the design session
-impl_version: 0.3.153
+impl_version: 0.3.196
 status: draft
-updated: 2026-12-14
+updated: 2026-12-16
 page_id: IMPL.DESIGN
 ---
 
@@ -51,6 +51,7 @@ flowchart LR
 | `typescript/src/design/section-ops.ts` | `Sections`, the sections and the current section the session holds (`list`, `currentIndex`, `add`, `setCurrent`, `remove`, `move`, `resize`, `rename`, `restore`, through its `SectionHost`), and `saveView(doc, active, view?)` ([Sections and the saved view](sections.md)); not exported from `mockitdown/design` |
 | `typescript/src/design/drop-checks.ts` | the drag-and-drop checks, pure functions of a tree: `childrenIn`, `containerIn`, `dropPositionIn`, `checkDropIn` ([Drag and drop](drag-drop.md)); not exported from `mockitdown/design` |
 | `typescript/src/design/text-diff.ts` | `singleDiff(a, b)`, the single edit between the common prefix and suffix of two texts (null when equal), shared by the session's `diff` and `CodeSync` ([Two-way editing](two-way-editing.md)) |
+| `typescript/src/design/platforms.ts` (#198) | the platforms of a pack (R-PACK-047.C9, C11, C12), pure: the rules of an entry (`entriesOf`, `entryFor`, `platformOf`, `elementsOn`), the platform a mockup is on (`platformFor`, `mockupPlatform`, `mockupDevice`, `screenDevice`) and the choice of a pack (`packChoices`, `readPackChoice`, `choosePack`, `packChoiceValue`); see [The inspector](inspector.md) |
 | `typescript/src/design/sections.ts` | the sections' rules and `documentView` ([Sections and the saved view](sections.md)) |
 
 The module imports only the core (`core/api`, `core/assets`, `core/diagnostics`, `core/packs/registry`,
@@ -150,3 +151,4 @@ components dispatch to `mockitdown-select`, `-change`, `-insert`, `-rename` and 
 | 0.3.72 | 2026-11-28 | `session.ts` split, part 3 of 4: the undo history in `history.ts` (`History`, restoring through `HistoryHost`); `session.ts` (1365 lines, was 1421) keeps `undo`, `redo`, `canUndo`, `canRedo`, the restoring and the notifications; exports unchanged, and `history.ts` does not import `session.ts` (#93) |
 | 0.3.73 | 2026-11-28 | `session.ts` split, part 4 of 4: the mockup operations and each mockup's state in `mockup-ops.ts` (`MockupStates`, through `MockupHost`), the sections in `section-ops.ts` (`Sections`, through `SectionHost`, and `saveView`), the drag-and-drop checks in `drop-checks.ts`, the duplicate, paste and move planners and `selectionCommands` in `command-plans.ts`, the selection rules in `session-helpers.ts`; `session.ts` (795 lines, was 1365) keeps the public API and calls them; exports unchanged, and no module imports `session.ts` back; `impl_version` corrected (#94) |
 | 0.3.153 | 2026-12-14 | The command layer in `session-commands.ts` (`listCommands`, `commandChoices`, `runCommand`, `runPlan`, `applyOps`, through `CommandHost`); `session.ts` (729 lines, was 809) keeps every public method; exports and behaviour unchanged, and `session-commands.ts` does not import `session.ts` (#164) |
+| 0.3.196 | 2026-12-16 | `platforms.ts`: the platform of a mockup and the choice of a pack by platform (R-PACK-047.C9, C11, C12, #198) |

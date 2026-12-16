@@ -23,3 +23,6 @@ next opening, so a lost connection does not cost the templates until a reload. T
 examples run to several lines (the longest has 190 characters); they wrap rather than being cut, and the
 full-screen examples are scaled into the preview, which is drawn once the focus has rested on a template
 for 90 ms, so that a held arrow key stays quick.
+
+**As built (#198).** Beside a Mac mockup of `swiftui` a Blank one is a Mac mockup too, since the picker's pack is then SwiftUI
+for macOS. The list of templates is not narrowed: a template that names a device brings its platform with it.

@@ -1,8 +1,8 @@
 ---
 title: The gallery element
-impl_version: 0.3.47
+impl_version: 0.3.196
 status: draft
-updated: 2026-11-28
+updated: 2026-12-16
 page_id: IMPL.GALLERYEL
 ---
 
@@ -26,6 +26,7 @@ New elements (R-TOOL-006, #31): Add and a drop insert the element's sample call 
 | File (`typescript/`) | What |
 |---|---|
 | `src/elements/gallery.ts` | `GalleryElement`, `GALLERY_TAG`, `GALLERY_ATTRIBUTES` (`import-base`), `PREVIEW_MARGIN` (200), `CATEGORY_TITLES`; `referenceUrl(pack, base?)`, `loadReference(pack, base?)` (one fetch per URL, a failure forgotten), `galleryState(pack, parent, reference, structs)` (the cards and the hidden groups, pure), `matchesFilter(card, text)`, `insertCode(name, sample?)` (the sample's call, `sampleCall`, else `<Name>()`) |
+| `src/elements/reference.ts` (#198) | `referenceUrl`, `loadReference` (moved here from `gallery.ts`, which re-exports them) and `loadPackIndex(base?)`, the packs in their groups (`reference/index.json`), for the gallery and the inspector |
 | `scripts/copy-shared.mjs` | copies `shared/reference/*.json` into `dist/shared/reference/` and lists them under `reference` in `manifest.json`, not under `files` (R-WEB-001.C13, C17); `--check` covers them; reference files that left `shared/` are removed |
 | `src/core/assets.ts` | `SharedManifest.reference` (optional) |
 | `src/core/api.ts` | `Evaluation.structs`: the structs an evaluation knows, imported first, then declared (the Components group) |
@@ -45,7 +46,7 @@ New elements (R-TOOL-006, #31): Add and a drop insert the element's sample call 
   g.session = editor.session;          // inside a mockitdown-designer it joins the designer's session
   g.filter = "toggle";                 // the search field shows it too
   g.add("Toggle");                     // as Add: last child of the selection, else end of the top level
-  g.state;                             // {mockup, pack, parent, cards, hidden}
+  g.state;                             // {mockup, pack, platform, parent, cards, hidden}
 </script>
 ```
 
@@ -73,6 +74,10 @@ flowchart TD
   struct's name, which the rules treat as `unknown`), then one group per role category in
   `ROLE_CATEGORIES` order; within a group the pack's own elements (`own: true`) before the inherited ones,
   each in reference order. An element whose role has no rule goes into Content.
+- **The platform** (C1, C3, R-PACK-047.C9, #198): `mockupPlatform(session, name, pack)` gives the platform the mockup is on,
+  and `galleryState` keeps the elements `elementsOn` lists there, each with its sample there; the others are in neither the
+  cards nor Hidden here. Previews get the attribute `platform` and are kept per pack, platform and name. `add(name)`
+  inserts an element the platform lacks too.
 - **Filtering** (C6, C7): the parent is the name of the first selected node, null with no selection.
   `allowedChildren` gives the allowed names and the refused groups by reason; Hidden here (`<details>`,
   `data-count`, "Hidden here (n)") lists the refused groups restricted to names in the reference data.
@@ -109,3 +114,4 @@ flowchart TD
 | 0.3.47 | 2026-11-28 | Add and a drop insert the sample's call (`insertCode(name, sample)` = `sampleCall`, R-TOOL-006) (#31) |
 | 0.3.64 | 2026-11-28 | Rebuilds scheduled by the shared `RenderScheduler` (`scheduler.ts`, see [The mockup element](elements.md)) (#87) |
 | 0.3.65 | 2026-11-28 | The session found and subscribed to through the shared `SessionLink` (`session-link.ts`) (#89) |
+| 0.3.196 | 2026-12-16 | Only the elements of the mockup's platform, drawn with it; `state.platform`; the fetching of reference data in `elements/reference.ts` (R-PACK-047.C9, #198) |

@@ -1,8 +1,8 @@
 ---
 title: Testing
-impl_version: 0.3.195
+impl_version: 0.3.196
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: IMPL.TEST
 ---
 
@@ -159,6 +159,7 @@ errors) and `diags(src, **options)`.
 | IT-104 | `python/tests/test_swiftui_mac.py`, `typescript/tests/browser/swiftui-mac.spec.mjs` (Playwright, Chromium), the conformance cases `swiftui-mac-settings`, `-documents`, `-panels` and `-table` | the Mac windows, file panels (open, compact and expanded save, own buttons, escaping), the sorted column and disclosure rows; the Mac rules keyed on the form; each platform's version. In the browser, also in wider letters: the settings and the document example hold their windows and text; a sheet, tabs, a check box and a push button as macOS draws them; a Mac form's links, menus and navigation links beside its controls. `geometry.mjs` has a rule of its own for a Mac sheet: backdrop on every side, no grabber | R-PACK-048.TC-1 (steps 2 to 4, 6 and 7, macOS) |
 | IT-105 | `python/tests/test_swiftui_watch.py`, `typescript/tests/browser/swiftui-watch.spec.mjs` (Playwright, Chromium), the conformance cases `swiftui-watch-controls`, `swiftui-watch-screens`, `control-list-carousel` and `control-list-elliptical` | Now Playing and both looks of a notification: parts, defaults, names of the keys, escaping; the date and time wheels; the watch's markup at `watch` alone; a platform's samples. In the browser, the examples whole and every sample of the entry within the display's width, also in wider letters; light and dark the slider, the stepper, the wheels and the whole screens; the list styles, a `.columns` form and a face; a sheet's buttons and wheels. `geometry.mjs` has a rule of its own for a watch's sheet: it fills the display, and what stands at its grabber's place is the 35-point close button | R-PACK-048.TC-1 (steps 2 to 4, 8 and 9, watchOS), R-DEV-011.TC-1, TC-2 |
 | IT-106 | `python/tests/test_swiftui_guide.py`, `test_site_nav.py` `test_guide_groups`, `test_examples.py` `ZensicalBuildTests` | the User guide's page per platform of `swiftui`, each in its platform's group; the shared import, how to choose the platform, the links to the other pages, the Reference page and the gallery entry; the gallery examples on them word for word; the old anchors of `packs/swiftui.md`, each linking to its section's new place, and no page still linking to one. In the strict Zensical build each old id stands once and its target exists | R-PACK-048.TC-2 |
+| IT-107 | `typescript/tests/unit/designer-platforms.test.ts`, `typescript/tests/browser/designer-platforms.spec.mjs` (Playwright, Chromium) on `typescript/pages/designer.html` | a pack chosen by platform in the designer: the choices in the groups of `index.json`; what a choice writes and removes, undone in one step; a mockup without `platform` counted on its device's platform and saved as it was; the elements of the gallery, Wrap and Convert; a new mockup's device. In the browser SwiftUI for macOS chosen in the Mockup tab with its gallery previews, the label and the keyboard, elements the platform lacks, Blank in the picker, the flat list without the index, the toolbar's pack on one line at 760 px | R-PACK-047.TC-2 (step 3), R-TOOL-003.TC-2, R-TOOL-004.TC-2, R-TOOL-007.TC-3, R-TOOL-015.TC-1, R-EDIT-009.TC-3 |
 
 ## The example site as fixture
 
@@ -359,3 +360,4 @@ test suite then covers it without new test code.
 | 0.3.193 | 2026-12-15 | IT-104: the Mac windows, panels, controls and examples; the Mac sheet rule of `geometry.mjs` (#195) |
 | 0.3.194 | 2026-12-15 | IT-105: the watch's components, controls and examples; the watch sheet rule of `geometry.mjs` (#196) |
 | 0.3.195 | 2026-12-15 | IT-106: the User guide's SwiftUI page per platform (R-PACK-048.TC-2); IT-39: the groups of the hand-written menu against the reference data, in `test_guide_groups` (#197) |
+| 0.3.196 | 2026-12-16 | IT-107: a pack chosen by platform in the designer (R-PACK-047.TC-2 step 3, #198) |

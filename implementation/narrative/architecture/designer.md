@@ -1,8 +1,8 @@
 ---
 title: The designer element
-impl_version: 0.3.135
+impl_version: 0.3.196
 status: draft
-updated: 2026-12-14
+updated: 2026-12-16
 page_id: IMPL.DESIGNER
 ---
 
@@ -138,7 +138,8 @@ flowchart TD
   suggesting `session.commandChoices(name)` (R-EDIT-009.C13); Enter runs `designer.run(name, {name})`
   and shows a refusal's `error`, Esc cancels. The field takes the focus before the menu hides.
 - **Toolbar and status** (C10, C12): `#drawState` (`drawStatus`, `designer-toolbar.ts`) after `active`, `select`, `change`, `diagnostics` and
-  `rename`: the active mockup's name, `mockupPack`, its `device` option else `registry.get(pack).device`,
+  `rename`: the active mockup's name, `mockupPack`, the device it is drawn at (`mockupDevice`); a mockup on a platform shows the platform's name
+  (`mockupPlatform`, #198), on one line (`-webkit-line-clamp`) with the whole name in the tooltip,
   `N diagnostics` from `session.diagnostics`, and one crumb button per view node from the top level to
   the first selected node.
 
@@ -180,3 +181,4 @@ flowchart TD
 | 0.3.89 | 2026-11-29 | The commands menu: `designer-commands.ts` (`DesignerCommands`), the Commands button (part `commands`), the right-click, Shift+F10 and ContextMenu menu on the canvas and the outline, the inline prompt (parts `command-menu`, `command-prompt`, `command-error`), `DesignerKeys.copy`, `cut`, `pasteLast`, IT-80 (R-TOOL-003.C19-C22; #132) |
 | 0.3.134 | 2026-12-14 | The resizable split between the outline and the gallery: part `split-resizer`, `layout.left.split`, half by default instead of three fifths (R-TOOL-003.C2, C3, C23, C24; #137) |
 | 0.3.135 | 2026-12-14 | New Mockup opens the template picker: `templates-href`, `templates`, `run("newMockup")`; see [New mockups from templates](templates.md) (#138) |
+| 0.3.196 | 2026-12-16 | The toolbar names the mockup's platform, on one line (R-TOOL-003.C10, #198) |

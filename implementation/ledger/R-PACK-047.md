@@ -1,10 +1,10 @@
 ---
 requirement: R-PACK-047
 title: Platforms of a pack
-status: partial
-version: 0.26.16
-date: 2026-12-15
-issue: 196
+status: implemented
+version: 0.26.17
+date: 2026-12-16
+issue: 198
 ---
 
 # R-PACK-047 — Platforms of a pack
@@ -13,6 +13,7 @@ issue: 196
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.17 | 2026-12-16 | implemented | #198 | C9, C11 and C12: the designer's pack field by platform, what a choice writes, the gallery of elements on the mockup's platform (design/platforms.ts, elements/reference.ts); IT-107 (#198) | [The inspector element](../narrative/architecture/inspector.md), [The gallery element](../narrative/architecture/gallery-element.md), [Design documents and the design session](../narrative/architecture/design.md), [Testing](../narrative/testing.md) |
 | 0.26.16 | 2026-12-15 | partial | #196 | C1 and C5: a platform's samples (Platform.samples), read by gen_reference.py and written to the reference data; C9 is #198's (#196) | [Packs](../narrative/architecture/packs.md), [Pack authoring guide](../narrative/pack-authoring.md) |
 | 0.26.15 | 2026-12-15 | partial | #195 | C1, C5: the platform key version in pack.json, both registries and the reference data; C9 is #198's (#195) | [Packs](../narrative/architecture/packs.md), [Pack authoring guide](../narrative/pack-authoring.md), [The pack gallery](../narrative/architecture/gallery.md) |
 | 0.26.14 | 2026-12-15 | partial | #194 | C7 and C8: one pack gallery entry per platform (pages/platforms.js, packs.js, snippet.js), platform in the address, select(), renderAll() and source(); the platform key sharedExamples in pack.json, both registries and the reference data (C1, C5); C9 is #198's; IT-103 (#194) | [The pack gallery](../narrative/architecture/gallery.md), [Packs](../narrative/architecture/packs.md), [Pack authoring guide](../narrative/pack-authoring.md), [Testing](../narrative/testing.md) |

@@ -1,8 +1,8 @@
 ---
 title: "Design-tool components"
-spec_version: 0.26.7
+spec_version: 0.26.17
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: WEB.4
 ---
 
@@ -284,6 +284,9 @@ the panes stop at 80 pixels, and at the old height the old split is back, so a h
 does not lose it to a small window. A layout saved before the split existed has no `split` and leaves it
 as it is. A split of 2 set on a hidden column reads 1 until it is moved or set again.
 
+**As built (#198).** The toolbar names the platform, "SwiftUI for macOS" rather than `swiftui` (C10). Such a name is longer
+than a pack's id, so it keeps to one line and is cut with an ellipsis when the toolbar has no room.
+
 **R-TOOL-003.TC-1 — Open, select, delete, toJSON**
 
 Browser test (`typescript/tests/browser/designer.spec.mjs`, "TC-1") on `pages/designer.html`, which opens
@@ -314,6 +317,9 @@ elements with each mockup's fence options whose shadow HTML equals that of a `mo
 with the same attributes and code; the Dark toggle sets `appearance="dark"` on every preview; Code mode
 shows the active mockup's code in `mockitdown-code` with the left column visible (and `code.spec.mjs` checks that
 it is editable and coloured, with a line number per line), and Design brings the view back.
+
+The pack by its platform's name, on one line at a window 760 px wide with the whole name in its tooltip (C10, #198):
+`tests/browser/designer-platforms.spec.mjs` (IT-107).
 
 **R-TOOL-003.TC-3 — The Help link**
 
@@ -390,7 +396,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | C7 | `designer.toJSON()` MUST return the session's live document, the opened document with every edit applied, such that `writeDesign` of it differs from `writeDesign` of the opened document only in what the edits changed. |
 | C8 | The `mode` attribute and property MUST take `design` (the default), `preview` or `code`, an unknown value meaning `design`. |
 | C9 | In Preview mode the designer MUST hide the side panels, show every mockup read-only on the canvas (R-TOOL-011.C9) through a `mockitdown-mockup` whose attributes are the fence options among the mockup's options (R-EDIT-005.C9), list the mockups by name beside the canvas, each revealing its frame (R-TOOL-011.C5) when activated, and offer an appearance toggle of light, dark and both that sets every preview's `appearance` while one is pressed. |
-| C10 | The toolbar MUST hold the mode switch (Design, Preview, Code) as a radio group and show the name, the pack and the device of the active mockup, the device being its `device` option, else the pack's default device. |
+| C10 | The toolbar MUST hold the mode switch (Design, Preview, Code) as a radio group and show the name, the pack and the device of the active mockup, the device being the one it is drawn at (its `device` option, else its code's, its platform's or the pack's default device); the pack of a mockup on a platform (R-PACK-047.C11) MUST be shown by the platform's name, on one line, cut off where the toolbar is narrow, its whole name in its tooltip. |
 | C11 | Delete or Backspace with the focus in the outline or the view, outside Preview mode and outside a text field, MUST delete the selected nodes through `session.delete()` (R-EDIT-006.C19): one change, then the next sibling of the last removed node, else its previous sibling, else its parent selected. |
 | C12 | The status bar MUST show the active mockup's diagnostic count (`0 diagnostics`, `1 diagnostic`), as a button opening the diagnostics list (R-TOOL-010.C4), and a breadcrumb of the element names on the path from the top-level view node to the first selected node, each crumb a button selecting its node when activated. |
 | C13 | The designer MUST dispatch the events of R-EDIT-006.C7, each exactly once per notification. |
@@ -436,6 +442,10 @@ of R-TOOL-006.C1 (`Toggle("Label")` in the base pack), and a struct is still `<N
 session's `insert` command, so the gallery itself holds no editing rule (A-WEB-5.K2). Components are
 listed by the structs the edit-mode evaluation knows (`evaluate(…).structs`), declared or imported.
 
+**As built (#198).** In a pack with platforms the gallery lists what the mockup's platform has, drawn as that platform draws
+it: a Mac mockup is offered Mac windows and push buttons, a watch mockup the watch's lists. An element of another platform is
+in neither the cards nor Hidden here, whose reasons are about the selection.
+
 **R-TOOL-004.TC-1 — Filtered gallery and Add**
 
 Browser test (`gallery-component.spec.mjs`) on `pages/designer.html`: with an `HStack` selected, no card
@@ -466,13 +476,17 @@ and no path under `/shared/`; `Badge`, declared in the mockup, is in the Compone
 `vuetify.json` and, in every group, lists the elements `shared/reference/vuetify.json` marks `own`
 before the inherited ones.
 
+The platform (#198): `tests/unit/designer-platforms.test.ts` and `tests/browser/designer-platforms.spec.mjs` (IT-107): on
+SwiftUI for macOS `UtilityWindow` is listed, on iOS it is not, in the cards and in Hidden here; the previews carry
+`platform`; `add` inserts an element the platform lacks.
+
 **Realizes.** F-19
 
 | | Statement |
 |---|---|
-| C1 | The package MUST define the custom element `mockitdown-gallery`, which lists the elements of the active mockup's pack (the pack its edit-mode evaluation selects) — the pack's own elements first, then the inherited core vocabulary — grouped by the category of their role (R-PACK-016.C1) in the order frames, bars, layouts, collections, content, overlays and annotations. |
+| C1 | The package MUST define the custom element `mockitdown-gallery`, which lists the elements of the active mockup's pack (the pack its edit-mode evaluation selects) — the pack's own elements first, then the inherited core vocabulary — grouped by the category of their role (R-PACK-016.C1) in the order frames, bars, layouts, collections, content, overlays and annotations; in a pack with platforms, only the elements available on the platform of the mockup (R-PACK-047.C9, C11). |
 | C2 | The gallery MUST read the elements, their roles, doc lines and samples from the reference data published in the package (R-WEB-001.C17), `reference/<pack>.json` fetched relative to the base that `loadAssetsFromUrl` uses by default, once per URL, and MUST list a pack without reference data by its registered elements, without previews. |
-| C3 | Each element MUST be shown as a card with its name and a live preview, a `mockitdown-mockup` of its sample with `device="fit"` in the mockup's pack, created only when the card comes within 200 CSS pixels of the gallery's visible part and kept while the pack is shown. |
+| C3 | Each element MUST be shown as a card with its name and a live preview, a `mockitdown-mockup` of its sample with `device="fit"` in the mockup's pack, with the `platform` of the mockup and the sample the platform has where its pack has platforms, created only when the card comes within 200 CSS pixels of the gallery's visible part and kept while the pack is shown. |
 | C4 | A search field, mirrored by the `filter` property, MUST narrow the cards to the elements whose name, role or doc line contains the search text, ignoring case, and the components to those whose name contains it; the search MUST NOT narrow Hidden here. |
 | C5 | A Components group, first, MUST list the structs the active mockup declares or imports that the selection may hold, as cards with their name and no preview. |
 | C6 | With no selection the gallery MUST show the elements allowed at the root of a mockup, and with a selection only those the first selected node's element may contain (`allowedChildren`, R-PACK-016.C7). |
@@ -481,7 +495,7 @@ before the inherited ones.
 | V1 | With an `HStack` selected, the gallery shows no `NavigationSplitView` and no `TabView`, lists them under Hidden here, and Add on `Toggle` appends a `Toggle(…)` as the stack's last child (F-19.AC2). |
 | C9 | The cards MUST be one tab stop, Up, Down, Home and End moving the focus among them. |
 | C10 | The gallery MUST join a session as R-EDIT-006.C11 says and dispatch, as DOM events, only the notifications of a session of its own (R-EDIT-006.C8). |
-| C11 | The gallery MUST expose `add(name)`, which inserts as Add does, `state` (the mockup, pack, parent element, the cards before the search and the hidden elements by reason) and `rendered`, a promise that resolves after the next rebuild and never rejects. |
+| C11 | The gallery MUST expose `add(name)`, which inserts as Add does, an element the mockup's platform lacks too, `state` (the mockup, pack, platform, parent element, the cards before the search and the hidden elements by reason) and `rendered`, a promise that resolves after the next rebuild and never rejects. |
 
 ---
 
@@ -719,6 +733,12 @@ canvas (R-TOOL-012), so the Mockup tab shows the name; Edit in code (C11) comes 
 inspector dispatches `mockitdown-edit-in-code` and the designer, which owns the modes, switches to Code
 mode and reveals the span. A host composing its own tools can handle the same event.
 
+**As built (#198).** The pack is chosen by platform: the list has the groups of the pack gallery's menu, and a framework on
+several systems stands under each with the platform's name (R-PACK-047.C9). The choice's value is the pack's id, or
+`<pack>/<platform>`, which `setOption(session, "pack", …)` accepts as well; it is never written to the mockup, whose options
+get the pack and the platform's default device in one undo step (R-PACK-047.C11). Removing the field's value removes the
+pack alone.
+
 **R-TOOL-007.TC-1 — Variant change and undo**
 
 Browser test (`tests/browser/inspector.spec.mjs`, IT-63) on `pages/designer.html`: in the sample's
@@ -754,6 +774,10 @@ null for `Text("Welcome back")`; `sync.spec.mjs` (IT-67) clicks a derived `ForEa
 code, and finds the designer in Code mode with the ForEach's span (220-269) selected, and no Edit in code
 for `Text("Inbox")`.
 
+The pack's choices (C10, #198): `tests/unit/designer-platforms.test.ts` and `tests/browser/designer-platforms.spec.mjs`
+(IT-107): an `optgroup` per group with SwiftUI for macOS under Desktop, the field's label and the keyboard, and the list
+sorted by name when `index.json` is missing.
+
 **Realizes.** F-19
 
 | | Statement |
@@ -767,7 +791,7 @@ for `Text("Inbox")`.
 | C7 | A labelled argument the element does not understand (R-EVAL-004.C7) MUST be listed under Arguments with the note "not understood by this pack" and a remove control. |
 | C8 | An edit MUST be applied 150 ms after the last input in its control, or at once when the control loses the focus, as one operation coalesced per node and field (R-EDIT-007.C5) with the key `<node>:<field>`. |
 | C9 | A value that its control cannot accept, that the edit operation refuses, or whose application would add a diagnostic located at the node, MUST be shown with `aria-invalid`, its typed text kept and the reason (the diagnostic's text) beside it, and MUST NOT be applied. |
-| C10 | When nothing is selected, the inspector MUST show a Mockup tab that shows the active mockup's name and edits its pack, device, width, height, appearance, title, caption and Elements table option, each edit one undo step with the change kind `options` coalesced with the key `mockup:<name>:<option>`, renaming the mockup being left to the canvas (R-TOOL-012.C3). |
+| C10 | When nothing is selected, the inspector MUST show a Mockup tab that shows the active mockup's name and edits its pack, device, width, height, appearance, title, caption and Elements table option, each edit one undo step with the change kind `options` coalesced with the key `mockup:<name>:<option>`, renaming the mockup being left to the canvas (R-TOOL-012.C3); the pack's choices MUST be those of R-PACK-047.C9 under their groups' headings, the hidden packs left out (R-PACK-010.C1) unless the mockup is in one, and one list sorted by name when the groups cannot be read. |
 | C11 | When the selected node is derived (an `if`, a `ForEach` or a call of a struct of the mockup) or has a value only a code field shows (C13), the inspector MUST offer Edit in code (part `edit-in-code`), which dispatches a bubbling, composed `mockitdown-edit-in-code` event with the mockup, the node and its span, on which the designer switches to Code mode and reveals the span (R-TOOL-008.C1); the model's `editInCode` MUST give that span, else null. |
 | C12 | With several nodes selected, the inspector MUST show their number as "<n> selected" and no fields. |
 | C13 | A value that none of the controls of C3 can show (a variable, an expression, a value outside its `enum`) MUST be edited as its code in a text field, and a modifier whose written arguments do not match the vocabulary's MUST be edited as the code of its arguments. |
@@ -1008,6 +1032,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.11 | 2026-12-14 | as built (#138): the Add button stays in view above the list, its part add-mockup, and its test case TC-3 (C15, C16) |
 | 0.23.10 | 2026-12-14 | as built (#137): the split is a share of the height the panes have together, clamped when set and kept as asked for when the column gets lower; half and half without room for both (C23, C24, TC-5) |
@@ -1033,6 +1058,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.11 | 2026-12-14 | as built (#138): the Add button stays in view above the list, its part add-mockup, and its test case TC-3 (C15, C16) |
 | 0.23.10 | 2026-12-14 | as built (#137): the split is a share of the height the panes have together, clamped when set and kept as asked for when the column gets lower; half and half without room for both (C23, C24, TC-5) |
 | 0.23.9 | 2026-12-14 | as built (#136): C7 ends a drag on a lost focus or release; C13 names the prefixed property, the shadow roots and what stays after Esc; TC-3's tests |

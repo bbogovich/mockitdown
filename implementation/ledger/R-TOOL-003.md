@@ -2,9 +2,9 @@
 requirement: R-TOOL-003
 title: The composite designer and its test page
 status: implemented
-version: 0.23.10
-date: 2026-12-14
-issue: 138
+version: 0.26.17
+date: 2026-12-16
+issue: 198
 ---
 
 # R-TOOL-003 — The composite designer and its test page
@@ -13,6 +13,7 @@ issue: 138
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.17 | 2026-12-16 | implemented | #198 | C10: the toolbar shows the platform's name, on one line, whole in its tooltip (#198) | [The designer element](../narrative/architecture/designer.md) |
 | 0.23.10 | 2026-12-14 | implemented | #138 | New Mockup in the Commands menu opens the template picker (C22) | [The designer element](../narrative/architecture/designer.md), [New mockups from templates](../narrative/architecture/templates.md) |
 | 0.23.10 | 2026-12-14 | implemented | #137 | The split between the outline and the gallery (C2, C3, C23, C24): makeSplitResizable, clampSplit, shownSplit and drawSplitValue in designer-layout.ts, part split-resizer, layout.left.split; IT-55 TC-5 in designer-split.spec.mjs | [The designer element](../narrative/architecture/designer.md), [Testing](../narrative/testing.md) |
 | 0.19.1 | 2026-11-29 | implemented | #135 | C9: Preview with Both shows every mockup without overlap, each canvas frame keeping one rendering's width (R-TOOL-011.C14) | [The canvas](../narrative/architecture/canvas.md) |

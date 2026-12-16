@@ -1,8 +1,8 @@
 ---
 title: The pack gallery
-impl_version: 0.3.194
+impl_version: 0.3.196
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: IMPL.GALLERY
 ---
 
@@ -21,7 +21,7 @@ of R-REPO-003. The page is plain HTML, CSS and one module script — no framewor
 | `typescript/pages/index.js`, `index.css` | the home page's appearance and easter-egg links; its stylesheet: the body font (15px/1.6), links, sections, headings, code and the call to action |
 | `typescript/pages/packs.html` | "Pack gallery": top bar (menu button, appearance), side panel `#packs`, main area `#main` (the filter is built into the Elements tab) |
 | `typescript/pages/packs.js` | the page logic; imports `../dist/mockitdown.js`, which defines `<mockitdown-mockup>` |
-| `typescript/pages/platforms.js` | what an entry shows (R-PACK-047.C7, C8): `entriesOf(group)`, `entryFor(index, pack, platform)`, `platformOf(reference, id)`, `elementsOn(reference, platform)`, `examplesOn(patterns, reference, platform)` — pure, no DOM, shared by `packs.js` and the tests |
+| `typescript/pages/platforms.js` | what an entry shows (R-PACK-047.C7, C8): `entriesOf(group)`, `entryFor(index, pack, platform)`, `platformOf(reference, id)`, `elementsOn(reference, platform)`, `examplesOn(patterns, reference, platform)` — pure, no DOM, shared by `packs.js` and the tests; since #198 the rules of `mockitdown/design` (`design/platforms.ts`, `design/templates.ts`), re-exported for the designer and the page alike |
 | `typescript/pages/snippet.js` | the snippet that reproduces an example (C22): `patternAttributes(entry, pack, platform)`, `patternText(source)`, `snippet(entry, source, pack, platform)` — pure, no DOM, shared by `packs.js` and its unit test |
 | `typescript/pages/packs.css` | page chrome only, after `chrome.css` (`--stage` light and dark, `--side`, the body font 14px/1.5, `.sr-only`, the bar's fields and filter, the master-detail grid, the sticky tab list, the example index, the narrow-window menu) |
 | `shared/patterns/index.json` | `{"patterns": [{"id", "title", "file"}, …]}` in display order (R-WEB-004.C8); an entry may add `packs`, `device`, `chrome`, `menubar`, `app`, `windowed` (C14) |
@@ -364,3 +364,4 @@ checks the gallery in Chromium. See [Build and publish](../build-publish.md#the-
 | 0.3.192 | 2026-12-15 | One entry per platform: `pages/platforms.js`, `platform` in the address, `select()`, `renderAll()` and the snippet; `gallery.index` in place of `groups` and `hidden` (R-PACK-047.C7, C8, #194) |
 | 0.3.193 | 2026-12-15 | The facts name a platform's own version; the examples `swiftui-mac-settings` and `swiftui-mac-documents` (R-WEB-004.C16, R-PACK-048.C6, #195) |
 | 0.3.194 | 2026-12-15 | The examples `swiftui-watch-list`, `swiftui-watch-notification` and `swiftui-watch-now-playing` (R-PACK-048.C6) (#196) |
+| 0.3.196 | 2026-12-16 | `pages/platforms.js` re-exports the rules of `design/platforms.ts`, shared with the designer (#198) |

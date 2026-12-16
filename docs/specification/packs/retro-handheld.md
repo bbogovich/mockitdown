@@ -1,8 +1,8 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.26.16
+spec_version: 0.26.17
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: PACK.5
 ---
 
@@ -2446,6 +2446,24 @@ another form (C4), which idioms already do for a whole screen (R-PACK-002.C12).
 As built (#194): the gallery. The address always names the platform, so a link copied from the default entry stays right
 if the pack's default changes; links without it keep working. The entry's facts are the platform's, not the pack's.
 
+As built (#198): the designer. Its one place to choose a pack is the inspector's Mockup tab (R-TOOL-007.C10). The pack is
+shown in the toolbar (R-TOOL-003.C10), and it decides what the gallery of elements lists (R-TOOL-004), what Wrap and
+Convert suggest (R-EDIT-009.C13) and what a new mockup starts with (R-TOOL-015.C6); all of them read the platform alike.
+
+| Chosen | The mockup's own options afterwards |
+|---|---|
+| SwiftUI for macOS | `pack: swiftui`, `device: desktop` |
+| SwiftUI for iOS and iPadOS | `pack: swiftui`, `device: phone` |
+| MUI after SwiftUI for macOS | `pack: mui`; the `device: desktop` that came with macOS goes |
+
+The device already says the platform, so `platform` is not written beside it: a second source of the same fact could
+disagree with the first when only the device is changed. It is written only for a pack where two platforms share
+a device. `fit` says no platform, so a mockup with `device: fit` and no `platform` counts as the pack's default one, as it
+is drawn: choosing `fit` after macOS shows SwiftUI for iOS and iPadOS.
+
+The platform narrows only what is offered. An element it lacks, already in the mockup, pasted, typed or added by name,
+renders and is edited as before (C3). The choices of a variant and of a device are not narrowed either.
+
 **R-PACK-047.TC-1 — The mechanism and the reference, automated**
 
 1. Pack loading in Python and TypeScript: platforms in order, the default one, availability of elements and variants, a child
@@ -2471,6 +2489,14 @@ elements in its Reference page's order, variants, samples and examples) and
 and examples first; every platform in its group, one entry marked; the shared examples on iOS's default device; the
 address, reload and Back; the menu of a narrow window). Every entry without a diagnostic: `gallery-packs.spec.mjs`.
 
+Step 3 (#198): `typescript/tests/unit/designer-platforms.test.ts` (the choices in the groups of `index.json`; what a
+choice writes and removes, and its undo; `platform` written only where pack and device would mean another platform; a
+`swiftui` mockup with `device="desktop"` counted as macOS and saved as it was; the elements of the gallery, of Wrap and
+of Convert; the device of a new mockup) and `typescript/tests/browser/designer-platforms.spec.mjs` (in the designer:
+SwiftUI for macOS chosen in the Mockup tab, the gallery's Mac elements drawn with `platform`, undo; the label and the
+keyboard; an element the platform lacks kept, and added by name; a Blank mockup on the active one's platform; the flat
+list without the index; the toolbar's pack on one line in a narrow window).
+
 **Realizes.** F-3, F-18
 
 | | Statement |
@@ -2485,6 +2511,8 @@ address, reload and Back; the menu of a narrow window). Every entry without a di
 | C8 | The selected platform MUST be reflected in the fragment as `platform=<id>` beside `pack=<id>` for every pack with platforms, its default platform included; a fragment without it, or with one the pack does not name, MUST select the pack's default platform. `window.packGallery.select` MUST accept a platform beside the pack, and `renderAll()` MUST render the selected platform's entry. |
 | C9 | Where the designer lets its user choose the pack, it MUST offer one choice per platform in the groups of C5, choosing one setting the pack and the platform's default device; its gallery of elements (R-TOOL-004) MUST list the elements available on the platform of the mockup's device, drawn with that `platform`. |
 | C10 | Both renderers MUST give the same result for C1 to C4, in the conformance corpus. |
+| C11 | A choice of C9 MUST be one undo step that writes `pack` and `device` to the mockup's own options and no `platform`, except where the pack and the device would mean another platform, when it MUST write `platform` too; a mockup's platform MUST be read from its options and code (its `platform` where that has the mockup's device, else the platform that has the device, else its `platform`, else the pack's default one), so that a mockup saved without `platform` is shown on its platform and saved unchanged. |
+| C12 | Choosing a pack without platforms, or any pack by its id alone, MUST set `pack` and remove from the mockup's own options a `platform` the pack does not name, a `device` other than `fit` the pack has no form for, and the `device` that is the default of the platform left. |
 | V1 | One mockup of a button, a toggle and a picker at `fit` shows iOS controls without `platform` and macOS controls with `platform="macos"`. |
 
 ---
@@ -2781,6 +2809,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
 | 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
@@ -2849,6 +2878,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
 | 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |

@@ -13,3 +13,6 @@ choices hold `VStack`, `HStack`, `ZStack`, `ScrollView`, `Group`, `Card`, `Group
 nothing for a `Text`, `LazyVStack` for a `VStack` and nothing for two nodes. In a mockup that declares
 `struct Component1` and calls `Component2()`, extract offers `Component3`, which `extractComponent`
 accepts.
+
+The platform (#198): `tests/unit/designer-platforms.test.ts` (IT-107): the choices of wrap and convert hold no element the
+mockup's platform lacks, and the same name given to the command is accepted.

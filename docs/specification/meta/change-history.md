@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.17 | 2026-12-16 | `PACK.5`, `WEB.3`, `WEB.4`, `WEB.5` | The designer offers a pack once per platform: what a choice writes to the mockup, and the elements, commands and new mockups that follow its platform (as built, #198) |
 | 0.26.16 | 2026-12-15 | `ARCH.1`, `MODEL.1`, `PACK.1`, `PACK.5`, `REND.2` | as built (#196): the watchOS part of SwiftUI by platform: TextFieldLink, NowPlayingView, WKNotificationScene, the list styles .carousel and .elliptical, the watch's own slider, stepper, date wheels, alerts, sheets and progress views, three more examples, and a platform's own samples |
 | 0.26.15 | 2026-12-15 | `ARCH.1`, `MODEL.1`, `PACK.1`, `PACK.5`, `REND.2`, `REPO.1`, `WEB.2` | as built (#195): the macOS part of SwiftUI by platform: Settings, UtilityWindow, OpenPanel, SavePanel, DisclosureTableRow, the Table's sort order, the Mac button styles, and the Mac look at desktop and wide of sheets, tabs, buttons, toggles and form rows; a platform's version |
 | 0.26.14 | 2026-12-15 | `MODEL.1`, `PACK.5`, `REND.2`, `REPO.1`, `WEB.2` | as built: one pack gallery entry per platform of a pack (#194) |

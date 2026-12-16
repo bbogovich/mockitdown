@@ -9,3 +9,21 @@ another form (C4), which idioms already do for a whole screen (R-PACK-002.C12).
 
 As built (#194): the gallery. The address always names the platform, so a link copied from the default entry stays right
 if the pack's default changes; links without it keep working. The entry's facts are the platform's, not the pack's.
+
+As built (#198): the designer. Its one place to choose a pack is the inspector's Mockup tab (R-TOOL-007.C10). The pack is
+shown in the toolbar (R-TOOL-003.C10), and it decides what the gallery of elements lists (R-TOOL-004), what Wrap and
+Convert suggest (R-EDIT-009.C13) and what a new mockup starts with (R-TOOL-015.C6); all of them read the platform alike.
+
+| Chosen | The mockup's own options afterwards |
+|---|---|
+| SwiftUI for macOS | `pack: swiftui`, `device: desktop` |
+| SwiftUI for iOS and iPadOS | `pack: swiftui`, `device: phone` |
+| MUI after SwiftUI for macOS | `pack: mui`; the `device: desktop` that came with macOS goes |
+
+The device already says the platform, so `platform` is not written beside it: a second source of the same fact could
+disagree with the first when only the device is changed. It is written only for a pack where two platforms share
+a device. `fit` says no platform, so a mockup with `device: fit` and no `platform` counts as the pack's default one, as it
+is drawn: choosing `fit` after macOS shows SwiftUI for iOS and iPadOS.
+
+The platform narrows only what is offered. An element it lacks, already in the mockup, pasted, typed or added by name,
+renders and is edited as before (C3). The choices of a variant and of a device are not narrowed either.

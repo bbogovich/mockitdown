@@ -113,7 +113,7 @@ R-EDIT-005 | requirements | active | 0.13.3 r6 | WEB.3 | The design document mod
 R-EDIT-006 | requirements | active | 0.24.3 r11 | WEB.3 | The design session and its events
 R-EDIT-007 | requirements | active | 0.13.21 r6 | WEB.3 | Undo and redo history
 R-EDIT-008 | requirements | active | 0.14.4 r7 | WEB.3 | Commands: duplicate, clipboard, move and multi-select
-R-EDIT-009 | requirements | active | 0.19.1 r10 | WEB.3 | Commands: wrap, unwrap, convert and extract component
+R-EDIT-009 | requirements | active | 0.26.17 r11 | WEB.3 | Commands: wrap, unwrap, convert and extract component
 R-EVAL-001 | requirements | active | 0.12.9 r1 | LANG.2 | Evaluation always completes
 R-EVAL-002 | requirements | active | 0.12.9 r1 | LANG.2 | What a block renders
 R-EVAL-003 | requirements | active | 0.26.7 r5 | LANG.2 | Name resolution for views
@@ -195,7 +195,7 @@ R-PACK-043 | requirements | active | 0.25.27 r3 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.25.21 r2 | PACK.5 | Chakra UI v3 pack
 R-PACK-045 | requirements | active | 0.25.23 r2 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.28 r2 | PACK.5 | Flutter pack
-R-PACK-047 | requirements | active | 0.26.16 r3 | PACK.5 | Platforms of a pack
+R-PACK-047 | requirements | active | 0.26.17 r4 | PACK.5 | Platforms of a pack
 R-PACK-048 | requirements | active | 0.26.16 r2 | PACK.5 | SwiftUI by platform
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
@@ -217,11 +217,11 @@ R-REPO-003 | requirements | active | 0.26.15 r13 | REPO.1 | The Python variant a
 R-REPO-004 | requirements | active | 0.26.13 r15 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.23.11 r7 | WEB.4 | The outline: mockitdown-outline
-R-TOOL-003 | requirements | active | 0.26.7 r16 | WEB.4 | The composite designer and its test page
-R-TOOL-004 | requirements | active | 0.13.10 r7 | WEB.4 | The gallery: mockitdown-gallery
+R-TOOL-003 | requirements | active | 0.26.17 r17 | WEB.4 | The composite designer and its test page
+R-TOOL-004 | requirements | active | 0.26.17 r8 | WEB.4 | The gallery: mockitdown-gallery
 R-TOOL-005 | requirements | active | 0.23.9 r8 | WEB.4 | Drag and drop onto the outline and the view
 R-TOOL-006 | requirements | active | 0.13.10 r5 | WEB.4 | New elements: sample arguments and first-text editing
-R-TOOL-007 | requirements | active | 0.13.18 r6 | WEB.4 | The inspector: mockitdown-inspector
+R-TOOL-007 | requirements | active | 0.26.17 r7 | WEB.4 | The inspector: mockitdown-inspector
 R-TOOL-008 | requirements | active | 0.13.18 r6 | WEB.4 | The code view: mockitdown-code
 R-TOOL-009 | requirements | active | 0.13.18 r5 | WEB.4 | Two-way editing and Code mode
 R-TOOL-010 | requirements | active | 0.13.19 r5 | WEB.4 | The diagnostics list: mockitdown-diagnostics
@@ -229,7 +229,7 @@ R-TOOL-011 | requirements | active | 0.26.4 r8 | WEB.5 | The canvas: mockitdown-
 R-TOOL-012 | requirements | active | 0.13.21 r5 | WEB.5 | Mockup frames: labels, moving, renaming and placement
 R-TOOL-013 | requirements | active | 0.14.0 r6 | WEB.5 | The active mockup and inactive previews
 R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas round trip
-R-TOOL-015 | requirements | active | 0.23.11 r1 | WEB.5 | New mockups from templates
+R-TOOL-015 | requirements | active | 0.26.17 r2 | WEB.5 | New mockups from templates
 R-WEB-001 | requirements | active | 0.26.7 r11 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.26.13 r12 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.26.7 r8 | WEB.2 | Development server

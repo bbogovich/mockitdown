@@ -1,8 +1,8 @@
 ---
 title: "Editing core"
-spec_version: 0.24.3
+spec_version: 0.26.17
 status: draft
-updated: 2026-12-14
+updated: 2026-12-16
 page_id: WEB.3
 ---
 
@@ -839,6 +839,9 @@ Extract Component… for their name in an inline prompt, and takes what to prefi
 there and hold a button; convert of a base `Button` suggests `IconButton`; extract offers `Component1`,
 or the next number when the mockup already uses that name.
 
+**As built (#198).** Wrap and Convert suggest what the gallery of elements would list: the elements available on the mockup's
+platform. A name typed in the prompt is judged by the pack and its role rules alone.
+
 **R-EDIT-009.TC-1 — Restructuring commands**
 
 `node:test` (`typescript/tests/unit/restructure.test.ts`, IT-65), every expected code written by hand:
@@ -878,6 +881,9 @@ nothing for a `Text`, `LazyVStack` for a `VStack` and nothing for two nodes. In 
 `struct Component1` and calls `Component2()`, extract offers `Component3`, which `extractComponent`
 accepts.
 
+The platform (#198): `tests/unit/designer-platforms.test.ts` (IT-107): the choices of wrap and convert hold no element the
+mockup's platform lacks, and the same name given to the command is accepted.
+
 **Realizes.** F-19
 
 | | Statement |
@@ -894,13 +900,14 @@ accepts.
 | C10 | Each command of this requirement MUST be one undo step (R-EDIT-007). |
 | C11 | `unwrap` MUST be refused when the node's content declares a closure parameter (a `ForEach`) or a `let`, which its children could use. |
 | C12 | `wrap`, `unwrap` and `extractComponent` MUST be refused, changing nothing, when nothing is selected or a selected node is not placed among its parent's statement children. |
-| C13 | `session.commandChoices(command)` MUST return `{value, choices}` for a host's prompt of a command's `{name}`: for wrap, `VStack` and the elements of the mockup's pack, in the pack's order, that hold children (R-PACK-016.C16), that the selection's parent (past an `if` or a `ForEach`) may hold and that may hold every selected node; for convert, `""` and the pack's other elements of the one selected element's role; for extract component, the first `Component<n>`, from 1, that is not a struct of the mockup, an element of its pack or a name it calls, and no choices; and `{value: "", choices: []}` for any other command, with no choices for a selection the command cannot take. |
+| C13 | `session.commandChoices(command)` MUST return `{value, choices}` for a host's prompt of a command's `{name}`: for wrap, `VStack` and the elements of the mockup's pack, in the pack's order, that hold children (R-PACK-016.C16), that the selection's parent (past an `if` or a `ForEach`) may hold and that may hold every selected node; for convert, `""` and the pack's other elements of the one selected element's role; for extract component, the first `Component<n>`, from 1, that is not a struct of the mockup, an element of its pack or a name it calls, and no choices; the choices of wrap and convert being, in a pack with platforms, only the elements available on the mockup's platform (R-PACK-047.C11), while `session.wrap` and `session.convert` accept the others; and `{value: "", choices: []}` for any other command, with no choices for a selection the command cannot take. |
 | V1 | Wrapping two buttons in an `HStack`, unwrapping it, converting a `Button` to the pack's `VBtn` and extracting a card into a struct each give the expected code, render without a new diagnostic and undo to the original. |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.24.3 | 2026-12-14 | as built (#158): the outside outline keeps its height whatever the page's font (TC-2) |
 | 0.19.1 | 2026-11-29 | as built (#132): C13 session.commandChoices for the designer's command prompt, TC-3 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
@@ -928,6 +935,7 @@ accepts.
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.24.3 | 2026-12-14 | as built (#158): the outside outline keeps its height whatever the page's font (TC-2) |
 | 0.19.1 | 2026-11-29 | as built (#132): C13 session.commandChoices for the designer's command prompt, TC-3 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |
 | 0.14.5 | 2026-11-28 | as built (#90): the notification kind section {section} (C4, C5), the current section of R-TOOL-014.C16 |

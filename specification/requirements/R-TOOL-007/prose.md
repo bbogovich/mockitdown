@@ -31,3 +31,9 @@ canvas (R-TOOL-012), so the Mockup tab shows the name; Edit in code (C11) comes 
 **As built (#39).** Edit in code is a button under the header that tells the host what to show: the
 inspector dispatches `mockitdown-edit-in-code` and the designer, which owns the modes, switches to Code
 mode and reveals the span. A host composing its own tools can handle the same event.
+
+**As built (#198).** The pack is chosen by platform: the list has the groups of the pack gallery's menu, and a framework on
+several systems stands under each with the platform's name (R-PACK-047.C9). The choice's value is the pack's id, or
+`<pack>/<platform>`, which `setOption(session, "pack", …)` accepts as well; it is never written to the mockup, whose options
+get the pack and the platform's default device in one undo step (R-PACK-047.C11). Removing the field's value removes the
+pack alone.

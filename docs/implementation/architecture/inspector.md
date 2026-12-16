@@ -1,8 +1,8 @@
 ---
 title: The inspector element
-impl_version: 0.3.161
+impl_version: 0.3.196
 status: draft
-updated: 2026-12-14
+updated: 2026-12-16
 page_id: IMPL.INSPECTOR
 ---
 
@@ -84,6 +84,20 @@ flowchart LR
   panel with `createElement`/`textContent` and gives the focus and caret back to the same field of the
   same node. Icon suggestions are one shadow `<datalist id="mkd-icons">`.
 
+- **The pack by platform** (C10, R-PACK-047.C9, C11, C12, #198): `inspect(session, pack, index)` gives the pack field
+  `groups`, those of `packChoices(index)`: the entries of `shared/reference/index.json`, then registered packs it does not
+  name. The element reads the index once (`loadPackIndex()`, `elements/reference.ts`) when the Mockup tab is first shown and
+  draws an `<optgroup>` per group; until then, and when it cannot be read, the choices are one list sorted by name.
+  The field's value is derived: `swiftui/macos` for `{pack: "swiftui", device: "desktop"}`. `setOption(session, "pack",
+  value)` reads a pack's id or `<pack>/<platform>` (`readPackChoice`) and writes what `choosePack` gives in one step.
+
+```mermaid
+flowchart LR
+  I["reference/index.json"] -- loadPackIndex --> PC["packChoices"] --> F["pack field: groups"]
+  O["options · code's @Screen"] -- mockupPlatform --> F
+  F -- "swiftui/macos" --> SO["setOption"] --> CP["choosePack<br/>pack + default device"] --> S["session.setOptions, one step"]
+```
+
 ## Use
 
 ```js
@@ -120,3 +134,4 @@ tab on the hand-written `tests/browser/fixtures/inspector-sample.mkdesign`). See
 | 0.3.65 | 2026-11-28 | The session found and subscribed to through the shared `SessionLink` (`session-link.ts`); `leaving` flushes pending values (#89) |
 | 0.3.66 | 2026-11-28 | The model split: its value internals in `inspect-values.ts`, its edit internals in `inspect-edits.ts`; `inspect.ts` keeps the public model and exports, unchanged (#99) |
 | 0.3.161 | 2026-12-14 | The Mockup tab's Device choices are the mockup's pack's forms (`Pack.forms()`, then `fit`; the default forms without a pack), and `setOption(session, "device", value, pack?)` checks against them (R-DEV-011.C11, #168) |
+| 0.3.196 | 2026-12-16 | The pack chosen by platform: `InspectorField.groups`, `inspect(session, pack, index)`, `setOption` with `<pack>/<platform>` (R-PACK-047.C9, C11, C12, #198) |

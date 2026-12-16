@@ -1,8 +1,8 @@
 ---
 title: New mockups from templates
-impl_version: 0.3.135
+impl_version: 0.3.196
 status: draft
-updated: 2026-12-14
+updated: 2026-12-16
 page_id: IMPL.TEMPLATES
 ---
 
@@ -17,7 +17,7 @@ R-TOOL-003.C22 (New Mockup in the Commands menu) and R-WEB-008.C12 (#138): a new
 
 | File (`typescript/`) | What |
 |---|---|
-| `src/design/templates.ts` | the rules, without DOM or fetching: `TemplateEntry`, `DesignTemplate`, `BLANK_TEMPLATE`, `templateShown`, `templateSource`, `templatesFor(entries, pack)`, `readTemplateIndex(text)`, `templatePack(document, active)`, `pickerTemplates(entries, pack)`, `newMockupOptions(document, pack, template)`, `findTemplate(titles, typed, from)`; exported by `mockitdown/design` |
+| `src/design/templates.ts` | the rules, without DOM or fetching: `TemplateEntry`, `DesignTemplate`, `BLANK_TEMPLATE`, `templateShown`, `templateSource`, `templatesFor(entries, pack)`, `readTemplateIndex(text)`, `templatePack(document, active)`, `pickerTemplates(entries, pack)`, `newMockupOptions(document, pack, template, platform, code)`, `templatePlatform(session, active)`, `examplesOn(patterns, reference, platform)`, `findTemplate(titles, typed, from)`; exported by `mockitdown/design` |
 | `src/elements/designer-templates.ts` | `DesignerTemplates`, the picker, through `TemplatesHost` (`element`, `root`, `centre`, `canvas`, `session`, `previewing`): `open()`, `close(refocus)`, `isOpen`, `templates`, `forget()`; its markup `TEMPLATES_HTML` and style sheet `TEMPLATES_CSS`, which `designer-css.ts` puts in the designer's shadow root |
 | `src/elements/rendering.ts` | `naturalWidth(root)` and `optionAttributes(options)`, moved out of `canvas.ts`: the width of a rendering and a mockup's options as attributes, for the canvas's frames and the preview |
 | `src/elements/designer.ts` | the `templates-href` attribute, the `templates` property, `run("newMockup")`, the listener for `mockitdown-new-mockup` |
@@ -58,6 +58,9 @@ flowchart TD
   mockup (the document's defaults, then the template's options), `inert`, as wide as `naturalWidth` says
   and scaled to its pane. Its `mockitdown-diagnostics` event is stopped in the picker, since a host would take it for
   one of the design's.
+- **The platform** (#198): a template that names no device, in its options or its code, gets the default device of the
+  active mockup's platform where the new mockup would otherwise be on another one, so Blank beside a Mac mockup is a
+  Mac mockup. The list of templates is the pack's, not narrowed.
 - **Adding** is one `session.newMockup`, so one undo step; the picker closes only when it succeeded.
 
 ## Debugging
@@ -74,3 +77,4 @@ Tested in Chromium only; Firefox and Safari are untested.
 | Version | Date | Change |
 |---|---|---|
 | 0.3.135 | 2026-12-14 | Page written: the template picker, `design/templates.ts`, the Add button, IT-85 (#138) |
+| 0.3.196 | 2026-12-16 | A new mockup joins the active one's platform: `templatePlatform`, `newMockupOptions` (R-TOOL-015.C6, #198) |

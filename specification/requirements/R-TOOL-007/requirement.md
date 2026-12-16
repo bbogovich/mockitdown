@@ -2,17 +2,17 @@
 id: R-TOOL-007
 title: "The inspector: mockitdown-inspector"
 status: active
-version: 0.13.18
-rev: 6
+version: 0.26.17
+rev: 7
 page: WEB.4
 slot: reqs
 order: 7
-hash: ac1075a221f0
+hash: 16448cd26410
 source: [SRC-12, SRC-13]
 realizes: [F-19]
 requires: [R-PACK-017, R-EDIT-007, R-EDIT-003]
 constrained_by: [A-WEB-5]
-refs: [A-WEB-5, F-19, M-PACK-2, R-EDIT-003, R-EDIT-007, R-EVAL-004, R-PACK-017, R-TOOL-008, R-TOOL-012]
+refs: [A-WEB-5, F-19, M-PACK-2, R-EDIT-003, R-EDIT-007, R-EVAL-004, R-PACK-010, R-PACK-017, R-PACK-047, R-TOOL-008, R-TOOL-012]
 pins: [specification@0.24.6]
 ---
 
@@ -25,7 +25,7 @@ C6: Identity MUST edit the node's `.id` (R-EDIT-003.C8), showing a refusal for a
 C7: A labelled argument the element does not understand (R-EVAL-004.C7) MUST be listed under Arguments with the note "not understood by this pack" and a remove control.
 C8: An edit MUST be applied 150 ms after the last input in its control, or at once when the control loses the focus, as one operation coalesced per node and field (R-EDIT-007.C5) with the key `<node>:<field>`.
 C9: A value that its control cannot accept, that the edit operation refuses, or whose application would add a diagnostic located at the node, MUST be shown with `aria-invalid`, its typed text kept and the reason (the diagnostic's text) beside it, and MUST NOT be applied.
-C10: When nothing is selected, the inspector MUST show a Mockup tab that shows the active mockup's name and edits its pack, device, width, height, appearance, title, caption and Elements table option, each edit one undo step with the change kind `options` coalesced with the key `mockup:<name>:<option>`, renaming the mockup being left to the canvas (R-TOOL-012.C3).
+C10: When nothing is selected, the inspector MUST show a Mockup tab that shows the active mockup's name and edits its pack, device, width, height, appearance, title, caption and Elements table option, each edit one undo step with the change kind `options` coalesced with the key `mockup:<name>:<option>`, renaming the mockup being left to the canvas (R-TOOL-012.C3); the pack's choices MUST be those of R-PACK-047.C9 under their groups' headings, the hidden packs left out (R-PACK-010.C1) unless the mockup is in one, and one list sorted by name when the groups cannot be read.
 C11: When the selected node is derived (an `if`, a `ForEach` or a call of a struct of the mockup) or has a value only a code field shows (C13), the inspector MUST offer Edit in code (part `edit-in-code`), which dispatches a bubbling, composed `mockitdown-edit-in-code` event with the mockup, the node and its span, on which the designer switches to Code mode and reveals the span (R-TOOL-008.C1); the model's `editInCode` MUST give that span, else null.
 C12: With several nodes selected, the inspector MUST show their number as "<n> selected" and no fields.
 C13: A value that none of the controls of C3 can show (a variable, an expression, a value outside its `enum`) MUST be edited as its code in a text field, and a modifier whose written arguments do not match the vocabulary's MUST be edited as the code of its arguments.

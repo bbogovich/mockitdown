@@ -74,3 +74,6 @@ side panels. The split is what was asked for, not what fits at the moment: in a 
 the panes stop at 80 pixels, and at the old height the old split is back, so a host that saves `layout`
 does not lose it to a small window. A layout saved before the split existed has no `split` and leaves it
 as it is. A split of 2 set on a hidden column reads 1 until it is moved or set again.
+
+**As built (#198).** The toolbar names the platform, "SwiftUI for macOS" rather than `swiftui` (C10). Such a name is longer
+than a pack's id, so it keeps to one line and is cut with an ellipsis when the toolbar has no room.

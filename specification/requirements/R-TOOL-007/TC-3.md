@@ -12,3 +12,7 @@ or an unknown device is refused, and each option edit is undone on its own. Edit
 null for `Text("Welcome back")`; `sync.spec.mjs` (IT-67) clicks a derived `ForEach` row, then Edit in
 code, and finds the designer in Code mode with the ForEach's span (220-269) selected, and no Edit in code
 for `Text("Inbox")`.
+
+The pack's choices (C10, #198): `tests/unit/designer-platforms.test.ts` and `tests/browser/designer-platforms.spec.mjs`
+(IT-107): an `optgroup` per group with SwiftUI for macOS under Desktop, the field's label and the keyboard, and the list
+sorted by name when `index.json` is missing.

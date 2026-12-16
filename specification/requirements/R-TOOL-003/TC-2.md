@@ -18,3 +18,6 @@ elements with each mockup's fence options whose shadow HTML equals that of a `mo
 with the same attributes and code; the Dark toggle sets `appearance="dark"` on every preview; Code mode
 shows the active mockup's code in `mockitdown-code` with the left column visible (and `code.spec.mjs` checks that
 it is editable and coloured, with a line number per line), and Design brings the view back.
+
+The pack by its platform's name, on one line at a window 760 px wide with the whole name in its tooltip (C10, #198):
+`tests/browser/designer-platforms.spec.mjs` (IT-107).

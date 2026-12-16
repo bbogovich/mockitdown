@@ -1,8 +1,8 @@
 ---
 title: Commands on the selection
-impl_version: 0.3.153
+impl_version: 0.3.196
 status: draft
-updated: 2026-12-14
+updated: 2026-12-16
 page_id: IMPL.COMMANDS
 ---
 
@@ -118,7 +118,8 @@ flowchart LR
   `holdsChildren`, `canContain(holder of the parent, element)` and `canContain(element, node)` for each
   selected node hold. Convert: `""` and the pack's elements other than the one selected element's own name
   with its `role`. Extract: `Component<n>` from 1, skipping the names the mockup calls, its structs and the
-  pack's elements. The designer's commands menu fills its prompt from it, so it holds no rule
+  pack's elements. In a pack with platforms wrap and convert offer only the elements available on the mockup's
+  platform (`mockupPlatform`, #198); `wrap` and `convert` take the others by name. The designer's commands menu fills its prompt from it, so it holds no rule
   (A-WEB-5.K2); see [The designer element](designer.md).
 
 ## Use
@@ -177,3 +178,4 @@ and `python/tests/test_clipboard.py` (that text in a fence, F-19.AC10). IT-65:
 | 0.3.73 | 2026-11-28 | `session.ts` split, part 4 of 4: `planDuplicate`, `planPaste`, `planMove` and `selectionCommands` in `design/command-plans.ts`, `rangeSelection` and `toggledSelection` in `session-helpers.ts`; behaviour unchanged (#94) |
 | 0.3.89 | 2026-11-29 | `commandChoices` (`planChoices`, `CommandChoices`) for the designer's command prompt; IT-65 TC-3 (R-EDIT-009.C13; #132) |
 | 0.3.153 | 2026-12-14 | `commands`, `commandChoices`, `run`, `runPlan` and `applyOps` moved from `session.ts` to `design/session-commands.ts`; behaviour unchanged (#164) |
+| 0.3.196 | 2026-12-16 | The choices of wrap and convert narrowed to the mockup's platform (R-EDIT-009.C13, #198) |

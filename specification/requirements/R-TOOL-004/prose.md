@@ -19,3 +19,7 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 of R-TOOL-006.C1 (`Toggle("Label")` in the base pack), and a struct is still `<Name>()`. Inserting at the root uses the top-level `insert` of R-EDIT-002 (`parent: null`) through the
 session's `insert` command, so the gallery itself holds no editing rule (A-WEB-5.K2). Components are
 listed by the structs the edit-mode evaluation knows (`evaluate(…).structs`), declared or imported.
+
+**As built (#198).** In a pack with platforms the gallery lists what the mockup's platform has, drawn as that platform draws
+it: a Mac mockup is offered Mac windows and push buttons, a watch mockup the watch's lists. An element of another platform is
+in neither the cards nor Hidden here, whose reasons are about the selection.
