@@ -12,7 +12,7 @@ realizes: [F-1, F-2]
 constrained_by: [A-EVAL-1]
 reverse_engineered: true
 hash: 1c90e6fe0f5a
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 ---
 
 C1: The evaluator MUST render the module's top-level statements, including those from `#Preview` blocks, as the screen's views.

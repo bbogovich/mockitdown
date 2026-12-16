@@ -13,7 +13,7 @@ constrained_by: [A-EVAL-1, A-PACK-1]
 reverse_engineered: true
 hash: 623803ece916
 refs: [M-VIEW-1, R-IMP-007]
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 ---
 
 C1: When a call `Name(…)` appears where views are expected, the evaluator MUST resolve `Name` in this order: `ForEach`; a qualified component `L.Name` when `L` names a loaded library (R-IMP-007.C4); a struct declared in the block or imported (R-IMP-007.C5); a variable in scope (calling a view-valued property such as `content()`); an element of the selected pack.

@@ -13,7 +13,7 @@ constrained_by: [A-EVAL-1]
 reverse_engineered: true
 hash: 7e250d318881
 refs: [R-EVAL-011, R-PACK-005]
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 ---
 
 C1: An `import` of an unquoted module name MUST only select a pack (R-PACK-005) or be accepted as neutral (R-EVAL-011.C3); it MUST NOT load a file.

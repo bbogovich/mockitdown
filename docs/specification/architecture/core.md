@@ -1,8 +1,8 @@
 ---
 title: "Architecture: core modules"
-spec_version: 0.26.16
+spec_version: 0.26.26
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: ARCH.1
 ---
 
@@ -206,13 +206,14 @@ The framework knowledge of mockitdown, as data. Realizes R-PACK-008 and R-PACK-0
 
 | | Statement |
 |---|---|
-| P1 | provides: one directory per shipped pack (R-PACK-008, R-PACK-019 to R-PACK-046), each with `pack.json` and `pack.css` (`mockitdown/packs/<id>/`), the `pack.css` copies resolved from the stylesheet partials they include (R-PACK-018); a pack whose stylesheet is large keeps its rules in partials of its own, included in the order the rules had, because an include stands only at the top of a `pack.css` (the `swiftui` pack: `swiftui-core`, `-containers`, `-mac`, `-controls`, `-mac-chrome`, `-mac-windows`, `-watch`, `-watch-controls`, `-vision-tv`) |
+| P1 | provides: one directory per shipped pack (R-PACK-008, R-PACK-019 to R-PACK-048), each with `pack.json` and `pack.css` (`mockitdown/packs/<id>/`), the `pack.css` copies resolved from the stylesheet partials they include (R-PACK-018); a pack whose stylesheet is large keeps its rules in partials of its own, included in the order the rules had, because an include stands only at the top of a `pack.css` (the `swiftui` pack: `swiftui-core`, `-containers`, `-mac`, `-controls`, `-mac-chrome`, `-mac-windows`, `-mac-controls`, `-watch`, `-watch-controls`, `-vision-tv`) |
 | K1 | Built-in packs MUST satisfy the pack contract tests (R-PACK-004, R-PACK-006, R-PACK-007). |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.26 | 2026-12-16 | audit #218: as built — swiftui's six systems and later examples (R-PACK-008.C1, C39), the markup contract and partials (R-PACK-007.C1-C3), designer choice written <pack>/<platform> (R-PACK-047.C9), swiftui-mac-controls and role families watch and windows (A-PACK-2, A-REND-1); R-PACK-008 move recorded as not safe |
 | 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
 | 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.12 | 2026-12-15 | as built (#205): the TypeScript evaluator's built-in value methods and members moved to core/builtins.ts |
@@ -223,6 +224,7 @@ The framework knowledge of mockitdown, as data. Realizes R-PACK-008 and R-PACK-0
 | 0.19.16 | 2026-11-29 | as built (#101): the TypeScript evaluator split into core/env.ts, core/component-loader.ts, core/struct-cycles.ts and core/operators.ts behind core/evaluate.ts |
 | 0.11.0 | 2026-11-27 | SRC-18: provides every shipped pack, not the first eight; pack.css copies resolved from partials |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
 | 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.12 | 2026-12-15 | as built (#205): the TypeScript evaluator's built-in value methods and members moved to core/builtins.ts |
 | 0.26.8 | 2026-12-15 | as built (#208): swiftui's stylesheet is seven partials of its own, included in cascade order |

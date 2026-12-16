@@ -2,12 +2,12 @@
 id: R-PACK-047
 title: Platforms of a pack
 status: active
-version: 0.26.20
-rev: 6
+version: 0.26.26
+rev: 7
 page: PACK.5
 slot: reqs
 order: 21
-hash: bf0a94fdb64f
+hash: e9a57f2b4b7c
 source: [SRC-32]
 realizes: [F-3, F-18]
 constrained_by: [A-PACK-2]
@@ -24,7 +24,7 @@ C5: `shared/reference/<pack>.json` MUST carry the pack's platforms, with the `ve
 C6: The Reference section MUST have one page and one menu entry per platform, in the platform's group, the page listing the elements available on that platform, those available on no other platform first, with its devices, the version it imitates (the framework's name and that platform's own version, no other platform's), and every mockup drawn with that `platform`; the default platform's page keeps the address `reference/<pack>.md`, another's is `reference/<pack>-<platform>.md`. Each page MUST link to the pack's other platforms and say that all share one import.
 C7: The gallery's side panel MUST list one entry per platform in the platform's group, and selecting one MUST show that platform's name and devices, the elements available on it in the order of C6 with the variants available there, drawn with that `platform`, and the pack's own examples whose device is one of the platform's, then, unless its `sharedExamples` is false, the shared examples; a shared example that names a device the platform does not have is drawn on the platform's widest device form where the named device is wider than the platform's default one, else on that default one, the widths being those of the pack's device forms.
 C8: The selected platform MUST be reflected in the fragment as `platform=<id>` beside `pack=<id>` for every pack with platforms, its default platform included; a fragment without it, or with one the pack does not name, MUST select the pack's default platform. `window.packGallery.select` MUST accept a platform beside the pack, and `renderAll()` MUST render the selected platform's entry.
-C9: Where the designer lets its user choose the pack, it MUST offer one choice per platform in the groups of C5, choosing one setting the pack and the platform's default device; its gallery of elements (R-TOOL-004) MUST list the elements available on the platform of the mockup's device, drawn with that `platform`.
+C9: Where the designer lets its user choose the pack, it MUST offer one choice per platform in the groups of C5 (written `<pack>/<platform>`, a pack without platforms by its id), choosing one setting the pack and the platform's default device; its gallery of elements (R-TOOL-004) MUST list the elements available on the platform of the mockup's device, drawn with that `platform`.
 C10: Both renderers MUST give the same result for C1 to C4, in the conformance corpus.
 C11: A choice of C9 MUST be one undo step that writes `pack` and `device` to the mockup's own options and no `platform`, except where the pack and the device would mean another platform, when it MUST write `platform` too; a mockup's platform MUST be read from its options and code (its `platform` where that has the mockup's device, else the platform that has the device, else its `platform`, else the pack's default one), so that a mockup saved without `platform` is shown on its platform and saved unchanged.
 C12: Choosing a pack without platforms, or any pack by its id alone, MUST set `pack` and remove from the mockup's own options a `platform` the pack does not name, a `device` other than `fit` the pack has no form for, and the `device` that is the default of the platform left.

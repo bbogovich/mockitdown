@@ -13,7 +13,7 @@ constrained_by: [A-EVAL-1]
 decisions: [ADR-2]
 reverse_engineered: true
 hash: d808a110c36b
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 refs: [R-APP-001, R-DEV-002, R-DEV-006, R-PACK-005, R-REND-001, SCR-2]
 ---
 

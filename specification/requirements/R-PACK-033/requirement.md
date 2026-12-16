@@ -14,7 +14,7 @@ decisions: [ADR-16, ADR-25]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001]
 hash: 878eafd6302f
 refs: [ADR-16, ADR-25, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
-pins: [specification@0.26.7]
+pins: [specification@0.26.26]
 ---
 
 C1: The pack `irix` MUST imitate SGI IRIX 6.5 (1998) with the IRIX Interactive Desktop, the Indigo Magic look (SRC-26#version), with `framework` naming it, `version` "IRIX 6.5", and the import modules `IRIX`, `IndigoMagic`, `SGIMotif` and `SGI` (`Motif` is already the `cde` pack's module, and a module selects one pack), listed in the Retro group after `win31` (R-PACK-008.C9).

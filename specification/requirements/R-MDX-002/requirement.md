@@ -13,6 +13,7 @@ constrained_by: [A-MDX-1, M-OPT-1]
 reverse_engineered: true
 hash: 128625e7d932
 refs: [R-ANN-004, R-IMP-002]
+pins: [specification@0.26.25]
 ---
 
 C1: The Markdown extension MUST accept these options with these defaults: `default_pack` (`base`), `default_appearance` (`light`), `default_device` (empty: none), `imports` (`{"": "docs"}`), `asset_paths` (`[docs]`), `pack_paths` (`[]`), `embed_assets` (`true`), `max_embed_bytes` (`2000000`), `css` (`inline`), `strict` (`false`), `caption` (`true`), `elements` (`false`), `show_warnings` (`false`), `callout_refs` (`true`, R-ANN-004.C1).

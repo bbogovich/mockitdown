@@ -13,6 +13,7 @@ realizes: [F-21]
 requires: [R-EDIT-001]
 constrained_by: [A-REND-1, A-WEB-1, M-OPT-1, M-VIEW-1, ADR-22]
 refs: [M-OPT-1, R-ANN-003, R-EDIT-001, R-EVAL-003, R-REND-002]
+pins: [specification@0.26.26]
 ---
 
 C1: Both variants MUST offer the render option `edit` (M-OPT-1), a boolean that is false by default.

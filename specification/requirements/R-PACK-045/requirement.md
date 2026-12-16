@@ -14,7 +14,7 @@ decisions: [ADR-16, ADR-26]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
 hash: 62af7dc097b5
 refs: [ADR-16, R-EVAL-004, R-PACK-008, R-PACK-018, R-WEB-004]
-pins: [specification@0.26.7]
+pins: [specification@0.26.26]
 ---
 
 C1: The pack `mantine` MUST imitate Mantine 9 (React), with `framework` naming it, `version` "9", and the import modules `Mantine`, `MantineCore` and `MantineReact`, listed in the Web group.

@@ -12,7 +12,7 @@ realizes: [F-2]
 constrained_by: [A-EVAL-1]
 reverse_engineered: true
 hash: 92fad5efc478
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 ---
 
 C1: The evaluator MUST take `ForEach`'s data from its first argument when unlabelled or labelled `data`, and its content from an unlabelled or `content:` trailing closure or a `content:` closure argument; other arguments (such as `id:`) MUST be ignored.

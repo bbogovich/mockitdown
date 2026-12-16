@@ -13,7 +13,7 @@ realizes: [F-19]
 requires: [R-PACK-016, R-EDIT-006, R-WEB-002]
 constrained_by: [A-WEB-5]
 refs: [F-19, R-EDIT-006, R-PACK-016, R-PACK-047, R-TOOL-006, R-WEB-001]
-pins: [specification@0.26.7]
+pins: [specification@0.26.25]
 ---
 
 C1: The package MUST define the custom element `mockitdown-gallery`, which lists the elements of the active mockup's pack (the pack its edit-mode evaluation selects) — the pack's own elements first, then the inherited core vocabulary — grouped by the category of their role (R-PACK-016.C1) in the order frames, bars, layouts, collections, content, overlays and annotations; in a pack with platforms, only the elements available on the platform of the mockup (R-PACK-047.C9, C11).

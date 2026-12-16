@@ -13,7 +13,7 @@ realizes: [F-14]
 requires: [R-PACK-012, R-IMP-007, R-IMP-008, R-IMP-009]
 constrained_by: [A-MDX-1]
 refs: [R-MDX-001, R-MDX-002, R-MDX-003, R-WEB-007]
-pins: [specification@0.26.7]
+pins: [specification@0.26.25]
 ---
 
 C1: The example site's first navigation section MUST be named `User guide` and list, in this order, Home, Installation, Language tour and Custom components, followed by the pages it lists today.

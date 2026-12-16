@@ -14,7 +14,7 @@ requires: [R-IMP-007, R-MDX-003]
 constrained_by: [A-MDX-2, A-EVAL-1]
 decisions: [ADR-24]
 refs: [R-IMP-001, R-IMP-007, R-MDX-003, R-MDX-005, R-WEB-002]
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 ---
 
 C1: When a fence has the attribute `library="<name>"`, the fence MUST treat the block as a library block: parse its source as a component file (R-IMP-001.C2 to C4) and register it for its page under the name `name`.

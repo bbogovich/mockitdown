@@ -14,7 +14,7 @@ decisions: [ADR-16]
 requires: [R-PACK-008, R-PACK-013, R-PACK-003, R-DEV-010]
 hash: 5a9471f26da1
 refs: [R-EVAL-011, R-PACK-002, R-PACK-003, R-PACK-008, R-PACK-018, R-PACK-048]
-pins: [specification@0.26.7]
+pins: [specification@0.26.26]
 ---
 
 C1: The pack `catalyst` MUST extend `swiftui` and imitate apps built with Mac Catalyst on macOS 26, with `framework` naming "Mac Catalyst · UIKit on macOS 26", `version` "macOS 26", and the import modules `MacCatalyst`, `Catalyst` and `UIKit` (`UIKit` selecting it only when no other import or directive selects a pack, R-EVAL-011.C3), listed in the Desktop group directly after `appkit-classic` as a toolkit, not an operating system (R-PACK-008.C12).

@@ -14,7 +14,7 @@ requires: [R-EVAL-005, R-LANG-004]
 constrained_by: [A-EVAL-1]
 decisions: [ADR-24]
 refs: [R-EVAL-005, R-LANG-004, R-REPO-004]
-pins: [specification@0.26.7]
+pins: [specification@0.26.25]
 ---
 
 C1: When no argument binds a view-typed stored property that has a default, the evaluator MUST evaluate the default in the struct's own scope and place its views wherever the body names the property.

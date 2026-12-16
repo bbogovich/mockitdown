@@ -14,7 +14,7 @@ decisions: [ADR-25]
 requires: [R-PACK-031]
 hash: e2e9235d96a3
 refs: [R-PACK-008, R-PACK-031]
-pins: [specification@0.26.7]
+pins: [specification@0.26.26]
 ---
 
 C1: The `nls` pack MUST draw every element it offers, its own and the inherited core vocabulary, as something the 1968 oN-Line System display could show: light characters and line drawings on its dark television field in a single colour at its brightness levels, the bug, statement numbers, bracketed command words and the video inset; a core element the system had no form for (an image, a picture avatar, a chart's colours, a switch, a slider, a progress ring) MUST be drawn as text or line drawing in that style.

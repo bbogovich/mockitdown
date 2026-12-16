@@ -13,7 +13,7 @@ realizes: [F-3, F-18]
 constrained_by: [A-PACK-2]
 decisions: [ADR-16]
 requires: [R-PACK-047, R-PACK-014, R-DEV-010, R-DEV-011]
-pins: [specification@0.26.7]
+pins: [specification@0.26.26]
 refs: [R-DEV-011]
 ---
 

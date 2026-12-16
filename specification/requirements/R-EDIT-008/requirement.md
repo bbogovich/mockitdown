@@ -13,7 +13,7 @@ realizes: [F-19]
 requires: [R-EDIT-007]
 constrained_by: [A-WEB-4, A-WEB-5]
 refs: [A-WEB-5, R-EDIT-007, R-PACK-016, R-TOOL-003, R-TOOL-005]
-pins: [specification@0.26.6]
+pins: [specification@0.26.25]
 ---
 
 C1: `session.duplicate()` MUST insert a copy of each selected node directly after it and select the copies.

@@ -14,7 +14,7 @@ decisions: [ADR-4]
 reverse_engineered: true
 hash: 0de6a75bceb8
 refs: [R-EVAL-011]
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 ---
 
 C1: The evaluator MUST select a mockup's pack by the first of: the `pack` fence attribute or render option; the first `import <Module>` whose module name a pack declares (compared case-insensitively); the `pack` argument of `@Screen`; the configured default pack (`default_pack`, default `base`).

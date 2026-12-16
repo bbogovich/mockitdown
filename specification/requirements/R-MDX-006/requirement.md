@@ -13,7 +13,7 @@ constrained_by: [A-MDX-1, A-REND-1]
 decisions: [ADR-5]
 reverse_engineered: true
 hash: b4fc5b6c4fee
-pins: [specification@0.24.6]
+pins: [specification@0.26.26]
 ---
 
 C1: Mockups MUST render correctly when a theme replaces page content by script (Material's and Zensical's `navigation.instant`), because they need no initialisation script and carry their CSS with the page.

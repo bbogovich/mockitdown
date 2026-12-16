@@ -12,6 +12,7 @@ realizes: [F-8]
 constrained_by: [A-REND-1]
 reverse_engineered: true
 hash: 1bb8a9af8ffc
+pins: [specification@0.26.26]
 ---
 
 C1: The renderer MUST HTML-escape all text content before applying inline formatting.

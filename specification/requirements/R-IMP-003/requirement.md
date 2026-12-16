@@ -13,7 +13,7 @@ constrained_by: [A-EVAL-1]
 decisions: [ADR-10]
 reverse_engineered: true
 hash: 450b542729a1
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 ---
 
 C1: The evaluator MUST process a component file's own file imports, depth first, before taking its struct declarations.

@@ -13,6 +13,7 @@ constrained_by: [A-REND-1, A-ASSET-1]
 reverse_engineered: true
 hash: d3d16429e964
 refs: [R-ASSET-005]
+pins: [specification@0.26.26]
 ---
 
 C1: The renderer MUST resolve as asset references: the `image` role's `name`, `url`, `src` or `source` attribute (first present); the `avatar` role's `image`, `src` or `url`; and the `image` or `thumbnail` attribute that roles use for a leading visual.

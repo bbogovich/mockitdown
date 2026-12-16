@@ -12,8 +12,8 @@ A-MDX-1 | architecture | active | 0.2.0 r0 | ARCH.2 | Markdown extension
 A-MDX-2 | architecture | active | 0.2.0 r0 | ARCH.2 | Superfences fence
 A-OPT-1 | architecture | active | 0.2.0 r0 | ARCH.1 | Render options
 A-PACK-1 | architecture | active | 0.2.0 r0 | ARCH.1 | Pack registry
-A-PACK-2 | architecture | active | 0.26.16 r7 | ARCH.1 | Built-in packs
-A-REND-1 | architecture | active | 0.10.5 r2 | ARCH.2 | HTML renderer
+A-PACK-2 | architecture | active | 0.26.26 r8 | ARCH.1 | Built-in packs
+A-REND-1 | architecture | active | 0.26.26 r3 | ARCH.2 | HTML renderer
 A-REND-2 | architecture | active | 0.2.0 r0 | ARCH.2 | Figure assembly and chrome
 A-REND-3 | architecture | active | 0.2.0 r0 | ARCH.2 | Style builder
 A-REPO-1 | architecture | active | 0.11.0 r2 | ARCH.3 | Shared asset tree
@@ -155,8 +155,8 @@ R-PACK-003 | requirements | active | 0.25.15 r3 | PACK.1 | Pack inheritance
 R-PACK-004 | requirements | active | 0.26.13 r4 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.26.7 r2 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.26.7 r2 | PACK.1 | Design tokens
-R-PACK-007 | requirements | active | 0.26.18 r3 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.26.24 r60 | PACK.1 | Shipped packs
+R-PACK-007 | requirements | active | 0.26.26 r4 | PACK.1 | Pack stylesheet rules
+R-PACK-008 | requirements | active | 0.26.26 r61 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.26.22 r4 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
@@ -195,7 +195,7 @@ R-PACK-043 | requirements | active | 0.25.27 r3 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.25.21 r2 | PACK.5 | Chakra UI v3 pack
 R-PACK-045 | requirements | active | 0.25.23 r2 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.28 r2 | PACK.5 | Flutter pack
-R-PACK-047 | requirements | active | 0.26.20 r6 | PACK.5 | Platforms of a pack
+R-PACK-047 | requirements | active | 0.26.26 r7 | PACK.5 | Platforms of a pack
 R-PACK-048 | requirements | active | 0.26.23 r4 | PACK.5 | SwiftUI by platform
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup

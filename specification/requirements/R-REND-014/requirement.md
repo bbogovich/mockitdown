@@ -12,6 +12,7 @@ realizes: [F-8]
 constrained_by: [A-REND-1]
 hash: bf8406c3c040
 refs: [R-PACK-045]
+pins: [specification@0.26.26]
 ---
 
 C1: A `Circle` given a frame of w × h MUST be drawn as a circle of diameter min(w, h) centred in that frame; the frame MUST keep w × h for layout.

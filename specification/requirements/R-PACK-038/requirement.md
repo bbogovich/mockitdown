@@ -14,7 +14,7 @@ decisions: [ADR-16, ADR-25]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-DEV-001]
 hash: 3fc7d8226538
 refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
-pins: [specification@0.26.7]
+pins: [specification@0.26.26]
 ---
 
 C1: The pack `visi-on` MUST imitate VisiCorp Visi On 1.0 (1983) with its Applications Manager (SRC-29#versions), with `framework` naming it, `version` "Visi On 1.0", and the import modules `VisiOn`, `VisiCorp` and `ApplicationsManager`, listed in the Retro group after `lisa` (R-PACK-008.C9).

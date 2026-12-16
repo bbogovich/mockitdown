@@ -12,6 +12,7 @@ realizes: [F-2, F-8]
 constrained_by: [A-REND-1]
 reverse_engineered: true
 hash: fdc407b7f9d9
+pins: [specification@0.26.26]
 ---
 
 C1: When a view carries `.alert`, `.confirmationDialog`, `.sheet`, `.fullScreenCover`, `.popover` or `.inspector` and its `isPresented:` (or `item:`) argument is absent or truthy, the renderer MUST draw the presentation as a `div.mkd-layer[data-kind]` appended to the screen after the views.

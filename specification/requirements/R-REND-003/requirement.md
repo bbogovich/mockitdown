@@ -12,6 +12,7 @@ realizes: [F-3, F-6, F-8]
 constrained_by: [A-REND-1]
 reverse_engineered: true
 hash: 901d5daafcc4
+pins: [specification@0.26.26]
 ---
 
 C1: The renderer MUST copy the view attributes `variant`, `size`, `color`, `shape`, `density`, `elevation`, `placement`, `orientation`, `emphasis`, `design`, `severity`, `kind`, `labelStyle`, `position`, `level`, `side`, `withHandle`, `direction`, `labelPlacement` and `rowsPerPage` to `data-<name>` on the root element when the value is a string, number, boolean or enum value whose text matches `^[A-Za-z0-9_. -]{1,40}$`; booleans MUST be written `true`/`false` and enum values by name.

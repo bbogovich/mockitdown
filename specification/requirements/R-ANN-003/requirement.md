@@ -13,6 +13,7 @@ decisions: [ADR-15]
 reverse_engineered: true
 hash: 8f36026826a4
 refs: [R-ANN-001, R-ANN-002]
+pins: [specification@0.26.26]
 ---
 
 C1: The renderer MUST attach annotation marks (R-ANN-001, R-ANN-002) to the modified view's own root element — not a wrapper — so the view keeps its place in its parent's layout; only a void root element (an image) MAY be wrapped.

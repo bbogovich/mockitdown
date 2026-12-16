@@ -13,7 +13,7 @@ constrained_by: [A-PACK-2]
 requires: [R-REND-013, R-PACK-013]
 hash: 4428328e8efc
 refs: [R-DEV-010, R-PACK-013, R-PACK-048, R-REND-013]
-pins: [specification@0.24.6]
+pins: [specification@0.26.26]
 ---
 
 C1: `ControlGroup` in the `swiftui` pack MUST render `.automatic` as a joined Liquid Glass capsule of its buttons, `.navigation` as a joined capsule of icon-only buttons, `.palette` as a row of borderless icon buttons, and `.compactMenu` and `.menu` as one button (the group's label and `systemImage:`, or an ellipsis glyph; `.menu` with a trailing chevron) that stands for a menu.

@@ -13,7 +13,7 @@ realizes: [F-16]
 requires: [R-PACK-016]
 constrained_by: [A-REPO-1, M-PACK-2, M-PACK-3]
 refs: [M-PACK-2, R-EVAL-004]
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 ---
 
 C1: `roles.json` MUST carry `params` at its top level, an object mapping each label every role reads through the common element markup to a type, and each of its rules MUST carry `params`, an object mapping each other label its role reads (R-EVAL-004.C8) to a type, without repeating a common label.

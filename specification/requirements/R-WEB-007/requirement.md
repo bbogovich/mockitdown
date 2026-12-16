@@ -12,7 +12,7 @@ realizes: [F-17]
 requires: [R-WEB-001, R-WEB-005]
 decisions: [ADR-23]
 hash: 123b116a4988
-pins: [specification@0.26.7]
+pins: [specification@0.26.25]
 ---
 
 C1: Pushing a tag `ts-vX.Y.Z` MUST run the workflow `.github/workflows/release-ts.yml`, and only such a tag; the Python release workflow (tags `vX.Y.Z`) MUST NOT run for it.

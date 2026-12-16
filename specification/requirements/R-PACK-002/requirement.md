@@ -14,7 +14,7 @@ decisions: [ADR-4]
 reverse_engineered: true
 hash: 02d1a33f994a
 refs: [R-DEV-006, R-DEV-010, R-DEV-011, R-EVAL-009, R-PACK-004, R-PACK-008, R-PACK-010, R-PACK-011, R-PACK-031, R-PACK-047]
-pins: [specification@0.26.7]
+pins: [specification@0.26.25]
 ---
 
 C1: The pack registry MUST read these `pack.json` keys, all optional except as stated: `id` (default: the directory name), `name` (default: the id), `framework`, `version`, `extends`, `modules`, `device`, `chrome`, `tokens`, `elements`, `modifiers`, `fonts`, `sizes`, `icons`, `hidden` (R-PACK-010), `attrs` (R-PACK-011), `glyphs` and `period` (R-PACK-031), `trademarks` (R-PACK-008.C11), `darkForms` and `formVariants` (R-DEV-011.C12, C13), `idioms`, `idiom`, `formIdioms`, `variantNames` and `windowToolbar` (C12 to C14), `platforms` (R-PACK-047.C1); other keys MUST be ignored.

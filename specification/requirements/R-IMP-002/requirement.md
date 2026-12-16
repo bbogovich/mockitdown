@@ -14,7 +14,7 @@ decisions: [ADR-10]
 reverse_engineered: true
 hash: b182c7c269ea
 refs: [R-IMP-005, R-MDX-002, R-WEB-002]
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 ---
 
 C1: The evaluator MUST resolve an absolute import path as written.

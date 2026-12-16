@@ -13,7 +13,7 @@ realizes: [F-21]
 requires: [R-WEB-001]
 constrained_by: [A-WEB-1, ADR-21]
 refs: [M-EDIT-3, R-EDIT-002]
-pins: [specification@0.26.7]
+pins: [specification@0.26.25]
 ---
 
 C1: The TypeScript parser MUST record, for every syntax node, its start and end offsets in the source text (UTF-16 code units, end exclusive) in addition to its line and column.

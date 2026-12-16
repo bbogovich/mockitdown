@@ -13,7 +13,7 @@ realizes: [F-19]
 requires: [R-PACK-017, R-EDIT-007, R-EDIT-003]
 constrained_by: [A-WEB-5]
 refs: [A-WEB-5, F-19, M-PACK-2, R-EDIT-003, R-EDIT-007, R-EVAL-004, R-PACK-010, R-PACK-017, R-PACK-047, R-TOOL-008, R-TOOL-012]
-pins: [specification@0.24.6]
+pins: [specification@0.26.25]
 ---
 
 C1: The package MUST define the custom element `mockitdown-inspector`, which shows the properties of the single selected node in four groups: Arguments, Variant and state, Modifiers, and Identity.

@@ -14,7 +14,7 @@ requires: [R-DEV-008, R-PACK-013]
 reverse_engineered: true
 hash: 9a4a7506b69e
 refs: [R-DEV-008, R-DEV-010, R-PACK-013, R-PACK-048]
-pins: [specification@0.26.7]
+pins: [specification@0.26.26]
 ---
 
 C1: An `Alert` in the `swiftui` pack MUST render as the iOS 26 alert: a centred Liquid Glass card about 300 points wide with large corner radius (`--mkd-radius-alert`, 34 points), bold centred title, centred message, and its actions as capsule buttons — side by side for two, stacked for more — a `.cancel` role in the neutral style and a `.destructive` role in red; on the forms `desktop` and `wide`, with or without chrome, as the Mac's alert (R-PACK-048.C17).

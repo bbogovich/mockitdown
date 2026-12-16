@@ -14,7 +14,7 @@ decisions: [ADR-5]
 reverse_engineered: true
 hash: 5185db704a3e
 refs: [R-ASSET-001, R-REND-004]
-pins: [specification@0.24.6]
+pins: [specification@0.26.26]
 ---
 
 C1: The renderer MUST HTML-escape (including quotes) every value it writes into an attribute or text node.

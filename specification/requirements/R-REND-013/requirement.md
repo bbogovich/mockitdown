@@ -11,6 +11,7 @@ source: [SRC-9, SRC-22]
 realizes: [F-8]
 constrained_by: [A-REND-1]
 hash: 6d7c464b7d6a
+pins: [specification@0.26.26]
 ---
 
 C1: In an `HStack`, toolbar, control group or form row, a child that is not text MUST NOT be laid out narrower than its min-content width.
