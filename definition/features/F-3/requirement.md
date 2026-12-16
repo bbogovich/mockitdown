@@ -12,6 +12,7 @@ source: [SRC-2, SRC-3, SRC-4, SRC-5, SRC-6, SRC-7, SRC-9, SRC-18, SRC-22, SRC-23
 hash: c83e17705453
 requires: [F-2, F-10]
 refs: [R-PACK-009, R-PACK-018]
+pins: [definition@0.25.2]
 ---
 
 G1: A mockup must look like the framework the final application is built with, so reviewers judge a realistic screen rather than a generic wireframe.

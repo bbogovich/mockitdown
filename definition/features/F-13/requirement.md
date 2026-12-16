@@ -2,14 +2,15 @@
 id: F-13
 title: Command-line tool
 status: active
-version: 0.2.0
-rev: 0
+version: 0.25.2
+rev: 1
 page: FEAT.2
 slot: features
 order: 6
 family: rendering
 source: [SRC-2, SRC-3]
-hash: 189259373456
+requires: [F-8, F-12]
+hash: 59c22a0bf547
 ---
 
 G1: Mockups must be renderable and checkable outside a documentation build — in editors, scripts and continuous integration.

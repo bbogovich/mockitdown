@@ -2,14 +2,14 @@
 id: F-4
 title: Custom reusable components
 status: active
-version: 0.13.0
-rev: 3
+version: 0.25.2
+rev: 4
 page: FEAT.1
 slot: features
 order: 4
 family: authoring
 source: [SRC-2, SRC-3, SRC-20]
-hash: fc2be679c8e9
+hash: adf3151a1ee2
 refs: [UC-1, UC-2, UC-3, UC-4]
 requires: [F-2]
 ---
@@ -34,4 +34,4 @@ AC5: A component declared in a library block is usable by a later block on the s
 AC6: With two libraries both defining `Card`, `acme.Card` and `contoso.Card` render their own definitions, and a plain `Card` is reported as ambiguous, naming both libraries. (UC-3)
 AC7: A template with a default slot and named slots renders the design's content in each slot it fills, the default content in a slot with a default it leaves out, and nothing in an optional slot it leaves out. (UC-4)
 AC8: A site configuration still using the removed list of import directories fails with a message showing the equivalent import map.
-AC9: A component whose body uses itself, once, twice or through another component, is reported promptly with one error naming the cycle, and every other view in the block renders. (SRC-20)
+AC9: A component whose body uses itself, once, twice or through another component, is reported by a check of the loaded components made before any of them is drawn, so that drawing neither recurses nor hangs, with one error naming the cycle, and every other view in the block renders. (SRC-20)

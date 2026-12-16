@@ -2,12 +2,12 @@
 id: F-18
 title: Web pack gallery test page
 status: active
-version: 0.25.0
-rev: 11
+version: 0.25.2
+rev: 12
 page: FEAT.3
 slot: features
 order: 3
-hash: 3ae64af12366
+hash: eb523678ee1f
 family: web
 source: [SRC-8, SRC-9, SRC-10, SRC-11, SRC-17, SRC-18, SRC-24, SRC-32]
 requires: [F-17, F-3]
@@ -30,7 +30,7 @@ AC3: `npm test` runs the browser tests against the served page.
 AC4: The development server starts with one npm script and uses no web-server package.
 C6: Every element sample shows the element doing its job: a picker has options, a tab sits in a tab view, a split view has its columns, a chart has data suited to its kind, a presentation shows the surface it presents.
 C7: Variants of an element keep their natural size side by side; when they are wider than the card, the card scrolls horizontally instead of squeezing them, so each variant is seen whole and none overlaps another.
-C8: A pack whose framework spans several platforms also shows complete example applications for each: for SwiftUI an iPhone app, an iPad app and a Mac app with its menu bar and an open menu.
+C8: A pack whose framework spans several platforms also shows complete example applications for each: for SwiftUI an iPhone app, an iPad app and a Mac app with its menu bar and an open menu, and for the watch, visionOS and tvOS entries of F-3.C23 screens of their own (a watch face and a workout, a visionOS home and browser, a tvOS home and player library).
 AC5: The SwiftUI pack's examples include at least one phone, one tablet and one desktop application.
 AC6: The browser tests fail when any two variant cells of an element card overlap.
 AC7: Opening a pack's Examples tab in a 1280 by 720 pixel viewport (Playwright's Desktop Chrome, the viewport of the gallery browser tests) shows its first design example in view without scrolling, and a link can open a pack directly on that tab.
@@ -47,3 +47,4 @@ AC12: No easter-egg pack appears in the side panel, and opening the gallery at a
 AC13: A reader who opens the gallery's home page and scrolls to its easter-egg section finds one link per easter-egg pack, labelled with the pack's name; following one opens the gallery on that pack's elements and examples, while no pack list names it. (UC-5)
 C16: The side panel lists a pack that names its platforms (F-3.C22) once per platform, in the group the platform belongs to, and each entry shows that platform's elements and examples only.
 AC14: A link can open the gallery on one platform of a pack, and links to the pack made before it named its platforms still open it.
+AC15: The SwiftUI pack's examples also include at least one screen at `watch`, one at `vision` and one at `tv`.

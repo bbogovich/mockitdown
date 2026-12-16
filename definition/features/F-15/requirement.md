@@ -2,14 +2,15 @@
 id: F-15
 title: Annotations and overlays
 status: active
-version: 0.11.1
-rev: 3
+version: 0.25.2
+rev: 4
 page: FEAT.2
 slot: features
 order: 8
 family: rendering
 source: [SRC-4, SRC-12, SRC-18]
-hash: a733dafece5e
+requires: [F-8]
+hash: 888ccbc5e538
 ---
 
 G1: Documentation can point at parts of a mockup and walk a reader through a workflow.

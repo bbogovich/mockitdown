@@ -2,14 +2,15 @@
 id: F-8
 title: Realistic, framework-matched HTML rendering
 status: active
-version: 0.6.0
-rev: 1
+version: 0.25.2
+rev: 2
 page: FEAT.2
 slot: features
 order: 1
 family: rendering
 source: [SRC-2, SRC-3, SRC-9]
-hash: 59235272ab8d
+requires: [F-3]
+hash: 219320dcb35d
 ---
 
 G1: A rendered mockup must be a convincing picture of the screen in the chosen framework, not a box diagram.

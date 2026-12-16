@@ -1,8 +1,8 @@
 ---
 title: "Features: rendering and integration"
-def_version: 0.25.1
+def_version: 0.25.2
 status: approved
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: FEAT.2
 ---
 
@@ -13,6 +13,8 @@ and dark appearance, devices and chrome, documentation-site integration, diagnos
 line and the example site.
 
 ### F-8 — Realistic, framework-matched HTML rendering
+
+**Requires:** F-3
 
 **Problem.** The prototype rendered either SVG boxes or real SAPUI5 web components loaded from a
 CDN (SRC-3); neither gives a faithful, offline, deterministic picture for seven frameworks.
@@ -134,6 +136,8 @@ locally, the page shows the same message above the figure and a `Buton` placehol
 
 ### F-13 — Command-line tool
 
+**Requires:** F-8, F-12
+
 **Problem.** Building a whole site to see one mockup is slow; editors and CI need a direct tool.
 
 **Change.** The `mockitdown` command renders, checks, writes CSS and lists packs and elements.
@@ -179,6 +183,8 @@ including the import map, is configured.
 
 ### F-15 — Annotations and overlays
 
+**Requires:** F-8
+
 Manuals and design specifications explain screens by numbering their parts. mockitdown draws those numbers, pointers and selections as part of the mockup so they move with the layout.
 
 **Overlays keep their marks (SRC-12#s13).** A dialog, a toast or a floating action button dropped its
@@ -218,6 +224,7 @@ to, including elements inside dialogs and other overlays.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.2 | 2026-12-16 | audit #218: embed limit, default device, watch/vision/tv examples and cycle check made measurable |
 | 0.25.1 | 2026-12-15 | definition audit (#199): F-3 element range now 142 to 322 (flutter) and SwiftUI platforms listed; F-10 C7 names the other packs' own device forms; missing requires added to F-5, F-6, F-12, F-16 |
 | 0.24.0 | 2026-12-14 | watchOS, visionOS and tvOS device forms of the SwiftUI pack (SRC-31): C7, AC5 |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C5 seven header tabs, Designer second |
@@ -230,6 +237,7 @@ to, including elements inside dialogs and other overlays.
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Header tabs for Demo, Definition, Specification, Implementation and Reference; per-pack element gallery; retro pages in chronological order |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.1 | 2026-12-15 | definition audit (#199): F-3 element range now 142 to 322 (flutter) and SwiftUI platforms listed; F-10 C7 names the other packs' own device forms; missing requires added to F-5, F-6, F-12, F-16 |
 | 0.24.0 | 2026-12-14 | watchOS, visionOS and tvOS device forms of the SwiftUI pack (SRC-31): C7, AC5 |
 | 0.17.0 | 2026-11-28 | SRC-24 (#129): a Designer header tab after the first tab, with the designer demo and its help page (F-22, R-WEB-008): C5 seven header tabs, Designer second |
 | 0.12.0 | 2026-11-27 | Definition audit (#80): AC9 added for C9 |

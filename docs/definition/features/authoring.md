@@ -1,8 +1,8 @@
 ---
 title: "Features: authoring"
-def_version: 0.25.1
+def_version: 0.25.2
 status: approved
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: FEAT.1
 ---
 
@@ -304,6 +304,7 @@ elements the pack inherits.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.25.2 | 2026-12-16 | audit #218: embed limit, default device, watch/vision/tv examples and cycle check made measurable |
 | 0.25.1 | 2026-12-15 | definition audit (#199): F-3 element range now 142 to 322 (flutter) and SwiftUI platforms listed; F-10 C7 names the other packs' own device forms; missing requires added to F-5, F-6, F-12, F-16 |
 | 0.25.0 | 2026-12-15 | SwiftUI presented by platform: one pack, one entry per platform (SRC-32) |
 | 0.24.0 | 2026-12-14 | the packs of the roadmap page (SRC-31): C20, C21 and AC16 new; C2, C6, C16 and AC5 name them |
@@ -324,6 +325,7 @@ AC9 added for C9 |
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Ant Design has shipped; the roadmap page now names the next packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.25.1 | 2026-12-15 | definition audit (#199): F-3 element range now 142 to 322 (flutter) and SwiftUI platforms listed; F-10 C7 names the other packs' own device forms; missing requires added to F-5, F-6, F-12, F-16 |
 | 0.25.0 | 2026-12-15 | SwiftUI presented by platform: one pack, one entry per platform (SRC-32) |
 | 0.24.0 | 2026-12-14 | the packs of the roadmap page (SRC-31): C20, C21 and AC16 new; C2, C6, C16 and AC5 name them |
 | 0.23.1 | 2026-12-14 | definition audit (#163): F-3 AC4 measurable from test_swiftui_controls, requires F-10; F-20 and F-22 require F-18 (templates and Gallery tab) |
