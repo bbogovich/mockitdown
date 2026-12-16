@@ -160,6 +160,11 @@ class Loading(unittest.TestCase):
         self.assertEqual(p.platform("macos").name, "SwiftUI for macOS")
         self.assertIsNone(p.platform("beos"))
 
+    def test_the_shared_examples_are_for_ios_and_macos(self):
+        """R-PACK-048.C6: offered unless pack.json's `sharedExamples` is false."""
+        p = registry().get("swiftui")
+        self.assertEqual([x.id for x in p.platforms if x.shared_examples], ["ios", "macos"])
+
     def test_availability_of_elements_and_variants(self):
         p = registry().get("swiftui")
         self.assertEqual(p.availability("Dock"), ("macos",))
@@ -184,10 +189,12 @@ class Loading(unittest.TestCase):
             (Path(d) / "two" / "pack.json").write_text(json.dumps({
                 "id": "two", "name": "Two", "device": "phone", "elements": {},
                 "platforms": {"b": {"name": "Two B", "group": "Desktop", "devices": ["desktop"]},
-                              "a": {"name": "Two A", "group": "Mobile", "devices": ["phone"], "omits": ["Text"]}}}))
+                              "a": {"name": "Two A", "group": "Mobile", "devices": ["phone"], "omits": ["Text"],
+                                    "sharedExamples": False}}}))
             reg = registry((d,))
             self.assertEqual([x.id for x in reg.get("two").platforms], ["b", "a"])
             self.assertEqual(reg.get("two").availability("Text"), ("b",))
+            self.assertEqual([x.shared_examples for x in reg.get("two").platforms], [True, False])
             html = render('Text("x")', RenderOptions(pack="two", platform="a", pack_paths=(d,)))
             self.assertEqual(html.diagnostics, [])
 
@@ -273,6 +280,8 @@ class Reference(unittest.TestCase):
 
     def test_the_data(self):
         self.assertEqual({p["id"]: (p["name"], p["group"], p["devices"]) for p in self.data["platforms"]}, ENTRIES)
+        self.assertEqual({p["id"]: p["shared_examples"] for p in self.data["platforms"] if "shared_examples" in p},
+                         {"watchos": False, "visionos": False, "tvos": False})  # said only where they are not offered
         self.assertEqual(self.by_name["Dock"]["platforms"], ["macos"])
         self.assertEqual(self.by_name["Checkbox"]["platforms"], ["macos"])
         self.assertNotIn("platforms", self.by_name["Text"])  # on all of them: not said

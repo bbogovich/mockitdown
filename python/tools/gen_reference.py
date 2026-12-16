@@ -34,7 +34,8 @@ R-WEB-004): `shared/reference/<pack>.json` per pack, hidden packs included (R-PA
 
 and, for a pack with platforms only (R-PACK-047.C5), so that nothing is repeated::
 
-    "platforms": [{"id", "name", "group", "devices": [...]}, ...] (the default first), and in an element
+    "platforms": [{"id", "name", "group", "devices": [...], "shared_examples"?}, ...] (the default first;
+    "shared_examples" is false where the gallery does not offer the shared examples, else absent), and in an element
     "platforms": [id, ...] (absent: all), "variant_platforms": {variant: [id, ...]} (the variants not on all
     the element's), "platform_samples": {id: {"sample"?, "variants_sample"?}} (what differs on a platform from
     `sample` and `variants_sample`, which are those of the first platform that has the element)
@@ -496,7 +497,8 @@ def _forms(p) -> list[tuple[str, tuple[int, int]]]:
 
 def pack_json(pid: str, group: str | None, elements: list[dict]) -> str:
     p = registry().get(pid)
-    platforms = [{"id": x.id, "name": x.name, "group": x.group, "devices": list(x.devices)} for x in p.platforms]
+    platforms = [{"id": x.id, "name": x.name, "group": x.group, "devices": list(x.devices),
+                  **({} if x.shared_examples else {"shared_examples": False})} for x in p.platforms]
     return _json({"id": p.id, "name": p.name, "framework": p.framework, "version": p.version,
                   "modules": list(p.modules), "device": p.device, "chrome": p.chrome_for(p.device),
                   "devices": [{"name": f, "size": list(size), "chrome": p.chrome_for(f)} for f, size in _forms(p)],

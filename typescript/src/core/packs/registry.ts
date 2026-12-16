@@ -104,6 +104,8 @@ export interface Platform {
   readonly devices: readonly string[];
   /** Inherited elements it leaves out (R-PACK-047.C2). */
   readonly omits: readonly string[];
+  /** Whether the pack gallery offers the shared examples on it (R-PACK-048.C6). */
+  readonly shared_examples: boolean;
 }
 
 export class Pack {
@@ -263,6 +265,7 @@ function makePlatform(id: string, raw: unknown): Platform {
   const names = (key: string) => list(d.get(key, [])).map((x) => pyStr(x));
   return Object.freeze({
     id, name: pyStr(d.get("name", id)), group: pyStr(d.get("group", "")), devices: names("devices"), omits: names("omits"),
+    shared_examples: d.get("sharedExamples", true) !== false,
   });
 }
 

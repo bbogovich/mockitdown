@@ -119,6 +119,12 @@
 /* an ornament's buttons are borderless on its glass */
 .mkd-scope .mkd-frame[data-device="vision"]:not(#mkd-vision) .mkd-hstack[data-el="Ornament"] > .mkd-button { background: none; box-shadow: none; }
 
+/* a fit figure has no window to stand at the edge of, so the ornaments stay in the flow: the tab bar before the
+   page it switches, the bottom toolbar after its content, an Ornament where it is written */
+.mkd-scope .mkd-frame[data-device="vision"][data-fit="true"]:not(#mkd-vision) .mkd-screen > .mkd-tabs { flex-direction: row; align-items: center; gap: 24px; }
+.mkd-scope .mkd-frame[data-device="vision"][data-fit="true"]:not(#mkd-vision) .mkd-screen > .mkd-tabs > .mkd-tabs__bar { position: relative; order: -1; inset: auto; transform: none; }
+.mkd-scope .mkd-frame[data-device="vision"][data-fit="true"]:not(#mkd-vision) .mkd-bottombar { position: relative; top: auto; left: auto; align-self: center; transform: none; }
+.mkd-scope .mkd-frame[data-device="vision"][data-fit="true"]:not(#mkd-vision) .mkd-hstack[data-el="Ornament"] { position: relative; inset: auto; transform: none; }
 /* ---------- tvOS: the tv form (R-DEV-011.C7) ----------
    The full screen in tvOS 26's appearance (light or dark, as the mockup's: the --mkd-tv-* tokens), its content inside the safe area (base
    pack, tvos chrome), text in tvOS's type styles (Title 1 76 · Title 2 57 · Title 3 48 · Headline 38 · Callout 31 ·
@@ -182,12 +188,12 @@
 .mkd-scope .mkd-frame[data-device="tv"]:not(#mkd-tv) .mkd-button[data-state="focused"]:not(.mkd-listitem--wrap > *) { background: var(--tv-focus); color: var(--tv-focus-fg); box-shadow: var(--tv-focus-shadow); }
 /* lists and forms: focusable rows, each its own rounded row on a translucent fill, no separators; the row holding
    the focused control is the focused item */
-.mkd-scope .mkd-frame[data-device="tv"]:not(#mkd-tv) :is(.mkd-list:not([data-variant="plain"]), .mkd-form) { display: flex; flex-direction: column; gap: 12px; padding: 0 0 40px; overflow: visible; }
-.mkd-scope .mkd-frame[data-device="tv"]:not(#mkd-tv) :is(.mkd-list, .mkd-form, .mkd-section__body) > :is(.mkd-listitem, .mkd-form__row, .mkd-labeled) {
+.mkd-scope .mkd-frame[data-device="tv"]:not(#mkd-tv) :is(.mkd-list:not([data-variant="plain"]), .mkd-form:where(:not([data-variant="columns"]))) { display: flex; flex-direction: column; gap: 12px; padding: 0 0 40px; overflow: visible; }
+.mkd-scope .mkd-frame[data-device="tv"]:not(#mkd-tv) :is(.mkd-list, .mkd-form:where(:not([data-variant="columns"])), .mkd-section__body:where(:not(.mkd-form[data-variant="columns"] *))) > :is(.mkd-listitem, .mkd-form__row, .mkd-labeled) {
   min-height: var(--sw-row-h); border-radius: 16px; background: var(--tv-fill); font-size: var(--mkd-fs-body);
 }
 .mkd-scope .mkd-frame[data-device="tv"]:not(#mkd-tv) :is(.mkd-listitem, .mkd-form__row, .mkd-labeled)::after { display: none; }
-.mkd-scope .mkd-frame[data-device="tv"]:not(#mkd-tv) :is(.mkd-list, .mkd-form) > .mkd-section > .mkd-section__body { display: flex; flex-direction: column; gap: 12px; background: none; box-shadow: none; overflow: visible; }
+.mkd-scope .mkd-frame[data-device="tv"]:not(#mkd-tv) :is(.mkd-list, .mkd-form:where(:not([data-variant="columns"]))) > .mkd-section > .mkd-section__body { display: flex; flex-direction: column; gap: 12px; background: none; box-shadow: none; overflow: visible; }
 .mkd-scope .mkd-frame[data-device="tv"]:not(#mkd-tv) :is(.mkd-list, .mkd-form) > .mkd-section > .mkd-section__header { padding: 0 var(--sw-row-px) 12px; font-size: var(--mkd-fs-caption); text-transform: none; }
 .mkd-scope .mkd-frame[data-device="tv"]:not(#mkd-tv) .mkd-listitem:is([data-state="focused"], :has(> [data-state="focused"])) {
   position: relative; z-index: 4; background: var(--tv-focus); color: var(--tv-focus-fg); box-shadow: var(--tv-focus-shadow); transform: scale(1.03);

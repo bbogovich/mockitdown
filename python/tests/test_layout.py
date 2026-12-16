@@ -68,7 +68,8 @@ class LayoutTests(unittest.TestCase):
                     and n.body and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
             for n in ast.walk(tree):
                 if (isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs
-                        and "shared" in n.value):
+                        # the folder's name as a word: "shared", "shared/…", "../shared"; not the key "sharedExamples"
+                        and re.search(r"\bshared\b", n.value)):
                     bad.append(f"{f.relative_to(REPO)}:{n.lineno}")
         src = REPO / "typescript/src"
         for f in sorted(src.rglob("*.ts")):

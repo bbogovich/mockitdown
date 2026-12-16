@@ -259,18 +259,17 @@ test("TC-2.1: tvOS chrome draws the full 1920 × 1080 screen without a window, t
   }
 });
 
-test("TC-2.2: the gallery lists the tvOS examples after the visionOS ones; they render without diagnostics or overflow in light and dark (C10)", async ({ page }) => {
+test("TC-2.2: the gallery lists the tvOS examples on the tvOS entry; they render without diagnostics or overflow in light and dark (C10)", async ({ page }) => {
   test.setTimeout(120_000);
   const ids = PATTERNS.filter((p) => p.packs?.includes("swiftui")).map((p) => p.id);
   const at = ids.indexOf("swiftui-tv-home");
   expect(ids.slice(at, at + 2)).toEqual(["swiftui-tv-home", "swiftui-tv-player-library"]);
   expect(ids.indexOf("swiftui-vision-home")).toBeLessThan(at);
-  const errors = await open(page, "#pack=swiftui&tab=examples");
-  const summary = await renderPack(page, "swiftui");
+  const errors = await open(page, "#pack=swiftui&platform=tvos&tab=examples");
+  const summary = await renderPack(page, "swiftui", "tvos");
   expect(summary.errors).toEqual([]);
   const order = await page.evaluate(() => [...document.querySelectorAll(".pattern")].map((s) => s.dataset.pattern));
-  expect(order.indexOf("swiftui-tv-home")).toBeGreaterThan(order.indexOf("swiftui-vision-home"));
-  expect(order.indexOf("swiftui-tv-player-library")).toBe(order.indexOf("swiftui-tv-home") + 1);
+  expect(order).toEqual(["swiftui-tv-home", "swiftui-tv-player-library"]);
   const devices = await page.evaluate(() => ["swiftui-tv-home", "swiftui-tv-player-library"].map((id) =>
     document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`).shadowRoot.querySelector(".mkd-frame").dataset.device));
   expect(devices).toEqual(["tv", "tv"]);

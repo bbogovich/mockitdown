@@ -186,13 +186,13 @@ test("TC-2: swiftui shows the macOS desktop with the Apple logo, the Finder, Saf
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1700, height: 1100 });
   const errors = await open(page, "#pack=swiftui&tab=examples");
-  const summary = await renderPack(page, "swiftui");
-  expect(summary.errors).toEqual([]);
-  expect(summary.empty).toEqual([]);
-  // the four app examples stay first, then the systems' own in index order
-  expect(summary.patterns.slice(0, 11)).toEqual(["swiftui-iphone-list", "swiftui-iphone-detail", "swiftui-ipad", "swiftui-mac",
-    ...MAC, "swiftui-iphone-desktop", "swiftui-iphone-running", "swiftui-iphone-safari", "swiftui-ipad-desktop"]);
-  await page.evaluate(() => window.packGallery.tab("examples"));
+  const IOS = [...HOME, "swiftui-iphone-running", "swiftui-iphone-safari"];
+  // each platform's entry: its app examples first, then the system's own in index order (R-PACK-047.C7)
+  const first = {
+    macos: ["swiftui-mac", ...MAC],
+    ios: ["swiftui-iphone-list", "swiftui-iphone-detail", "swiftui-ipad", "swiftui-iphone-desktop", "swiftui-iphone-running",
+      "swiftui-iphone-safari", "swiftui-ipad-desktop"],
+  };
   const inside = (b, s, at) => {
     expect(b.left, at).toBeGreaterThanOrEqual(s.left - 0.5);
     expect(b.right, at).toBeLessThanOrEqual(s.right + 0.5);
@@ -201,8 +201,15 @@ test("TC-2: swiftui shows the macOS desktop with the Apple logo, the Finder, Saf
   };
   for (const appearance of ["light", "dark"]) {
     await page.selectOption("#appearance", appearance);
-    await page.evaluate(() => Promise.all([...document.querySelectorAll("mockitdown-mockup")].map((m) => m.rendered)));
-    const s = await page.evaluate(readAppleSystems, [...MAC, ...HOME, "swiftui-iphone-running", "swiftui-iphone-safari"]);
+    const s = {};
+    for (const [platform, ids] of Object.entries({ macos: MAC, ios: IOS })) {
+      const summary = await renderPack(page, "swiftui", platform);
+      expect(summary.errors).toEqual([]);
+      expect(summary.empty).toEqual([]);
+      expect(summary.patterns.slice(0, first[platform].length)).toEqual(first[platform]);
+      await page.evaluate(() => window.packGallery.tab("examples"));
+      Object.assign(s, await page.evaluate(readAppleSystems, ids));
+    }
     const middle = (b) => (b.left + b.right) / 2;
     for (const id of MAC) {
       const at = `${appearance} ${id}`, x = s[id];

@@ -4,21 +4,11 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { inspectMockups } from "./geometry.mjs";
-import { CHUNKS, open, PATTERNS, PACKS, patternsFor, renderPack } from "./gallery-helpers.mjs";
+import { CHUNKS, ENTRIES, entryName, open, PATTERNS, patternsFor, renderPack, shownFor } from "./gallery-helpers.mjs";
 
-// R-WEB-004 TC-5 (C14): pack-specific example applications. At #pack=swiftui the examples include an iPhone,
-// an iPad and a Mac app, each mockup carrying its entry's device (and the other keys); the Mac app draws the
-// menu bar with an open menu over its window; another pack shows none of them.
-test("TC-5: swiftui shows its iPhone, iPad and Mac example apps; other packs do not (C14)", async ({ page }) => {
-  test.setTimeout(120_000);
-  const errors = await open(page, "#pack=swiftui");
-  const summary = await renderPack(page, "swiftui");
-  expect(summary.errors).toEqual([]);
-  expect(summary.empty).toEqual([]);
-  await page.evaluate(() => window.packGallery.tab("examples"));
-  const specific = PATTERNS.filter((p) => p.packs?.includes("swiftui"));
-  expect(summary.patterns).toEqual(expect.arrayContaining(specific.map((p) => p.id)));
-  const shown = await page.evaluate(() => [...document.querySelectorAll(".pattern")].map((s) => {
+/** Every example on the page: its attributes and the boxes TC-5 compares, read in the page. */
+function readExamples() {
+  return [...document.querySelectorAll(".pattern")].map((s) => {
     const m = s.querySelector("mockitdown-mockup");
     const attrs = Object.fromEntries(["device", "chrome", "menubar", "app", "windowed"]
       .filter((k) => m.hasAttribute(k)).map((k) => [k, m.getAttribute(k)]));
@@ -36,7 +26,27 @@ test("TC-5: swiftui shows its iPhone, iPad and Mac example apps; other packs do 
     return { id: s.dataset.pattern, attrs, selected, device: r.querySelector(".mkd-frame")?.dataset.device ?? null,
       bar: box(".mkd-menubar"), menu: box(".mkd-menubar__dropdown"), window: box(".mkd-window"),
       tabbar: box(".mkd-tabs__bar"), sidebar: box("[data-col=\"sidebar\"]"), content: box("[data-col=\"content\"]") };
-  }));
+  });
+}
+
+// R-WEB-004 TC-5 (C14): pack-specific example applications. swiftui shows an iPhone and an iPad app on
+// its iOS entry and a Mac app on its macOS entry (R-PACK-047.C7), each mockup carrying its entry's device (and the other keys); the Mac app draws the
+// menu bar with an open menu over its window; another pack shows none of them.
+test("TC-5: swiftui shows its iPhone, iPad and Mac example apps; other packs do not (C14)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await open(page, "#pack=swiftui");
+  const specific = PATTERNS.filter((p) => p.packs?.includes("swiftui"));
+  const shown = [];
+  for (const entry of ENTRIES.filter((e) => e.pack === "swiftui")) {
+    const summary = await renderPack(page, "swiftui", entry.platform);
+    expect(summary.errors).toEqual([]);
+    expect(summary.empty).toEqual([]);
+    await page.evaluate(() => window.packGallery.tab("examples"));
+    const own = specific.filter((p) => shownFor(entry).platform.devices.includes(p.device)).map((p) => p.id);
+    expect(summary.patterns.filter((id) => id.startsWith("swiftui-")), entry.platform).toEqual(own);
+    shown.push(...(await page.evaluate(readExamples)).filter((s) => own.includes(s.id)));
+  }
+  expect(shown.map((s) => s.id).sort(), "every own example on one entry").toEqual(specific.map((p) => p.id).sort());
   const byId = Object.fromEntries(shown.map((s) => [s.id, s]));
   for (const p of specific) {
     const s = byId[p.id];
@@ -161,19 +171,20 @@ test("TC-6: Elements and Examples tabs, kept in the fragment, with an in-tab ind
 });
 
 // R-WEB-004 TC-7 (C19) with TC-4's geometry: every core and pack-specific example, in the Examples tab at its
-// device size, has no intersecting row children and its presentation surfaces whole, in every pack.
+// device size, has no intersecting row children and its presentation surfaces whole, in every entry of every pack.
 for (let c = 0; c < CHUNKS; c++) {
-  const chunk = PACKS.filter((_, i) => i % CHUNKS === c);
-  test(`TC-7: packs ${chunk[0]}… show every example without overlaps (${c + 1}/${CHUNKS})`, async ({ page }) => {
+  const chunk = ENTRIES.filter((_, i) => i % CHUNKS === c);
+  test(`TC-7: packs ${entryName(chunk[0])}… show every example without overlaps (${c + 1}/${CHUNKS})`, async ({ page }) => {
     test.setTimeout(300_000);
     const errors = await open(page, "#pack=base&tab=examples");
     const problems = [];
-    for (const id of chunk) {
-      const summary = await renderPack(page, id);
+    for (const entry of chunk) {
+      const id = entryName(entry);
+      const summary = await renderPack(page, entry.pack, entry.platform);
       expect(summary.errors, `${id}: error diagnostics`).toEqual([]);
       expect(summary.empty, `${id}: examples without content`).toEqual([]);
       await page.evaluate(() => window.packGallery.tab("examples"));
-      expect(await page.locator("main .pattern mockitdown-mockup").count(), id).toBe(patternsFor(id).length);
+      expect(await page.locator("main .pattern mockitdown-mockup").count(), id).toBe(shownFor(entry).patterns.length);
       const found = await page.evaluate(inspectMockups, { selector: "main .pattern mockitdown-mockup" });
       problems.push(...found.map((p) => `${id}: ${p}`));
     }
@@ -186,21 +197,26 @@ for (let c = 0; c < CHUNKS; c++) {
 // snippet reproducing the example in the selected pack, with Copy; toggling never touches the mockup.
 const SNIPPET_KEYS = ["device", "chrome", "menubar", "app", "windowed"];
 const escapeAttr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-/** The snippet of C22, built here from the index entry and the pattern file, independently of the page. */
-function expectedSnippet(p, pack) {
+/** The snippet of C22, built here from the index entry and the pattern file, independently of the page.
+ * On a platform's entry it names the platform, and a device only when it is one of the platform's. */
+function expectedSnippet(p, pack, platform) {
   const text = readFileSync(new URL(`../../../shared/patterns/${p.file}`, import.meta.url), "utf8").replace(/\r?\n$/, "");
-  const attrs = [["pack", pack], ...SNIPPET_KEYS.filter((k) => p[k] !== undefined && p[k] !== null).map((k) => [k, p[k]])];
+  const keys = SNIPPET_KEYS.filter((k) => p[k] !== undefined && p[k] !== null
+    && (k !== "device" || !platform || platform.devices.includes(p[k])));
+  const attrs = [["pack", pack], ...(platform ? [["platform", platform.id]] : []), ...keys.map((k) => [k, p[k]])];
   return `<mockitdown-mockup${attrs.map(([k, v]) => ` ${k}="${escapeAttr(v)}"`).join("")}>\n`
     + `<script type="text/mockitdown">\n${text}\n</script>\n</mockitdown-mockup>`;
 }
 
-for (const pack of ["base", "swiftui"]) {
-  test(`TC-8: ${pack} — Show source on every example, with the reproducing snippet and Copy (C21–C26)`, async ({ page }) => {
+for (const entry of [{ pack: "base" }, { pack: "swiftui", platform: "ios" }, { pack: "swiftui", platform: "macos" }]) {
+  const { pack } = entry;
+  const { platform, patterns } = shownFor(entry);
+  test(`TC-8: ${entryName(entry)} — Show source on every example, with the reproducing snippet and Copy (C21–C26)`, async ({ page }) => {
     test.setTimeout(180_000);
-    const errors = await open(page, `#pack=${pack}&tab=examples`);
+    const errors = await open(page, `#pack=${pack}${platform ? `&platform=${platform.id}` : ""}&tab=examples`);
     const summary = await page.evaluate(() => window.packGallery.renderAll());
     expect(summary.errors).toEqual([]);
-    const ids = patternsFor(pack).map((p) => p.id);
+    const ids = patterns.map((p) => p.id);
     expect(summary.patterns).toEqual(ids);
     // Watch every example's mockup: a re-render replaces its shadow root's content (C25).
     await page.evaluate(() => {
@@ -221,7 +237,7 @@ for (const pack of ["base", "swiftui"]) {
       return { probe: m.__probe, left: r.left + scrollX, top: r.top + scrollY, width: r.width, height: r.height };
     }, id);
 
-    for (const p of patternsFor(pack)) {
+    for (const p of patterns) {
       const section = page.locator(`.pattern[data-pattern="${p.id}"]`);
       const button = section.getByRole("button", { name: /^(Show|Hide) source$/ });
       // 1. one Show source button, collapsed, controlling a hidden block (C21)
@@ -240,7 +256,7 @@ for (const pack of ["base", "swiftui"]) {
       await expect(button).toHaveAttribute("aria-expanded", "true");
       await expect(button).toHaveText("Hide source");
       await expect(block).toBeVisible();
-      const expected = expectedSnippet(p, pack);
+      const expected = expectedSnippet(p, pack, platform);
       expect(await block.locator("pre").textContent(), p.id).toBe(expected);
       expect(await page.evaluate((id) => window.packGallery.source(id), p.id), p.id).toBe(expected);
       for (const k of ["caption", "label", "appearance"]) expect(expected.includes(` ${k}=`)).toBe(false);

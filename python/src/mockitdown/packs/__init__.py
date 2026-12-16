@@ -14,8 +14,10 @@ element names, maps them onto roles with default attributes, and restyles the ro
     device              default device form: phone | tablet | desktop
     platforms           the platforms the pack is presented once for, in order, the first the default (R-PACK-047.C1):
                         id → {"name", "group" (the title of the group it is listed in), "devices" (forms of the pack,
-                        the platform's default first), "omits" (inherited elements it leaves out)}. A child pack does
-                        not inherit them. They decide what is presented, never how or whether an element renders
+                        the platform's default first), "omits" (inherited elements it leaves out),
+                        "sharedExamples" (false: the pack gallery does not offer the shared examples there,
+                        R-PACK-048.C6)}. A child pack does not inherit them. They decide what is presented,
+                        never how or whether an element renders
     chrome              device form → chrome kind (ios, ipados, macos, windows, android, browser, none)
     hidden              true for packs left out of listings (they still work when named)
     tokens              {"light": {name: value}, "dark": {name: value}} → --mkd-<name> CSS properties
@@ -109,6 +111,8 @@ class Platform:
     devices: tuple[str, ...] = ()
     #: Inherited elements it leaves out (R-PACK-047.C2).
     omits: tuple[str, ...] = ()
+    #: Whether the pack gallery offers the shared examples on it (R-PACK-048.C6).
+    shared_examples: bool = True
 
     @property
     def device(self) -> str | None:
@@ -239,7 +243,8 @@ def _element(name: str, raw: dict, where: str) -> ElementDef:
 def _platform(pid: str, raw: dict) -> Platform:
     return Platform(id=pid, name=str(raw.get("name", pid)), group=str(raw.get("group", "")),
                     devices=tuple(str(d) for d in raw.get("devices", ())),
-                    omits=tuple(str(n) for n in raw.get("omits", ())))
+                    omits=tuple(str(n) for n in raw.get("omits", ())),
+                    shared_examples=raw.get("sharedExamples", True) is not False)
 
 
 def _refuse_import(pack_id: str, css_file: Path) -> None:

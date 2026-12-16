@@ -8,11 +8,12 @@ import { test } from "node:test";
 import { REPO } from "./helpers.js";
 
 type Entry = Record<string, unknown>;
+type Platform = { id: string; devices: string[] };
 const builder = await import(new URL("../../pages/snippet.js", import.meta.url).href) as {
   PATTERN_ATTRIBUTES: string[];
-  patternAttributes(entry: Entry, pack: string): [string, string][];
+  patternAttributes(entry: Entry, pack: string, platform?: Platform | null): [string, string][];
   patternText(source: string): string;
-  snippet(entry: Entry, source: string, pack: string): string;
+  snippet(entry: Entry, source: string, pack: string, platform?: Platform | null): string;
 };
 const entry = await import("../../dist/mockitdown.js");
 
@@ -54,6 +55,17 @@ test("a pack-specific pattern: pack, device, menubar, app in C22 order; no galle
     assert.ok(!attrs.some(([a]) => a === k), `no ${k}`);
   }
   assert.equal(entry.scriptCode(script), builder.patternText(sourceOf(p)));
+});
+
+test("on a platform: platform after pack, and a device only where it is one of the platform's (C22, R-PACK-047.C7)", () => {
+  const ios = { id: "ios", devices: ["phone", "tablet"] };
+  const macos = { id: "macos", devices: ["desktop", "wide"] };
+  const attrs = (id: string, platform: Platform) => parse(builder.snippet(byId(id), sourceOf(byId(id)), "swiftui", platform)).attrs;
+  assert.deepEqual(attrs("swiftui-mac", macos),
+    [["pack", "swiftui"], ["platform", "macos"], ["device", "desktop"], ["menubar", "Transaction"], ["app", "Ledger"]]);
+  assert.deepEqual(attrs("mail-client", macos), [["pack", "swiftui"], ["platform", "macos"], ["device", "desktop"]]);
+  assert.deepEqual(attrs("mail-client", ios), [["pack", "swiftui"], ["platform", "ios"]], "the platform's default device");
+  assert.deepEqual(attrs("sign-in", ios), [["pack", "swiftui"], ["platform", "ios"]]);
 });
 
 test("the attribute order is pack, device, chrome, menubar, app, windowed whatever the entry's key order", () => {

@@ -125,18 +125,17 @@ test("TC-2.1: visionOS chrome draws the glass window of 1280 × 720 over a drawn
   }
 });
 
-test("TC-2.2: the gallery lists the visionOS examples after the watch's; they render without diagnostics or overflow in light and dark (C10)", async ({ page }) => {
+test("TC-2.2: the gallery lists the visionOS examples on the visionOS entry; they render without diagnostics or overflow in light and dark (C10)", async ({ page }) => {
   test.setTimeout(120_000);
   const ids = PATTERNS.filter((p) => p.packs?.includes("swiftui")).map((p) => p.id);
   const at = ids.indexOf("swiftui-vision-browser");
   expect(ids.slice(at, at + 2)).toEqual(["swiftui-vision-browser", "swiftui-vision-home"]);
   expect(ids.indexOf("swiftui-watch-workout")).toBeLessThan(at);
-  const errors = await open(page, "#pack=swiftui&tab=examples");
-  const summary = await renderPack(page, "swiftui");
+  const errors = await open(page, "#pack=swiftui&platform=visionos&tab=examples");
+  const summary = await renderPack(page, "swiftui", "visionos");
   expect(summary.errors).toEqual([]);
   const order = await page.evaluate(() => [...document.querySelectorAll(".pattern")].map((s) => s.dataset.pattern));
-  expect(order.indexOf("swiftui-vision-browser")).toBeGreaterThan(order.indexOf("swiftui-watch-workout"));
-  expect(order.indexOf("swiftui-vision-home")).toBe(order.indexOf("swiftui-vision-browser") + 1);
+  expect(order).toEqual(["swiftui-vision-browser", "swiftui-vision-home"]);
   const devices = await page.evaluate(() => ["swiftui-vision-browser", "swiftui-vision-home"].map((id) =>
     document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`).shadowRoot.querySelector(".mkd-frame").dataset.device));
   expect(devices).toEqual(["vision", "vision"]);

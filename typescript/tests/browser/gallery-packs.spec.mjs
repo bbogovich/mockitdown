@@ -4,34 +4,35 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { inspectMockups, mountMockups } from "./geometry.mjs";
-import { CHUNKS, INDEX, open, PACKS, patternsFor, REFERENCES, renderPack } from "./gallery-helpers.mjs";
+import { CHUNKS, ENTRIES, entryName, INDEX, open, PACKS, patternsFor, REFERENCES, renderPack, shownFor } from "./gallery-helpers.mjs";
 
-test("the side panel lists every pack in the Reference menu's groups and order (C1)", async ({ page }) => {
+test("the side panel lists every pack, or each platform of it, in the Reference menu's groups and order (C1)", async ({ page }) => {
   const errors = await open(page);
   const groups = await page.$$eval("#packs .group", (els) => els.map((g) => ({
     title: g.querySelector("h2").textContent.trim(),
-    packs: [...g.querySelectorAll("a[data-pack]")].map((a) => a.dataset.pack),
+    entries: [...g.querySelectorAll("a[data-pack]")].map((a) => [a.dataset.pack, a.dataset.platform ?? null]),
   })));
-  // A group only platforms of a pack name has no pack of its own here (R-PACK-047.C5).
-  expect(groups).toEqual(INDEX.groups.filter((g) => g.packs.length).map((g) => ({ title: g.title, packs: g.packs })));
+  expect(groups).toEqual(INDEX.groups.map((g) => ({ title: g.title, entries: g.entries.map((e) => [e.pack, e.platform ?? null]) })));
+  expect(groups.map((g) => g.title)).toContain("Watch, TV and headset");
   await expect(page.locator("main")).toBeVisible();
   expect(errors).toEqual([]);
 });
 
-// TC-1 (C2, C3, V1): every pack, every element sample and every pattern, without an error.
+// TC-1 (C2, C3, V1): every entry of every pack, every element sample and every pattern, without an error.
 for (let c = 0; c < CHUNKS; c++) {
-  const chunk = PACKS.filter((_, i) => i % CHUNKS === c);
-  test(`TC-1: packs ${chunk[0]}… render every element and pattern without an error (${c + 1}/${CHUNKS})`, async ({ page }) => {
+  const chunk = ENTRIES.filter((_, i) => i % CHUNKS === c);
+  test(`TC-1: packs ${entryName(chunk[0])}… render every element and pattern without an error (${c + 1}/${CHUNKS})`, async ({ page }) => {
     test.setTimeout(240_000);
     const errors = await open(page);
-    for (const id of chunk) {
-      const reference = JSON.parse(readFileSync(new URL(`../../../shared/reference/${id}.json`, import.meta.url), "utf8"));
-      const summary = await renderPack(page, id);
-      expect(summary.pack, id).toBe(id);
-      expect(summary.elements, id).toEqual(reference.elements.map((e) => e.name));
-      const expected = reference.elements.length + reference.elements.filter((e) => e.variants_sample).length + patternsFor(id).length;
+    for (const entry of chunk) {
+      const id = entryName(entry);
+      const { elements, patterns } = shownFor(entry);
+      const summary = await renderPack(page, entry.pack, entry.platform);
+      expect([summary.pack, summary.platform], id).toEqual([entry.pack, entry.platform ?? null]);
+      expect(summary.elements, id).toEqual(elements.map((e) => e.name));
+      const expected = elements.length + elements.filter((e) => e.variants_sample).length + patterns.length;
       expect(summary.mockups, id).toBe(expected);
-      expect(summary.patterns, id).toEqual(patternsFor(id).map((p) => p.id));
+      expect(summary.patterns, id).toEqual(patterns.map((p) => p.id));
       expect(summary.empty, `${id}: mockups without rendered content`).toEqual([]);
       expect(summary.errors, `${id}: error diagnostics`).toEqual([]);
     }
@@ -162,17 +163,19 @@ test("TC-11: #pack=lcars opens a hidden pack the side panel does not list (C32)"
 // TC-4 (C13, C15) and R-REND-013 TC-1: after renderAll(), every element card's sample and variants are
 // seen whole — fit frames as wide as their content, wide cards scrolling, no intersecting row children
 // or variant cells, presentation surfaces at full size — and the rows hold again inside a 320-point
-// phone frame.
+// phone frame, checked once per pack: the frame is the pack's, not a platform's.
 for (let c = 0; c < CHUNKS; c++) {
-  const chunk = PACKS.filter((_, i) => i % CHUNKS === c);
-  test(`TC-4: packs ${chunk[0]}… show every element sample and variant whole (${c + 1}/${CHUNKS})`, async ({ page }) => {
+  const chunk = ENTRIES.filter((_, i) => i % CHUNKS === c);
+  test(`TC-4: packs ${entryName(chunk[0])}… show every element sample and variant whole (${c + 1}/${CHUNKS})`, async ({ page }) => {
     test.setTimeout(300_000);
     const errors = await open(page);
-    for (const id of chunk) {
-      await renderPack(page, id);
-      expect(await page.locator("main .element mockitdown-mockup").count(), id).toBeGreaterThan(REFERENCES[id].elements.length - 1);
+    for (const entry of chunk) {
+      const id = entry.pack;
+      await renderPack(page, id, entry.platform);
+      expect(await page.locator("main .element mockitdown-mockup").count(), entryName(entry)).toBeGreaterThanOrEqual(shownFor(entry).elements.length);
       const problems = await page.evaluate(inspectMockups, { selector: "main .element mockitdown-mockup" });
-      expect(problems, `${id}: geometry at fit`).toEqual([]);
+      expect(problems, `${entryName(entry)}: geometry at fit`).toEqual([]);
+      if (entry.platform && entry !== ENTRIES.find((e) => e.pack === id)) continue;
       const mockups = REFERENCES[id].elements.flatMap((e) => [
         { code: e.sample, label: `${id} ${e.name} (phone)`, attrs: { pack: id, device: "phone", width: "320", height: "640", caption: "false" } },
         ...(e.variants_sample ? [{ code: e.variants_sample, label: `${id} ${e.name} variants (phone)`,

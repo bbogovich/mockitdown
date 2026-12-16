@@ -338,18 +338,16 @@ test("TC-2.1: watchOS chrome draws the time and the title under it inside the 20
   }
 });
 
-test("TC-2.2: the gallery lists the watch examples after the present ones; they render without diagnostics or overflow in light and dark (C10)", async ({ page }) => {
+test("TC-2.2: the gallery lists the watch examples on the watchOS entry; they render without diagnostics or overflow in light and dark (C10)", async ({ page }) => {
   test.setTimeout(120_000);
   const ids = PATTERNS.filter((p) => p.packs?.includes("swiftui")).map((p) => p.id);
   const first = ids.indexOf("swiftui-watch-face");
   expect(ids.slice(first, first + 2)).toEqual(["swiftui-watch-face", "swiftui-watch-workout"]);
-  const errors = await open(page, "#pack=swiftui&tab=examples");
-  const summary = await renderPack(page, "swiftui");
+  const errors = await open(page, "#pack=swiftui&platform=watchos&tab=examples");
+  const summary = await renderPack(page, "swiftui", "watchos");
   expect(summary.errors).toEqual([]);
   const order = await page.evaluate(() => [...document.querySelectorAll(".pattern")].map((s) => s.dataset.pattern));
-  const at = order.indexOf("swiftui-watch-face");
-  expect(order.slice(at, at + 2)).toEqual(["swiftui-watch-face", "swiftui-watch-workout"]);
-  expect(order.indexOf("swiftui-ipad-desktop")).toBeLessThan(at);
+  expect(order.slice(0, 2)).toEqual(["swiftui-watch-face", "swiftui-watch-workout"]);
   const devices = await page.evaluate(() => ["swiftui-watch-face", "swiftui-watch-workout"].map((id) =>
     document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`).shadowRoot.querySelector(".mkd-frame").dataset.device));
   expect(devices).toEqual(["watch", "watch"]);

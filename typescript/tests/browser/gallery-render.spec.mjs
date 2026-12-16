@@ -3,7 +3,7 @@
 // Geometry of presentations, message bubbles, shapes, charts and SwiftUI containers (R-DEV-008, R-REND-013, R-REND-014, R-PACK-013, R-PACK-015).
 import { expect, test } from "@playwright/test";
 import { inspectGroupedStacks, inspectMockups, inspectPlacedShapes, inspectShapes, mountMockups } from "./geometry.mjs";
-import { open, PACKS, patternsFor, REFERENCES, renderPack } from "./gallery-helpers.mjs";
+import { entryName, open, PACKS, REFERENCES, renderPack, shownFor } from "./gallery-helpers.mjs";
 
 const PRESENTING = ["Alert", "Dialog", "Sheet", "Popover", "Toast", "Tooltip", "ConfirmationDialog"];
 
@@ -340,21 +340,24 @@ test("R-PACK-015 TC-1/TC-2: SwiftUI presentations and navigation containers at f
 test("TC-11: element cards render at fit, examples with their index entry's device and chrome (C9)", async ({ page }) => {
   test.setTimeout(120_000);
   const errors = await open(page);
-  for (const id of ["base", "swiftui", "win95"]) {
-    const summary = await renderPack(page, id);
+  for (const entry of [{ pack: "base" }, { pack: "swiftui", platform: "ios" }, { pack: "swiftui", platform: "macos" }, { pack: "win95" }]) {
+    const id = entryName(entry);
+    const { platform, elements, patterns: entries } = shownFor(entry);
+    const summary = await renderPack(page, entry.pack, entry.platform);
     expect(summary.errors, id).toEqual([]);
     const cards = await page.$$eval("main .element mockitdown-mockup", (els) => els.map((m) => ({
       label: m.dataset.label, device: m.getAttribute("device") })));
-    const expected = REFERENCES[id].elements.length + REFERENCES[id].elements.filter((e) => e.variants_sample).length;
+    const expected = elements.length + elements.filter((e) => e.variants_sample).length;
     expect(cards.length, id).toBe(expected);
     for (const c of cards) expect(c.device, `${id} ${c.label}`).toBe("fit");
     const examples = await page.$$eval("main .pattern mockitdown-mockup", (els) => els.map((m) => ({
       pattern: m.closest(".pattern").dataset.pattern,
       device: m.getAttribute("device"), chrome: m.getAttribute("chrome") })));
-    const entries = patternsFor(id);
     expect(examples.map((e) => e.pattern), id).toEqual(entries.map((p) => p.id));
     for (const [i, p] of entries.entries()) {
-      expect(examples[i].device, `${id} ${p.id} device`).toBe(p.device ?? null);
+      // a device the platform does not have is left to its default (R-PACK-047.C7)
+      const device = platform && !platform.devices.includes(p.device) ? null : p.device ?? null;
+      expect(examples[i].device, `${id} ${p.id} device`).toBe(device);
       expect(examples[i].chrome, `${id} ${p.id} chrome`).toBe(p.chrome ?? null);
     }
   }

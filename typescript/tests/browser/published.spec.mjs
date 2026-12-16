@@ -24,7 +24,7 @@ function watch(page, root = GALLERY) {
   return seen;
 }
 
-test("TC-9 steps 1-3: /gallery/ opens the home page, its gallery link the gallery; base and swiftui render; every request is under /gallery/", async ({ page }) => {
+test("TC-9 steps 1-3: /gallery/ opens the home page, its gallery link the gallery; base and swiftui for iOS and macOS render; every request is under /gallery/", async ({ page }) => {
   test.setTimeout(240_000);
   const seen = watch(page);
   await page.goto(GALLERY.href);
@@ -32,12 +32,12 @@ test("TC-9 steps 1-3: /gallery/ opens the home page, its gallery link the galler
   await page.locator('main a[href="packs.html"]').first().click();
   await page.waitForURL(new URL("pages/packs.html", GALLERY).href + "**");
   await page.waitForFunction(() => window.packGallery?.state === "ready");
-  for (const pack of ["base", "swiftui"]) {
-    const summary = await page.evaluate(async (id) => {
-      await window.packGallery.select(id);
+  for (const [pack, platform] of [["base", null], ["swiftui", "ios"], ["swiftui", "macos"]]) {
+    const summary = await page.evaluate(async ([id, on]) => {
+      await window.packGallery.select(id, on);
       return window.packGallery.renderAll();
-    }, pack);
-    expect(summary.pack).toBe(pack);
+    }, [pack, platform]);
+    expect([summary.pack, summary.platform]).toEqual([pack, platform]);
     expect(summary.mockups, `${pack}: mockups`).toBeGreaterThan(0);
     expect(summary.patterns.length, `${pack}: patterns`).toBeGreaterThan(0);
     expect(summary.empty, `${pack}: mockups without rendered content`).toEqual([]);

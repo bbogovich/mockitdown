@@ -111,7 +111,8 @@
    "group": "Watch, TV and headset",
    "devices": [
     "watch"
-   ]
+   ],
+   "shared_examples": false
   },
   {
    "id": "visionos",
@@ -119,7 +120,8 @@
    "group": "Watch, TV and headset",
    "devices": [
     "vision"
-   ]
+   ],
+   "shared_examples": false
   },
   {
    "id": "tvos",
@@ -127,7 +129,8 @@
    "group": "Watch, TV and headset",
    "devices": [
     "tv"
-   ]
+   ],
+   "shared_examples": false
   }
  ],
  "elements": [
