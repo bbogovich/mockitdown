@@ -1,6 +1,6 @@
 ---
 title: Build and publish
-impl_version: 0.3.205
+impl_version: 0.3.206
 status: draft
 updated: 2026-12-16
 page_id: IMPL.BUILD
@@ -216,14 +216,18 @@ deployed. The same check locally, after building both sites and the package:
 P=$(mktemp -d)/public; mkdir -p "$P/demos"
 cp -R ../mockitdown.docs/site/. "$P/"; cp -R python/examples/site/site/. "$P/demos/"
 (cd typescript && node scripts/assemble-gallery.mjs "$P/gallery" && node scripts/assemble-gallery.mjs --designer "$P/designer")
-python3 -m http.server 8174 --bind 127.0.0.1 --directory "$P" &
+python3 -c "import runpy, socketserver; socketserver.TCPServer.request_queue_size = 128; runpy.run_module('http.server', run_name='__main__')" \
+  8174 --bind 127.0.0.1 --directory "$P" & server=$!
+sleep 1
 (cd typescript && GALLERY_URL=http://127.0.0.1:8174/gallery/ npx playwright test -c playwright.published.config.mjs)
+kill $server
 ```
 
-On macOS, `python3 -m http.server` (3.9 and 3.14 alike) resets some of the gallery's many parallel requests
-(`ERR_CONNECTION_RESET`, "The gallery cannot load: Failed to fetch"), so the gallery and designer tests fail there while
-they pass on Linux in CI and against a static server that accepts parallel connections (a ten-line `node:http` server
-passed all four tests in 3.5 s); use one of those locally.
+The server is Python's own `http.server` with a longer queue of waiting connections. By default Python lets 5
+connections wait (`socketserver.TCPServer.request_queue_size`), and the gallery opens many at once. On macOS the plain
+`python3 -m http.server` then loses some of them: the check hangs or stops with `ERR_CONNECTION_RESET` ("The gallery
+cannot load: Failed to fetch") in most runs. With 128 (the most macOS allows by default, `kern.ipc.somaxconn`) it passes.
+On Linux, in CI, the plain server has been enough.
 
 The regular browser suite (`npm test`) ignores `published.spec.mjs`; the published config has no
 `webServer`, it needs `GALLERY_URL`.
@@ -270,6 +274,24 @@ and pull request: a `python` job (the role catalogue fixture against the `docs` 
 (Node 22, `npm ci`, Playwright's Chromium, `npm test`) — R-WEB-005.C3, C5. It publishes nothing; see
 [Web development](architecture/web-dev.md#ci).
 
+## Action versions
+
+GitHub retires the Node version an action runs on and then warns in every run that uses it. The four workflows use
+versions that run on Node 24, and `project-texts.test.ts` (IT-111) fails on an older one or on an action it does not know:
+
+| Action | Version | Used by |
+|---|---|---|
+| `actions/checkout` | v7 | all four |
+| `actions/setup-python` | v7 | `ci.yml`, `pages.yml`, `release.yml` |
+| `actions/setup-node` | v7 | `ci.yml`, `pages.yml`, `release-ts.yml` |
+| `actions/upload-artifact` | v7 | `ci.yml` (the Playwright report of a failed run), `release.yml` |
+| `actions/download-artifact` | v8 | `release.yml`; fails when the archive's hash differs from the uploaded one |
+| `actions/upload-pages-artifact` | v5 | `pages.yml`; leaves out files whose name starts with a dot (the sites have none) |
+| `actions/deploy-pages` | v5 | `pages.yml` |
+
+`pypa/gh-action-pypi-publish` follows its `release/v1` branch. The Node version the workflows install for the project
+itself (22) is a separate setting.
+
 
 ---
 
@@ -300,3 +322,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.191 | 2026-12-15 | The Reference menu's entry per platform and the group "Watch, TV and headset" (R-PACK-047.C6, #193) |
 | 0.3.195 | 2026-12-15 | The User guide's menu: an entry per platform of a pack and the group "Watch, TV and headset" (R-PACK-048.C7, #197) |
 | 0.3.205 | 2026-12-16 | Audit: the build-and-run steps followed in a fresh clone (Python 3.14, 1660 tests, 3 skipped without `ZENSICAL`; `npm test` 3335 unit and 525 browser tests passed; example site built; the published-site check passes against a Node static server, not against `python3 -m http.server`); `icons/LICENSE.md` in the package data, `gen_role_catalogue.py --check`, `gen_catalogue.py` |
+| 0.3.206 | 2026-12-16 | The local published-site check passes on macOS (a longer connection queue for `http.server`); the action versions of the four workflows, all on Node 24 (#219) |

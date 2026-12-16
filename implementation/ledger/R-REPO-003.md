@@ -3,8 +3,8 @@ requirement: R-REPO-003
 title: The Python variant after the move
 status: implemented
 version: 0.26.15
-date: 2026-12-15
-issue: 195
+date: 2026-12-16
+issue: 219
 ---
 
 # R-REPO-003 — The Python variant after the move
@@ -13,6 +13,7 @@ issue: 195
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.15 | 2026-12-16 | implemented | #219 | C4: the release and Pages workflows (and ci.yml, release-ts.yml) use action versions that run on Node 24; project-texts.test.ts keeps them there (IT-111); the READMEs say what is built and python/README.md's install-from-GitHub command names the python subdirectory (#219) | [Build and publish](../narrative/build-publish.md), [Testing](../narrative/testing.md) |
 | 0.26.15 | 2026-12-15 | implemented | #195 | C6: a platform's version in shared/reference/<pack>.json and in the generated Reference pages and index (gen_reference.py) (#195) | [Packs](../narrative/architecture/packs.md) |
 | 0.26.14 | 2026-12-15 | implemented | #194 | C6: shared_examples false on a platform of shared/reference/<pack>.json where the shared examples are not offered (#194) | [The pack gallery](../narrative/architecture/gallery.md), [Packs](../narrative/architecture/packs.md) |
 | 0.17.3 | 2026-11-28 | implemented | #107 | at the corrected version 0.17.3 (#107) | [Packs](../narrative/architecture/packs.md) |
