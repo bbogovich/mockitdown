@@ -180,6 +180,11 @@ that fills its stack, and the stack's alignment then says where it stands, as in
 less than "1,284" takes in title size; four on the admin console's screen leave 99 pixels in Windows 95, less than
 "$128.4k" takes at the base pack's 26 pixels in a reader's fallback font.
 
+**Three figures in a phone's row (C47, C49).** Every pack meets the same narrow cards, and at their own sizes of 26 to 32
+pixels "1,284" ended up to 6 pixels past its card for a Linux reader (#220). A figure cannot wrap and must not be shortened,
+and one card a row would fill the phone with three numbers, so the figure is drawn smaller, with room to spare in the widest
+usual letters. The twentieth lets the old systems whose "phone" is a whole wide screen keep their large figures.
+
 **GNOME (C41).** The examples follow GNOME 48 and 49, which the pack's controls imitate. GNOME has no desktop icons and no
 taskbar: a session starts in the Activities overview, so that is the full desktop, with the file manager's window on the
 first workspace and the dash below; outside it only the top bar and the windows are left, which the example with running

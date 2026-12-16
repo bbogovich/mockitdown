@@ -156,7 +156,7 @@ R-PACK-004 | requirements | active | 0.26.13 r4 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.26.7 r2 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.26.7 r2 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.26.26 r4 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.26.26 r61 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.26.27 r62 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.26.22 r4 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
@@ -234,7 +234,7 @@ R-WEB-001 | requirements | active | 0.26.18 r12 | WEB.1 | TypeScript package and
 R-WEB-002 | requirements | active | 0.26.18 r13 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.26.18 r9 | WEB.2 | Development server
 R-WEB-004 | requirements | active | 0.26.19 r24 | WEB.2 | Pack gallery test page
-R-WEB-005 | requirements | active | 0.26.18 r11 | WEB.2 | Web test suites
+R-WEB-005 | requirements | active | 0.26.27 r13 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.23.3 r4 | WEB.1 | TypeScript release builds on GitHub
 R-WEB-008 | requirements | active | 0.23.11 r5 | WEB.2 | Designer demo and help pages

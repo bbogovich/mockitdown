@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.27 | 2026-12-16 | `PACK.1`, `WEB.2` | as built (#220): three key figures in a phone's row fit in any reader's letters |
 | 0.26.26 | 2026-12-16 | `ARCH.1`, `ARCH.2`, `PACK.1`, `PACK.5` | audit #218: swiftui's six systems and later examples in R-PACK-008, the markup contract and partials in R-PACK-007, the designer's pack choice in R-PACK-047, swiftui-mac-controls and the watch and windows role families in A-PACK-2 and A-REND-1; suspects settled |
 | 0.26.25 | 2026-12-16 | `PACK.1`, `PACK.5`, `REND.2` | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
 | 0.26.24 | 2026-12-16 | `PACK.1` | as built (#201): text of every element sample and example of android and flutter at AA but for Cupertino and the home screen's wallpaper, grey disabled buttons, the current page in vuetify |

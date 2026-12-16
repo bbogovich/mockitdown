@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.26.24
+version: 0.26.27
 date: 2026-12-16
-issue: 201
+issue: 220
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 201
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.27 | 2026-12-16 | implemented | #220 | C47, C49: --mkd-stat-narrow in base and data-columns on a grid size three key figures in a phone's row at 20px in every pack that draws them larger; win31's figures 20px; mantine's steps smaller on a phone; IT-101 (#220) | [Packs: the system shells and the shared examples](../narrative/architecture/packs-systems.md), [Testing](../narrative/testing.md) |
 | 0.26.24 | 2026-12-16 | implemented | #201 | C44, C48: ink-<hue>, on-chart-n and on-callout tokens of android with a rule for text in named colours, chart labels and callouts; AppIcon, AtAGlance and CarouselItem white only over a picture or wallpaper; disabled buttons grey; flutter's own ink-purple, on-chart-1 and on-chart-4; vuetify's current page in fg; IT-100 (#201) | [Packs](../narrative/architecture/packs.md), [Flutter — `shared/packs/flutter/`](../narrative/architecture/flutter.md), [Testing](../narrative/testing.md) |
 | 0.26.22 | 2026-12-16 | implemented | #200 | C47: no content past its card or screen in admin-console, data-table and dashboard; compact variants, the badge beside a word, the scroll view under the home indicator, smaller figures (#200) | [Packs](../narrative/architecture/packs.md), [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.26.2 | 2026-12-15 | implemented | #183 | C46: a stat's value in title 2's size on a swiftui phone and at 20 pixels in win95; IT-101 (#183) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

@@ -9,6 +9,10 @@ No pack bundles its font, so a mockup is drawn in the reader's own. On the CI ru
 DejaVu Sans, about a tenth wider than the fonts of macOS and Windows; four tests that passed on a Mac failed there
 (#158). C7's second run finds such a fault before it is pushed.
 
+The tests over every pack first only set the machine's own letters .06em apart. On a Mac that is still narrower than DejaVu
+Sans without any spacing, so a figure past its card passed there and failed on the runner, where the same spacing came on top
+of the wider letters (#220). They now use the wide letters too, and keep the spacing as a margin.
+
 Re-checked at 0.10.3 together with the items it cites or is cited by (specification audit, #51): the citations are still accurate and no obligation changed.
 
 **Re-checked at specification 0.10.7.** Its prerequisites were re-checked after the renderer split (#48, #49) and the gallery spec split (#50) without any change to an obligation; neither is this item changed.

@@ -2,8 +2,8 @@
 id: R-PACK-008
 title: Shipped packs
 status: active
-version: 0.26.26
-rev: 61
+version: 0.26.27
+rev: 62
 page: PACK.1
 slot: reqs
 order: 8
@@ -11,7 +11,7 @@ source: [SRC-2, SRC-4, SRC-5, SRC-6, SRC-7, SRC-18, SRC-22, SRC-23, SRC-26, SRC-
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 decisions: [ADR-13, ADR-16, ADR-25, ADR-26]
-hash: 81e5b1151b17
+hash: 95f9bf76f1a8
 refs: [ADR-16, ADR-25, F-14, R-DEV-011, R-PACK-009, R-PACK-010, R-PACK-019, R-PACK-022, R-PACK-023, R-PACK-024, R-PACK-025, R-PACK-026, R-PACK-027, R-PACK-028, R-PACK-029, R-PACK-031, R-PACK-032, R-PACK-033, R-PACK-036, R-PACK-037, R-PACK-038, R-PACK-039, R-PACK-040, R-PACK-041, R-PACK-042, R-PACK-043, R-PACK-044, R-PACK-045, R-PACK-046, R-PACK-048, R-WEB-004, R-WEB-005]
 pins: [specification@0.26.7]
 ---
@@ -64,4 +64,5 @@ C45: In every shipped pack that shows them, light and dark, the shared examples 
 C46: `swiftui` and `win95` MUST keep the figures of the shared examples `dashboard` and `admin-console` (the label, value and change of each `Stat`) inside their card's padding, also in a Linux reader's wider letters (R-WEB-005.C7): in `swiftui` a `Stat`'s value on a `phone` MUST be in title 2's size (22 points), and in `win95` a `Stat`'s value MUST be 20 pixels.
 C47: In every shipped pack that shows them, the shared examples `admin-console`, `data-table` and `dashboard` MUST keep their content inside its card and on the screen, also in a Linux reader's wider letters (R-WEB-005.C7), without hiding a text a reader needs or shortening a figure: `admin-console` at its desktop and at `tablet`, `data-table` at `phone`, at the pack's own device and at `desktop`, `dashboard` at `phone`, where a scroll view may go on past the screen's bottom. To that end a table on a `phone` MUST show fewer columns (R-PACK-009.C4) and never a cut one; the packs whose screen is too small for the full example (`xerox-alto`, `lisa`, `visi-on`, `mac-classic`, `gem`, `win1`, `geos`, `win2`, `amiga`, `gsos`, `nextstep`, `riscos`, `macos9` and `aqua` for `admin-console`; `lisa`, `mac-classic`, `win1` and `win2` for `data-table`) MUST show a compact variant of it (R-PACK-031.C6), named `<example>-compact`; a badge on a button whose icon is drawn as its word MUST stand beside the word; a scroll view that ends an iPhone or iPad screen MUST go on under the home indicator; and in `swiftui` a list inside a card MUST have no backdrop of its own.
 C48: The `vuetify` pack MUST draw the number of the current page of a `Pagination` in its text colour on that page's ground, at 4.5:1 or more, light and dark.
+C49: On a `phone`, the value of a `Stat` in a row of three or more (in a horizontal stack, or in a grid whose mockup fixes three or more columns) MUST be no larger than 24 pixels or a twentieth of the screen's width, whichever is more; a pack that draws it larger elsewhere MUST take 20 pixels or that twentieth, whichever is more. One or two beside each other, and every other device, MUST keep the pack's own size, which in `win31` MUST be 20 pixels, as in `win95` (C46).
 V1: `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14).

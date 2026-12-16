@@ -325,6 +325,10 @@ No pack bundles its font, so a mockup is drawn in the reader's own. On the CI ru
 DejaVu Sans, about a tenth wider than the fonts of macOS and Windows; four tests that passed on a Mac failed there
 (#158). C7's second run finds such a fault before it is pushed.
 
+The tests over every pack first only set the machine's own letters .06em apart. On a Mac that is still narrower than DejaVu
+Sans without any spacing, so a figure past its card passed there and failed on the runner, where the same spacing came on top
+of the wider letters (#220). They now use the wide letters too, and keep the spacing as a margin.
+
 Re-checked at 0.10.3 together with the items it cites or is cited by (specification audit, #51): the citations are still accurate and no obligation changed.
 
 **Re-checked at specification 0.10.7.** Its prerequisites were re-checked after the renderer split (#48, #49) and the gallery spec split (#50) without any change to an obligation; neither is this item changed.
@@ -353,6 +357,12 @@ Calendar's icon lies 1.9 pixels right of the hotseat's, and the last text of Kat
 R-PACK-014.C15 and R-PACK-028.C7 and C8 the buttons of the iPad's Servings stepper end 6 pixels past their card's edge, the
 input-panel button of Pocket Word 15 pixels past the command bar, and the second button of `sign-in` 25 pixels past its column.
 
+The tests over every pack, "TC-2: … (R-PACK-008 C45 to C47)" of `shared-examples.spec.mjs` for `calendar`, `list-detail`,
+`wizard`, `admin-console`, `data-table` and `dashboard`, draw each example a second time with `allWide` and `window.widen` of
+`wide-fonts.mjs`: every family in those letters but a stack that ends in a fixed-width or serif one, and .06em between the
+letters. Without the rules of R-PACK-008.C49 this run fails on macOS as it did on Linux: "1,284" of `dashboard` ends up to 6
+pixels past its card in twelve packs, among them `carbon`, `gtk`, `android`, `flutter`, `slds` and `atlassian`.
+
 **R-WEB-005.TC-3 — Test commands**
 
 Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
@@ -377,7 +387,7 @@ Manual: a push shows the Python and the TypeScript jobs in the CI workflow run.
 | C4 | `npm test` MUST run the browser tests in the `chromium` project only, so that it needs no other browser installed. |
 | C5 | The CI workflow MUST run the TypeScript suite on Node 22 with the Chromium of Playwright, and the Python suite with Zensical installed so that the example site's real build runs. |
 | C6 | The browser tests MUST include a smoke test that loads a test page, loads the shared assets as a browser host does, renders a mockup through the core and fails on any failed request, page error or error diagnostic. |
-| C7 | The browser tests that measure the pack's own examples of `android`, `kde-plasma`, `win95` and `atlassian` (R-PACK-008.C26, C40, C42, R-PACK-035.C10), the running applications of `wince` with the shared `sign-in` (R-PACK-028.C7, C8, C11) and the cards of `swiftui`'s iPad and iPhone examples (R-PACK-014.C15, C16) MUST also run in wider letters, which show on any machine what a Linux reader sees: the family the pack names first drawn in DejaVu Sans, which Chromium takes for `system-ui` on the CI runner, or in Verdana, nearly as wide, where DejaVu Sans is not installed. The run MUST be skipped, not passed, where neither font is installed. |
+| C7 | The browser tests that measure the pack's own examples of `android`, `kde-plasma`, `win95` and `atlassian` (R-PACK-008.C26, C40, C42, R-PACK-035.C10), the running applications of `wince` with the shared `sign-in` (R-PACK-028.C7, C8, C11) and the cards of `swiftui`'s iPad and iPhone examples (R-PACK-014.C15, C16) MUST also run in wider letters, and so MUST those that measure the shared examples in every pack where a width depends on the text (R-PACK-008.C45 to C47); wider letters show on any machine what a Linux reader sees: the family the pack names first, or in a test over every pack each family but the fixed-width and serif ones, drawn in DejaVu Sans, which Chromium takes for `system-ui` on the CI runner, or in Verdana, nearly as wide, where DejaVu Sans is not installed. Spacing the machine's own letters MUST NOT stand in for them. The run MUST be skipped, not passed, where neither font is installed. |
 | V1 | `npm test` from a clean checkout after `npm ci` and `npx playwright install chromium` passes. |
 
 ---

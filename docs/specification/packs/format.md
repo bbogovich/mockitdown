@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.26.26
+spec_version: 0.26.27
 status: draft
 updated: 2026-12-16
 page_id: PACK.1
@@ -444,6 +444,11 @@ that fills its stack, and the stack's alignment then says where it stands, as in
 **The figures of `swiftui` and `win95` (C46).** Three cards beside each other on an iPhone leave 73 points for a value,
 less than "1,284" takes in title size; four on the admin console's screen leave 99 pixels in Windows 95, less than
 "$128.4k" takes at the base pack's 26 pixels in a reader's fallback font.
+
+**Three figures in a phone's row (C47, C49).** Every pack meets the same narrow cards, and at their own sizes of 26 to 32
+pixels "1,284" ended up to 6 pixels past its card for a Linux reader (#220). A figure cannot wrap and must not be shortened,
+and one card a row would fill the phone with three numbers, so the figure is drawn smaller, with room to spare in the widest
+usual letters. The twentieth lets the old systems whose "phone" is a whole wide screen keep their large figures.
 
 **GNOME (C41).** The examples follow GNOME 48 and 49, which the pack's controls imitate. GNOME has no desktop icons and no
 taskbar: a session starts in the Activities overview, so that is the full desktop, with the file manager's window on the
@@ -974,9 +979,13 @@ Automated, grown by each pack issue that builds a system's examples:
 
 26. The content of `admin-console`, `data-table` and `dashboard` (C47): the test "keep their content in its card and on
    the screen" of `typescript/tests/browser/shared-examples.spec.mjs`, in four parts over every pack showing the
-   examples, normal and in wider letters: no text, control or table reaches past its card or the screen or is cut or
+   examples, normal and in wider letters (R-WEB-005.C7, with .06em between them as a margin): no text, control or table reaches past its card or the screen or is cut or
    shortened, and the texts a reader needs are shown. "in swiftui a scroll view goes on under the home indicator and a
    list in a card has no backdrop": `dashboard` and, light and dark, `wizard` on an iPhone.
+
+   "three key figures beside each other on a phone are drawn smaller, two or a figure on a wider screen are not" (C49):
+   in `base`, `gtk` and `carbon`, three `Stat`s in an `HStack` and in a `Grid` of three columns, given as a number and as a
+   list, at 20 pixels on a phone and at the pack's size at `desktop`; two, two columns and a `VStack` at the pack's size.
 
 27. `vuetify` (C48): `typescript/tests/browser/web-packs.spec.mjs`, "the current page of vuetify's pagination reads on its
    ground": light and dark, the current page's number in the text colour at 4.5:1 or more on its ground.
@@ -1088,6 +1097,7 @@ screenshots and the KDE logo of Wikimedia Commons, and the screenshot of KMail o
 | C46 | `swiftui` and `win95` MUST keep the figures of the shared examples `dashboard` and `admin-console` (the label, value and change of each `Stat`) inside their card's padding, also in a Linux reader's wider letters (R-WEB-005.C7): in `swiftui` a `Stat`'s value on a `phone` MUST be in title 2's size (22 points), and in `win95` a `Stat`'s value MUST be 20 pixels. |
 | C47 | In every shipped pack that shows them, the shared examples `admin-console`, `data-table` and `dashboard` MUST keep their content inside its card and on the screen, also in a Linux reader's wider letters (R-WEB-005.C7), without hiding a text a reader needs or shortening a figure: `admin-console` at its desktop and at `tablet`, `data-table` at `phone`, at the pack's own device and at `desktop`, `dashboard` at `phone`, where a scroll view may go on past the screen's bottom. To that end a table on a `phone` MUST show fewer columns (R-PACK-009.C4) and never a cut one; the packs whose screen is too small for the full example (`xerox-alto`, `lisa`, `visi-on`, `mac-classic`, `gem`, `win1`, `geos`, `win2`, `amiga`, `gsos`, `nextstep`, `riscos`, `macos9` and `aqua` for `admin-console`; `lisa`, `mac-classic`, `win1` and `win2` for `data-table`) MUST show a compact variant of it (R-PACK-031.C6), named `<example>-compact`; a badge on a button whose icon is drawn as its word MUST stand beside the word; a scroll view that ends an iPhone or iPad screen MUST go on under the home indicator; and in `swiftui` a list inside a card MUST have no backdrop of its own. |
 | C48 | The `vuetify` pack MUST draw the number of the current page of a `Pagination` in its text colour on that page's ground, at 4.5:1 or more, light and dark. |
+| C49 | On a `phone`, the value of a `Stat` in a row of three or more (in a horizontal stack, or in a grid whose mockup fixes three or more columns) MUST be no larger than 24 pixels or a twentieth of the screen's width, whichever is more; a pack that draws it larger elsewhere MUST take 20 pixels or that twentieth, whichever is more. One or two beside each other, and every other device, MUST keep the pack's own size, which in `win31` MUST be 20 pixels, as in `win95` (C46). |
 | V1 | `mockitdown packs` lists the framework and retro identifiers but not the hidden ones; the example site has one page per framework and retro pack, the retro pages listed in chronological order, and one hidden page per easter egg (F-14). |
 
 ---
@@ -1660,6 +1670,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.27 | 2026-12-16 | as built (#220): three key figures in a phone's row are drawn smaller in every pack, and the tests over every pack use a Linux reader's letters |
 | 0.26.26 | 2026-12-16 | audit #218: as built — swiftui's six systems and later examples (R-PACK-008.C1, C39), the markup contract and partials (R-PACK-007.C1-C3), designer choice written <pack>/<platform> (R-PACK-047.C9), swiftui-mac-controls and role families watch and windows (A-PACK-2, A-REND-1); R-PACK-008 move recorded as not safe |
 | 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
 | 0.26.24 | 2026-12-16 | as built (#201): text of every element sample at AA, inks for named colours, label colours on charts and callouts, grey disabled buttons in android and flutter; the current page in vuetify; as built (#201): the white clock and date over the home screen's wallpaper named as the exception to AA |
@@ -1753,6 +1764,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.24 | 2026-12-16 | as built (#201): text of every element sample at AA, inks for named colours, label colours on charts and callouts, grey disabled buttons in android and flutter; the current page in vuetify; as built (#201): the white clock and date over the home screen's wallpaper named as the exception to AA |
 | 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |
 | 0.26.22 | 2026-12-16 | as built (#200): content past its card or screen in admin-console, data-table and dashboard; minDevice of a table column; compact variants in small retro packs |
 | 0.26.20 | 2026-12-16 | as built (#212): the Mac's date field, radio buttons, switch, alert and smaller controls at desktop and wide; a phone's columns form has its button among the controls; a platform's Reference page names its own version |

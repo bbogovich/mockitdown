@@ -82,7 +82,7 @@ search field in an app bar). The table is generated from the renderer.
 | `fab` | `FloatingActionButton` | `icon`, `inline`, `label`, `placement`, `position`, `systemImage`, `text`, `title` | `icon`, `label` | `deco`, `extended`, `kind`, `position` |
 | `form` | `Form` | `actions`, `footer`, `title` | `actions`, `row`, `title` | `child` |
 | `gantt` | `Gantt` | `columns`, `now`, `periods`, `rows`, `scale`, `tasks`, `today` | `bar`, `body`, `grid`, `head`, `lines`, `milestone`, `name`, `progress`, `row`, `scale`, `today`, `track` | — |
-| `grid` | `Grid`, `LazyHGrid`, `LazyVGrid` | `cols`, `columns`, `count`, `gap`, `horizontalSpacing`, `spacing` | — | — |
+| `grid` | `Grid`, `LazyHGrid`, `LazyVGrid` | `cols`, `columns`, `count`, `gap`, `horizontalSpacing`, `spacing` | — | `columns` |
 | `gridrow` | `GridRow` | — | — | — |
 | `group` | `Group` | `align`, `alignment`, `gap`, `spacing`, `wrap` | — | — |
 | `hstack` | `HStack`, `LazyHStack` | `align`, `alignment`, `gap`, `spacing`, `wrap` | — | `align`, `wrap` |
@@ -187,3 +187,4 @@ timelineitem, gantt, schedule, kbd, skeleton, swatches, canvas, media, emptystat
 | 0.26.16 | 2026-12-15 | As built (#196): the `card` role reads `isPlaying` and draws the parts of Now Playing and of a notification (`transport`, `key`, `keys`, `appicon`, `platter`) with `data-key`; a `slider` at the `watch` form names its steps in `--mkd-steps` |
 | 0.26.22 | 2026-12-16 | As built (#200): the `table` role writes `data-min-device` on the head and cells of a column with `minDevice` (R-PACK-009.C4) |
 | 0.26.23 | 2026-12-16 | As built (#215): the `calendar` role draws the parts `month`, `clock`, `hour` and `period` for a date picker drawn as `monthAndClock` (R-DEV-011.C13) |
+| 0.26.27 | 2026-12-16 | As built (#220): the `grid` role writes `data-columns` when the mockup fixes the number of columns: a number, a list without an adaptive item, or `GridRow`s (R-PACK-008.C49) |

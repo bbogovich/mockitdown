@@ -1,6 +1,6 @@
 ---
 title: "Packs: the system shells and the shared examples"
-impl_version: 0.3.205
+impl_version: 0.3.207
 status: draft
 updated: 2026-12-16
 page_id: IMPL.PACKS.SYSTEMS
@@ -8,7 +8,7 @@ page_id: IMPL.PACKS.SYSTEMS
 
 # Packs: the system shells and the shared examples
 
-Part of [Packs](packs.md) (A-PACK-2): the packs of today's systems and what they share. Realizes R-PACK-008.C38 to C48: `fluent`, the system examples of `swiftui`, `android`, `gtk` and `kde-plasma`, the readable text of `android` and `flutter`, the shared examples in every pack and their content in its card and on the screen.
+Part of [Packs](packs.md) (A-PACK-2): the packs of today's systems and what they share. Realizes R-PACK-008.C38 to C49: `fluent`, the system examples of `swiftui`, `android`, `gtk` and `kde-plasma`, the readable text of `android` and `flutter`, the shared examples in every pack and their content in its card and on the screen.
 
 ## Windows 11 — `shared/packs/fluent/` (R-PACK-008.C38, ADR-16.D5)
 
@@ -134,6 +134,7 @@ In `shared/packs/base/pack.css`, so every pack inherits it:
 | `.mkd-steps`, horizontal | a step shrinks to its longest word and wraps its title under the marker; connectors at least 8 points |
 | A part with an inline `max-width` in a core `VStack` | `width: 100%` and automatic margins by `data-align`; all in `:where`, so a pack's rule wins. A stretched box at its limit would otherwise stay at the leading edge |
 
+On a phone `mantine` draws the steps of a horizontal `Steps` without a size smaller: marker 36, gap 8, title 14 (#220).
 `ionic`, `carbon`, `slds`, `mantine`, `chakra`, `vuetify`, `angular-material`, `mui` and `prime` place their own step
 markers for both forms; an `IonCard` has `width: auto`. The examples themselves changed too: `dashboard` has its three
 charts in an adaptive `LazyVGrid` (at least 310 points a card), `admin-console` a chart drawn 540 wide. A pack that
@@ -142,7 +143,15 @@ styles one of these parts is checked by IT-101 in all the examples.
 A stat's value is the widest word of a narrow card and cannot wrap, so two packs size it down (R-PACK-008.C46, #183):
 `swiftui` to `--mkd-fs-title2` where the frame's `data-device` is `phone` (three cards of `dashboard` leave 73 points),
 `win95` to 20 pixels everywhere (four cards of `admin-console` leave 99). `catalyst` inherits the first. On a phone
-`vuetify` and `mantine` draw it at 24 pixels and `sketch` at 26 for the same three cards (#200).
+`vuetify` and `mantine` draw it at 24 pixels and `sketch` at 26 (#200); `win31` has `win95`'s 20 (#220).
+
+Where three or more share a phone's row, `base/pack.css` sets `--mkd-stat-narrow` on them, `max(20px, var(--mkd-w) * .05)`,
+and the value's size is `min(var(--mkd-stat-narrow, <own>), <own>)` there and in `gtk`, `carbon`, `android` (so `flutter`),
+`chakra`, `mantine` and `sketch`; a pack that sets a size above 20 pixels has to write it so (R-PACK-008.C49, #220). The
+row is an `.mkd-hstack` with three `Stat`s or an `.mkd-grid` whose `data-columns` is neither 1 nor 2: `roles/layout.py` and
+`layout.ts` write that attribute when the mockup fixes the number (a number, a list without an adaptive item, `GridRow`s).
+Do not select on the inline `style` instead: the sheet's build drops the space after a comma, and one write through the
+CSSOM makes the browser write the whole attribute anew.
 
 ### Content in its card and on the screen (R-PACK-008.C47, #200)
 
@@ -216,3 +225,4 @@ Tests: IT-75, IT-78.
 | Version | Date | Change |
 |---|---|---|
 | 0.3.205 | 2026-12-16 | Split from [Packs](packs.md) by audit: its sections kept as they were; the history of their changes is in the revision history of that page |
+| 0.3.207 | 2026-12-16 | Three key figures in a phone's row, `data-columns` on a grid, `win31`'s figures and `mantine`'s steps on a phone (R-PACK-008.C49, #220) |

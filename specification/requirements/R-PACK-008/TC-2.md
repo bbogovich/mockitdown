@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44, C45, C46, C47, C48]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44, C45, C46, C47, C48, C49]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -484,9 +484,13 @@ Automated, grown by each pack issue that builds a system's examples:
 
 26. The content of `admin-console`, `data-table` and `dashboard` (C47): the test "keep their content in its card and on
    the screen" of `typescript/tests/browser/shared-examples.spec.mjs`, in four parts over every pack showing the
-   examples, normal and in wider letters: no text, control or table reaches past its card or the screen or is cut or
+   examples, normal and in wider letters (R-WEB-005.C7, with .06em between them as a margin): no text, control or table reaches past its card or the screen or is cut or
    shortened, and the texts a reader needs are shown. "in swiftui a scroll view goes on under the home indicator and a
    list in a card has no backdrop": `dashboard` and, light and dark, `wizard` on an iPhone.
+
+   "three key figures beside each other on a phone are drawn smaller, two or a figure on a wider screen are not" (C49):
+   in `base`, `gtk` and `carbon`, three `Stat`s in an `HStack` and in a `Grid` of three columns, given as a number and as a
+   list, at 20 pixels on a phone and at the pack's size at `desktop`; two, two columns and a `VStack` at the pack's size.
 
 27. `vuetify` (C48): `typescript/tests/browser/web-packs.spec.mjs`, "the current page of vuetify's pagination reads on its
    ground": light and dark, the current page's number in the text colour at 4.5:1 or more on its ground.
