@@ -20,18 +20,17 @@ export const PATTERN_ATTRIBUTES = ["device", "chrome", "menubar", "app", "window
 /**
  * The mockup attributes the gallery passes for pattern entry `entry` in `pack`, in snippet order:
  * `pack`, `platform` on a platform's entry, then each attribute of PATTERN_ATTRIBUTES the entry names.
- * A device the platform does not have is left out, so the mockup takes the platform's default one: the
- * shared layouts that name `desktop` are drawn on a phone for iOS (R-PACK-047.C7).
+ * On a platform the entry is one of `examplesOn` (platforms.js), whose device is the one it is drawn with
+ * there: the shared layouts that name `desktop` carry `tablet` for iOS (R-PACK-047.C7).
  * @param {Record<string, unknown>} entry an entry of shared/patterns/index.json
  * @param {string} pack the selected pack id
- * @param {{id: string, devices: string[]} | null} platform the selected platform, null for a pack without any
+ * @param {{id: string} | null} platform the selected platform, null for a pack without any
  * @returns {[string, string][]}
  */
 export function patternAttributes(entry, pack, platform = null) {
   const attrs = [["pack", pack]];
   if (platform) attrs.push(["platform", platform.id]);
   for (const k of PATTERN_ATTRIBUTES) {
-    if (k === "device" && platform && !platform.devices.includes(entry[k])) continue;
     if (entry[k] !== undefined && entry[k] !== null) attrs.push([k, String(entry[k])]);
   }
   return attrs;
@@ -52,7 +51,7 @@ export function patternText(source) {
  * @param {Record<string, unknown>} entry an entry of shared/patterns/index.json
  * @param {string} source the pattern file's text
  * @param {string} pack the selected pack id
- * @param {{id: string, devices: string[]} | null} platform the selected platform, null for a pack without any
+ * @param {{id: string} | null} platform the selected platform, null for a pack without any
  * @returns {string}
  */
 export function snippet(entry, source, pack, platform = null) {

@@ -44,7 +44,7 @@ export {
 } from "./inspect.js";
 export {
   BLANK_TEMPLATE, examplesOn, findTemplate, newMockupOptions, pickerTemplates, readTemplateIndex, templatePlatform, templateSource, templatePack, templateShown, templatesFor,
-  type DesignTemplate, type TemplateEntry,
+  type DesignTemplate, type ExampleReference, type TemplateEntry,
 } from "./templates.js";
 export {
   choosePack, elementsOn, entriesOf, entryFor, mockupDevice, mockupPlatform, packChoices, packChoiceValue, platformFor, platformOf, readPackChoice, screenDevice,

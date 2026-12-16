@@ -9,11 +9,16 @@ import { REPO } from "./helpers.js";
 
 type Entry = Record<string, unknown>;
 type Platform = { id: string; devices: string[] };
+type Reference = { id: string; device: string; platforms: Platform[] };
 const builder = await import(new URL("../../pages/snippet.js", import.meta.url).href) as {
   PATTERN_ATTRIBUTES: string[];
   patternAttributes(entry: Entry, pack: string, platform?: Platform | null): [string, string][];
   patternText(source: string): string;
   snippet(entry: Entry, source: string, pack: string, platform?: Platform | null): string;
+};
+const { examplesOn, platformOf } = await import(new URL("../../pages/platforms.js", import.meta.url).href) as {
+  examplesOn(patterns: Entry[], reference: Reference, platform: Platform | null): Entry[];
+  platformOf(reference: Reference, id: string): Platform;
 };
 const entry = await import("../../dist/mockitdown.js");
 
@@ -57,14 +62,17 @@ test("a pack-specific pattern: pack, device, menubar, app in C22 order; no galle
   assert.equal(entry.scriptCode(script), builder.patternText(sourceOf(p)));
 });
 
-test("on a platform: platform after pack, and a device only where it is one of the platform's (C22, R-PACK-047.C7)", () => {
-  const ios = { id: "ios", devices: ["phone", "tablet"] };
-  const macos = { id: "macos", devices: ["desktop", "wide"] };
-  const attrs = (id: string, platform: Platform) => parse(builder.snippet(byId(id), sourceOf(byId(id)), "swiftui", platform)).attrs;
+test("on a platform: platform after pack, and the device the example is drawn with there (C22, R-PACK-047.C7)", () => {
+  const swiftui = JSON.parse(readFileSync(join(REPO, "shared", "reference", "swiftui.json"), "utf8")) as Reference;
+  const [ios, macos] = [platformOf(swiftui, "ios"), platformOf(swiftui, "macos")];
+  const attrs = (id: string, platform: Platform) => {
+    const p = examplesOn(index.patterns, swiftui, platform).find((e) => e.id === id)!;
+    return parse(builder.snippet(p, sourceOf(p), "swiftui", platform)).attrs;
+  };
   assert.deepEqual(attrs("swiftui-mac", macos),
     [["pack", "swiftui"], ["platform", "macos"], ["device", "desktop"], ["menubar", "Transaction"], ["app", "Ledger"]]);
   assert.deepEqual(attrs("mail-client", macos), [["pack", "swiftui"], ["platform", "macos"], ["device", "desktop"]]);
-  assert.deepEqual(attrs("mail-client", ios), [["pack", "swiftui"], ["platform", "ios"]], "the platform's default device");
+  assert.deepEqual(attrs("mail-client", ios), [["pack", "swiftui"], ["platform", "ios"], ["device", "tablet"]], "an iPad for a desktop layout");
   assert.deepEqual(attrs("sign-in", ios), [["pack", "swiftui"], ["platform", "ios"]]);
 });
 

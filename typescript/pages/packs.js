@@ -37,7 +37,7 @@
 // `windowed` become the mockup's attributes of the same name (R-WEB-004.C14); without them a pattern
 // takes the pack's default device and chrome (C9). The complex layouts name `device: "desktop"`, so
 // the phone packs show them in their desktop form; a platform without that form shows them on its
-// default device (snippet.js).
+// widest one, SwiftUI for iOS and iPadOS on an iPad (examplesOn in platforms.js, R-PACK-047.C7).
 //
 // Each example has a Show source toggle (C21-C25): a block below its mockup, hidden until the toggle
 // opens it, holding the snippet of snippet.js with a Copy button and a polite live region. The block is

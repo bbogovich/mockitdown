@@ -11,7 +11,7 @@ interface Group { title: string; packs: string[]; entries?: Entry[] }
 interface Index { groups: Group[]; hidden?: string[] }
 interface Platform { id: string; name: string; devices: string[]; shared_examples?: boolean }
 interface Element { name: string; own: boolean; variants: string[]; sample: string; variants_sample: string | null; platforms?: string[] }
-interface Reference { id: string; device: string; platforms?: Platform[]; elements: Element[] }
+interface Reference { id: string; device: string; devices: { name: string; size: number[] }[]; platforms?: Platform[]; elements: Element[] }
 interface Pattern { id: string; packs?: string[]; device?: string }
 const gallery = await import(new URL("../../pages/platforms.js", import.meta.url).href) as {
   entriesOf(group: Group): Entry[];
@@ -73,10 +73,43 @@ test("a platform's examples are the pack's of its forms, then the shared ones wh
   assert.deepEqual(swiftui.platforms!.flatMap((p) => own(p.id)).sort(), ids(patterns.filter((p) => p.packs?.includes("swiftui"))).sort());
 });
 
+test("a shared example that names a device the platform lacks is drawn on its widest form (C7, #211)", () => {
+  const desktop = ["mail-client", "admin-console", "kanban-board", "chat", "product-page", "calendar"];
+  const shared = patterns.filter((p) => !p.packs);
+  assert.deepEqual(shared.filter((p) => p.device).map((p) => [p.id, p.device]).sort(), desktop.map((id) => [id, "desktop"]).sort());
+  const devices = (id: string) => gallery.examplesOn(patterns, swiftui, on(id)).filter((p) => !p.packs).map((p) => [p.id, p.device]);
+  assert.deepEqual(devices("ios"), shared.map((p) => [p.id, desktop.includes(p.id) ? "tablet" : undefined]));
+  // where the platform has the device, and for the pack's own examples, the entry is the index's
+  assert.deepEqual(devices("macos"), shared.map((p) => [p.id, p.device]));
+  for (const p of swiftui.platforms!) {
+    for (const e of gallery.examplesOn(patterns, swiftui, p).filter((x) => x.packs)) assert.deepEqual(e, patterns.find((x) => x.id === e.id));
+  }
+});
+
+test("the rule reads the forms' widths, whatever the pack (C7, #211)", () => {
+  const sizes: [string, number][] = [["phone", 393], ["tablet", 1180], ["tablet-portrait", 820], ["desktop", 1280], ["wide", 1440]];
+  const pack = { id: "any", device: "phone", devices: sizes.map(([name, width]) => ({ name, size: [width, 800] })), elements: [] };
+  const drawn = (device: string | undefined, devices: string[]) => {
+    const p: Pattern = device ? { id: "x", device } : { id: "x" };
+    const [e] = gallery.examplesOn([p], pack, { id: "any", name: "Any", devices });
+    assert.deepEqual(p, device ? { id: "x", device } : { id: "x" }, "the index entry is not changed");
+    return "device" in e! ? e.device : null;
+  };
+  assert.equal(drawn("desktop", ["phone", "tablet-portrait", "tablet"]), "tablet", "the widest form");
+  assert.equal(drawn("desktop", ["phone", "tablet", "tablet-portrait"]), "tablet", "in any order");
+  assert.equal(drawn("tablet", ["phone", "tablet"]), "tablet", "a form it has");
+  assert.equal(drawn("tablet", ["phone", "tablet-portrait"]), "tablet-portrait", "as wide as it goes");
+  assert.equal(drawn(undefined, ["phone", "tablet"]), null, "no device named: the default one");
+  assert.equal(drawn("phone", ["desktop", "wide"]), null, "a narrower device: the default one");
+  assert.equal(drawn("wide", ["desktop", "tablet"]), null, "the default form is the widest");
+  assert.equal(drawn("desktop", ["phone"]), null, "the only form");
+  assert.equal(drawn("hologram", ["phone", "tablet"]), null, "a device without a known width");
+});
+
 test("a pack without platforms shows all it has (C1)", () => {
   const fluent = JSON.parse(read("shared", "reference", "fluent.json")) as Reference;
   assert.equal(gallery.platformOf(fluent, "macos"), null);
   const { only, own, core } = gallery.elementsOn(fluent, null);
   assert.deepEqual([only, names([...own, ...core])], [[], names(fluent.elements)]);
-  assert.deepEqual(gallery.examplesOn(patterns, fluent, null).filter((p) => !p.packs).length, patterns.filter((p) => !p.packs).length);
+  assert.deepEqual(gallery.examplesOn(patterns, fluent, null).filter((p) => !p.packs), patterns.filter((p) => !p.packs));
 });

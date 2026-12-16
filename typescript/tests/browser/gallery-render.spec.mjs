@@ -355,9 +355,9 @@ test("TC-11: element cards render at fit, examples with their index entry's devi
       device: m.getAttribute("device"), chrome: m.getAttribute("chrome") })));
     expect(examples.map((e) => e.pattern), id).toEqual(entries.map((p) => p.id));
     for (const [i, p] of entries.entries()) {
-      // a device the platform does not have is left to its default (R-PACK-047.C7)
-      const device = platform && !platform.devices.includes(p.device) ? null : p.device ?? null;
-      expect(examples[i].device, `${id} ${p.id} device`).toBe(device);
+      // on a platform, the device is the one the example is drawn with there (examplesOn, R-PACK-047.C7)
+      expect(examples[i].device, `${id} ${p.id} device`).toBe(p.device ?? null);
+      if (platform && p.device) expect(platform.devices, `${id} ${p.id} device`).toContain(p.device);
       expect(examples[i].chrome, `${id} ${p.id} chrome`).toBe(p.chrome ?? null);
     }
   }

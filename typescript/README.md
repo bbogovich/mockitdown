@@ -727,7 +727,9 @@ and links to the hidden easter-egg packs), `pages/core.html` (the core API), `pa
 selected pack's elements (`shared/reference/<pack>.json`) and the design patterns of `shared/patterns/`
 rendered in it, with `#pack=<id>` deep links, light/dark appearance and an element-name filter. A pack
 presented on several platforms has one entry per platform, showing only that platform's elements and
-examples: `#pack=swiftui&platform=macos`; without `platform=` the link opens the pack's default one. Mockups
+examples: `#pack=swiftui&platform=macos`; without `platform=` the link opens the pack's default one. A shared
+example made for a device the platform lacks is drawn on the platform's widest form: a desktop layout on an
+iPad for iOS and iPadOS. Mockups
 are created as they scroll into view; `window.packGallery.renderAll()` renders the whole entry at once.
 
 `node scripts/copy-shared.mjs --check` reports a stale `dist/shared/`. The unit tests (`tests/unit/`,

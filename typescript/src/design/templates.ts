@@ -64,18 +64,46 @@ export function templatesFor<T extends TemplateEntry>(entries: readonly T[], pac
   return [...shown.filter((e) => Array.isArray(e.packs)), ...shown.filter((e) => !Array.isArray(e.packs))];
 }
 
+/** What {@link examplesOn} reads of a pack's reference data (R-PACK-013): its default device and the sizes of its device forms. */
+export interface ExampleReference {
+  id: string;
+  device?: string;
+  devices?: readonly { name: string; size: readonly number[] }[];
+}
+
+/**
+ * The device an example naming `device` is drawn with on a platform (R-PACK-047.C7): that device where the
+ * platform has it; else, where it is wider than the platform's default form, the platform's widest form;
+ * else undefined, which draws the platform's default one. The widths are the pack's.
+ */
+function exampleDevice(device: unknown, reference: ExampleReference, platform: { devices: readonly string[] }): string | undefined {
+  const [first] = platform.devices;
+  if (typeof device !== "string" || first === undefined) return undefined;
+  if (platform.devices.includes(device)) return device;
+  const width = (name: string): number => reference.devices?.find((d) => d.name === name)?.size[0] ?? 0;
+  if (width(device) <= width(first)) return undefined;
+  const widest = platform.devices.reduce((a, b) => (width(b) > width(a) ? b : a));
+  return widest === first ? undefined : widest;
+}
+
 /**
  * The examples shown for the pack (its own first, then the shared ones): on a platform, its own of that
- * platform's device forms, and the shared ones unless the platform does not offer them (R-PACK-048.C6).
+ * platform's device forms, and the shared ones unless the platform does not offer them (R-PACK-048.C6),
+ * each with the `device` it is drawn with there ({@link exampleDevice}) and without one on the default.
  */
 export function examplesOn<T extends TemplateEntry>(
-  patterns: readonly T[], reference: { id: string; device?: string }, platform: { devices: readonly string[]; shared_examples?: boolean } | null,
+  patterns: readonly T[], reference: ExampleReference, platform: { devices: readonly string[]; shared_examples?: boolean } | null,
 ): T[] {
   const all = templatesFor(patterns, reference.id);
   if (!platform) return all;
-  return all.filter((p) => (Array.isArray(p.packs)
+  const shown = all.filter((p) => (Array.isArray(p.packs)
     ? platform.devices.includes(String(p.device ?? reference.device))
     : platform.shared_examples !== false));
+  return shown.map((p) => {
+    const { device, ...entry } = p;
+    const on = exampleDevice(device, reference, platform);
+    return (on === device ? p : on === undefined ? entry : { ...p, device: on }) as T;
+  });
 }
 
 /**

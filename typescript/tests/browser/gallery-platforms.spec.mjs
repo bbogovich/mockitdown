@@ -59,7 +59,7 @@ test("TC-2.1: each platform stands in its group, and exactly one entry is marked
   expect(await page.$$eval(".pattern", (els) => els.map((e) => e.dataset.pattern))).toEqual(["swiftui-tv-home", "swiftui-tv-player-library"]);
 });
 
-test("TC-2.1: iOS and iPadOS draws the shared examples on its default device (C7)", async ({ page }) => {
+test("TC-2.1: iOS and iPadOS draws the desktop layouts on an iPad and the other shared examples on the iPhone, uncut (C7, #211)", async ({ page }) => {
   test.setTimeout(120_000);
   await open(page, "#pack=swiftui&platform=ios&tab=examples");
   const summary = await renderPack(page, "swiftui", "ios");
@@ -68,7 +68,21 @@ test("TC-2.1: iOS and iPadOS draws the shared examples on its default device (C7
   expect(summary.patterns.slice(-SHARED.length)).toEqual(SHARED);
   const devices = await page.$$eval(".pattern", (els) => Object.fromEntries(els.map((s) =>
     [s.dataset.pattern, s.querySelector("mockitdown-mockup").shadowRoot.querySelector(".mkd-frame").dataset.device])));
-  for (const id of SHARED) expect(devices[id], id).toBe("phone");
+  const layouts = PATTERNS.filter((p) => !p.packs && p.device === "desktop").map((p) => p.id);
+  expect(layouts).toHaveLength(6);
+  for (const id of SHARED) expect(devices[id], id).toBe(layouts.includes(id) ? "tablet" : "phone");
+  // no part of a layout runs out of a box that cuts or scrolls it sideways
+  const cut = await page.$$eval(".pattern", (els, ids) => els.filter((s) => ids.includes(s.dataset.pattern)).flatMap((s) =>
+    [...s.querySelector("mockitdown-mockup").shadowRoot.querySelectorAll(".mkd-frame *")]
+      .filter((el) => el.clientWidth > 0 && /auto|scroll/.test(getComputedStyle(el).overflowX) && el.scrollWidth > el.clientWidth + 1)
+      .map((el) => `${s.dataset.pattern}: ${el.className} ${el.scrollWidth} > ${el.clientWidth}`)), layouts);
+  expect(cut).toEqual([]);
+  // the source names the device it is drawn with
+  for (const [id, tag] of [["kanban-board", '<mockitdown-mockup pack="swiftui" platform="ios" device="tablet">'], ["sign-in", '<mockitdown-mockup pack="swiftui" platform="ios">']]) {
+    const example = page.locator(`.pattern[data-pattern="${id}"]`);
+    await example.getByRole("button", { name: "Show source" }).click();
+    expect((await example.locator("pre").textContent()).split("\n")[0], id).toBe(tag);
+  }
   expect([devices["swiftui-ipad"], devices["swiftui-iphone-list"]]).toEqual(["tablet", "phone"]);
 });
 

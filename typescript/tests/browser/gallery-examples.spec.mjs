@@ -198,11 +198,10 @@ for (let c = 0; c < CHUNKS; c++) {
 const SNIPPET_KEYS = ["device", "chrome", "menubar", "app", "windowed"];
 const escapeAttr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 /** The snippet of C22, built here from the index entry and the pattern file, independently of the page.
- * On a platform's entry it names the platform, and a device only when it is one of the platform's. */
+ * On a platform's entry it names the platform, and the device the example is drawn with there (shownFor). */
 function expectedSnippet(p, pack, platform) {
   const text = readFileSync(new URL(`../../../shared/patterns/${p.file}`, import.meta.url), "utf8").replace(/\r?\n$/, "");
-  const keys = SNIPPET_KEYS.filter((k) => p[k] !== undefined && p[k] !== null
-    && (k !== "device" || !platform || platform.devices.includes(p[k])));
+  const keys = SNIPPET_KEYS.filter((k) => p[k] !== undefined && p[k] !== null);
   const attrs = [["pack", pack], ...(platform ? [["platform", platform.id]] : []), ...keys.map((k) => [k, p[k]])];
   return `<mockitdown-mockup${attrs.map(([k, v]) => ` ${k}="${escapeAttr(v)}"`).join("")}>\n`
     + `<script type="text/mockitdown">\n${text}\n</script>\n</mockitdown-mockup>`;
