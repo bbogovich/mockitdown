@@ -1,6 +1,6 @@
 ---
 title: Testing
-impl_version: 0.3.185
+impl_version: 0.3.186
 status: draft
 updated: 2026-12-15
 page_id: IMPL.TEST
@@ -346,3 +346,4 @@ test suite then covers it without new test code.
 | 0.3.183 | 2026-12-15 | IT-69: a fit made while a frame is being measured, the order forced (R-TOOL-011.TC-1, #190) |
 | 0.3.184 | 2026-12-15 | IT-92: the TV against Apple's pictures (R-DEV-011.TC-1, #191) |
 | 0.3.185 | 2026-12-15 | Fonts: the family to name, pages filled by `setContent`, texts cut to a measured width; IT-92: the watch's long title in any letters (R-DEV-011.TC-1); IT-100: the sheets' second run really in wider letters (#192) |
+| 0.3.186 | 2026-12-15 | The tests that read `swiftui`'s rules as text read them through `swiftui_css.py`, the pack's own partials in place of their include lines (#208) |

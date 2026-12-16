@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.182
+impl_version: 0.3.186
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -42,9 +42,36 @@ data (`python/pyproject.toml` `[tool.setuptools.package-data]`: `packs/*/pack.js
 `pack.css` may include stylesheet partials from `shared/packs/_partials/`; its package copy has them
 resolved (see [Repository layout and shared assets](../repository.md#stylesheet-partials-r-pack-018)).
 
-## SwiftUI control styles — `shared/packs/swiftui/pack.css` (R-PACK-014)
+## The SwiftUI stylesheet — `shared/packs/swiftui/pack.css` and `_partials/swiftui-*.css` (R-PACK-018, #208)
 
-The last block of the SwiftUI `pack.css` styles each control style of R-PACK-014 by `data-el` and
+`swiftui/pack.css` was one file of 2182 lines; its rules are now seven partials of this pack's alone, included
+after the three it shares (`apple-system`, `cupertino`, `mac-desktop`). The file keeps its header comment and its
+ten `@import` lines and nothing else. A built copy is the same bytes as before the split, in both packages.
+
+| Partial | Lines | Holds |
+|---|---|---|
+| `swiftui-core.css` | 444 | metrics, frame and device chrome, text, buttons, slider, stepper, progress, gauge, charts, fields, DatePicker, the navigation bar |
+| `swiftui-containers.css` | 634 | lists, NavigationSplitView, TabView, containers, presentations, media placeholders |
+| `swiftui-mac.css` | 328 | the macOS block (desktop and wide frames): sidebar, lists, Form, controls, Table, menus, cards, toolbar |
+| `swiftui-controls.css` | 294 | greedy-view layout and the control styles of R-PACK-014 |
+| `swiftui-mac-chrome.css` | 122 | the macOS 26 window and its unified toolbar, the floating sidebars, the windowed iPad app (R-DEV-010) |
+| `swiftui-watch.css` | 135 | watchOS (R-DEV-011.C5) |
+| `swiftui-vision-tv.css` | 212 | visionOS and tvOS (R-DEV-011.C6, C7) |
+
+An include may only stand among the comments and blank lines at the top of a `pack.css` (both builds refuse
+one after the first rule, R-PACK-018.C2), so the partials cannot stand where their rules stood among rules kept in
+`pack.css`. They are in the order the rules had, and `pack.css` holds none of its own: macOS rules that stood
+between general rules (`swiftui-mac.css`, then `swiftui-controls.css`, then `swiftui-mac-chrome.css`) stay in
+that order, which is why the macOS rules are in two files. A rule added to a partial is placed by its file, so a
+rule meant to outweigh another of equal weight goes in the later file. A comment cannot be added to `pack.css`
+below its header either, as it would be copied into the built file. Each partial's selectors start with `.mkd-scope`,
+which the builds write as `.mkd-pack-swiftui`; `catalyst` extends `swiftui` at run time and reads the built file, so
+it is unaffected. The tests that read `swiftui`'s rules as text (`test_swiftui_chrome`, `_forms`, `_presentations`,
+`test_catalyst`) read them through `tests/swiftui_css.py`, which puts the pack's own partials in place of their lines.
+
+## SwiftUI control styles — `shared/packs/_partials/swiftui-controls.css` (R-PACK-014)
+
+The control styles block of the SwiftUI stylesheet styles each control style of R-PACK-014 by `data-el` and
 `data-variant` (one sub-block per element, after the general rules so it takes precedence); the
 `base` `pack.css` holds the structural rules of the parts it needs (`.mkd-wheel`, the gauge bounds and
 marker, the date picker stepper, the control group menu button) so the markup renders in every pack.
@@ -78,7 +105,7 @@ and `::after` (with `order`), since a flex `gap` cannot shrink, and the label's 
 they do. The iPad example no longer needs any of this: its Nutrition card is 180 points wide, so that the Ingredients
 card beside it has room for the Servings stepper (#183); the browser test draws the stepper in a 210-point card instead.
 
-## SwiftUI presentations and navigation — `shared/packs/swiftui/pack.css` (R-PACK-015)
+## SwiftUI presentations and navigation — `shared/packs/_partials/swiftui-{core,containers,mac}.css` (R-PACK-015)
 
 The presentation and navigation blocks of the SwiftUI `pack.css` draw:
 
@@ -92,11 +119,11 @@ The presentation and navigation blocks of the SwiftUI `pack.css` draw:
 | TabView | at `fit` the bar is static below the panel (content never under it); `.page` dots without a capsule; `.sidebarAdaptable` on tablet and desktop: the bar as a sidebar column of rows |
 | NavigationSplitView | sidebar 320 (220 on desktop) on `sidebar-bg` with hairlines; column titles (large, inline on the detail); `.prominentDetail` floats the sidebar as a glass panel; at `fit` at least 640 × 360 and bleeding over the fit padding |
 
-## SwiftUI platform chrome — `shared/packs/{base,swiftui}/pack.css` (R-DEV-010)
+## SwiftUI platform chrome — `shared/packs/{base/pack.css,_partials/swiftui-mac-chrome.css}` (R-DEV-010)
 
 The base pack carries the chrome geometry every pack gets with that chrome; the SwiftUI pack adds the
-Liquid Glass look and its containers' adaptations (the "Multi-platform chrome" block at the end of its
-`pack.css`). Tokens: `window-radius` (16 px), `window-shadow`, `wallpaper` (a light and a dark gradient).
+Liquid Glass look and its containers' adaptations (the "Multi-platform chrome" block, `swiftui-mac-chrome.css`, of the stylesheet.
+Tokens: `window-radius` (16 px), `window-shadow`, `wallpaper` (a light and a dark gradient).
 
 | Frame | Base | SwiftUI |
 |---|---|---|
@@ -145,7 +172,7 @@ screen's top padding is 38 points, 60 with a title. With chrome `watchos`, `watc
 `containerBackground` attribute (the pack's modifier, a parameter of every role in `roles.json`) of the page shown and
 writes its colour on the frame as `--mkd-container-bg`; `.blue.gradient` names the colour `blue` in a pack modifier.
 
-`swiftui/pack.css`, the "watchOS" block at the end, scoped `.mkd-frame[data-device="watch"]` (with
+`_partials/swiftui-watch.css`, the watchOS block, scoped `.mkd-frame[data-device="watch"]` (with
 `:not(#mkd-watch)` to outweigh the iOS rules' `:is()` chains): the SF Compact stack and the HIG's watchOS type
 sizes at the 46 mm default (xLarge); list and form rows as separate 22-point platters on `#222223`, 6 points apart,
 no separators; a full-width 50-point capsule Button, a prominent one 53 points in `--sw-prominent` (green, or the
@@ -186,7 +213,7 @@ below a bottom ornament, `swiftui`'s rule), the 26-point close button leading th
 maps to the bottom group in `_PLACEMENT`/`PLACEMENT` (`roles/navigation`, `render/html.ts`), so it is drawn as
 `.mkd-bottombar` in every form (R-DEV-011.C15).
 
-`swiftui/pack.css`, the "visionOS" block at the end, scoped `.mkd-frame[data-device="vision"]` with
+`_partials/swiftui-vision-tv.css`, the visionOS block, scoped `.mkd-frame[data-device="vision"]` with
 `:not(#mkd-vision)`: the panes clear (`--mkd-bg: transparent`), `--vo-raised` (white 16 %: buttons, the selected
 row, toolbar circles) and `--vo-recessed` (black 14 % with an inner shadow: text and search fields, a list's rows,
 the segmented track), the sidebar on `--vo-thick`, the HIG's visionOS type sizes; a large title is drawn in the
@@ -219,7 +246,7 @@ taken from the width plus 36 and an 18-pixel margin keeping the bezel in the cel
 (section), `PosterCard` (card, variants `poster` by default and `landscape`) and `TopShelf` (card), each with a
 sample. `tv` is not in `darkForms`.
 
-`swiftui/pack.css`, the "tvOS" block at the end, scoped `.mkd-frame[data-device="tv"]` with `:not(#mkd-tv)`: the
+`_partials/swiftui-vision-tv.css`, the tvOS block after it, scoped `.mkd-frame[data-device="tv"]` with `:not(#mkd-tv)`: the
 `--tv-*` working variables from the tokens, the ground (`--mkd-bg`), the HIG's tvOS text styles as the `--mkd-fs-*`
 sizes (Body 29 medium); any `[data-state="focused"]` view (but a row's control, a `PosterCard` or an `AppIcon`, which
 are drawn their own way) is `scale(var(--tv-scale))` (1.1) with `--tv-focus-shadow` and `z-index: 4`; the tab bar of
@@ -569,7 +596,7 @@ omission. The gallery examples, all with `packs: ["win31"]`, device `desktop` an
 `shared/patterns/win31-desktop.mockitdown` (Program Manager with its Main group; also the conformance case
 `win31-screen`), `win31-running.mockitdown` (File Manager and Paintbrush behind Solitaire) and
 `win31-write.mockitdown` (Write behind its About box with the logo); each places its windows on the `Desktop`
-with `.offset`, the active one last. `python/examples/site/docs/retro/win31.md` opens with all three in place of its
+with `.offset`, the active one last. `python/examples/site/docs/retro/win31.md` opens with all three in place of the stylesheet.
 former Program Manager section. Tests: IT-75, IT-77, IT-78.
 
 ## Windows 95 — `shared/packs/win95/` (R-PACK-008.C26, C27)
@@ -1082,7 +1109,7 @@ IT-77, IT-78.
 
 ## Amiga Workbench 1.3 — `shared/packs/amiga/` (R-PACK-019)
 
-A pack of its own, written over existing roles with no renderer change and no stylesheet partial (none of its
+A pack of its own, written over existing roles with no renderer change and no stylesheet partial (none of the stylesheet.
 rules repeats another pack's). Every colour of a window part is one of four tokens, `wb-blue` `#0055aa`,
 `wb-white`, `wb-black` and `wb-orange` `#ff8800`, through named part tokens (`title-bg`, `hilite-bg`, `well`,
 `knob` …); the dark set is a copy of the light set, so the base pack's dark values never show. The gadgets are
@@ -1761,3 +1788,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.181 | 2026-12-15 | `swiftui`: a stat's value in title 2's size on a phone, the iPad example's Nutrition card 180 wide; `win95`: a stat's value at 20 pixels (R-PACK-008.C46, #183) |
 | 0.3.182 | 2026-12-15 | `swiftui`, `catalyst`: a button in a form is sized to its title on the Mac and stands in the controls column (R-PACK-014.C17, #189) |
 | 0.3.184 | 2026-12-15 | `swiftui` at `tv`: wide app artwork, a tab's symbol, a Toggle's own words, the Home Screen in both appearances, the light on the focused artwork (R-DEV-011.C30, #191) |
+| 0.3.186 | 2026-12-15 | `swiftui`'s stylesheet split into seven partials, `pack.css` only their includes; the built copies are unchanged (R-PACK-018, #208) |

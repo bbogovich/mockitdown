@@ -1,6 +1,6 @@
 ---
 title: Repository layout and shared assets
-impl_version: 0.3.185
+impl_version: 0.3.186
 status: draft
 updated: 2026-12-15
 page_id: IMPL.REPO
@@ -19,7 +19,7 @@ mockitdown/                    (main branch)
     pyproject.toml, setup.py   package metadata; setup.py is the build hook below
     src/mockitdown/            the library (packs/, page.css, icons.json, vocabulary.json, roles.json are copies)
     tests/                     unittest suite (IT-1 … IT-8, IT-75 …): test_*.py, with helper modules beside them
-                               (helpers.py, retro_helpers.py, role_markup.py, own_colours.py);
+                               (helpers.py, retro_helpers.py, role_markup.py, own_colours.py, swiftui_css.py);
                                tests/fixtures/partials/ is the R-PACK-018 fixture both suites read
     tools/                     gen_reference.py, gen_catalogue.py, gen_role_catalogue.py, gen_conformance.py with its
                                conformance_cases/ (one module per topic), sync_shared.py, snapshot.py,
@@ -255,3 +255,4 @@ the groups in menu order and the hidden packs (`hidden()`) sorted by id (R-PACK-
 | 0.3.152 | 2026-12-14 | Audit: tests, tools and helper modules in the layout; the partials table complete (slds-icons and the four system shells) |
 | 0.3.154 | 2026-12-14 | `pack_groups.py` in the layout (#165) |
 | 0.3.185 | 2026-12-15 | Audit: the four icon generators, `PACK-BRIEF.md` and the `cupertino`, `mac-desktop` and icon partials listed |
+| 0.3.186 | 2026-12-15 | The partials of `swiftui` (`swiftui-*.css`): an include only at the top, so a pack split into partials keeps no rules of its own; `tests/swiftui_css.py` (#208) |

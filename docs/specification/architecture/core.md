@@ -1,6 +1,6 @@
 ---
 title: "Architecture: core modules"
-spec_version: 0.26.7
+spec_version: 0.26.8
 status: draft
 updated: 2026-12-15
 page_id: ARCH.1
@@ -206,19 +206,21 @@ The framework knowledge of mockitdown, as data. Realizes R-PACK-008 and R-PACK-0
 
 | | Statement |
 |---|---|
-| P1 | provides: one directory per shipped pack (R-PACK-008, R-PACK-019 to R-PACK-046), each with `pack.json` and `pack.css` (`mockitdown/packs/<id>/`), the `pack.css` copies resolved from the stylesheet partials they include (R-PACK-018) |
+| P1 | provides: one directory per shipped pack (R-PACK-008, R-PACK-019 to R-PACK-046), each with `pack.json` and `pack.css` (`mockitdown/packs/<id>/`), the `pack.css` copies resolved from the stylesheet partials they include (R-PACK-018); a pack whose stylesheet is large keeps its rules in partials of its own, included in the order the rules had, because an include stands only at the top of a `pack.css` (the `swiftui` pack: `swiftui-core`, `-containers`, `-mac`, `-controls`, `-mac-chrome`, `-watch`, `-vision-tv`) |
 | K1 | Built-in packs MUST satisfy the pack contract tests (R-PACK-004, R-PACK-006, R-PACK-007). |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.8 | 2026-12-15 | as built (#208): swiftui's stylesheet is seven partials of its own, included in cascade order |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.24.6 | 2026-12-14 | as built (audit 2026-12-14): packs up to R-PACK-039; audit 2026-12-14: hidden packs counted |
 | 0.23.2 | 2026-12-14 | as built (#153): the Python evaluator split into env.py, component_loader.py, struct_cycles.py and operators.py behind evaluate.py, parallel to the TypeScript modules |
 | 0.19.16 | 2026-11-29 | as built (#101): the TypeScript evaluator split into core/env.ts, core/component-loader.ts, core/struct-cycles.ts and core/operators.ts behind core/evaluate.ts |
 | 0.11.0 | 2026-11-27 | SRC-18: provides every shipped pack, not the first eight; pack.css copies resolved from partials |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.24.6 | 2026-12-14 | as built (audit 2026-12-14): packs up to R-PACK-039; audit 2026-12-14: hidden packs counted |
 | 0.23.2 | 2026-12-14 | as built (#153): the Python evaluator split into env.py, component_loader.py, struct_cycles.py and operators.py behind evaluate.py, parallel to the TypeScript modules |
 | 0.19.16 | 2026-11-29 | as built (#101): the TypeScript evaluator split into core/env.ts, core/component-loader.ts, core/struct-cycles.ts and core/operators.ts behind core/evaluate.ts |
