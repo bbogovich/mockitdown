@@ -25,3 +25,7 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 A button is a whole row of a form on iOS and iPadOS, but a push button on the Mac, which sizes it to its title (C17, as built
 in #189). `catalyst` inherits both: its Mac idiom, drawn as the `desktop` form on every device, sizes the button, and its iPad
 idiom, drawn as the `tablet` form, keeps the row.
+
+**As built (#213).** The circular style of a progress view without a value hid its ring and drew nothing in its place, everywhere but on
+the Mac and the watch, which have rules of their own (C19). It is drawn still, like every other indicator of the pack, so a reader who
+asks for reduced motion sees the same. `PointMark` shared the line's kind (C20), and a colour picker always showed the accent (C18).

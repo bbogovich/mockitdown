@@ -1,6 +1,6 @@
 ---
 title: Rendering
-impl_version: 0.3.202
+impl_version: 0.3.204
 status: draft
 updated: 2026-12-16
 page_id: IMPL.REND
@@ -272,7 +272,8 @@ the kinds share:
 heatmap, pie, donut, treemap, sparkline, funnel); bar, line, area, combo and radar already draw their
 axes or grid with no data. `r_chart` warns `"<Element> has no data"` with code `chart` when
 `has_data` is false. A bubble's radius is `17 * sqrt(size / max size)`, so areas are proportional
-(C10). Candle bodies carry `class="mkd-chart__candle"`.
+(C10). With `labels:` and no `points:` of its own, `_scatter` / `scatter` writes the labels at the indexes, every
+`ceil(n / 8)`th one, in place of the horizontal ticks (C11). Candle bodies carry `class="mkd-chart__candle"`.
 
 The svg names its logical height, `style="--mkd-plot-h:200"`, and `base`'s `pack.css` limits it to 1.3 times that
 (`max-height`, C5): a wider card keeps the plot in its middle and the labels near their own size. Not for a sparkline,
@@ -422,3 +423,4 @@ rounds gives back the byte. Until #162 the levels were written to four decimals 
 | 0.3.194 | 2026-12-15 | `roles/watch.py`: the watch's two whole screens and its date wheels; a slider's `--mkd-steps` at `watch` (R-PACK-048.C13, C14, R-DEV-011.C33, C34) (#196) |
 | 0.3.199 | 2026-12-16 | `r_radiogroup` / `radiogroup` writes the variant a form draws as `data-variant` (R-PACK-014.C6, #212) |
 | 0.3.202 | 2026-12-16 | The date style `monthAndClock`: `__month`, `__clock`, `__hour`, `__period` (R-PACK-048.C18, #215) |
+| 0.3.204 | 2026-12-16 | A scatter chart's labels under its points; `--mkd-well` of a labelled row (R-REND-012.C11, R-PACK-014.C18) (#213) |

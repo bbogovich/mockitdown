@@ -1,8 +1,8 @@
 ---
 title: Styles and assets
-impl_version: 0.3.83
+impl_version: 0.3.204
 status: draft
-updated: 2026-11-28
+updated: 2026-12-16
 page_id: IMPL.STYLE
 ---
 
@@ -72,6 +72,11 @@ Adding an icon: draw a 24×24 stroke glyph (round caps/joins, `currentColor`), a
 `shared/icons/icons.json`, and add `aliases` for the framework names that should reach it.
 
 
+`questionmark` is the mark alone, without a circle (`questionmark.circle` has one), and also the placeholder of an unknown name
+(R-ASSET-005.C5). `drop` and `drop.fill` are glyphs of the `swiftui` pack (`glyphs` in its `pack.json`, 16×16, inherited by
+`catalyst`), not of this table: a name added here is one every pack with artwork of its own must draw too (`atlassian`, `chakra`,
+`fluent-web`, `ionic`, `mantine` and `slds` check it in their tests). In the other packs the name stays unknown, or a word.
+
 ## Revision history
 
 | Version | Date | Change |
@@ -80,3 +85,4 @@ Adding an icon: draw a 24×24 stroke glyph (round caps/joins, `currentColor`), a
 | 0.3.2 | 2026-11-25 | Icon table and page.css in shared/ (#1) |
 | 0.3.27 | 2026-11-27 | Frame isolation: inherited text properties set on the frame, `kbd` and box shadow in the reset (R-DEV-006.C1); IT-35 (#58) |
 | 0.3.83 | 2026-11-28 | A chrome-`none` frame's border is an outline outside its device size, in `base` and every pack with a bezel (R-DEV-001.C4, #105) |
+| 0.3.204 | 2026-12-16 | The glyph `questionmark`; `drop` and `drop.fill` in the `swiftui` pack (#213) |

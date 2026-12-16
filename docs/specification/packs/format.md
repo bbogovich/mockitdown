@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.26.24
+spec_version: 0.26.25
 status: draft
 updated: 2026-12-16
 page_id: PACK.1
@@ -1325,6 +1325,10 @@ A button is a whole row of a form on iOS and iPadOS, but a push button on the Ma
 in #189). `catalyst` inherits both: its Mac idiom, drawn as the `desktop` form on every device, sizes the button, and its iPad
 idiom, drawn as the `tablet` form, keeps the row.
 
+**As built (#213).** The circular style of a progress view without a value hid its ring and drew nothing in its place, everywhere but on
+the Mac and the watch, which have rules of their own (C19). It is drawn still, like every other indicator of the pack, so a reader who
+asks for reduced motion sees the same. `PointMark` shared the line's kind (C20), and a colour picker always showed the accent (C18).
+
 **R-PACK-014.TC-1 — SwiftUI control variants**
 
 Python and TypeScript render tests (conformance cases) per element and variant asserting the listed parts (e.g. graphical DatePicker has 7 weekday cells and one selected day; Picker .segmented has one segment per option; Gauge default is a linear track). Implemented as IT-19 (`python/tests/test_swiftui_controls.py` and the `control-*` conformance cases).
@@ -1345,6 +1349,12 @@ In `swiftui` and in `catalyst`'s Mac idiom, at `desktop` and `wide`, in each of 
 section are their title's width and 24 points, all at the left edge of the text field's control (`.columns`, `.automatic`) or
 of their row (`.grouped`); a button 120 points wide stays so, and one with `.frame(maxWidth: .infinity)` reaches the row's
 right end. On a `swiftui` phone and tablet and in `catalyst`'s iPad idiom every button spans its row.
+
+C18 to C20 are checked by `python/tests/test_swiftui_details.py` (the colour in the markup, no diagnostic, the mark's circles and no
+polyline) and the conformance case `swiftui-details`, and C18 and C19 drawn, C19 in light and dark, in both letters by
+`typescript/tests/browser/swiftui-details.spec.mjs`: the colour in the ring and in the Mac's capsule; the circular indicator on iPhone,
+iPad, Apple TV and Vision Pro, in both idioms of `catalyst` and as `flutter`'s Cupertino one, as large as the automatic one and without an
+animation, the label under it on an iPhone.
 
 **R-PACK-014.TC-2 — Selected table rows**
 
@@ -1377,6 +1387,9 @@ TC-M: open the gallery at `#pack=swiftui`, compare each card with the same contr
 | C15 | A `Stepper` in a card MUST keep its buttons at their full size inside the card: one wider than the card's column (a label word, the value and the buttons, 10 points apart) reaches into the padding at its right up to 2 points from the card's edge, and then the 10 points at each side of the value give way, down to 3. |
 | C16 | A word of a card's title wider than the card's column MUST reach into the padding at its right up to 2 points from the card's edge and end there in an ellipsis; a title followed by a status or actions in its header is not affected. |
 | C17 | On `desktop` and `wide` forms a `Button` in a `Form`, in a `Section` of it or not, MUST be as wide as its title and its padding, at the start of its row in `.grouped` and of the controls column in `.columns`; only one with `.frame(maxWidth: .infinity)` fills that row or column, and a width of its own is kept, the title centred in either. On `phone` and `tablet` forms it MUST span its row. |
+| C18 | A `ColorPicker` MUST show the colour its `selection:` names, in the Mac's capsule on `desktop` and `wide` forms (R-PACK-048.C16) and in a ring of colours on the others, without a diagnostic; without a colour there it MUST show the accent colour. |
+| C19 | Outside the forms `desktop`, `wide` and `watch`, which have indicators of their own (R-PACK-048), a `ProgressView` without a value MUST be the same spoked activity indicator in the style `.circular` as in `.automatic`, drawn still, its label under it. |
+| C20 | A `PointMark` MUST draw its values as points without a line between them, on every platform of the pack. |
 | V1 | Each variant of each element above, built from its declared sample (R-PACK-013.C4), renders at `fit` with its listed parts present (checked by markup assertions) and, in the gallery, without overlapping boxes. |
 
 ---
@@ -1409,9 +1422,16 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
 
+**As built (#213).** SwiftUI takes an alert's text fields from the closure of its buttons, so they arrive among the actions. They used to
+take the look of a button without its capsule and to count as a third action, which stacked Cancel and OK (C12).
+
 **R-PACK-015.TC-1 — SwiftUI presentations**
 
 Python and TypeScript render tests per element asserting the parts (alert title, message, capsule actions; action-sheet rows and separate cancel; popover arrow; sheet grabber; tab item); browser box checks at `fit`. Button children become actions (C9); a popover alone has its anchor (C10); a lone `Tab` is a one-item bar (C11). Built as IT-20; the Mac's alert is measured by IT-104 (R-PACK-048.TC-1).
+
+C12 is measured in both letters by `typescript/tests/browser/swiftui-details.spec.mjs`: on an iPhone, an iPad, at `fit` and in `catalyst`'s
+iPad idiom, light and dark, the field has a fill, its text at its start and more than 80 % of the card's width, and the two buttons stand
+side by side below it, equally wide; two fields stand one above the other, and three buttons still stack; on a watch the field and the buttons follow one another, each across the card.
 
 **R-PACK-015.TC-2 — SwiftUI navigation containers**
 
@@ -1436,6 +1456,7 @@ TC-M: compare the gallery cards with Apple's iOS 26 and macOS 26 HIG screenshots
 | C9 | In every pack, a dialog whose variant is `alert` or `action-sheet` and that has no `actions:` MUST render its `Button` children as its actions, in order and with their roles, and its other children in its body. |
 | C10 | In every pack, a dialog of variant `popover` written on its own MUST render a placeholder anchor button above its surface; a pack other than `swiftui` MAY omit the arrow. |
 | C11 | In every pack, a `Tab` written outside a `TabView` MUST render as a tab bar with that one tab selected, placed as the pack's `TabView` places its bar. |
+| C12 | A `TextField` or `SecureField` among an `Alert`'s actions MUST be drawn as a filled field with its placeholder at its start, above the buttons and across the card, and MUST NOT count among the actions that C1 stacks, so two buttons stay side by side below it; on a `watch` form the fields and the buttons stand one under the other, and on `desktop` and `wide` forms the field is the Mac's bordered one. |
 | V1 | Each element above renders from its declared sample (R-PACK-013.C4); `NavigationSplitView { List { Label("Inbox", systemImage: "tray") } .navigationTitle("Mail") } detail: { Text("Select a message") }` renders a sidebar column with the title Mail and an Inbox row beside a detail column. |
 
 ---
@@ -1633,6 +1654,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
 | 0.26.24 | 2026-12-16 | as built (#201): text of every element sample at AA, inks for named colours, label colours on charts and callouts, grey disabled buttons in android and flutter; the current page in vuetify; as built (#201): the white clock and date over the home screen's wallpaper named as the exception to AA |
 | 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |
 | 0.26.22 | 2026-12-16 | as built (#200): content past its card or screen in admin-console, data-table and dashboard; minDevice of a table column; compact variants in small retro packs |
@@ -1724,6 +1746,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.22 | 2026-12-16 | as built (#200): content past its card or screen in admin-console, data-table and dashboard; minDevice of a table column; compact variants in small retro packs |
 | 0.26.20 | 2026-12-16 | as built (#212): the Mac's date field, radio buttons, switch, alert and smaller controls at desktop and wide; a phone's columns form has its button among the controls; a platform's Reference page names its own version |
 | 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |

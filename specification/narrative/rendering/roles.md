@@ -91,7 +91,7 @@ search field in an app bar). The table is generated from the renderer.
 | `kanbancard` | `KanbanCard` | `assignee`, `assignees`, `attachments`, `comments`, `cover`, `description`, `due`, `image`, `labels`, `priority`, `subtitle`, `tags`, `title` | `avatar`, `avatars`, `cover`, `desc`, `footer`, `meta`, `metas`, `tag`, `tags`, `title` | `hue`, `priority` |
 | `kbd` | `Kbd` | `key`, `keys`, `shortcut`, `text` | `key` | — |
 | `label` | `Label` | `badge`, `icon`, `image`, `labelStyle`, `systemImage`, `title` | `badge`, `icon`, `title` | — |
-| `labeled` | `LabeledContent` | `content`, `key`, `label`, `text`, `title`, `value` | `label`, `value` | — |
+| `labeled` | `LabeledContent` | `content`, `key`, `label`, `selection`, `text`, `title`, `value` | `label`, `value` | — |
 | `link` | `Link` | `icon`, `label`, `systemImage`, `text`, `title` | `icon` | — |
 | `list` | `List` | `header`, `title` | `header` | `sections` |
 | `listitem` | `ListItem`, `NavigationLink`, `Row` | `accessory`, `actions`, `avatar`, `badge`, `checkbox`, `checked`, `chevron`, `count`, `description`, `detail`, `disclosure`, `highlight`, `icon`, `iconColor`, `image`, `info`, `label`, `leading`, `leadingIcon`, `meta`, `navigation`, `overline`, `primary`, `secondary`, `secondaryText`, `startIcon`, `status`, `subtitle`, `systemImage`, `systemName`, `text`, `thumbnail`, `title`, `trailing`, `trailingText`, `value` | `badge`, `box`, `chevron`, `detail`, `leading`, `overline`, `subtitle`, `text`, `title`, `trailing` | `checked`, `child`, `el`, `lines`, `status` |
@@ -183,6 +183,7 @@ timelineitem, gantt, schedule, kbd, skeleton, swatches, canvas, media, emptystat
 | 0.25.16 | 2026-12-14 | As built (#174): the `listitem` role writes `data-status` from `status` or `highlight`, as it always has; first exercised in the corpus by the `fluent-web` Persona (`presence:` → `status`) |
 | 0.26.1 | 2026-12-15 | As built (#188): the `schedule` role writes `data-short` on an event shorter than an hour (R-PACK-008.C45); a chart's `svg` part names its logical height in `--mkd-plot-h` |
 | 0.26.15 | 2026-12-15 | As built (#195): the `card` role's file-panel parts and `data-panel`; the `table` role reads `sortOrder`, draws `disclosure` and writes `data-expanded`, `data-level`; the `tablerow` role reads `cells`, `isExpanded` |
+| 0.26.25 | 2026-12-16 | As built (#213): the `labeled` role reads `selection`, the chosen colour of a `ColorPicker` (R-PACK-014.C18) |
 | 0.26.16 | 2026-12-15 | As built (#196): the `card` role reads `isPlaying` and draws the parts of Now Playing and of a notification (`transport`, `key`, `keys`, `appicon`, `platter`) with `data-key`; a `slider` at the `watch` form names its steps in `--mkd-steps` |
 | 0.26.22 | 2026-12-16 | As built (#200): the `table` role writes `data-min-device` on the head and cells of a column with `minDevice` (R-PACK-009.C4) |
 | 0.26.23 | 2026-12-16 | As built (#215): the `calendar` role draws the parts `month`, `clock`, `hour` and `period` for a date picker drawn as `monthAndClock` (R-DEV-011.C13) |

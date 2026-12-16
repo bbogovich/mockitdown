@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: SwiftUI control variants
-verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C15, C16, C17]
+verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C15, C16, C17, C18, C19, C20]
 ---
 
 Python and TypeScript render tests (conformance cases) per element and variant asserting the listed parts (e.g. graphical DatePicker has 7 weekday cells and one selected day; Picker .segmented has one segment per option; Gauge default is a linear track). Implemented as IT-19 (`python/tests/test_swiftui_controls.py` and the `control-*` conformance cases).
@@ -22,3 +22,9 @@ In `swiftui` and in `catalyst`'s Mac idiom, at `desktop` and `wide`, in each of 
 section are their title's width and 24 points, all at the left edge of the text field's control (`.columns`, `.automatic`) or
 of their row (`.grouped`); a button 120 points wide stays so, and one with `.frame(maxWidth: .infinity)` reaches the row's
 right end. On a `swiftui` phone and tablet and in `catalyst`'s iPad idiom every button spans its row.
+
+C18 to C20 are checked by `python/tests/test_swiftui_details.py` (the colour in the markup, no diagnostic, the mark's circles and no
+polyline) and the conformance case `swiftui-details`, and C18 and C19 drawn, C19 in light and dark, in both letters by
+`typescript/tests/browser/swiftui-details.spec.mjs`: the colour in the ring and in the Mac's capsule; the circular indicator on iPhone,
+iPad, Apple TV and Vision Pro, in both idioms of `catalyst` and as `flutter`'s Cupertino one, as large as the automatic one and without an
+animation, the label under it on an iPhone.

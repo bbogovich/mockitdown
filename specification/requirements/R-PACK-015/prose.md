@@ -21,3 +21,6 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
+
+**As built (#213).** SwiftUI takes an alert's text fields from the closure of its buttons, so they arrive among the actions. They used to
+take the look of a button without its capsule and to count as a third action, which stacked Cancel and OK (C12).

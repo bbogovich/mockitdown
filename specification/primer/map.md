@@ -162,8 +162,8 @@ R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
 R-PACK-012 | requirements | active | 0.26.13 r9 | PACK.1 | Pack reference gallery and site sections
 R-PACK-013 | requirements | active | 0.26.16 r6 | PACK.1 | Element samples
-R-PACK-014 | requirements | active | 0.26.23 r17 | PACK.1 | SwiftUI control styles
-R-PACK-015 | requirements | active | 0.26.20 r10 | PACK.1 | SwiftUI presentations and navigation
+R-PACK-014 | requirements | active | 0.26.25 r18 | PACK.1 | SwiftUI control styles
+R-PACK-015 | requirements | active | 0.26.25 r11 | PACK.1 | SwiftUI presentations and navigation
 R-PACK-016 | requirements | active | 0.23.4 r12 | PACK.3 | Role rules
 R-PACK-017 | requirements | active | 0.13.12 r6 | PACK.3 | Typed parameters and modifiers
 R-PACK-018 | requirements | active | 0.24.6 r7 | PACK.4 | Stylesheet partials
@@ -172,7 +172,7 @@ R-PACK-020 | requirements | active | 0.26.22 r11 | PACK.5 | Windows 1.0 in its d
 R-PACK-021 | requirements | active | 0.26.22 r11 | PACK.5 | Apple IIgs GS/OS beyond the Finder window
 R-PACK-022 | requirements | active | 0.26.22 r8 | PACK.5 | Atari ST GEM pack
 R-PACK-023 | requirements | active | 0.26.22 r8 | PACK.5 | GEOS pack
-R-PACK-024 | requirements | active | 0.26.22 r8 | PACK.5 | RISC OS pack
+R-PACK-024 | requirements | active | 0.26.25 r9 | PACK.5 | RISC OS pack
 R-PACK-025 | requirements | active | 0.23.1 r7 | PACK.5 | BeOS pack
 R-PACK-026 | requirements | active | 0.23.1 r7 | PACK.5 | Apple Newton pack
 R-PACK-027 | requirements | active | 0.23.1 r7 | PACK.5 | Palm OS pack
@@ -189,7 +189,7 @@ R-PACK-037 | requirements | active | 0.23.19 r3 | PACK.5 | PERQ pack
 R-PACK-038 | requirements | active | 0.26.22 r4 | PACK.5 | Visi On pack
 R-PACK-039 | requirements | active | 0.23.23 r3 | PACK.5 | Sun NeWS pack
 R-PACK-040 | requirements | active | 0.25.14 r2 | PACK.5 | Classic AppKit pack
-R-PACK-041 | requirements | active | 0.26.23 r5 | PACK.5 | Mac Catalyst pack
+R-PACK-041 | requirements | active | 0.26.25 r6 | PACK.5 | Mac Catalyst pack
 R-PACK-042 | requirements | active | 0.25.17 r2 | PACK.5 | Fluent UI React v9 pack
 R-PACK-043 | requirements | active | 0.25.27 r3 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.25.21 r2 | PACK.5 | Chakra UI v3 pack
@@ -208,7 +208,7 @@ R-REND-008 | requirements | active | 0.12.10 r2 | REND.1 | Unknown elements and 
 R-REND-009 | requirements | active | 0.26.7 r2 | REND.1 | Presentations and navigation composition
 R-REND-010 | requirements | active | 0.26.7 r1 | REND.1 | Elements table and source disclosure
 R-REND-011 | requirements | active | 0.12.10 r1 | REND.2 | Non-standard component roles
-R-REND-012 | requirements | active | 0.26.18 r5 | REND.2 | Charts
+R-REND-012 | requirements | active | 0.26.25 r6 | REND.2 | Charts
 R-REND-013 | requirements | active | 0.15.2 r4 | REND.1 | Rows without overlap
 R-REND-014 | requirements | active | 0.25.22 r6 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.26.7 r4 | REPO.1 | Repository layout

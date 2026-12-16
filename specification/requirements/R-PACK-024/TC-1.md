@@ -1,7 +1,7 @@
 ---
 id: TC-1
 title: The riscos pack, automated
-verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13]
+verifies: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14]
 ---
 
 New tests, written by the issue that builds the pack:
@@ -56,3 +56,6 @@ New tests, written by the issue that builds the pack:
    `rgb(221, 0, 0)`; at least three applications stand on the icon bar, the `TaskManagerIcon` last; Draw shows at
    least eight tools, the save box and a focused window. `period.spec.mjs` checks `riscos` light and dark like
    every pack with a period (R-PACK-031.TC-1) (C11, C12).
+
+8. `typescript/tests/browser/swiftui-details.spec.mjs`, in both letters: the badge of an `IconButton` and of a `Button` with a
+   picture alone stands right of the picture and within the button (C14).

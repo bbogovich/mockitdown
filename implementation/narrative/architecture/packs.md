@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.203
+impl_version: 0.3.204
 status: draft
 updated: 2026-12-16
 page_id: IMPL.PACKS
@@ -91,6 +91,9 @@ marker, the date picker stepper, the control group menu button) so the markup re
 | List | grouped hairlines; inset on `surface-2`; plain separators; sidebar source list (accent selection, macOS translucent with tinted selection); bordered box with alternating rows | `data-selected` on the selected row's wrapper |
 | Picker | label leading and accent value with up-down chevron; inline rows with checkmark; macOS radio group; palette highlight | `.mkd-wheel` (role `wheel`), palette through `r_segmented`, first option by default, tagged options |
 | Toggle, Button | 51 × 31 switch, tinted button, checkbox; translucent glass capsules with a light edge | — |
+| ColorPicker (C18) | `::after` of the value: a ring of colours round the colour chosen, on a Mac a capsule of it; both read `--mkd-well` and fall back to the accent | `r_labeled` writes `--mkd-well` when `selection:` resolves to a colour |
+| ProgressView without a value (C19) | `cupertino.css`: the spokes on `__track`, or in the style `.circular` on `__ring`, whose own svg is hidden; a column, so the label stands under it | — |
+| PointMark (C20) | — | `kind: scatter` in `pack.json` |
 
 **A button in a form** (C17). The rows of a form stretch their `Button`, which is right on iOS and iPadOS. For the
 `desktop` and `wide` frames one rule beside the macOS controls sets `align-self: flex-start; justify-self: start` on it
@@ -114,7 +117,7 @@ The presentation and navigation blocks of the SwiftUI `pack.css` draw:
 
 | Element | CSS |
 |---|---|
-| Alert | glass card 300 wide, `--mkd-radius-alert` (34 px, a pack token), bold centred title and message; actions as 48-pixel grey capsules, side by side for two (cancel first), stacked for three or more (cancel last); destructive red, prominent accent |
+| Alert | glass card 300 wide, `--mkd-radius-alert` (34 px, a pack token), bold centred title and message; actions as 48-pixel grey capsules, side by side for two (cancel first), stacked for three or more (cancel last); destructive red, prominent accent. A text field among the actions (C12) has `order: -2` and the whole row of the wrapping flex box, and the rule that stacks three counts `:nth-child(3 of :not(.mkd-textfield))`; on a watch `swiftui-watch-controls.css` keeps one column |
 | ConfirmationDialog | phone: the header, message and rows as one glass panel (28-pixel corners, hairline rows), the cancel action as its own glass capsule below; with `ipados` or `macos` chrome the alert selector applies (`:is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"])`) and the phone rules are limited to other chrome |
 | Popover | glass bubble, no dimming (transparent scrim), `.mkd-dialog__arrow` / `.mkd-presented__arrow` as a clipped triangle above it |
 | Sheet | a grid: title between the first action (leading) and the last (trailing, accent) as glass capsules (`.mkd-dialog__actions { display: contents }`), the content as a grouped section |
@@ -168,7 +171,7 @@ The partial stands after `swiftui-mac-chrome.css`, since a window's tabs stand i
 | `Picker` (C16) | `formVariants` draws `.inline` as `radioGroup`, and `r_radiogroup` / `radiogroup` writes the variant drawn as `data-variant`. The rows with a check mark in `swiftui-core.css` leave out a radio group of that variant at the Mac's forms |
 | Controls of a `.columns` form (C16) | each is a subgrid over both columns: label trailing, without a colon (#215), control leading. A `.switch` is taken out of the check box rules in `swiftui-controls.css` and is a subgrid too, but not in `catalyst`'s Mac idiom |
 | `Alert`, `ConfirmationDialog` (C17) | 260 points; `::before` stands for the app's icon unless the dialog has one. The buttons wrap in reverse (`row wrap-reverse`), so Cancel is first in a row and last in a stack. The first button without a role is the default one when none is prominent. `swiftui-containers.css` keeps the iOS and iPadOS looks and leaves the Mac's forms out of the action sheet |
-| `Stepper`, `ColorPicker`, `DisclosureGroup`, `HelpLink`, loose text fields (C16) | rules on `data-el`, so that `catalyst`'s `UIStepper` and the like keep theirs |
+| `Stepper`, `ColorPicker`, `DisclosureGroup`, `HelpLink`, loose text fields (C16) | rules on `data-el`, so that `catalyst`'s `UIColorWell` and the like keep theirs; the stepper's also name `UIStepper`, which a Mac draws the same (#213) |
 
 ### The Mac's boxes, labels and measures — `swiftui-mac-controls.css` (C18)
 
@@ -1418,7 +1421,7 @@ arrows and `--ro-arrow`, each an inline SVG in Wimp colours).
 | Task Manager | `TaskManager`, `ProgressView` | each task a three-column grid: name, size (`currentValueLabel`), a white track holding the red bar |
 | Menus | `Menu` (menu), `MenuItem` (menuitem) | open: the trigger is the title, a light grey bar, the popup static below it; items black on white, the tick (`checked`) at the left, `.submenu()` (`kind: submenu`) or nested items a white arrow at the right, `.highlighted()` inverted; a divider a 2px dashed rule |
 | Dialogues | `SaveBox`, `Dialogue`, `ErrorBox` (dialog) | a cream title bar on a light grey box; `Dialogue` (380 points) adds the back and close icons on a grey title bar; `SaveBox` (250 points) a grid: the file's glyph above the name, drawn as a writable field from the dialog's message, and OK; `ErrorBox` (400 points) the message centred above OK and Cancel |
-| Controls | `ActionButton`, `DefaultActionButton` (`variant: default`), `BumpIcon` (`variant: bump`), `OptionIcon` (radio), `CheckIcon` (checkbox), `WritableIcon` (textfield), `Slider`, `Toolbox` (vstack) | buttons light grey with a black border, the default one ringed by a second black line (`box-shadow`); bump icons light blue with the white arrow glyph; option icons a rotated square with a green centre; check icons (and switches) a white square with a dark blue star of gradients; the focused field's red caret; sliders and progress a red bar in a white box; a stepper's minus and plus drawn as bump icons each side of its value; Draw's toolbox a column of 34 × 30 buttons, the chosen one black with its tool in white |
+| Controls | `ActionButton`, `DefaultActionButton` (`variant: default`), `BumpIcon` (`variant: bump`), `OptionIcon` (radio), `CheckIcon` (checkbox), `WritableIcon` (textfield), `Slider`, `Toolbox` (vstack) | buttons light grey with a black border, the default one ringed by a second black line (`box-shadow`); bump icons light blue with the white arrow glyph; option icons a rotated square with a green centre; check icons (and switches) a white square with a dark blue star of gradients; the focused field's red caret; sliders and progress a red bar in a white box; a stepper's minus and plus drawn as bump icons each side of its value; the badge of a picture button in the row beside its picture, not over it (C14, #213); Draw's toolbox a column of 34 × 30 buttons, the chosen one black with its tool in white |
 
 The period (R-PACK-031): `palette` the sixteen Wimp colours; 36 glyphs and the core icons for documents,
 folders, applications, discs, the printer, editing, painting, the palette, pictures, the calculator, the bell,
@@ -1824,7 +1827,7 @@ Four `pack.json` keys, read by both registries and inherited (R-PACK-002.C12 to 
 
 **What it takes from SwiftUI for macOS.** The Mac idiom is drawn as `desktop`, so `swiftui-mac-windows.css` applies to it: plain
 buttons are push buttons, sheets cards, a `TabView` a segmented control, form rows stand as on a Mac, and alerts, `DatePicker`, `Picker`,
-`Stepper` and the loose text fields are the Mac's (#212), as are the boxes, labels and measures of `swiftui-mac-controls.css` (#215). A `.switch` stays a check box there, and `UIDatePicker` and `UIStepper` keep their own look. The iPad idiom is
+`Stepper` and the loose text fields are the Mac's (#212), as are the boxes, labels and measures of `swiftui-mac-controls.css` (#215). `UIStepper` has the arrows of `Stepper` (#213). A `.switch` stays a check box there, and `UIDatePicker` keeps its own look. The iPad idiom is
 `tablet` and keeps the iPadOS look. The new elements are inherited (246 in all); Catalyst has no platforms, so none is left
 out although Apple lists only `DisclosureTableRow` for it, and none of the watch's three.
 
@@ -1974,3 +1977,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.201 | 2026-12-16 | Content in its card and on the screen: `minDevice`, the adaptive column, a scroll view under the home indicator, the badge beside a word, the compact variants (R-PACK-008.C47, R-PACK-009.C4, C5, #200) |
 | 0.3.202 | 2026-12-16 | `swiftui`: the rest of the Mac's controls, boxes and labels in `swiftui-mac-controls.css`; the month with its clock; samples for macOS (R-PACK-048.C18, R-DEV-011.C13, #215) |
 | 0.3.203 | 2026-12-16 | `android`, `flutter`: inks for text in named colours, label colours on charts and callouts, grey disabled buttons; `vuetify`: the current page's number (R-PACK-008.C44, C48, #201) |
+| 0.3.204 | 2026-12-16 | `swiftui`: the circular indicator, a `ColorPicker`'s chosen colour, `PointMark`, an alert's text fields, the drop; `UIStepper` in `catalyst`'s Mac idiom; the badge of a picture button in `riscos` (R-PACK-014.C18 to C20, R-PACK-015.C12, R-PACK-041.C3, R-PACK-024.C14, #213) |

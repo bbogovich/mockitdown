@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.25 | 2026-12-16 | `PACK.1`, `PACK.5`, `REND.2` | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
 | 0.26.24 | 2026-12-16 | `PACK.1` | as built (#201): text of every element sample and example of android and flutter at AA but for Cupertino and the home screen's wallpaper, grey disabled buttons, the current page in vuetify |
 | 0.26.23 | 2026-12-16 | `PACK.1`, `PACK.5`, `REND.2` | as built (#215): the rest of the Mac's controls, boxes and labels in swiftui at desktop and wide, and in catalyst's Mac idiom |
 | 0.26.22 | 2026-12-16 | `PACK.1`, `PACK.5` | admin-console, data-table and dashboard keep their content in its card and on the screen in every pack: TableColumn(minDevice:), compact variants in the small retro packs (#200) |

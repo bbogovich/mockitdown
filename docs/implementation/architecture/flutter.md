@@ -1,6 +1,6 @@
 ---
 title: Flutter (flutter)
-impl_version: 0.3.203
+impl_version: 0.3.204
 status: draft
 updated: 2026-12-16
 page_id: IMPL.FLUTTER
@@ -100,3 +100,4 @@ IT-99 (`python/tests/test_flutter.py`, `typescript/tests/browser/flutter.spec.mj
 | 0.3.175 | 2026-12-15 | Page written: the flutter pack, its two forms, the shared Cupertino partial, tokens, differences from Compose, the roadmap page (#182) |
 | 0.3.179 | 2026-12-15 | The outlined coloured button, the sheet's sides, `fg-3` and green now come from `android` (#187) |
 | 0.3.203 | 2026-12-16 | `ink-purple`, `on-chart-1` and `on-chart-4` of the seed scheme; the other inks from `android` (#201) |
+| 0.3.204 | 2026-12-16 | `CupertinoActivityIndicator` of the variant `circular` shows its spokes (the shared partial, #213) |

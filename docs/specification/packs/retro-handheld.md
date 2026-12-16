@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.26.23
+spec_version: 0.26.25
 status: draft
 updated: 2026-12-16
 page_id: PACK.5
@@ -649,6 +649,9 @@ desktop (`riscos-desktop`, also the conformance case `riscos-screen`), Edit, its
 drawn in the pack's own glyph, so the pack carries a trademark notice. The shared examples needed no variant
 and no omission: the period rules reduce them to the sixteen colours, the pack's icons and its controls.
 
+**As built (#213).** RISC OS has no badges; the shared `admin-console` puts one on its bell. The pack's border is square and its icon
+fills the button, so a badge over the corner, as other packs draw it, covered the icon's edge (C14).
+
 **R-PACK-024.TC-1 — The riscos pack, automated**
 
 New tests, written by the issue that builds the pack:
@@ -704,6 +707,9 @@ New tests, written by the issue that builds the pack:
    least eight tools, the save box and a focused window. `period.spec.mjs` checks `riscos` light and dark like
    every pack with a period (R-PACK-031.TC-1) (C11, C12).
 
+8. `typescript/tests/browser/swiftui-details.spec.mjs`, in both letters: the badge of an `IconButton` and of a `Button` with a
+   picture alone stands right of the picture and within the button (C14).
+
 **R-PACK-024.TC-M1 — The riscos pack looks like the real system**
 
 Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and
@@ -728,6 +734,7 @@ clause).
 | C11 | The gallery MUST show, after `riscos-desktop`, the pack's desktop with applications running and a second application mimic (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["riscos"]`, device `desktop` and chrome `none`: `riscos-running`, Edit with a letter open and the input focus, the Task Manager's window, and Edit's menu popped up with its Display submenu, and `riscos-draw`, Draw with its toolbox (the rectangle tool in use), a drawing in the Wimp colours and the save box; the pack's example-site page MUST show `riscos-desktop` and `riscos-running`. |
 | C12 | The pack MUST declare its period (R-PACK-031): the sixteen Wimp colours as its palette, the core icons for documents, folders, applications, discs, the printer, editing, painting, the palette, pictures, the calculator, the bell, settings, help, the chevrons and arrows, minus and plus (a stepper's bump icons), the tick and the shapes drawn as its own glyphs, other icons as their words (a picture button growing to hold the word), and pictures dithered to the palette; every shared example of `shared/patterns/` MUST be shown in the pack's own forms, with no omission, and no variant but the compact ones of R-PACK-008.C47 (R-PACK-031.C6). |
 | C13 | The pack MUST draw the Acorn logo as its glyph `acorn-logo` (ADR-16), shown by `TaskManagerIcon` at the right end of the icon bar, and declare the notice "Acorn, the Acorn logo and Archimedes are trademarks of Acorn Computers Ltd; RISC OS is a trademark of RISC OS Developments Ltd." (R-PACK-008.C11). |
+| C14 | The badge of a picture button MUST stand beside the picture, inside the button's border, which widens for it, and MUST NOT cover any of the picture. |
 | V1 | The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, and its key colours and parts are present. |
 
 ---
@@ -1732,6 +1739,9 @@ Built in one issue: most of the drawing is the `swiftui` pack's.
 **What the Mac elements of `swiftui` change here (#195).** The Mac idiom is swiftui's `desktop` form, so its sheets are cards, its
 `TabView` is a segmented control and its unstyled SwiftUI buttons are push buttons; the iPad idiom is the `tablet` form and did not change.
 
+**The stepper (#213).** `UIStepper` was drawn with minus and plus in both idioms. A Catalyst app run on macOS 27 draws `UIStepper` and
+SwiftUI's `Stepper` alike: up and down arrows in the Mac idiom, the capsule of minus and plus in the iPad idiom (C3).
+
 **R-PACK-041.TC-1 — The pack, automated**
 
 1. `CatalystPackTests` (`python/tests/test_catalyst.py`): the pack's `pack.json` has the framework, version, modules, devices, chrome, tokens, elements with their roles
@@ -1748,6 +1758,9 @@ Built in one issue: most of the drawing is the `swiftui` pack's.
    text) in the Mac idiom; in the iPad idiom the first is the wheels and the second the date and time capsules (C3).
 6. Browser test, light and dark: `UIButton` `.gray` and `.tinted` have a grey and a tinted fill, each different from the
    plain and the `.filled` button's, in both idioms (C4).
+
+7. Browser test (`typescript/tests/browser/swiftui-details.spec.mjs`), in both letters: `UIStepper` and `Stepper` are the Mac's 20 × 24
+   points of two arrows in the Mac idiom, and minus and plus beside each other in the iPad idiom (C3).
 
 **R-PACK-041.TC-2 — The pack's examples**
 
@@ -1767,7 +1780,7 @@ citing the clause).
 |---|---|
 | C1 | The pack `catalyst` MUST extend `swiftui` and imitate apps built with Mac Catalyst on macOS 26, with `framework` naming "Mac Catalyst · UIKit on macOS 26", `version` "macOS 26", and the import modules `MacCatalyst`, `Catalyst` and `UIKit` (`UIKit` selecting it only when no other import or directive selects a pack, R-EVAL-011.C3), listed in the Desktop group directly after `appkit-classic` as a toolkit, not an operating system (R-PACK-008.C12). |
 | C2 | Its default device MUST be `desktop` with chrome `macos`, offering the forms `phone` to `wide` but not swiftui's `watch`, `vision` and `tv`, and it MUST offer the same source in both idioms (`pack.json` `idioms` and `idiom`, R-PACK-002.C12): the Mac idiom by default, drawn as swiftui's `desktop` form, and the iPad idiom for the screen whose root view carries `.userInterfaceIdiom(.pad)`, drawn as its `tablet` form; either is drawn inside the device's own frame, size and chrome, the frame carrying `data-idiom` (`mac` or `pad`), and an unknown idiom MUST warn (code `modifier`) and draw the Mac idiom. |
-| C3 | In the iPad idiom the interface MUST be drawn as iPadOS draws it, controls included, scaled to 77 % (17-point body text at 13.09 points), the column titles of the unified toolbar kept at the Mac's 15 points; in the Mac idiom it MUST be drawn at 100 % with the Mac's controls: push buttons, pop-up buttons and check boxes in place of capsules, menus and switches (every toggle a check box before its label, a `UIPickerView` a pop-up button, a `UIDatePicker` of style `.compact` or `.wheels` the Mac's bordered date field, since that idiom has no wheels), sheets, tabs, alerts and SwiftUI's own controls as swiftui draws them on a Mac (R-PACK-048.C11, C16 to C18), and 13-point body text; `fit` (the Reference) MUST draw the Mac idiom. |
+| C3 | In the iPad idiom the interface MUST be drawn as iPadOS draws it, controls included, scaled to 77 % (17-point body text at 13.09 points), the column titles of the unified toolbar kept at the Mac's 15 points; in the Mac idiom it MUST be drawn at 100 % with the Mac's controls: push buttons, pop-up buttons and check boxes in place of capsules, menus and switches (every toggle a check box before its label, a `UIPickerView` a pop-up button, a `UIDatePicker` of style `.compact` or `.wheels` the Mac's bordered date field, since that idiom has no wheels, a `UIStepper` the two arrows one above the other that `Stepper` has), sheets, tabs, alerts and SwiftUI's own controls as swiftui draws them on a Mac (R-PACK-048.C11, C16 to C18), and 13-point body text; `fit` (the Reference) MUST draw the Mac idiom. |
 | C4 | The pack MUST add UIKit's names over existing roles (with `UIBarButtonItem` and `UIAction` besides), UIKit's names of a style mapped onto those swiftui draws (`pack.json` `variantNames`, R-PACK-002.C13: `.filled` as `.borderedProminent`, `.roundedRect` as `.roundedBorder`, `.inline` as `.graphical`, `.wheels` as `.wheel`, `.actionSheet` as `action-sheet`) and a `UIButton` of style `.gray` or `.tinted` drawn in either idiom as a capsule of its own fill (grey; the tint at 15 %, the danger colour for a destructive one), its title in the tint but in the label colour on the grey one in the Mac idiom, where both have the push button's size, at least: `UINavigationController`, `UINavigationBar`, `UISplitViewController`, `UITabBarController`, `UITableView` (plain, grouped, inset grouped), `UITableViewCell`, `UICollectionView`, `UICollectionViewCell`, `UIButton`, `UISwitch`, `UISlider`, `UIStepper`, `UISegmentedControl`, `UIPageControl`, `UITextField`, `UITextView`, `UISearchBar`, `UILabel`, `UIImageView`, `UIStackView`, `UIProgressView`, `UIActivityIndicatorView`, `UIDatePicker`, `UIPickerView`, `UIColorWell`, `UIAlertController` (alert and action sheet), `UIMenu`, `UIToolbar` and `NSToolbar`. |
 | C5 | With `NSToolbar` in the window — `NSToolbar()` written first in the screen, before the root view (`pack.json` `windowToolbar`, R-PACK-002.C14), which the title bar consumes — the navigation bar's title and items MUST move to the Mac's unified toolbar; without it the navigation bar MUST stay inside the window below the title bar, as a Catalyst app without a toolbar shows it; an `NSToolbar` there with content MUST warn (code `chrome`) that its items come from the navigation bar; on its own `NSToolbar` MUST be drawn as a bar. |
 | C6 | The gallery MUST show the pack's own examples before the shared ones, each a pattern with `"packs": ["catalyst"]`: `catalyst-mac-idiom` (a recipes app with a sidebar, a list and a detail in the Mac idiom), `catalyst-ipad-idiom` (the same app and data in the iPad idiom) and `catalyst-settings` (a Mac preferences window of a Catalyst app); content is invented, and the example-site page MUST show the first two one after the other and say how they differ. |
@@ -2859,6 +2872,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
 | 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |
 | 0.26.22 | 2026-12-16 | as built (#200): content past its card or screen in admin-console, data-table and dashboard; minDevice of a table column; compact variants in small retro packs |
 | 0.26.20 | 2026-12-16 | as built (#212): the Mac's date field, radio buttons, switch, alert and smaller controls at desktop and wide; a phone's columns form has its button among the controls; a platform's Reference page names its own version |
@@ -2932,6 +2946,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |
 | 0.26.22 | 2026-12-16 | as built (#200): content past its card or screen in admin-console, data-table and dashboard; minDevice of a table column; compact variants in small retro packs |
 | 0.26.20 | 2026-12-16 | as built (#212): the Mac's date field, radio buttons, switch, alert and smaller controls at desktop and wide; a phone's columns form has its button among the controls; a platform's Reference page names its own version |
 | 0.26.19 | 2026-12-16 | as built (#211): a shared example that names a device the platform lacks is drawn on the platform's widest form, SwiftUI for iOS and iPadOS on an iPad |

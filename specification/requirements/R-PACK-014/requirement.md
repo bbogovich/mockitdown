@@ -2,8 +2,8 @@
 id: R-PACK-014
 title: SwiftUI control styles
 status: active
-version: 0.26.23
-rev: 17
+version: 0.26.25
+rev: 18
 page: PACK.1
 slot: reqs
 order: 999
@@ -11,7 +11,7 @@ source: [SRC-9]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-REND-013, R-PACK-013]
-hash: 9dbeb31f059c
+hash: 4428328e8efc
 refs: [R-DEV-010, R-PACK-013, R-PACK-048, R-REND-013]
 pins: [specification@0.24.6]
 ---
@@ -33,4 +33,7 @@ C14: A `Table` row marked `.selected()` MUST be drawn with the accent background
 C15: A `Stepper` in a card MUST keep its buttons at their full size inside the card: one wider than the card's column (a label word, the value and the buttons, 10 points apart) reaches into the padding at its right up to 2 points from the card's edge, and then the 10 points at each side of the value give way, down to 3.
 C16: A word of a card's title wider than the card's column MUST reach into the padding at its right up to 2 points from the card's edge and end there in an ellipsis; a title followed by a status or actions in its header is not affected.
 C17: On `desktop` and `wide` forms a `Button` in a `Form`, in a `Section` of it or not, MUST be as wide as its title and its padding, at the start of its row in `.grouped` and of the controls column in `.columns`; only one with `.frame(maxWidth: .infinity)` fills that row or column, and a width of its own is kept, the title centred in either. On `phone` and `tablet` forms it MUST span its row.
+C18: A `ColorPicker` MUST show the colour its `selection:` names, in the Mac's capsule on `desktop` and `wide` forms (R-PACK-048.C16) and in a ring of colours on the others, without a diagnostic; without a colour there it MUST show the accent colour.
+C19: Outside the forms `desktop`, `wide` and `watch`, which have indicators of their own (R-PACK-048), a `ProgressView` without a value MUST be the same spoked activity indicator in the style `.circular` as in `.automatic`, drawn still, its label under it.
+C20: A `PointMark` MUST draw its values as points without a line between them, on every platform of the pack.
 V1: Each variant of each element above, built from its declared sample (R-PACK-013.C4), renders at `fit` with its listed parts present (checked by markup assertions) and, in the gallery, without overlapping boxes.

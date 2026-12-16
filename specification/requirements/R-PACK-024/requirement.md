@@ -2,8 +2,8 @@
 id: R-PACK-024
 title: RISC OS pack
 status: active
-version: 0.26.22
-rev: 8
+version: 0.26.25
+rev: 9
 page: PACK.5
 slot: reqs
 order: 6
@@ -11,7 +11,7 @@ source: [SRC-18]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018]
-hash: 735bdc59f7e3
+hash: 258ac6385dc9
 refs: [ADR-16, R-DEV-001, R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-REPO-004, R-WEB-004]
 pins: [specification@0.26.7]
 ---
@@ -29,4 +29,5 @@ C10: Rules the pack shares with another pack's stylesheet MUST come from a style
 C11: The gallery MUST show, after `riscos-desktop`, the pack's desktop with applications running and a second application mimic (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["riscos"]`, device `desktop` and chrome `none`: `riscos-running`, Edit with a letter open and the input focus, the Task Manager's window, and Edit's menu popped up with its Display submenu, and `riscos-draw`, Draw with its toolbox (the rectangle tool in use), a drawing in the Wimp colours and the save box; the pack's example-site page MUST show `riscos-desktop` and `riscos-running`.
 C12: The pack MUST declare its period (R-PACK-031): the sixteen Wimp colours as its palette, the core icons for documents, folders, applications, discs, the printer, editing, painting, the palette, pictures, the calculator, the bell, settings, help, the chevrons and arrows, minus and plus (a stepper's bump icons), the tick and the shapes drawn as its own glyphs, other icons as their words (a picture button growing to hold the word), and pictures dithered to the palette; every shared example of `shared/patterns/` MUST be shown in the pack's own forms, with no omission, and no variant but the compact ones of R-PACK-008.C47 (R-PACK-031.C6).
 C13: The pack MUST draw the Acorn logo as its glyph `acorn-logo` (ADR-16), shown by `TaskManagerIcon` at the right end of the icon bar, and declare the notice "Acorn, the Acorn logo and Archimedes are trademarks of Acorn Computers Ltd; RISC OS is a trademark of RISC OS Developments Ltd." (R-PACK-008.C11).
+C14: The badge of a picture button MUST stand beside the picture, inside the button's border, which widens for it, and MUST NOT cover any of the picture.
 V1: The pack's elements all render without a diagnostic, its reference page and gallery entry are generated, and its key colours and parts are present.

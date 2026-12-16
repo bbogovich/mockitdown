@@ -2,8 +2,8 @@
 id: R-PACK-015
 title: SwiftUI presentations and navigation
 status: active
-version: 0.26.20
-rev: 10
+version: 0.26.25
+rev: 11
 page: PACK.1
 slot: reqs
 order: 999
@@ -12,7 +12,7 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-DEV-008, R-PACK-013]
 reverse_engineered: true
-hash: 112b388af135
+hash: 9a4a7506b69e
 refs: [R-DEV-008, R-DEV-010, R-PACK-013, R-PACK-048]
 pins: [specification@0.26.7]
 ---
@@ -28,4 +28,5 @@ C8: At `fit` with no device, `NavigationSplitView` MUST render at least 640 × 3
 C9: In every pack, a dialog whose variant is `alert` or `action-sheet` and that has no `actions:` MUST render its `Button` children as its actions, in order and with their roles, and its other children in its body.
 C10: In every pack, a dialog of variant `popover` written on its own MUST render a placeholder anchor button above its surface; a pack other than `swiftui` MAY omit the arrow.
 C11: In every pack, a `Tab` written outside a `TabView` MUST render as a tab bar with that one tab selected, placed as the pack's `TabView` places its bar.
+C12: A `TextField` or `SecureField` among an `Alert`'s actions MUST be drawn as a filled field with its placeholder at its start, above the buttons and across the card, and MUST NOT count among the actions that C1 stacks, so two buttons stay side by side below it; on a `watch` form the fields and the buttons stand one under the other, and on `desktop` and `wide` forms the field is the Mac's bordered one.
 V1: Each element above renders from its declared sample (R-PACK-013.C4); `NavigationSplitView { List { Label("Inbox", systemImage: "tray") } .navigationTitle("Mail") } detail: { Text("Select a message") }` renders a sidebar column with the title Mail and an Inbox row beside a detail column.

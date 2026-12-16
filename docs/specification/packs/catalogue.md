@@ -64,7 +64,7 @@ section of the published site (R-PACK-012).
 | `shadcn` | shadcn/ui · new-york style, neutral base (Radix primitives, Tailwind CSS v4) | shadcn 3 · Tailwind CSS 4 | desktop · browser | `pack="shadcn"`, `import Shadcn`, `import ShadcnUI`, `import Radix` | 154 |
 | `sketch` | Hand-drawn wireframe sketch of the neutral core (paper and pencil, one highlighter) | 1 | desktop · browser | `pack="sketch"`, `import Sketch`, `import HandDrawn`, `import Napkin` | 8 |
 | `slds` | Salesforce Lightning Design System 2 · Cosmos theme (approximated) | 2 | desktop · browser | `pack="slds"`, `import SLDS`, `import Lightning` | 50 |
-| `swiftui` | SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass), watchOS 26, visionOS 26, tvOS 26 | iOS 26 SDK | phone · ios | `pack="swiftui"`, `import SwiftUI` | 118 |
+| `swiftui` | SwiftUI · iOS 26, iPadOS 26, macOS 26 (Liquid Glass), watchOS 26, visionOS 26, tvOS 26 | iOS 26 SDK | phone · ios | `pack="swiftui"`, `import SwiftUI` | 126 |
 | `tailwind` | Catalyst — the Tailwind Plus application UI kit (Headless UI + Tailwind CSS v4), zinc neutrals, plus Tailwind Plus marketing sections | Catalyst 2025 · Tailwind CSS 4.1 | desktop · browser | `pack="tailwind"`, `import Tailwind`, `import TailwindPlus`, `import TailwindCatalyst` | 107 |
 | `visi-on` | VisiCorp Visi On (1983) for the IBM PC: the Applications Manager with Services and Archives, Word, Calc and Graph, 1-bit | Visi On 1.0 | desktop · none | `pack="visi-on"`, `import VisiOn`, `import VisiCorp`, `import ApplicationsManager` | 20 |
 | `vista` | Windows Vista / Windows 7 · Aero Glass (common controls v6, Explorer, Task Dialog, UAC) | Windows Vista (2007) – Windows 7 (2009) | desktop · window | `pack="vista"`, `import WindowsVista`, `import Vista`, `import Aero`, `import Windows7` | 96 |
@@ -2344,11 +2344,11 @@ the [Role catalogue](../rendering/roles.md).
 | `AreaMark` | chart |  | kind: "area" | An area chart: AreaMark(values: [..], labels: [..]) |
 | `AsyncImage` | image | url |  | AsyncImage(url: "photo.jpg") |
 | `BarMark` | chart |  | kind: "bar" | A bar chart: BarMark(values: [..], labels: [..]) |
-| `Button` | button | label |  | Button("Save", systemImage:, role: .destructive/.cancel) · .buttonStyle(.bordered/.borderedProminent/.glass/.glassProminent) · .controlSize(.small/.large) |
+| `Button` | button | label |  | Button("Save", systemImage:, role: .destructive/.cancel) · .buttonStyle(.bordered/.borderedProminent/.glass/.glassProminent) · on the Mac a plain Button is a push button, and .link, .accessoryBar and .accessoryBarAction (bars above content) exist too · .controlSize(.small/.large) |
 | `Canvas` | placeholder | label |  | Canvas drawing placeholder |
 | `Card` | card | title |  | Not SwiftUI: a rounded content tile like GroupBox |
 | `Chart` | chart |  |  | Swift Charts: Chart(kind: .bar/.line/.area/.pie/.donut, values: [..], labels: [..]) or series: [[..], [..]] |
-| `ColorPicker` | labeled | label |  | ColorPicker("Tint", selection: .blue) — label with the rainbow colour well |
+| `ColorPicker` | labeled | label |  | ColorPicker("Tint", selection: .blue) — label with the colour well, which shows the colour chosen (the accent colour without one) |
 | `CommandGroup` | group |  |  | CommandGroup(replacing:/before:/after: .newItem/.saveItem/.pasteboard/…) { Button … } inside .commands { … } — edits a standard menu of the macOS menu bar at that placement |
 | `CommandMenu` | menu | label |  | CommandMenu("Format") { Button("Bold").keyboardShortcut("b"); Divider(); Toggle("Show Ruler", isOn: true) } inside .commands { … } — a menu of the macOS menu bar (render option menubar), added before Window; .open() draws it open |
 | `Complication` | card | title | variant: "circular" | A complication of a WatchFace or a widget of a SmartStack, in its family: .circular (default; the title small under the content), .rectangular (the title in the accent colour over the content), .corner, .inline (one line of text); on the watch, a Gauge in it is drawn as watchOS draws it: .gaugeStyle(.accessoryCircular) an open arc with a marker, .accessoryCircularCapacity a closed ring, .accessoryLinearCapacity a bar (in a .corner one, an arc along the dial), in its .tint(…) or .tint(Gradient(colors: […])): Complication("UV") { Text("3") } |
@@ -2357,21 +2357,22 @@ the [Role catalogue](../rendering/roles.md).
 | `ContainerRelativeShape` | shape |  | shape: "rounded" |  |
 | `ContentUnavailableView` | dialog | title | inline: true, variant: "unavailable" | ContentUnavailableView("No Mail", systemImage: "tray", description: Text("…")) { actions }  |
 | `ControlGroup` | toolbar | label | variant: "automatic" | ControlGroup { Button … } — joined capsule of buttons |
-| `DatePicker` | datepicker | label | variant: "automatic" | DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar |
+| `DatePicker` | datepicker | label | variant: "automatic" | DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar, on a Mac a small month beside a clock |
 | `Desktop` | canvas |  |  | The macOS desktop over its wallpaper, drawn in the stylesheet (never the picture). MenuBar first, then windows, icons and the Dock placed with .position(x:y:) |
 | `DesktopIcon` | label | title |  | A disk, folder or file on the desktop: DesktopIcon("Field Drive", systemImage: "apple.external.disk") |
 | `DisclosureGroup` | accordion | title |  | DisclosureGroup("Advanced", isExpanded: true) { … } |
+| `DisclosureTableRow` | tablerow | cells |  | DisclosureTableRow(["Documents", "--"], isExpanded: true) { TableRow { … } } — a Table row that shows or hides the rows it holds, one step further in |
 | `Dock` | hstack |  |  | The Dock: DockItem…, a DockSeparator, then folders and the Trash |
 | `DockItem` | button | label | variant: "dock" | An icon in the Dock: DockItem("Mail", systemImage: "apple.mail"); .running() adds the dot under it |
 | `DockSeparator` | divider |  |  | The line between the apps and the folders in the Dock |
 | `EditButton` | button | label | label: "Edit" | Toggles a list's edit mode — plain accent text |
 | `EmptyView` | group |  |  | Renders nothing |
 | `FileIcon` | label | title |  | A file or folder in a Finder window, its icon over its name; .selected() |
-| `Form` | form |  | variant: "automatic" | Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows on iPhone and iPad, columns on the Mac · .formStyle(.grouped/.columns) |
+| `Form` | form |  | variant: "automatic" | Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows on iPhone and iPad, columns on the Mac, where buttons, links and menus stand in the controls column · .formStyle(.grouped/.columns) |
 | `Gauge` | progress | value | variant: "automatic" | Gauge(value: 0.7, label: { Text("BPM") }, currentValueLabel: { Text("72") }) · .gaugeStyle(…) |
 | `GeometryReader` | vstack |  |  | Transparent container (stacked) |
 | `GlassEffectContainer` | hstack |  |  | iOS 26: groups glass shapes; renders as an HStack |
-| `GroupBox` | card | title |  | GroupBox("Activity") { … } — rounded secondary-background box |
+| `GroupBox` | card | title |  | GroupBox("Activity") { … } — rounded secondary-background box; on a Mac the label stands above the box |
 | `HSplitView` | hstack |  |  | macOS horizontal split |
 | `HelpLink` | button |  | iconOnly: true, systemImage: "questionmark", variant: "help" | macOS round help (?) button |
 | `HomeDock` | hstack |  |  | The glass Dock of the home screen: AppIcon… without their names |
@@ -2385,7 +2386,7 @@ the [Role catalogue](../rendering/roles.md).
 | `LabeledContent` | labeled | label, value |  | LabeledContent("Version", value: "26.1") — label + secondary value |
 | `LineMark` | chart |  | kind: "line" | A line chart: LineMark(values: [..], labels: [..]) |
 | `Link` | link | label, destination |  | Link("Privacy Policy", destination: url) — accent text |
-| `List` | list |  | variant: "insetGrouped" | List { Section("…") { … } } — inset-grouped by default; .listStyle(.plain/.sidebar/.grouped) |
+| `List` | list |  | variant: "insetGrouped" | List { Section("…") { … } } — inset-grouped by default; .listStyle(.plain/.sidebar/.grouped), on the watch also .carousel and .elliptical |
 | `Map` | placeholder | label | systemImage: "mappin" | MapKit map placeholder (streets, park, water, pin) |
 | `Menu` | menu | label |  | Menu("Sort", systemImage:) { Button … } · open: true shows the glass menu |
 | `MenuBar` | hstack |  |  | The macOS menu bar inside a Desktop: AppleMenu(), AppMenu("Finder"), MenuBarMenu("File")…, Spacer(), MenuBarExtra("wifi")…, MenuBarClock("Mon Nov 23 9:41 AM") |
@@ -2397,55 +2398,62 @@ the [Role catalogue](../rendering/roles.md).
 | `NavigationSplitView` | split |  |  | NavigationSplitView { sidebar } content: { … } detail: { … } — or unlabelled children (first sidebar, last detail); each column's .navigationTitle is its title |
 | `NavigationStack` | navstack |  |  | NavigationStack { … .navigationTitle("Title") .toolbar { … } } · back: "Settings" shows the glass back button |
 | `NavigationView` | navstack |  |  | Deprecated alias of NavigationStack |
+| `NowPlayingView` | card | title |  | The system's Now Playing interface (WatchKit), which fills the display by itself: NowPlayingView("Low Tide", artist: "Harbour Lights", isPlaying: true, progress: 0.4) — what plays, the keys back, play or pause and forward with the progress around the middle one, the output and more; without a title, Not Playing. The app gives it no content: the values only fill the mockup |
+| `OpenPanel` | card | title |  | The panel .fileImporter shows (NSOpenPanel): OpenPanel("Documents", message: "…", prompt: "Import") { Table or List of the files } — its first value is the folder shown; accessoryView: { … } adds controls above the buttons |
 | `Ornament` | hstack |  | variant: "bottom" | A visionOS ornament: controls on glass in a capsule floating at an edge of the window, .bottom (default) overlapping its bottom edge, .top its top edge, .leading and .trailing outside its sides; elsewhere a glass capsule in the flow: Ornament { Button(…)… }.variant(.bottom) |
 | `OutlineGroup` | accordion | title |  | Hierarchical rows; written here as a DisclosureGroup-like node: OutlineGroup("Folder", isExpanded: true) { … } |
 | `PasteButton` | button | label | label: "Paste", systemImage: "doc.on.clipboard", variant: "bordered" | System paste button (bordered capsule) |
 | `PhotosPicker` | button | label | label: "Select Photos", systemImage: "photo" | PhotosPicker("Select Photos", selection:) — opens the photo picker |
 | `Picker` | select | label | variant: "menu" | Picker("Sort", selection: "Date") { Text("Date") … } · .pickerStyle(.segmented/.inline/.navigationLink) |
-| `PointMark` | chart |  | kind: "line" | A point/line chart: PointMark(values: [..]) |
+| `PointMark` | chart |  | kind: "scatter" | A point chart, points without a line: PointMark(values: [..], labels: [..]); points: [[x, y], ..] places them by x |
 | `Popover` | dialog | title | variant: "popover" | Popover("Filters") { … } — glass bubble with an arrow; alone it points at a placeholder button · prefer .popover(isPresented:) |
 | `PosterCard` | card | title | variant: "poster" | A tvOS poster lockup: drawn artwork (the content, layered over a gradient in the tint colour; never a photograph) with its title and subtitle under it; .poster (default) is 2:3, .landscape 16:9; .focused() raises and enlarges it with its shadow on the TV: PosterCard("Harbour Lights", subtitle: "2026") { Image(systemName: "moon") }.tint(.indigo) |
 | `ProgressView` | progress | label |  | ProgressView() spinner, or ProgressView("Uploading", value: 0.4) |
 | `RealityView` | placeholder | label | systemImage: "cube" | RealityKit view placeholder |
 | `RenameButton` | button | label | label: "Rename", systemImage: "pencil" | Triggers a rename action |
 | `Row` | listitem | title |  | Generic row: title, subtitle:, detail:, systemImage:, iconColor:, chevron: |
+| `SavePanel` | card | title |  | The panel .fileExporter shows (NSSavePanel): SavePanel("Harbour survey", location: "Documents") — its first value is the file's name; with the folder's contents in braces it is the expanded panel; accessoryView: { … } holds a format pop-up |
 | `SceneView` | placeholder | label | systemImage: "cube" | SceneKit / RealityKit view placeholder |
 | `ScrollView` | scroll | axes |  | ScrollView { … } or ScrollView(.horizontal) { … } |
 | `ScrollViewReader` | group |  |  | Transparent container |
 | `Section` | section | title |  | Section("Header") { … } footer: { Text("…") } |
 | `SectorMark` | chart |  | kind: "donut" | A donut chart: SectorMark(values: [..], labels: [..]) |
 | `SecureField` | textfield | placeholder | kind: "password" | SecureField("Password", text: $password) |
+| `Settings` | card | title |  | An app's settings window: Settings { TabView { Tab("General", systemImage: "gear") { Form { … } } } } — the panes as a toolbar of icons, the title the selected pane's, the minimise and zoom buttons dimmed |
 | `SettingsLink` | button | label | label: "Settings\u2026" | macOS button that opens the Settings window |
 | `ShareLink` | button | label | label: "Share", systemImage: "square.and.arrow.up" | ShareLink(item: url) — share-sheet button |
-| `Sheet` | dialog | title | variant: "sheet" | Bottom sheet; prefer .sheet(isPresented:) { … } |
+| `Sheet` | dialog | title | variant: "sheet" | Bottom sheet; on the Mac a card in front of its window, its buttons at the bottom; prefer .sheet(isPresented:) { … } |
 | `Shelf` | section | title |  | A tvOS shelf: its title over one row of cards (PosterCard… or any view) that runs on past the screen's trailing edge, as ScrollView(.horizontal) does on the TV; the card marked .focused() is raised and enlarged: Shelf("Up Next") { PosterCard(…)… } |
-| `SignInWithAppleButton` | button | label | label: "Sign in with Apple", variant: "signInWithApple" | AuthenticationServices button — black capsule (white in dark) |
+| `SignInWithAppleButton` | button | label | label: "Sign in with Apple", variant: "signInWithApple" | AuthenticationServices button — black capsule (white in dark); on a Mac a black button 30 points high |
 | `Slider` | slider |  |  | Slider(value: 0.4) { Text("Volume") } minimumValueLabel: { Image(systemName: "speaker") } … |
 | `SmartStack` | vstack |  |  | The watchOS Smart Stack: its widgets (Complication(…).variant(.rectangular) or any view) as rounded platters one below another, under the time: SmartStack { Complication(…)… } |
 | `SpriteView` | placeholder | label | systemImage: "sparkles" | SpriteKit scene placeholder |
-| `Stepper` | stepper | label |  | Stepper("Guests", value: 2) — −/+ capsule |
+| `Stepper` | stepper | label |  | Stepper("Guests", value: 2) — −/+ capsule; on a Mac the small up and down arrows |
 | `Tab` | tab | label |  | Tab("Search", systemImage: "magnifyingglass") { … } · .badge(3) — one tab of a TabView; alone, one tab bar item |
 | `TabSection` | section | title |  | A group of Tabs (sidebar-adaptable TabView) |
-| `TabView` | tabs |  | placement: "bottom" | TabView { Tab("Home", systemImage: "house") { … } } — floating Liquid Glass tab bar · .tabViewStyle(.page) dots · on the watch, vertical pages (.verticalPage) with their indicator beside the Digital Crown · .sidebarAdaptable sidebar on iPad and Mac |
-| `Table` | table |  |  | Table(columns: ["Name", "Size"], rows: [[…]]) or TableColumn / TableRow children — macOS/iPadOS table |
-| `TableColumn` | tablecolumn | title |  | TableColumn("Name") |
+| `TabView` | tabs |  | placement: "bottom" | TabView { Tab("Home", systemImage: "house") { … } } — floating Liquid Glass tab bar; on the Mac a segmented control in the title bar's row · .tabViewStyle(.page) dots · on the watch, vertical pages (.verticalPage) with their indicator beside the Digital Crown · .sidebarAdaptable sidebar on iPad and Mac |
+| `Table` | table |  |  | Table(columns: ["Name", "Size"], rows: [[…]]) or TableColumn / TableRow children — macOS/iPadOS table · sortColumn: "Size", sortOrder: .reverse marks the sorted column · DisclosureTableRow holds rows of its own |
+| `TableColumn` | tablecolumn | title |  | TableColumn("Name"); minDevice: .tablet or .desktop leaves the column out on smaller devices |
 | `TableRow` | tablerow |  |  | TableRow { Text(…) … } |
 | `Text` | text | content |  | Text("Hello") with **bold**, *italic*, `code`; .font(.headline) etc. |
 | `TextEditor` | textfield | text | kind: "multiline" | TextEditor(text: $notes) — multi-line editor |
 | `TextField` | textfield | placeholder |  | TextField("Email", text: $email); plain in a Form, .textFieldStyle(.roundedBorder) elsewhere; axis: .vertical |
+| `TextFieldLink` | button | label |  | A button that asks for text (watchOS): TextFieldLink("Add Note") — pressing it opens the watch's dictation, keyboard and Scribble; TextFieldLink(prompt: Text("Note")) { Label(…) } takes a label of your own |
 | `TimelineView` | group |  |  | Transparent container |
 | `TipView` | alert | title | closable: true, systemImage: "lightbulb" | TipKit tip: TipView("Favorites", message: "Tap the star…") |
-| `Toggle` | toggle | label |  | Toggle("Wi-Fi", isOn: true) — 51×31 green switch; .toggleStyle(.button/.checkbox); on the TV a row reading On or Off, or the words of onText: and offText: |
+| `Toggle` | toggle | label |  | Toggle("Wi-Fi", isOn: true) — 51×31 green switch, on the Mac a check box outside a grouped form; .toggleStyle(.button/.checkbox); on the TV a row reading On or Off, or the words of onText: and offText: |
 | `Toolbar` | toolbar |  |  | Not SwiftUI: an inline bar of controls |
 | `ToolbarItem` | toolbaritem |  |  | ToolbarItem(placement: .topBarTrailing/.topBarLeading/.principal/.bottomBar) { … } |
 | `ToolbarItemGroup` | toolbaritem |  |  | ToolbarItemGroup(placement: .bottomBar) { … } |
 | `ToolbarSpacer` | spacer |  |  | iOS 26: separates toolbar glass groups (.fixed / .flexible) |
 | `TopShelf` | card | title |  | The Top Shelf of the Apple TV Home Screen: drawn artwork (the content, over a gradient in the tint colour) across the top of the screen with the title and subtitle at its bottom leading corner and the page dots; on the TV it runs to the screen's edges, elsewhere it is a wide banner: TopShelf("Harbour Lights", subtitle: "New episodes Fridays") { … } |
 | `UnevenRoundedRectangle` | shape |  | shape: "rounded" |  |
+| `UtilityWindow` | card | title |  | A floating tool window: UtilityWindow("Photo Info") { … } — a low title bar with a centred title; it cannot be minimised |
 | `VSplitView` | vstack |  |  | macOS vertical split |
 | `VideoPlayer` | placeholder | label | systemImage: "play" | AVKit video placeholder with play button |
 | `ViewThatFits` | group |  |  | Renders all candidates; keep one child |
 | `VolumeView` | card | title |  | A visionOS volume, drawn as a framed placeholder: a glass box on its baseplate holding the 3D content, its title on the baseplate: VolumeView("Globe") { Image(systemName: "globe") } |
+| `WKNotificationScene` | card | title | variant: "longLook" | A notification on the watch: .longLook (default), the app's icon over a platter with the time, the title, the text and the app's own content, then its Buttons and the Dismiss button the system adds; .variant(.shortLook), the icon large with the title and the text: WKNotificationScene("High Water", body: "…", systemImage: "bell.fill") { Button("Snooze") } |
 | `WatchFace` | card | title |  | An Apple Watch face (watchOS): the time large at the top trailing corner, an inline Complication at the top leading corner, rectangular ones below, circular ones in a row at the bottom and corner ones in the corners; black in both appearances; on the watch, .variant(.infograph) draws an analogue dial instead, its hands at the time, with up to four circular complications on the dial and four in the corners: WatchFace("10:09") { Complication(…)… } |
 | `WebView` | placeholder | label | systemImage: "globe" | iOS 26 SwiftUI WebView placeholder |
 | `Window` | card | title |  | A macOS window drawn inside a Desktop, with the traffic lights: Window("Notes") { … } · .variant(.inactive) greys them; a window holding a WindowToolbar shows no title bar of its own, its sidebar a List with .listStyle(.sidebar) |

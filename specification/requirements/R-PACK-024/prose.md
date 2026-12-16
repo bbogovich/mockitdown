@@ -29,3 +29,5 @@ desktop (`riscos-desktop`, also the conformance case `riscos-screen`), Edit, its
 drawn in the pack's own glyph, so the pack carries a trademark notice. The shared examples needed no variant
 and no omission: the period rules reduce them to the sixteen colours, the pack's icons and its controls.
 
+**As built (#213).** RISC OS has no badges; the shared `admin-console` puts one on its bell. The pack's border is square and its icon
+fills the button, so a badge over the corner, as other packs draw it, covered the icon's edge (C14).

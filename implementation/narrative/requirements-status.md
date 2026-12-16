@@ -126,8 +126,8 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-009 | The core vocabulary | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
-| R-PACK-014 | SwiftUI control styles | 0.26.23 | 0.26.23 | 2026-12-16 | #215 |
-| R-PACK-015 | SwiftUI presentations and navigation | 0.26.20 | 0.26.20 | 2026-12-16 | #212 |
+| R-PACK-014 | SwiftUI control styles | 0.26.25 | 0.26.25 | 2026-12-16 | #213 |
+| R-PACK-015 | SwiftUI presentations and navigation | 0.26.25 | 0.26.25 | 2026-12-16 | #213 |
 | R-PACK-016 | Role rules | 0.23.4 | 0.23.4 | 2026-12-14 | #85 |
 | R-PACK-017 | Typed parameters and modifiers | 0.13.12 | 0.13.12 | 2026-11-28 | #33 |
 | R-PACK-019 | Amiga Workbench pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
@@ -135,7 +135,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-021 | Apple IIgs GS/OS beyond the Finder window | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-022 | Atari ST GEM pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-023 | GEOS pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
-| R-PACK-024 | RISC OS pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-024 | RISC OS pack | 0.26.25 | 0.26.25 | 2026-12-16 | #213 |
 | R-PACK-028 | Windows CE (Pocket PC) pack | 0.25.5 | 0.25.5 | 2026-12-14 | #159 |
 | R-PACK-031 | Period-faithful examples in system packs | 0.25.8 | 0.25.8 | 2026-12-14 | #162 |
 | R-PACK-034 | Salesforce Lightning Design System 2 pack | 0.24.1 | 0.24.1 | 2026-12-14 | #154 |
@@ -145,7 +145,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-038 | Visi On pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-039 | Sun NeWS pack | 0.23.23 | 0.23.23 | 2026-12-14 | #151 |
 | R-PACK-040 | Classic AppKit pack | 0.25.14 | 0.25.14 | 2026-12-14 | #172 |
-| R-PACK-041 | Mac Catalyst pack | 0.26.23 | 0.26.23 | 2026-12-16 | #215 |
+| R-PACK-041 | Mac Catalyst pack | 0.26.25 | 0.26.25 | 2026-12-16 | #213 |
 | R-PACK-042 | Fluent UI React v9 pack | 0.25.17 | 0.25.17 | 2026-12-14 | #175 |
 | R-PACK-043 | Ionic pack | 0.25.27 | 0.25.27 | 2026-12-15 | #186 |
 | R-PACK-044 | Chakra UI v3 pack | 0.25.21 | 0.25.21 | 2026-12-15 | #179 |
@@ -162,7 +162,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-007 | Static, deterministic output | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-008 | Unknown elements and roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-011 | Non-standard component roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
-| R-REND-012 | Charts | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
+| R-REND-012 | Charts | 0.26.25 | 0.26.25 | 2026-12-16 | #213 |
 | R-REND-013 | Rows without overlap | 0.15.2 | 0.15.2 | 2026-11-28 | #102 |
 | R-REND-014 | Shape framing | 0.25.22 | 0.25.22 | 2026-12-15 | #180 |
 | R-REPO-002 | Shared assets are the single source | 0.23.12 | 0.23.12 | 2026-12-14 | #140 |

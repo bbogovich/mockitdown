@@ -18,3 +18,6 @@ verifies: [C1, C2, C3, C4, C5, C7]
    text) in the Mac idiom; in the iPad idiom the first is the wheels and the second the date and time capsules (C3).
 6. Browser test, light and dark: `UIButton` `.gray` and `.tinted` have a grey and a tinted fill, each different from the
    plain and the `.filled` button's, in both idioms (C4).
+
+7. Browser test (`typescript/tests/browser/swiftui-details.spec.mjs`), in both letters: `UIStepper` and `Stepper` are the Mac's 20 × 24
+   points of two arrows in the Mac idiom, and minus and plus beside each other in the iPad idiom (C3).

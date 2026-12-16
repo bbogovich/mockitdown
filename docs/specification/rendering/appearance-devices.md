@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.23
+spec_version: 0.26.25
 status: draft
 updated: 2026-12-16
 page_id: REND.2
@@ -779,9 +779,12 @@ Dashboards are among the most common mockup subjects. The chart engine draws the
 
 As built, a chart with no data draws the axes of a cartesian chart (bar, line, area, combo, scatter, bubble, candlestick), the outline circle of a pie or donut, the baseline of a sparkline, the frame of a heatmap, funnel or treemap, and the empty grid of a radar chart. A candlestick chart derived from values labels each candle with the label of its closing value.
 
+**Labels under points (#213).** A `PointMark` with a category for its `x`, the usual SwiftUI source, had its names dropped and showed 0, 1, 2
+(C11).
+
 **R-REND-012.TC-3 — Every kind draws marks from values**
 
-Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 4]` yields an SVG with at least one mark (`circle`, `rect`, `path`, `polygon` or `polyline` besides grid lines, axes and the gauge track); a chart with no data emits the `chart` warning (a gauge without a value does not); a bubble four times the size of another has twice its radius; the conformance cases `chart-bubble-series` and `chart-heatmap-series` cover `series:` (C8).
+Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 4]` yields an SVG with at least one mark (`circle`, `rect`, `path`, `polygon` or `polyline` besides grid lines, axes and the gauge track); a chart with no data emits the `chart` warning (a gauge without a value does not); a bubble four times the size of another has twice its radius; the conformance cases `chart-bubble-series` and `chart-heatmap-series` cover `series:` (C8), and `chart-scatter-labels` the labels under the points, against the numbers of a chart of `points:` (C11).
 
 **R-REND-012.TC-4 — Charts by the corpus**
 
@@ -809,6 +812,7 @@ Automated by the conformance case `chart-series-colours` (both variants) and by 
 | C8 | Given `series:` instead of `values:`, a scatter or bubble chart MUST plot each series as in C6 in its own colour, and a heatmap MUST draw one row of cells per series. |
 | C9 | A gauge chart without `value:` MUST draw its minimum and MUST NOT be treated as a chart with no data; a pie, donut or treemap whose values are all zero or negative has no usable data. |
 | C10 | A bubble's area MUST be proportional to its size (the third element of a point, or the value under C6). |
+| C11 | A scatter or bubble chart of `values:` or `series:` (C6, C8) with `labels:` MUST write the labels under the points' places on the horizontal axis, at most eight evenly spaced ones, in place of the index numbers; one of `points:` keeps the numbers of its own horizontal values. |
 | V1 | `BarChart(values: [1, 2], labels: ["a", "b"])` renders an SVG with two bars and the labels a and b. |
 | V2 | `PieChart(values: [3, 1])` renders two slices whose angles are 270° and 90°. |
 
@@ -816,6 +820,7 @@ Automated by the conformance case `chart-series-colours` (both variants) and by 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
 | 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |
 | 0.26.20 | 2026-12-16 | as built (#212): the Mac's date field, radio buttons, switch, alert and smaller controls at desktop and wide; a phone's columns form has its button among the controls; a platform's Reference page names its own version |
 | 0.26.18 | 2026-12-16 | as built (#210): the isolation test leaves out the line break, which the corpus now holds (a linefeed in text) and which draws no box; as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
@@ -850,6 +855,7 @@ Automated by the conformance case `chart-series-colours` (both variants) and by 
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |
 | 0.26.20 | 2026-12-16 | as built (#212): the Mac's date field, radio buttons, switch, alert and smaller controls at desktop and wide; a phone's columns form has its button among the controls; a platform's Reference page names its own version |
 | 0.26.18 | 2026-12-16 | as built (#210): the isolation test leaves out the line break, which the corpus now holds (a linefeed in text) and which draws no box; as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |

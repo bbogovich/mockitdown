@@ -9,3 +9,6 @@ Built in one issue: most of the drawing is the `swiftui` pack's.
 
 **What the Mac elements of `swiftui` change here (#195).** The Mac idiom is swiftui's `desktop` form, so its sheets are cards, its
 `TabView` is a segmented control and its unstyled SwiftUI buttons are push buttons; the iPad idiom is the `tablet` form and did not change.
+
+**The stepper (#213).** `UIStepper` was drawn with minus and plus in both idioms. A Catalyst app run on macOS 27 draws `UIStepper` and
+SwiftUI's `Stepper` alike: up and down arrows in the Mac idiom, the capsule of minus and plus in the iPad idiom (C3).
