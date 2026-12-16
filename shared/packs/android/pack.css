@@ -173,6 +173,26 @@
 .mkd-pack-android .mkd-split[data-el="ListDetailPaneScaffold"] > .mkd-split__col[data-col="content"] { border-radius: 24px; background: var(--mkd-surface); }
 .mkd-pack-android .mkd-split[data-el="NavigationSuiteScaffold"] > .mkd-split__col[data-col="sidebar"] { flex: 0 0 96px; }
 
+/* ---------- text in a named colour ---------- */
+/* Text given one of the core's colours (.foregroundStyle(.yellow), which writes --mkd-current) takes the hue's readable
+   ink. Only its own colour changes, so fills inside it keep theirs. Left out: shapes, a symbol or icon button alone, a
+   rating's stars, Flutter's Cupertino parts (iOS's colours), and text on a strong ground of the author's, which the ink
+   is not made for. */
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-"]:not(.mkd-shape, .mkd-rating, .mkd-symbol, [data-icon-only], [data-el^="Cupertino"], [data-el^="Cupertino"] *, [data-el="HomeScreen"] *, [style*="background:"]:not([style*="background:#fff"], [style*="background:transparent"], [style*="background:var(--mkd-surface"], [style*="background:var(--mkd-bg"], [style*="-container"], [style*="-soft"]), [style*="background:"]:not([style*="background:#fff"], [style*="background:transparent"], [style*="background:var(--mkd-surface"], [style*="background:var(--mkd-bg"], [style*="-container"], [style*="-soft"]) *) { color: var(--mkd-ink, var(--mkd-current)) !important; }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-red)"] { --mkd-ink: var(--mkd-ink-red); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-orange)"] { --mkd-ink: var(--mkd-ink-orange); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-yellow)"] { --mkd-ink: var(--mkd-ink-yellow); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-green)"] { --mkd-ink: var(--mkd-ink-green); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-mint)"] { --mkd-ink: var(--mkd-ink-mint); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-teal)"] { --mkd-ink: var(--mkd-ink-teal); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-cyan)"] { --mkd-ink: var(--mkd-ink-cyan); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-blue)"] { --mkd-ink: var(--mkd-ink-blue); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-indigo)"] { --mkd-ink: var(--mkd-ink-indigo); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-purple)"] { --mkd-ink: var(--mkd-ink-purple); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-pink)"] { --mkd-ink: var(--mkd-ink-pink); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-brown)"] { --mkd-ink: var(--mkd-ink-brown); }
+.mkd-pack-android [style*="--mkd-current:var(--mkd-color-gray)"] { --mkd-ink: var(--mkd-ink-gray); }
+
 /* ---------- buttons ---------- */
 .mkd-pack-android .mkd-button {
   height: 40px;
@@ -197,6 +217,9 @@
 .mkd-pack-android .mkd-button[data-state="disabled"] { opacity: 1; color: color-mix(in srgb, var(--mkd-on-surface) 38%, transparent); }
 .mkd-pack-android .mkd-button[data-state="disabled"]:is([data-variant="filled"], [data-variant="primary"], [data-variant="tonal"], [data-variant="elevated"]) { background: color-mix(in srgb, var(--mkd-on-surface) 10%, transparent); box-shadow: none; }
 .mkd-pack-android .mkd-button[data-state="disabled"]:is([data-variant="outlined"]) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mkd-on-surface) 12%, transparent); }
+/* a disabled button is grey whatever its role and whatever colour its text was given (.foregroundStyle(.red), inline) */
+.mkd-pack-android .mkd-button[data-state="disabled"]:is([style*="--mkd-current:"], [data-color], [data-role="destructive"]):not([data-el^="Cupertino"]) { color: color-mix(in srgb, var(--mkd-on-surface) 38%, transparent) !important; }
+.mkd-pack-android .mkd-button[data-state="disabled"]:not([data-el^="Cupertino"]) [style*="--mkd-current:"] { color: inherit !important; }
 /* a filled button whose text is given a colour of its own (.foregroundStyle(.red)) is outlined, so that the colour reads */
 .mkd-pack-android .mkd-button:is([data-variant="filled"], [data-variant="primary"], [data-variant="contained"], [data-variant="borderedProminent"])[style*="--mkd-current:var(--mkd-"]:not([style*="color-white"], [style*="(--mkd-on-"], [style*="background"], [data-state="disabled"], [data-el^="Cupertino"]) { background: transparent; box-shadow: inset 0 0 0 1px var(--mkd-outline); }
 .mkd-pack-android .mkd-button:is([data-size="small"]) { height: 32px; padding: 0 16px; }
@@ -617,7 +640,9 @@
 .mkd-pack-android .mkd-hstack[data-variant="hero"] > :nth-child(n+4) { display: none; }
 .mkd-pack-android .mkd-zstack[data-el="CarouselItem"] { border-radius: 28px; overflow: hidden; }
 .mkd-pack-android .mkd-zstack[data-el="CarouselItem"] > :is(img, .mkd-image) { width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.mkd-pack-android .mkd-zstack[data-el="CarouselItem"] > :not(img, .mkd-image) { z-index: 1; margin: 16px; color: #fff; font-size: 16px; font-weight: 500; text-shadow: 0 1px 3px rgb(0 0 0 / .5); white-space: nowrap; }
+.mkd-pack-android .mkd-zstack[data-el="CarouselItem"] > :not(img, .mkd-image) { z-index: 1; margin: 16px; font-size: 16px; font-weight: 500; white-space: nowrap; }
+/* white over a picture or the author's own ground alone; a part with a fill of its own keeps the colour that goes with it */
+.mkd-pack-android .mkd-zstack[data-el="CarouselItem"]:is(:has(> :is(img, .mkd-image)), [style*="background"]) > :not(img, .mkd-image, .mkd-badge, .mkd-tag, .mkd-chip, .mkd-card, .mkd-avatar, .mkd-button:not([data-variant="text"], [data-variant="plain"], [data-variant="borderless"], [data-variant="outlined"], [data-variant="outline"])) { color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .5); }
 .mkd-pack-android .mkd-hstack[data-variant="multiBrowse"] > :nth-child(n+3) > :not(img, .mkd-image) { display: none; }
 
 /* ---------- non-standard components ---------- */
@@ -635,6 +660,13 @@
 .mkd-pack-android .mkd-chart__line { stroke-width: 3; }
 .mkd-pack-android .mkd-chart__slice { stroke: var(--mkd-surface-container); stroke-width: 3; }
 .mkd-pack-android .mkd-chart__track { stroke: var(--mkd-secondary-container); }
+/* a name or share in a chart's area: the colour that reads on that series, whose fill stays the pack's */
+.mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-1)"] + .mkd-chart__label--on, .mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-1)"] + .mkd-chart__label--on + .mkd-chart__label--on { fill: var(--mkd-on-chart-1); }
+.mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-2)"] + .mkd-chart__label--on, .mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-2)"] + .mkd-chart__label--on + .mkd-chart__label--on { fill: var(--mkd-on-chart-2); }
+.mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-3)"] + .mkd-chart__label--on, .mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-3)"] + .mkd-chart__label--on + .mkd-chart__label--on { fill: var(--mkd-on-chart-3); }
+.mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-4)"] + .mkd-chart__label--on, .mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-4)"] + .mkd-chart__label--on + .mkd-chart__label--on { fill: var(--mkd-on-chart-4); }
+.mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-5)"] + .mkd-chart__label--on, .mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-5)"] + .mkd-chart__label--on + .mkd-chart__label--on { fill: var(--mkd-on-chart-5); }
+.mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-6)"] + .mkd-chart__label--on, .mkd-pack-android .mkd-chart [style*="--mkd-series:var(--mkd-chart-6)"] + .mkd-chart__label--on + .mkd-chart__label--on { fill: var(--mkd-on-chart-6); }
 .mkd-pack-android .mkd-chart__legend { font-size: 12px; color: var(--mkd-on-surface-variant); }
 .mkd-pack-android .mkd-chart__swatch { border-radius: 50%; }
 .mkd-pack-android .mkd-message__bubble { padding: 10px 14px; border-radius: 20px; background: var(--mkd-surface-container-high); color: var(--mkd-on-surface); font-size: 16px; line-height: 22px; }

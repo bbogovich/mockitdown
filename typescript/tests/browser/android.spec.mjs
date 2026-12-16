@@ -1,6 +1,7 @@
 // The android pack's readability and its sheets in a browser (R-PACK-008 C44, TC-2 step 23): the text of every example
-// of the gallery at WCAG 2.2 AA in both appearances, a filled button whose text has a colour of its own, an alert's
-// destructive button, and the side margins of a bottom sheet, also in a Linux reader's wider letters; then the same
+// and element sample of the gallery at WCAG 2.2 AA in both appearances, text in each named colour on each surface, the
+// names in a chart's areas, white text only over a picture, a filled button whose text has a colour of its own, an
+// alert's destructive button, and the side margins of a bottom sheet, also in a Linux reader's wider letters; then the same
 // sheet in flutter, which extends the pack. Expected values are written by hand from the clause.
 import { expect, test } from "@playwright/test";
 import { lowContrastText } from "./contrast-helpers.mjs";
@@ -46,12 +47,12 @@ const insets = (page, selectors) => page.evaluate((sels) => {
   }));
 }, selectors);
 
-test("TC-2: every example of the android gallery is readable in light and dark (R-PACK-008 C44)", async ({ page }) => {
+for (const [tab, what] of [["examples", "example"], ["elements", "element sample"]]) test(`TC-2: every ${what} of the android gallery is readable in light and dark (R-PACK-008 C44)`, async ({ page }) => {
   test.setTimeout(180_000);
-  await open(page, "#pack=android&tab=examples");
+  await open(page, `#pack=android&tab=${tab}`);
   expect((await patternsFor(page, "android")).length).toBeGreaterThan(5);
   await renderPack(page, "android");
-  await page.evaluate(() => window.packGallery.tab("examples"));
+  await page.evaluate((t) => window.packGallery.tab(t), tab);
   for (const appearance of ["light", "dark"]) {
     await page.selectOption("#appearance", appearance);
     await page.evaluate(() => Promise.all([...document.querySelectorAll("mockitdown-mockup")].map((m) => m.rendered)));
@@ -61,7 +62,89 @@ test("TC-2: every example of the android gallery is readable in light and dark (
   }
 });
 
+const HUES = ["red", "orange", "yellow", "green", "mint", "teal", "cyan", "blue", "indigo", "purple", "pink", "brown", "gray"];
+const SURFACES = ["background", "surfaceVariant", "surfaceContainerLowest", "surfaceContainerLow", "surfaceContainer", "surfaceContainerHigh", "surfaceContainerHighest"];
+
+/** Each selector's computed text colour (an SVG text's fill), ground and shadow. */
+const styles = (page, selectors) => page.evaluate((sels) => {
+  const root = document.querySelector("mockitdown-mockup").shadowRoot;
+  return Object.fromEntries(Object.entries(sels).map(([name, sel]) => {
+    const css = getComputedStyle(root.querySelector(sel));
+    return [name, { colour: css.color, bg: css.backgroundColor, shadow: css.textShadow !== "none" }];
+  }));
+}, selectors);
+
 for (const pack of ["android", "flutter"]) {
+  test(`TC-2: text in each named colour reads on each surface of ${pack}, fills keep the colour (R-PACK-008 C44)`, async ({ page }) => {
+    await open(page, `#pack=${pack}`);
+    const words = HUES.map((h) => `Text("${h}").foregroundStyle(.${h})`).join("\n");
+    for (const appearance of ["light", "dark"]) {
+      for (const ground of SURFACES) {
+        await draw(page, pack, appearance, `VStack {\n${words}\nLabel("label", systemImage: "star").foregroundStyle(.yellow)\nButton("word").buttonStyle(.plain).foregroundStyle(.orange)\n}.background(.${ground})`);
+        const { measured, found } = await page.evaluate(lowContrastText, {});
+        expect(measured).toBeGreaterThanOrEqual(HUES.length + 2);
+        expect(found, `${appearance} ${ground}`).toEqual({});
+      }
+      // a fill, a symbol alone, the stars of a rating and text on a strong ground of the author's keep the hue itself
+      await draw(page, pack, appearance, `VStack {
+  Rectangle().fill(.yellow).frame(width: 20, height: 20)
+  Rating(value: 3).foregroundStyle(.yellow)
+  Icon("star.fill").foregroundStyle(.yellow)
+  IconButton("star.fill").foregroundStyle(.yellow)
+  Text("On black").foregroundStyle(.yellow).background(.black)
+  VStack { Text("In a dark box").foregroundStyle(.yellow) }.background(.black)
+}`);
+      const s = await styles(page, { fill: ".mkd-shape", stars: ".mkd-rating", icon: '[data-el="Icon"]', iconButton: '[data-el="IconButton"]', own: '.mkd-text[style*="background"]', box: ".mkd-vstack .mkd-vstack .mkd-text" });
+      const yellow = appearance === "dark" ? "rgb(253, 214, 99)" : "rgb(249, 171, 0)";
+      expect([s.fill.bg, s.stars.colour, s.icon.colour, s.iconButton.colour, s.own.colour, s.box.colour], appearance).toEqual(Array(6).fill(yellow));
+    }
+  });
+
+  test(`TC-2: the names and shares in a chart of ${pack} read on every series colour (R-PACK-008 C44)`, async ({ page }) => {
+    await open(page, `#pack=${pack}`);
+    const six = "labels: [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"], values: [20, 19, 18, 17, 16, 15], showValues: true";
+    for (const appearance of ["light", "dark"]) {
+      await draw(page, pack, appearance, `VStack {\nTreemap(${six})\nPieChart(${six})\nDonutChart(${six})\n}`);
+      expect(await page.evaluate(() => document.querySelector("mockitdown-mockup").shadowRoot.querySelectorAll(".mkd-chart__label--on").length)).toBe(24);
+      expect((await page.evaluate(lowContrastText, {})).found, appearance).toEqual({});
+    }
+  });
+
+  test(`TC-2: white text of ${pack} stands only over a picture (R-PACK-008 C44)`, async ({ page }) => {
+    await open(page, `#pack=${pack}`);
+    const WHITE = "rgb(255, 255, 255)";
+    for (const appearance of ["light", "dark"]) {
+      await draw(page, pack, appearance, `HomeScreen { AtAGlance("Mon, Nov 23"); AppGrid { AppIcon("Gmail", icon: "android.gmail") } }`);
+      const home = await styles(page, { date: '[data-el="AtAGlance"]', app: '[data-el="AppIcon"]' });
+      expect(home, appearance).toMatchObject({ date: { colour: WHITE, shadow: true }, app: { colour: WHITE, shadow: true } });
+      await draw(page, pack, appearance, `VStack {
+  CarouselItem { Image("photo"); Text("Over it"); Button("Open") }.frame(width: 200, height: 160)
+  CarouselItem { Text("Alone"); Button("Act") }
+}`);
+      const item = (n, part) => `[data-el="CarouselItem"]:nth-child(${n}) ${part}`;
+      const s = await styles(page, { over: item(1, ".mkd-text"), open: item(1, ".mkd-button"), alone: item(2, ".mkd-text"), act: item(2, ".mkd-button") });
+      expect(s.over, appearance).toMatchObject({ colour: WHITE, shadow: true });
+      expect([s.alone.shadow, s.open.shadow, s.open.colour], appearance).toEqual([false, false, s.act.colour]);
+      expect((await page.evaluate(lowContrastText, { skip: item(1, ".mkd-text") })).found, appearance).toEqual({});
+    }
+  });
+
+  test(`TC-2: a disabled button of ${pack} looks disabled whatever colour its text was given (R-PACK-008 C44)`, async ({ page }) => {
+    await open(page, `#pack=${pack}`);
+    for (const appearance of ["light", "dark"]) {
+      for (const kind of ["Button", "FilledTonalButton", "OutlinedButton", "TextButton", "ElevatedButton"]) {
+        await draw(page, pack, appearance, `VStack {
+  ${kind}("Plain").disabled(true)
+  ${kind}("Red").foregroundStyle(.red).disabled(true)
+  ${kind}("White").foregroundStyle(.white).disabled(true)
+  ${kind}("Erase", role: .destructive).disabled(true)
+}`);
+        const b = await colours(page, ["Plain", "Red", "White", "Erase"]);
+        for (const n of ["Red", "White", "Erase"]) expect(b[n], `${appearance} ${kind} ${n}`).toEqual(b.Plain);
+      }
+    }
+  });
+
   test(`TC-2: coloured and destructive buttons of ${pack} are readable (R-PACK-008 C44)`, async ({ page }) => {
     await open(page, `#pack=${pack}`);
     for (const appearance of ["light", "dark"]) {

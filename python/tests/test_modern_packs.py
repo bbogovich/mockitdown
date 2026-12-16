@@ -463,6 +463,25 @@ class AndroidSystemTests(RetroPackChecks, unittest.TestCase):
                 with self.subTest(token=token, ground=ground):
                     self.assertGreaterEqual(pack_colours.contrast(light[token], light[ground]), 4.5)
 
+    def test_readable_inks(self):  # C44: named colours as text, names in a chart's areas and a callout's text
+        hues = [k.removeprefix("color-") for k in self.pack["tokens"]["light"] if k.startswith("color-")]
+        self.assertEqual(len(hues), 13)
+        inherited = _pack_json("flutter")["tokens"]
+        for appearance in ("light", "dark"):
+            own = {**self.pack["tokens"]["light"], **self.pack["tokens"][appearance]}
+            heir = {**self.pack["tokens"]["light"], **inherited["light"], **self.pack["tokens"][appearance], **inherited[appearance]}
+            for pack, tokens in (("android", own), ("flutter", heir)):
+                grounds = [k for k in tokens if k == "bg" or k.startswith(("surface-container", "surface-dim", "surface-variant"))]
+                pairs = [(f"ink-{hue}", ground) for hue in hues for ground in grounds]
+                pairs += [(f"on-chart-{n}", f"chart-{n}") for n in range(1, 7)]
+                pairs += [(f"place-{p}", g) for p in ("food", "shop", "park", "museum") for g in ("surface", "map-land", "map-park")]
+                for ink, ground in pairs:
+                    with self.subTest(pack=pack, appearance=appearance, ink=ink, ground=ground):
+                        self.assertGreaterEqual(pack_colours.contrast(tokens[ink], tokens[ground]), 4.5)
+                base = _pack_json("base")["tokens"]["light"]["callout"]  # the fill stays the core's
+                self.assertNotIn("callout", tokens)
+                self.assertGreaterEqual(pack_colours.contrast(tokens["on-callout"], base), 4.5)
+
     def test_gallery_entries(self):  # C40, R-PACK-008.C10
         index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]
         entries = [p for p in index if "android" in p.get("packs", [])]

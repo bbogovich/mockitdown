@@ -12,7 +12,6 @@ import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
 const read = (pack) => JSON.parse(readFileSync(new URL(`../../../shared/packs/${pack}/pack.json`, import.meta.url), "utf8")).tokens;
 const [android, flutter] = [read("android"), read("flutter")];  // the pack's tokens over those it inherits
 const tokens = { light: { ...android.light, ...flutter.light }, dark: { ...android.dark, ...flutter.dark } };
-const ELEMENTS = Object.keys(JSON.parse(readFileSync(new URL("../../../shared/packs/flutter/pack.json", import.meta.url), "utf8")).elements);
 const rgb = (hex) => `rgb(${hex.match(/[0-9a-f]{2}/g).map((h) => parseInt(h, 16)).join(", ")})`;
 const at = (appearance, token) => rgb((appearance === "dark" && tokens.dark[token]) || tokens.light[token]);
 /** C6: the pack's own examples, first in the gallery. */
@@ -146,19 +145,17 @@ test("V1: a Switch and a CupertinoSwitch side by side show Material's and iOS's 
   expect(errors).toEqual([]);
 });
 
-test("TC-1: flutter keeps the contrast of its text on its elements (R-PACK-046 C3)", async ({ page }) => {
+test("TC-1: flutter keeps the contrast of its text on every element, its own and those it inherits (R-PACK-046 C3, R-PACK-008 C44)", async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1400, height: 1100 });
   const errors = await open(page, "#pack=flutter&tab=elements");
   await renderPack(page, "flutter");
   await page.evaluate(() => window.packGallery.tab("elements"));
-  // the pack's own elements; the android system's and the base's are measured with their packs
-  await page.evaluate((own) => { for (const e of document.querySelectorAll(".element")) if (!own.includes(e.dataset.name)) e.style.display = "none"; }, ELEMENTS);
   for (const appearance of ["light", "dark"]) {
     await page.selectOption("#appearance", appearance);
     await page.evaluate(() => Promise.all([...document.querySelectorAll("mockitdown-mockup")].map((m) => m.rendered)));
     const { measured, found } = await page.evaluate(lowContrastText, { skip: KIT_SHORT });
-    expect(measured, appearance).toBeGreaterThan(50);
+    expect(measured, appearance).toBeGreaterThan(700);
     expect(found, appearance).toEqual({});
   }
   expect(errors).toEqual([]);

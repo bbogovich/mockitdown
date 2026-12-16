@@ -13,7 +13,7 @@
     "light": {
       "surface-2": "#f2ecf4", "surface-3": "#e7e0e8", "fg-2": "#49454e", "border": "#cbc4cf",
       "divider": "#cbc4cf", "accent": "#68548e", "accent-soft": "#e9def8", "info": "#68548e", "field-bg": "#e7e0e8",
-      "field-border": "#7a757f", "color-purple": "#68548e", "chart-1": "#68548e", "grid-line": "#e7e0e8", "code-bg": "#f2ecf4",
+      "field-border": "#7a757f", "color-purple": "#68548e", "ink-purple": "#68548e", "chart-1": "#68548e", "grid-line": "#e7e0e8", "code-bg": "#f2ecf4",
       "avatar-bg-1": "#ebddff", "avatar-fg-1": "#4f3d74", "primary": "#68548e",
       "primary-container": "#ebddff", "on-primary-container": "#4f3d74", "secondary": "#635b70",
       "secondary-container": "#e9def8", "on-secondary-container": "#4b4358", "tertiary": "#7e525d",
@@ -38,7 +38,7 @@
       "bg": "#151218", "surface": "#151218", "surface-2": "#211f24", "surface-3": "#36343a", "fg": "#e7e0e8",
       "fg-2": "#cbc4cf", "fg-3": "#948f99", "border": "#49454e", "divider": "#49454e", "accent": "#d3bcfd",
       "on-accent": "#38265c", "accent-soft": "#4b4358", "info": "#d3bcfd", "field-bg": "#36343a", "field-border": "#948f99",
-      "chrome-bg": "#151218", "chrome-fg": "#e7e0e8", "color-purple": "#d3bcfd", "chart-1": "#d3bcfd", "grid-line": "#36343a",
+      "chrome-bg": "#151218", "chrome-fg": "#e7e0e8", "color-purple": "#d3bcfd", "ink-purple": "#d3bcfd", "chart-1": "#d3bcfd", "on-chart-1": "#38265c", "on-chart-4": "#4a2530", "grid-line": "#36343a",
       "code-bg": "#211f24", "code-fg": "#e7e0e8", "avatar-bg-1": "#4f3d74", "avatar-fg-1": "#ebddff", "primary": "#d3bcfd",
       "on-primary": "#38265c", "primary-container": "#4f3d74", "on-primary-container": "#ebddff", "secondary": "#cdc2db",
       "on-secondary": "#342d40", "secondary-container": "#4b4358", "on-secondary-container": "#e9def8", "tertiary": "#f0b7c5",

@@ -682,7 +682,7 @@
 .mkd-pack-vuetify .mkd-pagination { gap: 0; font-size: 14px; }
 .mkd-pack-vuetify .mkd-pagination__item { min-width: 40px; height: 40px; margin: 4px; padding: 0 8px; border-radius: 4px; color: var(--mkd-fg); font-size: 14px; letter-spacing: 0.0892857143em; }
 .mkd-pack-vuetify .mkd-pagination__item .mkd-icon { width: 24px; height: 24px; }
-.mkd-pack-vuetify .mkd-pagination__item[aria-current="page"] { background: color-mix(in srgb, var(--mkd-fg) 12%, transparent); }
+.mkd-pack-vuetify .mkd-pagination__item[aria-current="page"] { background: color-mix(in srgb, var(--mkd-fg) 12%, transparent); color: var(--mkd-fg); }
 .mkd-pack-vuetify .mkd-pagination[data-color] .mkd-pagination__item[aria-current="page"] { background: color-mix(in srgb, var(--v-c) 12%, transparent); color: var(--v-c); }
 .mkd-pack-vuetify .mkd-pagination[data-shape="circle"] .mkd-pagination__item { border-radius: 50%; }
 .mkd-pack-vuetify .mkd-pagination[data-shape="true"] .mkd-pagination__item { border-radius: 50%; }

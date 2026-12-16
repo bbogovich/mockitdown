@@ -49,7 +49,7 @@ export function lowContrastText({ normal = 4.5, large: largeMin = 3, skip = "" }
       if (picture || opacity < 1) continue;
       // a name inside a chart's area lies on the shape drawn before it; every other text in a drawing on the page
       let shape = el.matches(".mkd-chart__label--on") ? el.previousElementSibling : null;
-      while (shape && shape.localName !== "rect") shape = shape.previousElementSibling;
+      while (shape && !shape.matches("rect, .mkd-chart__slice")) shape = shape.previousElementSibling;
       if (shape) layers.unshift(rgba(getComputedStyle(shape).fill));
       const ground = layers.reduceRight((under, layer) => over(layer, under), [255, 255, 255]);
       const ink = over(rgba(el.closest("svg") ? chain[0].fill : chain[0].color), ground);

@@ -468,3 +468,19 @@ for (const wide of [false, true]) test(`TC-1: atlassian shows its Confluence pag
   }
   expect(errors).toEqual([]);
 });
+
+test("the current page of vuetify's pagination reads on its ground in light and dark (R-PACK-008 C48)", async ({ page }) => {
+  await open(page, "#pack=vuetify&tab=elements");
+  await renderPack(page, "vuetify");
+  await page.evaluate(() => {
+    window.packGallery.tab("elements");
+    for (const e of document.querySelectorAll(".element")) if (!/Pagination/.test(e.dataset.name)) e.style.display = "none";
+  });
+  for (const appearance of ["light", "dark"]) {
+    await page.selectOption("#appearance", appearance);
+    await page.evaluate(() => Promise.all([...document.querySelectorAll("mockitdown-mockup")].map((m) => m.rendered)));
+    const { measured, found } = await page.evaluate(lowContrastText, {});
+    expect(measured).toBeGreaterThan(5);
+    expect(found, appearance).toEqual({});
+  }
+});

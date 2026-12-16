@@ -21,12 +21,15 @@
 .mkd-scope .mkd-frame:has(> .mkd-screen > .mkd-vstack[data-el="HomeScreen"]) > .mkd-chrome--home[data-chrome="android"] { background: none; }
 .mkd-scope .mkd-frame:has(> .mkd-screen > .mkd-vstack[data-el="HomeScreen"]) > .mkd-chrome--home[data-chrome="android"] .mkd-chrome__indicator { background: #ffffff; opacity: 1; }
 .mkd-scope .mkd-frame .mkd-vstack[data-el="HomeScreen"] { flex: 1 1 auto; align-self: stretch; align-items: stretch; min-height: 0; gap: 0; padding: 52px 24px 26px; color: #ffffff; }
-.mkd-scope .mkd-frame .mkd-label[data-el="AtAGlance"] { align-self: flex-start; gap: 8px; color: #ffffff; font-size: 20px; line-height: 28px; letter-spacing: 0; text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+.mkd-scope .mkd-frame .mkd-label[data-el="AtAGlance"] { align-self: flex-start; gap: 8px; font-size: 20px; line-height: 28px; letter-spacing: 0; }
+/* white with a shadow over the wallpaper alone; elsewhere the text takes the colour around it */
+.mkd-scope .mkd-frame .mkd-vstack[data-el="HomeScreen"] .mkd-label[data-el="AtAGlance"] { color: #ffffff; text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+.mkd-scope .mkd-frame .mkd-vstack[data-el="HomeScreen"] .mkd-label[data-el="AppIcon"] { color: #ffffff; text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
 .mkd-scope .mkd-frame .mkd-label[data-el="AtAGlance"] .mkd-icon { width: 24px; height: 24px; }
 .mkd-scope .mkd-frame .mkd-hstack:is([data-el="AppGrid"], [data-el="Hotseat"]) { display: grid; flex: none; grid-template-columns: repeat(5, 54px); align-self: stretch; justify-content: space-between; gap: 24px 0; }
 /* A name wider than its icon (the fonts of Linux are wider than Roboto) hangs over both sides and never moves the icon; as
    in the launcher it stays on one line and ends in an ellipsis before it reaches the next name. */
-.mkd-scope .mkd-frame .mkd-label[data-el="AppIcon"] { flex-direction: column; gap: 7px; width: 54px; min-width: 0; color: #ffffff; font-size: 13px; line-height: 16px; letter-spacing: 0; text-align: center; text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
+.mkd-scope .mkd-frame .mkd-label[data-el="AppIcon"] { flex-direction: column; gap: 7px; width: 54px; min-width: 0; font-size: 13px; line-height: 16px; letter-spacing: 0; text-align: center; }
 .mkd-scope .mkd-frame .mkd-label[data-el="AppIcon"] > .mkd-label__icon { color: inherit; }
 .mkd-scope .mkd-frame .mkd-label[data-el="AppIcon"] > .mkd-label__icon .mkd-icon { width: 54px; height: 54px; }
 .mkd-scope .mkd-frame .mkd-label[data-el="AppIcon"] > .mkd-label__title { flex: none; max-width: 72px; padding: 0 3px; overflow-x: clip; text-overflow: ellipsis; white-space: nowrap; }
