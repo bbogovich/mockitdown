@@ -2,15 +2,15 @@
 id: R-ANN-001
 title: Numbered callouts
 status: active
-version: 0.26.7
-rev: 3
+version: 0.26.18
+rev: 4
 page: ANN.1
 slot: reqs
 order: 999
 source: [SRC-4, SRC-12]
 realizes: [F-15]
 reverse_engineered: true
-hash: 7131714c5a0c
+hash: 7c76aa232fcb
 ---
 
 C1: The modifier `.callout(n)` (alias `.annotation`) MUST draw a numbered circle on the corner of the modified view named by `alignment:` (default `.topLeading`), with an optional label (second argument or `text:`) drawn beside it.

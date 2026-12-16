@@ -1,6 +1,6 @@
 ---
 title: "Editing core"
-spec_version: 0.26.17
+spec_version: 0.26.18
 status: draft
 updated: 2026-12-16
 page_id: WEB.3
@@ -693,6 +693,10 @@ selection in one change, Shift+Cmd/Ctrl+Z and Ctrl+Y redo, the toolbar's buttons
 do nothing in the gallery's search field, and a newly opened document has nothing to undo. Typing a
 word in an inspector field and undoing it in one step (C5) is tested with the inspector (R-TOOL-007).
 
+**R-EDIT-007.TC-3 — A burst of typing is one undo step**
+
+Recorded by the audit follow-up of issue #210; no test was added for it, because the clause is tested already. C5 is exercised by "R-EDIT-007.C5, R-TOOL-007.C8: a burst of typing in one field is one undo step, keyed by node and field" in `typescript/tests/unit/inspect.test.ts`, by "the constants: 300 ms, the coalescing key `code`, the caret event" and "TC-1 (C1, C2): a burst of typing is applied 300 ms after the last keystroke" in `typescript/tests/unit/code-sync.test.ts`, and in a browser by `typescript/tests/browser/inspector.spec.mjs`.
+
 **Realizes.** F-19
 
 | | Statement |
@@ -907,6 +911,7 @@ mockup's platform lacks, and the same name given to the command is accepted.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.24.3 | 2026-12-14 | as built (#158): the outside outline keeps its height whatever the page's font (TC-2) |
 | 0.19.1 | 2026-11-29 | as built (#132): C13 session.commandChoices for the designer's command prompt, TC-3 |
@@ -935,6 +940,7 @@ mockup's platform lacks, and the same name given to the command is accepted.
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.24.3 | 2026-12-14 | as built (#158): the outside outline keeps its height whatever the page's font (TC-2) |
 | 0.19.1 | 2026-11-29 | as built (#132): C13 session.commandChoices for the designer's command prompt, TC-3 |
 | 0.18.0 | 2026-11-29 | #132: the designer's own commands menu (toolbar and right-click on canvas and outline) for every session command, inline prompts for wrap, convert and extract; R-EDIT-009.C8 lets a host add menus too; R-WEB-008.C6 names the menus (SRC-25) |

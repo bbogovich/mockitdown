@@ -1,8 +1,8 @@
 ---
 title: "Assets and icons"
-spec_version: 0.26.7
+spec_version: 0.26.18
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: ASSET.1
 ---
 
@@ -90,6 +90,10 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 1. C2, C3: `python/tests/test_assets.py` `LocalImageTests` and `ClassifyTests` (the type of a found file, a file that is not an image refused with the placeholder), `typescript/tests/unit/render.test.ts`; the conformance cases `diag-image-data-not-image`, `diag-image-missing` and `diag-image-scheme`.
 
+**R-ASSET-003.TC-3 — Embedding off and one read per file**
+
+Automated by `python/tests/test_clause_gaps.py` `AssetResolverTests`: `test_with_embedding_off_a_local_reference_is_returned_as_written` (C4: a reference to a file that does not exist is returned as written and gives no diagnostic, with the resolver directly and through `RenderOptions(embed_assets=False)`; with embedding on the same reference gives an `asset` warning) and `test_each_file_is_read_once_per_rendering` (C5: three references to one file, written two ways, read it once).
+
 **Realizes.** F-5 · **Decisions.** ADR-9
 
 | | Statement |
@@ -155,6 +159,10 @@ drops the size and style tokens (C3). SF Symbols, Material, Fluent and SAP names
 The conformance cases `image-icon-names`, `image-system-name` and `diag-unknown-icon` hold the same
 output in both variants (IT-8, IT-10).
 
+**R-ASSET-005.TC-2 — Names of a pack's icon set and their aliases**
+
+Automated by the conformance case `image-pack-glyph-alias` (both variants) and by `python/tests/test_clause_gaps.py` `ConformanceClauseTests.test_an_icon_name_of_a_pack_has_aliases`: with `import atlassian`, `Icon("calendar")`, `Icon("event")` and `Icon("calendar.today")` all draw the pack's `atlassian:calendar`.
+
 **Realizes.** F-5, F-8 · **Decisions.** ADR-11
 
 | | Statement |
@@ -172,11 +180,13 @@ output in both variants (IT-8, IT-10).
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.14 | 2026-12-14 | as built (#142): a pack's own glyph of a built-in icon is drawn under every alias of it |
 | 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56) |
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.14 | 2026-12-14 | as built (#142): a pack's own glyph of a built-in icon is drawn under every alias of it |
 | 0.12.7 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#56) |
 | 0.10.7 | 2026-11-27 | re-checked after the renderer split and the gallery spec split: unaffected (#53) |

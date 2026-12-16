@@ -1,8 +1,8 @@
 ---
 title: "Web components"
-spec_version: 0.26.13
+spec_version: 0.26.18
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: WEB.1
 ---
 
@@ -102,6 +102,10 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 2. C4, C12: `typescript/tests/unit/conformance.test.ts` (the corpus, with the Python field names of `<name>.json`).
 
 3. C11: `typescript/tests/unit/diagnostics.test.ts`, `typescript/tests/unit/evaluate.test.ts` (a diagnostic in an imported file names that file) and conformance `import-component-extension`.
+
+**R-WEB-001.TC-8 — Images against an asset base URL**
+
+Recorded by the audit follow-up of issue #210; no test was added for it, because the clause is tested already. C7 is exercised by the tests of `describe("images (R-WEB-001.C7, R-ASSET-001)")` in `typescript/tests/unit/render.test.ts`: "resolves a local path against the asset base URL and embeds nothing", "reports a local path as not found without an asset base URL" and "passes remote and data:image references through". C9 (current Chromium, Firefox and WebKit, and Node 22) is not verified by a test: the suite runs in Chromium only (R-WEB-005.C5), and `package.json` states `engines.node >= 22`.
 
 **Realizes.** F-16, F-17
 
@@ -210,6 +214,10 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 2. C9: `typescript/tests/browser/library.spec.mjs` and `typescript/tests/browser/gallery-examples.spec.mjs` (a script with `</script` set by `code`).
 
+**R-WEB-002.TC-7 — The open shadow root; a boolean attribute with an empty value**
+
+C4 is automated by "the element renders into an open shadow root holding the stylesheet and the rendered HTML (C4)" in `typescript/tests/browser/mockup.spec.mjs` (`shadowRoot.mode` is `open`, it holds a stylesheet and the rendered figure). C10 is exercised by "boolean attributes: present without a value means true; unknown attributes are ignored" in the same file: `elements` and `source` present with an empty value switch the table and the source on.
+
 **Realizes.** F-17
 
 | | Statement |
@@ -297,6 +305,7 @@ file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.3 | 2026-12-14 | as built (#63): TC-1 steps 3 and 4 run at the first TypeScript release, with the README's release procedure |
@@ -315,6 +324,7 @@ file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/
 | 0.6.6 | 2026-11-25 | as built (#6): C2 drops the script's first and last blank lines before dedenting; C3 adds window; C6 bubbling composed event with detail.diagnostics; C8 rendered resolves at once when up to date and never rejects; C10 empty boolean attribute is true; C11 fence errors for invalid attributes, other attributes ignored; C12 error box of code element when the element cannot render; TCs name mockup.spec.mjs; reviewed against R-WEB-001@0.6.4 |
 | 0.6.4 | 2026-11-25 | as built (#4): C14 asset_base option joins local image paths; C15 no asset base reports the Python not-found warning and the placeholder; C16 RenderResult (html, diagnostics, packs, screen) and check; TC-4 |
 | 0.6.3 | 2026-11-25 | as built (#3): C8 includes <name>.diag.json (R-REPO-004.C7, 0.6.2 reviewed); C10 imports with no paths try the path as written; C11 imported diagnostics name the normalised path; C12 Python option names; C13 dist/shared/manifest.json |
+| 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.3 | 2026-12-14 | as built (#63): TC-1 steps 3 and 4 run at the first TypeScript release, with the README's release procedure |
 | 0.19.12 | 2026-11-29 | as built (#75): C15 the invalid-map error comes before the render's diagnostics, in an error box above the rendering; TC-5 served by a Playwright route, the attribute case added; as built (#75): C6 the registered components are looked up first for a path not beginning with ./ or ../, each candidate read from them and then import_resolver; TC-6 automated in evaluate.test.ts; prose on the import map |

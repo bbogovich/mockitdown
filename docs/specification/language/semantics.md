@@ -1,8 +1,8 @@
 ---
 title: "Language: semantics"
-spec_version: 0.26.7
+spec_version: 0.26.18
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: LANG.2
 ---
 
@@ -393,6 +393,10 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 2. C1: conformance `lang-modifiers-layout` and `annotate-stacked` (a modifier chain on one view).
 
+**R-EVAL-009.TC-3 — Behaviour-only modifiers**
+
+Automated by the conformance case `lang-modifiers-behaviour-only` (both variants) and by `python/tests/test_clause_gaps.py` `ConformanceClauseTests.test_behaviour_only_modifiers_are_ignored_silently`: `Text("Plain").accessibilityHint("x").animation(.easeIn).allowsTightening(true).onTapGesture { }` renders as plain text with no diagnostic.
+
 **Realizes.** F-2, F-3 · **Decisions.** ADR-4
 
 | | Statement |
@@ -471,6 +475,7 @@ closures produce no views and no diagnostics (C5).
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.25.23 | 2026-12-15 | as built (#181): a Stepper given a text or a value and no steps is the core's number stepper where a pack's Stepper is a row of steps (C13, V3) |
 | 0.25.15 | 2026-12-14 | as built (#173): C3 import UIKit selects catalyst only when nothing else selects a pack, and stays silent beside SwiftUI; TC-1 says so |
@@ -487,6 +492,7 @@ closures produce no views and no diagnostics (C5).
 | 0.10.0 | 2026-11-26 | dotted element names resolve to the joined name (F-2.C7): C9, C10, TC-2 (ING-1); unknown labelled arguments are warned (F-12.C6): C7-C10, TC-1 (ING-1) |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.25.23 | 2026-12-15 | as built (#181): a Stepper given a text or a value and no steps is the core's number stepper where a pack's Stepper is a row of steps (C13, V3) |
 | 0.25.15 | 2026-12-14 | as built (#173): C3 import UIKit selects catalyst only when nothing else selects a pack, and stays silent beside SwiftUI; TC-1 says so |
 | 0.25.13 | 2026-12-14 | as built (#171): C3 — AppKit is no longer a neutral module; it selects the appkit-classic pack (R-PACK-040.C12); TC-1 |

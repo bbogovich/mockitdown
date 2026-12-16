@@ -2,12 +2,12 @@
 id: R-WEB-005
 title: Web test suites
 status: active
-version: 0.26.9
-rev: 10
+version: 0.26.18
+rev: 11
 page: WEB.2
 slot: reqs
 order: 3
-hash: f36787e48fb3
+hash: 28d4cb9c39f2
 source: [SRC-8]
 realizes: [F-18]
 requires: [R-WEB-003]

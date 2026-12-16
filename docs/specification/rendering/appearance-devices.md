@@ -1,8 +1,8 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.16
+spec_version: 0.26.18
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: REND.2
 ---
 
@@ -228,6 +228,10 @@ and the assembler makes it scale. Inline lengths from modifiers use the same uni
 
 Automated by `tests/test_render.py::EvaluateRenderTests::test_stylesheet_scales_and_scopes`.
 
+**R-DEV-004.TC-2 — Numbers that are not lengths, and the page stylesheet**
+
+Automated by `python/tests/test_clause_gaps.py` `StylesheetTests` (`test_a_number_in_an_identifier_a_colour_or_another_unit_is_left_alone`, `test_the_page_stylesheet_is_not_rewritten`) and by "R-DEV-004 TC-2" in `typescript/tests/unit/clause-gaps.test.ts`: `.w16px`, `--gap-16px`, `#16px`, `16rem`, `10vh` and `16.5em` are left as they are, `16px` becomes `calc(16 * var(--u))`, and the assembled stylesheet begins with `shared/css/page.css` byte for byte.
+
 **Realizes.** F-10 · **Decisions.** ADR-7
 
 | | Statement |
@@ -282,7 +286,7 @@ a list inside a mockup would gain the theme's bullets and margins.
 Python unit tests `python/tests/test_devices.py` `IsolationTests`, on `shared/css/page.css`: the frame
 reset sets margin, padding, border, font, letter spacing, colour, background, maximum width and box
 shadow for every HTML element the renderer writes inside a frame (the conformance corpus, SVG drawing
-elements and table columns aside), boxes are `border-box` and tables collapse (C1); `.mkd-frame` is
+elements, table columns and line breaks aside), boxes are `border-box` and tables collapse (C1); `.mkd-frame` is
 `isolation: isolate`, `overflow: hidden` and `position: relative` (C2); every selector of `page.css` and
 of the base, SwiftUI and Fluent stylesheets names a mockitdown class (C3).
 
@@ -787,6 +791,10 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 2. C5: `typescript/tests/browser/shared-examples.spec.mjs` (a chart grows at most 1.3 times with its card) and `python/tests/test_shapes_charts.py`.
 
+**R-REND-012.TC-5 — Series colours**
+
+Automated by the conformance case `chart-series-colours` (both variants) and by `python/tests/test_clause_gaps.py` `ConformanceClauseTests.test_series_colours_cycle_through_six_and_a_tint_sets_the_first`: seven series use `--mkd-chart-1` to `--mkd-chart-6` and the seventh returns to the first; `.tint(.red)` sets `--mkd-chart-1` on the chart.
+
 **Realizes.** F-8
 
 | | Statement |
@@ -808,6 +816,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.18 | 2026-12-16 | as built (#210): the isolation test leaves out the line break, which the corpus now holds (a linefeed in text) and which draws no box; as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
 | 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
@@ -839,6 +848,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
 | 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |

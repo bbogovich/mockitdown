@@ -2,15 +2,15 @@
 id: R-REND-012
 title: Charts
 status: active
-version: 0.26.7
-rev: 4
+version: 0.26.18
+rev: 5
 page: REND.2
 slot: reqs
 order: 999
 source: [SRC-4, SRC-9]
 realizes: [F-8]
 reverse_engineered: true
-hash: 602c7d9dbd00
+hash: c6c9c50828b4
 ---
 
 C1: The chart role MUST render inline SVG for the kinds bar (vertical, `horizontal`, grouped for several series, `stacked`), histogram, line, area (`stacked`), combo (bars with the last series as a line), sparkline, pie, donut, scatter, bubble, radar, heatmap, funnel, treemap, gauge and candlestick, selected by `kind:` or by the base elements BarChart, LineChart, AreaChart, PieChart, DonutChart, ScatterChart, BubbleChart, RadarChart, Heatmap, FunnelChart, Treemap, GaugeChart, CandlestickChart, Histogram, ComboChart and Sparkline.

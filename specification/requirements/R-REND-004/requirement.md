@@ -2,8 +2,8 @@
 id: R-REND-004
 title: Modifier rendering
 status: active
-version: 0.26.7
-rev: 1
+version: 0.26.18
+rev: 2
 page: REND.1
 slot: reqs
 order: 4
@@ -12,7 +12,7 @@ realizes: [F-2, F-8]
 constrained_by: [A-REND-3]
 decisions: [ADR-7]
 reverse_engineered: true
-hash: 580e4e700992
+hash: 29dd17d110dc
 pins: [specification@0.24.6]
 refs: [R-DEV-004]
 ---

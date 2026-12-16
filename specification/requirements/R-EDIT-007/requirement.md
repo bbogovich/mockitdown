@@ -2,12 +2,12 @@
 id: R-EDIT-007
 title: Undo and redo history
 status: active
-version: 0.13.21
-rev: 6
+version: 0.26.18
+rev: 7
 page: WEB.3
 slot: reqs
 order: 7
-hash: 3560edfb539c
+hash: 105568af0b7d
 source: [SRC-12]
 realizes: [F-19]
 requires: [R-EDIT-006]

@@ -2,8 +2,8 @@
 id: R-DEV-004
 title: Length rewriting
 status: active
-version: 0.2.0
-rev: 0
+version: 0.26.18
+rev: 1
 page: REND.2
 slot: reqs
 order: 7
@@ -12,7 +12,7 @@ realizes: [F-10]
 constrained_by: [A-STYLE-1, A-REND-3]
 decisions: [ADR-7]
 reverse_engineered: true
-hash: bc30dd314c81
+hash: 851d4ebef903
 pins: [specification@0.24.6]
 ---
 

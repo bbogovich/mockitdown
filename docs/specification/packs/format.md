@@ -1,8 +1,8 @@
 ---
 title: "Pack format"
-spec_version: 0.26.16
+spec_version: 0.26.18
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: PACK.1
 ---
 
@@ -240,6 +240,10 @@ Automated by `tests/test_packs.py::PackTests::test_css_is_scoped` and
 Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
 
 1. C6: `python/tests/test_packs.py`, `test_no_duplicated_css_runs` and the browser test `typescript/tests/browser/gallery-render.spec.mjs`: every pack renders, `base` alone as a usable wireframe.
+
+**R-PACK-007.TC-3 — No network, no script, lengths in px**
+
+Automated by `python/tests/test_clause_gaps.py` `PackAndWorkflowFileTests`: `test_pack_css_writes_lengths_in_px` (no `rem`, `vw`, `vh`, `vmin`, `vmax` or absolute unit other than `pt` in any `shared/packs/*/pack.css`; `em` is allowed for type relative to the font) and `test_pack_css_imports_nothing_from_the_network_and_needs_no_script` (no `@import` of a URL, no `http(s)://` other than the SVG namespace, no `javascript:`, `<script` or `expression(`; an `@import` of a local partial is not a network import).
 
 **Realizes.** F-3, F-8 · **Decisions.** ADR-5, ADR-6, ADR-7
 
@@ -1596,6 +1600,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
 | 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.14 | 2026-12-15 | `sharedExamples` of a platform (R-PACK-047, #194) |
@@ -1682,6 +1687,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.14 | 2026-12-15 | `sharedExamples` of a platform (R-PACK-047, #194) |
 | 0.26.13 | 2026-12-15 | `platforms` of a pack, `platforms` and `variantPlatforms` of an element (R-PACK-047, #193) |
 | 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |

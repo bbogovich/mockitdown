@@ -49,6 +49,10 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 1. C1, C6: `typescript/tests/unit/serve.test.ts` (port, the index of `pages/` by `<title>`).
 
+**R-WEB-003.TC-3 — The server's content type for .mockitdown and its refusal of other methods**
+
+Recorded by the audit follow-up of issue #210; no test was added for it, because the clauses are tested already. `typescript/tests/unit/serve.test.ts` starts the server on a free port: "pages, modules, pack stylesheets, JSON and .mockitdown with their content types" asserts `text/plain; charset=utf-8` for a `.mockitdown` file (C7), and "methods other than GET and HEAD are 405" asserts the status (C8).
+
 **Realizes.** F-18
 
 | | Statement |
@@ -352,6 +356,10 @@ input-panel button of Pocket Word 15 pixels past the command bar, and the second
 Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
 
 1. C4: `typescript/tests/unit/package.test.ts` (the `npm test` script runs the `chromium` project).
+
+**R-WEB-005.TC-4 — The CI workflow**
+
+Automated by "R-WEB-005 TC-4: the CI workflow runs Node 22 with Playwright's Chromium and Python with Zensical" in `typescript/tests/unit/clause-gaps.test.ts` and by `PackAndWorkflowFileTests.test_the_ci_workflow_runs_node_22_with_chromium_and_python_with_zensical` in `python/tests/test_clause_gaps.py`, which read `.github/workflows/ci.yml`.
 
 **R-WEB-005.TC-M1 — CI runs both suites**
 

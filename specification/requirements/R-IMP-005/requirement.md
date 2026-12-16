@@ -2,8 +2,8 @@
 id: R-IMP-005
 title: Import errors and caching
 status: active
-version: 0.26.7
-rev: 1
+version: 0.26.18
+rev: 2
 page: IMP.1
 slot: reqs
 order: 5
@@ -11,7 +11,7 @@ source: [SRC-2]
 realizes: [F-4, F-12]
 constrained_by: [A-EVAL-1, A-DIAG-1]
 reverse_engineered: true
-hash: a76d5ced96f9
+hash: 276413bef02b
 pins: [specification@0.24.6]
 ---
 

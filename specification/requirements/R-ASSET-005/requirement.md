@@ -2,8 +2,8 @@
 id: R-ASSET-005
 title: Built-in icons
 status: active
-version: 0.23.14
-rev: 2
+version: 0.26.18
+rev: 3
 page: ASSET.1
 slot: reqs
 order: 5
@@ -12,7 +12,7 @@ realizes: [F-5, F-8]
 constrained_by: [A-ASSET-2]
 decisions: [ADR-11]
 reverse_engineered: true
-hash: de5fb7f44030
+hash: 1fc54723e7fd
 refs: [R-PACK-031]
 ---
 

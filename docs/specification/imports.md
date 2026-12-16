@@ -1,8 +1,8 @@
 ---
 title: "Component imports"
-spec_version: 0.26.7
+spec_version: 0.26.18
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: IMP.1
 ---
 
@@ -148,6 +148,10 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 1. C1: conformance `diag-import-missing`, `python/tests/test_imports.py` `FileImportTests`, `typescript/tests/unit/evaluate.test.ts` ("a syntax error in an imported file is reported with the file as its source").
 
+**R-IMP-005.TC-3 — The import cache follows the file's modification time**
+
+Automated by `python/tests/test_clause_gaps.py` `ImportCacheTests.test_a_changed_file_is_parsed_again_and_an_unchanged_one_is_not`: a component file rendered twice is parsed once; after it is rewritten with a later modification time it is parsed again and the new text renders. The cache is the Python variant's; the TypeScript variant registers its files by name and has none (the clause says MAY).
+
 **Realizes.** F-4, F-12
 
 | | Statement |
@@ -223,6 +227,10 @@ With registered or temporary files `acme/cards` (`Card`, `Row`, and `Panel` whos
 6. The library names of C1 by rule: `acme/cards`, `@acme/cards`, `kpi`, `kpi.mockitdown`, `/abs/lib/x`, `#cards`, an alias, `./rows` inside library `shared`, and `../rows` in a block whose source is `docs/guide/page.md` (`page`); a block with source `page.mockitdown` importing `./acme/cards` reaches it as `page.Card()`.
 
 Automated in `python/tests/test_libraries.py` (`LibraryNameTests`) and `typescript/tests/unit/libraries.test.ts` with the same sources. The conformance cases `import-libraries` (1, 2), `import-library-alias` (1) and `diag-import-libraries` (C2, C4, C6, its diagnostics checked by hand in `ConformanceCaseTests`) run in both suites.
+
+**R-IMP-007.TC-2 — A file imported again under another library name**
+
+Automated by `python/tests/test_clause_gaps.py` `LibraryJoinTests.test_a_file_imported_again_under_another_name_joins_that_library_without_loading_again` (the file is loaded once, `acme.Card()` and `Co.Card()` both render) and by "R-IMP-007 TC-2" in `typescript/tests/unit/clause-gaps.test.ts` (the same sources, no diagnostic).
 
 **Realizes.** F-4 · **Decisions.** ADR-24
 
@@ -372,6 +380,7 @@ Automated in `python/tests/test_render.py` (`TemplateSlotTests`), `typescript/te
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.19.15 | 2026-11-29 | as built (#78): the listing's markup and a comment for nothing visible (C2), the element's redefinition warning at 1:1 (C5), what a library block reports and its log label (C7), the source attribute (C8); new C10 the element's diagnostics, C11 re-rendering on change, C12 a library block's imports resolve as the importing block's; TC-1 and TC-2 name their tests |
 | 0.19.14 | 2026-11-29 | as built (#77): C1 the first non-empty segment, .mockitdown dropped from a single segment; C2 the identifier form; C4 a variable shadows a library, the unknown view named L.Name; C6 different structs only, first-import order, the unknown view; C9 (new) a file imported again joins another library; C10 (new) a bare L.Name as a value stays an enum case; TC-1 as tested; as built (#77): TC-1 imports ./b so that b shares a's library (R-IMP-007.C1); as built (#77): TC-1 automated in test_libraries.py and libraries.test.ts |
@@ -381,6 +390,7 @@ Automated in `python/tests/test_render.py` (`TemplateSlotTests`), `typescript/te
 | 0.12.8 | 2026-11-27 | test cases backfilled: every C clause verified by a TC naming its tests (#57) |
 | 0.12.0 | 2026-11-27 | SRC-19: import map replaces import_paths; library names and qualified references; page library blocks; templates with slots; User guide |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.19.15 | 2026-11-29 | as built (#78): the listing's markup and a comment for nothing visible (C2), the element's redefinition warning at 1:1 (C5), what a library block reports and its log label (C7), the source attribute (C8); new C10 the element's diagnostics, C11 re-rendering on change, C12 a library block's imports resolve as the importing block's; TC-1 and TC-2 name their tests |
 | 0.19.14 | 2026-11-29 | as built (#77): C1 the first non-empty segment, .mockitdown dropped from a single segment; C2 the identifier form; C4 a variable shadows a library, the unknown view named L.Name; C6 different structs only, first-import order, the unknown view; C9 (new) a file imported again joins another library; C10 (new) a bare L.Name as a value stays an enum case; TC-1 as tested; as built (#77): TC-1 imports ./b so that b shares a's library (R-IMP-007.C1); as built (#77): TC-1 automated in test_libraries.py and libraries.test.ts |
 | 0.19.13 | 2026-11-29 | as built (#76): TC-1 names the render order, the nested and forwarded slots, the self-embedding cases, diag-template-slots and the TypeScript tests |

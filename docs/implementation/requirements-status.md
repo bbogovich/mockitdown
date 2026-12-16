@@ -4,12 +4,10 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (52)
+## Changes pending (43)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
-| R-ANN-001 | Numbered callouts | 0.10.0 | 0.26.7 | 2026-11-28 | #46 |
-| R-ANN-003 | Overlay placement and free positioning | 0.10.8 | 0.26.7 | 2026-11-28 | #46 |
 | R-API-003 | Render options | 0.19.12 | 0.26.13 | 2026-11-29 | #78 |
 | R-CLI-002 | Rendering options on the command line | 0.12.8 | 0.26.13 | 2026-11-29 | #75 |
 | R-CLI-006 | packs and elements | 0.12.8 | 0.26.13 | 2026-12-14 | #168 |
@@ -25,7 +23,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-IMP-002 | Resolving import paths | 0.12.0 | 0.19.12 | 2026-11-29 | #75 |
 | R-IMP-003 | Nested imports and cycles | 0.12.8 | 0.19.14 | 2026-11-27 | #57 |
 | R-IMP-004 | Definition precedence | 0.12.0 | 0.19.14 | 2026-11-29 | #77 |
-| R-IMP-007 | Library names and qualified references | 0.12.0 | 0.19.14 | 2026-11-29 | #77 |
 | R-IMP-008 | Library blocks on a page | 0.12.11 | 0.19.15 | 2026-11-29 | #78 |
 | R-IMP-009 | Components as templates with content slots | 0.12.0 | 0.19.13 | 2026-11-29 | #76 |
 | R-LANG-003 | Module structure | 0.12.0 | 0.26.7 | 2026-11-29 | #77 |
@@ -51,28 +48,18 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-030 | User guide: installation and defined terms | 0.12.12 | 0.19.17 | 2026-11-29 | #79 |
 | R-PACK-032 | NLS faithful to the 1968 demonstration | 0.16.0 | 0.23.1 | 2026-11-28 | #108 |
 | R-PACK-033 | SGI IRIX pack | 0.19.27 | 0.23.1 | 2026-11-29 | #134 |
-| R-REND-012 | Charts | 0.26.1 | 0.26.7 | 2026-12-15 | #188 |
 | R-REPO-001 | Repository layout | 0.6.0 | 0.26.7 | 2026-11-25 | #1 |
-| R-REPO-004 | Conformance corpus | 0.19.14 | 0.26.13 | 2026-11-29 | #78 |
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
-| R-WEB-001 | TypeScript package and core | 0.13.8 | 0.26.7 | 2026-11-29 | #75 |
-| R-WEB-002 | The mockitdown-mockup element | 0.12.12 | 0.26.13 | 2026-11-29 | #75 |
-| R-WEB-003 | Development server | 0.6.5 | 0.26.7 | 2026-11-25 | #5 |
-| R-WEB-005 | Web test suites | 0.25.5 | 0.26.9 | 2026-12-14 | #159 |
 
-## Not started (20)
+## Not started (13)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
-| R-ASSET-003 | Embedding local images | — | 0.26.7 |  |  |
-| R-DEV-004 | Length rewriting | — | 0.2.0 |  |  |
 | R-DIAG-005 | Syntax errors and partial rendering | — | 0.26.7 |  |  |
 | R-EVAL-006 | ForEach | — | 0.26.7 |  |  |
 | R-EVAL-007 | Conditionals and local bindings | — | 0.26.7 |  |  |
-| R-EVAL-009 | Modifiers | — | 0.26.7 |  |  |
 | R-EVAL-010 | The @Screen directive | — | 0.26.7 |  |  |
-| R-IMP-005 | Import errors and caching | — | 0.26.7 |  |  |
 | R-LANG-001 | Lexical structure | — | 0.26.7 |  |  |
 | R-LANG-002 | String literals and interpolation | — | 0.26.7 |  |  |
 | R-LANG-005 | Statements | — | 0.26.7 |  |  |
@@ -80,17 +67,16 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-004 | Element definitions | — | 0.26.13 |  |  |
 | R-PACK-005 | Pack selection | — | 0.26.7 |  |  |
 | R-PACK-006 | Design tokens | — | 0.26.7 |  |  |
-| R-PACK-007 | Pack stylesheet rules | — | 0.26.7 |  |  |
-| R-REND-004 | Modifier rendering | — | 0.26.7 |  |  |
-| R-REND-005 | Text content and inline Markdown | — | 0.26.7 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (99)
+## Implemented (115)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
+| R-ANN-001 | Numbered callouts | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-ANN-002 | Pointers, selections, highlights and taps | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
+| R-ANN-003 | Overlay placement and free positioning | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-ANN-004 | Callout references in prose | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
 | R-API-001 | render | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
 | R-API-002 | check, evaluate and stylesheet | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
@@ -100,15 +86,17 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-APP-003 | Side-by-side appearances | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
 | R-ASSET-001 | Classifying image references | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
 | R-ASSET-002 | Finding local images | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
+| R-ASSET-003 | Embedding local images | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-ASSET-004 | Image-bearing attributes | 0.12.7 | 0.12.7 | 2026-11-27 | #56 |
-| R-ASSET-005 | Built-in icons | 0.23.14 | 0.23.14 | 2026-12-14 | #142 |
+| R-ASSET-005 | Built-in icons | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-CLI-001 | Commands | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-CLI-003 | render | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-CLI-004 | check | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-CLI-005 | css | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
 | R-DEV-003 | Frame unit scaling | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
+| R-DEV-004 | Length rewriting | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-DEV-005 | Device chrome | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
-| R-DEV-006 | Isolation from the host page | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
+| R-DEV-006 | Isolation from the host page | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-DEV-007 | Additional chrome kinds | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-DEV-008 | Fit frames: natural width and presentations | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 | R-DEV-010 | Multi-platform chrome for SwiftUI | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
@@ -120,15 +108,18 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-EDIT-003 | Edit API: arguments, modifiers and identifiers | 0.12.18 | 0.12.18 | 2026-11-27 | #22 |
 | R-EDIT-005 | The design document module | 0.13.3 | 0.13.3 | 2026-11-28 | #24 |
 | R-EDIT-006 | The design session and its events | 0.24.3 | 0.24.3 | 2026-12-14 | #158 |
-| R-EDIT-007 | Undo and redo history | 0.13.21 | 0.13.21 | 2026-11-28 | #42 |
+| R-EDIT-007 | Undo and redo history | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-EDIT-008 | Commands: duplicate, clipboard, move and multi-select | 0.14.4 | 0.14.4 | 2026-11-28 | #88 |
 | R-EDIT-009 | Commands: wrap, unwrap, convert and extract component | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
 | R-EVAL-001 | Evaluation always completes | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-EVAL-002 | What a block renders | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-EVAL-008 | Values and operators | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
+| R-EVAL-009 | Modifiers | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-EVAL-011 | Tolerance for pasted SwiftUI | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
 | R-IMP-001 | File imports load components | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
+| R-IMP-005 | Import errors and caching | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-IMP-006 | Module imports are not file imports | 0.12.8 | 0.12.8 | 2026-11-27 | #57 |
+| R-IMP-007 | Library names and qualified references | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-LANG-006 | Expressions and operators | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-LANG-008 | Collection and tuple literals | 0.12.9 | 0.12.9 | 2026-11-27 | #58 |
 | R-MDX-001 | Integration points | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
@@ -137,6 +128,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
+| R-PACK-007 | Pack stylesheet rules | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-PACK-009 | The core vocabulary | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
@@ -164,16 +156,20 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
+| R-REND-004 | Modifier rendering | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
+| R-REND-005 | Text content and inline Markdown | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-REND-006 | Output safety | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-007 | Static, deterministic output | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-008 | Unknown elements and roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-011 | Non-standard component roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
+| R-REND-012 | Charts | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-REND-013 | Rows without overlap | 0.15.2 | 0.15.2 | 2026-11-28 | #102 |
 | R-REND-014 | Shape framing | 0.25.22 | 0.25.22 | 2026-12-15 | #180 |
 | R-REPO-002 | Shared assets are the single source | 0.23.12 | 0.23.12 | 2026-12-14 | #140 |
 | R-REPO-003 | The Python variant after the move | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
+| R-REPO-004 | Conformance corpus | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-TOOL-001 | The editable view: mockitdown-editor | 0.13.4 | 0.13.4 | 2026-11-28 | #25 |
-| R-TOOL-002 | The outline: mockitdown-outline | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |
+| R-TOOL-002 | The outline: mockitdown-outline | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-TOOL-003 | The composite designer and its test page | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
 | R-TOOL-004 | The gallery: mockitdown-gallery | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
 | R-TOOL-005 | Drag and drop onto the outline and the view | 0.23.9 | 0.23.9 | 2026-12-14 | #136 |
@@ -185,7 +181,11 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-012 | Mockup frames: labels, moving, renaming and placement | 0.13.21 | 0.13.21 | 2026-11-28 | #42 |
 | R-TOOL-013 | The active mockup and inactive previews | 0.14.0 | 0.14.0 | 2026-11-28 | #88 |
 | R-TOOL-015 | New mockups from templates | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
+| R-WEB-001 | TypeScript package and core | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
+| R-WEB-002 | The mockitdown-mockup element | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
+| R-WEB-003 | Development server | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-WEB-004 | Pack gallery test page | 0.26.15 | 0.26.15 | 2026-12-15 | #195 |
+| R-WEB-005 | Web test suites | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-WEB-006 | Gallery home page | 0.12.14 | 0.12.14 | 2026-11-27 | #62 |
 | R-WEB-007 | TypeScript release builds on GitHub | 0.23.3 | 0.23.3 | 2026-12-14 | #63 |
 | R-WEB-008 | Designer demo and help pages | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |

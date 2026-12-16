@@ -1,8 +1,8 @@
 ---
 title: "Rendering: markup"
-spec_version: 0.26.7
+spec_version: 0.26.18
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: REND.1
 ---
 
@@ -126,6 +126,10 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 1. C4, C5, C6, C8: conformance `lang-fonts`, `lang-colors`, `lang-modifiers-layout`, `lang-stacks-spacing`, `shape-*`; `python/tests/test_layout.py`; `python/tests/test_pack_registry.py` (font aliases); `python/tests/test_diagnostics.py` (code `modifier`).
 
+**R-REND-004.TC-3 — Colours that are not accepted; background content**
+
+Automated by the conformance cases `lang-colour-not-accepted` (C7: `"red;background:url(x)"` and `"zzz"` emit no style, `#336699` does) and `overlay-background-content` (C9: `.background { … }` content stands in `mkd-overlay-host__under`, before `__base`), both variants, and by `python/tests/test_clause_gaps.py` `ConformanceClauseTests.test_a_colour_that_is_not_accepted_emits_no_style` and `test_background_content_stands_under_the_base`.
+
 **Realizes.** F-2, F-8 · **Decisions.** ADR-7
 
 | | Statement |
@@ -159,6 +163,10 @@ Automated by `tests/test_render.py::EvaluateRenderTests::test_text_is_escaped`.
 Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
 
 1. C2, C4: conformance `lang-text-markdown`, `lang-escape`; `python/tests/test_component_roles.py`, `python/tests/test_swiftui_controls.py`.
+
+**R-REND-005.TC-3 — A line feed in text**
+
+Automated by the conformance case `lang-text-linefeed` (both variants) and by `python/tests/test_clause_gaps.py` `ConformanceClauseTests.test_a_line_feed_in_text_is_a_br`: `Text("first\nsecond")` renders `first<br>second`.
 
 **Realizes.** F-8
 
@@ -494,6 +502,7 @@ shortened):
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.25.22 | 2026-12-15 | as built (#180): C10 and TC-3 speak of the vocabulary's Group; a pack's element of that name for its kit's own component (Mantine's Group, R-PACK-045.C4) lays out its children as that component does |
 | 0.25.7 | 2026-12-14 | as built (#161): the children of a Group stand as the stack's own children, layered in a ZStack (C10, TC-3) |
@@ -508,6 +517,7 @@ shortened):
 | 0.8.3 | 2026-11-25 | as built (#9): a Circle's stroke and shadow follow the circle (C5); shapes in .background(_, in:) and .clipShape() follow C2 (C6) |
 | 0.8.1 | 2026-11-25 | as built (#8): a deliberate overlap by negative leading margin (joined group segments, stacked avatars) is not a forbidden overlap (C5) |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.25.22 | 2026-12-15 | as built (#180): C10 and TC-3 speak of the vocabulary's Group; a pack's element of that name for its kit's own component (Mantine's Group, R-PACK-045.C4) lays out its children as that component does |
 | 0.25.7 | 2026-12-14 | as built (#161): the children of a Group stand as the stack's own children, layered in a ZStack (C10, TC-3) |
 | 0.25.6 | 2026-12-14 | as built (#160): a length its frame gives is drawn at that length below the 8-point minimum too (C9, TC-2) |

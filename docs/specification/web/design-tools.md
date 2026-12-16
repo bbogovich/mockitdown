@@ -1,6 +1,6 @@
 ---
 title: "Design-tool components"
-spec_version: 0.26.17
+spec_version: 0.26.18
 status: draft
 updated: 2026-12-16
 page_id: WEB.4
@@ -178,6 +178,10 @@ in view …" and "TC-1 step 5: a standalone outline's Add …"):
 2. A standalone outline over an empty document: Add dispatches `mockitdown-new-mockup`, bubbling, composed
    and cancelable, from the outline, and adds `Mockup 1` with the code `VStack {}`; when a listener cancels
    the event it adds nothing.
+
+**R-TOOL-002.TC-4 — The outline's own session and its events**
+
+Automated by "TC-4: an outline with no session makes its own over an empty document and dispatches its events; one that joined a session does not" in `typescript/tests/browser/outline.spec.mjs`: an outline with no session has one of its own over an empty document, and a change made in it reaches the document as a bubbling, composed `mockitdown-change` from the outline; an outline given a session through its `session` property joins it and dispatches nothing when that session changes.
 
 **Realizes.** F-19
 
@@ -1032,6 +1036,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.11 | 2026-12-14 | as built (#138): the Add button stays in view above the list, its part add-mockup, and its test case TC-3 (C15, C16) |
@@ -1058,6 +1063,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.11 | 2026-12-14 | as built (#138): the Add button stays in view above the list, its part add-mockup, and its test case TC-3 (C15, C16) |
 | 0.23.10 | 2026-12-14 | as built (#137): the split is a share of the height the panes have together, clamped when set and kept as asked for when the column gets lower; half and half without room for both (C23, C24, TC-5) |

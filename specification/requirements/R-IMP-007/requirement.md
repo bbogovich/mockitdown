@@ -2,12 +2,12 @@
 id: R-IMP-007
 title: Library names and qualified references
 status: active
-version: 0.19.14
-rev: 1
+version: 0.26.18
+rev: 2
 page: IMP.1
 slot: reqs
 order: 7
-hash: a4b0bd01f16a
+hash: 631ca8568d22
 source: [SRC-19]
 realizes: [F-4]
 requires: [R-IMP-002]

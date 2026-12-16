@@ -2,8 +2,8 @@
 id: R-PACK-007
 title: Pack stylesheet rules
 status: active
-version: 0.26.7
-rev: 2
+version: 0.26.18
+rev: 3
 page: PACK.1
 slot: reqs
 order: 7
@@ -12,7 +12,7 @@ realizes: [F-3, F-8]
 constrained_by: [A-STYLE-1]
 decisions: [ADR-5, ADR-6, ADR-7]
 reverse_engineered: true
-hash: 82c966577731
+hash: e2ef592f6acb
 refs: [R-DEV-005, R-REND-002, R-REND-003]
 pins: [specification@0.24.6]
 ---

@@ -2,8 +2,8 @@
 id: R-REND-005
 title: Text content and inline Markdown
 status: active
-version: 0.26.7
-rev: 2
+version: 0.26.18
+rev: 3
 page: REND.1
 slot: reqs
 order: 5
@@ -11,7 +11,7 @@ source: [SRC-2]
 realizes: [F-8]
 constrained_by: [A-REND-1]
 reverse_engineered: true
-hash: bb5ffb30b073
+hash: 1bb8a9af8ffc
 ---
 
 C1: The renderer MUST HTML-escape all text content before applying inline formatting.

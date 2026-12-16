@@ -2,12 +2,12 @@
 id: R-TOOL-002
 title: "The outline: mockitdown-outline"
 status: active
-version: 0.23.11
-rev: 7
+version: 0.26.18
+rev: 8
 page: WEB.4
 slot: reqs
 order: 2
-hash: ad2857bf8e5e
+hash: d2c7521a6228
 source: [SRC-12, SRC-13]
 realizes: [F-19]
 requires: [R-EDIT-006]
