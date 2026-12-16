@@ -1,8 +1,8 @@
 ---
 title: Conformance corpus
-impl_version: 0.3.176
+impl_version: 0.3.205
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: IMPL.CONF
 ---
 
@@ -180,3 +180,10 @@ Key symbols: `build_cases`, `render_case(source, options)` (the harness), `resul
 | 0.3.175 | 2026-12-15 | `pack-flutter`, `pack-flutter-own-1` to `-7`, `flutter-cupertino` (907 cases) (#182) |
 | 0.3.176 | 2026-12-15 | `chrome-swiftui-watch-split`, `chrome-swiftui-watch-selected-tab`, `chrome-swiftui-watch-gauges` (910 cases) (#184) |
 | 0.3.191 | 2026-12-15 | `option-platform-fit`, `-fit-watch`, `-device`, `-other-device`, `-unknown` and `-none` (916 cases) (R-PACK-047.C10, #193) |
+| 0.3.193 | 2026-12-15 | `pack-swiftui-own-11`, `swiftui-mac-documents`, `-panels`, `-settings`, `-table` (921 cases) (#195) |
+| 0.3.194 | 2026-12-15 | `control-list-carousel`, `-elliptical`, `swiftui-watch-controls`, `-screens` (925 cases) (#196) |
+| 0.3.197 | 2026-12-16 | Seven cases for clauses no test verified: `annotate-component-views`, `chart-series-colours`, `image-pack-glyph-alias`, `lang-colour-not-accepted`, `lang-modifiers-behaviour-only`, `lang-text-linefeed`, `overlay-background-content` (932 cases) (#210) |
+| 0.3.201 | 2026-12-16 | `grid-adaptive`, `table-min-device` (934 cases) (#200) |
+| 0.3.202 | 2026-12-16 | `swiftui-mac-dates`, `catalyst-mac-dates` (936 cases) (#215) |
+| 0.3.204 | 2026-12-16 | `chart-scatter-labels`, `swiftui-details` (938 cases) (#213) |
+| 0.3.205 | 2026-12-16 | Audit: the cases added since 0.3.191 listed; the corpus holds 938 cases |

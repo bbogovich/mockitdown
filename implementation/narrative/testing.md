@@ -1,6 +1,6 @@
 ---
 title: Testing
-impl_version: 0.3.204
+impl_version: 0.3.205
 status: draft
 updated: 2026-12-16
 page_id: IMPL.TEST
@@ -372,3 +372,4 @@ test suite then covers it without new test code.
 | 0.3.202 | 2026-12-16 | IT-109: the rest of the macOS entry of `swiftui` as a Mac draws it (R-PACK-048.TC-1, #215) |
 | 0.3.203 | 2026-12-16 | IT-100: text in named colours, charts, callouts and disabled buttons of `android` and `flutter`, every element sample, `vuetify`'s current page (R-PACK-008.TC-2, #201) |
 | 0.3.204 | 2026-12-16 | IT-110: eleven small faults, mostly of `swiftui` (R-PACK-014.TC-1, R-PACK-015.TC-1, R-PACK-024.TC-1, R-PACK-041.TC-1, R-REND-012.TC-3, #213) |
+| 0.3.205 | 2026-12-16 | Audit: the suites run in a fresh clone: 1660 Python (3 skipped without `ZENSICAL`), 3335 TypeScript unit and 525 browser tests passed |

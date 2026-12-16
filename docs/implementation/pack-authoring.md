@@ -113,7 +113,7 @@ Then, in this order:
    the map from core icon names to those glyphs, an `iconFallback` (a glyph or `"text"`) and its
    `imagery`. Then paint only palette colours in `pack.css` and draw the controls the system lacked as
    its nearest ones; `typescript/tests/browser/period.spec.mjs` checks every example and sample of the
-   pack against the palette. See [Packs](architecture/packs.md#period-rules-period-and-glyphs-in-packjson-r-pack-031-adr-25).
+   pack against the palette. See [Packs](architecture/packs-retro.md#period-rules-period-and-glyphs-in-packjson-r-pack-031-adr-25).
 
 6. **Trademarks**, for a pack that draws a real product's logo or icon (the Apple logo, the Windows
    flag, the Amiga key; ADR-16): one sentence in `trademarks` naming each mark and its owner, for

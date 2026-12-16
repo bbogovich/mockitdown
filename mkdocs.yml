@@ -126,6 +126,10 @@ nav:
           - Syntax: implementation/architecture/syntax.md
           - Evaluation: implementation/architecture/evaluate.md
           - Packs: implementation/architecture/packs.md
+          - "Packs: SwiftUI, AppKit and Catalyst": implementation/architecture/packs-apple.md
+          - "Packs: the system shells and the shared examples": implementation/architecture/packs-systems.md
+          - "Packs: the period and retro packs": implementation/architecture/packs-retro.md
+          - "Packs: the later retro packs": implementation/architecture/packs-retro-later.md
           - Salesforce Lightning (slds): implementation/architecture/slds.md
           - Atlassian (atlassian): implementation/architecture/atlassian.md
           - Fluent UI React (fluent-web): implementation/architecture/fluent-web.md

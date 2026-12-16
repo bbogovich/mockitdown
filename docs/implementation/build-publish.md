@@ -1,8 +1,8 @@
 ---
 title: Build and publish
-impl_version: 0.3.195
+impl_version: 0.3.205
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: IMPL.BUILD
 ---
 
@@ -21,7 +21,8 @@ cd mockitdown
 python3 -m venv .venv                                              # or python3.11+ explicitly
 .venv/bin/pip install -e 'python[markdown]'                        # also copies shared/ into the package
 .venv/bin/pip install -r python/examples/site/requirements.txt     # zensical, for the site build
-cd python && ../.venv/bin/python -m unittest discover -s tests -t .
+cd python && ../.venv/bin/python -m unittest discover -s tests -t .      # 1660 tests, 3 skipped (the Zensical builds)
+cd python && ZENSICAL=$PWD/../.venv/bin/zensical ../.venv/bin/python -m unittest discover -s tests -t .   # also those: 1660, none skipped
 ```
 
 A checkout is also checked for generated files that went stale; each of these exits 1 when one differs, from `python/`:
@@ -31,6 +32,7 @@ A checkout is also checked for generated files that went stale; each of these ex
 ../.venv/bin/python tools/gen_conformance.py --check
 ../.venv/bin/python tools/pack_colours.py --check      # the colours of slds and atlassian from their recipes
 ../.venv/bin/python tools/gen_slds_icons.py --check
+../.venv/bin/python tools/gen_role_catalogue.py --check   # the role catalogue fixture (REF.2, read from the docs branch)
 ../.venv/bin/python tools/gen_fluent_web_icons.py --check      # likewise gen_ionic_icons, gen_lucide_icons, gen_tabler_icons
 ```
 
@@ -56,7 +58,7 @@ npm test               # build, build:tests, node:test unit suites, Playwright (
 
 `python/pyproject.toml` (setuptools ≥ 68): name `mockitdown`, `requires-python >= 3.11`, MIT, no
 dependencies, extra `markdown = ["Markdown>=3.6,<4", "pymdown-extensions>=10,<14"]`, console script
-`mockitdown`, package data `page.css`, `icons.json`, `vocabulary.json`, `roles.json` and `packs/*/pack.{json,css}`.
+`mockitdown`, package data `page.css`, `icons.json`, `vocabulary.json`, `roles.json`, `packs/*/pack.{json,css}` and `packs/*/icons/LICENSE.md`.
 The package data are copies of `shared/`, written by `python/setup.py` (which runs
 `tools/sync_shared.py`) at every build from a checkout; the sdist carries them, so a wheel built
 from the sdist needs no `shared/`. The repository's `LICENSE` is copied beside `pyproject.toml` the
@@ -141,6 +143,8 @@ cd python
 ../.venv/bin/python tools/gen_reference.py --check  # what the test runs
 ```
 
+The specification's catalogue page (pack table and each pack's element list, `specification/narrative/packs/catalogue.md` of the docs worktree) is rewritten by `python tools/gen_catalogue.py [page]`, which reads the packs through the command line; it has no `--check` (`test_swiftui_details.py` runs its `--help`, #213).
+
 ## Header tabs
 
 Both sites enable `navigation.tabs` and list the same seven sections in the same order — User guide,
@@ -216,6 +220,11 @@ python3 -m http.server 8174 --bind 127.0.0.1 --directory "$P" &
 (cd typescript && GALLERY_URL=http://127.0.0.1:8174/gallery/ npx playwright test -c playwright.published.config.mjs)
 ```
 
+On macOS, `python3 -m http.server` (3.9 and 3.14 alike) resets some of the gallery's many parallel requests
+(`ERR_CONNECTION_RESET`, "The gallery cannot load: Failed to fetch"), so the gallery and designer tests fail there while
+they pass on Linux in CI and against a static server that accepts parallel connections (a ten-line `node:http` server
+passed all four tests in 3.5 s); use one of those locally.
+
 The regular browser suite (`npm test`) ignores `published.spec.mjs`; the published config has no
 `webServer`, it needs `GALLERY_URL`.
 
@@ -290,3 +299,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.185 | 2026-12-15 | Audit: the build-and-run steps followed again in a fresh clone (Python 3.14, 1538 tests with only the known role catalogue failure, `npm test` 441 passed, example site built); the icon generators' `--check` |
 | 0.3.191 | 2026-12-15 | The Reference menu's entry per platform and the group "Watch, TV and headset" (R-PACK-047.C6, #193) |
 | 0.3.195 | 2026-12-15 | The User guide's menu: an entry per platform of a pack and the group "Watch, TV and headset" (R-PACK-048.C7, #197) |
+| 0.3.205 | 2026-12-16 | Audit: the build-and-run steps followed in a fresh clone (Python 3.14, 1660 tests, 3 skipped without `ZENSICAL`; `npm test` 3335 unit and 525 browser tests passed; example site built; the published-site check passes against a Node static server, not against `python3 -m http.server`); `icons/LICENSE.md` in the package data, `gen_role_catalogue.py --check`, `gen_catalogue.py` |

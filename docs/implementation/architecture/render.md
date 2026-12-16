@@ -326,7 +326,7 @@ Both renderers, for every pack:
 
 ## Period rules — `render/period.py`, `Renderer.icon`, `Renderer.picture` (R-PACK-031)
 
-A pack with a `period` ([Packs](packs.md)) changes three things in the renderer; `render/period.ts` and
+A pack with a `period` ([Packs](packs-retro.md#period-rules-period-and-glyphs-in-packjson-r-pack-031-adr-25)) changes three things in the renderer; `render/period.ts` and
 the same methods of the TypeScript `Renderer` are the port, and the conformance cases `period-win1-icons`,
 `period-win1-imagery` and `period-win1-controls` pin the markup.
 

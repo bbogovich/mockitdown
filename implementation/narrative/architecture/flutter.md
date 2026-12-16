@@ -58,7 +58,7 @@ Where a Cupertino rule must outweigh one of android's, its selector starts `.mkd
 red button labels, white on the blue button, an unselected tab's label (`#999999`, 2.71:1), placeholders, a wheel's
 neighbours, a list tile's detail and subtitle (3.44:1), an action sheet's title and message, and a destructive action of
 a context menu. Everything else in the element samples is at AA; the inks for text in named colours come from `android`
-([Readable text and sheets](packs.md)), and `Cupertino…` widgets do not take them (#201).
+([Readable text and sheets](packs-systems.md#readable-text-and-sheets-r-pack-008c44-187-201)), and `Cupertino…` widgets do not take them (#201).
 
 ## What differs from Compose
 
@@ -77,7 +77,7 @@ a context menu. Everything else in the element samples is at AA; the inks for te
 
 **Kept apart from Flutter on purpose**: a coming step's circle is drawn in the on-surface variant, since Flutter's 38 %
 is unreadable. An alert's buttons are text buttons. The outlined button for a label with a colour of its own and the
-24-point sides of a sheet come from `android` ([Packs](packs.md), R-PACK-008.C44). A `BottomSheet` always
+24-point sides of a sheet come from `android` ([Packs](packs-systems.md), R-PACK-008.C44). A `BottomSheet` always
 shows its drag handle (Flutter's only with `showDragHandle: true`), since the gallery's tests ask every sheet for one.
 
 **Names the core has too** (`Stepper`, `Card`, `Row`, `TextField`, `AppBar`): the shared examples write them the core's

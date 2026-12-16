@@ -1,8 +1,8 @@
 ---
 title: Architecture overview
-impl_version: 0.3.126
+impl_version: 0.3.205
 status: draft
-updated: 2026-12-14
+updated: 2026-12-16
 page_id: IMPL.ARCH
 ---
 
@@ -33,6 +33,10 @@ python/src/mockitdown/
   component_loader.py  imported component files, ImportCache       A-EVAL-1
   struct_cycles.py self-embedding structs                          A-EVAL-1
   operators.py     binary operators, dotted names                  A-EVAL-1
+  imports.py       where an import finds its file; the import map  A-EVAL-1
+  libraries.py     libraries of components, qualified names        A-EVAL-1
+  slots.py         the content slots of a component                A-EVAL-1
+  roles.py         the labels each render role reads (roles.json)  A-EVAL-1
   vocabulary.py    RENDERED / IGNORED modifiers, neutral modules   A-EVAL-1
   vocabulary.json  (copy) shared/language/vocabulary.json          A-REPO-1
   roles.json       (copy) shared/language/roles.json, read only by the TypeScript design tools ([Role rules](roles.md))
@@ -46,6 +50,11 @@ python/src/mockitdown/
     html.py        Renderer: dispatch, root tag, slots, overlays   A-REND-1
     _util.py       esc, text_html, value coercion (shared)         A-REND-1
     roles/         one mixin of r_<role> methods per role family   A-REND-1
+                   (annotations, components, containers, content, controls, layout, navigation,
+                   watch: the watch's screens, windows: the Mac's panels)
+    charts.py      charts as inline SVG                            A-REND-1
+    menubar.py     the macOS menu bar and its open menu            A-REND-1
+    period.py      the period rules of an operating-system pack    A-REND-1
     style.py       StyleBuilder: modifiers → CSS, colours, fonts   A-REND-3
   styles.py        stylesheet assembly, px scaling, token rules    A-STYLE-1
   page.css         (copy) shared/css/page.css: figure, frame unit   A-STYLE-1
@@ -131,3 +140,4 @@ keyword override (`render(src, source=True)` raised `TypeError`; R-API-001.C2, I
 | 0.3.25 | 2026-11-27 | `render` and `check`: positional-only `source` and `options` (#56) |
 | 0.3.44 | 2026-11-28 | `roles.json` in the package layout (#28) |
 | 0.3.126 | 2026-12-14 | `env.py`, `component_loader.py`, `struct_cycles.py` and `operators.py` in the package layout (#153) |
+| 0.3.205 | 2026-12-16 | Audit: `imports.py`, `libraries.py`, `slots.py`, `roles.py`, `render/charts.py`, `menubar.py`, `period.py` and the role families (`watch`, `windows`) in the package layout |
