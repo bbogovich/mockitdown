@@ -1,5 +1,19 @@
-// swiftui own elements: Window, WindowGroup, WindowToolbar
+// swiftui own elements: WKNotificationScene, WatchFace, WebView, Window, WindowGroup, WindowToolbar
 VStack(alignment: .leading, spacing: 12) {
+  WKNotificationScene("High Water", body: "Slack at 10:40 at Pier 4.", systemImage: "bell.fill") {
+  Button("Snooze")
+}
+  WatchFace("10:09") {
+  Complication("FRI 23").variant(.inline)
+  Complication("Rowing") {
+    Text("42 min · 6.1 km")
+  }
+  .variant(.rectangular)
+  Complication("UV") { Text("3") }
+  Complication("Steps") { Image(systemName: "figure.walk") }
+  Complication("BPM") { Text("64") }
+}
+  WebView("Label").frame(width: 160, height: 96)
   Window("Untitled") {
   Text("Shopping list").padding()
 }

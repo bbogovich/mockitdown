@@ -6,10 +6,9 @@ VStack(alignment: .leading, spacing: 12) {
   ColorPicker("Label") { Text("Content"); Button("Action") }
   CommandGroup(after: .newItem) { Button("New Folder").keyboardShortcut("n", modifiers: [.shift, .command]) }
   CommandMenu("Format") { Button("Bold").keyboardShortcut("b"); Divider(); Toggle("Show Ruler", isOn: true) }
-  Complication("Rowing") {
-  Text("42 min · 6.1 km")
+  Complication("UV") {
+  Text("3")
 }
-.variant(.rectangular)
   ConcentricRectangle().frame(width: 160, height: 96)
   ConfirmationDialog("Discard your changes?", message: "Your edits to this note have not been saved.", actions: { Button("Discard Changes", role: .destructive); Button("Keep Editing"); Button("Cancel", role: .cancel) })
   ContainerRelativeShape().frame(width: 160, height: 96)

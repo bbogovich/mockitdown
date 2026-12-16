@@ -11,6 +11,7 @@ import { isList, isSeq, pyBool, PyDict } from "../../values.js";
 import { u } from "../style.js";
 import { at, bool, esc, fmt, fx, has, int, isNum, isNumOrBool, iter, name, num, numValue, or, textHtml } from "../util.js";
 import type { RoleFn } from "../html.js";
+import { WATCH_SCREENS, watchScreen } from "./watch.js";
 import { FILE_PANELS, filePanel, settingsTitle } from "./windows.js";
 
 /** The anchor of a tooltip written without content (R-DEV-008.C5). */
@@ -23,6 +24,7 @@ const ACTION_DIALOGS = ["alert", "action-sheet"];
 export const ContainerRoles: Record<string, RoleFn> = {
   card(v) {
     if (FILE_PANELS.includes(v.name)) return filePanel(this, v);
+    if (WATCH_SCREENS.includes(v.name)) return watchScreen(this, v);
     const parts: string[] = [];
     const media = at(v, "image", "media", "cover");
     if (typeof media === "string" && media) {

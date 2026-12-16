@@ -111,6 +111,15 @@ export function inspectMockups({ selector, presentations = true, fit = true }) {
           if (hasGrabber) problems.push(`${label}: Mac sheet with a grabber`);
           continue;
         }
+        // A watch's sheet fills the display: nothing of the view behind it shows; a round close
+        // button stands where others have a grabber.
+        if (frame.closest(".mkd-pack-swiftui, .mkd-pack-catalyst") && frame.dataset.device === "watch") {
+          const sc = box(frame.querySelector(".mkd-screen"));
+          if (!inside(sc, s)) problems.push(`${label}: watch sheet ${size(s)} does not fill the display ${size(sc)}`);
+          const close = grabber && laidOut(grabber) ? box(grabber).width : parseFloat(before.width);
+          if (hasGrabber && Math.abs(close - 35) > TOL) problems.push(`${label}: watch sheet with a grabber ${Math.round(close)} px wide`);
+          continue;
+        }
         if (s.height < 240 - TOL) problems.push(`${label}: sheet is ${Math.round(s.height)} px tall, under 240`);
         if (s.top - top < 48 - TOL) problems.push(`${label}: only ${Math.round(s.top - top)} px of backdrop above the sheet`);
         if (!hasGrabber) problems.push(`${label}: sheet without a grabber`);

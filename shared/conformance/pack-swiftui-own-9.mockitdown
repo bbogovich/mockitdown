@@ -1,5 +1,10 @@
-// swiftui own elements: TabSection, TabView, Table, TableColumn, TableRow, Text, TextEditor, TextField, TimelineView, TipView, Toggle, Toolbar
+// swiftui own elements: Tab, TabSection, TabView, Table, TableColumn, TableRow, Text, TextEditor, TextField, TextFieldLink, TimelineView, TipView
 VStack(alignment: .leading, spacing: 12) {
+  TabView {
+  Tab("Home", systemImage: "house") { Text("Welcome home") }
+  Tab("Search", systemImage: "magnifyingglass") { Text("Search the library") }
+  Tab("Profile", systemImage: "person") { Text("Your profile") }
+}
   TabSection("Title") { Text("First item"); Text("Second item") }
   TabView {
   Tab("Home", systemImage: "house") { Text("Welcome home") }
@@ -16,9 +21,8 @@ VStack(alignment: .leading, spacing: 12) {
   Text("Content")
   TextEditor("Text")
   TextField("Placeholder")
+  TextFieldLink("Add Note")
   TimelineView() { Text("Content"); Button("Action") }
   TipView("Title")
-  Toggle("Wi-Fi", isOn: true)
-  Toolbar() { Button("Save"); Button("Share") }
 }
 .padding()

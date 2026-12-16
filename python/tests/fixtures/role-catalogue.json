@@ -229,6 +229,7 @@
    "parts": [
     "accessory",
     "actions",
+    "appicon",
     "band",
     "body",
     "browser",
@@ -241,21 +242,26 @@
     "history",
     "icon",
     "input",
+    "key",
+    "keys",
     "label",
     "location",
     "media",
     "media--missing",
     "message",
     "place",
+    "platter",
     "search",
     "sidebar",
     "status",
     "subtitle",
     "title",
     "titles",
-    "toolbar"
+    "toolbar",
+    "transport"
    ],
    "data": [
+    "key",
     "panel",
     "selected"
    ]

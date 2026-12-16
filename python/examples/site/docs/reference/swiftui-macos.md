@@ -1017,7 +1017,7 @@ Link("Label")
 
 ### `List`
 
-List { Section("…") { … } } — inset-grouped by default; .listStyle(.plain\|.sidebar\|.grouped)
+List { Section("…") { … } } — inset-grouped by default; .listStyle(.plain\|.sidebar\|.grouped), on the watch also .carousel and .elliptical
 
 <p class="ref-props">role <code>list</code> · defaults <code>variant: &quot;insetGrouped&quot;</code> · variants <code>automatic</code>, <code>inset</code>, <code>plain</code>, <code>sidebar</code>, <code>bordered</code></p>
 

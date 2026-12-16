@@ -287,6 +287,9 @@ class SwiftUISystemTests(RetroPackChecks, unittest.TestCase):
         # The watch form's (R-DEV-011.C10), after the present ones.
         "swiftui-watch-face": ("watch", None, "watchOS: ", ("Apple Watch face",)),
         "swiftui-watch-workout": ("watch", None, "watchOS: ", ("workout",)),
+        "swiftui-watch-list": ("watch", None, "watchOS: ", ("list app",)),
+        "swiftui-watch-notification": ("watch", None, "watchOS: ", ("notification", "Dismiss")),
+        "swiftui-watch-now-playing": ("watch", None, "watchOS: ", ("Now Playing",)),
         # The vision form's (R-DEV-011.C10).
         "swiftui-vision-browser": ("vision", None, "visionOS: ", ("photo library", "ornament")),
         "swiftui-vision-home": ("vision", None, "visionOS: ", ("Home View",)),

@@ -1,5 +1,6 @@
-// swiftui own elements: SecureField, Settings, SettingsLink, ShareLink, Sheet, Shelf, SignInWithAppleButton, Slider, SmartStack, SpriteView, Stepper, Tab
+// swiftui own elements: SectorMark, SecureField, Settings, SettingsLink, ShareLink, Sheet, Shelf, SignInWithAppleButton, Slider, SmartStack, SpriteView, Stepper
 VStack(alignment: .leading, spacing: 12) {
+  SectorMark(values: [3, 5, 2, 6, 4])
   SecureField("Placeholder")
   Settings {
   TabView {
@@ -35,10 +36,5 @@ VStack(alignment: .leading, spacing: 12) {
 }
   SpriteView("Label").frame(width: 160, height: 96)
   Stepper("Label")
-  TabView {
-  Tab("Home", systemImage: "house") { Text("Welcome home") }
-  Tab("Search", systemImage: "magnifyingglass") { Text("Search the library") }
-  Tab("Profile", systemImage: "person") { Text("Your profile") }
-}
 }
 .padding()

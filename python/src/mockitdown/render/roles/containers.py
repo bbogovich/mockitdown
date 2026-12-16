@@ -12,6 +12,7 @@ import re
 from ...model import CallValue, View, ViewList
 from .._util import _bool, _fmt, _name, _num, esc, text_html
 from ..style import u
+from .watch import WATCH_SCREENS
 from .windows import FILE_PANELS
 
 
@@ -28,6 +29,8 @@ class ContainerRoles:
     def r_card(self, v: View) -> str:
         if v.name in FILE_PANELS:
             return self.file_panel(v)
+        if v.name in WATCH_SCREENS:
+            return self.watch_screen(v)
         parts = []
         media = v.attr("image", "media", "cover")
         if isinstance(media, str) and media:

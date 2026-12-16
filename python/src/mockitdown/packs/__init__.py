@@ -16,7 +16,9 @@ element names, maps them onto roles with default attributes, and restyles the ro
                         id → {"name", "group" (the title of the group it is listed in), "devices" (forms of the pack,
                         the platform's default first), "omits" (inherited elements it leaves out),
                         "sharedExamples" (false: the pack gallery does not offer the shared examples there,
-                        R-PACK-048.C6), "version" (what is imitated there; absent: the pack's)}. A child pack
+                        R-PACK-048.C6), "version" (what is imitated there; absent: the pack's),
+                        "samples" (element, own or inherited → its sample there, before the element's own,
+                        R-PACK-048.C5)}. A child pack
                         does not inherit them. They decide what is presented, never how or whether an element renders
     chrome              device form → chrome kind (ios, ipados, macos, windows, android, browser, none)
     hidden              true for packs left out of listings (they still work when named)
@@ -115,6 +117,8 @@ class Platform:
     shared_examples: bool = True
     #: What the pack imitates on it, e.g. "macOS 26 SDK"; empty: the pack's own version.
     version: str = ""
+    #: The samples of the elements, own and inherited, that need one of this platform's own (R-PACK-048.C5).
+    samples: dict[str, str] = field(default_factory=dict)
 
     @property
     def device(self) -> str | None:
@@ -247,7 +251,8 @@ def _platform(pid: str, raw: dict) -> Platform:
                     devices=tuple(str(d) for d in raw.get("devices", ())),
                     omits=tuple(str(n) for n in raw.get("omits", ())),
                     shared_examples=raw.get("sharedExamples", True) is not False,
-                    version=str(raw.get("version", "")))
+                    version=str(raw.get("version", "")),
+                    samples={str(n): str(s) for n, s in raw.get("samples", {}).items()})
 
 
 def _refuse_import(pack_id: str, css_file: Path) -> None:

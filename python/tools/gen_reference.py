@@ -12,11 +12,12 @@ first, then the core vocabulary it inherits. Hidden (easter-egg) packs get no pa
 
 An element's sample is the `sample` its `pack.json` entry declares (R-PACK-013), used verbatim; a
 declared sample that renders with a diagnostic stops the generator, naming the pack and the element.
+A platform's `samples` in `pack.json` replace it on that platform (R-PACK-048.C5).
 Otherwise the sample is built from the element's parameter names (`label`, `items`, `values`, …) and
 its role (containers get two children, pickers options and a selection, date pickers a date, a tab a
 place in a `TabView`), rendered once here and simplified until it renders without a diagnostic, so the
 generated pages build cleanly under `strict: true`. The variants sample shows the sample once per
-variant (`.variant("…")`), side by side and captioned.
+variant (`.variant("…")`), side by side (on a watch one under the other) and captioned.
 
 A pack with `platforms` (R-PACK-047.C6) has a page and a menu entry per platform, each in the platform's
 group: `reference/<pack>.md` for the default and `reference/<pack>-<platform>.md` for the others. A page
@@ -209,10 +210,18 @@ def _named(e, args: list[str]) -> str | None:
     return named
 
 
+def _declared_source(name: str, e, pid: str, plat: str | None) -> str:
+    """The sample pack.json declares for the element: the platform's, else the element's own (R-PACK-048.C5)."""
+    platform = registry().get(pid).platform(plat) if plat else None
+    return (platform.samples.get(name, "") if platform else "") or getattr(e, "sample", "")
+
+
 def sample(name: str, e, pid: str, plat: str | None = None) -> str:
-    """The declared sample, else the richest generic sample call that renders without diagnostics."""
-    if getattr(e, "sample", ""):
-        return _declared(name, e, pid, e.sample, plat)
+    """The platform's sample, else the declared one, else the richest generic sample call that renders without
+    diagnostics."""
+    declared = _declared_source(name, e, pid, plat)
+    if declared:
+        return _declared(name, e, pid, declared, plat)
     args = _args(e)
     if e.role == "tab":
         for src in (_tab_sample(name, e, args), _tab_sample(name, e, [])):
@@ -229,14 +238,16 @@ def sample(name: str, e, pid: str, plat: str | None = None) -> str:
     return f"{name}()"
 
 
-def _variant_row(cells: list[tuple[str, str]]) -> str:
-    """Variants side by side at their natural size, each captioned (R-PACK-013.C5)."""
+def _variant_row(cells: list[tuple[str, str]], plat: str | None = None) -> str:
+    """Variants side by side at their natural size, each captioned (R-PACK-013.C5); one under the other on a watch,
+    whose display holds one."""
     lines = []
     for v, call in cells:
         call = call.replace("\n", "\n    ")
         lines.append(f'  VStack(alignment: .leading, spacing: 4) {{ {call}; '
                      f'Text({_q(v)}).font(.caption).foregroundStyle(.secondary) }}')
-    return "HStack(alignment: .top, spacing: 24) {\n" + "\n".join(lines) + "\n}"
+    stack = "VStack(alignment: .leading, spacing: 12)" if plat == "watchos" else "HStack(alignment: .top, spacing: 24)"
+    return stack + " {\n" + "\n".join(lines) + "\n}"
 
 
 def offered_variants(name: str, e, pid: str, plat: str | None = None) -> list[str]:
@@ -249,17 +260,17 @@ def variants_sample(name: str, e, pid: str, base: str, plat: str | None = None) 
     vs = offered_variants(name, e, pid, plat)[:8]
     if not vs:
         return None
-    if getattr(e, "sample", ""):
+    if _declared_source(name, e, pid, plat):
         # The declared sample with each variant (R-PACK-013.C2): it must be a call of the element itself.
         if not (base.startswith(name + "(") or base.startswith(name + " {") or base.startswith(name + "{")):
             raise SampleError(f"pack {pid!r}, element {name!r}: the element has variants, so its declared "
                               f"sample must be a call of {name}: {base}")
-        return _declared(name, e, pid, _variant_row([(v, f"{base}.variant({_q(v)})") for v in vs]), plat)
+        return _declared(name, e, pid, _variant_row([(v, f"{base}.variant({_q(v)})") for v in vs], plat), plat)
     args = _args(e)
     kids = e.role in CONTAINERS and base.endswith("}")
     named = _named(e, args)
     cells = [(v, _call(name, e, args, named if named and named in base else None, kids, v)) for v in vs]
-    src = _variant_row(cells)
+    src = _variant_row(cells, plat)
     return src if _clean(src, pid, plat) else None
 
 

@@ -269,6 +269,13 @@ export function parseTime(value: unknown): [number, number] | null {
   return null;
 }
 
+/** The seconds of an ISO date-time string, 0 without them. */
+export function parseSeconds(value: unknown): number {
+  const m = typeof value === "string"
+    ? /^\p{Nd}{4}-\p{Nd}{2}-\p{Nd}{2}[T ]\p{Nd}{1,2}:\p{Nd}{2}:(\p{Nd}{2})/u.exec(value) : null;
+  return m ? digitsInt(m[1]) % 60 : 0;
+}
+
 function stripChars(s: string, chars: string): string {
   const cps = codePoints(s);
   let a = 0;

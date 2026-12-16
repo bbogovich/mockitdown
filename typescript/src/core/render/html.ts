@@ -22,11 +22,12 @@ import { cssColor, type DataMap, styleAttr, StyleBuilder, type StyleMap, u } fro
 import {
   addDays, at, bool, cursorSvg, DATE_MIN, dateKey, decorate, esc, fmt, formatDate, has, initials, int, isIn, isNum,
   isoDate, isOption, iter, monthAbbr, monthDates, monthLen, monthName, name, num, numValue, OPTION_ROLES, or, or0,
-  ordSum, parseDate, parseTime, PH, type PyDate, raw, textHtml, weekday,
+  ordSum, parseDate, parseSeconds, parseTime, PH, type PyDate, raw, textHtml, weekday,
 } from "./util.js";
 import {
   AnnotationRoles, ComponentRoles, ContainerRoles, ContentRoles, ControlRoles, LayoutRoles, NavigationRoles,
 } from "./roles/index.js";
+import { watchDates } from "./roles/watch.js";
 
 /** Element attributes copied verbatim to `data-<name>` when they are simple values. */
 const PASSTHROUGH = ["variant", "size", "color", "shape", "density", "elevation", "placement", "orientation",
@@ -535,6 +536,9 @@ export class Renderer {
     const names = isSeq(comps) ? [...comps].map((c) => name(c)) : pyBool(comps) ? [name(comps)] : [];
     const showDate = !names.length || names.includes("date") || !names.includes("hourAndMinute");
     const showTime = !names.length || names.includes("hourAndMinute");
+    if (variant === "wheel" && this.device === "watch") {
+      return watchDates(this, v, d, [hh, mm, parseSeconds(value)], names.length ? names : ["date", "hourAndMinute"]);
+    }
     const h12 = hh % 12 || 12;
     const ampm = hh < 12 ? "AM" : "PM";
     const time = `${h12}:${String(mm).padStart(2, "0")} ${ampm}`;

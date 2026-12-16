@@ -1,0 +1,165 @@
+/* ---------- watchOS: the app's controls, presentations and whole displays (R-PACK-048.C4, R-DEV-011) ----------
+   After swiftui-watch.css, whose tokens it uses. Measured on the pictures of Apple's Human Interface Guidelines.
+   Every rule holds at the watch form alone, or for the two elements that are a watch's whole display. */
+
+/* ---------- Slider and Stepper: one platter in three parts, parted by the display's black ---------- */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-slider { align-self: stretch; gap: 4px; min-width: 176px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-slider__label { padding: 0 10px; font-size: var(--mkd-fs-footnote); color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-slider__control { gap: 0; height: 52px; border-radius: 16px; overflow: hidden; background: var(--mkd-cell-bg); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-slider__min, .mkd-slider__max) { order: 0; flex: none; display: flex; align-items: center; justify-content: center; width: 28%; height: 100%; color: var(--mkd-fg); border: 0 solid #000000; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-slider__min { border-right-width: 2px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-slider__max { order: 3; border-left-width: 2px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-slider__min, .mkd-slider__max, .mkd-stepper__button) .mkd-icon { width: 22px; height: 22px; stroke-width: 2.6; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-slider__track { order: 1; flex: 1 1 0; min-width: 0; width: auto; height: 4px; margin: 0 8px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--sw-prominent) 36%, #000000); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-slider__track[style*="--mkd-steps"] { border-radius: 0; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 2px), transparent 0) 0 0 / calc((100% + 2px) / var(--mkd-steps)) 100%; mask: linear-gradient(90deg, #000 calc(100% - 2px), transparent 0) 0 0 / calc((100% + 2px) / var(--mkd-steps)) 100%; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-slider__fill { background: var(--sw-prominent); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-slider__thumb, .mkd-slider__ticks) { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-slider__value { order: 2; margin-right: 6px; font-size: var(--mkd-fs-footnote); color: var(--mkd-fg); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper { align-self: stretch; display: grid; grid-template-columns: 28% minmax(0, 1fr) 28%; grid-template-rows: auto auto; align-content: center; align-items: center; gap: 0; width: auto; min-width: 176px; max-width: 100%; min-height: 52px; border-radius: 16px; overflow: hidden; background: var(--mkd-cell-bg); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper::before, .mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper::after { content: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-stepper__label, .mkd-stepper__value) { grid-column: 2; justify-self: center; align-self: end; min-width: 0; max-width: 100%; padding: 0 4px; text-align: center; overflow-wrap: anywhere; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper__label { grid-row: 1; font-size: var(--mkd-fs-footnote); color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper__value { grid-row: 2; align-self: start; font-size: 20px; font-weight: 600; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper:not(:has(> .mkd-stepper__value)) > .mkd-stepper__label { grid-row: 1 / -1; align-self: center; font-size: var(--mkd-fs-body); color: var(--mkd-fg); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper__buttons { display: contents; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper__divider { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper__button { grid-row: 1 / -1; display: flex; align-items: center; justify-content: center; align-self: stretch; width: auto; height: auto; min-height: 52px; border: 0 solid #000000; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper__button[data-step="down"] { grid-column: 1; border-right-width: 2px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-stepper__button[data-step="up"] { grid-column: 3; border-left-width: 2px; }
+/* in a row, the control is the row's platter */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :is(.mkd-list, .mkd-form, .mkd-section__body) > :is(.mkd-listitem--wrap, .mkd-form__row):has(> :is(.mkd-slider, .mkd-stepper, .mkd-wheel)) { display: flex; flex-direction: column; align-items: stretch; padding: 0; background: none; }
+
+/* a .columns form has no room for two columns: it stands as the other forms do */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-form[data-variant="columns"] { display: flex; flex-direction: column; align-items: stretch; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-form[data-variant="columns"] > .mkd-section, .mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-form[data-variant="columns"] > .mkd-section > .mkd-section__body { display: flex; flex-direction: column; align-items: stretch; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-form[data-variant="columns"] > .mkd-section > .mkd-section__header { font-weight: 400; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-form[data-variant="columns"] .mkd-form__row { display: flex; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-form[data-variant="columns"] .mkd-form__row > .mkd-toggle { flex: 1 1 auto; flex-direction: row; justify-content: space-between; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-form[data-variant="columns"] .mkd-toggle__track { width: 42px; height: 26px; border-radius: 13px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-form[data-variant="columns"] .mkd-toggle[data-on="true"] .mkd-toggle__track { background: var(--mkd-color-green); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-form[data-variant="columns"] .mkd-toggle .mkd-toggle__track::after { content: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-form[data-variant="columns"] .mkd-toggle__thumb { display: block; }
+
+/* the phone's least widths are wider than a watch */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-radiogroup[data-variant="inline"], .mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-select[data-variant="navigationLink"], .mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-message { min-width: 0; }
+.mkd-scope .mkd-frame[data-device="watch"][data-fit="true"]:not(#mkd-watch) .mkd-split { min-width: 0; min-height: 0; }
+/* outside a watch, pages inside a stack keep their indicator beside them */
+.mkd-scope .mkd-frame[data-device="watch"][data-fit="true"]:not(#mkd-watch) .mkd-screen .mkd-vstack > .mkd-tabs { position: relative; }
+
+/* ---------- DatePicker: a framed wheel per part, the focused one green under its name ---------- */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel[data-parts] { align-self: stretch; min-width: 0; gap: 6px; padding: 0; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch)[data-fit="true"] .mkd-wheel[data-parts]:not(.mkd-layer *) { min-width: 192px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__title { padding: 0 10px; font-size: var(--mkd-fs-footnote); color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__parts { display: flex; align-items: stretch; gap: 2px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__part { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; padding-top: 18px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__part > .mkd-wheel__column { box-sizing: border-box; height: 90px; padding: 0 3px; border: 1.5px solid rgb(255 255 255 / 0.24); border-radius: 13px; grid-template-rows: 0 28px 30px 28px 0; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__part[data-focused="true"] > .mkd-wheel__column { border: 2px solid var(--mkd-color-green); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__part > .mkd-wheel__column > .mkd-wheel__item { grid-row: auto; font-size: 20px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__part > .mkd-wheel__column > .mkd-wheel__item[data-offset="-2"] { grid-row: 1; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__part > .mkd-wheel__column > .mkd-wheel__item[data-offset="-1"] { grid-row: 2; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__part > .mkd-wheel__column > .mkd-wheel__item[aria-selected="true"] { grid-row: 3; font-size: 24px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__part > .mkd-wheel__column > .mkd-wheel__item[data-offset="1"] { grid-row: 4; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-wheel__colon { align-self: center; padding-top: 18px; font-size: 20px; font-weight: 600; }
+
+/* ---------- text fields outside a form: the platter a press opens ---------- */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :not(.mkd-form__row, .mkd-listitem--wrap, .mkd-listitem) > .mkd-textfield:not(.mkd-navbar *) { align-self: stretch; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) :not(.mkd-form__row, .mkd-listitem--wrap, .mkd-listitem) > .mkd-textfield:not(.mkd-navbar *) .mkd-field__control { box-sizing: border-box; min-height: 50px; padding: 8px 14px; border: 0; border-radius: var(--sw-section-r); background: var(--mkd-cell-bg); }
+
+/* ---------- List: .elliptical turns its last row off the display, .carousel shrinks the rows behind the focused one ---------- */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-list[data-variant="elliptical"] > .mkd-listitem:last-child:not(:first-child),
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-list[data-variant="elliptical"] > .mkd-section:last-child > .mkd-section__body > .mkd-listitem:last-child:not(:first-child) { transform: scale(0.93); transform-origin: 50% 0; opacity: 0.8; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-list[data-variant="carousel"] :is(.mkd-listitem):nth-child(2) { transform: scale(0.94); transform-origin: 50% 0; opacity: 0.75; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-list[data-variant="carousel"] :is(.mkd-listitem):nth-child(n + 3) { transform: scale(0.87); transform-origin: 50% 0; opacity: 0.5; }
+
+/* ---------- ProgressView: white on grey, the activity indicator six dots; a Gauge within the display ---------- */
+.mkd-scope .mkd-frame[data-device="watch"] > .mkd-screen { --sw-progress: #ffffff; }
+.mkd-scope .mkd-frame[data-device="watch"] > .mkd-screen [style*="--mkd-accent:"] { --sw-progress: var(--mkd-accent); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-progress[data-el="ProgressView"]:not(.mkd-card[data-el="Complication"] *)[data-kind="linear"]:not([data-indeterminate="true"]) > .mkd-progress__track { height: 12px; border-radius: 6px; background: rgb(255 255 255 / 0.2); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-progress[data-el="ProgressView"]:not(.mkd-card[data-el="Complication"] *)[data-kind="linear"] > .mkd-progress__track > .mkd-progress__bar { border-radius: 6px; background: var(--sw-progress); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-progress[data-el="ProgressView"]:not(.mkd-card[data-el="Complication"] *)[data-kind="circular"] .mkd-progress__ring > svg .mkd-progress__track { stroke: rgb(255 255 255 / 0.2); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-progress[data-el="ProgressView"]:not(.mkd-card[data-el="Complication"] *)[data-kind="circular"] .mkd-progress__ring > svg .mkd-progress__bar { stroke: var(--sw-progress); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-progress[data-el="ProgressView"][data-indeterminate="true"] > :is(.mkd-progress__track, .mkd-progress__ring) { display: block; width: 32px; height: 32px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Ccircle cx='12.0' cy='4.0' r='3' opacity='1'/%3E%3Ccircle cx='18.9' cy='8.0' r='3' opacity='0.22'/%3E%3Ccircle cx='18.9' cy='16.0' r='3' opacity='0.32'/%3E%3Ccircle cx='12.0' cy='20.0' r='3' opacity='0.45'/%3E%3Ccircle cx='5.1' cy='16.0' r='3' opacity='0.6'/%3E%3Ccircle cx='5.1' cy='8.0' r='3' opacity='0.8'/%3E%3C/svg%3E") center / 100% 100% no-repeat; -webkit-mask: none; mask: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-progress[data-el="ProgressView"][data-indeterminate="true"] > :is(.mkd-progress__track, .mkd-progress__ring) > * { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-progress[data-el="Gauge"][data-kind="linear"] { grid-template-columns: auto minmax(0, 1fr) auto; min-width: min(160px, 100%); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-progress[data-el="Gauge"][data-kind="linear"]:not(:has(> :is(.mkd-progress__min, .mkd-progress__max))) { grid-template-areas: "label label value" "track track track"; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-progress[data-el="Gauge"][data-kind="linear"] > .mkd-progress__value { margin-left: 8px; }
+
+/* ---------- alerts, action sheets and sheets cover the display; the time stays over them ---------- */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch):has(> .mkd-screen .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"])) > .mkd-chrome--status { z-index: 40; align-items: flex-end; padding-left: 15px; padding-right: 15px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch):has(> .mkd-screen .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"])) > .mkd-chrome--status .mkd-chrome__title { display: none; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) { z-index: 30; align-items: stretch; justify-content: stretch; padding: 0; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-scrim { background: rgb(0 0 0 / 0.74); backdrop-filter: blur(14px); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer[data-kind="sheet"] > .mkd-scrim { background: #000000; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog {
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; flex: 1 1 auto; gap: 0; width: 100%; min-width: 0; max-width: none; min-height: 100%; max-height: none; margin: 0;
+  padding: 45px 15px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; text-align: center; overflow: hidden;
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch)[data-fit="true"] .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog { width: 208px; min-height: 248px; border-radius: 46px; background: #000000; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog { padding-top: 60px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch)[data-fit="true"] .mkd-screen > .mkd-layer[data-kind="sheet"]:first-child { margin-top: calc(-1 * var(--mkd-fit-padding, 16px)); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog > :is(.mkd-dialog__header, .mkd-dialog__title, .mkd-dialog__message, .mkd-dialog__body) { flex: none; justify-content: center; min-height: 0; padding: 0; border-radius: 0; background: none; backdrop-filter: none; color: var(--mkd-fg); font-size: 17px; line-height: 20px; text-align: center; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog .mkd-dialog__title { padding: 0; color: var(--mkd-fg); font-size: 17px; font-weight: 600; line-height: 20px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog .mkd-dialog__body .mkd-text { font-size: 17px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body { gap: 6px; padding-top: 6px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__body > * { min-height: 0; padding-top: 0; padding-bottom: 0; border: 0; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog > .mkd-dialog__actions { display: flex; flex-direction: column; align-items: stretch; gap: 5px; margin-top: auto; padding: 10px 0 0; border: 0; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog > .mkd-dialog__actions > :is(.mkd-button, .mkd-text) {
+  order: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none; align-self: stretch; width: 100%; height: auto; min-height: 50px; margin: 0; padding: 4px 14px; border: 0; border-radius: 999px; backdrop-filter: none;
+  background: rgb(255 255 255 / 0.17); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); color: var(--mkd-fg); font-size: 17px; font-weight: 500; white-space: normal;
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"]) > .mkd-dialog > .mkd-dialog__actions > .mkd-button:first-child:not([data-role]),
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__actions > .mkd-button:last-child:not([data-role]) { background: var(--sw-prominent); box-shadow: none; color: #000000; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog > .mkd-dialog__actions > [data-role="destructive"] { color: var(--mkd-danger); }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="alert"], [data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog > .mkd-dialog__actions > [data-role="cancel"] { order: 99; }
+/* a sheet's actions are written as in its bar, Cancel first: the last one is the primary button, on top */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer[data-kind="sheet"] > .mkd-dialog > .mkd-dialog__actions > .mkd-button:first-child:not(:last-child) { order: 98; }
+/* a presented view fills the display */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer[data-kind="sheet"] > .mkd-presented { box-sizing: border-box; width: 100%; height: 100%; min-height: 0; max-height: none; padding-top: 60px; border-radius: 0; background: #000000; box-shadow: none; overflow: hidden; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch)[data-fit="true"] .mkd-layer[data-kind="sheet"] > .mkd-presented { min-width: 208px; min-height: 248px; border-radius: 46px; }
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer[data-kind="sheet"] > .mkd-presented:has(> [data-el="VStack"]:not([style*="padding"])) { padding-left: 15px; padding-right: 15px; }
+/* the close button: a glass circle in the leading corner, unless the sheet puts its own there */
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer:is([data-kind="action-sheet"], [data-kind="sheet"]) > .mkd-dialog::before, .mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer[data-kind="sheet"] > .mkd-presented > .mkd-presented__grabber {
+  content: ""; position: absolute; z-index: 23; top: 18px; left: 15px; width: 35px; height: 35px; margin: 0; border-radius: 50%; opacity: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / 19px 19px no-repeat rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13);
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) .mkd-layer[data-kind="sheet"] > .mkd-presented:has(.mkd-navbar__leading > *) > .mkd-presented__grabber { display: none; }
+
+/* ---------- Now Playing and notifications: a whole display, black in both appearances, filling the watch's ---------- */
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card:is([data-el="NowPlayingView"], [data-el="WKNotificationScene"]) {
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column; flex: none; align-items: stretch; gap: 0; width: 208px; min-height: 248px; padding: 0; border: 0; border-radius: 46px; background: #000000; color: #ffffff; box-shadow: none; overflow: hidden;
+  font-family: "SF Compact Text", "SF Compact", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 17px; line-height: 1.15;
+  --mkd-fg: #ffffff; --mkd-fg-2: rgb(255 255 255 / 0.62);
+}
+.mkd-scope .mkd-frame[data-device="watch"]:not(#mkd-watch) > .mkd-screen > .mkd-card:is([data-el="NowPlayingView"], [data-el="WKNotificationScene"]):not([data-fit] *) { flex: 1 0 auto; width: auto; border-radius: 0; }
+.mkd-scope .mkd-frame[data-chrome="watchos"]:has(> .mkd-screen > .mkd-card:is([data-el="NowPlayingView"], [data-el="WKNotificationScene"])) > .mkd-screen { padding-top: 0; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card:is([data-el="NowPlayingView"], [data-el="WKNotificationScene"]) :is(.mkd-card__title, .mkd-card__subtitle, .mkd-card__message) { display: block; max-width: 100%; margin: 0; overflow-wrap: anywhere; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card:is([data-el="NowPlayingView"], [data-el="WKNotificationScene"]) .mkd-card__title { color: #ffffff; font-size: 17px; font-weight: 600; line-height: 20px; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="NowPlayingView"] { justify-content: space-between; gap: 8px; padding: 42px 15px 16px; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="NowPlayingView"] > .mkd-card__titles { display: block; flex: none; text-align: center; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="NowPlayingView"] .mkd-card__subtitle { color: var(--mkd-fg-2); font-size: 15px; line-height: 18px; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="NowPlayingView"] > :is(.mkd-card__transport, .mkd-card__keys) { display: flex; align-items: center; justify-content: space-between; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="NowPlayingView"] .mkd-card__key { box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; color: #ffffff; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="NowPlayingView"] .mkd-card__key .mkd-icon { width: 26px; height: 26px; color: inherit; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="NowPlayingView"] .mkd-card__key[data-key="play"] { width: 70px; height: 70px; background: radial-gradient(circle closest-side, #1c1c1e calc(100% - 5px), transparent calc(100% - 4.5px)), conic-gradient(#ffffff calc(var(--mkd-played) * 1turn), rgb(255 255 255 / 0.24) 0); }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="NowPlayingView"] .mkd-card__key[data-key="play"] .mkd-icon { width: 34px; height: 34px; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="NowPlayingView"] > .mkd-card__keys .mkd-card__key { width: 35px; height: 35px; background: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13); }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="NowPlayingView"] > .mkd-card__keys .mkd-icon { width: 19px; height: 19px; }
+/* a face outside a watch keeps a watch's size, whatever its complications need */
+.mkd-scope .mkd-frame[data-device="watch"][data-fit="true"]:not(#mkd-watch) > .mkd-screen > .mkd-card[data-el="WatchFace"] { flex: none; width: 208px; height: 248px; border-radius: 46px; }
+/* the long look: the icon over the platter's top edge, the actions below it */
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"] { gap: 5px; padding: 40px 2px 12px; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"] > .mkd-card__appicon { position: absolute; z-index: 1; top: 19px; left: 14px; display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: var(--mkd-accent, #007aff); color: #ffffff; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"] > .mkd-card__appicon .mkd-icon { width: 20px; height: 20px; color: inherit; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"] > .mkd-card__platter { display: flex; flex-direction: column; gap: 2px; min-height: 60px; padding: 8px 12px 12px; border-radius: 17px; background: rgb(255 255 255 / 0.18); }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"] .mkd-card__status { align-self: flex-end; margin: 0; padding: 0; background: none; color: var(--mkd-fg-2); font-size: 14px; font-weight: 400; line-height: 17px; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"] .mkd-card__body { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 4px 0 0; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"] .mkd-card__message { padding: 0; text-align: start; font-size: 17px; line-height: 20px; color: #ffffff; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"] > .mkd-card__actions { display: flex; flex-direction: column; align-items: stretch; gap: 5px; margin: 0; padding: 0 13px; border: 0; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"] > .mkd-card__actions > .mkd-button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; height: auto; min-height: 52px; padding: 4px 14px; border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.17); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); color: #ffffff; font-size: 17px; font-weight: 400; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"] > .mkd-card__actions > .mkd-button[data-role="destructive"] { color: #ff453a; }
+/* the short look: the icon large, the title and the text under it */
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"][data-variant="shortLook"] { align-items: center; gap: 4px; padding: 37px 14px 12px; background: radial-gradient(120% 90% at 50% 20%, color-mix(in srgb, var(--mkd-accent, #007aff) 46%, #000000), #000000); text-align: center; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"][data-variant="shortLook"] > .mkd-card__appicon { position: static; flex: none; width: 116px; height: 116px; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"][data-variant="shortLook"] > .mkd-card__appicon .mkd-icon { width: 62px; height: 62px; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"][data-variant="shortLook"] > .mkd-card__title { font-size: 20px; line-height: 23px; }
+.mkd-scope .mkd-frame:not(#mkd-watch) .mkd-card[data-el="WKNotificationScene"][data-variant="shortLook"] > .mkd-card__message { text-align: center; font-size: 14px; line-height: 17px; }

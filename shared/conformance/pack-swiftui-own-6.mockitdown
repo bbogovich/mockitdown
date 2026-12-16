@@ -1,4 +1,4 @@
-// swiftui own elements: MultiDatePicker, NavigationLink, NavigationSplitView, NavigationStack, NavigationView, OpenPanel, Ornament, OutlineGroup, PasteButton, PhotosPicker, Picker, PointMark
+// swiftui own elements: MultiDatePicker, NavigationLink, NavigationSplitView, NavigationStack, NavigationView, NowPlayingView, OpenPanel, Ornament, OutlineGroup, PasteButton, PhotosPicker, Picker
 VStack(alignment: .leading, spacing: 12) {
   MultiDatePicker("Label")
   NavigationLink("Title")
@@ -13,6 +13,7 @@ VStack(alignment: .leading, spacing: 12) {
 }
   NavigationStack() { Text("Content"); Button("Action") }
   NavigationView() { Text("Content"); Button("Action") }
+  NowPlayingView("Low Tide", artist: "Harbour Lights", isPlaying: true, progress: 0.4)
   OpenPanel("Documents", message: "Choose a survey to import.", prompt: "Import") {
   Table(columns: ["Name", "Date Modified"], rows: [
     ["Estuary.csv", "12 Nov 2026"],
@@ -30,6 +31,5 @@ VStack(alignment: .leading, spacing: 12) {
   PasteButton()
   PhotosPicker()
   Picker("Flavor", selection: "Vanilla") { Text("Chocolate"); Text("Vanilla"); Text("Strawberry") }
-  PointMark(values: [3, 5, 2, 6, 4])
 }
 .padding()

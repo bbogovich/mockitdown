@@ -1,0 +1,9 @@
+// A notification on Apple Watch (watchOS 26), its long look: the app's icon over the platter's top edge, the time it
+// came, the title and the text; then the app's action and the Dismiss button the system adds under it. A longer
+// notification scrolls. The short look, shown first, is .variant(.shortLook).
+import SwiftUI
+
+WKNotificationScene("High Water", body: "Slack at 10:40", systemImage: "bell.fill") {
+  Button("Snooze") {}
+}
+.tint(.teal)

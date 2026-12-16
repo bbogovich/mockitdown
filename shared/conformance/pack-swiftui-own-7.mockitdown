@@ -1,5 +1,6 @@
-// swiftui own elements: Popover, PosterCard, ProgressView, RealityView, RenameButton, Row, SavePanel, SceneView, ScrollView, ScrollViewReader, Section, SectorMark
+// swiftui own elements: PointMark, Popover, PosterCard, ProgressView, RealityView, RenameButton, Row, SavePanel, SceneView, ScrollView, ScrollViewReader, Section
 VStack(alignment: .leading, spacing: 12) {
+  PointMark(values: [3, 5, 2, 6, 4])
   Popover("Filters") { Toggle("Unread only", isOn: true); Toggle("Flagged", isOn: false) }
   PosterCard("Harbour Lights", subtitle: "Drama · 2026") {
   Image(systemName: "moon")
@@ -15,6 +16,5 @@ VStack(alignment: .leading, spacing: 12) {
   ScrollView() { Text("Content"); Button("Action") }
   ScrollViewReader() { Text("Content"); Button("Action") }
   Section("Title") { Text("First item"); Text("Second item") }
-  SectorMark(values: [3, 5, 2, 6, 4])
 }
 .padding()

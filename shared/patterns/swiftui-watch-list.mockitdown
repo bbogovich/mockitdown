@@ -1,0 +1,34 @@
+// A list app on Apple Watch (watchOS 26): the plan for a week's training, each entry on a platter of its own, two
+// lines a row, the last one narrower as the list turns off the display (.elliptical). The title stands under the
+// time, and the button that adds an entry in the leading corner.
+import SwiftUI
+
+NavigationStack {
+  List {
+    NavigationLink {
+      VStack(alignment: .leading, spacing: 0) {
+        Text("Harbour Walk")
+        Text("Today, 18:00").font(.footnote).foregroundStyle(.secondary)
+      }
+    }
+    NavigationLink {
+      VStack(alignment: .leading, spacing: 0) {
+        Text("Pool Laps")
+        Text("Thursday, 07:15").font(.footnote).foregroundStyle(.secondary)
+      }
+    }
+    NavigationLink {
+      VStack(alignment: .leading, spacing: 0) {
+        Text("Evening Row")
+        Text("Saturday, 17:30").font(.footnote).foregroundStyle(.secondary)
+      }
+    }
+  }
+  .listStyle(.elliptical)
+  .navigationTitle("Training")
+  .toolbar {
+    ToolbarItem(placement: .topBarLeading) {
+      Button("Add", systemImage: "plus") {}.labelStyle(.iconOnly)
+    }
+  }
+}

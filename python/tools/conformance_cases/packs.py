@@ -147,6 +147,34 @@ def mac_cases() -> list[Case]:
             Case("swiftui-mac-table", "swiftui: disclosure table rows, their levels and the sorted column", MAC_TABLE, options)]
 
 
+WATCH_CONTROLS = """Form {
+  Slider(value: 2, in: [0, 5], step: 1)
+  Slider(value: 0.3) { Text("Volume") } minimumValueLabel: { Image(systemName: "speaker") } maximumValueLabel: { Image(systemName: "bell") }
+  Stepper("Lengths", value: 12)
+  TextFieldLink("Add Note")
+  DatePicker("Starts", selection: "2026-11-09", displayedComponents: [.date])
+  DatePicker("At", selection: "2026-11-09T17:05:30", displayedComponents: [.hourAndMinute])
+  DatePicker("At", selection: "2026-11-09T17:05:30", displayedComponents: [.hourMinuteAndSecond])
+  DatePicker("Both", selection: "2026-01-31T00:59")
+}"""
+
+WATCH_SCREENS = """VStack {
+  NowPlayingView("Low <Tide>", artist: "Harbour Lights", isPlaying: true, progress: 0.425)
+  NowPlayingView()
+  WKNotificationScene("High Water", body: "Slack at <10:40>", systemImage: "bell.fill") { Text("Pier 4"); Button("Snooze") {} }
+  WKNotificationScene("High Water", body: "Slack at 10:40", date: "5m ago").variant(.shortLook)
+  List { Text("A"); Text("B") }.listStyle(.carousel)
+  List { Text("A"); Text("B") }.listStyle(.elliptical)
+}"""
+
+
+def watch_cases() -> list[Case]:
+    """What the watchOS entry of ``swiftui`` adds to the markup (R-PACK-048.C4)."""
+    options = {"pack": "swiftui", "platform": "watchos", "device": "fit"}
+    return [Case("swiftui-watch-controls", "swiftui: the slider, the stepper and the date wheels of a watch", WATCH_CONTROLS, options),
+            Case("swiftui-watch-screens", "swiftui: Now Playing, a notification's two looks, the watch's list styles", WATCH_SCREENS, options)]
+
+
 def screen_cases() -> list[Case]:
     patterns = SHARED / "patterns"
     index = {p["id"]: p for p in json.loads((patterns / "index.json").read_text(encoding="utf-8"))["patterns"]}

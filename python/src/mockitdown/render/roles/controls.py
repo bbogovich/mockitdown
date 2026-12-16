@@ -339,7 +339,10 @@ class ControlRoles:
         fa, fb = (a - lo) / span * 100, (b - lo) / span * 100
         label = self.text_or_slot(v, "label", "title") or self.views(v.children)
         parts = [f'<div class="mkd-slider__label">{label}</div>'] if label else []
-        track = (f'<span class="mkd-slider__track"><span class="mkd-slider__fill" style="left:{fa:.1f}%;'
+        watch, step = self.device == "watch", _num(v.attr("step"), 0) or 0
+        count = round(span / step) if watch and step > 0 else 0  # the watch parts a track of a few steps
+        parted = f' style="--mkd-steps:{count}"' if 1 < count <= 12 else ""
+        track = (f'<span class="mkd-slider__track"{parted}><span class="mkd-slider__fill" style="left:{fa:.1f}%;'
                  f'width:{fb - fa:.1f}%"></span>')
         steps = v.attr("ticks", "steps", "step")
         if _bool(v.attr("ticks")) or isinstance(v.attr("ticks"), int):
@@ -351,6 +354,8 @@ class ControlRoles:
         track += f'<span class="mkd-slider__thumb" style="left:{fb:.1f}%"></span></span>'
         mn = self.slot(v, "minimumValueLabel") or (self.content(v.attr("minLabel")) if v.attr("minLabel") else "")
         mx = self.slot(v, "maximumValueLabel") or (self.content(v.attr("maxLabel")) if v.attr("maxLabel") else "")
+        if watch:  # a button at each end, with a minus and a plus unless the labels are glyphs of the app's own
+            mn, mx = mn or self.icon("minus"), mx or self.icon("plus")
         ctrl = (f'<span class="mkd-slider__min">{mn}</span>' if mn else "") + track + (
             f'<span class="mkd-slider__max">{mx}</span>' if mx else "")
         if _bool(v.attr("showValue")):
@@ -389,6 +394,8 @@ class ControlRoles:
             return self._calendar(v, d.isoformat())
         comps = v.attr("displayedComponents", "components")
         names = [_name(c) for c in comps] if isinstance(comps, (list, tuple)) else [_name(comps)] if comps else []
+        if variant == "wheel" and self.device == "watch":
+            return self._watch_dates(v, d, (hh, mm, _parse_seconds(value)), names or ["date", "hourAndMinute"])
         show_date = not names or "date" in names or "hourAndMinute" not in names
         show_time = not names or "hourAndMinute" in names
         h12, ampm = (hh % 12 or 12), ("AM" if hh < 12 else "PM")
@@ -486,6 +493,12 @@ def _parse_time(value: object) -> tuple[int, int] | None:
         if m and int(m.group(1)) < 24 and int(m.group(2)) < 60:
             return int(m.group(1)), int(m.group(2))
     return None
+
+
+def _parse_seconds(value: object) -> int:
+    """The seconds of an ISO date-time string, 0 without them."""
+    m = re.match(r"^\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}:(\d{2})", value) if isinstance(value, str) else None
+    return int(m.group(1)) % 60 if m else 0
 
 
 def _format_date(value: object, style: str) -> str:

@@ -31,7 +31,8 @@ export function settingsTitle(r: Renderer, v: View): string {
 
 const text = (value: unknown): string => (value === null || value === undefined ? "" : fmt(value));
 
-const button = (label: string, variant: string): string =>
+/** A push button the window itself draws. */
+export const button = (label: string, variant: string): string =>
   `<span class="mkd-button" data-el="Button" data-variant="${variant}" role="button">`
   + `<span class="mkd-button__label">${esc(label)}</span></span>`;
 

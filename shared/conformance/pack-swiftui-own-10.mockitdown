@@ -1,5 +1,7 @@
-// swiftui own elements: ToolbarItem, ToolbarItemGroup, ToolbarSpacer, TopShelf, UnevenRoundedRectangle, UtilityWindow, VSplitView, VideoPlayer, ViewThatFits, VolumeView, WatchFace, WebView
+// swiftui own elements: Toggle, Toolbar, ToolbarItem, ToolbarItemGroup, ToolbarSpacer, TopShelf, UnevenRoundedRectangle, UtilityWindow, VSplitView, VideoPlayer, ViewThatFits, VolumeView
 VStack(alignment: .leading, spacing: 12) {
+  Toggle("Wi-Fi", isOn: true)
+  Toolbar() { Button("Save"); Button("Share") }
   ToolbarItem() { Text("Content"); Button("Action") }
   ToolbarItemGroup() { Text("Content"); Button("Action") }
   ToolbarSpacer()
@@ -23,16 +25,5 @@ VStack(alignment: .leading, spacing: 12) {
   VolumeView("Globe") {
   Image(systemName: "globe.americas.fill")
 }
-  WatchFace("10:09") {
-  Complication("FRI 23").variant(.inline)
-  Complication("Rowing") {
-    Text("42 min · 6.1 km")
-  }
-  .variant(.rectangular)
-  Complication("UV") { Text("3") }
-  Complication("Steps") { Image(systemName: "figure.walk") }
-  Complication("BPM") { Text("64") }
-}
-  WebView("Label").frame(width: 160, height: 96)
 }
 .padding()

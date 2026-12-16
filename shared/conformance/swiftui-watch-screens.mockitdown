@@ -1,0 +1,9 @@
+// swiftui: Now Playing, a notification's two looks, the watch's list styles
+VStack {
+  NowPlayingView("Low <Tide>", artist: "Harbour Lights", isPlaying: true, progress: 0.425)
+  NowPlayingView()
+  WKNotificationScene("High Water", body: "Slack at <10:40>", systemImage: "bell.fill") { Text("Pier 4"); Button("Snooze") {} }
+  WKNotificationScene("High Water", body: "Slack at 10:40", date: "5m ago").variant(.shortLook)
+  List { Text("A"); Text("B") }.listStyle(.carousel)
+  List { Text("A"); Text("B") }.listStyle(.elliptical)
+}

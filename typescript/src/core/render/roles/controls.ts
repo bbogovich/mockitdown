@@ -217,7 +217,11 @@ export const ControlRoles: Record<string, RoleFn> = {
     const fb = (b - loV) / span * 100;
     const label = this.textOrSlot(v, "label", "title") || this.views(v.children);
     const parts = label ? [`<div class="mkd-slider__label">${label}</div>`] : [];
-    let track = `<span class="mkd-slider__track"><span class="mkd-slider__fill" style="left:${fx(fa, 1)}%;width:${fx(fb - fa, 1)}%"></span>`;
+    const watch = this.device === "watch";
+    const step = num(at(v, "step"), 0) || 0;
+    const count = watch && step > 0 ? pyRoundTo(span / step, 0) : 0; // the watch parts a track of a few steps
+    const parted = count > 1 && count <= 12 ? ` style="--mkd-steps:${count}"` : "";
+    let track = `<span class="mkd-slider__track"${parted}><span class="mkd-slider__fill" style="left:${fx(fa, 1)}%;width:${fx(fb - fa, 1)}%"></span>`;
     const steps = at(v, "ticks", "steps", "step");
     const ticks = at(v, "ticks");
     if (bool(ticks) || isNumOrBool(ticks) && !(ticks instanceof PyFloat)) {
@@ -227,8 +231,12 @@ export const ControlRoles: Record<string, RoleFn> = {
     }
     if (isList(val) && val.length === 2) track += `<span class="mkd-slider__thumb" style="left:${fx(fa, 1)}%"></span>`;
     track += `<span class="mkd-slider__thumb" style="left:${fx(fb, 1)}%"></span></span>`;
-    const mn = this.slot(v, "minimumValueLabel") || (pyBool(at(v, "minLabel")) ? this.content(at(v, "minLabel")) : "");
-    const mx = this.slot(v, "maximumValueLabel") || (pyBool(at(v, "maxLabel")) ? this.content(at(v, "maxLabel")) : "");
+    let mn = this.slot(v, "minimumValueLabel") || (pyBool(at(v, "minLabel")) ? this.content(at(v, "minLabel")) : "");
+    let mx = this.slot(v, "maximumValueLabel") || (pyBool(at(v, "maxLabel")) ? this.content(at(v, "maxLabel")) : "");
+    if (watch) { // a button at each end, with a minus and a plus unless the labels are glyphs of the app's own
+      mn ||= this.icon("minus");
+      mx ||= this.icon("plus");
+    }
     let ctrl = (mn ? `<span class="mkd-slider__min">${mn}</span>` : "") + track + (mx ? `<span class="mkd-slider__max">${mx}</span>` : "");
     if (bool(at(v, "showValue"))) ctrl += `<span class="mkd-slider__value">${esc(fmt(new PyFloat(pyRoundTo(b, 2))))}</span>`;
     parts.push(`<div class="mkd-slider__control">${ctrl}</div>`);

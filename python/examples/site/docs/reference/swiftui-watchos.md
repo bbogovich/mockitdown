@@ -8,7 +8,7 @@ This page shows the `watchos` platform of the one `swiftui` pack. Its platforms 
 
 **Device forms:** `watch` (208 × 248, watchos chrome), `fit`
 
-67 own elements, plus 57 core elements in this pack's style.
+70 own elements, plus 44 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -26,24 +26,34 @@ A complication of a WatchFace or a widget of a SmartStack, in its family: .circu
 <p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>variant: &quot;circular&quot;</code> · variants <code>circular</code>, <code>rectangular</code>, <code>corner</code>, <code>inline</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { Complication("Rowing") {
-      Text("42 min · 6.1 km")
-    }
-    .variant(.rectangular).variant("circular"); Text("circular").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Complication("Rowing") {
-      Text("42 min · 6.1 km")
-    }
-    .variant(.rectangular).variant("rectangular"); Text("rectangular").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Complication("Rowing") {
-      Text("42 min · 6.1 km")
-    }
-    .variant(.rectangular).variant("corner"); Text("corner").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Complication("Rowing") {
-      Text("42 min · 6.1 km")
-    }
-    .variant(.rectangular).variant("inline"); Text("inline").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { Complication("UV") {
+      Text("3")
+    }.variant("circular"); Text("circular").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Complication("UV") {
+      Text("3")
+    }.variant("rectangular"); Text("rectangular").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Complication("UV") {
+      Text("3")
+    }.variant("corner"); Text("corner").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Complication("UV") {
+      Text("3")
+    }.variant("inline"); Text("inline").font(.caption).foregroundStyle(.secondary) }
 }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `NowPlayingView`
+
+The system's Now Playing interface (WatchKit), which fills the display by itself: NowPlayingView("Low Tide", artist: "Harbour Lights", isPlaying: true, progress: 0.4) — what plays, the keys back, play or pause and forward with the progress around the middle one, the output and more; without a title, Not Playing. The app gives it no content: the values only fill the mockup
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
+NowPlayingView("Low Tide", artist: "Harbour Lights", isPlaying: true, progress: 0.4)
 ```
 
 </div>
@@ -67,6 +77,41 @@ SmartStack {
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `TextFieldLink`
+
+A button that asks for text (watchOS): TextFieldLink("Add Note") — pressing it opens the watch's dictation, keyboard and Scribble; TextFieldLink(prompt: Text("Note")) { Label(…) } takes a label of your own
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+
+```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
+TextFieldLink("Add Note")
+```
+
+</div>
+
+<div class="ref-card ref-card--wide" markdown>
+
+### `WKNotificationScene`
+
+A notification on the watch: .longLook (default), the app's icon over a platter with the time, the title, the text and the app's own content, then its Buttons and the Dismiss button the system adds; .variant(.shortLook), the icon large with the title and the text: WKNotificationScene("High Water", body: "…", systemImage: "bell.fill") { Button("Snooze") }
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>variant: &quot;longLook&quot;</code> · variants <code>longLook</code>, <code>shortLook</code></p>
+
+```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { WKNotificationScene("High Water", body: "Slack at 10:40 at Pier 4.", systemImage: "bell.fill") {
+      Button("Snooze")
+    }.variant("longLook"); Text("longLook").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { WKNotificationScene("High Water", body: "Slack at 10:40 at Pier 4.", systemImage: "bell.fill") {
+      Button("Snooze")
+    }.variant("shortLook"); Text("shortLook").font(.caption).foregroundStyle(.secondary) }
+}
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `WatchFace`
@@ -76,7 +121,7 @@ An Apple Watch face (watchOS): the time large at the top trailing corner, an inl
 <p class="ref-props">role <code>card</code> · arguments <code>title</code> · variants <code>modular</code>, <code>infograph</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
+VStack(alignment: .leading, spacing: 12) {
   VStack(alignment: .leading, spacing: 4) { WatchFace("10:09") {
       Complication("FRI 23").variant(.inline)
       Complication("Rowing") {
@@ -117,7 +162,10 @@ Deprecated action sheet
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>variant: &quot;action-sheet&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ActionSheet("Title") { Text("Content"); Button("Action") }
+ActionSheet("End this swim?", message: "Your lengths so far are kept.") {
+  Button("End Swim", role: .destructive)
+  Button("Cancel", role: .cancel)
+}
 ```
 
 </div>
@@ -131,7 +179,7 @@ Alert("Delete?", message: "…") { Button("Cancel", role: .cancel); Button("Dele
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>variant: &quot;alert&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Alert("Delete this photo?", message: "It will be removed from all your devices.", actions: { Button("Cancel", role: .cancel); Button("Delete", role: .destructive) })
+Alert("Low Tide Ahead", message: "Pier 4 dries out in 20 minutes.", actions: { Button("Turn Back"); Button("Ignore", role: .cancel) })
 ```
 
 </div>
@@ -145,7 +193,9 @@ Type-erased wrapper
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-AnyView() { Text("Content"); Button("Action") }
+AnyView {
+  Label("Pool 25 m", systemImage: "mappin")
+}
 ```
 
 </div>
@@ -159,7 +209,7 @@ The Apple logo (ADR-16.D1), the pack's glyph appleLogo in the text colour; also 
 <p class="ref-props">role <code>icon</code> · arguments <code>name</code> · defaults <code>name: &quot;apple.logo&quot;</code>, <code>variant: &quot;logo&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-AppleLogo()
+AppleLogo().font(.title)
 ```
 
 </div>
@@ -173,7 +223,7 @@ An area chart: AreaMark(values: [..], labels: [..])
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;area&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-AreaMark(values: [3, 5, 2, 6, 4])
+AreaMark(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -187,7 +237,7 @@ AsyncImage(url: "photo.jpg")
 <p class="ref-props">role <code>image</code> · arguments <code>url</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-AsyncImage().frame(width: 160, height: 96)
+AsyncImage().frame(width: 120, height: 72)
 ```
 
 </div>
@@ -201,7 +251,7 @@ A bar chart: BarMark(values: [..], labels: [..])
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;bar&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-BarMark(values: [3, 5, 2, 6, 4])
+BarMark(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -215,14 +265,14 @@ Button("Save", systemImage:, role: .destructive\|.cancel) · .buttonStyle(.borde
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · variants <code>automatic</code>, <code>borderless</code>, <code>plain</code>, <code>bordered</code>, <code>borderedProminent</code>, <code>glass</code>, <code>glassProminent</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { Button("Share", systemImage: "square.and.arrow.up").variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Button("Share", systemImage: "square.and.arrow.up").variant("borderless"); Text("borderless").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Button("Share", systemImage: "square.and.arrow.up").variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Button("Share", systemImage: "square.and.arrow.up").variant("bordered"); Text("bordered").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Button("Share", systemImage: "square.and.arrow.up").variant("borderedProminent"); Text("borderedProminent").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Button("Share", systemImage: "square.and.arrow.up").variant("glass"); Text("glass").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Button("Share", systemImage: "square.and.arrow.up").variant("glassProminent"); Text("glassProminent").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { Button("Start Swim").variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Button("Start Swim").variant("borderless"); Text("borderless").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Button("Start Swim").variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Button("Start Swim").variant("bordered"); Text("bordered").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Button("Start Swim").variant("borderedProminent"); Text("borderedProminent").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Button("Start Swim").variant("glass"); Text("glass").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Button("Start Swim").variant("glassProminent"); Text("glassProminent").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -237,7 +287,7 @@ Canvas drawing placeholder
 <p class="ref-props">role <code>placeholder</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Canvas("Label").frame(width: 160, height: 96)
+Canvas("Route").frame(width: 160, height: 96)
 ```
 
 </div>
@@ -251,13 +301,13 @@ Swift Charts: Chart(kind: .bar\|.line\|.area\|.pie\|.donut, values: [..], labels
 <p class="ref-props">role <code>chart</code> · variants <code>bar</code>, <code>line</code>, <code>area</code>, <code>pie</code>, <code>donut</code>, <code>sparkline</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant("bar"); Text("bar").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant("line"); Text("line").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant("area"); Text("area").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant("pie"); Text("pie").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant("donut"); Text("donut").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant("sparkline"); Text("sparkline").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant("bar"); Text("bar").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant("line"); Text("line").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant("area"); Text("area").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant("pie"); Text("pie").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant("donut"); Text("donut").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant("sparkline"); Text("sparkline").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -272,7 +322,7 @@ iOS 26 concentric shape
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rounded&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ConcentricRectangle().frame(width: 160, height: 96)
+ConcentricRectangle().frame(width: 96, height: 60)
 ```
 
 </div>
@@ -286,7 +336,7 @@ ConfirmationDialog("Discard?", message: "…") { Button("Discard", role: .destru
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>variant: &quot;action-sheet&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ConfirmationDialog("Discard your changes?", message: "Your edits to this note have not been saved.", actions: { Button("Discard Changes", role: .destructive); Button("Keep Editing"); Button("Cancel", role: .cancel) })
+ConfirmationDialog("Discard this swim?", message: "It is not saved yet.", actions: { Button("Discard", role: .destructive); Button("Cancel", role: .cancel) })
 ```
 
 </div>
@@ -298,7 +348,7 @@ ConfirmationDialog("Discard your changes?", message: "Your edits to this note ha
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rounded&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ContainerRelativeShape().frame(width: 160, height: 96)
+ContainerRelativeShape().frame(width: 96, height: 60)
 ```
 
 </div>
@@ -312,7 +362,7 @@ ContentUnavailableView("No Mail", systemImage: "tray", description: Text("…"))
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>inline: True</code>, <code>variant: &quot;unavailable&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ContentUnavailableView("Title") { Text("Content"); Button("Action") }
+ContentUnavailableView("No Swims", systemImage: "calendar", description: "Start one to see it here.").frame(width: 184)
 ```
 
 </div>
@@ -326,9 +376,9 @@ DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePic
 <p class="ref-props">role <code>datepicker</code> · arguments <code>label</code> · defaults <code>variant: &quot;automatic&quot;</code> · variants <code>automatic</code>, <code>wheel</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { DatePicker("Starts", selection: "2026-11-23").variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { DatePicker("Starts", selection: "2026-11-23").variant("wheel"); Text("wheel").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { DatePicker("Starts", selection: "2026-11-23", displayedComponents: [.date]).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { DatePicker("Starts", selection: "2026-11-23", displayedComponents: [.date]).variant("wheel"); Text("wheel").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -343,7 +393,11 @@ Renders nothing
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-EmptyView() { Text("Content"); Button("Action") }
+VStack {
+  Text("Above")
+  EmptyView()
+  Text("Below")
+}
 ```
 
 </div>
@@ -357,37 +411,25 @@ Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows 
 <p class="ref-props">role <code>form</code> · defaults <code>variant: &quot;automatic&quot;</code> · variants <code>automatic</code>, <code>grouped</code>, <code>columns</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
+VStack(alignment: .leading, spacing: 12) {
   VStack(alignment: .leading, spacing: 4) { Form {
-      Section("Account") {
-        TextField("Name", text: "Ana Lima")
-        Toggle("Notifications", isOn: true)
+      Section("Pool") {
+        Toggle("Auto Pause", isOn: true)
+        NavigationLink("Length") { Text("25 m") }
       }
-      Section("Display") {
-        Picker("Appearance", selection: "Automatic") { Text("Light"); Text("Dark"); Text("Automatic") }
-        Stepper("Font size", value: 17)
-      }
-    }.variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+    }.frame(width: 184).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 4) { Form {
-      Section("Account") {
-        TextField("Name", text: "Ana Lima")
-        Toggle("Notifications", isOn: true)
+      Section("Pool") {
+        Toggle("Auto Pause", isOn: true)
+        NavigationLink("Length") { Text("25 m") }
       }
-      Section("Display") {
-        Picker("Appearance", selection: "Automatic") { Text("Light"); Text("Dark"); Text("Automatic") }
-        Stepper("Font size", value: 17)
-      }
-    }.variant("grouped"); Text("grouped").font(.caption).foregroundStyle(.secondary) }
+    }.frame(width: 184).variant("grouped"); Text("grouped").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 4) { Form {
-      Section("Account") {
-        TextField("Name", text: "Ana Lima")
-        Toggle("Notifications", isOn: true)
+      Section("Pool") {
+        Toggle("Auto Pause", isOn: true)
+        NavigationLink("Length") { Text("25 m") }
       }
-      Section("Display") {
-        Picker("Appearance", selection: "Automatic") { Text("Light"); Text("Dark"); Text("Automatic") }
-        Stepper("Font size", value: 17)
-      }
-    }.variant("columns"); Text("columns").font(.caption).foregroundStyle(.secondary) }
+    }.frame(width: 184).variant("columns"); Text("columns").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -402,13 +444,13 @@ Gauge(value: 0.7, label: { Text("BPM") }, currentValueLabel: { Text("72") }) · 
 <p class="ref-props">role <code>progress</code> · arguments <code>value</code> · defaults <code>variant: &quot;automatic&quot;</code> · variants <code>automatic</code>, <code>accessoryCircular</code>, <code>accessoryCircularCapacity</code>, <code>accessoryLinear</code>, <code>accessoryLinearCapacity</code>, <code>linearCapacity</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%", minimumValueLabel: "0", maximumValueLabel: "100").variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%", minimumValueLabel: "0", maximumValueLabel: "100").variant("accessoryCircular"); Text("accessoryCircular").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%", minimumValueLabel: "0", maximumValueLabel: "100").variant("accessoryCircularCapacity"); Text("accessoryCircularCapacity").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%", minimumValueLabel: "0", maximumValueLabel: "100").variant("accessoryLinear"); Text("accessoryLinear").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%", minimumValueLabel: "0", maximumValueLabel: "100").variant("accessoryLinearCapacity"); Text("accessoryLinearCapacity").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%", minimumValueLabel: "0", maximumValueLabel: "100").variant("linearCapacity"); Text("linearCapacity").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%").variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%").variant("accessoryCircular"); Text("accessoryCircular").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%").variant("accessoryCircularCapacity"); Text("accessoryCircularCapacity").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%").variant("accessoryLinear"); Text("accessoryLinear").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%").variant("accessoryLinearCapacity"); Text("accessoryLinearCapacity").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: "Battery", currentValueLabel: "72%").variant("linearCapacity"); Text("linearCapacity").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -423,7 +465,9 @@ Transparent container (stacked)
 <p class="ref-props">role <code>vstack</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-GeometryReader() { Text("Content"); Button("Action") }
+GeometryReader {
+  Text("184 × 120 pt")
+}
 ```
 
 </div>
@@ -437,7 +481,10 @@ iOS 26: groups glass shapes; renders as an HStack
 <p class="ref-props">role <code>hstack</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-GlassEffectContainer() { Text("Content"); Button("Action") }
+GlassEffectContainer {
+  Button("Pause", systemImage: "pause").labelStyle(.iconOnly).buttonStyle(.glass)
+  Button("End", systemImage: "xmark").labelStyle(.iconOnly).buttonStyle(.glass)
+}
 ```
 
 </div>
@@ -451,7 +498,7 @@ Image("asset.png") or Image(systemName: "star.fill")
 <p class="ref-props">role <code>image</code> · arguments <code>name</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Image().frame(width: 160, height: 96)
+Image(systemName: "figure.walk").font(.title)
 ```
 
 </div>
@@ -465,7 +512,7 @@ Label("Inbox", systemImage: "tray"); .labelStyle(.iconOnly\|.titleOnly\|.titleAn
 <p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Label("Title")
+Label("Harbour Walk", systemImage: "figure.walk")
 ```
 
 </div>
@@ -479,7 +526,7 @@ LabeledContent("Version", value: "26.1") — label + secondary value
 <p class="ref-props">role <code>labeled</code> · arguments <code>label</code>, <code>value</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-LabeledContent("Label", "Value") { Text("Content"); Button("Action") }
+LabeledContent("Pool", value: "25 m").frame(width: 184)
 ```
 
 </div>
@@ -493,7 +540,7 @@ A line chart: LineMark(values: [..], labels: [..])
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;line&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-LineMark(values: [3, 5, 2, 6, 4])
+LineMark(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -507,7 +554,7 @@ Link("Privacy Policy", destination: url) — accent text
 <p class="ref-props">role <code>link</code> · arguments <code>label</code>, <code>destination</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Link("Label")
+Link("Tide Tables", destination: "https://example.com")
 ```
 
 </div>
@@ -516,32 +563,32 @@ Link("Label")
 
 ### `List`
 
-List { Section("…") { … } } — inset-grouped by default; .listStyle(.plain\|.sidebar\|.grouped)
+List { Section("…") { … } } — inset-grouped by default; .listStyle(.plain\|.sidebar\|.grouped), on the watch also .carousel and .elliptical
 
-<p class="ref-props">role <code>list</code> · defaults <code>variant: &quot;insetGrouped&quot;</code> · variants <code>automatic</code>, <code>plain</code></p>
+<p class="ref-props">role <code>list</code> · defaults <code>variant: &quot;insetGrouped&quot;</code> · variants <code>automatic</code>, <code>plain</code>, <code>carousel</code>, <code>elliptical</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { List(selection: "Inbox") {
-      Section("Favourites") {
-        Label("Inbox", systemImage: "tray")
-        Label("Drafts", systemImage: "doc")
-      }
-      Section("Folders") {
-        Label("Archive", systemImage: "archivebox")
-        Label("Projects", systemImage: "folder")
-      }
-    }.variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { List(selection: "Inbox") {
-      Section("Favourites") {
-        Label("Inbox", systemImage: "tray")
-        Label("Drafts", systemImage: "doc")
-      }
-      Section("Folders") {
-        Label("Archive", systemImage: "archivebox")
-        Label("Projects", systemImage: "folder")
-      }
-    }.variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { List {
+      Label("Morning Swim", systemImage: "sun.max")
+      Label("Harbour Walk", systemImage: "figure.walk")
+      Label("Evening Row", systemImage: "clock")
+    }.frame(width: 184).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { List {
+      Label("Morning Swim", systemImage: "sun.max")
+      Label("Harbour Walk", systemImage: "figure.walk")
+      Label("Evening Row", systemImage: "clock")
+    }.frame(width: 184).variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { List {
+      Label("Morning Swim", systemImage: "sun.max")
+      Label("Harbour Walk", systemImage: "figure.walk")
+      Label("Evening Row", systemImage: "clock")
+    }.frame(width: 184).variant("carousel"); Text("carousel").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { List {
+      Label("Morning Swim", systemImage: "sun.max")
+      Label("Harbour Walk", systemImage: "figure.walk")
+      Label("Evening Row", systemImage: "clock")
+    }.frame(width: 184).variant("elliptical"); Text("elliptical").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -556,7 +603,7 @@ MapKit map placeholder (streets, park, water, pin)
 <p class="ref-props">role <code>placeholder</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;mappin&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Map("Label").frame(width: 160, height: 96)
+Map("Harbour").frame(width: 184, height: 120)
 ```
 
 </div>
@@ -570,7 +617,10 @@ NavigationLink("General", systemImage: "gear", iconColor: .gray) — row with ch
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code> · defaults <code>chevron: True</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-NavigationLink("Title")
+List {
+  NavigationLink("Laps")
+  NavigationLink("Splits")
+}.frame(width: 184)
 ```
 
 </div>
@@ -584,34 +634,31 @@ NavigationSplitView { sidebar } content: { … } detail: { … } — or unlabell
 <p class="ref-props">role <code>split</code> · variants <code>automatic</code>, <code>balanced</code>, <code>prominentDetail</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
+VStack(alignment: .leading, spacing: 12) {
   VStack(alignment: .leading, spacing: 4) { NavigationSplitView {
       List {
-        Label("Inbox", systemImage: "tray")
-        Label("Sent", systemImage: "paperplane")
-        Label("Archive", systemImage: "archivebox")
-      }.navigationTitle("Mail")
+        Label("Today", systemImage: "calendar")
+        Label("Week", systemImage: "chart.bar")
+      }.navigationTitle("Swims")
     } detail: {
-      Text("Select a message")
-    }.variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+      Text("12 lengths")
+    }.frame(width: 184, height: 130).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 4) { NavigationSplitView {
       List {
-        Label("Inbox", systemImage: "tray")
-        Label("Sent", systemImage: "paperplane")
-        Label("Archive", systemImage: "archivebox")
-      }.navigationTitle("Mail")
+        Label("Today", systemImage: "calendar")
+        Label("Week", systemImage: "chart.bar")
+      }.navigationTitle("Swims")
     } detail: {
-      Text("Select a message")
-    }.variant("balanced"); Text("balanced").font(.caption).foregroundStyle(.secondary) }
+      Text("12 lengths")
+    }.frame(width: 184, height: 130).variant("balanced"); Text("balanced").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 4) { NavigationSplitView {
       List {
-        Label("Inbox", systemImage: "tray")
-        Label("Sent", systemImage: "paperplane")
-        Label("Archive", systemImage: "archivebox")
-      }.navigationTitle("Mail")
+        Label("Today", systemImage: "calendar")
+        Label("Week", systemImage: "chart.bar")
+      }.navigationTitle("Swims")
     } detail: {
-      Text("Select a message")
-    }.variant("prominentDetail"); Text("prominentDetail").font(.caption).foregroundStyle(.secondary) }
+      Text("12 lengths")
+    }.frame(width: 184, height: 130).variant("prominentDetail"); Text("prominentDetail").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -626,7 +673,10 @@ NavigationStack { … .navigationTitle("Title") .toolbar { … } } · back: "Set
 <p class="ref-props">role <code>navstack</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-NavigationStack() { Text("Content"); Button("Action") }
+NavigationStack {
+  List { Text("Today"); Text("This Week") }
+  .navigationTitle("Swims")
+}
 ```
 
 </div>
@@ -640,7 +690,10 @@ Deprecated alias of NavigationStack
 <p class="ref-props">role <code>navstack</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-NavigationView() { Text("Content"); Button("Action") }
+NavigationView {
+  List { Text("Today"); Text("This Week") }
+  .navigationTitle("Swims")
+}
 ```
 
 </div>
@@ -654,7 +707,7 @@ PhotosPicker("Select Photos", selection:) — opens the photo picker
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Select Photos&quot;</code>, <code>systemImage: &quot;photo&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-PhotosPicker()
+PhotosPicker("Select Photo")
 ```
 
 </div>
@@ -668,11 +721,11 @@ Picker("Sort", selection: "Date") { Text("Date") … } · .pickerStyle(.segmente
 <p class="ref-props">role <code>select</code> · arguments <code>label</code> · defaults <code>variant: &quot;menu&quot;</code> · variants <code>automatic</code>, <code>inline</code>, <code>wheel</code>, <code>navigationLink</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { Picker("Flavor", selection: "Vanilla") { Text("Chocolate"); Text("Vanilla"); Text("Strawberry") }.variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Picker("Flavor", selection: "Vanilla") { Text("Chocolate"); Text("Vanilla"); Text("Strawberry") }.variant("inline"); Text("inline").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Picker("Flavor", selection: "Vanilla") { Text("Chocolate"); Text("Vanilla"); Text("Strawberry") }.variant("wheel"); Text("wheel").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Picker("Flavor", selection: "Vanilla") { Text("Chocolate"); Text("Vanilla"); Text("Strawberry") }.variant("navigationLink"); Text("navigationLink").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { Picker("Pool", selection: "25 m") { Text("20 m"); Text("25 m"); Text("50 m") }.frame(width: 184).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Picker("Pool", selection: "25 m") { Text("20 m"); Text("25 m"); Text("50 m") }.frame(width: 184).variant("inline"); Text("inline").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Picker("Pool", selection: "25 m") { Text("20 m"); Text("25 m"); Text("50 m") }.frame(width: 184).variant("wheel"); Text("wheel").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Picker("Pool", selection: "25 m") { Text("20 m"); Text("25 m"); Text("50 m") }.frame(width: 184).variant("navigationLink"); Text("navigationLink").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -687,7 +740,7 @@ A point/line chart: PointMark(values: [..])
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;line&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-PointMark(values: [3, 5, 2, 6, 4])
+PointMark(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -701,10 +754,10 @@ ProgressView() spinner, or ProgressView("Uploading", value: 0.4)
 <p class="ref-props">role <code>progress</code> · arguments <code>label</code> · variants <code>automatic</code>, <code>linear</code>, <code>circular</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { ProgressView("Label").variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { ProgressView("Label").variant("linear"); Text("linear").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { ProgressView("Label").variant("circular"); Text("circular").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { ProgressView("Syncing", value: 0.6).frame(width: 160).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { ProgressView("Syncing", value: 0.6).frame(width: 160).variant("linear"); Text("linear").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { ProgressView("Syncing", value: 0.6).frame(width: 160).variant("circular"); Text("circular").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -733,7 +786,9 @@ Generic row: title, subtitle:, detail:, systemImage:, iconColor:, chevron:
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Row("Title")
+List {
+  Row("Pool", value: "25 m")
+}.frame(width: 184)
 ```
 
 </div>
@@ -747,7 +802,7 @@ SceneKit / RealityKit view placeholder
 <p class="ref-props">role <code>placeholder</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;cube&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-SceneView("Label").frame(width: 160, height: 96)
+SceneView("Buoy").frame(width: 160, height: 96)
 ```
 
 </div>
@@ -761,7 +816,10 @@ ScrollView { … } or ScrollView(.horizontal) { … }
 <p class="ref-props">role <code>scroll</code> · arguments <code>axes</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ScrollView() { Text("Content"); Button("Action") }
+ScrollView {
+  Text("Wind from the south-west, easing after noon.")
+  Button("Refresh")
+}.frame(width: 184)
 ```
 
 </div>
@@ -775,7 +833,9 @@ Transparent container
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ScrollViewReader() { Text("Content"); Button("Action") }
+ScrollViewReader {
+  ScrollView { Text("Length 12"); Text("Length 13") }
+}
 ```
 
 </div>
@@ -789,7 +849,12 @@ Section("Header") { … } footer: { Text("…") }
 <p class="ref-props">role <code>section</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Section("Title") { Text("First item"); Text("Second item") }
+List {
+  Section("Today") {
+    Text("12 lengths")
+    Text("300 m")
+  }
+}.frame(width: 184)
 ```
 
 </div>
@@ -803,7 +868,7 @@ A donut chart: SectorMark(values: [..], labels: [..])
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;donut&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-SectorMark(values: [3, 5, 2, 6, 4])
+SectorMark(values: [3, 5, 2]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -817,9 +882,9 @@ SecureField("Password", text: $password)
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;password&quot;</code> · variants <code>automatic</code>, <code>plain</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { SecureField("Placeholder").variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { SecureField("Placeholder").variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { SecureField("Passcode").frame(width: 184).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { SecureField("Passcode").frame(width: 184).variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -834,7 +899,7 @@ ShareLink(item: url) — share-sheet button
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Share&quot;</code>, <code>systemImage: &quot;square.and.arrow.up&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ShareLink()
+ShareLink("Share Swim")
 ```
 
 </div>
@@ -848,9 +913,8 @@ Bottom sheet; on the Mac a card in front of its window, its buttons at the botto
 <p class="ref-props">role <code>dialog</code> · arguments <code>title</code> · defaults <code>variant: &quot;sheet&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Sheet("New event", actions: { Button("Cancel"); Button("Add") }) {
-  TextField("Title", text: "Team lunch")
-  DatePicker("Starts", selection: "2026-11-23")
+Sheet("New Swim", actions: { Button("Start") }) {
+  Text("25 m pool, 12 lengths")
 }
 ```
 
@@ -879,7 +943,7 @@ Slider(value: 0.4) { Text("Volume") } minimumValueLabel: { Image(systemName: "sp
 <p class="ref-props">role <code>slider</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Slider()
+Slider(value: 3, in: [0, 5], step: 1)
 ```
 
 </div>
@@ -893,7 +957,7 @@ SpriteKit scene placeholder
 <p class="ref-props">role <code>placeholder</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;sparkles&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-SpriteView("Label").frame(width: 160, height: 96)
+SpriteView("Regatta").frame(width: 160, height: 96)
 ```
 
 </div>
@@ -907,7 +971,7 @@ Stepper("Guests", value: 2) — −/+ capsule
 <p class="ref-props">role <code>stepper</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Stepper("Label")
+Stepper("Lengths", value: 12)
 ```
 
 </div>
@@ -922,10 +986,9 @@ Tab("Search", systemImage: "magnifyingglass") { … } · .badge(3) — one tab o
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
 TabView {
-  Tab("Home", systemImage: "house") { Text("Welcome home") }
-  Tab("Search", systemImage: "magnifyingglass") { Text("Search the library") }
-  Tab("Profile", systemImage: "person") { Text("Your profile") }
-}
+  Tab("Laps", systemImage: "clock") { Text("12 lengths") }
+  Tab("Pace", systemImage: "gauge") { Text("2:05 / 100 m") }
+}.frame(width: 184, height: 120)
 ```
 
 </div>
@@ -939,7 +1002,12 @@ A group of Tabs (sidebar-adaptable TabView)
 <p class="ref-props">role <code>section</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-TabSection("Title") { Text("First item"); Text("Second item") }
+TabView {
+  Tab("Laps", systemImage: "clock") { Text("12 lengths") }
+  TabSection("Plans") {
+    Tab("Week", systemImage: "calendar") { Text("3 swims") }
+  }
+}.frame(width: 184, height: 120)
 ```
 
 </div>
@@ -953,22 +1021,19 @@ TabView { Tab("Home", systemImage: "house") { … } } — floating Liquid Glass 
 <p class="ref-props">role <code>tabs</code> · defaults <code>placement: &quot;bottom&quot;</code> · variants <code>automatic</code>, <code>page</code>, <code>verticalPage</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
+VStack(alignment: .leading, spacing: 12) {
   VStack(alignment: .leading, spacing: 4) { TabView {
-      Tab("Home", systemImage: "house") { Text("Welcome home") }
-      Tab("Library", systemImage: "books.vertical") { Text("Your library") }
-      Tab("Search", systemImage: "magnifyingglass") { Text("Search") }
-    }.variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+      Tab("Laps", systemImage: "clock") { Text("12 lengths") }
+      Tab("Pace", systemImage: "gauge") { Text("2:05 / 100 m") }
+    }.frame(width: 184, height: 120).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 4) { TabView {
-      Tab("Home", systemImage: "house") { Text("Welcome home") }
-      Tab("Library", systemImage: "books.vertical") { Text("Your library") }
-      Tab("Search", systemImage: "magnifyingglass") { Text("Search") }
-    }.variant("page"); Text("page").font(.caption).foregroundStyle(.secondary) }
+      Tab("Laps", systemImage: "clock") { Text("12 lengths") }
+      Tab("Pace", systemImage: "gauge") { Text("2:05 / 100 m") }
+    }.frame(width: 184, height: 120).variant("page"); Text("page").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 4) { TabView {
-      Tab("Home", systemImage: "house") { Text("Welcome home") }
-      Tab("Library", systemImage: "books.vertical") { Text("Your library") }
-      Tab("Search", systemImage: "magnifyingglass") { Text("Search") }
-    }.variant("verticalPage"); Text("verticalPage").font(.caption).foregroundStyle(.secondary) }
+      Tab("Laps", systemImage: "clock") { Text("12 lengths") }
+      Tab("Pace", systemImage: "gauge") { Text("2:05 / 100 m") }
+    }.frame(width: 184, height: 120).variant("verticalPage"); Text("verticalPage").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -983,7 +1048,7 @@ Text("Hello") with **bold**, *italic*, `code`; .font(.headline) etc.
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Text("Content")
+Text("12 lengths")
 ```
 
 </div>
@@ -997,9 +1062,9 @@ TextField("Email", text: $email); plain in a Form, .textFieldStyle(.roundedBorde
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · variants <code>automatic</code>, <code>plain</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { TextField("Placeholder").variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { TextField("Placeholder").variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { TextField("Note").frame(width: 184).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { TextField("Note").frame(width: 184).variant("plain"); Text("plain").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -1014,7 +1079,9 @@ Transparent container
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-TimelineView() { Text("Content"); Button("Action") }
+TimelineView {
+  Text("00:42.18").font(.title2)
+}
 ```
 
 </div>
@@ -1028,7 +1095,7 @@ TipKit tip: TipView("Favorites", message: "Tap the star…")
 <p class="ref-props">role <code>alert</code> · arguments <code>title</code> · defaults <code>closable: True</code>, <code>systemImage: &quot;lightbulb&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-TipView("Title")
+TipView("Turn the Crown", message: "It sets the length.").frame(width: 184)
 ```
 
 </div>
@@ -1042,10 +1109,10 @@ Toggle("Wi-Fi", isOn: true) — 51×31 green switch, on the Mac a check box outs
 <p class="ref-props">role <code>toggle</code> · arguments <code>label</code> · variants <code>automatic</code>, <code>switch</code>, <code>button</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack(alignment: .top, spacing: 24) {
-  VStack(alignment: .leading, spacing: 4) { Toggle("Wi-Fi", isOn: true).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Toggle("Wi-Fi", isOn: true).variant("switch"); Text("switch").font(.caption).foregroundStyle(.secondary) }
-  VStack(alignment: .leading, spacing: 4) { Toggle("Wi-Fi", isOn: true).variant("button"); Text("button").font(.caption).foregroundStyle(.secondary) }
+VStack(alignment: .leading, spacing: 12) {
+  VStack(alignment: .leading, spacing: 4) { Toggle("Auto Pause", isOn: true).frame(width: 184).variant("automatic"); Text("automatic").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Toggle("Auto Pause", isOn: true).frame(width: 184).variant("switch"); Text("switch").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 4) { Toggle("Auto Pause", isOn: true).frame(width: 184).variant("button"); Text("button").font(.caption).foregroundStyle(.secondary) }
 }
 ```
 
@@ -1060,7 +1127,12 @@ Not SwiftUI: an inline bar of controls
 <p class="ref-props">role <code>toolbar</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Toolbar() { Button("Save"); Button("Share") }
+NavigationStack {
+  List { Text("Today"); Text("This Week") }
+  .toolbar {
+    ToolbarItem(placement: .topBarLeading) { Button("Filter", systemImage: "ellipsis").labelStyle(.iconOnly) }
+  }
+}.frame(width: 184, height: 190)
 ```
 
 </div>
@@ -1074,7 +1146,12 @@ ToolbarItem(placement: .topBarTrailing\|.topBarLeading\|.principal\|.bottomBar) 
 <p class="ref-props">role <code>toolbaritem</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ToolbarItem() { Text("Content"); Button("Action") }
+NavigationStack {
+  Text("12 lengths")
+  .toolbar {
+    ToolbarItem(placement: .topBarLeading) { Button("Add", systemImage: "plus").labelStyle(.iconOnly) }
+  }
+}.frame(width: 184, height: 120)
 ```
 
 </div>
@@ -1088,7 +1165,15 @@ ToolbarItemGroup(placement: .bottomBar) { … }
 <p class="ref-props">role <code>toolbaritem</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ToolbarItemGroup() { Text("Content"); Button("Action") }
+NavigationStack {
+  Text("12 lengths")
+  .toolbar {
+    ToolbarItemGroup(placement: .bottomBar) {
+      Button("Less", systemImage: "minus").labelStyle(.iconOnly)
+      Button("More", systemImage: "plus").labelStyle(.iconOnly)
+    }
+  }
+}.frame(width: 184, height: 120)
 ```
 
 </div>
@@ -1100,7 +1185,7 @@ ToolbarItemGroup() { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rounded&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-UnevenRoundedRectangle().frame(width: 160, height: 96)
+UnevenRoundedRectangle().frame(width: 96, height: 60)
 ```
 
 </div>
@@ -1114,7 +1199,7 @@ AVKit video placeholder with play button
 <p class="ref-props">role <code>placeholder</code> · arguments <code>label</code> · defaults <code>systemImage: &quot;play&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-VideoPlayer("Label").frame(width: 160, height: 96)
+VideoPlayer("Stroke clip").frame(width: 176, height: 99)
 ```
 
 </div>
@@ -1128,7 +1213,9 @@ Renders all candidates; keep one child
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ViewThatFits() { Text("Content"); Button("Action") }
+ViewThatFits {
+  Text("Twelve lengths of 25 m")
+}
 ```
 
 </div>
@@ -1142,7 +1229,9 @@ Scene wrapper, accepted so App code pastes
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-WindowGroup() { Text("Content"); Button("Action") }
+WindowGroup {
+  Text("Swim Log")
+}
 ```
 
 </div>
@@ -1155,24 +1244,12 @@ WindowGroup() { Text("Content"); Button("Action") }
 
 <div class="ref-card ref-card--wide" markdown>
 
-### `AppBar`
-
-<p class="ref-props">role <code>appbar</code> · arguments <code>title</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-AppBar("Title") { Text("Content"); Button("Action") }
-```
-
-</div>
-
-<div class="ref-card ref-card--wide" markdown>
-
 ### `AreaChart`
 
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;area&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-AreaChart(values: [12, 18, 15, 24, 21, 30], labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], title: "Active users")
+AreaChart(values: [12, 18, 15, 24, 21], labels: ["M", "T", "W", "T", "F"]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -1189,18 +1266,6 @@ Avatar("Ana Lima")
 
 </div>
 
-<div class="ref-card" markdown>
-
-### `Banner`
-
-<p class="ref-props">role <code>alert</code> · arguments <code>title</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Banner("Title")
-```
-
-</div>
-
 <div class="ref-card ref-card--wide" markdown>
 
 ### `BarChart`
@@ -1208,19 +1273,7 @@ Banner("Title")
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;bar&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-BarChart(values: [42, 58, 35, 64], labels: ["Q1", "Q2", "Q3", "Q4"], title: "Orders")
-```
-
-</div>
-
-<div class="ref-card ref-card--wide" markdown>
-
-### `BubbleChart`
-
-<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;bubble&quot;</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-BubbleChart(points: [[1, 3, 4], [2, 6, 9], [4, 4, 2], [5, 8, 6], [6, 5, 3]], xLabel: "Price", yLabel: "Rating")
+BarChart(values: [42, 58, 35, 64], labels: ["M", "T", "W", "T"]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -1234,19 +1287,7 @@ a numbered annotation; place with .position(x:y:)
 <p class="ref-props">role <code>callout</code> · arguments <code>number</code>, <code>text</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Callout(1, "Text")
-```
-
-</div>
-
-<div class="ref-card ref-card--wide" markdown>
-
-### `CandlestickChart`
-
-<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;candlestick&quot;</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-CandlestickChart(points: [[20, 26, 18, 24], [24, 28, 22, 23], [23, 25, 19, 21], [21, 27, 20, 26], [26, 30, 25, 29]], labels: ["Mon", "Tue", "Wed", "Thu", "Fri"])
+Callout(1, "Turn the Crown")
 ```
 
 </div>
@@ -1258,7 +1299,7 @@ CandlestickChart(points: [[20, 26, 18, 24], [24, 28, 22, 23], [23, 25, 19, 21], 
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;capsule&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Capsule().frame(width: 160, height: 96)
+Capsule().frame(width: 96, height: 60)
 ```
 
 </div>
@@ -1270,7 +1311,7 @@ Capsule().frame(width: 160, height: 96)
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Chip("Label")
+Chip("25 m")
 ```
 
 </div>
@@ -1282,7 +1323,7 @@ Chip("Label")
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;circle&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Circle().frame(width: 160, height: 96)
+Circle().frame(width: 60, height: 60)
 ```
 
 </div>
@@ -1294,7 +1335,7 @@ Circle().frame(width: 160, height: 96)
 <p class="ref-props">role <code>color</code> · arguments <code>color</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Color(.blue).frame(width: 160, height: 96)
+Color(.blue).frame(width: 96, height: 60)
 ```
 
 </div>
@@ -1306,33 +1347,7 @@ Color(.blue).frame(width: 160, height: 96)
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;combo&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ComboChart(values: [[40, 52, 48, 61], [45, 50, 55, 60]], labels: ["Q1", "Q2", "Q3", "Q4"], seriesNames: ["Revenue", "Target"])
-```
-
-</div>
-
-<div class="ref-card" markdown>
-
-### `Comment`
-
-author:, time:, avatar:
-
-<p class="ref-props">role <code>message</code> · arguments <code>text</code> · defaults <code>variant: &quot;comment&quot;</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Comment("Text")
-```
-
-</div>
-
-<div class="ref-card ref-card--wide" markdown>
-
-### `Dialog`
-
-<p class="ref-props">role <code>dialog</code> · arguments <code>title</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Dialog("Rename file", message: "Enter a new name for the report.", actions: { Button("Cancel"); Button("Rename") }) { TextField("Name", text: "Quarterly report") }
+ComboChart(values: [[40, 52, 48, 61], [45, 50, 55, 60]], labels: ["M", "T", "W", "T"]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -1344,7 +1359,11 @@ Dialog("Rename file", message: "Enter a new name for the report.", actions: { Bu
 <p class="ref-props">role <code>divider</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Divider()
+VStack {
+  Text("Out 300 m")
+  Divider()
+  Text("Back 300 m")
+}.frame(width: 140)
 ```
 
 </div>
@@ -1356,7 +1375,7 @@ Divider()
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;donut&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-DonutChart(values: [45, 30, 25], labels: ["Direct", "Search", "Social"])
+DonutChart(values: [45, 30, 25], labels: ["Crawl", "Breast", "Back"]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -1368,7 +1387,7 @@ DonutChart(values: [45, 30, 25], labels: ["Direct", "Search", "Social"])
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;ellipse&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Ellipse().frame(width: 160, height: 96)
+Ellipse().frame(width: 96, height: 60)
 ```
 
 </div>
@@ -1382,31 +1401,7 @@ title, systemImage:, description: { actions }
 <p class="ref-props">role <code>emptystate</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-EmptyState("Title")
-```
-
-</div>
-
-<div class="ref-card" markdown>
-
-### `FloatingActionButton`
-
-<p class="ref-props">role <code>fab</code> · arguments <code>icon</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-FloatingActionButton("star")
-```
-
-</div>
-
-<div class="ref-card ref-card--wide" markdown>
-
-### `FunnelChart`
-
-<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;funnel&quot;</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-FunnelChart(values: [1200, 640, 310, 120], labels: ["Visits", "Sign-ups", "Trials", "Purchases"])
+EmptyState("No Swims", systemImage: "calendar").frame(width: 184)
 ```
 
 </div>
@@ -1418,7 +1413,7 @@ FunnelChart(values: [1200, 640, 310, 120], labels: ["Visits", "Sign-ups", "Trial
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;gauge&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-GaugeChart(value: 72, unit: "%")
+GaugeChart(value: 72, unit: "%").frame(width: 184, height: 110)
 ```
 
 </div>
@@ -1432,7 +1427,10 @@ Grid of GridRow children, or columns: n
 <p class="ref-props">role <code>grid</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Grid() { Text("Content"); Button("Action") }
+Grid {
+  GridRow { Text("Out"); Text("300 m") }
+  GridRow { Text("Back"); Text("280 m") }
+}
 ```
 
 </div>
@@ -1444,7 +1442,9 @@ Grid() { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>gridrow</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-GridRow() { Text("Content"); Button("Action") }
+Grid {
+  GridRow { Text("Out"); Text("300 m") }
+}
 ```
 
 </div>
@@ -1456,7 +1456,10 @@ GridRow() { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Group() { Text("Content"); Button("Action") }
+Group {
+  Text("12 lengths")
+  Text("300 m")
+}
 ```
 
 </div>
@@ -1470,7 +1473,10 @@ Horizontal stack. spacing:, alignment: .top\|.center\|.bottom
 <p class="ref-props">role <code>hstack</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-HStack() { Text("Content"); Button("Action") }
+HStack {
+  Image(systemName: "heart.fill").foregroundStyle(.red)
+  Text("128 BPM")
+}
 ```
 
 </div>
@@ -1482,7 +1488,7 @@ HStack() { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;heatmap&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Heatmap(matrix: [[1, 4, 2, 5, 3], [3, 6, 4, 2, 5], [5, 2, 7, 3, 1]], labels: ["Mon", "Tue", "Wed", "Thu", "Fri"], yLabels: ["Morning", "Noon", "Evening"])
+Heatmap(matrix: [[1, 4, 2, 5], [3, 6, 4, 2]], labels: ["M", "T", "W", "T"], yLabels: ["AM", "PM"]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -1494,7 +1500,7 @@ Heatmap(matrix: [[1, 4, 2, 5, 3], [3, 6, 4, 2, 5], [5, 2, 7, 3, 1]], labels: ["M
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;histogram&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Histogram(values: [2, 6, 11, 14, 9, 4], labels: ["0", "10", "20", "30", "40", "50"], xLabel: "Minutes")
+Histogram(values: [2, 6, 11, 14, 9, 4], labels: ["0", "10", "20", "30", "40", "50"]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -1518,7 +1524,7 @@ Icon("star")
 <p class="ref-props">role <code>button</code> · arguments <code>icon</code> · defaults <code>iconOnly: True</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-IconButton("star")
+IconButton("plus")
 ```
 
 </div>
@@ -1530,7 +1536,10 @@ IconButton("star")
 <p class="ref-props">role <code>grid</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-LazyHGrid() { Text("Content"); Button("Action") }
+LazyHGrid {
+  Text("25 m")
+  Text("50 m")
+}
 ```
 
 </div>
@@ -1542,7 +1551,10 @@ LazyHGrid() { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>hstack</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-LazyHStack() { Text("Content"); Button("Action") }
+LazyHStack {
+  Text("Length 12")
+  Text("0:31")
+}
 ```
 
 </div>
@@ -1556,7 +1568,10 @@ columns: [GridItem(.flexible()), …] or a count
 <p class="ref-props">role <code>grid</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-LazyVGrid() { Text("Content"); Button("Action") }
+LazyVGrid(columns: 2) {
+  Button("25 m")
+  Button("50 m")
+}.frame(width: 184)
 ```
 
 </div>
@@ -1568,7 +1583,10 @@ LazyVGrid() { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>vstack</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-LazyVStack() { Text("Content"); Button("Action") }
+LazyVStack {
+  Text("Length 12 · 0:31")
+  Text("Length 13 · 0:32")
+}
 ```
 
 </div>
@@ -1580,7 +1598,7 @@ LazyVStack() { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;line&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-LineChart(values: [18, 22, 19, 27, 25, 31], labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], title: "Revenue")
+LineChart(values: [18, 22, 19, 27, 25], labels: ["M", "T", "W", "T", "F"]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -1592,7 +1610,9 @@ LineChart(values: [18, 22, 19, 27, 25, 31], labels: ["Jan", "Feb", "Mar", "Apr",
 <p class="ref-props">role <code>listitem</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ListItem("Title")
+List {
+  ListItem("Harbour Walk", subtitle: "3.2 km")
+}.frame(width: 184)
 ```
 
 </div>
@@ -1606,19 +1626,9 @@ MessageBubble("Hi", from: .me\|.them, author:, time:, status:, reactions: [..])
 <p class="ref-props">role <code>message</code> · arguments <code>text</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-MessageBubble("Running ten minutes late because the train stopped outside the station, so please start the meeting without me.", author: "Ana Lima", time: "09:41")
-```
-
-</div>
-
-<div class="ref-card" markdown>
-
-### `Pagination`
-
-<p class="ref-props">role <code>pagination</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Pagination()
+VStack(alignment: .leading) {
+  MessageBubble("Back by six.", author: "Ana Lima", time: "17:20")
+}.frame(width: 184)
 ```
 
 </div>
@@ -1630,7 +1640,7 @@ Pagination()
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;pie&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-PieChart(values: [55, 25, 20], labels: ["Desktop", "Mobile", "Tablet"])
+PieChart(values: [55, 25, 20], labels: ["Crawl", "Breast", "Back"]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -1644,19 +1654,7 @@ A labelled box for maps, charts, media
 <p class="ref-props">role <code>placeholder</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Placeholder("Label").frame(width: 160, height: 96)
-```
-
-</div>
-
-<div class="ref-card ref-card--wide" markdown>
-
-### `RadarChart`
-
-<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;radar&quot;</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-RadarChart(values: [4, 3, 5, 2, 4], labels: ["Speed", "Power", "Range", "Cost", "Comfort"])
+Placeholder("Route").frame(width: 160, height: 96)
 ```
 
 </div>
@@ -1668,7 +1666,7 @@ RadarChart(values: [4, 3, 5, 2, 4], labels: ["Speed", "Power", "Range", "Cost", 
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rectangle&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Rectangle().frame(width: 160, height: 96)
+Rectangle().frame(width: 96, height: 60)
 ```
 
 </div>
@@ -1680,7 +1678,7 @@ Rectangle().frame(width: 160, height: 96)
 <p class="ref-props">role <code>shape</code> · defaults <code>shape: &quot;rounded&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-RoundedRectangle().frame(width: 160, height: 96)
+RoundedRectangle().frame(width: 96, height: 60)
 ```
 
 </div>
@@ -1692,7 +1690,7 @@ RoundedRectangle().frame(width: 160, height: 96)
 <p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;scatter&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ScatterChart(points: [[1, 3], [2, 5], [3, 4], [4, 7], [5, 6], [6, 9], [7, 8]], xLabel: "Hours", yLabel: "Score")
+ScatterChart(points: [[1, 3], [2, 5], [3, 4], [4, 7], [5, 6], [6, 9]]).frame(width: 184, height: 110)
 ```
 
 </div>
@@ -1704,7 +1702,7 @@ ScatterChart(points: [[1, 3], [2, 5], [3, 4], [4, 7], [5, 6], [6, 9], [7, 8]], x
 <p class="ref-props">role <code>textfield</code> · arguments <code>placeholder</code> · defaults <code>kind: &quot;search&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-SearchField("Placeholder")
+SearchField("Search").frame(width: 184)
 ```
 
 </div>
@@ -1718,7 +1716,7 @@ lines:, avatar:, image:, shape: .circle\|.rectangle\|.text
 <p class="ref-props">role <code>skeleton</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Skeleton().frame(width: 160, height: 96)
+Skeleton().frame(width: 140, height: 20)
 ```
 
 </div>
@@ -1730,7 +1728,11 @@ Skeleton().frame(width: 160, height: 96)
 <p class="ref-props">role <code>spacer</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Spacer()
+HStack {
+  Text("Out")
+  Spacer()
+  Text("300 m")
+}.frame(width: 184)
 ```
 
 </div>
@@ -1742,7 +1744,7 @@ Spacer()
 <p class="ref-props">role <code>chart</code> · arguments <code>values</code> · defaults <code>kind: &quot;sparkline&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Sparkline([3, 5, 4, 6, 5, 8, 7, 9])
+Sparkline([3, 5, 4, 6, 5, 8, 7, 9]).frame(width: 160, height: 40)
 ```
 
 </div>
@@ -1756,19 +1758,7 @@ Stat("Revenue", "$48k", change: "+12%", trend: [..], systemImage:)
 <p class="ref-props">role <code>stat</code> · arguments <code>label</code>, <code>value</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Stat("Label", 60)
-```
-
-</div>
-
-<div class="ref-card ref-card--wide" markdown>
-
-### `Tabs`
-
-<p class="ref-props">role <code>tabs</code> · arguments <code>items</code> · defaults <code>placement: &quot;top&quot;</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Tabs(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabItem { Text("Two") } }
+Stat("Lengths", 12)
 ```
 
 </div>
@@ -1780,7 +1770,7 @@ Tabs(["One", "Two", "Three"]) { Text("First tab").tabItem { Text("One") }; Text(
 <p class="ref-props">role <code>chip</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Tag("Label")
+Tag("Pool")
 ```
 
 </div>
@@ -1792,7 +1782,10 @@ Tag("Label")
 <p class="ref-props">role <code>timeline</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Timeline() { TimelineItem("Created"); TimelineItem("Shipped") }
+Timeline {
+  TimelineItem("Start")
+  TimelineItem("Turn")
+}
 ```
 
 </div>
@@ -1806,31 +1799,9 @@ title, time:, description:, systemImage:, status:
 <p class="ref-props">role <code>timelineitem</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-TimelineItem("Title")
-```
-
-</div>
-
-<div class="ref-card" markdown>
-
-### `Toast`
-
-<p class="ref-props">role <code>toast</code> · arguments <code>message</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Toast("Message sent", description: "Your reply reached 3 people.", action: "Undo", systemImage: "checkmark.circle")
-```
-
-</div>
-
-<div class="ref-card ref-card--wide" markdown>
-
-### `Treemap`
-
-<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;treemap&quot;</code></p>
-
-```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-Treemap(values: [48, 26, 14, 8, 4], labels: ["Photos", "Video", "Mail", "Apps", "Other"])
+Timeline {
+  TimelineItem("Start")
+}
 ```
 
 </div>
@@ -1844,7 +1815,10 @@ Vertical stack. spacing:, alignment: .leading\|.center\|.trailing
 <p class="ref-props">role <code>vstack</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-VStack() { Text("Content"); Button("Action") }
+VStack {
+  Text("Pace").foregroundStyle(.secondary)
+  Text("2:05").font(.title)
+}
 ```
 
 </div>
@@ -1858,7 +1832,10 @@ Overlapping layers. alignment:
 <p class="ref-props">role <code>zstack</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
-ZStack() { Text("Content"); Button("Action") }
+ZStack {
+  Circle().fill(.green).frame(width: 60, height: 60)
+  Text("12").foregroundStyle(.black)
+}
 ```
 
 </div>

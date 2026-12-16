@@ -2293,6 +2293,14 @@
       "area": "swiftui"
     },
     {
+      "name": "swiftui-watch-controls",
+      "area": "swiftui"
+    },
+    {
+      "name": "swiftui-watch-screens",
+      "area": "swiftui"
+    },
+    {
       "name": "amiga-screen",
       "area": "amiga"
     },
@@ -3258,6 +3266,14 @@
     },
     {
       "name": "control-list-bordered",
+      "area": "control"
+    },
+    {
+      "name": "control-list-carousel",
+      "area": "control"
+    },
+    {
+      "name": "control-list-elliptical",
       "area": "control"
     },
     {

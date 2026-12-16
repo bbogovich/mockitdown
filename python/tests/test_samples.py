@@ -193,15 +193,22 @@ class BaseSampleTests(unittest.TestCase):
         self.assertRegex(self.s("DatePicker"), r'selection: "\d{4}-\d\d-\d\d"')
 
     def test_variants_side_by_side(self):
-        """C5, over every pack: variants in one top-aligned row, 24 points apart, each captioned."""
+        """C5, over every pack: variants in one top-aligned row, 24 points apart, each captioned; a watch's one under
+        the other."""
+        row, column = "HStack(alignment: .top, spacing: 24) {", "VStack(alignment: .leading, spacing: 12) {"
         for f in sorted(REFERENCE.glob("*.json")):
             if f.name == "index.json":
                 continue
-            for e in json.loads(f.read_text(encoding="utf-8"))["elements"]:
-                var = e.get("variants_sample")
-                if var:
-                    self.assertTrue(var.startswith("HStack(alignment: .top, spacing: 24) {"), f"{f.stem}:{e['name']}")
-                    self.assertIn(".font(.caption)", var)
+            pack = json.loads(f.read_text(encoding="utf-8"))
+            default = [p["id"] for p in pack.get("platforms", ())][:1] or [None]
+            for e in pack["elements"]:
+                rows = {e.get("platforms", default)[0]: e.get("variants_sample")}
+                rows.update({p: v.get("variants_sample") for p, v in e.get("platform_samples", {}).items()})
+                for plat, var in rows.items():
+                    if var:
+                        start = column if plat == "watchos" else row
+                        self.assertTrue(var.startswith(start), f"{f.stem}:{e['name']} {plat or ''}")
+                        self.assertIn(".font(.caption)", var)
 
 
 if __name__ == "__main__":

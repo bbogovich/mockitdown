@@ -1876,9 +1876,11 @@
     "inset",
     "plain",
     "sidebar",
-    "bordered"
+    "bordered",
+    "carousel",
+    "elliptical"
    ],
-   "doc": "List { Section(\"…\") { … } } — inset-grouped by default; .listStyle(.plain|.sidebar|.grouped)",
+   "doc": "List { Section(\"…\") { … } } — inset-grouped by default; .listStyle(.plain|.sidebar|.grouped), on the watch also .carousel and .elliptical",
    "own": false,
    "sample": "List(selection: \"Inbox\") {\n  Section(\"Favourites\") {\n    Label(\"Inbox\", systemImage: \"tray\")\n    Label(\"Drafts\", systemImage: \"doc\")\n  }\n  Section(\"Folders\") {\n    Label(\"Archive\", systemImage: \"archivebox\")\n    Label(\"Projects\", systemImage: \"folder\")\n  }\n}",
    "variants_sample": null
@@ -2078,6 +2080,19 @@
    "doc": "Deprecated alias of NavigationStack",
    "own": false,
    "sample": "NavigationView() { Text(\"Content\"); Button(\"Action\") }",
+   "variants_sample": null
+  },
+  {
+   "name": "NowPlayingView",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The system's Now Playing interface (WatchKit), which fills the display by itself: NowPlayingView(\"Low Tide\", artist: \"Harbour Lights\", isPlaying: true, progress: 0.4) — what plays, the keys back, play or pause and forward with the progress around the middle one, the output and more; without a title, Not Playing. The app gives it no content: the values only fill the mockup",
+   "own": false,
+   "sample": "NowPlayingView(\"Low Tide\", artist: \"Harbour Lights\", isPlaying: true, progress: 0.4)",
    "variants_sample": null
   },
   {
@@ -2988,6 +3003,19 @@
    "variants_sample": null
   },
   {
+   "name": "TextFieldLink",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A button that asks for text (watchOS): TextFieldLink(\"Add Note\") — pressing it opens the watch's dictation, keyboard and Scribble; TextFieldLink(prompt: Text(\"Note\")) { Label(…) } takes a label of your own",
+   "own": false,
+   "sample": "TextFieldLink(\"Add Note\")",
+   "variants_sample": null
+  },
+  {
    "name": "Timeline",
    "role": "timeline",
    "params": [],
@@ -3261,6 +3289,24 @@
    "doc": "A visionOS volume, drawn as a framed placeholder: a glass box on its baseplate holding the 3D content, its title on the baseplate: VolumeView(\"Globe\") { Image(systemName: \"globe\") }",
    "own": false,
    "sample": "VolumeView(\"Globe\") {\n  Image(systemName: \"globe.americas.fill\")\n}",
+   "variants_sample": null
+  },
+  {
+   "name": "WKNotificationScene",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "longLook"
+   },
+   "variants": [
+    "longLook",
+    "shortLook"
+   ],
+   "doc": "A notification on the watch: .longLook (default), the app's icon over a platter with the time, the title, the text and the app's own content, then its Buttons and the Dismiss button the system adds; .variant(.shortLook), the icon large with the title and the text: WKNotificationScene(\"High Water\", body: \"…\", systemImage: \"bell.fill\") { Button(\"Snooze\") }",
+   "own": false,
+   "sample": "WKNotificationScene(\"High Water\", body: \"Slack at 10:40 at Pier 4.\", systemImage: \"bell.fill\") {\n  Button(\"Snooze\")\n}",
    "variants_sample": null
   },
   {

@@ -43,7 +43,7 @@ def table(text: str) -> dict[str, str]:
 
 # Apple's documentation, read 2026-12-15: the `platforms` each page of developer.apple.com/documentation lists, for the
 # symbol named like the element (swiftui, and webkit, mapkit, avkit, tipkit, photosui, charts, spritekit, scenekit,
-# realitykit, authenticationservices). i = iOS and iPadOS, m = macOS, w = watchOS, v = visionOS, t = tvOS; Mac Catalyst
+# realitykit, authenticationservices, and watchkit for NowPlayingView). i = iOS and iPadOS, m = macOS, w = watchOS, v = visionOS, t = tvOS; Mac Catalyst
 # is not a platform of the pack. A view modifier's page stands for the element that draws what it presents (`popover`,
 # `inspector`, `alert`, `confirmationDialog`, `sheet`).
 APPLE = table("""
@@ -62,6 +62,7 @@ APPLE = table("""
     iv: EditButton MultiDatePicker
     im: ToolbarSpacer Inspector
     m: HelpLink SettingsLink MenuBarExtra HSplitView VSplitView Settings UtilityWindow
+    w: TextFieldLink NowPlayingView WKNotificationScene
 """)
 
 #: The same, for the styles (`ButtonStyle.glass`, `PickerStyle.wheel`, …); a style not named here is on all five, or
@@ -75,7 +76,8 @@ APPLE_STYLES = {
     "TextField": {"roundedBorder": "imv"},
     "SecureField": {"roundedBorder": "imv"},
     "DatePicker": {"compact": "imv", "graphical": "imv", "wheel": "iwv", "field": "m", "stepperField": "m"},
-    "List": {"insetGrouped": "iv", "grouped": "ivt", "inset": "imv", "sidebar": "imv", "bordered": "m"},
+    "List": {"insetGrouped": "iv", "grouped": "ivt", "inset": "imv", "sidebar": "imv", "bordered": "m",
+             "carousel": "w", "elliptical": "w"},
     "ControlGroup": {"navigation": "imv", "palette": "imv", "compactMenu": "imv"},
     "Table": {"bordered": "m"},
     "TabView": {"page": "iwvt", "verticalPage": "w", "sidebarAdaptable": "imvt", "tabBarOnly": "imvt"},
@@ -117,9 +119,14 @@ COUNTERPARTS = {
     "badge": ("imv", "Badge"),
     "pointerStyle, UIPointerInteraction, UIBandSelectionInteraction": ("imv", "Pointer SelectionRect"),
     "Gauge": ("imwv", "GaugeChart"),
-    "Messages": ("imwv", "MessageBubble Comment"),
-    "tabViewStyle page": ("iwvt", "Pagination"),
-    "ToolbarItemPlacement.bottomBar": ("iwvt", "FloatingActionButton"),
+    "Messages": ("imwv", "MessageBubble"),
+    "a thread of comments, which no watch app shows": ("imv", "Comment"),
+    "tabViewStyle page; on the watch the TabView's own dots": ("ivt", "Pagination"),
+    "ToolbarItemPlacement.bottomBar; on the watch the toolbar's own corners": ("ivt", "FloatingActionButton"),
+    "alert and confirmationDialog, which have the watch's own drawing": ("imvt", "Dialog"),
+    "a bar or a strip over the content, which the watch's display has no room for": ("imvt", "AppBar Banner Tabs Toast"),
+    "Swift Charts, which the HIG asks to keep simple on a watch": (
+        "imvt", "RadarChart FunnelChart Treemap CandlestickChart BubbleChart"),
 }
 
 ENTRIES = {
@@ -405,7 +412,7 @@ class Swiftui(unittest.TestCase):
     def test_cases_without_a_platform_are_unchanged(self):
         """The markup of every case is kept in shared/conformance; here: none of the older ones names a platform."""
         named = [c.name for c in build_cases() if "platform" in c.options]
-        self.assertTrue(named and all("platform" in n or n.startswith("swiftui-mac-") for n in named), named)
+        self.assertTrue(named and all(re.search(r"platform|^swiftui-(mac|watch)-", n) for n in named), named)
         for f in (SHARED / "conformance").glob("*.html"):
             if f.stem not in named:
                 self.assertNotIn("data-platform", f.read_text(encoding="utf-8"), f.name)

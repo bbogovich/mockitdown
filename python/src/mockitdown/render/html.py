@@ -37,7 +37,7 @@ from ..model import EnumValue, Thunk, View, ViewList
 from ..packs import Pack
 from ._util import PH, _bool, _cursor_svg, _fmt, _name, _num, esc, initials, text_html
 from .roles import (AnnotationRoles, ComponentRoles, ContainerRoles, ContentRoles, ControlRoles, LayoutRoles,
-                    NavigationRoles, WindowRoles)
+                    NavigationRoles, WatchRoles, WindowRoles)
 from .style import StyleBuilder, css_color, style_attr
 
 # esc, text_html, _fmt, _num, _name, _bool, initials and PH are re-exported from _util for the modules
@@ -52,7 +52,7 @@ PRESENTATIONS = ("alert", "sheet", "confirmationDialog", "fullScreenCover", "pop
 
 
 class Renderer(LayoutRoles, ContentRoles, ControlRoles, NavigationRoles,
-               ContainerRoles, WindowRoles, ComponentRoles, AnnotationRoles):
+               ContainerRoles, WatchRoles, WindowRoles, ComponentRoles, AnnotationRoles):
     def __init__(self, pack: Pack, diags: Diagnostics, assets: AssetResolver) -> None:
         self.pack = pack
         self.diags = diags

@@ -158,7 +158,12 @@
     "watchos",
     "visionos",
     "tvos"
-   ]
+   ],
+   "platform_samples": {
+    "watchos": {
+     "sample": "ActionSheet(\"End this swim?\", message: \"Your lengths so far are kept.\") {\n  Button(\"End Swim\", role: .destructive)\n  Button(\"Cancel\", role: .cancel)\n}"
+    }
+   }
   },
   {
    "name": "AddressField",
@@ -187,7 +192,12 @@
    "doc": "Alert(\"Delete?\", message: \"…\") { Button(\"Cancel\", role: .cancel); Button(\"Delete\", role: .destructive) } — iOS 26 glass card; the Button children (or actions:) are capsule actions, side by side for two, stacked for more · prefer .alert(…)",
    "own": true,
    "sample": "Alert(\"Delete this photo?\", message: \"It will be removed from all your devices.\", actions: { Button(\"Cancel\", role: .cancel); Button(\"Delete\", role: .destructive) })",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Alert(\"Low Tide Ahead\", message: \"Pier 4 dries out in 20 minutes.\", actions: { Button(\"Turn Back\"); Button(\"Ignore\", role: .cancel) })"
+    }
+   }
   },
   {
    "name": "AnyView",
@@ -198,7 +208,12 @@
    "doc": "Type-erased wrapper",
    "own": true,
    "sample": "AnyView() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "AnyView {\n  Label(\"Pool 25 m\", systemImage: \"mappin\")\n}"
+    }
+   }
   },
   {
    "name": "AppIcon",
@@ -248,7 +263,12 @@
    "doc": "The Apple logo (ADR-16.D1), the pack's glyph appleLogo in the text colour; also Image(systemName: \"apple.logo\")",
    "own": true,
    "sample": "AppleLogo()",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "AppleLogo().font(.title)"
+    }
+   }
   },
   {
    "name": "AppleMenu",
@@ -278,7 +298,12 @@
    "doc": "An area chart: AreaMark(values: [..], labels: [..])",
    "own": true,
    "sample": "AreaMark(values: [3, 5, 2, 6, 4])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "AreaMark(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "AsyncImage",
@@ -291,7 +316,12 @@
    "doc": "AsyncImage(url: \"photo.jpg\")",
    "own": true,
    "sample": "AsyncImage().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "AsyncImage().frame(width: 120, height: 72)"
+    }
+   }
   },
   {
    "name": "BarMark",
@@ -304,7 +334,12 @@
    "doc": "A bar chart: BarMark(values: [..], labels: [..])",
    "own": true,
    "sample": "BarMark(values: [3, 5, 2, 6, 4])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "BarMark(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Button",
@@ -360,6 +395,10 @@
     "macos": {
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"borderless\"); Text(\"borderless\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"bordered\"); Text(\"bordered\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"borderedProminent\"); Text(\"borderedProminent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"glass\"); Text(\"glass\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"glassProminent\"); Text(\"glassProminent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"link\"); Text(\"link\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
+    "watchos": {
+     "sample": "Button(\"Start Swim\")",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { Button(\"Start Swim\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Start Swim\").variant(\"borderless\"); Text(\"borderless\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Start Swim\").variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Start Swim\").variant(\"bordered\"); Text(\"bordered\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Start Swim\").variant(\"borderedProminent\"); Text(\"borderedProminent\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Start Swim\").variant(\"glass\"); Text(\"glass\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Start Swim\").variant(\"glassProminent\"); Text(\"glassProminent\").font(.caption).foregroundStyle(.secondary) }\n}"
+    },
     "visionos": {
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"borderless\"); Text(\"borderless\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"bordered\"); Text(\"bordered\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Button(\"Share\", systemImage: \"square.and.arrow.up\").variant(\"borderedProminent\"); Text(\"borderedProminent\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
@@ -379,7 +418,12 @@
    "doc": "Canvas drawing placeholder",
    "own": true,
    "sample": "Canvas(\"Label\").frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Canvas(\"Route\").frame(width: 160, height: 96)"
+    }
+   }
   },
   {
    "name": "Card",
@@ -415,7 +459,13 @@
    "doc": "Swift Charts: Chart(kind: .bar|.line|.area|.pie|.donut, values: [..], labels: [..]) or series: [[..], [..]]",
    "own": true,
    "sample": "Chart(values: [3, 5, 2, 6, 4])",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"bar\"); Text(\"bar\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"line\"); Text(\"line\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"area\"); Text(\"area\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"pie\"); Text(\"pie\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"donut\"); Text(\"donut\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"sparkline\"); Text(\"sparkline\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"bar\"); Text(\"bar\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"line\"); Text(\"line\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"area\"); Text(\"area\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"pie\"); Text(\"pie\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"donut\"); Text(\"donut\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).variant(\"sparkline\"); Text(\"sparkline\").font(.caption).foregroundStyle(.secondary) }\n}",
+   "platform_samples": {
+    "watchos": {
+     "sample": "Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110)",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant(\"bar\"); Text(\"bar\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant(\"line\"); Text(\"line\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant(\"area\"); Text(\"area\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant(\"pie\"); Text(\"pie\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant(\"donut\"); Text(\"donut\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Chart(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110).variant(\"sparkline\"); Text(\"sparkline\").font(.caption).foregroundStyle(.secondary) }\n}"
+    }
+   }
   },
   {
    "name": "ColorPicker",
@@ -486,8 +536,8 @@
    ],
    "doc": "A complication of a WatchFace or a widget of a SmartStack, in its family: .circular (default; the title small under the content), .rectangular (the title in the accent colour over the content), .corner, .inline (one line of text); on the watch, a Gauge in it is drawn as watchOS draws it: .gaugeStyle(.accessoryCircular) an open arc with a marker, .accessoryCircularCapacity a closed ring, .accessoryLinearCapacity a bar (in a .corner one, an arc along the dial), in its .tint(…) or .tint(Gradient(colors: […])): Complication(\"UV\") { Text(\"3\") }",
    "own": true,
-   "sample": "Complication(\"Rowing\") {\n  Text(\"42 min · 6.1 km\")\n}\n.variant(.rectangular)",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Complication(\"Rowing\") {\n      Text(\"42 min · 6.1 km\")\n    }\n    .variant(.rectangular).variant(\"circular\"); Text(\"circular\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Complication(\"Rowing\") {\n      Text(\"42 min · 6.1 km\")\n    }\n    .variant(.rectangular).variant(\"rectangular\"); Text(\"rectangular\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Complication(\"Rowing\") {\n      Text(\"42 min · 6.1 km\")\n    }\n    .variant(.rectangular).variant(\"corner\"); Text(\"corner\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Complication(\"Rowing\") {\n      Text(\"42 min · 6.1 km\")\n    }\n    .variant(.rectangular).variant(\"inline\"); Text(\"inline\").font(.caption).foregroundStyle(.secondary) }\n}",
+   "sample": "Complication(\"UV\") {\n  Text(\"3\")\n}",
+   "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { Complication(\"UV\") {\n      Text(\"3\")\n    }.variant(\"circular\"); Text(\"circular\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Complication(\"UV\") {\n      Text(\"3\")\n    }.variant(\"rectangular\"); Text(\"rectangular\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Complication(\"UV\") {\n      Text(\"3\")\n    }.variant(\"corner\"); Text(\"corner\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Complication(\"UV\") {\n      Text(\"3\")\n    }.variant(\"inline\"); Text(\"inline\").font(.caption).foregroundStyle(.secondary) }\n}",
    "platforms": [
     "watchos"
    ]
@@ -503,7 +553,12 @@
    "doc": "iOS 26 concentric shape",
    "own": true,
    "sample": "ConcentricRectangle().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "ConcentricRectangle().frame(width: 96, height: 60)"
+    }
+   }
   },
   {
    "name": "ConfirmationDialog",
@@ -518,7 +573,12 @@
    "doc": "ConfirmationDialog(\"Discard?\", message: \"…\") { Button(\"Discard\", role: .destructive); Button(\"Cancel\", role: .cancel) } — action sheet on iPhone, alert-style on iPad and Mac · prefer .confirmationDialog(…)",
    "own": true,
    "sample": "ConfirmationDialog(\"Discard your changes?\", message: \"Your edits to this note have not been saved.\", actions: { Button(\"Discard Changes\", role: .destructive); Button(\"Keep Editing\"); Button(\"Cancel\", role: .cancel) })",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "ConfirmationDialog(\"Discard this swim?\", message: \"It is not saved yet.\", actions: { Button(\"Discard\", role: .destructive); Button(\"Cancel\", role: .cancel) })"
+    }
+   }
   },
   {
    "name": "ContainerRelativeShape",
@@ -531,7 +591,12 @@
    "doc": "",
    "own": true,
    "sample": "ContainerRelativeShape().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "ContainerRelativeShape().frame(width: 96, height: 60)"
+    }
+   }
   },
   {
    "name": "ContentUnavailableView",
@@ -547,7 +612,12 @@
    "doc": "ContentUnavailableView(\"No Mail\", systemImage: \"tray\", description: Text(\"…\")) { actions } ",
    "own": true,
    "sample": "ContentUnavailableView(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "ContentUnavailableView(\"No Swims\", systemImage: \"calendar\", description: \"Start one to see it here.\").frame(width: 184)"
+    }
+   }
   },
   {
    "name": "ControlGroup",
@@ -653,7 +723,8 @@
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"compact\"); Text(\"compact\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"graphical\"); Text(\"graphical\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"field\"); Text(\"field\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"stepperField\"); Text(\"stepperField\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
     "watchos": {
-     "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"wheel\"); Text(\"wheel\").font(.caption).foregroundStyle(.secondary) }\n}"
+     "sample": "DatePicker(\"Starts\", selection: \"2026-11-23\", displayedComponents: [.date])",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\", displayedComponents: [.date]).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\", displayedComponents: [.date]).variant(\"wheel\"); Text(\"wheel\").font(.caption).foregroundStyle(.secondary) }\n}"
     }
    }
   },
@@ -797,7 +868,12 @@
    "doc": "Renders nothing",
    "own": true,
    "sample": "EmptyView() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "VStack {\n  Text(\"Above\")\n  EmptyView()\n  Text(\"Below\")\n}"
+    }
+   }
   },
   {
    "name": "FileIcon",
@@ -830,7 +906,13 @@
    "doc": "Form { Section { TextField … Toggle … } } — automatic: inset-grouped rows on iPhone and iPad, columns on the Mac, where buttons, links and menus stand in the controls column · .formStyle(.grouped|.columns)",
    "own": true,
    "sample": "Form {\n  Section(\"Account\") {\n    TextField(\"Name\", text: \"Ana Lima\")\n    Toggle(\"Notifications\", isOn: true)\n  }\n  Section(\"Display\") {\n    Picker(\"Appearance\", selection: \"Automatic\") { Text(\"Light\"); Text(\"Dark\"); Text(\"Automatic\") }\n    Stepper(\"Font size\", value: 17)\n  }\n}",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Form {\n      Section(\"Account\") {\n        TextField(\"Name\", text: \"Ana Lima\")\n        Toggle(\"Notifications\", isOn: true)\n      }\n      Section(\"Display\") {\n        Picker(\"Appearance\", selection: \"Automatic\") { Text(\"Light\"); Text(\"Dark\"); Text(\"Automatic\") }\n        Stepper(\"Font size\", value: 17)\n      }\n    }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Form {\n      Section(\"Account\") {\n        TextField(\"Name\", text: \"Ana Lima\")\n        Toggle(\"Notifications\", isOn: true)\n      }\n      Section(\"Display\") {\n        Picker(\"Appearance\", selection: \"Automatic\") { Text(\"Light\"); Text(\"Dark\"); Text(\"Automatic\") }\n        Stepper(\"Font size\", value: 17)\n      }\n    }.variant(\"grouped\"); Text(\"grouped\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Form {\n      Section(\"Account\") {\n        TextField(\"Name\", text: \"Ana Lima\")\n        Toggle(\"Notifications\", isOn: true)\n      }\n      Section(\"Display\") {\n        Picker(\"Appearance\", selection: \"Automatic\") { Text(\"Light\"); Text(\"Dark\"); Text(\"Automatic\") }\n        Stepper(\"Font size\", value: 17)\n      }\n    }.variant(\"columns\"); Text(\"columns\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Form {\n      Section(\"Account\") {\n        TextField(\"Name\", text: \"Ana Lima\")\n        Toggle(\"Notifications\", isOn: true)\n      }\n      Section(\"Display\") {\n        Picker(\"Appearance\", selection: \"Automatic\") { Text(\"Light\"); Text(\"Dark\"); Text(\"Automatic\") }\n        Stepper(\"Font size\", value: 17)\n      }\n    }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Form {\n      Section(\"Account\") {\n        TextField(\"Name\", text: \"Ana Lima\")\n        Toggle(\"Notifications\", isOn: true)\n      }\n      Section(\"Display\") {\n        Picker(\"Appearance\", selection: \"Automatic\") { Text(\"Light\"); Text(\"Dark\"); Text(\"Automatic\") }\n        Stepper(\"Font size\", value: 17)\n      }\n    }.variant(\"grouped\"); Text(\"grouped\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Form {\n      Section(\"Account\") {\n        TextField(\"Name\", text: \"Ana Lima\")\n        Toggle(\"Notifications\", isOn: true)\n      }\n      Section(\"Display\") {\n        Picker(\"Appearance\", selection: \"Automatic\") { Text(\"Light\"); Text(\"Dark\"); Text(\"Automatic\") }\n        Stepper(\"Font size\", value: 17)\n      }\n    }.variant(\"columns\"); Text(\"columns\").font(.caption).foregroundStyle(.secondary) }\n}",
+   "platform_samples": {
+    "watchos": {
+     "sample": "Form {\n  Section(\"Pool\") {\n    Toggle(\"Auto Pause\", isOn: true)\n    NavigationLink(\"Length\") { Text(\"25 m\") }\n  }\n}.frame(width: 184)",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { Form {\n      Section(\"Pool\") {\n        Toggle(\"Auto Pause\", isOn: true)\n        NavigationLink(\"Length\") { Text(\"25 m\") }\n      }\n    }.frame(width: 184).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Form {\n      Section(\"Pool\") {\n        Toggle(\"Auto Pause\", isOn: true)\n        NavigationLink(\"Length\") { Text(\"25 m\") }\n      }\n    }.frame(width: 184).variant(\"grouped\"); Text(\"grouped\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Form {\n      Section(\"Pool\") {\n        Toggle(\"Auto Pause\", isOn: true)\n        NavigationLink(\"Length\") { Text(\"25 m\") }\n      }\n    }.frame(width: 184).variant(\"columns\"); Text(\"columns\").font(.caption).foregroundStyle(.secondary) }\n}"
+    }
+   }
   },
   {
    "name": "Gauge",
@@ -858,7 +940,13 @@
     "macos",
     "watchos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "watchos": {
+     "sample": "Gauge(value: 0.72, label: \"Battery\", currentValueLabel: \"72%\")",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: \"Battery\", currentValueLabel: \"72%\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: \"Battery\", currentValueLabel: \"72%\").variant(\"accessoryCircular\"); Text(\"accessoryCircular\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: \"Battery\", currentValueLabel: \"72%\").variant(\"accessoryCircularCapacity\"); Text(\"accessoryCircularCapacity\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: \"Battery\", currentValueLabel: \"72%\").variant(\"accessoryLinear\"); Text(\"accessoryLinear\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: \"Battery\", currentValueLabel: \"72%\").variant(\"accessoryLinearCapacity\"); Text(\"accessoryLinearCapacity\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Gauge(value: 0.72, label: \"Battery\", currentValueLabel: \"72%\").variant(\"linearCapacity\"); Text(\"linearCapacity\").font(.caption).foregroundStyle(.secondary) }\n}"
+    }
+   }
   },
   {
    "name": "GeometryReader",
@@ -869,7 +957,12 @@
    "doc": "Transparent container (stacked)",
    "own": true,
    "sample": "GeometryReader() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "GeometryReader {\n  Text(\"184 × 120 pt\")\n}"
+    }
+   }
   },
   {
    "name": "GlassEffectContainer",
@@ -886,7 +979,12 @@
     "macos",
     "watchos",
     "tvos"
-   ]
+   ],
+   "platform_samples": {
+    "watchos": {
+     "sample": "GlassEffectContainer {\n  Button(\"Pause\", systemImage: \"pause\").labelStyle(.iconOnly).buttonStyle(.glass)\n  Button(\"End\", systemImage: \"xmark\").labelStyle(.iconOnly).buttonStyle(.glass)\n}"
+    }
+   }
   },
   {
    "name": "GroupBox",
@@ -1031,7 +1129,12 @@
    "doc": "Image(\"asset.png\") or Image(systemName: \"star.fill\")",
    "own": true,
    "sample": "Image().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Image(systemName: \"figure.walk\").font(.title)"
+    }
+   }
   },
   {
    "name": "Inspector",
@@ -1061,7 +1164,12 @@
    "doc": "Label(\"Inbox\", systemImage: \"tray\"); .labelStyle(.iconOnly|.titleOnly|.titleAndIcon)",
    "own": true,
    "sample": "Label(\"Title\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Label(\"Harbour Walk\", systemImage: \"figure.walk\")"
+    }
+   }
   },
   {
    "name": "LabeledContent",
@@ -1075,7 +1183,12 @@
    "doc": "LabeledContent(\"Version\", value: \"26.1\") — label + secondary value",
    "own": true,
    "sample": "LabeledContent(\"Label\", \"Value\") { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "LabeledContent(\"Pool\", value: \"25 m\").frame(width: 184)"
+    }
+   }
   },
   {
    "name": "LineMark",
@@ -1088,7 +1201,12 @@
    "doc": "A line chart: LineMark(values: [..], labels: [..])",
    "own": true,
    "sample": "LineMark(values: [3, 5, 2, 6, 4])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "LineMark(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Link",
@@ -1102,7 +1220,12 @@
    "doc": "Link(\"Privacy Policy\", destination: url) — accent text",
    "own": true,
    "sample": "Link(\"Label\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Link(\"Tide Tables\", destination: \"https://example.com\")"
+    }
+   }
   },
   {
    "name": "List",
@@ -1118,9 +1241,11 @@
     "inset",
     "plain",
     "sidebar",
-    "bordered"
+    "bordered",
+    "carousel",
+    "elliptical"
    ],
-   "doc": "List { Section(\"…\") { … } } — inset-grouped by default; .listStyle(.plain|.sidebar|.grouped)",
+   "doc": "List { Section(\"…\") { … } } — inset-grouped by default; .listStyle(.plain|.sidebar|.grouped), on the watch also .carousel and .elliptical",
    "own": true,
    "sample": "List(selection: \"Inbox\") {\n  Section(\"Favourites\") {\n    Label(\"Inbox\", systemImage: \"tray\")\n    Label(\"Drafts\", systemImage: \"doc\")\n  }\n  Section(\"Folders\") {\n    Label(\"Archive\", systemImage: \"archivebox\")\n    Label(\"Projects\", systemImage: \"folder\")\n  }\n}",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"insetGrouped\"); Text(\"insetGrouped\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"grouped\"); Text(\"grouped\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"inset\"); Text(\"inset\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"sidebar\"); Text(\"sidebar\").font(.caption).foregroundStyle(.secondary) }\n}",
@@ -1146,6 +1271,12 @@
     ],
     "bordered": [
      "macos"
+    ],
+    "carousel": [
+     "watchos"
+    ],
+    "elliptical": [
+     "watchos"
     ]
    },
    "platform_samples": {
@@ -1153,7 +1284,8 @@
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"inset\"); Text(\"inset\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"sidebar\"); Text(\"sidebar\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"bordered\"); Text(\"bordered\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
     "watchos": {
-     "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
+     "sample": "List {\n  Label(\"Morning Swim\", systemImage: \"sun.max\")\n  Label(\"Harbour Walk\", systemImage: \"figure.walk\")\n  Label(\"Evening Row\", systemImage: \"clock\")\n}.frame(width: 184)",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { List {\n      Label(\"Morning Swim\", systemImage: \"sun.max\")\n      Label(\"Harbour Walk\", systemImage: \"figure.walk\")\n      Label(\"Evening Row\", systemImage: \"clock\")\n    }.frame(width: 184).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List {\n      Label(\"Morning Swim\", systemImage: \"sun.max\")\n      Label(\"Harbour Walk\", systemImage: \"figure.walk\")\n      Label(\"Evening Row\", systemImage: \"clock\")\n    }.frame(width: 184).variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List {\n      Label(\"Morning Swim\", systemImage: \"sun.max\")\n      Label(\"Harbour Walk\", systemImage: \"figure.walk\")\n      Label(\"Evening Row\", systemImage: \"clock\")\n    }.frame(width: 184).variant(\"carousel\"); Text(\"carousel\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List {\n      Label(\"Morning Swim\", systemImage: \"sun.max\")\n      Label(\"Harbour Walk\", systemImage: \"figure.walk\")\n      Label(\"Evening Row\", systemImage: \"clock\")\n    }.frame(width: 184).variant(\"elliptical\"); Text(\"elliptical\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
     "tvos": {
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"grouped\"); Text(\"grouped\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { List(selection: \"Inbox\") {\n      Section(\"Favourites\") {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Drafts\", systemImage: \"doc\")\n      }\n      Section(\"Folders\") {\n        Label(\"Archive\", systemImage: \"archivebox\")\n        Label(\"Projects\", systemImage: \"folder\")\n      }\n    }.variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
@@ -1173,7 +1305,12 @@
    "doc": "MapKit map placeholder (streets, park, water, pin)",
    "own": true,
    "sample": "Map(\"Label\").frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Map(\"Harbour\").frame(width: 184, height: 120)"
+    }
+   }
   },
   {
    "name": "Menu",
@@ -1288,7 +1425,12 @@
    "doc": "NavigationLink(\"General\", systemImage: \"gear\", iconColor: .gray) — row with chevron",
    "own": true,
    "sample": "NavigationLink(\"Title\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "List {\n  NavigationLink(\"Laps\")\n  NavigationLink(\"Splits\")\n}.frame(width: 184)"
+    }
+   }
   },
   {
    "name": "NavigationSplitView",
@@ -1303,7 +1445,13 @@
    "doc": "NavigationSplitView { sidebar } content: { … } detail: { … } — or unlabelled children (first sidebar, last detail); each column's .navigationTitle is its title",
    "own": true,
    "sample": "NavigationSplitView {\n  List {\n    Label(\"Inbox\", systemImage: \"tray\")\n    Label(\"Sent\", systemImage: \"paperplane\")\n    Label(\"Archive\", systemImage: \"archivebox\")\n  }.navigationTitle(\"Mail\")\n} detail: {\n  Text(\"Select a message\")\n}",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NavigationSplitView {\n      List {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Sent\", systemImage: \"paperplane\")\n        Label(\"Archive\", systemImage: \"archivebox\")\n      }.navigationTitle(\"Mail\")\n    } detail: {\n      Text(\"Select a message\")\n    }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NavigationSplitView {\n      List {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Sent\", systemImage: \"paperplane\")\n        Label(\"Archive\", systemImage: \"archivebox\")\n      }.navigationTitle(\"Mail\")\n    } detail: {\n      Text(\"Select a message\")\n    }.variant(\"balanced\"); Text(\"balanced\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NavigationSplitView {\n      List {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Sent\", systemImage: \"paperplane\")\n        Label(\"Archive\", systemImage: \"archivebox\")\n      }.navigationTitle(\"Mail\")\n    } detail: {\n      Text(\"Select a message\")\n    }.variant(\"prominentDetail\"); Text(\"prominentDetail\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { NavigationSplitView {\n      List {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Sent\", systemImage: \"paperplane\")\n        Label(\"Archive\", systemImage: \"archivebox\")\n      }.navigationTitle(\"Mail\")\n    } detail: {\n      Text(\"Select a message\")\n    }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NavigationSplitView {\n      List {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Sent\", systemImage: \"paperplane\")\n        Label(\"Archive\", systemImage: \"archivebox\")\n      }.navigationTitle(\"Mail\")\n    } detail: {\n      Text(\"Select a message\")\n    }.variant(\"balanced\"); Text(\"balanced\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NavigationSplitView {\n      List {\n        Label(\"Inbox\", systemImage: \"tray\")\n        Label(\"Sent\", systemImage: \"paperplane\")\n        Label(\"Archive\", systemImage: \"archivebox\")\n      }.navigationTitle(\"Mail\")\n    } detail: {\n      Text(\"Select a message\")\n    }.variant(\"prominentDetail\"); Text(\"prominentDetail\").font(.caption).foregroundStyle(.secondary) }\n}",
+   "platform_samples": {
+    "watchos": {
+     "sample": "NavigationSplitView {\n  List {\n    Label(\"Today\", systemImage: \"calendar\")\n    Label(\"Week\", systemImage: \"chart.bar\")\n  }.navigationTitle(\"Swims\")\n} detail: {\n  Text(\"12 lengths\")\n}.frame(width: 184, height: 130)",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { NavigationSplitView {\n      List {\n        Label(\"Today\", systemImage: \"calendar\")\n        Label(\"Week\", systemImage: \"chart.bar\")\n      }.navigationTitle(\"Swims\")\n    } detail: {\n      Text(\"12 lengths\")\n    }.frame(width: 184, height: 130).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NavigationSplitView {\n      List {\n        Label(\"Today\", systemImage: \"calendar\")\n        Label(\"Week\", systemImage: \"chart.bar\")\n      }.navigationTitle(\"Swims\")\n    } detail: {\n      Text(\"12 lengths\")\n    }.frame(width: 184, height: 130).variant(\"balanced\"); Text(\"balanced\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { NavigationSplitView {\n      List {\n        Label(\"Today\", systemImage: \"calendar\")\n        Label(\"Week\", systemImage: \"chart.bar\")\n      }.navigationTitle(\"Swims\")\n    } detail: {\n      Text(\"12 lengths\")\n    }.frame(width: 184, height: 130).variant(\"prominentDetail\"); Text(\"prominentDetail\").font(.caption).foregroundStyle(.secondary) }\n}"
+    }
+   }
   },
   {
    "name": "NavigationStack",
@@ -1314,7 +1462,12 @@
    "doc": "NavigationStack { … .navigationTitle(\"Title\") .toolbar { … } } · back: \"Settings\" shows the glass back button",
    "own": true,
    "sample": "NavigationStack() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "NavigationStack {\n  List { Text(\"Today\"); Text(\"This Week\") }\n  .navigationTitle(\"Swims\")\n}"
+    }
+   }
   },
   {
    "name": "NavigationView",
@@ -1325,7 +1478,28 @@
    "doc": "Deprecated alias of NavigationStack",
    "own": true,
    "sample": "NavigationView() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "NavigationView {\n  List { Text(\"Today\"); Text(\"This Week\") }\n  .navigationTitle(\"Swims\")\n}"
+    }
+   }
+  },
+  {
+   "name": "NowPlayingView",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "The system's Now Playing interface (WatchKit), which fills the display by itself: NowPlayingView(\"Low Tide\", artist: \"Harbour Lights\", isPlaying: true, progress: 0.4) — what plays, the keys back, play or pause and forward with the progress around the middle one, the output and more; without a title, Not Playing. The app gives it no content: the values only fill the mockup",
+   "own": true,
+   "sample": "NowPlayingView(\"Low Tide\", artist: \"Harbour Lights\", isPlaying: true, progress: 0.4)",
+   "variants_sample": null,
+   "platforms": [
+    "watchos"
+   ]
   },
   {
    "name": "OpenPanel",
@@ -1424,7 +1598,12 @@
     "macos",
     "watchos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "watchos": {
+     "sample": "PhotosPicker(\"Select Photo\")"
+    }
+   }
   },
   {
    "name": "Picker",
@@ -1487,7 +1666,8 @@
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"menu\"); Text(\"menu\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"segmented\"); Text(\"segmented\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"inline\"); Text(\"inline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"radioGroup\"); Text(\"radioGroup\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"palette\"); Text(\"palette\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
     "watchos": {
-     "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"inline\"); Text(\"inline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"wheel\"); Text(\"wheel\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"navigationLink\"); Text(\"navigationLink\").font(.caption).foregroundStyle(.secondary) }\n}"
+     "sample": "Picker(\"Pool\", selection: \"25 m\") { Text(\"20 m\"); Text(\"25 m\"); Text(\"50 m\") }.frame(width: 184)",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Pool\", selection: \"25 m\") { Text(\"20 m\"); Text(\"25 m\"); Text(\"50 m\") }.frame(width: 184).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Pool\", selection: \"25 m\") { Text(\"20 m\"); Text(\"25 m\"); Text(\"50 m\") }.frame(width: 184).variant(\"inline\"); Text(\"inline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Pool\", selection: \"25 m\") { Text(\"20 m\"); Text(\"25 m\"); Text(\"50 m\") }.frame(width: 184).variant(\"wheel\"); Text(\"wheel\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Pool\", selection: \"25 m\") { Text(\"20 m\"); Text(\"25 m\"); Text(\"50 m\") }.frame(width: 184).variant(\"navigationLink\"); Text(\"navigationLink\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
     "tvos": {
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"menu\"); Text(\"menu\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"segmented\"); Text(\"segmented\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"inline\"); Text(\"inline\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Picker(\"Flavor\", selection: \"Vanilla\") { Text(\"Chocolate\"); Text(\"Vanilla\"); Text(\"Strawberry\") }.variant(\"navigationLink\"); Text(\"navigationLink\").font(.caption).foregroundStyle(.secondary) }\n}"
@@ -1505,7 +1685,12 @@
    "doc": "A point/line chart: PointMark(values: [..])",
    "own": true,
    "sample": "PointMark(values: [3, 5, 2, 6, 4])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "PointMark(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Popover",
@@ -1563,7 +1748,13 @@
    "doc": "ProgressView() spinner, or ProgressView(\"Uploading\", value: 0.4)",
    "own": true,
    "sample": "ProgressView(\"Label\")",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { ProgressView(\"Label\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ProgressView(\"Label\").variant(\"linear\"); Text(\"linear\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ProgressView(\"Label\").variant(\"circular\"); Text(\"circular\").font(.caption).foregroundStyle(.secondary) }\n}"
+   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { ProgressView(\"Label\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ProgressView(\"Label\").variant(\"linear\"); Text(\"linear\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ProgressView(\"Label\").variant(\"circular\"); Text(\"circular\").font(.caption).foregroundStyle(.secondary) }\n}",
+   "platform_samples": {
+    "watchos": {
+     "sample": "ProgressView(\"Syncing\", value: 0.6).frame(width: 160)",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { ProgressView(\"Syncing\", value: 0.6).frame(width: 160).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ProgressView(\"Syncing\", value: 0.6).frame(width: 160).variant(\"linear\"); Text(\"linear\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { ProgressView(\"Syncing\", value: 0.6).frame(width: 160).variant(\"circular\"); Text(\"circular\").font(.caption).foregroundStyle(.secondary) }\n}"
+    }
+   }
   },
   {
    "name": "RealityView",
@@ -1613,7 +1804,12 @@
    "doc": "Generic row: title, subtitle:, detail:, systemImage:, iconColor:, chevron:",
    "own": true,
    "sample": "Row(\"Title\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "List {\n  Row(\"Pool\", value: \"25 m\")\n}.frame(width: 184)"
+    }
+   }
   },
   {
    "name": "SavePanel",
@@ -1644,7 +1840,12 @@
    "doc": "SceneKit / RealityKit view placeholder",
    "own": true,
    "sample": "SceneView(\"Label\").frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "SceneView(\"Buoy\").frame(width: 160, height: 96)"
+    }
+   }
   },
   {
    "name": "ScrollView",
@@ -1657,7 +1858,12 @@
    "doc": "ScrollView { … } or ScrollView(.horizontal) { … }",
    "own": true,
    "sample": "ScrollView() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "ScrollView {\n  Text(\"Wind from the south-west, easing after noon.\")\n  Button(\"Refresh\")\n}.frame(width: 184)"
+    }
+   }
   },
   {
    "name": "ScrollViewReader",
@@ -1668,7 +1874,12 @@
    "doc": "Transparent container",
    "own": true,
    "sample": "ScrollViewReader() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "ScrollViewReader {\n  ScrollView { Text(\"Length 12\"); Text(\"Length 13\") }\n}"
+    }
+   }
   },
   {
    "name": "Section",
@@ -1681,7 +1892,12 @@
    "doc": "Section(\"Header\") { … } footer: { Text(\"…\") }",
    "own": true,
    "sample": "Section(\"Title\") { Text(\"First item\"); Text(\"Second item\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "List {\n  Section(\"Today\") {\n    Text(\"12 lengths\")\n    Text(\"300 m\")\n  }\n}.frame(width: 184)"
+    }
+   }
   },
   {
    "name": "SectorMark",
@@ -1694,7 +1910,12 @@
    "doc": "A donut chart: SectorMark(values: [..], labels: [..])",
    "own": true,
    "sample": "SectorMark(values: [3, 5, 2, 6, 4])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "SectorMark(values: [3, 5, 2]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "SecureField",
@@ -1723,7 +1944,8 @@
    },
    "platform_samples": {
     "watchos": {
-     "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { SecureField(\"Placeholder\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { SecureField(\"Placeholder\").variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
+     "sample": "SecureField(\"Passcode\").frame(width: 184)",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { SecureField(\"Passcode\").frame(width: 184).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { SecureField(\"Passcode\").frame(width: 184).variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
     "tvos": {
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { SecureField(\"Placeholder\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { SecureField(\"Placeholder\").variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
@@ -1784,7 +2006,12 @@
     "macos",
     "watchos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "watchos": {
+     "sample": "ShareLink(\"Share Swim\")"
+    }
+   }
   },
   {
    "name": "Sheet",
@@ -1799,7 +2026,12 @@
    "doc": "Bottom sheet; on the Mac a card in front of its window, its buttons at the bottom; prefer .sheet(isPresented:) { … }",
    "own": true,
    "sample": "Sheet(\"New event\", actions: { Button(\"Cancel\"); Button(\"Add\") }) {\n  TextField(\"Title\", text: \"Team lunch\")\n  DatePicker(\"Starts\", selection: \"2026-11-23\")\n}",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Sheet(\"New Swim\", actions: { Button(\"Start\") }) {\n  Text(\"25 m pool, 12 lengths\")\n}"
+    }
+   }
   },
   {
    "name": "Shelf",
@@ -1848,7 +2080,12 @@
     "macos",
     "watchos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "watchos": {
+     "sample": "Slider(value: 3, in: [0, 5], step: 1)"
+    }
+   }
   },
   {
    "name": "SmartStack",
@@ -1877,7 +2114,12 @@
    "doc": "SpriteKit scene placeholder",
    "own": true,
    "sample": "SpriteView(\"Label\").frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "SpriteView(\"Regatta\").frame(width: 160, height: 96)"
+    }
+   }
   },
   {
    "name": "Stepper",
@@ -1896,7 +2138,12 @@
     "macos",
     "watchos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "watchos": {
+     "sample": "Stepper(\"Lengths\", value: 12)"
+    }
+   }
   },
   {
    "name": "Tab",
@@ -1909,7 +2156,12 @@
    "doc": "Tab(\"Search\", systemImage: \"magnifyingglass\") { … } · .badge(3) — one tab of a TabView; alone, one tab bar item",
    "own": true,
    "sample": "TabView {\n  Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n  Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search the library\") }\n  Tab(\"Profile\", systemImage: \"person\") { Text(\"Your profile\") }\n}",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "TabView {\n  Tab(\"Laps\", systemImage: \"clock\") { Text(\"12 lengths\") }\n  Tab(\"Pace\", systemImage: \"gauge\") { Text(\"2:05 / 100 m\") }\n}.frame(width: 184, height: 120)"
+    }
+   }
   },
   {
    "name": "TabSection",
@@ -1922,7 +2174,12 @@
    "doc": "A group of Tabs (sidebar-adaptable TabView)",
    "own": true,
    "sample": "TabSection(\"Title\") { Text(\"First item\"); Text(\"Second item\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "TabView {\n  Tab(\"Laps\", systemImage: \"clock\") { Text(\"12 lengths\") }\n  TabSection(\"Plans\") {\n    Tab(\"Week\", systemImage: \"calendar\") { Text(\"3 swims\") }\n  }\n}.frame(width: 184, height: 120)"
+    }
+   }
   },
   {
    "name": "TabView",
@@ -1970,7 +2227,8 @@
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TabView {\n      Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n      Tab(\"Library\", systemImage: \"books.vertical\") { Text(\"Your library\") }\n      Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search\") }\n    }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TabView {\n      Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n      Tab(\"Library\", systemImage: \"books.vertical\") { Text(\"Your library\") }\n      Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search\") }\n    }.variant(\"sidebarAdaptable\"); Text(\"sidebarAdaptable\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TabView {\n      Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n      Tab(\"Library\", systemImage: \"books.vertical\") { Text(\"Your library\") }\n      Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search\") }\n    }.variant(\"tabBarOnly\"); Text(\"tabBarOnly\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
     "watchos": {
-     "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TabView {\n      Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n      Tab(\"Library\", systemImage: \"books.vertical\") { Text(\"Your library\") }\n      Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search\") }\n    }.variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TabView {\n      Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n      Tab(\"Library\", systemImage: \"books.vertical\") { Text(\"Your library\") }\n      Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search\") }\n    }.variant(\"page\"); Text(\"page\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TabView {\n      Tab(\"Home\", systemImage: \"house\") { Text(\"Welcome home\") }\n      Tab(\"Library\", systemImage: \"books.vertical\") { Text(\"Your library\") }\n      Tab(\"Search\", systemImage: \"magnifyingglass\") { Text(\"Search\") }\n    }.variant(\"verticalPage\"); Text(\"verticalPage\").font(.caption).foregroundStyle(.secondary) }\n}"
+     "sample": "TabView {\n  Tab(\"Laps\", systemImage: \"clock\") { Text(\"12 lengths\") }\n  Tab(\"Pace\", systemImage: \"gauge\") { Text(\"2:05 / 100 m\") }\n}.frame(width: 184, height: 120)",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { TabView {\n      Tab(\"Laps\", systemImage: \"clock\") { Text(\"12 lengths\") }\n      Tab(\"Pace\", systemImage: \"gauge\") { Text(\"2:05 / 100 m\") }\n    }.frame(width: 184, height: 120).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TabView {\n      Tab(\"Laps\", systemImage: \"clock\") { Text(\"12 lengths\") }\n      Tab(\"Pace\", systemImage: \"gauge\") { Text(\"2:05 / 100 m\") }\n    }.frame(width: 184, height: 120).variant(\"page\"); Text(\"page\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TabView {\n      Tab(\"Laps\", systemImage: \"clock\") { Text(\"12 lengths\") }\n      Tab(\"Pace\", systemImage: \"gauge\") { Text(\"2:05 / 100 m\") }\n    }.frame(width: 184, height: 120).variant(\"verticalPage\"); Text(\"verticalPage\").font(.caption).foregroundStyle(.secondary) }\n}"
     }
    }
   },
@@ -2049,7 +2307,12 @@
    "doc": "Text(\"Hello\") with **bold**, *italic*, `code`; .font(.headline) etc.",
    "own": true,
    "sample": "Text(\"Content\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Text(\"12 lengths\")"
+    }
+   }
   },
   {
    "name": "TextEditor",
@@ -2096,12 +2359,29 @@
    },
    "platform_samples": {
     "watchos": {
-     "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TextField(\"Placeholder\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TextField(\"Placeholder\").variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
+     "sample": "TextField(\"Note\").frame(width: 184)",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { TextField(\"Note\").frame(width: 184).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TextField(\"Note\").frame(width: 184).variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
     "tvos": {
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { TextField(\"Placeholder\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { TextField(\"Placeholder\").variant(\"plain\"); Text(\"plain\").font(.caption).foregroundStyle(.secondary) }\n}"
     }
    }
+  },
+  {
+   "name": "TextFieldLink",
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {},
+   "variants": [],
+   "doc": "A button that asks for text (watchOS): TextFieldLink(\"Add Note\") — pressing it opens the watch's dictation, keyboard and Scribble; TextFieldLink(prompt: Text(\"Note\")) { Label(…) } takes a label of your own",
+   "own": true,
+   "sample": "TextFieldLink(\"Add Note\")",
+   "variants_sample": null,
+   "platforms": [
+    "watchos"
+   ]
   },
   {
    "name": "TimelineView",
@@ -2112,7 +2392,12 @@
    "doc": "Transparent container",
    "own": true,
    "sample": "TimelineView() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "TimelineView {\n  Text(\"00:42.18\").font(.title2)\n}"
+    }
+   }
   },
   {
    "name": "TipView",
@@ -2128,7 +2413,12 @@
    "doc": "TipKit tip: TipView(\"Favorites\", message: \"Tap the star…\")",
    "own": true,
    "sample": "TipView(\"Title\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "TipView(\"Turn the Crown\", message: \"It sets the length.\").frame(width: 184)"
+    }
+   }
   },
   {
    "name": "Toggle",
@@ -2162,6 +2452,10 @@
     "macos": {
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Wi-Fi\", isOn: true).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Wi-Fi\", isOn: true).variant(\"switch\"); Text(\"switch\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Wi-Fi\", isOn: true).variant(\"button\"); Text(\"button\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Wi-Fi\", isOn: true).variant(\"checkbox\"); Text(\"checkbox\").font(.caption).foregroundStyle(.secondary) }\n}"
     },
+    "watchos": {
+     "sample": "Toggle(\"Auto Pause\", isOn: true).frame(width: 184)",
+     "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Auto Pause\", isOn: true).frame(width: 184).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Auto Pause\", isOn: true).frame(width: 184).variant(\"switch\"); Text(\"switch\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Auto Pause\", isOn: true).frame(width: 184).variant(\"button\"); Text(\"button\").font(.caption).foregroundStyle(.secondary) }\n}"
+    },
     "tvos": {
      "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Wi-Fi\", isOn: true).variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { Toggle(\"Wi-Fi\", isOn: true).variant(\"switch\"); Text(\"switch\").font(.caption).foregroundStyle(.secondary) }\n}"
     }
@@ -2176,7 +2470,12 @@
    "doc": "Not SwiftUI: an inline bar of controls",
    "own": true,
    "sample": "Toolbar() { Button(\"Save\"); Button(\"Share\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "NavigationStack {\n  List { Text(\"Today\"); Text(\"This Week\") }\n  .toolbar {\n    ToolbarItem(placement: .topBarLeading) { Button(\"Filter\", systemImage: \"ellipsis\").labelStyle(.iconOnly) }\n  }\n}.frame(width: 184, height: 190)"
+    }
+   }
   },
   {
    "name": "ToolbarItem",
@@ -2187,7 +2486,12 @@
    "doc": "ToolbarItem(placement: .topBarTrailing|.topBarLeading|.principal|.bottomBar) { … }",
    "own": true,
    "sample": "ToolbarItem() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "NavigationStack {\n  Text(\"12 lengths\")\n  .toolbar {\n    ToolbarItem(placement: .topBarLeading) { Button(\"Add\", systemImage: \"plus\").labelStyle(.iconOnly) }\n  }\n}.frame(width: 184, height: 120)"
+    }
+   }
   },
   {
    "name": "ToolbarItemGroup",
@@ -2198,7 +2502,12 @@
    "doc": "ToolbarItemGroup(placement: .bottomBar) { … }",
    "own": true,
    "sample": "ToolbarItemGroup() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "NavigationStack {\n  Text(\"12 lengths\")\n  .toolbar {\n    ToolbarItemGroup(placement: .bottomBar) {\n      Button(\"Less\", systemImage: \"minus\").labelStyle(.iconOnly)\n      Button(\"More\", systemImage: \"plus\").labelStyle(.iconOnly)\n    }\n  }\n}.frame(width: 184, height: 120)"
+    }
+   }
   },
   {
    "name": "ToolbarSpacer",
@@ -2242,7 +2551,12 @@
    "doc": "",
    "own": true,
    "sample": "UnevenRoundedRectangle().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "UnevenRoundedRectangle().frame(width: 96, height: 60)"
+    }
+   }
   },
   {
    "name": "UtilityWindow",
@@ -2287,7 +2601,12 @@
    "doc": "AVKit video placeholder with play button",
    "own": true,
    "sample": "VideoPlayer(\"Label\").frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "VideoPlayer(\"Stroke clip\").frame(width: 176, height: 99)"
+    }
+   }
   },
   {
    "name": "ViewThatFits",
@@ -2298,7 +2617,12 @@
    "doc": "Renders all candidates; keep one child",
    "own": true,
    "sample": "ViewThatFits() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "ViewThatFits {\n  Text(\"Twelve lengths of 25 m\")\n}"
+    }
+   }
   },
   {
    "name": "VolumeView",
@@ -2317,6 +2641,27 @@
    ]
   },
   {
+   "name": "WKNotificationScene",
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "longLook"
+   },
+   "variants": [
+    "longLook",
+    "shortLook"
+   ],
+   "doc": "A notification on the watch: .longLook (default), the app's icon over a platter with the time, the title, the text and the app's own content, then its Buttons and the Dismiss button the system adds; .variant(.shortLook), the icon large with the title and the text: WKNotificationScene(\"High Water\", body: \"…\", systemImage: \"bell.fill\") { Button(\"Snooze\") }",
+   "own": true,
+   "sample": "WKNotificationScene(\"High Water\", body: \"Slack at 10:40 at Pier 4.\", systemImage: \"bell.fill\") {\n  Button(\"Snooze\")\n}",
+   "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { WKNotificationScene(\"High Water\", body: \"Slack at 10:40 at Pier 4.\", systemImage: \"bell.fill\") {\n      Button(\"Snooze\")\n    }.variant(\"longLook\"); Text(\"longLook\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { WKNotificationScene(\"High Water\", body: \"Slack at 10:40 at Pier 4.\", systemImage: \"bell.fill\") {\n      Button(\"Snooze\")\n    }.variant(\"shortLook\"); Text(\"shortLook\").font(.caption).foregroundStyle(.secondary) }\n}",
+   "platforms": [
+    "watchos"
+   ]
+  },
+  {
    "name": "WatchFace",
    "role": "card",
    "params": [
@@ -2330,7 +2675,7 @@
    "doc": "An Apple Watch face (watchOS): the time large at the top trailing corner, an inline Complication at the top leading corner, rectangular ones below, circular ones in a row at the bottom and corner ones in the corners; black in both appearances; on the watch, .variant(.infograph) draws an analogue dial instead, its hands at the time, with up to four circular complications on the dial and four in the corners: WatchFace(\"10:09\") { Complication(…)… }",
    "own": true,
    "sample": "WatchFace(\"10:09\") {\n  Complication(\"FRI 23\").variant(.inline)\n  Complication(\"Rowing\") {\n    Text(\"42 min · 6.1 km\")\n  }\n  .variant(.rectangular)\n  Complication(\"UV\") { Text(\"3\") }\n  Complication(\"Steps\") { Image(systemName: \"figure.walk\") }\n  Complication(\"BPM\") { Text(\"64\") }\n}",
-   "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { WatchFace(\"10:09\") {\n      Complication(\"FRI 23\").variant(.inline)\n      Complication(\"Rowing\") {\n        Text(\"42 min · 6.1 km\")\n      }\n      .variant(.rectangular)\n      Complication(\"UV\") { Text(\"3\") }\n      Complication(\"Steps\") { Image(systemName: \"figure.walk\") }\n      Complication(\"BPM\") { Text(\"64\") }\n    }.variant(\"modular\"); Text(\"modular\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { WatchFace(\"10:09\") {\n      Complication(\"FRI 23\").variant(.inline)\n      Complication(\"Rowing\") {\n        Text(\"42 min · 6.1 km\")\n      }\n      .variant(.rectangular)\n      Complication(\"UV\") { Text(\"3\") }\n      Complication(\"Steps\") { Image(systemName: \"figure.walk\") }\n      Complication(\"BPM\") { Text(\"64\") }\n    }.variant(\"infograph\"); Text(\"infograph\").font(.caption).foregroundStyle(.secondary) }\n}",
+   "variants_sample": "VStack(alignment: .leading, spacing: 12) {\n  VStack(alignment: .leading, spacing: 4) { WatchFace(\"10:09\") {\n      Complication(\"FRI 23\").variant(.inline)\n      Complication(\"Rowing\") {\n        Text(\"42 min · 6.1 km\")\n      }\n      .variant(.rectangular)\n      Complication(\"UV\") { Text(\"3\") }\n      Complication(\"Steps\") { Image(systemName: \"figure.walk\") }\n      Complication(\"BPM\") { Text(\"64\") }\n    }.variant(\"modular\"); Text(\"modular\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { WatchFace(\"10:09\") {\n      Complication(\"FRI 23\").variant(.inline)\n      Complication(\"Rowing\") {\n        Text(\"42 min · 6.1 km\")\n      }\n      .variant(.rectangular)\n      Complication(\"UV\") { Text(\"3\") }\n      Complication(\"Steps\") { Image(systemName: \"figure.walk\") }\n      Complication(\"BPM\") { Text(\"64\") }\n    }.variant(\"infograph\"); Text(\"infograph\").font(.caption).foregroundStyle(.secondary) }\n}",
    "platforms": [
     "watchos"
    ]
@@ -2383,7 +2728,12 @@
    "doc": "Scene wrapper, accepted so App code pastes",
    "own": true,
    "sample": "WindowGroup() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "WindowGroup {\n  Text(\"Swim Log\")\n}"
+    }
+   }
   },
   {
    "name": "WindowToolbar",
@@ -2428,7 +2778,13 @@
    "doc": "",
    "own": false,
    "sample": "AppBar(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platforms": [
+    "ios",
+    "macos",
+    "visionos",
+    "tvos"
+   ]
   },
   {
    "name": "AreaChart",
@@ -2441,7 +2797,12 @@
    "doc": "",
    "own": false,
    "sample": "AreaChart(values: [12, 18, 15, 24, 21, 30], labels: [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"], title: \"Active users\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "AreaChart(values: [12, 18, 15, 24, 21], labels: [\"M\", \"T\", \"W\", \"T\", \"F\"]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Avatar",
@@ -2485,7 +2846,13 @@
    "doc": "",
    "own": false,
    "sample": "Banner(\"Title\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platforms": [
+    "ios",
+    "macos",
+    "visionos",
+    "tvos"
+   ]
   },
   {
    "name": "BarChart",
@@ -2498,7 +2865,12 @@
    "doc": "",
    "own": false,
    "sample": "BarChart(values: [42, 58, 35, 64], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"], title: \"Orders\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "BarChart(values: [42, 58, 35, 64], labels: [\"M\", \"T\", \"W\", \"T\"]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Board",
@@ -2561,7 +2933,13 @@
    "doc": "",
    "own": false,
    "sample": "BubbleChart(points: [[1, 3, 4], [2, 6, 9], [4, 4, 2], [5, 8, 6], [6, 5, 3]], xLabel: \"Price\", yLabel: \"Rating\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platforms": [
+    "ios",
+    "macos",
+    "visionos",
+    "tvos"
+   ]
   },
   {
    "name": "Calendar",
@@ -2591,7 +2969,12 @@
    "doc": "a numbered annotation; place with .position(x:y:)",
    "own": false,
    "sample": "Callout(1, \"Text\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Callout(1, \"Turn the Crown\")"
+    }
+   }
   },
   {
    "name": "CandlestickChart",
@@ -2604,7 +2987,13 @@
    "doc": "",
    "own": false,
    "sample": "CandlestickChart(points: [[20, 26, 18, 24], [24, 28, 22, 23], [23, 25, 19, 21], [21, 27, 20, 26], [26, 30, 25, 29]], labels: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platforms": [
+    "ios",
+    "macos",
+    "visionos",
+    "tvos"
+   ]
   },
   {
    "name": "Capsule",
@@ -2617,7 +3006,12 @@
    "doc": "",
    "own": false,
    "sample": "Capsule().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Capsule().frame(width: 96, height: 60)"
+    }
+   }
   },
   {
    "name": "Checkbox",
@@ -2646,7 +3040,12 @@
    "doc": "",
    "own": false,
    "sample": "Chip(\"Label\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Chip(\"25 m\")"
+    }
+   }
   },
   {
    "name": "Circle",
@@ -2659,7 +3058,12 @@
    "doc": "",
    "own": false,
    "sample": "Circle().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Circle().frame(width: 60, height: 60)"
+    }
+   }
   },
   {
    "name": "CodeBlock",
@@ -2710,7 +3114,12 @@
    "doc": "",
    "own": false,
    "sample": "Color(.blue).frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Color(.blue).frame(width: 96, height: 60)"
+    }
+   }
   },
   {
    "name": "ColorSwatches",
@@ -2739,7 +3148,12 @@
    "doc": "",
    "own": false,
    "sample": "ComboChart(values: [[40, 52, 48, 61], [45, 50, 55, 60]], labels: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"], seriesNames: [\"Revenue\", \"Target\"])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "ComboChart(values: [[40, 52, 48, 61], [45, 50, 55, 60]], labels: [\"M\", \"T\", \"W\", \"T\"]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Comment",
@@ -2758,7 +3172,6 @@
    "platforms": [
     "ios",
     "macos",
-    "watchos",
     "visionos"
    ]
   },
@@ -2773,7 +3186,13 @@
    "doc": "",
    "own": false,
    "sample": "Dialog(\"Rename file\", message: \"Enter a new name for the report.\", actions: { Button(\"Cancel\"); Button(\"Rename\") }) { TextField(\"Name\", text: \"Quarterly report\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platforms": [
+    "ios",
+    "macos",
+    "visionos",
+    "tvos"
+   ]
   },
   {
    "name": "Divider",
@@ -2784,7 +3203,12 @@
    "doc": "",
    "own": false,
    "sample": "Divider()",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "VStack {\n  Text(\"Out 300 m\")\n  Divider()\n  Text(\"Back 300 m\")\n}.frame(width: 140)"
+    }
+   }
   },
   {
    "name": "DonutChart",
@@ -2797,7 +3221,12 @@
    "doc": "",
    "own": false,
    "sample": "DonutChart(values: [45, 30, 25], labels: [\"Direct\", \"Search\", \"Social\"])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "DonutChart(values: [45, 30, 25], labels: [\"Crawl\", \"Breast\", \"Back\"]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Dropzone",
@@ -2828,7 +3257,12 @@
    "doc": "",
    "own": false,
    "sample": "Ellipse().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Ellipse().frame(width: 96, height: 60)"
+    }
+   }
   },
   {
    "name": "EmptyState",
@@ -2841,7 +3275,12 @@
    "doc": "title, systemImage:, description: { actions }",
    "own": false,
    "sample": "EmptyState(\"Title\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "EmptyState(\"No Swims\", systemImage: \"calendar\").frame(width: 184)"
+    }
+   }
   },
   {
    "name": "FloatingActionButton",
@@ -2857,7 +3296,6 @@
    "variants_sample": null,
    "platforms": [
     "ios",
-    "watchos",
     "visionos",
     "tvos"
    ]
@@ -2873,7 +3311,13 @@
    "doc": "",
    "own": false,
    "sample": "FunnelChart(values: [1200, 640, 310, 120], labels: [\"Visits\", \"Sign-ups\", \"Trials\", \"Purchases\"])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platforms": [
+    "ios",
+    "macos",
+    "visionos",
+    "tvos"
+   ]
   },
   {
    "name": "Gantt",
@@ -2908,7 +3352,12 @@
     "macos",
     "watchos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "watchos": {
+     "sample": "GaugeChart(value: 72, unit: \"%\").frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Grid",
@@ -2919,7 +3368,12 @@
    "doc": "Grid of GridRow children, or columns: n",
    "own": false,
    "sample": "Grid() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Grid {\n  GridRow { Text(\"Out\"); Text(\"300 m\") }\n  GridRow { Text(\"Back\"); Text(\"280 m\") }\n}"
+    }
+   }
   },
   {
    "name": "GridRow",
@@ -2930,7 +3384,12 @@
    "doc": "",
    "own": false,
    "sample": "GridRow() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Grid {\n  GridRow { Text(\"Out\"); Text(\"300 m\") }\n}"
+    }
+   }
   },
   {
    "name": "Group",
@@ -2941,7 +3400,12 @@
    "doc": "",
    "own": false,
    "sample": "Group() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Group {\n  Text(\"12 lengths\")\n  Text(\"300 m\")\n}"
+    }
+   }
   },
   {
    "name": "HStack",
@@ -2952,7 +3416,12 @@
    "doc": "Horizontal stack. spacing:, alignment: .top|.center|.bottom",
    "own": false,
    "sample": "HStack() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "HStack {\n  Image(systemName: \"heart.fill\").foregroundStyle(.red)\n  Text(\"128 BPM\")\n}"
+    }
+   }
   },
   {
    "name": "Heatmap",
@@ -2965,7 +3434,12 @@
    "doc": "",
    "own": false,
    "sample": "Heatmap(matrix: [[1, 4, 2, 5, 3], [3, 6, 4, 2, 5], [5, 2, 7, 3, 1]], labels: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], yLabels: [\"Morning\", \"Noon\", \"Evening\"])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Heatmap(matrix: [[1, 4, 2, 5], [3, 6, 4, 2]], labels: [\"M\", \"T\", \"W\", \"T\"], yLabels: [\"AM\", \"PM\"]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Histogram",
@@ -2978,7 +3452,12 @@
    "doc": "",
    "own": false,
    "sample": "Histogram(values: [2, 6, 11, 14, 9, 4], labels: [\"0\", \"10\", \"20\", \"30\", \"40\", \"50\"], xLabel: \"Minutes\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Histogram(values: [2, 6, 11, 14, 9, 4], labels: [\"0\", \"10\", \"20\", \"30\", \"40\", \"50\"]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Icon",
@@ -3006,7 +3485,12 @@
    "doc": "",
    "own": false,
    "sample": "IconButton(\"star\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "IconButton(\"plus\")"
+    }
+   }
   },
   {
    "name": "KanbanCard",
@@ -3053,7 +3537,12 @@
    "doc": "",
    "own": false,
    "sample": "LazyHGrid() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "LazyHGrid {\n  Text(\"25 m\")\n  Text(\"50 m\")\n}"
+    }
+   }
   },
   {
    "name": "LazyHStack",
@@ -3064,7 +3553,12 @@
    "doc": "",
    "own": false,
    "sample": "LazyHStack() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "LazyHStack {\n  Text(\"Length 12\")\n  Text(\"0:31\")\n}"
+    }
+   }
   },
   {
    "name": "LazyVGrid",
@@ -3075,7 +3569,12 @@
    "doc": "columns: [GridItem(.flexible()), …] or a count",
    "own": false,
    "sample": "LazyVGrid() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "LazyVGrid(columns: 2) {\n  Button(\"25 m\")\n  Button(\"50 m\")\n}.frame(width: 184)"
+    }
+   }
   },
   {
    "name": "LazyVStack",
@@ -3086,7 +3585,12 @@
    "doc": "",
    "own": false,
    "sample": "LazyVStack() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "LazyVStack {\n  Text(\"Length 12 · 0:31\")\n  Text(\"Length 13 · 0:32\")\n}"
+    }
+   }
   },
   {
    "name": "LineChart",
@@ -3099,7 +3603,12 @@
    "doc": "",
    "own": false,
    "sample": "LineChart(values: [18, 22, 19, 27, 25, 31], labels: [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"], title: \"Revenue\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "LineChart(values: [18, 22, 19, 27, 25], labels: [\"M\", \"T\", \"W\", \"T\", \"F\"]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "ListItem",
@@ -3112,7 +3621,12 @@
    "doc": "",
    "own": false,
    "sample": "ListItem(\"Title\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "List {\n  ListItem(\"Harbour Walk\", subtitle: \"3.2 km\")\n}.frame(width: 184)"
+    }
+   }
   },
   {
    "name": "MenuItem",
@@ -3150,7 +3664,12 @@
     "macos",
     "watchos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "watchos": {
+     "sample": "VStack(alignment: .leading) {\n  MessageBubble(\"Back by six.\", author: \"Ana Lima\", time: \"17:20\")\n}.frame(width: 184)"
+    }
+   }
   },
   {
    "name": "NavItem",
@@ -3182,7 +3701,6 @@
    "variants_sample": null,
    "platforms": [
     "ios",
-    "watchos",
     "visionos",
     "tvos"
    ]
@@ -3198,7 +3716,12 @@
    "doc": "",
    "own": false,
    "sample": "PieChart(values: [55, 25, 20], labels: [\"Desktop\", \"Mobile\", \"Tablet\"])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "PieChart(values: [55, 25, 20], labels: [\"Crawl\", \"Breast\", \"Back\"]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Placeholder",
@@ -3211,7 +3734,12 @@
    "doc": "A labelled box for maps, charts, media",
    "own": false,
    "sample": "Placeholder(\"Label\").frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Placeholder(\"Route\").frame(width: 160, height: 96)"
+    }
+   }
   },
   {
    "name": "Pointer",
@@ -3242,7 +3770,13 @@
    "doc": "",
    "own": false,
    "sample": "RadarChart(values: [4, 3, 5, 2, 4], labels: [\"Speed\", \"Power\", \"Range\", \"Cost\", \"Comfort\"])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platforms": [
+    "ios",
+    "macos",
+    "visionos",
+    "tvos"
+   ]
   },
   {
    "name": "RadioButton",
@@ -3305,7 +3839,12 @@
    "doc": "",
    "own": false,
    "sample": "Rectangle().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Rectangle().frame(width: 96, height: 60)"
+    }
+   }
   },
   {
    "name": "RoundedRectangle",
@@ -3318,7 +3857,12 @@
    "doc": "",
    "own": false,
    "sample": "RoundedRectangle().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "RoundedRectangle().frame(width: 96, height: 60)"
+    }
+   }
   },
   {
    "name": "ScatterChart",
@@ -3331,7 +3875,12 @@
    "doc": "",
    "own": false,
    "sample": "ScatterChart(points: [[1, 3], [2, 5], [3, 4], [4, 7], [5, 6], [6, 9], [7, 8]], xLabel: \"Hours\", yLabel: \"Score\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "ScatterChart(points: [[1, 3], [2, 5], [3, 4], [4, 7], [5, 6], [6, 9]]).frame(width: 184, height: 110)"
+    }
+   }
   },
   {
    "name": "Schedule",
@@ -3362,7 +3911,12 @@
    "doc": "",
    "own": false,
    "sample": "SearchField(\"Placeholder\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "SearchField(\"Search\").frame(width: 184)"
+    }
+   }
   },
   {
    "name": "SegmentedControl",
@@ -3426,7 +3980,12 @@
    "doc": "lines:, avatar:, image:, shape: .circle|.rectangle|.text",
    "own": false,
    "sample": "Skeleton().frame(width: 160, height: 96)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Skeleton().frame(width: 140, height: 20)"
+    }
+   }
   },
   {
    "name": "Spacer",
@@ -3437,7 +3996,12 @@
    "doc": "",
    "own": false,
    "sample": "Spacer()",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "HStack {\n  Text(\"Out\")\n  Spacer()\n  Text(\"300 m\")\n}.frame(width: 184)"
+    }
+   }
   },
   {
    "name": "Sparkline",
@@ -3452,7 +4016,12 @@
    "doc": "",
    "own": false,
    "sample": "Sparkline([3, 5, 4, 6, 5, 8, 7, 9])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Sparkline([3, 5, 4, 6, 5, 8, 7, 9]).frame(width: 160, height: 40)"
+    }
+   }
   },
   {
    "name": "Spreadsheet",
@@ -3482,7 +4051,12 @@
    "doc": "Stat(\"Revenue\", \"$48k\", change: \"+12%\", trend: [..], systemImage:)",
    "own": false,
    "sample": "Stat(\"Label\", 60)",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Stat(\"Lengths\", 12)"
+    }
+   }
   },
   {
    "name": "Steps",
@@ -3531,7 +4105,13 @@
    "doc": "",
    "own": false,
    "sample": "Tabs([\"One\", \"Two\", \"Three\"]) { Text(\"First tab\").tabItem { Text(\"One\") }; Text(\"Second tab\").tabItem { Text(\"Two\") } }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platforms": [
+    "ios",
+    "macos",
+    "visionos",
+    "tvos"
+   ]
   },
   {
    "name": "Tag",
@@ -3544,7 +4124,12 @@
    "doc": "",
    "own": false,
    "sample": "Tag(\"Label\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Tag(\"Pool\")"
+    }
+   }
   },
   {
    "name": "Terminal",
@@ -3573,7 +4158,12 @@
    "doc": "",
    "own": false,
    "sample": "Timeline() { TimelineItem(\"Created\"); TimelineItem(\"Shipped\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Timeline {\n  TimelineItem(\"Start\")\n  TimelineItem(\"Turn\")\n}"
+    }
+   }
   },
   {
    "name": "TimelineItem",
@@ -3586,7 +4176,12 @@
    "doc": "title, time:, description:, systemImage:, status:",
    "own": false,
    "sample": "TimelineItem(\"Title\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "Timeline {\n  TimelineItem(\"Start\")\n}"
+    }
+   }
   },
   {
    "name": "Toast",
@@ -3599,7 +4194,13 @@
    "doc": "",
    "own": false,
    "sample": "Toast(\"Message sent\", description: \"Your reply reached 3 people.\", action: \"Undo\", systemImage: \"checkmark.circle\")",
-   "variants_sample": null
+   "variants_sample": null,
+   "platforms": [
+    "ios",
+    "macos",
+    "visionos",
+    "tvos"
+   ]
   },
   {
    "name": "Tooltip",
@@ -3663,7 +4264,13 @@
    "doc": "",
    "own": false,
    "sample": "Treemap(values: [48, 26, 14, 8, 4], labels: [\"Photos\", \"Video\", \"Mail\", \"Apps\", \"Other\"])",
-   "variants_sample": null
+   "variants_sample": null,
+   "platforms": [
+    "ios",
+    "macos",
+    "visionos",
+    "tvos"
+   ]
   },
   {
    "name": "VStack",
@@ -3674,7 +4281,12 @@
    "doc": "Vertical stack. spacing:, alignment: .leading|.center|.trailing",
    "own": false,
    "sample": "VStack() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "VStack {\n  Text(\"Pace\").foregroundStyle(.secondary)\n  Text(\"2:05\").font(.title)\n}"
+    }
+   }
   },
   {
    "name": "Whiteboard",
@@ -3703,7 +4315,12 @@
    "doc": "Overlapping layers. alignment:",
    "own": false,
    "sample": "ZStack() { Text(\"Content\"); Button(\"Action\") }",
-   "variants_sample": null
+   "variants_sample": null,
+   "platform_samples": {
+    "watchos": {
+     "sample": "ZStack {\n  Circle().fill(.green).frame(width: 60, height: 60)\n  Text(\"12\").foregroundStyle(.black)\n}"
+    }
+   }
   }
  ]
 }

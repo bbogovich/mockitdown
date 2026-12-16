@@ -6,7 +6,7 @@
 
 **Device forms:** `phone` (393 × 852, none chrome), `phone-landscape` (852 × 393, none chrome), `tablet` (1180 × 820, macos chrome), `tablet-portrait` (820 × 1180, macos chrome), `desktop` (1280 × 800, macos chrome), `wide` (1440 × 900, macos chrome), `fit`
 
-31 own elements, plus 212 core elements in this pack's style.
+31 own elements, plus 215 core elements in this pack's style.
 Each entry shows the element rendered with sample arguments (and, for the pack's own
 elements, each of its variants), the role it maps onto, its positional arguments, its
 defaults and variants.
@@ -1991,9 +1991,9 @@ Link("Label")
 
 ### `List`
 
-List { Section("…") { … } } — inset-grouped by default; .listStyle(.plain\|.sidebar\|.grouped)
+List { Section("…") { … } } — inset-grouped by default; .listStyle(.plain\|.sidebar\|.grouped), on the watch also .carousel and .elliptical
 
-<p class="ref-props">role <code>list</code> · defaults <code>variant: &quot;insetGrouped&quot;</code> · variants <code>automatic</code>, <code>insetGrouped</code>, <code>grouped</code>, <code>inset</code>, <code>plain</code>, <code>sidebar</code>, <code>bordered</code></p>
+<p class="ref-props">role <code>list</code> · defaults <code>variant: &quot;insetGrouped&quot;</code> · variants <code>automatic</code>, <code>insetGrouped</code>, <code>grouped</code>, <code>inset</code>, <code>plain</code>, <code>sidebar</code>, <code>bordered</code>, <code>carousel</code>, <code>elliptical</code></p>
 
 ```mockitdown pack="catalyst" device="fit" source="true"
 List(selection: "Inbox") {
@@ -2224,6 +2224,20 @@ Deprecated alias of NavigationStack
 
 ```mockitdown pack="catalyst" device="fit" source="true"
 NavigationView() { Text("Content"); Button("Action") }
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `NowPlayingView`
+
+The system's Now Playing interface (WatchKit), which fills the display by itself: NowPlayingView("Low Tide", artist: "Harbour Lights", isPlaying: true, progress: 0.4) — what plays, the keys back, play or pause and forward with the progress around the middle one, the output and more; without a title, Not Playing. The app gives it no content: the values only fill the mockup
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
+
+```mockitdown pack="catalyst" device="fit" source="true"
+NowPlayingView("Low Tide", artist: "Harbour Lights", isPlaying: true, progress: 0.4)
 ```
 
 </div>
@@ -3155,6 +3169,20 @@ TextField("Placeholder")
 
 </div>
 
+<div class="ref-card" markdown>
+
+### `TextFieldLink`
+
+A button that asks for text (watchOS): TextFieldLink("Add Note") — pressing it opens the watch's dictation, keyboard and Scribble; TextFieldLink(prompt: Text("Note")) { Label(…) } takes a label of your own
+
+<p class="ref-props">role <code>button</code> · arguments <code>label</code></p>
+
+```mockitdown pack="catalyst" device="fit" source="true"
+TextFieldLink("Add Note")
+```
+
+</div>
+
 <div class="ref-card ref-card--wide" markdown>
 
 ### `Timeline`
@@ -3461,6 +3489,22 @@ A visionOS volume, drawn as a framed placeholder: a glass box on its baseplate h
 ```mockitdown pack="catalyst" device="fit" source="true"
 VolumeView("Globe") {
   Image(systemName: "globe.americas.fill")
+}
+```
+
+</div>
+
+<div class="ref-card" markdown>
+
+### `WKNotificationScene`
+
+A notification on the watch: .longLook (default), the app's icon over a platter with the time, the title, the text and the app's own content, then its Buttons and the Dismiss button the system adds; .variant(.shortLook), the icon large with the title and the text: WKNotificationScene("High Water", body: "…", systemImage: "bell.fill") { Button("Snooze") }
+
+<p class="ref-props">role <code>card</code> · arguments <code>title</code> · defaults <code>variant: &quot;longLook&quot;</code> · variants <code>longLook</code>, <code>shortLook</code></p>
+
+```mockitdown pack="catalyst" device="fit" source="true"
+WKNotificationScene("High Water", body: "Slack at 10:40 at Pier 4.", systemImage: "bell.fill") {
+  Button("Snooze")
 }
 ```
 

@@ -1,0 +1,6 @@
+// The Now Playing screen on Apple Watch (watchOS 26), the system's own view in an audio or a workout app: what plays,
+// the transport keys with the progress around the middle one, the output and more. It fills the display by itself:
+// an app puts nothing beside it.
+import SwiftUI
+
+NowPlayingView("Low Tide", artist: "Harbour Lights", isPlaying: true, progress: 0.4)
