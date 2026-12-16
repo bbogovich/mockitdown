@@ -24,8 +24,10 @@ mockitdown/                    (main branch)
     tools/                     gen_reference.py, gen_catalogue.py, gen_role_catalogue.py, gen_conformance.py with its
                                conformance_cases/ (one module per topic), sync_shared.py, snapshot.py,
                                gen_slds_icons.py, gen_fluent_web_icons.py, gen_ionic_icons.py, gen_lucide_icons.py,
-                               gen_tabler_icons.py (the icon generators), pack_colours.py, pack_groups.py (the listed
-                               packs by group), PACK-BRIEF.md (the brief a new pack's author reads)
+                               gen_tabler_icons.py (the icon generators, A-TOOLS-1), icon_partial.py (what they share:
+                               the data: URI, the SHA-256 check, the header and rules, --import, the command line),
+                               pack_colours.py, pack_groups.py (the listed packs by group), PACK-BRIEF.md (the brief a
+                               new pack's author reads)
     examples/site/             the example site (Zensical), also the end-to-end fixture
   typescript/                  the TypeScript variant (npm `mockitdown`), see TypeScript core
     package.json, package-lock.json, tsconfig.json, tsconfig.test.json

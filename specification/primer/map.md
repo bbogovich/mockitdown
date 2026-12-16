@@ -20,7 +20,7 @@ A-REPO-1 | architecture | active | 0.11.0 r2 | ARCH.3 | Shared asset tree
 A-STYLE-1 | architecture | active | 0.2.0 r0 | ARCH.2 | Stylesheet assembly
 A-SYN-1 | architecture | active | 0.2.0 r0 | ARCH.1 | Lexer
 A-SYN-2 | architecture | active | 0.2.0 r0 | ARCH.1 | Parser and syntax tree
-A-TOOLS-1 | architecture | active | 0.25.3 r1 | ARCH.3 | Generation and check tools
+A-TOOLS-1 | architecture | active | 0.26.10 r2 | ARCH.3 | Generation and check tools
 A-WEB-1 | architecture | active | 0.10.5 r4 | ARCH.3 | TypeScript core
 A-WEB-2 | architecture | active | 0.6.6 r2 | ARCH.3 | Mockup element
 A-WEB-3 | architecture | active | 0.14.1 r1 | ARCH.3 | Development server and test pages

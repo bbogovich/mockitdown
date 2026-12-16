@@ -34,6 +34,13 @@ A checkout is also checked for generated files that went stale; each of these ex
 ../.venv/bin/python tools/gen_fluent_web_icons.py --check      # likewise gen_ionic_icons, gen_lucide_icons, gen_tabler_icons
 ```
 
+The five icon generators (A-TOOLS-1) are thin: each keeps its package record, attribution, name tables, the file naming
+of a drawing and its partial's selectors, and `tools/icon_partial.py` holds the rest (`data_uri`, the SHA-256 check
+against `SOURCES.json`, the header and rules of the partial, the copy of an unpacked package for `--import`, and the
+`--check` / write command line). A generator puts its own folder on `sys.path` before importing it, so that it runs as
+`python tools/gen_x_icons.py` and loads by path in the tests alike. A change to the percent-encoding or to the check is
+made there once; ionic alone also hides `px` from the scaling (`data_uri(svg, fold_px=True)`).
+
 The TypeScript variant (Node ≥ 22) is built and tested in `typescript/` (see
 [Web development](architecture/web-dev.md)); `npm test` builds first, and its browser tests need
 Playwright's Chromium (`npx playwright install chromium`, once):
