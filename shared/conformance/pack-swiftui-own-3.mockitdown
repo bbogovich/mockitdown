@@ -1,8 +1,12 @@
 // swiftui own elements: DatePicker, Desktop, DesktopIcon, DisclosureGroup, DisclosureTableRow, Dock, DockItem, DockSeparator, EditButton, EmptyView, FileIcon, Form
 VStack(alignment: .leading, spacing: 12) {
   DatePicker("Starts", selection: "2026-11-23")
-  Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+  Desktop {
   DesktopIcon("Field Drive", systemImage: "apple.external.disk")
+}.frame(width: 200, height: 120)
+  Desktop {
+  DesktopIcon("Field Drive", systemImage: "apple.external.disk")
+}.frame(width: 160, height: 110)
   DisclosureGroup("Title") { Text("Content"); Button("Action") }
   Table(columns: ["Name", "Kind"]) {
   DisclosureTableRow(["Surveys", "Folder"], isExpanded: true) {
@@ -12,9 +16,18 @@ VStack(alignment: .leading, spacing: 12) {
   DisclosureTableRow(["Photos", "Folder"], isExpanded: false) { TableRow { Text("Pier"); Text("Image") } }
   TableRow { Text("Read me"); Text("Plain text") }
 }
-  Dock() { Text("Content"); Button("Action") }
+  Dock {
+  DockItem("Finder", systemImage: "apple.finder").running()
+  DockItem("Mail", systemImage: "apple.mail").running()
+  DockSeparator()
+  DockItem("Trash", systemImage: "apple.trash")
+}
+  DockItem("Finder", systemImage: "apple.finder").running()
+  Dock {
   DockItem("Finder", systemImage: "apple.finder").running()
   DockSeparator()
+  DockItem("Trash", systemImage: "apple.trash")
+}
   EditButton()
   EmptyView() { Text("Content"); Button("Action") }
   FileIcon("Field Notes", systemImage: "apple.folder")

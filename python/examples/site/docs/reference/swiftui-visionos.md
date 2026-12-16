@@ -361,7 +361,7 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `DatePicker`
 
-DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar
+DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar, on a Mac a small month beside a clock
 
 <p class="ref-props">role <code>datepicker</code> · arguments <code>label</code> · defaults <code>variant: &quot;automatic&quot;</code> · variants <code>automatic</code>, <code>compact</code>, <code>graphical</code>, <code>wheel</code></p>
 
@@ -523,7 +523,7 @@ GeometryReader() { Text("Content"); Button("Action") }
 
 ### `GroupBox`
 
-GroupBox("Activity") { … } — rounded secondary-background box
+GroupBox("Activity") { … } — rounded secondary-background box; on a Mac the label stands above the box
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
@@ -1079,7 +1079,7 @@ Sheet("New event", actions: { Button("Cancel"); Button("Add") }) {
 
 ### `SignInWithAppleButton`
 
-AuthenticationServices button — black capsule (white in dark)
+AuthenticationServices button — black capsule (white in dark); on a Mac a black button 30 points high
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Sign in with Apple&quot;</code>, <code>variant: &quot;signInWithApple&quot;</code></p>
 

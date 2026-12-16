@@ -185,11 +185,15 @@
     "Calendar"
    ],
    "parts": [
+    "clock",
     "day",
     "grid",
     "header",
+    "hour",
     "label",
+    "month",
     "nav",
+    "period",
     "title",
     "title-chevron",
     "weekday"

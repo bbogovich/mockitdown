@@ -160,8 +160,9 @@
 .mkd-scope :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row::after { display: none; }
 .mkd-scope :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > :is(.mkd-field, .mkd-stepper) { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; gap: 0 8px; min-width: 0; }
 .mkd-scope :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > * > :is(.mkd-field__label, .mkd-stepper__label) { display: block; grid-column: 1; justify-self: end; font-size: var(--mkd-fs-body); color: var(--mkd-fg); }
-.mkd-scope :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > * > :is(.mkd-field__label, .mkd-stepper__label)::after { content: ":"; }
-.mkd-scope :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > .mkd-textfield[aria-label]::before { content: attr(aria-label) ":"; grid-column: 1; justify-self: end; }
+.mkd-scope .mkd-frame:not([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="columns"] .mkd-form__row > * > :is(.mkd-field__label, .mkd-stepper__label)::after { content: ":"; }
+.mkd-scope :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > .mkd-textfield[aria-label]::before { content: attr(aria-label); grid-column: 1; justify-self: end; }
+.mkd-scope .mkd-frame:not([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="columns"] .mkd-form__row > .mkd-textfield[aria-label]::before { content: attr(aria-label) ":"; }
 .mkd-scope :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > * > :is(.mkd-field__control, .mkd-field__helper) { grid-column: 2; justify-self: start; max-width: 100%; }
 .mkd-scope :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > .mkd-textfield .mkd-field__control { min-width: min(200px, 100%); min-height: 26px; padding: 0 7px; border-radius: 6px; background: var(--mkd-field-bg); box-shadow: inset 0 0 0 1px var(--mkd-field-border); }
 .mkd-scope :is(.mkd-form[data-variant="columns"], .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="automatic"]) .mkd-form__row > .mkd-select .mkd-field__control { min-height: 26px; padding: 0 6px 0 10px; gap: 6px; border-radius: 6px; background: var(--mkd-mac-control); color: var(--mkd-fg); box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1); }
@@ -278,7 +279,7 @@
 /* .radioGroup (macOS): the label leading, radio buttons stacked beside it */
 .mkd-scope .mkd-radiogroup[data-variant="radioGroup"] { flex-direction: row; align-items: flex-start; gap: 10px; }
 .mkd-scope .mkd-radiogroup[data-variant="radioGroup"] > .mkd-radiogroup__label { font-size: var(--mkd-fs-body); font-weight: 400; line-height: 22px; }
-.mkd-scope .mkd-radiogroup[data-variant="radioGroup"] > .mkd-radiogroup__label::after { content: ":"; }
+.mkd-scope .mkd-frame:not([data-device="desktop"], [data-device="wide"]) .mkd-radiogroup[data-variant="radioGroup"] > .mkd-radiogroup__label::after { content: ":"; }
 .mkd-scope .mkd-radiogroup[data-variant="radioGroup"] .mkd-radiogroup__items { gap: 6px; }
 .mkd-scope .mkd-radiogroup[data-variant="radioGroup"] .mkd-radio { gap: 7px; min-height: 22px; font-size: var(--mkd-fs-body); }
 /* .palette: the options in a row, the selected one on a highlight */

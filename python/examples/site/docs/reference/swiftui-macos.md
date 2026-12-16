@@ -65,14 +65,20 @@ The Apple menu, the Apple logo at the far left of the menu bar (ADR-16.D1); open
 <p class="ref-props">role <code>menu</code> · defaults <code>caret: False</code>, <code>icon: &quot;apple.logo&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-AppleMenu(open: true) {
-  Button("About This Mac")
-  Divider()
-  Button("System Settings…")
-  Button("App Store…")
-  Divider()
-  Button("Lock Screen")
+Desktop {
+  MenuBar {
+    AppleMenu(open: true) {
+      Button("About This Mac")
+      Divider()
+      Button("System Settings…")
+      Button("App Store…")
+      Divider()
+      Button("Lock Screen")
+    }
+    AppMenu("Finder")
+  }
 }
+.frame(width: 320, height: 190)
 ```
 
 </div>
@@ -86,7 +92,9 @@ The macOS desktop over its wallpaper, drawn in the stylesheet (never the picture
 <p class="ref-props">role <code>canvas</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Desktop() { Text("Content"); Button("Action") }.frame(width: 160, height: 96)
+Desktop {
+  DesktopIcon("Field Drive", systemImage: "apple.external.disk")
+}.frame(width: 200, height: 120)
 ```
 
 </div>
@@ -100,7 +108,9 @@ A disk, folder or file on the desktop: DesktopIcon("Field Drive", systemImage: "
 <p class="ref-props">role <code>label</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-DesktopIcon("Field Drive", systemImage: "apple.external.disk")
+Desktop {
+  DesktopIcon("Field Drive", systemImage: "apple.external.disk")
+}.frame(width: 160, height: 110)
 ```
 
 </div>
@@ -114,7 +124,12 @@ The Dock: DockItem…, a DockSeparator, then folders and the Trash
 <p class="ref-props">role <code>hstack</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Dock() { Text("Content"); Button("Action") }
+Dock {
+  DockItem("Finder", systemImage: "apple.finder").running()
+  DockItem("Mail", systemImage: "apple.mail").running()
+  DockSeparator()
+  DockItem("Trash", systemImage: "apple.trash")
+}
 ```
 
 </div>
@@ -142,7 +157,11 @@ The line between the apps and the folders in the Dock
 <p class="ref-props">role <code>divider</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-DockSeparator()
+Dock {
+  DockItem("Finder", systemImage: "apple.finder").running()
+  DockSeparator()
+  DockItem("Trash", systemImage: "apple.trash")
+}
 ```
 
 </div>
@@ -519,7 +538,9 @@ Type-erased wrapper
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-AnyView() { Text("Content"); Button("Action") }
+AnyView {
+  Label("Harbour wall", systemImage: "mappin")
+}
 ```
 
 </div>
@@ -661,7 +682,7 @@ ColorPicker("Tint", selection: .blue) — label with the rainbow colour well
 <p class="ref-props">role <code>labeled</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-ColorPicker("Label") { Text("Content"); Button("Action") }
+ColorPicker("Accent colour")
 ```
 
 </div>
@@ -675,7 +696,19 @@ CommandGroup(replacing:\|before:\|after: .newItem\|.saveItem\|.pasteboard\|…) 
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-CommandGroup(after: .newItem) { Button("New Folder").keyboardShortcut("n", modifiers: [.shift, .command]) }
+Desktop {
+  MenuBar {
+    MenuBarMenu("File", open: true) {
+      Button("New Note").keyboardShortcut("n")
+      CommandGroup(after: .newItem) {
+        Button("New Folder").keyboardShortcut("n", modifiers: [.shift, .command])
+      }
+    }
+    MenuBarMenu("Edit")
+    MenuBarMenu("View")
+  }
+}
+.frame(width: 320, height: 110)
 ```
 
 </div>
@@ -689,7 +722,18 @@ CommandMenu("Format") { Button("Bold").keyboardShortcut("b"); Divider(); Toggle(
 <p class="ref-props">role <code>menu</code> · arguments <code>label</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-CommandMenu("Format") { Button("Bold").keyboardShortcut("b"); Divider(); Toggle("Show Ruler", isOn: true) }
+Desktop {
+  MenuBar {
+    CommandMenu("Format", open: true) {
+      Button("Bold").keyboardShortcut("b")
+      Divider()
+      Toggle("Show Ruler", isOn: true)
+    }
+    MenuBarMenu("Window")
+    MenuBarMenu("Help")
+  }
+}
+.frame(width: 320, height: 120)
 ```
 
 </div>
@@ -772,7 +816,7 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `DatePicker`
 
-DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar
+DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar, on a Mac a small month beside a clock
 
 <p class="ref-props">role <code>datepicker</code> · arguments <code>label</code> · defaults <code>variant: &quot;automatic&quot;</code> · variants <code>automatic</code>, <code>compact</code>, <code>graphical</code>, <code>field</code>, <code>stepperField</code></p>
 
@@ -832,7 +876,11 @@ Renders nothing
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-EmptyView() { Text("Content"); Button("Action") }
+VStack {
+  Text("Above")
+  EmptyView {}
+  Text("Below")
+}
 ```
 
 </div>
@@ -935,12 +983,15 @@ GlassEffectContainer() { Text("Content"); Button("Action") }
 
 ### `GroupBox`
 
-GroupBox("Activity") { … } — rounded secondary-background box
+GroupBox("Activity") { … } — rounded secondary-background box; on a Mac the label stands above the box
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-GroupBox("Title") { Text("Content"); Button("Action") }
+GroupBox("Tides") {
+  LabeledContent("High water", value: "06:12")
+  LabeledContent("Low water", value: "12:31")
+}
 ```
 
 </div>
@@ -968,7 +1019,10 @@ Inline inspector panel content (prefer the .inspector modifier)
 <p class="ref-props">role <code>card</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Inspector("Title") { Text("Content"); Button("Action") }
+Inspector("Survey") {
+  LabeledContent("Station", value: "Harbour")
+  Toggle("Include in report", isOn: true)
+}.frame(width: 220, height: 160)
 ```
 
 </div>
@@ -996,7 +1050,7 @@ LabeledContent("Version", value: "26.1") — label + secondary value
 <p class="ref-props">role <code>labeled</code> · arguments <code>label</code>, <code>value</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-LabeledContent("Label", "Value") { Text("Content"); Button("Action") }
+LabeledContent("Version", value: "2.1")
 ```
 
 </div>
@@ -1187,7 +1241,12 @@ NavigationStack { … .navigationTitle("Title") .toolbar { … } } · back: "Set
 <p class="ref-props">role <code>navstack</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-NavigationStack() { Text("Content"); Button("Action") }
+NavigationStack {
+  List {
+    Text("Harbour")
+    Text("Estuary")
+  }.navigationTitle("Surveys")
+}.frame(width: 300, height: 180)
 ```
 
 </div>
@@ -1201,7 +1260,12 @@ Deprecated alias of NavigationStack
 <p class="ref-props">role <code>navstack</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-NavigationView() { Text("Content"); Button("Action") }
+NavigationView {
+  List {
+    Text("Harbour")
+    Text("Estuary")
+  }.navigationTitle("Surveys")
+}.frame(width: 300, height: 180)
 ```
 
 </div>
@@ -1394,7 +1458,12 @@ Transparent container
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-ScrollViewReader() { Text("Content"); Button("Action") }
+ScrollViewReader {
+  ScrollView {
+    Text("Nov 22")
+    Text("Nov 23")
+  }
+}
 ```
 
 </div>
@@ -1480,7 +1549,7 @@ Sheet("New event", actions: { Button("Cancel"); Button("Add") }) {
 
 ### `SignInWithAppleButton`
 
-AuthenticationServices button — black capsule (white in dark)
+AuthenticationServices button — black capsule (white in dark); on a Mac a black button 30 points high
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Sign in with Apple&quot;</code>, <code>variant: &quot;signInWithApple&quot;</code></p>
 
@@ -1499,7 +1568,9 @@ Slider(value: 0.4) { Text("Volume") } minimumValueLabel: { Image(systemName: "sp
 <p class="ref-props">role <code>slider</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Slider()
+Slider(value: 0.6) {
+  Text("Volume")
+}.frame(width: 240)
 ```
 
 </div>
@@ -1633,7 +1704,11 @@ TableColumn("Name")
 <p class="ref-props">role <code>tablecolumn</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-TableColumn("Title")
+Table(rows: [["Harbour", "4.2 m"], ["Estuary", "2.8 m"]]) {
+  TableColumn("Station")
+  TableColumn("Depth")
+}
+.frame(width: 260)
 ```
 
 </div>
@@ -1707,7 +1782,9 @@ Transparent container
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-TimelineView() { Text("Content"); Button("Action") }
+TimelineView(.everyMinute) {
+  Text("09:41")
+}
 ```
 
 </div>
@@ -1721,7 +1798,7 @@ TipKit tip: TipView("Favorites", message: "Tap the star…")
 <p class="ref-props">role <code>alert</code> · arguments <code>title</code> · defaults <code>closable: True</code>, <code>systemImage: &quot;lightbulb&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-TipView("Title")
+TipView("Compare two surveys", message: "Select both and choose Compare.", systemImage: "lightbulb")
 ```
 
 </div>
@@ -1754,7 +1831,10 @@ Not SwiftUI: an inline bar of controls
 <p class="ref-props">role <code>toolbar</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Toolbar() { Button("Save"); Button("Share") }
+Toolbar {
+  Button("Add", systemImage: "plus").buttonStyle(.bordered)
+  Button("Share", systemImage: "square.and.arrow.up").buttonStyle(.bordered)
+}
 ```
 
 </div>
@@ -1768,7 +1848,16 @@ ToolbarItem(placement: .topBarTrailing\|.topBarLeading\|.principal\|.bottomBar) 
 <p class="ref-props">role <code>toolbaritem</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-ToolbarItem() { Text("Content"); Button("Action") }
+NavigationStack {
+  Text("Harbour wall").padding()
+    .navigationTitle("Surveys")
+    .toolbar {
+      ToolbarItem(placement: .primaryAction) {
+        Button("Share", systemImage: "square.and.arrow.up")
+      }
+    }
+}
+.frame(width: 300, height: 130)
 ```
 
 </div>
@@ -1782,7 +1871,17 @@ ToolbarItemGroup(placement: .bottomBar) { … }
 <p class="ref-props">role <code>toolbaritem</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-ToolbarItemGroup() { Text("Content"); Button("Action") }
+NavigationStack {
+  Text("Harbour wall").padding()
+    .navigationTitle("Surveys")
+    .toolbar {
+      ToolbarItemGroup(placement: .primaryAction) {
+        Button("Add", systemImage: "plus")
+        Button("Share", systemImage: "square.and.arrow.up")
+      }
+    }
+}
+.frame(width: 300, height: 130)
 ```
 
 </div>
@@ -1796,7 +1895,16 @@ iOS 26: separates toolbar glass groups (.fixed / .flexible)
 <p class="ref-props">role <code>spacer</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-ToolbarSpacer()
+NavigationStack {
+  Text("Harbour wall").padding()
+    .navigationTitle("Surveys")
+    .toolbar {
+      ToolbarItem(placement: .primaryAction) { Button("Add", systemImage: "plus") }
+      ToolbarSpacer(.fixed)
+      ToolbarItem(placement: .primaryAction) { Button("Share", systemImage: "square.and.arrow.up") }
+    }
+}
+.frame(width: 300, height: 130)
 ```
 
 </div>
@@ -1836,7 +1944,9 @@ Renders all candidates; keep one child
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-ViewThatFits() { Text("Content"); Button("Action") }
+ViewThatFits {
+  Label("Upload finished", systemImage: "checkmark")
+}
 ```
 
 </div>
@@ -1864,7 +1974,12 @@ Scene wrapper, accepted so App code pastes
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-WindowGroup() { Text("Content"); Button("Action") }
+WindowGroup {
+  Window("Surveys") {
+    Text("Harbour wall").padding()
+  }
+  .frame(width: 280, height: 150)
+}
 ```
 
 </div>
@@ -1882,7 +1997,9 @@ WindowGroup() { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>accordion</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Accordion("Title") { Text("Content"); Button("Action") }
+Accordion("Advanced") {
+  Text("Sampling, 10 minutes")
+}
 ```
 
 </div>
@@ -1894,7 +2011,9 @@ Accordion("Title") { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>appbar</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-AppBar("Title") { Text("Content"); Button("Action") }
+AppBar("Surveys") {
+  Text("All changes saved")
+}
 ```
 
 </div>
@@ -2120,7 +2239,7 @@ colors: [.red, "#0af", …], selection:
 <p class="ref-props">role <code>swatches</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-ColorSwatches()
+ColorSwatches(colors: [.red, .orange, .yellow, .green, .blue, .purple])
 ```
 
 </div>
@@ -2170,7 +2289,11 @@ Dialog("Rename file", message: "Enter a new name for the report.", actions: { Bu
 <p class="ref-props">role <code>divider</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Divider()
+VStack {
+  Text("Above")
+  Divider()
+  Text("Below")
+}.frame(width: 160)
 ```
 
 </div>
@@ -2284,7 +2407,16 @@ Grid() { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>gridrow</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-GridRow() { Text("Content"); Button("Action") }
+Grid {
+  GridRow {
+    Text("Depth")
+    Text("4.2 m")
+  }
+  GridRow {
+    Text("Current")
+    Text("0.6 kn")
+  }
+}
 ```
 
 </div>
@@ -2296,7 +2428,10 @@ GridRow() { Text("Content"); Button("Action") }
 <p class="ref-props">role <code>group</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Group() { Text("Content"); Button("Action") }
+Group {
+  Text("Harbour")
+  Text("Estuary")
+}
 ```
 
 </div>
@@ -2662,7 +2797,10 @@ SelectionRect()
 <p class="ref-props">role <code>sidebar</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Sidebar("Title") { Text("Content"); Button("Action") }
+Sidebar("Library") {
+  NavItem("All Surveys", systemImage: "folder", selected: true)
+  NavItem("Recents", systemImage: "clock")
+}
 ```
 
 </div>
@@ -2688,7 +2826,11 @@ Skeleton().frame(width: 160, height: 96)
 <p class="ref-props">role <code>spacer</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Spacer()
+HStack {
+  Text("Leading")
+  Spacer()
+  Text("Trailing")
+}.frame(width: 240)
 ```
 
 </div>
@@ -2816,7 +2958,9 @@ Toast("Message sent", description: "Your reply reached 3 people.", action: "Undo
 <p class="ref-props">role <code>tooltip</code> · arguments <code>text</code></p>
 
 ```mockitdown pack="swiftui" platform="macos" device="fit" source="true"
-Tooltip("Share a link to this page") { Button("Share", systemImage: "square.and.arrow.up") }
+Tooltip("Share a link to this survey") {
+  Button("Share", systemImage: "square.and.arrow.up")
+}
 ```
 
 </div>

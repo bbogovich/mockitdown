@@ -139,12 +139,20 @@ MAC_TABLE = """VStack(spacing: 16) {
   DisclosureTableRow(["Alone", "--"], isExpanded: false) { TableRow { Text("Pier") } }
 }"""
 
+MAC_DATES = """VStack(spacing: 16) {
+  DatePicker("Starts", selection: "2026-11-23T15:30").datePickerStyle(.graphical)
+  DatePicker("Due", selection: "2026-02-01", displayedComponents: .date).datePickerStyle(.graphical)
+  DatePicker("At", selection: "2026-11-09T00:59", displayedComponents: [.hourAndMinute]).datePickerStyle(.graphical)
+}"""
+
 
 def mac_cases() -> list[Case]:
-    """What the macOS entry of ``swiftui`` adds to the markup (R-PACK-048.C10, C12)."""
+    """What the macOS entry of ``swiftui`` adds to the markup (R-PACK-048.C10, C12, C18)."""
     options = {"pack": "swiftui", "platform": "macos", "device": "fit"}
     return [Case("swiftui-mac-panels", "swiftui: the open panel, the compact and the expanded save panel", MAC_PANELS, options),
-            Case("swiftui-mac-table", "swiftui: disclosure table rows, their levels and the sorted column", MAC_TABLE, options)]
+            Case("swiftui-mac-table", "swiftui: disclosure table rows, their levels and the sorted column", MAC_TABLE, options),
+            Case("swiftui-mac-dates", "swiftui: a Mac's graphical date pickers, the month and the clock", MAC_DATES, options),
+            Case("catalyst-mac-dates", "catalyst: the graphical date pickers of the Mac idiom", MAC_DATES, {"pack": "catalyst", "device": "desktop"})]
 
 
 WATCH_CONTROLS = """Form {

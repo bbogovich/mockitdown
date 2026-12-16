@@ -18,14 +18,20 @@ VStack(alignment: .leading, spacing: 12) {
 }
 .frame(width: 320, height: 90)
   AppleLogo()
-  AppleMenu(open: true) {
-  Button("About This Mac")
-  Divider()
-  Button("System Settings…")
-  Button("App Store…")
-  Divider()
-  Button("Lock Screen")
+  Desktop {
+  MenuBar {
+    AppleMenu(open: true) {
+      Button("About This Mac")
+      Divider()
+      Button("System Settings…")
+      Button("App Store…")
+      Divider()
+      Button("Lock Screen")
+    }
+    AppMenu("Finder")
+  }
 }
+.frame(width: 320, height: 190)
   AreaMark(values: [3, 5, 2, 6, 4])
   AsyncImage().frame(width: 160, height: 96)
   BarMark(values: [3, 5, 2, 6, 4])

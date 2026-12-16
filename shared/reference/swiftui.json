@@ -210,6 +210,9 @@
    "sample": "AnyView() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "AnyView {\n  Label(\"Harbour wall\", systemImage: \"mappin\")\n}"
+    },
     "watchos": {
      "sample": "AnyView {\n  Label(\"Pool 25 m\", systemImage: \"mappin\")\n}"
     }
@@ -281,7 +284,7 @@
    "variants": [],
    "doc": "The Apple menu, the Apple logo at the far left of the menu bar (ADR-16.D1); open: true shows its items",
    "own": true,
-   "sample": "AppleMenu(open: true) {\n  Button(\"About This Mac\")\n  Divider()\n  Button(\"System Settings…\")\n  Button(\"App Store…\")\n  Divider()\n  Button(\"Lock Screen\")\n}",
+   "sample": "Desktop {\n  MenuBar {\n    AppleMenu(open: true) {\n      Button(\"About This Mac\")\n      Divider()\n      Button(\"System Settings…\")\n      Button(\"App Store…\")\n      Divider()\n      Button(\"Lock Screen\")\n    }\n    AppMenu(\"Finder\")\n  }\n}\n.frame(width: 320, height: 190)",
    "variants_sample": null,
    "platforms": [
     "macos"
@@ -483,7 +486,12 @@
     "ios",
     "macos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "ColorPicker(\"Accent colour\")"
+    }
+   }
   },
   {
    "name": "CommandGroup",
@@ -499,7 +507,12 @@
     "ios",
     "macos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "Desktop {\n  MenuBar {\n    MenuBarMenu(\"File\", open: true) {\n      Button(\"New Note\").keyboardShortcut(\"n\")\n      CommandGroup(after: .newItem) {\n        Button(\"New Folder\").keyboardShortcut(\"n\", modifiers: [.shift, .command])\n      }\n    }\n    MenuBarMenu(\"Edit\")\n    MenuBarMenu(\"View\")\n  }\n}\n.frame(width: 320, height: 110)"
+    }
+   }
   },
   {
    "name": "CommandMenu",
@@ -517,7 +530,12 @@
     "ios",
     "macos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "Desktop {\n  MenuBar {\n    CommandMenu(\"Format\", open: true) {\n      Button(\"Bold\").keyboardShortcut(\"b\")\n      Divider()\n      Toggle(\"Show Ruler\", isOn: true)\n    }\n    MenuBarMenu(\"Window\")\n    MenuBarMenu(\"Help\")\n  }\n}\n.frame(width: 320, height: 120)"
+    }
+   }
   },
   {
    "name": "Complication",
@@ -685,7 +703,7 @@
     "field",
     "stepperField"
    ],
-   "doc": "DatePicker(\"Starts\", selection: \"2026-11-23\") — compact grey capsule; .datePickerStyle(.graphical) for the calendar",
+   "doc": "DatePicker(\"Starts\", selection: \"2026-11-23\") — compact grey capsule; .datePickerStyle(.graphical) for the calendar, on a Mac a small month beside a clock",
    "own": true,
    "sample": "DatePicker(\"Starts\", selection: \"2026-11-23\")",
    "variants_sample": "HStack(alignment: .top, spacing: 24) {\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"automatic\"); Text(\"automatic\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"compact\"); Text(\"compact\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"graphical\"); Text(\"graphical\").font(.caption).foregroundStyle(.secondary) }\n  VStack(alignment: .leading, spacing: 4) { DatePicker(\"Starts\", selection: \"2026-11-23\").variant(\"wheel\"); Text(\"wheel\").font(.caption).foregroundStyle(.secondary) }\n}",
@@ -736,7 +754,7 @@
    "variants": [],
    "doc": "The macOS desktop over its wallpaper, drawn in the stylesheet (never the picture). MenuBar first, then windows, icons and the Dock placed with .position(x:y:)",
    "own": true,
-   "sample": "Desktop() { Text(\"Content\"); Button(\"Action\") }.frame(width: 160, height: 96)",
+   "sample": "Desktop {\n  DesktopIcon(\"Field Drive\", systemImage: \"apple.external.disk\")\n}.frame(width: 200, height: 120)",
    "variants_sample": null,
    "platforms": [
     "macos"
@@ -752,7 +770,7 @@
    "variants": [],
    "doc": "A disk, folder or file on the desktop: DesktopIcon(\"Field Drive\", systemImage: \"apple.external.disk\")",
    "own": true,
-   "sample": "DesktopIcon(\"Field Drive\", systemImage: \"apple.external.disk\")",
+   "sample": "Desktop {\n  DesktopIcon(\"Field Drive\", systemImage: \"apple.external.disk\")\n}.frame(width: 160, height: 110)",
    "variants_sample": null,
    "platforms": [
     "macos"
@@ -802,7 +820,7 @@
    "variants": [],
    "doc": "The Dock: DockItem…, a DockSeparator, then folders and the Trash",
    "own": true,
-   "sample": "Dock() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "Dock {\n  DockItem(\"Finder\", systemImage: \"apple.finder\").running()\n  DockItem(\"Mail\", systemImage: \"apple.mail\").running()\n  DockSeparator()\n  DockItem(\"Trash\", systemImage: \"apple.trash\")\n}",
    "variants_sample": null,
    "platforms": [
     "macos"
@@ -834,7 +852,7 @@
    "variants": [],
    "doc": "The line between the apps and the folders in the Dock",
    "own": true,
-   "sample": "DockSeparator()",
+   "sample": "Dock {\n  DockItem(\"Finder\", systemImage: \"apple.finder\").running()\n  DockSeparator()\n  DockItem(\"Trash\", systemImage: \"apple.trash\")\n}",
    "variants_sample": null,
    "platforms": [
     "macos"
@@ -870,6 +888,9 @@
    "sample": "EmptyView() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "VStack {\n  Text(\"Above\")\n  EmptyView {}\n  Text(\"Below\")\n}"
+    },
     "watchos": {
      "sample": "VStack {\n  Text(\"Above\")\n  EmptyView()\n  Text(\"Below\")\n}"
     }
@@ -994,7 +1015,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "GroupBox(\"Activity\") { … } — rounded secondary-background box",
+   "doc": "GroupBox(\"Activity\") { … } — rounded secondary-background box; on a Mac the label stands above the box",
    "own": true,
    "sample": "GroupBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
@@ -1002,7 +1023,12 @@
     "ios",
     "macos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "GroupBox(\"Tides\") {\n  LabeledContent(\"High water\", value: \"06:12\")\n  LabeledContent(\"Low water\", value: \"12:31\")\n}"
+    }
+   }
   },
   {
    "name": "HSplitView",
@@ -1151,7 +1177,12 @@
    "platforms": [
     "ios",
     "macos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "Inspector(\"Survey\") {\n  LabeledContent(\"Station\", value: \"Harbour\")\n  Toggle(\"Include in report\", isOn: true)\n}.frame(width: 220, height: 160)"
+    }
+   }
   },
   {
    "name": "Label",
@@ -1185,6 +1216,9 @@
    "sample": "LabeledContent(\"Label\", \"Value\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "LabeledContent(\"Version\", value: \"2.1\")"
+    },
     "watchos": {
      "sample": "LabeledContent(\"Pool\", value: \"25 m\").frame(width: 184)"
     }
@@ -1464,6 +1498,9 @@
    "sample": "NavigationStack() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "NavigationStack {\n  List {\n    Text(\"Harbour\")\n    Text(\"Estuary\")\n  }.navigationTitle(\"Surveys\")\n}.frame(width: 300, height: 180)"
+    },
     "watchos": {
      "sample": "NavigationStack {\n  List { Text(\"Today\"); Text(\"This Week\") }\n  .navigationTitle(\"Swims\")\n}"
     }
@@ -1480,6 +1517,9 @@
    "sample": "NavigationView() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "NavigationView {\n  List {\n    Text(\"Harbour\")\n    Text(\"Estuary\")\n  }.navigationTitle(\"Surveys\")\n}.frame(width: 300, height: 180)"
+    },
     "watchos": {
      "sample": "NavigationView {\n  List { Text(\"Today\"); Text(\"This Week\") }\n  .navigationTitle(\"Swims\")\n}"
     }
@@ -1876,6 +1916,9 @@
    "sample": "ScrollViewReader() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "ScrollViewReader {\n  ScrollView {\n    Text(\"Nov 22\")\n    Text(\"Nov 23\")\n  }\n}"
+    },
     "watchos": {
      "sample": "ScrollViewReader {\n  ScrollView { Text(\"Length 12\"); Text(\"Length 13\") }\n}"
     }
@@ -2060,7 +2103,7 @@
     "variant": "signInWithApple"
    },
    "variants": [],
-   "doc": "AuthenticationServices button — black capsule (white in dark)",
+   "doc": "AuthenticationServices button — black capsule (white in dark); on a Mac a black button 30 points high",
    "own": true,
    "sample": "SignInWithAppleButton()",
    "variants_sample": null
@@ -2082,6 +2125,9 @@
     "visionos"
    ],
    "platform_samples": {
+    "macos": {
+     "sample": "Slider(value: 0.6) {\n  Text(\"Volume\")\n}.frame(width: 240)"
+    },
     "watchos": {
      "sample": "Slider(value: 3, in: [0, 5], step: 1)"
     }
@@ -2278,7 +2324,12 @@
     "ios",
     "macos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "Table(rows: [[\"Harbour\", \"4.2 m\"], [\"Estuary\", \"2.8 m\"]]) {\n  TableColumn(\"Station\")\n  TableColumn(\"Depth\")\n}\n.frame(width: 260)"
+    }
+   }
   },
   {
    "name": "TableRow",
@@ -2394,6 +2445,9 @@
    "sample": "TimelineView() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "TimelineView(.everyMinute) {\n  Text(\"09:41\")\n}"
+    },
     "watchos": {
      "sample": "TimelineView {\n  Text(\"00:42.18\").font(.title2)\n}"
     }
@@ -2415,6 +2469,9 @@
    "sample": "TipView(\"Title\")",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "TipView(\"Compare two surveys\", message: \"Select both and choose Compare.\", systemImage: \"lightbulb\")"
+    },
     "watchos": {
      "sample": "TipView(\"Turn the Crown\", message: \"It sets the length.\").frame(width: 184)"
     }
@@ -2472,6 +2529,9 @@
    "sample": "Toolbar() { Button(\"Save\"); Button(\"Share\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "Toolbar {\n  Button(\"Add\", systemImage: \"plus\").buttonStyle(.bordered)\n  Button(\"Share\", systemImage: \"square.and.arrow.up\").buttonStyle(.bordered)\n}"
+    },
     "watchos": {
      "sample": "NavigationStack {\n  List { Text(\"Today\"); Text(\"This Week\") }\n  .toolbar {\n    ToolbarItem(placement: .topBarLeading) { Button(\"Filter\", systemImage: \"ellipsis\").labelStyle(.iconOnly) }\n  }\n}.frame(width: 184, height: 190)"
     }
@@ -2488,6 +2548,9 @@
    "sample": "ToolbarItem() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "NavigationStack {\n  Text(\"Harbour wall\").padding()\n    .navigationTitle(\"Surveys\")\n    .toolbar {\n      ToolbarItem(placement: .primaryAction) {\n        Button(\"Share\", systemImage: \"square.and.arrow.up\")\n      }\n    }\n}\n.frame(width: 300, height: 130)"
+    },
     "watchos": {
      "sample": "NavigationStack {\n  Text(\"12 lengths\")\n  .toolbar {\n    ToolbarItem(placement: .topBarLeading) { Button(\"Add\", systemImage: \"plus\").labelStyle(.iconOnly) }\n  }\n}.frame(width: 184, height: 120)"
     }
@@ -2504,6 +2567,9 @@
    "sample": "ToolbarItemGroup() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "NavigationStack {\n  Text(\"Harbour wall\").padding()\n    .navigationTitle(\"Surveys\")\n    .toolbar {\n      ToolbarItemGroup(placement: .primaryAction) {\n        Button(\"Add\", systemImage: \"plus\")\n        Button(\"Share\", systemImage: \"square.and.arrow.up\")\n      }\n    }\n}\n.frame(width: 300, height: 130)"
+    },
     "watchos": {
      "sample": "NavigationStack {\n  Text(\"12 lengths\")\n  .toolbar {\n    ToolbarItemGroup(placement: .bottomBar) {\n      Button(\"Less\", systemImage: \"minus\").labelStyle(.iconOnly)\n      Button(\"More\", systemImage: \"plus\").labelStyle(.iconOnly)\n    }\n  }\n}.frame(width: 184, height: 120)"
     }
@@ -2522,7 +2588,12 @@
    "platforms": [
     "ios",
     "macos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "NavigationStack {\n  Text(\"Harbour wall\").padding()\n    .navigationTitle(\"Surveys\")\n    .toolbar {\n      ToolbarItem(placement: .primaryAction) { Button(\"Add\", systemImage: \"plus\") }\n      ToolbarSpacer(.fixed)\n      ToolbarItem(placement: .primaryAction) { Button(\"Share\", systemImage: \"square.and.arrow.up\") }\n    }\n}\n.frame(width: 300, height: 130)"
+    }
+   }
   },
   {
    "name": "TopShelf",
@@ -2619,6 +2690,9 @@
    "sample": "ViewThatFits() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "ViewThatFits {\n  Label(\"Upload finished\", systemImage: \"checkmark\")\n}"
+    },
     "watchos": {
      "sample": "ViewThatFits {\n  Text(\"Twelve lengths of 25 m\")\n}"
     }
@@ -2730,6 +2804,9 @@
    "sample": "WindowGroup() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "WindowGroup {\n  Window(\"Surveys\") {\n    Text(\"Harbour wall\").padding()\n  }\n  .frame(width: 280, height: 150)\n}"
+    },
     "watchos": {
      "sample": "WindowGroup {\n  Text(\"Swim Log\")\n}"
     }
@@ -2765,7 +2842,12 @@
     "ios",
     "macos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "Accordion(\"Advanced\") {\n  Text(\"Sampling, 10 minutes\")\n}"
+    }
+   }
   },
   {
    "name": "AppBar",
@@ -2784,7 +2866,12 @@
     "macos",
     "visionos",
     "tvos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "AppBar(\"Surveys\") {\n  Text(\"All changes saved\")\n}"
+    }
+   }
   },
   {
    "name": "AreaChart",
@@ -3135,7 +3222,12 @@
     "ios",
     "macos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "ColorSwatches(colors: [.red, .orange, .yellow, .green, .blue, .purple])"
+    }
+   }
   },
   {
    "name": "ComboChart",
@@ -3205,6 +3297,9 @@
    "sample": "Divider()",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "VStack {\n  Text(\"Above\")\n  Divider()\n  Text(\"Below\")\n}.frame(width: 160)"
+    },
     "watchos": {
      "sample": "VStack {\n  Text(\"Out 300 m\")\n  Divider()\n  Text(\"Back 300 m\")\n}.frame(width: 140)"
     }
@@ -3386,6 +3481,9 @@
    "sample": "GridRow() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "Grid {\n  GridRow {\n    Text(\"Depth\")\n    Text(\"4.2 m\")\n  }\n  GridRow {\n    Text(\"Current\")\n    Text(\"0.6 kn\")\n  }\n}"
+    },
     "watchos": {
      "sample": "Grid {\n  GridRow { Text(\"Out\"); Text(\"300 m\") }\n}"
     }
@@ -3402,6 +3500,9 @@
    "sample": "Group() { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "Group {\n  Text(\"Harbour\")\n  Text(\"Estuary\")\n}"
+    },
     "watchos": {
      "sample": "Group {\n  Text(\"12 lengths\")\n  Text(\"300 m\")\n}"
     }
@@ -3969,7 +4070,12 @@
     "ios",
     "macos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "macos": {
+     "sample": "Sidebar(\"Library\") {\n  NavItem(\"All Surveys\", systemImage: \"folder\", selected: true)\n  NavItem(\"Recents\", systemImage: \"clock\")\n}"
+    }
+   }
   },
   {
    "name": "Skeleton",
@@ -3998,6 +4104,9 @@
    "sample": "Spacer()",
    "variants_sample": null,
    "platform_samples": {
+    "macos": {
+     "sample": "HStack {\n  Text(\"Leading\")\n  Spacer()\n  Text(\"Trailing\")\n}.frame(width: 240)"
+    },
     "watchos": {
      "sample": "HStack {\n  Text(\"Out\")\n  Spacer()\n  Text(\"300 m\")\n}.frame(width: 184)"
     }
@@ -4212,12 +4321,17 @@
    "variants": [],
    "doc": "",
    "own": false,
-   "sample": "Tooltip(\"Share a link to this page\") { Button(\"Share\", systemImage: \"square.and.arrow.up\") }",
+   "sample": "Tooltip(\"Share a link to this survey\") {\n  Button(\"Share\", systemImage: \"square.and.arrow.up\")\n}",
    "variants_sample": null,
    "platforms": [
     "macos",
     "visionos"
-   ]
+   ],
+   "platform_samples": {
+    "visionos": {
+     "sample": "Tooltip(\"Share a link to this page\") { Button(\"Share\", systemImage: \"square.and.arrow.up\") }"
+    }
+   }
   },
   {
    "name": "Tree",

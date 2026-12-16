@@ -2293,6 +2293,14 @@
       "area": "swiftui"
     },
     {
+      "name": "swiftui-mac-dates",
+      "area": "swiftui"
+    },
+    {
+      "name": "catalyst-mac-dates",
+      "area": "catalyst"
+    },
+    {
       "name": "swiftui-watch-controls",
       "area": "swiftui"
     },

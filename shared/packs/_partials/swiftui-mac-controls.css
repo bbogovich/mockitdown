@@ -1,0 +1,169 @@
+/* =====================================================================================
+ * The controls, boxes and samples a Mac draws otherwise than an iPhone (R-PACK-048.C18): the surface of
+ * grouped forms, GroupBox, the graphical DatePicker and Calendar, sliders, gauges, progress, tips, chips and tabs.
+ * Measured on real macOS controls. Loaded after swiftui-mac-windows.css.
+ * ===================================================================================== */
+
+/* ---------- surfaces: a grouped form, a list and a GroupBox stand on the window's own ground, the boxes of the first and the last 3 % ink ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) :is(.mkd-screen, .mkd-presented) { --mkd-grouped-bg: var(--mkd-mac-window); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-scroll:has(> :is(.mkd-vstack, .mkd-grid) > .mkd-card[data-el="GroupBox"]) { --sw-card-bg: color-mix(in srgb, var(--mkd-fg) 3%, transparent); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="grouped"] > .mkd-section > .mkd-section__body,
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="grouped"] > :is(.mkd-listitem, .mkd-form__row, .mkd-labeled) { background-color: color-mix(in srgb, var(--mkd-fg) 3%, transparent); box-shadow: none; }
+
+/* ---------- GroupBox: the label above its box ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-card[data-el="GroupBox"] { border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-card[data-el="GroupBox"] > .mkd-card__header { padding: 0 10px 5px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-card[data-el="GroupBox"] > .mkd-card__header .mkd-card__title { font-size: 11px; font-weight: 400; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-card[data-el="GroupBox"] > .mkd-card__body { flex: 1 1 auto; padding: 10px; border-radius: 10px; background: color-mix(in srgb, var(--mkd-fg) 3%, transparent); }
+
+/* ---------- push buttons in the wrappers that draw nothing themselves, and a loose NavigationLink ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) :is(.mkd-gridrow, .mkd-tooltip__anchor, .mkd-labeled__value) > .mkd-button:not([data-variant]):not([data-el="MenuBarExtra"], [data-el="DockItem"], [data-el="AppIcon"], [data-el="HelpLink"]),
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-group:not([data-el="ToolbarItem"], [data-el="ToolbarItemGroup"], [data-el="CommandGroup"], :is(.mkd-navbar, .mkd-toolbar, .mkd-split__toolbar, .mkd-chrome__toolbar, .mkd-listitem, .mkd-menu, .mkd-list, .mkd-appbar, .mkd-bottombar, .mkd-hstack[data-el="MenuBar"]) *) > .mkd-button:not([data-variant]):not([data-el="MenuBarExtra"], [data-el="DockItem"], [data-el="AppIcon"], [data-el="HelpLink"]) {
+  height: 24px; padding: 0 12px; border-radius: 999px; background: var(--mkd-mac-control); color: var(--mkd-fg); font-size: 13px;
+  box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1);
+}
+/* only a grouped form shows the chevron of a link */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-listitem[data-el="NavigationLink"]:not(.mkd-form[data-variant="grouped"] *) .mkd-listitem__chevron { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-listitem[data-el="NavigationLink"]:not(.mkd-form[data-variant="grouped"] *) .mkd-listitem__trailing:not(:has(> :not(.mkd-listitem__chevron))) { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-listitem[data-el="NavigationLink"]:not(.mkd-listitem--wrap, :has(.mkd-listitem__subtitle), .mkd-form *, .mkd-list *, .mkd-section *, .mkd-menu *, .mkd-split__col[data-col="sidebar"] *) {
+  align-self: flex-start; flex: none; width: max-content; max-width: 100%; min-height: 24px; height: 24px; padding: 0 12px; border-radius: 999px; background: var(--mkd-mac-control);
+  box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-listitem[data-el="NavigationLink"]:not(.mkd-listitem--wrap, :has(.mkd-listitem__subtitle), .mkd-form *, .mkd-list *, .mkd-section *, .mkd-menu *, .mkd-split__col[data-col="sidebar"] *)::after { display: none; }
+
+/* ---------- labels: leading, 8 points before the control; only a form spreads the two ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-labeled:not(.mkd-form *, .mkd-list *, .mkd-section *) { justify-content: flex-start; gap: 8px; width: max-content; max-width: 100%; min-height: 0; padding: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-labeled:not(.mkd-form *, .mkd-list *, .mkd-section *) > .mkd-labeled__value { margin: 0; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]):not([data-idiom="mac"]) .mkd-toggle[data-variant="switch"]:not(.mkd-form *, .mkd-listitem *, .mkd-listitem--wrap *) { justify-content: flex-start; gap: 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-segmented:not(.mkd-form *, [data-fill~="x"]) { flex-direction: row; align-items: center; gap: 8px; width: max-content; max-width: 100%; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-segmented__item { flex: 1 1 auto; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-segmented__label { font-size: 13px; color: var(--mkd-fg); white-space: nowrap; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="grouped"] .mkd-form__row > .mkd-segmented { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="grouped"] .mkd-form__row > .mkd-segmented:has(> .mkd-segmented__label) > .mkd-segmented__items { flex: 0 1 auto; width: auto; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-slider:has(> .mkd-slider__label):not(.mkd-form *) { flex-direction: row; align-items: center; gap: 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-slider > .mkd-slider__label { flex: none; max-width: 50%; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-slider > .mkd-slider__control { flex: 1 1 auto; min-width: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="grouped"] .mkd-form__row > .mkd-slider:has(> .mkd-slider__label) { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="grouped"] .mkd-form__row > .mkd-slider:has(> .mkd-slider__label) > .mkd-slider__control { flex: 0 1 200px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-slider__track { height: 6px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-slider__thumb { width: 20px; height: 16px; margin: -8px 0 0 -10px; border-radius: 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-slider :is(.mkd-slider__min, .mkd-slider__max) { font-size: 11px; }
+
+/* ---------- DatePicker .graphical: the label, the month in its box, the clock ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar[data-el="DatePicker"]:has(> :is(.mkd-calendar__month, .mkd-calendar__clock)) { flex-flow: row wrap; align-items: center; align-self: flex-start; width: max-content; max-width: 100%; min-width: 0; padding: 0; gap: 10px 18px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar[data-el="DatePicker"] > .mkd-calendar__label { margin-right: -10px; font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month { display: flex; flex-direction: column; box-sizing: border-box; flex: none; width: 140px; height: 148px; padding: 4px; background: var(--mkd-field-bg); box-shadow: inset 0 0 0 1px var(--mkd-separator); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month .mkd-calendar__header { height: 18px; padding: 0 2px 0 4px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month .mkd-calendar__title { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month .mkd-calendar__title-chevron { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month .mkd-calendar__nav { align-items: center; gap: 5px; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month .mkd-calendar__nav > * { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month .mkd-calendar__nav::before { content: ""; border: solid transparent; border-width: 4px 7px 4px 0; border-right-color: currentColor; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month .mkd-calendar__nav::after { content: ""; width: 19px; height: 8px; background: radial-gradient(circle at 3.5px 50%, currentColor 3px, transparent 3.5px), linear-gradient(currentColor, currentColor) right / 7px 8px no-repeat; clip-path: polygon(0 0, 12px 0, 100% 50%, 12px 100%, 0 100%); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month .mkd-calendar__grid { flex: 1 1 auto; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 17px repeat(6, minmax(0, 1fr)); gap: 0; background: linear-gradient(var(--mkd-separator), var(--mkd-separator)) 0 16px / 100% 1px no-repeat; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month .mkd-calendar__weekday { padding: 2px 3px 0 0; text-align: right; text-transform: none; font-size: 10px; line-height: 12px; font-weight: 700; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__month .mkd-calendar__day { justify-content: flex-end; min-width: 0; max-height: none; height: auto; padding-right: 3px; aspect-ratio: auto; border-radius: 3px; font-size: 10px; font-variant-numeric: tabular-nums; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__clock { position: relative; box-sizing: border-box; flex: none; width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(#d5e5ec, #777) border-box; border: 5.5px solid transparent; color: #000; font-size: 13px; line-height: 16px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour { position: absolute; left: 50%; top: 50%; width: 20px; margin: -8px 0 0 -10px; text-align: center; transform: rotate(var(--sw-at)) translateY(-44px) rotate(calc(0deg - var(--sw-at))); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(1) { --sw-at: 30deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(2) { --sw-at: 60deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(3) { --sw-at: 90deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(4) { --sw-at: 120deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(5) { --sw-at: 150deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(6) { --sw-at: 180deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(7) { --sw-at: 210deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(8) { --sw-at: 240deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(9) { --sw-at: 270deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(10) { --sw-at: 300deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(11) { --sw-at: 330deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__hour:nth-child(12) { --sw-at: 360deg; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__period { position: absolute; left: 0; right: 0; top: 66px; text-align: center; color: #8a8a8e; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__clock::before,
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__clock::after { content: ""; position: absolute; z-index: 1; left: 50%; bottom: 50%; width: 4px; margin-left: -2px; border-radius: 2px; background: #000; transform-origin: 50% 100%; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__clock::before { height: 25px; transform: rotate(var(--mkd-hour)); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar__clock::after { height: 40px; transform: rotate(var(--mkd-minute)); }
+/* in a columns form the label stands in the labels column */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row > .mkd-calendar[data-el="DatePicker"]:has(> .mkd-calendar__label):has(> :is(.mkd-calendar__month, .mkd-calendar__clock)) { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; width: auto; gap: 10px 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row > .mkd-calendar > .mkd-calendar__label { grid-column: 1; justify-self: end; margin: 0; white-space: nowrap; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row > .mkd-calendar:has(> .mkd-calendar__label) > :is(.mkd-calendar__month, .mkd-calendar__clock) { grid-column: 2; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row > .mkd-calendar > .mkd-calendar__label ~ .mkd-calendar__month + .mkd-calendar__clock { grid-row: 1; margin-left: 158px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form:is([data-variant="columns"], [data-variant="automatic"]) .mkd-form__row > .mkd-calendar > :is(.mkd-calendar__label, .mkd-calendar__label ~ .mkd-calendar__month) { grid-row: 1; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="grouped"] .mkd-form__row > .mkd-calendar[data-el="DatePicker"] { align-self: stretch; width: auto; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-form[data-variant="grouped"] .mkd-form__row > .mkd-calendar[data-el="DatePicker"] > .mkd-calendar__label { margin-right: auto; }
+
+/* ---------- Calendar: a month of 24-point rows ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar[data-el="Calendar"] { align-self: flex-start; width: 196px; min-width: 0; max-width: 100%; padding: 0; gap: 4px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar[data-el="Calendar"] .mkd-calendar__title { font-size: 13px; font-weight: 700; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar[data-el="Calendar"] .mkd-calendar__title-chevron { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar[data-el="Calendar"] .mkd-calendar__nav { gap: 12px; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar[data-el="Calendar"] .mkd-calendar__nav .mkd-icon { width: 12px; height: 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar[data-el="Calendar"] .mkd-calendar__grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; justify-items: center; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar[data-el="Calendar"] .mkd-calendar__weekday { padding: 2px 0; font-size: 10px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-calendar[data-el="Calendar"] .mkd-calendar__day { width: 24px; height: 24px; max-width: 100%; aspect-ratio: auto; font-size: 12px; }
+
+/* ---------- Gauge: a level bar under its label, the value under it ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-kind="linear"]:not([data-variant^="accessory"]) { grid-template-columns: auto minmax(120px, 1fr) auto; grid-template-areas: "label label label" "min track max" "value value value"; gap: 4px 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-kind="linear"]:not([data-variant^="accessory"]) > .mkd-progress__label { justify-self: center; font-size: 13px; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-kind="linear"]:not([data-variant^="accessory"]) > .mkd-progress__value { justify-self: center; font-size: 13px; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-kind="linear"]:not([data-variant^="accessory"]) > .mkd-progress__track { height: 16px; border-radius: 3px; background: var(--mkd-fill-4); box-shadow: inset 0 0 0 1px var(--mkd-separator); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-kind="linear"]:not([data-variant^="accessory"], [style*="--mkd-accent"]) > .mkd-progress__track > .mkd-progress__bar { background: var(--mkd-color-green); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-kind="linear"]:not([data-variant^="accessory"]) > .mkd-progress__min { margin: 0 8px 0 0; font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-kind="linear"]:not([data-variant^="accessory"]) > .mkd-progress__max { margin: 0 0 0 8px; font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-variant="accessoryLinear"] > .mkd-progress__label { font-size: 13px; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-variant="accessoryLinear"] .mkd-progress__track { height: 8px; border-radius: 4px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-variant="accessoryLinear"] :is(.mkd-progress__min, .mkd-progress__max) { font-size: 13px; font-weight: 700; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-variant="accessoryLinearCapacity"] { grid-template-areas: "label label label" "min track max" "value value value"; gap: 4px 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-variant="accessoryLinearCapacity"] > .mkd-progress__label { font-size: 13px; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-variant="accessoryLinearCapacity"] > .mkd-progress__value { justify-self: start; font-size: 11px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="Gauge"][data-variant="accessoryLinearCapacity"] .mkd-progress__track { height: 8px; border-radius: 4px; }
+
+/* ---------- ProgressView: a capsule with its label above and its value below, a 32-point spinner, a 32-point ring ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"] { gap: 4px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"] > .mkd-progress__label { font-size: 13px; color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"] > .mkd-progress__value { font-size: 11px; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-kind="linear"] > .mkd-progress__track { height: 8px; border-radius: 4px; background: var(--mkd-fill-4); box-shadow: inset 0 0 0 0.5px var(--mkd-mac-control-line); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-indeterminate="true"]:not([data-variant="linear"]) { gap: 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-indeterminate="true"]:not([data-variant="linear"]) > .mkd-progress__label { font-size: 13px; color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-indeterminate="true"]:not([data-variant="linear"]) > :is(.mkd-progress__track, .mkd-progress__ring) { display: block; width: 32px; height: 32px; border-radius: 50%; background: conic-gradient(from 22deg, color-mix(in srgb, var(--mkd-fg-2) 20%, transparent), var(--mkd-fg-2)); box-shadow: none;
+  -webkit-mask: radial-gradient(circle, transparent 0 42%, #000 43%), repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 18deg 45deg); -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle, transparent 0 42%, #000 43%) intersect, repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 18deg 45deg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-indeterminate="true"] > .mkd-progress__ring > svg { display: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-indeterminate="true"][data-variant="linear"] { align-self: stretch; align-items: stretch; min-width: 80px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-indeterminate="true"][data-variant="linear"] > .mkd-progress__label { order: 0; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-indeterminate="true"][data-variant="linear"] > .mkd-progress__track { width: auto; -webkit-mask: none; mask: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-indeterminate="true"][data-variant="linear"] .mkd-progress__bar { display: block; width: 30%; border-radius: 4px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-kind="circular"] { flex-direction: column; align-items: center; align-self: center; gap: 8px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-kind="circular"] > .mkd-progress__label { order: 2; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-progress[data-el="ProgressView"][data-kind="circular"] > .mkd-progress__value { order: 3; }
+
+/* ---------- windows' pieces: the core Dialog, the Inspector's column, a tip, a toast ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="dialog"] > .mkd-dialog:not([data-variant]) { padding: 20px; border-radius: 14px; background: var(--mkd-mac-window); box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 18px 50px rgb(0 0 0 / 0.28); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="dialog"] > .mkd-dialog:not([data-variant]) .mkd-dialog__title { font-size: 15px; font-weight: 700; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="dialog"] > .mkd-dialog:not([data-variant]) .mkd-dialog__message { font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="popover"] .mkd-dialog__title { font-size: 13px; font-weight: 600; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-card[data-el="Inspector"] { align-self: stretch; box-sizing: border-box; border-left: 1px solid var(--mkd-separator); border-radius: 0; background: color-mix(in srgb, var(--mkd-fg) 2%, transparent); box-shadow: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-card[data-el="Inspector"] > .mkd-card__header .mkd-card__title { font-size: 13px; font-weight: 600; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-alert[data-el="TipView"] { align-items: center; padding: 12px 14px; gap: 12px; border-radius: 16px; background: color-mix(in srgb, var(--mkd-fg) 5%, var(--mkd-mac-window)); box-shadow: inset 0 0 0 0.5px var(--mkd-mac-control-line); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-alert[data-el="TipView"] .mkd-alert__icon .mkd-icon { width: 30px; height: 30px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-alert[data-el="TipView"] .mkd-alert__title { font-size: 13px; font-weight: 600; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-alert[data-el="TipView"] .mkd-alert__message { font-size: 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-alert[data-el="TipView"] .mkd-alert__close { align-self: flex-start; align-items: center; justify-content: center; padding: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--mkd-fill-3); color: var(--mkd-fg-2); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-alert[data-el="TipView"] .mkd-alert__close .mkd-icon { width: 10px; height: 10px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-toast { padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 400; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-toast .mkd-toast__action { font-size: 13px; }
+
+/* ---------- SignInWithAppleButton, Tag and Chip, the strip of Tabs, the dots of a page TabView ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-button[data-variant="signInWithApple"] { min-width: 200px; height: 30px; padding: 0 12px; justify-content: center; border-radius: 6px; background: #000; color: #fff; font-size: 13px; font-weight: 500; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-chip { height: 20px; padding: 0 8px; gap: 4px; border-radius: 10px; font-size: 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-chip .mkd-icon { width: 12px; height: 12px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-placement="top"] > .mkd-tabs__bar { align-self: center; max-width: 100%; height: 24px; gap: 0; border: 0; border-radius: 12px; background: var(--mkd-fill-3); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-placement="top"] > .mkd-tabs__bar > .mkd-tabs__tab { height: 24px; padding: 0 12px; border-radius: 12px; color: var(--mkd-fg); font-size: 13px; font-weight: 400; box-shadow: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-placement="top"] > .mkd-tabs__bar > .mkd-tabs__tab[aria-selected="true"] { background: var(--mkd-mac-control); color: var(--mkd-fg); font-weight: 500; box-shadow: 0 0 0 0.5px var(--mkd-mac-control-line), 0 1px 2px rgb(0 0 0 / 0.1); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-tabs[data-variant="page"][data-placement] .mkd-tabs__tab { width: 8px; height: 8px; padding: 0; border-radius: 50%; font-size: 0; }
+
+/* ---------- a Toggle among the items of an open menu: a check mark ---------- */
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-menu__popup > .mkd-toggle { min-height: 24px; padding: 0 10px; gap: 7px; font-size: 13px; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-menu__popup > .mkd-toggle:not([data-variant="switch"])[data-on] > .mkd-toggle__track { background: none; box-shadow: none; }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-menu__popup > .mkd-toggle:not([data-variant="switch"])[data-on="true"] > .mkd-toggle__track::after { border-color: var(--mkd-fg); }
+.mkd-scope .mkd-frame:is([data-device="desktop"], [data-device="wide"]) .mkd-menu[data-el="CommandMenu"] > .mkd-menu__trigger > .mkd-button__caret { display: none; }

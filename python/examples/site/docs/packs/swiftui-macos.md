@@ -542,6 +542,9 @@ A `Button`, `Menu` or `PhotosPicker` without a style is a push button, and a `To
 `.formStyle(.grouped)`, as in System Settings, or with `.toggleStyle(.switch)` it is a switch. A `Picker` with
 `.pickerStyle(.radioGroup)` or `.inline` is a group of radio buttons, a `DatePicker` a field with a small stepper, and a
 `Stepper` a pair of arrows. An `Alert` or `ConfirmationDialog` has the app's icon and its title at the leading edge.
+A `DatePicker` with `.datePickerStyle(.graphical)` is a small month beside a clock; `displayedComponents: .date` shows
+only the month, `.hourAndMinute` only the clock. Labels stand beside their control and have no colon, a `GroupBox` has its
+label above the box, and only a grouped form shows a chevron at the end of a `NavigationLink`.
 A `Sheet` is a card in
 front of its window with its buttons at the bottom right, and a `TabView` a segmented control at the top.
 `.link`, `.accessoryBar` and `.accessoryBarAction` are button styles of the Mac's own.

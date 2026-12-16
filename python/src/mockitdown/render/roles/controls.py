@@ -22,7 +22,7 @@ PICKER_FIRST = ("automatic", "menu", "navigationLink", "palette", "wheel")
 #: SwiftUI picker styles drawing their options; without options they fall back to the menu style.
 PICKER_OPTIONS = ("segmented", "palette", "inline", "radioGroup", "radio", "wheel")
 #: SwiftUI date picker styles (R-PACK-014.C2): they always show a selection, 23 Nov 2026 9:41 AM by default.
-DATE_STYLES = ("automatic", "compact", "graphical", "wheel", "field", "stepperField")
+DATE_STYLES = ("automatic", "compact", "graphical", "wheel", "field", "stepperField", "monthAndClock")
 DEFAULT_DATE = _dt.date(2026, 11, 23)
 DEFAULT_TIME = (9, 41)
 WEEKDAY_ABBR = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
@@ -396,10 +396,12 @@ class ControlRoles:
             return self._calendar(v, d.isoformat())
         comps = v.attr("displayedComponents", "components")
         names = [_name(c) for c in comps] if isinstance(comps, (list, tuple)) else [_name(comps)] if comps else []
-        if variant == "wheel" and self.device == "watch":
-            return self._watch_dates(v, d, (hh, mm, _parse_seconds(value)), names or ["date", "hourAndMinute"])
         show_date = not names or "date" in names or "hourAndMinute" not in names
         show_time = not names or "hourAndMinute" in names
+        if variant == "monthAndClock":
+            return self._month_and_clock(v, d, (hh, mm), show_date, show_time)
+        if variant == "wheel" and self.device == "watch":
+            return self._watch_dates(v, d, (hh, mm, _parse_seconds(value)), names or ["date", "hourAndMinute"])
         h12, ampm = (hh % 12 or 12), ("AM" if hh < 12 else "PM")
         time = f"{h12}:{mm:02d} {ampm}"
         if variant == "wheel":
@@ -431,7 +433,18 @@ class ControlRoles:
     def r_calendar(self, v: View) -> str:
         return self._calendar(v, v.attr("selection", "date", "value"))
 
-    def _calendar(self, v: View, sel: object) -> str:
+    def _month_and_clock(self, v: View, d: _dt.date, time: tuple[int, int], month: bool, clock: bool) -> str:
+        """A Mac's graphical date picker (R-PACK-048.C18): the month in its box, the clock at the picker's time."""
+        hh, mm = time
+        dial = ""
+        if clock:
+            hands = f"--mkd-hour:{hh % 12 * 30 + mm / 2:.1f}deg;--mkd-minute:{mm * 6}deg"
+            hours = "".join(f'<span class="mkd-calendar__hour">{n}</span>' for n in range(1, 13))
+            dial = (f'<span class="mkd-calendar__clock" style="{hands}">{hours}'
+                    f'<span class="mkd-calendar__period">{"AM" if hh < 12 else "PM"}</span></span>')
+        return self._calendar(v, d.isoformat(), compact=True, month_shown=month, after=dial)
+
+    def _calendar(self, v: View, sel: object, compact: bool = False, month_shown: bool = True, after: str = "") -> str:
         d = _parse_date(sel) or _dt.date(2026, 11, 23)
         year = int(_num(v.attr("year"), d.year) or d.year)
         month = int(_num(v.attr("month"), d.month) or d.month)
@@ -443,10 +456,13 @@ class ControlRoles:
         r1 = _parse_date(rng[1]) if isinstance(rng, list) and len(rng) == 2 else None
         days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
         order = [days[(first + i) % 7] for i in range(7)]
-        head = "".join(f'<span class="mkd-calendar__weekday">{w[:1] if self.pack.id == "swiftui" else w[:2]}</span>'
-                       for w in order)
+        head = "".join(f'<span class="mkd-calendar__weekday">{w[:1] if self.pack.id == "swiftui" and not compact else w[:2]}'
+                       "</span>" for w in order)
         cells = []
-        for day in cal.itermonthdates(year, month):
+        dates = list(cal.itermonthdates(year, month))
+        if compact:  # always six weeks
+            dates += [dates[-1] + _dt.timedelta(days=k + 1) for k in range(42 - len(dates))]
+        for day in dates:
             attrs = []
             if day.month != month:
                 attrs.append('data-outside="true"')
@@ -459,14 +475,15 @@ class ControlRoles:
             if day == _dt.date(2026, 11, 23) and _bool(v.attr("showToday"), False):
                 attrs.append('data-today="true"')
             cells.append(f'<span class="mkd-calendar__day" {" ".join(attrs)}>{day.day}</span>')
-        title = f"{calendar.month_name[month]} {year}"
+        title = f"{(calendar.month_abbr if compact else calendar.month_name)[month]} {year}"
         label = self.content(v.attr("label", "title"))
-        return (self.open(v, "calendar")
-                + (f'<div class="mkd-calendar__label">{label}</div>' if label else "")
-                + f'<div class="mkd-calendar__header"><span class="mkd-calendar__title">{esc(title)}'
+        box, end = ('<div class="mkd-calendar__month">', "</div>") if compact else ("", "")
+        body = (f'{box}<div class="mkd-calendar__header"><span class="mkd-calendar__title">{esc(title)}'
                 f'<span class="mkd-calendar__title-chevron">{self.icon("chevron.right")}</span></span>'
                 f'<span class="mkd-calendar__nav">{self.icon("chevron.left")}{self.icon("chevron.right")}</span></div>'
-                f'<div class="mkd-calendar__grid">{head}{"".join(cells)}</div></div>')
+                f'<div class="mkd-calendar__grid">{head}{"".join(cells)}</div>{end}') if month_shown else ""
+        return (self.open(v, "calendar") + (f'<div class="mkd-calendar__label">{label}</div>' if label else "")
+                + body + after + "</div>")
 
     def r_dropzone(self, v: View) -> str:
         label = self.content(v.attr("label", "title", "text")) or "Drop files here"

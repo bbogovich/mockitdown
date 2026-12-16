@@ -824,7 +824,7 @@ Sheet("New event", actions: { Button("Cancel"); Button("Add") }) {
 
 ### `SignInWithAppleButton`
 
-AuthenticationServices button — black capsule (white in dark)
+AuthenticationServices button — black capsule (white in dark); on a Mac a black button 30 points high
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Sign in with Apple&quot;</code>, <code>variant: &quot;signInWithApple&quot;</code></p>
 

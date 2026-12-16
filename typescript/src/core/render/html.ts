@@ -491,7 +491,7 @@ export class Renderer {
       + parts.join("") + (o.popup ?? "") + "</div>";
   }
 
-  calendarOf(v: View, sel: unknown): string {
+  calendarOf(v: View, sel: unknown, compact = false, monthShown = true, after = ""): string {
     const today: PyDate = { year: 2026, month: 11, day: 23 };
       const d = parseDate(sel) ?? today;
       const year = int(or0(num(at(v, "year"), d.year), d.year));
@@ -503,10 +503,12 @@ export class Renderer {
       const r1 = isList(rng) && rng.length === 2 ? parseDate(rng[1]) : null;
       const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       const order = Array.from({ length: 7 }, (_, i) => days[(((first + i) % 7) + 7) % 7]);
-      const head = order.map((w) => `<span class="mkd-calendar__weekday">${this.pack.id === "swiftui" ? w.slice(0, 1) : w.slice(0, 2)}</span>`).join("");
+      const head = order.map((w) => `<span class="mkd-calendar__weekday">${this.pack.id === "swiftui" && !compact ? w.slice(0, 1) : w.slice(0, 2)}</span>`).join("");
       const cells: string[] = [];
       const dk = dateKey(d);
-      for (const day of monthDates(year, month, (((first - 1) % 7) + 7) % 7)) {
+      const dates = monthDates(year, month, (((first - 1) % 7) + 7) % 7);
+      while (compact && dates.length < 42) dates.push(addDays(dates[dates.length - 1], 1)); // always six weeks
+      for (const day of dates) {
         const attrs: string[] = [];
         const k = dateKey(day);
         if (day.month !== month) attrs.push('data-outside="true"');
@@ -516,14 +518,26 @@ export class Renderer {
         if (k === dateKey(today) && bool(at(v, "showToday"), false)) attrs.push('data-today="true"');
         cells.push(`<span class="mkd-calendar__day" ${attrs.join(" ")}>${day.day}</span>`);
       }
-      const title = `${monthName(month)} ${year}`;
+      const title = `${compact ? monthAbbr(month) : monthName(month)} ${year}`;
       const label = this.content(at(v, "label", "title"));
-      return this.open(v, "calendar")
-        + (label ? `<div class="mkd-calendar__label">${label}</div>` : "")
+      const body = (compact ? '<div class="mkd-calendar__month">' : "")
         + `<div class="mkd-calendar__header"><span class="mkd-calendar__title">${esc(title)}`
         + `<span class="mkd-calendar__title-chevron">${this.icon("chevron.right")}</span></span>`
         + `<span class="mkd-calendar__nav">${this.icon("chevron.left")}${this.icon("chevron.right")}</span></div>`
-        + `<div class="mkd-calendar__grid">${head}${cells.join("")}</div></div>`;
+        + `<div class="mkd-calendar__grid">${head}${cells.join("")}</div>` + (compact ? "</div>" : "");
+      return this.open(v, "calendar") + (label ? `<div class="mkd-calendar__label">${label}</div>` : "")
+        + (monthShown ? body : "") + after + "</div>";
+  }
+
+  /** A Mac's graphical date picker (R-PACK-048.C18): the month in its box, the clock at the picker's time. */
+  monthAndClock(v: View, d: PyDate, [hh, mm]: [number, number], month: boolean, clock: boolean): string {
+    let dial = "";
+    if (clock) {
+      const hands = `--mkd-hour:${((hh % 12) * 30 + mm / 2).toFixed(1)}deg;--mkd-minute:${mm * 6}deg`;
+      const hours = Array.from({ length: 12 }, (_, i) => `<span class="mkd-calendar__hour">${i + 1}</span>`).join("");
+      dial = `<span class="mkd-calendar__clock" style="${hands}">${hours}<span class="mkd-calendar__period">${hh < 12 ? "AM" : "PM"}</span></span>`;
+    }
+    return this.calendarOf(v, isoDate(d), true, month, dial);
   }
 
   /** A SwiftUI date picker style (R-PACK-014.C2); without a selection, 23 Nov 2026 9:41 AM. */
@@ -536,6 +550,7 @@ export class Renderer {
     const names = isSeq(comps) ? [...comps].map((c) => name(c)) : pyBool(comps) ? [name(comps)] : [];
     const showDate = !names.length || names.includes("date") || !names.includes("hourAndMinute");
     const showTime = !names.length || names.includes("hourAndMinute");
+    if (variant === "monthAndClock") return this.monthAndClock(v, d, [hh, mm], showDate, showTime);
     if (variant === "wheel" && this.device === "watch") {
       return watchDates(this, v, d, [hh, mm, parseSeconds(value)], names.length ? names : ["date", "hourAndMinute"]);
     }

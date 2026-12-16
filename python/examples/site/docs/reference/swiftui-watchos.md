@@ -371,7 +371,7 @@ ContentUnavailableView("No Swims", systemImage: "calendar", description: "Start 
 
 ### `DatePicker`
 
-DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar
+DatePicker("Starts", selection: "2026-11-23") — compact grey capsule; .datePickerStyle(.graphical) for the calendar, on a Mac a small month beside a clock
 
 <p class="ref-props">role <code>datepicker</code> · arguments <code>label</code> · defaults <code>variant: &quot;automatic&quot;</code> · variants <code>automatic</code>, <code>wheel</code></p>
 
@@ -924,7 +924,7 @@ Sheet("New Swim", actions: { Button("Start") }) {
 
 ### `SignInWithAppleButton`
 
-AuthenticationServices button — black capsule (white in dark)
+AuthenticationServices button — black capsule (white in dark); on a Mac a black button 30 points high
 
 <p class="ref-props">role <code>button</code> · arguments <code>label</code> · defaults <code>label: &quot;Sign in with Apple&quot;</code>, <code>variant: &quot;signInWithApple&quot;</code></p>
 

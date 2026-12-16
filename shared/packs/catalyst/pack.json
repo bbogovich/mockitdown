@@ -366,7 +366,8 @@
       },
       "DatePicker": {
         "automatic": "stepperField",
-        "compact": "stepperField"
+        "compact": "stepperField",
+        "graphical": "monthAndClock"
       },
       "UIPickerView": {
         "wheel": "menu"

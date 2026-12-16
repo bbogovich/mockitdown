@@ -1177,7 +1177,7 @@
     "field",
     "stepperField"
    ],
-   "doc": "DatePicker(\"Starts\", selection: \"2026-11-23\") — compact grey capsule; .datePickerStyle(.graphical) for the calendar",
+   "doc": "DatePicker(\"Starts\", selection: \"2026-11-23\") — compact grey capsule; .datePickerStyle(.graphical) for the calendar, on a Mac a small month beside a clock",
    "own": false,
    "sample": "DatePicker(\"Starts\", selection: \"2026-11-23\")",
    "variants_sample": null
@@ -1536,7 +1536,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "GroupBox(\"Activity\") { … } — rounded secondary-background box",
+   "doc": "GroupBox(\"Activity\") { … } — rounded secondary-background box; on a Mac the label stands above the box",
    "own": false,
    "sample": "GroupBox(\"Title\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2687,7 +2687,7 @@
     "variant": "signInWithApple"
    },
    "variants": [],
-   "doc": "AuthenticationServices button — black capsule (white in dark)",
+   "doc": "AuthenticationServices button — black capsule (white in dark); on a Mac a black button 30 points high",
    "own": false,
    "sample": "SignInWithAppleButton()",
    "variants_sample": null

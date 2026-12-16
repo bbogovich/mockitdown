@@ -1,0 +1,6 @@
+// catalyst: the graphical date pickers of the Mac idiom
+VStack(spacing: 16) {
+  DatePicker("Starts", selection: "2026-11-23T15:30").datePickerStyle(.graphical)
+  DatePicker("Due", selection: "2026-02-01", displayedComponents: .date).datePickerStyle(.graphical)
+  DatePicker("At", selection: "2026-11-09T00:59", displayedComponents: [.hourAndMinute]).datePickerStyle(.graphical)
+}

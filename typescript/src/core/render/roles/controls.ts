@@ -22,7 +22,7 @@ const PICKER_FIRST = ["automatic", "menu", "navigationLink", "palette", "wheel"]
 const PICKER_OPTIONS = ["segmented", "palette", "inline", "radioGroup", "radio", "wheel"];
 
 /** SwiftUI date picker styles (R-PACK-014.C2): they always show a selection, 23 Nov 2026 9:41 AM by default. */
-const DATE_STYLES = ["automatic", "compact", "graphical", "wheel", "field", "stepperField"];
+const DATE_STYLES = ["automatic", "compact", "graphical", "wheel", "field", "stepperField", "monthAndClock"];
 
 export const ControlRoles: Record<string, RoleFn> = {
   button(v) {
