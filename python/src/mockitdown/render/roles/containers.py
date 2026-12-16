@@ -11,7 +11,7 @@ import re
 
 from ...model import CallValue, View, ViewList
 from .._util import _bool, _fmt, _name, _num, esc, text_html
-from ..style import u
+from ..style import css_color, u
 from .watch import WATCH_SCREENS
 from .windows import FILE_PANELS
 
@@ -181,7 +181,8 @@ class ContainerRoles:
         value = self.text_or_slot(v, "value", "content", "text")
         if v.children:
             value = self.views(v.children)
-        return self.open(v, "labeled") + f'<span class="mkd-labeled__label">{label}</span>' + \
+        well = css_color(v.attr("selection"))  # a ColorPicker's chosen colour (R-PACK-014.C18)
+        return self.open(v, "labeled", style={"--mkd-well": well} if well else None) + f'<span class="mkd-labeled__label">{label}</span>' + \
             f'<span class="mkd-labeled__value">{value}</span></div>'
 
     def r_table(self, v: View) -> str:

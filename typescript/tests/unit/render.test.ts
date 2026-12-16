@@ -237,6 +237,13 @@ describe("charts from values (R-REND-012.C6, C7)", () => {
     assert.equal(candles.match(/class="mkd-chart__candle"/g)?.length, 4);
   });
 
+  it("a scatter chart writes its labels under the points, and numbers without them (C11)", () => {
+    const axis = (code: string) => [...svg(core.render(code, { device: "fit", pack: "swiftui" }).html).matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+    const named = axis('PointMark(values: [3, 5, 2], labels: ["Mon", "Tue", "Wed"])');
+    assert.deepEqual(named.slice(-3), ["Mon", "Tue", "Wed"]);
+    assert.ok(axis("PointMark(values: [3, 5, 2, 6, 4])").slice(-5).every((s) => /^\d/.test(s)));
+  });
+
   it("a chart without data warns with code chart and draws its axes or outline (C7)", () => {
     for (const element of Object.keys(KINDS)) {
       if (element === "GaugeChart") continue; // a gauge always has a value (its minimum by default)

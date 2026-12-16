@@ -155,6 +155,28 @@ def mac_cases() -> list[Case]:
             Case("catalyst-mac-dates", "catalyst: the graphical date pickers of the Mac idiom", MAC_DATES, {"pack": "catalyst", "device": "desktop"})]
 
 
+DETAILS = """var tint = Color.green
+VStack {
+  ProgressView().progressViewStyle(.circular)
+  ColorPicker("Accent", selection: .red)
+  ColorPicker("Tint", selection: $tint)
+  ColorPicker("Own colour", selection: "#0a7d5c")
+  ColorPicker("None chosen")
+  HStack { Image(systemName: "drop"); Image(systemName: "drop.fill"); Image(systemName: "questionmark") }
+}
+.alert("New folder", isPresented: true) {
+  TextField("Name", text: "")
+  Button("Cancel", role: .cancel)
+  Button("Create")
+}"""
+
+
+def detail_cases() -> list[Case]:
+    """The chosen colour of a ColorPicker, the drop and the question mark, an alert that asks for a text (R-PACK-014)."""
+    return [Case("swiftui-details", "swiftui: a circular spinner, chosen colours, drops, an alert's text field", DETAILS,
+                 {"pack": "swiftui", "device": "phone"})]
+
+
 WATCH_CONTROLS = """Form {
   Slider(value: 2, in: [0, 5], step: 1)
   Slider(value: 0.3) { Text("Volume") } minimumValueLabel: { Image(systemName: "speaker") } maximumValueLabel: { Image(systemName: "bell") }

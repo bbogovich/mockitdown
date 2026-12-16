@@ -362,13 +362,13 @@
 .mkd-scope :is(.mkd-form__row) > .mkd-select .mkd-field__icon--end .mkd-icon,
 .mkd-scope :is(.mkd-listitem--wrap) > .mkd-select .mkd-field__icon--end .mkd-icon { width: 13px; height: 13px; }
 
-/* ColorPicker: the rainbow colour well */
+/* ColorPicker: the rainbow colour well round the colour chosen (--mkd-well, from selection:) */
 .mkd-scope .mkd-labeled[data-el="ColorPicker"] .mkd-labeled__value::after {
   content: "";
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--mkd-accent) 0 38%, var(--mkd-cell-bg) 39% 55%, transparent 56%), conic-gradient(#ff3b30, #ffcc00, #34c759, #32ade6, #007aff, #af52de, #ff2d55, #ff3b30);
+  background: radial-gradient(circle, var(--mkd-well, var(--mkd-accent)) 0 38%, var(--mkd-cell-bg) 39% 55%, transparent 56%), conic-gradient(#ff3b30, #ffcc00, #34c759, #32ade6, #007aff, #af52de, #ff2d55, #ff3b30);
 }
 
 /* ---------- graphical DatePicker / MultiDatePicker ---------- */

@@ -8,7 +8,7 @@
 
 import { CallValue, View, ViewList } from "../../model.js";
 import { isList, isSeq, pyBool, PyDict } from "../../values.js";
-import { u } from "../style.js";
+import { cssColor, u } from "../style.js";
 import { at, bool, esc, fmt, fx, has, int, isNum, isNumOrBool, iter, name, num, numValue, or, textHtml } from "../util.js";
 import type { RoleFn } from "../html.js";
 import { WATCH_SCREENS, watchScreen } from "./watch.js";
@@ -144,7 +144,8 @@ export const ContainerRoles: Record<string, RoleFn> = {
     const label = this.textOrSlot(v, "label", "title", "key");
     let value = this.textOrSlot(v, "value", "content", "text");
     if (v.children.length) value = this.views(v.children);
-    return this.open(v, "labeled") + `<span class="mkd-labeled__label">${label}</span>`
+    const well = cssColor(at(v, "selection")); // a ColorPicker's chosen colour (R-PACK-014.C18)
+    return this.open(v, "labeled", "div", well ? { style: { "--mkd-well": well } } : {}) + `<span class="mkd-labeled__label">${label}</span>`
       + `<span class="mkd-labeled__value">${value}</span></div>`;
   },
   table(v) {

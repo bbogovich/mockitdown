@@ -204,7 +204,7 @@ class MacControls(unittest.TestCase):
     def test_the_mac_rules_are_there(self) -> None:
         css = (SHARED / "packs" / "_partials" / "swiftui-mac-windows.css").read_text(encoding="utf-8")
         for part in (".mkd-datepicker__stepper", '.mkd-dialog:is([data-variant="alert"], [data-variant="action-sheet"])',
-                     '.mkd-button[data-el="HelpLink"]', '.mkd-stepper[data-el="Stepper"]', '.mkd-labeled[data-el="ColorPicker"]'):
+                     '.mkd-button[data-el="HelpLink"]', '.mkd-stepper:is([data-el="Stepper"], [data-el="UIStepper"])', '.mkd-labeled[data-el="ColorPicker"]'):
             self.assertIn(part, css)
 
 

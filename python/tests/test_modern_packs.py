@@ -358,7 +358,8 @@ class SwiftUISystemTests(RetroPackChecks, unittest.TestCase):
         icons = json.loads((SHARED / "icons" / "icons.json").read_text(encoding="utf-8"))
         core = set(icons["glyphs"]) | set(icons["aliases"])
         own = {a: g for a, g in self.pack["icons"].items() if g in self.pack["glyphs"]}
-        self.assertEqual(set(own.values()), set(self.pack["glyphs"]))
+        symbols = {"drop", "drop.fill"}  # SF Symbols no shared glyph resembles (#213), reached by their own name
+        self.assertEqual(set(own.values()), set(self.pack["glyphs"]) - symbols)
         for alias in own:
             if alias not in ("apple.logo", "applelogo"):
                 self.assertTrue(alias.startswith("apple."), alias)

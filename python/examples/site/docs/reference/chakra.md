@@ -2577,6 +2577,8 @@ TabView() { Text("First tab").tabItem { Text("One") }; Text("Second tab").tabIte
 
 ### `TableColumn`
 
+A column of a Table: TableColumn("Name", alignment: .trailing); minDevice: .tablet or .desktop leaves it out on smaller devices
+
 <p class="ref-props">role <code>tablecolumn</code> · arguments <code>title</code></p>
 
 ```mockitdown pack="chakra" device="fit" source="true"

@@ -22,10 +22,12 @@
 .mkd-scope :where(.mkd-segmented:not(.mkd-pack-android *), .mkd-segmented[data-el^="Cupertino"]) .mkd-segmented__item[aria-selected="true"] { background: var(--mkd-segment-sel); font-weight: 600; box-shadow: 0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04), 0 0 0 0.5px rgb(0 0 0 / 0.04); }
 .mkd-scope :where(.mkd-segmented:not(.mkd-pack-android *), .mkd-segmented[data-el^="Cupertino"]) .mkd-segmented__label { font-size: 13px; color: var(--mkd-fg-2); }
 
-/* indeterminate ProgressView(): the eight-spoke activity indicator */
-.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"]:not([data-el="Gauge"]) { align-self: center; align-items: center; min-width: 0; gap: 8px; }
+/* indeterminate ProgressView(), automatic or .circular: the eight-spoke activity indicator, drawn still */
+.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"]:not([data-el="Gauge"]) { flex-direction: column; align-self: center; align-items: center; min-width: 0; gap: 8px; }
 .mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"]:not([data-el="Gauge"]) .mkd-progress__label { order: 2; font-size: 15px; color: var(--mkd-fg-2); }
-.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"]:not([data-el="Gauge"]) .mkd-progress__track {
+.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"]:not([data-el="Gauge"]) .mkd-progress__track,
+.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"][data-kind="circular"]:not([data-el="Gauge"]) .mkd-progress__ring {
+  display: block;
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -35,7 +37,7 @@
   mask: radial-gradient(circle, transparent 0 42%, #000 43%) intersect, repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 18deg 45deg);
 }
 .mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"]:not([data-el="Gauge"]) .mkd-progress__bar { display: none; }
-.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"][data-kind="circular"]:not([data-el="Gauge"]) .mkd-progress__ring { display: none; }
+.mkd-scope .mkd-progress:where(:not(.mkd-pack-android *), [data-el^="Cupertino"])[data-indeterminate="true"][data-kind="circular"]:not([data-el="Gauge"]) .mkd-progress__ring > svg { display: none; }
 
 /* .wheel: columns on a grey selection band */
 .mkd-scope .mkd-wheel:where(:not(.mkd-pack-android *), [data-el^="Cupertino"]) { gap: 0; padding: 0 12px; font-size: 21px; }

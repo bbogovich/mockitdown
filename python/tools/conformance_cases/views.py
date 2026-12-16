@@ -118,6 +118,8 @@ def chart_cases() -> list[Case]:
         ("donut", 'DonutChart(title: "Budget", values: [68, 32], labels: ["Spent", "Left"], unit: "68%")'),
         ("gauge", 'GaugeChart(title: "Uptime", value: 99.2, min: 95, max: 100, unit: "%")'),
         ("scatter", 'ScatterChart(points: [[12, 3.9], [18, 4.2], [25, 4.4], [9, 3.1]])'),
+        ("scatter-labels", 'VStack {\n  ScatterChart(values: [3, 5, 2], labels: ["Mon", "Tue", "Wed"])\n'
+                           '  ScatterChart(values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], labels: ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"])\n}'),
         ("bubble", 'BubbleChart(points: [[10, 40, 30], [25, 60, 80], [40, 35, 20]])'),
         ("radar", 'RadarChart(series: [[4, 3, 5, 2, 4], [3, 4, 3, 4, 3]], seriesNames: ["Ana", "Ben"], '
                   'labels: ["Design", "Code", "Research", "Ops", "Writing"])'),

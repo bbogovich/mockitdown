@@ -412,7 +412,12 @@ def _scatter(spec: ChartSpec) -> str:
     plot = _Plot(x0, y0, x1, y1, yt[0], yt[-1])
     out = [_axes(spec, plot)]
     sx = lambda v: x0 + (v - xt[0]) / ((xt[-1] - xt[0]) or 1) * (x1 - x0)  # noqa: E731
-    for t in xt:
+    labels = [] if any(len(p) >= 2 for p in spec.points) else spec.labels  # categories name indexes, not an x (R-REND-012.C11)
+    every = max(1, math.ceil(len(labels) / 8))
+    for i, lab in enumerate(labels[:max((len(s) for s in spec.series), default=0)]):
+        if i % every == 0:
+            out.append(_text(sx(i), y1 + 13, lab))
+    for t in [] if labels else xt:
         out.append(_text(sx(t), y1 + 13, _fmt(t)))
     smax = max((max(0.0, p[2]) for p in pts if len(p) > 2), default=1) or 1
     for p in pts:

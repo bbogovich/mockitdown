@@ -2301,6 +2301,10 @@
       "area": "catalyst"
     },
     {
+      "name": "swiftui-details",
+      "area": "swiftui"
+    },
+    {
       "name": "swiftui-watch-controls",
       "area": "swiftui"
     },
@@ -3074,6 +3078,10 @@
     },
     {
       "name": "chart-scatter",
+      "area": "chart"
+    },
+    {
+      "name": "chart-scatter-labels",
       "area": "chart"
     },
     {

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Regenerate the pack table and per-pack element catalogues on the specification's catalogue page.
 
-    python tools/gen_catalogue.py ../../mockitdown.docs/specification/narrative/packs/catalogue.md   # from python/
+    python tools/gen_catalogue.py [page]      # without a page: catalogue.md of the docs worktree beside this repository
 
 Replaces the text between `<!-- packs-table -->` … `<!-- end packs-table -->` and between each
 `<!-- catalogue: <id> … -->` … `<!-- end catalogue: <id> -->` (an end marker is added when missing).
 """
 
+import argparse
 import io
 import re
 import sys
@@ -17,6 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from mockitdown import cli  # noqa: E402
 from mockitdown.packs import registry  # noqa: E402
+
+PAGE = Path(__file__).resolve().parents[3] / "mockitdown.docs/specification/narrative/packs/catalogue.md"
 
 
 def table() -> str:
@@ -41,7 +44,11 @@ def catalogue(pid: str) -> str:
 
 
 def main() -> int:
-    page = Path(sys.argv[1])
+    parser = argparse.ArgumentParser(description=(__doc__ or "").partition("\n")[0])
+    parser.add_argument("page", nargs="?", type=Path, default=PAGE, help="the catalogue page to rewrite (default: %(default)s)")
+    page = parser.parse_args().page
+    if not page.is_file():
+        parser.error(f"no such page: {page}")
     text = page.read_text(encoding="utf-8")
     text = re.sub(r"(<!-- packs-table -->\n).*?(\n<!-- end packs-table -->)",
                   lambda m: m.group(1) + table() + m.group(2), text, flags=re.S)

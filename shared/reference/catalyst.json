@@ -994,7 +994,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "ColorPicker(\"Tint\", selection: .blue) — label with the rainbow colour well",
+   "doc": "ColorPicker(\"Tint\", selection: .blue) — label with the colour well, which shows the colour chosen (the accent colour without one)",
    "own": false,
    "sample": "ColorPicker(\"Label\") { Text(\"Content\"); Button(\"Action\") }",
    "variants_sample": null
@@ -2238,10 +2238,10 @@
    "role": "chart",
    "params": [],
    "defaults": {
-    "kind": "line"
+    "kind": "scatter"
    },
    "variants": [],
-   "doc": "A point/line chart: PointMark(values: [..])",
+   "doc": "A point chart, points without a line: PointMark(values: [..], labels: [..]); points: [[x, y], ..] places them by x",
    "own": false,
    "sample": "PointMark(values: [3, 5, 2, 6, 4])",
    "variants_sample": null
@@ -2799,7 +2799,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "Stepper(\"Guests\", value: 2) — −/+ capsule",
+   "doc": "Stepper(\"Guests\", value: 2) — −/+ capsule; on a Mac the small up and down arrows",
    "own": false,
    "sample": "Stepper(\"Label\")",
    "variants_sample": null
@@ -2898,7 +2898,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "TableColumn(\"Name\")",
+   "doc": "TableColumn(\"Name\"); minDevice: .tablet or .desktop leaves the column out on smaller devices",
    "own": false,
    "sample": "TableColumn(\"Title\")",
    "variants_sample": null

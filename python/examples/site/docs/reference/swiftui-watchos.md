@@ -735,9 +735,9 @@ VStack(alignment: .leading, spacing: 12) {
 
 ### `PointMark`
 
-A point/line chart: PointMark(values: [..])
+A point chart, points without a line: PointMark(values: [..], labels: [..]); points: [[x, y], ..] places them by x
 
-<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;line&quot;</code></p>
+<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;scatter&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="watchos" device="fit" source="true"
 PointMark(values: [3, 5, 2, 6, 4]).frame(width: 184, height: 110)
@@ -966,7 +966,7 @@ SpriteView("Regatta").frame(width: 160, height: 96)
 
 ### `Stepper`
 
-Stepper("Guests", value: 2) — −/+ capsule
+Stepper("Guests", value: 2) — −/+ capsule; on a Mac the small up and down arrows
 
 <p class="ref-props">role <code>stepper</code> · arguments <code>label</code></p>
 

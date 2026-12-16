@@ -453,7 +453,11 @@ function scatter(spec: ChartSpec): string {
   const plot = new Plot(x0, y0, x1, y1, yt[0], yt[yt.length - 1]);
   const out = [axes(spec, plot)];
   const sx = (v: number): number => x0 + (v - xt[0]) / ((xt[xt.length - 1] - xt[0]) || 1) * (x1 - x0);
-  for (const t of xt) out.push(text(sx(t), y1 + 13, fmt(t)));
+  const labels = spec.points.some((p) => p.length >= 2) ? [] : spec.labels; // categories name indexes, not an x (R-REND-012.C11)
+  const every = Math.max(1, Math.ceil(labels.length / 8));
+  const n = spec.series.length ? maxOf(spec.series.map((s) => s.length)) : 0;
+  for (const [i, lab] of labels.slice(0, n).entries()) if (i % every === 0) out.push(text(sx(i), y1 + 13, lab));
+  for (const t of labels.length ? [] : xt) out.push(text(sx(t), y1 + 13, fmt(t)));
   const sizes = pts.filter((p) => p.length > 2).map((p) => pyMax(0.0, p[2]));
   const smax = (sizes.length ? maxOf(sizes) : 1) || 1;
   for (const p of pts) {

@@ -708,7 +708,8 @@
       "role": "tablecolumn",
       "params": [
         "title"
-      ]
+      ],
+      "doc": "A column of a Table: TableColumn(\"Name\", alignment: .trailing); minDevice: .tablet or .desktop leaves it out on smaller devices"
     },
     "Toolbar": {
       "role": "toolbar"

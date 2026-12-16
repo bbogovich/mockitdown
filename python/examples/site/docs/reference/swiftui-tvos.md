@@ -646,9 +646,9 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `PointMark`
 
-A point/line chart: PointMark(values: [..])
+A point chart, points without a line: PointMark(values: [..], labels: [..]); points: [[x, y], ..] places them by x
 
-<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;line&quot;</code></p>
+<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;scatter&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="tvos" device="fit" source="true"
 PointMark(values: [3, 5, 2, 6, 4])

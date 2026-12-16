@@ -309,7 +309,7 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `ColorPicker`
 
-ColorPicker("Tint", selection: .blue) — label with the rainbow colour well
+ColorPicker("Tint", selection: .blue) — label with the colour well, which shows the colour chosen (the accent colour without one)
 
 <p class="ref-props">role <code>labeled</code> · arguments <code>label</code></p>
 
@@ -964,9 +964,9 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `PointMark`
 
-A point/line chart: PointMark(values: [..])
+A point chart, points without a line: PointMark(values: [..], labels: [..]); points: [[x, y], ..] places them by x
 
-<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;line&quot;</code></p>
+<p class="ref-props">role <code>chart</code> · defaults <code>kind: &quot;scatter&quot;</code></p>
 
 ```mockitdown pack="swiftui" platform="ios" device="fit" source="true"
 PointMark(values: [3, 5, 2, 6, 4])
@@ -1213,7 +1213,7 @@ SpriteView("Label").frame(width: 160, height: 96)
 
 ### `Stepper`
 
-Stepper("Guests", value: 2) — −/+ capsule
+Stepper("Guests", value: 2) — −/+ capsule; on a Mac the small up and down arrows
 
 <p class="ref-props">role <code>stepper</code> · arguments <code>label</code></p>
 
@@ -1319,7 +1319,7 @@ HStack(alignment: .top, spacing: 24) {
 
 ### `TableColumn`
 
-TableColumn("Name")
+TableColumn("Name"); minDevice: .tablet or .desktop leaves the column out on smaller devices
 
 <p class="ref-props">role <code>tablecolumn</code> · arguments <code>title</code></p>
 

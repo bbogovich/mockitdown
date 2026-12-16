@@ -126,6 +126,18 @@ Form {
 .frame(width: 460)
 ```
 
+A `Table` takes `rows:` and a `TableColumn` per column. A column with `minDevice: .tablet` or
+`minDevice: .desktop` is left out on smaller devices, so one table serves a desktop window and a phone:
+
+```mockitdown source="true" device="phone" title="Two of the three columns, on a phone"
+Table(rows: [["Harbour", "4.2 m", "08:10"], ["Estuary", "2.8 m", "08:40"]]) {
+  TableColumn("Station")
+  TableColumn("Depth", alignment: .trailing)
+  TableColumn("Last reading", minDevice: .tablet)
+}
+.padding()
+```
+
 ## Navigation and presentation
 
 `NavigationStack` builds its bar from the content's `.navigationTitle` and `.toolbar`;

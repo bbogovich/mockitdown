@@ -203,6 +203,9 @@
 /* a picture button whose icon RISC OS lacked grows to hold the word */
 .mkd-pack-riscos .mkd-button:where([data-icon-only="true"]):has(.mkd-icon--text) { width: auto; padding: 0 8px; }
 .mkd-pack-riscos .mkd-button .mkd-icon--text { width: auto; height: auto; font: 400 14px/1 var(--mkd-font); }
+/* a badge stands beside the picture, never over it */
+.mkd-pack-riscos .mkd-button[data-icon-only="true"]:has(> .mkd-button__badge) { width: auto; gap: 4px; }
+.mkd-pack-riscos .mkd-button[data-icon-only="true"] > .mkd-button__badge { position: static; transform: none; }
 .mkd-pack-riscos .mkd-button__caret { display: none; }
 .mkd-pack-riscos .mkd-button[data-variant="bump"] { width: 24px; min-width: 0; height: 24px; padding: 0; justify-content: center; background: var(--mkd-bump); }
 .mkd-pack-riscos .mkd-grid > .mkd-button { justify-self: stretch; min-width: 0; padding: 0 2px; }

@@ -1,0 +1,15 @@
+// swiftui: a circular spinner, chosen colours, drops, an alert's text field
+var tint = Color.green
+VStack {
+  ProgressView().progressViewStyle(.circular)
+  ColorPicker("Accent", selection: .red)
+  ColorPicker("Tint", selection: $tint)
+  ColorPicker("Own colour", selection: "#0a7d5c")
+  ColorPicker("None chosen")
+  HStack { Image(systemName: "drop"); Image(systemName: "drop.fill"); Image(systemName: "questionmark") }
+}
+.alert("New folder", isPresented: true) {
+  TextField("Name", text: "")
+  Button("Cancel", role: .cancel)
+  Button("Create")
+}

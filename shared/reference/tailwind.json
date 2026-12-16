@@ -2694,7 +2694,7 @@
    ],
    "defaults": {},
    "variants": [],
-   "doc": "",
+   "doc": "A column of a Table: TableColumn(\"Name\", alignment: .trailing); minDevice: .tablet or .desktop leaves it out on smaller devices",
    "own": false,
    "sample": "TableColumn(\"Title\")",
    "variants_sample": null

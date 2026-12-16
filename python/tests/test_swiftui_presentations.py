@@ -74,7 +74,7 @@ class AlertTests(unittest.TestCase):
     def test_css_capsules_side_by_side_for_two_stacked_for_more(self):
         self.assertIn('"radius-alert": "34px"', (ROOT.parent / "shared" / "packs" / "swiftui" / "pack.json").read_text())
         self.assertIn("border-radius: var(--mkd-radius-alert)", CSS)
-        self.assertRegex(CSS, r'\.mkd-dialog__actions:has\(> :nth-child\(3\)\) \{ flex-direction: column;')
+        self.assertRegex(CSS, r'\.mkd-dialog__actions:has\(> :nth-child\(3 of :not\(\.mkd-textfield\)\)\) \{ flex-direction: column;')
         self.assertRegex(CSS, r'\.mkd-dialog__actions > \[data-role="destructive"\] \{ color: var\(--mkd-danger\); \}')
 
 

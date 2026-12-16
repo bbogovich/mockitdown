@@ -106,6 +106,8 @@ Values: strings with `\(x)`, numbers, true/false, `.enumCase`, arrays, dicts, tu
 `.state(.focused)`), presentation (`.alert(…)`, `.sheet(isPresented:)`, `.navigationTitle`, `.toolbar`,
 `.tabItem`, `.searchable`). Unknown modifiers warn. Element arguments map positional args via
 `params`, labelled args by name; common attribute names per role are in html.py.
+A table wider than a phone names the smallest device of its lesser columns, `TableColumn("Owner", minDevice: .tablet)` or
+`.desktop`: on smaller devices the column is left out.
 
 ## Verify (all must pass before you finish)
 ```
