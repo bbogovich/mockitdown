@@ -1,8 +1,8 @@
 ---
 title: Rendering
-impl_version: 0.3.194
+impl_version: 0.3.199
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: IMPL.REND
 ---
 
@@ -286,7 +286,8 @@ SwiftUI style names, which no other pack uses:
 - `r_select`: options come from children of the option roles or any child with a `tag`
   (`_options`, `_option_tags`); a selection matching a tag selects it; without a selection the
   one-value styles (`PICKER_FIRST`) show the first option. `.segmented`/`.palette` go to
-  `r_segmented`, `.inline`/`.radioGroup` to `r_radiogroup`, `.wheel` to a `wheel` role root built by
+  `r_segmented`, `.inline`/`.radioGroup` to `r_radiogroup` (which
+  writes `data-variant="radioGroup"` where `form_variant` maps `.inline` to it), `.wheel` to a `wheel` role root built by
   `_wheel`; an option style without options falls back to the menu field (label, empty value,
   up-down chevron).
 - `r_datepicker`: the styles of `DATE_STYLES` go to `_date_style` — default 23 Nov 2026 9:41 AM,
@@ -417,3 +418,4 @@ rounds gives back the byte. Until #162 the levels were written to four decimals 
 | 0.3.191 | 2026-12-15 | `platform`: `_resolve_platform`, the default device, a `fit` figure drawn as the platform's default form, `data-platform` (R-PACK-047.C4, #193) |
 | 0.3.193 | 2026-12-15 | `roles/windows.py`: the file panels and the Settings window's title; the Table's `sortOrder` and `DisclosureTableRow` (R-PACK-048.C9, C10, C12, #195) |
 | 0.3.194 | 2026-12-15 | `roles/watch.py`: the watch's two whole screens and its date wheels; a slider's `--mkd-steps` at `watch` (R-PACK-048.C13, C14, R-DEV-011.C33, C34) (#196) |
+| 0.3.199 | 2026-12-16 | `r_radiogroup` / `radiogroup` writes the variant a form draws as `data-variant` (R-PACK-014.C6, #212) |

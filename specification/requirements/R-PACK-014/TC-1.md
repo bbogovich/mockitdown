@@ -13,7 +13,7 @@ and `swiftui-iphone-detail`, every `GroupBox` title whole within its box and at 
 padding, the label, the value and the buttons at least 10 points apart. In a card 210 points wide, too narrow for the same
 stepper, its buttons 95 points wide, in the padding and at least 2 points inside the card, the parts 3 to 10 points apart.
 
-C3's controls column, a phone's `.columns` form, C7's check box and C17's centred title are measured by
+C2's, C3's and C6's Mac forms, C3's controls column, a phone's `.columns` form, C7's check box and C17's centred title are measured by
 `typescript/tests/browser/swiftui-mac.spec.mjs`.
 
 C8 and C17 are measured by the test "TC-1: a Button in a Form is sized to its title …" of the same file, also in both letters.

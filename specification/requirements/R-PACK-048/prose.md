@@ -10,6 +10,23 @@ or a headset it would show a layout nobody builds there.
 plain button, a switch for a toggle, a bottom sheet and a floating tab bar. No Mac app looks like that, so the Mac's look holds
 there with or without `platform`, and mockups drawn at these forms changed with #195.
 
+**The rest of the Mac's controls (C8, C11, C16, C17).** As built (#212). Dates, inline pickers, alerts and a few smaller
+controls still looked like an iPhone's. They were compared with what SwiftUI and AppKit themselves draw off screen on macOS
+27.2.1, one release after the macOS 26 the pack imitates, in windows that are not active (2026-12-16):
+
+| Element | Drawn until #212 | What the Mac draws |
+|---|---|---|
+| `DatePicker` | grey capsules; a month as wide as a phone's | a field and a separate small stepper; a month about 140 points wide, with a clock |
+| `Picker`, `.inline` and `.radioGroup` in a form | rows with a check mark | radio buttons, the label beside the first |
+| `Toggle`, `.switch` in a `.columns` form | a check box | the switch in the controls column, its label in the other |
+| `Alert`, `ConfirmationDialog` | a centred glass card | 260 points wide, icon and text leading, a filled default button |
+| `Stepper`, `ColorPicker`, `DisclosureGroup`, `HelpLink` | − and +, a disc, a trailing chevron, a link | arrows, a capsule, a leading chevron, a round "?" button |
+
+The month is 168 points wide, a little more than the Mac's, so that two digits stand clear of each other in wider letters;
+its clock is not drawn. Mockups at `desktop` and `wide` that hold one of these controls changed, in `swiftui` and, through the
+Mac idiom, in `catalyst` (R-PACK-041.C2). Phones and tablets changed only in a `.columns` form, whose button had stood among
+the labels.
+
 **`OpenPanel` and `SavePanel` (C3, C10).** SwiftUI has only the modifiers; the pack names the panels so that a mockup can show
 them open.
 

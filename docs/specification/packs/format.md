@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.26.18
+spec_version: 0.26.20
 status: draft
 updated: 2026-12-16
 page_id: PACK.1
@@ -1304,7 +1304,7 @@ and `swiftui-iphone-detail`, every `GroupBox` title whole within its box and at 
 padding, the label, the value and the buttons at least 10 points apart. In a card 210 points wide, too narrow for the same
 stepper, its buttons 95 points wide, in the padding and at least 2 points inside the card, the parts 3 to 10 points apart.
 
-C3's controls column, a phone's `.columns` form, C7's check box and C17's centred title are measured by
+C2's, C3's and C6's Mac forms, C3's controls column, a phone's `.columns` form, C7's check box and C17's centred title are measured by
 `typescript/tests/browser/swiftui-mac.spec.mjs`.
 
 C8 and C17 are measured by the test "TC-1: a Button in a Form is sized to its title …" of the same file, also in both letters.
@@ -1328,11 +1328,11 @@ TC-M: open the gallery at `#pack=swiftui`, compare each card with the same contr
 | | Statement |
 |---|---|
 | C1 | `ControlGroup` in the `swiftui` pack MUST render `.automatic` as a joined Liquid Glass capsule of its buttons, `.navigation` as a joined capsule of icon-only buttons, `.palette` as a row of borderless icon buttons, and `.compactMenu` and `.menu` as one button (the group's label and `systemImage:`, or an ellipsis glyph; `.menu` with a trailing chevron) that stands for a menu. |
-| C2 | `DatePicker` MUST show a selection even without `selection:` (fixed default 23 Nov 2026, 9:41 AM, for deterministic output); `.automatic`/`.compact` MUST render the label and grey capsules holding the date (`Nov 23, 2026`) and, unless `displayedComponents: .date`, the time; `.graphical` a month calendar (month title with chevrons, weekday initials, a 7-column day grid, the selected day in a filled accent circle) whose width fits its frame; `.wheel` wheel columns with a selection band; `.field` (macOS) a text field `11/23/2026` (followed by `, 9:41 AM` unless `displayedComponents: .date`); `.stepperField` that field with a stepper. |
-| C3 | `Form` MUST render `.grouped` — and `.automatic`, its default, on `phone` and `tablet` forms and at `fit` — as inset rounded sections on the grouped background with each row's label leading and control trailing, and `.columns` — and `.automatic` on `desktop` and `wide` forms (R-DEV-010.C5) — as two columns — trailing-aligned labels, leading-aligned controls, a view without a label of its own (a `Button`, `Link`, `Menu`, `NavigationLink`) among the controls — without section backgrounds; on a phone both columns MUST keep within the screen. |
+| C2 | `DatePicker` MUST show a selection even without `selection:` (fixed default 23 Nov 2026, 9:41 AM, for deterministic output); `.automatic`/`.compact` MUST render the label and grey capsules holding the date (`Nov 23, 2026`) and, unless `displayedComponents: .date`, the time; `.graphical` a month calendar (month title with chevrons, weekday initials, a 7-column day grid, the selected day in a filled accent circle) whose width fits its frame; `.wheel` wheel columns with a selection band; `.field` (macOS) a text field `11/23/2026` (followed by `, 9:41 AM` unless `displayedComponents: .date`); `.stepperField` that field with a stepper; on `desktop` and `wide` forms `.automatic` and `.compact` MUST be drawn as `.stepperField`, and `.graphical` in the Mac's size (R-PACK-048.C16). |
+| C3 | `Form` MUST render `.grouped` — and `.automatic`, its default, on `phone` and `tablet` forms and at `fit` — as inset rounded sections on the grouped background with each row's label leading and control trailing, and `.columns` — and `.automatic` on `desktop` and `wide` forms (R-DEV-010.C5) — as two columns — trailing-aligned labels, leading-aligned controls, a view without a label of its own (a `Button`, `Link`, `Menu`, `NavigationLink`) among the controls — without section backgrounds; on a phone both columns MUST keep within the screen. On `desktop` and `wide` forms a `.switch` toggle in a `.columns` form MUST have its label among the labels and its switch among the controls (R-PACK-048.C16). |
 | C4 | `Gauge` MUST default to `.automatic` (a linear track with the value filled and its current value, minimum and maximum labels, each label shown when the gauge gives it), render `.accessoryCircular` as an open 240° ring with the current value in its centre, `.accessoryCircularCapacity` as a closed ring filled to the value with the value in its centre, `.accessoryLinear` as a thin track with a dot marker at the value, `.accessoryLinearCapacity` as a thicker capsule filled to the value, and `.linearCapacity` as a full-width capsule filled to the value with the label above. |
 | C5 | `List` MUST render `.insetGrouped` as rounded sections inset 16 points on the grouped background, `.grouped` as full-width sections on the grouped background, `.inset` as rounded inset rows on the plain background, `.plain` as full-width rows with separators inset 16 points, `.sidebar` as a source list (section headers, rows with icons, the selected row an accent-tinted rounded highlight; translucent on macOS), and `.bordered` (macOS) as a bordered box with alternating row backgrounds. |
-| C6 | `Picker` MUST render its options from its children (`Text`, or any view with `.tag`) and mark the `selection:` (default: the first); `.menu`/`.automatic` as the label leading and the selected option with an up-down chevron in the accent colour trailing; `.segmented` as a segmented control of the options; `.inline` as rows with a checkmark on the selected; `.radioGroup` (macOS) as radio buttons; `.wheel` as a wheel with the selection band; `.navigationLink` as a row with the label, the selected option in secondary colour and a chevron; `.palette` as a row of the options with the selected one highlighted. A picker with no options MUST show its label and an empty value, never an empty box. |
+| C6 | `Picker` MUST render its options from its children (`Text`, or any view with `.tag`) and mark the `selection:` (default: the first); `.menu`/`.automatic` as the label leading and the selected option with an up-down chevron in the accent colour trailing; `.segmented` as a segmented control of the options; `.inline` as rows with a checkmark on the selected, on `desktop` and `wide` forms as `.radioGroup` (R-PACK-048.C16); `.radioGroup` (macOS) as radio buttons; `.wheel` as a wheel with the selection band; `.navigationLink` as a row with the label, the selected option in secondary colour and a chevron; `.palette` as a row of the options with the selected one highlighted. A picker with no options MUST show its label and an empty value, never an empty box. |
 | C7 | `Toggle` MUST render `.automatic`/`.switch` as the label leading and a 51 × 31 switch trailing (green when on), `.automatic` on `desktop` and `wide` forms outside a `.grouped` form as `.checkbox`, `.button` as a capsule button tinted when on, and `.checkbox` (macOS) as a checkbox followed by the label. |
 | C8 | `Button` variants MUST each keep their natural width (R-REND-013; the joined capsules of C1 are a deliberate overlap under R-REND-013.C5); `.glass` and `.glassProminent` MUST render as Liquid Glass capsules (translucent, light edge, soft shadow; prominent tinted with the accent). |
 | C9 | `displayedComponents: .date` MUST hide a `DatePicker`'s time and `.hourAndMinute` its date; a `selection:` MAY carry a time (`2026-11-23T14:05`), shown in place of 9:41 AM. |
@@ -1378,7 +1378,7 @@ Re-checked at 0.10.3 together with the items it cites or is cited by (specificat
 
 **R-PACK-015.TC-1 — SwiftUI presentations**
 
-Python and TypeScript render tests per element asserting the parts (alert title, message, capsule actions; action-sheet rows and separate cancel; popover arrow; sheet grabber; tab item); browser box checks at `fit`. Button children become actions (C9); a popover alone has its anchor (C10); a lone `Tab` is a one-item bar (C11). Built as IT-20.
+Python and TypeScript render tests per element asserting the parts (alert title, message, capsule actions; action-sheet rows and separate cancel; popover arrow; sheet grabber; tab item); browser box checks at `fit`. Button children become actions (C9); a popover alone has its anchor (C10); a lone `Tab` is a one-item bar (C11). Built as IT-20; the Mac's alert is measured by IT-104 (R-PACK-048.TC-1).
 
 **R-PACK-015.TC-2 — SwiftUI navigation containers**
 
@@ -1392,8 +1392,8 @@ TC-M: compare the gallery cards with Apple's iOS 26 and macOS 26 HIG screenshots
 
 | | Statement |
 |---|---|
-| C1 | An `Alert` in the `swiftui` pack MUST render as the iOS 26 alert: a centred Liquid Glass card about 300 points wide with large corner radius (`--mkd-radius-alert`, 34 points), bold centred title, centred message, and its actions as capsule buttons — side by side for two, stacked for more — a `.cancel` role in the neutral style and a `.destructive` role in red. |
-| C2 | A `ConfirmationDialog` MUST render on a phone as an action sheet at the bottom — a Liquid Glass panel with the title in secondary small type, one row per action, the `.cancel` action set apart below — and with `macos` or `ipados` chrome as an alert-style dialog. |
+| C1 | An `Alert` in the `swiftui` pack MUST render as the iOS 26 alert: a centred Liquid Glass card about 300 points wide with large corner radius (`--mkd-radius-alert`, 34 points), bold centred title, centred message, and its actions as capsule buttons — side by side for two, stacked for more — a `.cancel` role in the neutral style and a `.destructive` role in red; on the forms `desktop` and `wide`, with or without chrome, as the Mac's alert (R-PACK-048.C17). |
+| C2 | A `ConfirmationDialog` MUST render on a phone as an action sheet at the bottom — a Liquid Glass panel with the title in secondary small type, one row per action, the `.cancel` action set apart below — with `ipados` chrome as an alert-style dialog, and on the forms `desktop` and `wide`, with or without chrome, as the Mac's alert (R-PACK-048.C17). |
 | C3 | A `Popover` MUST render as a rounded Liquid Glass bubble with an arrow pointing at its anchor; alone, the arrow points up at a placeholder anchor above it. |
 | C4 | A `Sheet` MUST render from the bottom with rounded top corners, a grabber, its content and the dimmed screen above it (R-DEV-008.C4, C9). |
 | C5 | A `Tab` alone MUST render as one item of a tab bar (icon over label, selected tint) inside the tab bar capsule; inside a `TabView` it is one of its tabs. |
@@ -1600,6 +1600,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.20 | 2026-12-16 | as built (#212): the Mac's date field, radio buttons, switch, alert and smaller controls at desktop and wide; a phone's columns form has its button among the controls; a platform's Reference page names its own version |
 | 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.16 | 2026-12-15 | as built (#196): the watch's components (TextFieldLink, NowPlayingView, WKNotificationScene, two list styles), its controls and presentations in the watch's own form, five examples, a sample per platform |
 | 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
@@ -1687,6 +1688,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.15 | 2026-12-15 | as built (#195): the Mac's windows, file panels, disclosure rows, sort order and button styles; unstyled buttons, toggles, sheets, tabs and form rows drawn as on a Mac at desktop and wide; a version per platform |
 | 0.26.14 | 2026-12-15 | `sharedExamples` of a platform (R-PACK-047, #194) |
 | 0.26.13 | 2026-12-15 | `platforms` of a pack, `platforms` and `variantPlatforms` of an element (R-PACK-047, #193) |
 | 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |

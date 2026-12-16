@@ -2,8 +2,8 @@
 id: R-DEV-011
 title: watchOS, visionOS and tvOS forms
 status: active
-version: 0.26.16
-rev: 9
+version: 0.26.20
+rev: 10
 page: REND.2
 slot: reqs
 order: 999
@@ -11,7 +11,7 @@ source: [SRC-31]
 realizes: [F-10, F-3]
 constrained_by: [A-REND-2]
 requires: [R-DEV-001, R-DEV-005, R-DEV-010]
-hash: 95353c224a69
+hash: 0fb9f5de1881
 refs: [ADR-16, R-DEV-001, R-DEV-005, R-DEV-007, R-PACK-047]
 pins: [specification@0.26.7]
 ---
@@ -28,7 +28,7 @@ C9: Frames of the existing forms (`phone`, `tablet`, `desktop`, `wide` and their
 C10: The gallery MUST show for `swiftui`, each on the entry of its platform (R-PACK-047.C7), at least two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form.
 C11: Every place that lists the device forms of a pack (the command line's help, `mockitdown packs --json`'s `devices`, the attribute's documentation, each pack's Reference page and `shared/reference/<pack>.json`, the gallery's facts, which on a platform's entry list that platform's of them, and the designer's Device choices) MUST take the forms from the pack — the default forms, then the pack's own `sizes` keys, then `fit` — so `watch`, `vision` and `tv` are offered for `swiftui` and not for a pack that does not define them.
 C12: A pack's `darkForms` MUST list the device forms drawn dark in both appearances: the stylesheet MUST give a frame of such a form, in that pack's scope, `color-scheme: dark` and the pack's dark tokens whatever its `appearance`; `swiftui` lists `watch` and `vision`. A pack without `darkForms` MUST take its parent's.
-C13: A pack's `formVariants` MUST map a device form to elements and, for each, a written variant to the variant drawn at that form; `swiftui` draws a `Picker` of style `.menu` or `.automatic` and a `DatePicker` of style `.automatic` as `.wheel` at `watch`, and a wheel drawn so carries its label. A child's `formVariants` MUST be merged over its parent's per form.
+C13: A pack's `formVariants` MUST map a device form to elements and, for each, a written variant to the variant drawn at that form; `swiftui` draws a `Picker` of style `.menu` or `.automatic` and a `DatePicker` of style `.automatic` as `.wheel` at `watch`, and a wheel drawn so carries its label; at `desktop` and `wide` it draws a `Picker` of style `.inline` as `.radioGroup` and a `DatePicker` of style `.automatic` or `.compact` as `.stepperField`. A child's `formVariants` MUST be merged over its parent's per form.
 C14: `.tabViewStyle(.verticalPage)` MUST be a variant of `TabView` in `swiftui`, drawn as pages with the vertical page indicator of C5 at `watch`.
 C15: The toolbar placement `.bottomOrnament` MUST be drawn as `.bottomBar` is, in every device form.
 C16: At `vision`, a `HomeScreen` MUST be drawn as visionOS's Home View: without the glass window and the window bar, its `AppIcon`s round, in rows each offset from the one before.

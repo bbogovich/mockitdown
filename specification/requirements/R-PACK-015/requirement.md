@@ -2,8 +2,8 @@
 id: R-PACK-015
 title: SwiftUI presentations and navigation
 status: active
-version: 0.12.12
-rev: 9
+version: 0.26.20
+rev: 10
 page: PACK.1
 slot: reqs
 order: 999
@@ -12,13 +12,13 @@ realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-DEV-008, R-PACK-013]
 reverse_engineered: true
-hash: baab5bd7858b
-refs: [R-DEV-008, R-DEV-010, R-PACK-013]
+hash: 112b388af135
+refs: [R-DEV-008, R-DEV-010, R-PACK-013, R-PACK-048]
 pins: [specification@0.26.7]
 ---
 
-C1: An `Alert` in the `swiftui` pack MUST render as the iOS 26 alert: a centred Liquid Glass card about 300 points wide with large corner radius (`--mkd-radius-alert`, 34 points), bold centred title, centred message, and its actions as capsule buttons — side by side for two, stacked for more — a `.cancel` role in the neutral style and a `.destructive` role in red.
-C2: A `ConfirmationDialog` MUST render on a phone as an action sheet at the bottom — a Liquid Glass panel with the title in secondary small type, one row per action, the `.cancel` action set apart below — and with `macos` or `ipados` chrome as an alert-style dialog.
+C1: An `Alert` in the `swiftui` pack MUST render as the iOS 26 alert: a centred Liquid Glass card about 300 points wide with large corner radius (`--mkd-radius-alert`, 34 points), bold centred title, centred message, and its actions as capsule buttons — side by side for two, stacked for more — a `.cancel` role in the neutral style and a `.destructive` role in red; on the forms `desktop` and `wide`, with or without chrome, as the Mac's alert (R-PACK-048.C17).
+C2: A `ConfirmationDialog` MUST render on a phone as an action sheet at the bottom — a Liquid Glass panel with the title in secondary small type, one row per action, the `.cancel` action set apart below — with `ipados` chrome as an alert-style dialog, and on the forms `desktop` and `wide`, with or without chrome, as the Mac's alert (R-PACK-048.C17).
 C3: A `Popover` MUST render as a rounded Liquid Glass bubble with an arrow pointing at its anchor; alone, the arrow points up at a placeholder anchor above it.
 C4: A `Sheet` MUST render from the bottom with rounded top corners, a grabber, its content and the dimmed screen above it (R-DEV-008.C4, C9).
 C5: A `Tab` alone MUST render as one item of a tab bar (icon over label, selected tint) inside the tab bar capsule; inside a `TabView` it is one of its tabs.

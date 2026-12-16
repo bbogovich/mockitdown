@@ -11,5 +11,5 @@ verifies: [C1, C2, C3, C4, C5, C6, C10]
    platforms renders without a diagnostic.
 3. A `platform` without a `device` takes the platform's default device; with a `device` it keeps that device's form.
 4. `gen_reference.py --check` passes; `index.json` and the Reference menu list one entry per platform in its group; each page
-   lists exactly the elements available there, in the order of C6, and links to the others.
+   lists exactly the elements available there, in the order of C6, names its own platform's version alone, and links to the others.
 5. `mockitdown packs` lists the pack once with its platforms. The conformance corpus holds cases for C4 and both variants match.

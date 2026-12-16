@@ -2,9 +2,9 @@
 requirement: R-PACK-014
 title: SwiftUI control styles
 status: implemented
-version: 0.26.15
-date: 2026-12-15
-issue: 195
+version: 0.26.20
+date: 2026-12-16
+issue: 212
 ---
 
 # R-PACK-014 — SwiftUI control styles
@@ -13,6 +13,7 @@ issue: 195
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.20 | 2026-12-16 | implemented | #212 | C2, C3, C6: formVariants of swiftui and catalyst draw a date as .stepperField and an inline picker as .radioGroup at the Mac's forms, r_radiogroup / radiogroup writing the variant drawn; a button, link or menu of a .columns form stands among the controls on every form; IT-104 (#212) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [Testing](../narrative/testing.md) |
 | 0.26.15 | 2026-12-15 | implemented | #195 | C3, C7, C17: the Mac's push buttons, check boxes and form rows at desktop and wide, the styles .link, .accessoryBar and .accessoryBarAction, and a .columns form within a phone's screen; _partials/swiftui-mac-windows.css and swiftui-controls.css; IT-104 (#195) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.26.3 | 2026-12-15 | implemented | #189 | C17: swiftui pack.css sizes a form row's button to its title on desktop and wide and puts it in the controls column of the columns form; a section's body there keeps the column gap; catalyst's Mac idiom inherits it; browser test in both fonts (#189) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.26.2 | 2026-12-15 | implemented | #183 | C15: the iPad example's stepper clear of its card's padding (Nutrition card 180 wide), the stepper in a narrow card tested on its own; the stepper's rules unchanged (#183) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |

@@ -1,8 +1,8 @@
 ---
 title: Packs
-impl_version: 0.3.195
+impl_version: 0.3.199
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: IMPL.PACKS
 ---
 
@@ -51,11 +51,11 @@ twelve `@import` lines and nothing else. At the split a built copy kept its byte
 | Partial | Lines | Holds |
 |---|---|---|
 | `swiftui-core.css` | 444 | metrics, frame and device chrome, text, buttons, slider, stepper, progress, gauge, charts, fields, DatePicker, the navigation bar |
-| `swiftui-containers.css` | 634 | lists, NavigationSplitView, TabView, containers, presentations, media placeholders |
+| `swiftui-containers.css` | 635 | lists, NavigationSplitView, TabView, containers, presentations, media placeholders |
 | `swiftui-mac.css` | 328 | the macOS block (desktop and wide frames): sidebar, lists, Form, controls, Table, menus, cards, toolbar |
-| `swiftui-controls.css` | 294 | greedy-view layout and the control styles of R-PACK-014 |
+| `swiftui-controls.css` | 295 | greedy-view layout and the control styles of R-PACK-014 |
 | `swiftui-mac-chrome.css` | 125 | the macOS 26 window and its unified toolbar, the floating sidebars, the windowed iPad app (R-DEV-010) |
-| `swiftui-mac-windows.css` | 167 | macOS: push buttons, check boxes, form rows, sheets, tabs, the Table's disclosure and sorting, `Settings`, `UtilityWindow` and the file panels (R-PACK-048) |
+| `swiftui-mac-windows.css` | 248 | macOS: push buttons, check boxes, form rows, sheets, tabs, alerts, dates, radio buttons and the smaller controls, the Table's disclosure and sorting, `Settings`, `UtilityWindow` and the file panels (R-PACK-048) |
 | `swiftui-watch.css` | 135 | watchOS (R-DEV-011.C5) |
 | `swiftui-watch-controls.css` | 165 | watchOS: the app's controls, presentations, Now Playing and notifications (R-PACK-048.C4, R-DEV-011.C33 to C39) |
 | `swiftui-vision-tv.css` | 218 | visionOS and tvOS (R-DEV-011.C6, C7) |
@@ -163,12 +163,18 @@ The partial stands after `swiftui-mac-chrome.css`, since a window's tabs stand i
 | `Settings`, `UtilityWindow` (C9) | the `card` role as `Window` draws it. `settings_title` / `settingsTitle` names the window after its open pane; the `TabView` in it is a toolbar of icons over names; the buttons a window of that kind cannot use are grey |
 | `OpenPanel`, `SavePanel` (C10) | `r_card` hands both to `file_panel` / `filePanel` (`data-panel` `open` or `save`): message, name and tags (save), browser with the favourites, accessory view, buttons. A `SavePanel` without content is the compact panel |
 | `Table` (C12) | `sortOrder: .reverse` turns the chevron and sets `aria-sort`; `_table_rows` / `tableRows` gives the rows of an expanded `DisclosureTableRow` after it with their `data-level`, by which the first cell is indented |
+| Dates (C16) | `formVariants` draws `.automatic` and `.compact` as `stepperField`; the rules take the border from the control and give it to the text, so the stepper stands apart. `.graphical` is the element's own calendar at 168 points; a `Calendar` keeps its size |
+| `Picker` (C16) | `formVariants` draws `.inline` as `radioGroup`, and `r_radiogroup` / `radiogroup` writes the variant drawn as `data-variant`. The rows with a check mark in `swiftui-core.css` leave out a radio group of that variant at the Mac's forms |
+| Controls of a `.columns` form (C16) | each is a subgrid over both columns: label trailing with a colon, control leading. A `.switch` is taken out of the check box rules in `swiftui-controls.css` and is a subgrid too, but not in `catalyst`'s Mac idiom |
+| `Alert`, `ConfirmationDialog` (C17) | 260 points; `::before` stands for the app's icon unless the dialog has one. The buttons wrap in reverse (`row wrap-reverse`), so Cancel is first in a row and last in a stack. The first button without a role is the default one when none is prominent. `swiftui-containers.css` keeps the iOS and iPadOS looks and leaves the Mac's forms out of the action sheet |
+| `Stepper`, `ColorPicker`, `DisclosureGroup`, `HelpLink`, loose text fields (C16) | rules on `data-el`, so that `catalyst`'s `UIStepper` and the like keep theirs |
 
 On a `Desktop`, `mac-desktop.css` gives the four new windows the place in the stack that `Window` has.
 
 **Apple has no picture of some parts.** There was none for `UtilityWindow`, the file panels, `DisclosureTableRow`, the
 accessory bar styles or the sort chevron (2026-12-15); the table, the buttons and the forms were compared with what SwiftUI itself
-draws on macOS 27 and the windows with the Human Interface Guidelines' text. The comparison is on issue #195.
+draws on macOS 27 and the windows with the Human Interface Guidelines' text. The comparison is on issue #195, that of the dates, pickers,
+alerts and smaller controls (macOS 27.2.1, off screen, inactive windows, 2026-12-16) on #212.
 
 Debugging: a plain button that stays blue text stands directly in a container the push button rule does not name; a control that
 differs between a `fit` figure and the desktop has a rule keyed on `data-chrome`. Tests: IT-104.
@@ -241,7 +247,8 @@ buttons.
 `visionos` and `tvos` (R-PACK-048.C6). Only the [pack gallery](gallery.md#one-entry-per-platform) reads it, from the reference data.
 
 **The version.** `Platform.version` is what a platform imitates (`"version": "macOS 26 SDK"`), empty when `pack.json` gives
-none; the Reference (`imitated` in `gen_reference.py`) and the gallery's facts then show the pack's own.
+none; the Reference (`imitated` in `gen_reference.py`) and the gallery's facts then show the pack's own. A platform's Reference page
+writes the framework's name, without the versions of the pack, before the platform's own (R-PACK-047.C6).
 
 **The samples.** `Platform.samples` maps an element, own or inherited, to the sample its entry shows on that platform, before the
 element's own (R-PACK-048.C5). Only `gen_reference.py` reads it; the TypeScript registry does not parse it, as the gallery takes its
@@ -274,7 +281,8 @@ after the dark rule, so the frame is dark in either appearance; `formVariants` (
 drawn}}}`, merged per form over the parent's) is read by `Pack.form_variant(device, element, variant)`, which the
 renderer calls with `renderer.device` (set by the figure assembler). `select` in `roles/controls` uses it: a Picker
 of style `.menu`/`.automatic` at `watch` is drawn as the wheel (a `DatePicker` of `.automatic` too), with `data-variant="wheel"` and a
-`.mkd-wheel__label` holding its label; an unmapped wheel's markup is unchanged.
+`.mkd-wheel__label` holding its label; an unmapped wheel's markup is unchanged. `swiftui` maps `desktop` and `wide` as well (#212). A
+child's entry for an element at a form replaces the parent's whole one, so `catalyst` repeats them beside its own at `desktop`.
 
 Chrome (`render/chrome`, `watchos`): `.mkd-chrome--status` holds `.mkd-chrome__title` (the navigation title,
 `watch_title`/`watchTitle`: that of the page shown, which `watch_page`/`watchPage` finds: a root `TabView`'s selected
@@ -1768,7 +1776,8 @@ Four `pack.json` keys, read by both registries and inherited (R-PACK-002.C12 to 
 | Tokens and icons | `fg-3`, `success`; `fork.knife`, `leaf`, `cup.and.saucer`, `birthday.cake`, `flame` | readable tertiary text (45 % black, 42 % white) and the increased-contrast green; five glyphs drawn anew; the notice extends swiftui's with Mac Catalyst and UIKit |
 
 **What it takes from SwiftUI for macOS.** The Mac idiom is drawn as `desktop`, so `swiftui-mac-windows.css` applies to it: plain
-buttons are push buttons, sheets cards, a `TabView` a segmented control, and form rows stand as on a Mac. The iPad idiom is
+buttons are push buttons, sheets cards, a `TabView` a segmented control, form rows stand as on a Mac, and alerts, `DatePicker`, `Picker`,
+`Stepper` and the loose text fields are the Mac's (#212). A `.switch` stays a check box there, and `UIDatePicker` and `UIStepper` keep their own look. The iPad idiom is
 `tablet` and keeps the iPadOS look. The new elements are inherited (246 in all); Catalyst has no platforms, so none is left
 out although Apple lists only `DisclosureTableRow` for it, and none of the watch's three.
 
@@ -1914,3 +1923,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.193 | 2026-12-15 | `swiftui`: macOS windows, file panels, sheets, tabs, push buttons, check boxes, form rows and the Table's disclosure and sorting in `swiftui-mac-windows.css`; a platform's `version`; what `catalyst` takes of it (R-PACK-048.C3, C9 to C12, R-PACK-047.C1, #195) |
 | 0.3.194 | 2026-12-15 | `swiftui`: the watch's controls, presentations, Now Playing and notifications in `swiftui-watch-controls.css`; a platform's `samples`; what the watchOS entry lists (R-PACK-048.C4 to C6, C13 to C15, R-PACK-047.C1, R-DEV-011.C33 to C39) (#196) |
 | 0.3.195 | 2026-12-15 | `swiftui`: the User guide's page per platform and the ids kept on `packs/swiftui.md` (R-PACK-048.C7, #197) |
+| 0.3.199 | 2026-12-16 | `swiftui`: the Mac's date field, radio buttons, switch, alert and smaller controls in `swiftui-mac-windows.css`; `formVariants` for `desktop` and `wide`; buttons of a `.columns` form on a phone; the Reference names a platform's own version; what `catalyst` takes of it (R-PACK-048.C8, C11, C16, C17, R-PACK-047.C6, R-DEV-011.C13, #212) |
