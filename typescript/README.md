@@ -383,6 +383,7 @@ status bar (diagnostic count and a breadcrumb whose crumbs select their node).
   attribute names (`{"patterns": [{id, title, file, packs?, omit?, variants?, device?, chrome?, …}]}`,
   each `file` relative to it; the gallery's is `shared/patterns/index.json`), read when the picker first
   opens, or from `d.templates = [{id, title, code, options}]`. Without either the picker offers Blank.
+  A template that names no device is added on the active mockup's platform.
   `d.run("newMockup", {code, options})` adds a mockup at once. The rules (`templatesFor`,
   `pickerTemplates`, `newMockupOptions`, …) are in `mockitdown/design`. Parts `template-backdrop`,
   `template-list`, `template`, `template-preview`, `template-error`, `template-cancel`, `template-create`.
@@ -400,6 +401,9 @@ and an Add button. Inside a designer it joins the designer's session; elsewhere 
   assets `loadAssetsFromUrl` loads: the pack's own first, then the inherited core vocabulary, in groups
   by role category (Frames, Bars, Layouts, Collections, Content, Overlays, Annotations), after a
   Components group of the structs the mockup declares or imports.
+- For a pack presented on several platforms (`swiftui`), only the elements available on the platform of the
+  mockup's device, drawn with that `platform` and its samples. This narrows the list alone: an element the
+  platform lacks renders, pastes and adds (`gallery.add(name)`) as before.
 - Nothing selected: what the root of a mockup accepts; one node selected: what its element accepts
   (`allowedChildren`). The footer "Hidden here (n)" lists the others under the reason the role rules give.
 - The search field, mirrored by `gallery.filter`, keeps the cards whose name, role or doc line contains
@@ -410,7 +414,7 @@ and an Add button. Inside a designer it joins the designer's session; elsewhere 
   inserts the element as its sample's call (see New elements below) through `session.insert(code)`: as the last child of the selected node, else at the
   end of the mockup's top level, then selects it; the session notifies `insert` (`mockitdown-insert`).
   `gallery.add(name)` does the same from a host's menu.
-- `gallery.state` (`{mockup, pack, parent, cards, hidden}`), `gallery.rendered`; parts `search`, `list`,
+- `gallery.state` (`{mockup, pack, platform, parent, cards, hidden}`), `gallery.rendered`; parts `search`, `list`,
   `group`, `card`, `name`, `add`, `preview`, `hidden`, `reason`.
 
 ### New elements
@@ -482,13 +486,23 @@ properties panel, elsewhere set `inspector.session`. Its fields come from the ty
   device, width, height, appearance, title, caption and Elements table options), each edit one
   `options` step. The device choices are the forms of the mockup's pack (`Pack.forms()`, then `fit`):
   `swiftui` offers `watch`, `vision` and `tv`, a pack without them does not.
+- The pack choices are grouped as the pack gallery's menu is, one per platform of a pack that names
+  platforms: SwiftUI for macOS under Desktop, SwiftUI for iOS and iPadOS under Mobile. Choosing one sets
+  `pack` and the platform's default `device` in one undo step; `platform` is written only where pack and
+  device would mean another platform. A mockup's platform is read from its device, so
+  `{pack: "swiftui", device: "desktop"}` shows as SwiftUI for macOS and is not rewritten. The groups come from
+  `dist/shared/reference/index.json` (`loadPackIndex()`); without it the choices are one sorted list.
 - The model is `mockitdown/design`'s, usable without the element:
 
 ```js
-import { inspect, setField, setOption, addArgument, addModifier, removeField } from "mockitdown/design";
+import { inspect, setField, setOption, addArgument, addModifier, removeField, packChoices, mockupPlatform } from "mockitdown/design";
+import { loadPackIndex } from "mockitdown";
 const view = inspect(session, "mui");           // {view, node, arguments, state, modifiers, identity, addArguments, addModifiers, options}
 setField(session, view.state.find((f) => f.label === "variant"), "outlined");   // {ok} | {ok: false, error, diagnostics}
 setOption(session, "device", "tablet");
+setOption(session, "pack", "swiftui/macos");    // pack and default device of a platform; a plain pack id sets the pack
+packChoices(await loadPackIndex());             // [{title, choices: [{value, label, pack, platform}]}] for a host's own menu
+mockupPlatform(session, "Sign in");             // the platform a mockup is on, or null
 setOption(session, "device", "watch", "swiftui");   // the pack the mockup renders in, by default its document pack
 ```
 

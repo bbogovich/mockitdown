@@ -6,8 +6,12 @@
  * fetching (A-WEB-4.K1): the caller reads the index and the files.
  */
 
+import type { Platform } from "../core/packs/registry.js";
+import { parseTree } from "../core/syntax/tree.js";
 import { mockupPack, type DesignDocument } from "./document.js";
 import { NEW_MOCKUP_CODE } from "./frames.js";
+import { packOf } from "./inspect-edits.js";
+import { choosePack, mockupPlatform, platformFor, screenDevice, type PlatformContext } from "./platforms.js";
 
 /** An entry of a patterns index; keys not named here are kept. */
 export interface TemplateEntry {
@@ -61,6 +65,20 @@ export function templatesFor<T extends TemplateEntry>(entries: readonly T[], pac
 }
 
 /**
+ * The examples shown for the pack (its own first, then the shared ones): on a platform, its own of that
+ * platform's device forms, and the shared ones unless the platform does not offer them (R-PACK-048.C6).
+ */
+export function examplesOn<T extends TemplateEntry>(
+  patterns: readonly T[], reference: { id: string; device?: string }, platform: { devices: readonly string[]; shared_examples?: boolean } | null,
+): T[] {
+  const all = templatesFor(patterns, reference.id);
+  if (!platform) return all;
+  return all.filter((p) => (Array.isArray(p.packs)
+    ? platform.devices.includes(String(p.device ?? reference.device))
+    : platform.shared_examples !== false));
+}
+
+/**
  * The entries of a patterns index's text, those without an `id`, a `title` and a `file` left out; an
  * `Error` whose message says why when the text is not an index (C2).
  */
@@ -88,6 +106,11 @@ export function templatePack(document: DesignDocument, active: string | null): s
   return (active === null ? null : mockupPack(document, active)) ?? defaultPack(document);
 }
 
+/** The platform new mockups join (R-TOOL-015.C6): the active mockup's; null without one, and for a pack without platforms. */
+export function templatePlatform(session: PlatformContext, active: string | null): Platform | null {
+  return active === null ? null : mockupPlatform(session, active);
+}
+
 /** The picker's list for an index's entries in `pack` (C3): Blank, then what {@link templatesFor} gives. */
 export function pickerTemplates(entries: readonly TemplateEntry[], pack: string): DesignTemplate[] {
   return [BLANK_TEMPLATE, ...templatesFor(entries, pack).map((e) => ({
@@ -98,10 +121,22 @@ export function pickerTemplates(entries: readonly TemplateEntry[], pack: string)
 
 /**
  * The options of a mockup made from `template` (C6): the template's own and, when `pack` is not the
- * document's default pack, `pack` (a pack the template names itself wins); undefined for none.
+ * document's default pack, `pack` (a pack the template names itself wins); undefined for none. A template
+ * of `platform`'s pack that names no device, in its options or in `code`, also gets the platform's default
+ * device where the mockup would otherwise be on another platform.
  */
-export function newMockupOptions(document: DesignDocument, pack: string, template: DesignTemplate): Record<string, unknown> | undefined {
-  const options = { ...(pack === defaultPack(document) ? {} : { pack }), ...(template.options ?? {}) };
+export function newMockupOptions(
+  document: DesignDocument, pack: string, template: DesignTemplate, platform: Platform | null = null, code: string = template.code ?? "",
+): Record<string, unknown> | undefined {
+  const options: Record<string, unknown> = { ...(pack === defaultPack(document) ? {} : { pack }), ...(template.options ?? {}) };
+  const to = platform && options.device === undefined && options.platform === undefined ? packOf(String(options.pack ?? pack)) : null;
+  if (platform && to?.platforms.includes(platform)) {
+    const defaults = document.defaults ?? {};
+    if (platformFor(to, { ...defaults, ...options }) !== platform && screenDevice(parseTree(code).tree?.module) === null) {
+      const chosen = choosePack(options, defaults, { pack: to, platform });
+      for (const key of ["device", "platform"]) if (chosen[key] !== undefined) options[key] = chosen[key];
+    }
+  }
   return Object.keys(options).length ? options : undefined;
 }
 

@@ -19,7 +19,6 @@ import type * as A from "../core/syntax/ast.js";
 import type { Diagnostic } from "../core/diagnostics.js";
 import { iconNames } from "../core/icons.js";
 import { APPEARANCES, DEVICES } from "../core/options.js";
-import { registry } from "../core/packs/registry.js";
 import type { TypeSpec } from "../core/paramtypes.js";
 import { parameterTypes, rolesLoaded } from "../core/roles.js";
 import type { EditOp } from "../core/syntax/edit.js";
@@ -31,6 +30,7 @@ import {
   argsCode, codeOf, controlOf, defaultCode, leadingComment, matchArgs, modifierList, numberValue, readValue, stringOf, TEXT,
   valueCode, type ChainModifier,
 } from "./inspect-values.js";
+import { choosePack, mockupPlatform, packChoices, packChoiceValue, readPackChoice, type PackChoiceGroup, type PackIndex } from "./platforms.js";
 import type { DesignSession } from "./session.js";
 
 /** The control a field is edited with (C3); `code` for a value the typed controls cannot express. */
@@ -73,6 +73,8 @@ export interface InspectorField {
   readonly removable: boolean;
   /** The values a `choice` offers ("" first: unset), or the icon names an `icon` field suggests. */
   readonly choices?: readonly string[];
+  /** The `choices` under their headings, with what each is called: the packs of the Mockup tab (R-PACK-047.C9). */
+  readonly groups?: readonly PackChoiceGroup[];
   /** The note shown with the field ("not understood by this pack"). */
   readonly note?: string;
   /** Where the value is written. */
@@ -136,9 +138,10 @@ const IDENTITY_MODIFIERS = new Set(["id", "ref"]);
 /**
  * What the inspector shows for the session's selection (C1): the four groups of the single selected
  * node of the active mockup, the count of several (C12), or the Mockup tab when nothing is selected
- * (C10). `pack` is the pack the active mockup renders in, by default its document pack.
+ * (C10). `pack` is the pack the active mockup renders in, by default its document pack; `index` the pack
+ * index whose groups the packs are offered in (R-PACK-047.C9), without it one sorted list.
  */
-export function inspect(session: DesignSession, pack?: string | null): Inspection {
+export function inspect(session: DesignSession, pack?: string | null, index: PackIndex | null = null): Inspection {
   const name = session.active;
   const packId = name === null ? null : pack ?? mockupPack(session.document, name);
   const base = {
@@ -149,7 +152,7 @@ export function inspect(session: DesignSession, pack?: string | null): Inspectio
   if (session.selection.length > 1) return { ...base, view: "multiple" };
   const tree = session.tree(name);
   const node = session.selection.length && tree ? tree.byId(session.selection[0]!) : null;
-  if (!node || !tree) return { ...base, view: "mockup", options: mockupFields(session, name, packId) };
+  if (!node || !tree) return { ...base, view: "mockup", options: mockupFields(session, name, packId, index) };
   const p = packOf(packId);
   const info = { id: node.id, name: node.name, ordinal: node.ordinal, kind: node.kind };
   const identity = identityFields(tree, node);
@@ -330,7 +333,8 @@ export function removeModifier(session: DesignSession, name: string, index = 0):
 /**
  * Set one option of the active mockup from the Mockup tab (C10): `""` or null removes the mockup's own
  * value; a value the option's control refuses is reported and not applied. One `options` change,
- * coalesced with `mockup:<name>:<option>`.
+ * coalesced with `mockup:<name>:<option>`. `pack` takes a pack's id or `<pack>/<platform>`, which also sets
+ * the platform's default device ({@link choosePack}, R-PACK-047.C9).
  */
 export function setOption(session: DesignSession, key: string, input: unknown, pack?: string | null): FieldResult {
   const name = session.active;
@@ -338,6 +342,18 @@ export function setOption(session: DesignSession, key: string, input: unknown, p
   const mockup = session.mockup(name)!;
   const field = mockupFields(session, name, pack ?? mockupPack(session.document, name)).find((f) => f.key === `option:${key}`);
   if (!field || field.control === "readonly") return refuse(`${JSON.stringify(key)} is not an option the Mockup tab sets`);
+  const own: Record<string, unknown> = { ...(mockup.options ?? {}) };
+  const commit = (next: Record<string, unknown>): FieldResult => {
+    const r = session.setOptions(name, Object.keys(next).length ? next : null, { coalesce: `mockup:${name}:${key}` });
+    return "error" in r ? refuse(r.error) : { ok: true };
+  };
+  if (key === "pack" && input !== null && input !== "") {
+    const chosen = readPackChoice(String(input));
+    if (!chosen) return refuse(notOneOf(input, field));
+    const next = choosePack(own, session.document.defaults ?? {}, chosen);
+    const same = Object.keys({ ...own, ...next }).every((k) => own[k] === next[k]);
+    return same ? { ok: true } : commit(next);
+  }
   let value: unknown;
   if (input === null || input === "") value = null;
   else if (field.control === "number") {
@@ -346,10 +362,9 @@ export function setOption(session: DesignSession, key: string, input: unknown, p
     value = r.value;
   } else if (field.control === "switch") value = input === true || input === "true";
   else if (field.control === "choice") {
-    if (!field.choices!.includes(String(input))) return refuse(`${JSON.stringify(String(input))} is not one of ${field.choices!.filter(Boolean).join(", ")}`);
+    if (!field.choices!.includes(String(input))) return refuse(notOneOf(input, field));
     value = String(input);
   } else value = String(input);
-  const own: Record<string, unknown> = { ...(mockup.options ?? {}) };
   if (value === null) {
     if (!(key in own)) return { ok: true };
     delete own[key];
@@ -357,9 +372,11 @@ export function setOption(session: DesignSession, key: string, input: unknown, p
     if (own[key] === value) return { ok: true };
     own[key] = value;
   }
-  const r = session.setOptions(name, Object.keys(own).length ? own : null, { coalesce: `mockup:${name}:${key}` });
-  return "error" in r ? refuse(r.error) : { ok: true };
+  return commit(own);
 }
+
+const notOneOf = (input: unknown, field: InspectorField): string =>
+  `${JSON.stringify(String(input))} is not one of ${field.choices!.filter(Boolean).join(", ")}`;
 
 /** The icon names an `icon` field suggests (C3); empty before the shared assets are loaded. */
 export function iconSuggestions(): string[] {
@@ -444,9 +461,10 @@ function identityFields(tree: SyntaxTree, node: ViewNode): InspectorField[] {
 
 /**
  * The Mockup tab's fields (C10): the active mockup's name and options, inherited values shown. The device
- * choices are the forms of `pack`, the pack the mockup renders in (R-DEV-011.C11).
+ * choices are the forms of `pack`, the pack the mockup renders in (R-DEV-011.C11); the pack choices those of
+ * {@link packChoices} in `index`'s groups, the one shown naming the mockup's platform (R-PACK-047.C9).
  */
-function mockupFields(session: DesignSession, name: string, pack: string | null): InspectorField[] {
+function mockupFields(session: DesignSession, name: string, pack: string | null, index: PackIndex | null = null): InspectorField[] {
   const own = session.mockup(name)!.options ?? {};
   const merged = mockupOptions(session.document, name) ?? {};
   const field = (key: string, control: InspectorControl, type: TypeSpec | null, choices?: string[]): InspectorField => {
@@ -459,12 +477,15 @@ function mockupFields(session: DesignSession, name: string, pack: string | null)
     };
   };
   const size: TypeSpec = { type: "number", min: 1 };
+  const groups = packChoices(index);
+  const packs = field("pack", "choice", null, ["", ...groups.flatMap((g) => g.choices.map((c) => c.value))]);
+  const shown = typeof packs.value === "string" ? packChoiceValue(packs.value, mockupPlatform(session, name, packs.value)) : null;
   return [
     {
       key: "option:name", label: "name", control: "readonly", type: null, value: name, code: null, present: true, understood: true,
       removable: false, target: { kind: "option", key: "name" }, form: "string",
     },
-    field("pack", "choice", null, ["", ...[...registry.ids()].sort()]),
+    { ...packs, value: shown, groups },
     field("device", "choice", null, ["", ...(packOf(pack)?.forms() ?? [...DEVICES.keys()]), "fit"]),
     field("width", "number", size),
     field("height", "number", size),

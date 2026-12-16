@@ -12,7 +12,9 @@
  * their roles, doc lines and samples come from the reference data the package publishes in
  * `dist/shared/reference/<pack>.json` (R-WEB-001.C17), fetched beside the shared assets
  * `loadAssetsFromUrl` loads ({@link referenceUrl}); a pack without reference data lists its registered
- * elements without previews.
+ * elements without previews. In a pack with platforms (R-PACK-047.C9) it lists only the elements available
+ * on the platform of the mockup's device, with their samples there, drawn with that `platform`; Hidden here
+ * leaves the others out too. They still work in the mockup, and `add` still inserts them.
  *
  * With nothing selected the gallery shows what the root of a mockup accepts; with a selection, what the
  * first selected node's element accepts (`allowedChildren`, R-PACK-016.C7). The footer group "Hidden
@@ -21,7 +23,7 @@
  * its text, ignoring case (a component by its name); it does not narrow Hidden here.
  *
  * Each card shows the element's name and a preview, a `mockitdown-mockup` of its sample with
- * `device="fit"` in the pack, created when the card comes within 200 px of the gallery's visible part
+ * `device="fit"` in the pack (and platform), created when the card comes within 200 px of the gallery's visible part
  * (IntersectionObserver) and kept for the pack. Add, a double-click on the card or Enter on the focused
  * card inserts the element through `session.insert` (R-EDIT-006) as the top-level call of its sample
  * without trailing closures, else `<Name>()` (R-TOOL-006.C1, {@link insertCode}): as the last child of
@@ -35,13 +37,17 @@
 
 import { allowedChildren, assetsLoaded, canContain, registry, roleRule, ROLE_CATEGORIES, sampleCall, type Pack, type RoleCategory } from "../core/index.js";
 import { mockupOptions, mockupPack, newDesign } from "../design/document.js";
+import { elementsOn, mockupPlatform } from "../design/platforms.js";
 import { DesignSession, type DesignNotification } from "../design/session.js";
 import type { EditRefusal, EditResult } from "../core/syntax/edit.js";
-import { defaultAssetsUrl, loadAssetsFromUrl } from "./assets.js";
+import { loadAssetsFromUrl } from "./assets.js";
 import { armDrag } from "./drag.js";
 import { baseUrls, evaluateWithImports, MOCKUP_TAG } from "./mockup.js";
+import { loadReference, type ReferenceElement } from "./reference.js";
 import { RenderScheduler } from "./scheduler.js";
 import { SessionLink } from "./session-link.js";
+
+export { loadReference, referenceUrl, type ReferenceData, type ReferenceElement } from "./reference.js";
 
 export const GALLERY_TAG = "mockitdown-gallery";
 /** The attributes the gallery observes: the base URL its mockups' imports resolve against. */
@@ -54,23 +60,6 @@ export const CATEGORY_TITLES: Readonly<Record<RoleCategory, string>> = {
   frame: "Frames", bar: "Bars", layout: "Layouts", collection: "Collections", content: "Content",
   overlay: "Overlays", annotation: "Annotations",
 };
-
-/** One element of a pack's reference data (`shared/reference/<pack>.json`, R-PACK-013). */
-export interface ReferenceElement {
-  name: string;
-  role: string;
-  doc: string;
-  /** Whether the pack defines it itself (else it is inherited). */
-  own: boolean;
-  /** Its sample code, or null when the data has none. */
-  sample: string | null;
-}
-
-/** A pack's reference data: what the gallery reads of it. */
-export interface ReferenceData {
-  id: string;
-  elements: ReferenceElement[];
-}
 
 /** One card of the gallery. */
 export interface GalleryCard {
@@ -90,50 +79,14 @@ export interface GalleryState {
   /** The mockup and pack shown; null when the session has no active mockup. */
   mockup: string | null;
   pack: string | null;
+  /** The platform of the pack the mockup is on, whose elements are listed (R-PACK-047.C9); null in a pack without platforms. */
+  platform: string | null;
   /** The element the cards may go into, null for the root of the mockup. */
   parent: string | null;
   /** Every card the selection allows, before the search. */
   cards: GalleryCard[];
   /** The elements the selection filters out, by reason (C7). */
   hidden: { reason: string; elements: string[] }[];
-}
-
-const references = new Map<string, Promise<ReferenceData>>();
-
-/** The URL of a pack's reference data: `reference/<pack>.json` under the shared-assets base (C2). */
-export function referenceUrl(pack: string, base: string | URL = defaultAssetsUrl()): string {
-  let href = new URL(String(base), (globalThis as { location?: { href: string } }).location?.href).href;
-  if (!href.endsWith("/")) href += "/";
-  return new URL(`reference/${encodeURIComponent(pack)}.json`, href).href;
-}
-
-/** Fetch a pack's reference data once per URL; a failed fetch is forgotten so it can be retried. */
-export function loadReference(pack: string, base?: string | URL): Promise<ReferenceData> {
-  const url = referenceUrl(pack, base);
-  let p = references.get(url);
-  if (!p) {
-    p = (async () => {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`mockitdown: cannot load ${url} (HTTP ${res.status})`);
-      const raw = (await res.json()) as { id?: unknown; elements?: unknown };
-      const elements: ReferenceElement[] = [];
-      for (const e of Array.isArray(raw.elements) ? raw.elements : []) {
-        const r = e as Record<string, unknown>;
-        if (typeof r.name !== "string") continue;
-        elements.push({
-          name: r.name,
-          role: typeof r.role === "string" ? r.role : "unknown",
-          doc: typeof r.doc === "string" ? r.doc : "",
-          own: r.own === true,
-          sample: typeof r.sample === "string" && r.sample ? r.sample : null,
-        });
-      }
-      return { id: typeof raw.id === "string" ? raw.id : pack, elements };
-    })();
-    references.set(url, p);
-    p.catch(() => references.delete(url));
-  }
-  return p;
 }
 
 /**
@@ -156,9 +109,17 @@ export function matchesFilter(card: Pick<GalleryCard, "name" | "role" | "doc" | 
 /**
  * The gallery's state for a pack and a parent element (C1, C5-C7): the cards `parent` (null for the root)
  * may hold, grouped and ordered, and the refused elements by reason. `reference` gives the elements'
- * order, roles, doc lines and samples; `structs` the mockup's components.
+ * order, roles, doc lines and samples; `structs` the mockup's components. With a `platform` of the pack only
+ * the elements available there are listed, with their samples there (R-PACK-047.C9).
  */
-export function galleryState(pack: Pack, parent: string | null, reference: readonly ReferenceElement[], structs: readonly string[], mockup: string | null = null): GalleryState {
+export function galleryState(
+  pack: Pack, parent: string | null, elements: readonly ReferenceElement[], structs: readonly string[], mockup: string | null = null,
+  platform: string | null = null,
+): GalleryState {
+  const here = elementsOn({ elements, platforms: pack.platforms }, platform === null ? null : pack.platform(platform));
+  const on = new Map([...here.only, ...here.own, ...here.core].map((e) => [e.name, e]));
+  const reference = elements.filter((e) => on.has(e.name))
+    .map(({ name, role, doc, own }) => ({ name, role, doc, own, sample: on.get(name)!.sample }));
   const result = allowedChildren(pack, parent);
   const allowed = new Set(result.allowed);
   const listed = new Set(reference.map((e) => e.name));
@@ -174,7 +135,7 @@ export function galleryState(pack: Pack, parent: string | null, reference: reado
   const hidden = result.refused
     .map((g) => ({ reason: g.reason, elements: g.elements.filter((n) => listed.has(n)) }))
     .filter((g) => g.elements.length);
-  return { mockup, pack: pack.id, parent, cards, hidden };
+  return { mockup, pack: pack.id, platform, parent, cards, hidden };
 }
 
 const GALLERY_CSS = `:host([hidden]){display:none}
@@ -214,8 +175,8 @@ export class GalleryElement extends Base {
   #search: HTMLInputElement;
   #list: HTMLElement;
   #filter = "";
-  #state: GalleryState = { mockup: null, pack: null, parent: null, cards: [], hidden: [] };
-  /** Created previews by `<pack>\n<name>`, kept across redraws. */
+  #state: GalleryState = { mockup: null, pack: null, platform: null, parent: null, cards: [], hidden: [] };
+  /** Created previews by `<pack>\n<platform>\n<name>`, kept across redraws. */
   #previews = new Map<string, HTMLElement>();
   /** The samples of the shown pack's elements by name, hidden ones included (R-TOOL-006.C1). */
   #samples = new Map<string, string | null>();
@@ -343,7 +304,7 @@ export class GalleryElement extends Base {
     const stale = (): boolean => this.#scheduler.stale(generation);
     const session = this.session;
     const name = session.active;
-    let state: GalleryState = { mockup: null, pack: null, parent: null, cards: [], hidden: [] };
+    let state: GalleryState = { mockup: null, pack: null, platform: null, parent: null, cards: [], hidden: [] };
     let samples = new Map<string, string | null>();
     try {
       if (name !== null && session.mockup(name)) {
@@ -358,14 +319,15 @@ export class GalleryElement extends Base {
         try {
           reference = (await loadReference(packId)).elements;
         } catch {
-          reference = [...pack.elements.values()].map((el) => ({ name: el.name, role: el.role, doc: "", own: false, sample: null }));
+          reference = [...pack.elements.values()].map((el) => ({ name: el.name, role: el.role, doc: "", own: false, sample: null, platforms: pack.availability(el.name) }));
         }
         if (stale()) return;
-        samples = new Map(reference.map((e) => [e.name, e.sample]));
+        const platform = mockupPlatform(session, name, packId)?.id ?? null;
+        samples = new Map(reference.map((e) => [e.name, (platform === null ? undefined : e.platform_samples?.[platform]?.sample) ?? e.sample]));
         const tree = session.tree(name);
         const first = session.selection.length && tree ? tree.byId(session.selection[0]!) : null;
         const structs = evaluation.structs.length ? evaluation.structs : (tree?.module.structs.map((s) => s.name) ?? []);
-        state = galleryState(pack, first ? first.name : null, reference, structs, name);
+        state = galleryState(pack, first ? first.name : null, reference, structs, name, platform);
       }
     } catch {
       // A mockup that cannot be evaluated keeps the last cards.
@@ -418,7 +380,7 @@ export class GalleryElement extends Base {
       list.className = "mkd-gallery__cards";
       list.setAttribute("role", "list");
       list.setAttribute("aria-labelledby", h.id);
-      for (const c of cards) list.append(this.#card(c, state.pack!));
+      for (const c of cards) list.append(this.#card(c, state.pack!, state.platform));
       section.append(h, list);
       out.push(section);
     }
@@ -462,7 +424,7 @@ export class GalleryElement extends Base {
     if (current) current.tabIndex = 0;
   }
 
-  #card(c: GalleryCard, pack: string): HTMLElement {
+  #card(c: GalleryCard, pack: string, platform: string | null): HTMLElement {
     const doc = this.#list.ownerDocument;
     const el = doc.createElement("div");
     el.className = "mkd-gallery__card";
@@ -506,8 +468,9 @@ export class GalleryElement extends Base {
       preview.className = "mkd-gallery__preview";
       preview.setAttribute("part", "preview");
       preview.setAttribute("aria-hidden", "true");
-      preview.dataset.key = `${pack}\n${c.name}`;
+      preview.dataset.key = `${pack}\n${platform ?? ""}\n${c.name}`;
       preview.dataset.pack = pack;
+      if (platform !== null) preview.dataset.platform = platform;
       preview.dataset.sample = c.sample;
       const kept = this.#previews.get(preview.dataset.key);
       if (kept) preview.append(kept);
@@ -525,6 +488,7 @@ export class GalleryElement extends Base {
       mockup = preview.ownerDocument.createElement(MOCKUP_TAG);
       mockup.setAttribute("device", "fit");
       mockup.setAttribute("pack", preview.dataset.pack ?? "base");
+      if (preview.dataset.platform) mockup.setAttribute("platform", preview.dataset.platform);
       (mockup as HTMLElement & { code: string }).code = preview.dataset.sample ?? "";
       this.#previews.set(key, mockup);
     }

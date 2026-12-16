@@ -25,6 +25,7 @@ export {
   CATEGORY_TITLES, GALLERY_ATTRIBUTES, GALLERY_TAG, GalleryElement, galleryState, insertCode, loadReference, matchesFilter,
   PREVIEW_MARGIN, referenceUrl, type GalleryCard, type GalleryState, type ReferenceData, type ReferenceElement,
 } from "./elements/gallery.js";
+export { loadPackIndex } from "./elements/reference.js";
 export { INSPECTOR_DEBOUNCE_MS, INSPECTOR_TAG, InspectorElement } from "./elements/inspector.js";
 export { CODE_ATTRIBUTES, CODE_TAG, CodeElement, type CodeDiagnostic, type CodeRange } from "./elements/code.js";
 export { DIAGNOSTICS_TAG, DiagnosticsElement } from "./elements/diagnostics.js";

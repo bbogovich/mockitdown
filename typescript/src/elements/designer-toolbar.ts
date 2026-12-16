@@ -7,8 +7,8 @@
  * in the session (A-WEB-5.K2). Imports nothing from designer.ts.
  */
 
-import { registry } from "../core/index.js";
 import { mockupOptions, mockupPack } from "../design/document.js";
+import { mockupDevice, mockupPlatform } from "../design/platforms.js";
 import { ZOOM_STEPS } from "../design/canvas.js";
 import type { DesignSession } from "../design/session.js";
 
@@ -36,15 +36,12 @@ export function drawStatus(el: StatusParts, session: DesignSession): void {
   el.name.textContent = name ?? "";
   const pack = name === null ? null : mockupPack(session.document, name);
   const options = name === null ? null : mockupOptions(session.document, name);
-  let device = typeof options?.device === "string" ? options.device : null;
-  if (device === null && pack !== null) {
-    try {
-      device = registry.get(pack).device;
-    } catch {
-      device = null;
-    }
-  }
-  el.pack.textContent = pack ?? "";
+  const named = typeof options?.device === "string" ? options.device : null;
+  const device = named ?? (name === null ? null : mockupDevice(session, name));
+  // A pack with platforms is called by the mockup's platform (R-PACK-047.C9).
+  el.pack.textContent = (name === null ? null : mockupPlatform(session, name)?.name) ?? pack ?? "";
+  // A narrow toolbar cuts the name short; the tooltip has it whole.
+  el.pack.title = `Pack: ${el.pack.textContent}`;
   el.device.textContent = device ?? "";
   el.pack.hidden = pack === null;
   el.device.hidden = device === null;

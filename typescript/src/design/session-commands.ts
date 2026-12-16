@@ -13,6 +13,7 @@ import { edit, type EditRefusal, type EditResult } from "../core/syntax/edit.js"
 import { reparse, type SyntaxTree, type TextEdit, type ViewNode } from "../core/syntax/tree.js";
 import { planChoices, selectionCommands, type PlanContext } from "./command-plans.js";
 import { mockupPack, type DesignDocument } from "./document.js";
+import { mockupPlatform } from "./platforms.js";
 import { diff, insertedNode } from "./session-helpers.js";
 import {
   COMMANDS,
@@ -89,7 +90,8 @@ export function listCommands({ session }: CommandHost): DesignCommand[] {
 /** What a prompt for the `{name}` of `command` offers (R-EDIT-009.C13; {@link planChoices}). */
 export function commandChoices({ session }: CommandHost, command: string): CommandChoices {
   const { tree, pack } = commandContext(session);
-  return planChoices(session, tree, pack, command);
+  const platform = session.active === null ? null : mockupPlatform(session, session.active, pack);
+  return planChoices(session, tree, pack, command, platform?.id ?? null);
 }
 
 /** Run a command by its name with its arguments (R-EDIT-009.C8), each through the session's method; an unknown name is refused. */

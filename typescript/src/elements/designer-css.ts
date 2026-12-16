@@ -32,6 +32,8 @@ export const DESIGNER_CSS = `:host{display:block;position:relative;height:32rem;
 .mkd-designer__help:hover{background:var(--mkd-designer-pressed-background,#e2e4ea)}
 .mkd-designer__help:focus-visible{outline:2px solid var(--mkd-selection-color,#ff8a00);outline-offset:1px}
 .mkd-designer__pack,.mkd-designer__device{font:11px/18px ui-monospace,monospace;padding:0 6px;border-radius:3px;background:var(--mkd-designer-chip-background,#eceef2)}
+.mkd-designer__pack{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;min-width:min-content}
+.mkd-designer__pack[hidden]{display:none}
 .mkd-designer__main{display:grid;min-height:0;min-width:0}
 .mkd-designer__left,.mkd-designer__right{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;box-sizing:border-box}
 .mkd-designer__left[hidden],.mkd-designer__right[hidden],.mkd-designer__resizer[hidden]{display:none}

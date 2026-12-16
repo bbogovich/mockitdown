@@ -43,6 +43,10 @@ export {
   type FieldResult, type FieldTarget, type FieldValue, type Inspection, type InspectorControl, type InspectorField, type InspectorModifier, type ValueForm,
 } from "./inspect.js";
 export {
-  BLANK_TEMPLATE, findTemplate, newMockupOptions, pickerTemplates, readTemplateIndex, templateSource, templatePack, templateShown, templatesFor,
+  BLANK_TEMPLATE, examplesOn, findTemplate, newMockupOptions, pickerTemplates, readTemplateIndex, templatePlatform, templateSource, templatePack, templateShown, templatesFor,
   type DesignTemplate, type TemplateEntry,
 } from "./templates.js";
+export {
+  choosePack, elementsOn, entriesOf, entryFor, mockupDevice, mockupPlatform, packChoices, packChoiceValue, platformFor, platformOf, readPackChoice, screenDevice,
+  type PackChoice, type PackChoiceGroup, type PackEntry, type PackIndex, type PlatformContext, type PlatformElement,
+} from "./platforms.js";

@@ -13,7 +13,8 @@
  * `#hex`, a text field suggesting icon names, a list editor, or the value's code when the controls
  * cannot express it. A labelled argument the pack does not understand carries the note "not
  * understood by this pack" and a remove control (C7). With several nodes selected it shows their
- * number (C12); with none, the Mockup tab with the active mockup's options (C10).
+ * number (C12); with none, the Mockup tab with the active mockup's options (C10), its packs offered once
+ * per platform in the groups of the pack index, which is read when the tab is first shown (R-PACK-047.C9).
  *
  * An edit is applied {@link INSPECTOR_DEBOUNCE_MS} (150 ms) after the last input in its control, or at
  * once when the control loses the focus (C8), through the model of `mockitdown/design`'s `inspect.ts`,
@@ -40,7 +41,9 @@ import {
   addArgument, addModifier, inspect, INSPECTOR_DEBOUNCE_MS, removeField, removeModifier, setField,
   type FieldResult, type Inspection, type InspectorField,
 } from "../design/inspect.js";
+import type { PackIndex } from "../design/platforms.js";
 import { DesignSession, type DesignNotification } from "../design/session.js";
+import { loadPackIndex } from "./reference.js";
 import { SessionLink } from "./session-link.js";
 
 export const INSPECTOR_TAG = "mockitdown-inspector";
@@ -122,6 +125,9 @@ export class InspectorElement extends Base {
   #packCache: { key: string; pack: string | null } | null = null;
   /** Why the last Add or Remove was refused, shown under the header until the next draw of another state. */
   #notice: string | null = null;
+  /** The pack index once read, and the reading of it; without one the packs are one sorted list. */
+  #index: PackIndex | null = null;
+  #indexRead: Promise<void> | null = null;
 
   constructor() {
     super();
@@ -143,12 +149,12 @@ export class InspectorElement extends Base {
 
   /** What the inspector shows now: the model of `inspect` (C1, C10, C12). */
   get inspection(): Inspection {
-    return this.#view ?? inspect(this.session, this.#pack());
+    return this.#view ?? inspect(this.session, this.#pack(), this.#index);
   }
 
-  /** Resolves once the inspector shows the session's state: it draws synchronously. */
+  /** Resolves once the inspector shows the session's state: it draws synchronously, the packs' groups once their index is read. */
   get rendered(): Promise<void> {
-    return Promise.resolve();
+    return this.#indexRead ?? Promise.resolve();
   }
 
   /** Apply every typed value still waiting for its debounce (C8). */
@@ -192,6 +198,14 @@ export class InspectorElement extends Base {
         break;
     }
     this.#link.forward(n);
+  }
+
+  /** Read the pack index once, and draw the Mockup tab again with its groups; without it the list stays flat. */
+  #readIndex(): void {
+    this.#indexRead ??= loadPackIndex().then((index) => {
+      this.#index = index;
+      if (this.#view?.view === "mockup") this.#draw();
+    }, () => undefined);
   }
 
   /** The pack the active mockup renders in: the one its evaluation selects, else its document pack. */
@@ -269,8 +283,9 @@ export class InspectorElement extends Base {
 
   #draw(): void {
     if (!this.#link.current) return;
-    const view = inspect(this.#link.current, this.#pack());
+    const view = inspect(this.#link.current, this.#pack(), this.#index);
     this.#view = view;
+    if (view.view === "mockup") this.#readIndex();
     const focus = this.#focusState();
     const doc = this.#body.ownerDocument;
     const out: Node[] = [];
@@ -400,7 +415,19 @@ export class InspectorElement extends Base {
         const s = el(doc, "select", { id, part: "input" }) as HTMLSelectElement;
         const choices = [...(f.choices ?? [])];
         if (text && !choices.includes(text)) choices.push(text);
-        for (const c of choices) s.append(el(doc, "option", { value: c }, c === "" ? "(default)" : c));
+        const option = (c: string, label = c): HTMLElement => el(doc, "option", { value: c }, c === "" ? "(default)" : label);
+        const grouped = new Set<string>();
+        const groups = (f.groups ?? []).map((g) => {
+          for (const c of g.choices) grouped.add(c.value);
+          const options = g.choices.map((c) => option(c.value, c.label));
+          if (!g.title) return options;
+          const group = el(doc, "optgroup", { label: g.title });
+          group.append(...options);
+          return [group];
+        });
+        const alone = choices.filter((c) => !grouped.has(c)).map((c) => option(c));
+        // "(default)" comes first, a value the list does not offer last.
+        s.append(...alone.slice(0, 1), ...groups.flat(), ...alone.slice(1));
         s.value = text;
         s.addEventListener("change", () => this.#input(f, s.value));
         s.addEventListener("blur", blur);

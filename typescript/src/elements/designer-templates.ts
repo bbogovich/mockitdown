@@ -20,9 +20,10 @@
  * (A-WEB-5.K2). Holds the picker's markup, style sheet and behaviour; imports nothing from designer.ts.
  */
 
+import type { Platform } from "../core/packs/registry.js";
 import type { DesignSession } from "../design/session.js";
 import {
-  BLANK_TEMPLATE, findTemplate, newMockupOptions, pickerTemplates, readTemplateIndex, templatePack,
+  BLANK_TEMPLATE, findTemplate, newMockupOptions, pickerTemplates, readTemplateIndex, templatePack, templatePlatform,
   type DesignTemplate, type TemplateEntry,
 } from "../design/templates.js";
 import { deepActive } from "./designer-commands.js";
@@ -108,6 +109,8 @@ export class DesignerTemplates {
   /** The open picker's list, its pack and the focused template. */
   #offered: DesignTemplate[] = [];
   #pack = "base";
+  /** The platform of the pack the active mockup is on when the picker opens; new mockups join it. */
+  #platform: Platform | null = null;
   #at = 0;
   /** Why the index was not read (shown while the picker is open). */
   #indexError = "";
@@ -183,6 +186,7 @@ export class DesignerTemplates {
     const opening = ++this.#opening;
     this.#returnFocus = deepActive();
     this.#pack = templatePack(session.document, session.active);
+    this.#platform = templatePlatform(session, session.active);
     this.#indexError = "";
     this.#typed = "";
     this.#draw(this.#own ? [BLANK_TEMPLATE, ...this.#own] : pickerTemplates(this.#entries ?? [], this.#pack));
@@ -376,7 +380,7 @@ export class DesignerTemplates {
       const code = await this.#codeOf(template);
       if (opening !== this.#opening) return;
       const session = this.#host.session();
-      const added = session.newMockup(code, newMockupOptions(session.document, this.#pack, template));
+      const added = session.newMockup(code, newMockupOptions(session.document, this.#pack, template, this.#platform, code));
       if ("error" in added) reason = added.error;
     } catch (e) {
       reason = unread(template, e);
@@ -409,7 +413,7 @@ export class DesignerTemplates {
     // A new element each time: the one shown stays until the next is rendered and fitted.
     const mockup = document.createElement(MOCKUP_TAG) as MockupElement;
     mockup.setAttribute("part", "template-preview");
-    const options = { ...(design.defaults ?? {}), ...newMockupOptions(design, this.#pack, template) };
+    const options = { ...(design.defaults ?? {}), ...newMockupOptions(design, this.#pack, template, this.#platform, code) };
     for (const [name, value] of optionAttributes({ pack: this.#pack, ...options })) mockup.setAttribute(name, value);
     for (const base of ["import-base", "asset-base"]) {
       const value = this.#host.element().getAttribute(base);
