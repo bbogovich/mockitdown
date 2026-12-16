@@ -1,6 +1,6 @@
 ---
 title: "Canvas of named mockups"
-spec_version: 0.26.17
+spec_version: 0.26.21
 status: draft
 updated: 2026-12-16
 page_id: WEB.5
@@ -421,7 +421,12 @@ full-screen examples are scaled into the preview, which is drawn once the focus 
 for 90 ms, so that a held arrow key stays quick.
 
 **As built (#198).** Beside a Mac mockup of `swiftui` a Blank one is a Mac mockup too, since the picker's pack is then SwiftUI
-for macOS. The list of templates is not narrowed: a template that names a device brings its platform with it.
+for macOS. The list of templates is not narrowed: a template of the pack's own that names a device brings its platform with it.
+
+**As built (#214).** The shared wide layouts (mail client, admin console, Kanban board, chat, product page, calendar)
+name the desktop, which made a Mac mockup of them beside an iPhone or iPad one. They now follow the gallery's rule
+(R-PACK-047.C7): an iPad beside a mockup for iOS or iPadOS, the platform's own form beside one for the watch, the headset
+or the TV, the desktop beside a Mac mockup. The preview shows the same. Packs without platforms are as they were.
 
 **R-TOOL-015.TC-1 — Templates and the picker**
 
@@ -453,7 +458,11 @@ Tests: `typescript/tests/unit/templates.test.ts` (step 1, the options, the index
 search) and `typescript/tests/browser/templates.spec.mjs` (steps 2 to 7, Chromium).
 
 The platform (#198): `tests/unit/designer-platforms.test.ts` and `tests/browser/designer-platforms.spec.mjs` (IT-107): with a
-macOS mockup active, Blank is previewed and added with `device: desktop`; a template that names a device keeps it.
+macOS mockup active, Blank is previewed and added with `device: desktop`; a template of the pack's own,
+or of the host's, that names a device keeps it. The shared layouts that name the desktop (#214): each of the six is added with
+`device: tablet` beside an iPhone or iPad mockup of `swiftui`, `desktop` beside a Mac one, the platform's only form beside a watch,
+headset or TV one, and `desktop` in `mui`, which has no platforms; where two platforms of a pack have the device, `platform` names
+the active mockup's. In the browser Chat beside an iPhone mockup is previewed and added on an iPad.
 
 **Realizes.** F-20
 
@@ -464,7 +473,7 @@ macOS mockup active, Blank is previewed and added with `device: desktop`; a temp
 | C3 | The picker's pack MUST be the active mockup's `pack` option, else the document's default pack, else `base`; its templates MUST be Blank (`VStack {}`, no options) first, then the entries `templatesFor(entries, pack)` gives, each showing its `title`. |
 | C4 | The Add button of the Mockups list (R-TOOL-002.C16), the Commands menu's New Mockup (R-TOOL-003.C22) and `designer.run('newMockup')` without a `code` argument MUST open the template picker (`part="template-picker"`, `role="dialog"`, `aria-modal="true"`, labelled "New mockup"), centred over the view, outside Preview mode; `designer.run('newMockup', {code, options})` and `session.run('newMockup')`, with or without `{code, options}`, MUST still add a mockup at once without the picker; `designer.run('newMockup')` MUST return `{picker: true}`, or an `error` in Preview mode, and a change of mode, of the document or of the templates MUST close an open picker. |
 | C5 | The picker MUST list its templates as a `listbox` (`part="template-list"`, each `option` with `part="template"` and `data-template` its `id`, Blank's id `blank`) and show the focused template rendered read-only beside the list (`part="template-preview"`, a `mockitdown-mockup` in the picker's pack with the template's options); it MUST open with Blank focused, Up and Down moving the focus (wrapping), Home and End to the first and last, typed characters searching the titles (one that starts with them, else one with a word that does, case ignored), Enter or a double-click choosing the focused template, a Create button (`part="template-create"`) choosing it too, and Esc, a Cancel button or a click outside the picker closing it with nothing added, the focus returned to where it was. |
-| C6 | Choosing a template MUST read its file (relative to `templates-href`) and add it through `session.newMockup(code, options)` (R-TOOL-012.C11) as one undo step, named and placed as R-TOOL-012.C8 says and made active, its options the entry's `device`, `chrome`, `menubar`, `app` and `windowed` (R-WEB-004.C14), or a host template's `options`, and, when the picker's pack is not the document's default pack, `pack`, Blank included, and, for a template that names no device in its options or its code, the default device of the platform of the active mockup (R-PACK-047.C11) where the new mockup would otherwise be on another; a file that cannot be read MUST keep the picker open with the reason shown in `template-error` and add nothing. |
+| C6 | Choosing a template MUST read its file (relative to `templates-href`) and add it through `session.newMockup(code, options)` (R-TOOL-012.C11) as one undo step, named and placed as R-TOOL-012.C8 says and made active, its options the entry's `device`, `chrome`, `menubar`, `app` and `windowed` (R-WEB-004.C14), or a host template's `options`, and, when the picker's pack is not the document's default pack, `pack`, Blank included, and, for a template that names no device in its options or its code, the default device of the platform of the active mockup (R-PACK-047.C11) where the new mockup would otherwise be on another; with a mockup on a platform active, a shared entry's `device` MUST be the one R-PACK-047.C7 draws it with on that platform, an entry naming the pack in `packs` and a host template keeping theirs, and `platform` MUST be written where the device is one the active mockup's platform shares with the platform the new mockup would otherwise be on; a file that cannot be read MUST keep the picker open with the reason shown in `template-error` and add nothing. |
 | C7 | The picker's markup and behaviour MUST be held in a module of the designer's elements (`designer-templates.ts`) that does not import the designer element, the rules of C1 and C3 in `mockitdown/design` (A-WEB-5.K2). |
 | C8 | The open picker MUST keep the keyboard: Tab and Shift+Tab MUST move only between the focused template, Cancel and Create, and no key pressed in it MUST reach the designer's shortcuts (R-EDIT-007.C10, R-EDIT-008). |
 | C9 | The picker MUST lie inside the designer's box, its list scrolling on its own and showing each title whole, the list above the preview when the picker is narrower than 560 CSS pixels, and the preview MUST be scaled down to show the whole mockup. |
@@ -475,6 +484,7 @@ macOS mockup active, Blank is previewed and added with `device: desktop`; a temp
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.21 | 2026-12-16 | as built (#214): a shared template naming a device the active mockup's platform lacks is added on that platform, by the gallery's rule |
 | 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.26.4 | 2026-12-15 | as built (#190): a fit made while a frame waits to be measured is made again on the measured box, unless the view changed since (C16 new; TC-1: two tests; prose) |
 | 0.25.9 | 2026-12-14 | as built (#167): a frame's width is measured as laid out at 100 %, whatever the zoom, so a fitted view stays fitted (C15 new; TC-1: a third test and settled fit checks; prose) |
@@ -491,6 +501,7 @@ macOS mockup active, Blank is previewed and added with `device: desktop`; a temp
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.26.4 | 2026-12-15 | as built (#190): a fit made while a frame waits to be measured is made again on the measured box, unless the view changed since (C16 new; TC-1: two tests; prose) |
 | 0.25.9 | 2026-12-14 | as built (#167): a frame's width is measured as laid out at 100 %, whatever the zoom, so a fitted view stays fitted (C15 new; TC-1: a third test and settled fit checks; prose) |
 | 0.23.11 | 2026-12-14 | as built (#138): a template keeps all its entry's rendering options, Blank takes the picker's pack, a failed index is tried again; the picker's keys and size (C8, C9) |

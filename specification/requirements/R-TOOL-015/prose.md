@@ -25,4 +25,9 @@ full-screen examples are scaled into the preview, which is drawn once the focus 
 for 90 ms, so that a held arrow key stays quick.
 
 **As built (#198).** Beside a Mac mockup of `swiftui` a Blank one is a Mac mockup too, since the picker's pack is then SwiftUI
-for macOS. The list of templates is not narrowed: a template that names a device brings its platform with it.
+for macOS. The list of templates is not narrowed: a template of the pack's own that names a device brings its platform with it.
+
+**As built (#214).** The shared wide layouts (mail client, admin console, Kanban board, chat, product page, calendar)
+name the desktop, which made a Mac mockup of them beside an iPhone or iPad one. They now follow the gallery's rule
+(R-PACK-047.C7): an iPad beside a mockup for iOS or iPadOS, the platform's own form beside one for the watch, the headset
+or the TV, the desktop beside a Mac mockup. The preview shows the same. Packs without platforms are as they were.

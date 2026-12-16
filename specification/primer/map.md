@@ -229,7 +229,7 @@ R-TOOL-011 | requirements | active | 0.26.4 r8 | WEB.5 | The canvas: mockitdown-
 R-TOOL-012 | requirements | active | 0.13.21 r5 | WEB.5 | Mockup frames: labels, moving, renaming and placement
 R-TOOL-013 | requirements | active | 0.14.0 r6 | WEB.5 | The active mockup and inactive previews
 R-TOOL-014 | requirements | active | 0.14.5 r7 | WEB.5 | Sections and the canvas round trip
-R-TOOL-015 | requirements | active | 0.26.17 r2 | WEB.5 | New mockups from templates
+R-TOOL-015 | requirements | active | 0.26.21 r3 | WEB.5 | New mockups from templates
 R-WEB-001 | requirements | active | 0.26.18 r12 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.26.18 r13 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.26.18 r9 | WEB.2 | Development server

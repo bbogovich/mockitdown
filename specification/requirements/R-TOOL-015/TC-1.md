@@ -32,4 +32,8 @@ Tests: `typescript/tests/unit/templates.test.ts` (step 1, the options, the index
 search) and `typescript/tests/browser/templates.spec.mjs` (steps 2 to 7, Chromium).
 
 The platform (#198): `tests/unit/designer-platforms.test.ts` and `tests/browser/designer-platforms.spec.mjs` (IT-107): with a
-macOS mockup active, Blank is previewed and added with `device: desktop`; a template that names a device keeps it.
+macOS mockup active, Blank is previewed and added with `device: desktop`; a template of the pack's own,
+or of the host's, that names a device keeps it. The shared layouts that name the desktop (#214): each of the six is added with
+`device: tablet` beside an iPhone or iPad mockup of `swiftui`, `desktop` beside a Mac one, the platform's only form beside a watch,
+headset or TV one, and `desktop` in `mui`, which has no platforms; where two platforms of a pack have the device, `platform` names
+the active mockup's. In the browser Chat beside an iPhone mockup is previewed and added on an iPad.
