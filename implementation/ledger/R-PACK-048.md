@@ -1,10 +1,10 @@
 ---
 requirement: R-PACK-048
 title: SwiftUI by platform
-status: partial
+status: implemented
 version: 0.26.16
 date: 2026-12-15
-issue: 196
+issue: 197
 ---
 
 # R-PACK-048 — SwiftUI by platform
@@ -13,6 +13,7 @@ issue: 196
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.16 | 2026-12-15 | implemented | #197 | C7: the User guide's page per platform in its group (packs/swiftui-macos.md, -watchos, -visionos, -tvos; packs/swiftui.md is the iOS and iPadOS page); the ids of the seven sections that moved stay on swiftui.md, on links to their new places; the settings window, the document app and the watch's list, notification and Now Playing on their pages; IT-106 (#197) | [Packs](../narrative/architecture/packs.md), [Build and publish](../narrative/build-publish.md), [Testing](../narrative/testing.md) |
 | 0.26.16 | 2026-12-15 | partial | #196 | C4, C13 to C15 and the watchOS part of C5, C6 and C8: TextFieldLink, NowPlayingView, WKNotificationScene and the list styles .carousel and .elliptical in swiftui/pack.json; _partials/swiftui-watch-controls.css; render/roles/watch in both packages (the two whole screens, the date wheels); a sample of a watch's size for the entry's elements and what it omits (114 elements, the Tabs strip among those left out); the examples swiftui-watch-list, -notification and -now-playing; C7 is #197's; IT-105 (#196) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.26.15 | 2026-12-15 | partial | #195 | The macOS part of C3, C5, C6 and C8, and C9 to C12 and V1: Settings, UtilityWindow, OpenPanel, SavePanel, DisclosureTableRow and three button styles in swiftui/pack.json; _partials/swiftui-mac-windows.css; render/roles/windows in both packages (file panels, the Settings title); the Table's sortOrder and disclosure rows in containers; the examples swiftui-mac-settings and swiftui-mac-documents; C4 and the watch's part of C5 and C6 are #196's, C7 #197's; IT-104 (#195) | [Packs](../narrative/architecture/packs.md), [Rendering](../narrative/architecture/render.md), [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.26.0 | 2026-12-15 | partial | #194 | C6, the shared examples: sharedExamples false on watchos, visionos and tvos, so the gallery offers them for iOS and macOS only; C3 to C5, C7 and the new examples of C6 are #195 to #197's (#194) | [Packs](../narrative/architecture/packs.md), [The pack gallery](../narrative/architecture/gallery.md) |

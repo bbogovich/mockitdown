@@ -63,12 +63,11 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-WEB-003 | Development server | 0.6.5 | 0.26.7 | 2026-11-25 | #5 |
 | R-WEB-005 | Web test suites | 0.25.5 | 0.26.9 | 2026-12-14 | #159 |
 
-## Partly implemented (2)
+## Partly implemented (1)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
 | R-PACK-047 | Platforms of a pack | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
-| R-PACK-048 | SwiftUI by platform | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 
 ## Not started (20)
 
@@ -95,7 +94,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (95)
+## Implemented (96)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -167,6 +166,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-044 | Chakra UI v3 pack | 0.25.21 | 0.25.21 | 2026-12-15 | #179 |
 | R-PACK-045 | Mantine pack | 0.25.23 | 0.25.23 | 2026-12-15 | #181 |
 | R-PACK-046 | Flutter pack | 0.25.28 | 0.25.28 | 2026-12-15 | #187 |
+| R-PACK-048 | SwiftUI by platform | 0.26.16 | 0.26.16 | 2026-12-15 | #197 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |

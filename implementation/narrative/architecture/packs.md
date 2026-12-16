@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.194
+impl_version: 0.3.195
 status: draft
 updated: 2026-12-15
 page_id: IMPL.PACKS
@@ -251,7 +251,14 @@ samples from the reference data. Only `watchos` has any.
 `swiftui-vision-tv.css` leaves the tab bar, the bottom toolbar and `Ornament` in the flow there (R-DEV-011.C31). Its tvOS
 row rules leave out `.mkd-form[data-variant="columns"]`, whose grid they would break (R-DEV-011.C32).
 
-Debugging: a platform's card that looks like a phone's usually has a rule keyed on `data-chrome` alone. Tests: IT-102.
+**The guide pages.** The User guide has a page per platform in `python/examples/site/docs/packs/` (R-PACK-048.C7): `swiftui.md`
+for `ios`, and `swiftui-macos.md`, `swiftui-watchos.md`, `swiftui-visionos.md` and `swiftui-tvos.md`. They are written by hand; an
+example that is also in the gallery is copied from `shared/patterns/` word for word. `swiftui.md` held all of them before, so the
+links in its table of platforms carry the ids of the seven sections that moved, through `attr_list`
+(`[Mac mail](swiftui-macos.md#mac-mail){ #mac-mail }`): an old address opens at the link to the section's new place. A section
+that moves or is renamed later needs its id kept the same way, and its name in `MOVED` of `test_swiftui_guide.py`.
+
+Debugging: a platform's card that looks like a phone's usually has a rule keyed on `data-chrome` alone. Tests: IT-102, IT-106.
 
 ## The Apple Watch form — `shared/packs/{base,swiftui,_partials}` (R-DEV-011)
 
@@ -1011,8 +1018,8 @@ same wallpaper), `dock-bg`, `dock-edge`, `dock-dot`, `sidebar-glass`, `light-clo
 The gallery examples, all with `packs: ["swiftui"]`, follow the four app examples: `swiftui-mac-desktop` (also the
 conformance case `swiftui-screen`), `swiftui-mac-running` and `swiftui-mac-mail` (device `desktop`, chrome `none`),
 `swiftui-iphone-desktop` (also the case `swiftui-home-screen`), `swiftui-iphone-running` and `swiftui-iphone-safari`
-(device `phone`), and `swiftui-ipad-desktop` (device `tablet`). `python/examples/site/docs/packs/swiftui.md` shows five
-of them after its introduction. Tests: IT-75, IT-78.
+(device `phone`), and `swiftui-ipad-desktop` (device `tablet`). The User guide shows the Mac's on
+`packs/swiftui-macos.md` and the iPhone's and iPad's on `packs/swiftui.md`. Tests: IT-75, IT-78.
 
 ## Android itself — `shared/packs/android/` (R-PACK-008.C40, ADR-16.D5)
 
@@ -1906,3 +1913,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.192 | 2026-12-15 | `sharedExamples` of a platform; `swiftui`: visionOS ornaments in a `fit` figure, `.columns` forms at `tv` (R-PACK-048.C6, R-DEV-011.C31, C32, #194) |
 | 0.3.193 | 2026-12-15 | `swiftui`: macOS windows, file panels, sheets, tabs, push buttons, check boxes, form rows and the Table's disclosure and sorting in `swiftui-mac-windows.css`; a platform's `version`; what `catalyst` takes of it (R-PACK-048.C3, C9 to C12, R-PACK-047.C1, #195) |
 | 0.3.194 | 2026-12-15 | `swiftui`: the watch's controls, presentations, Now Playing and notifications in `swiftui-watch-controls.css`; a platform's `samples`; what the watchOS entry lists (R-PACK-048.C4 to C6, C13 to C15, R-PACK-047.C1, R-DEV-011.C33 to C39) (#196) |
+| 0.3.195 | 2026-12-15 | `swiftui`: the User guide's page per platform and the ids kept on `packs/swiftui.md` (R-PACK-048.C7, #197) |

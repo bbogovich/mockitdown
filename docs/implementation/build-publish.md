@@ -1,6 +1,6 @@
 ---
 title: Build and publish
-impl_version: 0.3.185
+impl_version: 0.3.195
 status: draft
 updated: 2026-12-15
 page_id: IMPL.BUILD
@@ -102,7 +102,7 @@ cd mockitdown/python/examples/site
 The example site is the **User guide** (R-PACK-030, F-14.C8): its first nav section, `User guide`,
 lists Home (`index.md`), Installation (`installation.md`), Language tour (`tour.md`) and Custom
 components (`components.md`) before the feature pages and the pack menus (Wireframe, Desktop, Web,
-Mobile, Retro). It is still published at `/demos/`, so existing links keep working.
+Mobile, Watch, TV and headset, Retro). It is still published at `/demos/`, so existing links keep working.
 
 - `docs/installation.md` sets up both variants: the Python package from PyPI (with a repository
   install until the release after 0.4.0, which first has the import map) in a Zensical or MkDocs site —
@@ -156,9 +156,10 @@ URL (R-PACK-012.TC-1).
 `navigation.tabs.sticky` keeps the tabs in the header while scrolling, and a small stylesheet
 (`assets/site.css` on the example site, `specification/stylesheets/tabs.css` on the documentation)
 overrides the theme's rule that hides them below 1220 px. Framework packs are grouped as Desktop,
-Web and Mobile in both the User guide and the Reference menus, in the order of `python/tools/pack_groups.py`. The
-Reference menu has an entry per platform of a pack with platforms, which adds its group "Watch, TV and headset"
-(R-PACK-047.C6).
+Web and Mobile in both the User guide and the Reference menus, in the order of `python/tools/pack_groups.py`. Both
+menus have an entry per platform of a pack with platforms, which adds the group "Watch, TV and headset" (R-PACK-047.C6,
+R-PACK-048.C7); the User guide's is written by hand, and `test_guide_groups` compares its groups and their order with the
+reference data.
 
 ## GitHub Pages
 
@@ -288,3 +289,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.152 | 2026-12-14 | Audit: the build steps followed in a fresh clone (Python 3.14, `npm ci`, `npm test`); the `--check` commands of the generated files; the CI role catalogue step |
 | 0.3.185 | 2026-12-15 | Audit: the build-and-run steps followed again in a fresh clone (Python 3.14, 1538 tests with only the known role catalogue failure, `npm test` 441 passed, example site built); the icon generators' `--check` |
 | 0.3.191 | 2026-12-15 | The Reference menu's entry per platform and the group "Watch, TV and headset" (R-PACK-047.C6, #193) |
+| 0.3.195 | 2026-12-15 | The User guide's menu: an entry per platform of a pack and the group "Watch, TV and headset" (R-PACK-048.C7, #197) |
