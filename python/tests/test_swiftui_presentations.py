@@ -95,7 +95,8 @@ class ConfirmationDialogTests(unittest.TestCase):
 
     def test_tablet_and_desktop_chrome_take_the_alert_style(self):
         self.assertIn('data-chrome="ipados"', sample("ConfirmationDialog", device="tablet"))
-        self.assertIn('.mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]', CSS)
+        self.assertIn('.mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], '
+                      '[data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]', CSS)
 
 
 class PopoverTests(unittest.TestCase):

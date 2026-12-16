@@ -297,6 +297,8 @@ class ControlRoles:
         return self._field(v, "select", shown, placeholder=placeholder, end_icon=chevron, popup=popup)
 
     def r_radiogroup(self, v: View) -> str:
+        written = _name(v.attr("variant"))
+        drawn = self.pack.form_variant(self.device, v.name, written)  # an .inline Picker has radio buttons on a Mac
         options = self._options(v)
         sel = self._selected_index(v, options)
         label = self.text_or_slot(v, "label", "title")
@@ -307,7 +309,7 @@ class ControlRoles:
                 for i, (_, markup) in enumerate(options))
         else:
             radios = self.views(v.children)
-        return self.open(v, "radiogroup", attrs={"role": "radiogroup"}) + (
+        return self.open(v, "radiogroup", data={"variant": drawn} if drawn != written else None, attrs={"role": "radiogroup"}) + (
             f'<div class="mkd-radiogroup__label">{label}</div>' if label else "") + \
             f'<div class="mkd-radiogroup__items">{radios}</div></div>'
 

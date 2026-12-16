@@ -522,7 +522,10 @@ import SwiftUI
 Form {
   Toggle("Open at login", isOn: true)
   Toggle("Show in the menu bar", isOn: false)
+  Toggle("Share with the team", isOn: true).toggleStyle(.switch)
   Picker("Save surveys to", selection: "Documents") { Text("Documents"); Text("Desktop") }
+  Picker("Depths in", selection: "Metres") { Text("Metres"); Text("Feet") }.pickerStyle(.radioGroup)
+  DatePicker("Next survey", selection: "2026-11-23", displayedComponents: .date)
   TextField("Surveyor", text: "Dana Park")
   Button("Choose Folder…")
   Link("About tide data", destination: "https://example.com")
@@ -536,7 +539,10 @@ Form {
 ```
 
 A `Button`, `Menu` or `PhotosPicker` without a style is a push button, and a `Toggle` a check box; in a form with
-`.formStyle(.grouped)`, as in System Settings, or with `.toggleStyle(.switch)` it is a switch. A `Sheet` is a card in
+`.formStyle(.grouped)`, as in System Settings, or with `.toggleStyle(.switch)` it is a switch. A `Picker` with
+`.pickerStyle(.radioGroup)` or `.inline` is a group of radio buttons, a `DatePicker` a field with a small stepper, and a
+`Stepper` a pair of arrows. An `Alert` or `ConfirmationDialog` has the app's icon and its title at the leading edge.
+A `Sheet` is a card in
 front of its window with its buttons at the bottom right, and a `TabView` a segmented control at the top.
 `.link`, `.accessoryBar` and `.accessoryBarAction` are button styles of the Mac's own.
 

@@ -1934,7 +1934,7 @@
    "variants": [],
    "doc": "The macOS menu bar inside a Desktop: AppleMenu(), AppMenu(\"Finder\"), MenuBarMenu(\"File\")…, Spacer(), MenuBarExtra(\"wifi\")…, MenuBarClock(\"Mon Nov 23 9:41 AM\")",
    "own": false,
-   "sample": "MenuBar() { Text(\"Content\"); Button(\"Action\") }",
+   "sample": "Desktop {\n  MenuBar {\n    AppleMenu()\n    AppMenu(\"Finder\")\n    MenuBarMenu(\"File\")\n    Spacer()\n    MenuBarClock(\"9:41 AM\")\n  }\n}\n.frame(width: 320, height: 90)",
    "variants_sample": null
   },
   {
@@ -1947,7 +1947,7 @@
    "variants": [],
    "doc": "The date and time at the right end of the menu bar",
    "own": false,
-   "sample": "MenuBarClock(\"Content\")",
+   "sample": "Desktop {\n  MenuBar {\n    AppMenu(\"Finder\")\n    Spacer()\n    MenuBarClock(\"Mon Nov 23 9:41 AM\")\n  }\n}\n.frame(width: 320, height: 90)",
    "variants_sample": null
   },
   {

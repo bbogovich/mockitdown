@@ -160,6 +160,67 @@ class MacLook(unittest.TestCase):
                 self.assertRegex(s, r'data-device|data-chrome="macos"|data-el="(Settings|UtilityWindow|OpenPanel|SavePanel)"|mkd-table__disclosure|data-level|mkd-card__', s)
 
 
+class MacControls(unittest.TestCase):
+    """The controls and the alerts a Mac draws otherwise than an iPhone (issue #212)."""
+
+    LIGHT = "{ Text(\"Light\"); Text(\"Dark\") }"
+
+    def test_a_date_is_a_field_with_a_stepper(self) -> None:
+        for source in ('DatePicker("Starts", selection: "2026-11-23")', 'DatePicker("Starts", selection: "2026-11-23").datePickerStyle(.compact)'):
+            for options in ({"device": "desktop"}, {"device": "wide"}, {"device": "fit"}, {"device": "desktop", "platform": None},
+                            {"device": "desktop", "pack": "catalyst", "platform": None}):
+                html = draw(source, **options)
+                self.assertIn('data-kind="field"', html, options)
+                self.assertIn("mkd-datepicker__stepper", html, options)
+        for device, platform in (("phone", "ios"), ("tablet", "ios"), ("fit", "ios")):
+            self.assertIn('data-kind="compact"', draw(source, device=device, platform=platform), device)
+
+    def test_catalyst_keeps_the_fields_of_its_mac_idiom(self) -> None:
+        html = draw('UIDatePicker(date: "2026-11-23")', pack="catalyst", platform=None, device="desktop")
+        self.assertIn('data-kind="field"', html)
+        self.assertNotIn("mkd-datepicker__stepper", html)
+
+    def test_an_inline_picker_is_radio_buttons(self) -> None:
+        source = f'Picker("Theme", selection: "Light") {self.LIGHT}.pickerStyle(.inline)'
+        for options in ({"device": "desktop"}, {"device": "wide"}, {"device": "fit"}, {"device": "desktop", "pack": "catalyst", "platform": None}):
+            self.assertIn('data-variant="radioGroup"', el(draw(source, **options), "Picker"), options)
+        for device in ("phone", "tablet", "fit"):
+            self.assertIn('data-variant="inline"', el(draw(source, device=device, platform="ios"), "Picker"), device)
+
+    def test_the_list_look_of_a_picker_leaves_out_the_macs_radio_buttons(self) -> None:
+        rules = [r for r in re.findall(r"[^{}]+\{[^}]*\}", SWIFTUI_CSS) if ".mkd-form__row) > .mkd-radiogroup" in r]
+        self.assertEqual(len(rules), 6)
+        for rule in rules:
+            self.assertEqual(rule.count(":not(:where("), rule.split("{")[0].count("> .mkd-radiogroup"), rule)
+
+    def test_every_menu_bar_sample_shows_its_element(self) -> None:
+        elements = json.loads((SHARED / "packs" / "swiftui" / "pack.json").read_text(encoding="utf-8"))["elements"]
+        for name, text in (("MenuBar", "File"), ("MenuBarClock", "9:41 AM")):
+            html = draw(elements[name]["sample"], device="fit")
+            self.assertIn(f'data-el="{name}"', html)
+            self.assertIn('data-el="Desktop"', html)
+            self.assertIn(text, html)
+
+    def test_the_mac_rules_are_there(self) -> None:
+        css = (SHARED / "packs" / "_partials" / "swiftui-mac-windows.css").read_text(encoding="utf-8")
+        for part in (".mkd-datepicker__stepper", '.mkd-dialog:is([data-variant="alert"], [data-variant="action-sheet"])',
+                     '.mkd-button[data-el="HelpLink"]', '.mkd-stepper[data-el="Stepper"]', '.mkd-labeled[data-el="ColorPicker"]'):
+            self.assertIn(part, css)
+
+
+class Reference(unittest.TestCase):
+    def test_a_platforms_page_names_its_own_version_only(self) -> None:
+        site = ROOT / "examples" / "site" / "docs" / "reference"
+        versions = {p.id: p.version for p in registry().get("swiftui").platforms}
+        for plat, version in versions.items():
+            name = "swiftui.md" if plat == "ios" else f"swiftui-{plat}.md"
+            text = (site / name).read_text(encoding="utf-8")
+            line = next(x for x in text.splitlines() if x.startswith("**Imitates:**"))
+            self.assertTrue(line.startswith(f"**Imitates:** SwiftUI · {version} · **Pack id:**"), line)
+            row = next(x for x in (site / "index.md").read_text(encoding="utf-8").splitlines() if f"({name})" in x)
+            self.assertIn(f"| SwiftUI · {version} |", row)
+
+
 class Examples(unittest.TestCase):
     def test_the_entry_has_examples_made_for_the_mac(self) -> None:
         entries = [e for e in json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]

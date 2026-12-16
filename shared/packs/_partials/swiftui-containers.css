@@ -412,9 +412,10 @@
 /* ---------- presentations ---------- */
 .mkd-scope .mkd-scrim { background: var(--mkd-scrim); }
 /* .alert (R-PACK-015.C1): the iOS 26 alert — a centred Liquid Glass card, bold title, message, capsule actions
-   side by side for two and stacked for more; with macOS or iPadOS chrome a confirmation dialog looks the same (C2) */
-.mkd-scope .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-layer[data-kind="action-sheet"] { align-items: center; padding: 24px; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) {
+   side by side for two and stacked for more; with iPadOS chrome a confirmation dialog looks the same (C2); the Mac's own
+   alert is in swiftui-mac-windows.css */
+.mkd-scope .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-layer[data-kind="action-sheet"] { align-items: center; padding: 24px; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) {
   width: 300px;
   padding: 22px 18px 18px;
   gap: 0;
@@ -424,15 +425,15 @@
   backdrop-filter: blur(30px) saturate(1.8);
   text-align: center;
 }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__header { justify-content: center; padding: 0 4px; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__title { padding: 0 4px; color: var(--mkd-fg); font-size: 17px; font-weight: 600; line-height: 22px; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__header .mkd-dialog__title { padding: 0; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) :is(.mkd-dialog__message, .mkd-dialog__body) { padding: 4px 4px 0; gap: 4px; color: var(--mkd-fg); font-size: 15px; line-height: 20px; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__body .mkd-text { font-size: 15px; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__body .mkd-field { margin-top: 12px; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__body .mkd-field__control { min-height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: var(--mkd-fill-3); font-size: 15px; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions { margin-top: 20px; padding: 0; gap: 10px; border: 0; justify-content: stretch; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions > :is(.mkd-button, .mkd-text) {
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__header { justify-content: center; padding: 0 4px; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__title { padding: 0 4px; color: var(--mkd-fg); font-size: 17px; font-weight: 600; line-height: 22px; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__header .mkd-dialog__title { padding: 0; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) :is(.mkd-dialog__message, .mkd-dialog__body) { padding: 4px 4px 0; gap: 4px; color: var(--mkd-fg); font-size: 15px; line-height: 20px; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__body .mkd-text { font-size: 15px; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__body .mkd-field { margin-top: 12px; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__body .mkd-field__control { min-height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: var(--mkd-fill-3); font-size: 15px; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions { margin-top: 20px; padding: 0; gap: 10px; border: 0; justify-content: stretch; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions > :is(.mkd-button, .mkd-text) {
   flex: 1 1 0;
   min-width: 0;
   height: 48px;
@@ -449,37 +450,37 @@
   align-items: center;
   justify-content: center;
 }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions > [data-role="cancel"] { order: -1; color: var(--mkd-fg); }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions > [data-role="destructive"] { color: var(--mkd-danger); }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions > :is([data-variant="primary"], [data-variant="borderedProminent"], [data-variant="glassProminent"]) { background: var(--mkd-accent); color: var(--mkd-on-accent); }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions:has(> :nth-child(3)) { flex-direction: column; gap: 8px; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions:has(> :nth-child(3)) > * { flex: none; width: 100%; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions:has(> :nth-child(3)) > [data-role="cancel"] { order: 99; }
-.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__icon { margin-bottom: 8px; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions > [data-role="cancel"] { order: -1; color: var(--mkd-fg); }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions > [data-role="destructive"] { color: var(--mkd-danger); }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions > :is([data-variant="primary"], [data-variant="borderedProminent"], [data-variant="glassProminent"]) { background: var(--mkd-accent); color: var(--mkd-on-accent); }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions:has(> :nth-child(3)) { flex-direction: column; gap: 8px; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions:has(> :nth-child(3)) > * { flex: none; width: 100%; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__actions:has(> :nth-child(3)) > [data-role="cancel"] { order: 99; }
+.mkd-scope :is(.mkd-dialog[data-variant="alert"], .mkd-frame:is([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"]) .mkd-dialog__icon { margin-bottom: 8px; }
 
 /* .confirmationDialog on iPhone (C2): an action sheet at the bottom — a Liquid Glass panel with the title in
    secondary small type and one row per action, the cancel action in its own capsule below */
 .mkd-scope .mkd-layer[data-kind="action-sheet"] { padding: 0 10px 10px; }
 .mkd-scope .mkd-frame[data-fit="true"] .mkd-layer[data-kind="action-sheet"] { padding: 48px 10px 10px; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] { width: 100%; padding: 0; gap: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: center; overflow: visible; }
-.mkd-scope .mkd-frame[data-fit="true"]:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] { min-width: 340px; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] > :is(.mkd-dialog__title, .mkd-dialog__header, .mkd-dialog__message, .mkd-dialog__body) { background: var(--mkd-glass-strong); backdrop-filter: blur(30px) saturate(1.8); color: var(--mkd-fg-2); font-size: 13px; line-height: 18px; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] > :is(.mkd-dialog__title, .mkd-dialog__header) { padding: 16px 20px 2px; font-weight: 600; justify-content: center; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] > :is(.mkd-dialog__title, .mkd-dialog__header):has(+ .mkd-dialog__actions) { padding-bottom: 16px; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__header .mkd-dialog__title { font-size: 13px; font-weight: 600; background: none; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] > :is(.mkd-dialog__message, .mkd-dialog__body) { padding: 2px 20px 16px; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__body .mkd-text { font-size: 13px; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] > :first-child { border-top-left-radius: 28px; border-top-right-radius: 28px; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions { flex-direction: column; gap: 0; padding: 0; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions > :is(.mkd-button, .mkd-text) {
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] { width: 100%; padding: 0; gap: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: center; overflow: visible; }
+.mkd-scope .mkd-frame[data-fit="true"]:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] { min-width: 340px; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] > :is(.mkd-dialog__title, .mkd-dialog__header, .mkd-dialog__message, .mkd-dialog__body) { background: var(--mkd-glass-strong); backdrop-filter: blur(30px) saturate(1.8); color: var(--mkd-fg-2); font-size: 13px; line-height: 18px; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] > :is(.mkd-dialog__title, .mkd-dialog__header) { padding: 16px 20px 2px; font-weight: 600; justify-content: center; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] > :is(.mkd-dialog__title, .mkd-dialog__header):has(+ .mkd-dialog__actions) { padding-bottom: 16px; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__header .mkd-dialog__title { font-size: 13px; font-weight: 600; background: none; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] > :is(.mkd-dialog__message, .mkd-dialog__body) { padding: 2px 20px 16px; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__body .mkd-text { font-size: 13px; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] > :first-child { border-top-left-radius: 28px; border-top-right-radius: 28px; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions { flex-direction: column; gap: 0; padding: 0; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions > :is(.mkd-button, .mkd-text) {
   display: flex; align-items: center; justify-content: center;
   height: 56px; padding: 0 16px; border: 0; border-radius: 0; background: var(--mkd-glass-strong); backdrop-filter: blur(30px) saturate(1.8);
   box-shadow: inset 0 0.5px 0 var(--mkd-separator); color: var(--mkd-accent); font-size: 18px; font-weight: 400;
 }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions:first-child > :first-child { border-top-left-radius: 28px; border-top-right-radius: 28px; box-shadow: none; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions > :nth-last-child(1 of :not([data-role="cancel"])) { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions > [data-role="destructive"] { color: var(--mkd-danger); }
-.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions > [data-role="cancel"] {
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions:first-child > :first-child { border-top-left-radius: 28px; border-top-right-radius: 28px; box-shadow: none; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions > :nth-last-child(1 of :not([data-role="cancel"])) { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions > [data-role="destructive"] { color: var(--mkd-danger); }
+.mkd-scope .mkd-frame:not([data-chrome="macos"], [data-platform="macos"], [data-chrome="ipados"], [data-device="desktop"], [data-device="wide"]) .mkd-dialog[data-variant="action-sheet"] .mkd-dialog__actions > [data-role="cancel"] {
   order: 99; margin-top: 8px; border-radius: 28px; box-shadow: var(--mkd-glass-shadow), inset 0 0 0 1px var(--mkd-glass-edge); font-weight: 600;
 }
 

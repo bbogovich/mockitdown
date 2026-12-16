@@ -361,6 +361,13 @@
   },
   "formVariants": {
     "desktop": {
+      "Picker": {
+        "inline": "radioGroup"
+      },
+      "DatePicker": {
+        "automatic": "stepperField",
+        "compact": "stepperField"
+      },
       "UIPickerView": {
         "wheel": "menu"
       },

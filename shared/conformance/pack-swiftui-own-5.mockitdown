@@ -17,8 +17,24 @@ VStack(alignment: .leading, spacing: 12) {
 }
   Map("Label").frame(width: 160, height: 96)
   Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
-  MenuBar() { Text("Content"); Button("Action") }
-  MenuBarClock("Content")
+  Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Finder")
+    MenuBarMenu("File")
+    Spacer()
+    MenuBarClock("9:41 AM")
+  }
+}
+.frame(width: 320, height: 90)
+  Desktop {
+  MenuBar {
+    AppMenu("Finder")
+    Spacer()
+    MenuBarClock("Mon Nov 23 9:41 AM")
+  }
+}
+.frame(width: 320, height: 90)
   MenuBarExtra("star")
   Desktop {
   MenuBar {

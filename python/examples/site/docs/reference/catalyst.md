@@ -2059,7 +2059,16 @@ The macOS menu bar inside a Desktop: AppleMenu(), AppMenu("Finder"), MenuBarMenu
 <p class="ref-props">role <code>hstack</code></p>
 
 ```mockitdown pack="catalyst" device="fit" source="true"
-MenuBar() { Text("Content"); Button("Action") }
+Desktop {
+  MenuBar {
+    AppleMenu()
+    AppMenu("Finder")
+    MenuBarMenu("File")
+    Spacer()
+    MenuBarClock("9:41 AM")
+  }
+}
+.frame(width: 320, height: 90)
 ```
 
 </div>
@@ -2073,7 +2082,14 @@ The date and time at the right end of the menu bar
 <p class="ref-props">role <code>text</code> · arguments <code>content</code></p>
 
 ```mockitdown pack="catalyst" device="fit" source="true"
-MenuBarClock("Content")
+Desktop {
+  MenuBar {
+    AppMenu("Finder")
+    Spacer()
+    MenuBarClock("Mon Nov 23 9:41 AM")
+  }
+}
+.frame(width: 320, height: 90)
 ```
 
 </div>

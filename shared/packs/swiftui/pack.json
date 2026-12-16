@@ -146,7 +146,11 @@
   },
   "sizes": {"watch": [208, 248], "vision": [1280, 720], "tv": [1920, 1080]},
   "darkForms": ["watch", "vision"],
-  "formVariants": {"watch": {"Picker": {"menu": "wheel", "automatic": "wheel"}, "DatePicker": {"automatic": "wheel"}}},
+  "formVariants": {
+    "watch": {"Picker": {"menu": "wheel", "automatic": "wheel"}, "DatePicker": {"automatic": "wheel"}},
+    "desktop": {"Picker": {"inline": "radioGroup"}, "DatePicker": {"automatic": "stepperField", "compact": "stepperField"}},
+    "wide": {"Picker": {"inline": "radioGroup"}, "DatePicker": {"automatic": "stepperField", "compact": "stepperField"}}
+  },
   "tokens": {
     "light": {
       "bg": "#ffffff", "surface": "#ffffff", "surface-2": "#f2f2f7", "surface-3": "#e5e5ea",
@@ -512,12 +516,12 @@
 
     "Desktop": {"role": "canvas", "doc": "The macOS desktop over its wallpaper, drawn in the stylesheet (never the picture). MenuBar first, then windows, icons and the Dock placed with .position(x:y:)", "platforms": ["macos"]},
     "DesktopIcon": {"role": "label", "params": ["title"], "doc": "A disk, folder or file on the desktop: DesktopIcon(\"Field Drive\", systemImage: \"apple.external.disk\")", "sample": "DesktopIcon(\"Field Drive\", systemImage: \"apple.external.disk\")", "platforms": ["macos"]},
-    "MenuBar": {"role": "hstack", "doc": "The macOS menu bar inside a Desktop: AppleMenu(), AppMenu(\"Finder\"), MenuBarMenu(\"File\")…, Spacer(), MenuBarExtra(\"wifi\")…, MenuBarClock(\"Mon Nov 23 9:41 AM\")", "platforms": ["macos"]},
+    "MenuBar": {"role": "hstack", "doc": "The macOS menu bar inside a Desktop: AppleMenu(), AppMenu(\"Finder\"), MenuBarMenu(\"File\")…, Spacer(), MenuBarExtra(\"wifi\")…, MenuBarClock(\"Mon Nov 23 9:41 AM\")", "sample": "Desktop {\n  MenuBar {\n    AppleMenu()\n    AppMenu(\"Finder\")\n    MenuBarMenu(\"File\")\n    Spacer()\n    MenuBarClock(\"9:41 AM\")\n  }\n}\n.frame(width: 320, height: 90)", "platforms": ["macos"]},
     "AppleMenu": {"role": "menu", "defaults": {"icon": "apple.logo", "caret": false}, "doc": "The Apple menu, the Apple logo at the far left of the menu bar (ADR-16.D1); open: true shows its items", "sample": "AppleMenu(open: true) {\n  Button(\"About This Mac\")\n  Divider()\n  Button(\"System Settings…\")\n  Button(\"App Store…\")\n  Divider()\n  Button(\"Lock Screen\")\n}", "platforms": ["macos"]},
     "AppMenu": {"role": "menu", "params": ["label"], "defaults": {"caret": false}, "doc": "The menu named after the frontmost app, in bold: AppMenu(\"Finder\")", "sample": "Desktop {\n  MenuBar {\n    AppMenu(\"Notes\") { Button(\"About Notes\") }\n    MenuBarMenu(\"File\") { Button(\"New Note\") }\n    MenuBarMenu(\"Edit\") { Button(\"Undo\") }\n  }\n}\n.frame(width: 320, height: 90)", "platforms": ["macos"]},
     "MenuBarMenu": {"role": "menu", "params": ["label"], "defaults": {"caret": false}, "doc": "A menu of the menu bar: MenuBarMenu(\"File\"); open: true shows its items", "sample": "Desktop {\n  MenuBar {\n    MenuBarMenu(\"File\") { Button(\"New Note\") }\n    MenuBarMenu(\"Edit\") { Button(\"Undo\") }\n  }\n}\n.frame(width: 320, height: 90)", "platforms": ["macos"]},
     "MenuBarExtra": {"role": "icon", "params": ["name"], "doc": "A status item at the right of the menu bar: MenuBarExtra(\"wifi\")", "platforms": ["macos"]},
-    "MenuBarClock": {"role": "text", "params": ["content"], "doc": "The date and time at the right end of the menu bar", "platforms": ["macos"]},
+    "MenuBarClock": {"role": "text", "params": ["content"], "doc": "The date and time at the right end of the menu bar", "sample": "Desktop {\n  MenuBar {\n    AppMenu(\"Finder\")\n    Spacer()\n    MenuBarClock(\"Mon Nov 23 9:41 AM\")\n  }\n}\n.frame(width: 320, height: 90)", "platforms": ["macos"]},
     "AppleLogo": {"role": "icon", "params": ["name"], "defaults": {"name": "apple.logo", "variant": "logo"}, "doc": "The Apple logo (ADR-16.D1), the pack's glyph appleLogo in the text colour; also Image(systemName: \"apple.logo\")", "sample": "AppleLogo()"},
     "Dock": {"role": "hstack", "doc": "The Dock: DockItem…, a DockSeparator, then folders and the Trash", "platforms": ["macos"]},
     "DockItem": {"role": "button", "params": ["label"], "defaults": {"variant": "dock"}, "doc": "An icon in the Dock: DockItem(\"Mail\", systemImage: \"apple.mail\"); .running() adds the dot under it", "sample": "DockItem(\"Finder\", systemImage: \"apple.finder\").running()", "platforms": ["macos"]},

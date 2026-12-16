@@ -245,19 +245,19 @@
 .mkd-scope .mkd-radio__dot { width: 16px; height: 16px; border: 0; background: var(--mkd-mac-control); box-shadow: inset 0 0 0 1px var(--mkd-field-border); }
 .mkd-scope .mkd-radio[data-checked="true"] .mkd-radio__dot { background: var(--mkd-accent); box-shadow: none; }
 .mkd-scope .mkd-radio[data-checked="true"] .mkd-radio__dot::after { inset: 5px; background: #fff; }
-/* iOS inline picker (.pickerStyle(.inline)) inside a list shows checkmarks instead of radios */
-.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup .mkd-radio__dot,
-.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup .mkd-radio__dot { display: none; }
-.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup .mkd-radiogroup__items,
-.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup .mkd-radiogroup__items { gap: 0; margin: 0 calc(-1 * var(--sw-row-px)); }
-.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup .mkd-radio,
-.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup .mkd-radio { justify-content: space-between; min-height: var(--sw-row-h); padding: 0 var(--sw-row-px); box-shadow: inset 0 -1px 0 var(--mkd-separator); }
-.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup .mkd-radio:last-child,
-.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup .mkd-radio:last-child { box-shadow: none; }
-.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup .mkd-radio[data-checked="true"]::after,
-.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup .mkd-radio[data-checked="true"]::after { content: ""; width: 14px; height: 10px; border: solid var(--mkd-accent); border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg); }
-.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup .mkd-radiogroup__label,
-.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup .mkd-radiogroup__label { font-weight: 400; font-size: var(--mkd-fs-body); padding-bottom: 6px; }
+/* iOS inline picker (.pickerStyle(.inline)) inside a list shows checkmarks instead of radios; the Mac's radio buttons stay */
+.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radio__dot,
+.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radio__dot { display: none; }
+.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radiogroup__items,
+.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radiogroup__items { gap: 0; margin: 0 calc(-1 * var(--sw-row-px)); }
+.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radio,
+.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radio { justify-content: space-between; min-height: var(--sw-row-h); padding: 0 var(--sw-row-px); box-shadow: inset 0 -1px 0 var(--mkd-separator); }
+.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radio:last-child,
+.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radio:last-child { box-shadow: none; }
+.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radio[data-checked="true"]::after,
+.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radio[data-checked="true"]::after { content: ""; width: 14px; height: 10px; border: solid var(--mkd-accent); border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg); }
+.mkd-scope :is(.mkd-listitem--wrap) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radiogroup__label,
+.mkd-scope :is(.mkd-form__row) > .mkd-radiogroup:not(:where(.mkd-frame:is([data-device="desktop"], [data-device="wide"]) [data-variant="radioGroup"])) .mkd-radiogroup__label { font-weight: 400; font-size: var(--mkd-fs-body); padding-bottom: 6px; }
 
 /* ---------- slider: capsule thumb (iOS 26) ---------- */
 .mkd-scope .mkd-slider__track { height: 6px; border-radius: 3px; background: var(--mkd-fill); }

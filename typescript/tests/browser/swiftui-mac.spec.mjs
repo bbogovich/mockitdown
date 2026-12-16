@@ -151,3 +151,130 @@ test("TC-1: the links, menus and navigation links of a Mac form stand with its c
   expect(phone.in).toBe(true);
   expect(errors).toEqual([]);
 });
+
+const OPTIONS = '{ Text("Light"); Text("Dark"); Text("Auto") }';
+const CONTROLS = `TextField("Name", text: "Ana"); Picker("Theme", selection: "Light") ${OPTIONS}.pickerStyle(.radioGroup); Picker("Look", selection: "Light") ${OPTIONS}.pickerStyle(.inline); Picker("Size", selection: "Light") ${OPTIONS}.pickerStyle(.segmented); Toggle("Notify", isOn: true); Toggle("Sounds", isOn: true).toggleStyle(.switch); Stepper("Copies", value: 3); DatePicker("Starts", selection: "2026-11-23"); ColorPicker("Colour"); LabeledContent("Version", value: "1.2"); Button("Reset")`;
+
+for (const wide of [false, true]) test(`TC-1: the controls of a Mac's columns form in their two columns${wide ? WIDE : ""}`, async ({ page }) => {
+  await page.setViewportSize({ width: 1700, height: 1200 });
+  if (wide) await wideLetters(page, "-apple-system");
+  const errors = await open(page, "#pack=swiftui");
+  if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
+  for (const attrs of PLACES) for (const appearance of ["light", "dark"]) {
+    const at = `${Object.values(attrs).join(" ")} ${appearance}`;
+    const r = await draw(page, `Form { ${CONTROLS} }.formStyle(.columns)`, { ...attrs, appearance }, (frame) => {
+      const box = (e) => e.getBoundingClientRect(), form = frame.querySelector(".mkd-form");
+      const all = (s) => [...form.querySelectorAll(s)];
+      const radios = all('[data-el="Picker"] .mkd-radiogroup__items, .mkd-radiogroup__items');
+      const track = form.querySelector('.mkd-toggle[data-variant="switch"] .mkd-toggle__track');
+      const field = form.querySelector(".mkd-datepicker .mkd-field__input"), stepper = form.querySelector(".mkd-datepicker__stepper");
+      return {
+        lefts: [".mkd-textfield .mkd-field__control", ".mkd-segmented__items", ".mkd-datepicker .mkd-field__input", ".mkd-labeled__value", ".mkd-button"]
+          .map((s) => box(form.querySelector(s)).left).concat(radios.map((x) => box(x).left)),
+        rights: all(".mkd-radiogroup__label, .mkd-segmented__label, .mkd-labeled__label, .mkd-datepicker .mkd-field__label, .mkd-stepper__label").map((x) => box(x).right),
+        dots: all(".mkd-radio__dot").map((x) => box(x).width), marks: all(".mkd-radio").map((x) => getComputedStyle(x, "::after").content),
+        rows: radios.map((x) => [...x.children].map((y) => box(y).top)),
+        sw: [box(track).width, box(track).left, box(track.parentElement.querySelector(".mkd-toggle__label")).right],
+        date: [box(stepper).left - box(field).right, box(stepper).height],
+        stepper: all(".mkd-stepper__button").map((x) => box(x).top), up: form.querySelector(".mkd-stepper__button:last-child").dataset.step,
+      };
+    });
+    expect(r.diagnostics, at).toEqual([]);
+    for (const left of r.lefts) expect(Math.abs(left - r.lefts[0]), `${at} ${r.lefts}`).toBeLessThanOrEqual(1);
+    for (const right of r.rights) expect(right, `${at} ${r.rights}`).toBeLessThanOrEqual(r.lefts[0]);
+    expect(Math.max(...r.rights) - Math.min(...r.rights), at).toBeLessThanOrEqual(1);
+    expect(r.dots, at).toEqual(Array(6).fill(16));
+    expect(new Set(r.marks), at).toEqual(new Set(["none"]));
+    for (const tops of r.rows) for (let i = 1; i < tops.length; i++) expect(tops[i] - tops[i - 1], at).toBeGreaterThan(15);
+    // the switch is one at the Mac forms; Mac Catalyst's Mac idiom draws every toggle as a check box (R-PACK-041.C3)
+    expect(r.sw[0], at).toBeCloseTo(attrs.pack === "catalyst" ? 16 : 38, 0);
+    if (attrs.pack !== "catalyst") {
+      expect(Math.abs(r.sw[1] - r.lefts[0]), at).toBeLessThanOrEqual(1);
+      expect(r.sw[2], at).toBeLessThanOrEqual(r.sw[1]);
+    }
+    expect(r.date[0], at).toBeGreaterThanOrEqual(5);
+    expect(r.up, at).toBe("up");
+    expect(r.stepper[1], at).toBeLessThan(r.stepper[0]);
+  }
+  expect(errors).toEqual([]);
+});
+
+const ALERTS = {
+  save: 'Alert("Save changes?", message: "Your changes are lost otherwise.", actions: { Button("Cancel", role: .cancel); Button("Save") })',
+  remove: 'ConfirmationDialog("Discard your changes?", message: "Your edits have not been saved.", actions: { Button("Discard", role: .destructive); Button("Cancel", role: .cancel) })',
+  three: 'ConfirmationDialog("Discard?", message: "Not saved.", actions: { Button("Discard", role: .destructive); Button("Keep Editing"); Button("Cancel", role: .cancel) })',
+};
+
+for (const wide of [false, true]) test(`TC-1: an alert and a confirmation dialog as macOS draws them${wide ? WIDE : ""}`, async ({ page }) => {
+  await page.setViewportSize({ width: 1700, height: 1200 });
+  if (wide) await wideLetters(page, "-apple-system");
+  const errors = await open(page, "#pack=swiftui");
+  if (wide) test.skip(!await wideLettersLoaded(page), "neither DejaVu Sans nor Verdana is installed");
+  const read = (frame) => {
+    const box = (e) => e.getBoundingClientRect(), d = frame.querySelector(".mkd-dialog"), o = box(d), probe = document.createElement("i");
+    probe.style.color = "var(--mkd-accent)"; d.append(probe);
+    const accent = getComputedStyle(probe).color; probe.remove();
+    const buttons = [...d.querySelectorAll(".mkd-dialog__actions > *")], title = d.querySelector(".mkd-dialog__title");
+    return { width: o.width, align: getComputedStyle(title).textAlign, size: getComputedStyle(title).fontSize, icon: getComputedStyle(d, "::before").width,
+      buttons: buttons.map((b) => { const x = box(b); return { text: b.textContent.trim(), left: x.left, top: x.top, height: x.height, accent: getComputedStyle(b).backgroundColor === accent, in: x.left >= o.left && x.right <= o.right && b.scrollWidth <= b.clientWidth + 1 }; }) };
+  };
+  for (const attrs of PLACES) {
+    const at = Object.values(attrs).join(" "), r = {};
+    for (const [id, code] of Object.entries(ALERTS)) {
+      r[id] = await draw(page, code, attrs, read);
+      expect(r[id].diagnostics, at).toEqual([]);
+      expect([r[id].width, r[id].size, r[id].icon], `${at} ${id}`).toEqual([260, "13px", "64px"]);
+      expect(["start", "left"], at).toContain(r[id].align);
+      for (const b of r[id].buttons) expect([Math.round(b.height), b.in], `${at} ${b.text}`).toEqual([28, true]);
+    }
+    const by = (id, text) => r[id].buttons.find((b) => b.text === text);
+    expect(by("save", "Save").accent, at).toBe(true);
+    expect(by("save", "Cancel").accent, at).toBe(false);
+    expect(by("remove", "Discard").accent, at).toBe(false);
+    expect(by("three", "Keep Editing").accent, at).toBe(true);
+    for (const [id, action] of [["save", "Save"], ["remove", "Discard"]]) {
+      const c = by(id, "Cancel"), a = by(id, action);
+      expect(c.left < a.left || c.top > a.top, `${at} ${id}`).toBe(true); // beside the action, or below it where the titles need the width
+    }
+    expect(by("three", "Cancel").top, at).toBeGreaterThan(by("three", "Keep Editing").top);
+  }
+  // a text field among the actions: bordered, above the buttons, which stay side by side and keep their default
+  for (const attrs of PLACES) {
+    const code = 'Alert("Rename", actions: { TextField("Name", text: "Trip"); Button("Cancel", role: .cancel); Button("OK") })';
+    const r = await draw(page, code, attrs, (frame) => {
+      const box = (e) => e.getBoundingClientRect(), [field, cancel, ok] = frame.querySelector(".mkd-dialog__actions").children;
+      return { field: box(field).bottom, width: box(field).width, tops: [box(cancel).top, box(ok).top], lefts: [box(cancel).left, box(ok).left],
+        fills: [field, cancel, ok].map((x) => getComputedStyle(x).backgroundColor) };
+    });
+    const at = Object.values(attrs).join(" ");
+    expect(r.diagnostics, at).toEqual([]);
+    expect(r.width, at).toBeGreaterThan(200);
+    expect(r.tops[0], at).toBe(r.tops[1]);
+    expect(r.field, at).toBeLessThan(r.tops[0]);
+    expect(r.lefts[0], at).toBeLessThan(r.lefts[1]);
+    expect(r.fills[2], at).not.toBe(r.fills[1]);
+    expect(r.fills[0], at).not.toBe(r.fills[2]);
+  }
+  // a phone, a tablet and Catalyst's iPad idiom keep the iOS alert
+  for (const attrs of [{ pack: "swiftui", device: "tablet" }, { pack: "swiftui", device: "phone" }, { pack: "catalyst", device: "tablet" }]) {
+    const r = await draw(page, ALERTS.save + (attrs.pack === "catalyst" ? ".userInterfaceIdiom(.pad)" : ""), attrs, read);
+    expect([r.width > 260 * (attrs.pack === "catalyst" ? 0.77 : 1), r.size, r.align], Object.values(attrs).join(" ")).toEqual([true, "17px", "center"]);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("TC-1: on a phone a button of a columns form stands with the controls, a picker's options stay rows with a check mark", async ({ page }) => {
+  await page.setViewportSize({ width: 1700, height: 1200 });
+  const errors = await open(page, "#pack=swiftui");
+  for (const attrs of [{ device: "phone" }, { platform: "ios", device: "fit" }, { device: "tablet" }]) {
+    const r = await draw(page, `Form { ${CONTROLS} }.formStyle(.columns)`, { pack: "swiftui", ...attrs }, (frame) => {
+      const left = (s) => frame.querySelector(s).getBoundingClientRect().left;
+      return { button: left('.mkd-form [data-el="Button"]'), field: left(".mkd-textfield .mkd-field__control"),
+        dots: [...frame.querySelectorAll(".mkd-radio__dot")].map((x) => getComputedStyle(x).display) };
+    });
+    expect(r.diagnostics).toEqual([]);
+    expect(Math.abs(r.button - r.field), JSON.stringify(attrs)).toBeLessThanOrEqual(1);
+    expect(new Set(r.dots)).toEqual(new Set(["none"]));
+  }
+  expect(errors).toEqual([]);
+});

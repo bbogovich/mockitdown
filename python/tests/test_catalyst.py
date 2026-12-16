@@ -96,7 +96,8 @@ class CatalystPackTests(unittest.TestCase):
         self.assertAlmostEqual(17 * 0.77, 13.09)
         # the Mac idiom's toggles are swiftui's check boxes, the iPad idiom's its switches
         swiftui = swiftui_css()
-        self.assertRegex(swiftui, r'\.mkd-frame\[data-idiom="mac"\]\) \.mkd-toggle__thumb \{ display: none; \}')
+        self.assertRegex(swiftui, r'\.mkd-frame\[data-idiom="mac"\]\) \.mkd-toggle__thumb'
+                                  r':not\(:where\([^{]*:not\(\[data-idiom="mac"\]\) [^{]*\) \{ display: none; \}')
         res = render(SCREEN + ".userInterfaceIdiom(.phone)\n", RenderOptions(pack=PACK))
         self.assertEqual([d.code for d in res.diagnostics], ["modifier"])
         self.assertIn('data-idiom="mac"', _frame(res.html))

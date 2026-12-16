@@ -181,6 +181,8 @@ export const ControlRoles: Record<string, RoleFn> = {
     return this.field(v, "select", shown, { placeholder, endIcon: chevron, popup });
   },
   radiogroup(v) {
+    const written = name(at(v, "variant"));
+    const variant = this.pack.formVariant(this.device, v.name, written); // an .inline Picker has radio buttons on a Mac
     const options = this.options(v);
     const sel = this.selectedIndex(v, options);
     const label = this.textOrSlot(v, "label", "title");
@@ -189,7 +191,7 @@ export const ControlRoles: Record<string, RoleFn> = {
       radios = options.map(([, markup], i) => `<span class="mkd-radio" data-el="RadioButton" data-checked="${i === sel ? "true" : "false"}" `
         + `role="radio"><span class="mkd-radio__dot"></span><span class="mkd-radio__label">${markup}</span></span>`).join("");
     } else radios = this.views(v.children);
-    return this.open(v, "radiogroup", "div", { attrs: { role: "radiogroup" } })
+    return this.open(v, "radiogroup", "div", { ...(variant !== written ? { data: { variant } } : {}), attrs: { role: "radiogroup" } })
       + (label ? `<div class="mkd-radiogroup__label">${label}</div>` : "")
       + `<div class="mkd-radiogroup__items">${radios}</div></div>`;
   },
