@@ -1,0 +1,192 @@
+// The modern operating-system packs' system examples in a browser (R-PACK-008 TC-2 steps 18 to 22), here Windows 11: the pack's
+// own examples are rendered through the gallery page (pages/packs.html) and checked through computed styles and
+// geometry. A modern pack has no period (ADR-25.C2). Expected values are written by hand from the clauses.
+import { expect, test } from "@playwright/test";
+import { open, renderPack } from "./gallery-helpers.mjs";
+
+// fluent: Windows 11 on the 1280 x 800 desktop, as the Windows 11 desktop screenshot of Wikipedia's article shows
+// it (R-PACK-008 C10, C11, C38)
+const W11_LOGO = ["rgb(44, 195, 251)", "rgb(0, 120, 212)"];
+const W11_BLOOM = ["rgb(156, 188, 213)", "rgb(3, 51, 153)"];
+
+/** Geometry and computed styles of the fluent system examples, read in the page. */
+function readFluentSystem() {
+  const box = (e) => e && (({ left, right, top, bottom, width, height }) => ({ left, right, top, bottom, width, height }))(e.getBoundingClientRect());
+  const host = (id) => document.querySelector(`.pattern[data-pattern="${id}"] mockitdown-mockup`)?.shadowRoot;
+  const text = (e) => e?.textContent.trim();
+  const icon = (e) => e?.querySelector("[data-icon]")?.getAttribute("data-icon") ?? null;
+  const screen = (r) => {
+    const frame = r?.querySelector(".mkd-frame");
+    if (!frame) return null;
+    frame.scrollIntoView({ block: "center" });  // elementFromPoint sees only the viewport
+    const desktop = frame.querySelector('.mkd-canvas[data-el="Desktop"]');
+    const windows = desktop ? [...desktop.querySelectorAll(':scope > .mkd-card[data-el="Window"]')].map((w) => {
+      const header = w.querySelector(":scope > .mkd-card__header");
+      const b = box(w);
+      const probe = (x, y) => w.contains(r.elementFromPoint(x, y));
+      return { title: text(header?.querySelector(".mkd-card__title")), ...b, active: w.dataset.variant !== "inactive",
+        icon: icon(header), radius: getComputedStyle(w).borderTopLeftRadius,
+        onTop: [[b.left + 40, b.top + 16], [b.right - 160, b.top + 16], [b.left + 24, b.bottom - 24], [b.right - 24, b.bottom - 24]]
+          .every(([x, y]) => probe(x, y)) };
+    }) : [];
+    const taskbar = frame.querySelector('.mkd-hstack[data-el="Taskbar"]');
+    const apps = taskbar?.querySelector('[data-el="TaskbarApps"]');
+    const start = taskbar?.querySelector('.mkd-button[data-el="StartButton"]');
+    const logo = start?.querySelector('svg[data-icon="fluent:windowsLogo"]');
+    const menu = frame.querySelector('.mkd-card[data-el="StartMenu"]');
+    return {
+      frame: { clientWidth: frame.clientWidth, clientHeight: frame.clientHeight },
+      screen: box(frame.querySelector(".mkd-screen")),
+      desktop: desktop && { ...box(desktop), image: getComputedStyle(desktop).backgroundImage },
+      windows,
+      taskbar: taskbar && { ...box(taskbar), bg: getComputedStyle(taskbar).backgroundColor,
+        apps: box(apps), firstApp: apps?.firstElementChild === start,
+        buttons: [...taskbar.querySelectorAll('.mkd-button[data-el="TaskbarButton"]')].map((b) => ({ label: text(b),
+          pressed: b.dataset.selected === "true", icon: icon(b), indicator: getComputedStyle(b, "::after").width })),
+        pins: [...taskbar.querySelectorAll('.mkd-button[data-el="TaskbarPin"]')].map(icon),
+        search: !!taskbar.querySelector('[data-el="TaskbarSearch"]'),
+        widgets: icon(taskbar.querySelector('[data-el="WidgetsButton"]')),
+        clock: text(taskbar.querySelector('[data-el="Clock"]')),
+        tray: box(taskbar.querySelector('[data-el="NotificationArea"]')) },
+      start: start && { ...box(start), pressed: start.dataset.selected === "true" },
+      logo: logo && (() => { const s = getComputedStyle(logo); return { ...box(logo), mask: s.maskImage || s.webkitMaskImage, image: s.backgroundImage }; })(),
+      menu: menu && { ...box(menu), bg: getComputedStyle(menu).backgroundColor,
+        search: !!menu.querySelector('[data-el="StartSearch"]'),
+        sections: [...menu.querySelectorAll('[data-el="StartSection"] > .mkd-card__header .mkd-card__title')].map(text),
+        pinned: [...menu.querySelectorAll('[data-el="PinnedApp"]')].map((p) => [text(p.querySelector(".mkd-label__title")), icon(p), box(p).top]),
+        recommended: [...menu.querySelectorAll('[data-el="RecommendedItem"]')].map(icon),
+        user: icon(menu.querySelector('[data-el="UserButton"]')),
+        categories: menu.querySelectorAll('[data-el="AppCategory"]').length,
+        power: !!menu.querySelector('[data-el="PowerButton"]') },
+      icons: [...frame.querySelectorAll('.mkd-label[data-el="DesktopIcon"]')].map((i) => ({ name: text(i.querySelector(".mkd-label__title")), icon: icon(i), ...box(i) })),
+      tabs: [...frame.querySelectorAll('[data-el="WindowTab"]')].map((t) => [text(t), t.dataset.selected === "true", icon(t)]),
+      tree: [...frame.querySelectorAll('[data-el="TreeViewItem"]')].map(icon),
+      tiles: [...frame.querySelectorAll('[data-el="FolderTile"]')].map((t) => [text(t.querySelector(".mkd-listitem__title")), icon(t)]),
+      groups: [...frame.querySelectorAll('[data-el="GroupHeader"]')].map(text),
+      address: text(frame.querySelector('[data-el="AddressBar"]')),
+      rail: [...frame.querySelectorAll('[data-el="AppRailItem"]')].map((b) => [icon(b), b.dataset.selected === "true"]),
+      messages: frame.querySelectorAll('[data-el="ListViewItem"]').length,
+    };
+  };
+  return { desktop: screen(host("fluent-desktop")), running: screen(host("fluent-running")),
+    explorer: screen(host("fluent-file-explorer")), edge: screen(host("fluent-edge")), outlook: screen(host("fluent-outlook")) };
+}
+
+test("TC-2: fluent shows the Windows 11 desktop with the Start menu, File Explorer, Microsoft Edge and Outlook snapped side by side, under the Windows logo (R-PACK-008 C10, C11, C38)", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1700, height: 1100 });
+  const errors = await open(page, "#pack=fluent&tab=examples");
+  const summary = await renderPack(page, "fluent");
+  expect(summary.errors).toEqual([]);
+  expect(summary.empty).toEqual([]);
+  // the pack's own examples first, in index order
+  expect(summary.patterns.slice(0, 5)).toEqual(["fluent-desktop", "fluent-running", "fluent-file-explorer", "fluent-edge", "fluent-outlook"]);
+  await page.evaluate(() => window.packGallery.tab("examples"));
+  for (const appearance of ["light", "dark"]) {
+    await page.selectOption("#appearance", appearance);
+    await page.evaluate(() => Promise.all([...document.querySelectorAll("mockitdown-mockup")].map((m) => m.rendered)));
+    const s = await page.evaluate(readFluentSystem);
+    const light = appearance === "light";
+    for (const [id, x] of Object.entries(s)) {
+      const at = `${appearance} ${id}`;
+      // the whole 1280 x 800 screen: the Bloom drawn in the stylesheet (its own colours in dark), the taskbar below
+      expect(x.frame, at).toEqual({ clientWidth: 1280, clientHeight: 800 });
+      expect(x.desktop.image, at).toContain("gradient");
+      if (light) for (const c of W11_BLOOM) expect(x.desktop.image, at).toContain(c);
+      else for (const c of W11_BLOOM) expect(x.desktop.image, at).not.toContain(c);
+      expect(x.taskbar.bottom, at).toBeCloseTo(x.screen.bottom, 0);
+      expect(x.taskbar.height, at).toBeCloseTo(48, 0);
+      expect(x.taskbar.width, at).toBeCloseTo(1280, 0);
+      expect(x.desktop.bottom, at).toBeCloseTo(x.taskbar.top, 0);
+      // the centred taskbar: Start first, search, the apps; the weather at the left, the tray and clock at the right
+      expect((x.taskbar.apps.left + x.taskbar.apps.right) / 2, at).toBeCloseTo((x.screen.left + x.screen.right) / 2, 0);
+      expect(x.taskbar.firstApp, at).toBe(true);
+      expect(x.taskbar.search, at).toBe(true);
+      expect(x.taskbar.widgets, at).toBe("fluent:weatherSunny");
+      expect(x.taskbar.tray.right, at).toBeCloseTo(x.screen.right, 0);
+      expect(x.taskbar.clock, at).toMatch(/^\d{1,2}:\d\d [AP]M\s*\d{1,2}\/\d{1,2}\/\d{4}$/);
+      for (const p of x.taskbar.pins) expect(p, at).toMatch(/^fluent:/);
+      // the Windows 11 logo on Start, four squares masked from SVG in the logo's blues
+      expect(x.logo.mask, at).toContain("data:image/svg+xml");
+      expect(x.logo.width, at).toBeGreaterThanOrEqual(18);
+      for (const c of W11_LOGO) expect(x.logo.image, at).toContain(c);
+      // every window inside the desktop; at most one active and on top; one taskbar button per window in order,
+      // the active window's pressed with the long indicator, each with the window's own icon
+      for (const w of x.windows) {
+        const wt = `${at} ${w.title}`;
+        expect(w.left, wt).toBeGreaterThanOrEqual(x.screen.left - 0.5);
+        expect(w.right, wt).toBeLessThanOrEqual(x.screen.right + 0.5);
+        expect(w.top, wt).toBeGreaterThanOrEqual(x.screen.top - 0.5);
+        expect(w.bottom, wt).toBeLessThanOrEqual(x.taskbar.top + 0.5);
+        expect(w.icon, wt).toMatch(/^fluent:/);
+      }
+      const active = x.windows.filter((w) => w.active);
+      expect(active.length, at).toBeLessThanOrEqual(1);
+      for (const w of active) expect(w.onTop, `${at} ${w.title}`).toBe(true);
+      expect(x.taskbar.buttons.map((b) => b.label), at).toEqual(x.windows.map((w) => w.title));
+      expect(x.taskbar.buttons.filter((b) => b.pressed).map((b) => b.label), at).toEqual(active.map((w) => w.title));
+      for (const b of x.taskbar.buttons) {
+        expect(b.icon, `${at} ${b.label}`).toMatch(/^fluent:/);
+        expect(parseFloat(b.indicator), `${at} ${b.label}`).toBeCloseTo(b.pressed ? 16 : 6, 0);
+      }
+      // the Recycle Bin at the top left of the desktop
+      const bin = x.icons.find((i) => i.name === "Recycle Bin");
+      expect(bin?.icon, at).toBe("fluent:recycleBin");
+      expect(bin.left, at).toBeLessThan(x.screen.left + 40);
+      expect(bin.top, at).toBeLessThan(x.screen.top + 40);
+    }
+    // the desktop: the Start menu open, centred above the taskbar, over File Explorer (inactive)
+    const d = s.desktop;
+    expect(d.start.pressed).toBe(true);
+    expect(d.windows.map((w) => [w.title, w.active])).toEqual([["Home - File Explorer", false]]);
+    expect((d.menu.left + d.menu.right) / 2).toBeCloseTo((d.screen.left + d.screen.right) / 2, 0);
+    expect(d.menu.bottom).toBeLessThanOrEqual(d.taskbar.top - 8);
+    expect(d.menu.bottom).toBeGreaterThanOrEqual(d.taskbar.top - 16);
+    expect(d.menu.search).toBe(true);
+    expect(d.menu.sections).toEqual(["Pinned", "Recommended", "All"]);
+    expect(d.menu.categories).toBeGreaterThanOrEqual(4);
+    expect(d.menu.pinned.length).toBeGreaterThanOrEqual(12);
+    expect(d.menu.pinned[0].slice(0, 2)).toEqual(["Edge", "fluent:edgeBrowser"]);
+    for (const [name, i] of d.menu.pinned) expect(i, name).toMatch(/^fluent:/);
+    expect(new Set(d.menu.pinned.map(([, , top]) => Math.round(top))).size).toBeGreaterThanOrEqual(2);  // a grid, rows of apps
+    for (const i of d.menu.recommended) expect(i).toMatch(/^fluent:/);
+    expect(d.menu.user).toBe("fluent:userPicture");
+    expect(d.menu.power).toBe(true);
+    expect(d.tabs).toEqual([["Home", true, "fluent:explorerHome"]]);
+    for (const i of d.tree) expect(i).toMatch(/^fluent:/);
+    expect(d.groups).toEqual(["Quick access", "Recent"]);
+    expect(d.tiles.map(([t]) => t).slice(0, 4)).toEqual(["Desktop", "Downloads", "Documents", "Pictures"]);
+    for (const [t, i] of d.tiles) expect(i, t).toMatch(/^fluent:/);
+    // running: Microsoft Edge active, snapped to the left half, File Explorer and Outlook in the right quarters
+    const r = s.running;
+    expect(r.start.pressed).toBe(false);
+    expect(r.windows.map((w) => [w.title, w.active])).toEqual([["Projects - File Explorer", false],
+      ["Contoso Outdoor - Microsoft Edge", true], ["Inbox - Nathan Lee - Outlook", false]]);
+    const [files, edge, mail] = r.windows;
+    expect([edge.left, edge.top, edge.width, edge.height].map(Math.round)).toEqual([r.screen.left, r.screen.top, 640, 752].map(Math.round));
+    expect([files.left, files.top, files.width, files.height].map(Math.round)).toEqual([r.screen.left + 640, r.screen.top, 640, 376].map(Math.round));
+    expect([mail.left, mail.top, mail.width, mail.height].map(Math.round)).toEqual([r.screen.left + 640, r.screen.top + 376, 640, 376].map(Math.round));
+    for (const w of r.windows) expect(w.radius, w.title).toBe("0px");  // snapped windows lose their round corners
+    // File Explorer on This PC: its tree of own icons, the drives
+    const e = s.explorer;
+    expect(e.windows.map((w) => [w.title, w.active])).toEqual([["This PC - File Explorer", true]]);
+    expect(e.tabs[0]).toEqual(["This PC", true, "fluent:thisPC"]);
+    for (const i of e.tree) expect(i).toMatch(/^fluent:/);
+    expect(e.groups).toContain("Devices and drives");
+    expect(e.tiles.map(([t]) => t)).toContain("Local Disk (C:)");
+    for (const [t, i] of e.tiles) expect(i, t).toMatch(/^fluent:/);
+    // Microsoft Edge: tabs in the title bar, the address bar
+    const g = s.edge;
+    expect(g.windows.map((w) => [w.title, w.active])).toEqual([["Contoso Outdoor - Microsoft Edge", true]]);
+    expect(g.tabs.length).toBeGreaterThanOrEqual(3);
+    expect(g.tabs[0].slice(0, 2)).toEqual(["Contoso Outdoor", true]);
+    expect(g.address).toContain("contoso.com/outdoor");
+    // Outlook: its app rail of own icons with Mail chosen, the message list
+    const o = s.outlook;
+    expect(o.windows.map((w) => [w.title, w.active])).toEqual([["Inbox - Nathan Lee - Outlook", true]]);
+    expect(o.rail.slice(0, 4)).toEqual([["fluent:mailApp", true], ["fluent:calendarApp", false], ["fluent:peopleApp", false],
+      ["fluent:toDoApp", false]]);
+    expect(o.messages).toBeGreaterThanOrEqual(5);
+  }
+  expect(errors).toEqual([]);
+});
