@@ -19,7 +19,8 @@ mockitdown/                    (main branch)
     pyproject.toml, setup.py   package metadata; setup.py is the build hook below
     src/mockitdown/            the library (packs/, page.css, icons.json, vocabulary.json, roles.json are copies)
     tests/                     unittest suite (IT-1 … IT-8, IT-75 …): test_*.py, with helper modules beside them
-                               (helpers.py, retro_helpers.py, role_markup.py, own_colours.py, swiftui_css.py);
+                               (helpers.py, retro_helpers.py, web_pack_helpers.py, role_markup.py, own_colours.py,
+                               swiftui_css.py);
                                tests/fixtures/partials/ is the R-PACK-018 fixture both suites read
     tools/                     gen_reference.py, gen_catalogue.py, gen_role_catalogue.py, gen_conformance.py with its
                                conformance_cases/ (one module per topic), sync_shared.py, snapshot.py,

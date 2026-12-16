@@ -3,3 +3,5 @@ The tools keep what is generated in step with what is written by hand: the packa
 The ordered lists of packs stood in four test files and `gen_reference.py` until #165; a new pack is now listed in `pack_groups.py` alone. The trademark sets of `test_pack_registry.py` stay beside their test, so that each logo is reviewed by hand.
 
 The five icon generators carried copies of the same machinery until #207; it is `icon_partial.py` now, so a change to the percent-encoding of a `data:` URI or to the check is made once. The partials they write did not change by a byte.
+
+The four web packs' test files repeated the checks of their copied icons and of their place in the web group; they are `web_pack_helpers.py` now, which each test class sets by class attributes (the pack, the package its icons come from, the needles of its licence, the core icons it does not draw), so a fix to a check is made once. Each test keeps its name and its clause comment, and the set of test ids did not change.
