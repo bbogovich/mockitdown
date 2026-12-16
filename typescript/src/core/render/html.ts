@@ -665,11 +665,11 @@ export class Renderer {
     return `<tr class="mkd-table__row" aria-selected="${selected ? "true" : "false"}"${st}>${sel}${tds}</tr>`;
   }
 
-  cell(cellValue: unknown, align: string): string {
+  cell(cellValue: unknown, align: string, from = ""): string {
     let al = align ? ` data-align="${esc(align)}"` : "";
-    if (cellValue instanceof ViewList) return `<td class="mkd-table__cell"${al}>${this.views(cellValue.views)}</td>`;
+    if (cellValue instanceof ViewList) return `<td class="mkd-table__cell"${al}${from}>${this.views(cellValue.views)}</td>`;
     if (isNum(cellValue) && !align) al = ' data-align="trailing"';
-    return `<td class="mkd-table__cell"${al}>${textHtml(fmt(cellValue))}</td>`;
+    return `<td class="mkd-table__cell"${al}${from}>${textHtml(fmt(cellValue))}</td>`;
   }
 }
 

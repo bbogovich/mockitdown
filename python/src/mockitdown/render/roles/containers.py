@@ -23,6 +23,12 @@ TOOLTIP_PLACEHOLDER = ('<span class="mkd-button" data-placeholder="true" role="b
 ACTION_DIALOGS = ("alert", "action-sheet")
 
 
+def _min_device(value: object) -> str:
+    """A column's ``minDevice``, the smallest device it is drawn on: the attribute base CSS drops the column by."""
+    device = _name(value)
+    return f' data-min-device="{device}"' if device in ("tablet", "desktop") else ""
+
+
 class ContainerRoles:
     """Container roles: card, list, section, form, table, toolbar, accordion, dialog, menu, tooltip, toast, alert."""
 
@@ -180,24 +186,28 @@ class ContainerRoles:
 
     def r_table(self, v: View) -> str:
         cols = v.attr("columns", "headers") or []
-        headers: list[tuple[str, str]] = []
+        headers: list[tuple[str, str, str]] = []  # title, alignment, smallest device
         for c in cols:
             if isinstance(c, CallValue):
-                headers.append((_fmt(c.args[0] if c.args else c.kw("title", "")), _name(c.kw("alignment", ""))))
+                headers.append((_fmt(c.args[0] if c.args else c.kw("title", "")), _name(c.kw("alignment", "")),
+                                _min_device(c.kw("minDevice"))))
             elif isinstance(c, dict):
-                headers.append((_fmt(c.get("title", c.get("label", ""))), _fmt(c.get("align", ""))))
+                headers.append((_fmt(c.get("title", c.get("label", ""))), _fmt(c.get("align", "")),
+                                _min_device(c.get("minDevice"))))
             elif isinstance(c, ViewList):
                 for cv in c.views:
-                    headers.append((_fmt(cv.attr("title", "label", "content")), _name(cv.attr("alignment", ""))))
+                    headers.append((_fmt(cv.attr("title", "label", "content")), _name(cv.attr("alignment", "")),
+                                    _min_device(cv.attr("minDevice"))))
             else:
-                headers.append((_fmt(c), ""))
+                headers.append((_fmt(c), "", ""))
         def flat(views):  # TableHead { … } / TableBody { … } wrappers (role group) are transparent
             for c in views:
                 yield from (flat(c.children) if c.role == "group" else (c,))
         kids = list(flat(v.children))
         for c in kids:
             if c.role == "tablecolumn":
-                headers.append((_fmt(c.attr("title", "label")), _name(c.attr("alignment", ""))))
+                headers.append((_fmt(c.attr("title", "label")), _name(c.attr("alignment", "")),
+                                _min_device(c.attr("minDevice"))))
         selectable = _bool(v.attr("selectable", "checkboxSelection", "multiSelect"))
         selected = v.attr("selectedRows", "selection") or []
         selected_set = {int(x) for x in selected if isinstance(x, (int, float)) and not isinstance(x, bool)} \
@@ -210,7 +220,7 @@ class ContainerRoles:
         for i, row in enumerate(rows if isinstance(rows, list) else []):
             cells = row if isinstance(row, (list, tuple)) else ([row.get(h[0], "") for h in headers]
                                                                 if isinstance(row, dict) else [row])
-            tds = "".join(self._cell(cell, headers[j][1] if j < len(headers) else "") for j, cell in enumerate(cells))
+            tds = "".join(self._cell(cell, *(headers[j][1:] if j < len(headers) else ("", ""))) for j, cell in enumerate(cells))
             rows_html.append(self._tr(tds, i in selected_set, selectable))
         for i, (rv, level) in enumerate(self._table_rows(row_views), start=len(rows_html)):
             cells = self._row_cells(rv)
@@ -219,6 +229,7 @@ class ContainerRoles:
             tds = "".join(
                 f'<td class="mkd-table__cell"'
                 + (f' data-align="{esc(headers[j][1])}"' if j < len(headers) and headers[j][1] else "")
+                + (headers[j][2] if j < len(headers) else "")
                 + f">{mark if j == 0 else ''}{c}</td>" for j, c in enumerate(cells))
             rows_html.append(self._tr(tds, i in selected_set or _bool(rv.attr("selected")), selectable,
                                       rv.attr("status"), level, open_))
@@ -228,14 +239,14 @@ class ContainerRoles:
             ths.append(f'<th class="mkd-table__select"><span class="mkd-checkbox" data-checked='
                        f'"{"true" if all_on else ("mixed" if selected_set else "false")}"><span class="mkd-checkbox__box">'
                        f'{self.icon("checkmark" if all_on else "minus") if selected_set else ""}</span></span></th>')
-        for j, (h, align) in enumerate(headers):
+        for j, (h, align, from_) in enumerate(headers):
             sort = by = ""
             if sort_col is not None and (isinstance(sort_col, (int, float)) and int(sort_col) == j
                                          or _fmt(sort_col) == h):
                 sort = f'<span class="mkd-table__sort">{self.icon("arrow.down" if order == "reverse" else "arrow.up")}</span>'
                 by = f' aria-sort="{"descending" if order == "reverse" else "ascending"}"' if order else ""
             al = f' data-align="{esc(align)}"' if align else ""
-            ths.append(f'<th class="mkd-table__head"{al}{by}>{text_html(h)}{sort}</th>')
+            ths.append(f'<th class="mkd-table__head"{al}{from_}{by}>{text_html(h)}{sort}</th>')
         toolbar = self.slot(v, "toolbar", "header")
         title = self.text_or_slot(v, "title")
         if title and not toolbar:
@@ -285,13 +296,13 @@ class ContainerRoles:
         st += "" if expanded is None else f' data-expanded="{"true" if expanded else "false"}"'
         return f'<tr class="mkd-table__row" aria-selected="{"true" if selected else "false"}"{st}>{sel}{tds}</tr>'
 
-    def _cell(self, cell: object, align: str) -> str:
+    def _cell(self, cell: object, align: str, from_: str = "") -> str:
         al = f' data-align="{esc(align)}"' if align else ""
         if isinstance(cell, ViewList):
-            return f'<td class="mkd-table__cell"{al}>{self.views(cell.views)}</td>'
+            return f'<td class="mkd-table__cell"{al}{from_}>{self.views(cell.views)}</td>'
         if isinstance(cell, (int, float)) and not isinstance(cell, bool) and not align:
             al = ' data-align="trailing"'
-        return f'<td class="mkd-table__cell"{al}>{text_html(_fmt(cell))}</td>'
+        return f'<td class="mkd-table__cell"{al}{from_}>{text_html(_fmt(cell))}</td>'
 
     def r_tablerow(self, v: View) -> str:
         if v.name == "DisclosureTableRow":  # outside a Table: its own cells, then nothing to hold its rows

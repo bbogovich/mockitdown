@@ -56,6 +56,9 @@
 .mkd-frame .mkd-chrome--home:where([data-chrome="android"]) .mkd-chrome__indicator { width: 108px; height: 4px; }
 .mkd-frame .mkd-chrome--home:where([data-chrome="ipados"]) { height: 20px; }
 .mkd-frame .mkd-chrome--home:where([data-chrome="ipados"]) .mkd-chrome__indicator { width: 300px; }
+/* a screen that is one scroll view scrolls on under the home indicator of an iPhone or iPad */
+.mkd-frame:not([data-windowed="true"]):has(> .mkd-screen > .mkd-scroll:last-child) > .mkd-chrome--home:where([data-chrome="ios"]) { position: relative; z-index: 1; margin-top: -30px; background: none; }
+.mkd-frame:not([data-windowed="true"]):has(> .mkd-screen > .mkd-scroll:last-child) > .mkd-chrome--home:where([data-chrome="ipados"]) { position: relative; z-index: 1; margin-top: -20px; background: none; }
 .mkd-frame .mkd-chrome--titlebar { height: 32px; padding: 0 12px; gap: 10px; background: var(--mkd-chrome-bg); border-bottom: 1px solid var(--mkd-divider); }
 .mkd-frame .mkd-chrome__lights { display: flex; gap: 8px; }
 .mkd-frame .mkd-chrome__lights i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
@@ -517,6 +520,10 @@
 .mkd-frame .mkd-button__icon, .mkd-frame .mkd-button__caret { display: inline-flex; }
 .mkd-frame .mkd-button__caret .mkd-icon { width: 14px; height: 14px; }
 .mkd-frame .mkd-button__badge { position: absolute; top: -6px; right: -6px; }
+/* a button whose icon is drawn as its word has the badge after the word, never over it, and is as wide as both */
+.mkd-frame .mkd-button.mkd-button:has(.mkd-icon--text) > .mkd-button__badge { position: static; transform: none; }
+.mkd-frame .mkd-button.mkd-button[data-icon-only="true"]:has(.mkd-icon--text):has(> .mkd-button__badge) { width: auto; padding: 0 6px; gap: 4px; }
+.mkd-frame .mkd-button.mkd-button[data-icon-only="true"]:has(> .mkd-button__badge) :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { flex: none; width: auto; height: auto; white-space: nowrap; }
 .mkd-frame .mkd-button__spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
 .mkd-frame :where(.mkd-vstack, .mkd-form, .mkd-card__body, .mkd-dialog__body, .mkd-vstack > .mkd-group, .mkd-vstack > .mkd-group > .mkd-group) > .mkd-button:where([data-fill~="x"]) { width: 100%; }
 .mkd-frame .mkd-fab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 56px; height: 56px; border-radius: 16px; background: var(--mkd-accent); color: var(--mkd-on-accent); box-shadow: var(--mkd-shadow-2); }
@@ -813,6 +820,9 @@
 .mkd-frame .mkd-table :is(th, td):where([data-align="trailing"], [data-align="right"], [data-align="end"]) { text-align: right; }
 .mkd-frame .mkd-table :is(th, td):where([data-align="center"]) { text-align: center; }
 .mkd-frame .mkd-table tbody tr:last-child td { border-bottom: 0; }
+/* a column written with a smallest device (minDevice) is dropped on the smaller ones */
+:is(.mkd-frame, .mkd-figure):is([data-device="phone"], [data-device="watch"]) .mkd-table :is(th, td)[data-min-device],
+:is(.mkd-frame, .mkd-figure)[data-device="tablet"] .mkd-table :is(th, td)[data-min-device="desktop"] { display: none; }
 .mkd-frame .mkd-table tr[aria-selected="true"] td { background: var(--mkd-accent-soft); }
 .mkd-frame .mkd-table__select { width: 40px; padding-right: 0; }
 .mkd-frame .mkd-table__sort .mkd-icon { width: 12px; height: 12px; margin-left: 4px; }

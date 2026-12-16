@@ -3505,6 +3505,14 @@
       "area": "image"
     },
     {
+      "name": "table-min-device",
+      "area": "table"
+    },
+    {
+      "name": "grid-adaptive",
+      "area": "grid"
+    },
+    {
       "name": "period-win1-icons",
       "area": "period"
     },

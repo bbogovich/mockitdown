@@ -1,0 +1,21 @@
+// The data table for the small screens of the first desktops: the same toolbar, table and pagination with fewer
+// controls and columns, closely set (R-PACK-031.C6).
+VStack(alignment: .leading, spacing: 2) {
+  HStack(spacing: 8) {
+    Text("Customers").font(.headline)
+    Spacer()
+    SearchField("Search").frame(width: 110)
+    Button("Add")
+  }
+  Table(columns: ["Name", "Status", "Plan"],
+        rows: [["Ana Lima", "Active", "Team"],
+               ["Ben Okafor", "Active", "Team"],
+               ["Chen Wu", "Active", "Team"]],
+        density: "compact")
+  HStack(spacing: 8) {
+    Text("3 of 128").foregroundStyle(.secondary)
+    Spacer()
+    Pagination(total: 3)
+  }
+}
+.padding(4)

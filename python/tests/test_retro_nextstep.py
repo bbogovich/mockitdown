@@ -161,7 +161,8 @@ class NextstepPackTests(RetroPackChecks, unittest.TestCase):
             if "packs" not in entry:
                 with self.subTest(pattern=entry["id"]):
                     self.assertNotIn("nextstep", entry.get("omit", []))
-                    self.assertNotIn("nextstep", entry.get("variants", {}))
+                    # a compact form of the same example is the only variant (R-PACK-008.C47)
+                    self.assertIn(entry.get("variants", {}).get("nextstep"), (None, f"{entry['id']}-compact.mockitdown"))
 
     def test_example_site_page_shows_both_desktops(self):  # R-PACK-008.C10
         page = (ROOT / "examples" / "site" / "docs" / "retro" / "nextstep.md").read_text(encoding="utf-8")

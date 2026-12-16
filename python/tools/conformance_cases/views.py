@@ -275,6 +275,14 @@ def image_cases() -> list[Case]:
              f'HStack {{ Avatar("Ana Lima", image: "{SVG_URI}"); Avatar("Ben Okafor") }}'),
         Case("image-resizable", "image modifiers", f'Image("{SVG_URI}").resizable().aspectRatio(contentMode: .fill)'
              '.frame(width: 160, height: 90).clipShape(Circle())'),
+        Case("table-min-device", "a table's columns named with the smallest device that draws them (minDevice)",
+             'VStack {\n  Table(columns: ["Name", TableColumn("Email", alignment: .trailing, minDevice: "tablet"), '
+             'TableColumn("Joined", minDevice: .desktop), TableColumn("Plan", minDevice: "phone")], '
+             'rows: [["Ana", "ana@example.com", "May", 3]])\n'
+             '  Table {\n    TableColumn("Name")\n    TableColumn("Email", minDevice: "tablet")\n'
+             '    TableRow { Text("Ben"); Text("ben@example.com") }\n  }\n}', {"device": "phone"}),
+        Case("grid-adaptive", "an adaptive grid column is never wider than the grid",
+             'LazyVGrid(columns: [GridItem(.adaptive(minimum: 310))], spacing: 12) { Card("One"); Card("Two") }'),
     ]
 
 

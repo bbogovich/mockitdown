@@ -124,7 +124,8 @@ class Win1PackTests(RetroPackChecks, unittest.TestCase):
             if "packs" not in entry:
                 with self.subTest(pattern=entry["id"]):
                     self.assertNotIn("win1", entry.get("omit", []))
-                    self.assertNotIn("win1", entry.get("variants", {}))
+                    # a compact form of the same example is the only variant (R-PACK-008.C47)
+                    self.assertIn(entry.get("variants", {}).get("win1"), (None, f"{entry['id']}-compact.mockitdown"))
 
     def test_shared_example_rules(self):  # C12
         css = (SHARED / "packs" / "win1" / "pack.css").read_text(encoding="utf-8")

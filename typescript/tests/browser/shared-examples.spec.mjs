@@ -1,5 +1,5 @@
 // The shared examples in every pack (R-PACK-008 C45, TC-2 step 24): what the pack renders of dashboard, admin-console,
-// calendar, list-detail, wizard and sign-in stays readable and on its screen. Geometry only, read in the pack's own
+// calendar, list-detail, wizard, sign-in and data-table stays readable and on its screen. Geometry only, read in the pack's own
 // pixels, and the two whose width depends on their text also with letters a tenth wider than this machine's, so that
 // no expectation hangs on one machine's fonts.
 import { readFileSync } from "node:fs";
@@ -7,7 +7,8 @@ import { expect, test } from "@playwright/test";
 import { CHUNKS, open, PACKS, PATTERNS } from "./gallery-helpers.mjs";
 import { wideLetters, wideLettersLoaded } from "./wide-fonts.mjs";
 
-const IDS = ["dashboard", "admin-console", "calendar", "list-detail", "wizard", "sign-in"];
+const IDS = ["dashboard", "admin-console", "calendar", "list-detail", "wizard", "sign-in", "data-table"];
+const TABLET = ["swiftui", "android", "ionic", "flutter"]; // packs whose gallery draws a desktop example on a tablet
 const SHARED = Object.fromEntries(PATTERNS.filter((p) => IDS.includes(p.id) && !p.packs).map((p) => [p.id, p]));
 const source = (pattern, pack) => readFileSync(new URL(`../../../shared/patterns/${pattern.variants?.[pack] ?? pattern.file}`, import.meta.url), "utf8");
 
@@ -69,6 +70,68 @@ const draw = (page, pack, device, src, wide = false) => page.evaluate(async ([p,
   };
 }, [pack, device, src, wide]);
 
+/**
+ * What of the drawn mockup a reader loses (R-PACK-008 C47), in the frame's own pixels: text past its card, or past the
+ * box or screen that clips it, two texts on each other, and cards past the screen. `scrolls` leaves out what is past the
+ * lower edge of a scroll view, which a reader reaches by scrolling. Text that ends in an ellipsis is listed apart.
+ */
+const lost = (page, scrolls = false) => page.evaluate((below) => {
+  const root = document.querySelector("mockitdown-mockup").shadowRoot;
+  const frame = root.querySelector(".mkd-frame");
+  const screen = root.querySelector(".mkd-screen");
+  const unit = frame.getBoundingClientRect().width / frame.offsetWidth;
+  const found = [];
+  const dots = [];
+  const shown = [];
+  const texts = document.createTreeWalker(screen, NodeFilter.SHOW_TEXT);
+  for (let node; (node = texts.nextNode());) {
+    const parent = node.parentElement;
+    if (!node.data.trim() || parent.closest("title, desc, defs") || getComputedStyle(parent).visibility === "hidden") continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const text = range.getBoundingClientRect();
+    if (text.width < 2 || text.height < 2) continue;
+    const label = node.data.trim();
+    const card = parent.closest(".mkd-card, .mkd-stat, .mkd-table-wrap");
+    let whole = true;
+    let scrolled = false;
+    for (let box = parent; box !== frame.parentElement; box = box.parentElement) {
+      const style = getComputedStyle(box);
+      if (style.display === "contents" || style.display === "inline") continue;
+      const clips = style.overflowX !== "visible" || box === screen;
+      if (!clips && box !== card) continue;
+      if (style.textOverflow === "ellipsis" && box.scrollWidth > box.clientWidth) {
+        dots.push(label);
+        whole = false;
+        break;
+      }
+      const edge = box.getBoundingClientRect();
+      const x = Math.max(text.right - edge.right, edge.left - text.left) / unit;
+      const y = Math.max(text.bottom - edge.bottom, edge.top - text.top) / unit;
+      if (y > 3 && below && box.matches(".mkd-scroll")) scrolled = true;
+      if (x > 1 || (y > 3 && !scrolled)) {
+        found.push(`"${label}" ${Math.round(Math.max(x, y))}px past ${box.className}`);
+        whole = false;
+        break;
+      }
+    }
+    if (whole && !scrolled) shown.push([label, text]);
+  }
+  for (const [i, [a, p]] of shown.entries()) {
+    for (const [b, q] of shown.slice(i + 1)) {
+      const w = (Math.min(p.right, q.right) - Math.max(p.left, q.left)) / unit;
+      const h = (Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top)) / unit;
+      if (w > 2 && h > 5) found.push(`"${a}" under "${b}"`);
+    }
+  }
+  const end = screen.getBoundingClientRect().bottom;
+  for (const card of below ? [] : screen.querySelectorAll(".mkd-card, .mkd-stat, .mkd-table-wrap")) {
+    const past = (card.getBoundingClientRect().bottom - end) / unit;
+    if (past > 1) found.push(`${card.className} ${Math.round(past)}px past the screen's lower edge`);
+  }
+  return { found, dots, shown: shown.map(([label]) => label) };
+}, scrolls);
+
 for (let chunk = 0; chunk < CHUNKS; chunk++) {
   const packs = PACKS.filter((_, i) => i % CHUNKS === chunk);
   /** The packs of this chunk showing the example, each with the example's source. */
@@ -82,7 +145,8 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
       for (const [pack, src] of showing(id)) {
         const drawn = await draw(page, pack, SHARED[id].device, src);
         expect(drawn.diagnostics, `${id} ${pack}`).toEqual([]);
-        expect(drawn.charts.length, `${id} ${pack}`).toBeGreaterThan(1);
+        // the compact console of the small retro screens has one chart
+        expect(drawn.charts.length, `${id} ${pack}`).toBeGreaterThan(SHARED[id].variants?.[pack] ? 0 : 1);
         // dashboard's charts stand side by side over a wide window, filling its width
         if (id === "dashboard" && drawn.width > 1100) {
           expect(new Set(drawn.cards.map(([, , top]) => Math.round(top))).size, `${id} ${pack}`).toBe(1);
@@ -137,6 +201,33 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
       }
     }
   });
+
+  test(`TC-2: admin-console, data-table and dashboard keep their content in its card and on the screen (${chunk + 1}/${CHUNKS}) (R-PACK-008 C47)`, async ({ page }) => {
+    test.setTimeout(300_000);
+    await open(page);
+    const wrong = [];
+    const look = async (id, pack, src, device, needed, scrolls = false) => {
+      for (const wide of [false, true]) {
+        const at = `${id} ${pack} ${device || "own device"}${wide ? ", wider letters" : ""}`;
+        const drawn = await draw(page, pack, device, src, wide);
+        const { found, dots, shown } = await lost(page, scrolls);
+        if (drawn.past) found.push(`${drawn.past}px past the right edge`);
+        found.push(...drawn.diagnostics, ...needed.filter((text) => !shown.includes(text)).map((text) => `"${text}" not shown`));
+        // a placeholder may end in an ellipsis, a figure or a cell may not
+        found.push(...dots.filter((text) => !text.startsWith("Search")).map((text) => `"${text}" shortened`));
+        if (found.length) wrong.push(`${at}: ${found.join("; ")}`);
+      }
+    };
+    for (const [pack, src] of showing("data-table")) {
+      for (const device of ["phone", "", "desktop"]) await look("data-table", pack, src, device, ["Customers", "Name", "Status", "Plan", "Ana Lima", "Chen Wu"]);
+    }
+    for (const [pack, src] of showing("admin-console")) {
+      const devices = TABLET.includes(pack) ? ["desktop", "tablet"] : ["desktop"];
+      for (const device of devices) await look("admin-console", pack, src, device, ["$128.4k", "#10428"]);
+    }
+    for (const [pack, src] of showing("dashboard")) await look("dashboard", pack, src, "phone", ["Overview", "$48k", "1,284", "23"], true);
+    expect(wrong).toEqual([]);
+  });
 }
 
 test("TC-2: a width limit centres only what its stack centres (R-PACK-008 C45)", async ({ page }) => {
@@ -155,6 +246,40 @@ test("TC-2: a plot's own height sets how far it grows, an author's frame height 
   expect(await scale("")).toBeCloseTo(1.3, 1);
   expect(await scale(", chartHeight: 100")).toBeCloseTo(1.3, 1);
   expect(await scale("", ".frame(height: 400)")).toBeGreaterThan(1.5);
+});
+
+test("TC-2: a table drops the columns named with a larger smallest device (R-PACK-009 C4)", async ({ page }) => {
+  await open(page);
+  const src = `Table(columns: ["Name", TableColumn("Email", minDevice: "tablet"), TableColumn("Joined", minDevice: .desktop)], rows: [["Ana", "ana@example.com", "May"]])`;
+  const all = ["Name", "Email", "Joined", "Ana", "ana@example.com", "May"];
+  for (const [pack, device, texts] of [["base", "phone", ["Name", "Ana"]], ["catalyst", "phone", ["Name", "Ana"]], ["base", "phone-landscape", all],
+    ["base", "tablet", ["Name", "Email", "Ana", "ana@example.com"]], ["base", "desktop", all], ["base", "fit", all]]) {
+    await draw(page, pack, device, src);
+    expect((await lost(page)).shown, `${pack} ${device}`).toEqual(texts);
+  }
+});
+
+test("TC-2: in swiftui a scroll view goes on under the home indicator and a list in a card has no backdrop (R-PACK-008 C47)", async ({ page }) => {
+  await open(page);
+  await draw(page, "swiftui", "phone", source(SHARED.dashboard, "swiftui"));
+  const ends = await page.evaluate(() => {
+    const root = document.querySelector("mockitdown-mockup").shadowRoot;
+    const [scroll, home] = [".mkd-screen > .mkd-scroll", ".mkd-chrome--home"].map((s) => root.querySelector(s));
+    return [scroll.getBoundingClientRect().bottom - home.getBoundingClientRect().bottom, getComputedStyle(home).backgroundColor];
+  });
+  expect(Math.abs(ends[0])).toBeLessThanOrEqual(1);
+  expect(ends[1]).toBe("rgba(0, 0, 0, 0)");
+  await draw(page, "swiftui", "phone", source(SHARED.wizard, "swiftui"));
+  for (const scheme of ["light", "dark"]) {
+    const [list, row, card] = await page.evaluate(async (appearance) => {
+      const m = document.querySelector("mockitdown-mockup");
+      m.setAttribute("appearance", appearance);
+      await m.rendered;
+      return [".mkd-card .mkd-list", ".mkd-card .mkd-listitem", ".mkd-card"].map((s) => getComputedStyle(m.shadowRoot.querySelector(s)).backgroundColor);
+    }, scheme);
+    expect(list, scheme).toBe("rgba(0, 0, 0, 0)");
+    expect(row, scheme).not.toBe(card);
+  }
 });
 
 // The figures and steps of the examples of swiftui and win95 (R-PACK-008 C46), in this machine's letters and in a Linux

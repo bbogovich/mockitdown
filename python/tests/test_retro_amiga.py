@@ -298,7 +298,8 @@ class AmigaPackTests(RetroPackChecks, unittest.TestCase):
             if "packs" not in entry:
                 with self.subTest(pattern=entry["id"]):
                     self.assertNotIn("amiga", entry.get("omit", []))
-                    self.assertNotIn("amiga", entry.get("variants", {}))
+                    # a compact form of the same example is the only variant (R-PACK-008.C47)
+                    self.assertIn(entry.get("variants", {}).get("amiga"), (None, f"{entry['id']}-compact.mockitdown"))
 
 
 if __name__ == "__main__":

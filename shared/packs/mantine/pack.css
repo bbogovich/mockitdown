@@ -638,6 +638,7 @@
 .mkd-pack-mantine .mkd-stat__icon { color: var(--mkd-dimmed); }
 .mkd-pack-mantine .mkd-stat__icon .mkd-icon { width: 22px; height: 22px; }
 .mkd-pack-mantine .mkd-stat__value { color: var(--mkd-bright); font-size: 30px; font-weight: 700; line-height: 1.15; }
+.mkd-pack-mantine .mkd-frame[data-device="phone"] .mkd-stat:not([data-size]) .mkd-stat__value { font-size: 24px; }
 .mkd-pack-mantine .mkd-stat:is([data-size="sm"], [data-size="small"]) .mkd-stat__value { font-size: 24px; }
 .mkd-pack-mantine .mkd-stat[data-size="xs"] .mkd-stat__value { font-size: 20px; }
 .mkd-pack-mantine .mkd-stat:is([data-size="lg"], [data-size="large"]) .mkd-stat__value { font-size: 36px; }

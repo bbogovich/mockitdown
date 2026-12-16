@@ -33,7 +33,7 @@ export const LayoutRoles: Record<string, RoleFn> = {
         const spec = c instanceof CallValue && c.args.length ? c.args[0] : null;
         if (spec instanceof EnumValue && spec.name === "adaptive") {
           const mn = u(num(spec.kw("minimum"), 100)) || "100px";
-          template = `repeat(auto-fill, minmax(${mn}, 1fr))`;
+          template = `repeat(auto-fill, minmax(min(${mn}, 100%), 1fr))`;
           break;
         }
         if (spec instanceof EnumValue && spec.name === "fixed" && spec.args.length) items.push(u(num(spec.args[0], 100)) || "auto");

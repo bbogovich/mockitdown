@@ -55,7 +55,7 @@ class LayoutRoles:
                 spec = c.args[0] if isinstance(c, CallValue) and c.args else None
                 if isinstance(spec, EnumValue) and spec.name == "adaptive":
                     mn = u(_num(spec.kw("minimum"), 100)) or "100px"
-                    template = f"repeat(auto-fill, minmax({mn}, 1fr))"
+                    template = f"repeat(auto-fill, minmax(min({mn}, 100%), 1fr))"
                     break
                 if isinstance(spec, EnumValue) and spec.name == "fixed" and spec.args:
                     items.append(u(_num(spec.args[0], 100)) or "auto")

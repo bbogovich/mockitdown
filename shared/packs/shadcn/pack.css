@@ -509,6 +509,9 @@
 .mkd-pack-shadcn .mkd-pagination__item[data-nav="next"] { padding: 0 8px 0 10px; }
 .mkd-pack-shadcn .mkd-pagination__item[data-nav="prev"]::after { content: "Previous"; }
 .mkd-pack-shadcn .mkd-pagination__item[data-nav="next"]::before { content: "Next"; }
+/* on a phone the two keep their arrow only, so that the pages fit in the row */
+.mkd-pack-shadcn .mkd-frame[data-device="phone"] .mkd-pagination__item[data-nav]::before,
+.mkd-pack-shadcn .mkd-frame[data-device="phone"] .mkd-pagination__item[data-nav]::after { content: none; }
 .mkd-pack-shadcn .mkd-pagination__gap { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: var(--mkd-fg); }
 
 /* menubar, navigation menu */

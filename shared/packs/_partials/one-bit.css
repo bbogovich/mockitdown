@@ -22,7 +22,6 @@
 .mkd-scope .mkd-button[data-icon-only="true"]:has(.mkd-icon--text) { width: auto; min-width: 0; padding: 0 6px; border-color: var(--mkd-ink); border-radius: 0; }
 .mkd-scope .mkd-button[data-icon-only="true"] :is(.mkd-button__icon:has(> .mkd-icon--text), .mkd-icon--text) { width: auto; height: auto; white-space: nowrap; }
 .mkd-scope .mkd-button__icon:empty { display: none; }
-.mkd-scope .mkd-button:has(.mkd-icon--text) > .mkd-button__badge { position: static; }
 .mkd-scope :is(.mkd-checkbox__box, .mkd-radio__dot) { width: 11px; height: 11px; border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-paper); color: var(--mkd-ink); box-shadow: none; }
 .mkd-scope .mkd-checkbox__box > * { display: none; }
 .mkd-scope .mkd-radio__dot::after { display: none; }

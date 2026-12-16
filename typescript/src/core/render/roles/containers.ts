@@ -21,6 +21,12 @@ const TOOLTIP_PLACEHOLDER = '<span class="mkd-button" data-placeholder="true" ro
 /** Dialog variants whose Button children are their actions, as in SwiftUI's alert and confirmation dialog. */
 const ACTION_DIALOGS = ["alert", "action-sheet"];
 
+/** A column's `minDevice`, the smallest device it is drawn on: the attribute base CSS drops the column by. */
+function minDevice(value: unknown): string {
+  const device = name(value);
+  return device === "tablet" || device === "desktop" ? ` data-min-device="${device}"` : "";
+}
+
 export const ContainerRoles: Record<string, RoleFn> = {
   card(v) {
     if (FILE_PANELS.includes(v.name)) return filePanel(this, v);
@@ -143,17 +149,17 @@ export const ContainerRoles: Record<string, RoleFn> = {
   },
   table(v) {
     const cols = or(at(v, "columns", "headers"), []);
-    const headers: [string, string][] = [];
+    const headers: [title: string, align: string, from: string][] = [];
     for (const c of iter(cols)) {
-      if (c instanceof CallValue) headers.push([fmt(c.args.length ? c.args[0] : c.kw("title", "")), name(c.kw("alignment", ""))]);
-      else if (c instanceof PyDict) headers.push([fmt(c.get("title", c.get("label", ""))), fmt(c.get("align", ""))]);
+      if (c instanceof CallValue) headers.push([fmt(c.args.length ? c.args[0] : c.kw("title", "")), name(c.kw("alignment", "")), minDevice(c.kw("minDevice"))]);
+      else if (c instanceof PyDict) headers.push([fmt(c.get("title", c.get("label", ""))), fmt(c.get("align", "")), minDevice(c.get("minDevice"))]);
       else if (c instanceof ViewList) {
-        for (const cv of c.views) headers.push([fmt(at(cv, "title", "label", "content")), name(at(cv, "alignment", ""))]);
-      } else headers.push([fmt(c), ""]);
+        for (const cv of c.views) headers.push([fmt(at(cv, "title", "label", "content")), name(at(cv, "alignment", "")), minDevice(at(cv, "minDevice"))]);
+      } else headers.push([fmt(c), "", ""]);
     }
     const flat = (views: readonly View[]): View[] => views.flatMap((c) => (c.role === "group" ? flat(c.children) : [c]));
     const kids = flat(v.children);
-    for (const c of kids) if (c.role === "tablecolumn") headers.push([fmt(at(c, "title", "label")), name(at(c, "alignment", ""))]);
+    for (const c of kids) if (c.role === "tablecolumn") headers.push([fmt(at(c, "title", "label")), name(at(c, "alignment", "")), minDevice(at(c, "minDevice"))]);
     const selectable = bool(at(v, "selectable", "checkboxSelection", "multiSelect"));
     const selected = or(at(v, "selectedRows", "selection"), []);
     const selectedSet = new Set(isList(selected) ? selected.filter((x) => isNum(x)).map((x) => int(numValue(x as number))) : []);
@@ -164,7 +170,7 @@ export const ContainerRoles: Record<string, RoleFn> = {
     const rowViews = kids.filter((c) => c.role === "tablerow");
     (isList(rows) ? rows : []).forEach((row, i) => {
       const cells = isSeq(row) ? [...row] : (row instanceof PyDict ? headers.map((h) => row.get(h[0], "")) : [row]);
-      const tds = cells.map((cellValue, j) => this.cell(cellValue, j < headers.length ? headers[j][1] : "")).join("");
+      const tds = cells.map((cellValue, j) => this.cell(cellValue, headers[j]?.[1] ?? "", headers[j]?.[2])).join("");
       rowsHtml.push(this.tr(tds, selectedSet.has(i), selectable));
     });
     const start = rowsHtml.length;
@@ -173,7 +179,7 @@ export const ContainerRoles: Record<string, RoleFn> = {
       const open = rv.name === "DisclosureTableRow" ? bool(at(rv, "isExpanded")) : null;
       const mark = open === null ? "" : this.disclosure(open);
       const tds = this.rowCells(rv).map((c, j) => '<td class="mkd-table__cell"'
-        + (j < headers.length && headers[j][1] ? ` data-align="${esc(headers[j][1])}"` : "")
+        + (j < headers.length && headers[j][1] ? ` data-align="${esc(headers[j][1])}"` : "") + (headers[j]?.[2] ?? "")
         + `>${j === 0 ? mark : ""}${c}</td>`).join("");
       rowsHtml.push(this.tr(tds, selectedSet.has(i) || bool(at(rv, "selected")), selectable, at(rv, "status"), level, open));
     });
@@ -184,7 +190,7 @@ export const ContainerRoles: Record<string, RoleFn> = {
         + `"${allOn ? "true" : (selectedSet.size ? "mixed" : "false")}"><span class="mkd-checkbox__box">`
         + `${selectedSet.size ? this.icon(allOn ? "checkmark" : "minus") : ""}</span></span></th>`);
     }
-    headers.forEach(([h, align], j) => {
+    headers.forEach(([h, align, from], j) => {
       let sort = "";
       let by = "";
       if (sortCol !== null && ((isNumOrBool(sortCol) && int(numValue(sortCol)) === j) || fmt(sortCol) === h)) {
@@ -192,7 +198,7 @@ export const ContainerRoles: Record<string, RoleFn> = {
         if (order) by = ` aria-sort="${order === "reverse" ? "descending" : "ascending"}"`;
       }
       const al = align ? ` data-align="${esc(align)}"` : "";
-      ths.push(`<th class="mkd-table__head"${al}${by}>${textHtml(h)}${sort}</th>`);
+      ths.push(`<th class="mkd-table__head"${al}${from}${by}>${textHtml(h)}${sort}</th>`);
     });
     let toolbar = this.slot(v, "toolbar", "header");
     const title = this.textOrSlot(v, "title");

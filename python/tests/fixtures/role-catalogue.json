@@ -1161,7 +1161,8 @@
     "align",
     "checked",
     "expanded",
-    "level"
+    "level",
+    "min-device"
    ]
   },
   "tablecolumn": {

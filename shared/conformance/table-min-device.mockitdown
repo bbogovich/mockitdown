@@ -1,0 +1,9 @@
+// a table's columns named with the smallest device that draws them (minDevice)
+VStack {
+  Table(columns: ["Name", TableColumn("Email", alignment: .trailing, minDevice: "tablet"), TableColumn("Joined", minDevice: .desktop), TableColumn("Plan", minDevice: "phone")], rows: [["Ana", "ana@example.com", "May", 3]])
+  Table {
+    TableColumn("Name")
+    TableColumn("Email", minDevice: "tablet")
+    TableRow { Text("Ben"); Text("ben@example.com") }
+  }
+}

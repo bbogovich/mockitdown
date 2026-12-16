@@ -479,6 +479,7 @@
 .mkd-pack-sketch .mkd-grid > .mkd-stat:nth-child(even) { border-radius: 10px 150px 12px 140px / 150px 12px 160px 10px; }
 .mkd-pack-sketch .mkd-stat__label { font-size: 14px; }
 .mkd-pack-sketch .mkd-stat__value { font-size: 30px; }
+.mkd-pack-sketch .mkd-frame[data-device="phone"] .mkd-stat__value { font-size: 26px; }
 .mkd-pack-sketch .mkd-stat__change { color: var(--mkd-fg); background: var(--mkd-marker); padding: 0 4px; border-radius: 3px 8px 4px 9px; }
 .mkd-pack-sketch .mkd-stat__change[data-positive="false"] { color: var(--mkd-danger); background: transparent; }
 

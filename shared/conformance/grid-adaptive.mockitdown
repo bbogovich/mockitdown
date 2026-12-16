@@ -1,0 +1,2 @@
+// an adaptive grid column is never wider than the grid
+LazyVGrid(columns: [GridItem(.adaptive(minimum: 310))], spacing: 12) { Card("One"); Card("Two") }

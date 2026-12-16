@@ -1,0 +1,48 @@
+// Admin console for a small desktop (R-PACK-031.C6): the navigation, search, key figures, chart and latest
+// orders of the admin console, with fewer rows and columns so that they fit a screen of 512 × 342.
+HStack(alignment: .top, spacing: 0) {
+  VStack(alignment: .leading, spacing: 2) {
+    Text("Acme Admin").font(.headline)
+    Divider()
+    NavItem("Dashboard", selected: true)
+    NavItem("Orders", badge: 8)
+    NavItem("Customers")
+    NavItem("Products")
+    NavItem("Reports")
+    HStack(spacing: 6) {
+      Avatar("Ana Lima")
+      Text("Ana Lima")
+    }
+    .padding(.top, 8)
+  }
+  .padding(6)
+  .frame(width: 124)
+  VStack(alignment: .leading, spacing: 4) {
+    HStack(spacing: 8) {
+      Text("Dashboard").font(.headline)
+      Spacer()
+      SearchField("Search").frame(width: 110)
+      IconButton("bell").badge(3)
+    }
+    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 4) {
+      Stat("Revenue", "$128.4k")
+      Stat("Orders", "3,214")
+      Stat("New customers", "412")
+      Stat("Refund rate", "1.8%")
+    }
+    .frame(maxWidth: .infinity)
+    HStack(alignment: .top, spacing: 4) {
+      Card("Sales by channel") {
+        Chart(kind: .donut, values: [48, 27, 15, 10], chartWidth: 90, chartHeight: 64)
+      }
+      .frame(maxWidth: .infinity)
+      Table(columns: ["Order", "Status", "Total"],
+            rows: [["#10428", "Paid", "$248.00"],
+                   ["#10427", "Shipped", "$89.90"],
+                   ["#10426", "Pending", "$54.00"]],
+            density: "compact")
+    }
+  }
+  .padding(6)
+  .frame(maxWidth: .infinity)
+}

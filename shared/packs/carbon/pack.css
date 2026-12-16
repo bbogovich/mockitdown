@@ -542,6 +542,10 @@
 }
 .mkd-pack-carbon .mkd-pagination[data-el="Pagination"] .mkd-pagination__item[data-nav="next"] { order: 5; }
 .mkd-pack-carbon .mkd-pagination[data-el="Pagination"] .mkd-pagination__item[data-nav] .mkd-icon { width: 16px; height: 16px; }
+/* a narrow Pagination leaves out the items per page, as Carbon's does */
+.mkd-pack-carbon .mkd-frame[data-device="phone"] .mkd-pagination[data-el="Pagination"]::before,
+.mkd-pack-carbon .mkd-frame[data-device="phone"] .mkd-pagination[data-el="Pagination"] .mkd-pagination__summary::before { display: none; }
+.mkd-pack-carbon .mkd-frame[data-device="phone"] .mkd-pagination[data-el="Pagination"] .mkd-pagination__summary { border-left: 0; }
 .mkd-pack-carbon .mkd-pagination[data-el="Pagination"][data-size="sm"] { height: 32px; }
 .mkd-pack-carbon .mkd-pagination[data-el="Pagination"][data-size="md"] { height: 40px; }
 .mkd-pack-carbon .mkd-pagination[data-el="Pagination"][data-size="md"] .mkd-pagination__item[data-nav] { width: 40px; }

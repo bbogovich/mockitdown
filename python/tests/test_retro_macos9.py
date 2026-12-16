@@ -202,7 +202,8 @@ class MacOS9PackTests(RetroPackChecks, unittest.TestCase):
             if "packs" not in entry:
                 with self.subTest(pattern=entry["id"]):
                     self.assertNotIn("macos9", entry.get("omit", []))
-                    self.assertNotIn("macos9", entry.get("variants", {}))
+                    # a compact form of the same example is the only variant (R-PACK-008.C47)
+                    self.assertIn(entry.get("variants", {}).get("macos9"), (None, f"{entry['id']}-compact.mockitdown"))
 
     def test_example_site_page_shows_both_desktops(self):  # R-PACK-008.C10
         page = (ROOT / "examples" / "site" / "docs" / "retro" / "macos9.md").read_text(encoding="utf-8")

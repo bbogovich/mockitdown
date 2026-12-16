@@ -1004,6 +1004,7 @@
 /* ---------- stat (KPI tiles built from VCard) ---------- */
 .mkd-pack-vuetify .mkd-stat__label { color: var(--mkd-fg-2); font-size: 14px; }
 .mkd-pack-vuetify .mkd-stat__value { font-size: 34px; font-weight: 400; }
+.mkd-pack-vuetify .mkd-frame[data-device="phone"] .mkd-stat__value { font-size: 24px; }
 
 /* ---------- alignment helpers ---------- */
 .mkd-pack-vuetify .mkd-vstack:not([data-align]) > .mkd-card[style^="width:"],
