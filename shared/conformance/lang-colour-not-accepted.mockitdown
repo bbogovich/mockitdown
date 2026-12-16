@@ -1,0 +1,6 @@
+// a colour that is not accepted emits no style (R-REND-004.C7)
+VStack {
+  Text("a").foregroundStyle("red;background:url(x)")
+  Text("b").background("zzz")
+  Text("c").foregroundStyle("#336699")
+}

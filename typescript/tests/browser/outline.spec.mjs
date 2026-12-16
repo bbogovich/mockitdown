@@ -187,3 +187,39 @@ test("TC-2: keyboard, hover and the Mockups tab (C5, C7, C8)", async ({ page }) 
   });
   expect(host).toEqual({ mockups: [["A", null], ["B", "true"]], rows: ["1 VStack", "2 Text second #t2"] });
 });
+
+test("TC-4: an outline with no session makes its own over an empty document and dispatches its events; one that joined a session does not (C13)", async ({ page }) => {
+  await open(page);
+  const got = await page.evaluate(async () => {
+    const { DesignSession, readDesign } = await import("../dist/design.js");
+    const seen = [];
+    for (const type of ["mockitdown-change", "mockitdown-select"]) {
+      document.addEventListener(type, (e) => seen.push([type, e.target.id, e.bubbles, e.composed, e.detail?.mockup ?? null]));
+    }
+    // No session: its own, over an empty document; a change in it is a DOM event from the outline.
+    const own = document.createElement("mockitdown-outline");
+    own.id = "own";
+    document.body.append(own);
+    await own.rendered;
+    const empty = own.session.mockup(own.session.active ?? "") === null;
+    own.session.newMockup('Text("x")');
+    const ownSeen = seen.splice(0);
+    // A session given by the host: joined, and its notifications are not dispatched by the outline.
+    const joined = document.createElement("mockitdown-outline");
+    joined.id = "joined";
+    document.body.append(joined);
+    const text = JSON.stringify({ format: "mockitdown-design", version: 1, name: "t", defaults: { pack: "base" }, mockups: [] });
+    const given = new DesignSession(readDesign(text).document);
+    joined.session = given;
+    await joined.rendered;
+    given.newMockup('Text("y")');
+    const joinedSeen = seen.splice(0);
+    own.remove();
+    joined.remove();
+    return { empty, ownSeen, joinedSeen, same: joined.session === given };
+  });
+  expect(got.empty).toBe(true);
+  expect(got.same).toBe(true);
+  expect(got.ownSeen.some(([type, target, bubbles, composed]) => type === "mockitdown-change" && target === "own" && bubbles && composed)).toBe(true);
+  expect(got.joinedSeen).toEqual([]);
+});

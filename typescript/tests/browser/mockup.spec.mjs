@@ -335,3 +335,16 @@ test("TC-5: an invalid import map is reported with code import and ignored (C15)
   expect(figure).toContain("card from libs/acme");  // the document's map still applies
   expect(figure).toContain("still here");
 });
+
+test("the element renders into an open shadow root holding the stylesheet and the rendered HTML (C4)", async ({ page }) => {
+  await open(page);
+  await mount(page, `<mockitdown-mockup pack="base"><script type="text/mockitdown">Text("hello")</script></mockitdown-mockup>`);
+  const got = await page.evaluate(() => {
+    const m = document.querySelector("#fixture mockitdown-mockup");
+    const root = m.shadowRoot;
+    const sheets = root ? root.adoptedStyleSheets.length + root.querySelectorAll("style").length : 0;
+    return { mode: root?.mode ?? null, sheets, text: root?.querySelector(".mkd-figure .mkd-text")?.textContent ?? null };
+  });
+  expect(got).toEqual({ mode: "open", sheets: expect.any(Number), text: "hello" });
+  expect(got.sheets).toBeGreaterThan(0);
+});

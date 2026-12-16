@@ -2957,6 +2957,10 @@
       "area": "annotate"
     },
     {
+      "name": "annotate-component-views",
+      "area": "annotate"
+    },
+    {
       "name": "annotate-pointer-arrow",
       "area": "annotate"
     },
@@ -2990,6 +2994,10 @@
     },
     {
       "name": "overlay-overlay",
+      "area": "overlay"
+    },
+    {
+      "name": "overlay-background-content",
       "area": "overlay"
     },
     {
@@ -3118,6 +3126,10 @@
     },
     {
       "name": "chart-empty-sparkline",
+      "area": "chart"
+    },
+    {
+      "name": "chart-series-colours",
       "area": "chart"
     },
     {
@@ -3453,6 +3465,10 @@
       "area": "present"
     },
     {
+      "name": "image-pack-glyph-alias",
+      "area": "image"
+    },
+    {
       "name": "image-data-uri",
       "area": "image"
     },
@@ -3526,6 +3542,18 @@
     },
     {
       "name": "lang-escape",
+      "area": "lang"
+    },
+    {
+      "name": "lang-text-linefeed",
+      "area": "lang"
+    },
+    {
+      "name": "lang-colour-not-accepted",
+      "area": "lang"
+    },
+    {
+      "name": "lang-modifiers-behaviour-only",
       "area": "lang"
     },
     {

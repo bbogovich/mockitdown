@@ -1,0 +1,3 @@
+// a pack without period rules draws its own glyph under every alias of a built-in icon (R-ASSET-005.C7)
+import atlassian
+HStack { Icon("calendar"); Icon("event"); Icon("calendar.today"); Icon("star") }

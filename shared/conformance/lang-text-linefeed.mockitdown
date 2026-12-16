@@ -1,0 +1,2 @@
+// a line feed in text is a `<br>` (R-REND-005.C3)
+Text("first\nsecond")

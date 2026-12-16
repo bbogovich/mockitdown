@@ -1,0 +1,2 @@
+// behaviour-only modifiers are ignored silently (R-EVAL-009.C5)
+Text("Plain").accessibilityHint("x").animation(.easeIn).allowsTightening(true).onTapGesture { }

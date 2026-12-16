@@ -55,6 +55,10 @@ def annotate_cases() -> list[Case]:
              "(R-ANN-003.C3, C6)",
              'VStack { Text("Behind")\n  Dialog("Delete?") { Text("This cannot be undone.")\n'
              '    Button("Delete", role: .destructive).callout(1) }\n}'),
+        Case("annotate-component-views", "a callout on a component of two views is drawn once, on the first, "
+             "attached to that view's own element (R-ANN-001.C4, R-ANN-003.C1, C2)",
+             'struct Pair: View {\n  var body: some View {\n    Text("first")\n    Text("second")\n  }\n}\n'
+             'Pair().callout(1)'),
     ]
     for kind in ("arrow", "ibeam", "grab", "crosshair", "touch"):
         out.append(Case(f"annotate-pointer-{kind}", f"pointer kind {kind}", form("", f".pointer(.{kind})")))
@@ -76,6 +80,9 @@ def overlay_cases() -> list[Case]:
              '  Button("Cancel")\n}'),
         Case("overlay-overlay", "`.overlay` with alignment",
              'Color(.blue).frame(width: 200, height: 100).overlay(alignment: .topTrailing) { Badge("New") }'),
+        Case("overlay-background-content", "`.background { … }` content stands in `__under`, beneath `__base` "
+             "(R-REND-004.C9)",
+             'Text("Front").padding(8).background { Color(.gray).opacity(0.3) }'),
         Case("overlay-badge", "`.badge(n)` on a row", 'List { Row("Inbox", systemImage: "tray").badge(3) }'),
         Case("overlay-toast", "a toast element", 'VStack { Text("Saved list"); Toast("Saved") }'),
         Case("overlay-dialog-element", "a Dialog element", 'Dialog("Rename") { TextField("Name"); Button("OK") }'),
@@ -129,6 +136,9 @@ def chart_cases() -> list[Case]:
         ("empty-scatter", 'ScatterChart()'),
         ("empty-heatmap", 'Heatmap()'),
         ("empty-sparkline", 'Sparkline()'),
+        ("series-colours", 'VStack {\n  BarChart(series: [[1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8]], '
+                           'seriesNames: ["a", "b", "c", "d", "e", "f", "g"], labels: ["Q1", "Q2"])\n'
+                           '  LineChart(series: [[1, 3, 2], [2, 1, 4]], labels: ["x", "y", "z"]).tint(.red)\n}'),
         ("kind", 'Chart(kind: .line, values: [3, 5, 2, 6, 4])'),
         ("marks", 'Chart {\n  BarMark(x: .value("Day", "Mon"), y: .value("Steps", 6200))\n'
                   '  BarMark(x: .value("Day", "Tue"), y: .value("Steps", 8400))\n'
@@ -246,6 +256,9 @@ def present_cases() -> list[Case]:
 
 def image_cases() -> list[Case]:
     return [
+        Case("image-pack-glyph-alias", "a pack without period rules draws its own glyph under every alias of a "
+             "built-in icon (R-ASSET-005.C7)",
+             'import atlassian\nHStack { Icon("calendar"); Icon("event"); Icon("calendar.today"); Icon("star") }'),
         Case("image-data-uri", "Image with a data: URI passes through",
              f'Image("{SVG_URI}").frame(width: 120, height: 90)'),
         Case("image-remote", "Image with an https URL is linked",

@@ -180,7 +180,7 @@ class IsolationTests(unittest.TestCase):
             body = re.sub(r'<details class="mkd-source">.*?</details>', "", body, flags=re.S)  # below the figure
             used |= set(re.findall(r"<([a-z][a-z0-9]*)\b", body))
         self.assertTrue(used)
-        self.assertLessEqual(used - {"col", "colgroup"}, tags,  # columns draw nothing themselves
+        self.assertLessEqual(used - {"col", "colgroup", "br"}, tags,  # columns and line breaks draw no box of their own
                              "an element without a reset")
 
     def test_frame_isolates_and_clips(self):  # TC-1 (C2)

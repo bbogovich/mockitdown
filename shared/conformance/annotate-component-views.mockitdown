@@ -1,0 +1,8 @@
+// a callout on a component of two views is drawn once, on the first, attached to that view's own element (R-ANN-001.C4, R-ANN-003.C1, C2)
+struct Pair: View {
+  var body: some View {
+    Text("first")
+    Text("second")
+  }
+}
+Pair().callout(1)

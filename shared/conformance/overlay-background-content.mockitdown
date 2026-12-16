@@ -1,0 +1,2 @@
+// `.background { … }` content stands in `__under`, beneath `__base` (R-REND-004.C9)
+Text("Front").padding(8).background { Color(.gray).opacity(0.3) }

@@ -59,6 +59,12 @@ def lang_cases() -> list[Case]:
              'HStack { Color(.red); Color(.blue); Color("#336699"); '
              'Color(red: 0.2, green: 0.6, blue: 0.4) }.frame(height: 40)', diagnostics=True),
         Case("lang-escape", "HTML is escaped", 'Text("<b>not bold</b> & \\"quoted\\"")'),
+        Case("lang-text-linefeed", "a line feed in text is a `<br>` (R-REND-005.C3)", 'Text("first\\nsecond")'),
+        Case("lang-colour-not-accepted", "a colour that is not accepted emits no style (R-REND-004.C7)",
+             'VStack {\n  Text("a").foregroundStyle("red;background:url(x)")\n  Text("b").background("zzz")\n'
+             '  Text("c").foregroundStyle("#336699")\n}'),
+        Case("lang-modifiers-behaviour-only", "behaviour-only modifiers are ignored silently (R-EVAL-009.C5)",
+             'Text("Plain").accessibilityHint("x").animation(.easeIn).allowsTightening(true).onTapGesture { }'),
         Case("lang-unicode", "non-ASCII text", 'Text("Grüße · 東京 · ⌘K · 🚀")'),
         Case("lang-ids-refs", "`.id()` and `.ref()` attributes",
              'VStack { Button("Save").id("save").ref("R-X-001") }'),
