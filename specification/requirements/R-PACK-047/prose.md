@@ -6,3 +6,6 @@ on an iPhone. A framework that spans a Mac, a phone and a watch needs to be foun
 **One pack, not several.** The author's code has one import on every platform, and the device form already decides the look.
 Platforms therefore change only how a pack is presented (C3), and the renderer needs only a way to draw a `fit` sample as
 another form (C4), which idioms already do for a whole screen (R-PACK-002.C12).
+
+As built (#194): the gallery. The address always names the platform, so a link copied from the default entry stays right
+if the pack's default changes; links without it keep working. The entry's facts are the platform's, not the pack's.

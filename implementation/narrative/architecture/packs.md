@@ -178,6 +178,13 @@ toolbar rules of `swiftui-containers.css` and `swiftui-mac-chrome.css` key on th
 `[data-platform="macos"]` beside `[data-chrome="macos"]`; two more rules drop the room a sidebar leaves for window
 buttons.
 
+**The shared examples.** `Platform.shared_examples` is false where `pack.json` writes `"sharedExamples": false`: `watchos`,
+`visionos` and `tvos` (R-PACK-048.C6). Only the [pack gallery](gallery.md#one-entry-per-platform) reads it, from the reference data.
+
+**visionOS and tvOS at `fit`.** A `fit` figure has no window whose edges the ornaments could stand at, so
+`swiftui-vision-tv.css` leaves the tab bar, the bottom toolbar and `Ornament` in the flow there (R-DEV-011.C31). Its tvOS
+row rules leave out `.mkd-form[data-variant="columns"]`, whose grid they would break (R-DEV-011.C32).
+
 Debugging: a platform's card that looks like a phone's usually has a rule keyed on `data-chrome` alone. Tests: IT-102.
 
 ## The Apple Watch form — `shared/packs/{base,swiftui,_partials}` (R-DEV-011)
@@ -1825,3 +1832,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.184 | 2026-12-15 | `swiftui` at `tv`: wide app artwork, a tab's symbol, a Toggle's own words, the Home Screen in both appearances, the light on the focused artwork (R-DEV-011.C30, #191) |
 | 0.3.186 | 2026-12-15 | `swiftui`'s stylesheet split into seven partials, `pack.css` only their includes; the built copies are unchanged (R-PACK-018, #208) |
 | 0.3.191 | 2026-12-15 | Platforms of a pack; the five of `swiftui` and where their availability comes from (R-PACK-047, R-PACK-048, #193) |
+| 0.3.192 | 2026-12-15 | `sharedExamples` of a platform; `swiftui`: visionOS ornaments in a `fit` figure, `.columns` forms at `tv` (R-PACK-048.C6, R-DEV-011.C31, C32, #194) |

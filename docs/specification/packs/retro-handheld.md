@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.26.1
+spec_version: 0.26.14
 status: draft
 updated: 2026-12-15
 page_id: PACK.5
@@ -2440,6 +2440,9 @@ on an iPhone. A framework that spans a Mac, a phone and a watch needs to be foun
 Platforms therefore change only how a pack is presented (C3), and the renderer needs only a way to draw a `fit` sample as
 another form (C4), which idioms already do for a whole screen (R-PACK-002.C12).
 
+As built (#194): the gallery. The address always names the platform, so a link copied from the default entry stays right
+if the pack's default changes; links without it keep working. The entry's facts are the platform's, not the pack's.
+
 **R-PACK-047.TC-1 — The mechanism and the reference, automated**
 
 1. Pack loading in Python and TypeScript: platforms in order, the default one, availability of elements and variants, a child
@@ -2459,18 +2462,24 @@ another form (C4), which idioms already do for a whole screen (R-PACK-002.C12).
 2. The fragment selects pack and platform and survives a reload; `#pack=<id>` alone selects the default platform.
 3. Designer: choosing a platform sets the pack and the default device, and the gallery of elements lists that platform's.
 
+Steps 1 and 2 (#194): `typescript/tests/unit/gallery-platforms.test.ts` (the entry an address opens; each platform's
+elements in its Reference page's order, variants, samples and examples) and
+`typescript/tests/browser/gallery-platforms.spec.mjs` (SwiftUI for macOS in the Desktop group with Mac elements, variants
+and examples first; every platform in its group, one entry marked; the shared examples on iOS's default device; the
+address, reload and Back; the menu of a narrow window). Every entry without a diagnostic: `gallery-packs.spec.mjs`.
+
 **Realizes.** F-3, F-18
 
 | | Statement |
 |---|---|
-| C1 | A `pack.json` MAY name the pack's platforms in `platforms`, an ordered object from a platform's id to its `name`, its `group` (the title of the group it is listed in) and its `devices` (device forms of the pack, the platform's default first); the first platform is the pack's default. A pack without `platforms` MUST be presented as before, and a child pack MUST NOT inherit its parent's. |
+| C1 | A `pack.json` MAY name the pack's platforms in `platforms`, an ordered object from a platform's id to its `name`, its `group` (the title of the group it is listed in) and its `devices` (device forms of the pack, the platform's default first), and MAY say with `sharedExamples: false` that the shared examples are not offered for it (C7); the first platform is the pack's default. A pack without `platforms` MUST be presented as before, and a child pack MUST NOT inherit its parent's. |
 | C2 | An element, and a variant of an element, MAY name the platforms it is available on; one that names none is available on all of them. A platform MAY name inherited elements it leaves out. |
 | C3 | Availability MUST only decide what a platform's entry presents: an element used on a platform it is not available on MUST render as before, without a diagnostic. |
 | C4 | The figure attribute `platform` (in a fence, and on `mockitdown-mockup`) MUST give the mockup the platform's default device when `device` is absent, and MUST draw a `fit` figure as the platform's default form is drawn, without its frame, size or chrome; another `device` written beside it keeps its own form. An id the pack does not name MUST warn, naming the known ones, and be ignored. A mockup without the attribute MUST render exactly as before. |
-| C5 | `shared/reference/<pack>.json` MUST carry the pack's platforms and each element's and variant's availability, and `shared/reference/index.json` MUST list, beside each group's `packs`, its entries in display order, each naming its pack and, for a pack with platforms, its platform and name. `mockitdown packs` MUST go on listing the pack once, its platforms named in the text and the JSON output. |
+| C5 | `shared/reference/<pack>.json` MUST carry the pack's platforms, with `shared_examples: false` where the shared examples are not offered, and each element's and variant's availability, and `shared/reference/index.json` MUST list, beside each group's `packs`, its entries in display order, each naming its pack and, for a pack with platforms, its platform and name. `mockitdown packs` MUST go on listing the pack once, its platforms named in the text and the JSON output. |
 | C6 | The Reference section MUST have one page and one menu entry per platform, in the platform's group, the page listing the elements available on that platform, those available on no other platform first, with its devices, and every mockup drawn with that `platform`; the default platform's page keeps the address `reference/<pack>.md`, another's is `reference/<pack>-<platform>.md`. Each page MUST link to the pack's other platforms and say that all share one import. |
-| C7 | The gallery's side panel MUST list one entry per platform in the platform's group, and selecting one MUST show that platform's name and devices, the elements available on it in the order of C6, drawn with that `platform`, and the pack's own examples whose device is one of the platform's, then the shared examples on its default device. A platform MAY say that the shared examples are not offered for it. |
-| C8 | The selected platform MUST be reflected in the fragment as `platform=<id>` beside `pack=<id>`; a fragment without it, or with one the pack does not name, MUST select the pack's default platform. `window.packGallery.select` MUST accept a platform beside the pack, and `renderAll()` MUST render the selected platform's entry. |
+| C7 | The gallery's side panel MUST list one entry per platform in the platform's group, and selecting one MUST show that platform's name and devices, the elements available on it in the order of C6 with the variants available there, drawn with that `platform`, and the pack's own examples whose device is one of the platform's, then, unless its `sharedExamples` is false, the shared examples, on its default device where it does not have the one they name. |
+| C8 | The selected platform MUST be reflected in the fragment as `platform=<id>` beside `pack=<id>` for every pack with platforms, its default platform included; a fragment without it, or with one the pack does not name, MUST select the pack's default platform. `window.packGallery.select` MUST accept a platform beside the pack, and `renderAll()` MUST render the selected platform's entry. |
 | C9 | Where the designer lets its user choose the pack, it MUST offer one choice per platform in the groups of C5, choosing one setting the pack and the platform's default device; its gallery of elements (R-TOOL-004) MUST list the elements available on the platform of the mockup's device, drawn with that `platform`. |
 | C10 | Both renderers MUST give the same result for C1 to C4, in the conformance corpus. |
 | V1 | One mockup of a button, a toggle and a picker at `fit` shows iOS controls without `platform` and macOS controls with `platform="macos"`. |
@@ -2727,8 +2736,9 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
 | 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
-| 0.26.0 | 2026-12-15 | New R-PACK-047: Platforms of a pack; New R-PACK-048: SwiftUI by platform |
+| 0.26.0 | 2026-12-15 | New R-PACK-048: SwiftUI by platform |
 | 0.25.28 | 2026-12-15 | as built (#187): the tertiary and green text are android's now, at AA there (C3) |
 | 0.25.27 | 2026-12-15 | as built (#186): the core's text fields, pickers, cards and lists drawn as Ionic's; text in a named colour has a readable ink |
 | 0.25.26 | 2026-12-15 | as built (#185): C3 a UIDatePicker of style .compact or .wheels is the Mac's date field in the Mac idiom; C4 UIButton .gray and .tinted keep their own fills instead of being drawn as .bordered; TC-1 steps 5 and 6 |
@@ -2793,7 +2803,8 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
-| 0.26.0 | 2026-12-15 | New R-PACK-047: Platforms of a pack; New R-PACK-048: SwiftUI by platform |
+| 0.26.1 | 2026-12-15 | as built (#188): the shared examples readable and on their screen in every pack (R-PACK-008.C45, TC-2); a chart grows at most 1.3 times (R-REND-012.C5); win1's short events on one line (R-PACK-020.C12) |
+| 0.26.0 | 2026-12-15 | New R-PACK-048: SwiftUI by platform |
 | 0.25.28 | 2026-12-15 | as built (#187): the tertiary and green text are android's now, at AA there (C3) |
 | 0.25.27 | 2026-12-15 | as built (#186): the core's text fields, pickers, cards and lists drawn as Ionic's; text in a named colour has a readable ink |
 | 0.25.26 | 2026-12-15 | as built (#185): C3 a UIDatePicker of style .compact or .wheels is the Mac's date field in the Mac idiom; C4 UIButton .gray and .tinted keep their own fills instead of being drawn as .bordered; TC-1 steps 5 and 6 |

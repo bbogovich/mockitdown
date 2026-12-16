@@ -5,13 +5,13 @@ verifies: [C21, C22, C23, C24, C25, C26]
 ---
 
 Browser test (Chromium, `gallery-examples.spec.mjs`), for the `base` pack (core patterns) and for `swiftui`
-(including the Mac example with `device`, `chrome`, `menubar` and `app`):
+on iOS and on macOS (including the Mac example with `device`, `chrome`, `menubar` and `app`):
 
 1. On the Examples tab every `.pattern` has one Show source button with `aria-expanded="false"`, and its
    source block is hidden.
 2. Activating the button of each example sets `aria-expanded="true"`, the label to Hide source, and shows
    the block; the block's text equals `packGallery.source(id)`, which equals the expected snippet built
-   from `shared/patterns/index.json` and the pattern file (C22 attribute order, file text unchanged, no
+   from `shared/patterns/index.json` and the pattern file (C22 attribute order, `platform` on a platform's entry, file text unchanged, no
    `caption`, `label` or `appearance`).
 3. The example's `mockitdown-mockup` is the same element before and after, its `rendered` event does not
    fire again and its bounding box is unchanged (C25).

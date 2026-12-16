@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.26.13
+spec_version: 0.26.14
 status: draft
 updated: 2026-12-15
 page_id: PACK.1
@@ -1490,7 +1490,7 @@ A complete, minimal site pack that extends Material UI:
 | `fonts` | object | looked up through the lineage | Font style alias → canonical font style. |
 | `sizes` | object | merged | Device form → `[width, height]` in points. |
 | `icons` | object | merged | Icon name → built-in glyph name. |
-| `platforms` | object | no | The platforms the pack is presented for, the first the default: id → `{name, group, devices, omits?}`, the title of its group, its device forms (the default first) and the inherited elements it leaves out (R-PACK-047). |
+| `platforms` | object | no | The platforms the pack is presented for, the first the default: id → `{name, group, devices, omits?, sharedExamples?}`, the title of its group, its device forms (the default first) the inherited elements it leaves out, and `false` when the gallery does not offer the shared examples on it (R-PACK-047). |
 
 **Element definition keys**: `role` (required; a [render role](../rendering/roles.md)), `params`
 (names for positional arguments), `defaults` (attributes applied first), `variants` (documented
@@ -1593,6 +1593,7 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.14 | 2026-12-15 | `sharedExamples` of a platform (R-PACK-047, #194) |
 | 0.26.13 | 2026-12-15 | `platforms` of a pack, `platforms` and `variantPlatforms` of an element (R-PACK-047, #193) |
 | 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |

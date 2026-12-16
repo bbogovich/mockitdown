@@ -2,9 +2,9 @@
 requirement: R-DEV-011
 title: watchOS, visionOS and tvOS forms
 status: implemented
-version: 0.26.6
+version: 0.26.14
 date: 2026-12-15
-issue: 192
+issue: 194
 ---
 
 # R-DEV-011 — watchOS, visionOS and tvOS forms
@@ -13,6 +13,7 @@ issue: 192
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.14 | 2026-12-15 | implemented | #194 | C10 and C11 on the platforms' entries; C31: visionOS ornaments in the flow of a fit figure; C32: .columns forms keep their grid at tv; both in _partials/swiftui-vision-tv.css; IT-103 (#194) | [Packs](../narrative/architecture/packs.md), [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.26.6 | 2026-12-15 | implemented | #192 | Tests only (C2): forms.spec.mjs cuts the watch's long title to the width its letters have on the machine and runs a second time in a Linux reader's wider letters (wideLetters with SF Compact Rounded); the packs are unchanged; IT-92 | [Testing](../narrative/testing.md) |
 | 0.26.5 | 2026-12-15 | implemented | #191 | The tvOS form against Apple's pictures (C7, C18, C22, C23, C30): in swiftui/pack.css a tab's symbol shown beside its title, .mkd-toggle__state in place of the On or Off ::after, --tv-focus-light; in _partials/apple-system.css an app glyph as tall as its tile with its ground rect stretched to the tile's width, a plain symbol 48% wide, the light as ::after of the focused poster's and app's artwork, the Home Screen on the new tokens tv-wallpaper, tv-home-fg, tv-home-dock, tv-home-edge and tv-home-shadow (pack.json, light and dark); no markup changed; four browser tests (IT-92) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.25.25 | 2026-12-15 | implemented | #184 | The watch form closer to watchOS 26 (C2, C24–C29): watch_page/watchPage and watch_background/watchBackground in render (the title and container background of the page shown), --mkd-gauge and its stops in progress and the infograph's hands in card, at watch alone; the containerBackground modifier in swiftui/pack.json and as a parameter in roles.json; the watchOS block of swiftui/pack.css (prominent buttons, glass circles in the corners, the tinted display, the indicator's track, the collapsed split view), the status corner in base pack.css, gauges in complications and WatchFace .infograph in _partials/apple-system.css; the watch face example with gauges, two figures on the example site; IT-92 | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |

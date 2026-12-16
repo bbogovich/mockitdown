@@ -129,9 +129,16 @@ the home page links to each — but stay out of the side panel. The device and c
 pack shows only examples its system could show (R-PACK-031); a pack that draws real logos shows its
 trademark notice in its facts (C35).
 
+**One entry per platform (SRC-32).** A pack that names platforms is listed once for each, in the group where a reader
+looks for that platform: SwiftUI for macOS stands under Desktop. The address always names the platform of such a pack;
+`#pack=swiftui`, as older links have it, opens the default one. A change of platform is a history entry, like a change of
+pack. As built (#194): the rules of what an entry shows are pure functions in `typescript/pages/platforms.js`. The shared
+layouts name `device: "desktop"`, which iOS does not have, so its entry draws them on the iPhone, and the snippet then has
+no `device`: `platform` alone gives the mockup the same form.
+
 **R-WEB-004.TC-1 — Every pack renders**
 
-Automated by `typescript/tests/browser/gallery-packs.spec.mjs`: for every pack, select it, render and wait for all mockups (`window.packGallery.renderAll()`), and fail on any error diagnostic, any empty shadow root or zero-sized visible mockup, any element of `shared/reference/<pack>.json` or pattern of `shared/patterns/index.json` missing.
+Automated by `typescript/tests/browser/gallery-packs.spec.mjs`: for every entry of the side panel (each pack, or each platform of a pack), select it, render and wait for all mockups (`window.packGallery.renderAll()`), and fail on any error diagnostic, any empty shadow root or zero-sized visible mockup, any element of `shared/reference/<pack>.json` available on the entry's platform or pattern of `shared/patterns/index.json` it shows missing.
 
 **R-WEB-004.TC-10 — Gallery page behaviour**
 
@@ -160,10 +167,10 @@ New browser tests in `typescript/tests/browser/gallery-packs.spec.mjs` (C7, C32)
 
 1. At a window width of 720 CSS pixels the side panel is shown and the menu button hidden; at 719 the
    panel is hidden behind the menu button (C7, the boundary TC-10 step 3 leaves out).
-2. For `base`, `swiftui` and `win95`, after `renderAll()`, every element card's `mockitdown-mockup`
+2. For `base`, `swiftui` on iOS and on macOS, and `win95`, after `renderAll()`, every element card's `mockitdown-mockup`
    (sample and variants sample) has `device="fit"`; every Examples mockup has the `device` and `chrome`
    of its `shared/patterns/index.json` entry when the entry names them, and otherwise neither attribute,
-   so that the selected pack's default device and chrome apply (C9).
+   so that the selected pack's default device and chrome apply; a device the entry's platform does not have is absent (C9).
 3. On opening `#pack=base&tab=elements` without scrolling, the number of `mockitdown-mockup` elements in
    the page is smaller than the number of element cards, and it grows after scrolling to the end (C10).
 4. Opening `#pack=lcars` shows the LCARS facts and its element cards; the side panel holds no entry for
@@ -190,15 +197,15 @@ Automated by `typescript/tests/unit/patterns.test.ts`: `render` each pattern und
 
 **R-WEB-004.TC-3 — Deep link**
 
-Automated by `typescript/tests/browser/gallery-packs.spec.mjs`: opening `packs.html#pack=carbon` shows Carbon selected; selecting MUI from the side panel sets `#pack=mui`, survives a reload, and Back returns to Carbon.
+Automated by `typescript/tests/browser/gallery-packs.spec.mjs`: opening `packs.html#pack=carbon` shows Carbon selected; selecting MUI from the side panel sets `#pack=mui`, survives a reload, and Back returns to Carbon. The platform in the address: R-PACK-047.TC-2 step 2.
 
 **R-WEB-004.TC-4 — Variants seen whole**
 
-`gallery-packs.spec.mjs`: for every pack, after `renderAll()`, no two variant cells intersect, every `fit` frame's width ≥ its scrollWidth, a card whose mockup is wider than the card scrolls (scrollWidth > clientWidth), presentation surfaces meet the minimum size.
+`gallery-packs.spec.mjs`: for every entry of the side panel, after `renderAll()`, no two variant cells intersect, every `fit` frame's width ≥ its scrollWidth, a card whose mockup is wider than the card scrolls (scrollWidth > clientWidth), presentation surfaces meet the minimum size. The same samples in a 320-point phone frame are checked once per pack.
 
 **R-WEB-004.TC-5 — SwiftUI per-platform examples**
 
-`gallery-examples.spec.mjs`: at `#pack=swiftui` the examples include patterns with device phone, tablet and desktop, the desktop one showing a menu bar with an open menu; patterns with `packs` are not shown for other packs; `patterns.test.ts` and `test_patterns.py` render each pack-specific pattern in its packs without an error diagnostic.
+`gallery-examples.spec.mjs`: each of `swiftui`'s own examples is shown on exactly one of its platforms' entries, the phone and tablet ones on iOS and iPadOS and the desktop ones on macOS, the Mac app showing a menu bar with an open menu; patterns with `packs` are not shown for other packs; `patterns.test.ts` and `test_patterns.py` render each pack-specific pattern in its packs without an error diagnostic.
 
 **R-WEB-004.TC-6 — Elements and Examples tabs**
 
@@ -206,18 +213,18 @@ Automated by `typescript/tests/browser/gallery-packs.spec.mjs`: opening `packs.h
 
 **R-WEB-004.TC-7 — Complex layout examples render everywhere**
 
-`patterns.test.ts` and `test_patterns.py`: each of the twelve core patterns renders in every shipped pack without an error diagnostic; the gallery geometry checks (TC-4) apply to them at their device size.
+`patterns.test.ts` and `test_patterns.py`: each of the twelve core patterns renders in every shipped pack without an error diagnostic; the gallery geometry checks (TC-4) apply to them at their device size in every entry that offers them.
 
 **R-WEB-004.TC-8 — Show source on every example**
 
 Browser test (Chromium, `gallery-examples.spec.mjs`), for the `base` pack (core patterns) and for `swiftui`
-(including the Mac example with `device`, `chrome`, `menubar` and `app`):
+on iOS and on macOS (including the Mac example with `device`, `chrome`, `menubar` and `app`):
 
 1. On the Examples tab every `.pattern` has one Show source button with `aria-expanded="false"`, and its
    source block is hidden.
 2. Activating the button of each example sets `aria-expanded="true"`, the label to Hide source, and shows
    the block; the block's text equals `packGallery.source(id)`, which equals the expected snippet built
-   from `shared/patterns/index.json` and the pattern file (C22 attribute order, file text unchanged, no
+   from `shared/patterns/index.json` and the pattern file (C22 attribute order, `platform` on a platform's entry, file text unchanged, no
    `caption`, `label` or `appearance`).
 3. The example's `mockitdown-mockup` is the same element before and after, its `rendered` event does not
    fire again and its bounding box is unchanged (C25).
@@ -238,7 +245,7 @@ pointed at a static file server over the assembled `public/` folder through `GAL
 
 1. `/gallery/` redirects to `/gallery/pages/index.html` (the home page, R-WEB-006); its gallery link
    opens `/gallery/pages/packs.html`, and `packGallery.state` becomes `ready`.
-2. `renderAll()` for `base` and for `swiftui` (Elements and Examples) resolves with no error
+2. `renderAll()` for `base` and for `swiftui` on iOS and on macOS (Elements and Examples) resolves with no error
    diagnostic and no mockup without rendered content.
 3. No request fails, and every request URL starts with the server's `/gallery/`.
 4. The assembled `public/gallery/` holds `pages/index.html`, `pages/packs.html`, `dist/mockitdown.js`,
@@ -258,40 +265,40 @@ TC-M: open `npm run serve` → Pack gallery, step through the groups, compare a 
 
 | | Statement |
 |---|---|
-| C1 | The pack gallery page `pages/packs.html` MUST have a master-detail layout: a side panel listing every shipped, non-hidden pack grouped and ordered as the example site's Reference menu (R-PACK-012.C5), and a main area showing the selected pack. |
-| C2 | Selecting a pack MUST show, for each element the pack offers (its own first, then the inherited core vocabulary), a `mockitdown-mockup` of the element's sample with the element's name, role, positional arguments, defaults, variants and `doc` line, from `shared/reference/<pack>.json`. |
+| C1 | The pack gallery page `pages/packs.html` MUST have a master-detail layout: a side panel listing every shipped, non-hidden pack, or one entry per platform of a pack that names platforms (R-PACK-047.C7), grouped and ordered as the example site's Reference menu (R-PACK-012.C5), and a main area showing the selected entry. |
+| C2 | Selecting a pack MUST show, for each element the pack offers (its own first, then the inherited core vocabulary; on a platform's entry the elements available on that platform, those of no other platform before both), a `mockitdown-mockup` of the element's sample with the element's name, role, positional arguments, defaults, variants and `doc` line, from `shared/reference/<pack>.json`. |
 | C3 | The Examples tab (C16) MUST show the design patterns of `shared/patterns/` rendered in the selected pack: at least sign-in form, list and detail, settings, dashboard with charts, data table with toolbar and filters, and wizard or multi-step form. |
 | C4 | Each design pattern MUST be written in the core vocabulary and render in every shipped pack without an error diagnostic. |
-| C5 | The selected pack MUST be reflected in the URL fragment (`#pack=<id>`) so a pack can be linked and reloaded. |
+| C5 | The selected pack MUST be reflected in the URL fragment (`#pack=<id>`, for a pack with platforms `#pack=<id>&platform=<id>`, R-PACK-047.C8) so a pack and its platform can be linked and reloaded. |
 | C6 | The page MUST offer light and dark appearance and a filter on element name. |
 | C7 | The side panel MUST collapse into a menu on windows narrower than 720 CSS pixels. |
 | C8 | `shared/patterns/index.json` MUST list the design patterns in display order as `{"patterns": [{"id", "title", "file"}, …]}`, each `file` a `.mockitdown` source in `shared/patterns/` that imports no module, so that the gallery chooses the pack. |
-| C9 | The gallery MUST render each element sample with `device="fit"`, and each design pattern with the device and chrome its index entry names (C14), else with the selected pack's default device and chrome. |
+| C9 | The gallery MUST render each element sample with `device="fit"`, and each design pattern with the device and chrome its index entry names (C14), else with the selected pack's default device and chrome; on a platform's entry every mockup MUST carry that `platform`, and a device the platform does not have MUST give way to the platform's default device. |
 | C10 | The gallery SHOULD create a card's `mockitdown-mockup` only when the card comes near the viewport. |
-| C11 | The gallery MUST expose `window.packGallery` with `state` (`ready` once the side panel and the first pack are shown), `select(id)` and `renderAll()`, which creates every mockup of the selected pack, waits for each one's `rendered`, and resolves with the pack, its element names, its pattern ids, the number of mockups, those without rendered content and the error diagnostics. |
-| C12 | An unknown or missing `#pack=` fragment MUST select the first pack of the side panel. |
+| C11 | The gallery MUST expose `window.packGallery` with `state` (`ready` once the side panel and the first pack are shown), `select(id, platform)` (the platform optional) and `renderAll()`, which creates every mockup of the selected entry, waits for each one's `rendered`, and resolves with the pack, the platform (`null` for a pack without platforms), its element names, its pattern ids, the number of mockups, those without rendered content and the error diagnostics. |
+| C12 | An unknown or missing `#pack=` fragment MUST select the first entry of the side panel. |
 | C13 | Each element card MUST show its sample and its variants sample at their natural `fit` size (R-DEV-008.C1); a mockup wider than its card MUST scroll horizontally within the card rather than be squeezed or scaled. |
-| C14 | An entry of `shared/patterns/index.json` MAY carry `packs` (pack ids; the pattern is shown only for those packs and MAY import their module), `device`, `chrome`, `menubar`, `app` and `windowed`, passed to the `mockitdown-mockup` as the attributes of the same name (R-WEB-002.C3); for `swiftui` the gallery MUST show at least an iPhone app (TabView with a NavigationStack list and detail), an iPad app (three-column NavigationSplitView) and a Mac app (NavigationSplitView with toolbar, `.commands` and `menubar` naming an open menu). |
+| C14 | An entry of `shared/patterns/index.json` MAY carry `packs` (pack ids; the pattern is shown only for those packs and MAY import their module), `device`, `chrome`, `menubar`, `app` and `windowed`, passed to the `mockitdown-mockup` as the attributes of the same name (R-WEB-002.C3); for `swiftui` the gallery MUST show at least, on its iOS and iPadOS entry, an iPhone app (TabView with a NavigationStack list and detail) and an iPad app (three-column NavigationSplitView) and, on its macOS entry, a Mac app (NavigationSplitView with toolbar, `.commands` and `menubar` naming an open menu). |
 | C15 | The browser tests MUST fail, for any pack, when two captioned variant cells of an element card intersect, when a `fit` frame is narrower than its content's scroll width, or when a presentation surface of an element sample is smaller than 200 × 80 points (a toast: than its text). |
-| C16 | The main area MUST show the selected pack's facts above two tabs, Elements and Examples, with exactly one tab's content shown; Elements (the element cards and the name filter) MUST be the default. |
-| C17 | The selected tab MUST be reflected in the fragment as `#pack=<id>&tab=elements&#124;examples`, kept when another pack is selected, and restored on reload; an unknown tab MUST select Elements. |
+| C16 | The main area MUST show the selected pack's facts, on a platform's entry the platform's name, id, device forms, default device with its chrome, and group, above two tabs, Elements and Examples, with exactly one tab's content shown; Elements (the element cards and the name filter) MUST be the default. |
+| C17 | The selected tab MUST be reflected in the fragment as `#pack=<id>&tab=elements&#124;examples`, after `platform=<id>` for a pack with platforms, kept when another entry is selected, and restored on reload; an unknown tab MUST select Elements. |
 | C18 | `window.packGallery` MUST also offer `tab(name)`, which selects a tab and resolves when its content is shown; `renderAll()` MUST render both tabs' mockups. |
 | C19 | `shared/patterns/` MUST hold, in addition to the six patterns of C3, at least these complex layouts in the core vocabulary: a three-pane mail client (folder sidebar, message list, reading pane), an admin console (sidebar navigation, header with search and avatar, KPI cards, chart and table), a kanban board (columns of cards), a chat application (conversation list, message thread with bubbles, composer), a product page (gallery, details, options, purchase panel, reviews) and a calendar or scheduler (week grid with events and a side panel). |
 | C20 | The Examples tab MUST list the examples in the order of `shared/patterns/index.json`, with an in-tab index linking to each example. |
 | C21 | Each example of the Examples tab MUST have a Show source toggle button, with `aria-expanded` and `aria-controls`, that shows or hides a source block below the example's mockup; the source block MUST be hidden by default and the button's label MUST read Hide source while it is shown. |
-| C22 | The source block MUST show the snippet that reproduces the example in the selected pack: a `<mockitdown-mockup>` opening tag carrying `pack` and every attribute the gallery passes from the index entry (C14), in the order `pack`, `device`, `chrome`, `menubar`, `app`, `windowed`, then a `<script type="text/mockitdown">` child (R-WEB-002) holding the pattern file's text unchanged (its indentation and line breaks kept, without a trailing newline), then the closing tags; the gallery-only attributes `caption`, `label` and `appearance` MUST NOT appear. |
+| C22 | The source block MUST show the snippet that reproduces the example in the selected pack: a `<mockitdown-mockup>` opening tag carrying `pack`, on a platform's entry `platform`, and every attribute the gallery passes from the index entry (C14; a `device` the platform does not have is left out, C9), in the order `pack`, `platform`, `device`, `chrome`, `menubar`, `app`, `windowed`, then a `<script type="text/mockitdown">` child (R-WEB-002) holding the pattern file's text unchanged (its indentation and line breaks kept, without a trailing newline), then the closing tags; the gallery-only attributes `caption`, `label` and `appearance` MUST NOT appear. |
 | C23 | The source block MUST be monospaced, keep its line breaks, scroll horizontally rather than wrap, and follow the page's light or dark appearance. |
 | C24 | The source block MUST have a Copy button that writes the snippet to the clipboard and announces Copied through a polite live region; where the clipboard is unavailable or refuses the write it MUST select the snippet's text instead. |
 | C25 | Showing or hiding an example's source MUST NOT re-create, re-render or resize that example's mockup. |
-| C26 | `window.packGallery` MUST offer `source(patternId)`, which resolves with the snippet of C22 for that example in the selected pack, or `null` when the selected pack does not show that example. |
-| V1 | The browser tests select every pack and fail on any error diagnostic, any mockup without rendered content, or any pattern missing. |
+| C26 | `window.packGallery` MUST offer `source(patternId)`, which resolves with the snippet of C22 for that example in the selected entry, or `null` when the selected entry does not show that example. |
+| V1 | The browser tests select every entry of the side panel and fail on any error diagnostic, any mockup without rendered content, or any pattern missing. |
 | C27 | The Pages workflow `.github/workflows/pages.yml`, on both branches, MUST install the TypeScript package's development dependencies with `npm ci`, build it with `npm run build` in `typescript/` of `main`, and publish the pack gallery at `/gallery/` of the site. |
 | C28 | The published `/gallery/` MUST reproduce the development server's URL layout (R-WEB-003.C5): `gallery/pages/` holding the files of `typescript/pages/`, `gallery/dist/` the built package, and `gallery/shared/` the `reference/` and `patterns/` folders of `shared/`, so that every test page works unchanged as static files. |
 | C29 | `/gallery/index.html` MUST redirect to `pages/index.html`, the gallery home page (R-WEB-006), with a meta refresh and a link. |
 | C30 | Every request a published test page makes MUST be for a file under `/gallery/`. |
-| C31 | The Pages workflow MUST serve the assembled site with a static file server before uploading it, open `/gallery/` in Chromium, and fail when the gallery does not reach `packGallery.state` `ready`, when `renderAll()` for `base` or `swiftui` reports an error diagnostic or a mockup without rendered content, or when a request fails. |
+| C31 | The Pages workflow MUST serve the assembled site with a static file server before uploading it, open `/gallery/` in Chromium, and fail when the gallery does not reach `packGallery.state` `ready`, when `renderAll()` for `base` or for `swiftui` on iOS or macOS reports an error diagnostic or a mockup without rendered content, or when a request fails. |
 | C32 | A `#pack=<id>` naming a pack listed under `hidden` in `shared/reference/index.json` (R-PACK-010.C2) MUST select that pack and show its facts and both tabs as for any pack, while the side panel lists no hidden pack and marks none of its entries as selected; `window.packGallery.select(id)` and `renderAll()` MUST accept a hidden pack. |
-| C33 | The Examples tab MUST show the examples whose index entry names the selected pack (C14) before the shared examples, each group in the order of `shared/patterns/index.json` (C20), so that a pack's own system examples come first. |
+| C33 | The Examples tab MUST show the examples whose index entry names the selected pack (C14), on a platform's entry those of them whose device is one of the platform's, before the shared examples, which a platform may not offer (R-PACK-047.C7), each group in the order of `shared/patterns/index.json` (C20), so that a pack's own system examples come first. |
 | C34 | The Examples tab MUST show, for a pack an entry's `variants` names, that variant file in place of the entry's pattern, and MUST NOT list an entry whose `omit` names the selected pack (R-PACK-031.C6). |
 | C35 | The pack's facts MUST show the pack's `trademarks` notice (R-PACK-008.C11) when it declares one, and nothing in its place when it does not. |
 

@@ -83,3 +83,7 @@ The HIG describes the focus as elevation and illumination; its pictures show the
 gradient is drawn anew (C30). No picture of the Home Screen's wallpaper was found: the light and the dark one are drawn
 anew, because the HIG says that tvOS has both appearances. No picture of a toggle was found either: On and Off stay the
 words, and a mockup in another language gives its own (C18).
+
+As built (#194): the gallery's visionOS and tvOS entries draw every sample at `fit` in the platform's form, which showed two
+faults. The ornaments were placed against a window a `fit` figure does not have, and were cut off (C31); the rows' layout
+broke the grid of a `.columns` form, at the `tv` device too (C32).

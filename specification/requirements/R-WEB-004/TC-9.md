@@ -9,7 +9,7 @@ pointed at a static file server over the assembled `public/` folder through `GAL
 
 1. `/gallery/` redirects to `/gallery/pages/index.html` (the home page, R-WEB-006); its gallery link
    opens `/gallery/pages/packs.html`, and `packGallery.state` becomes `ready`.
-2. `renderAll()` for `base` and for `swiftui` (Elements and Examples) resolves with no error
+2. `renderAll()` for `base` and for `swiftui` on iOS and on macOS (Elements and Examples) resolves with no error
    diagnostic and no mockup without rendered content.
 3. No request fails, and every request URL starts with the server's `/gallery/`.
 4. The assembled `public/gallery/` holds `pages/index.html`, `pages/packs.html`, `dist/mockitdown.js`,

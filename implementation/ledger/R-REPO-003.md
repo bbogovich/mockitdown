@@ -2,9 +2,9 @@
 requirement: R-REPO-003
 title: The Python variant after the move
 status: implemented
-version: 0.17.3
-date: 2026-11-28
-issue: 107
+version: 0.26.14
+date: 2026-12-15
+issue: 194
 ---
 
 # R-REPO-003 — The Python variant after the move
@@ -13,6 +13,7 @@ issue: 107
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.26.14 | 2026-12-15 | implemented | #194 | C6: shared_examples false on a platform of shared/reference/<pack>.json where the shared examples are not offered (#194) | [The pack gallery](../narrative/architecture/gallery.md), [Packs](../narrative/architecture/packs.md) |
 | 0.17.3 | 2026-11-28 | implemented | #107 | at the corrected version 0.17.3 (#107) | [Packs](../narrative/architecture/packs.md) |
 | 0.12.12 | 2026-11-28 | implemented | #107 | reference JSON carries trademarks or null (C6) (#107) | [Packs](../narrative/architecture/packs.md) |
 | 0.6.1 | 2026-11-25 | implemented | #1 | As built (0.6.1): reference JSON shape (C6–C8), --check covers it (C9), LICENSE in wheel and sdist (C10). | [Repository layout and shared assets](../narrative/repository.md), [Build and publish](../narrative/build-publish.md) |

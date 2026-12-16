@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.26.13
+spec_version: 0.26.14
 status: draft
 updated: 2026-12-15
 page_id: REND.2
@@ -572,6 +572,10 @@ gradient is drawn anew (C30). No picture of the Home Screen's wallpaper was foun
 anew, because the HIG says that tvOS has both appearances. No picture of a toggle was found either: On and Off stay the
 words, and a mockup in another language gives its own (C18).
 
+As built (#194): the gallery's visionOS and tvOS entries draw every sample at `fit` in the platform's form, which showed two
+faults. The ornaments were placed against a window a `fit` figure does not have, and were cut off (C31); the rows' layout
+broke the grid of a `.columns` form, at the `tv` device too (C32).
+
 **R-DEV-011.TC-1 — The three forms, automated**
 
 1. Python and TypeScript unit tests: `swiftui` resolves `watch`, `vision` and `tv` to the sizes of C1 and the chrome kinds
@@ -631,25 +635,28 @@ alone, and none on a phone, with every poster's title shown, C23, C30; a Toggle'
 
 1. Browser test: each chrome of C2 and C3 draws its parts; the content box has exactly the form's size, the case, the
    window bar and the room lie outside it, and nothing is requested from the network (C2, C3).
-2. The gallery's `swiftui` Examples tab lists the six examples of C10 after the present ones, each rendering without a
+2. The Examples tab of `swiftui`'s watchOS, visionOS and tvOS entries lists the two examples of C10 for that platform, each rendering without a
    diagnostic and without overflow in light and dark; the example site's page shows one of each form; the
    conformance corpus holds one case per form (C10).
+3. On the visionOS entry the tab bar and the `Ornament` of the `fit` samples are whole inside their figures (C31); on the
+   tvOS entry a `.columns` form has its labels beside its controls, inside the figure (C32):
+   `typescript/tests/browser/gallery-platforms.spec.mjs`.
 
 The watch (#168): `typescript/tests/browser/forms-watch.spec.mjs` (TC-2.1: the time and the title under it, the
-208 × 248 content box, the case and crown outside it, no request; TC-2.2: the two watch examples after the present
-ones, without a diagnostic, overflow or view outside the screen in light and dark) and
+208 × 248 content box, the case and crown outside it, no request; TC-2.2: the two watch examples on the watchOS
+entry, without a diagnostic, overflow or view outside the screen in light and dark) and
 `python/tests/test_swiftui_forms.py` (the example site's Apple Watch section; the corpus's watch cases).
 
 visionOS (#169): `typescript/tests/browser/forms-vision.spec.mjs` (TC-2.1: the 1280 × 720 content box at full size and
 scaled down in a narrow column, the large corner radius, the drawn room around the window on every side and not cut
 by the column, the window bar centred below the window with the close button leading it, no request; TC-2.2: the two
-visionOS examples after the watch's, without a diagnostic, overflow or view outside the window but for the
+visionOS examples on the visionOS entry, without a diagnostic, overflow or view outside the window but for the
 ornaments, in light and dark; the Home View without glass or window bar, its icons round in staggered rows, C16) and
 `python/tests/test_swiftui_forms.py` (the example site's Apple Vision Pro section; the corpus's vision cases).
 
 tvOS (#170): `typescript/tests/browser/forms-tv.spec.mjs` (TC-2.1 for `tvos` (C4): the 1920 × 1080 content box at full
 size and scaled down in a narrow column, the screen filling the frame without a window, corners or chrome markup, the
-bezel drawn outside within the column, no request; TC-2.2: the two tvOS examples after the visionOS ones, without
+bezel drawn outside within the column, no request; TC-2.2: the two tvOS examples on the tvOS entry, without
 problems, each with one focused view, every view inside the screen in light and dark but for a shelf running on past
 the trailing edge (an app's artwork measured by its tile, which crops it); the Home Screen's Top Shelf at the
 screen's top, leading and trailing edges (C20), its top row on a glass shelf (C21), 5:3 rounded tiles named only when
@@ -675,8 +682,8 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | C7 | At `tv`, they MUST take tvOS's forms: a `TabView` as the tab bar at the top centre, 68 points tall with its top edge 46 points from the screen's, a tab's symbol, when the source gives one, beside its title; a horizontal `ScrollView` as a shelf of cards running on past the screen's trailing edge; a `Button` as a capsule and a `List`'s rows as separate rounded rows on a translucent fill; text in tvOS's type styles (Title 1 76, Title 2 57, Title 3 48, Headline 38, Body 29, Caption 1 25 points); exactly the element carrying the new modifier `.focused()` MUST be drawn focused, raised and enlarged by a tenth, white with dark text where it is a control, with its shadow, and an unfocused one flat. |
 | C8 | The pack MUST offer the elements that belong to one of these forms alone, at least `WatchFace`, `Complication` (circular, rectangular, corner and inline families) and `SmartStack` for the watch, `Ornament` and `VolumeView` for visionOS, and `Shelf`, `PosterCard` and `TopShelf` for the TV, each with a `sample`, rendering without a diagnostic in every device form. |
 | C9 | Frames of the existing forms (`phone`, `tablet`, `desktop`, `wide` and their variants) MUST stay as they were; the conformance corpus's existing cases MUST NOT change except where they list the known devices, chrome kinds or elements. |
-| C10 | The gallery MUST show for `swiftui`, after its present examples, two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form. |
-| C11 | Every place that lists the device forms of a pack (the command line's help, `mockitdown packs --json`'s `devices`, the attribute's documentation, each pack's Reference page and `shared/reference/<pack>.json`, the gallery's facts and the designer's Device choices) MUST take the forms from the pack — the default forms, then the pack's own `sizes` keys, then `fit` — so `watch`, `vision` and `tv` are offered for `swiftui` and not for a pack that does not define them. |
+| C10 | The gallery MUST show for `swiftui`, each on the entry of its platform (R-PACK-047.C7), two per form, each a pattern with `"packs": ["swiftui"]` and its device: `swiftui-watch-face` (a watch face with complications) and `swiftui-watch-workout` (a workout app's metrics), `swiftui-vision-browser` (a photo library with a tab ornament and a toolbar ornament) and `swiftui-vision-home` (the Home View's circular app icons in rows), `swiftui-tv-home` (the Home Screen with its top shelf and app rows) and `swiftui-tv-player-library` (a film library of shelves with one poster focused); content is invented (ADR-16.C2), and the example site's SwiftUI page MUST show one of each form. |
+| C11 | Every place that lists the device forms of a pack (the command line's help, `mockitdown packs --json`'s `devices`, the attribute's documentation, each pack's Reference page and `shared/reference/<pack>.json`, the gallery's facts, which on a platform's entry list that platform's of them, and the designer's Device choices) MUST take the forms from the pack — the default forms, then the pack's own `sizes` keys, then `fit` — so `watch`, `vision` and `tv` are offered for `swiftui` and not for a pack that does not define them. |
 | C12 | A pack's `darkForms` MUST list the device forms drawn dark in both appearances: the stylesheet MUST give a frame of such a form, in that pack's scope, `color-scheme: dark` and the pack's dark tokens whatever its `appearance`; `swiftui` lists `watch` and `vision`. A pack without `darkForms` MUST take its parent's. |
 | C13 | A pack's `formVariants` MUST map a device form to elements and, for each, a written variant to the variant drawn at that form; `swiftui` draws a `Picker` of style `.menu` or `.automatic` as `.wheel` at `watch`, and a wheel drawn so carries its label. A child's `formVariants` MUST be merged over its parent's per form. |
 | C14 | `.tabViewStyle(.verticalPage)` MUST be a variant of `TabView` in `swiftui`, drawn as pages with the vertical page indicator of C5 at `watch`. |
@@ -696,6 +703,8 @@ Human Interface Guidelines' pictures of that platform, and record the difference
 | C28 | At `watch`, a `NavigationSplitView` MUST be drawn as its sidebar alone in a navigation stack, the sidebar's title in the status row and its rows as platters. |
 | C29 | At `watch`, a `Gauge` in a `Complication` MUST be drawn without the family's disc: `.accessoryCircular` as an open arc with a marker at the value, `.accessoryCircularCapacity` as a ring over a darker track, a linear style as a bar, and in a `.corner` complication of an infograph face as an arc along the dial; its colours MUST be its `.tint(…)`, a `Gradient(colors:)` running along the arc. `WatchFace` MUST have the variants `modular` (the large time, drawn when none is given) and `infograph` (an analogue dial with hands at the face's time, up to four circular complications on it and four in the corners). |
 | C30 | At `tv`, the Home Screen's wallpaper, its `HomeDock` and the focused app's name MUST follow the mockup's appearance, and the artwork of a focused `PosterCard` or `AppIcon` MUST be lit from above, an unfocused one not. |
+| C31 | In a `fit` figure drawn as `vision`, which has no window, the tab bar, the bottom toolbar and an `Ornament` MUST stand in the flow, whole inside the figure: the tab bar before its page, the toolbar after its content. |
+| C32 | At `tv`, a `Form` of style `.columns` MUST keep its two columns, labels beside controls, without the platters of a list's rows. |
 | V1 | The same `NavigationStack` with a `List` renders as platters on a watch, as glass in a visionOS window and as focusable rows on a TV, and unchanged on a phone. |
 
 ---
@@ -776,6 +785,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 | Version | Date | Change |
 |---|---|---|
+| 0.26.14 | 2026-12-15 | as built (#194): one gallery entry per platform of a pack, its address, examples and snippet; visionOS ornaments and .columns forms at fit |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
@@ -804,6 +814,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.9 | 2026-12-15 | as built (#204): the test cases name the spec files the browser tests moved to (forms-watch, -vision, -tv; modern-packs-fluent, -apple, -android, -gtk, -plasma) |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.26.6 | 2026-12-15 | as built (#192): TC-1 verifies C2's long title by titles cut to the letters' measured width, also in a Linux reader's wider letters |

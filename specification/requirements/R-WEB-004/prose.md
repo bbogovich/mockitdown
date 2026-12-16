@@ -57,3 +57,10 @@ the home page links to each — but stay out of the side panel. The device and c
 **Faithful examples (SRC-23).** A pattern can name a per-pack variant or omit packs (C34), so a system
 pack shows only examples its system could show (R-PACK-031); a pack that draws real logos shows its
 trademark notice in its facts (C35).
+
+**One entry per platform (SRC-32).** A pack that names platforms is listed once for each, in the group where a reader
+looks for that platform: SwiftUI for macOS stands under Desktop. The address always names the platform of such a pack;
+`#pack=swiftui`, as older links have it, opens the default one. A change of platform is a history entry, like a change of
+pack. As built (#194): the rules of what an entry shows are pure functions in `typescript/pages/platforms.js`. The shared
+layouts name `device: "desktop"`, which iOS does not have, so its entry draws them on the iPhone, and the snippet then has
+no `device`: `platform` alone gives the mockup the same form.

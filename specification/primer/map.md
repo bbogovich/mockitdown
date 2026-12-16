@@ -58,7 +58,7 @@ M-EDIT-1 | model | active | 0.10.0 r0 | MODEL.1 | DesignDocument
 M-EDIT-2 | model | active | 0.10.0 r0 | MODEL.1 | DesignMockup
 M-EDIT-3 | model | active | 0.10.0 r0 | MODEL.1 | TextEdit
 M-OPT-1 | model | active | 0.26.13 r4 | MODEL.1 | RenderOptions
-M-PACK-1 | model | active | 0.26.13 r2 | MODEL.1 | Pack
+M-PACK-1 | model | active | 0.26.14 r3 | MODEL.1 | Pack
 M-PACK-2 | model | active | 0.26.13 r3 | MODEL.1 | ElementDef
 M-PACK-3 | model | active | 0.13.12 r3 | MODEL.1 | RoleRule
 M-PACK-4 | model | active | 0.24.6 r0 | MODEL.1 | ColourRecipe
@@ -99,7 +99,7 @@ R-DEV-007 | requirements | active | 0.12.9 r1 | REND.1 | Additional chrome kinds
 R-DEV-008 | requirements | active | 0.12.11 r3 | REND.2 | Fit frames: natural width and presentations
 R-DEV-009 | requirements | active | 0.12.12 r3 | REND.2 | The macOS menu bar
 R-DEV-010 | requirements | active | 0.26.7 r4 | REND.2 | Multi-platform chrome for SwiftUI
-R-DEV-011 | requirements | active | 0.26.9 r7 | REND.2 | watchOS, visionOS and tvOS forms
+R-DEV-011 | requirements | active | 0.26.14 r8 | REND.2 | watchOS, visionOS and tvOS forms
 R-DIAG-001 | requirements | active | 0.12.8 r1 | DIAG.1 | Diagnostic content
 R-DIAG-002 | requirements | active | 0.12.8 r1 | DIAG.1 | Collecting diagnostics
 R-DIAG-003 | requirements | active | 0.26.13 r4 | DIAG.1 | Diagnostic codes
@@ -195,7 +195,7 @@ R-PACK-043 | requirements | active | 0.25.27 r3 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.25.21 r2 | PACK.5 | Chakra UI v3 pack
 R-PACK-045 | requirements | active | 0.25.23 r2 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.28 r2 | PACK.5 | Flutter pack
-R-PACK-047 | requirements | active | 0.26.0 r0 | PACK.5 | Platforms of a pack
+R-PACK-047 | requirements | active | 0.26.14 r1 | PACK.5 | Platforms of a pack
 R-PACK-048 | requirements | active | 0.26.0 r0 | PACK.5 | SwiftUI by platform
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
@@ -213,7 +213,7 @@ R-REND-013 | requirements | active | 0.15.2 r4 | REND.1 | Rows without overlap
 R-REND-014 | requirements | active | 0.25.22 r6 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.26.7 r4 | REPO.1 | Repository layout
 R-REPO-002 | requirements | active | 0.23.12 r10 | REPO.1 | Shared assets are the single source
-R-REPO-003 | requirements | active | 0.26.13 r11 | REPO.1 | The Python variant after the move
+R-REPO-003 | requirements | active | 0.26.14 r12 | REPO.1 | The Python variant after the move
 R-REPO-004 | requirements | active | 0.26.13 r15 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.23.11 r7 | WEB.4 | The outline: mockitdown-outline
@@ -233,7 +233,7 @@ R-TOOL-015 | requirements | active | 0.23.11 r1 | WEB.5 | New mockups from templ
 R-WEB-001 | requirements | active | 0.26.7 r11 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.26.13 r12 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.26.7 r8 | WEB.2 | Development server
-R-WEB-004 | requirements | active | 0.26.7 r21 | WEB.2 | Pack gallery test page
+R-WEB-004 | requirements | active | 0.26.14 r22 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.26.9 r10 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.12.14 r2 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.23.3 r4 | WEB.1 | TypeScript release builds on GitHub
