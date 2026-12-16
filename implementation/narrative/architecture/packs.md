@@ -1,6 +1,6 @@
 ---
 title: Packs
-impl_version: 0.3.202
+impl_version: 0.3.203
 status: draft
 updated: 2026-12-16
 page_id: IMPL.PACKS
@@ -1074,7 +1074,7 @@ The gallery examples, all with `packs: ["android"]` and device `phone`: `android
 `python/examples/site/docs/packs/android.md` shows the home screen and the overview after its introduction. Tests: IT-75,
 IT-78.
 
-### Readable text and sheets (R-PACK-008.C44, #187)
+### Readable text and sheets (R-PACK-008.C44, #187, #201)
 
 In `pack.css` and `pack.json` of `android`, inherited by `flutter`:
 
@@ -1084,8 +1084,24 @@ In `pack.css` and `pack.json` of `android`, inherited by `flutter`:
 | A filled button with a colour of its own | matched by its inline `--mkd-current:var(--mkd-…)`, so a literal (`.white`, a hex value) never matches; clear ground and an `outline` line. Not when disabled, with a `background` or named `Cupertino…` |
 | An alert's destructive button | the error text colour is for text, outlined and `primary` / `secondary` buttons; a filled or tonal one keeps the text colour of its ground |
 | A sheet's content | 24 points of side padding on `.mkd-dialog__body` and on a stack in `.mkd-presented` without padding of its own; list rows, lists, forms, dividers, tabs, accordions and a scroll of rows take it back with a margin of -24, also inside one nested stack. Padding, not margins, so that a full-width button keeps its width |
+| Text in a named colour | the tokens `ink-<hue>`, one for each of the thirteen `color-<hue>`. One rule matches the inline `--mkd-current:var(--mkd-color-…)` and sets that element's own `color` to `--mkd-ink`; thirteen rules pick the token. `--mkd-color-*` is not remapped (as `ionic` does), so a fill inside the element keeps its hue |
+| Left out of that rule | shapes, `.mkd-symbol` and icon-only buttons (Gmail's yellow star), ratings, `Cupertino…` elements, a `HomeScreen`, and elements on or in an inline `background` other than a surface, container or soft colour |
+| A chart's names and shares | `.mkd-chart__label--on` after a shape of series n takes `on-chart-n`: Material's `on-primary` and its like where there is one, else black or white. A chart with `.tint(…)` is not matched and keeps white |
+| `Callout` | `on-callout`, `on-surface`'s light value in both appearances, since the fill is the core's one orange |
+| `AppIcon`, `AtAGlance`, `CarouselItem` | white with a shadow only inside `HomeScreen`, or in an item with a picture or an inline background; a filled button, badge, tag, chip, card or avatar there keeps its own colour |
+| A disabled button | 38 % of `on-surface`, over an inline colour and a destructive role |
+| `place-food` | `#a84300` in light; the marker keeps its orange |
 
-Still below AA, as they were: orange, yellow, mint, cyan, blue and gray as text on a light surface. Tests: IT-100.
+The inks are the appearance's own named colours in dark, but for gray. `flutter` overrides only `ink-purple` and, in dark,
+`on-chart-1` and `on-chart-4`, with its seed scheme. Still below AA: `.tertiary` text in dark on the higher containers, and, in light,
+the white clock and date of `android-desktop` on the pale wallpaper, as Android 16 draws them; the test does not measure
+text over a drawn wallpaper or a picture.
+Tests: IT-100.
+
+### The current page in `vuetify` (R-PACK-008.C48, #201)
+
+The kit's `Pagination` marks the current page with a grey ground; the core writes its number in `on-accent`, so the pack
+sets `color: var(--mkd-fg)` in the same rule. Test: IT-100.
 
 ## The shared examples in every pack (R-PACK-008.C45, #188)
 
@@ -1957,3 +1973,4 @@ Writing a pack is described in the [Pack authoring guide](../pack-authoring.md).
 | 0.3.199 | 2026-12-16 | `swiftui`: the Mac's date field, radio buttons, switch, alert and smaller controls in `swiftui-mac-windows.css`; `formVariants` for `desktop` and `wide`; buttons of a `.columns` form on a phone; the Reference names a platform's own version; what `catalyst` takes of it (R-PACK-048.C8, C11, C16, C17, R-PACK-047.C6, R-DEV-011.C13, #212) |
 | 0.3.201 | 2026-12-16 | Content in its card and on the screen: `minDevice`, the adaptive column, a scroll view under the home indicator, the badge beside a word, the compact variants (R-PACK-008.C47, R-PACK-009.C4, C5, #200) |
 | 0.3.202 | 2026-12-16 | `swiftui`: the rest of the Mac's controls, boxes and labels in `swiftui-mac-controls.css`; the month with its clock; samples for macOS (R-PACK-048.C18, R-DEV-011.C13, #215) |
+| 0.3.203 | 2026-12-16 | `android`, `flutter`: inks for text in named colours, label colours on charts and callouts, grey disabled buttons; `vuetify`: the current page's number (R-PACK-008.C44, C48, #201) |

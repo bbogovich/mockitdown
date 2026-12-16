@@ -163,6 +163,13 @@ Material draws such an action outlined, and the pack does so when the author col
 24 points from its sides and its content follows it; list rows have insets of their own and reach the sides, so that
 their pressed state and their dividers do.
 
+A yellow made for a fill cannot be read as text on a light surface, so text in a named colour takes a darker ink of the
+same hue in light; in dark the named colours read as they are, all but gray. A symbol alone is a picture, not text: a yellow star stays
+yellow. Where Material has a pair for a fill it is used (on-primary on the first series of a chart); the fill itself
+stays, since it is what a reader recognises. Flutter's Cupertino widgets imitate iOS, whose blue on white is below AA;
+they are kept as iOS draws them. In light, the clock and the date of `android-desktop` are white on a pale wallpaper, as in
+the screenshots of Android 16, with a shadow; they are the one text of the examples that is below AA.
+
 **The shared examples (C45).** Every pack draws these six, so they are put right in the base pack and in the examples
 themselves. A plot is drawn in one logical size and scaled, text included, so a wide card made its labels huge; 1.3 is
 as far as they still look like labels. Half an hour is too low for two lines. Three columns do not fit a phone, whose

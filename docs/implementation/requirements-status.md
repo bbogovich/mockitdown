@@ -122,7 +122,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
 | R-PACK-007 | Pack stylesheet rules | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
-| R-PACK-008 | Shipped packs | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
+| R-PACK-008 | Shipped packs | 0.26.24 | 0.26.24 | 2026-12-16 | #201 |
 | R-PACK-009 | The core vocabulary | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |

@@ -1,8 +1,8 @@
 ---
 title: Flutter (flutter)
-impl_version: 0.3.179
+impl_version: 0.3.203
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 page_id: IMPL.FLUTTER
 ---
 
@@ -57,7 +57,8 @@ Where a Cupertino rule must outweigh one of android's, its selector starts `.mkd
 **Where Flutter's Cupertino widgets fall short of AA**, kept as they are and left out of the tests by name: the blue and
 red button labels, white on the blue button, an unselected tab's label (`#999999`, 2.71:1), placeholders, a wheel's
 neighbours, a list tile's detail and subtitle (3.44:1), an action sheet's title and message, and a destructive action of
-a context menu.
+a context menu. Everything else in the element samples is at AA; the inks for text in named colours come from `android`
+([Readable text and sheets](packs.md)), and `Cupertino…` widgets do not take them (#201).
 
 ## What differs from Compose
 
@@ -98,3 +99,4 @@ IT-99 (`python/tests/test_flutter.py`, `typescript/tests/browser/flutter.spec.mj
 |---|---|---|
 | 0.3.175 | 2026-12-15 | Page written: the flutter pack, its two forms, the shared Cupertino partial, tokens, differences from Compose, the roadmap page (#182) |
 | 0.3.179 | 2026-12-15 | The outlined coloured button, the sheet's sides, `fg-3` and green now come from `android` (#187) |
+| 0.3.203 | 2026-12-16 | `ink-purple`, `on-chart-1` and `on-chart-4` of the seed scheme; the other inks from `android` (#201) |

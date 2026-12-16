@@ -1,7 +1,7 @@
 ---
 id: TC-2
 title: Operating-system examples
-verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44, C45, C46, C47]
+verifies: [C10, C12, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C44, C45, C46, C47, C48]
 ---
 
 Automated, grown by each pack issue that builds a system's examples:
@@ -454,8 +454,14 @@ Automated, grown by each pack issue that builds a system's examples:
    a second time in a Linux reader's wider letters (R-WEB-005.C7), with the same result (C10, C42).
 
 23. `android` (C44): `AndroidSystemTests.test_readable_text_colours`: the third text colour and green at 4.5:1 or more on
-   every light surface. `typescript/tests/browser/android.spec.mjs`, light and dark: every text of every gallery example
-   at AA; in `android` and `flutter`, a filled button with `.foregroundStyle(.red)`, `.accentColor` or `.secondary` is
+   every light surface; `test_readable_inks`: in `android` and `flutter`, light and dark, the ink of each of the thirteen
+   named colours on every surface, the label colour on each of the six series, the text on the callout and the place
+   labels on the map at 4.5:1 or more. `typescript/tests/browser/android.spec.mjs`, light and dark: every text of every
+   gallery example and element sample at AA, text over a drawn wallpaper or a picture not measured (`flutter.spec.mjs` for `flutter`'s, but for the Cupertino texts R-PACK-046's
+   tests name); in both packs, text, a label and a plain button in named colours at AA on seven surfaces, while a shape, a
+   rating, a symbol alone, an icon button and text on a black ground keep the named colour; the names and shares on six
+   series at AA; `AppIcon` and `AtAGlance` white only in a `HomeScreen`, and a `CarouselItem`'s text only over a picture;
+   five kinds of disabled button, with red, white and destructive text, drawn as the plain disabled one; in `android` and `flutter`, a filled button with `.foregroundStyle(.red)`, `.accentColor` or `.secondary` is
    outlined on a clear ground, one in white, with a background, disabled or destructive keeps its ground, and the texts
    of those buttons and of an alert with destructive filled, text and tonal buttons are at AA; a sheet's text, field,
    switch, slider, check box and full-width button are 24 points from its sides, its divider and list rows 0, the switch 8 below the field, also for a
@@ -481,6 +487,9 @@ Automated, grown by each pack issue that builds a system's examples:
    examples, normal and in wider letters: no text, control or table reaches past its card or the screen or is cut or
    shortened, and the texts a reader needs are shown. "in swiftui a scroll view goes on under the home indicator and a
    list in a card has no backdrop": `dashboard` and, light and dark, `wizard` on an iPhone.
+
+27. `vuetify` (C48): `typescript/tests/browser/web-packs.spec.mjs`, "the current page of vuetify's pagination reads on its
+   ground": light and dark, the current page's number in the text colour at 4.5:1 or more on its ground.
 
 Manual: the pack's issue compares the examples side by side with the reference screenshots its own
 requirement's TC-M1 names (C10); for `xerox-star`, which has none, the 8010's bit-mapped screen dump and
