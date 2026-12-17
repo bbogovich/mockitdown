@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (33)
+## Changes pending (32)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -37,7 +37,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-030 | User guide: installation and defined terms | 0.12.12 | 0.19.17 | 2026-11-29 | #79 |
 | R-PACK-032 | NLS faithful to the 1968 demonstration | 0.16.0 | 0.23.1 | 2026-11-28 | #108 |
 | R-PACK-033 | SGI IRIX pack | 0.19.27 | 0.23.1 | 2026-11-29 | #134 |
-| R-PACK-047 | Platforms of a pack | 0.26.20 | 0.26.26 | 2026-12-16 | #212 |
 | R-REPO-001 | Repository layout | 0.6.0 | 0.26.7 | 2026-11-25 | #1 |
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
@@ -66,7 +65,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (125)
+## Implemented (126)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -158,6 +157,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-044 | Chakra UI v3 pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-045 | Mantine pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-046 | Flutter pack | 0.25.28 | 0.25.28 | 2026-12-15 | #187 |
+| R-PACK-047 | Platforms of a pack | 0.27.6 | 0.27.6 | 2026-12-16 | #234 |
 | R-PACK-048 | SwiftUI by platform | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
@@ -176,7 +176,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REPO-004 | Conformance corpus | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-TOOL-001 | The editable view: mockitdown-editor | 0.13.4 | 0.13.4 | 2026-11-28 | #25 |
 | R-TOOL-002 | The outline: mockitdown-outline | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
-| R-TOOL-003 | The composite designer and its test page | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
+| R-TOOL-003 | The composite designer and its test page | 0.27.6 | 0.27.6 | 2026-12-16 | #234 |
 | R-TOOL-004 | The gallery: mockitdown-gallery | 0.26.17 | 0.26.17 | 2026-12-16 | #198 |
 | R-TOOL-005 | Drag and drop onto the outline and the view | 0.23.9 | 0.23.9 | 2026-12-14 | #136 |
 | R-TOOL-006 | New elements: sample arguments and first-text editing | 0.13.10 | 0.13.10 | 2026-11-28 | #31 |

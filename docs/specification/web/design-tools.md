@@ -1,6 +1,6 @@
 ---
 title: "Design-tool components"
-spec_version: 0.26.18
+spec_version: 0.27.6
 status: draft
 updated: 2026-12-16
 page_id: WEB.4
@@ -385,7 +385,7 @@ limits without an offset and ends with the press, and the right button drags not
 
 Recorded by the audit of 2026-12-15 (#199) from the tests the repository already holds; no test was added for it. Each clause below is exercised by the tests named after it.
 
-1. C16, C17: `typescript/tests/browser/editor.spec.mjs`, `typescript/tests/browser/designer.spec.mjs`, `typescript/tests/browser/mockup.spec.mjs` (the gallery panel joins the session, `rendered` resolves) and `typescript/tests/unit/elements.test.ts`.
+1. C16, C17: `typescript/tests/browser/editor.spec.mjs`, `typescript/tests/browser/designer.spec.mjs`, `typescript/tests/browser/mockup.spec.mjs` (the gallery panel joins the session, `rendered` resolves; with the inspector's pack choices drawn: `designer-platforms.spec.mjs`, #234) and `typescript/tests/unit/elements.test.ts`.
 
 **Realizes.** F-19, F-20, F-22
 
@@ -407,7 +407,7 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 | C14 | The TypeScript project MUST include the test page `pages/designer.html`, which opens the sample design document `pages/designer-sample.mkdesign` of at least two mockups — one nesting a `Button` in a `Card` in a `List`, with a comment, a `let` and a `ForEach` — in a `mockitdown-designer`. |
 | C15 | In Code mode the designer MUST show the active mockup's code and its diagnostics in a code view (R-TOOL-008) in place of the view, keeping the side panels, the code view joined to the session for editing (R-TOOL-009). |
 | C16 | The gallery panel MUST hold a `mockitdown-gallery` (R-TOOL-004) that joins the designer's session and takes its `import-base`, and until the inspector exists the properties panel MUST hold a placeholder naming the first selected element. |
-| C17 | The designer MUST expose the property `rendered`, a promise that resolves once its outline, its view and, in Preview mode, its previews are rendered, and MUST pass its `import-base` and `asset-base` attributes on to its view, outline and previews. |
+| C17 | The designer MUST expose the property `rendered`, a promise that resolves once its outline, its view, its gallery of elements, its inspector (its pack choices in their groups, R-PACK-047.C9) and, in Preview mode, its previews are rendered, and MUST pass its `import-base` and `asset-base` attributes on to its view, outline and previews. |
 | C18 | The designer MUST take the attribute `help-href` and the property `helpHref` reflecting it; when it is a non-empty string the toolbar MUST end with a link (`part="help"`, text Help) to that address, and when it is absent or empty the toolbar MUST show no Help link. |
 | C19 | Outside Preview mode the toolbar MUST hold a Commands button (`part="commands"`, `aria-haspopup="menu"`, `aria-expanded` while the menu is open) that opens the commands menu (`part="command-menu"`, `role="menu"`) below it: one `menuitem` per entry of `session.commands` in its order (`data-command` its name), showing the entry's label (`part="command-label"`) and its shortcut (`part="command-shortcut"`, `Mod` shown as ⌘ on macOS and Ctrl elsewhere, ArrowUp and ArrowDown as ↑ and ↓), with a separator (`role="separator"`) between the selection commands, the mockup commands, the section commands, and undo and redo, and each entry `aria-disabled="true"` and not runnable while its `enabled` is false, recomputed each time the menu opens. |
 | C20 | A right-click (the `contextmenu` event), Shift+F10 or the ContextMenu key in the canvas or the outline, outside Preview mode and outside a text field, MUST open the same menu at the pointer (or below the first selected node — its outline row, its selection outline — for the keyboard), first selecting the node under the pointer when it is not already selected (on another mockup's frame, making that mockup active), and MUST suppress the browser's own menu there; a menu that would leave the window MUST open to the left of or above the point instead. |
@@ -1036,6 +1036,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.27.6 | 2026-12-16 | as built (#234): the designer's rendered also waits for its gallery and its inspector, whose pack choices are drawn once the packs and the pack index are both read; TC-2 and TC-6 name the test of the index read before the packs |
 | 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
@@ -1063,6 +1064,7 @@ them, and for broken code returns the range `{20, 20}` and keeps the selection; 
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.17 | 2026-12-16 | as built (#198): the designer offers a pack once per platform; what a choice writes, and what it narrows |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
 | 0.23.11 | 2026-12-14 | as built (#138): the Add button stays in view above the list, its part add-mockup, and its test case TC-3 (C15, C16) |

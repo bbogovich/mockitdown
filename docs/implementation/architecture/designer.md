@@ -1,6 +1,6 @@
 ---
 title: The designer element
-impl_version: 0.3.196
+impl_version: 0.3.213
 status: draft
 updated: 2026-12-16
 page_id: IMPL.DESIGNER
@@ -70,7 +70,8 @@ flowchart TD
   `<slot>`, so a slotted element replaces it. The left column holds the `outline` slot (a
   `mockitdown-outline`) above the `gallery` slot (a `mockitdown-gallery`, R-TOOL-003.C16 as built in #29, which also takes `import-base` and counts in `rendered`), the centre the `view` slot (a
   `mockitdown-canvas` holding the `mockitdown-editor`, #41, see [The canvas](canvas.md)), the code view (a `mockitdown-code`, #38, editable since #39) and, in Preview, the list of mockups, the right column the `inspector` slot
-  (a `mockitdown-inspector`, #35, which joins the session like the gallery).
+  (a `mockitdown-inspector`, #35, which joins the session like the gallery and, since #234, counts in `rendered`: the
+  Mockup tab's pack choices are drawn in their groups by then, R-TOOL-003.C17).
 - **Session** (C1, C5, R-EDIT-006.C11): the constructor makes a session over an empty document; `open`
   makes a new one per document. The canvas, the editor, the outline, the gallery, the inspector and the diagnostics list find it themselves (`findDesignerSession`
   in `session-link.ts` walks up through the shadow host); after `open` the designer reads `session` on each of them, which
@@ -182,3 +183,4 @@ flowchart TD
 | 0.3.134 | 2026-12-14 | The resizable split between the outline and the gallery: part `split-resizer`, `layout.left.split`, half by default instead of three fifths (R-TOOL-003.C2, C3, C23, C24; #137) |
 | 0.3.135 | 2026-12-14 | New Mockup opens the template picker: `templates-href`, `templates`, `run("newMockup")`; see [New mockups from templates](templates.md) (#138) |
 | 0.3.196 | 2026-12-16 | The toolbar names the mockup's platform, on one line (R-TOOL-003.C10, #198) |
+| 0.3.213 | 2026-12-16 | `rendered` waits for the inspector too, so a page that waits for the designer sees the pack choices in their groups (R-TOOL-003.C17, R-PACK-047.C9, #234) |

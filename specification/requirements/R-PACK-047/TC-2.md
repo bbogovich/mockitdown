@@ -23,4 +23,5 @@ choice writes and removes, and its undo; `platform` written only where pack and 
 of Convert; the device of a new mockup) and `typescript/tests/browser/designer-platforms.spec.mjs` (in the designer:
 SwiftUI for macOS chosen in the Mockup tab, the gallery's Mac elements drawn with `platform`, undo; the label and the
 keyboard; an element the platform lacks kept, and added by name; a Blank mockup on the active one's platform; the flat
-list without the index; the toolbar's pack on one line in a narrow window).
+list without the index; every choice in its group when the index is read before the packs, #234; the toolbar's pack
+on one line in a narrow window).

@@ -1,6 +1,6 @@
 ---
 title: The inspector element
-impl_version: 0.3.196
+impl_version: 0.3.213
 status: draft
 updated: 2026-12-16
 page_id: IMPL.INSPECTOR
@@ -87,8 +87,13 @@ flowchart LR
 - **The pack by platform** (C10, R-PACK-047.C9, C11, C12, #198): `inspect(session, pack, index)` gives the pack field
   `groups`, those of `packChoices(index)`: the entries of `shared/reference/index.json` in its order (R-PACK-012.C11),
   a pack's label the index's `name` where it gives one (the handhelds' years, #222), then registered packs it does not
-  name. The element reads the index once (`loadPackIndex()`, `elements/reference.ts`) when the Mockup tab is first shown and
-  draws an `<optgroup>` per group; until then, and when it cannot be read, the choices are one list sorted by name.
+  name. The element reads the index once (`loadPackIndex()`, `elements/reference.ts`) when the Mockup tab is first shown,
+  together with the packs when the page has not loaded them yet (`loadAssetsFromUrl()`, as the outline and the gallery
+  do), and draws the tab again once both have settled, an `<optgroup>` per group; until then, and when the index cannot
+  be read, the choices are one list sorted by name. `packChoices` offers only registered packs, so a tab drawn before the
+  packs are in offers none but the mockup's own value: before #234 the tab was drawn again only when the index came,
+  and when the index came first the field stayed so until another redraw. The pack the mockup renders in is evaluated
+  again then (`#packCache` cleared). `rendered` resolves after that draw, and the designer's `rendered` waits for it.
   The field's value is derived: `swiftui/macos` for `{pack: "swiftui", device: "desktop"}`. `setOption(session, "pack",
   value)` reads a pack's id or `<pack>/<platform>` (`readPackChoice`) and writes what `choosePack` gives in one step.
 
@@ -136,3 +141,4 @@ tab on the hand-written `tests/browser/fixtures/inspector-sample.mkdesign`). See
 | 0.3.66 | 2026-11-28 | The model split: its value internals in `inspect-values.ts`, its edit internals in `inspect-edits.ts`; `inspect.ts` keeps the public model and exports, unchanged (#99) |
 | 0.3.161 | 2026-12-14 | The Mockup tab's Device choices are the mockup's pack's forms (`Pack.forms()`, then `fit`; the default forms without a pack), and `setOption(session, "device", value, pack?)` checks against them (R-DEV-011.C11, #168) |
 | 0.3.196 | 2026-12-16 | The pack chosen by platform: `InspectorField.groups`, `inspect(session, pack, index)`, `setOption` with `<pack>/<platform>` (R-PACK-047.C9, C11, C12, #198) |
+| 0.3.213 | 2026-12-16 | The Mockup tab drawn again once the pack index and the packs are both read, in either order; `rendered` waits for both (R-PACK-047.C9, #234) |

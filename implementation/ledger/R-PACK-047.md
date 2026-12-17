@@ -2,9 +2,9 @@
 requirement: R-PACK-047
 title: Platforms of a pack
 status: implemented
-version: 0.26.20
+version: 0.27.6
 date: 2026-12-16
-issue: 212
+issue: 234
 ---
 
 # R-PACK-047 — Platforms of a pack
@@ -13,6 +13,7 @@ issue: 212
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.27.6 | 2026-12-16 | implemented | #234 | The inspector draws the Mockup tab again once the pack index and the packs are both read, in either order (it had stayed with no pack choices when the index came first); test in designer-platforms.spec.mjs | [The inspector element](../narrative/architecture/inspector.md), [Testing](../narrative/testing.md) |
 | 0.26.20 | 2026-12-16 | implemented | #212 | C6: imitated() in gen_reference.py writes the framework's name and the platform's own version, no other platform's; IT-104 (#212) | [Packs](../narrative/architecture/packs.md), [Testing](../narrative/testing.md) |
 | 0.26.19 | 2026-12-16 | implemented | #211 | C7: examplesOn (design/templates.ts) gives a shared example the platform's widest form where the platform lacks the device it names and that device is wider than the default form; IT-103 (#211) | [The pack gallery](../narrative/architecture/gallery.md), [New mockups from templates](../narrative/architecture/templates.md), [Testing](../narrative/testing.md) |
 | 0.26.17 | 2026-12-16 | implemented | #198 | C9, C11 and C12: the designer's pack field by platform, what a choice writes, the gallery of elements on the mockup's platform (design/platforms.ts, elements/reference.ts); IT-107 (#198) | [The inspector element](../narrative/architecture/inspector.md), [The gallery element](../narrative/architecture/gallery-element.md), [Design documents and the design session](../narrative/architecture/design.md), [Testing](../narrative/testing.md) |

@@ -195,7 +195,7 @@ R-PACK-043 | requirements | active | 0.25.27 r3 | PACK.5 | Ionic pack
 R-PACK-044 | requirements | active | 0.27.4 r3 | PACK.5 | Chakra UI v3 pack
 R-PACK-045 | requirements | active | 0.27.4 r3 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.28 r2 | PACK.5 | Flutter pack
-R-PACK-047 | requirements | active | 0.26.26 r7 | PACK.5 | Platforms of a pack
+R-PACK-047 | requirements | active | 0.27.6 r8 | PACK.5 | Platforms of a pack
 R-PACK-048 | requirements | active | 0.27.1 r5 | PACK.5 | SwiftUI by platform
 R-PACK-049 | requirements | active | 0.27.5 r1 | PACK.1 | History section of the example site
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
@@ -218,7 +218,7 @@ R-REPO-003 | requirements | active | 0.26.28 r14 | REPO.1 | The Python variant a
 R-REPO-004 | requirements | active | 0.26.18 r16 | REPO.1 | Conformance corpus
 R-TOOL-001 | requirements | active | 0.13.4 r6 | WEB.4 | The editable view: mockitdown-editor
 R-TOOL-002 | requirements | active | 0.26.18 r8 | WEB.4 | The outline: mockitdown-outline
-R-TOOL-003 | requirements | active | 0.26.17 r17 | WEB.4 | The composite designer and its test page
+R-TOOL-003 | requirements | active | 0.27.6 r18 | WEB.4 | The composite designer and its test page
 R-TOOL-004 | requirements | active | 0.26.17 r8 | WEB.4 | The gallery: mockitdown-gallery
 R-TOOL-005 | requirements | active | 0.23.9 r8 | WEB.4 | Drag and drop onto the outline and the view
 R-TOOL-006 | requirements | active | 0.13.10 r5 | WEB.4 | New elements: sample arguments and first-text editing

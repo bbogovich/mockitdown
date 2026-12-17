@@ -2,12 +2,12 @@
 id: R-TOOL-003
 title: The composite designer and its test page
 status: active
-version: 0.26.17
-rev: 17
+version: 0.27.6
+rev: 18
 page: WEB.4
 slot: reqs
 order: 3
-hash: 6f1cc55d5fea
+hash: eeabdbb244cc
 source: [SRC-12, SRC-13, SRC-16, SRC-24, SRC-25]
 realizes: [F-19, F-20, F-22]
 requires: [R-TOOL-001, R-TOOL-002]
@@ -32,7 +32,7 @@ C13: The designer MUST dispatch the events of R-EDIT-006.C7, each exactly once p
 C14: The TypeScript project MUST include the test page `pages/designer.html`, which opens the sample design document `pages/designer-sample.mkdesign` of at least two mockups — one nesting a `Button` in a `Card` in a `List`, with a comment, a `let` and a `ForEach` — in a `mockitdown-designer`.
 C15: In Code mode the designer MUST show the active mockup's code and its diagnostics in a code view (R-TOOL-008) in place of the view, keeping the side panels, the code view joined to the session for editing (R-TOOL-009).
 C16: The gallery panel MUST hold a `mockitdown-gallery` (R-TOOL-004) that joins the designer's session and takes its `import-base`, and until the inspector exists the properties panel MUST hold a placeholder naming the first selected element.
-C17: The designer MUST expose the property `rendered`, a promise that resolves once its outline, its view and, in Preview mode, its previews are rendered, and MUST pass its `import-base` and `asset-base` attributes on to its view, outline and previews.
+C17: The designer MUST expose the property `rendered`, a promise that resolves once its outline, its view, its gallery of elements, its inspector (its pack choices in their groups, R-PACK-047.C9) and, in Preview mode, its previews are rendered, and MUST pass its `import-base` and `asset-base` attributes on to its view, outline and previews.
 C18: The designer MUST take the attribute `help-href` and the property `helpHref` reflecting it; when it is a non-empty string the toolbar MUST end with a link (`part="help"`, text Help) to that address, and when it is absent or empty the toolbar MUST show no Help link.
 C19: Outside Preview mode the toolbar MUST hold a Commands button (`part="commands"`, `aria-haspopup="menu"`, `aria-expanded` while the menu is open) that opens the commands menu (`part="command-menu"`, `role="menu"`) below it: one `menuitem` per entry of `session.commands` in its order (`data-command` its name), showing the entry's label (`part="command-label"`) and its shortcut (`part="command-shortcut"`, `Mod` shown as ⌘ on macOS and Ctrl elsewhere, ArrowUp and ArrowDown as ↑ and ↓), with a separator (`role="separator"`) between the selection commands, the mockup commands, the section commands, and undo and redo, and each entry `aria-disabled="true"` and not runnable while its `enabled` is false, recomputed each time the menu opens.
 C20: A right-click (the `contextmenu` event), Shift+F10 or the ContextMenu key in the canvas or the outline, outside Preview mode and outside a text field, MUST open the same menu at the pointer (or below the first selected node — its outline row, its selection outline — for the keyboard), first selecting the node under the pointer when it is not already selected (on another mockup's frame, making that mockup active), and MUST suppress the browser's own menu there; a menu that would leave the window MUST open to the left of or above the point instead.
