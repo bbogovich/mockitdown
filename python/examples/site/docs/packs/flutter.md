@@ -15,6 +15,9 @@ fewer than two actions stand beside it. The `Cupertino…` widgets look like iOS
 import Flutter      // or: import FlutterMaterial, import FlutterCupertino
 ```
 
+How Flutter came to draw every control itself, on Android and on the iPhone, is told on the History page
+[Touch](../history/touch.md#flutter).
+
 Elements carry Flutter's widget names and take its arguments, without `const`, `children:` and callbacks: children go
 between braces, an enum value loses its type (`MainAxisAlignment.center` is `.center`), and a named constructor is a
 variant (`FilledButton.tonal` is `FilledButton("Play", variant: .tonal)`). `Icons.` and `CupertinoIcons.` names work

@@ -18,6 +18,9 @@ the Material mode. [Select it](../tour.md#choosing-a-pack) with
 import Ionic      // or: import IonicReact, import IonicAngular, import IonicVue
 ```
 
+How Ionic began as a way to build phone apps with web technologies is told on the History page
+[Touch](../history/touch.md#ionic).
+
 Elements carry Ionic's component names: `IonApp`, `IonHeader` (`collapse: .condense`, `translucent: true`),
 `IonToolbar` (its title, `start:` and `end:` buttons), `IonTitle` (`size: .large | .small`), `IonButtons`,
 `IonBackButton`, `IonMenuButton`, `IonContent`, `IonFooter`, `IonTabs` with `IonTabButton` (its `icon:` and `badge:`),

@@ -3,6 +3,9 @@
 The `swiftui` pack draws Apple Watch apps as **watchOS 26** shows them: the watch's black display with the case and the
 Digital Crown around it, the time always in the corner, platters, full-width capsules and circles of glass.
 
+Why the watch got a Digital Crown and complications is told on the History page
+[Touch](../history/touch.md#apple-watch-and-watchos).
+
 The pack's five platforms share one import, `import SwiftUI`. Choose the watch with `platform="watchos"` on
 the [fence](../installation.md#fence-attributes), or with its device, `device="watch"`. The other platforms have
 pages of their own: [iOS and iPadOS](swiftui.md), [macOS](swiftui-macos.md), [visionOS](swiftui-visionos.md) and [tvOS](swiftui-tvos.md). Every element and variant offered for watchOS is on the

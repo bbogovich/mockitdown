@@ -3,6 +3,9 @@
 The `swiftui` pack draws Apple TV apps as **tvOS 26** shows them: the whole screen, seen from across the room, with one
 view in focus.
 
+Why a television is used through focus and a remote rather than by touch is told on the History page
+[Touch](../history/touch.md#apple-tv-and-tvos).
+
 The pack's five platforms share one import, `import SwiftUI`. Choose Apple TV with `platform="tvos"` on the
 [fence](../installation.md#fence-attributes), or with its device, `device="tv"`. The other platforms have
 pages of their own: [iOS and iPadOS](swiftui.md), [macOS](swiftui-macos.md), [watchOS](swiftui-watchos.md) and [visionOS](swiftui-visionos.md). Every element and variant offered for tvOS is on the

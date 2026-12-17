@@ -26,7 +26,7 @@ of them. Pages not written yet are listed without a link.
 - [The mainstream desktop](mainstream-desktop.md): the desktops most people used at work and at home.
 - [The modern desktop](modern-desktop.md): today's desktops and the toolkits programs are built with.
 - [Handhelds](handhelds.md): pocket computers driven by a pen or a keypad, before the touch phone.
-- **Touch**: phones, tablets, watches, televisions and headsets.
+- [Touch](touch.md): phones, tablets, watches, televisions and headsets.
 - **Interaction**: how pointing, clicking, dragging and touching changed from era to era.
 - **Visual design**: how windows, buttons and colour changed from era to era.
 
@@ -76,13 +76,13 @@ page that tells the system's story, and the last column links to its pack.
 | 2021[^winui] | WinUI 3, in the Windows App SDK | Microsoft | [The modern desktop](modern-desktop.md#windows-10-and-11-fluent-and-winui-3) | [Fluent (WinUI 3)](../packs/fluent.md) |
 | 2023[^sonoma] | AppKit on macOS 14 Sonoma | Apple | [The modern desktop](modern-desktop.md#appkit-and-the-mac-snow-leopard-to-sonoma) | [AppKit (macOS 14)](../packs/appkit-classic.md) |
 | 2023[^avalonia] | Avalonia UI 11 | AvaloniaUI | [The modern desktop](modern-desktop.md#avalonia) | [Avalonia UI](../packs/avalonia.md) |
-| 2015[^ionic] | Ionic | Ionic | Touch | [Ionic](../packs/ionic.md) |
-| 2018[^flutter] | Flutter | Google | Touch | [Flutter](../packs/flutter.md) |
-| 2019[^swiftui] | SwiftUI for iOS and iPadOS | Apple | Touch | [SwiftUI for iOS and iPadOS](../packs/swiftui.md) |
-| 2019[^swiftui] | SwiftUI for watchOS | Apple | Touch | [SwiftUI for watchOS](../packs/swiftui-watchos.md) |
-| 2019[^swiftui] | SwiftUI for tvOS | Apple | Touch | [SwiftUI for tvOS](../packs/swiftui-tvos.md) |
-| 2021[^compose] | Jetpack Compose, Android's toolkit | Google | Touch | [Android](../packs/android.md) |
-| 2024[^visionpro] | visionOS on Apple Vision Pro | Apple | Touch | [SwiftUI for visionOS](../packs/swiftui-visionos.md) |
+| 2015[^ionic] | Ionic | Ionic | [Touch](touch.md#ionic) | [Ionic](../packs/ionic.md) |
+| 2018[^flutter] | Flutter | Google | [Touch](touch.md#flutter) | [Flutter](../packs/flutter.md) |
+| 2019[^swiftui] | SwiftUI for iOS and iPadOS | Apple | [Touch](touch.md#the-iphone-and-multi-touch) | [SwiftUI for iOS and iPadOS](../packs/swiftui.md) |
+| 2019[^swiftui] | SwiftUI for watchOS | Apple | [Touch](touch.md#apple-watch-and-watchos) | [SwiftUI for watchOS](../packs/swiftui-watchos.md) |
+| 2019[^swiftui] | SwiftUI for tvOS | Apple | [Touch](touch.md#apple-tv-and-tvos) | [SwiftUI for tvOS](../packs/swiftui-tvos.md) |
+| 2021[^compose] | Jetpack Compose, Android's toolkit | Google | [Touch](touch.md#android) | [Android](../packs/android.md) |
+| 2024[^visionpro] | visionOS on Apple Vision Pro | Apple | [Touch](touch.md#apple-vision-pro-and-visionos) | [SwiftUI for visionOS](../packs/swiftui-visionos.md) |
 
 ## Dates the sources do not settle
 

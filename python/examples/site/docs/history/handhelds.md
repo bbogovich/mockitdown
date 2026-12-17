@@ -13,7 +13,7 @@ owner's addresses, diary and notes, and brought them back to the desk to be matc
 computer's copy.[^chm-palm][^ms-hpc] Later ones received e-mail over a radio network as it
 arrived.[^rim-blackberry] This page follows the systems in the order they appeared, and shows each
 one that has a pack in a mockup drawn with it. The phones and tablets driven by a finger, which came
-after, belong to the next page, Touch.
+after, belong to the next page, [Touch](touch.md).
 
 ## Words used on this page
 

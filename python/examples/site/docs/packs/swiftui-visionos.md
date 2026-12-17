@@ -3,6 +3,9 @@
 The `swiftui` pack draws Apple Vision Pro apps as **visionOS 26** shows them: a window of glass standing in the room, with
 its tab bar and toolbar as ornaments at its edges.
 
+How Apple Vision Pro is used with the eyes and hands is told on the History page
+[Touch](../history/touch.md#apple-vision-pro-and-visionos).
+
 The pack's five platforms share one import, `import SwiftUI`. Choose Apple Vision Pro with
 `platform="visionos"` on the [fence](../installation.md#fence-attributes), or with its device, `device="vision"`. The other platforms have
 pages of their own: [iOS and iPadOS](swiftui.md), [macOS](swiftui-macos.md), [watchOS](swiftui-watchos.md) and [tvOS](swiftui-tvos.md). Every element and variant offered for visionOS is on the

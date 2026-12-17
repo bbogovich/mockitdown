@@ -9,6 +9,9 @@ rounded sections, a large-title navigation bar whose buttons sit in glass capsul
 tab bar, 51 × 31 green switches, capsule segmented controls and sliders, the iOS alert and action
 sheet, sheets with a grabber and glass context menus.
 
+How the iPhone brought multi-touch to phones, the App Store and the iPad, and how iOS turned flat and then to Liquid
+Glass, is told on the History page [Touch](../history/touch.md#the-iphone-and-multi-touch).
+
 The pack's five platforms share one import, `import SwiftUI` ([how a pack is selected](../tour.md#choosing-a-pack)).
 The iPhone is what a [fence](../installation.md#fence-attributes) draws when it names nothing else (`platform="ios"` or `device="phone"`); `device="tablet"` is
 the iPad, with a floating sidebar and a top tab bar. Every element and variant offered for iOS and iPadOS is on the

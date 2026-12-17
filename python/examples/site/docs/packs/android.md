@@ -10,6 +10,9 @@ tonal elevation. Phones get the Android status bar and gesture handle; tablets t
 import Compose      // or: import Android, import JetpackCompose, import Material3
 ```
 
+How Android began, and how its look went from Holo to Material Design and Material You, is told on the History page
+[Touch](../history/touch.md#android).
+
 Elements use the Compose Material 3 names — `Scaffold`, `TopAppBar` / `CenterAlignedTopAppBar` /
 `MediumTopAppBar` / `LargeTopAppBar`, `BottomAppBar`, `NavigationBar` + `NavigationBarItem`,
 `NavigationRail` + `NavigationRailItem`, `ModalNavigationDrawer` / `NavigationDrawerItem`, `Card` /
