@@ -42,7 +42,13 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
 
-## Not started (14)
+## Partly implemented (1)
+
+| Requirement | Title | Implemented | Specification | Date | Issue |
+|---|---|---|---|---|---|
+| R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-16 | #223 |
+
+## Not started (13)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -57,7 +63,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-004 | Element definitions | — | 0.26.13 |  |  |
 | R-PACK-005 | Pack selection | — | 0.26.7 |  |  |
 | R-PACK-006 | Design tokens | — | 0.26.7 |  |  |
-| R-PACK-049 | History section of the example site | — | 0.27.0 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
@@ -123,7 +128,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-008 | Shipped packs | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-009 | The core vocabulary | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
-| R-PACK-012 | Pack reference gallery and site sections | 0.27.0 | 0.27.0 | 2026-12-16 | #222 |
+| R-PACK-012 | Pack reference gallery and site sections | 0.27.0 | 0.27.0 | 2026-12-16 | #223 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 | R-PACK-014 | SwiftUI control styles | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-015 | SwiftUI presentations and navigation | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
@@ -185,7 +190,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-WEB-001 | TypeScript package and core | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-WEB-002 | The mockitdown-mockup element | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-WEB-003 | Development server | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
-| R-WEB-004 | Pack gallery test page | 0.26.19 | 0.26.19 | 2026-12-16 | #211 |
+| R-WEB-004 | Pack gallery test page | 0.27.5 | 0.27.5 | 2026-12-16 | #223 |
 | R-WEB-005 | Web test suites | 0.26.27 | 0.26.27 | 2026-12-16 | #220 |
 | R-WEB-006 | Gallery home page | 0.26.28 | 0.26.28 | 2026-12-16 | #221 |
 | R-WEB-007 | TypeScript release builds on GitHub | 0.23.3 | 0.23.3 | 2026-12-14 | #63 |

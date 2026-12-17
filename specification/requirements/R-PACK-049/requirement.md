@@ -2,12 +2,12 @@
 id: R-PACK-049
 title: History section of the example site
 status: active
-version: 0.27.0
-rev: 0
+version: 0.27.5
+rev: 1
 page: PACK.1
 slot: reqs
 order: 999
-hash: bab4791a439e
+hash: 58608eab1d19
 source: [SRC-33]
 realizes: [F-23]
 requires: [R-PACK-012]

@@ -2,9 +2,9 @@
 requirement: R-WEB-004
 title: Pack gallery test page
 status: implemented
-version: 0.26.19
+version: 0.27.5
 date: 2026-12-16
-issue: 211
+issue: 223
 ---
 
 # R-WEB-004 — Pack gallery test page
@@ -13,6 +13,7 @@ issue: 211
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.27.5 | 2026-12-16 | implemented | #223 | TC-9 step 5: published.spec.mjs reads the eight tabs, History linking /demos/history/ | [Build and publish](../narrative/build-publish.md), [Testing](../narrative/testing.md) |
 | 0.26.19 | 2026-12-16 | implemented | #211 | C9 and C22: an example and its source carry the device examplesOn gives on the platform, tablet for the desktop layouts on SwiftUI for iOS and iPadOS (pages/snippet.js); IT-25, IT-42, IT-103 (#211) | [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |
 | 0.26.15 | 2026-12-15 | implemented | #195 | C16: the facts of an entry name the platform's own version (pages/packs.js) (#195) | [The pack gallery](../narrative/architecture/gallery.md) |
 | 0.26.14 | 2026-12-15 | implemented | #194 | Entries in place of packs: buildNav() from the groups' entries, elements, variants, facts, examples and snippet of the selected platform, platform in the address; the every-pack tests run per entry (#194) | [The pack gallery](../narrative/architecture/gallery.md), [Testing](../narrative/testing.md) |

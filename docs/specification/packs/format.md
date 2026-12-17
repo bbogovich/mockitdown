@@ -1,6 +1,6 @@
 ---
 title: "Pack format"
-spec_version: 0.27.4
+spec_version: 0.27.5
 status: draft
 updated: 2026-12-16
 page_id: PACK.1
@@ -1547,9 +1547,10 @@ not the truth of a fact; that rests on the sources, which a script can fetch aga
 **R-PACK-049.TC-1 — Pages, timeline and links of the History**
 
 1. Python test (`test_history.py`): the example site's menu has a History tab after Gallery whose entries are the
-   nine pages of C1 in that order, and each file exists.
-2. The timeline table of `history/index.md` names every shipped, non-hidden pack outside the Web group, with a year,
-   a link to an existing section of an era page and a link to the pack page.
+   pages of C1 written so far, in that order, and no other page is in `docs/history/`; once all nine exist, all nine.
+2. The timeline table of `history/index.md` names every shipped, non-hidden pack outside the
+   Core, Wireframe and Web groups (`base` and `sketch` imitate no system) once, with a year, a link to an existing
+   section of its era page once that page is written, and a link to the pack page.
 3. Every era section about a system with a pack contains a `mockitdown` block in that pack and a link to the pack page.
 4. `interaction.md` and `visual-design.md` each contain at least one group of four or more blocks in different packs
    side by side.
@@ -1780,10 +1781,11 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.27.5 | 2026-12-16 | as built (#223): the header tabs are eight, History after Gallery on both sites; the History's checks cover the pages written so far, the timeline leaves out the Core and Wireframe packs, which imitate no system, and links an era section once its page exists |
 | 0.27.4 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |
 | 0.27.3 | 2026-12-16 | as built (#217): names and values on a chart's colours read in every pack, light and dark, tinted or not, in the design system's pairing or white or black; android's third text colour reads on every surface, light and dark |
 | 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
-| 0.27.0 | 2026-12-16 | New R-PACK-049: History section of the example site; define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
+| 0.27.0 | 2026-12-16 | define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
 | 0.26.27 | 2026-12-16 | as built (#220): three key figures in a phone's row are drawn smaller in every pack, and the tests over every pack use a Linux reader's letters |
 | 0.26.26 | 2026-12-16 | audit #218: as built — swiftui's six systems and later examples (R-PACK-008.C1, C39), the markup contract and partials (R-PACK-007.C1-C3), designer choice written <pack>/<platform> (R-PACK-047.C9), swiftui-mac-controls and role families watch and windows (A-PACK-2, A-REND-1); R-PACK-008 move recorded as not safe |
 | 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
@@ -1878,7 +1880,8 @@ have `fs-<style>` (size) and `fw-<style>` (weight) tokens.
 | 0.4.0 | 2026-11-24 | Ships the antd, tailwind, carbon and primer packs and the nls, win1, nextstep, win95 and aqua retro packs; retro pages in chronological order; Ships the avalonia pack (Avalonia UI 11, Fluent theme) |
 | 0.3.0 | 2026-11-24 | Ships the Android, GTK, Qt and KDE Plasma packs, ten retro packs and three hidden easter-egg packs |
 | 0.2.0 | 2026-11-24 | Page created |
-| 0.27.0 | 2026-12-16 | New R-PACK-049: History section of the example site; define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
+| 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
+| 0.27.0 | 2026-12-16 | define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
 | 0.26.27 | 2026-12-16 | as built (#220): three key figures in a phone's row are drawn smaller in every pack, and the tests over every pack use a Linux reader's letters |
 | 0.26.26 | 2026-12-16 | audit #218: as built — swiftui's six systems and later examples (R-PACK-008.C1, C39), the markup contract and partials (R-PACK-007.C1-C3), designer choice written <pack>/<platform> (R-PACK-047.C9), swiftui-mac-controls and role families watch and windows (A-PACK-2, A-REND-1); R-PACK-008 move recorded as not safe |
 | 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |

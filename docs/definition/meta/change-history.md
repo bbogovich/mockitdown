@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.26.2 | 2026-12-16 | `FEAT.2`, `FEAT.3` | As built (#223): eight header tabs with History after Gallery (F-14.C5, F-22.AC1) |
 | 0.26.1 | 2026-12-16 | `FEAT.1` | As built (#222): F-3 lists the eight pack groups, Retro Mobile among them (F-3.C4, C14) |
 | 0.26.0 | 2026-12-16 | `FEAT.1`, `FEAT.2` | Pack group order and Retro Mobile (F-14, F-3); History of graphical user interfaces (F-23), from SRC-33 |
 | 0.25.2 | 2026-12-16 | `FEAT.1`, `FEAT.2`, `FEAT.3` | definition audit #218 |

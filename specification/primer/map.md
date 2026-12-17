@@ -197,7 +197,7 @@ R-PACK-045 | requirements | active | 0.27.4 r3 | PACK.5 | Mantine pack
 R-PACK-046 | requirements | active | 0.25.28 r2 | PACK.5 | Flutter pack
 R-PACK-047 | requirements | active | 0.26.26 r7 | PACK.5 | Platforms of a pack
 R-PACK-048 | requirements | active | 0.27.1 r5 | PACK.5 | SwiftUI by platform
-R-PACK-049 | requirements | active | 0.27.0 r0 | PACK.1 | History section of the example site
+R-PACK-049 | requirements | active | 0.27.5 r1 | PACK.1 | History section of the example site
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup
@@ -234,7 +234,7 @@ R-TOOL-015 | requirements | active | 0.26.21 r3 | WEB.5 | New mockups from templ
 R-WEB-001 | requirements | active | 0.26.18 r12 | WEB.1 | TypeScript package and core
 R-WEB-002 | requirements | active | 0.26.18 r13 | WEB.1 | The mockitdown-mockup element
 R-WEB-003 | requirements | active | 0.26.18 r9 | WEB.2 | Development server
-R-WEB-004 | requirements | active | 0.26.19 r24 | WEB.2 | Pack gallery test page
+R-WEB-004 | requirements | active | 0.27.5 r25 | WEB.2 | Pack gallery test page
 R-WEB-005 | requirements | active | 0.26.27 r13 | WEB.2 | Web test suites
 R-WEB-006 | requirements | active | 0.26.28 r3 | WEB.2 | Gallery home page
 R-WEB-007 | requirements | active | 0.23.3 r4 | WEB.1 | TypeScript release builds on GitHub

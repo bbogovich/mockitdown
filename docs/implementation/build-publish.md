@@ -159,14 +159,16 @@ The specification's catalogue page (pack table and each pack's element list, `sp
 
 ## Header tabs
 
-Both sites enable `navigation.tabs` and list the same seven sections in the same order — User guide,
-Designer, Gallery, Definition, Specification, Implementation, Reference (R-PACK-012.C6). Each site's own
+Both sites enable `navigation.tabs` and list the same eight sections in the same order — User guide,
+Designer, Gallery, History, Definition, Specification, Implementation, Reference (R-PACK-012.C6). Each site's own
 sections are nav sections (with their own sidebar); the other site's sections, Designer (the designer
 demo at `/designer/`) and Gallery (the pack gallery at `/gallery/`), built by neither site, are absolute
 links to their published URLs (`https://bbogovich.github.io/mockitdown/…`), so they leave a local
 preview. The Designer and Gallery entries are in `site.yml` (documentation) and
-`python/examples/site/mkdocs.yml` (example site), right after User guide, in that order;
-`python/tests/test_site_nav.py` checks the example site's seven tabs, Designer second with its published
+`python/examples/site/mkdocs.yml` (example site), right after User guide, in that order. History is a
+section of the example site (`docs/history/`, R-PACK-049); the documentation's `site.yml` links it at
+`https://bbogovich.github.io/mockitdown/demos/history/`, after Gallery.
+`python/tests/test_site_nav.py` checks the example site's eight tabs, Designer second with its published
 URL (R-PACK-012.TC-1).
 
 `navigation.tabs.sticky` keeps the tabs in the header while scrolling, and a small stylesheet
@@ -176,6 +178,27 @@ Web and Mobile in both the User guide and the Reference menus, in the order of `
 menus have an entry per platform of a pack with platforms, which adds the group "Watch, TV and headset" (R-PACK-047.C6,
 R-PACK-048.C7); the User guide's is written by hand, and `test_guide_groups` compares its groups and their order with the
 reference data.
+
+## The History section
+
+The History (F-23, R-PACK-049) is a section of the example site, `python/examples/site/docs/history/`, with a nav
+entry per written page under `History:` in `mkdocs.yml`, in the order of R-PACK-049.C1. `python/tools/history_pages.py`
+holds that order (`PAGES`: file and title of all nine pages), the six era titles the timeline's Era column uses
+(`ERAS`), the two compare pages, and the readers both checks share: footnote references and definitions, headings with
+the anchors Python-Markdown's `toc` gives them, and a page's section by anchor. A page added later needs its file, its
+nav entry and, on the overview, the link in *How it is organised* and the era links of its timeline rows; nothing in
+the tools or tests changes.
+
+Citations are footnotes (Python-Markdown's `footnotes`, enabled in `mkdocs.yml`): each definition names the source,
+its publisher and date, the fact it supports, the URL and `(checked YYYY-MM-DD)`. The extension places its list at the
+end of the page, which is under the page's last heading, *Sources*, so the rendered list sits there (R-PACK-049.C5)
+without a placeholder. The compare pages put mockups side by side in `<div class="history-compare" markdown>`, a grid
+in `assets/site.css`.
+
+`python tools/check_history_links.py [page …]` (from `python/`; default every written page) asks each source URL
+with HEAD, then GET, under a generic User-Agent, and prints `{"checked": n, "failed": [...]}`; exit 1 when one
+failed, 2 for an unknown page. It is run by hand when a page is written or changed (R-PACK-049.TC-2 step 3), never
+in CI, since outside servers come and go.
 
 ## GitHub Pages
 
@@ -217,8 +240,8 @@ same copy as the gallery's) writes the same layout under `/designer/` — `pages
 **Before upload** (C31, R-WEB-004.TC-9; R-WEB-008.C10, TC-3) the step *Test the published site* installs Playwright's
 Chromium, serves `public/` with `python -m http.server 8174` and runs
 `GALLERY_URL=http://127.0.0.1:8174/gallery/ npx playwright test -c playwright.published.config.mjs`
-(`typescript/tests/browser/published.spec.mjs`, IT-26): the gallery, the seven header tabs of both
-sites and `/designer/` — the demo reaching `window.designerDemo === "ready"` and `rendered`, the
+(`typescript/tests/browser/published.spec.mjs`, IT-26): the gallery, the eight header tabs of both
+sites (History linking `/demos/history/`) and `/designer/` — the demo reaching `window.designerDemo === "ready"` and `rendered`, the
 sample's four mockups, no error diagnostic on the active mockup, its Help link opening
 `designer-help.html` with its command table and every image loaded, no failed request, none outside
 `/designer/`. A failure fails the build job, so nothing is
@@ -336,3 +359,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.205 | 2026-12-16 | Audit: the build-and-run steps followed in a fresh clone (Python 3.14, 1660 tests, 3 skipped without `ZENSICAL`; `npm test` 3335 unit and 525 browser tests passed; example site built; the published-site check passes against a Node static server, not against `python3 -m http.server`); `icons/LICENSE.md` in the package data, `gen_role_catalogue.py --check`, `gen_catalogue.py` |
 | 0.3.206 | 2026-12-16 | The local published-site check passes on macOS (a longer connection queue for `http.server`); the action versions of the four workflows, all on Node 24 (#219) |
 | 0.3.208 | 2026-12-16 | The version's one source, `pyproject.toml`, and how `__version__` reads it (R-REPO-003.C11, #221) |
+| 0.3.212 | 2026-12-16 | Header tabs: History after Gallery on both sites; the History section, `history_pages.py` and the link script (R-PACK-049, #223) |

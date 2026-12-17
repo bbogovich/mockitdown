@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.27.5 | 2026-12-16 | `PACK.1`, `WEB.2` | As built (#223): the History tab in the published-site check (R-WEB-004.TC-9); the History's test covers the pages written so far and leaves the Core and Wireframe packs out of the timeline (R-PACK-049.TC-1) |
 | 0.27.4 | 2026-12-16 | `PACK.1`, `PACK.5` | As built (#222): the four handheld packs stand in the Retro Mobile group, after Retro, with their years in the menus (R-PACK-026 to R-PACK-029); the Web packs stand where their names put them (R-PACK-008.C43, R-PACK-034, R-PACK-035); the TC steps naming a group's neighbours follow (R-PACK-042, R-PACK-044, R-PACK-045) |
 | 0.27.3 | 2026-12-16 | `PACK.1`, `REND.2` | As built (#217): text on a chart's colours reads in every pack, light and dark, tinted or not (R-REND-012.C12, TC-6); android's third text colour reads on every surface, light and dark (R-PACK-008.C44) |
 | 0.27.2 | 2026-12-16 | `REND.2` | As built (#216): the conformance case of a CommandMenu's shortcuts renamed swiftui-mac-menu-keys (R-DEV-009.TC-1) |
