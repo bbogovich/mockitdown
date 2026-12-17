@@ -156,7 +156,7 @@ R-PACK-004 | requirements | active | 0.26.13 r4 | PACK.1 | Element definitions
 R-PACK-005 | requirements | active | 0.26.7 r2 | PACK.1 | Pack selection
 R-PACK-006 | requirements | active | 0.26.7 r2 | PACK.1 | Design tokens
 R-PACK-007 | requirements | active | 0.26.26 r4 | PACK.1 | Pack stylesheet rules
-R-PACK-008 | requirements | active | 0.26.27 r62 | PACK.1 | Shipped packs
+R-PACK-008 | requirements | active | 0.27.3 r63 | PACK.1 | Shipped packs
 R-PACK-009 | requirements | active | 0.27.1 r5 | PACK.1 | The core vocabulary
 R-PACK-010 | requirements | active | 0.12.13 r2 | PACK.1 | Hidden packs
 R-PACK-011 | requirements | active | 0.26.7 r2 | PACK.1 | Argument aliases
@@ -209,7 +209,7 @@ R-REND-008 | requirements | active | 0.12.10 r2 | REND.1 | Unknown elements and 
 R-REND-009 | requirements | active | 0.26.7 r2 | REND.1 | Presentations and navigation composition
 R-REND-010 | requirements | active | 0.26.7 r1 | REND.1 | Elements table and source disclosure
 R-REND-011 | requirements | active | 0.12.10 r1 | REND.2 | Non-standard component roles
-R-REND-012 | requirements | active | 0.26.25 r6 | REND.2 | Charts
+R-REND-012 | requirements | active | 0.27.3 r7 | REND.2 | Charts
 R-REND-013 | requirements | active | 0.15.2 r4 | REND.1 | Rows without overlap
 R-REND-014 | requirements | active | 0.25.22 r6 | REND.1 | Shape framing
 R-REPO-001 | requirements | active | 0.26.7 r4 | REPO.1 | Repository layout

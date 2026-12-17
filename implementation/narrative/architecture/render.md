@@ -281,6 +281,25 @@ The svg names its logical height, `style="--mkd-plot-h:200"`, and `base`'s `pack
 (`max-height`, C5): a wider card keeps the plot in its middle and the labels near their own size. Not for a sparkline,
 nor for a chart with an inline height, which fills that height.
 
+Text on a chart's colours (C12, #217): a pie's or donut's share and a treemap's name and value carry the class
+`mkd-chart__label--on`, a heatmap's value `mkd-chart__label--cell`, and each names the colour under it inline as
+`--mkd-series` (`_on` / `on`; for a cell, its `color-mix` with `--mkd-cell-ground` in place of `--mkd-surface-2`).
+`base`'s `pack.css` gives them their colour, in two custom properties computed with CSS relative colours inside
+`@supports (color: color(from red xyz-d65 x y z))`:
+
+| Property or hook | What it is |
+|---|---|
+| `--mkd-fill-flat` | the fill as seen: `--mkd-fill-seen` if the pack sets it, else `--mkd-series`, laid over the grey `--mkd-ground-v` (0 to 1) in sRGB by its own alpha, then opaque |
+| `--mkd-on-fill` | white where that colour's luminance `y` is below 0.1791, black from there (`clamp(0, (0.1791 - y) * 1e9, 1)` for each of x, y, z), at least 4.58:1 either way |
+| `--mkd-on-chart` | the design system's colour for text on its chart colours (`chakra`, `ionic`, `mantine`, `fluent-web` in `pack.json`; `lcars`; the own palettes' `--mkd-tile-fg`); used for areas before `--mkd-on-fill`, but not for a heatmap's cells, nor for the first series of a tinted chart (`[style*="--mkd-chart-1:"]`), which take `--mkd-on-fill` |
+| `--mkd-fill-seen` | set by a pack whose slices are see-through or hatched: `phosphor` (14 %), `hologram` (30 %), `nls` (12 %) and `sketch` (60 %) over their surface, `visi-on`'s hatching as its paper |
+| `--mkd-cell-ground` | the opaque colour an empty heatmap cell shows, where `--mkd-surface-2` is see-through: `nls`'s surface; visionOS's glass, 6 % white over `--mkd-vision-ground` (`swiftui-vision-tv.css`) |
+| `--mkd-ground-v` | the grey behind `nls`'s see-through brown and grey tokens (`pack.json`, 0.1 light, 0.025 dark) |
+
+A browser without relative colours keeps `--mkd-on-chart`, else white. `android`'s per-series `on-chart-n` rules
+(packs-systems) still take precedence on untinted areas. Rules of the packs that set `fill` on `.mkd-chart__label--on`
+(`chakra`, `ionic`, `mantine`, `fluent-web`, `newton`, `palm`, `phosphor`, `hologram`) were removed in favour of these hooks.
+
 A scatter built from `PointMark`s whose `x` values are all numbers places each point at its `x` (as `points:` would), not at its index, and writes no labels (C20 of R-PACK-014, #216; `content.py` / `content.ts`).
 
 ## SwiftUI control markup — `r_select`, `r_datepicker`, `r_progress`, `r_toolbar`, `r_list` (R-PACK-014)
@@ -430,3 +449,4 @@ rounds gives back the byte. Until #162 the levels were written to four decimals 
 | 0.3.202 | 2026-12-16 | The date style `monthAndClock`: `__month`, `__clock`, `__hour`, `__period` (R-PACK-048.C18, #215) |
 | 0.3.204 | 2026-12-16 | A scatter chart's labels under its points; `--mkd-well` of a labelled row (R-REND-012.C11, R-PACK-014.C18) (#213) |
 | 0.3.209 | 2026-12-16 | A scatter of `PointMark`s by its numeric `x`; a `Color` view from its components; a menu item's `.keyboardShortcut` as glyphs (R-PACK-014.C20, R-REND-004.C6, R-DEV-009, #216) |
+| 0.3.210 | 2026-12-16 | Names and values on a chart's colours in the pairing or white or black, as seen; the packs' hooks (R-REND-012.C12, #217) |

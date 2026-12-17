@@ -1,6 +1,6 @@
 ---
 title: "Appearance and devices"
-spec_version: 0.27.2
+spec_version: 0.27.3
 status: draft
 updated: 2026-12-16
 page_id: REND.2
@@ -788,6 +788,16 @@ As built, a chart with no data draws the axes of a cartesian chart (bar, line, a
 **Labels under points (#213).** A `PointMark` with a category for its `x`, the usual SwiftUI source, had its names dropped and showed 0, 1, 2
 (C11).
 
+**Text on a chart's colours (#217).** The shares of a pie, a treemap's names and a heatmap's values were drawn in white,
+or in the default text colour, whatever they stood on: below 3:1 on most packs' lighter series, on a heatmap's strong
+cells and on a light tint (C12). Where a design system names a colour for text on its chart colours (Chakra, Ionic,
+Mantine, Fluent, the pairs `android` takes from Material for its six series, LCARS's ink, the own palettes' tile text) it is kept; elsewhere the stylesheet
+works the colour out from the fill itself, with CSS relative colours: the fill is laid over the ground behind it when it
+is see-through, and its luminance picks white below 0.1791 and black above, the point where both read equally, so the
+choice is at least 4.58:1. A browser without relative colours keeps white. A pack whose fills let something through
+names it (`--mkd-fill-seen`, `--mkd-cell-ground`, `--mkd-ground-v`); a heatmap's cell in visionOS shows the glass over the
+room, so its value is judged on that.
+
 **R-REND-012.TC-3 — Every kind draws marks from values**
 
 Python and TypeScript render tests: for every kind of C1, `values: [3, 5, 2, 6, 4]` yields an SVG with at least one mark (`circle`, `rect`, `path`, `polygon` or `polyline` besides grid lines, axes and the gauge track); a chart with no data emits the `chart` warning (a gauge without a value does not); a bubble four times the size of another has twice its radius; the conformance cases `chart-bubble-series` and `chart-heatmap-series` cover `series:` (C8), and `chart-scatter-labels` the labels under the points, against the numbers of a chart of `points:` (C11).
@@ -804,6 +814,14 @@ Recorded by the audit of 2026-12-15 (#199) from the tests the repository already
 
 Automated by the conformance case `chart-series-colours` (both variants) and by `python/tests/test_clause_gaps.py` `ConformanceClauseTests.test_series_colours_cycle_through_six_and_a_tint_sets_the_first`: seven series use `--mkd-chart-1` to `--mkd-chart-6` and the seventh returns to the first; `.tint(.red)` sets `--mkd-chart-1` on the chart.
 
+**R-REND-012.TC-6 — Text on a chart's colours**
+
+`typescript/tests/browser/chart-labels.spec.mjs`, in every pack, the hidden ones too, light and dark: a `Heatmap` with
+`showValues`, a `PieChart`, a `DonutChart` and a `Treemap`, untinted and with each of fifteen tints (the thirteen named
+colours, white and black), draw no diagnostic and at least 192 texts on a chart's colours, and none of them is
+below 4.5:1 against the colour beneath it as the browser draws it (`contrast-helpers.mjs`, which composes see-through
+fills over the ground behind them, the glass over the room in visionOS, and leaves hatching out as a picture).
+
 **Realizes.** F-8
 
 | | Statement |
@@ -819,6 +837,7 @@ Automated by the conformance case `chart-series-colours` (both variants) and by 
 | C9 | A gauge chart without `value:` MUST draw its minimum and MUST NOT be treated as a chart with no data; a pie, donut or treemap whose values are all zero or negative has no usable data. |
 | C10 | A bubble's area MUST be proportional to its size (the third element of a point, or the value under C6). |
 | C11 | A scatter or bubble chart of `values:` or `series:` (C6, C8) with `labels:` MUST write the labels under the points' places on the horizontal axis, at most eight evenly spaced ones, in place of the index numbers; one of `points:` keeps the numbers of its own horizontal values. |
+| C12 | A name or value written on a chart's colour (a pie's or donut's share, a treemap's name and value, a heatmap's value under `showValues`) MUST be drawn at 4.5:1 or more on that colour as the reader sees it, light and dark, tinted or not: in the colour the pack's design system pairs with its chart colours, where it has one, and otherwise in white or black, whichever reads better; a see-through colour MUST be judged over the ground behind it, and a tint MUST take white or black. The colours of the slices, tiles and cells MUST stay the pack's. |
 | V1 | `BarChart(values: [1, 2], labels: ["a", "b"])` renders an SVG with two bars and the labels a and b. |
 | V2 | `PieChart(values: [3, 1])` renders two slices whose angles are 270° and 90°. |
 
@@ -826,6 +845,7 @@ Automated by the conformance case `chart-series-colours` (both variants) and by 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.27.3 | 2026-12-16 | as built (#217): names and values on a chart's colours read in every pack, light and dark, tinted or not, in the design system's pairing or white or black; android's third text colour reads on every surface, light and dark |
 | 0.27.2 | 2026-12-16 | as built (#216): the conformance case of a CommandMenu's shortcuts is named swiftui-mac-menu-keys, as a case naming a platform must be |
 | 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
 | 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
@@ -863,6 +883,7 @@ Automated by the conformance case `chart-series-colours` (both variants) and by 
 | 0.7.0 | 2026-11-25 | SRC-9: scatter, bubble, heatmap and candlestick derive marks from values; no silent empty chart |
 | 0.2.1 | 2026-11-24 | As built: the implementation now matches the clauses; known-deviation note removed |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.27.2 | 2026-12-16 | as built (#216): the conformance case of a CommandMenu's shortcuts is named swiftui-mac-menu-keys, as a case naming a platform must be |
 | 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
 | 0.26.25 | 2026-12-16 | as built (#213): the circular activity indicator, a colour picker's chosen colour, points without a line and with their labels, an alert's text fields, the stepper of catalyst's Mac idiom, the badge of a picture button in riscos |
 | 0.26.23 | 2026-12-16 | as built (#215): the rest of the Mac's controls, boxes and labels: grouped ground, GroupBox label, month with clock, labels beside controls, gauges, progress, small parts |

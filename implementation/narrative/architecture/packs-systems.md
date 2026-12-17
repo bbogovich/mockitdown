@@ -99,13 +99,13 @@ In `pack.css` and `pack.json` of `android`, inherited by `flutter`:
 
 | Part | How |
 |---|---|
-| Tokens, light | `fg-3` `#67626c` and `color-green` `#137333`, at AA on every surface up to `surface-container-highest` and on `surface-variant` |
+| Tokens | `fg-3` `#615c66` light and `#b7b3bd` dark (`#b8b3bd` in `flutter`'s dark), at AA on `bg` and every `surface…` token of its appearance (#217); `color-green` `#137333` in light, at AA on every light surface |
 | A filled button with a colour of its own | matched by its inline `--mkd-current:var(--mkd-…)`, so a literal (`.white`, a hex value) never matches; clear ground and an `outline` line. Not when disabled, with a `background` or named `Cupertino…` |
 | An alert's destructive button | the error text colour is for text, outlined and `primary` / `secondary` buttons; a filled or tonal one keeps the text colour of its ground |
 | A sheet's content | 24 points of side padding on `.mkd-dialog__body` and on a stack in `.mkd-presented` without padding of its own; list rows, lists, forms, dividers, tabs, accordions and a scroll of rows take it back with a margin of -24, also inside one nested stack. Padding, not margins, so that a full-width button keeps its width |
 | Text in a named colour | the tokens `ink-<hue>`, one for each of the thirteen `color-<hue>`. One rule matches the inline `--mkd-current:var(--mkd-color-…)` and sets that element's own `color` to `--mkd-ink`; thirteen rules pick the token. `--mkd-color-*` is not remapped (as `ionic` does), so a fill inside the element keeps its hue |
 | Left out of that rule | shapes, `.mkd-symbol` and icon-only buttons (Gmail's yellow star), ratings, `Cupertino…` elements, a `HomeScreen`, and elements on or in an inline `background` other than a surface, container or soft colour |
-| A chart's names and shares | `.mkd-chart__label--on` after a shape of series n takes `on-chart-n`: Material's `on-primary` and its like where there is one, else black or white. A chart with `.tint(…)` is not matched and keeps white |
+| A chart's names and shares | `.mkd-chart__label--on` after a shape of series n takes `on-chart-n`: Material's `on-primary` and its like where there is one, else black or white. A chart with `.tint(…)` takes `base`'s white or black on its first series (render, C12 of R-REND-012) |
 | `Callout` | `on-callout`, `on-surface`'s light value in both appearances, since the fill is the core's one orange |
 | `AppIcon`, `AtAGlance`, `CarouselItem` | white with a shadow only inside `HomeScreen`, or in an item with a picture or an inline background; a filled button, badge, tag, chip, card or avatar there keeps its own colour |
 | A disabled button | 38 % of `on-surface`, over an inline colour and a destructive role |
@@ -226,3 +226,4 @@ Tests: IT-75, IT-78.
 |---|---|---|
 | 0.3.205 | 2026-12-16 | Split from [Packs](packs.md) by audit: its sections kept as they were; the history of their changes is in the revision history of that page |
 | 0.3.207 | 2026-12-16 | Three key figures in a phone's row, `data-columns` on a grid, `win31`'s figures and `mantine`'s steps on a phone (R-PACK-008.C49, #220) |
+| 0.3.210 | 2026-12-16 | `fg-3` at AA on every surface, light and dark, in `android` and `flutter`; a tinted chart's labels from `base` (R-PACK-008.C44, #217) |

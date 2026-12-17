@@ -2,15 +2,15 @@
 id: R-REND-012
 title: Charts
 status: active
-version: 0.26.25
-rev: 6
+version: 0.27.3
+rev: 7
 page: REND.2
 slot: reqs
 order: 999
 source: [SRC-4, SRC-9]
 realizes: [F-8]
 reverse_engineered: true
-hash: 9b617ff9b636
+hash: 2774ca18130b
 ---
 
 C1: The chart role MUST render inline SVG for the kinds bar (vertical, `horizontal`, grouped for several series, `stacked`), histogram, line, area (`stacked`), combo (bars with the last series as a line), sparkline, pie, donut, scatter, bubble, radar, heatmap, funnel, treemap, gauge and candlestick, selected by `kind:` or by the base elements BarChart, LineChart, AreaChart, PieChart, DonutChart, ScatterChart, BubbleChart, RadarChart, Heatmap, FunnelChart, Treemap, GaugeChart, CandlestickChart, Histogram, ComboChart and Sparkline.
@@ -24,5 +24,6 @@ C8: Given `series:` instead of `values:`, a scatter or bubble chart MUST plot ea
 C9: A gauge chart without `value:` MUST draw its minimum and MUST NOT be treated as a chart with no data; a pie, donut or treemap whose values are all zero or negative has no usable data.
 C10: A bubble's area MUST be proportional to its size (the third element of a point, or the value under C6).
 C11: A scatter or bubble chart of `values:` or `series:` (C6, C8) with `labels:` MUST write the labels under the points' places on the horizontal axis, at most eight evenly spaced ones, in place of the index numbers; one of `points:` keeps the numbers of its own horizontal values.
+C12: A name or value written on a chart's colour (a pie's or donut's share, a treemap's name and value, a heatmap's value under `showValues`) MUST be drawn at 4.5:1 or more on that colour as the reader sees it, light and dark, tinted or not: in the colour the pack's design system pairs with its chart colours, where it has one, and otherwise in white or black, whichever reads better; a see-through colour MUST be judged over the ground behind it, and a tint MUST take white or black. The colours of the slices, tiles and cells MUST stay the pack's.
 V1: `BarChart(values: [1, 2], labels: ["a", "b"])` renders an SVG with two bars and the labels a and b.
 V2: `PieChart(values: [3, 1])` renders two slices whose angles are 270° and 90°.

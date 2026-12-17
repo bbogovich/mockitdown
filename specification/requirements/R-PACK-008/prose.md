@@ -170,6 +170,11 @@ stays, since it is what a reader recognises. Flutter's Cupertino widgets imitate
 they are kept as iOS draws them. In light, the clock and the date of `android-desktop` are white on a pale wallpaper, as in
 the screenshots of Android 16, with a shadow; they are the one text of the examples that is below AA.
 
+The third text colour (`.tertiary`, a hint, a date under a title) was near Material's outline colour, which is made for
+lines (in dark it was that colour): 4.24:1 on the dimmest light surface and 2.95 to 3.9:1 on the higher dark containers
+(#217). It is drawn a step further from the surfaces, `#615c66` in light and `#b7b3bd` in dark (`#b8b3bd` in `flutter`),
+at least 4.5:1 on all of them; the outline colour itself is unchanged.
+
 **The shared examples (C45).** Every pack draws these six, so they are put right in the base pack and in the examples
 themselves. A plot is drawn in one logical size and scaled, text included, so a wide card made its labels huge; 1.3 is
 as far as they still look like labels. Half an hour is too low for two lines. Three columns do not fit a phone, whose

@@ -124,7 +124,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
-| R-PACK-008 | Shipped packs | 0.26.27 | 0.26.27 | 2026-12-16 | #220 |
+| R-PACK-008 | Shipped packs | 0.27.3 | 0.27.3 | 2026-12-16 | #217 |
 | R-PACK-009 | The core vocabulary | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
@@ -163,7 +163,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-007 | Static, deterministic output | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-008 | Unknown elements and roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-011 | Non-standard component roles | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
-| R-REND-012 | Charts | 0.26.25 | 0.26.25 | 2026-12-16 | #213 |
+| R-REND-012 | Charts | 0.27.3 | 0.27.3 | 2026-12-16 | #217 |
 | R-REND-013 | Rows without overlap | 0.15.2 | 0.15.2 | 2026-11-28 | #102 |
 | R-REND-014 | Shape framing | 0.25.22 | 0.25.22 | 2026-12-15 | #180 |
 | R-REPO-002 | Shared assets are the single source | 0.23.12 | 0.23.12 | 2026-12-14 | #140 |

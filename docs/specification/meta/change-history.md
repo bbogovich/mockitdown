@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.27.3 | 2026-12-16 | `PACK.1`, `REND.2` | As built (#217): text on a chart's colours reads in every pack, light and dark, tinted or not (R-REND-012.C12, TC-6); android's third text colour reads on every surface, light and dark (R-PACK-008.C44) |
 | 0.27.2 | 2026-12-16 | `REND.2` | As built (#216): the conformance case of a CommandMenu's shortcuts renamed swiftui-mac-menu-keys (R-DEV-009.TC-1) |
 | 0.27.1 | 2026-12-16 | `PACK.1`, `PACK.5`, `REND.1`, `REND.2` | As built (#216): small faults of swiftui and catalyst on a Mac and elsewhere: page dots, a date picker style on a container, CommandMenu shortcuts, ControlGroup, Accordion, List selection, grouped-form rows, GroupBox button, UIColorWell, spinner, scatter points, Color by its parts, riscos text-button badges |
 | 0.27.0 | 2026-12-16 | `PACK.1` | Group order, Retro Mobile and the History tab (R-PACK-012); History section (R-PACK-049), from SRC-33 |

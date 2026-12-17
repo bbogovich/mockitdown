@@ -453,8 +453,8 @@ Automated, grown by each pack issue that builds a system's examples:
    messages in blue, the date under the status icon, and the message below the list. The test runs
    a second time in a Linux reader's wider letters (R-WEB-005.C7), with the same result (C10, C42).
 
-23. `android` (C44): `AndroidSystemTests.test_readable_text_colours`: the third text colour and green at 4.5:1 or more on
-   every light surface; `test_readable_inks`: in `android` and `flutter`, light and dark, the ink of each of the thirteen
+23. `android` (C44): `AndroidSystemTests.test_readable_text_colours`: green at 4.5:1 or more on every light surface, and
+   the third text colour on every surface, light and dark, in `android` and in `flutter` (#217); `test_readable_inks`: in `android` and `flutter`, light and dark, the ink of each of the thirteen
    named colours on every surface, the label colour on each of the six series, the text on the callout and the place
    labels on the map at 4.5:1 or more. `typescript/tests/browser/android.spec.mjs`, light and dark: every text of every
    gallery example and element sample at AA, text over a drawn wallpaper or a picture not measured (`flutter.spec.mjs` for `flutter`'s, but for the Cupertino texts R-PACK-046's
