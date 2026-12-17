@@ -40,7 +40,13 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
 
-## Not started (13)
+## Partly implemented (1)
+
+| Requirement | Title | Implemented | Specification | Date | Issue |
+|---|---|---|---|---|---|
+| R-PACK-008 | Shipped packs | 0.30.0 | 0.30.0 | 2026-12-17 | #239 |
+
+## Not started (15)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -55,6 +61,8 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-004 | Element definitions | — | 0.26.13 |  |  |
 | R-PACK-005 | Pack selection | — | 0.26.7 |  |  |
 | R-PACK-006 | Design tokens | — | 0.26.7 |  |  |
+| R-PACK-052 | Apple II DeskTop pack | — | 0.30.0 |  |  |
+| R-PACK-053 | QNX Photon pack | — | 0.30.0 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
@@ -117,10 +125,9 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
-| R-PACK-008 | Shipped packs | 0.28.0 | 0.28.0 | 2026-12-17 | #237 |
 | R-PACK-009 | The core vocabulary | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
-| R-PACK-012 | Pack reference gallery and site sections | 0.27.0 | 0.27.0 | 2026-12-16 | #227 |
+| R-PACK-012 | Pack reference gallery and site sections | 0.30.0 | 0.30.0 | 2026-12-17 | #239 |
 | R-PACK-013 | Element samples | 0.26.16 | 0.26.16 | 2026-12-15 | #196 |
 | R-PACK-014 | SwiftUI control styles | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-015 | SwiftUI presentations and navigation | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
@@ -133,7 +140,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-023 | GEOS pack | 0.26.22 | 0.26.22 | 2026-12-16 | #200 |
 | R-PACK-024 | RISC OS pack | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-025 | BeOS pack | 0.27.7 | 0.27.7 | 2026-12-16 | #227 |
-| R-PACK-026 | Apple Newton pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
+| R-PACK-026 | Apple Newton pack | 0.30.1 | 0.30.1 | 2026-12-17 | #239 |
 | R-PACK-027 | Palm OS pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-028 | Windows CE (Pocket PC) pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
 | R-PACK-029 | BlackBerry pack | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
@@ -155,6 +162,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-048 | SwiftUI by platform | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-17 | #231 |
 | R-PACK-050 | OPENSTEP pack | 0.29.2 | 0.29.2 | 2026-12-17 | #237 |
+| R-PACK-051 | Psion Series 3a pack | 0.30.1 | 0.30.1 | 2026-12-17 | #239 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |

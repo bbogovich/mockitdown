@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.30.0
+spec_version: 0.30.1
 status: draft
 updated: 2026-12-17
 page_id: PACK.5
@@ -883,7 +883,7 @@ New tests, written by the issue that builds the pack:
    bar; the `Slip` sample is a dialog with its title, `CloseBox()` renders `data-variant="close"`; the `Picker`
    sample is open with the chosen item selected; `Keyboard()` draws at least 40 keys among them q, p, a, l, z,
    m, return, shift, space and del; the stylesheet holds the parts of C3 to C7; the pack is placed
-   first in the Retro Mobile group (C1–C8).
+   in the Retro Mobile group right after `psion` (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
@@ -932,7 +932,7 @@ clause).
 
 | | Statement |
 |---|---|
-| C1 | The pack `newton` MUST imitate Newton OS 2.1 on the MessagePad 2000/2100 (1997), with `framework` naming it, `version` "Newton OS 2.1", and the import modules `Newton`, `NewtonOS` and `NewtonScript`, first in the Retro Mobile group (R-PACK-008.C9, R-PACK-012.C10). |
+| C1 | The pack `newton` MUST imitate Newton OS 2.1 on the MessagePad 2000/2100 (1997), with `framework` naming it, `version` "Newton OS 2.1", and the import modules `Newton`, `NewtonOS` and `NewtonScript`, in the Retro Mobile group after `psion` (R-PACK-008.C9, R-PACK-012.C10, R-PACK-051.C1). |
 | C2 | Its default device MUST be `phone` at 320 × 480 points showing the whole upright screen, chrome `none`, with the MessagePad's case drawn as an outline outside the screen (R-DEV-001.C4), so that the generator files it under Mobile; the devices `tablet`, `desktop` and `wide` MUST be the same screen on its side, 480 × 320 points, chrome `none`. |
 | C3 | Its light tokens MUST use the MessagePad's greyscale LCD: background and `paper` `#C8CCBE` (the grey-green screen), `ink` `#1A1A1A`, and the four greys between them `lcd-1` `#A5A89D`, `lcd-2` `#82857C`, `lcd-3` `#60615C` and `lcd-4` `#3D3E3B`; its dark tokens MUST show the backlit screen: `paper` `#1F3A33` (dark blue-green), `ink` `#D8EEE4` and the greys `#445E56`, `#69827A`, `#8EA69D` and `#B3CAC1`; the case (`case`) MUST be `#1A1A1A` in both; text MUST be set in the Newton system font (`Espy Sans` with sans-serif fallbacks), and `Ink` in a pen-like hand (`font-ink`). |
 | C4 | The screen (`MessagePad`) MUST end in the button bar (`ButtonBar`) along the bottom: the `ButtonBarItem`s Names, Dates, Extras, Undo, Find and Assist, each an icon above its name, then the keyboard button (`KeyboardButton`) and the clock (`ButtonBarClock`) at the right; an unpositioned application MUST fill the screen above it, and slips and the `Keyboard` MUST float over it with `.position(x:y:)`. |
@@ -2994,19 +2994,49 @@ Newton and Palm packs.
 reference and gallery, conformance, the group's order, the import module, the History's checks), TC-M1
 (visual comparison with screenshots of a Series 3a).
 
+**R-PACK-051.TC-1 — The Psion Series 3a pack, its screen and its place**
+
+1. Python test (`test_retro_psion.py`): the pack's `framework`, `version` "Psion Series 3a", the modules `Psion`,
+   `SIBO` and `EPOC16` and the label "Psion Series 3a (1993)"; `import Psion` selects `psion`; the pack stands first
+   in the Retro Mobile group, before `newton`.
+2. Every form of the device is the 480 × 160 screen at two points a pixel (960 × 320) with chrome `none`; the
+   stylesheet draws the key row of the eight application buttons below the screen, outside the device size.
+3. The light tokens are the screen's grey, black and the grey between; the dark tokens the same three swapped; the
+   period is greys only, the pack's own glyphs for the applications, files and the clock, other icons as words,
+   pictures dithered to the three greys (`dither-palette`); the case and the key row are drawn in the same greys.
+4. The System screen, the status window, the menus with their Psion-key shortcuts, the dialog with its lines and
+   key buttons and every other element declare a sample that renders without a diagnostic; the trademark notice is
+   declared and no logo is drawn.
+5. The three examples `psion-desktop`, `psion-running` and `psion-data` are shared patterns for `psion` only, with
+   chrome `none` and a title starting "Psion Series 3a: ", rendering without a diagnostic in light and dark; no shared
+   example omits `psion`; the Reference page, the gallery entry and the conformance case `psion-screen` are generated.
+6. The pack page states the screen, the key row, every token colour with its source and that the Series 3a had no
+   dark mode; the History's timeline row and its section on the handhelds page link to the pack page and back.
+7. Browser test (`retro-psion.spec.mjs`): in the gallery, the examples open on the 960 × 320 screen in light and dark
+   with the screen's grey and black, the key row below the screen, the System screen's columns and the status window
+   inside the screen, and every shared example renders in the pack without a diagnostic and with nothing past the
+   screen's right edge, also in wider letters (`shared-examples.spec.mjs`); `period.spec.mjs` audits the palette, the
+   icons and the period's own controls.
+
+**R-PACK-051.TC-M1 — The pack looks like a Psion Series 3a**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark, and with the wide letters of R-WEB-005.C7) beside screenshots of a Series 3a (GUIdebook's), and record any
+difference on the issue as a finding (fixed in the same issue, or a follow-up bug citing the clause).
+
 **Realizes.** F-3
 
 | | Statement |
 |---|---|
-| C1 | The pack `psion` MUST imitate the Psion Series 3a (SIBO hardware, the EPOC16 system), with `framework` naming it, `version` "Psion Series 3a", the import modules `Psion`, `SIBO` and `EPOC16`, and the menu label "Psion Series 3a (<year>)" with the year of the Series 3a's release confirmed at a primary source; it MUST stand first in the Retro Mobile group, before `newton` (R-PACK-008.C9, R-PACK-012.C10). |
-| C2 | Its default device MUST show the Series 3a's whole screen of 480 × 160 pixels at a whole-number scale, with chrome `none`, and MUST draw, below the screen as on the machine, the row of application keys (System, Data, Word, Agenda, Time, World, Calc, Sheet) as printed icons; the size and the key row MUST be confirmed at a source and stated on the pack page. |
-| C3 | Its light tokens MUST draw the Series 3a's greyscale liquid-crystal screen (its background and the black and grey it could show), and its dark tokens an inverted screen; every colour a token names MUST be stated on the pack page with the source it was read from, and the page MUST say the Series 3a had no dark mode. |
-| C4 | The pack MUST draw the System screen: the applications as columns of icons with their names, each column listing that application's files below it, the running application in bold and an open file in bold at the top of its column; the status window at the side with the time and date (EPOC's clock, visible in almost every application); and the bar of applications and files moved with the arrow keys and selected as on the machine. |
-| C5 | The pack MUST draw the Series 3a's own controls in their forms: menus as a row of menu titles in a bar above the screen's content with each menu dropping below its title, its items with their Psion-key shortcuts (Psion+letter) at the right; dialogs as framed boxes with a title, each line a prompt with its choice list (shown with the left and right arrow keys' marks), text editor, number or date; and buttons in a dialog as the key they stand for (Enter, Esc, a letter). Its elements MUST cover what the shared vocabulary's examples need, each without a diagnostic. |
-| C6 | The pack MUST declare its period (R-PACK-031): a greyscale screen without colour, the pack's own glyphs for the icons the Series 3a showed (its applications' icons on the System screen and the key row, files, the clock), other icons as their words, and pictures dithered to the screen's greys; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
-| C7 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["psion"]`, chrome `none` and a title starting "Psion Series 3a: ": `psion-desktop`, the System screen with the built-in applications and their files and the status window; `psion-running`, an application open full screen (Agenda's day view, or Word with a document) with a menu dropped; and one more mimic of a well-known built-in application (Data's records, Sheet's spreadsheet or Calc), every person, document and figure invented; the conformance corpus MUST hold a case `psion-screen` generated from `psion-desktop` (R-REPO-004.C2). |
-| C8 | The pack MUST declare the trademark notice for Psion and Series 3a with their current owner as a source states it (R-PACK-008.C11); it MUST NOT draw any Psion logo it cannot draw as its own glyph (ADR-16). |
-| C9 | The pack MUST have its page (in the Retro Mobile section), Reference page and gallery entry like every Retro Mobile pack; the History MUST give it a timeline row on the overview and a section on the handhelds era page that tells of Psion, the organiser, the Series 3 and its place before the Newton and Palm, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
+| C1 | The pack `psion` MUST imitate the Psion Series 3a (SIBO hardware, the EPOC16 system), with `framework` naming it, `version` "Psion Series 3a", the import modules `Psion`, `SIBO` and `EPOC16`, and the menu label "Psion Series 3a (1993)", the year of the Series 3a's User Guide (version 1.0, July 1993, "© Copyright Psion PLC 1991-1993") and of the system's About screen; it MUST stand first in the Retro Mobile group, before `newton` (R-PACK-008.C9, R-PACK-012.C10). |
+| C2 | Its default device MUST show the Series 3a's whole screen of 480 × 160 pixels at a whole-number scale, with chrome `none` (as built: 960 × 320 points, two a pixel, in every device form), and MUST draw, below the screen as on the machine, the row of application keys (System, Data, Word, Agenda, Time, World, Calc, Sheet) as printed icons in the case, outside the device size and not in the `fit` form; the size and the key row MUST be confirmed at a source and stated on the pack page. |
+| C3 | Its light tokens MUST draw the Series 3a's greyscale liquid-crystal screen (its background and the black and grey it could show: as built `#b2b2b2` and `#000000` as GUIdebook's screenshots show them, and the pack's own `#595959` for the grey plane no screenshot shows), and its dark tokens an inverted screen (the screen's grey and black swapped); the case and the key row are drawn in the same three greys; every colour a token names MUST be stated on the pack page with the source it was read from, and the page MUST say the Series 3a had no dark mode. |
+| C4 | The pack MUST draw the System screen: the applications as columns of icons with their names, each column listing that application's files below it, the running application in bold and an open file in bold at the top of its column; the status window at the side with the time and date (EPOC's clock, visible in almost every application); and the highlight bar on one application or file, set with `.selected()`. |
+| C5 | The pack MUST draw the Series 3a's own controls in their forms: menus as a row of menu titles in a bar dropped over the top of the screen's content, at its centre as on the machine, with each menu dropping below its title, its items with their Psion-key shortcuts (Psion+letter) at the right; dialogs as framed boxes with a title, each line a prompt with its choice list (shown with the left and right arrow keys' marks), text editor, number or date; and buttons in a dialog as the key they stand for (Enter, Esc, a letter); the Series 3a's information message at the bottom right of the screen (`InfoMessage`); the shared toast as a framed message box in the middle of the screen and a segmented picker as a row of round marks (R-PACK-031.C5). Its elements MUST cover what the shared vocabulary's examples need, each without a diagnostic. |
+| C6 | The pack MUST declare its period (R-PACK-031): a greyscale screen without colour, the pack's own glyphs for the icons the Series 3a showed (its applications' icons on the System screen and the key row, files, the clock), other icons as their words, and pictures dithered to the screen's greys; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off at the screen's right edge, also in wider letters (as built: `admin-console` in its shorter variant `admin-console-short`; examples taller than the 160-pixel screen continue below its lower edge as in a scrolled window, as on the other small-screen packs). |
+| C7 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["psion"]`, chrome `none` and a title starting "Psion Series 3a: ": `psion-desktop`, the System screen with the built-in applications and their files and the status window; `psion-running`, an application open full screen (Agenda's day view, or Word with a document) with a menu dropped; and one more mimic of a well-known built-in application (as built: `psion-data`, Data adding a record to a card index), every person, document and figure invented; the conformance corpus MUST hold a case `psion-screen` generated from `psion-desktop` (R-REPO-004.C2). |
+| C8 | The pack MUST declare the trademark notice for Psion and Series 3a with their current owner as a source states it (R-PACK-008.C11; as built: "Psion and Series 3a were trademarks of Psion PLC, which Motorola Solutions acquired in 2012.", from the User Guide's notice and Engadget's report of 15 June 2012; psion.com in 2026 names no owner); it MUST NOT draw any Psion logo it cannot draw as its own glyph (ADR-16). |
+| C9 | The pack MUST have its page (in the Retro Mobile section), Reference page and gallery entry like every Retro Mobile pack; the History MUST give it a timeline row on the overview and a section on the handhelds era page (as built: "Psion and the Series 3", before the Apple Newton; the later section on EPOC32 and Symbian links to it) that tells of Psion, the organiser, the Series 3 and its place before the Newton and Palm, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
 | V1 | Every element and every shared example renders in `psion` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; `psion` stands first in the Retro Mobile group; `import Psion` selects it; and the History's checks pass with its timeline row and section. |
 
 ---
@@ -3067,7 +3097,8 @@ free non-commercial edition many people ran on PCs.
 
 | Version | Date | Change |
 |---|---|---|
-| 0.30.0 | 2026-12-17 | New R-PACK-052: Apple II DeskTop pack; New R-PACK-053: QNX Photon pack; New R-PACK-051: Psion Series 3a pack |
+| 0.30.1 | 2026-12-17 | As built (#239): newton stands in the Retro Mobile group right after psion, which R-PACK-051.C1 puts first (C1, TC-1 step 1); as built (#239): psion pack, Psion Series 3a (1993, User Guide v1.0 July 1993); 480 x 160 at 960 x 320 with the key row in the case below; greys #b2b2b2, #000000 and the pack's #595959, case and key row in the same greys; menu bar dropped at the top centre; InfoMessage at the bottom right, the shared toast centred and segmented as round marks per R-PACK-031.C5; admin-console-short, tall examples continue below the screen; psion-data; trademark notice naming Motorola Solutions (2012), psion.com names no owner; History section Psion and the Series 3 |
+| 0.30.0 | 2026-12-17 | New R-PACK-052: Apple II DeskTop pack; New R-PACK-053: QNX Photon pack |
 | 0.29.2 | 2026-12-17 | as built (#237): C1 names one import module, OpenStep, matched in any case so import OPENSTEP selects it too; two names differing only in case collide |
 | 0.29.1 | 2026-12-17 | as built (#237): the check mark, the two arrows, Reply, Forward and Improv's icon stay black as in nextstep; TC-1 (test_retro_openstep.py, retro-openstep.spec.mjs) and TC-M1 written; the prose names the label's year and where the colours come from |
 | 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |
@@ -3149,6 +3180,7 @@ free non-commercial edition many people ran on PCs.
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.30.0 | 2026-12-17 | New R-PACK-052: Apple II DeskTop pack; New R-PACK-053: QNX Photon pack |
 | 0.29.2 | 2026-12-17 | as built (#237): C1 names one import module, OpenStep, matched in any case so import OPENSTEP selects it too; two names differing only in case collide |
 | 0.29.1 | 2026-12-17 | as built (#237): the check mark, the two arrows, Reply, Forward and Improv's icon stay black as in nextstep; TC-1 (test_retro_openstep.py, retro-openstep.spec.mjs) and TC-M1 written; the prose names the label's year and where the colours come from |
 | 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |
