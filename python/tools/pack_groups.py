@@ -57,12 +57,12 @@ RETRO = ("nls", "xerox-alto", "perq", "xerox-star", "lisa", "visi-on", "mac-clas
          "aqua", "winxp", "vista")
 
 #: Handheld systems of the past, by the year of the version each imitates; all of them period systems (R-PACK-012.C10):
-#: Newton OS 2.1 (1997), Palm OS 3.5 (2000), Pocket PC 2002 (2001), BlackBerry OS 5 (2009).
-RETRO_MOBILE = ("newton", "palm", "wince", "blackberry")
+#: Psion Series 3a (1993), Newton OS 2.1 (1997), Palm OS 3.5 (2000), Pocket PC 2002 (2001), BlackBerry OS 5 (2009).
+RETRO_MOBILE = ("psion", "newton", "palm", "wince", "blackberry")
 
 #: The label the menus, the gallery and the designer show for a pack whose name alone does not say it: each handheld
 #: with the version it imitates and its year, as the User guide's Retro labels have it (R-PACK-012.C10).
-LABELS = {"newton": "Apple Newton (Newton OS 2.1, 1997)", "palm": "Palm OS 3.5 (2000)",
+LABELS = {"psion": "Psion Series 3a (1993)", "newton": "Apple Newton (Newton OS 2.1, 1997)", "palm": "Palm OS 3.5 (2000)",
           "wince": "Windows CE (Pocket PC 2002, 2001)", "blackberry": "BlackBerry OS 5 (2009)"}
 
 # Derived: nothing to edit below this line for a new pack.

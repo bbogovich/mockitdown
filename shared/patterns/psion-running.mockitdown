@@ -1,0 +1,41 @@
+// Agenda on the Psion Series 3a, its day view open full screen: two pages of the diary bound by rings, Tuesday's
+// hours down the left page with their entries, Wednesday's on the right, the status window with Agenda's views and
+// the day marked, and the menu bar dropped from the top centre with the Edit menu open, each item's Psion-key
+// shortcut at its right.
+import Psion
+
+PsionScreen {
+  DayView {
+    DiaryPage("Tue 14 Mar 1995") {
+      Slot { Text("9"); Text("Sales meeting, room 2") }
+      Slot { Text("11"); Text("Call Ana about the order") }
+      Slot { Text("13"); Text("Lunch with Ben") }
+      Slot { Text("16"); Text("Dentist") }
+    }
+    DiaryPage("Wed 15 Mar 1995") {
+      Slot { Text("10"); Text("Train to Leeds") }
+      Slot { Text("14"); Text("Plant visit") }
+      Slot { Text("18"); Text("Back home") }
+    }
+  }
+  StatusWindow {
+    Text("Agenda")
+    StatusView("Day").selected()
+    StatusView("Week")
+    StatusView("Year")
+    StatusView("To-do")
+    StatusClock("Tue 14 Mar")
+  }
+  MenuBar {
+    MenuTitle("File")
+    MenuTitle("Edit", open: true) {
+      MenuItem("Insert entry", shortcut: "I")
+      MenuItem("Copy entry", shortcut: "C")
+      MenuItem("Cut entry", shortcut: "X")
+      MenuItem("Bring text", shortcut: "B").shift()
+      MenuItem("Find", shortcut: "F").selected()
+    }
+    MenuTitle("View")
+    MenuTitle("Tidy")
+  }
+}

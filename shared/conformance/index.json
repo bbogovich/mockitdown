@@ -709,6 +709,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-psion",
+      "area": "pack"
+    },
+    {
       "name": "pack-qt",
       "area": "pack"
     },
@@ -1833,6 +1837,14 @@
       "area": "pack"
     },
     {
+      "name": "pack-psion-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-psion-own-2",
+      "area": "pack"
+    },
+    {
       "name": "pack-qt-own-1",
       "area": "pack"
     },
@@ -2439,6 +2451,10 @@
     {
       "name": "openstep-screen",
       "area": "openstep"
+    },
+    {
+      "name": "psion-screen",
+      "area": "psion"
     },
     {
       "name": "win31-screen",

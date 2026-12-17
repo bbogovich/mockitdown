@@ -51,12 +51,25 @@ export function loadAssetsFromUrl(base: string | URL = defaultAssetsUrl(), optio
   return promise;
 }
 
+/** Requests of one load in flight at once: a server's listen queue (128 on macOS) refuses the rest. */
+const MAX_REQUESTS = 16;
+
 async function load(href: string, fetcher: Fetch): Promise<SharedManifest> {
+  let active = 0;
+  const waiting: (() => void)[] = [];
   const get = async (path: string): Promise<string> => {
     const url = new URL(path, href).href;
-    const res = await fetcher(url);
-    if (!res.ok) throw new Error(`mockitdown: cannot load ${url} (HTTP ${res.status})`);
-    return res.text();
+    if (active < MAX_REQUESTS) active++;
+    else await new Promise<void>((go) => waiting.push(go)); // the finishing request hands its place over
+    try {
+      const res = await fetcher(url);
+      if (!res.ok) throw new Error(`mockitdown: cannot load ${url} (HTTP ${res.status})`);
+      return await res.text();
+    } finally {
+      const next = waiting.shift();
+      if (next) next();
+      else active--;
+    }
   };
   const manifest = JSON.parse(await get("manifest.json")) as SharedManifest;
   const files = new Set(manifest.files);

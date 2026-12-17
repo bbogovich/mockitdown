@@ -129,6 +129,7 @@ nav:
         - Windows XP, Luna (2001): retro/winxp.md
         - Windows Vista, Aero (2007): retro/vista.md
     - Retro Mobile:
+        - Psion Series 3a (1993): packs/psion.md
         - Apple Newton (Newton OS 2.1, 1997): packs/newton.md
         - Palm OS 3.5 (2000): packs/palm.md
         - Windows CE (Pocket PC 2002, 2001): packs/wince.md
@@ -218,6 +219,7 @@ nav:
           - Windows XP (Luna): reference/winxp.md
           - Windows Vista / 7 (Aero): reference/vista.md
       - Retro Mobile:
+          - Psion Series 3a (1993): reference/psion.md
           - Apple Newton (Newton OS 2.1, 1997): reference/newton.md
           - Palm OS 3.5 (2000): reference/palm.md
           - Windows CE (Pocket PC 2002, 2001): reference/wince.md

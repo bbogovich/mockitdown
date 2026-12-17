@@ -1,0 +1,44 @@
+// Admin console for a wide, low screen (R-PACK-031.C6): the navigation, search, key figures, chart and latest
+// orders of the admin console, the four key figures in one row and fewer rows, so that they fit a screen of
+// 960 × 320 such as the Psion Series 3a's.
+HStack(alignment: .top, spacing: 0) {
+  VStack(alignment: .leading, spacing: 2) {
+    Text("Acme Admin").font(.headline)
+    Divider()
+    NavItem("Dashboard", selected: true)
+    NavItem("Orders", badge: 8)
+    NavItem("Customers")
+    NavItem("Products")
+    NavItem("Reports")
+  }
+  .padding(6)
+  .frame(width: 150)
+  VStack(alignment: .leading, spacing: 4) {
+    HStack(spacing: 8) {
+      Text("Dashboard").font(.headline)
+      Spacer()
+      SearchField("Search").frame(width: 140)
+      IconButton("bell").badge(3)
+      Avatar("Ana Lima")
+    }
+    HStack(spacing: 4) {
+      Stat("Revenue", "$128.4k")
+      Stat("Orders", "3,214")
+      Stat("New customers", "412")
+      Stat("Refund rate", "1.8%")
+    }
+    .frame(maxWidth: .infinity)
+    HStack(alignment: .top, spacing: 4) {
+      Card("Sales by channel") {
+        Chart(kind: .donut, values: [48, 27, 15, 10], chartWidth: 90, chartHeight: 64)
+      }
+      .frame(maxWidth: .infinity)
+      Table(columns: ["Order", "Status", "Total"],
+            rows: [["#10428", "Paid", "$248.00"],
+                   ["#10427", "Shipped", "$89.90"]],
+            density: "compact")
+    }
+  }
+  .padding(6)
+  .frame(maxWidth: .infinity)
+}

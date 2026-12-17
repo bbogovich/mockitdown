@@ -1,0 +1,37 @@
+// psion own elements: AppColumn, AppIcon, ChoiceList, DataField, DataForm, DateEditor, DayView, DialogButton, DiaryPage, Drives, FileName, InfoMessage
+VStack(alignment: .leading, spacing: 12) {
+  AppColumn() {
+  AppIcon("Agenda", icon: "agenda").running()
+  FileName("Agenda").running()
+  FileName("Family")
+}
+  AppIcon("Agenda", icon: "agenda").selected()
+  ChoiceList("Font", value: "Swiss") { Text("Roman"); Text("Swiss"); Text("Courier") }.selected()
+  DataField("Name:", text: "Ana Lima").frame(width: 420)
+  DataForm() {
+  DataField("Name:", text: "Ana Lima")
+  DataField("Tel:", text: "0171 555 0142")
+}
+.frame(width: 420)
+  DateEditor("Date", text: "14/03/1995")
+  DayView() {
+  DiaryPage("Tue 14 March 1995") {
+    Slot { Text("9"); Text("Staff meeting") }
+    Slot { Text("10"); Text("") }
+  }
+  DiaryPage("To-do") {
+    Text("Book the hall")
+  }
+}
+.frame(width: 600, height: 160)
+  DialogButton("Save", key: "Enter")
+  DiaryPage("Tue 14 March 1995") {
+  Slot { Text("9"); Text("Staff meeting") }
+  Slot { Text("10"); Text("") }
+}
+.frame(width: 300, height: 120)
+  Drives()
+  FileName("Letter").selected()
+  InfoMessage("\"Letter\" saved")
+}
+.padding()

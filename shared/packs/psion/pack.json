@@ -1,0 +1,587 @@
+{
+  "id": "psion",
+  "name": "Psion Series 3a",
+  "framework": "Psion Series 3a (Psion PLC, 1993), SIBO hardware and EPOC16: the System screen, the built-in applications with their status window, menus and dialogs on the 480 × 160 greyscale screen",
+  "version": "Psion Series 3a",
+  "trademarks": "Psion and Series 3a were trademarks of Psion PLC, which Motorola Solutions acquired in 2012.",
+  "modules": [
+    "Psion",
+    "SIBO",
+    "EPOC16"
+  ],
+  "device": "phone",
+  "chrome": {
+    "phone": "none",
+    "tablet": "none",
+    "desktop": "none",
+    "wide": "none"
+  },
+  "sizes": {
+    "phone": [
+      960,
+      320
+    ],
+    "tablet": [
+      960,
+      320
+    ],
+    "desktop": [
+      960,
+      320
+    ],
+    "wide": [
+      960,
+      320
+    ]
+  },
+  "fonts": {
+    "system": "body",
+    "bold": "headline",
+    "small": "footnote"
+  },
+  "period": {
+    "palette": [
+      "#000000",
+      "#595959",
+      "#b2b2b2"
+    ],
+    "icons": {
+      "doc": "word",
+      "doc.text": "word",
+      "doc.richtext": "word",
+      "note.text": "word",
+      "note": "word",
+      "square.and.pencil": "word",
+      "pencil": "word",
+      "text.alignleft": "word",
+      "person": "data",
+      "person.2": "data",
+      "person.crop.circle": "data",
+      "person.circle": "data",
+      "book": "data",
+      "list.bullet.rectangle": "data",
+      "rectangle.stack": "data",
+      "calendar": "agenda",
+      "calendar.badge.clock": "agenda",
+      "checklist": "agenda",
+      "list.bullet": "agenda",
+      "clock": "time",
+      "alarm": "time",
+      "timer": "time",
+      "stopwatch": "time",
+      "globe": "world",
+      "map": "world",
+      "location": "world",
+      "airplane": "world",
+      "number": "calc",
+      "plus.forwardslash.minus": "calc",
+      "function": "calc",
+      "percent": "calc",
+      "tablecells": "sheet",
+      "chart.bar": "sheet",
+      "chart.pie": "sheet",
+      "chart.xyaxis.line": "sheet",
+      "chart.line.uptrend.xyaxis": "sheet",
+      "gear": "system",
+      "gearshape": "system",
+      "slider.horizontal.3": "system",
+      "house": "system",
+      "square.grid.2x2": "system",
+      "app": "system",
+      "desktopcomputer": "system",
+      "laptopcomputer": "system",
+      "mic": "record",
+      "waveform": "record",
+      "speaker.wave.2": "record",
+      "chevron.left.forwardslash.chevron.right": "program",
+      "terminal": "program",
+      "curlybraces": "program",
+      "folder": "file",
+      "doc.on.doc": "file",
+      "tray": "file",
+      "archivebox": "file",
+      "paperclip": "file",
+      "chevron.up": "arrow-up",
+      "arrow.up": "arrow-up",
+      "triangle.fill": "arrow-up",
+      "chevron.down": "arrow-down",
+      "arrow.down": "arrow-down",
+      "chevron.left": "arrow-left",
+      "arrow.left": "arrow-left",
+      "chevron.right": "arrow-right",
+      "arrow.right": "arrow-right"
+    },
+    "iconFallback": "text",
+    "imagery": "dither-palette"
+  },
+  "modifiers": {
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    },
+    "running": {
+      "attr": "state",
+      "value": "running"
+    },
+    "shift": {
+      "attr": "kind",
+      "value": "shift"
+    }
+  },
+  "tokens": {
+    "light": {
+      "bg": "#b2b2b2",
+      "surface": "#b2b2b2",
+      "surface-2": "#b2b2b2",
+      "surface-3": "#595959",
+      "fg": "#000000",
+      "fg-2": "#595959",
+      "fg-3": "#595959",
+      "border": "#000000",
+      "divider": "#000000",
+      "accent": "#000000",
+      "on-accent": "#b2b2b2",
+      "accent-soft": "#595959",
+      "danger": "#000000",
+      "warning": "#000000",
+      "success": "#000000",
+      "info": "#000000",
+      "field-bg": "#b2b2b2",
+      "field-border": "#000000",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "4px",
+      "radius-m": "4px",
+      "radius-l": "6px",
+      "radius-xl": "6px",
+      "radius-pill": "6px",
+      "font": "\"Psion\", Geneva, Verdana, \"DejaVu Sans\", sans-serif",
+      "font-mono": "Monaco, Menlo, Consolas, \"Courier New\", monospace",
+      "font-size": "16px",
+      "line-height": "1.375",
+      "icon-stroke": "2",
+      "icon-size": "20px",
+      "control-h": "26px",
+      "gap": "4px",
+      "pad": "4px",
+      "chrome-bg": "#b2b2b2",
+      "chrome-fg": "#000000",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "16px",
+      "fw-title": "700",
+      "fs-title2": "16px",
+      "fw-title2": "700",
+      "fs-title3": "16px",
+      "fw-title3": "700",
+      "fs-headline": "16px",
+      "fw-headline": "700",
+      "fs-subheadline": "16px",
+      "fw-subheadline": "400",
+      "fs-body": "16px",
+      "fw-body": "400",
+      "fs-callout": "16px",
+      "fw-callout": "400",
+      "fs-footnote": "14px",
+      "fw-footnote": "400",
+      "fs-caption": "14px",
+      "fw-caption": "400",
+      "fs-caption2": "14px",
+      "fw-caption2": "400",
+      "fs-overline": "14px",
+      "fw-overline": "700",
+      "color-red": "#000000",
+      "color-orange": "#595959",
+      "color-yellow": "#595959",
+      "color-green": "#595959",
+      "color-mint": "#000000",
+      "color-teal": "#595959",
+      "color-cyan": "#595959",
+      "color-blue": "#595959",
+      "color-indigo": "#000000",
+      "color-purple": "#595959",
+      "color-pink": "#595959",
+      "color-brown": "#595959",
+      "color-gray": "#000000",
+      "chart-1": "#000000",
+      "chart-2": "#595959",
+      "chart-3": "#595959",
+      "chart-4": "#595959",
+      "chart-5": "#595959",
+      "chart-6": "#000000",
+      "callout": "#000000",
+      "on-callout": "#b2b2b2",
+      "marquee": "#000000",
+      "note": "#b2b2b2",
+      "code-bg": "#b2b2b2",
+      "code-fg": "#000000",
+      "code-kw": "#000000",
+      "code-str": "#595959",
+      "code-num": "#000000",
+      "code-comment": "#595959",
+      "code-fn": "#000000",
+      "code-type": "#000000",
+      "term-bg": "#b2b2b2",
+      "term-fg": "#000000",
+      "term-prompt": "#000000",
+      "grid-line": "#595959",
+      "map-land": "#b2b2b2",
+      "map-water": "#595959",
+      "map-park": "#595959",
+      "map-road": "#b2b2b2",
+      "desktop": "#b2b2b2",
+      "menubar-bg": "#b2b2b2",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#000000",
+      "menu-bg": "#b2b2b2",
+      "menu-fg": "#000000",
+      "menu-fg-2": "#595959",
+      "menu-fg-3": "#595959",
+      "menu-sep": "#000000",
+      "menu-sel": "#000000",
+      "on-menu-sel": "#b2b2b2",
+      "menu-shadow": "none",
+      "hilite-bg": "#000000",
+      "hilite-fg": "#b2b2b2",
+      "case": "#595959",
+      "paper": "#b2b2b2",
+      "lcd-1": "#595959",
+      "lcd-2": "#595959",
+      "ink": "#000000",
+      "silk": "#595959",
+      "silk-ink": "#b2b2b2"
+    },
+    "dark": {
+      "bg": "#000000",
+      "surface": "#000000",
+      "surface-2": "#000000",
+      "surface-3": "#595959",
+      "fg": "#b2b2b2",
+      "fg-2": "#595959",
+      "fg-3": "#595959",
+      "border": "#b2b2b2",
+      "divider": "#b2b2b2",
+      "accent": "#b2b2b2",
+      "on-accent": "#000000",
+      "accent-soft": "#595959",
+      "danger": "#b2b2b2",
+      "warning": "#b2b2b2",
+      "success": "#b2b2b2",
+      "info": "#b2b2b2",
+      "field-bg": "#000000",
+      "field-border": "#b2b2b2",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "4px",
+      "radius-m": "4px",
+      "radius-l": "6px",
+      "radius-xl": "6px",
+      "radius-pill": "6px",
+      "font": "\"Psion\", Geneva, Verdana, \"DejaVu Sans\", sans-serif",
+      "font-mono": "Monaco, Menlo, Consolas, \"Courier New\", monospace",
+      "font-size": "16px",
+      "line-height": "1.375",
+      "icon-stroke": "2",
+      "icon-size": "20px",
+      "control-h": "26px",
+      "gap": "4px",
+      "pad": "4px",
+      "chrome-bg": "#000000",
+      "chrome-fg": "#b2b2b2",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "16px",
+      "fw-title": "700",
+      "fs-title2": "16px",
+      "fw-title2": "700",
+      "fs-title3": "16px",
+      "fw-title3": "700",
+      "fs-headline": "16px",
+      "fw-headline": "700",
+      "fs-subheadline": "16px",
+      "fw-subheadline": "400",
+      "fs-body": "16px",
+      "fw-body": "400",
+      "fs-callout": "16px",
+      "fw-callout": "400",
+      "fs-footnote": "14px",
+      "fw-footnote": "400",
+      "fs-caption": "14px",
+      "fw-caption": "400",
+      "fs-caption2": "14px",
+      "fw-caption2": "400",
+      "fs-overline": "14px",
+      "fw-overline": "700",
+      "color-red": "#b2b2b2",
+      "color-orange": "#595959",
+      "color-yellow": "#595959",
+      "color-green": "#595959",
+      "color-mint": "#b2b2b2",
+      "color-teal": "#595959",
+      "color-cyan": "#595959",
+      "color-blue": "#595959",
+      "color-indigo": "#b2b2b2",
+      "color-purple": "#595959",
+      "color-pink": "#595959",
+      "color-brown": "#595959",
+      "color-gray": "#b2b2b2",
+      "chart-1": "#b2b2b2",
+      "chart-2": "#595959",
+      "chart-3": "#595959",
+      "chart-4": "#595959",
+      "chart-5": "#595959",
+      "chart-6": "#b2b2b2",
+      "callout": "#b2b2b2",
+      "on-callout": "#000000",
+      "marquee": "#b2b2b2",
+      "note": "#000000",
+      "code-bg": "#000000",
+      "code-fg": "#b2b2b2",
+      "code-kw": "#b2b2b2",
+      "code-str": "#595959",
+      "code-num": "#b2b2b2",
+      "code-comment": "#595959",
+      "code-fn": "#b2b2b2",
+      "code-type": "#b2b2b2",
+      "term-bg": "#000000",
+      "term-fg": "#b2b2b2",
+      "term-prompt": "#b2b2b2",
+      "grid-line": "#595959",
+      "map-land": "#000000",
+      "map-water": "#595959",
+      "map-park": "#595959",
+      "map-road": "#000000",
+      "desktop": "#000000",
+      "menubar-bg": "#000000",
+      "menubar-fg": "#b2b2b2",
+      "menubar-sel": "#b2b2b2",
+      "menu-bg": "#000000",
+      "menu-fg": "#b2b2b2",
+      "menu-fg-2": "#595959",
+      "menu-fg-3": "#595959",
+      "menu-sep": "#b2b2b2",
+      "menu-sel": "#b2b2b2",
+      "on-menu-sel": "#000000",
+      "menu-shadow": "none",
+      "hilite-bg": "#b2b2b2",
+      "hilite-fg": "#000000",
+      "case": "#595959",
+      "paper": "#000000",
+      "lcd-1": "#595959",
+      "lcd-2": "#595959",
+      "ink": "#b2b2b2",
+      "silk": "#595959",
+      "silk-ink": "#b2b2b2"
+    }
+  },
+  "glyphs": {
+    "system": "<path fill-rule=\"evenodd\" d=\"M2 1h12v8H2zM3 2h10v6H3zM3 2h10v6H3zM3.5 2.5h9v5H3.5z\"/><path fill-rule=\"evenodd\" d=\"M0 10h16v5H0zM1 11h14v3H1zM1.5 11h1.5v1H1.5zM4.0 11h1.5v1H4.0zM6.5 11h1.5v1H6.5zM9.0 11h1.5v1H9.0zM11.5 11h1.5v1H11.5zM14.0 11h1.5v1H14.0zM4 13h8v0.5H4z\"/><path d=\"M4.5 3.5h4v1H4.5zM4.5 5.5h6v1H4.5z\"/>",
+    "data": "<path fill-rule=\"evenodd\" d=\"M3 2h9v5H3zM4 3h7v3H4zM1 6h14v9H1zM2 7h12v7H2z\"/><path d=\"M10 1h3v2H10zM6 9h4v2H6zM5 4h5v1H5z\"/>",
+    "word": "<path fill-rule=\"evenodd\" d=\"M3 1h7l3 3v11H3zM4 2v12h8V5H9V2z\"/><path d=\"M5 7h6v1H5zM5 9h6v1H5zM5 11h4v1H5zM5 5h3v1H5z\"/>",
+    "agenda": "<path fill-rule=\"evenodd\" d=\"M1 2h6v12H1zM2 3h4v10H2zM9 2h6v12H9zM10 3h4v10H10z\"/><path d=\"M6 4h4v1H6zM6 7.5h4v1H6zM6 11h4v1H6zM2.5 4h3v1H2.5zM10.5 6h3v1H10.5zM10.5 9h3v1H10.5z\"/>",
+    "time": "<path fill-rule=\"evenodd\" d=\"M5 2h6l3 3v6l-3 3H5l-3-3V5zM5.4 3L3 5.4v5.2L5.4 13h5.2l2.4-2.4V5.4L10.6 3z\"/><path d=\"M7.5 4.5h1v4H7.5zM8 7.5h3v1H8zM1 0h4v1H3v1H2v1H1zM11 0h4v3h-1V2h-1V1h-2zM3 14h2v2H3zM11 14h2v2H11z\"/>",
+    "world": "<path fill-rule=\"evenodd\" d=\"M5 2h6l3 3v6l-3 3H5l-3-3V5zM5.4 3L3 5.4v5.2L5.4 13h5.2l2.4-2.4V5.4L10.6 3z\"/><path fill-rule=\"evenodd\" d=\"M7.5 2.5h1v11h-1zM2.5 7.5h11v1h-11zM7.5 3.5C5.5 5 5.5 11 7.5 12.5h1C10.5 11 10.5 5 8.5 3.5h-1zM7.5 4.5h1c1.3 1.5 1.3 5.5 0 7h-1c-1.3-1.5-1.3-5.5 0-7z\"/>",
+    "calc": "<path fill-rule=\"evenodd\" d=\"M3 1h10v14H3zM4 2h8v12H4z\"/><path d=\"M5 3h6v2.5H5zM5.0 7.0h1.5v1.5H5.0zM5.0 9.25h1.5v1.5H5.0zM5.0 11.5h1.5v1.5H5.0zM7.25 7.0h1.5v1.5H7.25zM7.25 9.25h1.5v1.5H7.25zM7.25 11.5h1.5v1.5H7.25zM9.5 7.0h1.5v1.5H9.5zM9.5 9.25h1.5v1.5H9.5zM9.5 11.5h1.5v1.5H9.5z\"/>",
+    "sheet": "<path fill-rule=\"evenodd\" d=\"M1 2h14v12H1zM2 3h12v10H2z\"/><path d=\"M2 3h12v2H2zM5 5h1v8H5zM9.5 5h1v8H9.5zM2 7.5h12v1H2zM2 10.5h12v1H2z\"/>",
+    "record": "<path fill-rule=\"evenodd\" d=\"M6 1h4v8H6zM7 2v6h2V2z\"/><path d=\"M4 6h1v3l1 1h4l1-1V6h1v3.5L10.5 11H8.5v2H11v1H5v-1h2.5v-2H5.5L4 9.5z\"/>",
+    "program": "<path fill-rule=\"evenodd\" d=\"M3 1h7l3 3v11H3zM4 2v12h8V5H9V2z\"/><path d=\"M5 5h3v1H5zM6 7h5v1H6zM6 9h4v1H6zM5 11h3v1H5z\"/>",
+    "file": "<path fill-rule=\"evenodd\" d=\"M3 1h7l3 3v11H3zM4 2v12h8V5H9V2z\"/><path d=\"M5 8h6v1H5z\"/>",
+    "clock": "<path fill-rule=\"evenodd\" d=\"M5 2h6l3 3v6l-3 3H5l-3-3V5zM5.4 3L3 5.4v5.2L5.4 13h5.2l2.4-2.4V5.4L10.6 3z\"/><path d=\"M7.5 3.5h1v1H7.5zM7.5 11.5h1v1H7.5zM3.5 7.5h1v1H3.5zM11.5 7.5h1v1H11.5zM7.5 5h1v3.5H7.5zM8 7.5h2.5v1H8z\"/>",
+    "diamond": "<path d=\"M8 3l5 5-5 5-5-5z\"/>",
+    "arrow-left": "<path d=\"M10 3v10L5 8z\"/>",
+    "arrow-right": "<path d=\"M6 3v10l5-5z\"/>",
+    "arrow-up": "<path d=\"M3 10h10L8 5z\"/>",
+    "arrow-down": "<path d=\"M3 6h10l-5 5z\"/>"
+  },
+  "elements": {
+    "PsionScreen": {
+      "role": "canvas",
+      "doc": "The Series 3a's whole 480 x 160 screen (960 x 320 points): the System screen or an application at the left, the StatusWindow down the right edge; an unpositioned MenuBar drops from the top centre, an InfoMessage sits at the bottom right and dialogs in the middle of the screen. Outside the device size, the case below the screen carries the eight application keys printed as icons (System, Data, Word, Agenda, Time, World, Calc, Sheet)",
+      "sample": "PsionScreen() {\n  SystemScreen {\n    AppColumn {\n      AppIcon(\"Data\", icon: \"data\")\n      FileName(\"Data\")\n    }\n    AppColumn {\n      AppIcon(\"Word\", icon: \"word\").selected()\n      FileName(\"Letter\")\n    }\n  }\n  StatusWindow {\n    Text(\"System\")\n    Divider()\n    StatusClock(\"Tue 14\")\n  }\n}\n.frame(width: 480, height: 200)"
+    },
+    "SystemScreen": {
+      "role": "hstack",
+      "doc": "The System screen: the applications side by side as AppColumns, each icon with its name below and its files listed under it; a MoreArrow at the left or right edge when more columns are off the screen",
+      "sample": "SystemScreen() {\n  AppColumn {\n    AppIcon(\"Data\", icon: \"data\")\n    FileName(\"Data\").running()\n    FileName(\"Clients\")\n  }\n  AppColumn {\n    AppIcon(\"Word\", icon: \"word\").selected()\n    FileName(\"Letter\")\n    FileName(\"Notes\")\n  }\n  AppColumn {\n    AppIcon(\"Agenda\", icon: \"agenda\")\n    FileName(\"Agenda\")\n  }\n}\n.frame(width: 400, height: 220)"
+    },
+    "AppColumn": {
+      "role": "vstack",
+      "doc": "One application's column on the System screen: its AppIcon, then the names of its files (FileName), the open one first",
+      "sample": "AppColumn() {\n  AppIcon(\"Agenda\", icon: \"agenda\").running()\n  FileName(\"Agenda\").running()\n  FileName(\"Family\")\n}"
+    },
+    "AppIcon": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "word"
+      },
+      "doc": "An application's icon with its name below (icon: system, data, word, agenda, time, world, calc, sheet, record, program, file); .selected() puts the name in the highlight bar, .running() sets it in bold while the application is running",
+      "sample": "AppIcon(\"Agenda\", icon: \"agenda\").selected()"
+    },
+    "FileName": {
+      "role": "text",
+      "doc": "A file's name under its application on the System screen; .running() sets it in bold (the file is open: list it first), .selected() puts it in the highlight bar",
+      "sample": "FileName(\"Letter\").selected()"
+    },
+    "MoreArrow": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "arrow-right"
+      },
+      "doc": "The arrow at the System screen's edge saying that more applications are off the screen: icon: \"arrow-left\" or \"arrow-right\"",
+      "sample": "MoreArrow(icon: \"arrow-right\")"
+    },
+    "StatusWindow": {
+      "role": "vstack",
+      "doc": "The status window down the right edge of the screen, behind a double rule: the running application's name (the first Text) over a rule, its views (StatusView, the current one marked), a Divider, the Drives and the StatusClock",
+      "sample": "StatusWindow() {\n  Text(\"Agenda\")\n  StatusView(\"Day\").selected()\n  StatusView(\"Week\")\n  StatusView(\"Year\")\n  Divider()\n  Drives()\n  StatusClock(\"Tue 14\")\n}\n.frame(height: 300)"
+    },
+    "StatusView": {
+      "role": "text",
+      "doc": "One of the running application's views in the StatusWindow; .selected() marks the current view with a diamond",
+      "sample": "StatusView(\"Day\").selected()"
+    },
+    "Drives": {
+      "role": "hstack",
+      "doc": "The drive indicators in the StatusWindow: the two SSD drives A and B in inverted boxes, as the status window shows them",
+      "sample": "Drives()"
+    },
+    "StatusClock": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "clock"
+      },
+      "doc": "The analogue clock in the StatusWindow with the date below it (its title, e.g. \"Tue 14\")",
+      "sample": "StatusClock(\"Tue 14\")"
+    },
+    "InfoMessage": {
+      "role": "text",
+      "doc": "An information message: a short line in white on a black box at the bottom right of the screen, which goes after a few seconds",
+      "sample": "InfoMessage(\"\\\"Letter\\\" saved\")"
+    },
+    "MenuBar": {
+      "role": "toolbar",
+      "doc": "The menu bar, dropped by the Menu key: the menu titles in a double-framed bar at the top centre of the screen, one open (open: true) with its MenuItems in a double-framed list below it",
+      "sample": "MenuBar() {\n  MenuTitle(\"File\")\n  MenuTitle(\"Edit\", open: true) {\n    MenuItem(\"Cut\", shortcut: \"X\")\n    MenuItem(\"Copy\", shortcut: \"C\")\n    MenuItem(\"Insert\", shortcut: \"I\")\n    MenuItem(\"Bring\", shortcut: \"B\").shift()\n  }\n  MenuTitle(\"Special\")\n}\n.frame(width: 440, height: 200)"
+    },
+    "MenuTitle": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false
+      },
+      "doc": "A menu's title in the MenuBar; open: true joins the title to its MenuItems, dropped below it",
+      "sample": "MenuTitle(\"Edit\", open: true) {\n  MenuItem(\"Cut\", shortcut: \"X\").highlighted()\n  MenuItem(\"Copy\", shortcut: \"C\")\n}"
+    },
+    "MenuItem": {
+      "role": "menuitem",
+      "params": [
+        "label"
+      ],
+      "doc": "A menu item; shortcut: the letter pressed with the Psion key, drawn at the item's right after the key's mark; .shift() adds Shift before it; .highlighted() puts the item in the highlight bar"
+    },
+    "DialogButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "doc": "A dialog's action, named by the key that does it: key: \"Enter\", \"Esc\" or a letter, drawn as a key cap before its word",
+      "attrs": {
+        "key": "kind"
+      },
+      "sample": "DialogButton(\"Save\", key: \"Enter\")"
+    },
+    "ChoiceList": {
+      "role": "select",
+      "params": [
+        "label",
+        "value"
+      ],
+      "doc": "A dialog line choosing among values: the prompt at the left, the current value at the right between the left and right arrow marks of the arrow keys that change it, the values it steps through as its children; .selected() puts the prompt in the highlight bar (the line being edited)",
+      "sample": "ChoiceList(\"Font\", value: \"Swiss\") { Text(\"Roman\"); Text(\"Swiss\"); Text(\"Courier\") }.selected()"
+    },
+    "TextEditor": {
+      "role": "textfield",
+      "params": [
+        "label",
+        "text"
+      ],
+      "doc": "A dialog line taking text: the prompt at the left, the text after it, a cursor when .selected()",
+      "sample": "TextEditor(\"File\", text: \"Letter\")"
+    },
+    "NumberEditor": {
+      "role": "textfield",
+      "params": [
+        "label",
+        "text"
+      ],
+      "defaults": {
+        "kind": "number"
+      },
+      "doc": "A dialog line taking a number: the prompt at the left, the number after it",
+      "sample": "NumberEditor(\"Copies\", text: \"1\")"
+    },
+    "DateEditor": {
+      "role": "textfield",
+      "params": [
+        "label",
+        "text"
+      ],
+      "defaults": {
+        "kind": "date"
+      },
+      "doc": "A dialog line taking a date: the prompt at the left, the day, month and year after it",
+      "sample": "DateEditor(\"Date\", text: \"14/03/1995\")"
+    },
+    "DataForm": {
+      "role": "vstack",
+      "doc": "A Data file's entry: its labelled lines (DataField) in a rounded frame, the labels bold and set to the right",
+      "sample": "DataForm() {\n  DataField(\"Name:\", text: \"Ana Lima\")\n  DataField(\"Tel:\", text: \"0171 555 0142\")\n}\n.frame(width: 420)"
+    },
+    "DataField": {
+      "role": "textfield",
+      "params": [
+        "label",
+        "text"
+      ],
+      "doc": "One labelled line of a Data entry: the label in bold, set to the right, then the text",
+      "sample": "DataField(\"Name:\", text: \"Ana Lima\").frame(width: 420)"
+    },
+    "DayView": {
+      "role": "hstack",
+      "doc": "The Agenda's day view: two DiaryPages side by side, the binder rings between them",
+      "sample": "DayView() {\n  DiaryPage(\"Tue 14 March 1995\") {\n    Slot { Text(\"9\"); Text(\"Staff meeting\") }\n    Slot { Text(\"10\"); Text(\"\") }\n  }\n  DiaryPage(\"To-do\") {\n    Text(\"Book the hall\")\n  }\n}\n.frame(width: 600, height: 160)"
+    },
+    "DiaryPage": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "doc": "A page of the Agenda: its heading in bold over a double rule (title), then its Slots or lines",
+      "sample": "DiaryPage(\"Tue 14 March 1995\") {\n  Slot { Text(\"9\"); Text(\"Staff meeting\") }\n  Slot { Text(\"10\"); Text(\"\") }\n}\n.frame(width: 300, height: 120)"
+    },
+    "Slot": {
+      "role": "hstack",
+      "doc": "One line of a diary page: the hour at the left, then the entry, on a dotted rule",
+      "sample": "Slot() { Text(\"11\"); Text(\"Dentist\") }.frame(width: 300)"
+    }
+  }
+}

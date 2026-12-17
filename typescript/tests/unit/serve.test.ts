@@ -91,3 +91,19 @@ test("loadAssetsFromUrl loads dist/shared/ over HTTP into the core (A-WEB-2)", a
   await assert.rejects(loadAssetsFromUrl(missing), /dist\/nothing\/manifest\.json \(HTTP 404\)/);
   await assert.rejects(loadAssetsFromUrl(missing), /HTTP 404/, "a failed load is retried (K2)");
 });
+
+test("loadAssetsFromUrl keeps at most 16 requests in flight, so a listen queue of 128 is not overrun (A-WEB-2)", async () => {
+  const { loadAssetsFromUrl } = await import("../../dist/mockitdown.js");
+  let open = 0, most = 0, count = 0;
+  const fetch = async (url: string) => {
+    open++; count++;
+    most = Math.max(most, open);
+    const r = await get(new URL(url).pathname);
+    open--;
+    return { ok: r.status === 200, status: r.status, text: async () => r.body };
+  };
+  const manifest = await loadAssetsFromUrl(server.url + "dist/shared", { fetch });
+  assert.ok(manifest.packs.includes("psion"));
+  assert.ok(count > 128, `${count} requests, more than a listen queue of 128`);
+  assert.ok(most <= 16 && most > 1, String(most));
+});

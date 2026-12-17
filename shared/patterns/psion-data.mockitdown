@@ -1,0 +1,26 @@
+// Data on the Psion Series 3a adding a record to a card index of clients: the fields in a rounded frame, their
+// labels bold and set to the right, the cursor in Phone, and the prompt "Press Tab to save entry" below; the status
+// window shows the file's name, the drives and the clock. Every name and number is invented.
+import Psion
+
+PsionScreen {
+  VStack(spacing: 6) {
+    DataForm {
+      DataField("Name", text: "Dana Park")
+      DataField("Company", text: "Harbour Tools Ltd")
+      DataField("Phone", text: "0171 555 0142").selected()
+      DataField("Address", text: "12 Quay Street, Bristol")
+      DataField("Notes", text: "Order of 40 sets due in May")
+    }
+    HStack(spacing: 6) {
+      Text("Press")
+      Kbd("Tab")
+      Text("to save entry")
+    }
+  }
+  StatusWindow {
+    Text("Clients")
+    Drives()
+    StatusClock("Tue 14 Mar")
+  }
+}

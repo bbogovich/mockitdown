@@ -65,6 +65,7 @@ page that tells the system's story, and the last column links to its pack.
 | 2001[^aqua] | Mac OS X and its Aqua interface | Apple | [The mainstream desktop](mainstream-desktop.md#mac-os-x-and-aqua) | [Mac OS X Aqua](../retro/aqua.md) |
 | 2001[^xp] | Windows XP | Microsoft | [The mainstream desktop](mainstream-desktop.md#windows-xp) | [Windows XP](../retro/winxp.md) |
 | 2007[^vista] | Windows Vista | Microsoft | [The mainstream desktop](mainstream-desktop.md#windows-vista) | [Windows Vista](../retro/vista.md) |
+| 1993[^psion] | The Series 3a, on SIBO hardware with EPOC16 | Psion | [Handhelds](handhelds.md#psion-and-the-series-3) | [Psion Series 3a](../packs/psion.md) |
 | 1997[^newton] | Newton OS 2.1 on the MessagePad 2000 | Apple | [Handhelds](handhelds.md#the-apple-newton) | [Apple Newton](../packs/newton.md) |
 | 2000[^palm] | Palm OS 3.5 | Palm | [Handhelds](handhelds.md#palm-os-and-graffiti) | [Palm OS 3.5](../packs/palm.md) |
 | 2001[^pocketpc] | Pocket PC 2002, on Windows CE | Microsoft | [Handhelds](handhelds.md#windows-ce-and-pocket-pc) | [Windows CE](../packs/wince.md) |
@@ -164,6 +165,7 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^aqua]: "Mac OS X Hits Stores This Weekend", Apple Newsroom, 21 March 2001: in stores on 24 March 2001, with its new interface, Aqua. <https://www.apple.com/newsroom/2001/03/21Mac-OS-X-Hits-Stores-This-Weekend/> (checked 2026-12-16).
 [^xp]: "Windows XP Is Here!", Microsoft, 25 October 2001. <https://news.microsoft.com/source/2001/10/25/windows-xp-is-here/> (checked 2026-12-16).
 [^vista]: "Microsoft Launches Windows Vista and Microsoft Office 2007 to Consumers Worldwide", Microsoft, 29 January 2007: available from 30 January 2007. <https://news.microsoft.com/source/2007/01/29/microsoft-launches-windows-vista-and-microsoft-office-2007-to-consumers-worldwide/> (checked 2026-12-16).
+[^psion]: "Psion Series 3a User Guide", Psion PLC, version 1.0, July 1993, "© Copyright Psion PLC 1991-1993". Internet Archive. <https://archive.org/details/series-3a-user-guide-1993> (checked 2026-12-17).
 [^newton]: "MessagePad 2000 User's Manual", Apple, copyright 1997. Internet Archive. <https://archive.org/details/apple-messagepad-2000-users-manual> (checked 2026-12-16).
 [^newton21]: "User Interface Guidelines for Newton OS 2.1 Keyboard Enhancements", Apple, draft 2 of 2 October 1996: the keyboard features of Newton OS 2.1. Internet Archive. <https://archive.org/details/user-interface-guidelines-for-newton-os-2.1-keyboard-enhancements> (checked 2026-12-16).
 [^tidbits-newton]: Geoff Duncan, "Two New Newtons", TidBITS, 28 October 1996: the MessagePad 2000 and the eMate 300, both running the Newton 2.1 operating system, in the first quarter of 1997. Internet Archive copy. <https://web.archive.org/web/20220815074038/https://tidbits.com/1996/10/28/two-new-newtons/> (checked 2026-12-16).

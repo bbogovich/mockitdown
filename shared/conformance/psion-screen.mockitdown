@@ -1,0 +1,41 @@
+// psion: Psion Series 3a: the System screen with the built-in applications side by side, their files listed under their icons, Agenda running and its file in bold, the highlight bar on a Word file, and the status window with the drives and the clock (the gallery example psion-desktop)
+// The System screen of the Psion Series 3a (1993): the built-in applications side by side, each icon with its name
+// below and its files listed under it, Agenda running and its file Diary open in bold, the highlight bar on the
+// Word file Letter, an arrow at the right edge for the applications beyond, and the status window down the right
+// with the System's name, the drives A and B, the clock and the date.
+import Psion
+
+PsionScreen {
+  SystemScreen {
+    AppColumn {
+      AppIcon("Data", icon: "data")
+      FileName("Data")
+      FileName("Clients")
+    }
+    AppColumn {
+      AppIcon("Word", icon: "word")
+      FileName("Letter").selected()
+      FileName("Minutes")
+      FileName("Notes")
+    }
+    AppColumn {
+      AppIcon("Agenda", icon: "agenda").running()
+      FileName("Diary").running()
+    }
+    AppColumn {
+      AppIcon("Time", icon: "time")
+    }
+    AppColumn {
+      AppIcon("World", icon: "world")
+    }
+    AppColumn {
+      AppIcon("Calc", icon: "calc")
+    }
+    MoreArrow(icon: "arrow-right")
+  }
+  StatusWindow {
+    Text("System")
+    Drives()
+    StatusClock("Tue 14 Mar")
+  }
+}

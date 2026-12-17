@@ -293,12 +293,17 @@
   {
    "title": "Retro Mobile",
    "packs": [
+    "psion",
     "newton",
     "palm",
     "wince",
     "blackberry"
    ],
    "entries": [
+    {
+     "pack": "psion",
+     "name": "Psion Series 3a (1993)"
+    },
     {
      "pack": "newton",
      "name": "Apple Newton (Newton OS 2.1, 1997)"

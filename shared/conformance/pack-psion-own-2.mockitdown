@@ -1,0 +1,71 @@
+// psion own elements: MenuBar, MenuItem, MenuTitle, MoreArrow, NumberEditor, PsionScreen, Slot, StatusClock, StatusView, StatusWindow, SystemScreen, TextEditor
+VStack(alignment: .leading, spacing: 12) {
+  MenuBar() {
+  MenuTitle("File")
+  MenuTitle("Edit", open: true) {
+    MenuItem("Cut", shortcut: "X")
+    MenuItem("Copy", shortcut: "C")
+    MenuItem("Insert", shortcut: "I")
+    MenuItem("Bring", shortcut: "B").shift()
+  }
+  MenuTitle("Special")
+}
+.frame(width: 440, height: 200)
+  MenuItem("Label")
+  MenuTitle("Edit", open: true) {
+  MenuItem("Cut", shortcut: "X").highlighted()
+  MenuItem("Copy", shortcut: "C")
+}
+  MoreArrow(icon: "arrow-right")
+  NumberEditor("Copies", text: "1")
+  PsionScreen() {
+  SystemScreen {
+    AppColumn {
+      AppIcon("Data", icon: "data")
+      FileName("Data")
+    }
+    AppColumn {
+      AppIcon("Word", icon: "word").selected()
+      FileName("Letter")
+    }
+  }
+  StatusWindow {
+    Text("System")
+    Divider()
+    StatusClock("Tue 14")
+  }
+}
+.frame(width: 480, height: 200)
+  Slot() { Text("11"); Text("Dentist") }.frame(width: 300)
+  StatusClock("Tue 14")
+  StatusView("Day").selected()
+  StatusWindow() {
+  Text("Agenda")
+  StatusView("Day").selected()
+  StatusView("Week")
+  StatusView("Year")
+  Divider()
+  Drives()
+  StatusClock("Tue 14")
+}
+.frame(height: 300)
+  SystemScreen() {
+  AppColumn {
+    AppIcon("Data", icon: "data")
+    FileName("Data").running()
+    FileName("Clients")
+  }
+  AppColumn {
+    AppIcon("Word", icon: "word").selected()
+    FileName("Letter")
+    FileName("Notes")
+  }
+  AppColumn {
+    AppIcon("Agenda", icon: "agenda")
+    FileName("Agenda")
+  }
+}
+.frame(width: 400, height: 220)
+  TextEditor("File", text: "Letter")
+}
+.padding()

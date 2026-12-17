@@ -36,6 +36,62 @@ after, belong to the next page, [Touch](touch.md).
 - **Licence**: permission, for a fee, to put another company's system on your own machines. Palm,
   Microsoft and Psion all licensed their systems to other makers.
 
+## Psion and the Series 3
+
+The oldest system drawn on this page came from England. Psion was started as a software company by the
+physicist David Potter and Charles Davies, and its Organiser of 1984 made it, the Computer History Museum says, the first successful handheld computer
+company.[^chm-handhelds] Its Series 3, a small computer with a keyboard and a graphical interface, sold about 1.5 million.[^chm-handhelds]
+
+The Series 3a followed in 1993: its User Guide, dated July 1993, tells Series 3 owners that the new screen has
+480 by 160 pixels, four times as many, and a grey plane, so that it shows black, grey and white.[^psion-3a]
+Psion built the machine on its own hardware, SIBO, and its own system, EPOC, later called EPOC16 to tell it
+from the EPOC32 of 1997.[^psion-3a][^epoc32] A row of eight touch-sensitive buttons between the screen and the
+keyboard opened the System screen and the seven built-in programs: Data, Word, Agenda, Time, World, Calc and
+Sheet.[^psion-3a] The System screen listed the programs side by side with their files below them. There was no
+pen: everything was done with keys, menus dropped from a bar of titles with the Menu key, and a command
+could be given directly by holding the Psion key and pressing a letter.[^psion-3a] The Series 3a came out in
+the same year as the first Newton and three years before the first Palm handheld, both written on with a
+pen.[^chm-pen][^chm-palm]
+
+```mockitdown pack="psion" device="phone" chrome="none" appearance="both" title="Psion Series 3a: the System screen"
+import Psion
+
+PsionScreen {
+  SystemScreen {
+    AppColumn {
+      AppIcon("Data", icon: "data")
+      FileName("Data")
+    }
+    AppColumn {
+      AppIcon("Word", icon: "word").running()
+      FileName("Letter").running()
+      FileName("Report").selected()
+    }
+    AppColumn {
+      AppIcon("Agenda", icon: "agenda")
+      FileName("Diary")
+    }
+    AppColumn {
+      AppIcon("Time", icon: "time")
+    }
+    AppColumn {
+      AppIcon("World", icon: "world")
+    }
+    AppColumn {
+      AppIcon("Calc", icon: "calc")
+    }
+    MoreArrow(icon: "arrow-right")
+  }
+  StatusWindow {
+    Text("System")
+    Drives()
+    StatusClock("Mon 6 Sep")
+  }
+}
+```
+
+The mockup is drawn with the [Psion Series 3a](../packs/psion.md) pack.
+
 ## The Apple Newton
 
 By 1990 many companies thought that a pad and pen would be the next kind of computer: most managers
@@ -324,7 +380,8 @@ input and was designed, its makers wrote, for "demanding battery management".[^e
 in June 1998, Psion, Ericsson and Nokia formed Symbian to license EPOC to makers of phones that could
 also compute; Psion's software company had traded under its own name until then.[^symbian][^epoc32]
 The Computer History Museum says the Psion platform, as Symbian, came to run half the world's
-smartphones, and brought popular smartphones to Europe.[^chm-handhelds][^chm-smartphones] Psion and
+smartphones, and brought popular smartphones to Europe.[^chm-handhelds][^chm-smartphones] The
+Series 3a, which came before them, is drawn in [Psion and the Series 3](#psion-and-the-series-3); EPOC32 and
 Symbian have no pack, so they are not drawn here.
 
 ## BlackBerry
@@ -458,6 +515,7 @@ Each source was opened, and the fact it supports checked, on the date given.
 
 [^chm-pen]: "The Pen is Mightier than the Keyboard?", Revolution exhibition, Computer History Museum: pen computers seen as the next wave, in an era when most managers did not type; the EO and the Newton big, expensive and slow; about a billion dollars of investment lost; the GRiDPad, after the Linus Write-Top, the first tablet to succeed, its recognition by Jeff Hawkins leading to Graffiti; the Newton Sculley's project, arriving in 1993 after six years and about $100 million, with poor recognition and a high price; a comic strip lampooning it. <https://www.computerhistory.org/revolution/mobile-computing/18/319> (checked 2026-12-16).
 [^chm-handhelds]: "Handhelds Branch Out", Revolution exhibition, Computer History Museum: Sharp's Wizard inspired the Newton; Compaq's iPAQ one of the best-known Windows CE handhelds, Windows CE Microsoft's first serious mobile operating system; Psion launched by David Potter and Charles Davies, its Organiser of 1984 making it the first successful handheld computer company, often its owner's only computer in Europe; the platform became Symbian and ran half the world's smartphones; the Series 3 sold about 1.5 million. <https://www.computerhistory.org/revolution/mobile-computing/18/320> (checked 2026-12-16).
+[^psion-3a]: "Psion Series 3a User Guide", Psion PLC, version 1.0, July 1993, "© Copyright Psion PLC 1991-1993": Appendix B, Specification, a 480x160 graphics screen and 8 touch-sensitive buttons for application selection; Appendix C, For Series 3 users, 480x160 pixels, four times as many as on the Series 3, and a grey plane displaying black, grey and white; the System screen and the built-in applications; the Menu key and the Psion key's shortcuts. Internet Archive. <https://archive.org/details/series-3a-user-guide-1993> (checked 2026-12-17).
 [^chm-palm]: "The PalmPilot", Revolution exhibition, Computer History Museum: the first wildly popular handheld computer; an accessory to the PC with one-button synchronisation, at $299; the wooden model and chopstick; the Zoomer of Casio, Palm, GeoWorks and Tandy; Palm acquired by U.S. Robotics to launch it; Graffiti's simplified letters in one box, 40 words a minute; Hawkins founded Palm, with Donna Dubinsky as chief executive. <https://www.computerhistory.org/revolution/mobile-computing/18/321> (checked 2026-12-16).
 [^chm-wireless]: "Networked Handhelds", Revolution exhibition, Computer History Museum: Magic Cap never succeeded commercially but pioneered many features of networked computing; the Magic Link and the Envoy not pen-based; RIM's pre-BlackBerry products on Mobitex pager networks, with a clean interface and a thumb keyboard. <https://www.computerhistory.org/revolution/mobile-computing/18/323> (checked 2026-12-16).
 [^chm-smartphones]: "Phones Get Smart", Revolution exhibition, Computer History Museum: the Simon of 1993, the first smartphone, a touch screen instead of buttons, brick-like, under 30 minutes of talk time, $899, a sketchpad, a flop; the Nokia 9000 probably the first smartphone with a web browser; Hawkins gave the Treo a BlackBerry-like thumb keyboard; Symbian brought popular smartphones to Europe; the BlackBerry 5810 the first RIM e-mail machine that was a full-function smartphone. <https://www.computerhistory.org/revolution/mobile-computing/18/341> (checked 2026-12-16).

@@ -15,7 +15,7 @@ from pack_groups import GROUPS, label_key
 MKDOCS = ROOT / "examples" / "site" / "mkdocs.yml"
 INDEX = ROOT.parent / "shared" / "reference" / "index.json"
 DESKTOP = ["fluent", "swiftui-macos", "appkit-classic", "catalyst", "gtk", "kde-plasma", "qt", "avalonia"]
-RETRO_MOBILE = [("newton", "1997"), ("palm", "2000"), ("wince", "2001"), ("blackberry", "2009")]
+RETRO_MOBILE = [("psion", "1993"), ("newton", "1997"), ("palm", "2000"), ("wince", "2001"), ("blackberry", "2009")]
 
 
 def menu(text: str, head: str, indent: str) -> dict[str, list[tuple[str, str]]]:

@@ -103,6 +103,7 @@ the role it maps onto, its arguments, defaults and variants. **Core** is the voc
 
 | Pack | Imitates | Selected by | Elements |
 |---|---|---|---|
+| [Psion Series 3a (1993)](psion.md) | Psion Series 3a (Psion PLC, 1993), SIBO hardware and EPOC16: the System screen, the built-in applications with their status window, menus and dialogs on the 480 × 160 greyscale screen Psion Series 3a | `Psion`, `SIBO`, `EPOC16` | 156 |
 | [Apple Newton (Newton OS 2.1, 1997)](newton.md) | Newton OS 2.1 on the MessagePad 2000/2100 (Apple, 1997): the Notepad, the Extras drawer and the button bar on the 320 × 480 greyscale screen Newton OS 2.1 | `Newton`, `NewtonOS`, `NewtonScript` | 155 |
 | [Palm OS 3.5 (2000)](palm.md) | Palm OS 3.5 on the Palm V (Palm Computing, 1999): the Launcher, forms under their title tabs and the Graffiti silkscreen on the 160 × 160 greyscale screen Palm OS 3.5 | `PalmOS`, `Palm`, `PalmPilot` | 152 |
 | [Windows CE (Pocket PC 2002, 2001)](wince.md) | Pocket PC 2002 on Windows CE 3.0 (Microsoft, 2001): the Today screen, the Start menu, the navigation and command bars and the input panel on the 240 × 320 colour screen Pocket PC 2002 | `WindowsCE`, `PocketPC`, `WinCE`, `WindowsMobile` | 158 |

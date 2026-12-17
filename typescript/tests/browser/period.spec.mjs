@@ -397,3 +397,7 @@ test("TC-1: the shipped packs with a period include winxp (R-PACK-008.C35)", () 
 test("TC-1: the shipped packs with a period include vista (R-PACK-008.C37)", () => {
   expect(PERIOD.map(([id]) => id)).toContain("vista");
 });
+
+test("TC-1: the shipped packs with a period include psion (R-PACK-051.C6)", () => {
+  expect(PERIOD.map(([id]) => id)).toContain("psion");
+});

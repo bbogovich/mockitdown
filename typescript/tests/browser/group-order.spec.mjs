@@ -15,8 +15,8 @@ test("the index has the groups in order, Web by name and Retro Mobile after Retr
   const web = byTitle("Web").map(label);
   expect(web).toEqual([...web].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase(), "en")));
   expect(byTitle("Desktop").map(value)).toEqual(["fluent", "swiftui/macos", "appkit-classic", "catalyst", "gtk", "kde-plasma", "qt", "avalonia"]);
-  expect(byTitle("Retro Mobile").map(value)).toEqual(["newton", "palm", "wince", "blackberry"]);
-  expect(byTitle("Retro Mobile").map((e) => e.name)).toEqual(["Apple Newton (Newton OS 2.1, 1997)", "Palm OS 3.5 (2000)",
+  expect(byTitle("Retro Mobile").map(value)).toEqual(["psion", "newton", "palm", "wince", "blackberry"]);
+  expect(byTitle("Retro Mobile").map((e) => e.name)).toEqual(["Psion Series 3a (1993)", "Apple Newton (Newton OS 2.1, 1997)", "Palm OS 3.5 (2000)",
     "Windows CE (Pocket PC 2002, 2001)", "BlackBerry OS 5 (2009)"]);
   expect(byTitle("Mobile").map((e) => e.pack)).not.toContain("newton");
 });

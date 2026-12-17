@@ -399,6 +399,7 @@ NOTICES = {
     "mac-classic": "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.",
     "nextstep": "NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.",
     "openstep": "NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.",
+    "psion": "Psion and Series 3a were trademarks of Psion PLC, which Motorola Solutions acquired in 2012.",
     "newton": "Apple, Newton, the Newton logo and MessagePad are trademarks of Apple Inc.",
     "palm": "Palm OS, Graffiti and HotSync are trademarks of ACCESS Co., Ltd.; Palm, Palm V and the Palm logo are "
             "trademarks of TCL Corporation.",
