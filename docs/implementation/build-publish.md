@@ -2,7 +2,7 @@
 title: Build and publish
 impl_version: 0.3.208
 status: draft
-updated: 2026-12-16
+updated: 2026-12-17
 page_id: IMPL.BUILD
 ---
 
@@ -118,8 +118,8 @@ lists Home (`index.md`), Installation (`installation.md`), Language tour (`tour.
 components (`components.md`) before the feature pages and the pack menus (Wireframe, Desktop, Web,
 Mobile, Watch, TV and headset, Retro). It is still published at `/demos/`, so existing links keep working.
 
-- `docs/installation.md` sets up both variants: the Python package from PyPI (with a repository
-  install until the release after 0.4.0, which first has the import map) in a Zensical or MkDocs site —
+- `docs/installation.md` sets up both variants: the Python package from PyPI (with a note that the guide can be ahead of the
+  latest release and the repository install for features not yet released, naming no version) in a Zensical or MkDocs site —
   a first-site `mkdocs.yml` that is a subset of the example site's own lines, a first page, the build
   and `site/index.html`, `mockitdown render` — and the TypeScript web components from their GitHub
   release archive (R-WEB-007, never the npm registry; `npm run build` until the first `ts-v` release) in
@@ -446,3 +446,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.219 | 2026-12-17 | The History's Touch page, `touch.md`, the last of the mobile era, drawn with the modern packs; the caption link of modern and mobile packs, `../packs/<pack>.md` (R-PACK-049, #229) |
 | 0.3.220 | 2026-12-17 | The History's Interaction page, `interaction.md`, the first theme page, with two comparisons in four packs of different eras (R-PACK-049, #230) |
 | 0.3.221 | 2026-12-17 | The History's Visual design page, `visual-design.md`, the second theme page and the last of the nine, with two comparisons in four packs of different eras (R-PACK-049, #231) |
+| 0.3.222 | 2026-12-17 | The Installation page and the Python README no longer name a PyPI version; the note on features not yet released keeps the repository install (R-REPO-003, #232) |
