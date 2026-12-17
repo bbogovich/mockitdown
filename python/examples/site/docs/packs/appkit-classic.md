@@ -7,6 +7,9 @@ system blue as the accent colour, and the translucent menu bar. Macs on macOS 13
 their windows and controls the same way but for details, so the pack stands for all three; the `swiftui` pack draws
 [macOS 26](swiftui-macos.md).
 
+How the Mac's look went from Aqua to flat and translucent, Snow Leopard to Sonoma, is told on the History page
+[The modern desktop](../history/modern-desktop.md#appkit-and-the-mac-snow-leopard-to-sonoma).
+
 [Select it](../tour.md#choosing-a-pack) with `import AppKit` (also `Cocoa`, `AppKitClassic`) or
 `pack="appkit-classic"` on the fence. Elements use AppKit's class names: `NSWindow`, `NSToolbar`, `NSToolbarItem`,
 `NSSplitView`, `NSSourceList`, `NSOutlineView` with `NSOutlineItem`, `NSTableView` with `NSTableColumn` and

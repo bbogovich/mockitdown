@@ -10,6 +10,9 @@ slider thumb is an accent disc and `TabItem` headers are 24 px SemiLight with an
 **Inter** at 14 px, the font the Avalonia templates register with `WithInterFont()`; the accent is the
 default `SystemAccentColor` `#0078D7`. Light and dark follow the app's `RequestedThemeVariant`.
 
+How Avalonia began as Perspex and came to draw every control itself is told on the History page [The modern
+desktop](../history/modern-desktop.md#avalonia).
+
 [Select it](../tour.md#choosing-a-pack) with `import Avalonia` (also `AvaloniaUI`, `Avalonia.Controls`, `Avalonia.Themes.Fluent`) or
 `pack="avalonia"`. Elements use the XAML control names: `Window`, `StackPanel`, `DockPanel`, `Grid`,
 `WrapPanel`, `Canvas`, `Border`, `ScrollViewer`, `SplitView`, `TabControl` / `TabItem`, `Expander`,

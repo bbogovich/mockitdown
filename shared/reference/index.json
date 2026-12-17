@@ -202,8 +202,8 @@
     "irix",
     "win95",
     "beos",
-    "macos9",
     "cde",
+    "macos9",
     "aqua",
     "winxp",
     "vista"
@@ -270,10 +270,10 @@
      "pack": "beos"
     },
     {
-     "pack": "macos9"
+     "pack": "cde"
     },
     {
-     "pack": "cde"
+     "pack": "macos9"
     },
     {
      "pack": "aqua"

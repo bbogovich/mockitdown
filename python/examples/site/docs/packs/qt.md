@@ -7,6 +7,9 @@ AlternateBase `#f7f7f7`, Highlight `#308cc6`, and in dark mode (Qt 6.5+ colour s
 outline and 2 px corners; item views are square framed panels with Highlight selection; the type is
 the desktop's 9 pt UI font ("Segoe UI", "Noto Sans", "DejaVu Sans" …, 12 px).
 
+How Qt began and grew into the toolkit KDE is built on is told on the History page [The modern
+desktop](../history/modern-desktop.md#qt).
+
 [Select it](../tour.md#choosing-a-pack) with `import QtWidgets` (also `Qt`, `Qt6`, `PySide`, `PyQt`) or `pack="qt"`. Elements
 use the Qt class names without the `Q`: `MainWindow`, `MenuBar` / `Menu` / `Action` / `Separator`,
 `ToolBar` / `ToolButton`, `StatusBar`, `DockWidget`, `GroupBox`, `TabWidget`, `Splitter`,

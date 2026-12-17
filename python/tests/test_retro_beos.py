@@ -151,11 +151,11 @@ class BeosPackTests(RetroPackChecks, unittest.TestCase):
                        '[data-variant="box"]', '[data-kind="submenu"]'):
             self.assertIn(needle, css)
 
-    def test_retro_group_place(self):  # C1: after win95, before macos9 (R-PACK-008.C9)
+    def test_retro_group_place(self):  # C1: after win95, then cde and macos9 by year (R-PACK-008.C9, R-PACK-012.C9)
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")
         self.assertEqual(retro[retro.index("win95") + 1], "beos")
-        self.assertEqual(retro[retro.index("beos") + 1], "macos9")
+        self.assertEqual(retro[retro.index("beos") + 1:retro.index("beos") + 3], ["cde", "macos9"])
 
     #: C9, R-PACK-008.C10: the pack's own examples, in gallery order.
     EXAMPLES = ("beos-desktop", "beos-running", "beos-mediaplayer")

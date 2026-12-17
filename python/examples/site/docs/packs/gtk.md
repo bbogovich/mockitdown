@@ -7,6 +7,9 @@ boxed lists, a 47 px header bar that draws the window's own close button, the ac
 for suggested actions and checked controls, and the Adwaita Sans type scale (11 pt body, `title-1`
 20 pt heavy, `heading` bold, `caption` 9 pt).
 
+How GNOME 3 brought the Activities overview, and GTK 4 and libadwaita the look of today's GNOME apps, is told
+on the History page [The modern desktop](../history/modern-desktop.md#gnome-3-gtk-4-and-libadwaita).
+
 [Select it](../tour.md#choosing-a-pack) with `import Adwaita` (also `Gtk`, `Libadwaita`, `GNOME`) or `pack="gtk"` on the fence.
 Desktop and tablet mockups get the `gnome` window frame — there is no title bar, because a
 libadwaita app's `HeaderBar` *is* the title bar — and phones get none (the adaptive mobile layout).

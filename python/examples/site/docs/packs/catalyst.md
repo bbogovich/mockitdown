@@ -4,6 +4,9 @@ The **catalyst** pack imitates iPad apps brought to the Mac with **Mac Catalyst*
 Catalyst app chooses one of two idioms, and the choice changes every control and every size, so the pack draws the
 same source in both:
 
+How iPad apps came to the Mac with Mac Catalyst is told on the History page [The modern
+desktop](../history/modern-desktop.md#mac-catalyst).
+
 - the **Mac idiom** (*Optimize Interface for Mac*), the default: the interface at 100 % with the Mac's controls —
   push buttons, pop-up buttons and check boxes in place of capsules, menus and switches, and a date field for a
   `UIDatePicker`, with `.wheels` too — and 13-point body text;

@@ -80,6 +80,21 @@ class TestGroupOrder(unittest.TestCase):
             self.assertTrue((ROOT / "examples" / "site" / "docs" / "packs" / f"{pid}.md").is_file())
             self.assertIn(f": reference/{pid}.md\n", text)
 
+    def test_retro_labels_in_year_order(self):  # C9: Retro and Retro Mobile by the year in the name
+        for group in ("Retro", "Retro Mobile"):
+            with self.subTest(group):
+                labels = [label for label, _ in self.menus["User guide"][group]]
+                years = []
+                for label in labels:
+                    m = re.search(r"\b(\d{4})\)$", label)
+                    self.assertIsNotNone(m, f"{label!r} names no year at its end")
+                    years.append(int(m.group(1)))
+                for (before, y0), (after, y1) in zip(zip(labels, years), zip(labels[1:], years[1:])):
+                    self.assertLessEqual(y0, y1, f"{group}: {before!r} comes before {after!r}")
+                # The Reference menu lists the same pages in the same order.
+                self.assertEqual([page for _, page in self.menus["Reference"][group]],
+                                 [page for _, page in self.menus["User guide"][group]])
+
     def test_index_has_the_same_groups_and_entries(self):  # step 5 (C11)
         ref = self.menus["Reference"]
         for g in self.index:

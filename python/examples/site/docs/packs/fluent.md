@@ -6,6 +6,10 @@ controls with 4 px corners and the darker "elevation" bottom edge, accent-pill s
 and the Segoe UI Variable type ramp (Caption 12 · Body 14 · BodyStrong 14 · Subtitle 20 · Title 28 ·
 TitleLarge 40 · Display 68).
 
+How Windows 8 turned to flat tiles, and Windows 10 and 11 brought back the Start menu and translucency with
+Fluent and WinUI 3, is told on the History page [The modern
+desktop](../history/modern-desktop.md#windows-10-and-11-fluent-and-winui-3).
+
 [Select it](../tour.md#choosing-a-pack) with `import WinUI` (also `FluentUI`, `Fluent`, `WindowsAppSDK`, `Microsoft.UI.Xaml`) or
 `pack="fluent"` on the fence. Elements use the WinUI names: `NavigationView`, `NavigationViewItem`,
 `TitleBar`, `CommandBar`, `AppBarButton`, `Button` (`.accent` / `.standard` / `.subtle`),

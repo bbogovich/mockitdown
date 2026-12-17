@@ -24,7 +24,7 @@ of them. Pages not written yet are listed without a link.
   computers sold with one.
 - [Personal computers](personal-computers.md): the GUI reaches home and office computers.
 - [The mainstream desktop](mainstream-desktop.md): the desktops most people used at work and at home.
-- **The modern desktop**: today's desktops and the toolkits programs are built with.
+- [The modern desktop](modern-desktop.md): today's desktops and the toolkits programs are built with.
 - **Handhelds**: pocket computers driven by a pen or a keypad, before the touch phone.
 - **Touch**: phones, tablets, watches, televisions and headsets.
 - **Interaction**: how pointing, clicking, dragging and touching changed from era to era.
@@ -68,14 +68,14 @@ page that tells the system's story, and the last column links to its pack.
 | 2000[^palm] | Palm OS 3.5 | Palm | Handhelds | [Palm OS 3.5](../packs/palm.md) |
 | 2001[^pocketpc] | Pocket PC 2002, on Windows CE | Microsoft | Handhelds | [Windows CE](../packs/wince.md) |
 | 2009[^bb] | BlackBerry OS 5 | Research In Motion | Handhelds | [BlackBerry OS 5](../packs/blackberry.md) |
-| 2014[^plasma] | KDE Plasma 5 and its Breeze theme | KDE | The modern desktop | [KDE Plasma](../packs/kde-plasma.md) |
-| 2019[^swiftui] | SwiftUI for macOS | Apple | The modern desktop | [SwiftUI for macOS](../packs/swiftui-macos.md) |
-| 2019[^swiftui] | Mac Catalyst: iPad apps on the Mac | Apple | The modern desktop | [Mac Catalyst](../packs/catalyst.md) |
-| 2020[^qt] | Qt 6 | The Qt Company | The modern desktop | [Qt 6](../packs/qt.md) |
-| 2020[^gtk] | GTK 4 | The GTK project | The modern desktop | [GTK 4](../packs/gtk.md) |
-| 2021[^winui] | WinUI 3, in the Windows App SDK | Microsoft | The modern desktop | [Fluent (WinUI 3)](../packs/fluent.md) |
-| 2023[^sonoma] | AppKit on macOS 14 Sonoma | Apple | The modern desktop | [AppKit (macOS 14)](../packs/appkit-classic.md) |
-| 2023[^avalonia] | Avalonia UI 11 | AvaloniaUI | The modern desktop | [Avalonia UI](../packs/avalonia.md) |
+| 2014[^plasma] | KDE Plasma 5 and its Breeze theme | KDE | [The modern desktop](modern-desktop.md#kde-plasma) | [KDE Plasma](../packs/kde-plasma.md) |
+| 2019[^swiftui] | SwiftUI for macOS | Apple | [The modern desktop](modern-desktop.md#swiftui-and-liquid-glass) | [SwiftUI for macOS](../packs/swiftui-macos.md) |
+| 2019[^swiftui] | Mac Catalyst: iPad apps on the Mac | Apple | [The modern desktop](modern-desktop.md#mac-catalyst) | [Mac Catalyst](../packs/catalyst.md) |
+| 2020[^qt] | Qt 6 | The Qt Company | [The modern desktop](modern-desktop.md#qt) | [Qt 6](../packs/qt.md) |
+| 2020[^gtk] | GTK 4 | The GTK project | [The modern desktop](modern-desktop.md#gnome-3-gtk-4-and-libadwaita) | [GTK 4](../packs/gtk.md) |
+| 2021[^winui] | WinUI 3, in the Windows App SDK | Microsoft | [The modern desktop](modern-desktop.md#windows-10-and-11-fluent-and-winui-3) | [Fluent (WinUI 3)](../packs/fluent.md) |
+| 2023[^sonoma] | AppKit on macOS 14 Sonoma | Apple | [The modern desktop](modern-desktop.md#appkit-and-the-mac-snow-leopard-to-sonoma) | [AppKit (macOS 14)](../packs/appkit-classic.md) |
+| 2023[^avalonia] | Avalonia UI 11 | AvaloniaUI | [The modern desktop](modern-desktop.md#avalonia) | [Avalonia UI](../packs/avalonia.md) |
 | 2015[^ionic] | Ionic | Ionic | Touch | [Ionic](../packs/ionic.md) |
 | 2018[^flutter] | Flutter | Google | Touch | [Flutter](../packs/flutter.md) |
 | 2019[^swiftui] | SwiftUI for iOS and iPadOS | Apple | Touch | [SwiftUI for iOS and iPadOS](../packs/swiftui.md) |
@@ -118,7 +118,8 @@ by Hewlett-Packard, IBM, Novell and SunSoft.[^cde] The timeline gives 1995.
 
 **Newton OS 2.1 and Mac Catalyst.** The MessagePad 2000 manual dates from 1997 but does not name the
 version 2.1.[^newton] Apple's announcement of 2019 describes iPad apps running on the Mac without
-using the name Mac Catalyst.[^swiftui]
+using the name Mac Catalyst.[^swiftui] The name appears when the technology shipped with macOS
+Catalina on 7 October 2019.[^catalina] Both are in 2019, the year the timeline gives.
 
 ## Sources
 
@@ -163,6 +164,7 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^bb]: "RIM Introduces the New BlackBerry Bold 9700 Smartphone", press release, Research In Motion, 21 October 2009, with BlackBerry OS 5.0. Internet Archive copy. <https://web.archive.org/web/20120428065332/http://press.rim.com/release.jsp?id=2567> (checked 2026-12-16).
 [^plasma]: "New Plasma brings a cleaner interface on top of a new graphics stack", KDE, 15 July 2014: Plasma 5.0 with the Breeze theme. <https://kde.org/announcements/plasma/5/5.0/> (checked 2026-12-16).
 [^swiftui]: "Apple unveils groundbreaking new technologies for app development", Apple Newsroom, 3 June 2019: SwiftUI for iOS, iPadOS, macOS, watchOS and tvOS, and iPad apps brought to the Mac. <https://www.apple.com/newsroom/2019/06/apple-unveils-groundbreaking-new-technologies-for-app-development/> (checked 2026-12-16).
+[^catalina]: "macOS Catalina is available today", Apple Newsroom, 7 October 2019: Mac Catalyst, which lets developers build Mac versions of their iPad apps. <https://www.apple.com/newsroom/2019/10/macos-catalina-is-available-today/> (checked 2026-12-16).
 [^qt]: "Qt 6.0 Released", Qt blog, The Qt Company, 8 December 2020. <https://www.qt.io/blog/qt-6.0-released> (checked 2026-12-16).
 [^gtk]: "GTK 4.0", GTK Development Blog, 16 December 2020. <https://blog.gtk.org/2020/12/16/gtk-4-0/> (checked 2026-12-16).
 [^winui]: "Windows App SDK release channels", Microsoft Learn: version 1.0 released on 16 November 2021. <https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-channels> (checked 2026-12-16).

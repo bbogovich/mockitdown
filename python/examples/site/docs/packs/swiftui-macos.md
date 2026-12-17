@@ -3,6 +3,9 @@
 The `swiftui` pack draws Mac apps as **macOS 26** shows them: windows with the traffic lights, a glass sidebar and
 toolbar items in glass capsules, the menu bar above them, 13-point text, push buttons, pop-up buttons and check boxes.
 
+How SwiftUI came to the Mac, and then Liquid Glass, is told on the History page [The modern
+desktop](../history/modern-desktop.md#swiftui-and-liquid-glass).
+
 The pack's five platforms share one import, `import SwiftUI`. Choose the Mac with `platform="macos"` on the
 [fence](../installation.md#fence-attributes), or with its device: `device="desktop"` (1280 × 800 points) or `device="wide"` (1440 × 900). The other platforms have
 pages of their own: [iOS and iPadOS](swiftui.md), [watchOS](swiftui-watchos.md), [visionOS](swiftui-visionos.md) and [tvOS](swiftui-tvos.md). Every element and variant offered for macOS is on the
