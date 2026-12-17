@@ -1,11 +1,15 @@
 # Xerox Alto
 
-The **xerox-alto** pack imitates the **Xerox Alto** (1973), the first computer built around a bitmapped
-display and a mouse, and the standard software its disks preserve: the **Executive**, the **Neptune** file
-manager, the **Bravo** editor and **Smalltalk-76**. The display is drawn as it was: 606 × 808 points, taller than
-wide, one bit deep, black on white. Each Alto program takes the whole screen, so there is no desktop, no
-window frame and no icon; Neptune stands for the desktop. The fonts name the Alto's own (`TimesRoman`,
-`Helvetica`, `Gacha`) and fall back to a serif, a sans-serif and a fixed pitch font; nothing is downloaded.
+The **xerox-alto** pack imitates the **Xerox Alto** (1973), the computer that first combined a bitmapped display, a
+mouse and much else that is now familiar in one small machine, and the standard software its disks preserve: the
+**Executive**, the **Neptune** file manager, the **Bravo** editor and **Smalltalk-76**. The display is drawn 606 ×
+808 points (PARC's 1979 report on the Alto counts 608 dots on each of its 808 lines), taller than wide, one bit
+deep, black on white. Each Alto program takes the whole screen, so there is no desktop, no window frame and no icon;
+Neptune stands for the desktop. The fonts name the Alto's own (`TimesRoman`, `Helvetica`, `Gacha`) and fall back to
+a serif, a sans-serif and a fixed pitch font; nothing is downloaded.
+
+How the Alto, Smalltalk and Bravo shaped what came after, and who saw them at PARC, is told on the History page
+[Research and first products](../history/research.md#the-xerox-alto).
 
 [Select it](../tour.md#choosing-a-pack) with `import XeroxAlto` (also `Alto`, `Bravo`, `Neptune`) or
 `pack="xerox-alto"` on the fence. The default device is the whole screen; `device="window"` gives its upper half.
@@ -123,14 +127,15 @@ AltoScreen {
 
 ## Bravo
 
-The first editor to show a page as it would be printed, with a newsletter and its agenda open in two windows. The
-windows share the screen equally; one given a height keeps it and leaves the rest to the others.
+The editor widely regarded as the first to show text on the screen as it would be printed, with a newsletter and its
+agenda open in two windows. The windows share the screen equally; one given a height keeps it and leaves the rest to
+the others.
 
 ```mockitdown
-// Bravo, the Alto's editor and the first to show a page on the screen as it would be printed, editing a document in
-// two windows. Its command line and status line stand at the top with the three pairs of braces for the text last
-// inserted, deleted and searched for; a black bar the screen's width opens each window with the document's name. The
-// white margin at the left is the line-selection bar. The underlined words are the selection.
+// Bravo, the Alto's editor, widely regarded as the first to show text on the screen as it would be printed, editing
+// a document in two windows. Its command line and status line stand at the top with the three pairs of braces for
+// the text last inserted, deleted and searched for; a black bar the screen's width opens each window with the
+// document's name. The white margin at the left is the line-selection bar. The underlined words are the selection.
 import Bravo
 
 AltoScreen {

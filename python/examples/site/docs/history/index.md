@@ -20,8 +20,8 @@ The History has nine pages. Six follow the eras in order, and two follow a singl
 of them. Pages not written yet are listed without a link.
 
 - **Overview**: this page, with the timeline below.
-- **Research and first products**: the laboratories that invented the GUI, and the first computers
-  sold with one.
+- [Research and first products](research.md): the laboratories that invented the GUI, and the first
+  computers sold with one.
 - **Personal computers**: the GUI reaches home and office computers.
 - **The mainstream desktop**: the desktops most people used at work and at home.
 - **The modern desktop**: today's desktops and the toolkits programs are built with.
@@ -39,12 +39,12 @@ page that tells the system's story, and the last column links to its pack.
 
 | Year | System | Made by | Era | Pack |
 |---|---|---|---|---|
-| 1968[^nls] | NLS, the oN-Line System, shown in "the Mother of All Demos" | Augmentation Research Center, Stanford Research Institute (SRI) | Research and first products | [NLS](../retro/nls.md) |
-| 1973[^alto] | Xerox Alto | Xerox Palo Alto Research Center (PARC) | Research and first products | [Xerox Alto](../retro/xerox-alto.md) |
-| 1979 or 1980[^perq-york][^perq-chm] | PERQ | Three Rivers Computer Corporation; ICL in Britain | Research and first products | [PERQ](../retro/perq.md) |
-| 1981[^star] | Xerox Star (8010) | Xerox | Research and first products | [Xerox Star](../retro/xerox-star.md) |
-| 1983[^lisa] | Lisa Office System | Apple | Research and first products | [Lisa Office System](../retro/lisa.md) |
-| 1983[^visi-guide][^visi-byte] | Visi On | VisiCorp | Research and first products | [Visi On](../retro/visi-on.md) |
+| 1968[^nls] | NLS, the oN-Line System, shown in "the Mother of All Demos" | Augmentation Research Center, Stanford Research Institute (SRI) | [Research and first products](research.md#nls-and-the-1968-demo) | [NLS](../retro/nls.md) |
+| 1973[^alto] | Xerox Alto | Xerox Palo Alto Research Center (PARC) | [Research and first products](research.md#the-xerox-alto) | [Xerox Alto](../retro/xerox-alto.md) |
+| 1979 or 1980[^perq-york][^perq-chm] | PERQ | Three Rivers Computer Corporation; ICL in Britain | [Research and first products](research.md#the-perq) | [PERQ](../retro/perq.md) |
+| 1981[^star] | Xerox Star (8010) | Xerox | [Research and first products](research.md#the-xerox-star) | [Xerox Star](../retro/xerox-star.md) |
+| 1983[^lisa] | Lisa Office System | Apple | [Research and first products](research.md#the-apple-lisa) | [Lisa Office System](../retro/lisa.md) |
+| 1983[^visi-guide][^visi-byte] | Visi On | VisiCorp | [Research and first products](research.md#visi-on) | [Visi On](../retro/visi-on.md) |
 | 1984[^lisa] | Macintosh, System 1 to 6 | Apple | Personal computers | [Macintosh](../retro/mac-classic.md) |
 | 1985[^gem-antic][^atari-nyt][^lisa] | GEM on the Atari ST | Digital Research (GEM) and Atari (the ST) | Personal computers | [Atari ST GEM](../retro/gem.md) |
 | 1985[^win1] | Windows 1.0 | Microsoft | Personal computers | [Windows 1.0](../retro/win1.md) |
@@ -128,7 +128,7 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^alto]: C. P. Thacker, E. M. McCreight, B. W. Lampson, R. F. Sproull and D. R. Boggs, "Alto: A Personal Computer", Xerox PARC report CSL-79-11 (1979): designed by the Xerox Palo Alto Research Center during early 1973. Copy kept by Butler Lampson. <https://bwlampson.site/25-Alto/25-AltoOCR.htm> (checked 2026-12-16).
 [^perq-york]: "ICL PERQ 1", Department of Computer Science, University of York, 50 years exhibition: first order June 1979, launched August 1979 at SIGGRAPH; ICL bought the design. <https://www.york.ac.uk/computer-science/about/news/50-years/exhibition/icl-perq/> (checked 2026-12-16).
 [^perq-chm]: "PERQ 1 computer system", catalog number 102674688, Computer History Museum: made by Three Rivers Computer Corporation, dated 1980. <https://www.computerhistory.org/collections/catalog/102674688> (checked 2026-12-16).
-[^star]: David Canfield Smith, C. Irby, R. Kimball and B. Verplank, "Designing the Star User Interface", Byte, April 1982: Xerox announced the 8010 Star in April 1981. Reprinted by GUIdebook. <https://guidebookgallery.org/articles/designingthestaruserinterface/> (checked 2026-12-16).
+[^star]: David Canfield Smith, Charles Irby, Ralph Kimball, Bill Verplank and Eric Harslem, "Designing the Star User Interface", Byte, April 1982: Xerox announced the 8010 Star in April 1981. Reprinted by GUIdebook. <https://guidebookgallery.org/articles/designingthestaruserinterface/> (checked 2026-12-16).
 [^lisa]: "The Lisa: Apple's Most Influential Failure", Computer History Museum blog: the Lisa announced 19 January 1983, the Macintosh shipped in January 1984, GEM from Digital Research in 1985. <https://computerhistory.org/blog/the-lisa-apples-most-influential-failure/> (checked 2026-12-16).
 [^visi-guide]: "Visi On Applications Manager User's Guide", VisiCorp, copyright 1983. Internet Archive. <https://archive.org/details/visi-on-applications-manager-users-guide> (checked 2026-12-16).
 [^visi-byte]: "Visi On's Interface Design", Byte, July 1983: Visi On scheduled for late summer. Reprinted by GUIdebook. <https://guidebookgallery.org/articles/visionsinterfacedesign/> (checked 2026-12-16).

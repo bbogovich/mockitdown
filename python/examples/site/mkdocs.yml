@@ -137,6 +137,7 @@ nav:
   - Gallery: https://bbogovich.github.io/mockitdown/gallery/
   - History:
     - Overview: history/index.md
+    - Research and first products: history/research.md
   - Definition: https://bbogovich.github.io/mockitdown/definition/
   - Specification: https://bbogovich.github.io/mockitdown/specification/
   - Implementation: https://bbogovich.github.io/mockitdown/implementation/

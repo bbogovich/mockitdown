@@ -1,10 +1,13 @@
 # PERQ
 
-The **perq** pack imitates the **Three Rivers (ICL) PERQ** (1980), the first graphical workstation to be sold, running
+The **perq** pack imitates the **Three Rivers (ICL) PERQ** (1980), one of the first graphical workstations to be sold, running
 the **PERQ Operating System**, POS F.1. The display is drawn as it was: 768 × 1024 points, taller than wide, one
 bit deep, black on white. POS runs one program at a time and each owns the whole screen, so there is no desktop and
 no window manager: the pack's desktop is the shell's command screen with its one pop-up menu. The fonts name POS's
 own 9 × 13 face (`Fix13`) and fall back to a fixed-width one; nothing is downloaded.
+
+How the PERQ came to be sold, and when, is told on the History page [Research and first
+products](../history/research.md#the-perq).
 
 [Select it](../tour.md#choosing-a-pack) with `import PERQ` (also `POS`) or `pack="perq"` on the fence. The
 default device is the whole screen; `device="window"` gives its upper half. Elements:

@@ -14,6 +14,9 @@ a command's shortcut and in LisaCalc's status panel (`Image(systemName: "apple.l
 back the same way as the Macintosh pack (`ChicagoFLF`, `Chicago`, `Charcoal`, `Geneva`, then a
 sans-serif); nothing is downloaded.
 
+How the Lisa came to look as it does, and what it took from Xerox, is told on the History page [Research and first
+products](../history/research.md#the-apple-lisa).
+
 [Select it](../tour.md#choosing-a-pack) with `import Lisa` (also `LisaOffice`) or `pack="lisa"` on the fence. The default device is
 the 720 × 364 screen; `device="window"` makes the frame one document window and `device="dialog"` a
 dialog box. Elements: `MenuBar`, `Menu`, `MenuItem`, `MenuSeparator`, `Desktop`, `Window`

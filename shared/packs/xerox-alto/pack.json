@@ -446,7 +446,7 @@
         "status": "subtitle"
       },
       "sample": "Bravo(status: \"1264 bytes read from Memo.bravo\") { BravoWindow(\"Memo.bravo\") { BravoHeading(\"Meeting\"); BravoParagraph(\"The group meets on Thursday at ten in the commons. Please bring your notes on the new fonts.\") } }.frame(width: 606, height: 240)",
-      "doc": "Bravo, the first WYSIWYG editor: its command line and status line across the top, then one or more BravoWindow"
+      "doc": "Bravo, widely regarded as the first WYSIWYG editor: its command line and status line across the top, then one or more BravoWindow"
     },
     "BravoWindow": {
       "role": "card",

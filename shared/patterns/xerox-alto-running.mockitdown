@@ -1,7 +1,7 @@
-// Bravo, the Alto's editor and the first to show a page on the screen as it would be printed, editing a document in
-// two windows. Its command line and status line stand at the top with the three pairs of braces for the text last
-// inserted, deleted and searched for; a black bar the screen's width opens each window with the document's name. The
-// white margin at the left is the line-selection bar. The underlined words are the selection.
+// Bravo, the Alto's editor, widely regarded as the first to show text on the screen as it would be printed, editing
+// a document in two windows. Its command line and status line stand at the top with the three pairs of braces for
+// the text last inserted, deleted and searched for; a black bar the screen's width opens each window with the
+// document's name. The white margin at the left is the line-selection bar. The underlined words are the selection.
 import Bravo
 
 AltoScreen {

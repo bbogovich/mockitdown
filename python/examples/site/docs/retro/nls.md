@@ -9,6 +9,9 @@ San Francisco that video was projected onto a large screen. What people saw was 
 **monochrome television picture**: light, slightly blooming characters on a dark grey field, with scan
 lines and a dim rim.
 
+How NLS and its demonstration shaped what came after is told on the History page [Research and first
+products](../history/research.md#nls-and-the-1968-demo).
+
 What was on that screen, and what this pack draws:
 
 - **Structured statements.** A file is a hierarchy of statements numbered `1`, `1a`, `1a1`, `1a1a`

@@ -1,7 +1,7 @@
 # Xerox Star
 
-The **xerox-star** pack imitates the **Xerox 8010 Information System — "Star"** (1981), the first
-commercial computer sold with a graphical user interface. Its 1-bit, black-on-white bitmapped screen
+The **xerox-star** pack imitates the **Xerox 8010 Information System — "Star"** (1981), one of the
+first computers sold with a graphical user interface. Its 1-bit, black-on-white bitmapped screen
 shows a light grey stippled **desktop** with white **pictogram icons** (documents, folders, printers,
 in- and out-baskets, file drawers, printers); documents, record files and folders carry their names
 inside the pictogram, the others in a box below the picture. Opened icons become **windows** whose
@@ -13,6 +13,9 @@ the **universal commands** — Move, Copy, Delete, Show Properties (PROPS), Agai
 on the keyboard that act on whatever is selected. **Property sheets** are forms with boxed text fields
 and rows of choice boxes in which the chosen value is shown in reverse video. Text uses the stack
 `Helvetica`, Arial, sans-serif; document pages use a serif.
+
+How the Star was designed, and what it took from the Alto, is told on the History page [Research and first
+products](../history/research.md#the-xerox-star).
 
 [Select it](../tour.md#choosing-a-pack) with `import XeroxStar` (also `Star8010`, `Xerox`) or `pack="xerox-star"`. Elements:
 `Desktop`, `IconRow`/`IconColumn`, `DesktopIcon` (pictograms named `"Document"`, `"Folder"`,

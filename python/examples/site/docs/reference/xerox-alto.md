@@ -33,7 +33,7 @@ AltoScreen { Executive("XEROX Alto Executive/11", subtitle: "OS Version 18/16 --
 
 ### `Bravo`
 
-Bravo, the first WYSIWYG editor: its command line and status line across the top, then one or more BravoWindow
+Bravo, widely regarded as the first WYSIWYG editor: its command line and status line across the top, then one or more BravoWindow
 
 <p class="ref-props">role <code>card</code> · arguments <code>title</code>, <code>status</code> · defaults <code>title: &quot;READY: Select operand or type command&quot;</code></p>
 

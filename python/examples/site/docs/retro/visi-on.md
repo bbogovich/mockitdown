@@ -1,9 +1,12 @@
 # Visi On
 
-The **visi-on** pack imitates **VisiCorp Visi On 1.0** (1983), the first graphical environment for the IBM PC, with its
+The **visi-on** pack imitates **VisiCorp Visi On 1.0** (1983), the first graphical environment for MS-DOS on the IBM PC to be released, with its
 Applications Manager. It ran on the CGA's 640 × 200 screen, one bit deep, whose pixels were about twice as tall as
 wide, so the pack's screen is 640 × 400 points: a horizontal and a vertical rule are both two points thick and a letter
 stands 8 × 16. The letters are the reader's fixed-width font (Menlo first) stretched upwards; nothing is downloaded.
+
+How Visi On came to be, and why it looks as it does, is told on the History page [Research and first
+products](../history/research.md#visi-on).
 
 [Select it](../tour.md#choosing-a-pack) with `import VisiOn` (also `VisiCorp` or `ApplicationsManager`) or
 `pack="visi-on"` on the fence. Elements:
