@@ -1,5 +1,5 @@
-"""R-PACK-012 TC-1: the example site's header tabs — seven top-level sections, Designer second (after
-the first tab, User guide) and Gallery third, sticky tabs; R-PACK-008 TC-1 step 6: the order of the Retro and Mobile groups. The built pages of both sites are checked again by the Pages workflow (R-WEB-004 TC-9)."""
+"""R-PACK-012 TC-1: the example site's header tabs — eight top-level sections, Designer second (after
+the first tab, User guide), Gallery third and History fourth (R-PACK-049.C1), sticky tabs; R-PACK-008 TC-1 step 6: the order of the Retro and Mobile groups. The built pages of both sites are checked again by the Pages workflow (R-WEB-004 TC-9)."""
 
 import re
 import unittest
@@ -10,7 +10,7 @@ from pack_groups import MOBILE, RETRO, RETRO_MOBILE
 MKDOCS = ROOT / "examples" / "site" / "mkdocs.yml"
 GALLERY = "https://bbogovich.github.io/mockitdown/gallery/"
 DESIGNER = "https://bbogovich.github.io/mockitdown/designer/"
-TABS = ["User guide", "Designer", "Gallery", "Definition", "Specification", "Implementation", "Reference"]
+TABS = ["User guide", "Designer", "Gallery", "History", "Definition", "Specification", "Implementation", "Reference"]
 
 
 def top_level_nav(text: str) -> list[tuple[str, str]]:
@@ -31,7 +31,7 @@ class TestSiteNav(unittest.TestCase):
     def setUp(self):
         self.text = MKDOCS.read_text(encoding="utf-8")
 
-    def test_seven_header_tabs_in_order(self):
+    def test_eight_header_tabs_in_order(self):
         self.assertEqual([t for t, _ in top_level_nav(self.text)], TABS)
 
     def test_gallery_tab_links_the_published_gallery(self):

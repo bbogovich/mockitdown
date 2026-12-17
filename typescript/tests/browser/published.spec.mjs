@@ -9,7 +9,7 @@ import { expect, test } from "@playwright/test";
 const GALLERY = new URL(process.env.GALLERY_URL ?? "http://127.0.0.1:8174/gallery/");
 const SITE = new URL("../", GALLERY);
 const DESIGNER = new URL("designer/", SITE);
-const TABS = ["User guide", "Designer", "Gallery", "Definition", "Specification", "Implementation", "Reference"];
+const TABS = ["User guide", "Designer", "Gallery", "History", "Definition", "Specification", "Implementation", "Reference"];
 
 /** Record every request of `page`: those outside `root` (/gallery/ by default, C30) and those that fail. */
 function watch(page, root = GALLERY) {
@@ -56,7 +56,7 @@ test("TC-9 step 4: the assembled gallery holds the pages, the package and the sh
   }
 });
 
-test("TC-9 step 5: both sites show the seven header tabs, Designer second linking to /designer/ and Gallery to /gallery/ (R-PACK-012.C6)", async ({ page }) => {
+test("TC-9 step 5: both sites show the eight header tabs, Designer second linking to /designer/, Gallery to /gallery/ and History to /demos/history/ (R-PACK-012.C6, R-PACK-049.C1)", async ({ page }) => {
   // The documentation site is mounted at / (its first page is /definition/); the example site at /demos/.
   for (const path of ["definition/", "demos/"]) {
     await page.goto(new URL(path, SITE).href);
@@ -66,6 +66,8 @@ test("TC-9 step 5: both sites show the seven header tabs, Designer second linkin
     expect(new URL(designer, page.url()).pathname, `${path}: Designer tab`).toMatch(/\/designer\/$/);
     const gallery = await tabs.nth(2).getAttribute("href");
     expect(new URL(gallery, page.url()).pathname, `${path}: Gallery tab`).toMatch(/\/gallery\/$/);
+    const history = await tabs.nth(3).getAttribute("href");
+    expect(new URL(history, page.url()).pathname, `${path}: History tab`).toMatch(/\/demos\/history\/$/);
   }
 });
 

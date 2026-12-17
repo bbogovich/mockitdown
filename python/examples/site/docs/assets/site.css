@@ -11,9 +11,14 @@
 .ref-card figure, .ref-card .mockitdown { margin: 8px 0; overflow-x: auto; }
 .ref-card details { margin: 4px 0 8px; font-size: .7rem; }
 
-/* Header tabs (Demo, Definition, Specification, Implementation, Reference) stay visible at every
+/* Header tabs (User guide, Designer, Gallery, History, Definition, Specification, Implementation, Reference) stay visible at every
    width: the theme hides them below 1220 px and moves them into the drawer. */
 @media screen and (max-width: 76.2344em) {
   .md-tabs { display: block; }
   .md-tabs__list { white-space: nowrap; overflow-x: auto; }
 }
+
+/* History (R-PACK-049.C9): the same task or element in several packs side by side,
+   <div class="history-compare" markdown> around the blocks. */
+.history-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+.history-compare > * { min-width: 0; margin: 0; overflow-x: auto; }

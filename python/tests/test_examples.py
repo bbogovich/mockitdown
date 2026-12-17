@@ -31,7 +31,7 @@ except ImportError:  # pragma: no cover
 
 def convert(path):
     md = markdown.Markdown(extensions=[
-        "admonition", "attr_list", "md_in_html", "tables", "pymdownx.details",
+        "admonition", "attr_list", "md_in_html", "tables", "footnotes", "pymdownx.details",
         "pymdownx.tabbed",
         "mockitdown",
         "pymdownx.superfences",
@@ -309,6 +309,18 @@ class ZensicalBuildTests(unittest.TestCase):
             if section:
                 self.assertIn(f' id="{section}"', built[f"swiftui-{platform}"])
         self.assertNotIn('id="trademarks"', (SITE / "site" / "reference" / "base" / "index.html").read_text(encoding="utf-8"))
+        # R-PACK-049 TC-2 step 1 (C5): each built History page lists its footnotes under its closing Sources heading
+        from history_pages import existing_pages
+        for name in existing_pages():
+            built = SITE / "site" / "history" / ("" if name == "index.md" else name[:-3]) / "index.html"
+            html = built.read_text(encoding="utf-8")
+            with self.subTest(history=name):
+                article = html[html.index('id="sources"'):]
+                article = article[:article.index("</article>")]
+                self.assertNotIn("<h2", article)
+                self.assertEqual(html.count('class="footnote"'), 1)
+                self.assertIn('class="footnote"', article)
+                self.assertNotIn('class="mkd-error', html)
 
 
 if __name__ == "__main__":
