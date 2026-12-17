@@ -189,6 +189,16 @@ the anchors Python-Markdown's `toc` gives them, and a page's section by anchor. 
 nav entry and, on the overview, the link in *How it is organised* and the era links of its timeline rows; nothing in
 the tools or tests changes.
 
+The era pages follow the first, `research.md` (1963 to 1983, #224): a short introduction, *Words used on this page*
+for the terms a reader may not know, then one level-two section per system in timeline order (its anchor is what the
+overview's Era cell links), a level-three section where one system has several contributions, a closing comparison,
+*Where the sources differ* giving each version of a disputed fact with its source, and *Sources*. A system with a pack
+shows its contribution in a `mockitdown` fence in that pack, followed by a caption paragraph that begins
+`Drawn with the [<Name> pack](../retro/<pack>.md):` and says what the mockup shows; the pack page carries one sentence after its introduction linking back to
+the section. Footnote labels are short names of the source (`[^lampson]`), one definition per source, reused for each
+fact it supports. Where a source shows a pack page wrong about history, the pack page (and the pack's docs and
+reference, if they repeat it) is corrected in the same issue.
+
 Citations are footnotes (Python-Markdown's `footnotes`, enabled in `mkdocs.yml`): each definition names the source,
 its publisher and date, the fact it supports, the URL and `(checked YYYY-MM-DD)`. The extension places its list at the
 end of the page, which is under the page's last heading, *Sources*, so the rendered list sits there (R-PACK-049.C5)
@@ -360,3 +370,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.206 | 2026-12-16 | The local published-site check passes on macOS (a longer connection queue for `http.server`); the action versions of the four workflows, all on Node 24 (#219) |
 | 0.3.208 | 2026-12-16 | The version's one source, `pyproject.toml`, and how `__version__` reads it (R-REPO-003.C11, #221) |
 | 0.3.212 | 2026-12-16 | Header tabs: History after Gallery on both sites; the History section, `history_pages.py` and the link script (R-PACK-049, #223) |
+| 0.3.214 | 2026-12-16 | The History's first era page, `research.md`, and the pattern the era pages follow (R-PACK-049, #224) |
