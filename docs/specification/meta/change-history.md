@@ -12,6 +12,8 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.29.2 | 2026-12-17 | `PACK.5` | R-PACK-050 C1 as built: one import module, OpenStep, matched in any case (#237) |
+| 0.29.1 | 2026-12-17 | `PACK.5` | As built (#237): R-PACK-050 C4 leaves the check mark, the two arrows, Reply, Forward and Improv's icon black; TC-1 and TC-M1 written |
 | 0.29.0 | 2026-12-17 | `ADR.3`, `WEB.1` | TypeScript releases also published to the npm registry (SRC-35) |
 | 0.28.0 | 2026-12-17 | `PACK.1`, `PACK.5` | the final, colour release of NeXTSTEP as a new Retro pack openstep (SRC-34) |
 | 0.27.7 | 2026-12-16 | `PACK.5` | as built (#227): R-PACK-025 TC-1 follows the Retro menu's year order again |

@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.28.0
+spec_version: 0.29.2
 status: draft
 updated: 2026-12-17
 page_id: PACK.5
@@ -2913,14 +2913,53 @@ tokens, icons and period.
 reference and gallery, conformance, colour present in icons and examples, the import module, the History's
 checks), TC-M1 (visual comparison with screenshots of OPENSTEP 4.2 on a colour display).
 
+**As built (#237).** The label is "OPENSTEP 4.2 (1997)": the release notes of OPENSTEP 4.2 carry Apple's
+copyright of 1997 and were online by January 1997, and the release shipped in June 1997. The greys are those
+of `nextstep`; the named colours are the fractions `NSColor` gives in NeXT's Application Kit reference, and
+the workspace background, the Dock tile's shading and the icons' colours were measured in colour screenshots
+of OPENSTEP 4.2. The pack page names every colour's source and what the sources leave open. The check mark,
+the two arrows, Reply, Forward and Lotus Improv's icon stay black: the first five are button glyphs, and no
+source shows Improv's icon in colour. The pack lists one module, `OpenStep`: imports are matched in any case and two names differing only in case would collide, so `import OPENSTEP` reaches the same pack.
+
+**R-PACK-050.TC-1 — The OPENSTEP pack, its colour and its place**
+
+1. Python test (`test_retro_openstep.py`): the pack's `framework`, `version`, modules and label "OPENSTEP 4.2 (1997)";
+   `import OpenStep` and `import OPENSTEP` select `openstep`, and `nextstep` no longer accepts them; the pack stands
+   in the Retro group after `cde` and before `macos9`.
+2. It offers every element, element name, icon name, device and option of `nextstep`, and every element sample renders
+   without a diagnostic in the same structure as in `nextstep`; the Application Kit's rules come from the partial
+   `_partials/next-appkit.css`, imported by both packs.
+3. The frame, menu and control tokens are `nextstep`'s greys; the icons, the workspace background, pictures and
+   charts are in colour, in light and dark, and no dither filter is applied; every icon `nextstep` draws has a colour
+   version but for the check mark, the two arrows, Reply, Forward and Improv's icon.
+4. The NeXT logo is a glyph on the Dock's first tile and the trademark notice is declared; the three examples
+   `openstep-desktop`, `openstep-running` and `openstep-project-builder` are shared patterns for `openstep` only, on
+   the `screen` device with chrome `none` and a title starting "OPENSTEP 4.2: ", and show colour; every other
+   shared example is shown; the Reference page, the gallery entry and the conformance case `openstep-screen` are
+   generated.
+5. The pack page states the screen size, every token colour with its source and that OPENSTEP had no dark mode;
+   `nextstep`'s page names the greyscale NeXTSTEP 3.x and links to `openstep`; the History's timeline row and the
+   section "OPENSTEP and the purchase of NeXT" with its `openstep` block link to the pack page and back.
+6. Browser test (`retro-openstep.spec.mjs`): in the gallery, the examples open on the 1120 × 832 screen in light and
+   dark with the workspace background `#555577`, the key window's title bar black (white in dark) and the others
+   grey, the windows inside the screen and left of the Dock, the Dock at the right edge from the NeXT logo to the
+   Recycler, and the icons in colour.
+
+**R-PACK-050.TC-M1 — The pack looks like OPENSTEP 4.2 on a colour display**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark, and with the wide letters of R-WEB-005.C7) beside colour screenshots of OPENSTEP 4.2, and record any difference
+on the issue as a finding (fixed in the same issue, or a follow-up bug citing the clause). Before and after the change,
+every `nextstep` example and element sample renders pixel for pixel the same (C10).
+
 **Realizes.** F-3
 
 | | Statement |
 |---|---|
-| C1 | The pack `openstep` MUST imitate OPENSTEP 4.2 for Mach, the final release of the NeXTSTEP line, on a colour display, with `framework` naming it, `version` "OPENSTEP 4.2", the import modules `OPENSTEP` and `OpenStep` (which the `nextstep` pack no longer accepts; it keeps `NeXTSTEP` and `AppKitNeXT`), and the menu label "OPENSTEP 4.2 (<year>)" with the year of its release confirmed at a primary source; it MUST stand in the Retro group in its year's place (R-PACK-008.C9, R-PACK-012.C9). |
+| C1 | The pack `openstep` MUST imitate OPENSTEP 4.2 for Mach, the final release of the NeXTSTEP line, on a colour display, with `framework` naming it, `version` "OPENSTEP 4.2", the import module `OpenStep`, which an import matches in any case, so that `import OPENSTEP` selects it too (the `nextstep` pack no longer accepts it; it keeps `NeXTSTEP` and `AppKitNeXT`), and the menu label "OPENSTEP 4.2 (<year>)" with the year of its release confirmed at a primary source; it MUST stand in the Retro group in its year's place (R-PACK-008.C9, R-PACK-012.C9). |
 | C2 | It MUST offer every element, element name (the Application Kit's and the `NS…` names), icon name, device and option of the `nextstep` pack, drawn with the same window frames, title bars, miniaturize and close buttons, resize bar, menu columns, torn-off menus, left-hand scrollers, browser, shelf and Dock; the rules the two packs share MUST come from a stylesheet partial (R-PACK-018.C9), not a copy. |
 | C3 | Its default device MUST be the 640 × 480 window of `nextstep`, and its `screen` device a colour screen of a size OPENSTEP 4.2 ran at (such as the NeXTstation Color's 1120 × 832 or a PC's 1024 × 768), confirmed at a source and stated on the pack page. |
-| C4 | The window frames, menus and controls MUST be drawn in the greys OPENSTEP drew them in on a colour display, and colour MUST appear where OPENSTEP showed it: the pack's own icons drawn in colour (colour versions of every icon `nextstep` draws, its application icons included), the workspace's background colour, pictures, charts, heat maps, emoji, the colour well and documents in their own colours, never dithered; every colour a token names MUST be stated on the pack page with the source it was read from. |
+| C4 | The window frames, menus and controls MUST be drawn in the greys OPENSTEP drew them in on a colour display, and colour MUST appear where OPENSTEP showed it: the pack's own icons drawn in colour (colour versions of every icon `nextstep` draws, its application icons included, but for the check mark, the two arrows, Reply, Forward and Lotus Improv's icon, which stay black as in `nextstep`), the workspace's background colour, pictures, charts, heat maps, emoji, the colour well and documents in their own colours, never dithered; every colour a token names MUST be stated on the pack page with the source it was read from. |
 | C5 | `appearance: dark` MUST turn the greys round as `nextstep` does (OPENSTEP had no dark mode, and the pack page MUST say so), keeping the icons' and documents' colours. |
 | C6 | The pack MUST declare its period (R-PACK-031): colour icons as in C4, every shared example of `shared/patterns/` shown in OPENSTEP's own forms with no omission (the forms of R-PACK-008.C23: a segmented control as a radio matrix, a switch as a raised box, a toast as a panel), in colour where OPENSTEP showed colour. |
 | C7 | The pack MUST show three examples of its own, each a pattern of `shared/patterns/` with `"packs": ["openstep"]`, device `screen`, chrome `none` and a title starting "OPENSTEP 4.2: ": `openstep-desktop`, the Workspace Manager as in `nextstep-desktop` with colour icons; `openstep-running`, applications running with their documents in colour; and one application mimic `nextstep` does not show, of an application that shipped with or for OPENSTEP 4.2 (for example Interface Builder, Project Builder or OmniWeb), every document and person invented; the conformance corpus MUST hold a case `openstep-screen` generated from `openstep-desktop` (R-REPO-004.C2). |
@@ -2943,7 +2982,8 @@ checks), TC-M1 (visual comparison with screenshots of OPENSTEP 4.2 on a colour d
 
 | Version | Date | Change |
 |---|---|---|
-| 0.28.0 | 2026-12-17 | New R-PACK-050: OPENSTEP pack |
+| 0.29.2 | 2026-12-17 | as built (#237): C1 names one import module, OpenStep, matched in any case so import OPENSTEP selects it too; two names differing only in case collide |
+| 0.29.1 | 2026-12-17 | as built (#237): the check mark, the two arrows, Reply, Forward and Improv's icon stay black as in nextstep; TC-1 (test_retro_openstep.py, retro-openstep.spec.mjs) and TC-M1 written; the prose names the label's year and where the colours come from |
 | 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |
 | 0.27.6 | 2026-12-16 | as built (#234): the designer's rendered also waits for its gallery and its inspector, whose pack choices are drawn once the packs and the pack index are both read; TC-2 and TC-6 name the test of the index read before the packs |
 | 0.27.4 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |
@@ -3023,6 +3063,7 @@ checks), TC-M1 (visual comparison with screenshots of OPENSTEP 4.2 on a colour d
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.29.1 | 2026-12-17 | as built (#237): the check mark, the two arrows, Reply, Forward and Improv's icon stay black as in nextstep; TC-1 (test_retro_openstep.py, retro-openstep.spec.mjs) and TC-M1 written; the prose names the label's year and where the colours come from |
 | 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |
 | 0.27.6 | 2026-12-16 | as built (#234): the designer's rendered also waits for its gallery and its inspector, whose pack choices are drawn once the packs and the pack index are both read; TC-2 and TC-6 name the test of the index read before the packs |
 | 0.27.4 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |

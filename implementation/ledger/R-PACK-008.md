@@ -2,9 +2,9 @@
 requirement: R-PACK-008
 title: Shipped packs
 status: implemented
-version: 0.27.4
-date: 2026-12-16
-issue: 222
+version: 0.28.0
+date: 2026-12-17
+issue: 237
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 222
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.28.0 | 2026-12-17 | implemented | #237 | C7, C9, C13: openstep in the Retro group between cde and macos9, in pack_groups.py, the example site's menu and Reference menu (#237) | [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.27.4 | 2026-12-16 | implemented | #222 | as built (#222): C9, C43, TC-1 step 6: newton, palm, wince and blackberry in RETRO_MOBILE with their years in LABELS; the web packs placed by their labels in the menus, not after a named neighbour; IT-39 | [Pack authoring guide](../narrative/pack-authoring.md), [Testing](../narrative/testing.md) |
 | 0.27.3 | 2026-12-16 | implemented | #217 | as built (#217): C44, android fg-3 #615c66 light and #b7b3bd dark, flutter #b8b3bd dark, at AA on every surface; a tinted chart's labels from base | [Packs: the system shells and the shared examples](../narrative/architecture/packs-systems.md), [Testing](../narrative/testing.md) |
 | 0.26.27 | 2026-12-16 | implemented | #220 | C47, C49: --mkd-stat-narrow in base and data-columns on a grid size three key figures in a phone's row at 20px in every pack that draws them larger; win31's figures 20px; mantine's steps smaller on a phone; IT-101 (#220) | [Packs: the system shells and the shared examples](../narrative/architecture/packs-systems.md), [Testing](../narrative/testing.md) |

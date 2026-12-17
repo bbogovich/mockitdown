@@ -198,7 +198,7 @@ R-PACK-046 | requirements | active | 0.25.28 r2 | PACK.5 | Flutter pack
 R-PACK-047 | requirements | active | 0.27.6 r8 | PACK.5 | Platforms of a pack
 R-PACK-048 | requirements | active | 0.27.1 r5 | PACK.5 | SwiftUI by platform
 R-PACK-049 | requirements | active | 0.27.5 r1 | PACK.1 | History section of the example site
-R-PACK-050 | requirements | active | 0.28.0 r0 | PACK.5 | OPENSTEP pack
+R-PACK-050 | requirements | active | 0.29.2 r2 | PACK.5 | OPENSTEP pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
 R-REND-003 | requirements | active | 0.12.10 r2 | REND.1 | Attributes on the markup

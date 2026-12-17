@@ -2,8 +2,8 @@
 id: R-PACK-050
 title: OPENSTEP pack
 status: active
-version: 0.28.0
-rev: 0
+version: 0.29.2
+rev: 2
 page: PACK.5
 slot: reqs
 order: 999
@@ -11,14 +11,14 @@ source: [SRC-34]
 realizes: [F-3]
 constrained_by: [A-PACK-2]
 requires: [R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-PACK-049]
-hash: e73650826ef7
+hash: 164b0e605004
 refs: [ADR-16, F-3, R-PACK-008, R-PACK-012, R-PACK-018, R-PACK-031, R-PACK-049, R-REPO-004]
 ---
 
-C1: The pack `openstep` MUST imitate OPENSTEP 4.2 for Mach, the final release of the NeXTSTEP line, on a colour display, with `framework` naming it, `version` "OPENSTEP 4.2", the import modules `OPENSTEP` and `OpenStep` (which the `nextstep` pack no longer accepts; it keeps `NeXTSTEP` and `AppKitNeXT`), and the menu label "OPENSTEP 4.2 (<year>)" with the year of its release confirmed at a primary source; it MUST stand in the Retro group in its year's place (R-PACK-008.C9, R-PACK-012.C9).
+C1: The pack `openstep` MUST imitate OPENSTEP 4.2 for Mach, the final release of the NeXTSTEP line, on a colour display, with `framework` naming it, `version` "OPENSTEP 4.2", the import module `OpenStep`, which an import matches in any case, so that `import OPENSTEP` selects it too (the `nextstep` pack no longer accepts it; it keeps `NeXTSTEP` and `AppKitNeXT`), and the menu label "OPENSTEP 4.2 (<year>)" with the year of its release confirmed at a primary source; it MUST stand in the Retro group in its year's place (R-PACK-008.C9, R-PACK-012.C9).
 C2: It MUST offer every element, element name (the Application Kit's and the `NS…` names), icon name, device and option of the `nextstep` pack, drawn with the same window frames, title bars, miniaturize and close buttons, resize bar, menu columns, torn-off menus, left-hand scrollers, browser, shelf and Dock; the rules the two packs share MUST come from a stylesheet partial (R-PACK-018.C9), not a copy.
 C3: Its default device MUST be the 640 × 480 window of `nextstep`, and its `screen` device a colour screen of a size OPENSTEP 4.2 ran at (such as the NeXTstation Color's 1120 × 832 or a PC's 1024 × 768), confirmed at a source and stated on the pack page.
-C4: The window frames, menus and controls MUST be drawn in the greys OPENSTEP drew them in on a colour display, and colour MUST appear where OPENSTEP showed it: the pack's own icons drawn in colour (colour versions of every icon `nextstep` draws, its application icons included), the workspace's background colour, pictures, charts, heat maps, emoji, the colour well and documents in their own colours, never dithered; every colour a token names MUST be stated on the pack page with the source it was read from.
+C4: The window frames, menus and controls MUST be drawn in the greys OPENSTEP drew them in on a colour display, and colour MUST appear where OPENSTEP showed it: the pack's own icons drawn in colour (colour versions of every icon `nextstep` draws, its application icons included, but for the check mark, the two arrows, Reply, Forward and Lotus Improv's icon, which stay black as in `nextstep`), the workspace's background colour, pictures, charts, heat maps, emoji, the colour well and documents in their own colours, never dithered; every colour a token names MUST be stated on the pack page with the source it was read from.
 C5: `appearance: dark` MUST turn the greys round as `nextstep` does (OPENSTEP had no dark mode, and the pack page MUST say so), keeping the icons' and documents' colours.
 C6: The pack MUST declare its period (R-PACK-031): colour icons as in C4, every shared example of `shared/patterns/` shown in OPENSTEP's own forms with no omission (the forms of R-PACK-008.C23: a segmented control as a radio matrix, a switch as a raised box, a toast as a panel), in colour where OPENSTEP showed colour.
 C7: The pack MUST show three examples of its own, each a pattern of `shared/patterns/` with `"packs": ["openstep"]`, device `screen`, chrome `none` and a title starting "OPENSTEP 4.2: ": `openstep-desktop`, the Workspace Manager as in `nextstep-desktop` with colour icons; `openstep-running`, applications running with their documents in colour; and one application mimic `nextstep` does not show, of an application that shipped with or for OPENSTEP 4.2 (for example Interface Builder, Project Builder or OmniWeb), every document and person invented; the conformance corpus MUST hold a case `openstep-screen` generated from `openstep-desktop` (R-REPO-004.C2).

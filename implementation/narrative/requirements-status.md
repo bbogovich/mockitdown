@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (31)
+## Changes pending (32)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -39,6 +39,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REPO-001 | Repository layout | 0.6.0 | 0.26.7 | 2026-11-25 | #1 |
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
+| R-WEB-007 | TypeScript release builds on GitHub and npm | 0.23.3 | 0.29.0 | 2026-12-14 | #63 |
 
 ## Not started (13)
 
@@ -117,7 +118,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
-| R-PACK-008 | Shipped packs | 0.27.4 | 0.27.4 | 2026-12-16 | #222 |
+| R-PACK-008 | Shipped packs | 0.28.0 | 0.28.0 | 2026-12-17 | #237 |
 | R-PACK-009 | The core vocabulary | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-012 | Pack reference gallery and site sections | 0.27.0 | 0.27.0 | 2026-12-16 | #227 |
@@ -154,6 +155,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-047 | Platforms of a pack | 0.27.6 | 0.27.6 | 2026-12-16 | #234 |
 | R-PACK-048 | SwiftUI by platform | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-17 | #231 |
+| R-PACK-050 | OPENSTEP pack | 0.29.2 | 0.29.2 | 2026-12-17 | #237 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
@@ -167,7 +169,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-013 | Rows without overlap | 0.15.2 | 0.15.2 | 2026-11-28 | #102 |
 | R-REND-014 | Shape framing | 0.25.22 | 0.25.22 | 2026-12-15 | #180 |
 | R-REPO-002 | Shared assets are the single source | 0.23.12 | 0.23.12 | 2026-12-14 | #140 |
-| R-REPO-003 | The Python variant after the move | 0.26.28 | 0.26.28 | 2026-12-16 | #221 |
+| R-REPO-003 | The Python variant after the move | 0.26.28 | 0.26.28 | 2026-12-17 | #232 |
 | R-REPO-004 | Conformance corpus | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
 | R-TOOL-001 | The editable view: mockitdown-editor | 0.13.4 | 0.13.4 | 2026-11-28 | #25 |
 | R-TOOL-002 | The outline: mockitdown-outline | 0.26.18 | 0.26.18 | 2026-12-16 | #210 |
@@ -188,5 +190,4 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-WEB-004 | Pack gallery test page | 0.27.5 | 0.27.5 | 2026-12-16 | #223 |
 | R-WEB-005 | Web test suites | 0.26.27 | 0.26.27 | 2026-12-16 | #220 |
 | R-WEB-006 | Gallery home page | 0.26.28 | 0.26.28 | 2026-12-16 | #221 |
-| R-WEB-007 | TypeScript release builds on GitHub | 0.23.3 | 0.23.3 | 2026-12-14 | #63 |
 | R-WEB-008 | Designer demo and help pages | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |
