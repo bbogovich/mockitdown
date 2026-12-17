@@ -206,6 +206,14 @@ of its own before the comparison, citing the court opinions. A mockup shows `app
 both well; the Windows 1.0 mockup shows light only, since the pack's dark inactive caption draws its title white on
 white.
 
+`mainstream-desktop.md` (1993 to 2007, #226) adds context sections that belong to no single system: KDE and GNOME,
+whose early desktops no pack draws, and drawing moving to the graphics card, both text only and placed after the
+systems they explain. A section about one system may give a related one as a paragraph of context (Windows NT 4.0
+under Windows 95, Copland and Apple's purchase of NeXT under Mac OS 8 and 9). Where a source the page cites shows a
+year in a User guide menu label wrong, the label in `mkdocs.yml` is corrected with it: CDE reads 1995 (The Open
+Group's date for its first product) and BeOS 1995 (when Be made its plans public), so the label gives the year the
+system first appeared, as the other Retro labels do, while the pack page keeps the release it imitates.
+
 Citations are footnotes (Python-Markdown's `footnotes`, enabled in `mkdocs.yml`): each definition names the source,
 its publisher and date, the fact it supports, the URL and `(checked YYYY-MM-DD)`. The extension places its list at the
 end of the page, which is under the page's last heading, *Sources*, so the rendered list sits there (R-PACK-049.C5)
@@ -379,3 +387,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.212 | 2026-12-16 | Header tabs: History after Gallery on both sites; the History section, `history_pages.py` and the link script (R-PACK-049, #223) |
 | 0.3.214 | 2026-12-16 | The History's first era page, `research.md`, and the pattern the era pages follow (R-PACK-049, #224) |
 | 0.3.215 | 2026-12-16 | The History's second era page, `personal-computers.md`, with text-only and court sections (R-PACK-049, #225) |
+| 0.3.216 | 2026-12-16 | The History's third era page, `mainstream-desktop.md`, with context sections and two menu labels corrected (R-PACK-049, #226) |
