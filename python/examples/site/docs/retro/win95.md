@@ -10,6 +10,9 @@ with the taskbar, the **Start** button and the clock. The Start button carries t
 drawn in the pack's own stylesheet, and the Start menu's banner reads Windows 95 (see the trademarks notice on the
 [reference page](../reference/win95.md)); the documents, files and people in the examples are invented.
 
+How Windows 95 brought the Start menu and the taskbar is told on the History page [The mainstream
+desktop](../history/mainstream-desktop.md#windows-95-and-the-start-menu).
+
 The screen is an 800 × 600 Super VGA display in 256 colours, the way most Windows 95 machines ran it: only the
 twenty static colours of the system palette are painted (the sixteen VGA colours, the pale green `#c0dcc0`, the
 sky blue `#a6caf0`, the cream `#fffbf0` and the grey `#a0a0a4`), so the bevels' 3D light is the face grey and a

@@ -9,6 +9,9 @@ search box, dark blue command bar and Details pane, task dialogs with the big bl
 progress bar with its sheen, Sidebar gadgets, and the User Account Control consent dialog. Text is
 Segoe UI 9 pt (12 px).
 
+How Windows Vista drew its glass with the graphics card is told on the History page [The mainstream
+desktop](../history/mainstream-desktop.md#windows-vista).
+
 Real glass blurs whatever is behind the window; a static page cannot, so the frames are painted
 with layered translucent gradients over a fixed streak pattern instead. The Start orb carries the Windows flag,
 drawn in the pack's own stylesheet (see the trademarks notice on the [reference page](../reference/vista.md)); the

@@ -10,6 +10,9 @@ the workspace switch in the middle (the lock, the four workspace buttons One to 
 Exit) and the Printer, Style Manager, Applications, Help and Trash controls on the right, between a handle
 at each end.
 
+How the Unix vendors agreed on CDE and Motif is told on the History page [The mainstream
+desktop](../history/mainstream-desktop.md#cde-and-motif).
+
 The screen is a Sun workstation's 1152 × 900 display in 256 colours. CDE gave its desktop eight
 *colour sets*, each a background with its foreground, top and bottom shadows and select colour, and
 drew its icons in eight static colours and eight greys; the pack paints only those colours, as

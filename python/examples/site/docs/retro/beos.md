@@ -7,6 +7,9 @@ colours with black outlines. The desktop is blue (`#336698`); panels and control
 white and dark grey bevels; text is set in the Swiss-style sans of the system (Swis721 BT, with sans-serif
 fallbacks). BeOS R5 had one look, so the **dark** appearance repeats the light one.
 
+How Be built BeOS and what became of it is told on the History page [The mainstream
+desktop](../history/mainstream-desktop.md#beos).
+
 Every window carries its title in a **tab** at its top left, only as wide as the title: the close box at the
 tab's left and the zoom box at its right. The tab is **yellow** (`#FFCB00`) for the window with the focus and
 light grey (`#E8E8E8`) for the others; menus live in each window's menu bar. The **Deskbar** stands at the top

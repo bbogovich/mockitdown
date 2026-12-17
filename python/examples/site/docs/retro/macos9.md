@@ -12,6 +12,9 @@ Charcoal (falling back to Chicago and Geneva) for the system font and Geneva for
 menu is titled with the six-colour Apple logo, drawn in the pack's own stylesheet (see the trademarks
 notice on the [reference page](../reference/macos9.md)); all applications' documents are invented.
 
+How Mac OS 8 and 9 came after Copland and Apple's purchase of NeXT is told on the History page [The mainstream
+desktop](../history/mainstream-desktop.md#mac-os-8-and-9).
+
 The screen is the 800 × 600 display of the Mac OS 9.2.2 screenshots, in millions of colours, so pictures are
 shown as they are. The pack draws its own icons: the Apple logo, the Finder's face, the hard disk, the CD, folders,
 documents, applications, the Trash, the Apple Menu Items (Apple System Profiler, Calculator, Chooser, Control

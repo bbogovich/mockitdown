@@ -8,6 +8,9 @@ icons are the pack's own vector drawings, which scale to any size as the IRIX ic
 Helvetica, italic in title bars, menus and icon names. IRIX had one look, so the **dark** appearance repeats the
 light one.
 
+How Silicon Graphics gave its workstations the Indigo Magic desktop is told on the History page [The mainstream
+desktop](../history/mainstream-desktop.md#irix-and-indigo-magic).
+
 **4Dwm** frames every window with a bevelled border and its resize corners: the window-menu button at the left of
 the title bar, the italic title, and the minimise and maximise buttons at its right. The active window's frame and
 title bar are **khaki** (`#A59F80`), the others grey (`#808080`). The **Toolchest** stands at the top left of the

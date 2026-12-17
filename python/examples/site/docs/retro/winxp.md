@@ -11,6 +11,9 @@ the trademarks notice on the [reference page](../reference/winxp.md)); every per
 document is invented, and the wallpaper is a drawn hill under a blue sky in the manner of *Bliss*, never the
 photograph.
 
+How Windows XP brought themes and smooth letters to home computers is told on the History page [The mainstream
+desktop](../history/mainstream-desktop.md#windows-xp).
+
 The screen is the 800 × 600 display of the Windows XP screenshots, in 32-bit colour, so pictures are shown as
 they are. The pack draws its own icons in colour: the Windows flag, My Computer, My Documents, My Pictures, My
 Music, My Network Places, the Recycle Bin, Internet Explorer, Outlook Express, Windows Media Player, Paint,

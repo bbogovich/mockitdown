@@ -13,6 +13,9 @@ edge of a sunken box, and progress bars are blue gel with moving barber stripes.
 trademarks notice on the [reference page](../reference/aqua.md)); every person, song, page and document is
 invented.
 
+How Mac OS X brought Aqua, translucency and smooth letters is told on the History page [The mainstream
+desktop](../history/mainstream-desktop.md#mac-os-x-and-aqua).
+
 The screen is the 1024 × 768 display of the Mac OS X screenshots, in millions of colours, so pictures are
 shown as they are. The pack draws its own icons in colour: the Apple logo, the Finder's face, the hard disk,
 the CD, folders, documents, the Applications "A", the Trash, the Finder toolbar's places, the Dock's

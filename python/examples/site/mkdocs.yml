@@ -121,9 +121,9 @@ nav:
         - Windows 3.1 (1992): retro/win31.md
         - SGI IRIX 6.5, Indigo Magic (1993): retro/irix.md
         - Windows 95 (1995): retro/win95.md
-        - BeOS R5 (1995–2000): retro/beos.md
+        - BeOS (1995): retro/beos.md
         - Mac OS 8–9, Platinum (1997): retro/macos9.md
-        - Solaris CDE (1997): retro/cde.md
+        - Solaris CDE (1995): retro/cde.md
         - Mac OS X Aqua (2001): retro/aqua.md
         - Windows XP, Luna (2001): retro/winxp.md
         - Windows Vista, Aero (2007): retro/vista.md
@@ -139,6 +139,7 @@ nav:
     - Overview: history/index.md
     - Research and first products: history/research.md
     - Personal computers: history/personal-computers.md
+    - The mainstream desktop: history/mainstream-desktop.md
   - Definition: https://bbogovich.github.io/mockitdown/definition/
   - Specification: https://bbogovich.github.io/mockitdown/specification/
   - Implementation: https://bbogovich.github.io/mockitdown/implementation/

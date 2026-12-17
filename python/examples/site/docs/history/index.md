@@ -23,7 +23,7 @@ of them. Pages not written yet are listed without a link.
 - [Research and first products](research.md): the laboratories that invented the GUI, and the first
   computers sold with one.
 - [Personal computers](personal-computers.md): the GUI reaches home and office computers.
-- **The mainstream desktop**: the desktops most people used at work and at home.
+- [The mainstream desktop](mainstream-desktop.md): the desktops most people used at work and at home.
 - **The modern desktop**: today's desktops and the toolkits programs are built with.
 - **Handhelds**: pocket computers driven by a pen or a keypad, before the touch phone.
 - **Touch**: phones, tablets, watches, televisions and headsets.
@@ -56,14 +56,14 @@ page that tells the system's story, and the last column links to its pack.
 | 1989 (planned)[^next] | NeXTSTEP 1.0 | NeXT | [Personal computers](personal-computers.md#nextstep) | [NeXTSTEP](../retro/nextstep.md) |
 | 1991[^riscos] | RISC OS 3 | Acorn | [Personal computers](personal-computers.md#risc-os) | [RISC OS 3](../retro/riscos.md) |
 | 1992[^win31] | Windows 3.1 | Microsoft | [Personal computers](personal-computers.md#windows-30-and-31) | [Windows 3.1](../retro/win31.md) |
-| 1993[^indy] | IRIX with the Indigo Magic desktop | Silicon Graphics | The mainstream desktop | [IRIX](../retro/irix.md) |
-| 1995[^win95] | Windows 95 | Microsoft | The mainstream desktop | [Windows 95](../retro/win95.md) |
-| 1995[^cde][^cose] | CDE, the Common Desktop Environment | Hewlett-Packard, IBM, Novell and SunSoft | The mainstream desktop | [Solaris CDE](../retro/cde.md) |
-| 1997[^macos8] | Mac OS 8 and its Platinum appearance | Apple | The mainstream desktop | [Mac OS 8–9](../retro/macos9.md) |
-| 2000[^beos] | BeOS 5 | Be Incorporated | The mainstream desktop | [BeOS](../retro/beos.md) |
-| 2001[^aqua] | Mac OS X and its Aqua interface | Apple | The mainstream desktop | [Mac OS X Aqua](../retro/aqua.md) |
-| 2001[^xp] | Windows XP | Microsoft | The mainstream desktop | [Windows XP](../retro/winxp.md) |
-| 2007[^vista] | Windows Vista | Microsoft | The mainstream desktop | [Windows Vista](../retro/vista.md) |
+| 1993[^indy] | IRIX with the Indigo Magic desktop | Silicon Graphics | [The mainstream desktop](mainstream-desktop.md#irix-and-indigo-magic) | [IRIX](../retro/irix.md) |
+| 1995[^win95] | Windows 95 | Microsoft | [The mainstream desktop](mainstream-desktop.md#windows-95-and-the-start-menu) | [Windows 95](../retro/win95.md) |
+| 1995[^cde][^cose] | CDE, the Common Desktop Environment | Hewlett-Packard, IBM, Novell and SunSoft | [The mainstream desktop](mainstream-desktop.md#cde-and-motif) | [Solaris CDE](../retro/cde.md) |
+| 1997[^macos8] | Mac OS 8 and its Platinum appearance | Apple | [The mainstream desktop](mainstream-desktop.md#mac-os-8-and-9) | [Mac OS 8–9](../retro/macos9.md) |
+| 2000[^beos] | BeOS 5 | Be Incorporated | [The mainstream desktop](mainstream-desktop.md#beos) | [BeOS](../retro/beos.md) |
+| 2001[^aqua] | Mac OS X and its Aqua interface | Apple | [The mainstream desktop](mainstream-desktop.md#mac-os-x-and-aqua) | [Mac OS X Aqua](../retro/aqua.md) |
+| 2001[^xp] | Windows XP | Microsoft | [The mainstream desktop](mainstream-desktop.md#windows-xp) | [Windows XP](../retro/winxp.md) |
+| 2007[^vista] | Windows Vista | Microsoft | [The mainstream desktop](mainstream-desktop.md#windows-vista) | [Windows Vista](../retro/vista.md) |
 | 1997[^newton] | Newton OS 2.1 on the MessagePad 2000 | Apple | Handhelds | [Apple Newton](../packs/newton.md) |
 | 2000[^palm] | Palm OS 3.5 | Palm | Handhelds | [Palm OS 3.5](../packs/palm.md) |
 | 2001[^pocketpc] | Pocket PC 2002, on Windows CE | Microsoft | Handhelds | [Windows CE](../packs/wince.md) |
