@@ -246,6 +246,17 @@ Liquid Glass; Android Market and Google Play, Holo, Material Design, Jetpack Com
 stores and new screens) explains why a watch, a television and a headset need interfaces of their own. The sections
 follow the overview's timeline rows, whose era links each land on the section with that row's pack.
 
+`interaction.md` (#230) is the first theme page: it follows one thread, how people act on a computer, through all
+six eras, so its sections are topics (pointing, menus, direct manipulation and drag and drop, keys for commands,
+switching programs, search, pen and finger, crown, remote, eyes and hands) rather than systems, and each step links
+to the era section that tells that system's story instead of retelling it, adding what the era pages leave out.
+A footnote may cite a source an era page cites, under the same label and URL, its definition stating the facts this
+page uses. *What drove the changes* precedes *Which came first*. Its two `history-compare` groups (choosing Copy
+from a menu; opening a document) each hold four mockups of 320 pixels' width, the Alto or Star, Macintosh,
+Windows 95 and Palm OS packs, without `appearance="both"`, so each follows the reader's scheme and stays legible:
+the 768-pixel content column shows them two by two, a phone one under another. The caption after each group names
+every pack, its pack page and the era section it belongs to, in order from left to right.
+
 Citations are footnotes (Python-Markdown's `footnotes`, enabled in `mkdocs.yml`): each definition names the source,
 its publisher and date, the fact it supports, the URL and `(checked YYYY-MM-DD)`. The extension places its list at the
 end of the page, which is under the page's last heading, *Sources*, so the rendered list sits there (R-PACK-049.C5)
@@ -423,3 +434,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.217 | 2026-12-16 | The History's fourth era page, `modern-desktop.md`, with compare groups for systems without a pack; the Retro menu back in year order, with a test (R-PACK-049, R-PACK-012, #227) |
 | 0.3.218 | 2026-12-17 | The History's Handhelds page, `handhelds.md`, the first of the mobile era, with text-only sections for systems without a pack; the overview's Newton OS 2.1 note corrected (R-PACK-049, #228) |
 | 0.3.219 | 2026-12-17 | The History's Touch page, `touch.md`, the last of the mobile era, drawn with the modern packs; the caption link of modern and mobile packs, `../packs/<pack>.md` (R-PACK-049, #229) |
+| 0.3.220 | 2026-12-17 | The History's Interaction page, `interaction.md`, the first theme page, with two comparisons in four packs of different eras (R-PACK-049, #230) |

@@ -44,7 +44,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
-| R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-17 | #229 |
+| R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-17 | #230 |
 
 ## Not started (13)
 
