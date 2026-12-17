@@ -1,6 +1,6 @@
 ---
 title: "Features: authoring"
-def_version: 0.27.0
+def_version: 0.29.0
 status: approved
 updated: 2026-12-17
 page_id: FEAT.1
@@ -305,6 +305,7 @@ elements the pack inherits.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.29.0 | 2026-12-17 | Psion Series 3a (Retro Mobile), Apple II DeskTop 1.1 and QNX 6.2.1 Photon (Retro) as new packs (SRC-36) |
 | 0.27.0 | 2026-12-17 | the final, colour release of NeXTSTEP as a new Retro pack openstep (SRC-34) |
 | 0.26.1 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |
 | 0.26.0 | 2026-12-16 | define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
@@ -329,6 +330,7 @@ AC9 added for C9 |
 | 0.6.0 | 2026-11-25 | SRC-9: SwiftUI gallery defects, multi-platform chrome, macOS menu bar, meaningful samples |
 | 0.4.0 | 2026-11-24 | Ant Design has shipped; the roadmap page now names the next packs |
 | 0.2.0 | 2026-11-24 | Page created |
+| 0.27.0 | 2026-12-17 | the final, colour release of NeXTSTEP as a new Retro pack openstep (SRC-34) |
 | 0.26.1 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |
 | 0.26.0 | 2026-12-16 | define and specify (#222): pack group order (Web alphabetical, Desktop by market share), Retro Mobile group, History section with cited pages (SRC-33) |
 | 0.25.2 | 2026-12-16 | audit #218: embed limit, default device, watch/vision/tv examples and cycle check made measurable |

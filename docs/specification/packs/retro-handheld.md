@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.29.2
+spec_version: 0.30.0
 status: draft
 updated: 2026-12-17
 page_id: PACK.5
@@ -2978,10 +2978,96 @@ every `nextstep` example and element sample renders pixel for pixel the same (C1
 | N9 | reference and gallery, conformance, colour present in icons and examples, the import module, the History's |
 | N10 | checks), TC-M1 (visual comparison with screenshots of OPENSTEP 4.2 on a colour display). |
 
+---
+
+### R-PACK-051 — Psion Series 3a pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-PACK-049
+
+**Requirement.** Psion Series 3a pack: the handheld organiser of SIBO and EPOC16 in the Retro Mobile group (F-3.C14, SRC-36#reading).
+
+**Why this version.** GUIdebook's screenshots, which the developer pointed to, show the Series 3a; its
+wide greyscale screen, its System screen of applications and files and its key row set it apart from the
+Newton and Palm packs.
+
+**Verification.** TC-1 (automated: definition, rendering of every element and shared example, generated
+reference and gallery, conformance, the group's order, the import module, the History's checks), TC-M1
+(visual comparison with screenshots of a Series 3a).
+
+**Realizes.** F-3
+
+| | Statement |
+|---|---|
+| C1 | The pack `psion` MUST imitate the Psion Series 3a (SIBO hardware, the EPOC16 system), with `framework` naming it, `version` "Psion Series 3a", the import modules `Psion`, `SIBO` and `EPOC16`, and the menu label "Psion Series 3a (<year>)" with the year of the Series 3a's release confirmed at a primary source; it MUST stand first in the Retro Mobile group, before `newton` (R-PACK-008.C9, R-PACK-012.C10). |
+| C2 | Its default device MUST show the Series 3a's whole screen of 480 × 160 pixels at a whole-number scale, with chrome `none`, and MUST draw, below the screen as on the machine, the row of application keys (System, Data, Word, Agenda, Time, World, Calc, Sheet) as printed icons; the size and the key row MUST be confirmed at a source and stated on the pack page. |
+| C3 | Its light tokens MUST draw the Series 3a's greyscale liquid-crystal screen (its background and the black and grey it could show), and its dark tokens an inverted screen; every colour a token names MUST be stated on the pack page with the source it was read from, and the page MUST say the Series 3a had no dark mode. |
+| C4 | The pack MUST draw the System screen: the applications as columns of icons with their names, each column listing that application's files below it, the running application in bold and an open file in bold at the top of its column; the status window at the side with the time and date (EPOC's clock, visible in almost every application); and the bar of applications and files moved with the arrow keys and selected as on the machine. |
+| C5 | The pack MUST draw the Series 3a's own controls in their forms: menus as a row of menu titles in a bar above the screen's content with each menu dropping below its title, its items with their Psion-key shortcuts (Psion+letter) at the right; dialogs as framed boxes with a title, each line a prompt with its choice list (shown with the left and right arrow keys' marks), text editor, number or date; and buttons in a dialog as the key they stand for (Enter, Esc, a letter). Its elements MUST cover what the shared vocabulary's examples need, each without a diagnostic. |
+| C6 | The pack MUST declare its period (R-PACK-031): a greyscale screen without colour, the pack's own glyphs for the icons the Series 3a showed (its applications' icons on the System screen and the key row, files, the clock), other icons as their words, and pictures dithered to the screen's greys; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
+| C7 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["psion"]`, chrome `none` and a title starting "Psion Series 3a: ": `psion-desktop`, the System screen with the built-in applications and their files and the status window; `psion-running`, an application open full screen (Agenda's day view, or Word with a document) with a menu dropped; and one more mimic of a well-known built-in application (Data's records, Sheet's spreadsheet or Calc), every person, document and figure invented; the conformance corpus MUST hold a case `psion-screen` generated from `psion-desktop` (R-REPO-004.C2). |
+| C8 | The pack MUST declare the trademark notice for Psion and Series 3a with their current owner as a source states it (R-PACK-008.C11); it MUST NOT draw any Psion logo it cannot draw as its own glyph (ADR-16). |
+| C9 | The pack MUST have its page (in the Retro Mobile section), Reference page and gallery entry like every Retro Mobile pack; the History MUST give it a timeline row on the overview and a section on the handhelds era page that tells of Psion, the organiser, the Series 3 and its place before the Newton and Palm, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
+| V1 | Every element and every shared example renders in `psion` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; `psion` stands first in the Retro Mobile group; `import Psion` selects it; and the History's checks pass with its timeline row and section. |
+
+---
+
+### R-PACK-052 — Apple II DeskTop pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-PACK-049
+
+**Requirement.** Apple II DeskTop pack: the mouse desktop of the eight-bit Apple II (F-3.C8, SRC-36#reading).
+
+**Why a pack of its own.** `gsos` imitates the Apple IIgs Finder in colour; DeskTop 1.1 ran on the
+eight-bit Apple IIe and IIc in black and white on a 560 × 192 screen, with its own menus and windows.
+
+**Verification.** TC-1 (automated), TC-M1 (visual comparison with screenshots of DeskTop 1.1).
+
+**Realizes.** F-3
+
+| | Statement |
+|---|---|
+| C1 | The pack `apple2-desktop` MUST imitate Apple II DeskTop 1.1, the desktop Apple shipped for the enhanced Apple IIe and the Apple IIc from MouseDesk by Version Soft, with `framework` naming it and MouseDesk, `version` "Apple II DeskTop 1.1", the import modules `AppleIIDeskTop`, `MouseDesk` and `A2Desktop`, and the menu label "Apple II DeskTop (<year>)" with the year of its release confirmed at a primary source; it MUST stand in the Retro group in its year's place (R-PACK-008.C9, R-PACK-012.C9). |
+| C2 | Its default device MUST be the Apple II's double-high-resolution screen of 560 × 192 pixels drawn at the aspect ratio of the period's monitor (each pixel taller than wide), and its `screen` device the same screen with the desktop; both stated on the pack page with their source. |
+| C3 | Its light tokens MUST draw black on white as DeskTop 1.1 did on a monochrome monitor; its dark tokens the inverted screen, and the pack page MUST say DeskTop had no dark mode; the pack MUST NOT invent colour where DeskTop 1.1 showed none. |
+| C4 | The pack MUST draw the desktop: the menu bar with the Apple menu and the File, View, Special, Startup and Selector menus as DeskTop 1.1 named them (confirmed at a source), the volume icons of the disks at the right, the Trash, and windows with their title bars, close and grow boxes, the counts of items and blocks under the title, and icon and list views; its menus, alerts, dialogs and controls in DeskTop's own forms, with its letters drawn in a bitmap face of the pack's own, not a copied font. |
+| C5 | The pack MUST declare its period (R-PACK-031): one bit per pixel, the pack's own glyphs for the icons DeskTop showed (disk volumes by kind, folders, ProDOS files by type, applications, the Trash), other icons as their words, and pictures dithered to black and white; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["apple2-desktop"]`, device `screen`, chrome `none` and a title starting "Apple II DeskTop: ": `apple2-desktop-desktop`, the desktop with volumes, the Trash and a disk's window open; `apple2-desktop-running`, the desktop with a menu pulled down and a dialog of a desk accessory or a copy in progress; and one mimic of a well-known application or desk accessory that came with or ran from DeskTop (for example the Calculator or the Control Panel desk accessory), every file and figure invented; the conformance corpus MUST hold a case `apple2-desktop-screen` generated from `apple2-desktop-desktop` (R-REPO-004.C2). |
+| C7 | The pack MUST draw the Apple logo of the menu bar as its own one-bit glyph (ADR-16) and declare the notice "Apple, the Apple logo, Apple II, Apple IIe, Apple IIc and ProDOS are trademarks of Apple Inc." (R-PACK-008.C11). |
+| C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; the History MUST give it a timeline row on the overview and a passage on the era page that tells of DeskTop, MouseDesk and the mouse on the Apple II beside `gsos` and `geos`, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
+| V1 | Every element and every shared example renders in `apple2-desktop` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro group; `import MouseDesk` selects it; and the History's checks pass with its timeline row and passage. |
+
+---
+
+### R-PACK-053 — QNX Photon pack
+
+**Requires:** R-PACK-008, R-PACK-013, R-PACK-018, R-PACK-031, R-PACK-049
+
+**Requirement.** QNX Photon pack: the Photon microGUI of QNX 6.2.1 (F-3.C8, SRC-36#reading).
+
+**Why this version.** GUIdebook's QNX screenshots, which the developer pointed to, show QNX 6.2.1 NC, the
+free non-commercial edition many people ran on PCs.
+
+**Verification.** TC-1 (automated), TC-M1 (visual comparison with screenshots of QNX 6.2.1).
+
+**Realizes.** F-3
+
+| | Statement |
+|---|---|
+| C1 | The pack `qnx-photon` MUST imitate the Photon microGUI of QNX 6.2.1, with `framework` naming it, `version` "QNX 6.2.1", the import modules `Photon`, `QNX` and `PhotonMicroGUI`, and the menu label "QNX 6.2.1 Photon (<year>)" with the year of 6.2.1's release confirmed at a primary source; it MUST stand in the Retro group in its year's place (R-PACK-008.C9, R-PACK-012.C9). |
+| C2 | Its default device MUST be a desktop window of the size the pack's other desktop packs use, and its `screen` device a screen of a size QNX 6.2.1 ran at (such as 1024 × 768), confirmed at a source and stated on the pack page. |
+| C3 | The pack MUST draw Photon's look as QNX 6.2.1 shipped it: the window manager's frames and title bars with their buttons, the shelf or taskbar and its launch menu at the screen's edge, the desktop's icons, and Photon's widgets (PtButton, PtToggleButton, PtText, PtList, PtComboBox, PtScrollbar, PtMenu, PtTree, PtDivider and the others the shared examples need) in their own forms and colours, each colour a token names stated on the pack page with its source; the widget names MUST be accepted as element names. |
+| C4 | `appearance: dark` MUST turn the pack's greys round, keeping its accent colours, and the pack page MUST say Photon had no dark mode. |
+| C5 | The pack MUST declare its period (R-PACK-031): colour as Photon drew it, the pack's own glyphs for the icons the desktop and its applications showed, other icons as their words; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["qnx-photon"]`, device `screen`, chrome `none` and a title starting "QNX 6.2.1: ": `qnx-photon-desktop`, the Photon desktop with its shelf or taskbar, launch menu and icons; `qnx-photon-running`, applications running on it; and one mimic of an application that came with QNX 6.2.1 (for example the Voyager web browser, the file manager or the Photon Application Builder), every document, person and address invented; the conformance corpus MUST hold a case `qnx-photon-screen` generated from `qnx-photon-desktop` (R-REPO-004.C2). |
+| C7 | The pack MUST declare the notice "QNX and Photon microGUI are trademarks of BlackBerry Limited." or the owner a current source names (R-PACK-008.C11), and MUST draw no QNX logo it cannot draw as its own glyph (ADR-16). |
+| C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; the History MUST give it a timeline row on the overview and a passage on the era page that tells of QNX, its real-time microkernel and Photon's small footprint (the 1999 demo disk on one floppy, if a source confirms it), with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
+| V1 | Every element and every shared example renders in `qnx-photon` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro group; `import Photon` selects it; and the History's checks pass with its timeline row and passage. |
+
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.30.0 | 2026-12-17 | New R-PACK-052: Apple II DeskTop pack; New R-PACK-053: QNX Photon pack; New R-PACK-051: Psion Series 3a pack |
 | 0.29.2 | 2026-12-17 | as built (#237): C1 names one import module, OpenStep, matched in any case so import OPENSTEP selects it too; two names differing only in case collide |
 | 0.29.1 | 2026-12-17 | as built (#237): the check mark, the two arrows, Reply, Forward and Improv's icon stay black as in nextstep; TC-1 (test_retro_openstep.py, retro-openstep.spec.mjs) and TC-M1 written; the prose names the label's year and where the colours come from |
 | 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |
@@ -3063,6 +3149,7 @@ every `nextstep` example and element sample renders pixel for pixel the same (C1
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.29.2 | 2026-12-17 | as built (#237): C1 names one import module, OpenStep, matched in any case so import OPENSTEP selects it too; two names differing only in case collide |
 | 0.29.1 | 2026-12-17 | as built (#237): the check mark, the two arrows, Reply, Forward and Improv's icon stay black as in nextstep; TC-1 (test_retro_openstep.py, retro-openstep.spec.mjs) and TC-M1 written; the prose names the label's year and where the colours come from |
 | 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |
 | 0.27.6 | 2026-12-16 | as built (#234): the designer's rendered also waits for its gallery and its inspector, whose pack choices are drawn once the packs and the pack index are both read; TC-2 and TC-6 name the test of the index read before the packs |

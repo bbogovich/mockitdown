@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.30.0 | 2026-12-17 | `PACK.1`, `PACK.5` | Psion Series 3a, Apple II DeskTop and QNX Photon packs: R-PACK-051, R-PACK-052, R-PACK-053; group orders |
 | 0.29.3 | 2026-12-17 | `ADR.3`, `WEB.1` | As built (#238): R-WEB-007 TC-1 to TC-3 and prose, ADR-23 C2: the npm publish job of release-ts.yml |
 | 0.29.2 | 2026-12-17 | `PACK.5` | R-PACK-050 C1 as built: one import module, OpenStep, matched in any case (#237) |
 | 0.29.1 | 2026-12-17 | `PACK.5` | As built (#237): R-PACK-050 C4 leaves the check mark, the two arrows, Reply, Forward and Improv's icon black; TC-1 and TC-M1 written |
