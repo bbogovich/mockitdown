@@ -46,7 +46,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 |---|---|---|---|---|---|
 | R-PACK-008 | Shipped packs | 0.30.0 | 0.30.0 | 2026-12-17 | #239 |
 
-## Not started (15)
+## Not started (14)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -61,12 +61,11 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-004 | Element definitions | — | 0.26.13 |  |  |
 | R-PACK-005 | Pack selection | — | 0.26.7 |  |  |
 | R-PACK-006 | Design tokens | — | 0.26.7 |  |  |
-| R-PACK-052 | Apple II DeskTop pack | — | 0.30.0 |  |  |
 | R-PACK-053 | QNX Photon pack | — | 0.30.0 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (129)
+## Implemented (130)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -163,6 +162,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-17 | #231 |
 | R-PACK-050 | OPENSTEP pack | 0.29.2 | 0.29.2 | 2026-12-17 | #237 |
 | R-PACK-051 | Psion Series 3a pack | 0.30.1 | 0.30.1 | 2026-12-17 | #239 |
+| R-PACK-052 | Apple II DeskTop pack | 0.30.2 | 0.30.2 | 2026-12-17 | #240 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |

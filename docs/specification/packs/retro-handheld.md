@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.30.1
+spec_version: 0.30.2
 status: draft
 updated: 2026-12-17
 page_id: PACK.5
@@ -3052,18 +3052,51 @@ eight-bit Apple IIe and IIc in black and white on a 560 × 192 screen, with its 
 
 **Verification.** TC-1 (automated), TC-M1 (visual comparison with screenshots of DeskTop 1.1).
 
+**R-PACK-052.TC-1 — The Apple II DeskTop pack, its screen and its place**
+
+1. Python test (`test_retro_apple2_desktop.py`): the pack's `framework`, `version` "Apple II DeskTop 1.1", the
+   modules `AppleIIDeskTop`, `MouseDesk` and `A2Desktop` and the menu label "Apple II DeskTop (1986)"; `import
+   MouseDesk` selects `apple2-desktop`; the pack stands in the Retro group after `news` and before `win2`.
+2. Every form of the device is the 560 × 192 screen drawn at 560 × 384 points with chrome `none`.
+3. The light tokens are black on white, the dark tokens the same two swapped, and no other colour is named in the
+   tokens or the stylesheet; the period is one bit, the pack's own glyphs for the volumes, folders, ProDOS files,
+   applications and the Trash, other icons as words, pictures dithered to black and white.
+4. The menu bar with the Apple menu and File, View, Special, Startup and Selector, the disk windows with their
+   striped title bars (plain when inactive), the line of counts under the title, the volumes down the right and the
+   Trash at the bottom right, and every other element declare a sample that renders without a diagnostic; the
+   letters are a font stand-in; the Apple logo is the pack's own glyph and the trademark notice is declared.
+5. The three examples `apple2-desktop-desktop`, `apple2-desktop-running` and `apple2-desktop-calculator` are shared
+   patterns for `apple2-desktop` only, with device `screen`, chrome `none` and a title starting "Apple II DeskTop: ",
+   rendering without a diagnostic in light and dark; no shared example omits `apple2-desktop`; the Reference page,
+   the gallery entry and the conformance case `apple2-desktop-screen` are generated.
+6. The pack page states the screen and its aspect, the menus, every token colour with its source and that DeskTop
+   had no dark mode; the History's timeline row and its section on the personal computers page link to the pack
+   page and back, and `check_history_links.py` passes.
+7. Browser test (`retro-apple2-desktop.spec.mjs`): in the gallery, the examples open on the 560 × 384 screen in
+   light and dark, black on white and swapped, with the menu bar across the top in DeskTop's order, the volumes down
+   the right edge, the Trash at the bottom right, the active window striped and the inactive one plain, and the File
+   menu pulled down with its open-apple letters; every shared example renders in the pack without a diagnostic and
+   with nothing past the screen's right edge, also in wider letters (`shared-examples.spec.mjs`); `period.spec.mjs`
+   audits the palette, the icons and the period's own controls.
+
+**R-PACK-052.TC-M1 — The pack looks like Apple II DeskTop 1.1**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark, and with the wide letters of R-WEB-005.C7) beside screenshots of Apple II DeskTop 1.1 (GUIdebook's), and record
+any difference on the issue as a finding (fixed in the same issue, or a follow-up bug citing the clause).
+
 **Realizes.** F-3
 
 | | Statement |
 |---|---|
-| C1 | The pack `apple2-desktop` MUST imitate Apple II DeskTop 1.1, the desktop Apple shipped for the enhanced Apple IIe and the Apple IIc from MouseDesk by Version Soft, with `framework` naming it and MouseDesk, `version` "Apple II DeskTop 1.1", the import modules `AppleIIDeskTop`, `MouseDesk` and `A2Desktop`, and the menu label "Apple II DeskTop (<year>)" with the year of its release confirmed at a primary source; it MUST stand in the Retro group in its year's place (R-PACK-008.C9, R-PACK-012.C9). |
-| C2 | Its default device MUST be the Apple II's double-high-resolution screen of 560 × 192 pixels drawn at the aspect ratio of the period's monitor (each pixel taller than wide), and its `screen` device the same screen with the desktop; both stated on the pack page with their source. |
+| C1 | The pack `apple2-desktop` MUST imitate Apple II DeskTop 1.1, the desktop Apple shipped for the enhanced Apple IIe and the Apple IIc from MouseDesk by Version Soft, with `framework` naming it and MouseDesk, `version` "Apple II DeskTop 1.1", the import modules `AppleIIDeskTop`, `MouseDesk` and `A2Desktop`, and the menu label "Apple II DeskTop (1986)", the year of its About box ("Copyright Apple Computer Inc., 1986 … November 26, 1986 Version 1.1") and of the Apple IIgs System Disk User's Guide (© 1986) that documents it, MouseDesk's own 1985 stated apart on the pack page; it MUST stand in the Retro group in its year's place, after `news` and before `win2` (R-PACK-008.C9, R-PACK-012.C9). |
+| C2 | Its default device MUST be the Apple II's double-high-resolution screen of 560 × 192 pixels drawn at the aspect ratio of the period's monitor (each pixel taller than wide; as built: 560 × 384 points, each row of dots drawn twice, as GUIdebook's screenshots are, each dot on a 4:3 monitor about 2.2 times taller than wide, as the pack page works out), and its `screen` device the same screen with the desktop (as built: every device form the same 560 × 384 screen, chrome `none`); both stated on the pack page with their source (the Apple IIe Technical Reference Manual, "560 by 192, in black and white"). |
 | C3 | Its light tokens MUST draw black on white as DeskTop 1.1 did on a monochrome monitor; its dark tokens the inverted screen, and the pack page MUST say DeskTop had no dark mode; the pack MUST NOT invent colour where DeskTop 1.1 showed none. |
-| C4 | The pack MUST draw the desktop: the menu bar with the Apple menu and the File, View, Special, Startup and Selector menus as DeskTop 1.1 named them (confirmed at a source), the volume icons of the disks at the right, the Trash, and windows with their title bars, close and grow boxes, the counts of items and blocks under the title, and icon and list views; its menus, alerts, dialogs and controls in DeskTop's own forms, with its letters drawn in a bitmap face of the pack's own, not a copied font. |
-| C5 | The pack MUST declare its period (R-PACK-031): one bit per pixel, the pack's own glyphs for the icons DeskTop showed (disk volumes by kind, folders, ProDOS files by type, applications, the Trash), other icons as their words, and pictures dithered to black and white; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
-| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["apple2-desktop"]`, device `screen`, chrome `none` and a title starting "Apple II DeskTop: ": `apple2-desktop-desktop`, the desktop with volumes, the Trash and a disk's window open; `apple2-desktop-running`, the desktop with a menu pulled down and a dialog of a desk accessory or a copy in progress; and one mimic of a well-known application or desk accessory that came with or ran from DeskTop (for example the Calculator or the Control Panel desk accessory), every file and figure invented; the conformance corpus MUST hold a case `apple2-desktop-screen` generated from `apple2-desktop-desktop` (R-REPO-004.C2). |
+| C4 | The pack MUST draw the desktop: the menu bar with the Apple menu and the File, View, Special, Startup and Selector menus as DeskTop 1.1 named them (confirmed at a source), the volume icons of the disks at the right, the Trash, and windows with their title bars (the active one striped, an inactive one plain), close and size boxes, the counts of items, of K in the disk and of K available under the title, and icon and list views; its menus (with the open-apple key's letters at the right, written ⌘ in a pattern), alerts, dialogs and controls in DeskTop's own forms, with its letters drawn in a font stand-in (a narrow sans-serif), not a copied font, as the other bitmap-era packs do. |
+| C5 | The pack MUST declare its period (R-PACK-031): one bit per pixel, the pack's own glyphs for the icons DeskTop showed (disk volumes by kind, folders, ProDOS files by type, applications, the Trash), other icons as their words, and pictures dithered to black and white; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off at the screen's right edge, also in wider letters (as built: `admin-console` in its shorter variant `admin-console-compact`; three columns side by side get a narrower sidebar and list). |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["apple2-desktop"]`, device `screen`, chrome `none` and a title starting "Apple II DeskTop: ": `apple2-desktop-desktop`, the desktop with volumes, the Trash and a disk's window open; `apple2-desktop-running`, the desktop with a menu pulled down and a dialog of a desk accessory or a copy in progress; and one mimic of a well-known application or desk accessory that came with or ran from DeskTop (as built: `apple2-desktop-calculator`, the Calculator desk accessory over the desktop), every file and figure invented; the conformance corpus MUST hold a case `apple2-desktop-screen` generated from `apple2-desktop-desktop` (R-REPO-004.C2). |
 | C7 | The pack MUST draw the Apple logo of the menu bar as its own one-bit glyph (ADR-16) and declare the notice "Apple, the Apple logo, Apple II, Apple IIe, Apple IIc and ProDOS are trademarks of Apple Inc." (R-PACK-008.C11). |
-| C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; the History MUST give it a timeline row on the overview and a passage on the era page that tells of DeskTop, MouseDesk and the mouse on the Apple II beside `gsos` and `geos`, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
+| C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; the History MUST give it a timeline row on the overview and a passage on the era page (as built: the section "Apple II DeskTop and MouseDesk" of the personal computers page, between NeWS and Windows 2) that tells of DeskTop, MouseDesk and the mouse on the Apple II beside `gsos` and `geos`, with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
 | V1 | Every element and every shared example renders in `apple2-desktop` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro group; `import MouseDesk` selects it; and the History's checks pass with its timeline row and passage. |
 
 ---
@@ -3097,8 +3130,9 @@ free non-commercial edition many people ran on PCs.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.30.2 | 2026-12-17 | as built (#240): apple2-desktop pack, Apple II DeskTop 1.1 (1986, About box and the Apple IIgs System Disk User's Guide; MouseDesk 1985 apart), after news; 560 x 192 drawn at 560 x 384, every device form; black on white, swapped in dark; menus Apple, File, View, Special, Startup, Selector with open-apple letters; striped active title bar, size box, counts in K; font stand-in, not a bitmap face; admin-console-compact, narrower three-column splits; Calculator mimic; History section in personal computers; TC-1, TC-M1 |
 | 0.30.1 | 2026-12-17 | As built (#239): newton stands in the Retro Mobile group right after psion, which R-PACK-051.C1 puts first (C1, TC-1 step 1); as built (#239): psion pack, Psion Series 3a (1993, User Guide v1.0 July 1993); 480 x 160 at 960 x 320 with the key row in the case below; greys #b2b2b2, #000000 and the pack's #595959, case and key row in the same greys; menu bar dropped at the top centre; InfoMessage at the bottom right, the shared toast centred and segmented as round marks per R-PACK-031.C5; admin-console-short, tall examples continue below the screen; psion-data; trademark notice naming Motorola Solutions (2012), psion.com names no owner; History section Psion and the Series 3 |
-| 0.30.0 | 2026-12-17 | New R-PACK-052: Apple II DeskTop pack; New R-PACK-053: QNX Photon pack |
+| 0.30.0 | 2026-12-17 | New R-PACK-053: QNX Photon pack |
 | 0.29.2 | 2026-12-17 | as built (#237): C1 names one import module, OpenStep, matched in any case so import OPENSTEP selects it too; two names differing only in case collide |
 | 0.29.1 | 2026-12-17 | as built (#237): the check mark, the two arrows, Reply, Forward and Improv's icon stay black as in nextstep; TC-1 (test_retro_openstep.py, retro-openstep.spec.mjs) and TC-M1 written; the prose names the label's year and where the colours come from |
 | 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |
@@ -3180,7 +3214,8 @@ free non-commercial edition many people ran on PCs.
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
-| 0.30.0 | 2026-12-17 | New R-PACK-052: Apple II DeskTop pack; New R-PACK-053: QNX Photon pack |
+| 0.30.1 | 2026-12-17 | As built (#239): newton stands in the Retro Mobile group right after psion, which R-PACK-051.C1 puts first (C1, TC-1 step 1); as built (#239): psion pack, Psion Series 3a (1993, User Guide v1.0 July 1993); 480 x 160 at 960 x 320 with the key row in the case below; greys #b2b2b2, #000000 and the pack's #595959, case and key row in the same greys; menu bar dropped at the top centre; InfoMessage at the bottom right, the shared toast centred and segmented as round marks per R-PACK-031.C5; admin-console-short, tall examples continue below the screen; psion-data; trademark notice naming Motorola Solutions (2012), psion.com names no owner; History section Psion and the Series 3 |
+| 0.30.0 | 2026-12-17 | New R-PACK-053: QNX Photon pack |
 | 0.29.2 | 2026-12-17 | as built (#237): C1 names one import module, OpenStep, matched in any case so import OPENSTEP selects it too; two names differing only in case collide |
 | 0.29.1 | 2026-12-17 | as built (#237): the check mark, the two arrows, Reply, Forward and Improv's icon stay black as in nextstep; TC-1 (test_retro_openstep.py, retro-openstep.spec.mjs) and TC-M1 written; the prose names the label's year and where the colours come from |
 | 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |

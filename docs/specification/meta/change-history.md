@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.30.2 | 2026-12-17 | `PACK.5` | As built (#240): the apple2-desktop pack, R-PACK-052 C1, C2, C4, C5, C6, C8, TC-1 and TC-M1: Apple II DeskTop 1.1 (1986), after news; 560 x 192 drawn at 560 x 384; menus with open-apple letters; font stand-in |
 | 0.30.1 | 2026-12-17 | `ARCH.3`, `PACK.5` | As built (#239): the psion pack, R-PACK-051 C1-C9 and TC-1; newton after psion in Retro Mobile (R-PACK-026 C1, TC-1); loadAssetsFromUrl keeps at most 16 requests in flight (A-WEB-2 K2) |
 | 0.30.0 | 2026-12-17 | `PACK.1`, `PACK.5` | Psion Series 3a, Apple II DeskTop and QNX Photon packs: R-PACK-051, R-PACK-052, R-PACK-053; group orders |
 | 0.29.3 | 2026-12-17 | `ADR.3`, `WEB.1` | As built (#238): R-WEB-007 TC-1 to TC-3 and prose, ADR-23 C2: the npm publish job of release-ts.yml |

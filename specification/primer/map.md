@@ -200,7 +200,7 @@ R-PACK-048 | requirements | active | 0.27.1 r5 | PACK.5 | SwiftUI by platform
 R-PACK-049 | requirements | active | 0.27.5 r1 | PACK.1 | History section of the example site
 R-PACK-050 | requirements | active | 0.29.2 r2 | PACK.5 | OPENSTEP pack
 R-PACK-051 | requirements | active | 0.30.1 r1 | PACK.5 | Psion Series 3a pack
-R-PACK-052 | requirements | active | 0.30.0 r0 | PACK.5 | Apple II DeskTop pack
+R-PACK-052 | requirements | active | 0.30.2 r1 | PACK.5 | Apple II DeskTop pack
 R-PACK-053 | requirements | active | 0.30.0 r0 | PACK.5 | QNX Photon pack
 R-REND-001 | requirements | active | 0.12.10 r2 | REND.1 | Figure structure
 R-REND-002 | requirements | active | 0.12.10 r3 | REND.1 | Role markup
