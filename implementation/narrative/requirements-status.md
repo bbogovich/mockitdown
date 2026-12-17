@@ -40,13 +40,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
 
-## Partly implemented (1)
-
-| Requirement | Title | Implemented | Specification | Date | Issue |
-|---|---|---|---|---|---|
-| R-PACK-008 | Shipped packs | 0.30.0 | 0.30.0 | 2026-12-17 | #239 |
-
-## Not started (14)
+## Not started (13)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -61,11 +55,10 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-004 | Element definitions | — | 0.26.13 |  |  |
 | R-PACK-005 | Pack selection | — | 0.26.7 |  |  |
 | R-PACK-006 | Design tokens | — | 0.26.7 |  |  |
-| R-PACK-053 | QNX Photon pack | — | 0.30.0 |  |  |
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (130)
+## Implemented (132)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -124,6 +117,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-MDX-006 | Compatibility with instant navigation | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-001 | Pack directory layout and lookup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-PACK-003 | Pack inheritance | 0.25.15 | 0.25.15 | 2026-12-14 | #173 |
+| R-PACK-008 | Shipped packs | 0.30.0 | 0.30.0 | 2026-12-17 | #241 |
 | R-PACK-009 | The core vocabulary | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
 | R-PACK-010 | Hidden packs | 0.12.13 | 0.12.13 | 2026-11-27 | #61 |
 | R-PACK-012 | Pack reference gallery and site sections | 0.30.0 | 0.30.0 | 2026-12-17 | #239 |
@@ -163,6 +157,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-050 | OPENSTEP pack | 0.29.2 | 0.29.2 | 2026-12-17 | #237 |
 | R-PACK-051 | Psion Series 3a pack | 0.30.1 | 0.30.1 | 2026-12-17 | #239 |
 | R-PACK-052 | Apple II DeskTop pack | 0.30.2 | 0.30.2 | 2026-12-17 | #240 |
+| R-PACK-053 | QNX Photon pack | 0.30.3 | 0.30.3 | 2026-12-17 | #241 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |

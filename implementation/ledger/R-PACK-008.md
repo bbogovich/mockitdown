@@ -1,10 +1,10 @@
 ---
 requirement: R-PACK-008
 title: Shipped packs
-status: partial
+status: implemented
 version: 0.30.0
 date: 2026-12-17
-issue: 239
+issue: 241
 ---
 
 # R-PACK-008 — Shipped packs
@@ -13,6 +13,7 @@ issue: 239
 
 | Version | Date | Status | Issue | Change in the code | Pages |
 |---|---|---|---|---|---|
+| 0.30.0 | 2026-12-17 | implemented | #241 | C8, C9, C13 for qnx-photon: shipped as a Retro pack after winxp (2001) and before vista (2007) by its year 2003, in pack_groups.py, the example site's menu and Reference menu, with its trademark notice naming BlackBerry Limited (test_pack_registry.py); with psion (#239) and apple2-desktop (#240) all three packs of 0.30.0 are shipped | [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.30.0 | 2026-12-17 | partial | #239 | C8, C9, C13 for psion: shipped as a handheld pack, first in Retro Mobile, with its trademark notice (test_pack_registry.py); apple2-desktop and qnx-photon follow in #240 and #241 | [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.28.0 | 2026-12-17 | implemented | #237 | C7, C9, C13: openstep in the Retro group between cde and macos9, in pack_groups.py, the example site's menu and Reference menu (#237) | [Testing](../narrative/testing.md), [Conformance corpus](../narrative/conformance.md) |
 | 0.27.4 | 2026-12-16 | implemented | #222 | as built (#222): C9, C43, TC-1 step 6: newton, palm, wince and blackberry in RETRO_MOBILE with their years in LABELS; the web packs placed by their labels in the menus, not after a named neighbour; IT-39 | [Pack authoring guide](../narrative/pack-authoring.md), [Testing](../narrative/testing.md) |

@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.30.2
+spec_version: 0.30.3
 status: draft
 updated: 2026-12-17
 page_id: PACK.5
@@ -3112,27 +3112,60 @@ free non-commercial edition many people ran on PCs.
 
 **Verification.** TC-1 (automated), TC-M1 (visual comparison with screenshots of QNX 6.2.1).
 
+**R-PACK-053.TC-1 — The QNX Photon pack, its screen and its place**
+
+1. Python test (`test_retro_qnx_photon.py`): the pack's `framework`, `version` "QNX 6.2.1", the modules `Photon`,
+   `QNX` and `PhotonMicroGUI` and the menu label "QNX 6.2.1 Photon (2003)"; `import Photon` selects `qnx-photon`; the
+   pack stands in the Retro group after `winxp` and before `vista`.
+2. The default device is the 800 × 600 desktop window and the `screen` device the 1024 × 768 screen with chrome
+   `none`.
+3. The light tokens hold the greys, the blue title bar and the selection measured in QNX 6.2.1's screenshots; the
+   dark tokens turn every grey round and keep the blues; the period is colour, with the pack's own glyphs for the
+   shelf's applications and other icons as words; the letters are a font stand-in.
+4. The desktop, the shelf down the right edge with its sections and items, the taskbar along the bottom with the
+   Launch menu, its task buttons and clock, the window frame with its menu button, centred title, minimise, maximise
+   and close buttons, and the Photon widgets by their Pt names are elements, each sampled one rendering without a
+   diagnostic; no logo is drawn and the trademark notice is declared.
+5. The three examples `qnx-photon-desktop`, `qnx-photon-running` and `qnx-photon-file-manager` are shared patterns for
+   `qnx-photon` only, with device `screen`, chrome `none` and a title starting "QNX 6.2.1: ", rendering without a
+   diagnostic in light and dark; no shared example omits `qnx-photon`; the Reference page, the gallery entry and the
+   conformance case `qnx-photon-screen` are generated.
+6. The pack page states the release date, the screen sizes, every token colour with its source and that Photon had
+   no dark mode; the History's timeline row and its section on the mainstream desktop page link to the pack page and
+   back, and `check_history_links.py` passes.
+7. Browser test (`retro-qnx-photon.spec.mjs`): in the gallery, the examples open on the 1024 × 768 screen in light
+   and dark, with the shelf at the right edge, the taskbar along the bottom, the focused window's title bar in the
+   blue gradient and the Launch menu open in the running example; every shared example renders in the pack without a
+   diagnostic and with nothing past the right edge, also in wider letters (`shared-examples.spec.mjs`);
+   `period.spec.mjs` audits the palette and the icons.
+
+**R-PACK-053.TC-M1 — The pack looks like Photon in QNX 6.2.1**
+
+Manual, once per issue that builds or changes the pack: open the pack in the gallery (Elements and Examples, light and
+dark, and with the wide letters of R-WEB-005.C7) beside screenshots of QNX 6.2.1 (GUIdebook's), and record any
+difference on the issue as a finding (fixed in the same issue, or a follow-up bug citing the clause).
+
 **Realizes.** F-3
 
 | | Statement |
 |---|---|
-| C1 | The pack `qnx-photon` MUST imitate the Photon microGUI of QNX 6.2.1, with `framework` naming it, `version` "QNX 6.2.1", the import modules `Photon`, `QNX` and `PhotonMicroGUI`, and the menu label "QNX 6.2.1 Photon (<year>)" with the year of 6.2.1's release confirmed at a primary source; it MUST stand in the Retro group in its year's place (R-PACK-008.C9, R-PACK-012.C9). |
-| C2 | Its default device MUST be a desktop window of the size the pack's other desktop packs use, and its `screen` device a screen of a size QNX 6.2.1 ran at (such as 1024 × 768), confirmed at a source and stated on the pack page. |
-| C3 | The pack MUST draw Photon's look as QNX 6.2.1 shipped it: the window manager's frames and title bars with their buttons, the shelf or taskbar and its launch menu at the screen's edge, the desktop's icons, and Photon's widgets (PtButton, PtToggleButton, PtText, PtList, PtComboBox, PtScrollbar, PtMenu, PtTree, PtDivider and the others the shared examples need) in their own forms and colours, each colour a token names stated on the pack page with its source; the widget names MUST be accepted as element names. |
+| C1 | The pack `qnx-photon` MUST imitate the Photon microGUI of QNX 6.2.1, with `framework` naming it, `version` "QNX 6.2.1", the import modules `Photon`, `QNX` and `PhotonMicroGUI`, and the menu label "QNX 6.2.1 Photon (2003)", the year of QNX Software Systems' press release of 18 February 2003 announcing QNX Momentics 6.2.1 as "shipping now"; it MUST stand in the Retro group in its year's place, after `winxp` and before `vista` (R-PACK-008.C9, R-PACK-012.C9). |
+| C2 | Its default device MUST be the 800 × 600 desktop window the pack's other desktop packs use, its `screen` device the 1024 × 768 screen of GUIdebook's screenshots of 6.2.1 and its `phone` device the 640 × 480 screen phgrafx gives as its default, each stated on the pack page with its source. |
+| C3 | The pack MUST draw Photon's look as QNX 6.2.1 shipped it: the window manager's frames and title bars with their buttons, the shelf down the right edge (`Shelf`, `ShelfSection`, `ShelfItem`) and the taskbar along the bottom (`Taskbar`, `LaunchMenu`, `TaskButton`, `TaskbarClock`), and Photon's widgets (PtButton, PtToggleButton, PtText, PtList, PtComboBox, PtScrollbar, PtSlider, PtProgress, PtMenuBar, PtMenuButton, PtMenu, PtTree, PtDivider, PtPanelGroup, PtToolbar, PtLabel, PtSeparator, PtAlert and PtTerminal); 6.2.1 put no icons on the desktop, so the pack draws none in their own forms and colours, each colour a token names stated on the pack page with its source; the widget names MUST be accepted as element names. |
 | C4 | `appearance: dark` MUST turn the pack's greys round, keeping its accent colours, and the pack page MUST say Photon had no dark mode. |
 | C5 | The pack MUST declare its period (R-PACK-031): colour as Photon drew it, the pack's own glyphs for the icons the desktop and its applications showed, other icons as their words; every shared example of `shared/patterns/` MUST render in the pack in its own forms without a diagnostic and without being cut off. |
-| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["qnx-photon"]`, device `screen`, chrome `none` and a title starting "QNX 6.2.1: ": `qnx-photon-desktop`, the Photon desktop with its shelf or taskbar, launch menu and icons; `qnx-photon-running`, applications running on it; and one mimic of an application that came with QNX 6.2.1 (for example the Voyager web browser, the file manager or the Photon Application Builder), every document, person and address invented; the conformance corpus MUST hold a case `qnx-photon-screen` generated from `qnx-photon-desktop` (R-REPO-004.C2). |
+| C6 | The pack MUST show three examples of its own (R-PACK-008.C10), each a pattern of `shared/patterns/` with `"packs": ["qnx-photon"]`, device `screen`, chrome `none` and a title starting "QNX 6.2.1: ": `qnx-photon-desktop`, the Photon desktop with its shelf, taskbar and the Welcome window; `qnx-photon-running`, a terminal and the Voyager web browser running on it with the Launch menu open; and `qnx-photon-file-manager`, the Photon File Manager (pfm) of QNX 6.2.1, every document, person and address invented; the conformance corpus MUST hold a case `qnx-photon-screen` generated from `qnx-photon-desktop` (R-REPO-004.C2). |
 | C7 | The pack MUST declare the notice "QNX and Photon microGUI are trademarks of BlackBerry Limited." or the owner a current source names (R-PACK-008.C11), and MUST draw no QNX logo it cannot draw as its own glyph (ADR-16). |
-| C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; the History MUST give it a timeline row on the overview and a passage on the era page that tells of QNX, its real-time microkernel and Photon's small footprint (the 1999 demo disk on one floppy, if a source confirms it), with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
+| C8 | The pack MUST have its page, Reference page and gallery entry like every Retro pack; the History MUST give it a timeline row on the overview and the section "QNX and Photon" on the mainstream desktop page that tells of QNX, its real-time microkernel and Photon's small footprint (the 1999 demo disk on one floppy), with a mockup in the pack, footnoted facts and the links of R-PACK-049.C2, C8 and C10. |
 | V1 | Every element and every shared example renders in `qnx-photon` without a diagnostic; the pack's examples, reference page, gallery entry and conformance case are generated; it stands in its year's place in the Retro group; `import Photon` selects it; and the History's checks pass with its timeline row and passage. |
 
 ## Revision history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.30.3 | 2026-12-17 | R-PACK-053 as built (#241): label QNX 6.2.1 Photon (2003) from the press release of 18 February 2003; screen 1024 x 768, desktop 800 x 600, phone 640 x 480; shelf and taskbar elements and the Pt widgets named; no desktop icons; examples qnx-photon-desktop, -running and -file-manager; History section QNX and Photon; TC-1 and TC-M1 |
 | 0.30.2 | 2026-12-17 | as built (#240): apple2-desktop pack, Apple II DeskTop 1.1 (1986, About box and the Apple IIgs System Disk User's Guide; MouseDesk 1985 apart), after news; 560 x 192 drawn at 560 x 384, every device form; black on white, swapped in dark; menus Apple, File, View, Special, Startup, Selector with open-apple letters; striped active title bar, size box, counts in K; font stand-in, not a bitmap face; admin-console-compact, narrower three-column splits; Calculator mimic; History section in personal computers; TC-1, TC-M1 |
 | 0.30.1 | 2026-12-17 | As built (#239): newton stands in the Retro Mobile group right after psion, which R-PACK-051.C1 puts first (C1, TC-1 step 1); as built (#239): psion pack, Psion Series 3a (1993, User Guide v1.0 July 1993); 480 x 160 at 960 x 320 with the key row in the case below; greys #b2b2b2, #000000 and the pack's #595959, case and key row in the same greys; menu bar dropped at the top centre; InfoMessage at the bottom right, the shared toast centred and segmented as round marks per R-PACK-031.C5; admin-console-short, tall examples continue below the screen; psion-data; trademark notice naming Motorola Solutions (2012), psion.com names no owner; History section Psion and the Series 3 |
-| 0.30.0 | 2026-12-17 | New R-PACK-053: QNX Photon pack |
 | 0.29.2 | 2026-12-17 | as built (#237): C1 names one import module, OpenStep, matched in any case so import OPENSTEP selects it too; two names differing only in case collide |
 | 0.29.1 | 2026-12-17 | as built (#237): the check mark, the two arrows, Reply, Forward and Improv's icon stay black as in nextstep; TC-1 (test_retro_openstep.py, retro-openstep.spec.mjs) and TC-M1 written; the prose names the label's year and where the colours come from |
 | 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |
@@ -3214,8 +3247,8 @@ free non-commercial edition many people ran on PCs.
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.30.2 | 2026-12-17 | as built (#240): apple2-desktop pack, Apple II DeskTop 1.1 (1986, About box and the Apple IIgs System Disk User's Guide; MouseDesk 1985 apart), after news; 560 x 192 drawn at 560 x 384, every device form; black on white, swapped in dark; menus Apple, File, View, Special, Startup, Selector with open-apple letters; striped active title bar, size box, counts in K; font stand-in, not a bitmap face; admin-console-compact, narrower three-column splits; Calculator mimic; History section in personal computers; TC-1, TC-M1 |
 | 0.30.1 | 2026-12-17 | As built (#239): newton stands in the Retro Mobile group right after psion, which R-PACK-051.C1 puts first (C1, TC-1 step 1); as built (#239): psion pack, Psion Series 3a (1993, User Guide v1.0 July 1993); 480 x 160 at 960 x 320 with the key row in the case below; greys #b2b2b2, #000000 and the pack's #595959, case and key row in the same greys; menu bar dropped at the top centre; InfoMessage at the bottom right, the shared toast centred and segmented as round marks per R-PACK-031.C5; admin-console-short, tall examples continue below the screen; psion-data; trademark notice naming Motorola Solutions (2012), psion.com names no owner; History section Psion and the Series 3 |
-| 0.30.0 | 2026-12-17 | New R-PACK-053: QNX Photon pack |
 | 0.29.2 | 2026-12-17 | as built (#237): C1 names one import module, OpenStep, matched in any case so import OPENSTEP selects it too; two names differing only in case collide |
 | 0.29.1 | 2026-12-17 | as built (#237): the check mark, the two arrows, Reply, Forward and Improv's icon stay black as in nextstep; TC-1 (test_retro_openstep.py, retro-openstep.spec.mjs) and TC-M1 written; the prose names the label's year and where the colours come from |
 | 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |
