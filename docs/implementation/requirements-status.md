@@ -40,12 +40,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
 
-## Partly implemented (1)
-
-| Requirement | Title | Implemented | Specification | Date | Issue |
-|---|---|---|---|---|---|
-| R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-17 | #230 |
-
 ## Not started (13)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
@@ -64,7 +58,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (127)
+## Implemented (128)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -159,6 +153,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-PACK-046 | Flutter pack | 0.25.28 | 0.25.28 | 2026-12-15 | #187 |
 | R-PACK-047 | Platforms of a pack | 0.27.6 | 0.27.6 | 2026-12-16 | #234 |
 | R-PACK-048 | SwiftUI by platform | 0.27.1 | 0.27.1 | 2026-12-16 | #216 |
+| R-PACK-049 | History section of the example site | 0.27.5 | 0.27.5 | 2026-12-17 | #231 |
 | R-REND-001 | Figure structure | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-002 | Role markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |
 | R-REND-003 | Attributes on the markup | 0.12.10 | 0.12.10 | 2026-11-27 | #59 |

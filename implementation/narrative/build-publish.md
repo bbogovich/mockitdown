@@ -257,6 +257,16 @@ Windows 95 and Palm OS packs, without `appearance="both"`, so each follows the r
 the 768-pixel content column shows them two by two, a phone one under another. The caption after each group names
 every pack, its pack page and the era section it belongs to, in order from left to right.
 
+`visual-design.md` (#231), the second theme page and the last of the nine, follows the look in the same way: one-bit
+screens, letters made of dots, colour and greys, bevels, themes, smooth letters, translucency, flat design, Material
+and Fluent, sharper screens and dark mode, and glass again, each topic linking the era sections and citing the
+makers' own reasons where they gave them. Its first `history-compare` group draws one window in packs that keep
+their default chrome (Star, Macintosh with `device="window"`, since the pack's default device has no window frame,
+Vista and Fluent); its second draws a save dialog with `chrome="none"` (NeXTSTEP, Windows 95, Aqua, SwiftUI with
+`platform="macos"`). A mockup may leave the 320-pixel width or height when its pack needs it: Aqua's alert lets its
+three buttons spill out of the panel below about 360 pixels, and SwiftUI's stacks them, so those two frames are
+360 wide and 340 high. With this page every page of C1 exists, and `test_history.py` checks all nine.
+
 Citations are footnotes (Python-Markdown's `footnotes`, enabled in `mkdocs.yml`): each definition names the source,
 its publisher and date, the fact it supports, the URL and `(checked YYYY-MM-DD)`. The extension places its list at the
 end of the page, which is under the page's last heading, *Sources*, so the rendered list sits there (R-PACK-049.C5)
@@ -435,3 +445,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.218 | 2026-12-17 | The History's Handhelds page, `handhelds.md`, the first of the mobile era, with text-only sections for systems without a pack; the overview's Newton OS 2.1 note corrected (R-PACK-049, #228) |
 | 0.3.219 | 2026-12-17 | The History's Touch page, `touch.md`, the last of the mobile era, drawn with the modern packs; the caption link of modern and mobile packs, `../packs/<pack>.md` (R-PACK-049, #229) |
 | 0.3.220 | 2026-12-17 | The History's Interaction page, `interaction.md`, the first theme page, with two comparisons in four packs of different eras (R-PACK-049, #230) |
+| 0.3.221 | 2026-12-17 | The History's Visual design page, `visual-design.md`, the second theme page and the last of the nine, with two comparisons in four packs of different eras (R-PACK-049, #231) |
