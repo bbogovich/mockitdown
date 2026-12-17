@@ -4,7 +4,7 @@
 
 Specification .. A requirement is **outdated** when the specification changed it after the version recorded here; `vio-docs ledger diff <ID>` shows the clauses to apply.
 
-## Changes pending (32)
+## Changes pending (31)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -39,7 +39,6 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REPO-001 | Repository layout | 0.6.0 | 0.26.7 | 2026-11-25 | #1 |
 | R-TOOL-010 | The diagnostics list: mockitdown-diagnostics | 0.12.12 | 0.13.19 | 2026-11-28 | #40 |
 | R-TOOL-014 | Sections and the canvas round trip | 0.14.0 | 0.14.5 | 2026-11-28 | #90 |
-| R-WEB-007 | TypeScript release builds on GitHub and npm | 0.23.3 | 0.29.0 | 2026-12-14 | #63 |
 
 ## Not started (13)
 
@@ -59,7 +58,7 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-REND-009 | Presentations and navigation composition | — | 0.26.7 |  |  |
 | R-REND-010 | Elements table and source disclosure | — | 0.26.7 |  |  |
 
-## Implemented (128)
+## Implemented (129)
 
 | Requirement | Title | Implemented | Specification | Date | Issue |
 |---|---|---|---|---|---|
@@ -190,4 +189,5 @@ Specification .. A requirement is **outdated** when the specification changed it
 | R-WEB-004 | Pack gallery test page | 0.27.5 | 0.27.5 | 2026-12-16 | #223 |
 | R-WEB-005 | Web test suites | 0.26.27 | 0.26.27 | 2026-12-16 | #220 |
 | R-WEB-006 | Gallery home page | 0.26.28 | 0.26.28 | 2026-12-16 | #221 |
+| R-WEB-007 | TypeScript release builds on GitHub and npm | 0.29.3 | 0.29.3 | 2026-12-17 | #238 |
 | R-WEB-008 | Designer demo and help pages | 0.23.11 | 0.23.11 | 2026-12-14 | #138 |

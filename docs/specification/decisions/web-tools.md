@@ -1,6 +1,6 @@
 ---
 title: "Decisions: web variant and design tools"
-spec_version: 0.29.0
+spec_version: 0.29.3
 status: draft
 updated: 2026-12-17
 page_id: ADR.3
@@ -88,11 +88,14 @@ repository already releases the Python package by tags `vX.Y.Z` that `.github/wo
 against `python/pyproject.toml` and publishes to PyPI.
 
 **Decision.** The TypeScript package keeps its own version line and its own tag prefix, `ts-v`, and is
-released by its own workflow as an archive on a GitHub release.
+released by its own workflow as an archive on a GitHub release. Since SRC-35 the same workflow run also
+publishes that archive to the npm registry through trusted publishing.
 
 **Consequences.** Two independent release flows that cannot trigger each other; the gallery home page and
-the TypeScript README point at the releases page; moving to the npm registry later is one more step in
-the same workflow.
+the TypeScript README point at the releases page. The npm registry was one more job in the same workflow
+(#238): `release-ts.yml`'s `publish` job runs after the GitHub release, in the environment `npm` with
+`id-token: write`, and publishes the very archive the release job attached (passed as a workflow
+artifact), so the registry and the GitHub release hold the same files.
 
 
 **Re-checked at specification 0.12.12.** Re-read after the clarification records of the items it cites (#81), which closed the suspect citations left by the test-case backfills (#54 to #60) and the SRC-19 import map (0.12.0). No obligation it rests on changed, and none of its clauses is altered.
@@ -106,7 +109,7 @@ the same workflow.
 | O1 | rejected: one tag and one GitHub release for both variants — the Python package is at 0.4.0 and the TypeScript package at 0.1.0, the Python workflow requires the tag to equal its own version, and a shared tag would force the two version lines into lockstep and tie a PyPI failure to the TypeScript release. |
 | O2 | rejected at first (specification 0.12), adopted at SRC-35: publishing to the npm registry — it adds an account, a token or trusted-publisher setup and a public name to maintain, while the request asks only for release builds on GitHub; it can follow without changing D1. |
 | C1 | A TypeScript release needs a version bump in `typescript/package.json` and a `ts-v` tag; it never moves or reuses a pushed tag, and a failed release after the GitHub release exists is followed by the next patch version. |
-| C2 | Projects install a release by the archive's URL (`npm install <url>`), which pins the exact build. |
+| C2 | Projects install a release from the npm registry (`npm install mockitdown@X.Y.Z`) or by its archive's URL (`npm install <url>`); either pins the exact build, because both carry the same archive. |
 | O3 | rejected: a granular access token stored as a repository secret — it must be renewed, can leak, and npm recommends trusted publishing instead; once trusted publishing works the package's publishing access is set to require two-factor authentication and disallow tokens. |
 | C3 | The first version is published by a maintainer from their own machine, because a trusted publisher can only be added to a package that exists; the workflow then skips a version that is already on the registry, so the tag of that version still makes its GitHub release. |
 
@@ -114,12 +117,14 @@ the same workflow.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.29.3 | 2026-12-17 | as built (#238): the publish job gets the release job's archive as a workflow artifact and publishes it with npm publish --provenance --access public on a pinned Node 24.24.0, no registry-url; TC-1 and TC-2 check the publish job and the npm install commands, TC-3 the maintainer's steps; ADR-23.C2 install from npm or the archive |
 | 0.29.0 | 2026-12-17 | TypeScript releases also published to the npm registry through trusted publishing (#238, SRC-35) |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.11.0 | 2026-11-27 | re-checked against R-EDIT-001, R-EDIT-002, R-EDIT-003 (SRC-18): unaffected; re-checked against R-EDIT-004, R-REPO-004 (SRC-18): unaffected |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |
 | 0.10.3 | 2026-11-26 | re-stamped with the items it cites after the audit's prose clarifications; no obligation changes (audit #51) |
 | 0.10.0 | 2026-11-26 | Page created (ING-1) |
+| 0.29.0 | 2026-12-17 | TypeScript releases also published to the npm registry through trusted publishing (#238, SRC-35) |
 | 0.12.12 | 2026-11-27 | re-checked with the items it cites after the #81 audit: unaffected (#81) |
 | 0.11.0 | 2026-11-27 | re-checked against R-EDIT-001, R-EDIT-002, R-EDIT-003 (SRC-18): unaffected; re-checked against R-EDIT-004, R-REPO-004 (SRC-18): unaffected |
 | 0.10.8 | 2026-11-27 | re-checked after the renderer split: unaffected (#53) |

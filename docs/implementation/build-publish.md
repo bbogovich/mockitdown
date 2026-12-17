@@ -1,6 +1,6 @@
 ---
 title: Build and publish
-impl_version: 0.3.208
+impl_version: 0.3.224
 status: draft
 updated: 2026-12-17
 page_id: IMPL.BUILD
@@ -121,8 +121,8 @@ Mobile, Watch, TV and headset, Retro). It is still published at `/demos/`, so ex
 - `docs/installation.md` sets up both variants: the Python package from PyPI (with a note that the guide can be ahead of the
   latest release and the repository install for features not yet released, naming no version) in a Zensical or MkDocs site —
   a first-site `mkdocs.yml` that is a subset of the example site's own lines, a first page, the build
-  and `site/index.html`, `mockitdown render` — and the TypeScript web components from their GitHub
-  release archive (R-WEB-007, never the npm registry; `npm run build` until the first `ts-v` release) in
+  and `site/index.html`, `mockitdown render` — and the TypeScript web components from the npm
+  registry (`npm install mockitdown`), with its GitHub release archive and the repository as alternatives (R-WEB-007.C8) in
   a plain HTML page served over HTTP. It says where the import map is defined in each integration (the
   extension's `imports`, `-I`, the render option `imports`, `<script type="mockitdown-imports">`) with
   one map, `{"": "docs/mockups", "acme/": "vendor/acme/"}`, and holds the tables of every extension
@@ -356,29 +356,85 @@ tags `ts-vX.Y.Z` and its own workflow, `.github/workflows/release-ts.yml` (R-WEB
 Python workflow's `v*` filter does not match `ts-v…` (GitHub tag filters are anchored), so a
 TypeScript tag never starts a PyPI release, and a Python tag never starts this one.
 
-| Step (in `typescript/`) | What it does |
+The workflow has two jobs. `release` makes the GitHub release with the workflow's own `GITHUB_TOKEN`;
+`publish` then puts the same archive on the npm registry through npm trusted publishing.
+
+| Job, step (`release` in `typescript/`) | What it does |
 |---|---|
-| Check the tag | `ts-v` + `version` of `package.json` must equal `GITHUB_REF_NAME`, else `exit 1` before anything is installed (C2); sets `VERSION` |
-| Install, audit | Node 22, `npm ci`, `npm audit --audit-level=high` (C3) |
-| Test | `npx playwright install --with-deps chromium`, `npm test` (C3) |
-| Pack | `npm pack` → `mockitdown-X.Y.Z.tgz`: `package.json`, `README.md`, `LICENSE`, `dist/` with `dist/shared/` (the `files` of `package.json`; C4) |
-| Release | `gh release create ts-vX.Y.Z mockitdown-X.Y.Z.tgz --title "mockitdown TypeScript X.Y.Z" --verify-tag`, with `GH_TOKEN` = the workflow's `GITHUB_TOKEN` (`permissions: contents: write`; C5) |
+| `release`: check the tag | `ts-v` + `version` of `package.json` must equal `GITHUB_REF_NAME`, else `exit 1` before anything is installed (C2); sets `VERSION` |
+| `release`: install, audit | Node 22, `npm ci`, `npm audit --audit-level=high` (C3) |
+| `release`: test | `npx playwright install --with-deps chromium`, `npm test` (C3) |
+| `release`: pack | `npm pack` → `mockitdown-X.Y.Z.tgz`: `package.json`, `README.md`, `LICENSE`, `dist/` with `dist/shared/` (the `files` of `package.json`; C4) |
+| `release`: GitHub release | `gh release create ts-vX.Y.Z mockitdown-X.Y.Z.tgz --title "mockitdown TypeScript X.Y.Z" --verify-tag`, with `GH_TOKEN` = the workflow's `GITHUB_TOKEN` (`permissions: contents: write`; C5) |
+| `release`: hand over the archive | `actions/upload-artifact` as `npm-archive` |
+| `publish` (`needs: release`, environment `npm`, `permissions: id-token: write, contents: read`, `ubuntu-latest`) | Node 24.24.0 (bundles npm 11.21.3; `npm install -g npm@11` if the npm found is older than 11.5.1); `actions/download-artifact` of `npm-archive`; if `npm view mockitdown@X.Y.Z version` prints X.Y.Z, a `::notice::` and `exit 0`; else `npm publish ./mockitdown-X.Y.Z.tgz --provenance --access public` (C7) |
 
-The notes give the install command
+The `publish` job needs no checkout and no `npm ci`: it publishes the archive the release job attached,
+so the registry and the GitHub release hold the same files (F-17.AC7). npm exchanges the job's GitHub
+OIDC token for a short-lived publish token; there is no `NPM_TOKEN`, `NODE_AUTH_TOKEN` or `.npmrc`
+(the job sets no `registry-url`, which would write an `.npmrc` with a placeholder token). Provenance
+needs `repository` in `package.json` to name this repository:
+`git+https://github.com/bbogovich/mockitdown.git`, `directory: typescript`.
+
+The notes give both install commands, `npm install mockitdown@X.Y.Z` and
 `npm install https://github.com/bbogovich/mockitdown/releases/download/ts-vX.Y.Z/mockitdown-X.Y.Z.tgz`
-(built from `GITHUB_REPOSITORY`) and the commits since the previous `ts-v` tag (all of them for the
-first release) that touch `typescript/` or `shared/`, one `- <sha> <subject>` line each (C6; the
-checkout fetches full history for this). Nothing is published to the npm registry and no secret
-but `GITHUB_TOKEN` is used (C7). `typescript/README.md` says how to install a release (C8).
+(built from `GITHUB_REPOSITORY`), and the commits since the previous `ts-v` tag (all of them for the
+first release) that touch `typescript/` or `shared/`, one `- <sha> <subject>` line each (C6, C8; the
+checkout fetches full history for this). `typescript/README.md`, the top README and the example site's
+Installation page give `npm install mockitdown` first, then the GitHub release archive and the
+repository (C8).
 
-To release: set `version` in `typescript/package.json`, commit and push `main`, then
+### npm: the maintainer's one-time steps
+
+Nothing is on the npm registry until these are done (R-WEB-007.C9, ADR-23.C3). npm's rules: a trusted
+publisher is set on a package that already exists; it needs npm CLI 11.5.1 and Node 22.14.0 or later and
+a GitHub-hosted runner; a new trusted publisher expires unless a publish through it succeeds within
+2 days ([Trusted publishing](https://docs.npmjs.com/trusted-publishers/),
+[Staged publishing](https://docs.npmjs.com/staged-publishing/); SRC-35).
+
+1. **Account.** Create an account on [npmjs.com](https://www.npmjs.com/signup) and turn on two-factor
+   authentication (Account → Two-Factor Authentication, an authenticator app or a security key).
+2. **First publish, by hand.** On your own machine, from a clean checkout of `main` at the version to
+   publish:
+
+    ```bash
+    cd typescript
+    npm ci && npm run build && npm test
+    npm login                         # opens the browser; two-factor authentication
+    npm publish --access public       # asks for the second factor
+    ```
+
+    Or stage it and approve it: `npm stage publish`, then `npm stage approve` with two-factor
+    authentication (staging a package that does not exist yet first publishes a public placeholder
+    `0.0.0-stage`). `npm view mockitdown` now shows the version. Tag that version as usual afterwards
+    (`ts-vX.Y.Z`): the workflow makes its GitHub release and skips the npm publish with a notice.
+3. **Trusted publisher, no more than 2 days before the next tag.** On npmjs.com, package `mockitdown` →
+   Settings → Trusted publishing → GitHub Actions: user `bbogovich`, repository `mockitdown`, workflow
+   `release-ts.yml`, environment `npm`. Create the GitHub environment `npm` in the repository's settings
+   (Settings → Environments) if it does not exist yet; it needs no secret. If the 2 days pass without a
+   publish through it, add it again.
+4. **Lock it.** Once a release has been published by the workflow (its npm page shows the provenance),
+   set the package's Settings → Publishing access to "Require two-factor authentication and disallow
+   tokens".
+
+### Releasing
+
+Set `version` in `typescript/package.json` (`npm version X.Y.Z --no-git-tag-version` in `typescript/`),
+commit `Release TypeScript X.Y.Z` and push `main`, then
 `git tag -a ts-vX.Y.Z -m "mockitdown TypeScript X.Y.Z" && git push origin ts-vX.Y.Z`, and follow the
-run with `gh run watch`. A pushed tag is never moved or reused (ADR-23.C1). Before tagging, the same
-archive can be checked locally: `npm pack --pack-destination <dir>`, then `npm install <dir>/mockitdown-X.Y.Z.tgz`
-in an empty project and import `mockitdown` or `mockitdown/node`.
+run with `gh run watch`. Check with `npm view mockitdown@X.Y.Z version` and an install in an empty
+folder. The project's `CLAUDE.md` holds the same steps as "Publish npm module". A pushed tag is never
+moved or reused (ADR-23.C1): a run that fails before the GitHub release exists (tests, pack) has its tag
+deleted, fixed and pushed again; a run whose `publish` job fails after the GitHub release exists (the
+trusted publisher expired or missing, npm down) is followed by the next patch version, once the cause is
+fixed. Before tagging, the same archive can be checked locally: `npm pack --pack-destination <dir>`,
+then `npm install <dir>/mockitdown-X.Y.Z.tgz` in an empty project and import `mockitdown` or
+`mockitdown/node`.
 
 `typescript/tests/unit/package.test.ts` (IT-46) reads both release workflows and `npm pack --dry-run --json`
-in `npm test`, so a change that breaks the tag filters, the step order or the archive's content fails CI.
+in `npm test`, and `python/tests/test_release_ts.py` loads `release-ts.yml` as YAML and checks the
+`publish` job and `package.json`, so a change that breaks the tag filters, the step order, the publish
+job or the archive's content fails CI. The workflow itself is proven only by the next `ts-v` tag.
 
 ## Continuous integration
 
@@ -397,13 +453,13 @@ versions that run on Node 24, and `project-texts.test.ts` (IT-111) fails on an o
 | `actions/checkout` | v7 | all four |
 | `actions/setup-python` | v7 | `ci.yml`, `pages.yml`, `release.yml` |
 | `actions/setup-node` | v7 | `ci.yml`, `pages.yml`, `release-ts.yml` |
-| `actions/upload-artifact` | v7 | `ci.yml` (the Playwright report of a failed run), `release.yml` |
-| `actions/download-artifact` | v8 | `release.yml`; fails when the archive's hash differs from the uploaded one |
+| `actions/upload-artifact` | v7 | `ci.yml` (the Playwright report of a failed run), `release.yml`, `release-ts.yml` (the archive for the `publish` job) |
+| `actions/download-artifact` | v8 | `release.yml`, `release-ts.yml`; fails when the archive's hash differs from the uploaded one |
 | `actions/upload-pages-artifact` | v5 | `pages.yml`; leaves out files whose name starts with a dot (the sites have none) |
 | `actions/deploy-pages` | v5 | `pages.yml` |
 
 `pypa/gh-action-pypi-publish` follows its `release/v1` branch. The Node version the workflows install for the project
-itself (22) is a separate setting.
+itself (22; 24.24.0 in `release-ts.yml`'s `publish` job, for npm's trusted publishing) is a separate setting.
 
 
 ---
@@ -447,3 +503,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.220 | 2026-12-17 | The History's Interaction page, `interaction.md`, the first theme page, with two comparisons in four packs of different eras (R-PACK-049, #230) |
 | 0.3.221 | 2026-12-17 | The History's Visual design page, `visual-design.md`, the second theme page and the last of the nine, with two comparisons in four packs of different eras (R-PACK-049, #231) |
 | 0.3.222 | 2026-12-17 | The Installation page and the Python README no longer name a PyPI version; the note on features not yet released keeps the repository install (R-REPO-003, #232) |
+| 0.3.224 | 2026-12-17 | TypeScript releases also on the npm registry: `release-ts.yml`'s `publish` job (trusted publishing, `npm publish --provenance`, a version already there skipped), the maintainer's one-time npm steps and the release steps (R-WEB-007.C7 to C9, #238); the Installation page's TypeScript install from npm |

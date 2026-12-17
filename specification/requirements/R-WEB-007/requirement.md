@@ -2,8 +2,8 @@
 id: R-WEB-007
 title: TypeScript release builds on GitHub and npm
 status: active
-version: 0.29.0
-rev: 5
+version: 0.29.3
+rev: 6
 page: WEB.1
 slot: reqs
 order: 3
@@ -11,7 +11,7 @@ source: [SRC-18, SRC-35]
 realizes: [F-17]
 requires: [R-WEB-001, R-WEB-005]
 decisions: [ADR-23]
-hash: 7a1deb5450af
+hash: e3a599e0617d
 pins: [specification@0.26.25]
 refs: [ADR-23]
 ---

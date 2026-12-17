@@ -1,6 +1,6 @@
 ---
 title: "Web components"
-spec_version: 0.29.0
+spec_version: 0.29.3
 status: draft
 updated: 2026-12-17
 page_id: WEB.1
@@ -246,15 +246,30 @@ C4 is automated by "the element renders into an open shadow root holding the sty
 **Requires:** R-WEB-001, R-WEB-005
 
 **Requirement.** The TypeScript library is released by tagging `ts-vX.Y.Z`: a workflow checks the tag,
-tests, packs the package with `npm pack` and attaches the archive to a GitHub release.
+tests, packs the package with `npm pack`, attaches the archive to a GitHub release and then publishes
+the same archive to the npm registry through trusted publishing.
 
 **Rationale.** SRC-18#gallery asks for release builds of the packaged TypeScript library on GitHub so
-projects can use it; F-17.C7. Why its own tags and no npm registry: ADR-23.
+projects can use it; F-17.C7. SRC-35 adds the npm registry, F-17.C8. Why its own tags, and why trusted
+publishing and no stored token: ADR-23.
 
 **As built (#63).** The notes list only the commits that change `typescript/` or `shared/`, since the
 repository's other commits (the Python variant, its tools and site) do not change the archive.
 
-**Verification.** TC-1 (the workflow, checked on a real tag), TC-2 (the archive's content, in `npm test`).
+**As built (#238).** The publish job is a second job, `publish`, that `needs` the release job. The
+release job uploads `mockitdown-X.Y.Z.tgz` as the workflow artifact `npm-archive`; the publish job
+downloads it and runs `npm publish ./mockitdown-X.Y.Z.tgz --provenance --access public`, so it needs no
+checkout or `npm ci` and publishes exactly the files of the GitHub release. It pins Node 24.24.0 (which
+bundles npm 11.21.3) and installs `npm@11` only when the npm it finds is older than 11.5.1; it writes no
+`.npmrc` (no `registry-url`), so no placeholder token stands in for the OIDC exchange. A version the
+registry already has is skipped with a `::notice::` annotation and `exit 0`. `typescript/package.json`
+names the repository as `git+https://github.com/bbogovich/mockitdown.git` with `directory: typescript`
+(provenance checks it against the workflow's repository) and `publishConfig.access: public`. The release
+notes give `npm install mockitdown@X.Y.Z` first, then the archive's URL. The top README says the same as
+`typescript/README.md`.
+
+**Verification.** TC-1 (the workflow, checked on a real tag), TC-2 (the archive's content and the install
+commands, in `npm test`), TC-3 (the maintainer's steps on the Build and publish page).
 
 
 **Re-checked at specification 0.12.10.** Re-read against R-WEB-001 (changed at 0.12.0: SRC-19 import map (0.12.0), which changes how imports are found and nothing this item obliges). No obligation this item rests on changed, and none of its clauses is altered (#81).
@@ -264,28 +279,57 @@ repository's other commits (the Python variant, its tools and site) do not chang
 
 **R-WEB-007.TC-1 — A tagged release**
 
-Steps 1 and 2 run in `npm test`. Steps 3 and 4 run at the first TypeScript release, with the release
+Steps 1 and 2 run in `npm test` and the Python suite. Steps 3 to 5 run at the first TypeScript release, with the release
 procedure of `typescript/README.md`:
 
 1. `.github/workflows/release-ts.yml` triggers on `push: tags: ["ts-v*"]` only, and `release.yml`'s
    `v*` does not match `ts-v0.1.0` (checked by reading both files; a unit test in
    `typescript/tests/unit/package.test.ts` parses both workflow files for their tag filters) (C1).
 2. The same unit test finds, in order, the version check, `npm ci`, `npm audit --audit-level=high`,
-   the Playwright Chromium install, `npm test`, `npm pack` and `gh release create`, the permission
-   `contents: write`, no `NPM_TOKEN` or other secret but `GITHUB_TOKEN`, and no `npm publish` (C2, C3,
-   C5, C7).
+   the Playwright Chromium install, `npm test`, `npm pack`, `gh release create`, then the `publish` job
+   (`needs: release`, environment `npm`, `id-token: write`), the registry check
+   `npm view "mockitdown@$v" version` and one `npm publish ./mockitdown-$v.tgz --provenance --access public`;
+   the permission `contents: write` at the top; no `NPM_TOKEN`, `NODE_AUTH_TOKEN`, `_authToken` or
+   `registry-url`, and no secret but `GITHUB_TOKEN` (C2, C3, C5, C7). `python/tests/test_release_ts.py`
+   loads the workflow as YAML and checks the publish job: it needs the release job; environment `npm`;
+   permissions exactly `id-token: write` and `contents: read`; `ubuntu-latest`; a pinned Node 22.14.0 or
+   later; `npm install -g npm@11` when npm is older than 11.5.1; the archive passed from the release job
+   by `upload-artifact` and `download-artifact` under one name; the `::notice::` and `exit 0` of a
+   version already on the registry before `npm publish`; no npm token and no `vars.`; and the release
+   notes' two install commands (C7, C8).
 3. Pushing `ts-v0.1.0`: `gh run watch` on the `release-ts` run succeeds; `gh release view ts-v0.1.0`
    shows the title `mockitdown TypeScript 0.1.0`, the asset `mockitdown-0.1.0.tgz` and notes holding the
    install command of C6 (C5, C6).
 4. In a fresh folder in the scratchpad, `npm install <the C6 URL>` succeeds, and a Node script that
    imports `mockitdown/node` and renders `Text("Hi")` with `pack: "base"` prints HTML with no diagnostic.
+5. The run's `publish` job: for a version already on the registry (the first one, published by hand,
+   ADR-23.C3) its log shows the notice and the job succeeds; for a new version it publishes, and
+   `npm view mockitdown@X.Y.Z version` prints X.Y.Z, the npm page shows the provenance of the run, and
+   `npm install mockitdown@X.Y.Z` in a fresh folder installs the same files as step 4 (C7, V1).
 
 **R-WEB-007.TC-2 — Archive content and README**
 
 Unit test in `typescript/tests/unit/package.test.ts`: `npm pack --dry-run --json` after the build lists
 `package.json`, `README.md`, `LICENSE`, `dist/mockitdown.js`, `dist/shared/manifest.json` and every
 file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/` or `scripts/` (C4);
-`README.md` contains `releases/download/ts-v` and `npm install https://github.com/bbogovich/mockitdown/releases/download/` (C8).
+`README.md` and the example site's `installation.md` each give `npm install mockitdown` before both
+`npm install https://github.com/bbogovich/mockitdown/releases/download/ts-v…` and
+`git clone https://github.com/bbogovich/mockitdown` (C8). `python/tests/test_release_ts.py` checks that
+`package.json` is named `mockitdown`, is not `private`, publishes with access `public` and names the
+repository `github.com/bbogovich/mockitdown` with `directory: typescript` (C7: what provenance needs).
+
+**R-WEB-007.TC-3 — The maintainer's npm steps**
+
+Inspection of the implementation site's Build and publish page (`implementation/narrative/build-publish.md`,
+section TypeScript releases), at each audit and whenever the npm procedure changes. It gives, in order:
+creating the npm account with two-factor authentication; the first publish from the maintainer's machine
+(`npm login`, then `npm publish --access public` in `typescript/` after `npm ci`, `npm run build` and
+`npm test`, or `npm stage publish` and `npm stage approve`); adding the trusted publisher on npmjs.com
+(user `bbogovich`, repository `mockitdown`, workflow `release-ts.yml`, environment `npm`) no more than
+2 days before the next tag; then "Require two-factor authentication and disallow tokens"; the steps of a
+release (`git tag -a ts-vX.Y.Z`, push the tag, watch the run); and, when the npm publish fails after the
+GitHub release exists, the next patch version (ADR-23.C1). It cites
+<https://docs.npmjs.com/trusted-publishers/> and <https://docs.npmjs.com/staged-publishing/>.
 
 **Realizes.** F-17 · **Decisions.** ADR-23
 
@@ -306,6 +350,7 @@ file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/
 
 | Version | Date | Change |
 |---|---|---|
+| 0.29.3 | 2026-12-17 | as built (#238): the publish job gets the release job's archive as a workflow artifact and publishes it with npm publish --provenance --access public on a pinned Node 24.24.0, no registry-url; TC-1 and TC-2 check the publish job and the npm install commands, TC-3 the maintainer's steps; ADR-23.C2 install from npm or the archive |
 | 0.29.0 | 2026-12-17 | TypeScript releases also published to the npm registry through trusted publishing (#238, SRC-35) |
 | 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
@@ -326,6 +371,7 @@ file of the manifest, and no path under `src/`, `tests/`, `test-build/`, `pages/
 | 0.6.6 | 2026-11-25 | as built (#6): C2 drops the script's first and last blank lines before dedenting; C3 adds window; C6 bubbling composed event with detail.diagnostics; C8 rendered resolves at once when up to date and never rejects; C10 empty boolean attribute is true; C11 fence errors for invalid attributes, other attributes ignored; C12 error box of code element when the element cannot render; TCs name mockup.spec.mjs; reviewed against R-WEB-001@0.6.4 |
 | 0.6.4 | 2026-11-25 | as built (#4): C14 asset_base option joins local image paths; C15 no asset base reports the Python not-found warning and the placeholder; C16 RenderResult (html, diagnostics, packs, screen) and check; TC-4 |
 | 0.6.3 | 2026-11-25 | as built (#3): C8 includes <name>.diag.json (R-REPO-004.C7, 0.6.2 reviewed); C10 imports with no paths try the path as written; C11 imported diagnostics name the normalised path; C12 Python option names; C13 dist/shared/manifest.json |
+| 0.29.0 | 2026-12-17 | TypeScript releases also published to the npm registry through trusted publishing (#238, SRC-35) |
 | 0.26.18 | 2026-12-16 | as built (#210): a test case names the tests that verify the clauses the audit (#199) found untested |
 | 0.26.13 | 2026-12-15 | as built (#193): platforms of a pack, the platform option, its diagnostic, and the reference data and menus per platform |
 | 0.26.7 | 2026-12-15 | audit (#199): test cases backfilled for clauses the suites already verify; as built: pack counts, M-PACK-1 fields, gallery element count |
