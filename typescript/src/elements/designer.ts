@@ -387,10 +387,13 @@ export class DesignerElement extends Base {
     this.#drawLayout();
   }
 
-  /** A promise that resolves once the outline, the view and, in Preview mode, the previews are rendered. */
+  /**
+   * A promise that resolves once the outline, the view, the gallery, the inspector (its pack choices in their
+   * groups, R-PACK-047.C9) and, in Preview mode, the previews are rendered.
+   */
   get rendered(): Promise<void> {
     const parts: Promise<void>[] = [];
-    for (const el of [this.#el.editor, this.#el.outline, this.#el.gallery, this.#el.canvas]) {
+    for (const el of [this.#el.editor, this.#el.outline, this.#el.gallery, this.#el.inspector, this.#el.canvas]) {
       const r = (el as unknown as { rendered?: Promise<void> }).rendered;
       if (r) parts.push(r);
     }

@@ -3,6 +3,8 @@
 // Expected values written by hand from swiftui's pack.json: UtilityWindow is a Mac's alone, ActionSheet
 // is on every platform but the Mac, macOS's default device is desktop and watchOS's is watch.
 import { expect, test } from "@playwright/test";
+import { INDEX } from "./gallery-helpers.mjs";
+import { entriesOf } from "../../pages/platforms.js";
 
 const D = "#designer";
 const PACK = `${D} mockitdown-inspector [part="field"][data-key="option:pack"] select`;
@@ -151,6 +153,25 @@ test("C9: without the pack index the field lists every choice ungrouped", async 
   await expect(page.locator(`${PACK} optgroup`)).toHaveCount(0);
   await page.locator(PACK).selectOption("swiftui/macos");
   await expect.poll(() => own(page)).toEqual({ pack: "swiftui", device: "desktop" });
+  expect(errors).toEqual([]);
+});
+
+test("C9 (#234): the pack index arriving before the packs, the field still offers every choice in its groups", async ({ page }) => {
+  // The packs are held until the index has been served, so the inspector reads the index first. Before #234 it drew
+  // the Mockup tab once, when the index came, with no pack loaded, and showed only the mockup's own pack.
+  let served;
+  const indexServed = new Promise((resolve) => (served = resolve));
+  await page.route("**/reference/index.json", async (r) => { await r.continue(); served(); });
+  await page.route("**/packs/*/pack.json", async (r) => { await indexServed; await r.continue(); });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto("/pages/designer.html");
+  await page.waitForFunction(() => window.mockitdownDemo === "rendered");
+  await mockupTab(page);
+  const pack = page.locator(PACK);
+  await expect(pack.locator("optgroup")).toHaveCount(INDEX.groups.length);
+  await expect(pack.locator('optgroup[label="Desktop"] option[value="swiftui/macos"]')).toHaveText("SwiftUI for macOS");
+  await expect(pack.locator("option")).toHaveCount(1 + INDEX.groups.flatMap(entriesOf).length);
   expect(errors).toEqual([]);
 });
 

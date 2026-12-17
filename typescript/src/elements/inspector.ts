@@ -14,7 +14,8 @@
  * cannot express it. A labelled argument the pack does not understand carries the note "not
  * understood by this pack" and a remove control (C7). With several nodes selected it shows their
  * number (C12); with none, the Mockup tab with the active mockup's options (C10), its packs offered once
- * per platform in the groups of the pack index, which is read when the tab is first shown (R-PACK-047.C9).
+ * per platform in the groups of the pack index, which is read when the tab is first shown, together with the
+ * packs themselves when the page has not loaded them yet; the tab is drawn again once both are in (R-PACK-047.C9).
  *
  * An edit is applied {@link INSPECTOR_DEBOUNCE_MS} (150 ms) after the last input in its control, or at
  * once when the control loses the focus (C8), through the model of `mockitdown/design`'s `inspect.ts`,
@@ -43,6 +44,7 @@ import {
 } from "../design/inspect.js";
 import type { PackIndex } from "../design/platforms.js";
 import { DesignSession, type DesignNotification } from "../design/session.js";
+import { loadAssetsFromUrl } from "./assets.js";
 import { loadPackIndex } from "./reference.js";
 import { SessionLink } from "./session-link.js";
 
@@ -152,7 +154,7 @@ export class InspectorElement extends Base {
     return this.#view ?? inspect(this.session, this.#pack(), this.#index);
   }
 
-  /** Resolves once the inspector shows the session's state: it draws synchronously, the packs' groups once their index is read. */
+  /** Resolves once the inspector shows the session's state: it draws synchronously, the packs' choices in their groups once the packs and their index are read. */
   get rendered(): Promise<void> {
     return this.#indexRead ?? Promise.resolve();
   }
@@ -200,12 +202,22 @@ export class InspectorElement extends Base {
     this.#link.forward(n);
   }
 
-  /** Read the pack index once, and draw the Mockup tab again with its groups; without it the list stays flat. */
+  /**
+   * Read the pack index once, and the packs when the page has not loaded them yet, then draw the Mockup tab
+   * again: the choices come from the loaded packs (none before they are in), the groups from the index
+   * (without it the list stays flat). Either may arrive first, so the tab is drawn once both have settled.
+   */
   #readIndex(): void {
-    this.#indexRead ??= loadPackIndex().then((index) => {
-      this.#index = index;
+    this.#indexRead ??= Promise.all([
+      loadPackIndex().then((index) => {
+        this.#index = index;
+      }, () => undefined),
+      assetsLoaded() ? undefined : loadAssetsFromUrl().then(() => undefined, () => undefined),
+    ]).then(() => {
+      // The pack read before the packs were in is the document's; evaluate the mockup again.
+      this.#packCache = null;
       if (this.#view?.view === "mockup") this.#draw();
-    }, () => undefined);
+    });
   }
 
   /** The pack the active mockup renders in: the one its evaluation selects, else its document pack. */
