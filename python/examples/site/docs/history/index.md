@@ -27,7 +27,7 @@ of them. Pages not written yet are listed without a link.
 - [The modern desktop](modern-desktop.md): today's desktops and the toolkits programs are built with.
 - [Handhelds](handhelds.md): pocket computers driven by a pen or a keypad, before the touch phone.
 - [Touch](touch.md): phones, tablets, watches, televisions and headsets.
-- **Interaction**: how pointing, clicking, dragging and touching changed from era to era.
+- [Interaction](interaction.md): how pointing, clicking, dragging and touching changed from era to era.
 - **Visual design**: how windows, buttons and colour changed from era to era.
 
 ## Timeline

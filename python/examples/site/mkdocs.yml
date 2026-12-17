@@ -143,6 +143,7 @@ nav:
     - The modern desktop: history/modern-desktop.md
     - Handhelds: history/handhelds.md
     - Touch: history/touch.md
+    - Interaction: history/interaction.md
   - Definition: https://bbogovich.github.io/mockitdown/definition/
   - Specification: https://bbogovich.github.io/mockitdown/specification/
   - Implementation: https://bbogovich.github.io/mockitdown/implementation/
