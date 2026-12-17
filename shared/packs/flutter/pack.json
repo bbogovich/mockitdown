@@ -36,7 +36,7 @@
     },
     "dark": {
       "bg": "#151218", "surface": "#151218", "surface-2": "#211f24", "surface-3": "#36343a", "fg": "#e7e0e8",
-      "fg-2": "#cbc4cf", "fg-3": "#948f99", "border": "#49454e", "divider": "#49454e", "accent": "#d3bcfd",
+      "fg-2": "#cbc4cf", "fg-3": "#b8b3bd", "border": "#49454e", "divider": "#49454e", "accent": "#d3bcfd",
       "on-accent": "#38265c", "accent-soft": "#4b4358", "info": "#d3bcfd", "field-bg": "#36343a", "field-border": "#948f99",
       "chrome-bg": "#151218", "chrome-fg": "#e7e0e8", "color-purple": "#d3bcfd", "ink-purple": "#d3bcfd", "chart-1": "#d3bcfd", "on-chart-1": "#38265c", "on-chart-4": "#4a2530", "grid-line": "#36343a",
       "code-bg": "#211f24", "code-fg": "#e7e0e8", "avatar-bg-1": "#4f3d74", "avatar-fg-1": "#ebddff", "primary": "#d3bcfd",

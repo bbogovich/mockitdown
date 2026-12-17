@@ -87,6 +87,11 @@ def _text(x: float, y: float, s: str, anchor: str = "middle", size: float = FONT
             f"{escape(s)}</text>")
 
 
+def _on(fill: str) -> str:
+    """The style of a text drawn on a fill: the fill it lies on, from which base pack.css takes a colour that reads."""
+    return f' style="--mkd-series:{fill}"'
+
+
 def _legend(spec: ChartSpec, names: list[str]) -> str:
     if not names or spec.legend is False:
         return ""
@@ -388,7 +393,8 @@ def _pie(spec: ChartSpec) -> str:
         out.append(f'<path class="mkd-chart__slice" d="{d}" style="fill:{color(i)};--mkd-series:{color(i)}"/>')
         if spec.show_values and da > 0.35:
             mx, my = p(a + da / 2, (r + inner) / 2 if inner else r * 0.62)
-            out.append(_text(mx, my + 3.5, f"{round(v / total * 100)}%", cls="mkd-chart__label mkd-chart__label--on"))
+            out.append(_text(mx, my + 3.5, f"{round(v / total * 100)}%", cls="mkd-chart__label mkd-chart__label--on",
+                             extra=_on(color(i))))
         a = a2
     if inner and spec.unit:
         out.append(_text(cx, cy + 5, spec.unit, size=14, cls="mkd-chart__center"))
@@ -471,11 +477,13 @@ def _heatmap(spec: ChartSpec) -> str:
     for ri, row in enumerate(m):
         for ci, v in enumerate(row):
             t = (v - lo) / ((hi - lo) or 1)
+            cell = f"color-mix(in srgb, var(--mkd-chart-1) {8 + t * 92:.0f}%, var(--mkd-surface-2))"
             out.append(f'<rect x="{left + ci * cw + 1:.1f}" y="{top + ri * ch + 1:.1f}" width="{cw - 2:.1f}" '
-                       f'height="{ch - 2:.1f}" rx="2" style="fill:color-mix(in srgb, var(--mkd-chart-1) '
-                       f'{8 + t * 92:.0f}%, var(--mkd-surface-2))"/>')
-            if spec.show_values:
-                out.append(_text(left + (ci + .5) * cw, top + (ri + .5) * ch + 3.5, _fmt(v), size=9))
+                       f'height="{ch - 2:.1f}" rx="2" style="fill:{cell}"/>')
+            if spec.show_values:  # the value takes the colour that reads on its cell, as seen on the pack's ground
+                seen = cell.replace("var(--mkd-surface-2)", "var(--mkd-cell-ground, var(--mkd-surface-2))")
+                out.append(_text(left + (ci + .5) * cw, top + (ri + .5) * ch + 3.5, _fmt(v), size=9,
+                                 cls="mkd-chart__label mkd-chart__label--cell", extra=_on(seen)))
         if ri < len(spec.y_labels):
             out.append(_text(left - 6, top + (ri + .5) * ch + 3.5, spec.y_labels[ri], "end"))
     for ci, lab in enumerate(spec.labels[:cols]):
@@ -515,8 +523,9 @@ def _treemap(spec: ChartSpec) -> str:
             out.append(f'<rect x="{x + 1:.1f}" y="{y + 1:.1f}" width="{max(w - 2, 0):.1f}" height="{max(h - 2, 0):.1f}" '
                        f'rx="3" style="fill:{color(i)};--mkd-series:{color(i)}"/>')
             if w > 30 and h > 16:
-                out.append(_text(x + 6, y + 14, lab, "start", cls="mkd-chart__label mkd-chart__label--on"))
-                out.append(_text(x + 6, y + 26, _fmt(v), "start", size=9, cls="mkd-chart__label mkd-chart__label--on"))
+                out.append(_text(x + 6, y + 14, lab, "start", cls="mkd-chart__label mkd-chart__label--on", extra=_on(color(i))))
+                out.append(_text(x + 6, y + 26, _fmt(v), "start", size=9, cls="mkd-chart__label mkd-chart__label--on",
+                                 extra=_on(color(i))))
             return
         total = sum(t[0] for t in items) or 1
         acc, split = 0.0, 1

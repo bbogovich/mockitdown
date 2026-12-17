@@ -106,6 +106,11 @@ function text(x: number, y: number, s: string, anchor = "middle", size = FONT, c
   return `<text class="${cls}" x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}" font-size="${size}"${extra}>${esc(s)}</text>`;
 }
 
+/** The style of a text drawn on a fill: the fill it lies on, from which base pack.css takes a colour that reads. */
+function on(fill: string): string {
+  return ` style="--mkd-series:${fill}"`;
+}
+
 function legend(spec: ChartSpec, names: string[]): string {
   if (!names.length || spec.legend === false) return "";
   const items = names.map((n, i) => `<span class="mkd-chart__key"><span class="mkd-chart__swatch" style="background:${color(i)}"></span>`
@@ -425,7 +430,7 @@ function pie(spec: ChartSpec): string {
     out.push(`<path class="mkd-chart__slice" d="${d}" style="fill:${color(i)};--mkd-series:${color(i)}"/>`);
     if (spec.show_values && da > 0.35) {
       const [mx, my] = p(a + da / 2, inner ? (r + inner) / 2 : r * 0.62);
-      out.push(text(mx, my + 3.5, `${pyRound(v / total * 100)}%`, "middle", FONT, "mkd-chart__label mkd-chart__label--on"));
+      out.push(text(mx, my + 3.5, `${pyRound(v / total * 100)}%`, "middle", FONT, "mkd-chart__label mkd-chart__label--on", on(color(i))));
     }
     a = a2;
   });
@@ -521,10 +526,12 @@ function heatmap(spec: ChartSpec): string {
   m.forEach((row, ri) => {
     row.forEach((v, ci) => {
       const t = (v - lo) / ((hi - lo) || 1);
+      const cell = `color-mix(in srgb, var(--mkd-chart-1) ${pyFixed(8 + t * 92, 0)}%, var(--mkd-surface-2))`;
       out.push(`<rect x="${f1(left + ci * cw + 1)}" y="${f1(top + ri * ch + 1)}" width="${f1(cw - 2)}" `
-        + `height="${f1(ch - 2)}" rx="2" style="fill:color-mix(in srgb, var(--mkd-chart-1) `
-        + `${pyFixed(8 + t * 92, 0)}%, var(--mkd-surface-2))"/>`);
-      if (spec.show_values) out.push(text(left + (ci + 0.5) * cw, top + (ri + 0.5) * ch + 3.5, fmt(v), "middle", "9"));
+        + `height="${f1(ch - 2)}" rx="2" style="fill:${cell}"/>`);
+      // the value takes the colour that reads on its cell, as seen on the pack's ground
+      const seen = cell.replace("var(--mkd-surface-2)", "var(--mkd-cell-ground, var(--mkd-surface-2))");
+      if (spec.show_values) out.push(text(left + (ci + 0.5) * cw, top + (ri + 0.5) * ch + 3.5, fmt(v), "middle", "9", "mkd-chart__label mkd-chart__label--cell", on(seen)));
     });
     if (ri < spec.y_labels.length) out.push(text(left - 6, top + (ri + 0.5) * ch + 3.5, spec.y_labels[ri], "end"));
   });
@@ -564,8 +571,8 @@ function treemap(spec: ChartSpec): string {
       out.push(`<rect x="${f1(x + 1)}" y="${f1(y + 1)}" width="${f1(pyMax(w - 2, 0))}" height="${f1(pyMax(h - 2, 0))}" `
         + `rx="3" style="fill:${color(i)};--mkd-series:${color(i)}"/>`);
       if (w > 30 && h > 16) {
-        out.push(text(x + 6, y + 14, lab, "start", FONT, "mkd-chart__label mkd-chart__label--on"));
-        out.push(text(x + 6, y + 26, fmt(v), "start", "9", "mkd-chart__label mkd-chart__label--on"));
+        out.push(text(x + 6, y + 14, lab, "start", FONT, "mkd-chart__label mkd-chart__label--on", on(color(i))));
+        out.push(text(x + 6, y + 26, fmt(v), "start", "9", "mkd-chart__label mkd-chart__label--on", on(color(i))));
       }
       return;
     }

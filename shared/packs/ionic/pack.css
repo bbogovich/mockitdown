@@ -555,4 +555,3 @@
 
 /* ---------- the core's badges and charts in Ionic's colours ---------- */
 .mkd-pack-ionic .mkd-badge { --mkd-badge-c: var(--mkd-ion-danger); --mkd-badge-on: var(--mkd-ion-danger-contrast); }
-.mkd-pack-ionic .mkd-chart__label--on { fill: var(--mkd-on-chart); }

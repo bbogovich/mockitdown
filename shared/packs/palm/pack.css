@@ -247,7 +247,6 @@
 /* charts, maps, pointers and players in ink on the screen: no colour, a heat map's shades dithered */
 .mkd-pack-palm .mkd-chart line, .mkd-pack-palm .mkd-chart__axis { fill: var(--mkd-ink); stroke: var(--mkd-ink); }
 .mkd-pack-palm .mkd-chart rect[style*="color-mix"] { filter: var(--mkd-imagery); }
-.mkd-pack-palm .mkd-chart__label--on { fill: var(--mkd-paper); }
 .mkd-pack-palm :is(.mkd-map__roads, .mkd-map__minor) { fill: var(--mkd-ink); }
 .mkd-pack-palm .mkd-gantt__bar { border: 2px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-bar); }
 .mkd-pack-palm .mkd-callout__badge { box-shadow: none; }

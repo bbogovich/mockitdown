@@ -13,4 +13,4 @@
 /* Text in the accent colour takes the link's: the accent fills shapes, and its shade is chosen for that. A colour the
  * author gave with .tint() stays. */
 .mkd-scope :is(.mkd-text, .mkd-label, .mkd-navbar__back, .mkd-calendar__day[data-today="true"]:not([aria-selected="true"]), .mkd-schedule__dayhead, .mkd-spreadsheet__colhead, .mkd-spreadsheet__rowhead, .mkd-spreadsheet__sheet):not([style*="--mkd-accent:"], [style*="--mkd-accent:"] *) { --mkd-accent: var(--mkd-link); }
-.mkd-scope .mkd-chart__label--on { fill: var(--mkd-tile-fg); }
+.mkd-scope .mkd-chart { --mkd-on-chart: var(--mkd-tile-fg); } /* a name on a slice or a tile */

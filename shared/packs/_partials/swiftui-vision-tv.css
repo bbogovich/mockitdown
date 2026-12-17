@@ -26,6 +26,8 @@
   --mkd-fs-footnote: 13px; --mkd-fs-caption: 12px; --mkd-fs-caption2: 11px; --mkd-fs-overline: 12px;
   font-size: var(--mkd-font-size); line-height: var(--mkd-line-height);
 }
+/* a heat map's cells let the glass through: the colour an empty cell shows, --mkd-surface-2 over the glass over the room */
+.mkd-scope .mkd-frame[data-device="vision"] .mkd-chart { --mkd-cell-ground: color-mix(in srgb, #fff 6%, var(--mkd-vision-ground)); }
 /* the containers between the window and an ornament are static, so the ornament escapes their clipping */
 .mkd-scope .mkd-frame[data-device="vision"]:not(#mkd-vision) .mkd-screen :has(.mkd-tabs__bar, .mkd-bottombar, .mkd-hstack[data-el="Ornament"]) { position: static; }
 .mkd-scope .mkd-frame[data-device="vision"]:not(#mkd-vision) :is(.mkd-navstack, .mkd-list, .mkd-form, .mkd-split, .mkd-tabs) { background: transparent; }

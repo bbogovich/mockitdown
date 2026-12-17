@@ -397,6 +397,7 @@
 .mkd-pack-nls .mkd-stickynote { background: transparent !important; border: 1px solid var(--mkd-crt-mid); border-radius: 0; box-shadow: none; color: var(--mkd-fg); rotate: none; }
 /* charts: lines and outlines of the character colour, the series told apart by their brightness */
 .mkd-pack-nls .mkd-chart__slice, .mkd-pack-nls .mkd-chart__area { fill-opacity: .12; stroke: var(--mkd-crt); stroke-width: 1.2; }
+.mkd-pack-nls .mkd-chart__slice ~ .mkd-chart__label--on { --mkd-fill-seen: color-mix(in srgb, var(--mkd-series) 12%, var(--mkd-surface)); }
 .mkd-pack-nls .mkd-chart__dot { fill: var(--mkd-crt-field) !important; stroke: var(--mkd-crt); stroke-width: 1.2; }
 .mkd-pack-nls .mkd-chart__swatch, .mkd-pack-nls .mkd-chart__key { background: transparent !important; border: 1px solid var(--mkd-crt-mid); border-radius: 0; }
 .mkd-pack-nls .mkd-chart__track { stroke: var(--mkd-crt-faint); }
@@ -439,6 +440,7 @@
 /* SVG parts that draw lines only: no fill */
 .mkd-pack-nls .mkd-frame :is(line, g.mkd-map__roads, g.mkd-map__minor) { fill: none; }
 .mkd-pack-nls .mkd-chart__label { fill: var(--mkd-fg); }
+.mkd-pack-nls .mkd-chart { --mkd-cell-ground: var(--mkd-surface); } /* a heatmap's cells, and the see-through brown and grey (--mkd-ground-v), show the screen through */
 /* the core pointer is the bug's arrow, solid */
 .mkd-pack-nls .mkd-pointer__svg path { fill: var(--mkd-crt-hi); stroke: var(--mkd-crt-field); }
 /* a terminal is the display itself: no window bar, no coloured buttons */

@@ -302,7 +302,6 @@
 .mkd-pack-phosphor .mkd-chart__subtitle { color: var(--mkd-fg-3); }
 .mkd-pack-phosphor .mkd-chart__svg { text-transform: uppercase; }
 .mkd-pack-phosphor .mkd-chart__label { fill: var(--mkd-fg-2); }
-.mkd-pack-phosphor .mkd-chart__label--on { fill: var(--mkd-ph-ink); }
 .mkd-pack-phosphor .mkd-chart__center { fill: var(--mkd-ph-hi); }
 .mkd-pack-phosphor .mkd-chart__grid { stroke: var(--mkd-ph-faint); stroke-dasharray: 2 3; }
 .mkd-pack-phosphor .mkd-chart__axis { stroke: var(--mkd-ph-mid); }
@@ -310,6 +309,7 @@
 .mkd-pack-phosphor .mkd-chart__area { opacity: .1; }
 .mkd-pack-phosphor .mkd-chart__bar { fill-opacity: .14; stroke: var(--mkd-ph); stroke-width: 1.2; filter: drop-shadow(0 0 2px var(--mkd-ph)); }
 .mkd-pack-phosphor .mkd-chart__slice { fill-opacity: .14; stroke: var(--mkd-ph); stroke-width: 1.2; }
+.mkd-pack-phosphor .mkd-chart__slice ~ .mkd-chart__label--on { --mkd-fill-seen: color-mix(in srgb, var(--mkd-series) 14%, var(--mkd-surface)); }
 .mkd-pack-phosphor .mkd-chart__dot { opacity: 1; fill-opacity: .2; stroke: var(--mkd-ph); stroke-width: 1.2; }
 .mkd-pack-phosphor .mkd-chart__track { stroke: var(--mkd-ph-faint); }
 .mkd-pack-phosphor .mkd-chart__legend { color: var(--mkd-fg-2); letter-spacing: .06em; }

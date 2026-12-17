@@ -184,6 +184,7 @@
 .mkd-pack-sketch .mkd-chart__title { font-size: 16px; font-weight: 700; }
 .mkd-pack-sketch .mkd-chart__bar { stroke: var(--mkd-pencil); stroke-width: 1.5; fill-opacity: .55; }
 .mkd-pack-sketch .mkd-chart__slice { stroke: var(--mkd-pencil); stroke-width: 1.5; fill-opacity: .6; }
+.mkd-pack-sketch .mkd-chart__slice ~ .mkd-chart__label--on { --mkd-fill-seen: color-mix(in srgb, var(--mkd-series) 60%, var(--mkd-bg)); }
 .mkd-pack-sketch .mkd-chart__line { stroke-width: 2.5; }
 .mkd-pack-sketch .mkd-chart__line:not([style*="chart-1"]) { stroke-dasharray: 7 4; }
 .mkd-pack-sketch .mkd-chart__area { opacity: .2; }

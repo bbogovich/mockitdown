@@ -1,8 +1,9 @@
 // The contrast of the text a pack draws, measured in the page (for the packs whose colours are their own, ADR-26.D5).
 
 /** Runs in the page: every text of every rendered mockup whose contrast with the ground behind it is below WCAG 2.2 AA
- * (4.5:1, large text 3:1). The ground is the backgrounds of the text's ancestors laid over each other. Left out, with
- * the standard: disabled parts, text nobody sees, and text over a picture or a gradient. `options` may lower the bar
+ * (4.5:1, large text 3:1). The ground is the backgrounds of the text's ancestors laid over each other, over white or,
+ * in a window of glass, the colour it shows (--mkd-vision-ground). Left out, with the standard: disabled parts, text
+ * nobody sees, and text over a picture, a gradient or a hatching. `options` may lower the bar
  * (`normal`, `large`: the ratios asked of normal and large text) and leave out the text inside `skip` (a selector). */
 export function lowContrastText({ normal = 4.5, large: largeMin = 3, skip = "" } = {}) {
   const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
@@ -47,11 +48,20 @@ export function lowContrastText({ normal = 4.5, large: largeMin = 3, skip = "" }
         layers.push(rgba(s.backgroundColor));
       }
       if (picture || opacity < 1) continue;
-      // a name inside a chart's area lies on the shape drawn before it; every other text in a drawing on the page
-      let shape = el.matches(".mkd-chart__label--on") ? el.previousElementSibling : null;
+      // a name inside a chart's area, or a heatmap's value, lies on the shape drawn before it; every other text in a
+      // drawing on the page
+      // (as see-through as it is drawn; a hatching is a picture)
+      let shape = el.matches(".mkd-chart__label--on, .mkd-chart__label--cell") ? el.previousElementSibling : null;
       while (shape && !shape.matches("rect, .mkd-chart__slice")) shape = shape.previousElementSibling;
-      if (shape) layers.unshift(rgba(getComputedStyle(shape).fill));
-      const ground = layers.reduceRight((under, layer) => over(layer, under), [255, 255, 255]);
+      if (shape) {
+        const s = getComputedStyle(shape);
+        if (s.fill.startsWith("url(")) continue;
+        const [r, g, b, a] = rgba(s.fill);
+        layers.unshift([r, g, b, a * parseFloat(s.fillOpacity) * parseFloat(s.opacity)]);
+      }
+      // under a window of glass, the colour the glass shows over the room (--mkd-vision-ground); white otherwise
+      const behind = getComputedStyle(frame).getPropertyValue("--mkd-vision-ground").trim();
+      const ground = layers.reduceRight((under, layer) => over(layer, under), behind ? rgba(behind).slice(0, 3) : [255, 255, 255]);
       const ink = over(rgba(el.closest("svg") ? chain[0].fill : chain[0].color), ground);
       const [high, low] = [luminance(ink), luminance(ground)].sort((a, b) => b - a);
       const ratio = (high + 0.05) / (low + 0.05);

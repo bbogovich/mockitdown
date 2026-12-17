@@ -809,7 +809,6 @@
 
 /* ---------- the shared views Mantine has no component for, in its colours ---------- */
 .mkd-pack-mantine .mkd-chart { --mkd-accent: var(--mkd-chart-1); }
-.mkd-pack-mantine .mkd-chart__label--on { fill: var(--mkd-on-chart); }
 .mkd-pack-mantine .mkd-chart__title { font-weight: 600; }
 .mkd-pack-mantine .mkd-boardcolumn { border-radius: 8px; background: var(--mkd-surface-2); }
 .mkd-pack-mantine .mkd-boardcolumn__count { background: var(--mkd-surface-4); color: var(--mkd-fg); }

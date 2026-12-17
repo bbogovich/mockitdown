@@ -460,7 +460,7 @@
 .mkd-pack-lcars .mkd-chart__title { color: var(--mkd-lc-orange); font-size: 15px; letter-spacing: .06em; }
 .mkd-pack-lcars .mkd-chart__subtitle { color: var(--mkd-fg-3); }
 .mkd-pack-lcars .mkd-chart__label { fill: var(--mkd-fg-3); }
-.mkd-pack-lcars .mkd-chart__label--on { fill: var(--mkd-lc-ink); }
+.mkd-pack-lcars .mkd-chart { --mkd-on-chart: var(--mkd-lc-ink); }
 .mkd-pack-lcars .mkd-chart__center { fill: var(--mkd-lc-orange); }
 .mkd-pack-lcars .mkd-chart__grid { stroke: var(--mkd-grid-line); }
 .mkd-pack-lcars .mkd-chart__axis { stroke: var(--mkd-lc-lavender); stroke-width: 2; }

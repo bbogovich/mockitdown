@@ -459,10 +459,21 @@ class AndroidSystemTests(RetroPackChecks, unittest.TestCase):
         light = self.pack["tokens"]["light"]
         grounds = ["bg"] + [k for k in light if k == "surface-variant" or k.startswith("surface-container")]
         self.assertGreaterEqual(len(grounds), 6)
-        for token in ("fg-3", "color-green"):
-            for ground in grounds:
-                with self.subTest(token=token, ground=ground):
-                    self.assertGreaterEqual(pack_colours.contrast(light[token], light[ground]), 4.5)
+        for ground in grounds:
+            with self.subTest(token="color-green", ground=ground):
+                self.assertGreaterEqual(pack_colours.contrast(light["color-green"], light[ground]), 4.5)
+        # #217: the third text colour (.tertiary) on every ground and container, the dimmest and the brightest too,
+        # light and dark, in android and in flutter, which takes android's tokens and overrides some
+        inherited = _pack_json("flutter")["tokens"]
+        for appearance in ("light", "dark"):
+            own = {**light, **self.pack["tokens"][appearance]}
+            heir = {**light, **inherited["light"], **self.pack["tokens"][appearance], **inherited[appearance]}
+            for pack, tokens in (("android", own), ("flutter", heir)):
+                grounds = [k for k in tokens if k == "bg" or re.fullmatch(r"surface(-\d|-dim|-bright|-variant|-container.*)?", k)]
+                self.assertGreaterEqual(len(grounds), 11)
+                for ground in grounds:
+                    with self.subTest(pack=pack, appearance=appearance, ground=ground):
+                        self.assertGreaterEqual(pack_colours.contrast(tokens["fg-3"], tokens[ground]), 4.5)
 
     def test_readable_inks(self):  # C44: named colours as text, names in a chart's areas and a callout's text
         hues = [k.removeprefix("color-") for k in self.pack["tokens"]["light"] if k.startswith("color-")]

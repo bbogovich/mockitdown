@@ -344,7 +344,6 @@
 /* charts, maps, pointers and players in ink on the screen: no colour, a heat map's shades dithered */
 .mkd-pack-newton .mkd-chart line, .mkd-pack-newton .mkd-chart__axis { fill: var(--mkd-ink); stroke: var(--mkd-ink); }
 .mkd-pack-newton .mkd-chart rect[style*="color-mix"] { filter: var(--mkd-imagery); }
-.mkd-pack-newton .mkd-chart__label--on { fill: var(--mkd-paper); }
 .mkd-pack-newton :is(.mkd-map__roads, .mkd-map__minor) { fill: var(--mkd-ink); }
 .mkd-pack-newton .mkd-gantt__bar { border: 1px solid var(--mkd-ink); border-radius: 0; background: var(--mkd-bar); }
 .mkd-pack-newton .mkd-callout__badge { box-shadow: none; }

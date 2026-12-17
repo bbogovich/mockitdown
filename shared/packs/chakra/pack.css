@@ -690,7 +690,6 @@
 
 /* ---------- the shared views Chakra has no component for, in its colours ---------- */
 .mkd-pack-chakra .mkd-chart { --mkd-accent: var(--mkd-chart-1); }
-.mkd-pack-chakra .mkd-chart__label--on { fill: var(--mkd-on-chart); }
 .mkd-pack-chakra .mkd-kanbancard__tag[data-hue="1"] { --mkd-avatar-bg: var(--mkd-blue-subtle); --mkd-avatar-fg: var(--mkd-blue-fg); }
 .mkd-pack-chakra .mkd-kanbancard__tag[data-hue="2"] { --mkd-avatar-bg: var(--mkd-green-subtle); --mkd-avatar-fg: var(--mkd-green-fg); }
 .mkd-pack-chakra .mkd-kanbancard__tag[data-hue="3"] { --mkd-avatar-bg: var(--mkd-orange-subtle); --mkd-avatar-fg: var(--mkd-orange-fg); }

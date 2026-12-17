@@ -360,7 +360,6 @@
 .mkd-pack-fluent-web .mkd-progress__ring { color: var(--mkd-compound-bg); }
 .mkd-pack-fluent-web .mkd-progress__label { color: var(--mkd-fg); font-size: 14px; }
 .mkd-pack-fluent-web :is(.mkd-skeleton__line, .mkd-skeleton__avatar, .mkd-skeleton__image, .mkd-skeleton__block) { background: linear-gradient(90deg, var(--mkd-stencil), var(--mkd-stencil-2) 60%, var(--mkd-stencil)); }
-.mkd-pack-fluent-web .mkd-chart__label--on { fill: var(--mkd-on-chart); }
 .mkd-pack-fluent-web .mkd-divider { background: var(--mkd-divider); }
 .mkd-pack-fluent-web .mkd-divider[data-variant="brand"] { background: var(--mkd-compound); }
 .mkd-pack-fluent-web .mkd-divider[data-variant="strong"] { background: var(--mkd-border); }

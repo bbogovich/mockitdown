@@ -11,7 +11,7 @@
   "tokens": {
     "light": {
       "bg": "#fef7ff", "surface": "#fef7ff", "surface-2": "#f3edf7", "surface-3": "#e6e0e9",
-      "fg": "#1d1b20", "fg-2": "#49454f", "fg-3": "#67626c", "border": "#cac4d0", "divider": "#cac4d0",
+      "fg": "#1d1b20", "fg-2": "#49454f", "fg-3": "#615c66", "border": "#cac4d0", "divider": "#cac4d0",
       "accent": "#6750a4", "on-accent": "#ffffff", "accent-soft": "#e8def8",
       "danger": "#b3261e", "warning": "#8b5000", "success": "#386a20", "info": "#6750a4",
       "field-bg": "#e6e0e9", "field-border": "#79747e", "scrim": "rgb(0 0 0 / 0.32)",
@@ -76,7 +76,7 @@
     },
     "dark": {
       "bg": "#141218", "surface": "#141218", "surface-2": "#211f26", "surface-3": "#36343b",
-      "fg": "#e6e0e9", "fg-2": "#cac4d0", "fg-3": "#938f99", "border": "#49454f", "divider": "#49454f",
+      "fg": "#e6e0e9", "fg-2": "#cac4d0", "fg-3": "#b7b3bd", "border": "#49454f", "divider": "#49454f",
       "accent": "#d0bcff", "on-accent": "#381e72", "accent-soft": "#4a4458",
       "danger": "#f2b8b5", "warning": "#ffb870", "success": "#a9d390", "info": "#d0bcff",
       "field-bg": "#36343b", "field-border": "#938f99", "scrim": "rgb(0 0 0 / 0.5)",

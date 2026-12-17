@@ -435,7 +435,6 @@
 .mkd-pack-hologram .mkd-chart__title { font-size: 11px; font-weight: 600; color: var(--mkd-ho-line); text-transform: uppercase; letter-spacing: .24em; }
 .mkd-pack-hologram .mkd-chart__subtitle { font-size: 10px; color: var(--mkd-fg-3); text-transform: uppercase; letter-spacing: .18em; }
 .mkd-pack-hologram .mkd-chart__label { fill: var(--mkd-fg-3); letter-spacing: .08em; }
-.mkd-pack-hologram .mkd-chart__label--on { fill: var(--mkd-fg); }
 .mkd-pack-hologram .mkd-chart__center { fill: var(--mkd-ho-line-hi); font-weight: 300; }
 .mkd-pack-hologram .mkd-chart__grid { stroke: var(--mkd-ho-line-faint); stroke-dasharray: 1 3; }
 .mkd-pack-hologram .mkd-chart__axis { stroke: var(--mkd-ho-line-dim); }
@@ -444,6 +443,7 @@
 .mkd-pack-hologram .mkd-chart[data-kind="area"] .mkd-chart__area { opacity: .22; }
 .mkd-pack-hologram .mkd-chart__bar { fill-opacity: .2; stroke: var(--mkd-ho-line); stroke-width: 1; }
 .mkd-pack-hologram .mkd-chart__slice { fill-opacity: .3; stroke: var(--mkd-ho-ground); stroke-width: 2; }
+.mkd-pack-hologram .mkd-chart__slice ~ .mkd-chart__label--on { --mkd-fill-seen: color-mix(in srgb, var(--mkd-series) 30%, var(--mkd-surface)); }
 .mkd-pack-hologram .mkd-chart__dot { opacity: 1; fill-opacity: .25; stroke: var(--mkd-ho-line); stroke-width: 1; }
 .mkd-pack-hologram .mkd-chart__track { stroke: var(--mkd-ho-line-faint); stroke-linecap: butt; }
 .mkd-pack-hologram .mkd-chart__legend { font-size: 10px; color: var(--mkd-fg-2); text-transform: uppercase; letter-spacing: .18em; }
