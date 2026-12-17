@@ -1,0 +1,31 @@
+// qnx-photon own elements: PtProgress, PtScrollbar, PtSeparator, PtSlider, PtTerminal, PtText, PtToggleButton, PtToolbar, PtTree, PtWindow, Shelf, ShelfItem
+VStack(alignment: .leading, spacing: 12) {
+  PtProgress("Label")
+  PtScrollbar(60).frame(width: 200)
+  PtSeparator()
+  PtSlider("Label")
+  PtTerminal("# ls /\nbin   boot  dev   etc   home\n# ").frame(width: 300)
+  PtText("Name:", text: "localhost").frame(width: 220)
+  PtToggleButton("Show hidden files", isOn: true)
+  PtToolbar() { Button("Save"); Button("Share") }
+  PtTree() {
+  TreeItem("/", expanded: true) {
+    TreeItem("bin")
+    TreeItem("home").selected()
+    TreeItem("usr")
+  }
+}
+.frame(width: 160)
+  PtWindow("Untitled") { PtLabel("Hello, Photon") }.frame(width: 220, height: 90)
+  Shelf() {
+  ShelfSection("Applications") {
+    ShelfItem("Help", icon: "helpviewer")
+    ShelfItem("File Manager", icon: "filemanager")
+    ShelfItem("Terminal", icon: "terminal")
+  }
+  ShelfSection("Utilities").variant("collapsed")
+}
+.frame(height: 160)
+  ShelfItem("File Manager", icon: "filemanager").frame(width: 131)
+}
+.padding()

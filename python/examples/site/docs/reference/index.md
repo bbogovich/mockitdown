@@ -98,6 +98,7 @@ the role it maps onto, its arguments, defaults and variants. **Core** is the voc
 | [Mac OS 9 (Platinum)](macos9.md) | Mac OS 8 / 9 Platinum appearance (Appearance Manager, 1997–2001) Mac OS 9.2 | `MacOS9`, `Platinum`, `MacOS8` | 179 |
 | [Mac OS X Aqua (2001)](aqua.md) | Mac OS X Aqua, early era (10.0 Cheetah – 10.2 Jaguar, Cocoa / Carbon) Mac OS X 10.2 | `Aqua`, `MacOSX`, `Cheetah`, `Jaguar` | 194 |
 | [Windows XP (Luna)](winxp.md) | Windows XP · Luna Blue visual style (Win32 common controls v6, shell) Windows XP (2001) | `WindowsXP`, `WinXP`, `Luna` | 223 |
+| [QNX 6.2.1 Photon (2003)](qnx-photon.md) | QNX 6.2.1 · the Photon microGUI: pwm's windows, the shelf down the right edge, the taskbar with the Launch menu, the Pt widgets QNX 6.2.1 | `Photon`, `QNX`, `PhotonMicroGUI` | 164 |
 | [Windows Vista / 7 (Aero)](vista.md) | Windows Vista / Windows 7 · Aero Glass (common controls v6, Explorer, Task Dialog, UAC) Windows Vista (2007) – Windows 7 (2009) | `WindowsVista`, `Vista`, `Aero`, `Windows7` | 230 |
 
 ## Retro Mobile

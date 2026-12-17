@@ -1,0 +1,77 @@
+// Programs running under Photon on QNX 6.2.1: a pterm terminal has the focus (its title bar blue) in front of the
+// Voyager web browser, whose title bar is pale; the Launch menu is open above the taskbar with the items of
+// pwm's own desktop menu (Terminal, the three Config... entries and Shutdown...); the taskbar holds a button for
+// each window and the shelf runs down the right edge.
+import Photon
+
+Desktop() {
+  Window("Voyager - QNX Software Systems") {
+    PtMenuBar() {
+      PtMenuButton("File")
+      PtMenuButton("Edit")
+      PtMenuButton("View")
+      PtMenuButton("Go")
+      PtMenuButton("Bookmarks")
+      PtMenuButton("Help")
+    }
+    HStack(spacing: 4) {
+      PtButton(icon: "arrow-left")
+      PtButton(icon: "arrow-right")
+      PtButton(icon: "refresh")
+      PtButton(icon: "home")
+      PtComboBox("Location:", selection: "http://www.qnx.com/") { Text("http://www.qnx.com/") }
+        .frame(maxWidth: .infinity)
+    }
+    VStack(alignment: .leading, spacing: 8) {
+      Text("QNX Momentics 6.2.1").font(.title)
+      Text("The development suite for the QNX Neutrino RTOS and the Photon microGUI, on QNX Neutrino, Windows or Solaris hosts.")
+      Link("What's new in 6.2.1", destination: "http://www.qnx.com/")
+      Link("Download the evaluation", destination: "http://www.qnx.com/")
+      Spacer()
+    }
+    .padding(10)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .background(.paper)
+  }
+  .frame(width: 600, height: 440)
+  .position(x: 360, y: 250)
+  Window("ttyp0: sh") {
+    PtTerminal("# uname -r\n6.2.1\n# pidin -f an | head -6\n   pid name\n     1 procnto\n     2 slogger\n     4 io-net\n     6 devb-eide\n# ")
+  }
+  .focused()
+  .frame(width: 470, height: 230)
+  .position(x: 590, y: 500)
+  Shelf {
+    ShelfSection("Applications") {
+      ShelfItem("Help", icon: "helpviewer")
+      ShelfItem("File Manager", icon: "filemanager")
+      ShelfItem("Terminal", icon: "terminal")
+      ShelfItem("Voyager", icon: "voyager")
+      ShelfItem("Editor", icon: "editor")
+    }
+    ShelfSection("Utilities") {
+      ShelfItem("Calculator", icon: "calculator")
+    }
+    .variant(.collapsed)
+    ShelfSection("Configure") {
+      ShelfItem("Graphics", icon: "graphics")
+      ShelfItem("Shelf", icon: "shelf")
+    }
+    .variant(.collapsed)
+  }
+  Taskbar {
+    LaunchMenu(open: true) {
+      MenuItem("Terminal", systemImage: "terminal")
+      Divider()
+      MenuItem("Graphics Config...")
+      MenuItem("Desktop Config...")
+      MenuItem("Shelf Config...")
+      Divider()
+      MenuItem("Shutdown...")
+    }
+    TaskButton("Voyager - QNX Software Systems", icon: "voyager")
+    TaskButton("ttyp0: sh", icon: "terminal").selected()
+    Spacer()
+    TaskbarClock("Wed-19 10:47AM")
+  }
+}

@@ -1,0 +1,25 @@
+// qnx-photon own elements: ShelfSection, StatusBar, TaskButton, Taskbar, TaskbarClock, Window
+VStack(alignment: .leading, spacing: 12) {
+  ShelfSection("Configure") {
+  ShelfItem("Mouse", icon: "mouse")
+  ShelfItem("Graphics", icon: "graphics")
+}
+.frame(width: 131)
+  StatusBar() { Text("16 items, 165.8MB") }.frame(width: 300)
+  TaskButton("ttyp0: sh", icon: "terminal").selected()
+  Taskbar() {
+  LaunchMenu()
+  TaskButton("ttyp0: sh", icon: "terminal").selected()
+  TaskButton("File Manager", icon: "filemanager")
+  Spacer()
+  TaskbarClock()
+}
+.frame(width: 520)
+  TaskbarClock()
+  Window("ttyp0: sh") {
+  PtTerminal("# ls /\nbin   etc   lib   proc  tmp\n# ")
+}
+.focused()
+.frame(width: 320, height: 130)
+}
+.padding()

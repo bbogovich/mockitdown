@@ -208,6 +208,7 @@
     "macos9",
     "aqua",
     "winxp",
+    "qnx-photon",
     "vista"
    ],
    "entries": [
@@ -288,6 +289,9 @@
     },
     {
      "pack": "winxp"
+    },
+    {
+     "pack": "qnx-photon"
     },
     {
      "pack": "vista"

@@ -400,6 +400,7 @@ NOTICES = {
     "mac-classic": "Apple, the Apple logo, Macintosh, Finder, MacPaint, MacWrite and HyperCard are trademarks of Apple Inc.",
     "nextstep": "NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.",
     "openstep": "NeXT, the NeXT logo and NeXTSTEP are trademarks of Apple Inc.",
+    "qnx-photon": "QNX and Photon microGUI are trademarks of BlackBerry Limited.",
     "psion": "Psion and Series 3a were trademarks of Psion PLC, which Motorola Solutions acquired in 2012.",
     "newton": "Apple, Newton, the Newton logo and MessagePad are trademarks of Apple Inc.",
     "palm": "Palm OS, Graffiti and HotSync are trademarks of ACCESS Co., Ltd.; Palm, Palm V and the Palm logo are "
@@ -437,7 +438,7 @@ NOTICES = {
     "winxp": ("Microsoft, Windows, the Windows logo, Windows XP, Windows Media, Internet Explorer and Outlook are "
               "trademarks of the Microsoft group of companies."),
 }
-WITH_NOTICE = DRAWS_A_LOGO | {"aqua", "fluent", "android", "gtk", "kde-plasma", "xerox-alto", "perq"}
+WITH_NOTICE = DRAWS_A_LOGO | {"aqua", "fluent", "android", "gtk", "kde-plasma", "xerox-alto", "perq", "qnx-photon"}
 
 
 class TrademarkTests(PackDirTest):

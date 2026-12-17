@@ -717,6 +717,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-qnx-photon",
+      "area": "pack"
+    },
+    {
       "name": "pack-qt",
       "area": "pack"
     },
@@ -1861,6 +1865,18 @@
       "area": "pack"
     },
     {
+      "name": "pack-qnx-photon-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-qnx-photon-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-qnx-photon-own-3",
+      "area": "pack"
+    },
+    {
       "name": "pack-qt-own-1",
       "area": "pack"
     },
@@ -2495,6 +2511,10 @@
     {
       "name": "winxp-screen",
       "area": "winxp"
+    },
+    {
+      "name": "qnx-photon-screen",
+      "area": "qnx"
     },
     {
       "name": "vista-screen",

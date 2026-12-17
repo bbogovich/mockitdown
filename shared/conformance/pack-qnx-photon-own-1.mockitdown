@@ -1,0 +1,59 @@
+// qnx-photon own elements: Desktop, LaunchMenu, PtAlert, PtButton, PtComboBox, PtDivider, PtLabel, PtList, PtMenu, PtMenuBar, PtMenuButton, PtPanelGroup
+VStack(alignment: .leading, spacing: 12) {
+  Desktop() {
+  Window("ttyp0: sh") { PtTerminal("# ") }
+  .focused()
+  .frame(width: 240, height: 100)
+  .position(x: 150, y: 80)
+  Shelf {
+    ShelfSection("Applications") {
+      ShelfItem("Terminal", icon: "terminal")
+      ShelfItem("Voyager", icon: "voyager")
+    }
+  }
+  Taskbar {
+    LaunchMenu()
+    TaskButton("ttyp0: sh", icon: "terminal").selected()
+    Spacer()
+    TaskbarClock()
+  }
+}
+.frame(width: 440, height: 220)
+  LaunchMenu(open: true) {
+  MenuItem("Terminal", systemImage: "terminal")
+  Divider()
+  MenuItem("Graphics Config...")
+  MenuItem("Desktop Config...")
+  MenuItem("Shelf Config...")
+  Divider()
+  MenuItem("Shutdown...")
+}
+.padding(.top, 150)
+.frame(width: 200)
+  PtAlert("Shutdown", message: "Do you really want to shut down?", inline: true, buttons: ["Cancel", "Shutdown"], primary: "Shutdown")
+  PtButton("Apply")
+  PtComboBox("Path:", selection: "/") { Text("/"); Text("/home"); Text("/usr") }.frame(width: 240)
+  PtDivider() {
+  PtTree() { TreeItem("/") }.frame(width: 90)
+  PtList() { Row("bin"); Row("etc") }
+}
+.frame(width: 260, height: 70)
+  PtLabel("Content")
+  PtList("Title") { Text("First item"); Text("Second item") }
+  PtMenu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  PtMenuBar() {
+  PtMenuButton("File")
+  PtMenuButton("Edit")
+  PtMenuButton("Go")
+  PtMenuButton("Bookmarks")
+  PtMenuButton("Help")
+}
+.frame(width: 320)
+  PtMenuButton("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  PtPanelGroup() {
+  Tab("Window") { PtToggleButton("Opaque window moves", isOn: true) }
+  Tab("Background") { Text("default.jpg") }
+}
+.frame(width: 300, height: 90)
+}
+.padding()

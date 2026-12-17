@@ -1,0 +1,738 @@
+{
+  "id": "qnx-photon",
+  "name": "QNX 6.2.1 Photon (2003)",
+  "framework": "QNX 6.2.1 · the Photon microGUI: pwm's windows, the shelf down the right edge, the taskbar with the Launch menu, the Pt widgets",
+  "version": "QNX 6.2.1",
+  "trademarks": "QNX and Photon microGUI are trademarks of BlackBerry Limited.",
+  "modules": [
+    "Photon",
+    "QNX",
+    "PhotonMicroGUI"
+  ],
+  "device": "desktop",
+  "chrome": {
+    "desktop": "window",
+    "wide": "window",
+    "tablet": "window",
+    "screen": "none",
+    "phone": "none"
+  },
+  "sizes": {
+    "desktop": [
+      800,
+      600
+    ],
+    "wide": [
+      1024,
+      768
+    ],
+    "tablet": [
+      1024,
+      768
+    ],
+    "screen": [
+      1024,
+      768
+    ],
+    "phone": [
+      640,
+      480
+    ]
+  },
+  "fonts": {
+    "plain": "body",
+    "bold": "headline",
+    "fixed": "body"
+  },
+  "tokens": {
+    "light": {
+      "bg": "#d8d8d8",
+      "surface": "#d8d8d8",
+      "surface-2": "#f4f4f4",
+      "surface-3": "#cecece",
+      "fg": "#000000",
+      "fg-2": "#000000",
+      "fg-3": "#6b6b6b",
+      "border": "#4b4b4b",
+      "divider": "#a6a6a6",
+      "accent": "#0000a0",
+      "on-accent": "#ffffff",
+      "accent-soft": "#8ea29b",
+      "danger": "#cc0000",
+      "warning": "#f9da5b",
+      "success": "#008000",
+      "info": "#4776ca",
+      "field-bg": "#ffffff",
+      "field-border": "#4b4b4b",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "Helvetica, Arial, \"Liberation Sans\", sans-serif",
+      "font-mono": "\"Courier New\", Courier, \"Liberation Mono\", monospace",
+      "font-size": "12px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "22px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#d8d8d8",
+      "chrome-fg": "#000000",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "17px",
+      "fw-title": "700",
+      "fs-title2": "15px",
+      "fw-title2": "700",
+      "fs-title3": "13px",
+      "fw-title3": "700",
+      "fs-headline": "12px",
+      "fw-headline": "700",
+      "fs-subheadline": "12px",
+      "fw-subheadline": "400",
+      "fs-body": "12px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "11px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "10px",
+      "fw-overline": "700",
+      "color-red": "#cc0000",
+      "color-orange": "#ff8000",
+      "color-yellow": "#f9da5b",
+      "color-green": "#008000",
+      "color-mint": "#33cc99",
+      "color-teal": "#008080",
+      "color-cyan": "#00a0c0",
+      "color-blue": "#4776ca",
+      "color-indigo": "#0000a0",
+      "color-purple": "#800080",
+      "color-pink": "#ff6699",
+      "color-brown": "#996633",
+      "color-gray": "#a6a6a6",
+      "chart-1": "#4776ca",
+      "chart-2": "#cc0000",
+      "chart-3": "#008000",
+      "chart-4": "#f9da5b",
+      "chart-5": "#00a0c0",
+      "chart-6": "#800080",
+      "callout": "#cc0000",
+      "on-callout": "#ffffff",
+      "marquee": "#000000",
+      "note": "#ffffe0",
+      "code-bg": "#ffffff",
+      "code-fg": "#000000",
+      "code-kw": "#0000a0",
+      "code-str": "#a00000",
+      "code-num": "#008080",
+      "code-comment": "#6b6b6b",
+      "code-fn": "#000000",
+      "code-type": "#4776ca",
+      "term-bg": "#000000",
+      "term-fg": "#9d9d9d",
+      "term-prompt": "#9d9d9d",
+      "grid-line": "#a6a6a6",
+      "map-land": "#e8e0c8",
+      "map-water": "#99bbdd",
+      "map-park": "#99cc88",
+      "map-road": "#ffffff",
+      "menubar-bg": "#d8d8d8",
+      "menubar-fg": "#000000",
+      "menubar-sel": "#0000a0",
+      "menu-bg": "#d8d8d8",
+      "menu-fg": "#000000",
+      "menu-fg-2": "#000000",
+      "menu-fg-3": "#b0b0b0",
+      "menu-sep": "#a6a6a6",
+      "menu-sel": "#0000a0",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "none",
+      "desktop": "#b0b2d9",
+      "panel": "#d9d9d9",
+      "frame": "#d8d8d8",
+      "frame-dark": "#4b4b4b",
+      "frame-outer": "#c0c0c0",
+      "bevel-light": "#ffffff",
+      "bevel-dark": "#b0b0b0",
+      "btn-top": "#ebebeb",
+      "btn-bottom": "#c3c3c3",
+      "title-top": "#6695e9",
+      "title-bottom": "#4776ca",
+      "title-edge": "#2a59ad",
+      "title-fg": "#000065",
+      "title-off-top": "#bbcbe3",
+      "title-off-bottom": "#a4b4cc",
+      "welcome-top": "#f9da5b",
+      "welcome-bottom": "#ecbf40",
+      "selection": "#0000a0",
+      "on-selection": "#ffffff",
+      "tree-selection": "#8ea29b",
+      "header": "#cecece",
+      "list-bg": "#f8f8f8",
+      "scroll-track": "#c3c3c3",
+      "shelf-icon": "#cccccc",
+      "task-active": "#f9f4e4",
+      "link": "#0000a0",
+      "ink": "#000000",
+      "paper": "#ffffff"
+    },
+    "dark": {
+      "bg": "#272727",
+      "surface": "#272727",
+      "surface-2": "#0b0b0b",
+      "surface-3": "#313131",
+      "fg": "#ffffff",
+      "fg-2": "#ffffff",
+      "fg-3": "#949494",
+      "border": "#b4b4b4",
+      "divider": "#595959",
+      "accent": "#8ab0ff",
+      "on-accent": "#000000",
+      "accent-soft": "#4e625b",
+      "danger": "#ff6060",
+      "warning": "#f9da5b",
+      "success": "#40c040",
+      "info": "#4776ca",
+      "field-bg": "#000000",
+      "field-border": "#b4b4b4",
+      "scrim": "transparent",
+      "shadow-1": "none",
+      "shadow-2": "none",
+      "shadow-3": "none",
+      "radius-s": "0px",
+      "radius-m": "0px",
+      "radius-l": "0px",
+      "radius-xl": "0px",
+      "radius-pill": "0px",
+      "font": "Helvetica, Arial, \"Liberation Sans\", sans-serif",
+      "font-mono": "\"Courier New\", Courier, \"Liberation Mono\", monospace",
+      "font-size": "12px",
+      "line-height": "1.25",
+      "icon-stroke": "1.5",
+      "icon-size": "16px",
+      "control-h": "22px",
+      "gap": "6px",
+      "pad": "8px",
+      "chrome-bg": "#272727",
+      "chrome-fg": "#ffffff",
+      "fs-display": "24px",
+      "fw-display": "700",
+      "fs-largeTitle": "20px",
+      "fw-largeTitle": "700",
+      "fs-title": "17px",
+      "fw-title": "700",
+      "fs-title2": "15px",
+      "fw-title2": "700",
+      "fs-title3": "13px",
+      "fw-title3": "700",
+      "fs-headline": "12px",
+      "fw-headline": "700",
+      "fs-subheadline": "12px",
+      "fw-subheadline": "400",
+      "fs-body": "12px",
+      "fw-body": "400",
+      "fs-callout": "12px",
+      "fw-callout": "400",
+      "fs-footnote": "11px",
+      "fw-footnote": "400",
+      "fs-caption": "10px",
+      "fw-caption": "400",
+      "fs-caption2": "10px",
+      "fw-caption2": "400",
+      "fs-overline": "10px",
+      "fw-overline": "700",
+      "color-red": "#cc0000",
+      "color-orange": "#ff8000",
+      "color-yellow": "#f9da5b",
+      "color-green": "#008000",
+      "color-mint": "#33cc99",
+      "color-teal": "#008080",
+      "color-cyan": "#00a0c0",
+      "color-blue": "#4776ca",
+      "color-indigo": "#8080ff",
+      "color-purple": "#c060c0",
+      "color-pink": "#ff6699",
+      "color-brown": "#996633",
+      "color-gray": "#595959",
+      "chart-1": "#4776ca",
+      "chart-2": "#cc0000",
+      "chart-3": "#008000",
+      "chart-4": "#f9da5b",
+      "chart-5": "#00a0c0",
+      "chart-6": "#c060c0",
+      "callout": "#cc0000",
+      "on-callout": "#ffffff",
+      "marquee": "#ffffff",
+      "note": "#40401c",
+      "code-bg": "#000000",
+      "code-fg": "#ffffff",
+      "code-kw": "#8ab0ff",
+      "code-str": "#ff8080",
+      "code-num": "#40c0c0",
+      "code-comment": "#949494",
+      "code-fn": "#ffffff",
+      "code-type": "#8ab0ff",
+      "term-bg": "#000000",
+      "term-fg": "#9d9d9d",
+      "term-prompt": "#9d9d9d",
+      "grid-line": "#595959",
+      "map-land": "#3a3628",
+      "map-water": "#203850",
+      "map-park": "#284828",
+      "map-road": "#505050",
+      "menubar-bg": "#272727",
+      "menubar-fg": "#ffffff",
+      "menubar-sel": "#0000a0",
+      "menu-bg": "#272727",
+      "menu-fg": "#ffffff",
+      "menu-fg-2": "#ffffff",
+      "menu-fg-3": "#4f4f4f",
+      "menu-sep": "#595959",
+      "menu-sel": "#0000a0",
+      "on-menu-sel": "#ffffff",
+      "menu-shadow": "none",
+      "desktop": "#b0b2d9",
+      "panel": "#262626",
+      "frame": "#272727",
+      "frame-dark": "#b4b4b4",
+      "frame-outer": "#3f3f3f",
+      "bevel-light": "#000000",
+      "bevel-dark": "#4f4f4f",
+      "btn-top": "#141414",
+      "btn-bottom": "#3c3c3c",
+      "title-top": "#6695e9",
+      "title-bottom": "#4776ca",
+      "title-edge": "#2a59ad",
+      "title-fg": "#000065",
+      "title-off-top": "#bbcbe3",
+      "title-off-bottom": "#a4b4cc",
+      "welcome-top": "#f9da5b",
+      "welcome-bottom": "#ecbf40",
+      "selection": "#0000a0",
+      "on-selection": "#ffffff",
+      "tree-selection": "#4e625b",
+      "header": "#313131",
+      "list-bg": "#070707",
+      "scroll-track": "#3c3c3c",
+      "shelf-icon": "#333333",
+      "task-active": "#3a3424",
+      "link": "#8ab0ff",
+      "ink": "#ffffff",
+      "paper": "#000000"
+    }
+  },
+  "glyphs": {
+    "launch": "<path fill=\"#e8b020\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M8 1.2l1.2 2.3 2.4-1 0.1 2.6 2.6 0.1-1 2.4 2.3 1.2-2.3 1.2 1 2.4-2.6 0.1-0.1 2.6-2.4-1L8 14.8l-1.2-2.3-2.4 1-0.1-2.6-2.6-0.1 1-2.4L0.4 7.2l2.3-1.2-1-2.4 2.6-0.1 0.1-2.6 2.4 1z\"/><circle cx=\"8\" cy=\"8\" r=\"2.6\" fill=\"#fff4c0\" stroke=\"#000000\" stroke-width=\"0.6\"/>",
+    "folder": "<path fill=\"#b08848\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 4h5l1 1.5h7v8h-13z\"/><path fill=\"#d8b070\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 7h13v6.5h-13z\"/>",
+    "document": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M3.5 1.5h6l3 3v10h-9z\"/><path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M9.5 1.5v3h3\"/><path stroke=\"#808080\" stroke-width=\"0.8\" d=\"M5 7h6M5 9h6M5 11h4\"/>",
+    "filemanager": "<path fill=\"#4a7ccc\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 1.5h7v12h-7z\"/><path stroke=\"#c8d8f8\" stroke-width=\"0.8\" d=\"M3 5h4M3 9h4\"/><path fill=\"#c89858\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M7.5 9.5h7v5h-7z\"/><path fill=\"#a87838\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M7.5 9.5l1.5-2h7l-1.5 2z\"/>",
+    "voyager": "<circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"#3a78c8\" stroke=\"#000000\" stroke-width=\"0.6\"/><path fill=\"#48a048\" d=\"M4 4.5c2 0 3 1 2.5 2.5S4 8 4.5 10 3 11 2.2 9.5 2 5.5 4 4.5zM9 3c2 0.5 4 2 4.5 4s-1 2-2.5 1.5-2-2-3.5-2.5S7.5 3 9 3zM9 11c1.5-0.5 3 0 3 1.5S10 14 9 13.5z\"/>",
+    "terminal": "<path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 1.5h11v9h-11z\"/><path fill=\"#000000\" d=\"M4 3h8v6h-8z\"/><path stroke=\"#9d9d9d\" stroke-width=\"0.8\" d=\"M4.8 4.5h3M4.8 6h4.5M4.8 7.5h2\"/><path fill=\"#b0b0b0\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 11.5h13l1 3h-15z\"/>",
+    "helpviewer": "<path fill=\"#f0c030\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 3.5h9v11h-9z\"/><path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M10.5 3.5l3-2v11l-3 2z\"/><path fill=\"none\" stroke=\"#000000\" stroke-width=\"1.3\" d=\"M4.2 7c0-1.6 3.6-1.6 3.6 0 0 1.2-1.8 1.2-1.8 2.6\"/><path fill=\"#000000\" d=\"M5.3 11h1.4v1.4h-1.4z\"/>",
+    "welcome": "<path fill=\"#c82020\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 5.5h7v5h-7z\"/><path stroke=\"#ffffff\" stroke-width=\"0.9\" d=\"M3.5 5.8v4.4M6 5.8v4.4\"/><path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M8.5 6.5h2l1-2h3v2h-2v3h2v2h-3l-1-2h-2z\"/>",
+    "installer": "<path fill=\"#f0c030\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 1.5h10l1.5 1.5v11.5h-11.5z\"/><path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M4.5 1.5h7v5h-7z\"/><path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M5 10h6v4.5h-6z\"/>",
+    "editor": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 1.5h8v13h-8z\"/><path stroke=\"#808080\" stroke-width=\"0.8\" d=\"M4 4.5h5M4 6.5h5M4 8.5h3\"/><path fill=\"#f0c030\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M13.8 4.8l1.4 1.4-6.4 6.4-2.1 0.7 0.7-2.1z\"/>",
+    "mediaplayer": "<path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 5.5h3l4-3.5v12l-4-3.5h-3z\"/><path fill=\"none\" stroke=\"#000000\" stroke-width=\"0.9\" d=\"M10.5 5.5c1 1.4 1 3.6 0 5M12.5 3.5c2 2.6 2 6.4 0 9\"/>",
+    "network": "<path fill=\"#2c8c3c\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 4.5h13v7h-13z\"/><path fill=\"#f0c030\" d=\"M3 12h1v2h-1zM5 12h1v2h-1zM7 12h1v2h-1zM9 12h1v2h-1z\"/><path fill=\"#202020\" d=\"M4 6h3v3h-3zM9 6h4v2h-4z\"/>",
+    "mouse": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M5 6.5c0-2.5 6-2.5 6 0v5c0 3-6 3-6 0z\"/><path stroke=\"#000000\" stroke-width=\"0.6\" d=\"M5 8.5h6M8 4.6v3.9\"/><path fill=\"none\" stroke=\"#000000\" stroke-width=\"0.8\" d=\"M8 4.6c0-2 1-3 3.5-3.1\"/>",
+    "graphics": "<path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 1.5h13v10h-13z\"/><path fill=\"#3a78c8\" d=\"M3 3h10v7h-10z\"/><path fill=\"#b0b0b0\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M5.5 11.5h5v2h2v1.5h-9v-1.5h2z\"/>",
+    "appearance": "<path fill=\"#bbcbe3\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 1.5h9v7h-9z\"/><path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M5.5 6.5h9v8h-9z\"/><path fill=\"#4776ca\" d=\"M5.8 6.8h8.4v2h-8.4z\"/>",
+    "screensaver": "<path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 1.5h13v10h-13z\"/><path fill=\"#000040\" d=\"M3 3h10v7h-10z\"/><path fill=\"#ffffff\" d=\"M5 4.5h1v1h-1zM10 5h1v1h-1zM7.5 7.5h1v1h-1zM11.5 8h1v1h-1z\"/><path fill=\"#b0b0b0\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M5.5 11.5h5v2h2v1.5h-9v-1.5h2z\"/>",
+    "timedate": "<circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\"/><path fill=\"none\" stroke=\"#000000\" stroke-width=\"1.2\" d=\"M8 3.5V8l3 2\"/><path fill=\"#3a78c8\" d=\"M7.5 1.6h1v1.2h-1zM7.5 13.2h1v1.2h-1zM1.6 7.5h1.2v1h-1.2zM13.2 7.5h1.2v1h-1.2z\"/>",
+    "shelf": "<path fill=\"#d9d9d9\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M9.5 1.5h5v13h-5z\"/><path fill=\"#4776ca\" d=\"M10 2h4v1.5h-4z\"/><path fill=\"#808080\" d=\"M10.5 5h3v1h-3zM10.5 7.5h3v1h-3zM10.5 10h3v1h-3z\"/><path fill=\"#b0b2d9\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 1.5h7v13h-7z\"/>",
+    "localization": "<circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"#3a78c8\" stroke=\"#000000\" stroke-width=\"0.6\"/><path fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.7\" d=\"M1.5 8h13M8 1.5c-3 3-3 10 0 13M8 1.5c3 3 3 10 0 13M2.6 4.8h10.8M2.6 11.2h10.8\"/>",
+    "calculator": "<path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 1.5h11v13h-11z\"/><path fill=\"#203040\" d=\"M4 3h8v3h-8z\"/><path fill=\"#4776ca\" d=\"M4 7.5h2v1.5h-2zM7 7.5h2v1.5h-2zM10 7.5h2v1.5h-2zM4 10h2v1.5h-2zM7 10h2v1.5h-2zM10 10h2v1.5h-2zM4 12.5h2v1h-2zM7 12.5h2v1h-2zM10 12.5h2v1h-2z\"/>",
+    "mixer": "<path fill=\"#405890\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 5.5h13v9h-13z\"/><path stroke=\"#f0c030\" stroke-width=\"1\" d=\"M4 2v6M8 2v6M12 2v6\"/><path fill=\"#ffffff\" d=\"M3 9h2v1.5h-2zM7 11h2v1.5h-2zM11 8h2v1.5h-2z\"/>",
+    "sysprof": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 1.5h9v10h-9z\"/><circle cx=\"9\" cy=\"8.5\" r=\"3.2\" fill=\"#d8e8f8\" stroke=\"#000000\" stroke-width=\"0.9\"/><path stroke=\"#000000\" stroke-width=\"2\" d=\"M11.4 10.9l3.1 3.1\"/>",
+    "trash": "<path fill=\"#b0b0b0\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M3.5 4.5h9l-1 10h-7z\"/><path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 2.5h11v2h-11z\"/><path stroke=\"#4b4b4b\" stroke-width=\"0.8\" d=\"M6 6.5v6.5M8 6.5v6.5M10 6.5v6.5\"/>",
+    "preferences": "<path fill=\"#b0b0b0\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M7 1.5h2l0.4 1.8 1.4 0.6 1.6-1 1.4 1.4-1 1.6 0.6 1.4 1.8 0.4v2l-1.8 0.4-0.6 1.4 1 1.6-1.4 1.4-1.6-1-1.4 0.6L9 14.5H7l-0.4-1.8-1.4-0.6-1.6 1-1.4-1.4 1-1.6-0.6-1.4L1.5 9V7l1.8-0.4 0.6-1.4-1-1.6 1.4-1.4 1.6 1 1.4-0.6z\"/><circle cx=\"8\" cy=\"8\" r=\"2.2\" fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\"/>",
+    "home": "<path fill=\"#c83020\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M8 1.5l6.5 6h-13z\"/><path fill=\"#f0e0b0\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M3 7.5h10v7h-10z\"/><path fill=\"#805020\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M6.5 10h3v4.5h-3z\"/>",
+    "refresh": "<path fill=\"none\" stroke=\"#2c68c0\" stroke-width=\"2\" d=\"M12.5 6A5 5 0 0 0 3.2 6.5M3.5 10a5 5 0 0 0 9.3-0.5\"/><path fill=\"#2c68c0\" d=\"M14.5 2.5v5h-5zM1.5 13.5v-5h5z\"/>",
+    "up": "<path fill=\"#8ab0d8\" stroke=\"#4b4b4b\" stroke-width=\"0.6\" d=\"M8 1.5l6 6.5h-3.5v6.5h-5V8H2z\"/>",
+    "cut": "<circle cx=\"4.5\" cy=\"12\" r=\"2.2\" fill=\"none\" stroke=\"#c82020\" stroke-width=\"1.2\"/><circle cx=\"11.5\" cy=\"12\" r=\"2.2\" fill=\"none\" stroke=\"#c82020\" stroke-width=\"1.2\"/><path stroke=\"#4b4b4b\" stroke-width=\"1.2\" d=\"M5.8 10.4L11 1.5M10.2 10.4L5 1.5\"/>",
+    "copy": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 1.5h7v9h-7z\"/><path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M6.5 5.5h7v9h-7z\"/><path stroke=\"#808080\" stroke-width=\"0.8\" d=\"M8 8h4M8 10h4M8 12h3\"/>",
+    "paste": "<path fill=\"#c89858\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 2.5h9v12h-9z\"/><path fill=\"#d8d8d8\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M5 1.5h4v2h-4z\"/><path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M7.5 6.5h6v8h-6z\"/>",
+    "new": "<path fill=\"#b08848\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 6h5l1 1.5h6v7h-12z\"/><path fill=\"#f0c030\" d=\"M12 0.5l0.8 2 2 0.8-2 0.8-0.8 2-0.8-2-2-0.8 2-0.8z\"/>",
+    "print": "<path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M4.5 1.5h7v5h-7z\"/><path fill=\"#b0b0b0\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M1.5 6.5h13v6h-13z\"/><path fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M4.5 10.5h7v4h-7z\"/>",
+    "bookmarks": "<path fill=\"#405890\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M2.5 2.5h5.5v11h-5.5z\"/><path fill=\"#405890\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M8 2.5h5.5v11h-5.5z\"/><path fill=\"#c82020\" d=\"M10.5 2.5h2v5l-1-1-1 1z\"/>",
+    "lightbulb": "<path fill=\"#fff4a0\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M8 1.5a4.5 4.5 0 0 1 2.5 8.2V11.5h-5V9.7A4.5 4.5 0 0 1 8 1.5z\"/><path fill=\"#b0b0b0\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M5.5 11.5h5v2.5h-5z\"/>",
+    "alert-info": "<circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"#ffffff\" stroke=\"#4776ca\" stroke-width=\"1.2\"/><path fill=\"#4776ca\" d=\"M7 6.5h2v6h-2zM7 3.5h2v2h-2z\"/>",
+    "alert-warning": "<path fill=\"#f0c030\" stroke=\"#000000\" stroke-width=\"0.6\" d=\"M8 1.2l7 13.3h-14z\"/><path fill=\"#000000\" d=\"M7.2 5.5h1.6l-0.3 5h-1zM7.2 11.5h1.6v1.6h-1.6z\"/>",
+    "alert-error": "<circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"#c82020\" stroke=\"#000000\" stroke-width=\"0.6\"/><path stroke=\"#ffffff\" stroke-width=\"1.8\" d=\"M5 5l6 6M11 5l-6 6\"/>",
+    "alert-question": "<circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"#ffffff\" stroke=\"#4776ca\" stroke-width=\"1.2\"/><path fill=\"none\" stroke=\"#4776ca\" stroke-width=\"1.6\" d=\"M5.8 6.2c0-2.4 4.4-2.4 4.4 0 0 1.6-2.2 1.6-2.2 3.4\"/><path fill=\"#4776ca\" d=\"M7.1 11h1.8v1.8h-1.8z\"/>",
+    "check": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M2.5 8.5l3.5 3.5 7.5-8\"/>",
+    "arrow-up": "<path d=\"M8 4l5 7h-10z\"/>",
+    "arrow-down": "<path d=\"M8 12l5-7h-10z\"/>",
+    "arrow-left": "<path d=\"M4 8l7-5v10z\"/>",
+    "arrow-right": "<path d=\"M12 8l-7-5v10z\"/>",
+    "search": "<circle cx=\"6.5\" cy=\"6.5\" r=\"4.2\" fill=\"#d8e8f8\" stroke=\"#000000\" stroke-width=\"1\"/><path stroke=\"#000000\" stroke-width=\"2.2\" d=\"M9.6 9.6l4.6 4.6\"/>"
+  },
+  "period": {
+    "palette": "truecolor",
+    "icons": {
+      "doc": "document",
+      "doc.fill": "document",
+      "doc.text": "document",
+      "doc.richtext": "document",
+      "note.text": "document",
+      "folder": "folder",
+      "folder.fill": "folder",
+      "folder.badge.plus": "new",
+      "terminal": "terminal",
+      "apple.terminal": "terminal",
+      "chevron.left.forwardslash.chevron.right": "terminal",
+      "globe": "voyager",
+      "safari": "voyager",
+      "link": "voyager",
+      "network": "network",
+      "wifi": "network",
+      "gear": "preferences",
+      "gearshape": "preferences",
+      "gearshape.fill": "preferences",
+      "slider.horizontal.3": "preferences",
+      "wrench": "preferences",
+      "wrench.and.screwdriver": "preferences",
+      "trash": "trash",
+      "trash.fill": "trash",
+      "questionmark.circle": "helpviewer",
+      "book": "helpviewer",
+      "bookmark": "bookmarks",
+      "books.vertical": "bookmarks",
+      "house": "home",
+      "house.fill": "home",
+      "arrow.clockwise": "refresh",
+      "arrow.triangle.2.circlepath": "refresh",
+      "arrow.up": "up",
+      "arrow.up.circle": "up",
+      "scissors": "cut",
+      "doc.on.doc": "copy",
+      "doc.on.clipboard": "paste",
+      "printer": "print",
+      "lightbulb": "lightbulb",
+      "info.circle": "alert-info",
+      "info": "alert-info",
+      "exclamationmark.triangle": "alert-warning",
+      "exclamationmark.triangle.fill": "alert-warning",
+      "exclamationmark.circle": "alert-warning",
+      "xmark.octagon": "alert-error",
+      "xmark.circle": "alert-error",
+      "checkmark": "check",
+      "chevron.up": "arrow-up",
+      "chevron.down": "arrow-down",
+      "chevron.left": "arrow-left",
+      "chevron.right": "arrow-right",
+      "arrow.left": "arrow-left",
+      "arrow.right": "arrow-right",
+      "arrow.down": "arrow-down",
+      "speaker": "mediaplayer",
+      "speaker.wave.2": "mediaplayer",
+      "music.note": "mediaplayer",
+      "play": "mediaplayer",
+      "play.fill": "mediaplayer",
+      "film": "mediaplayer",
+      "slider.vertical.3": "mixer",
+      "clock": "timedate",
+      "calendar": "timedate",
+      "display": "graphics",
+      "desktopcomputer": "graphics",
+      "computermouse": "mouse",
+      "pencil": "editor",
+      "square.and.pencil": "editor",
+      "number": "calculator",
+      "chart.bar": "sysprof",
+      "cpu": "sysprof",
+      "paintbrush": "appearance",
+      "paintpalette": "appearance",
+      "square.and.arrow.down": "installer",
+      "externaldrive": "installer",
+      "app": "launch",
+      "square.grid.2x2": "launch"
+    },
+    "iconFallback": "text",
+    "imagery": "photo"
+  },
+  "modifiers": {
+    "focused": {
+      "attr": "state",
+      "value": "focused"
+    },
+    "highlighted": {
+      "attr": "state",
+      "value": "hover"
+    },
+    "submenu": {
+      "attr": "kind",
+      "value": "submenu"
+    },
+    "defaultButton": {
+      "attr": "variant",
+      "value": "default"
+    }
+  },
+  "elements": {
+    "Desktop": {
+      "role": "canvas",
+      "doc": "The Photon desktop: the lavender backdrop, the Shelf down its right edge and the Taskbar along its bottom when they are left unpositioned; place windows with .position(x:y:). QNX 6.2.1 put no icons on the desktop: the shelf holds the applications.",
+      "sample": "Desktop() {\n  Window(\"ttyp0: sh\") { PtTerminal(\"# \") }\n  .focused()\n  .frame(width: 240, height: 100)\n  .position(x: 150, y: 80)\n  Shelf {\n    ShelfSection(\"Applications\") {\n      ShelfItem(\"Terminal\", icon: \"terminal\")\n      ShelfItem(\"Voyager\", icon: \"voyager\")\n    }\n  }\n  Taskbar {\n    LaunchMenu()\n    TaskButton(\"ttyp0: sh\", icon: \"terminal\").selected()\n    Spacer()\n    TaskbarClock()\n  }\n}\n.frame(width: 440, height: 220)"
+    },
+    "Shelf": {
+      "role": "vstack",
+      "doc": "The shelf down the right edge of the screen, above the taskbar: ShelfSections (Applications, Utilities, Configure) of ShelfItems, each a button with its icon in a cell at the left and its name.",
+      "sample": "Shelf() {\n  ShelfSection(\"Applications\") {\n    ShelfItem(\"Help\", icon: \"helpviewer\")\n    ShelfItem(\"File Manager\", icon: \"filemanager\")\n    ShelfItem(\"Terminal\", icon: \"terminal\")\n  }\n  ShelfSection(\"Utilities\").variant(\"collapsed\")\n}\n.frame(height: 160)"
+    },
+    "ShelfSection": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "collapsed"
+      ],
+      "doc": "A section of the shelf: its bold title with a minus to close it (.variant(\"collapsed\") shows a plus and hides the items), then its ShelfItems.",
+      "sample": "ShelfSection(\"Configure\") {\n  ShelfItem(\"Mouse\", icon: \"mouse\")\n  ShelfItem(\"Graphics\", icon: \"graphics\")\n}\n.frame(width: 131)"
+    },
+    "ShelfItem": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "document"
+      },
+      "doc": "A button of the shelf: the 16-point icon in a grey cell at the left, the name beside it; .selected() presses it.",
+      "sample": "ShelfItem(\"File Manager\", icon: \"filemanager\").frame(width: 131)"
+    },
+    "Taskbar": {
+      "role": "hstack",
+      "doc": "The taskbar along the bottom of the screen: the LaunchMenu, a TaskButton per window, Spacer(), the TaskbarClock in its sunken field at the right.",
+      "sample": "Taskbar() {\n  LaunchMenu()\n  TaskButton(\"ttyp0: sh\", icon: \"terminal\").selected()\n  TaskButton(\"File Manager\", icon: \"filemanager\")\n  Spacer()\n  TaskbarClock()\n}\n.frame(width: 520)"
+    },
+    "LaunchMenu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "label": "Launch",
+        "icon": "launch",
+        "caret": false
+      },
+      "doc": "The Launch button at the left of the taskbar with its sun-wheel; open: true opens its menu upward over the taskbar (the items are yours: Submenu items with .submenu()).",
+      "sample": "LaunchMenu(open: true) {\n  MenuItem(\"Terminal\", systemImage: \"terminal\")\n  Divider()\n  MenuItem(\"Graphics Config...\")\n  MenuItem(\"Desktop Config...\")\n  MenuItem(\"Shelf Config...\")\n  Divider()\n  MenuItem(\"Shutdown...\")\n}\n.padding(.top, 150)\n.frame(width: 200)"
+    },
+    "TaskButton": {
+      "role": "label",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "icon": "document"
+      },
+      "doc": "A window's button on the taskbar: its icon and title, cut short to fit; .selected() is the window with the focus, its button pressed in on cream.",
+      "sample": "TaskButton(\"ttyp0: sh\", icon: \"terminal\").selected()"
+    },
+    "TaskbarClock": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "defaults": {
+        "content": "Fri-19 11:33PM"
+      },
+      "doc": "The clock at the right of the taskbar in a sunken field: day, date and time."
+    },
+    "Window": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "dialog"
+      ],
+      "doc": "A window under pwm, the Photon window manager: the window-menu button at the left of the title bar, the title centred, minimise and maximise together and close apart at the right; .focused() draws the bar in its blue, the others pale; .variant(\"dialog\") leaves out minimise and maximise.",
+      "sample": "Window(\"ttyp0: sh\") {\n  PtTerminal(\"# ls /\\nbin   etc   lib   proc  tmp\\n# \")\n}\n.focused()\n.frame(width: 320, height: 130)"
+    },
+    "StatusBar": {
+      "role": "hstack",
+      "doc": "A row of sunken fields along the bottom of a window: StatusBar { Text(\"16 items\") }",
+      "sample": "StatusBar() { Text(\"16 items, 165.8MB\") }.frame(width: 300)"
+    },
+    "PtWindow": {
+      "role": "card",
+      "params": [
+        "title"
+      ],
+      "variants": [
+        "dialog"
+      ],
+      "doc": "PtWindow: a window of an application, drawn as Window.",
+      "sample": "PtWindow(\"Untitled\") { PtLabel(\"Hello, Photon\") }.frame(width: 220, height: 90)"
+    },
+    "PtMenuBar": {
+      "role": "toolbar",
+      "doc": "PtMenuBar: the menu bar across the top of a window, of PtMenuButtons; the first letter of each is the keyboard shortcut and is underlined.",
+      "sample": "PtMenuBar() {\n  PtMenuButton(\"File\")\n  PtMenuButton(\"Edit\")\n  PtMenuButton(\"Go\")\n  PtMenuButton(\"Bookmarks\")\n  PtMenuButton(\"Help\")\n}\n.frame(width: 320)"
+    },
+    "PtMenuButton": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false,
+        "variant": "menubutton"
+      },
+      "doc": "PtMenuButton: a menu's title in a PtMenuBar; open: true drops its PtMenu."
+    },
+    "PtMenu": {
+      "role": "menu",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "caret": false
+      },
+      "doc": "PtMenu: a pop-up menu; open: true shows it under its title."
+    },
+    "PtButton": {
+      "role": "button",
+      "params": [
+        "label"
+      ],
+      "variants": [
+        "default"
+      ],
+      "doc": "PtButton: a push button, outlined in dark grey, its face shaded from light to dark.",
+      "sample": "PtButton(\"Apply\")"
+    },
+    "PtToggleButton": {
+      "role": "checkbox",
+      "params": [
+        "label"
+      ],
+      "doc": "PtToggleButton: a check box, a sunken white square crossed when set (isOn:).",
+      "sample": "PtToggleButton(\"Show hidden files\", isOn: true)"
+    },
+    "PtText": {
+      "role": "textfield",
+      "params": [
+        "label"
+      ],
+      "doc": "PtText: a one-line text field, sunken and white.",
+      "sample": "PtText(\"Name:\", text: \"localhost\").frame(width: 220)"
+    },
+    "PtList": {
+      "role": "list",
+      "params": [
+        "title"
+      ],
+      "doc": "PtList: a list on white in a sunken frame, the selected row dark blue with white text."
+    },
+    "PtComboBox": {
+      "role": "select",
+      "params": [
+        "label"
+      ],
+      "defaults": {
+        "variant": "combo"
+      },
+      "doc": "PtComboBox: a sunken text field with a raised arrow button at its right.",
+      "sample": "PtComboBox(\"Path:\", selection: \"/\") { Text(\"/\"); Text(\"/home\"); Text(\"/usr\") }.frame(width: 240)"
+    },
+    "PtScrollbar": {
+      "role": "slider",
+      "params": [
+        "value"
+      ],
+      "defaults": {
+        "variant": "scrollbar"
+      },
+      "doc": "PtScrollbar: a trough with arrow buttons at both ends and a raised handle.",
+      "sample": "PtScrollbar(60).frame(width: 200)"
+    },
+    "PtSlider": {
+      "role": "slider",
+      "params": [
+        "label"
+      ],
+      "doc": "PtSlider: a slider with a raised handle on a sunken trough."
+    },
+    "PtProgress": {
+      "role": "progress",
+      "params": [
+        "label"
+      ],
+      "doc": "PtProgress: a sunken bar filled in the selection blue."
+    },
+    "PtTree": {
+      "role": "tree",
+      "doc": "PtTree: a tree of items with open and close arrows, the selected row grey-green.",
+      "sample": "PtTree() {\n  TreeItem(\"/\", expanded: true) {\n    TreeItem(\"bin\")\n    TreeItem(\"home\").selected()\n    TreeItem(\"usr\")\n  }\n}\n.frame(width: 160)"
+    },
+    "PtDivider": {
+      "role": "hstack",
+      "doc": "PtDivider: panes side by side with a raised bar between them to drag.",
+      "sample": "PtDivider() {\n  PtTree() { TreeItem(\"/\") }.frame(width: 90)\n  PtList() { Row(\"bin\"); Row(\"etc\") }\n}\n.frame(width: 260, height: 70)"
+    },
+    "PtPanelGroup": {
+      "role": "tabs",
+      "defaults": {
+        "placement": "top"
+      },
+      "doc": "PtPanelGroup: panels behind slanted tabs along the top; the tabs not chosen are greyed.",
+      "sample": "PtPanelGroup() {\n  Tab(\"Window\") { PtToggleButton(\"Opaque window moves\", isOn: true) }\n  Tab(\"Background\") { Text(\"default.jpg\") }\n}\n.frame(width: 300, height: 90)"
+    },
+    "PtToolbar": {
+      "role": "toolbar",
+      "doc": "PtToolbar: a row of buttons with the icon above the label."
+    },
+    "PtLabel": {
+      "role": "text",
+      "params": [
+        "content"
+      ],
+      "doc": "PtLabel: a line of text."
+    },
+    "PtSeparator": {
+      "role": "divider",
+      "doc": "PtSeparator: an etched line."
+    },
+    "PtAlert": {
+      "role": "dialog",
+      "params": [
+        "title"
+      ],
+      "defaults": {
+        "variant": "alert",
+        "icon": "alert-question",
+        "severity": "question"
+      },
+      "doc": "PtAlert: a dialog with its title in the bar, an icon at the left (alert-info, alert-warning, alert-error, alert-question) and the buttons at the bottom right; inline: true draws it in place.",
+      "sample": "PtAlert(\"Shutdown\", message: \"Do you really want to shut down?\", inline: true, buttons: [\"Cancel\", \"Shutdown\"], primary: \"Shutdown\")"
+    },
+    "PtTerminal": {
+      "role": "code",
+      "params": [
+        "code"
+      ],
+      "defaults": {
+        "variant": "terminal"
+      },
+      "doc": "PtTerminal: the pterm terminal, grey letters on black.",
+      "sample": "PtTerminal(\"# ls /\\nbin   boot  dev   etc   home\\n# \").frame(width: 300)"
+    }
+  }
+}

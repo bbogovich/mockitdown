@@ -1,0 +1,5 @@
+{
+  "pack": "qnx-photon",
+  "device": "screen",
+  "chrome": "none"
+}

@@ -1,0 +1,93 @@
+// The Photon File Manager of QNX 6.2.1 (pfm): its menu bar with Bookmarks, the tool bar, the Path and Filter
+// combo boxes, the directory tree beside the list of files with a divider between them, and the status bar
+// counting the items.
+import Photon
+
+Desktop() {
+  Window("Photon File Manager") {
+    PtMenuBar() {
+      PtMenuButton("File")
+      PtMenuButton("Edit")
+      PtMenuButton("Go")
+      PtMenuButton("Bookmarks")
+      PtMenuButton("Help")
+    }
+    PtToolbar {
+      PtButton("Up", icon: "up")
+      PtButton("Home", icon: "home")
+      PtButton("Refresh", icon: "refresh")
+      PtSeparator()
+      PtButton("Cut", icon: "cut")
+      PtButton("Copy", icon: "copy")
+      PtButton("Paste", icon: "paste")
+      PtSeparator()
+      PtButton("New", icon: "new")
+      PtButton("Print", icon: "print")
+      Spacer()
+    }
+    HStack(spacing: 8) {
+      PtComboBox("Path:", selection: "/home/nathan") { Text("/"); Text("/home"); Text("/home/nathan") }
+        .frame(maxWidth: .infinity)
+      PtComboBox("Filter:", selection: "*") { Text("*"); Text("*.c"); Text("*.txt") }
+        .frame(width: 140)
+    }
+    PtDivider {
+      PtTree {
+        TreeItem("/", expanded: true) {
+          TreeItem("bin")
+          TreeItem("dev")
+          TreeItem("etc")
+          TreeItem("home", expanded: true) {
+            TreeItem("nathan").selected()
+          }
+          TreeItem("usr")
+          TreeItem("var")
+        }
+      }
+      .frame(width: 180, maxHeight: .infinity)
+      Table(columns: ["Filename", "Size", "Date", "Owner", "Group"]) {
+        TableRow { Label("..", icon: "folder"); Text(""); Text("Feb 19 10:12"); Text("root"); Text("root") }
+        TableRow { Label("projects", icon: "folder"); Text(""); Text("Feb 18 17:40"); Text("nathan"); Text("users") }
+        TableRow { Label("photos", icon: "folder"); Text(""); Text("Feb 12 09:03"); Text("nathan"); Text("users") }
+        TableRow { Label("momentics-6.2.1.tar", icon: "document"); Text("162.4MB"); Text("Feb 18 16:22"); Text("nathan"); Text("users") }.selected()
+        TableRow { Label("profile", icon: "document"); Text("1.2KB"); Text("Jan 30 11:47"); Text("nathan"); Text("users") }
+        TableRow { Label("todo.txt", icon: "document"); Text("640B"); Text("Feb 19 09:58"); Text("nathan"); Text("users") }
+        TableRow { Label("motor.c", icon: "document"); Text("18.3KB"); Text("Feb 17 14:31"); Text("nathan"); Text("users") }
+        TableRow { Label("motor.h", icon: "document"); Text("2.1KB"); Text("Feb 17 14:31"); Text("nathan"); Text("users") }
+        TableRow { Label("Makefile", icon: "document"); Text("890B"); Text("Feb 17 13:05"); Text("nathan"); Text("users") }
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    StatusBar {
+      Text("16 items, 165.8MB")
+      Text("1 selected, 162.4MB")
+    }
+  }
+  .focused()
+  .frame(width: 800, height: 600)
+  .position(x: 440, y: 360)
+  Shelf {
+    ShelfSection("Applications") {
+      ShelfItem("Help", icon: "helpviewer")
+      ShelfItem("File Manager", icon: "filemanager").selected()
+      ShelfItem("Terminal", icon: "terminal")
+      ShelfItem("Voyager", icon: "voyager")
+    }
+    ShelfSection("Utilities") {
+      ShelfItem("Calculator", icon: "calculator")
+    }
+    .variant(.collapsed)
+    ShelfSection("Configure") {
+      ShelfItem("Mouse", icon: "mouse")
+      ShelfItem("Graphics", icon: "graphics")
+    }
+    .variant(.collapsed)
+  }
+  Taskbar {
+    LaunchMenu()
+    TaskButton("Photon File Manager", icon: "filemanager").selected()
+    Spacer()
+    TaskbarClock("Wed-19 10:52AM")
+  }
+}

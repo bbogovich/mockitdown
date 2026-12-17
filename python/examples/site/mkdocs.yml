@@ -128,6 +128,7 @@ nav:
         - Mac OS 8–9, Platinum (1997): retro/macos9.md
         - Mac OS X Aqua (2001): retro/aqua.md
         - Windows XP, Luna (2001): retro/winxp.md
+        - QNX 6.2.1 Photon (2003): retro/qnx-photon.md
         - Windows Vista, Aero (2007): retro/vista.md
     - Retro Mobile:
         - Psion Series 3a (1993): packs/psion.md
@@ -219,6 +220,7 @@ nav:
           - Mac OS 9 (Platinum): reference/macos9.md
           - Mac OS X Aqua (2001): reference/aqua.md
           - Windows XP (Luna): reference/winxp.md
+          - QNX 6.2.1 Photon (2003): reference/qnx-photon.md
           - Windows Vista / 7 (Aero): reference/vista.md
       - Retro Mobile:
           - Psion Series 3a (1993): reference/psion.md

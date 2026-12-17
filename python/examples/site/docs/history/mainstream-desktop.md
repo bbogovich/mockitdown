@@ -754,6 +754,56 @@ VStack(spacing: 0) {
 Drawn with the [Windows XP pack](../retro/winxp.md): the Luna style, with its blue taskbar and green
 start button, and the start menu open in its two columns, with All Programs at the bottom.
 
+## QNX and Photon
+
+QNX Software Systems, founded in 1980 and based in Ottawa, made **real-time** operating systems built
+round a **microkernel**: the parts of the system talk to one another through the kernel's messages,
+and "the performance of the whole OS rests on this message-based IPC".[^qnx-621][^qnx-photon-arch]
+Its windowing system, the **Photon microGUI**, was built the same way: a graphical "microkernel"
+process "with a team of cooperating processes around it", the window manager among them and
+"entirely optional", so that an embedded device could leave out what it did not
+need.[^qnx-photon-arch] In 1999 QNX offered a demo of its system on a single 1.44 MB **floppy**
+disk, with which one could surf the web and serve web pages.[^qnx-demo]
+
+On a desktop computer the same pieces made a whole desktop. QNX Momentics 6.2.1 was shipping from
+18 February 2003; the release was about tools for embedded developers, and it gave Photon an
+interface for multilayer graphics.[^qnx-621] On the screen, pwm, the Photon window manager, drew the
+window frames, the shelf of programs ran down the right edge and the taskbar with its Launch menu
+along the bottom.[^qnx-gbg] QNX and Photon microGUI are now trademarks of BlackBerry
+Limited.[^qnx-tm]
+
+```mockitdown pack="qnx-photon" chrome="none" appearance="both" height="768" title="QNX 6.2.1: the shelf, the taskbar and pwm's windows"
+Desktop() {
+  Window("ttyp0: sh") {
+    PtTerminal("# pidin -f an | head -5\n   pid name\n     1 procnto\n     2 slogger\n     4 io-net\n# ")
+  }
+  .focused()
+  .frame(width: 470, height: 200)
+  .position(x: 420, y: 300)
+  Shelf {
+    ShelfSection("Applications") {
+      ShelfItem("Help", icon: "helpviewer")
+      ShelfItem("File Manager", icon: "filemanager")
+      ShelfItem("Terminal", icon: "terminal")
+      ShelfItem("Voyager", icon: "voyager")
+    }
+    ShelfSection("Utilities") {
+      ShelfItem("Calculator", icon: "calculator")
+    }
+    .variant(.collapsed)
+  }
+  Taskbar {
+    LaunchMenu()
+    TaskButton("ttyp0: sh", icon: "terminal").selected()
+    Spacer()
+    TaskbarClock("Wed-19 10:42AM")
+  }
+}
+```
+
+Drawn with the [QNX Photon pack](../retro/qnx-photon.md): a terminal with the focus, its title bar
+blue, the shelf at the right and the taskbar along the bottom.
+
 ## Windows Vista
 
 Windows Vista reached shops on 30 January 2007.[^vista] Its **Aero** look had window frames of
@@ -1040,3 +1090,8 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^os-nscolor]: "NSColor", OPENSTEP 4.2 Application Kit reference, NeXT, 1997: the named colours and their components. Discmaster. <https://discmaster.textfiles.com/view/11413/Openstep%20Developer%204.2.iso/NextLibrary/Frameworks/AppKit.framework/Versions/B/Resources/English.lproj/Documentation/Reference/Classes/NSColor.rtfd/TXT.rtf> (checked 2026-12-17).
 [^os-pb]: "OPENSTEP 4.2 Release Notes: Project Builder", Apple Computer, 1997: its main window "combines a project browser with a full-featured code editor". Discmaster. <https://discmaster.textfiles.com/view/11413/Openstep%20Developer%204.2.iso/NextLibrary/Documentation/NextDev/ReleaseNotes/ProjectBuilder.rtfd/TXT.rtf> (checked 2026-12-17).
 [^os-chm]: "Loose NextStep and OpenStep CDs", catalog number 102707236, Computer History Museum: "OpenStep Release 4.2 for Mach (CD-ROM) (1997) (Copyrighted Apple, but still uses NeXT logo)". <https://www.computerhistory.org/collections/catalog/102707236> (checked 2026-12-17).
+[^qnx-621]: "QNX Rolls Out New Edition of QNX Momentics Development Suite", press release, QNX Software Systems, Embedded World, Nürnberg, 18 February 2003: "QNX Momentics v6.2.1 is shipping now"; a multilayer graphics API for the Photon microGUI; QNX Software Systems founded in 1980, "the industry leader in realtime, microkernel OS technology", headquartered in Ottawa. Internet Archive copy. <https://web.archive.org/web/20030306142909/http://www.qnx.com:80/news/pr/feb18_03_momentics.html> (checked 2026-12-17).
+[^qnx-photon-arch]: "The Photon microGUI", QNX Neutrino System Architecture, QNX Momentics 6.2.1 documentation: "a graphical microkernel"; the Photon event space of regions; the window manager "entirely optional"; the widget library. Internet Archive copy. <https://web.archive.org/web/20040326124914/http://www.qnx.com:80/developers/docs/momentics621_docs/neutrino/sys_arch/photon.html> (checked 2026-12-17).
+[^qnx-demo]: "Welcome to the QNX Incredible 1.44M Demo", QNX Software Systems, © 1999: the network and modem versions of the 1.44M QNX Demo 4.0, made on one 1.44M floppy, to surf the web and serve HTML pages. Internet Archive copy. <https://web.archive.org/web/20000816100341/http://www.qnx.com:80/demodisk/> (checked 2026-12-17).
+[^qnx-tm]: "Copyright and trademarks", QNX Software Development Platform 8.0 documentation, BlackBerry: QNX and Photon microGUI named among the trademarks of BlackBerry Limited. <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.getting_started/topic/copyright.html> (checked 2026-12-17).
+[^qnx-gbg]: "QNX 6.2.1", GUIdebook screenshot gallery: the desktop with the shelf at the right and the taskbar at the bottom, pwm's window frames, the File Manager and the Voyager browser. <https://guidebookgallery.org/screenshots/qnx621> (checked 2026-12-17).

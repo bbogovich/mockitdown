@@ -1,0 +1,69 @@
+// qnx-photon: QNX 6.2.1: the Photon microGUI with the shelf down the right edge, the taskbar with the Launch button along the bottom, and the Welcome window open in front (the gallery example qnx-photon-desktop)
+// QNX 6.2.1 (2003) and its Photon microGUI on a 1024 x 768 screen in 32-bit colour: the shelf down the right edge
+// with its Applications, Utilities and Configure sections, the taskbar along the bottom with the Launch button, a
+// button for each window and the clock, and the Welcome window open in front with the focus (its title bar blue,
+// the window-menu button at its left, minimise and maximise together at its right, close apart). Photon 6.2.1 put
+// no icons on the desktop: programs start from the shelf and the Launch menu.
+import Photon
+
+Desktop() {
+  Window("Welcome to QNX Momentics") {
+    HStack(spacing: 10) {
+      Image(systemName: "welcome").font(.largeTitle)
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Welcome to QNX 6.2.1").font(.headline)
+        Text("The QNX Neutrino RTOS runs every driver, file system and the Photon microGUI as a process of its own, outside the microkernel.")
+        Text("Start a program from the shelf at the right or from the Launch menu at the bottom left.")
+      }
+    }
+    PtPanelGroup() {
+      Tab("Getting started") {
+        PtToggleButton("Show this window at startup", isOn: true)
+        PtLabel("Read the Quickstart Guide in the Helpviewer.")
+      }
+      Tab("What's new") {
+        PtLabel("The System Profiler, Eclipse 2.0 and multilayer graphics for Photon.")
+      }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    HStack(spacing: 8) {
+      Spacer()
+      PtButton("Helpviewer")
+      PtButton("Close").variant(.default)
+    }
+  }
+  .focused()
+  .frame(width: 520, height: 330)
+  .position(x: 420, y: 300)
+  Shelf {
+    ShelfSection("Applications") {
+      ShelfItem("Help", icon: "helpviewer")
+      ShelfItem("File Manager", icon: "filemanager")
+      ShelfItem("Terminal", icon: "terminal")
+      ShelfItem("Voyager", icon: "voyager")
+      ShelfItem("Editor", icon: "editor")
+      ShelfItem("Media Player", icon: "mediaplayer")
+      ShelfItem("Installer", icon: "installer")
+    }
+    ShelfSection("Utilities") {
+      ShelfItem("Calculator", icon: "calculator")
+    }
+    .variant(.collapsed)
+    ShelfSection("Configure") {
+      ShelfItem("Mouse", icon: "mouse")
+      ShelfItem("Graphics", icon: "graphics")
+      ShelfItem("Appearance", icon: "appearance")
+      ShelfItem("Screen Saver", icon: "screensaver")
+      ShelfItem("Time & Date", icon: "timedate")
+      ShelfItem("Shelf", icon: "shelf")
+      ShelfItem("Localization", icon: "localization")
+      ShelfItem("Network", icon: "network")
+    }
+  }
+  Taskbar {
+    LaunchMenu()
+    TaskButton("Welcome to QNX Momentics", icon: "welcome").selected()
+    Spacer()
+    TaskbarClock("Wed-19 10:42AM")
+  }
+}
