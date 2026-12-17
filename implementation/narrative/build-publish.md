@@ -214,6 +214,17 @@ year in a User guide menu label wrong, the label in `mkdocs.yml` is corrected wi
 Group's date for its first product) and BeOS 1995 (when Be made its plans public), so the label gives the year the
 system first appeared, as the other Retro labels do, while the pack page keeps the release it imitates.
 
+`modern-desktop.md` (2007 to today, #227) is the first era page whose systems have mostly no retro pack: Windows 7
+and 8 and the Macs before Sonoma are text only, and where a change of look is the point, a `history-compare` group
+puts the same panel in the older pack and the newer one (Aqua beside AppKit on macOS 14). A pack drawing a toolkit
+rather than one system (Avalonia) shows the same form in two window frames. Mockups with a window frame take the
+window's own title (`title="Print"`), since the title is drawn in the title bar. The page also holds the desktop
+market shares of R-PACK-012.C9 with their source, which explain the order of the Desktop group. Fixing the Retro
+labels' years in #226 left Solaris CDE (1995) after Mac OS 8–9 (1997): `RETRO` in `pack_groups.py` and the User
+guide menu now put CDE before Mac OS 8–9, `gen_reference.py` writes the Reference menu and `index.json` from it,
+and `test_group_order.py` fails when a Retro or Retro Mobile label's year is earlier than the one above it, or the
+Reference menu's order differs.
+
 Citations are footnotes (Python-Markdown's `footnotes`, enabled in `mkdocs.yml`): each definition names the source,
 its publisher and date, the fact it supports, the URL and `(checked YYYY-MM-DD)`. The extension places its list at the
 end of the page, which is under the page's last heading, *Sources*, so the rendered list sits there (R-PACK-049.C5)
@@ -388,3 +399,4 @@ something not in any menu: [a starship console](../demos/eggs/lcars/),
 | 0.3.214 | 2026-12-16 | The History's first era page, `research.md`, and the pattern the era pages follow (R-PACK-049, #224) |
 | 0.3.215 | 2026-12-16 | The History's second era page, `personal-computers.md`, with text-only and court sections (R-PACK-049, #225) |
 | 0.3.216 | 2026-12-16 | The History's third era page, `mainstream-desktop.md`, with context sections and two menu labels corrected (R-PACK-049, #226) |
+| 0.3.217 | 2026-12-16 | The History's fourth era page, `modern-desktop.md`, with compare groups for systems without a pack; the Retro menu back in year order, with a test (R-PACK-049, R-PACK-012, #227) |

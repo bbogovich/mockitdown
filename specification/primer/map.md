@@ -173,7 +173,7 @@ R-PACK-021 | requirements | active | 0.26.22 r11 | PACK.5 | Apple IIgs GS/OS bey
 R-PACK-022 | requirements | active | 0.26.22 r8 | PACK.5 | Atari ST GEM pack
 R-PACK-023 | requirements | active | 0.26.22 r8 | PACK.5 | GEOS pack
 R-PACK-024 | requirements | active | 0.27.1 r10 | PACK.5 | RISC OS pack
-R-PACK-025 | requirements | active | 0.23.1 r7 | PACK.5 | BeOS pack
+R-PACK-025 | requirements | active | 0.27.7 r8 | PACK.5 | BeOS pack
 R-PACK-026 | requirements | active | 0.27.4 r8 | PACK.5 | Apple Newton pack
 R-PACK-027 | requirements | active | 0.27.4 r8 | PACK.5 | Palm OS pack
 R-PACK-028 | requirements | active | 0.27.4 r9 | PACK.5 | Windows CE (Pocket PC) pack

@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.27.7 | 2026-12-16 | `PACK.5` | as built (#227): R-PACK-025 TC-1 follows the Retro menu's year order again |
 | 0.27.6 | 2026-12-16 | `PACK.5`, `WEB.4` | As built (#234): the designer's rendered waits for its gallery and inspector; the test of the pack index read before the packs |
 | 0.27.5 | 2026-12-16 | `PACK.1`, `WEB.2` | As built (#223): the History tab in the published-site check (R-WEB-004.TC-9); the History's test covers the pages written so far and leaves the Core and Wireframe packs out of the timeline (R-PACK-049.TC-1) |
 | 0.27.4 | 2026-12-16 | `PACK.1`, `PACK.5` | As built (#222): the four handheld packs stand in the Retro Mobile group, after Retro, with their years in the menus (R-PACK-026 to R-PACK-029); the Web packs stand where their names put them (R-PACK-008.C43, R-PACK-034, R-PACK-035); the TC steps naming a group's neighbours follow (R-PACK-042, R-PACK-044, R-PACK-045) |

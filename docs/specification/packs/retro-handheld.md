@@ -1,6 +1,6 @@
 ---
 title: "Retro and handheld packs"
-spec_version: 0.27.6
+spec_version: 0.27.7
 status: draft
 updated: 2026-12-16
 page_id: PACK.5
@@ -782,7 +782,7 @@ New tests, written by the issue that builds the pack:
    sample is open with a divider, `data-kind="submenu"` and the folder glyph; the `TrackerWindow` sample has the
    headers Name, Size and Modified and a count; `BAlert` draws each of the four alert glyphs with its severity;
    `BButton(…).defaultButton()` renders `data-variant="default"`; the stylesheet holds the parts of C3 to C7; the
-   pack is placed after `win95` and before `macos9` (C1–C8).
+   pack is placed after `win95`, followed by `cde` and `macos9` in year order (R-PACK-012.C9) (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
@@ -2899,6 +2899,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.27.7 | 2026-12-16 | as built (#227): TC-1 step 1 places beos after win95, then cde and macos9 in year order (R-PACK-012.C9), as the Retro menu is again |
 | 0.27.6 | 2026-12-16 | as built (#234): the designer's rendered also waits for its gallery and its inspector, whose pack choices are drawn once the packs and the pack index are both read; TC-2 and TC-6 name the test of the index read before the packs |
 | 0.27.4 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |
 | 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
@@ -2977,6 +2978,7 @@ Manual: compare `nls-desktop`, `nls-running` and `nls-route-map` with stills of 
 | 0.12.4 | 2026-11-27 | re-checked after the #54 as-built records, released with them |
 | 0.12.3 | 2026-11-27 | re-checked after R-PACK-018 0.12.2 (#54): no obligation changed |
 | 0.11.0 | 2026-11-27 | Page created (SRC-18) |
+| 0.27.6 | 2026-12-16 | as built (#234): the designer's rendered also waits for its gallery and its inspector, whose pack choices are drawn once the packs and the pack index are both read; TC-2 and TC-6 name the test of the index read before the packs |
 | 0.27.4 | 2026-12-16 | as built (#222): the handheld packs stand in the Retro Mobile group and the Web packs where their names put them (R-PACK-012.C9, C10) |
 | 0.27.1 | 2026-12-16 | as built (#216): page dots at the bottom of the pages, a date picker style on a container, a CommandMenu's shortcuts, a Mac ControlGroup, Accordion, List selection, grouped-form rows and GroupBox button, catalyst's colour well and spinner, scatter points by x, a Color view by its parts, the badge of a text button in riscos |
 | 0.26.26 | 2026-12-16 | audit #218: as built — swiftui's six systems and later examples (R-PACK-008.C1, C39), the markup contract and partials (R-PACK-007.C1-C3), designer choice written <pack>/<platform> (R-PACK-047.C9), swiftui-mac-controls and role families watch and windows (A-PACK-2, A-REND-1); R-PACK-008 move recorded as not safe |

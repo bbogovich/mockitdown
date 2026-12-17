@@ -17,7 +17,7 @@ New tests, written by the issue that builds the pack:
    sample is open with a divider, `data-kind="submenu"` and the folder glyph; the `TrackerWindow` sample has the
    headers Name, Size and Modified and a count; `BAlert` draws each of the four alert glyphs with its severity;
    `BButton(…).defaultButton()` renders `data-variant="default"`; the stylesheet holds the parts of C3 to C7; the
-   pack is placed after `win95` and before `macos9` (C1–C8).
+   pack is placed after `win95`, followed by `cde` and `macos9` in year order (R-PACK-012.C9) (C1–C8).
 2. `test_packs.py` (every element renders), `gen_reference.py --check` (declared samples render without a
    diagnostic) and the gallery's every-pack test (R-WEB-004.TC-1) pass with the pack; the pack appears in
    its group at the place C1 names (R-PACK-008.TC-1 step 6) (C1, C9).
