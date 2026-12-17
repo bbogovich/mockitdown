@@ -1,0 +1,45 @@
+// apple2-desktop: Apple II DeskTop: the desktop with the hard disk, a 5.25-inch disk and the RAM disk at the right, the Trash, and the hard disk's window open by icon in front of a folder's window listed by name (the gallery example apple2-desktop-desktop)
+// Apple II DeskTop 1.1 (1986) on an enhanced Apple IIe: the desktop in double high resolution, black on white.
+// The hard disk is open (its name inverted at the right) in an icon-view window, the striped title bar with
+// the close box, the line of items and space under it, the icons in rows; a folder of letters lies open
+// behind it, inactive, by name. The volumes stand down the right edge, the Trash at the bottom right.
+import AppleIIDeskTop
+
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    Menu("File")
+    Menu("View")
+    Menu("Special")
+    Menu("Startup")
+    Menu("Selector")
+  }
+  HardDisk("Hdd").selected()
+  Disk525("System.Disk")
+  RamDisk("Ram")
+  DiskWindow("Letters") {
+    InfoBar { Text("4 Items"); Text("31K in disk"); Text("32410K available") }
+    ScrollArea {
+      FileList(rows: [["Harbour.Office", "TXT", "6 Blocks", "October 2 1986"], ["Lamp.Order", "TXT", "3 Blocks", "October 9 1986"], ["Readings", "TXT", "14 Blocks", "October 30 1986"], ["Old", "DIR", "1 Block", "September 4 1986"]])
+    }
+  }
+  .inactive()
+  .frame(width: 340, height: 124)
+  .position(x: 270, y: 296)
+  DiskWindow("Hdd") {
+    InfoBar { Text("6 Items"); Text("358K in disk"); Text("32410K available") }
+    ScrollArea {
+      HStack(alignment: .top, spacing: 4) {
+        SystemFile("Prodos")
+        Folder("System")
+        ApplicationIcon("AppleWorks")
+        Folder("Letters").selected()
+        BasicFile("Startup")
+        TextFile("Read.Me")
+      }
+    }
+  }
+  .frame(width: 400, height: 186)
+  .position(x: 222, y: 132)
+  TrashIcon()
+}

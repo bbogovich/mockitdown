@@ -1,0 +1,15 @@
+// apple2-desktop own elements: MenuSeparator, ProgressBar, RadioButton, RamDisk, ScrollArea, Separator, SystemFile, TextField, TextFile, TrashIcon, Window
+VStack(alignment: .leading, spacing: 12) {
+  MenuSeparator()
+  ProgressBar("Label")
+  RadioButton("Label")
+  RamDisk("Ram")
+  ScrollArea() { Text("Content"); Button("Action") }
+  Separator()
+  SystemFile("Prodos")
+  TextField("Placeholder")
+  TextFile("Read.Me")
+  TrashIcon()
+  Window("Title") { Text("Content"); Button("Action") }
+}
+.padding()

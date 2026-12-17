@@ -378,6 +378,73 @@ Drawn with the [NeWS pack](../retro/news.md): a terminal, its session sending a 
 another workstation, and the round clock, a canvas with no window, lying over the terminal's corner.
 The pack draws release 1.1; the hosts and files are invented.
 
+## Apple II DeskTop and MouseDesk
+
+The eight-bit Apple II got a mouse desktop of its own. Version Soft wrote **MouseDesk**, a desktop of windows, icons and
+pull-down menus for the eight-bit Apple II, in 1985; Apple released it under its own name as
+MouseDesk 2.0 in September 1986 and as **Apple II DeskTop 1.1** in November 1986, for the enhanced
+Apple IIe and the Apple IIc.[^a2-edwards] Its About box carries both names: "Copyright Apple
+Computer Inc., 1986" and "Copyright Version Soft, 1985 – 1986".[^a2-about]
+
+DeskTop drew on the Apple II's double high-resolution screen, "560 by 192, in black and
+white",[^a2-iie] a screen whose dots were more than twice as tall as they were wide. On it Apple's
+guide describes a desktop much like the Macintosh's Finder: disk icons, a Trash, windows with "a
+title bar, a close box, a size box, and two scroll bars", the active one's title bar striped, views
+by icon, name, date, size and type, and desk accessories such as a calculator and a puzzle. It also
+kept what the Apple II needed: a **Startup** menu to start a disk by its slot, and a **Selector** of
+programs to run without going to the desktop.[^a2-guide] Unlike [GEOS](#geos), which brought its own
+applications, such as geoWrite and geoPaint, to the Commodore 64,[^geos-guide] DeskTop managed disks
+and files and started programs. Apple also put it on the Apple IIgs's System Disks up to version
+2.0, and documented it in their guide,[^a2-guide][^a2-edwards] before the IIgs's own Finder took its
+place ([GS/OS](#gsos-on-the-apple-iigs)).
+
+```mockitdown pack="apple2-desktop" device="screen" chrome="none" appearance="both" title="Apple II DeskTop: the desktop in black and white"
+import AppleIIDeskTop
+
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    Menu("File")
+    Menu("View")
+    Menu("Special")
+    Menu("Startup")
+    Menu("Selector")
+  }
+  HardDisk("Hdd").selected()
+  Disk525("System.Disk")
+  RamDisk("Ram")
+  DiskWindow("Letters") {
+    InfoBar { Text("4 Items"); Text("31K in disk"); Text("32410K available") }
+    ScrollArea {
+      FileList(rows: [["Harbour.Office", "TXT", "6 Blocks", "October 2 1986"], ["Lamp.Order", "TXT", "3 Blocks", "October 9 1986"], ["Readings", "TXT", "14 Blocks", "October 30 1986"], ["Old", "DIR", "1 Block", "September 4 1986"]])
+    }
+  }
+  .inactive()
+  .frame(width: 340, height: 124)
+  .position(x: 270, y: 296)
+  DiskWindow("Hdd") {
+    InfoBar { Text("6 Items"); Text("358K in disk"); Text("32410K available") }
+    ScrollArea {
+      HStack(alignment: .top, spacing: 4) {
+        SystemFile("Prodos")
+        Folder("System")
+        ApplicationIcon("AppleWorks")
+        Folder("Letters").selected()
+        BasicFile("Startup")
+        TextFile("Read.Me")
+      }
+    }
+  }
+  .frame(width: 400, height: 186)
+  .position(x: 222, y: 132)
+  TrashIcon()
+}
+```
+
+Drawn with the [Apple II DeskTop pack](../retro/apple2-desktop.md): the hard disk's window open by
+icon in front of a folder's window by name, the volumes down the right edge and the Trash at the
+bottom right, in black and white. The pack draws DeskTop 1.1; the disks and files are invented.
+
 ## Windows 2
 
 Windows 2.0 and Windows/386 shipped to dealers on 9 December 1987.[^win2] Windows 2 let windows
@@ -790,6 +857,10 @@ Each source was opened, and the fact it supports checked, on the date given.
 [^switcher]: Andy Hertzfeld, "Switcher", Folklore.org: the 512K Macintosh with four times the memory of the first; Switcher officially released in April 1985; MultiFinder, its eventual successor, written in 1987 by Phil Goldman with Erich Ringewald. <https://www.folklore.org/Switcher.html> (checked 2026-12-16).
 [^byte-mac2]: Byte, April 1987: Gregg Williams and Tom Thompson's preview of the Macintosh II: Color QuickDraw; a 640 by 480 video board showing 16 colours at once, or 256 with more memory, from a palette of more than 16 million. Internet Archive. <https://archive.org/details/byte-magazine-1987-04> (checked 2026-12-16).
 [^news-book]: James Gosling, David S. H. Rosenthal and Michelle J. Arden, "The NeWS Book", Sun Technical Reference Library, Springer-Verlag (1989): window servers, the Andrew window system at Carnegie Mellon and X at MIT; Sun announced NeWS in October 1986, a synthesis of the window server and the page-description language; canvases often rectangular but of any shape, and a round clock over a terminal; QuickDraw almost the first system that took graphical design seriously. Bitsavers copy at the Internet Archive. <https://archive.org/details/bitsavers_sunNeWSThe_11666863> (checked 2026-12-16).
+[^a2-edwards]: Jay Edwards, "History of Mouse Desk/Apple II DeskTop Versions": MouseDesk 1.02 by Version Soft, © 1985; Apple's MouseDesk 2.0 of 14 September 1986; Apple II DeskTop 1.1 of 26 November 1986, on the Apple IIgs System Disks up to 2.0; it runs on the //e and the //c. Apple II archive at the University of Iowa, mirrored by apple2.org.za. <https://mirrors.apple2.org.za/ground.icaen.uiowa.edu/MiscInfo/Misc/mousedesk.info> (checked 2026-12-17).
+[^a2-about]: Apple II DeskTop 1.1, About Apple II DeskTop: "Copyright Apple Computer Inc., 1986", "Copyright Version Soft, 1985 – 1986", "November 26, 1986", "Version 1.1". Screenshot in "Apple II DeskTop 1.1", GUIdebook. <https://guidebookgallery.org/screenshots/apple2desktop11> (checked 2026-12-17).
+[^a2-iie]: "Apple IIe Technical Reference Manual", Apple Computer, Addison-Wesley, 1987 edition: double high-resolution graphics, "560 by 192, in black and white". Internet Archive. <https://archive.org/details/apple-iie-technical-reference-manual-1987-edition> (checked 2026-12-17).
+[^a2-guide]: "Apple IIgs System Disk User's Guide", Apple Computer, © 1986, Chapter 2, "The DeskTop": the desktop, its icons and Trash; a window's title bar, close box, size box and two scroll bars, the active window's title bar striped; the View menu's views; the Calculator and the Puzzle; the Startup menu, which starts a non-ProDOS disk by its slot, and the Selector's Run list. Asimov archive, mirrored by apple2.org.za. <https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/misc/Apple%20IIgs%20System%20Disk%20Users%20Guide%20%281986%29.pdf> (checked 2026-12-17).
 [^rfc1013]: Robert W. Scheifler, "X Window System Protocol, Version 11, Alpha Update", RFC 1013, June 1987: "mechanism, not policy"; window management left to a separate client, the window manager. <https://www.rfc-editor.org/rfc/rfc1013> (checked 2026-12-16).
 [^x11r1]: "X11R1", X.Org Foundation wiki: X Version 11, release 1, published in September 1987. <https://www.x.org/wiki/X11R1/> (checked 2026-12-16).
 [^gem-antic]: "ST Product News: Presenting the Atari ST", ANTIC, October 1985: the ST released first in Canada and Europe; the 520ST's GEM first released on disk, not in ROM. <https://www.atarimagazines.com/v4n6/STproductnews.php> (checked 2026-12-16).

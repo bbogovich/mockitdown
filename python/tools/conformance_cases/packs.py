@@ -80,6 +80,7 @@ SCREEN_PATTERNS: dict[str, str] = {
     "beos-screen": "beos-desktop",  # R-PACK-025.C10
     "win1-screen": "win1-calendar-cardfile",  # R-PACK-020.C10
     "news-screen": "news-desktop",  # R-PACK-039.C14
+    "apple2-desktop-screen": "apple2-desktop-desktop",  # R-PACK-052.C6
     "win2-screen": "win2-desktop",  # R-PACK-008.C20
     "gsos-screen": "gsos-desktop",  # R-PACK-021.C11
     "nls-screen": "nls-desktop",  # R-PACK-032.C5

@@ -193,6 +193,7 @@
     "win1",
     "geos",
     "news",
+    "apple2-desktop",
     "win2",
     "amiga",
     "gsos",
@@ -242,6 +243,9 @@
     },
     {
      "pack": "news"
+    },
+    {
+     "pack": "apple2-desktop"
     },
     {
      "pack": "win2"

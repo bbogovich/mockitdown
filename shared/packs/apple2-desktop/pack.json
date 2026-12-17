@@ -1,0 +1,630 @@
+{
+ "id": "apple2-desktop",
+ "name": "Apple II DeskTop",
+ "framework": "Apple II DeskTop 1.1 (1986), Apple's release of MouseDesk by Version Soft, on the enhanced Apple IIe and the Apple IIc · double high resolution, 560 × 192 in black and white, ProDOS 8",
+ "version": "Apple II DeskTop 1.1",
+ "trademarks": "Apple, the Apple logo, Apple II, Apple IIe, Apple IIc and ProDOS are trademarks of Apple Inc.",
+ "modules": [
+  "AppleIIDeskTop",
+  "MouseDesk",
+  "A2Desktop"
+ ],
+ "device": "desktop",
+ "chrome": {
+  "desktop": "none",
+  "screen": "none",
+  "wide": "none",
+  "tablet": "none",
+  "phone": "none"
+ },
+ "sizes": {
+  "desktop": [
+   560,
+   384
+  ],
+  "screen": [
+   560,
+   384
+  ],
+  "wide": [
+   560,
+   384
+  ],
+  "tablet": [
+   560,
+   384
+  ],
+  "phone": [
+   560,
+   384
+  ]
+ },
+ "fonts": {
+  "system": "body",
+  "small": "footnote"
+ },
+ "modifiers": {
+  "inactive": {
+   "attr": "state",
+   "value": "inactive"
+  },
+  "defaultButton": {
+   "attr": "variant",
+   "value": "default"
+  }
+ },
+ "tokens": {
+  "light": {
+   "bg": "#ffffff",
+   "surface": "#ffffff",
+   "surface-2": "#ffffff",
+   "surface-3": "#ffffff",
+   "fg": "#000000",
+   "fg-2": "#000000",
+   "fg-3": "#000000",
+   "border": "#000000",
+   "divider": "#000000",
+   "accent": "#000000",
+   "on-accent": "#ffffff",
+   "accent-soft": "#ffffff",
+   "danger": "#000000",
+   "warning": "#000000",
+   "success": "#000000",
+   "info": "#000000",
+   "field-bg": "#ffffff",
+   "field-border": "#000000",
+   "scrim": "transparent",
+   "shadow-1": "none",
+   "shadow-2": "1px 2px 0 var(--mkd-ink)",
+   "shadow-3": "1px 2px 0 var(--mkd-ink)",
+   "radius-s": "0px",
+   "radius-m": "0px",
+   "radius-l": "0px",
+   "radius-xl": "0px",
+   "radius-pill": "999px",
+   "font": "\"Arial Narrow\", \"Avenir Next Condensed\", \"Liberation Sans Narrow\", \"Nimbus Sans Narrow\", Geneva, Verdana, \"DejaVu Sans\", sans-serif",
+   "font-mono": "Monaco, Menlo, \"Courier New\", monospace",
+   "font-size": "14px",
+   "line-height": "1.3",
+   "icon-stroke": "2",
+   "icon-size": "16px",
+   "control-h": "22px",
+   "gap": "8px",
+   "pad": "10px",
+   "chrome-bg": "#ffffff",
+   "chrome-fg": "#000000",
+   "fs-display": "26px",
+   "fw-display": "700",
+   "fs-largeTitle": "22px",
+   "fw-largeTitle": "700",
+   "fs-title": "18px",
+   "fw-title": "700",
+   "fs-title2": "16px",
+   "fw-title2": "700",
+   "fs-title3": "15px",
+   "fw-title3": "700",
+   "fs-headline": "14px",
+   "fw-headline": "700",
+   "fs-subheadline": "14px",
+   "fw-subheadline": "400",
+   "fs-body": "14px",
+   "fw-body": "400",
+   "fs-callout": "14px",
+   "fw-callout": "400",
+   "fs-footnote": "12px",
+   "fw-footnote": "400",
+   "fs-caption": "12px",
+   "fw-caption": "400",
+   "fs-caption2": "11px",
+   "fw-caption2": "400",
+   "fs-overline": "11px",
+   "fw-overline": "700",
+   "color-red": "#000000",
+   "color-orange": "#000000",
+   "color-yellow": "#000000",
+   "color-green": "#000000",
+   "color-mint": "#000000",
+   "color-teal": "#000000",
+   "color-cyan": "#000000",
+   "color-blue": "#000000",
+   "color-indigo": "#000000",
+   "color-purple": "#000000",
+   "color-pink": "#000000",
+   "color-brown": "#000000",
+   "color-gray": "#000000",
+   "chart-1": "#000000",
+   "chart-2": "#000000",
+   "chart-3": "#000000",
+   "chart-4": "#000000",
+   "chart-5": "#000000",
+   "chart-6": "#000000",
+   "callout": "#000000",
+   "on-callout": "#ffffff",
+   "marquee": "#000000",
+   "note": "#ffffff",
+   "code-bg": "#ffffff",
+   "code-fg": "#000000",
+   "code-kw": "#000000",
+   "code-str": "#000000",
+   "code-num": "#000000",
+   "code-comment": "#000000",
+   "code-fn": "#000000",
+   "code-type": "#000000",
+   "term-bg": "#000000",
+   "term-fg": "#ffffff",
+   "term-prompt": "#ffffff",
+   "grid-line": "#000000",
+   "map-land": "#ffffff",
+   "map-water": "#000000",
+   "map-park": "#000000",
+   "map-road": "#000000",
+   "ink": "#000000",
+   "paper": "#ffffff",
+   "grey": "#000000",
+   "font-app": "\"Arial Narrow\", \"Avenir Next Condensed\", \"Liberation Sans Narrow\", \"Nimbus Sans Narrow\", Geneva, Verdana, \"DejaVu Sans\", sans-serif",
+   "font-serif": "\"New York\", \"Times\", \"Times New Roman\", serif",
+   "desktop": "repeating-conic-gradient(var(--mkd-ink) 0 25%, var(--mkd-paper) 0 50%) 0 0 / 2px 4px",
+   "sel": "#000000",
+   "on-sel": "#ffffff",
+   "dither-a": "#000000",
+   "dither-b": "#ffffff",
+   "thermo": "#000000"
+  },
+  "dark": {
+   "bg": "#000000",
+   "surface": "#000000",
+   "surface-2": "#000000",
+   "surface-3": "#000000",
+   "fg": "#ffffff",
+   "fg-2": "#ffffff",
+   "fg-3": "#ffffff",
+   "border": "#ffffff",
+   "divider": "#ffffff",
+   "accent": "#ffffff",
+   "on-accent": "#000000",
+   "accent-soft": "#000000",
+   "danger": "#ffffff",
+   "warning": "#ffffff",
+   "success": "#ffffff",
+   "info": "#ffffff",
+   "field-bg": "#000000",
+   "field-border": "#ffffff",
+   "chrome-bg": "#000000",
+   "chrome-fg": "#ffffff",
+   "color-red": "#ffffff",
+   "color-orange": "#ffffff",
+   "color-yellow": "#ffffff",
+   "color-green": "#ffffff",
+   "color-mint": "#ffffff",
+   "color-teal": "#ffffff",
+   "color-cyan": "#ffffff",
+   "color-blue": "#ffffff",
+   "color-indigo": "#ffffff",
+   "color-purple": "#ffffff",
+   "color-pink": "#ffffff",
+   "color-brown": "#ffffff",
+   "color-gray": "#ffffff",
+   "chart-1": "#ffffff",
+   "chart-2": "#ffffff",
+   "chart-3": "#ffffff",
+   "chart-4": "#ffffff",
+   "chart-5": "#ffffff",
+   "chart-6": "#ffffff",
+   "callout": "#ffffff",
+   "on-callout": "#000000",
+   "marquee": "#ffffff",
+   "note": "#000000",
+   "code-bg": "#000000",
+   "code-fg": "#ffffff",
+   "code-kw": "#ffffff",
+   "code-str": "#ffffff",
+   "code-num": "#ffffff",
+   "code-comment": "#ffffff",
+   "code-fn": "#ffffff",
+   "code-type": "#ffffff",
+   "term-bg": "#ffffff",
+   "term-fg": "#000000",
+   "term-prompt": "#000000",
+   "grid-line": "#ffffff",
+   "map-land": "#000000",
+   "map-water": "#ffffff",
+   "map-park": "#ffffff",
+   "map-road": "#ffffff",
+   "ink": "#ffffff",
+   "paper": "#000000",
+   "grey": "#ffffff",
+   "sel": "#ffffff",
+   "on-sel": "#000000",
+   "dither-a": "#ffffff",
+   "dither-b": "#000000",
+   "thermo": "#ffffff",
+   "shadow-1": "none",
+   "shadow-2": "1px 2px 0 var(--mkd-ink)",
+   "shadow-3": "1px 2px 0 var(--mkd-ink)",
+   "scrim": "transparent",
+   "desktop": "repeating-conic-gradient(var(--mkd-ink) 0 25%, var(--mkd-paper) 0 50%) 0 0 / 2px 4px"
+  }
+ },
+ "glyphs": {
+  "floppy525": "<path d=\"M1 0h14v1h-14zM1 1h1v1h-1zM14 1h1v1h-1zM1 2h1v1h-1zM7 2h2v1h-2zM14 2h1v1h-1zM1 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM5.5 4h1v1h-1zM7.5 4h1v1h-1zM9.5 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM5.5 5h1v1h-1zM7 5h0.5v1h-0.5zM8.5 5h0.5v1h-0.5zM9.5 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM5.5 6h1v1h-1zM7.5 6h1v1h-1zM9.5 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM7 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM2.5 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM7 11h2v1h-2zM14 11h1v1h-1zM1 12h1v1h-1zM7 12h2v1h-2zM14 12h1v1h-1zM1 13h1v1h-1zM7 13h2v1h-2zM14 13h1v1h-1zM1 14h1v1h-1zM14 14h1v1h-1zM1 15h14v1h-14z\"/>",
+  "disk35": "<path d=\"M1 0h13.5v1h-13.5zM1 1h1v1h-1zM4.5 1h7v1h-7zM14 1h1v1h-1zM1 2h1v1h-1zM4.5 2h1v1h-1zM9 2h1v1h-1zM10.5 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM4.5 3h1v1h-1zM9 3h1v1h-1zM10.5 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM4.5 4h1v1h-1zM9 4h1v1h-1zM10.5 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM4.5 5h7v1h-7zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM3.5 7h9v1h-9zM14 7h1v1h-1zM1 8h1v1h-1zM3.5 8h1v1h-1zM11.5 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM3.5 9h1v1h-1zM11.5 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM3.5 10h1v1h-1zM11.5 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM3.5 11h1v1h-1zM11.5 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM3.5 12h1v1h-1zM11.5 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM3.5 13h1v1h-1zM11.5 13h1v1h-1zM14 13h1v1h-1zM1 14h14v1h-14z\"/>",
+  "hardDisk": "<path d=\"M0 4h15.5v1h-15.5zM0 5h1v1h-1zM14.5 5h1.5v1h-1.5zM0 6h1v1h-1zM14.5 6h1.5v1h-1.5zM0 7h1v1h-1zM2 7h10.5v1h-10.5zM14.5 7h1.5v1h-1.5zM0 8h1v1h-1zM14.5 8h1.5v1h-1.5zM0 9h1v1h-1zM14.5 9h1.5v1h-1.5zM0 10h1v1h-1zM11.5 10h1v1h-1zM14.5 10h1.5v1h-1.5zM0 11h1v1h-1zM14.5 11h1.5v1h-1.5zM0 12h16v1h-16zM0.5 13h15.5v1h-15.5z\"/>",
+  "ramDisk": "<path d=\"M2.5 2h1v1h-1zM4.5 2h1v1h-1zM6.5 2h1v1h-1zM8.5 2h1v1h-1zM10.5 2h1v1h-1zM12.5 2h1v1h-1zM2.5 3h1v1h-1zM4.5 3h1v1h-1zM6.5 3h1v1h-1zM8.5 3h1v1h-1zM10.5 3h1v1h-1zM12.5 3h1v1h-1zM1.5 4h13v1h-13zM1.5 5h1v1h-1zM13 5h1v1h-1zM1.5 6h1v1h-1zM3.5 6h2v1h-2zM7 6h1.5v1h-1.5zM9.5 6h1v1h-1zM12 6h2v1h-2zM1.5 7h1v1h-1zM3.5 7h1v1h-1zM5 7h1v1h-1zM6.5 7h1v1h-1zM8 7h1v1h-1zM9.5 7h1.5v1h-1.5zM11.5 7h2.5v1h-2.5zM1.5 8h1v1h-1zM3.5 8h2v1h-2zM6.5 8h2.5v1h-2.5zM9.5 8h1v1h-1zM11 8h0.5v1h-0.5zM12 8h2v1h-2zM1.5 9h1v1h-1zM3.5 9h1v1h-1zM5 9h1v1h-1zM6.5 9h1v1h-1zM8 9h1v1h-1zM9.5 9h1v1h-1zM12 9h2v1h-2zM1.5 10h1v1h-1zM3.5 10h1v1h-1zM5 10h1v1h-1zM6.5 10h1v1h-1zM8 10h1v1h-1zM9.5 10h1v1h-1zM12 10h2v1h-2zM1.5 11h1v1h-1zM13 11h1v1h-1zM1.5 12h13v1h-13zM2.5 13h1v1h-1zM4.5 13h1v1h-1zM6.5 13h1v1h-1zM8.5 13h1v1h-1zM10.5 13h1v1h-1zM12.5 13h1v1h-1zM2.5 14h1v1h-1zM4.5 14h1v1h-1zM6.5 14h1v1h-1zM8.5 14h1v1h-1zM10.5 14h1v1h-1zM12.5 14h1v1h-1z\"/>",
+  "folder": "<path d=\"M1.5 3h5v1h-5zM1 4h1v1h-1zM6 4h1v1h-1zM0.5 5h1v1h-1zM6.5 5h8.5v1h-8.5zM0.5 6h1v1h-1zM14.5 6h1v1h-1zM0.5 7h15v1h-15zM0.5 8h1v1h-1zM14.5 8h1v1h-1zM0.5 9h1v1h-1zM14.5 9h1v1h-1zM0.5 10h1v1h-1zM14.5 10h1v1h-1zM0.5 11h1v1h-1zM14.5 11h1v1h-1zM0.5 12h1v1h-1zM14.5 12h1v1h-1zM0.5 13h1v1h-1zM14.5 13h1v1h-1zM0.5 14h15v1h-15z\"/>",
+  "system": "<path d=\"M3 0h10v1h-10zM3 1h1v1h-1zM12 1h1v1h-1zM3 2h1v1h-1zM5 2h6v1h-6zM12 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM6.5 4h2.5v1h-2.5zM10 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6.5 6h1.5v1h-1.5zM10 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM5 7h6v1h-6zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h10v1h-10zM2 10h12v1h-12zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5.5 12h1v1h-1zM7 12h1v1h-1zM8.5 12h1v1h-1zM10 12h1v1h-1zM11.5 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h12v1h-12z\"/>",
+  "basic": "<path d=\"M7 0h2v1h-2zM6 1h1.5v1h-1.5zM8.5 1h1.5v1h-1.5zM5 2h1.5v1h-1.5zM9.5 2h1.5v1h-1.5zM4 3h1.5v1h-1.5zM10.5 3h1.5v1h-1.5zM3 4h1.5v1h-1.5zM6 4h3v1h-3zM11.5 4h1.5v1h-1.5zM2 5h1.5v1h-1.5zM6 5h1v1h-1zM8.5 5h1v1h-1zM12.5 5h1.5v1h-1.5zM1 6h1.5v1h-1.5zM6 6h1v1h-1zM8.5 6h1v1h-1zM13.5 6h1.5v1h-1.5zM0 7h1.5v1h-1.5zM6 7h3v1h-3zM14.5 7h1.5v1h-1.5zM1 8h1.5v1h-1.5zM6 8h1v1h-1zM8.5 8h1v1h-1zM13.5 8h1.5v1h-1.5zM2 9h1.5v1h-1.5zM6 9h1v1h-1zM8.5 9h1v1h-1zM12.5 9h1.5v1h-1.5zM3 10h1.5v1h-1.5zM6 10h3v1h-3zM11.5 10h1.5v1h-1.5zM4 11h1.5v1h-1.5zM10.5 11h1.5v1h-1.5zM5 12h1.5v1h-1.5zM9.5 12h1.5v1h-1.5zM6 13h1.5v1h-1.5zM8.5 13h1.5v1h-1.5zM7 14h2v1h-2z\"/>",
+  "application": "<path d=\"M7 0h2v1h-2zM6 1h1.5v1h-1.5zM8.5 1h1.5v1h-1.5zM5 2h1.5v1h-1.5zM9.5 2h1.5v1h-1.5zM4 3h1.5v1h-1.5zM10.5 3h1.5v1h-1.5zM3 4h1.5v1h-1.5zM7.5 4h1v1h-1zM11.5 4h1.5v1h-1.5zM2 5h1.5v1h-1.5zM6.5 5h3v1h-3zM12.5 5h1.5v1h-1.5zM1 6h1.5v1h-1.5zM5.5 6h5v1h-5zM13.5 6h1.5v1h-1.5zM0 7h1.5v1h-1.5zM4.5 7h7v1h-7zM14.5 7h1.5v1h-1.5zM1 8h1.5v1h-1.5zM5.5 8h5v1h-5zM13.5 8h1.5v1h-1.5zM2 9h1.5v1h-1.5zM6.5 9h3v1h-3zM12.5 9h1.5v1h-1.5zM3 10h1.5v1h-1.5zM7.5 10h1v1h-1zM11.5 10h1.5v1h-1.5zM4 11h1.5v1h-1.5zM10.5 11h1.5v1h-1.5zM5 12h1.5v1h-1.5zM9.5 12h1.5v1h-1.5zM6 13h1.5v1h-1.5zM8.5 13h1.5v1h-1.5zM7 14h2v1h-2z\"/>",
+  "text": "<path d=\"M3 0h9v1h-9zM3 1h1v1h-1zM11 1h1.5v1h-1.5zM3 2h1v1h-1zM11 2h1v1h-1zM12.5 2h1v1h-1zM3 3h1v1h-1zM5 3h4v1h-4zM11 3h3v1h-3zM3 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM5 5h7v1h-7zM13 5h1v1h-1zM3 6h1v1h-1zM13 6h1v1h-1zM3 7h1v1h-1zM5 7h6v1h-6zM13 7h1v1h-1zM3 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM5 9h7v1h-7zM13 9h1v1h-1zM3 10h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM5 11h4.5v1h-4.5zM13 11h1v1h-1zM3 12h1v1h-1zM13 12h1v1h-1zM3 13h1v1h-1zM13 13h1v1h-1zM3 14h11v1h-11z\"/>",
+  "binary": "<path d=\"M3 0h9v1h-9zM3 1h1v1h-1zM11 1h1.5v1h-1.5zM3 2h1v1h-1zM11 2h1v1h-1zM12.5 2h1v1h-1zM3 3h1v1h-1zM11 3h3v1h-3zM3 4h1v1h-1zM5 4h1v1h-1zM6.5 4h2v1h-2zM9 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM6.5 5h1v1h-1zM8 5h0.5v1h-0.5zM9 5h1v1h-1zM13 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6.5 6h2v1h-2zM9 6h1v1h-1zM13 6h1v1h-1zM3 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM7.5 8h1v1h-1zM9 8h2v1h-2zM13 8h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM6.5 9h0.5v1h-0.5zM7.5 9h1v1h-1zM9 9h1v1h-1zM10.5 9h0.5v1h-0.5zM13 9h1v1h-1zM3 10h1v1h-1zM5 10h2v1h-2zM7.5 10h1v1h-1zM9 10h2v1h-2zM13 10h1v1h-1zM3 11h1v1h-1zM13 11h1v1h-1zM3 12h1v1h-1zM13 12h1v1h-1zM3 13h1v1h-1zM13 13h1v1h-1zM3 14h11v1h-11z\"/>",
+  "trash": "<path d=\"M6 0h4v1h-4zM3 1h4v1h-4zM9 1h4v1h-4zM3 2h10v1h-10zM3.5 3h1v1h-1zM11.5 3h1v1h-1zM3.5 4h1v1h-1zM5.5 4h1v1h-1zM7.5 4h1v1h-1zM9.5 4h1v1h-1zM11.5 4h1v1h-1zM3.5 5h1v1h-1zM5.5 5h1v1h-1zM7.5 5h1v1h-1zM9.5 5h1v1h-1zM11.5 5h1v1h-1zM3.5 6h1v1h-1zM5.5 6h1v1h-1zM7.5 6h1v1h-1zM9.5 6h1v1h-1zM11.5 6h1v1h-1zM3.5 7h1v1h-1zM5.5 7h1v1h-1zM7.5 7h1v1h-1zM9.5 7h1v1h-1zM11.5 7h1v1h-1zM3.5 8h1v1h-1zM5.5 8h1v1h-1zM7.5 8h1v1h-1zM9.5 8h1v1h-1zM11.5 8h1v1h-1zM3.5 9h1v1h-1zM5.5 9h1v1h-1zM7.5 9h1v1h-1zM9.5 9h1v1h-1zM11.5 9h1v1h-1zM3.5 10h1v1h-1zM5.5 10h1v1h-1zM7.5 10h1v1h-1zM9.5 10h1v1h-1zM11.5 10h1v1h-1zM3.5 11h1v1h-1zM5.5 11h1v1h-1zM7.5 11h1v1h-1zM9.5 11h1v1h-1zM11.5 11h1v1h-1zM3.5 12h1v1h-1zM11.5 12h1v1h-1zM3.5 13h9v1h-9z\"/>",
+  "calculator": "<path d=\"M4 0h8v1h-8zM4 1h1v1h-1zM11 1h1v1h-1zM4 2h1v1h-1zM5.5 2h5v1h-5zM11 2h1v1h-1zM4 3h1v1h-1zM5.5 3h1v1h-1zM9.5 3h1v1h-1zM11 3h1v1h-1zM4 4h1v1h-1zM5.5 4h5v1h-5zM11 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM4 6h1v1h-1zM5.5 6h1v1h-1zM7 6h1v1h-1zM8.5 6h1v1h-1zM10 6h2v1h-2zM4 7h1v1h-1zM11 7h1v1h-1zM4 8h1v1h-1zM5.5 8h1v1h-1zM7 8h1v1h-1zM8.5 8h1v1h-1zM10 8h2v1h-2zM4 9h1v1h-1zM11 9h1v1h-1zM4 10h1v1h-1zM5.5 10h1v1h-1zM7 10h1v1h-1zM8.5 10h1v1h-1zM10 10h2v1h-2zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h1v1h-1zM5.5 12h1v1h-1zM7 12h1v1h-1zM8.5 12h1v1h-1zM10 12h2v1h-2zM4 13h1v1h-1zM11 13h1v1h-1zM4 14h8v1h-8z\"/>",
+  "clock": "<path d=\"M5 0h6v1h-6zM3.5 1h2v1h-2zM10.5 1h2v1h-2zM2.5 2h1.5v1h-1.5zM7.5 2h1v1h-1zM12 2h1.5v1h-1.5zM2 3h1v1h-1zM7.5 3h1v1h-1zM13 3h1v1h-1zM1.5 4h1v1h-1zM7.5 4h1v1h-1zM13.5 4h1v1h-1zM1.5 5h1v1h-1zM7.5 5h1v1h-1zM13.5 5h1v1h-1zM1.5 6h1v1h-1zM7.5 6h4v1h-4zM13.5 6h1v1h-1zM1.5 7h1v1h-1zM13.5 7h1v1h-1zM1.5 8h1v1h-1zM13.5 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2.5 10h1.5v1h-1.5zM12 10h1.5v1h-1.5zM3.5 11h2v1h-2zM10.5 11h2v1h-2zM5 12h6v1h-6z\"/>",
+  "check": "<path d=\"M12 4h1.5v1h-1.5zM10.5 5h1.5v1h-1.5zM9.5 6h1.5v1h-1.5zM4.5 7h1.5v1h-1.5zM8.5 7h1.5v1h-1.5zM5.5 8h1.5v1h-1.5zM7.5 8h1.5v1h-1.5zM6.5 9h1.5v1h-1.5z\"/>",
+  "appleLogo": "<path d=\"M7.5 1h1.5v1h-1.5zM6.5 2h1.5v1h-1.5zM3.5 3h2v1h-2zM6.5 3h1v1h-1zM8 3h2.5v1h-2.5zM2.5 4h9v1h-9zM2 5h9v1h-9zM2 6h8.5v1h-8.5zM2 7h8.5v1h-8.5zM2 8h9v1h-9zM2.5 9h9.5v1h-9.5zM3 10h8.5v1h-8.5zM4 11h2v1h-2zM8 11h2v1h-2z\"/>"
+ },
+ "period": {
+  "palette": [
+   "#000000",
+   "#ffffff"
+  ],
+  "icons": {
+   "doc": "text",
+   "doc.text": "text",
+   "folder": "folder",
+   "trash": "trash",
+   "archivebox": "floppy525",
+   "externaldrive": "hardDisk",
+   "internaldrive": "hardDisk",
+   "opticaldiscdrive": "disk35",
+   "memorychip": "ramDisk",
+   "app": "application",
+   "clock": "clock",
+   "number": "calculator",
+   "checkmark": "check",
+   "apple.logo": "appleLogo",
+   "desktopcomputer": "system",
+   "terminal": "system"
+  },
+  "iconFallback": "text",
+  "imagery": "dither-1bit"
+ },
+ "elements": {
+  "Desktop": {
+   "role": "canvas",
+   "doc": "The desktop: the grey of fine dots below the menu bar; disk volumes stack down its right edge and the Trash sits at its bottom right unless placed with .position(x:y:)",
+   "sample": "Desktop() {\n  MenuBar { AppleMenu(); Menu(\"File\"); Menu(\"View\"); Menu(\"Special\"); Menu(\"Startup\"); Menu(\"Selector\") }\n  HardDisk(\"Hdd\")\n  Disk525(\"System.Disk\")\n  TrashIcon()\n}\n.frame(width: 280, height: 220)"
+  },
+  "MenuBar": {
+   "role": "toolbar",
+   "doc": "The menu bar across the top of the screen: the Apple menu, then File, View, Special, Startup and Selector",
+   "sample": "MenuBar() {\n  AppleMenu()\n  Menu(\"File\")\n  Menu(\"View\")\n  Menu(\"Special\")\n  Menu(\"Startup\")\n  Menu(\"Selector\")\n}\n.frame(width: 360)"
+  },
+  "AppleMenu": {
+   "role": "menu",
+   "defaults": {
+    "icon": "appleLogo",
+    "caret": false
+   },
+   "doc": "The leftmost menu, titled with the Apple logo: About Apple II DeskTop and the desk accessories",
+   "sample": "AppleMenu(open: true) {\n  MenuItem(\"About Apple II DeskTop ...\")\n  MenuSeparator()\n  MenuItem(\"Calculator\")\n  MenuItem(\"Date\")\n  MenuItem(\"Puzzle\")\n  MenuItem(\"Show Text File\")\n  MenuItem(\"Sort Directory\")\n}"
+  },
+  "Menu": {
+   "role": "menu",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "caret": false
+   },
+   "doc": "A menu-bar title; Menu(\"View\", open: true) { MenuItem(…) } pulls its menu down"
+  },
+  "MenuItem": {
+   "role": "menuitem",
+   "params": [
+    "label",
+    "shortcut"
+   ],
+   "doc": "A menu command: MenuItem(\"Open\", shortcut: \"⌘O\") — ⌘ stands for the open-apple key; checked: true puts the check before it; .disabled() greys it"
+  },
+  "MenuSeparator": {
+   "role": "divider",
+   "doc": "The empty line DeskTop leaves between the groups of a menu"
+  },
+  "Window": {
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "document"
+   },
+   "variants": [
+    "document",
+    "da",
+    "dialog",
+    "alert",
+    "plain"
+   ],
+   "doc": "A window: .document (striped title bar with the close box, scroll bars and grow box), .da (a desk accessory), .dialog and .alert (double frame), .plain; .inactive() clears the stripes"
+  },
+  "DiskWindow": {
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "document"
+   },
+   "doc": "The window of a disk or folder: DiskWindow(\"Hdd\") { InfoBar(…); ScrollArea { … } }",
+   "sample": "DiskWindow(\"Hdd\") {\n  InfoBar { Text(\"6 Items\"); Text(\"358K in disk\"); Text(\"32410K available\") }\n  ScrollArea {\n    HStack(spacing: 4) {\n      SystemFile(\"Prodos\")\n      Folder(\"Desktop\")\n      BasicFile(\"Startup\")\n    }\n  }\n}\n.frame(width: 360, height: 150)"
+  },
+  "DeskAccessory": {
+   "role": "card",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "da"
+   },
+   "doc": "A desk accessory's window: the Calculator, the Date, the Puzzle"
+  },
+  "InfoBar": {
+   "role": "hstack",
+   "defaults": {
+    "spacing": 8
+   },
+   "doc": "The line under a disk window's title: InfoBar { Text(\"6 Items\"); Text(\"358K in disk\"); Text(\"32410K available\") } — the items, the space used and the space left",
+   "sample": "InfoBar {\n  Text(\"6 Items\")\n  Text(\"358K in disk\")\n  Text(\"32410K available\")\n}\n.frame(width: 360)"
+  },
+  "ScrollArea": {
+   "role": "scroll",
+   "defaults": {
+    "variant": "both"
+   },
+   "variants": [
+    "both",
+    "vertical",
+    "horizontal",
+    "none"
+   ],
+   "doc": "A window's contents with its scroll bars (hollow arrows, the grow box of two squares at their corner)"
+  },
+  "FileList": {
+   "role": "table",
+   "doc": "A disk window by name: rows of name, type, blocks and date, without column heads: FileList(rows: [[\"Desktop1\", \"SYS\", \"17 Blocks\", \"November 26 1986\"]])"
+  },
+  "Dialog": {
+   "role": "dialog",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "variant": "modal"
+   },
+   "doc": "A modal dialog in the double frame: Copy a File, Format a Disk, Get Info …"
+  },
+  "Alert": {
+   "role": "dialog",
+   "params": [
+    "message"
+   ],
+   "defaults": {
+    "variant": "alert",
+    "severity": "caution"
+   },
+   "attrs": {
+    "title": "message"
+   },
+   "doc": "An alert in the double frame, with the caution sign"
+  },
+  "Button": {
+   "role": "button",
+   "params": [
+    "label",
+    "shortcut"
+   ],
+   "variants": [
+    "push",
+    "default"
+   ],
+   "doc": "A rectangular button; DeskTop writes its key beside the label: Button(\"Cancel\", shortcut: \"Esc\")"
+  },
+  "DefaultButton": {
+   "role": "button",
+   "params": [
+    "label",
+    "shortcut"
+   ],
+   "defaults": {
+    "variant": "default"
+   },
+   "doc": "The button Return presses: DefaultButton(\"OK\", shortcut: \"⏎\")"
+  },
+  "CheckBox": {
+   "role": "checkbox",
+   "params": [
+    "label"
+   ],
+   "doc": "A check box"
+  },
+  "RadioButton": {
+   "role": "radio",
+   "params": [
+    "label"
+   ],
+   "doc": "A radio button"
+  },
+  "TextField": {
+   "role": "textfield",
+   "params": [
+    "placeholder"
+   ],
+   "doc": "A framed text box of a dialog"
+  },
+  "ListBox": {
+   "role": "list",
+   "doc": "A framed list with a scroll bar (Copy a File's file lists, the Selector's entries)"
+  },
+  "ListItem": {
+   "role": "listitem",
+   "params": [
+    "title"
+   ],
+   "doc": "A line of a ListBox; .selected() inverts it"
+  },
+  "ProgressBar": {
+   "role": "progress",
+   "params": [
+    "label"
+   ],
+   "doc": "The bar filling as files are copied or deleted"
+  },
+  "Separator": {
+   "role": "divider",
+   "doc": "A line"
+  },
+  "CalcKey": {
+   "role": "button",
+   "params": [
+    "label"
+   ],
+   "defaults": {
+    "variant": "key"
+   },
+   "doc": "A key of the Calculator: a framed square with a shadow: CalcKey(\"7\")"
+  },
+  "HardDisk": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "hardDisk",
+    "kind": "volume"
+   },
+   "doc": "A hard disk's volume icon (a ProFile or a hard disk card)",
+   "sample": "HardDisk(\"Hdd\")"
+  },
+  "Disk525": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "floppy525",
+    "kind": "volume"
+   },
+   "doc": "A 5.25-inch disk's volume icon",
+   "sample": "Disk525(\"System.Disk\")"
+  },
+  "Disk35": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "disk35",
+    "kind": "volume"
+   },
+   "doc": "A 3.5-inch disk's volume icon (UniDisk 3.5)",
+   "sample": "Disk35(\"Work\")"
+  },
+  "RamDisk": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "ramDisk",
+    "kind": "volume"
+   },
+   "doc": "A RAM disk's volume icon (/RAM, an extended 80-column card or a memory card)",
+   "sample": "RamDisk(\"Ram\")"
+  },
+  "TrashIcon": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "trash",
+    "kind": "trash",
+    "title": "Trash"
+   },
+   "doc": "The Trash at the bottom right of the desktop",
+   "sample": "TrashIcon()"
+  },
+  "Folder": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "folder",
+    "kind": "file"
+   },
+   "doc": "A folder (a ProDOS directory, type DIR)",
+   "sample": "Folder(\"Letters\")"
+  },
+  "SystemFile": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "system",
+    "kind": "file"
+   },
+   "doc": "A system file (type SYS), such as PRODOS",
+   "sample": "SystemFile(\"Prodos\")"
+  },
+  "BasicFile": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "basic",
+    "kind": "file"
+   },
+   "doc": "An Applesoft BASIC program (type BAS)",
+   "sample": "BasicFile(\"Startup\")"
+  },
+  "BinaryFile": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "binary",
+    "kind": "file"
+   },
+   "doc": "A binary file (type BIN)",
+   "sample": "BinaryFile(\"Font.Data\")"
+  },
+  "TextFile": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "text",
+    "kind": "file"
+   },
+   "doc": "A text file (type TXT)",
+   "sample": "TextFile(\"Read.Me\")"
+  },
+  "ApplicationIcon": {
+   "role": "label",
+   "params": [
+    "title"
+   ],
+   "defaults": {
+    "icon": "application",
+    "kind": "file"
+   },
+   "doc": "An application (a SYS or S16 program DeskTop can start)",
+   "sample": "ApplicationIcon(\"AppleWorks\")"
+  }
+ }
+}

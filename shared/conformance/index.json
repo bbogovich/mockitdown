@@ -557,6 +557,10 @@
       "area": "pack"
     },
     {
+      "name": "pack-apple2-desktop",
+      "area": "pack"
+    },
+    {
       "name": "pack-aqua",
       "area": "pack"
     },
@@ -950,6 +954,18 @@
     },
     {
       "name": "pack-appkit-classic-own-6",
+      "area": "pack"
+    },
+    {
+      "name": "pack-apple2-desktop-own-1",
+      "area": "pack"
+    },
+    {
+      "name": "pack-apple2-desktop-own-2",
+      "area": "pack"
+    },
+    {
+      "name": "pack-apple2-desktop-own-3",
       "area": "pack"
     },
     {
@@ -2407,6 +2423,10 @@
     {
       "name": "news-screen",
       "area": "news"
+    },
+    {
+      "name": "apple2-desktop-screen",
+      "area": "apple2"
     },
     {
       "name": "win2-screen",

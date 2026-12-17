@@ -138,7 +138,8 @@ class NewsPackTests(RetroPackChecks, unittest.TestCase):
     def test_retro_group_place(self):  # C1, R-PACK-008.C9: directly after geos
         index = json.loads((SHARED / "reference" / "index.json").read_text(encoding="utf-8"))
         retro = next(g["packs"] for g in index["groups"] if g["title"] == "Retro")
-        self.assertEqual(retro[retro.index("geos"):][:3], ["geos", "news", "win2"])
+        # apple2-desktop (1986, R-PACK-052.C1) stands between news and win2
+        self.assertEqual(retro[retro.index("geos"):][:4], ["geos", "news", "apple2-desktop", "win2"])
 
     def test_desktop_example(self):  # C9
         index = json.loads((SHARED / "patterns" / "index.json").read_text(encoding="utf-8"))["patterns"]

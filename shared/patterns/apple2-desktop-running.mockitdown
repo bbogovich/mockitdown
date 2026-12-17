@@ -1,0 +1,50 @@
+// Apple II DeskTop 1.1 (1986): files being copied. The File menu is pulled down over the desktop, its
+// groups parted by empty lines and the open-apple key's letters at the right; in front, the dialog of
+// Copy a File counts the files still to copy and fills its bar. The hard disk's window lies behind,
+// inactive, by name: its title bar plain, without the stripes or the close box.
+import AppleIIDeskTop
+
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    Menu("File", open: true) {
+      MenuItem("New Folder ...", shortcut: "⌘F")
+      MenuSeparator()
+      MenuItem("Open", shortcut: "⌘O")
+      MenuItem("Close", shortcut: "⌘C")
+      MenuItem("Close All", shortcut: "⌘B")
+      MenuItem("Select All", shortcut: "⌘A")
+      MenuSeparator()
+      MenuItem("Copy a File ...", shortcut: "⌘Y")
+      MenuItem("Delete a File ...", shortcut: "⌘D")
+      MenuSeparator()
+      MenuItem("Eject", shortcut: "⌘E")
+      MenuItem("Quit", shortcut: "⌘Q")
+    }
+    Menu("View")
+    Menu("Special")
+    Menu("Startup")
+    Menu("Selector")
+  }
+  HardDisk("Hdd").selected()
+  Disk525("System.Disk")
+  Disk35("Work")
+  DiskWindow("Hdd") {
+    InfoBar { Text("6 Items"); Text("358K in disk"); Text("32410K available") }
+    ScrollArea {
+      FileList(rows: [["Prodos", "SYS", "35 Blocks", "September 18 1986"], ["System", "DIR", "1 Block", "November 26 1986"], ["AppleWorks", "DIR", "1 Block", "October 2 1986"], ["Letters", "DIR", "1 Block", "October 30 1986"], ["Startup", "BAS", "2 Blocks", "October 2 1986"]])
+    }
+  }
+  .inactive()
+  .frame(width: 300, height: 150)
+  .position(x: 330, y: 142)
+  Dialog("Copy a File") {
+    Text("Now copying")
+    Text("Files remaining to copy: 4")
+    Text("/HDD/LETTERS/READINGS")
+    ProgressBar(value: 0.6)
+  }
+  .frame(width: 300)
+  .position(x: 340, y: 300)
+  TrashIcon()
+}

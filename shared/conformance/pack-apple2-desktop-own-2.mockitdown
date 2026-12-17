@@ -1,0 +1,39 @@
+// apple2-desktop own elements: Disk35, Disk525, DiskWindow, FileList, Folder, HardDisk, InfoBar, ListBox, ListItem, Menu, MenuBar, MenuItem
+VStack(alignment: .leading, spacing: 12) {
+  Disk35("Work")
+  Disk525("System.Disk")
+  DiskWindow("Hdd") {
+  InfoBar { Text("6 Items"); Text("358K in disk"); Text("32410K available") }
+  ScrollArea {
+    HStack(spacing: 4) {
+      SystemFile("Prodos")
+      Folder("Desktop")
+      BasicFile("Startup")
+    }
+  }
+}
+.frame(width: 360, height: 150)
+  FileList(columns: ["Name", "Status"], rows: [["Ana Lima", "Active"], ["Ben Okafor", "Away"]])
+  Folder("Letters")
+  HardDisk("Hdd")
+  InfoBar {
+  Text("6 Items")
+  Text("358K in disk")
+  Text("32410K available")
+}
+.frame(width: 360)
+  ListBox() { Text("First item"); Text("Second item") }
+  ListItem("Title")
+  Menu("Label") { Button("Open"); Button("Save"); Divider(); Button("Close") }
+  MenuBar() {
+  AppleMenu()
+  Menu("File")
+  Menu("View")
+  Menu("Special")
+  Menu("Startup")
+  Menu("Selector")
+}
+.frame(width: 360)
+  MenuItem("Label", "⌘S")
+}
+.padding()

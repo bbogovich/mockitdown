@@ -1,0 +1,46 @@
+// Apple II DeskTop 1.1 (1986): the Calculator desk accessory, from the Apple menu, in front of a disk's
+// window. Its own little window has the striped title bar and close box; under it, the display and the
+// keys, each a framed square with a shadow. The figures are invented.
+import AppleIIDeskTop
+
+Desktop() {
+  MenuBar {
+    AppleMenu()
+    Menu("File")
+    Menu("View")
+    Menu("Special")
+    Menu("Startup")
+    Menu("Selector")
+  }
+  HardDisk("Hdd").selected()
+  Disk525("System.Disk")
+  DiskWindow("Hdd") {
+    InfoBar { Text("6 Items"); Text("358K in disk"); Text("32410K available") }
+    ScrollArea {
+      HStack(alignment: .top, spacing: 4) {
+        SystemFile("Prodos")
+        Folder("System")
+        ApplicationIcon("AppleWorks")
+        Folder("Letters")
+        BasicFile("Startup")
+        BinaryFile("Tides")
+      }
+    }
+  }
+  .inactive()
+  .frame(width: 400, height: 186)
+  .position(x: 222, y: 132)
+  DeskAccessory("Calc") {
+    TextField(text: "1284.5")
+    Grid(columns: 4, spacing: 4) {
+      CalcKey("C"); CalcKey("E"); CalcKey("="); CalcKey("*")
+      CalcKey("7"); CalcKey("8"); CalcKey("9"); CalcKey("/")
+      CalcKey("4"); CalcKey("5"); CalcKey("6"); CalcKey("-")
+      CalcKey("1"); CalcKey("2"); CalcKey("3"); CalcKey("+")
+      CalcKey("0"); CalcKey("."); CalcKey("±"); CalcKey("%")
+    }
+  }
+  .frame(width: 170, height: 214)
+  .position(x: 330, y: 254)
+  TrashIcon()
+}

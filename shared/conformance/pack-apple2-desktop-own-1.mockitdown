@@ -1,0 +1,30 @@
+// apple2-desktop own elements: Alert, AppleMenu, ApplicationIcon, BasicFile, BinaryFile, Button, CalcKey, CheckBox, DefaultButton, DeskAccessory, Desktop, Dialog
+VStack(alignment: .leading, spacing: 12) {
+  Alert("Message") { Text("Content"); Button("Action") }
+  AppleMenu(open: true) {
+  MenuItem("About Apple II DeskTop ...")
+  MenuSeparator()
+  MenuItem("Calculator")
+  MenuItem("Date")
+  MenuItem("Puzzle")
+  MenuItem("Show Text File")
+  MenuItem("Sort Directory")
+}
+  ApplicationIcon("AppleWorks")
+  BasicFile("Startup")
+  BinaryFile("Font.Data")
+  Button("Label", "⌘S")
+  CalcKey("Label")
+  CheckBox("Label")
+  DefaultButton("Label", "⌘S")
+  DeskAccessory("Title") { Text("Content"); Button("Action") }
+  Desktop() {
+  MenuBar { AppleMenu(); Menu("File"); Menu("View"); Menu("Special"); Menu("Startup"); Menu("Selector") }
+  HardDisk("Hdd")
+  Disk525("System.Disk")
+  TrashIcon()
+}
+.frame(width: 280, height: 220)
+  Dialog("Title") { Text("Content"); Button("Action") }
+}
+.padding()
